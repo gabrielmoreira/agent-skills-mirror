@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xbtlin/ai-berkshire` — 26 default patterns, 0 followed patterns, 45 file(s) materialized.
+Mirror of `xbtlin/ai-berkshire` — 26 default patterns, 0 followed patterns, 46 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `xbtlin/ai-berkshire` — 26 default patterns, 0 followed patterns, 45
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 45 |
+| Files         | 46 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -94,16 +94,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 33 | ✓ | [`skills/industry-funnel.md`](skills/industry-funnel.md) |
 | 34 | ✓ | [`skills/industry-research.md`](skills/industry-research.md) |
 | 35 | ✓ | [`skills/investment-checklist.md`](skills/investment-checklist.md) |
-| 36 | ✓ | [`skills/investment-research.md`](skills/investment-research.md) |
-| 37 | ✓ | [`skills/investment-team.md`](skills/investment-team.md) |
-| 38 | ✓ | [`skills/management-deep-dive.md`](skills/management-deep-dive.md) |
-| 39 | ✓ | [`skills/news-pulse.md`](skills/news-pulse.md) |
-| 40 | ✓ | [`skills/portfolio-review.md`](skills/portfolio-review.md) |
-| 41 | ✓ | [`skills/private-company-research.md`](skills/private-company-research.md) |
-| 42 | ✓ | [`skills/quality-screen.md`](skills/quality-screen.md) |
-| 43 | ✓ | [`skills/thesis-drift.md`](skills/thesis-drift.md) |
-| 44 | ✓ | [`skills/thesis-tracker.md`](skills/thesis-tracker.md) |
-| 45 | ✓ | [`skills/wechat-article.md`](skills/wechat-article.md) |
+| 36 | ✓ | [`skills/investment-research-lite.md`](skills/investment-research-lite.md) |
+| 37 | ✓ | [`skills/investment-research.md`](skills/investment-research.md) |
+| 38 | ✓ | [`skills/investment-team.md`](skills/investment-team.md) |
+| 39 | ✓ | [`skills/management-deep-dive.md`](skills/management-deep-dive.md) |
+| 40 | ✓ | [`skills/news-pulse.md`](skills/news-pulse.md) |
+| 41 | ✓ | [`skills/portfolio-review.md`](skills/portfolio-review.md) |
+| 42 | ✓ | [`skills/private-company-research.md`](skills/private-company-research.md) |
+| 43 | ✓ | [`skills/quality-screen.md`](skills/quality-screen.md) |
+| 44 | ✓ | [`skills/thesis-drift.md`](skills/thesis-drift.md) |
+| 45 | ✓ | [`skills/thesis-tracker.md`](skills/thesis-tracker.md) |
+| 46 | ✓ | [`skills/wechat-article.md`](skills/wechat-article.md) |
 
 ---
 

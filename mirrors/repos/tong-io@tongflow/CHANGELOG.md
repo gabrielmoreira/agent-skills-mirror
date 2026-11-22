@@ -7,6 +7,176 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-22
+
+### Removed
+
+- Removed the `chunk-text`, `embed-text`, `embed-image` and `kb-write` slots added in
+  1.1.0. They were application-specific and are now handled by host applications.
+
+### Fixed
+
+- **"Run workflow" no longer takes over server workflows.** With a browser plugin
+  installed, the canvas offered the browser-engine "Run workflow" on every graph, so
+  a graph of server nodes ran each node through `/api/engine/invoke` instead of the
+  server run (and failed where that endpoint is unavailable, e.g. TongFlow Cloud).
+  The action now appears only on graphs with at least one `runtime: "browser"` node;
+  server workflows keep ▷ (Next app) / Run (Studio) exactly as before. New optional
+  `CanvasWorkflowRunner.handles(graph)` (`createEngineCanvasRunner({handles})`);
+  `createEdgeHostRuntime` sets it. In the Next app a 501 or 402 refusal of a server
+  node in a browser run is a localized node error (zh / en / ja / ko).
+
+## [1.1.0] - 2026-11-21
+
+### Added
+
+- **Studio and the Next app run browser edge plugins.** With a `tongflow-edge-*`
+  plugin installed, the canvas gets "Run workflow" on the TypeScript engine (edge
+  nodes in a Web Worker per plugin, Python nodes through the host's
+  `/api/engine/invoke`, branch failure policy with pause / resume / skip /
+  replace), and "Run" on a single edge node runs it in the page too. Plugin files
+  are served same-origin under a content-versioned path
+  (`/tongflow/plugins/files/<id>/<version>/…`, `/api/plugins/files/<id>/<version>/…`,
+  listed by `…/plugins/edge`): browser plugins only, no traversal or dot-files,
+  `application/wasm` / `text/javascript`, `Range`, immutable per version. Canvas
+  files bridge through the host's storage: inputs are fetched when a node needs
+  them, binary outputs are uploaded through the existing upload endpoint under a
+  key that keeps the producer's filename (`<id>/<name>`; the app's `/api/upload`
+  takes `keyName`, its storage driver `{name}`, and `/api/engine-assets` keeps the
+  Python `HttpStore`'s `filename`). Studio
+  asks before a paid Python node (`needs_confirmation`) and both ask once before
+  a large model download (`models.json`). Model base `TONGFLOW_EDGE_MODEL_BASE`
+  (default `https://models.ctsource.cn/`); opt-in COOP / COEP with
+  `TONGFLOW_CROSS_ORIGIN_ISOLATION=1`. Without a browser plugin nothing changes.
+  New in `tongflow`: `createHostAssetStore`, `createConsentGate`
+  (`tongflow/engine`), `createEngineTaskTransport`, `singleNodeWorkflow`
+  (`tongflow/engine/canvas`), `createEdgeHostRuntime`, `edgeEntryUrl`,
+  `largeModelConsent` (`tongflow/engine/browser`). See
+  [docs/edge-runtime.md](docs/edge-runtime.md#hosts).
+- **`tongflow-edge-essentials` is an official plugin**, the first browser one:
+  on-device document parsing, page rendering, media extraction, language
+  detection, knowledge-base chunking and embedding, OCR, layout, tables, audio
+  and vision models, and optional WebGPU nodes. `config/official-plugins.json`
+  gains an optional `runtimes` map (`{"<id>": "browser"}`); the plugin managers
+  label browser plugins. Studio installs plugins from `file://` URLs too.
+- **ABI slots for the browser edge runtime.** Fourteen new slots, each with a
+  canvas node: `render-pages`, `image-orient`, `layout-detect`, `ocr-image`,
+  `table-recognize`, `chunk-text`, `embed-text`, `embed-image`, `kb-write`,
+  `vad-segment`, `diarize-speakers`, `audio-tag`, `detect-objects` and
+  `detect-language`. The official `tongflow-edge-essentials` implements them. See
+  [docs/edge-runtime.md](docs/edge-runtime.md). SDK 1.1.0 carries the models.
+- **Browser plugins in the registry.** Plugin entries gain
+  `runtime: "python" | "browser"` (absent reads as `python`). The scanner
+  accepts `tongflow-edge-*` plugins: no `entry.py`, slots declared in
+  `tongflow.plugin.json` (`runtime`, `entry`, `slots`). Studio, the Next app
+  and the canvas list them; Studio bills them as local. The Python engine and
+  the Next single-node runner refuse them with "requires the browser edge
+  runtime" instead of spawning or cloning them.
+- **Canvas host transport and workflow runner.** `CanvasHostConfig` gains
+  `taskTransport` (replaces task create / wait / stop / update-status; the
+  default `httpTaskTransport` keeps the HTTP API and `EventSource`) and
+  `workflowRunner`. With a runner, the canvas shows a "Run workflow" action
+  and projects the runner's `run-start` / `node-start` / `node-progress` /
+  `node-download` / `node-done` / `node-error` / `run-done` events onto the
+  nodes: running state, progress, a model-download view and results routed
+  into downstream data nodes. Hosts that set neither are unchanged. See
+  [docs/edge-runtime.md](docs/edge-runtime.md#canvas-host-transport--workflow-runner).
+- **Browser workflow engine (`tongflow/engine`).** A TypeScript port of the
+  Python engine that runs an `ExecutableWorkflow` in the browser: bindings and
+  batch fan-out, `bytesBase64` Asset materialization, output views and batch
+  merging, Python's event names, cancellation through `AbortSignal`, and
+  parallel nodes within a level. Node execution is injected: a Web Worker edge
+  executor for `tongflow-edge-*` plugins (`tongflow/engine/browser`, with an
+  OPFS asset store), an in-process one for tests, and a composite executor
+  that sends Python plugins to a remote executor. Plugin authors use
+  `defineEdgePlugin` from `tongflow/engine/worker`. A conformance suite
+  (`packages/tongflow/conformance/`) runs the same fixtures through both
+  engines. See [docs/edge-runtime.md](docs/edge-runtime.md).
+- **Mixed graphs: the HTTP remote executor.** `createHttpRemoteExecutor({
+  baseUrl, fetch?, headers?, confirm? })` in `tongflow/engine` runs a
+  workflow's `runtime: python` nodes on a TongFlow backend, so the browser
+  engine runs edge nodes locally and server nodes remotely in one graph. Each
+  call posts the materialized prompt to a new `POST /api/engine/invoke`
+  endpoint, reads progress and the raw output (assets as `bytesBase64`, kept
+  in the browser store) from its SSE stream, and posts
+  `/api/engine/invoke/stop` on abort. Studio (`/tongflow/p/:pid/api/engine/…`,
+  inline-output runs that write nothing to the project) and the Next app
+  (`executePlugin`, nothing written to the tasks table) both serve it behind
+  their existing auth. Studio's billing checkpoint applies: a paid plugin is
+  refused with `needs_confirmation` until the user agrees. Browser plugins are
+  refused with 400. See
+  [docs/edge-runtime.md](docs/edge-runtime.md#mixed-graphs--remote-executor).
+- **Branch fault tolerance and run control in the browser engine.**
+  `runWorkflow` takes `failurePolicy: "abort" | "branch"` (default `abort`,
+  Python's semantics); under `branch` a failed node only skips its downstream
+  closure (`node_skipped`, reason "upstream failed") and unrelated branches
+  keep running. Runs can now end `partial`. A `createRunController()` passed
+  as `controller` pauses and resumes a run (`workflow_paused` /
+  `workflow_resumed`), skips a node before or while it runs (with its
+  downstream), and replaces a node's implementation before it starts or
+  after it finished or failed, rerunning it and its stale downstream.
+  TypeScript only for now: the new conformance fixtures are flagged
+  `"engines": ["ts"]` and the Python engine follows later. See
+  [docs/edge-runtime.md](docs/edge-runtime.md#fault-tolerance-and-run-control).
+- **Canvas adapter for the browser engine (`tongflow/engine/canvas`).**
+  `createEngineCanvasRunner({ executor, store, ... })` is a canvas
+  `workflowRunner` on the engine (failure policy `branch` by default) that
+  exposes the run controller as `controls`. The canvas runner contract gains
+  `node-skipped`, `run-paused` / `run-resumed` and optional `controls`: a
+  skipped node shows a grey "Skipped" state, and with controls the canvas
+  shows Pause / Resume next to Stop and "Skip" / "Replace implementation" in a
+  node's menu during a run. Hosts without a runner are unchanged.
+
+### Fixed
+
+- **Engines: stored outputs keep the producer's filename.** An output asset
+  carrying `bytesBase64` and a `filename` was stored under a random key
+  (`opfs://<id>.<ext>`, `mem://<id>`, `<out_dir>/<id>.<ext>`), and a
+  downstream Asset input, whose `filename` comes from the key's last path
+  segment, received the id: `page1-r03-table.png` from `layout-detect`
+  reached `table-recognize` as `3f2a….png`, its label lost. Store keys now end
+  in the sanitized original name: `opfs://<id>/<name>` (one OPFS directory
+  per output), `mem://<id>/<name>` and, in the Python `DiskStore`,
+  `<out_dir>/<id>/<name>`. Path separators, control characters, spaces and
+  `? # % : * " < > |` become `_`, a name without an extension gets one from
+  the mime, and names are capped at 120 UTF-8 bytes (`storeKeyName` /
+  `store_key_name`). Both engines key the same way; outputs without a
+  `filename` keep the old key form, and old keys still resolve. The
+  `asset-roundtrip` and `expand-each-assets` fixtures now check the names a
+  consumer receives. See
+  [docs/edge-runtime.md](docs/edge-runtime.md#asset-store-keys).
+- **Browser engine: the `branch` policy and user skips no longer over-skip
+  collectors.** A node downstream of a failed or skipped one is now skipped
+  only when a required non-collect input loses its value, the fan-out
+  (`batchField`) input misses a producer, an ordering-only dependency is
+  down, or every producer of a required collect input (`collectAll` / ABI
+  array) failed or was skipped. Otherwise it runs, its collect inputs holding
+  the values that were produced: a `chunk-text` fed by several optional
+  producers keeps chunking, embedding and writing when one of them fails.
+  `abort` is unchanged. TypeScript only, like the rest of the policy (new
+  fixtures `branch-collect-partial-producers` and
+  `branch-collect-all-producers-failed`). See
+  [docs/edge-runtime.md](docs/edge-runtime.md#fault-tolerance-and-run-control).
+- **Canvas: "Replace implementation" lists the current plugin's models.**
+  Besides the slot's other plugins, the submenu offers the other models of
+  the current plugin's slot entry (e.g. an edge plugin's manifest
+  `slots[].models`) as "模型：…", with the current one checked; picking one
+  calls `replaceImplementation(nodeId, {pluginId, model})` and sets the
+  node's `pluginModel`.
+- **Python engine: advanced params reach the plugin again.** The batch loop in
+  `run_workflow` reused the `params` name, so a node's `TONGFLOW_SLOT_PARAMS`
+  values were replaced by its business inputs under `_params`.
+
+### Removed
+
+- **The desktop app (Pake shell) is discontinued.** No more macOS / Windows
+  installers are built, and `desktop/` and the desktop release workflow are
+  gone. Use the web app at [app.tongflow.com](https://app.tongflow.com), or
+  self-host Studio or the Docker image (`ghcr.io/tong-io/tongflow`); see
+  [docs/developers.md](docs/developers.md). Installers up to v0.3.6 stay on
+  the Releases page, unmaintained. Each `v*` tag still gets a GitHub Release,
+  with its CHANGELOG section as the notes.
+
 ## [1.0.0] - 2026-11-12
 
 TongFlow 1.0 is a brand upgrade. TongFlow is now the **Agent-Human-Friendly,

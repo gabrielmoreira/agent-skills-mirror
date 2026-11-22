@@ -4,10 +4,76 @@ const fs = require("node:fs")
 const path = require("node:path")
 const { spawnSync } = require("node:child_process")
 
+const CURRENT_AGENTS_VERSION = 45
+
+function readSentinel(root) {
+  const file = path.join(root, ".story-deployed")
+  if (!fs.existsSync(file)) return null
+  let text = ""
+  try {
+    text = fs.readFileSync(file, "utf8")
+  } catch {
+    return {}
+  }
+  const fields = {}
+  for (const rawLine of text.split(/\r?\n/)) {
+    const idx = rawLine.indexOf(":")
+    if (idx <= 0) continue
+    const key = rawLine.slice(0, idx).trim()
+    if (!key || Object.prototype.hasOwnProperty.call(fields, key)) continue
+    let value = rawLine.slice(idx + 1).trim()
+    if (value.length >= 2 && ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'")))) {
+      value = value.slice(1, -1).trim()
+    }
+    fields[key] = value
+  }
+  return fields
+}
+
+function agentsVersionNotice(root, options = {}) {
+  const sentinel = options.sentinel !== undefined ? options.sentinel : readSentinel(root)
+  if (sentinel === null) return ""
+  const setupCmd = options.setupCommand || "/story-setup"
+  const versionRaw = sentinel.agents_version || ""
+  if (!/^[0-9]+$/.test(versionRaw)) {
+    return `[WARN] .story-deployed 缺少数字 agents_version。重新运行 ${setupCmd}。`
+  }
+  const version = Number.parseInt(versionRaw, 10)
+  if (version < CURRENT_AGENTS_VERSION) {
+    return `[WARN] story-setup agents_version=${version} 低于 v${CURRENT_AGENTS_VERSION}。重新运行 ${setupCmd} 刷新 hooks、agents 和 references（部署后需新开会话）。`
+  }
+  if (version > CURRENT_AGENTS_VERSION) {
+    return `[WARN] story-setup agents_version=${version} 高于本 hook 支持的 v${CURRENT_AGENTS_VERSION}。不要降级覆盖；请先更新 oh-story-claudecode。`
+  }
+  return ""
+}
+
+function realpathNative(value) {
+  return typeof fs.realpathSync.native === "function"
+    ? fs.realpathSync.native(value)
+    : fs.realpathSync(value)
+}
+
+function canonicalPath(value) {
+  let cur = path.resolve(value)
+  const tail = []
+  while (true) {
+    try {
+      const real = realpathNative(cur)
+      return tail.length ? path.join(real, ...tail.reverse()) : real
+    } catch {
+      const parent = path.dirname(cur)
+      if (parent === cur) return path.resolve(value)
+      tail.push(path.basename(cur))
+      cur = parent
+    }
+  }
+}
+
 function existingDir(value) {
   if (typeof value !== "string" || !value.trim()) return null
   try {
-    const resolved = fs.realpathSync(path.resolve(value))
+    const resolved = realpathNative(path.resolve(value))
     return fs.statSync(resolved).isDirectory() ? resolved : null
   } catch {
     return null
@@ -16,8 +82,13 @@ function existingDir(value) {
 
 function safeRelative(root, target) {
   try {
+    const isInsideRel = (rel) =>
+      Boolean(rel) && rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel)
     const rel = path.relative(path.resolve(root), path.resolve(target))
-    return rel && !rel.startsWith("..") ? rel.split(path.sep).join("/") : String(target)
+    if (isInsideRel(rel)) return rel.split(path.sep).join("/")
+    const canonRel = path.relative(canonicalPath(root), canonicalPath(target))
+    if (isInsideRel(canonRel)) return canonRel.split(path.sep).join("/")
+    return String(target)
   } catch {
     return String(target)
   }
@@ -25,7 +96,9 @@ function safeRelative(root, target) {
 
 function resolveTarget(root, target, base = root) {
   const normalized = String(target || "").replace(/\\/g, "/")
-  return path.isAbsolute(normalized) ? path.resolve(normalized) : path.resolve(base || root, normalized)
+  if (path.isAbsolute(normalized)) return path.resolve(normalized)
+  if (/^[A-Za-z]:\//.test(normalized)) return "/" + path.win32.normalize(normalized).replace(/\\/g, "/")
+  return path.resolve(base || root, normalized)
 }
 
 function firstLine(file) {
@@ -109,7 +182,7 @@ function trackingCheckpointIssue(book, requireState = false, expectedLastCommitt
   const state = path.join(book, "追踪", "_tracking-state.json")
   if (!fs.existsSync(state)) {
     return requireState
-      ? `追踪/_tracking-state.json 缺失；已有正文项目走 /story-import 的「旧追踪项目迁移」重建追踪（不必重跑全书拆解），新书先用 tracking_commit.py init 初始化`
+      ? `追踪/_tracking-state.json 缺失；已有正文项目走 /story-import 的「旧追踪项目迁移」重建追踪（不必重跑全书拆解），新书先用 tracking_commit.js init 初始化`
       : null
   }
   let document
@@ -170,7 +243,7 @@ function continuityFindings(root) {
         const contextTime = fs.statSync(context).mtimeMs
         if (newest > contextTime + 1000) {
           const latest = chapters.reduce((left, right) => fs.statSync(left).mtimeMs > fs.statSync(right).mtimeMs ? left : right)
-          messages.push(`[continuity] ${safeRelative(root, book)}：正文已更新到「${path.basename(latest)}」但续写状态卡更早——为该章提交 tracking_commit.py 事务、check 通过后再续写，禁止分别手改 上下文.md/伏笔.md。`)
+          messages.push(`[continuity] ${safeRelative(root, book)}：正文已更新到「${path.basename(latest)}」但续写状态卡更早——为该章提交 tracking_commit.js 事务、check 通过后再续写，禁止分别手改 上下文.md/伏笔.md。`)
         }
       } catch {}
     }
@@ -180,7 +253,7 @@ function continuityFindings(root) {
       try {
         const contextSize = fs.statSync(context).size
         if (contextSize > 12288) {
-          messages.push(`[continuity] ${safeRelative(root, book)}：追踪/上下文.md 已 ${contextSize} 字节，超出续写状态卡预算 12288 字节——提交一份 mode=revision 事务让 tracking_commit.py 整份重建，不要手改也不要继续追加。`)
+          messages.push(`[continuity] ${safeRelative(root, book)}：追踪/上下文.md 已 ${contextSize} 字节，超出续写状态卡预算 12288 字节——提交一份 mode=revision 事务让 tracking_commit.js 整份重建，不要手改也不要继续追加。`)
         }
       } catch {}
     }
@@ -646,11 +719,11 @@ function extractPatchTargets(patchText) {
   return targets
 }
 
-// 未展开的 shell 变量：$VAR / ${VAR} / $(cmd)。与 codex UNEXPANDED_SHELL_VAR 同式。
+// 未展开的 shell 变量：$VAR / ${VAR} / $(cmd)。
 const UNEXPANDED_SHELL_VAR = /\$(\{[A-Za-z_][A-Za-z0-9_]*\}|[A-Za-z_][A-Za-z0-9_]*|\()/
 
 // 「去味:跳过」豁免标记：文件首 6 行内的 `<!-- 去味:跳过 -->`，冒号全角半角都认，注释内可有
-// 空格/Tab；裸写不在注释里的不算。codex py _DESLOP_SKIP_MARKER、bash guard、storyctl DESLOP_SKIP 同一语法。
+// 空格/Tab；裸写不在注释里的不算。与 storyctl.js DESLOP_SKIP 同一语法（由 test-story-hook-core.mjs 校验）。
 const DESLOP_SKIP_MARKER = /<!--[ \t]*去味[ \t]*(：|:)[ \t]*跳过[ \t]*-->/
 function hasDeslopSkipMarker(text) {
   return DESLOP_SKIP_MARKER.test(text.split(/\r?\n/).slice(0, 6).join("\n"))
@@ -661,8 +734,7 @@ function hasDeslopSkipMarker(text) {
 // （`## 核心事件：…` 这种把内容写在标题行上的细纲是写了东西的）。只量写没写东西，
 // 不查 v0.8 细纲字段——旧书的细纲格式各异，照样放行。读不了（权限/是目录）或不是合法 UTF-8
 // （GBK 等旧编码，各端解码计数口径不同）都按非空放行（宁可漏拦）。
-// codex py _outline_is_empty 与 guard-outline-before-prose.sh outline_is_empty 同口径，
-// 由 test-prose-net-parity.sh C/D 段锁 parity。
+// 五端共用本核，边界行为由 scripts/test-story-hook-core.mjs 覆盖。
 const OUTLINE_MIN_CHARS = 30
 function outlineIsEmpty(file) {
   let text
@@ -735,7 +807,7 @@ function proseBlockReason(root, absolute) {
   if (exists) return null
   // 欠账门（无状态）：写第 N 章（首建）前，上一章有未清毒句式且未标「去味:跳过」豁免时先清再写。
   // 判据现算自上一章文件本身，不落任何状态文件；找不到上一章/读取失败一律放行（宁可漏拦不可误伤）。
-  // js↔py 文案由 check-hook-regex-sync.sh 锁同步，判定由 test-prose-net-parity.sh Part E 锁 parity。
+  // 五端共用本核，欠账门判定与豁免标记由 scripts/test-story-hook-core.mjs 覆盖。
   const prevNum = Number(chapter) - 1
   if (prevNum >= 1) {
     let prevFile = null
@@ -801,9 +873,8 @@ function skippableLine(line) {
 // 线性扫描、量词有界，无回溯灾难。台词/弹幕/系统播报不算：逐行把成对引号段等长
 // 问号占位（占位天然截断各规则的字符类，规则不会跨引号拼出假命中；见
 // maskQuotedSpans 为何用问号而不是句号），占位后仍残留引号字符（跨行对话/未闭合）
-// 的行整行跳过。js↔py 同构实现（codex
-// story_codex_hook.py）由 scripts/check-hook-regex-sync.sh（常量表逐字锁）与
-// scripts/test-prose-net-parity.sh（fixture 逐字 diff）锁 parity，文案以本核为准。
+// 的行整行跳过。五端共用本核，与 check-ai-patterns.js 的 6 条毒句式全量 parity 由
+// scripts/test-story-hook-core.mjs 守卫，文案以本核为准。
 // 单引号须成对；词内撇号（don't、O’Connor）不作为开闭引号。
 const TOXIC_QUOTE_SPANS = [/「[^」]*」/g, /『[^』]*』/g, /【[^】]*】/g, /“[^”]*”/g, /(?<![A-Za-z0-9_])‘(?:[^’]|(?<=[A-Za-z0-9_])’(?=[A-Za-z0-9_]))*(?!(?<=[A-Za-z0-9_])’[A-Za-z0-9_])’/g, /"[^"]*"/g, /(?<![A-Za-z0-9_])'(?:[^']|(?<=[A-Za-z0-9_])'(?=[A-Za-z0-9_]))*(?!(?<=[A-Za-z0-9_])'[A-Za-z0-9_])'/g]
 const TOXIC_QUOTE_CHARS = new Set(Array.from("「」『』【】“”‘’\"'"))
@@ -938,18 +1009,18 @@ function maskStyleText(text, whitelist) {
 
 // 毒句式末行的完整复扫指引：长篇分章正文（{书}/正文/第N章*.md）指 storyctl chapter check——长篇写作
 // 流程只认这一个检查入口；其余（短篇 正文.md、调用方没给路径）指 check-ai-patterns.js。
-// codex py toxic_rescan_hint 同文案，由 test-prose-net-parity.sh C 段锁 parity。
+// 五端共用本核，路径分流由 scripts/test-story-hook-core.mjs 覆盖。
 function toxicRescanHint(absolute) {
   const match = absolute ? path.basename(absolute).match(/^第0*(\d+)章.*\.md$/) : null
   if (match && path.basename(path.dirname(absolute)) === "正文") {
-    return `完整检查：{PYTHON} <story-long-write>/scripts/storyctl.py chapter check --project <书目录> --chapter ${match[1]}`
+    return `完整检查：node <story-long-write>/scripts/storyctl.js chapter check --project <书目录> --chapter ${match[1]}`
   }
   return "完整扫描：node <skill>/scripts/check-ai-patterns.js --check <正文文件>"
 }
 
 // HTML 注释（如 `<!-- 去味:跳过 -->`、作者备注）是元信息不是正文，与 check-ai-patterns.js scanDocument
 // 同规则：注释段（含 `<!--`、`-->`）换成等长（按码点）空格，可跨行；到文末都没闭合的 `<!--` 不算注释，
-// 只抹掉这四个字符、后面照常当正文（漏写 `-->` 不能把后面整章藏起来）。codex py _mask_html_comment_lines 同构。
+// 只抹掉这四个字符、后面照常当正文（漏写 `-->` 不能把后面整章藏起来）。
 function maskHtmlCommentLines(lines) {
   const unclosed = new Set()
   for (;;) {
@@ -1138,7 +1209,11 @@ function proseAfterWrite(root, absolute) {
     const bytes = fs.statSync(absolute).size
     if (bytes < 200) findings.push(`【落盘】正文仅 ${bytes} 字节，疑似未写完/落盘失败（quota/超时中断？），请核对并补写。`)
     const text = fs.readFileSync(absolute, "utf8")
-    findings.push(...proseNetFindings(text, loadStyleWhitelist(absolute), toxicRescanHint(absolute)))
+    const net = proseNetFindings(text, loadStyleWhitelist(absolute), toxicRescanHint(absolute))
+    if (net.length) {
+      findings.push("【退化/工程词/毒句式】（硬信号：截断/拒绝语/工程词→重写该段；毒句式→就地改写；命中即处理，别留给下一章）")
+      findings.push(...net)
+    }
   } catch {
     return ""
   }
@@ -1354,7 +1429,119 @@ function stagedMarkdownWarnings(root) {
   return warnings.length ? `=== Story Commit Warnings（advisory only）===\n${warnings.join("\n")}\n=== End Warnings ===` : ""
 }
 
+// 与 tracking_commit.js FORESHADOW_STATUSES 保持同步（由 test-story-hook-core.mjs 校验）。
+const FORESHADOW_NORMAL_STATUSES = new Set(["已埋", "已回收", "放弃"])
+const FORESHADOW_WARN_STATUSES = new Set(["已过期"])
+
+function countMarkdownFiles(dir) {
+  let count = 0
+  function walk(base) {
+    let entries = []
+    try { entries = fs.readdirSync(base, { withFileTypes: true }) } catch { return }
+    for (const entry of entries) {
+      const full = path.join(base, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.isFile() && entry.name.endsWith(".md")) count += 1
+    }
+  }
+  walk(dir)
+  return count
+}
+
+function analysisIncomplete(progressFile) {
+  let text = ""
+  try { text = fs.readFileSync(progressFile, "utf8") } catch { return true }
+  const match = text.match(/最终状态[：:]\s*([A-Za-z_]+)/)
+  if (!match) return true
+  return match[1] !== "completed" && match[1] !== "completed_with_errors"
+}
+
+function discoverIncompleteAnalyses(root) {
+  const libDir = path.join(root, "拆文库")
+  if (!existingDir(libDir)) return []
+  const results = []
+  function walk(base) {
+    let entries = []
+    try { entries = fs.readdirSync(base, { withFileTypes: true }) } catch { return }
+    entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    for (const entry of entries) {
+      const full = path.join(base, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.isFile() && entry.name === "_progress.md" && analysisIncomplete(full)) {
+        results.push(full)
+      }
+    }
+  }
+  walk(libDir)
+  return results
+}
+
+function hasAbnormalForeshadowing(foreshadowFile) {
+  let text = ""
+  try { text = fs.readFileSync(foreshadowFile, "utf8") } catch { return false }
+  for (const rawLine of text.split(/\r?\n/)) {
+    if (!rawLine.startsWith("|")) continue
+    if (/^\|[-:\s|]+$/.test(rawLine)) continue
+    const cols = rawLine.split("|")
+    // awk -F'|' $6 对应 split('|')[5]（第 0 段为行首 '|' 之前的空串）
+    const status = String(cols[5] || "").replace(/^[\s\u3000]+|[\s\u3000]+$/g, "")
+    if (!status || status === "状态" || /^状态\{/.test(status)) continue
+    if (FORESHADOW_WARN_STATUSES.has(status) || !FORESHADOW_NORMAL_STATUSES.has(status)) return true
+  }
+  return false
+}
+
+function detectStoryGaps(root) {
+  const books = discoverAllBooks(root)
+  if (!books.length) return ""
+  const blocks = []
+  for (const book of books) {
+    const bookName = path.basename(book)
+    const warnings = []
+    const bodyDir = path.join(book, "正文")
+    const bodyFile = path.join(book, "正文.md")
+    const settingDir = path.join(book, "设定")
+    const trackingDir = path.join(book, "追踪")
+    const outlineDir = path.join(book, "大纲")
+
+    let chapterCount = 0
+    if (existingDir(bodyDir)) chapterCount = countMarkdownFiles(bodyDir)
+    else if (fs.existsSync(bodyFile)) chapterCount = 1
+    const settingCount = existingDir(settingDir) ? countMarkdownFiles(settingDir) : 0
+    if (chapterCount > 10 && settingCount < 3) {
+      warnings.push(`[WARN] ${bookName}：正文 ${chapterCount} 章，但设定文件只有 ${settingCount} 个，建议补充设定。`)
+    }
+
+    const foreshadowFile = path.join(trackingDir, "伏笔.md")
+    if (fs.existsSync(foreshadowFile) && hasAbnormalForeshadowing(foreshadowFile)) {
+      warnings.push(`[WARN] ${bookName}：伏笔.md 中检测到过期或异常的伏笔条目，建议跑 /story-review lean 或做一次伏笔审计。`)
+    }
+
+    if (existingDir(bodyDir) || fs.existsSync(bodyFile)) {
+      if (existingDir(trackingDir) && !existingDir(outlineDir)) {
+        warnings.push(`[WARN] ${bookName}：已有 正文/ 但缺少 大纲/，建议先搭大纲。`)
+      } else if (!existingDir(trackingDir) && !fs.existsSync(path.join(book, "小节大纲.md"))) {
+        warnings.push(`[WARN] ${bookName}：已有正文但缺少 小节大纲.md，建议先搭大纲。`)
+      }
+    }
+
+    if (warnings.length) {
+      blocks.push(`检查：${bookName}\n${warnings.join("\n")}`)
+    }
+  }
+
+  for (const progressFile of discoverIncompleteAnalyses(root)) {
+    blocks.push(`[WARN] 拆文未完成：${safeRelative(root, progressFile)}，运行 /story-long-analyze 继续。`)
+  }
+  blocks.push(...continuityFindings(root))
+  if (!blocks.length) return ""
+  return `=== 写作缺口检测 ===\n${blocks.join("\n")}\n`
+}
+
 module.exports = {
+  CURRENT_AGENTS_VERSION,
+  readSentinel,
+  agentsVersionNotice,
   existingDir,
   safeRelative,
   resolveTarget,
@@ -1372,7 +1559,14 @@ module.exports = {
   proseAfterWrite,
   shellWords,
   isGitCommitCommand,
+  isCharacterSheetPath,
   stagedMarkdownWarnings,
+  FORESHADOW_NORMAL_STATUSES,
+  FORESHADOW_WARN_STATUSES,
+  DESLOP_SKIP_MARKER,
+  analysisIncomplete,
+  discoverIncompleteAnalyses,
+  detectStoryGaps,
   TERMINAL,
   QUOTE_OPENERS,
   SOFT_PATTERNS,

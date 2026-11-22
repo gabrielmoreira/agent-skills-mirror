@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ZSeven-W/openpencil` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
+Mirror of `ZSeven-W/openpencil` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ZSeven-W/openpencil` — 26 default patterns, 0 followed patterns, 4 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 4 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,10 +59,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`crates/CLAUDE.md`](crates/CLAUDE.md) |
-| 4 | ✓ | [`packages/CLAUDE.md`](packages/CLAUDE.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`crates/CLAUDE.md`](crates/CLAUDE.md) |
+| 5 | ✓ | [`packages/CLAUDE.md`](packages/CLAUDE.md) |
+| 6 | ✓ | [`packages/op-codex/AGENTS.md`](packages/op-codex/AGENTS.md) |
+| 7 | ✓ | [`packages/op-codex/plugins/openpencil/skills/openpencil-design/SKILL.md`](packages/op-codex/plugins/openpencil/skills/openpencil-design/SKILL.md) |
+| 8 | ✓ | [`packages/op-codex/plugins/openpencil/skills/openpencil-setup/SKILL.md`](packages/op-codex/plugins/openpencil/skills/openpencil-setup/SKILL.md) |
+| 9 | ✓ | [`packages/op-doubao/AGENTS.md`](packages/op-doubao/AGENTS.md) |
+| 10 | ✓ | [`packages/op-doubao/plugins/openpencil/skills/openpencil-design/SKILL.md`](packages/op-doubao/plugins/openpencil/skills/openpencil-design/SKILL.md) |
+| 11 | ✓ | [`packages/op-doubao/plugins/openpencil/skills/openpencil-setup/SKILL.md`](packages/op-doubao/plugins/openpencil/skills/openpencil-setup/SKILL.md) |
+| 12 | ✓ | [`packages/op-qoder/AGENTS.md`](packages/op-qoder/AGENTS.md) |
+| 13 | ✓ | [`packages/op-qoder/plugins/openpencil/skills/openpencil-design/SKILL.md`](packages/op-qoder/plugins/openpencil/skills/openpencil-design/SKILL.md) |
+| 14 | ✓ | [`packages/op-qoder/plugins/openpencil/skills/openpencil-setup/SKILL.md`](packages/op-qoder/plugins/openpencil/skills/openpencil-setup/SKILL.md) |
+| 15 | ✓ | [`packages/op-qwenwork/AGENTS.md`](packages/op-qwenwork/AGENTS.md) |
+| 16 | ✓ | [`packages/op-qwenwork/plugins/openpencil/skills/openpencil-design/SKILL.md`](packages/op-qwenwork/plugins/openpencil/skills/openpencil-design/SKILL.md) |
+| 17 | ✓ | [`packages/op-qwenwork/plugins/openpencil/skills/openpencil-setup/SKILL.md`](packages/op-qwenwork/plugins/openpencil/skills/openpencil-setup/SKILL.md) |
+| 18 | ✓ | [`packages/op-workbuddy/AGENTS.md`](packages/op-workbuddy/AGENTS.md) |
+| 19 | ✓ | [`packages/op-workbuddy/plugins/openpencil/skills/openpencil-design/SKILL.md`](packages/op-workbuddy/plugins/openpencil/skills/openpencil-design/SKILL.md) |
+| 20 | ✓ | [`packages/op-workbuddy/plugins/openpencil/skills/openpencil-setup/SKILL.md`](packages/op-workbuddy/plugins/openpencil/skills/openpencil-setup/SKILL.md) |
 
 ---
 

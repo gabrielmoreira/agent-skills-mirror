@@ -1,0 +1,1 @@
+cache/repos/github.com/netdata@netdata/src/go/plugin/dem/collector/rum/integrations/real_user_monitoring.md

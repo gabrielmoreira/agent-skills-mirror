@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agents-universe/agents-universe` — 26 default patterns, 0 followed patterns, 66 file(s) materialized.
+Mirror of `agents-universe/agents-universe` — 26 default patterns, 0 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agents-universe/agents-universe` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 66 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -108,23 +108,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 47 | ✓ | [`agents/skills/screening/email-intake.md`](agents/skills/screening/email-intake.md) |
 | 48 | ✓ | [`agents/skills/screening/resume-screening.md`](agents/skills/screening/resume-screening.md) |
 | 49 | ✓ | [`agents/skills/security/finding-validation.md`](agents/skills/security/finding-validation.md) |
-| 50 | ✓ | [`agents/skills/security/pentest-report-writer.md`](agents/skills/security/pentest-report-writer.md) |
-| 51 | ✓ | [`agents/skills/security/pentest-scope-guard.md`](agents/skills/security/pentest-scope-guard.md) |
-| 52 | ✓ | [`agents/skills/security/pentest-toolchain.md`](agents/skills/security/pentest-toolchain.md) |
-| 53 | ✓ | [`agents/skills/security/recon-and-attack-surface.md`](agents/skills/security/recon-and-attack-surface.md) |
-| 54 | ✓ | [`agents/skills/security/static-code-audit.md`](agents/skills/security/static-code-audit.md) |
-| 55 | ✓ | [`agents/skills/security/web-and-api-testing.md`](agents/skills/security/web-and-api-testing.md) |
-| 56 | ✓ | [`agents/skills/support/customer-reply.md`](agents/skills/support/customer-reply.md) |
-| 57 | ✓ | [`agents/skills/support/escalation.md`](agents/skills/support/escalation.md) |
-| 58 | ✓ | [`agents/skills/testing/jira-test-case-manager.md`](agents/skills/testing/jira-test-case-manager.md) |
-| 59 | ✓ | [`agents/skills/testing/release-regression-manager.md`](agents/skills/testing/release-regression-manager.md) |
-| 60 | ✓ | [`agents/skills/testing/screenshot-annotator.md`](agents/skills/testing/screenshot-annotator.md) |
-| 61 | ✓ | [`agents/skills/testing/system-test-planner.md`](agents/skills/testing/system-test-planner.md) |
-| 62 | ✓ | [`agents/skills/testing/test-data-setup.md`](agents/skills/testing/test-data-setup.md) |
-| 63 | ✓ | [`agents/skills/testing/test-designer.md`](agents/skills/testing/test-designer.md) |
-| 64 | ✓ | [`agents/tech-lead.agent.md`](agents/tech-lead.agent.md) |
-| 65 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 66 | ✓ | [`packages/web/CLAUDE.md`](packages/web/CLAUDE.md) |
+| 50 | ✓ | [`agents/skills/security/pentest-report-pdf.md`](agents/skills/security/pentest-report-pdf.md) |
+| 51 | ✓ | [`agents/skills/security/pentest-report-writer.md`](agents/skills/security/pentest-report-writer.md) |
+| 52 | ✓ | [`agents/skills/security/pentest-scope-guard.md`](agents/skills/security/pentest-scope-guard.md) |
+| 53 | ✓ | [`agents/skills/security/pentest-toolchain.md`](agents/skills/security/pentest-toolchain.md) |
+| 54 | ✓ | [`agents/skills/security/recon-and-attack-surface.md`](agents/skills/security/recon-and-attack-surface.md) |
+| 55 | ✓ | [`agents/skills/security/static-code-audit.md`](agents/skills/security/static-code-audit.md) |
+| 56 | ✓ | [`agents/skills/security/web-and-api-testing.md`](agents/skills/security/web-and-api-testing.md) |
+| 57 | ✓ | [`agents/skills/support/customer-reply.md`](agents/skills/support/customer-reply.md) |
+| 58 | ✓ | [`agents/skills/support/escalation.md`](agents/skills/support/escalation.md) |
+| 59 | ✓ | [`agents/skills/testing/jira-test-case-manager.md`](agents/skills/testing/jira-test-case-manager.md) |
+| 60 | ✓ | [`agents/skills/testing/release-regression-manager.md`](agents/skills/testing/release-regression-manager.md) |
+| 61 | ✓ | [`agents/skills/testing/screenshot-annotator.md`](agents/skills/testing/screenshot-annotator.md) |
+| 62 | ✓ | [`agents/skills/testing/system-test-planner.md`](agents/skills/testing/system-test-planner.md) |
+| 63 | ✓ | [`agents/skills/testing/test-data-setup.md`](agents/skills/testing/test-data-setup.md) |
+| 64 | ✓ | [`agents/skills/testing/test-designer.md`](agents/skills/testing/test-designer.md) |
+| 65 | ✓ | [`agents/tech-lead.agent.md`](agents/tech-lead.agent.md) |
+| 66 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 67 | ✓ | [`packages/web/CLAUDE.md`](packages/web/CLAUDE.md) |
 
 ---
 

@@ -31,7 +31,7 @@ Key options:
 
 | Option               | Description                                                                                                                                                                                                                                                                                                                                                                         |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `engine`             | `'claude'` (default), `'codex'`, `'codex-app'`, `'agy'`, `'grok'`, `'opencode'`, `'acp'` (with `acpAgent`), or `'custom'` (with `customEngine`) — see [Multi-Engine](./multi-engine.md)                                                                                                                                                                                             |
+| `engine`             | `'claude'`, `'codex'`, `'codex-app'`, `'agy'`, `'grok'`, `'opencode'`, `'acp'` (with `acpAgent`), or `'custom'` (with `customEngine`); omitted, the configured default engine (Claude Code out of the box; see [Defaults](#defaults)) — see [Multi-Engine](./multi-engine.md)                                                                                                       |
 | `model`              | Model alias (`fable`, `opus`, `sonnet`, `haiku`, `agy-pro`, `agy-flash`, `grok`) or full name. A non-Claude model on the `claude` engine goes through the [multi-model proxy](#multi-model-proxy)                                                                                                                                                                                   |
 | `permissionMode`     | `acceptEdits` (default), `bypassPermissions`, `plan`, `auto`, `manual`, `dontAsk` (`default` = legacy alias for `manual`)                                                                                                                                                                                                                                                           |
 | `effort`             | `low`, `medium`, `high`, `xhigh`, `max`, `ultra`, `auto` (default) — each engine clamps to its own ladder (see [Multi-Engine](./multi-engine.md))                                                                                                                                                                                                                                   |
@@ -39,7 +39,7 @@ Key options:
 | `maxBudgetUsd`       | Spend cap in USD, checked before every send on every engine; once spend reaches it, further sends are refused                                                                                                                                                                                                                                                                       |
 | `bare`               | Claude Code: skip hooks, LSP, auto-memory, CLAUDE.md                                                                                                                                                                                                                                                                                                                                |
 | `worktree`           | Claude Code: run in an isolated git worktree                                                                                                                                                                                                                                                                                                                                        |
-| `appendSystemPrompt` | Append custom instructions to the system prompt. Claude Code and Grok take it natively; Codex, Antigravity and OpenCode have no such flag and receive it at the top of the first message of a conversation, as does `codex-app` on a new thread and an `acp` session on a new session                                                                                               |
+| `appendSystemPrompt` | Append custom instructions to the system prompt. Claude Code and Grok take it natively, and `codex-app` as the thread's developer instructions; Codex, Antigravity and OpenCode have no such flag and receive it at the top of the first message of a conversation, as does an `acp` session on a new session                                                                       |
 
 ### Sending Messages
 
@@ -84,7 +84,7 @@ await manager.startSession({
 });
 ```
 
-`resumeSessionId` is the id the engine itself uses: a Claude Code session id, a Codex or `codex-app` thread id, an Antigravity conversation id, a Grok or OpenCode session id, an ACP agent's session id, or a custom engine's id when its config maps a resume flag. `forkSession` becomes `--fork-session` on Claude Code and Grok; it is a `SessionManager` option and not a `session_start` tool parameter.
+`resumeSessionId` is the id the engine itself uses: a Claude Code session id, a Codex or `codex-app` thread id, an Antigravity conversation id, a Grok or OpenCode session id, an ACP agent's session id, or a custom engine's id when its config maps a resume flag. `forkSession` becomes `--fork-session` on Claude Code and Grok, `codex exec fork` on Codex, `thread/fork` on `codex-app` and `--fork` on OpenCode; it is a `SessionManager` option and not a `session_start` tool parameter.
 
 > `claude continue/respawn/stop/logs` are not headless subcommands — session continuation is via `resumeSessionId`/`forkSession`. Use the `claude_agents_list` tool (`claude agents --json`) to enumerate Claude Code background agent sessions.
 
@@ -157,7 +157,7 @@ Code session. Read the outcome by sending a follow-up once the workflow has had 
 
 ### Codex app-server turn control (`engine: 'codex-app'`)
 
-Mid-turn and thread control via the Codex app-server v2 RPCs, surfaced as tools: `codex_interrupt` (cancel the in-flight turn), `codex_steer` (add input without restarting), `codex_fork` (branch the thread), `codex_rollback` (drop the last N turns), `codex_models` (list models + supported reasoning efforts), `codex_thread_list` (list the threads the session can see).
+Mid-turn and thread control via the Codex app-server v2 RPCs, surfaced as tools: `codex_interrupt` (cancel the in-flight turn), `codex_steer` (add input without restarting), `codex_fork` (branch the thread), `codex_rollback` (drop the last N turns from the conversation, not from the files), `codex_models` (list models + supported reasoning efforts), `codex_thread_list` (list the threads the session can see).
 
 The same engine carries Codex's `/goal`: set and manage it on a session with the `codex_goal_*` tools, or run it as a checked workflow — goal, then verify, then repair on the same thread — with the `goal` node and `clawo goal` ([workflow.md](./workflow.md#goal)).
 
@@ -166,6 +166,27 @@ The same engine carries Codex's `/goal`: set and manage it on a session with the
 `fanout_start` runs one task across N engine/model agents in parallel and collects their answers (optional synthesis) — the best-of-N / diverse-perspective primitive. Unlike Council, no rounds/votes/worktrees; use Council for isolated parallel edits. See [tools.md](./tools.md#fanout_start).
 
 Each agent is a session and counts against `maxConcurrentSessions`. Fan-out and Council run no more agents at once than there are free slots when they start, and the rest wait for an agent to finish. When no slot is free at all, the agents fail on the cap rather than wait for sessions they do not own. On a memory-constrained host, the cap is the knob that bounds how many engine processes run at once. An aborted fan-out starts none of the agents still waiting.
+
+## Defaults
+
+What a caller leaves out of `session_start`, every entry point alike — the CLI, the MCP tools, HTTP, workflow
+nodes — comes from `~/.claw-orchestrator/config.json` (`CLAWO_CONFIG` to move it), which `clawo config`
+reads and writes:
+
+```json
+{
+  "defaults": { "engine": "codex", "effort": "high" },
+  "engines": { "codex": { "model": "gpt-6.2-sol" }, "claude": { "model": "opus", "strictMcpConfig": true } }
+}
+```
+
+`defaults.engine` is the engine a session runs on when it names none: `claude` without a file. Any other
+`session_start` field can be a default for every engine (`defaults`) or for one (`engines.<engine>`). A field
+comes from, in order: the caller; for a name restarted from the resume registry, what it ran with;
+`engines.<its engine>`; `defaults`; the server's built-in defaults (`defaultModel`, `defaultPermissionMode`,
+`defaultEffort`). A general `defaults.model` goes only to an engine that runs it. A key a caller passes as
+`undefined` keeps the engine's own default rather than the file's. The server reads the file on each session
+start, so a change applies without a restart; unknown fields and values are ignored with a warning.
 
 ## Runtime Operations
 
@@ -227,6 +248,8 @@ has been billed for in total, which only ever grows.
 
 `compactSession()` runs `/compact` (with the optional summary) on `claude` and a
 persistent `custom` engine, and starts the thread's own compaction on `codex-app`.
+A `claude` session started with `disableSlashCommands` refuses it with an error,
+since `/compact` would reach the model as text.
 It is a no-op on the one-shot engines whose CLI has no compaction command (`codex`,
 `agy`, `grok`, `opencode`), which log a warning the first time it is called, and a
 silent no-op on `acp` agents, which manage their own context, and on one-shot

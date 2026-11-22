@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `division-labs/facet` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `division-labs/facet` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `division-labs/facet` — 26 default patterns, 0 followed patterns, 8 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,7 +66,6 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`.github/skills/technical-perception/research_template.md`](.github/skills/technical-perception/research_template.md) |
 | 6 | ✓ | [`.github/skills/technical-perception/SKILL.md`](.github/skills/technical-perception/SKILL.md) |
 | 7 | ✓ | [`.github/skills/verification-auditing/SKILL.md`](.github/skills/verification-auditing/SKILL.md) |
-| 8 | ✓ | [`examples/mandelbrot_set/RESEARCH.md`](examples/mandelbrot_set/RESEARCH.md) |
 
 ---
 

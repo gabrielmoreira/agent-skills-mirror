@@ -4,7 +4,7 @@ TongFlow is the Agent-Human-Friendly, Modality-First, Enterprise-Level GenAI Wor
 
 - [Concepts](#concepts)
 - [Run from source](#run-from-source) · [Run with Docker](#run-with-docker) · [Self-host setup](#self-host-setup-plugins--credentials)
-- [Try it online and the desktop app](#try-it-online-and-the-desktop-app)
+- [Try it online](#try-it-online)
 - [Capabilities](#capabilities)
 - [Official plugins](#official-plugins) · [Custom plugins](#custom-plugins)
 - [Use it inside an agent](#use-it-inside-an-agent)
@@ -89,26 +89,11 @@ Open **Settings** (the gear icon, top-right) and add the environment variables y
 
 Run the preloaded example node by node, or switch to Execute Mode and hit the run button to run the whole thing in one click.
 
-## Try it online and the desktop app
+## Try it online
 
 [app.tongflow.com](https://app.tongflow.com) runs TongFlow in a browser: sign in, connect your own model API keys or Modal account, and build. It is for evaluation only, with no guarantees. It is free for 7 days. To keep using it after that, you subscribe inside the product.
 
-The desktop app is a lightweight shell around the same page (see [desktop/README.md](../desktop/README.md)):
-
-- **macOS (Universal — Apple Silicon & Intel):** [TongFlow-mac-universal.dmg](https://github.com/tong-io/tongflow/releases/latest/download/TongFlow-mac-universal.dmg)
-- **Windows:** [TongFlow-win-x64.msi](https://github.com/tong-io/tongflow/releases/latest/download/TongFlow-win-x64.msi)
-
-All builds are on the [Releases](https://github.com/tong-io/tongflow/releases/latest) page.
-
-> **macOS:** the builds are not yet notarized with Apple, so Gatekeeper blocks the first launch ("TongFlow is damaged and can't be opened"). After moving the app to Applications, clear the quarantine flag once:
->
-> ```bash
-> xattr -cr /Applications/TongFlow.app
-> ```
->
-> Download from this page directly — installers passed through chat apps (e.g. WeChat) may be renamed or re-flagged.
-
-For a fully local, account-free TongFlow, self-host it (above). The desktop app up to v0.1.13 bundled a local runtime; those installers remain on the [Releases](https://github.com/tong-io/tongflow/releases) page.
+There is no desktop app: it was discontinued in 1.1.0. Use the web app, or self-host TongFlow (above) for a fully local, account-free setup, with Studio (`npx -y tongflow-studio serve`) or the Docker image (`ghcr.io/tong-io/tongflow`). Old desktop installers (≤ v0.3.6) remain on the [Releases](https://github.com/tong-io/tongflow/releases) page but are no longer maintained.
 
 ## Capabilities
 
@@ -135,6 +120,7 @@ Each node below is a capability from the ABI. People meet three actions on the c
 #### Text
 
 - ✅ **Generate / rewrite**: create or edit copy from a prompt.
+- ✅ **Language detection**: ISO 639-1 code of a text's language.
 
 #### Image
 
@@ -146,6 +132,10 @@ Each node below is a capability from the ABI. People meet three actions on the c
 - ✅ **Body-part segmentation**: 29-class human parsing overlay.
 - ✅ **Surface normals**: per-pixel normal map — human-centric or full scene.
 - ✅ **Matting**: cut the human or salient foreground out as a transparent PNG.
+- ✅ **Orientation correction**: rotate a scanned or photographed page upright.
+- ✅ **Image OCR**: recognize the text in an image.
+- ✅ **Table recognition**: a table image → HTML table structure.
+- ✅ **Object detection**: classes, boxes and scores as JSON.
 
 #### Video
 
@@ -177,6 +167,8 @@ Each node below is a capability from the ABI. People meet three actions on the c
 - ✅ **Voice / timbre replacement**: re-voice speech or singing in the timbre of a reference clip.
 - ✅ **Multi-track / vocal-accompaniment separation**: isolate vocals, drums, bass, guitar, and 8 more stems.
 - ✅ **Open-vocabulary sound separation**: describe any sound in words ("dog barking") and split the audio into that sound and everything else.
+- ✅ **Who spoke when**: speaker turns (speaker, start, end) as JSON.
+- ✅ **Audio event tagging**: sound-event labels and scores as JSON.
 
 #### 3D, documents & links
 
@@ -202,6 +194,9 @@ Each node below is a capability from the ABI. People meet three actions on the c
 - ✅ **Split video & audio**: demux a video into separate video and audio tracks.
 - ✅ **Extract audio track**: pull audio into its own asset.
 - ✅ **Split long text**: break a long passage into chunks.
+- ✅ **Document → page images**: render each page of a document as an image.
+- ✅ **Layout analysis**: a page image → region list (JSON) plus one cropped image per region.
+- ✅ **Speech segmentation (VAD)**: cut audio into one clip per speech segment.
 - ✅ **Merge / tidy text blocks**: combine segments (use the auto-merge option).
 - ✅ **Filter or drop clips**: drop unwanted clips by rule or selection.
 - ✅ **Arrange & batch groups**: group and arrange text/clip batches for downstream processing.
@@ -277,6 +272,12 @@ Aggregators — one key, many third-party models across labs:
 - [tongflow-modal-unlimited-ocr](https://github.com/tong-io/tongflow-modal-unlimited-ocr) — Unlimited OCR 2 unlimited-horizon document / hundred-page PDF → text
 - [tongflow-modal-crawl4ai](https://github.com/tong-io/tongflow-modal-crawl4ai) — Crawl4AI URL / link → text
 - [tongflow-modal-scrapling](https://github.com/tong-io/tongflow-modal-scrapling) — Scrapling stealth-browser URL / link → text
+
+### Browser plugins
+
+Run inside the user's browser (a Web Worker per plugin) through the browser edge runtime: no key, no server compute, files stay on the device. Studio and the app load them same-origin and add **Run workflow** to the canvas once one is installed; see [edge-runtime.md](edge-runtime.md#hosts).
+
+- [tongflow-edge-essentials](https://github.com/tong-io/tongflow-edge-essentials) — on-device document parsing (PDF, Office, e-mail, HTML, EPUB, legacy formats), PDF page rendering, audio / first-frame extraction, language detection, OCR (PP-OCRv6), page orientation, layout, tables, shot splitting, object detection, transcription, speech segmentation, speaker turns and audio tagging; optional WebGPU nodes for image understanding, GLM-OCR and key-point extraction (large models, downloaded once after the user agrees)
 
 ## Custom plugins
 

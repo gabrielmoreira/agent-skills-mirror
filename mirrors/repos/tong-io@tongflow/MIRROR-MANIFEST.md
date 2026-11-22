@@ -58,9 +58,9 @@ Mirror of `tong-io/tongflow` — 26 default patterns, 10 followed patterns, 16 f
 - `docs/plugins.md`
 - `CLA.md`
 - `sdk/README.md`
-- `desktop/README.md`
 - `CHANGELOG.md`
 - `COMMERCIAL-LICENSE.md`
+- `docs/edge-runtime.md`
 
 ## File Index
 
@@ -77,8 +77,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | → | [`CHANGELOG.md`](CHANGELOG.md) |
 | 8 | → | [`CLA.md`](CLA.md) |
 | 9 | → | [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) |
-| 10 | → | [`desktop/README.md`](desktop/README.md) |
-| 11 | → | [`docs/developers.md`](docs/developers.md) |
+| 10 | → | [`docs/developers.md`](docs/developers.md) |
+| 11 | → | [`docs/edge-runtime.md`](docs/edge-runtime.md) |
 | 12 | → | [`docs/plugins.md`](docs/plugins.md) |
 | 13 | → | [`docs/README_JA.md`](docs/README_JA.md) |
 | 14 | → | [`docs/README_ZH.md`](docs/README_ZH.md) |

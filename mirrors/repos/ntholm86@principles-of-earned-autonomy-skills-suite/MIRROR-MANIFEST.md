@@ -71,9 +71,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`experiments/layered-improve/SKILL.md`](experiments/layered-improve/SKILL.md) |
 | 11 | ✓ | [`improve/SKILL.md`](improve/SKILL.md) |
 | 12 | ✓ | [`intent/SKILL.md`](intent/SKILL.md) |
-| 13 | ✓ | [`orient/SKILL.md`](orient/SKILL.md) |
+| 13 | ✓ | [`learn/SKILL.md`](learn/SKILL.md) |
 | 14 | ✓ | [`probe/SKILL.md`](probe/SKILL.md) |
-| 15 | ✓ | [`trail/SKILL.md`](trail/SKILL.md) |
+| 15 | ✓ | [`record/SKILL.md`](record/SKILL.md) |
 
 ---
 

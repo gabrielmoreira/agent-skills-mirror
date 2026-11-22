@@ -65,7 +65,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`skills/datamodel-code-generator/references/troubleshooting.md`](skills/datamodel-code-generator/references/troubleshooting.md) |
 | 5 | ✓ | [`skills/datamodel-code-generator/references/workflows.md`](skills/datamodel-code-generator/references/workflows.md) |
 | 6 | ✓ | [`skills/datamodel-code-generator/SKILL.md`](skills/datamodel-code-generator/SKILL.md) |
-| 7 | ✓ | [`tests/data/expected/agent_skill/preserved_skill/SKILL.md`](tests/data/expected/agent_skill/preserved_skill/SKILL.md) |
+| 7 | ✓ | [`tests/data/expected/main/agent_skill/install_skill_preserves_recovery_copy_when_rollback_fails.recovery/SKILL.md`](tests/data/expected/main/agent_skill/install_skill_preserves_recovery_copy_when_rollback_fails.recovery/SKILL.md) |
 
 ---
 

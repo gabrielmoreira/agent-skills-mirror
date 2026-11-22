@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `claw-cli/claw-code-rust` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `claw-cli/claw-code-rust` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `claw-cli/claw-code-rust` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 16 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,12 +69,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`crates/skills/assets/bundled/compact/SKILL.md`](crates/skills/assets/bundled/compact/SKILL.md) |
 | 9 | ✓ | [`crates/skills/assets/bundled/edit/SKILL.md`](crates/skills/assets/bundled/edit/SKILL.md) |
 | 10 | ✓ | [`crates/skills/assets/bundled/goal/SKILL.md`](crates/skills/assets/bundled/goal/SKILL.md) |
-| 11 | ✓ | [`crates/skills/assets/bundled/linear/SKILL.md`](crates/skills/assets/bundled/linear/SKILL.md) |
-| 12 | ✓ | [`crates/skills/assets/bundled/notion/SKILL.md`](crates/skills/assets/bundled/notion/SKILL.md) |
-| 13 | ✓ | [`crates/skills/assets/bundled/refine/SKILL.md`](crates/skills/assets/bundled/refine/SKILL.md) |
-| 14 | ✓ | [`crates/skills/assets/bundled/rlm-heartbeat/SKILL.md`](crates/skills/assets/bundled/rlm-heartbeat/SKILL.md) |
-| 15 | ✓ | [`crates/skills/assets/bundled/skill-creator/SKILL.md`](crates/skills/assets/bundled/skill-creator/SKILL.md) |
-| 16 | ✓ | [`crates/skills/assets/bundled/websearch/SKILL.md`](crates/skills/assets/bundled/websearch/SKILL.md) |
+| 11 | ✓ | [`crates/skills/assets/bundled/refine/SKILL.md`](crates/skills/assets/bundled/refine/SKILL.md) |
+| 12 | ✓ | [`crates/skills/assets/bundled/rlm-schedule/SKILL.md`](crates/skills/assets/bundled/rlm-schedule/SKILL.md) |
+| 13 | ✓ | [`crates/skills/assets/bundled/skill-creator/SKILL.md`](crates/skills/assets/bundled/skill-creator/SKILL.md) |
+| 14 | ✓ | [`crates/skills/assets/bundled/websearch/SKILL.md`](crates/skills/assets/bundled/websearch/SKILL.md) |
 
 ---
 

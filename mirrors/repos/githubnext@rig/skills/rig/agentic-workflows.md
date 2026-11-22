@@ -104,6 +104,10 @@ which ignore project `.npmrc`, and no-checkout workflows. Keep DeepSeek's
 declarative installation `cooldown: true`. This is dependency release age, not
 `on.cooldown`, which delays workflow execution.
 
+Use the Microsoft-approved npm proxy in both project `.npmrc` files and in
+workflows that provision SDKs or install runtimes globally. Check candidate
+releases and verify installs against the 1ES public feed before updating pins.
+
 Review release notes, regenerate npm and workflow lockfiles, and keep the setup
 compiler version synchronized with the generated metadata.
 
@@ -130,12 +134,13 @@ outputs, majority vote, and strict post-step assertions:
 | --- | --- | --- |
 | [Codex](../../.github/workflows/rig-skill-integration-codex.md) | Codex CLI / `codexEngine` | `copilot/gpt-5.3-codex`; `copilot-requests: write` |
 | [DeepSeek Harness](../../.github/workflows/rig-skill-integration-deepseek.md) | DeepSeek Harness headless / `deepseekEngine` | `copilot/gpt-5.3-codex`; `copilot-requests: write` |
-| [Gemini](../../.github/workflows/rig-skill-integration-gemini.md) | Gemini CLI / `geminiEngine` | `gemini-2.5-flash`; repository secret `GEMINI_API_KEY` |
+| [Gemini](../../.github/workflows/rig-skill-integration-gemini.md) | Gemini CLI / `geminiEngine` | `gemini-2.5-flash`; Actions secret `GEMINI_API_KEY` |
 | [Pi](../../.github/workflows/rig-skill-integration-pi.md) | Pi managed SDK driver / `piEngine` | `copilot/gpt-5.3-codex`; `copilot-requests: write` |
 
-Codex, DeepSeek, and Pi run daily or on manual dispatch. Gemini is manual-only;
-gh-aw 1.0.1 still deprecates its Gemini engine. The existing CLI integration remains
-available without migrating it to the experimental Agy engine.
+Codex, DeepSeek, and Pi run daily or on manual dispatch. Gemini is manual-only.
+Before running Gemini, add a [Gemini API key](https://ai.google.dev/gemini-api/docs/api-key)
+as `GEMINI_API_KEY` in **Settings > Secrets and variables > Actions**. A shared
+organization Actions secret also works; `GOOGLE_API_KEY` does not pass activation.
 
 The [shared procedure](../../.github/workflows/shared/rig-three-judges.md)
 provisions Node.js 24 and checkout dependencies. Gemini and DeepSeek launch a
@@ -155,16 +160,17 @@ Pi uses the generated `PI_CODING_AGENT_DIR/models.json` gateway provider with
 that same non-secret placeholder; it does not use native Copilot OAuth or
 an OpenAI key. Its outer engine and judges pin `gpt-5.3-codex` to keep the
 integration model deterministic rather than using gh-aw's `auto` routing.
-Gemini inherits the provisioned CLI, model, and
-`GEMINI_API_BASE_URL`. Do not print or copy upstream secrets into fixture source.
+Gemini inherits the CLI, model, and `GEMINI_API_BASE_URL`. AWF routes requests
+to `generativelanguage.googleapis.com` without exposing the key to the agent.
 
 DeepSeek uses a [repository-scoped engine definition](../../.github/workflows/shared/deepseek-harness.md)
 and [trusted launcher](../../.github/drivers/deepseek-harness.cjs). Both the outer
 CLI and Rig SDK runtime pin Harness 0.2.0-rc.2. The launcher discovers the
 configured Copilot endpoint through AWF `/reflect`, preserves its API path, and
-writes the `awf-proxy` route to `$DSH_HOME/cordis.patch.yml`; the obsolete
-`settings.yaml` path is not used. SDK judges inherit that home and use only the
-non-secret `awf-proxy` key. Provider retries and automatic session-title
+writes the `awf-proxy` route to `$DSH_HOME/cordis.patch.yml`. The CLI and SDK
+judges both use native Responses for `gpt-5.3-codex`, so AWF does not need to
+translate Chat Completions requests carrying `store`. SDK judges inherit the
+route and use only the non-secret `awf-proxy` key. Provider retries and automatic session-title
 inference are disabled. The
 fixture uses `RIG_JUDGE_MODEL` because native shell calls discard inherited
 `DSH_*` values and rebuild only managed facts, including `DSH_HOME`. The

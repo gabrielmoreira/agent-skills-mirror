@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `crafter-station/petdex` — 26 default patterns, 0 followed patterns, 68 file(s) materialized.
+Mirror of `crafter-station/petdex` — 26 default patterns, 0 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `crafter-station/petdex` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 68 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -127,6 +127,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 66 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 67 | ✓ | [`packages/petdex-cli/AGENTS.md`](packages/petdex-cli/AGENTS.md) |
 | 68 | ✓ | [`packages/petdex-cli/CLAUDE.md`](packages/petdex-cli/CLAUDE.md) |
+| 69 | ✓ | [`public/llms.txt`](public/llms.txt) |
 
 ---
 

@@ -670,6 +670,8 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('LAST30DAYS_CORPUS_IN_EXPORT', None),
         ('LAST30DAYS_LIBRARY_OWNER', None),
         ('LAST30DAYS_LIBRARY_CONTEXT', 'on'),
+        ('LAST30DAYS_AUTO_CAPTURE', 'on'),
+        ('LAST30DAYS_HOOK_DEBUG', None),
         ('LAST30DAYS_PUBLISH_PASSWORD', None),
         ('OPENAI_MODEL_PIN', None),
         ('XAI_MODEL_PIN', None),
@@ -677,6 +679,7 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('XAI_BASE_URL', None),
         ('OPENROUTER_BASE_URL', None),
         ('SCRAPECREATORS_API_KEY', None),
+        ('SCRAPECREATORS_BASE_URL', None),
         ('APIFY_API_TOKEN', None),
         ('AUTH_TOKEN', None),
         ('CT0', None),
@@ -733,6 +736,9 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('LAST30DAYS_NATIVE_SEARCH', None),
         # Optional SearXNG instance for the keyless-search fallback rung.
         ('LAST30DAYS_SEARXNG_URL', None),
+        # TikTok top comments from TikTok's public web endpoint (free, no key):
+        # on (default) or off. Off puts comment calls back on ScrapeCreators.
+        ('LAST30DAYS_TIKTOK_PUBLIC_COMMENTS', None),
         # Truthy -> disable Trustpilot's headless-Chrome WAF-cookie harvest in
         # automated contexts (cron/CI/eval). Read by trustpilot._harvest_allowed.
         ('LAST30DAYS_TRUSTPILOT_NO_BROWSER', None),
@@ -840,6 +846,7 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         'LAST30DAYS_REDDIT_KEYLESS_RATE',
         'LAST30DAYS_YT_PLAYER_CLIENT',
         'LAST30DAYS_JOBS_RESPECT_ROBOTS',
+        'SCRAPECREATORS_BASE_URL',
     ):
         value = config.get(key)
         # Empty LAST30DAYS_YT_PLAYER_CLIENT is a valid disable; other knobs
@@ -859,6 +866,11 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         legacy = read_secret_env('SCRAPE_CREATORS_API_KEY') or merged_env.get('SCRAPE_CREATORS_API_KEY')
         if legacy:
             config['SCRAPECREATORS_API_KEY'] = legacy
+
+    if not config.get('SCRAPECREATORS_BASE_URL'):
+        legacy_base = os.environ.get('SCRAPE_CREATORS_BASE_URL') or merged_env.get('SCRAPE_CREATORS_BASE_URL')
+        if legacy_base:
+            config['SCRAPECREATORS_BASE_URL'] = legacy_base
 
     # Multi-key rotation: comma-separated SCRAPECREATORS_API_KEY round-robins
     # via random.choice per run. Originally added in #268, accidentally dropped
@@ -2032,6 +2044,12 @@ def is_youtube_comments_available(
     return 'youtube_comments' in _parse_include_sources(config)
 
 
+def is_tiktok_public_comments_on(config: dict[str, Any]) -> bool:
+    """TikTok comments come from the free public endpoint unless switched off."""
+    raw = config.get('LAST30DAYS_TIKTOK_PUBLIC_COMMENTS') or os.environ.get('LAST30DAYS_TIKTOK_PUBLIC_COMMENTS') or 'on'
+    return str(raw).strip().lower() not in ('off', '0', 'false', 'no')
+
+
 def is_tiktok_comments_available(config: dict[str, Any]) -> bool:
     """Check if TikTok comment enrichment is available.
 
@@ -2151,16 +2169,18 @@ def is_polymarket_available() -> bool:
 
 
 def is_tiktok_available(config: dict[str, Any]) -> bool:
-    """Check if TikTok source is available (ScrapeCreators or legacy Apify).
+    """Check if TikTok source is available (ScrapeCreators).
 
-    Returns True if SCRAPECREATORS_API_KEY or APIFY_API_TOKEN is set.
+    Returns True if SCRAPECREATORS_API_KEY is set. APIFY_API_TOKEN is not a
+    TikTok credential: it was never wired to an Apify actor, and sending it to
+    ScrapeCreators only produced auth failures.
     """
-    return bool(config.get('SCRAPECREATORS_API_KEY') or config.get('APIFY_API_TOKEN'))
+    return bool(config.get('SCRAPECREATORS_API_KEY'))
 
 
 def get_tiktok_token(config: dict[str, Any]) -> str:
-    """Get TikTok API token, preferring ScrapeCreators over legacy Apify."""
-    return config.get('SCRAPECREATORS_API_KEY') or config.get('APIFY_API_TOKEN') or ''
+    """ScrapeCreators key for TikTok, or '' when unset (no Apify fallback)."""
+    return config.get('SCRAPECREATORS_API_KEY') or ''
 
 
 def _parse_include_sources(config: dict[str, Any]) -> set[str]:
@@ -2221,6 +2241,40 @@ def is_instagram_available(config: dict[str, Any]) -> bool:
 def get_instagram_token(config: dict[str, Any]) -> str:
     """Get Instagram API token (same ScrapeCreators key as TikTok)."""
     return config.get('SCRAPECREATORS_API_KEY') or ''
+
+
+DEFAULT_SCRAPECREATORS_BASE_URL = "https://api.scrapecreators.com"
+SCRAPECREATORS_BASE_URL = DEFAULT_SCRAPECREATORS_BASE_URL
+
+
+def get_scrapecreators_base_url(config: dict[str, Any] | None = None) -> str:
+    """Get ScrapeCreators API base URL.
+
+    Defaults to https://api.scrapecreators.com. Can be overridden via
+    SCRAPECREATORS_BASE_URL (or SCRAPE_CREATORS_BASE_URL) in environment
+    or config to point at a local mock server, caching proxy, or
+    compatible alternative provider.
+
+    Remote overrides must be https:// (http:// is allowed only on loopback)
+    to protect API keys from cleartext transmission. Trailing slashes are stripped.
+    """
+    raw = None
+    if config:
+        raw = config.get("SCRAPECREATORS_BASE_URL") or config.get("SCRAPE_CREATORS_BASE_URL")
+    if not raw:
+        raw = os.environ.get("SCRAPECREATORS_BASE_URL") or os.environ.get("SCRAPE_CREATORS_BASE_URL")
+    if raw and str(raw).strip():
+        val = str(raw).strip().rstrip("/")
+        from . import providers
+        if providers.allowed_base_url_override(val):
+            return val
+        sys.stderr.write(
+            f"[last30days] WARNING: ignoring SCRAPECREATORS_BASE_URL - a provider endpoint override "
+            "must be https:// (http:// is allowed only on localhost), otherwise the API "
+            f"key would be sent in cleartext. Using {DEFAULT_SCRAPECREATORS_BASE_URL} instead.\n"
+        )
+        sys.stderr.flush()
+    return DEFAULT_SCRAPECREATORS_BASE_URL
 
 
 def get_xiaohongshu_api_base(config: dict[str, Any]) -> str:

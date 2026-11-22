@@ -515,6 +515,8 @@ uploads both under `if: failure()`. Open the HTML report (`playwright-report/`, 
 **Two prohibitions.** Never assert a pixel, no `toHaveScreenshot`, no baseline images, a screenshot
 is evidence for a person, not a comparison. And never point Tier 2 at anything but the dev lane.
 
+**The screen list** (`web/e2e/screens/list.ts`). A new route of `router.tsx` needs an entry there, or `src/screens-list.test.ts` fails and names it; `wide` is a person's look at the 1440x900 shot ("column" is the phone's column pulled wide, and when in doubt it is "column"), never derived by a test. Run it with `cd web && E2E_SET=screens bun run e2e --workers=4` (4 layout rules on every entry at 1440 and 390; its own set, in no other tier); add `SCREENS_SHOTS=<dir>` for the shots and `bun e2e/screens/sheet.ts <dir>` for contact sheets. The ceilings for column screens and waivers in the test only go down; a waiver that starts `FINDING:` is a defect to fix, and its removal lowers the ceiling.
+
 The pre-push hook (`scripts/git-hooks/pre-push`) runs `bun run gate`, the typechecks, the lint and
 the tests near the change. It does not run the browser suite, a browser download does not belong in
 a hook that fires on every push. `cd web && bun run typecheck` covers `e2e/`; the root `bun run typecheck` does not.
@@ -702,6 +704,10 @@ lint guard, the crew-wire guard or the `flake.lock` guard.
   every stack; JavaScript only swaps a class name. What survives the reversal is the other half of
   the rule: **the chosen face never dresses agent-authored text** — `font-mono` and `font-content`
   are untouched by it ([ADR 0148](./.adr/0148-a-theme-names-words-never-drawings-and-the-device-choice-wins.md)).
+- **An action with a default `prefix+` key needs its control to wear the key hint.** A control names its action
+  with `{...shortcutTarget("<id>")}` (`lib/shortcuts/target.ts`), and the layer draws the key on it while the
+  prefix waits. An action with no control goes in `NO_CONTROL_ACTIONS` (`lib/shortcuts/actions.ts`) with a reason;
+  `hint-coverage.test.ts` fails with the action's name when it is in neither.
 - **The bundled Nerd Font subsets stay lazy and out of the precache** — `unicode-range` per face,
   version in the filename, cached first-use by `sw.ts`. Don't add them to `globPatterns`, don't
   widen a range, don't move subsetting into the build; the reasoning for each sits at the line that

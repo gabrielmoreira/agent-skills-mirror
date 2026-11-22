@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `op7418/CodePilot` — 26 default patterns, 7 followed patterns, 30 file(s) materialized.
+Mirror of `op7418/CodePilot` — 26 default patterns, 5 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `op7418/CodePilot` — 26 default patterns, 7 followed patterns, 30 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 7 |
-| Files         | 30 |
+| Followed pats | 5 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,13 +51,11 @@ Mirror of `op7418/CodePilot` — 26 default patterns, 7 followed patterns, 30 fi
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `ARCHITECTURE.md`
-- `docs/rules/README.md`
-- `docs/rules/reporting.md`
 - `docs/rules/release.md`
-- `docs/exec-plans/README.md`
 - `docs/guardrails/README.md`
 - `docs/design.md`
+- `docs/exec-plans/README.md`
+- `docs/external-facts.md`
 
 ## File Index
 
@@ -67,7 +65,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
+| 3 | ✓ | [`docs/exec-plans/tech-debt-tracker.md`](docs/exec-plans/tech-debt-tracker.md) |
 | 4 | ✓ | [`docs/guardrails/AssistantWorkspace.md`](docs/guardrails/AssistantWorkspace.md) |
 | 5 | ✓ | [`docs/guardrails/CliMaintenance.md`](docs/guardrails/CliMaintenance.md) |
 | 6 | ✓ | [`docs/guardrails/ComposerModelSelection.md`](docs/guardrails/ComposerModelSelection.md) |
@@ -87,14 +85,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`docs/guardrails/StreamSession.md`](docs/guardrails/StreamSession.md) |
 | 21 | ✓ | [`docs/guardrails/Updater.md`](docs/guardrails/Updater.md) |
 | 22 | ✓ | [`docs/guardrails/WorkspaceSidebar.md`](docs/guardrails/WorkspaceSidebar.md) |
-| 23 | ✓ | [`src/lib/bridge/CLAUDE.md`](src/lib/bridge/CLAUDE.md) |
-| 24 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 25 | → | [`docs/design.md`](docs/design.md) |
-| 26 | → | [`docs/exec-plans/README.md`](docs/exec-plans/README.md) |
+| 23 | ✓ | [`src/lib/bridge/AGENTS.md`](src/lib/bridge/AGENTS.md) |
+| 24 | → | [`docs/design.md`](docs/design.md) |
+| 25 | → | [`docs/exec-plans/README.md`](docs/exec-plans/README.md) |
+| 26 | → | [`docs/external-facts.md`](docs/external-facts.md) |
 | 27 | → | [`docs/guardrails/README.md`](docs/guardrails/README.md) |
-| 28 | → | [`docs/rules/README.md`](docs/rules/README.md) |
-| 29 | → | [`docs/rules/release.md`](docs/rules/release.md) |
-| 30 | → | [`docs/rules/reporting.md`](docs/rules/reporting.md) |
+| 28 | → | [`docs/rules/release.md`](docs/rules/release.md) |
 
 ---
 

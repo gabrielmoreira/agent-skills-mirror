@@ -3,6 +3,8 @@ import * as fs from "node:fs"
 import * as path from "node:path"
 import { execSync } from "node:child_process"
 import {
+  readSentinel,
+  agentsVersionNotice,
   discoverActiveBook,
   safeRelative,
   resolveTarget,
@@ -24,24 +26,36 @@ import {
 // 当成插件加载；子目录只有含 server.* / index.* / tui.* / rpc.* 入口时才算插件包，lib/ 里不得放这些
 // 文件名。这里只保留 OpenCode 宿主相关的部分：项目根定位、事件模型（tool execute.before/after、
 // session compaction）、以及把发现追加进写工具返回内容的输出信封。
-// 共享核以 bash hook 为 oracle，parity 由 test-prose-net-parity.sh 守卫。
+// 共享核行为与 check-ai-patterns.js 毒句式 parity 由 test-story-hook-core.mjs 守卫。
 
 type ToolInput = Record<string, unknown>
 type TextPart = { type: "text"; text: string }
+
+function realpathBest(value: string): string {
+  try {
+    return typeof fs.realpathSync.native === "function"
+      ? fs.realpathSync.native(value)
+      : fs.realpathSync(value)
+  } catch {
+    return path.resolve(value)
+  }
+}
 
 // 2.x 的后台服务一个进程服务多个项目，process.cwd() 不是用户项目：一切路径都以插件所在
 // location（ctx.location.directory，会话工作目录）为起点。项目根是它的 git toplevel。
 function projectRoot(directory: string): string {
   try {
-    return execSync("git rev-parse --show-toplevel", {
-      cwd: directory,
-      encoding: "utf-8",
-      stdio: ["pipe", "pipe", "pipe"],
-      // Windows: without this, git flashes a console window as the plugin loads.
-      windowsHide: true,
-    }).trim()
+    return realpathBest(
+      execSync("git rev-parse --show-toplevel", {
+        cwd: directory,
+        encoding: "utf-8",
+        stdio: ["pipe", "pipe", "pipe"],
+        // Windows: without this, git flashes a console window as the plugin loads.
+        windowsHide: true,
+      }).trim()
+    )
   } catch {
-    return directory
+    return realpathBest(directory)
   }
 }
 
@@ -53,8 +67,8 @@ function targetBase(root: string, directory: string, input: ToolInput): string {
   let canonicalRoot = path.resolve(root)
   try {
     if (!fs.statSync(candidate).isDirectory()) return directory
-    candidate = fs.realpathSync(candidate)
-    canonicalRoot = fs.realpathSync(root)
+    candidate = realpathBest(candidate)
+    canonicalRoot = realpathBest(root)
   } catch {
     return directory
   }
@@ -117,16 +131,14 @@ function proseTargets(tool: string, input: ToolInput): string[] {
 function sessionContextOutput(directory: string): string {
   const root = projectRoot(directory)
   const messages: string[] = []
-  const sentinel = path.join(root, ".story-deployed")
-  if (fs.existsSync(sentinel)) {
-    let content = ""
-    try {
-      content = fs.readFileSync(sentinel, "utf-8")
-    } catch {}
-    const match = content.match(/^target_cli:\s*(.+)$/m)
-    if (!match) {
+  const sentinel = readSentinel(root)
+  if (sentinel !== null) {
+    const versionNotice = agentsVersionNotice(root, { sentinel, setupCommand: "/story-setup" })
+    if (versionNotice) messages.push(versionNotice)
+    const targetCli = sentinel.target_cli || ""
+    if (!targetCli) {
       messages.push("[story-setup] .story-deployed 缺少 target_cli；建议重新运行 /story-setup。")
-    } else if (!match[1].split(",").map((item) => item.trim()).includes("opencode")) {
+    } else if (!targetCli.split(",").map((item) => item.trim()).includes("opencode")) {
       messages.push(
         "[story-setup] 当前部署标记未包含 opencode；如需 OpenCode 项目适配，请重新运行 /story-setup 并选择 OpenCode。"
       )
@@ -155,7 +167,7 @@ function preCompactOutput(directory: string): string {
     const ctxPath = path.join(bookDir, "追踪", "上下文.md")
     if (fs.existsSync(ctxPath)) {
       const lineCount = fs.readFileSync(ctxPath, "utf-8").split("\n").length
-      const relPath = path.relative(root, ctxPath)
+      const relPath = safeRelative(root, ctxPath)
       lines.push(`Writing context: ${relPath} (${lineCount} lines)`)
     } else {
       lines.push("Active state: not found")
@@ -208,7 +220,7 @@ function appendNote(
 export default {
   id: "oh-story.story-hooks",
   async setup(ctx) {
-    const directory = ctx.location.directory
+    const directory = realpathBest(ctx.location.directory)
     const seenSessions = new Set<string>()
     const pendingCommitWarnings = new Map<string, string>()
 

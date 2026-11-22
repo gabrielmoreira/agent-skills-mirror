@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 510 file(s) materialized.
+Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 511 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 510 fi
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 510 |
+| Files         | 511 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -563,15 +563,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 499 | ✓ | [`packages/memory-user-memory/benchmarks/locomo/README.md`](packages/memory-user-memory/benchmarks/locomo/README.md) |
 | 500 | ✓ | [`packages/openapi/README.md`](packages/openapi/README.md) |
 | 501 | ✓ | [`packages/prompts/README.md`](packages/prompts/README.md) |
-| 502 | ✓ | [`packages/sdk/README.md`](packages/sdk/README.md) |
-| 503 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
-| 504 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
-| 505 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
-| 506 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
-| 507 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
-| 508 | → | [`DESIGN.md`](DESIGN.md) |
-| 509 | → | [`README.md`](README.md) |
-| 510 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 502 | ✓ | [`packages/sdk/examples/README.md`](packages/sdk/examples/README.md) |
+| 503 | ✓ | [`packages/sdk/README.md`](packages/sdk/README.md) |
+| 504 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
+| 505 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
+| 506 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
+| 507 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
+| 508 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
+| 509 | → | [`DESIGN.md`](DESIGN.md) |
+| 510 | → | [`README.md`](README.md) |
+| 511 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

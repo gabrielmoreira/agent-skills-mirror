@@ -17,6 +17,18 @@ from . import dates, http, log
 
 SCRAPECREATORS_BASE = "https://api.scrapecreators.com/v1/tiktok"
 
+
+def _sc_base() -> str:
+    if SCRAPECREATORS_BASE != "https://api.scrapecreators.com/v1/tiktok":
+        return SCRAPECREATORS_BASE
+    from . import env
+    return f"{env.get_scrapecreators_base_url()}/v1/tiktok"
+
+
+def _sc_root() -> str:
+    from . import env
+    return env.get_scrapecreators_base_url()
+
 # Depth configurations: how many results to fetch / captions to extract
 DEPTH_CONFIG = {
     "quick":   {"results_per_page": 10, "max_captions": 3},
@@ -204,7 +216,7 @@ def _hashtag_search(
     _log(f"Hashtag search: #{hashtag}")
     try:
         data = http.get(
-            f"{SCRAPECREATORS_BASE}/search/hashtag",
+            f"{_sc_base()}/search/hashtag",
             params={"hashtag": hashtag},
             headers=http.scrapecreators_headers(token),
             timeout=30,
@@ -243,7 +255,7 @@ def _profile_videos(
     """
     _check_budget(deadline, cancel)
     _log(f"Profile videos: @{handle}")
-    profile_url = "https://api.scrapecreators.com/v3/tiktok/profile/videos"
+    profile_url = f"{_sc_root()}/v3/tiktok/profile/videos"
     try:
         data = http.get(
             profile_url,
@@ -298,7 +310,7 @@ def search_tiktok(
 
     try:
         data = http.get(
-            f"{SCRAPECREATORS_BASE}/search/keyword",
+            f"{_sc_base()}/search/keyword",
             params={"query": core_topic, "sort_by": "relevance"},
             headers=http.scrapecreators_headers(token),
             timeout=30,
@@ -402,7 +414,7 @@ def fetch_captions(
             # doesn't poison the entire source outcome.
             with http.capture_failures() as _tf:
                 data = http.get(
-                    f"{SCRAPECREATORS_BASE}/video/transcript",
+                    f"{_sc_base()}/video/transcript",
                     params={"url": url},
                     headers=http.scrapecreators_headers(token),
                     timeout=15,
@@ -546,8 +558,12 @@ def enrich_with_comments(
     *,
     deadline: float | None = None,
     cancel: threading.Event | None = None,
+    public: bool = False,
 ) -> List[Dict[str, Any]]:
     """Enrich top TikTok posts with comment data from ScrapeCreators.
+
+    With ``public=True`` the comments come from TikTok's public web comment
+    endpoint instead: free, no key, same comment shape.
 
     For the top N posts by engagement, fetches comments via the SC API
     and attaches them as a ``top_comments`` field on each item. Mirrors
@@ -563,8 +579,9 @@ def enrich_with_comments(
         Items list (mutated in place) with top_comments added to enriched items.
         Raises DeadlineExceeded on a budget stop; collected comments remain attached.
     """
-    if not items or not token or max_posts <= 0:
+    if not items or max_posts <= 0 or not (token or public):
         return items
+    fetch = _fetch_public_comments if public else _fetch_post_comments
 
     _check_budget(deadline, cancel)
     ranked = sorted(items, key=_tiktok_total_engagement, reverse=True)
@@ -578,7 +595,7 @@ def enrich_with_comments(
         if not post_url:
             return False
         try:
-            comments = _fetch_post_comments(
+            comments = fetch(
                 post_url, token, max_comments, deadline=deadline, cancel=cancel,
                 creator=str(item.get("author_name") or ""),
             )
@@ -628,7 +645,7 @@ def _fetch_post_comments(
     _check_budget(deadline, cancel)
     try:
         data = http.get(
-            f"{SCRAPECREATORS_BASE}/video/comments",
+            f"{_sc_base()}/video/comments",
             params={"url": post_url, "trim": "true"},
             headers=http.scrapecreators_headers(token),
             timeout=30,
@@ -643,6 +660,60 @@ def _fetch_post_comments(
         return []
 
     raw_comments = data.get("comments") or data.get("data") or []
+    return _normalize_comments(raw_comments, max_comments, creator)
+
+
+_PUBLIC_COMMENTS_URL = "https://www.tiktok.com/api/comment/list/"
+_POST_ID_RE = re.compile(r"/(?:video|photo)/(\d{8,})")
+
+
+def _fetch_public_comments(
+    post_url: str,
+    _token: str = "",
+    max_comments: int = 5,
+    *,
+    deadline: float | None = None,
+    cancel: threading.Event | None = None,
+    creator: str = "",
+) -> List[Dict[str, Any]]:
+    """Top comments for one post from TikTok's public web endpoint, no key.
+
+    Same shape as ``_fetch_post_comments``. Empty list on any provider error;
+    DeadlineExceeded propagates to the lane.
+    """
+    m = _POST_ID_RE.search(post_url or "")
+    if not m:
+        return []
+    _check_budget(deadline, cancel)
+    try:
+        # Optional and backed up by ScrapeCreators: a failure here is logged,
+        # never recorded as the run's own, so a recovered stream stays
+        # cacheable and is not refetched (paid calls included) by later streams.
+        with http.capture_failures():
+            data = http.get(
+                _PUBLIC_COMMENTS_URL,
+                params={"aweme_id": m.group(1), "count": 20, "cursor": 0, "aid": 1988},
+                headers={"User-Agent": http.BROWSER_USER_AGENT, "Referer": "https://www.tiktok.com/"},
+                timeout=10,
+                retries=1,
+                deadline_monotonic=deadline,
+                cancel=cancel,
+            )
+    except http.DeadlineExceeded:
+        raise
+    except Exception as exc:
+        _log(f"Public comment fetch error for {post_url}: {exc}")
+        return []
+    raw_comments = data.get("comments") if isinstance(data, dict) else None
+    return _normalize_comments(raw_comments or [], max_comments, creator)
+
+
+def _normalize_comments(
+    raw_comments: List[Dict[str, Any]], max_comments: int, creator: str,
+) -> List[Dict[str, Any]]:
+    """TikTok comment payloads (ScrapeCreators or the public endpoint, same
+    field names) to the ``top_comments`` shape, most liked first."""
+    raw_comments = [c for c in raw_comments if isinstance(c, dict)]
     # Sort by digg_count desc so normalize sees the highest-signal first.
     raw_comments = sorted(
         raw_comments,
