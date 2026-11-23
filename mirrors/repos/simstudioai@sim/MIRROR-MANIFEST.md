@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 104 file(s) materialized.
+Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 105 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 104 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 104 |
+| Files         | 105 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -141,28 +141,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 80 | ✓ | [`.cursor/rules/sim-testing.mdc`](.cursor/rules/sim-testing.mdc) |
 | 81 | ✓ | [`.cursor/rules/sim-ui-copy.mdc`](.cursor/rules/sim-ui-copy.mdc) |
 | 82 | ✓ | [`.cursor/rules/sim-url-state.mdc`](.cursor/rules/sim-url-state.mdc) |
-| 83 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 84 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
-| 85 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
-| 86 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
-| 87 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
-| 88 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
-| 89 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
-| 90 | ✓ | [`apps/sim/app/(landing)/AGENTS.md`](apps/sim/app/(landing)/AGENTS.md) |
-| 91 | ✓ | [`apps/sim/app/(landing)/CLAUDE.md`](apps/sim/app/(landing)/CLAUDE.md) |
-| 92 | ✓ | [`apps/sim/app/llms.txt/llms.ts`](apps/sim/app/llms.txt/llms.ts) |
-| 93 | ✓ | [`apps/sim/app/llms.txt/route.ts`](apps/sim/app/llms.txt/route.ts) |
-| 94 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
-| 95 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
-| 96 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
-| 97 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
-| 98 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
-| 99 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
-| 100 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
-| 101 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
-| 102 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 103 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
-| 104 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
+| 83 | ✓ | [`.cursor/rules/sim-workflow-code.mdc`](.cursor/rules/sim-workflow-code.mdc) |
+| 84 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 85 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
+| 86 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
+| 87 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
+| 88 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
+| 89 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
+| 90 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
+| 91 | ✓ | [`apps/sim/app/(landing)/AGENTS.md`](apps/sim/app/(landing)/AGENTS.md) |
+| 92 | ✓ | [`apps/sim/app/(landing)/CLAUDE.md`](apps/sim/app/(landing)/CLAUDE.md) |
+| 93 | ✓ | [`apps/sim/app/llms.txt/llms.ts`](apps/sim/app/llms.txt/llms.ts) |
+| 94 | ✓ | [`apps/sim/app/llms.txt/route.ts`](apps/sim/app/llms.txt/route.ts) |
+| 95 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
+| 96 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
+| 97 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
+| 98 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
+| 99 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
+| 100 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
+| 101 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
+| 102 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
+| 103 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 104 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
+| 105 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
 
 ---
 

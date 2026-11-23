@@ -217,6 +217,9 @@ observations separate; this file does not define another batch recipe.
 For tunnel/proxy-path failures or slow throughput, enter
 [tunnel-doctor](tunnel-doctor/SKILL.md) first. For unresolved protocol, streaming or
 throughput investigations, use [debugging-network-issues](debugging-network-issues/SKILL.md).
+For Tailscale online/DERP with ordinary SSH/TCP timeout, use
+[DERP userspace recovery](tunnel-doctor/SKILL.md#step-2b-1-tailscale-onlinederp-but-ordinary-ssh-tcp-times-out);
+its Step 6 DERP-userspace acceptance branch is the authority for that recovery.
 For a container healthcheck or internal RPC failure while the host probe succeeds,
 use tunnel-doctor's [container consumer path](tunnel-doctor/SKILL.md#2g-4-deploy-scripts-and-container-healthchecks-probe-localhost-through-proxy).
 For named Peer Relay trials or network speed claims, use
@@ -827,8 +830,9 @@ That SOP owns the shell/executable binding and the limits of identity evidence.
 For Codex model-request failures, including `400 Bad Request`, enter
 [model-request diagnostics](daymade-codex/local-codex/references/model-request-diagnostics.md).
 
-For Codex component updates, native updater eligibility or an authorized shared
-backend restart, enter
+For a general local Codex upgrade, enter the
+[coordinated CLI and App Server procedure](daymade-codex/local-codex/references/shared-daemon-maintenance.md#upgrade-the-cli-and-shared-app-server-together).
+For native updater eligibility or an authorized shared backend restart, enter
 [shared daemon maintenance](daymade-codex/local-codex/references/shared-daemon-maintenance.md).
 
 ### Codex Quota and Account Checks

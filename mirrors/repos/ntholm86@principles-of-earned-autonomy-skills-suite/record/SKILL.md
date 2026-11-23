@@ -1,7 +1,7 @@
 ---
 name: record
-version: 3.3.0
-description: 'Automatic egress service for substantive work. Writes a structured record in the bound memory scope of the shared ACM (a new file in records/; legacy in-repo .acm/audit-trail.md is appended) — the interpretation, examination, decisions, actions, and reflection. Destination, Improve, Learn, and Probe apply Record automatically; the operator should never need to invoke it separately. Direct use remains available for consequential work outside those workflows and independent-writer mode.'
+version: 3.5.1
+description: 'Automatic egress service for substantive work. Writes a structured record in the bound memory scope of the shared ACM (a new file in records/; legacy in-repo .acm/audit-trail.md is appended) — the interpretation, examination, decisions, actions, and reflection. Mission, Improve, Learn, and Probe apply Record automatically; the operator should never need to invoke it separately. Direct use remains available for consequential work outside those workflows and independent-writer mode.'
 argument-hint: 'The target being worked on (repo, file, system) — used to populate the record header'
 ---
 
@@ -9,7 +9,7 @@ argument-hint: 'The target being worked on (repo, file, system) — used to popu
 
 *The record of what actually happened.*
 
-**The Record skill records an audit trail:** the append-only account of what the agent did and why, in the way an aircraft's black-box recorder keeps the account of a flight.
+**The Record skill records an audit trail:** the append-only account of what the agent did and why, in the way an aircraft's black-box recorder keeps the account of a flight. The agent writes it, so it is the agent's own account: testimony, not independent evidence of what happened (see "Independent capture").
 
 *ACM role: Writes the core of the memory layer — the records every other skill reads — and defines where memory lives.*
 
@@ -19,7 +19,7 @@ Autonomy without evidence is abdication. When an agent does work autonomously, t
 
 A trail that answers this earns the right to more autonomy. A trail that doesn't — or doesn't exist — means autonomy must be constrained regardless of how competent the work was.
 
-**Automatic composition contract:** In the full suite, Destination, Improve, Learn, and Probe apply Record automatically whenever they produce a substantive result. The operator should never have to remember or be told to invoke `/record`. Direct invocation remains available for consequential conversations or manual work outside those workflows, repairing a missing record, and High-Fidelity Mode where the recorder must be independent from the agent that acted.
+**Automatic composition contract:** In the full suite, Mission, Improve, Learn, and Probe apply Record automatically whenever they produce a substantive result. The operator should never have to remember or be told to invoke `/record`. Direct invocation remains available for consequential conversations or manual work outside those workflows, repairing a missing record, and High-Fidelity Mode where the recorder must be independent from the agent that acted.
 
 ```
 Evidence → Trust → Autonomy
@@ -29,12 +29,12 @@ Evidence → Trust → Autonomy
 
 ## Where memory lives
 
-This is the suite's one definition of where memory lives, how it is resolved and how records are written; the other skills refer here. It implements the shared-ACM memory-repository model (ACM SPEC v0.5.0 §3.3, §4, §8).
+This is the suite's one definition of where memory lives, how it is resolved and how records are written; the other skills refer here. It implements the shared-ACM memory-repository model (the current ACM specification, §3.3, §4 and §8).
 
-**Memory repository.** Memory lives in a repository of its own, the shared ACM — never in the skills install and never as a new `.acm/` in a repository of work. Clone it once and add its absolute path as one line of the user-level registry `~/.acm/memories` (Windows: `%USERPROFILE%\.acm\memories`). Nothing is configured per prompt.
+**Memory repository.** Memory lives in a repository of its own, the shared ACM — never in the skills install and never as a new `.acm/` in a repository of work. Clone it once and add its absolute path as one line of the user-level registry `~/.acm/memories` (Windows: `%USERPROFILE%\.acm\memories`; UTF-8, with or without a BOM). Nothing is configured per prompt.
 
 ```text
-destination.md / learning.md / records/   memory-wide scope (.acm-root marks the top; nothing above it is read)
+mission.md / learning.md / records/   memory-wide scope (.acm-root marks the top; nothing above it is read)
 generated/                                 optional, disposable reading aids; never required reading (any scope)
 repositories/<id>/                         repository scope: the same three, plus
   repository.json                          the binding: {"id", "root_commits": [...], "locators": [...]}
@@ -43,7 +43,7 @@ repositories/<id>/                         repository scope: the same three, plu
   paths/<code/path>/                       path scope: the same three, and its own tasks/
 ```
 
-One rule: a scope is a folder, and every scope folder has the same three entries — `destination.md` (the operator's mandate; written only by Destination after confirmation), `learning.md` (what this scope has learned so far, written by Learn) and `records/` (the trail: one file per record, closed months sealed). All are optional until used. A fourth, optional entry, `generated/`, holds disposable reading aids made from the trail and is never required reading. A code folder named `records`, `tasks`, `evidence` or `generated`, ending in `.md`, or beginning with `_` (names compared without regard to letter case), is written under `paths/` with one extra leading `_` and its original spelling.
+One rule: a scope is a folder, and every scope folder has the same three entries — `mission.md` (the operator's mandate; written only by Mission after confirmation), `learning.md` (what this scope has learned so far, written by Learn) and `records/` (the trail: one file per record). All are optional until used. A fourth, optional entry, `generated/`, holds disposable reading aids made from the trail and is never required reading. A code folder named `records`, `tasks`, `evidence` or `generated`, ending in `.md`, or beginning with `_` (names compared without regard to letter case), is written under `paths/` with one extra leading `_` and its original spelling.
 
 **Resolve before reading or writing.** The work repository's identity is its root commits (`git rev-list --max-parents=0 HEAD`); work not tied to a repository has none and uses the memory-wide scope of the one registered memory, or of the memory the operator names when several are registered. Across the registered memory repositories, each of which must contain `.acm-root`, exactly one `repositories/*/repository.json` whose `root_commits` intersect is the **bound** scope. Folder names and remote URLs never decide identity, so a renamed clone keeps its memory and two same-named repositories are never conflated. Clones and forks that share a root commit share one binding. No match is **unbound**; more than one is **ambiguous**; an unreadable registry, memory repository or binding is **unavailable**. `record.py resolve` performs this check.
 
@@ -51,21 +51,19 @@ One rule: a scope is a folder, and every scope folder has the same three entries
 
 **Legacy in-repo memory.** If the repository is unbound and already has an `.acm/` from an earlier ACM version, that is legacy memory: say so, read it, record in its existing single-file format, create no new in-repository memory root (its derived aids may be added), and recommend migration.
 
-**Governing chain.** Memory-wide `destination.md` → repository → each enclosing path scope, outermost first → task `destination.md`. A task that spans several paths lives at repository level and names those paths in its own `destination.md`; it reads those paths' mandates as peers, and a conflict between them pauses the affected action until authorized resolution. Read broadest first and label each ("memory mandate", "repo mandate", "path mandate", "task mandate"); the higher scope wins, and a lower one may narrow but never contradict it. Never read above `.acm-root` and never walk up the code tree for mandates. A required higher mandate that cannot be read blocks the governed work it covers. In legacy memory the chain is the in-repo `.acm/destination.md` and its task scopes.
+**Governing chain.** Memory-wide `mission.md` → repository → each enclosing path scope, outermost first → task `mission.md`. A task that spans several paths lives at repository level and names those paths in its own `mission.md`; it reads those paths' mandates as peers, and a conflict between them pauses the affected action until authorized resolution. Read broadest first and label each ("memory mandate", "repo mandate", "path mandate", "task mandate"); the higher scope wins, and a lower one may narrow but never contradict it. Never read above `.acm-root` and never walk up the code tree for mandates. A required higher mandate that cannot be read blocks the governed work it covers. In legacy memory the chain is the in-repo `.acm/mission.md` and its task scopes.
 
-**Task scopes.** One repository often carries several unrelated tasks, and a single trail then mixes arcs that share nothing but a directory. A task gets a named scope — `tasks/<task>/` in a bound scope, `.acm/<task>/` in legacy memory — with its own trail and optional `learning.md` and `destination.md`. The active scope is the narrowest that applies: the task scope when the confirmed mandate names a task, else the path scope the work is inside (when one exists), else the repository scope, else (work not tied to a repository) the memory-wide scope of the one registered memory, or of the memory the operator names when several are registered, with `repository` stated as `none (memory-wide)`; Intent selects it and names it in its narration (see [intent/SKILL.md](../intent/SKILL.md)). Every skill reads the parent scopes first and reads and writes only the active scope. A task scope is created only when a confirmed mandate names it, never as a side effect of guessing a task boundary; entries are never merged or moved between scopes, and a finished task scope stays as evidence.
+**Task scopes.** One repository often carries several unrelated tasks, and a single trail then mixes arcs that share nothing but a directory. A task gets a named scope — `tasks/<task>/` in a bound scope, `.acm/<task>/` in legacy memory — with its own trail and optional `learning.md` and `mission.md`. The active scope is the narrowest that applies: the task scope when the confirmed mandate names a task, else the path scope the work is inside (when one exists), else the repository scope, else (work not tied to a repository) the memory-wide scope of the one registered memory, or of the memory the operator names when several are registered, with `repository` stated as `none (memory-wide)`; Intent selects it and names it in its narration (see [intent/SKILL.md](../intent/SKILL.md)). Every skill reads the parent scopes first and reads and writes only the active scope. A task scope is created only when a confirmed mandate names it, never as a side effect of guessing a task boundary; entries are never merged or moved between scopes, and a finished task scope stays as evidence.
 
-**Recording in a bound scope.** Each entry is one new file `records/<UTC yyyyMMddTHHmmssZ>-<slug>.md`; its content is never changed or lost. An existing identifier with identical content is already accepted; with different content it is a collision: report it, never overwrite, and write the new record under a new identifier. A correction is a new record that references the old one. A legacy `audit-trail.md` in a bound scope is read before `records/` and never appended to. Besides the entry fields below, each record states `record` (its identifier: the file's path in the memory repository), `time` (UTC), `scope`, `repository` (id @ root commit, or `none (memory-wide)`), `session` (the host's session or run identifier; `unknown` when not exposed), `authority` (the prompt, destination or delegation acted under) and `mandate` (memory repository commit or destination hash); `agent` is `unknown` when not known, never invented. A completion also states `completes:` (the checkpoint it closes). A checkpoint carries the interpretation, evidence examined, decision, prediction and authority; the completion carries the action, validation, prediction comparison, reflection and next moves. Ordinary writers do not regenerate and commit derived views in a shared scope: history and learning are generated locally on demand, `learning.md` is refreshed only by Learn (or by Work in its own runs), and each is labelled derived with its source revision. Committing and pushing memory records follows the memory-wide destination's policy; without one, leave them for the operator and say so.
+**Recording in a bound scope.** Each entry is one new file `records/<UTC yyyyMMddTHHmmssZ>-<slug>.md`; its content is never changed or lost. An existing identifier with identical content is already accepted; with different content it is a collision: report it and write nothing (run again for a new timestamp). A correction is a new record that references the old one. Read `records/` in file-name order. A legacy `audit-trail.md` in a bound scope is read before `records/` and never appended to. Besides the entry fields below, each record states `record` (its identifier: the file's path in the memory repository), `time` (UTC), `scope`, `repository` (id @ root commit, or `none (memory-wide)`), `session` (the host's session or run identifier; `unknown` when not exposed), `authority` (the prompt, mission or delegation acted under) and `mandate` (`sha256:` and the first 12 hex characters of the governing `mission.md` — the narrowest scope's, else the next broader one — or `none` when no mission governs); `agent` is `unknown` when not known, never invented. A completion also states `completes:` (the checkpoint it closes). A checkpoint carries the interpretation, evidence examined, decision, prediction and authority; the completion carries the action, validation, prediction comparison, reflection and next moves. Ordinary writers do not regenerate and commit derived views in a shared scope: the marker extract is generated locally on demand, `learning.md` is refreshed only by Learn (or by Work in its own runs), and each is labelled derived with its source revision. Committing and pushing memory records follows the memory-wide mission's policy; without one, leave them for the operator and say so.
 
-**Sealing.** So a scope's number of files grows with months, not with records, each closed UTC month is sealed. Before writing a record, if the scope's `records/` still holds records from an earlier month, seal that month first as its own commit: create `records/<yyyy-MM>.md` with each of that month's records in file-name order, each preceded by a line `<!-- record: <file name> bytes:<n> sha256:<hash> -->` (lowercase hex) and followed by its exact `n` bytes (then one LF that belongs to the sealed file, not to the record); remove exactly those records; commit both together. If the sealed file already exists or the push is rejected, pull: if the month is now sealed, drop your seal, re-accept any of your records of that month that the sealed file lacks under a new name with the current time, and never seal that month again; if it is not sealed, retry. Where commits are not permitted, leave closed months unsealed and say so. Never edit a sealed file. A record is exactly the `n` bytes after its marker, so a marker-like line inside a record is content. A record whose name is in a sealed file is already accepted when its SHA-256 equals the marker's, and a collision otherwise; a late record for a sealed month is written under a new name with the current time. Keep records byte for byte: the memory repository must not normalize their line endings (for Git, `**/records/** -text` in `.gitattributes`). Sealing needs only git and a byte-count and SHA-256 tool. Read `records/` in file-name order; sealed months sort first.
-
-**Recording in legacy memory.** One file per scope, `.acm/audit-trail.md` or `.acm/<task>/audit-trail.md`: append-only, one `##` entry per recorded iteration, newest at the bottom, with `generated/trail-markers.md` regenerated alongside it when the helper is available.
+**Recording in legacy memory.** One file per scope, `.acm/audit-trail.md` or `.acm/<task>/audit-trail.md` (the mission file of such a memory may still be named `destination.md`: read it as `mission.md`): append-only, one `##` entry per recorded iteration, newest at the bottom, with `generated/trail-markers.md` regenerated alongside it when the helper is available.
 
 ### Helper and commit routine
 
-The skills repository's optional `<skills-repo>/harness/tools/record.py` applies these rules from the work repository's directory (or `$RECORD_ROOT`); the one-line installer does not copy it and it is never committed to a target. `resolve` prints the bound scope or the reason there is none; `new --slug=<slug>` creates a bound record (`--body-file <file>` accepts a finished entry create-only; a stub created without it is a local draft until committed) or appends a legacy stub; `index`, `markers` and `summary` read a legacy `audit-trail.md` first, then the `records/` in filename order; `--scope <task>` addresses a task scope and `--path <code/path>` a path scope; together they address a task inside a path scope.
+The skills repository's optional `<skills-repo>/harness/tools/record.py` applies these rules from the work repository's directory (or `$RECORD_ROOT`); the one-line installer does not copy it and it is never committed to a target. `resolve` prints the bound scope or the reason there is none (and says when the work repository is a shallow clone: fetch the full history first); `new --slug=<slug>` creates a bound record — it exits non-zero without writing when the record name already exists, so re-run it for a new timestamp — (`--body-file <file>` accepts a finished entry create-only; a stub created without it is a local draft until committed) or appends a legacy stub; `index`, `markers` and `summary` read a legacy `audit-trail.md` first, then the `records/` in filename order; `--scope <task>` addresses a task scope and `--path <code/path>` a path scope; together they address a task inside a path scope.
 
-In a bound scope, commit the record in the memory repository per the memory-wide destination's policy, subject `trail: <slug>`, and commit the work only as the work's own authority allows. In legacy memory, regenerate the derived files and commit them with the entry:
+In a bound scope, commit the record in the memory repository per the memory-wide mission's policy, subject `trail: <slug>`, and commit the work only as the work's own authority allows. In legacy memory, regenerate the derived files and commit them with the entry:
 
 ```
 python <skills-repo>/harness/tools/record.py markers --write
@@ -75,15 +73,15 @@ git commit -m "trail: <slug>"
 
 When the entry records a silence verdict, put the verdict and the evaluator in the commit subject — `git commit -m "trail: <slug> - bounded silence, <model family and version>"` — so the lease state is readable from `git log` without opening the trail.
 
-If Learn ran this session and updated `learning.md`, include it in the same commit. `destination.md` is operator-managed and is committed only when the operator changes it — never as a side effect of an agent run.
+If Learn ran this session and updated `learning.md`, include it in the same commit. `mission.md` is operator-managed and is committed only when the operator changes it — never as a side effect of an agent run.
 
 ### What a scope holds
 
 The trail is what every run leaves; the other files are optional until used. Conformance to the Agent Context Memory specification this skillset implements ([agent-context-memory](https://github.com/ntholm86/agent-context-memory)) is defined by its section 7.3, not by this skill. The optional files:
 
 - `generated/` — optional, disposable reading aids, never hand-written: `trail-markers.md` and, once the recent window is full, `trail-markers-archive.md`, made only by `record.py markers --write`. Every file starts with a GENERATED banner and none is required reading. `trail-markers.md` holds the most recent `[!REALIZATION]` and `[!REVERSAL]` markers with date+slug context, bounded to a recent window; older markers move to `trail-markers-archive.md`, read only when the window does not cover what is needed. Improve, Learn and Intent read the extract conditionally, before the full trail. Adopt it when the trail is long enough that reading it in full every run is wasteful. In legacy memory it is regenerated at every commit when the helper is available, and otherwise may lag; in a bound scope it is a local view as above, and memory repositories ignore `generated/`.
-- `learning.md` — what this scope has learned so far, written by Learn; recommended once arc-level synthesis earns its cost. The destination is the goal the operator holds and rarely changes; the learning is the agent's current synthesis of where the target is, rewritten each Learn run. The destination is input to the loop; the learning is output. It has nothing to do with training a model.
-- `transcripts/` — verbatim transcript exports (see "Independent capture"). `sessions/` — legacy pre-v2.0.0 agent-authored summaries, not written routinely (not the specification's independent-evidence folder, `evidence/`).
+- `learning.md` — what this scope has learned so far, written by Learn; recommended once arc-level synthesis earns its cost. The mission is the goal the operator holds and rarely changes; the learning is the agent's current synthesis of where the target is, rewritten each Learn run. The mission is input to the loop; the learning is output. It has nothing to do with training a model.
+- `evidence/` — independent evidence: harness capture and verbatim transcript exports (see "Independent capture").
 
 Record does not routinely create agent-authored session summaries.
 
@@ -240,11 +238,11 @@ For every entry:
 3. Name and reject at least one alternative when a decision exists.
 4. Prefer literal operator text and tool evidence over paraphrase.
 
-Independent capture is optional for ordinary Record validity. When the operator wants it surfaced in memory, link or copy it at `transcripts/<date>-<slug>.md` in the active scope and add `transcript-file:` plus `transcript-fidelity:`:
+Independent capture (ACM R-04, the evidence tier of full conformance) is required here for work that takes effect with no human gate; without it the record is the agent's testimony only. For gated work it is optional. When the operator wants it surfaced in memory, link or copy it at `evidence/<date>-<slug>.md` in the active scope and add `transcript-file:` plus `transcript-fidelity:`:
 
 - `verbatim` - exact export from an independent source.
 - `verbatim-structural` - independent export produced through a structural capture workflow.
-- `reconstructed` - legacy self-authored reconstruction; weakest fidelity and never independent.
+- `reconstructed` - self-authored reconstruction; weakest fidelity and never independent. It is not placed in `evidence/`; if kept, it belongs in a record, marked reconstructed.
 
 Never label reconstructed material as verbatim.
 
@@ -264,19 +262,21 @@ If you are unsure whether this session warrants an entry: if a decision was made
 
 **Each iteration is recorded before the next begins: a Change writes a checkpoint before its first change or other consequential action and a completion after it; any other outcome writes one record.**
 
+**Checkpoint rule (the single definition).** Write the checkpoint. If the mandate's Human gate says the agent may proceed before review, proceed; otherwise leave the checkpoint for the operator to accept and wait. A run with no mission has no Human gate section: the operator's Proceed (or delegation) for that run is the acceptance.
+
 Do not buffer entries to write at the end of all iterations. The trail is the checkpoint: if the agent crashes, times out, or the user stops the run after iteration 3 of 10, the first 3 entries must already be recorded. At the start of a run, look for an open checkpoint (one no completion record names and no later record supersedes with `supersedes:`): complete it if its decision still holds, or write a record that says why it no longer does and states `supersedes:` with the checkpoint's identifier; in a legacy trail, an entry whose decision and prediction were recorded but whose completion never followed.
 
 The mandatory sequence per iteration:
 
 ```
 iteration N:
-  1. a Change: record the checkpoint, commit it where permitted (otherwise leave it for the operator to accept, and wait for that), and only then make the first change
+  1. a Change: record the checkpoint, commit it where permitted, apply the checkpoint rule above, and only then make the first change
        bound scope:   create records/<UTC>-<slug>-N-checkpoint.md (record.py new --body-file)
        legacy memory: append to .acm/audit-trail.md
   2. record the completion (or the one record for any other outcome)
        bound scope:   create records/<UTC>-<slug>-N.md (record.py new --body-file)
        legacy memory: append to .acm/audit-trail.md, then record.py markers --write when the helper is available
-  3. commit per the "Helper and commit routine" above where the memory-wide destination allows ("trail: <slug>-N"); otherwise leave it for the operator and say so
+  3. commit per the "Helper and commit routine" above where the memory-wide mission allows ("trail: <slug>-N"); otherwise leave it for the operator and say so
   ↓ only now begin iteration N+1
 ```
 
@@ -304,7 +304,7 @@ If yes, the trail is sufficient. If no, something is missing.
 
 ## Composing with other skills
 
-Record is the automatic egress service for the full suite. Destination, Improve, Learn, and Probe invoke it without operator orchestration. When Intent is active, paste its narration verbatim into the "Interpretation of the ask" section of the same entry — Intent and Record form the ingress/egress envelope around one substantive operation, not two separate records.
+Record is the automatic egress service for the full suite. Mission, Improve, Learn, and Probe invoke it without operator orchestration. When Intent is active, paste its narration verbatim into the "Interpretation of the ask" section of the same entry — Intent and Record form the ingress/egress envelope around one substantive operation, not two separate records.
 
 Record also works standalone for consequential conversations, manual operations, or decisions outside another skill's workflow, and as the independent writer in Improve's High-Fidelity Mode.
 

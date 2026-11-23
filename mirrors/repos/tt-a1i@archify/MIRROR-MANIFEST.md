@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tt-a1i/archify` — 26 default patterns, 8 followed patterns, 40 file(s) materialized.
+Mirror of `tt-a1i/archify` — 26 default patterns, 8 followed patterns, 41 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tt-a1i/archify` — 26 default patterns, 8 followed patterns, 40 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 40 |
+| Files         | 41 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -91,21 +91,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`.agents/skills/test-value/references/decision-examples.md`](.agents/skills/test-value/references/decision-examples.md) |
 | 24 | ✓ | [`.agents/skills/test-value/SKILL.md`](.agents/skills/test-value/SKILL.md) |
 | 25 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 26 | ✓ | [`archify/references/architecture-layout-repair.md`](archify/references/architecture-layout-repair.md) |
-| 27 | ✓ | [`archify/SKILL.md`](archify/SKILL.md) |
-| 28 | ✓ | [`benchmarks/real-repo-generation/prompts.md`](benchmarks/real-repo-generation/prompts.md) |
-| 29 | ✓ | [`benchmarks/real-repo-generation/report-template.md`](benchmarks/real-repo-generation/report-template.md) |
-| 30 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 31 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
-| 32 | ✓ | [`llms.txt`](llms.txt) |
-| 33 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 34 | → | [`archify/references/authoring-contract.md`](archify/references/authoring-contract.md) |
-| 35 | → | [`archify/references/delivery-contract.md`](archify/references/delivery-contract.md) |
-| 36 | → | [`benchmarks/real-repo-generation/README.md`](benchmarks/real-repo-generation/README.md) |
-| 37 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 38 | → | [`REVIEWING.md`](REVIEWING.md) |
-| 39 | → | [`SECURITY.md`](SECURITY.md) |
-| 40 | → | [`viewer/README.md`](viewer/README.md) |
+| 26 | ✓ | [`archify-pr/SKILL.md`](archify-pr/SKILL.md) |
+| 27 | ✓ | [`archify/references/architecture-layout-repair.md`](archify/references/architecture-layout-repair.md) |
+| 28 | ✓ | [`archify/SKILL.md`](archify/SKILL.md) |
+| 29 | ✓ | [`benchmarks/real-repo-generation/prompts.md`](benchmarks/real-repo-generation/prompts.md) |
+| 30 | ✓ | [`benchmarks/real-repo-generation/report-template.md`](benchmarks/real-repo-generation/report-template.md) |
+| 31 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 32 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
+| 33 | ✓ | [`llms.txt`](llms.txt) |
+| 34 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 35 | → | [`archify/references/authoring-contract.md`](archify/references/authoring-contract.md) |
+| 36 | → | [`archify/references/delivery-contract.md`](archify/references/delivery-contract.md) |
+| 37 | → | [`benchmarks/real-repo-generation/README.md`](benchmarks/real-repo-generation/README.md) |
+| 38 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 39 | → | [`REVIEWING.md`](REVIEWING.md) |
+| 40 | → | [`SECURITY.md`](SECURITY.md) |
+| 41 | → | [`viewer/README.md`](viewer/README.md) |
 
 ---
 

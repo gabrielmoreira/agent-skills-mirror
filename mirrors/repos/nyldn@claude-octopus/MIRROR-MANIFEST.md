@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nyldn/claude-octopus` — 26 default patterns, 1 followed patterns, 278 file(s) materialized.
+Mirror of `nyldn/claude-octopus` — 26 default patterns, 2 followed patterns, 279 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `nyldn/claude-octopus` — 26 default patterns, 1 followed patterns, 2
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 278 |
+| Followed pats | 2 |
+| Files         | 279 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `nyldn/claude-octopus` — 26 default patterns, 1 followed patterns, 2
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `docs/DELIVERY.md`
 - `docs/CLAUDE-NATIVE-INTEGRATION.md`
 
 ## File Index
@@ -337,6 +338,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 276 | ✓ | [`skills/sys-configure/SKILL.md`](skills/sys-configure/SKILL.md) |
 | 277 | ✓ | [`vendors/ui-ux-pro-max-skill/CLAUDE.md`](vendors/ui-ux-pro-max-skill/CLAUDE.md) |
 | 278 | → | [`docs/CLAUDE-NATIVE-INTEGRATION.md`](docs/CLAUDE-NATIVE-INTEGRATION.md) |
+| 279 | → | [`docs/DELIVERY.md`](docs/DELIVERY.md) |
 
 ---
 

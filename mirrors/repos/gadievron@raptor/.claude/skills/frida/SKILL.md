@@ -124,7 +124,7 @@ Frida output is automatically consumed by downstream pipelines when evidence exi
 | Consumer | What it reads | What it produces |
 |----------|--------------|-----------------|
 | `/agentic` reachability prepass | `events.jsonl` function names | `metadata.frida_runtime_trace` on inventory items; promotes `FRIDA_RUNTIME_TRACE` witness (SOUND) |
-| `/validate` Stage B | `events.jsonl` function names | `runtime_evidence` annotations on attack path steps; proximity floor at 6 |
+| `/validate` Stage B | `events.jsonl` function names | `runtime_evidence` annotations on attack path steps (graded `receipt_stamp: "frida:runtime"` / `evidence_role: "detection"` in the shared evidence_grade vocabulary); proximity floor at 6 |
 | `/understand --map` context bridge | `events.jsonl` file operations | `ObserveProfile` merged into context map (read/write/stat/connect paths) |
 | Coverage store | `coverage.drcov` (bb-coverage template) | Function-level coverage marks via existing `import_drcov` pipeline |
 
@@ -134,6 +134,35 @@ and `jni-trace` runs feed NO runtime evidence — their outputs are the
 seed corpus and the JNI mapping. A collection pass that yields zero
 evidence reports its unattributable events (with caller modules) as a
 warning; routine startup drops on evidence-bearing runs log at debug.
+
+Evidence grade: frida receipts speak the evidence_grade exact-spelling
+vocabulary (`core/audit/evidence_grade.py`) — ONE taxonomy across
+`/audit`, `/validate` and dark_verify. Attributed execution facts are
+verification role; unattributed presence is detection role —
+corroboration that never convicts alone. Not every registered spelling
+has a producer yet; what actually stamps artifacts today:
+
+- `frida:token-at-sink` (verification) — minted by the io-correlation
+  join (`packages/frida/correlate.py`, `receipt_stamp` in
+  `io-correlation.json`). The stamp is an operator-facing annotation:
+  no automated consumer promotes it into an outcome's `evidence_tool`
+  (census-enforced, `packages/frida/tests/test_io_correlation_consumers.py`).
+- `frida:sink-observed` (detection) — minted by the patch oracle's
+  still-fires report (`packages/frida/patch_oracle.py`).
+- `frida:runtime` (detection) — minted by the `/audit` observation
+  seam (`core/audit/frida_observe.py`) and the `/validate` Stage B
+  bridge (`core/orchestration/frida_validation_bridge.py`).
+- `frida:sanitizer-crash`, `frida:exec-load` (verification) —
+  registered and operator-recordable at the G2 gate once a confirmed
+  sweep receipt exists; no automated producer mints them yet.
+- `frida:coverage`, `frida:jni-trace`, `frida:call-edge` (detection) —
+  forward-declared vocabulary for those collection templates; no
+  producer mints them yet (coverage/JNI output feeds its own
+  pipelines, unstamped).
+
+Dynamic evidence proves presence, never absence: no frida receipt
+refutes a finding, except that a positive runtime observation refutes
+a dead-code/unreachable dismissal (the reach-witness promote family).
 
 No flags needed — consumers discover evidence via `packages.frida.evidence.discover_evidence()` and gate on `packages.frida.available()`.
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pingdotgg/t3code` — 26 default patterns, 10 followed patterns, 101 file(s) materialized.
+Mirror of `pingdotgg/t3code` — 26 default patterns, 10 followed patterns, 102 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pingdotgg/t3code` — 26 default patterns, 10 followed patterns, 101 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 10 |
-| Files         | 101 |
+| Files         | 102 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -159,16 +159,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 89 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 90 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 91 | ✓ | [`docs/internals/server-updates.md`](docs/internals/server-updates.md) |
-| 92 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 93 | → | [`docs/internals/effect-services.md`](docs/internals/effect-services.md) |
-| 94 | → | [`docs/internals/environment-auth.md`](docs/internals/environment-auth.md) |
-| 95 | → | [`docs/internals/remote.md`](docs/internals/remote.md) |
-| 96 | → | [`docs/internals/t3-connect.md`](docs/internals/t3-connect.md) |
-| 97 | → | [`docs/internals/testing.md`](docs/internals/testing.md) |
-| 98 | → | [`docs/internals/web-ui.md`](docs/internals/web-ui.md) |
-| 99 | → | [`docs/operations/scenarios.md`](docs/operations/scenarios.md) |
-| 100 | → | [`evals/README.md`](evals/README.md) |
-| 101 | → | [`SECURITY.md`](SECURITY.md) |
+| 92 | ✓ | [`skills/t3-workflows/SKILL.md`](skills/t3-workflows/SKILL.md) |
+| 93 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 94 | → | [`docs/internals/effect-services.md`](docs/internals/effect-services.md) |
+| 95 | → | [`docs/internals/environment-auth.md`](docs/internals/environment-auth.md) |
+| 96 | → | [`docs/internals/remote.md`](docs/internals/remote.md) |
+| 97 | → | [`docs/internals/t3-connect.md`](docs/internals/t3-connect.md) |
+| 98 | → | [`docs/internals/testing.md`](docs/internals/testing.md) |
+| 99 | → | [`docs/internals/web-ui.md`](docs/internals/web-ui.md) |
+| 100 | → | [`docs/operations/scenarios.md`](docs/operations/scenarios.md) |
+| 101 | → | [`evals/README.md`](evals/README.md) |
+| 102 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

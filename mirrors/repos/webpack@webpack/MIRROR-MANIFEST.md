@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `webpack/webpack` — 26 default patterns, 8 followed patterns, 10 file(s) materialized.
+Mirror of `webpack/webpack` — 26 default patterns, 8 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `webpack/webpack` — 26 default patterns, 8 followed patterns, 10 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 10 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,14 +68,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`docs/syntax.md`](docs/syntax.md) |
-| 3 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 4 | → | [`docs/caching.md`](docs/caching.md) |
-| 5 | → | [`docs/options.md`](docs/options.md) |
-| 6 | → | [`docs/performance.md`](docs/performance.md) |
-| 7 | → | [`docs/pull-requests.md`](docs/pull-requests.md) |
-| 8 | → | [`docs/runtime.md`](docs/runtime.md) |
-| 9 | → | [`TESTING_DOCS.md`](TESTING_DOCS.md) |
-| 10 | → | [`tooling/COMPARE_TOOLS.md`](tooling/COMPARE_TOOLS.md) |
+| 3 | ✓ | [`docs/worker-pool.md`](docs/worker-pool.md) |
+| 4 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 5 | → | [`docs/caching.md`](docs/caching.md) |
+| 6 | → | [`docs/options.md`](docs/options.md) |
+| 7 | → | [`docs/performance.md`](docs/performance.md) |
+| 8 | → | [`docs/pull-requests.md`](docs/pull-requests.md) |
+| 9 | → | [`docs/runtime.md`](docs/runtime.md) |
+| 10 | → | [`TESTING_DOCS.md`](TESTING_DOCS.md) |
+| 11 | → | [`tooling/COMPARE_TOOLS.md`](tooling/COMPARE_TOOLS.md) |
 
 ---
 

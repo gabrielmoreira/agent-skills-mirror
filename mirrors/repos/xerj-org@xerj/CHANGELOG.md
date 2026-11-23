@@ -9,6 +9,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`search.max_buckets` counts the buckets a search returns, not the
+  distinct keys a `terms` aggregation sees (#3362).** A top-10 over a field
+  with more than 65,536 distinct values (user IDs, IPs) is served with exact
+  counts, as in Elasticsearch: over 100,000 distinct keys, `terms size:10`
+  answers 200 with `sum_other_doc_count` 99,991. Only a request whose kept
+  buckets (`size`, nested sub-aggregations, composite pages, histograms) are
+  more than the limit fails with HTTP 400 `too_many_buckets_exception`. This
+  applies on one index and across indices. Earlier builds kept the first
+  65,536 keys in document order with a wrong `sum_other_doc_count`, and an
+  intermediate main build refused every such request with 400. The
+  `search.max_buckets` cluster setting now also raises or lowers the engine's
+  own cap (histogram gap fill, `multi_terms`); clearing it restores
+  `limits.max_buckets` from the node config.
+
+- **BM25 now normalises long fields by their real length (#3007).** The
+  per-document field-length byte saturated at 1,690 tokens, so every longer
+  field was scored as if it were 1,690 tokens long while the average used the
+  true lengths, and long pages outranked the page that answered the query.
+  New segments store the length on Lucene's `SmallFloat.intToByte4` scale
+  (exact below 24 tokens, reaches 2^31). Measured on SearchTome medicine
+  (121 pages, 1,993 queries, `multi_match` on title + content, k=3): R@1
+  56.60 → 64.78, R@3 76.77 → 81.74 (paired randomization p < 0.001). BEIR
+  nDCG@10, plain `multi_match`: SciFact 0.6572 → 0.6537 (p = 0.14),
+  NFCorpus 0.3016 → 0.3020; `xerj eval` (the `xerj search` body): SciFact
+  0.6550 → 0.6552, NFCorpus 0.3058 → 0.3087 (p = 0.006). Segments written
+  before this release keep their old lengths until they are reindexed; a
+  binary older than this one refuses the new norms files instead of
+  misreading them.
+
+- **`xerj autoindex` analyzes Chinese-dominant text with CJK bigrams and folds
+  Traditional Han to Simplified (#3377).** When at least 20% of the sampled
+  letters in a dataset's text fields are Han/kana/Hangul, the index declares
+  the new `xerj_cjk` analyzer (`cjk` bigrams + Traditional→Simplified folding
+  from Unihan `kSimplifiedVariant`); text with kana gets plain `cjk`, and
+  English keeps `stemmer`. `xerj search`, `xerj eval` and the MCP
+  `xerj_search` drop the per-run CJK phrase clauses (#2580) on such indices.
+  The `cjk` tokenizer now splits non-CJK runs on word boundaries and drops
+  punctuation (`revenue,` is `revenue`; `，` is no longer a token). On the
+  issue's 29-file PRC statute corpus (20 law questions, passage holding the
+  answer in the top k): R@1 0.45 → 0.95, R@3 0.60 → 1.00; the same
+  questions converted to Traditional: R@1 0.65 → 0.90, R@3 0.80 → 0.95.
+  English results are unchanged (SearchTome medicine: identical ranks).
+  An explicit `cjk` mapping keeps ES's unfolded behaviour. Existing indices
+  keep their analyzer until reindexed.
+
 - **Hybrid queries read `_source` for the returned page only (#3018).** The
   BM25 and kNN legs now return ids, scores and `seq_no`s, fusion moves hits
   instead of copying them, and only the `size` page documents are read
@@ -41,6 +86,93 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Native `q` and `multi_match` on `*` find documents again (#3413).**
+  `multi_match` with `fields: ["*"]`, which is what the native search `q`
+  parameter sends, matched nothing, so every `q` search returned 0 hits. A
+  `*` or `title*` field pattern in `multi_match`, and the unqualified terms of
+  a `query_string` with no `default_field`, now resolve to the mapped `text`
+  and `keyword` fields the pattern names, as in Elasticsearch. Numeric,
+  boolean, date and ip fields are not searched through a pattern. A
+  field-less `query_string` now ranks by BM25 (a per-term `dis_max` over those
+  fields) instead of counting matched terms, before and after `_flush`. A
+  `query_string` with a `default_field` no longer matches other fields in
+  unflushed documents. Because the pattern resolves against the mapping, a
+  field-less or `fields: ["*"]` `query_string` no longer matches through an
+  `index: false` field, a gap listed when `index` on the mapping started to be
+  honoured (`more_like_this` without `fields` still reaches it). A
+  `multi_match` over text and keyword fields now highlights its matches; it
+  highlighted nothing before. With
+  `explain: true`, a field-less clause reports
+  `combine: "other"` only because its terms take the best field, and an
+  opaque field-less `query_string` reports `"sum"`.
+
+- **`_forcemerge` respects the process memory cap and survives a dropped
+  client (#2917).** A forced merge was exempt from every memory rule. It now
+  waits out an engaged breaker before it starts, stops (inputs kept) when RSS
+  reaches the process limit or before an input decode that would reach it,
+  and its output write is refused when it would end past the watermark. After
+  two retries it answers HTTP 429 `circuit_breaking_exception` with the
+  numbers, and the index keeps every segment and document. A dropped client
+  no longer cancels the merge half way, leaving an unpublished output on
+  disk: like Elasticsearch, the merge continues and completes. The merge also
+  holds less: the "never worse" LZ4 check sizes a large input chunk by chunk
+  instead of compressing all of it (about 0.6x the merged JSON), the survivor
+  scan borrows each input's rows instead of copying them, and the
+  publish-time warm charges its decode's transient. Measured on 84,600 docs
+  with a 1024-d `dense_vector` (736 MB, 9 segments, load 1-30): peak RSS
+  during `_forcemerge` 4,751 / 4,919 MB before, 4,204 / 4,285 MB after at an
+  8 GiB cap; at a 4 GiB cap main peaked at 4,248 MB (past the cap) and now
+  answers 429 at 4,014 MB; at 5 GiB both complete, peak 4,192 MB before and
+  3,484-4,620 MB after.
+
+- **A `_forcemerge` that is still merging no longer gets a 429 (#3414).**
+  The 429 from #2917 counted every pass in which one batch stopped at the
+  memory limit, even when the same pass merged other batches. A large index
+  that merged part of its batches per pass got a 429 on its third pass, half
+  merged. Only passes in a row that merge nothing now count towards it.
+
+- **Every node a client starts now leads its own session (#3267).** The hub's
+  pack node, background `xerj hub pull`s and the server `xerj brain` boots
+  were only put in their own process group, so they stayed in the
+  terminal's session and could still get SIGHUP (with SIGCONT, once their
+  group was orphaned) when that terminal closed. They now use the same
+  `setsid` spawn as `xerj --detach` and MCP/CLI auto-start: no controlling
+  terminal, stdin closed, output to a log. On Windows they also leave the
+  parent's job when it allows that. When auto-start is off, the MCP
+  "start one with" hint now prints `xerj --detach --insecure --data-dir
+  ~/xerj-data`. A foreground node started from an agent's tool call dies
+  with that call's shell. Flag names are unchanged. The behaviour is
+  written up in [docs/LOCAL_NODE.md](docs/LOCAL_NODE.md).
+
+- **An MCP or CLI call no longer waits 120 s for a node that is shutting
+  down (#3267).** After SIGTERM a node closes its port and then flushes, for
+  ~11 s in one run. An auto-start in that window found `node.lock` held by a
+  live pid and waited for that pid to answer. It never would, so the wait ran
+  the full 120 s and the call failed. The client now starts the node as soon
+  as the old pid exits. A lock holder stopped with SIGSTOP is reported at
+  once with `kill -CONT <pid>`. Unit test: 60.08 s timeout before, 1.5 s
+  after.
+
+- **`xerj autoindex --no-graph` migrates a pre-generation journal in place
+  (#3281).** Re-indexing a folder whose state directory still holds a resume
+  journal from an older release (or from a default graph run) used to stop
+  with "legacy nonempty plan that cannot become generation authority" and a
+  rebuild under a new `--state-dir` and `--prefix`, even with `--fresh`; the
+  field report recovered only by deleting `journal.ndjson` by hand and running
+  `xerj autoindex remove`. The run now keeps the journal as
+  `journal.ndjson.legacy-<ts>`, removes this folder's `<prefix>-*` indices and
+  catalog rows as `remove` does, and rebuilds them from the folder as the first
+  generation, exiting 0. That also clears the `semantic_text` to `text` mapper
+  conflict a `--no-semantic` rerun met on the older prose index. Searches on
+  the prefix see the indices empty until the rebuild finishes. `--dry-run`
+  still only reports.
+
+- **`profile: true` requests always run fresh again (#3315, #3020).** Since
+  #3315 a repeated identical profile request was answered from the
+  whole-response cache, with the first run's timings. Profile requests now
+  never use that cache, as in ES. `profile.shards[*].request_cache` is kept
+  and always reads `"bypass"` on a profile response.
+
 - **Searches no longer wait on WAL and snapshot fsyncs while bulk writes run
   (refs #3324 #3331).** Three code paths held the collection-publication
   bracket (every search on the index waits while it is open) across disk
@@ -62,10 +194,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Holds and waits of 1 s or more (`XERJ_STALL_TRACE_MS` sets the threshold)
   are now logged at WARN with the holder's call site.
 
+- **A `range` bound under `format: date_optional_time` (or
+  `date_optional_time_nanos`) whose year is too far from 1970 for epoch
+  milliseconds is an `illegal_argument_exception`**, as in Elasticsearch
+  8.18: `lte: 522000000` (the year 522000000) answers 400 with root cause
+  `illegal_argument_exception`, "date[...] is too far in the future to be
+  represented in a long milliseconds variable" (or "past"). It was a
+  `parse_exception`. Only a bare year is covered: a value that does not
+  parse at all and the strict formats keep `parse_exception`, as in
+  Elasticsearch, and so, unlike Elasticsearch, do such a year followed by a
+  month (`522000000-01-01`) and a `uuuu` pattern.
+
 - **Short Chinese, Japanese, and Korean document bodies are searchable
   after autoindexing (#3330).** Autoindex now maps these bodies as text
   even when they lack whitespace. Re-index previously affected folders
   with a fresh prefix and state directory.
+
+- **A point-in-time search that also names an index is refused with a
+  400**, as Elasticsearch 8.13 refuses it (`action_request_validation_exception`,
+  "[indices] cannot be used with point in time. Do not specify any index with
+  point in time."). `POST /{index}/_search` with a `pit`, and an `_msearch`
+  item with a `pit` whose header or `/{index}/_msearch` path names an index,
+  searched the PIT's indices and ignored the named ones. One such `_msearch`
+  item fails the whole request, and the reason lists every such item.
+  `/_search` and `_msearch` items that name no index run as before.
 
 - **A collapsed `_search` or `_msearch` whose `collapse.inner_hits` block has
   no `name` is refused with a 400**, as Elasticsearch 8.13 refuses it

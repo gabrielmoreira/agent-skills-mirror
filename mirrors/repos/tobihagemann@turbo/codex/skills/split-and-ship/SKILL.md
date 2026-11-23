@@ -7,19 +7,21 @@ description: "Ship an approved split plan as one branch and PR per change group,
 
 Ship an approved split plan so each change group becomes its own reviewable unit, either as a separate branch and PR or as a sequential commit on the current branch.
 
-## Context
-
-A split plan must exist in the conversation. The plan specifies an ordered list of groups, each with a name, file list, and any dependencies on earlier groups.
-
 ## Task Tracking
 
 At the start, use `update_plan` to track each phase, restating any remaining steps of a parent workflow alongside them:
 
-1. Choose realization path
-2. Ship the groups
-3. Summarize
+1. Verify the groups and choose a shipping path
+2. Ship as separate branches and PRs (if chosen)
+3. Ship as commits on the current branch (if chosen)
 
-## Step 1: Choose Realization Path
+## Step 1: Verify the Groups and Choose a Shipping Path
+
+Use the approved, ordered groups and their dependencies from the conversation. Before either handoff below, use `update_plan` to close all three tasks for this split invocation as handed off, preserving any parent tasks. The router owns the remaining shipping work.
+
+If the user invoked this skill directly without approved groups, hand off to the `$ship` skill with their split request and return its outcome. It owns grouping and calls this skill with the approved plan.
+
+Compare the full staged diff with the approved groups, hunk by hunk for shared files. If unrelated changes are staged, leave the index intact and resolve the mismatch with the user. If approved hunks still need staging, hand off to the `$ship` skill with the approved plan and return its outcome. Choose the shipping path only once the index matches.
 
 Detect the repository state:
 
@@ -68,7 +70,7 @@ For each group:
    - Staying on existing branch with an open PR: run the `$pr` skill, then `git push`
    - New branch: `git push -u origin <branch>`, then run the `$pr` skill targeting the appropriate base (default branch for independent groups, previous group's branch for stacked groups)
 
-When held groups remain once every other group has shipped, output which groups are held, which handed-over PR each waits on, and that the stash entry tagged `<tag>` holds their changes. Keep the stash and end the turn. A goal continuation turn that carries no reply from the user leaves a handed-over PR unresolved: end it without calling any tool and without advancing.
+When held groups remain once every other group has shipped, output which groups are held, which handed-over PR each waits on, and that the stash entry tagged `<tag>` holds their changes. Keep the stash and end the turn.
 
 Once a handed-over PR is posted, take the groups it held through the same four steps in order, branching each from the current tip of the branch it builds on. When that PR is cancelled instead, use `request_user_input` to ask whether to ship the groups it held stacked on its branch, which has no PR, or to leave them unshipped.
 

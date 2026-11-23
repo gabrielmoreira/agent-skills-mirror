@@ -66,12 +66,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`archive/v2/kata/SKILL.md`](archive/v2/kata/SKILL.md) |
 | 6 | ✓ | [`archive/v2/kiroku/SKILL.md`](archive/v2/kiroku/SKILL.md) |
 | 7 | ✓ | [`archive/v2/shiken/SKILL.md`](archive/v2/shiken/SKILL.md) |
-| 8 | ✓ | [`destination/SKILL.md`](destination/SKILL.md) |
-| 9 | ✓ | [`experiments/layered-improve/CONDITIONAL_PROTOCOLS.md`](experiments/layered-improve/CONDITIONAL_PROTOCOLS.md) |
-| 10 | ✓ | [`experiments/layered-improve/SKILL.md`](experiments/layered-improve/SKILL.md) |
-| 11 | ✓ | [`improve/SKILL.md`](improve/SKILL.md) |
-| 12 | ✓ | [`intent/SKILL.md`](intent/SKILL.md) |
-| 13 | ✓ | [`learn/SKILL.md`](learn/SKILL.md) |
+| 8 | ✓ | [`experiments/layered-improve/CONDITIONAL_PROTOCOLS.md`](experiments/layered-improve/CONDITIONAL_PROTOCOLS.md) |
+| 9 | ✓ | [`experiments/layered-improve/SKILL.md`](experiments/layered-improve/SKILL.md) |
+| 10 | ✓ | [`improve/SKILL.md`](improve/SKILL.md) |
+| 11 | ✓ | [`intent/SKILL.md`](intent/SKILL.md) |
+| 12 | ✓ | [`learn/SKILL.md`](learn/SKILL.md) |
+| 13 | ✓ | [`mission/SKILL.md`](mission/SKILL.md) |
 | 14 | ✓ | [`probe/SKILL.md`](probe/SKILL.md) |
 | 15 | ✓ | [`record/SKILL.md`](record/SKILL.md) |
 

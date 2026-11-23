@@ -7814,9 +7814,16 @@ that runs it is
   This is preventive hardening; no observed incident yet.
 - On platforms where Node does not expose the no-follow and nonblocking
   file-open primitives used by the secure recovery copy (notably Windows),
-  `--apply` refuses before step 3 starts. This prevents stash or recovery-ref
-  mutations from preceding a copy failure; use dry-run for inspection and an
-  environment with the required no-follow and nonblocking support for apply.
+  `--apply` copies regular files through the Windows no-follow helper
+  (issue `#5287`) when that helper is available. The helper streams each copy
+  in bounded chunks. It copies exactly the length it reads at open, and its
+  deadline grows with that size (30 seconds, plus one second per 4 MiB). It
+  reports the identity of the file it read, and `--apply` refuses a copy whose
+  source identity differs from the file it measured just before. A hard-linked
+  source is copied as bytes. Without the helper, `--apply` refuses before step
+  3 starts. This prevents stash or recovery-ref mutations from preceding a copy
+  failure; use dry-run for inspection, or an environment with both the
+  no-follow and nonblocking open flags, when the helper is absent.
   This guard follows the Copilot review finding in PR `#3550`, comment
   `#4116259512`.
 - Must be invoked from the primary worktree (or from the primary worktree
@@ -10425,6 +10432,26 @@ fast-forward of the development branch (the pull request base ref), the worktree
 and local-branch removal under the clone-scoped lock with a second claim check,
 and the remote branch.
 
+After an applied step 5 removes the worktree, the claim check before step 6
+still reads the issue markers through `resume-claim-routing --assert` with
+that removed path. A prunable record for the removed path makes the occupancy
+probe `unreadable`, and the path has no worktree identity, so the assert
+returns `owner_evidence_required` even though the active claim still matches.
+The flow keeps that result only when the assert exited 1 with `action`
+`stop`, the claim id and agent match, `worktree_identity` is false, the
+occupancy probe is `unreadable` or `absent`, and `occupancy_paths_match`
+is null. The later owner proofs (`claim_lock_matches`,
+`generated_tokens_match`, and `agent_and_branch_match`) must all be null.
+`evidence.local_worktree` must report the same status. An
+`unreadable` probe lists only the removed worktree path, and any other
+listed path still holds; an `absent` probe lists no paths. A zero exit,
+any other action, a mismatched claim, an unreadable assert, a
+contradictory local-worktree record, a live matching worktree listed as
+`matchedPaths`, or a live occupied worktree still holds.
+Checks before step 5 are unchanged. Observed
+2026-11-21 on host `win32` during cleanup of issue `#5290` (PR `#5296`),
+recorded in issue `#5299`.
+
 Dry-run is the default. It runs the proof, claim, and read-only
 development-branch checks, and the step 5 inspection, and it reports `would-run`
 for the fetch, the fast-forward, and each removal. `--apply` performs them.
@@ -10437,8 +10464,13 @@ the moved directory root is restricted to mode `0700` on POSIX, and the step 5
 record names the destination. Apply requires an owned state root and private
 destination directories. An owned direct POSIX root and existing destination
 directories are restricted to `0700`; a state-root symlink must already target
-a private directory. Windows checks that the state root and destination
-directories have a private ACL. On POSIX, the existing `node_modules/`
+a private directory. Windows checks that the state root and existing destination
+directories have a private ACL; an empty directory that the helper creates there
+and that the current user owns, but whose ACL is permissive, is rewritten to
+grant only the current user, SYSTEM, and the built-in Administrators and is read
+again, and the helper refuses if that ACL is not private. A symlink is
+never rewritten, and a populated existing directory is refused, not rewritten.
+On POSIX, the existing `node_modules/`
 directory must also be owned by the current user. Windows requires its ACL to
 be private before the move. The helper creates only missing parents and
 renames directly to an absent destination leaf. Dry-run performs the same
@@ -11023,19 +11055,34 @@ by hand. Rationale and observed cases:
   (the weekly summary workflow above also runs it), not a phase step — its
   absence from the executable phase instruction files is by design, not an
   oversight.
-  - **Intent**: it exists as a spot-check for runs where a lightweight
-    model (for example a GPT-5.4-mini or Haiku-class model) has been
-    driving the IDD loop and may have left feedback with **no E-phase
-    disposition at all, or a thread left unresolved**, letting a merge
-    complete — by whichever actor was authorized to run it — with that
-    feedback unaddressed. (Per this project's
-    [Weak-model guardrails](idd-workflow.md#weak-model-guardrails), a
-    lightweight-tier session must not itself run the autonomous merge
-    phases, so the sweep audits the aftermath of that policy, not a
-    weak-model self-merge.) The sweep detects exactly those two gaps —
-    it has **no backstop** for a _false-but-present_ disposition or an
-    already-resolved thread; see the boundary recorded in
-    `idd-design-rationale.md`.
+  - **Intent**: it exists as a spot-check for runs where a lightweight model
+    (for example a GPT-5.4-mini or Haiku-class model) has been driving the IDD
+    loop and may have left feedback with **no E-phase disposition at all, or a
+    thread left unresolved**, letting a merge complete — by whichever actor was
+    authorized to run it — with that feedback unaddressed. A recorded merge
+    policy is one string for every tier, which does not read a tier name, or an
+    object with `frontier`, `middle-tier`, and `lightweight`. On the standard
+    profile a resolved `fully_autonomous_merge` runs F3 after the existing
+    gates, including when the session is lightweight-tier.
+    `separate_merge_agent` keeps handoff step 5, including no release post when
+    the claim was already lost. An unresolved object tier is the unknown-policy
+    hold. On the lite profile a schema-valid object is resolved only when `git
+    fetch origin {development-branch}` succeeds (a failed fetch never falls back
+    to a local ref), `config.json` matches `origin/{development-branch}`, the
+    operator named one of those three tiers, and the resolver exits 0 with
+    stdout exactly one of the three enums. Any other result stays unrecognized.
+    A resolved `fully_autonomous_merge` continues at the standard handoff, which
+    runs F3 after the existing gates. The lite profile has no F3 file. The lite
+    file does not run `gh pr merge`; a resolved `fully_autonomous_merge`
+    continues at the standard handoff, which runs F3. A resolved `human_merge`
+    keeps the claim. A resolved `separate_merge_agent` releases the claim only
+    when `ready` is true and the guard passes. The lite file does not evaluate
+    standard step 5. `mergePolicyAck` stays diagnostic. The older sentence said
+    a lightweight-tier session must not itself run the autonomous merge phases;
+    that hold is lifted when the resolved policy allows the merge. The sweep
+    detects exactly those two gaps — it has **no backstop** for a
+    _false-but-present_ disposition or an already-resolved thread; see the
+    boundary recorded in `idd-design-rationale.md`.
   - **When to run it** (non-binding trigger guidance, not a policy gate):
     after a weak-model-driven backlog drain, on a periodic spot-audit
     cadence, or when a fail-open is suspected on a specific PR (via

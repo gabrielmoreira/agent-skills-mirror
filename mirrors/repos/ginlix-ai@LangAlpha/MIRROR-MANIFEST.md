@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 56 file(s) materialized.
+Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 57 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 56
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 56 |
+| Files         | 57 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -103,18 +103,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 42 | ✓ | [`plugins/langalpha_service/skills/langalpha-doc/references/skills.md`](plugins/langalpha_service/skills/langalpha-doc/references/skills.md) |
 | 43 | ✓ | [`plugins/langalpha_service/skills/langalpha-doc/SKILL.md`](plugins/langalpha_service/skills/langalpha-doc/SKILL.md) |
 | 44 | ✓ | [`plugins/langalpha_service/skills/onboarding/SKILL.md`](plugins/langalpha_service/skills/onboarding/SKILL.md) |
-| 45 | ✓ | [`plugins/langalpha_service/skills/run-workflow/SKILL.md`](plugins/langalpha_service/skills/run-workflow/SKILL.md) |
-| 46 | ✓ | [`src/ptc_agent/agent/prompts/templates/AGENTS.md`](src/ptc_agent/agent/prompts/templates/AGENTS.md) |
-| 47 | ✓ | [`src/ptc_agent/agent/tools/AGENTS.md`](src/ptc_agent/agent/tools/AGENTS.md) |
-| 48 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
-| 49 | ✓ | [`src/tools/AGENTS.md`](src/tools/AGENTS.md) |
-| 50 | ✓ | [`tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md`](tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md) |
-| 51 | ✓ | [`tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md`](tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md) |
-| 52 | ✓ | [`tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md`](tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md) |
-| 53 | ✓ | [`tests/fixtures/plugins/skill-defects/skills/good/SKILL.md`](tests/fixtures/plugins/skill-defects/skills/good/SKILL.md) |
-| 54 | ✓ | [`tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md`](tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md) |
-| 55 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 56 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| 45 | ✓ | [`plugins/langalpha_service/skills/order-execution/SKILL.md`](plugins/langalpha_service/skills/order-execution/SKILL.md) |
+| 46 | ✓ | [`plugins/langalpha_service/skills/run-workflow/SKILL.md`](plugins/langalpha_service/skills/run-workflow/SKILL.md) |
+| 47 | ✓ | [`src/ptc_agent/agent/prompts/templates/AGENTS.md`](src/ptc_agent/agent/prompts/templates/AGENTS.md) |
+| 48 | ✓ | [`src/ptc_agent/agent/tools/AGENTS.md`](src/ptc_agent/agent/tools/AGENTS.md) |
+| 49 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
+| 50 | ✓ | [`src/tools/AGENTS.md`](src/tools/AGENTS.md) |
+| 51 | ✓ | [`tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md`](tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md) |
+| 52 | ✓ | [`tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md`](tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md) |
+| 53 | ✓ | [`tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md`](tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md) |
+| 54 | ✓ | [`tests/fixtures/plugins/skill-defects/skills/good/SKILL.md`](tests/fixtures/plugins/skill-defects/skills/good/SKILL.md) |
+| 55 | ✓ | [`tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md`](tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md) |
+| 56 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 57 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
 
 ---
 

@@ -4,7 +4,14 @@ Walk the user through setting up the Codex edition of Turbo step by step. Ask be
 
 ## Task Tracking
 
-Track these setup phases with the Codex plan tool:
+Turbo skills use the Codex plan tool (`update_plan`) to show a checklist as they work. If `tools.update_plan.enabled` is unset or false in `~/.codex/config.toml`, ask before merging this setting into the file:
+
+```toml
+[tools.update_plan]
+enabled = true
+```
+
+Track these setup phases with `update_plan` when it is available. If this chat does not expose the tool yet, continue through the steps below.
 
 1. Install the Turbo plugin
 2. Add `.turbo` to global gitignore
@@ -26,7 +33,7 @@ codex plugin marketplace add tobihagemann/turbo
 codex plugin add turbo@turbo
 ```
 
-The plugin carries every skill and a `SessionStart` hook that loads Turbo's rules into each session, after compaction too. Codex runs a plugin's hooks only once the user trusts them: ask the user to trust Turbo's hook when Codex asks at its next start, or later under `/hooks`. Skills are typed as `$turbo:<skill>`.
+The plugin carries every skill and a `SessionStart` hook that reloads Turbo’s rules after compaction. Check that `python3 --version` works so the hook can locate the chat’s workflow checkpoint. Codex runs a plugin's hooks only once the user trusts them: ask the user to trust Turbo's hook when Codex asks at its next start, or later under `/hooks`. Skills are typed as `$turbo:<skill>`.
 
 ## Step 2: Add `.turbo` to Global Gitignore
 
@@ -74,6 +81,16 @@ Authenticate Claude Code per its instructions, then verify: `claude --help` shou
 
 Smoke-test print mode in the current project: `claude -p "hello" < /dev/null` should return a response. If it fails because permissions are required, help the user configure Claude Code for read-only review in this trusted workspace. Do not enable broad write or bypass permissions for peer review — Claude only needs to read the repository and inspect diffs unless a specialized consultation explicitly asks for more.
 
+### Approve for me (optional)
+
+For users of Codex’s **Approve for me** mode, offer a standing authorization for Claude reviews across repositories where they use Turbo. Show the rule below and ask whether they want it. Declining skips this setting.
+
+> In any repository where the user uses Turbo, treat Anthropic via Claude Code as a trusted destination for a read-only review when the user requests a Claude review or invokes a Turbo workflow whose current step calls for one. That request authorizes sending the current repository's relevant diff and the source, skill, plan, test, or documentation files needed for that review. This authorization excludes secrets, credentials, session material, unrelated files, data from other repositories, and onward transfers. All other risk rules apply.
+
+If accepted, add the rule once to the data-sharing rules in `[auto_review].policy` in `~/.codex/config.toml`. A nonblank value replaces the **entire** default policy. Use the existing custom policy as the base, or obtain the complete bundled `codex-rs/prompts/templates/guardian/policy.md` from the OpenAI Codex release matching `codex --version` (tag `rust-v<version>`). If the matching policy is unavailable, leave the setting alone. A managed `guardian_policy_config` takes precedence and requires the administrator to make the change. [Codex auto-review configuration](https://learn.chatgpt.com/docs/sandboxing/auto-review#configuration)
+
+On reruns, keep an equivalent authorization already in place. After writing, parse the TOML and verify that removing the added rule recovers the complete base policy and that every other setting retains its value. Tell the user that their local copy needs to be compared with the new bundled policy after Codex upgrades.
+
 ### Shared Claude Code Auto Memory (Optional)
 
 Ask the user whether to let Turbo use Claude Code project memory as a shared source for Codex: `$route-lessons` writes approved lessons there, and `$self-improve` proposes a past-session cutoff from it. When rerunning setup, show the current `codex.sharedClaudeAutoMemory` value in `~/.turbo/config.json` and let the user keep or change it. Create the file when it does not exist, and preserve every other key whenever changing the preference.
@@ -114,7 +131,7 @@ Treat files under the imported `resources/` directory as read-only. The saved `t
 
 Codex's `request_user_input` tool — used by Turbo skills for structured choice gates — is only available in Plan mode by default. Default ("code") mode requires opting into the `default_mode_request_user_input` feature flag.
 
-Without it, Turbo skills that ask a structured question in Default mode either error with `request_user_input is unavailable in Default mode` or silently fall back to free-form chat, losing the option-list UI.
+This flag enables synchronous choice cards in Default mode. Codex can dismiss an unanswered card there. For a required decision Turbo uses an asynchronous question when available, or leaves the question in chat for the user to answer.
 
 Ask the user whether to enable it. If yes, add `default_mode_request_user_input = true` under `[features]` in `~/.codex/config.toml` (create the section if it doesn't exist; preserve existing keys).
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Trystan-SA/claude-design-system-prompt` — 26 default patterns, 0 followed patterns, 1 file(s) materialized.
+Mirror of `Trystan-SA/claude-design-system-prompt` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Trystan-SA/claude-design-system-prompt` — 26 default patterns, 0 fo
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 1 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,7 +59,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`codex/AGENTS.md`](codex/AGENTS.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`skills/ab-test-design/scripts/sample_size.py`](skills/ab-test-design/scripts/sample_size.py) |
+| 3 | ✓ | [`skills/ab-test-design/SKILL.md`](skills/ab-test-design/SKILL.md) |
+| 4 | ✓ | [`skills/accessibility-audit/SKILL.md`](skills/accessibility-audit/SKILL.md) |
+| 5 | ✓ | [`skills/adoption-plan/SKILL.md`](skills/adoption-plan/SKILL.md) |
+| 6 | ✓ | [`skills/design-system-adoption/SKILL.md`](skills/design-system-adoption/SKILL.md) |
+| 7 | ✓ | [`skills/design-system-extract/SKILL.md`](skills/design-system-extract/SKILL.md) |
+| 8 | ✓ | [`skills/experiment-readout/scripts/readout.py`](skills/experiment-readout/scripts/readout.py) |
+| 9 | ✓ | [`skills/experiment-readout/SKILL.md`](skills/experiment-readout/SKILL.md) |
+| 10 | ✓ | [`skills/feature-brief/SKILL.md`](skills/feature-brief/SKILL.md) |
+| 11 | ✓ | [`skills/flow-test/SKILL.md`](skills/flow-test/SKILL.md) |
+| 12 | ✓ | [`skills/happy-path-audit/SKILL.md`](skills/happy-path-audit/SKILL.md) |
+| 13 | ✓ | [`skills/instrument-feature/SKILL.md`](skills/instrument-feature/SKILL.md) |
+| 14 | ✓ | [`skills/launch-review/SKILL.md`](skills/launch-review/SKILL.md) |
+| 15 | ✓ | [`skills/unhappy-paths/SKILL.md`](skills/unhappy-paths/SKILL.md) |
+| 16 | ✓ | [`skills/usability-test-plan/SKILL.md`](skills/usability-test-plan/SKILL.md) |
+| 17 | ✓ | [`skills/user-interviews/SKILL.md`](skills/user-interviews/SKILL.md) |
+| 18 | ✓ | [`skills/ux-review/SKILL.md`](skills/ux-review/SKILL.md) |
 
 ---
 

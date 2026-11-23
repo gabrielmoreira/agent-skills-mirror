@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `gosom/google-maps-scraper` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `gosom/google-maps-scraper` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `gosom/google-maps-scraper` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,12 +70,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`skills/google-maps-scraper/scripts/configure-proxy.sh`](skills/google-maps-scraper/scripts/configure-proxy.sh) |
 | 10 | ✓ | [`skills/google-maps-scraper/scripts/ensure-latest.sh`](skills/google-maps-scraper/scripts/ensure-latest.sh) |
 | 11 | ✓ | [`skills/google-maps-scraper/scripts/helpers_test.sh`](skills/google-maps-scraper/scripts/helpers_test.sh) |
-| 12 | ✓ | [`skills/google-maps-scraper/scripts/run-local.sh`](skills/google-maps-scraper/scripts/run-local.sh) |
-| 13 | ✓ | [`skills/google-maps-scraper/scripts/select-proxy-sponsors.mjs`](skills/google-maps-scraper/scripts/select-proxy-sponsors.mjs) |
-| 14 | ✓ | [`skills/google-maps-scraper/scripts/select-proxy-sponsors.test.mjs`](skills/google-maps-scraper/scripts/select-proxy-sponsors.test.mjs) |
-| 15 | ✓ | [`skills/google-maps-scraper/scripts/status-local.mjs`](skills/google-maps-scraper/scripts/status-local.mjs) |
-| 16 | ✓ | [`skills/google-maps-scraper/scripts/status-local.test.mjs`](skills/google-maps-scraper/scripts/status-local.test.mjs) |
-| 17 | ✓ | [`skills/google-maps-scraper/SKILL.md`](skills/google-maps-scraper/SKILL.md) |
+| 12 | ✓ | [`skills/google-maps-scraper/scripts/native-workflow.test.mjs`](skills/google-maps-scraper/scripts/native-workflow.test.mjs) |
+| 13 | ✓ | [`skills/google-maps-scraper/scripts/run-local.mjs`](skills/google-maps-scraper/scripts/run-local.mjs) |
+| 14 | ✓ | [`skills/google-maps-scraper/scripts/run-local.sh`](skills/google-maps-scraper/scripts/run-local.sh) |
+| 15 | ✓ | [`skills/google-maps-scraper/scripts/run-state.mjs`](skills/google-maps-scraper/scripts/run-state.mjs) |
+| 16 | ✓ | [`skills/google-maps-scraper/scripts/select-proxy-sponsors.mjs`](skills/google-maps-scraper/scripts/select-proxy-sponsors.mjs) |
+| 17 | ✓ | [`skills/google-maps-scraper/scripts/select-proxy-sponsors.test.mjs`](skills/google-maps-scraper/scripts/select-proxy-sponsors.test.mjs) |
+| 18 | ✓ | [`skills/google-maps-scraper/scripts/status-local.mjs`](skills/google-maps-scraper/scripts/status-local.mjs) |
+| 19 | ✓ | [`skills/google-maps-scraper/scripts/status-local.test.mjs`](skills/google-maps-scraper/scripts/status-local.test.mjs) |
+| 20 | ✓ | [`skills/google-maps-scraper/SKILL.md`](skills/google-maps-scraper/SKILL.md) |
 
 ---
 

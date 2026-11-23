@@ -99,12 +99,12 @@ manifest schema v5、corpus schema v3、config schema v3 与 receipt schema v2 �
 python3 -m unittest tests.test_workflow_evaluation
 ```
 
-用保留在 `tests/legacy/` 的 7 个历史检查器（资产、图片提示词、分镜覆盖、交付容器、运动时长、配乐、配音本）
-以及现行的章节索引、剧本索引、剧本时长估算和项目状态脚本，把录下来的那次运行重新校验一遍：
+用保留在 `tests/legacy/` 的 9 个历史脚本（资产、图片提示词、审查校验、分镜覆盖、交付容器、运动时长、配乐、剧本索引、配音本）
+以及现行的章节索引、剧本时长估算和项目状态脚本，把录下来的那次运行重新校验一遍：
 核对章节索引能否从原著重算出同一张表、剧本索引重建后块号是否一字不动、剧本估时是否稳定、21 个产物是否都还 `accepted`。
 **这一层判定「没有退步」，不看戏写得怎么样**。
 
-这份回归未覆盖四个阶段：`$short-drama-breakdown` 仅在有对标剧集时按需选用；`$short-drama-produce` 涉及外部服务、凭据与明确确认；`$short-drama-edit` 依赖实际生成的媒体素材；`$short-drama-review` 按需单独发起审查，均不在此夹具中执行。
+这份回归未覆盖四个阶段：`short-drama-breakdown` 仅在有对标剧集时按需选用；`short-drama-produce` 涉及外部服务、凭据与明确确认；`short-drama-edit` 依赖实际生成的媒体素材；`short-drama-review` 按需单独发起审查，均不在此夹具中执行。
 
 **主工作流实跑**（人或 Agent，发布候选上做一次）：闸门跑的是录下来的结果，
 这一步跑的是流程本身。开一个新项目，只给它那份原著，按各技能 SKILL.md 走到

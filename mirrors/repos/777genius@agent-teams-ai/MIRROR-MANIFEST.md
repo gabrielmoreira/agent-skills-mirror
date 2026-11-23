@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patterns, 66 file(s) materialized.
+Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 17 |
-| Files         | 66 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -100,47 +100,48 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`src/features/announcements/README.md`](src/features/announcements/README.md) |
 | 24 | ✓ | [`src/features/chat-visualizations/README.md`](src/features/chat-visualizations/README.md) |
 | 25 | ✓ | [`src/features/CLAUDE.md`](src/features/CLAUDE.md) |
-| 26 | ✓ | [`src/features/document-preview/README.md`](src/features/document-preview/README.md) |
-| 27 | ✓ | [`src/features/editor-tab-sessions/README.md`](src/features/editor-tab-sessions/README.md) |
-| 28 | ✓ | [`src/features/external-agent-connection/README.md`](src/features/external-agent-connection/README.md) |
-| 29 | ✓ | [`src/features/gateway-provider/README.md`](src/features/gateway-provider/README.md) |
-| 30 | ✓ | [`src/features/manual-message-queue/README.md`](src/features/manual-message-queue/README.md) |
-| 31 | ✓ | [`src/features/member-log-reads/README.md`](src/features/member-log-reads/README.md) |
-| 32 | ✓ | [`src/features/opencode-compatibility/README.md`](src/features/opencode-compatibility/README.md) |
-| 33 | ✓ | [`src/features/opencode-runtime-installer/README.md`](src/features/opencode-runtime-installer/README.md) |
-| 34 | ✓ | [`src/features/project-folder/README.md`](src/features/project-folder/README.md) |
-| 35 | ✓ | [`src/features/recent-projects/README.md`](src/features/recent-projects/README.md) |
-| 36 | ✓ | [`src/features/task-folders/README.md`](src/features/task-folders/README.md) |
-| 37 | ✓ | [`src/features/team-direct-chats/README.md`](src/features/team-direct-chats/README.md) |
-| 38 | ✓ | [`src/features/team-group-chats/README.md`](src/features/team-group-chats/README.md) |
-| 39 | ✓ | [`src/features/team-import/README.md`](src/features/team-import/README.md) |
-| 40 | ✓ | [`src/features/team-message-history/README.md`](src/features/team-message-history/README.md) |
-| 41 | ✓ | [`src/features/team-project-context/README.md`](src/features/team-project-context/README.md) |
-| 42 | ✓ | [`src/features/team-provisioning/README.md`](src/features/team-provisioning/README.md) |
-| 43 | ✓ | [`src/features/team-read-recovery/README.md`](src/features/team-read-recovery/README.md) |
-| 44 | ✓ | [`src/features/team-task-detail/core/domain/README.md`](src/features/team-task-detail/core/domain/README.md) |
-| 45 | ✓ | [`src/features/team-templates/README.md`](src/features/team-templates/README.md) |
-| 46 | ✓ | [`src/features/workspace-trust/README.md`](src/features/workspace-trust/README.md) |
-| 47 | ✓ | [`src/renderer/features/CLAUDE.md`](src/renderer/features/CLAUDE.md) |
-| 48 | ✓ | [`tools/opencode-console-wrapper/README.md`](tools/opencode-console-wrapper/README.md) |
-| 49 | ✓ | [`tools/owned-process-broker/README.md`](tools/owned-process-broker/README.md) |
-| 50 | → | [`.github/CLA.md`](.github/CLA.md) |
-| 51 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
-| 52 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
-| 53 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 54 | → | [`AGENT_CRITICAL_GUARDRAILS.md`](AGENT_CRITICAL_GUARDRAILS.md) |
-| 55 | → | [`docs/development/ui-form-conventions.md`](docs/development/ui-form-conventions.md) |
-| 56 | → | [`docs/FEATURE_ARCHITECTURE_STANDARD.md`](docs/FEATURE_ARCHITECTURE_STANDARD.md) |
-| 57 | → | [`docs/GIT_DELIVERY_POLICY.md`](docs/GIT_DELIVERY_POLICY.md) |
-| 58 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
-| 59 | → | [`docs/research/desktop-comparison-2026-11-06.md`](docs/research/desktop-comparison-2026-11-06.md) |
-| 60 | → | [`docs/research/gastown-paperclip-comparison-2026-06-25.md`](docs/research/gastown-paperclip-comparison-2026-06-25.md) |
-| 61 | → | [`docs/research/openrig-comparison-2026-10-06.md`](docs/research/openrig-comparison-2026-10-06.md) |
-| 62 | → | [`docs/team-management/debugging-agent-teams.md`](docs/team-management/debugging-agent-teams.md) |
-| 63 | → | [`docs/team-management/team-provisioning-target-architecture.md`](docs/team-management/team-provisioning-target-architecture.md) |
-| 64 | → | [`README.md`](README.md) |
-| 65 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
-| 66 | → | [`src/features/README.md`](src/features/README.md) |
+| 26 | ✓ | [`src/features/custom-team-templates/README.md`](src/features/custom-team-templates/README.md) |
+| 27 | ✓ | [`src/features/document-preview/README.md`](src/features/document-preview/README.md) |
+| 28 | ✓ | [`src/features/editor-tab-sessions/README.md`](src/features/editor-tab-sessions/README.md) |
+| 29 | ✓ | [`src/features/external-agent-connection/README.md`](src/features/external-agent-connection/README.md) |
+| 30 | ✓ | [`src/features/gateway-provider/README.md`](src/features/gateway-provider/README.md) |
+| 31 | ✓ | [`src/features/manual-message-queue/README.md`](src/features/manual-message-queue/README.md) |
+| 32 | ✓ | [`src/features/member-log-reads/README.md`](src/features/member-log-reads/README.md) |
+| 33 | ✓ | [`src/features/opencode-compatibility/README.md`](src/features/opencode-compatibility/README.md) |
+| 34 | ✓ | [`src/features/opencode-runtime-installer/README.md`](src/features/opencode-runtime-installer/README.md) |
+| 35 | ✓ | [`src/features/project-folder/README.md`](src/features/project-folder/README.md) |
+| 36 | ✓ | [`src/features/recent-projects/README.md`](src/features/recent-projects/README.md) |
+| 37 | ✓ | [`src/features/task-folders/README.md`](src/features/task-folders/README.md) |
+| 38 | ✓ | [`src/features/team-direct-chats/README.md`](src/features/team-direct-chats/README.md) |
+| 39 | ✓ | [`src/features/team-group-chats/README.md`](src/features/team-group-chats/README.md) |
+| 40 | ✓ | [`src/features/team-import/README.md`](src/features/team-import/README.md) |
+| 41 | ✓ | [`src/features/team-message-history/README.md`](src/features/team-message-history/README.md) |
+| 42 | ✓ | [`src/features/team-project-context/README.md`](src/features/team-project-context/README.md) |
+| 43 | ✓ | [`src/features/team-provisioning/README.md`](src/features/team-provisioning/README.md) |
+| 44 | ✓ | [`src/features/team-read-recovery/README.md`](src/features/team-read-recovery/README.md) |
+| 45 | ✓ | [`src/features/team-task-detail/core/domain/README.md`](src/features/team-task-detail/core/domain/README.md) |
+| 46 | ✓ | [`src/features/team-templates/README.md`](src/features/team-templates/README.md) |
+| 47 | ✓ | [`src/features/workspace-trust/README.md`](src/features/workspace-trust/README.md) |
+| 48 | ✓ | [`src/renderer/features/CLAUDE.md`](src/renderer/features/CLAUDE.md) |
+| 49 | ✓ | [`tools/opencode-console-wrapper/README.md`](tools/opencode-console-wrapper/README.md) |
+| 50 | ✓ | [`tools/owned-process-broker/README.md`](tools/owned-process-broker/README.md) |
+| 51 | → | [`.github/CLA.md`](.github/CLA.md) |
+| 52 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
+| 53 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
+| 54 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 55 | → | [`AGENT_CRITICAL_GUARDRAILS.md`](AGENT_CRITICAL_GUARDRAILS.md) |
+| 56 | → | [`docs/development/ui-form-conventions.md`](docs/development/ui-form-conventions.md) |
+| 57 | → | [`docs/FEATURE_ARCHITECTURE_STANDARD.md`](docs/FEATURE_ARCHITECTURE_STANDARD.md) |
+| 58 | → | [`docs/GIT_DELIVERY_POLICY.md`](docs/GIT_DELIVERY_POLICY.md) |
+| 59 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
+| 60 | → | [`docs/research/desktop-comparison-2026-11-06.md`](docs/research/desktop-comparison-2026-11-06.md) |
+| 61 | → | [`docs/research/gastown-paperclip-comparison-2026-06-25.md`](docs/research/gastown-paperclip-comparison-2026-06-25.md) |
+| 62 | → | [`docs/research/openrig-comparison-2026-10-06.md`](docs/research/openrig-comparison-2026-10-06.md) |
+| 63 | → | [`docs/team-management/debugging-agent-teams.md`](docs/team-management/debugging-agent-teams.md) |
+| 64 | → | [`docs/team-management/team-provisioning-target-architecture.md`](docs/team-management/team-provisioning-target-architecture.md) |
+| 65 | → | [`README.md`](README.md) |
+| 66 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
+| 67 | → | [`src/features/README.md`](src/features/README.md) |
 
 ---
 

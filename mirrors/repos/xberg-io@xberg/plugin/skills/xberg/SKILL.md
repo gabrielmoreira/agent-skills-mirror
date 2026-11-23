@@ -1,6 +1,6 @@
 ---
 description: Extract text, tables, metadata, and images from 107 document formats (PDF, Office, images, HTML, email, archives, academic) using Xberg. Use when writing code that calls Xberg APIs in Python, Node.js/TypeScript, Rust, or CLI. Covers installation, extraction (sync/async), configuration (OCR, chunking, output format), batch processing, error handling, and plugins.
-license: Elastic-2.0
+license: MIT
 metadata:
     author: xberg-io
     version: "0.1.0"
@@ -10,8 +10,8 @@ name: xberg
 
 <!--
 AI-RULEZ :: GENERATED FILE — DO NOT EDIT
-Content-Hash: blake3:bdb659ec3959943d7e4b8da0cc3b8fbe51dc3bfec07e27dbbd8f84e190a63e1a
-Source-Hash: blake3:49008ec07dddf974eb0c5783027a34d6be95e37b834da935135b4feece9fe8f8
+Content-Hash: blake3:02be391d3f81bdb00fe965e07386ffcde4c8d16b563a7b14dd9094a1b9454e4d
+Source-Hash: blake3:349da3cd7af45e537dbb8e8aa6b033a84afccc9dd0f9ad1552d37ae18780228d
 Schema-Version: v1
 -->
 
@@ -62,9 +62,6 @@ tokio = { version = "1", features = ["full"] }
 
 ```bash
 brew install xberg-io/tap/xberg
-# or run without a persistent install (the CLI proxy package self-installs the binary):
-npx @xberg-io/xberg-cli@1.3.10 --help
-uvx --from xberg-cli==1.3.8 xberg --help
 # or download a prebuilt binary from the latest GitHub release:
 #   https://github.com/xberg-io/xberg/releases/latest
 # or build from source:
