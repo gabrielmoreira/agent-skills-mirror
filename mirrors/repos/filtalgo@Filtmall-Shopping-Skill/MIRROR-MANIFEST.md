@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `filtalgo/Filtmall-Shopping-Skill` — 26 default patterns, 2 followed patterns, 4 file(s) materialized.
+Mirror of `filtalgo/Filtmall-Shopping-Skill` — 26 default patterns, 8 followed patterns, 10 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `filtalgo/Filtmall-Shopping-Skill` — 26 default patterns, 2 followed
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 4 |
+| Followed pats | 8 |
+| Files         | 10 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,7 +52,13 @@ Mirror of `filtalgo/Filtmall-Shopping-Skill` — 26 default patterns, 2 followed
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `third_party/README.md`
+- `references/presentation.md`
+- `references/authorization.md`
+- `references/recovery.md`
+- `references/address.md`
+- `references/maintenance.md`
 - `references/protocol.md`
+- `references/xiaoyi.md`
 
 ## File Index
 
@@ -62,8 +68,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
 | 2 | ✓ | [`SKILL.md`](SKILL.md) |
-| 3 | → | [`references/protocol.md`](references/protocol.md) |
-| 4 | → | [`third_party/README.md`](third_party/README.md) |
+| 3 | → | [`references/address.md`](references/address.md) |
+| 4 | → | [`references/authorization.md`](references/authorization.md) |
+| 5 | → | [`references/maintenance.md`](references/maintenance.md) |
+| 6 | → | [`references/presentation.md`](references/presentation.md) |
+| 7 | → | [`references/protocol.md`](references/protocol.md) |
+| 8 | → | [`references/recovery.md`](references/recovery.md) |
+| 9 | → | [`references/xiaoyi.md`](references/xiaoyi.md) |
+| 10 | → | [`third_party/README.md`](third_party/README.md) |
 
 ---
 

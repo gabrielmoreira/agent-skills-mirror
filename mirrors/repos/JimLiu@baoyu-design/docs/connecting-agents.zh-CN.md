@@ -32,8 +32,10 @@
 
 **一台电脑的 Open Artifact 都放在一个文件夹里**，即 `OPEN_ARTIFACT_HOME`（默认 `~/.agents/open-artifact`）：设置、站点、
 它认识的作品，还有日志 `<OPEN_ARTIFACT_HOME>/logs/daemon.log`。这个文件夹没有 daemon 在运行时，任何 `open-artifact` 命令都
-会启动一个，端口取自它的 `settings.json`（`serverPort`，默认 4800，被占用时用下一个空闲端口）。想**不碰你自己的
-Open Artifact** 试一个站点，就在第一条命令之前，给这次试用单独的文件夹和端口：
+会启动一个，端口取自它的 `settings.json`（`serverPort`，默认 4800，被占用时用下一个空闲端口）。daemon 启动时日志里有
+`daemon <version> listening at …`，自己停下时有 `daemon <version> stopped (<原因>)`：`SIGTERM`（`open-artifact daemon stop`
+发的就是它）、`SIGINT`、`SIGHUP`、`idle`，或 `leaving for runtime <version>`。日志结尾没有这一行，说明那个 daemon 是被
+强行结束的。想**不碰你自己的 Open Artifact** 试一个站点，就在第一条命令之前，给这次试用单独的文件夹和端口：
 
 ```bash
 export OPEN_ARTIFACT_HOME=/tmp/oa-try
@@ -93,7 +95,7 @@ Waiting for the approval...
 
 页面上写着（带你自己的代码）：
 
-> **Link a computer**：Open Artifact daemon 请求关联到你的账号，自称 open-artifact 0.14.0，代码 HRHX-MHGN，你当前以
+> **Link a computer**：Open Artifact daemon 请求关联到你的账号，自称 open-artifact 0.14.5，代码 HRHX-MHGN，你当前以
 > Owner 身份登录。关联后，它可以把作品发布到这个站点，读取和修改你在这里拥有的作品，并收到发给你的 Agent 的评论和请求。
 > 页面提醒：只批准你自己发起的代码。
 
@@ -463,7 +465,7 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
 **检查：** 让 Agent 列出你的作品（`Artifact {action: "list"}`）；它会显示作品和你的角色。
 
-在这里用 curl 当客户端运行过：注册、授权、令牌、`initialize`（服务器 `open-artifact 0.14.0`）、工具列表、`list` 和
+在这里用 curl 当客户端运行过：注册、授权、令牌、`initialize`（服务器 `open-artifact 0.14.5`）、工具列表、`list` 和
 `snapshot`。没有用真实的 Agent 应用运行过；各个应用添加带 OAuth 的 MCP 服务器的方式不同（比如“自定义连接器”或
 `mcp add --transport http`），见应用自己的文档。
 

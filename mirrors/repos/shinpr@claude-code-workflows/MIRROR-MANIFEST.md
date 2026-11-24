@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `shinpr/claude-code-workflows` — 26 default patterns, 0 followed patterns, 178 file(s) materialized.
+Mirror of `shinpr/claude-code-workflows` — 26 default patterns, 0 followed patterns, 179 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `shinpr/claude-code-workflows` — 26 default patterns, 0 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 178 |
+| Files         | 179 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -190,53 +190,54 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 129 | ✓ | [`dev-workflows/skills/testing-principles/references/frontend.md`](dev-workflows/skills/testing-principles/references/frontend.md) |
 | 130 | ✓ | [`dev-workflows/skills/testing-principles/SKILL.md`](dev-workflows/skills/testing-principles/SKILL.md) |
 | 131 | ✓ | [`skills/ai-development-guide/references/frontend.md`](skills/ai-development-guide/references/frontend.md) |
-| 132 | ✓ | [`skills/ai-development-guide/SKILL.md`](skills/ai-development-guide/SKILL.md) |
-| 133 | ✓ | [`skills/coding-principles/references/frontend.md`](skills/coding-principles/references/frontend.md) |
-| 134 | ✓ | [`skills/coding-principles/references/security-checks.md`](skills/coding-principles/references/security-checks.md) |
-| 135 | ✓ | [`skills/coding-principles/SKILL.md`](skills/coding-principles/SKILL.md) |
-| 136 | ✓ | [`skills/documentation-criteria/references/adr-template.md`](skills/documentation-criteria/references/adr-template.md) |
-| 137 | ✓ | [`skills/documentation-criteria/references/design-template.md`](skills/documentation-criteria/references/design-template.md) |
-| 138 | ✓ | [`skills/documentation-criteria/references/plan-template.md`](skills/documentation-criteria/references/plan-template.md) |
-| 139 | ✓ | [`skills/documentation-criteria/references/prd-template.md`](skills/documentation-criteria/references/prd-template.md) |
-| 140 | ✓ | [`skills/documentation-criteria/references/task-template.md`](skills/documentation-criteria/references/task-template.md) |
-| 141 | ✓ | [`skills/documentation-criteria/references/ui-spec-template.md`](skills/documentation-criteria/references/ui-spec-template.md) |
-| 142 | ✓ | [`skills/documentation-criteria/SKILL.md`](skills/documentation-criteria/SKILL.md) |
-| 143 | ✓ | [`skills/external-resource-context/references/api.md`](skills/external-resource-context/references/api.md) |
-| 144 | ✓ | [`skills/external-resource-context/references/backend.md`](skills/external-resource-context/references/backend.md) |
-| 145 | ✓ | [`skills/external-resource-context/references/frontend.md`](skills/external-resource-context/references/frontend.md) |
-| 146 | ✓ | [`skills/external-resource-context/references/hearing.md`](skills/external-resource-context/references/hearing.md) |
-| 147 | ✓ | [`skills/external-resource-context/references/infra.md`](skills/external-resource-context/references/infra.md) |
-| 148 | ✓ | [`skills/external-resource-context/references/template.md`](skills/external-resource-context/references/template.md) |
-| 149 | ✓ | [`skills/external-resource-context/SKILL.md`](skills/external-resource-context/SKILL.md) |
-| 150 | ✓ | [`skills/implementation-approach/SKILL.md`](skills/implementation-approach/SKILL.md) |
-| 151 | ✓ | [`skills/integration-e2e-testing/SKILL.md`](skills/integration-e2e-testing/SKILL.md) |
-| 152 | ✓ | [`skills/llm-friendly-context/SKILL.md`](skills/llm-friendly-context/SKILL.md) |
-| 153 | ✓ | [`skills/recipe-add-integration-tests/SKILL.md`](skills/recipe-add-integration-tests/SKILL.md) |
-| 154 | ✓ | [`skills/recipe-build/SKILL.md`](skills/recipe-build/SKILL.md) |
-| 155 | ✓ | [`skills/recipe-design/SKILL.md`](skills/recipe-design/SKILL.md) |
-| 156 | ✓ | [`skills/recipe-diagnose/SKILL.md`](skills/recipe-diagnose/SKILL.md) |
-| 157 | ✓ | [`skills/recipe-front-adjust/SKILL.md`](skills/recipe-front-adjust/SKILL.md) |
-| 158 | ✓ | [`skills/recipe-front-build/SKILL.md`](skills/recipe-front-build/SKILL.md) |
-| 159 | ✓ | [`skills/recipe-front-design/SKILL.md`](skills/recipe-front-design/SKILL.md) |
-| 160 | ✓ | [`skills/recipe-front-plan/SKILL.md`](skills/recipe-front-plan/SKILL.md) |
-| 161 | ✓ | [`skills/recipe-front-review/SKILL.md`](skills/recipe-front-review/SKILL.md) |
-| 162 | ✓ | [`skills/recipe-fullstack-build/SKILL.md`](skills/recipe-fullstack-build/SKILL.md) |
-| 163 | ✓ | [`skills/recipe-fullstack-implement/SKILL.md`](skills/recipe-fullstack-implement/SKILL.md) |
-| 164 | ✓ | [`skills/recipe-implement/SKILL.md`](skills/recipe-implement/SKILL.md) |
-| 165 | ✓ | [`skills/recipe-plan/SKILL.md`](skills/recipe-plan/SKILL.md) |
-| 166 | ✓ | [`skills/recipe-quality-profile/SKILL.md`](skills/recipe-quality-profile/SKILL.md) |
-| 167 | ✓ | [`skills/recipe-reverse-engineer/SKILL.md`](skills/recipe-reverse-engineer/SKILL.md) |
-| 168 | ✓ | [`skills/recipe-review/SKILL.md`](skills/recipe-review/SKILL.md) |
-| 169 | ✓ | [`skills/recipe-update-doc/SKILL.md`](skills/recipe-update-doc/SKILL.md) |
-| 170 | ✓ | [`skills/requirement-convergence/references/criteria.md`](skills/requirement-convergence/references/criteria.md) |
-| 171 | ✓ | [`skills/requirement-convergence/SKILL.md`](skills/requirement-convergence/SKILL.md) |
-| 172 | ✓ | [`skills/subagents-orchestration-guide/references/lite-mode.md`](skills/subagents-orchestration-guide/references/lite-mode.md) |
-| 173 | ✓ | [`skills/subagents-orchestration-guide/references/monorepo-flow.md`](skills/subagents-orchestration-guide/references/monorepo-flow.md) |
-| 174 | ✓ | [`skills/subagents-orchestration-guide/references/review-resolution.md`](skills/subagents-orchestration-guide/references/review-resolution.md) |
-| 175 | ✓ | [`skills/subagents-orchestration-guide/SKILL.md`](skills/subagents-orchestration-guide/SKILL.md) |
-| 176 | ✓ | [`skills/testing-principles/references/e2e.md`](skills/testing-principles/references/e2e.md) |
-| 177 | ✓ | [`skills/testing-principles/references/frontend.md`](skills/testing-principles/references/frontend.md) |
-| 178 | ✓ | [`skills/testing-principles/SKILL.md`](skills/testing-principles/SKILL.md) |
+| 132 | ✓ | [`skills/ai-development-guide/references/react-typescript.md`](skills/ai-development-guide/references/react-typescript.md) |
+| 133 | ✓ | [`skills/ai-development-guide/SKILL.md`](skills/ai-development-guide/SKILL.md) |
+| 134 | ✓ | [`skills/coding-principles/references/frontend.md`](skills/coding-principles/references/frontend.md) |
+| 135 | ✓ | [`skills/coding-principles/references/security-checks.md`](skills/coding-principles/references/security-checks.md) |
+| 136 | ✓ | [`skills/coding-principles/SKILL.md`](skills/coding-principles/SKILL.md) |
+| 137 | ✓ | [`skills/documentation-criteria/references/adr-template.md`](skills/documentation-criteria/references/adr-template.md) |
+| 138 | ✓ | [`skills/documentation-criteria/references/design-template.md`](skills/documentation-criteria/references/design-template.md) |
+| 139 | ✓ | [`skills/documentation-criteria/references/plan-template.md`](skills/documentation-criteria/references/plan-template.md) |
+| 140 | ✓ | [`skills/documentation-criteria/references/prd-template.md`](skills/documentation-criteria/references/prd-template.md) |
+| 141 | ✓ | [`skills/documentation-criteria/references/task-template.md`](skills/documentation-criteria/references/task-template.md) |
+| 142 | ✓ | [`skills/documentation-criteria/references/ui-spec-template.md`](skills/documentation-criteria/references/ui-spec-template.md) |
+| 143 | ✓ | [`skills/documentation-criteria/SKILL.md`](skills/documentation-criteria/SKILL.md) |
+| 144 | ✓ | [`skills/external-resource-context/references/api.md`](skills/external-resource-context/references/api.md) |
+| 145 | ✓ | [`skills/external-resource-context/references/backend.md`](skills/external-resource-context/references/backend.md) |
+| 146 | ✓ | [`skills/external-resource-context/references/frontend.md`](skills/external-resource-context/references/frontend.md) |
+| 147 | ✓ | [`skills/external-resource-context/references/hearing.md`](skills/external-resource-context/references/hearing.md) |
+| 148 | ✓ | [`skills/external-resource-context/references/infra.md`](skills/external-resource-context/references/infra.md) |
+| 149 | ✓ | [`skills/external-resource-context/references/template.md`](skills/external-resource-context/references/template.md) |
+| 150 | ✓ | [`skills/external-resource-context/SKILL.md`](skills/external-resource-context/SKILL.md) |
+| 151 | ✓ | [`skills/implementation-approach/SKILL.md`](skills/implementation-approach/SKILL.md) |
+| 152 | ✓ | [`skills/integration-e2e-testing/SKILL.md`](skills/integration-e2e-testing/SKILL.md) |
+| 153 | ✓ | [`skills/llm-friendly-context/SKILL.md`](skills/llm-friendly-context/SKILL.md) |
+| 154 | ✓ | [`skills/recipe-add-integration-tests/SKILL.md`](skills/recipe-add-integration-tests/SKILL.md) |
+| 155 | ✓ | [`skills/recipe-build/SKILL.md`](skills/recipe-build/SKILL.md) |
+| 156 | ✓ | [`skills/recipe-design/SKILL.md`](skills/recipe-design/SKILL.md) |
+| 157 | ✓ | [`skills/recipe-diagnose/SKILL.md`](skills/recipe-diagnose/SKILL.md) |
+| 158 | ✓ | [`skills/recipe-front-adjust/SKILL.md`](skills/recipe-front-adjust/SKILL.md) |
+| 159 | ✓ | [`skills/recipe-front-build/SKILL.md`](skills/recipe-front-build/SKILL.md) |
+| 160 | ✓ | [`skills/recipe-front-design/SKILL.md`](skills/recipe-front-design/SKILL.md) |
+| 161 | ✓ | [`skills/recipe-front-plan/SKILL.md`](skills/recipe-front-plan/SKILL.md) |
+| 162 | ✓ | [`skills/recipe-front-review/SKILL.md`](skills/recipe-front-review/SKILL.md) |
+| 163 | ✓ | [`skills/recipe-fullstack-build/SKILL.md`](skills/recipe-fullstack-build/SKILL.md) |
+| 164 | ✓ | [`skills/recipe-fullstack-implement/SKILL.md`](skills/recipe-fullstack-implement/SKILL.md) |
+| 165 | ✓ | [`skills/recipe-implement/SKILL.md`](skills/recipe-implement/SKILL.md) |
+| 166 | ✓ | [`skills/recipe-plan/SKILL.md`](skills/recipe-plan/SKILL.md) |
+| 167 | ✓ | [`skills/recipe-quality-profile/SKILL.md`](skills/recipe-quality-profile/SKILL.md) |
+| 168 | ✓ | [`skills/recipe-reverse-engineer/SKILL.md`](skills/recipe-reverse-engineer/SKILL.md) |
+| 169 | ✓ | [`skills/recipe-review/SKILL.md`](skills/recipe-review/SKILL.md) |
+| 170 | ✓ | [`skills/recipe-update-doc/SKILL.md`](skills/recipe-update-doc/SKILL.md) |
+| 171 | ✓ | [`skills/requirement-convergence/references/criteria.md`](skills/requirement-convergence/references/criteria.md) |
+| 172 | ✓ | [`skills/requirement-convergence/SKILL.md`](skills/requirement-convergence/SKILL.md) |
+| 173 | ✓ | [`skills/subagents-orchestration-guide/references/lite-mode.md`](skills/subagents-orchestration-guide/references/lite-mode.md) |
+| 174 | ✓ | [`skills/subagents-orchestration-guide/references/monorepo-flow.md`](skills/subagents-orchestration-guide/references/monorepo-flow.md) |
+| 175 | ✓ | [`skills/subagents-orchestration-guide/references/review-resolution.md`](skills/subagents-orchestration-guide/references/review-resolution.md) |
+| 176 | ✓ | [`skills/subagents-orchestration-guide/SKILL.md`](skills/subagents-orchestration-guide/SKILL.md) |
+| 177 | ✓ | [`skills/testing-principles/references/e2e.md`](skills/testing-principles/references/e2e.md) |
+| 178 | ✓ | [`skills/testing-principles/references/frontend.md`](skills/testing-principles/references/frontend.md) |
+| 179 | ✓ | [`skills/testing-principles/SKILL.md`](skills/testing-principles/SKILL.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pingdotgg/t3code` — 26 default patterns, 10 followed patterns, 102 file(s) materialized.
+Mirror of `pingdotgg/t3code` — 26 default patterns, 22 followed patterns, 115 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `pingdotgg/t3code` — 26 default patterns, 10 followed patterns, 102 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 10 |
-| Files         | 102 |
+| Followed pats | 22 |
+| Files         | 115 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,16 +51,28 @@ Mirror of `pingdotgg/t3code` — 26 default patterns, 10 followed patterns, 102 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `docs/internals/testing.md`
-- `docs/operations/scenarios.md`
+- `docs/internals/00_glossary.md`
+- `docs/internals/14_i18n.md`
+- `docs/operations/00_development.md`
+- `docs/internals/15_testing.md`
 - `evals/README.md`
-- `docs/internals/effect-services.md`
-- `docs/internals/web-ui.md`
+- `docs/internals/02_effect-services.md`
+- `docs/internals/01_architecture.md`
+- `docs/internals/03_providers.md`
+- `docs/internals/04_environment-auth.md`
 - `SECURITY.md`
+- `docs/internals/05_remote.md`
+- `docs/internals/06_t3-connect.md`
+- `docs/internals/07_server-updates.md`
+- `docs/internals/08_product-analytics.md`
+- `docs/internals/09_connection-runtime.md`
+- `docs/internals/10_web-ui.md`
+- `docs/internals/11_mobile-layout.md`
+- `docs/internals/12_mobile-navigation.md`
+- `docs/internals/13_mobile-development.md`
+- `docs/internals/16_performance-regressions.md`
+- `docs/internals/17_scripts.md`
 - `.github/SECURITY.md`
-- `docs/internals/environment-auth.md`
-- `docs/internals/t3-connect.md`
-- `docs/internals/remote.md`
 
 ## File Index
 
@@ -158,18 +170,31 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 88 | ✓ | [`.repos/effect/migration/runtime.md`](.repos/effect/migration/runtime.md) |
 | 89 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 90 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 91 | ✓ | [`docs/internals/server-updates.md`](docs/internals/server-updates.md) |
-| 92 | ✓ | [`skills/t3-workflows/SKILL.md`](skills/t3-workflows/SKILL.md) |
-| 93 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 94 | → | [`docs/internals/effect-services.md`](docs/internals/effect-services.md) |
-| 95 | → | [`docs/internals/environment-auth.md`](docs/internals/environment-auth.md) |
-| 96 | → | [`docs/internals/remote.md`](docs/internals/remote.md) |
-| 97 | → | [`docs/internals/t3-connect.md`](docs/internals/t3-connect.md) |
-| 98 | → | [`docs/internals/testing.md`](docs/internals/testing.md) |
-| 99 | → | [`docs/internals/web-ui.md`](docs/internals/web-ui.md) |
-| 100 | → | [`docs/operations/scenarios.md`](docs/operations/scenarios.md) |
-| 101 | → | [`evals/README.md`](evals/README.md) |
-| 102 | → | [`SECURITY.md`](SECURITY.md) |
+| 91 | ✓ | [`docs/operations/01_devcontainer.md`](docs/operations/01_devcontainer.md) |
+| 92 | ✓ | [`docs/operations/03_release.md`](docs/operations/03_release.md) |
+| 93 | ✓ | [`skills/t3-workflows/SKILL.md`](skills/t3-workflows/SKILL.md) |
+| 94 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 95 | → | [`docs/internals/00_glossary.md`](docs/internals/00_glossary.md) |
+| 96 | → | [`docs/internals/01_architecture.md`](docs/internals/01_architecture.md) |
+| 97 | → | [`docs/internals/02_effect-services.md`](docs/internals/02_effect-services.md) |
+| 98 | → | [`docs/internals/03_providers.md`](docs/internals/03_providers.md) |
+| 99 | → | [`docs/internals/04_environment-auth.md`](docs/internals/04_environment-auth.md) |
+| 100 | → | [`docs/internals/05_remote.md`](docs/internals/05_remote.md) |
+| 101 | → | [`docs/internals/06_t3-connect.md`](docs/internals/06_t3-connect.md) |
+| 102 | → | [`docs/internals/07_server-updates.md`](docs/internals/07_server-updates.md) |
+| 103 | → | [`docs/internals/08_product-analytics.md`](docs/internals/08_product-analytics.md) |
+| 104 | → | [`docs/internals/09_connection-runtime.md`](docs/internals/09_connection-runtime.md) |
+| 105 | → | [`docs/internals/10_web-ui.md`](docs/internals/10_web-ui.md) |
+| 106 | → | [`docs/internals/11_mobile-layout.md`](docs/internals/11_mobile-layout.md) |
+| 107 | → | [`docs/internals/12_mobile-navigation.md`](docs/internals/12_mobile-navigation.md) |
+| 108 | → | [`docs/internals/13_mobile-development.md`](docs/internals/13_mobile-development.md) |
+| 109 | → | [`docs/internals/14_i18n.md`](docs/internals/14_i18n.md) |
+| 110 | → | [`docs/internals/15_testing.md`](docs/internals/15_testing.md) |
+| 111 | → | [`docs/internals/16_performance-regressions.md`](docs/internals/16_performance-regressions.md) |
+| 112 | → | [`docs/internals/17_scripts.md`](docs/internals/17_scripts.md) |
+| 113 | → | [`docs/operations/00_development.md`](docs/operations/00_development.md) |
+| 114 | → | [`evals/README.md`](evals/README.md) |
+| 115 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

@@ -36,7 +36,7 @@ const FIVE_ACT = ['起因', '发展', '转折', '高潮', '结尾']
 const PLOT_HEADER_FIRST = /^(?:#|序号)$/
 const INTENT_FIELDS = ['目标情绪', '主角目标/关键选择']
 const REF_DIR_PREFIX = /^(?:设定|大纲|追踪|正文|读者笔记|对标)\//
-const TEMPLATE_REFERENCES = ['references/outline-template.md', 'references/outline-reverse-rules.md']
+const TEMPLATE_REFERENCES = ['references/flow-outline.md', 'references/outline-reverse-rules.md']
   .filter((rel) => fs.existsSync(path.join(__dirname, '..', rel)))
 
 const parseWordcountCaliber = (text) => parseMetricField(text).ok
@@ -117,8 +117,25 @@ function checkSettingRefs(text, name, file, projectRoot) {
   )
 }
 
+function extractChapterSlice(text, chapter) {
+  const lines = text.split(/\r?\n/)
+  const targetRe = new RegExp(`^#{2,3}\\s*第\\s*0*${chapter}\\s*章(?:[：:\\s]|$)`)
+  const anyChapterRe = /^#{2,3}\s*第\s*\d+\s*章(?:[：:\s]|$)/
+  const start = lines.findIndex((line) => targetRe.test(line))
+  if (start === -1) return null
+  let end = lines.length
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (anyChapterRe.test(lines[i])) {
+      end = i
+      break
+    }
+  }
+  return lines.slice(start, end).join('\n')
+}
+
 function verify(file, projectRoot = null, options = {}) {
   const strict = Boolean(options && options.strict)
+  const chapter = options && options.chapter ? Number(options.chapter) : null
   const name = path.basename(file)
   const read = readUtf8(file)
   const checks = [makeCheck(
@@ -128,7 +145,21 @@ function verify(file, projectRoot = null, options = {}) {
     'blocking'
   )]
   if (!read.ok) return report(file, checks, {}, { strict })
-  const text = read.text
+  let text = read.text
+  if (chapter && options.fromRangeFile) {
+    const slice = extractChapterSlice(read.text, chapter)
+    if (slice === null) {
+      checks.push(makeCheck(
+        'outline.chapter-slice-found', false, name,
+        `范围细纲 ${name} 中未找到第 ${chapter} 章小节`,
+        `范围细纲须包含「## 第 ${chapter} 章」或「### 第 ${chapter} 章」小节`,
+        `在 ${name} 中补齐第 ${chapter} 章小节，或改建单章文件 细纲_第${String(chapter).padStart(3, '0')}章.md。`,
+        'blocking'
+      ))
+      return report(file, checks, {}, { strict })
+    }
+    text = slice
+  }
 
   const missingSoftFields = SOFT_FIELD_NAMES.filter((names) => !names.some((f) => fieldPattern(f).test(text))).map((names) => names[0])
   checks.push(makeCheck(
@@ -270,7 +301,17 @@ function resolveChapter(project, chapter) {
     const match = entry.match(/^细纲_第0*(\d+)章.*\.md$/)
     return match && Number(match[1]) === wanted
   })
-  return hit ? { file: path.join(dir, hit) } : { error: `${dir} 下没有第 ${wanted} 章细纲` }
+  if (hit) return { file: path.join(dir, hit), fromRangeFile: false }
+  const rangeHit = entries.find((entry) => {
+    const match = entry.match(/^细纲_第0*(\d+)[-–—~～至到]第?0*(\d+)章.*\.md$/)
+    if (!match) return false
+    const start = Number(match[1])
+    const end = Number(match[2])
+    return Number.isInteger(start) && Number.isInteger(end) && start <= wanted && wanted <= end
+  })
+  return rangeHit
+    ? { file: path.join(dir, rangeHit), fromRangeFile: true }
+    : { error: `${dir} 下没有第 ${wanted} 章细纲` }
 }
 
 function parseArgs(argv) {
@@ -298,19 +339,29 @@ function parseArgs(argv) {
   return files.length ? { files, strict } : null
 }
 
+const USAGE = '用法: node scripts/check-outline-contract.js --json [--strict] <细纲路径...> | --json [--strict] --project <书目录> --chapter N\n'
+
 function main(argv) {
+  if (argv.includes('--help') || argv.includes('-h')) {
+    process.stdout.write(USAGE)
+    return 0
+  }
   const parsed = parseArgs(argv)
   if (!parsed) {
-    process.stderr.write('用法: node scripts/check-outline-contract.js --json [--strict] <细纲路径...> | --json [--strict] --project <书目录> --chapter N\n')
+    process.stderr.write(USAGE)
     return 2
   }
   let targets = parsed.files
+  let fromRangeFile = false
   if (!targets) {
     const resolved = resolveChapter(parsed.project, parsed.chapter)
     if (resolved.error) { process.stderr.write(`${resolved.error}\n`); return 2 }
     targets = [resolved.file]
+    fromRangeFile = Boolean(resolved.fromRangeFile)
   }
-  const reports = targets.map((file) => verify(file, parsed.project || null, { strict: parsed.strict }))
+  const reports = targets.map((file) =>
+    verify(file, parsed.project || null, { strict: parsed.strict, chapter: parsed.chapter, fromRangeFile })
+  )
   process.stdout.write(`${JSON.stringify(reports.length === 1 ? reports[0] : reports, null, 2)}\n`)
   return reports.every((entry) => entry.ok) ? 0 : 1
 }

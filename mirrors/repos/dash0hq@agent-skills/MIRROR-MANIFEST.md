@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dash0hq/agent-skills` — 26 default patterns, 3 followed patterns, 57 file(s) materialized.
+Mirror of `dash0hq/agent-skills` — 26 default patterns, 3 followed patterns, 58 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dash0hq/agent-skills` — 26 default patterns, 3 followed patterns, 5
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 57 |
+| Files         | 58 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -97,27 +97,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 34 | ✓ | [`skills/otel-instrumentation/rules/sdks/php.md`](skills/otel-instrumentation/rules/sdks/php.md) |
 | 35 | ✓ | [`skills/otel-instrumentation/rules/sdks/python.md`](skills/otel-instrumentation/rules/sdks/python.md) |
 | 36 | ✓ | [`skills/otel-instrumentation/rules/sdks/ruby.md`](skills/otel-instrumentation/rules/sdks/ruby.md) |
-| 37 | ✓ | [`skills/otel-instrumentation/rules/sdks/scala.md`](skills/otel-instrumentation/rules/sdks/scala.md) |
-| 38 | ✓ | [`skills/otel-instrumentation/rules/sensitive-data.md`](skills/otel-instrumentation/rules/sensitive-data.md) |
-| 39 | ✓ | [`skills/otel-instrumentation/rules/spans.md`](skills/otel-instrumentation/rules/spans.md) |
-| 40 | ✓ | [`skills/otel-instrumentation/rules/telemetry.md`](skills/otel-instrumentation/rules/telemetry.md) |
-| 41 | ✓ | [`skills/otel-instrumentation/rules/validation.md`](skills/otel-instrumentation/rules/validation.md) |
-| 42 | ✓ | [`skills/otel-instrumentation/rules/verify-dependencies.md`](skills/otel-instrumentation/rules/verify-dependencies.md) |
-| 43 | ✓ | [`skills/otel-instrumentation/SKILL.md`](skills/otel-instrumentation/SKILL.md) |
-| 44 | ✓ | [`skills/otel-ottl/rules/cardinality.md`](skills/otel-ottl/rules/cardinality.md) |
-| 45 | ✓ | [`skills/otel-ottl/rules/components.md`](skills/otel-ottl/rules/components.md) |
-| 46 | ✓ | [`skills/otel-ottl/rules/enrichment.md`](skills/otel-ottl/rules/enrichment.md) |
-| 47 | ✓ | [`skills/otel-ottl/rules/function-reference.md`](skills/otel-ottl/rules/function-reference.md) |
-| 48 | ✓ | [`skills/otel-ottl/rules/patterns.md`](skills/otel-ottl/rules/patterns.md) |
-| 49 | ✓ | [`skills/otel-ottl/rules/redaction.md`](skills/otel-ottl/rules/redaction.md) |
-| 50 | ✓ | [`skills/otel-ottl/SKILL.md`](skills/otel-ottl/SKILL.md) |
-| 51 | ✓ | [`skills/otel-semantic-conventions/rules/attributes.md`](skills/otel-semantic-conventions/rules/attributes.md) |
-| 52 | ✓ | [`skills/otel-semantic-conventions/rules/dash0.md`](skills/otel-semantic-conventions/rules/dash0.md) |
-| 53 | ✓ | [`skills/otel-semantic-conventions/rules/versioning.md`](skills/otel-semantic-conventions/rules/versioning.md) |
-| 54 | ✓ | [`skills/otel-semantic-conventions/SKILL.md`](skills/otel-semantic-conventions/SKILL.md) |
-| 55 | → | [`evals/custom/fixtures/README.md`](evals/custom/fixtures/README.md) |
-| 56 | → | [`evals/custom/README.md`](evals/custom/README.md) |
-| 57 | → | [`evals/tessl/README.md`](evals/tessl/README.md) |
+| 37 | ✓ | [`skills/otel-instrumentation/rules/sdks/rust.md`](skills/otel-instrumentation/rules/sdks/rust.md) |
+| 38 | ✓ | [`skills/otel-instrumentation/rules/sdks/scala.md`](skills/otel-instrumentation/rules/sdks/scala.md) |
+| 39 | ✓ | [`skills/otel-instrumentation/rules/sensitive-data.md`](skills/otel-instrumentation/rules/sensitive-data.md) |
+| 40 | ✓ | [`skills/otel-instrumentation/rules/spans.md`](skills/otel-instrumentation/rules/spans.md) |
+| 41 | ✓ | [`skills/otel-instrumentation/rules/telemetry.md`](skills/otel-instrumentation/rules/telemetry.md) |
+| 42 | ✓ | [`skills/otel-instrumentation/rules/validation.md`](skills/otel-instrumentation/rules/validation.md) |
+| 43 | ✓ | [`skills/otel-instrumentation/rules/verify-dependencies.md`](skills/otel-instrumentation/rules/verify-dependencies.md) |
+| 44 | ✓ | [`skills/otel-instrumentation/SKILL.md`](skills/otel-instrumentation/SKILL.md) |
+| 45 | ✓ | [`skills/otel-ottl/rules/cardinality.md`](skills/otel-ottl/rules/cardinality.md) |
+| 46 | ✓ | [`skills/otel-ottl/rules/components.md`](skills/otel-ottl/rules/components.md) |
+| 47 | ✓ | [`skills/otel-ottl/rules/enrichment.md`](skills/otel-ottl/rules/enrichment.md) |
+| 48 | ✓ | [`skills/otel-ottl/rules/function-reference.md`](skills/otel-ottl/rules/function-reference.md) |
+| 49 | ✓ | [`skills/otel-ottl/rules/patterns.md`](skills/otel-ottl/rules/patterns.md) |
+| 50 | ✓ | [`skills/otel-ottl/rules/redaction.md`](skills/otel-ottl/rules/redaction.md) |
+| 51 | ✓ | [`skills/otel-ottl/SKILL.md`](skills/otel-ottl/SKILL.md) |
+| 52 | ✓ | [`skills/otel-semantic-conventions/rules/attributes.md`](skills/otel-semantic-conventions/rules/attributes.md) |
+| 53 | ✓ | [`skills/otel-semantic-conventions/rules/dash0.md`](skills/otel-semantic-conventions/rules/dash0.md) |
+| 54 | ✓ | [`skills/otel-semantic-conventions/rules/versioning.md`](skills/otel-semantic-conventions/rules/versioning.md) |
+| 55 | ✓ | [`skills/otel-semantic-conventions/SKILL.md`](skills/otel-semantic-conventions/SKILL.md) |
+| 56 | → | [`evals/custom/fixtures/README.md`](evals/custom/fixtures/README.md) |
+| 57 | → | [`evals/custom/README.md`](evals/custom/README.md) |
+| 58 | → | [`evals/tessl/README.md`](evals/tessl/README.md) |
 
 ---
 

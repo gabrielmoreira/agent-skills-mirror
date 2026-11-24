@@ -59,8 +59,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.codecompanion/skills/reviewing-changes/SKILL.md`](.codecompanion/skills/reviewing-changes/SKILL.md) |
-| 2 | ✓ | [`.codecompanion/skills/writing-docs/SKILL.md`](.codecompanion/skills/writing-docs/SKILL.md) |
+| 1 | ✓ | [`.codecompanion/skills/codecompanion-reviewing-changes/SKILL.md`](.codecompanion/skills/codecompanion-reviewing-changes/SKILL.md) |
+| 2 | ✓ | [`.codecompanion/skills/codecompanion-writing-docs/SKILL.md`](.codecompanion/skills/codecompanion-writing-docs/SKILL.md) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 5 | ✓ | [`doc/configuration/skills.md`](doc/configuration/skills.md) |

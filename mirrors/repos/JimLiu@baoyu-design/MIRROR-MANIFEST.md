@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JimLiu/baoyu-design` — 26 default patterns, 55 followed patterns, 83 file(s) materialized.
+Mirror of `JimLiu/baoyu-design` — 26 default patterns, 56 followed patterns, 84 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 55 followed patterns, 8
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 55 |
-| Files         | 83 |
+| Followed pats | 56 |
+| Files         | 84 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -58,6 +58,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 55 followed patterns, 8
 - `docs/README.md`
 - `README.zh-CN.md`
 - `README.md`
+- `README.ja.md`
 - `docs/README.zh-CN.md`
 - `docs/overview.zh-CN.md`
 - `docs/artifact-types.zh-CN.md`
@@ -194,8 +195,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 79 | → | [`plugins/cursor/README.md`](plugins/cursor/README.md) |
 | 80 | → | [`plugins/README.md`](plugins/README.md) |
 | 81 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
-| 82 | → | [`README.md`](README.md) |
-| 83 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 82 | → | [`README.ja.md`](README.ja.md) |
+| 83 | → | [`README.md`](README.md) |
+| 84 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

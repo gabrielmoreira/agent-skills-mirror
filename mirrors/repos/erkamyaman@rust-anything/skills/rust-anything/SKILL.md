@@ -1,6 +1,6 @@
 ---
 name: rust-anything
-description: Port TypeScript/JavaScript, Python, C, Go, Ruby or Java to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, or to make slow code faster with Rust.
+description: Port TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C# and PowerShell to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, or to make slow code faster with Rust.
 ---
 
 # Migration to Rust with rust-anything
@@ -108,8 +108,10 @@ a signature in `port.rs`, run `rust-anything refresh <crate>`.
 - Read each risk the plan lists for the unit, at its `file:line`, before writing code.
 - String offsets: JS and Java index UTF-16 code units, Rust UTF-8 bytes: use `src/utf16.rs`.
 - Errors: return `Err("TypeName: message")`; it becomes that exception in Python, Ruby and Java,
-  and the `error` text in Go. Inside `port.rs`, a small error enum is clearer; turn it into that
-  string only in the exported function.
+  and the `error` text in Go. In Python a built-in exception goes by its name; the original's own
+  class by its dotted path, `Err("mypkg.errors.ParseError: message")`, which the bindings import.
+  Inside `port.rs`, a small error enum is clearer; turn it into that string only in the exported
+  function.
 - Letters and digits: Rust's `char::is_alphanumeric` takes more than Java's
   `Character.isLetterOrDigit` (letters and decimal digits, per UTF-16 unit, so nothing beyond
   U+FFFF) or Python's `str.isalpha` (letters only). Match the original's rule by general category.

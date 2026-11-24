@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `youdotcom-oss/agent-skills` — 26 default patterns, 0 followed patterns, 24 file(s) materialized.
+Mirror of `youdotcom-oss/agent-skills` — 26 default patterns, 0 followed patterns, 25 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `youdotcom-oss/agent-skills` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 24 |
+| Files         | 25 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,7 +73,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`skills/you-discover/assets/decisions-record-template.md`](skills/you-discover/assets/decisions-record-template.md) |
 | 13 | ✓ | [`skills/you-discover/assets/seed-implementation-pattern.md`](skills/you-discover/assets/seed-implementation-pattern.md) |
 | 14 | ✓ | [`skills/you-discover/references/agent-search-runtime.md`](skills/you-discover/references/agent-search-runtime.md) |
-| 15 | ✓ | [`skills/you-discover/references/search-contents-integration.md`](skills/you-discover/references/search-contents-integration.md) |
+| 15 | ✓ | [`skills/you-discover/references/search-extract-integration.md`](skills/you-discover/references/search-extract-integration.md) |
 | 16 | ✓ | [`skills/you-discover/references/worked-example.md`](skills/you-discover/references/worked-example.md) |
 | 17 | ✓ | [`skills/you-discover/references/x402-direct-client.md`](skills/you-discover/references/x402-direct-client.md) |
 | 18 | ✓ | [`skills/you-discover/SKILL.md`](skills/you-discover/SKILL.md) |
@@ -82,7 +82,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`skills/you-research/references/coinbase-payments-mcp.md`](skills/you-research/references/coinbase-payments-mcp.md) |
 | 22 | ✓ | [`skills/you-research/SKILL.md`](skills/you-research/SKILL.md) |
 | 23 | ✓ | [`skills/you-web/references/free-profile.md`](skills/you-web/references/free-profile.md) |
-| 24 | ✓ | [`skills/you-web/SKILL.md`](skills/you-web/SKILL.md) |
+| 24 | ✓ | [`skills/you-web/references/payment-contents.md`](skills/you-web/references/payment-contents.md) |
+| 25 | ✓ | [`skills/you-web/SKILL.md`](skills/you-web/SKILL.md) |
 
 ---
 

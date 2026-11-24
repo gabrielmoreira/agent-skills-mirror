@@ -18,7 +18,8 @@ The default branch is the primary branch and the base for every pull request.
   tests and CI checks. Report the verification results in the PR.
 - For code changes, give reproduction steps and show the actual results
   before and after the change under comparable conditions. For UI changes,
-  attach screenshots of the same flow and state before and after.
+  attach desktop and mobile screenshots of the same flow and state before
+  and after.
 - Keep the diff tidy and focused. Remove unnecessary files and dead,
   redundant, or superseded code and legacy paths. Follow the code comment
   rule in AGENTS.md; keep only its permitted machine-readable directives
@@ -49,8 +50,9 @@ with the exact name below. A Markdown bullet before the field name is optional.
   and trace or run ID where available. Show failure and recovery for a fix.
   For model-backed behavior, include the provider and exact model ID.
 - `UI video:` Attach before-and-after video of the same changed flow and state
-  in the application or Studio. Include the before-and-after screenshots
-  required above and steps a reviewer can repeat.
+  in the application or Studio. Include steps a reviewer can repeat.
+- `UI screenshots:` Attach the required desktop and mobile before-and-after
+  screenshots of the changed flow.
 - `Benchmarks:` Show comparable base and PR runs for every performance claim.
   Give the command, workload, environment, samples, metric and units, and the
   before-and-after results. Report any quality change or failure.
@@ -115,7 +117,8 @@ the UI stories and the design theme before analysis reads their outputs.
 
 ## Changing the tools
 
-Eliza's vendored toolchain incorporates upstream changes through [Vibestack `9865679`](https://github.com/lalalune/vibestack/commit/9865679c703e38a098e7cc749628ea198fe25868).
+Eliza's vendored toolchain incorporates upstream changes through [Vibestack `747bf8d`](https://github.com/lalalune/vibestack/commit/747bf8da8b0818062f9428936230e2fb3bffeccf).
+The simulation workers and package verification incorporate [Vibestack `790ef39`](https://github.com/lalalune/vibestack/commit/790ef3978e2330b475ff23065a6d20a512e9dcb5).
 Eliza also carries its product-specific proof rendering, positive guard probes, check phase reporting,
 and workspace and CI integration.
 
@@ -125,7 +128,8 @@ and workspace and CI integration.
 | `vibestack/parse.ts`, `vibestack/review.ts` | literate specs and the review ledger |
 | `vibestack/cache.ts`, `vibestack/run.ts` | stage caches and bounded tool execution |
 | `vibestack/units.ts`, `vibestack/simulate.ts` | generation, proof units, simulation and replay |
-| `vibestack/util.ts` | source discovery, the `tests` stage and the rules it holds tests to, and citations |
+| `vibestack/util.ts` | source discovery, package fingerprints and citations |
+| `vibestack/testing/check.ts` | the `tests` stage and the rules it holds tests to |
 | `vibestack/gen/vibe.ts` | `gen/<name>.effect.vibe`, read off the generated TypeScript |
 | `vibestack/gen/react.ts` | `gen/<name>.react.ts` (`useMachine`), in a package that depends on React |
 | `vibestack/scan.ts` | how a spec's lines are read; imports nothing, so Studio's page uses it too |
@@ -156,8 +160,8 @@ line ends with. `pnpm selftest` builds scratch projects from this project's spec
 one thing at a time and asserts which stage catches each. It runs as five cached tasks, each keyed by what its tests
 read: `selftest:docs` the documents against every file they can name, `selftest:examples` each standalone example
 against its own files and the tools. The tool shards build scratch projects from the order
-example and fixtures. The rest shard also rebuilds the packaged CLI from the workspace, so changes under
-`packages/` and `spec/` invalidate its isolated CI run. The first two shards each run the `describe`
+example and fixtures. The rest shard also rebuilds the packaged CLI from the workspace, so app manifest changes and changes under
+`packages/` or `spec/` invalidate its isolated CI run. The first two shards each run the `describe`
 named `in shard a` or `in shard b` in `vibestack/selftest.ts`. The third runs the remaining tool tests there.
 Changes to either docs or standalone example test code keep the tool shards cached. Keep the longest tests spread over the three.
 Changes to the root README rerun the docs and packaged tool checks.
@@ -248,7 +252,11 @@ remembers under the programs installed now. Each tool runs in a process group
 of its own, and a check that is interrupted, or that exits, ends each group
 still running and the group of each process a tool started outside its own, as
 a browser is: no verifier, simulation or browser outlives it. A tool stopped
-for its time or its output is ended the same way. A run
+for its time or its output is ended the same way. An unreached simulation goal
+or an event its guard never allows cancels the queued proofs started alongside
+the simulations. On systems with process groups, it also stops their running
+tools. The check reports every simulation and waits for the tools to close
+before it releases the project lock. A run
 of a tool is remembered when it reached its answer, a refusal of its input
 included, never when it was stopped, timed out or failed for want of a file or
 program: an unchanged unit whose proof failed runs neither again, and an edit
@@ -291,8 +299,30 @@ the completed Quint, LemmaScript, and Dafny actions, keyed by the installed
 tools and their inputs. The project directory holds its lock, generated files,
 and stage results. An acceptance or nightly check always reads fresh inputs.
 
+To precompute normal-profile simulations for a subset of a disposable project,
+use `precomputeSimulations(projectDirectory, readSpecs(projectDirectory), moduleNames)`
+from the same entry point inside `withFormalCache`. It compiles the selected
+modules and their transitive imports, runs the selected simulations and replay,
+and returns their verdicts in the requested module order. Treat a failed verdict
+or rejection as a failed precomputation. Run the full check with the shared
+actions to verify the whole project.
+
+For a transfer between trusted runners, call `prepareSimulationReceipts` with
+the same three arguments and an existing private scratch directory as the
+fourth. It returns `results` and, when all requested simulations passed and
+their receipts are complete, `seedDirectory`. Otherwise `partialDirectory`
+can hold the certified model typechecks and simulation results available from
+the run, including reproducible failures. Transfer only the files in the
+returned directory. Copy them into the receiving project's `.spec-cache`
+before the full normal check and keep them within the same trust boundary as
+other spec cache entries. The check computes its own keys and recomputes a
+missing or unreadable result.
+
 Turborepo caches `gen`, `build`, `typecheck`, tests, selftest and lint according
-to `turbo.json`. The task entry point fingerprints Node, VibeLang, Dafny, Z3
+to `turbo.json`. When a legacy generation config excludes proof paths, the
+task entry point includes the spec ownership layout and any Markdown under
+those proof-named directories in the generation key. Dependent task keys
+follow these changes. The task entry point fingerprints Node, VibeLang, Dafny, Z3
 and their runtime files before Turbo hashes its inputs. A build can run
 without the verifier. Its task key records missing verification tools,
 and a proof still requires them. What it reads of an
@@ -365,6 +395,10 @@ typechecks reusable before and after installation. Turbo passes `QUINT_HOME`
 to tasks so they use the selected evaluator. Its bytes determine the fingerprint.
 In CI, a Turborepo cache entry is
 kept for seven days after its last hit, which the run summary names.
+
+The shared Dafny library is a direct input of the tool package build and the
+Studio tests that run proofs. An edit to that library leaves the application
+build keys unchanged.
 
 ### Seeds and budgets
 
@@ -441,9 +475,14 @@ configured scopes are in `knip.config.js`, `.madgerc`, `.jscpd.json` and
 
 | When | Runs |
 |---|---|
-| Pull request or push to `vibestack`, `develop` or `main` | The tasks of `pnpm verify`, with `--continue`, over four jobs side by side: `verify` runs build, types, tests, browser tests, all checks, ESLint, Stylelint, Knip, Madge, jscpd and the selftest of the documents and the examples; `selftest-a`, `selftest-b` and `selftest-rest` each run one `selftest:tools` task |
+| Pull request or push to `vibestack`, `develop` or `main` | The tasks of `pnpm verify`, with `--continue=dependencies-successful`, over eight jobs, beside the Android Node lock check: `simulate-1` to `simulate-4` each simulate the specs assigned by file hash, starting from the spec cache `verify` saved. A shard fills missing receipts from an earlier run of its layout and lockfile. When native simulation starts on a pull request, waiting models can also reuse the validated archive from the push to its exact base commit. An unavailable archive leaves the ordinary computation running. When it creates simulation aggregates, it saves its certified typechecks and simulation results for later runs, including reproducible failures. A visible immutable cache with the same content fingerprint avoids a duplicate save after a late transfer. It transfers the available receipts to verification and reports failures. When the shards finish, `verify` keeps its restored receipts, imports missing keys on which the shards agree, computes the rest, and runs build, types, tests, browser tests, all checks, ESLint, Stylelint, Knip, Madge, jscpd and the selftest of the documents and the examples; beside them all, `selftest-a`, `selftest-b` and `selftest-rest` each run one `selftest:tools` task |
 | Nightly | Every check fresh under the fixed nightly profile; saved counterexamples become a pull request into the branch the run checked, or the default branch for a tag run. Beside it, the three `selftest:tools` tasks without the selftest's shared tool runs |
 | A `vibestack-v*` tag (`release.yml`) | Build, `pnpm pack`, the prerequisites and `pnpm selftest --only --concurrency=1`, and the tarball attached to a GitHub release |
+
+In the canonical `ci.yml` workspace, simulation precompute installs the root
+tool workspace’s production dependencies when its prepare script matches the
+standard tool preparation. Verification owns application builds and generation.
+Other workflows and custom prepares retain the full frozen install.
 
 Each row's budget is in [Seeds and budgets](#seeds-and-budgets). A failing
 run keeps `test/counterexamples/` and `test/__traces__/`, where a broken
@@ -461,9 +500,7 @@ results.
 The default branch's `verify` job publishes the pnpm store after the frozen
 install. All jobs can restore it by the same lockfile key. This cache holds
 public packages only because fork pull requests can read it.
-Verification and release install both Chromium executables. In CI and nightly
-runs, shard A needs full Chromium for Bombadil. The other self-test shards
-run without a browser.
+CI verification installs the headless shell for Playwright. An exploration or replay that runs Bombadil installs full Chromium on first use. Hosted shard A installs full Chromium when its Bombadil journey runs. Nightly shard A and release install their required browsers during setup. The other tool shards run without a browser.
 CI sets `TURBO_CACHE=local:rw` and restores each job's Turbo task results from GitHub's cache, only those a job
 of the same name saved.
 Branch pushes save results that later pushes and pull requests can restore. A pull request's
@@ -475,6 +512,11 @@ revision; a re-run starts at once.
 The task entry point disables Turbo telemetry. Local `selftest:tools` tasks wait for the
 root and Studio tests. In CI, the verify job runs those integration tests once.
 Each dedicated shard uses Turbo's `--only` after setup builds the toolchain.
+Fixture selftests on a pull request first restore an archive scoped to its PR number and lockfile. A complete cached task reuses it only when setup preserves its evaluator; inherited archives, evaluator changes and actual fixture execution retain normal publication.
+Fixture jobs restore their pull request’s Turbo archive before the shared fallback. A full replay keeps that archive when the cached files stay unchanged and no files need pruning. Turbo refreshes its checkout-specific restore manifests locally.
+
+The canonical nightly install builds the tools and defers application generation to its nightly task graph.
+
 All three tool shards skip workspace generation. The two fixture shards use their scratch inputs, and the packaged CLI test builds its workspace copy.
 Release materializes the prerequisites before running the isolated shards.
 Packing the Vibestack CLI builds the toolchain and Studio. The package's

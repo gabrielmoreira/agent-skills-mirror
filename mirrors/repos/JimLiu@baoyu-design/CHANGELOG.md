@@ -6,6 +6,128 @@ agent plugins. Since 0.9.0 they all share one version; before that `dsh-open-art
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.14.5] - 2026-11-23
+
+Slides preserves polygon clips on panels and photos in the editor and exports, including editable PowerPoint shapes and picture crops.
+
+### Added
+
+- Slides accepts `clip-path: polygon(...)` in inline styles and shared `deck.css`, with px, percentage and mixed `calc()` coordinates. Shared stylesheet tokens can set fixed corner cuts that stay the same size as a frame is resized.
+- Plain clipped panels export to PowerPoint as editable custom shapes, and clipped photos as pictures with editable crops and polygon outlines. HTML, PDF and PNG retain the CSS clip; clipped containers with children, crossing outlines, or clips combined with borders, shadows, filters or rounded corners become pictures in PowerPoint and are listed in the export notes. Thanks to @rodriguezst for PR #18.
+
+### Fixed
+
+- Unsupported clip paths now explain what to use instead: `border-radius` for rounded or round frames, `polygon(...)` or an SVG for other outlines, and the border box as the polygon reference.
+
+### Integrators
+
+- The Harness API, Shell and wake messages, harness kit, stdio bridge and shipped profiles are unchanged.
+
+## [0.14.4] - 2026-11-23
+
+Artifacts load inside Electron apps whose windows use `file://`, agents can write long formulas to Sheets, and Motion films can play captioned cuts of a video's own sound.
+
+### Added
+
+- A Motion narration line can name a video asset and a `from` time to play a cut of the clip's own sound with captions. Cuts use the same loudness target, ducking, live player and export mix as recorded narration; the clip is decoded once for all its cuts. Video playback adjusts its speed slightly to keep the picture with its sound.
+- A Japanese README links from the English and Simplified Chinese READMEs.
+
+### Changed
+
+- Every MCP tool argument has a description, including its enum values where applicable, for apps that show agents descriptions without the schema's enum list.
+
+### Fixed
+
+- A ticketed Shell view works inside an app's iframe, including a window loaded from `file://`: it sends commands and events through the daemon without greeting or listening to its parent frame. Local built-in type pages no longer send a `frame-ancestors` directive that refuses a `file://` or custom-scheme ancestor.
+- Original types served by frame-host also load under a `file://` app. They check incoming frame requests instead of sending a `frame-ancestors` list that cannot name the app, and the daemon lists each local type server's per-artifact frame origins.
+- An agent's Sheets `writeCells` accepts formulas containing long Chinese or English text, including batches of more than 50 different long texts, without asking the agent to show them to the person first. The editor's own paste checks are unchanged. Fixes #17.
+- Quickstart with the intent `other` recommends no type and lists all types, instead of accidentally recommending Design System from words in its description.
+
+### Integrators
+
+- For a window loaded from `file://`, use `mode: 'view'`, load the ticketed `embedUrl` in your iframe, and give `embedArtifact` a transport rather than the iframe. The Shell uses the daemon channel even when framed; the host protocol remains 1.
+- `embed.origins` now includes a `kind: 'frame'` pattern (`http://*.frame.localhost:<port>`) for each local type server, with its `type`. Allow these patterns when enforcing the daemon's origin list so original types can load.
+- Tool argument descriptions now state their accepted enum values. The Harness API methods, harness kit, wake messages, stdio bridge and shipped profiles are unchanged.
+
+## [0.14.3] - 2026-11-23
+
+A whiteboard fits and zooms out fully in a narrow pane, live boards, dashboards and films stay in step when answers and changes cross or a connection drops, the daemon says when it stops, and an Electron app is shown how to stop its daemon on quit.
+
+### Changed
+
+- A whiteboard zooms from 5% to 800% in a view of any width. Views up to 900 px wide, and touch devices, had a minimum of 60%: there "Fit the board" stopped at 60% with part of the board out of view, "Zoom out" was disabled, and ctrl/⌘ + wheel did not zoom out.
+- `daemon.log` gets `daemon <version> stopped (<why>)` when the daemon stops by itself: `SIGTERM` (`open-artifact daemon stop`), `SIGINT`, `SIGHUP`, `idle` (in place of `idle: exiting`), or `leaving for runtime <version>`. A log without it ends with a daemon that was killed.
+- `@open-artifact/motion-export/build` exports `RASTER_FRAME_ENTRY` and `STANDALONE_AUDIO_ENTRY` without a file extension (`./raster/frame-entry`, `./standalone/audio-entry`); the helper adds its own (`.js` from npm, `.ts` in the repository). The declarations used to name `.ts` files the npm package does not ship. The builds themselves already worked from the installed package and are unchanged.
+
+### Fixed
+
+- A `SIGTERM`, `SIGINT` or `SIGHUP` that reaches `open-artifact daemon run` while it starts no longer ends the process with `daemon.json` and `daemon.lock` left behind. The handlers are in place before the daemon takes its lock, and a signal that comes early is acted on once the daemon has started.
+- Whiteboards, Data dashboards and Motion films no longer lose or undo changes when the answer to a page's save and someone else's change arrive out of order. A deleted element could come back, an older change could replace a newer one, and an agent's edit to a file merged into a page's save showed only after the next change. The type server now numbers its changes (`epoch` and `seq` on each `db` event, write answer and listing), and a page keeps, per document, only what is newer than what it has. (Replaces the approach of PR #15, which kept a deletion history per document; thanks to dunature for finding the races.)
+- A page whose event stream dropped (sleep, a network change, a restarted type server) shows what changed while it was away, without a reload. Every stream starts with a `db` event saying where the store stands; a page that heard less reads the documents again in the background, and editing stays open.
+- A whiteboard ink added on a computer whose clock is behind lands after the inks already saved, instead of sorting before them and being the first to go when the palette is full.
+- The end-to-end harness no longer stops Chrome's renderer on a page that starts a module worker. It asked its questions in workers too, and Chrome 157 fails a check of its own when `location` is read in a module worker whose script has not all arrived; that was the intermittent `renderer crashed: iframe …/whiteboard/…` of the Cloudflare suites (`cloudflare-link` on a first run). Workers are now watched for errors and never asked.
+
+### Integrators
+
+- An Electron app that forks the daemon in a utility process should ask it to stop before it quits: `child.kill()` (`SIGTERM` on macOS and Linux), then a bounded wait for `exit` (the daemon waits up to 6 s for its type servers; the example waits 8 s). Electron otherwise ends the process without a signal, and `daemon.json` and `daemon.lock` stay behind with the type servers cut off. `docs/integrating/runtime.md` says how, and `examples/harness-electron` does it (`stopDaemonUtilityProcess` in `src/daemon-spawn.mjs`, called from `before-quit`).
+- `@open-artifact/runtime`'s `db` capability gains an optional `listing(collection)` (`{documents, epoch?, seq?}`), and `write` may resolve with a receipt (`{epoch, seq, documents}`). `DbChangeEvent` gains optional `epoch`, `seq` and `resync`; an event stream now opens with `{changes: {}, resync: true, epoch, seq}`. A host or test double that sends none of these still works: pages fall back to the previous behavior. A `listing` refused as `invalid` or `not_granted` (a Shell from 0.14.2 left open while the daemon was upgraded brokers no `listing`) is asked again as `list`, and the page keeps to `list`.
+- The Harness API, the Shell and wake messages, `@open-artifact/harness-kit`, the stdio bridge and the shipped profiles are unchanged.
+
+## [0.14.2] - 2026-11-23
+
+Whiteboards restore their view before appearing, keep it across hosted-page reloads, and show pending saves without false failure warnings.
+
+### Changed
+
+- The Shell keeps its loading cover over a whiteboard while it restores its camera, loads fonts and pictures, and paints drawings. History and Comments keep their toolbar slots during reloads, and a brief save no longer flashes “Saving…”.
+- Editors report edits waiting for a debounced write as `saving`; `unsaved` is reserved for a failed save.
+
+### Fixed
+
+- A whiteboard on a cloud host keeps its camera across reloads even though its page token changes. Camera, recovery copies and remembered agent status use a stable artifact identity; recovery copies are also scoped to the viewer and role, and obsolete token-based copies are removed.
+- Refreshing while the old page finishes a save no longer uncovers the new page before it is ready. A page that stops reporting readiness cannot keep the Shell covered for more than ten seconds, and static-page links appear promptly again.
+- Whiteboards save their camera when leaving the page, keep drawings painted while they remain in view, and preserve the view's centre when restoring a zoom outside the compact range.
+- A whiteboard that fails to load without pending edits no longer reports unsaved work. A failure while starting its services reveals the page and stops the services already started.
+
+### Integrators
+
+- Chrome protocol 1 adds optional `ChromeReport.ready`: send `false` before the frame loads to keep the loading cover up, then `true` when the initial view is restored. Once shown, the document ignores later `false` reports; the cover is capped by `CHROME_READY_TIMEOUT_MS` (10 seconds). Pages that omit it keep the existing behaviour.
+- `@open-artifact/runtime` exports `shellArtifactId()` and exposes the same stable id as `ShellConnection.artifactId`, for page state that must survive cloud-host token changes. They return `null` outside the Shell or when no id was supplied.
+- `ChromeSaved` keeps the same values: report `saving` for pending writes, including the write debounce, and `unsaved` only for a save failure. The Shell waits 500 ms before showing “Saving…”. The Harness API, host messages, harness kit, stdio bridge and shipped profiles are unchanged.
+
+## [0.14.1] - 2026-11-22
+
+Open Artifact runs inside an Electron app whose `RunAsNode` fuse is off: the app starts the daemon itself, and type servers run in worker threads.
+
+### Added
+
+- An agent app can start the daemon process itself: `createHarness({ daemon: { spawn } })` (and `ensureDaemon({ spawn })`) hands it the runtime's entry, the arguments, the environment and the log file. The kit still chooses the runtime, waits for the daemon, checks its version and tries the next runtime, and its `daemon_failed` error says what the app's start threw. An Electron app with its `RunAsNode` fuse off forks the daemon with `utilityProcess.fork`.
+- When the daemon runs inside an Electron process (`process.type` is set, as in a utility process), it runs the type servers whose command is `node` in worker threads of its own process instead of child processes, since its executable must not be started as Node. Under plain Node, or Electron running as Node, it keeps child processes; it starts nothing to decide. `OPEN_ARTIFACT_NODE_CHILDREN=process|threads` decides instead. Starting, restarting on a type change, stopping when idle, crashes and logs behave as with processes.
+- `open-artifact doctor` says how type servers run ("Type server processes"), the daemon's `/__open-artifact/health` answers it as `nodeChildren`, and the daemon log says it once.
+- `examples/harness-electron` shows the utility-process start beside the default one (`OA_EXAMPLE_DAEMON=utility`).
+
+### Changed
+
+- `harness.installSkill` passes `opens: 'host'` when the app gave `createHarness` an `open` callback and did not pass `opens`, so the skill the kit renders itself (no daemon, or one without `skill.get`) says the app shows pages, as the daemon's rendering does.
+- When the daemon stops, it waits for type servers running in threads to end before it exits.
+- A type server's state file (`.artifact-server.json`) also records its thread when it runs in one, and is removed only by the server that wrote it.
+
+### Fixed
+
+- A daemon started by an Electron app with its `RunAsNode` fuse off no longer starts a copy of the app when it leaves for a newer runtime; it stops and the app's kit starts the newer one on its next connection.
+- `examples/harness-electron` no longer hangs at start: it awaited `app.whenReady()` at the top level of its main module, which Electron resolves only after that module has finished.
+- The type declarations in the published libraries (`@open-artifact/harness-kit`, `@open-artifact/protocol` and the rest) import `./x.js` instead of `./x.ts`, a file the package does not have. `scripts/build-npm.mjs` rewrites them and fails when one is left.
+- The Shell names the harness that owns an artifact by its profile `title` instead of its id: the Ask pane ("Messages go to the Cindy session…" rather than "the cindy session"), its offline note, the open-session button and menu item, and the owner badge on the home page. A harness whose profile has no title still shows its id as it is.
+- The integrator guide and the Harness API reference document the skill helpers' `opens` option (its values and its default) and what `caps.library` does: it is only recorded and shown, and can be left out by an app with no list of artifacts.
+
+### Integrators
+
+- New kit option `daemon.spawn` (types `DaemonSpawn`, `DaemonStart`, `DaemonExitSource`). Without it nothing changes. The Harness API, the protocol (still 1), the Shell messages, the stdio bridge and the shipped profiles did not change, so there is no new `hello` feature.
+- `env` given to `spawn` has no `ELECTRON_RUN_AS_NODE`; in a utility process `process.argv` already has the shape the daemon reads, so fork the entry as it is. Pass `OPEN_ARTIFACT_NODE_CHILDREN=threads` in that `env` to say so explicitly; an app with the fuse on that forks the daemon in a utility process and wants child processes passes `process`. A daemon in a utility process ends with the app. Details and limits in `docs/integrating/runtime.md`.
+- The `.d.ts` files of the npm packages now name `.js` files in their relative imports, so a project on `moduleResolution: node16`/`nodenext`, or a tool that reads the specifiers as written, finds them. Nothing else in the declarations changed.
+- An artifact's `owner` (in `GET /api/open-artifact.artifact` and the library list) has a new optional `harnessTitle`: the profile's `title`, left out when the profile has none. To have the Shell show your app's name, report it as the profile title: `createHarness({ profile: { title: 'My App' } })` (an existing option; no new `hello` feature).
+- Pass `opens` to `installSkill` (and `renderSkill`, `localSkill`, `keepSkillInstalled`) so the skill tells your agent how pages open in your app: `host`, `agent-browser`, `system` or `link`. Left out, `harness.installSkill` and the daemon pick `host` when you pass `open` (an `opens` you pass wins); the standalone `installSkill(client, …)`, `renderSkill` and `localSkill` use only what you pass.
+
 ## [0.14.0] - 2026-11-22
 
 Build Open Artifact into your own agent product: an SDK for agent apps, pages shown inside the app, comments delivered to the right session, and a runtime that keeps itself current.
@@ -440,6 +562,11 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.14.5]: https://github.com/JimLiu/open-artifact/compare/v0.14.4...v0.14.5
+[0.14.4]: https://github.com/JimLiu/open-artifact/compare/v0.14.3...v0.14.4
+[0.14.3]: https://github.com/JimLiu/open-artifact/compare/v0.14.2...v0.14.3
+[0.14.2]: https://github.com/JimLiu/open-artifact/compare/v0.14.1...v0.14.2
+[0.14.1]: https://github.com/JimLiu/open-artifact/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/JimLiu/open-artifact/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/JimLiu/open-artifact/compare/v0.12.5...v0.13.0
 [0.12.5]: https://github.com/JimLiu/open-artifact/compare/v0.12.4...v0.12.5

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `santifer/career-ops` — 26 default patterns, 2 followed patterns, 21 file(s) materialized.
+Mirror of `santifer/career-ops` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `santifer/career-ops` — 26 default patterns, 2 followed patterns, 21
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 21 |
+| Followed pats | 0 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,8 +51,7 @@ Mirror of `santifer/career-ops` — 26 default patterns, 2 followed patterns, 21
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `docs/FREE_TIER.md`
-- `docs/AUTOMATION.md`
+_None._
 
 ## File Index
 
@@ -74,13 +73,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`claude-directory/skills/career-ops/SKILL.md`](claude-directory/skills/career-ops/SKILL.md) |
 | 13 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 14 | ✓ | [`cursor-directory/skills/career-ops/SKILL.md`](cursor-directory/skills/career-ops/SKILL.md) |
-| 15 | ✓ | [`docs/KEEPING_PORTALS_LIVE.md`](docs/KEEPING_PORTALS_LIVE.md) |
-| 16 | ✓ | [`docs/LINKEDIN_ALERTS.md`](docs/LINKEDIN_ALERTS.md) |
-| 17 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 18 | ✓ | [`openai-directory/skills/career-ops/SKILL.md`](openai-directory/skills/career-ops/SKILL.md) |
-| 19 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 20 | → | [`docs/AUTOMATION.md`](docs/AUTOMATION.md) |
-| 21 | → | [`docs/FREE_TIER.md`](docs/FREE_TIER.md) |
+| 15 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 16 | ✓ | [`openai-directory/skills/career-ops/SKILL.md`](openai-directory/skills/career-ops/SKILL.md) |
+| 17 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
 
 ---
 

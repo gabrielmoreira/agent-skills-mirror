@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `atsushi-green/ds-ai-coding-skills` — 26 default patterns, 5 followed patterns, 43 file(s) materialized.
+Mirror of `atsushi-green/ds-ai-coding-skills` — 26 default patterns, 5 followed patterns, 45 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `atsushi-green/ds-ai-coding-skills` — 26 default patterns, 5 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 43 |
+| Files         | 45 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -78,34 +78,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`.claude/skills/run-modeling/SKILL.md`](.claude/skills/run-modeling/SKILL.md) |
 | 14 | ✓ | [`.claude/skills/safe-data-handling/SKILL.md`](.claude/skills/safe-data-handling/SKILL.md) |
 | 15 | ✓ | [`.claude/skills/simulation-optimization-diagnostics/SKILL.md`](.claude/skills/simulation-optimization-diagnostics/SKILL.md) |
-| 16 | ✓ | [`.claude/skills/sql-analysis/SKILL.md`](.claude/skills/sql-analysis/SKILL.md) |
-| 17 | ✓ | [`.claude/skills/statistical-inference-diagnostics/SKILL.md`](.claude/skills/statistical-inference-diagnostics/SKILL.md) |
-| 18 | ✓ | [`.claude/skills/statistical-ml-review/SKILL.md`](.claude/skills/statistical-ml-review/SKILL.md) |
-| 19 | ✓ | [`.claude/skills/summarize-analysis/SKILL.md`](.claude/skills/summarize-analysis/SKILL.md) |
-| 20 | ✓ | [`.claude/skills/sync-agent-docs/SKILL.md`](.claude/skills/sync-agent-docs/SKILL.md) |
-| 21 | ✓ | [`.claude/skills/unsupervised-eda-diagnostics/SKILL.md`](.claude/skills/unsupervised-eda-diagnostics/SKILL.md) |
-| 22 | ✓ | [`.claude/skills/update-agent-docs/SKILL.md`](.claude/skills/update-agent-docs/SKILL.md) |
-| 23 | ✓ | [`.claude/skills/visualization/SKILL.md`](.claude/skills/visualization/SKILL.md) |
-| 24 | ✓ | [`.github/instructions/data.instructions.md`](.github/instructions/data.instructions.md) |
-| 25 | ✓ | [`.github/instructions/docs.instructions.md`](.github/instructions/docs.instructions.md) |
-| 26 | ✓ | [`.github/instructions/notebooks.instructions.md`](.github/instructions/notebooks.instructions.md) |
-| 27 | ✓ | [`.github/instructions/python.instructions.md`](.github/instructions/python.instructions.md) |
-| 28 | ✓ | [`.github/instructions/sql.instructions.md`](.github/instructions/sql.instructions.md) |
-| 29 | ✓ | [`.github/prompts/plan-analysis.prompt.md`](.github/prompts/plan-analysis.prompt.md) |
-| 30 | ✓ | [`.github/prompts/prepare-pr.prompt.md`](.github/prompts/prepare-pr.prompt.md) |
-| 31 | ✓ | [`.github/prompts/review-sql.prompt.md`](.github/prompts/review-sql.prompt.md) |
-| 32 | ✓ | [`.github/prompts/run-eda.prompt.md`](.github/prompts/run-eda.prompt.md) |
-| 33 | ✓ | [`.github/prompts/run-modeling.prompt.md`](.github/prompts/run-modeling.prompt.md) |
-| 34 | ✓ | [`.github/prompts/summarize-analysis.prompt.md`](.github/prompts/summarize-analysis.prompt.md) |
-| 35 | ✓ | [`.github/prompts/sync-agent-docs.prompt.md`](.github/prompts/sync-agent-docs.prompt.md) |
-| 36 | ✓ | [`.github/prompts/update-agent-docs.prompt.md`](.github/prompts/update-agent-docs.prompt.md) |
-| 37 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 38 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 39 | → | [`.claude/skills/analysis-reporting/references/report-template.md`](.claude/skills/analysis-reporting/references/report-template.md) |
-| 40 | → | [`docs/agent/data-catalog.md`](docs/agent/data-catalog.md) |
-| 41 | → | [`docs/agent/diagnostics-reference-template.md`](docs/agent/diagnostics-reference-template.md) |
-| 42 | → | [`docs/agent/metrics-and-definitions.md`](docs/agent/metrics-and-definitions.md) |
-| 43 | → | [`docs/agent/project-overview.md`](docs/agent/project-overview.md) |
+| 16 | ✓ | [`.claude/skills/skill-ablation/SKILL.md`](.claude/skills/skill-ablation/SKILL.md) |
+| 17 | ✓ | [`.claude/skills/sql-analysis/SKILL.md`](.claude/skills/sql-analysis/SKILL.md) |
+| 18 | ✓ | [`.claude/skills/statistical-inference-diagnostics/SKILL.md`](.claude/skills/statistical-inference-diagnostics/SKILL.md) |
+| 19 | ✓ | [`.claude/skills/statistical-ml-review/SKILL.md`](.claude/skills/statistical-ml-review/SKILL.md) |
+| 20 | ✓ | [`.claude/skills/summarize-analysis/SKILL.md`](.claude/skills/summarize-analysis/SKILL.md) |
+| 21 | ✓ | [`.claude/skills/sync-agent-docs/SKILL.md`](.claude/skills/sync-agent-docs/SKILL.md) |
+| 22 | ✓ | [`.claude/skills/unsupervised-eda-diagnostics/SKILL.md`](.claude/skills/unsupervised-eda-diagnostics/SKILL.md) |
+| 23 | ✓ | [`.claude/skills/update-agent-docs/SKILL.md`](.claude/skills/update-agent-docs/SKILL.md) |
+| 24 | ✓ | [`.claude/skills/visualization/SKILL.md`](.claude/skills/visualization/SKILL.md) |
+| 25 | ✓ | [`.github/instructions/data.instructions.md`](.github/instructions/data.instructions.md) |
+| 26 | ✓ | [`.github/instructions/docs.instructions.md`](.github/instructions/docs.instructions.md) |
+| 27 | ✓ | [`.github/instructions/notebooks.instructions.md`](.github/instructions/notebooks.instructions.md) |
+| 28 | ✓ | [`.github/instructions/python.instructions.md`](.github/instructions/python.instructions.md) |
+| 29 | ✓ | [`.github/instructions/sql.instructions.md`](.github/instructions/sql.instructions.md) |
+| 30 | ✓ | [`.github/prompts/plan-analysis.prompt.md`](.github/prompts/plan-analysis.prompt.md) |
+| 31 | ✓ | [`.github/prompts/prepare-pr.prompt.md`](.github/prompts/prepare-pr.prompt.md) |
+| 32 | ✓ | [`.github/prompts/review-sql.prompt.md`](.github/prompts/review-sql.prompt.md) |
+| 33 | ✓ | [`.github/prompts/run-eda.prompt.md`](.github/prompts/run-eda.prompt.md) |
+| 34 | ✓ | [`.github/prompts/run-modeling.prompt.md`](.github/prompts/run-modeling.prompt.md) |
+| 35 | ✓ | [`.github/prompts/skill-ablation.prompt.md`](.github/prompts/skill-ablation.prompt.md) |
+| 36 | ✓ | [`.github/prompts/summarize-analysis.prompt.md`](.github/prompts/summarize-analysis.prompt.md) |
+| 37 | ✓ | [`.github/prompts/sync-agent-docs.prompt.md`](.github/prompts/sync-agent-docs.prompt.md) |
+| 38 | ✓ | [`.github/prompts/update-agent-docs.prompt.md`](.github/prompts/update-agent-docs.prompt.md) |
+| 39 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 40 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 41 | → | [`.claude/skills/analysis-reporting/references/report-template.md`](.claude/skills/analysis-reporting/references/report-template.md) |
+| 42 | → | [`docs/agent/data-catalog.md`](docs/agent/data-catalog.md) |
+| 43 | → | [`docs/agent/diagnostics-reference-template.md`](docs/agent/diagnostics-reference-template.md) |
+| 44 | → | [`docs/agent/metrics-and-definitions.md`](docs/agent/metrics-and-definitions.md) |
+| 45 | → | [`docs/agent/project-overview.md`](docs/agent/project-overview.md) |
 
 ---
 

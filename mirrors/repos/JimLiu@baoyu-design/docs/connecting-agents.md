@@ -37,7 +37,10 @@ An alias saves typing: `alias open-artifact='node /path/to/skills/open-artifact/
 **A computer's Open Artifact lives in one folder**, `OPEN_ARTIFACT_HOME` (default `~/.agents/open-artifact`): its
 settings, sites, artifacts it knows and its log, `<OPEN_ARTIFACT_HOME>/logs/daemon.log`. Any `open-artifact` command
 starts the daemon when none runs for that folder, on the port in its `settings.json` (`serverPort`, default 4800, the
-next free one when taken). To try a site **without touching your own Open Artifact**, give the trial a folder and a
+next free one when taken). The log has `daemon <version> listening at …` when the daemon starts and
+`daemon <version> stopped (<why>)` when it stops by itself: `SIGTERM` (which `open-artifact daemon stop` sends),
+`SIGINT`, `SIGHUP`, `idle`, or `leaving for runtime <version>`. A log that ends without that line belongs to a daemon
+that was killed. To try a site **without touching your own Open Artifact**, give the trial a folder and a
 port of its own, before the first command:
 
 ```bash
@@ -100,7 +103,7 @@ The same line is printed when the browser could not be opened.
 
 The page says, with your own code:
 
-> **Link a computer** — Open Artifact daemon asks to be linked to your account. It says it is open-artifact 0.14.0.
+> **Link a computer** — Open Artifact daemon asks to be linked to your account. It says it is open-artifact 0.14.5.
 > Code: HRHX-MHGN. You are signed in as Owner. Once linked, it can publish artifacts to this site and read and change
 > the artifacts you own here, and it hears comments and requests sent to your agent. Only approve a code you started
 > yourself.
@@ -495,7 +498,7 @@ An agent that cannot run Open Artifact on its computer (a hosted agent, a phone 
 
 **Check:** ask the agent to list your artifacts (`Artifact {action: "list"}`); it shows them with your role.
 
-Run here with curl as the client: registration, consent, token, `initialize` (server `open-artifact 0.14.0`), the tool
+Run here with curl as the client: registration, consent, token, `initialize` (server `open-artifact 0.14.5`), the tool
 list, `list` and `snapshot`. Not run with a real agent app; how to add an MCP server with OAuth differs per app (for
 example a "custom connector" or `mcp add --transport http`), see the app's documentation.
 

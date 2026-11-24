@@ -36,7 +36,7 @@ Rules:
   gates through `pnpm check:plite:browser-matrix`.
 - Yjs collaboration soak runners under `tooling/plite/donor/proof/` are manual-only diagnostics: run one only when the user explicitly asks for a soak run, and never add one to `check`, `test`, `test:release-proof` or any automatic agent gate.
 - Run `pnpm plite:browser:install` once when Playwright reports a missing local browser. Proof commands never download browsers implicitly.
-- A session restart or resume kills the session's background commands and its `preview_start` servers, and a `proof.mjs` run killed that way logs no `exit=` line. A proof that must outlive a restart starts from a small Node script that calls `spawn(command, args, { detached: true, stdio: ['ignore', fd, fd] }).unref()`, because `set -m` fails in a non-interactive zsh. The session then waits on that run's last log line.
+- A session restart or resume kills the session's background commands and its `preview_start` servers, and a `proof.mjs` run killed that way logs no `exit=` line. In Claude Code, the Stop and SessionStart hooks also run `tooling/scripts/dev-servers.mjs`, which stops a `preview_start` server in two cases. At a session's own turn end, it stops each server in the checkout the session started in, when the server is older than a successful landing by that session. It does so only when no background task or wakeup is pending, that checkout holds no uncommitted change and no other session started in it. At any session's turn end or start, it stops a server of the same clone whose checkout no open session works in. `preview_start` starts a stopped server again, and `node tooling/scripts/dev-servers.mjs list` prints what the hook would stop. A proof that must outlive a restart starts from a small Node script that calls `spawn(command, args, { detached: true, stdio: ['ignore', fd, fd] }).unref()`, because `set -m` fails in a non-interactive zsh. The session then waits on that run's last log line.
 - `proof.mjs` logs to `<name>-a<N>.log` and adds the `-a<N>` attempt suffix itself, so pass the bare name, such as `--name docx-text`, and cite the `log:` path it prints. A name that already ends in `-a1` logs as `<name>-a1-a1.log`.
 - To patch a copy of the tree that sits inside this repository, such as a frozen copy under `docs/plans/artifacts/`, run `patch -p1 -d <copy> < <patch>`. `git apply` run there reads the patch's paths from the repository root and skips each one outside the current directory, so it changes nothing and exits 0. Only `git apply -v` prints `Skipped patch` for each.
 - Wait on a long run's final `exit=` line with one background loop or one Monitor filter. A filter on every failing line wakes the session once per failure, and each wake rereads the whole context.
@@ -349,11 +349,14 @@ survives; every base control runs in a fresh worktree.
 In a split clone, `git diff` reads only the public half, so a patch made from it
 leaves out each `*.spec.*` file and the other files `.gitprivate` lists. Replay
 those files with `--with <file>` or a second patch from
-`git --git-dir=.git-private --work-tree=. diff`, then check that the run's test
+`node tooling/scripts/git-private.mjs diff`, then check that the run's test
 count includes the new tests. A mutant run on the base copy of a spec passes
 without proving anything. `node tooling/scripts/git-private.mjs status` lists
-both halves' changes, and the script runs any other git command on the private
-half. A `git rebase` or `git merge` moves only the public half, so follow it
+both halves' changes and the new private files, and the script runs any other
+git command on the private half. Before that patch, run
+`node tooling/scripts/git-private.mjs add -N <file>` for each new private file
+`status` names, so the diff holds it. The script refuses `add -A`, which stages
+every public file in the private half. A `git rebase` or `git merge` moves only the public half, so follow it
 with `node tooling/scripts/git-private.mjs sync`, which fetches plate-private
 and merges its `next` into the private branch.
 

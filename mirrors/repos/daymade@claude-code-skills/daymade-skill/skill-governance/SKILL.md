@@ -131,6 +131,17 @@ targets, identical copies, real drift, and invalid state.
   grace for running sessions; manual cache removal is exceptional repair only.
 - Do not use blind marketplace remove-then-add. Removing the last scoped
   marketplace can uninstall its plugins.
+- Do not install from a stale, feature-branch or WIP source checkout. Prefer the
+  official GitHub Marketplace for durable use; verify its complete host-scoped
+  distribution against the intended published ref. If an exact temporary source
+  is required, restore the durable source through a controlled migration and
+  repeat the same complete readback before reporting adoption. Determine the
+  installed CLI's same-name source behavior before migrating: current Claude Code
+  can replace a directory source in place, which preserves plugin state, whereas
+  Marketplace removal can delete plugin options, secrets and data. Treat removal
+  as a separately authorized destructive exception with complete state backup and
+  restore; include install-ledger commit identity, declaration scopes and plugin
+  state in the migration receipt, not only CLI list output.
 - Read every candidate's unique instructions, scripts, references, and assets
   before calling it redundant. Old or short does not mean valueless.
 - Decide model-visible vs user-invocable-only per Skill from usage evidence
@@ -148,6 +159,10 @@ For Daymade source-backed Codex activation, route to the current
 `claude-switch-models-setup` dry-run/apply workflow. Its explicit
 `codex-active-skills.json` owns only links created from declared source
 marketplaces. Do not reimplement its collision, symlink, or pruning logic here.
+When the requested outcome is published-content adoption into a live canonical
+checkout with WIP, use the source owner's
+[published-content adoption procedure](https://github.com/daymade/claude-code-skills/blob/a5dc7829ef3222e1234df08bbbc5de5cbccb48ad/daymade-claude-code/claude-switch-models-setup/references/local-source-sync-architecture.md#adopt-published-content-into-a-canonical-checkout-with-wip)
+instead of switching branches, copying a cache, or applying an ordinary sync.
 
 For Claude plugins, inspect current marketplace and install JSON, update or
 reinstall through the official CLI at the original scope, and independently
@@ -171,9 +186,9 @@ All applicable claims must be proven independently:
 - entries intended cold are absent from that catalog;
 - one representative cold capability still resolves and works;
 - source-backed links or Claude installs read back with the intended identity,
-  source/version, and scope; for a link into a shared checkout, use branch/HEAD as
-  context but decide on consumed-path equality with the published commit, reporting
-  stale/unknown only on difference or an incomplete comparison rather than switching
+  source/version, scope, and complete host-scoped distribution against the published
+  commit; use branch/HEAD as context, not as a substitute for consumed-path equality.
+  Report stale/unknown on any difference or incomplete comparison rather than switching
   the target branch;
 - any retired bundle and its recovery manifest still exist;
 - unresolved ownership, host-version behavior, or deliberately retained

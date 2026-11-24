@@ -258,7 +258,7 @@ If ethical risk > leverage  **do not recommend**
 ## 8. Integration with Other Skills
 
 * **page-cro**  Apply psychology to layout & hierarchy
-* **copywriting / copy-editing**  Translate models into language
+* **copywriting**  Translate models into language
 * **popup-cro**  Triggers, urgency, interruption ethics
 * **pricing-strategy**  Anchoring, relativity, loss framing
 * **ab-test-setup**  Validate psychological hypotheses
@@ -291,4 +291,4 @@ Before responding, confirm:
 This skill is applicable to execute the workflow or actions described in the overview.
 
 ---
- 2026 Galyarder Labs. Galyarder Framework.
+ 2026 Galyarder Labs. Forge Anything.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `parallel-web/parallel-agent-skills` — 26 default patterns, 0 followed patterns, 28 file(s) materialized.
+Mirror of `parallel-web/parallel-agent-skills` — 26 default patterns, 0 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `parallel-web/parallel-agent-skills` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 28 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -84,9 +84,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`skills/parallel-search-evaluation/SKILL.md`](skills/parallel-search-evaluation/SKILL.md) |
 | 24 | ✓ | [`skills/parallel-search-setup/SKILL.md`](skills/parallel-search-setup/SKILL.md) |
 | 25 | ✓ | [`skills/parallel-web-extract/SKILL.md`](skills/parallel-web-extract/SKILL.md) |
-| 26 | ✓ | [`skills/parallel-web-search/SKILL.md`](skills/parallel-web-search/SKILL.md) |
-| 27 | ✓ | [`skills/result/SKILL.md`](skills/result/SKILL.md) |
-| 28 | ✓ | [`skills/status/SKILL.md`](skills/status/SKILL.md) |
+| 26 | ✓ | [`skills/parallel-web-monitor/SKILL.md`](skills/parallel-web-monitor/SKILL.md) |
+| 27 | ✓ | [`skills/parallel-web-search/SKILL.md`](skills/parallel-web-search/SKILL.md) |
+| 28 | ✓ | [`skills/result/SKILL.md`](skills/result/SKILL.md) |
+| 29 | ✓ | [`skills/status/SKILL.md`](skills/status/SKILL.md) |
 
 ---
 

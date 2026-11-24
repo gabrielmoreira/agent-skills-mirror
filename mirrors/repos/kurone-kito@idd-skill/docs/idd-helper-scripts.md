@@ -19,9 +19,9 @@ next-release docs may appear alongside prior-version metadata. This
 occurred in the [PR #4601 review on 2026-10-21](https://github.com/kurone-kito/idd-skill/pull/4601#discussion_r4334064889).
 
 Until the next signed tag is published, use the agent-entry guide at the
-latest published signed tag. The latest is `v0.17.0`:
+latest published signed tag. The latest is `v0.18.0`:
 
-[Agent-entry and verification guide at v0.17.0](https://github.com/kurone-kito/idd-skill/blob/v0.17.0/idd-template/docs/onboarding/agent-entry-and-verification.md).
+[Agent-entry and verification guide at v0.18.0](https://github.com/kurone-kito/idd-skill/blob/v0.18.0/idd-template/docs/onboarding/agent-entry-and-verification.md).
 
 ## Flag-name and field-name conventions
 
@@ -7762,10 +7762,41 @@ that runs it is
      exited process (`ENOENT`) is skipped, a process of another user is not
      counted, a process whose entry denies the read (`EACCES`) and whose owner
      is the current user or root is listed in the report as not inspected and
-     does not refuse, and any other read error fails the condition. On a
-     platform where the check cannot run, or where the current user is
-     unknown, the condition fails. Finding no process is only the absence of a
-     known use.
+     does not refuse, and any other read error fails the condition. On Windows
+     it classifies every record of the batch reader in `windows-process-cwd.mts`
+     (one System32 PowerShell call), and no record ends the scan early. The
+     classification follows issue `#5347` and its operator hearing of
+     2026-11-23: an exited process is skipped; a live record of a 32-bit
+     process, of any owner, fails the condition with the reason `wow64`, because
+     its directory is not read (a process whose open is refused, with access
+     denied, is a denied record with no bitness, so the denied rule decides it);
+     a denied record whose owner is the current user, LocalSystem (`S-1-5-18`,
+     which stands for root), or unreadable is listed as not inspected and does
+     not refuse, and a denied record of any other owner is skipped; a live
+     record of the current user inside the worktree is a match, one with an
+     unreadable owner inside it fails the condition, and another account's is
+     counted and not refused; an error record, a missing or throwing reader, a
+     result with no records, a record that is not a process record (an unknown
+     kind, a pid that is not positive, an owner that is not a SID), a record
+     whose fields cannot be read (each field is read once), and a record that
+     contradicts the shape of its kind fail the condition (preventive; no
+     observed incident yet: the reader's parser already rejects an unknown kind,
+     a pid that is not positive, and a contradiction of the kind). Paths are
+     compared as Windows paths with letter case ignored, by the lexical form
+     first and then by the resolved form of a directory and of each root. A root
+     that is not a full drive or UNC path as written, a directory of the current
+     user (or with an unreadable owner) that is not a full path, and a root or
+     such a directory whose resolution throws fail the condition. A resolution
+     that returns nothing also fails it (reason `unresolvable`) for the
+     directory of such a record that is not lexically inside a root, unlike on
+     Linux, because Windows scopes a drive letter to a logon session and the
+     directory can name nothing in this one; another account's record stays
+     ignored, and a root whose resolution returns nothing is compared by its
+     lexical form alone (preventive; no observed incident yet). A match wins the
+     status, and the detail also names the first error. On a platform where the
+     check cannot
+     run, or where the current user is unknown, the condition fails. Finding no
+     process is only the absence of a known use.
   6. The confirmation issue and decision match a trusted record read through
      `idd-auto-decision-records`' reader: open, carrying the configured
      confirmation label, no longer carrying the authoring label, with
@@ -9141,6 +9172,30 @@ Compare the live base and default for D3.5 with
   a fresh collector report, at the first gate and again just before the
   merge, so F2 and F3 apply the same rule with no verdict field of their
   own.
+- `repositoryFileBlockers` (issue `#5342`) lists each repository file that the
+  readiness audit could not read because it is above the raw-read limit of
+  104,857,600 bytes (100 MiB). Each entry has the shape `{ path, gate, detail }`:
+  `gate` is `repository-file-too-large`, and `detail` names the file path. The
+  field is emitted only when the list is not empty. Each entry also adds a
+  `{ gate, detail }` item to `blockers[]`, so the result is not ready. The
+  CODEOWNERS file is read at the base branch. It tries `.github/CODEOWNERS`,
+  `CODEOWNERS`, and `docs/CODEOWNERS` in that order and stops at the first file
+  it can read, so it takes up to six requests per collection. In a claim-bound
+  readiness check, the changed files and the sync manifest
+  `audit/sync-manifest.json` are read at the merge base. A file above the limit
+  at the merge base is listed the same way, except a changed sync target whose
+  base `syncPairs` mode is `exact` or `concreted`: the audit skips that path
+  before it reads it, so an oversized target is not listed. A file that the PR
+  adds is absent at the merge base, so it becomes a candidate and is not listed,
+  even when its head content is above the limit. In the normal case, a file
+  read takes two requests: the directory listing, which gives the file size,
+  and then the raw request, which is sent only when the listed size is at most
+  the limit. A file above the limit takes
+  one request. A file missing at the base takes only the listing request,
+  except when the directory listing has 1,000 entries and does not name the
+  file: then one more request asks for the path itself, to tell a missing file
+  from a truncated listing. The unreadable-file case is preventive (no observed
+  incident yet).
 - `deferFollowUps` (#3624) is the deferred-follow-up merge-gate evidence:
   `{ checked, unverifiedReason, items: [{ number, heldByAuthoringLabel,
   origin, reconciled }] }`. A follow-up is an open issue carrying the
@@ -11068,9 +11123,10 @@ by hand. Rationale and observed cases:
     the claim was already lost. An unresolved object tier is the unknown-policy
     hold. On the lite profile a schema-valid object is resolved only when `git
     fetch origin {development-branch}` succeeds (a failed fetch never falls back
-    to a local ref), `config.json` matches `origin/{development-branch}`, the
-    operator named one of those three tiers, and the resolver exits 0 with
-    stdout exactly one of the three enums. Any other result stays unrecognized.
+    to a local ref), `config.json` matches `origin/{development-branch}` (a
+    semver `iddVersion`-only change aside), the operator named one of those
+    three tiers, and the resolver exits 0 with stdout exactly one of the three
+    enums. Any other result stays unrecognized.
     A resolved `fully_autonomous_merge` continues at the standard handoff, which
     runs F3 after the existing gates. The lite profile has no F3 file. The lite
     file does not run `gh pr merge`; a resolved `fully_autonomous_merge`
@@ -11924,6 +11980,46 @@ command. Record that decision on [issue #4523](https://github.com/kurone-kito/id
 before the first real release. The command does not read or decide that
 permission; it separately requires the supplied per-release issue to be open
 and unblocked.
+
+### Signing with per-process settings
+
+Use this route when the signing configured on the operator's machine is GPG
+without a terminal, or when the release identity is an SSH signing identity.
+Observed 2026-11-23 on the `v0.18.0` release (issue `#5336`): the configured
+signing was GPG, which fails without a terminal, while the release identity
+was an SSH signing identity. The SSH route needs Git 2.44 or later, as the
+Dry-run and apply subsection above states.
+
+Run the helper with the per-process settings in the block below. The block is
+the dry run. Add `--apply` to the same command to create and push the tag after
+the dry run passes. Replace each angle-bracket placeholder with a real value;
+the brackets are not part of the command.
+
+```sh
+GIT_CONFIG_COUNT=3 \
+GIT_CONFIG_KEY_0=gpg.format GIT_CONFIG_VALUE_0=ssh \
+GIT_CONFIG_KEY_1=user.signingkey GIT_CONFIG_VALUE_1=<absolute-path-to-operator-ssh-public-file> \
+GIT_CONFIG_KEY_2=tag.gpgsign GIT_CONFIG_VALUE_2=true \
+idd-release-tag --operation signed-annotated-tag --version <x.y.z> \
+  --merge-sha <merge-commit-sha> --pr <pull-request-number> --issue <release-issue-number> \
+  --allowed-signers <absolute-path-to-allowed-signers-file>
+```
+
+- The `--allowed-signers` path is required for every signing format and must
+  name an existing regular file. The helper requires the flag even for a GPG
+  tag. Keeping the file outside the repository is advisable.
+- The block changes no repository configuration: the `GIT_CONFIG_COUNT`,
+  `GIT_CONFIG_KEY_<n>`, and `GIT_CONFIG_VALUE_<n>` environment variables reach
+  the helper process only. The dry run is the default.
+- Verify an SSH tag, or a GPG tag, with the matching command below. The GPG
+  command needs the signer's GPG public material imported first.
+
+```sh
+# SSH tag
+git -c gpg.ssh.allowedSignersFile=<allowed-signers-file> verify-tag v<x.y.z>
+# GPG tag
+git verify-tag v<x.y.z>
+```
 
 ### Runtime bounds and refusal names
 

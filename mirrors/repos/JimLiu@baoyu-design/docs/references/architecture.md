@@ -80,6 +80,28 @@ packages/daemon (local open-artifact daemon, one per machine)
 - **CLI parity**: `skills/open-artifact/scripts/open-artifact.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifact --version` / `-v` prints the runtime's version.
 - **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox, delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions, the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`.
 
+## Live document sync (`db`)
+
+`whiteboard`, `data` and `motion` pages edit `<root>/db/` through the runtime's `db` capability
+(`packages/runtime/src/capabilities.ts`), synced by `@open-artifact/live-store` (`packages/live-store/src/engine.ts`):
+what the page shows is the server's documents with the page's own unsaved and unanswered writes on top.
+
+- **Order**: the type server's `DbHost` (`packages/type-server/src/db-host.ts`) keeps `{epoch, seq}`: a random epoch per
+  instance, and `seq` counts its change events. Events carry it; so do write answers (`{epoch, seq, documents}`, each
+  written document as stored, `null` when absent) and listings (`db.listing(collection)`: `{epoch, seq, documents}`).
+  The engine keeps, per document, the newest `seq` it has taken and ignores anything older. Events arrive in order on
+  one stream; a write answer or a listing can arrive before or after events about older or newer changes, and the
+  `seq` sorts them out (a deleted document is not brought back, an agent's edit merged into a write shows at once).
+- **Reconnects**: every event stream starts with a `db` event `{changes: {}, resync: true, epoch, seq}`. When the
+  events heard or the listings already reach that `seq`, nothing was missed; otherwise (or on a new epoch, after a
+  restart) the engine lists the collections again in the background, with editing still open.
+- A store without an order (a plain `DbCapability` with no `epoch`/`seq`) still works: write answers are then held
+  over later events for a few seconds, as before.
+- A Shell can outlive a daemon upgrade (it frames the page across reconnects), so a new page may talk to an older
+  broker that does not know `db.listing` and refuses it as `invalid`. The engine then asks `list` instead and keeps to
+  it (`listCollection` in `engine.ts`; `e2e/shell-save.test.mjs` (c)).
+- Whiteboard inks are ordered by `at`; `addInk` stamps one past the newest so a page with a slow clock still lands last.
+
 ## Harness API & agent-product integration
 
 Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/__harness` (subprotocol
@@ -96,9 +118,24 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.context` for the owner session. |
 | `ownership.ts`, `release-guard.ts` | Which session owns an artifact (and when that moves); artifacts written by a newer type release are read-only. |
 | `runtime.ts`, `cli-runtime.ts`, `sea.ts` | Runtimes on this computer, update policy and checked updates, `open-artifact runtime …`; the single executable's entry (`scripts/build-sea.mjs`). |
-| `doctor.ts`, `doctor-checks.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifact doctor`: setup checks, remote-type probes, and with `--session` the conformance run of a running app. |
+| `doctor.ts`, `doctor-checks.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifact doctor`: setup checks (including `node-children`, how type servers run), remote-type probes, and with `--session` the conformance run of a running app. |
+| `servers.ts`, `node-children.ts` | Type servers: start, ready, restart on a type change, idle stop. A server whose command is `node` runs as a child process (the daemon's executable with `ELECTRON_RUN_AS_NODE=1`) or, when the daemon runs inside an Electron process (`process.type` set, as in a utility process, which an app with the `RunAsNode` fuse off uses), in a worker thread of the daemon; decided from how the daemon runs, nothing is started to find out. `OPEN_ARTIFACT_NODE_CHILDREN=process\|threads` forces one; the choice is in `/__open-artifact/health` as `nodeChildren`. |
 
 The kit (`packages/harness-kit/src/`) mirrors this from the app side: `harness.ts` (`createHarness`), `client.ts`
-(the JSON-RPC client), `runtimes.ts` (which runtime to start), `skill.ts`, `context.ts`, `embed/` and `testing.ts`.
+(the JSON-RPC client), `runtimes.ts` (which runtime to start), `daemon.ts` (`ensureDaemon`; a host's `daemon.spawn` starts
+the process itself, as an Electron app does with `utilityProcess.fork`), `skill.ts`, `context.ts`, `embed/` and `testing.ts`.
 Shell-side, `packages/shell/src/shell/bridge.ts`, `view-channel.ts` and `lib/host-origins.ts` speak the host messages
 of `packages/protocol/src/shell.ts`.
+
+Between the Shell and its framed page, `bridge.ts` speaks the chrome messages of the same file (`chrome_hello`,
+`chrome_report`, `chrome_cmd`). The Shell covers the frame while its document loads and lifts the cover on the page's
+first report, on `load` for a static page, or `FRAME_READY_FALLBACK_MS` after `load`. A static page never reports, so
+a document it navigates to shows at once, with no cover. A page that reports `ready: false` keeps the cover until it
+reports otherwise, for at most `CHROME_READY_TIMEOUT_MS`; once the page has been shown, `ready: false` is ignored until
+the frame loads another document. When the Shell itself reloads the frame (Refresh, or files changed under a static
+page), reports that come before the next `load` are the old document's and are ignored: the new one answers that
+`load`'s `chrome_hello`. `saved: 'saving'` covers edits waiting
+out a write debounce (the Shell shows it after `SAVING_SHOWN_AFTER_MS`); `unsaved` means a save failed. The runtime's
+`shellArtifactId()` (also `ShellConnection.artifactId`) reads the artifact id the Shell puts on the page address: on a
+cloud host the page path carries a page token that changes on every load, so per-artifact memory in the page's browser
+storage is keyed by that id (the whiteboard keeps its camera, saved copy, load marker and agent status this way).

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DevelopersGlobal/ai-agent-skills` — 26 default patterns, 0 followed patterns, 62 file(s) materialized.
+Mirror of `DevelopersGlobal/ai-agent-skills` — 26 default patterns, 0 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DevelopersGlobal/ai-agent-skills` — 26 default patterns, 0 followed
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 62 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -121,6 +121,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 60 | ✓ | [`skills/writing/changelog-author.md`](skills/writing/changelog-author.md) |
 | 61 | ✓ | [`skills/writing/readme-generator.md`](skills/writing/readme-generator.md) |
 | 62 | ✓ | [`skills/writing/technical-writer.md`](skills/writing/technical-writer.md) |
+| 63 | ✓ | [`skills/youtube-community-management/SKILL.md`](skills/youtube-community-management/SKILL.md) |
+| 64 | ✓ | [`skills/youtube-content-planning/SKILL.md`](skills/youtube-content-planning/SKILL.md) |
+| 65 | ✓ | [`skills/youtube-discovery-packaging/SKILL.md`](skills/youtube-discovery-packaging/SKILL.md) |
+| 66 | ✓ | [`skills/youtube-performance-review/SKILL.md`](skills/youtube-performance-review/SKILL.md) |
+| 67 | ✓ | [`skills/youtube-video-production/SKILL.md`](skills/youtube-video-production/SKILL.md) |
 
 ---
 
