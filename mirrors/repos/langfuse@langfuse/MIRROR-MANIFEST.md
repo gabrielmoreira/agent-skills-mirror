@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langfuse/langfuse` — 26 default patterns, 0 followed patterns, 201 file(s) materialized.
+Mirror of `langfuse/langfuse` — 26 default patterns, 0 followed patterns, 202 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langfuse/langfuse` — 26 default patterns, 0 followed patterns, 201 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 201 |
+| Files         | 202 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -247,19 +247,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 186 | ✓ | [`packages/native/AGENTS.md`](packages/native/AGENTS.md) |
 | 187 | ✓ | [`packages/shared/AGENTS.md`](packages/shared/AGENTS.md) |
 | 188 | ✓ | [`packages/shared/scripts/seeder/AGENTS.md`](packages/shared/scripts/seeder/AGENTS.md) |
-| 189 | ✓ | [`packages/shared/src/server/ingestion/AGENTS.md`](packages/shared/src/server/ingestion/AGENTS.md) |
-| 190 | ✓ | [`packages/shared/src/server/pricing-tiers/AGENTS.md`](packages/shared/src/server/pricing-tiers/AGENTS.md) |
-| 191 | ✓ | [`web/.agents/skills/vercel-composition-patterns/AGENTS.md`](web/.agents/skills/vercel-composition-patterns/AGENTS.md) |
-| 192 | ✓ | [`web/.agents/skills/vercel-composition-patterns/SKILL.md`](web/.agents/skills/vercel-composition-patterns/SKILL.md) |
-| 193 | ✓ | [`web/.agents/skills/vercel-react-best-practices/AGENTS.md`](web/.agents/skills/vercel-react-best-practices/AGENTS.md) |
-| 194 | ✓ | [`web/.agents/skills/vercel-react-best-practices/SKILL.md`](web/.agents/skills/vercel-react-best-practices/SKILL.md) |
-| 195 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 196 | ✓ | [`web/src/features/ai-gateway/AGENTS.md`](web/src/features/ai-gateway/AGENTS.md) |
-| 197 | ✓ | [`web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md`](web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md) |
-| 198 | ✓ | [`web/src/features/evals/AGENTS.md`](web/src/features/evals/AGENTS.md) |
-| 199 | ✓ | [`web/src/features/evals/v2/AGENTS.md`](web/src/features/evals/v2/AGENTS.md) |
-| 200 | ✓ | [`web/src/features/slack/AGENTS.md`](web/src/features/slack/AGENTS.md) |
-| 201 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
+| 189 | ✓ | [`packages/shared/src/features/query/AGENTS.md`](packages/shared/src/features/query/AGENTS.md) |
+| 190 | ✓ | [`packages/shared/src/server/ingestion/AGENTS.md`](packages/shared/src/server/ingestion/AGENTS.md) |
+| 191 | ✓ | [`packages/shared/src/server/pricing-tiers/AGENTS.md`](packages/shared/src/server/pricing-tiers/AGENTS.md) |
+| 192 | ✓ | [`web/.agents/skills/vercel-composition-patterns/AGENTS.md`](web/.agents/skills/vercel-composition-patterns/AGENTS.md) |
+| 193 | ✓ | [`web/.agents/skills/vercel-composition-patterns/SKILL.md`](web/.agents/skills/vercel-composition-patterns/SKILL.md) |
+| 194 | ✓ | [`web/.agents/skills/vercel-react-best-practices/AGENTS.md`](web/.agents/skills/vercel-react-best-practices/AGENTS.md) |
+| 195 | ✓ | [`web/.agents/skills/vercel-react-best-practices/SKILL.md`](web/.agents/skills/vercel-react-best-practices/SKILL.md) |
+| 196 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 197 | ✓ | [`web/src/features/ai-gateway/AGENTS.md`](web/src/features/ai-gateway/AGENTS.md) |
+| 198 | ✓ | [`web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md`](web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md) |
+| 199 | ✓ | [`web/src/features/evals/AGENTS.md`](web/src/features/evals/AGENTS.md) |
+| 200 | ✓ | [`web/src/features/evals/v2/AGENTS.md`](web/src/features/evals/v2/AGENTS.md) |
+| 201 | ✓ | [`web/src/features/slack/AGENTS.md`](web/src/features/slack/AGENTS.md) |
+| 202 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
 
 ---
 

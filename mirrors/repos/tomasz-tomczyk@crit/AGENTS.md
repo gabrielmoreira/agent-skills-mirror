@@ -38,10 +38,10 @@ crit/
 8. **Real-time output** — review file written on every comment change (200ms debounce)
 9. **File watching** — git mode polls `git status --porcelain`; files mode polls mtimes; reloads via SSE
 10. **Localhost by default** — server binds to `127.0.0.1` (no CORS headers needed). Non-loopback `--host` / `CRIT_HOST` / global `host`, or any `public_url`, require `--allow-unauthenticated-network` / `CRIT_ALLOW_UNAUTHENTICATED_NETWORK=1` (Crit has no network auth).
-11. **Two-level config** — `~/.crit.config.json` (global) merged with `.crit.config.json` (project), CLI flags override both. `agent_cmd`, `auth_token`, `share_url`, and `plan_approve_mode` are global-only (prevents malicious repos from hijacking agent commands, redirecting share requests, or weakening Claude Code permissions)
+11. **Two-level config** — global config (`~/.config/crit/config.json`, legacy `~/.crit.config.json`; resolved by `internal/userdirs`) merged with `.crit.config.json` (project), CLI flags override both. `agent_cmd`, `auth_token`, `share_url`, and `plan_approve_mode` are global-only (prevents malicious repos from hijacking agent commands, redirecting share requests, or weakening Claude Code permissions)
 12. **Headless CLI comment** — `crit comment` writes directly to the review file without starting the server; SSE notifies any running server
 13. **Comment threading** — comments support nested replies and a `resolved` boolean. Review file schema nests replies inside each comment's `replies` array.
-14. **Centralized review storage** — `~/.crit/reviews/<key>.json` keyed by cwd + branch (git mode) or cwd + args (file mode)
+14. **Centralized review storage** — `<state>/reviews/<key>/` keyed by cwd + branch (git mode) or cwd + args (file mode)
 15. **VCS abstraction** — `vcs.go` defines a backend interface; `git_vcs.go`, `sapling.go`, and `jj.go` are the implementations. Auto-detected, overridable via `--vcs` flag or `vcs` config key. Subcommands not yet threaded through (see TODO at `main.go:1826`).
 16. **Pluggable renderers** — `web/crit-renderers.js` registry; two registration kinds: `kind: 'fence'` (by info string, `langs`) and `kind: 'file'` (by glob, `paths`, `<label> / Source` toggle, `viewMode: 'rendered'`). Built-in mermaid (`crit-renderer-mermaid.js`) covers ```` ```mermaid ````, `*.mermaid`, `*.mmd`, and injects `mermaid.min.js` only on the first diagram (not in `index.html`); built-in excalidraw (`crit-renderer-excalidraw.js`) covers ```` ```excalidraw ````, `*.excalidraw`, `*.excalidraw.json`, drawing with `rough.min.js` and `freehand.min.js` (freedraw) in Excalidraw's fonts; a lone scene opens in preview mode as a canvas page (`excalidraw-canvas.html` + `crit-excalidraw-canvas.js`, served by `servePreviewExcalidraw`) where the agent's hover box and pins work per element (`#excalidraw-<id>`) (`web/fonts/excalidraw`, copied from the Excalidraw repo; `SHA256SUMS` + `LICENSES.txt` there), all loaded on first use. New renderers ship in `web/` (no external script loading). See `docs/renderers.md`.
 17. **Focus mode** — sub-views over the file list: file focus, range focus (`--range A..B`), stacked focus (range layer in a stacked PR). Lives in `focus_*.go` and `/api/focus`.
@@ -77,9 +77,10 @@ crit preview <file.html>      # Review a local HTML file in preview mode (also: 
 crit stop [--all]             # Stop daemon for current directory; --all stops every daemon
 crit status [--json]          # Show review file path, daemon status, comment stats
 crit resume [--list | <id>]   # Pick a stored review to reopen (interactive list of ~/.crit/reviews)
-crit cleanup [--days N] [--force]  # Delete stale review files from ~/.crit/reviews/
+crit cleanup [--days N] [--force]  # Delete stale review files from every state folder's reviews/
+crit migrate-xdg [--dry-run]       # Move ~/.crit.config.json and ~/.crit/ to the XDG folders (transitional)
 crit pull [pr-number]         # Fetch GitHub PR comments into the review file
-crit push [--dry-run] [--event <type>] [-m <msg>] [pr]  # Post review comments as a GitHub PR review
+crit push [--dry-run] [--event <type>] [-m <msg>] [--commit <sha>] [pr]  # Post review comments as a GitHub PR review
 crit pr [num|url]             # Thin shim — forwards to `crit review --pr <n>`; no arg = PR for current branch
 crit fetch ...                # Fetch remote artefacts (see runFetch)
 crit comment <path>:<line[-end]> <body>         # Add a comment (no server needed)
@@ -104,11 +105,14 @@ crit help | --help | -h       # Show help
 
 Two-level JSON config files, merged (project overrides global):
 
+User-level paths (global config, `prompts/`, `hooks/`, `custom.css`, and the state root holding `sessions/`, `reviews/`, `plans/`, `plan-sessions.json`, `stats.json`, `exports/`) are resolved only through `internal/userdirs`: XDG location if it exists, else the legacy `~/.crit.config.json` / `~/.crit/` one if it exists, else legacy on an existing install and XDG (`$XDG_CONFIG_HOME/crit`, `$XDG_STATE_HOME/crit`) on a fresh one. Never join `".crit"` onto the home directory directly. `testutil.SetHome` seeds `~/.crit` so tests see the legacy layout; use `testutil.SetFreshHome` for XDG cases.
+
 - **Global**: `~/.crit.config.json` — user-wide defaults
 - **Project**: `.crit.config.json` in repo root — per-project overrides
 
 Config keys: `port`, `host`, `no_open`, `share_url`, `quiet`, `output`, `author`, `base_branch`, `ignore_patterns`, `auto_viewed_patterns`, `default_markdown_view`, `agent_cmd`, `auth_token`, `auth_user_name`, `auth_user_email`, `auth_user_id`, `plan_approve_mode`, `cleanup_on_approve`, `notify_on_round_ready`, `disable_stats`, `no_update_check`, `no_integration_check`, `vcs`, `proxy_auth`, `live_cookie`, `live_cookie_file`, `live_cdp_url`, `close_on_approve_after_ms`, `stale_review_days`, `remote_images`, `languages`.
 
+- `port` is a number or a `"first-last"` range string (also accepted by `--port` and `CRIT_PORT`); with a range the daemon binds the first free port, and live mode binds the first free pair N, N+1 inside the range
 - `base_branch` overrides auto-detected default branch (used as diff base in git mode, and by `crit pull`/`crit push`/`crit comment`)
 - `author` falls back to the configured VCS user name if not set
 - `agent_cmd`, `auth_token`, `share_url`, `proxy_auth`, `plan_approve_mode`, `close_on_approve_after_ms`, `stale_review_days`, and `remote_images` are **global config only**; project-level config cannot override (security — prevents malicious repos from hijacking the agent command, redirecting share requests to an attacker-controlled host, weakening Claude Code permissions, or forcing a reviewer's tab to auto-close, or shortening review retention for every project, or making the reviewer's browser fetch agent-chosen URLs)
@@ -151,6 +155,7 @@ Requires `gh` CLI installed and authenticated.
 - `crit push --dry-run` shows what would be posted without creating the review
 - `crit push --event approve` submits an approval; `--event request-changes` requests changes (default: `comment`)
 - `crit push -m 'message'` adds a review-level body message
+- `crit push --commit <sha>` pins the review to the commit that was reviewed; accepts anything `git rev-parse` resolves. In CI pass the PR/MR head SHA (`${{ github.event.pull_request.head.sha }}`; GitLab `$CI_MERGE_REQUEST_SOURCE_BRANCH_SHA` in merged results pipelines, `$CI_COMMIT_SHA` otherwise): in a GitHub `pull_request` run `HEAD` / `$GITHUB_SHA` is a merge commit outside the PR. GitHub: the pin must be one of the PR's commits (checked up front), and the review, approval included, is recorded on it via `commit_id`. GitLab: notes are positioned on that MR version, and `--event approve` is refused unless the pin is still the MR head
 - PR number auto-detected from current branch, or pass explicitly: `crit pull 42`
 - Any code path that imports comments from an external source (GitHub PR, crit-web) into the local review file MUST dedup against local state first: `buildLocalIDSet` + `buildLocalFingerprintIndex` + `dropDuplicateWebComment`. This applies to direct HTTP paths AND browser relay paths. Calling `mergeWebComments` without pre-filtering causes duplicate comments on repeated pull.
 </important>

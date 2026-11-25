@@ -31,17 +31,18 @@ Concretely: there is no shell string anywhere. A `command` check is argv.
 
 ## Check types
 
-| Type          | Fields                                                                        | What it does                                                                | Passes when                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `command`     | `cmd`, `args`, `cwd`, `expectExit`, `timeoutMs`                               | Runs argv in a directory (`cwd` is relative to where the checks run)        | Exit code equals `expectExit` (default 0)                                                                         |
-| `http`        | `url`, `expectStatus`, `timeoutMs`, `intervalMs`                              | GETs a URL every `intervalMs` (default 1 s) until the deadline              | Status equals `expectStatus` (default 200)                                                                        |
-| `screenshot`  | `url`, `viewports` (`[{ width, height, label? }]`), `browserBin`, `timeoutMs` | Captures the page at each viewport with headless Chrome and stores the PNGs | Every viewport produced a non-empty image                                                                         |
-| `diff_policy` | `maxFiles`, `forbidPaths`, `requirePaths`                                     | Compares the change set against the recorded baseline                       | At most `maxFiles` files changed, none under a `forbidPaths` entry, and at least one under a `requirePaths` entry |
-| `file`        | `path`, `exists`, `matches`                                                   | Checks a path, relative to where the checks run                             | Exists (or is absent when `exists: false`) and, if `matches` is given, its contents match that regex              |
+| Type          | Fields                                                                                                         | What it does                                                                                                                                    | Passes when                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `command`     | `cmd`, `args`, `cwd`, `expectExit`, `timeoutMs`                                                                | Runs argv in a directory (`cwd` is relative to where the checks run)                                                                            | Exit code equals `expectExit` (default 0)                                                                                |
+| `http`        | `url`, `expectStatus`, `timeoutMs`, `intervalMs`                                                               | GETs a URL every `intervalMs` (default 1 s) until the deadline                                                                                  | Status equals `expectStatus` (default 200)                                                                               |
+| `screenshot`  | `url`, `viewports` (`[{ width, height, label? }]`), `browserBin`, `timeoutMs`                                  | Captures the page at each viewport with headless Chrome and stores the PNGs                                                                     | Every viewport produced a non-empty image                                                                                |
+| `diff_policy` | `maxFiles`, `forbidPaths`, `requirePaths`                                                                      | Compares the change set against the recorded baseline                                                                                           | At most `maxFiles` files changed, none under a `forbidPaths` entry, and at least one under a `requirePaths` entry        |
+| `file`        | `path`, `exists`, `matches`                                                                                    | Checks a path, relative to where the checks run                                                                                                 | Exists (or is absent when `exists: false`) and, if `matches` is given, its contents match that regex                     |
+| `metric`      | `cmd`, `args`, `cwd`, `json` or `pattern`, `direction`, `min`, `max`, `minDelta`, `maxRegression`, `timeoutMs` | Runs argv and reads one number from its standard output; with `minDelta` or `maxRegression`, runs the same command on the run's base commit too | The number is within `min`/`max`, and better than the base's by at least `minDelta` and worse by at most `maxRegression` |
 
 Each check may also carry an `id` (default `<type>-<n>`, used in the evidence) and
 `required`. The contract itself is `{ id?, checks, fixOnFailureRounds?,
-protectTests? }`. `forbidPaths` and `requirePaths` are path prefixes matched by
+protectTests?, protectPaths?, checkEnv?, passEnv? }`. `forbidPaths` and `requirePaths` are path prefixes matched by
 whole segments (`src` covers `src/a.ts`, not `srcfoo/a.ts`), not globs. A `file`
 check's `matches` is compiled with RE2, so matching takes linear time whatever
 the file holds; lookarounds and backreferences are refused as an invalid matcher.
@@ -60,6 +61,46 @@ As the `contract` argument of `workflow_start` or `verify_run`:
   ],
 }
 ```
+
+### `metric` and the base commit
+
+A `metric` check turns "faster", "more accurate" or "smaller" into something the runtime
+measures rather than something an agent reports. The command runs in the tree the agent
+handed over; its value is read from standard output by `json` (a dotted path into the output
+parsed as JSON, or its last line that is JSON: `results.score`, `runs.0.ms`), by `pattern` (an
+RE2 pattern whose first group is the number), or, with neither, as the last number printed.
+A command that exits non-zero, or prints no readable value, fails the check. `direction` is
+`higher` (default) or `lower`; a metric check needs at least one of `min`, `max`, `minDelta`
+and `maxRegression`.
+
+`minDelta` and `maxRegression` compare against the **base commit**: the commit the run started
+from (the per-iteration commit in Autoloop, `base` in `verify_run`). The same command runs in
+a temporary detached worktree of that commit — never the candidate's tree, never your checkout —
+with the candidate's untracked `node_modules`/`.venv` linked in, from the same subdirectory and
+with an absolute `cwd` moved to the same place, so both measurements run under the same tools.
+The base value is measured once per run and check and kept beside the run
+(`metric-baselines.json`), so repair rounds do not measure it again. A run with no base commit
+fails such a check. Uncommitted changes in the checkout are not in the base: commit first, or
+run with `isolation: "worktree"`, which starts from HEAD.
+
+The scripts the command runs by path (`node bench/run.js`) are protected like the tests, so an
+agent cannot improve the number by editing the benchmark. Both values are in the evidence
+(`metric: { value, baseline }` on the check's result).
+
+```jsonc
+{
+  "type": "metric",
+  "cmd": "node",
+  "args": ["bench/run.js", "--json"],
+  "json": "p50ms",
+  "direction": "lower",
+  "minDelta": 5,
+  "timeoutMs": 300000,
+}
+```
+
+A noisy measurement needs a margin wider than its noise, or a benchmark that repeats and
+reports a median; the check compares one run on each side.
 
 ### `required`
 
@@ -122,8 +163,11 @@ attempt share its bundle, which records how many were used:
   shot-<label>.png   screenshots, when a screenshot check ran
 ```
 
-A failed command's tail is the last 200 lines of its stderr, or of its stdout when
-stderr is empty; a failed `diff_policy` logs the change set it judged.
+A failed command's tail is the last 200 lines of its output: stdout, then the last 50
+lines of stderr under `--- stderr ---` when it has both (test runners print their
+failures to stdout); a failed `diff_policy` logs the change set it judged. A check a
+cancelled run never reached is recorded as not passed, so a cut-short list cannot pass,
+and a command check running when the run is cancelled is killed.
 
 Read one with `clawo verify <runId>` (`--evidence <id>` for an earlier bundle) or
 `GET /workflow/<id>/evidence` (`?evidenceId=`); without an id both return the
@@ -132,16 +176,45 @@ bundle behind the run's current verdict, whose id `workflow_status` reports.
 Bundle writes are best-effort. The verdict is already decided by the check
 results, so a bundle that fails to land loses the record, never the answer.
 
+## The checks' environment
+
+A check usually runs code the agent wrote, and it runs outside whatever sandbox the agent worked in.
+When the agent was sandboxed — Codex and `codex-app` by default (`workspace-write`: no network, and
+no variable named like a secret in its shell), an explicit `sandboxMode` of `read-only` or
+`workspace-write` on any engine, or a `launcher` — a check with the server's environment would be the
+way out for that code: run outside the sandbox with every key the server holds. So in a run where any
+agent, goal, or fan-out or council agent worked in a sandbox, command and `metric` checks run with a
+**minimal environment**:
+
+- kept: `PATH`, `HOME`, `USER`, `SHELL`, `LANG`, `TERM`, `TMPDIR`, `TZ`, `CI`, CA bundle paths, and the
+  toolchains' own variables (`LC_*`, `XDG_*`, `NODE_*`, `npm_config_*`, `PYTHON*`, `PIP_*`, `UV_*`,
+  `CONDA_*`, `VIRTUAL_ENV`, `GO*` paths, `CARGO_HOME`, `RUSTUP_HOME`, `JAVA_HOME`, …);
+- dropped, even when a prefix above matches: any name containing `KEY`, `SECRET`, `TOKEN`, `PASSWORD`,
+  `PASSPHRASE`, `CREDENTIAL`, `AUTH` or `COOKIE`, and every other variable;
+- passed as well: the names in the contract's `passEnv` — exact names, or prefixes ending in `*`
+  (`"passEnv": ["OPENAI_API_KEY", "AWS_*"]`; `--pass-env` on `solve`, `goal` and `fanout`).
+
+A run with no sandboxed agent keeps the server's environment, as before (minus the server's own
+credential, which no check ever gets). `checkEnv: "minimal"` or `"inherit"` on the contract (`--check-env`)
+decides it either way. The evidence bundle records the mode, why, and the `passEnv` names
+(`checkEnv`), never a value; `clawo verify` prints it when the environment was minimal. `verify_run` has
+no record of who did the work and inherits unless the contract says `minimal`; Autoloop's gate decides by
+the Coder's engine. The base-commit run of a `metric` check, and every fix-on-red re-run, use the same
+environment.
+
 ## Fix-on-red
 
 `fixOnFailureRounds` spawns a repair session against the failing check and then
 **re-runs the whole check list**. The fixer's own claim to have fixed it is
 ignored; only the re-run decides. Set it to 0 (the default) to disable.
 
-Each round's fixer is a session in the checks' directory, with
-`bypassPermissions`, given the first failing required check and its output tail,
-framed as data. Fix-on-red runs only inside a workflow's verifier node:
-`verify_run` runs the checks once and ignores the field.
+Each round's fixer is a session in the checks' directory, given every failing required
+check and its output, framed as data, with a 20-minute turn. It runs as the verifier
+node's `fixer` says (engine, model, permissions, sandbox; `solve` gives it the
+implementer's), otherwise on the default engine with `bypassPermissions`. Its cost
+counts toward the run's. The verifier's node timeout includes the fix turns.
+Fix-on-red runs only inside a workflow's verifier node: `verify_run` runs the checks
+once and ignores the field.
 
 ## Protected tests
 
@@ -175,6 +248,17 @@ whether it passed or not and runs again before every fixer round.
   name (`npm run verify`), and whatever those run in turn through `npm run`, `yarn`,
   `pnpm`, `bun`, `npm-run-all` or `run-s`/`run-p`, including their `pre`/`post` hooks.
   Other scripts, dependencies and key order may change.
+- **Counted as check configuration:** `tsconfig*.json`/`jsconfig*.json`, `eslint.config.*`,
+  `.eslintrc*`, `.eslintignore`, `.prettierrc*`, `prettier.config.*`, `.prettierignore`,
+  `biome.json(c)`, `ruff.toml`/`.ruff.toml`, `mypy.ini`, `.flake8`, `.pylintrc`,
+  `.golangci.y(a)ml` and `.stylelintrc*` — edited, deleted, or added anywhere (a new
+  `.eslintrc` in a subdirectory loosens the rules there). Loosening one is the cheapest
+  way to turn a lint or type check green.
+- **Named by the contract:** `protectPaths`, files or directories relative to the run's
+  directory (a judge's config, its fixtures), and every repository file a command check
+  runs by path — `node eval/judge.mjs`, `bash scripts/check.sh`, `./run.sh` — so a judge
+  cannot be rewritten to exit 0. A contract with `protectPaths` is protected even without a
+  command check.
 - **Allowed:** adding test files, packages, and test configuration that governs no test
   the run started with (a new package with its own `jest.config.ts`). New configuration
   in a directory at or above such a test — a `conftest.py` beside existing tests — is
@@ -184,13 +268,16 @@ whether it passed or not and runs again before every fixer round.
 - **Opting out:** set `"protectTests": false` when changing existing tests is the task.
 - **Where it applies:** kernel runs in a git repository with a `command` check that
   protects tests, including a subflow's verifier, which uses its parent run's record.
-  The record is taken only for such runs and for runs with a `subflow` node. A run in
-  a repository that has no record (created before this check existed, or one git could
-  not list) reports it as not checked (not required), and so does a verifier running
-  outside the recorded repository. `verify_run`, UltraApp's build gate and Autoloop's
-  gate have no record of the tree before the work and are not covered.
+  The record is taken only for such runs and for runs with a `subflow` node. A record
+  git could not take in a repository fails the check, rather than letting the run pass
+  unchecked. A run with no record (created before this check existed) reports it as not
+  checked (not required), and so does a verifier running outside the recorded
+  repository. Autoloop records the tests at the start of each iteration and is covered;
+  `verify_run` and UltraApp's build gate have no record of the tree before the work and
+  are not covered.
 - **What it does not catch:** tests inside source files (Rust `#[cfg(test)]`), test
-  settings inside general config (`vite.config.*`, `pyproject.toml`, `setup.cfg`),
+  settings inside general config (`vite.config.*`, `pyproject.toml`, `setup.cfg`,
+  `Makefile` — name them in `protectPaths` when they matter),
   files hidden by `.gitignore`, and source code that special-cases the test
   environment. It closes the direct route, not every route.
 

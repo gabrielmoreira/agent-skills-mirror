@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 14 file(s) materialized.
+Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 14 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,20 +66,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`contrib/hermes-skill/SKILL.md`](contrib/hermes-skill/SKILL.md) |
-| 4 | ✓ | [`contrib/openclaw-skill/SKILL.md`](contrib/openclaw-skill/SKILL.md) |
-| 5 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 6 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
-| 7 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 8 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 9 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 10 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
-| 11 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
-| 12 | → | [`docs/development.md`](docs/development.md) |
-| 13 | → | [`docs/development/releases.md`](docs/development/releases.md) |
-| 14 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 1 | ✓ | [`.claude/skills/record-pr-demo/SKILL.md`](.claude/skills/record-pr-demo/SKILL.md) |
+| 2 | ✓ | [`.claude/skills/record-pr-demo/TECHNIQUES.md`](.claude/skills/record-pr-demo/TECHNIQUES.md) |
+| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 5 | ✓ | [`contrib/hermes-skill/SKILL.md`](contrib/hermes-skill/SKILL.md) |
+| 6 | ✓ | [`contrib/openclaw-skill/SKILL.md`](contrib/openclaw-skill/SKILL.md) |
+| 7 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 8 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| 9 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 10 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 11 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 12 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
+| 13 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
+| 14 | → | [`docs/development.md`](docs/development.md) |
+| 15 | → | [`docs/development/releases.md`](docs/development/releases.md) |
+| 16 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: claw-orchestrator
-description: Manage persistent coding sessions across Claude Code, Codex, Antigravity (agy), Grok Build, OpenCode, any Agent Client Protocol agent (Kimi Code, dsh) and custom CLIs. Use when orchestrating multi-engine coding agents, starting/sending/stopping sessions, running durable, resumable workflows (solve / fanout / council / goal on any engine) and having the runtime verify the result against an acceptance contract, fanning one task out to several engines, running multi-agent council collaborations, cross-session messaging, ultraplan deep planning, ultrareview parallel code review, autoloop autonomous workspace iteration, ultraapp building deployable web apps from a structured Q&A interview, switching models/tools at runtime, running Claude sessions under several Claude accounts with rotation at the usage limit, tracking per-turn cost and spend caps across engines, exposing the orchestrator's 81 tools as an MCP server to Hermes Agent / Claude Desktop / Cursor / Cline / Continue / Zed / Windsurf / Goose, or running as an Agent Client Protocol (ACP) agent that Zed / JetBrains / Neovim / Emacs / VS Code / dsh can drive directly. Triggers on "default engine", "clawo config", "same flags on every engine", "goal on agy", "goal on any engine", "start a session", "send to session", "run council", "ultraplan", "ultrareview", "autoloop", "ultraapp", "Forge tab", "build a web app", "one-click app", "AppSpec", "autonomous iteration", "iterate until goal", "auto research", "switch model", "hand off a session", "session handoff", "switch engine", "continue on codex", "continue on claude", "move this session to another engine", "multi-agent coding", "coding session", "session inbox", "grok session", "grok build", "opencode", "mcp server", "clawo-mcp", "hermes mcp", "model context protocol", "ultracode", "dynamic workflow", "fanout", "fan-out", "best-of-N", "steer turn", "interrupt turn", "fork thread", "rollback turns", "acp", "agent client protocol", "clawo acp", "zed agent", "jetbrains agent", "external agent", "dsh subagent", "deepseek harness", "acp engine", "acp agent", "kimi code", "kimi acp", "dsh acp", "any acp agent", "clawo runs", "run ledger", "session cost", "coding-agent token usage", "spend cap", "budget limit", "maxBudgetUsd", "durable workflow", "resume a run", "autoloop_resume", "resume autoloop", "verify a coding run", "acceptance contract", "evidence bundle", "did the agent's tests actually pass", "protected tests", "agent edited the tests", "human gate", "repair loop", "clawo workflow", "clawo verify", "clawo solve", "clawo fanout", "fix and verify", "solve from the terminal", "codex goal", "/goal", "clawo goal", "long-horizon goal", "unattended codex run", "goal node", "run codex in a sandbox", "launcher", "claude account", "multiple claude accounts", "account rotation", "usage limit", "claudeAccount", "team forum", "workflow forum", "agents share a forum", "agent-to-agent messages", "message a busy session", "clawo forum".
+description: 'Ask Codex, Gemini, Grok or Claude: second opinions, multi-model reviews, background agents, unattended goals. Run and coordinate coding agents on any engine — Claude Code, Codex, Antigravity (Gemini), Grok, OpenCode, ACP agents — from one CLI or MCP server. Use whenever a task is better done by another model, or by more than one: a second opinion or part of the work from Codex, Gemini or Grok; several engines reviewing, analysing, comparing or brainstorming the same thing in parallel (clawo fanout); a coding task handed to a background agent and checked on later; an agent kept working unattended for hours until an objective is met and checked, through usage limits and crashes (clawo goal); a fix or a speed-up proven by checks the agent cannot edit — tests, or a benchmark measured against the commit it started from (clawo solve, acceptance contracts, metric checks, clawo verify); several agents editing one repo in their own worktrees until they agree (council); a careful plan before a big change, or a multi-reviewer code review (ultraplan, ultrareview); an autonomous plan, code and review loop toward a goal (autoloop); a web app built from a short interview (ultraapp); a conversation moved to another engine when one hits its limit (session_handoff); Claude account rotation; cost tracking and spend caps across engines, and which model succeeds more often and at what cost across runs (clawo runs --by model); serving it all to editors over MCP or ACP.'
 metadata:
   {
     'openclaw':
@@ -37,6 +37,74 @@ metadata:
 # Claw Orchestrator Skill
 
 Claw Orchestrator — persistent multi-engine coding session manager for claw-style agent systems. Runs as a standalone CLI/server, with first-class OpenClaw plugin support. Wraps Claude Code, Codex, Antigravity, Grok Build, OpenCode, any Agent Client Protocol agent, and custom CLIs into headless agentic engines with 81 tools.
+
+## Pick by task
+
+The `clawo` commands talk to `clawo serve` (`127.0.0.1:18796`); start it once if `clawo session-list` cannot reach
+it: `nohup clawo serve >/dev/null 2>&1 &`. They work from any shell, so no MCP tool needs loading first, and
+`clawo tool <name> '<json>'` calls any of the tools below by name (`clawo tool` lists them). The MCP tools
+(`mcp__clawo__*` in Claude Code, often deferred: load them with ToolSearch) are the same tools. A command with
+`--wait` returns when the work is done, so run it as a background command and its exit is the completion notice.
+
+| When the task is…                                                                          | From a shell                                                                                                                                                                                                        | MCP tool                               |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| A second opinion, or a piece of the work, from another model                               | `clawo fanout "<question>" -e codex:gpt-6.2-sol --sandbox read-only --wait` (one agent)                                                                                                                             | `fanout_start`                         |
+| Several engines on the same review, analysis or comparison                                 | `clawo fanout "<task>" -e codex:…,agy:…,claude:… --sandbox read-only --synthesize --wait` ([below](#several-engines-on-one-task))                                                                                   | `fanout_start`                         |
+| A coding task handed to a background agent, followed up later in the same conversation     | `clawo session-start w --agy -d <dir>`, then `clawo session-send w "<task>" -t 3600000`                                                                                                                             | `session_start`, `session_send`        |
+| Keep an agent working until an objective is met and checked — hours, unattended            | `clawo goal "<objective>" --codex --check "<command>" --wait` (any engine; [workflow.md](references/workflow.md#goal))                                                                                              | `workflow_start` (`template: goal`)    |
+| A fix proven by checks the agent cannot edit                                               | `clawo solve "<task>" --check "npm test" --wait`, then `clawo verify <runId>`                                                                                                                                       | `workflow_start`, `verify_run`         |
+| A change proven faster, smaller or more accurate than before, by measurement               | `clawo solve "<task>" --contract metric.json --isolate --wait`: a `metric` check runs the benchmark on the result and on the base commit ([verification.md](references/verification.md#metric-and-the-base-commit)) |
+| Several agents editing one repo, each in its own worktree, until they agree                | `clawo tool council_start '{"task":"…","projectDir":"…","agents":[…]}'` ([council.md](references/council.md))                                                                                                       | `council_start`                        |
+| A careful plan before a big change; a multi-reviewer review of a branch or PR              | `clawo tool ultraplan_start '{…}'`, `clawo tool ultrareview_start '{"cwd":"…","engines":["claude","codex"]}'`                                                                                                       | `ultraplan_start`, `ultrareview_start` |
+| An autonomous plan → code → review loop on a workspace toward a goal                       | `clawo tool autoloop_start '{…}'` ([autoloop.md](references/autoloop.md))                                                                                                                                           | `autoloop_start`                       |
+| A small web app from a short interview, built and deployed                                 | `clawo tool ultraapp_new '{…}'` ([ultraapp.md](references/ultraapp.md))                                                                                                                                             | `ultraapp_new`                         |
+| Continue a conversation on another engine (a usage limit, a better model)                  | `clawo tool session_handoff '{"name":"fix","engine":"codex"}'`                                                                                                                                                      | `session_handoff`                      |
+| What the agents cost; a spend cap for a session or a whole run                             | `clawo runs --since 24h`; `--max-budget <usd>` on any session, and on `solve`, `goal`, `fanout` for the whole run                                                                                                   |
+| Which model succeeds more often, and at what cost, across runs                             | `clawo runs --by model` (verified rate, cost per verified run) ([observability.md](references/observability.md#one-row-per-workflow-run))                                                                           |
+| A pipeline of your own that survives restarts: agents, goals, verifier, router, human gate | `clawo workflow list / show / resume` ([workflow.md](references/workflow.md))                                                                                                                                       | `workflow_start`                       |
+| Claude Code under several accounts, moving on at a usage limit                             | `--claude-account auto` on `session-start`                                                                                                                                                                          | `session_start` (`claudeAccount`)      |
+| clawo inside an editor or another agent host                                               | `clawo-mcp` (MCP server), `clawo acp` (ACP agent)                                                                                                                                                                   | —                                      |
+
+Any engine is picked the same way everywhere: `--claude`, `--codex`, `--agy`, `--grok`, `--opencode`, `--acp <preset>`
+or `-e <engine>[:model]`; with none, the default from `clawo config` (Claude Code out of the box). A model is the
+engine's own id (`claude-fable-5-2`, `gpt-6.2-astra`, `gemini-4-neon-high`) and goes to the engine as given.
+
+### Several engines on one task
+
+One call runs the same task on every agent in parallel; each agent has its own engine, model, effort, `cwd` and
+`sandboxMode`. From a shell, no MCP tool needed:
+
+```bash
+clawo fanout "Review the poker game in this repo for correctness, fairness and UX; cite file:line for each finding." \
+  -e codex:gpt-6.2-astra,agy:gemini-4-neon-high,claude:claude-fable-5-2 \
+  --sandbox read-only --agent-timeout 40 --synthesize --cwd /path/to/repo --wait
+```
+
+Run it as a background command: it exits when every agent has answered, so its exit is the completion notice. It
+prints each answer, then where each is saved (`~/.claw-orchestrator/wf/<runId>/outputs/<agent>.md`, and
+`synthesis.md`). The same through MCP:
+
+```javascript
+fanout_start({
+  task: 'Review the poker game for correctness, fairness and UX; cite file:line for each finding.',
+  projectDir: '/path/to/repo',
+  agents: [
+    { name: 'codex', engine: 'codex', model: 'gpt-6.2-astra', effort: 'high', sandboxMode: 'read-only' },
+    { name: 'agy', engine: 'agy', model: 'gemini-4-neon-high', sandboxMode: 'read-only' },
+    { name: 'claude', engine: 'claude', model: 'claude-fable-5-2', sandboxMode: 'read-only' },
+  ],
+  agentTimeoutMs: 2_400_000, // 40 min; the default is 30
+  synthesize: true,
+});
+fanout_status({ id }); // results[i].output, .outputFile (the whole answer), .timedOut; synthesis, synthesisFile
+```
+
+- `model` is the engine's own id (or a clawo alias) and goes to the engine as given; an id the engine does not know
+  fails that agent at once with the engine's own error, never a silent fallback.
+- An agent that outlives its timeout ends `timedOut: true`, with the text it had streamed so far as its output (agy
+  streams nothing before it finishes). The others' answers stand.
+- `cwd` per agent (absolute, or relative to `projectDir`) when agents write; `sandboxMode: 'read-only'` for reviewers.
+  An agent with an `objective` runs as a goal instead of one turn ([workflow.md](references/workflow.md#goal)).
 
 ## Engine Quick Reference
 

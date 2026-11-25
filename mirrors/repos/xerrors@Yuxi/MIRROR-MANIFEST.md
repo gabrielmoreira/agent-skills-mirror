@@ -72,8 +72,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`backend/AGENTS.md`](backend/AGENTS.md) |
-| 3 | ✓ | [`backend/yuxi/modules/extensions/plugins/builtin/abridge/skills/abridge/SKILL.md`](backend/yuxi/modules/extensions/plugins/builtin/abridge/skills/abridge/SKILL.md) |
-| 4 | ✓ | [`backend/yuxi/modules/extensions/plugins/builtin/knowledge/skills/knowledge-base/SKILL.md`](backend/yuxi/modules/extensions/plugins/builtin/knowledge/skills/knowledge-base/SKILL.md) |
+| 3 | ✓ | [`backend/yuxi/modules/extensions/plugins/abridge/skills/abridge/SKILL.md`](backend/yuxi/modules/extensions/plugins/abridge/skills/abridge/SKILL.md) |
+| 4 | ✓ | [`backend/yuxi/modules/extensions/plugins/knowledge/skills/knowledge-base/SKILL.md`](backend/yuxi/modules/extensions/plugins/knowledge/skills/knowledge-base/SKILL.md) |
 | 5 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/chat-widgets/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/chat-widgets/SKILL.md) |
 | 6 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md) |
 | 7 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md) |

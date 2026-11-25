@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 27 file(s) materialized.
+Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 27 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 27 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,28 +67,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`docs/subsystems/agent-wiring.md`](docs/subsystems/agent-wiring.md) |
 | 4 | ✓ | [`docs/subsystems/artifacts.md`](docs/subsystems/artifacts.md) |
 | 5 | ✓ | [`docs/subsystems/claude-subscription-bridge.md`](docs/subsystems/claude-subscription-bridge.md) |
-| 6 | ✓ | [`docs/subsystems/gateway-middleware.md`](docs/subsystems/gateway-middleware.md) |
-| 7 | ✓ | [`docs/subsystems/gateway-request-hooks.md`](docs/subsystems/gateway-request-hooks.md) |
-| 8 | ✓ | [`docs/subsystems/gateway-routing.md`](docs/subsystems/gateway-routing.md) |
-| 9 | ✓ | [`docs/subsystems/gateway-sessions.md`](docs/subsystems/gateway-sessions.md) |
-| 10 | ✓ | [`docs/subsystems/gui-shell.md`](docs/subsystems/gui-shell.md) |
-| 11 | ✓ | [`docs/subsystems/library.md`](docs/subsystems/library.md) |
-| 12 | ✓ | [`docs/subsystems/mcp-router.md`](docs/subsystems/mcp-router.md) |
-| 13 | ✓ | [`docs/subsystems/memory.md`](docs/subsystems/memory.md) |
-| 14 | ✓ | [`docs/subsystems/plugin-runtime.md`](docs/subsystems/plugin-runtime.md) |
-| 15 | ✓ | [`docs/subsystems/plugin-tools.md`](docs/subsystems/plugin-tools.md) |
-| 16 | ✓ | [`docs/subsystems/provider-plugins.md`](docs/subsystems/provider-plugins.md) |
-| 17 | ✓ | [`docs/subsystems/providers-accounts.md`](docs/subsystems/providers-accounts.md) |
-| 18 | ✓ | [`docs/subsystems/skill-router.md`](docs/subsystems/skill-router.md) |
-| 19 | ✓ | [`docs/subsystems/sync-backup.md`](docs/subsystems/sync-backup.md) |
-| 20 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
-| 21 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
-| 22 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
-| 23 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
-| 24 | → | [`docs/code-standards.md`](docs/code-standards.md) |
-| 25 | → | [`docs/contributors.md`](docs/contributors.md) |
-| 26 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
-| 27 | → | [`LESSONS.md`](LESSONS.md) |
+| 6 | ✓ | [`docs/subsystems/fast-tools.md`](docs/subsystems/fast-tools.md) |
+| 7 | ✓ | [`docs/subsystems/gateway-middleware.md`](docs/subsystems/gateway-middleware.md) |
+| 8 | ✓ | [`docs/subsystems/gateway-request-hooks.md`](docs/subsystems/gateway-request-hooks.md) |
+| 9 | ✓ | [`docs/subsystems/gateway-routing.md`](docs/subsystems/gateway-routing.md) |
+| 10 | ✓ | [`docs/subsystems/gateway-sessions.md`](docs/subsystems/gateway-sessions.md) |
+| 11 | ✓ | [`docs/subsystems/gui-shell.md`](docs/subsystems/gui-shell.md) |
+| 12 | ✓ | [`docs/subsystems/library.md`](docs/subsystems/library.md) |
+| 13 | ✓ | [`docs/subsystems/mcp-router.md`](docs/subsystems/mcp-router.md) |
+| 14 | ✓ | [`docs/subsystems/memory.md`](docs/subsystems/memory.md) |
+| 15 | ✓ | [`docs/subsystems/plugin-runtime.md`](docs/subsystems/plugin-runtime.md) |
+| 16 | ✓ | [`docs/subsystems/plugin-tools.md`](docs/subsystems/plugin-tools.md) |
+| 17 | ✓ | [`docs/subsystems/provider-plugins.md`](docs/subsystems/provider-plugins.md) |
+| 18 | ✓ | [`docs/subsystems/providers-accounts.md`](docs/subsystems/providers-accounts.md) |
+| 19 | ✓ | [`docs/subsystems/skill-router.md`](docs/subsystems/skill-router.md) |
+| 20 | ✓ | [`docs/subsystems/sync-backup.md`](docs/subsystems/sync-backup.md) |
+| 21 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
+| 22 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
+| 23 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
+| 24 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
+| 25 | → | [`docs/code-standards.md`](docs/code-standards.md) |
+| 26 | → | [`docs/contributors.md`](docs/contributors.md) |
+| 27 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
+| 28 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

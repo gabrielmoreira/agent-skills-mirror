@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Installed by the sync-pstack skill.
 // Usage: a Claude Code SessionStart hook,
-//   node .agents/pstack/setup.mjs [--hook] [--install <command>] [--env <name>]...
+//   node .agents/pstack/setup.mjs [--hook] [--install <command>] [--installs <path>] [--env <name>]...
 // --hook reads the hook payload from stdin and works on the session's own
 // checkout, as checkout.mjs finds it. In a linked worktree it copies each
 // untracked env file (by default `.env` and `.env.local`, at any depth git
 // does not skip as an ignored directory) from the main checkout to the same
 // path when that path is free, and runs
-// --install once per worktree, again after a failed run; run by hand, a
-// failed install makes it exit 1. Then, in the main
+// --install once per worktree, again after a failed run or once the path
+// --installs names is gone; run by hand, a failed install makes it exit 1.
+// Then, in the main
 // checkout, it keeps the suggested-task ledger, which git ignores, in step
 // with refs/pstack/ledger on origin, or on the companion repository's origin
 // through the main checkout's `companion.dir` when the config names a
@@ -25,6 +26,9 @@
 // When the session's pstack install is older than the tag .claude/settings.json
 // pins, a --hook run updates a Claude Code install and says to restart, and
 // prints the update command for a Codex one.
+// A Claude Code session also hears the role lines of the person's own
+// .claude/pstack-models.local.md in the main checkout, which override the
+// committed sheet's.
 // It prints one line per action for the session. In a session cross.mjs starts
 // read-only, which sets PSTACK_READ_ONLY, it does nothing.
 
@@ -32,7 +36,7 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { hookPayload, sessionCheckout } from './checkout.mjs';
-import { pluginLag, runtimeFromEnv } from './lead.mjs';
+import { localOverrides, pluginLag, runtimeFromEnv } from './lead.mjs';
 import { LEDGER, LEDGER_REF, ledgerPath, lockLedger, REFUSED, syncLedger } from './tasks.mjs';
 
 // The ledger outgrows spawnSync's 1 MB default buffer, which cuts its output off without failing.
@@ -44,15 +48,17 @@ const out = (...args) => {
 
 const args = process.argv.slice(2);
 let install = null;
+let installs = null;
 let hook = false;
 const names = [];
 for (let i = 0; i < args.length; i += 1) {
   const hasValue = args[i + 1] && !args[i + 1].startsWith('--');
   if (args[i] === '--hook') hook = true;
   else if (args[i] === '--install' && hasValue) install = args[++i];
+  else if (args[i] === '--installs' && hasValue) installs = args[++i];
   else if (args[i] === '--env' && hasValue) names.push(args[++i]);
   else {
-    console.error('Usage: node .agents/pstack/setup.mjs [--hook] [--install <command>] [--env <name>]...');
+    console.error('Usage: node .agents/pstack/setup.mjs [--hook] [--install <command>] [--installs <path>] [--env <name>]...');
     process.exit(2);
   }
 }
@@ -95,7 +101,7 @@ if (linked) {
   // A worktree can arrive with node_modules copied from the main checkout, which skipped every
   // install script, so a node_modules folder does not mean an install ran here.
   const installMarker = join(gitDir, 'pstack-installed');
-  if (install && !existsSync(installMarker)) {
+  if (install && (!existsSync(installMarker) || (installs && !existsSync(installs)))) {
     const run = spawnSync(install, { shell: true, encoding: 'utf8' });
     if (run.status === 0) writeFileSync(installMarker, `${install}\n`);
     const tail = `${run.stdout}${run.stderr}`.trim().split('\n').at(-1);
@@ -105,6 +111,9 @@ if (linked) {
   if (!main) process.exit();
   process.chdir(main);
 }
+
+const local = runtime === 'codex' ? null : localOverrides(process.cwd());
+if (local?.lines.length) console.log(`setup.mjs: ${local.path} overrides these lines of .claude/pstack-models.md for this person:\n${local.lines.join('\n')}`);
 
 const rows = (text) => text.slice(0, text.lastIndexOf('\n') + 1).split('\n').filter(Boolean);
 

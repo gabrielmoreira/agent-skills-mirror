@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `anthropics/claude-plugins-official` — 26 default patterns, 0 followed patterns, 57 file(s) materialized.
+Mirror of `anthropics/claude-plugins-official` — 26 default patterns, 0 followed patterns, 62 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `anthropics/claude-plugins-official` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 57 |
+| Files         | 62 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -91,31 +91,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | ✓ | [`plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md`](plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md) |
 | 31 | ✓ | [`plugins/claude-for-manufacturing/skills/trade-study-report/SKILL.md`](plugins/claude-for-manufacturing/skills/trade-study-report/SKILL.md) |
 | 32 | ✓ | [`plugins/claude-md-management/skills/claude-md-improver/SKILL.md`](plugins/claude-md-management/skills/claude-md-improver/SKILL.md) |
-| 33 | ✓ | [`plugins/claude-security/skills/claude-security/SKILL.md`](plugins/claude-security/skills/claude-security/SKILL.md) |
-| 34 | ✓ | [`plugins/cwc-makers/skills/cardputer-buddy/SKILL.md`](plugins/cwc-makers/skills/cardputer-buddy/SKILL.md) |
-| 35 | ✓ | [`plugins/cwc-makers/skills/m5-onboard/SKILL.md`](plugins/cwc-makers/skills/m5-onboard/SKILL.md) |
-| 36 | ✓ | [`plugins/example-plugin/skills/example-command/SKILL.md`](plugins/example-plugin/skills/example-command/SKILL.md) |
-| 37 | ✓ | [`plugins/example-plugin/skills/example-skill/SKILL.md`](plugins/example-plugin/skills/example-skill/SKILL.md) |
-| 38 | ✓ | [`plugins/frontend-design/skills/frontend-design/SKILL.md`](plugins/frontend-design/skills/frontend-design/SKILL.md) |
-| 39 | ✓ | [`plugins/hookify/skills/writing-rules/SKILL.md`](plugins/hookify/skills/writing-rules/SKILL.md) |
-| 40 | ✓ | [`plugins/math-olympiad/skills/math-olympiad/SKILL.md`](plugins/math-olympiad/skills/math-olympiad/SKILL.md) |
-| 41 | ✓ | [`plugins/math-proof/skills/siege/SKILL.md`](plugins/math-proof/skills/siege/SKILL.md) |
-| 42 | ✓ | [`plugins/math-proof/skills/solo/SKILL.md`](plugins/math-proof/skills/solo/SKILL.md) |
-| 43 | ✓ | [`plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md`](plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md) |
-| 44 | ✓ | [`plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md`](plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md) |
-| 45 | ✓ | [`plugins/mcp-server-dev/skills/build-mcpb/SKILL.md`](plugins/mcp-server-dev/skills/build-mcpb/SKILL.md) |
-| 46 | ✓ | [`plugins/playground/skills/playground/SKILL.md`](plugins/playground/skills/playground/SKILL.md) |
-| 47 | ✓ | [`plugins/plugin-dev/skills/agent-development/SKILL.md`](plugins/plugin-dev/skills/agent-development/SKILL.md) |
-| 48 | ✓ | [`plugins/plugin-dev/skills/command-development/SKILL.md`](plugins/plugin-dev/skills/command-development/SKILL.md) |
-| 49 | ✓ | [`plugins/plugin-dev/skills/hook-development/SKILL.md`](plugins/plugin-dev/skills/hook-development/SKILL.md) |
-| 50 | ✓ | [`plugins/plugin-dev/skills/mcp-integration/SKILL.md`](plugins/plugin-dev/skills/mcp-integration/SKILL.md) |
-| 51 | ✓ | [`plugins/plugin-dev/skills/plugin-settings/SKILL.md`](plugins/plugin-dev/skills/plugin-settings/SKILL.md) |
-| 52 | ✓ | [`plugins/plugin-dev/skills/plugin-structure/SKILL.md`](plugins/plugin-dev/skills/plugin-structure/SKILL.md) |
-| 53 | ✓ | [`plugins/plugin-dev/skills/skill-development/SKILL.md`](plugins/plugin-dev/skills/skill-development/SKILL.md) |
-| 54 | ✓ | [`plugins/project-artifact/skills/project-artifact/SKILL.md`](plugins/project-artifact/skills/project-artifact/SKILL.md) |
-| 55 | ✓ | [`plugins/receipts/skills/receipts/SKILL.md`](plugins/receipts/skills/receipts/SKILL.md) |
-| 56 | ✓ | [`plugins/session-report/skills/session-report/SKILL.md`](plugins/session-report/skills/session-report/SKILL.md) |
-| 57 | ✓ | [`plugins/skill-creator/skills/skill-creator/SKILL.md`](plugins/skill-creator/skills/skill-creator/SKILL.md) |
+| 33 | ✓ | [`plugins/claude-security/skills/attack-surface-analysis/SKILL.md`](plugins/claude-security/skills/attack-surface-analysis/SKILL.md) |
+| 34 | ✓ | [`plugins/claude-security/skills/ci-review/SKILL.md`](plugins/claude-security/skills/ci-review/SKILL.md) |
+| 35 | ✓ | [`plugins/claude-security/skills/claude-security/SKILL.md`](plugins/claude-security/skills/claude-security/SKILL.md) |
+| 36 | ✓ | [`plugins/claude-security/skills/hosted/SKILL.md`](plugins/claude-security/skills/hosted/SKILL.md) |
+| 37 | ✓ | [`plugins/claude-security/skills/install-cli/SKILL.md`](plugins/claude-security/skills/install-cli/SKILL.md) |
+| 38 | ✓ | [`plugins/claude-security/skills/threat-model/SKILL.md`](plugins/claude-security/skills/threat-model/SKILL.md) |
+| 39 | ✓ | [`plugins/cwc-makers/skills/cardputer-buddy/SKILL.md`](plugins/cwc-makers/skills/cardputer-buddy/SKILL.md) |
+| 40 | ✓ | [`plugins/cwc-makers/skills/m5-onboard/SKILL.md`](plugins/cwc-makers/skills/m5-onboard/SKILL.md) |
+| 41 | ✓ | [`plugins/example-plugin/skills/example-command/SKILL.md`](plugins/example-plugin/skills/example-command/SKILL.md) |
+| 42 | ✓ | [`plugins/example-plugin/skills/example-skill/SKILL.md`](plugins/example-plugin/skills/example-skill/SKILL.md) |
+| 43 | ✓ | [`plugins/frontend-design/skills/frontend-design/SKILL.md`](plugins/frontend-design/skills/frontend-design/SKILL.md) |
+| 44 | ✓ | [`plugins/hookify/skills/writing-rules/SKILL.md`](plugins/hookify/skills/writing-rules/SKILL.md) |
+| 45 | ✓ | [`plugins/math-olympiad/skills/math-olympiad/SKILL.md`](plugins/math-olympiad/skills/math-olympiad/SKILL.md) |
+| 46 | ✓ | [`plugins/math-proof/skills/siege/SKILL.md`](plugins/math-proof/skills/siege/SKILL.md) |
+| 47 | ✓ | [`plugins/math-proof/skills/solo/SKILL.md`](plugins/math-proof/skills/solo/SKILL.md) |
+| 48 | ✓ | [`plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md`](plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md) |
+| 49 | ✓ | [`plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md`](plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md) |
+| 50 | ✓ | [`plugins/mcp-server-dev/skills/build-mcpb/SKILL.md`](plugins/mcp-server-dev/skills/build-mcpb/SKILL.md) |
+| 51 | ✓ | [`plugins/playground/skills/playground/SKILL.md`](plugins/playground/skills/playground/SKILL.md) |
+| 52 | ✓ | [`plugins/plugin-dev/skills/agent-development/SKILL.md`](plugins/plugin-dev/skills/agent-development/SKILL.md) |
+| 53 | ✓ | [`plugins/plugin-dev/skills/command-development/SKILL.md`](plugins/plugin-dev/skills/command-development/SKILL.md) |
+| 54 | ✓ | [`plugins/plugin-dev/skills/hook-development/SKILL.md`](plugins/plugin-dev/skills/hook-development/SKILL.md) |
+| 55 | ✓ | [`plugins/plugin-dev/skills/mcp-integration/SKILL.md`](plugins/plugin-dev/skills/mcp-integration/SKILL.md) |
+| 56 | ✓ | [`plugins/plugin-dev/skills/plugin-settings/SKILL.md`](plugins/plugin-dev/skills/plugin-settings/SKILL.md) |
+| 57 | ✓ | [`plugins/plugin-dev/skills/plugin-structure/SKILL.md`](plugins/plugin-dev/skills/plugin-structure/SKILL.md) |
+| 58 | ✓ | [`plugins/plugin-dev/skills/skill-development/SKILL.md`](plugins/plugin-dev/skills/skill-development/SKILL.md) |
+| 59 | ✓ | [`plugins/project-artifact/skills/project-artifact/SKILL.md`](plugins/project-artifact/skills/project-artifact/SKILL.md) |
+| 60 | ✓ | [`plugins/receipts/skills/receipts/SKILL.md`](plugins/receipts/skills/receipts/SKILL.md) |
+| 61 | ✓ | [`plugins/session-report/skills/session-report/SKILL.md`](plugins/session-report/skills/session-report/SKILL.md) |
+| 62 | ✓ | [`plugins/skill-creator/skills/skill-creator/SKILL.md`](plugins/skill-creator/skills/skill-creator/SKILL.md) |
 
 ---
 

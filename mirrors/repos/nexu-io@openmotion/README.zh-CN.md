@@ -54,25 +54,25 @@ OpenMotion 是一个**由 AI Agent 驱动的全栈视频创作工作台**，也�
 
 <a id="start-in-codex"></a>
 
-### 在 Agent 中安装
+### 在 Agent 中接入（推荐：云端 MCP）
 
-复制下面的指令，发给你的本地 Agent，即可从源码安装 OpenMotion：
+复制下面的指令，发给你的 Agent，通过 Streamable HTTP MCP + OAuth 2.1 直接连接 OpenMotion 云端服务（无需本地安装运行时）：
 
 ```text
-阅读 https://github.com/nexu-io/openmotion/blob/main/docs/install.md，按照指南在当前 Agent 中安装并连接 OpenMotion。
+阅读 https://github.com/nexu-io/openmotion/blob/main/docs/install.md，按照指南在当前 Agent 中连接 OpenMotion。
 ```
 
-安装完成后，Agent 会打开本地模板库并推荐一个模板，确认选择后再创建工程。[源码安装指南](docs/install.md)
+完成 OAuth 授权后，Agent 会打开云端模板库并展示多语言欢迎语和 3 张精选模板预览卡片，确认选择后再开始创作。[云端 MCP 接入指南](docs/install.md)
 
-### 安装已发布的 npm 应用（可选）
+### 旧版源码与已发布 npm 安装（可选）
 
-上方源码安装仍是仓库安装的默认方式。如需明确选择包含预构建 Studio 及已配置在线模板库的已发布应用，请复制下面的指令，发给你的本地 Agent：
+上方云端 MCP 为当前默认接入方式；自托管部署见 [deploy/README.md](deploy/README.md)。如需显式使用旧版预构建 npm 应用，请复制下面的指令发给你的本地 Agent：
 
 ```text
 阅读 https://releases.open-design.ai/motion，按照指南在当前的 Agent 中安装并连接已发布的 npm 应用。
 ```
 
-[已发布应用的安装与版本通道选择](docs/install.md)。已发布的版本可能落后于当前检出的源码。
+[旧版源码与 npm 安装模板（已归档）](docs/templates/legacy-npm-install.md) · [npm 安装与诊断](docs/npm-installation.md)。已发布的 npm 版本可能落后于当前检出的源码。
 
 ### 克隆仓库并在本地启动
 
@@ -436,7 +436,7 @@ Brand Kit 章节记录品牌身份、语气和已确认的产品信息；Design 
 
 > “使用 Motion.md 中的 Brand Kit 和已确认脚本，生成开场美术、插入视频、背景音乐和 TTS。把选中的结果加入重建工程，对齐声画，再展示完整剪辑。”
 
-[内置模型目录](gateway/catalog.ts) · [供应商配置与端点注册](docs/model-gateway.md)
+[内置模型目录](src/services/model-gateway.ts) · [供应商配置与端点注册](docs/model-gateway.md)
 
 <a id="technical-guide"></a>
 <a id="安装与技术文档"></a>
@@ -445,7 +445,7 @@ Brand Kit 章节记录品牌身份、语气和已确认的产品信息；Design 
 
 ### 从源码安装
 
-任何 Agent 入口安装成功后，都应在当前对话按 [安装回复规则与示例](docs/install.md#installation-success-reply) 发出体验邀请。安装结果附带真实模板摘要；用户接受后才按所选模板创建工程。
+任何 Agent 入口连接或安装成功后，都应在当前对话按 [云端引导回复规则](docs/install.md#installation-success-reply)（本地旧版流程见 [旧版安装模板](docs/templates/legacy-npm-install.md#installation-success-reply)）发出体验邀请；用户接受后才按所选模板创建工程。
 
 通过 Agent 安装，请使用[上方的安装指令](#quick-start)。如需从源码运行，使用下面的步骤。
 
@@ -646,13 +646,13 @@ BYOA 连接已有 Agent 客户端；素材工作区支持直接用模型生成�
 | 层次 | 技术 | 阅读入口 |
 | --- | --- | --- |
 | **Studio 与编辑器界面** | React 19、TypeScript 5.9、Vite 6、Tailwind CSS 4、Zustand、CodeMirror、Dockview | [Studio 源码](studio/src) · [Motion 应用](studio/src/motion/MotionApp.tsx) · [编辑器开发](docs/editor-fork.md) |
-| **应用运行时** | CI 固定 Node.js 26.11.1，原生 HTTP、TypeScript 执行和本地文件/JSON | [server.ts](server.ts) · [workspace.ts](workspace.ts) · [会话架构](docs/session-architecture.md) |
-| **Agent 接入** | 本地 stdio MCP、五个核心 Skills 和生成的宿主适配器 | [mcp.ts](mcp.ts) · [phase1.ts](phase1.ts) · [适配器生成](scripts/export-adapters.ts) |
-| **多模态生成** | Codex 媒体适配器、Atlas Cloud predictions、fal.ai 队列集成与持久化生成任务 | [Gateway 服务](gateway/service.ts) · [供应商适配器](gateway/providers.ts) · [模型目录](gateway/catalog.ts) |
-| **合成与动效** | HTML/CSS/JS、GSAP、固定版本合成引擎与原生时间轴/历史 | [引擎集成](hyperframes.ts) · [模板源码](template-library) · [版本适配器](phase1-versions.ts) |
+| **应用运行时** | CI 固定 Node.js 26.11.1，原生 HTTP、TypeScript 执行和本地文件/JSON | [server.ts](server.ts) · [工作区服务](src/services/workspace-service.ts) · [会话架构](docs/session-architecture.md) |
+| **Agent 接入** | 本地 stdio MCP、五个核心 Skills 和生成的宿主适配器 | [MCP HTTP](src/mcp/http-transport.ts) · [工具分发](src/mcp/tool-dispatcher.ts) · [适配器生成](scripts/export-adapters.ts) |
+| **多模态生成** | Codex 媒体适配器、Atlas Cloud predictions、fal.ai 队列集成与持久化生成任务 | [Gateway 服务](src/services/model-gateway.ts) · [供应商适配器](src/services/opendesign-adapter.ts) · [模型目录](src/services/model-gateway.ts) |
+| **合成与动效** | HTML/CSS/JS、GSAP、固定版本合成引擎与原生时间轴/历史 | [引擎集成](hyperframes.ts) · [模板源码](template-library) · [版本历史](src/services/version-history-service.ts) |
 | **渲染与媒体** | Chromium、Puppeteer Core、FFmpeg、FFprobe | [渲染服务](server.ts) · [导出校验器](scripts/verify-export.ts) · [原生运行时锁定](scripts/runtime-lock.json) |
 | **创作知识** | Markdown、源码包、预设和对比证据 | [Motion.md](docs/motion-md.zh-CN.md) · [核心 Skills](skills) · [社区资源库](library/README.zh-CN.md) |
-| **验证与打包** | Node 测试运行器、Vitest、Studio 检查、npm 锁文件和显式分发清单 | [测试](tests) · [Studio 测试](studio/tests) · [CI](.github/workflows/ci.yml) · [分发](scripts/distribution.ts) |
+| **验证与打包** | Node 测试运行器、Vitest、Studio 检查、npm 锁文件和显式分发清单 | [测试](tests) · [Studio 测试](studio/tests) · [CI](.github/workflows/ci.yml) · [容器构建](deploy/Dockerfile) |
 | **发布与学习 — 规划中** | 平台适配器、排期、版本关联反馈与检索，实现仍待设计 | [Studio 蓝图](docs/product/studio-vision.md) |
 
 依赖锁定在 [package.json](package.json)、[package-lock.json](package-lock.json) 和[运行时锁文件](scripts/runtime-lock.json)中。模型和第三方库保留各自条款；应用采用 Apache-2.0。
@@ -662,7 +662,7 @@ BYOA 连接已有 Agent 客户端；素材工作区支持直接用模型生成�
 | 你的方向 | 可贡献的内容 | 入口 |
 | --- | --- | --- |
 | **前端与交互** | 改进时间轴、媒体生成控件、无障碍或预览行为 | [Studio](studio/src) · [媒体生成器](studio/src/motion/MediaGenerator.tsx) |
-| **AI 与模型基础设施** | 沿用共享任务与媒体流程，新增供应商适配器或模型预设 | [Gateway 设计](docs/product/media-generation-design.md) · [供应商适配器](gateway/providers.ts) |
+| **AI 与模型基础设施** | 沿用共享任务与媒体流程，新增供应商适配器或模型预设 | [Gateway 设计](docs/product/media-generation-design.md) · [供应商适配器](src/services/opendesign-adapter.ts) |
 | **Agent 与开发工具** | 改进宿主适配器、Skill、资源指引或工程工具流程 | [Agent 适配器](docs/agent-adapters.md) · [MCP 契约](docs/mcp-phase1-tools.md) |
 | **动效与创意编程** | 分享组件、原生模板或带真实改编的 Motion.md 包 | [组件](library/components/README.md) · [条目清单](library/ENTRY_TEMPLATE.md) |
 | **视频与渲染** | 改进导出可靠性、媒体处理或可复现验证 | [引擎说明](docs/hyperframes.md) · [导出校验器](scripts/verify-export.ts) |

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tertiarycourses/C34-Microsoft-365-Copilot-for-Excel` — 26 default patterns, 0 followed patterns, 42 file(s) materialized.
+Mirror of `tertiarycourses/C34-Microsoft-365-Copilot-for-Excel` — 26 default patterns, 0 followed patterns, 44 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tertiarycourses/C34-Microsoft-365-Copilot-for-Excel` — 26 default p
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 42 |
+| Files         | 44 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -99,8 +99,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`.agents/skills/non-wsq-lms-push/agents/openai.yaml`](.agents/skills/non-wsq-lms-push/agents/openai.yaml) |
 | 39 | ✓ | [`.agents/skills/non-wsq-lms-push/lms_push_nonwsq.py`](.agents/skills/non-wsq-lms-push/lms_push_nonwsq.py) |
 | 40 | ✓ | [`.agents/skills/non-wsq-lms-push/SKILL.md`](.agents/skills/non-wsq-lms-push/SKILL.md) |
-| 41 | ✓ | [`labs/lab-06-custom-skills-pareto-chart/skills/pareto-chart/SKILL.md`](labs/lab-06-custom-skills-pareto-chart/skills/pareto-chart/SKILL.md) |
-| 42 | ✓ | [`labs/lab-08-dashboard-skill-refresh-and-share/skills/hr-workforce-dashboard/SKILL.md`](labs/lab-08-dashboard-skill-refresh-and-share/skills/hr-workforce-dashboard/SKILL.md) |
+| 41 | ✓ | [`courseware_ghana/labs/lab-03-dashboard-skill/skills/datin-dark-sales-dashboard/SKILL.md`](courseware_ghana/labs/lab-03-dashboard-skill/skills/datin-dark-sales-dashboard/SKILL.md) |
+| 42 | ✓ | [`docs/datin/labs/lab-03-dashboard-skill/skills/datin-dark-sales-dashboard/SKILL.md`](docs/datin/labs/lab-03-dashboard-skill/skills/datin-dark-sales-dashboard/SKILL.md) |
+| 43 | ✓ | [`labs/lab-06-custom-skills-pareto-chart/skills/pareto-chart/SKILL.md`](labs/lab-06-custom-skills-pareto-chart/skills/pareto-chart/SKILL.md) |
+| 44 | ✓ | [`labs/lab-08-dashboard-skill-refresh-and-share/skills/hr-workforce-dashboard/SKILL.md`](labs/lab-08-dashboard-skill-refresh-and-share/skills/hr-workforce-dashboard/SKILL.md) |
 
 ---
 

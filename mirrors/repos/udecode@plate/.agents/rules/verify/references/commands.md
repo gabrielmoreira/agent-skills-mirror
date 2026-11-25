@@ -76,11 +76,12 @@ Rules:
   `apps/www` docs app;
 - the managed Plite runner passes `-g` to Playwright as `--grep`, a regular
   expression, so escape `+` and `(` in a test title, or pass a plain part of
-  it. It refuses every other Playwright flag, such as `--output` or
-  `--workers`; `node scripts/run-plite-browser.mjs direct` from `apps/plite`
-  takes them for diagnostics. A file stops at its first failing batch and
-  resumes its passing batches on the next run, so a case after a known
-  failure runs only once its file runs without that failure;
+  it. It also takes `--grep-invert` and refuses every other Playwright flag,
+  such as `--output` or `--workers`; `node scripts/run-plite-browser.mjs
+  direct` from `apps/plite` takes them for diagnostics. A file stops at its
+  first failing batch, prints how many batches and tests did not run, and
+  resumes its passing batches on the next run. To run the cases after a
+  known failure now, add `--grep-invert` with the failing test's title;
 - managed Playwright proofs never run at the same time. Two at once share
   the CPU and fail timing-sensitive specs that pass alone, can trip the Next
   build lock (`Another next build process is already running`) or prove the
@@ -447,13 +448,21 @@ point the worktree's git commands at another checkout.
 
 Checking that Word opens an exported `.docx`, with no repair prompt and the
 right header and footer on each page, is not a manual test. In Claude Code an
-agent drives it through Word for the web in the built-in browser. Render the
-file with LibreOffice first (`soffice --headless --convert-to pdf`) for a quick
-check, then:
+agent drives it, and any other Word drive, such as a product lane that
+compares Word's behavior, picks its Word the same way (owner's word,
+2026-11-24):
 
-1. Open `https://onedrive.live.com/my` in the built-in browser. The owner's
-   Microsoft sign-in persists in its profile. When OneDrive shows a sign-in
-   page, ask the owner once to sign in in the pane.
+- Word for the web, when the built-in browser is signed in to OneDrive.
+- Desktop Word, when OneDrive shows a sign-in page.
+- Desktop Word, always, when the check needs a feature Word for the web lacks,
+  such as pen ink: on 2026-11-22 its ribbon showed no Draw tab.
+
+For a quick look before either, use the Quick Look bullet in `testing.md`.
+
+**Word for the web.**
+
+1. Open `https://onedrive.live.com/my` in the built-in browser. When OneDrive
+   shows a sign-in page, use desktop Word instead.
 2. Upload without the file picker, which the pane cannot drive. In
    `javascript_tool`, decode the file from base64, wrap it in a `File`, add it
    to a `DataTransfer` and dispatch `dragenter`, `dragover` and `drop` on the
@@ -469,9 +478,34 @@ check, then:
    page marker, not the footer.
 5. Tell the owner which files the run left in their OneDrive.
 
-This proves Word for the web only, so the limits name desktop Word as
-unchecked. A Codex session, or an expired sign-in with no owner to renew it,
-falls back to `AGENTS.md`'s Manual tests rule.
+**Desktop Word**, through computer use in the background:
+
+1. Write the file into the run directory.
+2. Ask for `Microsoft Word` with `request_access`. The grant lasts for the
+   session, so the owner approves it once per session.
+3. Open the file without taking the owner's focus:
+   `open -g -a "Microsoft Word" <file>.docx`.
+4. Find the document's window with `app_list_windows` and capture it with
+   `app_screenshot`. A dialog that says Word found unreadable content or could
+   not open the file fails the check. Close any other first-run dialog, such
+   as a sign-in or what's-new screen, with `escape`. A title that ends in
+   `Compatibility Mode` means the file names no Word 2013 compatibility
+   setting, so report it with the result.
+5. Choose `View > Print Layout` with `app_menu`, so each page draws its header
+   and footer.
+6. Keep the zoom at 100%, because footers are unreadable at 70% or less. Jump
+   to a page with `Edit > Find > Go To...`, then `app_scroll` over the page
+   text until its footer shows, and read it with `app_zoom`. The status bar's
+   `Page N of M` gives the page count.
+7. Check each `app_scroll` result. It must say it set the scrollbar value. A
+   result that says it went as raw input can type into another window, such
+   as opening Word's Preferences. Close any such window and scroll again over
+   the page text.
+8. Close the document with `File > Close` without saving, then `app_release`.
+
+The limits name each Word the run did not drive, and always Word for Windows.
+A run that can drive neither, such as one with no OneDrive sign-in whose Word
+grant is declined, falls back to `AGENTS.md`'s Manual tests rule.
 
 ## Local install recovery
 

@@ -158,6 +158,19 @@ clawo session-grep <name> <pattern> [-n, --limit <n>]
 
 Case-insensitive regular-expression search over the session's recent event history (`--limit` default 50). Prints the time and event type of each match.
 
+### session-interrupt
+
+```bash
+clawo session-interrupt <name>
+```
+
+Stops the turn the session is running, by its engine's own means: the Claude CLI's interrupt control
+request, Codex app-server's `turn/interrupt`, or, on a one-shot engine (`codex`, `agy`, `grok`,
+`opencode`), the turn's process. The session stays, and its next send continues the same conversation.
+A turn nobody waits on counts too — a goal's, or an inbox delivery. Prints `No turn was running.` when
+there was none; ACP and custom-engine sessions cannot be interrupted this way. Over HTTP:
+`POST /session/interrupt {"name": "<session>"}` returns `{ ok, interrupted }`.
+
 ### session-compact
 
 ```bash
@@ -170,6 +183,7 @@ Compacts the conversation; `--summary` is passed to the engine's compaction (`/c
 
 ```bash
 clawo runs [-s, --since <window>] [-n, --limit <n>] [--session <name>] [--engine <engine>] [--parent <id>] [--verified | --refuted] [--json]
+clawo runs --by <run|model|engine|workflow> [-s, --since <window>] [--workflow <name>] [--json]
 ```
 
 Show the durable per-turn record kept at `~/.claw-orchestrator/runs/`. Unlike
@@ -180,7 +194,12 @@ fanout / autoloop / workflow run; `--verified` / `--refuted` keep only turns who
 acceptance contract passed / failed. Costs marked with a trailing `~` came from
 estimated token counts. The `VERIFIED` column reads `yes`, `NO`, or `—` ("no
 contract was declared, so nothing checked it"). `--json` prints `{ rows, summary }`.
-See [observability.md](observability.md).
+
+`--by` reads the per-run rows instead — one per workflow run, written as it ends, with its
+verdict, cost and spend by engine and model. `--by run` lists them; `--by model`, `engine`
+or `workflow` groups them, with the verified rate over checked runs, total cost, cost per
+verified run and median duration. `--since` defaults to `30d` there. See
+[observability.md](observability.md#one-row-per-workflow-run).
 
 ## Agents, Skills and Rules
 
@@ -218,19 +237,23 @@ clawo solve "<task>" [--claude | --codex | … | --acp <preset> | -e <engine[:mo
             [--human-gate] [--cwd <dir>] [--wait] [--json]
 ```
 
-| Option                                                                       | Default            | Notes                                                                                                                                                                             |
-| ---------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-e, --engine`                                                               | the default engine | The implementer, `engine` or `engine:model` (`codex:gpt-6.1-sol`), or `acp:<preset>` for an ACP agent (`acp:kimi-code`); or a shorthand, `--codex`, `--agy`, `--acp kimi-code`, … |
-| `-m`, `--effort`, `--permission-mode`, `--sandbox`, `--append-system-prompt` | —                  | The session flags of the same names, for the implementer (and the scouts when they default to it)                                                                                 |
-| `-c, --check`                                                                | —                  | A command check, repeatable. Split on whitespace and run as argv, never through a shell; anything that needs quoting belongs in `--contract`                                      |
-| `--contract`                                                                 | —                  | A contract JSON file ([verification.md](./verification.md)); `--check` entries are appended to it                                                                                 |
-| `--scouts`                                                                   | the implementer    | Comma-separated triage agents, `engine[:model]` each (`acp:<preset>` for an ACP agent)                                                                                            |
-| `--reviewers`                                                                | —                  | Comma-separated reviewers of the finished change                                                                                                                                  |
-| `--max-repairs`                                                              | `3`                | Attempts the router allows while the checks are red; `0` keeps only the first attempt                                                                                             |
-| `--human-gate`                                                               | off                | Park before anything is written until `clawo workflow approve`                                                                                                                    |
-| `--cwd`                                                                      | current directory  | Project directory                                                                                                                                                                 |
-| `-w, --wait`                                                                 | off                | Follow the run, printing each node transition, then the verdict                                                                                                                   |
-| `--json`                                                                     | off                | Print `{ runId, state }`, or with `--wait` the final run record                                                                                                                   |
+| Option                                                                       | Default            | Notes                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-e, --engine`                                                               | the default engine | The implementer, `engine` or `engine:model` (`codex:gpt-6.1-sol`), or `acp:<preset>` for an ACP agent (`acp:kimi-code`); or a shorthand, `--codex`, `--agy`, `--acp kimi-code`, …       |
+| `-m`, `--effort`, `--permission-mode`, `--sandbox`, `--append-system-prompt` | —                  | The session flags of the same names, for the implementer (and the scouts when they default to it)                                                                                       |
+| `-c, --check`                                                                | —                  | A command check, repeatable. Split on whitespace and run as argv, never through a shell; anything that needs quoting belongs in `--contract`                                            |
+| `--contract`                                                                 | —                  | A contract JSON file ([verification.md](./verification.md)); `--check` entries are appended to it                                                                                       |
+| `--scouts`                                                                   | the implementer    | Comma-separated triage agents, `engine[:model]` each (`acp:<preset>` for an ACP agent)                                                                                                  |
+| `--reviewers`                                                                | —                  | Comma-separated reviewers of the finished change                                                                                                                                        |
+| `--max-repairs`                                                              | `3`                | Attempts the router allows while the checks are red; `0` keeps only the first attempt                                                                                                   |
+| `--human-gate`                                                               | off                | Park before anything is written until `clawo workflow approve`                                                                                                                          |
+| `--isolate`                                                                  | off                | Work in a git worktree of HEAD; what the run leaves is committed to a local branch `clawo/<runId>`, and your checkout is not written ([workflow.md](./workflow.md#isolation-and-spend)) |
+| `--pass-env`                                                                 | —                  | Let checks see this variable (or `NAME_*`) when they run with a minimal environment; repeatable ([verification.md](./verification.md#the-checks-environment))                           |
+| `--check-env`                                                                | auto               | `minimal` or `inherit`: the environment checks run with; by default minimal when an agent worked in a sandbox (Codex by default)                                                        |
+| `--max-budget`                                                               | —                  | Spend cap for the whole run in USD; reaching it fails the run                                                                                                                           |
+| `--cwd`                                                                      | current directory  | Project directory                                                                                                                                                                       |
+| `-w, --wait`                                                                 | off                | Follow the run, printing each node transition, then the verdict                                                                                                                         |
+| `--json`                                                                     | off                | Print `{ runId, state }`, or with `--wait` the final run record                                                                                                                         |
 
 With `--wait` the exit code is the verdict: `0` when the run completed (verified,
 or unverified because no check was given), `1` when it was refuted, failed or
@@ -238,24 +261,38 @@ cancelled. Unknown engine names are refused before anything starts.
 
 ## `clawo fanout`
 
-Ask several engines the same thing in parallel, optionally merging the answers.
+Ask several engines the same thing in parallel — a review, an analysis, a comparison — optionally merging the
+answers.
 
 ```bash
 clawo fanout "<task>" [--engines <list>] [--claude] [--codex] … [--acp <preset>]... [--synthesize]
-             [--effort <level>] [--permission-mode <mode>] [--sandbox <mode>] [--check "<command>"]...
-             [--contract <file>] [--cwd <dir>] [--wait] [--json]
+             [--effort <level>] [--permission-mode <mode>] [--sandbox <mode>] [--agent-timeout <minutes>]
+             [--check "<command>"]... [--contract <file>] [--cwd <dir>] [--wait] [--json]
+
+# Three reviewers, read-only, each on its own model, 40 minutes each, merged:
+clawo fanout "Review this repo's poker game for correctness and fairness; cite file:line." \
+  -e codex:gpt-6.2-astra,agy:gemini-4-neon-high,claude:claude-fable-5-2 \
+  --sandbox read-only --agent-timeout 40 --synthesize --wait
 ```
 
-| Option                                       | Default                        | Notes                                                                                                                                                                            |
-| -------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-e, --engines`                              | the default engine and `codex` | Comma-separated agents, `engine[:model]` each, or `acp:<preset>` for an ACP agent; an engine may repeat. Each shorthand (`--codex`, `--agy`, `--acp <preset>`, …) adds one agent |
-| `--effort`, `--permission-mode`, `--sandbox` | —                              | The session flags of the same names, for every agent                                                                                                                             |
-| `-s, --synthesize`                           | off                            | Merge the answers in a final pass. It runs only when at least two agents answered                                                                                                |
-| `-c, --check`                                | —                              | A command check, repeatable, run after the fan-out, as for `solve`                                                                                                               |
-| `--contract`                                 | —                              | A contract JSON file; `--check` entries are appended to it                                                                                                                       |
-| `--cwd`                                      | current directory              | Project directory                                                                                                                                                                |
-| `-w, --wait`                                 | off                            | Follow the run to the end, then print every answer under a `## <agent>` heading — or the synthesis, if one ran                                                                   |
-| `--json`                                     | off                            | Print `{ runId, state }`, or with `--wait` the final run record                                                                                                                  |
+With `--wait` the command returns when every agent has answered, so started as a background command its exit is the
+completion notice; nothing needs polling. A model is the engine's own id, passed as given; an id the engine does not
+know fails that agent within seconds with the engine's error.
+
+| Option                                       | Default                        | Notes                                                                                                                                                                                                                 |
+| -------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-e, --engines`                              | the default engine and `codex` | Comma-separated agents, `engine[:model]` each, or `acp:<preset>` for an ACP agent; an engine may repeat. Each shorthand (`--codex`, `--agy`, `--acp <preset>`, …) adds one agent                                      |
+| `--effort`, `--permission-mode`, `--sandbox` | —                              | The session flags of the same names, for every agent                                                                                                                                                                  |
+| `-s, --synthesize`                           | off                            | Merge the answers in a final pass. It runs only when at least two agents answered                                                                                                                                     |
+| `--agent-timeout`                            | 30                             | Minutes each agent may run. One that runs out is reported as timed out, with what it had written so far                                                                                                               |
+| `--pass-env`                                 | —                              | Let checks see this variable (or `NAME_*`) when they run with a minimal environment; repeatable ([verification.md](./verification.md#the-checks-environment))                                                         |
+| `--check-env`                                | auto                           | `minimal` or `inherit`: the environment checks run with; by default minimal when an agent worked in a sandbox (Codex by default)                                                                                      |
+| `--max-budget`                               | —                              | Spend cap for the whole run in USD                                                                                                                                                                                    |
+| `-c, --check`                                | —                              | A command check, repeatable, run after the fan-out, as for `solve`                                                                                                                                                    |
+| `--contract`                                 | —                              | A contract JSON file; `--check` entries are appended to it                                                                                                                                                            |
+| `--cwd`                                      | current directory              | Project directory                                                                                                                                                                                                     |
+| `-w, --wait`                                 | off                            | Follow the run to the end, then print every answer under a `## <agent>` heading — or the synthesis, if one ran — and the file each is saved in (`~/.claw-orchestrator/wf/<runId>/outputs/<agent>.md`, `synthesis.md`) |
+| `--json`                                     | off                            | Print `{ runId, state }`, or with `--wait` the final run record                                                                                                                                                       |
 
 ## `clawo goal`
 
@@ -275,24 +312,29 @@ clawo goal "<objective>" | --objective-file <file>
            [--cwd <dir>] [--wait] [--json]
 ```
 
-| Option             | Default            | Notes                                                                                                                                                   |
-| ------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--objective-file` | —                  | Read the objective from a file instead of the argument. A goal accepts at most 4,000 characters                                                         |
-| `-e, --engine`     | the default engine | Who runs the goal: `claude`, `codex` (a `codex-app` thread), `agy`, `grok`, `opencode` or `acp` (with `--acp-agent`), or the shorthand of the same name |
-| `-c, --check`      | —                  | A command check, repeatable, run after the goal. Split on whitespace; quote-needing commands go in `--contract`                                         |
-| `--contract`       | —                  | A contract JSON file; `--check` entries are appended to it                                                                                              |
-| `--check-timeout`  | 10                 | Minutes for each `--check` (at least 1). The verifier's node timeout is sized from the checks                                                           |
-| `--launcher`       | —                  | Run the engine under this command, one argv element per flag: `--launcher ./sandbox.sh --launcher task --launcher "0 1"`                                |
-| `-m, --model`      | the engine's own   | Model                                                                                                                                                   |
-| `--effort`         | the engine's own   | Reasoning effort                                                                                                                                        |
-| `--sandbox`        | the engine's own   | The session's sandbox mode (Claude Code has none). With an outer sandbox as the boundary, `danger-full-access`                                          |
-| `--thread`         | —                  | Start on this existing thread (codex thread, claude session, another engine's conversation id): its goal is replaced, its history kept                  |
-| `--token-budget`   | —                  | The goal stops as `budgetLimited` past this                                                                                                             |
-| `--goal-timeout`   | none               | Wall-clock minutes for one goal pass                                                                                                                    |
-| `--max-repairs`    | `1`                | Times a red verdict sends the goal back to the same thread                                                                                              |
-| `--cwd`            | current directory  | Project directory                                                                                                                                       |
-| `-w, --wait`       | off                | Follow the run; exit `0` only if it completes                                                                                                           |
-| `--json`           | off                | Print `{ runId, state }`, or with `--wait` the final run record                                                                                         |
+| Option             | Default                | Notes                                                                                                                                                         |
+| ------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--objective-file` | —                      | Read the objective from a file instead of the argument. A goal accepts at most 4,000 characters                                                               |
+| `-e, --engine`     | the default engine     | Who runs the goal: `claude`, `codex` (a `codex-app` thread), `agy`, `grok`, `opencode` or `acp` (with `--acp-agent`), or the shorthand of the same name       |
+| `-c, --check`      | —                      | A command check, repeatable, run after the goal. Split on whitespace; quote-needing commands go in `--contract`                                               |
+| `--contract`       | —                      | A contract JSON file; `--check` entries are appended to it                                                                                                    |
+| `--check-timeout`  | 10                     | Minutes for each `--check` (at least 1). The verifier's node timeout is sized from the checks                                                                 |
+| `--launcher`       | —                      | Run the engine under this command, one argv element per flag: `--launcher ./sandbox.sh --launcher task --launcher "0 1"`                                      |
+| `-m, --model`      | the engine's own       | Model                                                                                                                                                         |
+| `--effort`         | the engine's own       | Reasoning effort                                                                                                                                              |
+| `--sandbox`        | the engine's own       | The session's sandbox mode (Claude Code has none). With an outer sandbox as the boundary, `danger-full-access`                                                |
+| `--thread`         | —                      | Start on this existing thread (codex thread, claude session, another engine's conversation id): its goal is replaced, its history kept                        |
+| `--token-budget`   | —                      | The goal stops as `budgetLimited` past this                                                                                                                   |
+| `--claude-account` | the configured default | Claude Code: the account, or `auto` for the rotation; at a usage limit the goal moves to the next account and goes on                                         |
+| `--isolate`        | off                    | Work in a git worktree of HEAD, saved to a local branch `clawo/<runId>` when the goal ends; your checkout is not written                                      |
+| `--pass-env`       | —                      | Let checks see this variable (or `NAME_*`) when they run with a minimal environment; repeatable ([verification.md](./verification.md#the-checks-environment)) |
+| `--check-env`      | auto                   | `minimal` or `inherit`: the environment checks run with; by default minimal when an agent worked in a sandbox (Codex by default)                              |
+| `--max-budget`     | —                      | Spend cap for the whole run in USD; the goal stops when it is reached                                                                                         |
+| `--goal-timeout`   | none                   | Wall-clock minutes for one goal pass                                                                                                                          |
+| `--max-repairs`    | `1`                    | Times a red verdict sends the goal back to the same thread                                                                                                    |
+| `--cwd`            | current directory      | Project directory                                                                                                                                             |
+| `-w, --wait`       | off                    | Follow the run; exit `0` only if it completes                                                                                                                 |
+| `--json`           | off                    | Print `{ runId, state }`, or with `--wait` the final run record                                                                                               |
 
 `clawo workflow show <runId>` prints the goal's status, tokens, time, resume
 attempts and thread id while it runs; `clawo workflow steer <runId> "<text>"`
@@ -403,8 +445,19 @@ session through the HTTP surface, which refuses inline configs because those nam
 a binary and its arguments. See [multi-engine.md](./multi-engine.md) for the tiers
 and what a community preset does and does not claim.
 
-## Tools Without a CLI Command
+## `clawo tool`
 
-Tools without a CLI command are reachable through the OpenClaw plugin, the MCP
-server (`clawo-mcp`, see [mcp.md](./mcp.md)), or the `SessionManager` API. See
-[Tools Reference](./tools.md) for full parameter documentation.
+Every plugin tool, by name, with its parameters as JSON — including those with no command of their own
+(`ultrareview_start`, `ultraplan_start`, `council_start`, `session_handoff`, `autoloop_start`, `codex_steer`, …):
+
+```bash
+clawo tool                                   # list them
+clawo tool ultrareview_start '{"cwd":"/path/to/repo","agentCount":4,"engines":["claude","codex"],"focus":"security"}'
+clawo tool ultrareview_status '{"id":"<the id it returned>"}'
+clawo tool session_handoff '{"name":"fix","engine":"codex"}'   # continue session `fix` on Codex
+```
+
+The server runs the tool on its own sessions and runs (`POST /tool/<name>`, the body being the parameters;
+`GET /tool` lists them), and the command prints the tool's result. It exits 1 when the server cannot run the
+tool, or when the tool's result says `ok: false`. Parameters: [Tools Reference](./tools.md). The same tools are also
+served by the MCP server (`clawo-mcp`, see [mcp.md](./mcp.md)) and the OpenClaw plugin.

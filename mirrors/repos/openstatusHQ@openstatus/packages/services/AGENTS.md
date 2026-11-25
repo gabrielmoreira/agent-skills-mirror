@@ -35,7 +35,8 @@ audits in the incident's own workspace as a `system` actor.
   `requireScope(ctx, "<group>:read")`, unless they probe or send, which makes
   them writes whatever the name (`streamMonitorPreview` requires
   `monitors:write`); admin verbs with `requireScope(ctx, "admin")`. Lint
-  checks the group against the folder.
+  checks the group against the folder, and that only destructuring the
+  arguments (`const { ctx } = args;`) comes before the first `requireScope`.
 - **`withTransaction(ctx, async (tx) => …)`** wraps every mutation; it reuses an
   outer transaction if one was threaded through `ctx`, otherwise opens one.
   Inside the block, write through `tx` — never `defaultDb`.
@@ -47,7 +48,10 @@ audits in the incident's own workspace as a `system` actor.
 ## Audit log
 
 `emitAudit(tx, ctx, entry)` runs inside the same transaction as the mutation.
-Fail-closed: a failed audit insert rolls the mutation back.
+Fail-closed: a failed audit insert rolls the mutation back. Lint requires its
+first argument to be a parameter of an enclosing callback or helper (directly
+or destructured from its args) named as the transaction: `tx`, `rtx` or
+`…Tx`.
 
 - Updates pass both `before` (pre-mutation snapshot) and `after` (the
   `.returning()` row); `changed_fields` is diffed automatically and no-op updates
@@ -62,8 +66,10 @@ Fail-closed: a failed audit insert rolls the mutation back.
   `entity-refs.coverage.test.ts` until it is mapped there or listed as not a ref.
 
 A missing `emitAudit` or `requireScope` is a defect, not a style nit. Both are
-lint-enforced; if a verb genuinely needs neither, the inline disable must carry
-a reason.
+lint-enforced for any function that opens a transaction or writes on the client
+itself (`db.insert`, `ctx.db.update`, ...); a write through a `tx` parameter
+belongs to the caller. If a verb genuinely needs neither, the inline disable
+must carry a reason.
 
 ## Scope enforcement
 
@@ -95,8 +101,26 @@ write tools.
 (password, email domain, IP range). It is pure — the transport builds a
 `PageVisitor` — and the status-page proxy imports it, so keep it Edge-safe.
 A verb reachable by visitors takes a `visitor` argument and calls
-`assertPageAccess`; `null` is only for callers that already authorized the
-request inside their own workspace.
+`requirePageAccess` (or `checkPageAccess` to degrade instead of throwing);
+`null` is only for callers that already authorized the request inside their own
+workspace.
+
+A visitor may carry a `PasswordAttemptLimiter`. On a password page these checks
+compare the presented password first, then make one call: a wrong one is
+recorded, a right one is refused while the page and IP are locked. The tRPC
+limiter (`packages/api/src/lib/page-password-rate-limit.ts`) counts distinct
+wrong values per page slug and IP in one budget shared by every entry point, so
+a stale cookie sent by every procedure of a page render costs one. Visitors
+behind one IP share it: ten distinct wrong passwords on one page lock everyone
+on that IP out of that page for the window. It is a no-op without a Redis URL
+and lets attempts through when Redis errors.
+
+`src/public-status-page` holds the reads behind the public status page, one
+verb per tRPC procedure. They take no `ServiceContext` (a visitor has no
+workspace or actor) and return database-backed values; Tinybird series and
+display shaping stay in the router. `get` and `getLight` empty the content of
+a gated page rather than throwing, because a denied visitor still needs the
+chrome.
 
 ## Runtime constraints
 

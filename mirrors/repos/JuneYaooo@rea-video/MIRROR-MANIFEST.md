@@ -64,8 +64,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`skills/rea-video/references/audio.md`](skills/rea-video/references/audio.md) |
 | 4 | ✓ | [`skills/rea-video/references/capsule-cinema.md`](skills/rea-video/references/capsule-cinema.md) |
 | 5 | ✓ | [`skills/rea-video/references/chatcut.md`](skills/rea-video/references/chatcut.md) |
-| 6 | ✓ | [`skills/rea-video/references/diy.md`](skills/rea-video/references/diy.md) |
-| 7 | ✓ | [`skills/rea-video/references/hyperframes.md`](skills/rea-video/references/hyperframes.md) |
+| 6 | ✓ | [`skills/rea-video/references/code-render.md`](skills/rea-video/references/code-render.md) |
+| 7 | ✓ | [`skills/rea-video/references/diy.md`](skills/rea-video/references/diy.md) |
 | 8 | ✓ | [`skills/rea-video/references/materials.md`](skills/rea-video/references/materials.md) |
 | 9 | ✓ | [`skills/rea-video/references/memory.md`](skills/rea-video/references/memory.md) |
 | 10 | ✓ | [`skills/rea-video/references/output-template.md`](skills/rea-video/references/output-template.md) |

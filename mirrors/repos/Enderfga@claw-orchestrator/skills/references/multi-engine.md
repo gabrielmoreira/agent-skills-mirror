@@ -45,7 +45,7 @@ as options (see the notes under [Antigravity](#google-antigravity-engine-agy) an
 
 ### Claude Code (`engine: 'claude'`)
 
-Default engine. Long-running subprocess with streaming JSON I/O. Tested with Claude Code CLI **2.1.330**.
+Default engine. Long-running subprocess with streaming JSON I/O. Tested with Claude Code CLI **2.1.331**.
 
 - Persistent multi-turn conversations
 - Real-time streaming (text, tool_use, tool_result, system events)
@@ -160,12 +160,14 @@ continues under another account by its own session id. Accounts are listed in
   same conversation, at most once per account. It also moves before a turn once any of the account's
   usage windows has reached `switchAt`, as reported by the CLI after every turn. A refused account is
   skipped until its window resets, and the server shares this across its sessions. An account outside
-  `rotation` never moves. A session started with `noSessionPersistence` keeps no transcript to
+  `rotation` never moves. A Claude Code goal (`clawo goal --claude-account auto`, `claudeAccount` on a goal
+  node) moves the same way when the account refuses one of its turns, and goes on at once instead of waiting
+  for the limit to reset. A session started with `noSessionPersistence` keeps no transcript to
   resume, so it does not move either: its turn fails with the limit.
 
 ### OpenAI Codex (`engine: 'codex'`)
 
-Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested with `codex` CLI **0.171.0**.
+Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested with `codex` CLI **0.172.0**.
 
 - Non-interactive execution via `codex exec --sandbox workspace-write --skip-git-repo-check --json`
 - Real `usage` from the `turn.completed` JSON event (input, output, cached, reasoning tokens). **These are cumulative over the thread, not per turn**, so they replace the session totals rather than being added to them; subtracting consecutive values gives one turn's prompt
@@ -208,7 +210,7 @@ await manager.startSession({
 
 ### OpenAI Codex App-Server (`engine: 'codex-app'`)
 
-Wraps `codex app-server --listen stdio:// --enable goals` as a long-running JSON-RPC subprocess. **Required for `/goal` long-horizon objective support** — Codex's exec subcommand has no goal surface. Tested with `codex` CLI **0.171.0**.
+Wraps `codex app-server --listen stdio:// --enable goals` as a long-running JSON-RPC subprocess. **Required for `/goal` long-horizon objective support** — Codex's exec subcommand has no goal surface. Tested with `codex` CLI **0.172.0**.
 
 - Long-running subprocess; one `codex app-server` per session
 - JSON-RPC 2.0 over stdio with v2 protocol method names (`initialize`, `thread/start`, `turn/start`, ...)
@@ -248,7 +250,7 @@ await manager.codexGoal('codex-goal-task', { action: 'set', objective: 'build a 
 
 Wraps Google's **Antigravity CLI** (`agy`) — the successor to Gemini CLI (consumer
 Gemini CLI tiers stopped serving 2026-06-18). Each `send()` spawns a new process
-in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.13**.
+in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.16**.
 
 - One-shot execution per message (no persistent subprocess)
 - **Structured output and real usage** — `--output-format stream-json` emits an
@@ -293,8 +295,17 @@ in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.13
   - `default`, `manual` and `dontAsk` → `--sandbox` (terminal-restricted) in agy's
     Default mode (`"agentMode": ""` merged into `--settings`). A headless run cannot
     ask, so every tool call that needs permission is refused;
-  - `acceptEdits` → `--mode accept-edits`, `auto` → `--mode auto`, `plan` → `--mode plan`;
-  - `sandboxMode: 'read-only'` → `--mode plan` (takes precedence).
+  - `acceptEdits` → `--mode accept-edits`, `auto` → `--mode auto`, `plan` → `--mode plan`.
+    Auto mode is agy's own policy and widens with agy releases: since 1.5.14 it reads
+    files outside the workspace without asking, and since 1.5.16 it also creates and
+    edits them when the file is inside a version-controlled repository or the change
+    only adds content;
+  - `sandboxMode: 'read-only'` → `--mode plan` (takes precedence). Plan mode refuses shell commands and edits, and
+    a headless agy turn whose tool is refused ends with no reply (measured on 1.5.16). So every read-only turn tells
+    the agent to read with its file tools, and a turn a refused tool ended empty is continued in the same
+    conversation, at most twice within the turn's timeout, naming the refused tool. Allowing commands instead is not
+    read-only: an allow rule such as `command(*)` also approves a command's request to run outside agy's terminal
+    sandbox, which then wrote to the workspace, the home directory and git (measured).
 
   Since agy reads only the last `--settings` it is given, the Default mode is merged
   into the session's own `settings`, which must then be a JSON object, inline or in a
@@ -304,6 +315,10 @@ in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.13
   `--mode plan` when its preserved conversation is resumed.
 
 - `settings` is passed as `--settings`: settings.json keys as inline JSON or a file path, for this run only. agy refuses a key it does not know.
+- `autoCompactWindow` → the `AGY_CLI_AUTO_COMPACT_OVERRIDE` environment variable (agy 1.5.15+): the token count
+  at which agy compacts the conversation, at least 100000; `auto` leaves agy's own threshold. Measured on 1.5.16 in
+  print mode: a window of 110000 compacted a conversation of two 65K-token messages on the second turn, and a
+  window smaller than the message failed the turn.
 - Session options passed on every turn (each turn is a new process):
   - `jsonSchema` → `--json-schema`. agy enforces it on the turn's final result,
     returning the JSON as the reply text and the parsed value as `structured_output`
@@ -504,7 +519,7 @@ await manager.startSession({
 
 ### OpenCode (`engine: 'opencode'`)
 
-Wraps the [OpenCode](https://github.com/anomalyco/opencode) CLI with `run --format json`. Each `send()` spawns a new process. Tested with `opencode` **1.19.6** and OpenCode 2 **2.3.2**; the session reads `opencode --version` once at start and drives either line (see [OpenCode 2](#opencode-2) for what differs).
+Wraps the [OpenCode](https://github.com/anomalyco/opencode) CLI with `run --format json`. Each `send()` spawns a new process. Tested with `opencode` **1.19.6** and OpenCode 2 **2.4.1**; the session reads `opencode --version` once at start and drives either line (see [OpenCode 2](#opencode-2) for what differs).
 
 - Conversation continuity: the session id from the event envelope is captured and passed back as `--session <id>` on later sends, so the model sees prior turns. `--continue` is deliberately not used: it means "the last session on this machine", which collides between concurrent sessions.
 - NDJSON event stream with envelope `{ type, timestamp, sessionID, ... }`
@@ -531,7 +546,7 @@ Wraps the [OpenCode](https://github.com/anomalyco/opencode) CLI with `run --form
   - OpenCode's built-in `plan` agent is not used, because it permits both `bash` and `edit`
   - if the `clawo-readonly` agent fails to load, the turn is killed when 1.x warns that it is falling back to the default agent (before the prompt is sent) and refused, rather than run with write access
   - to test a change to this config, use adversarial prompts that include asking the agent to delegate; `opencode agent list` shows compiled rules that look the same for a safe and an unsafe agent
-- Install OpenCode 2 with `curl -fsSL https://opencode.ai/v2/install | bash`, or OpenCode 1.x with `npm install -g opencode-ai` or `brew install anomalyco/tap/opencode`. Auth via `opencode auth login` **or** any provider env var (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, etc.) — opencode picks up either path
+- Install OpenCode 2 with `npm install -g @opencode/cli` (the package its installer, `curl -fsSL https://opencode.ai/v2/install | bash`, downloads), or OpenCode 1.x with `npm install -g opencode-ai`. Both provide `opencode`; uninstall one before installing the other. OpenCode 2 keeps the session database in the same place and migrates a V1 database in place on first start. Auth via `opencode auth login` **or** any provider env var (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, etc.) — opencode picks up either path
 - The `0.0.0-beta-N` builds that preceded OpenCode 2's first release (from `opencode upgrade --major` and the `@opencode-ai/cli` npm package) are refused at session start: they send no `step_finish`, so a turn has no tokens and no cost. If the version cannot be read, the session starts as OpenCode 1.x
 - Binary: `opencode` (set `OPENCODE_BIN` env var to override). **Windows:** the npm `.cmd` shim launches through `src/engine-spawn.ts` (cross-spawn), as for codex above.
 

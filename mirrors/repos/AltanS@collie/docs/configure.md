@@ -347,9 +347,11 @@ When Collie sees it there right after the key, the receipt says so, for example 
 message is back in the agent as a draft." In Chat the message moves to a **Back in the box** card.
 Messages that came back together share one card.
 
-The card has two buttons, and both read the box again first. **Send** sends the draft only when the
+The card has three buttons, and each reads the box again first. **Send** sends the draft only when the
 turn is idle and the box holds exactly that text. **Discard** empties the box only when it still
-holds that text; if you changed it, Discard removes the card and presses nothing. While the draft
+holds that text; if you changed it, Discard removes the card and presses nothing. **Edit** empties the
+agent's box the way Discard does, and only then puts the card's text into Collie's message box, above
+any text you had typed there, so you can change it before you send it. While the draft
 stands, a new message is refused, and the refusal points you to the card.
 
 Collie refuses before it presses when pressing could do harm:
@@ -1496,7 +1498,7 @@ The dashboard follows the same switch, from 900 pixels wide. The Spaces stand si
 columns 384 pixels wide, as many as fit (two at 900 pixels, three at 1280, four at 1920, six at most).
 The tab bar at the foot is gone. A header spans the window, at the height of a pane's top strip, and
 the views are a control in it: Crew when you have a crew, Dashboard, Files, and then your tricks'
-items. The Hill is a button beside Actions, and **New** is the last button of the row with the counts
+items. Asks is a button beside Actions, and **New** is the last button of the row with the counts
 and the filters, a row that stays in view while you scroll. A band at the top repeats every session that
 needs you or finished unseen, as a card with its question. A session in the band also keeps its row
 in its Space, so nothing moves out of place. The band closes when nothing waits, and the
@@ -1522,6 +1524,8 @@ The layout has three parts.
   (right-click with a mouse) to **Rename** it or **Close tab**, as on the phone. Closing the tab you
   work in moves you to a pane of the tab beside it. The Actions button opens [Actions](sessions.md#actions).
   Two arrow buttons, or a vertical swipe, move to the space above or below.
+  The name is a button: it opens the dashboard at this space, with its column in view and the focus on its
+  first row, and `prefix+o` does the same.
 
 Each pane has a width: **1/2**, **4/5** or **Full** of the row. A pane is never narrower than 440
 pixels, so a width that would make it narrower is not offered. When the row cannot hold two panes at
@@ -1629,6 +1633,15 @@ the card's **Send now** button sends the whole queue to the running turn at once
 offers it, because the button presses Ctrl+Enter, the key that agent defines for this. The button is
 hidden on a read-only device and on a saved copy.
 
+On Claude Code the same card also has an **Edit** button, left of **Send now**. It takes all the
+waiting messages out of the agent's queue and puts them into Collie's message box, in the order they
+waited, above any text you had already typed there. Change them and send them as a new message.
+Collie presses Up, Claude Code's own key for this, once, and reads the session log to check that the
+queue came back. When a message went out in that moment, Collie says "It already went out." and
+types nothing. When it cannot tell, it says "The text may have reached the agent. Read the chat." A
+message with a picture or a pasted block cannot come back whole, so Edit refuses it and presses
+nothing. Edit is hidden where Send now is hidden, and needs no setting.
+
 Most other agents, OMP and pi among them, write nothing about a queued message into their log until
 the turn ends. For them Chat draws the messages Collie itself queued on the same **Waiting to send**
 card, until the agent's log shows each as a prompt. That card has no button. Collie cannot take a
@@ -1646,7 +1659,9 @@ The **Short form of long replies** switch, in the pane's Display sheet and in **
 hold on the block opens the same sheet at once. The **⋯** hides again after 4 seconds or on a tap elsewhere.
 
 On a phone a Chat block does not select text, so that the hold always opens the sheet. To select part of a
-block, choose **Select text** in its sheet, then hold the text. A tap outside the block ends it. On a desktop the
+block, choose **Select text** in its sheet. A second sheet opens with the block's text, where the system's own
+selection works. Its **Copy all** button copies the whole text. **Copy text** and every Copy button in Chat
+flash the text they copied for a moment. On a desktop the
 **⋯** shows while the pointer is over the block, and a right click opens the sheet at once. A pinned block
 carries a small pin mark. A pin is a
 copy: the machine that owns the pane keeps the text in a file under its state folder, one file for each

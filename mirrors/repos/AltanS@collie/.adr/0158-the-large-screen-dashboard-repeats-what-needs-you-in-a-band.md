@@ -31,7 +31,7 @@ position. This record states the exception exactly, so it does not grow into a s
    sideways and Off at any width, the dashboard is the phone's list, unchanged. Crew and Files keep the
    phone's column, centred under the wide header.
 2. **The grid.** Spaces stand in fixed 384px columns, 24px apart, wrapping in rows, in the list's own
-   order (machine, Space number, tab number). The number of columns is the width of the scroller, measured,
+   order (machine, Space number, tab place: a tab's place is its position in the multiplexer's own tab list, so a tab moved in Herdr moves here too, while its creation number stays). The number of columns is the width of the scroller, measured,
    and nothing else (`spaceColumns`, at most six); no status or count can move a Space to another column.
    There is no sidebar. The header, the tab bar and the New button are as wide as the grid and its 24px
    gutters.
@@ -94,6 +94,10 @@ was opened from (the nav trail), else up to the Dashboard. `/settings` replaces 
 waits, else Appearance. Machines stays a page of its own, and its row leaves Settings. Files:
 `web/src/components/settings-shell.tsx`, `web/src/components/settings-page.tsx`, `web/src/hooks/use-settings-rows.ts`,
 `web/e2e/settings-wide.spec.ts`.
+
+## Addendum — 2026-11-23: the parts under the grid are centred
+
+By the operator's word of 2026-11-23 ("this needs to be centered on desktop"), the parts under the grid on the Dashboard (Launch, the Spaces navigator, Programs, the Tricks Space, and the footer lines: the crew line, the update line, the build stamp) stand in one Space's width centred in the window, on one centre line, and no longer on the grid's left edge; the grid keeps its place, and the Files view keeps its own column. Files: `web/src/routes/home.tsx`, `web/e2e/wide-under-grid.spec.ts`.
 
 ## Addenda moved to ADR 0173
 

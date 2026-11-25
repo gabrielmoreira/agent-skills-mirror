@@ -58,14 +58,138 @@ Add `--dry-run` to print the per-file classification and exemption report withou
 The run opens with a one-line summary that separates what was actually checked from what was exempted or skipped, so a green run cannot quietly overstate itself:
 
 ```text
-Summary: 96 validated (1 code compiled), 328 exempt (154 bash, 70 code-fragment, 58 bad, 33 skip, 13 not-validated), 32 skipped-no-toolchain, 0 failed.
+Summary: 158 validated (54 code compiled), 392 exempt (181 bash, 80 code-fragment, 66 bad, 43 skip, 22 not-validated), 0 skipped-no-toolchain, 0 failed.
 ```
 
 SDK code blocks are classified into complete versus fragment, and only complete blocks are compiled.
-Most code blocks in `skills/` are intentional fragments — import snippets, method bodies, and elided examples — so compiling every block would be wrong; a Go block is complete only when it declares a top-level `package`, and the other languages use conservative heuristics that bias to fragment.
-Complete Go blocks compile against a pinned OpenTelemetry Go SDK dependency set (`OTEL_GO_CORE_VERSION` and `OTEL_GO_LOG_VERSION` in [`versions.env`](./versions.env)) via the host `go` toolchain; when `go` is absent that compile reports `skipped-no-toolchain` rather than passing silently.
-Complete blocks in other languages report `skipped-no-toolchain` too, naming the language, because their fixture-image compilers are a follow-up.
+Most code blocks in `skills/` are intentional fragments — import snippets, method bodies, and elided examples — so compiling every block would be wrong; a Go block is complete only when it declares a top-level `package`, a Rust block only when its first line is a `// src/<path>.rs` comment or it declares `fn main`, a JavaScript or TypeScript block only when it has a top-level `import` or `require` or its first line is a `// <path>` comment naming a script file, a Python block only when it has a top-level `import`, `from`, `def`, or `class` line or its first line is a `# <path>.py` comment, a Java block only when it declares a top-level type (`class`, `interface`, `enum`, `record`, or `@interface` at column 0) or its first line is a `// src/main/java/<path>.java` comment, a C# block only when it declares a `namespace` or a top-level type at column 0 or its first line is a `// <path>.cs` comment, a Ruby block only when its first line is a `# <path>.rb` comment or it has a `require` of a library at column 0, a PHP block only when it opens with `<?php`, names its file with a `// <path>.php` comment, or has a top-level namespaced `use` statement, a Scala block only when its first line is a `// src/main/scala/<path>.scala` comment, it declares a top-level `@main def`, or it pairs a top-level `package` or `import` with a top-level `object`, `class`, `trait`, or `enum`, and the other languages use conservative heuristics that bias to fragment.
+Complete Go, Rust, JavaScript, TypeScript, Python, Java, C#, Ruby, PHP, and Scala blocks are checked inside a container, as described in the next section; no language compiles with a host toolchain.
+Complete blocks in every other language report `skipped-no-toolchain`, naming the language, until a container plug-in is wired for it.
 Fragments are reported in the `code-fragment` category and exempted from compilation, never silently dropped.
+
+### Compiling code in containers
+
+A language with a container plug-in (`ContainerLanguage` in [`examples/container.go`](./examples/container.go)) compiles in the image of its eval fixture: the image on the `FROM <image> AS build` line of the fixture Dockerfile, or the only `FROM` line of a single-stage one, so examples and evals share 1 toolchain pin.
+The validator assembles 1 project per rule file from that file's complete blocks and runs 1 container for it in 2 phases: a dependency fetch with network access, then the compile check with `--network none`, so third-party build scripts and macros never reach the network.
+The package cache is a host directory under `agent-skills-evals-containers` in the user cache directory (override it with `EVAL_CONTAINER_CACHE_DIR`), and `go run ./cmd/validate-examples --container-cache-key` prints the CI cache key for it: the compile images plus a hash of the generated manifests.
+Languages whose rule files carry no dependency manifest check against a pinned package set under [`examples/containers/<language>/`](./examples/containers), which Dependabot bumps.
+
+| Language | Fence tags | Fixture image | Dependencies | Check |
+| --- | --- | --- | --- | --- |
+| Rust | `rust` | `rust-service` | the rule file's `toml` blocks | `cargo check --offline` |
+| JavaScript and TypeScript | `javascript`, `typescript` | `nodejs-service` | [`examples/containers/javascript/`](./examples/containers/javascript) | `tsc --noEmit` |
+| Python | `python` | `python-service` | [`examples/containers/python/`](./examples/containers/python) | `mypy` |
+| Java | `java` | `java-service` | [`examples/containers/java/`](./examples/containers/java) | `mvn --offline compile` |
+| Go | `go` | `go-service` | `OTEL_GO_CORE_VERSION` and `OTEL_GO_LOG_VERSION` in [`versions.env`](./versions.env) | `go build` and `go vet` |
+| C# | `csharp` | `dotnet-service` | [`examples/containers/csharp/`](./examples/containers/csharp) | `dotnet build --no-restore` |
+| Ruby | `ruby` | `ruby-service` | [`examples/containers/ruby/`](./examples/containers/ruby) | `ruby -wc` plus require, constant, and method checks |
+| PHP | `php` | `php-service` | [`examples/containers/php/`](./examples/containers/php) | `php -l` and PHPStan level 2 |
+| Scala | `scala` | `scala-service` | [`examples/containers/scala/`](./examples/containers/scala) | `sbt compile`, offline |
+
+#### Rust
+
+A Rust rule file becomes 1 crate checked with `cargo fetch`, then `cargo check --offline`:
+
+1. A block whose first line is `// src/<path>.rs` is written to that path, and any other complete block (one declaring `fn main`) to `src/main.rs`.
+2. Every `toml` block of the file feeds `Cargo.toml`: lines before any table header and the `[dependencies]`, `[dev-dependencies]`, and `[build-dependencies]` bodies merge per table, other tables such as `[[bin]]` are copied verbatim, and a `[package]` table replaces the generated one (edition 2024).
+3. A dependency declared twice with different specifications, or 2 blocks naming the same path, fail the file's blocks.
+4. A top-level `src/<name>.rs` module the crate root does not declare is declared automatically, so every written block is checked.
+5. Compiler errors are reported on the block they occur in, at the rule-file line; the other blocks of the crate fail with a pointer to it.
+
+Annotate a `toml` block that is not `Cargo.toml` content with `<!-- eval:skip -->`.
+
+#### JavaScript and TypeScript
+
+The JavaScript and TypeScript blocks of a rule file become 1 project, installed with `npm install --ignore-scripts`, then type-checked with `tsc --noEmit` and `checkJs` at non-strict settings:
+
+1. A block whose first line is a `// <path>` comment naming a `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, or `.tsx` file is written to that path, and any other complete block to `examples/block_<line>.<ext>`, with a `.jsx` or `.tsx` extension when it contains JSX.
+2. The path alias `@/*` resolves to `src/*`, the Next.js default, so name the file of an imported helper with a `// src/<path>.ts` first line.
+3. Imports resolve only against the pinned packages; add a package an example needs to [`examples/containers/javascript/package.json`](./examples/containers/javascript/package.json) and regenerate `package-lock.json` with `npm install --package-lock-only` in the `nodejs-service` image.
+4. Names a block uses without defining them, such as `app` or `orderId`, are ignored (TS2304 and TS2552); every other diagnostic fails the block, at the rule-file line.
+
+#### Python
+
+The Python blocks of a rule file become 1 project, installed into a virtual environment with `pip install --only-binary=:all:`, then type-checked with `mypy` at default settings plus `check_untyped_defs`:
+
+1. A block whose first line is a `# <path>.py` comment, with every path segment a Python identifier, is written to that path, and any other complete block to `examples/block_<line>.py`.
+2. Module names follow the path, so another block imports `# app/telemetry.py` as `app.telemetry`.
+3. Imports resolve only against the standard library and the pinned packages; add a package an example needs to [`examples/containers/python/requirements.txt`](./examples/containers/python/requirements.txt), with its transitive dependencies resolved by `pip install --only-binary=:all:` and `pip freeze` in the `python-service` image.
+4. Names a block uses without defining them, such as `app` or `order`, are ignored (the `name-defined` error code is disabled); every other diagnostic fails the block, at the rule-file line.
+
+#### Java
+
+The Java blocks of a rule file become 1 Maven project, whose dependencies and plugins are fetched with `mvn dependency:go-offline`, then compiled with `mvn --offline compile` for Java 21:
+
+1. A block whose first line is a `// src/main/java/<path>.java` comment is written to that path, and any other complete block to `src/main/java/<package path>/<Type>.java`, where the package path comes from its `package` declaration and `<Type>` is its `public` top-level type, or its first top-level type when none is `public`.
+2. 2 blocks that resolve to the same path fail the file's blocks; give one a distinct `// src/main/java/<path>.java` first line, or declare a different type.
+3. Imports resolve only against the JDK and the pinned dependencies; add an artifact an example imports to [`examples/containers/java/pom.xml`](./examples/containers/java/pom.xml) at its latest release.
+4. Every `javac` error fails the block it occurs in, at the rule-file line, undefined names included: a complete block declares or imports every type, field, and method it uses, so declare stand-ins such as a `record Order(...)` for application types.
+5. No plugin or annotation processor runs in the network phase; the Maven local repository is the cached package directory.
+
+`xml` blocks are not merged into `pom.xml`; the pinned project is the only build configuration.
+
+#### Go
+
+The Go blocks of a rule file become 1 module, resolved with `go mod tidy`, then checked with `go build ./...` and `go vet ./...` under `GOPROXY=off` and `GOTOOLCHAIN=local`:
+
+1. A block whose first line is a `// <path>.go` comment naming a relative path is written to that path, and any other complete block (one declaring a top-level `package`) to `examples/block_<line>/main.go`, so 2 `package main` blocks of 1 rule file never share a directory.
+2. Blocks that name files in the same directory form 1 package and must declare the same package name; 2 blocks naming the same path fail the file's blocks.
+3. The generated `go.mod` requires the OpenTelemetry Go modules at `OTEL_GO_CORE_VERSION` and `OTEL_GO_LOG_VERSION` from [`versions.env`](./versions.env); `go mod tidy` resolves any other import to its latest version in the network phase.
+4. A pinned module whose `go` directive is newer than the Go of the `go-service` build image fails the network phase with `requires go >= <version>`; bump the fixture's `FROM golang:<version> AS build` line, never `GOTOOLCHAIN`.
+5. Compiler and vet errors are reported on the block they occur in, at the rule-file line; the other blocks of the module fail with a pointer to it.
+
+The module cache (`GOMODCACHE`) is the CI-cached `packages` directory, and the build cache (`GOCACHE`) stays local.
+
+#### C#
+
+The C# blocks of a rule file become 1 project, restored with `dotnet restore`, then compiled with `dotnet build --no-restore` against the pinned [`Examples.csproj`](./examples/containers/csharp/Examples.csproj), which mirrors the `dotnet-service` fixture: the Web SDK, `net8.0`, and nullable and implicit usings enabled.
+
+1. A block whose first line is a `// <path>.cs` comment is written to that path, and any other complete block (one declaring a `namespace` or a top-level type) to `examples/Block<line>.cs`.
+2. Only a block written to `Program.cs` may hold top-level statements, and that file makes the project an executable; without it the project is a library, so top-level statements elsewhere fail with CS8805 or CS8802.
+3. All blocks of the rule file share 1 assembly, so every name a block uses must be declared in that block, in another complete block of the file, or in the pinned packages; declare each type once per rule file.
+4. Packages resolve only against the pinned set; add a package an example needs to `Examples.csproj` at its latest version, resolved with `dotnet add package <id>` in the `dotnet-service` build image.
+5. Compiler errors are reported on the block they occur in, at the rule-file line, and the other blocks of the project fail with a pointer to it; warnings never fail a block.
+
+The container runs as the host user, so the plug-in mounts a generated `/etc/passwd` naming that user: without an entry, the .NET runtime cannot create the named mutex NuGet takes on every `dotnet` command.
+
+#### Ruby
+
+The Ruby blocks of a rule file become 1 project whose gems are downloaded as `.gem` files with network access, then installed with `bundle install --local` and checked by [`examples/containers/ruby/check.rb`](./examples/containers/ruby/check.rb) with `--network none`, so native extensions build offline.
+Ruby has no standard type checker, and the check never executes example code:
+
+1. A block whose first line is a `# <path>.rb` comment is written to that path, and any other complete block to `examples/block_<line>.rb`.
+2. `ruby -wc` parses every file; a syntax error fails the block, and warnings are printed but do not fail it.
+3. Every top-level `require '<library>'` with a literal argument must load against the pinned [`examples/containers/ruby/Gemfile`](./examples/containers/ruby/Gemfile) or the standard library; requiring runs library code, never example code.
+4. Every constant path whose root a required library defines, such as `OpenTelemetry::Trace::Status`, must resolve, and every method called on it, such as `OpenTelemetry::Trace::Status.error(...)`, must exist and accept the call's positional and keyword arguments, unless the file guards the call with `<Constant>.respond_to?(:<method>)`.
+5. Names rooted elsewhere, such as `order`, `logger`, `Rails`, or a class the block defines, are not checked, and neither are methods called on local variables or block parameters, such as `c.use_all` in `OpenTelemetry::SDK.configure do |c|`.
+
+Add a gem an example requires to the `Gemfile` with an exact version and regenerate `Gemfile.lock` with `bundle lock --add-platform ruby x86_64-linux aarch64-linux` in the `ruby-service` image.
+RBS and Steep were not adopted: the OpenTelemetry gems ship no type signatures, so a type checker would only add failures on the application state that examples leave undefined.
+
+#### PHP
+
+The PHP blocks of a rule file become 1 project, installed with `composer install --no-scripts --no-plugins`, then linted with `php -l` and analysed with PHPStan at level 2; no example code runs:
+
+1. A block whose first line, or whose line after a bare `<?php` line, is a `// <path>.php` comment is written to that path, and any other complete block to `examples/block_<line>.php`.
+2. A block without a `<?php` tag gets `<?php ` prepended on its first line, so reported lines stay the block's.
+3. The `php-service` image has no Composer, so the fetch phase runs in the image the fixture Dockerfile copies its `composer` binary from (`COPY --from=<image>`); the check runs in the fixture image.
+4. Imports resolve only against the pinned packages; add a package an example needs to [`examples/containers/php/composer.json`](./examples/containers/php/composer.json) with an exact version and regenerate `composer.lock` with `composer update --lock --no-scripts --no-plugins` in that Composer image.
+5. Level 2 reports unknown classes, functions, constants, methods, and properties without type checks; undefined variables such as `$order` (`variable.undefined`) and unqualified functions an example calls without defining them, such as `saveOrder()` (`function.notFound`), are ignored, and every other error fails the block, at the rule-file line.
+
+#### Scala
+
+The Scala blocks of a rule file become 1 sbt build in the `scala-service` image (the fixture's Scala and sbt versions), resolved with `sbt update`, then compiled with `sbt compile` offline:
+
+1. A block whose first line is `// src/main/scala/<path>.scala` is written to that path in the root project, and such blocks may reference each other.
+2. Any other complete block is written to `examples/block_<line>/src/main/scala/Example.scala`, in a subproject of its own, so 2 standalone blocks may both declare `object OrderService`.
+3. Imports resolve only against the libraries pinned in [`examples/containers/scala/build.sbt`](./examples/containers/scala/build.sbt); add a library an example needs there at its latest Maven Central release, resolved inside the `scala-service` image.
+4. `Not found` errors (E006) for names a block uses without defining them, such as `Order`, `saveOrder`, or `logger`, are ignored unless they occur on an `import` line; every other compiler error fails the block, at the rule-file line.
+5. sbt build definitions, such as a block starting with `// build.sbt`, are fragments and are not compiled.
+
+Dependabot has no sbt ecosystem, so bump the Scala pins by hand.
+
+Without Docker, the fixture Dockerfile, or the image, complete blocks of container languages report `skipped-no-toolchain` locally.
+CI fails closed instead: the `validate-examples` job passes `--require-containers` (or set `EVAL_REQUIRE_CONTAINERS=1`), which makes any of those a failure.
 
 `dockerfile` blocks are linted for the `ENV` and `LABEL` `name=value` contract: the legacy space-separated form fails validation because the classic (non-BuildKit) Docker builder rejects values containing spaces at parse time ([issue #120](https://github.com/dash0hq/agent-skills/issues/120)).
 The same check gates every scenario's fixture workspace before `docker build`, so an agent-written Dockerfile using the legacy form fails the attempt even on BuildKit-backed hosts that would accept it.
@@ -115,11 +239,12 @@ Add an entry with the scenario ID, the date, and a link to the tracking issue; r
   The pull-request gate has no dropdown and always uses the pin.
 - `OTELCOL_CONTRIB_VERSION` — the `otelcol-contrib` version used by example validation and the Collector scenarios.
 - `OTELCOL_CONTRIB_SHA256_LINUX_AMD64`, `OTELCOL_CONTRIB_SHA256_LINUX_ARM64`, and `OTELCOL_CONTRIB_SHA256_DARWIN_ARM64` — SHA-256 checksums of the release archives, copied from the `opentelemetry-collector-releases_otelcol-contrib_checksums.txt` asset on the matching [opentelemetry-collector-releases](https://github.com/open-telemetry/opentelemetry-collector-releases/releases) release.
-- `OTEL_GO_CORE_VERSION` — the version of the stable OpenTelemetry Go modules (`go.opentelemetry.io/otel` and friends) used to compile complete Go SDK code blocks.
+- `OTEL_GO_CORE_VERSION` — the version of the stable OpenTelemetry Go modules (`go.opentelemetry.io/otel` and friends) used to compile complete Go SDK code blocks in the `go-service` build image; its `go` directive must not exceed that image's Go version.
 - `OTEL_GO_LOG_VERSION` — the version of the pre-release OpenTelemetry Go log modules (`go.opentelemetry.io/otel/log` and the log exporters), which track a separate v0.x line.
 
 Bump pins only through a PR: `evals/custom/versions.env` is a full-matrix trigger in the registry, so the PR runs every scenario (requirement R19) and behavior drift surfaces before merge.
 When bumping `OTELCOL_CONTRIB_VERSION`, update all 3 checksum keys from the new release's checksums file in the same PR.
+The images that compile container-language examples are not pinned here: they come from the `FROM <image> AS build` line of each fixture Dockerfile, so bumping a fixture's build image also bumps the compiler for that language's examples.
 
 ## AWS Lambda scenarios
 

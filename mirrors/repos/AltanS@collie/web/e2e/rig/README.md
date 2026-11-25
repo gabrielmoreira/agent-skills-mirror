@@ -13,8 +13,8 @@ Tier 1's config ignores `e2e/rig/`.
 
 The leg is a gate. It runs in these places:
 
-- **Before every release tag**, on the release head. All forty-eight cases pass on the first tap:
-  thirty-nine on the solo leg (three harnesses with five cases each, fourteen walky talky cases, case 22, case 25, case 26, case 28, case 29, the four space cases 30 to 33, and Deliver now, case 36) and
+- **Before every release tag**, on the release head. All fifty cases pass on the first tap:
+  forty-one on the solo leg (three harnesses with five cases each, fourteen walky talky cases, case 22, case 25, case 26, case 28, case 29, the four space cases 30 to 33, Deliver now, case 36, Edit on a waiting message, case 37, and the reminder of open asks, case 38) and
   nine on the crew leg (below). A case that fails, or is not reached, holds the tag.
 - **Before every release tag**, patch tags included, also on herdr-core (M79, "On herdr-core" below):
   the solo leg with `make browser-leg DIR=... MUX=herdr-core` (replay, about 30 minutes), and the crew
@@ -29,11 +29,11 @@ The leg is a gate. It runs in these places:
 
 One solo run costs about 11 minutes. Claude Code, pi and omp replay recorded model streams ("Replay"
 below), so a run on recordings sends nothing to OpenRouter or Anthropic and spends no Claude turn. A run
-on a new Claude Code version runs Claude live once and records it, about 24 Claude Haiku turns on the
-subscription for the solo leg and 6 for the crew leg. A run on a new pi or omp version runs that harness live once and records it: the first
+on a new Claude Code version runs Claude live once and records it, 32 Claude turns on the
+subscription for the solo leg (27 on Haiku, 5 on Sonnet for case 38) and 6 for the crew leg. A run on a new pi or omp version runs that harness live once and records it: the first
 recording run (2026-10-26, pi 1.3.0, omp 18.6.1) sent 44 requests to OpenRouter Haiku 4.5, 21 for pi and
 23 for omp (a few cents). The crew leg adds about 4 minutes, 6 Claude turns
-and 4 pi turns, and the nightly run does both and then the core leg (about 30 more minutes). The turn cap is 20 per harness. "Cost of one run" below
+and 4 pi turns, and the nightly run does both and then the core leg (about 30 more minutes). The turn cap is 35 per harness. "Cost of one run" below
 has the detail.
 
 ### The nightly runner
@@ -152,6 +152,8 @@ last column names. Cases 12 to 15, 19 to 21, 34 and 35 run on the crew leg only 
 | 34 | Crew leg. The border across the crew. A throwaway Claude on the lead sends `here`. A named space is one space on every machine, so the receipts name Claude's pane on the lead and pi's pane on the member (the member's pane is in the space of the same name), not the sender. The member's own receipt for pi says `in`. A draft in each box holds the message, the lead's hold is taken back, and pi's draft is left alone. No model turn | claude (lead), pi (member) | `walky-crew.spec.ts` |
 | 35 | Crew leg. An unnamed space on the member. A second pi on the member is in a space with no name of its own, so it never joins a space elsewhere. `here` from the same sender does not name it, a message to its address is refused `outside your space` by the member (which owns the pane and counts the refusal), and nothing is typed into it. No model turn | claude (lead), pi (member) | `walky-crew.spec.ts` |
 | 36 | Deliver now (M99 spec 05). A draft in the session pane's box holds an operator message (`accepted`, `draft present`). The phone opens with its clock installed and moves it past the mark's grace (`WALKY_MARK_GRACE_MS`, `web/src/lib/walky-grace.ts`), so no case sleeps 20 seconds; the mark must not show before. On the data run (`COLLIE_RIG_DATA=1`) the pane read says `linked`, the mark carries Deliver now, one tap ends the receipt `delivered` with `overDraft`, its send typed no key, the note "Message delivered. Your text stays here." shows, the draft is still in the box after the turn, and a second ask answers `repeat`. One Claude turn. On the default run the pane is not linked, the mark has no Deliver now, and the message is dropped by the route with the draft untouched. No model turn | claude | `walky.spec.ts` |
+| 37 | Edit a waiting message (ADR 0122, the 2026-11-22 addendum). A long numbered list streams (150 items). A send from the composer while it runs goes into Claude's own queue (`sent` + `queued`), and the Chat's "Waiting to send" card shows it with Edit. One tap on Edit posts one `POST /api/pane/:id/dequeue`: the receipt says `taken`, the composer holds the text, the card goes and Claude's box reads empty. The person changes one word and sends it after the list: Claude answers the changed text, it is in the log once, and the first text never became a prompt. Two model turns. Written on 2026-11-22 and not run yet: its first run is live and records it | claude | `queue-edit.spec.ts` |
+| 38 | The reminder of open asks (.adr/0178), with real Claude Code and the real hook. A Claude session of its own (`harnesses.ts` `asks`: the folder `claude-asks`, Sonnet, and the hooks `collie hooks install claude` writes, made by the installer's own merge `installDocument` with the rig's `collie` shim, on Herdr and on the core). The case turns Asks on through `POST /api/hill/switch` and off at its end. The agent posts an ask with `collie walky ask`: the bridge lists it `open` and `fresh`, and the Asks page shows it. A prompt that settles nothing gets the full reminder (the stub saw it in the request), and its stop makes the ask `carried` with `confirmedAt`: the bridge handed it out to that prompt. A prompt that settles it in plain words gets the short reminder, and the agent closes it with `collie walky cancel <id> --answered`: `withdrawn`, "answered in the session", gone from the Asks page. A second ask: the hook, fed a real-shaped `UserPromptSubmit` with the pane's markers and another `session_id`, prints nothing and the ask stays open (with the pane's own id it lists it). Claude exits with `/exit` and `<start.sh> --resume <id>` starts in the same pane within about a second, well inside the 15 s sweep: the address is the same, the ask is open a sweep later, and the settling prompt gets it closed. Five model turns. Claude Code puts a hook's context in a `role: system` item, which the recordings never match on, so a change to the reminder's words is no mismatch and needs no new recording; the case reads the text from the stub's `reminders` instead (`replay/cassette.ts` `promptReminders`). A change to its prompts, to what `walky ask` prints or to the skill text records it again | claude | `asks.spec.ts` |
 
 The walky talky path is the same bridge code for every harness, so Claude carries most of the cases and
 pi and omp prove that their screens take the message. The table prints a row only for a harness a case
@@ -598,13 +600,13 @@ On replay, pi, omp and Claude spend no model turn: the stub serves them. The tur
 leg asks of each harness, and on a live run (a new version, or forced) they are paid turns: OpenRouter
 for pi and omp, the subscription for Claude.
 
-- Claude: 25 model turns on Haiku (the count of `turns-claude` in the run folder; case 33 is the 25th, so the cap has no room left): the permission
+- Claude: 25 model turns on Haiku in the leg's own session (the count of `turns-claude` in the run folder counts these and the turns of cases 37 and 38): the permission
   request, the pick-many question, the long list plus one message sent while it streams, seven prompts for the Load older history (each reads four tiny files and
   replies with a marker), and 14 for walky talky: the operator's message (6), the nudge from pi (8), the
   permission request, the message that waited behind it, the draft once sent and the message held behind
   it (9), the broadcast (10), the
   forged header (11, two), the long list and the message sent during it (16), and the question and the
-  message that waited behind it (17), and the nudge of `--outside` (33). The picker and cases 18, 30, 31 and 32 need no turn. A run caps each harness at 26 turns (`TURN_CAP` in `leg.ts`; the data run spends 26 Claude turns with case 36), and every turn is logged in
+  message that waited behind it (17), and the nudge of `--outside` (33). The picker and cases 18, 30, 31 and 32 need no turn. Case 37 adds 2 turns (the long list, the answer to the changed text). Case 38 adds 5 turns on Sonnet in a Claude session of its own (two posts, a prompt that settles nothing, two that settle). A clean solo run therefore spends 32 Claude turns (33 on the data run, with case 36). A run caps each harness at 35 turns (`TURN_CAP` in `leg.ts`: the clean run plus a margin of 3), and every turn is logged in
   `~/.cache/collie-lab/browser-leg-state/turns.log`.
 - pi and omp: 11 turns each, replayed from the recordings (no cost), or on Haiku 4.5 when live. Case 26 adds 1 on pi (the long turn; the steered line is answered inside it). Case 28 adds none. Walky talky adds 6 on pi (case 7,
   the send and the reply nudge of case 8, the broadcast, and the two of case 16) and 4 on omp (case 7, the
@@ -613,7 +615,7 @@ for pi and omp, the subscription for Claude.
   without the model and pad the rows past the 40-row page floor. omp's permission case runs
   omp with `--approval-mode write`, so a bash call asks.
 - The crew leg (cases 12 to 15, 19 to 21, 34 and 35; the last two spend no turn) adds 6 Claude turns and 4 pi turns, and about 4 minutes plus the rig's
-  start. A nightly run is therefore about 15 minutes, 29 Claude turns, 21 pi turns and 15 omp turns.
+  start. A solo and a crew leg together are therefore about 15 minutes, 38 Claude turns, 21 pi turns and 15 omp turns.
 - Time: about 11 minutes for all three harnesses, about 3 of them for Claude alone. A case that waits
   out its reply timeouts adds up to 4 minutes.
 

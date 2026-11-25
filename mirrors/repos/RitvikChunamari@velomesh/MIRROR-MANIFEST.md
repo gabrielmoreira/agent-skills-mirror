@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `RitvikChunamari/velomesh` — 26 default patterns, 0 followed patterns, 1 file(s) materialized.
+Mirror of `RitvikChunamari/velomesh` — 26 default patterns, 0 followed patterns, 32 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `RitvikChunamari/velomesh` — 26 default patterns, 0 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 1 |
+| Files         | 32 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,7 +59,38 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`SKILL.md`](SKILL.md) |
+| 1 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
+| 2 | ✓ | [`SKILL.md`](SKILL.md) |
+| 3 | ✓ | [`skills/agent-hook-engineering/agents/openai.yaml`](skills/agent-hook-engineering/agents/openai.yaml) |
+| 4 | ✓ | [`skills/agent-hook-engineering/assets/logo.svg`](skills/agent-hook-engineering/assets/logo.svg) |
+| 5 | ✓ | [`skills/agent-hook-engineering/assets/velomesh-icon-256.png`](skills/agent-hook-engineering/assets/velomesh-icon-256.png) |
+| 6 | ✓ | [`skills/agent-hook-engineering/assets/velomesh-icon-64.png`](skills/agent-hook-engineering/assets/velomesh-icon-64.png) |
+| 7 | ✓ | [`skills/agent-hook-engineering/SKILL.md`](skills/agent-hook-engineering/SKILL.md) |
+| 8 | ✓ | [`skills/cloudflare-edge-workers/agents/openai.yaml`](skills/cloudflare-edge-workers/agents/openai.yaml) |
+| 9 | ✓ | [`skills/cloudflare-edge-workers/assets/logo.svg`](skills/cloudflare-edge-workers/assets/logo.svg) |
+| 10 | ✓ | [`skills/cloudflare-edge-workers/assets/velomesh-icon-256.png`](skills/cloudflare-edge-workers/assets/velomesh-icon-256.png) |
+| 11 | ✓ | [`skills/cloudflare-edge-workers/assets/velomesh-icon-64.png`](skills/cloudflare-edge-workers/assets/velomesh-icon-64.png) |
+| 12 | ✓ | [`skills/cloudflare-edge-workers/SKILL.md`](skills/cloudflare-edge-workers/SKILL.md) |
+| 13 | ✓ | [`skills/prompt-architect/agents/openai.yaml`](skills/prompt-architect/agents/openai.yaml) |
+| 14 | ✓ | [`skills/prompt-architect/assets/logo.svg`](skills/prompt-architect/assets/logo.svg) |
+| 15 | ✓ | [`skills/prompt-architect/assets/velomesh-icon-256.png`](skills/prompt-architect/assets/velomesh-icon-256.png) |
+| 16 | ✓ | [`skills/prompt-architect/assets/velomesh-icon-64.png`](skills/prompt-architect/assets/velomesh-icon-64.png) |
+| 17 | ✓ | [`skills/prompt-architect/SKILL.md`](skills/prompt-architect/SKILL.md) |
+| 18 | ✓ | [`skills/rtk-token-diet/agents/openai.yaml`](skills/rtk-token-diet/agents/openai.yaml) |
+| 19 | ✓ | [`skills/rtk-token-diet/assets/logo.svg`](skills/rtk-token-diet/assets/logo.svg) |
+| 20 | ✓ | [`skills/rtk-token-diet/assets/velomesh-icon-256.png`](skills/rtk-token-diet/assets/velomesh-icon-256.png) |
+| 21 | ✓ | [`skills/rtk-token-diet/assets/velomesh-icon-64.png`](skills/rtk-token-diet/assets/velomesh-icon-64.png) |
+| 22 | ✓ | [`skills/rtk-token-diet/SKILL.md`](skills/rtk-token-diet/SKILL.md) |
+| 23 | ✓ | [`skills/stripe-webhooks-billing/agents/openai.yaml`](skills/stripe-webhooks-billing/agents/openai.yaml) |
+| 24 | ✓ | [`skills/stripe-webhooks-billing/assets/logo.svg`](skills/stripe-webhooks-billing/assets/logo.svg) |
+| 25 | ✓ | [`skills/stripe-webhooks-billing/assets/velomesh-icon-256.png`](skills/stripe-webhooks-billing/assets/velomesh-icon-256.png) |
+| 26 | ✓ | [`skills/stripe-webhooks-billing/assets/velomesh-icon-64.png`](skills/stripe-webhooks-billing/assets/velomesh-icon-64.png) |
+| 27 | ✓ | [`skills/stripe-webhooks-billing/SKILL.md`](skills/stripe-webhooks-billing/SKILL.md) |
+| 28 | ✓ | [`skills/supabase-rls-architect/agents/openai.yaml`](skills/supabase-rls-architect/agents/openai.yaml) |
+| 29 | ✓ | [`skills/supabase-rls-architect/assets/logo.svg`](skills/supabase-rls-architect/assets/logo.svg) |
+| 30 | ✓ | [`skills/supabase-rls-architect/assets/velomesh-icon-256.png`](skills/supabase-rls-architect/assets/velomesh-icon-256.png) |
+| 31 | ✓ | [`skills/supabase-rls-architect/assets/velomesh-icon-64.png`](skills/supabase-rls-architect/assets/velomesh-icon-64.png) |
+| 32 | ✓ | [`skills/supabase-rls-architect/SKILL.md`](skills/supabase-rls-architect/SKILL.md) |
 
 ---
 

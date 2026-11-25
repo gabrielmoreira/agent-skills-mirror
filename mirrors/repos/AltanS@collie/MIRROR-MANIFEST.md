@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AltanS/collie` — 26 default patterns, 102 followed patterns, 247 file(s) materialized.
+Mirror of `AltanS/collie` — 26 default patterns, 102 followed patterns, 252 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `AltanS/collie` — 26 default patterns, 102 followed patterns, 247 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 102 |
-| Files         | 247 |
+| Files         | 252 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -104,7 +104,7 @@ Mirror of `AltanS/collie` — 26 default patterns, 102 followed patterns, 247 fi
 - `docs/changes.md`
 - `docs/crew.md`
 - `docs/tricks.md`
-- `docs/hill.md`
+- `docs/asks.md`
 - `docs/durable-agents.md`
 - `docs/themes.md`
 - `docs/upgrading.md`
@@ -280,133 +280,138 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 118 | ✓ | [`.adr/0171-the-tab-bar-stands-on-a-firm-edge-in-both-tab-looks.md`](.adr/0171-the-tab-bar-stands-on-a-firm-edge-in-both-tab-looks.md) |
 | 119 | ✓ | [`.adr/0173-files-new-and-the-space-address-take-the-large-screen.md`](.adr/0173-files-new-and-the-space-address-take-the-large-screen.md) |
 | 120 | ✓ | [`.adr/0174-the-pane-you-are-in-wears-a-coloured-hairline.md`](.adr/0174-the-pane-you-are-in-wears-a-coloured-hairline.md) |
-| 121 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 122 | ✓ | [`bridge/journal/fixtures/dsh/README.md`](bridge/journal/fixtures/dsh/README.md) |
-| 123 | ✓ | [`bridge/journal/fixtures/kiro/README.md`](bridge/journal/fixtures/kiro/README.md) |
-| 124 | ✓ | [`bridge/journal/fixtures/mcode/README.md`](bridge/journal/fixtures/mcode/README.md) |
-| 125 | ✓ | [`bridge/mux/tern/captures/README.md`](bridge/mux/tern/captures/README.md) |
-| 126 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 127 | ✓ | [`cli/skills/walky-talky.md`](cli/skills/walky-talky.md) |
-| 128 | ✓ | [`examples/durable-harness/README.md`](examples/durable-harness/README.md) |
-| 129 | ✓ | [`examples/durable-member/README.md`](examples/durable-member/README.md) |
-| 130 | ✓ | [`experiments/durable-member-cloudflare/README.md`](experiments/durable-member-cloudflare/README.md) |
-| 131 | ✓ | [`herdr-app-mod/collie/README.md`](herdr-app-mod/collie/README.md) |
-| 132 | ✓ | [`omp-extension/README.md`](omp-extension/README.md) |
-| 133 | ✓ | [`packages/durable-sdk/CHANGELOG.md`](packages/durable-sdk/CHANGELOG.md) |
-| 134 | ✓ | [`packages/durable-sdk/README.md`](packages/durable-sdk/README.md) |
-| 135 | ✓ | [`packaging/aur/README.md`](packaging/aur/README.md) |
-| 136 | ✓ | [`packaging/omarchy/README.md`](packaging/omarchy/README.md) |
-| 137 | ✓ | [`pi-extension/README.md`](pi-extension/README.md) |
-| 138 | ✓ | [`scripts/harness-canary/README.md`](scripts/harness-canary/README.md) |
-| 139 | ✓ | [`web/e2e/hitbox/README.md`](web/e2e/hitbox/README.md) |
-| 140 | ✓ | [`web/e2e/manual/README.md`](web/e2e/manual/README.md) |
-| 141 | ✓ | [`web/e2e/rig/README.md`](web/e2e/rig/README.md) |
-| 142 | ✓ | [`web/src/fixtures/traces/README.md`](web/src/fixtures/traces/README.md) |
-| 143 | ✓ | [`web/src/lib/surface/profiles/README.md`](web/src/lib/surface/profiles/README.md) |
-| 144 | ✓ | [`web/src/lib/tricks/README.md`](web/src/lib/tricks/README.md) |
-| 145 | ✓ | [`web/src/test/invariants/README.md`](web/src/test/invariants/README.md) |
-| 146 | → | [`.adr/0001-one-managed-front-door.md`](.adr/0001-one-managed-front-door.md) |
-| 147 | → | [`.adr/0002-invert-the-light-terminal-mirror.md`](.adr/0002-invert-the-light-terminal-mirror.md) |
-| 148 | → | [`.adr/0003-one-shared-seen.md`](.adr/0003-one-shared-seen.md) |
-| 149 | → | [`.adr/0004-the-statusline-run-is-bounded.md`](.adr/0004-the-statusline-run-is-bounded.md) |
-| 150 | → | [`.adr/0005-a-composed-key-queue-never-outlives-its-dock.md`](.adr/0005-a-composed-key-queue-never-outlives-its-dock.md) |
-| 151 | → | [`.adr/0006-update-advances-the-checkout-herdr-installed.md`](.adr/0006-update-advances-the-checkout-herdr-installed.md) |
-| 152 | → | [`.adr/0007-the-idle-lock-is-a-pause-not-a-gate.md`](.adr/0007-the-idle-lock-is-a-pause-not-a-gate.md) |
-| 153 | → | [`.adr/0008-collie-does-not-run-a-terminal-emulator.md`](.adr/0008-collie-does-not-run-a-terminal-emulator.md) |
-| 154 | → | [`.adr/0009-a-generic-menu-is-driven-by-the-keys-it-names.md`](.adr/0009-a-generic-menu-is-driven-by-the-keys-it-names.md) |
-| 155 | → | [`.adr/0010-long-sends-are-verified-via-the-paste-placeholder.md`](.adr/0010-long-sends-are-verified-via-the-paste-placeholder.md) |
-| 156 | → | [`.adr/0011-the-pack-protocol-is-the-mux-driver-seam.md`](.adr/0011-the-pack-protocol-is-the-mux-driver-seam.md) |
-| 157 | → | [`.adr/0013-a-peer-listens-without-becoming-a-front-door.md`](.adr/0013-a-peer-listens-without-becoming-a-front-door.md) |
-| 158 | → | [`.adr/0017-recognising-a-password-prompt-changes-what-collie-says.md`](.adr/0017-recognising-a-password-prompt-changes-what-collie-says.md) |
-| 159 | → | [`.adr/0018-operator-command-rows-replace-the-catalog.md`](.adr/0018-operator-command-rows-replace-the-catalog.md) |
-| 160 | → | [`.adr/0019-oxlint-and-vendored-anti-slop-are-the-lint-gate.md`](.adr/0019-oxlint-and-vendored-anti-slop-are-the-lint-gate.md) |
-| 161 | → | [`.adr/0021-the-path-name-is-a-pointer-never-a-copy.md`](.adr/0021-the-path-name-is-a-pointer-never-a-copy.md) |
-| 162 | → | [`.adr/0022-the-mux-seam-is-a-port-collie-owns.md`](.adr/0022-the-mux-seam-is-a-port-collie-owns.md) |
-| 163 | → | [`.adr/0026-the-operator-is-the-quorum.md`](.adr/0026-the-operator-is-the-quorum.md) |
-| 164 | → | [`.adr/0029-speech-to-text-is-a-provider-seam-collie-owns.md`](.adr/0029-speech-to-text-is-a-provider-seam-collie-owns.md) |
-| 165 | → | [`.adr/0030-the-ui-is-translated-by-a-typed-dictionary-not-a-library.md`](.adr/0030-the-ui-is-translated-by-a-typed-dictionary-not-a-library.md) |
-| 166 | → | [`.adr/0031-freshness-is-a-declared-promise.md`](.adr/0031-freshness-is-a-declared-promise.md) |
-| 167 | → | [`.adr/0034-collie-collects-nothing-and-opt-in-is-the-ceiling.md`](.adr/0034-collie-collects-nothing-and-opt-in-is-the-ceiling.md) |
-| 168 | → | [`.adr/0035-a-packaged-install-is-not-ours-to-update.md`](.adr/0035-a-packaged-install-is-not-ours-to-update.md) |
-| 169 | → | [`.adr/0036-the-map-of-machines-is-collies-a-mux-reports-one-machine.md`](.adr/0036-the-map-of-machines-is-collies-a-mux-reports-one-machine.md) |
-| 170 | → | [`.adr/0038-the-group-is-a-crew-the-wire-keeps-pack.md`](.adr/0038-the-group-is-a-crew-the-wire-keeps-pack.md) |
-| 171 | → | [`.adr/0043-operator-bar-rows-replace-the-bar-not-the-palette.md`](.adr/0043-operator-bar-rows-replace-the-bar-not-the-palette.md) |
-| 172 | → | [`.adr/0046-an-urgent-patch-keeps-the-daily-cadence.md`](.adr/0046-an-urgent-patch-keeps-the-daily-cadence.md) |
-| 173 | → | [`.adr/0048-the-input-box-is-found-by-its-own-frame.md`](.adr/0048-the-input-box-is-found-by-its-own-frame.md) |
-| 174 | → | [`.adr/0053-an-unread-dialog-still-has-a-way-out.md`](.adr/0053-an-unread-dialog-still-has-a-way-out.md) |
-| 175 | → | [`.adr/0067-back-goes-up-one-level.md`](.adr/0067-back-goes-up-one-level.md) |
-| 176 | → | [`.adr/0074-a-push-title-is-a-code-the-phone-translates.md`](.adr/0074-a-push-title-is-a-code-the-phone-translates.md) |
-| 177 | → | [`.adr/0075-windows-is-a-supported-host.md`](.adr/0075-windows-is-a-supported-host.md) |
-| 178 | → | [`.adr/0080-a-pointed-list-is-walked-verified-then-confirmed.md`](.adr/0080-a-pointed-list-is-walked-verified-then-confirmed.md) |
-| 179 | → | [`.adr/0086-reads-need-the-pairing-token.md`](.adr/0086-reads-need-the-pairing-token.md) |
-| 180 | → | [`.adr/0096-speech-can-stay-on-the-phone.md`](.adr/0096-speech-can-stay-on-the-phone.md) |
-| 181 | → | [`.adr/0097-codex-speech-can-be-chosen-from-settings.md`](.adr/0097-codex-speech-can-be-chosen-from-settings.md) |
-| 182 | → | [`.adr/0113-an-askuserquestion-answer-is-typed-into-its-field.md`](.adr/0113-an-askuserquestion-answer-is-typed-into-its-field.md) |
-| 183 | → | [`.adr/0121-two-fingers-move-between-panes.md`](.adr/0121-two-fingers-move-between-panes.md) |
-| 184 | → | [`.adr/0126-collie-makes-a-worktree-with-git-and-opens-it-as-a-space.md`](.adr/0126-collie-makes-a-worktree-with-git-and-opens-it-as-a-space.md) |
-| 185 | → | [`.adr/0129-an-anonymous-install-count-on-by-default.md`](.adr/0129-an-anonymous-install-count-on-by-default.md) |
-| 186 | → | [`.adr/0132-the-math-engines-are-a-pack-the-host-downloads.md`](.adr/0132-the-math-engines-are-a-pack-the-host-downloads.md) |
-| 187 | → | [`.adr/0140-a-part-inside-the-agent-dials-the-bridge.md`](.adr/0140-a-part-inside-the-agent-dials-the-bridge.md) |
-| 188 | → | [`.adr/0143-how-an-install-updates-and-what-a-release-offers-it.md`](.adr/0143-how-an-install-updates-and-what-a-release-offers-it.md) |
-| 189 | → | [`.adr/0144-one-lead-one-door-and-the-operator-moves-the-crown.md`](.adr/0144-one-lead-one-door-and-the-operator-moves-the-crown.md) |
-| 190 | → | [`.adr/0145-a-start-names-what-to-run-and-a-retry-lands-on-its-receipt.md`](.adr/0145-a-start-names-what-to-run-and-a-retry-lands-on-its-receipt.md) |
-| 191 | → | [`.adr/0146-a-durable-agent-is-a-session-with-no-screen-that-acts-by-id.md`](.adr/0146-a-durable-agent-is-a-session-with-no-screen-that-acts-by-id.md) |
-| 192 | → | [`.adr/0147-a-pane-list-keeps-its-place-and-the-footer-holds-views.md`](.adr/0147-a-pane-list-keeps-its-place-and-the-footer-holds-views.md) |
-| 193 | → | [`.adr/0148-a-theme-names-words-never-drawings-and-the-device-choice-wins.md`](.adr/0148-a-theme-names-words-never-drawings-and-the-device-choice-wins.md) |
-| 194 | → | [`.adr/0150-files-and-changes-read-under-a-root-the-bridge-picks.md`](.adr/0150-files-and-changes-read-under-a-root-the-bridge-picks.md) |
-| 195 | → | [`.adr/0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap-sends-what-the-screen-printed.md`](.adr/0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap-sends-what-the-screen-printed.md) |
-| 196 | → | [`.adr/0158-the-large-screen-dashboard-repeats-what-needs-you-in-a-band.md`](.adr/0158-the-large-screen-dashboard-repeats-what-needs-you-in-a-band.md) |
-| 197 | → | [`.adr/0167-a-modal-for-a-blocking-decision.md`](.adr/0167-a-modal-for-a-blocking-decision.md) |
-| 198 | → | [`.adr/0172-derived-state-colours-are-measured-and-collie-is-held.md`](.adr/0172-derived-state-colours-are-measured-and-collie-is-held.md) |
-| 199 | → | [`.adr/README.md`](.adr/README.md) |
-| 200 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 201 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 202 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 203 | → | [`CREW_PROTOCOL.md`](CREW_PROTOCOL.md) |
-| 204 | → | [`DESIGN.md`](DESIGN.md) |
-| 205 | → | [`docs/changes.md`](docs/changes.md) |
-| 206 | → | [`docs/claude-code-on-your-phone.md`](docs/claude-code-on-your-phone.md) |
-| 207 | → | [`docs/commands.md`](docs/commands.md) |
-| 208 | → | [`docs/configure.md`](docs/configure.md) |
-| 209 | → | [`docs/crew.md`](docs/crew.md) |
-| 210 | → | [`docs/deployment.md`](docs/deployment.md) |
-| 211 | → | [`docs/durable-agents-on-the-phone.md`](docs/durable-agents-on-the-phone.md) |
-| 212 | → | [`docs/durable-agents-security.md`](docs/durable-agents-security.md) |
-| 213 | → | [`docs/durable-agents-troubleshooting.md`](docs/durable-agents-troubleshooting.md) |
-| 214 | → | [`docs/durable-agents.md`](docs/durable-agents.md) |
-| 215 | → | [`docs/durable-sdk.md`](docs/durable-sdk.md) |
-| 216 | → | [`docs/durable-wire.md`](docs/durable-wire.md) |
-| 217 | → | [`docs/five-minute-install.md`](docs/five-minute-install.md) |
-| 218 | → | [`docs/hill.md`](docs/hill.md) |
-| 219 | → | [`docs/install.md`](docs/install.md) |
-| 220 | → | [`docs/keyboard-shortcuts.md`](docs/keyboard-shortcuts.md) |
-| 221 | → | [`docs/multiplexers.md`](docs/multiplexers.md) |
-| 222 | → | [`docs/security.md`](docs/security.md) |
-| 223 | → | [`docs/sessions.md`](docs/sessions.md) |
-| 224 | → | [`docs/terminology.md`](docs/terminology.md) |
-| 225 | → | [`docs/themes-reference.md`](docs/themes-reference.md) |
-| 226 | → | [`docs/themes.md`](docs/themes.md) |
-| 227 | → | [`docs/tricks-authoring.md`](docs/tricks-authoring.md) |
-| 228 | → | [`docs/tricks-reference.md`](docs/tricks-reference.md) |
-| 229 | → | [`docs/tricks.md`](docs/tricks.md) |
-| 230 | → | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
-| 231 | → | [`docs/upgrading.md`](docs/upgrading.md) |
-| 232 | → | [`docs/voice-and-push.md`](docs/voice-and-push.md) |
-| 233 | → | [`docs/walky-talky.md`](docs/walky-talky.md) |
-| 234 | → | [`docs/windows.md`](docs/windows.md) |
-| 235 | → | [`HARNESS_CONTRIBUTING.md`](HARNESS_CONTRIBUTING.md) |
-| 236 | → | [`HC_API.md`](HC_API.md) |
-| 237 | → | [`HERDR_API.md`](HERDR_API.md) |
-| 238 | → | [`MUX_CONTRACT.md`](MUX_CONTRACT.md) |
-| 239 | → | [`MUX_CONTRIBUTING.md`](MUX_CONTRIBUTING.md) |
-| 240 | → | [`README.md`](README.md) |
-| 241 | → | [`telemetry/README.md`](telemetry/README.md) |
-| 242 | → | [`tools/oxlint/README.md`](tools/oxlint/README.md) |
-| 243 | → | [`TRADEMARKS.md`](TRADEMARKS.md) |
-| 244 | → | [`web/src/fixtures/panes/README.md`](web/src/fixtures/panes/README.md) |
-| 245 | → | [`web/src/lib/grammar/ASK_FIELD_NOTES.md`](web/src/lib/grammar/ASK_FIELD_NOTES.md) |
-| 246 | → | [`web/src/lib/grammar/PLAN_FEEDBACK_NOTES.md`](web/src/lib/grammar/PLAN_FEEDBACK_NOTES.md) |
-| 247 | → | [`web/src/lib/grammar/WIZARD_NOTES.md`](web/src/lib/grammar/WIZARD_NOTES.md) |
+| 121 | ✓ | [`.adr/0175-collie-can-post-a-test-decision.md`](.adr/0175-collie-can-post-a-test-decision.md) |
+| 122 | ✓ | [`.adr/0176-an-ask-is-a-decision-with-an-ask-field.md`](.adr/0176-an-ask-is-a-decision-with-an-ask-field.md) |
+| 123 | ✓ | [`.adr/0177-the-check-at-the-end-of-a-turn.md`](.adr/0177-the-check-at-the-end-of-a-turn.md) |
+| 124 | ✓ | [`.adr/0178-the-reminder-of-open-asks-rides-on-the-prompt.md`](.adr/0178-the-reminder-of-open-asks-rides-on-the-prompt.md) |
+| 125 | ✓ | [`.adr/0179-the-hill-and-the-decision-become-asks.md`](.adr/0179-the-hill-and-the-decision-become-asks.md) |
+| 126 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 127 | ✓ | [`bridge/journal/fixtures/dsh/README.md`](bridge/journal/fixtures/dsh/README.md) |
+| 128 | ✓ | [`bridge/journal/fixtures/kiro/README.md`](bridge/journal/fixtures/kiro/README.md) |
+| 129 | ✓ | [`bridge/journal/fixtures/mcode/README.md`](bridge/journal/fixtures/mcode/README.md) |
+| 130 | ✓ | [`bridge/mux/tern/captures/README.md`](bridge/mux/tern/captures/README.md) |
+| 131 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 132 | ✓ | [`cli/skills/walky-talky.md`](cli/skills/walky-talky.md) |
+| 133 | ✓ | [`examples/durable-harness/README.md`](examples/durable-harness/README.md) |
+| 134 | ✓ | [`examples/durable-member/README.md`](examples/durable-member/README.md) |
+| 135 | ✓ | [`experiments/durable-member-cloudflare/README.md`](experiments/durable-member-cloudflare/README.md) |
+| 136 | ✓ | [`herdr-app-mod/collie/README.md`](herdr-app-mod/collie/README.md) |
+| 137 | ✓ | [`omp-extension/README.md`](omp-extension/README.md) |
+| 138 | ✓ | [`packages/durable-sdk/CHANGELOG.md`](packages/durable-sdk/CHANGELOG.md) |
+| 139 | ✓ | [`packages/durable-sdk/README.md`](packages/durable-sdk/README.md) |
+| 140 | ✓ | [`packaging/aur/README.md`](packaging/aur/README.md) |
+| 141 | ✓ | [`packaging/omarchy/README.md`](packaging/omarchy/README.md) |
+| 142 | ✓ | [`pi-extension/README.md`](pi-extension/README.md) |
+| 143 | ✓ | [`scripts/harness-canary/README.md`](scripts/harness-canary/README.md) |
+| 144 | ✓ | [`web/e2e/hitbox/README.md`](web/e2e/hitbox/README.md) |
+| 145 | ✓ | [`web/e2e/manual/README.md`](web/e2e/manual/README.md) |
+| 146 | ✓ | [`web/e2e/rig/README.md`](web/e2e/rig/README.md) |
+| 147 | ✓ | [`web/src/fixtures/traces/README.md`](web/src/fixtures/traces/README.md) |
+| 148 | ✓ | [`web/src/lib/surface/profiles/README.md`](web/src/lib/surface/profiles/README.md) |
+| 149 | ✓ | [`web/src/lib/tricks/README.md`](web/src/lib/tricks/README.md) |
+| 150 | ✓ | [`web/src/test/invariants/README.md`](web/src/test/invariants/README.md) |
+| 151 | → | [`.adr/0001-one-managed-front-door.md`](.adr/0001-one-managed-front-door.md) |
+| 152 | → | [`.adr/0002-invert-the-light-terminal-mirror.md`](.adr/0002-invert-the-light-terminal-mirror.md) |
+| 153 | → | [`.adr/0003-one-shared-seen.md`](.adr/0003-one-shared-seen.md) |
+| 154 | → | [`.adr/0004-the-statusline-run-is-bounded.md`](.adr/0004-the-statusline-run-is-bounded.md) |
+| 155 | → | [`.adr/0005-a-composed-key-queue-never-outlives-its-dock.md`](.adr/0005-a-composed-key-queue-never-outlives-its-dock.md) |
+| 156 | → | [`.adr/0006-update-advances-the-checkout-herdr-installed.md`](.adr/0006-update-advances-the-checkout-herdr-installed.md) |
+| 157 | → | [`.adr/0007-the-idle-lock-is-a-pause-not-a-gate.md`](.adr/0007-the-idle-lock-is-a-pause-not-a-gate.md) |
+| 158 | → | [`.adr/0008-collie-does-not-run-a-terminal-emulator.md`](.adr/0008-collie-does-not-run-a-terminal-emulator.md) |
+| 159 | → | [`.adr/0009-a-generic-menu-is-driven-by-the-keys-it-names.md`](.adr/0009-a-generic-menu-is-driven-by-the-keys-it-names.md) |
+| 160 | → | [`.adr/0010-long-sends-are-verified-via-the-paste-placeholder.md`](.adr/0010-long-sends-are-verified-via-the-paste-placeholder.md) |
+| 161 | → | [`.adr/0011-the-pack-protocol-is-the-mux-driver-seam.md`](.adr/0011-the-pack-protocol-is-the-mux-driver-seam.md) |
+| 162 | → | [`.adr/0013-a-peer-listens-without-becoming-a-front-door.md`](.adr/0013-a-peer-listens-without-becoming-a-front-door.md) |
+| 163 | → | [`.adr/0017-recognising-a-password-prompt-changes-what-collie-says.md`](.adr/0017-recognising-a-password-prompt-changes-what-collie-says.md) |
+| 164 | → | [`.adr/0018-operator-command-rows-replace-the-catalog.md`](.adr/0018-operator-command-rows-replace-the-catalog.md) |
+| 165 | → | [`.adr/0019-oxlint-and-vendored-anti-slop-are-the-lint-gate.md`](.adr/0019-oxlint-and-vendored-anti-slop-are-the-lint-gate.md) |
+| 166 | → | [`.adr/0021-the-path-name-is-a-pointer-never-a-copy.md`](.adr/0021-the-path-name-is-a-pointer-never-a-copy.md) |
+| 167 | → | [`.adr/0022-the-mux-seam-is-a-port-collie-owns.md`](.adr/0022-the-mux-seam-is-a-port-collie-owns.md) |
+| 168 | → | [`.adr/0026-the-operator-is-the-quorum.md`](.adr/0026-the-operator-is-the-quorum.md) |
+| 169 | → | [`.adr/0029-speech-to-text-is-a-provider-seam-collie-owns.md`](.adr/0029-speech-to-text-is-a-provider-seam-collie-owns.md) |
+| 170 | → | [`.adr/0030-the-ui-is-translated-by-a-typed-dictionary-not-a-library.md`](.adr/0030-the-ui-is-translated-by-a-typed-dictionary-not-a-library.md) |
+| 171 | → | [`.adr/0031-freshness-is-a-declared-promise.md`](.adr/0031-freshness-is-a-declared-promise.md) |
+| 172 | → | [`.adr/0034-collie-collects-nothing-and-opt-in-is-the-ceiling.md`](.adr/0034-collie-collects-nothing-and-opt-in-is-the-ceiling.md) |
+| 173 | → | [`.adr/0035-a-packaged-install-is-not-ours-to-update.md`](.adr/0035-a-packaged-install-is-not-ours-to-update.md) |
+| 174 | → | [`.adr/0036-the-map-of-machines-is-collies-a-mux-reports-one-machine.md`](.adr/0036-the-map-of-machines-is-collies-a-mux-reports-one-machine.md) |
+| 175 | → | [`.adr/0038-the-group-is-a-crew-the-wire-keeps-pack.md`](.adr/0038-the-group-is-a-crew-the-wire-keeps-pack.md) |
+| 176 | → | [`.adr/0043-operator-bar-rows-replace-the-bar-not-the-palette.md`](.adr/0043-operator-bar-rows-replace-the-bar-not-the-palette.md) |
+| 177 | → | [`.adr/0046-an-urgent-patch-keeps-the-daily-cadence.md`](.adr/0046-an-urgent-patch-keeps-the-daily-cadence.md) |
+| 178 | → | [`.adr/0048-the-input-box-is-found-by-its-own-frame.md`](.adr/0048-the-input-box-is-found-by-its-own-frame.md) |
+| 179 | → | [`.adr/0053-an-unread-dialog-still-has-a-way-out.md`](.adr/0053-an-unread-dialog-still-has-a-way-out.md) |
+| 180 | → | [`.adr/0067-back-goes-up-one-level.md`](.adr/0067-back-goes-up-one-level.md) |
+| 181 | → | [`.adr/0074-a-push-title-is-a-code-the-phone-translates.md`](.adr/0074-a-push-title-is-a-code-the-phone-translates.md) |
+| 182 | → | [`.adr/0075-windows-is-a-supported-host.md`](.adr/0075-windows-is-a-supported-host.md) |
+| 183 | → | [`.adr/0080-a-pointed-list-is-walked-verified-then-confirmed.md`](.adr/0080-a-pointed-list-is-walked-verified-then-confirmed.md) |
+| 184 | → | [`.adr/0086-reads-need-the-pairing-token.md`](.adr/0086-reads-need-the-pairing-token.md) |
+| 185 | → | [`.adr/0096-speech-can-stay-on-the-phone.md`](.adr/0096-speech-can-stay-on-the-phone.md) |
+| 186 | → | [`.adr/0097-codex-speech-can-be-chosen-from-settings.md`](.adr/0097-codex-speech-can-be-chosen-from-settings.md) |
+| 187 | → | [`.adr/0113-an-askuserquestion-answer-is-typed-into-its-field.md`](.adr/0113-an-askuserquestion-answer-is-typed-into-its-field.md) |
+| 188 | → | [`.adr/0121-two-fingers-move-between-panes.md`](.adr/0121-two-fingers-move-between-panes.md) |
+| 189 | → | [`.adr/0126-collie-makes-a-worktree-with-git-and-opens-it-as-a-space.md`](.adr/0126-collie-makes-a-worktree-with-git-and-opens-it-as-a-space.md) |
+| 190 | → | [`.adr/0129-an-anonymous-install-count-on-by-default.md`](.adr/0129-an-anonymous-install-count-on-by-default.md) |
+| 191 | → | [`.adr/0132-the-math-engines-are-a-pack-the-host-downloads.md`](.adr/0132-the-math-engines-are-a-pack-the-host-downloads.md) |
+| 192 | → | [`.adr/0140-a-part-inside-the-agent-dials-the-bridge.md`](.adr/0140-a-part-inside-the-agent-dials-the-bridge.md) |
+| 193 | → | [`.adr/0143-how-an-install-updates-and-what-a-release-offers-it.md`](.adr/0143-how-an-install-updates-and-what-a-release-offers-it.md) |
+| 194 | → | [`.adr/0144-one-lead-one-door-and-the-operator-moves-the-crown.md`](.adr/0144-one-lead-one-door-and-the-operator-moves-the-crown.md) |
+| 195 | → | [`.adr/0145-a-start-names-what-to-run-and-a-retry-lands-on-its-receipt.md`](.adr/0145-a-start-names-what-to-run-and-a-retry-lands-on-its-receipt.md) |
+| 196 | → | [`.adr/0146-a-durable-agent-is-a-session-with-no-screen-that-acts-by-id.md`](.adr/0146-a-durable-agent-is-a-session-with-no-screen-that-acts-by-id.md) |
+| 197 | → | [`.adr/0147-a-pane-list-keeps-its-place-and-the-footer-holds-views.md`](.adr/0147-a-pane-list-keeps-its-place-and-the-footer-holds-views.md) |
+| 198 | → | [`.adr/0148-a-theme-names-words-never-drawings-and-the-device-choice-wins.md`](.adr/0148-a-theme-names-words-never-drawings-and-the-device-choice-wins.md) |
+| 199 | → | [`.adr/0150-files-and-changes-read-under-a-root-the-bridge-picks.md`](.adr/0150-files-and-changes-read-under-a-root-the-bridge-picks.md) |
+| 200 | → | [`.adr/0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap-sends-what-the-screen-printed.md`](.adr/0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap-sends-what-the-screen-printed.md) |
+| 201 | → | [`.adr/0158-the-large-screen-dashboard-repeats-what-needs-you-in-a-band.md`](.adr/0158-the-large-screen-dashboard-repeats-what-needs-you-in-a-band.md) |
+| 202 | → | [`.adr/0167-a-modal-for-a-blocking-decision.md`](.adr/0167-a-modal-for-a-blocking-decision.md) |
+| 203 | → | [`.adr/0172-derived-state-colours-are-measured-and-collie-is-held.md`](.adr/0172-derived-state-colours-are-measured-and-collie-is-held.md) |
+| 204 | → | [`.adr/README.md`](.adr/README.md) |
+| 205 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 206 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 207 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 208 | → | [`CREW_PROTOCOL.md`](CREW_PROTOCOL.md) |
+| 209 | → | [`DESIGN.md`](DESIGN.md) |
+| 210 | → | [`docs/asks.md`](docs/asks.md) |
+| 211 | → | [`docs/changes.md`](docs/changes.md) |
+| 212 | → | [`docs/claude-code-on-your-phone.md`](docs/claude-code-on-your-phone.md) |
+| 213 | → | [`docs/commands.md`](docs/commands.md) |
+| 214 | → | [`docs/configure.md`](docs/configure.md) |
+| 215 | → | [`docs/crew.md`](docs/crew.md) |
+| 216 | → | [`docs/deployment.md`](docs/deployment.md) |
+| 217 | → | [`docs/durable-agents-on-the-phone.md`](docs/durable-agents-on-the-phone.md) |
+| 218 | → | [`docs/durable-agents-security.md`](docs/durable-agents-security.md) |
+| 219 | → | [`docs/durable-agents-troubleshooting.md`](docs/durable-agents-troubleshooting.md) |
+| 220 | → | [`docs/durable-agents.md`](docs/durable-agents.md) |
+| 221 | → | [`docs/durable-sdk.md`](docs/durable-sdk.md) |
+| 222 | → | [`docs/durable-wire.md`](docs/durable-wire.md) |
+| 223 | → | [`docs/five-minute-install.md`](docs/five-minute-install.md) |
+| 224 | → | [`docs/install.md`](docs/install.md) |
+| 225 | → | [`docs/keyboard-shortcuts.md`](docs/keyboard-shortcuts.md) |
+| 226 | → | [`docs/multiplexers.md`](docs/multiplexers.md) |
+| 227 | → | [`docs/security.md`](docs/security.md) |
+| 228 | → | [`docs/sessions.md`](docs/sessions.md) |
+| 229 | → | [`docs/terminology.md`](docs/terminology.md) |
+| 230 | → | [`docs/themes-reference.md`](docs/themes-reference.md) |
+| 231 | → | [`docs/themes.md`](docs/themes.md) |
+| 232 | → | [`docs/tricks-authoring.md`](docs/tricks-authoring.md) |
+| 233 | → | [`docs/tricks-reference.md`](docs/tricks-reference.md) |
+| 234 | → | [`docs/tricks.md`](docs/tricks.md) |
+| 235 | → | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
+| 236 | → | [`docs/upgrading.md`](docs/upgrading.md) |
+| 237 | → | [`docs/voice-and-push.md`](docs/voice-and-push.md) |
+| 238 | → | [`docs/walky-talky.md`](docs/walky-talky.md) |
+| 239 | → | [`docs/windows.md`](docs/windows.md) |
+| 240 | → | [`HARNESS_CONTRIBUTING.md`](HARNESS_CONTRIBUTING.md) |
+| 241 | → | [`HC_API.md`](HC_API.md) |
+| 242 | → | [`HERDR_API.md`](HERDR_API.md) |
+| 243 | → | [`MUX_CONTRACT.md`](MUX_CONTRACT.md) |
+| 244 | → | [`MUX_CONTRIBUTING.md`](MUX_CONTRIBUTING.md) |
+| 245 | → | [`README.md`](README.md) |
+| 246 | → | [`telemetry/README.md`](telemetry/README.md) |
+| 247 | → | [`tools/oxlint/README.md`](tools/oxlint/README.md) |
+| 248 | → | [`TRADEMARKS.md`](TRADEMARKS.md) |
+| 249 | → | [`web/src/fixtures/panes/README.md`](web/src/fixtures/panes/README.md) |
+| 250 | → | [`web/src/lib/grammar/ASK_FIELD_NOTES.md`](web/src/lib/grammar/ASK_FIELD_NOTES.md) |
+| 251 | → | [`web/src/lib/grammar/PLAN_FEEDBACK_NOTES.md`](web/src/lib/grammar/PLAN_FEEDBACK_NOTES.md) |
+| 252 | → | [`web/src/lib/grammar/WIZARD_NOTES.md`](web/src/lib/grammar/WIZARD_NOTES.md) |
 
 ---
 

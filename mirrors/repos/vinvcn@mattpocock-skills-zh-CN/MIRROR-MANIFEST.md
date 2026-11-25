@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vinvcn/mattpocock-skills-zh-CN` — 26 default patterns, 12 followed patterns, 123 file(s) materialized.
+Mirror of `vinvcn/mattpocock-skills-zh-CN` — 26 default patterns, 5 followed patterns, 116 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `vinvcn/mattpocock-skills-zh-CN` — 26 default patterns, 12 followed 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 12 |
-| Files         | 123 |
+| Followed pats | 5 |
+| Files         | 116 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,17 +52,10 @@ Mirror of `vinvcn/mattpocock-skills-zh-CN` — 26 default patterns, 12 followed 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/invocation.md`
-- `TRANSLATION-GLOSSARY.md`
-- `CONTRIBUTING.md`
 - `SCOPE.md`
-- `.out-of-scope/frozen-misc-skills.md`
+- `CONTRIBUTING.md`
+- `TRANSLATION-GLOSSARY.md`
 - `.out-of-scope/new-skills.md`
-- `.out-of-scope/harness-name-collisions.md`
-- `.out-of-scope/mainstream-issue-trackers-only.md`
-- `.out-of-scope/native-question-tool.md`
-- `.out-of-scope/question-limits.md`
-- `.out-of-scope/setup-skill-verify-mode.md`
-- `.out-of-scope/subagent-recursion.md`
 
 ## File Index
 
@@ -181,18 +174,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 109 | ✓ | [`skills/productivity/writing-for-agents/agents/openai.yaml`](skills/productivity/writing-for-agents/agents/openai.yaml) |
 | 110 | ✓ | [`skills/productivity/writing-for-agents/SKILL-MECHANICS.md`](skills/productivity/writing-for-agents/SKILL-MECHANICS.md) |
 | 111 | ✓ | [`skills/productivity/writing-for-agents/SKILL.md`](skills/productivity/writing-for-agents/SKILL.md) |
-| 112 | → | [`.out-of-scope/frozen-misc-skills.md`](.out-of-scope/frozen-misc-skills.md) |
-| 113 | → | [`.out-of-scope/harness-name-collisions.md`](.out-of-scope/harness-name-collisions.md) |
-| 114 | → | [`.out-of-scope/mainstream-issue-trackers-only.md`](.out-of-scope/mainstream-issue-trackers-only.md) |
-| 115 | → | [`.out-of-scope/native-question-tool.md`](.out-of-scope/native-question-tool.md) |
-| 116 | → | [`.out-of-scope/new-skills.md`](.out-of-scope/new-skills.md) |
-| 117 | → | [`.out-of-scope/question-limits.md`](.out-of-scope/question-limits.md) |
-| 118 | → | [`.out-of-scope/setup-skill-verify-mode.md`](.out-of-scope/setup-skill-verify-mode.md) |
-| 119 | → | [`.out-of-scope/subagent-recursion.md`](.out-of-scope/subagent-recursion.md) |
-| 120 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 121 | → | [`docs/invocation.md`](docs/invocation.md) |
-| 122 | → | [`SCOPE.md`](SCOPE.md) |
-| 123 | → | [`TRANSLATION-GLOSSARY.md`](TRANSLATION-GLOSSARY.md) |
+| 112 | → | [`.out-of-scope/new-skills.md`](.out-of-scope/new-skills.md) |
+| 113 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 114 | → | [`docs/invocation.md`](docs/invocation.md) |
+| 115 | → | [`SCOPE.md`](SCOPE.md) |
+| 116 | → | [`TRANSLATION-GLOSSARY.md`](TRANSLATION-GLOSSARY.md) |
 
 ---
 

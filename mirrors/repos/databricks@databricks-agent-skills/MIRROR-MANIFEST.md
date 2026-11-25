@@ -137,7 +137,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 73 | ✓ | [`plugins/databricks/antigravity/skills/databricks-metric-views/references/create-patterns.md`](plugins/databricks/antigravity/skills/databricks-metric-views/references/create-patterns.md) |
 | 74 | ✓ | [`plugins/databricks/antigravity/skills/databricks-metric-views/references/query-patterns.md`](plugins/databricks/antigravity/skills/databricks-metric-views/references/query-patterns.md) |
 | 75 | ✓ | [`plugins/databricks/antigravity/skills/databricks-metric-views/SKILL.md`](plugins/databricks/antigravity/skills/databricks-metric-views/SKILL.md) |
-| 76 | ✓ | [`plugins/databricks/antigravity/skills/databricks-ml-training/references/feature-store.md`](plugins/databricks/antigravity/skills/databricks-ml-training/references/feature-store.md) |
+| 76 | ✓ | [`plugins/databricks/antigravity/skills/databricks-ml-training/references/feature-tables.md`](plugins/databricks/antigravity/skills/databricks-ml-training/references/feature-tables.md) |
 | 77 | ✓ | [`plugins/databricks/antigravity/skills/databricks-ml-training/references/feature-views.md`](plugins/databricks/antigravity/skills/databricks-ml-training/references/feature-views.md) |
 | 78 | ✓ | [`plugins/databricks/antigravity/skills/databricks-ml-training/SKILL.md`](plugins/databricks/antigravity/skills/databricks-ml-training/SKILL.md) |
 | 79 | ✓ | [`plugins/databricks/antigravity/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md`](plugins/databricks/antigravity/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md) |
@@ -339,7 +339,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 275 | ✓ | [`plugins/databricks/claude/skills/databricks-metric-views/references/create-patterns.md`](plugins/databricks/claude/skills/databricks-metric-views/references/create-patterns.md) |
 | 276 | ✓ | [`plugins/databricks/claude/skills/databricks-metric-views/references/query-patterns.md`](plugins/databricks/claude/skills/databricks-metric-views/references/query-patterns.md) |
 | 277 | ✓ | [`plugins/databricks/claude/skills/databricks-metric-views/SKILL.md`](plugins/databricks/claude/skills/databricks-metric-views/SKILL.md) |
-| 278 | ✓ | [`plugins/databricks/claude/skills/databricks-ml-training/references/feature-store.md`](plugins/databricks/claude/skills/databricks-ml-training/references/feature-store.md) |
+| 278 | ✓ | [`plugins/databricks/claude/skills/databricks-ml-training/references/feature-tables.md`](plugins/databricks/claude/skills/databricks-ml-training/references/feature-tables.md) |
 | 279 | ✓ | [`plugins/databricks/claude/skills/databricks-ml-training/references/feature-views.md`](plugins/databricks/claude/skills/databricks-ml-training/references/feature-views.md) |
 | 280 | ✓ | [`plugins/databricks/claude/skills/databricks-ml-training/SKILL.md`](plugins/databricks/claude/skills/databricks-ml-training/SKILL.md) |
 | 281 | ✓ | [`plugins/databricks/claude/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md`](plugins/databricks/claude/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md) |
@@ -541,7 +541,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 477 | ✓ | [`plugins/databricks/codex/skills/databricks-metric-views/references/create-patterns.md`](plugins/databricks/codex/skills/databricks-metric-views/references/create-patterns.md) |
 | 478 | ✓ | [`plugins/databricks/codex/skills/databricks-metric-views/references/query-patterns.md`](plugins/databricks/codex/skills/databricks-metric-views/references/query-patterns.md) |
 | 479 | ✓ | [`plugins/databricks/codex/skills/databricks-metric-views/SKILL.md`](plugins/databricks/codex/skills/databricks-metric-views/SKILL.md) |
-| 480 | ✓ | [`plugins/databricks/codex/skills/databricks-ml-training/references/feature-store.md`](plugins/databricks/codex/skills/databricks-ml-training/references/feature-store.md) |
+| 480 | ✓ | [`plugins/databricks/codex/skills/databricks-ml-training/references/feature-tables.md`](plugins/databricks/codex/skills/databricks-ml-training/references/feature-tables.md) |
 | 481 | ✓ | [`plugins/databricks/codex/skills/databricks-ml-training/references/feature-views.md`](plugins/databricks/codex/skills/databricks-ml-training/references/feature-views.md) |
 | 482 | ✓ | [`plugins/databricks/codex/skills/databricks-ml-training/SKILL.md`](plugins/databricks/codex/skills/databricks-ml-training/SKILL.md) |
 | 483 | ✓ | [`plugins/databricks/codex/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md`](plugins/databricks/codex/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md) |
@@ -743,7 +743,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 679 | ✓ | [`plugins/databricks/copilot/skills/databricks-metric-views/references/create-patterns.md`](plugins/databricks/copilot/skills/databricks-metric-views/references/create-patterns.md) |
 | 680 | ✓ | [`plugins/databricks/copilot/skills/databricks-metric-views/references/query-patterns.md`](plugins/databricks/copilot/skills/databricks-metric-views/references/query-patterns.md) |
 | 681 | ✓ | [`plugins/databricks/copilot/skills/databricks-metric-views/SKILL.md`](plugins/databricks/copilot/skills/databricks-metric-views/SKILL.md) |
-| 682 | ✓ | [`plugins/databricks/copilot/skills/databricks-ml-training/references/feature-store.md`](plugins/databricks/copilot/skills/databricks-ml-training/references/feature-store.md) |
+| 682 | ✓ | [`plugins/databricks/copilot/skills/databricks-ml-training/references/feature-tables.md`](plugins/databricks/copilot/skills/databricks-ml-training/references/feature-tables.md) |
 | 683 | ✓ | [`plugins/databricks/copilot/skills/databricks-ml-training/references/feature-views.md`](plugins/databricks/copilot/skills/databricks-ml-training/references/feature-views.md) |
 | 684 | ✓ | [`plugins/databricks/copilot/skills/databricks-ml-training/SKILL.md`](plugins/databricks/copilot/skills/databricks-ml-training/SKILL.md) |
 | 685 | ✓ | [`plugins/databricks/copilot/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md`](plugins/databricks/copilot/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md) |
@@ -945,7 +945,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 881 | ✓ | [`plugins/databricks/cursor/skills/databricks-metric-views/references/create-patterns.md`](plugins/databricks/cursor/skills/databricks-metric-views/references/create-patterns.md) |
 | 882 | ✓ | [`plugins/databricks/cursor/skills/databricks-metric-views/references/query-patterns.md`](plugins/databricks/cursor/skills/databricks-metric-views/references/query-patterns.md) |
 | 883 | ✓ | [`plugins/databricks/cursor/skills/databricks-metric-views/SKILL.md`](plugins/databricks/cursor/skills/databricks-metric-views/SKILL.md) |
-| 884 | ✓ | [`plugins/databricks/cursor/skills/databricks-ml-training/references/feature-store.md`](plugins/databricks/cursor/skills/databricks-ml-training/references/feature-store.md) |
+| 884 | ✓ | [`plugins/databricks/cursor/skills/databricks-ml-training/references/feature-tables.md`](plugins/databricks/cursor/skills/databricks-ml-training/references/feature-tables.md) |
 | 885 | ✓ | [`plugins/databricks/cursor/skills/databricks-ml-training/references/feature-views.md`](plugins/databricks/cursor/skills/databricks-ml-training/references/feature-views.md) |
 | 886 | ✓ | [`plugins/databricks/cursor/skills/databricks-ml-training/SKILL.md`](plugins/databricks/cursor/skills/databricks-ml-training/SKILL.md) |
 | 887 | ✓ | [`plugins/databricks/cursor/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md`](plugins/databricks/cursor/skills/databricks-mlflow-evaluation/references/mlflow-evaluation/references/advanced-evaluation.md) |
@@ -1258,7 +1258,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1194 | ✓ | [`skills/databricks-ml-training/assets/databricks.png`](skills/databricks-ml-training/assets/databricks.png) |
 | 1195 | ✓ | [`skills/databricks-ml-training/assets/databricks.svg`](skills/databricks-ml-training/assets/databricks.svg) |
 | 1196 | ✓ | [`skills/databricks-ml-training/references/custom-pyfunc.md`](skills/databricks-ml-training/references/custom-pyfunc.md) |
-| 1197 | ✓ | [`skills/databricks-ml-training/references/feature-store.md`](skills/databricks-ml-training/references/feature-store.md) |
+| 1197 | ✓ | [`skills/databricks-ml-training/references/feature-tables.md`](skills/databricks-ml-training/references/feature-tables.md) |
 | 1198 | ✓ | [`skills/databricks-ml-training/references/feature-views.md`](skills/databricks-ml-training/references/feature-views.md) |
 | 1199 | ✓ | [`skills/databricks-ml-training/references/genai-agents.md`](skills/databricks-ml-training/references/genai-agents.md) |
 | 1200 | ✓ | [`skills/databricks-ml-training/SKILL.md`](skills/databricks-ml-training/SKILL.md) |

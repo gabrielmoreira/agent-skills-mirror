@@ -52,7 +52,7 @@ Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 16
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/TESTING_ACCEPTANCE.md`
-- `RELEASE_CHECKLIST.md`
+- `docs/RELEASE_CHECKLIST.md`
 - `scripts/winqa/README.md`
 
 ## File Index
@@ -62,9 +62,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`artifacts/game-ads/run-20260921/runner-variants/AGENTS.md`](artifacts/game-ads/run-20260921/runner-variants/AGENTS.md) |
-| 3 | ✓ | [`artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md`](artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md) |
-| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 3 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md`](docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md) |
+| 4 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md`](docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md) |
 | 5 | ✓ | [`docs/MULTI_AGENT_GUARDRAILS.md`](docs/MULTI_AGENT_GUARDRAILS.md) |
 | 6 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
 | 7 | ✓ | [`docs/RELEASE_1_5_1.md`](docs/RELEASE_1_5_1.md) |
@@ -74,8 +74,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
 | 12 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
 | 13 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
-| 14 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
-| 15 | → | [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) |
+| 14 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| 15 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
 | 16 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
 
 ---

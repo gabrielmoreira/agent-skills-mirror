@@ -14,6 +14,12 @@ member claw that owns the capability and returns the result. It is the internal
 counterpart to **eN2N** (external federation between *different* operators over
 the NCFED mesh — see [N2N-PEERING-NETCLAWS.md](../N2N-PEERING-NETCLAWS.md)).
 
+## Genie worlds member
+
+The Border owns and routes the optional `genie-worlds` OpenClaw member. Its isolated home is an execution boundary within that Risk. The profile exposes six bounded Google-world controls and the `netclaw-genie-worlds` skill. Configure its private `NETCLAW_GENIE_CONTROL_FILE` reference to the owner-run local backend. It receives no Google key, CML/pyATS credentials or raw snapshot. Setup and discovery do not authorize generation. The backend requires an exact projection review and finite budget, retains unknown outcomes and records terminal evidence independently of the Border/member lifetime.
+
+Actual standalone Google recordings and a Border-routed Sonnet/skill/MCP/Google lifecycle are verified on Mac, including navigation, stop and an original-provider terminal receipt. The retained member uses a credential-free evidence-only backend. This testing posture does not qualify production confinement or other live platforms. Use the reviewed member specification and [Genie setup guide](GENIE-WORLDS.md).
+
 ## Why
 
 One monolithic NetClaw carrying 190+ skills is expensive (huge context per turn)
@@ -638,3 +644,5 @@ from the etcd quorum made it report `no_quorum` within seconds and the other Bor
 rejoined as a follower. A two-Border cluster needs the third (witness) etcd voter: one Border plus the witness is a majority,
 one Border alone is not. Posture (`GET /api/hud/posture`, VS Code "NetClaw: Show Node Posture") lists each component inside
 or outside the sandbox and the guard state. Evidence and gaps: `specs/185-openshell-defenseclaw-gcp/verification.md`.
+
+The same sandboxed Border and a three-region HA group were also built on **Azure** (R10, spec 198): see [NetClaw in Azure](NETCLAW-IN-AZURE.md), the evidence in `specs/198-azure-multicloud-ha/verification.md`, and the [multi-cloud mesh](NETCLAW-MULTICLOUD-MESH.md) for how an Azure group and a GCP group relate.

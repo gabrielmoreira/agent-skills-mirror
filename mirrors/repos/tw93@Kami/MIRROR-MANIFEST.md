@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tw93/Kami` — 26 default patterns, 0 followed patterns, 132 file(s) materialized.
+Mirror of `tw93/Kami` — 26 default patterns, 0 followed patterns, 133 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tw93/Kami` — 26 default patterns, 0 followed patterns, 132 file(s) 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 132 |
+| Files         | 133 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -171,26 +171,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 110 | ✓ | [`skills/kami/scripts/ensure-fonts.sh`](skills/kami/scripts/ensure-fonts.sh) |
 | 111 | ✓ | [`skills/kami/scripts/font_compat.py`](skills/kami/scripts/font_compat.py) |
 | 112 | ✓ | [`skills/kami/scripts/hangul.py`](skills/kami/scripts/hangul.py) |
-| 113 | ✓ | [`skills/kami/scripts/hant.py`](skills/kami/scripts/hant.py) |
-| 114 | ✓ | [`skills/kami/scripts/highlight.py`](skills/kami/scripts/highlight.py) |
-| 115 | ✓ | [`skills/kami/scripts/html_visibility.py`](skills/kami/scripts/html_visibility.py) |
-| 116 | ✓ | [`skills/kami/scripts/lint.py`](skills/kami/scripts/lint.py) |
-| 117 | ✓ | [`skills/kami/scripts/math_render.py`](skills/kami/scripts/math_render.py) |
-| 118 | ✓ | [`skills/kami/scripts/mathjax_svg.js`](skills/kami/scripts/mathjax_svg.js) |
-| 119 | ✓ | [`skills/kami/scripts/mathjax-runtime/package-lock.json`](skills/kami/scripts/mathjax-runtime/package-lock.json) |
-| 120 | ✓ | [`skills/kami/scripts/mathjax-runtime/package.json`](skills/kami/scripts/mathjax-runtime/package.json) |
-| 121 | ✓ | [`skills/kami/scripts/mcp_server.py`](skills/kami/scripts/mcp_server.py) |
-| 122 | ✓ | [`skills/kami/scripts/mermaid_normalize.py`](skills/kami/scripts/mermaid_normalize.py) |
-| 123 | ✓ | [`skills/kami/scripts/optional_deps.py`](skills/kami/scripts/optional_deps.py) |
-| 124 | ✓ | [`skills/kami/scripts/package.json`](skills/kami/scripts/package.json) |
-| 125 | ✓ | [`skills/kami/scripts/render.py`](skills/kami/scripts/render.py) |
-| 126 | ✓ | [`skills/kami/scripts/shared.py`](skills/kami/scripts/shared.py) |
-| 127 | ✓ | [`skills/kami/scripts/site_facts.py`](skills/kami/scripts/site_facts.py) |
-| 128 | ✓ | [`skills/kami/scripts/tokens.py`](skills/kami/scripts/tokens.py) |
-| 129 | ✓ | [`skills/kami/scripts/verify.py`](skills/kami/scripts/verify.py) |
-| 130 | ✓ | [`skills/kami/scripts/visual.py`](skills/kami/scripts/visual.py) |
-| 131 | ✓ | [`skills/kami/SKILL.md`](skills/kami/SKILL.md) |
-| 132 | ✓ | [`skills/kami/VERSION`](skills/kami/VERSION) |
+| 113 | ✓ | [`skills/kami/scripts/hans.py`](skills/kami/scripts/hans.py) |
+| 114 | ✓ | [`skills/kami/scripts/hant.py`](skills/kami/scripts/hant.py) |
+| 115 | ✓ | [`skills/kami/scripts/highlight.py`](skills/kami/scripts/highlight.py) |
+| 116 | ✓ | [`skills/kami/scripts/html_visibility.py`](skills/kami/scripts/html_visibility.py) |
+| 117 | ✓ | [`skills/kami/scripts/lint.py`](skills/kami/scripts/lint.py) |
+| 118 | ✓ | [`skills/kami/scripts/math_render.py`](skills/kami/scripts/math_render.py) |
+| 119 | ✓ | [`skills/kami/scripts/mathjax_svg.js`](skills/kami/scripts/mathjax_svg.js) |
+| 120 | ✓ | [`skills/kami/scripts/mathjax-runtime/package-lock.json`](skills/kami/scripts/mathjax-runtime/package-lock.json) |
+| 121 | ✓ | [`skills/kami/scripts/mathjax-runtime/package.json`](skills/kami/scripts/mathjax-runtime/package.json) |
+| 122 | ✓ | [`skills/kami/scripts/mcp_server.py`](skills/kami/scripts/mcp_server.py) |
+| 123 | ✓ | [`skills/kami/scripts/mermaid_normalize.py`](skills/kami/scripts/mermaid_normalize.py) |
+| 124 | ✓ | [`skills/kami/scripts/optional_deps.py`](skills/kami/scripts/optional_deps.py) |
+| 125 | ✓ | [`skills/kami/scripts/package.json`](skills/kami/scripts/package.json) |
+| 126 | ✓ | [`skills/kami/scripts/render.py`](skills/kami/scripts/render.py) |
+| 127 | ✓ | [`skills/kami/scripts/shared.py`](skills/kami/scripts/shared.py) |
+| 128 | ✓ | [`skills/kami/scripts/site_facts.py`](skills/kami/scripts/site_facts.py) |
+| 129 | ✓ | [`skills/kami/scripts/tokens.py`](skills/kami/scripts/tokens.py) |
+| 130 | ✓ | [`skills/kami/scripts/verify.py`](skills/kami/scripts/verify.py) |
+| 131 | ✓ | [`skills/kami/scripts/visual.py`](skills/kami/scripts/visual.py) |
+| 132 | ✓ | [`skills/kami/SKILL.md`](skills/kami/SKILL.md) |
+| 133 | ✓ | [`skills/kami/VERSION`](skills/kami/VERSION) |
 
 ---
 

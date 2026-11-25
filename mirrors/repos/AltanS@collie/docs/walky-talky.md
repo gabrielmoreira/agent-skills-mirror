@@ -108,6 +108,15 @@ pane has no space, so it lists every pane and prints no such line.
   the name a person gave it, and TITLE the title its agent gave it. Several sessions can share one
   FOLDER; NAME and TITLE tell them apart. To reach "the session that fixes the login in `work`", keep the
   rows whose SPACE is `work` and pick the one whose NAME or TITLE says so.
+- **A NAME matches only as a whole name.** The words you give are the NAME, or the NAME with a short
+  mark of its space in front: `oc lead` for "the lead" in the space `orchid`. A NAME, FOLDER or SPACE
+  that only holds the word among others is no match, so `seo via an` is not "the seo session". With no
+  match the agent asks you and names the rows it saw. "The lead", with no space named, is the lead of
+  the agent's own space.
+- **An address from a note is never repaired.** An address from a note, a brief or an old message can
+  carry a token that is not the one `who` prints now. The agent never swaps the token and sends. When
+  the row's NAME is the name the note used, it sends to the address `who` prints. With another NAME, or
+  no name in the note, it sends nothing and asks you.
 - **NAME** is the name a person gave the session: a rename in Collie, a name set in its harness (Claude
   Code's `/rename`, pi's `/name`, an Oh My Pi title you set), or the name of a tab that holds only that
   pane. **TITLE** is the title the agent wrote for the session itself (Claude Code's own title, Oh My Pi's
@@ -124,16 +133,34 @@ pane has no space, so it lists every pane and prints no such line.
 - **`, walky off` after STATE** means that session turned its WalkyTalky off. It takes messages
   from you only ([Turn it off for one session](#turn-it-off-for-one-session)).
 
-`send` waits up to 15 seconds for the receipt, then prints three lines: the id, the pane, and the
-state in words.
+`send` waits up to 15 seconds for the receipt. For a send to one pane it then prints the id, the pane,
+who got the message, and the state in words.
 
 ```text
 wt_k3f9x2m8q1a0
 to collie-7k2m9p/w54:p1G#1adi, claude, my-app#fix-login
+to: login fix · work · desk
 typed into the pane
 ```
 
-When the message is not typed yet, a fourth line says `check later: collie walky status <id>`.
+The `to:` line is the NAME, SPACE and MACHINE of the pane, as `who` prints that row, taken from the
+bridge that resolved the address. A session with no NAME prints `-`. Read it: it shows a wrong pick at
+once. It is not printed for `here`, a folder or a `reply`.
+
+When the message is not typed yet, a line says `check later: collie walky status <id>`.
+
+When the pane that sends holds a message from another agent session that it has not answered with
+`reply`, that arrived in the last 10 minutes, `send` adds one last line. It names the newest such
+message, never a word of its body or subject:
+
+```text
+note: wt_n2d8s1v7c4b9 from api docs is not answered. To answer it: collie walky reply wt_n2d8s1v7c4b9 "<text>"
+```
+
+It is a notice, not a refusal: the message is sent as asked. The line does not appear when the
+recipient is the sender of that message, once the pane answered it with `reply`, for a message from an
+operator, or for a send to `here` or a folder. `send --json` carries the same two facts as `recipient`
+and `unanswered`. An older bridge sends neither field, and an older `collie` prints neither line.
 With no text after the address, the body is read from stdin:
 
 ```sh
@@ -146,7 +173,9 @@ git log --oneline -5 | collie walky send collie-7k2m9p/w54:p1G#1adi
 into the sender's pane as the sender's next prompt, with `reply to <id>` in its header. An agent
 that sent a message ends its turn and waits for that prompt. It does not poll and it does not sleep.
 If the sender's pane is busy, the reply waits as in [Into a busy pane](#into-a-busy-pane). `collie
-walky inbox` shows it too. `status` tells you the message was typed. It does not tell you the
+walky inbox` shows it too. An agent answers the newest message from another agent with `reply <id>`,
+also in the middle of an exchange with a third session, because an address it wrote to before is not
+the sender of that message. `send` is for a message it starts. `status` tells you the message was typed. It does not tell you the
 receiver read it or answered it.
 
 > **Note.** `send` works only inside a pane. From a plain terminal it is refused with
@@ -297,7 +326,9 @@ checks again before it types a message that was held. It lets a message through 
   pane the flag is a usage error, because only an agent's message has a space to leave.
 
 Every other send is refused `outside your space`, with a hint to use `here`, a reply or `--outside`.
-An agent uses `--outside` only when its operator asked for it, as with `--wake`. An agent's `all` and
+An agent uses `--outside` only when its operator asked for it, as with `--wake`: the operator named the
+other space or gave the address. A session the agent found outside its space by its name alone is not
+that, so the agent tells the operator which session it found and where, and stops. An agent's `all` and
 `<member>/all` need the flag, and a bare word such as `my-app` reaches the panes of other spaces only
 with it. The receipt records how the message passed. The bridge checks the space before the flag. A
 message with `--outside` to a pane of your own space passes as `in`, and its header has no `outside`
@@ -456,6 +487,11 @@ collie walky cancel wt_n2d8s1v7c4b9
   "already typed, nothing to take back" and keeps its receipt. A second `cancel` prints the receipt
   and changes nothing. From another pane it is refused: only the sender can cancel it.
 
+An id that starts with `ak_` is an ask, not a message. `status ak_...` prints the state of that ask,
+and `cancel ak_...` takes back 1 to 5 asks at once. `collie walky ask` and `collie walky asks` send
+and list asks. They are not messages: your answers come back as one message, with the subject "Answers to
+your asks" ([What an agent does](asks.md#what-an-agent-does)).
+
 Every verb takes `--json` for a script.
 
 ## Across a crew
@@ -497,10 +533,10 @@ certificate with its own word for it, so the receiving machine checks the sender
   the lead leaves it out, and the typed line there has no `about` part. The body is the same. A member
   whose lead is older than 1.29.0 sends the message without its subject and prints
   `The subject was left out: the lead of this crew runs a Collie older than 1.29.0.`
-- **A Decision goes to the lead's Hill.** `collie hill post` on a member posts on the lead, and the
-  answer comes back to the session as a message through the lead. An answer to a session whose
-  machine is not answering is not sent, and the card stays open
-  ([Decisions from any machine](crew.md#decisions-from-any-machine)).
+- **An ask goes to the lead's Asks.** `collie walky ask` on a member sends the ask to the lead, and the
+  answers come back to the session as a message through the lead. An answer to a session whose
+  machine is not answering is not sent, and the ask stays open
+  ([Asks from any machine](crew.md#asks-from-any-machine)).
 
 The receipt's `verified` field says how the sender was known. `origin` means the sender's own key
 was checked. `lead` means the lead checked it, and this machine trusts the lead. `local` means
@@ -628,8 +664,8 @@ An agent uses WalkyTalky only when it knows how. Collie writes the skill that te
 your agents' own skills folders.
 
 The skill is a short text. It teaches the agent the `collie walky` verbs, how to read the header
-of a message, and when not to send. It also teaches the agent to put a Decision on the hill with
-`collie hill post`, with one example and a pointer to `collie hill --help` for the rules, and to read what a
+of a message, and when not to send. It also teaches the agent to leave an open question for you as an ask with
+`collie walky ask`, with one example, the rules and the way to close an ask, and to read what a
 trick asks of it with `collie trick skill <id>`. A copy installed before this text read as stale until the next
 `collie skill sync`. An agent keeps only the skill's name and its one-line description in its prompt.
 It reads the rest when it opens the skill.
@@ -659,9 +695,9 @@ collie skill install claude
 `collie skill install all` installs into every harness whose config folder exists. A running agent
 reads its instructions at start, so restart it after an install.
 
-Only `collie update`, `collie skill install`, `collie skill sync` and a change of the Hill's switch
-write those files. No bridge start touches them. The skill holds the Hill's section only while the
-Hill is on ([Switch the Hill on or off](hill.md#switch-the-hill-on-or-off)).
+Only `collie update`, `collie skill install`, `collie skill sync` and a change of the Asks switch
+write those files. No bridge start touches them. The skill holds the Asks section only while
+Asks is on ([Turn Asks on or off](asks.md#turn-asks-on-or-off)).
 
 ### Where the skill goes
 
@@ -815,7 +851,7 @@ These are the limits that stay on. Each bridge counts them for its own panes, on
 
 | Limit | Refused as |
 | --- | --- |
-| 30 messages per sender in 10 minutes. A sender is its kind, machine and pane, never its label. The Hill's "Tell all sessions now" counts in a budget of its own, so it never uses up the one your answers go out on | `rate limit` |
+| 30 messages per sender in 10 minutes. A sender is its kind, machine and pane, never its label. The Asks page's "Tell all sessions now" counts in a budget of its own, so it never uses up the one your answers go out on | `rate limit` |
 | Your broadcast to `all` or `<member>/all` counts one message per pane it reaches | `rate limit` |
 | 12 messages in 10 minutes between the same two panes, either direction. `COLLIE_WALKY_PAIR_LIMIT` (`walky_pair_limit` in the `[bridge]` section of the config file) sets it, from 1 to 100, and each machine counts for itself | `pair limit` |
 | On a lead, 60 messages in 10 minutes from one machine, all its panes together | `rate limit` |

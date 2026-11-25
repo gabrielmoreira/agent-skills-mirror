@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/agent-lightning` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `microsoft/agent-lightning` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/agent-lightning` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,14 +63,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`.agents/skills/release/SKILL.md`](.agents/skills/release/SKILL.md) |
 | 3 | ✓ | [`skills/agent-lightning/.claude-plugin/plugin.json`](skills/agent-lightning/.claude-plugin/plugin.json) |
 | 4 | ✓ | [`skills/agent-lightning/SKILL.md`](skills/agent-lightning/SKILL.md) |
-| 5 | ✓ | [`skills/assets/agent-lightning-alfworld-success-finale-cost.svg`](skills/assets/agent-lightning-alfworld-success-finale-cost.svg) |
-| 6 | ✓ | [`skills/assets/agent-lightning-alfworld-success-overall-cost.svg`](skills/assets/agent-lightning-alfworld-success-overall-cost.svg) |
-| 7 | ✓ | [`skills/assets/agent-lightning-officeqa-correctness-finale-cost.svg`](skills/assets/agent-lightning-officeqa-correctness-finale-cost.svg) |
-| 8 | ✓ | [`skills/assets/agent-lightning-officeqa-correctness-overall-cost.svg`](skills/assets/agent-lightning-officeqa-correctness-overall-cost.svg) |
-| 9 | ✓ | [`skills/assets/agent-lightning-spreadsheetbench-accuracy-finale-cost.svg`](skills/assets/agent-lightning-spreadsheetbench-accuracy-finale-cost.svg) |
-| 10 | ✓ | [`skills/assets/agent-lightning-spreadsheetbench-accuracy-overall-cost.svg`](skills/assets/agent-lightning-spreadsheetbench-accuracy-overall-cost.svg) |
-| 11 | ✓ | [`skills/assets/agl-skill.pdf`](skills/assets/agl-skill.pdf) |
-| 12 | ✓ | [`skills/README.md`](skills/README.md) |
+| 5 | ✓ | [`skills/assets/agent-lightning-finale-cost.svg`](skills/assets/agent-lightning-finale-cost.svg) |
+| 6 | ✓ | [`skills/assets/agent-lightning-overall-cost.svg`](skills/assets/agent-lightning-overall-cost.svg) |
+| 7 | ✓ | [`skills/assets/agl-skill.pdf`](skills/assets/agl-skill.pdf) |
+| 8 | ✓ | [`skills/README.md`](skills/README.md) |
 
 ---
 

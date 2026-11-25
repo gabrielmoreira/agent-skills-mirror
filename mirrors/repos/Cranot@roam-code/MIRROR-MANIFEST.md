@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Cranot/roam-code` — 26 default patterns, 8 followed patterns, 45 file(s) materialized.
+Mirror of `Cranot/roam-code` — 26 default patterns, 8 followed patterns, 46 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Cranot/roam-code` — 26 default patterns, 8 followed patterns, 45 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 45 |
+| Files         | 46 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -89,28 +89,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`.claude/skills/roam-product-writing/SKILL.md`](.claude/skills/roam-product-writing/SKILL.md) |
 | 22 | ✓ | [`.claude/skills/roam-release-readiness/SKILL.md`](.claude/skills/roam-release-readiness/SKILL.md) |
 | 23 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 24 | ✓ | [`docs/agent-cli.md`](docs/agent-cli.md) |
-| 25 | ✓ | [`docs/case-table.md`](docs/case-table.md) |
-| 26 | ✓ | [`docs/COMMANDS.md`](docs/COMMANDS.md) |
-| 27 | ✓ | [`docs/containers.md`](docs/containers.md) |
-| 28 | ✓ | [`docs/fresh-install-smoke.md`](docs/fresh-install-smoke.md) |
-| 29 | ✓ | [`docs/language-support.md`](docs/language-support.md) |
-| 30 | ✓ | [`docs/mcp-protocol-compatibility.md`](docs/mcp-protocol-compatibility.md) |
-| 31 | ✓ | [`docs/mcp-tools.md`](docs/mcp-tools.md) |
-| 32 | ✓ | [`docs/measurements.md`](docs/measurements.md) |
-| 33 | ✓ | [`docs/network-boundary.md`](docs/network-boundary.md) |
-| 34 | ✓ | [`docs/sibling-patch-network-v1.md`](docs/sibling-patch-network-v1.md) |
-| 35 | ✓ | [`docs/website-maintenance.md`](docs/website-maintenance.md) |
-| 36 | ✓ | [`skills/roam/SKILL.md`](skills/roam/SKILL.md) |
-| 37 | ✓ | [`templates/distribution/landing-page/llms.txt`](templates/distribution/landing-page/llms.txt) |
-| 38 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 39 | → | [`docs/ci-integration.md`](docs/ci-integration.md) |
-| 40 | → | [`docs/concepts/detector-evidence.md`](docs/concepts/detector-evidence.md) |
-| 41 | → | [`docs/concepts/verification-evidence.md`](docs/concepts/verification-evidence.md) |
-| 42 | → | [`docs/README.md`](docs/README.md) |
-| 43 | → | [`docs/releases.md`](docs/releases.md) |
-| 44 | → | [`docs/repository-maintenance.md`](docs/repository-maintenance.md) |
-| 45 | → | [`docs/understanding-roam.md`](docs/understanding-roam.md) |
+| 24 | ✓ | [`dev/site-replay-offers/site/llms.txt`](dev/site-replay-offers/site/llms.txt) |
+| 25 | ✓ | [`docs/agent-cli.md`](docs/agent-cli.md) |
+| 26 | ✓ | [`docs/case-table.md`](docs/case-table.md) |
+| 27 | ✓ | [`docs/COMMANDS.md`](docs/COMMANDS.md) |
+| 28 | ✓ | [`docs/containers.md`](docs/containers.md) |
+| 29 | ✓ | [`docs/fresh-install-smoke.md`](docs/fresh-install-smoke.md) |
+| 30 | ✓ | [`docs/language-support.md`](docs/language-support.md) |
+| 31 | ✓ | [`docs/mcp-protocol-compatibility.md`](docs/mcp-protocol-compatibility.md) |
+| 32 | ✓ | [`docs/mcp-tools.md`](docs/mcp-tools.md) |
+| 33 | ✓ | [`docs/measurements.md`](docs/measurements.md) |
+| 34 | ✓ | [`docs/network-boundary.md`](docs/network-boundary.md) |
+| 35 | ✓ | [`docs/sibling-patch-network-v1.md`](docs/sibling-patch-network-v1.md) |
+| 36 | ✓ | [`docs/website-maintenance.md`](docs/website-maintenance.md) |
+| 37 | ✓ | [`skills/roam/SKILL.md`](skills/roam/SKILL.md) |
+| 38 | ✓ | [`templates/distribution/landing-page/llms.txt`](templates/distribution/landing-page/llms.txt) |
+| 39 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 40 | → | [`docs/ci-integration.md`](docs/ci-integration.md) |
+| 41 | → | [`docs/concepts/detector-evidence.md`](docs/concepts/detector-evidence.md) |
+| 42 | → | [`docs/concepts/verification-evidence.md`](docs/concepts/verification-evidence.md) |
+| 43 | → | [`docs/README.md`](docs/README.md) |
+| 44 | → | [`docs/releases.md`](docs/releases.md) |
+| 45 | → | [`docs/repository-maintenance.md`](docs/repository-maintenance.md) |
+| 46 | → | [`docs/understanding-roam.md`](docs/understanding-roam.md) |
 
 ---
 

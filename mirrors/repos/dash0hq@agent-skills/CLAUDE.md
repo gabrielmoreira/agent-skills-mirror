@@ -48,7 +48,24 @@ Follow these rules when changing skill content:
   The registry completeness test fails CI on unclassified files, stale entries, and uncovered dedicated files.
 - **Every fenced example must validate or carry an `eval:` annotation.**
   Unclassifiable blocks fail CI; use `<!-- eval:skip -->`, `<!-- eval:fragment -->`, `<!-- eval:k8s -->`, or `<!-- eval:collector-config -->` per the annotation table in [evals/custom/README.md](evals/custom/README.md).
-  `<!-- eval:fragment -->` is context-aware: on a `yaml` or untagged block it marks a service-less Collector fragment, and on an SDK-code block it marks a code fragment that is reported but not compiled — use it on a genuinely-complete Go block only when the block is deliberately uncompilable, never to hide a real compile failure.
+  `<!-- eval:fragment -->` is context-aware: on a `yaml` or untagged block it marks a service-less Collector fragment, and on an SDK-code block it marks a code fragment that is reported but not compiled — use it on a genuinely-complete SDK-code block only when the block is deliberately uncompilable, never to hide a real compile failure.
+- **Keep the Rust blocks of a rule file compilable as 1 crate.**
+  The validator writes each `// src/<path>.rs` block to that path and a `fn main` block to `src/main.rs`, and builds `Cargo.toml` from every `toml` block of the file, so declare every crate the code uses in those `toml` blocks; the assembly rules are in [evals/custom/README.md](evals/custom/README.md).
+- **Import only pinned packages in JavaScript and TypeScript examples.**
+  The validator type-checks every complete block against `evals/custom/examples/containers/javascript/package.json`; add a package a new example imports to that pin, and start a block that other blocks import through `@/` with a `// src/<path>.ts` comment line.
+- **Import only the standard library and pinned packages in Python examples, and import every module a block uses.**
+  The validator type-checks every complete block with mypy against `evals/custom/examples/containers/python/requirements.txt`; add a package a new example imports to that pin, start a block that other blocks import with a `# <path>.py` comment line, and import standard-library modules such as `traceback` explicitly, because undefined names are not reported.
+- **Declare everything a complete Java block uses.**
+  The validator compiles every block with a top-level type against `evals/custom/examples/containers/java/pom.xml`, so undefined names fail: declare stand-ins such as `record Order(...)` for application types, add an artifact a new example imports to that pin, and keep each public type at the path its `package` and name imply, or name the file with a `// src/main/java/<path>.java` first line.
+- **Make complete C# examples compile on their own.**
+  The validator compiles every C# block that declares a `namespace` or a top-level type, or starts with a `// <path>.cs` comment line, against `evals/custom/examples/containers/csharp/Examples.csproj`; declare every type, field, and method the block uses, and put top-level statements only in a block that starts with `// Program.cs`.
+- **Require only pinned gems in Ruby examples.**
+  A Ruby block with a top-level `require` or a `# <path>.rb` first line is checked against `evals/custom/examples/containers/ruby/Gemfile`: add a gem a new example requires to that pin with an exact version, and require the standard libraries a block uses, such as `net/http`, because constants and methods under a loaded library are resolved.
+- **Use only pinned packages in PHP examples.**
+  A PHP block with a top-level `use` statement, a `<?php` tag, or a `// <path>.php` first line is analysed with PHPStan against `evals/custom/examples/containers/php/composer.json`; add a package a new example uses to that pin and regenerate `composer.lock`.
+  A PHP block with none of these markers is a fragment and is not checked.
+- **Import only pinned libraries in Scala examples.**
+  The validator compiles every complete Scala block against `evals/custom/examples/containers/scala/build.sbt`; add a library a new example imports to that pin by hand, and start blocks that reference each other with a `// src/main/scala/<path>.scala` comment line.
 - **Mark deliberately wrong examples.**
   Use a `// BAD`-style line comment or `<!-- eval:bad -->` so the validator exempts them.
 - **Keep fixture data synthetic.**
