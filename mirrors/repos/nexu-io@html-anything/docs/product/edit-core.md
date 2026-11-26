@@ -34,6 +34,8 @@ Studio groups the automatic saves from one typing burst or compound gesture into
 
 ### Reading a saved file
 
+Hosted Studio reads current source through `GET /api/projects/:id/file-source?path=…`. A browser must revalidate its private copy so it can reuse the content when the file version matches. Shared caches must bypass this route, including for filenames ending in `.svg`, `.css` and `.js`.
+
 Studio compares the complete request payload with the patch payload. A patch that exceeds the diff computation budget can still be represented as one replacement. A direct caller submitting a patch over 64 KiB receives a request to send `content` if its replacement instructions are provably at least as large as the whole file on the wire. The API makes this check using byte offsets and lengths, including an allowance for JSON escaping.
 
 A small patch creates an immutable file revision in PostgreSQL. When a second Studio receives the project's SSE event, it can request changes since its confirmed file version. A reader without a matching base can request the complete contents. The API, preview and export workers reconstruct the requested version from a complete baseline plus the following patches. When an edit reaches 32 patches or 256 KiB of serialized patches since the last scheduled or completed baseline, its transaction marks that exact file version for the media worker. The next edit starts a new counting interval. A single large patch can cross the threshold in one edit. Studio and the semantic editor choose a patch for localized changes when it saves transfer bytes and use full contents for wholesale rewrites. Saving and reopening work while the worker is stopped or building a baseline. The worker reads the base and uploads the new object outside database transactions. Short transactions protect the pending object from garbage collection and publish the completed baseline. A downloadable file uses a materialized, content-addressed blob. A file version stays valid when a new baseline is produced.
@@ -73,6 +75,8 @@ Editing the mounted box preserves the current animation and its generated child 
 A Studio drop submits the host composition edit and its catalog component name in one request. Missing dependencies and the host share a project version and undo entry. A stale host or failed download leaves the project unchanged. An existing dependency retains the user's edits. Remote callers can supply an edited `hostFile` to `openmotion_assets_use.install_component` for the same transaction. Omitting it deliberately installs the component for later use.
 
 ### Ordered Studio writes
+
+See the [Studio preview and edit reconciliation plan](preview-edit-reconciliation.md) for how local gestures, save receipts and Agent edits reach the mounted player.
 
 Hosted Studio queues completed edits for a project in the order the user made them. It reserves a place before reading a missing file or waiting for an earlier save. The browser fetches only the direct inputs it needs. Binary dependencies require their file version. Pointer samples paint locally. The first change to a file in a packet carries its known version, or `null` for a new file. A later change to that file in the same packet points to the previous operation that wrote it. The transport sends after 100 ms of inactivity, at capacity, or one second after the first waiting edit when available. A following packet uses the previous receipt. The user can keep editing throughout. Each completed action retains its own operation ID and undo semantics.
 

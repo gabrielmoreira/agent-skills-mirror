@@ -567,6 +567,42 @@ root，寫入該 root 的 `targets`，除非 server 自己指定了 `targets`。
 - 移除共用 server，或把它改回 global，會在同一次儲存中從每個 `use` 清單移除它的名稱。
 - 編輯共用 server 時會保留它的 `global: false`，除非該次編輯設定了 `global`。
 
+#### 只在一個 project 修改共用 server {#override-a-shared-server}
+
+root 可以在 `overrides` 下、以 server 名稱為 key，修改它使用的共用 server 的部分設定。
+連線設定（`command`、`args`、`url`、`headers`、`env`）沿用共用 server 的，只需定義一次：
+
+```yaml
+mcp:
+  targets: [pi]
+  servers:
+    internal-docs:
+      global: false
+      url: https://docs.example.com/mcp
+      piOptions:
+        exposure: codemode
+  projects:
+    ~/work/project01:
+      use: [internal-docs]
+    ~/work/project02:
+      use: [internal-docs]
+      overrides:
+        internal-docs:
+          piOptions:
+            exposure: direct     # 只有 project02；project01 維持 codemode
+```
+
+| 欄位 | 在該 root 中 |
+|---|---|
+| `targets` | 取代 server 的 targets；空清單表示該 root 不寫入這個 server |
+| `tools` | 取代 server 的工具政策 |
+| `piOptions` | 依 key 合併進 server 的值 |
+| `options` | 依 Agent 與 key 合併進 server 的值 |
+
+root 實際載入的 server 也必須符合上面所有規則，因此 override 的 `targets` 不能指名
+account，也不能設定 Pi 沒有的 exposure。override 只能指名該 root `use` 中的 server。在該
+root 關閉這個 server、移除它，或把它改回 global，都會在同一次儲存中移除 override。
+
 `skillshare mcp list` 會為每個共用 server 加上一列 `shared`，列出使用它的 projects，
 或顯示 `not used by any project`。`mcp list --json` 有一個頂層的 `shared` 陣列：
 
@@ -576,8 +612,8 @@ root，寫入該 root 的 `targets`，除非 server 自己指定了 `targets`。
 
 互動式清單會顯示使用共用 server 的 projects 的 targets，詳細資訊會列出這些 projects。沒有 project 使用共用 server 時，`mcp check` 會註明。
 
-這個版本不會把既有的個別 project 副本轉換成共用 server，也沒有指令可以編輯 `use`。
-請編輯 `config.yaml`，或使用 [dashboard](#projects-in-the-dashboard) 中的開關。
+這個版本不會把既有的個別 project 副本轉換成共用 server，也沒有指令可以編輯 `use` 或 `overrides`。
+請編輯 `config.yaml`，或使用 [dashboard](#projects-in-the-dashboard) 中的開關和 **Override** 對話框。
 在 `mcp.projects` 內用 YAML anchor 共用的 server 仍然可用，但 dashboard 與
 `skillshare mcp add` 不會把這些副本視為互相連結。
 
@@ -599,6 +635,7 @@ root，寫入該 root 的 `targets`，除非 server 自己指定了 `targets`。
   **Only in this project** 則列出只存在於該 project 的 servers。
 - 在 MCP 頁面中，server 的對話框有 **Loads in**：**Every project**，或 **Only
   projects that turn it on**。只要有共用 server，清單就會分成 **Global** 與 **Only in chosen projects** 兩區，共用 server 的列會顯示 **N projects**。展開該列，或在對話框選擇 **Only projects that turn it on**，會為 `mcp.projects` 的每個根目錄列出一個勾選框。**Save** 會一次在所有勾選或取消勾選的根目錄的 `use` 中加入或移除該名稱。**Add folder…** 會加入尚未列出的根目錄；它沒有自己的 `targets`，所以使用 `mcp.targets`。
+- 使用共用 server 的 project 可以 [override](#override-a-shared-server) 其中一部分設定。在 MCP 頁面展開該列，每個使用該 server 的 project 都會顯示它的 override；若 project 繼承了 Pi 的 tool exposure，則顯示該值，並附有 **Override** 或 **Edit override**；列標題會統計 override 的數量。在 project 的 **MCP** 分頁上，被 override 的 server 會帶 **Overridden** 標籤，其下一行說明該 project 改了什麼，鉛筆按鈕會開啟同一個對話框。對話框以唯讀方式顯示連線，並提供 Agents、Pi 的 tool exposure 和 tool policy，三者在你選擇值之前都跟隨 MCP 頁面；**Reset to default** 可清除其中一項。儲存會取代該 root 的 override，並保留對話框不顯示的設定，例如其他 `piOptions` 或 `options`。當共用 server 設定了 Pi 的 `toolExposure` 時，工具會被鎖定，因為 Pi 不接受與它並用的 tool policy。
 - 已關閉的 server 會顯示它在哪些 Agents 中被關閉的 logo。已開啟的 server 會顯示載入它的 Agents；
   被同名的 project server 取代時則不顯示。當 project 的某個 Agent
   不支援個別 project 開關時，該列會說明這個 server 在那裡仍會載入。如果項目列出了
@@ -736,7 +773,7 @@ skillshare mcp check docs --live --timeout 30s --json
 
 | 結果 | 等級 |
 |---|---|
-| server 有回應：它的名稱與版本、protocol 版本以及工具數量 | info |
+| server 有回應：它的名稱與版本、protocol 版本、工具數量與估計的 tokens | info |
 | 遠端 server 需要登入（HTTP 401） | warning |
 | 指令無法啟動、提早結束，或未在時限內回應 | error |
 | protocol error、不支援的 protocol 版本，或任何其他 HTTP 狀態 | error |
@@ -747,7 +784,7 @@ skillshare mcp check docs --live --timeout 30s --json
 本機 server 失敗時，訊息結尾會附上最多五行它的 stderr。`env`、`headers` 與 `bearerToken` 的值會從每則
 訊息中移除；短於四個字元的值則維持原樣。值會照原樣傳遞：Skillshare 永遠不會執行 Pi 的 `!command` 值，
 也不會讀取 `piOptions`。結束代碼遵循相同規則，只要發現任何 error 就是 1。`--live` 不會寫入任何設定檔，
-也不會留下操作紀錄項目；它只會在 state 目錄中保存[工具釘選](#pin-tool-definitions)。
+也不會留下操作紀錄項目；它只會在 state 目錄中保存[工具釘選](#pin-tool-definitions)與[工具 token 數](#count-tool-tokens)。
 
 使用 `--json` 時，有回應的 server 還會多一個 `live` 物件：
 
@@ -756,9 +793,9 @@ skillshare mcp check docs --live --timeout 30s --json
   "name": "docs",
   "ok": true,
   "findings": [
-    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s)", "subject": "docs-server" }
+    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s), ~4810 tokens", "subject": "docs-server" }
   ],
-  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12 }
+  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12, "toolTokens": 4810 }
 }
 ```
 
@@ -766,7 +803,13 @@ skillshare mcp check docs --live --timeout 30s --json
 
 dashboard 的 **檢查** 按鈕只執行靜態檢查。dashboard 只在一個地方探測 server：server 對話框
 [工具區塊](#tool-policy-dashboard)中的 **載入工具**，它會依對話框目前的欄位啟動 server 一次，
-列出它的工具。搭配 `--json` 時，`live` 也會包含 `toolNames`，即 `tools/list` 回傳的名稱。
+列出它的工具。搭配 `--json` 時，`live` 也會包含 `toolNames`（`tools/list` 回傳的名稱）與 `toolTokens`（每個工具的名稱、描述與輸入 schema 的估計 tokens，參見[計算工具 tokens](#count-tool-tokens)）。
+
+### 計算工具 tokens {#count-tool-tokens}
+
+Agent 在呼叫任何工具之前，就會把每個工具的名稱、描述與輸入 schema 載入模型的 context。`--live` 會依 server 估算這項成本，使用與 [`analyze`](/docs/reference/commands/analyze) 相同的估算方式：約每 4 個 ASCII 字元，或每個寬字元，算一個 token。info 訊息會顯示它（`~4810 tokens`），`--json` 則以 `live.toolTokens` 提供。報告之後，文字輸出還會加總每個 MCP target 載入的量，摘要與預算警告和 [`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions) 相同。
+
+每次成功的探測，都會把工具數量、tokens 與檢查時間，依範圍與 server 名稱存進 state 目錄的 `mcp/tool-costs.json`，與 `tool-pins.json` 放在一起。它是快取，下一次即時檢查會重寫；無法讀取的檔案視為空。[`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions)、`sync` 與 dashboard 的 **Context** 頁面會依 MCP target 加總這些數字，超過 [`context_budget.warn_mcp_tool_tokens`](/docs/reference/targets/configuration#context_budget) 時發出警告；它們不會啟動任何 server。尚未被即時檢查計算過的 server 會顯示為未計算。沒有 `--live` 時，`mcp check` 既不讀取也不寫入這些數字。編輯過的 server 會沿用同名的數字，直到下一次即時檢查。
 
 ### 釘選工具定義 {#pin-tool-definitions}
 
@@ -792,7 +835,7 @@ server 第一次回應時釘選每個工具，並把之後每次探測都與該�
 未搭配 `--live` 時既不會讀取也不會寫入釘選。你編輯過的 server（換了指令或 URL），或刪除後再新增的
 server，會以同一名稱保留它的釘選：如果它的工具確實有變化，接受一次新定義即可。
 `GET /api/mcp/check?live=1`（dashboard **檢查** 按鈕呼叫的端點，按鈕不會送出 `live`）
-也會釘選並比較，但不能接受。
+也會釘選、比較並儲存工具 tokens 數，但不能接受。dashboard **Context** 頁面的 **Check live** 按鈕會呼叫它。
 
 ## 停止管理某個 server {#stop-managing-a-server}
 
@@ -1065,7 +1108,8 @@ export default defineApp({ app: { accounts: { skillshare } } }, async (ctx) => (
   會以未解析的原始值送達 server。
 - 本機操作紀錄存放在 Skillshare state 目錄的 `mcp/` 下：
   `state.json`、寫入期間的 `pending.json`、`tool-pins.json`（`mcp check --live` 的
-  [工具釘選](#pin-tool-definitions)），以及 `backups/`（每個
+  [工具釘選](#pin-tool-definitions)）、`tool-costs.json`（其
+  [工具 tokens 數](#count-tool-tokens)），以及 `backups/`（每個
   Agent 檔案保留最新 20 份）。請勿把這個
   目錄當作可攜式清單分享出去。
 

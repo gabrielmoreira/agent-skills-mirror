@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 26 followed patterns, 142 file(s) materialized.
+Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 27 followed patterns, 143 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 26 followed patter
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 26 |
-| Files         | 142 |
+| Followed pats | 27 |
+| Files         | 143 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -75,6 +75,7 @@ Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 26 followed patter
 - `docs/wiki-generation.md`
 - `SECURITY.md`
 - `Documentation/kilo-code-mcp.md`
+- `gitnexus/tools/compiler-conformance/README.md`
 - `gitnexus/bench/receiver-resolution/BASELINE.md`
 - `docs/languages/receiver-resolution-audit.md`
 
@@ -216,16 +217,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 130 | → | [`Documentation/kilo-code-mcp.md`](Documentation/kilo-code-mcp.md) |
 | 131 | → | [`gitnexus/bench/receiver-resolution/BASELINE.md`](gitnexus/bench/receiver-resolution/BASELINE.md) |
 | 132 | → | [`gitnexus/prebuilds/bundled/README.md`](gitnexus/prebuilds/bundled/README.md) |
-| 133 | → | [`GUARDRAILS.md`](GUARDRAILS.md) |
-| 134 | → | [`MIGRATION.md`](MIGRATION.md) |
-| 135 | → | [`pr-swarm-review/orchestration.md`](pr-swarm-review/orchestration.md) |
-| 136 | → | [`pr-swarm-review/README.md`](pr-swarm-review/README.md) |
-| 137 | → | [`README.md`](README.md) |
-| 138 | → | [`RUNBOOK.md`](RUNBOOK.md) |
-| 139 | → | [`SECURITY.md`](SECURITY.md) |
-| 140 | → | [`TESTING.md`](TESTING.md) |
-| 141 | → | [`type-resolution-roadmap.md`](type-resolution-roadmap.md) |
-| 142 | → | [`type-resolution-system.md`](type-resolution-system.md) |
+| 133 | → | [`gitnexus/tools/compiler-conformance/README.md`](gitnexus/tools/compiler-conformance/README.md) |
+| 134 | → | [`GUARDRAILS.md`](GUARDRAILS.md) |
+| 135 | → | [`MIGRATION.md`](MIGRATION.md) |
+| 136 | → | [`pr-swarm-review/orchestration.md`](pr-swarm-review/orchestration.md) |
+| 137 | → | [`pr-swarm-review/README.md`](pr-swarm-review/README.md) |
+| 138 | → | [`README.md`](README.md) |
+| 139 | → | [`RUNBOOK.md`](RUNBOOK.md) |
+| 140 | → | [`SECURITY.md`](SECURITY.md) |
+| 141 | → | [`TESTING.md`](TESTING.md) |
+| 142 | → | [`type-resolution-roadmap.md`](type-resolution-roadmap.md) |
+| 143 | → | [`type-resolution-system.md`](type-resolution-system.md) |
 
 ---
 

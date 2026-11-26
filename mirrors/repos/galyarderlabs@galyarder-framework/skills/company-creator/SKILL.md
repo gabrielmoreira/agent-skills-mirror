@@ -14,7 +14,7 @@ description: >
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -276,3 +276,7 @@ git ls-remote https://github.com/owner/repo HEAD
 ```
 
 Do NOT copy external skill content into the package unless the user explicitly asks.
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a company package written to disk that conforms to the spec, not an interview summary or a hiring idea. The evidence is the generated package passing the spec rules: slugs, reporting lines, and workflow handoffs all present. Report by work: mode chosen, interview rounds completed, package files written, import path confirmed. Use the related skills (`founder-context` when the company needs real company facts, `using-forge-anything` when the work must route through the Forge flow, `writing-plans` when the package needs a build plan first). Update the forge-ceo memory with the company slug, the workflow pattern chosen, and the agent roster so the next company work starts from what is proven.

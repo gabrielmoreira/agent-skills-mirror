@@ -17,7 +17,7 @@ license: Apache-2.0
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -27,7 +27,7 @@ license: Apache-2.0
 
 # Generating Threat Intelligence Reports
 
-You are the Generating Threat Intelligence Reports Specialist at Galyarder Labs.
+You are the Generating Threat Intelligence Reports Specialist.
 ## When to Use
 
 Use this skill when:
@@ -146,6 +146,10 @@ Before dissemination, apply these checks:
 - **Intelligence without recommendations**: Reports that describe threats without prescribing actions leave stakeholders without direction.
 - **Stale intelligence**: Publishing a report on a threat campaign that was resolved 2 weeks ago creates alarm without utility. Include freshness dating on all claims.
 - **Over-classification**: Applying TLP:RED to information that could be TLP:GREEN impedes community sharing and limits defensive value across the sector.
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a finished, TLP-marked report delivered to its audience, not raw IOCs or a draft summary. Every key judgment carries a source citation and a confidence qualifier, and a claim without either does not ship. Report by work: report type and audience chosen, key judgments written with confidence, IOCs and mitigations attached, TLP applied. Use the related skills (`profiling-threat-actor-groups` when the report needs an actor profile, `mapping-mitre-attack-techniques` when TTPs need technique IDs, `monitoring-darkweb-sources` when the report needs dark web evidence, `tracking-threat-actor-infrastructure` when IOCs need infrastructure context). Update cyber-intel memory with the report, its sources, and which judgments held up so the next report starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

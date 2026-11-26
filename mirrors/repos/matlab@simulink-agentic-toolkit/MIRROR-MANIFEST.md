@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `matlab/simulink-agentic-toolkit` — 26 default patterns, 0 followed patterns, 51 file(s) materialized.
+Mirror of `matlab/simulink-agentic-toolkit` — 26 default patterns, 0 followed patterns, 52 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `matlab/simulink-agentic-toolkit` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 51 |
+| Files         | 52 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -92,24 +92,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 31 | ✓ | [`skills-catalog/real-time-simulation-and-testing/simulink-configure-real-time-target/SKILL.md`](skills-catalog/real-time-simulation-and-testing/simulink-configure-real-time-target/SKILL.md) |
 | 32 | ✓ | [`skills-catalog/real-time-simulation-and-testing/simulink-instrument-real-time-application/SKILL.md`](skills-catalog/real-time-simulation-and-testing/simulink-instrument-real-time-application/SKILL.md) |
 | 33 | ✓ | [`skills-catalog/real-time-simulation-and-testing/simulink-run-real-time-application/SKILL.md`](skills-catalog/real-time-simulation-and-testing/simulink-run-real-time-application/SKILL.md) |
-| 34 | ✓ | [`skills-catalog/signal-processing/simulink-streaming-dsp/SKILL.md`](skills-catalog/signal-processing/simulink-streaming-dsp/SKILL.md) |
-| 35 | ✓ | [`skills-catalog/simulink-block-and-blockset-authoring/simulink-create-block-icon/SKILL.md`](skills-catalog/simulink-block-and-blockset-authoring/simulink-create-block-icon/SKILL.md) |
-| 36 | ✓ | [`skills-catalog/simulink-environment-fundamentals/finding-simulink-examples/SKILL.md`](skills-catalog/simulink-environment-fundamentals/finding-simulink-examples/SKILL.md) |
-| 37 | ✓ | [`skills-catalog/simulink-modeling/simulink-integrate-python-code/SKILL.md`](skills-catalog/simulink-modeling/simulink-integrate-python-code/SKILL.md) |
-| 38 | ✓ | [`skills-catalog/simulink-modeling/simulink-use-c-function-block/SKILL.md`](skills-catalog/simulink-modeling/simulink-use-c-function-block/SKILL.md) |
-| 39 | ✓ | [`skills-catalog/simulink-simulation/authoring-simulink-inputs/SKILL.md`](skills-catalog/simulink-simulation/authoring-simulink-inputs/SKILL.md) |
-| 40 | ✓ | [`skills-catalog/simulink-simulation/create-sdi-run/SKILL.md`](skills-catalog/simulink-simulation/create-sdi-run/SKILL.md) |
-| 41 | ✓ | [`skills-catalog/simulink-simulation/simulink-check-rapid-accelerator-compatibility/SKILL.md`](skills-catalog/simulink-simulation/simulink-check-rapid-accelerator-compatibility/SKILL.md) |
-| 42 | ✓ | [`skills-catalog/simulink-simulation/simulink-run-parallel-simulations/SKILL.md`](skills-catalog/simulink-simulation/simulink-run-parallel-simulations/SKILL.md) |
-| 43 | ✓ | [`skills-catalog/verification-validation-and-test/author-modeladvisor-checks/SKILL.md`](skills-catalog/verification-validation-and-test/author-modeladvisor-checks/SKILL.md) |
-| 44 | ✓ | [`skills-catalog/verification-validation-and-test/checking-model-compliance/SKILL.md`](skills-catalog/verification-validation-and-test/checking-model-compliance/SKILL.md) |
-| 45 | ✓ | [`skills-catalog/verification-validation-and-test/fix-sldv-incompatibility/SKILL.md`](skills-catalog/verification-validation-and-test/fix-sldv-incompatibility/SKILL.md) |
-| 46 | ✓ | [`skills-catalog/verification-validation-and-test/inject-faults/SKILL.md`](skills-catalog/verification-validation-and-test/inject-faults/SKILL.md) |
-| 47 | ✓ | [`skills-catalog/verification-validation-and-test/manage-safety-analysis/SKILL.md`](skills-catalog/verification-validation-and-test/manage-safety-analysis/SKILL.md) |
-| 48 | ✓ | [`skills-catalog/verification-validation-and-test/resolve-design-errors/SKILL.md`](skills-catalog/verification-validation-and-test/resolve-design-errors/SKILL.md) |
-| 49 | ✓ | [`skills-catalog/verification-validation-and-test/simulink-collect-metrics/SKILL.md`](skills-catalog/verification-validation-and-test/simulink-collect-metrics/SKILL.md) |
-| 50 | ✓ | [`skills-catalog/verification-validation-and-test/simulink-explain-missing-coverage/SKILL.md`](skills-catalog/verification-validation-and-test/simulink-explain-missing-coverage/SKILL.md) |
-| 51 | ✓ | [`skills-catalog/verification-validation-and-test/testing-simulink-models/SKILL.md`](skills-catalog/verification-validation-and-test/testing-simulink-models/SKILL.md) |
+| 34 | ✓ | [`skills-catalog/rf-and-mixed-signal/simulink-model-rf-system/SKILL.md`](skills-catalog/rf-and-mixed-signal/simulink-model-rf-system/SKILL.md) |
+| 35 | ✓ | [`skills-catalog/signal-processing/simulink-streaming-dsp/SKILL.md`](skills-catalog/signal-processing/simulink-streaming-dsp/SKILL.md) |
+| 36 | ✓ | [`skills-catalog/simulink-block-and-blockset-authoring/simulink-create-block-icon/SKILL.md`](skills-catalog/simulink-block-and-blockset-authoring/simulink-create-block-icon/SKILL.md) |
+| 37 | ✓ | [`skills-catalog/simulink-environment-fundamentals/finding-simulink-examples/SKILL.md`](skills-catalog/simulink-environment-fundamentals/finding-simulink-examples/SKILL.md) |
+| 38 | ✓ | [`skills-catalog/simulink-modeling/simulink-integrate-python-code/SKILL.md`](skills-catalog/simulink-modeling/simulink-integrate-python-code/SKILL.md) |
+| 39 | ✓ | [`skills-catalog/simulink-modeling/simulink-use-c-function-block/SKILL.md`](skills-catalog/simulink-modeling/simulink-use-c-function-block/SKILL.md) |
+| 40 | ✓ | [`skills-catalog/simulink-simulation/authoring-simulink-inputs/SKILL.md`](skills-catalog/simulink-simulation/authoring-simulink-inputs/SKILL.md) |
+| 41 | ✓ | [`skills-catalog/simulink-simulation/create-sdi-run/SKILL.md`](skills-catalog/simulink-simulation/create-sdi-run/SKILL.md) |
+| 42 | ✓ | [`skills-catalog/simulink-simulation/simulink-check-rapid-accelerator-compatibility/SKILL.md`](skills-catalog/simulink-simulation/simulink-check-rapid-accelerator-compatibility/SKILL.md) |
+| 43 | ✓ | [`skills-catalog/simulink-simulation/simulink-run-parallel-simulations/SKILL.md`](skills-catalog/simulink-simulation/simulink-run-parallel-simulations/SKILL.md) |
+| 44 | ✓ | [`skills-catalog/verification-validation-and-test/author-modeladvisor-checks/SKILL.md`](skills-catalog/verification-validation-and-test/author-modeladvisor-checks/SKILL.md) |
+| 45 | ✓ | [`skills-catalog/verification-validation-and-test/checking-model-compliance/SKILL.md`](skills-catalog/verification-validation-and-test/checking-model-compliance/SKILL.md) |
+| 46 | ✓ | [`skills-catalog/verification-validation-and-test/fix-sldv-incompatibility/SKILL.md`](skills-catalog/verification-validation-and-test/fix-sldv-incompatibility/SKILL.md) |
+| 47 | ✓ | [`skills-catalog/verification-validation-and-test/inject-faults/SKILL.md`](skills-catalog/verification-validation-and-test/inject-faults/SKILL.md) |
+| 48 | ✓ | [`skills-catalog/verification-validation-and-test/manage-safety-analysis/SKILL.md`](skills-catalog/verification-validation-and-test/manage-safety-analysis/SKILL.md) |
+| 49 | ✓ | [`skills-catalog/verification-validation-and-test/resolve-design-errors/SKILL.md`](skills-catalog/verification-validation-and-test/resolve-design-errors/SKILL.md) |
+| 50 | ✓ | [`skills-catalog/verification-validation-and-test/simulink-collect-metrics/SKILL.md`](skills-catalog/verification-validation-and-test/simulink-collect-metrics/SKILL.md) |
+| 51 | ✓ | [`skills-catalog/verification-validation-and-test/simulink-explain-missing-coverage/SKILL.md`](skills-catalog/verification-validation-and-test/simulink-explain-missing-coverage/SKILL.md) |
+| 52 | ✓ | [`skills-catalog/verification-validation-and-test/testing-simulink-models/SKILL.md`](skills-catalog/verification-validation-and-test/testing-simulink-models/SKILL.md) |
 
 ---
 

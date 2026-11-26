@@ -82,7 +82,7 @@ cd deploy/cloudflare && npm ci && npm run build
 build: dist/site/worker.js 4.2 MB from 458 files; built-ins left to workerd: ./sheets.wasm node:buffer …
 build: dist/rooms/worker.js 3.4 MB from 386 files; …
 build: host plugins from plugins.mjs
-build: sheets.wasm 7.8 MB; 8 types (data, design, design-system, docs, motion, sheets, slides, whiteboard); version 0.14.6
+build: sheets.wasm 7.8 MB; 8 types (data, design, design-system, docs, motion, sheets, slides, whiteboard); version 0.16.1
 ```
 
 `deploy/cloudflare` has its own `package.json` (wrangler 4.166.0, esbuild); it is not part of the root install.
@@ -323,7 +323,7 @@ dig +short anything.example.com
 curl -s https://open-artifact.<your-subdomain>.workers.dev/__open-artifact/health
 ```
 
-**Expect:** `{"openArtifact":1,"version":"0.14.6"}`. Also:
+**Expect:** `{"openArtifact":1,"version":"0.16.1"}`. Also:
 
 | Request | Answer |
 | --- | --- |
@@ -489,7 +489,8 @@ Not measured on a bill. From Cloudflare's pricing pages as read on 2026-11-22 (U
   Workers Free allows 10 ms of CPU per request, which opening and importing artifacts will often pass.
 - **Durable Objects:** an object is billed for time in memory. An artifact's object leaves memory about a minute after
   its last page closes (`OA_ROOM_IDLE_CLOSE_MS`, default 60000). **What keeps a room awake:** an open tab of that
-  artifact, and nothing else; there is no polling. **What keeps the site hub awake:** any open Shell tab, and every
+  artifact, and nothing else. The one poll: while an artifact of a published type has pages open, its object reads
+  that type's catalog row from D1 every 30 seconds ([Published types](#published-types)), one D1 query each time. **What keeps the site hub awake:** any open Shell tab, and every
   connected computer (it holds the computer's event stream). A computer left on and connected keeps the hub in memory
   all the time.
 - **D1:** rows read and written. Local counts: the home page 3 queries, the artifact list 10 queries whatever its
@@ -503,16 +504,138 @@ Not measured on a bill. From Cloudflare's pricing pages as read on 2026-11-22 (U
 | A Link push | 32 MiB, one file up to 16 MiB | 100 MiB, one file up to 64 MiB |
 | Storage per artifact | 10 GB (Paid), 1 GB (Free) | the disk |
 | Catalog | D1: 10 GB (Paid), 500 MB (Free) | the disk |
+| A published type's package (`.oatype`) | 16 MiB | the package limits (64 MiB unpacked) |
+
+## Page artifacts
+
+A `page` artifact (a free HTML page an agent wrote, [Page](types/page.md)) runs on the Worker as it does on a Node site
+([Page artifacts](hosting.md#page-artifacts)): the artifact's content host frames the inner shell
+(`art-<id>.example.com/page/<page token>/`), and each person sees the page on a page host of their own,
+`art-<id>--<24 characters>.example.com`, which serves its files and nothing else. Both run in the artifact's Durable
+Object, next to its files and database.
+
+- **Routes and DNS need nothing new.** A page host is one more name under the content origin's wildcard: the route
+  `*.example.com/*` sends it to the Worker, the `AAAA * 100::` record of step 8 resolves it, and Universal SSL covers
+  it (it is one level under the zone). With a deeper content origin (`{id}.content.example.com`), page hosts are as
+  deep, and need the same paid certificate.
+- The Worker sends a page host to the artifact's object with no cookie, and the object checks the part after `--`
+  against the person's access now: it stops working when they lose access and when everyone is signed out.
+- **`OA_PAGE_NETWORK`** (a `vars` entry): `self` (default), a page reaches only its own origin; `https`, it may also
+  fetch any https origin. Another value stops the site with a configuration error naming it.
+- **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages. `link.hello` does not say
+  `features.pages`, publishing a page is refused with `unsupported`, and a page host gets the 421 of a stray name.
+- **A snapshot address of a page is not supported**: the site refuses it (403), as the Node site does. Share the page
+  instead.
+- The frame's own scripts are kept as Worker assets at `/_open-artifact/frame/<hash>/`, a new path each build. The
+  object reads them from there once per isolate and serves them to the page itself, uncached, as the Node site does.
+- An open page holds a WebSocket to its object, and the object takes it with `accept()` (no hibernation), so the
+  object stays in memory while the page is open, like any open tab of an artifact ([Costs](#costs)); it closes about
+  a minute after the last one goes (`OA_ROOM_IDLE_CLOSE_MS`).
+
+**Run here** only under `wrangler dev` (`e2e/cloudflare-page.test.mjs`, page hosts on `*.content.localhost`): a page
+published from a computer, opened by the owner and by a person who joined by the viewer link and was then made a
+commenter, writes from the page reaching the computer's folder and a local edit reaching the open page, `link.hello`
+saying `features.pages`, a capabilities change over remote MCP reaching the computer's `.artifact.json`, and an
+uploaded page zip. Not deployed.
+
+## Published types
+
+The site keeps the types people publish to it (`open-artifact types publish`, see
+[Publish to a site](custom-types.md#publish-to-a-site)) and runs the artifacts made with them, as a Node site does
+([Published types](hosting.md#published-types)): the same checks on a package (one folder, plain files, the per-file and
+file-count limits, a literal declaration, no `entry`, not a page type), the same rules on who owns an id, and the same
+refusals when an artifact comes in by Link import or upload (`type_missing`, `type_mismatch`, and `not_granted` for a
+new artifact of a delisted type). Export, duplicate, trash and the title (the manifest's `titleFrom`) work as for any
+artifact, and an agent on the site's MCP is told that the type's text is its publisher's.
+
+- **`OA_TYPES_PUBLISH`** (a `vars` entry): `admins` (default), `members` or `off`, as on Node; another value stops
+  the site with a configuration error naming it. With one domain for both (`OA_CONTENT_SAME_SITE=true`) it is always
+  `off`. `link.hello` says `features.types` and `typesPublish`, so a computer knows before it sends a package.
+- **Where they are kept: in D1 only.** No object storage is needed or used. The catalog row is in the `types` table,
+  as on Node. The package as published is in `type_package_chunks`, 768 KiB of the package per row (1 MiB as base64
+  text, about half of D1's 2,000,000-byte row limit), with a head row in `type_packages` (its sha256, size, number of
+  chunks and whether it is complete). The two tables are made on the first publish; there is no migration step. A new
+  version is written whole under its own version and marked complete before the catalog row moves to it, and the old
+  version's rows are deleted after that: a publish that fails half way leaves the previous version served, and the
+  next try replaces what it left. D1 Time Travel restores them with the rest of the catalog.
+- **16 MiB per package** (the `.oatype` file). A larger one is refused with `too_large` (413), naming the limit and
+  that a Node site takes more, before the body is read whole. Inside it the limits are the Node site's: at most 2000
+  files, 16 MiB per file, 64 MiB unpacked.
+- **Type pages, the Types tab and the site's MCP**, while the site runs pages (never with `OA_CONTENT_SAME_SITE=true`,
+  where it keeps no published types): as on a Node site ([A type's page on a site](custom-types.md#a-types-page-on-a-site)),
+  each type has its page at `/t/<id>` (its publisher, its SKILL.md drawn as text, the install command, and who sees it
+  for its publisher or a site admin to change), the home page has a Types tab, and the app's API has the site type
+  routes (`/api/open-artifact.types`, `.type`, `.types.package`, `.types.update`, `.types.unpublish`). Who sees a type
+  is the Node site's rule: `private` answers someone else as an unknown id does, `site` lists it to every member, `link`
+  shows it to anyone with the address (signed out too, where the site allows public access, without naming a publisher
+  whose name is an email address); signed out, anything else is sent to sign in. The site's MCP lists the published
+  types a person may list (with the notice that their text is the publisher's), makes artifacts of them, and refuses
+  a delisted one. A new artifact's folder is made by its object: `.artifact.json` with `type`, `id`, `title`,
+  `release: null`, `typeUid` and `typeSource` (`<app origin>/t/<id>`) and nothing else, the marker a Node site writes.
+- **Where its SKILL.md is kept.** In the `type_skills` table (`uid`, `version`, `skill`), made on first use like the
+  package tables: the file the manifest's `skill` names (else `SKILL.md`), at most 256 KiB, written in the same batch
+  that marks the version complete, and deleted with the version's rows. The type page and an MCP create read that one
+  row, never the package. For a version stored before the table existed, the first view (or MCP create) reads it from
+  the package once and keeps it.
+- **What a download costs.** The package route (`GET /api/open-artifact.types.package?id=`, also what
+  `types install https://<site>/t/<id>` fetches from a computer with no remote of the site, and what someone signed
+  out may fetch for a `link` type) streams the package: `HEAD` answers from the head row (the size, with no chunk read);
+  `GET` reads 4 chunks (3 MiB) per D1 query while the body is sent, hashes them as they pass, and holds the last chunk
+  back until the sha256 matches the catalog's, so a package whose rows do not match ends in an error, never in a whole
+  wrong file. The length is sent as `Content-Length` (a `FixedLengthStream`). For 16 MiB: 6 chunk queries, 9 D1
+  statements in all signed out (`HEAD`: 3), far inside D1's 50 queries per Worker invocation on Free (1000 on Paid);
+  in Node the memory it keeps was about 3 MiB at most, against about 34 MiB when the package is put together first
+  (about 50 MiB and 120 MiB allocated without a collection). Cloudflare does not limit the size of a response body, and
+  a Worker that is still streaming one stays active. A download by a signed-in computer (`types install` through its
+  remote, the Link's `types.archive`) still puts the package together, as an object's first copy does.
+- **How an artifact's object reads them.** The first time an artifact of the type opens, its object reads the package
+  from D1 once, checks its sha256 and the package again, and copies `index.html`, `artifact-type.json` and the
+  `artifact-type/` files into its own SQLite (rows of at most 1 MiB), under the fingerprint `<uid>@<version>:<sha>`.
+  It serves the type's files from there, `no-cache` with an ETag that changes with every version, and the next start
+  of the object needs no D1 read. The previous version's copy is deleted when a new one is copied.
+- **How fast a new version reaches open pages.** The publish tells the site hub, the hub tells each artifact object
+  that has the type open, and the object copies the new version, sets the new Content-Security-Policy and has its open
+  pages load the frame again (the data stays). Under `wrangler dev` an open page showed the new version about 0.1 s
+  after `types publish` returned. If the hub has left memory since the object registered (it then forgets which
+  objects run which type), an object with open pages still checks the catalog row every 30 seconds, and any request to
+  it more than 2 seconds after the last check checks again: **at worst about 30 seconds**, plus the copy. A new page
+  opened elsewhere sees a new version within 5 seconds (how long a Worker isolate keeps a type's row).
+- **Delisted and removed.** `types unpublish` of a type that artifacts use delists it: their objects keep running it,
+  open pages are not reloaded, and a new artifact of it is refused. Unpublishing a type no artifact uses removes it:
+  an object that still had it open closes it (its pages' connections end), nothing of it opens again, and its D1 rows
+  are deleted.
+- **What a type can do**: nothing runs on the server. Its page runs on each person's page host in a sandboxed frame,
+  under a Content-Security-Policy made from its manifest's `openArtifact.network` list (`OA_PAGE_NETWORK` does not
+  widen it).
+- **CPU and memory, measured locally in Node (not on Cloudflare):** for a 16 MiB package of 16 files that do not
+  compress, the checks took about 10 ms of CPU, keeping it (every file inflated once to check it, then written in 6 D1
+  batches of 4 rows) about 50 ms with about 16 MiB more memory, reading it back whole (an object's first copy, the
+  Link's `types.archive`) about 30 ms with a peak of about 53 MiB, and an object's first copy about 40 ms. A small package that unpacks to 64 MiB took about 190 ms to keep.
+  That is far inside Workers Paid (30 s of CPU by default) and 128 MB per isolate, but **past Workers Free's 10 ms per
+  request**: on Free, publishing a type and the first open of its artifacts can be stopped for CPU except for very
+  small types.
+- **Names in the library.** The library may show a published type's id instead of its name until the Worker isolate
+  has read its row (the site's MCP reads the rows again for each call).
+
+**Run here** only under `wrangler dev` (`e2e/cloudflare-types.test.mjs`, with the synthetic type
+`e2e/fixtures/site-type/team-poll`): a type published from a computer, an artifact of it published and opened by the
+owner and by a person who joined by the viewer link, version 1.1.0 reaching both open pages and the old version's rows
+leaving D1, and unpublishing it while the artifact uses it; then a second type's page for its publisher, for a second
+account per visibility and signed out, the Types tab, its 4 MiB package streamed with its length (`HEAD` and `GET`),
+the site's MCP listing it with the notice, making an artifact of it that opens and refusing the delisted one, and
+`types install <site>/t/<id>` from a second home with no remote. Not deployed.
 
 ## Not supported here
 
 - `open-artifact-host` commands: `link-token` is the admin API above; backup is D1 Time Travel plus each artifact's
   export.
-- A type added after the build: the types are built in; rebuild and deploy to add one.
+- A built-in type added after the build: those are built in; rebuild and deploy to add one. A type of a person's
+  own is published to the running site instead ([Published types](#published-types)).
 - Pictures and PDFs on the site: made on people's computers, as on every site.
 - A dashboard's live connectors: its figures come from the owner's computer as of the last refresh (every 6 hours by
   default), once the owner confirmed its data may be published.
 - `OA_ALLOW_HTTP`, and plain http except `localhost` under `wrangler dev`.
+- A snapshot address of a page artifact, and pages at all in [one domain for both](#one-domain-for-both) mode.
 
 ## Updates
 
@@ -576,7 +699,7 @@ PORT=8797 PERSIST_TO=/tmp/oa-cf-state npm run dev -- --ip 127.0.0.1 --env-file ~
 
 **Expect:** `Using secrets defined in …/dev.env` (or `.dev.vars`), the bindings, then
 `[wrangler:info] Ready on http://127.0.0.1:8797` (both forms run here). `curl -s http://localhost:8797/__open-artifact/health`
-answers `{"openArtifact":1,"version":"0.14.6"}`; sign in at `http://localhost:8797/auth/sign-in` with the owner key.
+answers `{"openArtifact":1,"version":"0.16.1"}`; sign in at `http://localhost:8797/auth/sign-in` with the owner key.
 Artifacts are at `http://{id}.content.localhost:8797`. Stop it with Ctrl-C; delete the `PERSIST_TO` folder to start
 over.
 

@@ -103,7 +103,7 @@ The same line is printed when the browser could not be opened.
 
 The page says, with your own code:
 
-> **Link a computer** — Open Artifact daemon asks to be linked to your account. It says it is open-artifact 0.14.6.
+> **Link a computer** — Open Artifact daemon asks to be linked to your account. It says it is open-artifact 0.16.1.
 > Code: HRHX-MHGN. You are signed in as Owner. Once linked, it can publish artifacts to this site and read and change
 > the artifacts you own here, and it hears comments and requests sent to your agent. Only approve a code you started
 > yourself.
@@ -183,6 +183,12 @@ A site that still has published artifacts is refused, with status 1:
 open-artifact: 1 artifact is published to work: art_0mwrwt1jtf8c269e185698c2e.
   Unpublish it first (open-artifact unpublish <id>), or pass --force to keep it local only.
 ```
+
+A computer signed in to a site also installs the types published there by their page's address:
+`open-artifact types install https://artifacts.example.com/t/<id>` fetches the package through that remote, as you, and
+`types update <id>` reads it from there again. Without a remote of that exact address it is fetched from the site's
+public address, which only a `link` type on a site with public access answers
+([A type's page on a site](custom-types.md#a-types-page-on-a-site)).
 
 ## Publish an artifact
 
@@ -385,7 +391,8 @@ the environment, then `preset.json`, then the defaults. A preset adds its site o
 added back, and a used token is never sent again. An address, its name and its token travel together: a token in
 `preset.json` is not paired with an address from the environment. A value still written as `${…}` (an app that did not
 fill it in) counts as unset. A daemon that is already running keeps what it started with:
-`open-artifact daemon stop`, and the next tool call starts it again.
+`open-artifact daemon stop`, and the next tool call starts it again (or `open-artifact daemon restart` in your own
+terminal).
 
 ### Make a Link token
 
@@ -498,7 +505,7 @@ An agent that cannot run Open Artifact on its computer (a hosted agent, a phone 
 
 **Check:** ask the agent to list your artifacts (`Artifact {action: "list"}`); it shows them with your role.
 
-Run here with curl as the client: registration, consent, token, `initialize` (server `open-artifact 0.14.6`), the tool
+Run here with curl as the client: registration, consent, token, `initialize` (server `open-artifact 0.16.1`), the tool
 list, `list` and `snapshot`. Not run with a real agent app; how to add an MCP server with OAuth differs per app (for
 example a "custom connector" or `mcp add --transport http`), see the app's documentation.
 
@@ -506,6 +513,13 @@ What it can and cannot do: there is no picture made on the site. `Artifact {acti
 with a read-only page address valid for 5 minutes (`page_url`, 1440×900) for a client that can open pages itself.
 Exports and PDFs need a person's browser or a connected computer. A browser-based client must call from the app origin
 or an origin listed in `OA_MCP_ORIGINS`.
+
+Types people published to the site: `Artifact {action: "list", scope: "types"}` and `quickstart` show the ones the
+person may list beside the built-in types, each with `source: "site"`, `published_by`, its `version` and a
+`third_party_notice`; `publish` with its `type_url` makes an artifact of one, with its `SKILL.md` as instructions after
+that notice. A delisted type is refused (`not_granted` to its publisher, an unknown type to others). No tool publishes,
+changes or unpublishes a type: the person does that from their computer or the type's page
+([A type's page on a site](custom-types.md#a-types-page-on-a-site)).
 
 ## Dashboards and their data
 

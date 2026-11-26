@@ -490,6 +490,44 @@ global だったサーバーの `global` をオフにすると、次の sync で
 - 共有サーバーを削除する、または global に戻すと、同じ保存で、すべての `use` リストからその名前も削除されます。
 - 共有サーバーを編集しても、編集で `global` を設定しない限り `global: false` は維持されます。
 
+#### 1 つの project だけで共有サーバーを変える {#override-a-shared-server}
+
+root は、使っている共有サーバーの一部の設定を、`overrides` の下でサーバー名を key にして
+変更できます。接続設定（`command`、`args`、`url`、`headers`、`env`）は共有サーバーのものを
+そのまま使うため、定義は 1 か所だけです。
+
+```yaml
+mcp:
+  targets: [pi]
+  servers:
+    internal-docs:
+      global: false
+      url: https://docs.example.com/mcp
+      piOptions:
+        exposure: codemode
+  projects:
+    ~/work/project01:
+      use: [internal-docs]
+    ~/work/project02:
+      use: [internal-docs]
+      overrides:
+        internal-docs:
+          piOptions:
+            exposure: direct     # project02 のみ。project01 は codemode のまま
+```
+
+| フィールド | その root での扱い |
+|---|---|
+| `targets` | サーバーの targets を置き換えます。空のリストにすると、その root にはサーバーを書き込みません |
+| `tools` | サーバーのツールポリシーを置き換えます |
+| `piOptions` | サーバーの値に key ごとにマージされます |
+| `options` | サーバーの値に Agent と key ごとにマージされます |
+
+root が実際に読み込むサーバーも上のすべてのルールを満たす必要があるため、override の
+`targets` にアカウントを指定したり、Pi にない exposure を設定したりはできません。override に
+指定できるのは、その root の `use` にあるサーバーだけです。その root でサーバーをオフにする、
+サーバーを削除する、または global に戻すと、同じ保存で override も削除されます。
+
 `skillshare mcp list` は共有サーバーごとに `shared` 行を追加し、それを使う project、または
 `not used by any project` を表示します。`mcp list --json` にはトップレベルの `shared` 配列があります。
 
@@ -499,8 +537,8 @@ global だったサーバーの `global` をオフにすると、次の sync で
 
 インタラクティブな一覧には、共有サーバーを使う project の target が表示され、詳細にはそれらの project が表示されます。`mcp check` は、どの project も共有サーバーを使っていなければそう表示します。
 
-このバージョンでは、既存の project ごとのコピーを共有サーバーに変換することはなく、`use` を編集するコマンドも
-ありません。`config.yaml` を編集するか、[ダッシュボード](#projects-in-the-dashboard)のスイッチを使ってください。
+このバージョンでは、既存の project ごとのコピーを共有サーバーに変換することはなく、`use` や `overrides` を編集するコマンドも
+ありません。`config.yaml` を編集するか、[ダッシュボード](#projects-in-the-dashboard)のスイッチと **Override** ダイアログを使ってください。
 `mcp.projects` の中に置いた YAML アンカーで共有するサーバーも引き続き機能しますが、ダッシュボードと
 `skillshare mcp add` はそれらのコピーをリンクされたものとして扱いません。
 
@@ -521,6 +559,7 @@ global mode では、ダッシュボードに **プロジェクト** ページ�
   **Only in this project** には、その project にのみ存在するサーバーが並びます。
 - MCP ページでは、サーバーのダイアログに **Loads in** があり、**Every project** または
   **Only projects that turn it on** を選べます。共有サーバーがあると一覧は **Global** と **Only in chosen projects** に分かれ、共有サーバーの行には **N projects** と表示されます。その行を展開するか、ダイアログで **Only projects that turn it on** を選ぶと、`mcp.projects` のルートごとにチェックボックスが並びます。**Save** はチェックを入れた、または外したすべてのルートの `use` に名前を一度に追加・削除します。**Add folder…** はまだ一覧にないルートを追加します。そのルートには独自の `targets` がないため、`mcp.targets` が使われます。
+- 共有サーバーを使う project は、その設定の一部を [override](#override-a-shared-server) できます。MCP ページで行を展開すると、そのサーバーを使う各 project の override が表示されます。override がなく Pi の tool exposure を継承している場合は、それが表示されます。各行には **Override** または **Edit override** があり、行のヘッダーには override の数が表示されます。project の **MCP** タブでは、override したサーバーに **Overridden** タグが付き、その下の 1 行に project が変更する内容が表示され、鉛筆ボタンで同じダイアログが開きます。ダイアログでは接続を読み取り専用で表示し、Agents、Pi の tool exposure、tool policy を設定できます。どれも値を選ぶまでは MCP ページに従い、**Reset to default** で 1 つずつ元に戻せます。保存すると root の override が置き換えられますが、ダイアログに表示されない設定（ほかの `piOptions` や `options` など）は保持されます。共有サーバーが Pi の `toolExposure` を設定している場合、Pi は tool policy を併用できないため、ツールは固定されます。
 - オフになっているサーバーには、オフになっている Agent のロゴが表示されます。オンのサーバーには読み込まれる Agent が表示され、
   同じ名前の project サーバーに置き換えられている場合は何も表示されません。project の Agent の中に
   project ごとのスイッチを持たないものがある場合、その行にはサーバーがそこでは引き続き読み込まれることが
@@ -664,7 +703,7 @@ error になります。
 
 | 結果 | レベル |
 |---|---|
-| サーバーが応答した: その名前とバージョン、プロトコルバージョン、ツール数 | info |
+| サーバーが応答した: その名前とバージョン、プロトコルバージョン、ツール数、その推定トークン数 | info |
 | リモートサーバーがサインインを必要とする (HTTP 401) | warning |
 | コマンドを起動できなかった、早期に終了した、または時間内に応答しなかった | error |
 | プロトコルエラー、未対応のプロトコルバージョン、またはその他の HTTP ステータス | error |
@@ -676,7 +715,7 @@ error になります。
 `bearerToken` の値はすべてのメッセージから取り除かれます。4 文字未満の値はそのまま残ります。値は書かれた
 とおりに渡されます。Skillshare は Pi の `!command` の値を実行せず、`piOptions` も読みません。終了コードは
 同じ規則に従い、error が 1 件でもあれば 1 です。`--live` は設定ファイルも操作ログのエントリも書き込みません。
-書き込むのは state ディレクトリの[ツール定義の固定](#pin-tool-definitions)だけです。
+書き込むのは state ディレクトリの[ツール定義の固定](#pin-tool-definitions)と[ツールのトークン数](#count-tool-tokens)だけです。
 
 `--json` を指定すると、応答したサーバーには `live` オブジェクトも付きます:
 
@@ -685,9 +724,9 @@ error になります。
   "name": "docs",
   "ok": true,
   "findings": [
-    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s)", "subject": "docs-server" }
+    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s), ~4810 tokens", "subject": "docs-server" }
   ],
-  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12 }
+  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12, "toolTokens": 4810 }
 }
 ```
 
@@ -697,7 +736,13 @@ error になります。
 ダッシュボードの **チェック** ボタンは静的チェックだけを実行します。ダッシュボードがサーバーをプローブするのは
 1 か所だけで、サーバーダイアログの[ツールセクション](#tool-policy-dashboard)にある **ツールを読み込む** です。
 これはダイアログの現在の入力内容でサーバーを一度起動してツールを一覧にします。`--json` では、`live` に `toolNames`
-（`tools/list` が返した名前）も含まれます。
+（`tools/list` が返した名前）と、`toolTokens`（すべてのツールの名前、説明、入力スキーマの推定トークン数。[ツールのトークンを数える](#count-tool-tokens)を参照）も含まれます。
+
+### ツールのトークンを数える {#count-tool-tokens}
+
+Agent は、ツールを呼び出す前にすべてのツールの名前、説明、入力スキーマをモデルのコンテキストに読み込みます。`--live` はそのコストをサーバーごとに、[`analyze`](/docs/reference/commands/analyze) と同じ見積もり方式（ASCII 約 4 文字、または全角文字 1 文字で 1 トークン）で推定します。info 行にそれが表示され（`~4810 tokens`）、`--json` では `live.toolTokens` に入ります。レポートの後、テキスト出力では各 MCP Target が読み込む合計も表示され、要約と予算の警告は [`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions) と同じです。
+
+プローブが成功するたびに、ツール数、トークン数、チェック時刻が、スコープとサーバー名ごとに state ディレクトリの `mcp/tool-costs.json` に保存されます。`tool-pins.json` の隣のファイルです。これはキャッシュで、次のライブチェックが書き直し、読めないファイルは空として扱われます。[`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions)、`sync`、ダッシュボードの **Context** ページはこの数を MCP Target ごとに合計し、[`context_budget.warn_mcp_tool_tokens`](/docs/reference/targets/configuration#context_budget) を超えると警告します。これらはサーバーを起動しません。ライブチェックがまだ数えていないサーバーは「未カウント」と表示されます。`--live` なしでは、`mcp check` はこの数を読むことも書くこともありません。編集したサーバーは、次のライブチェックまで同じ名前の数を使い続けます。
 
 ### ツール定義を固定する {#pin-tool-definitions}
 
@@ -729,7 +774,7 @@ error になります。
 削除してから追加し直したサーバーは、同じ名前のまま 固定内容を引き継ぎます。ツールが正当に変わった場合は、
 新しい定義を一度受け入れてください。
 `GET /api/mcp/check?live=1`（ダッシュボードの **チェック** ボタンが呼ぶエンドポイントで、
-ボタンは `live` を付けません）も 固定内容と比較を行いますが、受け入れはできません。
+ボタンは `live` を付けません）も固定内容の保存と比較に加えてツールのトークン数も保存しますが、受け入れはできません。ダッシュボードの **Context** ページの **Check live** ボタンがこれを呼びます。
 
 ## サーバーの管理をやめる {#stop-managing-a-server}
 
@@ -968,7 +1013,8 @@ export default defineApp({ app: { accounts: { skillshare } } }, async (ctx) => (
   そのため、VS Code に同期されたヘッダーと `bearerToken` の参照は、それが修正されるまで解決されないままサーバーに届きます。
 - ローカルの操作記録は Skillshare の state ディレクトリの `mcp/` 配下にあります。
   `state.json`、書き込み中の `pending.json`、`tool-pins.json`（`mcp check --live` の
-  [ツール定義の固定](#pin-tool-definitions)）、そして `backups/`（Agent ファイルごとに最新 20 件）です。この
+  [ツール定義の固定](#pin-tool-definitions)）、`tool-costs.json`（その
+  [ツールのトークン数](#count-tool-tokens)）、そして `backups/`（Agent ファイルごとに最新 20 件）です。この
   ディレクトリをポータブルなマニフェストとして共有しないでください。
 
 

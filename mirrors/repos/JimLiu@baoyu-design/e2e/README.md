@@ -110,6 +110,12 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - `deck.css` gives a `--cut` token to a `clip-path:polygon(…)` with `calc(100% - var(--cut))`; the presenter shows the photo with that clip.
 - The editable PowerPoint export draws two plain panels of different widths as custom shapes with the same 12px cut, a triangle and a concave arrow as custom shapes with their exact vertices, the clipped photo as a cropped picture cut to the polygon, and a clipped panel holding text as one picture (its text is not exported as text).
 
+**Slides: links from the Shell** (`slides.test.mjs`, a deck the daemon opens in the real Shell)
+
+- Copy link to slide (⌘⌥L) copies an invite link (`/s/…`) at the network address with the slide, not the `127.0.0.1`
+  page (`/a/…`), and the note says the deck is shared on the network now.
+- The title menu's Copy link and the Export tab's Copy link copy that same link, word for word.
+
 **Sheets** (`sheets.test.mjs`)
 
 - `read` on a folder with no Sheet is refused; a first `update` makes the Sheet (one blank `Sheet1`) and applies its edits.
@@ -119,6 +125,31 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - `check` passes the Sheet. `export` writes an Excel file, and `--csv --sheet` the shown values of one sheet.
 - `open` serves the page and reuses the address. In Chrome, the grid shows the sheet, and an `update` sent while it is open reaches the formula bar at once.
 - `comments` lists no threads on a new Sheet; `stop` stops the server.
+
+**Docs: writing in a second tab** (`docs.test.mjs`, one case, Chrome only)
+
+- A doc with two tabs is opened on the first. Three characters are typed there, one at a time, and each reaches the disk (`export --tab`). The second tab is chosen from the tab list in the page bar, and four characters are typed at the end of its line: each reaches the disk, and 400 ms later the editor still shows it. Before the fix for issue #25, every tab's sync counted its calls from 1 under the page's one session, so the second tab's first three writes went out under the first tab's opIds; the server answered them as replays, landed nothing, and the page read the tab back over the typing.
+
+**Docs: wide tables** (`docs.test.mjs`, two cases in the "wide tables and folded sections" group, Chrome only)
+
+- A tall 16-column table docks a scrollbar at the foot of the window, from its wrapper's left edge; the bar and the table scroll together, and at the right end the table is no longer cut off on its right.
+- A 26-column table starts at the text's left edge, and its wrapper reaches to 24 px from the page's left edge. Scrolled by the width of the space left of the text, it is drawn there (a cell is under a point 40 px from the page's edge) and is cut off on both sides (`data-clip="left right"`, with the left edge drawn); at its right end only on the left. An 8-column table wider than the text that fits the room beside it starts at the text and does not scroll. Before the fix for issue #26, the wrapper stopped 48 px left of the text, so a scrolled table was cut off there and the space left of the centred text stayed empty.
+
+**Data: claude.ai token names** (`data.test.mjs`, a check case each way and one case in Chrome)
+
+- A page whose CSS writes the names of the dashboards on claude.ai (`--cds-pad-lg`, `--cds-gap-md`, `--cds-radius`, `--font-anthropic-serif`, `--cds-chart-status-critical`) passes `check`; a claude.ai name with nothing behind it here (`--cds-text-accent`) fails it with an error saying only the names in `reference/design-defaults.md` are set.
+- In Chrome, the fixture dashboard opens under a `dash/look` with its own light colors and 4px corners. In light and in dark mode, every claude.ai name computes to the value of the token it stands for, and a probe drawn with the claude.ai names draws as its twin drawn with the tokens: 16px padding, the look's corners, the serif font, the critical chart color and the popover surface, which is the look's card in light and the dark theme's own in dark. Before, most of those names were set nowhere and fell back to nothing.
+
+**Data: printing** (`data.test.mjs`, one case, Chrome only)
+
+- The fixture dashboard, opened by `open`, is laid out for print (`Emulation.setEmulatedMedia`) and sent `beforeprint`, as Print… and the browser's Print both mark the dashboard's path. The dashboard prints at its full length with its title, the data note prints under it, and nothing of the editor around it shows; `afterprint` clears the marks. Before the fix for issue #24, the sheet held only the data note.
+
+**Data: the PDF file** (`data.test.mjs`, one case, Chrome only)
+
+- The fixture dashboard is framed by a stand-in Shell page, as `open --shell` serves it. Its report lists `pdf`, `print`, `html` and `json`; only `print` says it opens something first.
+- The Signups tab is opened (a bar chart drawn by script at the dashboard's width), and the page is given a print rule of its own that sends the note under the chart to a new sheet, with a screen rule that says the opposite.
+- `export_format pdf` answers `started` then `done` and saves `Sales and signups.pdf` into the test's own Downloads folder, with no print dialog. The file is a PDF of three US Letter sheets on their side (the print rule applied, the screen one did not; a box that scrolls on screen is printed whole, its 60 rows running onto the third sheet; the dashboard is wider than the paper), and the first sheet's picture is the dashboard's width at two pixels a CSS pixel, mostly light, with ink on it.
+- Afterwards the live page holds neither the export's hidden frame nor a print mark, and reads as it did before.
 
 **Cloud host** (`host.test.mjs`, Chrome only)
 
@@ -145,6 +176,15 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - A real daemon, started in the test's own process from source in a temporary home, with a user type `linked`: a static page of two files (`index.html`, `two.html`) that link to each other.
 - Following the link inside the page, with the real mouse, both ways: the new page shows and the Shell never covers it (a static page never reports, so nothing would lift a cover before `FRAME_READY_FALLBACK_MS`).
 - Refresh in the artifact options covers the page, and the cover goes on the page's `load`, well before the 1.5 s fallback.
+
+**Making an artifact without an agent** (`home-new.test.mjs`, Chrome only)
+
+- A real daemon, started in the test's own process from source in a temporary home, and no agent session.
+- The home page's **New** lists Docs under "Start right away" and Design under "Make with an agent"; choosing Docs, a title and Create opens the Shell on the doc's editor, not the empty state, and the doc has `doc/doc.json` and no owner.
+- An empty whiteboard opens on the empty state with its hand-over prompt; **Start blank** opens its editor. An empty design shows no **Start blank**.
+- A Design System made blank opens on its welcome page; **Start by hand** brings its Colors section into view.
+- A blank doc no session owns: with no session online, its Ask pane offers the take-over prompt; a message sent from it waits in the unowned inbox, and a session that adopts the doc later gets it in that call's result, once.
+- With a session online (a polling session attached in the test), the Ask pane lists it; **Hand over** makes it the doc's owner, and it gets what was sent at once.
 
 **The MCP App view in a host on a public address** (`mcp-app.test.mjs`, Chrome only)
 
@@ -181,6 +221,15 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
   - On origin B once `compat-frame` has gone and no origin is declared at all, the page is taken (`shell_ready`), but `comment_summon` comes with empty text.
 - The same cases against the two previous minor versions of `@open-artifact/harness-kit` from npm have a place at the end of the file. That place is skipped, and says why: the kit is not published yet. To run it, install each version into a temporary folder and build the hosts with its `createHarness`.
 
+**Pi** (`pi.test.mjs`, no browser; skipped, and says why, when `pi` is not on `PATH` or Node.js is older than 22.19)
+
+- The real `pi` command loads the extension from `plugins/pi` (`pi -e plugins/pi`) against a real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME`, with a `note` user type). The model is a scripted local endpoint (OpenAI chat completions, streamed) named in the `models.json` of a temporary Pi agent folder (`PI_CODING_AGENT_DIR`, with `PI_OFFLINE=1`). Nothing reaches the network, and your own Pi settings, sessions and sign-ins are not read.
+- (a) Print mode (`pi -p`): the model is offered Artifact, ArtifactData and ArtifactComments with the daemon's parameters, and its system prompt has the `<open_artifact>` section. Its `Artifact {action: "list"}` call reaches the daemon: while the call runs, the daemon lists a `pi` adapter with a session in the test folder. The daemon's answer comes back as the tool result. The skill is written to `<home>/skills/pi/open-artifact/SKILL.md`.
+- (b) `Artifact {action: "read"}` of an artifact that does not exist comes back to the model as a failed tool result with the daemon's `not_found`. Arguments the schema refuses never reach the daemon, because Pi checks them against the daemon's schemas first.
+- (c) RPC mode (`pi --mode rpc`, kept running): the session attaches at start, since a daemon runs. `open-artifact doctor --harness pi --session <id> --json` passes every conformance step, and `session`, `tools`, `commands` and `wake` are `ok`. The doctor's wake (a request from the page, in the owner's words) starts a Pi turn whose last message is a user message with the doctor's text. The suite prints each step that is not `ok`.
+- The collaborator's and the system's wakes (a custom message, never a user message), Esc during a call, the status, `agent.wrote` and the command are covered by the unit tests in `plugins/pi/test/`.
+- `OA_E2E_PI_EXTENSION=<folder>` runs the suite against another copy of the extension, such as the staged `dist/npm/pi-open-artifact` packed and installed with npm, to check the package as Pi users get it.
+
 **Type servers in worker threads** (`node-threads.test.mjs`, no browser)
 
 - A real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME` on a free port) with `OPEN_ARTIFACT_NODE_CHILDREN=threads`, the mode an Electron app with its `RunAsNode` fuse off ends up in. Its built-in types are copies of `slides` and `docs`; a host connects with `createHarness`.
@@ -190,6 +239,23 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - (d) A type change (the manifest touched, `builtin/.changed` written) stops the docs server through its `SIGTERM` handler (`--- exit 0` in its log); the next call starts a new thread.
 - (e) `SIGTERM` to the daemon: it waits for its threads and exits 0, `daemon.log` has `daemon <version> stopped (SIGTERM)` once, every server log ends with `--- exit 0`, `daemon.json` and the lock are gone, the ports refuse connections and no process is left.
 - Not covered here: a real Electron utility process (it was checked by hand, see `docs/integrating/runtime.md` and `examples/harness-electron/README.md`, the stop on quit included) and the other six built-in types in threads.
+
+**Workspace confinement** (`workspace-confinement.test.mjs`, no browser)
+
+- A real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME`) started with `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1`, as a sandboxed agent host runs it. The built-in `docs` and `whiteboard` run from the built tree; `note` is a static user type, so the daemon serves its folder itself. Next to the workspace sits an `outside` folder with a secret file.
+- (a) A `folder` outside the workspace (absolute, or `..`) and a caller with no workspace are refused with `not_granted`, and nothing is made; `folder: "inside"` makes the artifact at the workspace's real path.
+- (b) Links in an artifact folder that lead out (a folder link and a file link): a publish through them writes nothing outside, a `read` returns nothing from outside, and the static page's `/_root/` answers 404 for them while it serves the artifact's own `index.html`.
+- (c) Action arguments: upload's `file`, docs `import`'s `file` (a path or a `file:` URL) and `export`'s `out` outside the workspace, or through a link in the workspace that leads out, are refused with `not_granted` before the type's server sees them, and no file is written; the same calls with files in the workspace work.
+- (d) ArtifactData: `file_path` and `out_file` outside the workspace (absolute, or `..`) are refused and nothing is written or imported; `out_file: "out/n1.json"` lands in the workspace. A `set` with a stale `if_match` answers `conflict` with `executionStatus: "not_executed"`, and the document is as it was.
+- (e) An artifact made at the workspace's top (`folder: "."`) is listed for another session in that workspace; a session in another workspace sees nothing of it under `mine` or `all`.
+- (f) The workspace moved away and a new folder made at its path, with a planted `index.html`: `read`, `publish` and `call` answer `not_granted`, the planted file is not overwritten, the static page answers 404 and the zip is refused.
+
+**A reconnect hands back what the host did not take** (`reattach-inbox.test.mjs`, no browser)
+
+- A real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME` on a free port) with a static `note` type, and a host connected through `createHarness` whose `wake` turns every request down (as Cindy does for a collaborator's comment). Requests are sent as the Shell's Ask sends them (`artifacts.ask`). Between cases the daemon is stopped and started again on the same port, and the kit attaches the session again by itself.
+- (a) A request sent while the host turns it down waits in the inbox. After the restart the kit's re-attach takes it, `wake` turns it down again, and the kit puts it back (`inbox.return`; the daemon log says so). The session's next tool call has it in `messages`, and the call after that does not.
+- (b) After another restart, `ArtifactComments wait` answers with the request that was put back at once; a request sent during a second wait is taken by that wait (`via: "wait"`).
+- (c) What was put back is on disk: the daemon restarted again before any tool call still has it, and the next call has it once.
 
 **Saving while a person edits** (`shell-save.test.mjs`, Chrome only)
 
@@ -216,7 +282,45 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 
 - The same host, with one sample of each of the 8 types imported. The owner signs in and opens each.
 - Every export the page offers is started with the real mouse (the Export tab, Motion's Export dialog, the design system's Download button) and must arrive as a browser download (`Browser.setDownloadBehavior`) with the right name, size and first bytes: `%PDF`, PNG, `PK` with the Office parts for .pptx/.docx/.xlsx, `ftyp` for MP4, `GIF8`, HTML, JSON. The host never renders.
-- A Docs PDF opens the print view and calls its `print()` (stubbed before the click), with a toast that says to choose "Save as PDF"; no file is downloaded. A Data PDF prints the dashboard the same way.
+- A Docs PDF opens the print view and calls its `print()` (stubbed before the click), with a toast that says to choose "Save as PDF"; no file is downloaded. Data's Print… prints the dashboard the same way, while its PDF is a file the page makes and downloads like the others. A viewer the owner does not let export gets neither.
 - MP4 is skipped, and said so, where this Chrome has no H.264 encoder.
 - With "Viewers can download and export" off, a viewer who joined by link is refused with a readable message and gets no file; turned on, the same export downloads.
 - A to-do case: a Docs file keeps the doc's name (it needs the type server to expose `content-disposition` to the Shell).
+
+**The page type** (`page.test.mjs`, Chrome only)
+
+- A daemon in the test's process creates a `page` declaring `db` and `network`: it shows its empty state until the agent writes `index.html` (`fixtures/page/`), then renders it, votes into `db/votes/` on disk, and the artifact takes the page's `<title>`.
+- Snapshots and their documents are frozen; `network.origins()` is `[]` for the built-in page; a module import of the database subscribes and writes.
+- `snapshot` draws a PNG at the size and scheme asked, by a read-only viewer: the page's write on load is refused, `db/` is unchanged and the open view does not reload. `_agent/` is not among the artifact's files.
+- `room` declared later: the open view reloads and says `connected()` true with itself as the one peer, without waiting for a change; a second view sees both, and the first view sees the second. (The shell opened its event stream before the page connected, and only the stream's hello carried this, so a view alone said `false` and `[]` for as long as it stayed open.)
+- With the declaration cleared (`{}`), the page reloads and `use('db')` is `null`.
+
+**Kinds of page** (`page-kinds.test.mjs`, Chrome only)
+
+- A daemon in the test's process makes six pages the way an agent does (`Artifact` publish with the capabilities each declares, then the files from `fixtures/page-kinds/`), each opened in the Shell.
+- Multi-file: a stylesheet, a module that imports another module, an SVG image and a JSON file fetched beside the page all load, with no problems in the page.
+- Checklist (`db`): two items typed and added and the first ticked with the real mouse and keyboard reach `db`, and `ArtifactData` `list` reads them as the person left them. An item the agent `set`s and an edit it `update`s show in the open page; an `update` with a stale `if_match` is refused as `conflict`.
+- Files (`assets`, `downloads`): an uploaded SVG is stored under `_blobs/` with its bytes and drawn from its `url`; `list()` gives it with `usage`, the same bytes again are the same asset, the page's Export button downloads a JSON file the browser saves, and `delete` takes it off the list, the page and the disk.
+- Feedback (`comments`): a thread the page places and sends reaches `ArtifactComments` `read` with its anchor and the agent's status, in `comments.json`; the agent's reply reaches the page as the agent's.
+- Self-edit (nothing declared): `artifact.publish` of a file beside the page writes it and keeps the view running; `ifMatch` with an old sha256 is refused as `conflict`. Then the page publishes itself (`outerHTML` with a new heading): it is not refused as stale after its own file writes, its answer is not an error, both open views reload with the new heading, and `index.html` is the page as written, without the runtime served in its `<head>`. (Before the fix, the view kept the version it loaded with, so its own file writes made its next publish a `conflict`; the reload that a page publish starts rejected that publish's own pending call; and the boot script and runtime tag were written into the file and ran twice on every later load.)
+- Capabilities: `mcp`, `sample`, `tts` and `paste` give a namespace whose calls reject with their codes (`server_not_connected`, `tools_unavailable`, `capability_disabled`); an unknown name and an undeclared `db` give `null`; `artifact` and `self` are the same; `user.me()` is the owner, with no email. In two views, a message on the `team` sub-room reaches only that sub-room, and one on the room itself only the room.
+
+**A page artifact on a cloud host** (`host-page.test.mjs`, Chrome only)
+
+- A daemon linked to a Node host publishes a synthetic poll `page` (database, comments, who is viewing) and a second page. The owner's page runs on a page host of its own (`<id>--<opaque>`), with no page token in its address; its logo loads; a vote, a comment and a note reach the computer's folder, and a database file written there shows on the page.
+- With a `Host` header: the page host answers no API, a page host made up for the other artifact is refused, and the page cannot reach the shell's API.
+- Shared by link as viewer, then commenter, then editor: each role can do what it may and no more, on the same page host while it keeps access. Once the guest is removed, their page host is refused and the owner's still answers.
+
+**A person's own type on a cloud host** (`host-types.test.mjs`, Chrome only)
+
+- Two daemons on a Node host: the owner's (an admin, linked in Chrome) and a member's (a token from `open-artifact-host link-token`). The type is synthetic (`fixtures/site-type/team-poll`).
+- Publishing an artifact of a type the site lacks is refused, naming the type, `types publish` and `--with-type`; `types publish` inside an agent session is refused; `types publish` keeps the package under the site's data folder, then the artifact publishes.
+- The artifact runs on a page host with no page token in its address, which answers no API; viewer, commenter and editor by share links can do what the type's db rules let them.
+- A new version reaches the open page and the old version's files go; `types unpublish` delists it (the artifact still opens, a new one is refused); `publish --with-type` sends a fresh type first.
+- `OA_TYPES_PUBLISH`, the host restarted each time: `admins` refuses the member, `members` lets them publish, `off` refuses the admin while what is published keeps opening.
+
+**A connected site's types on the local home page** (`host-site-types.test.mjs`, Chrome only)
+
+- Three daemons on a Node host that holds the synthetic `team-poll`: its publisher's, a member's, and a third whose own type has the same id.
+- The member's Types tab shows the site's section with the type, its publisher and a link to its page; Install opens the consent dialog on the page's address, nothing is installed before the confirm, and the row then says installed.
+- After the publisher publishes 1.1.0 the member's row offers the update; the third home's row is a clash and installs under another id; the publisher's own home shows the type as published from this computer.

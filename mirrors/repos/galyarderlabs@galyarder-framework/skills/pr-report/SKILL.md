@@ -9,7 +9,7 @@ description: >
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -210,3 +210,7 @@ In chat, summarize:
 - whether verification or tests were skipped
 
 Keep the chat summary shorter than the report itself.
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a maintainer-grade report artifact with findings ordered by severity and one concrete recommendation, not a vague impression of the diff. A recommendation without file-cited evidence does not ship. Report by work: target framed and change understood, system model built, findings ordered by severity, recommendation made. Use the related skills (`verification-before-completion` when a PR claim must be checked against the code before the call is made, `systematic-debugging` when a finding needs its root cause traced, `release-changelog` when a merged PR must be summarized for the next release). Update code-reviewer memory with the review findings, the design decisions explained, and the precedents compared so the next review starts from what is proven.

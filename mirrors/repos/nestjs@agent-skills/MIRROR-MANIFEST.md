@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `nestjs/agent-skills` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `nestjs/agent-skills` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nestjs/agent-skills` — 26 default patterns, 0 followed patterns, 16
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 16 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,22 +59,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`skills/nestjs-auth/references/authentication.md`](skills/nestjs-auth/references/authentication.md) |
-| 2 | ✓ | [`skills/nestjs-auth/references/authorization.md`](skills/nestjs-auth/references/authorization.md) |
-| 3 | ✓ | [`skills/nestjs-auth/SKILL.md`](skills/nestjs-auth/SKILL.md) |
-| 4 | ✓ | [`skills/nestjs-data/references/data.md`](skills/nestjs-data/references/data.md) |
-| 5 | ✓ | [`skills/nestjs-data/SKILL.md`](skills/nestjs-data/SKILL.md) |
-| 6 | ✓ | [`skills/nestjs-feature/references/http.md`](skills/nestjs-feature/references/http.md) |
-| 7 | ✓ | [`skills/nestjs-feature/references/modules.md`](skills/nestjs-feature/references/modules.md) |
-| 8 | ✓ | [`skills/nestjs-feature/references/structure.md`](skills/nestjs-feature/references/structure.md) |
-| 9 | ✓ | [`skills/nestjs-feature/references/validation.md`](skills/nestjs-feature/references/validation.md) |
-| 10 | ✓ | [`skills/nestjs-feature/SKILL.md`](skills/nestjs-feature/SKILL.md) |
-| 11 | ✓ | [`skills/nestjs-production/references/production.md`](skills/nestjs-production/references/production.md) |
-| 12 | ✓ | [`skills/nestjs-production/SKILL.md`](skills/nestjs-production/SKILL.md) |
-| 13 | ✓ | [`skills/nestjs-testing/references/testing.md`](skills/nestjs-testing/references/testing.md) |
-| 14 | ✓ | [`skills/nestjs-testing/SKILL.md`](skills/nestjs-testing/SKILL.md) |
-| 15 | ✓ | [`skills/nestjs/references/docs-map.md`](skills/nestjs/references/docs-map.md) |
-| 16 | ✓ | [`skills/nestjs/SKILL.md`](skills/nestjs/SKILL.md) |
+| 1 | ✓ | [`plugins/nestjs/skills/nestjs-auth/SKILL.md`](plugins/nestjs/skills/nestjs-auth/SKILL.md) |
+| 2 | ✓ | [`plugins/nestjs/skills/nestjs-data/SKILL.md`](plugins/nestjs/skills/nestjs-data/SKILL.md) |
+| 3 | ✓ | [`plugins/nestjs/skills/nestjs-feature/SKILL.md`](plugins/nestjs/skills/nestjs-feature/SKILL.md) |
+| 4 | ✓ | [`plugins/nestjs/skills/nestjs-production/SKILL.md`](plugins/nestjs/skills/nestjs-production/SKILL.md) |
+| 5 | ✓ | [`plugins/nestjs/skills/nestjs-testing/SKILL.md`](plugins/nestjs/skills/nestjs-testing/SKILL.md) |
+| 6 | ✓ | [`plugins/nestjs/skills/nestjs/SKILL.md`](plugins/nestjs/skills/nestjs/SKILL.md) |
 
 ---
 

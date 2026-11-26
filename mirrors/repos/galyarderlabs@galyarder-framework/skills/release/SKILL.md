@@ -8,7 +8,7 @@ description: >
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -255,3 +255,7 @@ When the skill completes, provide:
 - git tag / GitHub Release status
 - website / announcement follow-up status
 - rollback recommendation if anything is still partially complete
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a stable release published with a verified candidate, a smoke-tested canary, and a git tag plus GitHub Release, not a version number announced in chat. A release whose canary failed smoke testing does not ship. Report by work: candidate chosen and verified, changelog drafted, canary validated and smoke-tested, stable published and tagged. Use the related skills (`release-changelog` when the stable notes must be drafted from commits and PRs, `verification-before-completion` before any publish claim is made, `finishing-a-development-branch` when the release work itself closes a branch). Update release-manager memory with the stable version, the candidate SHA, and the verification and smoke results so the next release starts from what is proven.

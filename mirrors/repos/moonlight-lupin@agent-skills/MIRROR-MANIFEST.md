@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `moonlight-lupin/agent-skills` — 26 default patterns, 0 followed patterns, 41 file(s) materialized.
+Mirror of `moonlight-lupin/agent-skills` — 26 default patterns, 0 followed patterns, 43 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `moonlight-lupin/agent-skills` — 26 default patterns, 0 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 41 |
+| Files         | 43 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,39 +67,41 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`creative/clips-studio/SKILL.md`](creative/clips-studio/SKILL.md) |
 | 7 | ✓ | [`creative/image-studio/SKILL.md`](creative/image-studio/SKILL.md) |
 | 8 | ✓ | [`creative/pexels-stock-photos/SKILL.md`](creative/pexels-stock-photos/SKILL.md) |
-| 9 | ✓ | [`devops/disk-triage/SKILL.md`](devops/disk-triage/SKILL.md) |
-| 10 | ✓ | [`mlops/model-compare/SKILL.md`](mlops/model-compare/SKILL.md) |
-| 11 | ✓ | [`mlops/paired-agent-eval/SKILL.md`](mlops/paired-agent-eval/SKILL.md) |
-| 12 | ✓ | [`plugins/dev-pipeline/skills/build/SKILL.md`](plugins/dev-pipeline/skills/build/SKILL.md) |
-| 13 | ✓ | [`plugins/dev-pipeline/skills/grill/SKILL.md`](plugins/dev-pipeline/skills/grill/SKILL.md) |
-| 14 | ✓ | [`plugins/dev-pipeline/skills/orchestrator/SKILL.md`](plugins/dev-pipeline/skills/orchestrator/SKILL.md) |
-| 15 | ✓ | [`plugins/dev-pipeline/skills/review-commit/SKILL.md`](plugins/dev-pipeline/skills/review-commit/SKILL.md) |
-| 16 | ✓ | [`plugins/dev-pipeline/skills/review-lessons/SKILL.md`](plugins/dev-pipeline/skills/review-lessons/SKILL.md) |
-| 17 | ✓ | [`plugins/dev-pipeline/skills/spec/SKILL.md`](plugins/dev-pipeline/skills/spec/SKILL.md) |
-| 18 | ✓ | [`plugins/dev-pipeline/skills/test-evals/SKILL.md`](plugins/dev-pipeline/skills/test-evals/SKILL.md) |
-| 19 | ✓ | [`plugins/lumen/skills/curator/SKILL.md`](plugins/lumen/skills/curator/SKILL.md) |
-| 20 | ✓ | [`plugins/lumen/skills/wiki/SKILL.md`](plugins/lumen/skills/wiki/SKILL.md) |
-| 21 | ✓ | [`plugins/skill-governance/skills/contrastive-refinement/SKILL.md`](plugins/skill-governance/skills/contrastive-refinement/SKILL.md) |
-| 22 | ✓ | [`plugins/skill-retrieval/SKILL.md`](plugins/skill-retrieval/SKILL.md) |
-| 23 | ✓ | [`productivity/decision-log/SKILL.md`](productivity/decision-log/SKILL.md) |
-| 24 | ✓ | [`productivity/file-organizer/SKILL.md`](productivity/file-organizer/SKILL.md) |
-| 25 | ✓ | [`productivity/fill-template/SKILL.md`](productivity/fill-template/SKILL.md) |
-| 26 | ✓ | [`productivity/marp-deck/SKILL.md`](productivity/marp-deck/SKILL.md) |
-| 27 | ✓ | [`productivity/pdf2epub/SKILL.md`](productivity/pdf2epub/SKILL.md) |
-| 28 | ✓ | [`productivity/receipt-compiler/SKILL.md`](productivity/receipt-compiler/SKILL.md) |
-| 29 | ✓ | [`productivity/scheduled-summary/SKILL.md`](productivity/scheduled-summary/SKILL.md) |
-| 30 | ✓ | [`productivity/task-brief/SKILL.md`](productivity/task-brief/SKILL.md) |
-| 31 | ✓ | [`productivity/travel-itinerary/SKILL.md`](productivity/travel-itinerary/SKILL.md) |
-| 32 | ✓ | [`research/deep-research/SKILL.md`](research/deep-research/SKILL.md) |
-| 33 | ✓ | [`research/endpoint-probe/SKILL.md`](research/endpoint-probe/SKILL.md) |
-| 34 | ✓ | [`research/entity-research/SKILL.md`](research/entity-research/SKILL.md) |
-| 35 | ✓ | [`research/library-rag/SKILL.md`](research/library-rag/SKILL.md) |
-| 36 | ✓ | [`research/news-monitoring/SKILL.md`](research/news-monitoring/SKILL.md) |
-| 37 | ✓ | [`research/notebooklm-mode/SKILL.md`](research/notebooklm-mode/SKILL.md) |
-| 38 | ✓ | [`research/people-enrichment/SKILL.md`](research/people-enrichment/SKILL.md) |
-| 39 | ✓ | [`software-development/skill-quality-review/SKILL.md`](software-development/skill-quality-review/SKILL.md) |
-| 40 | ✓ | [`tests/fixtures/claude_plugin_sample/skills/greet/SKILL.md`](tests/fixtures/claude_plugin_sample/skills/greet/SKILL.md) |
-| 41 | ✓ | [`web-scraping/website-scraping/SKILL.md`](web-scraping/website-scraping/SKILL.md) |
+| 9 | ✓ | [`creative/photo-edit/SKILL.md`](creative/photo-edit/SKILL.md) |
+| 10 | ✓ | [`devops/disk-triage/SKILL.md`](devops/disk-triage/SKILL.md) |
+| 11 | ✓ | [`mlops/model-compare/SKILL.md`](mlops/model-compare/SKILL.md) |
+| 12 | ✓ | [`mlops/paired-agent-eval/SKILL.md`](mlops/paired-agent-eval/SKILL.md) |
+| 13 | ✓ | [`plugins/dev-pipeline/skills/briefs/SKILL.md`](plugins/dev-pipeline/skills/briefs/SKILL.md) |
+| 14 | ✓ | [`plugins/dev-pipeline/skills/build/SKILL.md`](plugins/dev-pipeline/skills/build/SKILL.md) |
+| 15 | ✓ | [`plugins/dev-pipeline/skills/grill/SKILL.md`](plugins/dev-pipeline/skills/grill/SKILL.md) |
+| 16 | ✓ | [`plugins/dev-pipeline/skills/orchestrator/SKILL.md`](plugins/dev-pipeline/skills/orchestrator/SKILL.md) |
+| 17 | ✓ | [`plugins/dev-pipeline/skills/review-commit/SKILL.md`](plugins/dev-pipeline/skills/review-commit/SKILL.md) |
+| 18 | ✓ | [`plugins/dev-pipeline/skills/review-lessons/SKILL.md`](plugins/dev-pipeline/skills/review-lessons/SKILL.md) |
+| 19 | ✓ | [`plugins/dev-pipeline/skills/spec/SKILL.md`](plugins/dev-pipeline/skills/spec/SKILL.md) |
+| 20 | ✓ | [`plugins/dev-pipeline/skills/test-evals/SKILL.md`](plugins/dev-pipeline/skills/test-evals/SKILL.md) |
+| 21 | ✓ | [`plugins/lumen/skills/curator/SKILL.md`](plugins/lumen/skills/curator/SKILL.md) |
+| 22 | ✓ | [`plugins/lumen/skills/wiki/SKILL.md`](plugins/lumen/skills/wiki/SKILL.md) |
+| 23 | ✓ | [`plugins/skill-governance/skills/contrastive-refinement/SKILL.md`](plugins/skill-governance/skills/contrastive-refinement/SKILL.md) |
+| 24 | ✓ | [`plugins/skill-retrieval/SKILL.md`](plugins/skill-retrieval/SKILL.md) |
+| 25 | ✓ | [`productivity/decision-log/SKILL.md`](productivity/decision-log/SKILL.md) |
+| 26 | ✓ | [`productivity/file-organizer/SKILL.md`](productivity/file-organizer/SKILL.md) |
+| 27 | ✓ | [`productivity/fill-template/SKILL.md`](productivity/fill-template/SKILL.md) |
+| 28 | ✓ | [`productivity/marp-deck/SKILL.md`](productivity/marp-deck/SKILL.md) |
+| 29 | ✓ | [`productivity/pdf2epub/SKILL.md`](productivity/pdf2epub/SKILL.md) |
+| 30 | ✓ | [`productivity/receipt-compiler/SKILL.md`](productivity/receipt-compiler/SKILL.md) |
+| 31 | ✓ | [`productivity/scheduled-summary/SKILL.md`](productivity/scheduled-summary/SKILL.md) |
+| 32 | ✓ | [`productivity/task-brief/SKILL.md`](productivity/task-brief/SKILL.md) |
+| 33 | ✓ | [`productivity/travel-itinerary/SKILL.md`](productivity/travel-itinerary/SKILL.md) |
+| 34 | ✓ | [`research/deep-research/SKILL.md`](research/deep-research/SKILL.md) |
+| 35 | ✓ | [`research/endpoint-probe/SKILL.md`](research/endpoint-probe/SKILL.md) |
+| 36 | ✓ | [`research/entity-research/SKILL.md`](research/entity-research/SKILL.md) |
+| 37 | ✓ | [`research/library-rag/SKILL.md`](research/library-rag/SKILL.md) |
+| 38 | ✓ | [`research/news-monitoring/SKILL.md`](research/news-monitoring/SKILL.md) |
+| 39 | ✓ | [`research/notebooklm-mode/SKILL.md`](research/notebooklm-mode/SKILL.md) |
+| 40 | ✓ | [`research/people-enrichment/SKILL.md`](research/people-enrichment/SKILL.md) |
+| 41 | ✓ | [`software-development/skill-quality-review/SKILL.md`](software-development/skill-quality-review/SKILL.md) |
+| 42 | ✓ | [`tests/fixtures/claude_plugin_sample/skills/greet/SKILL.md`](tests/fixtures/claude_plugin_sample/skills/greet/SKILL.md) |
+| 43 | ✓ | [`web-scraping/website-scraping/SKILL.md`](web-scraping/website-scraping/SKILL.md) |
 
 ---
 

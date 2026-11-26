@@ -293,29 +293,106 @@ browser claims or when explicitly requested.
 
 `bun test:mobile-device-proof:raw` requires actual Appium Android/iOS artifacts.
 The local device lane is `verify`-scoped proof and does not satisfy that raw
-gate:
+gate. It runs on the Android emulator that `tooling/device/targets.mjs` pins,
+on an Apple silicon Mac:
 
 ```bash
-emulator -list-avds
-emulator -avd <avd> -no-window -no-audio -no-snapshot-save &
-adb wait-for-device
-until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 3; done
-node tooling/device/android.mjs setup && node tooling/device/android.mjs calibrate
-node tooling/device/android.mjs doctor
-PLATE_DEVICE_WWW_PORT=3000 pnpm --filter plite exec playwright test --config playwright.device.config.ts
+node tooling/device/device.mjs doctor android
+node tooling/device/device.mjs install android
+node tooling/device/device.mjs install android --yes --accept-licenses
+node tooling/device/device.mjs boot android
+PLATE_DEVICE_SERIALS=emulator-5554 PLATE_DEVICE_REPEAT=1 PLATE_DEVICE_WWW_PORT=3297 pnpm --filter plite exec playwright test --config playwright.device.config.ts
 ```
+
+`doctor` names each missing piece. The first `install` lists each download
+with its size and writes each license it needs to a file, then stops. Read
+them, then rerun with the flags it prints. It unzips into
+`~/.cache/plate-device/android-sdk`, or the folder `PLATE_DEVICE_ANDROID_SDK`
+names, with no Java. Then it saves a clean snapshot with Gboard set up and
+calibrated for English, Japanese, Korean and Chinese, and with Wi-Fi and
+mobile data off. The emulator takes 8 GB of the Mac's memory, because with
+4 GB its Android restarted mid-run. `install` needs the network even when its downloads are
+cached in `~/.cache/plate-device/downloads`, because Gboard downloads its
+Japanese and Korean data during setup. With the downloads cached it took
+about five minutes. `boot` starts the emulator
+with no window from that snapshot and prints the lane's device doctor, so each
+boot forgets the words Gboard learned in the run before. Stop the emulator
+with `adb -s emulator-5554 emu kill`, using the `adb` in the SDK folder's
+`platform-tools`. After an interrupted run, stop the emulator and boot it
+again. Before the last command, start a www server of this checkout, such as
+`pnpm --filter www dev --port 3297`, and pass its port as
+`PLATE_DEVICE_WWW_PORT`. The cases on the homepage and the docs open it, and
+without it they fail or skip. The last command runs each case once, which
+took about 21 minutes on the emulator. An acceptance claim needs five
+runs, so run the last command five times, each as its own command. Without
+`PLATE_DEVICE_REPEAT` one command runs each case five times, which takes
+over an hour.
+
+A phone connected over adb runs the same config once
+`node tooling/device/android.mjs setup`, `calibrate` and `doctor` pass on
+it. Setup adds English and Korean to the phone's Gboard unless
+`PLATE_DEVICE_LANGUAGES` names others, such as `en,ko,ja,zh`, and a run types
+the languages that calibration recorded. `PLATE_DEVICE_SERIALS` picks the
+devices when several are connected.
+After an interrupted run on a phone, `doctor` refuses until `restore` runs;
+then run `setup` and `calibrate` again.
 
 Each run writes `test-results/device/run.json` (Chrome pid, DevTools target,
 served build fingerprint), `report.json` and `guard-<serial>.json` (refused
-commands). After an interrupted run, `doctor` refuses until `restore` runs;
-then `setup` and `calibrate` again.
+commands).
 
 `playwright test --list`, typecheck and lint never execute `globalSetup`, and
 Playwright loads `apps/plite` TypeScript as CommonJS, so `import.meta` there
 fails only at run time. After any edit to the device config, global setup or
-lane fixtures, run one case once before the default five repeats, which take
-about twelve minutes:
+lane fixtures, run one case once before a full run:
 `PLATE_DEVICE_REPEAT=1 pnpm --filter plite exec playwright test --config playwright.device.config.ts bypass`.
+
+To try a page by hand on the emulator, an agent starts a drive session. The
+session holds the emulator's lock, so a device run started while it runs fails
+at once. Boot the emulator and start a www server of this checkout first, as
+above. Request the page once with `curl` before the drive, because a docs
+page's first compile can take over two minutes. Pages load from that server
+through `adb reverse`, because the emulator's network stays off. `--dir` takes
+the main checkout's run folder by absolute path, because a worktree's copy goes
+away with the worktree.
+
+```bash
+node tooling/device/device.mjs drive android start --www 3297 --dir <main checkout>/docs/plans/artifacts/<slug>/drive
+node tooling/device/device.mjs drive android open /docs/basic-blocks
+node tooling/device/device.mjs drive android record start
+node tooling/device/device.mjs drive android tap-at 0,0 9
+node tooling/device/device.mjs drive android use en
+node tooling/device/device.mjs drive android type hello
+node tooling/device/device.mjs drive android read
+node tooling/device/device.mjs drive android drag 540 1300 540 600
+node tooling/device/device.mjs drive android record stop
+node tooling/device/device.mjs drive android stop
+```
+
+`node tooling/device/device.mjs watch android` shows the emulator live. It
+takes no lock and runs until stopped, so start it in the background. Open the
+local address it prints in Claude's side browser. The view shows REC while a
+recording runs, and the last action with who sent it, the agent or the person
+at the view. A click there taps the emulator and a drag drags it. Keys typed
+there go through adb and skip Gboard, so they never count as proof.
+
+Each `drive` action prints its result as JSON and exits 1 when it fails:
+
+- `open <path>` opens a www page; `tap <text>` taps visible text.
+- `tap-at <path> <offset>` taps a text position, such as `0,0 9` for offset 9
+  of the first block's first text; `press-at <path> <offset> [ms]`
+  long-presses one.
+- `drag <x1> <y1> <x2> <y2> [holdMs]` drags in device pixels. While Gboard is
+  up it covers the screen below about y=1500, and a drag there glide-types.
+- `use <en|ja|ko|zh>` switches Gboard's language; `type <text>` types through
+  Gboard's keys; `key <backspace|enter|space|label>` taps one key.
+- `read` returns the editor's DOM text, model text and selection and whether
+  the keyboard shows; `shot` saves a screenshot only.
+- `record start` and `record stop` save an MP4 of the screen.
+
+Each action saves a screenshot and a line in `steps.jsonl` in the `--dir`
+folder. `stop`, or 30 minutes with no action, closes the session's tab and
+releases the lock.
 
 ## Base worktree for a HEAD comparison
 

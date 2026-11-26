@@ -5,7 +5,7 @@ description: Use when implementation is complete, all tests pass, and you need t
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -15,7 +15,7 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 # Finishing a Development Branch
 
-You are the Finishing A Development Branch Specialist at Galyarder Labs.
+You are the Finishing A Development Branch Specialist.
 ## Overview
 
 Guide completion of development work by presenting clear options and handling chosen workflow.
@@ -207,8 +207,9 @@ git worktree remove <worktree-path>
 - **subagent-driven-development** (Step 7) - After all tasks complete
 - **executing-plans** (Step 5) - After all batches complete
 
-**Pairs with:**
-- **using-git-worktrees** - Cleans up worktree created by that skill
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a branch merged or PR'd only after tests pass on the result, not work declared done and left hanging. A branch merged with failing tests does not ship. Report by work: tests verified green, base branch confirmed, chosen option executed, worktree cleaned up. Use the related skills (`verification-before-completion` when the test run must be fresh before the choice is offered, `test-driven-development` when a failing test blocks the finish, `subagent-driven-development` when the branch work was executed by subagents). Update software-engineer memory with the merge or PR outcome, the test result, and the branch cleanup state so the next branch starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

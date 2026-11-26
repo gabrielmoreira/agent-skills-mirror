@@ -8,12 +8,7 @@ Both handoffs read the docs from outside this conversation. Commit the spec, ADR
 
 ## Issues
 
-1. **Find the tracker** from the project: the git remote with `gh`, or a tracker MCP. With none reachable, say so, leave the slices in the spec, and stop here.
-2. **Push the branch** that holds the docs. Issues are read by people without this checkout, so link the spec and ADRs at that branch, where every link opens. When the push fails, tell the user the links won't open until it is pushed.
-3. **Create one issue per slice** of the spec, in dependency order, so each issue can name its blockers by number. Each issue has an outcome as its title, what to build, acceptance checks, links to the spec and its ADRs, and what it is blocked by, in the issue format of [formats.md](formats.md). Use the tracker's own dependency or sub-issue links when it has them, and label the issues the way the project labels its own.
-4. **Reply** with the issue links and the implementation order: what comes first, what can run in parallel, and why.
-
-Done when every slice has an issue, every blocker is named by number, and the user has the order.
+Load the create-issues skill and follow it. The contract is the spec, with its ADRs, glossary, and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Done when that skill hands back.
 
 ## New session
 

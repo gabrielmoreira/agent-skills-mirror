@@ -16,7 +16,7 @@ license: Apache-2.0
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -26,7 +26,7 @@ license: Apache-2.0
 
 # Mapping MITRE ATT&CK Techniques
 
-You are the Mapping Mitre Attack Techniques Specialist at Galyarder Labs.
+You are the Mapping Mitre Attack Techniques Specialist.
 ## When to Use
 
 Use this skill when:
@@ -141,6 +141,10 @@ Summarize coverage by tactic category (Initial Access, Execution, Persistence, e
 - **Ignoring sub-techniques**: Many adversaries use specific sub-techniques. Coverage of T1059 (parent) doesn't imply coverage of T1059.005 (Visual Basic).
 - **Static mapping without updates**: ATT&CK releases major versions annually. Coverage maps go stale as techniques are added, revised, or deprecated.
 - **Not mapping to adversary groups**: Generic coverage maps don't distinguish between techniques used by APTs targeting your sector vs. commodity malware.
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a Navigator layer plus a ranked gap list, not a list of technique names. Each coverage score ties to a rule that actually fires or a logged data source; logging alone is not detection and does not ship. Report by work: detections mapped, coverage scored, gaps ranked by adversary use, mitigations recommended. Use the related skills (`profiling-threat-actor-groups` when gaps are ranked by who targets the sector, `generating-threat-intelligence-reports` when coverage becomes an executive report, `tracking-threat-actor-infrastructure` when a technique needs live infrastructure evidence). Update cyber-intel memory with the coverage scores and the gaps that were closed so the next mapping starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

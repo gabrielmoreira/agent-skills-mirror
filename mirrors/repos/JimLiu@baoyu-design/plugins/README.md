@@ -3,7 +3,7 @@
 One skill, `open-artifact`, and a plugin for each agent app that carries it. Every plugin runs the same local
 Open Artifact daemon: one artifact server and one page frame (the Shell at `http://127.0.0.1:<port>/a/<id>`) for
 every type, with each type's own editor and comments inside. `/open-artifact slides …` makes a deck,
-`/open-artifact design …` a design canvas, `/open-artifact whiteboard …` a board, `/open-artifact sheets …` a spreadsheet, `/open-artifact data …` a dashboard, `/open-artifact docs …` a doc, `/open-artifact motion …` an animated film.
+`/open-artifact design …` a design canvas, `/open-artifact whiteboard …` a board, `/open-artifact sheets …` a spreadsheet, `/open-artifact data …` a dashboard, `/open-artifact docs …` a doc, `/open-artifact motion …` an animated film, `/open-artifact page …` a free HTML page (a tool, mini game or explainer).
 
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
@@ -14,16 +14,34 @@ every type, with each type's own editor and comments inside. `/open-artifact sli
 | [`antigravity/`](antigravity/README.md) | Google Antigravity (`agy` CLI, app) | MCP tools, skill, hooks | at session start, before each model call, at the end of a turn (the turn goes on); an idle conversation is started with `agentapi send-message` |
 | [`zcode/`](zcode/README.md) | ZCode | MCP tools, skill, hooks, extension | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (the extension starts a turn the moment they are sent) |
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifact sidebar page, comment cards, `/open-artifact` | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
+| [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifact` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a card | in the next tool result, or when the person presses "Send comments to ChatGPT" on the card |
 | [`../skills/open-artifact/`](../skills/open-artifact/SKILL.md) | any other agent that reads skills | the command line | in the result of any call, or by `wait` |
 
 Whatever the app, comments also come back in the `messages` of any Open Artifact tool result, and an agent can
 wait for them (`ArtifactComments {action: "wait"}`).
 
+Comments go to the session that owns the artifact. One the person made on the home page or opened from a folder has
+no owner session: what is sent from it waits, and goes once to the session that becomes its owner, by `adopt`, by
+writing it through the tools, or because the person picked that session in the page's Ask pane (which lists the
+sessions online now; with none, it offers a prompt to paste into one).
+
+`/open-artifact new-type` asks the agent to make a type of its own rather than an artifact, with the skill's
+`reference/new-type.md` and the `open-artifact types new | check | from | list | pack` commands
+([Making your own artifact types](../docs/custom-types.md)); `types from` takes a page artifact or a page saved from
+claude.ai (a folder or `.html`). `types enable`, `types disable`, `types trust`,
+`types untrust`, `types install`, `types update`, `types uninstall`, `types publish`, `types unpublish` and
+`publish --with-type` are the person's: like `cloud` and `remote`, they refuse to run inside an agent's session
+(`types publish` puts a type of this computer in a site's catalog, so artifacts of it publish there; `types install
+https://<site>/t/<id>` installs one from its page on a site, through that site's remote when there is one). An agent
+on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one. `open-artifact import <zip>` brings an artifact's archive in from
+another computer.
+
 Pages open where the person already is: in the app itself when its adapter can show them (DeepSeek Harness), else
 in the agent app's built-in browser (Codex, Cursor, Claude, Antigravity, VS Code), which the agent opens with the page's
 `view_url`. The daemon opens the computer's browser only when the agent asks it to (`Artifact {action: "open"}`), which
-it does when it has no browser of its own.
+it does when it has no browser of its own. When the person has turned on "Open agents' artifacts in this app" in Open
+Artifact Desktop (off by default), that browser step goes to the app instead (`opened_in: "desktop"`).
 
 Building your own agent app rather than using one of these? Read
 [Integrating Open Artifact into an agent product](../docs/integrating.md): the same tools, pages in your UI, and
@@ -61,7 +79,8 @@ Each plugin can link the daemon to an Open Artifact server, so artifacts are pub
 It takes them from the process that started it, usually a plugin's MCP bridge, and the bridge gets only what its app
 gives it: Claude Code and the Copilot CLI pass their own environment on, Codex and Cursor do not (see the table). One
 daemon serves every app on the computer, so whichever app starts it first decides its environment; a daemon that is
-already running keeps what it started with (`open-artifact daemon stop`, and the next tool call starts it again).
+already running keeps what it started with (`open-artifact daemon stop`, and the next tool call starts it again; or
+`open-artifact daemon restart` in your own terminal, which agents' sessions are refused).
 
 `preset.json` in the Open Artifact folder takes the same keys and works for every app, however it was started:
 
@@ -120,6 +139,10 @@ auto off`, `open-artifact remote default <name>`, or the Share panel). No agent 
 - **Version:** `… open-artifact.mjs --version` (or `-v`) prints the version of the runtime a plugin carries.
 - **Harness profiles** (`packages/daemon/harnesses/<name>.json`) give the page the agent's name ("Ask Claude",
   "Ask Codex", …) and the session variable.
+
+A daemon started with `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1` (for an app that sandboxes its agents) keeps every
+call to the caller's workspace: folders, file paths in arguments and listings; see
+[docs/integrating/security.md](../docs/integrating/security.md#a-sandboxed-agent-workspace-folders-only).
 
 ## What was checked
 

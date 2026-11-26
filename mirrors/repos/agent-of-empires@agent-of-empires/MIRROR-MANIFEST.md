@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 16 file(s) materialized.
+Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 16 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,22 +66,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/record-pr-demo/SKILL.md`](.claude/skills/record-pr-demo/SKILL.md) |
-| 2 | ✓ | [`.claude/skills/record-pr-demo/TECHNIQUES.md`](.claude/skills/record-pr-demo/TECHNIQUES.md) |
-| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 5 | ✓ | [`contrib/hermes-skill/SKILL.md`](contrib/hermes-skill/SKILL.md) |
-| 6 | ✓ | [`contrib/openclaw-skill/SKILL.md`](contrib/openclaw-skill/SKILL.md) |
-| 7 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 8 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
-| 9 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 10 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 11 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 12 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
-| 13 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
-| 14 | → | [`docs/development.md`](docs/development.md) |
-| 15 | → | [`docs/development/releases.md`](docs/development/releases.md) |
-| 16 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 1 | ✓ | [`.agents/skills/.gitignore`](.agents/skills/.gitignore) |
+| 2 | ✓ | [`.claude/skills/record-pr-demo/SKILL.md`](.claude/skills/record-pr-demo/SKILL.md) |
+| 3 | ✓ | [`.claude/skills/record-pr-demo/TECHNIQUES.md`](.claude/skills/record-pr-demo/TECHNIQUES.md) |
+| 4 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 5 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 6 | ✓ | [`contrib/hermes-skill/SKILL.md`](contrib/hermes-skill/SKILL.md) |
+| 7 | ✓ | [`contrib/openclaw-skill/SKILL.md`](contrib/openclaw-skill/SKILL.md) |
+| 8 | ✓ | [`tessl-plugins/aoe-maintainer/lenses/aoe-invariants/SKILL.md`](tessl-plugins/aoe-maintainer/lenses/aoe-invariants/SKILL.md) |
+| 9 | ✓ | [`tessl-plugins/aoe-maintainer/lenses/aoe-keyboard-focus/SKILL.md`](tessl-plugins/aoe-maintainer/lenses/aoe-keyboard-focus/SKILL.md) |
+| 10 | ✓ | [`tessl-plugins/aoe-maintainer/lenses/aoe-runtime-lifecycle/SKILL.md`](tessl-plugins/aoe-maintainer/lenses/aoe-runtime-lifecycle/SKILL.md) |
+| 11 | ✓ | [`tessl-plugins/aoe-maintainer/lenses/aoe-sandbox-boundary/SKILL.md`](tessl-plugins/aoe-maintainer/lenses/aoe-sandbox-boundary/SKILL.md) |
+| 12 | ✓ | [`tessl-plugins/aoe-maintainer/lenses/aoe-test-evidence/SKILL.md`](tessl-plugins/aoe-maintainer/lenses/aoe-test-evidence/SKILL.md) |
+| 13 | ✓ | [`tessl-plugins/aoe-maintainer/skills/aoe-triage/SKILL.md`](tessl-plugins/aoe-maintainer/skills/aoe-triage/SKILL.md) |
+| 14 | ✓ | [`tessl-plugins/aoe-maintainer/skills/codeql-review/SKILL.md`](tessl-plugins/aoe-maintainer/skills/codeql-review/SKILL.md) |
+| 15 | ✓ | [`tessl-plugins/aoe-maintainer/skills/groom-ready/SKILL.md`](tessl-plugins/aoe-maintainer/skills/groom-ready/SKILL.md) |
+| 16 | ✓ | [`tessl-plugins/aoe-maintainer/skills/red-main/SKILL.md`](tessl-plugins/aoe-maintainer/skills/red-main/SKILL.md) |
+| 17 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 18 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| 19 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 20 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 21 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 22 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
+| 23 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
+| 24 | → | [`docs/development.md`](docs/development.md) |
+| 25 | → | [`docs/development/releases.md`](docs/development/releases.md) |
+| 26 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
 
 ---
 

@@ -188,18 +188,22 @@ errors never affect the run.
 Use `until` instead of an open-ended loop:
 
 ```ts
-const final = await until(
+type CatalogState = {
+  catalog: Record<string, string>;
+  conflicts: string[];
+};
+
+const final = await until<CatalogState>(
   { max: 8, noProgressRounds: 2 },
   async (previous, round) => {
-    const state = await checkAndFix(previous, round);
-    return {
-      state,
-      done: state.passed,
-      progressKey: state.failureSummary,
-    };
+    const state: CatalogState = await checkAndFix(previous, round);
+    return { state, done: state.conflicts.length === 0, progressKey: JSON.stringify(state.conflicts) };
   },
 );
+final.catalog; // CatalogState
 ```
+
+`until<State>(...)` gives the step's `previous` parameter (`State | undefined`) and the returned `final` value the same explicit state type. If the step result is inferred as `unknown`, provide the generic and, when needed, annotate the produced `state`.
 
 The loop stops when `done` is true, after `max` rounds, or after
 `noProgressRounds` consecutive equal defined progress keys.
@@ -224,4 +228,4 @@ workflow patterns — use them as starting points when converting a script:
 | [330-nested-workflow-composition.md](./samples/330-nested-workflow-composition.md) | `call.workflow` (rig equivalent of `workflow(ref, args)`) sharing the parent's limiter and budget |
 | [360-parallel-branch-analysis-workflow.md](./samples/360-parallel-branch-analysis-workflow.md) | `parallel(thunks)` as a barrier — use instead of `Promise.all` when porting |
 | [401-multi-stage-pipeline-workflow.md](./samples/401-multi-stage-pipeline-workflow.md) | Multi-stage `pipeline(items, stage1, stage2)` enrichment chain — stage `(prev, item, index)` vs Claude's `(item, index)` |
-| [411-anthropic-engine-workflow.md](./samples/411-anthropic-engine-workflow.md) | `anthropicEngine()` setup + per-call Claude model tier selection (`claude-haiku-3-5` / `claude-sonnet-4-5`) — final step when running a rig port against Claude |
+| [411-anthropic-engine-workflow.md](./samples/411-anthropic-engine-workflow.md) | `anthropicEngine()` setup + per-call Claude model tier selection (`claude-haiku-4-5` / `claude-sonnet-4-5`) — final step when running a rig port against Claude |

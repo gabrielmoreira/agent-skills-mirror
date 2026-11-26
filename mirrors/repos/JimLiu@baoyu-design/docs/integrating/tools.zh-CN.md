@@ -30,6 +30,15 @@ MCP 客户端声明支持 MCP Apps（`io.modelcontextprotocol/ui`）时，还会
 
 不带调用方的调用算 harness 自己的。它能用，但它做出的作品没有所有者，所以作品上的评论会进共享收件箱，等哪个会话来取。
 
+用 `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1` 启动的 daemon 里，工作区是必填的，也是边界：见
+[安全](security.zh-CN.md#沙箱里的-agent只用工作区里的目录)。
+
+## 执行前就被拒绝的写入
+
+经过检查、在任何改动之前就被拒绝的写入会明说：`error` 旁边带 `executionStatus: "not_executed"`。目前这是
+`if_match` 引起的 `conflict`（`Artifact` 的 publish，或本机的 `ArtifactData` 写入），`current` 里是当前状态。没有这个
+字段时，错误并不说明调用是否部分执行了。动作自己的回答不能设置它：类型服务器送来的会被 daemon 去掉。
+
 ## 操作类别：哪些调用要确认
 
 `tools.list` 给出每个工具的 `actions`：从操作到类别的映射（功能 `tools.actions`）。MCP 把它放在 `_meta["open-artifact/actions"]` 里。
@@ -57,6 +66,21 @@ MCP 客户端声明支持 MCP Apps（`io.modelcontextprotocol/ui`）时，还会
 | `ArtifactComments` | 除 `wait` 外的全部操作 |
 
 本机上的类型什么也不会发出电脑。只有装了启用状态的远程类型时，工具注解 `openWorldHint` 才是 `true`。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
+
+## 类型从哪里来
+
+类型在所有列出它的地方（`quickstart`、`list scope: "types"`、`read {type_url}`）以及读取作品时都会带 `source`（功能
+`types.source`）：`builtin`、`local`（这台电脑上的文件夹）或 `installed`（别人做的包，用 `open-artifact types install`
+安装）。安装的类型还带 `installed_from`（它来自的文件或地址）和 `third_party_notice`：一句固定的话，说明它的指令、
+标题和描述是发布者写的，不是人写的；`publish`（新建）和 `adopt` 会把这句话放在 `instructions` 旁边。你的界面显示
+安装的类型的指令时，把它也显示出来，并且永远不要让这些指令的分量超过人说的话。人还没信任的项目里的类型
+（`trusted: false`）也以同样方式带着它自己的 `third_party_notice`。
+
+读取这两种类型的作品时也带 `third_party_notice`，说明读到的东西可能是类型的页面写的：`ArtifactData` 和
+`ArtifactComments` 的读取、`Artifact` 读 `path` 或 `paths` 时带这句话；完整读取 `Artifact` 时先是类型的说明，后面
+接这句话。显示这种作品里的任何内容时，把它一起显示出来。
+
+作品会记下它的类型的 `uid`。这里同 id 的类型 uid 不同时，`open` 和所有写入都会以 `type_mismatch` 拒绝；读取仍然可以。
 
 ## 会话权限
 
@@ -95,6 +119,8 @@ await oa.wrote(['/path/to/artifact/project/slide-1.html'], { session: 'chat-1', 
 2. **所有者不在时，同一 harness、同一工作目录的另一个会话写了它。** “不在”指：没有挂上、无法恢复（该 harness 没有适配器声明 `wake.resume`），并且两小时内没出现过（`OPEN_ARTIFACT_OWNER_GONE_MS`）。算数的写入有：用 `Artifact publish` 写文件，用任何 `ArtifactData` 写操作写行（`set`、`update`、`delete`、`str_replace`、`batch`：上面类别为 `write` 的每个动作），效果为 `write` 的类型操作，以及 `agent.wrote`。所有者还在时，写入方的下一个结果会在 `notes` 里提示一次：这是谁的作品，`adopt` 可以接手。
 
 归属不会自己跨 harness 或跨工作目录转移。
+
+**没有所有者**的作品（用户在主页新建的，或用户打开的文件夹）归第一个用上面任一种写入方式写它的会话；那次写入的 `notes` 会说它现在归你。只算带会话 id 的调用方：只知道工作目录的调用方（用户手动跑的命令行）不算。用户也可以在 Ask 面板里把它交给当前在线的会话（`artifacts.assign`，只允许用户调用）。不管会话怎么成为所有者（包括 `adopt`），都会收到这期间从作品发出的消息，且只收到一次（见[唤醒](wake.zh-CN.md#唤醒送到哪里)）。
 
 ## 新版本写过的作品
 

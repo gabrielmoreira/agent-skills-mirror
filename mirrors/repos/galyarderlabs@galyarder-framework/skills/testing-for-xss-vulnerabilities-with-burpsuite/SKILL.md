@@ -11,7 +11,7 @@ license: Apache-2.0
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -21,7 +21,7 @@ license: Apache-2.0
 
 # Testing for XSS Vulnerabilities with Burp Suite
 
-You are the Testing For Xss Vulnerabilities With Burpsuite Specialist at Galyarder Labs.
+You are the Testing For Xss Vulnerabilities With Burpsuite Specialist.
 ## When to Use
 
 - During authorized web application penetration testing to find reflected, stored, and DOM-based XSS
@@ -315,6 +315,10 @@ A WAF blocks common XSS patterns and CSP restricts inline scripts. Discover a JS
 4. Set HttpOnly and Secure flags on session cookies
 5. Add X-Content-Type-Options: nosniff header
 ```
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a validated finding with reproduction steps, impact proof, and fix guidance, not a scanner alert. The payload executes in the browser within authorized scope, with a screenshot and the exact request recorded. Report by work: reflection points found, reflected and stored XSS tested, DOM XSS traced, filters and CSP tested. Use the related skills (`intercepting-mobile-traffic-with-burpsuite` when XSS appears in a mobile web view, `appsec-audit` when XSS findings feed a wider application audit, `security-audit` when findings need a full audit report). Update perseus memory with the payloads that executed, the bypasses that worked, and the contexts that were vulnerable so the next test starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 62 file(s) materialized.
+Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 63 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 62 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 62 |
+| Files         | 63 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -120,11 +120,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 55 | ✓ | [`skills/openmaic/references/provider-keys.md`](skills/openmaic/references/provider-keys.md) |
 | 56 | ✓ | [`skills/openmaic/references/startup-modes.md`](skills/openmaic/references/startup-modes.md) |
 | 57 | ✓ | [`skills/openmaic/SKILL.md`](skills/openmaic/SKILL.md) |
-| 58 | → | [`.github/labels.md`](.github/labels.md) |
-| 59 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 60 | → | [`.github/triage/README.md`](.github/triage/README.md) |
-| 61 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 62 | → | [`MAINTAINING.md`](MAINTAINING.md) |
+| 58 | ✓ | [`skills/pbl/pbl-explanation/SKILL.md`](skills/pbl/pbl-explanation/SKILL.md) |
+| 59 | → | [`.github/labels.md`](.github/labels.md) |
+| 60 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 61 | → | [`.github/triage/README.md`](.github/triage/README.md) |
+| 62 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 63 | → | [`MAINTAINING.md`](MAINTAINING.md) |
 
 ---
 

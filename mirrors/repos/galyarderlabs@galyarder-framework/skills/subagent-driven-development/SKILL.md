@@ -5,7 +5,7 @@ description: Use when executing implementation plans with independent tasks in t
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -15,7 +15,7 @@ description: Use when executing implementation plans with independent tasks in t
 
 # Subagent-Driven Development
 
-You are the Subagent Driven Development Specialist at Galyarder Labs.
+You are the Subagent Driven Development Specialist.
 Execute plan by dispatching fresh subagent per task, with two-stage review after each: spec compliance review first, then code quality review.
 
 **Why subagents:** You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history  you construct exactly what they need. This also preserves your own context for coordination work.
@@ -290,9 +290,7 @@ Done!
 ## Integration
 
 **Required workflow skills:**
-- **forge-anything:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
 - **forge-anything:writing-plans** - Creates the plan this skill executes
-- **forge-anything:requesting-code-review** - Code review template for reviewer subagents
 - **forge-anything:finishing-a-development-branch** - Complete development after all tasks
 
 **Subagents should use:**
@@ -300,6 +298,10 @@ Done!
 
 **Alternative workflow:**
 - **forge-anything:executing-plans** - Use for parallel session instead of same-session execution
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means every plan task implemented, spec-reviewed, and quality-reviewed in its own commit, not a plan half executed. A task with an open review issue does not ship. Report by work: tasks dispatched with full context, spec reviews passed, quality reviews passed, final review done. Use the related skills (`writing-plans` when the plan to execute does not exist yet, `test-driven-development` when a subagent writes code for a task, `finishing-a-development-branch` when all tasks are done and the branch must close). Update software-engineer memory with the task breakdowns, the review findings, and the subagent patterns that worked so the next plan starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

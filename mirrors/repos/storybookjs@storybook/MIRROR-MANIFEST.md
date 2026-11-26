@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `storybookjs/storybook` — 26 default patterns, 1 followed patterns, 88 file(s) materialized.
+Mirror of `storybookjs/storybook` — 26 default patterns, 1 followed patterns, 93 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `storybookjs/storybook` — 26 default patterns, 1 followed patterns, 
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 88 |
+| Files         | 93 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -87,66 +87,71 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 26 | ✓ | [`.agents/skills/minor-release/get-minor-changelog-summary.ts`](.agents/skills/minor-release/get-minor-changelog-summary.ts) |
 | 27 | ✓ | [`.agents/skills/minor-release/SKILL.md`](.agents/skills/minor-release/SKILL.md) |
 | 28 | ✓ | [`.agents/skills/minor-release/write-minor-changelog-section.ts`](.agents/skills/minor-release/write-minor-changelog-section.ts) |
-| 29 | ✓ | [`.agents/skills/open-pr/scripts/detect-base-branch.sh`](.agents/skills/open-pr/scripts/detect-base-branch.sh) |
-| 30 | ✓ | [`.agents/skills/open-pr/SKILL.md`](.agents/skills/open-pr/SKILL.md) |
-| 31 | ✓ | [`.agents/skills/pr/SKILL.md`](.agents/skills/pr/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/principle-encode-lessons-in-structure/LICENSE`](.agents/skills/principle-encode-lessons-in-structure/LICENSE) |
-| 33 | ✓ | [`.agents/skills/principle-encode-lessons-in-structure/SKILL.md`](.agents/skills/principle-encode-lessons-in-structure/SKILL.md) |
-| 34 | ✓ | [`.agents/skills/ready-for-review/SKILL.md`](.agents/skills/ready-for-review/SKILL.md) |
-| 35 | ✓ | [`.agents/skills/real-world-qa/SKILL.md`](.agents/skills/real-world-qa/SKILL.md) |
-| 36 | ✓ | [`.agents/skills/rebuild-restart-storybook/SKILL.md`](.agents/skills/rebuild-restart-storybook/SKILL.md) |
-| 37 | ✓ | [`.agents/skills/second-opinion/SKILL.md`](.agents/skills/second-opinion/SKILL.md) |
-| 38 | ✓ | [`.agents/skills/storybook-startup-benchmark/SKILL.md`](.agents/skills/storybook-startup-benchmark/SKILL.md) |
-| 39 | ✓ | [`.agents/skills/storybook-upgrade/SKILL.md`](.agents/skills/storybook-upgrade/SKILL.md) |
-| 40 | ✓ | [`.agents/skills/update-browser-support/SKILL.md`](.agents/skills/update-browser-support/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/update-pr-description/SKILL.md`](.agents/skills/update-pr-description/SKILL.md) |
-| 42 | ✓ | [`.cursor/mcp.json`](.cursor/mcp.json) |
-| 43 | ✓ | [`.cursor/rules/cursor-cloud.mdc`](.cursor/rules/cursor-cloud.mdc) |
-| 44 | ✓ | [`.cursor/rules/spy-mocking.mdc`](.cursor/rules/spy-mocking.mdc) |
-| 45 | ✓ | [`.cursorrules`](.cursorrules) |
-| 46 | ✓ | [`.obvious/guidelines/comments-and-jsdoc.md`](.obvious/guidelines/comments-and-jsdoc.md) |
-| 47 | ✓ | [`.obvious/guidelines/development.md`](.obvious/guidelines/development.md) |
-| 48 | ✓ | [`.obvious/guidelines/nx-and-yarn-task.md`](.obvious/guidelines/nx-and-yarn-task.md) |
-| 49 | ✓ | [`.obvious/guidelines/sandboxes.md`](.obvious/guidelines/sandboxes.md) |
-| 50 | ✓ | [`.obvious/skills/build-it/SKILL.md`](.obvious/skills/build-it/SKILL.md) |
-| 51 | ✓ | [`.obvious/skills/canary/SKILL.md`](.obvious/skills/canary/SKILL.md) |
-| 52 | ✓ | [`.obvious/skills/check-pr/queries.md`](.obvious/skills/check-pr/queries.md) |
-| 53 | ✓ | [`.obvious/skills/check-pr/SKILL.md`](.obvious/skills/check-pr/SKILL.md) |
-| 54 | ✓ | [`.obvious/skills/code-review/rules.md`](.obvious/skills/code-review/rules.md) |
-| 55 | ✓ | [`.obvious/skills/code-review/SKILL.md`](.obvious/skills/code-review/SKILL.md) |
-| 56 | ✓ | [`.obvious/skills/docs-review/SKILL.md`](.obvious/skills/docs-review/SKILL.md) |
-| 57 | ✓ | [`.obvious/skills/fix-linting-types-on-pr/SKILL.md`](.obvious/skills/fix-linting-types-on-pr/SKILL.md) |
-| 58 | ✓ | [`.obvious/skills/github-qa-labels/SKILL.md`](.obvious/skills/github-qa-labels/SKILL.md) |
-| 59 | ✓ | [`.obvious/skills/handle-pr-comments/SKILL.md`](.obvious/skills/handle-pr-comments/SKILL.md) |
-| 60 | ✓ | [`.obvious/skills/invariants-hunt/SKILL.md`](.obvious/skills/invariants-hunt/SKILL.md) |
-| 61 | ✓ | [`.obvious/skills/minor-release/SKILL.md`](.obvious/skills/minor-release/SKILL.md) |
-| 62 | ✓ | [`.obvious/skills/open-pr/SKILL.md`](.obvious/skills/open-pr/SKILL.md) |
-| 63 | ✓ | [`.obvious/skills/pr/SKILL.md`](.obvious/skills/pr/SKILL.md) |
-| 64 | ✓ | [`.obvious/skills/principle-encode-lessons-in-structure/SKILL.md`](.obvious/skills/principle-encode-lessons-in-structure/SKILL.md) |
-| 65 | ✓ | [`.obvious/skills/ready-for-review/SKILL.md`](.obvious/skills/ready-for-review/SKILL.md) |
-| 66 | ✓ | [`.obvious/skills/real-world-qa/SKILL.md`](.obvious/skills/real-world-qa/SKILL.md) |
-| 67 | ✓ | [`.obvious/skills/rebuild-restart-storybook/SKILL.md`](.obvious/skills/rebuild-restart-storybook/SKILL.md) |
-| 68 | ✓ | [`.obvious/skills/second-opinion/SKILL.md`](.obvious/skills/second-opinion/SKILL.md) |
-| 69 | ✓ | [`.obvious/skills/storybook-startup-benchmark/SKILL.md`](.obvious/skills/storybook-startup-benchmark/SKILL.md) |
-| 70 | ✓ | [`.obvious/skills/storybook-upgrade/SKILL.md`](.obvious/skills/storybook-upgrade/SKILL.md) |
-| 71 | ✓ | [`.obvious/skills/update-browser-support/SKILL.md`](.obvious/skills/update-browser-support/SKILL.md) |
-| 72 | ✓ | [`.obvious/skills/update-pr-description/SKILL.md`](.obvious/skills/update-pr-description/SKILL.md) |
-| 73 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 74 | ✓ | [`code/lib/claude-plugin/skills/component-docs/SKILL.md`](code/lib/claude-plugin/skills/component-docs/SKILL.md) |
-| 75 | ✓ | [`code/lib/claude-plugin/skills/storybook-init/SKILL.md`](code/lib/claude-plugin/skills/storybook-init/SKILL.md) |
-| 76 | ✓ | [`code/lib/claude-plugin/skills/storybook-setup/SKILL.md`](code/lib/claude-plugin/skills/storybook-setup/SKILL.md) |
-| 77 | ✓ | [`code/lib/claude-plugin/skills/storybook-upgrade/SKILL.md`](code/lib/claude-plugin/skills/storybook-upgrade/SKILL.md) |
-| 78 | ✓ | [`code/lib/claude-plugin/skills/test-stories/SKILL.md`](code/lib/claude-plugin/skills/test-stories/SKILL.md) |
-| 79 | ✓ | [`code/lib/claude-plugin/skills/ui-review/SKILL.md`](code/lib/claude-plugin/skills/ui-review/SKILL.md) |
-| 80 | ✓ | [`code/lib/claude-plugin/skills/write-stories/SKILL.md`](code/lib/claude-plugin/skills/write-stories/SKILL.md) |
-| 81 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/component-docs/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/component-docs/SKILL.md) |
-| 82 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/init/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/init/SKILL.md) |
-| 83 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/setup/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/setup/SKILL.md) |
-| 84 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/test-stories/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/test-stories/SKILL.md) |
-| 85 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/ui-review/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/ui-review/SKILL.md) |
-| 86 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/upgrade/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/upgrade/SKILL.md) |
-| 87 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/write-stories/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/write-stories/SKILL.md) |
-| 88 | → | [`code/lib/cli-storybook/src/automigrate/README.md`](code/lib/cli-storybook/src/automigrate/README.md) |
+| 29 | ✓ | [`.agents/skills/no-comments/comment-sicko.md`](.agents/skills/no-comments/comment-sicko.md) |
+| 30 | ✓ | [`.agents/skills/no-comments/LICENSE`](.agents/skills/no-comments/LICENSE) |
+| 31 | ✓ | [`.agents/skills/no-comments/SKILL.md`](.agents/skills/no-comments/SKILL.md) |
+| 32 | ✓ | [`.agents/skills/open-pr/scripts/detect-base-branch.sh`](.agents/skills/open-pr/scripts/detect-base-branch.sh) |
+| 33 | ✓ | [`.agents/skills/open-pr/SKILL.md`](.agents/skills/open-pr/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/pr/SKILL.md`](.agents/skills/pr/SKILL.md) |
+| 35 | ✓ | [`.agents/skills/principle-encode-lessons-in-structure/LICENSE`](.agents/skills/principle-encode-lessons-in-structure/LICENSE) |
+| 36 | ✓ | [`.agents/skills/principle-encode-lessons-in-structure/SKILL.md`](.agents/skills/principle-encode-lessons-in-structure/SKILL.md) |
+| 37 | ✓ | [`.agents/skills/ready-for-review/SKILL.md`](.agents/skills/ready-for-review/SKILL.md) |
+| 38 | ✓ | [`.agents/skills/real-world-qa/SKILL.md`](.agents/skills/real-world-qa/SKILL.md) |
+| 39 | ✓ | [`.agents/skills/rebuild-restart-storybook/SKILL.md`](.agents/skills/rebuild-restart-storybook/SKILL.md) |
+| 40 | ✓ | [`.agents/skills/second-opinion/SKILL.md`](.agents/skills/second-opinion/SKILL.md) |
+| 41 | ✓ | [`.agents/skills/storybook-startup-benchmark/SKILL.md`](.agents/skills/storybook-startup-benchmark/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/storybook-upgrade/SKILL.md`](.agents/skills/storybook-upgrade/SKILL.md) |
+| 43 | ✓ | [`.agents/skills/update-browser-support/SKILL.md`](.agents/skills/update-browser-support/SKILL.md) |
+| 44 | ✓ | [`.agents/skills/update-pr-description/SKILL.md`](.agents/skills/update-pr-description/SKILL.md) |
+| 45 | ✓ | [`.cursor/mcp.json`](.cursor/mcp.json) |
+| 46 | ✓ | [`.cursor/rules/cursor-cloud.mdc`](.cursor/rules/cursor-cloud.mdc) |
+| 47 | ✓ | [`.cursor/rules/spy-mocking.mdc`](.cursor/rules/spy-mocking.mdc) |
+| 48 | ✓ | [`.cursorrules`](.cursorrules) |
+| 49 | ✓ | [`.obvious/guidelines/comments-and-jsdoc.md`](.obvious/guidelines/comments-and-jsdoc.md) |
+| 50 | ✓ | [`.obvious/guidelines/development.md`](.obvious/guidelines/development.md) |
+| 51 | ✓ | [`.obvious/guidelines/nx-and-yarn-task.md`](.obvious/guidelines/nx-and-yarn-task.md) |
+| 52 | ✓ | [`.obvious/guidelines/sandboxes.md`](.obvious/guidelines/sandboxes.md) |
+| 53 | ✓ | [`.obvious/skills/build-it/SKILL.md`](.obvious/skills/build-it/SKILL.md) |
+| 54 | ✓ | [`.obvious/skills/canary/SKILL.md`](.obvious/skills/canary/SKILL.md) |
+| 55 | ✓ | [`.obvious/skills/check-pr/queries.md`](.obvious/skills/check-pr/queries.md) |
+| 56 | ✓ | [`.obvious/skills/check-pr/SKILL.md`](.obvious/skills/check-pr/SKILL.md) |
+| 57 | ✓ | [`.obvious/skills/code-review/rules.md`](.obvious/skills/code-review/rules.md) |
+| 58 | ✓ | [`.obvious/skills/code-review/SKILL.md`](.obvious/skills/code-review/SKILL.md) |
+| 59 | ✓ | [`.obvious/skills/docs-review/SKILL.md`](.obvious/skills/docs-review/SKILL.md) |
+| 60 | ✓ | [`.obvious/skills/fix-linting-types-on-pr/SKILL.md`](.obvious/skills/fix-linting-types-on-pr/SKILL.md) |
+| 61 | ✓ | [`.obvious/skills/github-qa-labels/SKILL.md`](.obvious/skills/github-qa-labels/SKILL.md) |
+| 62 | ✓ | [`.obvious/skills/handle-pr-comments/SKILL.md`](.obvious/skills/handle-pr-comments/SKILL.md) |
+| 63 | ✓ | [`.obvious/skills/invariants-hunt/SKILL.md`](.obvious/skills/invariants-hunt/SKILL.md) |
+| 64 | ✓ | [`.obvious/skills/minor-release/SKILL.md`](.obvious/skills/minor-release/SKILL.md) |
+| 65 | ✓ | [`.obvious/skills/no-comments/comment-sicko.md`](.obvious/skills/no-comments/comment-sicko.md) |
+| 66 | ✓ | [`.obvious/skills/no-comments/SKILL.md`](.obvious/skills/no-comments/SKILL.md) |
+| 67 | ✓ | [`.obvious/skills/open-pr/SKILL.md`](.obvious/skills/open-pr/SKILL.md) |
+| 68 | ✓ | [`.obvious/skills/pr/SKILL.md`](.obvious/skills/pr/SKILL.md) |
+| 69 | ✓ | [`.obvious/skills/principle-encode-lessons-in-structure/SKILL.md`](.obvious/skills/principle-encode-lessons-in-structure/SKILL.md) |
+| 70 | ✓ | [`.obvious/skills/ready-for-review/SKILL.md`](.obvious/skills/ready-for-review/SKILL.md) |
+| 71 | ✓ | [`.obvious/skills/real-world-qa/SKILL.md`](.obvious/skills/real-world-qa/SKILL.md) |
+| 72 | ✓ | [`.obvious/skills/rebuild-restart-storybook/SKILL.md`](.obvious/skills/rebuild-restart-storybook/SKILL.md) |
+| 73 | ✓ | [`.obvious/skills/second-opinion/SKILL.md`](.obvious/skills/second-opinion/SKILL.md) |
+| 74 | ✓ | [`.obvious/skills/storybook-startup-benchmark/SKILL.md`](.obvious/skills/storybook-startup-benchmark/SKILL.md) |
+| 75 | ✓ | [`.obvious/skills/storybook-upgrade/SKILL.md`](.obvious/skills/storybook-upgrade/SKILL.md) |
+| 76 | ✓ | [`.obvious/skills/update-browser-support/SKILL.md`](.obvious/skills/update-browser-support/SKILL.md) |
+| 77 | ✓ | [`.obvious/skills/update-pr-description/SKILL.md`](.obvious/skills/update-pr-description/SKILL.md) |
+| 78 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 79 | ✓ | [`code/lib/claude-plugin/skills/component-docs/SKILL.md`](code/lib/claude-plugin/skills/component-docs/SKILL.md) |
+| 80 | ✓ | [`code/lib/claude-plugin/skills/storybook-init/SKILL.md`](code/lib/claude-plugin/skills/storybook-init/SKILL.md) |
+| 81 | ✓ | [`code/lib/claude-plugin/skills/storybook-setup/SKILL.md`](code/lib/claude-plugin/skills/storybook-setup/SKILL.md) |
+| 82 | ✓ | [`code/lib/claude-plugin/skills/storybook-upgrade/SKILL.md`](code/lib/claude-plugin/skills/storybook-upgrade/SKILL.md) |
+| 83 | ✓ | [`code/lib/claude-plugin/skills/test-stories/SKILL.md`](code/lib/claude-plugin/skills/test-stories/SKILL.md) |
+| 84 | ✓ | [`code/lib/claude-plugin/skills/ui-review/SKILL.md`](code/lib/claude-plugin/skills/ui-review/SKILL.md) |
+| 85 | ✓ | [`code/lib/claude-plugin/skills/write-stories/SKILL.md`](code/lib/claude-plugin/skills/write-stories/SKILL.md) |
+| 86 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/component-docs/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/component-docs/SKILL.md) |
+| 87 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/init/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/init/SKILL.md) |
+| 88 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/setup/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/setup/SKILL.md) |
+| 89 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/test-stories/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/test-stories/SKILL.md) |
+| 90 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/ui-review/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/ui-review/SKILL.md) |
+| 91 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/upgrade/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/upgrade/SKILL.md) |
+| 92 | ✓ | [`code/lib/codex-plugin/plugins/storybook/skills/write-stories/SKILL.md`](code/lib/codex-plugin/plugins/storybook/skills/write-stories/SKILL.md) |
+| 93 | → | [`code/lib/cli-storybook/src/automigrate/README.md`](code/lib/cli-storybook/src/automigrate/README.md) |
 
 ---
 

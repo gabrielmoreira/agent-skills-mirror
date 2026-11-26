@@ -16,12 +16,7 @@ Done when the plan holds the catalog with a tier for every component, every oppo
 
 ## Issues
 
-1. **Find the tracker** from the project: the git remote with `gh`, or a tracker MCP. With none reachable, say so, keep the slices in the plan (write it when the user picked Issues alone), and stop here.
-2. **Push the branch** that holds the spec and plan, so the links in the issues open for people without this checkout. When the push fails, tell the user the links won't open until it is pushed.
-3. **Create one issue per slice**, in build order (tokens, then atoms, molecules, organisms), so each issue names its blockers by number. Use the issue format of [formats.md](formats.md#issue), the tracker's own dependency or sub-issue links when it has them, and the project's labels.
-4. **Reply** with the issue links and the build order: what comes first, what can run in parallel, and why.
-
-Done when every slice has an issue, every blocker is named by number, and the user has the order.
+Load the create-issues skill and follow it. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, then atoms, molecules, organisms). Each issue also carries the components and call sites of [formats.md](formats.md#issue). Done when that skill hands back.
 
 ## Building in a new session
 

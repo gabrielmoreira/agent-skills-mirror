@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AgentWrapper/agent-orchestrator` — 26 default patterns, 18 followed patterns, 57 file(s) materialized.
+Mirror of `AgentWrapper/agent-orchestrator` — 26 default patterns, 19 followed patterns, 58 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `AgentWrapper/agent-orchestrator` — 26 default patterns, 18 followed
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 18 |
-| Files         | 57 |
+| Followed pats | 19 |
+| Files         | 58 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,6 +64,7 @@ Mirror of `AgentWrapper/agent-orchestrator` — 26 default patterns, 18 followed
 - `translations/README.fr.md`
 - `translations/README.de.md`
 - `translations/README.pt-BR.md`
+- `docs/self-hosted-remote.md`
 - `docs/documentation-map.md`
 - `docs/backend-code-structure.md`
 - `docs/cli/README.md`
@@ -123,16 +124,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 45 | → | [`docs/cli/README.md`](docs/cli/README.md) |
 | 46 | → | [`docs/development.md`](docs/development.md) |
 | 47 | → | [`docs/documentation-map.md`](docs/documentation-map.md) |
-| 48 | → | [`docs/STATUS.md`](docs/STATUS.md) |
-| 49 | → | [`docs/telemetry.md`](docs/telemetry.md) |
-| 50 | → | [`README.md`](README.md) |
-| 51 | → | [`translations/README.de.md`](translations/README.de.md) |
-| 52 | → | [`translations/README.es.md`](translations/README.es.md) |
-| 53 | → | [`translations/README.fr.md`](translations/README.fr.md) |
-| 54 | → | [`translations/README.ja.md`](translations/README.ja.md) |
-| 55 | → | [`translations/README.ko.md`](translations/README.ko.md) |
-| 56 | → | [`translations/README.pt-BR.md`](translations/README.pt-BR.md) |
-| 57 | → | [`translations/README.zh-CN.md`](translations/README.zh-CN.md) |
+| 48 | → | [`docs/self-hosted-remote.md`](docs/self-hosted-remote.md) |
+| 49 | → | [`docs/STATUS.md`](docs/STATUS.md) |
+| 50 | → | [`docs/telemetry.md`](docs/telemetry.md) |
+| 51 | → | [`README.md`](README.md) |
+| 52 | → | [`translations/README.de.md`](translations/README.de.md) |
+| 53 | → | [`translations/README.es.md`](translations/README.es.md) |
+| 54 | → | [`translations/README.fr.md`](translations/README.fr.md) |
+| 55 | → | [`translations/README.ja.md`](translations/README.ja.md) |
+| 56 | → | [`translations/README.ko.md`](translations/README.ko.md) |
+| 57 | → | [`translations/README.pt-BR.md`](translations/README.pt-BR.md) |
+| 58 | → | [`translations/README.zh-CN.md`](translations/README.zh-CN.md) |
 
 ---
 

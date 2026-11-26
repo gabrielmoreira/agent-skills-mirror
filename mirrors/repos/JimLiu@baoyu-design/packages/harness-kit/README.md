@@ -16,7 +16,7 @@ const harness = await createHarness({
   harness: 'my-app',                  // ^[a-z0-9][a-z0-9._-]{0,40}$
   agentName: 'Assistant',
   commands: ['artifact'],
-  runtime: { dir: '/path/to/@open-artifact/cli', version: '0.14.6' }, // starts the daemon when none runs
+  runtime: { dir: '/path/to/@open-artifact/cli', version: '0.16.1' }, // starts the daemon when none runs
   // Give a message to a session: 'delivered' | 'resumed' | 'drafted' | 'queued' | 'failed' (the daemon keeps it),
   // or { status, session }. Only the owner's words (source.from.kind === 'owner') should become a user turn.
   wake: async ({ session, text, source }) => ((await myApp.deliver(session, text, source)) ? 'delivered' : 'failed'),
@@ -32,8 +32,12 @@ const result = await harness.call('Artifact', args, { session: 's1', workspace: 
 harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, artifact, change));
 ```
 
-- The connection reconnects with backoff (1 s doubling to 30 s), says hello again and attaches every session again.
-- What waited in a session's inbox goes to `wake` on attach; `attach()` returns what `wake` did not take.
+- The connection reconnects with backoff (1 s doubling to 30 s), says hello again and attaches every session again;
+  not after the person's `daemon.stop()`, until they ask for the daemon again.
+- What waited in a session's inbox goes to `wake` on attach; `attach()` returns what `wake` did not take. On the
+  kit's own attach after a reconnect, what `wake` did not take goes back to the daemon's inbox (`inbox.return`), so
+  the session's next `call()` or wait has it; a daemon without that feature leaves it with the kit, which adds it to
+  the session's next `call()`.
 - A `wake` callback that throws or takes longer than `wakeTimeoutMs` (25 s) answers `failed`.
 - `caps` in `hello` follow from the callbacks: `wake` only with a `wake` callback, `open` only with an `open` callback
   (`{ embed, origins, remote }` with `embed`). `options.caps` adds `tools`, `library`, `wake.resume`, `wake.mode`.
@@ -57,6 +61,7 @@ harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, ar
 | `tools()`, `call(name, args, caller)` | the tools |
 | `wrote(paths, caller)` | files the agent wrote with its own tools |
 | `open(url, caller)` | shows an artifact (through your `open` when you show pages) |
+| `view(url)` | the addresses to show one of this daemon's artifacts that the person opened in your app, with no session; shows nothing by itself (feature `view.open`; a remote page goes through `allowRemote`, `not_granted` when refused) |
 | `owns(args)` | whether a tool call is about an `open-artifact://` link |
 | `viewUrl(url)`, `publicUrl(url)` | the local Shell page, and the site address when published |
 | `embedOrigins()` | the origins a view may load (feature `embed.origins`) |
@@ -65,7 +70,9 @@ harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, ar
 | `saveThumbnail(url, jpeg)` | a thumbnail for the library |
 | `installSkill({ dir, … })`, `commands()` | the skill file and the command menu (features `skill.get`, `commands.list`; rendered by the kit without them). `opens` (`host` \| `agent-browser` \| `system` \| `link`) sets how the skill tells the agent to show a page; left out, `host` when you pass `open` (the daemon's rendering and, through `harness.installSkill`, the kit's own), else a general step; the standalone helpers take it only as given ([commands and the skill](../../docs/integrating.md#commands-and-the-skill)) |
 | `runtime.status()`, `runtime.update(version?)` | the runtimes on this computer and which starts; the person's yes to an update (feature `runtime.update`; `update` is `not_granted` when updates are off) |
-| `on('artifact' \| 'shell' \| 'event' \| 'state', listener)` | artifact reports, Shell messages, every daemon event, the connection state |
+| `daemon.restart()` | the person's restart of the daemon: stops it, waits for its process, starts another and connects to it; a second call waits for the same restart; answers the new `daemon.json` without its token. Refused (`invalid_argument`) for a daemon in this process |
+| `daemon.stop()`, `daemon.start()`, `daemon.stopped` | the person's stop: stops the daemon and waits for its process, then does not start it again by itself (no reconnecting; calls that would connect fail with `disconnected`) until `daemon.start()`, `daemon.restart()` or `ready()`; `on('state')` gets `stopped`. Answers `{ stopped, others }`: the daemon it stopped (`null`: none ran) and the other apps connected to it (`null`: unknown), which may start it again ([runtime](../../docs/integrating/runtime.md)). `start()` starts one when none runs and connects; restart, stop and start run one after another |
+| `on('artifact' \| 'shell' \| 'event' \| 'state', listener)` | artifact reports, Shell messages, every daemon event, the connection state (`connected`, `disconnected`: dropped, it reconnects; `stopped`: `daemon.stop()`) |
 | `close()` | closes the connection for good |
 
 A call that needs a feature the daemon does not list throws `unsupported`, fix line `Update the Open Artifact runtime
@@ -83,7 +90,7 @@ const fake = await startFakeDaemon();                         // the real daemon
 const harness = await createHarness({ harness: 'my-app', home: fake.home, autoStart: false, wake });
 fake.queueInbox('s1', { text: 'Make it blue', source });     // handed to wake by the next attach
 await fake.wake({ session: 's1', text: 'hi' });              // { status } as the adapter answered
-fake.setArtifact({ id: 'art_…', title: 'Deck' });
+fake.setArtifact({ id: 'art_…', title: 'Deck' });          // also what view.open answers for
 fake.emit({ type: 'artifacts/changed', id: 'art_…' });       // on('artifact') reports it
 fake.drop();                                                 // the adapter reconnects and attaches again
 fake.calls;                                                  // every call it took, in order
@@ -96,9 +103,10 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
 
 ## Entry points
 
-- `.`: `createHarness`, `HarnessClient`, `ensureDaemon`, `readDaemon`, `api`, `isOlderVersion`, `openArtifactHome`,
+- `.`: `createHarness`, `HarnessClient`, `ensureDaemon`, `readDaemon`, `restartDaemon`, `stopDaemon`, `api`, `isOlderVersion`, `openArtifactHome`,
   the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …), `remoteGate`, `contextBlock`,
   `installSkill`, `renderSkill`, `commands`.
 - `./testing`: `startFakeDaemon`.
 - `./embed`: browser code with no Node imports, for the app's renderer: `embedArtifact` (a Shell page in an iframe or a
-  top-level view) and `embedLibrary` (the home page). Reference: [docs/spec/embed.md](../../docs/spec/embed.md).
+  top-level view; `switcher` hides the Shell's artifact switcher, `onSaved` and `saved` give the page's save state) and
+  `embedLibrary` (the home page). Reference: [docs/spec/embed.md](../../docs/spec/embed.md).

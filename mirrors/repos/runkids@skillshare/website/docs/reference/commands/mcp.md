@@ -657,6 +657,44 @@ Rules:
   `use` list in the same save.
 - Editing a shared server keeps its `global: false` unless the edit sets `global`.
 
+#### Change a shared server in one project {#override-a-shared-server}
+
+A root can change some settings of a shared server it uses, under `overrides` keyed by
+the server's name. The connection (`command`, `args`, `url`, `headers`, `env`) stays the
+shared server's, so it is defined once:
+
+```yaml
+mcp:
+  targets: [pi]
+  servers:
+    internal-docs:
+      global: false
+      url: https://docs.example.com/mcp
+      piOptions:
+        exposure: codemode
+  projects:
+    ~/work/project01:
+      use: [internal-docs]
+    ~/work/project02:
+      use: [internal-docs]
+      overrides:
+        internal-docs:
+          piOptions:
+            exposure: direct     # project02 only; project01 keeps codemode
+```
+
+| Field | In that root |
+|---|---|
+| `targets` | Replaces the server's targets; an empty list keeps the server out of that root |
+| `tools` | Replaces the server's tool policy |
+| `piOptions` | Merged into the server's, key by key |
+| `options` | Merged into the server's, per Agent and key |
+
+The server as the root loads it must meet every rule above, so an override cannot name an
+account in `targets` or set an exposure Pi does not have. An override names a server the
+root lists under `use`. Turning the server off for that root, removing it, or setting it
+back to global removes the override in the same save.
+
 `skillshare mcp list` adds a `shared` row per shared server, with the projects that use
 it or `not used by any project`. `mcp list --json` has a top-level `shared` array:
 
@@ -668,8 +706,8 @@ The interactive list shows the targets of the projects that use a shared server,
 details name those projects. `mcp check` says when no project uses a shared server.
 
 This version does not convert existing per-project copies into a shared server, and no
-command edits `use`. Edit `config.yaml`, or use the switches in the
-[dashboard](#projects-in-the-dashboard). A server shared through a YAML anchor kept
+command edits `use` or `overrides`. Edit `config.yaml`, or use the switches and the
+**Override** dialog in the [dashboard](#projects-in-the-dashboard). A server shared through a YAML anchor kept
 inside `mcp.projects` still works, but the dashboard and `skillshare mcp add` do not
 treat the copies as linked.
 
@@ -697,6 +735,17 @@ project has an **MCP** tab.
   the `mcp.projects` roots with a tick each. **Save** adds or removes the name in the `use`
   of every root ticked or cleared, in one save. **Add folder…** adds a root that is not
   listed yet; it has no `targets` of its own, so it uses `mcp.targets`.
+- A project that uses a shared server can [override](#override-a-shared-server) some of its
+  settings. In the expanded row on the MCP page, each project that uses the server shows
+  its override, or Pi's tool exposure when it inherits one, with **Override** or **Edit
+  override**; the row header counts the overrides. On a project's **MCP** tab, an
+  overridden server is tagged **Overridden**, a line under it names what the project
+  changes, and a pencil button opens the same dialog. The dialog shows the connection as
+  read-only and offers the Agents, Pi's tool exposure and the tool policy, each of which
+  follows the MCP page until you choose a value; **Reset to default** clears one. Saving
+  replaces the root's override and keeps the settings the dialog does not show, such as
+  other `piOptions` or `options`. Tools are locked when the shared server sets Pi's
+  `toolExposure`, because Pi refuses a tool policy next to it.
 - A server that is off shows the logos of the Agents it is off in. A server that is on shows
   the Agents it loads in, and none when a project server of the same name replaces it. When one of the
   project's Agents has no per-project switch, the row says that the server still loads
@@ -851,7 +900,7 @@ an error.
 
 | Result | Level |
 |---|---|
-| The server answered: its name and version, protocol version and number of tools | info |
+| The server answered: its name and version, protocol version, number of tools and their estimated tokens | info |
 | A remote server needs sign-in (HTTP 401) | warning |
 | The command could not start, exited early, or did not answer in time | error |
 | A protocol error, an unsupported protocol version, or any other HTTP status | error |
@@ -864,8 +913,8 @@ values of `env`, `headers` and `bearerToken` are removed from every message; val
 shorter than four characters are left as they are. Values are passed as written:
 Skillshare never runs a Pi `!command` value and does not read `piOptions`. The exit
 code follows the same rule, 1 when any error is found. `--live` writes no config file
-and no operation log entry; it keeps only the [tool pins](#pin-tool-definitions) in the
-state directory.
+and no operation log entry; it keeps only the [tool pins](#pin-tool-definitions) and the
+[tool token counts](#count-tool-tokens) in the state directory.
 
 With `--json`, a server that answered also gets a `live` object:
 
@@ -874,9 +923,9 @@ With `--json`, a server that answered also gets a `live` object:
   "name": "docs",
   "ok": true,
   "findings": [
-    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s)", "subject": "docs-server" }
+    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s), ~4810 tokens", "subject": "docs-server" }
   ],
-  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12 }
+  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12, "toolTokens": 4810 }
 }
 ```
 
@@ -886,7 +935,13 @@ omitted when the server was not probed or the probe failed.
 The dashboard's **Check** button runs the static check only. The dashboard probes a
 server in one place: **Load tools** in the server dialog's
 [Tools section](#tool-policy-dashboard), which starts the server once, as the dialog's
-fields describe it, to list its tools. With `--json`, `live` also holds `toolNames`, the names `tools/list` returned.
+fields describe it, to list its tools. With `--json`, `live` also holds `toolNames`, the names `tools/list` returned, and `toolTokens`, the estimated tokens of every tool's name, description and input schema (see [Count tool tokens](#count-tool-tokens)).
+
+### Count tool tokens {#count-tool-tokens}
+
+An Agent loads every tool's name, description and input schema into the model's context before it calls any tool. `--live` estimates that cost per server with the same estimator as [`analyze`](/docs/reference/commands/analyze): about 4 ASCII characters, or one wide character, per token. The info line shows it (`~4810 tokens`), and `--json` has it as `live.toolTokens`. After the report, the text output also adds up what each MCP target loads, with the same summary and budget warnings as [`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions).
+
+Each successful probe saves its tool count, tokens and check time by scope and server name in `mcp/tool-costs.json` in the state directory, beside `tool-pins.json`. It is a cache that the next live check rewrites, and an unreadable file is treated as empty. [`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions), `sync` and the dashboard's **Context** page add these counts up per MCP target and warn above [`context_budget.warn_mcp_tool_tokens`](/docs/reference/targets/configuration#context_budget); they start no server. A server no live check has counted is shown as not counted. Without `--live` the counts are neither read nor written by `mcp check`. A server you edit keeps its count under the same name until the next live check.
 
 ### Pin tool definitions {#pin-tool-definitions}
 
@@ -919,7 +974,8 @@ Without `--live` the pins are neither read nor written. A server you edit (anoth
 command, another URL), or remove and add again, keeps its pins under the same name:
 accept the new definitions once if its tools legitimately differ.
 `GET /api/mcp/check?live=1` (the endpoint behind the dashboard's **Check** button, which
-does not send `live`) also pins and compares, but cannot accept.
+does not send `live`) also pins, compares and saves the tool token counts, but cannot accept. The
+**Check live** button on the dashboard's **Context** page calls it.
 
 ## Stop managing a server {#stop-managing-a-server}
 
@@ -1238,7 +1294,8 @@ stderr when it starts.
   unresolved until that is fixed.
 - Local operation records live under the Skillshare state directory's `mcp/`:
   `state.json`, `pending.json` during a write, `tool-pins.json` (the
-  [tool pins](#pin-tool-definitions) of `mcp check --live`), and `backups/` (the newest 20
+  [tool pins](#pin-tool-definitions) of `mcp check --live`), `tool-costs.json` (its
+  [tool token counts](#count-tool-tokens)), and `backups/` (the newest 20
   per Agent file). Do not share this
   directory as a portable manifest.
 

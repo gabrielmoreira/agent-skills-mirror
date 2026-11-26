@@ -5,7 +5,7 @@ description: Use when implementing any feature or bugfix, before writing impleme
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -15,7 +15,7 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-Driven Development (TDD)
 
-You are the Test Driven Development Specialist at Galyarder Labs.
+You are the Test Driven Development Specialist.
 ## Overview
 
 Write the test first. Watch it fail. Write minimal code to pass.
@@ -380,6 +380,10 @@ Otherwise  not TDD
 ```
 
 No exceptions without your human partner's permission.
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means production code backed by a test watched fail first, not code written and tested after. A test that never failed proves nothing and does not ship. Report by work: failing tests written and watched fail, minimal code written to pass, refactors kept green, full suite passing. Use the related skills (`systematic-debugging` when a failing test reproduces a bug, `verification-before-completion` before claiming the suite passes, `subagent-driven-development` when implementation tasks split across subagents). Update software-engineer memory with the tested behaviors and the edge cases the tests pin down so the next feature starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

@@ -176,6 +176,62 @@ open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIG
 **签名密钥。** 应用源在本机或内网上的 Node 站点会自己生成签名密钥（`keys.json`），两种模式都一样。同站模式不改变这一点：
 密钥签的是页面地址和分享链接，邻居主机读不到。
 
+## 页面类作品
+
+`page` 作品（Agent 写的自由 HTML 页面，带它声明的能力）在站点（Node 或 Cloudflare）上运行时，每个人多用一个主机名，仍在内容源的通配符下：
+
+| | 例子 | 提供什么 |
+| --- | --- | --- |
+| 作品的内容主机 | `art-0mwr….oa-content.example.net/page/<页面令牌>/` | 内层外壳：页面外的那层框，以及所有写入都要经过的 API |
+| 页面主机 | `art-0mwr…--k3vq…7x.oa-content.example.net` | 这个人看到的页面和它的文件，只读 |
+
+- `--` 后面是 24 个字符，由站点签名密钥对作品、人和站点 epoch 算出。它不是页面令牌，也绝不会被当作页面令牌。只要这个人
+  还有权限，它就不变，所以页面的源（以及浏览器为它存的东西）在刷新和重启后都还在；这个人失去权限，或者所有人被登出
+  （新的 epoch）时，它就失效。
+- **DNS** 不用改：内容源的通配符已经覆盖页面主机。
+- **证书：页面类作品需要内容域名的通配符证书**（`*.oa-content.example.net`）。公开证书机构签发的每张证书都会写进证书透明度
+  （Certificate Transparency）日志，任何人都能查。为某个页面主机单独签的证书会公开这个主机名，也就公开了有人在什么时候打开
+  过这个页面。所以按需签发的询问端点（`/tls-ask`）默认拒绝页面主机，只对应用主机和内容主机回答可以。
+  **`OA_PAGE_HOST_ON_DEMAND_TLS=true`** 让它对仍有权限的人的页面主机也回答可以；只在不在意这些日志的地方用（私有证书机构、
+  测试站点）。启动输出里的 `tls-ask:` 一行会写明当前是哪种模式。
+- **`OA_PAGE_NETWORK`**：`self`（默认），页面只能访问自己的源；`https`，还能访问任意 https 源，这时 `network.origins()`
+  返回 `["https:"]`。
+- **只有一个域名**（`OA_CONTENT_SAME_SITE=true`）：站点不运行页面，发布页面会被拒绝，启动输出会写 `pages: off`。Cloudflare
+  站点也运行页面（见 [Page 作品](hosting-cloudflare.zh-CN.md#page-作品)）。
+
+每个角色在页面上能做什么、哪些内容和发布它的电脑同步：见 [站点上的 Page](types/page.zh-CN.md#在站点上)。
+
+## 发布的类型
+
+运行页面的 **Node** 站点也会保存人们发布给它的类型（`open-artifact types publish`，见
+[发布到网站](custom-types.zh-CN.md#发布到网站)），并运行用它们做的作品。
+
+- **`OA_TYPES_PUBLISH`**：谁可以发布类型。`admins`（默认：站点管理员）、`members`（任何有账号的人）或 `off`（谁都不行；
+  已经发布的照常运行）。只有一个域名（`OA_CONTENT_SAME_SITE=true`）时它总是 `off`，因为这样的站点不运行页面。启动输出里的
+  `types:` 一行写明当前生效的设置和保存位置。
+- **保存在哪里**：`<OA_DATA_DIR>/types/<uid>/<version>/`，里面是发布时的包（`package.oatype`）和解开的文件（`files/`，
+  普通的 `0644` 文件）；每个类型只留一个版本，新版本会替换旧版本的文件夹。类型目录（id、uid、版本、发布者、可见性、sha256）
+  在站点数据库的 `types` 表里。备份时和数据文件夹的其他内容一起备份。
+- **类型在站点上能做什么**：服务器上什么都不运行。保存任何东西之前，包会按 `types install` 的方式检查（一个文件夹、普通文件、
+  没有 `..` 和链接、大小限制、字面量声明），而且只收页面能原样提供的类型：没有 `entry`、不是页面类型。它的页面在作品的
+  页面主机上、在沙盒框架里运行，Content-Security-Policy 由清单的 `openArtifact.network` 列表生成（`OA_PAGE_NETWORK` 不会
+  放宽它）。站点上的 agent 会被告知：类型里的文字出自它的发布者。
+- **管理员需要知道的**：管理员可以为任何人的类型发布新版本，也可以取消发布。还有作品在用的类型取消发布时只会下架（作品照常
+  打开）；没有作品再用时才会删除。一个 id 归第一个占用它的 `uid`；内置类型的 id 永远不会被占用。每次发布和取消发布都记入审计
+  日志（`type.publish`、`type.unpublish`），改变谁能看到也会记入（`type.visibility`）；插件可以用 `type.publish` 守卫
+  拒绝一次发布（见[插件](plugins.zh-CN.md)）。
+- **类型页面**：每个类型在 `/t/<id>` 有一个页面，主页有一个 **类型** 标签页（见
+  [网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。页面和背后的接口（`/api/open-artifact.types`、`.type`、
+  `.types.package`、`.types.update`、`.types.unpublish`）只把类型显示给能下载它的人，对其他人的回答和不存在的 id 一样。
+  没登录的人只有在 `OA_PUBLIC_ACCESS=true` 时才能看到 `link` 类型。发布者或管理员可以在页面上改变谁能看到它或取消发布；
+  让更多人看到需要 `OA_TYPES_PUBLISH` 此刻允许发布的人。电脑凭页面地址安装
+  （`open-artifact types install https://<站点>/t/<id>`）。
+- **站点上的 agent**：站点的 MCP 在内置类型旁边列出这个人能列出的已发布类型，标明出自发布者（`third_party_notice`），
+  并能用它们做作品；已下架的类型不能再做新作品，MCP 的工具都不能发布、修改或取消发布类型。
+- Cloudflare 站点也保存发布的类型，存在 D1 里，每个包最多 16 MiB（见 [Cloudflare 上发布的类型](hosting-cloudflare.zh-CN.md#发布的类型)）。
+  站点运行页面时（不是 `OA_CONTENT_SAME_SITE`），它也有类型页面、类型标签页和站点 MCP 里的已发布类型；在那里下载时，包从 D1
+  以流的方式发出。
+
 ## 角色和分享
 
 - 每个作品有一个**所有者**。所有者和站点管理员在站点的“分享”面板里决定谁能打开。

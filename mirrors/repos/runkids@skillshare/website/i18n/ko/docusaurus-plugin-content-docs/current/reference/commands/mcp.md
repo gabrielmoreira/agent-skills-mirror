@@ -603,6 +603,44 @@ sync에서 global 파일에 있는 Skillshare의 항목이 제거됩니다.
   제거됩니다.
 - shared 서버를 편집해도 편집에서 `global`을 설정하지 않는 한 `global: false`가 유지됩니다.
 
+#### 한 프로젝트에서만 shared 서버 바꾸기 {#override-a-shared-server}
+
+root는 사용하는 shared 서버의 일부 설정을 `overrides` 아래에서 서버 이름을 key로 바꿀 수
+있습니다. 연결 설정(`command`, `args`, `url`, `headers`, `env`)은 shared 서버의 것을 그대로
+쓰므로 한 곳에만 정의합니다:
+
+```yaml
+mcp:
+  targets: [pi]
+  servers:
+    internal-docs:
+      global: false
+      url: https://docs.example.com/mcp
+      piOptions:
+        exposure: codemode
+  projects:
+    ~/work/project01:
+      use: [internal-docs]
+    ~/work/project02:
+      use: [internal-docs]
+      overrides:
+        internal-docs:
+          piOptions:
+            exposure: direct     # project02만; project01은 codemode 유지
+```
+
+| 필드 | 그 root에서 |
+|---|---|
+| `targets` | 서버의 targets를 대체합니다. 빈 목록이면 그 root에는 서버를 쓰지 않습니다 |
+| `tools` | 서버의 도구 정책을 대체합니다 |
+| `piOptions` | 서버의 값에 key 단위로 병합됩니다 |
+| `options` | 서버의 값에 Agent와 key 단위로 병합됩니다 |
+
+root가 실제로 로드하는 서버도 위의 모든 규칙을 따라야 하므로, override의 `targets`에
+account를 지정하거나 Pi에 없는 exposure를 설정할 수 없습니다. override는 그 root의 `use`에
+있는 서버만 지정할 수 있습니다. 그 root에서 서버를 끄거나, 서버를 제거하거나, global로
+되돌리면 같은 저장에서 override도 제거됩니다.
+
 `skillshare mcp list`는 shared 서버마다 `shared` 행을 추가하며, 이를 사용하는 프로젝트 또는
 `not used by any project`를 표시합니다. `mcp list --json`에는 최상위 `shared` 배열이 있습니다:
 
@@ -612,9 +650,9 @@ sync에서 global 파일에 있는 Skillshare의 항목이 제거됩니다.
 
 대화형 목록은 shared 서버를 사용하는 프로젝트의 target을 표시하고, 상세 정보에 그 프로젝트들을 나열합니다. `mcp check`는 shared 서버를 사용하는 프로젝트가 없으면 그렇게 알려 줍니다.
 
-이 버전은 기존 프로젝트별 사본을 shared 서버로 변환하지 않으며, `use`를 편집하는 명령도
-없습니다. `config.yaml`을 편집하거나 [대시보드](#projects-in-the-dashboard)의 스위치를
-사용하세요. `mcp.projects` 안에 둔 YAML anchor로 공유한 서버도 여전히 동작하지만,
+이 버전은 기존 프로젝트별 사본을 shared 서버로 변환하지 않으며, `use`나 `overrides`를 편집하는 명령도
+없습니다. `config.yaml`을 편집하거나 [대시보드](#projects-in-the-dashboard)의 스위치와
+**Override** 대화상자를 사용하세요. `mcp.projects` 안에 둔 YAML anchor로 공유한 서버도 여전히 동작하지만,
 대시보드와 `skillshare mcp add`는 그 사본들을 연결된 것으로 취급하지 않습니다.
 
 ### Projects in the dashboard {#projects-in-the-dashboard}
@@ -636,6 +674,7 @@ Global mode에서는 대시보드에 **프로젝트** 페이지가 있습니다.
   **Only in this project**는 해당 프로젝트에만 존재하는 서버를 나열합니다.
 - MCP 페이지에서 서버의 대화상자에는 **Loads in**이 있습니다: **Every project** 또는
   **Only projects that turn it on**. shared 서버가 있으면 목록이 **Global**과 **Only in chosen projects**로 나뉘고, shared 서버의 행에는 **N projects**가 표시됩니다. 그 행을 펼치거나 대화 상자에서 **Only projects that turn it on**을 고르면 `mcp.projects`의 루트마다 체크박스가 나옵니다. **Save**는 체크하거나 해제한 모든 루트의 `use`에서 이름을 한 번에 추가하거나 제거합니다. **Add folder…**는 아직 목록에 없는 루트를 추가하며, 자체 `targets`가 없으므로 `mcp.targets`를 사용합니다.
+- shared 서버를 사용하는 프로젝트는 그 설정 일부를 [override](#override-a-shared-server)할 수 있습니다. MCP 페이지에서 행을 펼치면 그 서버를 쓰는 각 프로젝트의 override가 표시되고, override 없이 Pi의 tool exposure를 상속하면 그 값이 표시됩니다. 각 행에는 **Override** 또는 **Edit override**가 있으며, 행 헤더에는 override 개수가 표시됩니다. 프로젝트의 **MCP** 탭에서는 override한 서버에 **Overridden** 태그가 붙고, 그 아래 한 줄에 프로젝트가 바꾸는 내용이 표시되며, 연필 버튼을 누르면 같은 대화상자가 열립니다. 대화상자는 연결을 읽기 전용으로 보여 주고 Agents, Pi의 tool exposure, tool policy를 설정할 수 있게 하며, 각각 값을 고르기 전까지는 MCP 페이지를 따릅니다. **Reset to default**는 하나를 되돌립니다. 저장하면 root의 override가 교체되지만, 대화상자에 표시되지 않는 설정(다른 `piOptions`나 `options` 등)은 유지됩니다. shared 서버가 Pi의 `toolExposure`를 설정하면 Pi가 tool policy와 함께 쓰는 것을 거부하므로 도구는 잠깁니다.
 - 꺼져 있는 서버는 꺼져 있는 Agent의 로고를 표시합니다. 켜져 있는 서버는 로드되는 Agent를 표시하고,
   같은 이름의 프로젝트 서버로 대체되면 아무것도 표시하지 않습니다. 프로젝트의 Agent 중 하나에
   프로젝트별 스위치가 없으면, 해당 행은 그 Agent에서는 서버가 여전히 로드된다고
@@ -783,7 +822,7 @@ error가 있는 서버나 비활성화된 항목에는 접속하지 않으며, `
 
 | 결과 | 수준 |
 |---|---|
-| 서버가 응답함: 이름과 버전, 프로토콜 버전, 도구 수 | info |
+| 서버가 응답함: 이름과 버전, 프로토콜 버전, 도구 수와 그 추정 토큰 수 | info |
 | 원격 서버가 로그인을 요구함 (HTTP 401) | warning |
 | 명령을 시작할 수 없거나, 일찍 종료되었거나, 제한 시간 안에 응답하지 않음 | error |
 | 프로토콜 error, 지원되지 않는 프로토콜 버전, 또는 그 밖의 HTTP 상태 | error |
@@ -795,7 +834,8 @@ error가 있는 서버나 비활성화된 항목에는 접속하지 않으며, `
 `bearerToken`의 값은 모든 메시지에서 제거되며, 네 글자보다 짧은 값은 그대로 남습니다. 값은 작성된
 그대로 전달됩니다: Skillshare는 Pi `!command` 값을 실행하지 않으며 `piOptions`를 읽지 않습니다.
 종료 코드는 같은 규칙을 따르며, error가 하나라도 있으면 1입니다. `--live`는 설정 파일도, 작업 로그
-항목도 쓰지 않으며, state 디렉터리에 [도구 고정](#pin-tool-definitions)만 보관합니다.
+항목도 쓰지 않으며, state 디렉터리에 [도구 고정](#pin-tool-definitions)과
+[도구 토큰 수](#count-tool-tokens)만 보관합니다.
 
 `--json`을 사용하면 응답한 서버에는 `live` 객체도 추가됩니다:
 
@@ -804,9 +844,9 @@ error가 있는 서버나 비활성화된 항목에는 접속하지 않으며, `
   "name": "docs",
   "ok": true,
   "findings": [
-    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s)", "subject": "docs-server" }
+    { "level": "info", "check": "live", "target": "", "message": "responds: docs-server 1.4.0, protocol 2026-07-28, 12 tool(s), ~4810 tokens", "subject": "docs-server" }
   ],
-  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12 }
+  "live": { "protocolVersion": "2026-07-28", "serverInfo": { "name": "docs-server", "version": "1.4.0" }, "tools": 12, "toolTokens": 4810 }
 }
 ```
 
@@ -816,7 +856,13 @@ error가 있는 서버나 비활성화된 항목에는 접속하지 않으며, `
 대시보드의 **검사** 버튼은 정적 검사만 실행합니다. 대시보드가 서버를 프로브하는 곳은
 한 군데뿐입니다: 서버 대화상자의 [도구 섹션](#tool-policy-dashboard)에 있는 **도구 불러오기**로,
 대화상자의 현재 입력값으로 서버를 한 번 시작해 도구 목록을 가져옵니다. `--json`을 사용하면 `live`에는
-`tools/list`가 반환한 이름인 `toolNames`도 들어갑니다.
+`tools/list`가 반환한 이름인 `toolNames`와, 모든 도구의 이름, description, 입력 스키마의 추정 토큰 수인 `toolTokens`도 들어갑니다([도구 토큰 세기](#count-tool-tokens) 참고).
+
+### 도구 토큰 세기 {#count-tool-tokens}
+
+Agent는 어떤 도구를 호출하기 전에 모든 도구의 이름, description, 입력 스키마를 모델의 context에 불러옵니다. `--live`는 [`analyze`](/docs/reference/commands/analyze)와 같은 추정기로 서버별 비용을 추정합니다: 토큰 하나당 ASCII 문자 약 4개, 또는 전각 문자 하나입니다. info 줄에 `~4810 tokens`로 표시되고, `--json`에서는 `live.toolTokens`로 나옵니다. 보고서 뒤에 텍스트 출력은 각 MCP target이 불러오는 양의 합계도 보여 주며, 요약과 예산 경고는 [`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions)와 같습니다.
+
+프로브에 성공할 때마다 도구 수, 토큰 수, 검사 시각이 범위와 서버 이름별로 state 디렉터리의 `mcp/tool-costs.json`에 저장되며, `tool-pins.json` 옆에 놓입니다. 이 파일은 캐시이고 다음 live 검사가 다시 쓰며, 읽을 수 없는 파일은 빈 것으로 취급합니다. [`analyze`](/docs/reference/commands/analyze#mcp-tool-definitions), `sync`, 대시보드의 **Context** 페이지는 이 값을 MCP target별로 합산하고 [`context_budget.warn_mcp_tool_tokens`](/docs/reference/targets/configuration#context_budget)를 넘으면 경고하며, 서버는 시작하지 않습니다. 어떤 live 검사로도 집계되지 않은 서버는 집계되지 않음으로 표시됩니다. `--live` 없이는 `mcp check`가 이 값을 읽지도 쓰지도 않습니다. 편집한 서버는 다음 live 검사 전까지 같은 이름의 값을 그대로 유지합니다.
 
 ### 도구 정의 고정하기 {#pin-tool-definitions}
 
@@ -845,7 +891,7 @@ error가 있는 서버나 비활성화된 항목에는 접속하지 않으며, `
 `--live` 없이는 고정 내용을 읽지도 쓰지도 않습니다. 편집한 서버(다른 명령, 다른 URL)나 삭제한 뒤 다시 추가한
 서버는 같은 이름으로 고정 내용을 그대로 유지합니다. 도구가 정당하게 달라졌다면 새 정의를 한 번 수락하세요.
 `GET /api/mcp/check?live=1`(대시보드 **검사** 버튼이 호출하는 엔드포인트이며, 버튼은
-`live`를 보내지 않습니다)도 고정하고 비교하지만 수락은 할 수 없습니다.
+`live`를 보내지 않습니다)도 고정하고 비교하며 도구 토큰 수를 저장하지만 수락은 할 수 없습니다. 대시보드 **Context** 페이지의 **Check live** 버튼이 이 엔드포인트를 호출합니다.
 
 ## Stop managing a server {#stop-managing-a-server}
 
@@ -1120,7 +1166,8 @@ export default defineApp({ app: { accounts: { skillshare } } }, async (ctx) => (
   해석되지 않은 채로 도달합니다.
 - 로컬 작업 기록은 Skillshare state 디렉터리의 `mcp/` 아래에 존재합니다:
   `state.json`, 쓰기 중의 `pending.json`, `tool-pins.json`(`mcp check --live`의
-  [도구 고정](#pin-tool-definitions)), 그리고 `backups/`(Agent 파일별 최신 20개).
+  [도구 고정](#pin-tool-definitions)), `tool-costs.json`(그
+  [도구 토큰 수](#count-tool-tokens)), 그리고 `backups/`(Agent 파일별 최신 20개).
   이 디렉터리를 이식 가능한 매니페스트로 공유하지 마세요.
 
 

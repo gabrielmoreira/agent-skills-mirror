@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 16 file(s) materialized.
+Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 16
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 16 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,9 +74,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
 | 12 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
 | 13 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
-| 14 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
-| 15 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
-| 16 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
+| 14 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
+| 15 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
+| 16 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| 17 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
+| 18 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
 
 ---
 

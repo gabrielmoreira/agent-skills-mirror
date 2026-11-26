@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bitjaru/styleseed` — 26 default patterns, 0 followed patterns, 108 file(s) materialized.
+Mirror of `bitjaru/styleseed` — 26 default patterns, 0 followed patterns, 109 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bitjaru/styleseed` — 26 default patterns, 0 followed patterns, 108 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 108 |
+| Files         | 109 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -122,51 +122,52 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 61 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/spacing-contract.mjs`](skills/styleseed/workflows/ss-resolve/scripts/spacing-contract.mjs) |
 | 62 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/spacing-measurement.mjs`](skills/styleseed/workflows/ss-resolve/scripts/spacing-measurement.mjs) |
 | 63 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/styleseed-doctor.mjs`](skills/styleseed/workflows/ss-resolve/scripts/styleseed-doctor.mjs) |
-| 64 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/system-proposal.mjs`](skills/styleseed/workflows/ss-resolve/scripts/system-proposal.mjs) |
-| 65 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/token-canon.mjs`](skills/styleseed/workflows/ss-resolve/scripts/token-canon.mjs) |
-| 66 | ✓ | [`skills/styleseed/workflows/ss-resolve/WORKFLOW.md`](skills/styleseed/workflows/ss-resolve/WORKFLOW.md) |
-| 67 | ✓ | [`skills/styleseed/workflows/ss-restyle/WORKFLOW.md`](skills/styleseed/workflows/ss-restyle/WORKFLOW.md) |
-| 68 | ✓ | [`skills/styleseed/workflows/ss-review/WORKFLOW.md`](skills/styleseed/workflows/ss-review/WORKFLOW.md) |
-| 69 | ✓ | [`skills/styleseed/workflows/ss-score/references/acceptance-report.schema.json`](skills/styleseed/workflows/ss-score/references/acceptance-report.schema.json) |
-| 70 | ✓ | [`skills/styleseed/workflows/ss-score/references/code-report.schema.json`](skills/styleseed/workflows/ss-score/references/code-report.schema.json) |
-| 71 | ✓ | [`skills/styleseed/workflows/ss-score/references/deterministic-report.schema.json`](skills/styleseed/workflows/ss-score/references/deterministic-report.schema.json) |
-| 72 | ✓ | [`skills/styleseed/workflows/ss-score/references/functional-checks.md`](skills/styleseed/workflows/ss-score/references/functional-checks.md) |
-| 73 | ✓ | [`skills/styleseed/workflows/ss-score/references/gate-run.schema.json`](skills/styleseed/workflows/ss-score/references/gate-run.schema.json) |
-| 74 | ✓ | [`skills/styleseed/workflows/ss-score/references/temporal-report.schema.json`](skills/styleseed/workflows/ss-score/references/temporal-report.schema.json) |
-| 75 | ✓ | [`skills/styleseed/workflows/ss-score/references/visual-report.schema.json`](skills/styleseed/workflows/ss-score/references/visual-report.schema.json) |
-| 76 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/evidence-contract.mjs`](skills/styleseed/workflows/ss-score/scripts/evidence-contract.mjs) |
-| 77 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/evidence-gate.mjs`](skills/styleseed/workflows/ss-score/scripts/evidence-gate.mjs) |
-| 78 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/functional-reporter.mjs`](skills/styleseed/workflows/ss-score/scripts/functional-reporter.mjs) |
-| 79 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/functional-results.mjs`](skills/styleseed/workflows/ss-score/scripts/functional-results.mjs) |
-| 80 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/run-functional-tests.mjs`](skills/styleseed/workflows/ss-score/scripts/run-functional-tests.mjs) |
-| 81 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/styleseed-check.mjs`](skills/styleseed/workflows/ss-score/scripts/styleseed-check.mjs) |
-| 82 | ✓ | [`skills/styleseed/workflows/ss-score/WORKFLOW.md`](skills/styleseed/workflows/ss-score/WORKFLOW.md) |
-| 83 | ✓ | [`skills/styleseed/workflows/ss-setup/WORKFLOW.md`](skills/styleseed/workflows/ss-setup/WORKFLOW.md) |
-| 84 | ✓ | [`skills/styleseed/workflows/ss-studio/agents/openai.yaml`](skills/styleseed/workflows/ss-studio/agents/openai.yaml) |
-| 85 | ✓ | [`skills/styleseed/workflows/ss-studio/references/artifact-contract.md`](skills/styleseed/workflows/ss-studio/references/artifact-contract.md) |
-| 86 | ✓ | [`skills/styleseed/workflows/ss-studio/references/provider-adapters.md`](skills/styleseed/workflows/ss-studio/references/provider-adapters.md) |
-| 87 | ✓ | [`skills/styleseed/workflows/ss-studio/scripts/studio-run.mjs`](skills/styleseed/workflows/ss-studio/scripts/studio-run.mjs) |
-| 88 | ✓ | [`skills/styleseed/workflows/ss-studio/WORKFLOW.md`](skills/styleseed/workflows/ss-studio/WORKFLOW.md) |
-| 89 | ✓ | [`skills/styleseed/workflows/ss-tokens/scripts/generate-palette.mjs`](skills/styleseed/workflows/ss-tokens/scripts/generate-palette.mjs) |
-| 90 | ✓ | [`skills/styleseed/workflows/ss-tokens/scripts/generator.mjs`](skills/styleseed/workflows/ss-tokens/scripts/generator.mjs) |
-| 91 | ✓ | [`skills/styleseed/workflows/ss-tokens/WORKFLOW.md`](skills/styleseed/workflows/ss-tokens/WORKFLOW.md) |
-| 92 | ✓ | [`skills/styleseed/workflows/ss-update/references/update-preflight.md`](skills/styleseed/workflows/ss-update/references/update-preflight.md) |
-| 93 | ✓ | [`skills/styleseed/workflows/ss-update/references/upgrade-notice.json`](skills/styleseed/workflows/ss-update/references/upgrade-notice.json) |
-| 94 | ✓ | [`skills/styleseed/workflows/ss-update/scripts/artifact-impact.mjs`](skills/styleseed/workflows/ss-update/scripts/artifact-impact.mjs) |
-| 95 | ✓ | [`skills/styleseed/workflows/ss-update/scripts/check-update.mjs`](skills/styleseed/workflows/ss-update/scripts/check-update.mjs) |
-| 96 | ✓ | [`skills/styleseed/workflows/ss-update/scripts/consolidate-skills.mjs`](skills/styleseed/workflows/ss-update/scripts/consolidate-skills.mjs) |
-| 97 | ✓ | [`skills/styleseed/workflows/ss-update/WORKFLOW.md`](skills/styleseed/workflows/ss-update/WORKFLOW.md) |
-| 98 | ✓ | [`skills/styleseed/workflows/ss-verify/references/applied-checks.md`](skills/styleseed/workflows/ss-verify/references/applied-checks.md) |
-| 99 | ✓ | [`skills/styleseed/workflows/ss-verify/references/render-faults.md`](skills/styleseed/workflows/ss-verify/references/render-faults.md) |
-| 100 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/analyze-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/analyze-faults.mjs) |
-| 101 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs`](skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs) |
-| 102 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs) |
-| 103 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs) |
-| 104 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs) |
-| 105 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs) |
-| 106 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs`](skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs) |
-| 107 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs`](skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs) |
-| 108 | ✓ | [`skills/styleseed/workflows/ss-verify/WORKFLOW.md`](skills/styleseed/workflows/ss-verify/WORKFLOW.md) |
+| 64 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/system-css.mjs`](skills/styleseed/workflows/ss-resolve/scripts/system-css.mjs) |
+| 65 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/system-proposal.mjs`](skills/styleseed/workflows/ss-resolve/scripts/system-proposal.mjs) |
+| 66 | ✓ | [`skills/styleseed/workflows/ss-resolve/scripts/token-canon.mjs`](skills/styleseed/workflows/ss-resolve/scripts/token-canon.mjs) |
+| 67 | ✓ | [`skills/styleseed/workflows/ss-resolve/WORKFLOW.md`](skills/styleseed/workflows/ss-resolve/WORKFLOW.md) |
+| 68 | ✓ | [`skills/styleseed/workflows/ss-restyle/WORKFLOW.md`](skills/styleseed/workflows/ss-restyle/WORKFLOW.md) |
+| 69 | ✓ | [`skills/styleseed/workflows/ss-review/WORKFLOW.md`](skills/styleseed/workflows/ss-review/WORKFLOW.md) |
+| 70 | ✓ | [`skills/styleseed/workflows/ss-score/references/acceptance-report.schema.json`](skills/styleseed/workflows/ss-score/references/acceptance-report.schema.json) |
+| 71 | ✓ | [`skills/styleseed/workflows/ss-score/references/code-report.schema.json`](skills/styleseed/workflows/ss-score/references/code-report.schema.json) |
+| 72 | ✓ | [`skills/styleseed/workflows/ss-score/references/deterministic-report.schema.json`](skills/styleseed/workflows/ss-score/references/deterministic-report.schema.json) |
+| 73 | ✓ | [`skills/styleseed/workflows/ss-score/references/functional-checks.md`](skills/styleseed/workflows/ss-score/references/functional-checks.md) |
+| 74 | ✓ | [`skills/styleseed/workflows/ss-score/references/gate-run.schema.json`](skills/styleseed/workflows/ss-score/references/gate-run.schema.json) |
+| 75 | ✓ | [`skills/styleseed/workflows/ss-score/references/temporal-report.schema.json`](skills/styleseed/workflows/ss-score/references/temporal-report.schema.json) |
+| 76 | ✓ | [`skills/styleseed/workflows/ss-score/references/visual-report.schema.json`](skills/styleseed/workflows/ss-score/references/visual-report.schema.json) |
+| 77 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/evidence-contract.mjs`](skills/styleseed/workflows/ss-score/scripts/evidence-contract.mjs) |
+| 78 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/evidence-gate.mjs`](skills/styleseed/workflows/ss-score/scripts/evidence-gate.mjs) |
+| 79 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/functional-reporter.mjs`](skills/styleseed/workflows/ss-score/scripts/functional-reporter.mjs) |
+| 80 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/functional-results.mjs`](skills/styleseed/workflows/ss-score/scripts/functional-results.mjs) |
+| 81 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/run-functional-tests.mjs`](skills/styleseed/workflows/ss-score/scripts/run-functional-tests.mjs) |
+| 82 | ✓ | [`skills/styleseed/workflows/ss-score/scripts/styleseed-check.mjs`](skills/styleseed/workflows/ss-score/scripts/styleseed-check.mjs) |
+| 83 | ✓ | [`skills/styleseed/workflows/ss-score/WORKFLOW.md`](skills/styleseed/workflows/ss-score/WORKFLOW.md) |
+| 84 | ✓ | [`skills/styleseed/workflows/ss-setup/WORKFLOW.md`](skills/styleseed/workflows/ss-setup/WORKFLOW.md) |
+| 85 | ✓ | [`skills/styleseed/workflows/ss-studio/agents/openai.yaml`](skills/styleseed/workflows/ss-studio/agents/openai.yaml) |
+| 86 | ✓ | [`skills/styleseed/workflows/ss-studio/references/artifact-contract.md`](skills/styleseed/workflows/ss-studio/references/artifact-contract.md) |
+| 87 | ✓ | [`skills/styleseed/workflows/ss-studio/references/provider-adapters.md`](skills/styleseed/workflows/ss-studio/references/provider-adapters.md) |
+| 88 | ✓ | [`skills/styleseed/workflows/ss-studio/scripts/studio-run.mjs`](skills/styleseed/workflows/ss-studio/scripts/studio-run.mjs) |
+| 89 | ✓ | [`skills/styleseed/workflows/ss-studio/WORKFLOW.md`](skills/styleseed/workflows/ss-studio/WORKFLOW.md) |
+| 90 | ✓ | [`skills/styleseed/workflows/ss-tokens/scripts/generate-palette.mjs`](skills/styleseed/workflows/ss-tokens/scripts/generate-palette.mjs) |
+| 91 | ✓ | [`skills/styleseed/workflows/ss-tokens/scripts/generator.mjs`](skills/styleseed/workflows/ss-tokens/scripts/generator.mjs) |
+| 92 | ✓ | [`skills/styleseed/workflows/ss-tokens/WORKFLOW.md`](skills/styleseed/workflows/ss-tokens/WORKFLOW.md) |
+| 93 | ✓ | [`skills/styleseed/workflows/ss-update/references/update-preflight.md`](skills/styleseed/workflows/ss-update/references/update-preflight.md) |
+| 94 | ✓ | [`skills/styleseed/workflows/ss-update/references/upgrade-notice.json`](skills/styleseed/workflows/ss-update/references/upgrade-notice.json) |
+| 95 | ✓ | [`skills/styleseed/workflows/ss-update/scripts/artifact-impact.mjs`](skills/styleseed/workflows/ss-update/scripts/artifact-impact.mjs) |
+| 96 | ✓ | [`skills/styleseed/workflows/ss-update/scripts/check-update.mjs`](skills/styleseed/workflows/ss-update/scripts/check-update.mjs) |
+| 97 | ✓ | [`skills/styleseed/workflows/ss-update/scripts/consolidate-skills.mjs`](skills/styleseed/workflows/ss-update/scripts/consolidate-skills.mjs) |
+| 98 | ✓ | [`skills/styleseed/workflows/ss-update/WORKFLOW.md`](skills/styleseed/workflows/ss-update/WORKFLOW.md) |
+| 99 | ✓ | [`skills/styleseed/workflows/ss-verify/references/applied-checks.md`](skills/styleseed/workflows/ss-verify/references/applied-checks.md) |
+| 100 | ✓ | [`skills/styleseed/workflows/ss-verify/references/render-faults.md`](skills/styleseed/workflows/ss-verify/references/render-faults.md) |
+| 101 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/analyze-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/analyze-faults.mjs) |
+| 102 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs`](skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs) |
+| 103 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs) |
+| 104 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs) |
+| 105 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs) |
+| 106 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs) |
+| 107 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs`](skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs) |
+| 108 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs`](skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs) |
+| 109 | ✓ | [`skills/styleseed/workflows/ss-verify/WORKFLOW.md`](skills/styleseed/workflows/ss-verify/WORKFLOW.md) |
 
 ---
 

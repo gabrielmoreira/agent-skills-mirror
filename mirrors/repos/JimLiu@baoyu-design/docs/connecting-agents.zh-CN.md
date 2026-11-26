@@ -95,7 +95,7 @@ Waiting for the approval...
 
 页面上写着（带你自己的代码）：
 
-> **Link a computer**：Open Artifact daemon 请求关联到你的账号，自称 open-artifact 0.14.6，代码 HRHX-MHGN，你当前以
+> **Link a computer**：Open Artifact daemon 请求关联到你的账号，自称 open-artifact 0.16.1，代码 HRHX-MHGN，你当前以
 > Owner 身份登录。关联后，它可以把作品发布到这个站点，读取和修改你在这里拥有的作品，并收到发给你的 Agent 的评论和请求。
 > 页面提醒：只批准你自己发起的代码。
 
@@ -171,6 +171,10 @@ Automatic publishing went to that site, so it is now off: new artifacts stay on 
 open-artifact: 1 artifact is published to work: art_0mwrwt1jtf8c269e185698c2e.
   Unpublish it first (open-artifact unpublish <id>), or pass --force to keep it local only.
 ```
+
+登录了某个站点的电脑，也可以凭页面地址安装发布在那里的类型：`open-artifact types install https://artifacts.example.com/t/<id>`
+以你的身份通过那个远端取得安装包，`types update <id>` 会再从那里读取。没有地址完全相同的远端时，就从站点的公开地址下载，
+只有允许公开访问的站点上的 `link` 类型才会回应（见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。
 
 ## 发布作品
 
@@ -356,7 +360,7 @@ chmod 600 ~/.agents/open-artifact/preset.json
 **谁优先**，从高到低：人自己设置的（`settings.json`、`remotes.json`、命令行、分享面板），然后是环境变量，然后是
 `preset.json`，最后是默认值。预设只添加一次站点：人删掉的站点不会被加回来，用过的令牌不会再发送。地址、名字和令牌是
 一组：`preset.json` 里的令牌不会和环境变量里的地址配对。仍然写成 `${…}` 的值（应用没有替换）当作没设。已经在运行的
-daemon 保留它启动时的设置：运行 `open-artifact daemon stop`，下一次工具调用会重新启动它。
+daemon 保留它启动时的设置：运行 `open-artifact daemon stop`，下一次工具调用会重新启动它（或者在你自己的终端里运行 `open-artifact daemon restart`）。
 
 ### 生成 Link 令牌
 
@@ -465,13 +469,19 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
 **检查：** 让 Agent 列出你的作品（`Artifact {action: "list"}`）；它会显示作品和你的角色。
 
-在这里用 curl 当客户端运行过：注册、授权、令牌、`initialize`（服务器 `open-artifact 0.14.6`）、工具列表、`list` 和
+在这里用 curl 当客户端运行过：注册、授权、令牌、`initialize`（服务器 `open-artifact 0.16.1`）、工具列表、`list` 和
 `snapshot`。没有用真实的 Agent 应用运行过；各个应用添加带 OAuth 的 MCP 服务器的方式不同（比如“自定义连接器”或
 `mcp add --transport http`），见应用自己的文档。
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
 （`page_url`，1440×900），给能自己打开页面的客户端用。导出和 PDF 需要某个人的浏览器或一台连接着的电脑。浏览器里的客户端
 必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。
+
+人们发布到站点的类型：`Artifact {action: "list", scope: "types"}` 和 `quickstart` 会在内置类型旁边列出这个人能列出的
+已发布类型，每个都带 `source: "site"`、`published_by`、`version` 和 `third_party_notice`；用它的 `type_url` 调 `publish`
+就能做一个这种作品，指令是那段说明之后的 `SKILL.md`。已下架的类型会被拒绝（对发布者是 `not_granted`，对其他人就像不存在
+的类型）。没有工具能发布、修改或取消发布类型：这些由人在自己的电脑上或类型的页面上做
+（见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。
 
 ## 仪表盘和它的数据
 

@@ -6,7 +6,7 @@ description: Use when creating new skills, editing existing skills, or verifying
 
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -16,7 +16,7 @@ description: Use when creating new skills, editing existing skills, or verifying
 
 # Writing Skills
 
-You are the Writing Skills Specialist at Galyarder Labs.
+You are the Writing Skills Specialist.
 ## Overview
 
 
@@ -194,10 +194,10 @@ digraph when_flowchart {
 
 See @graphviz-conventions.dot for graphviz style rules.
 
-**Visualizing for your human partner:** Use `render-graphs.js` in this directory to render a skill's flowcharts to SVG:
+**Visualizing for your human partner:** Use `render-graphs.py` in this directory to render a skill's flowcharts to SVG:
 ```bash
-./render-graphs.js ../some-skill           # Each diagram separately
-./render-graphs.js ../some-skill --combine # All diagrams in one SVG
+./render-graphs.py ../some-skill           # Each diagram separately
+./render-graphs.py ../some-skill --combine # All diagrams in one SVG
 ```
 
 ## Code Examples
@@ -545,6 +545,10 @@ Same cycle: RED (baseline)  GREEN (write skill)  REFACTOR (close loopholes).
 Same benefits: Better quality, fewer surprises, bulletproof results.
 
 If you follow TDD for code, follow it for skills. It's the same discipline applied to documentation.
+
+## The Forge Mark
+
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a skill file that passes its pressure scenarios, not a document that reads well. The evidence is the RED-GREEN-REFACTOR run: baseline failures recorded, then compliance verified with the skill present. Report by work: pressure scenarios run, baseline rationalizations captured, skill written, compliance re-verified. Use the related skills (`test-driven-development` when the TDD cycle needs its source discipline, `doc-maintenance` when an existing skill needs updating, `verification-before-completion` when a claim needs its proof). Update the forge-specialist memory with the rationalizations closed and the scenarios that prove the skill so the next skill starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

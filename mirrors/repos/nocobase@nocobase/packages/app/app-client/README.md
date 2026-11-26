@@ -320,6 +320,10 @@ export default defineAppRoutes([
 ]);
 ```
 
+Set `layout: 'none'` on a signed-in App Route to render it without the application header and sidebar. Use `defineAppRoutes(routes, { layout: 'none' })` to set the default for every signed-in route in a contribution. The application still requires sign-in, prepares the session, and checks the route's `authz`. The registered route carries the resolved `layout` value. Omit the option to use the application's standard layout.
+
+A group can set the layout for its descendants. A page and the children it renders through its `Outlet` share one layout, so declare `layout: 'none'` on the parent page for that branch. Guest, optional, and settings routes keep their existing layouts. The application router in both templates consumes this option.
+
 Locale manifests are static, while each language module remains lazy:
 
 ```ts
@@ -464,7 +468,7 @@ When reporting an API failure, pass `...errorToastOptions(error)` from `@nocobas
 
 ### Exclude application routes
 
-Set `excludedRouteIds` in `defineAppRuntime()` to remove routes by package-qualified ID before the application claims paths. A route exclusion also removes its descendants and their component overrides. A header action may declare its target's `routeId` to hide it when its target is excluded. The standard shells also hide linked actions while page permissions are pending or denied. A missing route ID or a group used as a target raises an error during Client runtime setup. To hide or replace just the action, use the application's `headerActionOverrides`.
+Set `excludedRouteIds` in `defineAppRuntime()` to remove routes by package-qualified ID before the application claims paths. A route exclusion also removes its descendants and their component overrides. A header action may declare its target's `routeId` to hide it when its target is excluded. In a header action, `app:<routeName>` always targets the host application's route, including when a plugin declares the action. Use a package-qualified ID for a plugin's route. The standard shells also hide linked actions while page permissions are pending or denied. A missing route ID or a group used as a target raises an error during Client runtime setup. Set `placement: 'beforeAccount'` to keep an action beside the account menu on desktop and mobile, including when other actions move into More. To hide, reposition or replace an action, use the application's `headerActionOverrides`.
 
 For system and personal settings, exclude individual pages or modules. Excluding a shared settings category ID raises an error. Categories emptied by exclusions disappear from navigation. Use `defineSettingsCategories()` to hide a category and move its pages to the fallback category.
 

@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `Significant-Gravitas/AutoGPT` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
+Mirror of `Significant-Gravitas/AutoGPT` — 26 default patterns, 0 followed patterns, 38 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Significant-Gravitas/AutoGPT` — 26 default patterns, 0 followed pat
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 36 |
+| Files         | 38 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -95,6 +95,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 34 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
 | 35 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
 | 36 | ✓ | [`docs/platform/gemini.md`](docs/platform/gemini.md) |
+| 37 | ✓ | [`local_executor/AGENTS.md`](local_executor/AGENTS.md) |
+| 38 | ✓ | [`local_executor/CLAUDE.md`](local_executor/CLAUDE.md) |
 
 ---
 

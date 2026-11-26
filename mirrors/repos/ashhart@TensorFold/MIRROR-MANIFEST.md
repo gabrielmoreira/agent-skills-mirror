@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ashhart/TensorFold` — 26 default patterns, 39 followed patterns, 141 file(s) materialized.
+Mirror of `ashhart/TensorFold` — 26 default patterns, 40 followed patterns, 146 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 39 followed patterns, 14
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 39 |
-| Files         | 141 |
+| Followed pats | 40 |
+| Files         | 146 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,6 +69,7 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 39 followed patterns, 14
 - `docs/api.md`
 - `docs/cortheon.md`
 - `docs/known-issues.md`
+- `docs/claude-code.md`
 - `docs/evaluating.md`
 - `docs/community-benchmarks.md`
 - `docs/memory-profiling.md`
@@ -108,136 +109,141 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`docs/atc/SKILL.md`](docs/atc/SKILL.md) |
 | 10 | ✓ | [`docs/control.md`](docs/control.md) |
 | 11 | ✓ | [`docs/device.md`](docs/device.md) |
-| 12 | ✓ | [`docs/drama-http-voices.md`](docs/drama-http-voices.md) |
-| 13 | ✓ | [`docs/loaded-group-receipts.md`](docs/loaded-group-receipts.md) |
-| 14 | ✓ | [`docs/memory-diagnostics.md`](docs/memory-diagnostics.md) |
-| 15 | ✓ | [`docs/multi-rank-receipts.md`](docs/multi-rank-receipts.md) |
-| 16 | ✓ | [`docs/optimization-ledger.md`](docs/optimization-ledger.md) |
-| 17 | ✓ | [`docs/pr/SKILL.md`](docs/pr/SKILL.md) |
-| 18 | ✓ | [`docs/profiles.md`](docs/profiles.md) |
-| 19 | ✓ | [`docs/receipts/cuda-cancelled-prefill/README.md`](docs/receipts/cuda-cancelled-prefill/README.md) |
-| 20 | ✓ | [`docs/receipts/drafter-counts/fresh-2026-10-19/README.md`](docs/receipts/drafter-counts/fresh-2026-10-19/README.md) |
-| 21 | ✓ | [`docs/receipts/drafter-counts/README.md`](docs/receipts/drafter-counts/README.md) |
-| 22 | ✓ | [`docs/receipts/dsv41-xmma-units/README.md`](docs/receipts/dsv41-xmma-units/README.md) |
-| 23 | ✓ | [`docs/receipts/flashnext-copy-window/README.md`](docs/receipts/flashnext-copy-window/README.md) |
-| 24 | ✓ | [`docs/receipts/flashnext-cuda-sampled-heads/README.md`](docs/receipts/flashnext-cuda-sampled-heads/README.md) |
-| 25 | ✓ | [`docs/receipts/flashnext-draft-head/README.md`](docs/receipts/flashnext-draft-head/README.md) |
-| 26 | ✓ | [`docs/receipts/flashnext-fused-split/README.md`](docs/receipts/flashnext-fused-split/README.md) |
-| 27 | ✓ | [`docs/receipts/flashnext-gather-early/README.md`](docs/receipts/flashnext-gather-early/README.md) |
-| 28 | ✓ | [`docs/receipts/flashnext-lanes/README.md`](docs/receipts/flashnext-lanes/README.md) |
-| 29 | ✓ | [`docs/receipts/flashnext-mtp-chain-2026-10-10/README.md`](docs/receipts/flashnext-mtp-chain-2026-10-10/README.md) |
-| 30 | ✓ | [`docs/receipts/flashnext-prompt-chunk3072/README.md`](docs/receipts/flashnext-prompt-chunk3072/README.md) |
-| 31 | ✓ | [`docs/receipts/flashnext-readout-fused/README.md`](docs/receipts/flashnext-readout-fused/README.md) |
-| 32 | ✓ | [`docs/receipts/flashnext-readout-rows/README.md`](docs/receipts/flashnext-readout-rows/README.md) |
-| 33 | ✓ | [`docs/receipts/flashnext-vision-modelopt/README.md`](docs/receipts/flashnext-vision-modelopt/README.md) |
-| 34 | ✓ | [`docs/receipts/gfx1151-cancel-76aafcf2/README.md`](docs/receipts/gfx1151-cancel-76aafcf2/README.md) |
-| 35 | ✓ | [`docs/receipts/gfx1151-qwen-833bbfcb/README.md`](docs/receipts/gfx1151-qwen-833bbfcb/README.md) |
-| 36 | ✓ | [`docs/receipts/gfx1201-flashnext-tp2-f8dacd77/README.md`](docs/receipts/gfx1201-flashnext-tp2-f8dacd77/README.md) |
-| 37 | ✓ | [`docs/receipts/gfx1201-flashnext-tp4-6fc30cf0b/README.md`](docs/receipts/gfx1201-flashnext-tp4-6fc30cf0b/README.md) |
-| 38 | ✓ | [`docs/receipts/glm-decode-pdl-60e67379/README.md`](docs/receipts/glm-decode-pdl-60e67379/README.md) |
-| 39 | ✓ | [`docs/receipts/glm-fp4local-3a56d4eb/README.md`](docs/receipts/glm-fp4local-3a56d4eb/README.md) |
-| 40 | ✓ | [`docs/receipts/glm-fp4local-80517fc3/README.md`](docs/receipts/glm-fp4local-80517fc3/README.md) |
-| 41 | ✓ | [`docs/receipts/glm-kv-fp8-3a56d4eb/README.md`](docs/receipts/glm-kv-fp8-3a56d4eb/README.md) |
-| 42 | ✓ | [`docs/receipts/glm-kv-live-half-555f052d/README.md`](docs/receipts/glm-kv-live-half-555f052d/README.md) |
-| 43 | ✓ | [`docs/receipts/glm-kv-live-half-d3e06e76/README.md`](docs/receipts/glm-kv-live-half-d3e06e76/README.md) |
-| 44 | ✓ | [`docs/receipts/glm-kv-pages-0b094b74/README.md`](docs/receipts/glm-kv-pages-0b094b74/README.md) |
-| 45 | ✓ | [`docs/receipts/glm-kv-pages-8e705835/README.md`](docs/receipts/glm-kv-pages-8e705835/README.md) |
-| 46 | ✓ | [`docs/receipts/glm-sampling-95818b3/README.md`](docs/receipts/glm-sampling-95818b3/README.md) |
-| 47 | ✓ | [`docs/receipts/h3-image-cuda-gb10-0bfee52e/README.md`](docs/receipts/h3-image-cuda-gb10-0bfee52e/README.md) |
-| 48 | ✓ | [`docs/receipts/hip-refuses-drafter/README.md`](docs/receipts/hip-refuses-drafter/README.md) |
-| 49 | ✓ | [`docs/receipts/hy4-flash-nvfp4/README.md`](docs/receipts/hy4-flash-nvfp4/README.md) |
-| 50 | ✓ | [`docs/receipts/lfm3/README.md`](docs/receipts/lfm3/README.md) |
-| 51 | ✓ | [`docs/receipts/pr1381-review/README.md`](docs/receipts/pr1381-review/README.md) |
-| 52 | ✓ | [`docs/receipts/prompt-tail-gemma-nemo/README.md`](docs/receipts/prompt-tail-gemma-nemo/README.md) |
-| 53 | ✓ | [`docs/receipts/quality-suite/README.md`](docs/receipts/quality-suite/README.md) |
-| 54 | ✓ | [`docs/receipts/qwen-cuda-first-token/README.md`](docs/receipts/qwen-cuda-first-token/README.md) |
-| 55 | ✓ | [`docs/receipts/qwen-unread-chunks-2941/README.md`](docs/receipts/qwen-unread-chunks-2941/README.md) |
-| 56 | ✓ | [`docs/receipts/qwen35-warm-prefill-20261111/README.md`](docs/receipts/qwen35-warm-prefill-20261111/README.md) |
-| 57 | ✓ | [`docs/receipts/rocm-host-identity/README.md`](docs/receipts/rocm-host-identity/README.md) |
-| 58 | ✓ | [`docs/receipts/tp-hip-device-954e82df/README.md`](docs/receipts/tp-hip-device-954e82df/README.md) |
-| 59 | ✓ | [`docs/receipts/tp-tcp-kind-e0378087/README.md`](docs/receipts/tp-tcp-kind-e0378087/README.md) |
-| 60 | ✓ | [`docs/receipts/xpu-qwen27-attn-exp/proofs/README.md`](docs/receipts/xpu-qwen27-attn-exp/proofs/README.md) |
-| 61 | ✓ | [`docs/receipts/xpu-qwen27-attn-exp/README.md`](docs/receipts/xpu-qwen27-attn-exp/README.md) |
-| 62 | ✓ | [`docs/receipts/xpu-qwen27-attn-grid-order/README.md`](docs/receipts/xpu-qwen27-attn-grid-order/README.md) |
-| 63 | ✓ | [`docs/receipts/xpu-qwen27-attn-merge/README.md`](docs/receipts/xpu-qwen27-attn-merge/README.md) |
-| 64 | ✓ | [`docs/receipts/xpu-qwen27-logprobs/README.md`](docs/receipts/xpu-qwen27-logprobs/README.md) |
-| 65 | ✓ | [`docs/receipts/xpu-qwen27-sampled-topk/README.md`](docs/receipts/xpu-qwen27-sampled-topk/README.md) |
-| 66 | ✓ | [`docs/recipes/adding-a-cuda-family.md`](docs/recipes/adding-a-cuda-family.md) |
-| 67 | ✓ | [`docs/recipes/adding-a-zig-family.md`](docs/recipes/adding-a-zig-family.md) |
-| 68 | ✓ | [`docs/recipes/cuda-sass-identity.md`](docs/recipes/cuda-sass-identity.md) |
-| 69 | ✓ | [`docs/recipes/exl3.md`](docs/recipes/exl3.md) |
-| 70 | ✓ | [`docs/recipes/glm-5.3-flash.md`](docs/recipes/glm-5.3-flash.md) |
-| 71 | ✓ | [`docs/recipes/README.md`](docs/recipes/README.md) |
-| 72 | ✓ | [`docs/recipes/SKILL.md`](docs/recipes/SKILL.md) |
-| 73 | ✓ | [`docs/recipes/speed-up-mode.md`](docs/recipes/speed-up-mode.md) |
-| 74 | ✓ | [`docs/request-seeds.md`](docs/request-seeds.md) |
-| 75 | ✓ | [`docs/serve-config.md`](docs/serve-config.md) |
-| 76 | ✓ | [`docs/speech-sampling.md`](docs/speech-sampling.md) |
-| 77 | ✓ | [`docs/speed-up-mode.md`](docs/speed-up-mode.md) |
-| 78 | ✓ | [`docs/vision.md`](docs/vision.md) |
-| 79 | ✓ | [`docs/xpu/README.md`](docs/xpu/README.md) |
-| 80 | ✓ | [`tools/bench/mtp2485/README.md`](tools/bench/mtp2485/README.md) |
-| 81 | ✓ | [`tools/comfyui_runtime/README.md`](tools/comfyui_runtime/README.md) |
-| 82 | ✓ | [`tools/tests/fixtures/draft_divergence/README.md`](tools/tests/fixtures/draft_divergence/README.md) |
-| 83 | ✓ | [`tools/zig/cuda_host/README.md`](tools/zig/cuda_host/README.md) |
-| 84 | ✓ | [`tools/zig/fixtures/README.md`](tools/zig/fixtures/README.md) |
-| 85 | ✓ | [`tools/zig/mcdma_pair/README.md`](tools/zig/mcdma_pair/README.md) |
-| 86 | ✓ | [`web/README.md`](web/README.md) |
-| 87 | ✓ | [`web/ui/src/assets/hardware/README.md`](web/ui/src/assets/hardware/README.md) |
-| 88 | ✓ | [`web/ui/src/assets/logos/README.md`](web/ui/src/assets/logos/README.md) |
-| 89 | ✓ | [`web/ui/src/assets/models/README.md`](web/ui/src/assets/models/README.md) |
-| 90 | ✓ | [`zig/kernels/cuda/torch_ops/README.md`](zig/kernels/cuda/torch_ops/README.md) |
-| 91 | ✓ | [`zig/src/fabric/stage/fixtures/README.md`](zig/src/fabric/stage/fixtures/README.md) |
-| 92 | ✓ | [`zig/src/fabric/tp/README.md`](zig/src/fabric/tp/README.md) |
-| 93 | ✓ | [`zig/src/families/dots_mocr/fixtures/README.md`](zig/src/families/dots_mocr/fixtures/README.md) |
-| 94 | ✓ | [`zig/src/families/glm_ocr/fixtures/README.md`](zig/src/families/glm_ocr/fixtures/README.md) |
-| 95 | ✓ | [`zig/src/families/gpt_oss/README.md`](zig/src/families/gpt_oss/README.md) |
-| 96 | ✓ | [`zig/src/families/lighton_ocr/fixtures/README.md`](zig/src/families/lighton_ocr/fixtures/README.md) |
-| 97 | ✓ | [`zig/src/server/fixtures/deepseek_v41_encoder/README.md`](zig/src/server/fixtures/deepseek_v41_encoder/README.md) |
-| 98 | ✓ | [`zig/src/server/fixtures/thinking/README.md`](zig/src/server/fixtures/thinking/README.md) |
-| 99 | ✓ | [`zig/src/server/ocr/fixtures/README.md`](zig/src/server/ocr/fixtures/README.md) |
-| 100 | ✓ | [`zig/tests/cuda/nemotron/box/README.md`](zig/tests/cuda/nemotron/box/README.md) |
-| 101 | ✓ | [`zig/tests/fixtures/lane_prompt/README.md`](zig/tests/fixtures/lane_prompt/README.md) |
-| 102 | ✓ | [`zig/tests/server/README.md`](zig/tests/server/README.md) |
-| 103 | → | [`app/CHANGELOG.md`](app/CHANGELOG.md) |
-| 104 | → | [`app/README.md`](app/README.md) |
-| 105 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 106 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 107 | → | [`docs/api.md`](docs/api.md) |
-| 108 | → | [`docs/cache-benchmarks.md`](docs/cache-benchmarks.md) |
-| 109 | → | [`docs/chat.md`](docs/chat.md) |
-| 110 | → | [`docs/community-benchmarks.md`](docs/community-benchmarks.md) |
-| 111 | → | [`docs/cortheon.md`](docs/cortheon.md) |
-| 112 | → | [`docs/credits.md`](docs/credits.md) |
-| 113 | → | [`docs/evaluating.md`](docs/evaluating.md) |
-| 114 | → | [`docs/glm-5.3-exlr8.md`](docs/glm-5.3-exlr8.md) |
-| 115 | → | [`docs/kernel-contract.md`](docs/kernel-contract.md) |
-| 116 | → | [`docs/known-issues.md`](docs/known-issues.md) |
-| 117 | → | [`docs/living-weights.md`](docs/living-weights.md) |
-| 118 | → | [`docs/memory-profiling.md`](docs/memory-profiling.md) |
-| 119 | → | [`docs/optimizing.md`](docs/optimizing.md) |
-| 120 | → | [`docs/recall.md`](docs/recall.md) |
-| 121 | → | [`docs/recipes/cuda.md`](docs/recipes/cuda.md) |
-| 122 | → | [`docs/recipes/flash-next-cuda.md`](docs/recipes/flash-next-cuda.md) |
-| 123 | → | [`docs/recipes/fluid-subgraph-residency.md`](docs/recipes/fluid-subgraph-residency.md) |
-| 124 | → | [`docs/recipes/glm-5.3-flash-cuda.md`](docs/recipes/glm-5.3-flash-cuda.md) |
-| 125 | → | [`docs/recipes/lfm2.5-24b-a2b.md`](docs/recipes/lfm2.5-24b-a2b.md) |
-| 126 | → | [`docs/recipes/moss-image-cuda.md`](docs/recipes/moss-image-cuda.md) |
-| 127 | → | [`docs/recipes/moss-image.md`](docs/recipes/moss-image.md) |
-| 128 | → | [`docs/recipes/nemotron-3.5-super-vl.md`](docs/recipes/nemotron-3.5-super-vl.md) |
-| 129 | → | [`docs/release-notes-1.0.0.md`](docs/release-notes-1.0.0.md) |
-| 130 | → | [`docs/run-guide.md`](docs/run-guide.md) |
-| 131 | → | [`docs/speech-controls.md`](docs/speech-controls.md) |
-| 132 | → | [`docs/speech-redraws.md`](docs/speech-redraws.md) |
-| 133 | → | [`docs/supported-models.md`](docs/supported-models.md) |
-| 134 | → | [`docs/web.md`](docs/web.md) |
-| 135 | → | [`docs/WINDOWS.md`](docs/WINDOWS.md) |
-| 136 | → | [`docs/zig-preview.md`](docs/zig-preview.md) |
-| 137 | → | [`packaging/README.md`](packaging/README.md) |
-| 138 | → | [`README.md`](README.md) |
-| 139 | → | [`RUNBOOK.md`](RUNBOOK.md) |
-| 140 | → | [`SECURITY.md`](SECURITY.md) |
-| 141 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 12 | ✓ | [`docs/drama-3-nvfp4.md`](docs/drama-3-nvfp4.md) |
+| 13 | ✓ | [`docs/drama-http-voices.md`](docs/drama-http-voices.md) |
+| 14 | ✓ | [`docs/loaded-group-receipts.md`](docs/loaded-group-receipts.md) |
+| 15 | ✓ | [`docs/memory-diagnostics.md`](docs/memory-diagnostics.md) |
+| 16 | ✓ | [`docs/multi-rank-receipts.md`](docs/multi-rank-receipts.md) |
+| 17 | ✓ | [`docs/optimization-ledger.md`](docs/optimization-ledger.md) |
+| 18 | ✓ | [`docs/pr/SKILL.md`](docs/pr/SKILL.md) |
+| 19 | ✓ | [`docs/profiles.md`](docs/profiles.md) |
+| 20 | ✓ | [`docs/receipts/cuda-cancelled-prefill/README.md`](docs/receipts/cuda-cancelled-prefill/README.md) |
+| 21 | ✓ | [`docs/receipts/drafter-counts/fresh-2026-10-19/README.md`](docs/receipts/drafter-counts/fresh-2026-10-19/README.md) |
+| 22 | ✓ | [`docs/receipts/drafter-counts/README.md`](docs/receipts/drafter-counts/README.md) |
+| 23 | ✓ | [`docs/receipts/drama3-pruned-main/README.md`](docs/receipts/drama3-pruned-main/README.md) |
+| 24 | ✓ | [`docs/receipts/dsv41-xmma-units/README.md`](docs/receipts/dsv41-xmma-units/README.md) |
+| 25 | ✓ | [`docs/receipts/flashnext-copy-window/README.md`](docs/receipts/flashnext-copy-window/README.md) |
+| 26 | ✓ | [`docs/receipts/flashnext-cuda-sampled-heads/README.md`](docs/receipts/flashnext-cuda-sampled-heads/README.md) |
+| 27 | ✓ | [`docs/receipts/flashnext-draft-head/README.md`](docs/receipts/flashnext-draft-head/README.md) |
+| 28 | ✓ | [`docs/receipts/flashnext-fused-split/README.md`](docs/receipts/flashnext-fused-split/README.md) |
+| 29 | ✓ | [`docs/receipts/flashnext-gather-early/README.md`](docs/receipts/flashnext-gather-early/README.md) |
+| 30 | ✓ | [`docs/receipts/flashnext-lanes/README.md`](docs/receipts/flashnext-lanes/README.md) |
+| 31 | ✓ | [`docs/receipts/flashnext-mtp-chain-2026-10-10/README.md`](docs/receipts/flashnext-mtp-chain-2026-10-10/README.md) |
+| 32 | ✓ | [`docs/receipts/flashnext-prompt-chunk3072/README.md`](docs/receipts/flashnext-prompt-chunk3072/README.md) |
+| 33 | ✓ | [`docs/receipts/flashnext-readout-fused/README.md`](docs/receipts/flashnext-readout-fused/README.md) |
+| 34 | ✓ | [`docs/receipts/flashnext-readout-rows/README.md`](docs/receipts/flashnext-readout-rows/README.md) |
+| 35 | ✓ | [`docs/receipts/flashnext-vision-modelopt/README.md`](docs/receipts/flashnext-vision-modelopt/README.md) |
+| 36 | ✓ | [`docs/receipts/gfx1151-cancel-76aafcf2/README.md`](docs/receipts/gfx1151-cancel-76aafcf2/README.md) |
+| 37 | ✓ | [`docs/receipts/gfx1151-qwen-833bbfcb/README.md`](docs/receipts/gfx1151-qwen-833bbfcb/README.md) |
+| 38 | ✓ | [`docs/receipts/gfx1201-flashnext-tp2-f8dacd77/README.md`](docs/receipts/gfx1201-flashnext-tp2-f8dacd77/README.md) |
+| 39 | ✓ | [`docs/receipts/gfx1201-flashnext-tp4-6fc30cf0b/README.md`](docs/receipts/gfx1201-flashnext-tp4-6fc30cf0b/README.md) |
+| 40 | ✓ | [`docs/receipts/glm-decode-pdl-60e67379/README.md`](docs/receipts/glm-decode-pdl-60e67379/README.md) |
+| 41 | ✓ | [`docs/receipts/glm-fp4local-3a56d4eb/README.md`](docs/receipts/glm-fp4local-3a56d4eb/README.md) |
+| 42 | ✓ | [`docs/receipts/glm-fp4local-80517fc3/README.md`](docs/receipts/glm-fp4local-80517fc3/README.md) |
+| 43 | ✓ | [`docs/receipts/glm-kv-fp8-3a56d4eb/README.md`](docs/receipts/glm-kv-fp8-3a56d4eb/README.md) |
+| 44 | ✓ | [`docs/receipts/glm-kv-live-half-555f052d/README.md`](docs/receipts/glm-kv-live-half-555f052d/README.md) |
+| 45 | ✓ | [`docs/receipts/glm-kv-live-half-d3e06e76/README.md`](docs/receipts/glm-kv-live-half-d3e06e76/README.md) |
+| 46 | ✓ | [`docs/receipts/glm-kv-pages-0b094b74/README.md`](docs/receipts/glm-kv-pages-0b094b74/README.md) |
+| 47 | ✓ | [`docs/receipts/glm-kv-pages-8e705835/README.md`](docs/receipts/glm-kv-pages-8e705835/README.md) |
+| 48 | ✓ | [`docs/receipts/glm-sampling-95818b3/README.md`](docs/receipts/glm-sampling-95818b3/README.md) |
+| 49 | ✓ | [`docs/receipts/glm53-cuda-f3bed06e/README.md`](docs/receipts/glm53-cuda-f3bed06e/README.md) |
+| 50 | ✓ | [`docs/receipts/h3-image-cuda-gb10-0bfee52e/README.md`](docs/receipts/h3-image-cuda-gb10-0bfee52e/README.md) |
+| 51 | ✓ | [`docs/receipts/hip-refuses-drafter/README.md`](docs/receipts/hip-refuses-drafter/README.md) |
+| 52 | ✓ | [`docs/receipts/hy4-flash-nvfp4/README.md`](docs/receipts/hy4-flash-nvfp4/README.md) |
+| 53 | ✓ | [`docs/receipts/lfm-cuda-sass-fad7e142/README.md`](docs/receipts/lfm-cuda-sass-fad7e142/README.md) |
+| 54 | ✓ | [`docs/receipts/lfm3/README.md`](docs/receipts/lfm3/README.md) |
+| 55 | ✓ | [`docs/receipts/pr1381-review/README.md`](docs/receipts/pr1381-review/README.md) |
+| 56 | ✓ | [`docs/receipts/prompt-tail-gemma-nemo/README.md`](docs/receipts/prompt-tail-gemma-nemo/README.md) |
+| 57 | ✓ | [`docs/receipts/quality-suite/README.md`](docs/receipts/quality-suite/README.md) |
+| 58 | ✓ | [`docs/receipts/qwen-cuda-first-token/README.md`](docs/receipts/qwen-cuda-first-token/README.md) |
+| 59 | ✓ | [`docs/receipts/qwen-unread-chunks-2941/README.md`](docs/receipts/qwen-unread-chunks-2941/README.md) |
+| 60 | ✓ | [`docs/receipts/qwen35-warm-prefill-20261111/README.md`](docs/receipts/qwen35-warm-prefill-20261111/README.md) |
+| 61 | ✓ | [`docs/receipts/rocm-host-identity/README.md`](docs/receipts/rocm-host-identity/README.md) |
+| 62 | ✓ | [`docs/receipts/tp-hip-device-954e82df/README.md`](docs/receipts/tp-hip-device-954e82df/README.md) |
+| 63 | ✓ | [`docs/receipts/tp-tcp-kind-e0378087/README.md`](docs/receipts/tp-tcp-kind-e0378087/README.md) |
+| 64 | ✓ | [`docs/receipts/xpu-qwen27-attn-exp/proofs/README.md`](docs/receipts/xpu-qwen27-attn-exp/proofs/README.md) |
+| 65 | ✓ | [`docs/receipts/xpu-qwen27-attn-exp/README.md`](docs/receipts/xpu-qwen27-attn-exp/README.md) |
+| 66 | ✓ | [`docs/receipts/xpu-qwen27-attn-grid-order/README.md`](docs/receipts/xpu-qwen27-attn-grid-order/README.md) |
+| 67 | ✓ | [`docs/receipts/xpu-qwen27-attn-merge/README.md`](docs/receipts/xpu-qwen27-attn-merge/README.md) |
+| 68 | ✓ | [`docs/receipts/xpu-qwen27-logprobs/README.md`](docs/receipts/xpu-qwen27-logprobs/README.md) |
+| 69 | ✓ | [`docs/receipts/xpu-qwen27-sampled-topk/README.md`](docs/receipts/xpu-qwen27-sampled-topk/README.md) |
+| 70 | ✓ | [`docs/recipes/adding-a-cuda-family.md`](docs/recipes/adding-a-cuda-family.md) |
+| 71 | ✓ | [`docs/recipes/adding-a-zig-family.md`](docs/recipes/adding-a-zig-family.md) |
+| 72 | ✓ | [`docs/recipes/cuda-sass-identity.md`](docs/recipes/cuda-sass-identity.md) |
+| 73 | ✓ | [`docs/recipes/exl3.md`](docs/recipes/exl3.md) |
+| 74 | ✓ | [`docs/recipes/glm-5.3-flash.md`](docs/recipes/glm-5.3-flash.md) |
+| 75 | ✓ | [`docs/recipes/README.md`](docs/recipes/README.md) |
+| 76 | ✓ | [`docs/recipes/SKILL.md`](docs/recipes/SKILL.md) |
+| 77 | ✓ | [`docs/recipes/speed-up-mode.md`](docs/recipes/speed-up-mode.md) |
+| 78 | ✓ | [`docs/request-seeds.md`](docs/request-seeds.md) |
+| 79 | ✓ | [`docs/serve-config.md`](docs/serve-config.md) |
+| 80 | ✓ | [`docs/speech-sampling.md`](docs/speech-sampling.md) |
+| 81 | ✓ | [`docs/speed-up-mode.md`](docs/speed-up-mode.md) |
+| 82 | ✓ | [`docs/vision.md`](docs/vision.md) |
+| 83 | ✓ | [`docs/xpu/README.md`](docs/xpu/README.md) |
+| 84 | ✓ | [`tools/bench/mtp2485/README.md`](tools/bench/mtp2485/README.md) |
+| 85 | ✓ | [`tools/comfyui_runtime/README.md`](tools/comfyui_runtime/README.md) |
+| 86 | ✓ | [`tools/tests/fixtures/draft_divergence/README.md`](tools/tests/fixtures/draft_divergence/README.md) |
+| 87 | ✓ | [`tools/zig/cuda_host/README.md`](tools/zig/cuda_host/README.md) |
+| 88 | ✓ | [`tools/zig/fixtures/README.md`](tools/zig/fixtures/README.md) |
+| 89 | ✓ | [`tools/zig/mcdma_pair/README.md`](tools/zig/mcdma_pair/README.md) |
+| 90 | ✓ | [`web/README.md`](web/README.md) |
+| 91 | ✓ | [`web/ui/src/assets/hardware/README.md`](web/ui/src/assets/hardware/README.md) |
+| 92 | ✓ | [`web/ui/src/assets/logos/README.md`](web/ui/src/assets/logos/README.md) |
+| 93 | ✓ | [`web/ui/src/assets/models/README.md`](web/ui/src/assets/models/README.md) |
+| 94 | ✓ | [`zig/kernels/cuda/torch_ops/README.md`](zig/kernels/cuda/torch_ops/README.md) |
+| 95 | ✓ | [`zig/src/fabric/stage/fixtures/README.md`](zig/src/fabric/stage/fixtures/README.md) |
+| 96 | ✓ | [`zig/src/fabric/tp/README.md`](zig/src/fabric/tp/README.md) |
+| 97 | ✓ | [`zig/src/families/dots_mocr/fixtures/README.md`](zig/src/families/dots_mocr/fixtures/README.md) |
+| 98 | ✓ | [`zig/src/families/glm_ocr/fixtures/README.md`](zig/src/families/glm_ocr/fixtures/README.md) |
+| 99 | ✓ | [`zig/src/families/gpt_oss/README.md`](zig/src/families/gpt_oss/README.md) |
+| 100 | ✓ | [`zig/src/families/lighton_ocr/fixtures/README.md`](zig/src/families/lighton_ocr/fixtures/README.md) |
+| 101 | ✓ | [`zig/src/server/fixtures/deepseek_v41_encoder/README.md`](zig/src/server/fixtures/deepseek_v41_encoder/README.md) |
+| 102 | ✓ | [`zig/src/server/fixtures/thinking/README.md`](zig/src/server/fixtures/thinking/README.md) |
+| 103 | ✓ | [`zig/src/server/ocr/fixtures/README.md`](zig/src/server/ocr/fixtures/README.md) |
+| 104 | ✓ | [`zig/tests/cuda/nemotron/box/README.md`](zig/tests/cuda/nemotron/box/README.md) |
+| 105 | ✓ | [`zig/tests/fixtures/lane_prompt/README.md`](zig/tests/fixtures/lane_prompt/README.md) |
+| 106 | ✓ | [`zig/tests/server/README.md`](zig/tests/server/README.md) |
+| 107 | → | [`app/CHANGELOG.md`](app/CHANGELOG.md) |
+| 108 | → | [`app/README.md`](app/README.md) |
+| 109 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 110 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 111 | → | [`docs/api.md`](docs/api.md) |
+| 112 | → | [`docs/cache-benchmarks.md`](docs/cache-benchmarks.md) |
+| 113 | → | [`docs/chat.md`](docs/chat.md) |
+| 114 | → | [`docs/claude-code.md`](docs/claude-code.md) |
+| 115 | → | [`docs/community-benchmarks.md`](docs/community-benchmarks.md) |
+| 116 | → | [`docs/cortheon.md`](docs/cortheon.md) |
+| 117 | → | [`docs/credits.md`](docs/credits.md) |
+| 118 | → | [`docs/evaluating.md`](docs/evaluating.md) |
+| 119 | → | [`docs/glm-5.3-exlr8.md`](docs/glm-5.3-exlr8.md) |
+| 120 | → | [`docs/kernel-contract.md`](docs/kernel-contract.md) |
+| 121 | → | [`docs/known-issues.md`](docs/known-issues.md) |
+| 122 | → | [`docs/living-weights.md`](docs/living-weights.md) |
+| 123 | → | [`docs/memory-profiling.md`](docs/memory-profiling.md) |
+| 124 | → | [`docs/optimizing.md`](docs/optimizing.md) |
+| 125 | → | [`docs/recall.md`](docs/recall.md) |
+| 126 | → | [`docs/recipes/cuda.md`](docs/recipes/cuda.md) |
+| 127 | → | [`docs/recipes/flash-next-cuda.md`](docs/recipes/flash-next-cuda.md) |
+| 128 | → | [`docs/recipes/fluid-subgraph-residency.md`](docs/recipes/fluid-subgraph-residency.md) |
+| 129 | → | [`docs/recipes/glm-5.3-flash-cuda.md`](docs/recipes/glm-5.3-flash-cuda.md) |
+| 130 | → | [`docs/recipes/lfm2.5-24b-a2b.md`](docs/recipes/lfm2.5-24b-a2b.md) |
+| 131 | → | [`docs/recipes/moss-image-cuda.md`](docs/recipes/moss-image-cuda.md) |
+| 132 | → | [`docs/recipes/moss-image.md`](docs/recipes/moss-image.md) |
+| 133 | → | [`docs/recipes/nemotron-3.5-super-vl.md`](docs/recipes/nemotron-3.5-super-vl.md) |
+| 134 | → | [`docs/release-notes-1.0.0.md`](docs/release-notes-1.0.0.md) |
+| 135 | → | [`docs/run-guide.md`](docs/run-guide.md) |
+| 136 | → | [`docs/speech-controls.md`](docs/speech-controls.md) |
+| 137 | → | [`docs/speech-redraws.md`](docs/speech-redraws.md) |
+| 138 | → | [`docs/supported-models.md`](docs/supported-models.md) |
+| 139 | → | [`docs/web.md`](docs/web.md) |
+| 140 | → | [`docs/WINDOWS.md`](docs/WINDOWS.md) |
+| 141 | → | [`docs/zig-preview.md`](docs/zig-preview.md) |
+| 142 | → | [`packaging/README.md`](packaging/README.md) |
+| 143 | → | [`README.md`](README.md) |
+| 144 | → | [`RUNBOOK.md`](RUNBOOK.md) |
+| 145 | → | [`SECURITY.md`](SECURITY.md) |
+| 146 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
 
 ---
 

@@ -2,7 +2,8 @@
 
 This folder bundles [packages/host-cloudflare](../../packages/host-cloudflare) into the Open Artifact cloud host as a
 Worker. It is the same app as the Node host (`packages/host`): sign-in, the home page, the Shell, sharing, link guests,
-roles, the Link (a computer's daemon publishing and syncing) and remote MCP with OAuth. The catalog (users, sessions,
+roles, the Link (a computer's daemon publishing and syncing), remote MCP with OAuth, and `page` artifacts (each
+person's page on a page host of their own). The catalog (users, sessions,
 artifacts, grants, links, agent tokens, the outbox) is in D1. Each artifact lives in its own Durable Object: its SQLite
 storage is the artifact's folder, and the unmodified type server runs on top of it. One more Durable Object, the site
 hub, carries events, the Library's and the Link's event streams, and who is online.
@@ -54,12 +55,14 @@ Run these from the repository root:
 node --test "packages/host-cloudflare/test/*.test.ts"   # unit tests; the catalog also runs against real local D1
 npm run e2e -- --only cloudflare-host                   # the product Worker under wrangler dev, in Chrome
 npm run e2e -- --only cloudflare-link                   # a real daemon linked to it, and remote MCP, in Chrome
+npm run e2e -- --only cloudflare-page                   # a page artifact published from a daemon, owner and guest, in Chrome
+npm run e2e -- --only cloudflare-types                  # a person's own type published from a daemon, a new version, unpublish
 npm run e2e -- --only cloudflare                        # the rooms test Worker (below)
 ```
 
-The end-to-end tests build this folder and start `wrangler dev` with a temporary `--persist-to`. `cloudflare-link` also
-starts real daemons, each with a temporary `OPEN_ARTIFACT_HOME` and a free port (never your own home or port 4800).
-They skip when this folder has no `node_modules`, when `E2E_BROWSER=0`, when there is no Chrome, or before
+The end-to-end tests build this folder and start `wrangler dev` with a temporary `--persist-to`. `cloudflare-link`,
+`cloudflare-page` and `cloudflare-types` also start real daemons, each with a temporary `OPEN_ARTIFACT_HOME` and a free port (never your own
+home or port 4800). They skip when this folder has no `node_modules`, when `E2E_BROWSER=0`, when there is no Chrome, or before
 `npm run build`.
 
 ## Deploy: from nothing to a running site
@@ -157,7 +160,9 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_ROOM_IDLE_CLOSE_MS` | How long an artifact's object keeps the artifact open with no page and no request, in ms (default 60000, `0` never). After that the stores are flushed and every timer stops; the next request opens it again. |
 | `OA_SSE_HEARTBEAT_MS` | How often an idle event stream of a page gets an SSE comment, in ms (default 1000, `0` never). The write is how the object notices a page that left. See [Going quiet](#going-quiet) before you change it. |
 | `OA_APP_ORIGIN`, `OA_CONTENT_ORIGIN` | Must be `https`, except a `localhost` origin. `OA_ALLOW_HTTP` is refused. |
-| `OA_CONTENT_SAME_SITE` | `true` for one zone serving both origins (step 4). Off by default; the person's decision. |
+| `OA_CONTENT_SAME_SITE` | `true` for one zone serving both origins (step 4). Off by default; the person's decision. With it, the site runs no `page` artifacts. |
+| `OA_PAGE_NETWORK` | What a `page` artifact may fetch: `self` (default) its own origin only, `https` any https origin too. Another value is a configuration error naming it. |
+| `OA_TYPES_PUBLISH` | Who may publish a type to the site: `admins` (default), `members` or `off`, as on Node; always `off` with `OA_CONTENT_SAME_SITE`. Another value is a configuration error naming it. See [Published types](#published-types). |
 | `OA_OWNER_KEY` | Required while the owner-key sign-in is on (the default). A Worker cannot print a key it made up. |
 | `OA_DEBUG_STATS` | Local only: `1` adds `x-open-artifact-d1: queries=…;read=…;written=…` to every answer and answers `/__open-artifact/stats`. Honoured only while `OA_APP_ORIGIN` is a localhost origin. |
 
@@ -171,7 +176,9 @@ the Worker:
 "routes": [{ "pattern": "*.example.com/*", "zone_name": "example.com" }]
 ```
 
-and on `example.com` a DNS record `AAAA *  100::`, proxied. A wrangler login or API token that can only read the zone
+and on `example.com` a DNS record `AAAA *  100::`, proxied. Page hosts (`art-<id>--<opaque>.example.com`, one per
+person who opens a `page` artifact) are names under the same wildcard: the route, the record and Universal SSL cover
+them, nothing more to add. A wrangler login or API token that can only read the zone
 (seen on 2026-11-22: `zone (read)`, no DNS write) cannot add it: the person adds it in the dashboard (DNS > Records).
 The route takes every host of the zone, so use a zone nothing else runs on. The `workers.dev` address is known only
 after the first deploy; put it in `OA_APP_ORIGIN` then.
@@ -240,7 +247,7 @@ before the dry run and the deploy.
 
 The catalog's schema is created and migrated by the Worker on the first request; there is no separate migration step.
 Then open `https://artifacts.example.com/auth/sign-in`, sign in with the owner key, and check
-`https://artifacts.example.com/__open-artifact/health` answers `{"openArtifact":1,"version":"0.14.6"}`.
+`https://artifacts.example.com/__open-artifact/health` answers `{"openArtifact":1,"version":"0.16.1"}`.
 
 ### 6. Link computers
 
@@ -323,6 +330,33 @@ Two layouts:
 Neither layout was run against a real Access application; the JWT check is covered by unit tests
 (`packages/host/test/auth-cloudflare-access.test.ts`) with locally made keys.
 
+## Published types
+
+The site keeps the types people publish (`open-artifact types publish`) and runs their artifacts as the Node host does
+(`docs/hosting-cloudflare.md`, "Published types", has the whole account). What a deployment needs to know:
+
+- **Nothing to add**: no binding, bucket or migration step. The package goes into D1 (`type_packages` and
+  `type_package_chunks`, made on the first publish), written whole under its version before the catalog row moves to
+  it; the old version's rows are deleted after. Its SKILL.md (at most 256 KiB) is kept beside it in `type_skills`, made
+  on first use too; a version kept before that table is read from its package once, the first time it is shown.
+  `OA_TYPES_PUBLISH` (above) says who may publish.
+- **Type pages, the Types tab and the site's MCP** come with pages (not with `OA_CONTENT_SAME_SITE`): `/t/<id>`, the
+  app's site type routes, the home page's Types tab, and published types listed and made over `/mcp`, as on a Node
+  site.
+- **A download streams**: `HEAD` of the package route reads only the head row; `GET` reads 4 chunks per D1 query as it
+  sends them and checks the sha256 before the last one, with a `Content-Length`. A 16 MiB package is 6 chunk queries
+  (9 D1 statements signed out), inside the 50 per invocation of Workers Free; in Node it kept at most about 3 MiB in
+  memory (about 34 MiB put together whole). Someone signed out may fetch a `link` type's package where public access
+  is on.
+- **16 MiB per package**, refused larger with `too_large` naming the limit and that a Node site takes more.
+- **Each artifact's object copies the type's files** (`index.html`, `artifact-type.json`, `artifact-type/`) from D1
+  into its own SQLite on first use, keyed by `<uid>@<version>:<sha>`, and serves them `no-cache` with an ETag.
+- **A new version** reaches open pages through the site hub at once (about 0.1 s under `wrangler dev`); if the hub
+  left memory in between, an object with open pages finds it within 30 s. A delisted type keeps running; a removed
+  one's open objects close it.
+- **CPU**: keeping a 16 MiB package took about 50 ms of CPU locally (Node), its first copy into an object about
+  40 ms: fine on Workers Paid, past the 10 ms of Workers Free.
+
 ## Upgrades and migrations
 
 - Pull the new version, `npm run build` at the root and here, then `wrangler deploy` **(not run)**. The catalog's
@@ -372,7 +406,9 @@ Neither layout was run against a real Access application; the JWT check is cover
 | `/mcp`, `/oauth/*`, `/.well-known/oauth-*` | The Worker: remote MCP and its OAuth server. |
 | `/api/open-artifact.admin.link-tokens[.revoke]` | The Worker: the Cloudflare stand-in for `link-token` (above). |
 | Everything else on the app's host (`/`, `/a/<id>`, `/s/<link>`, `/auth/**`, `/api/**`, `/__open-artifact/health`) | The Worker: the host core's app routes, with the catalog in D1. |
-| Every path on a content host | The Worker forwards it to that artifact's Durable Object, which checks the page token and runs the type server. |
+| Every path on a content host | The Worker forwards it to that artifact's Durable Object, which checks the page token and runs the type server. For a `page` artifact, `/page/<page token>/…` there is the inner shell (the frame core in the object). |
+| Every path on a page host (`art-<id>--<opaque>.…`) | The Worker forwards it with no cookie to that artifact's Durable Object, which checks the opaque part against the person's access now and serves the page's files, read only. Where pages do not run (one zone for both), 421. |
+| `/_open-artifact/frame/<hash>/*` | The frame's client files as static assets (a new `<hash>` each build, a year's cache if fetched there). Pages do not load them from here: the object reads them through `ASSETS` once per isolate and serves them itself, `no-store`, as the Node site does. |
 
 ## Limits
 
@@ -386,6 +422,7 @@ Open Artifact's own limits on this host:
 | A `/mcp` request body | 32 MiB | 32 MiB |
 | `ArtifactComments wait` | 25 s | 25 s |
 | An archive unpacked inside an artifact's object | 256 MiB, 20000 files | (the type server's caps) |
+| A published type's package (`types.import`) | 16 MiB | 100 MiB request; inside, both: 2000 files, 16 MiB a file, 64 MiB unpacked |
 
 - Why lower: the Worker holds a body whole in a 128 MB isolate, and the artifact's object parses it again in its own;
   a 16 MiB file is 21.4 MiB as base64 in a push. Measured under `wrangler dev`: pushes of 1, 8 and 16 MiB files
@@ -396,6 +433,14 @@ Open Artifact's own limits on this host:
   10 ms per request on Workers Free, up to 5 minutes on Workers Paid (same page); 10 GB of SQLite storage per Durable
   Object on Workers Paid, 1 GB on Free, and at most 8 MB in one SQLite value or row ("Durable Objects limits"); a D1
   database up to 10 GB (Paid) or 500 MB (Free) ("D1 limits").
+- D1 (read 2026-11-25, "D1 limits"): a row, string or BLOB of at most 2,000,000 bytes; a statement of at most 100 KB
+  with at most 100 bound parameters; 1000 queries per Worker invocation on Paid, 50 on Free, a batch counting as one.
+  A published type's package is kept in rows of 768 KiB of the package (1 MiB of base64), so a 16 MiB package is 22
+  rows written in 6 batches, and read back for a download in 6 queries.
+- Streaming (read 2026-11-25, "Workers limits" and "Response"): Cloudflare does not enforce response body size
+  limits, and a Worker that is still streaming a response body remains active; a `FixedLengthStream` body is sent with
+  its length as `Content-Length`, any other stream with chunked encoding. No page says whether the D1 queries made
+  while the body streams count against the invocation's 50 or 1000; the 6 of a 16 MiB package fit either way.
 - The device sign-in's rate limit is kept per Worker isolate, not across the deployment (the Node host keeps one per
   process). A Durable Object for it would make it exact; it was not needed for the tests.
 
@@ -439,10 +484,17 @@ An artifact's object should cost nothing while nobody changes it. What it does n
 - **No polling.** The type server watches the artifact's files by the writes it makes itself (`watch: 'events'`), so
   there is no folder or catalog poll; agent status comes from the site hub when the owner's Link connects or leaves,
   instead of a 3-second check. While pages are open, only two timers run: the type server's 25-second keep-alive and
-  the event stream's heartbeat (`OA_SSE_HEARTBEAT_MS`).
+  the event stream's heartbeat (`OA_SSE_HEARTBEAT_MS`). An artifact of a published type adds a third: its object reads
+  the type's catalog row from D1 every 30 seconds while pages are open (one query), in case the site hub forgot to tell
+  it of a new version ([Published types](#published-types)).
 - **Closing when idle.** When the last page and socket have left, the type server closes the artifact after
   `OA_ROOM_IDLE_CLOSE_MS` (default 60000): no timers stay, and the object can be evicted. The next request opens the
   artifact again from its SQLite storage, with nothing lost.
+- **A `page` artifact** runs its frame core in the same object, opened on its first request and closed by the same
+  rule (no page, no socket, no request for `OA_ROOM_IDLE_CLOSE_MS`). Its WebSockets are taken with `accept()`, not
+  the hibernation API, so an object with an open page stays in memory, as it does for any open tab. Its index of page
+  hosts (which person each opaque part was made for, guests too) is a table in the object's SQLite storage, kept across
+  evictions and dropped with the artifact.
 - **Agent presence.** When an artifact's object asks the hub whether its owner's agent is connected, the hub remembers
   that it asked. When that answer changes, the hub tells the object, and the object tells its open pages at once. An
   object that has closed its artifact forgets its interest. The hub keeps this in memory only: a hub that was evicted
@@ -485,11 +537,16 @@ work was not done.
 ## What is not supported here
 
 - Rendering (PNG, PDF, video exports) runs on people's computers, as on the Node host in hosted mode.
-- A type added after the build: types come from `artifact-types/` at build time.
+- A built-in type added after the build: those come from `artifact-types/` at build time. A person's own type is
+  published to the running site ([Published types](#published-types)).
+- Type pages, the Types tab and published types in the site's MCP with one zone for both (`OA_CONTENT_SAME_SITE`),
+  where the site keeps no published types.
 - `open-artifact-host` commands (`link-token`, backup, restore): the admin API above stands in for `link-token`;
   backup is D1's and each artifact's export.
 - The device sign-in's rate limit across isolates (above).
 - The rooms test Worker must never be deployed (below).
+- A snapshot address of a `page` artifact (refused with a 403, as on Node), and `page` artifacts at all with one zone for
+  both (`OA_CONTENT_SAME_SITE`).
 
 ## Deploy to Cloudflare button
 
@@ -518,6 +575,11 @@ record on a zone, and two secrets that must be chosen by the person deploying. T
 - `open-artifact:build` is a module made at build time. It holds the version, the installed types (from
   `artifact-types/`, with each manifest and skill, which remote MCP lists) and the Shell and home page templates.
 - `dist/server/{editors,shell,support.js}` and the home page's files are copied into `dist/assets/_open-artifact/`.
+- Frame types (the built-in `page`, a type whose `artifact-type.json` says `openArtifact.style: "page"`) go into
+  `open-artifact:build` with their manifest, skill and a fingerprint of their files. The frame's client
+  (`dist/daemon/frame-host/client/`) is copied to `dist/assets/_open-artifact/frame/<hash>/`, `<hash>` the first 16
+  hex characters of a SHA-256 over its files, and `_headers` gives that path `Cache-Control: public, max-age=31536000,
+  immutable`.
 
 `wrangler.jsonc` sets compatibility date 2026-11-01; `nodejs_compat`; `enable_request_signal` and
 `request_signal_passthrough` (so `request.signal` aborts when the client goes); the two SQLite-backed Durable Object

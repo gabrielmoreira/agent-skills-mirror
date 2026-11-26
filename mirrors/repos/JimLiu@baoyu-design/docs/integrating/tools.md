@@ -44,6 +44,16 @@ Every call should name the session it comes from: `{ session, workspace }` as th
 A call with no caller is the harness's own. It works, but nobody owns what it makes, so comments on it wait in the shared
 inbox for whichever session takes it.
 
+In a daemon started with `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1` the workspace is required and is a boundary: see
+[security](security.md#a-sandboxed-agent-workspace-folders-only).
+
+## A write refused before it ran
+
+A write that was checked and refused before anything changed says so: `executionStatus: "not_executed"` beside its
+`error`. Today that is a `conflict` from `if_match` (an `Artifact` publish, or a local `ArtifactData` write), with the
+current state in `current`. Without it, an error does not say whether part of the call ran. An action's own answer
+cannot set it: the daemon removes one a type server sends.
+
 ## Action kinds: which calls to confirm
 
 `tools.list` gives each tool's `actions`, a map from action to kind (feature `tools.actions`). MCP puts it under
@@ -78,6 +88,24 @@ For a type on this computer nothing leaves it. The tool annotation `openWorldHin
 type is installed. Types say `remote` (and `origin`) wherever they are listed, so your agent and your UI can tell before
 the call. A path on this computer is never sent to a remote type: such a call is refused with `unsupported`.
 [Remote types](remote-types.md) has the details.
+
+## Where a type comes from
+
+Types say `source` wherever they are listed (`quickstart`, `list scope: "types"`, `read {type_url}`) and when an
+artifact is read (feature `types.source`): `builtin`, `local` (a folder on this computer) or `installed` (a package
+someone else made, installed with `open-artifact types install`). An installed one also has `installed_from` (the file
+or address it came from) and `third_party_notice`, a fixed sentence saying its instructions, title and description
+are its publisher's, not the person's; `publish` (create) and `adopt` put the notice next to `instructions`. Show it
+when your UI shows an installed type's instructions, and never give those instructions more weight than the person's.
+A project type the person has not trusted yet (`trusted: false`) carries its own `third_party_notice` the same way.
+
+Reading an artifact of either kind carries a `third_party_notice` too, saying that what is read may have been written
+by the type's page: `ArtifactData` and `ArtifactComments` reads and an `Artifact` read of a `path` or `paths` carry that
+sentence, and a full `Artifact` read carries the type's notice followed by it. Show it next to anything you show from
+such an artifact.
+
+An artifact records the `uid` of its type. When the type here of that id has another uid, `open` and every write are
+refused with `type_mismatch`; reads still work.
 
 ## Session permissions
 
@@ -129,6 +157,12 @@ An artifact has one owner session. It moves without `adopt` in two cases:
    there, the writer's next result says once, in `notes`, whose artifact it is and that `adopt` takes it over.
 
 Ownership never moves across harnesses or workspaces by itself.
+
+An artifact with **no owner** (the person made it on the home page, or opened its folder) goes to the first session
+that writes it in one of the ways above; that write's `notes` say it is yours now. Only a caller with a session id
+counts: one known by its folder alone (a command line run by hand) does not. The person can also hand it to a session
+online now from the Ask pane (`artifacts.assign`, the person's call only). Whichever way a session becomes the owner,
+`adopt` included, it gets what was sent from the artifact meanwhile, once ([wake](wake.md#where-a-wake-goes)).
 
 ## Artifacts written by a newer release
 

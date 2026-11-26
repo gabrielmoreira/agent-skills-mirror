@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `getpaseo/paseo` — 26 default patterns, 50 followed patterns, 68 file(s) materialized.
+Mirror of `getpaseo/paseo` — 26 default patterns, 51 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `getpaseo/paseo` — 26 default patterns, 50 followed patterns, 68 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 50 |
-| Files         | 68 |
+| Followed pats | 51 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,6 +64,7 @@ Mirror of `getpaseo/paseo` — 26 default patterns, 50 followed patterns, 68 fil
 - `docs/floating-panels.md`
 - `docs/keyboard-shortcuts.md`
 - `docs/menus.md`
+- `docs/drag-reorder.md`
 - `docs/expo-router.md`
 - `docs/notifications.md`
 - `docs/file-icons.md`
@@ -140,42 +141,43 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | → | [`docs/design.md`](docs/design.md) |
 | 31 | → | [`docs/development.md`](docs/development.md) |
 | 32 | → | [`docs/docker.md`](docs/docker.md) |
-| 33 | → | [`docs/explorer-sidebar.md`](docs/explorer-sidebar.md) |
-| 34 | → | [`docs/expo-router.md`](docs/expo-router.md) |
-| 35 | → | [`docs/file-icons.md`](docs/file-icons.md) |
-| 36 | → | [`docs/file-observation.md`](docs/file-observation.md) |
-| 37 | → | [`docs/floating-panels.md`](docs/floating-panels.md) |
-| 38 | → | [`docs/forge-providers.md`](docs/forge-providers.md) |
-| 39 | → | [`docs/forms.md`](docs/forms.md) |
-| 40 | → | [`docs/glossary.md`](docs/glossary.md) |
-| 41 | → | [`docs/hover.md`](docs/hover.md) |
-| 42 | → | [`docs/keyboard-shortcuts.md`](docs/keyboard-shortcuts.md) |
-| 43 | → | [`docs/markdown-renderer.md`](docs/markdown-renderer.md) |
-| 44 | → | [`docs/menus.md`](docs/menus.md) |
-| 45 | → | [`docs/mobile-panels.md`](docs/mobile-panels.md) |
-| 46 | → | [`docs/mobile-testing.md`](docs/mobile-testing.md) |
-| 47 | → | [`docs/native-text-selection.md`](docs/native-text-selection.md) |
-| 48 | → | [`docs/notifications.md`](docs/notifications.md) |
-| 49 | → | [`docs/permissions.md`](docs/permissions.md) |
-| 50 | → | [`docs/plugins.md`](docs/plugins.md) |
-| 51 | → | [`docs/product.md`](docs/product.md) |
-| 52 | → | [`docs/protocol-compatibility.md`](docs/protocol-compatibility.md) |
-| 53 | → | [`docs/protocol-validation.md`](docs/protocol-validation.md) |
-| 54 | → | [`docs/providers.md`](docs/providers.md) |
-| 55 | → | [`docs/qa.md`](docs/qa.md) |
-| 56 | → | [`docs/relay-endpoint-security.md`](docs/relay-endpoint-security.md) |
-| 57 | → | [`docs/release.md`](docs/release.md) |
-| 58 | → | [`docs/rpc-namespacing.md`](docs/rpc-namespacing.md) |
-| 59 | → | [`docs/service-proxy.md`](docs/service-proxy.md) |
-| 60 | → | [`docs/terminal-activity.md`](docs/terminal-activity.md) |
-| 61 | → | [`docs/terminal-performance.md`](docs/terminal-performance.md) |
-| 62 | → | [`docs/terminal-rendering.md`](docs/terminal-rendering.md) |
-| 63 | → | [`docs/terminal-worker.md`](docs/terminal-worker.md) |
-| 64 | → | [`docs/testing.md`](docs/testing.md) |
-| 65 | → | [`docs/unistyles.md`](docs/unistyles.md) |
-| 66 | → | [`docs/website-i18n.md`](docs/website-i18n.md) |
-| 67 | → | [`public-docs/hub/security.md`](public-docs/hub/security.md) |
-| 68 | → | [`SECURITY.md`](SECURITY.md) |
+| 33 | → | [`docs/drag-reorder.md`](docs/drag-reorder.md) |
+| 34 | → | [`docs/explorer-sidebar.md`](docs/explorer-sidebar.md) |
+| 35 | → | [`docs/expo-router.md`](docs/expo-router.md) |
+| 36 | → | [`docs/file-icons.md`](docs/file-icons.md) |
+| 37 | → | [`docs/file-observation.md`](docs/file-observation.md) |
+| 38 | → | [`docs/floating-panels.md`](docs/floating-panels.md) |
+| 39 | → | [`docs/forge-providers.md`](docs/forge-providers.md) |
+| 40 | → | [`docs/forms.md`](docs/forms.md) |
+| 41 | → | [`docs/glossary.md`](docs/glossary.md) |
+| 42 | → | [`docs/hover.md`](docs/hover.md) |
+| 43 | → | [`docs/keyboard-shortcuts.md`](docs/keyboard-shortcuts.md) |
+| 44 | → | [`docs/markdown-renderer.md`](docs/markdown-renderer.md) |
+| 45 | → | [`docs/menus.md`](docs/menus.md) |
+| 46 | → | [`docs/mobile-panels.md`](docs/mobile-panels.md) |
+| 47 | → | [`docs/mobile-testing.md`](docs/mobile-testing.md) |
+| 48 | → | [`docs/native-text-selection.md`](docs/native-text-selection.md) |
+| 49 | → | [`docs/notifications.md`](docs/notifications.md) |
+| 50 | → | [`docs/permissions.md`](docs/permissions.md) |
+| 51 | → | [`docs/plugins.md`](docs/plugins.md) |
+| 52 | → | [`docs/product.md`](docs/product.md) |
+| 53 | → | [`docs/protocol-compatibility.md`](docs/protocol-compatibility.md) |
+| 54 | → | [`docs/protocol-validation.md`](docs/protocol-validation.md) |
+| 55 | → | [`docs/providers.md`](docs/providers.md) |
+| 56 | → | [`docs/qa.md`](docs/qa.md) |
+| 57 | → | [`docs/relay-endpoint-security.md`](docs/relay-endpoint-security.md) |
+| 58 | → | [`docs/release.md`](docs/release.md) |
+| 59 | → | [`docs/rpc-namespacing.md`](docs/rpc-namespacing.md) |
+| 60 | → | [`docs/service-proxy.md`](docs/service-proxy.md) |
+| 61 | → | [`docs/terminal-activity.md`](docs/terminal-activity.md) |
+| 62 | → | [`docs/terminal-performance.md`](docs/terminal-performance.md) |
+| 63 | → | [`docs/terminal-rendering.md`](docs/terminal-rendering.md) |
+| 64 | → | [`docs/terminal-worker.md`](docs/terminal-worker.md) |
+| 65 | → | [`docs/testing.md`](docs/testing.md) |
+| 66 | → | [`docs/unistyles.md`](docs/unistyles.md) |
+| 67 | → | [`docs/website-i18n.md`](docs/website-i18n.md) |
+| 68 | → | [`public-docs/hub/security.md`](public-docs/hub/security.md) |
+| 69 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

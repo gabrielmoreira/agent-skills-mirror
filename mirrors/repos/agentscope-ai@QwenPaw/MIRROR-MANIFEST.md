@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agentscope-ai/QwenPaw` — 26 default patterns, 0 followed patterns, 60 file(s) materialized.
+Mirror of `agentscope-ai/QwenPaw` — 26 default patterns, 0 followed patterns, 56 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agentscope-ai/QwenPaw` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 60 |
+| Files         | 56 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -101,24 +101,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 40 | ✓ | [`src/qwenpaw/agents/skills/multi_agent_collaboration-zh/SKILL.md`](src/qwenpaw/agents/skills/multi_agent_collaboration-zh/SKILL.md) |
 | 41 | ✓ | [`src/qwenpaw/agents/skills/pdf-en/SKILL.md`](src/qwenpaw/agents/skills/pdf-en/SKILL.md) |
 | 42 | ✓ | [`src/qwenpaw/agents/skills/pdf-zh/SKILL.md`](src/qwenpaw/agents/skills/pdf-zh/SKILL.md) |
-| 43 | ✓ | [`src/qwenpaw/agents/skills/pptx-en/editing.md`](src/qwenpaw/agents/skills/pptx-en/editing.md) |
-| 44 | ✓ | [`src/qwenpaw/agents/skills/pptx-en/pptxgenjs.md`](src/qwenpaw/agents/skills/pptx-en/pptxgenjs.md) |
-| 45 | ✓ | [`src/qwenpaw/agents/skills/pptx-en/SKILL.md`](src/qwenpaw/agents/skills/pptx-en/SKILL.md) |
-| 46 | ✓ | [`src/qwenpaw/agents/skills/pptx-zh/editing.md`](src/qwenpaw/agents/skills/pptx-zh/editing.md) |
-| 47 | ✓ | [`src/qwenpaw/agents/skills/pptx-zh/pptxgenjs.md`](src/qwenpaw/agents/skills/pptx-zh/pptxgenjs.md) |
-| 48 | ✓ | [`src/qwenpaw/agents/skills/pptx-zh/SKILL.md`](src/qwenpaw/agents/skills/pptx-zh/SKILL.md) |
-| 49 | ✓ | [`src/qwenpaw/agents/skills/QA_source_index-en/SKILL.md`](src/qwenpaw/agents/skills/QA_source_index-en/SKILL.md) |
-| 50 | ✓ | [`src/qwenpaw/agents/skills/QA_source_index-zh/SKILL.md`](src/qwenpaw/agents/skills/QA_source_index-zh/SKILL.md) |
-| 51 | ✓ | [`src/qwenpaw/agents/skills/xlsx-en/SKILL.md`](src/qwenpaw/agents/skills/xlsx-en/SKILL.md) |
-| 52 | ✓ | [`src/qwenpaw/agents/skills/xlsx-zh/SKILL.md`](src/qwenpaw/agents/skills/xlsx-zh/SKILL.md) |
-| 53 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-en/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-en/SKILL.md) |
-| 54 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-zh/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-zh/SKILL.md) |
-| 55 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-en/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-en/SKILL.md) |
-| 56 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-zh/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-zh/SKILL.md) |
-| 57 | ✓ | [`tests/fixtures/portability/codex-mini/plugins/cache/mini-market/expo/1.0.0/skills/building-native-ui/SKILL.md`](tests/fixtures/portability/codex-mini/plugins/cache/mini-market/expo/1.0.0/skills/building-native-ui/SKILL.md) |
-| 58 | ✓ | [`tests/fixtures/portability/codex-mini/skills/portable-skill/SKILL.md`](tests/fixtures/portability/codex-mini/skills/portable-skill/SKILL.md) |
-| 59 | ✓ | [`tests/fixtures/portability/qoder-mini/plugins/custom/mini-plugin-0.1.0/skills/report/SKILL.md`](tests/fixtures/portability/qoder-mini/plugins/custom/mini-plugin-0.1.0/skills/report/SKILL.md) |
-| 60 | ✓ | [`tests/fixtures/portability/qoder-mini/skills/portable-qoder/SKILL.md`](tests/fixtures/portability/qoder-mini/skills/portable-qoder/SKILL.md) |
+| 43 | ✓ | [`src/qwenpaw/agents/skills/pptx-en/SKILL.md`](src/qwenpaw/agents/skills/pptx-en/SKILL.md) |
+| 44 | ✓ | [`src/qwenpaw/agents/skills/pptx-zh/SKILL.md`](src/qwenpaw/agents/skills/pptx-zh/SKILL.md) |
+| 45 | ✓ | [`src/qwenpaw/agents/skills/QA_source_index-en/SKILL.md`](src/qwenpaw/agents/skills/QA_source_index-en/SKILL.md) |
+| 46 | ✓ | [`src/qwenpaw/agents/skills/QA_source_index-zh/SKILL.md`](src/qwenpaw/agents/skills/QA_source_index-zh/SKILL.md) |
+| 47 | ✓ | [`src/qwenpaw/agents/skills/xlsx-en/SKILL.md`](src/qwenpaw/agents/skills/xlsx-en/SKILL.md) |
+| 48 | ✓ | [`src/qwenpaw/agents/skills/xlsx-zh/SKILL.md`](src/qwenpaw/agents/skills/xlsx-zh/SKILL.md) |
+| 49 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-en/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-en/SKILL.md) |
+| 50 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-zh/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_cdp-zh/SKILL.md) |
+| 51 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-en/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-en/SKILL.md) |
+| 52 | ✓ | [`src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-zh/SKILL.md`](src/qwenpaw/agents/tools/deprecated_browser/skills/browser_visible-zh/SKILL.md) |
+| 53 | ✓ | [`tests/fixtures/portability/codex-mini/plugins/cache/mini-market/expo/1.0.0/skills/building-native-ui/SKILL.md`](tests/fixtures/portability/codex-mini/plugins/cache/mini-market/expo/1.0.0/skills/building-native-ui/SKILL.md) |
+| 54 | ✓ | [`tests/fixtures/portability/codex-mini/skills/portable-skill/SKILL.md`](tests/fixtures/portability/codex-mini/skills/portable-skill/SKILL.md) |
+| 55 | ✓ | [`tests/fixtures/portability/qoder-mini/plugins/custom/mini-plugin-0.1.0/skills/report/SKILL.md`](tests/fixtures/portability/qoder-mini/plugins/custom/mini-plugin-0.1.0/skills/report/SKILL.md) |
+| 56 | ✓ | [`tests/fixtures/portability/qoder-mini/skills/portable-qoder/SKILL.md`](tests/fixtures/portability/qoder-mini/skills/portable-qoder/SKILL.md) |
 
 ---
 

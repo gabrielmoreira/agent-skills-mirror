@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pbakaus/impeccable` — 26 default patterns, 0 followed patterns, 694 file(s) materialized.
+Mirror of `pbakaus/impeccable` — 26 default patterns, 0 followed patterns, 718 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pbakaus/impeccable` — 26 default patterns, 0 followed patterns, 694
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 694 |
+| Files         | 718 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -753,6 +753,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 692 | ✓ | [`tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md`](tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md) |
 | 693 | ✓ | [`tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md) |
 | 694 | ✓ | [`tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md) |
+| 695 | ✓ | [`workspace/custom-skills/impeccable/reference/adapt.native.md`](workspace/custom-skills/impeccable/reference/adapt.native.md) |
+| 696 | ✓ | [`workspace/custom-skills/impeccable/reference/android.md`](workspace/custom-skills/impeccable/reference/android.md) |
+| 697 | ✓ | [`workspace/custom-skills/impeccable/reference/animate.md`](workspace/custom-skills/impeccable/reference/animate.md) |
+| 698 | ✓ | [`workspace/custom-skills/impeccable/reference/audit.md`](workspace/custom-skills/impeccable/reference/audit.md) |
+| 699 | ✓ | [`workspace/custom-skills/impeccable/reference/audit.native.md`](workspace/custom-skills/impeccable/reference/audit.native.md) |
+| 700 | ✓ | [`workspace/custom-skills/impeccable/reference/component-review.md`](workspace/custom-skills/impeccable/reference/component-review.md) |
+| 701 | ✓ | [`workspace/custom-skills/impeccable/reference/craft-floor.md`](workspace/custom-skills/impeccable/reference/craft-floor.md) |
+| 702 | ✓ | [`workspace/custom-skills/impeccable/reference/critique-rubric.md`](workspace/custom-skills/impeccable/reference/critique-rubric.md) |
+| 703 | ✓ | [`workspace/custom-skills/impeccable/reference/critique.md`](workspace/custom-skills/impeccable/reference/critique.md) |
+| 704 | ✓ | [`workspace/custom-skills/impeccable/reference/document.md`](workspace/custom-skills/impeccable/reference/document.md) |
+| 705 | ✓ | [`workspace/custom-skills/impeccable/reference/init.md`](workspace/custom-skills/impeccable/reference/init.md) |
+| 706 | ✓ | [`workspace/custom-skills/impeccable/reference/ios.md`](workspace/custom-skills/impeccable/reference/ios.md) |
+| 707 | ✓ | [`workspace/custom-skills/impeccable/reference/live-setup.md`](workspace/custom-skills/impeccable/reference/live-setup.md) |
+| 708 | ✓ | [`workspace/custom-skills/impeccable/reference/live.md`](workspace/custom-skills/impeccable/reference/live.md) |
+| 709 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-operate.md`](workspace/custom-skills/impeccable/reference/mode-operate.md) |
+| 710 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-persuade.md`](workspace/custom-skills/impeccable/reference/mode-persuade.md) |
+| 711 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-read.md`](workspace/custom-skills/impeccable/reference/mode-read.md) |
+| 712 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work-comp.md`](workspace/custom-skills/impeccable/reference/new-work-comp.md) |
+| 713 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work-world.md`](workspace/custom-skills/impeccable/reference/new-work-world.md) |
+| 714 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work.md`](workspace/custom-skills/impeccable/reference/new-work.md) |
+| 715 | ✓ | [`workspace/custom-skills/impeccable/reference/region-map.md`](workspace/custom-skills/impeccable/reference/region-map.md) |
+| 716 | ✓ | [`workspace/custom-skills/impeccable/reference/shape.md`](workspace/custom-skills/impeccable/reference/shape.md) |
+| 717 | ✓ | [`workspace/custom-skills/impeccable/reference/visualize.md`](workspace/custom-skills/impeccable/reference/visualize.md) |
+| 718 | ✓ | [`workspace/custom-skills/impeccable/SKILL.md`](workspace/custom-skills/impeccable/SKILL.md) |
 
 ---
 

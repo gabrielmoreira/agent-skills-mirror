@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EverMind-AI/EverOS` — 26 default patterns, 5 followed patterns, 21 file(s) materialized.
+Mirror of `EverMind-AI/EverOS` — 26 default patterns, 5 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EverMind-AI/EverOS` — 26 default patterns, 5 followed patterns, 21 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 21 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -72,18 +72,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`.claude/skills/verify-everos/SKILL.md`](.claude/skills/verify-everos/SKILL.md) |
 | 8 | ✓ | [`benchmarks/locomo.md`](benchmarks/locomo.md) |
 | 9 | ✓ | [`benchmarks/README.zh.md`](benchmarks/README.zh.md) |
-| 10 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 11 | ✓ | [`docs/api.md`](docs/api.md) |
-| 12 | ✓ | [`docs/configuration.md`](docs/configuration.md) |
-| 13 | ✓ | [`docs/custom_instructions.md`](docs/custom_instructions.md) |
-| 14 | ✓ | [`docs/how-memory-works.md`](docs/how-memory-works.md) |
-| 15 | ✓ | [`docs/overview.md`](docs/overview.md) |
-| 16 | ✓ | [`docs/storage_layout.md`](docs/storage_layout.md) |
-| 17 | → | [`.claude/rules/init-py-and-reexport.md`](.claude/rules/init-py-and-reexport.md) |
-| 18 | → | [`benchmarks/README.md`](benchmarks/README.md) |
-| 19 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 20 | → | [`docs/engineering.md`](docs/engineering.md) |
-| 21 | → | [`docs/github-sync.md`](docs/github-sync.md) |
+| 10 | ✓ | [`benchmarks/throughput.md`](benchmarks/throughput.md) |
+| 11 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 12 | ✓ | [`docs/api.md`](docs/api.md) |
+| 13 | ✓ | [`docs/configuration.md`](docs/configuration.md) |
+| 14 | ✓ | [`docs/custom_instructions.md`](docs/custom_instructions.md) |
+| 15 | ✓ | [`docs/how-memory-works.md`](docs/how-memory-works.md) |
+| 16 | ✓ | [`docs/overview.md`](docs/overview.md) |
+| 17 | ✓ | [`docs/storage_layout.md`](docs/storage_layout.md) |
+| 18 | → | [`.claude/rules/init-py-and-reexport.md`](.claude/rules/init-py-and-reexport.md) |
+| 19 | → | [`benchmarks/README.md`](benchmarks/README.md) |
+| 20 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 21 | → | [`docs/engineering.md`](docs/engineering.md) |
+| 22 | → | [`docs/github-sync.md`](docs/github-sync.md) |
 
 ---
 

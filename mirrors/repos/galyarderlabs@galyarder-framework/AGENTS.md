@@ -2,22 +2,24 @@
 
 Forge anything with AI agents.
 
-Using an AI agent should not be just generating code, and the agent should not be confused. Forge Anything gives the agent the right rules and the workflow to do the work the right way, so the work is planned, built, checked against evidence, and shipped. The loop ends at distribution. That is the value: rules plus a workflow, in your company, and in your life.
+Using an AI agent should not be just generating code, and the agent should not be confused. Forge Anything gives the agent the right rules and the workflow to do the work the right way, so the work is planned, built, checked against evidence, shipped, earned from, and given back. The build loop ends at distribution; the flow closes at give back, and the next cycle starts at Ideas. That is the value: rules plus a workflow, in your company, and in your life.
 
 ## How it works
 
-1. **Goal**: say what you want, in plain words.
-2. **Plan**: the work gets a plan, with the rules and the workflow that fit it.
-3. **Build**: the agent does the work, with tests before anything ships.
-4. **Verify**: every claim is checked against evidence before it counts.
-5. **Ship**: the work goes out. Distribution is where the loop ends.
+One flow, five stages:
+
+1. **Ideas**: turn sparks into something worth building.
+2. **Goal**: say what you want, in plain words. The work gets a plan, with the rules and the workflow that fit it.
+3. **Ship**: the agent plans it, builds it, checks every claim against evidence, and ships it. Distribution is where the build loop ends.
+4. **Earn**: price it, sell it, collect it.
+5. **Give back**: return what you earned, in whatever form fits (skills, content, tools, time, money), so the next person has hope to start and the next cycle starts at Ideas.
 
 The full workflow is in `WORKFLOW.md`.
 
 ## What is in this repo
 
 - `agents/`: the agents that do the work. The Forge agents coordinate the work, and each department has its lead agents.
-- `skills/`: the rules the agents follow. The scaffold ships a curated essential set; the full repo holds the wider set, which is long-term curation work to bring down to essential only. The curation standard is the Essential Skill Registry (`docs/skill-registry.md`), Galih's v15 research, with a review against the current skills in `docs/skill-registry-review.md`.
+- `skills/`: the rules the agents follow. The scaffold ships a curated essential set; the full repo holds the wider set, which is long-term curation work to bring down to essential only. The curation is complete: 176 skills in the repo, organized by department. The registry research docs were removed once curation finished.
 - `commands/`: the shortcuts.
 - `crates/forge`: the `forge` CLI, written in Rust. Subcommands: `scaffold`, `company`, `mcp`, `smoke`, `version`, `help`. `forge scaffold` drops a tidy repo into a folder. `forge company import` copies an agent-company package into `company/<slug>/` in a project. `forge mcp` runs the MCP server.
 - The MCP (`forge mcp`): five tools (`list_skills`, `read_skill`, `read_agent`, `read_command`, `scaffold`), over stdio, local only, no network. It is the distribution: install the MCP and a chatbot or an agent gets the tools plus the workflow.
@@ -29,19 +31,17 @@ You are the operator. You are the human owner, the final decision maker, and the
 
 ## Department map
 
-The ten departments are how the work is organized, so agents know where work belongs and what proof it needs. The scaffold creates these ten departments in a new repo.
+The seventeen departments are how the work is organized, so agents know where work belongs and what proof it needs. The scaffold creates these seventeen departments in a new repo.
 
 ### Forge core
 
-The coordinators. `forge-ceo` directs the work. `forge-cfo-coo` owns operations and finance. `forge-cmo` owns growth and message. `forge-cto` owns architecture and engineering. `forge-specialist` handles work that does not fit one department.
+The coordinators. `forge-ceo` directs the work. `forge-cfo` owns finance. `forge-coo` owns operations. `forge-cmo` owns growth and message. `forge-cto` owns architecture and engineering. `forge-specialist` handles work that does not fit one department.
 
-Core skills: `forge`, `using-forge-anything`, `writing-plans`, `executing-plans`, `verification-before-completion`, `subagent-driven-development`, `brainstorming`, `company-creator`, `writing-skills`, `doc-maintenance`.
+Core skills: `using-forge-anything`, `writing-plans`, `executing-plans`, `verification-before-completion`, `subagent-driven-development`, `brainstorming`, `company-creator`, `writing-skills`, `doc-maintenance`.
 
 ### 1. Executive
 
 Founder context, investor relations, board updates, and diligence readiness.
-
-Lead: `fundraising-operator`.
 
 Skills: `founder-context`, `pitch-deck`, `investor-research`.
 
@@ -49,25 +49,25 @@ Skills: `founder-context`, `pitch-deck`, `investor-research`.
 
 Product direction, requirements, scope, roadmap, and issue breakdown.
 
-Leads: `product-manager`, `planner`.
+Lead: `product-manager`.
 
-Skills: `write-a-prd`, `prd-to-plan`, `prd-to-issues`, `ubiquitous-language`.
+Skills: `prd-flow`, `ubiquitous-language`.
 
 ### 3. Engineering
 
 Architecture, implementation, tests, code quality, delivery, and refactoring.
 
-Leads: `elite-developer`, `super-architect`.
+Leads: `software-engineer`, `super-architect`.
 
-Skills: `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `finishing-a-development-branch`, `release`, `create-agent-adapter`.
+Skills: `test-driven-development`, `systematic-debugging`, `adversarial-review`, `finishing-a-development-branch`, `release`, `create-agent-adapter`.
 
 ### 4. Creative
 
 Design, video, writing, images, branding, and content creation.
 
-Leads: `ui-ux-designer`, `interface-designer`.
+Lead: `ui-ux-designer`.
 
-Skills: `content-creator`, `social-content`, `writing-skills`.
+Skills: `social-production`, `writing-skills`.
 
 ### 5. Growth
 
@@ -75,7 +75,7 @@ Acquisition, conversion, retention, distribution, analytics, and messaging.
 
 Lead: `growth-strategist`.
 
-Skills: `seo-audit`, `copywriting`, `content-strategy`, `marketing-psychology`, `analytics-tracking`.
+Skills: `seo-audit`, `marketing-core`, `analytics-tracking`.
 
 ### 6. Security
 
@@ -99,7 +99,7 @@ Cost, budgeting, accounting, financial state, and runway.
 
 Lead: `finops-manager`.
 
-Skills: `accounting`, `financial-analyst`.
+Skills: `accounting-core`.
 
 ### 9. Legal
 
@@ -117,6 +117,42 @@ Leads: `doc-updater`, `obsidian-architect`.
 
 Skills: `obsidian-markdown`, `obsidian-cli`, `defuddle`.
 
+### 11. Operations
+
+Web data ops, sales, and automation.
+
+### 12. Customer Success
+
+Customer lifecycle, health scores, churn prevention, and support.
+
+Lead: `support-lead`.
+
+### 13. People
+
+Talent acquisition, HR processes, and recruiting.
+
+### 14. Data
+
+Data engineering, SQL, data transformation, and business intelligence.
+
+Skills: `data-analysis`, `data-infra`, `business-intelligence`.
+
+### 15. Trading
+
+Quantitative analysis, DeFi, token research, technical analysis, and trading discipline.
+
+Skills: `exchange-data`.
+
+### 16. External Relations
+
+PR, media production, crisis communications, fundraising, and external partnerships.
+
+Lead: `fundraising-operator`.
+
+### 17. Life
+
+Health, mind, relationships, learning, money, and home.
+
 ## Operating protocols
 
 1. **Human command stays visible.** Agents expand what you can do; they do not replace you.
@@ -130,6 +166,6 @@ Skills: `obsidian-markdown`, `obsidian-cli`, `defuddle`.
 
 ## Where it is going
 
-The direction is curation to essential only. The scaffold already ships the curated set; the full repo is long-term curation work. The standard is the Essential Skill Registry (`docs/skill-registry.md`): best-in-class per slot value from real research, cross-industry (APQC) and life (WHOQOL/PERMA), iterable by anyone. The MCP grows toward the full coding-agent tool set. The first release that ships the prebuilt `forge` binary still needs a version tag push. The plain landing page is future work, not live. See `ROADMAP.md`.
+The direction is curation to essential only. The scaffold already ships the curated set; the full repo is long-term curation work. The curation standard was the Essential Skill Registry (v20 research input, best-in-class per slot value from real research, cross-industry (APQC) and life (WHOQOL/PERMA)); its docs were removed once curation finished. The MCP grows toward the full coding-agent tool set. The first release that ships the prebuilt `forge` binary still needs a version tag push. The plain landing page is future work, not live. See `ROADMAP.md`.
 
 Copyright 2026 Galyarder Labs. Forge Anything.

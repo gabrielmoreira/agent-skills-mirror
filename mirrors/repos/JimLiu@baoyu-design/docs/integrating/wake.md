@@ -32,7 +32,16 @@ The daemon tries, in order:
    turn in the idle session (Codex: `codex queue`; Antigravity: `agentapi send-message`). The turn's hook then hands over
    the messages.
 
-An artifact without an owner has its wakes in a shared inbox that whichever session takes it gets.
+An artifact without an owner (made on the home page, a folder the person opened) has its wakes kept in the daemon's
+`unowned` inbox, each with its `artifactId`, and nothing hands them to anyone yet. When a session becomes its owner (it
+calls `adopt`, it writes the artifact through the tools, or the person picks it in the Ask pane: `artifacts.assign`),
+that artifact's wakes move to the session's inbox and go the ways above, once. Each gets a first line, starting
+`[Open Artifact] `, that says why the session has it: the person made the artifact, the person picked this session, or
+the session that made it is no longer its owner; the first two tell it to call `adopt` for the type's instructions
+unless it just did. The same line says when the message was sent (`It was sent at 2026-11-24 11:40 UTC.`, with how long
+ago once that is an hour or more), or that this is not known, so the session checks that an old request still stands.
+The text is stored without that line, since who gets it is known only then. However many wait, all of them move: the
+per-minute wake limit and the merge window apply to new wakes only.
 
 ## The payload
 
@@ -103,6 +112,15 @@ The `wake` callback answers with a status, or `{ status, session }`:
 
 A callback that throws or takes longer than `wakeTimeoutMs` (default 25 seconds) answers `failed`. The daemon itself
 waits 30 seconds for an adapter's answer.
+
+`session.attach` takes the session's inbox out of the daemon: the answer's `inbox` is now yours. When you attach, the
+kit hands each wake in it to your callback and returns what you did not take. When the kit attaches again by itself
+(after a reconnect, a daemon restart or upgrade) there is no caller to return it to, so it puts what your callback
+turned down back in the session's inbox with `inbox.return` (feature `inbox.return`): it waits there on disk, ahead of
+what came since, and the session's next tool call (`messages`), `ArtifactComments wait` or attach has it. Against a
+daemon without the feature the kit keeps it and adds it to the session's next `call()` (or answers a wait with it),
+or the next `attach()` returns it. You need not attach again to collect it. An adapter that speaks the protocol itself
+calls `inbox.return` the same way for what it took and could not hand on.
 
 `{ status, session: 'other-id' }` says another of your sessions took it, for example a sub-agent's thread that ended and
 handed the message to its coordinator. That session becomes the artifact's owner (feature `wake.session`), so later

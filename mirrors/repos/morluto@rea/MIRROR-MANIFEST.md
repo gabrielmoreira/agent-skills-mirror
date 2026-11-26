@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `morluto/rea` — 26 default patterns, 45 followed patterns, 172 file(s) materialized.
+Mirror of `morluto/rea` — 26 default patterns, 45 followed patterns, 171 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `morluto/rea` — 26 default patterns, 45 followed patterns, 172 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 45 |
-| Files         | 172 |
+| Files         | 171 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -211,70 +211,69 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 106 | ✓ | [`tests/fixtures/native-macos/archive-xml-encoding/README.md`](tests/fixtures/native-macos/archive-xml-encoding/README.md) |
 | 107 | ✓ | [`tests/fixtures/native-macos/dyld-inventory/README.md`](tests/fixtures/native-macos/dyld-inventory/README.md) |
 | 108 | ✓ | [`tests/fixtures/native-macos/lipo-same-cpu/README.md`](tests/fixtures/native-macos/lipo-same-cpu/README.md) |
-| 109 | ✓ | [`tests/fixtures/native-macos/load-command-text-values/README.md`](tests/fixtures/native-macos/load-command-text-values/README.md) |
-| 110 | ✓ | [`tests/fixtures/nativeaot-producer/README.md`](tests/fixtures/nativeaot-producer/README.md) |
-| 111 | ✓ | [`tests/fixtures/openapi/README.md`](tests/fixtures/openapi/README.md) |
-| 112 | ✓ | [`tests/fixtures/pcap/README.md`](tests/fixtures/pcap/README.md) |
-| 113 | ✓ | [`tests/fixtures/pe-icon-producer/README.md`](tests/fixtures/pe-icon-producer/README.md) |
-| 114 | ✓ | [`tests/fixtures/playwright-trace/README.md`](tests/fixtures/playwright-trace/README.md) |
-| 115 | ✓ | [`tests/fixtures/protobuf-scalars/README.md`](tests/fixtures/protobuf-scalars/README.md) |
-| 116 | ✓ | [`tests/fixtures/riscv-initializers/README.md`](tests/fixtures/riscv-initializers/README.md) |
-| 117 | ✓ | [`tests/fixtures/safetensors-producer/README.md`](tests/fixtures/safetensors-producer/README.md) |
-| 118 | ✓ | [`tests/fixtures/wasm/README.md`](tests/fixtures/wasm/README.md) |
-| 119 | ✓ | [`tests/support/analysis-efficiency/README.md`](tests/support/analysis-efficiency/README.md) |
-| 120 | ✓ | [`third_party/pwndbg/README.md`](third_party/pwndbg/README.md) |
-| 121 | ✓ | [`third_party/pwntools/README.md`](third_party/pwntools/README.md) |
-| 122 | ✓ | [`third_party/README.md`](third_party/README.md) |
-| 123 | ✓ | [`third_party/web-network-captures/README.md`](third_party/web-network-captures/README.md) |
-| 124 | ✓ | [`website/AGENTS.md`](website/AGENTS.md) |
-| 125 | ✓ | [`website/figures.md`](website/figures.md) |
-| 126 | ✓ | [`website/README.md`](website/README.md) |
-| 127 | ✓ | [`website/style-guide.md`](website/style-guide.md) |
-| 128 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 129 | → | [`DISCLAIMER.md`](DISCLAIMER.md) |
-| 130 | → | [`docs/development/documentation.md`](docs/development/documentation.md) |
-| 131 | → | [`docs/development/releasing.md`](docs/development/releasing.md) |
-| 132 | → | [`docs/development/testing.md`](docs/development/testing.md) |
-| 133 | → | [`docs/development/tool-design.md`](docs/development/tool-design.md) |
-| 134 | → | [`docs/getting-started/cli.md`](docs/getting-started/cli.md) |
-| 135 | → | [`docs/getting-started/installation.md`](docs/getting-started/installation.md) |
-| 136 | → | [`docs/getting-started/mcp-prompts.md`](docs/getting-started/mcp-prompts.md) |
-| 137 | → | [`docs/providers/ida-provider.md`](docs/providers/ida-provider.md) |
-| 138 | → | [`docs/README.md`](docs/README.md) |
-| 139 | → | [`docs/readme/README_ar.md`](docs/readme/README_ar.md) |
-| 140 | → | [`docs/readme/README_bg.md`](docs/readme/README_bg.md) |
-| 141 | → | [`docs/readme/README_de.md`](docs/readme/README_de.md) |
-| 142 | → | [`docs/readme/README_el.md`](docs/readme/README_el.md) |
-| 143 | → | [`docs/readme/README_es.md`](docs/readme/README_es.md) |
-| 144 | → | [`docs/readme/README_fa.md`](docs/readme/README_fa.md) |
-| 145 | → | [`docs/readme/README_fr.md`](docs/readme/README_fr.md) |
-| 146 | → | [`docs/readme/README_id.md`](docs/readme/README_id.md) |
-| 147 | → | [`docs/readme/README_it.md`](docs/readme/README_it.md) |
-| 148 | → | [`docs/readme/README_ja.md`](docs/readme/README_ja.md) |
-| 149 | → | [`docs/readme/README_ko.md`](docs/readme/README_ko.md) |
-| 150 | → | [`docs/readme/README_ml.md`](docs/readme/README_ml.md) |
-| 151 | → | [`docs/readme/README_pl.md`](docs/readme/README_pl.md) |
-| 152 | → | [`docs/readme/README_pt-BR.md`](docs/readme/README_pt-BR.md) |
-| 153 | → | [`docs/readme/README_ro.md`](docs/readme/README_ro.md) |
-| 154 | → | [`docs/readme/README_ru.md`](docs/readme/README_ru.md) |
-| 155 | → | [`docs/readme/README_th.md`](docs/readme/README_th.md) |
-| 156 | → | [`docs/readme/README_tr.md`](docs/readme/README_tr.md) |
-| 157 | → | [`docs/readme/README_uk.md`](docs/readme/README_uk.md) |
-| 158 | → | [`docs/readme/README_ur-Latn.md`](docs/readme/README_ur-Latn.md) |
-| 159 | → | [`docs/readme/README_vi.md`](docs/readme/README_vi.md) |
-| 160 | → | [`docs/readme/README_zh-TW.md`](docs/readme/README_zh-TW.md) |
-| 161 | → | [`docs/readme/README_zh.md`](docs/readme/README_zh.md) |
-| 162 | → | [`docs/reference/limits-and-recovery.md`](docs/reference/limits-and-recovery.md) |
-| 163 | → | [`docs/reference/mcp-contracts.md`](docs/reference/mcp-contracts.md) |
-| 164 | → | [`docs/reference/supported-targets.md`](docs/reference/supported-targets.md) |
-| 165 | → | [`licenses/README.md`](licenses/README.md) |
-| 166 | → | [`README.md`](README.md) |
-| 167 | → | [`SECURITY.md`](SECURITY.md) |
-| 168 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
-| 169 | → | [`third_party/evmole/README.md`](third_party/evmole/README.md) |
-| 170 | → | [`third_party/pwndbg/LICENSE.md`](third_party/pwndbg/LICENSE.md) |
-| 171 | → | [`third_party/wabt/README.md`](third_party/wabt/README.md) |
-| 172 | → | [`website/locales/README.md`](website/locales/README.md) |
+| 109 | ✓ | [`tests/fixtures/nativeaot-producer/README.md`](tests/fixtures/nativeaot-producer/README.md) |
+| 110 | ✓ | [`tests/fixtures/openapi/README.md`](tests/fixtures/openapi/README.md) |
+| 111 | ✓ | [`tests/fixtures/pcap/README.md`](tests/fixtures/pcap/README.md) |
+| 112 | ✓ | [`tests/fixtures/pe-icon-producer/README.md`](tests/fixtures/pe-icon-producer/README.md) |
+| 113 | ✓ | [`tests/fixtures/playwright-trace/README.md`](tests/fixtures/playwright-trace/README.md) |
+| 114 | ✓ | [`tests/fixtures/protobuf-scalars/README.md`](tests/fixtures/protobuf-scalars/README.md) |
+| 115 | ✓ | [`tests/fixtures/riscv-initializers/README.md`](tests/fixtures/riscv-initializers/README.md) |
+| 116 | ✓ | [`tests/fixtures/safetensors-producer/README.md`](tests/fixtures/safetensors-producer/README.md) |
+| 117 | ✓ | [`tests/fixtures/wasm/README.md`](tests/fixtures/wasm/README.md) |
+| 118 | ✓ | [`tests/support/analysis-efficiency/README.md`](tests/support/analysis-efficiency/README.md) |
+| 119 | ✓ | [`third_party/pwndbg/README.md`](third_party/pwndbg/README.md) |
+| 120 | ✓ | [`third_party/pwntools/README.md`](third_party/pwntools/README.md) |
+| 121 | ✓ | [`third_party/README.md`](third_party/README.md) |
+| 122 | ✓ | [`third_party/web-network-captures/README.md`](third_party/web-network-captures/README.md) |
+| 123 | ✓ | [`website/AGENTS.md`](website/AGENTS.md) |
+| 124 | ✓ | [`website/figures.md`](website/figures.md) |
+| 125 | ✓ | [`website/README.md`](website/README.md) |
+| 126 | ✓ | [`website/style-guide.md`](website/style-guide.md) |
+| 127 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 128 | → | [`DISCLAIMER.md`](DISCLAIMER.md) |
+| 129 | → | [`docs/development/documentation.md`](docs/development/documentation.md) |
+| 130 | → | [`docs/development/releasing.md`](docs/development/releasing.md) |
+| 131 | → | [`docs/development/testing.md`](docs/development/testing.md) |
+| 132 | → | [`docs/development/tool-design.md`](docs/development/tool-design.md) |
+| 133 | → | [`docs/getting-started/cli.md`](docs/getting-started/cli.md) |
+| 134 | → | [`docs/getting-started/installation.md`](docs/getting-started/installation.md) |
+| 135 | → | [`docs/getting-started/mcp-prompts.md`](docs/getting-started/mcp-prompts.md) |
+| 136 | → | [`docs/providers/ida-provider.md`](docs/providers/ida-provider.md) |
+| 137 | → | [`docs/README.md`](docs/README.md) |
+| 138 | → | [`docs/readme/README_ar.md`](docs/readme/README_ar.md) |
+| 139 | → | [`docs/readme/README_bg.md`](docs/readme/README_bg.md) |
+| 140 | → | [`docs/readme/README_de.md`](docs/readme/README_de.md) |
+| 141 | → | [`docs/readme/README_el.md`](docs/readme/README_el.md) |
+| 142 | → | [`docs/readme/README_es.md`](docs/readme/README_es.md) |
+| 143 | → | [`docs/readme/README_fa.md`](docs/readme/README_fa.md) |
+| 144 | → | [`docs/readme/README_fr.md`](docs/readme/README_fr.md) |
+| 145 | → | [`docs/readme/README_id.md`](docs/readme/README_id.md) |
+| 146 | → | [`docs/readme/README_it.md`](docs/readme/README_it.md) |
+| 147 | → | [`docs/readme/README_ja.md`](docs/readme/README_ja.md) |
+| 148 | → | [`docs/readme/README_ko.md`](docs/readme/README_ko.md) |
+| 149 | → | [`docs/readme/README_ml.md`](docs/readme/README_ml.md) |
+| 150 | → | [`docs/readme/README_pl.md`](docs/readme/README_pl.md) |
+| 151 | → | [`docs/readme/README_pt-BR.md`](docs/readme/README_pt-BR.md) |
+| 152 | → | [`docs/readme/README_ro.md`](docs/readme/README_ro.md) |
+| 153 | → | [`docs/readme/README_ru.md`](docs/readme/README_ru.md) |
+| 154 | → | [`docs/readme/README_th.md`](docs/readme/README_th.md) |
+| 155 | → | [`docs/readme/README_tr.md`](docs/readme/README_tr.md) |
+| 156 | → | [`docs/readme/README_uk.md`](docs/readme/README_uk.md) |
+| 157 | → | [`docs/readme/README_ur-Latn.md`](docs/readme/README_ur-Latn.md) |
+| 158 | → | [`docs/readme/README_vi.md`](docs/readme/README_vi.md) |
+| 159 | → | [`docs/readme/README_zh-TW.md`](docs/readme/README_zh-TW.md) |
+| 160 | → | [`docs/readme/README_zh.md`](docs/readme/README_zh.md) |
+| 161 | → | [`docs/reference/limits-and-recovery.md`](docs/reference/limits-and-recovery.md) |
+| 162 | → | [`docs/reference/mcp-contracts.md`](docs/reference/mcp-contracts.md) |
+| 163 | → | [`docs/reference/supported-targets.md`](docs/reference/supported-targets.md) |
+| 164 | → | [`licenses/README.md`](licenses/README.md) |
+| 165 | → | [`README.md`](README.md) |
+| 166 | → | [`SECURITY.md`](SECURITY.md) |
+| 167 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 168 | → | [`third_party/evmole/README.md`](third_party/evmole/README.md) |
+| 169 | → | [`third_party/pwndbg/LICENSE.md`](third_party/pwndbg/LICENSE.md) |
+| 170 | → | [`third_party/wabt/README.md`](third_party/wabt/README.md) |
+| 171 | → | [`website/locales/README.md`](website/locales/README.md) |
 
 ---
 

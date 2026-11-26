@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `elementalsouls/Claude-BugHunter` — 26 default patterns, 0 followed patterns, 109 file(s) materialized.
+Mirror of `elementalsouls/Claude-BugHunter` — 26 default patterns, 0 followed patterns, 110 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `elementalsouls/Claude-BugHunter` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 109 |
+| Files         | 110 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -161,13 +161,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 100 | ✓ | [`skills/recon-scope-triage/SKILL.md`](skills/recon-scope-triage/SKILL.md) |
 | 101 | ✓ | [`skills/redteam-mindset/SKILL.md`](skills/redteam-mindset/SKILL.md) |
 | 102 | ✓ | [`skills/redteam-report-template/SKILL.md`](skills/redteam-report-template/SKILL.md) |
-| 103 | ✓ | [`skills/report-writing/SKILL.md`](skills/report-writing/SKILL.md) |
-| 104 | ✓ | [`skills/security-arsenal/SKILL.md`](skills/security-arsenal/SKILL.md) |
-| 105 | ✓ | [`skills/supply-chain-attack-recon/SKILL.md`](skills/supply-chain-attack-recon/SKILL.md) |
-| 106 | ✓ | [`skills/triage-validation/SKILL.md`](skills/triage-validation/SKILL.md) |
-| 107 | ✓ | [`skills/vmware-vcenter-attack/SKILL.md`](skills/vmware-vcenter-attack/SKILL.md) |
-| 108 | ✓ | [`skills/web2-recon/SKILL.md`](skills/web2-recon/SKILL.md) |
-| 109 | ✓ | [`skills/web3-audit/SKILL.md`](skills/web3-audit/SKILL.md) |
+| 103 | ✓ | [`skills/regression-hunting/SKILL.md`](skills/regression-hunting/SKILL.md) |
+| 104 | ✓ | [`skills/report-writing/SKILL.md`](skills/report-writing/SKILL.md) |
+| 105 | ✓ | [`skills/security-arsenal/SKILL.md`](skills/security-arsenal/SKILL.md) |
+| 106 | ✓ | [`skills/supply-chain-attack-recon/SKILL.md`](skills/supply-chain-attack-recon/SKILL.md) |
+| 107 | ✓ | [`skills/triage-validation/SKILL.md`](skills/triage-validation/SKILL.md) |
+| 108 | ✓ | [`skills/vmware-vcenter-attack/SKILL.md`](skills/vmware-vcenter-attack/SKILL.md) |
+| 109 | ✓ | [`skills/web2-recon/SKILL.md`](skills/web2-recon/SKILL.md) |
+| 110 | ✓ | [`skills/web3-audit/SKILL.md`](skills/web3-audit/SKILL.md) |
 
 ---
 

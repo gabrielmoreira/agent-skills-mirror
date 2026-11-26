@@ -172,7 +172,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 111 | ✓ | [`.agents/skills/speculative-naming/SKILL.md`](.agents/skills/speculative-naming/SKILL.md) |
 | 112 | ✓ | [`.agents/skills/write-sglang-test/SKILL.md`](.agents/skills/write-sglang-test/SKILL.md) |
 | 113 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 114 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-add-model/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-add-model/SKILL.md) |
+| 114 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md) |
 | 115 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md) |
 | 116 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md) |
 | 117 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md) |

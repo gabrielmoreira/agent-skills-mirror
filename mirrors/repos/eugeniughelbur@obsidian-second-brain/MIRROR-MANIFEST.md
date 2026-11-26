@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `eugeniughelbur/obsidian-second-brain` — 26 default patterns, 1 followed patterns, 4 file(s) materialized.
+Mirror of `eugeniughelbur/obsidian-second-brain` — 26 default patterns, 1 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `eugeniughelbur/obsidian-second-brain` — 26 default patterns, 1 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 4 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,9 +60,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
-| 4 | → | [`references/ai-first-rules.md`](references/ai-first-rules.md) |
+| 2 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
+| 3 | ✓ | [`llms.txt`](llms.txt) |
+| 4 | ✓ | [`SKILL.md`](SKILL.md) |
+| 5 | → | [`references/ai-first-rules.md`](references/ai-first-rules.md) |
 
 ---
 

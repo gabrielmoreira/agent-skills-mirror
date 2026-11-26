@@ -2,7 +2,7 @@
 repo: elizaOS/eliza
 repoUrl: https://github.com/elizaOS/eliza.git
 refType: branch
-ref: main
+ref: develop
 ---
 
 # Mirror Manifest
@@ -15,7 +15,7 @@ Mirror of `elizaOS/eliza` — 26 default patterns, 4 followed patterns, 44 file(
 |---------------|-------|
 | Repo          | `elizaOS/eliza` |
 | Ref Type      | `branch` |
-| Ref           | `main` |
+| Ref           | `develop` |
 | Default pats  | 26 |
 | Followed pats | 4 |
 | Files         | 44 |

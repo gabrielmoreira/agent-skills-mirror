@@ -61,7 +61,7 @@ Mirror of `xerrors/Yuxi` — 26 default patterns, 12 followed patterns, 30 file(
 - `docs/advanced/abridge.md`
 - `docs/advanced/deployment.md`
 - `docs/mechanisms/mcp.md`
-- `docs/develop-guides/decisions/proposed/2026-09-30-agent-view-frontend-refactor.md`
+- `docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`
 - `docs/agents/session-cooperation.md`
 
 ## File Index
@@ -78,12 +78,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md) |
 | 7 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md) |
 | 8 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/mysql-reporter/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/mysql-reporter/SKILL.md) |
-| 9 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 10 | ✓ | [`docs/advanced/document-processing.md`](docs/advanced/document-processing.md) |
-| 11 | ✓ | [`docs/advanced/sandbox-operations.md`](docs/advanced/sandbox-operations.md) |
-| 12 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 13 | ✓ | [`docs/agents/agents-config.md`](docs/agents/agents-config.md) |
-| 14 | ✓ | [`docs/develop-guides/changelog.md`](docs/develop-guides/changelog.md) |
+| 9 | ✓ | [`docs/advanced/document-processing.md`](docs/advanced/document-processing.md) |
+| 10 | ✓ | [`docs/advanced/sandbox-operations.md`](docs/advanced/sandbox-operations.md) |
+| 11 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 12 | ✓ | [`docs/agents/agents-config.md`](docs/agents/agents-config.md) |
+| 13 | ✓ | [`docs/develop-guides/changelog.md`](docs/develop-guides/changelog.md) |
+| 14 | ✓ | [`docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md`](docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md) |
 | 15 | ✓ | [`docs/develop-guides/design.md`](docs/develop-guides/design.md) |
 | 16 | ✓ | [`docs/develop-guides/documentation-guidelines.md`](docs/develop-guides/documentation-guidelines.md) |
 | 17 | ✓ | [`docs/develop-guides/roadmap.md`](docs/develop-guides/roadmap.md) |
@@ -93,7 +93,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | → | [`docs/advanced/deployment.md`](docs/advanced/deployment.md) |
 | 22 | → | [`docs/agents/session-cooperation.md`](docs/agents/session-cooperation.md) |
 | 23 | → | [`docs/develop-guides/contributing.md`](docs/develop-guides/contributing.md) |
-| 24 | → | [`docs/develop-guides/decisions/proposed/2026-09-30-agent-view-frontend-refactor.md`](docs/develop-guides/decisions/proposed/2026-09-30-agent-view-frontend-refactor.md) |
+| 24 | → | [`docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`](docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md) |
 | 25 | → | [`docs/develop-guides/decisions/README.md`](docs/develop-guides/decisions/README.md) |
 | 26 | → | [`docs/develop-guides/engineering-trust.md`](docs/develop-guides/engineering-trust.md) |
 | 27 | → | [`docs/develop-guides/parallel-worktree-environments.md`](docs/develop-guides/parallel-worktree-environments.md) |

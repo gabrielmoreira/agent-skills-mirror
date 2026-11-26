@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 275 file(s) materialized.
+Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 276 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 275 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 275 |
+| Files         | 276 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -332,21 +332,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 258 | ✓ | [`tools/icu/README.md`](tools/icu/README.md) |
 | 259 | ✓ | [`tools/inspector_protocol/README.md`](tools/inspector_protocol/README.md) |
 | 260 | ✓ | [`tools/pgo/README.md`](tools/pgo/README.md) |
-| 261 | ✓ | [`tools/snapshot/README.md`](tools/snapshot/README.md) |
-| 262 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
-| 263 | → | [`BUILDING.md`](BUILDING.md) |
-| 264 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 265 | → | [`doc/api/ffi.md`](doc/api/ffi.md) |
-| 266 | → | [`doc/api/intl.md`](doc/api/intl.md) |
-| 267 | → | [`doc/contributing/ai-guidelines.md`](doc/contributing/ai-guidelines.md) |
-| 268 | → | [`doc/contributing/building-node-with-ninja.md`](doc/contributing/building-node-with-ninja.md) |
-| 269 | → | [`doc/contributing/collaborator-guide.md`](doc/contributing/collaborator-guide.md) |
-| 270 | → | [`doc/contributing/offboarding.md`](doc/contributing/offboarding.md) |
-| 271 | → | [`doc/contributing/security-release-process.md`](doc/contributing/security-release-process.md) |
-| 272 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
-| 273 | → | [`onboarding.md`](onboarding.md) |
-| 274 | → | [`README.md`](README.md) |
-| 275 | → | [`SECURITY.md`](SECURITY.md) |
+| 261 | ✓ | [`tools/sbom/README.md`](tools/sbom/README.md) |
+| 262 | ✓ | [`tools/snapshot/README.md`](tools/snapshot/README.md) |
+| 263 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
+| 264 | → | [`BUILDING.md`](BUILDING.md) |
+| 265 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 266 | → | [`doc/api/ffi.md`](doc/api/ffi.md) |
+| 267 | → | [`doc/api/intl.md`](doc/api/intl.md) |
+| 268 | → | [`doc/contributing/ai-guidelines.md`](doc/contributing/ai-guidelines.md) |
+| 269 | → | [`doc/contributing/building-node-with-ninja.md`](doc/contributing/building-node-with-ninja.md) |
+| 270 | → | [`doc/contributing/collaborator-guide.md`](doc/contributing/collaborator-guide.md) |
+| 271 | → | [`doc/contributing/offboarding.md`](doc/contributing/offboarding.md) |
+| 272 | → | [`doc/contributing/security-release-process.md`](doc/contributing/security-release-process.md) |
+| 273 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
+| 274 | → | [`onboarding.md`](onboarding.md) |
+| 275 | → | [`README.md`](README.md) |
+| 276 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

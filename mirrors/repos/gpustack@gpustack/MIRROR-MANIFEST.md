@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `gpustack/gpustack` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `gpustack/gpustack` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `gpustack/gpustack` — 26 default patterns, 0 followed patterns, 3 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 3 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,6 +62,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`skills/gpustack-model-management/references/api.md`](skills/gpustack-model-management/references/api.md) |
+| 5 | ✓ | [`skills/gpustack-model-management/references/gotchas.md`](skills/gpustack-model-management/references/gotchas.md) |
+| 6 | ✓ | [`skills/gpustack-model-management/references/openclaw.md`](skills/gpustack-model-management/references/openclaw.md) |
+| 7 | ✓ | [`skills/gpustack-model-management/SKILL.md`](skills/gpustack-model-management/SKILL.md) |
 
 ---
 

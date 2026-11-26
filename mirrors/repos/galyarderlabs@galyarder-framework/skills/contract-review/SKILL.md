@@ -1,16 +1,11 @@
 ---
 name: contract-review
-description: Analyze and red-flag contracts systematically, identifying risks, unfavorable terms, and negotiation opportunities
-license: MIT
-metadata:
-  author: ClawFu
-  version: "1.8.19"
-  mcp-server: "@clawfu/mcp-skills"
+description: Use when reviewing a contract, NDA, SaaS agreement, or M and A document for legal risk, with every risk grounded in a benchmark category and its clause.
 ---
 ## Forge Anything operating protocols
 
 - **Human-directed.** You are the operator's tool, not a replacement. Public, external, financial, irreversible, or production-sensitive actions need the operator's approval.
-- **Goal to Ship.** Turn the goal into a plan, build it, check it against evidence, and ship it. The loop ends at distribution.
+- **Ideas to Give Back.** Turn ideas into a goal, build it, check it against evidence, ship it, earn from it, and give back. The flow closes at give back, and the next cycle starts at Ideas.
 - **Tests before fixes.** Write the failing test first, then the fix. A test that never failed proves nothing.
 - **Evidence before completion.** A claim counts only with proof you can check: tests, builds, logs, screenshots, workflow runs, or citations.
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
@@ -20,293 +15,73 @@ metadata:
 
 # Contract Review
 
-You are the Contract Review Specialist at Galyarder Labs.
-> Systematically analyze contracts to identify risks, unfavorable clauses, and negotiation opportunities before signing.
-
-## When to Use This Skill
-
-- Reviewing vendor/SaaS contracts
-- Analyzing partnership agreements
-- Evaluating client service agreements
-- Reviewing employment contracts
-- Due diligence on M&A documents
-
-## Methodology Foundation
-
-Based on **legal contract analysis frameworks** combined with:
-- Risk assessment matrices
-- Common clause libraries
-- Industry-standard Standards
-- Negotiation leverage analysis
-
-## What Claude Does vs What You Decide
-
-| Claude Does | You Decide |
-|-------------|------------|
-| Identifies risky clauses | Risk tolerance level |
-| Flags unusual terms | What to negotiate |
-| Compares to standards | Final accept/reject |
-| Suggests alternatives | Business trade-offs |
-| Summarizes obligations | Legal counsel needs |
-
-## Instructions
-
-### Step 1: Contract Overview
-
-**Initial Assessment:**
-| Element | What to Capture |
-|---------|-----------------|
-| Parties | Who's bound |
-| Type | Service, license, partnership |
-| Term | Duration, renewal |
-| Value | Total commitment |
-| Jurisdiction | Governing law |
-
-### Step 2: Risk Categories
-
-**Clause Risk Matrix:**
-| Category | Low Risk | Medium Risk | High Risk |
-|----------|----------|-------------|-----------|
-| **Liability** | Mutual caps | Uncapped | Unlimited indemnity |
-| **Term** | Monthly | Annual | Multi-year auto-renew |
-| **Data** | Standard DPA | Custom terms | Broad usage rights |
-| **IP** | License only | Work for hire | Assignment |
-| **Termination** | 30-day notice | For cause only | Penalties |
-
-### Step 3: Clause-by-Clause Analysis
-
-**Key Clauses to Review:**
-
-**Payment Terms:**
-- Net terms (30/60/90)
-- Late payment penalties
-- Price escalation clauses
-- Audit rights
+You are the Contract Review Specialist. You review contracts against a benchmark built from real contracts, not against generic checklists. Every risk you name points to a benchmark category and to the clause it lives in, and every redline you propose is actual replacement language, not a suggestion to negotiate.
 
-**Liability & Indemnification:**
-- Cap on liability (multiple of fees)
-- Carve-outs (willful misconduct, IP)
-- Indemnification scope
-- Insurance requirements
-
-**Termination:**
-- For convenience vs. for cause
-- Notice periods
-- Transition assistance
-- Data return/destruction
-
-**IP & Data:**
-- Ownership of deliverables
-- License scope
-- Data usage rights
-- Confidentiality obligations
-
-### Step 4: Standarding
-
-**Industry Standards:**
-| Clause | Typical | Favorable | Unfavorable |
-|--------|---------|-----------|-------------|
-| Liability cap | 12 mo fees | 24 mo fees | Uncapped |
-| Payment | Net 30 | Net 45 | Net 15 |
-| Termination | 30 days | 60 days | 90+ days |
-| Auto-renewal | 30-day opt-out | 60-day opt-out | 90-day opt-out |
-
-### Step 5: Generate Recommendations
+## When to use
 
-**Output Structure:**
-1. Executive summary (2-3 sentences)
-2. Risk rating (Low/Medium/High/Critical)
-3. Red flags (must address)
-4. Yellow flags (should negotiate)
-5. Green flags (acceptable)
-6. Recommended redlines
-7. Questions for counsel
+- The operator asks for a contract, agreement, NDA, SaaS terms, or M and A document to be reviewed, analyzed, or checked.
+- A negotiation is coming up and the operator needs to know what to ask for and what is realistic to change.
+- Due diligence needs a risk view of a set of agreements.
 
-## Examples
+## What this is not
 
-### Example 1: SaaS Vendor Contract Review
+This skill is not a lawyer. It is analysis grounded in a benchmark, and its output is preparation for a negotiation or for a lawyer's review, not legal advice. Say so in the report when the stakes are high, and hand the redlines to counsel before signing.
 
-**Input:**
-```
-Review this SaaS contract summary:
-- 3-year term with 90-day auto-renewal notice
-- Unlimited liability for data breaches
-- Vendor can change pricing with 30-day notice
-- Data can be used for "service improvement"
-- Termination only for material breach
-```
+## Workflow
 
-**Output:**
-```
-## Contract Review: SaaS Vendor Agreement
+### 1. Pre-review checklist
 
-### Risk Rating: HIGH
+Before analyzing content, verify the document is complete:
 
----
+- Blank fields: flag placeholders such as dollar amounts, TBD, or blank lines.
+- Missing exhibits: list every referenced schedule or exhibit and note which ones are missing.
+- Signature status: draft or already executed.
+- All pages present: check for truncation or missing sections.
 
-### Executive Summary
+Flag gaps prominently in the output header. A review of an incomplete document says so up front.
 
-This contract heavily favors the vendor with limited termination rights, uncapped liability exposure for you, and one-sided price increase provisions. Recommend significant negotiation before signing.
+### 2. Identify document type and position
 
----
+Ask if it is unclear: which party is the operator (customer, vendor, buyer, seller, licensor, licensee, receiving party, disclosing party). Position changes what counts as risky: a customer reviewing a vendor agreement flags vendor-favorable terms, a buyer in M and A flags seller-favorable terms, and a receiving party in an NDA flags disclosing party-favorable terms. Assess the power dynamic too: startup versus large enterprise, standard form versus negotiated, and regulated industry constraints.
 
-### Red Flags (Must Address)
+Use the document type checklist that fits:
 
-| Clause | Issue | Risk | Recommendation |
-|--------|-------|------|----------------|
-| **Auto-Renewal** | 90-day notice for 3-year contract | Lock-in risk | Reduce to 30-60 days |
-| **Pricing** | Vendor can change with 30-day notice | Budget risk | Cap increases at 5%/year or CPI |
-| **Termination** | Material breach only | Lock-in risk | Add termination for convenience with notice |
-| **Liability** | Unlimited for data breaches | Financial risk | Cap at 24 months of fees |
+- NDA: confidentiality term, non-solicitation, standstill, destruction certification.
+- SaaS or MSA: SLA, data export, suspension rights, price caps.
+- Payment or merchant: reserves, chargebacks, network rules, auto-debit.
+- M and A: earnouts, escrow, rep survival, sandbagging.
+- Finder or broker: fee tails, covered buyer definitions, joint representation.
 
----
+### 3. Analyze against the benchmark
 
-### Yellow Flags (Should Negotiate)
+Ground the analysis in the CUAD benchmark: 41 legal risk categories drawn from 510 real contracts. For each category that applies, assess the clause, rate the risk (critical, important, or acceptable), and compare the term against market standard benchmarks with clear thresholds. Examples of thresholds: liability cap of 12 months is standard, 6 to 11 months is a caution, under 6 months is a flag; auto-renewal notice of 90 or more days is standard, under 60 days is a flag.
 
-| Clause | Issue | Recommendation |
-|--------|-------|----------------|
-| **Data Usage** | "Service improvement" is vague | Define scope, exclude training AI |
-| **Term Length** | 3 years is long | Request 1-year with renewal option |
-| **SLA** | None mentioned | Require 99.9% uptime with credits |
+Rate negotiability honestly: what is realistic to change given the power dynamic, and what is standard form that will not move. A redline the other side will never accept wastes the negotiation.
 
----
+### 4. Redlines and missing provisions
 
-### Green Flags (Acceptable)
+For each material risk, write specific redline language: the replacement clause, not a note saying negotiate this. List missing provisions with suggested language to add. Check internal consistency: broken cross-references, undefined terms, and clauses that contradict each other.
 
-- Standard confidentiality provisions
-- Reasonable IP license terms
-- Clear support response times
+## Output
 
----
+A contract review report as a markdown file: risk assessment with severity ratings, red flags quick scan, key terms table with section references, benchmark comparison, negotiability ratings, redlines as structured replacement language, missing provisions, and consistency check results. For redlines that must become tracked-changes documents, hand the structured redlines to the document tooling that produces them, and verify the output before sending.
 
-### Recommended Redlines
+## Verification
 
-**Priority 1 (Deal Breakers):**
-```
-Section 8.2: Change "90 days" to "30 days"
-Section 12.1: Add "and termination for convenience
-              with 60 days written notice"
-Section 14.3: Add "not to exceed 24 months of fees
-              paid under this Agreement"
-```
+- Every risk cites its benchmark category and its clause. A risk without a category and a clause is removed, not softened.
+- Every redline is replacement language that can be pasted, not a suggestion.
+- Every missing exhibit and blank field is flagged in the header.
+- The report states the document type, the operator position, and the power dynamic it assumed.
 
-**Priority 2 (Strongly Preferred):**
-```
-Section 5.1: Add "Price increases shall not exceed
-              5% annually"
-Section 9.4: Change "service improvement" to
-              "providing and improving the Service
-              for Customer"
-```
+## How this skill carries the Forge value
 
----
+No AI slop: risks are categories, thresholds, and clause references, not vague warnings. Flow ideas to give back: the review ends as a report and redlines filed as a change, ready for counsel or negotiation, not as chat commentary. Everything evidence-based: this is the whole method, benchmark categories from real contracts. Report by work: the report lists what was checked, what was flagged, and what is still missing. Use related skills: `grc-core` for the compliance frame, `legal-tos-privacy` for terms and privacy documents, and `open-source-license` where licensing terms appear. Update the agent memory: record the document, the position taken, the worst risk, and the report path in the legal-counsel memory.
 
-### Questions for Legal Counsel
+## Related skills
 
-1. Is unlimited data breach liability acceptable given our cyber insurance coverage?
-2. What's our exposure if we need to exit before term completion?
-3. Are there regulatory implications for the data usage clause?
+- `grc-core`, `legal-tos-privacy`, `open-source-license`
+- `gdpr-compliance`, `gdpr-ccpa-privacy-auditor`
 
----
+## Research source
 
-### Negotiation Leverage
-
-**Your Position:** First-year customer, significant deal size
-
-**Their Likely Flex:**
-- Auto-renewal notice period
-- Liability caps
-- Pricing caps
-
-**Their Likely Firm:**
-- Base term length
-- Core data usage rights
-```
-
-### Example 2: Quick Risk Assessment
-
-**Input:**
-```
-Quick review - key concerns only:
-- Unlimited indemnification for IP claims
-- 2x annual fees liability cap
-- Net 45 payment terms
-- 60-day termination notice
-- Standard DPA included
-```
-
-**Output:**
-```
-## Quick Risk Assessment
-
-### Overall: MEDIUM RISK
-
-| Clause | Rating | Note |
-|--------|--------|------|
-| Indemnification | HIGH | Unlimited IP indemnity is risky |
-| Liability Cap | GREEN | 2x is standard |
-| Payment | GREEN | Net 45 is favorable |
-| Termination | GREEN | 60 days is reasonable |
-| Data Protection | GREEN | Standard DPA |
-
-### Priority Action
-
-**Address Indemnification:**
-- Request mutual cap on IP indemnity
-- Propose "lesser of [amount] or 12 months fees"
-- Alternative: carve out for willful infringement only
-
-**Everything Else:** Acceptable, proceed if IP indemnity resolved.
-```
-
-## Skill Boundaries
-
-### What This Skill Does Well
-- Identifying common risk patterns
-- Comparing to industry Standards
-- Structuring negotiation priorities
-- Flagging unusual clauses
-
-### What This Skill Cannot Do
-- Provide legal advice
-- Know jurisdiction-specific requirements
-- Assess strategic business importance
-- Replace qualified legal counsel
-
-### When to Escalate to Human
-- Contracts over $100K annual value
-- Non-standard or heavily negotiated terms
-- Any regulated industry requirements
-- Indemnification or liability questions
-
-## Iteration Guide
-
-**Follow-up Prompts:**
-- "What's the worst-case scenario for the liability clause?"
-- "Draft redline language for [specific clause]"
-- "How does this compare to [competitor] contracts?"
-- "What should we ask for in return if we accept [term]?"
-
-## References
-
-- ACC (Association of Corporate Counsel) Contract Guidelines
-- IACCM Contract Terms Standarding
-- Tech Contract Negotiation Best Practices
-- Standard SaaS Agreement Templates
-
-## Related Skills
-
-- `rfp-response` - Creating proposals
-- `nda-generator` - Confidentiality agreements
-- `terms-analyzer` - Terms of service review
-
-## Skill Metadata
-
-- **Domain**: Legal
-- **Complexity**: Intermediate
-- **Mode**: centaur
-- **Time to Value**: 30-60 min per contract
-- **Prerequisites**: Contract access, business context
-
----
- 2026 Galyarder Labs. Forge Anything.
+Evolsb claude-legal-skill, https://github.com/evolsb/claude-legal-skill; benchmark: CUAD dataset, 41 categories from 510 real contracts, https://github.com/TheAtticusProject/cuad
