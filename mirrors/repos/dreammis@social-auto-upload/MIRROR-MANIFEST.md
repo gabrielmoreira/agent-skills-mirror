@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dreammis/social-auto-upload` — 26 default patterns, 0 followed patterns, 60 file(s) materialized.
+Mirror of `dreammis/social-auto-upload` — 26 default patterns, 0 followed patterns, 64 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dreammis/social-auto-upload` — 26 default patterns, 0 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 60 |
+| Files         | 64 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -102,23 +102,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 41 | ✓ | [`skills/social-auto-upload/SKILL.md`](skills/social-auto-upload/SKILL.md) |
 | 42 | ✓ | [`skills/tencent-upload/SKILL.md`](skills/tencent-upload/SKILL.md) |
 | 43 | ✓ | [`skills/tiktok-upload/SKILL.md`](skills/tiktok-upload/SKILL.md) |
-| 44 | ✓ | [`skills/weibo-upload/SKILL.md`](skills/weibo-upload/SKILL.md) |
-| 45 | ✓ | [`skills/xiaohongshu-upload/references/cli-contract.md`](skills/xiaohongshu-upload/references/cli-contract.md) |
-| 46 | ✓ | [`skills/xiaohongshu-upload/references/runtime-requirements.md`](skills/xiaohongshu-upload/references/runtime-requirements.md) |
-| 47 | ✓ | [`skills/xiaohongshu-upload/references/troubleshooting.md`](skills/xiaohongshu-upload/references/troubleshooting.md) |
-| 48 | ✓ | [`skills/xiaohongshu-upload/scripts/examples/xiaohongshu_cli_template.py`](skills/xiaohongshu-upload/scripts/examples/xiaohongshu_cli_template.py) |
-| 49 | ✓ | [`skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.ps1`](skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.ps1) |
-| 50 | ✓ | [`skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.sh`](skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.sh) |
-| 51 | ✓ | [`skills/xiaohongshu-upload/SKILL.md`](skills/xiaohongshu-upload/SKILL.md) |
-| 52 | ✓ | [`skills/xueqiu-upload/scripts/examples/xueqiu_cli_template.py`](skills/xueqiu-upload/scripts/examples/xueqiu_cli_template.py) |
-| 53 | ✓ | [`skills/xueqiu-upload/scripts/examples/xueqiu_commands.ps1`](skills/xueqiu-upload/scripts/examples/xueqiu_commands.ps1) |
-| 54 | ✓ | [`skills/xueqiu-upload/scripts/examples/xueqiu_commands.sh`](skills/xueqiu-upload/scripts/examples/xueqiu_commands.sh) |
-| 55 | ✓ | [`skills/xueqiu-upload/SKILL.md`](skills/xueqiu-upload/SKILL.md) |
-| 56 | ✓ | [`skills/youtube-upload/SKILL.md`](skills/youtube-upload/SKILL.md) |
-| 57 | ✓ | [`skills/zhihu-upload/scripts/examples/zhihu_cli_template.py`](skills/zhihu-upload/scripts/examples/zhihu_cli_template.py) |
-| 58 | ✓ | [`skills/zhihu-upload/scripts/examples/zhihu_commands.ps1`](skills/zhihu-upload/scripts/examples/zhihu_commands.ps1) |
-| 59 | ✓ | [`skills/zhihu-upload/scripts/examples/zhihu_commands.sh`](skills/zhihu-upload/scripts/examples/zhihu_commands.sh) |
-| 60 | ✓ | [`skills/zhihu-upload/SKILL.md`](skills/zhihu-upload/SKILL.md) |
+| 44 | ✓ | [`skills/wechat-upload/scripts/examples/wechat_cli_template.py`](skills/wechat-upload/scripts/examples/wechat_cli_template.py) |
+| 45 | ✓ | [`skills/wechat-upload/scripts/examples/wechat_commands.ps1`](skills/wechat-upload/scripts/examples/wechat_commands.ps1) |
+| 46 | ✓ | [`skills/wechat-upload/scripts/examples/wechat_commands.sh`](skills/wechat-upload/scripts/examples/wechat_commands.sh) |
+| 47 | ✓ | [`skills/wechat-upload/SKILL.md`](skills/wechat-upload/SKILL.md) |
+| 48 | ✓ | [`skills/weibo-upload/SKILL.md`](skills/weibo-upload/SKILL.md) |
+| 49 | ✓ | [`skills/xiaohongshu-upload/references/cli-contract.md`](skills/xiaohongshu-upload/references/cli-contract.md) |
+| 50 | ✓ | [`skills/xiaohongshu-upload/references/runtime-requirements.md`](skills/xiaohongshu-upload/references/runtime-requirements.md) |
+| 51 | ✓ | [`skills/xiaohongshu-upload/references/troubleshooting.md`](skills/xiaohongshu-upload/references/troubleshooting.md) |
+| 52 | ✓ | [`skills/xiaohongshu-upload/scripts/examples/xiaohongshu_cli_template.py`](skills/xiaohongshu-upload/scripts/examples/xiaohongshu_cli_template.py) |
+| 53 | ✓ | [`skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.ps1`](skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.ps1) |
+| 54 | ✓ | [`skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.sh`](skills/xiaohongshu-upload/scripts/examples/xiaohongshu_commands.sh) |
+| 55 | ✓ | [`skills/xiaohongshu-upload/SKILL.md`](skills/xiaohongshu-upload/SKILL.md) |
+| 56 | ✓ | [`skills/xueqiu-upload/scripts/examples/xueqiu_cli_template.py`](skills/xueqiu-upload/scripts/examples/xueqiu_cli_template.py) |
+| 57 | ✓ | [`skills/xueqiu-upload/scripts/examples/xueqiu_commands.ps1`](skills/xueqiu-upload/scripts/examples/xueqiu_commands.ps1) |
+| 58 | ✓ | [`skills/xueqiu-upload/scripts/examples/xueqiu_commands.sh`](skills/xueqiu-upload/scripts/examples/xueqiu_commands.sh) |
+| 59 | ✓ | [`skills/xueqiu-upload/SKILL.md`](skills/xueqiu-upload/SKILL.md) |
+| 60 | ✓ | [`skills/youtube-upload/SKILL.md`](skills/youtube-upload/SKILL.md) |
+| 61 | ✓ | [`skills/zhihu-upload/scripts/examples/zhihu_cli_template.py`](skills/zhihu-upload/scripts/examples/zhihu_cli_template.py) |
+| 62 | ✓ | [`skills/zhihu-upload/scripts/examples/zhihu_commands.ps1`](skills/zhihu-upload/scripts/examples/zhihu_commands.ps1) |
+| 63 | ✓ | [`skills/zhihu-upload/scripts/examples/zhihu_commands.sh`](skills/zhihu-upload/scripts/examples/zhihu_commands.sh) |
+| 64 | ✓ | [`skills/zhihu-upload/SKILL.md`](skills/zhihu-upload/SKILL.md) |
 
 ---
 

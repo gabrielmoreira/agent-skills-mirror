@@ -1,1 +1,1 @@
-cache/repos/github.com/huggingface@transformers/.ai/AGENTS.md
+@AGENTS.md

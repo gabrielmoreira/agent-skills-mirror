@@ -1,30 +1,41 @@
 #!/usr/bin/env node
-// Propose system values with their basis (WO-11 A5). For control height, type sizes, corner radius, table
-// row height, and spacing unit (and the other ledger axes when they have a basis) it prints a value and the
-// counts behind it, strongest basis first: the project's recorded decision, the person's own measured
-// references, the product's own screens (--own, the inventory.json of `drift-report.mjs --inventory`),
-// counts over the measured design systems in the evidence pack, and the engine default, labelled not
-// measured. Each block carries a ready ledger entry with `approvedBy` and `date` empty: it does not
-// compile until the person who decides gives their name. The tool never writes the ledger.
+// Propose system values with their basis (WO-11 A5, WO-20 S). SYSTEM.md opens with the system this project starts
+// with: one table of what the shipped components draw with its look and what its ledger records, then "To take it",
+// one entry for the default control height (what --default-height prints for it) or the reason there is none. Under
+// "Details and counts" follow the blocks: for control height, type sizes, corner radius, table row height, and
+// spacing unit (and the other ledger axes when they have a basis) a value and the counts behind it, strongest basis
+// first: the project's recorded decision, the person's own measured references, the product's own screens (--own,
+// the inventory.json of `drift-report.mjs --inventory`), counts over the measured design systems in the evidence
+// pack, and the engine default, labelled not measured. A block that proposes a value carries a ready ledger entry,
+// except a control height from the corpus, which names --default-height. Every entry has `approvedBy` and `date`
+// empty: it does not compile until the person who decides gives their name. The tool never writes the ledger.
 //
 //   node propose-system.mjs --project-root <dir> --surface pointer|touch [--artifact <id>] [--page <id>]
 //                           [--reference <slug>]… [--own <inventory.json>] [--write | --json]
 //   node propose-system.mjs --project-root <dir> --surface … [same inputs] --entry <axis>=<v1,v2,…>
+//   node propose-system.mjs --project-root <dir> --surface … [same inputs] --default-height <px>
 //   node propose-system.mjs --engine-defaults [--page <id>]
 //
 // Default: SYSTEM.md on stdout, nothing written. --json: the proposal object on stdout. --write:
-// .styleseed/proposals/system.json and .styleseed/proposals/SYSTEM.md, then one line per axis. --entry: the
+// .styleseed/proposals/system.json and .styleseed/proposals/SYSTEM.md, then one line for the default control height
+// (`system: …`) and one line per axis. --entry: the
 // entry for a value set the person chose, on stdout; writes nothing. It also takes the two corner axes the
 // ledger records and nothing proposes (controlRadius, fieldRadius: one value each), refuses a corner already
-// recorded, and says on stderr which recorded `radii` decision lacks the value. --engine-defaults: what the engine
-// ships beside the corpus rows; needs no project. Exit 0 on success, 1 on any error.
+// recorded, and says on stderr which recorded `radii` decision lacks the value. --default-height: the
+// `controlHeights` entry for a default control height (the height and the sizes the shipped components draw
+// around it; its `source` starts with `default-height:<px>; `), on stdout; writes nothing. In a project without a
+// registry, .styleseed/system.css draws such a height after the next resolve unless its source says the person took
+// the brand recipe's own default, and stderr says what the file will do; a registry project records it and does not
+// draw it, and stderr says so when the height is not the brand recipe's own.
+// --engine-defaults: what the engine ships beside the corpus rows; needs no project. Exit 0 on success, 1 on any
+// error.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SAFE_ID, normalizeDecisions, parseStrictJson, safeProjectPath } from "./runtime-contract.mjs";
+import { SAFE_ID, normalizeDecisions, parseDefaultHeight, parseStrictJson, safeProjectPath } from "./runtime-contract.mjs";
 import { loadProjectRegistry } from "./project-registry.mjs";
 import { isApproved, isGeneratedEvidence, normalizeReferenceEvidence } from "./reference-contract.mjs";
-import { PROPOSAL_AXES, RECORD_ONLY_DEF, engineDefaultsTable, entryForValues, normalizeEngineDefaults, normalizeEvidencePack, normalizeInventory, ownScreens, proposeSystem, referenceValues, renderEngineDefaultsMarkdown, renderProposalMarkdown } from "./system-proposal.mjs";
+import { PROPOSAL_AXES, RECORD_ONLY_DEF, TOUCH_FLOOR, defaultHeightEntryFor, engineDefaultsTable, entryForValues, normalizeEngineDefaults, normalizeEvidencePack, normalizeInventory, ownScreens, proposeSystem, referenceValues, renderEngineDefaultsMarkdown, renderProposalMarkdown } from "./system-proposal.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const REFERENCES = resolve(scriptDir, "../references");
@@ -32,11 +43,25 @@ const LEDGER_FILE = ".styleseed/decisions.json";
 const PROPOSALS_DIR = ".styleseed/proposals";
 const USAGE = `usage: propose-system.mjs --project-root <dir> --surface pointer|touch [--artifact <id>] [--page <id>] [--reference <slug>]… [--own <inventory.json>] [--write | --json]
        propose-system.mjs --project-root <dir> --surface pointer|touch [same inputs] --entry <axis>=<v1,v2,…>
+       propose-system.mjs --project-root <dir> --surface pointer|touch [same inputs] --default-height <px>
        propose-system.mjs --engine-defaults [--page <id>]`;
 const REBUILD = "rebuild with `node scripts/build-evidence-pack.mjs`, or reinstall the skill";
+// What --default-height says on stderr about drawing the entry it prints (WO-20 C2, B2). A project without a
+// registry: when .styleseed/system.css will draw the entry (parseDefaultHeight on the printed entry: the token, and
+// a rest that is not the look's own default), what the file then does, `differs` when the height is not the brand
+// recipe's and `lookHeight` when it is the brand recipe's height today with a measured source; an entry that took
+// the look's own default gets neither. A registry project: its recorded default height is not drawn, said when the
+// height is not the brand recipe's own. `look` is "the brand recipe's 36px" or "the default 40px", `x` the look's
+// height, `sizes` the sizes the look draws that the entry does not hold ("40, 48px"), `today` "the brand recipe's
+// height" or "the default height".
+export const DEFAULT_HEIGHT_DRAWN = Object.freeze({
+  differs: (height, look, x, sizes) => `Recorded: after the next resolve \`.styleseed/system.css\` draws ${height}px in place of ${look}. Import the file once in the global stylesheet, outside every \`@layer\`; where it is not imported the components keep ${x}px and the drift report reads ${sizes} as \`violates\`.`,
+  lookHeight: (height, today) => `Recorded: after the next resolve \`.styleseed/system.css\` sets ${height}px, which is ${today} today, and keeps it if the look changes.`,
+  registry: (look, sizes) => `Recorded, not drawn: a registry project's recorded default height is not drawn. The components keep ${look}, and the drift report reads ${sizes} as \`violates\`.`,
+});
 
 export function parseArgs(argv) {
-  const args = { projectRoot: null, surface: null, artifact: null, page: null, references: [], own: null, write: false, json: false, entry: null, engineDefaults: false, help: false };
+  const args = { projectRoot: null, surface: null, artifact: null, page: null, references: [], own: null, write: false, json: false, entry: null, defaultHeight: null, engineDefaults: false, help: false };
   const value = (i, flag) => { const next = argv[i + 1]; if (next === undefined || next.startsWith("--")) throw new Error(`${flag} needs a value\n${USAGE}`); return next; };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -47,6 +72,12 @@ export function parseArgs(argv) {
     else if (arg === "--reference") args.references.push(value(i++, arg));
     else if (arg === "--own") { if (args.own !== null) throw new Error("--own: pass one inventory.json"); args.own = value(i++, arg).replaceAll("\\", "/").replace(/^(?:\.\/)+/u, ""); }
     else if (arg === "--entry") args.entry = value(i++, arg);
+    else if (arg === "--default-height") {
+      if (args.defaultHeight !== null) throw new Error("--default-height: pass one height");
+      const raw = value(i++, arg);
+      if (!/^[0-9]+$/u.test(raw)) throw new Error(`--default-height ${raw}: give the default control height as a whole number of px, for example --default-height 32`);
+      args.defaultHeight = Number(raw);
+    }
     else if (arg === "--write") args.write = true;
     else if (arg === "--json") args.json = true;
     else if (arg === "--engine-defaults") args.engineDefaults = true;
@@ -55,13 +86,17 @@ export function parseArgs(argv) {
   }
   if (args.help) return args;
   if (args.engineDefaults) {
-    const extra = [args.projectRoot && "--project-root", args.surface && "--surface", args.artifact && "--artifact", args.references.length && "--reference", args.own && "--own", args.write && "--write", args.json && "--json", args.entry && "--entry"].filter(Boolean);
+    const extra = [args.projectRoot && "--project-root", args.surface && "--surface", args.artifact && "--artifact", args.references.length && "--reference", args.own && "--own", args.write && "--write", args.json && "--json", args.entry && "--entry", args.defaultHeight !== null && "--default-height"].filter(Boolean);
     if (extra.length) throw new Error(`--engine-defaults reads only the skill's files and takes --page alone; drop ${extra.join(", ")}`);
     return args;
   }
   if (!args.projectRoot) throw new Error(`pass --project-root <dir>: the project folder that holds STYLESEED.md or .styleseed/project.json\n${USAGE}`);
   if (!args.surface) throw new Error("pass --surface pointer (mouse or trackpad first) or --surface touch (touch first): the corpus was measured with pointer input only");
   if (!["pointer", "touch"].includes(args.surface)) throw new Error(`--surface ${args.surface}: pass --surface pointer (mouse or trackpad first) or --surface touch (touch first)`);
+  if (args.defaultHeight !== null) {
+    const extra = [args.entry !== null && "--entry", args.write && "--write", args.json && "--json"].filter(Boolean);
+    if (extra.length) throw new Error(`--default-height prints one entry and writes nothing; drop ${extra.join(", ")}`);
+  }
   if (args.write && args.json) throw new Error("--write and --json are separate outputs; pass one of them");
   if (args.entry !== null && (args.write || args.json)) throw new Error("--entry prints one entry and writes nothing; drop --write and --json");
   if (args.artifact !== null && !SAFE_ID.test(args.artifact)) throw new Error(`--artifact ${args.artifact}: not an artifact id (lower-case letters, digits, and hyphens)`);
@@ -205,6 +240,15 @@ function axisLine(axis) {
   return `${axis.axis}: no measured basis`;
 }
 
+// The `--write` line for the default control height, read from `system` (heightRow, recorded, look, take.id).
+export function systemLine({ system }) {
+  const { heightRow, recorded, look, take } = system;
+  if (heightRow === "H0") return `system: default control height ${look.height}px (${look.recipe ? "the brand recipe" : "StyleSeed's default"}, not measured); not recorded`;
+  if (heightRow === "H1" || heightRow === "H2") return `system: default control height ${recorded}px, recorded as ${take.id}`;
+  if (heightRow === "H3") return `system: default control height ${recorded}px recorded as ${take.id}; the look draws ${look.height}px`;
+  return `system: control heights recorded as ${take.id} without a default height`;
+}
+
 export function main(argv, { stdout = (text) => process.stdout.write(text), stderr = (text) => process.stderr.write(text) } = {}) {
   const args = parseArgs(argv);
   if (args.help) { stdout(`${USAGE}\n`); return 0; }
@@ -219,8 +263,38 @@ export function main(argv, { stdout = (text) => process.stdout.write(text), stde
   const references = args.references.map((slug) => loadReference(loaded.root, slug, catalog));
   const own = args.own !== null ? loadOwn(loaded.root, args.own) : null;
   const notes = [...references.map((ref) => ref.note).filter(Boolean), ...(own?.skipped ?? []).map((entry) => `--own ${own.path}: ${entry.axis} has ${entry.count} values; a ledger entry holds at most 24, so this axis gets no own-screens option.`)];
-  const proposal = proposeSystem({ pack, defaults, project: loaded.project, context: { artifact: loaded.artifact, page, surface: args.surface }, references: references.map((ref) => ref.values), own });
+  const inputs = { pack, defaults, project: loaded.project, context: { artifact: loaded.artifact, page, surface: args.surface }, references: references.map((ref) => ref.values), own };
+  const proposal = proposeSystem(inputs);
   const command = `propose-system.mjs --project-root .${loaded.artifact ? ` --artifact ${loaded.artifact}` : ""}${args.page !== null ? ` --page ${page}` : ""}${args.references.map((slug) => ` --reference ${slug}`).join("")}${own ? ` --own ${own.path}` : ""} --surface ${args.surface}`;
+  const ledgerLine = (place) => `${place}, with approvedBy set to the name the person gives and date to today.`;
+  const ledgerAt = `${loaded.project.ledger.path}${loaded.mode === "registry" ? " (decisions)" : ""}`;
+  if (args.defaultHeight !== null) {
+    // On a recorded axis the block has no options: the basis is read from the proposal the project would get
+    // without its project-wide controlHeights decision (scoped entries and exceptions stay). defaultHeightEntryFor
+    // makes that second proposal, as it does for the entry under "To take it"; the first is what every other output
+    // prints.
+    const block = proposal.axes.find((entry) => entry.axis === "controlHeights");
+    const recorded = block.status === "recorded" ? block.recorded.id : null;
+    const height = args.defaultHeight;
+    const { entry, underFloor, look } = defaultHeightEntryFor(inputs, height);
+    stdout(`${JSON.stringify(entry, null, 2)}\n`);
+    for (const note of notes) stderr(`${note}\n`);
+    if (underFloor.includes(height)) stderr(`Floor: rule \`${TOUCH_FLOOR.rule}\` says "${TOUCH_FLOOR.clause}". This entry's default is ${height}px; its sizes under the floor are ${underFloor.join(", ")}px. The entry is printed: a recorded decision outranks a default rule.\n`);
+    const lookText = look.recipe ? `the brand recipe's ${look.height}px` : `the default ${look.height}px`;
+    const sizes = `${look.values.filter((value) => !entry.values.includes(value)).join(", ")}px`;
+    if (loaded.mode === "legacy") {
+      // The resolver's own reading of the entry (system-css.mjs): drawn when the parser finds the token and the
+      // rest is not the look's own default.
+      const drawn = parseDefaultHeight(entry);
+      if (drawn && !drawn.lookDefault) stderr(`${drawn.height !== look.height ? DEFAULT_HEIGHT_DRAWN.differs(drawn.height, lookText, look.height, sizes) : DEFAULT_HEIGHT_DRAWN.lookHeight(drawn.height, look.recipe ? "the brand recipe's height" : "the default height")}\n`);
+    } else if (height !== look.height) stderr(`${DEFAULT_HEIGHT_DRAWN.registry(lookText, sizes)}\n`);
+    const keep = "Keep `source` as printed; it carries the default height. Nothing was written.";
+    if (recorded) {
+      stderr(`This entry replaces ${recorded}: a ledger holds one project-wide decision on an axis.\n`);
+      stderr(`${ledgerLine(`Put it in ${ledgerAt} in place of ${recorded}, keeping the id ${recorded} (an exception may point at it)`)} ${keep}\n`);
+    } else stderr(`${ledgerLine(`Append it to ${ledgerAt} as ${loaded.project.ledger.nextId}`)} ${keep}\n`);
+    return 0;
+  }
   if (args.entry !== null) {
     const { axis, values } = parseEntry(args.entry);
     // A corner axis has no block, so the ledger is read here: a recorded corner is changed, not appended
@@ -233,7 +307,8 @@ export function main(argv, { stdout = (text) => process.stdout.write(text), stde
     for (const note of notes) stderr(`${note}\n`);
     const lacking = corner ? loaded.project.decisions.filter((d) => d.kind === "decision" && d.axis === "radii" && !d.values.includes(entry.values[0])).map((d) => d.id) : [];
     if (lacking.length) stderr(`radii ${lacking.length === 1 ? `decision ${lacking[0]} does` : `decisions ${lacking.join(", ")} do`} not hold ${entry.values[0]}; add ${entry.values[0]} to ${lacking.length === 1 ? "its" : "their"} values when you append this entry, or the next resolve refuses the ledger.\n`);
-    stderr(`Append it to ${loaded.project.ledger.path}${loaded.mode === "registry" ? " (decisions)" : ""} as ${loaded.project.ledger.nextId}, with approvedBy set to the name the person gives and date to today. Nothing was written.\n`);
+    if (axis === "controlHeights" && entry.values.length === 1) stderr(`One control height recorded alone flags the other sizes of the shipped components; for them use \`--default-height ${entry.values[0]}\`.\n`);
+    stderr(`${ledgerLine(`Append it to ${ledgerAt} as ${loaded.project.ledger.nextId}`)} Nothing was written.\n`);
     return 0;
   }
   if (args.json) {
@@ -249,7 +324,7 @@ export function main(argv, { stdout = (text) => process.stdout.write(text), stde
   mkdirSync(safeProjectPath(loaded.root, PROPOSALS_DIR), { recursive: true });
   writeFileSync(safeProjectPath(loaded.root, `${PROPOSALS_DIR}/system.json`), `${JSON.stringify(proposal, null, 2)}\n`);
   writeFileSync(safeProjectPath(loaded.root, `${PROPOSALS_DIR}/SYSTEM.md`), markdown);
-  stdout([...notes, ...proposal.axes.map(axisLine), `wrote ${PROPOSALS_DIR}/SYSTEM.md`, `wrote ${PROPOSALS_DIR}/system.json`].map((line) => `${line}\n`).join(""));
+  stdout([...notes, systemLine(proposal), ...proposal.axes.map(axisLine), `wrote ${PROPOSALS_DIR}/SYSTEM.md`, `wrote ${PROPOSALS_DIR}/system.json`].map((line) => `${line}\n`).join(""));
   return 0;
 }
 

@@ -10,8 +10,10 @@ switcher for the Open Artifact sites (servers) the daemon knows.
 - It connects with `createHarness({ harness: 'open-artifact-desktop' })` from `@open-artifact/harness-kit`: no
   session, no wake, `embed: 'view'`. The daemon's token stays in the main process; pages get no Node, no preload and
   no bridge.
-- A view may only show the daemon's origin and the page origins the daemon lists (`embed.origins`). Links to the web
-  go to the system browser; new windows are denied; another artifact's Shell address opens a tab of its own; the
+- A view may only show the daemon's origin and the page origins the daemon lists (`embed.origins`); its frames are
+  checked again at each server redirect, so an allowed address cannot redirect a frame elsewhere. Links to the web
+  go to the system browser (only http(s), without a user name or password; the log keeps the origin and the path);
+  new windows are denied; another artifact's Shell address opens a tab of its own; the
   daemon's home page goes to the first tab; the Shell's `close` closes the tab (asked first when its work is not
   saved, as the bar's close is).
 - One app per profile: Electron's single-instance lock, on the userData folder (`<home>/desktop/user-data` in a
@@ -31,10 +33,19 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
 - **Sidebar** (240 px, can be folded; the choice is kept in `<userData>/settings.json`): room for the macOS traffic
   lights, fold, back and forward over the tabs the person went to; New (the new dialog), Search (the library tab with
   its search field focused), Library; Pinned (foldable) and Recent (the 8 most recently changed artifacts that are not
-  pinned), each with its type's colored icon. It follows the library's events.
-- **Tab bar**: the Library tab first (it cannot be closed), then one tab per artifact (its type's color, title, close,
-  a dot while it has unsaved work, reconnecting, stopped, "reload", "saving…" while a close waits for the save, and
-  "folder not found" states), and `+` for the new dialog. It scrolls sideways.
+  pinned), each with its type's colored icon; pointing at a row shows its title and, on a second line, the project it
+  was made for. It follows the library's events.
+- **Tab bar** (`TabStrip` of `packages/ui`): the Library tab first (it cannot be closed or moved), then one tab per artifact (its type's icon in the
+  type's color, title, close, a dot in place of × while it has unsaved work, reconnecting, stopped, "reload", "saving…"
+  while a close waits for the save, and "folder not found" states), and `+`. `+` opens a menu: New, one line per
+  installed type (a pick makes it at once, with no name, and opens it in a tab; ⌘N still opens the new dialog), then
+  the artifacts made for the same project as the tab in front that are not open (with none, the ones opened last; six
+  at most). Tabs are dragged to
+  change their order (`desktop.move`; the main process keeps it, so ⌘⇧[ / ⌘⇧] follow it); ⌘⇧← / ⌘⇧→ (Ctrl+Shift
+  elsewhere) moves the focused tab. A middle click, Delete or Backspace closes a tab. Tabs that do not fit go into the
+  list behind ▾ (each with its type, a click brings it into the row next to the last tab shown, × or Delete closes it).
+  A tab's right-click menu has Install as App…, Close Tab, Close Other Tabs, Close Tabs to the Right and Close All Tabs
+  (each close asks about unsaved work as ⌘W does). The view of the tab in front is hidden while a menu is open.
 - **Unsaved work** (built on what each tab's Shell says of its saving: `saved` and `unsaved`): closing a tab (its ×,
   ⌘W, File ▸ Close Tab, the Shell's own `close`) with work not saved waits up to 3 s for the save, the tab saying
   "saving…"; saved, it closes; not saved, the window's page asks "<title> has changes that are not saved" with Close
@@ -42,7 +53,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   tab, then names them and asks with Quit anyway and Cancel. Reload of a tab kept as it was (`stale`) with unsaved
   work asks first; the service panel's Restart and Stop questions name the tabs with unsaved work. A tab whose Shell
   never said anything of its saving (`saved` null) is never asked about. The question is drawn by the window's page
-  (the service panel's look, `Confirm`), with the artifact's view hidden while it shows (the overlay).
+  (the service panel's look, `Confirm`), with the artifact's view hidden while it shows (the overlay). While the
+  overlay is up the window's page has the keyboard focus (the tab in front gets it back after), and Close Tab, Reload
+  and Move To… are off: they would act on a tab the person cannot see.
 - **A folder that is gone**: the library still lists an artifact whose folder was moved, renamed or deleted outside
   the app (the Library API's `folderMissing`). Its tab loads no Shell; it shows "The folder of this artifact cannot be
   found", the folder the library had, Relocate… (the system's folder dialog, then `artifacts.relocate`; the tab opens
@@ -53,7 +66,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   (`BUILTIN_START.blank`), and types an agent builds (`BUILTIN_START.agent`, made empty, the Shell shows the hand-over
   prompt). Thumbnails are taken by the main process in a hidden offscreen window of their own partition and shown
   through the `oa-thumbnail:` scheme; they are taken only while the window is on screen (or with `--thumbnails` in
-  test mode).
+  test mode). Each artifact says the project it was made for under its title (the daemon's `ArtifactView.project`, see
+  [where artifacts go](../../docs/settings.md)); the filter menu's Project submenu narrows the list to one or more
+  projects, and the search finds a project by its path.
 - **New dialog**: the two groups (each type with its icon), a title field, Create and open; a failed create says the
   daemon's reason in the dialog, which stays open. With a folder chosen in Settings, the app names the new artifact's
   folder itself, as the daemon would: `<folder>/<slug of the title>`, `-2`, `-3`… past one that exists and is not
@@ -310,7 +325,9 @@ arm64, a folder signed ad hoc on this computer
 (`codesign --force --deep --sign -`, the package only). It carries `out/` (the main process, the preloads, the
 pages) in `Contents/Resources/app.asar` (Electron checks it against `ElectronAsarIntegrity` in `Info.plist`) and the
 runtime in `Contents/Resources/runtime`, and the icons of installed artifact apps in
-`Contents/Resources/app-icons/`. The icon is a placeholder drawn by `scripts/placeholder-icon.ts`, and the
+`Contents/Resources/app-icons/`. The app icon (the Open Artifact mark on the brand blue: the back square light blue, the front one white, the
+dot amber) and the type icons (still placeholders) are drawn by `scripts/placeholder-icon.ts`; `node build.ts` also
+writes the app icon as `out/icon.png`, which a development run puts in the Dock. The
 stable bundle id is `dev.openartifact.desktop`. Electron's fuses are left as they are: `RunAsNode` stays
 on, the daemon and the type servers run on the app's own executable. No URL scheme is declared by default, and
 nothing is installed or registered. `OA_DESKTOP_URL_SCHEME=1 npm run package` declares `open-artifact://` in the
@@ -351,7 +368,9 @@ npm test         # builds, then runs test/*.test.ts one file at a time
 - `home.test.ts`: the sidebar, the tab bar and the home page in the running app: the list and its live updates,
   opening a card, pin and fold, rename, delete and undo, the new dialog (a blank doc whose typing reaches its folder,
   an empty design with the Shell's prompt, a failed create that says why), back and forward, folding the sidebar,
-  search, and that the page never sees the token or reaches the daemon itself.
+  search, that the page never sees the token or reaches the daemon itself, and that artifacts two agent sessions made
+  (kept in the Open Artifact folder) say their project under the title and in the sidebar row's tooltip, with the
+  filter menu's Project submenu narrowing the library to one project or two.
 - `look.test.ts`: Chinese words and the dark look (`--locale zh --theme dark`), a new artifact's thumbnail taken,
   saved at its version and shown through `oa-thumbnail:` (`--thumbnails`), and the scheme refusing what is not an id.
 - `service.test.ts`: the service panel against the real daemon (version, address, pid, the apps, the editors),

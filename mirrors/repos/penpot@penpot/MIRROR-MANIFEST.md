@@ -7,7 +7,7 @@ ref: develop
 
 # Mirror Manifest
 
-Mirror of `penpot/penpot` — 26 default patterns, 0 followed patterns, 187 file(s) materialized.
+Mirror of `penpot/penpot` — 26 default patterns, 0 followed patterns, 191 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `penpot/penpot` — 26 default patterns, 0 followed patterns, 187 file
 | Ref           | `develop` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 187 |
+| Files         | 191 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -210,42 +210,46 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 149 | ✓ | [`mcp/packages/server/src/Tool.ts`](mcp/packages/server/src/Tool.ts) |
 | 150 | ✓ | [`mcp/packages/server/src/ToolResponse.ts`](mcp/packages/server/src/ToolResponse.ts) |
 | 151 | ✓ | [`mcp/packages/server/src/tools/dev/CljCheckParentheses.ts`](mcp/packages/server/src/tools/dev/CljCheckParentheses.ts) |
-| 152 | ✓ | [`mcp/packages/server/src/tools/dev/CljsCompilerOutputTool.ts`](mcp/packages/server/src/tools/dev/CljsCompilerOutputTool.ts) |
-| 153 | ✓ | [`mcp/packages/server/src/tools/dev/CljsReplTool.ts`](mcp/packages/server/src/tools/dev/CljsReplTool.ts) |
-| 154 | ✓ | [`mcp/packages/server/src/tools/dev/ImportPenpotFileTool.ts`](mcp/packages/server/src/tools/dev/ImportPenpotFileTool.ts) |
-| 155 | ✓ | [`mcp/packages/server/src/tools/dev/ReadTaigaIssueTool.ts`](mcp/packages/server/src/tools/dev/ReadTaigaIssueTool.ts) |
-| 156 | ✓ | [`mcp/packages/server/src/tools/ExecuteCodeTool.ts`](mcp/packages/server/src/tools/ExecuteCodeTool.ts) |
-| 157 | ✓ | [`mcp/packages/server/src/tools/ExportShapeTool.ts`](mcp/packages/server/src/tools/ExportShapeTool.ts) |
-| 158 | ✓ | [`mcp/packages/server/src/tools/HighLevelOverviewTool.ts`](mcp/packages/server/src/tools/HighLevelOverviewTool.ts) |
-| 159 | ✓ | [`mcp/packages/server/src/tools/ImportImageTool.ts`](mcp/packages/server/src/tools/ImportImageTool.ts) |
-| 160 | ✓ | [`mcp/packages/server/src/tools/PenpotApiInfoTool.ts`](mcp/packages/server/src/tools/PenpotApiInfoTool.ts) |
-| 161 | ✓ | [`mcp/packages/server/src/tools/SubmitFeedbackTool.ts`](mcp/packages/server/src/tools/SubmitFeedbackTool.ts) |
-| 162 | ✓ | [`mcp/packages/server/src/types/nrepl-client.d.ts`](mcp/packages/server/src/types/nrepl-client.d.ts) |
-| 163 | ✓ | [`mcp/packages/server/src/UserPenpotConnections.ts`](mcp/packages/server/src/UserPenpotConnections.ts) |
-| 164 | ✓ | [`mcp/packages/server/src/utils/FileUtils.ts`](mcp/packages/server/src/utils/FileUtils.ts) |
-| 165 | ✓ | [`mcp/packages/server/src/utils/Semaphore.ts`](mcp/packages/server/src/utils/Semaphore.ts) |
-| 166 | ✓ | [`mcp/packages/server/tsconfig.json`](mcp/packages/server/tsconfig.json) |
-| 167 | ✓ | [`mcp/pnpm-lock.yaml`](mcp/pnpm-lock.yaml) |
-| 168 | ✓ | [`mcp/pnpm-workspace.yaml`](mcp/pnpm-workspace.yaml) |
-| 169 | ✓ | [`mcp/README.md`](mcp/README.md) |
-| 170 | ✓ | [`mcp/resources/architecture.png`](mcp/resources/architecture.png) |
-| 171 | ✓ | [`mcp/scripts/build`](mcp/scripts/build) |
-| 172 | ✓ | [`mcp/scripts/build-types`](mcp/scripts/build-types) |
-| 173 | ✓ | [`mcp/scripts/check`](mcp/scripts/check) |
-| 174 | ✓ | [`mcp/scripts/fmt`](mcp/scripts/fmt) |
-| 175 | ✓ | [`mcp/scripts/pack`](mcp/scripts/pack) |
-| 176 | ✓ | [`mcp/scripts/set-version`](mcp/scripts/set-version) |
-| 177 | ✓ | [`mcp/scripts/setup`](mcp/scripts/setup) |
-| 178 | ✓ | [`mcp/scripts/start-mcp-devenv`](mcp/scripts/start-mcp-devenv) |
-| 179 | ✓ | [`mcp/scripts/start-mcp-devenv-oauth`](mcp/scripts/start-mcp-devenv-oauth) |
-| 180 | ✓ | [`mcp/types-generator/.gitattributes`](mcp/types-generator/.gitattributes) |
-| 181 | ✓ | [`mcp/types-generator/.gitignore`](mcp/types-generator/.gitignore) |
-| 182 | ✓ | [`mcp/types-generator/build`](mcp/types-generator/build) |
-| 183 | ✓ | [`mcp/types-generator/pixi.lock`](mcp/types-generator/pixi.lock) |
-| 184 | ✓ | [`mcp/types-generator/pixi.toml`](mcp/types-generator/pixi.toml) |
-| 185 | ✓ | [`mcp/types-generator/prepare_api_docs.py`](mcp/types-generator/prepare_api_docs.py) |
-| 186 | ✓ | [`mcp/types-generator/README.md`](mcp/types-generator/README.md) |
-| 187 | ✓ | [`mcp/types-generator/test_prepare_api_docs.py`](mcp/types-generator/test_prepare_api_docs.py) |
+| 152 | ✓ | [`mcp/packages/server/src/tools/dev/CljEvalTool.ts`](mcp/packages/server/src/tools/dev/CljEvalTool.ts) |
+| 153 | ✓ | [`mcp/packages/server/src/tools/dev/CljsCompilerOutputTool.ts`](mcp/packages/server/src/tools/dev/CljsCompilerOutputTool.ts) |
+| 154 | ✓ | [`mcp/packages/server/src/tools/dev/CljsReplTool.ts`](mcp/packages/server/src/tools/dev/CljsReplTool.ts) |
+| 155 | ✓ | [`mcp/packages/server/src/tools/dev/CljTestTool.ts`](mcp/packages/server/src/tools/dev/CljTestTool.ts) |
+| 156 | ✓ | [`mcp/packages/server/src/tools/dev/ImportPenpotFileTool.ts`](mcp/packages/server/src/tools/dev/ImportPenpotFileTool.ts) |
+| 157 | ✓ | [`mcp/packages/server/src/tools/dev/ReadTaigaIssueTool.ts`](mcp/packages/server/src/tools/dev/ReadTaigaIssueTool.ts) |
+| 158 | ✓ | [`mcp/packages/server/src/tools/dev/runScript.test.ts`](mcp/packages/server/src/tools/dev/runScript.test.ts) |
+| 159 | ✓ | [`mcp/packages/server/src/tools/dev/runScript.ts`](mcp/packages/server/src/tools/dev/runScript.ts) |
+| 160 | ✓ | [`mcp/packages/server/src/tools/ExecuteCodeTool.ts`](mcp/packages/server/src/tools/ExecuteCodeTool.ts) |
+| 161 | ✓ | [`mcp/packages/server/src/tools/ExportShapeTool.ts`](mcp/packages/server/src/tools/ExportShapeTool.ts) |
+| 162 | ✓ | [`mcp/packages/server/src/tools/HighLevelOverviewTool.ts`](mcp/packages/server/src/tools/HighLevelOverviewTool.ts) |
+| 163 | ✓ | [`mcp/packages/server/src/tools/ImportImageTool.ts`](mcp/packages/server/src/tools/ImportImageTool.ts) |
+| 164 | ✓ | [`mcp/packages/server/src/tools/PenpotApiInfoTool.ts`](mcp/packages/server/src/tools/PenpotApiInfoTool.ts) |
+| 165 | ✓ | [`mcp/packages/server/src/tools/SubmitFeedbackTool.ts`](mcp/packages/server/src/tools/SubmitFeedbackTool.ts) |
+| 166 | ✓ | [`mcp/packages/server/src/types/nrepl-client.d.ts`](mcp/packages/server/src/types/nrepl-client.d.ts) |
+| 167 | ✓ | [`mcp/packages/server/src/UserPenpotConnections.ts`](mcp/packages/server/src/UserPenpotConnections.ts) |
+| 168 | ✓ | [`mcp/packages/server/src/utils/FileUtils.ts`](mcp/packages/server/src/utils/FileUtils.ts) |
+| 169 | ✓ | [`mcp/packages/server/src/utils/Semaphore.ts`](mcp/packages/server/src/utils/Semaphore.ts) |
+| 170 | ✓ | [`mcp/packages/server/tsconfig.json`](mcp/packages/server/tsconfig.json) |
+| 171 | ✓ | [`mcp/pnpm-lock.yaml`](mcp/pnpm-lock.yaml) |
+| 172 | ✓ | [`mcp/pnpm-workspace.yaml`](mcp/pnpm-workspace.yaml) |
+| 173 | ✓ | [`mcp/README.md`](mcp/README.md) |
+| 174 | ✓ | [`mcp/resources/architecture.png`](mcp/resources/architecture.png) |
+| 175 | ✓ | [`mcp/scripts/build`](mcp/scripts/build) |
+| 176 | ✓ | [`mcp/scripts/build-types`](mcp/scripts/build-types) |
+| 177 | ✓ | [`mcp/scripts/check`](mcp/scripts/check) |
+| 178 | ✓ | [`mcp/scripts/fmt`](mcp/scripts/fmt) |
+| 179 | ✓ | [`mcp/scripts/pack`](mcp/scripts/pack) |
+| 180 | ✓ | [`mcp/scripts/set-version`](mcp/scripts/set-version) |
+| 181 | ✓ | [`mcp/scripts/setup`](mcp/scripts/setup) |
+| 182 | ✓ | [`mcp/scripts/start-mcp-devenv`](mcp/scripts/start-mcp-devenv) |
+| 183 | ✓ | [`mcp/scripts/start-mcp-devenv-oauth`](mcp/scripts/start-mcp-devenv-oauth) |
+| 184 | ✓ | [`mcp/types-generator/.gitattributes`](mcp/types-generator/.gitattributes) |
+| 185 | ✓ | [`mcp/types-generator/.gitignore`](mcp/types-generator/.gitignore) |
+| 186 | ✓ | [`mcp/types-generator/build`](mcp/types-generator/build) |
+| 187 | ✓ | [`mcp/types-generator/pixi.lock`](mcp/types-generator/pixi.lock) |
+| 188 | ✓ | [`mcp/types-generator/pixi.toml`](mcp/types-generator/pixi.toml) |
+| 189 | ✓ | [`mcp/types-generator/prepare_api_docs.py`](mcp/types-generator/prepare_api_docs.py) |
+| 190 | ✓ | [`mcp/types-generator/README.md`](mcp/types-generator/README.md) |
+| 191 | ✓ | [`mcp/types-generator/test_prepare_api_docs.py`](mcp/types-generator/test_prepare_api_docs.py) |
 
 ---
 

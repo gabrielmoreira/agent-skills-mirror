@@ -47,7 +47,7 @@ and how to check it.
 | 4. The library | Cards or a list from artifact events | Cards under messages, or your own artifact list | As above |
 
 The shipped integrations sit at these levels: Claude Code, Codex, Cursor, Copilot, Antigravity and ZCode are level 1
-with hooks; DeepSeek Harness (`plugins/dsh`) and Pi (`plugins/pi`) are full adapters on the kit.
+with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`) and OMP (`plugins/omp`) are full adapters on the kit.
 [`plugins/README.md`](../plugins/README.md) lists them.
 
 ## Level 0: the skill and the command line
@@ -346,8 +346,10 @@ its own name, given in `commands` (`createHarness({ commands: ['artifact'] })`) 
 
 Your harness's rules come in two kinds. `rules` is text (at most 4000 characters) that the daemon puts first in the
 skill, saying it wins over the instructions after it; it changes no permission. `policy` is data the daemon acts on:
-`offer` (make artifacts only when asked, or offer them), `reuse` (where `quickstart` looks for one to reuse), `roles`
-(what each kind of session may do) and `confirm` (action kinds the person approves each time). Per-session permissions
+`offer` (make artifacts only when asked, or offer them), `reuse` (where `quickstart` looks for one to reuse),
+`artifacts` (where new artifacts go by default: `home`, the person's Open Artifact folder, or `workspace`; say
+`workspace` when your app does not let its agent write outside the working folder, see [Settings](settings.md)),
+`roles` (what each kind of session may do) and `confirm` (action kinds the person approves each time). Per-session permissions
 go in `attach({ may, role })` and are enforced when the daemon lists `session.may` ([tools](integrating/tools.md)).
 
 ## The profile
@@ -404,4 +406,4 @@ Shell shows your harness name as it is.
 | Every host ↔ Shell message | [spec/embed.md](spec/embed.md) |
 | Every profile field | [spec/profile.md](spec/profile.md) |
 | Runnable examples | [examples/README.md](../examples/README.md) |
-| A full adapter of a terminal agent, on the kit (Pi) | [plugins/pi](../plugins/pi/README.md) |
+| A full adapter of a terminal agent, on the kit (Pi, OMP) | [plugins/pi](../plugins/pi/README.md), [plugins/omp](../plugins/omp/README.md) |

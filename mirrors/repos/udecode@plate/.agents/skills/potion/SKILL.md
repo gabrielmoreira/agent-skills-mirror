@@ -1,5 +1,5 @@
 ---
-description: The rules that tie Potion (../potion), Plate's largest real app, to Plate. Use before planning, changing, reviewing or syncing anything in Potion from a Plate session, before editing Potion's src/registry or creating a *-app file, and when a Potion task hits a Plate problem. Nobody runs a session inside Potion, so these rules live here.
+description: Rules tying Potion (../potion) to Plate. Load before planning, editing, reviewing or syncing Potion, touching its src/registry or *-app files, or hitting a Plate bug from Potion.
 name: potion
 metadata:
   skiller:
@@ -31,7 +31,7 @@ A problem the port exposes is Plate's first. Potion never hacks around it and ne
 1. File a `udecode/plate-private` issue through `maintainer`'s issue-draft mode, whether Plate has a defect or lacks an API Potion needs.
 2. Add a row to Potion's `docs/plate-v54/friction-log.md`. When users can see the problem, also add a row to `docs/plate-v54/regressions.md` that names the issue.
 3. Stop the blocked part and report it to the owner with the issue.
-4. Once the fix lands on Plate's `next`, sync Potion with the `sync-potion` skill and prove the fix in Potion with `verify`'s Potion proof lane (`.agents/rules/verify/references/potion.md`).
+4. Once the owner releases a beta that holds the fix, sync Potion with the `sync-potion` skill and prove the fix in Potion with [the Potion stack recipe](./references/stack.md).
 
 ## Backend
 
@@ -62,5 +62,4 @@ Potion's `src/registry` holds Plate's UI components, synced from Plate, and stay
 | Potion's own UI, modals, toasts, stores, validation and tests | [the conventions reference](./references/conventions.md) |
 | TanStack Start, Router and Query APIs | TanStack's skills, as the Backend section says |
 | `src/registry`, restyles, Potion-only editor UI and `*-app` files | [the registry reference](./references/registry.md) |
-| Reproduce a bug reported in Potion, or prove a Plate fix there | `verify`'s [Potion proof lane](../verify/references/potion.md) |
-| Run Potion locally, sign in a test user and drive a feature | `verify`'s [Potion stack recipe](../verify/references/potion/stack.md) |
+| Reproduce a bug reported in Potion, prove a Plate fix, or run Potion locally | [the Potion stack recipe](./references/stack.md) |

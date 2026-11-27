@@ -113,6 +113,16 @@ Every `SKILL.md` MUST end with a single canonical Documentation link pointing ba
 
 **When adding or renaming a skill:** update both the directory name (which becomes `{skill-name}`) and the `metadata.domain` consistently with this URL formula, otherwise the backlink will 404.
 
+**Workflow command files carry the same link.** Each file under `plugin/commands/` ends with one blank line and then:
+
+```
+[Documentation](https://jeffallan.github.io/claude-skills/workflows/{slug}/)
+```
+
+- `{slug}` is the file name, without `.md`, of the doc that the command's YAML names in its `description:` field (for example `intake-phase` for `intake`)
+- The docs site builds workflow pages from `docs/workflow/*.md`, not from the command files, so nothing needs stripping at build time
+- `scripts/test-command-docs.sh` (run by `make test`) fails when a command file's last line differs from this link
+
 ### Maintainer Credit
 
 Skills authored by @jeffallan (those with `metadata.company: https://synergetic.solutions`) carry one more line, directly above the Documentation backlink, separated by a blank line. It matches the docs site footer credit:
@@ -178,7 +188,7 @@ For each PR:
 2. Squash-merge with subject `type(scope): title (#N)`
    - Conflicted fork PRs: squash locally (`git merge --squash`), add `Co-authored-by:` with the contributor's commit email, then close the PR with a comment pointing at the commit
 3. Record it in a separate commit, `docs(changelog): record #N <summary> under Unreleased`, adding an entry under `[Unreleased]` → Added/Changed/Fixed that ends with `(#N)` (append `closing #ISSUE` when it resolves one)
-4. If skill or reference counts changed, run `uvx skill-linter@0.4.0 stamp` in the same push, otherwise `stamp --check` fails CI on main
+4. If skill or reference counts changed, run `uvx skill-linter@0.5.0 stamp` in the same push, otherwise `stamp --check` fails CI on main
 5. Post-merge corrections go in their own commit with their own `### Changed` entry
 
 At release time, credit contributors (including issue reporters) in a `### Contributors` section of the version entry:
@@ -196,7 +206,7 @@ The site code under `site/src/components/site-*/`, the shared CI workflows and `
 
 The versions of the shared site packages come from the handbook too (`personal-sites/package.json`): `astro`, `@astrojs/starlight`, `@jdevalk/astro-seo-graph`, `astro-og-canvas`, `starlight-links-validator`, the `@fontsource` fonts, `js-yaml`, `smol-toml`, `sharp`, `prettier` and `prettier-plugin-astro`. Don't bump them in `site/package.json`. Bump them in the handbook. **They reach this repo only with a handbook release**, as the update PR that `handbook-update.yml` opens, carrying the new `site/package.json` and lockfile.
 
-The same goes for the actions in the workflows the handbook delivers (`handbook-update.yml`, `docs-site.yml`, `docs-deploy.yml`). Dependabot here skips those files (`exclude-paths`), and the handbook bumps them.
+The same goes for the actions in the workflows the handbook delivers (`handbook-update.yml`, `docs-site.yml`, `docs-deploy.yml`, `notes-check.yml`). Dependabot here skips those files (`exclude-paths`), and the handbook bumps them.
 
 ## Release Checklist
 
@@ -221,12 +231,12 @@ Version and counts are managed through `version.json`:
 2. Stamp the counts and version:
 
 ```bash
-uvx skill-linter@0.4.0 stamp
+uvx skill-linter@0.5.0 stamp
 ```
 
 This computes the counts from the filesystem (skills, per-domain skills, references, workflows), writes them to `version.json`, and stamps the version and counts into the files listed under `[[tool.skill-linter.stamp.files]]` in `pyproject.toml` (README.md, QUICKSTART.md, plugin.json, marketplace.json, the docs site and others).
 
-`uvx skill-linter@0.4.0 stamp --check` reports stale files without writing (CI runs it).
+`uvx skill-linter@0.5.0 stamp --check` reports stale files without writing (CI runs it).
 
 ### 2. Update CHANGELOG.md
 
@@ -255,11 +265,11 @@ Add version comparison link at bottom:
 **For new skills:**
 - Add to `SKILLS_GUIDE.md` in appropriate category
 - Add to decision trees if applicable
-- Run `uvx skill-linter@0.4.0 stamp` to update counts
+- Run `uvx skill-linter@0.5.0 stamp` to update counts
 
 **For new commands:**
 - Add to `docs/WORKFLOW_COMMANDS.md`
-- Run `uvx skill-linter@0.4.0 stamp` to update counts
+- Run `uvx skill-linter@0.5.0 stamp` to update counts
 
 **For modified skills/commands:**
 - Update any cross-references
@@ -292,10 +302,10 @@ This runs [skill-linter](https://pypi.org/project/skill-linter/), configured in 
 
 **Options:**
 ```bash
-uvx skill-linter@0.4.0 check --skill react-expert   # One skill's rules only
-uvx skill-linter@0.4.0 check --only markdown        # One rule group
-uvx skill-linter@0.4.0 check --format json          # JSON output
-uvx skill-linter@0.4.0 rules                        # Every rule, its group and severity
+uvx skill-linter@0.5.0 check --skill react-expert   # One skill's rules only
+uvx skill-linter@0.5.0 check --only markdown        # One rule group
+uvx skill-linter@0.5.0 check --format json          # JSON output
+uvx skill-linter@0.5.0 rules                        # Every rule, its group and severity
 ```
 
 **Exit codes:** 0 = no errors (warnings OK), 1 = errors found

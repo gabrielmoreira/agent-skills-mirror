@@ -67,7 +67,8 @@ With no subcommand, `mcp` opens the searchable manager in an interactive termina
 or prints status in noninteractive mode. Noninteractive import without a name lists
 parsed candidates for selection and does not save. Candidates contain portable
 definitions, with recognizable secrets converted to references. Agent-specific
-fields are listed as warnings and left out; disabled servers and unsupported
+fields go under that Agent's [`options`](#agent-options); a field `options` cannot
+hold is listed as a warning and left out. Disabled servers and unsupported
 transports block the candidate. `restore` always previews again before applying;
 use `--dry-run` to inspect it without applying.
 
@@ -172,6 +173,13 @@ servers:
   file may be committed. Codex, Antigravity, Claude Desktop, Goose, Junie, LM Studio and Warp
   read no references there, so their options cannot hold a credential.
 - Options for a client the server does not reach are kept and not written.
+- Import puts an Agent's native fields that have no portable form here, under that
+  Agent's ID, such as `alwaysLoad` from Claude Code under `options.claude`. A field whose
+  name, or a name inside it, suggests a credential (`auth`, `key`, `token`, `secret`,
+  `bearer`, `cookie`…) is left out with a warning, as is any field these rules refuse. A file or
+  pasted text imported without `--from`, or JSON pasted in the dashboard with **From** left at
+  **Any Agent**, has a guessed format, so its native fields are listed as warnings and left
+  out instead.
 - Sync writes the fields again when it recreates an entry, for example after a rename.
   When the source drops an option, the next sync removes the field it wrote, unless
   the Agent changed it since; that is a conflict to import or replace.
@@ -264,10 +272,13 @@ exists, so a fresh install with no MCP file yet still appears. In project mode a
 is listed when the project has its MCP file or the client is detected globally.
 Each detected client shows the name of its MCP file, and **Copy path** copies its full
 path. Once the file exists, **Open in editor** opens it in the same editor a skill's
-**Open in editor** uses. **Open folder** opens the folder that holds the file in the file
-manager (Finder, File Explorer, or the default handler on Linux), or the closest folder
-that exists before the client has written it, so you can open the file in any program
-without setting `$EDITOR`. Both start on the machine running the dashboard, so these
+**Open in editor** uses. It skips a common terminal editor such as nano or vim in
+`$VISUAL` or `$EDITOR`, since the dashboard has no terminal to show it in; under WSL,
+when no GUI editor is found, Windows opens the file with the program associated with it.
+**Open folder** opens the folder that holds the file in the file manager (Finder, File
+Explorer on Windows and under WSL, or the default handler on Linux), or the closest
+folder that exists before the client has written it, so you can open the file in any
+program without setting `$EDITOR`. Both start on the machine running the dashboard, so these
 buttons appear only when the browser runs there too, at `localhost` or through SSH port
 forwarding, not through a LAN address or a reverse proxy.
 
@@ -279,8 +290,8 @@ Additional client details:
   Codex reads `.codex/config.toml` only in a project it trusts; in an untrusted
   project the synced servers do not load, without an error. `cwd`,
   `http_headers_helper`, approval modes, timeouts and the `oauth` table
-  have no portable form: import leaves them out with a warning and sync keeps them in
-  the existing entry. To set them from the source, use [`options.codex`](#agent-options). `enabled_tools` and `disabled_tools` come from the
+  have no portable form: import puts them under [`options.codex`](#agent-options), which
+  sync writes back, except a field that may hold a credential, such as the `oauth` table, which is left out with a warning. `enabled_tools` and `disabled_tools` come from the
   [tool policy](#tool-policy) and are imported into it. MCP servers that a Codex plugin bundles are configured under
   `plugins.<plugin>.mcp_servers` and are not managed here.
 - Claude Desktop file sync supports **stdio only**, on macOS and Windows.
@@ -312,7 +323,7 @@ Additional client details:
   Set `options.hermes.auth: oauth` for native OAuth. Import keeps `auth` and
   `oauth` under `options.hermes`; literal credentials there block import, so
   replace them with whole-value `${VAR}` references first. Other native fields
-  are reported as not imported. Login, tokens, `.env` and refresh state stay
+  go under `options.hermes`, like any Agent's. Login, tokens, `.env` and refresh state stay
   managed by Hermes; complete `hermes mcp login NAME` in the same Hermes profile.
 
   ```yaml
@@ -392,8 +403,10 @@ OpenCode and Kilo Code use `local`/`remote` types and `{env:VARIABLE}` reference
 `${VARIABLE}` references. Skillshare converts these automatically. Claude's
 `"type": "streamable-http"` imports as HTTP. Disabled connections block import.
 Other native options without a portable equivalent, such as Codex
-`startup_timeout_sec` or `envFile`, are left out of the import with a warning;
-sync keeps them in the Agent's existing entry. Pi uses its built-in MCP; see
+`startup_timeout_sec` or Claude Code `alwaysLoad`, are imported under that Agent's
+[`options`](#agent-options), so sync writes them back to it and to nothing else. A field
+`options` cannot hold, such as a plain-text credential or a `null`, is left out with a
+warning, and sync keeps it in the Agent's existing entry. Pi uses its built-in MCP; see
 [below](#pi).
 
 VS Code Stable's default user file is:
@@ -728,17 +741,21 @@ project has an **MCP** tab.
   entry. **Opt-in servers** lists the [shared servers](#share-a-server-with-chosen-projects),
   off by default; its switch adds or removes the name in the project's `use`.
   **Only in this project** lists the servers that exist in that project only.
-- On the MCP page, a server's dialog has **Loads in**: **Every project**, or **Only
-  projects that turn it on**. Once a shared server exists, the list splits into **Global**
-  and **Only in chosen projects**, and a shared server's row shows **N projects**.
-  Expanding that row, or choosing **Only projects that turn it on** in the dialog, lists
-  the `mcp.projects` roots with a tick each. **Save** adds or removes the name in the `use`
-  of every root ticked or cleared, in one save. **Add folder…** adds a root that is not
-  listed yet; it has no `targets` of its own, so it uses `mcp.targets`.
+- On the MCP page, a server's dialog has **Loads in**: **Every project** or **Chosen
+  projects**. Once a shared server exists, the list splits into **Global** and **Only in
+  chosen projects**, and a shared server's row shows **N projects**. Expanding that row,
+  or choosing **Chosen projects** in the dialog, lists the `mcp.projects` roots with a tick
+  each. **Save** adds or removes the name in the `use` of every root ticked or cleared, in
+  one save. **Add folder…** adds a root that is not listed yet; it has no `targets` of its
+  own, so it uses `mcp.targets`. A root that defines its own server of the same name is
+  marked **Has its own** and the name. An arrow on each listed root opens that project's
+  **MCP** tab; it waits until the ticks, and in the dialog the other fields, are saved or
+  discarded.
 - A project that uses a shared server can [override](#override-a-shared-server) some of its
   settings. In the expanded row on the MCP page, each project that uses the server shows
   its override, or Pi's tool exposure when it inherits one, with **Override** or **Edit
-  override**; the row header counts the overrides. On a project's **MCP** tab, an
+  override**; the row header counts the overrides. The project list in the server's dialog
+  shows the same, without the buttons. On a project's **MCP** tab, an
   overridden server is tagged **Overridden**, a line under it names what the project
   changes, and a pencil button opens the same dialog. The dialog shows the connection as
   read-only and offers the Agents, Pi's tool exposure and the tool policy, each of which
@@ -1053,7 +1070,8 @@ answer lists at most 200), and `read_skill` reads a `SKILL.md` or another file o
 and for a `SKILL.md` lists the skill's other files. Any Agent that uses MCP tools can read
 skills this way, including through a gateway that passes tools on. A client that declares
 the Skills extension loads skills natively and is not offered these two tools, so it does not
-see each skill twice. Both tools are marked `readOnlyHint`, so a client or gateway that
+see each skill twice. Claude Code (v2.1.332) declares the extension only when it asks for the
+skill list, so it loads skills natively but is still offered both tools. Both tools are marked `readOnlyHint`, so a client or gateway that
 asks before tools that change data calls them without asking. Content read through a tool
 is ordinary text to the Agent: its own skill approval does not apply.
 
@@ -1123,9 +1141,17 @@ mcp:
       targets: [codex]
 ```
 
-Loading skills natively needs the Skills extension. As of October 2026 the common coding
-Agents do not have it yet, so they use the tools: Codex, Cursor, VS Code, Goose and Pi have no support, and Claude Code includes
-support that is not switched on by default. Only a few clients such as mcpc, fast-agent and
+Loading skills natively needs the Skills extension. Claude Code supports it in public beta
+from v2.1.331, in interactive sessions but not `claude -p`. It is on for Pro, Max and Ultra
+plans signed in with `/login`, off for Team and Enterprise until the organization turns it
+on, and still rolling out for API keys and Console logins; see Claude Code's
+[requirements](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers). Tested
+with Claude Code v2.1.332 in November 2026: skills from a stdio `mcp serve` appear in `/skills` as
+`<server>:<skill>`, such as `skillshare:pdf`, run from that command, and their other files
+are read through `resources/read`.
+
+As of October 2026 the other common coding Agents do not have it yet, so they use the tools:
+Codex, Cursor, VS Code, Goose and Pi have no support. Besides Claude Code, only a few clients such as mcpc, fast-agent and
 MCP Inspector do, some in part. The SEP's list of prototype hosts, such as a Codex fork,
 does not mean the released Agents support it. The
 [extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix) lists
@@ -1422,8 +1448,8 @@ Sync preserves `$schema`, `disabledServers`, `enabledServers` and unrelated serv
 It also keeps native per-server fields such as `enabled`, `timeout`, `instructions`,
 `requestIdFormat`, `cwd`, `auth` and `oauth` when updating an existing connection.
 These fields are not `piOptions`: Pi-only settings are never sent to OMP. Import
-warns about native fields that cannot be represented by the portable model; keep
-them in OMP's file. The portable model supports stdio and Streamable HTTP, not
+puts native fields the portable model cannot represent under `options.omp`, and warns
+about one `options` cannot hold. The portable model supports stdio and Streamable HTTP, not
 OMP's legacy SSE transport; unsupported imports are refused rather than converted.
 
 `disabledServers` wins over `enabledServers` and an entry's `enabled` value.

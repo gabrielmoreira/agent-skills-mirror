@@ -37,7 +37,7 @@
 | 3. 页面放进你的界面 | `open` 回调和嵌入方式 | 聊天旁边的页面 | 同上，另外 **Ask** 会新建或打开你的会话 |
 | 4. 作品库 | 根据作品事件生成卡片或列表 | 消息下面的卡片，或你自己的作品列表 | 同上 |
 
-已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity 和 ZCode 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）和 Pi（`plugins/pi`）是基于 kit 的完整适配器。[`plugins/README.md`](../plugins/README.md) 列出了它们。
+已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity 和 ZCode 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）和 OMP（`plugins/omp`）是基于 kit 的完整适配器。[`plugins/README.md`](../plugins/README.md) 列出了它们。
 
 ## 第 0 层：skill 和命令行
 
@@ -268,7 +268,7 @@ export function cardOf(report) {
 - `commands()`（`commands.list`）为命令菜单给出每个已安装类型的一项：要插入的文本（`/artifact slides `）、标题、说明和起始提示。
 - skill 和 `quickstart` 读同一组选项：你的命令、Agent 名字、Agent 怎么调用工具、页面怎么打开、你的规则、要人确认的操作类别。
 
-harness 的规则分两种。`rules` 是文本（最多 4000 个字符），daemon 把它放在 skill 最前面，并说明它优先于后面的说明；它不改变任何权限。`policy` 是 daemon 会照着执行的数据：`offer`（只在被要求时做作品，还是主动提议）、`reuse`（`quickstart` 去哪里找可复用的作品）、`roles`（每种会话能做什么）和 `confirm`（每次都要人批准的操作类别）。单个会话的权限写在 `attach({ may, role })` 里，daemon 列出 `session.may` 时会强制执行（[Agent 工具](integrating/tools.zh-CN.md)）。
+harness 的规则分两种。`rules` 是文本（最多 4000 个字符），daemon 把它放在 skill 最前面，并说明它优先于后面的说明；它不改变任何权限。`policy` 是 daemon 会照着执行的数据：`offer`（只在被要求时做作品，还是主动提议）、`reuse`（`quickstart` 去哪里找可复用的作品）、`artifacts`（新作品默认放哪：`home` 是人的 Open Artifact 文件夹，`workspace` 是工作区；你的应用不让 Agent 往工作文件夹之外写时写 `workspace`，见[设置](settings.zh-CN.md)）、`roles`（每种会话能做什么）和 `confirm`（每次都要人批准的操作类别）。单个会话的权限写在 `attach({ may, role })` 里，daemon 列出 `session.may` 时会强制执行（[Agent 工具](integrating/tools.zh-CN.md)）。
 
 ## Profile
 
@@ -316,4 +316,4 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 宿主与 Shell 之间的每条消息 | [spec/embed.zh-CN.md](spec/embed.zh-CN.md) |
 | profile 的每个字段 | [spec/profile.zh-CN.md](spec/profile.zh-CN.md) |
 | 可运行的示例 | [examples/README.md](../examples/README.md) |
-| 终端 Agent 基于 kit 的完整适配器（Pi） | [plugins/pi](../plugins/pi/README.zh-CN.md) |
+| 终端 Agent 基于 kit 的完整适配器（Pi、OMP） | [plugins/pi](../plugins/pi/README.zh-CN.md)、[plugins/omp](../plugins/omp/README.zh-CN.md) |

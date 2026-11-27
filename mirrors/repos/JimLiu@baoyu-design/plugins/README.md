@@ -15,6 +15,7 @@ every type, with each type's own editor and comments inside. `/open-artifact sli
 | [`zcode/`](zcode/README.md) | ZCode | MCP tools, skill, hooks, extension | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (the extension starts a turn the moment they are sent) |
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifact sidebar page, comment cards, `/open-artifact` | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
 | [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifact` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
+| [`omp/`](omp/README.md) | OMP (`omp` CLI) | native tools, skill, system prompt, `/open-artifact` | right away: the owner's words as a user message (a new turn when OMP is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a card | in the next tool result, or when the person presses "Send comments to ChatGPT" on the card |
 | [`../skills/open-artifact/`](../skills/open-artifact/SKILL.md) | any other agent that reads skills | the command line | in the result of any call, or by `wait` |
 
@@ -51,7 +52,8 @@ comments into your sessions, on `@open-artifact/harness-kit` or over `open-artif
 
 Follow your app's guide above. GitHub Releases includes `open-artifact-plugins.zip` with the prebuilt plugin
 folders, the ChatGPT web connector and the local marketplace catalogs. The
-[quick start](../README.md#1-as-a-plugin-in-your-agent-app-recommended) covers installation from npm for DeepSeek Harness.
+[quick start](../README.md#1-as-a-plugin-in-your-agent-app-recommended) covers installation from npm for DeepSeek Harness,
+Pi and OMP.
 
 ## Build from source
 
@@ -70,6 +72,12 @@ plugin. Each plugin carries the skill with the daemon vendored in `skills/open-a
 `dsh/` is different: it is an npm workspace package (`dsh-open-artifact`) with its own build, `node plugins/dsh/scripts/build.mjs`
 (run by `npm run build`), which writes `lib/` and vendors the daemon into `vendor/`. DeepSeek Harness installs it from
 that folder; `build-plugins.mjs` leaves it alone.
+
+`pi/` and `omp/` are npm packages too (`pi-open-artifact`, `omp-open-artifact`), staged by `scripts/build-npm.mjs`;
+both are loaded as TypeScript as they are. OMP scans the `skills/` folder of an installed extension package, so
+`omp-open-artifact` carries the skill there (rendered for OMP; an installed copy rewrites it with the installed types once its
+daemon answers). OMP 19.2.1's marketplace installer refuses npm sources, so there is no OMP catalog in `dist/plugins`:
+install `omp-open-artifact` from npm directly (`omp plugin install npm:omp-open-artifact`).
 
 ## Use a server instead of this computer
 
@@ -124,6 +132,29 @@ auto off`, `open-artifact remote default <name>`, or the Share panel). No agent 
   `.internal`, one-word names, `nip.io`/`sslip.io` names that spell only private addresses); decided by the name,
   never by what it resolves to. `OPEN_ARTIFACT_REMOTE_INSECURE_HTTP=1` allows any host and makes the daemon warn
   that the token and the artifacts cross the network unencrypted: do not roll it out for a site on the internet.
+
+## Where artifacts go
+
+A call that names no folder leaves the choice to the daemon. With nothing set, it goes by the app's harness profile
+(`policy.artifacts`):
+
+| App | New artifacts go to | To use your Open Artifact folder (`~/OpenArtifact/<project>/<slug>`) |
+| --- | --- | --- |
+| Claude Code | `<workspace>/artifacts/<slug>` | `claude --add-dir ~/OpenArtifact`, or `permissions.additionalDirectories` in its settings |
+| Codex | `<workspace>/artifacts/<slug>` | `codex --add-dir ~/OpenArtifact`, or `sandbox_workspace_write.writable_roots` in `config.toml` |
+| GitHub Copilot CLI | `<workspace>/artifacts/<slug>` | `copilot --add-dir ~/OpenArtifact` |
+| Cursor | `<workspace>/artifacts/<slug>` | none found for `cursor-agent` short of `--force` |
+| Antigravity, ZCode, DeepSeek Harness | `<workspace>/artifacts/<slug>` | not measured |
+| ChatGPT on the web | `<workspace>/artifacts/<slug>` | keep the workspace: the connector knows its artifacts by that path |
+| Pi, the skill's command line, an app without a profile | `~/OpenArtifact/<project>/<slug>` | nothing to set |
+
+The person chooses otherwise with `open-artifact config set artifactsLocation home | workspace` (`--local` for one
+project, `--project` for the repository's own settings file), and the agent, for one artifact, with `location`. In a
+Git checkout the daemon writes `artifacts/.gitignore` when it makes the folder because of an app's default, so the
+checkout stays clean. A workspace-confined daemon always uses the workspace. `open-artifact doctor --harness <name>`,
+run in the project, says where that app's sessions keep new artifacts and who chose it, and warns when the app was not
+told it may write the Open Artifact folder. The whole of it, with what was measured in each app:
+[docs/settings.md](../docs/settings.md).
 
 ## How a plugin reaches the daemon
 

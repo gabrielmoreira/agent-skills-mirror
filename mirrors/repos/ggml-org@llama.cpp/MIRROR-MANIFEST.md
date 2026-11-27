@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 91 file(s) materialized.
+Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 93 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 91
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 23 |
-| Files         | 91 |
+| Files         | 93 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -119,59 +119,61 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 36 | ✓ | [`skills/code-review/SKILL.md`](skills/code-review/SKILL.md) |
 | 37 | ✓ | [`skills/slice-model/SKILL.md`](skills/slice-model/SKILL.md) |
 | 38 | ✓ | [`skills/slice-model/slice_model.py`](skills/slice-model/slice_model.py) |
-| 39 | ✓ | [`skills/update-fusion-table/SKILL.md`](skills/update-fusion-table/SKILL.md) |
-| 40 | ✓ | [`tests/fusion/README.md`](tests/fusion/README.md) |
-| 41 | ✓ | [`tools/batched-bench/README.md`](tools/batched-bench/README.md) |
-| 42 | ✓ | [`tools/cvector-generator/README.md`](tools/cvector-generator/README.md) |
-| 43 | ✓ | [`tools/export-lora/README.md`](tools/export-lora/README.md) |
-| 44 | ✓ | [`tools/fit-params/README.md`](tools/fit-params/README.md) |
-| 45 | ✓ | [`tools/gguf-split/README.md`](tools/gguf-split/README.md) |
-| 46 | ✓ | [`tools/imatrix/README.md`](tools/imatrix/README.md) |
-| 47 | ✓ | [`tools/llama-bench/README.md`](tools/llama-bench/README.md) |
-| 48 | ✓ | [`tools/mtmd/README-dev.md`](tools/mtmd/README-dev.md) |
-| 49 | ✓ | [`tools/mtmd/README.md`](tools/mtmd/README.md) |
-| 50 | ✓ | [`tools/perplexity/README.md`](tools/perplexity/README.md) |
-| 51 | ✓ | [`tools/quantize/README.md`](tools/quantize/README.md) |
-| 52 | ✓ | [`tools/results/README.md`](tools/results/README.md) |
-| 53 | ✓ | [`tools/rpc/README.md`](tools/rpc/README.md) |
-| 54 | ✓ | [`tools/server/bench/README.md`](tools/server/bench/README.md) |
-| 55 | ✓ | [`tools/server/bench/speed-bench/README.md`](tools/server/bench/speed-bench/README.md) |
-| 56 | ✓ | [`tools/server/tests/README.md`](tools/server/tests/README.md) |
-| 57 | ✓ | [`tools/tts/README.md`](tools/tts/README.md) |
-| 58 | ✓ | [`tools/tuning/README.md`](tools/tuning/README.md) |
-| 59 | ✓ | [`ui/apps/chat/AGENTS.md`](ui/apps/chat/AGENTS.md) |
-| 60 | ✓ | [`ui/apps/chat/alias/README.md`](ui/apps/chat/alias/README.md) |
-| 61 | ✓ | [`ui/apps/chat/demo/README.md`](ui/apps/chat/demo/README.md) |
-| 62 | ✓ | [`ui/apps/chat/DESIGN.md`](ui/apps/chat/DESIGN.md) |
-| 63 | ✓ | [`ui/apps/chat/README.md`](ui/apps/chat/README.md) |
-| 64 | ✓ | [`ui/apps/chat/src/lib/components/app/SKILL.md`](ui/apps/chat/src/lib/components/app/SKILL.md) |
-| 65 | ✓ | [`ui/lib/harness/README.md`](ui/lib/harness/README.md) |
-| 66 | ✓ | [`ui/lib/ui/README.md`](ui/lib/ui/README.md) |
-| 67 | ✓ | [`ui/lib/voice/README.md`](ui/lib/voice/README.md) |
-| 68 | ✓ | [`ui/README.md`](ui/README.md) |
-| 69 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 70 | → | [`ci/README.md`](ci/README.md) |
-| 71 | → | [`common/jinja/README.md`](common/jinja/README.md) |
-| 72 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 73 | → | [`docs/android.md`](docs/android.md) |
-| 74 | → | [`docs/autoparser.md`](docs/autoparser.md) |
-| 75 | → | [`docs/build.md`](docs/build.md) |
-| 76 | → | [`docs/completions.md`](docs/completions.md) |
-| 77 | → | [`docs/development/HOWTO-add-model.md`](docs/development/HOWTO-add-model.md) |
-| 78 | → | [`docs/development/parsing.md`](docs/development/parsing.md) |
-| 79 | → | [`docs/development/token_generation_performance_tips.md`](docs/development/token_generation_performance_tips.md) |
-| 80 | → | [`docs/docker.md`](docs/docker.md) |
-| 81 | → | [`docs/models.md`](docs/models.md) |
-| 82 | → | [`docs/multi-gpu.md`](docs/multi-gpu.md) |
-| 83 | → | [`docs/multimodal/tts.md`](docs/multimodal/tts.md) |
-| 84 | → | [`docs/release.md`](docs/release.md) |
-| 85 | → | [`docs/xcframework.md`](docs/xcframework.md) |
-| 86 | → | [`grammars/README.md`](grammars/README.md) |
-| 87 | → | [`README.md`](README.md) |
-| 88 | → | [`tools/cli/README.md`](tools/cli/README.md) |
-| 89 | → | [`tools/completion/README.md`](tools/completion/README.md) |
-| 90 | → | [`tools/server/README-dev.md`](tools/server/README-dev.md) |
-| 91 | → | [`tools/server/README.md`](tools/server/README.md) |
+| 39 | ✓ | [`skills/ui-demo/SKILL.md`](skills/ui-demo/SKILL.md) |
+| 40 | ✓ | [`skills/update-fusion-table/SKILL.md`](skills/update-fusion-table/SKILL.md) |
+| 41 | ✓ | [`tests/fusion/README.md`](tests/fusion/README.md) |
+| 42 | ✓ | [`tools/batched-bench/README.md`](tools/batched-bench/README.md) |
+| 43 | ✓ | [`tools/cvector-generator/README.md`](tools/cvector-generator/README.md) |
+| 44 | ✓ | [`tools/export-lora/README.md`](tools/export-lora/README.md) |
+| 45 | ✓ | [`tools/fit-params/README.md`](tools/fit-params/README.md) |
+| 46 | ✓ | [`tools/gguf-split/README.md`](tools/gguf-split/README.md) |
+| 47 | ✓ | [`tools/imatrix/README.md`](tools/imatrix/README.md) |
+| 48 | ✓ | [`tools/llama-bench/README.md`](tools/llama-bench/README.md) |
+| 49 | ✓ | [`tools/mtmd/README-dev.md`](tools/mtmd/README-dev.md) |
+| 50 | ✓ | [`tools/mtmd/README.md`](tools/mtmd/README.md) |
+| 51 | ✓ | [`tools/perplexity/README.md`](tools/perplexity/README.md) |
+| 52 | ✓ | [`tools/quantize/README.md`](tools/quantize/README.md) |
+| 53 | ✓ | [`tools/results/README.md`](tools/results/README.md) |
+| 54 | ✓ | [`tools/rpc/README.md`](tools/rpc/README.md) |
+| 55 | ✓ | [`tools/server/bench/README.md`](tools/server/bench/README.md) |
+| 56 | ✓ | [`tools/server/bench/speed-bench/README.md`](tools/server/bench/speed-bench/README.md) |
+| 57 | ✓ | [`tools/server/tests/README.md`](tools/server/tests/README.md) |
+| 58 | ✓ | [`tools/tts/README.md`](tools/tts/README.md) |
+| 59 | ✓ | [`tools/tuning/README.md`](tools/tuning/README.md) |
+| 60 | ✓ | [`ui/apps/chat/AGENTS.md`](ui/apps/chat/AGENTS.md) |
+| 61 | ✓ | [`ui/apps/chat/alias/README.md`](ui/apps/chat/alias/README.md) |
+| 62 | ✓ | [`ui/apps/chat/demo/README.md`](ui/apps/chat/demo/README.md) |
+| 63 | ✓ | [`ui/apps/chat/DESIGN.md`](ui/apps/chat/DESIGN.md) |
+| 64 | ✓ | [`ui/apps/chat/README.md`](ui/apps/chat/README.md) |
+| 65 | ✓ | [`ui/apps/chat/src/lib/components/app/SKILL.md`](ui/apps/chat/src/lib/components/app/SKILL.md) |
+| 66 | ✓ | [`ui/lib/demo/README.md`](ui/lib/demo/README.md) |
+| 67 | ✓ | [`ui/lib/harness/README.md`](ui/lib/harness/README.md) |
+| 68 | ✓ | [`ui/lib/ui/README.md`](ui/lib/ui/README.md) |
+| 69 | ✓ | [`ui/lib/voice/README.md`](ui/lib/voice/README.md) |
+| 70 | ✓ | [`ui/README.md`](ui/README.md) |
+| 71 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 72 | → | [`ci/README.md`](ci/README.md) |
+| 73 | → | [`common/jinja/README.md`](common/jinja/README.md) |
+| 74 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 75 | → | [`docs/android.md`](docs/android.md) |
+| 76 | → | [`docs/autoparser.md`](docs/autoparser.md) |
+| 77 | → | [`docs/build.md`](docs/build.md) |
+| 78 | → | [`docs/completions.md`](docs/completions.md) |
+| 79 | → | [`docs/development/HOWTO-add-model.md`](docs/development/HOWTO-add-model.md) |
+| 80 | → | [`docs/development/parsing.md`](docs/development/parsing.md) |
+| 81 | → | [`docs/development/token_generation_performance_tips.md`](docs/development/token_generation_performance_tips.md) |
+| 82 | → | [`docs/docker.md`](docs/docker.md) |
+| 83 | → | [`docs/models.md`](docs/models.md) |
+| 84 | → | [`docs/multi-gpu.md`](docs/multi-gpu.md) |
+| 85 | → | [`docs/multimodal/tts.md`](docs/multimodal/tts.md) |
+| 86 | → | [`docs/release.md`](docs/release.md) |
+| 87 | → | [`docs/xcframework.md`](docs/xcframework.md) |
+| 88 | → | [`grammars/README.md`](grammars/README.md) |
+| 89 | → | [`README.md`](README.md) |
+| 90 | → | [`tools/cli/README.md`](tools/cli/README.md) |
+| 91 | → | [`tools/completion/README.md`](tools/completion/README.md) |
+| 92 | → | [`tools/server/README-dev.md`](tools/server/README-dev.md) |
+| 93 | → | [`tools/server/README.md`](tools/server/README.md) |
 
 ---
 

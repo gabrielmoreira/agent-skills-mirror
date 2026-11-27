@@ -121,8 +121,12 @@ Either command with no council parked is refused with `invalid params`.
 ### Ultraplan and ultrareview
 
 Neither emits events — they are started and then polled — so progress is reported as
-`agent_thought_chunk` heartbeats. The agent does not stop either run on a cancel:
-cancelling one abandons the poll, and the run carries on.
+`agent_thought_chunk` updates: each poll that finds new posts on the run's forum sends their
+titles, one `<author>: <title>` line each (the planner's questions, each reviewer's findings; a
+`user` or `orchestrator` author the forum does not vouch for is marked `(unverified)`),
+and a poll that finds none sends a `.` heartbeat. A run without a forum sends only the heartbeat.
+The agent does not stop either run on a cancel: cancelling one abandons the poll, and the run
+carries on.
 
 ## Cross-engine model selector
 
@@ -135,10 +139,9 @@ another engine starts a new one, since one engine cannot read another's.
 
 Other engines are absent for different reasons:
 
-- **`gemini`** and **`cursor`** — legacy engines (the Gemini CLI is sunset and
-  superseded by Antigravity; Cursor is superseded by Grok Build in this lineup).
-  Their models are filtered out of the list; a model name that routes to one, set
-  through `CLAWO_ACP_MODEL`, still works.
+- **`gemini`** — a legacy engine (the Gemini CLI is sunset and superseded by
+  Antigravity). Its models are filtered out of the list; a model name that routes
+  to it, set through `CLAWO_ACP_MODEL`, still works.
 - **`opencode`** — its models are open-ended `provider/model` strings with nothing
   in the registry to enumerate, and no model name routes to it (a `provider/model`
   string resolves to the Claude Code engine), so the ACP agent does not start

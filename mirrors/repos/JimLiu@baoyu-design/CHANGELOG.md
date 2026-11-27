@@ -1,10 +1,66 @@
 # Changelog
 
 Every release of Open Artifact: the `@open-artifact/*` libraries, `@open-artifact/cli`, `dsh-open-artifact`,
-`pi-open-artifact` and the agent plugins. Since 0.9.0 they all share one version; before that `dsh-open-artifact` had its own (noted per release).
+`pi-open-artifact`, `omp-open-artifact` and the agent plugins. Since 0.9.0 they all share one version; before that `dsh-open-artifact` had its own (noted per release).
 
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
+
+## [0.17.0] - 2026-11-26
+
+Edit video footage in Motion, draw with a pen or touch on Whiteboard, and make artifacts from OMP.
+
+### Added
+
+- Motion can add a video from a file picker or a drop, keep the chosen part and convert it to an H.264/AAC MP4 under the 20 MiB upload limit. Trim clips on the timeline, set their start and end, split at the playhead or remove the video from a scene; edits can be undone. Clips can play from an offset at 0.25–4× speed with their own sound and captions; the score ducks beneath speech, and MP4 and HTML exports keep the sound and captions. `kit.count` animates a number to the value in the markup.
+- Motion adds Read as text and Describe scenes aloud, Undo and Redo in the touch panel menu, grouped comment marks on the timeline, and explanations when a text's own styling disables a control.
+- Whiteboard adds editable SVG layers, pressure-sensitive pen strokes, stylus erasing, lasso selection and touch gestures, with improvements to text overflow, embedded content and keyboard access.
+- OMP support: `omp plugin install npm:omp-open-artifact` installs the Artifact, ArtifactData and ArtifactComments tools, the skill and `/open-artifact`. Page requests and comments reach the owning session, including after resume, and the adapter follows new, resumed and forked sessions.
+- The official website at [openartifact.net](https://openartifact.net) includes English and Simplified Chinese documentation, raw Markdown and `llms.txt` for agents, and a live browser playground running the real editors with a simulated agent.
+- Design System fonts can declare OpenType `features` and a `unicodeRange` in `tokens.json`; valid values become `@font-face` rules, and invalid values produce check errors without removing the font.
+
+### Changed
+
+- Desktop tabs can be reordered, scroll when they overflow and have their own menus. Top-level view connections use WebSockets, with an event-stream fallback, to avoid the browser's connection limit. The desktop and development Dock icons use the coloured brand mark.
+- Design System asset previews choose a light or dark backdrop when a mark needs contrast. Read-only token values wrap to show their full contents, and agents follow the questions in a design system's README before building.
+- DSH shows the person's own words for a page request and an expandable chip for the selection, while preserving the full request sent to the agent.
+
+### Fixed
+
+- Ask messages are sent in full. The Shell and editors refuse input over 8,000 UTF-8 bytes and keep the draft; Docs' Ask Agent uses the comment limit of 4,096 bytes, including its `@Agent ` prefix. Comments, replies and edits over 4,096 bytes are refused instead of silently shortened. Requests leave room for the selection appended to the person's words, and failed sends preserve drafts.
+- Saving with Command/Ctrl-S inside a Design System field commits the draft before saving and keeps focus, including on non-Latin keyboard layouts.
+- OMP accepts a wake without waiting for the entire agent turn to finish, preventing duplicate deliveries of long-running requests. Repeated turns replace the existing Open Artifact prompt block, and a source checkout keeps its tracked skill file.
+- `publish` refuses mistaken `file_path` or `asset` arguments and points the caller to `upload`; hosted uploads use base64 `files`.
+
+### Integrators
+
+- The optional `wake.request.parts` feature lets `wake.deliver` entries in `source.requests[]` carry `userText` (the person's words with line breaks) and `selectionSnapshot` (a bounded description of the selection at Send). The full agent text is unchanged, so adapters that ignore the fields keep working. Docs comments sent to the agent preserve the same parts through the Shell broker; `CommentsCapability.sendToAgent` and `POST _api/comments/send` accept them too.
+- A shipped OMP harness profile (`omp`, L3 over the Harness API) identifies sessions with `OMP_BASH_SESSION`. The Harness protocol version remains 1.
+
+## [0.16.3] - 2026-11-26
+
+Choose where new artifacts go, see each artifact's project, and stop leftover comment monitors.
+
+### Added
+
+- New artifacts go under the Open Artifact folder (`~/OpenArtifact/<project>/<slug>`) or in the workspace (`<workspace>/artifacts/<slug>`), as the `artifactsLocation` setting says. The call's own folder comes first, then the person's entry for the project, the project's `.agents/open-artifact/settings.json` (only `artifactsLocation` and `artifactsDir` are read), the person's setting, the harness profile, and then the Open Artifact folder. In a Git checkout the daemon writes `artifacts/.gitignore` when it makes that folder. A workspace-confined daemon reads none of these.
+- `open-artifact config` lists, gets, sets and unsets the plain settings in the person's file, a project's file (`--project`), or the person's entry for a project (`--local`). Only the person changes them.
+- `open-artifact doctor` says where a session keeps new artifacts for a folder (`--workspace`, otherwise where it runs) and who chose that, whether the Open Artifact folder can be written, which keys in the project's settings file are not used, and which `projects` entries point at folders that are gone. For Claude Code, Codex, Copilot CLI and Cursor it warns when the app keeps its agent to the working folder and names the setting to add. For Claude Code and Codex it reports ok when the app's own settings already allow the folder.
+- The daemon's home page and the library page (Desktop's home tab, the DSH plugin) show the project each artifact was made for, and filter by it: a row above the grid on the home page, a Project submenu and search on the library page. Desktop's sidebar shows the project when you point at a row.
+
+### Changed
+
+- Every shipped harness profile except Pi keeps new artifacts in the workspace, since those apps ask before writing outside the working folder or refuse to. Records keep their project (a linked worktree counts as its repository's project), and listings and reuse group by project.
+- The icon is a new line mark of two overlapping rounded squares, in the plugins' SVG and PNG icons, at the top of the ChatGPT, MCP app and MCP pages, and in the sidebars of the DeepSeek Harness, Desktop and the library page. Desktop's app icon is the mark in white on the brand blue.
+
+### Fixed
+
+- The Claude Code plugin's comment monitor (`open-artifact watch`) exits once the Claude Code process or the shell that started it is gone, or once its output can no longer be written. Before, a session that was closed without stopping the monitor (on Windows a child process outlives its parent) or that crashed left a Node.js process behind ([#32](https://github.com/JimLiu/open-artifact/issues/32)).
+
+### Integrators
+
+- `HarnessPolicy.artifacts` (`home` or `workspace`) says where a harness's sessions put new artifacts when neither the call nor the settings say; leaving it out means `home`. Every shipped profile except Pi now sets `workspace`.
+- `HostLibraryFilter.workspace` also matches artifacts made for a project that the folder is in or holds, and `ArtifactView.project` names that project. The Harness protocol version remains 1.
 
 ## [0.16.2] - 2026-11-25
 
@@ -680,6 +736,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.17.0]: https://github.com/JimLiu/open-artifact/compare/v0.16.3...v0.17.0
+[0.16.3]: https://github.com/JimLiu/open-artifact/compare/v0.16.2...v0.16.3
 [0.16.2]: https://github.com/JimLiu/open-artifact/compare/v0.16.1...v0.16.2
 [0.16.1]: https://github.com/JimLiu/open-artifact/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/JimLiu/open-artifact/compare/v0.15.0...v0.16.0

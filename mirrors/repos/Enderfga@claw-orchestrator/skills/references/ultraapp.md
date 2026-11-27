@@ -66,6 +66,15 @@ Three consequences worth knowing:
   state machine. `interview` and `queued` are the exception — nothing is running
   yet, so there is no run to project from.
 
+The council in `synth` runs on the run's forum, as a `council` node does (see
+[council.md](./council.md#the-run-forum)). The workflow sets `forum`, and the
+`synth` node names its seats (`seats: ['agent-A', 'agent-B', 'agent-C']`), so they
+are the forum's members: each is briefed for its round, can ask the others with
+`ASK @agent-B`, and has its round report posted for it. The council's sessions
+carry the build run's id. Each round report becomes a `council-round` build
+event (`{ round, agentName, vote }`, the vote read from the seat's reply), which
+the narrator turns into chat between `build-start` and `council-consensus`.
+
 The interview and the done-mode conversation are deliberately not workflows.
 They are user-driven and open-ended, with no predetermined sequence of steps;
 a workflow expressing them would be a router self-loop or a single node with a
@@ -217,11 +226,11 @@ ultraapp_start_container ultraapp_stop_container ultraapp_delete
 After the run reaches `done`, chat input goes to a per-run Haiku
 classifier. Three classes:
 
-| Class        | Routes to         | Behaviour                                                                                                                                                                                                                                                                                                                                                           |
-| ------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Class        | Routes to         | Behaviour                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cosmetic`   | Patcher           | Copies the live version's codebase to the next `versions/vN/`, then a Claude Opus session generates a unified diff against the copy → `applyUnifiedDiff` (every file it names must resolve inside the copy, symlinks included, and a diff with one refused or conflicting file applies nothing) → validate via fix-on-failure. On success the copy is recorded as `vN` (not deployed; the live app is untouched until you promote it); on any failure the copy is discarded and the reason posted to chat. |
-| `spec-delta` | Focused interview | Flips mode back to `interview` with a bootstrap message that names the field(s) being changed. Completion auto-triggers a fresh `startBuild`, which builds the next `vN`, deploys it in place of the live version and stops the one it replaced.                                                                                                                    |
-| `structural` | Suggestion only   | Posts a narrator note: "this sounds like a different app — click + New".                                                                                                                                                                                                                                                                                            |
+| `spec-delta` | Focused interview | Flips mode back to `interview` with a bootstrap message that names the field(s) being changed. Completion auto-triggers a fresh `startBuild`, which builds the next `vN`, deploys it in place of the live version and stops the one it replaced.                                                                                                                                                                                                                                                           |
+| `structural` | Suggestion only   | Posts a narrator note: "this sounds like a different app — click + New".                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 To change which version is live, use `promote-version` (HTTP),
 `ultraapp_promote_version` (MCP) or **Promote** in the dashboard's Versions panel.

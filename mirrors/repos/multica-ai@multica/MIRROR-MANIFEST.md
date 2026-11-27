@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `multica-ai/multica` — 26 default patterns, 12 followed patterns, 40 file(s) materialized.
+Mirror of `multica-ai/multica` — 26 default patterns, 13 followed patterns, 41 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `multica-ai/multica` — 26 default patterns, 12 followed patterns, 40
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 12 |
-| Files         | 40 |
+| Followed pats | 13 |
+| Files         | 41 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `multica-ai/multica` — 26 default patterns, 12 followed patterns, 40
 
 - `CONTRIBUTING.md`
 - `.github/RELEASING.md`
+- `SECURITY.md`
 - `README.md`
 - `.github/PULL_REQUEST_TEMPLATE.md`
 - `VISION.md`
@@ -106,10 +107,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 34 | → | [`README.ja.md`](README.ja.md) |
 | 35 | → | [`README.md`](README.md) |
 | 36 | → | [`README.zh.md`](README.zh.md) |
-| 37 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
-| 38 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
-| 39 | → | [`VISION.md`](VISION.md) |
-| 40 | → | [`VISION.zh.md`](VISION.zh.md) |
+| 37 | → | [`SECURITY.md`](SECURITY.md) |
+| 38 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
+| 39 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
+| 40 | → | [`VISION.md`](VISION.md) |
+| 41 | → | [`VISION.zh.md`](VISION.zh.md) |
 
 ---
 

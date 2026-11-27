@@ -218,7 +218,12 @@
       "description": "Meta-agent that routes bioinformatics requests to specialised sub-skills. Handles file type detection, analysis planning, report generation, and reproducibility export.",
       "version": "0.1.0",
       "trigger_keywords": [],
-      "tags": []
+      "tags": [
+        "bioinformatics",
+        "genomics",
+        "workflows",
+        "reproducibility"
+      ]
     },
     {
       "name": "bioconductor-bridge",
@@ -888,7 +893,12 @@
       "description": "Compute HEIM diversity and equity metrics from VCF or ancestry data. Generates heterozygosity, FST, PCA plots, and a composite HEIM Equity Score with markdown reports.",
       "version": "0.1.0",
       "trigger_keywords": [],
-      "tags": []
+      "tags": [
+        "genomics",
+        "population-genetics",
+        "ancestry",
+        "vcf"
+      ]
     },
     {
       "name": "fastreer",

@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `maximhq/bifrost` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
+Mirror of `maximhq/bifrost` — 26 default patterns, 0 followed patterns, 24 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `maximhq/bifrost` — 26 default patterns, 0 followed patterns, 20 fil
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 20 |
+| Files         | 24 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,18 +67,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`.claude/skills/harness-test-writer/SKILL.md`](.claude/skills/harness-test-writer/SKILL.md) |
 | 7 | ✓ | [`.claude/skills/helm-update/SKILL.md`](.claude/skills/helm-update/SKILL.md) |
 | 8 | ✓ | [`.claude/skills/investigate-issue/SKILL.md`](.claude/skills/investigate-issue/SKILL.md) |
-| 9 | ✓ | [`.claude/skills/release-checklist/SKILL.md`](.claude/skills/release-checklist/SKILL.md) |
-| 10 | ✓ | [`.claude/skills/resolve-pr-comments-stack/SKILL.md`](.claude/skills/resolve-pr-comments-stack/SKILL.md) |
-| 11 | ✓ | [`.claude/skills/resolve-pr-comments/SKILL.md`](.claude/skills/resolve-pr-comments/SKILL.md) |
-| 12 | ✓ | [`.claude/skills/review-pr/SKILL.md`](.claude/skills/review-pr/SKILL.md) |
-| 13 | ✓ | [`.claude/skills/security-audit/ATTACK-CLASSES.md`](.claude/skills/security-audit/ATTACK-CLASSES.md) |
-| 14 | ✓ | [`.claude/skills/security-audit/HUNTING.md`](.claude/skills/security-audit/HUNTING.md) |
-| 15 | ✓ | [`.claude/skills/security-audit/RECONNAISSANCE.md`](.claude/skills/security-audit/RECONNAISSANCE.md) |
-| 16 | ✓ | [`.claude/skills/security-audit/SKILL.md`](.claude/skills/security-audit/SKILL.md) |
-| 17 | ✓ | [`.claude/skills/security-audit/VALIDATION-AND-REPORTING.md`](.claude/skills/security-audit/VALIDATION-AND-REPORTING.md) |
-| 18 | ✓ | [`.claude/skills/split-commit-into-stack/SKILL.md`](.claude/skills/split-commit-into-stack/SKILL.md) |
-| 19 | ✓ | [`.claude/skills/stack-absorb/SKILL.md`](.claude/skills/stack-absorb/SKILL.md) |
-| 20 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 9 | ✓ | [`.claude/skills/live-store/SKILL.md`](.claude/skills/live-store/SKILL.md) |
+| 10 | ✓ | [`.claude/skills/mcp-harness/SKILL.md`](.claude/skills/mcp-harness/SKILL.md) |
+| 11 | ✓ | [`.claude/skills/release-checklist/SKILL.md`](.claude/skills/release-checklist/SKILL.md) |
+| 12 | ✓ | [`.claude/skills/resolve-pr-comments-stack/SKILL.md`](.claude/skills/resolve-pr-comments-stack/SKILL.md) |
+| 13 | ✓ | [`.claude/skills/resolve-pr-comments/SKILL.md`](.claude/skills/resolve-pr-comments/SKILL.md) |
+| 14 | ✓ | [`.claude/skills/review-pr/SKILL.md`](.claude/skills/review-pr/SKILL.md) |
+| 15 | ✓ | [`.claude/skills/routing-harness/SKILL.md`](.claude/skills/routing-harness/SKILL.md) |
+| 16 | ✓ | [`.claude/skills/security-audit/ATTACK-CLASSES.md`](.claude/skills/security-audit/ATTACK-CLASSES.md) |
+| 17 | ✓ | [`.claude/skills/security-audit/HUNTING.md`](.claude/skills/security-audit/HUNTING.md) |
+| 18 | ✓ | [`.claude/skills/security-audit/RECONNAISSANCE.md`](.claude/skills/security-audit/RECONNAISSANCE.md) |
+| 19 | ✓ | [`.claude/skills/security-audit/SKILL.md`](.claude/skills/security-audit/SKILL.md) |
+| 20 | ✓ | [`.claude/skills/security-audit/VALIDATION-AND-REPORTING.md`](.claude/skills/security-audit/VALIDATION-AND-REPORTING.md) |
+| 21 | ✓ | [`.claude/skills/semantic-cache-wiring/SKILL.md`](.claude/skills/semantic-cache-wiring/SKILL.md) |
+| 22 | ✓ | [`.claude/skills/split-commit-into-stack/SKILL.md`](.claude/skills/split-commit-into-stack/SKILL.md) |
+| 23 | ✓ | [`.claude/skills/stack-absorb/SKILL.md`](.claude/skills/stack-absorb/SKILL.md) |
+| 24 | ✓ | [`AGENTS.md`](AGENTS.md) |
 
 ---
 

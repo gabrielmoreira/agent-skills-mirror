@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JimLiu/baoyu-design` — 26 default patterns, 63 followed patterns, 104 file(s) materialized.
+Mirror of `JimLiu/baoyu-design` — 26 default patterns, 67 followed patterns, 112 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 63 followed patterns, 1
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 63 |
-| Files         | 104 |
+| Followed pats | 67 |
+| Files         | 112 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,6 +63,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 63 followed patterns, 1
 - `docs/overview.zh-CN.md`
 - `docs/artifact-types.zh-CN.md`
 - `docs/agent-guide.zh-CN.md`
+- `docs/settings.zh-CN.md`
 - `docs/integrating.zh-CN.md`
 - `packages/harness-kit/README.md`
 - `examples/README.md`
@@ -83,6 +84,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 63 followed patterns, 1
 - `plugins/zcode/README.md`
 - `plugins/chatgpt/README.md`
 - `plugins/pi/README.zh-CN.md`
+- `plugins/omp/README.zh-CN.md`
 - `plugins/README.md`
 - `docs/hosting.zh-CN.md`
 - `docs/hosting-lan.zh-CN.md`
@@ -95,6 +97,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 63 followed patterns, 1
 - `docs/overview.md`
 - `docs/artifact-types.md`
 - `docs/agent-guide.md`
+- `docs/settings.md`
 - `docs/integrating.md`
 - `docs/types/slides.md`
 - `docs/types/design.md`
@@ -106,6 +109,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 63 followed patterns, 1
 - `docs/types/motion.md`
 - `docs/types/page.md`
 - `plugins/pi/README.md`
+- `plugins/omp/README.md`
 - `docs/hosting.md`
 - `docs/hosting-lan.md`
 - `docs/hosting-server.md`
@@ -158,73 +162,81 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 35 | ✓ | [`packages/host/README.md`](packages/host/README.md) |
 | 36 | ✓ | [`packages/library-page/README.md`](packages/library-page/README.md) |
 | 37 | ✓ | [`plugins/dsh/README.md`](plugins/dsh/README.md) |
-| 38 | ✓ | [`skills/open-artifact/reference/new-type.md`](skills/open-artifact/reference/new-type.md) |
-| 39 | ✓ | [`skills/open-artifact/scripts/open-artifact.mjs`](skills/open-artifact/scripts/open-artifact.mjs) |
-| 40 | ✓ | [`skills/open-artifact/SKILL.md`](skills/open-artifact/SKILL.md) |
-| 41 | ✓ | [`test-artifacts/README.md`](test-artifacts/README.md) |
-| 42 | → | [`apps/desktop/RELEASING.md`](apps/desktop/RELEASING.md) |
-| 43 | → | [`apps/desktop/RELEASING.zh-CN.md`](apps/desktop/RELEASING.zh-CN.md) |
-| 44 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 45 | → | [`docs/agent-guide.md`](docs/agent-guide.md) |
-| 46 | → | [`docs/agent-guide.zh-CN.md`](docs/agent-guide.zh-CN.md) |
-| 47 | → | [`docs/artifact-types.md`](docs/artifact-types.md) |
-| 48 | → | [`docs/artifact-types.zh-CN.md`](docs/artifact-types.zh-CN.md) |
-| 49 | → | [`docs/connecting-agents.md`](docs/connecting-agents.md) |
-| 50 | → | [`docs/connecting-agents.zh-CN.md`](docs/connecting-agents.zh-CN.md) |
-| 51 | → | [`docs/hosting-cloudflare.md`](docs/hosting-cloudflare.md) |
-| 52 | → | [`docs/hosting-cloudflare.zh-CN.md`](docs/hosting-cloudflare.zh-CN.md) |
-| 53 | → | [`docs/hosting-lan.md`](docs/hosting-lan.md) |
-| 54 | → | [`docs/hosting-lan.zh-CN.md`](docs/hosting-lan.zh-CN.md) |
-| 55 | → | [`docs/hosting-server.md`](docs/hosting-server.md) |
-| 56 | → | [`docs/hosting-server.zh-CN.md`](docs/hosting-server.zh-CN.md) |
-| 57 | → | [`docs/hosting.md`](docs/hosting.md) |
-| 58 | → | [`docs/hosting.zh-CN.md`](docs/hosting.zh-CN.md) |
-| 59 | → | [`docs/integrating.md`](docs/integrating.md) |
-| 60 | → | [`docs/integrating.zh-CN.md`](docs/integrating.zh-CN.md) |
-| 61 | → | [`docs/integrating/tools.md`](docs/integrating/tools.md) |
-| 62 | → | [`docs/overview.md`](docs/overview.md) |
-| 63 | → | [`docs/overview.zh-CN.md`](docs/overview.zh-CN.md) |
-| 64 | → | [`docs/plugins.md`](docs/plugins.md) |
-| 65 | → | [`docs/plugins.zh-CN.md`](docs/plugins.zh-CN.md) |
-| 66 | → | [`docs/README.md`](docs/README.md) |
-| 67 | → | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
-| 68 | → | [`docs/references/architecture.md`](docs/references/architecture.md) |
-| 69 | → | [`docs/references/artifact-types.md`](docs/references/artifact-types.md) |
-| 70 | → | [`docs/references/build-test-release.md`](docs/references/build-test-release.md) |
-| 71 | → | [`docs/references/docs-maintenance.md`](docs/references/docs-maintenance.md) |
-| 72 | → | [`docs/types/data.md`](docs/types/data.md) |
-| 73 | → | [`docs/types/data.zh-CN.md`](docs/types/data.zh-CN.md) |
-| 74 | → | [`docs/types/design-system.md`](docs/types/design-system.md) |
-| 75 | → | [`docs/types/design-system.zh-CN.md`](docs/types/design-system.zh-CN.md) |
-| 76 | → | [`docs/types/design.md`](docs/types/design.md) |
-| 77 | → | [`docs/types/design.zh-CN.md`](docs/types/design.zh-CN.md) |
-| 78 | → | [`docs/types/docs.md`](docs/types/docs.md) |
-| 79 | → | [`docs/types/docs.zh-CN.md`](docs/types/docs.zh-CN.md) |
-| 80 | → | [`docs/types/motion.md`](docs/types/motion.md) |
-| 81 | → | [`docs/types/motion.zh-CN.md`](docs/types/motion.zh-CN.md) |
-| 82 | → | [`docs/types/page.md`](docs/types/page.md) |
-| 83 | → | [`docs/types/page.zh-CN.md`](docs/types/page.zh-CN.md) |
-| 84 | → | [`docs/types/sheets.md`](docs/types/sheets.md) |
-| 85 | → | [`docs/types/sheets.zh-CN.md`](docs/types/sheets.zh-CN.md) |
-| 86 | → | [`docs/types/slides.md`](docs/types/slides.md) |
-| 87 | → | [`docs/types/slides.zh-CN.md`](docs/types/slides.zh-CN.md) |
-| 88 | → | [`docs/types/whiteboard.md`](docs/types/whiteboard.md) |
-| 89 | → | [`docs/types/whiteboard.zh-CN.md`](docs/types/whiteboard.zh-CN.md) |
-| 90 | → | [`examples/README.md`](examples/README.md) |
-| 91 | → | [`packages/harness-kit/README.md`](packages/harness-kit/README.md) |
-| 92 | → | [`plugins/antigravity/README.md`](plugins/antigravity/README.md) |
-| 93 | → | [`plugins/chatgpt/README.md`](plugins/chatgpt/README.md) |
-| 94 | → | [`plugins/claude-code/README.md`](plugins/claude-code/README.md) |
-| 95 | → | [`plugins/codex/README.md`](plugins/codex/README.md) |
-| 96 | → | [`plugins/copilot/README.md`](plugins/copilot/README.md) |
-| 97 | → | [`plugins/cursor/README.md`](plugins/cursor/README.md) |
-| 98 | → | [`plugins/pi/README.md`](plugins/pi/README.md) |
-| 99 | → | [`plugins/pi/README.zh-CN.md`](plugins/pi/README.zh-CN.md) |
-| 100 | → | [`plugins/README.md`](plugins/README.md) |
-| 101 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
-| 102 | → | [`README.ja.md`](README.ja.md) |
-| 103 | → | [`README.md`](README.md) |
-| 104 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 38 | ✓ | [`plugins/omp/skills/open-artifact/SKILL.md`](plugins/omp/skills/open-artifact/SKILL.md) |
+| 39 | ✓ | [`skills/open-artifact/reference/new-type.md`](skills/open-artifact/reference/new-type.md) |
+| 40 | ✓ | [`skills/open-artifact/scripts/open-artifact.mjs`](skills/open-artifact/scripts/open-artifact.mjs) |
+| 41 | ✓ | [`skills/open-artifact/SKILL.md`](skills/open-artifact/SKILL.md) |
+| 42 | ✓ | [`test-artifacts/README.md`](test-artifacts/README.md) |
+| 43 | ✓ | [`website/playground/engines/README.md`](website/playground/engines/README.md) |
+| 44 | ✓ | [`website/README.md`](website/README.md) |
+| 45 | ✓ | [`website/site/README.md`](website/site/README.md) |
+| 46 | → | [`apps/desktop/RELEASING.md`](apps/desktop/RELEASING.md) |
+| 47 | → | [`apps/desktop/RELEASING.zh-CN.md`](apps/desktop/RELEASING.zh-CN.md) |
+| 48 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 49 | → | [`docs/agent-guide.md`](docs/agent-guide.md) |
+| 50 | → | [`docs/agent-guide.zh-CN.md`](docs/agent-guide.zh-CN.md) |
+| 51 | → | [`docs/artifact-types.md`](docs/artifact-types.md) |
+| 52 | → | [`docs/artifact-types.zh-CN.md`](docs/artifact-types.zh-CN.md) |
+| 53 | → | [`docs/connecting-agents.md`](docs/connecting-agents.md) |
+| 54 | → | [`docs/connecting-agents.zh-CN.md`](docs/connecting-agents.zh-CN.md) |
+| 55 | → | [`docs/hosting-cloudflare.md`](docs/hosting-cloudflare.md) |
+| 56 | → | [`docs/hosting-cloudflare.zh-CN.md`](docs/hosting-cloudflare.zh-CN.md) |
+| 57 | → | [`docs/hosting-lan.md`](docs/hosting-lan.md) |
+| 58 | → | [`docs/hosting-lan.zh-CN.md`](docs/hosting-lan.zh-CN.md) |
+| 59 | → | [`docs/hosting-server.md`](docs/hosting-server.md) |
+| 60 | → | [`docs/hosting-server.zh-CN.md`](docs/hosting-server.zh-CN.md) |
+| 61 | → | [`docs/hosting.md`](docs/hosting.md) |
+| 62 | → | [`docs/hosting.zh-CN.md`](docs/hosting.zh-CN.md) |
+| 63 | → | [`docs/integrating.md`](docs/integrating.md) |
+| 64 | → | [`docs/integrating.zh-CN.md`](docs/integrating.zh-CN.md) |
+| 65 | → | [`docs/integrating/tools.md`](docs/integrating/tools.md) |
+| 66 | → | [`docs/overview.md`](docs/overview.md) |
+| 67 | → | [`docs/overview.zh-CN.md`](docs/overview.zh-CN.md) |
+| 68 | → | [`docs/plugins.md`](docs/plugins.md) |
+| 69 | → | [`docs/plugins.zh-CN.md`](docs/plugins.zh-CN.md) |
+| 70 | → | [`docs/README.md`](docs/README.md) |
+| 71 | → | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
+| 72 | → | [`docs/references/architecture.md`](docs/references/architecture.md) |
+| 73 | → | [`docs/references/artifact-types.md`](docs/references/artifact-types.md) |
+| 74 | → | [`docs/references/build-test-release.md`](docs/references/build-test-release.md) |
+| 75 | → | [`docs/references/docs-maintenance.md`](docs/references/docs-maintenance.md) |
+| 76 | → | [`docs/settings.md`](docs/settings.md) |
+| 77 | → | [`docs/settings.zh-CN.md`](docs/settings.zh-CN.md) |
+| 78 | → | [`docs/types/data.md`](docs/types/data.md) |
+| 79 | → | [`docs/types/data.zh-CN.md`](docs/types/data.zh-CN.md) |
+| 80 | → | [`docs/types/design-system.md`](docs/types/design-system.md) |
+| 81 | → | [`docs/types/design-system.zh-CN.md`](docs/types/design-system.zh-CN.md) |
+| 82 | → | [`docs/types/design.md`](docs/types/design.md) |
+| 83 | → | [`docs/types/design.zh-CN.md`](docs/types/design.zh-CN.md) |
+| 84 | → | [`docs/types/docs.md`](docs/types/docs.md) |
+| 85 | → | [`docs/types/docs.zh-CN.md`](docs/types/docs.zh-CN.md) |
+| 86 | → | [`docs/types/motion.md`](docs/types/motion.md) |
+| 87 | → | [`docs/types/motion.zh-CN.md`](docs/types/motion.zh-CN.md) |
+| 88 | → | [`docs/types/page.md`](docs/types/page.md) |
+| 89 | → | [`docs/types/page.zh-CN.md`](docs/types/page.zh-CN.md) |
+| 90 | → | [`docs/types/sheets.md`](docs/types/sheets.md) |
+| 91 | → | [`docs/types/sheets.zh-CN.md`](docs/types/sheets.zh-CN.md) |
+| 92 | → | [`docs/types/slides.md`](docs/types/slides.md) |
+| 93 | → | [`docs/types/slides.zh-CN.md`](docs/types/slides.zh-CN.md) |
+| 94 | → | [`docs/types/whiteboard.md`](docs/types/whiteboard.md) |
+| 95 | → | [`docs/types/whiteboard.zh-CN.md`](docs/types/whiteboard.zh-CN.md) |
+| 96 | → | [`examples/README.md`](examples/README.md) |
+| 97 | → | [`packages/harness-kit/README.md`](packages/harness-kit/README.md) |
+| 98 | → | [`plugins/antigravity/README.md`](plugins/antigravity/README.md) |
+| 99 | → | [`plugins/chatgpt/README.md`](plugins/chatgpt/README.md) |
+| 100 | → | [`plugins/claude-code/README.md`](plugins/claude-code/README.md) |
+| 101 | → | [`plugins/codex/README.md`](plugins/codex/README.md) |
+| 102 | → | [`plugins/copilot/README.md`](plugins/copilot/README.md) |
+| 103 | → | [`plugins/cursor/README.md`](plugins/cursor/README.md) |
+| 104 | → | [`plugins/omp/README.md`](plugins/omp/README.md) |
+| 105 | → | [`plugins/omp/README.zh-CN.md`](plugins/omp/README.zh-CN.md) |
+| 106 | → | [`plugins/pi/README.md`](plugins/pi/README.md) |
+| 107 | → | [`plugins/pi/README.zh-CN.md`](plugins/pi/README.zh-CN.md) |
+| 108 | → | [`plugins/README.md`](plugins/README.md) |
+| 109 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
+| 110 | → | [`README.ja.md`](README.ja.md) |
+| 111 | → | [`README.md`](README.md) |
+| 112 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

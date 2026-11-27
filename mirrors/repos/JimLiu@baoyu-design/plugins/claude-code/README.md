@@ -24,6 +24,17 @@ sources. Run `/reload-plugins` or start a new session to load the updated local 
 If an older Claude Code client still shows the previous version, run `claude plugin marketplace update open-artifact`
 and `claude plugin update open-artifact@open-artifact`, then restart Claude Code.
 
+## Where artifacts go
+
+New artifacts go in the folder Claude Code works in: `artifacts/<slug>`. In a Git checkout the daemon adds
+`artifacts/.gitignore` when it makes that folder, so they stay out of `git status` (delete the file to track them).
+
+To keep them under your own Open Artifact folder instead (`~/OpenArtifact/<project>/<slug>`), run
+`open-artifact config set artifactsLocation home` in your terminal and let Claude Code write there:
+`claude --add-dir ~/OpenArtifact`, or `"permissions": {"additionalDirectories": ["/Users/you/OpenArtifact"]}` in its
+settings. Without that, Claude Code asks before each write outside the working folder (`auto` mode does not). See
+[Settings](../../docs/settings.md).
+
 ## What it adds
 
 | Part | File | Does |
@@ -37,7 +48,9 @@ and `claude plugin update open-artifact@open-artifact`, then restart Claude Code
 
 Press "Send to agent" (or "Ask Claude") on the page. The comments reach the session that made the artifact: right
 away if Claude is working (the Stop hook continues its turn), as a monitor notice if the session is idle, or with your
-next message. Monitors run in interactive sessions only.
+next message. Monitors run in interactive sessions only. The monitor (`open-artifact watch`) ends by itself once
+the session's Claude Code process or the shell it ran in is gone, so a session that was closed or killed (on Windows
+Claude Code does not always stop it) leaves no Node.js process behind.
 
 **Channels (optional).** Claude Code's channels push messages into a running session. To use one instead of the
 monitor, add `"--channel"` to the server's `args` in `.mcp.json` and start Claude Code with

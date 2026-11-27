@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 176 file(s) materialized.
+Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 178 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 176 |
+| Files         | 178 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -215,28 +215,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 152 | ✓ | [`docs/verification/workspace-backups.md`](docs/verification/workspace-backups.md) |
 | 153 | ✓ | [`docs/verification/workspaces.md`](docs/verification/workspaces.md) |
 | 154 | ✓ | [`docs/verification/x-connector.md`](docs/verification/x-connector.md) |
-| 155 | ✓ | [`skills/create-verification-skill/manifest.json`](skills/create-verification-skill/manifest.json) |
-| 156 | ✓ | [`skills/create-verification-skill/SKILL.md`](skills/create-verification-skill/SKILL.md) |
-| 157 | ✓ | [`skills/data-dashboards/dashboard.html`](skills/data-dashboards/dashboard.html) |
-| 158 | ✓ | [`skills/data-dashboards/manifest.json`](skills/data-dashboards/manifest.json) |
-| 159 | ✓ | [`skills/data-dashboards/SKILL.md`](skills/data-dashboards/SKILL.md) |
-| 160 | ✓ | [`skills/openmausbot-docs/manifest.json`](skills/openmausbot-docs/manifest.json) |
-| 161 | ✓ | [`skills/openmausbot-docs/SKILL.md`](skills/openmausbot-docs/SKILL.md) |
-| 162 | ✓ | [`skills/phone-connection/manifest.json`](skills/phone-connection/manifest.json) |
-| 163 | ✓ | [`skills/phone-connection/SKILL.md`](skills/phone-connection/SKILL.md) |
-| 164 | ✓ | [`skills/phone-harness/agents/openai.yaml`](skills/phone-harness/agents/openai.yaml) |
-| 165 | ✓ | [`skills/phone-harness/manifest.json`](skills/phone-harness/manifest.json) |
-| 166 | ✓ | [`skills/phone-harness/SKILL.md`](skills/phone-harness/SKILL.md) |
-| 167 | ✓ | [`skills/publish-to-netlify/deploy.mjs`](skills/publish-to-netlify/deploy.mjs) |
-| 168 | ✓ | [`skills/publish-to-netlify/manifest.json`](skills/publish-to-netlify/manifest.json) |
-| 169 | ✓ | [`skills/publish-to-netlify/site-record.md`](skills/publish-to-netlify/site-record.md) |
-| 170 | ✓ | [`skills/publish-to-netlify/SKILL.md`](skills/publish-to-netlify/SKILL.md) |
-| 171 | ✓ | [`skills/social-posts/manifest.json`](skills/social-posts/manifest.json) |
-| 172 | ✓ | [`skills/social-posts/posts.html`](skills/social-posts/posts.html) |
-| 173 | ✓ | [`skills/social-posts/SKILL.md`](skills/social-posts/SKILL.md) |
-| 174 | → | [`DESIGN.md`](DESIGN.md) |
-| 175 | → | [`docs/localization.md`](docs/localization.md) |
-| 176 | → | [`docs/verification/README.md`](docs/verification/README.md) |
+| 155 | ✓ | [`skills/connected-app-pages/manifest.json`](skills/connected-app-pages/manifest.json) |
+| 156 | ✓ | [`skills/connected-app-pages/SKILL.md`](skills/connected-app-pages/SKILL.md) |
+| 157 | ✓ | [`skills/create-verification-skill/manifest.json`](skills/create-verification-skill/manifest.json) |
+| 158 | ✓ | [`skills/create-verification-skill/SKILL.md`](skills/create-verification-skill/SKILL.md) |
+| 159 | ✓ | [`skills/data-dashboards/dashboard.html`](skills/data-dashboards/dashboard.html) |
+| 160 | ✓ | [`skills/data-dashboards/manifest.json`](skills/data-dashboards/manifest.json) |
+| 161 | ✓ | [`skills/data-dashboards/SKILL.md`](skills/data-dashboards/SKILL.md) |
+| 162 | ✓ | [`skills/openmausbot-docs/manifest.json`](skills/openmausbot-docs/manifest.json) |
+| 163 | ✓ | [`skills/openmausbot-docs/SKILL.md`](skills/openmausbot-docs/SKILL.md) |
+| 164 | ✓ | [`skills/phone-connection/manifest.json`](skills/phone-connection/manifest.json) |
+| 165 | ✓ | [`skills/phone-connection/SKILL.md`](skills/phone-connection/SKILL.md) |
+| 166 | ✓ | [`skills/phone-harness/agents/openai.yaml`](skills/phone-harness/agents/openai.yaml) |
+| 167 | ✓ | [`skills/phone-harness/manifest.json`](skills/phone-harness/manifest.json) |
+| 168 | ✓ | [`skills/phone-harness/SKILL.md`](skills/phone-harness/SKILL.md) |
+| 169 | ✓ | [`skills/publish-to-netlify/deploy.mjs`](skills/publish-to-netlify/deploy.mjs) |
+| 170 | ✓ | [`skills/publish-to-netlify/manifest.json`](skills/publish-to-netlify/manifest.json) |
+| 171 | ✓ | [`skills/publish-to-netlify/site-record.md`](skills/publish-to-netlify/site-record.md) |
+| 172 | ✓ | [`skills/publish-to-netlify/SKILL.md`](skills/publish-to-netlify/SKILL.md) |
+| 173 | ✓ | [`skills/social-posts/manifest.json`](skills/social-posts/manifest.json) |
+| 174 | ✓ | [`skills/social-posts/posts.html`](skills/social-posts/posts.html) |
+| 175 | ✓ | [`skills/social-posts/SKILL.md`](skills/social-posts/SKILL.md) |
+| 176 | → | [`DESIGN.md`](DESIGN.md) |
+| 177 | → | [`docs/localization.md`](docs/localization.md) |
+| 178 | → | [`docs/verification/README.md`](docs/verification/README.md) |
 
 ---
 

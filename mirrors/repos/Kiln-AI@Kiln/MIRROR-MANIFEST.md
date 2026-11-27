@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Kiln-AI/Kiln` — 26 default patterns, 0 followed patterns, 148 file(s) materialized.
+Mirror of `Kiln-AI/Kiln` — 26 default patterns, 0 followed patterns, 156 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Kiln-AI/Kiln` — 26 default patterns, 0 followed patterns, 148 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 148 |
+| Files         | 156 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -194,19 +194,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 133 | ✓ | [`.agents/skills/kiln-ui/SKILL.md`](.agents/skills/kiln-ui/SKILL.md) |
 | 134 | ✓ | [`.agents/skills/kiln-ui/ui_gate_allow.txt`](.agents/skills/kiln-ui/ui_gate_allow.txt) |
 | 135 | ✓ | [`.agents/skills/kiln-ui/ui_gate.sh`](.agents/skills/kiln-ui/ui_gate.sh) |
-| 136 | ✓ | [`.agents/skills/open-pr/references/repair_pr.md`](.agents/skills/open-pr/references/repair_pr.md) |
-| 137 | ✓ | [`.agents/skills/open-pr/SKILL.md`](.agents/skills/open-pr/SKILL.md) |
-| 138 | ✓ | [`.agents/skills/playwright/references/driving_the_ui.md`](.agents/skills/playwright/references/driving_the_ui.md) |
-| 139 | ✓ | [`.agents/skills/playwright/references/e2e_suite.md`](.agents/skills/playwright/references/e2e_suite.md) |
-| 140 | ✓ | [`.agents/skills/playwright/references/extending_the_fixture.md`](.agents/skills/playwright/references/extending_the_fixture.md) |
-| 141 | ✓ | [`.agents/skills/playwright/references/search_tool.md`](.agents/skills/playwright/references/search_tool.md) |
-| 142 | ✓ | [`.agents/skills/playwright/references/seeded_project.md`](.agents/skills/playwright/references/seeded_project.md) |
-| 143 | ✓ | [`.agents/skills/playwright/SKILL.md`](.agents/skills/playwright/SKILL.md) |
-| 144 | ✓ | [`.agents/skills/qa/SKILL.md`](.agents/skills/qa/SKILL.md) |
-| 145 | ✓ | [`.agents/skills/release-digest/scripts/gather_changes.py`](.agents/skills/release-digest/scripts/gather_changes.py) |
-| 146 | ✓ | [`.agents/skills/release-digest/SKILL.md`](.agents/skills/release-digest/SKILL.md) |
-| 147 | ✓ | [`.agents/tables_style.md`](.agents/tables_style.md) |
-| 148 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 136 | ✓ | [`.agents/skills/knowledge-maintenance/references/schema.md`](.agents/skills/knowledge-maintenance/references/schema.md) |
+| 137 | ✓ | [`.agents/skills/knowledge-maintenance/SKILL.md`](.agents/skills/knowledge-maintenance/SKILL.md) |
+| 138 | ✓ | [`.agents/skills/knowledge-maintenance/templates/lever.md`](.agents/skills/knowledge-maintenance/templates/lever.md) |
+| 139 | ✓ | [`.agents/skills/knowledge-maintenance/templates/playbook.md`](.agents/skills/knowledge-maintenance/templates/playbook.md) |
+| 140 | ✓ | [`.agents/skills/knowledge-maintenance/templates/smell.md`](.agents/skills/knowledge-maintenance/templates/smell.md) |
+| 141 | ✓ | [`.agents/skills/knowledge-maintenance/templates/technique.md`](.agents/skills/knowledge-maintenance/templates/technique.md) |
+| 142 | ✓ | [`.agents/skills/open-pr/references/repair_pr.md`](.agents/skills/open-pr/references/repair_pr.md) |
+| 143 | ✓ | [`.agents/skills/open-pr/SKILL.md`](.agents/skills/open-pr/SKILL.md) |
+| 144 | ✓ | [`.agents/skills/playwright/references/driving_the_ui.md`](.agents/skills/playwright/references/driving_the_ui.md) |
+| 145 | ✓ | [`.agents/skills/playwright/references/e2e_suite.md`](.agents/skills/playwright/references/e2e_suite.md) |
+| 146 | ✓ | [`.agents/skills/playwright/references/extending_the_fixture.md`](.agents/skills/playwright/references/extending_the_fixture.md) |
+| 147 | ✓ | [`.agents/skills/playwright/references/search_tool.md`](.agents/skills/playwright/references/search_tool.md) |
+| 148 | ✓ | [`.agents/skills/playwright/references/seeded_project.md`](.agents/skills/playwright/references/seeded_project.md) |
+| 149 | ✓ | [`.agents/skills/playwright/SKILL.md`](.agents/skills/playwright/SKILL.md) |
+| 150 | ✓ | [`.agents/skills/qa/SKILL.md`](.agents/skills/qa/SKILL.md) |
+| 151 | ✓ | [`.agents/skills/release-digest/scripts/gather_changes.py`](.agents/skills/release-digest/scripts/gather_changes.py) |
+| 152 | ✓ | [`.agents/skills/release-digest/SKILL.md`](.agents/skills/release-digest/SKILL.md) |
+| 153 | ✓ | [`.agents/tables_style.md`](.agents/tables_style.md) |
+| 154 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 155 | ✓ | [`app/mcp/kiln_mcp_server/skill/references/docs/skills.md`](app/mcp/kiln_mcp_server/skill/references/docs/skills.md) |
+| 156 | ✓ | [`app/mcp/kiln_mcp_server/skill/SKILL.md`](app/mcp/kiln_mcp_server/skill/SKILL.md) |
 
 ---
 

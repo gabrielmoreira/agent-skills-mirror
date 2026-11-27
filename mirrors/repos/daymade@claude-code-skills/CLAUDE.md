@@ -339,6 +339,8 @@ For Git inspections whose stdout must not hide a nonzero exit, or dispatcher-own
 environment state, read [hook_pitfalls.md #69/#70](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md).
 For raw-JSON fast-path filters or PATH-preceding OS command wrappers, read
 [hook_pitfalls.md #71/#72](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md).
+For duplicate hook firing across a compatibility-alias Skill rename, read
+[hook_pitfalls.md #74](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#74-renaming-a-hook-bearing-plugin-while-keeping-a-compatibility-alias-plugin-fires-the-same-hook-twice).
 
 Python entry points registered as synchronous Claude Code/Codex lifecycle hooks or
 background services (LaunchAgents included) must call a fixed direct interpreter
@@ -547,6 +549,8 @@ When a local job emitted a notification but its banner or card is not visible, f
 [local notification diagnosis](daymade-macos/macos-watchdog/references/alert-discipline.md#local-notifications-are-not-visible).
 For named macOS load/runaway alerts, follow
 [macos-load-doctor's intervention and diagnosis-completion contract](daymade-macos/macos-load-doctor/SKILL.md#5-act-within-the-boundary).
+For process inventories or Activity Monitor questions, follow its
+[business-task reporting procedure](daymade-macos/macos-load-doctor/references/incident-playbook.md#writing-the-report).
 For idle Node/Vite previews, enter its
 [watcher and exact-instance procedure](daymade-macos/macos-load-doctor/references/dev-server-watchers.md).
 For memory pressure or suspected child-process leaks, enter that Skill's
@@ -699,6 +703,9 @@ For failures while completing a retrieval, enter
 For an existing hook integration or a blocked read-only discovery command, use its
 [companion-hook procedure](daymade-claude-code/prior-work-retrieval/SKILL.md#companion-hooks)
 and [discovery boundaries](daymade-claude-code/prior-work-retrieval/SKILL.md#boundaries).
+Standalone status prompts do not create a retrieval requirement; the one-turn
+Stop exception for an already-active requirement, including its retained write
+gate, is defined there.
 
 ### Local Conversation History Boundary
 
@@ -922,6 +929,10 @@ For Skill authoring in an approved independent Fleet clone, follow the
 For requested local availability, follow
 [source-backed activation and consumed-bundle readback](daymade-skill/skill-governance/references/skill-surface-governance.md#5-reconcile-source-backed-activation)
 and the [fresh-host delivery gate](daymade-skill/skill-governance/references/skill-surface-governance.md#14-verify-a-newly-registered-skill).
+When renaming a Skill while keeping a compatibility shim, follow
+[marketplace-dev's compatibility-shim checklist](daymade-claude-code/marketplace-dev/references/suite_consolidation_workflow.md#renaming-a-skill-while-keeping-a-compatibility-shim)
+for source, README, and cross-repo drift, then reconcile multi-host hook deduplication via
+[skill-governance §8](daymade-skill/skill-governance/references/skill-surface-governance.md#reconcile-a-compatibility-alias-skill-rename).
 For a daemon using a pinned plugin copy, follow the
 [pin-update workflow](daymade-claude-code/claude-switch-models-setup/references/troubleshooting.md#advance-the-pin).
 For a named-target availability verdict, use the

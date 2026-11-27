@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 28 file(s) materialized.
+Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 28 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 28 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -82,14 +82,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 18 | ✓ | [`docs/subsystems/providers-accounts.md`](docs/subsystems/providers-accounts.md) |
 | 19 | ✓ | [`docs/subsystems/skill-router.md`](docs/subsystems/skill-router.md) |
 | 20 | ✓ | [`docs/subsystems/sync-backup.md`](docs/subsystems/sync-backup.md) |
-| 21 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
-| 22 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
-| 23 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
-| 24 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
-| 25 | → | [`docs/code-standards.md`](docs/code-standards.md) |
-| 26 | → | [`docs/contributors.md`](docs/contributors.md) |
-| 27 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
-| 28 | → | [`LESSONS.md`](LESSONS.md) |
+| 21 | ✓ | [`internal/gateway/testdata/magpie-api/SKILL.md`](internal/gateway/testdata/magpie-api/SKILL.md) |
+| 22 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
+| 23 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
+| 24 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
+| 25 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
+| 26 | → | [`docs/code-standards.md`](docs/code-standards.md) |
+| 27 | → | [`docs/contributors.md`](docs/contributors.md) |
+| 28 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
+| 29 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

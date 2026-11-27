@@ -69,11 +69,14 @@ origins connected adapters declared (`GET /api/open-artifact.embed`, field `host
 | --- | --- | --- |
 | declared | a connected adapter declared its origin | everything below |
 | refused | adapters declared other origins | nothing: its `host_hello` is ignored |
-| undeclared | no adapter declared any origin, or the list could not be read | sessions and places, but `new_session` with an empty `prompt`, `comment_summon` with empty `text`, no `open_external`, no `saved_file`, no destinations |
+| undeclared | no adapter declared any origin, or no list could be read yet | sessions and places, but `new_session` with an empty `prompt`, `comment_summon` with empty `text`, no `open_external`, no `saved_file`, no destinations |
 
 An origin is `scheme://host[:port]`. A page loaded from `file://` has the origin `null` and **cannot be declared**: serve
 your UI from a custom scheme (`app://my-agent`), or use views (`mode: 'view'`) and frame the ticketed `embedUrl` (see
 below).
+
+Once the Shell has read the list, a read that fails later is judged by that list: your declared host stays declared
+when you send `host_hello` again while the daemon is slow.
 
 ### Top-level view
 
@@ -147,7 +150,8 @@ Text fields are cut to 8000 characters. [Embed reference](../spec/embed.md) has 
 ## Theme and destinations
 
 `theme: { scheme: 'light' | 'dark', accent: '#rrggbb' }` makes the Shell and the page follow your app. Call
-`setTheme(theme)` when it changes; the kit sends `host_hello` again.
+`setTheme(theme)` when it changes; the kit sends `host_hello` again. A theme without `accent` takes back the accent an
+earlier one set, on the Shell and on the page.
 
 `destinations: [{ id, label }]` (at most 8) adds places to the Export tab ("Save to project files"). Picking one sends
 the agent a page request that names the destination. Only a declared host's destinations are shown.
@@ -184,7 +188,8 @@ a minute. A browser page should not hold the daemon token: send the bytes to you
 ## The library page
 
 `embedLibrary(iframe, { url, harness, workspace, onOpenArtifact, … })` embeds the daemon's home page, listing only your
-harness's artifacts or one workspace's. With `onOpenArtifact`, a click sends you `open_artifact` instead of navigating,
+harness's artifacts or one workspace's (those made for the workspace's project too, wherever their folders are: see
+[where artifacts go](../settings.md)). With `onOpenArtifact`, a click sends you `open_artifact` instead of navigating,
 so you show the artifact in your own pane.
 
 ## Webview checklist
@@ -195,7 +200,7 @@ The Electron example (`examples/harness-electron/src/pane.mjs`) follows each ite
 - [ ] Load only `embedOrigins()` and follow `embed/origins`. Never all of loopback.
 - [ ] With an allowlist of your own, let a remote origin in only after the person agreed (`allowRemote`, under `ask`), for that view, or never (`deny`). `allow` only if your pane is already a general browser.
 - [ ] No Node, no preload of yours, sandbox on, context isolation on, a storage partition of the pages' own.
-- [ ] Allow `blob:` and `about:srcdoc` subframes; grant no permission but clipboard writes, and only to allowed origins.
+- [ ] Allow `blob:` and `about:srcdoc` subframes; check a subframe again at each server redirect, not only where it starts; grant no permission but clipboard writes, and only to allowed origins.
 - [ ] Open new windows and navigations outside the list in the system browser; the view never navigates away.
 - [ ] Hide views instead of destroying them; send the kept place back with `goto`.
 - [ ] Send `host_hello` again on a theme change.

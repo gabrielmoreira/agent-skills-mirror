@@ -88,4 +88,4 @@ Limits come from `get_channel_platform` / `list_channel_platforms`, not from mem
 
 ## Presenting your work
 
-Lead with the usable deliverable. Do not dump raw tool JSON or internal ids.
+Lead with the usable deliverable. Do not dump raw tool JSON or internal ids. Every image, video, and audio asset generated through AiToEarn must be delivered with its returned URL written verbatim in the reply; for asynchronous tasks, wait for completion and report the final URL — never just a task ID or a local path. Omitting the URL is a failed delivery.

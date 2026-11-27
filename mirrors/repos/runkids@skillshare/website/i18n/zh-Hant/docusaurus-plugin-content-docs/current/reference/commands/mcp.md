@@ -63,7 +63,7 @@ skillshare sync --all
 | `--global`, `-g` | 使用 global Skillshare 設定 |
 | `--project`, `-p` | 使用 project Skillshare 設定 |
 
-不帶任何 subcommand 時，`mcp` 會在互動式終端機中開啟可搜尋的管理介面，或在非互動模式下印出狀態。不帶名稱的非互動式匯入，會列出解析出的候選項供選擇，且不會儲存。候選項包含可攜式定義，可識別的機密資料會轉換為參照。Agent 專屬欄位會列為警告並被省略；已停用的 servers 與不支援的傳輸方式會擋下該候選項。`restore` 一律會先重新預覽再套用；使用 `--dry-run` 可只檢視而不套用。
+不帶任何 subcommand 時，`mcp` 會在互動式終端機中開啟可搜尋的管理介面，或在非互動模式下印出狀態。不帶名稱的非互動式匯入，會列出解析出的候選項供選擇，且不會儲存。候選項包含可攜式定義，可識別的機密資料會轉換為參照。Agent 專屬欄位會放入該 Agent 的 [`options`](#agent-options)；`options` 無法容納的欄位會列為警告並被省略。已停用的 servers 與不支援的傳輸方式會擋下該候選項。`restore` 一律會先重新預覽再套用；使用 `--dry-run` 可只檢視而不套用。
 
 `--pi-extension`、`--pi-options-prune` 與 `--direct-tools` 已在 0.23.0 移除，現在使用時會失敗，並以訊息說明應改用什麼。參見[從 0.22 升級 Pi](#pi-migration)。
 
@@ -135,6 +135,7 @@ servers:
   `{env:VAR}`，且整個值必須就是參照。Agent 的檔案可能會被 commit，因此明文或參照前後帶有文字的值會被拒絕。
   Codex、Antigravity、Claude Desktop、Goose、Junie、LM Studio 與 Warp 不會讀取那裡的參照，所以它們的 options 不能放憑證。
 - 該 server 觸及不到的 client 的 options 會被保留，但不會寫入。
+- import 會把 Agent 的原生欄位中此處沒有可攜式形式的部分，放在該 Agent 的 ID 下，例如 Claude Code 的 `alwaysLoad` 會放在 `options.claude` 下。名稱（或其內部名稱）看起來是憑證的欄位（`auth`、`key`、`token`、`secret`、`bearer`、`cookie` 等），以及上述規則拒絕的欄位，會顯示警告並被省略。未指定 `--from` 匯入的檔案或貼上的文字，或在 dashboard 貼上 JSON 且 **From** 維持 **Any Agent** 時，格式是推測出來的，因此原生欄位會列為警告並被省略。
 - 當 sync 重新建立項目時，例如重新命名之後，會再次寫入這些欄位。
   當 source 移除某個 option 時，下一次 sync 會移除它寫入的欄位，除非 Agent 在那之後改過它；那屬於需要 import 或 replace 的衝突。
 - 在儀表板中，server 對話框的 **其他 Agent 設定** 可以編輯它們：選擇 Agent，再以 JSON 物件輸入欄位。
@@ -202,7 +203,7 @@ skillshare mcp edit docs --target claude   # 恢復同步
 | [Windsurf (Cascade)](https://docs.devin.ai/desktop/cascade/mcp) | `~/.codeium/windsurf/mcp_config.json` | 僅限 Global | `mcpServers` |
 | [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi/blob/v18.6.1/docs/mcp-config.md) | `~/.omp/agent/mcp.json` | `.omp/mcp.json` | `mcpServers` |
 
-Hermes 僅支援 Global MCP，使用 `mcp_servers`（YAML）；支援 stdio 與 Streamable HTTP，拒絕匯入 SSE。絕對路徑 `HERMES_HOME` 可選擇其他 home/profile；未指定時使用 default profile，Windows 預設為 `%LOCALAPPDATA%/hermes`。不自動追蹤 active profile、`--profile` 或 `HERMES_DATA_DIR_SUFFIX`。`fromEnv` 寫為 `${VAR}`，env/header 匯入也接受 `${env:VAR}`。使用 `options.hermes: {auth: oauth}` 啟用原生 OAuth；匯入會保留 `auth`／`oauth`，其中的明文憑證會阻擋匯入，請先改為完整的 `${VAR}` 參照。其他未映射欄位會產生警告。登入、`.env`、token 與 refresh state 由 Hermes 管理，在相同 profile 執行 `hermes mcp login NAME`。YAML 保留規則與限制同 Goose。
+Hermes 僅支援 Global MCP，使用 `mcp_servers`（YAML）；支援 stdio 與 Streamable HTTP，拒絕匯入 SSE。絕對路徑 `HERMES_HOME` 可選擇其他 home/profile；未指定時使用 default profile，Windows 預設為 `%LOCALAPPDATA%/hermes`。不自動追蹤 active profile、`--profile` 或 `HERMES_DATA_DIR_SUFFIX`。`fromEnv` 寫為 `${VAR}`，env/header 匯入也接受 `${env:VAR}`。使用 `options.hermes: {auth: oauth}` 啟用原生 OAuth；匯入會保留 `auth`／`oauth`，其中的明文憑證會阻擋匯入，請先改為完整的 `${VAR}` 參照。其他原生欄位與任何 Agent 一樣，放在 `options.hermes` 下。登入、`.env`、token 與 refresh state 由 Hermes 管理，在相同 profile 執行 `hermes mcp login NAME`。YAML 保留規則與限制同 Goose。
 
 Dashboard 的 server 表單編輯 HTTP headers 的方式與環境變數相同，
 包括 `fromEnv` 參照。Server 選單中的 **View what each Agent gets**，以及其表單中檔案數量旁的同名選項，
@@ -223,8 +224,10 @@ Dashboard 只會提供目前 scope 與主機平台可用的目的地。每個 se
 所以剛安裝、還沒有 MCP 檔案的 client 也會顯示出來。在 project mode 中，
 當 project 有自己的 MCP 檔案，或該 client 在 global 層級被偵測到時，就會列出該 client。
 每個偵測到的 client 會顯示它的 MCP 檔名，**Copy path** 會複製完整路徑。檔案存在後，
-**Open in editor** 會用和 skill 的 **Open in editor** 相同的編輯器開啟它。**Open folder**
-會用檔案管理員（Finder、檔案總管，Linux 上為預設處理程式）開啟檔案所在的資料夾；client
+**Open in editor** 會用和 skill 的 **Open in editor** 相同的編輯器開啟它。dashboard 沒有
+終端機可以顯示編輯器，所以會略過 `$VISUAL` 或 `$EDITOR` 裡 nano、vim 這類常見的終端機編輯器；
+在 WSL 中找不到 GUI 編輯器時，由 Windows 用與該檔案關聯的程式開啟。**Open folder** 會用
+檔案管理員（Finder、Windows 和 WSL 上為檔案總管，Linux 上為預設處理程式）開啟檔案所在的資料夾；client
 還沒寫入檔案時，開啟最近一個已存在的資料夾。這樣不必設定 `$EDITOR` 也能用任何程式開啟檔案。
 兩者都在執行 dashboard 的機器上啟動，所以只有瀏覽器也在那台機器上開啟（透過 `localhost`
 或 SSH 連接埠轉送）時才會顯示這些按鈕，透過區域網路位址或反向代理開啟時不會顯示。
@@ -237,8 +240,8 @@ Dashboard 只會提供目前 scope 與主機平台可用的目的地。每個 se
   Codex 只會在受信任的 project 中讀取 `.codex/config.toml`；在不受信任的
   project 中，已同步的 servers 不會載入，且不會顯示錯誤。`cwd`、
   `http_headers_helper`、核准模式、逾時，以及 `oauth` 表格
-  都沒有可攜式對應形式：import 會將它們省略並顯示警告，sync 則會將它們保留在
-  既有項目中。若要從 source 設定它們，請使用 [`options.codex`](#agent-options)。`enabled_tools` 與 `disabled_tools` 來自[工具政策](#tool-policy)，
+  都沒有可攜式對應形式：import 會將它們放入 [`options.codex`](#agent-options)，sync 會寫回；
+  但 `oauth` 表格這類可能含有憑證的欄位除外，會顯示警告並被省略。`enabled_tools` 與 `disabled_tools` 來自[工具政策](#tool-policy)，
   匯入時也會讀回政策中。由 Codex plugin 包裝的 MCP servers，會設定在
   `plugins.<plugin>.mcp_servers` 下，不受此處管理。
 - Claude Desktop 的檔案同步僅支援 **stdio**，僅限 macOS 與 Windows。
@@ -323,8 +326,9 @@ OpenCode 與 Kilo Code 使用 `local`/`remote` 類型與 `{env:VARIABLE}` 參照
 `${VARIABLE}` 參照。Skillshare 會自動轉換這些格式。Claude 的
 `"type": "streamable-http"` 會匯入為 HTTP。已停用的連線會擋下 import。
 其他沒有可攜式對應形式的原生選項，例如 Codex 的
-`startup_timeout_sec` 或 `envFile`，會在 import 時被省略並顯示警告；
-sync 會將它們保留在 Agent 既有的項目中。Pi 使用其內建 MCP；詳見
+`startup_timeout_sec` 或 Claude Code 的 `alwaysLoad`，會 import 到該 Agent 的 [`options`](#agent-options) 下，
+因此 sync 會把它們寫回該 Agent，而不會寫入其他 Agent。`options` 無法容納的欄位，例如明文憑證或 `null`，
+會在 import 時被省略並顯示警告；sync 會將它們保留在 Agent 既有的項目中。Pi 使用其內建 MCP；詳見
 [下方說明](#pi)。
 
 VS Code Stable 的預設 user 檔案為：
@@ -633,9 +637,9 @@ root 關閉這個 server、移除它，或把它改回 global，都會在同一�
   重新開啟則會移除該項目。**Opt-in servers** 列出[共用 server](#share-a-server-with-chosen-projects)，
   預設為關閉；它的開關會在 project 的 `use` 中加入或移除該名稱。
   **Only in this project** 則列出只存在於該 project 的 servers。
-- 在 MCP 頁面中，server 的對話框有 **Loads in**：**Every project**，或 **Only
-  projects that turn it on**。只要有共用 server，清單就會分成 **Global** 與 **Only in chosen projects** 兩區，共用 server 的列會顯示 **N projects**。展開該列，或在對話框選擇 **Only projects that turn it on**，會為 `mcp.projects` 的每個根目錄列出一個勾選框。**Save** 會一次在所有勾選或取消勾選的根目錄的 `use` 中加入或移除該名稱。**Add folder…** 會加入尚未列出的根目錄；它沒有自己的 `targets`，所以使用 `mcp.targets`。
-- 使用共用 server 的 project 可以 [override](#override-a-shared-server) 其中一部分設定。在 MCP 頁面展開該列，每個使用該 server 的 project 都會顯示它的 override；若 project 繼承了 Pi 的 tool exposure，則顯示該值，並附有 **Override** 或 **Edit override**；列標題會統計 override 的數量。在 project 的 **MCP** 分頁上，被 override 的 server 會帶 **Overridden** 標籤，其下一行說明該 project 改了什麼，鉛筆按鈕會開啟同一個對話框。對話框以唯讀方式顯示連線，並提供 Agents、Pi 的 tool exposure 和 tool policy，三者在你選擇值之前都跟隨 MCP 頁面；**Reset to default** 可清除其中一項。儲存會取代該 root 的 override，並保留對話框不顯示的設定，例如其他 `piOptions` 或 `options`。當共用 server 設定了 Pi 的 `toolExposure` 時，工具會被鎖定，因為 Pi 不接受與它並用的 tool policy。
+- 在 MCP 頁面中，server 的對話框有 **Loads in**：**Every project**，或 **Chosen
+  projects**。只要有共用 server，清單就會分成 **Global** 與 **Only in chosen projects** 兩區，共用 server 的列會顯示 **N projects**。展開該列，或在對話框選擇 **Chosen projects**，會為 `mcp.projects` 的每個根目錄列出一個勾選框。**Save** 會一次在所有勾選或取消勾選的根目錄的 `use` 中加入或移除該名稱。**Add folder…** 會加入尚未列出的根目錄；它沒有自己的 `targets`，所以使用 `mcp.targets`。若某個根目錄自己定義了同名 server，會標上 **Has its own** 與該名稱。每個列出的根目錄上的箭頭會開啟該 project 的 **MCP** 分頁；它會等到勾選（在對話框中還包括其他欄位）已儲存或放棄後才執行。
+- 使用共用 server 的 project 可以 [override](#override-a-shared-server) 其中一部分設定。在 MCP 頁面展開該列，每個使用該 server 的 project 都會顯示它的 override；若 project 繼承了 Pi 的 tool exposure，則顯示該值，並附有 **Override** 或 **Edit override**；列標題會統計 override 的數量。server 對話框中的 project 清單也顯示相同內容，但沒有按鈕。在 project 的 **MCP** 分頁上，被 override 的 server 會帶 **Overridden** 標籤，其下一行說明該 project 改了什麼，鉛筆按鈕會開啟同一個對話框。對話框以唯讀方式顯示連線，並提供 Agents、Pi 的 tool exposure 和 tool policy，三者在你選擇值之前都跟隨 MCP 頁面；**Reset to default** 可清除其中一項。儲存會取代該 root 的 override，並保留對話框不顯示的設定，例如其他 `piOptions` 或 `options`。當共用 server 設定了 Pi 的 `toolExposure` 時，工具會被鎖定，因為 Pi 不接受與它並用的 tool policy。
 - 已關閉的 server 會顯示它在哪些 Agents 中被關閉的 logo。已開啟的 server 會顯示載入它的 Agents；
   被同名的 project server 取代時則不顯示。當 project 的某個 Agent
   不支援個別 project 開關時，該列會說明這個 server 在那裡仍會載入。如果項目列出了
@@ -903,7 +907,7 @@ SKILLSHARE_MCP_TOKEN=change-me skillshare mcp serve --http 0.0.0.0:8765 \
 `read_skill` 讀取某個 skill 的 `SKILL.md` 或其他檔案，讀取 `SKILL.md` 時也會列出該
 skill 的其他檔案。任何會使用 MCP 工具的 Agent 都能這樣讀取 skills，包括透過會轉送工具的
 gateway。宣告支援 Skills extension 的 client 會原生載入 skills，不會收到這兩個工具，因此
-不會看到每個 skill 兩次。兩個工具都標記了 `readOnlyHint`，所以會在修改資料的工具前要求
+不會看到每個 skill 兩次。Claude Code（v2.1.332）只在要求 skill 清單時才宣告該 extension，所以它會原生載入 skills，但仍會收到這兩個工具。兩個工具都標記了 `readOnlyHint`，所以會在修改資料的工具前要求
 確認的 client 或 gateway，呼叫它們時不會要求確認。透過工具讀到的內容對 Agent 而言只是一般文字：Agent 本身的
 skill 核准機制不適用。
 
@@ -963,9 +967,14 @@ mcp:
       targets: [codex]
 ```
 
-原生載入 skills 需要 Skills extension。截至 2026 年 10 月，常見的 coding Agent 都還沒有
-支援，所以它們會使用工具：Codex、Cursor、VS Code、Goose 與 Pi 不支援，Claude Code
-內含的支援預設未開啟。只有少數 client，例如 mcpc、fast-agent 與 MCP Inspector 支援，
+原生載入 skills 需要 Skills extension。Claude Code 自 v2.1.331 起以公開測試版支援，僅限互動式工作階段，
+`claude -p` 不支援。以 `/login` 登入的 Pro、Max 與 Ultra 方案預設開啟，Team 與 Enterprise 在組織開啟之前
+預設關閉，API key 與 Console 登入仍在逐步推出；請見 Claude Code 的
+[需求](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers)。2026 年 11 月以
+Claude Code v2.1.332 測試：來自 stdio `mcp serve` 的 skills 會在 `/skills` 中顯示為 `<server>:<skill>`，例如
+`skillshare:pdf`，可從該指令執行，其他檔案則透過 `resources/read` 讀取。
+
+截至 2026 年 10 月，其他常見的 coding Agent 都還沒有支援，所以它們會使用工具：Codex、Cursor、VS Code、Goose 與 Pi 不支援。除了 Claude Code，只有少數 client，例如 mcpc、fast-agent 與 MCP Inspector 支援，
 有些只支援一部分。SEP 列出的原型 host（例如某個 Codex fork）並不代表已發布的 Agent
 支援它。[extension 支援矩陣](https://modelcontextprotocol.io/extensions/client-matrix)
 列出目前的 clients。
@@ -1223,8 +1232,8 @@ skillshare mcp import docs --from omp --target omp -g --replace --dry-run --json
 同步會保留 `$schema`、`disabledServers`、`enabledServers` 與不相關的 servers。
 更新既有連線時，也會保留原生的單一 server 欄位，例如 `enabled`、`timeout`、`instructions`、
 `requestIdFormat`、`cwd`、`auth` 與 `oauth`。這些欄位不是 `piOptions`：Pi 專屬設定
-永遠不會送給 OMP。匯入時，可攜式模型無法表示的原生欄位會顯示警告；請把它們保留在
-OMP 的檔案中。可攜式模型支援 stdio 與 Streamable HTTP，不支援 OMP 的舊版 SSE
+永遠不會送給 OMP。匯入時，可攜式模型無法表示的原生欄位會放入
+`options.omp`；`options` 無法容納的欄位會顯示警告。可攜式模型支援 stdio 與 Streamable HTTP，不支援 OMP 的舊版 SSE
 傳輸方式；不支援的匯入會被拒絕，而不會被轉換。
 
 `disabledServers` 優先於 `enabledServers` 以及項目的 `enabled` 值。

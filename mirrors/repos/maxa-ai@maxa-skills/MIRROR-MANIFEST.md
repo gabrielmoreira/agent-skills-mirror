@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `maxa-ai/maxa-skills` — 26 default patterns, 1 followed patterns, 11 file(s) materialized.
+Mirror of `maxa-ai/maxa-skills` — 26 default patterns, 2 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `maxa-ai/maxa-skills` — 26 default patterns, 1 followed patterns, 11
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 11 |
+| Followed pats | 2 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `maxa-ai/maxa-skills` — 26 default patterns, 1 followed patterns, 11
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `README.md`
+- `plugins/maxa-autopilot/README.md`
 
 ## File Index
 
@@ -69,7 +70,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`plugins/maxa-spec/skills/build-data-model/SKILL.md`](plugins/maxa-spec/skills/build-data-model/SKILL.md) |
 | 9 | ✓ | [`plugins/maxa-spec/skills/check-data-model/SKILL.md`](plugins/maxa-spec/skills/check-data-model/SKILL.md) |
 | 10 | ✓ | [`plugins/maxa-spec/skills/write-business-doc/SKILL.md`](plugins/maxa-spec/skills/write-business-doc/SKILL.md) |
-| 11 | → | [`README.md`](README.md) |
+| 11 | → | [`plugins/maxa-autopilot/README.md`](plugins/maxa-autopilot/README.md) |
+| 12 | → | [`README.md`](README.md) |
 
 ---
 

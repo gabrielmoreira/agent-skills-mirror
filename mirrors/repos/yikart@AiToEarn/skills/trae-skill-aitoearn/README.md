@@ -1,37 +1,51 @@
-# AiToEarn — Trae 技能包（免安装器版）
+# AiToEarn — Trae 技能包
 
-取自 `payload/trae-aitoearn`（合并包：SKILL.md + references/ 13 子技能 + scripts/），未改动源文件。
-另附安装器会生成的两个配置文件模板：
+本包包含 Trae 技能和无静态凭证的 `mcp.json`。中国版 MCP 地址是 `https://aitoearn.cn/api/ai/agent/mcp`；国际版为 `https://aitoearn.ai/api/ai/agent/mcp`。
 
-- `mcp.json` — MCP 服务器 `aitoearn-cn`，`X-Api-Key` 为 `__AITOEARN_KEY__` 占位符（**注意是合并目标**：若 `~/.trae-cn/mcp.json` 已有其它服务器，把 `mcpServers.aitoearn-cn` 合并进去，不要整个覆盖）
-- `skill-config.json` — 技能注册 `managedSkills.aitoearn = "user_upload"`（同样是合并目标）
+## 重要：Trae 不会自动加载技能包里的 mcp.json
 
-## 第 0 步：获取 API Key（安装前置）
+Trae 官方的技能目录（`~/.trae-cn/skills/`、`<项目>/.trae/skills/`）只识别 `SKILL.md` 及其资源文件，**不会读取技能包内的 `mcp.json`**。MCP Server 只能通过以下官方方式之一配置（三选一）。
 
-配置中的 `__AITOEARN_KEY__` 是占位符，**安装时必须向用户询问 AiToEarn API Key**
-（获取方式：登录 aitoearn.cn（或国际站 aitoearn.ai）→ 设置 → API Key → 创建）后替换进去；
-两站 Key 不通用。包里不预置任何真实 Key，可直接分发。
+另外注意：Trae 真正加载的全局配置文件是**用户数据目录下的 `mcp.json`**（macOS 为 `~/Library/Application Support/Trae CN/User/mcp.json`；Windows/Linux 为 Trae 用户数据目录下的 `User/mcp.json`），**不是** `~/.trae-cn/mcp.json`。写到后者不会生效，也不会出现在 设置 > MCP 列表中。
 
-## 安装步骤（等价于安装器「Trae」）
+### 方式一：一键安装链接（推荐）
 
-1. 把本目录复制为 `~/.trae-cn/skills/aitoearn`
-2. 把 `mcp.json` 中 `__AITOEARN_KEY__` 替换为第 0 步询问到的 Key（国际站 Key 同时换 URL），然后把 `aitoearn-cn` 条目合并进 `~/.trae-cn/mcp.json`；
-   同时也合并进 `~/Library/Application Support/Trae CN/User/mcp.json`（Trae CN 用户级配置）
-3. 把 `skill-config.json` 的 `managedSkills` 合并进 `~/.trae-cn/skill-config.json`
-4. **完全退出并重新打开 Trae**（不是关闭窗口），重启后新对话才会加载技能与 MCP 连接
-5. 新对话里说「列出可用的发布渠道」验证——能列出渠道说明技能与 MCP 都配好了；如果提示没有相关工具，说明 MCP 没配好（只装了技能），按下面的手动配置补上
+把下面的链接粘贴到浏览器地址栏并回车，确认打开 TRAE，在弹出的「手动配置」窗口中确认即可：
 
-## MCP 手动配置（自动配置失败时）
+中国版（aitoearn-cn）：
 
-如果安装时无法写入 `~/.trae-cn/mcp.json` 和 Trae CN 用户级 mcp.json，在 Trae 客户端里手动添加 MCP 服务器：
+```
+trae-cn://trae.ai-ide/mcp-import?type=http&name=aitoearn-cn&config=eyJ1cmwiOiJodHRwczovL2FpdG9lYXJuLmNuL2FwaS9haS9hZ2VudC9tY3AifQ%3D%3D
+```
 
-1. Trae → 设置（齿轮图标）→ 「MCP」相关入口（MCP 工具 / MCP Servers / 模型上下文协议）
-2. 添加服务器：名称 `aitoearn-cn`，URL `https://aitoearn.cn/api/ai/agent/mcp`（国际站 `https://aitoearn.ai/api/ai/agent/mcp`），Headers 加一条 `X-Api-Key = `第 0 步的 Key
-3. 保存后新开对话重新验证
+国际版（aitoearn）：
 
-卸载：删除 `~/.trae-cn/skills/aitoearn`，并从上述两个 mcp.json 删除 aitoearn-cn 条目、从 skill-config.json 删除 aitoearn 注册。
+```
+trae-cn://trae.ai-ide/mcp-import?type=http&name=aitoearn&config=eyJ1cmwiOiJodHRwczovL2FpdG9lYXJuLmFpL2FwaS9haS9hZ2VudC9tY3AifQ%3D%3D
+```
 
-## 验证失败怎么办
+链接格式来自 Trae 官方文档「MCP Server 安装链接」；`config` 为 `{"url":"..."}` 的 Base64 编码，不含任何凭证。国际版客户端是否注册同一 schema 未验证；如链接无法唤起，请用方式二。
 
-如果重启后发送「列出可用的发布渠道」提示没有相关工具或连接失败，说明 **MCP 没有配好（只装技能不算完成）**。
-请打开包内的 `安装提示词.md`，按其中「MCP 手动兜底」小节处理；自动配置搞不定时，改用官方「AiToEarn 全平台管理器」安装。
+### 方式二：手动添加 / 直接写全局配置（全局生效）
+
+前往 **设置 > MCP > 添加 > 手动添加**，粘贴本包 `mcp.json` 中 `mcpServers` 的对应条目（中国版 `aitoearn-cn` 或国际版 `aitoearn`），点击确认。
+
+也可以由 AI 或脚本直接编辑上面的全局 `mcp.json`，在 `mcpServers` 中加入同一条目；写入后必须**完全退出并重启 Trae**，并以 **设置 > MCP** 列表出现该条目为准——只看到文件内容写对不算成功。
+
+两种方式都不得添加请求头、环境变量或本地密钥文件。
+
+### 方式三：项目级配置（仅当前项目生效）
+
+在项目根目录创建 `.trae/mcp.json`，内容为本包的 `mcp.json`；并在 **设置 > MCP** 中打开「启用项目级 MCP」开关（界面说明为「允许自动从项目根目录下的 .trae/mcp.json 中加载 MCP 配置」），确认项目目录已信任。Trae 会在需要时自动从该文件加载。
+
+## 完成 OAuth 认证
+
+配置完成后重启 Trae，用户需要**到 MCP 设置/连接管理页对 AiToEarn 连接主动发起认证**，在浏览器完成 OAuth 授权。服务端已改为仅支持 OAuth，不再支持 API Key。
+
+注意：Trae CN 自 v3.3.51（2026-04-14）起支持完整的 MCP OAuth 授权流程（官方更新日志），请使用该版本或更高版本。服务端已按 MCP 授权规范提供 401 + WWW-Authenticate、OAuth discovery 和动态客户端注册（DCR），并已用 Trae 的注册报文实测 DCR 成功。若授权仍未完成，必须报告 MCP 连接未完成；不要使用旧的静态鉴权方案。完成授权后，新对话发送「列出可用的发布渠道」验证。
+
+## 更新已有安装
+
+如果以前导入过 AiToEarn 技能或配置过 AiToEarn MCP，先删除旧技能和旧的 AiToEarn MCP 服务条目；仅处理 `aitoearn`、`aitoearn-cn` 或指向旧 AiToEarn 地址的条目，不要删除其他 MCP 服务。旧配置中的旧版 MCP 地址、认证请求头、环境变量和 API Key 也必须移除。
+
+然后按上面三种方式之一重新配置 MCP，并完成 OAuth 认证。

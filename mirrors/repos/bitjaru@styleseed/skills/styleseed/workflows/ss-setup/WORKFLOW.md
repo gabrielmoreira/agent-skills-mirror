@@ -157,8 +157,8 @@ node <installed-ss-resolve>/scripts/resolve-context.mjs \
 ```
 
 Use `--agent codex` in Codex. The resolver writes `.styleseed/effective-rules.md`, `.styleseed/system.css`
-(which draws nothing until the ledger records a corner), and a hash-verifiable `.styleseed/manifest.json`. Read the
-effective bundle, not `llms-full.txt`.
+(which draws nothing until the ledger records a default control height or a corner), and a hash-verifiable
+`.styleseed/manifest.json`. Read the effective bundle, not `llms-full.txt`.
 
 ### 9a. Propose the system values and record what the person decides
 
@@ -175,6 +175,11 @@ and spacing unit, each block gives a value and its basis, strongest first: what 
 person measured, counts over the measured design systems that ship with this skill ("32px on 3 of 4 measured
 systems"), and last the engine default, which is labelled not measured.
 
+The document opens with "The system this project starts with", one table of what the look draws and what the
+ledger records, and under "To take it" one entry or the reason there is none; present that first, then the blocks.
+For a control height taken from the corpus or chosen by the person, get the entry from `--default-height <px>`: one
+height recorded alone flags the other sizes of the shipped components.
+
 Present one axis at a time with its counts as printed. Where the counts split or are thin, show the distribution and
 what the choice depends on; do not pick for the person. The person takes the proposed value, another option, a value
 of their own, or skips the axis. For anything other than the printed entry, get the entry from
@@ -188,13 +193,14 @@ Resolve again. The bundle lists the entries under "Project decisions", where the
 is a count and a choice; it does not review the product. Details and limits:
 [system proposals](../ss-resolve/references/proposals.md).
 
-The resolver also writes `.styleseed/system.css`, which draws the button and field corners the ledger records and
-holds one comment line while the ledger records none. Import it once in the project's global stylesheet, with the other
-`@import` lines, as plain CSS: not inside `@layer` and not through `@import … layer(…)`. When the project has no
-global stylesheet yet, add the import when the stylesheet is created. The path is relative to that stylesheet, for
-example `@import "../.styleseed/system.css";` from a Next.js `app/globals.css`, or
-`@import "../../.styleseed/system.css";` from `src/styles/`. A layered import shows as fields that take the
-recorded corner while buttons keep the recipe's.
+The resolver also writes `.styleseed/system.css`, which draws the default control height and the button and field
+corners the ledger records and holds one comment line while the ledger records none. A default height the person took
+from the brand recipe's own default is left to the recipe, so it is not in the file. Import it once in the project's
+global stylesheet, with the other `@import` lines, as plain CSS: not inside `@layer` and not through
+`@import … layer(…)`. When the project has no global stylesheet yet, add the import when the stylesheet is created.
+The path is relative to that stylesheet, for example `@import "../.styleseed/system.css";` from a Next.js
+`app/globals.css`, or `@import "../../.styleseed/system.css";` from `src/styles/`. A layered import shows as fields
+that take the recorded corner while buttons keep the recipe's corner and every control keeps the recipe's height.
 
 ### 9b. First screen
 

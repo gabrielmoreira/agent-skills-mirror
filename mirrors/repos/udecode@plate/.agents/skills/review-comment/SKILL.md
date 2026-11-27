@@ -1,5 +1,5 @@
 ---
-description: Review a Slate PR or a Plate PR based on `main` with Plate v2's research, code and tests from `next`, prove each finding on the PR's head, and draft the GitHub review comment. Use for /review-comment <PR>, a request to draft a review comment on such a PR, or a request for insights from Plate v2's past work on one.
+description: Review a Slate PR or Plate `main` PR using Plate v2 research, code and tests from `next`, prove each finding on the PR head, and draft the GitHub review comment. Use for /review-comment <PR>.
 argument-hint: <PR URL | owner/repo#number> [fast]
 name: review-comment
 metadata:
@@ -35,7 +35,7 @@ It covers a PR in `ianstormtaylor/slate` or a `udecode/plate` PR whose `baseRefN
 
 4. **Run the panel.** Unless the owner said fast, run the Babysit playbook's review-only panel (reviews: `external-pr`) after reading `.agents/pstack/rules/panel.md` in full. Brief it with the PR body, the linked issues, the step 2 evidence and the step 3 probes. A seat's finding joins the comment once a probe or a source line confirms it.
 
-5. **Draft the comment** in `<run>/comment.md`. It follows the plan-page PR body order (`.agents/skills/plan-page/references/shape.md`, PR body) with review sections:
+5. **Draft the comment** in `<run>/comment.md`. It follows the `.agents/pstack/rules/pages.md` PR body order with review sections:
 
    ```md
    `<model> @<effort>` reviewed `<head SHA, 9 characters>`. Panel: <the seats, or skipped (fast)>.
@@ -70,6 +70,6 @@ It covers a PR in `ianstormtaylor/slate` or a `udecode/plate` PR whose `baseRefN
 
    Order findings worst first. Link a v2 source only at a commit on `origin/next` that holds it (`git log -1 --format=%H origin/next -- <path>`), and describe uncommitted v2 work without a link. Leave out the run directory and any other local path. Done when every finding has its probe in the details block and every v2 claim names its source.
 
-6. **Run the writing passes.** Run `pstack:unslop` on the draft. Then load `pstack:bro` and restate every sentence through it as the last pass, so no later edit undoes it. Keep code identifiers, the SHA, every count and every qualifier that limits a claim, such as which cases ran. Then compare each restated claim with its probe output, and each summary count, such as how many findings sit in one layer, with the findings themselves. Fix any that drifted.
+6. **Check writing and accuracy.** Draft in `.agents/pstack/rules/writing.md` Messages mode and run `node .agents/pstack/writing-check.mjs <run>/comment.md`. Keep code identifiers, the SHA, every count and every qualifier that limits a claim, such as which cases ran. Compare each claim with its probe output, and each summary count with the findings themselves. Fix any that drifted.
 
 7. **Hand back.** Reply with the verdict, one line per finding, the v2 evidence that changes the review, what was not checked, and a link to the draft. Post only on the owner's word for this PR. First reread `headRefOid`, and rerun the probes when the head moved. Then post with `gh pr comment <n> --repo <repo> --body-file <run>/comment.md`, or with `gh pr review <n> --repo <repo> --comment --body-file <run>/comment.md` when the owner asks for a review.

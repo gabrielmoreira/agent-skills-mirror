@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `topoteretes/cognee` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
+Mirror of `topoteretes/cognee` — 26 default patterns, 12 followed patterns, 47 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `topoteretes/cognee` — 26 default patterns, 0 followed patterns, 33 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 33 |
+| Followed pats | 12 |
+| Files         | 47 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,18 @@ Mirror of `topoteretes/cognee` — 26 default patterns, 0 followed patterns, 33 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
+- `cognee/tests/README.md`
+- `examples/README.md`
+- `cognee-mcp/README.md`
+- `cognee-frontend/README.md`
+- `docs/architecture.md`
+- `docs/memory-internals.md`
+- `docs/runtime-configuration.md`
+- `docs/retrieval-internals.md`
+- `docs/recall-vs-search.md`
+- `CODE_OF_CONDUCT.md`
+- `docs/contributing/add-catalog-entry.md`
 
 ## File Index
 
@@ -89,9 +100,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 28 | ✓ | [`.github/prompts/router_docstring_critic.md`](.github/prompts/router_docstring_critic.md) |
 | 29 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 30 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 31 | ✓ | [`examples/demos/feedback/skill_feedback_loop/skills/diff-risk-explainer/SKILL.md`](examples/demos/feedback/skill_feedback_loop/skills/diff-risk-explainer/SKILL.md) |
-| 32 | ✓ | [`examples/demos/feedback/skill_feedback_loop/skills/pr-comment-evaluator/SKILL.md`](examples/demos/feedback/skill_feedback_loop/skills/pr-comment-evaluator/SKILL.md) |
-| 33 | ✓ | [`examples/demos/feedback/skill_feedback_loop/skills/skill-feedback-writer/SKILL.md`](examples/demos/feedback/skill_feedback_loop/skills/skill-feedback-writer/SKILL.md) |
+| 31 | ✓ | [`docs/embedding-worker.md`](docs/embedding-worker.md) |
+| 32 | ✓ | [`docs/file-encryption.md`](docs/file-encryption.md) |
+| 33 | ✓ | [`examples/demos/feedback/skill_feedback_loop/skills/diff-risk-explainer/SKILL.md`](examples/demos/feedback/skill_feedback_loop/skills/diff-risk-explainer/SKILL.md) |
+| 34 | ✓ | [`examples/demos/feedback/skill_feedback_loop/skills/pr-comment-evaluator/SKILL.md`](examples/demos/feedback/skill_feedback_loop/skills/pr-comment-evaluator/SKILL.md) |
+| 35 | ✓ | [`examples/demos/feedback/skill_feedback_loop/skills/skill-feedback-writer/SKILL.md`](examples/demos/feedback/skill_feedback_loop/skills/skill-feedback-writer/SKILL.md) |
+| 36 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 37 | → | [`cognee-frontend/README.md`](cognee-frontend/README.md) |
+| 38 | → | [`cognee-mcp/README.md`](cognee-mcp/README.md) |
+| 39 | → | [`cognee/tests/README.md`](cognee/tests/README.md) |
+| 40 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 41 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 42 | → | [`docs/contributing/add-catalog-entry.md`](docs/contributing/add-catalog-entry.md) |
+| 43 | → | [`docs/memory-internals.md`](docs/memory-internals.md) |
+| 44 | → | [`docs/recall-vs-search.md`](docs/recall-vs-search.md) |
+| 45 | → | [`docs/retrieval-internals.md`](docs/retrieval-internals.md) |
+| 46 | → | [`docs/runtime-configuration.md`](docs/runtime-configuration.md) |
+| 47 | → | [`examples/README.md`](examples/README.md) |
 
 ---
 

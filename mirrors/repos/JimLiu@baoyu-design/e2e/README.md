@@ -25,9 +25,13 @@ Chrome is found in its usual places, or set `E2E_CHROME` to its path. `E2E_HEADF
 
 Each test file runs its own server, with its own `OPEN_ARTIFACT_TYPE_SERVER_HOME` and `HOME`. It never meets the server you use yourself, or another test file's server.
 
+`run.mjs` points `OPEN_ARTIFACT_HOME_WORKSPACE` at a temporary folder (unless you set it): an artifact a suite makes without naming a folder, from a session of an app without a profile, goes under the person's Open Artifact folder, and that must never be your real `~/OpenArtifact`.
+
 When Chrome stops a frame's renderer (Chrome shows the frame as gone and the page around it carries on), the harness says so: the page gets a `renderer crashed: <frame>` problem, and a `waitFor` that times out or an `inFrame` that finds no framed page fails with that line, not with a plain timeout. Nothing is retried. Chrome keeps the crash's minidump in its own Crashpad folder (`~/Library/Application Support/Google/Chrome/Crashpad/completed` on a Mac).
 
 The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a tab's page and frames only, never in a worker: workers are attached so their errors and exits are seen, and that is all. Chrome 157 stops the renderer when `location` is read in a module worker whose script has not all arrived, and the suites' questions start with `location.hostname…`. That was the `renderer crashed: iframe …/whiteboard/…` the Cloudflare suites showed on about one first load in four (the whiteboard starts its `whiteboard-looks` worker while the test waits for the board). `browser-lib.test.mjs` holds the case.
+
+`cloudflare.test.mjs` seeds its rooms from fixture folders in `test-artifacts/` and compares a room's files with the folder's. Both sides leave out what git does not keep there: the folder's `.gitignore` and the machine-local state it names (`_agent/`, `history/`, `.artifact*`, `.sharing.json`, `*.log`, `*.tmp`, `.DS_Store`), which opening a fixture on your computer leaves behind. A local run so seeds what CI seeds (`packages/host-cloudflare/test/room-node.test.ts` does the same).
 
 ## What is covered
 
@@ -85,6 +89,9 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - `list` finds design systems under the given folders, and returns none when there are none.
 - In Chrome:
   - Send to agent: the composer's request reaches `wait`;
+  - Send to agent with two elements selected (a click, then a Shift-click on the artboard) and two lines typed: the request in `_agent/done` has `userText` with the line break, its `text` starts with it, and its `selectionSnapshot` says `2 selected elements` with both items (and no `where`: the fixture canvas names no page), though Escape clears the selection right after Send;
+  - Send to agent with 2,667 CJK characters (8,001 bytes of UTF-8) is not sent: the page says "That’s too long to send.", the composer stays open with the draft, and nothing is queued;
+  - a comment in the Shell's comment layer: the box stops at 4,096 characters (its `maxLength`); 1,366 CJK characters (4,098 bytes of UTF-8) are not sent, the page says "That comment is too long." and the draft stays; a short comment is then saved to `comments.json` and listed in the comments panel (as the owner and as a commenter by link);
   - a board that throws shows its error, and "Ask agent to fix" sends it (`wait` receives the title and the error);
   - "1 error" at the top right lists the artboards with errors and its "Ask agent to fix" sends them all; closing an artboard's error notice leaves a mark in its name strip that brings it back;
   - a pasted image is uploaded and becomes an image note in `canvas.json`;
@@ -103,7 +110,13 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - In Chrome:
   - the overview shows the README, and opening the page writes the generated files;
   - an empty system's Welcome page offers "From code", and its request reaches `wait`;
-  - an image dropped on an asset group is uploaded into `design-system.json`.
+  - an image dropped on an asset group is uploaded into `design-system.json`;
+  - in Add color group, the Enter that picks an input method candidate (key code 229, `isComposing` false, as Safari sends it) adds nothing and leaves the dialog open; a plain Enter then adds the group. Before, the name field read only `isComposing`, and on Chrome did not check at all.
+
+**Slides: asking about a selection** (`slides.test.mjs`, on the shared deck's third slide, with `wait` running)
+
+- A click on the heading and a Shift-click on the list select two elements; the Ask field says it asks about the selection. A request typed there and sent with Enter reaches `wait`, and in `_agent/done` it has `userText`, a `text` that starts with it, and a `selectionSnapshot` of `2 selected elements` on `Slide 3 of 3`, though Escape clears the selection right after Send.
+- The Ask takes as many UTF-8 bytes as the Shell's (8,000, `MAX_ASK_BYTES`): 2,667 CJK characters (8,001 bytes, far under 8,000 characters) sent with Enter are not sent, the page says "That’s too long to send." and the words stay in the field. Words of exactly 8,000 bytes then reach `wait` whole: in `_agent/done` the request's `userText` is all of them, and its `text` starts with them and ends with the fenced selected element's closing marker (the type server keeps room for what follows the words). Before, the field stopped at 4,000 characters, a failed send cleared it, and the type server cut a request's `text` at 8,000 characters.
 
 **Slides: polygon clipping** (`slides.test.mjs`, on the shared deck's second slide)
 
@@ -115,6 +128,10 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - Copy link to slide (⌘⌥L) copies an invite link (`/s/…`) at the network address with the slide, not the `127.0.0.1`
   page (`/a/…`), and the note says the deck is shared on the network now.
 - The title menu's Copy link and the Export tab's Copy link copy that same link, word for word.
+
+**Slides: a refused drawing** (`slides.test.mjs`, a one-slide deck of its own, Chrome only)
+
+- The slide's `<svg>` holds `<style><img src="x" onerror="…"></style>`: in an svg a `<style>` holds markup and `<img>` leaves the svg for HTML, so a check that reads `<style>` as text sees no handler. `check` fails with `<svg> holds <img>`; in Chrome the slide is held ("This slide's file has errors"), no element carries `onerror`, the handler never ran, and every drawn svg (stage and rail) is empty. Before the fix for PR #36, a held slide still drew the drawing's source, and this one ran its handler.
 
 **Sheets** (`sheets.test.mjs`)
 
@@ -129,6 +146,19 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 **Docs: writing in a second tab** (`docs.test.mjs`, one case, Chrome only)
 
 - A doc with two tabs is opened on the first. Three characters are typed there, one at a time, and each reaches the disk (`export --tab`). The second tab is chosen from the tab list in the page bar, and four characters are typed at the end of its line: each reaches the disk, and 400 ms later the editor still shows it. Before the fix for issue #25, every tab's sync counted its calls from 1 under the page's one session, so the second tab's first three writes went out under the first tab's opIds; the server answered them as replays, landed nothing, and the page read the tab back over the typing.
+
+**Docs: name fields and the input method's Enter** (`docs.test.mjs`, the "keeps the daemon library, editor title and tab links in sync" case, Chrome only)
+
+- In Rename (the doc's own Document name field, in the docs frame) and Duplicate (the Shell's Name of the copy), an Enter with key code 229 and `isComposing` false, the way Safari sends the Enter that picks a candidate, neither renames nor copies, and the field keeps the focus; a plain Enter then does. Before, these fields read only `isComposing`, so on Safari picking a Chinese or Japanese candidate also submitted the name.
+
+**Docs: a link the page may not open** (`docs.test.mjs`, one case, Chrome only)
+
+- An agent's `update` writes `[the bad one](javascript:…)` and `[the good one](https://example.com/a)`; the stored doc keeps both addresses (`read --markdown`). The editor draws the first as an `<a>` with no `href` and the second with its address, and no link on the page starts with `javascript`. Before the fix for PR #36, the editor and its read-only views (a version, a deleted tab) drew any stored address as the link's `href`.
+
+**Docs: Ask Agent's words and line** (`docs.test.mjs`, the first case of the "Ask Agent as a comment on an agent chip" group, Chrome only)
+
+- With `wait` running, `@` → Ask Agent at the end of "The ferry leaves at nine." puts the agent chip in, and "Say when the last ferry leaves" plus Enter posts the `@Agent` thread on it. The request in `_agent/done` has `userText` "Say when the last ferry leaves", its `text` starts with those words and then "(The person wrote this in the comment thread on "@Agent" …", and its `selectionSnapshot` is `{kind: 'line', label: 'The ferry leaves at nine.', count: 1, items: [{id: <the line's block>, kind: 'block'}], text: …}`: the line without the chip, and no `where` in a one-tab doc.
+- An Ask is a comment, so it takes what a comment takes (4,096 bytes of UTF-8, `@Agent ` included): 1,364 CJK characters at "Bikes ride free." are refused with "That comment is too long.", the draft stays in the prompt, and no chip or thread is added. Before, the words were cut to 4,000 characters without a word.
 
 **Docs: wide tables** (`docs.test.mjs`, two cases in the "wide tables and folded sections" group, Chrome only)
 
@@ -216,7 +246,8 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - (c) In Chrome, the Shell loaded at `embed_url` claims the ticket, says `shell_hello` through the daemon, and takes the ticket out of the address bar. A `host_hello` sent with `shell.command` gets `shell_ready` back as `shell.event`, and a second claim gets 404.
 - (c) In Chrome, a page on an undeclared origin frames `embed_url`. The framed Shell still talks through the daemon: `shell_hello` and `shell_ready` reach the adapter, and the parent page hears nothing.
 - (b) In Chrome, a host page on each of two 127.0.0.1 ports frames the Shell and answers `shell_hello` with `host_hello`. The Ask goes through the real mouse and keys.
-  - On origin A, which is declared, the Shell says `shell_ready`, and the Ask sends `comment_summon` with the text and wakes the owner session. The Ask pane names the owner session by the profile title (`Compat Frame`), never by the id `compat-frame`.
+  - On origin A, which is declared, a draft one byte over 8,000 bytes of UTF-8 (`MAX_ASK_BYTES`; it ends in an emoji) stays in the Ask pane, marked invalid, with Send off. With the last character removed it is sent: the Shell says `shell_ready`, and the Ask sends `comment_summon` with the whole text and wakes the owner session with the same text. That wake's request has the same text as `userText` and no `selectionSnapshot`, and `requestBubbles` (examples/harness-node) shows it as the owner's message. The Ask pane names the owner session by the profile title (`Compat Frame`), never by the id `compat-frame`.
+  - On origin A again, the page sends `host_hello` with a dark theme and the accent `#ffee00`: the Shell's root gets `data-theme="dark"` and the three accent properties, the text colour `#0b1220` included. Then the Shell's next read of the declared list fails, and the page sends a light theme without an accent. The Shell's root is light, the accent the dark theme set is gone, and the Ask's `comment_summon` still carries the text: a failed refresh does not make the declared host undeclared. (Before the fix, the old accent stayed, and the host lost its texts.)
   - On origin B while A is declared, the page hears nothing after `shell_hello`, even though the Ask is sent and wakes the session.
   - On origin B once `compat-frame` has gone and no origin is declared at all, the page is taken (`shell_ready`), but `comment_summon` comes with empty text.
 - The same cases against the two previous minor versions of `@open-artifact/harness-kit` from npm have a place at the end of the file. That place is skipped, and says why: the kit is not published yet. To run it, install each version into a temporary folder and build the hosts with its `createHarness`.
@@ -240,6 +271,19 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - (e) `SIGTERM` to the daemon: it waits for its threads and exits 0, `daemon.log` has `daemon <version> stopped (SIGTERM)` once, every server log ends with `--- exit 0`, `daemon.json` and the lock are gone, the ports refuse connections and no process is left.
 - Not covered here: a real Electron utility process (it was checked by hand, see `docs/integrating/runtime.md` and `examples/harness-electron/README.md`, the stop on quit included) and the other six built-in types in threads.
 
+**Where new artifacts go** (`artifacts-location.test.mjs`; (i) in Chrome)
+
+- A real daemon (`open-artifact daemon run` from source) with a temporary `HOME` and `OPEN_ARTIFACT_HOME` and no settings, real Git checkouts (`git init`, `git worktree add`), and the `open-artifact` command line run in them as an agent's session would (`artifact '{…}'`) and as the person would (`config set`). `note` is a static user type, so nothing has to be built. Skipped when `git` is not installed.
+- (a) With nothing set, a session of an app without a profile makes the artifact under the person's Open Artifact folder, `~/OpenArtifact/<project>/<slug>`, from a folder deep in the checkout: the project's folder carries `.open-artifact-project.json`, the result says the files are outside the working folder, `git status` is clean, and the session lists it again.
+- (b) A session of an app whose profile keeps artifacts in the workspace (`--harness claude-code`) makes it in the checkout's `artifacts/<slug>`; the daemon writes `artifacts/.gitignore`, so `git status` stays clean. An `artifacts/` folder that was already there gets no `.gitignore`.
+- (c) `location: "workspace"` and `location: "home"` move one artifact either way (a workspace asked for is not hidden from git); `folder` still wins; an unknown `location` is `invalid_argument`.
+- (d) `open-artifact config set artifactsLocation home` comes before the app's default, `workspace` leaves git to show the folder, and `config unset` gives the default back. Run inside an agent's session (`CLAUDECODE`), `config set` is refused and nothing is saved.
+- (e) `config set … --project` writes `.agents/open-artifact/settings.json` at the top of the checkout from a folder deep in it; its `artifactsDir` is used; `trustedProjects`, `homeWorkspace` and `cloud` in that file are listed as ignored and change nothing. `config set … --local` comes before the file without touching it, and `config unset … --local` leaves the person's file empty.
+- (f) A linked worktree is the same project: both make their artifacts in the same folder under the Open Artifact folder, a new session in the worktree lists both, and a session in another checkout lists none.
+- (g) Two checkouts with the same folder name get two folders (`app`, `app-<4 hex digits>`), each stable for its project, and neither session lists the other's artifacts.
+- (h) `open-artifact doctor --json --harness claude-code` in a checkout: `artifacts-location` says the workspace and that it is the app's default; after `config set artifactsLocation home --local` it is a warning that names `claude --add-dir <the Open Artifact folder>`, which goes away once `~/.claude/settings.json` lists the folder under `permissions.additionalDirectories`; `--harness pi` needs nothing. A project file with `trustedProjects` makes `project-settings` a warning naming the key, and nothing fails.
+- (i) In Chrome (skipped without it or without the built home page), the daemon's home page: every card of a session's artifact names its project by the folder's name; the row of projects above the list tells two projects of one name apart by the folder each is in and says how many artifacts each has; picking one shows that project's artifacts only (kept in the Open Artifact folder, outside the checkout), and **All** brings the rest back.
+
 **Workspace confinement** (`workspace-confinement.test.mjs`, no browser)
 
 - A real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME`) started with `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1`, as a sandboxed agent host runs it. The built-in `docs` and `whiteboard` run from the built tree; `note` is a static user type, so the daemon serves its folder itself. Next to the workspace sits an `outside` folder with a secret file.
@@ -250,12 +294,25 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - (e) An artifact made at the workspace's top (`folder: "."`) is listed for another session in that workspace; a session in another workspace sees nothing of it under `mine` or `all`.
 - (f) The workspace moved away and a new folder made at its path, with a planted `index.html`: `read`, `publish` and `call` answer `not_granted`, the planted file is not overwritten, the static page answers 404 and the zip is refused.
 
+**A picture on a whiteboard, uploaded by an agent** (`agent-upload.test.mjs`, no browser)
+
+- A real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME`) runs the built whiteboard; the agent's every step is a tool call, as the board's skill gives it.
+- (a) `Artifact {action: "publish", url, file_path, asset: true}` (no `files`) answers `invalid_argument`, its `fix` names `Artifact {action: "call", url, name: "upload", args: {file: "<absolute path>"}}`, and nothing lands in the board's folder.
+- (b) `call upload` with a PNG's absolute path keeps its bytes in `_blobs/<id>.png` and returns `/_blob/<id>`; an `image` element with that `src` passes `check`, and reading it back gives the same `src`.
+
 **A reconnect hands back what the host did not take** (`reattach-inbox.test.mjs`, no browser)
 
 - A real daemon (`open-artifact daemon run` from source, in a temporary `OPEN_ARTIFACT_HOME` on a free port) with a static `note` type, and a host connected through `createHarness` whose `wake` turns every request down (as Cindy does for a collaborator's comment). Requests are sent as the Shell's Ask sends them (`artifacts.ask`). Between cases the daemon is stopped and started again on the same port, and the kit attaches the session again by itself.
 - (a) A request sent while the host turns it down waits in the inbox. After the restart the kit's re-attach takes it, `wake` turns it down again, and the kit puts it back (`inbox.return`; the daemon log says so). The session's next tool call has it in `messages`, and the call after that does not.
 - (b) After another restart, `ArtifactComments wait` answers with the request that was put back at once; a request sent during a second wait is taken by that wait (`via: "wait"`).
 - (c) What was put back is on disk: the daemon restarted again before any tool call still has it, and the next call has it once.
+
+**watch ends with the app that started it** (`watch-exit.test.mjs`, no browser; skipped on Windows)
+
+- An app (a small Node script) starts `sh -c "node open-artifact.ts watch --harness claude-code"` the way Claude Code runs its monitor, with stdin the null device and no daemon (watch waits for one).
+- (a) While the app and its shell run, watch keeps running.
+- (b) The shell is killed outright: watch exits.
+- (c) The app is killed and its shell stays (as a monitor does on Windows): watch exits, and the shell ends after it.
 
 **Saving while a person edits** (`shell-save.test.mjs`, Chrome only)
 
@@ -264,6 +321,10 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - Whiteboard: an element is dragged with the real mouse and a note is added from the canvas menu ("Add a note here"). The save state is never `unsaved`, and the store on disk changes.
 - Whiteboard through a Shell older than `db.listing` (one left open while the daemon was upgraded): a script added before the Shell's own refuses every `db.listing` call from the page as `invalid` ("unknown method"), as the 0.14.2 broker did. The board still shows (the page asked for `listing` and fell back to `list`), a dragged element reaches the store on disk, and the save state settles.
 - The type servers' logs (`<home>/logs/servers/`) hold no error, no refused request and no 4xx or 5xx.
+
+**Whiteboard: an Ask over the limit** (`whiteboard.test.mjs`, one case, Chrome only, with `wait` running)
+
+- "Ask …" in the toolbar opens the Ask panel. 2,667 CJK characters (8,001 bytes of UTF-8, the Shell's `MAX_ASK_BYTES` and one more) sent with Enter are not sent: the page says "That’s too long to send.", the panel stays open with the draft, and nothing is queued. Before, the panel took 20,000 characters, cut longer ones without a word, and closed with the draft gone before the send's answer came.
 
 **The whiteboard in a narrow pane** (`whiteboard.test.mjs`, one case, Chrome only)
 

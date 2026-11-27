@@ -90,6 +90,7 @@ the legacy npm collection builder or Artifactory replication.
 - GitHub bundle ids may use the hub form `{owner}-{repo}-{manifestId}`, with or without a `-{version}` / `-v{version}` suffix. The repo prefix is compared case-insensitively; in this form the bundle name and any pinned version must match the manifest exactly. For compatibility, the earlier rule still applies too: an id equal to the manifest `id`, or ending in `-{manifestId}-{version}` / `-{manifestId}-v{version}` after any prefix, is accepted, so this check does not by itself confirm which repository a bundle came from. `profile activate` and `install --lockfile` (for GitHub lockfile sources) apply the same rule.
 - An install is all-or-nothing by default: when the target cannot hold part of the bundle, it fails with `BUNDLE.UNSUPPORTED_CONTENT` and writes nothing. `--skip-unsupported` installs the items the target supports and lists each skipped item with its reason, in text output under `Skipped:` and in `-o json` as `data.skipped[]` (`path`, `code`, `reason`). The result has status `warning` and exits 0. When the target supports none of the bundle, the install still fails with `BUNDLE.UNSUPPORTED_CONTENT`. Skipped items are not recorded in the install record, so `uninstall` removes only what was installed. The flag works with `<bundle-id>`, `--from` and `--source <hub-id> --interactive`. It is refused with `--lockfile` (`USAGE.INVALID_FLAG`), because replay installs every recorded bundle in full, and has no effect with `--dry-run`. `profile activate` and `update` stay all-or-nothing: to pick up a new version of a partially installed bundle, run `install` again with `--skip-unsupported`.
 - `install --source <hub-id> --interactive` installs each selected bundle and prints one summary: `data.installed` (count), `data.total`, `data.bundles[]` (`bundleId`, `version`) and `data.failures[]` (`bundleId`, `reason`). When some bundles fail, the others are still installed, the failures are listed, and the command exits 1 with status `warning`; when none installs, it fails with `HUB.INSTALL_FAILED`. With `-o json` the selection preview is written to stderr, so stdout holds a single envelope.
+- `profile publish <profile-id> --hub <hub-id>` fails with `CONFIG.INVALID_PROFILE_YAML` and exits 1 when the profile file is empty, is not a YAML mapping, or is not valid YAML; the error names the file and, for invalid YAML, includes the parser message.
 - `profile install <profile-id>` installs a profile's bundles as ordinary installs, without activating it: no activation state is saved, active profiles stay active, and `profile deactivate` does not remove them (use `uninstall`). Repository and user targets record them in the install record (`data.records[]`); workspace targets keep the older lockfile. `--hub`, `--target` and `--dry-run` work as for `profile activate`.
   - A bundle already recorded for the tool at the same version is listed under `Already installed:`. A version change is listed under `Installed:` and removes files the new version no longer ships.
   - Two targets of one tool at one level are refused with `USAGE.INVALID_FLAG` before anything is written.
@@ -118,7 +119,7 @@ The level comes from `--lockfile` (`update` only), then `--scope`, then the defa
 - A skill's whole directory is copied to `skills/<id>/`. Any other item is renamed to `<id>.<type>.md` (for example `<id>.instructions.md`). A trailing type marker in the id is dropped first, so the id `rules.instructions` gives `rules.instructions.md`, not `rules.instructions.instructions.md`. A missing `type:` is detected from the file name and tags.
 - Entries that are not files, such as `mcpServers`, are not placed this way; see [MCP servers](#mcp-servers). Entries whose `type:` is not one of the five above, and bundle files no item lists, keep the path-based routing below.
 - When the target cannot place an item (its type is excluded by the target's `--allowed-kinds`, the layout has no route for it, or an earlier item already uses its destination, such as ids `alpha` and `alpha.instructions` of type `instructions`), the install fails with `BUNDLE.UNSUPPORTED_CONTENT` and writes nothing, unless `--skip-unsupported` is set, which skips the item instead (see above).
-- A skill item's `file:` may name the skill directory (`skills/<name>`) or a file in it (`skills/<name>/SKILL.md`); either way only that skill's directory is copied.
+- A skill item's `file:` may name the skill directory (`skills/<name>`) or a file in it (`skills/<name>/SKILL.md`); either way only that skill's directory is copied. Skills may be grouped in folders below `skills/`: for `skills/<group>/<name>/SKILL.md`, the skill's directory is the folder holding `SKILL.md` (`<name>`), not `<group>`.
 - Re-installing or updating a bundle that is already in the install record removes the files of the previous install that the new one no longer writes (for example a `prompts/x.md` that is now placed as `prompts/x.prompt.md`), compared by installed location.
 
 Bundles whose manifest lists no items keep path-based routing: a file is installed under the target route matching its bundle path prefix (for example `prompts/`, `skills/`), with its name unchanged.
@@ -233,6 +234,32 @@ Beyond placement and clean uninstall, the run checks that a rejected install lis
 - Each bundle and case is reported as `pass`, `known-gap` (a failure the product is known to have today, matched exactly) or `fail`. A known gap names the GitHub issue that tracks its fix, when there is one (`issue` in the JSON report). Known gaps that no longer occur are listed as unused (`[WARN]` in text output) and do not fail the run.
 - A bundle's `I0` check carries the kind/route mismatch warnings of `collection validate` (see [Kind and Path](../author-guide/validation.md#kind-and-path)) as `warnings`; text output prints each one as a `warning:` line under its bundle. They do not change the outcome.
 - The exit code is 0 when nothing fails, 1 otherwise. `-o json|yaml|ndjson` prints the full report; `--retain-workspace` keeps the workspace for inspection.
+
+## Primitive governance (CLI)
+
+`ai-primitives-hub primitive validate <path>... [--kind <kind>] [--policy <path>] [--report-path <path>] [-o <format>]`
+
+This command always uses governance; `skill validate` remains legacy validation.
+Paths are files or recursively searched directories inside the current repository
+root. Kinds are `skill`, `agent`, `prompt`, `instruction` and `mcp-server`; filenames
+are inferred unless `--kind` is supplied. Output formats are text, JSON, YAML and
+NDJSON. Errors or report-write failures exit 1; warnings alone exit 0.
+
+Add `--base-ref <commit> --head-ref <commit>` for PR mode, with full Git history
+and the PR head checked out. Paths become optional (default: whole repository).
+`--config <path>` selects the hub config for changed-source discovery (default:
+`hub-config.yml`). Enabled GitHub sources added or modified by the PR are downloaded;
+their collection-referenced primitives are checked regardless of profiles, including
+arbitrarily named MCP files declared by item kind. Shared items are checked once
+per path/kind; unreferenced files and unchanged sources are excluded. Downloads
+reuse existing GitHub authentication, do not execute code and fail closed.
+
+`PTH001` rejects missing or out-of-root paths and escaping/broken symlinks.
+`MCP003` rejects invalid transport/input structures; `BOD001` warns on empty
+Markdown bodies. Reports mark uninspected kinds **Not applicable**. See
+[primitive validation](../author-guide/validation.md#primitive-governance-cli),
+[safety checks](../author-guide/validation.md#primitive-safety-and-content-checks)
+and the [rule catalogue](../author-guide/rule-catalogue.md).
 
 ## Bundle Management
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JetBrains/thinkrail` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
+Mirror of `JetBrains/thinkrail` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `JetBrains/thinkrail` — 26 default patterns, 0 followed patterns, 18
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 18 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,16 +67,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`packages/pi-thinkrail-workflow/skills/brainstorming/SKILL.md`](packages/pi-thinkrail-workflow/skills/brainstorming/SKILL.md) |
 | 7 | ✓ | [`packages/pi-thinkrail-workflow/skills/choosing-a-workflow/SKILL.md`](packages/pi-thinkrail-workflow/skills/choosing-a-workflow/SKILL.md) |
 | 8 | ✓ | [`packages/pi-thinkrail-workflow/skills/importing-a-codebase/SKILL.md`](packages/pi-thinkrail-workflow/skills/importing-a-codebase/SKILL.md) |
-| 9 | ✓ | [`packages/pi-thinkrail-workflow/skills/setting-up-a-project/SKILL.md`](packages/pi-thinkrail-workflow/skills/setting-up-a-project/SKILL.md) |
-| 10 | ✓ | [`packages/pi-thinkrail-workflow/skills/shipping-a-pr/SKILL.md`](packages/pi-thinkrail-workflow/skills/shipping-a-pr/SKILL.md) |
-| 11 | ✓ | [`packages/pi-thinkrail-workflow/skills/starting-a-new-project/SKILL.md`](packages/pi-thinkrail-workflow/skills/starting-a-new-project/SKILL.md) |
-| 12 | ✓ | [`packages/pi-thinkrail-workflow/skills/writing-specs/SKILL.md`](packages/pi-thinkrail-workflow/skills/writing-specs/SKILL.md) |
-| 13 | ✓ | [`packages/pi-thinkrail-workflow/skills/writing-workflow-skills/SKILL.md`](packages/pi-thinkrail-workflow/skills/writing-workflow-skills/SKILL.md) |
-| 14 | ✓ | [`packages/pi-todos/skills/todos/SKILL.md`](packages/pi-todos/skills/todos/SKILL.md) |
-| 15 | ✓ | [`packages/server/skills/making-thinkrail-extensions/SKILL.md`](packages/server/skills/making-thinkrail-extensions/SKILL.md) |
-| 16 | ✓ | [`packages/server/skills/managing-mcp-servers/SKILL.md`](packages/server/skills/managing-mcp-servers/SKILL.md) |
-| 17 | ✓ | [`packages/spec-graph/skills/spec-graph/SKILL.md`](packages/spec-graph/skills/spec-graph/SKILL.md) |
-| 18 | ✓ | [`thinkrail-extensions/web-access/skills/librarian/SKILL.md`](thinkrail-extensions/web-access/skills/librarian/SKILL.md) |
+| 9 | ✓ | [`packages/pi-thinkrail-workflow/skills/reviewing-a-pr/SKILL.md`](packages/pi-thinkrail-workflow/skills/reviewing-a-pr/SKILL.md) |
+| 10 | ✓ | [`packages/pi-thinkrail-workflow/skills/setting-up-a-project/SKILL.md`](packages/pi-thinkrail-workflow/skills/setting-up-a-project/SKILL.md) |
+| 11 | ✓ | [`packages/pi-thinkrail-workflow/skills/shipping-a-pr/SKILL.md`](packages/pi-thinkrail-workflow/skills/shipping-a-pr/SKILL.md) |
+| 12 | ✓ | [`packages/pi-thinkrail-workflow/skills/starting-a-new-project/SKILL.md`](packages/pi-thinkrail-workflow/skills/starting-a-new-project/SKILL.md) |
+| 13 | ✓ | [`packages/pi-thinkrail-workflow/skills/writing-specs/SKILL.md`](packages/pi-thinkrail-workflow/skills/writing-specs/SKILL.md) |
+| 14 | ✓ | [`packages/pi-thinkrail-workflow/skills/writing-workflow-skills/SKILL.md`](packages/pi-thinkrail-workflow/skills/writing-workflow-skills/SKILL.md) |
+| 15 | ✓ | [`packages/pi-todos/skills/todos/SKILL.md`](packages/pi-todos/skills/todos/SKILL.md) |
+| 16 | ✓ | [`packages/server/skills/making-thinkrail-extensions/SKILL.md`](packages/server/skills/making-thinkrail-extensions/SKILL.md) |
+| 17 | ✓ | [`packages/server/skills/managing-mcp-servers/SKILL.md`](packages/server/skills/managing-mcp-servers/SKILL.md) |
+| 18 | ✓ | [`packages/spec-graph/skills/spec-graph/SKILL.md`](packages/spec-graph/skills/spec-graph/SKILL.md) |
+| 19 | ✓ | [`thinkrail-extensions/web-access/skills/librarian/SKILL.md`](thinkrail-extensions/web-access/skills/librarian/SKILL.md) |
 
 ---
 

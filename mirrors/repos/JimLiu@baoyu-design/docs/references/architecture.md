@@ -5,7 +5,7 @@ Load this reference when working across packages, daemon/Shell communication, MC
 ## High-level data flow
 
 ```text
-Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, ZCode, DSH, Pi, ChatGPT, or CLI)
+Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, ZCode, DSH, Pi, OMP, ChatGPT, or CLI)
    │  MCP tools (Artifact, ArtifactData, ArtifactComments, ShowArtifact) or CLI
    ▼
 packages/daemon (local open-artifact daemon, one per machine)
@@ -50,7 +50,7 @@ packages/daemon (local open-artifact daemon, one per machine)
 
 | Package / Crate | Responsibility |
 | --- | --- |
-| `packages/ui` | Shared UI primitives (Base UI + Tailwind CSS). |
+| `packages/ui` | Shared UI primitives (Base UI + Tailwind CSS), the browser-style `TabStrip` among them; `theme.css` holds the tokens alone for an app that builds only the utilities it uses. |
 | `packages/editor-kit` | Shared editor controllers & React views (comments, version history, presence, find, merge, Shell bridge). See `packages/editor-kit/README.md`. |
 | `packages/export-kit` | Browser-side export helpers shared by the Slides, Design, Whiteboard and Data editors: DOM capture to pictures and SVG, a rendered document's pages as pictures, measuring and paginating a long document for a PDF, its text layer, font embedding. |
 | `packages/canvas-engine` | Shared WebGL2 infinite canvas rendering engine. |
@@ -87,7 +87,9 @@ It is a Harness API host like the examples, built on `@open-artifact/harness-kit
   (`embedArtifact` with a transport over `shellCommand` and the `shell` events). The token stays in the main process.
 - **Navigation**: a view shows only the daemon's origin and the origins `embed.origins` lists (refreshed on
   `embed/origins`); another artifact's `/a/<id>` (Duplicate, Copy as) opens a tab, `/` goes to the first tab, the web
-  goes to the system browser, new windows are denied. Permissions are denied except `clipboard-sanitized-write`.
+  goes to the system browser (`external.ts`: only http(s), the userinfo dropped), new windows are denied; subframes
+  are checked at `will-frame-navigate` and again at each `will-redirect`. Permissions are denied except
+  `clipboard-sanitized-write`.
 - **Reconnect**: when the daemon goes away the views stay and the bar says it is reconnecting; the kit's reconnect
   runs `ensureDaemon`, so a daemon that was stopped (not only restarted) is started again while the app runs. Once
   connected, each tab without unsaved work is loaded again with a new view (the view's key and the type servers' ports
@@ -114,7 +116,9 @@ It is a Harness API host like the examples, built on `@open-artifact/harness-kit
   process; the page is sent display data picked field by field, never the token. The library's update offer is the
   shared `UpdatePanel` (`PageUpdates.restart` opens the service panel's restart question).
 - **Window page**: `apps/desktop/renderer/` is a React app (bundled by `apps/desktop/build.ts` into
-  `out/renderer/`, with `PAGE_CSS` and `UPDATE_CSS` written to `page.css`) that draws the sidebar, the tab bar, the
+  `out/renderer/`, with `PAGE_CSS` and `UPDATE_CSS` written to `page.css`, and the Tailwind utilities of the
+  `packages/ui` components it uses, the tab bar's `TabStrip` and its menus, compiled with no reset from
+  `renderer/src/ui.css` into `ui.css`) that draws the sidebar, the tab bar, the
   new dialog, the service panel, the settings dialog and the
   shared `ArtifactsPage` of `packages/library-page`. It talks to the main process only through the preload bridge
   (`window.desktop`); every `ipcMain` handler checks the sender is the window's own page. The page's `PageApi` calls
@@ -222,6 +226,14 @@ app's own preferences are independent of runtime policy. Explicit installation p
 guard; staged updates also install on normal quit. Development, ad hoc and test builds never update. Locally installed
 artifact apps keep their ad hoc outer signatures. See `apps/desktop/RELEASING.md` and `RELEASING.zh-CN.md`.
 
+### Website
+
+`website/` is the public website and is not shipped in any package. `site/` prerenders the marketing pages and the docs
+(EN/zh-CN) from the repo's markdown. `playground/` runs the real Shell (`packages/shell` sources) and the real prebuilt
+editors over an in-memory capability backend with a scripted agent, and the Docs host and Sheets store from
+`packages/type-server` are bundled for the browser (`playground/engines/`). Each demo is a static page at
+`/playground/<type>/`. See `website/README.md`.
+
 ## Agent tools & wake loop
 
 - **Tools** (defined in `packages/protocol/src/tools.ts`, implemented in `packages/daemon/src/tools.ts`):
@@ -230,8 +242,22 @@ artifact apps keep their ad hoc outer signatures. See `apps/desktop/RELEASING.md
   - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`.
   - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its view frames the Shell from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
 - **CLI parity**: `skills/open-artifact/scripts/open-artifact.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifact --version` / `-v` prints the runtime's version.
-- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox, delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions, the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages).
+- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox, delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifact watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages).
 
+- **What the person typed and selected** (`wake.request.parts`; `normalizeUserText`, `normalizeSelectionSnapshot` and
+  `withRequestParts` in `packages/protocol/src/wake.ts`): an editor's `agent.send` may add `userText` (its words) and
+  `selectionSnapshot` (the selection at Send, built with `selectionSnapshotOf` in `packages/editor-kit/src/agent.ts`).
+  The type server's `normalizeRequest` keeps `userText` only when the request's `text`, after `trimStart`, starts with
+  it, and clamps the snapshot (4096 bytes; `text` dropped first, then items). The daemon's `queuePageWake` (the
+  `type.wake` route and Link's `wake`) drops `userText` for a type that is not trusted or is remote, and keeps the
+  snapshot; `WakeRouter.ask` (the Shell's Ask pane) and the hosted Ask set `userText` to the request's text.
+  `wakeMessage` copies both onto `source.requests[]`; the agent's `text` is the same as without them. Design, Slides,
+  Design System, Whiteboard, Data and Sheets send them. Docs sends them with a comment: `CommentsCapability.sendToAgent`
+  takes `userText` and `selectionSnapshot` (`POST _api/comments/send`; built in
+  `packages/docs-editor/src/comments/send-parts.ts`), `DbHost.sendThread` keeps the words only when `threadUserText`
+  finds them in the thread's newest message (the sender's, perhaps after an `@agent` mention), and
+  `threadRequestText` then starts the request's `text` with them. The page's broker (`packages/runtime/src/broker.ts`)
+  passes both on to the Shell, which hands them to the type server as they are.
 - **Starting without an agent** (`libraryCall` in `packages/daemon/src/daemon.ts`): `artifacts.create` makes an
   artifact as `open-artifact-home`, then clears `owner` and `createdBy`; it writes only `.artifact.json`, so `bootOf`
   says `empty` (no `detect` file) and `shellBoot` returns before opening the page, and the Shell shows `EmptyArtifact`
@@ -278,6 +304,38 @@ artifact apps keep their ad hoc outer signatures. See `apps/desktop/RELEASING.md
   owns, or, with none online, the prompt to copy. Opening, editing or commenting from the Shell or the home page never
   changes an owner.
 
+- **Where a new artifact goes** (`Tools.place` in `packages/daemon/src/tools.ts`, `project.ts`, `settings.ts`,
+  `config.ts`): a `publish` that names no `folder` is placed by `artifactsLocation`, `home`
+  (`<homeWorkspace>/<project>/<slug>`) or `workspace` (`<workspace>/<artifactsDir>/<slug>`). Highest first: the call's
+  `folder`, then its `location`; a confined daemon (always the workspace; `location: "home"` is `not_granted`); the
+  person's `projects[<project>]` entry in `settings.json`; the project's own
+  `<project>/.agents/open-artifact/settings.json` (`PROJECT_SETTINGS_FILE`; only `PROJECT_SETTINGS_KEYS`,
+  `artifactsLocation` and a relative `artifactsDir` that stays inside, are read, every other key is ignored since a
+  repository is untrusted); the person's `artifactsLocation`; the harness profile's `policy.artifacts` (`workspace` in
+  every shipped profile but `pi` and `omp`); `home`. `artifactsPlacement` reads the files on each call and reports each value's
+  source. `projectOf(workspace)` walks up to the top of the Git checkout (never past it, never to the home folder,
+  never taking the person's own settings file for a project's): the nearest settings file's folder is the project,
+  else the checkout's top, else the workspace; a linked worktree (`.git` file with a `commondir`) has the main working
+  tree's identity, read from the files without running `git`. `homeProjectDir` names the project's folder after it
+  and marks it with `.open-artifact-project.json`; a taken name gets 4, 8 or 16 hex digits of the path's sha256. The
+  record keeps `project` (`ArtifactRecord.project`, never in `.artifact.json`), and "this project's artifacts" in
+  `list`, `quickstart`'s `existing` and `related` are the records of the caller's project or under its workspace.
+  The Library API hands the project on as `ArtifactView.project`. Both lists show and filter by it with the protocol's
+  `projectChoices` and `projectName`: the daemon's home page (`packages/shell/src/home`: a chip on each card, a row of
+  projects above the grid, and `forHost` counting an artifact made for the host workspace's project as the workspace's)
+  and the library page (`packages/library-page`: `PageArtifact.project`, `Filters.projects`, the filter menu's Project
+  submenu, the search), which Desktop and the DSH plugin mount.
+  When the location came from the harness default and the daemon makes `<workspace>/<artifactsDir>/` in a Git checkout,
+  it writes a `.gitignore` (`*`) there. A `root` outside the caller's workspace adds a note to the create result (the
+  agent may send files with `publish`'s `files`). `open-artifact config [list] | get | set | unset [--project | --local]`
+  reads locally (`configList`) and writes through the Library route `config.set` (`configSet`: the person's file, the
+  project's file, or the person's `projects` entry), which refuses another origin and an agent's session (`personOnly`
+  `config-set`) and is logged as an `audit:` line. `OPEN_ARTIFACT_HOME_WORKSPACE` names `homeWorkspace` when the file
+  does not (the tests use it: `scripts/test-env.mjs`, `packages/daemon/test/helpers.ts`, `e2e/run.mjs`).
+  `doctor-location.ts` reports the location in effect and its source for a harness and a folder, warns when it is
+  `home` for an app in its `WRITABLE` table (the apps measured to keep their agent to the working folder) unless the
+  app's own settings already allow the folder, and names a project file's ignored keys and `projects` entries whose
+  folder is gone; it reads only. User docs: `docs/settings.md`.
 - **Workspace confinement** (`OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1`, `startDaemon({ workspaceFoldersOnly })`, for an
   app that sandboxes its agents): `WorkspaceDirectory` (`packages/protocol/src/workspace-files.ts`) pins a folder by
   real path, device and inode and resolves a path through the real path of its nearest existing parent (a link leading
@@ -533,7 +591,7 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.context` for the owner session. |
 | `ownership.ts`, `release-guard.ts` | Which session owns an artifact (and when that moves); artifacts written by a newer type release are read-only. |
 | `runtime.ts`, `cli-runtime.ts`, `sea.ts` | Runtimes on this computer, update policy and checked updates, `open-artifact runtime …`; the single executable's entry (`scripts/build-sea.mjs`). |
-| `doctor.ts`, `doctor-checks.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifact doctor`: setup checks (including `node-children`, how type servers run), remote-type probes, and with `--session` the conformance run of a running app. |
+| `doctor.ts`, `doctor-checks.ts`, `doctor-location.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifact doctor`: setup checks (including `node-children`, how type servers run), where artifacts go (`home-workspace`, `artifacts-location`, `project-settings`, `settings-projects`, for `--workspace` or the current folder), remote-type probes, and with `--session` the conformance run of a running app. |
 | `servers.ts`, `node-children.ts` | Type servers: start, ready, restart on a type change, idle stop. A server whose command is `node` runs as a child process (the daemon's executable with `ELECTRON_RUN_AS_NODE=1`) or, when the daemon runs inside an Electron process (`process.type` set, as in a utility process, which an app with the `RunAsNode` fuse off uses), in a worker thread of the daemon; decided from how the daemon runs, nothing is started to find out. `OPEN_ARTIFACT_NODE_CHILDREN=process\|threads` forces one; the choice is in `/__open-artifact/health` as `nodeChildren`. |
 
 The kit (`packages/harness-kit/src/`) mirrors this from the app side: `harness.ts` (`createHarness`), `client.ts`
