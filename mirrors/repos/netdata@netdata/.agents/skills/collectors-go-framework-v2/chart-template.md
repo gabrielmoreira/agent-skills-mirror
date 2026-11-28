@@ -50,7 +50,9 @@ a *leaf* is the innermost family that holds charts.
 - A template MUST NOT restate a framework default; readers take every key as a deliberate deviation. The defaults
   and their owners:
   - `lifecycle`: `src/go/plugin/framework/charttpl/README.md#lifecycle` owns omission versus disabled expiry;
-    deviate only for observed churn (`./SKILL.md#chart-label-identity`).
+    deviate only for observed churn (`./SKILL.md#chart-label-identity`), or to disable expiry for a metric that
+    successful cycles leave out by design, such as a measurement withheld as too uncertain, which the default would
+    retire after five of them.
   - chart `type`: `defaultChartType` in `src/go/plugin/framework/charttpl/defaults.go`.
   - `algorithm`: resolved from the runtime metric kind (`./SKILL.md#metrics-and-charts`).
   - `id`: derived from the composed context.
@@ -113,6 +115,14 @@ a *leaf* is the innermost family that holds charts.
 - Multiplier, divisor and `hidden` are presentation and stay in the template.
 - Aggregation and algorithm overrides follow `./SKILL.md#metrics-and-charts`.
 
+## Chart Variables
+
+- Declare a chart variable only for an alert that reads it as `$name` (a stock alert on a shared context, or the
+  collector's own); format, binding and wire behavior are owned by
+  `src/go/plugin/framework/charttpl/README.md#7-variables`.
+- Feed it from a gauge written in the unit the alert expects that carries the chart's instance identity labels;
+  variables are not scaled, and the reduction is the chart's `aggregation`.
+
 ## Labels
 
 - **Decide at the source.** Attach a label to a metric only when an operator filters or groups charts by it
@@ -140,8 +150,14 @@ a *leaf* is the innermost family that holds charts.
   (`./go-v2-host-scope.md`). The one-namespace rule above makes this checkable in one line.
 - Exception: a collector whose generated vnode stands for a whole remote OS host MAY emit that OS's native contexts,
   so the stock alerts and dashboard sections apply (`src/go/plugin/wmi/collector/windows/`). It MUST match the
-  native producer as the next bullet requires, test that against the native source, set the vnode's `_os` label, and
-  list its plugin's platform in `PLUGIN_PLATFORMS` (`integrations/health_alerts.py`).
+  native producer as the last bullet requires, families included except one the native code takes from an instance
+  name (an interface or drive), which a template's static family cannot reproduce. A label the native code leaves
+  out when its value is empty (often a `string_strdupz("")` that returns NULL) MUST be left out, not sent empty: the
+  Agent stores an empty value as `[none]`. It MUST test that against the native source, set the vnode's `_os` label,
+  and list its plugin's platform in `PLUGIN_PLATFORMS` (`integrations/health_alerts.py`).
+- Only templates reach shared contexts: a stock `alarm` matches a chart id or name (`health_prototype_matches_rrdset`
+  in `src/health/health_prototypes.c`), and a V2 chart's id is `<job>.<id>`, so an alarm never attaches. An alarm the
+  shared context needs becomes a template, as `system_reboot_detection` in `src/health/health.d/reboot.conf` did.
 - A remote-target collector MAY reuse another collector's contexts for the same measurement of the same target, so
   that collector's stock alerts apply: `wmi` publishes its host's ping as the go.d ping collector's `ping.host_*`.
 - Reusing a shared context requires the same units, dimension names and states and equivalent labels as the other
@@ -161,7 +177,8 @@ a *leaf* is the innermost family that holds charts.
   metadata comparison, selects the module by `meta.id`). `AssertMetadataDocumentsChartTemplate` compares stateset
   dimensions in declared order, not rendered order. `AssertHealthAlertsMatchMetadata` requires each alert's target,
   unit and lookup dimensions to be documented, and the variables of `calc`, `warn` and `crit` to be documented
-  dimensions, built-ins, alert names or qualified references. Page alert tables are derived, not checked
+  dimensions, built-ins, alert names, qualified references or, with `HealthAlertsCheck.ChartTemplate`, chart variables
+  the template declares on the alert's chart. Page alert tables are derived, not checked
   (`.agents/skills/collectors-metadata-yaml/alerts-and-meta.md`, section 1).
 - **Never restate an artifact.** A test that names one of the template's own contexts, dimension lists or families, or
   pins an alert's thresholds, lookup, cadence or recipients, restates what the artifact said when it was written and
@@ -171,8 +188,8 @@ a *leaf* is the innermost family that holds charts.
   instantiates) as the V1 renderer sends them, so the same metadata checks apply through
   `collecttest.CheckMetadataMetricsMatchCharts` (the `elasticsearch` and `mssql` artifacts tests).
 - **Coverage.** `collecttest.AssertChartCoverage` (`src/go/plugin/go.d/pkg/collecttest/chart_coverage.go`) derives the
-  expected charts and dimensions from the live static or native provider and store, per host scope; do not add
-  `RequiredContexts` that repeat it.
+  expected charts, dimensions and chart variables from the live static or native provider and store, per host scope; do
+  not add `RequiredContexts` that repeat it.
 - **Lifecycle.** Chart coverage creates a fresh planner per call. Expiry/recovery tests MUST reuse a planner across
   successful missing-data cycles beyond the configured expiry and metric-store retention, then verify retirement
   or retained gaps and recovery through plan actions or emitted protocol.

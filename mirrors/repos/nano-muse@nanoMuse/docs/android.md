@@ -244,6 +244,8 @@ for live frosted blur. Other tabs keep their navigation appearance. With the key
 open the composer sits on the keyboard and the pill is behind it. The Feed, Ideas, Goals and
 Library lists end above the pill as well, so their last row is never under it.
 
+Consecutive tool steps appear together when the assistant has only sent whitespace between them. Text before or after a step keeps its Markdown formatting, including when you reopen the chat.
+
 While a reply streams, scrolling towards older messages pauses automatic following immediately.
 New text, tool cards and keyboard layout changes do not resume it. Use the down-arrow
 button, scroll back to the latest message, or send a message to follow the conversation again.
@@ -294,6 +296,15 @@ list the Claude sign-in (not on this card, not under *Add a provider*, and `?pre
 opens the API key form), and a Claude sign-in saved by an earlier build answers each send with
 *This build cannot use a Claude sign-in. Add Anthropic with an API key instead.* rather than
 closing the app (`io.github.nanomuse.cloud.ClaudeSignIn`).
+
+When you sign in with ChatGPT, the model picker reads your account's Codex catalogue.
+If it cannot refresh, it labels the saved or built-in list. The built-in list includes
+GPT-6.2 Sol and Astra. GPT Image 2, GPT Image 2.5 Sunburst and GPT Image 2.5 Flare use
+the separate image-generation tool in Codex. The account determines which requests succeed.
+
+Tap **Details** on a red chat error banner to read, select or copy the diagnostic. For a
+Gemini HTTP error the viewer retains up to 32,768 characters returned by the service.
+If a local message cannot be saved, chat shows a setup error and restores the unsent draft.
 
 **Where the list comes from.** The relay's `/v1/me` carries `spend.guidance` (relay 0.21,
 [cloud.md](cloud.md)): the providers for the person's region in the relay's order, each with
@@ -387,6 +398,9 @@ started to answer but has not finished sending the response.
 A stream that ends before its terminal frame, even after text has arrived, is a transient failure. The chat retries the current model request within its existing bounded retry budget. Partial tool-call arguments are discarded before retry, and no tool runs until that model response completes. This restarts generation rather than resuming an SSE byte offset. If every attempt fails, the chat keeps the received reply and shows an error with recovery controls. Stopping the turn cancels retries. The current OpenAI-compatible socket read timeout is 600 seconds; a shorter timeout may also come from a proxy or an older installed build.
 
 ## Voice input
+
+Long-press a message and tap **Read aloud** to play that message even when automatic
+reply narration is off. Muting speech or recording with the microphone suppresses playback.
 
 You can choose voice input and voice output separately from the chat model, including
 models from different providers, using the voice groups and the voice picker.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `OpenByteInc/QuantDinger` — 26 default patterns, 75 followed patterns, 113 file(s) materialized.
+Mirror of `OpenByteInc/QuantDinger` — 26 default patterns, 75 followed patterns, 114 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `OpenByteInc/QuantDinger` — 26 default patterns, 75 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 75 |
-| Files         | 113 |
+| Files         | 114 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -167,85 +167,86 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 32 | ✓ | [`docs/getting-started/FIRST_RUN.md`](docs/getting-started/FIRST_RUN.md) |
 | 33 | ✓ | [`docs/security/README_CN.md`](docs/security/README_CN.md) |
 | 34 | ✓ | [`docs/security/README.md`](docs/security/README.md) |
-| 35 | ✓ | [`library/indicators/README.md`](library/indicators/README.md) |
-| 36 | ✓ | [`library/README.md`](library/README.md) |
-| 37 | ✓ | [`library/strategies/README.md`](library/strategies/README.md) |
-| 38 | ✓ | [`scripts/README.md`](scripts/README.md) |
-| 39 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 40 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 41 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
-| 42 | → | [`DEVELOPMENT.md`](DEVELOPMENT.md) |
-| 43 | → | [`docs/agent/AGENT_QUICKSTART.md`](docs/agent/AGENT_QUICKSTART.md) |
-| 44 | → | [`docs/agent/MCP_SETUP.md`](docs/agent/MCP_SETUP.md) |
-| 45 | → | [`docs/agent/README.md`](docs/agent/README.md) |
-| 46 | → | [`docs/api/README.md`](docs/api/README.md) |
-| 47 | → | [`docs/architecture/API_CONVENTIONS.md`](docs/architecture/API_CONVENTIONS.md) |
-| 48 | → | [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) |
-| 49 | → | [`docs/architecture/CONCURRENCY_MODEL.md`](docs/architecture/CONCURRENCY_MODEL.md) |
-| 50 | → | [`docs/architecture/DOCUMENTATION_MAINTENANCE_CN.md`](docs/architecture/DOCUMENTATION_MAINTENANCE_CN.md) |
-| 51 | → | [`docs/architecture/DOCUMENTATION_MAINTENANCE.md`](docs/architecture/DOCUMENTATION_MAINTENANCE.md) |
-| 52 | → | [`docs/architecture/EXTENSION_GUIDE.md`](docs/architecture/EXTENSION_GUIDE.md) |
-| 53 | → | [`docs/architecture/MODULE_BOUNDARIES.md`](docs/architecture/MODULE_BOUNDARIES.md) |
-| 54 | → | [`docs/architecture/PROCESS_ROLES_AND_TASKS.md`](docs/architecture/PROCESS_ROLES_AND_TASKS.md) |
-| 55 | → | [`docs/architecture/README.md`](docs/architecture/README.md) |
-| 56 | → | [`docs/architecture/V6_HYPERSCALE_ARCHITECTURE_PLAN.md`](docs/architecture/V6_HYPERSCALE_ARCHITECTURE_PLAN.md) |
-| 57 | → | [`docs/compliance/LICENSE_COMPLIANCE_PROCEDURE.md`](docs/compliance/LICENSE_COMPLIANCE_PROCEDURE.md) |
-| 58 | → | [`docs/compliance/README.md`](docs/compliance/README.md) |
-| 59 | → | [`docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_CN.md`](docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_CN.md) |
-| 60 | → | [`docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_EN.md`](docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_EN.md) |
-| 61 | → | [`docs/deployment/AWS_MARKETPLACE_DEPLOYMENT_CN.md`](docs/deployment/AWS_MARKETPLACE_DEPLOYMENT_CN.md) |
-| 62 | → | [`docs/deployment/AWS_MARKETPLACE_DEPLOYMENT.md`](docs/deployment/AWS_MARKETPLACE_DEPLOYMENT.md) |
-| 63 | → | [`docs/deployment/BACKUP_RESTORE_MIGRATION_CN.md`](docs/deployment/BACKUP_RESTORE_MIGRATION_CN.md) |
-| 64 | → | [`docs/deployment/BACKUP_RESTORE_MIGRATION.md`](docs/deployment/BACKUP_RESTORE_MIGRATION.md) |
-| 65 | → | [`docs/deployment/CLOUD_DEPLOYMENT_CN.md`](docs/deployment/CLOUD_DEPLOYMENT_CN.md) |
-| 66 | → | [`docs/deployment/CLOUD_DEPLOYMENT_EN.md`](docs/deployment/CLOUD_DEPLOYMENT_EN.md) |
-| 67 | → | [`docs/deployment/CONFIGURATION_REFERENCE_CN.md`](docs/deployment/CONFIGURATION_REFERENCE_CN.md) |
-| 68 | → | [`docs/deployment/CONFIGURATION_REFERENCE.md`](docs/deployment/CONFIGURATION_REFERENCE.md) |
-| 69 | → | [`docs/deployment/DISTRIBUTED_RUNTIME_SCALING_CN.md`](docs/deployment/DISTRIBUTED_RUNTIME_SCALING_CN.md) |
-| 70 | → | [`docs/deployment/DISTRIBUTED_RUNTIME_SCALING.md`](docs/deployment/DISTRIBUTED_RUNTIME_SCALING.md) |
-| 71 | → | [`docs/deployment/ERROR_KNOWLEDGE_BASE_CN.md`](docs/deployment/ERROR_KNOWLEDGE_BASE_CN.md) |
-| 72 | → | [`docs/deployment/ERROR_KNOWLEDGE_BASE.md`](docs/deployment/ERROR_KNOWLEDGE_BASE.md) |
-| 73 | → | [`docs/deployment/INSTALL_TROUBLESHOOTING_CN.md`](docs/deployment/INSTALL_TROUBLESHOOTING_CN.md) |
-| 74 | → | [`docs/deployment/INSTALL_TROUBLESHOOTING.md`](docs/deployment/INSTALL_TROUBLESHOOTING.md) |
-| 75 | → | [`docs/deployment/INSTALLATION_FAQ_CN.md`](docs/deployment/INSTALLATION_FAQ_CN.md) |
-| 76 | → | [`docs/deployment/INSTALLATION_FAQ.md`](docs/deployment/INSTALLATION_FAQ.md) |
-| 77 | → | [`docs/deployment/INTEGRATION_GUIDE_CN.md`](docs/deployment/INTEGRATION_GUIDE_CN.md) |
-| 78 | → | [`docs/deployment/INTEGRATION_GUIDE.md`](docs/deployment/INTEGRATION_GUIDE.md) |
-| 79 | → | [`docs/deployment/LINUX_MACOS_INSTALLATION_CN.md`](docs/deployment/LINUX_MACOS_INSTALLATION_CN.md) |
-| 80 | → | [`docs/deployment/LINUX_MACOS_INSTALLATION.md`](docs/deployment/LINUX_MACOS_INSTALLATION.md) |
-| 81 | → | [`docs/deployment/MOBILE_CLIENT_DEPLOYMENT_CN.md`](docs/deployment/MOBILE_CLIENT_DEPLOYMENT_CN.md) |
-| 82 | → | [`docs/deployment/MOBILE_CLIENT_DEPLOYMENT.md`](docs/deployment/MOBILE_CLIENT_DEPLOYMENT.md) |
-| 83 | → | [`docs/deployment/OBSERVABILITY.md`](docs/deployment/OBSERVABILITY.md) |
-| 84 | → | [`docs/deployment/PRODUCTION_HARDENING.md`](docs/deployment/PRODUCTION_HARDENING.md) |
-| 85 | → | [`docs/deployment/SAAS_DEPLOYMENT_CN.md`](docs/deployment/SAAS_DEPLOYMENT_CN.md) |
-| 86 | → | [`docs/deployment/SAAS_DEPLOYMENT.md`](docs/deployment/SAAS_DEPLOYMENT.md) |
-| 87 | → | [`docs/deployment/UPGRADE_ROLLBACK_CN.md`](docs/deployment/UPGRADE_ROLLBACK_CN.md) |
-| 88 | → | [`docs/deployment/UPGRADE_ROLLBACK.md`](docs/deployment/UPGRADE_ROLLBACK.md) |
-| 89 | → | [`docs/deployment/WINDOWS_INSTALLATION_CN.md`](docs/deployment/WINDOWS_INSTALLATION_CN.md) |
-| 90 | → | [`docs/deployment/WINDOWS_INSTALLATION.md`](docs/deployment/WINDOWS_INSTALLATION.md) |
-| 91 | → | [`docs/getting-started/INSTALLATION_CN.md`](docs/getting-started/INSTALLATION_CN.md) |
-| 92 | → | [`docs/getting-started/INSTALLATION.md`](docs/getting-started/INSTALLATION.md) |
-| 93 | → | [`docs/getting-started/POST_INSTALL_SETUP_CN.md`](docs/getting-started/POST_INSTALL_SETUP_CN.md) |
-| 94 | → | [`docs/getting-started/POST_INSTALL_SETUP.md`](docs/getting-started/POST_INSTALL_SETUP.md) |
-| 95 | → | [`docs/getting-started/QUICKSTART_30_MINUTES_CN.md`](docs/getting-started/QUICKSTART_30_MINUTES_CN.md) |
-| 96 | → | [`docs/getting-started/QUICKSTART_30_MINUTES.md`](docs/getting-started/QUICKSTART_30_MINUTES.md) |
-| 97 | → | [`docs/getting-started/TESTING.md`](docs/getting-started/TESTING.md) |
-| 98 | → | [`docs/README.md`](docs/README.md) |
-| 99 | → | [`docs/security/DEPENDENCY_POLICY.md`](docs/security/DEPENDENCY_POLICY.md) |
-| 100 | → | [`docs/security/SECURE_DEVELOPMENT.md`](docs/security/SECURE_DEVELOPMENT.md) |
-| 101 | → | [`docs/security/SECURITY_ASSESSMENT.md`](docs/security/SECURITY_ASSESSMENT.md) |
-| 102 | → | [`docs/trading/INDICATOR_DEV_GUIDE.md`](docs/trading/INDICATOR_DEV_GUIDE.md) |
-| 103 | → | [`docs/trading/LIVE_TRADING_SAFETY_CN.md`](docs/trading/LIVE_TRADING_SAFETY_CN.md) |
-| 104 | → | [`docs/trading/LIVE_TRADING_SAFETY.md`](docs/trading/LIVE_TRADING_SAFETY.md) |
-| 105 | → | [`docs/trading/STRATEGY_DEV_GUIDE.md`](docs/trading/STRATEGY_DEV_GUIDE.md) |
-| 106 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
-| 107 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
-| 108 | → | [`mcp_server/README.md`](mcp_server/README.md) |
-| 109 | → | [`README_CN.md`](README_CN.md) |
-| 110 | → | [`README.md`](README.md) |
-| 111 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 112 | → | [`SECURITY.md`](SECURITY.md) |
-| 113 | → | [`TRADEMARKS.md`](TRADEMARKS.md) |
+| 35 | ✓ | [`docs/trading/EXCHANGE_REST_LIMITS.md`](docs/trading/EXCHANGE_REST_LIMITS.md) |
+| 36 | ✓ | [`library/indicators/README.md`](library/indicators/README.md) |
+| 37 | ✓ | [`library/README.md`](library/README.md) |
+| 38 | ✓ | [`library/strategies/README.md`](library/strategies/README.md) |
+| 39 | ✓ | [`scripts/README.md`](scripts/README.md) |
+| 40 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 41 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 42 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
+| 43 | → | [`DEVELOPMENT.md`](DEVELOPMENT.md) |
+| 44 | → | [`docs/agent/AGENT_QUICKSTART.md`](docs/agent/AGENT_QUICKSTART.md) |
+| 45 | → | [`docs/agent/MCP_SETUP.md`](docs/agent/MCP_SETUP.md) |
+| 46 | → | [`docs/agent/README.md`](docs/agent/README.md) |
+| 47 | → | [`docs/api/README.md`](docs/api/README.md) |
+| 48 | → | [`docs/architecture/API_CONVENTIONS.md`](docs/architecture/API_CONVENTIONS.md) |
+| 49 | → | [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) |
+| 50 | → | [`docs/architecture/CONCURRENCY_MODEL.md`](docs/architecture/CONCURRENCY_MODEL.md) |
+| 51 | → | [`docs/architecture/DOCUMENTATION_MAINTENANCE_CN.md`](docs/architecture/DOCUMENTATION_MAINTENANCE_CN.md) |
+| 52 | → | [`docs/architecture/DOCUMENTATION_MAINTENANCE.md`](docs/architecture/DOCUMENTATION_MAINTENANCE.md) |
+| 53 | → | [`docs/architecture/EXTENSION_GUIDE.md`](docs/architecture/EXTENSION_GUIDE.md) |
+| 54 | → | [`docs/architecture/MODULE_BOUNDARIES.md`](docs/architecture/MODULE_BOUNDARIES.md) |
+| 55 | → | [`docs/architecture/PROCESS_ROLES_AND_TASKS.md`](docs/architecture/PROCESS_ROLES_AND_TASKS.md) |
+| 56 | → | [`docs/architecture/README.md`](docs/architecture/README.md) |
+| 57 | → | [`docs/architecture/V6_HYPERSCALE_ARCHITECTURE_PLAN.md`](docs/architecture/V6_HYPERSCALE_ARCHITECTURE_PLAN.md) |
+| 58 | → | [`docs/compliance/LICENSE_COMPLIANCE_PROCEDURE.md`](docs/compliance/LICENSE_COMPLIANCE_PROCEDURE.md) |
+| 59 | → | [`docs/compliance/README.md`](docs/compliance/README.md) |
+| 60 | → | [`docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_CN.md`](docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_CN.md) |
+| 61 | → | [`docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_EN.md`](docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_EN.md) |
+| 62 | → | [`docs/deployment/AWS_MARKETPLACE_DEPLOYMENT_CN.md`](docs/deployment/AWS_MARKETPLACE_DEPLOYMENT_CN.md) |
+| 63 | → | [`docs/deployment/AWS_MARKETPLACE_DEPLOYMENT.md`](docs/deployment/AWS_MARKETPLACE_DEPLOYMENT.md) |
+| 64 | → | [`docs/deployment/BACKUP_RESTORE_MIGRATION_CN.md`](docs/deployment/BACKUP_RESTORE_MIGRATION_CN.md) |
+| 65 | → | [`docs/deployment/BACKUP_RESTORE_MIGRATION.md`](docs/deployment/BACKUP_RESTORE_MIGRATION.md) |
+| 66 | → | [`docs/deployment/CLOUD_DEPLOYMENT_CN.md`](docs/deployment/CLOUD_DEPLOYMENT_CN.md) |
+| 67 | → | [`docs/deployment/CLOUD_DEPLOYMENT_EN.md`](docs/deployment/CLOUD_DEPLOYMENT_EN.md) |
+| 68 | → | [`docs/deployment/CONFIGURATION_REFERENCE_CN.md`](docs/deployment/CONFIGURATION_REFERENCE_CN.md) |
+| 69 | → | [`docs/deployment/CONFIGURATION_REFERENCE.md`](docs/deployment/CONFIGURATION_REFERENCE.md) |
+| 70 | → | [`docs/deployment/DISTRIBUTED_RUNTIME_SCALING_CN.md`](docs/deployment/DISTRIBUTED_RUNTIME_SCALING_CN.md) |
+| 71 | → | [`docs/deployment/DISTRIBUTED_RUNTIME_SCALING.md`](docs/deployment/DISTRIBUTED_RUNTIME_SCALING.md) |
+| 72 | → | [`docs/deployment/ERROR_KNOWLEDGE_BASE_CN.md`](docs/deployment/ERROR_KNOWLEDGE_BASE_CN.md) |
+| 73 | → | [`docs/deployment/ERROR_KNOWLEDGE_BASE.md`](docs/deployment/ERROR_KNOWLEDGE_BASE.md) |
+| 74 | → | [`docs/deployment/INSTALL_TROUBLESHOOTING_CN.md`](docs/deployment/INSTALL_TROUBLESHOOTING_CN.md) |
+| 75 | → | [`docs/deployment/INSTALL_TROUBLESHOOTING.md`](docs/deployment/INSTALL_TROUBLESHOOTING.md) |
+| 76 | → | [`docs/deployment/INSTALLATION_FAQ_CN.md`](docs/deployment/INSTALLATION_FAQ_CN.md) |
+| 77 | → | [`docs/deployment/INSTALLATION_FAQ.md`](docs/deployment/INSTALLATION_FAQ.md) |
+| 78 | → | [`docs/deployment/INTEGRATION_GUIDE_CN.md`](docs/deployment/INTEGRATION_GUIDE_CN.md) |
+| 79 | → | [`docs/deployment/INTEGRATION_GUIDE.md`](docs/deployment/INTEGRATION_GUIDE.md) |
+| 80 | → | [`docs/deployment/LINUX_MACOS_INSTALLATION_CN.md`](docs/deployment/LINUX_MACOS_INSTALLATION_CN.md) |
+| 81 | → | [`docs/deployment/LINUX_MACOS_INSTALLATION.md`](docs/deployment/LINUX_MACOS_INSTALLATION.md) |
+| 82 | → | [`docs/deployment/MOBILE_CLIENT_DEPLOYMENT_CN.md`](docs/deployment/MOBILE_CLIENT_DEPLOYMENT_CN.md) |
+| 83 | → | [`docs/deployment/MOBILE_CLIENT_DEPLOYMENT.md`](docs/deployment/MOBILE_CLIENT_DEPLOYMENT.md) |
+| 84 | → | [`docs/deployment/OBSERVABILITY.md`](docs/deployment/OBSERVABILITY.md) |
+| 85 | → | [`docs/deployment/PRODUCTION_HARDENING.md`](docs/deployment/PRODUCTION_HARDENING.md) |
+| 86 | → | [`docs/deployment/SAAS_DEPLOYMENT_CN.md`](docs/deployment/SAAS_DEPLOYMENT_CN.md) |
+| 87 | → | [`docs/deployment/SAAS_DEPLOYMENT.md`](docs/deployment/SAAS_DEPLOYMENT.md) |
+| 88 | → | [`docs/deployment/UPGRADE_ROLLBACK_CN.md`](docs/deployment/UPGRADE_ROLLBACK_CN.md) |
+| 89 | → | [`docs/deployment/UPGRADE_ROLLBACK.md`](docs/deployment/UPGRADE_ROLLBACK.md) |
+| 90 | → | [`docs/deployment/WINDOWS_INSTALLATION_CN.md`](docs/deployment/WINDOWS_INSTALLATION_CN.md) |
+| 91 | → | [`docs/deployment/WINDOWS_INSTALLATION.md`](docs/deployment/WINDOWS_INSTALLATION.md) |
+| 92 | → | [`docs/getting-started/INSTALLATION_CN.md`](docs/getting-started/INSTALLATION_CN.md) |
+| 93 | → | [`docs/getting-started/INSTALLATION.md`](docs/getting-started/INSTALLATION.md) |
+| 94 | → | [`docs/getting-started/POST_INSTALL_SETUP_CN.md`](docs/getting-started/POST_INSTALL_SETUP_CN.md) |
+| 95 | → | [`docs/getting-started/POST_INSTALL_SETUP.md`](docs/getting-started/POST_INSTALL_SETUP.md) |
+| 96 | → | [`docs/getting-started/QUICKSTART_30_MINUTES_CN.md`](docs/getting-started/QUICKSTART_30_MINUTES_CN.md) |
+| 97 | → | [`docs/getting-started/QUICKSTART_30_MINUTES.md`](docs/getting-started/QUICKSTART_30_MINUTES.md) |
+| 98 | → | [`docs/getting-started/TESTING.md`](docs/getting-started/TESTING.md) |
+| 99 | → | [`docs/README.md`](docs/README.md) |
+| 100 | → | [`docs/security/DEPENDENCY_POLICY.md`](docs/security/DEPENDENCY_POLICY.md) |
+| 101 | → | [`docs/security/SECURE_DEVELOPMENT.md`](docs/security/SECURE_DEVELOPMENT.md) |
+| 102 | → | [`docs/security/SECURITY_ASSESSMENT.md`](docs/security/SECURITY_ASSESSMENT.md) |
+| 103 | → | [`docs/trading/INDICATOR_DEV_GUIDE.md`](docs/trading/INDICATOR_DEV_GUIDE.md) |
+| 104 | → | [`docs/trading/LIVE_TRADING_SAFETY_CN.md`](docs/trading/LIVE_TRADING_SAFETY_CN.md) |
+| 105 | → | [`docs/trading/LIVE_TRADING_SAFETY.md`](docs/trading/LIVE_TRADING_SAFETY.md) |
+| 106 | → | [`docs/trading/STRATEGY_DEV_GUIDE.md`](docs/trading/STRATEGY_DEV_GUIDE.md) |
+| 107 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
+| 108 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 109 | → | [`mcp_server/README.md`](mcp_server/README.md) |
+| 110 | → | [`README_CN.md`](README_CN.md) |
+| 111 | → | [`README.md`](README.md) |
+| 112 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 113 | → | [`SECURITY.md`](SECURITY.md) |
+| 114 | → | [`TRADEMARKS.md`](TRADEMARKS.md) |
 
 ---
 

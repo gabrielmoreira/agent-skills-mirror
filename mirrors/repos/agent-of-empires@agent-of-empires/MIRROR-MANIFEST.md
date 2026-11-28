@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 26 file(s) materialized.
+Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 27 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 26 |
+| Files         | 27 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,17 +81,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`tessl-plugins/aoe-maintainer/skills/aoe-triage/SKILL.md`](tessl-plugins/aoe-maintainer/skills/aoe-triage/SKILL.md) |
 | 14 | ✓ | [`tessl-plugins/aoe-maintainer/skills/codeql-review/SKILL.md`](tessl-plugins/aoe-maintainer/skills/codeql-review/SKILL.md) |
 | 15 | ✓ | [`tessl-plugins/aoe-maintainer/skills/groom-ready/SKILL.md`](tessl-plugins/aoe-maintainer/skills/groom-ready/SKILL.md) |
-| 16 | ✓ | [`tessl-plugins/aoe-maintainer/skills/red-main/SKILL.md`](tessl-plugins/aoe-maintainer/skills/red-main/SKILL.md) |
-| 17 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 18 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
-| 19 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 20 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 21 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 22 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
-| 23 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
-| 24 | → | [`docs/development.md`](docs/development.md) |
-| 25 | → | [`docs/development/releases.md`](docs/development/releases.md) |
-| 26 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 16 | ✓ | [`tessl-plugins/aoe-maintainer/skills/pr-steward/SKILL.md`](tessl-plugins/aoe-maintainer/skills/pr-steward/SKILL.md) |
+| 17 | ✓ | [`tessl-plugins/aoe-maintainer/skills/red-main/SKILL.md`](tessl-plugins/aoe-maintainer/skills/red-main/SKILL.md) |
+| 18 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 19 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| 20 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 21 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 22 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 23 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
+| 24 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
+| 25 | → | [`docs/development.md`](docs/development.md) |
+| 26 | → | [`docs/development/releases.md`](docs/development/releases.md) |
+| 27 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
 
 ---
 

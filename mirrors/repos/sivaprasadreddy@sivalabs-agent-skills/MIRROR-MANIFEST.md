@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 followed patterns, 34 file(s) materialized.
+Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 34 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,23 +76,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`skills/spring-boot/references/code-organization.md`](skills/spring-boot/references/code-organization.md) |
 | 16 | ✓ | [`skills/spring-boot/references/spring-boot-docker-compose.md`](skills/spring-boot/references/spring-boot-docker-compose.md) |
 | 17 | ✓ | [`skills/spring-boot/references/spring-boot-maven-config.md`](skills/spring-boot/references/spring-boot-maven-config.md) |
-| 18 | ✓ | [`skills/spring-boot/references/spring-boot-rest-api-testing.md`](skills/spring-boot/references/spring-boot-rest-api-testing.md) |
-| 19 | ✓ | [`skills/spring-boot/references/spring-boot-webapp-testing-with-mockmvctester.md`](skills/spring-boot/references/spring-boot-webapp-testing-with-mockmvctester.md) |
-| 20 | ✓ | [`skills/spring-boot/references/spring-data-jpa.md`](skills/spring-boot/references/spring-data-jpa.md) |
-| 21 | ✓ | [`skills/spring-boot/references/spring-modulith.md`](skills/spring-boot/references/spring-modulith.md) |
-| 22 | ✓ | [`skills/spring-boot/references/spring-service-layer.md`](skills/spring-boot/references/spring-service-layer.md) |
-| 23 | ✓ | [`skills/spring-boot/references/spring-webmvc-rest-api.md`](skills/spring-boot/references/spring-webmvc-rest-api.md) |
-| 24 | ✓ | [`skills/spring-boot/references/taskfile.md`](skills/spring-boot/references/taskfile.md) |
-| 25 | ✓ | [`skills/spring-boot/references/test-data-setup.md`](skills/spring-boot/references/test-data-setup.md) |
-| 26 | ✓ | [`skills/spring-boot/references/testcontainers-wiring.md`](skills/spring-boot/references/testcontainers-wiring.md) |
-| 27 | ✓ | [`skills/spring-boot/references/testing-integration.md`](skills/spring-boot/references/testing-integration.md) |
-| 28 | ✓ | [`skills/spring-boot/references/testing-slices-persistence.md`](skills/spring-boot/references/testing-slices-persistence.md) |
-| 29 | ✓ | [`skills/spring-boot/references/testing-slices-web.md`](skills/spring-boot/references/testing-slices-web.md) |
-| 30 | ✓ | [`skills/spring-boot/references/testing-strategy.md`](skills/spring-boot/references/testing-strategy.md) |
-| 31 | ✓ | [`skills/spring-boot/references/testing-unit-mocking.md`](skills/spring-boot/references/testing-unit-mocking.md) |
-| 32 | ✓ | [`skills/spring-boot/references/thymeleaf.md`](skills/spring-boot/references/thymeleaf.md) |
-| 33 | ✓ | [`skills/spring-boot/SKILL.md`](skills/spring-boot/SKILL.md) |
-| 34 | ✓ | [`skills/spring-modulith-verifier/SKILL.md`](skills/spring-modulith-verifier/SKILL.md) |
+| 18 | ✓ | [`skills/spring-boot/references/spring-data-jpa.md`](skills/spring-boot/references/spring-data-jpa.md) |
+| 19 | ✓ | [`skills/spring-boot/references/spring-modulith.md`](skills/spring-boot/references/spring-modulith.md) |
+| 20 | ✓ | [`skills/spring-boot/references/spring-service-layer.md`](skills/spring-boot/references/spring-service-layer.md) |
+| 21 | ✓ | [`skills/spring-boot/references/spring-webmvc-rest-api.md`](skills/spring-boot/references/spring-webmvc-rest-api.md) |
+| 22 | ✓ | [`skills/spring-boot/references/taskfile.md`](skills/spring-boot/references/taskfile.md) |
+| 23 | ✓ | [`skills/spring-boot/references/testing.md`](skills/spring-boot/references/testing.md) |
+| 24 | ✓ | [`skills/spring-boot/references/thymeleaf.md`](skills/spring-boot/references/thymeleaf.md) |
+| 25 | ✓ | [`skills/spring-boot/SKILL.md`](skills/spring-boot/SKILL.md) |
+| 26 | ✓ | [`skills/spring-modulith-verifier/SKILL.md`](skills/spring-modulith-verifier/SKILL.md) |
 
 ---
 

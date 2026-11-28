@@ -1,8 +1,8 @@
 ---
 name: review-commit
-description: "Use when the user says 'review loop N times', 'build then review', 'fix and re-review', 'review loop until clean', 'have cursor build, codex review', or wants the dev-pipeline review stage: a two-axis single pass (Standards + Spec, parallel, never merged) FIRST, then a budgeted confirm-round loop on the fix diffs until no BLOCKING/MAJOR is open, then the commit/deploy gate — three-reviewer gate before live deploy, release hygiene before tagging. Also triggers: 'two-axis review', 'confirm rounds', 'review diff until SHIP', 'N confirm rounds', ship gate."
+description: "Use when the user says 'review loop N times', 'build then review', 'fix and re-review', 'review loop until clean', 'have cursor build, codex review', or wants the dev-pipeline review stage: a two-axis single pass (Standards + Spec, parallel, never merged) FIRST, then a budgeted confirm-round loop on the fix diffs until no BLOCKING/MAJOR is open, then the commit/deploy gate — three-reviewer gate before live deploy, release hygiene before tagging. Also triggers: 'two-axis review', 'confirm rounds', 'review diff until SHIP', 'N confirm rounds', ship gate. Unattended: after SHIP, commit, push the feature branch and open the draft PR without asking; merge, tag and live deploy are important forks."
 metadata:
-  version: 2.2.0
+  version: 2.4.0
   author: moonlight-lupin
   license: MIT
   platforms: [linux, macos, windows]
@@ -25,9 +25,13 @@ case comes up, never at stage start.
    reviewers run and how many confirm rounds the loop may spend. Say it:
    "T2: two reviewers, R1 + up to 2 confirm rounds."
 2. **Lanes** — which model builds and which review:
-   `orchestrator/references/lanes.md` (the only place model names live).
+   the lanes config (`orchestrator/config/lanes.default.toml` plus a machine override).
 3. **User overrides** — "review loop 3 times", "all three reviewers" — set the
    budget or reviewer set for this task.
+
+## Engineering evidence
+
+Follow `../orchestrator/references/engineering-evidence.md` for deterministic checks. Discover capabilities with `dev_pipeline_discover` and diagnose with `dev_pipeline_doctor`. Use the existing lane resolver; install only approved capabilities via `dev_pipeline_setup`. Execute selected checks with `dev_pipeline_engineering_run`, retain evidence, and run `dev_pipeline_gate` on the final clean commit before push/tag/deploy. NOT_SHIP blocks this workflow. Missing tools are not passes. Existing risk-tier gates and acceptance tests still apply.
 
 ## The review sequence
 
@@ -89,11 +93,15 @@ Mechanics:
 ### Step C — Commit/deploy gate
 
 - **Never push without a review pass** (R1 at least, no open BLOCKING/MAJOR). T0 changes with no behavior change may push directly at the user's instruction.
+- **Unattended ship default** (`orchestrator/references/unattended.md`): once the loop converges with the budget intact, make the commit, push the feature branch, and open a **draft** PR without asking — that is not an important fork. State what was done and continue.
+- **Merging to the default branch, tagging a release, and deploying live are important forks**: stop, put the decision to the user as one numbered question with a recommended answer, and wait.
 - **Never deploy live without the three-reviewer gate** — all three reviewer
   lanes SHIP on the net diff, run once after the loop converges
   (`confirm-round-protocol.md` § Three-reviewer deployment gate). This is the
   user's standing instruction and applies at every tier.
 - **Before tagging or releasing:** `references/release-hygiene.md`.
+- **Under a session goal:** the goal is not done while a gate fails or open BLOCKING/MAJOR findings exist; the CI/PR rules apply the same (`../orchestrator/references/goal-binding.md`).
+- **After push:** the CI watch-and-fix loop + PR hygiene rules (draft PR, split early, body = intent/test-evidence/risk tier, no force-push to shared branches, pre-existing failures stay named): `references/ci-loop-and-pr-hygiene.md`.
 
 ## Who writes the code during the loop
 
@@ -112,7 +120,7 @@ Mechanics:
 | "review loop N times" | R1 + up to N−1 confirm rounds (N reviews total); stop early on SHIP |
 | "build then review with codex" / "have cursor build, codex review" | build (builder lane) → R1 (reviewer A) → fix → one confirm round if anything BLOCKING/MAJOR |
 | "fix and re-review" | fix round → confirm round on the fix diff |
-| "review loop until clean" | until no open BLOCKING/MAJOR, within the tier budget — then ask |
+| "review loop until clean" | until no open BLOCKING/MAJOR, within the tier budget — then continue to Step C unattended (commit, push, draft PR; merge/tag/deploy are important forks, `orchestrator/references/unattended.md`) |
 | "ship it" / "deploy" | Step C; live deploy needs the three-reviewer gate |
 
 ## Convergence check

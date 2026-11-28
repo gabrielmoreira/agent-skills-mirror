@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `erkamyaman/rust-anything` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `erkamyaman/rust-anything` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `erkamyaman/rust-anything` — 26 default patterns, 0 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,12 +61,41 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`directory/skills/rust-anything/SKILL.md`](directory/skills/rust-anything/SKILL.md) |
-| 4 | ✓ | [`directory/skills/rust-anything/whole-app.md`](directory/skills/rust-anything/whole-app.md) |
-| 5 | ✓ | [`plugin/skills/rust-anything/SKILL.md`](plugin/skills/rust-anything/SKILL.md) |
-| 6 | ✓ | [`plugin/skills/rust-anything/whole-app.md`](plugin/skills/rust-anything/whole-app.md) |
-| 7 | ✓ | [`skills/rust-anything/SKILL.md`](skills/rust-anything/SKILL.md) |
-| 8 | ✓ | [`skills/rust-anything/whole-app.md`](skills/rust-anything/whole-app.md) |
+| 3 | ✓ | [`directory/skills/rust-anything/languages/java.md`](directory/skills/rust-anything/languages/java.md) |
+| 4 | ✓ | [`directory/skills/rust-anything/SKILL.md`](directory/skills/rust-anything/SKILL.md) |
+| 5 | ✓ | [`directory/skills/rust-anything/whole-app.md`](directory/skills/rust-anything/whole-app.md) |
+| 6 | ✓ | [`plugin/skills/rust-anything/languages/java.md`](plugin/skills/rust-anything/languages/java.md) |
+| 7 | ✓ | [`plugin/skills/rust-anything/SKILL.md`](plugin/skills/rust-anything/SKILL.md) |
+| 8 | ✓ | [`plugin/skills/rust-anything/whole-app.md`](plugin/skills/rust-anything/whole-app.md) |
+| 9 | ✓ | [`skills/rust-anything/languages/c.md`](skills/rust-anything/languages/c.md) |
+| 10 | ✓ | [`skills/rust-anything/languages/csharp.md`](skills/rust-anything/languages/csharp.md) |
+| 11 | ✓ | [`skills/rust-anything/languages/go.md`](skills/rust-anything/languages/go.md) |
+| 12 | ✓ | [`skills/rust-anything/languages/java.md`](skills/rust-anything/languages/java.md) |
+| 13 | ✓ | [`skills/rust-anything/languages/kotlin.md`](skills/rust-anything/languages/kotlin.md) |
+| 14 | ✓ | [`skills/rust-anything/languages/php.md`](skills/rust-anything/languages/php.md) |
+| 15 | ✓ | [`skills/rust-anything/languages/powershell.md`](skills/rust-anything/languages/powershell.md) |
+| 16 | ✓ | [`skills/rust-anything/languages/python.md`](skills/rust-anything/languages/python.md) |
+| 17 | ✓ | [`skills/rust-anything/languages/ruby.md`](skills/rust-anything/languages/ruby.md) |
+| 18 | ✓ | [`skills/rust-anything/languages/typescript.md`](skills/rust-anything/languages/typescript.md) |
+| 19 | ✓ | [`skills/rust-anything/SKILL.md`](skills/rust-anything/SKILL.md) |
+| 20 | ✓ | [`skills/rust-anything/whole-app.md`](skills/rust-anything/whole-app.md) |
+| 21 | ✓ | [`website/pages/az/docs/languages/java.md`](website/pages/az/docs/languages/java.md) |
+| 22 | ✓ | [`website/pages/de/docs/languages/java.md`](website/pages/de/docs/languages/java.md) |
+| 23 | ✓ | [`website/pages/en/docs/languages/java.md`](website/pages/en/docs/languages/java.md) |
+| 24 | ✓ | [`website/pages/fr/docs/languages/java.md`](website/pages/fr/docs/languages/java.md) |
+| 25 | ✓ | [`website/pages/ja/docs/languages/java.md`](website/pages/ja/docs/languages/java.md) |
+| 26 | ✓ | [`website/pages/kk/docs/languages/java.md`](website/pages/kk/docs/languages/java.md) |
+| 27 | ✓ | [`website/pages/ko/docs/languages/java.md`](website/pages/ko/docs/languages/java.md) |
+| 28 | ✓ | [`website/pages/ky/docs/languages/java.md`](website/pages/ky/docs/languages/java.md) |
+| 29 | ✓ | [`website/pages/pt/docs/languages/java.md`](website/pages/pt/docs/languages/java.md) |
+| 30 | ✓ | [`website/pages/ru/docs/languages/java.md`](website/pages/ru/docs/languages/java.md) |
+| 31 | ✓ | [`website/pages/tk/docs/languages/java.md`](website/pages/tk/docs/languages/java.md) |
+| 32 | ✓ | [`website/pages/tr/docs/languages/java.md`](website/pages/tr/docs/languages/java.md) |
+| 33 | ✓ | [`website/pages/tt/docs/languages/java.md`](website/pages/tt/docs/languages/java.md) |
+| 34 | ✓ | [`website/pages/uk/docs/languages/java.md`](website/pages/uk/docs/languages/java.md) |
+| 35 | ✓ | [`website/pages/uz/docs/languages/java.md`](website/pages/uz/docs/languages/java.md) |
+| 36 | ✓ | [`website/pages/zh-tw/docs/languages/java.md`](website/pages/zh-tw/docs/languages/java.md) |
+| 37 | ✓ | [`website/pages/zh/docs/languages/java.md`](website/pages/zh/docs/languages/java.md) |
 
 ---
 

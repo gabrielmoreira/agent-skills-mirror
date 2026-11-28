@@ -64,6 +64,8 @@ If AiToEarn tools (e.g. `call_maas_proxy`, `list_channel_platforms`) are missing
 3. Relay the printed authorization URL / user code to the user in plain text and wait for them to finish in the browser. On success, ask the user to open a new DeepSeek Harness session; the plugin also notices the new credential and re-syncs tools without reinstalling. On failure, relay the script's diagnosis (no OAuth metadata vs client registration vs network) and never print tokens.
 4. If the deployment has not enabled OAuth yet, tell the user that OAuth is not available and ask them to check the server configuration or provide authorization endpoints via `AITOEARN_OAUTH_*` environment variables.
 
+To switch between the China version and the international version: the two authorizations are not interchangeable. Run `aitoearn logout`, then `aitoearn login` for the China version or `aitoearn login --site ai` for the international version, and verify with "List my available publishing channels" in a new session.
+
 ## Terminology
 
 In Chinese output, always render credits as 积分; never write 信用, 信用消耗, 点数, or similar variants. Keep amounts unchanged.

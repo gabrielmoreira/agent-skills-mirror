@@ -178,7 +178,7 @@ skillshare sync --json
 
 `ignored_count` と `ignored_skills` フィールドは、`.skillignore`（および存在する場合は `.skillignore.local`）によって除外された skill を示します。これらは discovery 時にフィルタリングされ、どの target にも到達しません。`.skillignore.local` が有効な場合、テキスト出力には `.local` の source ヒントが含まれます。パターンの構文については [.skillignore](/docs/reference/appendix/file-structure#skillignore-optional) を参照してください。
 
-`warnings` は、第1階層の source リンクがたどられなかった場合にのみ表示されます（[`follow_source_links`](../targets/configuration.md#follow_source_links) を参照）。リンク先が利用できなかったために target のエントリを保持した実行は、そこにその旨が記載されます。その場合、`pruned` は設計上 `0` になります。
+`warnings` は、第1階層の source リンクがたどられなかった場合（[`follow_source_links`](../targets/configuration.md#follow_source_links) を参照）と、`standard` または `prefixed` の target が sync する 2 つの skill が同じ名前の場合に表示されます。source の最上位にある skill を除き、同じ名前の skill はフルパス名で sync され、警告にそれらが記載されます。リンク先が利用できなかったために target のエントリを保持した実行は、そこにその旨が記載されます。その場合、`pruned` は設計上 `0` になります。
 
 ### 実行内容
 
@@ -307,7 +307,8 @@ source または target ディレクトリをシンボリックリンクする d
 
 - **シンボリックリンクされた source** — すべてのコマンド（`sync`、`update`、`uninstall`、`list`、`diff`、`install`）は walk する前にシンボリックリンクを解決するため、skill は正しく検出されます。連鎖したシンボリックリンク（リンク → リンク → 実ディレクトリ）も動作します。
 - **シンボリックリンクされた target** — `sync` は target のシンボリックリンクが skillshare によって作成された**ものではない**ことを検知し、それを保持します。Skill は解決されたディレクトリに sync されます。
-- **Status/collect** — `status` と `collect` は、コンフリクトを報告する代わりに外部の target シンボリックリンクをたどります。
+- **Status/diff/collect** — `status`、`diff`、`collect` は、コンフリクトを報告する代わりに外部の target シンボリックリンクをたどります。
+- **Backup/restore** — `backup` と `restore` は、外部 target シンボリックリンクのリンク先ディレクトリを使い、リンクはそのまま残します。`target remove` はリンクを残し、リンク先のディレクトリを整理します。
 
 :::info sync の判定方法
 target ディレクトリがシンボリックリンクである場合、sync はそれが skillshare の source ディレクトリを指しているかどうかを確認します。mode 変換時に削除されるのは skillshare 自身の symlink mode によって作成されたシンボリックリンクのみです — 外部のシンボリックリンク（dotfiles manager によるもの）は常に保持されます。

@@ -1738,7 +1738,7 @@ A known snapshot is `{"schema": 1, "state": "known", "witness", "content", "inst
 
 Otherwise the body is `{"schema": 1, "state": "unknown", "reason", "instance", "epoch"}`, and inference is unaffected.
 `reason` is `pending` (still hashing), `unsupported_path` (the engine attests no supported path: every engine but the
-two below), `feature_excluded` (with `feature` naming the flag: `--slide`, `--learn`, `--learn-conversations`,
+ones below), `feature_excluded` (with `feature` naming the flag: `--slide`, `--learn`, `--learn-conversations`,
 `--spill-gib`, `--compact-at`, `--compact-memory`, `--cortheon`, `--recall`, `--drafter`, `--mtp-drafts`, `--record`,
 `--vision`, `--tp` above 1, `--speed-up`, `--kv-cache` other than bf16, `--prompt-precision` other than bf16 or
 `--rope-yarn`), `parked` or `reloading` (an idle-unloaded engine), `files_changed` (a
@@ -1747,8 +1747,9 @@ text file or the executable, or a checkpoint file the engine stamped, changed af
 startup, a startup line says why). The engine's facts and the epoch are read under the lock every reload takes, so one
 snapshot never mixes two engines. The snapshot alone does not qualify a response cache.
 
-The supported paths so far are `qwen3_5-2b/cuda/tp1/mlx-q4g64/text` and `qwen3_5-2b/metal/tp1/mlx-q4g64/text`.
-The first is native Qwen3.5-2B on a CUDA build at one rank,
+The supported paths so far are `qwen3_5-2b/cuda/tp1/mlx-q4g64/text`, `qwen3_5-2b/metal/tp1/mlx-q4g64/text`,
+`qwen3_5-9b/metal/tp1/mlx-q4g64/text` and `qwen3_5-27b/metal/tp1/mlx-q4g64/text`. The first is native Qwen3.5-2B
+on a CUDA build at one rank,
 every module MLX affine 4-bit, text only, with none of the excluded flags. Any other checkpoint, format, backend or
 rank reads `unsupported_path`. Before the weights load, the engine stamps `config.json`, the index, every shard the
 index names and a captured cubin set's `aot.json` and each cubin it names; a file it cannot stamp makes the witness
@@ -1768,6 +1769,20 @@ a projection's tile), the compile options for this OS (math mode, math functions
 and the chip as kept Metal states key them (the OS's compiler builds the GPU code), whether it has tensor units and the
 resolved profile values, then the context window, the stream count, the prompt step, the lane rows the load's exactness
 check left and whether the streams' caches are paged.
+
+The 9B and 27B paths are the Qwen3.8-27B-class engine on a Mac (dense `qwen3_5` with its own output head), every
+module MLX affine 4-bit in groups of 64 including the embedding and head, text only, under the same conditions,
+stamps, read and reasons as the 2B. A SenseNova-Loop checkpoint, a tied head, another geometry such as `qwen3_5_moe`
+(Qwen3.5-122B-A10B, Qwen3.6-35B-A3B), the Neural Engine prompt share (`TF_ANE_COLUMNS`) or idle weight release
+(`TF_Q27_IDLE_RELEASE`) reads `unsupported_path`. This engine builds its
+Metal libraries from source text it specializes at load, so its `components.engine` binds the SHA-256 of every library
+the load builds, each with its compile options, as one digest that does not depend on build order. Only the loading
+thread's builds count: a build on another thread during the load, a metallib read from a file, or a second load
+watched at the same time takes the engine off the path. A specialization
+built later on demand is made from source text in the binary (`components.binary`). It also binds the OS build, the
+chip, whether it has tensor units and the resolved profile values, then the context window, the stream count, a
+pass's prompt rows, the verify window, whether K/V is paged, the K/V growth step, whether lane copies are on and
+whether the lone path serves a single request.
 
 ### Reply binding
 
@@ -2138,7 +2153,7 @@ Ctrl-C) quarantines nothing.
 
 `tensorfold log` reads the journal in the terminal. It reads `PATH.3`, `PATH.2`, `PATH.1` and then `PATH`, oldest
 first, and never writes, locks or truncates them, so it works while a server runs; a torn last line is left for the
-next read. `PATH` defaults to `$TENSORFOLD_REQUEST_JOURNAL`.
+next read. `PATH` defaults to `$TENSORFOLD_REQUEST_JOURNAL`, or `$TENSORFOLD_REQUEST_LOG` when that is unset or empty.
 
 ```sh
 tensorfold log list [PATH] [--last N] [--route chat|completions] [--model M]   # one line a request
@@ -2151,7 +2166,26 @@ time to first token and decode rate; a request with no `finish` shows as in flig
 quarantined. `show` prints the messages or prompt (image and PDF data stay `<redacted>`), then the reply's text,
 reasoning, tool calls and finish reason, joined from the stream's deltas for a streamed reply, with its tokens and
 timings; a reply too large to keep shows its size and SHA-256. `--json` prints each request's records as journaled, one
-object a line. Ctrl-C ends `follow`.
+object a line, except that a request-log reply is lifted: its nested `usage` and `timings` measures are also put at its
+top level, so each of the six appears twice in that one object. A refusal reply (a 400) carries neither `usage` nor
+`timings`, so nothing is lifted for it. Ctrl-C ends `follow`.
+
+The same three commands read a `TENSORFOLD_REQUEST_LOG` file, which they fall back to when `TENSORFOLD_REQUEST_JOURNAL`
+is unset; `PATH.1` is read before `PATH` there too, since that is the one archive its writer keeps. Its records carry no
+time, so the timestamp column shows the nineteen-dash filler `-------------------`. Two shapes are read:
+
+* with `TENSORFOLD_REQUEST_LOG_REPLIES=1`, a `{"type":"request","id":…,"body":…}` line pairs with the
+  `{"type":"reply","id":…}` line beside it: `list` prints its status, usage and timings, and `show` prints the reply's
+  text, reasoning and finish reason, or a refusal's message. A record too large for its own line is refused by the
+  writer, so nothing is cut mid-record.
+* with replies off, each line is the redacted body alone: it has no reply and no id of its own, so `list` numbers the
+  records by their order in the file (1-based, oldest kept file first), `show` takes that number, and each shows as
+  `in flight` because no reply was recorded. That numbering is per read, so a rotation shifts it: the writer renames
+  `PATH` to `PATH.1` and cuts the archive's tail, and `show N` can then name a different request before and after one.
+
+A request-log record carries no path, so the route is derived from the body's shape: a body with `messages` is `chat`
+and one with `prompt` is `completions`, which is what `--route` matches and what `show` prints as its `route`. A body
+with neither shows `-`. `/v1/completions` also takes `messages`, so a completions body that carries it reads as `chat`.
 
 `tools/replay_request.py` lists, clears and replays journaled requests:
 

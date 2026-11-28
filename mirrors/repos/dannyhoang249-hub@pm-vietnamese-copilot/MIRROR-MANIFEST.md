@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dannyhoang249-hub/pm-vietnamese-copilot` — 26 default patterns, 2 followed patterns, 13 file(s) materialized.
+Mirror of `dannyhoang249-hub/pm-vietnamese-copilot` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `dannyhoang249-hub/pm-vietnamese-copilot` — 26 default patterns, 2 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 13 |
+| Followed pats | 0 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,8 +51,7 @@ Mirror of `dannyhoang249-hub/pm-vietnamese-copilot` — 26 default patterns, 2 f
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `references/templates-vi.md`
-- `references/templates-bilingual.md`
+_None._
 
 ## File Index
 
@@ -60,19 +59,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
-| 2 | ✓ | [`SKILL.md`](SKILL.md) |
-| 3 | ✓ | [`skills/pm-bilingual/agents/openai.yaml`](skills/pm-bilingual/agents/openai.yaml) |
-| 4 | ✓ | [`skills/pm-bilingual/references/templates-bilingual.md`](skills/pm-bilingual/references/templates-bilingual.md) |
-| 5 | ✓ | [`skills/pm-bilingual/SKILL.md`](skills/pm-bilingual/SKILL.md) |
-| 6 | ✓ | [`skills/pm-karpathy-thinking/agents/openai.yaml`](skills/pm-karpathy-thinking/agents/openai.yaml) |
-| 7 | ✓ | [`skills/pm-karpathy-thinking/SKILL.md`](skills/pm-karpathy-thinking/SKILL.md) |
-| 8 | ✓ | [`skills/pm-vietnamese/agents/openai.yaml`](skills/pm-vietnamese/agents/openai.yaml) |
-| 9 | ✓ | [`skills/pm-vietnamese/references/templates-bilingual.md`](skills/pm-vietnamese/references/templates-bilingual.md) |
-| 10 | ✓ | [`skills/pm-vietnamese/references/templates-vi.md`](skills/pm-vietnamese/references/templates-vi.md) |
-| 11 | ✓ | [`skills/pm-vietnamese/SKILL.md`](skills/pm-vietnamese/SKILL.md) |
-| 12 | → | [`references/templates-bilingual.md`](references/templates-bilingual.md) |
-| 13 | → | [`references/templates-vi.md`](references/templates-vi.md) |
+| 1 | ✓ | [`skills/pm-workflow/agents/openai.yaml`](skills/pm-workflow/agents/openai.yaml) |
+| 2 | ✓ | [`skills/pm-workflow/references/communication.md`](skills/pm-workflow/references/communication.md) |
+| 3 | ✓ | [`skills/pm-workflow/references/decision-check.md`](skills/pm-workflow/references/decision-check.md) |
+| 4 | ✓ | [`skills/pm-workflow/references/launch-and-learn.md`](skills/pm-workflow/references/launch-and-learn.md) |
+| 5 | ✓ | [`skills/pm-workflow/references/prioritization.md`](skills/pm-workflow/references/prioritization.md) |
+| 6 | ✓ | [`skills/pm-workflow/references/problem-space.md`](skills/pm-workflow/references/problem-space.md) |
+| 7 | ✓ | [`skills/pm-workflow/references/solution-space.md`](skills/pm-workflow/references/solution-space.md) |
+| 8 | ✓ | [`skills/pm-workflow/references/templates.md`](skills/pm-workflow/references/templates.md) |
+| 9 | ✓ | [`skills/pm-workflow/SKILL.md`](skills/pm-workflow/SKILL.md) |
 
 ---
 

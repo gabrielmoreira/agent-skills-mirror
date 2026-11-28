@@ -18,7 +18,7 @@ One concept-level table per plan: `| Surface | Current | Target | Owner | Reason
 
 ## Page sections
 
-Delta sections (`plan-page.mjs --pr` renders after Public API via Plan's `page-lead`): `## What other editors do` (always; revisions read + ProseMirror/Lexical/Slate/Tiptap table; cite external files `<owner>/<repo>@<commit>:<path>[:line]`, never bare `packages/...`; pivots add finding column + Google Docs/Word web/CKEditor 5 rows with browser/date or `not run` + reason); `## Document shape` (`json before`/`after` + readers); `## Layer and owner` (`Change | Layer | Package | Why`, DAG-checked); `## Hard cuts and app migration` (deleted surface, `pstack:blast-radius` callers, before/after app/registry); `## Native behavior and proof` (behavior, change, proof surface or `unproven`).
+Delta sections: `## What other editors do` (always; revisions read + ProseMirror/Lexical/Slate/Tiptap table; cite external files `<owner>/<repo>@<commit>:<path>[:line]`, never bare `packages/...`; pivots add finding column + Google Docs/Word web/CKEditor 5 rows with browser/date or `not run` + reason); `## Document shape` (`json before`/`after` + readers); `## Layer and owner` (`Change | Layer | Package | Why`, DAG-checked); `## Hard cuts and app migration` (deleted surface, `pstack:blast-radius` callers, before/after app/registry); `## Native behavior and proof` (behavior, change, proof surface or `unproven`).
 
 ## Ready
 
@@ -26,7 +26,7 @@ Live evidence for current claims, one owner per responsibility, resolved verdict
 
 ## Hard cut
 
-Runs via Build only on owner ask, requested review's Pursue (`look` Defaults), or `VISION.md`/`docs/vision/` rule. Other cuts stay kept (`look` Defaults), recommended on merits with a `decide` chip in `review-<new id>` (`via: verdict`, or Open work outside domain); `node tooling/scripts/plan-cuts.mjs land` enforces this. Delete in one wave (`pstack:principle-migrate-callers-then-delete-legacy-apis`), reaching every caller: run `pstack:blast-radius` (serialized docs, registry copies, docs, generated output, downstream apps, non-done `status.mjs` plans); remove exports, flags, routes, types, state, dead tests, docs, examples and comments; zero stubs/throws/aliases/shims/dead branches; re-grep live files. Closeout: `pnpm brl`, `pnpm --filter www build:registry` (if registry changed), `changeset`, `best-api repair` (if reusable API changed), narrowest honest proof.
+Runs via Build only on owner ask, requested review's Pursue (`look` Defaults), or `VISION.md`/`docs/vision/` rule. Other cuts stay kept (`look` Defaults), judged on merits in the plan or `## Open questions`; `node tooling/scripts/plan-cuts.mjs land` enforces this. Delete in one wave (`pstack:principle-migrate-callers-then-delete-legacy-apis`), reaching every caller: run `pstack:blast-radius` (serialized docs, registry copies, docs, generated output, downstream apps, non-done `status.mjs` plans); remove exports, flags, routes, types, state, dead tests, docs, examples and comments; zero stubs/throws/aliases/shims/dead branches; re-grep live files. Closeout: `pnpm brl`, `pnpm --filter www build:registry` (if registry changed), `changeset`, `best-api repair` (if reusable API changed), narrowest honest proof.
 
 ## Audit
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bcgov/sharepoint-knowledge-workbench` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
+Mirror of `bcgov/sharepoint-knowledge-workbench` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bcgov/sharepoint-knowledge-workbench` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 13 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,16 +62,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 3 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/assessing-sharepoint-sites/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/assessing-sharepoint-sites/SKILL.md) |
-| 4 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/converting-sharepoint-documents/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/converting-sharepoint-documents/SKILL.md) |
-| 5 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/developing-spfx-solutions/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/developing-spfx-solutions/SKILL.md) |
-| 6 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-copilot-agents-and-skills/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-copilot-agents-and-skills/SKILL.md) |
-| 7 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-lists-and-libraries/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-lists-and-libraries/SKILL.md) |
-| 8 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-navigation/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-navigation/SKILL.md) |
-| 9 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-schema/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-schema/SKILL.md) |
-| 10 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/migrating-sharepoint-sites/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/migrating-sharepoint-sites/SKILL.md) |
-| 11 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/modernizing-sharepoint-pages/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/modernizing-sharepoint-pages/SKILL.md) |
-| 12 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/publishing-sharepoint-pages/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/publishing-sharepoint-pages/SKILL.md) |
-| 13 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/setting-up-sharepoint-workbench/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/setting-up-sharepoint-workbench/SKILL.md) |
+| 4 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/converting-pdf-for-agents/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/converting-pdf-for-agents/SKILL.md) |
+| 5 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/converting-sharepoint-documents/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/converting-sharepoint-documents/SKILL.md) |
+| 6 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/developing-spfx-solutions/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/developing-spfx-solutions/SKILL.md) |
+| 7 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-copilot-agents-and-skills/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-copilot-agents-and-skills/SKILL.md) |
+| 8 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-lists-and-libraries/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-lists-and-libraries/SKILL.md) |
+| 9 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-navigation/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-navigation/SKILL.md) |
+| 10 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-schema/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/managing-sharepoint-schema/SKILL.md) |
+| 11 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/migrating-sharepoint-sites/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/migrating-sharepoint-sites/SKILL.md) |
+| 12 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/modernizing-sharepoint-pages/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/modernizing-sharepoint-pages/SKILL.md) |
+| 13 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/publishing-sharepoint-pages/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/publishing-sharepoint-pages/SKILL.md) |
+| 14 | ✓ | [`plugins/sharepoint-workbench/.apm/skills/setting-up-sharepoint-workbench/SKILL.md`](plugins/sharepoint-workbench/.apm/skills/setting-up-sharepoint-workbench/SKILL.md) |
 
 ---
 

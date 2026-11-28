@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patterns, 35 file(s) materialized.
+Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 35 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,26 +74,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`skills/agent-desktop-ffi/references/ownership.md`](skills/agent-desktop-ffi/references/ownership.md) |
 | 14 | ✓ | [`skills/agent-desktop-ffi/references/threading.md`](skills/agent-desktop-ffi/references/threading.md) |
 | 15 | ✓ | [`skills/agent-desktop-ffi/SKILL.md`](skills/agent-desktop-ffi/SKILL.md) |
-| 16 | ✓ | [`skills/agent-desktop-linux/references/bus-and-permissions.md`](skills/agent-desktop-linux/references/bus-and-permissions.md) |
-| 17 | ✓ | [`skills/agent-desktop-linux/references/capture-and-clipboard.md`](skills/agent-desktop-linux/references/capture-and-clipboard.md) |
-| 18 | ✓ | [`skills/agent-desktop-linux/references/display-servers-and-input.md`](skills/agent-desktop-linux/references/display-servers-and-input.md) |
-| 19 | ✓ | [`skills/agent-desktop-linux/references/shell-tray-and-notifications.md`](skills/agent-desktop-linux/references/shell-tray-and-notifications.md) |
-| 20 | ✓ | [`skills/agent-desktop-linux/references/troubleshooting.md`](skills/agent-desktop-linux/references/troubleshooting.md) |
-| 21 | ✓ | [`skills/agent-desktop-linux/references/windows-and-lifecycle.md`](skills/agent-desktop-linux/references/windows-and-lifecycle.md) |
-| 22 | ✓ | [`skills/agent-desktop-linux/SKILL.md`](skills/agent-desktop-linux/SKILL.md) |
-| 23 | ✓ | [`skills/agent-desktop-macos/references/troubleshooting.md`](skills/agent-desktop-macos/references/troubleshooting.md) |
-| 24 | ✓ | [`skills/agent-desktop-macos/SKILL.md`](skills/agent-desktop-macos/SKILL.md) |
-| 25 | ✓ | [`skills/agent-desktop-windows/references/chromium-and-electron.md`](skills/agent-desktop-windows/references/chromium-and-electron.md) |
-| 26 | ✓ | [`skills/agent-desktop-windows/references/permissions-and-elevation.md`](skills/agent-desktop-windows/references/permissions-and-elevation.md) |
-| 27 | ✓ | [`skills/agent-desktop-windows/references/shell-and-overlay.md`](skills/agent-desktop-windows/references/shell-and-overlay.md) |
-| 28 | ✓ | [`skills/agent-desktop-windows/references/troubleshooting.md`](skills/agent-desktop-windows/references/troubleshooting.md) |
-| 29 | ✓ | [`skills/agent-desktop-windows/SKILL.md`](skills/agent-desktop-windows/SKILL.md) |
-| 30 | ✓ | [`skills/agent-desktop/references/commands-interaction.md`](skills/agent-desktop/references/commands-interaction.md) |
-| 31 | ✓ | [`skills/agent-desktop/references/commands-observation.md`](skills/agent-desktop/references/commands-observation.md) |
-| 32 | ✓ | [`skills/agent-desktop/references/commands-system.md`](skills/agent-desktop/references/commands-system.md) |
-| 33 | ✓ | [`skills/agent-desktop/references/workflows.md`](skills/agent-desktop/references/workflows.md) |
-| 34 | ✓ | [`skills/agent-desktop/SKILL.md`](skills/agent-desktop/SKILL.md) |
-| 35 | ✓ | [`skills/jev-desktop/SKILL.md`](skills/jev-desktop/SKILL.md) |
+| 16 | ✓ | [`skills/agent-desktop-linux/SKILL.md`](skills/agent-desktop-linux/SKILL.md) |
+| 17 | ✓ | [`skills/agent-desktop-macos/SKILL.md`](skills/agent-desktop-macos/SKILL.md) |
+| 18 | ✓ | [`skills/agent-desktop-windows/SKILL.md`](skills/agent-desktop-windows/SKILL.md) |
+| 19 | ✓ | [`skills/agent-desktop/SKILL.md`](skills/agent-desktop/SKILL.md) |
+| 20 | ✓ | [`skills/jev-desktop/SKILL.md`](skills/jev-desktop/SKILL.md) |
 
 ---
 

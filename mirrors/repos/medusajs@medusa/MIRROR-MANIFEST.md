@@ -7,7 +7,7 @@ ref: develop
 
 # Mirror Manifest
 
-Mirror of `medusajs/medusa` — 26 default patterns, 0 followed patterns, 190 file(s) materialized.
+Mirror of `medusajs/medusa` — 26 default patterns, 0 followed patterns, 191 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `medusajs/medusa` — 26 default patterns, 0 followed patterns, 190 fi
 | Ref           | `develop` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 190 |
+| Files         | 191 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -244,11 +244,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 183 | ✓ | [`www/apps/api-reference/CLAUDE.md`](www/apps/api-reference/CLAUDE.md) |
 | 184 | ✓ | [`www/apps/book/CLAUDE.md`](www/apps/book/CLAUDE.md) |
 | 185 | ✓ | [`www/apps/book/public/llms.txt`](www/apps/book/public/llms.txt) |
-| 186 | ✓ | [`www/apps/cloud/CLAUDE.md`](www/apps/cloud/CLAUDE.md) |
-| 187 | ✓ | [`www/apps/cloud/public/llms.txt`](www/apps/cloud/public/llms.txt) |
-| 188 | ✓ | [`www/apps/resources/.cursorrules`](www/apps/resources/.cursorrules) |
-| 189 | ✓ | [`www/apps/resources/CLAUDE.md`](www/apps/resources/CLAUDE.md) |
-| 190 | ✓ | [`www/apps/resources/public/llms.txt`](www/apps/resources/public/llms.txt) |
+| 186 | ✓ | [`www/apps/book/public/SKILL.md`](www/apps/book/public/SKILL.md) |
+| 187 | ✓ | [`www/apps/cloud/CLAUDE.md`](www/apps/cloud/CLAUDE.md) |
+| 188 | ✓ | [`www/apps/cloud/public/llms.txt`](www/apps/cloud/public/llms.txt) |
+| 189 | ✓ | [`www/apps/resources/.cursorrules`](www/apps/resources/.cursorrules) |
+| 190 | ✓ | [`www/apps/resources/CLAUDE.md`](www/apps/resources/CLAUDE.md) |
+| 191 | ✓ | [`www/apps/resources/public/llms.txt`](www/apps/resources/public/llms.txt) |
 
 ---
 

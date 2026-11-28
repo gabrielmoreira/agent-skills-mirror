@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `hyhmrright/brooks-lint` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
+Mirror of `hyhmrright/brooks-lint` — 26 default patterns, 1 followed patterns, 66 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `hyhmrright/brooks-lint` — 26 default patterns, 0 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 33 |
+| Followed pats | 1 |
+| Files         | 66 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `hyhmrright/brooks-lint` — 26 default patterns, 0 followed patterns,
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/lean-review.md`
 
 ## File Index
 
@@ -92,6 +92,39 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 31 | ✓ | [`skills/brooks-sweep/sweep-guide.md`](skills/brooks-sweep/sweep-guide.md) |
 | 32 | ✓ | [`skills/brooks-test/SKILL.md`](skills/brooks-test/SKILL.md) |
 | 33 | ✓ | [`skills/brooks-test/test-guide.md`](skills/brooks-test/test-guide.md) |
+| 34 | ✓ | [`skills/brooks-verify/scripts/batch-eager.lean.inc`](skills/brooks-verify/scripts/batch-eager.lean.inc) |
+| 35 | ✓ | [`skills/brooks-verify/scripts/batch-staged.lean.inc`](skills/brooks-verify/scripts/batch-staged.lean.inc) |
+| 36 | ✓ | [`skills/brooks-verify/scripts/BatchUpdate.lean`](skills/brooks-verify/scripts/BatchUpdate.lean) |
+| 37 | ✓ | [`skills/brooks-verify/scripts/cache-correct.lean.inc`](skills/brooks-verify/scripts/cache-correct.lean.inc) |
+| 38 | ✓ | [`skills/brooks-verify/scripts/cache-wrongStore.lean.inc`](skills/brooks-verify/scripts/cache-wrongStore.lean.inc) |
+| 39 | ✓ | [`skills/brooks-verify/scripts/capture-perIteration.lean.inc`](skills/brooks-verify/scripts/capture-perIteration.lean.inc) |
+| 40 | ✓ | [`skills/brooks-verify/scripts/capture-shared.lean.inc`](skills/brooks-verify/scripts/capture-shared.lean.inc) |
+| 41 | ✓ | [`skills/brooks-verify/scripts/date-perCall.lean.inc`](skills/brooks-verify/scripts/date-perCall.lean.inc) |
+| 42 | ✓ | [`skills/brooks-verify/scripts/date-sharedCalendar.lean.inc`](skills/brooks-verify/scripts/date-sharedCalendar.lean.inc) |
+| 43 | ✓ | [`skills/brooks-verify/scripts/DateConcurrency.lean`](skills/brooks-verify/scripts/DateConcurrency.lean) |
+| 44 | ✓ | [`skills/brooks-verify/scripts/Dedupe.lean`](skills/brooks-verify/scripts/Dedupe.lean) |
+| 45 | ✓ | [`skills/brooks-verify/scripts/FibCache.lean`](skills/brooks-verify/scripts/FibCache.lean) |
+| 46 | ✓ | [`skills/brooks-verify/scripts/FileLifetime.lean`](skills/brooks-verify/scripts/FileLifetime.lean) |
+| 47 | ✓ | [`skills/brooks-verify/scripts/handle-batch.lean.inc`](skills/brooks-verify/scripts/handle-batch.lean.inc) |
+| 48 | ✓ | [`skills/brooks-verify/scripts/handle-perFile.lean.inc`](skills/brooks-verify/scripts/handle-perFile.lean.inc) |
+| 49 | ✓ | [`skills/brooks-verify/scripts/lean_review.py`](skills/brooks-verify/scripts/lean_review.py) |
+| 50 | ✓ | [`skills/brooks-verify/scripts/list-loose.lean.inc`](skills/brooks-verify/scripts/list-loose.lean.inc) |
+| 51 | ✓ | [`skills/brooks-verify/scripts/list-strict.lean.inc`](skills/brooks-verify/scripts/list-strict.lean.inc) |
+| 52 | ✓ | [`skills/brooks-verify/scripts/LoopCapture.lean`](skills/brooks-verify/scripts/LoopCapture.lean) |
+| 53 | ✓ | [`skills/brooks-verify/scripts/shell-propagated.lean.inc`](skills/brooks-verify/scripts/shell-propagated.lean.inc) |
+| 54 | ✓ | [`skills/brooks-verify/scripts/shell-swallowed.lean.inc`](skills/brooks-verify/scripts/shell-swallowed.lean.inc) |
+| 55 | ✓ | [`skills/brooks-verify/scripts/verify_batch.py`](skills/brooks-verify/scripts/verify_batch.py) |
+| 56 | ✓ | [`skills/brooks-verify/scripts/verify_cache.py`](skills/brooks-verify/scripts/verify_cache.py) |
+| 57 | ✓ | [`skills/brooks-verify/scripts/verify_capture.py`](skills/brooks-verify/scripts/verify_capture.py) |
+| 58 | ✓ | [`skills/brooks-verify/scripts/verify_date.py`](skills/brooks-verify/scripts/verify_date.py) |
+| 59 | ✓ | [`skills/brooks-verify/scripts/verify_handles.py`](skills/brooks-verify/scripts/verify_handles.py) |
+| 60 | ✓ | [`skills/brooks-verify/scripts/verify_list.py`](skills/brooks-verify/scripts/verify_list.py) |
+| 61 | ✓ | [`skills/brooks-verify/scripts/verify_worker.py`](skills/brooks-verify/scripts/verify_worker.py) |
+| 62 | ✓ | [`skills/brooks-verify/scripts/WordList.lean`](skills/brooks-verify/scripts/WordList.lean) |
+| 63 | ✓ | [`skills/brooks-verify/scripts/WorkerExit.lean`](skills/brooks-verify/scripts/WorkerExit.lean) |
+| 64 | ✓ | [`skills/brooks-verify/SKILL.md`](skills/brooks-verify/SKILL.md) |
+| 65 | ✓ | [`skills/brooks-verify/verify-guide.md`](skills/brooks-verify/verify-guide.md) |
+| 66 | → | [`docs/lean-review.md`](docs/lean-review.md) |
 
 ---
 

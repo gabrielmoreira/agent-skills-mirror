@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 29 file(s) materialized.
+Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 30 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 29 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 29 |
+| Files         | 30 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,25 +69,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`skills/api-recon/scripts/runtime_harvest.js`](skills/api-recon/scripts/runtime_harvest.js) |
 | 9 | ✓ | [`skills/api-recon/scripts/spider_mpa.py`](skills/api-recon/scripts/spider_mpa.py) |
 | 10 | ✓ | [`skills/api-recon/SKILL.md`](skills/api-recon/SKILL.md) |
-| 11 | ✓ | [`skills/api-security/SKILL.md`](skills/api-security/SKILL.md) |
-| 12 | ✓ | [`skills/bbot-recon/SKILL.md`](skills/bbot-recon/SKILL.md) |
-| 13 | ✓ | [`skills/codeaudit/SKILL.md`](skills/codeaudit/SKILL.md) |
-| 14 | ✓ | [`skills/edr-bypass-re/SKILL.md`](skills/edr-bypass-re/SKILL.md) |
-| 15 | ✓ | [`skills/patch-diff/SKILL.md`](skills/patch-diff/SKILL.md) |
-| 16 | ✓ | [`skills/php2shell/SKILL.md`](skills/php2shell/SKILL.md) |
-| 17 | ✓ | [`skills/playwright-cli/references/element-attributes.md`](skills/playwright-cli/references/element-attributes.md) |
-| 18 | ✓ | [`skills/playwright-cli/references/playwright-tests.md`](skills/playwright-cli/references/playwright-tests.md) |
-| 19 | ✓ | [`skills/playwright-cli/references/request-mocking.md`](skills/playwright-cli/references/request-mocking.md) |
-| 20 | ✓ | [`skills/playwright-cli/references/running-code.md`](skills/playwright-cli/references/running-code.md) |
-| 21 | ✓ | [`skills/playwright-cli/references/session-management.md`](skills/playwright-cli/references/session-management.md) |
-| 22 | ✓ | [`skills/playwright-cli/references/storage-state.md`](skills/playwright-cli/references/storage-state.md) |
-| 23 | ✓ | [`skills/playwright-cli/references/test-generation.md`](skills/playwright-cli/references/test-generation.md) |
-| 24 | ✓ | [`skills/playwright-cli/references/tracing.md`](skills/playwright-cli/references/tracing.md) |
-| 25 | ✓ | [`skills/playwright-cli/references/video-recording.md`](skills/playwright-cli/references/video-recording.md) |
-| 26 | ✓ | [`skills/playwright-cli/SKILL.md`](skills/playwright-cli/SKILL.md) |
-| 27 | ✓ | [`skills/rea/SKILL.md`](skills/rea/SKILL.md) |
-| 28 | ✓ | [`skills/scopesentry/SKILL.md`](skills/scopesentry/SKILL.md) |
-| 29 | ✓ | [`skills/third-party-code-review/SKILL.md`](skills/third-party-code-review/SKILL.md) |
+| 11 | ✓ | [`skills/api-recon/wordlists/api.txt`](skills/api-recon/wordlists/api.txt) |
+| 12 | ✓ | [`skills/api-security/SKILL.md`](skills/api-security/SKILL.md) |
+| 13 | ✓ | [`skills/bbot-recon/SKILL.md`](skills/bbot-recon/SKILL.md) |
+| 14 | ✓ | [`skills/codeaudit/SKILL.md`](skills/codeaudit/SKILL.md) |
+| 15 | ✓ | [`skills/edr-bypass-re/SKILL.md`](skills/edr-bypass-re/SKILL.md) |
+| 16 | ✓ | [`skills/patch-diff/SKILL.md`](skills/patch-diff/SKILL.md) |
+| 17 | ✓ | [`skills/php2shell/SKILL.md`](skills/php2shell/SKILL.md) |
+| 18 | ✓ | [`skills/playwright-cli/references/element-attributes.md`](skills/playwright-cli/references/element-attributes.md) |
+| 19 | ✓ | [`skills/playwright-cli/references/playwright-tests.md`](skills/playwright-cli/references/playwright-tests.md) |
+| 20 | ✓ | [`skills/playwright-cli/references/request-mocking.md`](skills/playwright-cli/references/request-mocking.md) |
+| 21 | ✓ | [`skills/playwright-cli/references/running-code.md`](skills/playwright-cli/references/running-code.md) |
+| 22 | ✓ | [`skills/playwright-cli/references/session-management.md`](skills/playwright-cli/references/session-management.md) |
+| 23 | ✓ | [`skills/playwright-cli/references/storage-state.md`](skills/playwright-cli/references/storage-state.md) |
+| 24 | ✓ | [`skills/playwright-cli/references/test-generation.md`](skills/playwright-cli/references/test-generation.md) |
+| 25 | ✓ | [`skills/playwright-cli/references/tracing.md`](skills/playwright-cli/references/tracing.md) |
+| 26 | ✓ | [`skills/playwright-cli/references/video-recording.md`](skills/playwright-cli/references/video-recording.md) |
+| 27 | ✓ | [`skills/playwright-cli/SKILL.md`](skills/playwright-cli/SKILL.md) |
+| 28 | ✓ | [`skills/rea/SKILL.md`](skills/rea/SKILL.md) |
+| 29 | ✓ | [`skills/scopesentry/SKILL.md`](skills/scopesentry/SKILL.md) |
+| 30 | ✓ | [`skills/third-party-code-review/SKILL.md`](skills/third-party-code-review/SKILL.md) |
 
 ---
 

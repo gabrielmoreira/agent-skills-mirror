@@ -35,7 +35,7 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
 
 ```bash
 npm run typecheck                     # tsc -p tsconfig.json
-npm test                              # node --test across packages/*, plugins/dsh, plugins/pi, plugins/omp, plugins/zcode, examples/host-plugins, examples/harness-node, examples/harness-stdio, scripts
+npm test                              # node --test across packages/*, plugins/dsh, plugins/pi, plugins/omp, plugins/hermes, plugins/zcode, examples/host-plugins, examples/harness-node, examples/harness-stdio, scripts
 npm run check                         # typecheck + unit tests
 npm run e2e                           # Full E2E suite (requires npm run build first)
 npm run e2e -- --only slides,docs     # Run selected E2E suites
@@ -58,6 +58,16 @@ writes into the real `~/OpenArtifact`. Running one test file by hand, pass the s
 E2E tests copy built `artifact-types/` folders into isolated temporary directories outside the repo and drive them with Node's WebSocket client over Chrome DevTools Protocol (see `e2e/README.md`).
 
 ### Desktop app
+
+From the root, `npm run desktop` (`scripts/dev-desktop.mjs`) installs missing dependencies/Electron, always builds
+the root runtime and skill plus Desktop, then serves the renderer through loopback Vite with React Fast Refresh and
+CSS hot updates. Main/preload changes rebuild and restart Electron; runtime inputs also rebuild, stop the dedicated
+daemon and copy the runtime before restarting, so same-version source changes take effect. Defaults: gitignored
+`.desktop-dev/`, daemon port 4890; override with `--home` / `--port`. A per-profile launcher lock prevents two watchers
+from restarting each other's daemon. Build errors retry on the next edit; restarts respect the unsaved-work guard.
+Quit or Ctrl+C cleans up Vite, build processes and the development daemon. Dependency/config/launcher changes need a
+new launch; Rust changes need the WASM build. Build subprocesses set `NODE_ENV=production` independently of Vite's
+development environment, so the carried Shell/editors use production React. See `apps/desktop/DEVELOPMENT.md` and `.zh-CN.md`.
 
 `apps/desktop/` has its own `package.json` and lock file (Electron, esbuild, React and React DOM pinned); it is not a
 workspace and not part of `npm test` or `npm run check`. `build.ts` bundles the main process (`src/` → `out/main.mjs`,
@@ -143,8 +153,9 @@ checks the separate desktop-update controls, saved preferences and test-mode ref
 `playground/` (Vite) each have their own `package.json` and lockfile. The playground copies the editors and the
 frame-host client that the root `npm run build` produced and bundles the Docs/Sheets engines with the root esbuild.
 `node website/build.mjs` builds both into `website/dist/` (site at the root, playground under `playground/`; `SITE_BASE`,
-`SITE_URL`); `cd website && npm run verify` checks every internal link and runs the playground's headless-Chrome checks
-against it. See `website/README.md`.
+`SITE_URL`); `cd website && npm run verify` checks every internal link, the home page's live stage (which frames the
+demos and plays their replays) and the playground's headless-Chrome checks against it (`playground/scripts/verify.mjs`,
+one file of checks per demo in `scripts/verify/`, each demo's replay included). See `website/README.md`.
 
 ## Releasing
 
@@ -152,7 +163,7 @@ against it. See `website/README.md`.
 `@open-artifact/cli` is the skill folder: its `files` are `scripts/`, `vendor/`, `reference/` (the skill's guides, such as `new-type.md`) and `SKILL.md`.
 The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which fixes `./x.ts` imports in the emitted JavaScript only); the script then rewrites relative `.ts`/`.tsx`/`.mts`/`.cts` specifiers in every staged `.d.ts` (compiled or authored) to `.js`/`.js`/`.mjs`/`.cjs` (`scripts/declaration-specifiers.mjs`, tested by `scripts/declaration-specifiers.test.mjs`) and fails the build if one is left.
 
-1. **Bump versions in lockstep**: every `@open-artifact/*` package, `plugins/dsh`, `plugins/pi`, `plugins/omp`, every plugin manifest, and marketplace manifests share one version.
+1. **Bump versions in lockstep**: every `@open-artifact/*` package, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes/plugin.yaml` (the plugin reads its version there; its test checks it against the release), every plugin manifest, and marketplace manifests share one version.
 2. **Gather commits**: run `node scripts/changelog.mjs` (lists commits since last `v*` tag; pass `<from> <to>` for a custom range).
 3. **Update `CHANGELOG.md`**: add `## [x.y.z] - YYYY-MM-DD` at the top with a one-line summary and user-facing `### Added`, `### Changed`, `### Fixed` (and `### Removed` when applicable) sections. Merge related commits; omit release bookkeeping and purely internal refactors. Add the compare link at the bottom:
    `[x.y.z]: https://github.com/JimLiu/open-artifact/compare/v<prev>...vx.y.z`

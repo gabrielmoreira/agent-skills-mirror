@@ -7,7 +7,6 @@
   "check": "pnpm check",
   "landChecks": [
     "node tooling/scripts/notify.mjs check",
-    "node tooling/scripts/review-ledger.mjs land",
     "node tooling/scripts/plan-cuts.mjs land",
     "node tooling/scripts/registry-copies.mjs land"
   ],
@@ -16,6 +15,7 @@
     "FAST_CHECK_SEED=random"
   ],
   "maxEffort": "xhigh",
+  "maxAutoStart": 0,
   "stepBudget": {
     "exclude": [
       "apps/www/src/generated/**",
@@ -26,28 +26,6 @@
       "apps/www/src/registry/styles/preview-style-classes.*"
     ]
   },
-  "planBoxes": {
-    "2026-10-08-authored-review.md": {
-      "max": 32,
-      "owner": "zbeyens"
-    },
-    "2026-11-06-native-sync.md": {
-      "max": 21,
-      "owner": "zbeyens"
-    },
-    "2026-11-10-undo-restore-names.md": {
-      "max": 10,
-      "owner": "zbeyens"
-    },
-    "2026-11-17-editor-options-next-step.md": {
-      "max": 11,
-      "owner": "zbeyens"
-    }
-  },
-  "sourceless": [
-    "zbeyens",
-    "felixfeng33"
-  ],
   "reviewPaths": {
     "skip": [
       "docs/**",
@@ -84,99 +62,6 @@
       "apps/www/src/registry/**",
       "content/docs/**",
       "templates/**"
-    ]
-  },
-  "chips": {
-    "ship": [
-      "node",
-      "tooling/scripts/review-ledger.mjs",
-      "ship"
-    ],
-    "scopes": "docs/research/review-scopes",
-    "deferred": [
-      "collaboration"
-    ],
-    "tiers": [
-      {
-        "name": "plite core",
-        "paths": [
-          "packages/plitejs/src/"
-        ],
-        "except": [
-          "packages/plitejs/src/authored/",
-          "packages/plitejs/src/diff/",
-          "packages/plitejs/src/pagination/",
-          "packages/plitejs/src/yjs/"
-        ]
-      },
-      {
-        "name": "plate core",
-        "paths": [
-          "packages/platejs/src/"
-        ],
-        "except": [
-          "packages/platejs/src/ai/",
-          "packages/platejs/src/authored/",
-          "packages/platejs/src/code-block/",
-          "packages/platejs/src/diff/",
-          "packages/platejs/src/docx/",
-          "packages/platejs/src/excalidraw/",
-          "packages/platejs/src/features/",
-          "packages/platejs/src/math/",
-          "packages/platejs/src/pagination/",
-          "packages/platejs/src/react/features/field/",
-          "packages/platejs/src/yjs/"
-        ]
-      },
-      {
-        "name": "feature"
-      },
-      {
-        "name": "suggestions",
-        "scopes": [
-          "suggestions"
-        ]
-      },
-      {
-        "name": "experimental",
-        "scopes": [
-          "authored",
-          "diff",
-          "documents",
-          "fields",
-          "ink",
-          "pagination"
-        ],
-        "paths": [
-          "packages/plitejs/src/authored/",
-          "packages/plitejs/src/diff/",
-          "packages/plitejs/src/pagination/",
-          "packages/platejs/src/authored/",
-          "packages/platejs/src/diff/",
-          "packages/platejs/src/features/field/",
-          "packages/platejs/src/pagination/",
-          "packages/platejs/src/react/features/field/"
-        ],
-        "checks": [
-          "e2e:plite-pagination-",
-          "e2e:plite-authored-",
-          "e2e:plite-diff-"
-        ]
-      },
-      {
-        "name": "ai",
-        "scopes": [
-          "ai"
-        ],
-        "paths": [
-          "packages/platejs/src/ai/"
-        ],
-        "checks": [
-          "e2e:www-ai-",
-          "test:www-ai-",
-          "e2e:www-kit-lifetime-probe"
-        ]
-      }
     ]
   },
   "team": {
@@ -220,6 +105,7 @@
       "documents",
       "fields",
       "ink",
+      "lock",
       "pagination"
     ],
     "slatePaths": [
@@ -228,16 +114,9 @@
       "apps/www/src/app/(app)/examples/plite/"
     ],
     "focus": "all",
-    "floor": [
-      "gemini-4-neon @high",
-      "claude-opus-5 @high",
-      "gpt-6.1-sol @high",
-      "gpt-6.2-sol @high"
-    ],
     "gated": [
       "zbeyens-bot[bot]"
-    ],
-    "rev": 1
+    ]
   },
   "notify": {
     "channel": "1080884840884346941",
@@ -304,7 +183,9 @@
     "autoreview",
     "best-api audit",
     "best-api-review",
+    "chips",
     "clawsweeper",
+    "contributor-setup",
     "cross-review",
     "deep-check",
     "editor-audit",
@@ -328,6 +209,7 @@
     "sync-plate-ui",
     "task",
     "testing",
+    "triage chips",
     "typescript-advanced-types",
     "vercel-composition-patterns",
     "verify corpus",
@@ -335,8 +217,8 @@
     "walkthrough"
   ],
   "synced": {
-    "source": "2dcb1aa8da7355ddb9e76e25cb2341145e35b1f1",
-    "config": "622573b9914abb52"
+    "source": "d6c4ef7aaefb668aec0408a3fca8cb8c7f191e7a",
+    "config": "8017651cb561caeb"
   },
   "pageTopic": {
     "field": "review_scopes",

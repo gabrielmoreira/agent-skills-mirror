@@ -189,7 +189,7 @@ skillshare sync --json
 
 The `ignored_count` and `ignored_skills` fields show skills excluded by `.skillignore` (and `.skillignore.local` if present). These are filtered at discovery time and never reach any target. When `.skillignore.local` is active, the text output includes a `.local` source hint. See [.skillignore](/docs/reference/appendix/file-structure#skillignore-optional) for pattern syntax.
 
-`warnings` appears only when a first-level source link was not followed (see [`follow_source_links`](../targets/configuration.md#follow_source_links)). A run that kept target entries because the link's target was unavailable says so there; `pruned` is `0` in that case by design.
+`warnings` appears when a first-level source link was not followed (see [`follow_source_links`](../targets/configuration.md#follow_source_links)), or when two skills a `standard` or `prefixed` target syncs share a name: all but a skill at the top of the source sync under their full path names, and the warning names them. A run that kept target entries because the link's target was unavailable says so there; `pruned` is `0` in that case by design.
 
 ### What Happens
 
@@ -318,7 +318,8 @@ If you use a dotfiles manager (GNU Stow, chezmoi, yadm, bare-git) that symlinks 
 
 - **Symlinked source** — all commands (`sync`, `update`, `uninstall`, `list`, `diff`, `install`) resolve the symlink before walking, so skills are discovered correctly. Chained symlinks (link → link → real dir) also work.
 - **Symlinked target** — `sync` detects that the target symlink was **not** created by skillshare and preserves it. Skills are synced into the resolved directory.
-- **Status/collect** — `status` and `collect` follow external target symlinks instead of reporting conflicts.
+- **Status/diff/collect** — `status`, `diff`, and `collect` follow external target symlinks instead of reporting conflicts.
+- **Backup/restore** — `backup` and `restore` use the directory an external target symlink leads to and keep the link. `target remove` keeps the link and cleans up the directory it leads to.
 
 :::info How sync decides
 When a target directory is a symlink, sync checks whether it points to the skillshare source directory. Only symlinks created by skillshare's own symlink mode are removed during mode conversion — external symlinks (from dotfiles managers) are always preserved.

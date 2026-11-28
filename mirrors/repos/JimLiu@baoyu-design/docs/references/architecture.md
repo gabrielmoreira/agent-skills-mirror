@@ -77,6 +77,15 @@ packages/daemon (local open-artifact daemon, one per machine)
 its home tab, one view per artifact tab, a service panel, runtime updates, a settings dialog and a servers switcher.
 It is a Harness API host like the examples, built on `@open-artifact/harness-kit`:
 
+- **Source development**: root `npm run desktop` (`scripts/dev-desktop.mjs`) builds the local runtime/skill and app
+  before every launch. `apps/desktop/vite.config.ts` serves `renderer/dev.html` on loopback for React Fast Refresh and
+  CSS hot updates, using Desktop's React for shared components too. Only unpackaged apps accept
+  `OA_DESKTOP_RENDERER_URL`, restricted to `http://127.0.0.1:<port>/dev.html`; IPC accepts only that exact main-frame
+  page. Packaged apps always load the built file with its production CSP. The runner watches authored inputs, ignores
+  generated output, serializes rebuilds, and asks Electron to quit over process IPC through the unsaved-work guard.
+  Runtime rebuilds stop the profile's daemon before replacing its carried files; an explicit `daemon.bin` and bundled
+  update policy plus the development profile's version pin keep the run on this checkout. The gitignored `.desktop-dev/` profile and port 4890 are defaults;
+  the launcher owns its profile through a lock and cleans up Vite and its development daemon on exit.
 - **Runtime**: it carries the built `skills/open-artifact` as `resources/runtime` (`apps/desktop/scripts/build-runtime.ts`)
   and registers it with the kit (`runtime: { dir, version, update: 'prompt' }`); the kit starts the daemon with the
   app's executable and `ELECTRON_RUN_AS_NODE=1`, detached, so no Node.js is installed and the daemon outlives the app.
@@ -88,7 +97,8 @@ It is a Harness API host like the examples, built on `@open-artifact/harness-kit
 - **Navigation**: a view shows only the daemon's origin and the origins `embed.origins` lists (refreshed on
   `embed/origins`); another artifact's `/a/<id>` (Duplicate, Copy as) opens a tab, `/` goes to the first tab, the web
   goes to the system browser (`external.ts`: only http(s), the userinfo dropped), new windows are denied; subframes
-  are checked at `will-frame-navigate` and again at each `will-redirect`. Permissions are denied except
+  are checked at `will-frame-navigate` and again at each `will-redirect` (allowed origins, plus the video players a
+  slide frames, `VIDEO_PLAYERS` in `navigation.ts`, and the frames inside one). Permissions are denied except
   `clipboard-sanitized-write`.
 - **Reconnect**: when the daemon goes away the views stay and the bar says it is reconnecting; the kit's reconnect
   runs `ensureDaemon`, so a daemon that was stopped (not only restarted) is started again while the app runs. Once
@@ -232,7 +242,10 @@ artifact apps keep their ad hoc outer signatures. See `apps/desktop/RELEASING.md
 (EN/zh-CN) from the repo's markdown. `playground/` runs the real Shell (`packages/shell` sources) and the real prebuilt
 editors over an in-memory capability backend with a scripted agent, and the Docs host and Sheets store from
 `packages/type-server` are bundled for the browser (`playground/engines/`). Each demo is a static page at
-`/playground/<type>/`. See `website/README.md`.
+`/playground/<type>/` over a showcase artifact (`playground/showcase/<type>/`), and can first replay the agent session
+that makes it (`?replay=1`, `playground/src/replay/`: the request, the agent's writes landing in the editor, a comment
+and the agent's change). The site's home page frames the demos (`?embed=1&replay=hold`, loaded after the page itself)
+in a tabbed stage and plays the replay of the one on show. See `website/README.md`.
 
 ## Agent tools & wake loop
 
@@ -242,7 +255,7 @@ editors over an in-memory capability backend with a scripted agent, and the Docs
   - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`.
   - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its view frames the Shell from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
 - **CLI parity**: `skills/open-artifact/scripts/open-artifact.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifact --version` / `-v` prints the runtime's version.
-- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox, delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifact watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages).
+- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox, delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifact watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
 
 - **What the person typed and selected** (`wake.request.parts`; `normalizeUserText`, `normalizeSelectionSnapshot` and
   `withRequestParts` in `packages/protocol/src/wake.ts`): an editor's `agent.send` may add `userText` (its words) and
@@ -312,7 +325,7 @@ editors over an in-memory capability backend with a scripted agent, and the Docs
   `<project>/.agents/open-artifact/settings.json` (`PROJECT_SETTINGS_FILE`; only `PROJECT_SETTINGS_KEYS`,
   `artifactsLocation` and a relative `artifactsDir` that stays inside, are read, every other key is ignored since a
   repository is untrusted); the person's `artifactsLocation`; the harness profile's `policy.artifacts` (`workspace` in
-  every shipped profile but `pi` and `omp`); `home`. `artifactsPlacement` reads the files on each call and reports each value's
+  every shipped profile but `pi`, `omp` and `hermes`); `home`. `artifactsPlacement` reads the files on each call and reports each value's
   source. `projectOf(workspace)` walks up to the top of the Git checkout (never past it, never to the home folder,
   never taking the person's own settings file for a project's): the nearest settings file's folder is the project,
   else the checkout's top, else the workspace; a linked worktree (`.git` file with a `commondir`) has the main working
@@ -574,6 +587,19 @@ what the page shows is the server's documents with the page's own unsaved and un
   broker that does not know `db.listing` and refuses it as `invalid`. The engine then asks `list` instead and keeps to
   it (`listCollection` in `engine.ts`; `e2e/shell-save.test.mjs` (c)).
 - Whiteboard inks are ordered by `at`; `addInk` stamps one past the newest so a page with a slow clock still lands last.
+
+## Project file sync (`files`)
+
+`design` and `slides` keep their project as files under `<root>/project/`, saved and merged by editor-kit's
+`createProjectSync` (`packages/editor-kit/src/project-sync.ts`): a debounced save with `ifMatch` on every file, a
+conflict merged and retried, and each `files` change event read and merged in place.
+
+- **Reconnects**: changes made while the page's event stream was down are not sent again. When the stream opens after
+  it had been open, the local provider tells file listeners with `{changes: {}, resync: true}`
+  (`packages/runtime/src/local-provider.ts`). `createProjectSync` then catches up: it waits for a save in flight and
+  holds new ones, compares the listing with the hashes it holds (deleted files included), reads every changed file,
+  and merges them as pushed changes. A failed listing or read leaves the project as it is. The camera, the selection
+  and open drafts stay; the Shell's Refresh still reloads the frame.
 
 ## Harness API & agent-product integration
 

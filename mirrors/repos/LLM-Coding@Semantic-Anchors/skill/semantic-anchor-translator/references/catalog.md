@@ -19,6 +19,11 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 - **Proponents:** OWASP Foundation
 - **Core:** Numbered, verifiable security requirements at three assurance levels — the testable counterpart to the Top 10's awareness list. Always name the level and the version: v5.0 (May 2025) renumbered requirements, so v4 IDs no longer match
 
+### OSCAL (Open Security Controls Assessment Language)
+- **Also known as:** NIST OSCAL
+- **Proponents:** NIST
+- **Core:** Machine-readable models for compliance information in XML, JSON and YAML (lossless between formats). Control layer: Catalog, Profile (tailored baseline). Implementation layer: Component Definition, System Security Plan (SSP). Assessment layer: Assessment Plan, Assessment Results, POA&M. Layers import each other and carry UUIDs. Control Mapping and Shared Responsibility models in development (CSWP 53 draft, Dec 2025). Name the model and format ("OSCAL SSP control-implementation.implemented-requirements entry in JSON"); without the term models write prose. Models tend to emit the singular XML name `implemented-requirement` as a JSON object — validate against the schema
+
 ### FMEA
 - **Also known as:** Failure Mode and Effects Analysis; FMECA with criticality analysis
 - **Proponents:** US Armed Forces (MIL-P-1629, 1949), NASA, AIAG, VDA
@@ -889,6 +894,11 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 - **Proponents:** Ralf D. Müller
 - **Core:** Docs in version control, CI/CD, same workflow as code
 
+### Every Page is Page One (Mark Baker)
+- **Also known as:** EPPO, EPPO topics
+- **Proponents:** Mark Baker ("Every Page is Page One", XML Press, 2013)
+- **Core:** Readers arrive from search or links mid-task, so every page must work as page one. Seven characteristics of an EPPO topic: self-contained, specific and limited purpose, conforms to a type, establishes its context, assumes the reader is qualified, stays on one level, links richly. Bottom-up information architecture through links instead of a table of contents; subject-specific topic types instead of generic concept/task/reference; reuse by linking. Roots in Carroll's minimalism and information foraging. Tier 2: models already write self-contained pages when told readers come from search; the term adds topic splitting and related-topic links — name those explicitly
+
 ### Simplified Technical English (ASD-STE100)
 - **Also known as:** STE; formerly AECMA Simplified English
 - **Proponents:** ASD (AeroSpace and Defence Industries Association of Europe), maintained by the STEMG
@@ -1067,6 +1077,11 @@ Source: https://github.com/LLM-Coding/Semantic-Anchors
 ### Consent vs. Consensus
 - **Proponents:** Gerard Endenburg (Sociocracy), Brian Robertson (Holacracy)
 - **Core:** Consensus requires everyone's active "yes"; consent requires only the absence of a paramount, reasoned objection ("good enough for now, safe enough to try"), so objections are argued and integrated rather than vetoed — speeding decisions and avoiding lowest-common-denominator outcomes and groupthink
+
+### Working Backwards (Amazon PR/FAQ)
+- **Also known as:** PR/FAQ, PRFAQ, the Amazon press-release method
+- **Proponents:** Colin Bryar, Bill Carr ("Working Backwards", 2021); Amazon
+- **Core:** Start from the customer and write the PR/FAQ before building: a press release for the launched product (under one page) and an FAQ of at most five pages, with an external FAQ for customers and an internal FAQ for team, finance and leadership (cost, risks, dependencies, scope). Reviewed and revised in stakeholder meetings; most PR/FAQs never become products, which is the point. The bare term "working backwards" is ambiguous (Pólya, backward design, backward chaining), so say "PR/FAQ" and ask for the external and internal FAQ explicitly; with the bare term on a different task, only 3/6 runs wrote the external FAQ
 
 ### One-Way Door / Two-Way Door Decisions
 - **Also known as:** Type 1 / Type 2 decisions, reversible vs. irreversible decisions

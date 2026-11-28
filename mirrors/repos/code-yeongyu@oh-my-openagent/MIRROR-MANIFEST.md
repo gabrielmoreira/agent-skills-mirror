@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 27 followed patterns, 375 file(s) materialized.
+Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 27 followed patterns, 376 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 27 followed pa
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 27 |
-| Files         | 375 |
+| Files         | 376 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -369,54 +369,54 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 282 | ✓ | [`packages/shared-skills/skills/frontend/references/designpowers/README.md`](packages/shared-skills/skills/frontend/references/designpowers/README.md) |
 | 283 | ✓ | [`packages/shared-skills/skills/frontend/references/perfection/README.md`](packages/shared-skills/skills/frontend/references/perfection/README.md) |
 | 284 | ✓ | [`packages/shared-skills/skills/frontend/SKILL.md`](packages/shared-skills/skills/frontend/SKILL.md) |
-| 285 | ✓ | [`packages/shared-skills/skills/git-master/SKILL.md`](packages/shared-skills/skills/git-master/SKILL.md) |
-| 286 | ✓ | [`packages/shared-skills/skills/init-deep/SKILL.md`](packages/shared-skills/skills/init-deep/SKILL.md) |
-| 287 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/bash/README.md`](packages/shared-skills/skills/lsp-setup/references/bash/README.md) |
-| 288 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/c-cpp/README.md`](packages/shared-skills/skills/lsp-setup/references/c-cpp/README.md) |
-| 289 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/csharp/README.md`](packages/shared-skills/skills/lsp-setup/references/csharp/README.md) |
-| 290 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/dart/README.md`](packages/shared-skills/skills/lsp-setup/references/dart/README.md) |
-| 291 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/elixir/README.md`](packages/shared-skills/skills/lsp-setup/references/elixir/README.md) |
-| 292 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/go/README.md`](packages/shared-skills/skills/lsp-setup/references/go/README.md) |
-| 293 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/haskell/README.md`](packages/shared-skills/skills/lsp-setup/references/haskell/README.md) |
-| 294 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/java/README.md`](packages/shared-skills/skills/lsp-setup/references/java/README.md) |
-| 295 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/julia/README.md`](packages/shared-skills/skills/lsp-setup/references/julia/README.md) |
-| 296 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/kotlin/README.md`](packages/shared-skills/skills/lsp-setup/references/kotlin/README.md) |
-| 297 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/lua/README.md`](packages/shared-skills/skills/lsp-setup/references/lua/README.md) |
-| 298 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/php/README.md`](packages/shared-skills/skills/lsp-setup/references/php/README.md) |
-| 299 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/python/README.md`](packages/shared-skills/skills/lsp-setup/references/python/README.md) |
-| 300 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/ruby/README.md`](packages/shared-skills/skills/lsp-setup/references/ruby/README.md) |
-| 301 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/rust/README.md`](packages/shared-skills/skills/lsp-setup/references/rust/README.md) |
-| 302 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/swift/README.md`](packages/shared-skills/skills/lsp-setup/references/swift/README.md) |
-| 303 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/terraform/README.md`](packages/shared-skills/skills/lsp-setup/references/terraform/README.md) |
-| 304 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/typescript/README.md`](packages/shared-skills/skills/lsp-setup/references/typescript/README.md) |
-| 305 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/yaml/README.md`](packages/shared-skills/skills/lsp-setup/references/yaml/README.md) |
-| 306 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/zig/README.md`](packages/shared-skills/skills/lsp-setup/references/zig/README.md) |
-| 307 | ✓ | [`packages/shared-skills/skills/lsp-setup/SKILL.md`](packages/shared-skills/skills/lsp-setup/SKILL.md) |
-| 308 | ✓ | [`packages/shared-skills/skills/programming/references/go/README.md`](packages/shared-skills/skills/programming/references/go/README.md) |
-| 309 | ✓ | [`packages/shared-skills/skills/programming/references/python/README.md`](packages/shared-skills/skills/programming/references/python/README.md) |
-| 310 | ✓ | [`packages/shared-skills/skills/programming/references/rust-ub/README.md`](packages/shared-skills/skills/programming/references/rust-ub/README.md) |
-| 311 | ✓ | [`packages/shared-skills/skills/programming/references/rust/README.md`](packages/shared-skills/skills/programming/references/rust/README.md) |
-| 312 | ✓ | [`packages/shared-skills/skills/programming/references/testing/README.md`](packages/shared-skills/skills/programming/references/testing/README.md) |
-| 313 | ✓ | [`packages/shared-skills/skills/programming/references/typescript/README.md`](packages/shared-skills/skills/programming/references/typescript/README.md) |
-| 314 | ✓ | [`packages/shared-skills/skills/programming/SKILL.md`](packages/shared-skills/skills/programming/SKILL.md) |
-| 315 | ✓ | [`packages/shared-skills/skills/refactor/SKILL.md`](packages/shared-skills/skills/refactor/SKILL.md) |
-| 316 | ✓ | [`packages/shared-skills/skills/remove-ai-slops/SKILL.md`](packages/shared-skills/skills/remove-ai-slops/SKILL.md) |
-| 317 | ✓ | [`packages/shared-skills/skills/review-work/SKILL.md`](packages/shared-skills/skills/review-work/SKILL.md) |
-| 318 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/engine/AGENTS.md`](packages/shared-skills/skills/ultimate-browsing/engine/AGENTS.md) |
-| 319 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/references/agent-reach/README.md`](packages/shared-skills/skills/ultimate-browsing/references/agent-reach/README.md) |
-| 320 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/references/insane-search/README.md`](packages/shared-skills/skills/ultimate-browsing/references/insane-search/README.md) |
-| 321 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/SKILL.md`](packages/shared-skills/skills/ultimate-browsing/SKILL.md) |
-| 322 | ✓ | [`packages/shared-skills/skills/ulw-execute/SKILL.md`](packages/shared-skills/skills/ulw-execute/SKILL.md) |
-| 323 | ✓ | [`packages/shared-skills/skills/ulw-plan/SKILL.md`](packages/shared-skills/skills/ulw-plan/SKILL.md) |
-| 324 | ✓ | [`packages/shared-skills/skills/ulw-research/AGENTS.md`](packages/shared-skills/skills/ulw-research/AGENTS.md) |
-| 325 | ✓ | [`packages/shared-skills/skills/ulw-research/SKILL.md`](packages/shared-skills/skills/ulw-research/SKILL.md) |
-| 326 | ✓ | [`packages/shared-skills/skills/visual-qa/AGENTS.md`](packages/shared-skills/skills/visual-qa/AGENTS.md) |
-| 327 | ✓ | [`packages/shared-skills/skills/visual-qa/SKILL.md`](packages/shared-skills/skills/visual-qa/SKILL.md) |
-| 328 | ✓ | [`packages/skills-loader-core/AGENTS.md`](packages/skills-loader-core/AGENTS.md) |
-| 329 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/AGENTS.md`](packages/skills-loader-core/src/features/builtin-skills/AGENTS.md) |
-| 330 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md) |
-| 331 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md) |
-| 332 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/git-master/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/git-master/SKILL.md) |
+| 285 | ✓ | [`packages/shared-skills/skills/git/SKILL.md`](packages/shared-skills/skills/git/SKILL.md) |
+| 286 | ✓ | [`packages/shared-skills/skills/github/SKILL.md`](packages/shared-skills/skills/github/SKILL.md) |
+| 287 | ✓ | [`packages/shared-skills/skills/init-deep/SKILL.md`](packages/shared-skills/skills/init-deep/SKILL.md) |
+| 288 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/bash/README.md`](packages/shared-skills/skills/lsp-setup/references/bash/README.md) |
+| 289 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/c-cpp/README.md`](packages/shared-skills/skills/lsp-setup/references/c-cpp/README.md) |
+| 290 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/csharp/README.md`](packages/shared-skills/skills/lsp-setup/references/csharp/README.md) |
+| 291 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/dart/README.md`](packages/shared-skills/skills/lsp-setup/references/dart/README.md) |
+| 292 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/elixir/README.md`](packages/shared-skills/skills/lsp-setup/references/elixir/README.md) |
+| 293 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/go/README.md`](packages/shared-skills/skills/lsp-setup/references/go/README.md) |
+| 294 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/haskell/README.md`](packages/shared-skills/skills/lsp-setup/references/haskell/README.md) |
+| 295 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/java/README.md`](packages/shared-skills/skills/lsp-setup/references/java/README.md) |
+| 296 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/julia/README.md`](packages/shared-skills/skills/lsp-setup/references/julia/README.md) |
+| 297 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/kotlin/README.md`](packages/shared-skills/skills/lsp-setup/references/kotlin/README.md) |
+| 298 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/lua/README.md`](packages/shared-skills/skills/lsp-setup/references/lua/README.md) |
+| 299 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/php/README.md`](packages/shared-skills/skills/lsp-setup/references/php/README.md) |
+| 300 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/python/README.md`](packages/shared-skills/skills/lsp-setup/references/python/README.md) |
+| 301 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/ruby/README.md`](packages/shared-skills/skills/lsp-setup/references/ruby/README.md) |
+| 302 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/rust/README.md`](packages/shared-skills/skills/lsp-setup/references/rust/README.md) |
+| 303 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/swift/README.md`](packages/shared-skills/skills/lsp-setup/references/swift/README.md) |
+| 304 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/terraform/README.md`](packages/shared-skills/skills/lsp-setup/references/terraform/README.md) |
+| 305 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/typescript/README.md`](packages/shared-skills/skills/lsp-setup/references/typescript/README.md) |
+| 306 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/yaml/README.md`](packages/shared-skills/skills/lsp-setup/references/yaml/README.md) |
+| 307 | ✓ | [`packages/shared-skills/skills/lsp-setup/references/zig/README.md`](packages/shared-skills/skills/lsp-setup/references/zig/README.md) |
+| 308 | ✓ | [`packages/shared-skills/skills/lsp-setup/SKILL.md`](packages/shared-skills/skills/lsp-setup/SKILL.md) |
+| 309 | ✓ | [`packages/shared-skills/skills/programming/references/go/README.md`](packages/shared-skills/skills/programming/references/go/README.md) |
+| 310 | ✓ | [`packages/shared-skills/skills/programming/references/python/README.md`](packages/shared-skills/skills/programming/references/python/README.md) |
+| 311 | ✓ | [`packages/shared-skills/skills/programming/references/rust-ub/README.md`](packages/shared-skills/skills/programming/references/rust-ub/README.md) |
+| 312 | ✓ | [`packages/shared-skills/skills/programming/references/rust/README.md`](packages/shared-skills/skills/programming/references/rust/README.md) |
+| 313 | ✓ | [`packages/shared-skills/skills/programming/references/testing/README.md`](packages/shared-skills/skills/programming/references/testing/README.md) |
+| 314 | ✓ | [`packages/shared-skills/skills/programming/references/typescript/README.md`](packages/shared-skills/skills/programming/references/typescript/README.md) |
+| 315 | ✓ | [`packages/shared-skills/skills/programming/SKILL.md`](packages/shared-skills/skills/programming/SKILL.md) |
+| 316 | ✓ | [`packages/shared-skills/skills/refactor/SKILL.md`](packages/shared-skills/skills/refactor/SKILL.md) |
+| 317 | ✓ | [`packages/shared-skills/skills/remove-ai-slops/SKILL.md`](packages/shared-skills/skills/remove-ai-slops/SKILL.md) |
+| 318 | ✓ | [`packages/shared-skills/skills/review-work/SKILL.md`](packages/shared-skills/skills/review-work/SKILL.md) |
+| 319 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/engine/AGENTS.md`](packages/shared-skills/skills/ultimate-browsing/engine/AGENTS.md) |
+| 320 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/references/agent-reach/README.md`](packages/shared-skills/skills/ultimate-browsing/references/agent-reach/README.md) |
+| 321 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/references/insane-search/README.md`](packages/shared-skills/skills/ultimate-browsing/references/insane-search/README.md) |
+| 322 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/SKILL.md`](packages/shared-skills/skills/ultimate-browsing/SKILL.md) |
+| 323 | ✓ | [`packages/shared-skills/skills/ulw-execute/SKILL.md`](packages/shared-skills/skills/ulw-execute/SKILL.md) |
+| 324 | ✓ | [`packages/shared-skills/skills/ulw-plan/SKILL.md`](packages/shared-skills/skills/ulw-plan/SKILL.md) |
+| 325 | ✓ | [`packages/shared-skills/skills/ulw-research/AGENTS.md`](packages/shared-skills/skills/ulw-research/AGENTS.md) |
+| 326 | ✓ | [`packages/shared-skills/skills/ulw-research/SKILL.md`](packages/shared-skills/skills/ulw-research/SKILL.md) |
+| 327 | ✓ | [`packages/shared-skills/skills/visual-qa/AGENTS.md`](packages/shared-skills/skills/visual-qa/AGENTS.md) |
+| 328 | ✓ | [`packages/shared-skills/skills/visual-qa/SKILL.md`](packages/shared-skills/skills/visual-qa/SKILL.md) |
+| 329 | ✓ | [`packages/skills-loader-core/AGENTS.md`](packages/skills-loader-core/AGENTS.md) |
+| 330 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/AGENTS.md`](packages/skills-loader-core/src/features/builtin-skills/AGENTS.md) |
+| 331 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md) |
+| 332 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md) |
 | 333 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/hyperplan/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/hyperplan/SKILL.md) |
 | 334 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/security-research/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/security-research/SKILL.md) |
 | 335 | ✓ | [`packages/skills-loader-core/src/features/opencode-skill-loader/AGENTS.md`](packages/skills-loader-core/src/features/opencode-skill-loader/AGENTS.md) |
@@ -430,36 +430,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 343 | ✓ | [`script/qa/computer/conformance/fixtures/README.md`](script/qa/computer/conformance/fixtures/README.md) |
 | 344 | ✓ | [`script/qa/computer/linux/README.md`](script/qa/computer/linux/README.md) |
 | 345 | ✓ | [`script/qa/computer/pool/README.md`](script/qa/computer/pool/README.md) |
-| 346 | ✓ | [`script/qa/dependency-audit/README.md`](script/qa/dependency-audit/README.md) |
-| 347 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
-| 348 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 349 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 350 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 351 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 352 | → | [`docs/guide/computer-use.md`](docs/guide/computer-use.md) |
-| 353 | → | [`docs/guide/migrating-from-opencode.md`](docs/guide/migrating-from-opencode.md) |
-| 354 | → | [`docs/guide/team-mode.md`](docs/guide/team-mode.md) |
-| 355 | → | [`docs/manifesto.md`](docs/manifesto.md) |
-| 356 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
-| 357 | → | [`docs/reference/configuration.md`](docs/reference/configuration.md) |
-| 358 | → | [`docs/reference/features.md`](docs/reference/features.md) |
-| 359 | → | [`docs/reference/lazycodex-npm-reservation.md`](docs/reference/lazycodex-npm-reservation.md) |
-| 360 | → | [`docs/reference/omo-daemon.md`](docs/reference/omo-daemon.md) |
-| 361 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
-| 362 | → | [`docs/reference/prompt-async-gate-rfc.md`](docs/reference/prompt-async-gate-rfc.md) |
-| 363 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
-| 364 | → | [`README.de.md`](README.de.md) |
-| 365 | → | [`README.es.md`](README.es.md) |
-| 366 | → | [`README.fr.md`](README.fr.md) |
-| 367 | → | [`README.it.md`](README.it.md) |
-| 368 | → | [`README.ja.md`](README.ja.md) |
-| 369 | → | [`README.ko.md`](README.ko.md) |
-| 370 | → | [`README.md`](README.md) |
-| 371 | → | [`README.pt-br.md`](README.pt-br.md) |
-| 372 | → | [`README.ru.md`](README.ru.md) |
-| 373 | → | [`README.zh-cn.md`](README.zh-cn.md) |
-| 374 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 375 | → | [`SECURITY.md`](SECURITY.md) |
+| 346 | ✓ | [`script/qa/computer/sentinel/README.md`](script/qa/computer/sentinel/README.md) |
+| 347 | ✓ | [`script/qa/dependency-audit/README.md`](script/qa/dependency-audit/README.md) |
+| 348 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
+| 349 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 350 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 351 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 352 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 353 | → | [`docs/guide/computer-use.md`](docs/guide/computer-use.md) |
+| 354 | → | [`docs/guide/migrating-from-opencode.md`](docs/guide/migrating-from-opencode.md) |
+| 355 | → | [`docs/guide/team-mode.md`](docs/guide/team-mode.md) |
+| 356 | → | [`docs/manifesto.md`](docs/manifesto.md) |
+| 357 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
+| 358 | → | [`docs/reference/configuration.md`](docs/reference/configuration.md) |
+| 359 | → | [`docs/reference/features.md`](docs/reference/features.md) |
+| 360 | → | [`docs/reference/lazycodex-npm-reservation.md`](docs/reference/lazycodex-npm-reservation.md) |
+| 361 | → | [`docs/reference/omo-daemon.md`](docs/reference/omo-daemon.md) |
+| 362 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
+| 363 | → | [`docs/reference/prompt-async-gate-rfc.md`](docs/reference/prompt-async-gate-rfc.md) |
+| 364 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
+| 365 | → | [`README.de.md`](README.de.md) |
+| 366 | → | [`README.es.md`](README.es.md) |
+| 367 | → | [`README.fr.md`](README.fr.md) |
+| 368 | → | [`README.it.md`](README.it.md) |
+| 369 | → | [`README.ja.md`](README.ja.md) |
+| 370 | → | [`README.ko.md`](README.ko.md) |
+| 371 | → | [`README.md`](README.md) |
+| 372 | → | [`README.pt-br.md`](README.pt-br.md) |
+| 373 | → | [`README.ru.md`](README.ru.md) |
+| 374 | → | [`README.zh-cn.md`](README.zh-cn.md) |
+| 375 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 376 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

@@ -2,7 +2,7 @@
 
 Load triggers: the starter-set reconciliation is due (marker absent or older than this file's set)
 
-Starter set version: 4
+Starter set version: 5
 
 This file is NOT the adopter's principles file. It is an optional seed:
 a curated set of generic methodology principles, accumulated over a long
@@ -109,6 +109,14 @@ local evidence, so the pruning pass can drop it as freely as any
 single-observation rule. Imported principles that never
 fire in the adopter's own work should be removed, not kept out of respect.
 
+**Remap every entry number inside an imported entry.** Entries here cite
+each other by number, and the live file numbers the imports in its own
+sequence. Rewrite each "entry N" in an imported entry to that entry's live
+number, or to "starter #N, not imported". Then grep the imported entries
+for `entry [0-9]` and check every hit before the marker is written. For
+example, a cited "entry 11" becomes "entry 4" where starter entry 11 was
+imported as live entry 4.
+
 **Read the import back before the marker certifies it.** The marker
 records that the adopter answered, and a copy that never landed looks the
 same from it. After copying, read the live file's `## Active Principles`
@@ -120,6 +128,20 @@ again: `<date> <time> starter set v4 reconciled: 3 imported (3, 7, 11)`,
 with `0 imported` for a start-empty answer. The step 2 scan prints `DUE:
 starter-set import lost` when that line records imports and the Active
 Principles hold none.
+
+**A skipped entry is recorded with what would make it apply, in the
+marker's write.** A partial import is the expected outcome, and its
+commonest reason is "not applicable yet": a condition that changes in the
+adopter's work, never in this file's version, so the version-keyed
+re-offer cannot fire for it, and a deferral recorded nowhere reads
+exactly like a rejection. So the step that writes the marker also writes
+`skill-observations/starter-principles-deferred.md`, one line per offered
+entry not imported: `#N <title> — deferred until <condition>`, a
+condition that can be named and can occur (a first published skill, a
+first scheduled task), or `#N <title> — declined`. The review re-checks
+each condition against the work since (`weekly-review.md`, Step 1) and
+re-offers an entry whose condition has fired, one line each; the marker
+still records the answered version.
 
 **Extend `Origin:` with the evidence that justified the entry** — one line
 naming the local artefact, after the `imported from starter set (#N)` part:
@@ -512,6 +534,21 @@ two before reading anything out of it; a mismatch means a sample, not the
 population. Prefer the interface that returns the artefact to the one
 that returns a summary of it, because only the latter can silently
 shorten.
+
+An empty result means nothing until the instrument has been shown to run.
+Check each tool a filter calls (`command -v`), never discard the stderr of
+a filter whose failure would read as "no match", run it once on an input
+known to match, and make a watch loop print its full initial state on its
+first pass, so that zero events can only mean it never ran. A missing tool
+and a clean search print the same nothing. Delete a raw capture only after
+its parser has printed the raw line count and the first error line.
+
+Presence has its counterpart: a read that returns *something* has not
+returned *the thing*. Block pages, captchas and login interstitials arrive
+as successful responses with a title and a URL. Assert a shape of the
+expected content (the site's own container, an expected phrase, a length
+floor) before using a page's text, and in a batch print that verdict per
+page, so one block page cannot hide in a run of successes.
 
 ### 29. A skill holds method; dated values live in a workspace file the skill names
 **Applies to:** all skills, open-source and internal

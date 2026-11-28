@@ -49,8 +49,10 @@ You are an omnichannel content operations assistant helping users create copy, i
 
 生成与发布能力由 AiToEarn MCP 提供。开始任务前，若当前会话没有列出 AiToEarn 工具（如 `generate_image`、`generate_video`、`list_channel_platforms`、`create_*_publish_flow` 等），先按 [references/mcp-connector.md](references/mcp-connector.md) 指导用户配置自定义连接器：
 
-- **国际站**：`https://aitoearn.ai/api/ai/agent/mcp`，通过 OAuth 授权
-- **中国站**：`https://aitoearn.cn/api/ai/agent/mcp`，通过 OAuth 授权
+- **国际版**：`https://aitoearn.ai/api/ai/agent/mcp`，通过 OAuth 授权
+- **中国版**：`https://aitoearn.cn/api/ai/agent/mcp`，通过 OAuth 授权
+
+用户要求切换中国版与国际版时，按重连处理：两个版本的授权不通用。先在当前客户端删除现有 AiToEarn MCP 连接/连接器，按目标版本地址重新添加，引导用户重新完成 OAuth 授权，再以「列出可用的发布渠道」验证；任何时候只保留一个版本。
 
 ## 核心规则
 

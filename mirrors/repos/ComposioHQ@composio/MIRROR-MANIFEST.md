@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 80 file(s) materialized.
+Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 82 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 80
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 80 |
+| Files         | 82 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,84 +68,86 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/skills/bug-fixing/references/regression-testing.md`](.agents/skills/bug-fixing/references/regression-testing.md) |
 | 2 | ✓ | [`.agents/skills/bug-fixing/SKILL.md`](.agents/skills/bug-fixing/SKILL.md) |
-| 3 | ✓ | [`.agents/skills/cli-command/references/client-cache-sync.md`](.agents/skills/cli-command/references/client-cache-sync.md) |
-| 4 | ✓ | [`.agents/skills/cli-command/references/command-example.md`](.agents/skills/cli-command/references/command-example.md) |
-| 5 | ✓ | [`.agents/skills/cli-command/references/data-and-lifecycle.md`](.agents/skills/cli-command/references/data-and-lifecycle.md) |
-| 6 | ✓ | [`.agents/skills/cli-command/references/design.md`](.agents/skills/cli-command/references/design.md) |
-| 7 | ✓ | [`.agents/skills/cli-command/references/implementation.md`](.agents/skills/cli-command/references/implementation.md) |
-| 8 | ✓ | [`.agents/skills/cli-command/SKILL.md`](.agents/skills/cli-command/SKILL.md) |
-| 9 | ✓ | [`.agents/skills/cli-e2e/references/docker-cli-e2e.md`](.agents/skills/cli-e2e/references/docker-cli-e2e.md) |
-| 10 | ✓ | [`.agents/skills/cli-e2e/SKILL.md`](.agents/skills/cli-e2e/SKILL.md) |
-| 11 | ✓ | [`.agents/skills/cli-release/references/release-workflow.md`](.agents/skills/cli-release/references/release-workflow.md) |
-| 12 | ✓ | [`.agents/skills/cli-release/SKILL.md`](.agents/skills/cli-release/SKILL.md) |
-| 13 | ✓ | [`.agents/skills/cross-sdk-parity/references/parity-workflow.md`](.agents/skills/cross-sdk-parity/references/parity-workflow.md) |
-| 14 | ✓ | [`.agents/skills/cross-sdk-parity/SKILL.md`](.agents/skills/cross-sdk-parity/SKILL.md) |
-| 15 | ✓ | [`.agents/skills/docs-decisions/references/decision-records.md`](.agents/skills/docs-decisions/references/decision-records.md) |
-| 16 | ✓ | [`.agents/skills/docs-decisions/references/docs-workflow.md`](.agents/skills/docs-decisions/references/docs-workflow.md) |
-| 17 | ✓ | [`.agents/skills/docs-decisions/SKILL.md`](.agents/skills/docs-decisions/SKILL.md) |
-| 18 | ✓ | [`.agents/skills/docs-page-rewrite/references/reference-page.md`](.agents/skills/docs-page-rewrite/references/reference-page.md) |
-| 19 | ✓ | [`.agents/skills/docs-page-rewrite/SKILL.md`](.agents/skills/docs-page-rewrite/SKILL.md) |
-| 20 | ✓ | [`.agents/skills/effect-v4/references/cli-surface.md`](.agents/skills/effect-v4/references/cli-surface.md) |
-| 21 | ✓ | [`.agents/skills/effect-v4/references/core-patterns.md`](.agents/skills/effect-v4/references/core-patterns.md) |
-| 22 | ✓ | [`.agents/skills/effect-v4/references/upgrade-workflow.md`](.agents/skills/effect-v4/references/upgrade-workflow.md) |
-| 23 | ✓ | [`.agents/skills/effect-v4/scripts/check-examples.mjs`](.agents/skills/effect-v4/scripts/check-examples.mjs) |
-| 24 | ✓ | [`.agents/skills/effect-v4/SKILL.md`](.agents/skills/effect-v4/SKILL.md) |
-| 25 | ✓ | [`.agents/skills/effect-v4/versions.json`](.agents/skills/effect-v4/versions.json) |
-| 26 | ✓ | [`.agents/skills/eve/references/source-of-truth.md`](.agents/skills/eve/references/source-of-truth.md) |
-| 27 | ✓ | [`.agents/skills/eve/SKILL.md`](.agents/skills/eve/SKILL.md) |
-| 28 | ✓ | [`.agents/skills/good-docs-audit/references/audit-process.md`](.agents/skills/good-docs-audit/references/audit-process.md) |
-| 29 | ✓ | [`.agents/skills/good-docs-audit/SKILL.md`](.agents/skills/good-docs-audit/SKILL.md) |
-| 30 | ✓ | [`.agents/skills/good-docs-writing/references/style-guide.md`](.agents/skills/good-docs-writing/references/style-guide.md) |
-| 31 | ✓ | [`.agents/skills/good-docs-writing/SKILL.md`](.agents/skills/good-docs-writing/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/python-providers/references/provider-workflow.md`](.agents/skills/python-providers/references/provider-workflow.md) |
-| 33 | ✓ | [`.agents/skills/python-providers/SKILL.md`](.agents/skills/python-providers/SKILL.md) |
-| 34 | ✓ | [`.agents/skills/python-release/references/release-workflow.md`](.agents/skills/python-release/references/release-workflow.md) |
-| 35 | ✓ | [`.agents/skills/python-release/SKILL.md`](.agents/skills/python-release/SKILL.md) |
-| 36 | ✓ | [`.agents/skills/python-sdk/references/sdk-layout.md`](.agents/skills/python-sdk/references/sdk-layout.md) |
-| 37 | ✓ | [`.agents/skills/python-sdk/SKILL.md`](.agents/skills/python-sdk/SKILL.md) |
-| 38 | ✓ | [`.agents/skills/python-testing/references/nox-make.md`](.agents/skills/python-testing/references/nox-make.md) |
-| 39 | ✓ | [`.agents/skills/python-testing/SKILL.md`](.agents/skills/python-testing/SKILL.md) |
-| 40 | ✓ | [`.agents/skills/repo-guidance/references/repository-workflow.md`](.agents/skills/repo-guidance/references/repository-workflow.md) |
-| 41 | ✓ | [`.agents/skills/repo-guidance/SKILL.md`](.agents/skills/repo-guidance/SKILL.md) |
-| 42 | ✓ | [`.agents/skills/skill-maintenance/references/skill-format.md`](.agents/skills/skill-maintenance/references/skill-format.md) |
-| 43 | ✓ | [`.agents/skills/skill-maintenance/SKILL.md`](.agents/skills/skill-maintenance/SKILL.md) |
-| 44 | ✓ | [`.agents/skills/typescript-providers/references/provider-workflow.md`](.agents/skills/typescript-providers/references/provider-workflow.md) |
-| 45 | ✓ | [`.agents/skills/typescript-providers/SKILL.md`](.agents/skills/typescript-providers/SKILL.md) |
-| 46 | ✓ | [`.agents/skills/typescript-sdk/references/core-sdk.md`](.agents/skills/typescript-sdk/references/core-sdk.md) |
-| 47 | ✓ | [`.agents/skills/typescript-sdk/SKILL.md`](.agents/skills/typescript-sdk/SKILL.md) |
-| 48 | ✓ | [`.agents/skills/typescript-testing/references/effect-v4-cli.md`](.agents/skills/typescript-testing/references/effect-v4-cli.md) |
-| 49 | ✓ | [`.agents/skills/typescript-testing/references/test-commands.md`](.agents/skills/typescript-testing/references/test-commands.md) |
-| 50 | ✓ | [`.agents/skills/typescript-testing/SKILL.md`](.agents/skills/typescript-testing/SKILL.md) |
-| 51 | ✓ | [`.agents/skills/verify-change/references/verification-map.md`](.agents/skills/verify-change/references/verification-map.md) |
-| 52 | ✓ | [`.agents/skills/verify-change/SKILL.md`](.agents/skills/verify-change/SKILL.md) |
-| 53 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 54 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 55 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 56 | ✓ | [`docs/app/llms.txt/route.ts`](docs/app/llms.txt/route.ts) |
-| 57 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
-| 58 | ✓ | [`docs/content/toolkits/faq/gemini.md`](docs/content/toolkits/faq/gemini.md) |
-| 59 | ✓ | [`python/AGENTS.md`](python/AGENTS.md) |
-| 60 | ✓ | [`python/providers/AGENTS.md`](python/providers/AGENTS.md) |
-| 61 | ✓ | [`skills/composio/references/errors.md`](skills/composio/references/errors.md) |
-| 62 | ✓ | [`skills/composio/references/for-you.md`](skills/composio/references/for-you.md) |
-| 63 | ✓ | [`skills/composio/references/platform.md`](skills/composio/references/platform.md) |
-| 64 | ✓ | [`skills/composio/SKILL.md`](skills/composio/SKILL.md) |
-| 65 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
-| 66 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
-| 67 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
-| 68 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
-| 69 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
-| 70 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
-| 71 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
-| 72 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
-| 73 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 74 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
-| 75 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 76 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
-| 77 | → | [`GLOSSARY.md`](GLOSSARY.md) |
-| 78 | → | [`python/docs/release.md`](python/docs/release.md) |
-| 79 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
-| 80 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
+| 3 | ✓ | [`.agents/skills/cli-binary-size/references/experiments.md`](.agents/skills/cli-binary-size/references/experiments.md) |
+| 4 | ✓ | [`.agents/skills/cli-binary-size/SKILL.md`](.agents/skills/cli-binary-size/SKILL.md) |
+| 5 | ✓ | [`.agents/skills/cli-command/references/client-cache-sync.md`](.agents/skills/cli-command/references/client-cache-sync.md) |
+| 6 | ✓ | [`.agents/skills/cli-command/references/command-example.md`](.agents/skills/cli-command/references/command-example.md) |
+| 7 | ✓ | [`.agents/skills/cli-command/references/data-and-lifecycle.md`](.agents/skills/cli-command/references/data-and-lifecycle.md) |
+| 8 | ✓ | [`.agents/skills/cli-command/references/design.md`](.agents/skills/cli-command/references/design.md) |
+| 9 | ✓ | [`.agents/skills/cli-command/references/implementation.md`](.agents/skills/cli-command/references/implementation.md) |
+| 10 | ✓ | [`.agents/skills/cli-command/SKILL.md`](.agents/skills/cli-command/SKILL.md) |
+| 11 | ✓ | [`.agents/skills/cli-e2e/references/docker-cli-e2e.md`](.agents/skills/cli-e2e/references/docker-cli-e2e.md) |
+| 12 | ✓ | [`.agents/skills/cli-e2e/SKILL.md`](.agents/skills/cli-e2e/SKILL.md) |
+| 13 | ✓ | [`.agents/skills/cli-release/references/release-workflow.md`](.agents/skills/cli-release/references/release-workflow.md) |
+| 14 | ✓ | [`.agents/skills/cli-release/SKILL.md`](.agents/skills/cli-release/SKILL.md) |
+| 15 | ✓ | [`.agents/skills/cross-sdk-parity/references/parity-workflow.md`](.agents/skills/cross-sdk-parity/references/parity-workflow.md) |
+| 16 | ✓ | [`.agents/skills/cross-sdk-parity/SKILL.md`](.agents/skills/cross-sdk-parity/SKILL.md) |
+| 17 | ✓ | [`.agents/skills/docs-decisions/references/decision-records.md`](.agents/skills/docs-decisions/references/decision-records.md) |
+| 18 | ✓ | [`.agents/skills/docs-decisions/references/docs-workflow.md`](.agents/skills/docs-decisions/references/docs-workflow.md) |
+| 19 | ✓ | [`.agents/skills/docs-decisions/SKILL.md`](.agents/skills/docs-decisions/SKILL.md) |
+| 20 | ✓ | [`.agents/skills/docs-page-rewrite/references/reference-page.md`](.agents/skills/docs-page-rewrite/references/reference-page.md) |
+| 21 | ✓ | [`.agents/skills/docs-page-rewrite/SKILL.md`](.agents/skills/docs-page-rewrite/SKILL.md) |
+| 22 | ✓ | [`.agents/skills/effect-v4/references/cli-surface.md`](.agents/skills/effect-v4/references/cli-surface.md) |
+| 23 | ✓ | [`.agents/skills/effect-v4/references/core-patterns.md`](.agents/skills/effect-v4/references/core-patterns.md) |
+| 24 | ✓ | [`.agents/skills/effect-v4/references/upgrade-workflow.md`](.agents/skills/effect-v4/references/upgrade-workflow.md) |
+| 25 | ✓ | [`.agents/skills/effect-v4/scripts/check-examples.mjs`](.agents/skills/effect-v4/scripts/check-examples.mjs) |
+| 26 | ✓ | [`.agents/skills/effect-v4/SKILL.md`](.agents/skills/effect-v4/SKILL.md) |
+| 27 | ✓ | [`.agents/skills/effect-v4/versions.json`](.agents/skills/effect-v4/versions.json) |
+| 28 | ✓ | [`.agents/skills/eve/references/source-of-truth.md`](.agents/skills/eve/references/source-of-truth.md) |
+| 29 | ✓ | [`.agents/skills/eve/SKILL.md`](.agents/skills/eve/SKILL.md) |
+| 30 | ✓ | [`.agents/skills/good-docs-audit/references/audit-process.md`](.agents/skills/good-docs-audit/references/audit-process.md) |
+| 31 | ✓ | [`.agents/skills/good-docs-audit/SKILL.md`](.agents/skills/good-docs-audit/SKILL.md) |
+| 32 | ✓ | [`.agents/skills/good-docs-writing/references/style-guide.md`](.agents/skills/good-docs-writing/references/style-guide.md) |
+| 33 | ✓ | [`.agents/skills/good-docs-writing/SKILL.md`](.agents/skills/good-docs-writing/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/python-providers/references/provider-workflow.md`](.agents/skills/python-providers/references/provider-workflow.md) |
+| 35 | ✓ | [`.agents/skills/python-providers/SKILL.md`](.agents/skills/python-providers/SKILL.md) |
+| 36 | ✓ | [`.agents/skills/python-release/references/release-workflow.md`](.agents/skills/python-release/references/release-workflow.md) |
+| 37 | ✓ | [`.agents/skills/python-release/SKILL.md`](.agents/skills/python-release/SKILL.md) |
+| 38 | ✓ | [`.agents/skills/python-sdk/references/sdk-layout.md`](.agents/skills/python-sdk/references/sdk-layout.md) |
+| 39 | ✓ | [`.agents/skills/python-sdk/SKILL.md`](.agents/skills/python-sdk/SKILL.md) |
+| 40 | ✓ | [`.agents/skills/python-testing/references/nox-make.md`](.agents/skills/python-testing/references/nox-make.md) |
+| 41 | ✓ | [`.agents/skills/python-testing/SKILL.md`](.agents/skills/python-testing/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/repo-guidance/references/repository-workflow.md`](.agents/skills/repo-guidance/references/repository-workflow.md) |
+| 43 | ✓ | [`.agents/skills/repo-guidance/SKILL.md`](.agents/skills/repo-guidance/SKILL.md) |
+| 44 | ✓ | [`.agents/skills/skill-maintenance/references/skill-format.md`](.agents/skills/skill-maintenance/references/skill-format.md) |
+| 45 | ✓ | [`.agents/skills/skill-maintenance/SKILL.md`](.agents/skills/skill-maintenance/SKILL.md) |
+| 46 | ✓ | [`.agents/skills/typescript-providers/references/provider-workflow.md`](.agents/skills/typescript-providers/references/provider-workflow.md) |
+| 47 | ✓ | [`.agents/skills/typescript-providers/SKILL.md`](.agents/skills/typescript-providers/SKILL.md) |
+| 48 | ✓ | [`.agents/skills/typescript-sdk/references/core-sdk.md`](.agents/skills/typescript-sdk/references/core-sdk.md) |
+| 49 | ✓ | [`.agents/skills/typescript-sdk/SKILL.md`](.agents/skills/typescript-sdk/SKILL.md) |
+| 50 | ✓ | [`.agents/skills/typescript-testing/references/effect-v4-cli.md`](.agents/skills/typescript-testing/references/effect-v4-cli.md) |
+| 51 | ✓ | [`.agents/skills/typescript-testing/references/test-commands.md`](.agents/skills/typescript-testing/references/test-commands.md) |
+| 52 | ✓ | [`.agents/skills/typescript-testing/SKILL.md`](.agents/skills/typescript-testing/SKILL.md) |
+| 53 | ✓ | [`.agents/skills/verify-change/references/verification-map.md`](.agents/skills/verify-change/references/verification-map.md) |
+| 54 | ✓ | [`.agents/skills/verify-change/SKILL.md`](.agents/skills/verify-change/SKILL.md) |
+| 55 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 56 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 57 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 58 | ✓ | [`docs/app/llms.txt/route.ts`](docs/app/llms.txt/route.ts) |
+| 59 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
+| 60 | ✓ | [`docs/content/toolkits/faq/gemini.md`](docs/content/toolkits/faq/gemini.md) |
+| 61 | ✓ | [`python/AGENTS.md`](python/AGENTS.md) |
+| 62 | ✓ | [`python/providers/AGENTS.md`](python/providers/AGENTS.md) |
+| 63 | ✓ | [`skills/composio/references/errors.md`](skills/composio/references/errors.md) |
+| 64 | ✓ | [`skills/composio/references/for-you.md`](skills/composio/references/for-you.md) |
+| 65 | ✓ | [`skills/composio/references/platform.md`](skills/composio/references/platform.md) |
+| 66 | ✓ | [`skills/composio/SKILL.md`](skills/composio/SKILL.md) |
+| 67 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
+| 68 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
+| 69 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
+| 70 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
+| 71 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
+| 72 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
+| 73 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
+| 74 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
+| 75 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 76 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
+| 77 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 78 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| 79 | → | [`GLOSSARY.md`](GLOSSARY.md) |
+| 80 | → | [`python/docs/release.md`](python/docs/release.md) |
+| 81 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
+| 82 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
 
 ---
 

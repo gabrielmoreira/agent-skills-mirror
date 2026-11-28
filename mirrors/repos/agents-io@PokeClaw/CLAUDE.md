@@ -120,3 +120,156 @@ Every code path must be traceable through logcat alone. If a bug happens and the
 ### The rule
 
 When reading logcat for any user flow, you should be able to reconstruct exactly what happened, what decisions were made, and where it went wrong — without reading the source code. One session of `adb logcat --pid=$(pidof io.agents.pokeclaw)` should tell the full story.
+
+---8<--- (由 ~/.claude/rules 搬入 2026-08-21) ---8<---
+
+# Android Dev Workflow — Token-Efficient Mobile Development
+
+## The Problem
+
+Building, installing, and screenshotting Android apps is expensive in tokens. The biggest waste comes from:
+
+1. **One-change-per-cycle**: editing one thing → build → install → screenshot → read image → repeat. Each cycle costs ~2000 tokens minimum (build output + screenshot read). Batching 5 changes saves ~8000 tokens.
+2. **Re-reading files already in context**: Reading SettingsActivity.kt when the summary already has its full content.
+3. **SDK/build errors from not checking setup first**: Missing local.properties, wrong SDK path — wasted build cycles.
+4. **Trial-and-error tap coordinates**: Screenshots + uiautomator dumps to find buttons.
+5. **Running background tasks then polling**: Using `run_in_background` then checking output wastes a turn.
+
+## The Workflow
+
+### Phase 1: Collect ALL changes first (NO builds)
+
+- Read all files you need to edit (if not already in context)
+- Make ALL code edits in sequence — no builds between edits
+- If user sends multiple feedback items, batch them ALL before building
+
+### Phase 2: Pre-flight check (1 command)
+
+Before first build in a session:
+```bash
+# Verify SDK, device, and app package in one command
+ls local.properties 2>/dev/null || echo "NEED_SDK"; adb devices -l 2>/dev/null | grep device; adb shell pm list packages | grep pokeclaw
+```
+
+### Phase 3: Build once
+
+```bash
+./gradlew assembleDebug 2>&1 | tail -5
+```
+- Only read last 5 lines — SUCCESS or the error
+- If error, fix and rebuild (still only tail -5)
+
+### Phase 4: Install + multi-screenshot in ONE command chain
+
+```bash
+APK=$(find app/build/outputs/apk/debug/ -name "*.apk" | head -1) && \
+adb install -r "$APK" && sleep 1 && \
+adb shell am start -n io.agents.pokeclaw/com.apk.claw.android.ui.splash.SplashActivity && sleep 3 && \
+adb shell screencap -p /sdcard/s1.png && \
+adb shell input tap <SETTINGS_X> <SETTINGS_Y> && sleep 2 && \
+adb shell screencap -p /sdcard/s2.png && \
+adb pull /sdcard/s1.png /tmp/s1.png && \
+adb pull /sdcard/s2.png /tmp/s2.png
+```
+
+- Chain everything. Don't split into 5 separate Bash calls.
+- Known coordinates: Settings gear = (1003, 191), Menu hamburger = (77, 191)
+
+### Phase 5: Read screenshots in parallel
+
+Read both /tmp/s1.png and /tmp/s2.png in one message with parallel Read calls.
+
+## Rules
+
+- **NEVER build after a single edit**. Collect all edits first.
+- **NEVER re-read a file that's already in context** from the current session or summary.
+- **NEVER use `run_in_background` for adb/gradle** — just run it foreground and read the tail.
+- **NEVER use `adb shell screencap` or read screenshot PNGs for QA**. Screenshots cost ~10K tokens each and bloat the session. Use uiautomator2 `d(text=...).exists()`, `d(resourceId=...).info`, `dump_hierarchy()`, or `adb logcat` to verify UI state instead. The ONLY exception is if the user explicitly asks to see a screenshot.
+- **Cache tap coordinates** in this rule after discovering them via uiautomator.
+- **Max 2 build cycles per user request**. If it takes more, something is wrong — stop and think.
+
+## Known App Coordinates (1080px width device)
+
+- Settings gear icon: (1003, 191)
+- Menu hamburger: (77, 191) 
+- New chat pencil: (871, 191)
+- Message input field: (480, 2130)
+- Send button: (1003, 2136)
+- Rocket button: (882, 2136)
+
+# Android Error Handling — Mandatory Best Practices
+
+Every piece of Android code MUST follow these rules. No exceptions. No laziness.
+
+## Rules
+
+1. **Every network call** — try-catch with timeout, retry logic, user-visible error message
+2. **Every file operation** — check exists, check permissions, catch IOException
+3. **Every model load** — catch all exceptions, show status to user, graceful fallback
+4. **Every intent/activity launch** — catch ActivityNotFoundException
+5. **Every JSON parse** — catch JSONException, log the raw input for debugging
+6. **Every SharedPreferences/MMKV write** — verify write succeeded
+7. **Every Accessibility Service call** — null check on rootInActiveWindow, catch DeadObjectException
+
+## Pattern
+
+```kotlin
+try {
+    // happy path
+} catch (e: SpecificException) {
+    XLog.e(TAG, "What failed and why", e)
+    runOnUiThread { showUserError("Human readable message") }
+    // graceful fallback
+}
+```
+
+## Never Do
+
+- `catch (_: Exception) {}` with empty body — ALWAYS log
+- Silent failures — user MUST know something went wrong
+- `!!` on nullable values — use `?.let {}` or explicit null check with error message
+- Assume network is available — always handle offline
+- Assume model file exists — always check before loading
+
+
+---
+
+## 由 Claude memory 搬入（2026-08-21）— `rule_android_qa_uiautomator2.md`
+
+原本每個 session 都載入。呢啲係 project-specific，cd 入呢個 repo 先 load。
+
+---
+name: Android QA must use uiautomator2 not raw adb input
+description: For any Android UI QA work via ADB, default to uiautomator2 Python library. Raw `adb shell input tap` and `adb shell input text` fail in predictable ways (IME-occluded taps, long-string truncation, special-char mangling)
+type: feedback
+originSessionId: 36074db4-c565-46db-84ff-1912e5b94138
+---
+For any Android UI QA work via ADB, default to **`uiautomator2`** (Python library) — not raw `adb shell input tap` / `adb shell input text`.
+
+**Why:** Raw `adb shell input` fails in three predictable ways that block real-world QA:
+
+1. **Long-string truncation** — `adb shell input text "$LONG_API_KEY"` drops bytes for anything over ~100 chars. 164-char `sk-proj-...` OpenAI keys arrive corrupted. uiautomator2 `d(...).set_text()` uses `AccessibilityNodeInfo.ACTION_SET_TEXT` and writes the full string directly to the node.
+2. **IME-occluded taps** — once the keyboard is shown (auto-shown when EditText is focused), tapping coordinates in the bottom half of the screen hits keyboard keys instead of the underlying UI. uiautomator2 selector clicks resolve by node bounds at current layout state.
+3. **Special-char mangling** — `&`, `'`, spaces, quotes need escape gymnastics with `adb input text`; uiautomator2 `set_text` passes the string cleanly.
+
+**How to apply:**
+- Setup: `pip install uiautomator2` + `python -m uiautomator2 init` (installs AdbKeyboard companion on device, one-time)
+- Connect: `d = u2.connect()` (auto-picks ADB device)
+- Text input: `d(className='android.widget.EditText').set_text(s)` — never use `adb shell input text` for EditText
+- Click: `d(description='Send').click()` — better than coordinate tap (still tap-based under the hood but at current node bounds)
+- Dump: `d.dump_hierarchy()` — replace `adb shell uiautomator dump`
+
+**Caveats:**
+- `d.click(x, y)` is still a coordinate tap with the same IME-occlusion problem
+- `set_text` may still trigger IME visibility on focus — after typing, layout reflows and cached coords go stale; always re-dump before next tap
+- Release builds disable `run-as` and `XLog.i/d` to logcat — uiautomator2 doesn't help with those; use AppLogStore + debug-report.zip via UI share intent, or switch to debug build for log-trace QA
+
+**Full playbook with traps + patterns:** `~/MyGithub/agentic-journal/projects/3-ship/playbooks/android-qa-uiautomator2-playbook.md`
+
+**Project-specific playbook for PokeClaw:** `~/MyGithub/PokeClaw/docs/AI_AGENT_PLAYBOOK.md`
+
+**Verified usage:** 2026-05-26 PokeClaw QA — configured Groq Cloud LLM end-to-end via Custom-provider tab (3 EditText fields + Save & Activate button) on signed-release APK. Same flow had failed repeatedly with raw `adb input text` (164-char key truncated, Send FAB tap missed because keyboard occluded the y-coord).
+
+## AI_INDEX.md
+
+`AI_INDEX.md` is a navigation map only (where to look, never conclusions). Format and limits: `~/.claude/reference/ai-index-format.md`.

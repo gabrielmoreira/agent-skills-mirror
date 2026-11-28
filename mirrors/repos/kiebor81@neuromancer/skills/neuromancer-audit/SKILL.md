@@ -1,0 +1,12 @@
+---
+name: neuromancer-audit
+description: Use to assess current architecture and control conformance for a governed repository or deployment. Report drift, evidence gaps, coverage, and effective exceptions independently of change closure.
+---
+# neuromancer-audit
+
+Read [the doctrine](references/doctrine.md) before acting. Use the project's audit format or [the audit record](references/audit-record.md) for a scoped, point-in-time assessment.
+
+1. Establish the requested system boundary, environments, as-of time, applicable approved contract and controls, and authorized evidence sources. Identify the relevant repository and artifact revisions, CI policy, and observed deployment configuration. Where approved intent is missing, report the governance gap and route it to `neuromancer-adopt`.
+2. Compare approved rules with effective controls across the requested scope. Account for all applicable mandatory gates and explain which representative paths, controls, and environments you sampled, why, and what remains uncovered. Use authorized read-only evidence and safe isolated checks. Reuse evidence checks from [shared verification guidance](../neuromancer-review/references/verification.md) and specialist evidence from `neuromancer-recognize-patterns` and `neuromancer-document` where relevant. Report missing or stale proof as unverified and record the implication for any applicable closure gate.
+3. Reconcile governing records and effective controls in both directions. Check legacy allowances and exceptions against their actual targets, independent approval, expiry or review-by terms, and any required compensating evidence. Identify missing controls, unused allowances, and effective exemptions whose records are absent or inactive. Use `neuromancer-assure-ai` for applicable deployed AI evidence.
+4. Report demonstrated conformance, observed drift, and unverified evidence at the scope each supports. Link each finding to its rule, observation, revision or configuration, consequence, and accountable owner when known. Recommend handoffs to `neuromancer-design` or `neuromancer-threat-model` for design decisions, `neuromancer-enforce` for approved control fixes, and `neuromancer-evolve` for recurring drift. Use `neuromancer-code-hygiene` as the follow-up for maintainability concerns. Keep the assessed system and governance records read-only. Save a separate audit report when the request authorizes that artifact.

@@ -1,7 +1,7 @@
 # Facet: Workspace Map & Engineering Invariants
 
 ## 1. Repository Map (Progressive Disclosure)
-* **Control Plane & Hooks:** `.github/hooks/scripts/pipeline_guards.py` (FSM gates, SHA-256 seals, `<workspace_map>` injection, local & global validation).
+* **Control Plane & Hooks:** `.github/hooks/scripts/pipeline_guards.py` and `.github/hooks/scripts/facet_guards/` (9-layer acyclic FSM gates, SHA-256 seals, `<workspace_map>` injection, local & global validation).
 * **Agents & Skills:** `.github/agents/*.agent.md` (personas) and `.github/skills/*/` (schemas, templates, `prepare_visual_sources.py`, `code_patch.py`).
 * **Inputs & Outputs:** `research/` (read-only user inputs); workspace root (active cycle drafts); `specs/<concept_slug>/` (sealed `PROVENANCE.json` archives — root stays clean after Stage 5).
 

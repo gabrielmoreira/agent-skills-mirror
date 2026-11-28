@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `LLM-Coding/Semantic-Anchors` — 26 default patterns, 0 followed patterns, 48 file(s) materialized.
+Mirror of `LLM-Coding/Semantic-Anchors` — 26 default patterns, 0 followed patterns, 47 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `LLM-Coding/Semantic-Anchors` — 26 default patterns, 0 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 48 |
+| Files         | 47 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -106,7 +106,6 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 45 | ✓ | [`skill/socratic-code-theory-recovery/references/nygard-adrs.md`](skill/socratic-code-theory-recovery/references/nygard-adrs.md) |
 | 46 | ✓ | [`skill/socratic-code-theory-recovery/references/output-schema.md`](skill/socratic-code-theory-recovery/references/output-schema.md) |
 | 47 | ✓ | [`skill/socratic-code-theory-recovery/SKILL.md`](skill/socratic-code-theory-recovery/SKILL.md) |
-| 48 | ✓ | [`website/public/llms.txt`](website/public/llms.txt) |
 
 ---
 

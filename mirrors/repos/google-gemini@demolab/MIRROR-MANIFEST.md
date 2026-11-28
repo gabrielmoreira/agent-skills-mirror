@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,7 +60,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`skills/gemini-frontend-design/SKILL.md`](skills/gemini-frontend-design/SKILL.md) |
+| 2 | ✓ | [`skills/deep-research/SKILL.md`](skills/deep-research/SKILL.md) |
+| 3 | ✓ | [`skills/gemini-frontend-design/SKILL.md`](skills/gemini-frontend-design/SKILL.md) |
 
 ---
 

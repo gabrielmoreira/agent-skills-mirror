@@ -1,0 +1,12 @@
+---
+name: neuromancer-design-ai-controls
+description: Use to design controls for AI features with sensitive inputs, retrieval, persistent memory, tool access, or runtime policy obligations. Map data and authority boundaries to enforcement points and evidence.
+---
+# neuromancer-design-ai-controls
+
+Read [the doctrine](references/doctrine.md) before acting. Read the applicable contract, data and policy records, and any agency envelope. Use [the control record](references/control-record.md) to capture proposals in existing architecture and policy records.
+
+1. Trace where inputs originate, what enters model context, what outputs consumers receive, and which routines can change state. Include relevant external providers, identities, stores, and tools. Identify trust boundaries and plausible failures such as instruction misuse from untrusted content, excessive access, unintended side effects, or leakage.
+2. Define controls where access or effects occur. For retrieval, specify approved sources, access filtering in the caller's scope, provenance, and freshness. For data sent to a model, returned to users or integrations, or captured as telemetry, verify the authorized destination and scope and apply applicable minimization and redaction. For persistent data, specify isolation, retention, and deletion. Before a tool call can produce an effect, validate arguments and check current permissions, applicable policy, and any required approval for the identity, action, target, and environment. Refuse or escalate when those checks fail. Treat untrusted inputs, retrieved content, and model outputs as data at those boundaries.
+3. When policy governs behavior, link each rule to its source, version, owner, effective date and scope, and interpretation authority. Specify which decisions are deterministic and which require approved human judgment. Define how missing, stale, or conflicting policy evidence leads to refusal, escalation, or another approved fallback. Record enforcement and override evidence with sensitive content minimized.
+4. Record control owners, verification methods, limits, and any pending decisions. Keep proposed controls identifiable. Link behavioral acceptance criteria to scenarios in `neuromancer-assure-ai`. Send approved control rules to `neuromancer-enforce` for repeatable checks and link their results to the same evaluation evidence. Use `neuromancer-design` and `neuromancer-document` to update affected architecture decisions and views. Preserve existing security, privacy, and policy approval ownership.

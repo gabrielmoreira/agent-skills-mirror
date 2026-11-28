@@ -16,6 +16,7 @@ every type, with each type's own editor and comments inside. `/open-artifact sli
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifact sidebar page, comment cards, `/open-artifact` | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
 | [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifact` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`omp/`](omp/README.md) | OMP (`omp` CLI) | native tools, skill, system prompt, `/open-artifact` | right away: the owner's words as a user message (a new turn when OMP is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
+| [`hermes/`](hermes/README.md) | Hermes Agent (CLI and gateway) | native tools, skill | in the gateway, right away: the owner's words as a new turn of the session that owns the artifact; anyone else's wait for its next turn, where the model reads them as data (a full adapter over `open-artifact harness --stdio`, L3) |
 | [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a card | in the next tool result, or when the person presses "Send comments to ChatGPT" on the card |
 | [`../skills/open-artifact/`](../skills/open-artifact/SKILL.md) | any other agent that reads skills | the command line | in the result of any call, or by `wait` |
 
@@ -25,7 +26,8 @@ wait for them (`ArtifactComments {action: "wait"}`).
 Comments go to the session that owns the artifact. One the person made on the home page or opened from a folder has
 no owner session: what is sent from it waits, and goes once to the session that becomes its owner, by `adopt`, by
 writing it through the tools, or because the person picked that session in the page's Ask pane (which lists the
-sessions online now; with none, it offers a prompt to paste into one).
+sessions online now; with none, it offers a prompt to paste into one). A comment that names the agent with `@` is sent
+the same way as **Send to agent**.
 
 `/open-artifact new-type` asks the agent to make a type of its own rather than an artifact, with the skill's
 `reference/new-type.md` and the `open-artifact types new | check | from | list | pack` commands
@@ -43,6 +45,10 @@ in the agent app's built-in browser (Codex, Cursor, Claude, Antigravity, VS Code
 `view_url`. The daemon opens the computer's browser only when the agent asks it to (`Artifact {action: "open"}`), which
 it does when it has no browser of its own. When the person has turned on "Open agents' artifacts in this app" in Open
 Artifact Desktop (off by default), that browser step goes to the app instead (`opened_in: "desktop"`).
+
+On a Gemini model (Antigravity), design work pairs well with Google's `gemini-frontend-design` skill. No plugin
+here ships it: [the Antigravity guide](antigravity/README.md#recommended-with-gemini-models-gemini-frontend-design)
+has the link and how to install it.
 
 Building your own agent app rather than using one of these? Read
 [Integrating Open Artifact into an agent product](../docs/integrating.md): the same tools, pages in your UI, and
@@ -78,6 +84,12 @@ both are loaded as TypeScript as they are. OMP scans the `skills/` folder of an 
 `omp-open-artifact` carries the skill there (rendered for OMP; an installed copy rewrites it with the installed types once its
 daemon answers). OMP 19.2.1's marketplace installer refuses npm sources, so there is no OMP catalog in `dist/plugins`:
 install `omp-open-artifact` from npm directly (`omp plugin install npm:omp-open-artifact`).
+
+`hermes/` is a Hermes Agent plugin in Python (standard library only) that runs `open-artifact harness --stdio`.
+Hermes loads it from `~/.hermes/plugins/open-artifact` as it is: there is nothing to build, and it is copied into
+`dist/plugins/hermes/` with the skill like the other folders. It runs the runtime that skill carries
+(`skills/open-artifact/scripts/open-artifact.mjs`, with the `node` on the PATH), and the `open-artifact` on the PATH
+when the folder has none (a source checkout).
 
 ## Use a server instead of this computer
 

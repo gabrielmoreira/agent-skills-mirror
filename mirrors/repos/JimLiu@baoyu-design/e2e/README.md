@@ -95,11 +95,18 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
   - a board that throws shows its error, and "Ask agent to fix" sends it (`wait` receives the title and the error);
   - "1 error" at the top right lists the artboards with errors and its "Ask agent to fix" sends them all; closing an artboard's error notice leaves a mark in its name strip that brings it back;
   - a pasted image is uploaded and becomes an image note in `canvas.json`;
+  - a note's strip styles it: a sticky's size preset (written by name), ink (`color`), Bold and paper (`fill`), a rectangle's fill and a line's dash each land in `canvas.json`; a sticky being typed shows the typing strip, whose Bold marks the selected words in the draft without ending the typing, and Escape writes the draft and takes the strip away; a title being typed has no strip; on a read-only canvas (a viewer's or a commenter's link) a selected note shows no strip;
   - PNG and PDF exports draw an artboard in the web font its own `@font-face` loads, a Flow artboard's paper pages too;
+  - with WebGL, live artboards stay visible throughout zoom gestures, and the overview stays stable around 30 % until zoom reaches 32 %;
+  - in WebGL and DOM, artboard titles, controls, and size labels keep their CSS dimensions as the board and its grid move through each zoom frame, and the title still selects, moves and renames the board;
+  - Rename in a selected artboard's right-click menu, with its title zoomed off screen: the canvas slides the title back into view at the same zoom, its name field takes focus, and Enter saves the new name to `canvas.json`;
   - zoomed out below 30 %, an artboard shows a snapshot at its own size and in its web font, and zooming back in shows the same frame without booting it again;
   - a snapshot of an artboard set in a big CJK web font carries a subset of the font that still draws the artboard's ideographs;
   - Pages → Add page writes the page to `canvas.json`;
-  - an unreadable `canvas.json` shows the banner, and the file is left unchanged.
+  - a rectangle dragged on an artboard is written into its page with its `width` and `height` once each (the dragged size replaces the template's 120 px). Before, the style named both twice, so a later Width edit in the panel changed the first, hidden one and the box kept its drawn size;
+  - a right-button drag that starts on an element of the artboard pans the canvas by the distance dragged, keeps the selection where it was, and opens no menu; a right-click without travel still opens the menu;
+  - an unreadable `canvas.json` shows the banner, and the file is left unchanged;
+  - a box placed with `left: 50%; top: 2rem` and dragged 60 × 30 px is saved at its drawn place plus the drag (`left` about 440 px plus the drag at the canvas's zoom). Before, the move read `50%` as 50 px and `2rem` as 2 px, so the first step threw the box across the artboard.
 
 **Design system only** (`design-system.test.mjs`)
 
@@ -133,6 +140,59 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 
 - The slide's `<svg>` holds `<style><img src="x" onerror="…"></style>`: in an svg a `<style>` holds markup and `<img>` leaves the svg for HTML, so a check that reads `<style>` as text sees no handler. `check` fails with `<svg> holds <img>`; in Chrome the slide is held ("This slide's file has errors"), no element carries `onerror`, the handler never ran, and every drawn svg (stage and rail) is empty. Before the fix for PR #36, a held slide still drew the drawing's source, and this one ran its handler.
 
+**Slides: an empty deck** (`slides.test.mjs`, a deck of its own with an empty `order`, Chrome only)
+
+- The empty state is one line ("This presentation has no slides yet. Add one…") centred on the whole stage, within 2px; the top-left Add slide / View card is not shown, so its Add slide is the only one. Before, the empty state hugged the stage's left edge under that card.
+- Its Add slide opens the "New slide" layout picker with Blank focused, and `deck.json` still has no slides; picking Title adds one slide to the rail and saves it with the Title layout's text. Before, Add slide added a blank slide at once.
+
+**Slides: where the controls sit** (`slides.test.mjs`, the two-slide inline-style deck, Chrome only)
+
+- View heads the rail; the top-right row has Add slide right before Present, and no other Add slide is on the page.
+- The bottom-right card holds the pager and the zoom, right of the insert toolbar and within 16px of the stage's right and bottom edges. It reads `1 / 2` with Previous slide unavailable; Next slide shows the second slide (`2 / 2`) and Previous slide comes back.
+- Video is a button of its own beside Image or video: its menu has Upload video… and Embed a video link…, which opens the video link dialog. On a deck without slides the waiting insert tools are Text, Image or video, Video, Table and Shapes.
+
+**Slides: who else is here** (`slides.test.mjs`, the two-slide inline-style deck in two tabs, Chrome only)
+
+- With a second viewer on the deck, the "People here and following" button shows at the top-right, level with the row of Add slide and Present, and neither it nor anything around it up to that row has a background or a shadow: it is a plain button on the stage, not a floating card.
+
+**Slides: a narrow window and the Comment button** (`slides.test.mjs`, the two-slide inline-style deck in its Shell, Chrome only)
+
+- At 1400px the rail shows and the pager card sits beside the toolbar. The toolbar's Comment button turns comment mode on (pressed) and opens All comments; the stage ends where the panel's reserved room starts, and the properties panel is not shown under it. Comment again closes both.
+- At 900px the rail hides, View moves over the stage, and the toolbar ends left of the pager card. At 640px the pager card goes above the toolbar (`data-open-artifact-corner="above"`) without overlapping it.
+- View › Slide thumbnails shows the rail in the narrow window; back at 1400px the rail shows and the card is beside the toolbar again.
+
+**Slides: videos** (`slides.test.mjs`, a deck of its own with an uploaded clip recorded in the browser and a YouTube video with an uploaded still, Chrome only)
+
+- In the editor a round play sign covers the clip on the stage, and a larger one each video in the rail.
+- Presenting the clip: it starts with its slide, with no play button over it; moving over it shows the bar at its bottom-left with Restart, Pause and Unmute. A click on the clip pauses it without turning the slide and brings up the play button, which plays it again; Unmute turns the sound on.
+- Presenting the YouTube video: its still and a play button show and no player loads until the button is pressed; then one player frame loads in the presentation with `autoplay=1` and `referrerpolicy="strict-origin-when-cross-origin"` (YouTube refuses an embed with no Referer), and the slide stays. The frame is emptied as it is added, so the test needs no network.
+
+**Slides: page numbers of slides that arrive** (`slides.test.mjs`, a source deck of its own, Chrome only)
+
+- The deck's sheet numbers its pages (`section { counter-increment: page }`, `.folio::after { content: "Page " counter(page) }`). Its `deck.json` lists four slides and only the first is written when the editor opens it.
+- The second slide is written to disk: the rail shows it as Page 2. The fourth is written before the third: it is Page 3, the third page among the slides there are. The third is written: it is Page 3 and the fourth becomes Page 4, on the stage too. Before the fix, every slide that arrived in the open page showed Page 1.
+- The first slide's file is deleted: the others become Pages 1 to 3. A second tab that loads the deck whole shows the same numbers, and the slide files and `deck.json` are as they were written.
+
+**Slides: page numbers after a move or a delete in the editor** (`slides.test.mjs`, a three-slide source deck of its own with the same sheet, Chrome only)
+
+- The third slide's title is retyped on the stage and saved into its own markup. Move up in its rail menu makes it Page 2 and the slide it passed Page 3, in the rail and on the stage; `deck.json` gets the new order and no slide file changes. Before the fix, each slide kept the number it was read with until the page was reloaded.
+- ⌘Z takes the move back (numbers and `deck.json`), and a second ⌘Z the retyped title, with no warning that someone else changed the slide; the file is the one first written, not a flat copy.
+- Delete in the first slide's rail menu makes the others Pages 1 and 2 and removes its file. ⌘Z, as soon as the file is gone, brings the slide and the numbers back, its file is the one first written, and the other two files are as written.
+
+**Slides: undoing the delete of a slide** (`slides.test.mjs`, two three-slide source decks of their own with the same sheet, Chrome only)
+
+- After the save: Delete in the second slide's rail menu removes its file and takes it out of `deck.json`. Once the save has come back, ⌘Z brings the slide back and its file is byte for byte the one that was deleted, with its classes and no page number written into it. Before the fix, it was saved flat (`<section data-flat …>`, inline styles, the page number as a literal `<p>Page 2</p>`). ⇧⌘Z deletes the file again, a second ⌘Z writes the same file back, and a tab that loads the deck whole shows three slides.
+- While the save is on its way: the page's `fetch` is wrapped so that the host's answer to `_api/publish` is held back. Delete in the first slide's rail menu; once the host has removed the file, ⌘Z brings the slide back in the rail while the answer is still held. When the answer is let through, the slide stays, its file is written again as it was, `deck.json` lists it, the badge says All changes synced, and a tab that loads the deck whole shows three slides. Before the fix, the slide stayed in the editor with no file on disk, and was gone on the next load.
+
+**Slides: editing after a save that moved elements** (`slides.test.mjs`, a one-slide source deck of its own whose three boxes take their size and first colour from a `.box` rule, Chrome only)
+
+- ⌘[ on the second box puts it first in the file; once saved, ⌘] puts it back, and the file is as written: each box on its own `<div class="box">` with only its own style. Before the fix, the first box was written onto the second box's tag, with the colour its class gives it written inline.
+- Delete on the first box removes its tag; once saved, → nudges the last box, and it moves on its own `<div class="box">`. Before the fix, it was written as a `<p>` with every style inline and no class.
+
+**Slides: catching up after the event stream was down** (`slides.test.mjs`, a two-slide source deck of its own, Chrome only)
+
+- The page's WebSockets are kept, and while the stream is held new ones go to a port nobody listens on. With a box on the first slide selected, the stream is closed; the first slide's title is rewritten on disk, a third slide written and added to `deck.json`. After 1.5 s the stage still shows the old title. Once the stream comes back, the stage shows the new title, the rail three slides, the box is still selected, and nothing was written over the changed file.
+
 **Sheets** (`sheets.test.mjs`)
 
 - `read` on a folder with no Sheet is refused; a first `update` makes the Sheet (one blank `Sheet1`) and applies its edits.
@@ -140,7 +200,10 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - `writeCells` takes formulas with many words of their own (Chinese or English texts in quotes), and more than 50 different ones in one edit: the page shows such formulas to the person before pasting them (`toBeShownFirst`), but an agent's write shows nothing first.
 - A stale `base`, an unknown edit and an unknown key are refused as JSON on stderr, and the revision stays.
 - `check` passes the Sheet. `export` writes an Excel file, and `--csv --sheet` the shown values of one sheet.
+- A Sheet with a named range, default values with limits and a protected range: `export` lists what Excel loses in words (cells can't be reset to their defaults, protected cells are locked with no password), never an engine code such as `defaultValues`. After the named cells' column is deleted, `readNamedRanges` and `readSheets` give the name with a `null` address, not `#REF!`.
 - `open` serves the page and reuses the address. In Chrome, the grid shows the sheet, and an `update` sent while it is open reaches the formula bar at once.
+- A connected table the agent fetches when the owner presses **Load data** (after **Run**): the records sent with `refresh` reach the grid and the bar counts them; a `refresh` with `failed` shows its reason on the bar.
+- A refresh the agent took and never answered (Chrome only, about a minute): a second tab's press is turned away with "Couldn’t refresh right now", and 61 s after the first request a press reaches the agent again. Before, the server held every press back for 15 minutes after an agent that ended its turn without records or `failed`.
 - `comments` lists no threads on a new Sheet; `stop` stops the server.
 
 **Docs: writing in a second tab** (`docs.test.mjs`, one case, Chrome only)
@@ -160,12 +223,24 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - With `wait` running, `@` → Ask Agent at the end of "The ferry leaves at nine." puts the agent chip in, and "Say when the last ferry leaves" plus Enter posts the `@Agent` thread on it. The request in `_agent/done` has `userText` "Say when the last ferry leaves", its `text` starts with those words and then "(The person wrote this in the comment thread on "@Agent" …", and its `selectionSnapshot` is `{kind: 'line', label: 'The ferry leaves at nine.', count: 1, items: [{id: <the line's block>, kind: 'block'}], text: …}`: the line without the chip, and no `where` in a one-tab doc.
 - An Ask is a comment, so it takes what a comment takes (4,096 bytes of UTF-8, `@Agent ` included): 1,364 CJK characters at "Bikes ride free." are refused with "That comment is too long.", the draft stays in the prompt, and no chip or thread is added. Before, the words were cut to 4,000 characters without a word.
 
+**Docs: @mentions in Chinese** (`docs.test.mjs`, the "a reply in Chinese names someone" case of the "comments button's news … assigning a comment" group, Chrome only)
+
+- A thread Ana has answered: in its reply box, `麻烦@A` (an `@` right after a Han letter) opens the list of people with Ana in it. After Escape, `na，订一下票` completes `麻烦@Ana，订一下票`; the box offers **Assign to Ana**, and the reply sent with it checked assigns her (`to: ["Ana"]`, `assignee: "Ana"`) and draws `@Ana` as a mention. Before, an `@` counted only after a space and a name only before a space or ASCII punctuation, so the list did not open, no one was named, and `@Agent，帮我改` did not go to the agent.
+
+**Docs: the More menu's icons** (`docs.test.mjs`, the word count case, Chrome only)
+
+- Every icon in the More menu starts at the same left edge. Before, Show all comments and Version history drew an empty check column before their icons, so those two stood a column to the right of the others.
+
 **Docs: wide tables** (`docs.test.mjs`, two cases in the "wide tables and folded sections" group, Chrome only)
 
 - A tall 16-column table docks a scrollbar at the foot of the window, from its wrapper's left edge; the bar and the table scroll together, and at the right end the table is no longer cut off on its right.
 - A 26-column table starts at the text's left edge, and its wrapper reaches to 24 px from the page's left edge. Scrolled by the width of the space left of the text, it is drawn there (a cell is under a point 40 px from the page's edge) and is cut off on both sides (`data-clip="left right"`, with the left edge drawn); at its right end only on the left. An 8-column table wider than the text that fits the room beside it starts at the text and does not scroll. Before the fix for issue #26, the wrapper stopped 48 px left of the text, so a scrolled table was cut off there and the space left of the centred text stayed empty.
 
 **Data: claude.ai token names** (`data.test.mjs`, a check case each way and one case in Chrome)
+**Docs: a picture's side handles** (`docs.test.mjs`, one case in the "wide tables and folded sections" group, Chrome only)
+
+- A 120 × 60 picture uploaded into a centered table column is clicked, and its right and left handles are dragged out and back in small steps: each handle stays within 1.5 px of the pointer. Before, the width changed by exactly the pointer's travel, so a centered picture (which grows on both sides) moved its handles half as far as the pointer.
+
 
 - A page whose CSS writes the names of the dashboards on claude.ai (`--cds-pad-lg`, `--cds-gap-md`, `--cds-radius`, `--font-anthropic-serif`, `--cds-chart-status-critical`) passes `check`; a claude.ai name with nothing behind it here (`--cds-text-accent`) fails it with an error saying only the names in `reference/design-defaults.md` are set.
 - In Chrome, the fixture dashboard opens under a `dash/look` with its own light colors and 4px corners. In light and in dark mode, every claude.ai name computes to the value of the token it stands for, and a probe drawn with the claude.ai names draws as its twin drawn with the tokens: 16px padding, the look's corners, the serif font, the critical chart color and the popover surface, which is the look's card in light and the dark theme's own in dark. Before, most of those names were set nowhere and fell back to nothing.
@@ -180,6 +255,19 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - The Signups tab is opened (a bar chart drawn by script at the dashboard's width), and the page is given a print rule of its own that sends the note under the chart to a new sheet, with a screen rule that says the opposite.
 - `export_format pdf` answers `started` then `done` and saves `Sales and signups.pdf` into the test's own Downloads folder, with no print dialog. The file is a PDF of three US Letter sheets on their side (the print rule applied, the screen one did not; a box that scrolls on screen is printed whole, its 60 rows running onto the third sheet; the dashboard is wider than the paper), and the first sheet's picture is the dashboard's width at two pixels a CSS pixel, mostly light, with ink on it.
 - Afterwards the live page holds neither the export's hidden frame nor a print mark, and reads as it did before.
+
+**Data: a calculation that reads the filters** (`data.test.mjs`, one case, Chrome only)
+
+- The fixture dashboard gets two calcs over the signups file, which no filter reloads: one whose `fn` calls `dash.params()` and returns the region with the row count, one that only counts. Each is drawn once and has run once.
+- The page calls `dash.setParams({region: "South"})`: the first calc shows `South:6` and has run twice, the second still shows 6 and has run once. The page's Clear filters button takes the first back to `all:6` on its third run. Before the fix, `dash.params()` did not go through the calculations, so the first calc kept `all:6` whatever the filter.
+
+**Data: a shared draft of the page alone** (`data.test.mjs`, one case, Chrome only)
+
+- A dashboard with one stored source (`notes`, two documents) and a shared draft (`drafts/shared`) that holds only a new `index.html`. The page opens on the draft: its title shows, and the count drawn from `notes` reads 2, with no page problem. Before, the content made from the draft was read again as documents when the page prepared it, which dropped every source, so the draft showed no data.
+
+**Data: typing in the shared draft** (`data.test.mjs`, the "keeps hand edits in the shared draft as they are made" case, Chrome only)
+
+- In the shared draft with the pencil on, the title is retyped, then typed on after a 1.5 s pause: the title keeps the focus through the pause, and the draft, Undo and Redo, the page and the published file all read `Live now then`. Before, the keep timer ended the typing session 400 ms after the last key, so the caret left the title and the words typed after the pause went nowhere.
 
 **Cloud host** (`host.test.mjs`, Chrome only)
 
@@ -330,10 +418,32 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 
 - In a 660 px wide view the board opens fitted whole, below 60%, with every element in view. "Zoom out" in the zoom menu is enabled and zooms out, ctrl + wheel zooms out and back in, and "Fit the board" fits it whole again.
 
+**Whiteboard: links to copied arrows, and the menu beside the selection bar** (`whiteboard.test.mjs`, two cases, Chrome only)
+
+- Two boxes, an arrow between them, and a text whose link points at the arrow (`#element=…`), all copied and pasted: the pasted text points at the pasted arrow. Before, it kept pointing at the original arrow, because arrows were copied after the links were moved over.
+- A right-click on a shape that is not selected selects it and opens its menu: the selection bar's **More actions** is not shown as open, and the bar, which fits, shows no **More tools** while the menu is open or after Escape closes it. Before, the bar took the right-click menu for its own, put off measuring itself while it was "open", and showed **More tools** on a bar with nothing folded.
+
 **A whiteboard that missed events** (`whiteboard.test.mjs`, one case, Chrome only)
+**Whiteboard: a resize handle under the pointer** (`whiteboard.test.mjs`, one case, Chrome only)
+
+- A selected shape's `se`, `e`, `s` and `nw` handles are dragged with the real mouse in steps out and back. With ⌘ held (no snapping) each handle stays within 1.5 px of the pointer; without it, within the 8 px a guide may pull it. Before, the resize added the snapped drag onto the pointer's drag, so a handle ran about twice as far as the mouse.
+
 
 - A board of its own. The page's event stream (a WebSocket, wrapped before the page's scripts run) is closed, and its reconnects are sent to a port nobody listens on. Meanwhile the agent edits one element's file and deletes another's, and the page still shows the old board.
 - Once reconnects are let through, the page shows the edit and drops the deleted element with no reload: the stream's first event says where the store stands, and the page reads the board again because it missed something.
+
+**Flowing arrows on a whiteboard** (`whiteboard.test.mjs`, four cases, Chrome only)
+
+- An arrow set to **Flowing** in the selection bar's Line menu saves `dash` and `flow`, its line runs the `wb-arrow-flow` animation (an arrow whose only head is at its start flows back), "Animate lines" off in the zoom menu stills every line and is kept over a reload, so does reduced motion, and **Dashed** drops `flow` for a still dashed line.
+- The PNG of a board with a flowing arrow is the same file as the PNG of that board with a still dashed one.
+- Share → Export lists "Animated GIF" only on a board with a flowing arrow; the downloaded `<title>.gif` has ten frames of 5/100 s that loop for ever, each one different from the next.
+- Share → Export lists "MP4 video" after the GIF only on a board with a flowing arrow; the downloaded `<title>.mp4` starts with an `ftyp` box, has a `moov` box, one video track and no sound, and lasts about six seconds. In a browser with no video encoder the case is skipped.
+
+**Moving the view with the right button** (`slides.test.mjs` and `whiteboard.test.mjs`, Chrome only)
+
+- Slides: on the shared deck, ctrl + wheel over the slide zooms the stage once the slide has loaded. Before, the stage's wheel listener was set up while the slide was still loading, so it never was.
+- Slides: zoomed in until the slide is wider than the stage, a right-button drag that starts on another element scrolls the stage by the distance dragged, keeps the selection, and opens no menu; a right-click without travel still opens the element's menu. In the Canvas view, a right-button drag moves the camera with the pointer and opens no menu.
+- Whiteboard: with one shape selected, a right-button drag that starts on another shape moves the camera with the pointer, keeps the selection, and opens no menu; a right-click without travel then selects the shape under the pointer and opens its menu.
 
 **The Chrome harness itself** (`browser-lib.test.mjs`, Chrome only)
 
