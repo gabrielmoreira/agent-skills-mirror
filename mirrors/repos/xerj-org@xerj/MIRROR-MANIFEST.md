@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xerj-org/xerj` — 26 default patterns, 48 followed patterns, 178 file(s) materialized.
+Mirror of `xerj-org/xerj` — 26 default patterns, 49 followed patterns, 179 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `xerj-org/xerj` — 26 default patterns, 48 followed patterns, 178 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 48 |
-| Files         | 178 |
+| Followed pats | 49 |
+| Files         | 179 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -71,6 +71,7 @@ Mirror of `xerj-org/xerj` — 26 default patterns, 48 followed patterns, 178 fil
 - `README.es.md`
 - `README.ko.md`
 - `README.fa.md`
+- `README.tr.md`
 - `benchmarks/query-1-2026-11/README.md`
 - `docs/XERJ_QUERY_1.md`
 - `user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`
@@ -275,15 +276,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 167 | → | [`README.ja-JP.md`](README.ja-JP.md) |
 | 168 | → | [`README.ko.md`](README.ko.md) |
 | 169 | → | [`README.md`](README.md) |
-| 170 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 171 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 172 | → | [`scripts/bench/README.md`](scripts/bench/README.md) |
-| 173 | → | [`scripts/seo/README.md`](scripts/seo/README.md) |
-| 174 | → | [`SECURITY.md`](SECURITY.md) |
-| 175 | → | [`tools/map-report/README.md`](tools/map-report/README.md) |
-| 176 | → | [`tools/session-import/README.md`](tools/session-import/README.md) |
-| 177 | → | [`user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`](user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md) |
-| 178 | → | [`user-feedback/16-agent-field-reports/README.md`](user-feedback/16-agent-field-reports/README.md) |
+| 170 | → | [`README.tr.md`](README.tr.md) |
+| 171 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 172 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 173 | → | [`scripts/bench/README.md`](scripts/bench/README.md) |
+| 174 | → | [`scripts/seo/README.md`](scripts/seo/README.md) |
+| 175 | → | [`SECURITY.md`](SECURITY.md) |
+| 176 | → | [`tools/map-report/README.md`](tools/map-report/README.md) |
+| 177 | → | [`tools/session-import/README.md`](tools/session-import/README.md) |
+| 178 | → | [`user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`](user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md) |
+| 179 | → | [`user-feedback/16-agent-field-reports/README.md`](user-feedback/16-agent-field-reports/README.md) |
 
 ---
 

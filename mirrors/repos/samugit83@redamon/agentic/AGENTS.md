@@ -20,6 +20,7 @@ When performing these actions, ALWAYS invoke the corresponding skill FIRST:
 | Adding an agent model call site, a retry loop, or a path that builds an LLM from a model id | `agent-in-the-loop` |
 | Adding or editing an MCP server the agent uses | `agentic-tool-integration` |
 | Adding or integrating an LLM provider | `llm-provider-integration` |
+| Adding, cleaning or refreshing a wordlist (mcp/kali-sandbox/wordlists, tooling/scripts/wordlists) | `wordlist-catalog` |
 | Changing how a triage score, review or verdict is computed or written | `priority-board-triage` |
 | Changing how plugin services, networks or the plugins overlay are started by redamon.sh or compose | `plugin-platform` |
 | Changing or adding a project setting or default value | `project-settings-cascade` |
@@ -29,11 +30,17 @@ When performing these actions, ALWAYS invoke the corresponding skill FIRST:
 | Editing agent skill classification, phase injection, or the attack-skill UI | `builtin-agent-skill` |
 | Editing model-id routing or provider credential handling | `llm-provider-integration` |
 | Editing the Agent in the Loop broker, adapter, routes or loop MCP tools | `agent-in-the-loop` |
+| Editing the Logs tab, its routes, lib/logs or a logging setting | `logs-management` |
 | Editing the Priority Board, the triage graph mixin, or the MCP triage tools | `priority-board-triage` |
 | Editing the agent tool registry, phase map, or PhaseAwareToolExecutor dispatch | `agentic-tool-integration` |
+| Editing the agent's log routing or levels, or a scan's detail writer (tool_log.py, detail_log.py) | `logs-management` |
 | Editing the caller-supplied Cypher filters (injectProjectFilter.ts, graph_db/tenant_filter.py) | `rbac-authz` |
+| Editing the log archive, the logs file service or the sweeper (recon_orchestrator/log_archive) | `logs-management` |
 | Editing the plugin platform: the plugins lib or routes, the plugin runner, or the Gateway | `plugin-platform` |
+| Editing the wordlists tool, wl, wordlists_lib or the wordlist map | `wordlist-catalog` |
 | Editing webapp/src/lib/authz, a route's permission guard, or the route manifest | `rbac-authz` |
+| Naming a wordlist path in a prompt, skill or tool description | `wordlist-catalog` |
+| Removing a scan container, or editing _discard, in recon_orchestrator/container_manager.py | `logs-management` |
 
 ---
 
@@ -43,9 +50,15 @@ When performing these actions, ALWAYS invoke the corresponding skill FIRST:
      discover it from the file being edited. Component patterns belong in a
      scoped skill. See the root AGENTS.md for repo-wide rules. -->
 
-- **NEVER** give the agent white-box knowledge of a target. RedAmon agents
-  operate black-box (no source access to the systems they test); prompts,
-  skills, and tools must not assume target internals.
+- **NEVER** give a black-box session knowledge of a target's internals. Sessions
+  are black-box by default; prompts, skills and tools must not assume target
+  internals. The only source of code knowledge is the snapshot a person attached
+  to the project (Project Settings > Source Code), read through `code_intel/`
+  and only in a session a person switched to white-box: the snapshot root comes
+  from the run's ContextVar (`code_intel/session.py`), never from a tool argument,
+  and the snapshot store (`/workspace/.code/`) stays outside every project
+  folder, so no fs_* tool and no Kali sandbox reaches it. A black-box prompt and
+  tool list stay byte-identical with white-box off (`tests/test_code_intel_*`).
 - **ALWAYS** read user attack skills through `get_enabled_user_skills()`
   ([project_settings.py](project_settings.py)), never `USER_ATTACK_SKILLS`
   directly. A skill with no key in `ATTACK_SKILL_CONFIG.user` is OFF (only an
@@ -73,8 +86,10 @@ When performing these actions, ALWAYS invoke the corresponding skill FIRST:
 Python 3.11 · LangGraph / LangChain agent · pydantic. Source is **baked into the
 `redamon-agent` image** (NOT volume-mounted): a `.py` change needs
 `docker compose build agent && docker compose up -d agent`. Exceptions that
-hot-reload (read-only mounts): `agentic/logs`, `agentic/skills` (Chat Skills),
-`agentic/community-skills` (Community Agent Skills).
+hot-reload (read-only mounts): `agentic/skills` (Chat Skills),
+`agentic/community-skills` (Community Agent Skills). `agentic/mcp-data`, mounted
+at `/app/logs`, holds the MCP presets' data, not logs; the agent's logs go only
+to `./logs` (`/redamon-logs`).
 
 ## PROJECT STRUCTURE
 
@@ -119,5 +134,5 @@ docker compose build agent && docker compose up -d agent
 - [ ] `./agentic/run_tests.sh` green (per-file isolation gate).
 - [ ] New or changed behaviour is covered by a test (see the `redamon-testing` skill for where + how).
 - [ ] Rebuilt the `agent` image if you changed a baked `.py` (skills/ & community-skills/ are exempt).
-- [ ] No white-box target assumptions introduced (black-box only).
+- [ ] No target internals reach a black-box session (code knowledge only through `code_intel/` in a white-box session).
 - [ ] New agent tool / skill wired through every layer it requires.

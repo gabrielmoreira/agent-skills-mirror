@@ -1,9 +1,9 @@
 # Remote Windows WMI plugin
 
 `wmi.plugin` monitors Windows hosts without installing anything on them. It runs on a Netdata Agent (the poller) and
-reads CPU, memory, process, uptime, clock offset, time synchronization, network, TCP, UDP, disk and SMB file server
-metrics from each configured host over WMI, using DCOM or WinRM HTTPS, and pings each host. Each host appears in Netdata
-as its own virtual node.
+reads CPU, memory, process, uptime, Remote Desktop session, clock offset, time synchronization, network, TCP, UDP, disk
+and SMB file server metrics from each configured host over WMI, using DCOM or WinRM HTTPS, and pings each host. Each
+host appears in Netdata as its own virtual node. It authenticates with NTLMv2, or over DCOM with Kerberos.
 
 What it collects, how to prepare the Windows hosts, every option and the known errors are on the Windows (WMI)
 integration page, generated from [`collector/windows/metadata.yaml`](collector/windows/metadata.yaml).
@@ -34,6 +34,32 @@ such as `${env:WMI_PASSWORD}` resolve the same way:
 ```
 
 The debug output shows the job's checks and collections, and the charts it sends for the host's virtual node.
+
+## Node identity
+
+A job without `vnode` derives its node's GUID from the host's SMBIOS system UUID (`Win32_ComputerSystemProduct.UUID`):
+the SHA-1 name-based UUID, in the DNS namespace, of `wmi:` plus the UUID in lowercase canonical form. A host whose
+firmware reports no usable UUID (empty, all zeros, all F's or a known firmware placeholder) gets `wmi:` plus its
+canonical `host` (a lowercase DNS name without the trailing dot, or an unmapped IP address) instead. The startup check
+reads the UUID and fixes the GUID for the life of the job; every collection reads it again as its first query and fails,
+publishing nothing, while the host reports another identity (`collector/windows/identity.go`). The plugin never logs
+the UUID. To see a host's UUID:
+
+```powershell
+Get-CimInstance Win32_ComputerSystemProduct | Select-Object UUID
+```
+
+## Kerberos
+
+Kerberos jobs (`auth: kerberos`, DCOM only) read no `krb5.conf`: the realm comes from the `username` domain and the
+domain controllers from `kdc` or the domain's DNS SRV records. Each job requests a service ticket for `host/<host>` with
+AES encryption over TCP 88, keeps it in memory and reuses it until it nears expiry or a session fails after reaching the
+host (`internal/wmiquery/kerberos.go`). The poller does not follow referrals to other realms, because gokrb5 would look
+their KDCs up in DNS without the collection deadline. go-msrpc still loads a credentials cache named by the
+`KRB5_CCACHE` environment variable, when the Netdata service has one; leave that variable unset for the plugin, because
+a cache it cannot parse makes every Kerberos session fail. The unit tests run these exchanges against an in-process KDC
+and authenticate the ticket with go-msrpc's own Kerberos acceptor, so they need no domain; a live check needs an Active
+Directory domain with the host as a member.
 
 ## Find a counter set's WMI class
 

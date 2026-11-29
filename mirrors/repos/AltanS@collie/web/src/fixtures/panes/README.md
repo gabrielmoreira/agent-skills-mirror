@@ -255,7 +255,30 @@ user, host or path is in either file.
 | `pi--v150-gentle-review-consent-fullscreen--w129.txt`, `-fullscreen--w198.txt` | Gentle Shell fullscreen: one blank row under the footer, then a right-aligned `branch │ mode … ctx … $` row | walk |
 | `pi--v150-gentle-review-consent-regular--w69.txt` | Gentle Shell regular mode: a `✿ gentle shell ⟡ …` row under the footer, and an indented widget row straight over the title. The reporter's user name is cut to `someuse` | walk |
 | `pi--v150-gentle-review-consent-rail-tall--w198.txt` | Gentle Shell's side rail over the top rows, the dialog under it, no status row | walk |
-| `pi--v150-gentle-review-consent-rail-beside--w198.txt` | The dialog's rows beside the rail's boxes (issue 710, open) | raw, Escape card |
+| `pi--v150-gentle-review-consent-rail-beside--w198.txt` | The dialog's rows beside the rail's boxes: pi's content 136 columns wide, columns 136 and 137 blank, the boxes in columns 138 to 196 with their edges in one grey, the footer row under the rail | walk, from the rows cut at column 136, bound to columns 0 to 136 (issue 710, `pi/rail.ts`) |
+
+### Gentle Shell's side rail beside pi's dialogs (issues 710, 778, 779, derived 2026-11-26)
+
+**Derived**, not captured: no capture of a framed dialog beside the rail was posted. Each file is 198
+columns and 26 rows, LF line ends, no trailing newline, written with neutral text of our own. The rail
+copies the structure of `pi--v150-gentle-review-consent-rail-beside--w198.txt`: a tab row from column
+138 on row 0, then a `╶───╴` header and three stacked boxes `┌───┐`, `│ … │`, `└───┘` on rows 1 to 24,
+59 columns wide in columns 138 to 196, edges in `38;2;149;149;149`, column 197 a space. pi's content
+stands in the first 136 columns, padded to column 138; a framed dialog's rules are 136 columns, as
+issue 710 measured them at 198x26, and the rail's row on its top rule reads `─` x 136, two spaces,
+`│ … │`. The `norail` files are the same left rows with nothing in the rail's columns.
+`pi--v130-gentle-review-consent-moved.txt` (gentle-pi 4.2.0, 199 columns) holds a rail too: one Todos
+box in columns 139 to 198, so W is 137 there; the dialog stands under it and reads as before.
+
+| Fixture | State | Reads as |
+| --- | --- | --- |
+| `pi--v150-gentle-rail-choice--w198.txt` | An `ask_user_choice` shape (` → Grid`, `   List`, `   Stack`, each with a description row), framed, the rail beside its top rule and every row to the hint row | walk, bound to columns 0 to 136 |
+| `pi--v150-gentle-rail-confirm--w198.txt` | pi's own `ctx.ui.confirm` shape (` → Yes`, `   No`, `↑↓ navigate  enter select  escape/ctrl+c cancel`), framed, the rail beside it | walk, bound to columns 0 to 136 |
+| `pi--v150-gentle-rail-review-consent--w198.txt` | The review consent, no frame, the rail beside every row but the footer | walk, bound to columns 0 to 136 |
+| `pi--v150-gentle-rail-choice-moved--w198.txt`, `-rail-confirm-moved--w198.txt`, `-rail-review-consent-moved--w198.txt` | The three dialogs beside the rail with the pointer on option 2 (the consent's `Effect:` text is not changed) | walk (the pairs in `walk-pairs.ts`) |
+| `pi--v150-gentle-norail-choice--w198.txt`, `-norail-confirm--w198.txt`, `-norail-review-consent--w198.txt` | The same three dialogs with no rail | walk, whole rows, the same options and signature |
+| `pi--v150-gentle-rail-no-dialog--w198.txt` | The rail beside prose that quotes numbered rows and a key hint, no dialog | raw, no modal |
+| `pi--v150-gentle-rail-choice-cut--w198.txt` | The choice dialog with its marked row running into the rail's columns, the rail over its end | raw: the band is not proven, the screen reads as it is |
 
 ## gentle-pi soft-wrapped draft on pi 1.3.0 (issue 553, captured 2026-10-21, Herdr 0.9.5)
 
@@ -4275,3 +4298,40 @@ the probe tells them apart). The tests that read them name the folder.
 | `omp--v18-22-0-suggestion-probe-dark--w120.txt` | `draft` | One probe character `⌁` typed into the dark box: the suggestion is gone, the box shows `⌁` alone in the typed colour `rgb(229,229,231)`. One Backspace brings `Mountains.` back |
 | `omp--v18-22-0-suggestion-typed-light--w120.txt` | `draft` | `hey` typed in the light theme, in `rgb(0,0,0)`: a typed draft, the suggestion gone |
 | `omp--v18-22-0-suggestion-under-typed-dark--w120.txt` | `draft` | `Moun` typed (it starts the suggestion), so omp keeps the rest `tains.` after it in the `dim` colour: `Moun` in `rgb(229,229,231)`, `tains.` in `rgb(95,102,115)`. A real draft: a probe after `Moun` keeps `Moun` |
+
+## omp 19.1.1 and 19.2.0 Ask form (issue 866, pane reads sent by a reporter on 2026-11-25, 89 columns)
+
+`herdr pane read --source visible --format ansi` from the reporter's machine, rewritten here with neutral
+text in the same shape: every word of the prompt, the thinking, the working row and the form's own labels
+is new, each the same width, and the escape sequences are kept in place. The model and folder in the
+statusline are neutral too. Grammar: `omp/ask-form.ts`. 19.1.1 draws the form in the Nerd Font glyphs,
+19.2.0 in the unicode ones; both draw the working row's escape keycap as U+F12B7.
+
+| Fixture | State | What it shows |
+| --- | --- | --- |
+| `omp--v19-1-1-ask-single--w89.txt` | `dialog` | omp's Update Available notice, the prompt, then `╭─ Ask ─╮`: `Target platform`, the pointer and `◉` on the first option, `Other: type your own`, a blank row, `Submit`. The working row, statusline and empty `╰─` composer row under it. The card with Escape |
+| `omp--v19-2-0-ask-single--w89.txt` | `dialog` | The same form in the unicode glyphs, under omp's logo and tip. The card with Escape |
+| `omp--v19-1-1-ask-multi--w89.txt` | `dialog` | An earlier answered Ask echoed above, then `╭─ Ask · 2 of 3 answered ─╮`: the radio question open, `✓ Languages` folded to its chips, `○ Comment line` folded to its placeholder, `Submit`. The card with Escape |
+| `omp--v19-2-0-ask-multi--w89.txt` | `dialog` | The same in the unicode glyphs. The card with Escape |
+| `omp--v19-1-1-ask-multi-composer--w89.txt` | `running` | The same form after Ctrl+C: no pointer, and the composer row prints `↑ answer the questions above, or type here to skip them`. No card |
+| `omp--v19-2-0-ask-multi-composer--w89.txt` | `running` | The same in the unicode glyphs. No card |
+
+## omp 19.0.0 Ask form, answered (issue 866, a live lab on 2026-11-26, 120 and 80 columns)
+
+`tmux capture-pane -e` of a scratch omp 19.0.0 in a scratch tmux, one read after each key. The prompt and
+the form's labels are the lab's own neutral text; the folder in the statusline is neutral. Grammar:
+`omp/ask-form.ts`; what each key does is in `omp/ASK_NOTES.md`, "omp 19: the answer".
+
+| Fixture | State | What it shows |
+| --- | --- | --- |
+| `omp--v19-0-0-ask-single--w120.txt` | `dialog` | `Pick a colour`: Red, Green, Blue, `Other: type your own`, the pointer on Red, no radio filled. The question card |
+| `omp--v19-0-0-ask-single-moved--w120.txt` | `dialog` | The same after one Down: the pointer on Green, nothing else moved. The walk pair |
+| `omp--v19-0-0-ask-single-third--w120.txt` | `dialog` | `Pick a number`: One, Two, Three, the pointer on Three. The question card |
+| `omp--v19-0-0-ask-recommended--w120.txt` | `dialog` | `Pick a colour` with Green recommended: the pointer on Green and its radio filled. The question card |
+| `omp--v19-0-0-ask-single--w80.txt` | `dialog` | `Pick a fruit` at 80 columns, the pointer on Apple. The question card |
+| `omp--v19-0-0-ask-review--w120.txt` | `dialog` | The review page after Enter on Green: `✓ Pick a colour`, `Red   ✓ Green   Blue`, `❯ Submit`. The review card |
+| `omp--v19-0-0-ask-review-third--w120.txt` | `dialog` | The review page with `✓ Three`. The review card |
+| `omp--v19-0-0-ask-review--w80.txt` | `dialog` | The review page with `✓ Pear` at 80 columns. The review card |
+| `omp--v19-0-0-ask-review-empty--w120.txt` | `dialog` | The review page with no answer: `○ Pick a colour`, `Red   Green   Blue`, `❯ Submit`. Enter there sends no answer: the card with Escape |
+| `omp--v19-0-0-ask-multi--w120.txt` | `dialog` | `Ask · 0 of 3 answered`: a radio question open, a checkbox question and another radio question folded. The card with Escape |
+| `omp--v19-0-0-ask-answered--w80.txt` | `idle` | After Submit: the box collapsed to `✔ Pear`, the agent's reply, the idle composer. No card |

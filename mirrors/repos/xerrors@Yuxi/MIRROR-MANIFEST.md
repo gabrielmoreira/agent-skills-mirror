@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xerrors/Yuxi` — 26 default patterns, 12 followed patterns, 30 file(s) materialized.
+Mirror of `xerrors/Yuxi` — 26 default patterns, 12 followed patterns, 31 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `xerrors/Yuxi` — 26 default patterns, 12 followed patterns, 30 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 12 |
-| Files         | 30 |
+| Files         | 31 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,32 +74,33 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`backend/AGENTS.md`](backend/AGENTS.md) |
 | 3 | ✓ | [`backend/yuxi/modules/extensions/plugins/abridge/skills/abridge/SKILL.md`](backend/yuxi/modules/extensions/plugins/abridge/skills/abridge/SKILL.md) |
 | 4 | ✓ | [`backend/yuxi/modules/extensions/plugins/knowledge/skills/knowledge-base/SKILL.md`](backend/yuxi/modules/extensions/plugins/knowledge/skills/knowledge-base/SKILL.md) |
-| 5 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/chat-widgets/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/chat-widgets/SKILL.md) |
-| 6 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md) |
-| 7 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md) |
-| 8 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/mysql-reporter/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/mysql-reporter/SKILL.md) |
-| 9 | ✓ | [`docs/advanced/document-processing.md`](docs/advanced/document-processing.md) |
-| 10 | ✓ | [`docs/advanced/sandbox-operations.md`](docs/advanced/sandbox-operations.md) |
-| 11 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 12 | ✓ | [`docs/agents/agents-config.md`](docs/agents/agents-config.md) |
-| 13 | ✓ | [`docs/develop-guides/changelog.md`](docs/develop-guides/changelog.md) |
-| 14 | ✓ | [`docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md`](docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md) |
-| 15 | ✓ | [`docs/develop-guides/design.md`](docs/develop-guides/design.md) |
-| 16 | ✓ | [`docs/develop-guides/documentation-guidelines.md`](docs/develop-guides/documentation-guidelines.md) |
-| 17 | ✓ | [`docs/develop-guides/roadmap.md`](docs/develop-guides/roadmap.md) |
-| 18 | ✓ | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
-| 19 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 20 | → | [`docs/advanced/abridge.md`](docs/advanced/abridge.md) |
-| 21 | → | [`docs/advanced/deployment.md`](docs/advanced/deployment.md) |
-| 22 | → | [`docs/agents/session-cooperation.md`](docs/agents/session-cooperation.md) |
-| 23 | → | [`docs/develop-guides/contributing.md`](docs/develop-guides/contributing.md) |
-| 24 | → | [`docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`](docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md) |
-| 25 | → | [`docs/develop-guides/decisions/README.md`](docs/develop-guides/decisions/README.md) |
-| 26 | → | [`docs/develop-guides/engineering-trust.md`](docs/develop-guides/engineering-trust.md) |
-| 27 | → | [`docs/develop-guides/parallel-worktree-environments.md`](docs/develop-guides/parallel-worktree-environments.md) |
-| 28 | → | [`docs/develop-guides/spec-loop.md`](docs/develop-guides/spec-loop.md) |
-| 29 | → | [`docs/develop-guides/testing-guidelines.md`](docs/develop-guides/testing-guidelines.md) |
-| 30 | → | [`docs/mechanisms/mcp.md`](docs/mechanisms/mcp.md) |
+| 5 | ✓ | [`backend/yuxi/modules/extensions/plugins/schedules/skills/scheduled-tasks/SKILL.md`](backend/yuxi/modules/extensions/plugins/schedules/skills/scheduled-tasks/SKILL.md) |
+| 6 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/chat-widgets/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/chat-widgets/SKILL.md) |
+| 7 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/deep-research/SKILL.md) |
+| 8 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/image-gen/SKILL.md) |
+| 9 | ✓ | [`backend/yuxi/modules/extensions/skills/builtin/mysql-reporter/SKILL.md`](backend/yuxi/modules/extensions/skills/builtin/mysql-reporter/SKILL.md) |
+| 10 | ✓ | [`docs/advanced/document-processing.md`](docs/advanced/document-processing.md) |
+| 11 | ✓ | [`docs/advanced/sandbox-operations.md`](docs/advanced/sandbox-operations.md) |
+| 12 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 13 | ✓ | [`docs/agents/agents-config.md`](docs/agents/agents-config.md) |
+| 14 | ✓ | [`docs/develop-guides/changelog.md`](docs/develop-guides/changelog.md) |
+| 15 | ✓ | [`docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md`](docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md) |
+| 16 | ✓ | [`docs/develop-guides/design.md`](docs/develop-guides/design.md) |
+| 17 | ✓ | [`docs/develop-guides/documentation-guidelines.md`](docs/develop-guides/documentation-guidelines.md) |
+| 18 | ✓ | [`docs/develop-guides/roadmap.md`](docs/develop-guides/roadmap.md) |
+| 19 | ✓ | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
+| 20 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 21 | → | [`docs/advanced/abridge.md`](docs/advanced/abridge.md) |
+| 22 | → | [`docs/advanced/deployment.md`](docs/advanced/deployment.md) |
+| 23 | → | [`docs/agents/session-cooperation.md`](docs/agents/session-cooperation.md) |
+| 24 | → | [`docs/develop-guides/contributing.md`](docs/develop-guides/contributing.md) |
+| 25 | → | [`docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`](docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md) |
+| 26 | → | [`docs/develop-guides/decisions/README.md`](docs/develop-guides/decisions/README.md) |
+| 27 | → | [`docs/develop-guides/engineering-trust.md`](docs/develop-guides/engineering-trust.md) |
+| 28 | → | [`docs/develop-guides/parallel-worktree-environments.md`](docs/develop-guides/parallel-worktree-environments.md) |
+| 29 | → | [`docs/develop-guides/spec-loop.md`](docs/develop-guides/spec-loop.md) |
+| 30 | → | [`docs/develop-guides/testing-guidelines.md`](docs/develop-guides/testing-guidelines.md) |
+| 31 | → | [`docs/mechanisms/mcp.md`](docs/mechanisms/mcp.md) |
 
 ---
 

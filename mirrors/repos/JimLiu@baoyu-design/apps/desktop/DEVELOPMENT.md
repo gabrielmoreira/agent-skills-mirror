@@ -25,9 +25,17 @@ the checkout's version, and runtime downloads are disabled for this run.
 - The default persistent profile is `<repo>/.desktop-dev/` (gitignored), with daemon port 4890. Use
   `npm run desktop -- --home /tmp/oa-desktop --port 4891` to choose another. The default home and port 4800 are refused.
   One launcher may own a profile at a time. Other Electron app options, such as `--open <id>`, are forwarded.
+- `npm run desktop -- --shared-home` runs on your own library instead: the default home `~/.agents/open-artifact` and
+  the daemon your agents' apps use (port 4800 by default), so the home page lists every artifact they made. The app
+  uses that daemon as it runs (it never replaces it with this checkout's runtime, never stops it, and never writes
+  `runtime.pin`); when none runs, it starts one the way your agents' apps would, from the runtimes they registered.
+  This checkout's runtime is built once for the app but never registered in that home; later runtime changes rebuild
+  and restart only Desktop, since they would not reach the shared daemon: try them without `--shared-home`. Electron's folders go to
+  `~/.agents/open-artifact/desktop/`. `--home` (other than the default home) and test mode are refused with it.
 - Build failures leave the running app available and retry on the next save. Restarts use the normal unsaved-work
   quit guard; cancelling keeps the app running. Save and edit again to retry. Closing Desktop or pressing Ctrl+C
-  stops the watcher, Vite and the development daemon. The profile and artifacts are kept.
+  stops the watcher, Vite and the development daemon (a shared home's daemon keeps running). The profile and artifacts
+  are kept.
 
 After changing dependencies, the Vite config or the launcher itself, rerun the command (install changed dependencies
 with `npm ci` at the root or in `apps/desktop` as appropriate). Rust source changes still need `node scripts/build-wasm.mjs`;

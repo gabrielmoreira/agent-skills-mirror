@@ -110,12 +110,17 @@ The rule today: Collie manages one front door, `tailscale serve`, and every othe
 
 ### Pairing and devices
 
-The rule today: Every `/api/*` route except `/api/health` and `/api/pair` needs the pairing token, reads included, and pairing is always on (0086). An unpaired browser can ask for access, and a paired phone approves by tapping the right code, with no plain Yes (0139).
+The rule today: Every `/api/*` route except `/api/health` and `/api/pair` needs a bearer, reads included, and pairing is always on (0086). An unpaired browser can ask for access, and a paired phone approves by tapping the right code, with no plain Yes (0139). A named client token is the second kind of bearer: it has a level, `see` or `read`, lives in its own file that only the CLI writes, and reaches only the routes of its level in one rights table (0184). The MCP endpoint `POST /api/mcp` is one more row of that table: client tokens only, three read tools, quoted text between nonce marks, and `collie mcp` as its stdio proxy (0185). A `send` token is a `read` token plus two rows: a program's message to one session, typed as the sender kind `client` and never as the operator, through the agent's delivery, and the replies in its own mailbox; across a crew it takes the client path at version 2 (0187). A `send` token can also ask the person through Asks, as the sender kind `client` with no pane: the answer is never typed, it goes to that token only as data, and the token never answers an ask (0188). A `control` token (experimental) is a `send` token that also starts a row of `launchers.toml` by its exact command, on this machine only, with a request id derived from the token, and stops only a session it started, by a record kept in memory (0189).
 
 | # | Decision | Status |
 | --- | --- | --- |
 | [0086](./0086-reads-need-the-pairing-token.md) | Every `/api/*` route needs the pairing token, reads included, and pairing is always on. | Accepted |
 | [0139](./0139-a-paired-phone-lets-a-browser-in-by-picking-its-code.md) | An unpaired browser asks for access, and a paired phone approves by tapping the right code. | Accepted |
+| [0184](./0184-named-client-tokens-with-a-level-one-rights-table-for-every-route.md) | Named client tokens with a level; one rights table for every route. | Accepted |
+| [0185](./0185-an-mcp-endpoint-that-is-a-face-of-the-rights-table.md) | An MCP endpoint that is a face of the rights table: client tokens only, three read tools, both protocol eras, quoted text between nonce marks. | Accepted |
+| [0187](./0187-a-program-speaks-as-itself-into-one-session.md) | A program speaks as itself into one session (the sender kind `client`), through the agent's delivery, and reads only its own replies. | Accepted |
+| [0188](./0188-a-program-asks-the-person-and-reads-the-answer-as-data.md) | A program asks the person through Asks (the sender kind `client`, no pane) and reads the answer as data, never typed. | Accepted |
+| [0189](./0189-a-program-starts-only-a-listed-row-and-stops-only-its-own.md) | A program starts only a row of `launchers.toml`, by its exact command, and stops only a session it started. | Accepted |
 
 ### Crew and deputy
 
@@ -191,7 +196,7 @@ The rule today: A send goes through the Send Protocol, which reads the screen be
 
 ### Dialogs, cards and screen readers
 
-The rule today: [0151](./0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap-sends-what-the-screen-printed.md) states it in one place. A dialog becomes a card only by its own words, and a tap sends only keys the screen printed, plus the arrows of a walk, plus seven named exceptions, each with its file (three unprinted Enters on Claude, the Antigravity artifact review, the sticky edge arrow of a clamped list, the unread card's declared cancel key, and the edit keys that clear a field). A tap on a pointed row is walked, verified by a fresh read, then confirmed (0080, which stays live and replaced the "one batch" wording of 0055, 0058, 0076 and 0078, now stubs), and an AskUserQuestion answer is typed into its field (0113, live). Every card renders in one dock above the belt and can be put down. A dialog Collie cannot read still gets a way out (0053); 0142 widens that card and changes 0009 in one point, and is not built yet. The sign-in box Claude draws over its live input box is no dialog: it lifts by its shape and place, its title is a label, and it links only an https address or a loopback http one (0159).
+The rule today: [0151](./0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap-sends-what-the-screen-printed.md) states it in one place. A dialog becomes a card only by its own words, and a tap sends only keys the screen printed, plus the arrows of a walk, plus seven named exceptions, each with its file (three unprinted Enters on Claude, the Antigravity artifact review, the sticky edge arrow of a clamped list, the unread card's declared cancel key, and the edit keys that clear a field). A tap on a pointed row is walked, verified by a fresh read, then confirmed (0080, which stays live and replaced the "one batch" wording of 0055, 0058, 0076 and 0078, now stubs), and an AskUserQuestion answer is typed into its field (0113, live). Every card renders in one dock above the belt and can be put down. A dialog Collie cannot read still gets a way out (0053); 0142 widens that card and changes 0009 in one point, and is not built yet. The sign-in box Claude draws over its live input box is no dialog: it lifts by its shape and place, its title is a label, and it links only an https address or a loopback http one (0159). A dialog with no top edge, taller than the screen, is answered with the keys: its card offers no option (0183).
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -209,6 +214,7 @@ The rule today: [0151](./0151-a-dialog-becomes-a-card-by-its-own-words-and-a-tap
 | [0109](./0109-an-above-prompt-notice-is-not-a-modal.md) | An above-prompt notice whose keys act on a one-character box is not a modal. | Accepted |
 | [0113](./0113-an-askuserquestion-answer-is-typed-into-its-field.md) | An AskUserQuestion answer is typed into its field. | Accepted |
 | [0159](./0159-the-sign-in-box-is-known-by-its-shape-and-place-and-its-title-is-a-label.md) | The sign-in box over the input box is known by its shape and place; an unknown title lifts only a keyless box with a link. | Accepted |
+| [0183](./0183-a-dialog-with-no-top-edge-is-answered-with-the-keys.md) | A dialog with no top edge (taller than the screen) is refused before any key; its ask carries `edge: "missing"`, and its card offers no option, only the keys sentence and the Keys pad. | Accepted |
 
 ### Harness specifics and WalkyTalky
 
@@ -360,6 +366,8 @@ The rule today: Tricks that react and the local API stand on one internal event 
 | [0177](./0177-the-check-at-the-end-of-a-turn.md) | At the end of a Claude Code turn a second `Stop` entry (`collie beacon check`) showed the agent its open asks once and `collie walky keep` confirmed an ask. | Superseded by 0178 |
 | [0178](./0178-the-reminder-of-open-asks-rides-on-the-prompt.md) | Claude Code's `UserPromptSubmit` and `SessionStart` hooks run `collie beacon asks`, which prints the session's open asks as context next to the prompt; the bridge decides, marks asks fresh, unchecked or carried, closes them on `/clear`, and `collie walky cancel` takes 1 to 5 ids. | Accepted |
 | [0179](./0179-the-hill-and-the-decision-become-asks.md) | The Hill and the Decision become Asks and an ask with no alias (old names fail with one sentence), and an addendum: no priority, no notification for any card, no test card; the crew wire keeps one fixed priority. | Accepted |
+| [0180](./0180-an-ask-outlives-its-agent-process-marked-ended.md) | A Claude Code ask follows its conversation: when its agent exits and the pane stays, it stays open marked ended, the phone mutes it and the bridge refuses an answer; a resume restores it, and it closes only when the pane closes or a new conversation provably took it (a nested run never closes it). Crew members' asks keep the old rule. | Accepted |
+| [0181](./0181-a-local-door-for-programs-of-the-same-user.md) | A local door: `<stateDir>/door/sock` serves a paired device's allow-listed routes with no token to a program of the same user, named by SO_PEERCRED; fail closed, Linux only, a caller in an agent's pane refused; each row names the table operation it moves to, and 0155's `read` ceiling for `api/sock` stands. | Accepted |
 
 ### Process, lint and tests
 
@@ -373,7 +381,7 @@ The rule today: oxlint plus the vendored anti-slop rules is the lint gate, with 
 
 ### Other: the mirror, the mux port, configuration and translation
 
-The rule today: Collie runs no terminal emulator (0008); an adapter that reads raw VT, such as Rex's, keeps two stateless row transforms and nothing more (0162, proposed, which amends 0008 in scope). Collie owns a multiplexer port in its own vocabulary, with Herdr as one adapter (0022); an adapter declares its freshness, focus and shape (0031). "Never write the operator's screen" is stated in three places, 0008 (geometry writes), 0031 (the phone moves the terminal only on a named tap) and 0126 (never send focus when a worktree opens as a space, which replaced 0032). The operator's command rows replace the catalog on the panes they address, per surface for the bar (0018, 0043), and configuration reads default, machine file, instance file, then the environment (0040). The UI is translated by a typed dictionary (0030), and a push title is a code the phone translates (0074).
+The rule today: Collie runs no terminal emulator (0008); an adapter that reads raw VT, such as Rex's, keeps two stateless row transforms and nothing more (0162, proposed, which amends 0008 in scope). Collie owns a multiplexer port in its own vocabulary, with Herdr as one adapter (0022); an adapter declares its freshness, focus and shape (0031). A pane carries the program's own status record beside Collie's verdict, filled only from the program's report, on herdr-core and rex (0182). "Never write the operator's screen" is stated in three places, 0008 (geometry writes), 0031 (the phone moves the terminal only on a named tap) and 0126 (never send focus when a worktree opens as a space, which replaced 0032). The operator's command rows replace the catalog on the panes they address, per surface for the bar (0018, 0043), and configuration reads default, machine file, instance file, then the environment (0040). The UI is translated by a typed dictionary (0030), and a push title is a code the phone translates (0074).
 
 One live record for this topic is being written.
 
@@ -388,3 +396,5 @@ One live record for this topic is being written.
 | [0043](./0043-operator-bar-rows-replace-the-bar-not-the-palette.md) | Operator `bar = true` rows replace the bar, not the Agent palette. | Accepted |
 | [0074](./0074-a-push-title-is-a-code-the-phone-translates.md) | A push title is a code the phone translates. | Accepted |
 | [0162](./0162-an-adapter-that-reads-raw-vt-keeps-two-stateless-row-transforms.md) | An adapter that reads raw VT turns a cursor-forward into spaces and drops what is not SGR, row by row, and nothing more. | Proposed |
+| [0182](./0182-a-pane-carries-the-programs-own-status-record.md) | A pane carries the program's own OSC 7501 record (`programStatus`), cleaned by one function, beside `status` and `blockedBy` and deciding neither; herdr-core and rex fill it, the rest leave it absent, and no screen is read to make one. | Accepted |
+| [0186](./0186-a-push-may-say-what-the-agent-waits-on.md) | A blocked pane's push says what the agent waits on, in its own words, masked; on by default, off in Settings or by `push_words`; the words change only the title and the body. | Accepted |

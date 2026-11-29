@@ -26,7 +26,7 @@ plain folders on disk.
 
 ```bash
 npm run build                  # Build CLI, support.js, all 8 editors, Shell, frame-host, DSH plugin
-npm run desktop                # Fresh local Desktop + Vite React/CSS hot updates; rebuild/restart main and runtime on edits
+npm run desktop                # Fresh local Desktop + Vite React/CSS hot updates; rebuild/restart main and runtime on edits (--shared-home: your real library)
 npm run build -- --only cli    # Partial build: cli|support|editors|types|shell|frame|dsh (sea: single executable, only when asked)
 node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/
 npm run typecheck              # TypeScript check across the workspace
@@ -44,6 +44,9 @@ cd apps/desktop && npm run package:release      # Developer ID signed, notarized
 
 Node.js **22.18+** is required.
 
+The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 for every
+pull request and every push to `main`; it does not run `npm run e2e`.
+
 ## Documentation sync rule (mandatory)
 
 Whenever you **add, remove, or modify** a user-facing or agent-facing feature, you MUST update the corresponding
@@ -52,13 +55,13 @@ documentation in the same change—both English (`*.md`) and Simplified Chinese 
 | If you change… | Update these docs |
 | --- | --- |
 | An artifact type's features, commands, format, imports, or exports | `artifact-types/<type>/SKILL.md` (+ `reference/`), `artifact-types/<type>/artifact-type.json`, `docs/types/<type>.md` & `.zh-CN.md`, and `docs/artifact-types.md` & `.zh-CN.md` (plus `README.md` & `README.zh-CN.md` if summary/exports change). |
-| Add or remove an artifact type | All of the above, plus `skills/open-artifact/SKILL.md`, `docs/README.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `plugins/README.md`, and `docs/references/artifact-types.md`. |
+| Add or remove an artifact type | All of the above, plus `skills/open-artifact/SKILL.md`, `docs/README.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `plugins/README.md`, `docs/references/artifact-types.md`, and the type lists in `.github/ISSUE_TEMPLATE/bug.yml` & `feature.yml`. |
 | MCP tools, CLI commands, hooks, or comment/wake behavior | `skills/open-artifact/SKILL.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, and `docs/references/architecture.md`. |
 | The Harness API, `harness-kit`, the Shell embed protocol, harness profiles, or `examples/harness-*` | `docs/integrating*.md` and `docs/integrating/` (EN & zh-CN), `docs/spec/` (EN & zh-CN), `packages/harness-kit/README.md`, the example's README. |
 | Agent app plugins or install steps | `plugins/<app>/README.md`, `plugins/README.md`, `README.md` & `README.zh-CN.md`. |
 | Where new artifacts go, a settings key, `open-artifact config`, or a shipped profile's `policy.artifacts` | `docs/settings.md` & `.zh-CN.md`, `plugins/README.md` and the app's `plugins/<app>/README.md`, `docs/spec/profile.md` & `.zh-CN.md`, `docs/references/architecture.md`. |
 | Self-hosting, remotes, or host plugins | `docs/hosting*.md`, `docs/connecting-agents*.md`, `docs/plugins*.md` (both EN & zh-CN), `packages/host/README.md`. |
-| Build scripts, workspace packages, or release workflow | `AGENTS.md`, `docs/references/build-test-release.md`, `docs/references/architecture.md`. |
+| Build scripts, workspace packages, or release workflow | `AGENTS.md`, `docs/references/build-test-release.md`, `docs/references/architecture.md` (and `CONTRIBUTING.md` & `.zh-CN.md` when setup, the Check workflow or what a pull request needs changes). |
 
 See [docs/references/docs-maintenance.md](docs/references/docs-maintenance.md) for the full checklist and writing conventions.
 

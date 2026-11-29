@@ -48,6 +48,7 @@ All options for `$XDG_CONFIG_HOME/agent-deck/config.toml` (default `~/.config/ag
 - [[performance] Section](#performance-section)
 - [[core] Section](#core-section)
 - [[macapp] Section](#macapp-section)
+- [[voice] Section](#voice-section)
 - [[browser] Section](#browser-section)
 - [[ask] Section](#ask-section)
 - [[feedback] Section](#feedback-section)
@@ -712,7 +713,7 @@ branch_prefix       = "fork/" # Auto branch name = <branch_prefix><sanitized-tit
 | `docker` | string | `"auto"` | Docker isolation for the fork: `"auto"` matches the parent (sandboxed parent → a fresh container; otherwise none), `"on"` always sandboxes, `"off"` never. |
 | `branch_prefix` | string | `"fork/"` | Prefix for the auto-suggested fork branch name. Applies to both quick fork and the `Shift+F` dialog. |
 
-> **Note:** Forking is supported across Claude, OpenCode, Pi, Codex, and Oh My Pi (and Codex-compatible custom tools) via each tool's native fork, in the TUI, CLI (`agent-deck session fork <id>`), and Web UI. The Web/API endpoint (`POST /api/sessions/{id}/fork`) performs a plain tool-native fork and does **not** apply these `[fork]` worktree/state/Docker defaults — those are TUI quick-fork/dialog scope. Codex forking requires a codex CLI with `codex fork <session-id>` support.
+> **Note:** Forking is supported across Claude, OpenCode, Pi, Codex, Oh My Pi, and Antigravity (and Codex-compatible custom tools) via each tool's fork flow, in the TUI, CLI (`agent-deck session fork <id>`), and Web UI. The Web/API endpoint (`POST /api/sessions/{id}/fork`) performs a plain tool-native fork and does **not** apply these `[fork]` worktree/state/Docker defaults — those are TUI quick-fork/dialog scope. Codex forking requires a codex CLI with `codex fork <session-id>` support.
 
 ## [conductor] Section
 
@@ -756,7 +757,7 @@ fanout_hint = true       # Default: true
 |-----|------|---------|-------------|
 | `inject_identity` | bool | `true` | Tell every spawned session, through its harness's own instruction mechanism, that it runs inside agent-deck: its session id, title, tool, group, profile, account, parent session and project path, the six most useful `agent-deck` commands, `session current --json` as the way to fetch the live record, and the `===AGENTDECK_DONE===` completion sentinel. The block (under 40 lines) is regenerated from the session record on every start/restart and written to `<data-dir>/agent-deck/runtime/identity/<session-id>/identity.md`; its path is exported as `AGENTDECK_IDENTITY_FILE`. Per-session opt-out: `agent-deck add|launch --no-identity`. `inject_identity = false` is the *global* layer's value only — a `context_level` set on a group or session still overrides it (global < group < session precedence; the per-session `--no-identity` opt-out is the one thing that keeps winning over everything). |
 | `context_level` | string | `""` (falls back to `full`) | Global default for how much of the identity block a spawned session's harness receives (issue #2260): `none` (no injection, same as `inject_identity = false`), `primer` (short session-identity block: id/title/tool/parent), or `full` (the complete block `inject_identity` describes). Overridden per group (`[groups."<path>"].context_level`, ancestor-walking) or per session (`agent-deck session set <id> context-level <level>`). Precedence: `--no-identity` (session) > session `context_level` > group `context_level` (nearest ancestor) > global `context_level` > global `inject_identity=false` > default `full`. Inspect what a session actually resolves to with `agent-deck session primer [id]`; `agent-deck config get launch.context_level` prints the global layer only (`none` when `inject_identity = false`). |
-| `nest_under_parent` | bool | `false` | What `add` and `launch` do when run from inside a sub-session without `--parent`. `false` keeps the long-standing behaviour: the new session starts top-level, in the group derived from its folder, with no parent link and no note. `true` links it under the calling sub-session's own parent (one hop, never further), picks its group by the same rules as any child of that parent (`add` takes the parent's group; `launch` keeps the folder-derived group unless `--inherit-group` or a worktree child), prints a one-line note on stderr, and records the calling sub-session in a `launched-by` hint next to the `parent` hint (`launch --json` shows both under `hints`; `parent_id` is the session it was actually linked to). With `true`, a caller whose parent no longer exists starts top-level with a note instead of failing, a caller whose parent is itself a sub-session is refused naming both ids, and `--no-parent` from a sub-session prints where the session would otherwise have landed. An explicit `--parent <sub-session>` is refused either way (single level only). The `--startup-query` capacity pre-check follows the same rule. |
+| `nest_under_parent` | bool | `false` | What `add` and `launch` do when run from inside a sub-session without `--parent`. `false` keeps the long-standing behaviour: the new session starts top-level, in the group derived from its folder, with no parent link and no note. `true` links it under the calling sub-session's own parent (one hop, never further), picks its group by the same rules as any child of that parent (`add` takes the parent's group; `launch` keeps the folder-derived group unless `--inherit-group` or a worktree child), prints a one-line note on stderr, and records the calling sub-session in a `launched-by` hint next to the `parent` hint (`launch --json` shows both under `hints`; `parent_id` is the session it was actually linked to). With either value, when the calling sub-session is a Claude session, the new session reports to it (`reports_to`, also the `launched-by` hint): its records go to that sub-session's inbox and wake it under the usual gate, never to the sub-session's own parent, and `--no-parent` records no `reports_to`. With `true`, a caller whose parent no longer exists starts top-level with a note instead of failing, a caller whose parent is itself a sub-session is refused naming both ids, and `--no-parent` from a sub-session prints where the session would otherwise have landed. An explicit `--parent <sub-session>` is refused either way (single level only). The `--startup-query` capacity pre-check follows the same rule. |
 | `prompt_suggestions` | string | `"children-off"` | Claude Code prompt suggestions (the dim predicted next message Claude paints in an empty composer) in sessions agent-deck launches. `children-off`: a session launched with a parent (a worker, a conductor's child) starts with `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false`; a root session, the kind a person attaches to and drives, is left alone. `on`: agent-deck never sets the variable, so Claude's own `promptSuggestionEnabled` setting decides. `off`: every Claude session starts with suggestions disabled. Also accepts `true`/`false`. Applied at start, restart and resume, on the first launch of a fork (a TUI fork with a parent chosen is a parented session; `session fork` from the CLI or the web makes a root fork) and on a cross-harness switch into Claude (the target keeps the source's parent). See [Prompt suggestions](#prompt-suggestions-in-launched-sessions). |
 | `fanout_hint` | bool | `true` | Adds one "Working style" line to the injected identity block of Claude-family sessions (claude and custom tools wrapping it; primer and full levels): "Use a dynamic Workflow (fan-out agents) for every set of independent steps; serial only what must be ordered." Other tools never get it. `false` leaves it out and changes nothing else. It rides on identity injection, so `--no-identity`, `inject_identity = false` or `context_level = "none"` mean no block and no hint. `launch-subagent.sh` appends the same line to the prompt only for a claude child with no identity block (global level `none`) and honours `false` and `--no-fanout-hint`. Also `agent-deck config get/set launch.fanout_hint`. |
 
@@ -778,7 +779,7 @@ SSH and Docker-sandboxed sessions get the block too: claude/pi/omp as inline `--
 
 Precedence, most specific first: the session override (`agent-deck session set <id> prompt-suggestions children-off|on|off`, empty clears it) > `[profiles.<active-profile>.claude].prompt_suggestions` > `[launch].prompt_suggestions` > `children-off`. A malformed value at any layer is ignored and the next layer decides. Changes take effect on the session's next start or restart. `agent-deck config set launch.prompt_suggestions off` writes the global key.
 
-`children-off` keys on the parent link alone. A worker launched with `--no-parent`, or one a sub-session launches while `[launch] nest_under_parent = false` (it becomes a top-level session), is a root session and keeps suggestions on; set `off` globally or per profile if you want those off too. The per-session override is not copied to a fork or to a cross-harness switch target: the new session follows the profile, `[launch]` and `children-off` rules.
+`children-off` treats a session as a child when it has a parent link or reports to the session that launched it (`reports_to`, set when a Claude sub-session launches it, with `[launch] nest_under_parent` on or off). A worker launched with `--no-parent`, or one a shell or non-Claude sub-session launches while `nest_under_parent = false`, is a root session and keeps suggestions on; set `off` globally or per profile if you want those off too. The per-session override is not copied to a fork or to a cross-harness switch target: the new session follows the profile, `[launch]` and `children-off` rules.
 
 ```toml
 [launch]
@@ -1056,6 +1057,7 @@ fields = ["version", "sessions_by_status", "load", "memory", "disk"]
 [web]
 mutations_enabled = true                      # Accept POST/PATCH/DELETE from the web UI
 allowed_hosts = ["machine.tailnet.ts.net"]    # Extra exact HTTP Host names for proxies
+stream_remotes = ["box"]                      # Remotes whose session.status GET /events/state also carries
 trusted_domains = [                           # Links to these hosts open without a confirm
   "gitlab.mycorp.example",
   "gerrit.mycorp.example",
@@ -1069,6 +1071,7 @@ file_link_roots = ["~/projects", "~/Downloads"]  # file:// links under these ope
 |-----|------|---------|-------------|
 | `mutations_enabled` | bool | `true` | When `false`, mutating endpoints (POST/PATCH/DELETE) return HTTP 403 and the web UI hides its write affordances. `--read-only` forces this off regardless of the config value. Assistant tokens on this server (`/mcp`, `/api/assistant/v1/`) can then read but not send, approve or launch. It is a web setting only: `agent-deck connect serve` (stdio MCP) does not read it, and there the token's scopes decide. |
 | `allowed_hosts` | []string | `[]` | Extra exact HTTP Host names for reverse proxies or Tailscale Serve. Optional `:port` limits an entry to that port. Case-insensitive; no URLs, wildcards, or suffix matching. Repeat `--allowed-host` for temporary additions. Unknown Hosts receive HTTP 421, including WebSocket upgrades. |
+| `stream_remotes` | []string | `[]` | Remotes (names from `[remotes.<name>]`) whose own `session.status` frames `agent-deck web` follows over ssh and republishes on this host's bus with `host: <name>`, so `GET /events/state` carries their status too. `--stream-remotes` replaces it when given. An unknown name stops the server at start. |
 | `trusted_domains` | []string | `[]` | Hosts whose links open straight from the web terminal, skipping the "this link could potentially be dangerous" confirm. Everything not listed still confirms. Matching is on **host** only: case-insensitive, port- and path-independent. An entry may be a bare host (`gitlab.corp.example`), a pasted URL (reduced to its host), or `*.base.example` to match **subdomains** of `base.example` (not the bare base itself). Only `http`/`https` links are ever auto-opened. Unusable entries (`*`, `*.example`, blanks) are dropped. |
 | `confirm_link_open` | bool | `true` | Confirm before opening a web-terminal link whose host is **not** in `trusted_domains`. Set `false` to accept the risk and open every link directly — prefer `trusted_domains`, which keeps the safety net for arbitrary links. |
 | `file_link_roots` | []string | `[]` (off) | Directories whose files a web-terminal `file://` link may open (a browser on the deck's http origin can't load `file://` itself). A link under a root opens in a new tab through `GET /api/files?path=<abs>` on the deck's own origin, with the usual token auth, so it also works from a phone. `~` and `$VARS` expand. Relative entries, entries naming an unset or empty `$VAR`, `/`, and any directory that contains your home directory, `~/.ssh` or agent-deck's config or data directory (such as `/home`, `/Users` or `$HOME/..`) are refused with a warning at `agent-deck web` start (and listed under `refused` by `agent-deck file roots --json`), so a root can never widen to the whole disk. Symlinks and `..` are resolved before the root check and the file is opened through the resolved root, so nothing outside a root can be read. Regular files only (no directory listings), up to 32 MiB. PNG, JPEG, GIF, WebP, AVIF, BMP and ICO are shown as images; other text (including HTML and SVG) is shown as plain text, and binary files download. A `file://<host>/path` link (what `ls --hyperlink` emits) opens only when the host is the deck machine's own hostname; a `file:///path` link with no host is taken as the deck machine's, even when the pane runs an ssh session to another machine. With no roots, or for a link outside them or on another host, a click copies the path instead. A hard link inside a root to a file elsewhere is served like any file in the root, so only list folders whose contents you control. Pick project or report folders, not your whole home directory. `agent-deck file read <path> [--json]` and `agent-deck file roots [--json]` apply the same rules from the CLI (and `file read` also refuses dotfiles and secret-like names below the root, such as `.env`, `.git/`, `id_rsa`, `*.pem`, with code `private`, the rule the phone's pages use), and `agent-deck remote <name> file read ...` reads under that remote's own roots. |
@@ -1123,7 +1126,7 @@ index_rate_limit = 20       # Files/second for indexing
 
 ## [recall] Section
 
-Recall, the cross-harness conversation store (`docs/recall.md`). The durable hint layer (`add`/`launch --hint/--tag/--ticket/--why`, `session annotate`) lives in the profile's `state.db` and does not depend on this section. `enabled` gates the transcript index (`agent-deck recall ...` and the TUI `G` key), one machine-global `recall.db` in the data dir beside `profiles/` covering Claude (every profile), Codex, pi, Gemini, OpenCode and Hermes. It also gates the web timeline routes `GET /api/sessions/{id}/timeline` and `.../timeline/stream`, which read transcripts without the index.
+Recall, the cross-harness conversation store (`docs/recall.md`). The durable hint layer (`add`/`launch --hint/--tag/--ticket/--why`, `session annotate`) lives in the profile's `state.db` and does not depend on this section. `enabled` gates the transcript index (`agent-deck recall ...` and the TUI `G` key), one machine-global `recall.db` in the data dir beside `profiles/` covering Claude (every profile), Codex, pi, Gemini, OpenCode and Hermes. It also gates the web timeline routes `GET /api/sessions/{id}/timeline` and `.../timeline/stream`, which read transcripts without the index. It is the transcript-egress switch: with it false, `recall timeline`/`follow` rows work on the box itself, but a relayed read (`AGENTDECK_FROM_REMOTE=1`) always refuses with "recall is off", and so does any other non-interactive ssh exec unless it sets `AGENTDECK_LOCAL_READ=1`. Not an access-control boundary.
 
 ```toml
 [recall]
@@ -1423,6 +1426,36 @@ status_events = false      # Status owners publish session.status and session.tu
 | `transcript_events` | bool | `false` | The notify daemon publishes a `session.transcript` frame whenever a live session's native transcript grows. Restart required. |
 | `status_events` | bool | `false` | Every status owner (TUI poller, notify daemon) publishes `session.status` and `session.turn` frames on each status transition. |
 
+## [voice] Section
+
+Owner rules of the voice desk (`agent-deck voice do`, [docs/voice-desk.md](../../../docs/voice-desk.md)):
+whose sessions a spoken command may reach. Read on every `voice do` call; no restart.
+
+```toml
+[voice]
+owner_groups   = ["team/alex"]   # his groups, each with its subgroups
+owner_profiles = ["work"]        # every session of these profiles is his
+home           = "conductor-ops" # the session voice talks to by default (id or title)
+
+[voice.people.sam]               # someone else whose sessions the deck can see
+groups   = ["team/sam"]
+profiles = []
+names    = ["samuel"]            # other spoken names; the key "sam" is always one
+```
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `owner_groups` | list of group paths | `[]` | The owner's groups. A group covers its subgroups. |
+| `owner_profiles` | list of profiles | `[]` | Profiles whose every session is the owner's. |
+| `home` | session id or title | `""` | The session voice talks to by default and "go home" returns to. Empty, or the session is gone: his conductor session by the owner rules (`error` says when the configured one is gone). `agent-deck voice home --json` and the `home` field of `voice state --json` report it (`source`: `config`, `default` or `none`). |
+| `people.<name>.groups` | list of group paths | `[]` | Another person's groups. Their sessions are refused by name ("That is Sam's session."), never acted on. |
+| `people.<name>.profiles` | list of profiles | `[]` | Profiles that are wholly that person's. |
+| `people.<name>.names` | list of strings | `[]` | Other spoken names of that person; a spoken name holding one is refused even when no session matches. |
+
+With both owner lists empty, every session not listed under a person counts as the owner's. With an owner list set, a
+session in nobody's list is not a voice target at all. The most specific rule wins (a longer group path beats a
+shorter one, a group beats a whole profile); a tie between the owner and a person goes to the person.
+
 ## [browser] Section
 
 The opt-in for `agent-deck browser <op>` (docs/macapp-browser.md). Off by default.
@@ -1523,7 +1556,7 @@ Setting a key here does more than add an option: for the keys agent-deck sets it
 | Key | agent-deck default | Why it exists |
 |-----|--------------------|---------------|
 | `escape-time` | `10` | tmux's 500ms default makes Vim and editors feel sluggish. |
-| `extended-keys` | `on` | Forwards Shift+Enter and other modified keys to the agent (tmux 3.2+). A deliberate `set -s extended-keys off` in your tmux config needs this opt-out to survive. |
+| `extended-keys` | `on` | Forwards Shift+Enter and other modified keys to the agent (tmux 3.2+). `off` also stops Agent Deck from requesting xterm `modifyOtherKeys` from the outer terminal, avoiding dropped modified Unicode keys with tmux 3.4. A deliberate `set -s extended-keys off` in your tmux config needs this opt-out to survive. The value must be the quoted TOML string `"off"` (an unquoted `false` fails the whole config decode); case and surrounding spaces are ignored. With `off`, Shift+Enter acts like Enter: the dashboard's Shift+Enter (open in a new tab/window) attaches in place and Shift+Enter in prompt dialogs submits instead of inserting a newline. Ctrl+J and Alt+Enter still insert a newline. The setting is read at startup and when Agent Deck restarts itself in place; a live edit of `config.toml` takes effect after a restart. |
 | `extended-keys-format` | `csi-u` | Delivers modified keys as `ESC[13;2u` (the kitty form Claude Code reads) rather than xterm's `ESC[27;2;13~`, which Claude Code ignores. |
 | `terminal-features` | `*:hyperlinks:extkeys` | OSC 8 hyperlink tracking plus extended key reporting. Server-wide — see the note below. |
 | `window-size` | `latest` (`largest` on tmux < 3.1) | The window follows the client that most recently attached, typed or resized, so two people on one session each see it full-size while using it; `smallest` boxed every larger terminal into a corner with dots, `largest` produced a size no client could show once geometries crossed. Accepted values: `largest`, `smallest`, `manual`, `latest`. |

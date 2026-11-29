@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EtienneLescot/n8n-as-code` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `EtienneLescot/n8n-as-code` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EtienneLescot/n8n-as-code` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,10 +65,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`packages/skills/src/agent-skills/n8n-architect/SKILL.md`](packages/skills/src/agent-skills/n8n-architect/SKILL.md) |
 | 5 | ✓ | [`packages/vscode-extension/test-workspace/AGENTS.md`](packages/vscode-extension/test-workspace/AGENTS.md) |
 | 6 | ✓ | [`plugins/claude/n8n-as-code/skills/n8n-architect/SKILL.md`](plugins/claude/n8n-as-code/skills/n8n-architect/SKILL.md) |
-| 7 | ✓ | [`plugins/cursor/n8n-as-code/skills/n8n-architect/SKILL.md`](plugins/cursor/n8n-as-code/skills/n8n-architect/SKILL.md) |
-| 8 | ✓ | [`plugins/openclaw/n8n-as-code/skills/n8n-architect/SKILL.md`](plugins/openclaw/n8n-as-code/skills/n8n-architect/SKILL.md) |
-| 9 | ✓ | [`skills/n8n-architect/SKILL.md`](skills/n8n-architect/SKILL.md) |
-| 10 | ✓ | [`skills/README.md`](skills/README.md) |
+| 7 | ✓ | [`plugins/codex/n8n-as-code/skills/n8n-architect/SKILL.md`](plugins/codex/n8n-as-code/skills/n8n-architect/SKILL.md) |
+| 8 | ✓ | [`plugins/cursor/n8n-as-code/skills/n8n-architect/SKILL.md`](plugins/cursor/n8n-as-code/skills/n8n-architect/SKILL.md) |
+| 9 | ✓ | [`plugins/openclaw/n8n-as-code/skills/n8n-architect/SKILL.md`](plugins/openclaw/n8n-as-code/skills/n8n-architect/SKILL.md) |
+| 10 | ✓ | [`skills/n8n-architect/SKILL.md`](skills/n8n-architect/SKILL.md) |
+| 11 | ✓ | [`skills/README.md`](skills/README.md) |
 
 ---
 

@@ -93,6 +93,7 @@ JSON is UTF-8 with `ensure_ascii=False` (Japanese explanations preserved). Sensi
 - Do not override the IBD rule definitions unless `config/default.yaml` is changed deliberately.
 - Always explain which dates contributed to the active count.
 - Treat missing or unreliable volume data as a warning (audit_flag), not as a Distribution Day.
+- If the FMP plan refuses a symbol's price history (HTTP 402 premium/restricted endpoint, or 403 legacy after the fallback), keep the run for the other indexes but report the symbol in `audit.symbols_unavailable` (`reason: plan_gated`) and in the Markdown audit block. A plan restriction is not a market result.
 - Do not place trades. The portfolio action is a risk-management suggestion, not an execution instruction.
 
 ## CLI
@@ -107,7 +108,7 @@ python3 skills/ibd-distribution-day-monitor/scripts/ibd_monitor.py \
 ```
 
 ## API Requirements
-FMP API key required. Free tier (250 calls/day) is sufficient for daily QQQ + SPY runs.
+FMP API key required. The call volume of a daily QQQ + SPY run is small, but on the free plan QQQ history can be refused (HTTP 402/403) while SPY works. The run then reports the symbol as plan-gated instead of a clean market read, and a paid plan may be needed (see `docs/en/getting-started.md#fmp-plans`).
 
 ## Related Skills
 - `ftd-detector`: Bottom confirmation via Follow-Through Days (counterpart of this top-side signal).

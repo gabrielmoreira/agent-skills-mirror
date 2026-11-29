@@ -59,11 +59,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/build_workspace_app/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/build_workspace_app/SKILL.md) |
-| 2 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/configure_mcp_server/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/configure_mcp_server/SKILL.md) |
-| 3 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/develop_extension/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/develop_extension/SKILL.md) |
-| 4 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/use_openbb_cli/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/use_openbb_cli/SKILL.md) |
-| 5 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/work_with_server/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/work_with_server/SKILL.md) |
+| 1 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/build-workspace-app/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/build-workspace-app/SKILL.md) |
+| 2 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/configure-mcp-server/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/configure-mcp-server/SKILL.md) |
+| 3 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/develop-extension/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/develop-extension/SKILL.md) |
+| 4 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/use-openbb-cli/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/use-openbb-cli/SKILL.md) |
+| 5 | ✓ | [`openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/work-with-server/SKILL.md`](openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/work-with-server/SKILL.md) |
 
 ---
 

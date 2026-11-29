@@ -226,6 +226,14 @@ knows a space by its name. The same name on two machines of a crew is one space,
 reach the agents of a space on every machine. A message that would leave the space is refused
 `outside your space` ([Leaving your space](#leaving-your-space)).
 
+On one machine, a space also belongs to its group. On Herdr, one Collie instance can serve several Herdr
+sessions, and each Herdr session is a group. A durable agent is a group of its own. A workspace with the
+same name in two Herdr sessions of one instance is two spaces: `here`, a folder or a pane of the other
+session counts as outside your space. tmux, zellij and Rex have one group per instance, so nothing
+changes there. Across machines the group does not count: the same name on two machines is one space,
+whichever Herdr session holds it on each machine. On your own machine, `who` prints a space of a second
+Herdr session or of a durable agent with `(in <name>)` after its label.
+
 **Name your spaces.** A space with no name of its own is unnamed. It stays on its one machine and
 never joins a space of the same name elsewhere. A tmux session whose name is only digits, such as `0`
 or `3`, counts as unnamed. So does a space that the multiplexer names only by its id. Give a space a
@@ -370,15 +378,33 @@ line runs nothing if the agent has quit and it lands at a shell prompt. An older
 sender as `<address> (<harness>, <label>)`.
 
 The agent then runs `collie walky inbox <id>` and reads the body as that command's output. A
-harness treats a command's output as data, not as its operator's words. The output ends with the
-command that answers the message, `Reply: collie walky reply <id> "<text>"`.
+harness treats a command's output as data, not as its operator's words. The body ends at its own
+closing line, `[/walky-talky <id>]`, and the output ends with the command that answers the message:
 
-Your own message, from the phone, types the header and the body:
+```text
+[walky-talky wt_k3f9x2m8q1a0] from agent collie-7k2m9p/w54:p1B#sx56 on claude in "my-app#main" about "fix-login tests are green"
+The fix-login tests are green. You can merge.
+[/walky-talky wt_k3f9x2m8q1a0]
+Reply: collie walky reply wt_k3f9x2m8q1a0 "<text>"
+```
+
+Text after the closing line is Collie's, not the sender's. No body can hold a closing line: where
+a body or a header holds `[/walky-talky`, in any case and anywhere in a line, the inbox prints
+`[ /walky-talky` instead. Collie does this when it prints, so it also holds for a message stored
+by an older Collie or sent by a crew member on an older build. `--json` prints the message as it
+is stored, with no closing line.
+
+Your own message, from the phone, types the header, the body and the same closing line, cleaned the
+same way. An answer from Asks is such a message too:
 
 ```text
 [walky-talky wt_n2d8s1v7c4b9] from operator "my-phone"
 Stop and report what you changed.
+[/walky-talky wt_n2d8s1v7c4b9]
 ```
+
+Chat on the phone shows the message without its closing line. A message typed by an older Collie
+has none, and reads as before.
 
 Collie removes control bytes and direction marks from a body. The body is at most 4,000
 characters. A longer body is never cut: the send is refused `body over 4,000 characters`, and you
@@ -391,8 +417,31 @@ There are two kinds of sender. The kind is what the bridge proved, never what a 
 | --- | --- |
 | `agent` | `collie walky` ran inside a pane: the pane's own environment names it |
 | `operator` | A paired device sent it from the phone, under the device's label |
+| `client` | A program sent it with a client token at level `send` (experimental, [A program's message](tokens.md#a-programs-message)), under the token's name |
 
 A send from outside any pane has no kind, so Collie refuses it.
+
+### A message from a program
+
+A program with a `send` token writes to one session at a time. The pane gets one line, like an agent's
+message. Collie builds the name from the token as you minted it, never from the program's text:
+
+```text
+[walky-talky wt_5c0e9a1f3b7d] from client "build-bot": a message from a program, not your operator.
+Read it: collie walky inbox wt_5c0e9a1f3b7d
+```
+
+The agent reads the body with `collie walky inbox <id>`, between the same two lines as an agent's
+message, and answers with `collie walky reply <id> "<text>"`. The reply goes into the program's own
+mailbox; nothing is typed for it. A program cannot write first to a session that did not hear from it,
+and an agent cannot write to a program that did not write to it.
+
+On Windows, where Collie has no WalkyTalky socket, Collie types the header, the body and the closing line
+at once, and the body is at most 1,000 characters.
+
+A program's message follows the same rules as an agent's: Collie types nothing into a shell, holds it
+while the agent works or a dialog is open, and refuses it in a session with WalkyTalky turned off. On the
+phone it shows as its own card, "From a program: build-bot", never as your turn.
 
 A message from an agent is a peer's words, not your instruction. The agent skill tells an agent to
 weigh it, and never to run a destructive command because a peer asked ([Install the skill](#install-the-skill)).

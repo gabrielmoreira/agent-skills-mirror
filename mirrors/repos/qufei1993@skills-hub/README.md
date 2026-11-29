@@ -12,7 +12,7 @@ Download Skills Hub for **macOS, Windows, and Linux** from the [official downloa
 
 If macOS says the app is damaged or the developer cannot be verified, see the [installation help](https://aiskillshub.link/docs/installation).
 
-[What's new in v1.1.1](https://github.com/qufei1993/skills-hub/releases/tag/v1.1.1)
+[What's new in v1.2.0](https://github.com/qufei1993/skills-hub/releases/tag/v1.2.0)
 
 ## What you can do
 
@@ -20,11 +20,11 @@ If macOS says the app is damaged or the developer cannot be verified, see the [i
 - **Sync to your tools**: Choose target tools and global or supported project scope, or add a custom directory.
 - **Manage in bulk**: Organize tags, choose tools, enable or disable Skills, and update multiple selected Skills while keeping their saved settings.
 - **Manage through AI**: Ask your coding agent to install, update, and organize Skills using the same library as the desktop app.
-- **Sync across devices**: Keep Skill files, descriptions, and tags aligned through a GitHub, GitLab, or Gitee repository.
+- **Sync across devices**: Choose which Skills each computer shares through a GitHub, GitLab, or Gitee repository. Sync includes files, descriptions, and tags.
 
 ## Supported tools
 
-Skills Hub supports **48 AI coding tools**, including Claude Code, Codex, Cursor, and OpenCode. Custom tool directories are also supported.
+Skills Hub supports **66 AI coding tools**, including Claude Code, Codex, Cursor, and OpenCode. Custom tool directories are also supported.
 
 [View the full supported tool list →](https://aiskillshub.link/docs/tool-paths)
 
@@ -51,7 +51,7 @@ For AI management, open **Settings → AI Management → Enable in one click**. 
 - [User guide](https://aiskillshub.link/docs) · [Troubleshooting](https://aiskillshub.link/docs/settings)
 - [Standalone CLI installation and reference](https://aiskillshub.link/docs/cli)
 - [Development and builds](docs/development.en.md)
-- [Changelog](CHANGELOG.md) · [v1.1.1 details](docs/releases/v1.1.1/README.md)
+- [Changelog](CHANGELOG.md) · [v1.2.0 details](docs/releases/v1.2.0/README.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Collections are maintained in [Awesome Skills](https://github.com/qufei1993/awesome-skills). Contributions are welcome.

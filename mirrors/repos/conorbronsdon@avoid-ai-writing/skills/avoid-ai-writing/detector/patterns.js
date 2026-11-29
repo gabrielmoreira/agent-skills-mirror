@@ -1286,6 +1286,9 @@ const AIDetector = (() => {
     while ((m = re.exec(text)) !== null) {
       const marker = m[1];
       if (!open) {
+        // A backtick fence's info string cannot contain a backtick
+        // (CommonMark 4.5), so "```npm install``` is ..." is inline code.
+        if (marker[0] === '`' && m[2].includes('`')) continue;
         open = { char: marker[0], len: marker.length, start: m.index };
       } else if (
         marker[0] === open.char &&
@@ -1325,7 +1328,12 @@ const AIDetector = (() => {
       }
       const start = i;
       while (i < text.length && text[i] === '`') i += 1;
-      runs.push({ start, end: i, length: i - start });
+      // CommonMark 2.4/6.1: a backslash escapes the run's first backtick, so it
+      // cannot open a span (the rest of the run still can). Inside a span a
+      // backslash is literal, so an escaped run still closes one.
+      let slashes = 0;
+      for (let j = start - 1; j >= 0 && text[j] === '\\'; j -= 1) slashes += 1;
+      runs.push({ start, end: i, length: i - start, escaped: slashes % 2 === 1 });
     }
 
     const ranges = [];
@@ -1335,17 +1343,26 @@ const AIDetector = (() => {
       if (lineEnd === -1) lineEnd = runs.length;
       const nextByLength = new Map();
       const nextSame = new Array(lineEnd - lineStart);
+      // An escaped opener looks for a run one backtick shorter; index it in the
+      // same backward pass so the scan stays linear.
+      const nextShorter = new Array(lineEnd - lineStart);
       for (let i = lineEnd - 1; i >= lineStart; i -= 1) {
         nextSame[i - lineStart] = nextByLength.get(runs[i].length);
+        if (runs[i].escaped) nextShorter[i - lineStart] = nextByLength.get(runs[i].length - 1);
         nextByLength.set(runs[i].length, i);
       }
       for (let i = lineStart; i < lineEnd;) {
-        const close = nextSame[i - lineStart];
+        let open = runs[i].start;
+        let close = nextSame[i - lineStart];
+        if (runs[i].escaped) {
+          open += 1;
+          close = nextShorter[i - lineStart];
+        }
         if (close === undefined) {
           i += 1;
           continue;
         }
-        ranges.push([runs[i].start, runs[close].end]);
+        ranges.push([open, runs[close].end]);
         i = close + 1;
       }
       lineStart = lineEnd + 1;
@@ -2702,8 +2719,9 @@ const AIDetector = (() => {
     // the regex above is line-anchored. Starting each <li> that directly
     // follows a closing `>` (`<ul><li>`, `</li> <li>`) on its own line gives
     // every item the same check; each scan then ends at the next item, so it
-    // stays linear. An `<li>` quoted mid-sentence, as in inline code, is not
-    // split off, so its dash still counts. This copy is used only for the count.
+    // stays linear. An `<li>` quoted mid-sentence is not split off, so its dash
+    // still counts; inline code is masked before the count, so an `<li>` quoted
+    // there adds no dash at all. This copy is used only for the count.
     const LI_AFTER_TAG_RE = /(>[ \t]*)(<li\b)/gi;
     function countSeparatorDashes(value) {
       const html = /<li\b/i.test(value) ? value.replace(LI_AFTER_TAG_RE, '$1\n$2') : value;
@@ -3080,8 +3098,15 @@ const AIDetector = (() => {
     // "**Bold lead** — full sentence" outside a list is itself an AI tell
     // and still counts, as does a mid-sentence "**bold** — like this"
     // splice. Em dash only — the `--` substitute is never carved out.
-    const rawEmDashCount = (text.match(/—|(?<=\s)--(?=\s|$)|(?<=^|\s)--(?=\s)/gm) || []).length;
-    const separatorDashCount = countSeparatorDashes(text);
+    // Dashes inside fenced and inline code do not count (see maskCode): a
+    // `--` in a shell command such as `git checkout -- file` is an argument
+    // separator, and a dash inside a quoted sample is not the author's
+    // punctuation. The `--` boundaries are read from the original text, since
+    // masked code turns into spaces and would make `8000`--`8080` look spaced.
+    const emDashText = maskCode(text);
+    const rawEmDashCount = [...text.matchAll(/—|(?<=\s)--(?=\s|$)|(?<=^|\s)--(?=\s)/gm)]
+      .filter((m) => emDashText[m.index] !== ' ').length;
+    const separatorDashCount = countSeparatorDashes(emDashText);
     const emDashCount = rawEmDashCount - separatorDashCount;
     const emDashRate = emDashCount / (wordCount / 1000);
     if (emDashRate > 1) {

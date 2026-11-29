@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `n8n-io/n8n` — 26 default patterns, 14 followed patterns, 351 file(s) materialized.
+Mirror of `n8n-io/n8n` — 26 default patterns, 14 followed patterns, 352 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `n8n-io/n8n` — 26 default patterns, 14 followed patterns, 351 file(s
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 351 |
+| Files         | 352 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -356,73 +356,74 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 282 | ✓ | [`packages/modules/insights/frontend/README.md`](packages/modules/insights/frontend/README.md) |
 | 283 | ✓ | [`packages/modules/instance-registry/frontend/README.md`](packages/modules/instance-registry/frontend/README.md) |
 | 284 | ✓ | [`packages/modules/mcp-servers/backend/README.md`](packages/modules/mcp-servers/backend/README.md) |
-| 285 | ✓ | [`packages/modules/mcp-servers/frontend/README.md`](packages/modules/mcp-servers/frontend/README.md) |
-| 286 | ✓ | [`packages/modules/mcp/frontend/README.md`](packages/modules/mcp/frontend/README.md) |
-| 287 | ✓ | [`packages/modules/otel/frontend/README.md`](packages/modules/otel/frontend/README.md) |
-| 288 | ✓ | [`packages/modules/promotions/frontend/README.md`](packages/modules/promotions/frontend/README.md) |
-| 289 | ✓ | [`packages/modules/quick-connect/backend/README.md`](packages/modules/quick-connect/backend/README.md) |
-| 290 | ✓ | [`packages/modules/README.md`](packages/modules/README.md) |
-| 291 | ✓ | [`packages/modules/roles/frontend/README.md`](packages/modules/roles/frontend/README.md) |
-| 292 | ✓ | [`packages/modules/self-healing/frontend/README.md`](packages/modules/self-healing/frontend/README.md) |
-| 293 | ✓ | [`packages/modules/type-availability-policies/frontend/README.md`](packages/modules/type-availability-policies/frontend/README.md) |
-| 294 | ✓ | [`packages/modules/workflow-builder/backend/README.md`](packages/modules/workflow-builder/backend/README.md) |
-| 295 | ✓ | [`packages/node-dev/README.md`](packages/node-dev/README.md) |
-| 296 | ✓ | [`packages/nodes-base/AGENTS.md`](packages/nodes-base/AGENTS.md) |
-| 297 | ✓ | [`packages/nodes-base/CLAUDE.md`](packages/nodes-base/CLAUDE.md) |
-| 298 | ✓ | [`packages/nodes-base/nodes/Aws/ELB/test/README.md`](packages/nodes-base/nodes/Aws/ELB/test/README.md) |
-| 299 | ✓ | [`packages/nodes-base/nodes/Stripe/README.md`](packages/nodes-base/nodes/Stripe/README.md) |
-| 300 | ✓ | [`packages/nodes-base/README.md`](packages/nodes-base/README.md) |
-| 301 | ✓ | [`packages/quality/AGENTS.md`](packages/quality/AGENTS.md) |
-| 302 | ✓ | [`packages/quality/efficiency/AGENTS.md`](packages/quality/efficiency/AGENTS.md) |
-| 303 | ✓ | [`packages/quality/efficiency/images/README.md`](packages/quality/efficiency/images/README.md) |
-| 304 | ✓ | [`packages/quality/efficiency/memory/idle/README.md`](packages/quality/efficiency/memory/idle/README.md) |
-| 305 | ✓ | [`packages/quality/efficiency/microbenchmarks/benchmarks/expression-engine/README.md`](packages/quality/efficiency/microbenchmarks/benchmarks/expression-engine/README.md) |
-| 306 | ✓ | [`packages/quality/efficiency/microbenchmarks/README.md`](packages/quality/efficiency/microbenchmarks/README.md) |
-| 307 | ✓ | [`packages/quality/efficiency/README.md`](packages/quality/efficiency/README.md) |
-| 308 | ✓ | [`packages/quality/efficiency/scale/benchmark/README.md`](packages/quality/efficiency/scale/benchmark/README.md) |
-| 309 | ✓ | [`packages/quality/environments/AGENTS.md`](packages/quality/environments/AGENTS.md) |
-| 310 | ✓ | [`packages/quality/environments/README.md`](packages/quality/environments/README.md) |
-| 311 | ✓ | [`packages/quality/policy/AGENTS.md`](packages/quality/policy/AGENTS.md) |
-| 312 | ✓ | [`packages/quality/policy/README.md`](packages/quality/policy/README.md) |
-| 313 | ✓ | [`packages/quality/policy/rules-engine/README.md`](packages/quality/policy/rules-engine/README.md) |
-| 314 | ✓ | [`packages/quality/README.md`](packages/quality/README.md) |
-| 315 | ✓ | [`packages/quality/testing/AGENTS.md`](packages/quality/testing/AGENTS.md) |
-| 316 | ✓ | [`packages/quality/testing/janitor/CLAUDE.md`](packages/quality/testing/janitor/CLAUDE.md) |
-| 317 | ✓ | [`packages/quality/testing/janitor/README.md`](packages/quality/testing/janitor/README.md) |
-| 318 | ✓ | [`packages/quality/testing/playwright/AGENTS.md`](packages/quality/testing/playwright/AGENTS.md) |
-| 319 | ✓ | [`packages/quality/testing/playwright/CLAUDE.md`](packages/quality/testing/playwright/CLAUDE.md) |
-| 320 | ✓ | [`packages/quality/testing/playwright/CONTRIBUTING.md`](packages/quality/testing/playwright/CONTRIBUTING.md) |
-| 321 | ✓ | [`packages/quality/testing/playwright/scripts/__fixtures__/sizing-matrix/README.md`](packages/quality/testing/playwright/scripts/__fixtures__/sizing-matrix/README.md) |
-| 322 | ✓ | [`packages/quality/testing/playwright/tests/cli-workflows/README.md`](packages/quality/testing/playwright/tests/cli-workflows/README.md) |
-| 323 | ✓ | [`packages/quality/testing/playwright/tests/deployment/README.md`](packages/quality/testing/playwright/tests/deployment/README.md) |
-| 324 | ✓ | [`packages/quality/testing/playwright/tests/e2e/instance-ai/README.md`](packages/quality/testing/playwright/tests/e2e/instance-ai/README.md) |
-| 325 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks-local/README.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks-local/README.md) |
-| 326 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md) |
-| 327 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/README.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/README.md) |
-| 328 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/encryption/README.md`](packages/quality/testing/playwright/tests/infrastructure/encryption/README.md) |
-| 329 | ✓ | [`packages/quality/testing/playwright/tests/performance/README.md`](packages/quality/testing/playwright/tests/performance/README.md) |
-| 330 | ✓ | [`packages/quality/testing/README.md`](packages/quality/testing/README.md) |
-| 331 | ✓ | [`packages/quality/testing/test-impact/README.md`](packages/quality/testing/test-impact/README.md) |
-| 332 | ✓ | [`packages/workflow/README.md`](packages/workflow/README.md) |
-| 333 | ✓ | [`scripts/dev-metrics/README.md`](scripts/dev-metrics/README.md) |
-| 334 | ✓ | [`scripts/experimental/rig/README.md`](scripts/experimental/rig/README.md) |
-| 335 | ✓ | [`scripts/instance-seeding/AGENTS.md`](scripts/instance-seeding/AGENTS.md) |
-| 336 | ✓ | [`scripts/mutation-health/README.md`](scripts/mutation-health/README.md) |
-| 337 | ✓ | [`security/sca/README.md`](security/sca/README.md) |
-| 338 | → | [`.claude/plugins/n8n/README.md`](.claude/plugins/n8n/README.md) |
-| 339 | → | [`.devcontainer/codespaces/README.md`](.devcontainer/codespaces/README.md) |
-| 340 | → | [`.github/DEVELOPING_V3.md`](.github/DEVELOPING_V3.md) |
-| 341 | → | [`.github/pull_request_title_conventions.md`](.github/pull_request_title_conventions.md) |
-| 342 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 343 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 344 | → | [`CONTRIBUTOR_LICENSE_AGREEMENT.md`](CONTRIBUTOR_LICENSE_AGREEMENT.md) |
-| 345 | → | [`docs/adr/README.md`](docs/adr/README.md) |
-| 346 | → | [`docs/backend/README.md`](docs/backend/README.md) |
-| 347 | → | [`packages/cli/test/integration/eventbus/README-manual-test-syslog.md`](packages/cli/test/integration/eventbus/README-manual-test-syslog.md) |
-| 348 | → | [`packages/quality/environments/containers/README.md`](packages/quality/environments/containers/README.md) |
-| 349 | → | [`packages/quality/policy/code-health/README.md`](packages/quality/policy/code-health/README.md) |
-| 350 | → | [`packages/quality/testing/playwright/README.md`](packages/quality/testing/playwright/README.md) |
-| 351 | → | [`README.md`](README.md) |
+| 285 | ✓ | [`packages/modules/mcp-servers/backend/src/AGENTS.md`](packages/modules/mcp-servers/backend/src/AGENTS.md) |
+| 286 | ✓ | [`packages/modules/mcp-servers/frontend/README.md`](packages/modules/mcp-servers/frontend/README.md) |
+| 287 | ✓ | [`packages/modules/mcp/frontend/README.md`](packages/modules/mcp/frontend/README.md) |
+| 288 | ✓ | [`packages/modules/otel/frontend/README.md`](packages/modules/otel/frontend/README.md) |
+| 289 | ✓ | [`packages/modules/promotions/frontend/README.md`](packages/modules/promotions/frontend/README.md) |
+| 290 | ✓ | [`packages/modules/quick-connect/backend/README.md`](packages/modules/quick-connect/backend/README.md) |
+| 291 | ✓ | [`packages/modules/README.md`](packages/modules/README.md) |
+| 292 | ✓ | [`packages/modules/roles/frontend/README.md`](packages/modules/roles/frontend/README.md) |
+| 293 | ✓ | [`packages/modules/self-healing/frontend/README.md`](packages/modules/self-healing/frontend/README.md) |
+| 294 | ✓ | [`packages/modules/type-availability-policies/frontend/README.md`](packages/modules/type-availability-policies/frontend/README.md) |
+| 295 | ✓ | [`packages/modules/workflow-builder/backend/README.md`](packages/modules/workflow-builder/backend/README.md) |
+| 296 | ✓ | [`packages/node-dev/README.md`](packages/node-dev/README.md) |
+| 297 | ✓ | [`packages/nodes-base/AGENTS.md`](packages/nodes-base/AGENTS.md) |
+| 298 | ✓ | [`packages/nodes-base/CLAUDE.md`](packages/nodes-base/CLAUDE.md) |
+| 299 | ✓ | [`packages/nodes-base/nodes/Aws/ELB/test/README.md`](packages/nodes-base/nodes/Aws/ELB/test/README.md) |
+| 300 | ✓ | [`packages/nodes-base/nodes/Stripe/README.md`](packages/nodes-base/nodes/Stripe/README.md) |
+| 301 | ✓ | [`packages/nodes-base/README.md`](packages/nodes-base/README.md) |
+| 302 | ✓ | [`packages/quality/AGENTS.md`](packages/quality/AGENTS.md) |
+| 303 | ✓ | [`packages/quality/efficiency/AGENTS.md`](packages/quality/efficiency/AGENTS.md) |
+| 304 | ✓ | [`packages/quality/efficiency/images/README.md`](packages/quality/efficiency/images/README.md) |
+| 305 | ✓ | [`packages/quality/efficiency/memory/idle/README.md`](packages/quality/efficiency/memory/idle/README.md) |
+| 306 | ✓ | [`packages/quality/efficiency/microbenchmarks/benchmarks/expression-engine/README.md`](packages/quality/efficiency/microbenchmarks/benchmarks/expression-engine/README.md) |
+| 307 | ✓ | [`packages/quality/efficiency/microbenchmarks/README.md`](packages/quality/efficiency/microbenchmarks/README.md) |
+| 308 | ✓ | [`packages/quality/efficiency/README.md`](packages/quality/efficiency/README.md) |
+| 309 | ✓ | [`packages/quality/efficiency/scale/benchmark/README.md`](packages/quality/efficiency/scale/benchmark/README.md) |
+| 310 | ✓ | [`packages/quality/environments/AGENTS.md`](packages/quality/environments/AGENTS.md) |
+| 311 | ✓ | [`packages/quality/environments/README.md`](packages/quality/environments/README.md) |
+| 312 | ✓ | [`packages/quality/policy/AGENTS.md`](packages/quality/policy/AGENTS.md) |
+| 313 | ✓ | [`packages/quality/policy/README.md`](packages/quality/policy/README.md) |
+| 314 | ✓ | [`packages/quality/policy/rules-engine/README.md`](packages/quality/policy/rules-engine/README.md) |
+| 315 | ✓ | [`packages/quality/README.md`](packages/quality/README.md) |
+| 316 | ✓ | [`packages/quality/testing/AGENTS.md`](packages/quality/testing/AGENTS.md) |
+| 317 | ✓ | [`packages/quality/testing/janitor/CLAUDE.md`](packages/quality/testing/janitor/CLAUDE.md) |
+| 318 | ✓ | [`packages/quality/testing/janitor/README.md`](packages/quality/testing/janitor/README.md) |
+| 319 | ✓ | [`packages/quality/testing/playwright/AGENTS.md`](packages/quality/testing/playwright/AGENTS.md) |
+| 320 | ✓ | [`packages/quality/testing/playwright/CLAUDE.md`](packages/quality/testing/playwright/CLAUDE.md) |
+| 321 | ✓ | [`packages/quality/testing/playwright/CONTRIBUTING.md`](packages/quality/testing/playwright/CONTRIBUTING.md) |
+| 322 | ✓ | [`packages/quality/testing/playwright/scripts/__fixtures__/sizing-matrix/README.md`](packages/quality/testing/playwright/scripts/__fixtures__/sizing-matrix/README.md) |
+| 323 | ✓ | [`packages/quality/testing/playwright/tests/cli-workflows/README.md`](packages/quality/testing/playwright/tests/cli-workflows/README.md) |
+| 324 | ✓ | [`packages/quality/testing/playwright/tests/deployment/README.md`](packages/quality/testing/playwright/tests/deployment/README.md) |
+| 325 | ✓ | [`packages/quality/testing/playwright/tests/e2e/instance-ai/README.md`](packages/quality/testing/playwright/tests/e2e/instance-ai/README.md) |
+| 326 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks-local/README.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks-local/README.md) |
+| 327 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md) |
+| 328 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/README.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/README.md) |
+| 329 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/encryption/README.md`](packages/quality/testing/playwright/tests/infrastructure/encryption/README.md) |
+| 330 | ✓ | [`packages/quality/testing/playwright/tests/performance/README.md`](packages/quality/testing/playwright/tests/performance/README.md) |
+| 331 | ✓ | [`packages/quality/testing/README.md`](packages/quality/testing/README.md) |
+| 332 | ✓ | [`packages/quality/testing/test-impact/README.md`](packages/quality/testing/test-impact/README.md) |
+| 333 | ✓ | [`packages/workflow/README.md`](packages/workflow/README.md) |
+| 334 | ✓ | [`scripts/dev-metrics/README.md`](scripts/dev-metrics/README.md) |
+| 335 | ✓ | [`scripts/experimental/rig/README.md`](scripts/experimental/rig/README.md) |
+| 336 | ✓ | [`scripts/instance-seeding/AGENTS.md`](scripts/instance-seeding/AGENTS.md) |
+| 337 | ✓ | [`scripts/mutation-health/README.md`](scripts/mutation-health/README.md) |
+| 338 | ✓ | [`security/sca/README.md`](security/sca/README.md) |
+| 339 | → | [`.claude/plugins/n8n/README.md`](.claude/plugins/n8n/README.md) |
+| 340 | → | [`.devcontainer/codespaces/README.md`](.devcontainer/codespaces/README.md) |
+| 341 | → | [`.github/DEVELOPING_V3.md`](.github/DEVELOPING_V3.md) |
+| 342 | → | [`.github/pull_request_title_conventions.md`](.github/pull_request_title_conventions.md) |
+| 343 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 344 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 345 | → | [`CONTRIBUTOR_LICENSE_AGREEMENT.md`](CONTRIBUTOR_LICENSE_AGREEMENT.md) |
+| 346 | → | [`docs/adr/README.md`](docs/adr/README.md) |
+| 347 | → | [`docs/backend/README.md`](docs/backend/README.md) |
+| 348 | → | [`packages/cli/test/integration/eventbus/README-manual-test-syslog.md`](packages/cli/test/integration/eventbus/README-manual-test-syslog.md) |
+| 349 | → | [`packages/quality/environments/containers/README.md`](packages/quality/environments/containers/README.md) |
+| 350 | → | [`packages/quality/policy/code-health/README.md`](packages/quality/policy/code-health/README.md) |
+| 351 | → | [`packages/quality/testing/playwright/README.md`](packages/quality/testing/playwright/README.md) |
+| 352 | → | [`README.md`](README.md) |
 
 ---
 

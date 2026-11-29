@@ -7,7 +7,7 @@ ref: v8
 
 # Mirror Manifest
 
-Mirror of `safishamsi/graphify` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `safishamsi/graphify` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `safishamsi/graphify` — 26 default patterns, 0 followed patterns, 2 
 | Ref           | `v8` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,6 +61,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 3 | ✓ | [`skills/graphify/references/add-watch.md`](skills/graphify/references/add-watch.md) |
+| 4 | ✓ | [`skills/graphify/references/exports.md`](skills/graphify/references/exports.md) |
+| 5 | ✓ | [`skills/graphify/references/extraction-spec.md`](skills/graphify/references/extraction-spec.md) |
+| 6 | ✓ | [`skills/graphify/references/github-and-merge.md`](skills/graphify/references/github-and-merge.md) |
+| 7 | ✓ | [`skills/graphify/references/hooks.md`](skills/graphify/references/hooks.md) |
+| 8 | ✓ | [`skills/graphify/references/query.md`](skills/graphify/references/query.md) |
+| 9 | ✓ | [`skills/graphify/references/transcribe.md`](skills/graphify/references/transcribe.md) |
+| 10 | ✓ | [`skills/graphify/references/update.md`](skills/graphify/references/update.md) |
+| 11 | ✓ | [`skills/graphify/SKILL.md`](skills/graphify/SKILL.md) |
 
 ---
 

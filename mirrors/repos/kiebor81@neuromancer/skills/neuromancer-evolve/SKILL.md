@@ -11,6 +11,8 @@ Reproduce or substantiate the failure, identify the enabling conditions, and lin
 
 Use `neuromancer-code-hygiene` when recurring failures point to coupling, unclear responsibilities, duplicated behavior, or weak test seams. Link findings and proposed refactor slices to the relevant work record and evidence of the recurring failure.
 
+Use `neuromancer-test-hygiene` when recurring failures or change friction point to redundant tests, brittle assertions, persistent skips, flakiness, or suite bloat. Trace why the tests accumulate or decay and propose improvements to the existing test policy, fixtures, or CI selection. Preserve required protection and existing gate authority; avoid adding another narrow test or rule when removing the root cause is more effective.
+
 Choose fixtures against the current approved invariants. For a rule that still applies, show that the old failure is rejected and the supported path passes. When an approved decision replaces a rule, update the fixtures for permitted and prohibited behavior under the replacement. For a transfer of write ownership, show that the new owner's write passes and the former owner's write fails. Retire superseded fixtures or controls with the approval reference and verification evidence.
 
 When an audit finding or an approved change to a control or interface affects work already in progress, give `neuromancer-deliver` or `neuromancer-plan` the affected scopes and evidence that needs revalidation.

@@ -52,8 +52,8 @@ Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 94
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `CONTRIBUTING.md`
-- `docs/development/HOWTO-add-model.md`
 - `.github/pull_request_template.md`
+- `docs/development/HOWTO-add-model.md`
 - `docs/build.md`
 - `tools/server/README.md`
 - `tools/server/README-dev.md`

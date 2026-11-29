@@ -3,28 +3,88 @@
 The words Collie uses, in plain words. Each entry is short and links to the page that covers it.
 Where another tool uses a different word for the same thing, the entry says so.
 
-## Collie (an instance)
+## The levels
 
-One running bridge process. It serves one phone URL and watches one terminal, and it can show
-durable agents beside it. A host can run more than one, each with its own port and state folder
+Collie orders what it shows in levels, from the outside to the inside.
+
+```
+Crew
+└─ Machine              desk
+   └─ Instance          one running Collie
+      └─ Group          work
+         └─ Space       website
+            └─ Tab      main
+               └─ Pane  shows a session: Claude Code
+```
+
+| Level | What it is |
+| --- | --- |
+| [Crew](#crew) | The lead plus its members: the machines that one phone URL reaches together. |
+| [Machine](#machine) | One computer in a crew. It can run several instances. |
+| [Instance](#instance) | One running Collie bridge process. |
+| [Group](#group) | A named set of spaces that one instance keeps apart from the others. |
+| [Space](#space) | A group of tabs, with a folder. |
+| [Tab](#tab) | A group of panes. |
+| [Pane](#pane) | One screen you can open. It holds an agent or a plain shell. |
+| [Session](#session) | One run of an agent, with its history. A pane shows it. |
+
+What each terminal calls each level:
+
+| Level | Herdr | tmux | zellij | Rex |
+| --- | --- | --- | --- | --- |
+| Group | session | one, not shown | one, not shown | one, not shown |
+| Space | workspace | session | session (exactly one) | session |
+| Tab | tab | window | tab | window |
+| Pane | pane | pane | terminal pane | block |
+
+A durable agent is a group, and it lays out its own spaces, tabs and panes.
+
+## Instance
+
+One running Collie bridge process. It serves one phone URL and watches one terminal
+([mux](#terminal-mux)), and it can show durable agents beside it. An instance for durable agents alone
+has no terminal. A host can run more than one instance, each with its own port and state folder
 ([Multiple Collie instances on one host](deployment.md#multiple-collie-instances-on-one-host)).
-In a crew, the instances of one host show as one machine
-([A machine can run several Collies](crew.md#a-machine-can-run-several-collies)).
+`COLLIE_INSTANCE` names one. In a crew, each instance is one member, and the instances of one host show
+as one [machine](#machine)
+([A machine can run several instances](crew.md#a-machine-can-run-several-instances)). Older text called
+an instance "a Collie".
+
+## Machine
+
+One computer in a [crew](#crew). It can run several [instances](#instance). The app groups the instances
+that report the same host name into one machine, and the Crew page draws one card per machine, with a line
+for each instance ([A machine can run several instances](crew.md#a-machine-can-run-several-instances)).
+An instance with no crew shows as one machine too.
 
 ## Session
 
 One run of an agent, with its own history. A pane shows it, and Chat reads it from the harness
 ([Sessions](sessions.md)). In the app and in these docs, "session" alone means this and nothing else.
 
-Herdr, tmux, zellij and Rex call their own top-level group a session too. Collie shows that group as a
-[space](#space), and older versions of the app said "session" for it. A trick's own screen is a
-[page](#page), never a session.
+Herdr, the Herdr core, tmux, zellij, Rex, Tern and tuios use the word "session" for something of
+their own. In Herdr and in the Herdr core it is a [group](#group). In tmux, zellij, Rex, Tern and tuios
+it is a [space](#space). Older versions of the app said "session" for a group, and then "space". A
+trick's own screen is a [page](#page), never a session.
+
+## Group
+
+A named set of spaces that one [instance](#instance) keeps apart from the others. On Herdr a
+group is a Herdr session, with its own server and its own socket. One instance serves every Herdr
+session it finds, and the switcher in the header lists them as **Groups** and **All groups**
+([Multi-session](configure.md#multi-session)). A [durable agent](#durable-agent) is a group too: it
+sits in the same list under its own name, and it lays out spaces of its own. On tmux, zellij, Rex,
+Tern, tuios and the Herdr core, an instance has exactly one group, and the app does not show it. The
+Herdr core can run several named sessions, but one instance drives one of them. A group is not a
+[session](#session), and it is not a [space](#space).
 
 ## Space
 
-A group of tabs, with a folder. It is the top level on the phone. A Herdr workspace is a space, a
-tmux session is a space, a zellij session is a space, a Rex session is a space, and a [durable agent](#durable-agent) is a space.
-The switcher in the header says **Spaces** and **All spaces**. A space is not a [session](#session).
+A group of tabs, with a folder. It is the level below a [group](#group) on the phone. A Herdr
+workspace is a space, a tmux session is a space, a zellij session is a space (there is only one), a
+Rex, Tern or tuios session is a space, and a [durable agent](#durable-agent) lays out spaces of its
+own. The **Spaces** list and the filter on the dashboard list spaces. A space is not a
+[session](#session), and it is not a group.
 
 ## Tab
 
@@ -110,7 +170,7 @@ shells and agents. Other tools call it a multiplexer, or a mux. You choose it wi
 ([Terminals](multiplexers.md#pointing-collie-at-a-multiplexer)).
 
 The Herdr TUI (`herdr`) and the Herdr core (`herdr-core`) are two products. `hc` is the core's
-command line, and herdr-app is the window that draws its terminals. One Collie drives one of them
+command line, and herdr-app is the window that draws its terminals. One instance drives one of them
 ([herdr-core notes](multiplexers.md#herdr-core-notes)).
 
 ## Durable agent
@@ -198,13 +258,13 @@ anything and sounds like "package", while a crew has a lead by nature.
 
 ## Lead
 
-The Collie your phone talks to. It merges the lists of its members and relays their panes
+The instance your phone talks to. It merges the lists of its members and relays their panes
 ([Crews](crew.md)).
 
 ## Member (peer)
 
-One Collie that joined a crew. The two words mean the same thing. "Member" is the crew's word, and
-"peer" is the word for a Collie that runs beside another one
+One instance that joined a crew. The two words mean the same thing. "Member" is the crew's word, and
+"peer" is the word for an instance that runs beside another one
 ([Crews](crew.md#how-a-crew-is-wired)).
 
 ## Deputy
@@ -219,6 +279,47 @@ The listener that a deputy binds so that your phone can reach it while the lead 
 routes and is never published. The lead's silence arms it, and your own pairing credential spends it. It
 exists only when `COLLIE_STANDBY_PORT` is set on the lead and on the deputy
 ([The standby door](deployment.md#the-standby-door--a-crews-failover-path)).
+
+## Local door
+
+A Unix socket in the state folder through which a program of your own user account uses Collie as a
+paired phone does, with no pairing: it reads panes, sends and answers a dialog. Linux only, off until
+`collie door on`, and `collie door off` closes it. A caller in a pane where an agent works is refused
+([The local door](local-door.md)). It is not the standby door.
+
+## Client token
+
+A credential for a program, not a phone: a name, a level (`see`, `read`, `send` or `control`) and an expiry.
+`collie token mint <name>` makes one, and the program sends it in the `Authorization` header to the
+web port, or `collie api` does. The level decides which routes it reaches
+([The API over HTTP](api.md)). It is not a paired device ([Client tokens](tokens.md)).
+
+## A program's message
+
+A WalkyTalky message that a program sent with a [client token](#client-token) at level `send`: the sender
+kind `client`. The agent sees `from client "<name>"` and that a program wrote it, never the operator. Its
+replies go into the token's own mailbox. On the phone it is a card of its own, `From a program: <name>`
+([A program's message](tokens.md#a-programs-message)).
+
+## A program's ask
+
+A question with options that a program put in Asks with a [client token](#client-token) at level `send`:
+the sender kind `client`. The phone shows it under **Programs**, as "A program asks: `<name>`". The answer
+goes to that token as data and is never typed into a session ([A program's ask](asks.md#a-programs-ask)).
+
+## MCP server
+
+Collie's tools for an agent's client, such as Claude Code or Codex, over the Model Context Protocol:
+`sessions`, `read_session` and `wait_for`, read only, and for a `send` token also `send_message` and `inbox`. The client runs `collie mcp`, or calls
+`POST /api/mcp` on the web port, with a [client token](#client-token); the token's level decides which
+tools it sees. Text a tool quotes from a session sits between two `collie-quote` marks
+([The MCP server](mcp.md)).
+
+## Owner token
+
+A [client token](#client-token) of kind `owner`, for a client you use yourself: `collie token mint <name>
+--owner`. It does what you do on the phone for your sessions, writes included, on this machine's panes only,
+and nothing about pairing, devices, tokens, updates, settings, tricks or push ([Client tokens](tokens.md#your-own-client)).
 
 ## Release line
 
@@ -394,7 +495,7 @@ seconds. A terminal gives a closed pane's id to the next pane, so Collie gives e
 four characters too. A [WalkyTalky](#walkytalky) address carries it after a `#`, for example
 `local/w6:p3#k3f9`, and reaches that pane only. A new pane that takes the same pane id is a new
 pane instance, with a new token and an empty [inbox](#inbox) ([Addresses](walky-talky.md#addresses)).
-It is not a Collie instance: that word means one running bridge ([Collie (an instance)](#collie-an-instance)).
+It is not an [instance](#instance), which is one running bridge.
 
 ## Pair limit
 
@@ -612,7 +713,8 @@ The files a trick asks to run on: when one of them changes, the trick runs again
 
 A read-only Unix socket on the machine that a trick's run reads with `t.api`: list the sessions, read a
 screen with secrets masked, follow the [events](#event). It is on while tricks are switched on, and it
-answers only a connection that names a live [run token](#run-token). `collie api` lists its operations.
+answers only a connection that names a live [run token](#run-token). `collie api` is not its client: it
+reads the web port with a [client token](#client-token).
 It is experimental, and it is closed to other users, other machines and browser pages
 ([The local API](commands.md#the-local-api-experimental)).
 

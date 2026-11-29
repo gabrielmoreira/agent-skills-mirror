@@ -7,7 +7,7 @@ ref: v3
 
 # Mirror Manifest
 
-Mirror of `nocobase/nocobase` — 26 default patterns, 13 followed patterns, 295 file(s) materialized.
+Mirror of `nocobase/nocobase` — 26 default patterns, 13 followed patterns, 297 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nocobase/nocobase` — 26 default patterns, 13 followed patterns, 295
 | Ref           | `v3` |
 | Default pats  | 26 |
 | Followed pats | 13 |
-| Files         | 295 |
+| Files         | 297 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -323,49 +323,51 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 250 | ✓ | [`packages/tools/create-plugin/template/README.md`](packages/tools/create-plugin/template/README.md) |
 | 251 | ✓ | [`packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md`](packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md) |
 | 252 | ✓ | [`packages/tools/dev-config/eslint/README.md`](packages/tools/dev-config/eslint/README.md) |
-| 253 | ✓ | [`packages/tools/dev-config/prettier/README.md`](packages/tools/dev-config/prettier/README.md) |
-| 254 | ✓ | [`packages/tools/dev-config/README.md`](packages/tools/dev-config/README.md) |
-| 255 | ✓ | [`packages/tools/dev-config/tsconfig/README.md`](packages/tools/dev-config/tsconfig/README.md) |
-| 256 | ✓ | [`packages/tools/dev-config/vite/README.md`](packages/tools/dev-config/vite/README.md) |
-| 257 | ✓ | [`packages/tools/dev-config/vitest/README.md`](packages/tools/dev-config/vitest/README.md) |
-| 258 | ✓ | [`skills/nocobase-app-installer/references/remote-deployment.md`](skills/nocobase-app-installer/references/remote-deployment.md) |
-| 259 | ✓ | [`skills/nocobase-app-installer/SKILL.md`](skills/nocobase-app-installer/SKILL.md) |
-| 260 | ✓ | [`skills/nocobase-app-plugin-development/SKILL.md`](skills/nocobase-app-plugin-development/SKILL.md) |
-| 261 | ✓ | [`skills/nocobase-create-app/SKILL.md`](skills/nocobase-create-app/SKILL.md) |
-| 262 | ✓ | [`skills/README.md`](skills/README.md) |
-| 263 | ✓ | [`tests/fixtures/list-recovery/preview/README.md`](tests/fixtures/list-recovery/preview/README.md) |
-| 264 | ✓ | [`tests/fixtures/list-recovery/README.md`](tests/fixtures/list-recovery/README.md) |
-| 265 | ✓ | [`ui-library/registry/agents/agent-chat/README.md`](ui-library/registry/agents/agent-chat/README.md) |
-| 266 | ✓ | [`ui-library/registry/agents/agent-queue/README.md`](ui-library/registry/agents/agent-queue/README.md) |
-| 267 | ✓ | [`ui-library/registry/agents/README.md`](ui-library/registry/agents/README.md) |
-| 268 | ✓ | [`ui-library/registry/approval/README.md`](ui-library/registry/approval/README.md) |
-| 269 | ✓ | [`ui-library/registry/auth/device-approval/README.md`](ui-library/registry/auth/device-approval/README.md) |
-| 270 | ✓ | [`ui-library/registry/auth/README.md`](ui-library/registry/auth/README.md) |
-| 271 | ✓ | [`ui-library/registry/authorization/README.md`](ui-library/registry/authorization/README.md) |
-| 272 | ✓ | [`ui-library/registry/components/README.md`](ui-library/registry/components/README.md) |
-| 273 | ✓ | [`ui-library/registry/file/file-component-ui/README.md`](ui-library/registry/file/file-component-ui/README.md) |
-| 274 | ✓ | [`ui-library/registry/inbox/inbox/README.md`](ui-library/registry/inbox/inbox/README.md) |
-| 275 | ✓ | [`ui-library/registry/inbox/README.md`](ui-library/registry/inbox/README.md) |
-| 276 | ✓ | [`ui-library/registry/lifecycle/README.md`](ui-library/registry/lifecycle/README.md) |
-| 277 | ✓ | [`ui-library/registry/lifecycle/workflow-management/README.md`](ui-library/registry/lifecycle/workflow-management/README.md) |
-| 278 | ✓ | [`ui-library/registry/notification/notification-logs-ui/README.md`](ui-library/registry/notification/notification-logs-ui/README.md) |
-| 279 | ✓ | [`ui-library/registry/projects/issue-detail/README.md`](ui-library/registry/projects/issue-detail/README.md) |
-| 280 | ✓ | [`ui-library/registry/projects/project-detail/README.md`](ui-library/registry/projects/project-detail/README.md) |
-| 281 | ✓ | [`ui-library/registry/projects/README.md`](ui-library/registry/projects/README.md) |
-| 282 | ✓ | [`ui-library/registry/task-center/README.md`](ui-library/registry/task-center/README.md) |
-| 283 | → | [`.changeset/README.md`](.changeset/README.md) |
-| 284 | → | [`README.de-DE.md`](README.de-DE.md) |
-| 285 | → | [`README.es-ES.md`](README.es-ES.md) |
-| 286 | → | [`README.fr-FR.md`](README.fr-FR.md) |
-| 287 | → | [`README.id-ID.md`](README.id-ID.md) |
-| 288 | → | [`README.ja-JP.md`](README.ja-JP.md) |
-| 289 | → | [`README.ko-KR.md`](README.ko-KR.md) |
-| 290 | → | [`README.md`](README.md) |
-| 291 | → | [`README.pt-BR.md`](README.pt-BR.md) |
-| 292 | → | [`README.ru-RU.md`](README.ru-RU.md) |
-| 293 | → | [`README.vi-VN.md`](README.vi-VN.md) |
-| 294 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 295 | → | [`README.zh-TW.md`](README.zh-TW.md) |
+| 253 | ✓ | [`packages/tools/dev-config/oxlint/README.md`](packages/tools/dev-config/oxlint/README.md) |
+| 254 | ✓ | [`packages/tools/dev-config/prettier/README.md`](packages/tools/dev-config/prettier/README.md) |
+| 255 | ✓ | [`packages/tools/dev-config/README.md`](packages/tools/dev-config/README.md) |
+| 256 | ✓ | [`packages/tools/dev-config/tsconfig/README.md`](packages/tools/dev-config/tsconfig/README.md) |
+| 257 | ✓ | [`packages/tools/dev-config/vite/README.md`](packages/tools/dev-config/vite/README.md) |
+| 258 | ✓ | [`packages/tools/dev-config/vitest/README.md`](packages/tools/dev-config/vitest/README.md) |
+| 259 | ✓ | [`packages/tools/typescript7/README.md`](packages/tools/typescript7/README.md) |
+| 260 | ✓ | [`skills/nocobase-app-installer/references/remote-deployment.md`](skills/nocobase-app-installer/references/remote-deployment.md) |
+| 261 | ✓ | [`skills/nocobase-app-installer/SKILL.md`](skills/nocobase-app-installer/SKILL.md) |
+| 262 | ✓ | [`skills/nocobase-app-plugin-development/SKILL.md`](skills/nocobase-app-plugin-development/SKILL.md) |
+| 263 | ✓ | [`skills/nocobase-create-app/SKILL.md`](skills/nocobase-create-app/SKILL.md) |
+| 264 | ✓ | [`skills/README.md`](skills/README.md) |
+| 265 | ✓ | [`tests/fixtures/list-recovery/preview/README.md`](tests/fixtures/list-recovery/preview/README.md) |
+| 266 | ✓ | [`tests/fixtures/list-recovery/README.md`](tests/fixtures/list-recovery/README.md) |
+| 267 | ✓ | [`ui-library/registry/agents/agent-chat/README.md`](ui-library/registry/agents/agent-chat/README.md) |
+| 268 | ✓ | [`ui-library/registry/agents/agent-queue/README.md`](ui-library/registry/agents/agent-queue/README.md) |
+| 269 | ✓ | [`ui-library/registry/agents/README.md`](ui-library/registry/agents/README.md) |
+| 270 | ✓ | [`ui-library/registry/approval/README.md`](ui-library/registry/approval/README.md) |
+| 271 | ✓ | [`ui-library/registry/auth/device-approval/README.md`](ui-library/registry/auth/device-approval/README.md) |
+| 272 | ✓ | [`ui-library/registry/auth/README.md`](ui-library/registry/auth/README.md) |
+| 273 | ✓ | [`ui-library/registry/authorization/README.md`](ui-library/registry/authorization/README.md) |
+| 274 | ✓ | [`ui-library/registry/components/README.md`](ui-library/registry/components/README.md) |
+| 275 | ✓ | [`ui-library/registry/file/file-component-ui/README.md`](ui-library/registry/file/file-component-ui/README.md) |
+| 276 | ✓ | [`ui-library/registry/inbox/inbox/README.md`](ui-library/registry/inbox/inbox/README.md) |
+| 277 | ✓ | [`ui-library/registry/inbox/README.md`](ui-library/registry/inbox/README.md) |
+| 278 | ✓ | [`ui-library/registry/lifecycle/README.md`](ui-library/registry/lifecycle/README.md) |
+| 279 | ✓ | [`ui-library/registry/lifecycle/workflow-management/README.md`](ui-library/registry/lifecycle/workflow-management/README.md) |
+| 280 | ✓ | [`ui-library/registry/notification/notification-logs-ui/README.md`](ui-library/registry/notification/notification-logs-ui/README.md) |
+| 281 | ✓ | [`ui-library/registry/projects/issue-detail/README.md`](ui-library/registry/projects/issue-detail/README.md) |
+| 282 | ✓ | [`ui-library/registry/projects/project-detail/README.md`](ui-library/registry/projects/project-detail/README.md) |
+| 283 | ✓ | [`ui-library/registry/projects/README.md`](ui-library/registry/projects/README.md) |
+| 284 | ✓ | [`ui-library/registry/task-center/README.md`](ui-library/registry/task-center/README.md) |
+| 285 | → | [`.changeset/README.md`](.changeset/README.md) |
+| 286 | → | [`README.de-DE.md`](README.de-DE.md) |
+| 287 | → | [`README.es-ES.md`](README.es-ES.md) |
+| 288 | → | [`README.fr-FR.md`](README.fr-FR.md) |
+| 289 | → | [`README.id-ID.md`](README.id-ID.md) |
+| 290 | → | [`README.ja-JP.md`](README.ja-JP.md) |
+| 291 | → | [`README.ko-KR.md`](README.ko-KR.md) |
+| 292 | → | [`README.md`](README.md) |
+| 293 | → | [`README.pt-BR.md`](README.pt-BR.md) |
+| 294 | → | [`README.ru-RU.md`](README.ru-RU.md) |
+| 295 | → | [`README.vi-VN.md`](README.vi-VN.md) |
+| 296 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 297 | → | [`README.zh-TW.md`](README.zh-TW.md) |
 
 ---
 

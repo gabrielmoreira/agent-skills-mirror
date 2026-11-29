@@ -23,8 +23,14 @@ runtime 也不会替换它：开发配置目录的 `runtime.pin` 跟随当前源
 - 默认持久化配置目录为 `<仓库>/.desktop-dev/`（已加入 gitignore），daemon 端口为 4890。可用
   `npm run desktop -- --home /tmp/oa-desktop --port 4891` 覆盖。拒绝使用默认 home 和端口 4800。
   同一配置目录只能由一个启动器管理。其他应用参数（如 `--open <id>`）会转发给 Electron。
+- `npm run desktop -- --shared-home` 改用你自己的作品库：默认 home `~/.agents/open-artifact`，以及各个 agent
+  应用共用的 daemon（默认端口 4800），首页因此会列出它们做过的全部作品。应用直接使用正在运行的那个 daemon：
+  不会用本次源码的 runtime 替换它，不会停止它，也不会写入 `runtime.pin`；没有 daemon 在运行时，按 agent 应用
+  的方式，从它们登记过的 runtime 中启动一个。本次源码的 runtime 只在启动时为应用构建一次，不会登记到这个 home；
+  之后的 runtime 改动只重新构建并重启 Desktop，因为它们进不了共享 daemon，要试 runtime 改动请去掉 `--shared-home`。Electron 的目录放在
+  `~/.agents/open-artifact/desktop/`。与之同时指定其他 `--home` 或使用测试模式会被拒绝。
 - 构建失败时保留运行中的应用，下次保存后重试。重启沿用现有的未保存内容退出确认；取消后应用继续运行，
-  保存并再次修改即可重试。关闭 Desktop 或按 Ctrl+C 会停止监听、Vite 和开发 daemon，保留配置与作品。
+  保存并再次修改即可重试。关闭 Desktop 或按 Ctrl+C 会停止监听、Vite 和开发 daemon（共享 home 的 daemon 继续运行），保留配置与作品。
 
 修改依赖、Vite 配置或启动脚本后，请重新运行命令；依赖有变化时，按需在根目录或 `apps/desktop` 运行 `npm ci`。
 修改 Rust 源码仍需先运行 `node scripts/build-wasm.mjs`，生成的 WASM 会触发监听。作品编辑器与 Shell 采用

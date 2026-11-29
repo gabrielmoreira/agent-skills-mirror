@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kiebor81/neuromancer` — 26 default patterns, 0 followed patterns, 70 file(s) materialized.
+Mirror of `kiebor81/neuromancer` — 26 default patterns, 0 followed patterns, 75 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `kiebor81/neuromancer` — 26 default patterns, 0 followed patterns, 7
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 70 |
+| Files         | 75 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -126,9 +126,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 65 | ✓ | [`skills/neuromancer-specify/SKILL.md`](skills/neuromancer-specify/SKILL.md) |
 | 66 | ✓ | [`skills/neuromancer-status/references/doctrine.md`](skills/neuromancer-status/references/doctrine.md) |
 | 67 | ✓ | [`skills/neuromancer-status/SKILL.md`](skills/neuromancer-status/SKILL.md) |
-| 68 | ✓ | [`skills/neuromancer-threat-model/references/doctrine.md`](skills/neuromancer-threat-model/references/doctrine.md) |
-| 69 | ✓ | [`skills/neuromancer-threat-model/references/threat-model-record.md`](skills/neuromancer-threat-model/references/threat-model-record.md) |
-| 70 | ✓ | [`skills/neuromancer-threat-model/SKILL.md`](skills/neuromancer-threat-model/SKILL.md) |
+| 68 | ✓ | [`skills/neuromancer-test-hygiene/references/assessment-record.md`](skills/neuromancer-test-hygiene/references/assessment-record.md) |
+| 69 | ✓ | [`skills/neuromancer-test-hygiene/references/doctrine.md`](skills/neuromancer-test-hygiene/references/doctrine.md) |
+| 70 | ✓ | [`skills/neuromancer-test-hygiene/references/test-policy.md`](skills/neuromancer-test-hygiene/references/test-policy.md) |
+| 71 | ✓ | [`skills/neuromancer-test-hygiene/references/test-quality-rubric.md`](skills/neuromancer-test-hygiene/references/test-quality-rubric.md) |
+| 72 | ✓ | [`skills/neuromancer-test-hygiene/SKILL.md`](skills/neuromancer-test-hygiene/SKILL.md) |
+| 73 | ✓ | [`skills/neuromancer-threat-model/references/doctrine.md`](skills/neuromancer-threat-model/references/doctrine.md) |
+| 74 | ✓ | [`skills/neuromancer-threat-model/references/threat-model-record.md`](skills/neuromancer-threat-model/references/threat-model-record.md) |
+| 75 | ✓ | [`skills/neuromancer-threat-model/SKILL.md`](skills/neuromancer-threat-model/SKILL.md) |
 
 ---
 

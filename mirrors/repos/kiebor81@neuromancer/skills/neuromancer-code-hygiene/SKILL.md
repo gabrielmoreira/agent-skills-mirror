@@ -13,3 +13,5 @@ Read [the doctrine](references/doctrine.md) before acting. Use [the maintainabil
 5. For reassessment, compare the affected scope with the original findings and verification baseline. Report fixed, remaining, and newly observed issues, and identify coverage changes. Give `neuromancer-review` the supporting evidence where review applies. The project's authorized delivery or review workflow records closure.
 
 Return findings in the response for a report-only request. Save a scoped assessment or proposed plan in the project's existing records when the request includes those artifacts.
+
+Use `neuromancer-test-hygiene` when substantial concerns involve test redundancy, brittle assertions, rot, flakiness, or suite maintenance cost. Keep the source-maintainability findings and the test-protection assessment linked within the requested scope. Do not turn every code assessment into a suite-wide audit.

@@ -6,7 +6,8 @@ the default. This page covers pointing
 Collie at any of them, what each one can answer, and the beacons Collie uses to detect an agent in
 a pane. A durable agent with no screen is not a terminal, and [Durable agents](durable-agents.md) covers it.
 
-tmux, zellij and Rex call their own top-level group a session. Collie shows it as a space.
+Herdr, tmux, zellij and Rex use the word "session" for a grouping of their own. Collie calls a Herdr
+session a group, and a tmux, zellij or Rex session a space.
 
 ## Pointing Collie at a multiplexer
 
@@ -272,7 +273,7 @@ agent that Collie has no harness for shows as a shell.
 
 Collie shows each tuios session as a space, each workspace as a tab, and each window as a pane. A
 workspace shows as a tab while it holds a pane. A pane that runs on another machine is not shown.
-Point a Collie on that machine at its own tuios.
+Point an instance on that machine at its own tuios.
 
 The endpoint is the daemon's socket. Leave it empty to use the socket that `tuios` itself uses.
 Collie reads `XDG_RUNTIME_DIR` to find it, so make sure the service has that variable. Inside a
@@ -317,7 +318,8 @@ The core's machine list (`hc machine ls`) is a source of candidates for `collie 
 crew member may run the core with no Herdr TUI. See
 [Herdr machines and the crew](crew.md#herdr-machines-and-the-crew).
 
-The core can run several named sessions. Collie drives one of them. It dials the socket that `hc`
+The core can run several named sessions, and Collie calls each one a group. Collie drives one of them,
+so an instance has one group, and the phone does not show it. It dials the socket that `hc`
 would: `HC_SOCKET`, else `$XDG_RUNTIME_DIR/herdr-core/<session>.sock`, else
 `/run/user/<uid>/herdr-core/<session>.sock` when that directory exists, else
 `${XDG_STATE_HOME:-~/.local/state}/herdr-core/<session>/<session>.sock` (macOS). The session is
@@ -411,13 +413,13 @@ herdr-app check ~/.config/herdr-app/mods/collie
 The panel shows whether the bridge runs, its version, mode, port and service, the phone URL and how
 many devices are paired. Its buttons run `collie start`, `stop`, `restart` and `push-test`. **Pair a
 phone** shows a single-use code and its QR code, and writes the code nowhere. On a machine with two
-Collies, give the panel's block the prop `{ "instance": "hc" }` in your layout to watch the named
+instances, give the panel's block the prop `{ "instance": "hc" }` in your layout to watch the named
 instance. To remove the panel, delete `~/.config/herdr-app/mods/collie`. The
 [mod's README](https://github.com/AltanS/collie/blob/main/herdr-app-mod/collie/README.md) lists every program it runs.
 
-### Two Collies on one machine
+### Two instances on one machine
 
-One Collie drives one multiplexer. To mirror the Herdr TUI and the Herdr core on one machine, run
+One instance drives one multiplexer. To mirror the Herdr TUI and the Herdr core on one machine, run
 two Collie instances and join them in one crew. Here the default instance drives the Herdr TUI and
 becomes the lead. A second instance, `hc`, drives the core.
 
@@ -471,14 +473,14 @@ becomes the lead. A second instance, `hc`, drives the core.
    ```
 
 In step 5, use the lead address that `invite` prints. The instance `hc` joins as `<hostname>-hc`,
-for example `bluefin-hc`. Pass `--label` to pick another name. The phone pairs with the lead and shows the panes of both instances under one URL.
+for example `lodge-hc`. Pass `--label` to pick another name. The phone pairs with the lead and shows the panes of both instances under one URL.
 Every verb for the second instance needs `COLLIE_INSTANCE=hc` in front of it. A hook reaches every
 running bridge on the machine, so one hook install serves both. `collie mux list` shows which
 instance drives which multiplexer.
 
 The phone draws the two instances as one machine, with a line for each instance. A pane's chip
-reads `<host> · <mux>`, for example `bluefin · herdr-core`. [A machine can run several
-Collies](crew.md#a-machine-can-run-several-collies) explains the machine card and its health, and
+reads `<host> · <mux>`, for example `lodge · herdr-core`. [A machine can run several
+instances](crew.md#a-machine-can-run-several-instances) explains the machine card and its health, and
 [Multiple Collie instances on one host](deployment.md#multiple-collie-instances-on-one-host) has
 the service unit and the refusal rules.
 
@@ -491,7 +493,7 @@ collie mux list          # a table; add --json for a program
 One row for every multiplexer this build can drive, found or not. `PRESENT` says whether it is on
 this machine (`yes, not answering` is a socket that exists with nothing behind it). `DRIVEN BY`
 names the Collie instance and port that drives it, read from the running bridges without dialling
-them. `HINT` is the command that starts a Collie on a multiplexer that is here and that nobody
+them. `HINT` is the command that starts an instance on a multiplexer that is here and that nobody
 drives. The command only reads: it starts and writes nothing.
 
 ```text

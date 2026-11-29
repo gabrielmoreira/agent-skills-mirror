@@ -17,6 +17,8 @@ node scripts/build-skill.mjs   # The skill (skills/open-artifact/) and its OMP r
 node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + marketplace manifests
 ```
 
+`scripts/build.mjs` keeps existing editor outputs in place while rebuilding each editor (cleaning only unknown folders under `dist/server/editors/`) and verifies every server-backed type in `dist/server/` at the end of a full build. `scripts/vendor-types.mjs`, `scripts/build-skill.mjs`, `scripts/build-plugins.mjs`, `scripts/build-npm.mjs`, `scripts/build-sea.mjs`, `plugins/dsh/scripts/build.mjs`, and `apps/desktop/scripts/build-runtime.ts` all fail fast if any built-in editor (`editors/<type>/index.html`) or required runtime file is missing, so partial or concurrent builds cannot produce broken skills, plugins, npm packages, or desktop runtimes.
+
 ### Partial builds
 
 - `node scripts/build.mjs --only <part>` where `<part>` is one of:
@@ -55,6 +57,10 @@ folder, and `e2e/run.mjs` does the same for the suites: a test that makes an art
 writes into the real `~/OpenArtifact`. Running one test file by hand, pass the same flag
 (`node --import ./scripts/test-env.mjs --test <file>`), or use `packages/daemon/test/helpers.ts`, which sets it too.
 
+The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 for
+every pull request and every push to `main`. It does not run the E2E suites, which need Chrome; run those yourself
+for the types a change touches.
+
 E2E tests copy built `artifact-types/` folders into isolated temporary directories outside the repo and drive them with Node's WebSocket client over Chrome DevTools Protocol (see `e2e/README.md`).
 
 ### Desktop app
@@ -63,7 +69,10 @@ From the root, `npm run desktop` (`scripts/dev-desktop.mjs`) installs missing de
 the root runtime and skill plus Desktop, then serves the renderer through loopback Vite with React Fast Refresh and
 CSS hot updates. Main/preload changes rebuild and restart Electron; runtime inputs also rebuild, stop the dedicated
 daemon and copy the runtime before restarting, so same-version source changes take effect. Defaults: gitignored
-`.desktop-dev/`, daemon port 4890; override with `--home` / `--port`. A per-profile launcher lock prevents two watchers
+`.desktop-dev/`, daemon port 4890; override with `--home` / `--port`. `--shared-home` runs on the default home and the
+daemon the person's agents use instead (`profile.sharedHome`): no runtime handed to the kit (that daemon is never
+replaced, and the checkout's runtime is never registered there), no `stopDaemon`, no `runtime.pin`, runtime
+updates left on, and runtime changes after the first build rebuild Desktop only (`sharedRuntimeChange`). A per-profile launcher lock prevents two watchers
 from restarting each other's daemon. Build errors retry on the next edit; restarts respect the unsaved-work guard.
 Quit or Ctrl+C cleans up Vite, build processes and the development daemon. Dependency/config/launcher changes need a
 new launch; Rust changes need the WASM build. Build subprocesses set `NODE_ENV=production` independently of Vite's

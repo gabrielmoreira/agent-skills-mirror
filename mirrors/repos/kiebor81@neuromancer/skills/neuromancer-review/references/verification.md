@@ -6,6 +6,8 @@ Apply this guidance for closure through either native checks or formal review. R
 
 For report-only verification, use authorized read-only evidence and safe isolated checks. Confirm the check's target and effects before execution. Route effectful checks that require additional authority to their accountable operator and report the resulting coverage gap.
 
+Apply the project's test policy and reuse evidence that establishes the claim. For material test reductions, verify the original scenarios and important assertions remain represented by collected and executed checks at suitable levels and configurations, or link the governing decision removing the obligation. Inspect assertion strength and use proportionate failure challenges where warranted. Coverage overlap, fewer tests, or a successful reduced suite alone does not establish preserved protection. Record gaps and keep mandatory gate requirements in force. The [test-quality rubric](../../neuromancer-test-hygiene/references/test-quality-rubric.md) supports a scoped assessment when needed; a full suite audit is not a closure prerequisite for ordinary work.
+
 | Claim | Evidence |
 | --- | --- |
 | Task implemented | The scoped deliverable exists. The relevant criteria and affected invariants have current evidence. |

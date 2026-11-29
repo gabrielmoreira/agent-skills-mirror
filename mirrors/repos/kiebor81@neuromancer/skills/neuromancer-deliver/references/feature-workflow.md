@@ -48,6 +48,14 @@ Use `neuromancer-code-hygiene` when maintainability analysis is requested or nee
 
 Review compares scoped refactor evidence with the original findings and acceptance criteria. Repeat the affected assessment when a comparable baseline helps verify improvement. Keep assessment results tied to their revision and scope.
 
+## Test policy and hygiene
+
+Adopt discovers the project's existing test policy and, when guidance is being established, uses the [policy template](../../neuromancer-test-hygiene/references/test-policy.md) for gaps. Reuse the project's engineering guidance rather than requiring a separate document. Specify and Plan map changed behavior and risks to proportionate evidence, reusing existing checks and justifying new tests by the protection they add.
+
+Use `neuromancer-test-hygiene` for a requested suite assessment or material concerns about redundancy, brittleness, rot, flakiness, or cost. Assessment is read-only by default and can return findings directly. For requested cleanup, carry the findings and protection mapping into Plan when sequencing is needed or directly into Implement for ready, bounded work. Establish replacement evidence before removing old protection where practical. Delivery continues through these handoffs within existing authorization; neither assessment nor retirement creates a new approval gate.
+
+Implement preserves distinct scenarios and meaningful assertions, checks collection and CI selection, and records comparable before/after results. For retirement, identify surviving protection or the decision that removes the obligation. Review, or native-check closure where permitted, verifies those claims and remaining required gates. A green reduced suite or overlapping coverage alone is insufficient. Quarantine keeps an owner, repair work, expiry or review date, and residual risk visible under project policy. Evolve investigates recurring causes and proposes policy or tooling improvements. Keep ordinary changes scoped to affected tests rather than requiring a recurring whole-suite audit.
+
 ## AI and agentic features
 
 Apply these handoffs when the product uses model outputs or integrates an agent at runtime. Select the records and checks relevant to that scope and impact.

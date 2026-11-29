@@ -17,6 +17,8 @@ For a material architecture change, include the affected documentation and check
 
 For a refactor informed by `neuromancer-code-hygiene`, link each task to its finding and the observable behavior to preserve. Where evidence is weak, sequence focused characterization checks before the affected edits. Keep behavior and boundary changes under the applicable Specify, Design, and approval steps.
 
+Apply the project's test policy when selecting evidence. Reuse sufficient existing checks and justify additions by distinct protection. For work informed by `neuromancer-test-hygiene`, link proposed reductions to the original scenarios, surviving or replacement checks, and comparable before/after verification, or the decision retiring the obligation. Sequence replacement evidence before removing old protection where practical. Include collection, CI selection, and supported configurations where affected. Ordinary changes do not require a suite-wide assessment.
+
 For material security remediation, use the applicable threat model and approved controls to order bounded changes and their verification. For authorized concurrent work, use [the parallel work guidance](../neuromancer-deliver/references/parallel-work.md) to identify execution and integration ownership.
 
 For a release or promotion, use [the release readiness guidance](references/release-readiness.md) to record the target, authority, migration and recovery prerequisites, and in-scope deployment verification.

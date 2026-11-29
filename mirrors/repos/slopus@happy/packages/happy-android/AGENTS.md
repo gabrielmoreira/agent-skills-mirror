@@ -1324,7 +1324,11 @@ release build adds app.config.js's production intent filter for
 `public/.well-known/assetlinks.json`) already lists `com.ex3ndr.happy` with
 one fingerprint, presumably Play's app-signing key that the React Native app
 verifies with, so a Play-distributed build should verify as it does; a build
-signed with only the upload key won't. Signed out, only the screens that need
+signed with only the upload key won't. A Happy Cloud invite is no app path:
+`https://<HAPPY_CLOUD_WEB>/join#<token>`, which every build's main manifest
+claims, and `happy://cloud/join#<token>` open its invite screen, signed in
+or out (`CloudInviteLink.of`; see "Happy Cloud, the one exception"), and
+`happy://cloud/servers` opens Happy Cloud's servers the same way. Signed out, only the screens that need
 no account (server, restore, troubleshoot, changelog, onboarding settings)
 open; other links are dropped rather than pushed onto empty signed-in screens.
 A terminal link is never dropped: with an agent connection open, or none,
@@ -1370,7 +1374,7 @@ change its wire behaviour on Android alone.
   one domain, `BuildConfig.HAPPY_CLOUD_BASE` (`happy-clusters.com`; `HAPPY_CLOUD_BASE` or
   `-Phappy.cloudBase`): the server named `acme` is `https://acme.BASE`.
   Every build has it, and offers its ways in (Use Happy Cloud, the account
-  menu's +, invite links) only while Settings' Happy Cloud switch is on
+  menu's +) only while Settings' Happy Cloud switch is on
   (`config/HappyCloudSetting`, Kirill): this phone's own, never synced. Its
   value is an override over the build's default (`HappyCloud.offeredByDefault`:
   on in `debug` and `preview`, off in `release` and `bench`), kept in prefs
@@ -1382,9 +1386,18 @@ change its wire behaviour on Android alone.
   changes nothing but whether it shows. While developer mode is on, About's
   footer opens with a line saying so and that ten more taps on Version turn
   it off (`settings_developer_mode_footer`).
-  Its invite links' intent filters sit on the main manifest's disabled
-  `HappyCloudLinks` alias, which the switch enables; servers already added
-  keep working either way.
+  The switch is cosmetic (Kirill): it only hides the ways in, and has no say
+  in link claiming, the invite flow, sign-in or sign-out. Servers already
+  added keep working either way, and a Cloud flow reached anyway works with
+  it off. Invite links are claimed by every build whatever it says (their
+  filter is on `MainActivity` in the main manifest; no alias, and nothing
+  enables or disables a component, whose state would outlive an update), and
+  one opens on its invite (`DeepLinkEffect`'s `cloudInvites` is
+  whether the build has Happy Cloud), a `servers` settings link opens
+  Happy Cloud, and signing in again on a cloud server works as ever. While
+  the + is left out and the account is signed in, the account menu's last
+  row is "Sign out of Happy Cloud" instead (`LocalCloudSignOut`): the way
+  out stays.
   The account menu's last row, a + reading "Connect to Happy Cloud" (with no
   account yet, the first screen's "Use Happy Cloud"), opens a full-screen
   welcome (no dialog), desktop's (CloudConnectScreen.tsx at dca9b205): its
@@ -1426,11 +1439,32 @@ change its wire behaviour on Android alone.
   /v2/auth/email/verify`, checked as its sixth digit comes; the field
   carries the one-time-code autofill hint), for the same session as the
   password sign-in below (`CloudAccount.startEmail`/`verifyEmail`,
-  `EmailSignIn`). Resend waits 60 s after each code and Change email goes
-  back. `invalid_email`, `invalid_code` and `unavailable` read in our words;
+  `EmailSignIn`). The code field is the only thing to fill. Its autofill
+  hint is the one-time code's (`ContentType.SmsOtpCode`, the platform's
+  `AUTOFILL_HINT_SMS_OTP`), and whatever arrives in it whole by the
+  system's own means (the keyboard's clipboard suggestion, a long-press
+  Paste, autofill) is read for its code: the first run of exactly six
+  digits in what arrived, over whatever was typed (`CloudEmail.entered`,
+  `pastedCode`), checked as a sixth digit typed is. So "Your code is
+  493021" pasted there works. **The app never reads the clipboard itself
+  and has no Paste button**: a read would have Android tell the person, and
+  a button for it is a permission to ask for. There is no "Open email app"
+  either, and the manifest asks to see no mail app (`CloudEmailTest`
+  holds both). At the bottom of the step, in this order: Verify, Resend
+  code (which waits 60 s after each code), Change email (which goes back).
+  `invalid_email`, `invalid_code` and `unavailable` read in our words;
   `unsupported_provider` and `429 rate_limited` show the service's own
   `error`, and a 429 holds Send code, Verify and Resend for its
-  `Retry-After` (else `retryAfter`, else 60 s), counting down in m:ss. The
+  `Retry-After` (else `retryAfter`, else 60 s), counting down in m:ss.
+  **What an email step is told never moves it**: why it was refused, a
+  wait, a failed resend are a `Toast` over the top of the screen
+  (`ui/components/Toast.kt`, `CloudFrame`'s `notice`: a warning-coloured
+  ground under regular text, a close button, a polite live region, no
+  timer), there until it is closed or the person types or presses again; a
+  resend's "We sent you a new code." is the same toast on the plain
+  surface. The step under it is where it is with nothing said. Use `Toast`
+  for any screen's "that didn't work, try again"; never add a line of red
+  text to a layout for it. The
   account's session (an hour's access token, a rotating refresh token good
   for 30 days) is held in memory only, never stored, and only ever sent to
   the API. Its access token is refreshed at the API's `/token`
@@ -1452,25 +1486,124 @@ change its wire behaviour on Android alone.
   typed after an `@`, checked with `GET /v1/servers/availability` as the
   person pauses, then `POST /v1/servers`), going straight into its server.
   An account with no servers opens on Bootstrap (`CloudCreateRoute(first)`).
-  There is no join with a code: an invite is a private link,
-  `https://INVITE/#<token>` (`HAPPY_CLOUD_INVITE`, default
-  join.happy.engineering) or the older `https://WEB/join#<token>`, the
-  token 43 characters of base64url in the fragment (`CloudInvite.parse`).
-  In debug and preview (the builds with Happy Cloud) both hosts are
-  `autoVerify` app links (`src/debug` and `src/preview` manifests, alike),
-  verified when the host's `assetlinks.json` lists the build's package and
-  signing certificate; elsewhere the browser's join page takes it. In the
-  app, `DeepLink.CloudServerInvite` hands the token to `CloudInvites` (in
-  memory only, never a route or saved state; it never prints) and opens
-  `CloudInviteRoute`: `CloudInviteFlow` previews it (`POST
-  /v1/invites/preview` at the API, no session) and shows the server and role
-  with Join. Join accepts (`POST /v1/invites/accept`, the session)
-  and opens the server as Join on the list does; signed out, it goes
-  through the Cloud sign-in, which hands back to the invite once signed in
-  (`Cloud` pops to `CloudInviteRoute`), and accepts with the same token.
-  Expired, revoked, used up, unknown and another address's invites say so
-  (`CloudInviteRefusal`); another address's offers signing in with another
-  account. Join a server also loads its list again each time the app comes
+  There is no join with a code: an invite is a private link, in exactly two
+  forms: `https://WEB/join#<token>` (`HAPPY_CLOUD_WEB`, happybases.com: the
+  link people are sent) and `happy://cloud/join#<token>` (the web join
+  page's "Open in Happy"), the token 43 characters of base64url and only
+  ever the fragment (`CloudInviteLink.of`, `CloudInvite`). One grammar on
+  every client (invite contract v2 §5): scheme and host in any case, the
+  raw path exactly `/join` (no `/join/`, nothing percent-encoded), a query
+  ignored (links get decorated: `?utm_source=`), the token never read from
+  one. At that address a fragment that is missing, misshapen or doubled is
+  an invite all the same, shown as "Invalid invitation" with nothing asked;
+  user info, a port, another host or another path is no invite at all.
+  There is no separate invite host. Every build
+  claims `/join` on the web host as an `autoVerify` app link, on
+  `MainActivity` in the main manifest, and that path only (`/` is the
+  server picker, `<name>.WEB` the servers' web apps); it verifies once
+  `https://WEB/.well-known/assetlinks.json` lists the build's package and
+  signing certificate, and until then the browser's join page takes it and
+  hands over by the scheme. Android 11 and older verify an app's links all
+  or nothing, so that file must be live before a store build with this
+  filter ships, or those phones lose app.happy.engineering's verification
+  too. An installed app never sends an invite to a browser: the only
+  browser is a provider's sign-in. In the app, `DeepLink.CloudServerInvite`
+  hands the link to `CloudInvites` (in memory only, never a route or saved
+  state; it never prints, and the token goes nowhere but the two API calls)
+  and opens `CloudInviteRoute`, the one invite screen: a second link
+  replaces what it shows, over any sign-in the first had started.
+  `happy://cloud/servers` (exactly that: the scheme and host in any case,
+  a query or fragment ignored, `isCloudServersLink`) is where the web join
+  page sends someone who joined there: it opens Happy Cloud as the account
+  menu's Connect does, whatever Settings' switch says and with or without
+  an account in the app (`DeepLink.CloudServers`, `openCloudServers`):
+  signed in, the account's servers on a screen made then, so the list is
+  loaded now and has the server just joined; signed out, the sign-in. An
+  invite screen on the stack goes with it, and its consent too.
+  **An invite met inside the app goes the same way, never to a browser**
+  (v2 §4): every way the app opens a link asks `DeepLinks.offerCloudInvite`
+  first and stops there when it is one: `LinkOpener`'s tap and both of its
+  menu's browsers, on an agent connection and a Happy account alike (so
+  chats, guest content, documents); `openOutside`, `openCustomTab` and
+  onboarding's `openUrl`; and `browserRoute`, the one place a `BrowserRoute`
+  is made, which makes none for an invite, since a route is saved with the
+  back stack (never construct `BrowserRoute` directly: use `browserRoute`
+  or `NavController.openBrowser`). A page's own navigation to one is never
+  loaded, in any frame (`cloudInviteNavigation` in each WebView client's
+  `shouldOverrideUrlLoading`, and `BrowserState.load`), and opens the
+  invite screen where the person followed it in the page itself (a tap, a
+  redirect on the way to a page, a window it opens). So the token reaches
+  no web view URL, route, page history or other app. The in-app browser
+  has no address bar. `CloudInviteInAppTest` holds all of it, by behaviour
+  and by reading the sources for a new unguarded way.
+  `CloudInviteFlow` is the state machine all clients share
+  (iOS, desktop). A link at the address with no usable token is "Invalid
+  invitation" with nothing asked.
+  Otherwise it previews (`POST /v1/invites/preview` at the API, no session;
+  read up to 8 MiB, since it carries two pictures inline that may each be
+  2 MiB before base64) and offers the server, who invited, the role and
+  when the invite runs out ("This invite expires …", a date and time as
+  the locale writes them) before any sign-in, with
+  Join, or "Sign in to join" signed out. Nothing is accepted without that
+  press. Join accepts (`POST /v1/invites/accept`, the session), and that
+  is the end of the invite (`CloudInviteStep.Joined`: nothing asks the
+  service again). The server is then added **as the account that
+  accepted, never found by its address** (v2 §1, `joinCloudServer`): a
+  server token of that account's own (`CloudAccount.serverToken`, pinned
+  to the sign-in that accepted) through `ServerSignInFlow.startWith` with
+  nothing named to replace, so `AgentConnections.addServer` reuses a
+  connection only when it is that member's on that server; another
+  member's connection to the same server, or a signed-out one, is neither
+  opened in its place nor touched (`TeamServerTest`'s two people on one
+  server). A failure there is the server sign-in screen's Try again, which
+  asks for the token and adds again, never the accept (v2 §6).
+  **The consent of "Sign in to join" is narrow** (v2 §2). The press notes
+  the sign-ins begun so far (`CloudAccount.signInMark`; each sign-in takes
+  a number as it begins, by any way in, and its session keeps it across
+  refreshes: `CloudAccount.signIn`) and opens the Cloud sign-in step. Only
+  a sign-in begun after the press and landing while that step is still up
+  is accepted for, as that account (`acceptInvite(invite, signIn)`); one
+  begun earlier or elsewhere accepts nothing however late it lands, and
+  spends nothing. Cancelling one provider and trying another without
+  leaving the step is the same consent. It ends at once, before any
+  animation, when the step is left, the invite closes or a newer link takes
+  the screen: `CloudInviteHolder` (the invite entry's ViewModel) is told
+  of every change to the back stack by `CloudInviteWatch`, a
+  `NavController.OnDestinationChangedListener` put on the navigation at the
+  app's root (in `DeepLinkEffect`), which runs inside `navigate` and
+  `popBackStack` themselves, is there again whenever the activity is made
+  anew, and does not depend on the invite screen being on top or composed.
+  Never tie the consent to the invite screen's lifecycle or composition:
+  resume comes after the animation. In that listener ask the back stack by
+  destination id, not by route type: `getBackStackEntry<T>()` reads
+  `currentBackStack`, which a listener sees one step behind. The step
+  closes itself as its sign-in lands (`Cloud` pops to `CloudInviteRoute`);
+  told the step is gone before it saw the sign-in, the flow accepts for it
+  all the same, once. A result for an invite no longer on screen does
+  nothing (v2 §3): its flow's scope is cancelled as it leaves the stack.
+  **An accept is one account's from start to end**: every request under the
+  account's session is pinned to the sign-in it started under, and after a
+  401 it refreshes and is sent again only as that same sign-in; should the
+  account have signed out, or another signed in, it is `SignInRequired`
+  with nothing more sent and whoever is in now left alone
+  (`CloudAccount.authorized`, `renew`). A 401 on the accept, or the account
+  changed under it, is the offer again, to be pressed again. A preview or
+  an accept that couldn't be asked offers Try again for
+  that same step, and why (out of reach, the sign-in over) is a `Toast`
+  over the top of the screen, which moves nothing, until it is closed or
+  the button is pressed again (`CloudInviteFlow.failureClosed`). That is
+  for what only failed this time. Where an invite ended is the screen's
+  own content, in its place under the details, in the text's colour: no
+  red, no pill, no toast. An invite that can't be used is titled by why
+  (`CloudInviteRefusal`: "Invalid invitation", "Invitation expired",
+  "Invitation revoked", "Invitation used up", "Invitation already
+  accepted", the words of every client and the web page), with the
+  service's own sentence for it under the details (the `error` of its 410;
+  the app's own words only where nothing was asked or none came) and OK as
+  its one way out; another address's ("Use your invited email") keeps the
+  app's sentence, which names the address, and offers "Sign in
+  with another email", which signs the account out and signs in again.
+  Join a server also loads its list again each time the app comes
   back to the foreground (`serversOnReturn`), and the first Bootstrap gives
   way to the list, still signed in, once the account has a server.
   Back on Join a server, or on that first Bootstrap, signs the account out,
@@ -1529,31 +1662,36 @@ change its wire behaviour on Android alone.
   `Unreachable` (`ServerAuthClient.token`) and keeps the grant; only other
   4xx end a session. Happy Cloud out of reach reads "Happy Cloud couldn't
   be reached…" (`cloud_unreachable`), never a server address's words. A cloud server's
-  Settings has Members (`CloudMembers.kt`, `agent/AgentMembers.kt`). Since
-  the roles cutover the team is the server's (members contract): `GET
-  /v0/members` with each role's name from `GET /v0/roles` (a built-in one in
-  the app's words where roles can't be read), read again on every connect,
-  `member.*`, `role.*` and `profile.updated`, since a member's name is
+  Settings has Members (`CloudMembers.kt`, `agent/AgentMembers.kt`). Roles
+  are gone for teams (happy-cluster docs/teams.md): `GET /v0/members` gives
+  each person's direct custom teams and owner flag, named from `GET
+  /v0/teams`, and a row reads "Owner" and their teams ("Owner, Design"), or
+  "Member" in none (`memberStanding`). A server from before teams sends
+  `role` alone, named from `GET /v0/roles` (a built-in one in the app's
+  words where roles can't be read). They are read again on every connect,
+  `member.*`, `team.*`, `role.*` and `profile.updated`, since a member's name is
   their profile's (there is no `member.added`); Leave server is `POST
   /v0/members/leave`, confirmed, then the server is removed here too, and
   its last owner gets `409 last_owner`. No account pass is needed. A
   member with a `userId` opens their profile (`MemberProfile.kt`,
   `agent/MemberProfiles.kt`; cluster `GET /v0/users/:id/profile`, Happy
   Cloud only): the agent page's header and tiles with their picture round,
-  job title and team role, Usage (tasks, active tasks, active days of the
+  job title and their teams and owner flag (from `/v0/members`; the
+  profile's `teamRole` until that is read), Usage (tasks, active tasks, active days of the
   last 30, last active), Tokens per window (input plus output, which
   already hold cache and reasoning, summed over providers and models) and
   Recent activity, their latest ten tasks, each opening its conversation. The
   API lists servers without a role now (`CloudServer.role` is
   optional; the picker shows a role only where one is listed).
-  A cloud server's team roles gate what shows (`agent/AgentPermissions.kt`):
-  `GET /v0/permissions`'s `granted`, read on every connect, `role.*` and
-  `member.updated`
+  What a cloud server's teams grant gates what shows (`agent/AgentPermissions.kt`):
+  `GET /v0/permissions`'s `granted` (beside the caller's `owner` and
+  `teams`, which gate nothing: owners are granted everything), read on every
+  connect, `team.*`, `role.*` and `member.updated`
   event (`AgentSession.permissions`), and nothing granted until it is read
   or when reading fails; any other server gates nothing. Without
   `content.write` there is no compose, voice call, todo or document
   editing, adding or moving calendar events, or vault changes, and a chat
-  says "your role can't send messages" in the composer's place; the Chief
+  says it can't send messages in the composer's place; the Chief
   of Staff's chat and settings' asks of it need `bots.manage`. A vault
   Surface's `access` (`none` locks it: its name, and nothing asked;
   `read` hides every change) and `policyVault` (its `Global` and
@@ -1562,7 +1700,16 @@ change its wire behaviour on Android alone.
   snapshot, read again on `vault.settings.updated`. A `403 forbidden`
   reads "You don't have permission to do that." (`Problem.Forbidden`,
   `IntentRefusal.FORBIDDEN`), never the server's words. Mobile edits no
-  roles or access rules; iOS matches field for field.
+  teams or access rules; iOS matches field for field. Where the copy used
+  to say "team" for the whole server, it says "server" (docs/teams.md §10);
+  a wire value that says `team` for it (a secret's owner, a provider
+  connection's scope) is still sent, and `server` is read as the same.
+  Settings › Zones (`ui/connection/CloudMetadata.kt`, Happy Cloud only, read
+  only) lists Zones v2 (docs/zones.md): Restricted zone where it is, its
+  description, who may join (people by name, teams by `/v0/teams` name;
+  everyone for an open zone) and its internet and compute settings. A
+  server from before Zones v2 reads too: `critical` is restricted, bare
+  member IDs are users, a default zone is just a zone.
   People read a cloud server's address as `@name`, like a username, until
   Happy Cloud has its own domain (`HappyCloud.handle`: the picker, create,
   join, the server sign-in screen, the account menu); the URL is used as
@@ -2847,17 +2994,17 @@ words are `strings_plugins.xml` in every locale.
   tablets keep the row too (Steve).
 - **Wire:** `PluginsBackend` (`ClusterPlugins`) reads the catalog and the
   installations (`canManage` from that answer, else `mcp.manage`);
-  `PluginsSource` reads again on `plugins.changed`, role changes, each
+  `PluginsSource` reads again on `plugins.changed`, team or role changes, each
   reconnect, after every write and when a page resumes (back from a sign-in
   in the browser). Refusals are a typed `PluginRefusal`; refused setup fields
   show under their field in the server's words.
 - **Pages:** the list (Installed, then Available, then Features: feature
-  plugins not installed, apart so the role note under Available isn't
+  plugins not installed, apart so the permission note under Available isn't
   read as theirs), a plugin (Install, Install
   again where it may be installed more than once, its installations and
   tools), an installation (Set up by OAuth in a Custom Tab or by fields,
   Signed in with per-account Disconnect, Remove; each confirmed). Someone
-  whose role can't manage plugins reads them. `NavHostController.openPlugin`
+  without `mcp.manage` reads them. `NavHostController.openPlugin`
   opens one plugin from anywhere (Gen UI's `plugin` action).
 - **Feature plugins** (happy-cluster API.md, "Feature plugins"): a catalog
   entry of `kind: "feature"` (`Plugin.feature`) is one of the app's own

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vibevm/vibevm` — 26 default patterns, 1 followed patterns, 60 file(s) materialized.
+Mirror of `vibevm/vibevm` — 26 default patterns, 1 followed patterns, 75 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vibevm/vibevm` — 26 default patterns, 1 followed patterns, 60 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 60 |
+| Files         | 75 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -100,25 +100,40 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 39 | ✓ | [`vibevm/vibepacks/org.vibevm.doc/web/v1.0.13/site/src/fixtures/doc-build-pair/llms.txt`](vibevm/vibepacks/org.vibevm.doc/web/v1.0.13/site/src/fixtures/doc-build-pair/llms.txt) |
 | 40 | ✓ | [`vibevm/vibepacks/org.vibevm.doc/web/v1.0.13/site/src/fixtures/doc-build/llms.txt`](vibevm/vibepacks/org.vibevm.doc/web/v1.0.13/site/src/fixtures/doc-build/llms.txt) |
 | 41 | ✓ | [`vibevm/vibepacks/org.vibevm.fractality/CLAUDE.md`](vibevm/vibepacks/org.vibevm.fractality/CLAUDE.md) |
-| 42 | ✓ | [`vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.12/vibevm/vibespecs/skills/health-audit/SKILL.md`](vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.12/vibevm/vibespecs/skills/health-audit/SKILL.md) |
-| 43 | ✓ | [`vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.13/vibevm/vibespecs/skills/health-audit/SKILL.md`](vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.13/vibevm/vibespecs/skills/health-audit/SKILL.md) |
-| 44 | ✓ | [`vibevm/vibepacks/org.vibevm.world/licensing/v1.0.12/vibevm/vibespecs/skills/draft-eula/SKILL.md`](vibevm/vibepacks/org.vibevm.world/licensing/v1.0.12/vibevm/vibespecs/skills/draft-eula/SKILL.md) |
-| 45 | ✓ | [`vibevm/vibepacks/org.vibevm.world/licensing/v1.0.13/vibevm/vibespecs/skills/draft-eula/SKILL.md`](vibevm/vibepacks/org.vibevm.world/licensing/v1.0.13/vibevm/vibespecs/skills/draft-eula/SKILL.md) |
-| 46 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-common/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-common/SKILL.md) |
-| 47 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-goal/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-goal/SKILL.md) |
-| 48 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-handoff/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-handoff/SKILL.md) |
-| 49 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-parallel/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-parallel/SKILL.md) |
-| 50 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-status/SKILL.md) |
-| 51 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-tree/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-tree/SKILL.md) |
-| 52 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-common/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-common/SKILL.md) |
-| 53 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-goal/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-goal/SKILL.md) |
-| 54 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-handoff/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-handoff/SKILL.md) |
-| 55 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-parallel/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-parallel/SKILL.md) |
-| 56 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-status/SKILL.md) |
-| 57 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-tree/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-tree/SKILL.md) |
-| 58 | ✓ | [`vibevm/vibepacks/org.vibevm.world/wal/v1.0.12/vibevm/vibespecs/skills/wal-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/wal/v1.0.12/vibevm/vibespecs/skills/wal-status/SKILL.md) |
-| 59 | ✓ | [`vibevm/vibepacks/org.vibevm.world/wal/v1.0.13/vibevm/vibespecs/skills/wal-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/wal/v1.0.13/vibevm/vibespecs/skills/wal-status/SKILL.md) |
-| 60 | → | [`SPECSPACES.md`](SPECSPACES.md) |
+| 42 | ✓ | [`vibevm/vibepacks/org.vibevm.opencode/opencode/v0.0.4/AGENTS.md`](vibevm/vibepacks/org.vibevm.opencode/opencode/v0.0.4/AGENTS.md) |
+| 43 | ✓ | [`vibevm/vibepacks/org.vibevm.opencode/opencode/v0.0.4/CLAUDE.md`](vibevm/vibepacks/org.vibevm.opencode/opencode/v0.0.4/CLAUDE.md) |
+| 44 | ✓ | [`vibevm/vibepacks/org.vibevm.opencode/opencode/v0.0.4/GEMINI.md`](vibevm/vibepacks/org.vibevm.opencode/opencode/v0.0.4/GEMINI.md) |
+| 45 | ✓ | [`vibevm/vibepacks/org.vibevm.opencode/opencode/v2.4.2/AGENTS.md`](vibevm/vibepacks/org.vibevm.opencode/opencode/v2.4.2/AGENTS.md) |
+| 46 | ✓ | [`vibevm/vibepacks/org.vibevm.opencode/opencode/v2.4.2/CLAUDE.md`](vibevm/vibepacks/org.vibevm.opencode/opencode/v2.4.2/CLAUDE.md) |
+| 47 | ✓ | [`vibevm/vibepacks/org.vibevm.opencode/opencode/v2.4.2/GEMINI.md`](vibevm/vibepacks/org.vibevm.opencode/opencode/v2.4.2/GEMINI.md) |
+| 48 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.0.2/AGENTS.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.0.2/AGENTS.md) |
+| 49 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.0.2/CLAUDE.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.0.2/CLAUDE.md) |
+| 50 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.0.2/GEMINI.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.0.2/GEMINI.md) |
+| 51 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.7/AGENTS.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.7/AGENTS.md) |
+| 52 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.7/CLAUDE.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.7/CLAUDE.md) |
+| 53 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.7/GEMINI.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.7/GEMINI.md) |
+| 54 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.8/AGENTS.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.8/AGENTS.md) |
+| 55 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.8/CLAUDE.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.8/CLAUDE.md) |
+| 56 | ✓ | [`vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.8/GEMINI.md`](vibevm/vibepacks/org.vibevm.qwen/qwen-code/v0.28.8/GEMINI.md) |
+| 57 | ✓ | [`vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.12/vibevm/vibespecs/skills/health-audit/SKILL.md`](vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.12/vibevm/vibespecs/skills/health-audit/SKILL.md) |
+| 58 | ✓ | [`vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.13/vibevm/vibespecs/skills/health-audit/SKILL.md`](vibevm/vibepacks/org.vibevm.world/health-audit/v1.0.13/vibevm/vibespecs/skills/health-audit/SKILL.md) |
+| 59 | ✓ | [`vibevm/vibepacks/org.vibevm.world/licensing/v1.0.12/vibevm/vibespecs/skills/draft-eula/SKILL.md`](vibevm/vibepacks/org.vibevm.world/licensing/v1.0.12/vibevm/vibespecs/skills/draft-eula/SKILL.md) |
+| 60 | ✓ | [`vibevm/vibepacks/org.vibevm.world/licensing/v1.0.13/vibevm/vibespecs/skills/draft-eula/SKILL.md`](vibevm/vibepacks/org.vibevm.world/licensing/v1.0.13/vibevm/vibespecs/skills/draft-eula/SKILL.md) |
+| 61 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-common/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-common/SKILL.md) |
+| 62 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-goal/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-goal/SKILL.md) |
+| 63 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-handoff/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-handoff/SKILL.md) |
+| 64 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-parallel/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-parallel/SKILL.md) |
+| 65 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-status/SKILL.md) |
+| 66 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-tree/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.12/vibevm/vibespecs/skills/steward-tree/SKILL.md) |
+| 67 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-common/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-common/SKILL.md) |
+| 68 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-goal/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-goal/SKILL.md) |
+| 69 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-handoff/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-handoff/SKILL.md) |
+| 70 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-parallel/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-parallel/SKILL.md) |
+| 71 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-status/SKILL.md) |
+| 72 | ✓ | [`vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-tree/SKILL.md`](vibevm/vibepacks/org.vibevm.world/multi-user-planning/v1.0.13/vibevm/vibespecs/skills/steward-tree/SKILL.md) |
+| 73 | ✓ | [`vibevm/vibepacks/org.vibevm.world/wal/v1.0.12/vibevm/vibespecs/skills/wal-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/wal/v1.0.12/vibevm/vibespecs/skills/wal-status/SKILL.md) |
+| 74 | ✓ | [`vibevm/vibepacks/org.vibevm.world/wal/v1.0.13/vibevm/vibespecs/skills/wal-status/SKILL.md`](vibevm/vibepacks/org.vibevm.world/wal/v1.0.13/vibevm/vibespecs/skills/wal-status/SKILL.md) |
+| 75 | → | [`SPECSPACES.md`](SPECSPACES.md) |
 
 ---
 

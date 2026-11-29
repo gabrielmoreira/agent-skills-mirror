@@ -32,9 +32,9 @@ the machine's file for this one instance.
 
 The instance file wins key by key, never file by file: a key absent from it keeps the machine file's
 value. There is no `config.<instance>.toml`, because on a Herdr-managed install the config dir is
-already per instance, and on a binary install it is `~/.config/collie`. A second Collie on one host
+already per instance, and on a binary install it is `~/.config/collie`. A second instance on one host
 therefore puts its own settings in its own config dir, see
-[docs/deployment.md → Several Collies on one host](deployment.md#several-collies-on-one-host). A
+[docs/deployment.md → One instance per user on one host](deployment.md#one-instance-per-user-on-one-host). A
 `.collie/` inside a project directory is not read at all.
 
 Three verbs drive the file:
@@ -81,7 +81,7 @@ The [`.env.example`](../.env.example) file lists all options, and so does
 
 It includes `COLLIE_PORT`, `COLLIE_SERVE_MODE=http` (for Headscale or `.internal` domains), and
 `COLLIE_SERVE_PORT` (to expose HTTPS on a port other than `:443`; see
-[docs/deployment.md → Several Collies on one host](deployment.md#several-collies-on-one-host)). The
+[docs/deployment.md → One instance per user on one host](deployment.md#one-instance-per-user-on-one-host)). The
 CLI reads the serve parameters to configure `tailscale serve`, rather than passing them to the
 bridge.
 
@@ -94,7 +94,7 @@ The config file groups every setting under a `[section]`. The environment name o
 | --- | --- |
 | `bridge` | poll cadence, how many lines are read, where state lives, telemetry |
 | `network` | the port, the bind address, allowed hosts and origins |
-| `mux` | which multiplexer this collie mirrors, and where it lives |
+| `mux` | which multiplexer this instance mirrors, and where it lives |
 | `access` | the Tailscale identity gate, the device header, the audit trail, the secret mask |
 | `push` | the three Web Push (VAPID) values |
 | `uploads` | the attachment size cap and the extra text types accepted |
@@ -104,7 +104,7 @@ The config file groups every setting under a `[section]`. The environment name o
 | `update` | where releases come from, how many versions stay, a GitHub token for the release check |
 | `serve` | whether Collie publishes the front door, on what, and under which path (`base_path`) |
 
-The durable agents one Collie runs beside its multiplexer are not in `config.toml`. Each is one entry in
+The durable agents one instance runs beside its multiplexer are not in `config.toml`. Each is one entry in
 `sources.json`, in the same folder as `.env` ([Durable agents](durable-agents.md#attach-a-durable-agent)).
 | `stt` | speech-to-text, absent until `collie stt setup` runs |
 
@@ -582,6 +582,10 @@ harness = "claude"
 no_prompts = true
 ```
 
+One more optional key, `token = true`, lets a program with a `control` token start the row
+([Start and stop a session](tokens.md#start-and-stop-a-session)). It is false when left out, and the
+phone's own launches ignore it. A marked row with a fixed `cwd` starts only there.
+
 Your rows appear in four places:
 
 - **On the New page** (tap **+ New** on the dashboard). The switch at the top reads **Agent** | **Shell**.
@@ -863,7 +867,7 @@ Three more things need to know the folder, because the bridge reads its own envi
 
 ### Reaching a durable agent (experimental)
 
-Each durable agent a Collie runs beside its terminal is one entry in `sources.json`, written by
+Each durable agent an instance runs beside its terminal is one entry in `sources.json`, written by
 `collie durable attach` ([Durable agents](durable-agents.md#attach-a-durable-agent)). The first three
 variables below are the older form, for a durable-only instance (`COLLIE_MUX=durable`) that drives
 one durable agent, named `default`. Set the socket, or the URL with its token, never both.
@@ -1198,8 +1202,13 @@ You may also type a path. `~/projects` and `/srv/www` mean what they say. A name
 line above Start shows the full path (`~/projects`) before you tap. A path with `..` in it is refused.
 The folder must already exist on the machine that runs the start, and it must be a directory. If it is
 not there, nothing starts and a notice above Start says "There is no folder … on this machine." Collie
-checks only when you tap Start, never while you type. On a crew, the machine you picked checks its own
-disk.
+checks the folder only when you tap Start. On a crew, the machine you picked checks its own disk.
+
+While you type, the folders on the chosen machine that match the text after the last `/` show under the
+field, the names that start with it first, and a tap puts one in the field with a `/` at the end, so the
+list then shows the folders inside it (Tab takes the first row on a desktop keyboard). Only folders under
+your home are listed, never Collie's own state and config folders, so a path outside home lists nothing,
+`/tmp` too, which for a bridge that runs as a systemd service is its own private `/tmp`, not the host's.
 
 A tap on a row fills the Folder field and starts nothing, so you can still change the choice above. The star
 beside a row moves it to **Favourites**, up to 12, in the order you starred them. A second tap on the
@@ -1258,32 +1267,35 @@ card off for that device (stored in the browser, on by default). The pane menu's
 and the **Report a problem** button on the same card in Settings still open the sheet.
 
 Nothing leaves the phone until you tap **Open on GitHub** or **Copy report**, and Collie holds no
-GitHub token. What the report holds, and how to read it before you send it, is in
+GitHub token. From a pane, the report holds the screen's shape by default, with every letter and long
+number blanked; turn off **The screen's shape** in the sheet to leave it out. What the report holds, and how to read it before you send it, is in
 [Troubleshooting](troubleshooting.md).
 
 ## Multi-session
 
-By default, one Collie instance serves every Herdr session it finds. The phone calls each one a space.
+By default, one Collie instance serves every Herdr session it finds. The phone calls each one a
+**group**, and the switcher in the header lists them as **Groups**. A group holds spaces.
 
 `COLLIE_MULTI_SESSION=on` (the default) discovers and serves every named Herdr session under your
 config root, switchable from the header. Setting `COLLIE_MULTI_SESSION=off` serves only the primary
 Herdr session. Every discovered Herdr session is accessible through the same URL, including private or sandbox
 sessions. [Security](security.md) lists this behavior as a sharp edge.
 
-### Your own space labels
+### Your own group labels
 
-Give a space a label of your own in `spaces.toml`, next to `keys.toml`:
+Give a group a label of your own in `spaces.toml`, next to `keys.toml`. The file name is older than
+the word: the phone called a group a space when the file first shipped. The file keeps its name, so
+no label is lost.
 
 ```bash
 cp spaces.toml.example ~/.config/collie/spaces.toml
 ```
 
-The phone calls a terminal grouping a space. Herdr calls the same thing a session, and its registry
-names one by the folder its socket lives in, so `<config root>/sessions/project-yt/` shows as
-`project-yt`. In Collie's own words a session is one agent conversation, which is why the file is
-called `spaces.toml`. A label replaces the registry name in the space
-switcher, on its trigger, on the space tag of a row in **All spaces**, and on a durable agent's
-row. The switcher keeps the registry name under the label.
+The phone calls a Herdr session a group. Herdr's registry names one by the folder its socket lives
+in, so `<config root>/sessions/project-yt/` shows as `project-yt`. In Collie's own words a session is
+one agent conversation, so the phone says "group" and not "session". A label replaces the registry name
+in the group switcher, on its trigger, on the group tag of a row in **All groups**, and on a durable
+agent's row. The switcher keeps the registry name under the label.
 
 ```toml
 [labels]
@@ -1291,7 +1303,7 @@ row. The switcher keeps the registry name under the label.
 default = "Home"
 ```
 
-The key is the Herdr session name the switcher shows today, and `default` is the primary space. Quote
+The key is the Herdr session name the switcher shows today, and `default` is the primary group. Quote
 a name that holds anything but letters, digits, `-` and `_`.
 
 > **Note.** A label is display-only. Links (`?s=`), notifications, the crew and the terminal keep
@@ -1301,17 +1313,17 @@ Collie applies a few rules to every row:
 
 | rule | what happens |
 | --- | --- |
-| a name no space has | the row is kept and never shown |
+| a name no group has | the row is kept and never shown |
 | a value that is not a string, or is blank | the row is dropped and logged |
 | a control or invisible format character, tab or line break | replaced by a space |
 | more than 48 characters | cut to 48 and logged |
 
 A dropped row never costs you the rest of the file. Edits show within a few seconds, with no
-restart. In a crew, each machine labels its own spaces in its own `spaces.toml`.
+restart. In a crew, each machine labels its own groups in its own `spaces.toml`.
 
-### A folder for each space
+### A folder for each group
 
-When each space is one project, a launch from the dashboard should start in that project, not in
+When each group is one project, a launch from the dashboard should start in that project, not in
 your home folder. Name the folder in the same file, under the same registry name:
 
 ```toml
@@ -1319,7 +1331,7 @@ your home folder. Name the folder in the same file, under the same registry name
 "project-yt" = "~/projects/yt"
 ```
 
-A launcher row with no `cwd`, or a new space with an empty Where field, opens in the space's
+A launcher row with no `cwd`, or a new space with an empty Where field, opens in the group's
 folder. A row's own `cwd`, a folder typed in Where, and a pane's own folder all still win. The folder
 is absolute or starts with `~/`; a row with a `..` segment or a control character is dropped and
 logged. A folder that is not on disk at launch time falls back to home.
@@ -1484,6 +1496,16 @@ The first time Collie sees an Enter press from a real keyboard and you have not 
 still adds its new line, and one line above the reply box says "Using a keyboard? Enter can send."
 **Turn on** switches it on. The close button switches it off. Either way the line does not come back
 on this device, and **Enter sends** in Settings still changes the choice.
+
+## Scroll closes the keyboard
+
+Open **Settings → Keys and touch → Scroll closes the keyboard** and turn it off to keep the on-screen
+keyboard up while you scroll back through a pane.
+
+With the switch on, the default, a one-finger scroll towards older text puts the keyboard away. The
+reply box keeps its draft, and a tap on it brings the keyboard back. With the switch off, the reply
+box keeps its focus through the scroll, so you can read back and go on typing. The choice is stored
+per device.
 
 ## Large screens
 
@@ -1670,7 +1692,7 @@ session shows its pins again. The machine copies the block from its own log and 
 phone sends. A session keeps at most 100 pins, and a tool card pins with its name, its input and its
 result as Chat shows them, capped as Chat caps them. A pin is a copy that outlives the log, and every
 paired device can read it, tool results included. Unpin it to delete the copy. A reply that is still
-being written, a picture, a shell pane, a read-only device, a saved copy and a machine on a Collie
+being written, a picture, a shell pane, a read-only device, a saved copy and a machine on a build
 older than 1.28.0 offer no Pin. On a crew, a member keeps its own pins and the phone reaches them
 through the lead.
 

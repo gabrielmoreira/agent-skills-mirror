@@ -5,6 +5,17 @@ plugins, built on Chord (`packages/chord`) and Durable (`packages/durable`). It 
 package briefs and decisions about packages live in Linear, one issue per package. This folder holds the guides an
 agent needs while building, and the record of how p3 got here.
 
+## The rework to the target API (in progress)
+
+p3 is being reworked to the API in `target-api.md` (things, families, workspaces, the agent thing, people, ticks,
+lists, apps), decided in `things-decisions.md`. Each part of the rework has its Linear issue with the full design.
+
+- **Builders** read, in full: `target-api.md`, `things-decisions.md`, the guides below, and their assigned issue.
+- **Reviewers** read the same and review the work against all of them.
+- Tests and benchmarks as usual (`testing.md`, `performance.md`).
+- Where a guide below still describes main's old API (settings, Configure, `defineWorkspace`, `serveThing`, gone
+  tables), `target-api.md` wins.
+
 ## Read before you build, in this order, in full
 
 1. `process.md`: how a package goes from its Linear issue to the nightly; whose the base files are.
@@ -53,11 +64,16 @@ last column are under `apps/p3/plugins/`.
 | `slices/` | the per-slice briefs written before the split. Read the ones in your package's area for p2's features, measurements and open points; the brief your package works from is its Linear issue |
 | `slices/01-base-and-sessions/walkthrough/`, `slices/26-release/walkthrough/` | how slices 1 (base and sessions) and 26 (release, the `p3` command) were built, with the real code |
 | `archive/` | older designs and notes; uses older names. Not a reference for building |
+| `tutorial/` | the tutorial of the target API, chapter by chapter (`tutorial/README.md`); kept true to the build with `target-api.md` |
 
 ## Reference artifacts
 
 Radius artifacts, visible to the Earendil organization. Background reading; the guides above win where they differ.
 
+- [Writing p3 plugins and apps: the target API (v3.3)](https://radius.earendil.com/artifact/01m8fdr05geprsqnmj00jp3azz),
+  the HTML version of `target-api.md`; the file in this folder is the reference.
+- [p3 tutorial: building plugins and apps on the target API](https://radius.earendil.com/artifact/01m8hzdr7cesjs1perjwhaeq29),
+  the rendered `tutorial/` (diagrams and mocks); the Markdown in `tutorial/` is the source.
 - [p3: how to work](https://radius.earendil.com/artifact/01m8e87dp4ex0t0pdt3gptzfvh), Mario: the working process as
   a deck (as a video: https://mariozechner.at/uploads/p3-how-to-work.mp4); the text version is `process.md`.
 - [Pi Roam: the product](https://radius.earendil.com/artifact/01m8e6wx16f3b8cw0ye8awwtgz), Max: the problem Pi Roam

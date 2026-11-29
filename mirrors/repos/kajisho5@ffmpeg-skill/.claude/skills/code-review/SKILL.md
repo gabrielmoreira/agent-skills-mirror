@@ -29,6 +29,7 @@ working copy if it has moved.
 git fetch origin && git log --oneline -1 origin/main
 git diff --stat origin/main...HEAD          # what the branch actually changes
 git show origin/main:docs/design-decisions.md | head -40
+git ls-tree --name-only origin/main docs/design-decisions.d/   # the decisions added since, one file each
 ```
 
 At least one earlier review reported committed media that is not in git and
@@ -65,7 +66,7 @@ that pin each of these.
 
 ## Refuse to report what the repo already decided
 
-Grep `docs/design-decisions.md` before writing any "this looks wrong" sentence.
+Grep `docs/design-decisions.md` and `docs/design-decisions.d/` before writing any "this looks wrong" sentence.
 Each entry names the rationale *and* the test that pins it. If the change under
 review is about one of them, the report must say **which sentence there no longer
 holds** — otherwise it is a re-report and will be closed as one.
@@ -90,9 +91,11 @@ applicable rule against the tree:
 - **Every surface, or it is not shipped.** A `feat` updates `README.md` (tool
   table, contract table, gotchas), `SKILL.md`, `references/scripts.md`,
   `docs/contract.md` and `CHANGELOG.md`. See `references/surfaces.md`.
-- **`SKILL.md` stays under 30,000 bytes** — enforced by
-  `test_skill_md_stays_under_the_30kb_budget`, not a convention. Adding a line
-  means trimming one, and the PR should say which.
+- **`SKILL.md` stays under 16,000 bytes and 180 lines** — enforced by
+  `test_skill_md_stays_under_its_byte_budget` and
+  `test_skill_md_stays_within_the_agent_reading_budget`, not a convention. Adding a
+  line means trimming one, and the PR should say which; a request a model routes
+  from the tool name alone goes in `references/requests.md`, not SKILL.md (#687).
 - **A demo, or the feature is invisible.** Every script under `scripts/` must
   appear in some demo's command line (a test asserts it); a `feat` adds a
   before/after entry to `demos/build.py` and regenerates `docs/demos.md` with

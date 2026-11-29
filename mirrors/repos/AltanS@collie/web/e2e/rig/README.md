@@ -379,6 +379,11 @@ With `COLLIE_RIG_OWNER_WATCH=1` a rig dies with the session that ran `up`. `make
 Claude session and followed from a second one then stops when the first one ends. Start the leg from the session
 that will outlive it, from a plain shell, or leave the variable unset. It is off by default.
 
+The rig's bridge and stub take the first free port from 18700, in the 100 ports 18700-18799. A second session's
+rig sets `COLLIE_RIG_BASE_PORT=<1024-65000>` to start the range elsewhere (the 100 ports from that number), so it
+stays off the ports of another session's legs; `up` refuses any other value with one line before it starts or
+removes anything. Check `ss -ltn` first, and use a state folder of its own (`COLLIE_RIG_STATE`) too.
+
 On Linux, `up` starts the rig's daemon in a systemd scope of its own, `rig-<8 hex>-<pid>.scope`, with
 `TasksMax=700` (1400 for `up --crew`, which runs two servers and two bridges; `COLLIE_RIG_TASKS_MAX=<n>`
 overrides both), a stop timeout of 10 s, and core dumps off (`COLLIE_RIG_CORES=1` keeps them). The Herdr
@@ -581,11 +586,22 @@ paints that text, and the case fails with the stub's message first. It never get
 Record again.
 
 **The redaction check.** `bun run e2e:recordings:check` in `web/` reads every file under
-`e2e/rig/cassettes/`. It fails on any of these:
+`e2e/rig/cassettes/` and `e2e/rig/cassettes-data/`. It fails on any of these:
 
 - an OpenRouter, Anthropic or OpenAI key pattern, or a bearer token;
 - an Authorization or x-api-key header;
 - a home path, or a host or company name of the owner;
+- the user name or the host name of the machine that runs the check, as a whole word in any case. The
+  names come from the OS at run time (`personalNames` in `replay/cassette.ts`), never from a file. A name
+  under four characters and a short list of generic runner and image names (`runner`, `root`, `ubuntu`,
+  `fedora` and the like) are skipped, so a CI runner's user is not a finding. The recorder refuses to
+  write a recording that holds such a name, because Claude can quote the skill text's example operator
+  label back, and a prompt can carry it. A refusal fails the case in the recording run, with a note that
+  names the guard and the kind of value (never the value). Nothing of that case stays on disk and it is
+  not listed as recorded. One dated line per refusal (case, harness, version, guard, kind) is appended to
+  `refused-recordings.log` in the rig's results folder (`~/.cache/collie-lab/browser-leg-state/results/`),
+  a file no run overwrites, and the leg's cost lines print `RECORDING REFUSED`. Mask the value in the rig's
+  literals (`rigLiterals`, `replay/tier.ts`) or remove it from the source text, then record the case again;
 - a `.jsonl` file over 1 MiB;
 - a case listed under `failed` in a `meta.json`.
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DeadInternetStudios/100x-engineer-skill` — 26 default patterns, 0 followed patterns, 65 file(s) materialized.
+Mirror of `DeadInternetStudios/100x-engineer-skill` — 26 default patterns, 0 followed patterns, 66 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DeadInternetStudios/100x-engineer-skill` — 26 default patterns, 0 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 65 |
+| Files         | 66 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -123,7 +123,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 62 | ✓ | [`skills/100x/references/watchdog.md`](skills/100x/references/watchdog.md) |
 | 63 | ✓ | [`skills/100x/references/words.md`](skills/100x/references/words.md) |
 | 64 | ✓ | [`skills/100x/SKILL.md`](skills/100x/SKILL.md) |
-| 65 | ✓ | [`vendor/unslop-text/SKILL.md`](vendor/unslop-text/SKILL.md) |
+| 65 | ✓ | [`standalone/prove-it/SKILL.md`](standalone/prove-it/SKILL.md) |
+| 66 | ✓ | [`vendor/unslop-text/SKILL.md`](vendor/unslop-text/SKILL.md) |
 
 ---
 

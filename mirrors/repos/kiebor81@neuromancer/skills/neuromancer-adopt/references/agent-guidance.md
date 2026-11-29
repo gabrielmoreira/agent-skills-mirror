@@ -10,3 +10,5 @@ Use `neuromancer-document` for architecture views and design collateral. Update 
 Use `neuromancer-threat-model` for material changes to identity, authorization, sensitive data, integrations, or release trust, including changes made through configuration. Use `neuromancer-audit` to assess effective controls between releases. Identify the gates, evidence, and authority required for each closure scope.
 
 Use `neuromancer-code-hygiene` for maintainability assessments and material refactors where code structure or weak test seams affect change safety. Link findings and verification prerequisites in the existing work record.
+
+Follow the project's test policy and link its authoritative location alongside the validation commands. Reuse existing evidence and add tests where they provide needed protection. Use `neuromancer-test-hygiene` for suite assessments, material redundancy, brittleness, or rot. Test reductions preserve distinct required protection or cite the decision retiring the obligation. Apply existing maintenance authority and gate rules.

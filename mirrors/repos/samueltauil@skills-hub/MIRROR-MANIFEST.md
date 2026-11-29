@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `samueltauil/skills-hub` — 26 default patterns, 2 followed patterns, 2581 file(s) materialized.
+Mirror of `samueltauil/skills-hub` — 26 default patterns, 3 followed patterns, 2582 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `samueltauil/skills-hub` — 26 default patterns, 2 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 2581 |
+| Followed pats | 3 |
+| Files         | 2582 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `samueltauil/skills-hub` — 26 default patterns, 2 followed patterns,
 
 - `README.md`
 - `CONTRIBUTING.md`
+- `.github/workflows/skill-security-review.md`
 
 ## File Index
 
@@ -2639,8 +2640,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2577 | ✓ | [`skills/registry.json`](skills/registry.json) |
 | 2578 | ✓ | [`skills/schema.json`](skills/schema.json) |
 | 2579 | ✓ | [`skills/security-rules.yml`](skills/security-rules.yml) |
-| 2580 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 2581 | → | [`README.md`](README.md) |
+| 2580 | → | [`.github/workflows/skill-security-review.md`](.github/workflows/skill-security-review.md) |
+| 2581 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 2582 | → | [`README.md`](README.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `fcakyon/claude-codex-settings` — 26 default patterns, 0 followed patterns, 132 file(s) materialized.
+Mirror of `fcakyon/claude-codex-settings` — 26 default patterns, 0 followed patterns, 135 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `fcakyon/claude-codex-settings` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 132 |
+| Files         | 135 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -109,88 +109,91 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 48 | ✓ | [`plugins/frontend-design-skills/skills/writing-guidelines/SKILL.md`](plugins/frontend-design-skills/skills/writing-guidelines/SKILL.md) |
 | 49 | ✓ | [`plugins/gcloud-tools/skills/gcloud-usage/SKILL.md`](plugins/gcloud-tools/skills/gcloud-usage/SKILL.md) |
 | 50 | ✓ | [`plugins/gcloud-tools/skills/setup/SKILL.md`](plugins/gcloud-tools/skills/setup/SKILL.md) |
-| 51 | ✓ | [`plugins/github-dev/skills/clean-gone-branches/SKILL.md`](plugins/github-dev/skills/clean-gone-branches/SKILL.md) |
-| 52 | ✓ | [`plugins/github-dev/skills/commit-staged/SKILL.md`](plugins/github-dev/skills/commit-staged/SKILL.md) |
-| 53 | ✓ | [`plugins/github-dev/skills/create-issue/SKILL.md`](plugins/github-dev/skills/create-issue/SKILL.md) |
-| 54 | ✓ | [`plugins/github-dev/skills/create-pr/SKILL.md`](plugins/github-dev/skills/create-pr/SKILL.md) |
-| 55 | ✓ | [`plugins/github-dev/skills/resolve-pr-comments/SKILL.md`](plugins/github-dev/skills/resolve-pr-comments/SKILL.md) |
-| 56 | ✓ | [`plugins/github-dev/skills/review-pr/SKILL.md`](plugins/github-dev/skills/review-pr/SKILL.md) |
-| 57 | ✓ | [`plugins/github-dev/skills/setup/SKILL.md`](plugins/github-dev/skills/setup/SKILL.md) |
-| 58 | ✓ | [`plugins/github-dev/skills/update-pr-summary/SKILL.md`](plugins/github-dev/skills/update-pr-summary/SKILL.md) |
-| 59 | ✓ | [`plugins/google-telemetry/skills/google-telemetry/SKILL.md`](plugins/google-telemetry/skills/google-telemetry/SKILL.md) |
-| 60 | ✓ | [`plugins/google-telemetry/skills/setup/SKILL.md`](plugins/google-telemetry/skills/setup/SKILL.md) |
-| 61 | ✓ | [`plugins/heroui-skills/skills/heroui-migration/SKILL.md`](plugins/heroui-skills/skills/heroui-migration/SKILL.md) |
-| 62 | ✓ | [`plugins/heroui-skills/skills/heroui-native/SKILL.md`](plugins/heroui-skills/skills/heroui-native/SKILL.md) |
-| 63 | ✓ | [`plugins/heroui-skills/skills/heroui-react/SKILL.md`](plugins/heroui-skills/skills/heroui-react/SKILL.md) |
-| 64 | ✓ | [`plugins/hetzner-skills/skills/hetzner-deploy/SKILL.md`](plugins/hetzner-skills/skills/hetzner-deploy/SKILL.md) |
-| 65 | ✓ | [`plugins/humanize/skills/humanize/SKILL.md`](plugins/humanize/skills/humanize/SKILL.md) |
-| 66 | ✓ | [`plugins/livekit-skills/skills/building-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/building-livekit-agents/SKILL.md) |
-| 67 | ✓ | [`plugins/livekit-skills/skills/debugging-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/debugging-livekit-agents/SKILL.md) |
-| 68 | ✓ | [`plugins/livekit-skills/skills/operating-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/operating-livekit-agents/SKILL.md) |
-| 69 | ✓ | [`plugins/livekit-skills/skills/reading-livekit-docs/SKILL.md`](plugins/livekit-skills/skills/reading-livekit-docs/SKILL.md) |
-| 70 | ✓ | [`plugins/livekit-skills/skills/running-livekit-simulations/SKILL.md`](plugins/livekit-skills/skills/running-livekit-simulations/SKILL.md) |
-| 71 | ✓ | [`plugins/livekit-skills/skills/testing-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/testing-livekit-agents/SKILL.md) |
-| 72 | ✓ | [`plugins/livekit-skills/skills/writing-livekit-scenarios/SKILL.md`](plugins/livekit-skills/skills/writing-livekit-scenarios/SKILL.md) |
-| 73 | ✓ | [`plugins/modern-web-guidance/skills/chrome-extensions/SKILL.md`](plugins/modern-web-guidance/skills/chrome-extensions/SKILL.md) |
-| 74 | ✓ | [`plugins/modern-web-guidance/skills/modern-web-guidance/SKILL.md`](plugins/modern-web-guidance/skills/modern-web-guidance/SKILL.md) |
-| 75 | ✓ | [`plugins/mongodb-skills/skills/mongodb-atlas-stream-processing/SKILL.md`](plugins/mongodb-skills/skills/mongodb-atlas-stream-processing/SKILL.md) |
-| 76 | ✓ | [`plugins/mongodb-skills/skills/mongodb-connection/SKILL.md`](plugins/mongodb-skills/skills/mongodb-connection/SKILL.md) |
-| 77 | ✓ | [`plugins/mongodb-skills/skills/mongodb-mcp-setup/SKILL.md`](plugins/mongodb-skills/skills/mongodb-mcp-setup/SKILL.md) |
-| 78 | ✓ | [`plugins/mongodb-skills/skills/mongodb-natural-language-querying/SKILL.md`](plugins/mongodb-skills/skills/mongodb-natural-language-querying/SKILL.md) |
-| 79 | ✓ | [`plugins/mongodb-skills/skills/mongodb-query-optimizer/SKILL.md`](plugins/mongodb-skills/skills/mongodb-query-optimizer/SKILL.md) |
-| 80 | ✓ | [`plugins/mongodb-skills/skills/mongodb-schema-design/SKILL.md`](plugins/mongodb-skills/skills/mongodb-schema-design/SKILL.md) |
-| 81 | ✓ | [`plugins/mongodb-skills/skills/mongodb-search-and-ai/SKILL.md`](plugins/mongodb-skills/skills/mongodb-search-and-ai/SKILL.md) |
-| 82 | ✓ | [`plugins/openai-office-skills/skills/doc/SKILL.md`](plugins/openai-office-skills/skills/doc/SKILL.md) |
-| 83 | ✓ | [`plugins/openai-office-skills/skills/pdf/SKILL.md`](plugins/openai-office-skills/skills/pdf/SKILL.md) |
-| 84 | ✓ | [`plugins/openai-office-skills/skills/slides/SKILL.md`](plugins/openai-office-skills/skills/slides/SKILL.md) |
-| 85 | ✓ | [`plugins/openai-office-skills/skills/spreadsheet/SKILL.md`](plugins/openai-office-skills/skills/spreadsheet/SKILL.md) |
-| 86 | ✓ | [`plugins/openobserve-skills/skills/openobserve-api/SKILL.md`](plugins/openobserve-skills/skills/openobserve-api/SKILL.md) |
-| 87 | ✓ | [`plugins/openship-skills/skills/openship-config/SKILL.md`](plugins/openship-skills/skills/openship-config/SKILL.md) |
-| 88 | ✓ | [`plugins/openship-skills/skills/openship-deploy/SKILL.md`](plugins/openship-skills/skills/openship-deploy/SKILL.md) |
-| 89 | ✓ | [`plugins/overleaf-skills/skills/review-overleaf/SKILL.md`](plugins/overleaf-skills/skills/review-overleaf/SKILL.md) |
-| 90 | ✓ | [`plugins/overleaf-skills/skills/setup/SKILL.md`](plugins/overleaf-skills/skills/setup/SKILL.md) |
-| 91 | ✓ | [`plugins/paper-search-tools/skills/paper-search-usage/SKILL.md`](plugins/paper-search-tools/skills/paper-search-usage/SKILL.md) |
-| 92 | ✓ | [`plugins/paper-search-tools/skills/setup/SKILL.md`](plugins/paper-search-tools/skills/setup/SKILL.md) |
-| 93 | ✓ | [`plugins/polar-skills/skills/polar-billing/SKILL.md`](plugins/polar-skills/skills/polar-billing/SKILL.md) |
-| 94 | ✓ | [`plugins/polar-skills/skills/polar-local-environment/SKILL.md`](plugins/polar-skills/skills/polar-local-environment/SKILL.md) |
-| 95 | ✓ | [`plugins/python-skills/skills/python-guidelines/SKILL.md`](plugins/python-skills/skills/python-guidelines/SKILL.md) |
-| 96 | ✓ | [`plugins/qa/skills/run-qa/SKILL.md`](plugins/qa/skills/run-qa/SKILL.md) |
-| 97 | ✓ | [`plugins/qa/skills/setup/SKILL.md`](plugins/qa/skills/setup/SKILL.md) |
-| 98 | ✓ | [`plugins/react-skills/skills/composition-patterns/SKILL.md`](plugins/react-skills/skills/composition-patterns/SKILL.md) |
-| 99 | ✓ | [`plugins/react-skills/skills/react-best-practices/SKILL.md`](plugins/react-skills/skills/react-best-practices/SKILL.md) |
-| 100 | ✓ | [`plugins/react-skills/skills/react-native-skills/SKILL.md`](plugins/react-skills/skills/react-native-skills/SKILL.md) |
-| 101 | ✓ | [`plugins/react-skills/skills/react-view-transitions/SKILL.md`](plugins/react-skills/skills/react-view-transitions/SKILL.md) |
-| 102 | ✓ | [`plugins/react-skills/skills/web-design-guidelines/SKILL.md`](plugins/react-skills/skills/web-design-guidelines/SKILL.md) |
-| 103 | ✓ | [`plugins/remote-mcp-skills/skills/remote-mcp/SKILL.md`](plugins/remote-mcp-skills/skills/remote-mcp/SKILL.md) |
-| 104 | ✓ | [`plugins/reusable-app-components/skills/app-auth/SKILL.md`](plugins/reusable-app-components/skills/app-auth/SKILL.md) |
-| 105 | ✓ | [`plugins/reusable-app-components/skills/email-design/SKILL.md`](plugins/reusable-app-components/skills/email-design/SKILL.md) |
-| 106 | ✓ | [`plugins/reusable-app-components/skills/opendesk-support/SKILL.md`](plugins/reusable-app-components/skills/opendesk-support/SKILL.md) |
-| 107 | ✓ | [`plugins/seo-skills/skills/programmatic-seo/SKILL.md`](plugins/seo-skills/skills/programmatic-seo/SKILL.md) |
-| 108 | ✓ | [`plugins/seo-skills/skills/schema/SKILL.md`](plugins/seo-skills/skills/schema/SKILL.md) |
-| 109 | ✓ | [`plugins/seo-skills/skills/seo-audit/SKILL.md`](plugins/seo-skills/skills/seo-audit/SKILL.md) |
-| 110 | ✓ | [`plugins/seo-skills/skills/site-architecture/SKILL.md`](plugins/seo-skills/skills/site-architecture/SKILL.md) |
-| 111 | ✓ | [`plugins/simplify/skills/simplify/SKILL.md`](plugins/simplify/skills/simplify/SKILL.md) |
-| 112 | ✓ | [`plugins/stripe-skills/skills/connect-recommend/SKILL.md`](plugins/stripe-skills/skills/connect-recommend/SKILL.md) |
-| 113 | ✓ | [`plugins/stripe-skills/skills/connect-required-verification-information/SKILL.md`](plugins/stripe-skills/skills/connect-required-verification-information/SKILL.md) |
-| 114 | ✓ | [`plugins/stripe-skills/skills/metronome/SKILL.md`](plugins/stripe-skills/skills/metronome/SKILL.md) |
-| 115 | ✓ | [`plugins/stripe-skills/skills/stripe-apps/SKILL.md`](plugins/stripe-skills/skills/stripe-apps/SKILL.md) |
-| 116 | ✓ | [`plugins/stripe-skills/skills/stripe-best-practices/SKILL.md`](plugins/stripe-skills/skills/stripe-best-practices/SKILL.md) |
-| 117 | ✓ | [`plugins/stripe-skills/skills/stripe-docs/SKILL.md`](plugins/stripe-skills/skills/stripe-docs/SKILL.md) |
-| 118 | ✓ | [`plugins/stripe-skills/skills/stripe-projects/SKILL.md`](plugins/stripe-skills/skills/stripe-projects/SKILL.md) |
-| 119 | ✓ | [`plugins/stripe-skills/skills/upgrade-stripe/SKILL.md`](plugins/stripe-skills/skills/upgrade-stripe/SKILL.md) |
-| 120 | ✓ | [`plugins/supabase-skills/skills/supabase-cli/SKILL.md`](plugins/supabase-skills/skills/supabase-cli/SKILL.md) |
-| 121 | ✓ | [`plugins/supabase-skills/skills/supabase-js/SKILL.md`](plugins/supabase-skills/skills/supabase-js/SKILL.md) |
-| 122 | ✓ | [`plugins/supabase-skills/skills/supabase-postgres-best-practices/SKILL.md`](plugins/supabase-skills/skills/supabase-postgres-best-practices/SKILL.md) |
-| 123 | ✓ | [`plugins/supabase-skills/skills/supabase/SKILL.md`](plugins/supabase-skills/skills/supabase/SKILL.md) |
-| 124 | ✓ | [`plugins/swift-skills/skills/swiftui-best-practices/SKILL.md`](plugins/swift-skills/skills/swiftui-best-practices/SKILL.md) |
-| 125 | ✓ | [`plugins/tavily-tools/skills/setup/SKILL.md`](plugins/tavily-tools/skills/setup/SKILL.md) |
-| 126 | ✓ | [`plugins/tavily-tools/skills/tavily-usage/SKILL.md`](plugins/tavily-tools/skills/tavily-usage/SKILL.md) |
-| 127 | ✓ | [`plugins/test-audit/skills/test-audit/SKILL.md`](plugins/test-audit/skills/test-audit/SKILL.md) |
-| 128 | ✓ | [`plugins/typescript-skills/skills/typescript-best-practices/SKILL.md`](plugins/typescript-skills/skills/typescript-best-practices/SKILL.md) |
-| 129 | ✓ | [`plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md`](plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md) |
-| 130 | ✓ | [`plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md`](plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md) |
-| 131 | ✓ | [`plugins/ultralytics-dev/skills/yolo-training/SKILL.md`](plugins/ultralytics-dev/skills/yolo-training/SKILL.md) |
-| 132 | ✓ | [`plugins/web-performance-skills/skills/web-performance-optimization/SKILL.md`](plugins/web-performance-skills/skills/web-performance-optimization/SKILL.md) |
+| 51 | ✓ | [`plugins/github-dev/skills/babysit-pr/SKILL.md`](plugins/github-dev/skills/babysit-pr/SKILL.md) |
+| 52 | ✓ | [`plugins/github-dev/skills/clean-gone-branches/SKILL.md`](plugins/github-dev/skills/clean-gone-branches/SKILL.md) |
+| 53 | ✓ | [`plugins/github-dev/skills/commit-staged/SKILL.md`](plugins/github-dev/skills/commit-staged/SKILL.md) |
+| 54 | ✓ | [`plugins/github-dev/skills/create-issue/SKILL.md`](plugins/github-dev/skills/create-issue/SKILL.md) |
+| 55 | ✓ | [`plugins/github-dev/skills/create-pr/SKILL.md`](plugins/github-dev/skills/create-pr/SKILL.md) |
+| 56 | ✓ | [`plugins/github-dev/skills/guide-pr-review/SKILL.md`](plugins/github-dev/skills/guide-pr-review/SKILL.md) |
+| 57 | ✓ | [`plugins/github-dev/skills/resolve-pr-comments/SKILL.md`](plugins/github-dev/skills/resolve-pr-comments/SKILL.md) |
+| 58 | ✓ | [`plugins/github-dev/skills/review-pr/SKILL.md`](plugins/github-dev/skills/review-pr/SKILL.md) |
+| 59 | ✓ | [`plugins/github-dev/skills/setup/SKILL.md`](plugins/github-dev/skills/setup/SKILL.md) |
+| 60 | ✓ | [`plugins/github-dev/skills/triage-prs/SKILL.md`](plugins/github-dev/skills/triage-prs/SKILL.md) |
+| 61 | ✓ | [`plugins/github-dev/skills/update-pr-summary/SKILL.md`](plugins/github-dev/skills/update-pr-summary/SKILL.md) |
+| 62 | ✓ | [`plugins/google-telemetry/skills/google-telemetry/SKILL.md`](plugins/google-telemetry/skills/google-telemetry/SKILL.md) |
+| 63 | ✓ | [`plugins/google-telemetry/skills/setup/SKILL.md`](plugins/google-telemetry/skills/setup/SKILL.md) |
+| 64 | ✓ | [`plugins/heroui-skills/skills/heroui-migration/SKILL.md`](plugins/heroui-skills/skills/heroui-migration/SKILL.md) |
+| 65 | ✓ | [`plugins/heroui-skills/skills/heroui-native/SKILL.md`](plugins/heroui-skills/skills/heroui-native/SKILL.md) |
+| 66 | ✓ | [`plugins/heroui-skills/skills/heroui-react/SKILL.md`](plugins/heroui-skills/skills/heroui-react/SKILL.md) |
+| 67 | ✓ | [`plugins/hetzner-skills/skills/hetzner-deploy/SKILL.md`](plugins/hetzner-skills/skills/hetzner-deploy/SKILL.md) |
+| 68 | ✓ | [`plugins/humanize/skills/humanize/SKILL.md`](plugins/humanize/skills/humanize/SKILL.md) |
+| 69 | ✓ | [`plugins/livekit-skills/skills/building-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/building-livekit-agents/SKILL.md) |
+| 70 | ✓ | [`plugins/livekit-skills/skills/debugging-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/debugging-livekit-agents/SKILL.md) |
+| 71 | ✓ | [`plugins/livekit-skills/skills/operating-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/operating-livekit-agents/SKILL.md) |
+| 72 | ✓ | [`plugins/livekit-skills/skills/reading-livekit-docs/SKILL.md`](plugins/livekit-skills/skills/reading-livekit-docs/SKILL.md) |
+| 73 | ✓ | [`plugins/livekit-skills/skills/running-livekit-simulations/SKILL.md`](plugins/livekit-skills/skills/running-livekit-simulations/SKILL.md) |
+| 74 | ✓ | [`plugins/livekit-skills/skills/testing-livekit-agents/SKILL.md`](plugins/livekit-skills/skills/testing-livekit-agents/SKILL.md) |
+| 75 | ✓ | [`plugins/livekit-skills/skills/writing-livekit-scenarios/SKILL.md`](plugins/livekit-skills/skills/writing-livekit-scenarios/SKILL.md) |
+| 76 | ✓ | [`plugins/modern-web-guidance/skills/chrome-extensions/SKILL.md`](plugins/modern-web-guidance/skills/chrome-extensions/SKILL.md) |
+| 77 | ✓ | [`plugins/modern-web-guidance/skills/modern-web-guidance/SKILL.md`](plugins/modern-web-guidance/skills/modern-web-guidance/SKILL.md) |
+| 78 | ✓ | [`plugins/mongodb-skills/skills/mongodb-atlas-stream-processing/SKILL.md`](plugins/mongodb-skills/skills/mongodb-atlas-stream-processing/SKILL.md) |
+| 79 | ✓ | [`plugins/mongodb-skills/skills/mongodb-connection/SKILL.md`](plugins/mongodb-skills/skills/mongodb-connection/SKILL.md) |
+| 80 | ✓ | [`plugins/mongodb-skills/skills/mongodb-mcp-setup/SKILL.md`](plugins/mongodb-skills/skills/mongodb-mcp-setup/SKILL.md) |
+| 81 | ✓ | [`plugins/mongodb-skills/skills/mongodb-natural-language-querying/SKILL.md`](plugins/mongodb-skills/skills/mongodb-natural-language-querying/SKILL.md) |
+| 82 | ✓ | [`plugins/mongodb-skills/skills/mongodb-query-optimizer/SKILL.md`](plugins/mongodb-skills/skills/mongodb-query-optimizer/SKILL.md) |
+| 83 | ✓ | [`plugins/mongodb-skills/skills/mongodb-schema-design/SKILL.md`](plugins/mongodb-skills/skills/mongodb-schema-design/SKILL.md) |
+| 84 | ✓ | [`plugins/mongodb-skills/skills/mongodb-search-and-ai/SKILL.md`](plugins/mongodb-skills/skills/mongodb-search-and-ai/SKILL.md) |
+| 85 | ✓ | [`plugins/openai-office-skills/skills/doc/SKILL.md`](plugins/openai-office-skills/skills/doc/SKILL.md) |
+| 86 | ✓ | [`plugins/openai-office-skills/skills/pdf/SKILL.md`](plugins/openai-office-skills/skills/pdf/SKILL.md) |
+| 87 | ✓ | [`plugins/openai-office-skills/skills/slides/SKILL.md`](plugins/openai-office-skills/skills/slides/SKILL.md) |
+| 88 | ✓ | [`plugins/openai-office-skills/skills/spreadsheet/SKILL.md`](plugins/openai-office-skills/skills/spreadsheet/SKILL.md) |
+| 89 | ✓ | [`plugins/openobserve-skills/skills/openobserve-api/SKILL.md`](plugins/openobserve-skills/skills/openobserve-api/SKILL.md) |
+| 90 | ✓ | [`plugins/openship-skills/skills/openship-config/SKILL.md`](plugins/openship-skills/skills/openship-config/SKILL.md) |
+| 91 | ✓ | [`plugins/openship-skills/skills/openship-deploy/SKILL.md`](plugins/openship-skills/skills/openship-deploy/SKILL.md) |
+| 92 | ✓ | [`plugins/overleaf-skills/skills/review-overleaf/SKILL.md`](plugins/overleaf-skills/skills/review-overleaf/SKILL.md) |
+| 93 | ✓ | [`plugins/overleaf-skills/skills/setup/SKILL.md`](plugins/overleaf-skills/skills/setup/SKILL.md) |
+| 94 | ✓ | [`plugins/paper-search-tools/skills/paper-search-usage/SKILL.md`](plugins/paper-search-tools/skills/paper-search-usage/SKILL.md) |
+| 95 | ✓ | [`plugins/paper-search-tools/skills/setup/SKILL.md`](plugins/paper-search-tools/skills/setup/SKILL.md) |
+| 96 | ✓ | [`plugins/polar-skills/skills/polar-billing/SKILL.md`](plugins/polar-skills/skills/polar-billing/SKILL.md) |
+| 97 | ✓ | [`plugins/polar-skills/skills/polar-local-environment/SKILL.md`](plugins/polar-skills/skills/polar-local-environment/SKILL.md) |
+| 98 | ✓ | [`plugins/python-skills/skills/python-guidelines/SKILL.md`](plugins/python-skills/skills/python-guidelines/SKILL.md) |
+| 99 | ✓ | [`plugins/qa/skills/run-qa/SKILL.md`](plugins/qa/skills/run-qa/SKILL.md) |
+| 100 | ✓ | [`plugins/qa/skills/setup/SKILL.md`](plugins/qa/skills/setup/SKILL.md) |
+| 101 | ✓ | [`plugins/react-skills/skills/composition-patterns/SKILL.md`](plugins/react-skills/skills/composition-patterns/SKILL.md) |
+| 102 | ✓ | [`plugins/react-skills/skills/react-best-practices/SKILL.md`](plugins/react-skills/skills/react-best-practices/SKILL.md) |
+| 103 | ✓ | [`plugins/react-skills/skills/react-native-skills/SKILL.md`](plugins/react-skills/skills/react-native-skills/SKILL.md) |
+| 104 | ✓ | [`plugins/react-skills/skills/react-view-transitions/SKILL.md`](plugins/react-skills/skills/react-view-transitions/SKILL.md) |
+| 105 | ✓ | [`plugins/react-skills/skills/web-design-guidelines/SKILL.md`](plugins/react-skills/skills/web-design-guidelines/SKILL.md) |
+| 106 | ✓ | [`plugins/remote-mcp-skills/skills/remote-mcp/SKILL.md`](plugins/remote-mcp-skills/skills/remote-mcp/SKILL.md) |
+| 107 | ✓ | [`plugins/reusable-app-components/skills/app-auth/SKILL.md`](plugins/reusable-app-components/skills/app-auth/SKILL.md) |
+| 108 | ✓ | [`plugins/reusable-app-components/skills/email-design/SKILL.md`](plugins/reusable-app-components/skills/email-design/SKILL.md) |
+| 109 | ✓ | [`plugins/reusable-app-components/skills/opendesk-support/SKILL.md`](plugins/reusable-app-components/skills/opendesk-support/SKILL.md) |
+| 110 | ✓ | [`plugins/seo-skills/skills/programmatic-seo/SKILL.md`](plugins/seo-skills/skills/programmatic-seo/SKILL.md) |
+| 111 | ✓ | [`plugins/seo-skills/skills/schema/SKILL.md`](plugins/seo-skills/skills/schema/SKILL.md) |
+| 112 | ✓ | [`plugins/seo-skills/skills/seo-audit/SKILL.md`](plugins/seo-skills/skills/seo-audit/SKILL.md) |
+| 113 | ✓ | [`plugins/seo-skills/skills/site-architecture/SKILL.md`](plugins/seo-skills/skills/site-architecture/SKILL.md) |
+| 114 | ✓ | [`plugins/simplify/skills/simplify/SKILL.md`](plugins/simplify/skills/simplify/SKILL.md) |
+| 115 | ✓ | [`plugins/stripe-skills/skills/connect-recommend/SKILL.md`](plugins/stripe-skills/skills/connect-recommend/SKILL.md) |
+| 116 | ✓ | [`plugins/stripe-skills/skills/connect-required-verification-information/SKILL.md`](plugins/stripe-skills/skills/connect-required-verification-information/SKILL.md) |
+| 117 | ✓ | [`plugins/stripe-skills/skills/metronome/SKILL.md`](plugins/stripe-skills/skills/metronome/SKILL.md) |
+| 118 | ✓ | [`plugins/stripe-skills/skills/stripe-apps/SKILL.md`](plugins/stripe-skills/skills/stripe-apps/SKILL.md) |
+| 119 | ✓ | [`plugins/stripe-skills/skills/stripe-best-practices/SKILL.md`](plugins/stripe-skills/skills/stripe-best-practices/SKILL.md) |
+| 120 | ✓ | [`plugins/stripe-skills/skills/stripe-docs/SKILL.md`](plugins/stripe-skills/skills/stripe-docs/SKILL.md) |
+| 121 | ✓ | [`plugins/stripe-skills/skills/stripe-projects/SKILL.md`](plugins/stripe-skills/skills/stripe-projects/SKILL.md) |
+| 122 | ✓ | [`plugins/stripe-skills/skills/upgrade-stripe/SKILL.md`](plugins/stripe-skills/skills/upgrade-stripe/SKILL.md) |
+| 123 | ✓ | [`plugins/supabase-skills/skills/supabase-cli/SKILL.md`](plugins/supabase-skills/skills/supabase-cli/SKILL.md) |
+| 124 | ✓ | [`plugins/supabase-skills/skills/supabase-js/SKILL.md`](plugins/supabase-skills/skills/supabase-js/SKILL.md) |
+| 125 | ✓ | [`plugins/supabase-skills/skills/supabase-postgres-best-practices/SKILL.md`](plugins/supabase-skills/skills/supabase-postgres-best-practices/SKILL.md) |
+| 126 | ✓ | [`plugins/supabase-skills/skills/supabase/SKILL.md`](plugins/supabase-skills/skills/supabase/SKILL.md) |
+| 127 | ✓ | [`plugins/swift-skills/skills/swiftui-best-practices/SKILL.md`](plugins/swift-skills/skills/swiftui-best-practices/SKILL.md) |
+| 128 | ✓ | [`plugins/tavily-tools/skills/setup/SKILL.md`](plugins/tavily-tools/skills/setup/SKILL.md) |
+| 129 | ✓ | [`plugins/tavily-tools/skills/tavily-usage/SKILL.md`](plugins/tavily-tools/skills/tavily-usage/SKILL.md) |
+| 130 | ✓ | [`plugins/test-audit/skills/test-audit/SKILL.md`](plugins/test-audit/skills/test-audit/SKILL.md) |
+| 131 | ✓ | [`plugins/typescript-skills/skills/typescript-best-practices/SKILL.md`](plugins/typescript-skills/skills/typescript-best-practices/SKILL.md) |
+| 132 | ✓ | [`plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md`](plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md) |
+| 133 | ✓ | [`plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md`](plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md) |
+| 134 | ✓ | [`plugins/ultralytics-dev/skills/yolo-training/SKILL.md`](plugins/ultralytics-dev/skills/yolo-training/SKILL.md) |
+| 135 | ✓ | [`plugins/web-performance-skills/skills/web-performance-optimization/SKILL.md`](plugins/web-performance-skills/skills/web-performance-optimization/SKILL.md) |
 
 ---
 

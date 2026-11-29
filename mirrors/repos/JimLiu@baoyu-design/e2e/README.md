@@ -85,13 +85,14 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 
 **Design only** (`design.test.mjs`)
 
-- `check` names the missing `support.js` line, and flags a board that `canvas.json` does not place.
+- `check` names the missing `support.js` line, and flags a board that `canvas.json` does not place. It takes a `{{hole}}` in a `style-hover` (before, the hole's braces read as a way out of the rule and check failed), and still flags a `style-hover` that closes the rule.
 - `list` finds design systems under the given folders, and returns none when there are none.
 - In Chrome:
   - Send to agent: the composer's request reaches `wait`;
   - Send to agent with two elements selected (a click, then a Shift-click on the artboard) and two lines typed: the request in `_agent/done` has `userText` with the line break, its `text` starts with it, and its `selectionSnapshot` says `2 selected elements` with both items (and no `where`: the fixture canvas names no page), though Escape clears the selection right after Send;
   - Send to agent with 2,667 CJK characters (8,001 bytes of UTF-8) is not sent: the page says "That’s too long to send.", the composer stays open with the draft, and nothing is queued;
   - a comment in the Shell's comment layer: the box stops at 4,096 characters (its `maxLength`); 1,366 CJK characters (4,098 bytes of UTF-8) are not sent, the page says "That comment is too long." and the draft stays; a short comment is then saved to `comments.json` and listed in the comments panel (as the owner and as a commenter by link);
+  - the Shell's artifact menu moves the canvas toolbar to the bottom and back ("Move toolbar to bottom" / "Move toolbar to top"), and the choice is kept in `localStorage`; at the bottom the toolbar has Comment, which turns comment mode on and off, and at the top it has none;
   - a board that throws shows its error, and "Ask agent to fix" sends it (`wait` receives the title and the error);
   - "1 error" at the top right lists the artboards with errors and its "Ask agent to fix" sends them all; closing an artboard's error notice leaves a mark in its name strip that brings it back;
   - a pasted image is uploaded and becomes an image note in `canvas.json`;
@@ -107,6 +108,16 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
   - a right-button drag that starts on an element of the artboard pans the canvas by the distance dragged, keeps the selection where it was, and opens no menu; a right-click without travel still opens the menu;
   - an unreadable `canvas.json` shows the banner, and the file is left unchanged;
   - a box placed with `left: 50%; top: 2rem` and dragged 60 × 30 px is saved at its drawn place plus the drag (`left` about 440 px plus the drag at the canvas's zoom). Before, the move read `50%` as 50 px and `2rem` as 2 px, so the first step threw the box across the artboard.
+  - R places a box on an artboard with the Properties panel open, and ⌘Z takes it back together with its selection: no Lock button, no width field and no "The element was not found". Before, the undone box stayed selected. Redo puts it back;
+  - ⌘] with a heading and a box selected and a paragraph between them moves the heading past the paragraph while the box, last already, stays; ⌘[ then moves the two, now side by side, before the paragraph; ⌘Z and ⇧⌘Z undo and redo that step. Locked, the two stay where they are and it says "Locked: unlock first.". Before, the selection moved as one block past the last one's neighbour, so nothing moved;
+  - a paragraph dragged below its artboard becomes a frameless piece and says "Moved onto the canvas"; the piece's menu keeps Rename, turned off, with "A loose piece shows no title on the canvas. Rename it in Layers." Before, the move said nothing, and Rename was on but did nothing, since a piece has no title to edit;
+  - ⇧⌘G on a group holding a locked child ungroups it: the child is still `data-locked`, absolutely placed, at the same place on the screen. Before, the locked child refused the ungroup with no message;
+  - ⌥A and ⌥W with a box and an element placed from `right` and `bottom` move the element to the left and top edges at its own width and height. Before, `left` and `top` were written beside `right` and `bottom`, so it stretched;
+  - a box dragged from one artboard onto another moves into it as a positioned layer with the locked span inside it still `data-locked`, and says "Moved to Second"; ⌘Z puts it back. Alt-dragged onto the empty canvas it becomes a piece file without the lock, says "Copied onto the canvas", and the box stays; ⌘Z takes the piece away. A locked box selected from the layers list and dragged onto the other artboard stays in its own. Before, the box stayed in its own artboard, off its edge;
+  - a selected artboard copied and pasted becomes a third artboard, not a layer of itself; deleting an artboard removes its file, and after the next saved change (a note nudged) the file is still gone and `check` passes. Before, the save wrote the deleted file back. With a paragraph and a note selected, a click on the note narrows to it, so Delete takes only the note;
+  - an artboard whose root element covers the page with `background: rgb(30, 60, 90)`: its Background row reads that, a box's fill pasted on it with ⌥⌘V goes into the root's style and shows (⌘Z takes it back), and its properties pasted on another artboard give that page the same background. Before, the row read white and the paste went into a `body` rule under the root;
+  - a rectangle drawn over a row of an `sc-for` list while editing the artboard goes outside the repeat and shows once; Shift-drawn rectangles on the canvas at a fractional zoom are square. Before, the drawing went into the row's template and showed in every row, and a square could come out a pixel off;
+  - "8 16" typed in the Padding field says "Nothing changed. Padding takes a number in px.", and "1,5" in Line height says "Nothing changed. Line height takes a number only."; the file stays as it was. Before, the space and the comma were dropped, so they were written as 816 px and 15.
 
 **Design system only** (`design-system.test.mjs`)
 
@@ -188,10 +199,16 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 
 - ⌘[ on the second box puts it first in the file; once saved, ⌘] puts it back, and the file is as written: each box on its own `<div class="box">` with only its own style. Before the fix, the first box was written onto the second box's tag, with the colour its class gives it written inline.
 - Delete on the first box removes its tag; once saved, → nudges the last box, and it moves on its own `<div class="box">`. Before the fix, it was written as a `<p>` with every style inline and no class.
+- ⌘Z twice, each after its save, undoes the nudge and then the delete: the first box comes back on its own `<div class="box">` and the file is as written. Before the fix, it came back as a `<p>` with every style inline and no class.
 
 **Slides: catching up after the event stream was down** (`slides.test.mjs`, a two-slide source deck of its own, Chrome only)
 
 - The page's WebSockets are kept, and while the stream is held new ones go to a port nobody listens on. With a box on the first slide selected, the stream is closed; the first slide's title is rewritten on disk, a third slide written and added to `deck.json`. After 1.5 s the stage still shows the old title. Once the stream comes back, the stage shows the new title, the rail three slides, the box is still selected, and nothing was written over the changed file.
+
+**Motion: the toolbar** (`motion.test.mjs`, the "floats the playback and action bars on top" case, Chrome only)
+
+- At 1200px two bars float on top. Playback holds Play, Back to the start and Loop, a divider, then the time (and Mute, for a film with sound); Actions ends with Export, Full screen, More and Properties. Neither has a shape menu or a Comments button (comments sit in the Shell's header).
+- At 340px the two join into one bar at the bottom, with Properties in it.
 
 **Sheets** (`sheets.test.mjs`)
 
@@ -236,11 +253,11 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - A tall 16-column table docks a scrollbar at the foot of the window, from its wrapper's left edge; the bar and the table scroll together, and at the right end the table is no longer cut off on its right.
 - A 26-column table starts at the text's left edge, and its wrapper reaches to 24 px from the page's left edge. Scrolled by the width of the space left of the text, it is drawn there (a cell is under a point 40 px from the page's edge) and is cut off on both sides (`data-clip="left right"`, with the left edge drawn); at its right end only on the left. An 8-column table wider than the text that fits the room beside it starts at the text and does not scroll. Before the fix for issue #26, the wrapper stopped 48 px left of the text, so a scrolled table was cut off there and the space left of the centred text stayed empty.
 
-**Data: claude.ai token names** (`data.test.mjs`, a check case each way and one case in Chrome)
 **Docs: a picture's side handles** (`docs.test.mjs`, one case in the "wide tables and folded sections" group, Chrome only)
 
 - A 120 × 60 picture uploaded into a centered table column is clicked, and its right and left handles are dragged out and back in small steps: each handle stays within 1.5 px of the pointer. Before, the width changed by exactly the pointer's travel, so a centered picture (which grows on both sides) moved its handles half as far as the pointer.
 
+**Data: claude.ai token names** (`data.test.mjs`, a check case each way and one case in Chrome)
 
 - A page whose CSS writes the names of the dashboards on claude.ai (`--cds-pad-lg`, `--cds-gap-md`, `--cds-radius`, `--font-anthropic-serif`, `--cds-chart-status-critical`) passes `check`; a claude.ai name with nothing behind it here (`--cds-text-accent`) fails it with an error saying only the names in `reference/design-defaults.md` are set.
 - In Chrome, the fixture dashboard opens under a `dash/look` with its own light colors and 4px corners. In light and in dark mode, every claude.ai name computes to the value of the token it stands for, and a probe drawn with the claude.ai names draws as its twin drawn with the tokens: 16px padding, the look's corners, the serif font, the critical chart color and the popover surface, which is the look's card in light and the dark theme's own in dark. Before, most of those names were set nowhere and fell back to nothing.
@@ -299,7 +316,7 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 
 - A real daemon, started in the test's own process from source in a temporary home, and no agent session.
 - The home page's **New** lists Docs under "Start right away" and Design under "Make with an agent"; choosing Docs, a title and Create opens the Shell on the doc's editor, not the empty state, and the doc has `doc/doc.json` and no owner.
-- An empty whiteboard opens on the empty state with its hand-over prompt; **Start blank** opens its editor. An empty design shows no **Start blank**.
+- An empty whiteboard opens on the empty state with its hand-over prompt; **Start blank** opens its editor. An empty design shows no **Start blank**; its hand-over prompt tells the agent to ask the person what it should be when nothing says, and what the person types in **What should it be?** goes before that prompt.
 - A Design System made blank opens on its welcome page; **Start by hand** brings its Colors section into view.
 - A blank doc no session owns: with no session online, its Ask pane offers the take-over prompt; a message sent from it waits in the unowned inbox, and a session that adopts the doc later gets it in that call's result, once.
 - With a session online (a polling session attached in the test), the Ask pane lists it; **Hand over** makes it the doc's owner, and it gets what was sent at once.
@@ -423,11 +440,11 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - Two boxes, an arrow between them, and a text whose link points at the arrow (`#element=…`), all copied and pasted: the pasted text points at the pasted arrow. Before, it kept pointing at the original arrow, because arrows were copied after the links were moved over.
 - A right-click on a shape that is not selected selects it and opens its menu: the selection bar's **More actions** is not shown as open, and the bar, which fits, shows no **More tools** while the menu is open or after Escape closes it. Before, the bar took the right-click menu for its own, put off measuring itself while it was "open", and showed **More tools** on a bar with nothing folded.
 
-**A whiteboard that missed events** (`whiteboard.test.mjs`, one case, Chrome only)
 **Whiteboard: a resize handle under the pointer** (`whiteboard.test.mjs`, one case, Chrome only)
 
 - A selected shape's `se`, `e`, `s` and `nw` handles are dragged with the real mouse in steps out and back. With ⌘ held (no snapping) each handle stays within 1.5 px of the pointer; without it, within the 8 px a guide may pull it. Before, the resize added the snapped drag onto the pointer's drag, so a handle ran about twice as far as the mouse.
 
+**A whiteboard that missed events** (`whiteboard.test.mjs`, one case, Chrome only)
 
 - A board of its own. The page's event stream (a WebSocket, wrapped before the page's scripts run) is closed, and its reconnects are sent to a port nobody listens on. Meanwhile the agent edits one element's file and deletes another's, and the page still shows the old board.
 - Once reconnects are let through, the page shows the edit and drops the deleted element with no reload: the stream's first event says where the store stands, and the page reads the board again because it missed something.

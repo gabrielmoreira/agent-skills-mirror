@@ -264,7 +264,7 @@ For any Android UI QA work via ADB, default to **`uiautomator2`** (Python librar
 - `set_text` may still trigger IME visibility on focus — after typing, layout reflows and cached coords go stale; always re-dump before next tap
 - Release builds disable `run-as` and `XLog.i/d` to logcat — uiautomator2 doesn't help with those; use AppLogStore + debug-report.zip via UI share intent, or switch to debug build for log-trace QA
 
-**Full playbook with traps + patterns:** `~/MyGithub/agentic-journal/projects/3-ship/playbooks/android-qa-uiautomator2-playbook.md`
+**Full playbook with traps + patterns:** `~/MyGithub/playbooks/playbooks/android-dev/android-qa-uiautomator2.md`
 
 **Project-specific playbook for PokeClaw:** `~/MyGithub/PokeClaw/docs/AI_AGENT_PLAYBOOK.md`
 
@@ -272,4 +272,4 @@ For any Android UI QA work via ADB, default to **`uiautomator2`** (Python librar
 
 ## AI_INDEX.md
 
-`AI_INDEX.md` is a navigation map only (where to look, never conclusions). Format and limits: `~/.claude/reference/ai-index-format.md`.
+`AI_INDEX.md` is a navigation map only (where to look, never conclusions). Format and limits: `~/MyGithub/playbooks/playbooks/ai-index/SKILL.md`.

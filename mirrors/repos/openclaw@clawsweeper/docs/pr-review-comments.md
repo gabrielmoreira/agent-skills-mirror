@@ -184,7 +184,8 @@ editing its acknowledgement, then converges on one status comment containing
 both `clawsweeper-command-ack:<source-comment-id>` and a version-specific
 `clawsweeper-command-status` marker. Retries may repeat GitHub reads and writes,
 but they must reuse the command receipt and must not enqueue the same comment
-version twice.
+version twice. The first progress update replaces the queued notice, so the
+receipt shows the current command state.
 
 Automatically received pull requests keep their lightweight
 `clawsweeper-pr-ack` receipt separate from command status. When a deterministic
@@ -194,8 +195,9 @@ reason-specific guidance. It never reproduces scanner findings, detected values,
 paths, or source excerpts. The failure ledger records whether the edit was
 observed, failed, or unavailable; failed delivery raises operator health without
 restarting the unchanged review. A later queue claim replaces the blocked
-section with review-in-progress text, and a successful review replaces that
-with a completed state. If the pull request closes during review, the same
+section with a start notice linked to the run. The notice records an event so it
+stays accurate if that run loses its lease and can no longer edit the receipt.
+A successful review replaces the notice with a completed state. If the pull request closes during review, the same
 receipt records that the review ended. Failure to persist either terminal state
 leaves the workflow durably failed while queue completion still prevents a
 review loop. Scheduled PR claims recover the same trusted receipt and bind its
@@ -254,9 +256,9 @@ merge, and why not yet" in this order:
    `Measure | Result | What it means` table. Crab ranks stay visible, and every
    ranked value also shows its six-point score: S is `6/6`, A is `5/6`, B is
    `4/6`, C is `3/6`, D is `2/6`, and F is `1/6`. The `Proof confidence` row
-   shows the rated proof summary. When the contributor proof gate does not
-   apply, the tier stays rated and the row says what proof exists, not "Not
-   applicable"; only an `NA` tier reads "Not applicable". When missing proof
+   pairs the reviewer's tier with their recorded evidence assessment. When host
+   policy waives a proof request, the comment explains the waiver below the
+   scores. The reviewer's grades still supply the rating label. When missing proof
    blocks merge, the row only points to `Before merge`, which owns the proof
    ask. Evidence entries that only repeat the proof statement are dropped, and
    label justifications state only the label meaning. The rating scale and

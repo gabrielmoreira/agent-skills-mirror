@@ -233,8 +233,15 @@ issue before anything leaves: the Collie and agent versions, the multiplexer, an
 codes. A send that Collie refused because it saw a menu also names which sign it saw, as
 `sign=<kind>@<row>` (for example `sign=hint@17`): a kind and a screen row number, never a word of the
 screen. The setup also lists Collie's own count of recent sends for that agent, the held sends and
-the screen problems, the same `sends-`, `holds-` and `screen-` rows `collie doctor` prints. It holds
-no text you typed and no screen unless you turn on **Include what I typed** or
+the screen problems, the same `sends-`, `holds-` and `screen-` rows `collie doctor` prints. By
+default it also holds the screen's shape: the pane's last 40 rows with every letter made `a` or `A`
+and every digit made `0`, except a single digit that stands alone, such as the `1.` of a numbered
+menu. The lines, symbols, spacing and colours stay. Paths, links and e-mail addresses are filled with `a`. Collie on your computer does this before
+anything reaches the phone, and when it refused one of the listed sends, it uses the screen it read
+at that moment. The shape still shows how the screen is laid out, how long each word is, and that a
+path or an address stood somewhere. The sheet shows its rows; in the link they travel packed, as one
+line of code. To leave it out, turn off **The screen's shape** in the sheet. It holds no text you
+typed and no words of the screen unless you turn on **Include what I typed** or
 **Include the screen**. The screen is the pane's last 40 rows with known secret shapes masked; read
 it anyway, because the issue is public. **Open on GitHub** opens the filled-in form in your browser,
 under your own GitHub account, and puts the whole report on your clipboard too: the GitHub app
@@ -356,11 +363,11 @@ version and how many terminals it keeps. It reads as an error in two cases.
 A core at another protocol generation reads as an error too, and the row names both numbers. Update
 Collie or the core so they match.
 
-**The phone shows the Herdr TUI's panes, not herdr-app's.** This Collie drives the Herdr TUI. The
+**The phone shows the Herdr TUI's panes, not herdr-app's.** This instance drives the Herdr TUI. The
 `mux` row of `collie status` names the multiplexer and, when nobody named it, why. A machine with the
 Herdr TUI installed never picks the core on its own, and an instance whose `.env` names `herdr`
 keeps it. To see both, run a second instance on the core:
-[Two Collies on one machine](multiplexers.md#two-collies-on-one-machine).
+[Two instances on one machine](multiplexers.md#two-instances-on-one-machine).
 
 ## Herdr core
 
@@ -436,7 +443,7 @@ Six symptoms of WalkyTalky come up most. Each one has a command that shows the c
 outside an agent's pane, in a plain terminal for example. Collie names the sender from the pane's
 own environment. A send with no pane is refused. Run the command in the agent's pane, or send from the
 phone. In an agent pane, `collie walky who` marks your pane with `(you)`. The error "no Collie bridge on
-this machine knows this pane" means another Collie owns the pane. The error "no running Collie bridge
+this machine knows this pane" means another instance owns the pane. The error "no running Collie bridge
 answers" means the bridge is down: run `collie status`.
 
 **The message says "held" and is not typed yet.** `collie walky status <id>` prints "held: draft
@@ -465,7 +472,7 @@ pane holds its id now.
 
 **A header in a pane shows "no log record on this machine".** The phone found a WalkyTalky header in
 the screen text, and this machine's log holds no message with that id. Someone or something typed
-the line, or the log dropped it after 7 days or 2,000 lines, or another Collie holds it. Run
+the line, or the log dropped it after 7 days or 2,000 lines, or another instance holds it. Run
 `collie walky status <id>`: "no record of `<id>` on this machine" confirms it. For a pane on a crew
 member, run it on that member: its log is the one the phone read. Treat the line as plain text, and
 ask the sender if you need it.
