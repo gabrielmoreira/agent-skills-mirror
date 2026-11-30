@@ -58,6 +58,10 @@ Open Artifact 内部有三种存储模式，外加自由页面，了解它们就
 
 编辑器自己的 Ask 输入框（Slides、Design、Design System、Whiteboard、Sheets、Data）和 Shell 的 Ask 一样：去掉首尾空白后按 UTF-8 最多 8,000 个字节（中文约 2,600 字）。超长的请求不会发出，页面提示 “That’s too long to send.”，草稿保留；发送失败时草稿也保留。用户的字不会被截断，编辑器附在后面的内容（选区、当前页）也不会。白板的光标聊天是短气泡，到 500 个字符就停。
 
+### 用你自己 AI 模型的编辑器
+
+内置编辑器可以像页面一样，调用你在这台电脑上配好的模型来源（Shell 的 AI 模型面板）。目前 Sheets 已经支持：单元格菜单里的 **Suggest tools**，用一句话写公式、条件格式规则和图表，版本摘要，以及导出 `.xlsx` 时给图表写的说明。你自己发起的第一次请求会弹出 Shell 的授权对话框，选一个来源并允许这个作品（或这个类型、或全部作品）；导出带图表的 `.xlsx` 时也会在这个对话框里先问你，这一步不调用模型。编辑器在后台发起的请求不会自己弹框，要等作品获得允许后才发出。Shell 的 AI 标记会统计调用次数。访客的编辑器不会发起请求，设了 `OA_SAMPLE=off` 的站点和较旧版本的 Open Artifact 里也没有这些功能。在站点上，编辑器用的是看的人自己的 key：在同一个对话框里添加，存在他的浏览器里（见[放到站点上](hosting.zh-CN.md#调用模型的页面和编辑器)）。
+
 ## 跨类型协同工作流
 
 - **Design System → Design / Slides / Data / Motion**：一次建好品牌设计系统（`design-system`），之后做界面设计、演示文稿、数据看板或宣传动画时，只要告诉 Agent“用我们的 XX 设计系统”，Agent 就会自动安装它的 tokens、字体和（针对 Design 的）实时组件包，编辑器里的配色与字体选择器也会同步展示品牌规范。
@@ -73,4 +77,4 @@ Open Artifact 内部有三种存储模式，外加自由页面，了解它们就
 - [Data（数据看板）](types/data.zh-CN.md) — 连接 MCP 数据源/本地文件/实时计算的交互看板、Sources 溯源与 Remix 重构
 - [Docs（协作文档）](types/docs.zh-CN.md) — 多标签页活文档、智能芯片、修订建议、Mermaid 图表、Word/PDF 导入导出
 - [Motion（短动画）](types/motion.zh-CN.md) — 按时间渲染的 HTML/CSS/JS 动画短片、合成配乐、旁白字幕、手动微调、MP4/GIF 导出
-- [Page（自由页面）](types/page.zh-CN.md) — Agent 自己写的 HTML 页面，按声明开放运行时能力（数据库、上传、评论、实时消息）
+- [Page（自由页面）](types/page.zh-CN.md) — Agent 自己写的 HTML 页面，按声明开放运行时能力（数据库、上传、评论、实时消息、模型、连接器工具）

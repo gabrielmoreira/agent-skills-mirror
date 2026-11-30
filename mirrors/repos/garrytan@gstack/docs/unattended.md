@@ -609,10 +609,23 @@ The example above is the full run. The first `next` also takes `--kind`:
    one of its bullets (`owner_quote`) is a user challenge; a reviewer's
    `changes` to anything else, at any severity and from one voice, is a
    `proposal` approval item recommending the change, whose `b` keeps the draft
-   (behind a Critical or High finding, as a blocking build task). Without that
+   (behind a Critical or High finding, as a blocking build task). After the
+   owner approved an earlier gate revision in their own words (the latest
+   answered `p1` is a or b, with nothing pending at that revision), an
+   ordering or packaging proposal (every paired reviewer naming one) is a `d`
+   auto item instead, which an agent may settle; scope, cost, direction and
+   unlabeled proposals stay `uc`, and an agent's own answer never carries
+   onto a `uc` item. Without that
    section the default stays, plus one `confirm_direction` auto item when a
    one-voice challenge keeps it. An earlier round's open challenge stays until
-   answered or marked fixed (`resolves`). `### Day one` and `### What it won't
+   answered or marked fixed (`resolves`). So does an earlier Critical or High
+   finding (or disagree) item nobody answered because `revise` ran while the
+   gate was pending: it comes back once, in its old shape, unless a Critical or
+   High finding repeats it or a row `resolves` it; answered items never return.
+   `GATE_WILL_REOPEN_REVIEW: yes` (with `recommend`'s output, no `RELAY:` line)
+   means relaying now reopens review: revise first, or relay a real product
+   fork with `gstack-owner-brief render --captain --allow-reopen`, which
+   otherwise refuses with `CAPTAIN_BRIEF_WILL_REOPEN`. `### Day one` and `### What it won't
    do yet` add `day_one` and `cut` approval items (a missing day-one page on a
    UI plan, each `assumed` row, each cut that drops a day-one row) and one
    `cuts` auto item for the rest. A first version (a `### Day one` section or
@@ -622,6 +635,15 @@ The example above is the full run. The first `next` also takes `--kind`:
    or a reviewer's `narrows_quote` finding says the plan narrows it) is one
    `owner_choice` approval item: a) build it, recommended unless the line says
    `leave out: <reason>`, b) leave it out ([first-use-check.md](first-use-check.md#the-owners-words-and-the-day-one-table)).
+   On a later revision, an owner-page item (a quote, cut, day-one row or
+   missing section) the owner already answered in their own words, with an
+   option that keeps the plan as it is, carries that answer while what they
+   decided is unchanged: the quote's words, its line and the plan's list of
+   cuts, or the cut or row itself. Only the owner's latest answer to the item
+   counts. A round-2 reviewer flagging the same quote again does not ask
+   again; any change to the cuts, a line that now leaves it for later, or an
+   earlier answer that asked for a change (build it, put
+   it back) does.
 4. **Answer the gate** with the reply grammar and the revision you read:
    ```bash
    $AP answer --out <dir> --gate-rev 1 --reply "rec" --by human            # every recommendation, plan changes included (APPLY: ...; amend_pending)
@@ -820,8 +842,10 @@ off for the run.
 
 An earlier answer given item by item (`<id><option>` tokens, not `rec` or "do
 it") carries only what the owner already answered: every item on the new gate
-must be carried by origin (the same proposal, so the same choice), and only an
-unreviewed post-cap delta (below) may be new. The carry replays the owner's own
+must already be carried, by origin (the same proposal, so the same choice) or,
+for an owner-page item, by the owner's earlier answer that kept the plan on an
+unchanged basis (step 3 of the driver steps above), and only an unreviewed
+post-cap delta (below) may be new. The carry replays the owner's own
 `p1` choice and records their tokens verbatim as its basis; any new or changed
 item, "do it" cases included, goes to the owner.
 
@@ -867,7 +891,9 @@ override, an agent's own words, an edit with no `--incorporates`) keeps the
 one cap item above.
 
 A cut under `### What it won't do yet` carries its answer to the next gate only
-while its words are unchanged (case and punctuation aside). Any reworded cut, a
+while its words are unchanged, case and punctuation included. A lettered cut
+carries only the owner's own answer that kept it: one he asked to put back that
+the revision still lists is asked again. Any reworded cut, a
 renamed command included, is a new item and the owner is asked about it once:
 a wrong carry would hide a scope cut from him, while a re-ask costs one question.
 

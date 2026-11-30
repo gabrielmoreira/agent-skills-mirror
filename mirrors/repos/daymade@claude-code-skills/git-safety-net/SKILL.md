@@ -52,11 +52,26 @@ Then enforce these boundaries:
    snapshot, transport chunk) belongs in a repository-external backup directory. Do not stage,
    commit, push, or route it through Git LFS merely to make the backup remote; Git LFS is for
    durable versioned project binaries, not a fallback transport for temporary recovery material.
+- **Never use a single/blanket offline backup as a cleanup or closeout path.** Never propose,
+   offer as a menu option, or execute packing multiple unreviewed branches, dirty worktrees,
+   diffs, and untracked files into one offline archive (`git bundle` + `.diff` + copied files)
+   so you can delete the live Git branches/worktrees. That converts inspectable Git state into
+   an unsearchable offline graveyard and shifts the triage mess onto the user instead of
+   finishing the job. Audit every unresolved branch and dirty worktree item-by-item against the
+   fresh base and resolve each into one of four real outcomes: **land** valuable work the base
+   lacks, **prove superseded** and retire directly (no archive graveyard), **explicitly discard**
+   verified dead scratch with user approval, or **keep in place** as a live branch/worktree when
+   active or awaiting a user decision. Reserve external exports strictly for short-lived,
+   single-target rollback safety around an active destructive operation (or an explicit user
+   export request for a named item). No bundled script enforces this prohibition automatically;
+   the executing agent and independent reviewer must verify it on every Mode B/E plan and closeout.
 - **Keep preservation and retirement as separate phases.** A verified recovery artifact proves
-   recoverability; it does not prove the business code landed. Keep it through the destructive
-   action and the content-level postconditions. Retire an exact task-owned temporary artifact only
-   when every payload is landed or proven superseded and the artifact itself has explicit cleanup
-   authorization. Keep backup-only, unresolved, and mixed artifacts.
+   recoverability; it does not prove the business code landed. Keep an already-existing or
+   operation-scoped artifact through its destructive action and content-level postconditions.
+   Retire an exact task-owned temporary artifact only when every payload is landed or proven
+   superseded and the artifact itself has explicit cleanup authorization. Keep pre-existing
+   backup-only, unresolved, and mixed artifacts intact until audited item-by-item — never create
+   a new catch-all offline archive to close out unresolved work.
 - **Treat a new storage or execution surface as a scope change.** A second repository, new
    remote, cloud upload, Git LFS, or full-history export requires re-planning and explicit authority
    when the stated outcome actually depends on it. Do not solve a transport problem the user did
@@ -116,7 +131,9 @@ report-only until the user expands the authorized targets.
    ref to still equal its frozen manifest SHA (and bundle head when export was required).
    A new branch, a moved tip, or a new parallel
    PR reopens classification and the preservation decision; rebuild a required recovery export,
-   or revalidate the retained carrier for an exact-object exemption. Do not delete against a stale inventory.
+   revalidate the retained carrier for an exact-object exemption, or re-verify the audited
+   `origin/main` base for a hunk-verified `SUPERSEDED` exemption (or confirm explicit
+   permanent-discard approval for `DISCARD`). Do not delete against a stale inventory.
    **Scope has a fourth axis: OWNERSHIP.** Repository visibility does not make every visible object
    part of this task. Partition discovered refs/worktrees/PRs into change-authorized, inspect-only,
    and explicitly excluded sets before acting; compute cleanup success over the authorized set.
@@ -141,9 +158,12 @@ report-only until the user expands the authorized targets.
 3. **`git reflog` is the first move for "I lost a commit," not `fsck`.** Reflog records every
    HEAD position (commits, checkouts, resets, rebases) for ~90 days and the lost commit is
    usually in its top few lines. `git fsck` is the deeper net for commits reflog can't reach.
-4. **Preserve before you clean up — and know which backup tool can actually reach the work.**
-   Pin at-risk/dangling commits somewhere garbage collection can't reach them *before* deleting a
-   branch, running `gc`, or force-pushing. Cleanup is reversible only while a ref (or the reflog
+4. **Preserve before an authorized destructive step — and know which backup tool can actually reach
+   the work (never as a catch-all archive substitute for auditing).**
+   Pin at-risk/dangling commits somewhere garbage collection can't reach them *before* deleting an
+   unlanded ref, running `gc`, or force-pushing, and keep exports scoped to the single threatened
+   operation rather than dumping multiple unreviewed branches or dirty worktrees into an offline
+   backup folder. Cleanup is reversible only while a ref (or the reflog
    window) still points at the work. **Critical asymmetry: `bundle`, `archive`, and `format-patch`
    can only reach objects git already knows about.** An untracked file that was never `git add`ed
    and never `stash -u`ed is invisible to those formats — the copy on disk is the only copy, so
@@ -263,6 +283,31 @@ safe until the named worktree is clean and its HEAD is proven contained or delib
 The scoped path proves only the authorized checkout/ref; it says nothing about excluded worktrees,
 other local refs, reflogs, stashes, or danglers, which must remain listed as not audited.
 
+**Filtered and unmaterialized files are a separate state from missing files.** A sparse
+checkout or skipped smudge can leave a tracked path absent from disk while its committed
+content remains intact. Before calling a `.mp4`, image or other filter-managed path lost,
+identify the stored representation and check the payload carrier:
+
+```bash
+git -C <repo> show HEAD:'<exact path>' | git lfs pointer --check --strict --stdin
+git -C <repo> lfs ls-files --long --size --json -I '<exact path>' HEAD
+git -C <repo> lfs env
+```
+
+Require the exact ref, path, full OID and size. Enumerate both `LocalMediaDir` and
+every `LocalReferenceDirs` entry from `git lfs env`; a reference clone can recover
+from its alternate carrier while the primary object directory is empty. Compare each
+candidate object's byte count and SHA-256 with the pointer. `lfs ls-files`'
+`downloaded` flag alone is not a complete carrier inventory. A matching object in
+any configured local carrier proves local recoverability, not remote durability.
+An unreadable or unvalidated configured carrier leaves the local state unknown;
+only exhausting all accessible carriers supports unavailable/corrupt. If the claim
+includes remote persistence, check that exact object at the configured remote
+endpoint; local presence, a cached `origin/main`, or a successful Git push alone
+cannot prove it. Report `unmaterialized_but_locally_recoverable` separately from
+`lost`; do not materialize, fetch, mutate the worktree or delete the only carrier
+during this read-only triage.
+
 **Step 2 — preserve only what the next authorized destructive action threatens (additive,
 gc-proof).** A finding alone does not need a backup. If deletion, gc, or history rewriting can make
 a reported commit unreachable, preserve that exact commit before the action. Use the whole-set
@@ -301,9 +346,13 @@ later readback finds no common ancestor, treat the branch as misplaced: move its
 correct home, then delete it from the wrong one, rather than leaving it there as "already backed
 up somewhere."
 
-**Untracked files need a different tool — plain copying (rule 4).** Put `<backup>` outside the
-target repository and every checkout being retired. Everything above moves *git
-objects*; a file git was never told about is not one. Preserve those explicitly, and keep the
+**Untracked files need a different tool — plain copying (rule 4).** Use this narrow copy/bundle
+recipe **only** for one named checkout during an emergency recovery, a short-lived rollback guard
+before an active destructive rewrite, or an explicit user export request — **never** to dump
+multiple unreviewed dirty worktrees or unmerged branches into a single offline archive so you can
+sweep-delete them (audit and resolve each item through Mode E's four-way disposition instead). Put
+`<backup>` outside the target repository and every checkout being retired. Everything above moves
+*git objects*; a file git was never told about is not one. Preserve those explicitly, and keep the
 channels separate so a later reader knows what each restores:
 
 ```bash
@@ -314,9 +363,9 @@ git -C <checkout> bundle create <backup>/history.bundle origin/main..HEAD   # un
 git bundle verify <backup>/history.bundle                             # prove it restores
 ```
 
-Write a one-paragraph `README` beside them saying where they came from, which branch, and when the
-session stopped. A backup nobody can interpret six weeks later is only slightly better than none —
-and the person reading it will not be the person who made it.
+Write a one-paragraph `README` beside them saying which single checkout/branch it guards, why the
+export was required, and what follow-up retires it. Never leave an undocumented multi-branch dump
+behind as "cleanup."
 
 ## Mode C — Verify everything is merged (without being fooled by counts)
 
@@ -385,9 +434,14 @@ The load-bearing few:
   (§ Shared checkout and concurrent sessions: one writer — also governs the "parallel session"
   bullets below and covers finding an unidentified writer by process evidence rather
   than a guessed name.)
-- **Commit before switching and push WIP early.** Prefer a remote-backed commit over stash
-  juggling, but preserve a higher-authority narrow stash exception; never use an unscoped stash
-  to make a dirty checkout look ready.
+- **Commit before switching, push WIP early, and use the stash-free path when stash is
+  blocked.** Prefer a remote-backed commit over stash juggling, but preserve a higher-authority
+  narrow stash exception; never use an unscoped stash to make a dirty checkout look ready. Only
+  after the WIP owner explicitly authorizes and returns the checkout, use
+  [Stash-free temporary preservation](references/prevention_practices.md#stash-free-temporary-preservation-for-a-shared-checkout)
+  when the specific same-`HEAD` operation truly needs a clean worktree: use the executable
+  `scripts/git_preserve_shared_wip.py` wrapper, unknown ownership stops, and per-file SHA-256
+  plus diff bytes must match.
   (§ Parallel / multi-branch work; § Push work-in-progress branches early.)
 - **Failed fast-forward or partially synchronized checkout:** follow
   [Guarded checkout recovery](references/prevention_practices.md#guarded-checkout-recovery).
@@ -559,6 +613,24 @@ keeper changes unfinished even after its worktrees or backup have been handled. 
 is not delivery; apply [the terminal-state proof](references/merge_verification.md#5-prove-the-user-visible-terminal-state)
 before claiming either a retained-recovery or no-leftovers outcome.
 
+**Mandatory four-way per-item disposition (never "single offline backup & delete").** Before
+retiring any unmerged branch, detached non-ancestor HEAD, or dirty worktree, audit its actual diff
+and untracked files against fresh `origin/main` and assign one of four outcomes:
+
+1. **Land (`LAND`)** — carries valuable fixes, docs, or tests the current base genuinely lacks →
+   adopt/merge through the normal commit/PR/check flow, verify landed on `origin/main`, then
+   retire as proven merged.
+2. **Proven superseded (`SUPERSEDED`)** — every hunk/file is proven by Step 1's ladder below to
+   already be delivered or deliberately replaced on `origin/main` → retire directly with the
+   per-item proof; do **not** create an offline archive graveyard for already-delivered content.
+3. **Explicitly discard (`DISCARD`)** — verified dead scratch, obsolete diagnostic output, or a
+   deliberately abandoned draft with zero unlanded value → show the exact per-item content summary
+   and obtain explicit user approval to discard permanently (no zombie offline backup).
+4. **Keep in place (`KEEP`)** — active session work, open PR, or an unresolved product/direction
+   decision → leave it in place as a live, inspectable Git ref/worktree and report the concrete
+   decision needed. Never sweep unresolved work into a blanket offline backup folder merely to
+   make `git branch` or `git worktree list` shorter.
+
 **Step 1 — classify each leftover: live WIP, or superseded draft?** Evidence ladder, strongest first:
 
 1. **Fresh authority plus trial merge** — refresh the base and exact branch tip, then run
@@ -595,11 +667,14 @@ early draft; judge content against the current base, never the name. Worked exam
 rungs (including the squash-artifact and absorbed-into-refactor cases):
 **[references/merge_verification.md](references/merge_verification.md)** § Supersession triage.
 
-**Step 2 — after deletion authority exists, finish preparation, then freeze and preserve exactly
-what deletion threatens:**
+**Step 2 — after per-item disposition and deletion authority exist, finish preparation, then
+freeze and preserve only what deletion actually threatens:**
 
 Apply [the preservation decision](references/merge_verification.md#preservation-before-retirement)
-before choosing an export. For linked worktrees, follow the complete
+before choosing an export. Items already proven `MERGED (ancestor)`, `MERGED (content contained)`,
+or `SUPERSEDED` on fresh `origin/main` do not need a new offline backup archive; never use
+`git_export_before_drop.sh` to pack unreviewed branches or dirty worktrees into a catch-all offline
+archive in place of auditing and landing/disposing them. For linked worktrees, follow the complete
 [worktree retirement procedure](references/merge_verification.md#worktree-retirement--prove-the-checkout-is-disposable-before-removal),
 including retained carriers, rebase withdrawals, dependency caches, submodules and interrupted preparation.
 
@@ -674,8 +749,12 @@ evidence are satisfied:
 - Stashes: drop from the **highest index down** (`drop stash@{2}` before `stash@{1}`) — indices
   shift as you drop, and top-down keeps every number meaning what your backup filenames say.
 - Linked worktrees: complete [Worktree retirement](references/merge_verification.md#worktree-retirement--prove-the-checkout-is-disposable-before-removal).
-- Local branches: prefer `git branch -d` (refuses unmerged); use `-D` only for items Step 1
-  proved superseded, backed up, and the user authorized deleting. **A squash-merge is the usual
+- Local branches: prefer `git branch -d` (refuses unmerged); use `-D` only for items that either
+  (a) Step 1 proved merged/superseded (with a targeted rollback export only when the preservation
+  decision requires preserving an exact unlanded object) and the user authorized deleting, or
+  (b) Mode E's per-item content audit classified as `DISCARD` and the user explicitly approved
+  permanently discarding after reviewing the exact per-item content summary — never use `-D`
+  against unreviewed branches parked in an offline backup archive. **A squash-merge is the usual
   reason `-d` refuses a branch whose content is fully merged**: `-d` judges by commit ancestry, and
   the squash replaced the branch's commits with one new-SHA commit, so ancestry is broken even
   though every line landed. That is not license to reach for `-D` reflexively — it means fall back

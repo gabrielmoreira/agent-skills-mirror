@@ -19,6 +19,23 @@ agent's own tool registry, installs the skill, makes an artifact (`quickstart` â
 reads the page context, and then prints every message the page sends until you stop it (`--once`: after the first).
 Open the printed page address, comment on the artifact or use **Ask**, and the line `wake turn â€¦` appears.
 
+With an OpenAI-compatible endpoint in the environment it also answers pages' model calls (the page capability `sample`)
+with that model, streamed; without one it declares no `sample` cap and the daemon never asks it:
+
+```bash
+HARNESS_NODE_MODEL_URL=https://api.openai.com/v1 HARNESS_NODE_MODEL=<model> HARNESS_NODE_MODEL_KEY=<key> \
+  node examples/harness-node/main.mjs --workspace /tmp/demo
+```
+
+`HARNESS_NODE_MODEL_KEY` may be left out for a local model that needs none ([sampling](../../docs/integrating/sampling.md)).
+
+With `HARNESS_NODE_MCP=1` it also lends pages an MCP server of its own, `notes` (the page capability `mcp`, as
+`host:notes`); without it it declares no `mcp` cap ([connectors](../../docs/integrating/connectors.md)):
+
+```bash
+HARNESS_NODE_MCP=1 node examples/harness-node/main.mjs --workspace /tmp/demo
+```
+
 ## Files
 
 Each file covers one part of the integration. `examples/harness-electron` imports the same modules.
@@ -33,6 +50,8 @@ Each file covers one part of the integration. `examples/harness-electron` import
 | `skill.mjs` | `installSkill` into the app's skill folder, and `commands()` for the command menu. |
 | `allowlist.mjs` | The origins an artifact view may load, from `embedOrigins()` and `embed/origins` events; remote origins only once trusted. |
 | `places.mjs` | Where each artifact was last looked at, so reopening it goes back there (`goto`). |
+| `sample.mjs` | `modelFromEnv`: `createHarness({ sample })` from the environment. Each `sample.create` round goes to `<HARNESS_NODE_MODEL_URL>/chat/completions` with plain `fetch`, deltas go back through `onText`, `signal` aborts the request, HTTP 429 refuses `rate_limited`, an unreachable endpoint or an HTTP 5xx `unavailable`, and any other failing answer is a failed round. |
+| `mcp.mjs` | `lentServersFromEnv`: `createHarness({ mcp })` with an in-memory server `notes` (`list_notes` read-only, `add_note` a write, `broken` always a tool error). `listTools` lists it, `callTool` answers a result (`isError: true` for a tool that ran and failed) or throws a refusal with a `code`. The daemon asks the person before any call gets here. |
 | `main.mjs` | The run above, putting the pieces together. |
 
 ## Test
@@ -41,7 +60,8 @@ Each file covers one part of the integration. `examples/harness-electron` import
 node --test examples/harness-node/harness-node.test.mjs
 ```
 
-The test covers the shared modules, then bundles the daemon from source into a temporary folder, starts `main.mjs`
+The test covers the shared modules, `mcp.mjs` and `sample.mjs` (against the kit's fake daemon and a local stand-in for an
+OpenAI-compatible endpoint: a streamed round, HTTP 429, a cancel that stops the request), then bundles the daemon from source into a temporary folder, starts `main.mjs`
 against it in a temporary `OPEN_ARTIFACT_HOME` with a small user type, sends a page request
 (`POST /api/open-artifact.artifacts.ask`, what the Shell's **Ask** sends), and checks that the session got it live as
 the owner's turn. The root `npm test` runs it.

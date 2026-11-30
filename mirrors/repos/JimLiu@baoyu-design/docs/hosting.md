@@ -233,6 +233,42 @@ Cloudflare) on one more host name per person, under the same wildcard as the con
 What each role may do on a page, and what syncs with the computer it was published from:
 [Page on a site](types/page.md#on-a-site).
 
+## Pages and editors that ask a model
+
+A page that declares `sample`, and an editor's model feature (Sheets' Suggest tools), ask a model on a site (Node or
+Cloudflare) with **the viewer's own key**. The site has no key of its own, no sign-in with a provider, and lists no
+agent apps.
+
+- The first call opens the same consent dialog as on a computer. The viewer adds a model source there, or on the home
+  page's **Models** tab: an endpoint, an API key, its models. The key is kept in that browser, for the app origin and
+  the signed-in account (`anon` for someone not signed in). **This tab only** keeps it in the tab's memory instead,
+  gone on reload. **Forget** removes it. Signing out removes the account's keys from that browser first, before the
+  site is told; what the viewer allowed and the usage stay. A saved key is kept when its source is changed only while
+  the kind and the endpoint's origin stay the same: changing either asks for the key again.
+- A viewer may allow a page for "every Page artifact" or "every artifact" only on an artifact they own on the site.
+  On anyone else's artifact the dialog offers "this page" only, and an earlier wider permission does not count there.
+- The browser never follows a redirect from the endpoint: a call or a connection test that is redirected fails with
+  `upstream_error` and asks for the final address. A refused key is said in fixed words, and the key (or a piece of
+  it) never appears in a message.
+- The site's own code handles the key in the browser, as any web page a key is typed into does: a viewer should enter
+  one only on a site they trust, and can use **This tab only** and a key with a spending limit to risk less. The form
+  says so.
+- The browser calls the endpoint itself, from the Shell on the app origin. The key never reaches the page, the inner
+  shell or the site's server. So **the endpoint must allow calls from the site's app origin (CORS)**. Many providers'
+  APIs do not; a gateway that does (an OpenAI-compatible proxy, for example) is the usual answer. The form's
+  connection test says when the browser could not reach it. On an https site, an endpoint is https (or `localhost`);
+  a browser may also refuse a public site's call to an address on the viewer's own network unless the endpoint allows
+  it.
+- Permissions, limits, the AI mark and its usage panel work as on a computer, and are kept per browser and account.
+- **`OA_SAMPLE`**: `viewer-key` (default) or `off`. With `off` there is no Models tab and no dialog; a page's call
+  rejects `tools_unavailable`, and editors do not offer their model features. The start-up line `models:` says which.
+- **`OA_SAMPLE_ENDPOINTS`**: the only endpoints a viewer may use, as comma-separated origins
+  (`https://api.openai.com,https://gateway.example.com`). Unset, any https endpoint. The app origin's `connect-src`
+  allows this list (or `https:`); a page's own origin is never widened.
+- The site's server never calls a model: a type's server-side `sample` is refused there.
+- Connectors are not served on a site: a page's `use("mcp")` still gives its namespace, and every call rejects
+  `server_not_connected`. The connectors stay on the owner's computer.
+
 ## Published types
 
 A **Node** site that runs pages also keeps the types people publish to it (`open-artifact types publish`, see

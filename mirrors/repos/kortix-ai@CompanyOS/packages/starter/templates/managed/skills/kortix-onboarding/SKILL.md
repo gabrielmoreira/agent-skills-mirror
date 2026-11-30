@@ -102,7 +102,7 @@ parts of Kortix as cards, one sentence, then the roadmap.
 
 ```openui
 root = Stack([d, s, o, c])
-d = Card("All your data in one place", "<one line in their terms>", "Memory · Drive · Connectors")
+d = Card("All your data in one place", "Your files, notes and know-how in one place. Your own folder and memory stay private to you.", "Memory · Drive · Connectors")
 s = Card("All your software in one place", "<one line in their terms>", "Connectors · Apps")
 o = Card("Work that runs itself", "<one line in their terms>", "Agents · Triggers · Slack and Teams")
 c = Card("You stay in control", "Anything that touches other people, access or money waits for your yes.", "Change requests · Permissions")

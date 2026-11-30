@@ -32,6 +32,7 @@ packages/daemon (local open-artifact daemon, one per machine)
 | `packages/live-store` | Real-time JSON document sync store shared by `whiteboard`, `data`, and `motion`. |
 | `packages/harness-kit` | The SDK an agent app builds its adapter on: `createHarness` (connect, start the newest compatible runtime, reconnect, sessions, tools, wakes, pages, `runtime.status()`/`runtime.update()`), `./embed` (Shell embedding in a renderer, no Node), `./testing` (a fake daemon that lists the real daemon's features). See `packages/harness-kit/README.md`. |
 | `packages/library-page` | The Open Artifact library page (list, filters, new, rename/pin/delete, update panel, release notes) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing). Private, bundled into the DSH plugin's `lib/client.js` and into Open Artifact Desktop's window page (its home tab, with `searchButton`/`createButton` off and `tileGroups` for the blank and agent groups). See `packages/library-page/README.md`. |
+| `packages/model-gateway` | The model gateway behind the page capability `sample` and the editor runtime's `sample`: the key-source providers (`models.json`), the command-line sources (`cliSources()`, a profile's `generate`), the round loop with page tools (sent as tools, or described in text), the framing around the page's prompt, the limits and the answer cache. The daemon runs it; on a site the Shell runs its browser-safe pieces with the viewer's key. Private; `./testing` holds fake providers. |
 
 ### Artifact type packages
 
@@ -271,6 +272,92 @@ in a tabbed stage and plays the replay of the one on show. See `website/README.m
   finds them in the thread's newest message (the sender's, perhaps after an `@agent` mention), and
   `threadRequestText` then starts the request's `text` with them. The page's broker (`packages/runtime/src/broker.ts`)
   passes both on to the Shell, which hands them to the type server as they are.
+- **Agent apps as model sources** (`packages/daemon/src/models/harness-sources.ts`): `HarnessSources` lists each app
+  once (`harness:<name>`), by the best way it has now: `adapter` (a hub connection that declared `caps.sample`; its
+  rounds go through `HarnessHub.sampleRound`, `sample.create` with `SAMPLE_ROUND_TIMEOUT_MS`, `sample.cancel` on
+  abort or timeout, `sample.delta` routed back, a keepalive delta every 20 s so the gateway's idle timer holds), `mcp`
+  (an MCP client that declared `sampling`; `packages/daemon/src/models/mcp-sampling.ts`) or `cli` (a profile's
+  `generate`, `cliSources()` in model-gateway; a shipped profile whose program is not found is left out). An app seen
+  by adapter or MCP that has gone stays listed as not connected. `ModelService` resolves `harness:` refs through it,
+  `models.list` returns its `views()` as `harnesses`, and the consent dialog's choices put the artifact's owner app
+  first, then the apps whose views opened it (`HarnessEmbeds.openersOf`), then the rest. Usage records of a harness
+  source carry `way` and `source` (the app's name). MCP sampling: the `initialize` answer gives a sampling client its
+  own `Mcp-Session-Id` (`oa-…`); `GET /mcp` with it opens an SSE stream the daemon writes `sampling/createMessage`
+  down; the client's POSTed responses are matched to the pending request (202); `DELETE /mcp` forgets the session; a
+  closed stream fails its pending rounds (`disconnected`) and the session is kept 2 minutes. `open-artifact mcp`
+  (`relaySamplingStream`) keeps that stream open for its stdio client, asks for a session again after a daemon
+  restart, and never starts an idle daemon. The stdio harness bridge (`stdio-bridge.ts`) forwards `sample.create` and
+  `sample.cancel` to a host that declared `caps.sample` and passes its `sample.delta` on. `doctor --harness` reports
+  the way (`harness-generate` check) without running a model; conformance checks a profile that declares
+  `caps.sample` lists `sample.create`.
+- **A source's model and effort**: a key source's `effort` and `models.json`'s `harness.<name>` (`{models?, effort?}`,
+  the person's choice for an app's command line) are parsed and changed by model-gateway `sources.ts`
+  (`modelsFileOf`, `applyModelsSet`, with `HarnessSources.checkChoice` as the host's check). `HarnessSources` merges the
+  choice over the profile's `generate.models` (`chosenModels`) for the `cli` way only, and gives the resolved source
+  its `effort` (a level the profile's `generate.efforts` lists); the gateway uses the page's `effort` first, else the
+  source's, and the answer cache keys on the resolved model and effort. `views()` carries `cli`
+  (`HarnessCliChoiceView`: takes a model, its efforts, whether it lists, its suggested names, the profile's defaults,
+  the choice, whether it applies). `models.catalog` (`GET`, for the Shell and the Settings page: refused from another origin and
+  inside an agent's session) runs the profile's `generate.listModels` once in an empty temporary folder
+  (`models/cli/catalog.ts`, `ModelCatalog`: kept a day, a failed list read again, 20 s limit) and parses it
+  (`lines`, `cursor-models`, `copilot-help-config`, `codex-models`). The Shell's `ModelPicker` (search, virtualized
+  list, a typed name the list lacks) and `HarnessChoiceEditor` edit it; `SourceModelChoice` (`lib/source-choice.ts`) edits a source's default model and effort
+  in the consent dialog (the selected source; its `models.set` is sent before the page is allowed, "Don't allow" sends
+  none) and in the AI models panel (the source in use; each change is sent at once). A command line's process group is ended when
+  the round ends too, so a helper it left running does not outlive it.
+- **Pages and connectors** (`packages/daemon/src/page-mcp.ts`, `PageMcpService`): one `ConnectorsHost`
+  (`packages/server-sdk/src/connectors/`) for the computer, over `<home>/connectors.json`. Type servers reach it through
+  the Type API (`mcp.tools`, `mcp.call`; `DaemonConnectors` in `connectors/daemon-connectors.ts` forwards `_api/mcp/*`,
+  and a daemon without the routes, `not_found`, hands the server its own host from then on), so Data's connectors run
+  once. A page's `use("mcp")` (declared `capabilities.mcp.servers: [{ server, tools }]`, checked by
+  `mcpDeclarationProblem` at publish, which also notes declared connectors this computer lacks) is a thin module in the
+  page (`frame/client/mcp.ts`) over a lazy inner-shell script (`frame/client/mcp-shell.ts`: the cache, sharing of
+  identical read-only calls under way, watches with at least 30 s between polls, paused while hidden, 64 per view).
+  The inner shell asks frame-host's `/api/frame/mcp/{call,tools,describe,state}` (`frame/mcp-relay.ts`: shape,
+  declaration, broker generation, snapshot views), which relays to the Type API `mcp.page.call` (NDJSON of
+  `McpStreamEvent`: `wait`, `ask`, `done`, `error`), `mcp.page.tools`, `mcp.page.describe` and `mcp.page.state`. The
+  daemon checks in order: declaration (`not_in_manifest`), server (`server_not_found`; `host:<name>` with no lending
+  adapter is `server_not_connected`, before any question), a "Don't allow" for this view, the per-artifact grant (a
+  question on the Library stream, `mcp/ask`, answered by `grants.answer` with `remember`; a watch fails
+  `consent_required`), then a confirmation for a tool not marked `readOnlyHint: true` unless remembered (`always` per
+  tool, or all declared tools; a watch fails `approval_required`), the call, and a count in `connector-usage.json`
+  (`mcp/used`; `usage.summary` gives `connectors`). The Shell's `ConnectorsDialog` answers the questions and the AI
+  models panel's Connectors section (`ConnectorsSection`) shows counts and revokes (`grants.revoke` with `server`).
+  `host:<name>` goes to a WebSocket adapter with `caps.mcp` (feature `mcp.proxy`, `HarnessHub.mcpProxies`/`mcpCall`),
+  the artifact owner's app first: `mcp.listTools` (15 s, kept per connection), `mcp.callTool`
+  (`HARNESS_MCP_CALL_TIMEOUT_MS`), `mcp.cancel` on abort or timeout. The stdio bridge forwards them when its caps
+  declare `mcp`; `doctor --session` lists the cap and warns when the daemon lacks `mcp.proxy`. A hosted site still
+  stubs `mcp` (`server_not_connected`), as does a page whose declaration names no tools.
+- **An editor asks the person's model** (runtime contract 1.5.0, `packages/runtime/src/sample.ts`): `use('sample')`
+  gives the page's `sample` function (`.json`, `.limits`, the `{code, message, text?}` rejection, `onText`, `signal`,
+  tools) plus `state()` and `request()`, built over a `SampleTransport`
+  (`start`/`toolResults`/`cancel`/`readLimits`/`readState` and `onEvent`). The local provider's transport is HTTP to the type server (`_api/sample` NDJSON, `_api/sample/tool`,
+  `_api/sample/limits`, `_api/sample/state`); under the Shell, the broker carries the same methods (`BROKERED_METHODS`)
+  and `cap_ev` events, and the page keeps the reply timers. `start` resolves with the stream's last line, so codes
+  and `text` cross the broker unchanged. The type server (`packages/type-server/src/sample.ts`) checks a call with
+  frame-host's `sample-relay` and relays it to the Type API as `runtime: 'editor'`, `images: false`; the routes are
+  the owner's only (403 `not_granted` otherwise; `stores.sample` is set only for the owner) and not served when a
+  cloud host embeds the server. `type.sample.state` answers the grant lookup without asking, so a background ask
+  never opens the consent dialog. `request()` (what the person just did, such as Sheets' `.xlsx` chart descriptions) asks
+  without a model call: under the Shell the broker sends the Shell's `sample_permission` (`op: 'request'`) and reads
+  `sample_permission_r`, as a page's `permissions.request("sample")` does; with no Shell, or one that cannot ask, it is
+  `state()`. Consent, usage and the Shell's badge are the page path's. An older type server
+  (no `stores.sample`) or Shell (no grant) gives `null`. Sheets wires its `AgentSampler` to it.
+- **`sample` on a site, with the viewer's key** (`OA_SAMPLE=viewer-key`, the default; `parseSample` in
+  `packages/host/src/core/config.ts` and the Cloudflare config): the boot's `cloud.sample` (`{mode, endpoints?}`) tells
+  the Shell. The Shell's `models` (`packages/shell/src/lib/models-backend.ts`, the `ModelsBackend` the dialog, the AI
+  models panel and Settings → Models use) is the daemon on a computer and, once `setSiteModels` names the account,
+  `BrowserModels` (`lib/browser-models.ts`, a lazy chunk) on a site: model-gateway's browser-safe pieces
+  (`applyModelsSet`, `allowGrant`, `UsageBook`, `ConsentHost`, `SampleLimiter`, `testSource` with `reach`) over
+  `localStorage` (`oa.models.v1:`, `oa.grants.v1:`, `oa.usage.v1:` + account or `anon`; a tab-only key in memory), and
+  the provider called with `fetch` from the app origin. Frame-host gives a page `sampleBy: 'shell'` (no
+  `env.sample`, no stub); its inner shell hands each method to the outer Shell (`sample_call`, protocol `shell.ts`) and
+  passes `sample_ev` back, so the key never enters the page, the inner shell or the server; with no outer Shell the call
+  answers `capability_disabled`. An editor's `sample` goes through the cloud broker (`cloudProvider` with
+  `editorSample`, `shell/site-sample.ts`). The app origin's `connect-src` adds `OA_SAMPLE_ENDPOINTS` or `https:`
+  (`sampleConnectSrc`); a page host's CSP is unchanged. Sign-out (`signOut` in `components/Account.tsx`) removes the
+  account's keys. `OA_SAMPLE=off`: no `cloud.sample`, and a page's `sample` is stubbed `tools_unavailable`. A type's
+  server-side `sample` stays refused on a host.
 - **Starting without an agent** (`libraryCall` in `packages/daemon/src/daemon.ts`): `artifacts.create` makes an
   artifact as `open-artifact-home`, then clears `owner` and `createdBy`; it writes only `.artifact.json`, so `bootOf`
   says `empty` (no `detect` file) and `shellBoot` returns before opening the page, and the Shell shows `EmptyArtifact`

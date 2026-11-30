@@ -16,7 +16,7 @@ El árbol siguiente muestra en detalle los recursos compartidos y las habilidade
 ```text
 your-project/
 ├── .agents/                          ← Single Source of Truth (SSOT)
-│   ├── oma-config.cue / .yaml    ← Language, model_preset, providers, agent overrides
+│   ├── oma-config.yaml           ← Language, model_preset, providers, agent overrides
 │   │
 │   ├── skills/
 │   │   ├── _shared/                  ← Resources used by ALL agents
@@ -247,7 +247,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena MCP (only created if Serena is used)
+└── .serena/                           ← Optional: Serena project configuration and cache
     └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
         │                                 project_purpose.md, ...); legacy coordination
         │                                 fallback for older projects
@@ -260,7 +260,7 @@ your-project/
 
 Este es el directorio central. Todo lo que los agentes necesitan vive aquí. Es el único directorio que importa para el comportamiento de los agentes. Todos los demás directorios se derivan de él.
 
-### oma-config.cue y oma-config.yaml
+### oma-config.yaml {#oma-configcue-and-oma-configyaml}
 
 **`oma-config.yaml`**: archivo de configuración central con:
 - `language`: código de idioma de respuesta (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl).
@@ -275,7 +275,7 @@ Este es el directorio central. Todo lo que los agentes necesitan vive aquí. Es 
 - `models`: slugs de modelos opcionales definidos por el usuario.
 - `custom_presets`: presets opcionales definidos por el usuario con `extends:` opcional.
 
-Esta lista cubre las claves más comunes. Consulta la [referencia de configuración](../guide/configuration-reference.md) para ver las claves admitidas, sus tipos y valores predeterminados, y la [semántica de oma-config](../guide/oma-config-semantics.md) para saber cómo se combinan los archivos `.cue`, `.yaml` y la sobrecarga local.
+Esta lista cubre las claves más comunes. Consulta la [referencia de configuración](../guide/configuration-reference.md) para ver las claves admitidas, sus tipos y valores predeterminados, y la [semántica de oma-config](../guide/oma-config-semantics.md) para saber cómo se combinan los archivos `.yaml` y la sobrecarga local.
 
 ### skills/
 
@@ -386,7 +386,7 @@ Las fuentes de los handlers son la SSOT en `.agents/hooks/core/` y se ejecutan e
 
 **`scm-guard.ts`**: handler puro (`run()`) en `PreToolUse` (herramientas Bash/shell) que deniega `git add` de archivos probablemente secretos. Aplica `forbidden_patterns` menos `allowed_exceptions` de `.agents/skills/oma-scm/config/commit-config.yaml` (valores integrados cuando falta la configuración). Se ejecuta antes de `test-filter` en la cadena de claude, codex, cursor, grok, kimi, kiro y qwen, y en el puente de opencode (`tool.execute.before` lanza un error para bloquear) y el puente de pi (`tool_call` devuelve `{ block: true, reason }`); un comando precedido por `OMA_SCM_ALLOW_SECRETS=1` omite el guard después de la aprobación explícita del usuario. El staging amplio (`git add -A` / `git add .`) no se bloquea intencionadamente: esa regla depende del consentimiento del usuario, que el hook no puede observar.
 
-**`code-intelligence-guard.ts`**: handler puro (`run()`) en `PreToolUse` que aplica de forma mecánica la regla "Code Search". Mientras `providers.code_intelligence` se resuelva a `serena` (o `gortex`) y `providers.code_intelligence_guard` no sea `off`, deniega las herramientas de búsqueda nativas (`Grep` y `Glob` en Claude Code) y los comandos de shell cuyo binario inicial sea una búsqueda recursiva de código (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), y el motivo de la denegación nombra la herramienta del proveedor que debe usarse en su lugar (`search_for_pattern`, `find_file`, `find_symbol`). El `grep` no recursivo (filtros con pipe, archivos individuales), `find` sin predicado de nombre y las lecturas nunca se ven afectados. Se registra justo después de `scm-guard` para claude, codex, cursor, grok, kimi, kiro y qwen; el instalador toma la unión de los matchers de la cadena, de modo que la entrada `PreToolUse` de Claude pasa a ser `Bash|Grep|Glob`. Un comando de shell que contenga `OMA_CI_ALLOW_NATIVE=1` sigue omitiendo el guard, pero solo como vía de escape para operadores en búsquedas de recursos fuera del proyecto o de rutas ignoradas que el guard no reconoció. El motivo de la denegación no nombra ese prefijo, y no es un recurso alternativo para el código fuente del proyecto.
+**`code-intelligence-guard.ts`**: handler puro (`run()`) en `PreToolUse` que aplica de forma mecánica la regla "Code Search". Mientras `providers.code_intelligence` se resuelva a `serena` (o `gortex`) y `providers.code_intelligence_guard` no sea `off`, deniega las herramientas de búsqueda nativas (`Grep` y `Glob` en Claude Code) y los comandos de shell cuyo binario inicial sea una búsqueda recursiva de código (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), y el motivo de la denegación nombra la herramienta del proveedor que debe usarse en su lugar (`serena_repl` en el caso de Serena). El `grep` no recursivo (filtros con pipe, archivos individuales), `find` sin predicado de nombre y las lecturas nunca se ven afectados. Se registra justo después de `scm-guard` para claude, codex, cursor, grok, kimi, kiro y qwen; el instalador toma la unión de los matchers de la cadena, de modo que la entrada `PreToolUse` de Claude pasa a ser `Bash|Grep|Glob`. Un comando de shell que contenga `OMA_CI_ALLOW_NATIVE=1` sigue omitiendo el guard, pero solo como vía de escape para operadores en búsquedas de recursos fuera del proyecto o de rutas ignoradas que el guard no reconoció. El motivo de la denegación no nombra ese prefijo, y no es un recurso alternativo para el código fuente del proyecto.
 
 **`triggers.json`**: mapa de palabra clave a flujo de trabajo, integrado estáticamente en el binario `oma` durante el build (fuente: `.agents/hooks/core/triggers.json`). Define:
 - `workflows`: mapa del nombre de flujo de trabajo a `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` son frases literales; `patterns` son cadenas regex sin procesar (compiladas con flags `iu`). `explicit` (solo en flujos de trabajo persistentes) enumera las palabras clave que cuentan como invocación explícita (solo esas activan el modo persistente; cualquier otra coincidencia se inyecta como sugerencia).

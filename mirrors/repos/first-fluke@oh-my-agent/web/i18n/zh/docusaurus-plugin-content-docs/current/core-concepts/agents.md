@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **按智能体调度模型：** 每个角色的供应商、模型和推理强度来自 `.agents/oma-config.yaml`（或 `.agents/oma-config.cue`，可选 `.local` 覆盖层）。使用新安装的默认值 `model_preset: auto` 时，没有 `agents:` 覆盖项的角色遵循当前运行时的原生智能体和模型设置；`model_preset: free` 始终通过 `oma agent spawn` 调度。配置详情请参见[按智能体选择模型](../guide/per-agent-models.md)，使用 [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) 查看当前矩阵。
+> **按智能体调度模型：** 每个角色的供应商、模型和推理强度来自 `.agents/oma-config.yaml`。使用新安装的默认值 `model_preset: auto` 时，没有 `agents:` 覆盖项的角色遵循当前运行时的原生智能体和模型设置；`model_preset: free` 始终通过 `oma agent spawn` 调度。配置详情请参见[按智能体选择模型](../guide/per-agent-models.md)，使用 [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) 查看当前矩阵。
 
 ---
 
@@ -481,9 +481,9 @@ flowchart TD
 - 在 `.agents/results/bugs/` 下记录 Bug：使用 `resources/debugging-checklist.md` 中的精简报告；对于 Complex 或 CRITICAL/HIGH 级别的 Bug，使用完整的 `resources/bug-report-template.md`
 
 **使用的代码智能工具（Gortex 或 Serena）：**
-- `find_symbol("functionName")` 或 Gortex 符号导航：定位函数
-- `find_referencing_symbols("Component")` 或 Gortex 影响分析：查找所有用法
-- `search_for_pattern("error pattern")` 或 Gortex 搜索：查找相似问题
+- `s.lsp.find_symbol` 或 Gortex 符号导航：定位函数
+- `s.lsp.find_referencing_symbols` 或 Gortex 影响分析：查找所有用法
+- `s.fs.search_for_pattern` 或 Gortex 搜索：查找相似问题
 
 ---
 

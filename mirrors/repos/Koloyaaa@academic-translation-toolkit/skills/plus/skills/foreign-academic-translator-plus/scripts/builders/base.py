@@ -1,6 +1,7 @@
 """构建器公共常量与工具函数。"""
 
 import re
+from html import escape as html_escape
 from pathlib import Path
 
 WATERMARK = "DornGames @Koloyaaa Léo WEE 出品: foreign-academic-translator-skill"
@@ -38,6 +39,9 @@ def wrap_handout_completion_details(body_html: str) -> str:
 
 # 匹配带 data-en 的术语 span（保留原开/闭标签与属性，只在内层内容上补括号）
 _SPAN_RE = re.compile(r'(<span\b[^>]*data-en="([^"]+)"[^>]*>)(.*?)(</span>)', re.DOTALL)
+_SOURCE_MARKER_MD_LINE_RE = re.compile(
+    r"(?m)^[ \t]*\*\*(来源：(?:(?:PDF|PPT|原文)第\s*\d+\s*页))\*\*[ \t]*\r?$"
+)
 
 
 def annotate_first_occurrences(text: str) -> str:
@@ -56,6 +60,22 @@ def annotate_first_occurrences(text: str) -> str:
         return opening + content + annot + closing
 
     return _SPAN_RE.sub(_replace, text)
+
+
+def style_source_markers(markdown_text: str) -> str:
+    """Render standalone source-page labels as centered HTML markers."""
+    def replace(match: re.Match) -> str:
+        label = html_escape(match.group(1))
+        return (
+            "\n\n"
+            '<p class="source-marker">'
+            '<span class="source-marker-line" aria-hidden="true"></span>'
+            f'<span class="source-marker-label">{label}</span>'
+            '<span class="source-marker-line" aria-hidden="true"></span>'
+            '</p>\n\n'
+        )
+
+    return _SOURCE_MARKER_MD_LINE_RE.sub(replace, markdown_text)
 
 
 # 公式占位符保护：markdown 转换前先把 LaTeX 公式替换为占位符 @@MATHn@@，
@@ -109,6 +129,10 @@ th { background: #1a3c5e; color: #ffffff; text-align: left; }
 .concept-table th { background: #1a3c5e; color: white; padding: 8px; }
 .concept-table td { border: 1px solid #ddd; padding: 8px; }
 span[data-en] { background: #fff1d6; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #8a5a1a; border-bottom: 2px solid #f5b86e; cursor: help; }
+p.source-marker { display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box; margin:.35em 0 1.25em; color:#87919C; font-size:.84em; font-weight:500; line-height:1.3; text-align:center; }
+p.source-marker::before, p.source-marker::after { content:""; display:block; flex:1 1 auto; min-width:8px; border-top:1px dashed currentColor; }
+p.source-marker-label { flex:0 0 auto; white-space:nowrap; }
+p.source-marker-line { display:none; }
 """
 
 

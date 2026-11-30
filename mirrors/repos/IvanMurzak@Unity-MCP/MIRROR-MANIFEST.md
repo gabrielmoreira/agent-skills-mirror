@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `IvanMurzak/Unity-MCP` — 26 default patterns, 5 followed patterns, 25 file(s) materialized.
+Mirror of `IvanMurzak/Unity-MCP` — 26 default patterns, 5 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `IvanMurzak/Unity-MCP` — 26 default patterns, 5 followed patterns, 2
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 25 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -82,12 +82,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`tests/ci-disable/AGENTS.md`](tests/ci-disable/AGENTS.md) |
 | 18 | ✓ | [`tests/extensions/AGENTS.md`](tests/extensions/AGENTS.md) |
 | 19 | ✓ | [`tests/filter-oracle/AGENTS.md`](tests/filter-oracle/AGENTS.md) |
-| 20 | ✓ | [`Unity-MCP-Plugin/AGENTS.md`](Unity-MCP-Plugin/AGENTS.md) |
-| 21 | → | [`docs/agents/architecture.md`](docs/agents/architecture.md) |
-| 22 | → | [`docs/agents/ci-unity-license.md`](docs/agents/ci-unity-license.md) |
-| 23 | → | [`docs/agents/documentation-sync.md`](docs/agents/documentation-sync.md) |
-| 24 | → | [`docs/agents/release.md`](docs/agents/release.md) |
-| 25 | → | [`docs/agents/style.md`](docs/agents/style.md) |
+| 20 | ✓ | [`tests/player-build/AGENTS.md`](tests/player-build/AGENTS.md) |
+| 21 | ✓ | [`Unity-MCP-Plugin/AGENTS.md`](Unity-MCP-Plugin/AGENTS.md) |
+| 22 | → | [`docs/agents/architecture.md`](docs/agents/architecture.md) |
+| 23 | → | [`docs/agents/ci-unity-license.md`](docs/agents/ci-unity-license.md) |
+| 24 | → | [`docs/agents/documentation-sync.md`](docs/agents/documentation-sync.md) |
+| 25 | → | [`docs/agents/release.md`](docs/agents/release.md) |
+| 26 | → | [`docs/agents/style.md`](docs/agents/style.md) |
 
 ---
 

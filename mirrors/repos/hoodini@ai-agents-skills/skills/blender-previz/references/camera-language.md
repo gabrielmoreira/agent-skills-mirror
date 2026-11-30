@@ -16,6 +16,7 @@ Ask of each shot: what must the viewer understand here, and what is the least ex
 - **Keep lettering inside the middle 89%** of a 1:1 frame, and let a sign that must be read fill about 80% of the width for at least 1.5 s.
 - **Motion that continues across a cut** (a fall, a push) should still be moving on the last frame: use `trap(u, a, 0.0)` so it does not ease to a stop.
 - **Look at stills.** A composition worked out on paper is wrong about half the time: something blocks the lens, the subject is tiny, the table fills the frame.
+- **Check the speed of every turn, in numbers.** Stills cannot show it. Print the camera's heading and pitch per frame around each change of view: a tilt of 45 degrees in a third of a second looked fine in stills and came back from the video model as a cut in the middle of a shot that had to be continuous. Spread a change of view over a second or more unless a whip is the point.
 
 ## The moves
 
@@ -61,6 +62,28 @@ Looking straight down, the default up vector has no answer: pass one. `Vector((s
 ### Lining the camera up with a prop
 
 For a prop held against a light (a phone raised into a skylight), put camera, prop and light on one line: `cp = prop - (light - prop) * ((prop.z - cam_z) / (light.z - prop.z))`. Take the prop's real position from `where(...)`, not from the IK target.
+
+### One shot across two locations (a hidden cut)
+
+A drone that follows a man from the sky, through a door, down a staircase and into a room, when the street and the room are two sets far apart. Worked example: `examples/cameras_apple_store_cutC.py` with the `OPEN_STAIRWELL` and `STAIR_SPEC` options of `examples/build_previz_apple_store.py`.
+
+- **Build the passage in both sets, identically.** The stairwell in the street set holds the room's own staircase, tread for tread, at the same angles. Whatever fills the frame at the join must be the same geometry in the same place.
+- **Write one camera path and one walking path**, in the first set's coordinates. In the second set they are the same paths plus a fixed offset. Two shots use them, one per set.
+- **Cut where the surroundings change anyway**: on the frame the camera drops below the room's ceiling. Compute that time from the path and snap it to a frame.
+- **Match the light at the join.** Ground that covers the passage must not shade it (give the slab its own object with `shadow=False`), and a floor seen far below should be a light box in the colour the real floor has on screen. A change in brightness reads as a cut even when the geometry matches.
+- **Let him lead.** The man goes through the door a few metres ahead of the drone, so he is in frame the whole way, and jogs the stairs: a real walking pace down a 6 m spiral takes longer than the shot can afford.
+- **Budget the time.** This shot took 15 of 30 seconds. The later shots were re-timed with one time-warp function wrapped around every character and camera function (`TW(t)` in the example), not by rewriting them.
+
+### Getting to the front of a subject without a cut
+
+In a shot he asked to be continuous, a cut to the reverse angle is a failure, however well it matches: he rejected a previz for exactly that and asked for the camera to "fly forward fast and turn 180 degrees so we see him approaching". The move, as built in the same example:
+
+- **Overtake.** From behind the subject the camera accelerates over his head (half a metre above it) and on down his path. He drops out of the bottom of the frame.
+- **Race ahead**, two or three times his speed, to where the next beat needs the camera.
+- **Turn by heading, not by target.** Sliding a look-at point from ahead to behind passes through the camera and flips the picture. Interpolate the heading angle instead, from the direction it was looking to the direction of the subject, and pick the side to turn through: it decides what the turn sweeps past (a sign that must not be read yet should be on the other side).
+- **Settle on the next composition** and carry on with that shot's own move. Add the following keys of that move to the same path so the camera arrives with the right speed.
+- **Use the blind moment.** While the subject is out of frame, between the overtake and the end of the turn, anything a cut used to hide can change: props in his hands, a jump in the blocking. Here he is empty-handed when the drone passes him and has a phone in each hand when it faces him, a second later.
+- **Keep him moving through it.** He walks the whole time, and the action of the next beat starts while he is still approaching; hand targets are written relative to where he is, not to where he will stop.
 
 ## Things that did not work
 

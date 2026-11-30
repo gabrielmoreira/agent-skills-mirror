@@ -53,17 +53,17 @@
 
 > 本文档是英文 `README.md` 的翻译。如内容存在差异，请以[英文原文](../../README.md)为准。
 
-### 💡 AIPOCH Open-Science v1.3.5 更新
+### 💡 AIPOCH Open-Science v1.4.0 更新
 
-_2026 年 11 月 24 日_
+_2026 年 11 月 29 日_
 
-- **macOS 更新更小**：应用内更新现在下载签名增量包，而非完整安装器，大多数更新只需传输一小部分数据。
-- **阅读文献不再打断思路**：图表可从正文引用处直接预览，选中的段落在 PDF 阅读器中原位翻译。
-- **更多模型连接方式**：云网关（Cloudflare AI Gateway、AWS Bedrock Runtime、Microsoft Foundry、Vectrust）与本地预设（Ollama、LM Studio、llama.cpp、vLLM）加入提供商目录。
-- **更轻、更稳的应用**：对话记录历史与 Notebook 图表按需加载，Notebook 在继续工作前会重新检查内存准入。
-- **更可靠的恢复**：会话恢复在提供商不可用时仍可继续，PDF 翻译更忠实地保留原始版式。
+- **焕然一新的首次运行引导**：新安装以欢迎动画开场，随后引导你连接提供商并完成可选的高级设置，直至“即可开始探索”的确认。
+- **更快找到会话**：会话侧边栏新增全部折叠/展开、按最近更新或标题排序，以及跨长项目的标题搜索。
+- **更快、更强大的 PDF 阅读器**：用 Cmd/Ctrl+F 搜索选中的文本——即使跨行——密集页面渲染更快，图表与模型管理也可通过远程网页访问使用。
+- **Notebook 共享模型目的地**：保存的带远程 HTTP base URL 的自定义提供商现在可以授予 Notebook 代码对同一目的地的访问权限，附明文警告与显式撤销。
+- **更稳的会话与更新**：Notebook 在先前的清理仍在等待时也能恢复，已发现的 Anthropic 模型重新正确报告上下文窗口，更新提示不再被 Windows 标题栏遮挡。
 
-[查看 v1.3.5 完整版本说明](https://github.com/aipoch/open-science/releases/tag/v1.3.5)
+[查看 v1.4.0 完整版本说明](https://github.com/aipoch/open-science/releases/tag/v1.4.0)
 
 <a id="share-your-research"></a>
 
@@ -127,24 +127,11 @@ Windows 重装会保留研究数据；如需彻底清理，请参阅[数据重�
 
 ### 2. 完成首次设置
 
-按向导依次完成：**环境 → 数据位置 → 智能体运行时 → 模型服务商 → Notebook 运行时**。
-
-完成必需的环境和智能体运行时检查，并测试模型连接。Python/R Notebook 配置可选；Notebook 和数据位置都可稍后在设置中调整。
+首次启动后，按向导连接模型服务商。需要调整数据位置、智能体或 Notebook 时，可进入高级设置。最后确认完成设置，即可开始使用。
 
 首次设置完成后，可在系统设置中调整外观和通知。在通用设置中可查看应用信息、诊断和命令行工具，也能打开手动安装与更新指南。
 
 原“模型”设置页现更名为**本地能力**，集中管理 PDF 提取、OCR 语言包和研究语音讲解；在本地生成旁白需要安装语音模型。
-
-<table>
-  <tr>
-    <td width="50%"><img src="../images/readme/onboarding-environment.jpg" alt="AIPOCH Open-Science 自动执行首次启动环境检查"></td>
-    <td width="50%"><img src="../images/readme/onboarding-model-provider.jpg" alt="AIPOCH Open-Science 首次启动模型服务商配置"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>主机兼容性、存储和网络检查</sub></td>
-    <td align="center"><sub>服务商、API Key、端点和模型验证</sub></td>
-  </tr>
-</table>
 
 ### 3. 开始研究项目
 

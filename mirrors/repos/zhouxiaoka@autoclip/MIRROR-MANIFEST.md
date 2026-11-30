@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 18 file(s) materialized.
+Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 18
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 18 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,24 +61,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md`](docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md) |
-| 4 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md`](docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md) |
-| 5 | ✓ | [`docs/MULTI_AGENT_GUARDRAILS.md`](docs/MULTI_AGENT_GUARDRAILS.md) |
-| 6 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
-| 7 | ✓ | [`docs/RELEASE_1_5_1.md`](docs/RELEASE_1_5_1.md) |
-| 8 | ✓ | [`docs/RELEASE_1_5_2.md`](docs/RELEASE_1_5_2.md) |
-| 9 | ✓ | [`docs/RELEASE_1_5_3.md`](docs/RELEASE_1_5_3.md) |
-| 10 | ✓ | [`docs/SUCCESS_RATE_CONTRACT.md`](docs/SUCCESS_RATE_CONTRACT.md) |
-| 11 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
-| 12 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
-| 13 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
-| 14 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
-| 15 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
-| 16 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
-| 17 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
-| 18 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md`](docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md) |
+| 5 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md`](docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md) |
+| 6 | ✓ | [`docs/MULTI_AGENT_GUARDRAILS.md`](docs/MULTI_AGENT_GUARDRAILS.md) |
+| 7 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
+| 8 | ✓ | [`docs/RELEASE_1_5_1.md`](docs/RELEASE_1_5_1.md) |
+| 9 | ✓ | [`docs/RELEASE_1_5_2.md`](docs/RELEASE_1_5_2.md) |
+| 10 | ✓ | [`docs/RELEASE_1_5_3.md`](docs/RELEASE_1_5_3.md) |
+| 11 | ✓ | [`docs/SUCCESS_RATE_CONTRACT.md`](docs/SUCCESS_RATE_CONTRACT.md) |
+| 12 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
+| 13 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
+| 14 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
+| 15 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
+| 16 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
+| 17 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| 18 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
+| 19 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
 
 ---
 

@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Modell-Dispatch pro Agent:** Vendor, Modell und Aufwand jeder Rolle stammen aus `.agents/oma-config.yaml` (oder `.agents/oma-config.cue`, mit optionalem `.local`-Overlay). Mit `model_preset: auto`, dem Standard für neue Installationen, folgen Rollen ohne `agents:`-Überschreibung den nativen Agenten- und Modelleinstellungen der aktuellen Laufzeit; `model_preset: free` dispatcht immer über `oma agent spawn`. Siehe [Agentenmodelle](../guide/per-agent-models.md) für Konfigurationsdetails und [`oma doctor --profile`](../cli-interfaces/commands.md#doctor), um die aktive Matrix zu prüfen.
+> **Modell-Dispatch pro Agent:** Vendor, Modell und Aufwand jeder Rolle stammen aus `.agents/oma-config.yaml`. Mit `model_preset: auto`, dem Standard für neue Installationen, folgen Rollen ohne `agents:`-Überschreibung den nativen Agenten- und Modelleinstellungen der aktuellen Laufzeit; `model_preset: free` dispatcht immer über `oma agent spawn`. Siehe [Agentenmodelle](../guide/per-agent-models.md) für Konfigurationsdetails und [`oma doctor --profile`](../cli-interfaces/commands.md#doctor), um die aktive Matrix zu prüfen.
 
 ---
 
@@ -481,9 +481,9 @@ Die Abdeckungsmatrix umfasst vier Schichten (L3, L4, Mesh, L7), vier Grenzen (Mu
 - Den Bug unter `.agents/results/bugs/` dokumentieren: den Kurzbericht aus `resources/debugging-checklist.md` oder die vollständige `resources/bug-report-template.md` bei komplexen oder CRITICAL/HIGH-Bugs
 
 **Verwendete Code-Intelligenz-Tools (Gortex oder Serena):**
-- `find_symbol("functionName")` oder Gortex-Symbolnavigation: Funktion lokalisieren
-- `find_referencing_symbols("Component")` oder Gortex-Impact-Analyse: alle Verwendungen finden
-- `search_for_pattern("error pattern")` oder Gortex-Suche: ähnliche Probleme finden
+- `s.lsp.find_symbol` oder Gortex-Symbolnavigation: Funktion lokalisieren
+- `s.lsp.find_referencing_symbols` oder Gortex-Impact-Analyse: alle Verwendungen finden
+- `s.fs.search_for_pattern` oder Gortex-Suche: ähnliche Probleme finden
 
 ---
 

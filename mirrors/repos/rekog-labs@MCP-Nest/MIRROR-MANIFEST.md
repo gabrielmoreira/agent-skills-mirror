@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rekog-labs/MCP-Nest` — 26 default patterns, 0 followed patterns, 1 file(s) materialized.
+Mirror of `rekog-labs/MCP-Nest` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rekog-labs/MCP-Nest` — 26 default patterns, 0 followed patterns, 1 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 1 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,6 +60,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 2 | ✓ | [`docs/dynamic-capabilities.md`](docs/dynamic-capabilities.md) |
+| 3 | ✓ | [`docs/skills.md`](docs/skills.md) |
+| 4 | ✓ | [`examples/skills/src/skills/order-support/SKILL.md`](examples/skills/src/skills/order-support/SKILL.md) |
+| 5 | ✓ | [`tests/fixtures/single-skill/code-review/SKILL.md`](tests/fixtures/single-skill/code-review/SKILL.md) |
+| 6 | ✓ | [`tests/fixtures/skills/git-workflow/SKILL.md`](tests/fixtures/skills/git-workflow/SKILL.md) |
+| 7 | ✓ | [`tests/fixtures/skills/pdf-processing/SKILL.md`](tests/fixtures/skills/pdf-processing/SKILL.md) |
 
 ---
 

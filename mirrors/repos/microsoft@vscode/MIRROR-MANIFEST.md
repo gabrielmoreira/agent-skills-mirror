@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/vscode` — 26 default patterns, 3 followed patterns, 239 file(s) materialized.
+Mirror of `microsoft/vscode` — 26 default patterns, 3 followed patterns, 240 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/vscode` — 26 default patterns, 3 followed patterns, 239 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 239 |
+| Files         | 240 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -90,7 +90,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`.github/instructions/coding-guidelines.instructions.md`](.github/instructions/coding-guidelines.instructions.md) |
 | 28 | ✓ | [`.github/instructions/committing.instructions.md`](.github/instructions/committing.instructions.md) |
 | 29 | ✓ | [`.github/instructions/css-best-practices.instructions.md`](.github/instructions/css-best-practices.instructions.md) |
-| 30 | ✓ | [`.github/instructions/design-philosophy.instructions.md`](.github/instructions/design-philosophy.instructions.md) |
+| 30 | ✓ | [`.github/instructions/design-system.instructions.md`](.github/instructions/design-system.instructions.md) |
 | 31 | ✓ | [`.github/instructions/design-tokens.instructions.md`](.github/instructions/design-tokens.instructions.md) |
 | 32 | ✓ | [`.github/instructions/disposable.instructions.md`](.github/instructions/disposable.instructions.md) |
 | 33 | ✓ | [`.github/instructions/editor-minimap.instructions.md`](.github/instructions/editor-minimap.instructions.md) |
@@ -137,7 +137,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 74 | ✓ | [`.github/skills/context-menus/SKILL.md`](.github/skills/context-menus/SKILL.md) |
 | 75 | ✓ | [`.github/skills/cpu-profile-analysis/SKILL.md`](.github/skills/cpu-profile-analysis/SKILL.md) |
 | 76 | ✓ | [`.github/skills/customizations-in-the-agent-host/SKILL.md`](.github/skills/customizations-in-the-agent-host/SKILL.md) |
-| 77 | ✓ | [`.github/skills/design-philosophy/SKILL.md`](.github/skills/design-philosophy/SKILL.md) |
+| 77 | ✓ | [`.github/skills/design-system/SKILL.md`](.github/skills/design-system/SKILL.md) |
 | 78 | ✓ | [`.github/skills/doc-comments/SKILL.md`](.github/skills/doc-comments/SKILL.md) |
 | 79 | ✓ | [`.github/skills/endgame-status/SKILL.md`](.github/skills/endgame-status/SKILL.md) |
 | 80 | ✓ | [`.github/skills/experiments/SKILL.md`](.github/skills/experiments/SKILL.md) |
@@ -251,55 +251,56 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 188 | ✓ | [`scripts/code-oss-launcher/README.md`](scripts/code-oss-launcher/README.md) |
 | 189 | ✓ | [`scripts/mock-policy-server/README.md`](scripts/mock-policy-server/README.md) |
 | 190 | ✓ | [`src/vs/base/browser/ui/codicons/codicon/README.md`](src/vs/base/browser/ui/codicons/codicon/README.md) |
-| 191 | ✓ | [`src/vs/editor/test/node/diffing/README.md`](src/vs/editor/test/node/diffing/README.md) |
-| 192 | ✓ | [`src/vs/platform/agentHost/AGENTS.md`](src/vs/platform/agentHost/AGENTS.md) |
-| 193 | ✓ | [`src/vs/platform/agentHost/common/meta/README.md`](src/vs/platform/agentHost/common/meta/README.md) |
-| 194 | ✓ | [`src/vs/platform/agentHost/common/state/AGENTS.md`](src/vs/platform/agentHost/common/state/AGENTS.md) |
-| 195 | ✓ | [`src/vs/platform/agentHost/node/codex/protocol/generated/README.md`](src/vs/platform/agentHost/node/codex/protocol/generated/README.md) |
-| 196 | ✓ | [`src/vs/platform/agentHost/node/copilot/prompts/AGENTS.md`](src/vs/platform/agentHost/node/copilot/prompts/AGENTS.md) |
-| 197 | ✓ | [`src/vs/platform/agentHost/PERFORMANCE.md`](src/vs/platform/agentHost/PERFORMANCE.md) |
-| 198 | ✓ | [`src/vs/platform/agentHost/test/node/AGENTS.md`](src/vs/platform/agentHost/test/node/AGENTS.md) |
-| 199 | ✓ | [`src/vs/platform/agentHost/test/node/e2e/README.md`](src/vs/platform/agentHost/test/node/e2e/README.md) |
-| 200 | ✓ | [`src/vs/platform/agentHost/test/node/protocol/README.md`](src/vs/platform/agentHost/test/node/protocol/README.md) |
-| 201 | ✓ | [`src/vs/platform/agentHost/test/node/providerIntegration/README.md`](src/vs/platform/agentHost/test/node/providerIntegration/README.md) |
-| 202 | ✓ | [`src/vs/platform/agentHost/test/node/README.md`](src/vs/platform/agentHost/test/node/README.md) |
-| 203 | ✓ | [`src/vs/platform/github/README.md`](src/vs/platform/github/README.md) |
-| 204 | ✓ | [`src/vs/sessions/README.md`](src/vs/sessions/README.md) |
-| 205 | ✓ | [`src/vs/sessions/skills/act-on-feedback/SKILL.md`](src/vs/sessions/skills/act-on-feedback/SKILL.md) |
-| 206 | ✓ | [`src/vs/sessions/skills/automate/SKILL.md`](src/vs/sessions/skills/automate/SKILL.md) |
-| 207 | ✓ | [`src/vs/sessions/skills/code-review/SKILL.md`](src/vs/sessions/skills/code-review/SKILL.md) |
-| 208 | ✓ | [`src/vs/sessions/skills/commit/SKILL.md`](src/vs/sessions/skills/commit/SKILL.md) |
-| 209 | ✓ | [`src/vs/sessions/skills/create-draft-pr/SKILL.md`](src/vs/sessions/skills/create-draft-pr/SKILL.md) |
-| 210 | ✓ | [`src/vs/sessions/skills/create-pr/SKILL.md`](src/vs/sessions/skills/create-pr/SKILL.md) |
-| 211 | ✓ | [`src/vs/sessions/skills/dev-container-handoff/SKILL.md`](src/vs/sessions/skills/dev-container-handoff/SKILL.md) |
-| 212 | ✓ | [`src/vs/sessions/skills/fix-ci/SKILL.md`](src/vs/sessions/skills/fix-ci/SKILL.md) |
-| 213 | ✓ | [`src/vs/sessions/skills/generate-chat-background/SKILL.md`](src/vs/sessions/skills/generate-chat-background/SKILL.md) |
-| 214 | ✓ | [`src/vs/sessions/skills/generate-run-commands/SKILL.md`](src/vs/sessions/skills/generate-run-commands/SKILL.md) |
-| 215 | ✓ | [`src/vs/sessions/skills/html-preview/SKILL.md`](src/vs/sessions/skills/html-preview/SKILL.md) |
-| 216 | ✓ | [`src/vs/sessions/skills/merge/SKILL.md`](src/vs/sessions/skills/merge/SKILL.md) |
-| 217 | ✓ | [`src/vs/sessions/skills/sync-upstream/SKILL.md`](src/vs/sessions/skills/sync-upstream/SKILL.md) |
-| 218 | ✓ | [`src/vs/sessions/skills/sync/SKILL.md`](src/vs/sessions/skills/sync/SKILL.md) |
-| 219 | ✓ | [`src/vs/sessions/skills/update-pr/SKILL.md`](src/vs/sessions/skills/update-pr/SKILL.md) |
-| 220 | ✓ | [`src/vs/sessions/skills/update-skills/SKILL.md`](src/vs/sessions/skills/update-skills/SKILL.md) |
-| 221 | ✓ | [`src/vs/sessions/skills/vscode-ui/SKILL.md`](src/vs/sessions/skills/vscode-ui/SKILL.md) |
-| 222 | ✓ | [`src/vs/sessions/test/e2e/README.md`](src/vs/sessions/test/e2e/README.md) |
-| 223 | ✓ | [`src/vs/workbench/contrib/imageCarousel/AGENTS.md`](src/vs/workbench/contrib/imageCarousel/AGENTS.md) |
-| 224 | ✓ | [`src/vs/workbench/contrib/modernUI/README.md`](src/vs/workbench/contrib/modernUI/README.md) |
-| 225 | ✓ | [`src/vs/workbench/contrib/onboarding/README.md`](src/vs/workbench/contrib/onboarding/README.md) |
-| 226 | ✓ | [`src/vs/workbench/contrib/terminalContrib/README.md`](src/vs/workbench/contrib/terminalContrib/README.md) |
-| 227 | ✓ | [`src/vs/workbench/services/themes/README.md`](src/vs/workbench/services/themes/README.md) |
-| 228 | ✓ | [`src/vscode-dts/README.md`](src/vscode-dts/README.md) |
-| 229 | ✓ | [`test/automation/README.md`](test/automation/README.md) |
-| 230 | ✓ | [`test/integration/browser/README.md`](test/integration/browser/README.md) |
-| 231 | ✓ | [`test/monaco/README.md`](test/monaco/README.md) |
-| 232 | ✓ | [`test/README.md`](test/README.md) |
-| 233 | ✓ | [`test/sanity/README.md`](test/sanity/README.md) |
-| 234 | ✓ | [`test/smoke/README.md`](test/smoke/README.md) |
-| 235 | ✓ | [`test/smoke/src/areas/policy/README.md`](test/smoke/src/areas/policy/README.md) |
-| 236 | ✓ | [`test/unit/README.md`](test/unit/README.md) |
-| 237 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 238 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 239 | → | [`README.md`](README.md) |
+| 191 | ✓ | [`src/vs/editor/browser/viewParts/editorViewGpu/README.md`](src/vs/editor/browser/viewParts/editorViewGpu/README.md) |
+| 192 | ✓ | [`src/vs/editor/test/node/diffing/README.md`](src/vs/editor/test/node/diffing/README.md) |
+| 193 | ✓ | [`src/vs/platform/agentHost/AGENTS.md`](src/vs/platform/agentHost/AGENTS.md) |
+| 194 | ✓ | [`src/vs/platform/agentHost/common/meta/README.md`](src/vs/platform/agentHost/common/meta/README.md) |
+| 195 | ✓ | [`src/vs/platform/agentHost/common/state/AGENTS.md`](src/vs/platform/agentHost/common/state/AGENTS.md) |
+| 196 | ✓ | [`src/vs/platform/agentHost/node/codex/protocol/generated/README.md`](src/vs/platform/agentHost/node/codex/protocol/generated/README.md) |
+| 197 | ✓ | [`src/vs/platform/agentHost/node/copilot/prompts/AGENTS.md`](src/vs/platform/agentHost/node/copilot/prompts/AGENTS.md) |
+| 198 | ✓ | [`src/vs/platform/agentHost/PERFORMANCE.md`](src/vs/platform/agentHost/PERFORMANCE.md) |
+| 199 | ✓ | [`src/vs/platform/agentHost/test/node/AGENTS.md`](src/vs/platform/agentHost/test/node/AGENTS.md) |
+| 200 | ✓ | [`src/vs/platform/agentHost/test/node/e2e/README.md`](src/vs/platform/agentHost/test/node/e2e/README.md) |
+| 201 | ✓ | [`src/vs/platform/agentHost/test/node/protocol/README.md`](src/vs/platform/agentHost/test/node/protocol/README.md) |
+| 202 | ✓ | [`src/vs/platform/agentHost/test/node/providerIntegration/README.md`](src/vs/platform/agentHost/test/node/providerIntegration/README.md) |
+| 203 | ✓ | [`src/vs/platform/agentHost/test/node/README.md`](src/vs/platform/agentHost/test/node/README.md) |
+| 204 | ✓ | [`src/vs/platform/github/README.md`](src/vs/platform/github/README.md) |
+| 205 | ✓ | [`src/vs/sessions/README.md`](src/vs/sessions/README.md) |
+| 206 | ✓ | [`src/vs/sessions/skills/act-on-feedback/SKILL.md`](src/vs/sessions/skills/act-on-feedback/SKILL.md) |
+| 207 | ✓ | [`src/vs/sessions/skills/automate/SKILL.md`](src/vs/sessions/skills/automate/SKILL.md) |
+| 208 | ✓ | [`src/vs/sessions/skills/code-review/SKILL.md`](src/vs/sessions/skills/code-review/SKILL.md) |
+| 209 | ✓ | [`src/vs/sessions/skills/commit/SKILL.md`](src/vs/sessions/skills/commit/SKILL.md) |
+| 210 | ✓ | [`src/vs/sessions/skills/create-draft-pr/SKILL.md`](src/vs/sessions/skills/create-draft-pr/SKILL.md) |
+| 211 | ✓ | [`src/vs/sessions/skills/create-pr/SKILL.md`](src/vs/sessions/skills/create-pr/SKILL.md) |
+| 212 | ✓ | [`src/vs/sessions/skills/dev-container-handoff/SKILL.md`](src/vs/sessions/skills/dev-container-handoff/SKILL.md) |
+| 213 | ✓ | [`src/vs/sessions/skills/fix-ci/SKILL.md`](src/vs/sessions/skills/fix-ci/SKILL.md) |
+| 214 | ✓ | [`src/vs/sessions/skills/generate-chat-background/SKILL.md`](src/vs/sessions/skills/generate-chat-background/SKILL.md) |
+| 215 | ✓ | [`src/vs/sessions/skills/generate-run-commands/SKILL.md`](src/vs/sessions/skills/generate-run-commands/SKILL.md) |
+| 216 | ✓ | [`src/vs/sessions/skills/html-preview/SKILL.md`](src/vs/sessions/skills/html-preview/SKILL.md) |
+| 217 | ✓ | [`src/vs/sessions/skills/merge/SKILL.md`](src/vs/sessions/skills/merge/SKILL.md) |
+| 218 | ✓ | [`src/vs/sessions/skills/sync-upstream/SKILL.md`](src/vs/sessions/skills/sync-upstream/SKILL.md) |
+| 219 | ✓ | [`src/vs/sessions/skills/sync/SKILL.md`](src/vs/sessions/skills/sync/SKILL.md) |
+| 220 | ✓ | [`src/vs/sessions/skills/update-pr/SKILL.md`](src/vs/sessions/skills/update-pr/SKILL.md) |
+| 221 | ✓ | [`src/vs/sessions/skills/update-skills/SKILL.md`](src/vs/sessions/skills/update-skills/SKILL.md) |
+| 222 | ✓ | [`src/vs/sessions/skills/vscode-ui/SKILL.md`](src/vs/sessions/skills/vscode-ui/SKILL.md) |
+| 223 | ✓ | [`src/vs/sessions/test/e2e/README.md`](src/vs/sessions/test/e2e/README.md) |
+| 224 | ✓ | [`src/vs/workbench/contrib/imageCarousel/AGENTS.md`](src/vs/workbench/contrib/imageCarousel/AGENTS.md) |
+| 225 | ✓ | [`src/vs/workbench/contrib/modernUI/README.md`](src/vs/workbench/contrib/modernUI/README.md) |
+| 226 | ✓ | [`src/vs/workbench/contrib/onboarding/README.md`](src/vs/workbench/contrib/onboarding/README.md) |
+| 227 | ✓ | [`src/vs/workbench/contrib/terminalContrib/README.md`](src/vs/workbench/contrib/terminalContrib/README.md) |
+| 228 | ✓ | [`src/vs/workbench/services/themes/README.md`](src/vs/workbench/services/themes/README.md) |
+| 229 | ✓ | [`src/vscode-dts/README.md`](src/vscode-dts/README.md) |
+| 230 | ✓ | [`test/automation/README.md`](test/automation/README.md) |
+| 231 | ✓ | [`test/integration/browser/README.md`](test/integration/browser/README.md) |
+| 232 | ✓ | [`test/monaco/README.md`](test/monaco/README.md) |
+| 233 | ✓ | [`test/README.md`](test/README.md) |
+| 234 | ✓ | [`test/sanity/README.md`](test/sanity/README.md) |
+| 235 | ✓ | [`test/smoke/README.md`](test/smoke/README.md) |
+| 236 | ✓ | [`test/smoke/src/areas/policy/README.md`](test/smoke/src/areas/policy/README.md) |
+| 237 | ✓ | [`test/unit/README.md`](test/unit/README.md) |
+| 238 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 239 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 240 | → | [`README.md`](README.md) |
 
 ---
 

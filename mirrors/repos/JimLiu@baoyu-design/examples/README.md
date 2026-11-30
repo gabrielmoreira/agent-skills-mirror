@@ -5,7 +5,7 @@ site.
 
 | Folder | What it is | Tested |
 | --- | --- | --- |
-| [`harness-node/`](harness-node/README.md) | The smallest complete agent app on `@open-artifact/harness-kit`: one chat session, no window. Connect, attach, register tools, install the skill, make an artifact, take wakes. | yes: `node --test examples/harness-node/harness-node.test.mjs` runs it against a real daemon (part of `npm test`) |
+| [`harness-node/`](harness-node/README.md) | The smallest complete agent app on `@open-artifact/harness-kit`: one chat session, no window. Connect, attach, register tools, install the skill, make an artifact, take wakes; optionally answer pages' model calls from an OpenAI-compatible endpoint (`sample.mjs`) and lend pages an in-memory MCP server (`mcp.mjs`). | yes: `node --test examples/harness-node/harness-node.test.mjs` runs it against a real daemon (part of `npm test`); `sample.mjs` and `mcp.mjs` against the kit's fake daemon and a local stand-in endpoint |
 | [`harness-electron/`](harness-electron/README.md) | An Electron app that shows artifact pages in a top-level `WebContentsView` beside the chat, using the modules of `harness-node`. | no: written and bundled, never started in Electron |
 | [`harness-stdio/`](harness-stdio/README.md) | A host in Python (standard library only) over `open-artifact harness --stdio`: hello, attach, tools, publish, and answering wakes and `host.open`. | yes: `node --test examples/harness-stdio/harness-stdio.test.mjs` runs it against a real daemon (part of `npm test`; skipped without `python3`) |
 | [`host-plugins/`](host-plugins/README.md) | Six plugins for an Open Artifact host (sign-in, roles, invitations, webhooks). | yes: their own tests and `packages/host-plugin` |

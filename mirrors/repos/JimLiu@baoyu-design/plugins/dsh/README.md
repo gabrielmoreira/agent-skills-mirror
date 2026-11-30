@@ -26,6 +26,24 @@ Not wired, for want of a DSH API: cards of the artifacts a turn made, the person
 words and the chip are drawn from the message's source by the plugin's browser half, so a DSH view that does not load
 it shows the full text ([limits](../../docs/integrating/limits.md)).
 
+## Pages that ask a model
+
+A page can ask a model for text (`sample`). When you pick DeepSeek Harness as the page's model source, DSH answers
+with the default model its settings name for new sessions (or, when the page asks for the model you use, the model of
+the session that owns the artifact), with the keys or sign-in DSH already has: nothing new to set up. You are asked
+before a page can use a model at all, and the Shell shows how much each artifact has used. When DSH's key or sign-in is
+missing or rejected, the page tells you to sign in to DSH again; when its text does not fit the model's context, it
+says so.
+
+Each request is one request of DSH's model runtime, marked `open-artifact-sample`, outside every session: no session
+reads or records it, and DSH runs none of its own tools for it (a page's tools run in the page). Limits:
+
+- One tier: DSH's default model. A page that asks for a fast or most capable one gets the default model.
+- No images: DSH sends images to a model only as attachments it stores.
+- DSH cannot forbid tool calls. On a call's last round the page's tools are left out, unless earlier rounds used
+  them.
+- A DSH without the `llm` service when the plugin connects does not offer this.
+
 ## Install
 
 In DSH's Plugins, choose **Add plugin** and enter `dsh-open-artifact` as the npm package. In the CLI:

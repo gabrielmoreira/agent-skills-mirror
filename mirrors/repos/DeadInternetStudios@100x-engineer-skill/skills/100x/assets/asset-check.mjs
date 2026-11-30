@@ -44,8 +44,69 @@ function imageSize(bytes, ext) {
   return null;
 }
 
+// An SVG file is an XML file whose root element is named svg. The root is the first element after the prolog: a byte order mark, white space,
+// an XML declaration, comments, processing instructions and a doctype, which may carry an entity subset in square brackets. An HTML page
+// with an inline SVG, or a text file that only mentions the tag, has another first element or none, so it does not open. The scan moves
+// forward through the text once and never backtracks, so a hostile file costs time in proportion to its first 16 KB and no more.
+const SNIFF_BYTES = 16384;
+
+// The index just past the doctype that starts at `from`, or -1 when it never ends. Quotes, comments and processing instructions inside the entity subset can hold a ">", a "]" or a quote mark.
+function afterDoctype(text, from) {
+  let depth = 0;
+  let quote = '';
+  for (let at = from; at < text.length; at += 1) {
+    const char = text[at];
+    if (quote) {
+      if (char === quote) quote = '';
+    } else if (char === '"' || char === "'") quote = char;
+    else if (text.startsWith('<!--', at)) {
+      const end = text.indexOf('-->', at + 4);
+      if (end < 0) return -1;
+      at = end + 2;
+    } else if (text.startsWith('<?', at)) {
+      const end = text.indexOf('?>', at + 2);
+      if (end < 0) return -1;
+      at = end + 1;
+    } else if (char === '[') depth += 1;
+    else if (char === ']') depth -= 1;
+    else if (char === '>' && depth <= 0) return at + 1;
+  }
+  return -1;
+}
+
+// The local name of the first element, so `svg` and `svg:svg` both give svg, or null when there is no element before the text ends.
+function rootName(text) {
+  let at = text.charCodeAt(0) === 0xfeff ? 1 : 0;
+  for (;;) {
+    while (at < text.length && /\s/.test(text[at])) at += 1;
+    const skip = text.startsWith('<?', at) ? ['?>', 2] : text.startsWith('<!--', at) ? ['-->', 4] : null;
+    if (skip) {
+      const end = text.indexOf(skip[0], at + skip[1]);
+      if (end < 0) return null;
+      at = end + skip[0].length;
+    } else if (text.startsWith('<!DOCTYPE', at)) {
+      at = afterDoctype(text, at + 9);
+      if (at < 0) return null;
+    } else break;
+  }
+  const open = /^<(?:[A-Za-z_][\w.-]*:)?([A-Za-z_][\w.-]*)/.exec(text.slice(at, at + 256));
+  if (!open) return null;
+  // The name is whole only when the character after it ends a name. Where the text ends inside the name, a longer name may follow, so the file is not judged.
+  const after = text[at + open[0].length];
+  if (after === undefined) return null;
+  return /[\s/>]/.test(after) ? open[1] : '';
+}
+
+// The first 16 KB as text. A UTF-16 file says so with a byte order mark, and is read as the text it holds. Everything else is read as UTF-8.
+function svgText(bytes) {
+  const head = bytes.subarray(0, SNIFF_BYTES);
+  if (head[0] === 0xff && head[1] === 0xfe) return head.toString('utf16le', 2);
+  if (head[0] === 0xfe && head[1] === 0xff) return Buffer.from(head.subarray(2, head.length - (head.length % 2))).swap16().toString('utf16le');
+  return head.toString('utf8');
+}
+
 const OPENS = {
-  '.svg': (bytes) => /<(?=svg)/.test(bytes.toString('utf8', 0, 2000)), // a "<" then svg, written as a lookahead so a file scanner does not take this script for an SVG
+  '.svg': (bytes) => rootName(svgText(bytes)) === 'svg',
   '.glb': (bytes) => bytes.toString('latin1', 0, 4) === 'glTF',
   '.wav': (bytes) => bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WAVE',
   '.mp3': (bytes) => bytes.toString('latin1', 0, 3) === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0),
@@ -68,11 +129,13 @@ const info = files.map((file) => {
   const ext = path.extname(file).toLowerCase();
   const size = imageSize(bytes, ext);
   const opens = bytes.length > 0 && (size ? true : ext in OPENS ? OPENS[ext](bytes) : false);
-  return { file, name: rel(file), ext, bytes: bytes.length, size, opens, hash: crypto.createHash('sha1').update(bytes).digest('hex') };
+  // A longer file that shows no element in the part this check reads was not judged: its root may come after.
+  const unread = ext === '.svg' && !opens && bytes.length > SNIFF_BYTES && rootName(svgText(bytes)) === null;
+  return { file, name: rel(file), ext, bytes: bytes.length, size, opens, unread, hash: crypto.createHash('sha256').update(bytes).digest('hex') };
 });
 
 checks.push({ name: 'found', ok: files.length > 0, detail: files.length ? `${files.length} asset files in ${folder}` : `no asset files in ${folder}` });
-record('opens', info.filter((i) => !i.opens).map((i) => `${i.name} ${i.bytes === 0 ? 'is empty' : 'has no valid header'}`), `all ${files.length} files open`);
+record('opens', info.filter((i) => !i.opens).map((i) => `${i.name} ${i.bytes === 0 ? 'is empty' : i.unread ? `shows no element in its first ${SNIFF_BYTES / 1024} KB, which is as far as this check reads, so it was not judged` : i.ext === '.svg' ? 'is not an SVG: its root element is not named svg' : 'has no valid header'}`), `all ${files.length} files open`);
 record('too-small', info.filter((i) => i.size && Math.min(...i.size) < minPx).map((i) => `${i.name} is ${i.size.join('x')}`), `every image is at least ${minPx} px on its short side`);
 record('file-budget', info.filter((i) => i.bytes > maxKb * 1024).map((i) => `${i.name} is ${(i.bytes / 1024).toFixed(0)} KB`), `every file is under ${maxKb} KB`);
 const total = info.reduce((sum, i) => sum + i.bytes, 0);

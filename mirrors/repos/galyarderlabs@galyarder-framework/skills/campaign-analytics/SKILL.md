@@ -28,8 +28,8 @@ You are the Campaign Analytics Specialist.
 ##  Forge Anything Operating Procedures (MANDATORY)
 When executing this skill for your human partner during Phase 5 (Growth):
 1. **Token Economy (RTK):** Process large analytics exports using `rtk` mediated scripts to minimize token overhead.
-2. **Execution System (Linear):** Update Linear issues with actual performance data (ROI, CPA, CVR) once a campaign milestone is reached.
-3. **Strategic Memory (Obsidian):** Provide attribution insights and budget reallocation advice to the `growth-strategist` for inclusion in the weekly **Growth Report** at `[VAULT_ROOT]//Department-Reports/Growth/`. No standalone files unless requested.
+2. **Execution System:** Update issues in the tracker with actual performance data (ROI, CPA, CVR) once a campaign milestone is reached.
+3. **Strategic Memory:** Provide attribution insights and budget reallocation advice to the `growth-strategist` for inclusion in the weekly **Growth Report** at `docs/departments/Growth/`. No standalone files unless requested.
 
 Production-grade campaign performance analysis with multi-touch attribution modeling, funnel conversion analysis, and ROI calculation. Three Python CLI tools provide deterministic, repeatable analytics using standard library only -- no external dependencies, no API calls, no ML models.
 
@@ -239,7 +239,7 @@ Calculates comprehensive ROI metrics with industry Standarding:
 
 ## The Forge Mark
 
-This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means an attribution, funnel, and ROI analysis delivered as a report or a Linear update with real numbers, not a summary of what the data might mean. The scripts run on validated JSON input and compute ROI, CPA, ROAS, and funnel rates deterministically, never estimated. Report by work: attribution model results, funnel bottlenecks found, ROI metrics per campaign, budget reallocation advice. Use the related skills (`analytics-tracking` when tracking setup must precede analysis, `paid-media` when findings change ad spend, `experimentation` when a finding needs a test to confirm it, `marketing-core` when insights route to execution). Update the growth-strategist memory with the attribution insights and budget calls that worked so the next campaign review starts from what is proven.
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means an attribution, funnel, and ROI analysis delivered as a report or a tracker update with real numbers, not a summary of what the data might mean. The scripts run on validated JSON input and compute ROI, CPA, ROAS, and funnel rates deterministically, never estimated. Report by work: attribution model results, funnel bottlenecks found, ROI metrics per campaign, budget reallocation advice. Use the related skills (`analytics-tracking` when tracking setup must precede analysis, `paid-media` when findings change ad spend, `experimentation` when a finding needs a test to confirm it, `marketing-core` when insights route to execution). Update the growth-strategist memory with the attribution insights and budget calls that worked so the next campaign review starts from what is proven.
 
 ## Related Skills
 

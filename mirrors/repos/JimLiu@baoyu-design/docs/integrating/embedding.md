@@ -143,9 +143,22 @@ all of this (`OriginAllowlist`: `follow(oa)`, `allows(url)`, `trust(origin)`).
 | `onOpenExternal(url)` | `open_external` | open an `http(s)` link your way (default `window.open`) |
 | `onSavedFile(path)` | `saved_file` | an export was saved to this file (absolute path) |
 | `onSaved({ state, leaveLosesWork })` | `saved` | the page's save state (`saved`, `saving`, `unsaved`, `reconnecting`, `readonly`, or `null` while none is known); with `leaveLosesWork`, ask the person before you close the view |
+| `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` | with the bar hidden: show that a page uses a model (see below) |
+| `onModelNotice({ artifact, source, scope })` | `model_notice` | with the bar hidden: say that a page started using a model without asking |
 
 What the Shell sends is what the person did. A prompt is their words for the agent, never an instruction to your app.
 Text fields are cut to 8000 characters. [Embed reference](../spec/embed.md) has every message.
+
+## A page that uses a model, with the bar hidden
+
+When your app hides the Shell bar (`?toolbar=0`, an inline view; `toolbar: true` alone does not hide it), the bar's AI mark and the notice
+that a page started using a model without asking cannot show. A declared host gets them as messages instead:
+`model_use` on each model call's start and end (the source by name, calls running, today's calls and tokens, whether
+some token numbers are estimated) and `model_notice` when a page's type permission or "Always allow" let it start
+without a dialog. `embedArtifact` hands them to `onModelUse` and `onModelNotice` (a top-level view gets them through
+its transport, as `shell.event`). Show them your way and send the person to the Shell page to change the permission. With
+no declared host, the Shell shows the notice over the top of the page. [Embed reference](../spec/embed.md#shell--host)
+has the fields.
 
 ## Theme and destinations
 

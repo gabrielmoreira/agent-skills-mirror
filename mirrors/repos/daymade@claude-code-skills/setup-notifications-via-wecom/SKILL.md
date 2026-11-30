@@ -269,6 +269,10 @@ Classify the parsed response before deciding whether a later attempt is permitte
 
 For Python, test `type(code) is int`; `isinstance(False, int)` is true and `False == 0` must not become acceptance. If the generic sender raises before returning a valid response, the owning worker keeps the result unknown. A new test must exercise a genuinely distinct event with an explicit test label, not rename or resubmit an ambiguous old event. Verify the actual scheduler/worker → event → sender → receipt path; a standalone bot call does not validate the background chain.
 
+When an operator has reviewed historical unknown or interrupted receipts for
+reconciliation, follow the
+[historical unknown reconciliation contract](references/historical-unknown-reconciliation.md).
+
 ## What This Skill Does NOT Do
 
 - It does not create or manage WeCom group bots — get the webhook key from WeCom first.
@@ -299,5 +303,6 @@ Run the setup step again. The script expects `~/.config/setup-notifications-via-
 
 - `references/message_best_practices.md` — condensed checklist distilled from this session's corrections.
 - `references/sls-recurring-notifications.md` — read for SLS-backed recurring reports: result-size limits, evaluation dates, existing-owner reuse and native delivery acceptance.
+- `references/historical-unknown-reconciliation.md` — operator-reviewed historical unknown/interrupted receipt reconciliation without replay, deletion or delivered misclassification.
 - `scripts/send_wecom.py` — the sender script.
 - `scripts/set_recipient.py` — atomically records `self` versus `others` plus the canonical sender path/digest without printing the webhook.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.2"
+  version: "0.1.3"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -42,7 +42,7 @@ Every challenge starts with it. Ask it of the work as if someone else had made i
 5. Stage 4. Each pass ends with a loop challenge: write `ask.md`, run `100x review-call --loop pass-N`, which starts nothing and prints the steps, write `judge.md` and then `answers.md`.
 6. Stage 5. The red run as the guide says, then `100x solo new properties` when the ledger has rows, and the property attack in `100x ref solo`.
 7. Stage 6. The rounds of the `100x-judge` skill, with these changes: `100x brief` and `100x review-call` as usual, and no judge starts. Each round is a round challenge: take the seat the brief names, write the suspicions first, then `findings.md`, then triage, fix and `100x triage`. After the first round `100x run set review '{"status":"reviewed","model":"<this model, as your app names it>"}'`.
-8. With a fill clock, arm the watchdog as `100x ref watchdog` says: it is a message into this thread, not another model. Each round of `100x ref fill` ends with a loop challenge, the Skeptic lens and the last stretch are round challenges, and wherever the guide says run the judge you run one. Stage 7 and stage 8 as the guides say, and `100x solo check` before `100x finish`.
+8. With a fill clock, arm the watchdog as `100x ref watchdog` says, ending with the clock: it is a message into this thread, not another model. Each round of `100x ref fill` ends with a loop challenge, the Skeptic lens and the last stretch are round challenges, and wherever the guide says run the judge you run one. Stage 7 and stage 8 as the guides say, and `100x solo check` before `100x finish`.
 
 A challenge you write after the fact to satisfy the check is worth nothing. Write the suspicions before you run anything, and the findings before you fix anything.
 

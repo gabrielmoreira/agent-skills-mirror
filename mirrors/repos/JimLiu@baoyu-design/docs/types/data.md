@@ -10,6 +10,7 @@
 
 - **Three transparent dataset kinds**:
   1. **Live MCP connector queries** (`kind: "call"`): Query databases, analytics, or SaaS tools configured in `~/.agents/open-artifact/connectors.json`—keeping metrics fresh automatically with configurable staleness/refresh policies.
+     The daemon runs these connectors once for the whole computer; a `page` artifact that declares `mcp` reaches the same ones, after the person allows it.
   2. **Attached files** (`kind: "file"`): Upload CSV, TSV, JSON, or text files (Excel workbooks imported via the page are converted cleanly to CSV sheets by the agent).
   3. **Live calculations & loaders** (`dash.calc`, `dash.loader`): Transform, join, and compute derived metrics in the browser.
 - **Built-in Sources panel**: Shows every reader where every number came from, its query/script, and how fresh it is.

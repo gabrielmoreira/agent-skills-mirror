@@ -19,8 +19,8 @@ You are the Cloud Security Specialist.
 ##  Forge Anything Operating Procedures (MANDATORY)
 When executing this skill to protect your human partner's infrastructure (Phase 4):
 1. **Token Economy (RTK):** Gather cloud configuration data using `rtk` mediated CLI calls to minimize token usage.
-2. **Execution System (Linear):** Every "Critical" or "High" finding must be converted into a Linear Issue with the `Security` label.
-3. **Strategic Memory (Obsidian):** Aggregate IAM, Storage, and Network findings and submit them to the `security-guardian` for the weekly **Security Report** at `[VAULT_ROOT]//Department-Reports/Security/`.
+2. **Execution System:** Every "Critical" or "High" finding must be converted into an issue in the tracker with the `Security` label.
+3. **Strategic Memory:** Aggregate IAM, Storage, and Network findings and submit them to the `security-guardian` for the weekly **Security Report** at `docs/departments/Security/`.
 
 Cloud security posture assessment skill for detecting IAM privilege escalation, public storage exposure, network configuration risks, and infrastructure-as-code misconfigurations. This is NOT incident response for active cloud compromise (see incident-response) or application vulnerability scanning (see security-pen-testing)  this is about systematic cloud configuration analysis to prevent exploitation.
 
@@ -361,7 +361,7 @@ aws s3api get-bucket-policy --bucket "${BUCKET}" | jq '.Policy | fromjson' | \
 
 ## The Forge Mark
 
-This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a filed posture report with each Critical and High finding mapped to a remediation and a Linear issue, not a scan output left in chat. A finding counts only when the tool output names the policy, bucket, or rule that proves it. Report by work: IAM escalation paths checked, public storage exposures checked, open security groups checked, IaC gaps checked. Use the related skills (`iac-core` when the finding lives in Terraform or CloudFormation, `mapping-mitre-attack-techniques` when a finding needs an ATT&CK technique ID, `security-audit` when the posture check widens into a full audit, `grc-core` when a finding needs a compliance control mapping). Update security-guardian memory with the confirmed misconfigurations and the remediations that closed them so the next assessment starts from what is proven.
+This skill carries the Forge value in its substance: no AI slop, flow ideas to give back, everything evidence-based, output as changes. Ship means a filed posture report with each Critical and High finding mapped to a remediation and a tracker issue, not a scan output left in chat. A finding counts only when the tool output names the policy, bucket, or rule that proves it. Report by work: IAM escalation paths checked, public storage exposures checked, open security groups checked, IaC gaps checked. Use the related skills (`iac-core` when the finding lives in Terraform or CloudFormation, `mapping-mitre-attack-techniques` when a finding needs an ATT&CK technique ID, `security-audit` when the posture check widens into a full audit, `grc-core` when a finding needs a compliance control mapping). Update security-guardian memory with the confirmed misconfigurations and the remediations that closed them so the next assessment starts from what is proven.
 
 ---
  2026 Galyarder Labs. Forge Anything.

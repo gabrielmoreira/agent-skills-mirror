@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `anbeime/skill` — 26 default patterns, 6 followed patterns, 3870 file(s) materialized.
+Mirror of `anbeime/skill` — 26 default patterns, 11 followed patterns, 3875 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `anbeime/skill` — 26 default patterns, 6 followed patterns, 3870 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 3870 |
+| Followed pats | 11 |
+| Files         | 3875 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,10 +52,15 @@ Mirror of `anbeime/skill` — 26 default patterns, 6 followed patterns, 3870 fil
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `README.md`
+- `CODE_OF_CONDUCT.md`
+- `CHANGELOG.md`
 - `CONTRIBUTING.md`
+- `SECURITY.md`
+- `FOUNDER.md`
 - `docs/specification.md`
 - `docs/best-practices.md`
 - `docs/quickstart.md`
+- `CONTRIBUTING_EN.md`
 - `tools/README.md`
 
 ## File Index
@@ -3928,12 +3933,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3862 | ✓ | [`skills/xiaohongshu-makeup/xiaohongshu-makeup/references/note_templates.md`](skills/xiaohongshu-makeup/xiaohongshu-makeup/references/note_templates.md) |
 | 3863 | ✓ | [`skills/xiaohongshu-makeup/xiaohongshu-makeup/references/tag_library.md`](skills/xiaohongshu-makeup/xiaohongshu-makeup/references/tag_library.md) |
 | 3864 | ✓ | [`skills/xiaohongshu-makeup/xiaohongshu-makeup/SKILL.md`](skills/xiaohongshu-makeup/xiaohongshu-makeup/SKILL.md) |
-| 3865 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 3866 | → | [`docs/best-practices.md`](docs/best-practices.md) |
-| 3867 | → | [`docs/quickstart.md`](docs/quickstart.md) |
-| 3868 | → | [`docs/specification.md`](docs/specification.md) |
-| 3869 | → | [`README.md`](README.md) |
-| 3870 | → | [`tools/README.md`](tools/README.md) |
+| 3865 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 3866 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 3867 | → | [`CONTRIBUTING_EN.md`](CONTRIBUTING_EN.md) |
+| 3868 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 3869 | → | [`docs/best-practices.md`](docs/best-practices.md) |
+| 3870 | → | [`docs/quickstart.md`](docs/quickstart.md) |
+| 3871 | → | [`docs/specification.md`](docs/specification.md) |
+| 3872 | → | [`FOUNDER.md`](FOUNDER.md) |
+| 3873 | → | [`README.md`](README.md) |
+| 3874 | → | [`SECURITY.md`](SECURITY.md) |
+| 3875 | → | [`tools/README.md`](tools/README.md) |
 
 ---
 

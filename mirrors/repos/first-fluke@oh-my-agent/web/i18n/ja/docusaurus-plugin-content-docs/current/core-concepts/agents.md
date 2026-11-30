@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **エージェントごとのモデルディスパッチ：** 各ロールのベンダー、モデル、推論強度は `.agents/oma-config.yaml`（または `.agents/oma-config.cue`。任意で `.local` オーバーレイを適用）から決まります。新規インストールのデフォルトである `model_preset: auto` では、`agents:` オーバーライドのないロールは現在のランタイムのネイティブエージェントとモデル設定に従います。`model_preset: free` では常に `oma agent spawn` 経由でディスパッチします。設定の詳細は[エージェント別モデル](../guide/per-agent-models.md)、実行中のマトリクスは [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) で確認できます。
+> **エージェントごとのモデルディスパッチ：** 各ロールのベンダー、モデル、推論強度は `.agents/oma-config.yaml`から決まります。新規インストールのデフォルトである `model_preset: auto` では、`agents:` オーバーライドのないロールは現在のランタイムのネイティブエージェントとモデル設定に従います。`model_preset: free` では常に `oma agent spawn` 経由でディスパッチします。設定の詳細は[エージェント別モデル](../guide/per-agent-models.md)、実行中のマトリクスは [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) で確認できます。
 
 ---
 
@@ -481,9 +481,9 @@ flowchart TD
 - バグは `.agents/results/bugs/` に記録する：`resources/debugging-checklist.md` の簡潔なレポート、または Complex や CRITICAL/HIGH のバグでは完全な `resources/bug-report-template.md`
 
 **使用するコードインテリジェンスツール（Gortex または Serena）：**
-- `find_symbol("functionName")` または Gortex のシンボルナビゲーション：関数を特定する
-- `find_referencing_symbols("Component")` または Gortex の影響分析：すべての使用箇所を調べる
-- `search_for_pattern("error pattern")` または Gortex の検索：類似の問題を探す
+- `s.lsp.find_symbol` または Gortex のシンボルナビゲーション：関数を特定する
+- `s.lsp.find_referencing_symbols` または Gortex の影響分析：すべての使用箇所を調べる
+- `s.fs.search_for_pattern` または Gortex の検索：類似の問題を探す
 
 ---
 

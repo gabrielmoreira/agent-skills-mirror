@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ashhart/TensorFold` — 26 default patterns, 40 followed patterns, 153 file(s) materialized.
+Mirror of `ashhart/TensorFold` — 26 default patterns, 41 followed patterns, 154 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 40 followed patterns, 15
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 40 |
-| Files         | 153 |
+| Followed pats | 41 |
+| Files         | 154 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,6 +63,7 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 40 followed patterns, 15
 - `docs/run-guide.md`
 - `docs/supported-models.md`
 - `docs/living-weights.md`
+- `docs/control-vectors.md`
 - `RUNBOOK.md`
 - `docs/web.md`
 - `app/README.md`
@@ -220,37 +221,38 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 120 | → | [`docs/chat.md`](docs/chat.md) |
 | 121 | → | [`docs/claude-code.md`](docs/claude-code.md) |
 | 122 | → | [`docs/community-benchmarks.md`](docs/community-benchmarks.md) |
-| 123 | → | [`docs/cortheon.md`](docs/cortheon.md) |
-| 124 | → | [`docs/credits.md`](docs/credits.md) |
-| 125 | → | [`docs/evaluating.md`](docs/evaluating.md) |
-| 126 | → | [`docs/glm-5.3-exlr8.md`](docs/glm-5.3-exlr8.md) |
-| 127 | → | [`docs/kernel-contract.md`](docs/kernel-contract.md) |
-| 128 | → | [`docs/known-issues.md`](docs/known-issues.md) |
-| 129 | → | [`docs/living-weights.md`](docs/living-weights.md) |
-| 130 | → | [`docs/memory-profiling.md`](docs/memory-profiling.md) |
-| 131 | → | [`docs/optimizing.md`](docs/optimizing.md) |
-| 132 | → | [`docs/recall.md`](docs/recall.md) |
-| 133 | → | [`docs/recipes/cuda.md`](docs/recipes/cuda.md) |
-| 134 | → | [`docs/recipes/flash-next-cuda.md`](docs/recipes/flash-next-cuda.md) |
-| 135 | → | [`docs/recipes/fluid-subgraph-residency.md`](docs/recipes/fluid-subgraph-residency.md) |
-| 136 | → | [`docs/recipes/glm-5.3-flash-cuda.md`](docs/recipes/glm-5.3-flash-cuda.md) |
-| 137 | → | [`docs/recipes/lfm2.5-24b-a2b.md`](docs/recipes/lfm2.5-24b-a2b.md) |
-| 138 | → | [`docs/recipes/moss-image-cuda.md`](docs/recipes/moss-image-cuda.md) |
-| 139 | → | [`docs/recipes/moss-image.md`](docs/recipes/moss-image.md) |
-| 140 | → | [`docs/recipes/nemotron-3.5-super-vl.md`](docs/recipes/nemotron-3.5-super-vl.md) |
-| 141 | → | [`docs/release-notes-1.0.0.md`](docs/release-notes-1.0.0.md) |
-| 142 | → | [`docs/run-guide.md`](docs/run-guide.md) |
-| 143 | → | [`docs/speech-controls.md`](docs/speech-controls.md) |
-| 144 | → | [`docs/speech-redraws.md`](docs/speech-redraws.md) |
-| 145 | → | [`docs/supported-models.md`](docs/supported-models.md) |
-| 146 | → | [`docs/web.md`](docs/web.md) |
-| 147 | → | [`docs/WINDOWS.md`](docs/WINDOWS.md) |
-| 148 | → | [`docs/zig-preview.md`](docs/zig-preview.md) |
-| 149 | → | [`packaging/README.md`](packaging/README.md) |
-| 150 | → | [`README.md`](README.md) |
-| 151 | → | [`RUNBOOK.md`](RUNBOOK.md) |
-| 152 | → | [`SECURITY.md`](SECURITY.md) |
-| 153 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 123 | → | [`docs/control-vectors.md`](docs/control-vectors.md) |
+| 124 | → | [`docs/cortheon.md`](docs/cortheon.md) |
+| 125 | → | [`docs/credits.md`](docs/credits.md) |
+| 126 | → | [`docs/evaluating.md`](docs/evaluating.md) |
+| 127 | → | [`docs/glm-5.3-exlr8.md`](docs/glm-5.3-exlr8.md) |
+| 128 | → | [`docs/kernel-contract.md`](docs/kernel-contract.md) |
+| 129 | → | [`docs/known-issues.md`](docs/known-issues.md) |
+| 130 | → | [`docs/living-weights.md`](docs/living-weights.md) |
+| 131 | → | [`docs/memory-profiling.md`](docs/memory-profiling.md) |
+| 132 | → | [`docs/optimizing.md`](docs/optimizing.md) |
+| 133 | → | [`docs/recall.md`](docs/recall.md) |
+| 134 | → | [`docs/recipes/cuda.md`](docs/recipes/cuda.md) |
+| 135 | → | [`docs/recipes/flash-next-cuda.md`](docs/recipes/flash-next-cuda.md) |
+| 136 | → | [`docs/recipes/fluid-subgraph-residency.md`](docs/recipes/fluid-subgraph-residency.md) |
+| 137 | → | [`docs/recipes/glm-5.3-flash-cuda.md`](docs/recipes/glm-5.3-flash-cuda.md) |
+| 138 | → | [`docs/recipes/lfm2.5-24b-a2b.md`](docs/recipes/lfm2.5-24b-a2b.md) |
+| 139 | → | [`docs/recipes/moss-image-cuda.md`](docs/recipes/moss-image-cuda.md) |
+| 140 | → | [`docs/recipes/moss-image.md`](docs/recipes/moss-image.md) |
+| 141 | → | [`docs/recipes/nemotron-3.5-super-vl.md`](docs/recipes/nemotron-3.5-super-vl.md) |
+| 142 | → | [`docs/release-notes-1.0.0.md`](docs/release-notes-1.0.0.md) |
+| 143 | → | [`docs/run-guide.md`](docs/run-guide.md) |
+| 144 | → | [`docs/speech-controls.md`](docs/speech-controls.md) |
+| 145 | → | [`docs/speech-redraws.md`](docs/speech-redraws.md) |
+| 146 | → | [`docs/supported-models.md`](docs/supported-models.md) |
+| 147 | → | [`docs/web.md`](docs/web.md) |
+| 148 | → | [`docs/WINDOWS.md`](docs/WINDOWS.md) |
+| 149 | → | [`docs/zig-preview.md`](docs/zig-preview.md) |
+| 150 | → | [`packaging/README.md`](packaging/README.md) |
+| 151 | → | [`README.md`](README.md) |
+| 152 | → | [`RUNBOOK.md`](RUNBOOK.md) |
+| 153 | → | [`SECURITY.md`](SECURITY.md) |
+| 154 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
 
 ---
 

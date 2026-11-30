@@ -21,8 +21,8 @@ Production-grade Playwright testing toolkit adapted for the Forge Anything Digit
 ##  Forge Anything Operating Procedures (MANDATORY)
 When operating this skill for your human partner within the Forge Anything, you MUST adhere to these rules:
 1. **Token Economy (RTK):** Prefix test execution commands with `rtk` (e.g., `rtk npx playwright test`) to minimize token consumption.
-2. **Execution System (Linear):** Every test failure or flakiness MUST be documented as a comment or issue in the active Linear ticket.
-3. **Strategic Memory (Obsidian):** After a major test suite execution, submit a summary to `super-architect` or `elite-developer` for inclusion in the weekly **Engineering Report** at `[VAULT_ROOT]//Department-Reports/Engineering/`.
+2. **Execution System:** Every test failure or flakiness MUST be documented as a comment or issue in the active issue tracker ticket.
+3. **Strategic Memory:** After a major test suite execution, submit a summary to `super-architect` or `elite-developer` for inclusion in the weekly **Engineering Report** at `docs/departments/Engineering/`.
 
 ---
 

@@ -47,12 +47,14 @@ This file is the spec. When code and spec disagree, fix one of them in the same 
 const worker = compiler.worker(require.resolve("./worker"));
 
 await worker.run("minify", options);
+await worker.run({ method: "minify", args: [options] });
 ```
 
 | Member                                  | Behavior                                                                                                                                                  |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `compiler.worker(workerPath, options?)` | Absolute path or `file:` URL, required. Returns the facade; without `experiments.threads` or `worker_threads`, its calls run directly on the main thread. |
-| `worker.run(method, ...args)`           | One call.                                                                                                                                                 |
+| `worker.run(method, ...args)`           | Quick call; keeps the existing main API shape and has no per-call options.                                                                                |
+| `worker.run(task, options?)`            | Task call; `task` is `{ method, args }`, `options` is reserved and must be empty for now. Use this mode for per-call controls.                            |
 
 `options.numWorkers` asks for threads without `experiments.threads`, for work that ran on `jest-worker` before, such as minification:
 
@@ -61,7 +63,7 @@ const worker = compiler.worker(require.resolve("./minify"), {
 	numWorkers: os.availableParallelism() - 1
 });
 
-await worker.run("minify", options);
+await worker.run({ method: "minify", args: [options] });
 ```
 
 | `experiments.threads` | `numWorkers`   | Calls run on                                                      |
@@ -75,6 +77,18 @@ Without `worker_threads`, every call runs on the main thread. A compiler can hol
 No `bind`, no `end`, no `warmup`, no `release`, no handles, no shared references: webpack owns the threads, so a plugin only runs calls. The pool's own `warmup()` and `release()` stay internal.
 
 Coming from jest-worker: `numWorkers` and `threads.max` are its `numWorkers`. The facade has no `end()`: `compiler.close()` is what ends the pool.
+
+`options.computeWorkerKey(method, ...args)`, as in jest-worker, keeps state a module holds between calls warm (a TypeScript program, a lint cache): calls that return the same key run on the thread that ran the first of them, waiting for it when it is busy, and a thread holding a key is not replaced for another module's calls. The binding ends when the thread exits; the next call with the key binds to whichever thread takes it. A call returning `null` or `undefined` goes to any thread. A facade made with `computeWorkerKey` is not shared with other callers of the module.
+
+The rest of jest-worker's options have no counterpart, on purpose:
+
+| jest-worker                                    | Here                                                                                                                             |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `setupArgs`                                    | A module is loaded once per thread and stays cached: keep setup in module scope, keyed by the options it needs.                  |
+| `maxRetries`                                   | Pool and per-call option (default 3), then the main thread. Not a webpack option.                                                |
+| `idleMemoryLimit`                              | Not needed: over 10 watch rebuilds a warm thread stayed at 112–231 MB without growing; idle threads are released between builds. |
+| `enableWorkerThreads: false` (child processes) | Threads only. Code that can crash natively belongs on the main thread.                                                           |
+| `resourceLimits`, `forkOptions`                | Node's own flags.                                                                                                                |
 
 New `options` fields reuse the `jest-worker` or `thread-loader` name for the same purpose; pool-wide settings stay in `experiments.threads`.
 
@@ -119,11 +133,10 @@ class MinifyPlugin {
 					);
 					await Promise.all(
 						names.map(async (name) => {
-							const code = await worker.run(
-								"minify",
-								assets[name].source().toString(),
-								{ compress: true }
-							);
+							const code = await worker.run({
+								method: "minify",
+								args: [assets[name].source().toString(), { compress: true }]
+							});
 							compilation.updateAsset(name, new RawSource(code));
 						})
 					);
@@ -153,6 +166,7 @@ Reuse:
 ## Worker module contract
 
 A target module is CommonJS. Each export called through the pool has the shape `(...args) => result | Promise<result>`.
+An export named `then` is an ordinary method; loading or preloading the module does not call it.
 
 - Arguments and results cross by structured clone: no functions, no class prototypes, no symbols.
 - Each thread caches the module with `require`. Module-level caches may exist, but a result must not depend on which calls ran before it.
@@ -160,6 +174,7 @@ A target module is CommonJS. Each export called through the pool has the shape `
 - A call whose arguments cannot be cloned rejects with `WorkerJobCloneError` before its thread runs.
 - Any call may run on any thread.
 - Errors cross as `[constructorName, message, stack, fields?]`; the constructor name is rebuilt into a built-in `Error` subclass where possible, and `error.type` keeps the constructor name. Own enumerable fields are copied when they survive structured clone; a prototype `name` such as a `DOMException`'s `AbortError` is not preserved, matching jest-worker.
+- An extra enumerable field whose getter throws is omitted; other readable fields are preserved.
 
 ## Protocol
 
@@ -198,7 +213,7 @@ Ordering rules:
 - At `max`, a loader job goes to the thread with the fewest running loader jobs, up to its `parallelJobs`. These two loader-aware hooks (`blocked` and `parallelJobs`) are the deliberate price of one queue: split queues would lose the deterministic order above.
 - A queued plain call keeps the head of the queue: when every thread is busy, later loader jobs wait even if a thread still has loader capacity. This is head-of-line blocking; one FIFO queue trades loader throughput for strict call order.
 - When a call settles, its thread goes idle and dispatch continues.
-- On exit, the thread is removed and the next queued call spawns a replacement. A thread that exits (out of memory, `process.exit`) must not fail the build, so its in-flight calls go back to the end of the queue, up to `maxRetries` times each (default 3). The policy travels with each call (`runJob` options, else the pool's), so compilers sharing the pool keep their own `threads.maxRetries`. After that the call runs inline on the main thread, and the call's `onFallback` receives `Worker <id> exited with code <code> during <method>`; the compiler that made the call logs it as an infrastructure error. A main-thread call that settles after its thread exited leaves the retried call's `blocked` count alone. While the pool ends, the call rejects with that error instead. A call that throws is not retried: it settled. A native crash (a segfault) is a signal to the whole process, so no thread contains it; code that can crash that way belongs on the main thread.
+- On exit, the thread is removed and the next queued call spawns a replacement. A thread that exits (out of memory, `process.exit`) must not fail the build, so its in-flight calls go back to the end of the queue, up to `maxRetries` times each (default 3). The policy travels with each call (`runJob` options, else the pool's), so a plugin can ask for its own count. It is not a webpack option: the default suits a build, and a plugin knows better than a config what its calls can afford. After that the call runs inline on the main thread, and the call's `onFallback` receives `Worker <id> exited with code <code> during <method>`; the compiler that made the call logs it as an infrastructure error. A main-thread call that settles after its thread exited leaves the retried call's `blocked` count alone. While the pool ends, the call rejects with that error instead. A call that throws is not retried: it settled. A native crash (a segfault) is a signal to the whole process, so no thread contains it; code that can crash that way belongs on the main thread.
 - A synchronous `postMessage` failure rejects that call; the thread stays usable.
 
 ## Lifecycle
@@ -237,17 +252,16 @@ module.exports = {
 };
 ```
 
-| Value             | Effect                                                                     |
-| ----------------- | -------------------------------------------------------------------------- |
-| `false` (default) | Every call runs directly on the main thread.                               |
-| `true`            | `{ max: cores - 1 }`.                                                      |
-| `max: n`          | `min(floor(n), cores - 1)`; `0` runs every call inline.                    |
-| `maxRetries: n`   | Retries of a call whose thread exited, then the main thread (default `3`). |
+| Value             | Effect                                                  |
+| ----------------- | ------------------------------------------------------- |
+| `false` (default) | Every call runs directly on the main thread.            |
+| `true`            | `{ max: cores - 1 }`.                                   |
+| `max: n`          | `min(floor(n), cores - 1)`; `0` runs every call inline. |
 
 `cores` is `os.availableParallelism()` when available (Node 18.14+), else `os.cpus().length`, and `1` when `os.cpus()` returns nothing; the result is clamped to at least 0. This is how minimizer-webpack-plugin counts its `parallel` workers, so `max` never exceeds the cores either. Plain calls keep an idle thread for 30 seconds; RPC jobs use the pool's `loaderPoolTimeout` (500 ms). When `worker_threads` is unavailable, the compiler emits a warning on each compilation and `compiler.worker()` calls run directly on the main thread.
 
 ## First consumer
 
-`minimizer-webpack-plugin` today builds a `jest-worker` pool per compilation. With the pool it binds `dist/minify.js` once per compiler, calls `run("minify", options)` or `run("transform", serialized)`, and warms up only the threads its asset count needs. That change lands in the plugin's repository; webpack only exposes `compiler.worker`.
+`minimizer-webpack-plugin` today builds a `jest-worker` pool per compilation. With the pool it binds `dist/minify.js` once per compiler, calls `run({ method: "minify", args: [options] })` or `run({ method: "transform", args: [serialized] })`, and warms up only the threads its asset count needs. That change lands in the plugin's repository; webpack only exposes `compiler.worker`.
 
 Source maps were measured and rejected for the farm: shipping an asset's `Source` tree to a thread costs more on the main thread than composing its map in place. Work fits the pool when its compute per byte of input is high.

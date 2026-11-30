@@ -12,7 +12,7 @@ plain folders on disk.
 | --- | --- |
 | `artifact-types/<type>/` | Self-contained type skills (`SKILL.md`, `reference/`, `artifact-type.json`, built `scripts/`). |
 | `skills/open-artifact/` | Unified `/open-artifact <type>` skill + vendored daemon. |
-| `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
+| `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
 | `crates/` | Rust crates compiled to WebAssembly (`packages/wasm-*/generated/` is committed). |
 | `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `zcode`, `dsh`, `pi`, `omp`, `hermes`, `chatgpt`). |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. |
@@ -32,7 +32,7 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/
 npm run typecheck              # TypeScript check across the workspace
 npm test                       # Unit tests (node --test)
 npm run check                  # typecheck + unit tests
-npm run e2e                    # Full E2E suite (supports: --only <suite>, --no-browser)
+npm run e2e                    # Full E2E suite (supports: --only <suite>, --no-browser, --concurrency <n>)
 npm run test:sea               # Build and test the single executable (official Node 25.5+; not in npm test)
 open-artifact doctor --harness <name> [--session <id>]   # Check a setup; with --session, an app's conformance run
 node scripts/build-wasm.mjs    # Only needed when modifying Rust crates in crates/
@@ -44,8 +44,9 @@ cd apps/desktop && npm run package:release      # Developer ID signed, notarized
 
 Node.js **22.18+** is required.
 
-The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 for every
-pull request and every push to `main`; it does not run `npm run e2e`.
+The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 22.18 and
+Node 24 (the oldest `engines` allows, and the release workflows' version) for every pull request and every push to
+`main`; it does not run `npm run e2e`.
 
 ## Documentation sync rule (mandatory)
 

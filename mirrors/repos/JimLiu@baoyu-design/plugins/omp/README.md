@@ -43,6 +43,23 @@ To try it for one run without installing it, use `omp -e ./plugins/omp`. Upgrade
 OMP has no page view of its own: `Artifact {action: "open"}` opens the page in the computer's browser, and the agent
 gives you its `view_url` too.
 
+## Pages that ask a model
+
+A page can ask a model for text (`sample`). When you pick OMP as the page's model source, OMP answers with its own
+models and the keys or logins it already has: nothing new to set up. You are asked before a page can use a model at
+all, and the Shell shows how much each artifact has used. When OMP's key or login is missing or rejected, the page
+tells you to sign in to OMP again; when its text does not fit the model's context, it says so.
+
+The request goes straight to the model, outside the session: it is not added to the conversation, no provider-side
+thread is kept, and OMP runs none of its own tools for it (a page's tools run in the page). A page's fast tier uses
+your `smol` role, its most capable tier your `slow` role, and its default tier your `default` role (else the session's
+model); "the model you use" is the session's. Limits:
+
+- The tiers offered are the roles your settings name when OMP connects to Open Artifact.
+- Images only when the session's model reads them, as of that moment; a role's model that does not read them refuses
+  them.
+- An OMP without `ctx.models` and `ctx.modelRegistry` does not offer this.
+
 ## Where artifacts go
 
 New artifacts go under your own Open Artifact folder, one folder per project: `~/OpenArtifact/<project>/<slug>`. OMP

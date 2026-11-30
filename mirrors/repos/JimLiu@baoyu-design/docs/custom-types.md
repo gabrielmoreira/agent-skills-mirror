@@ -80,7 +80,7 @@ open-artifact types from ./saved-page/index.html --id cite-check --scope project
 
 - The page's own copy of the frame runtime is removed; Open Artifact serves its own.
 - When the page declares no capabilities, the ones its code calls are declared for it. The answer lists them as
-  `capabilities.inferred`, with `stubbed` (`mcp`, `sample`, `tts` and `paste` answer only with an error here) and
+  `capabilities.inferred`, with `stubbed` (`tts` and `paste` answer only with an error here) and
   `unknown` (names Open Artifact does not have, such as a network permission; list the sites in
   `openArtifact.network` instead).
 - `artifact-type.json` takes its name, description and icon from `metadata.json`, one line each and cut to length;
@@ -106,7 +106,7 @@ open-artifact types check ./path/to/folder --for-share
 It lists errors (the type will not work) and warnings (it may not do what was meant), and exits with 1 on errors:
 an invalid id, a manifest that does not parse, a declaration that is not plain data (or uses `let`/`const`), an
 unknown capability name, a `SKILL.md` without its front matter, an id that clashes with a built-in type. Stubbed
-capabilities (`mcp`, `sample`, `tts`, `paste`) are warnings: they only answer with an error on this computer.
+capabilities (`tts`, `paste`) are warnings: they only answer with an error on this computer.
 `--for-share` adds the rules for a type you mean to give to others: `slug`, `uid`, `name`, `version` and
 `description` set; no `entry` that starts a program or points at a URL; no symbolic links or dotfiles; at most 2000
 files, 16 MiB a file and 64 MiB in all.

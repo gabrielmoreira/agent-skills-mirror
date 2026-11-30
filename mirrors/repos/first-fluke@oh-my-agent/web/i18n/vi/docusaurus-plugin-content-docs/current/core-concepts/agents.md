@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Điều phối model theo agent:** vendor, model và mức effort của mỗi vai trò lấy từ `.agents/oma-config.yaml` (hoặc `.agents/oma-config.cue`, kèm lớp phủ `.local` tùy chọn). Với `model_preset: auto`, mặc định cho các bản cài mới, các vai trò không có ghi đè `agents:` sẽ theo thiết lập agent và model native của runtime hiện tại; `model_preset: free` luôn điều phối qua `oma agent spawn`. Xem [Model theo agent](../guide/per-agent-models.md) để biết chi tiết cấu hình và dùng [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) để kiểm tra ma trận đang hoạt động.
+> **Điều phối model theo agent:** vendor, model và mức effort của mỗi vai trò lấy từ `.agents/oma-config.yaml`. Với `model_preset: auto`, mặc định cho các bản cài mới, các vai trò không có ghi đè `agents:` sẽ theo thiết lập agent và model native của runtime hiện tại; `model_preset: free` luôn điều phối qua `oma agent spawn`. Xem [Model theo agent](../guide/per-agent-models.md) để biết chi tiết cấu hình và dùng [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) để kiểm tra ma trận đang hoạt động.
 
 ---
 
@@ -481,9 +481,9 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 - Ghi lại lỗi trong `.agents/results/bugs/`: báo cáo rút gọn trong `resources/debugging-checklist.md`, hoặc `resources/bug-report-template.md` đầy đủ cho lỗi Complex hoặc CRITICAL/HIGH
 
 **Công cụ code intelligence (Gortex hoặc Serena) sử dụng:**
-- `find_symbol("functionName")` hoặc điều hướng symbol bằng Gortex: định vị hàm
-- `find_referencing_symbols("Component")` hoặc phân tích tác động bằng Gortex: tìm tất cả nơi sử dụng
-- `search_for_pattern("error pattern")` hoặc tìm kiếm bằng Gortex: tìm các vấn đề tương tự
+- `s.lsp.find_symbol` hoặc điều hướng symbol bằng Gortex: định vị hàm
+- `s.lsp.find_referencing_symbols` hoặc phân tích tác động bằng Gortex: tìm tất cả nơi sử dụng
+- `s.fs.search_for_pattern` hoặc tìm kiếm bằng Gortex: tìm các vấn đề tương tự
 
 ---
 

@@ -23,7 +23,7 @@ delegates, `Task`, `decimal`, `ulong`, `char`, `object` and `dynamic` stay in C#
   `System.DivideByZeroException`: return `Err`, never panic.
 - **Strings**: C# indexes UTF-16 code units (`"😀".Length` is 2; `Substring`, `IndexOf`). A string
   can hold a lone surrogate; it crosses as `{"$utf16": [...]}` and a `String` parameter refuses it.
-  List such cases in `known-diffs.jsonl` with that reason rather than mapping them to U+FFFD.
+  With the user's yes (step 3), list such cases in `known-diffs.jsonl` with that reason rather than mapping them to U+FFFD. Do not add them to get a green `diff` on your own.
 - **Collections**: `Dictionary` and `HashSet` iterate in hash order, and a `HashSet` crosses as an
   array in that order: sort before output. LINQ queries run lazily: port the materialized result.
 - **Classes**: a project record or class crosses as `serde_json::Value` when it is public, has no

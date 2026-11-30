@@ -51,17 +51,17 @@
   <a href="./docs/es/README.md"><img alt="Español README" src="https://img.shields.io/badge/Español-d9d9d9"></a>
 </p>
 
-### 💡 AIPOCH Open-Science v1.3.5 updates
+### 💡 AIPOCH Open-Science v1.4.0 updates
 
-_November 24, 2026_
+_November 29, 2026_
 
-- **Smaller macOS updates**: In-app updates now download signed deltas instead of full installers, so most updates transfer a fraction of the bytes.
-- **Read literature without losing your place**: Figures and tables preview from in-text references, and selected passages translate in place in the PDF reader.
-- **More ways to connect models**: Cloud gateways (Cloudflare AI Gateway, AWS Bedrock Runtime, Microsoft Foundry, Vectrust) and local presets (Ollama, LM Studio, llama.cpp, vLLM) join the provider catalog.
-- **A lighter, steadier app**: Transcript history and Notebook figures load on demand, and Notebook memory admission rechecks before continuing work.
-- **Better recovery**: Session resume survives unavailable providers, and PDF translation preserves native layout more faithfully.
+- **A refreshed first-run setup**: New installations open with a welcome animation, then guide you through connecting a provider and optional advanced setup to a ready-to-explore confirmation.
+- **Find sessions faster**: The session sidebar gains collapse/expand all, last-updated or title sorting, and title search across long projects.
+- **A faster, more capable PDF reader**: Search the text you selected with Cmd/Ctrl+F — even across line breaks — with faster dense-page rendering and figures plus model management over remote web access.
+- **Shared model destinations for Notebooks**: A saved custom provider with a remote HTTP base URL can now grant Notebook code access to the same destination, with a plaintext warning and explicit revocation.
+- **Steadier sessions and updates**: Notebooks recover while prior cleanup is pending, discovered Anthropic models report context windows again, and update toasts stay clear of the Windows title bar.
 
-[View the full v1.3.5 release notes](https://github.com/aipoch/open-science/releases/tag/v1.3.5)
+[View the full v1.4.0 release notes](https://github.com/aipoch/open-science/releases/tag/v1.4.0)
 
 <a id="share-your-research"></a>
 
@@ -125,24 +125,11 @@ Windows reinstalls preserve research data. For a full cleanup, see the [data res
 
 ### 2. Complete first-time setup
 
-Follow the setup wizard: **Environment → Data location → Agent runtime → Model provider → Notebook runtime**.
-
-Complete the required environment and agent-runtime checks and test your model connection. Python/R Notebook setup is optional; Notebook and data-location settings can be changed later.
+On first launch, follow the wizard to connect your model provider. Use the optional advanced setup to choose where to store your data or configure the agent or Notebook. Confirm the setup to start using the app.
 
 After setup, open **System** settings to change appearance or notifications. In **General**, you can find diagnostics, command-line tools, and the guide to manual installation and updates.
 
 The former Model settings tab is now **Local capabilities**, covering PDF extraction, OCR language packs, and research narration. Local narration requires a locally installed voice model.
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/readme/onboarding-environment.jpg" alt="Automatic first-run environment checks in AIPOCH Open-Science"></td>
-    <td width="50%"><img src="docs/images/readme/onboarding-model-provider.jpg" alt="First-run model provider configuration in AIPOCH Open-Science"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Host compatibility, storage, and network checks</sub></td>
-    <td align="center"><sub>Provider, API Key, endpoint, and model validation</sub></td>
-  </tr>
-</table>
 
 ### 3. Start a research project
 

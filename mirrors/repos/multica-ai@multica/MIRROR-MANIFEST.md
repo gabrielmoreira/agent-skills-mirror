@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `multica-ai/multica` — 26 default patterns, 13 followed patterns, 41 file(s) materialized.
+Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 44 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `multica-ai/multica` — 26 default patterns, 13 followed patterns, 41
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 13 |
-| Files         | 41 |
+| Followed pats | 15 |
+| Files         | 44 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,10 +60,12 @@ Mirror of `multica-ai/multica` — 26 default patterns, 13 followed patterns, 41
 - `SELF_HOSTING.md`
 - `README.zh.md`
 - `README.ja.md`
+- `README.pt-BR.md`
 - `CLI_AND_DAEMON.md`
 - `apps/mobile/README.md`
 - `VISION.zh.md`
 - `SELF_HOSTING_ADVANCED.md`
+- `docs/agent-secret-encryption.md`
 
 ## File Index
 
@@ -92,26 +94,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | ✓ | [`server/cmd/backfill_issue_last_activity/README.md`](server/cmd/backfill_issue_last_activity/README.md) |
 | 20 | ✓ | [`server/cmd/migrate/README.md`](server/cmd/migrate/README.md) |
 | 21 | ✓ | [`server/cmd/qoder-runtime/README.md`](server/cmd/qoder-runtime/README.md) |
-| 22 | ✓ | [`server/ee/README.md`](server/ee/README.md) |
-| 23 | ✓ | [`server/internal/entitlement/README.md`](server/internal/entitlement/README.md) |
-| 24 | ✓ | [`server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md`](server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md) |
-| 25 | ✓ | [`server/internal/service/builtin_skills/multica-onboarding/SKILL.md`](server/internal/service/builtin_skills/multica-onboarding/SKILL.md) |
-| 26 | ✓ | [`server/internal/service/builtin_skills/multica-platform/SKILL.md`](server/internal/service/builtin_skills/multica-platform/SKILL.md) |
-| 27 | ✓ | [`server/pkg/composio/README.md`](server/pkg/composio/README.md) |
-| 28 | ✓ | [`server/pkg/publicapi/v1/README.md`](server/pkg/publicapi/v1/README.md) |
-| 29 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 30 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
-| 31 | → | [`apps/mobile/README.md`](apps/mobile/README.md) |
-| 32 | → | [`CLI_AND_DAEMON.md`](CLI_AND_DAEMON.md) |
-| 33 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 34 | → | [`README.ja.md`](README.ja.md) |
-| 35 | → | [`README.md`](README.md) |
-| 36 | → | [`README.zh.md`](README.zh.md) |
-| 37 | → | [`SECURITY.md`](SECURITY.md) |
-| 38 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
-| 39 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
-| 40 | → | [`VISION.md`](VISION.md) |
-| 41 | → | [`VISION.zh.md`](VISION.zh.md) |
+| 22 | ✓ | [`server/cmd/rekey_secrets/README.md`](server/cmd/rekey_secrets/README.md) |
+| 23 | ✓ | [`server/ee/README.md`](server/ee/README.md) |
+| 24 | ✓ | [`server/internal/entitlement/README.md`](server/internal/entitlement/README.md) |
+| 25 | ✓ | [`server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md`](server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md) |
+| 26 | ✓ | [`server/internal/service/builtin_skills/multica-onboarding/SKILL.md`](server/internal/service/builtin_skills/multica-onboarding/SKILL.md) |
+| 27 | ✓ | [`server/internal/service/builtin_skills/multica-platform/SKILL.md`](server/internal/service/builtin_skills/multica-platform/SKILL.md) |
+| 28 | ✓ | [`server/pkg/composio/README.md`](server/pkg/composio/README.md) |
+| 29 | ✓ | [`server/pkg/publicapi/v1/README.md`](server/pkg/publicapi/v1/README.md) |
+| 30 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 31 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
+| 32 | → | [`apps/mobile/README.md`](apps/mobile/README.md) |
+| 33 | → | [`CLI_AND_DAEMON.md`](CLI_AND_DAEMON.md) |
+| 34 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 35 | → | [`docs/agent-secret-encryption.md`](docs/agent-secret-encryption.md) |
+| 36 | → | [`README.ja.md`](README.ja.md) |
+| 37 | → | [`README.md`](README.md) |
+| 38 | → | [`README.pt-BR.md`](README.pt-BR.md) |
+| 39 | → | [`README.zh.md`](README.zh.md) |
+| 40 | → | [`SECURITY.md`](SECURITY.md) |
+| 41 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
+| 42 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
+| 43 | → | [`VISION.md`](VISION.md) |
+| 44 | → | [`VISION.zh.md`](VISION.zh.md) |
 
 ---
 

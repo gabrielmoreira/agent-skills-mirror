@@ -16,7 +16,7 @@ Poniższe drzewo szczegółowo pokazuje współdzielone zasoby i przykładowe um
 ```text
 your-project/
 ├── .agents/                          ← Single Source of Truth (SSOT)
-│   ├── oma-config.cue / .yaml    ← Language, model_preset, providers, agent overrides
+│   ├── oma-config.yaml           ← Language, model_preset, providers, agent overrides
 │   │
 │   ├── skills/
 │   │   ├── _shared/                  ← Resources used by ALL agents
@@ -247,7 +247,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena MCP (only created if Serena is used)
+└── .serena/                           ← Optional: Serena project configuration and cache
     └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
         │                                 project_purpose.md, ...); legacy coordination
         │                                 fallback for older projects
@@ -260,7 +260,7 @@ your-project/
 
 To główny katalog. Znajduje się tu wszystko, czego potrzebują agenci. Jest to jedyny katalog, który ma znaczenie dla zachowania agentów. Wszystkie pozostałe katalogi są z niego wyprowadzane.
 
-### oma-config.cue i oma-config.yaml {#oma-configcue-and-oma-configyaml}
+### oma-config.yaml {#oma-configcue-and-oma-configyaml}
 
 **`oma-config.yaml`**: centralny plik konfiguracji zawierający:
 - `language`: kod języka odpowiedzi (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
@@ -275,7 +275,7 @@ To główny katalog. Znajduje się tu wszystko, czego potrzebują agenci. Jest t
 - `models`: opcjonalne slugi modeli zdefiniowane przez użytkownika
 - `custom_presets`: opcjonalne presety użytkownika z opcjonalnym `extends:`
 
-Ta lista obejmuje najczęściej używane klucze. Obsługiwane klucze, ich typy i wartości domyślne opisuje [referencja konfiguracji](../guide/configuration-reference.md), a sposób łączenia plików `.cue`, `.yaml` i lokalnych nakładek — [semantyka oma-config](../guide/oma-config-semantics.md).
+Ta lista obejmuje najczęściej używane klucze. Obsługiwane klucze, ich typy i wartości domyślne opisuje [referencja konfiguracji](../guide/configuration-reference.md), a sposób łączenia plików `.yaml` i lokalnych nakładek — [semantyka oma-config](../guide/oma-config-semantics.md).
 
 ### skills/ {#skills}
 
@@ -332,7 +332,6 @@ Konfiguracja serwerów MCP zawierająca:
 - definicje serwerów (Serena itd.)
 - konfigurację pamięci: `memoryConfig.provider`, `memoryConfig.basePath`, `memoryConfig.tools` (nazwy narzędzi odczytu/zapisu/edycji)
 
-
 ---
 
 ## .claude/: integracja z IDE {#.claude-ide-integration}
@@ -387,7 +386,7 @@ Katalog `hooks/` dostawcy zawiera **wyłącznie pliki, które coś z tego katalo
 
 **`scm-guard.ts`**: czysty handler (`run()`) dla `PreToolUse` (narzędzia Bash/powłoki), który odmawia `git add` plików prawdopodobnie zawierających sekrety. Wymusza `forbidden_patterns` pomniejszone o `allowed_exceptions` z `.agents/skills/oma-scm/config/commit-config.yaml` (domyślne wartości wbudowane, gdy konfiguracja nie istnieje). W łańcuchu dla claude, codex, cursor, grok, kimi, kiro i qwen działa przed `test-filter`, a także w mostku opencode (`tool.execute.before` rzuca wyjątek blokujący) i w mostku pi (`tool_call` zwraca `{ block: true, reason }`); polecenie z prefiksem `OMA_SCM_ALLOW_SECRETS=1` omija strażnika po jawnym zatwierdzeniu użytkownika. Szerokie stagingowanie (`git add -A` / `git add .`) celowo nie jest blokowane — ta reguła zależy od zgody użytkownika, której hook nie może obserwować.
 
-**`code-intelligence-guard.ts`**: czysty handler (`run()`) dla `PreToolUse`, który mechanicznie wymusza regułę „Code Search”. Dopóki rozstrzygnięta wartość `providers.code_intelligence` to `serena` (lub `gortex`), a `providers.code_intelligence_guard` nie jest `off`, odmawia użycia natywnych narzędzi wyszukiwania (`Grep`, `Glob` w Claude Code) oraz poleceń powłoki, których początkowy program to rekurencyjne wyszukiwanie kodu (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), a uzasadnienie odmowy wskazuje zamiast nich narzędzie dostawcy (`search_for_pattern`, `find_file`, `find_symbol`). Nierekurencyjny `grep` (filtry potokowe, pojedyncze pliki), `find` bez predykatu nazwy oraz odczyty nigdy nie są blokowane. Zarejestrowany tuż po `scm-guard` dla claude, codex, cursor, grok, kimi, kiro i qwen; instalator scala matchery łańcucha, więc wpis `PreToolUse` dla Claude przyjmuje postać `Bash|Grep|Glob`. Polecenie powłoki zawierające `OMA_CI_ALLOW_NATIVE=1` nadal omija strażnika, ale tylko jako furtka operatora dla wyszukiwań zasobów spoza projektu lub ignorowanych ścieżek, których strażnik nie rozpoznał. Uzasadnienie odmowy nie wymienia tego prefiksu, a sam prefiks nie jest rozwiązaniem zapasowym dla kodu źródłowego projektu.
+**`code-intelligence-guard.ts`**: czysty handler (`run()`) dla `PreToolUse`, który mechanicznie wymusza regułę „Code Search”. Dopóki rozstrzygnięta wartość `providers.code_intelligence` to `serena` (lub `gortex`), a `providers.code_intelligence_guard` nie jest `off`, odmawia użycia natywnych narzędzi wyszukiwania (`Grep`, `Glob` w Claude Code) oraz poleceń powłoki, których początkowy program to rekurencyjne wyszukiwanie kodu (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), a uzasadnienie odmowy wskazuje zamiast nich narzędzie dostawcy (w przypadku Sereny jest to `serena_repl`). Nierekurencyjny `grep` (filtry potokowe, pojedyncze pliki), `find` bez predykatu nazwy oraz odczyty nigdy nie są blokowane. Zarejestrowany tuż po `scm-guard` dla claude, codex, cursor, grok, kimi, kiro i qwen; instalator scala matchery łańcucha, więc wpis `PreToolUse` dla Claude przyjmuje postać `Bash|Grep|Glob`. Polecenie powłoki zawierające `OMA_CI_ALLOW_NATIVE=1` nadal omija strażnika, ale tylko jako furtka operatora dla wyszukiwań zasobów spoza projektu lub ignorowanych ścieżek, których strażnik nie rozpoznał. Uzasadnienie odmowy nie wymienia tego prefiksu, a sam prefiks nie jest rozwiązaniem zapasowym dla kodu źródłowego projektu.
 
 **`triggers.json`**: statycznie wbudowane w plik binarny `oma` podczas budowania mapowanie słów kluczowych na workflowy (źródło: `.agents/hooks/core/triggers.json`). Definiuje:
 - `workflows`: mapę nazwy workflowu na `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` to frazy dosłowne; `patterns` to surowe ciągi regexów (kompilowane z flagami `iu`). `explicit` (tylko workflowy trwałe) wymienia słowa kluczowe uznawane za jawne wywołanie — tylko one aktywują tryb trwały; każde inne dopasowanie jest wstrzykiwane jako sugestia.
@@ -473,7 +472,6 @@ Dowiązania symboliczne prowadzące do `.agents/skills/`. Dzięki temu umiejętn
 ### agents/ {#agents-1}
 
 Definicje subagentów sformatowane dla narzędzia Agent Claude Code, generowane z `.agents/agents/`. Odwołują się do plików umiejętności.
-
 
 ---
 

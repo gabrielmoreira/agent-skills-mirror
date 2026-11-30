@@ -459,7 +459,8 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
    元数据里写明了授权服务器（`/oauth/authorize`、`/oauth/token`、`/oauth/register`、`/oauth/revoke`；OAuth 2.1 加 PKCE）。
    客户端可以自己注册，可以用 Client ID Metadata Document（一个 https 的 client id），也可以由站点管理员写进
-   `OA_OAUTH_CLIENTS`。
+   `OA_OAUTH_CLIENTS`。客户端要回到的地址必须是它登记过的。客户端本机上的 `http` 地址（`127.0.0.1`、`[::1]` 或
+   `localhost`）可以换端口，因为这类客户端每次登录都开一个新端口；主机、路径和查询仍要一致。
 2. 人在需要时登录站点，然后看到授权页面（英文界面，大意如下）：
 
    > **Connect an app**：Test MCP client 请求以你的身份在这个站点上使用 Open Artifact。它运行在 127.0.0.1:9，授权后会把
@@ -510,6 +511,17 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
 在这里没有运行：写这篇指南时没有发布过带实时连接器的仪表盘。上面的行为读自 `packages/daemon/src/data-refresh.ts`、分享
 面板和数据编辑器；仓库里的 `e2e/host-data.test.mjs` 和 `e2e/cloudflare-data.test.mjs` 覆盖了这些。
+
+## 用模型或连接器的页面
+
+页面发布到站点后，能力声明会一起带过去，但在站点上能用到的和你的电脑上不一样：
+
+- **`sample`** 用的是**每个看的人自己的 key**：在同一个授权对话框里添加，存在他的浏览器里，由浏览器直接调用接口。你的
+  key、你的 Agent 应用和你允许过的东西都留在你的电脑上；看的人要自己再允许一次这个页面。站点的运营者可以关掉这项功能
+  （`OA_SAMPLE=off`），这时页面的调用会被拒绝，页面应当显示用不了模型。见
+  [调用模型的页面和编辑器](hosting.zh-CN.md#调用模型的页面和编辑器)。
+- 站点**不提供 `mcp`**：每次调用都以 `server_not_connected` 拒绝。和 Data 仪表盘不同，页面的连接器结果不会在你的电脑上
+  取好再放到站点上。
 
 ## 限制
 

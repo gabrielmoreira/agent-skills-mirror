@@ -76,6 +76,35 @@ harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, ar
 | `on('artifact' \| 'shell' \| 'event' \| 'state', listener)` | artifact reports, Shell messages, every daemon event, the connection state (`connected`, `disconnected`: dropped, it reconnects; `stopped`: `daemon.stop()`) |
 | `close()` | closes the connection for good |
 
+### Answering pages' model calls
+
+`sample: { caps, run }` makes the app a model source for pages' `sample` calls: `hello` declares `caps.sample`, and
+each `sample.create` round goes to `run(round, { onText, signal })`, which resolves `{ text, stop, toolCalls?, model?,
+usage? }`. `onText(delta)` becomes `sample.delta` (only with `caps.stream`); `signal` aborts on `sample.cancel` and when
+the connection drops, and nothing is answered for a cancelled round. Throw an error whose `code` is `rate_limited`,
+`unavailable`, `not_granted`, `session_expired` (the app's sign-in or key was rejected) or `prompt_too_large` to refuse
+for that reason (`SAMPLE_REFUSAL_CODES`); anything else answers `error`. The
+round is not a turn of the session: no history, no session tools. Without `sample` the method is `method_not_found`.
+Walk-through: [docs/integrating/sampling.md](../../docs/integrating/sampling.md).
+
+### Lending the app's MCP servers to pages
+
+`mcp: { listTools, callTool }` lends the app's MCP servers to pages, which name one as `host:<server>`: `hello`
+declares `caps.mcp` (daemon feature `mcp.proxy`). `listTools({ server?, artifactId? })` resolves `{ servers: [{ server,
+tools, authStatus? }] }`, names without `host:`; keep each tool's `annotations.readOnlyHint`, since a tool without it is
+confirmed before each call. `callTool({ id, server, tool, arguments, artifactId }, { signal })` runs a call the person
+already allowed and resolves the tool's result (`content`, `structuredContent?`, `isError?`; a tool that failed is a
+result with `isError: true`). `signal` aborts on `mcp.cancel` and when the connection drops, and nothing is answered
+then. Throw an error whose `code` is `rate_limited` (with `retryAfterMs`), `needs_reauth`, `server_unavailable` or
+`timeout` to refuse for that reason (`MCP_REFUSAL_CODES`); anything else answers `server_unavailable`. Without `mcp`
+the methods are `method_not_found`. Walk-through: [docs/integrating/connectors.md](../../docs/integrating/connectors.md).
+
+On the raw `HarnessClient`, `handlers` answer the daemon's calls (`wake.deliver`, `host.open`, `shell.event`,
+`sample.create`, `mcp.listTools`, `mcp.callTool`): a handler that throws an `OpenArtifactError` answers a JSON-RPC error carrying its body (`code`,
+`message`, `fix`, …) in `error.data`, any other throw a bare server error, and a handler that returns `NO_REPLY` sends
+no answer at all (a round the daemon cancelled). `onNotification` takes the daemon's other notifications
+(`sample.cancel`, `mcp.cancel`).
+
 A call that needs a feature the daemon does not list throws `unsupported`, fix line `Update the Open Artifact runtime
 this computer runs.`
 
@@ -94,6 +123,10 @@ await fake.wake({ session: 's1', text: 'hi' });              // { status } as th
 fake.setArtifact({ id: 'art_…', title: 'Deck' });          // also what view.open answers for
 fake.emit({ type: 'artifacts/changed', id: 'art_…' });       // on('artifact') reports it
 fake.drop();                                                 // the adapter reconnects and attaches again
+const round = fake.sample({ turns: [{ role: 'user', content: 'Hi' }] });   // sample.create to your `sample.run`
+await round.result; round.deltas; round.cancel();            // its answer, its sample.delta texts, sample.cancel
+const call = fake.mcpCall({ server: 'notes', tool: 'add_note', arguments: { text: 'Hi' } });   // mcp.callTool to your `mcp.callTool`
+await call.result; call.cancel();                            // its answer (rejects a refusal), mcp.cancel
 fake.calls;                                                  // every call it took, in order
 await fake.close();
 ```
@@ -104,10 +137,11 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
 
 ## Entry points
 
-- `.`: `createHarness`, `HarnessClient`, `ensureDaemon`, `readDaemon`, `restartDaemon`, `stopDaemon`, `api`, `isOlderVersion`, `openArtifactHome`,
+- `.`: `createHarness`, `HarnessClient`, `NO_REPLY`, `SAMPLE_REFUSAL_CODES`, `MCP_REFUSAL_CODES`, `ensureDaemon`, `readDaemon`, `restartDaemon`, `stopDaemon`, `api`, `isOlderVersion`, `openArtifactHome`,
   the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …), `remoteGate`, `contextBlock`,
   `installSkill`, `renderSkill`, `commands`.
-- `./testing`: `startFakeDaemon`.
+- `./testing`: `startFakeDaemon` (with `sample()` and `sampleDeltas` for `sample.create`, and `mcpCall()` for `mcp.callTool`).
 - `./embed`: browser code with no Node imports, for the app's renderer: `embedArtifact` (a Shell page in an iframe or a
-  top-level view; `switcher` hides the Shell's artifact switcher, `onSaved` and `saved` give the page's save state) and
+  top-level view; `switcher` hides the Shell's artifact switcher, `onSaved` and `saved` give the page's save state,
+  `onModelUse` and `onModelNotice` what the hidden Shell bar's AI mark and notice would show) and
   `embedLibrary` (the home page). Reference: [docs/spec/embed.md](../../docs/spec/embed.md).

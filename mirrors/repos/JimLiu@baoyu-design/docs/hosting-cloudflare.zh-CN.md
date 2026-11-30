@@ -491,6 +491,9 @@ await (await fetch('/api/open-artifact.admin.link-tokens.revoke', { method: 'POS
   所有人被登出时，它就失效。
 - **`OA_PAGE_NETWORK`**（`vars` 里的一项）：`self`（默认），页面只能访问自己的源；`https`，还能访问任意 https 源。其他值会
   让站点报配置错误，并写出这个变量名。
+- **`OA_SAMPLE`** 和 **`OA_SAMPLE_ENDPOINTS`**（`vars` 里的项）：页面的 `sample` 和编辑器里用模型的功能用看的人自己的 key，
+  和 Node 一样（`viewer-key`，默认，或 `off`；endpoint 列表只能是 https 源）。见
+  [调用模型的页面和编辑器](hosting.zh-CN.md#调用模型的页面和编辑器)。其他值会让站点报配置错误，并写出这个变量名。
 - **只有一个域名**（`OA_CONTENT_SAME_SITE=true`）：站点不运行页面。`link.hello` 不带 `features.pages`，发布页面会以
   `unsupported` 被拒绝，页面主机会像不认识的名字一样得到 421。
 - **不支持页面的快照地址**：站点会拒绝（403），和 Node 站点一样。请改为分享页面。

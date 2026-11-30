@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
+Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 26 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,32 +59,42 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`agents/code-reviewer.md`](agents/code-reviewer.md) |
-| 3 | ✓ | [`skills/apply-renovate-prs/agents/openai.yaml`](skills/apply-renovate-prs/agents/openai.yaml) |
+| 1 | ✓ | [`agents/code-reviewer.md`](agents/code-reviewer.md) |
+| 2 | ✓ | [`skills/api-design/SKILL.md`](skills/api-design/SKILL.md) |
+| 3 | ✓ | [`skills/application-security/SKILL.md`](skills/application-security/SKILL.md) |
 | 4 | ✓ | [`skills/apply-renovate-prs/SKILL.md`](skills/apply-renovate-prs/SKILL.md) |
-| 5 | ✓ | [`skills/java-code-review/SKILL.md`](skills/java-code-review/SKILL.md) |
-| 6 | ✓ | [`skills/jspecify/references/annotation-migration.md`](skills/jspecify/references/annotation-migration.md) |
-| 7 | ✓ | [`skills/jspecify/references/incremental-adoption.md`](skills/jspecify/references/incremental-adoption.md) |
-| 8 | ✓ | [`skills/jspecify/references/kotlin-interop.md`](skills/jspecify/references/kotlin-interop.md) |
-| 9 | ✓ | [`skills/jspecify/scripts/verify_nullmarked.py`](skills/jspecify/scripts/verify_nullmarked.py) |
-| 10 | ✓ | [`skills/jspecify/SKILL.md`](skills/jspecify/SKILL.md) |
-| 11 | ✓ | [`skills/pair-programming/SKILL.md`](skills/pair-programming/SKILL.md) |
-| 12 | ✓ | [`skills/progen/agents/openai.yaml`](skills/progen/agents/openai.yaml) |
-| 13 | ✓ | [`skills/progen/SKILL.md`](skills/progen/SKILL.md) |
-| 14 | ✓ | [`skills/spring-boot/references/archunit.md`](skills/spring-boot/references/archunit.md) |
-| 15 | ✓ | [`skills/spring-boot/references/code-organization.md`](skills/spring-boot/references/code-organization.md) |
-| 16 | ✓ | [`skills/spring-boot/references/spring-boot-docker-compose.md`](skills/spring-boot/references/spring-boot-docker-compose.md) |
-| 17 | ✓ | [`skills/spring-boot/references/spring-boot-maven-config.md`](skills/spring-boot/references/spring-boot-maven-config.md) |
-| 18 | ✓ | [`skills/spring-boot/references/spring-data-jpa.md`](skills/spring-boot/references/spring-data-jpa.md) |
-| 19 | ✓ | [`skills/spring-boot/references/spring-modulith.md`](skills/spring-boot/references/spring-modulith.md) |
-| 20 | ✓ | [`skills/spring-boot/references/spring-service-layer.md`](skills/spring-boot/references/spring-service-layer.md) |
-| 21 | ✓ | [`skills/spring-boot/references/spring-webmvc-rest-api.md`](skills/spring-boot/references/spring-webmvc-rest-api.md) |
-| 22 | ✓ | [`skills/spring-boot/references/taskfile.md`](skills/spring-boot/references/taskfile.md) |
-| 23 | ✓ | [`skills/spring-boot/references/testing.md`](skills/spring-boot/references/testing.md) |
-| 24 | ✓ | [`skills/spring-boot/references/thymeleaf.md`](skills/spring-boot/references/thymeleaf.md) |
-| 25 | ✓ | [`skills/spring-boot/SKILL.md`](skills/spring-boot/SKILL.md) |
-| 26 | ✓ | [`skills/spring-modulith-verifier/SKILL.md`](skills/spring-modulith-verifier/SKILL.md) |
+| 5 | ✓ | [`skills/architecture-guidelines/SKILL.md`](skills/architecture-guidelines/SKILL.md) |
+| 6 | ✓ | [`skills/authentication-authorization/SKILL.md`](skills/authentication-authorization/SKILL.md) |
+| 7 | ✓ | [`skills/configuration-and-secrets/SKILL.md`](skills/configuration-and-secrets/SKILL.md) |
+| 8 | ✓ | [`skills/data-access-and-migrations/SKILL.md`](skills/data-access-and-migrations/SKILL.md) |
+| 9 | ✓ | [`skills/database-design/SKILL.md`](skills/database-design/SKILL.md) |
+| 10 | ✓ | [`skills/deployment-and-delivery/SKILL.md`](skills/deployment-and-delivery/SKILL.md) |
+| 11 | ✓ | [`skills/external-integrations-and-messaging/SKILL.md`](skills/external-integrations-and-messaging/SKILL.md) |
+| 12 | ✓ | [`skills/java-code-review/SKILL.md`](skills/java-code-review/SKILL.md) |
+| 13 | ✓ | [`skills/jspecify/references/annotation-migration.md`](skills/jspecify/references/annotation-migration.md) |
+| 14 | ✓ | [`skills/jspecify/references/incremental-adoption.md`](skills/jspecify/references/incremental-adoption.md) |
+| 15 | ✓ | [`skills/jspecify/references/kotlin-interop.md`](skills/jspecify/references/kotlin-interop.md) |
+| 16 | ✓ | [`skills/jspecify/scripts/verify_nullmarked.py`](skills/jspecify/scripts/verify_nullmarked.py) |
+| 17 | ✓ | [`skills/jspecify/SKILL.md`](skills/jspecify/SKILL.md) |
+| 18 | ✓ | [`skills/observability/SKILL.md`](skills/observability/SKILL.md) |
+| 19 | ✓ | [`skills/pair-programming/SKILL.md`](skills/pair-programming/SKILL.md) |
+| 20 | ✓ | [`skills/progen/SKILL.md`](skills/progen/SKILL.md) |
+| 21 | ✓ | [`skills/reliability-and-performance/SKILL.md`](skills/reliability-and-performance/SKILL.md) |
+| 22 | ✓ | [`skills/spec-writer/SKILL.md`](skills/spec-writer/SKILL.md) |
+| 23 | ✓ | [`skills/spring-boot/references/archunit.md`](skills/spring-boot/references/archunit.md) |
+| 24 | ✓ | [`skills/spring-boot/references/code-organization.md`](skills/spring-boot/references/code-organization.md) |
+| 25 | ✓ | [`skills/spring-boot/references/spring-boot-docker-compose.md`](skills/spring-boot/references/spring-boot-docker-compose.md) |
+| 26 | ✓ | [`skills/spring-boot/references/spring-boot-maven-config.md`](skills/spring-boot/references/spring-boot-maven-config.md) |
+| 27 | ✓ | [`skills/spring-boot/references/spring-data-jpa.md`](skills/spring-boot/references/spring-data-jpa.md) |
+| 28 | ✓ | [`skills/spring-boot/references/spring-modulith.md`](skills/spring-boot/references/spring-modulith.md) |
+| 29 | ✓ | [`skills/spring-boot/references/spring-service-layer.md`](skills/spring-boot/references/spring-service-layer.md) |
+| 30 | ✓ | [`skills/spring-boot/references/spring-webmvc-rest-api.md`](skills/spring-boot/references/spring-webmvc-rest-api.md) |
+| 31 | ✓ | [`skills/spring-boot/references/testing.md`](skills/spring-boot/references/testing.md) |
+| 32 | ✓ | [`skills/spring-boot/references/thymeleaf.md`](skills/spring-boot/references/thymeleaf.md) |
+| 33 | ✓ | [`skills/spring-boot/SKILL.md`](skills/spring-boot/SKILL.md) |
+| 34 | ✓ | [`skills/spring-modulith-verifier/SKILL.md`](skills/spring-modulith-verifier/SKILL.md) |
+| 35 | ✓ | [`skills/technical-decision-making/SKILL.md`](skills/technical-decision-making/SKILL.md) |
+| 36 | ✓ | [`skills/testing-strategy/SKILL.md`](skills/testing-strategy/SKILL.md) |
 
 ---
 

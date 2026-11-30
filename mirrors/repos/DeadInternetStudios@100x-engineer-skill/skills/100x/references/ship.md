@@ -4,7 +4,7 @@ Done when there is a preview URL that you tested quickly, or a recorded reason t
 
 ## When to deploy a preview
 
-`deploy.preview` is `auto` by default. Deploy a preview when the project has a deploy setup. `100x init` lists hints such as `vercel.json`, `netlify.toml`, `wrangler.toml`, `firebase.json` or `fly.toml`. `deploy.previewCommand` in config overrides the choice. `ask` and `off` mean skip and say why in the log.
+`deploy.preview` is `auto` by default. Deploy a preview when the project has a deploy setup. `100x init` lists hints such as `vercel.json`, `netlify.toml`, `wrangler.toml`, `firebase.json` or `fly.toml`. `deploy.previewCommand` in the global config overrides the choice. A project file cannot set it, because the command would run for anyone who opens the project. `ask` and `off` mean skip and say why in the log.
 
 ## How
 

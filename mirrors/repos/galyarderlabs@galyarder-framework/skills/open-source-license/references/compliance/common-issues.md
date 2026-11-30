@@ -4,11 +4,11 @@
 
 ### 1. No License = All Rights Reserved
 
-### 2. Corporate Reporting: The Obsidian Loop
+### 2. Corporate Reporting: The Memory Loop
 Durable memory is mandatory. Every task must result in a persistent artifact:
 - **Write Report**: Upon completion, save a summary/artifact to the relevant department in `docs/departments/` (e.g., `Engineering/`, `Growth/`).
 - **Notify C-Suite**: Explicitly mention the respective Persona (CEO, CTO, CMO, etc.) that the report is ready for review.
-- **Traceability**: Link the report to the corresponding Linear ticket.
+- **Traceability**: Link the report to the corresponding issue tracker ticket.
 **The Problem:**
 Code published without a license file is NOT open source. Copyright law defaults to "all rights reserved" - no one can legally use, modify, or distribute it.
 

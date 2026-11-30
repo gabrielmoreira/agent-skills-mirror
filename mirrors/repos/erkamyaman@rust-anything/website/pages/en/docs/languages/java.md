@@ -24,6 +24,6 @@ Batches are `new FnBatch(items)`; close them when done. `profile` uses JFR.
 
 ## Speed
 
-After the JIT, leaf functions take a few nanoseconds, and a JNI call with strings costs more than that. On the JDK facade, `bench` measured the port at 0.18x per call: port bigger units. As a batch on 4 cores, `slugify` over 50,000 strings (43 ms in Java) ran **3x faster** (the per-call port: 0.68x).
+After the JIT, leaf functions take a few nanoseconds, and a JNI call with strings costs more than that. On the JDK facade, `bench` measured the port at 0.18x per call: port bigger units. A batch on 4 cores is not a win here: under JMH the Java original (9.8 ms) beat the Rust batch (24.7 ms) on 4 workers, so an earlier 3x claim was withdrawn. Measure with `bench` before shipping a Java port.
 
 Details: [Six languages](/docs/real-world/six-languages).

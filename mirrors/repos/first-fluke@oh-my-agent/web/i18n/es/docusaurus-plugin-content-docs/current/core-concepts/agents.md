@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Despacho de modelos por agente:** el proveedor, el modelo y el esfuerzo de cada rol provienen de `.agents/oma-config.yaml` (o de `.agents/oma-config.cue`, con una sobrecarga `.local` opcional). Con `model_preset: auto`, el valor predeterminado en instalaciones nuevas, los roles sin una sobrescritura en `agents:` siguen la configuración nativa de agente y modelo del runtime actual; `model_preset: free` siempre despacha mediante `oma agent spawn`. Consulta [Modelos por agente](../guide/per-agent-models.md) para los detalles de configuración y [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) para inspeccionar la matriz activa.
+> **Despacho de modelos por agente:** el proveedor, el modelo y el esfuerzo de cada rol provienen de `.agents/oma-config.yaml`. Con `model_preset: auto`, el valor predeterminado en instalaciones nuevas, los roles sin una sobrescritura en `agents:` siguen la configuración nativa de agente y modelo del runtime actual; `model_preset: free` siempre despacha mediante `oma agent spawn`. Consulta [Modelos por agente](../guide/per-agent-models.md) para los detalles de configuración y [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) para inspeccionar la matriz activa.
 
 ---
 
@@ -481,9 +481,9 @@ La matriz de cobertura tiene cuatro capas (L3, L4, mesh, L7), cuatro fronteras (
 - Documentar el bug en `.agents/results/bugs/`: el informe condensado de `resources/debugging-checklist.md`, o el `resources/bug-report-template.md` completo para bugs Complex o CRITICAL/HIGH
 
 **Herramientas de inteligencia de código usadas (Gortex o Serena):**
-- `find_symbol("functionName")` o navegación de símbolos de Gortex: localizar la función
-- `find_referencing_symbols("Component")` o análisis de impacto de Gortex: encontrar todos los usos
-- `search_for_pattern("error pattern")` o búsqueda de Gortex: encontrar problemas similares
+- `s.lsp.find_symbol` o navegación de símbolos de Gortex: localizar la función
+- `s.lsp.find_referencing_symbols` o análisis de impacto de Gortex: encontrar todos los usos
+- `s.fs.search_for_pattern` o búsqueda de Gortex: encontrar problemas similares
 
 ---
 

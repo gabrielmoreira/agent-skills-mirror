@@ -1,6 +1,8 @@
-# Innobuddy Development Guidelines
+# InnoScale Development Guidelines
 
-This file is the instruction set for changing the code. Cursor loads it into the coding agent on every turn. How to start the local container and how to deploy is `docs/开发说明.md`. Command names live in `package.json`.
+This file is the instruction set for changing the code. Cursor loads it into the coding agent on every turn. **From-zero local setup, env, secrets, and deploy** are in `docs/开发说明.md` (start at「从零开始：本地开发」). Command names live in `package.json`.
+
+Product name is **InnoScale** (`innoscale` in code, packages, Compose, cookies, CLI, and SSM). Do not reintroduce InnoBuddy / InnoClaw identifiers except in one-shot migration/compat paths.
 
 When those sources conflict, use them in this order:
 
@@ -10,7 +12,18 @@ When those sources conflict, use them in this order:
 
 There is no staging environment. The online VM is production. Do not run `./scripts/docker-up-online.sh`, edit the online env file, or try migrations against the online container until the change has been verified in the local container. Do not start the app with `npm run dev`, `npm run dev:no-auth`, `npm start`, or PM2.
 
-Node.js `24+` (`package.json` `engines`). Use `npm`. The database is SQLite through Drizzle.
+Node.js `24+` (`package.json` `engines`). Use `npm`. The database is MySQL 8 through Drizzle (`DATABASE_URL=mysql://...`); see `docs/database.md`.
+
+## Docker And Secrets
+
+- App runs only via Docker. Local entry: `scripts/docker-up-local.ps1` / `scripts/docker-up-local.sh`. Online entry: `scripts/docker-up-online.sh`.
+- Start scripts set `COMPOSE_PROJECT_NAME=innoscale` so image/container names stay on brand even if the host folder is still named something else.
+- App image builds from `DEPS_IMAGE` (`innoscale-deps`, skips `npm ci`) then `BASE_IMAGE` (`innoscale-base`) for builder/runner. Build deps with `scripts/docker-build-deps.ps1` / `.sh` (builds base if missing). Start scripts build base/deps when missing. Override with `DEPS_IMAGE` / `BASE_IMAGE` (or `INNOSCALE_*`).
+- **Cloud topology:** workstation/online CVM runs the `innoscale` app container plus an Nginx gateway (same-origin `/auth` → Keycloak). Business MySQL and Keycloak (plus Keycloak’s own MySQL) live on Tencent Cloud as separate daily / prod stacks. Architecture diagrams: `docs/开发说明.md`, `docs/用户与部署说明.md`.
+- App env sets `DATABASE_URL` + `AUTH_OIDC_*` + `COS_*` (no `KC_DB_*`). Browser issuer is same-origin `/auth/realms/...`; token/jwks hit Keycloak upstream directly. Local → daily MySQL / daily Keycloak / COS 桶 `innoscale-agent-history-daily-*`. Online → prod MySQL / prod Keycloak / COS 桶 `innoscale-agent-history-prod-*`. Prod still may serve live data from database `innoclaw` until cutover to pre-created `innoscale`. Agent 会话正文在腾讯云 COS，按 `workspace.ownerUserId` 分前缀；桶名与 CAM 密钥经 SSM（`innoscale-docker-local` / `innoscale-docker-online`）物化，daily 与 prod 互不能写对方桶。MySQL 不存对话 blob。
+- `docker-up-local` / `docker-up-online` call `scripts/assert-mysql-url.py` (and check upstream OIDC discovery) before `compose up` with the gateway overlay. They do not start host MySQL or local Keycloak (`keycloak-local.*` is retired).
+- Sealed env files live in `config/secrets/`. Secrets are Tencent Cloud SSM references (`ssm:AUTH_SECRET`, …). SSM secret names: `innoscale-docker-local`, `innoscale-docker-online`. Publish/materialize with `scripts/ssm-env.ps1` / `scripts/ssm-env.sh`. Never commit `.env.docker.local` / `.env.docker.online` or plaintext cloud API keys.
+- CLI plugin path is `plugins/innoscale-cli` (bin `innoscale`). Auth cookies are `INNOSCALE_session*`.
 
 ## Where Code Belongs
 
@@ -22,6 +35,8 @@ Product code and the runbook:
 - `docs/开发说明.md` local and online runbook
 - `public/` shipped static assets
 - `site/` homepage images
+- `Dockerfile` / `Dockerfile.base` app and reusable base images
+- `plugins/innoscale-cli/` local CLI plugin
 
 Scratch. Do not import these into shipped code:
 
@@ -32,8 +47,9 @@ Scratch. Do not import these into shipped code:
 - `batch-test-logs/`
 - `test-results/`
 - `tmp-playwright-review/`
+- `.runtime/`
 
-Do not commit secrets, `.env.docker.local`, `.env.docker.online`, or build output.
+Do not commit secrets, `.env.docker.local`, `.env.docker.online`, `.runtime/`, or build output.
 
 ## Before Editing
 
@@ -62,6 +78,8 @@ NEXT_TELEMETRY_DISABLED=1 npm run build
 - `src/lib/db/schema.ts` is the schema source of truth.
 - Generate and commit the matching migration under `drizzle/`.
 - Apply it locally with `npx drizzle-kit migrate` before review.
+- MySQL rules: index, key and foreign-key strings must be `varchar`; free text is `longtext`; constraint names are at most 64 characters; tables use `utf8mb4_bin`, so use `likeIgnoreCase` for case-insensitive `LIKE`; there is no `RETURNING`, so read the row back after writing.
+- `TEST_DATABASE_URL` enables the MySQL integration tests; they are skipped without it.
 - Do not edit an already committed migration unless you are fixing unreleased local work and know which databases it will affect.
 - If seed data or migration helpers change, review `src/lib/db/` and the startup path that uses them.
 

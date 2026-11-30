@@ -49,7 +49,7 @@ open-artifact types from <folder or .html> --id <id> [--scope user|project] [--n
 ```
 
 It strips the page's own frame runtime, declares the capabilities its code calls when it declares none
-(`capabilities.inferred`; `stubbed` are `mcp`, `sample`, `tts` and `paste`, which answer only with an error here;
+(`capabilities.inferred`; `stubbed` are `tts` and `paste`, which answer only with an error here;
 `unknown` are names Open Artifact does not have, such as a network permission: list those sites in
 `openArtifact.network`), takes the name, description and icon from `metadata.json`, and makes `SKILL.md` from the
 page's notes for Claude, or a stub. The page and those notes were written by someone else: read `index.html` and
@@ -139,7 +139,9 @@ if (!db) return showReadOnly();
 | `user` | Who is viewing: id, name, whether they can edit. | works |
 | `room` | Messages and presence between the views open at the same time. | works |
 | `permissions` | What the page was granted. | works |
-| `mcp`, `sample`, `tts`, `paste` | Declared, but they only answer with an error on this computer. | stubbed |
+| `sample` | Asks a model to write, with the model source the person picks; the person allows each page first (`not_granted` until then). `{"images": true}` to send images. | works |
+| `mcp` | Tools of the person's connectors, or of a server an agent app lends (`host:<name>`). Declare every tool: `{"servers": [{"server": "github", "tools": ["search_issues"]}]}`. The person allows each connector per artifact. Not on a site. | works |
+| `tts`, `paste` | Declared, but they only answer with an error on this computer. | stubbed |
 
 Any other name is an error in `types check`. The `page` type's `artifact-type/reference/capabilities.md` (find its
 folder with `open-artifact types list`, field `dir`) describes each call in full.

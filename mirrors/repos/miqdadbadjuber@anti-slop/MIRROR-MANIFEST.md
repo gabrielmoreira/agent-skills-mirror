@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `miqdadbadjuber/anti-slop` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `miqdadbadjuber/anti-slop` — 26 default patterns, 0 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `miqdadbadjuber/anti-slop` — 26 default patterns, 0 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 16 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,12 +69,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`skills/antislop-human/references/WCAG.md`](skills/antislop-human/references/WCAG.md) |
 | 9 | ✓ | [`skills/antislop-human/SKILL.md`](skills/antislop-human/SKILL.md) |
 | 10 | ✓ | [`skills/antislop-layoutmobile/SKILL.md`](skills/antislop-layoutmobile/SKILL.md) |
-| 11 | ✓ | [`skills/antislop-ui/LICENSE-web-quality-skills`](skills/antislop-ui/LICENSE-web-quality-skills) |
-| 12 | ✓ | [`skills/antislop-ui/references/CORE-WEB-VITALS.md`](skills/antislop-ui/references/CORE-WEB-VITALS.md) |
-| 13 | ✓ | [`skills/antislop-ui/references/WEB-BASELINE.md`](skills/antislop-ui/references/WEB-BASELINE.md) |
-| 14 | ✓ | [`skills/antislop-ui/SKILL.md`](skills/antislop-ui/SKILL.md) |
-| 15 | ✓ | [`skills/antislop/SKILL.md`](skills/antislop/SKILL.md) |
-| 16 | ✓ | [`skills/antislop/VERSION`](skills/antislop/VERSION) |
+| 11 | ✓ | [`skills/antislop-pixel/requirements.txt`](skills/antislop-pixel/requirements.txt) |
+| 12 | ✓ | [`skills/antislop-pixel/scripts/capture.py`](skills/antislop-pixel/scripts/capture.py) |
+| 13 | ✓ | [`skills/antislop-pixel/scripts/diff.py`](skills/antislop-pixel/scripts/diff.py) |
+| 14 | ✓ | [`skills/antislop-pixel/scripts/doctor.py`](skills/antislop-pixel/scripts/doctor.py) |
+| 15 | ✓ | [`skills/antislop-pixel/scripts/freeze.py`](skills/antislop-pixel/scripts/freeze.py) |
+| 16 | ✓ | [`skills/antislop-pixel/scripts/gate.py`](skills/antislop-pixel/scripts/gate.py) |
+| 17 | ✓ | [`skills/antislop-pixel/scripts/measure.py`](skills/antislop-pixel/scripts/measure.py) |
+| 18 | ✓ | [`skills/antislop-pixel/scripts/record.py`](skills/antislop-pixel/scripts/record.py) |
+| 19 | ✓ | [`skills/antislop-pixel/scripts/render.py`](skills/antislop-pixel/scripts/render.py) |
+| 20 | ✓ | [`skills/antislop-pixel/scripts/shots.py`](skills/antislop-pixel/scripts/shots.py) |
+| 21 | ✓ | [`skills/antislop-pixel/scripts/spec.py`](skills/antislop-pixel/scripts/spec.py) |
+| 22 | ✓ | [`skills/antislop-pixel/SKILL.md`](skills/antislop-pixel/SKILL.md) |
+| 23 | ✓ | [`skills/antislop-ui/LICENSE-web-quality-skills`](skills/antislop-ui/LICENSE-web-quality-skills) |
+| 24 | ✓ | [`skills/antislop-ui/references/CORE-WEB-VITALS.md`](skills/antislop-ui/references/CORE-WEB-VITALS.md) |
+| 25 | ✓ | [`skills/antislop-ui/references/WEB-BASELINE.md`](skills/antislop-ui/references/WEB-BASELINE.md) |
+| 26 | ✓ | [`skills/antislop-ui/SKILL.md`](skills/antislop-ui/SKILL.md) |
+| 27 | ✓ | [`skills/antislop/SKILL.md`](skills/antislop/SKILL.md) |
+| 28 | ✓ | [`skills/antislop/VERSION`](skills/antislop/VERSION) |
 
 ---
 

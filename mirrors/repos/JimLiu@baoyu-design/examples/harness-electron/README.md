@@ -84,3 +84,5 @@ Type `make My first note` to have the scripted agent create an artifact; it open
 - **Places.** `onPlace` is stored (`PlaceMemory`, in the app's user data) and sent back with `goto` on reopen.
 - **Theme.** `nativeTheme` changes send `host_hello` again through `setTheme`.
 - **Thumbnails.** `capturePage().toJPEG()` is passed as `capture`, and the kit saves it with `saveThumbnail`.
+- **Model use.** `onModelUse` and `onModelNotice` are logged: with the Shell bar hidden (`?toolbar=0` in the view's
+  address, or an inline view) they carry what its AI mark and its "started without asking" notice would show.

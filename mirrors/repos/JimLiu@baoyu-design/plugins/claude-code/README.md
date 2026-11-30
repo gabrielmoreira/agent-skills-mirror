@@ -44,6 +44,22 @@ settings. Without that, Claude Code asks before each write outside the working f
 | Hooks | `hooks/hooks.json` | SessionStart, UserPromptSubmit and Stop: comments sent from the page reach Claude at session start, with your next message, or keep its turn going when they arrive while it works |
 | Monitor | `monitors/monitors.json` | while the session is open, a notice whenever comments wait for it, so Claude reads them without you asking |
 
+## Pages that ask a model
+
+A page can ask a model for text (`use("sample")`). Claude Code can answer it with your own Claude Code plan: the
+page's consent dialog lists **Claude Code**, "through its command line", with the line "Uses your Claude Code plan."
+Nothing is sent until you allow the page, and the Shell's AI models panel shows each artifact's calls and tokens.
+
+- Each round runs `claude -p` once, in an empty temporary folder, with no tools, no hooks, no MCP servers and no saved
+  session (`generate` in `packages/daemon/harnesses/claude-code.json`). The page's prompt never becomes a turn of your
+  session.
+- The page's quick, default and complex tiers are `haiku`, `sonnet` and `opus`. The answer streams. Text only, no
+  images; a page's tools are described to the model in text.
+- It is offered only when `claude` is on `PATH` (or `OPEN_ARTIFACT_CLAUDE_BIN` names the program).
+  `open-artifact doctor --harness claude-code` says whether Claude Code can answer, and by which way.
+
+This entry was checked against one captured run of `claude`.
+
 ## Send to agent
 
 Press "Send to agent" (or "Ask Claude") on the page. The comments reach the session that made the artifact: right

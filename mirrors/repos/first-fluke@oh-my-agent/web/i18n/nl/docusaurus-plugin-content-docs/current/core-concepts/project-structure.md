@@ -16,7 +16,7 @@ De boom hieronder toont de gedeelde resources en representatieve domeinskills in
 ```text
 your-project/
 ├── .agents/                          ← Single Source of Truth (SSOT)
-│   ├── oma-config.cue / .yaml    ← Language, model_preset, providers, agent overrides
+│   ├── oma-config.yaml           ← Language, model_preset, providers, agent overrides
 │   │
 │   ├── skills/
 │   │   ├── _shared/                  ← Resources used by ALL agents
@@ -247,7 +247,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena MCP (only created if Serena is used)
+└── .serena/                           ← Optional: Serena project configuration and cache
     └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
         │                                 project_purpose.md, ...); legacy coordination
         │                                 fallback for older projects
@@ -260,7 +260,7 @@ your-project/
 
 Dit is de kernmap. Alles wat agenten nodig hebben, staat hier. Het is de enige map die ertoe doet voor het gedrag van agenten. Alle andere mappen worden hiervan afgeleid.
 
-### oma-config.cue en oma-config.yaml
+### oma-config.yaml {#oma-configcue-and-oma-configyaml}
 
 **`oma-config.yaml`**: centraal configuratiebestand met:
 - `language`: code voor de antwoordtaal (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
@@ -275,7 +275,7 @@ Dit is de kernmap. Alles wat agenten nodig hebben, staat hier. Het is de enige m
 - `models`: door de gebruiker gedefinieerde modelslugs
 - `custom_presets`: optionele aangepaste presets met optionele `extends:`
 
-Deze lijst behandelt de meest gebruikte sleutels. Zie de [configuratiereferentie](../guide/configuration-reference.md) voor de ondersteunde sleutels, hun types en standaardwaarden, en [oma-config-semantiek](../guide/oma-config-semantics.md) voor hoe de bestanden `.cue`, `.yaml` en de lokale overlay worden gecombineerd.
+Deze lijst behandelt de meest gebruikte sleutels. Zie de [configuratiereferentie](../guide/configuration-reference.md) voor de ondersteunde sleutels, hun types en standaardwaarden, en [oma-config-semantiek](../guide/oma-config-semantics.md) voor hoe de bestanden `.yaml` en de lokale overlay worden gecombineerd.
 
 ### skills/
 
@@ -386,7 +386,7 @@ De handlerbronnen zijn de SSOT in `.agents/hooks/core/` en draaien in-process vi
 
 **`scm-guard.ts`**: pure handler (`run()`) op `PreToolUse` (Bash/shell-tools) die `git add` van vermoedelijke secretbestanden weigert. Handhaaft `forbidden_patterns` minus `allowed_exceptions` uit `.agents/skills/oma-scm/config/commit-config.yaml` (ingebouwde defaults wanneer de config ontbreekt). Draait vóór `test-filter` in de keten voor claude, codex, cursor, grok, kimi, kiro en qwen, en in de opencode-bridge (`tool.execute.before` werpt een fout om te blokkeren) en pi-bridge (`tool_call` retourneert `{ block: true, reason }`); een commando met prefix `OMA_SCM_ALLOW_SECRETS=1` omzeilt de guard na expliciete gebruikersgoedkeuring. Breed stagen (`git add -A` / `git add .`) wordt opzettelijk niet geblokkeerd; die regel hangt af van toestemming van de gebruiker, die de hook niet kan waarnemen.
 
-**`code-intelligence-guard.ts`**: pure handler (`run()`) op `PreToolUse` die de regel "Code Search" mechanisch afdwingt. Zolang `providers.code_intelligence` naar `serena` (of `gortex`) wordt opgelost en `providers.code_intelligence_guard` niet `off` is, weigert de handler de native zoektools (`Grep`, `Glob` op Claude Code) en shellcommando's waarvan het eerste binary een recursieve codezoekopdracht is (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), en noemt de weigeringsreden de providertool die in plaats daarvan moet worden gebruikt (`search_for_pattern`, `find_file`, `find_symbol`). Niet-recursieve `grep` (pipefilters, losse bestanden), `find` zonder naampredicaat en leesacties worden nooit aangeraakt. Wordt direct na `scm-guard` geregistreerd voor claude, codex, cursor, grok, kimi, kiro en qwen; de installer voegt de matchers van de keten samen, zodat het `PreToolUse`-item van Claude `Bash|Grep|Glob` wordt. Een shellcommando dat `OMA_CI_ALLOW_NATIVE=1` bevat, omzeilt de guard nog steeds, maar alleen als noodluik voor operators bij zoekopdrachten naar resources buiten het project of genegeerde paden die de guard niet heeft herkend. De weigeringsreden noemt dat prefix niet, en het is geen terugvaloptie voor de broncode van het project.
+**`code-intelligence-guard.ts`**: pure handler (`run()`) op `PreToolUse` die de regel "Code Search" mechanisch afdwingt. Zolang `providers.code_intelligence` naar `serena` (of `gortex`) wordt opgelost en `providers.code_intelligence_guard` niet `off` is, weigert de handler de native zoektools (`Grep`, `Glob` op Claude Code) en shellcommando's waarvan het eerste binary een recursieve codezoekopdracht is (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), en noemt de weigeringsreden de providertool die in plaats daarvan moet worden gebruikt (voor Serena is dat `serena_repl`). Niet-recursieve `grep` (pipefilters, losse bestanden), `find` zonder naampredicaat en leesacties worden nooit aangeraakt. Wordt direct na `scm-guard` geregistreerd voor claude, codex, cursor, grok, kimi, kiro en qwen; de installer voegt de matchers van de keten samen, zodat het `PreToolUse`-item van Claude `Bash|Grep|Glob` wordt. Een shellcommando dat `OMA_CI_ALLOW_NATIVE=1` bevat, omzeilt de guard nog steeds, maar alleen als noodluik voor operators bij zoekopdrachten naar resources buiten het project of genegeerde paden die de guard niet heeft herkend. De weigeringsreden noemt dat prefix niet, en het is geen terugvaloptie voor de broncode van het project.
 
 **`triggers.json`**: de mapping van keywords naar workflows, statisch ingebouwd in het `oma`-binary tijdens het bouwen (bron: `.agents/hooks/core/triggers.json`). Definieert:
 - `workflows`: map van workflownaam naar `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` zijn letterlijke frases; `patterns` zijn onbewerkte regexstrings (gecompileerd met `iu`-vlaggen). `explicit` (alleen persistente workflows) somt de keywords op die als expliciete aanroep tellen — alleen die activeren de persistente modus; elke andere match wordt als suggestie geïnjecteerd.
@@ -427,7 +427,6 @@ hooks/
 Nu leidt de installer een whitelist af uit de variant-JSON van de vendor (`requiredVariantScripts` in `cli/platform/hooks-composer.ts`) en materialiseert hij alleen wat die vendor uitvoert of leest. `oma-hook.sh` blijft in de root van de hookdirectory; de andere scripts gaan naar de subdirectory `oma/`:
 
 <!-- oma-docs:ignore-start -->
-
 
 | Vendor | Gematerialiseerde bestanden | Waarom |
 |---|---|---|

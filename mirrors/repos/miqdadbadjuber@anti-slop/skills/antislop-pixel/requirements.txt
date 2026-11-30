@@ -1,0 +1,21 @@
+# Python dependencies for antislop-pixel scripts
+playwright
+pillow
+numpy
+scipy
+
+# Windows built-in OCR via Python WinRT (no Tesseract installer needed on Windows; skipped on macOS/Linux):
+winrt-Windows.Media.Ocr; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging; sys_platform == "win32"
+winrt-Windows.Storage.Streams; sys_platform == "win32"
+winrt-Windows.Foundation; sys_platform == "win32"
+winrt-Windows.Foundation.Collections; sys_platform == "win32"
+
+# Optional (recommended on macOS/Linux for OCR in measure.py/gate.py):
+# pytesseract
+
+# Non-pip setup also required for full automation:
+# 1. Chromium browser for Playwright (Mode Live Link & render.py):
+#    playwright install chromium
+# 2. ffmpeg & ffprobe in PATH (Mode Screen Recording only):
+#    record.py requires ffmpeg/ffprobe

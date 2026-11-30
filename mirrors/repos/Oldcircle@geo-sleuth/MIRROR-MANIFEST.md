@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Oldcircle/geo-sleuth` — 26 default patterns, 0 followed patterns, 124 file(s) materialized.
+Mirror of `Oldcircle/geo-sleuth` — 26 default patterns, 0 followed patterns, 131 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Oldcircle/geo-sleuth` — 26 default patterns, 0 followed patterns, 1
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 124 |
+| Files         | 131 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -133,56 +133,63 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 72 | ✓ | [`skills/geo-sleuth/regions/tj/data/plates.json`](skills/geo-sleuth/regions/tj/data/plates.json) |
 | 73 | ✓ | [`skills/geo-sleuth/regions/tj/region.json`](skills/geo-sleuth/regions/tj/region.json) |
 | 74 | ✓ | [`skills/geo-sleuth/regions/tj/tests.json`](skills/geo-sleuth/regions/tj/tests.json) |
-| 75 | ✓ | [`skills/geo-sleuth/regions/tr/clues.md`](skills/geo-sleuth/regions/tr/clues.md) |
-| 76 | ✓ | [`skills/geo-sleuth/regions/tr/data/admin.json`](skills/geo-sleuth/regions/tr/data/admin.json) |
-| 77 | ✓ | [`skills/geo-sleuth/regions/tr/data/area_codes.json`](skills/geo-sleuth/regions/tr/data/area_codes.json) |
-| 78 | ✓ | [`skills/geo-sleuth/regions/tr/data/plates.json`](skills/geo-sleuth/regions/tr/data/plates.json) |
-| 79 | ✓ | [`skills/geo-sleuth/regions/tr/region.json`](skills/geo-sleuth/regions/tr/region.json) |
-| 80 | ✓ | [`skills/geo-sleuth/regions/tr/tests.json`](skills/geo-sleuth/regions/tr/tests.json) |
-| 81 | ✓ | [`skills/geo-sleuth/regions/us/clues.md`](skills/geo-sleuth/regions/us/clues.md) |
-| 82 | ✓ | [`skills/geo-sleuth/regions/us/region.json`](skills/geo-sleuth/regions/us/region.json) |
-| 83 | ✓ | [`skills/geo-sleuth/regions/uz/clues.md`](skills/geo-sleuth/regions/uz/clues.md) |
-| 84 | ✓ | [`skills/geo-sleuth/regions/uz/data/admin.json`](skills/geo-sleuth/regions/uz/data/admin.json) |
-| 85 | ✓ | [`skills/geo-sleuth/regions/uz/data/area_codes.json`](skills/geo-sleuth/regions/uz/data/area_codes.json) |
-| 86 | ✓ | [`skills/geo-sleuth/regions/uz/data/plates_1998.json`](skills/geo-sleuth/regions/uz/data/plates_1998.json) |
-| 87 | ✓ | [`skills/geo-sleuth/regions/uz/data/plates.json`](skills/geo-sleuth/regions/uz/data/plates.json) |
-| 88 | ✓ | [`skills/geo-sleuth/regions/uz/region.json`](skills/geo-sleuth/regions/uz/region.json) |
-| 89 | ✓ | [`skills/geo-sleuth/regions/uz/tests.json`](skills/geo-sleuth/regions/uz/tests.json) |
-| 90 | ✓ | [`skills/geo-sleuth/scripts/_browser.py`](skills/geo-sleuth/scripts/_browser.py) |
-| 91 | ✓ | [`skills/geo-sleuth/scripts/_device.py`](skills/geo-sleuth/scripts/_device.py) |
-| 92 | ✓ | [`skills/geo-sleuth/scripts/_image.py`](skills/geo-sleuth/scripts/_image.py) |
-| 93 | ✓ | [`skills/geo-sleuth/scripts/_net.py`](skills/geo-sleuth/scripts/_net.py) |
-| 94 | ✓ | [`skills/geo-sleuth/scripts/baidu_pano.py`](skills/geo-sleuth/scripts/baidu_pano.py) |
-| 95 | ✓ | [`skills/geo-sleuth/scripts/board.py`](skills/geo-sleuth/scripts/board.py) |
-| 96 | ✓ | [`skills/geo-sleuth/scripts/clues.py`](skills/geo-sleuth/scripts/clues.py) |
-| 97 | ✓ | [`skills/geo-sleuth/scripts/doctor.py`](skills/geo-sleuth/scripts/doctor.py) |
-| 98 | ✓ | [`skills/geo-sleuth/scripts/evidence.py`](skills/geo-sleuth/scripts/evidence.py) |
-| 99 | ✓ | [`skills/geo-sleuth/scripts/exif.py`](skills/geo-sleuth/scripts/exif.py) |
-| 100 | ✓ | [`skills/geo-sleuth/scripts/gazetteer.py`](skills/geo-sleuth/scripts/gazetteer.py) |
-| 101 | ✓ | [`skills/geo-sleuth/scripts/geo.py`](skills/geo-sleuth/scripts/geo.py) |
-| 102 | ✓ | [`skills/geo-sleuth/scripts/gsv.py`](skills/geo-sleuth/scripts/gsv.py) |
-| 103 | ✓ | [`skills/geo-sleuth/scripts/imgprep.py`](skills/geo-sleuth/scripts/imgprep.py) |
-| 104 | ✓ | [`skills/geo-sleuth/scripts/intake.py`](skills/geo-sleuth/scripts/intake.py) |
-| 105 | ✓ | [`skills/geo-sleuth/scripts/match.py`](skills/geo-sleuth/scripts/match.py) |
-| 106 | ✓ | [`skills/geo-sleuth/scripts/ocr.py`](skills/geo-sleuth/scripts/ocr.py) |
-| 107 | ✓ | [`skills/geo-sleuth/scripts/osm.py`](skills/geo-sleuth/scripts/osm.py) |
-| 108 | ✓ | [`skills/geo-sleuth/scripts/poi.py`](skills/geo-sleuth/scripts/poi.py) |
-| 109 | ✓ | [`skills/geo-sleuth/scripts/pose.py`](skills/geo-sleuth/scripts/pose.py) |
-| 110 | ✓ | [`skills/geo-sleuth/scripts/refresh.py`](skills/geo-sleuth/scripts/refresh.py) |
-| 111 | ✓ | [`skills/geo-sleuth/scripts/regions.py`](skills/geo-sleuth/scripts/regions.py) |
-| 112 | ✓ | [`skills/geo-sleuth/scripts/revimg.py`](skills/geo-sleuth/scripts/revimg.py) |
-| 113 | ✓ | [`skills/geo-sleuth/scripts/sat_scan.py`](skills/geo-sleuth/scripts/sat_scan.py) |
-| 114 | ✓ | [`skills/geo-sleuth/scripts/sun.py`](skills/geo-sleuth/scripts/sun.py) |
-| 115 | ✓ | [`skills/geo-sleuth/scripts/terrain.py`](skills/geo-sleuth/scripts/terrain.py) |
-| 116 | ✓ | [`skills/geo-sleuth/scripts/tiles.py`](skills/geo-sleuth/scripts/tiles.py) |
-| 117 | ✓ | [`skills/geo-sleuth/SKILL.md`](skills/geo-sleuth/SKILL.md) |
-| 118 | ✓ | [`skills/geo-sleuth/tests/test_board.py`](skills/geo-sleuth/tests/test_board.py) |
-| 119 | ✓ | [`skills/geo-sleuth/tests/test_gazetteer.py`](skills/geo-sleuth/tests/test_gazetteer.py) |
-| 120 | ✓ | [`skills/geo-sleuth/tests/test_match.py`](skills/geo-sleuth/tests/test_match.py) |
-| 121 | ✓ | [`skills/geo-sleuth/tests/test_regions.py`](skills/geo-sleuth/tests/test_regions.py) |
-| 122 | ✓ | [`skills/geo-sleuth/tests/test_runtime.py`](skills/geo-sleuth/tests/test_runtime.py) |
-| 123 | ✓ | [`skills/geo-sleuth/tests/test_sun.py`](skills/geo-sleuth/tests/test_sun.py) |
-| 124 | ✓ | [`skills/geo-sleuth/tests/test_terrain.py`](skills/geo-sleuth/tests/test_terrain.py) |
+| 75 | ✓ | [`skills/geo-sleuth/regions/tm/clues.md`](skills/geo-sleuth/regions/tm/clues.md) |
+| 76 | ✓ | [`skills/geo-sleuth/regions/tm/data/admin.json`](skills/geo-sleuth/regions/tm/data/admin.json) |
+| 77 | ✓ | [`skills/geo-sleuth/regions/tm/data/area_codes.json`](skills/geo-sleuth/regions/tm/data/area_codes.json) |
+| 78 | ✓ | [`skills/geo-sleuth/regions/tm/data/plates.json`](skills/geo-sleuth/regions/tm/data/plates.json) |
+| 79 | ✓ | [`skills/geo-sleuth/regions/tm/region.json`](skills/geo-sleuth/regions/tm/region.json) |
+| 80 | ✓ | [`skills/geo-sleuth/regions/tm/tests.json`](skills/geo-sleuth/regions/tm/tests.json) |
+| 81 | ✓ | [`skills/geo-sleuth/regions/tr/clues.md`](skills/geo-sleuth/regions/tr/clues.md) |
+| 82 | ✓ | [`skills/geo-sleuth/regions/tr/data/admin.json`](skills/geo-sleuth/regions/tr/data/admin.json) |
+| 83 | ✓ | [`skills/geo-sleuth/regions/tr/data/area_codes.json`](skills/geo-sleuth/regions/tr/data/area_codes.json) |
+| 84 | ✓ | [`skills/geo-sleuth/regions/tr/data/plates.json`](skills/geo-sleuth/regions/tr/data/plates.json) |
+| 85 | ✓ | [`skills/geo-sleuth/regions/tr/region.json`](skills/geo-sleuth/regions/tr/region.json) |
+| 86 | ✓ | [`skills/geo-sleuth/regions/tr/tests.json`](skills/geo-sleuth/regions/tr/tests.json) |
+| 87 | ✓ | [`skills/geo-sleuth/regions/us/clues.md`](skills/geo-sleuth/regions/us/clues.md) |
+| 88 | ✓ | [`skills/geo-sleuth/regions/us/region.json`](skills/geo-sleuth/regions/us/region.json) |
+| 89 | ✓ | [`skills/geo-sleuth/regions/uz/clues.md`](skills/geo-sleuth/regions/uz/clues.md) |
+| 90 | ✓ | [`skills/geo-sleuth/regions/uz/data/admin.json`](skills/geo-sleuth/regions/uz/data/admin.json) |
+| 91 | ✓ | [`skills/geo-sleuth/regions/uz/data/area_codes.json`](skills/geo-sleuth/regions/uz/data/area_codes.json) |
+| 92 | ✓ | [`skills/geo-sleuth/regions/uz/data/plates_1998.json`](skills/geo-sleuth/regions/uz/data/plates_1998.json) |
+| 93 | ✓ | [`skills/geo-sleuth/regions/uz/data/plates.json`](skills/geo-sleuth/regions/uz/data/plates.json) |
+| 94 | ✓ | [`skills/geo-sleuth/regions/uz/region.json`](skills/geo-sleuth/regions/uz/region.json) |
+| 95 | ✓ | [`skills/geo-sleuth/regions/uz/tests.json`](skills/geo-sleuth/regions/uz/tests.json) |
+| 96 | ✓ | [`skills/geo-sleuth/scripts/_browser.py`](skills/geo-sleuth/scripts/_browser.py) |
+| 97 | ✓ | [`skills/geo-sleuth/scripts/_device.py`](skills/geo-sleuth/scripts/_device.py) |
+| 98 | ✓ | [`skills/geo-sleuth/scripts/_image.py`](skills/geo-sleuth/scripts/_image.py) |
+| 99 | ✓ | [`skills/geo-sleuth/scripts/_net.py`](skills/geo-sleuth/scripts/_net.py) |
+| 100 | ✓ | [`skills/geo-sleuth/scripts/baidu_pano.py`](skills/geo-sleuth/scripts/baidu_pano.py) |
+| 101 | ✓ | [`skills/geo-sleuth/scripts/board.py`](skills/geo-sleuth/scripts/board.py) |
+| 102 | ✓ | [`skills/geo-sleuth/scripts/clues.py`](skills/geo-sleuth/scripts/clues.py) |
+| 103 | ✓ | [`skills/geo-sleuth/scripts/doctor.py`](skills/geo-sleuth/scripts/doctor.py) |
+| 104 | ✓ | [`skills/geo-sleuth/scripts/evidence.py`](skills/geo-sleuth/scripts/evidence.py) |
+| 105 | ✓ | [`skills/geo-sleuth/scripts/exif.py`](skills/geo-sleuth/scripts/exif.py) |
+| 106 | ✓ | [`skills/geo-sleuth/scripts/gazetteer.py`](skills/geo-sleuth/scripts/gazetteer.py) |
+| 107 | ✓ | [`skills/geo-sleuth/scripts/geo.py`](skills/geo-sleuth/scripts/geo.py) |
+| 108 | ✓ | [`skills/geo-sleuth/scripts/gsv.py`](skills/geo-sleuth/scripts/gsv.py) |
+| 109 | ✓ | [`skills/geo-sleuth/scripts/imgprep.py`](skills/geo-sleuth/scripts/imgprep.py) |
+| 110 | ✓ | [`skills/geo-sleuth/scripts/intake.py`](skills/geo-sleuth/scripts/intake.py) |
+| 111 | ✓ | [`skills/geo-sleuth/scripts/match.py`](skills/geo-sleuth/scripts/match.py) |
+| 112 | ✓ | [`skills/geo-sleuth/scripts/ocr.py`](skills/geo-sleuth/scripts/ocr.py) |
+| 113 | ✓ | [`skills/geo-sleuth/scripts/osm.py`](skills/geo-sleuth/scripts/osm.py) |
+| 114 | ✓ | [`skills/geo-sleuth/scripts/poi.py`](skills/geo-sleuth/scripts/poi.py) |
+| 115 | ✓ | [`skills/geo-sleuth/scripts/pose.py`](skills/geo-sleuth/scripts/pose.py) |
+| 116 | ✓ | [`skills/geo-sleuth/scripts/refresh.py`](skills/geo-sleuth/scripts/refresh.py) |
+| 117 | ✓ | [`skills/geo-sleuth/scripts/regions.py`](skills/geo-sleuth/scripts/regions.py) |
+| 118 | ✓ | [`skills/geo-sleuth/scripts/revimg.py`](skills/geo-sleuth/scripts/revimg.py) |
+| 119 | ✓ | [`skills/geo-sleuth/scripts/sat_scan.py`](skills/geo-sleuth/scripts/sat_scan.py) |
+| 120 | ✓ | [`skills/geo-sleuth/scripts/sun.py`](skills/geo-sleuth/scripts/sun.py) |
+| 121 | ✓ | [`skills/geo-sleuth/scripts/terrain.py`](skills/geo-sleuth/scripts/terrain.py) |
+| 122 | ✓ | [`skills/geo-sleuth/scripts/tiles.py`](skills/geo-sleuth/scripts/tiles.py) |
+| 123 | ✓ | [`skills/geo-sleuth/SKILL.md`](skills/geo-sleuth/SKILL.md) |
+| 124 | ✓ | [`skills/geo-sleuth/tests/test_board.py`](skills/geo-sleuth/tests/test_board.py) |
+| 125 | ✓ | [`skills/geo-sleuth/tests/test_gazetteer.py`](skills/geo-sleuth/tests/test_gazetteer.py) |
+| 126 | ✓ | [`skills/geo-sleuth/tests/test_match.py`](skills/geo-sleuth/tests/test_match.py) |
+| 127 | ✓ | [`skills/geo-sleuth/tests/test_osm.py`](skills/geo-sleuth/tests/test_osm.py) |
+| 128 | ✓ | [`skills/geo-sleuth/tests/test_regions.py`](skills/geo-sleuth/tests/test_regions.py) |
+| 129 | ✓ | [`skills/geo-sleuth/tests/test_runtime.py`](skills/geo-sleuth/tests/test_runtime.py) |
+| 130 | ✓ | [`skills/geo-sleuth/tests/test_sun.py`](skills/geo-sleuth/tests/test_sun.py) |
+| 131 | ✓ | [`skills/geo-sleuth/tests/test_terrain.py`](skills/geo-sleuth/tests/test_terrain.py) |
 
 ---
 

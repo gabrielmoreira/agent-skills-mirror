@@ -16,7 +16,7 @@ Cây dưới đây trình bày chi tiết tài nguyên dùng chung và các skil
 ```text
 your-project/
 ├── .agents/                          ← Single Source of Truth (SSOT)
-│   ├── oma-config.cue / .yaml    ← Language, model_preset, providers, agent overrides
+│   ├── oma-config.yaml           ← Language, model_preset, providers, agent overrides
 │   │
 │   ├── skills/
 │   │   ├── _shared/                  ← Resources used by ALL agents
@@ -247,7 +247,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena MCP (only created if Serena is used)
+└── .serena/                           ← Optional: Serena project configuration and cache
     └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
         │                                 project_purpose.md, ...); legacy coordination
         │                                 fallback for older projects
@@ -260,7 +260,7 @@ your-project/
 
 Đây là thư mục cốt lõi. Mọi thứ agent cần đều nằm ở đây. Đây là thư mục duy nhất quyết định hành vi của agent; các thư mục khác đều được suy ra từ nó.
 
-### oma-config.cue và oma-config.yaml
+### oma-config.yaml {#oma-configcue-and-oma-configyaml}
 
 **`oma-config.yaml`**: Tệp cấu hình trung tâm gồm:
 - `language`: Mã ngôn ngữ phản hồi (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
@@ -275,7 +275,7 @@ your-project/
 - `models`: Slug model do người dùng định nghĩa tùy chọn
 - `custom_presets`: Preset do người dùng định nghĩa, có thể có `extends:`
 
-Danh sách này gồm các key phổ biến nhất. Xem [tham chiếu cấu hình](../guide/configuration-reference.md) để biết các key được hỗ trợ, kiểu và giá trị mặc định của chúng, và [ngữ nghĩa oma-config](../guide/oma-config-semantics.md) để biết cách các file `.cue`, `.yaml` và file overlay cục bộ kết hợp với nhau.
+Danh sách này gồm các key phổ biến nhất. Xem [tham chiếu cấu hình](../guide/configuration-reference.md) để biết các key được hỗ trợ, kiểu và giá trị mặc định của chúng, và [ngữ nghĩa oma-config](../guide/oma-config-semantics.md) để biết cách các file `.yaml` và file overlay cục bộ kết hợp với nhau.
 
 ### skills/
 
@@ -386,7 +386,7 @@ Nguồn handler là SSOT tại `.agents/hooks/core/` và chạy trong process qu
 
 **`scm-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse` (tool Bash/shell), từ chối `git add` các file có vẻ chứa secret. Thực thi `forbidden_patterns` trừ `allowed_exceptions` từ `.agents/skills/oma-scm/config/commit-config.yaml` (default nhúng khi thiếu config). Chạy trước `test-filter` trong chain của claude, codex, cursor, grok, kimi, kiro và qwen, cũng như trong bridge opencode (`tool.execute.before` throw để block) và bridge pi (`tool_call` trả về `{ block: true, reason }`); lệnh có tiền tố `OMA_SCM_ALLOW_SECRETS=1` bypass guard sau khi người dùng chấp thuận rõ ràng. Staging rộng (`git add -A` / `git add .`) cố ý không bị block, vì rule đó phụ thuộc vào consent của người dùng mà hook không quan sát được.
 
-**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (`search_for_pattern`, `find_file`, `find_symbol`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob`. Lệnh shell chứa `OMA_CI_ALLOW_NATIVE=1` vẫn bypass được guard, nhưng chỉ như lối thoát dành cho operator khi tìm kiếm tài nguyên nằm ngoài project hoặc các path bị ignore mà guard không nhận ra. Lý do từ chối không nêu tiền tố này, và đó không phải đường fallback cho source của project.
+**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với Serena là `serena_repl`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob`. Lệnh shell chứa `OMA_CI_ALLOW_NATIVE=1` vẫn bypass được guard, nhưng chỉ như lối thoát dành cho operator khi tìm kiếm tài nguyên nằm ngoài project hoặc các path bị ignore mà guard không nhận ra. Lý do từ chối không nêu tiền tố này, và đó không phải đường fallback cho source của project.
 
 **`triggers.json`**: Mapping keyword tới workflow, được inline tĩnh vào binary `oma` lúc build (source: `.agents/hooks/core/triggers.json`). Định nghĩa:
 - `workflows`: Map tên workflow tới `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` là phrase literal; `patterns` là raw regex string (compile với cờ `iu`). `explicit` (chỉ workflow liên tục) liệt kê các keyword được tính là lời gọi rõ ràng — chỉ các keyword này mới kích hoạt chế độ liên tục; mọi match khác được inject dưới dạng gợi ý.

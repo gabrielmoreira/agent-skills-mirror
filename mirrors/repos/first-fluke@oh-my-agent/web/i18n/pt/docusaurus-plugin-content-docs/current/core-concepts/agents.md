@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Dispatch do modelo por agente:** o vendor, o modelo e o esforço de cada papel vêm de `.agents/oma-config.yaml` (ou de `.agents/oma-config.cue`, com uma sobreposição `.local` opcional). Com `model_preset: auto`, o padrão em novas instalações, os papéis sem override em `agents:` seguem as configurações nativas de agente e modelo do runtime atual; `model_preset: free` sempre faz o dispatch por `oma agent spawn`. Consulte [Modelos por agente](../guide/per-agent-models.md) para detalhes de configuração e [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) para inspecionar a matriz ativa.
+> **Dispatch do modelo por agente:** o vendor, o modelo e o esforço de cada papel vêm de `.agents/oma-config.yaml`. Com `model_preset: auto`, o padrão em novas instalações, os papéis sem override em `agents:` seguem as configurações nativas de agente e modelo do runtime atual; `model_preset: free` sempre faz o dispatch por `oma agent spawn`. Consulte [Modelos por agente](../guide/per-agent-models.md) para detalhes de configuração e [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) para inspecionar a matriz ativa.
 
 ---
 
@@ -481,9 +481,9 @@ A matriz de cobertura tem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (
 - Documentar o bug em `.agents/results/bugs/`: o relatório condensado de `resources/debugging-checklist.md` ou o `resources/bug-report-template.md` completo para bugs Complex ou CRITICAL/HIGH
 
 **Ferramentas de inteligência de código usadas (Gortex ou Serena):**
-- `find_symbol("functionName")` ou a navegação de símbolos do Gortex: localizar a função
-- `find_referencing_symbols("Component")` ou a análise de impacto do Gortex: encontrar todos os usos
-- `search_for_pattern("error pattern")` ou a busca do Gortex: encontrar problemas similares
+- `s.lsp.find_symbol` ou a navegação de símbolos do Gortex: localizar a função
+- `s.lsp.find_referencing_symbols` ou a análise de impacto do Gortex: encontrar todos os usos
+- `s.fs.search_for_pattern` ou a busca do Gortex: encontrar problemas similares
 
 ---
 

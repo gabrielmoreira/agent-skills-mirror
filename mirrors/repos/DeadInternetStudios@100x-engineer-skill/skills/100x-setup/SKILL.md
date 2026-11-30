@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.2"
+  version: "0.1.3"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -21,7 +21,7 @@ Shortest possible. One idea per line, no paragraphs, no preamble. Use the phrase
 
 ## Steps
 
-1. `100x config print --sources`. Find the model list for this app, as `100x ref apps` says. In Cursor it is `100x helper models`, after `100x helper setup` and `100x helper login` once. Elsewhere use the app's own list or list command, and `command -v claude codex gemini opencode` shows which other agent apps are installed and can act as the judge. With no list at all, work from what you know and ask the owner to correct the names.
+1. `100x config print --sources`. Find the model list for this app, as `100x ref apps` says. In Cursor it is `100x helper models`, after `100x helper setup` and `100x helper login` once. Elsewhere use the app's own list or list command, `pi --list-models` in Pi and `opencode models` in opencode, and `command -v claude codex gemini opencode` shows which other agent apps are installed and can act as the judge. With no list at all, work from what you know and ask the owner to correct the names.
 2. Scope. Setup is global unless the owner says "local" or "this project". Local writes `<project>/.100x/config.json` and wins over global, key by key. For a local setup in a folder with no `.100x` yet, run `100x init` first. A global setup needs no project folder, so run no `100x init` for it.
 3. Ask one question, exactly in this shape. Nothing before it, nothing after it.
 
@@ -38,7 +38,7 @@ Shortest possible. One idea per line, no paragraphs, no preamble. Use the phrase
    Sonnet max builds. Opus max judges. The small fast one does quick jobs.
    ```
 
-   In Codex, or when the owner has mentioned OpenAI or ChatGPT, ask this one. The plans are in the OpenAI section of `100x ref plans`.
+   In Codex, or when the owner has mentioned OpenAI or ChatGPT, ask this one. The plans are in the OpenAI section of `100x ref plans`. An OpenCode Go subscription is another thing with a plan called Go, and it carries the models of other vendors, so an owner on it gets the question below.
 
    ```
    Which plan are you on? Pick one, or write whatever you want.
@@ -67,7 +67,7 @@ Shortest possible. One idea per line, no paragraphs, no preamble. Use the phrase
    - **Backup judge.** The next model from yet another vendor, or the next strongest. "None" when nothing is left.
    - **Quick jobs.** The fastest or cheapest one the owner names, or the smallest. Not named: the builder's model.
    - **Overnight.** The one the owner names for long runs. Not named: the builder's model.
-   - **An OpenAI plan.** The owner says Go, Plus, Pro 100, Pro 200 or Pro 500 instead of, or with, the models. Use the OpenAI section of `100x ref plans` the same way as for Claude, with the same rules. Name each model by family and write the newest version the app lists.
+   - **An OpenAI plan.** The owner says Go, Plus, Pro 100, Pro 200 or Pro 500 in a context that names OpenAI, ChatGPT or Codex, instead of, or with, the models. Use the OpenAI section of `100x ref plans` the same way as for Claude, with the same rules. Name each model by family and write the newest version the app lists. An owner who says OpenCode Go sorts its models from the list instead and gets no plan standard. If the answer names Go and neither the app nor earlier words identify OpenAI or OpenCode, ask "OpenAI Go or OpenCode Go?" before sorting and save nothing until it is answered.
    - **A Claude plan.** The owner says Pro, Max or Ultra instead of, or with, the models. The old names count too: "Max 5x" is Max and "Max 20x" is Ultra. Read `100x ref plans` and use its standard for that plan: preset, helpers and the five jobs. Models the owner also names win over the standard, job by job. Never Fable at max, even when the default below says max: use high.
    - An effort the owner names wins. No effort named: max for building and judging when the model offers it, the nearest lower effort when it does not. Say so when you lower one.
    - Skip any model the owner has said they dislike, here or in the profile.

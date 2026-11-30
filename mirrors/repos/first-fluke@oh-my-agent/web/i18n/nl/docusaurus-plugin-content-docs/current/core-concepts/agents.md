@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Modeldispatch per agent:** vendor, model en inspanning van elke rol komen uit `.agents/oma-config.yaml` (of `.agents/oma-config.cue`, met een optionele `.local`-overlay). Met `model_preset: auto`, de standaard voor nieuwe installaties, volgen rollen zonder `agents:`-overschrijving de native agent- en modelinstellingen van de huidige runtime; `model_preset: free` dispatcht altijd via `oma agent spawn`. Zie [Modellen per agent](../guide/per-agent-models.md) voor configuratiedetails en [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) om de actuele matrix te bekijken.
+> **Modeldispatch per agent:** vendor, model en inspanning van elke rol komen uit `.agents/oma-config.yaml`. Met `model_preset: auto`, de standaard voor nieuwe installaties, volgen rollen zonder `agents:`-overschrijving de native agent- en modelinstellingen van de huidige runtime; `model_preset: free` dispatcht altijd via `oma agent spawn`. Zie [Modellen per agent](../guide/per-agent-models.md) voor configuratiedetails en [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) om de actuele matrix te bekijken.
 
 ---
 
@@ -481,9 +481,9 @@ De dekkingsmatrix heeft vier lagen (L3, L4, mesh, L7), vier grenzen (multi-tenan
 - Documenteer de bug onder `.agents/results/bugs/`: het beknopte rapport in `resources/debugging-checklist.md`, of het volledige `resources/bug-report-template.md` voor Complex- of CRITICAL/HIGH-bugs
 
 **Gebruikte code-intelligentietools (Gortex of Serena):**
-- `find_symbol("functionName")` of symbolnavigatie in Gortex: lokaliseer de functie
-- `find_referencing_symbols("Component")` of impactanalyse in Gortex: vind alle gebruiken
-- `search_for_pattern("error pattern")` of zoeken in Gortex: vind vergelijkbare problemen
+- `s.lsp.find_symbol` of symbolnavigatie in Gortex: lokaliseer de functie
+- `s.lsp.find_referencing_symbols` of impactanalyse in Gortex: vind alle gebruiken
+- `s.fs.search_for_pattern` of zoeken in Gortex: vind vergelijkbare problemen
 
 ---
 

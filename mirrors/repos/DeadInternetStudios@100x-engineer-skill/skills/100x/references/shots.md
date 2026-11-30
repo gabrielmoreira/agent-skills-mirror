@@ -29,6 +29,8 @@ A page that only looks right on its first screen is not tested. Use `--steps` wi
 
 Actions are `goto click tap dblclick hover fill press type wait waitFor scroll eval viewport shot`. A step that fails is a broken finding named `stepFailed`, so a missing button shows up as a defect and not as a quiet skip. A step waits 10 s for its target before it fails, in every viewport, so try new steps on one viewport first with `--viewports 390x844@3`.
 
+The run saves how it reached its states, in `matrix.json` and at the end of `matrix.md`: the steps, with every value a `fill` or `type` step typed left out, the init script as a file name and a hash, and the `--wait`. A later judge replays them to look at the same state a finding was seen in.
+
 Two states with one name get a number, `initial` and `initial-2`, so no shot is overwritten. Before each check and screenshot the run waits for every finite CSS animation and transition to end, up to 2.5 s, so a sheet is not measured while it is still half transparent. Endless loops are ignored. A short `wait` after the click that opens a sheet still helps on a slow page. With a modal open (`aria-modal="true"` or `<dialog open>`) the overlap check compares only the controls inside it, even while it fades in. A real run on software rendering at a high load average saw the first frame arrive 450 ms late and reported controls behind a sheet that was on its way in.
 
 Never give a clickable control an endless `transform` animation. A click waits for the target to hold still and times out at 10 s. Pulse it with `box-shadow` or `opacity` instead.

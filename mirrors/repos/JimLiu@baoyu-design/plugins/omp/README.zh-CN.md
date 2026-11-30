@@ -37,6 +37,16 @@ omp plugin install ./plugins/omp
 
 OMP 没有自己的页面视图：`Artifact {action: "open"}` 在电脑的浏览器里打开页面，agent 也会把 `view_url` 给你。
 
+## 向模型提问的页面
+
+页面可以向模型要一段文字（`sample`）。你为页面选 OMP 作为模型来源时，OMP 用它自己的模型、用它已有的密钥或登录来回答，不用另外设置。页面要用模型之前都会先问你，Shell 里能看到每个作品用了多少。OMP 的密钥或登录缺失、被拒时，页面会提示你重新登录 OMP；页面的文字超出模型的上下文时，页面也会说明。
+
+请求直接发给模型，不经过会话：不进入对话记录，不在服务商那边续接对话，OMP 也不为它运行自己的任何工具（页面的工具在页面里运行）。页面的快速档用你的 `smol` 角色，最强档用 `slow` 角色，默认档用 `default` 角色（没有时用会话的模型）；"你正在用的模型"就是会话的模型。限制：
+
+- 提供哪些档，取决于 OMP 连上 Open Artifact 时你的设置里配了哪些角色。
+- 只有那时会话的模型能读图片，才接收图片；某个角色的模型读不了图片时会拒绝。
+- 没有 `ctx.models` 和 `ctx.modelRegistry` 的 OMP 不提供这项功能。
+
 ## 作品放在哪里
 
 新作品放在你自己的 Open Artifact 文件夹里，一个项目一个文件夹：`~/OpenArtifact/<项目>/<slug>`。OMP 允许它的 agent 写这里，仓库保持干净。想放回项目里（`<会话所在文件夹>/artifacts/<slug>`），在终端运行 `open-artifact config set artifactsLocation workspace`，只对当前项目生效加 `--local`。见 [设置](../../docs/settings.zh-CN.md)。

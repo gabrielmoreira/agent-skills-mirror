@@ -11,7 +11,7 @@ Guides written for both **people** (fast overview, concrete workflows, examples)
 | [What is Open Artifact?](overview.md) | You want to understand what Open Artifact is, its core advantages, how the daemon/Shell/agent loop works, and how to get started. |
 | [Artifact types overview](artifact-types.md) | You want to compare all 9 built-in artifact types, decide which type fits a task, or understand the storage models. |
 | [How agents use Open Artifact](agent-guide.md) | You are an AI agent (or setting up one) and need the exact MCP tools, CLI fallback, creation lifecycle, comment handling, and safety rules. |
-| [Settings, and where artifacts are kept](settings.md) | You want to know where a new artifact's folder goes (your Open Artifact folder or the project), choose it for everything, one project or one artifact, or read and set Open Artifact's settings (`open-artifact config`). |
+| [Settings, and where artifacts are kept](settings.md) | You want to know where a new artifact's folder goes (your Open Artifact folder or the project), choose it for everything, one project or one artifact, or read and set Open Artifact's settings (`open-artifact config`), including the model sources, permissions and usage files pages' model and connector calls use. |
 | [Making your own artifact types](custom-types.md) | You want a kind of page you make again and again as a type of its own: make, check and try one, turn a page into a type, turn types off, trust a project's types. |
 
 ## Artifact type guides
@@ -59,6 +59,8 @@ its agent to make artifacts, show their pages in the app, and get people's comme
 | [Remote types](integrating/remote-types.md) | Types whose pages live on another computer. |
 | [Runtime and updates](integrating/runtime.md) | Shipping the runtime with your app, which copy starts, update policy. |
 | [Apps not written in JavaScript](integrating/non-node.md) | The stdio bridge, with a Python sketch. |
+| [Answering pages' model calls](integrating/sampling.md) | Your app as a model source for pages: `sample.create`, one round at a time on your own model. |
+| [Lending your app's connectors to pages](integrating/connectors.md) | Pages calling your app's MCP servers as `host:<name>`: `mcp.listTools` and `mcp.callTool` (feature `mcp.proxy`). |
 | [Security](integrating/security.md), [Testing](integrating/testing.md), [Known limits](integrating/limits.md) | Trust boundaries, the fake daemon and `doctor`, what does not work yet. |
 | [Harness API](spec/harness-api.md), [Embed](spec/embed.md), [Profile](spec/profile.md) references | Every method, message and field. |
 

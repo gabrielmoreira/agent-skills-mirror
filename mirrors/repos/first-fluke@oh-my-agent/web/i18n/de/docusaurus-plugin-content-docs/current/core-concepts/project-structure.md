@@ -16,7 +16,7 @@ Der Verzeichnisbaum enthält gemeinsame Ressourcen und repräsentative Skills f�
 ```text
 your-project/
 ├── .agents/                          ← Single Source of Truth (SSOT)
-│   ├── oma-config.cue / .yaml    ← Language, model_preset, providers, agent overrides
+│   ├── oma-config.yaml           ← Language, model_preset, providers, agent overrides
 │   │
 │   ├── skills/
 │   │   ├── _shared/                  ← Resources used by ALL agents
@@ -247,13 +247,12 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena MCP (only created if Serena is used)
+└── .serena/                           ← Optional: Serena project configuration and cache
     └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
         │                                 project_purpose.md, ...); legacy coordination
         │                                 fallback for older projects
         └── ...
 ```
-
 
 ---
 
@@ -261,7 +260,7 @@ your-project/
 
 Dies ist das Kernverzeichnis. Alles, was Agenten brauchen, liegt hier. Für das Verhalten der Agenten zählt nur dieses Verzeichnis. Alle anderen Verzeichnisse werden daraus abgeleitet.
 
-### oma-config.cue und oma-config.yaml
+### oma-config.yaml {#oma-configcue-and-oma-configyaml}
 
 **`oma-config.yaml`** ist die zentrale Konfigurationsdatei mit:
 - `language`: Sprachcode für Antworten (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
@@ -276,7 +275,7 @@ Dies ist das Kernverzeichnis. Alles, was Agenten brauchen, liegt hier. Für das 
 - `models`: Optionale, vom Benutzer definierte Modell-Slugs
 - `custom_presets`: Optionale, vom Benutzer definierte Presets mit optionalem `extends:`
 
-Diese Liste deckt die gebräuchlichsten Schlüssel ab. Die unterstützten Schlüssel mit ihren Typen und Standardwerten finden Sie in der [Konfigurationsreferenz](../guide/configuration-reference.md); wie die Dateien `.cue`, `.yaml` und die lokalen Overlays zusammenwirken, erklärt [oma-config-Semantik](../guide/oma-config-semantics.md).
+Diese Liste deckt die gebräuchlichsten Schlüssel ab. Die unterstützten Schlüssel mit ihren Typen und Standardwerten finden Sie in der [Konfigurationsreferenz](../guide/configuration-reference.md); wie die Dateien `.yaml` und die lokalen Overlays zusammenwirken, erklärt [oma-config-Semantik](../guide/oma-config-semantics.md).
 
 ### skills/
 
@@ -359,7 +358,6 @@ Registriert Hooks und Berechtigungen für Claude Code. Jeder Event-Hook verwende
 }
 ```
 
-
 Der Eintrag `statusLine` bleibt ein direkter `bun`-Pfad (Anzeige im Hot Path, nicht über `oma hook run` geroutet).
 
 ### hooks/
@@ -387,7 +385,7 @@ Die Handlerquellen sind unter `.agents/hooks/core/` die SSOT und laufen prozessi
 
 **`scm-guard.ts`** ist ein reiner Handler (`run()`) für `PreToolUse` (Bash-/Shell-Tools), der `git add` für Dateien blockiert, die wahrscheinlich Geheimnisse enthalten. Er erzwingt `forbidden_patterns` abzüglich `allowed_exceptions` aus `.agents/skills/oma-scm/config/commit-config.yaml` und verwendet eingebettete Standardwerte, wenn die Konfiguration fehlt. In der Kette für Claude, Codex, Cursor, Grok, Kimi, Kiro und Qwen läuft er vor `test-filter`; ebenso in der OpenCode-Bridge (`tool.execute.before` wirft zum Blockieren) und der Pi-Bridge (`tool_call` liefert `{ block: true, reason }`). Ein Befehl mit dem Präfix `OMA_SCM_ALLOW_SECRETS=1` umgeht den Guard nach ausdrücklicher Benutzerfreigabe. Breites Staging (`git add -A` / `git add .`) wird absichtlich nicht blockiert, weil diese Regel von der Zustimmung des Benutzers abhängt, die der Hook nicht erkennen kann.
 
-**`code-intelligence-guard.ts`** ist ein reiner Handler (`run()`) für `PreToolUse`, der die Regel „Code Search“ mechanisch durchsetzt. Solange `providers.code_intelligence` zu `serena` (oder `gortex`) aufgelöst wird und `providers.code_intelligence_guard` nicht `off` ist, blockiert er die nativen Suchwerkzeuge (`Grep`, `Glob` in Claude Code) sowie Shell-Befehle, deren führendes Binary eine rekursive Codesuche ist (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); der Blockierungsgrund nennt das stattdessen zu verwendende Provider-Tool (`search_for_pattern`, `find_file`, `find_symbol`). Nicht rekursives `grep` (Pipe-Filter, einzelne Dateien), `find` ohne Namensprädikat und Lesezugriffe bleiben immer unberührt. Er wird für Claude, Codex, Cursor, Grok, Kimi, Kiro und Qwen unmittelbar nach `scm-guard` registriert; der Installer bildet die Vereinigung der Matcher der Kette, sodass der `PreToolUse`-Eintrag von Claude zu `Bash|Grep|Glob` wird. Ein Shell-Befehl, der `OMA_CI_ALLOW_NATIVE=1` enthält, umgeht den Guard weiterhin, aber nur als Operator-Notausgang für Suchen in Ressourcen außerhalb des Projekts oder in ignorierten Pfaden, die der Guard nicht erkannt hat. Der Blockierungsgrund nennt dieses Präfix nicht, und es ist kein Ausweichweg für Projektquellcode.
+**`code-intelligence-guard.ts`** ist ein reiner Handler (`run()`) für `PreToolUse`, der die Regel „Code Search“ mechanisch durchsetzt. Solange `providers.code_intelligence` zu `serena` (oder `gortex`) aufgelöst wird und `providers.code_intelligence_guard` nicht `off` ist, blockiert er die nativen Suchwerkzeuge (`Grep`, `Glob` in Claude Code) sowie Shell-Befehle, deren führendes Binary eine rekursive Codesuche ist (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); der Blockierungsgrund nennt das stattdessen zu verwendende Provider-Tool (bei Serena ist das `serena_repl`). Nicht rekursives `grep` (Pipe-Filter, einzelne Dateien), `find` ohne Namensprädikat und Lesezugriffe bleiben immer unberührt. Er wird für Claude, Codex, Cursor, Grok, Kimi, Kiro und Qwen unmittelbar nach `scm-guard` registriert; der Installer bildet die Vereinigung der Matcher der Kette, sodass der `PreToolUse`-Eintrag von Claude zu `Bash|Grep|Glob` wird. Ein Shell-Befehl, der `OMA_CI_ALLOW_NATIVE=1` enthält, umgeht den Guard weiterhin, aber nur als Operator-Notausgang für Suchen in Ressourcen außerhalb des Projekts oder in ignorierten Pfaden, die der Guard nicht erkannt hat. Der Blockierungsgrund nennt dieses Präfix nicht, und es ist kein Ausweichweg für Projektquellcode.
 
 **`triggers.json`** ist die Zuordnung von Schlüsselwörtern zu Workflows. Sie wird beim Build statisch in das `oma`-Binary eingebettet (Quelle: `.agents/hooks/core/triggers.json`). Sie definiert:
 - `workflows`: Map von Workflownamen auf `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` sind wörtliche Phrasen; `patterns` sind rohe Regex-Zeichenketten (mit den Flags `iu` kompiliert). `explicit` (nur persistente Workflows) listet die Schlüsselwörter auf, die als expliziter Aufruf gelten — nur diese aktivieren den persistenten Modus; jeder andere Treffer wird als Vorschlag eingefügt
@@ -425,12 +423,9 @@ hooks/
 └── …
 ```
 
-
 Der Installer leitet jetzt aus der Varianten-JSON eines Vendors (`requiredVariantScripts` in `cli/platform/hooks-composer.ts`) eine Whitelist ab und materialisiert nur, was dieser Vendor ausführt oder liest. `oma-hook.sh` bleibt im Stamm des Hook-Verzeichnisses; die übrigen Skripte landen in dessen Unterverzeichnis `oma/`:
 
 <!-- oma-docs:ignore-start -->
-
-
 
 | Vendor | Materialisierte Dateien | Grund |
 |---|---|---|
@@ -462,7 +457,6 @@ echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf /"},"cwd":"/path/to/pr
 echo '{"cwd":"/path/to/project"}' \
   | oma hook run --vendor claude --event Stop
 ```
-
 
 `oma hook run` beendet sich immer mit 0 (fail-open). Leere Standardausgabe bedeutet, dass die Kette für dieses Ereignis keine Aktion ausgeführt hat. Wenn ein Handler auslöst, wird das JSON im Dialekt des Vendors (oder für Kiro einfacher Text) nach stdout geschrieben.
 
@@ -536,7 +530,6 @@ oh-my-agent/
 ├── AGENTS.md / CLAUDE.md ← Project instructions for agents
 └── package.json          ← Root workspace config
 ```
-
 
 Im Quell-Repository dürfen `.agents/`-Dateien geändert werden; dies ist die SSOT-Ausnahme für das Quell-Repository selbst. Die `.agents/`-Regeln, die Änderungen an diesem Verzeichnis untersagen, gelten für Consumer-Projekte, nicht für das oh-my-agent-Repository.
 

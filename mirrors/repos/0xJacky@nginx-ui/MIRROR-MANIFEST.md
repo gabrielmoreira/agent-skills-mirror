@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `0xJacky/nginx-ui` — 26 default patterns, 0 followed patterns, 32 file(s) materialized.
+Mirror of `0xJacky/nginx-ui` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `0xJacky/nginx-ui` — 26 default patterns, 0 followed patterns, 32 fi
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 32 |
+| Files         | 33 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -77,20 +77,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 16 | ✓ | [`mcp/config/config_tokenizer_security_test.go`](mcp/config/config_tokenizer_security_test.go) |
 | 17 | ✓ | [`mcp/config/config_validation_test.go`](mcp/config/config_validation_test.go) |
 | 18 | ✓ | [`mcp/config/managed_test.go`](mcp/config/managed_test.go) |
-| 19 | ✓ | [`mcp/config/register.go`](mcp/config/register.go) |
-| 20 | ✓ | [`mcp/http_auth_test.go`](mcp/http_auth_test.go) |
-| 21 | ✓ | [`mcp/nginx/register.go`](mcp/nginx/register.go) |
-| 22 | ✓ | [`mcp/nginx/reload.go`](mcp/nginx/reload.go) |
-| 23 | ✓ | [`mcp/nginx/restart.go`](mcp/nginx/restart.go) |
-| 24 | ✓ | [`mcp/nginx/status.go`](mcp/nginx/status.go) |
-| 25 | ✓ | [`mcp/read_only_security_test.go`](mcp/read_only_security_test.go) |
-| 26 | ✓ | [`mcp/register.go`](mcp/register.go) |
-| 27 | ✓ | [`mcp/router_test.go`](mcp/router_test.go) |
-| 28 | ✓ | [`mcp/router.go`](mcp/router.go) |
-| 29 | ✓ | [`mcp/secret_reference_read_only_security_test.go`](mcp/secret_reference_read_only_security_test.go) |
-| 30 | ✓ | [`mcp/service_tokens_test.go`](mcp/service_tokens_test.go) |
-| 31 | ✓ | [`mcp/service_tokens.go`](mcp/service_tokens.go) |
-| 32 | ✓ | [`mcp/transport_test.go`](mcp/transport_test.go) |
+| 19 | ✓ | [`mcp/config/module_path_security_test.go`](mcp/config/module_path_security_test.go) |
+| 20 | ✓ | [`mcp/config/register.go`](mcp/config/register.go) |
+| 21 | ✓ | [`mcp/http_auth_test.go`](mcp/http_auth_test.go) |
+| 22 | ✓ | [`mcp/nginx/register.go`](mcp/nginx/register.go) |
+| 23 | ✓ | [`mcp/nginx/reload.go`](mcp/nginx/reload.go) |
+| 24 | ✓ | [`mcp/nginx/restart.go`](mcp/nginx/restart.go) |
+| 25 | ✓ | [`mcp/nginx/status.go`](mcp/nginx/status.go) |
+| 26 | ✓ | [`mcp/read_only_security_test.go`](mcp/read_only_security_test.go) |
+| 27 | ✓ | [`mcp/register.go`](mcp/register.go) |
+| 28 | ✓ | [`mcp/router_test.go`](mcp/router_test.go) |
+| 29 | ✓ | [`mcp/router.go`](mcp/router.go) |
+| 30 | ✓ | [`mcp/secret_reference_read_only_security_test.go`](mcp/secret_reference_read_only_security_test.go) |
+| 31 | ✓ | [`mcp/service_tokens_test.go`](mcp/service_tokens_test.go) |
+| 32 | ✓ | [`mcp/service_tokens.go`](mcp/service_tokens.go) |
+| 33 | ✓ | [`mcp/transport_test.go`](mcp/transport_test.go) |
 
 ---
 

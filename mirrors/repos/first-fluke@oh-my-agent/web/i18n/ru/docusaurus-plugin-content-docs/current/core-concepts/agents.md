@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Dispatch модели для агента:** вендор, модель и effort каждой роли берутся из `.agents/oma-config.yaml` (или `.agents/oma-config.cue` с необязательным overlay `.local`). При `model_preset: auto` — значении по умолчанию для новых установок — роли без переопределения в `agents:` следуют нативным настройкам агента и модели текущего runtime; `model_preset: free` всегда выполняет dispatch через `oma agent spawn`. Подробности конфигурации — в [Моделях по агентам](../guide/per-agent-models.md); для просмотра активной матрицы используйте [`oma doctor --profile`](../cli-interfaces/commands.md#doctor).
+> **Dispatch модели для агента:** вендор, модель и effort каждой роли берутся из `.agents/oma-config.yaml`. При `model_preset: auto` — значении по умолчанию для новых установок — роли без переопределения в `agents:` следуют нативным настройкам агента и модели текущего runtime; `model_preset: free` всегда выполняет dispatch через `oma agent spawn`. Подробности конфигурации — в [Моделях по агентам](../guide/per-agent-models.md); для просмотра активной матрицы используйте [`oma doctor --profile`](../cli-interfaces/commands.md#doctor).
 
 ---
 
@@ -481,9 +481,9 @@ flowchart TD
 - Документировать баг в `.agents/results/bugs/`: сжатый отчёт из `resources/debugging-checklist.md` либо полный `resources/bug-report-template.md` для багов уровня Complex или CRITICAL/HIGH
 
 **Используемые инструменты code intelligence (Gortex или Serena):**
-- `find_symbol("functionName")` или навигация по символам Gortex: найти функцию
-- `find_referencing_symbols("Component")` или анализ влияния Gortex: найти все использования
-- `search_for_pattern("error pattern")` или поиск Gortex: найти похожие проблемы
+- `s.lsp.find_symbol` или навигация по символам Gortex: найти функцию
+- `s.lsp.find_referencing_symbols` или анализ влияния Gortex: найти все использования
+- `s.fs.search_for_pattern` или поиск Gortex: найти похожие проблемы
 
 ---
 

@@ -109,9 +109,26 @@ In the page, ask for each one with `use`, and handle `null` (not declared, or no
 What each capability does here, and what does not work on this computer, is in
 `artifact-type/reference/capabilities.md`. Read it before you use one. In short:
 
-- **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`.
-- **Declared, but only answer with an error here:** `mcp` (`server_not_connected`), `sample` (`tools_unavailable`),
-  `tts` and `paste` (`capability_disabled`). Write the page so it still works without them.
+- **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`,
+  `sample` and `mcp`.
+- **`sample`** asks one of the person's model sources to write (`await sample(prompt, { onText, signal })`,
+  `sample.json(…)`, page `tools`, and `images` when declared as `{"sample": {"images": true}}`). The person allows each
+  page first, in a dialog the first call opens; until then, or after "Not this page", calls reject `not_granted`, so the
+  page must say a model is needed and still work without one. `permissions.state('sample')` tells without asking,
+  `permissions.request('sample')` asks ahead of a call, `permissions.manage()` opens the person's AI models panel.
+  On a site it uses each viewer's own key, so a viewer with none is asked to add one, and a site may turn it off
+  (`tools_unavailable`): handle `not_granted` and an unavailable model as normal outcomes.
+- **`mcp`** calls tools of the person's connectors, declared tool by tool:
+  `{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}` (`host:<name>` for one an agent app
+  lends; `"mcp": true` alone declares nothing, and every call answers `server_not_connected`). `mcp.callTool(server,
+  tool, input)` resolves the answer with its `payload`, `mcp.server('github').search_issues(input)` the `payload`
+  alone; `listTools`, `describeTool`, `watchTool` (polls, never asks) and `invalidate` are there too. The person allows
+  each connector for this artifact on its first call, and confirms each call of a tool not marked read-only, so handle
+  `not_granted`, `server_not_found`, `needs_reauth` and `rate_limited` as outcomes the page shows. The confirmation
+  shows the whole arguments, so arguments over 64 KB reject `bad_request` (send less). `permissions.state('mcp:github')`
+  tells without asking. On a site every call answers `server_not_connected`.
+- **Declared, but only answer with an error here:** `tts` and `paste` (`capability_disabled`). Write the page so it
+  still works without them.
 - **Anything else** is unknown here: `use()` gives `null`.
 
 ## Where things go

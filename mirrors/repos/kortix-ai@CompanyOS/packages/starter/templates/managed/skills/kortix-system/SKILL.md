@@ -182,7 +182,7 @@ watch), set up this session's wake-up before you end the turn. Nobody asks.
 - `kortix triggers add|rm|enable|disable` edit `kortix.yaml`: a trigger fires
   after its CR merges, or at once with `--apply` (through the API, gated by
   your `kortix_permissions`). Then `kortix triggers fire <slug>` once.
-- Nobody watches a scheduled run: push what matters, stay silent otherwise.
+- Nobody watches a scheduled run: push what matters, stay silent otherwise. It reaches only the Drive folders added to its agent: add them first (`kortix-drives` → scheduled runs).
 - Say "scheduled run" or "loop" to people, not "cron job".
 </scheduling>
 

@@ -37,6 +37,23 @@ New artifacts go in the folder Cursor works in: `artifacts/<slug>`. In a Git che
 - `skills/open-artifact/`: the skill, carrying the daemon;
 - `hooks/hooks.json`: `sessionStart`, `postToolUse` and `stop`.
 
+## Pages that ask a model
+
+A page can ask a model for text (`use("sample")`). The Cursor CLI can answer it with your own Cursor plan: the page's
+consent dialog lists **Cursor**, "through its command line", with the line "Uses your Cursor plan. While it writes,
+Cursor's command line can still read files on this computer, and text in the page could steer it to." Nothing is sent
+until you allow the page, and the Shell's AI models panel shows each artifact's calls.
+
+- Each round runs `cursor-agent -p --mode ask` once, in an empty temporary folder (`generate` in
+  `packages/daemon/harnesses/cursor.json`). Its arguments make it read-only but cannot take its tools away, hence the
+  notice. The page's prompt never becomes a turn of your session.
+- Every tier answers with the Cursor CLI's own default model. The answer streams. Text only, no images; a page's tools
+  are described to the model in text.
+- It is offered only when `cursor-agent` is on `PATH` or in `~/.local/bin` (or `OPEN_ARTIFACT_CURSOR_BIN` names the
+  program). `open-artifact doctor --harness cursor` says whether Cursor can answer, and by which way.
+
+This entry was checked against one captured run of `cursor-agent`.
+
 ## Publish to a server
 
 A team admin can set the plugin's **Open Artifact server** variable (`OPEN_ARTIFACT_SERVER`) in the Cursor dashboard.

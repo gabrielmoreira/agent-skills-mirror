@@ -60,7 +60,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`plugins/innobuddy-cli/skills/innobuddy-cli/SKILL.md`](plugins/innobuddy-cli/skills/innobuddy-cli/SKILL.md) |
+| 2 | ✓ | [`plugins/innoscale-cli/skills/innoscale-cli/SKILL.md`](plugins/innoscale-cli/skills/innoscale-cli/SKILL.md) |
 | 3 | ✓ | [`skills/admet_druglikeness_report/SKILL.md`](skills/admet_druglikeness_report/SKILL.md) |
 | 4 | ✓ | [`skills/affinity_maturation/SKILL.md`](skills/affinity_maturation/SKILL.md) |
 | 5 | ✓ | [`skills/alanine_scanning_pipeline/SKILL.md`](skills/alanine_scanning_pipeline/SKILL.md) |

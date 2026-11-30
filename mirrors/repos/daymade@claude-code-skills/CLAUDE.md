@@ -157,8 +157,8 @@ For work becoming eligible after prerequisites arrive, use its
 
 For permission-sensitive fixtures, use Skill Creator's
 [execution-context verification recipe](daymade-skill/skill-creator/references/stateful-script-verification.md#execution-identity-and-permission-fixtures).
-For recovery/cache-test prerequisites, fixture isolation or invalid-fixture triage,
-use its [recovery-test recipe](daymade-skill/skill-creator/references/stateful-script-verification.md#establish-recovery-test-prerequisites).
+For recovery and cache tests, or for fixture isolation and triage, including background sync,
+follow the [stateful fixture setup and verification procedure](daymade-skill/skill-creator/references/stateful-script-verification.md#establish-recovery-test-prerequisites).
 For resumable writes to human-edited state, use its
 [interrupted-write controls](daymade-skill/skill-creator/references/stateful-script-verification.md#interrupted-writes-and-later-human-changes).
 For frozen helpers or separate interpreters, use its
@@ -234,6 +234,7 @@ For Shadowrocket module activation or database rule-order claims, use the same
 proxy-conflict reference; keep its dated build observations separate from current write acceptance.
 When a watchdog is suspected, first align the actual actor and state transitions through
 [macos-watchdog troubleshooting](daymade-macos/macos-watchdog/SKILL.md#troubleshooting-quick-map).
+When independent watchdog faults overlap and notifications repeat, use [incident cooldown and recovery](daymade-macos/macos-watchdog/references/alert-discipline.md#channel-isolation-and-fingerprint-stability).
 For an interrupted batch collector, follow [interrupted-batch recovery](daymade-macos/macos-watchdog/references/interrupted-batches.md). For intermittent network evidence, use the [collection and recovery acceptance SOP](debugging-network-issues/references/intermittent-evidence-collection.md).
 For unresolved tunnel packet-loss
 localization, read the [capture procedure](debugging-network-issues/references/packet-capture-recipes.md#four-boundary-tunnel-captures).
@@ -326,6 +327,8 @@ Skill's loop and reminder contract; keep current thresholds in the
 owning implementation.
 For an owner crash, historical replay timeout or recovery that remains pending,
 use the Skill's [recovery failure triage](daymade-claude-code/claude-code-hooks/references/recovery-failure-triage.md).
+For recurring tool blocks caused by failed inspection, use the Skill's
+[inspection failure triage](daymade-claude-code/claude-code-hooks/references/effect-and-cost-audit.md#triage-repeated-inspection-failures).
 For an existing hook's usefulness, repeated work, verdict reuse or latency, follow the
 [effect and cost audit](daymade-claude-code/claude-code-hooks/references/effect-and-cost-audit.md).
 For shared selection, source refresh, deadlines, status or rollback changes, load
@@ -502,7 +505,9 @@ reclaim, follow [growth attribution and target allocation](daymade-macos/macos-c
 ### Automated Test Suites (CI)
 
 For third-party model speed, protocol, concurrency or answer collection, enter
-[llm-eval-harness](llm-eval-harness/SKILL.md). For machine results, consumed inputs,
+[llm-eval-harness](llm-eval-harness/SKILL.md). For a streaming tool-call defect
+report, follow the [vendor evidence protocol](llm-eval-harness/references/vendor_evidence_protocol.md#evidence-package-what-to-capture-per-request).
+For machine results, consumed inputs,
 retained answers, output-directory reuse or interrupted runs, read its
 [machine-result contract](llm-eval-harness/references/machine-results.md).
 For endpoint throttling or exhausted quota, follow its
@@ -614,9 +619,8 @@ For company slots or human adjudication of a short match inside a longer name, f
 [minimum occurrence checks](daymade-audio/transcript-fixer/references/dictionary_identity_and_context.md#minimum-occurrence-checks-for-name-candidates).
 For finite written wording evidence, follow
 [written wording evidence](daymade-audio/transcript-fixer/references/review_queue_dashboard.md#written-evidence-for-ordinary-wording).
-Use the [CLI reference](daymade-audio/transcript-fixer/references/script_parameters.md#fix_transcriptionpy)
-to select the command; `fix_transcription.py` dispatch and command-combination
-checks own accepted combinations.
+For correction commands, use the [CLI reference](daymade-audio/transcript-fixer/references/script_parameters.md#fix_transcriptionpy).
+For preview, trap scans and term probes, use [Preview and evidence commands](daymade-audio/transcript-fixer/references/script_parameters.md#preview-and-evidence-commands).
 For domain-context location, configuration-directory selection or homophone-veto
 authoring, enter the [Domain Context Guide](daymade-audio/transcript-fixer/references/domain_context_guide.md).
 For project-bound queue appends or domain-only metadata repair, enter
@@ -648,8 +652,8 @@ Context-veto CLI regressions live in
 ### Feishu User Login Recovery
 
 When the version-matched identity guide requires restoring an authorized user
-login, enter [authorization recovery](lark-cli-router/references/auth-recovery.md).
-Keep device-flow commands, continuation and account/result verification there.
+login, or the user has just completed consent and the original read needs to
+resume, enter [authorization recovery](lark-cli-router/references/auth-recovery.md).
 For authorized bulk page- or minute-permission updates, cross-tenant grants,
 export/copy settings, or interrupted permission batches, enter
 [permission-batch recovery](lark-cli-router/references/permission-batch-recovery.md)
@@ -704,14 +708,15 @@ For failures while completing a retrieval, enter
 For an existing hook integration or a blocked read-only discovery command, use its
 [companion-hook procedure](daymade-claude-code/prior-work-retrieval/SKILL.md#companion-hooks)
 and [discovery boundaries](daymade-claude-code/prior-work-retrieval/SKILL.md#boundaries).
-Standalone status prompts do not create a retrieval requirement; the one-turn
-Stop exception for an already-active requirement, including its retained write
-gate, is defined there.
+For a stale required-source receipt, check the
+[active retrieval and continuation procedure](daymade-claude-code/prior-work-retrieval/SKILL.md#maintainer-verification).
 
 ### Local Conversation History Boundary
 
-For missing Codex terminals, including ToDesk/headless sessions, enter
-[terminal-session recovery](daymade-claude-code/read-codex-history/references/terminal-session-recovery.md).
+For missing Codex terminals, use
+[terminal-session recovery](daymade-claude-code/read-codex-history/references/terminal-session-recovery.md)
+to establish the original terminal owner and identify the missing sessions.
+For an authorized reopening, follow that procedure's destination handoff.
 
 For reconciliation of an already-resumed native Goal, read
 [native Goal reconciliation](daymade-claude-code/continue-codex-work/references/native-goal-reconciliation.md)
@@ -758,10 +763,12 @@ For Claude history discovery without a known Session, use
 [read-claude-code-history's indexed search entry](daymade-claude-code/read-claude-code-history/SKILL.md#indexed-content-search).
 Keep executable examples and coverage requirements in that owner.
 
-For Antigravity (`agy`) indexed inventory, FTS5 search, exact-session evidence, or
-locating recently interrupted or resumed sessions whose SQLite timestamps lagged, use
+For Antigravity (`agy`) history and exact-session evidence, use
 [Antigravity (agy)](daymade-claude-code/read-claude-code-history/SKILL.md#antigravity-agy).
-Keep commands and stale-timestamp handling in that owner.
+To carry forward an Antigravity conversation in the current agent, use
+[Take over Antigravity work](daymade-claude-code/local-conversation-history/references/antigravity-takeover.md).
+When changing the takeover boundary or reader handoff, run the
+[isolated takeover replay](daymade-claude-code/local-conversation-history/evals/README.md).
 
 For Codex session inventory, launch-source interpretation or task clustering, use
 [Recent inventory](daymade-claude-code/read-codex-history/SKILL.md#recent-inventory).
@@ -811,31 +818,8 @@ them instead of restating volatile protocol facts.
 
 ### Ghostty Terminal Sessions
 
-For pre-reboot snapshots of local Claude Code / Codex / Antigravity (`agy`) CLI sessions
-across terminals, or restoring and reconciling their IDs in Ghostty, enter
-[`ghostty-use`](ghostty-use/SKILL.md).
-Unmanaged/legacy manual Codex account
-switches start at its
-[account-owner selection](ghostty-use/references/codex-account-switch.md#choose-the-account-owner-first).
-For blocked/delegated reopening, follow its
-[original-set route](ghostty-use/references/codex-account-switch.md#reopen-the-original-recorded-set-not-a-blank-session).
-Before selecting a recovery set or assessing completeness, follow the
-[recovery entry decision tree](ghostty-use/SKILL.md#entry-decision-tree).
-For observer upgrades and deployment freshness, follow
-[upgrade an existing observer](ghostty-use/references/automatic-snapshots.md#upgrade-an-existing-observer), then
-[verify observation health](ghostty-use/references/automatic-snapshots.md#verify-observation-health).
-Before a restore or retry, follow its
-[current-set reconciliation](ghostty-use/references/restore_mechanics.md#reconcile-the-current-wanted-set).
-For recorded relative tab order and custom-title restoration, follow
-[recorded tab layout restoration](ghostty-use/references/restore_mechanics.md#restore-recorded-tab-order-and-titles).
-After process reconciliation, and before a complete GUI acceptance pass that must
-not foreground Ghostty, follow
-[history-readiness acceptance](ghostty-use/references/restore_mechanics.md#verify-history-readiness-after-process-reconciliation).
-Keep per-requested-ID GUI readback; process checks and delivery receipts are not
-substitutes. For low-overhead traversal, follow
-[ordered native-tab acceptance](kimi-use/references/kimi-cu-desktop-automation.md#原生标签页的顺序验收).
-For change-only automatic backups, use its
-[automatic workflow](ghostty-use/references/automatic-snapshots.md).
+For terminal snapshots, recovery, or finding restored tabs the user cannot see, start with
+the [`ghostty-use` decision tree](ghostty-use/SKILL.md#entry-decision-tree).
 
 For one-shot helper exits or attribution of an exited terminal, enter
 [helper terminals and original sessions](ghostty-use/SKILL.md#one-shot-helper-terminals-and-original-sessions).
@@ -869,6 +853,8 @@ For Codex reset announcements or account quota questions, enter
 per-account queries, saving a live reading, adjacent-reset attribution or browser restoration.
 For unused quota, reset gains or avoidable waste, follow
 [waste and added capacity](tibo-reset-codex/references/account-usage.md#浪费与新增容量).
+For spending banked resets before renewal or a plan downgrade, enter
+[renewal planning](tibo-reset-codex/references/account-usage.md#续费前使用备用重置).
 Treat
 [query_usage.py](tibo-reset-codex/scripts/query_usage.py) as the executable authority
 for query parameters, supported response fields and exit behavior;
@@ -876,7 +862,7 @@ for query parameters, supported response fields and exit behavior;
 claim/evidence attribution and `claim_gate`. For local
 snapshot reconstruction, [scan_rollouts.py](tibo-reset-codex/scripts/scan_rollouts.py)
 owns candidate output. An unfulfilled
-reset promise, missing execution signals or deadline-bound quota work enters the Skill's
+reset promise or missing execution signal enters the Skill's
 [monitoring and stop contract](tibo-reset-codex/SKILL.md#监测轮从信息到可行动信号) and
 [output contract](tibo-reset-codex/SKILL.md#输出合同先给结论再交代边界).
 For a missed reset notification, enter its
@@ -903,6 +889,8 @@ label and message at a human confirmation gate. Unknown target identity fails
 fast. Automatic self delivery also requires the config-bound sender path and
 digest; a matching basename is not identity. A pending item is not a delivery
 receipt, and an automatic outbox path gets one non-retrying HTTP attempt.
+Reviewed historical unknown/interrupted receipt reconciliation enters the
+[notification reconciliation contract](setup-notifications-via-wecom/references/historical-unknown-reconciliation.md).
 
 ### Testing Skills Locally
 
@@ -1002,7 +990,7 @@ For first-push route selection, branch publication or PR creation, read
 [the publication preflight and recipe](github-ops/references/pr_operations.md#basic-pr-creation)
 before preparing the task checkout, including sparse and `--no-checkout` worktrees.
 
-For repository recovery or convergence under concurrent work, enter
+For repository recovery, a divergent local `main`, or convergence under concurrent work, enter
 [git-safety-net's Outcome contract](git-safety-net/SKILL.md#outcome-contract--keep-the-safety-net-subordinate-to-the-users-job).
 For branch or ref retirement, follow
 [Preservation before retirement](git-safety-net/references/merge_verification.md#preservation-before-retirement).
@@ -1010,12 +998,17 @@ For consolidating completed-task evidence, enter
 [task evidence closeout](daymade-macos/macos-cleaner/references/task-evidence-closeout.md).
 For stash export or independent recovery, follow the
 [stash recovery procedure](git-safety-net/references/recovery_playbook.md#export-and-recover-selected-stashes).
-For final resource readback against the original inventory, follow the
-[terminal-state procedure](git-safety-net/references/merge_verification.md#5-prove-the-user-visible-terminal-state).
+For convergence closeout, follow
+[content delivery and resource verification](git-safety-net/references/merge_verification.md#5-prove-the-user-visible-terminal-state).
+When work survives only in a backup, use the
+[recovery-copy and report-delivery procedure](git-safety-net/references/merge_verification.md#6-retire-task-owned-temporary-recovery-artifacts).
 For a failed fast-forward, a partly synchronized checkout, or a shared-checkout sync blocked by dirty or diverged state, use its
 [guarded checkout recovery procedure](git-safety-net/references/prevention_practices.md#guarded-checkout-recovery).
 For local snapshot failures involving an index lock or commit-hook refusal, use its
 [snapshot recovery procedure](git-safety-net/references/recovery_playbook.md#blocked-local-snapshots).
+When a tracked file is absent from the worktree, use its
+[unmaterialized LFS triage](git-safety-net/references/recovery_playbook.md#a-missing-working-tree-file-may-be-an-unmaterialized-lfs-object)
+before reporting loss; the procedure owns carrier enumeration and the local-versus-remote conclusion boundary.
 For Tibo's application retry and acceptance, follow
 [the forecast journal owner](tibo-reset-codex/references/forecast-feedback.md#快照诊断与显式恢复).
 For inherited upload restrictions, source paths hidden by ignore rules, or selected/delegated
@@ -1049,6 +1042,8 @@ When individual approvals disagree with effective merge requirements, use
 [the landing diagnosis](github-review-pr/references/remediation_and_landing.md#merge-with-the-reviewed-head-guard).
 For archive/ingestion repair publication, enter
 [the repair and publication preflight](github-review-pr/references/remediation_and_landing.md#prepare-an-isolated-repair-environment).
+To check whether the reviewed PR head can land, use the
+[read-only landing preflight](github-ops/references/pr_operations.md#landing-preflight).
 For direct, queued or separately authorized bypass merges, disclosed CI setup failures,
 refusal diagnosis and landed-rule readback,
 follow the [checked-merge workflow](github-ops/references/pr_operations.md#merging-prs).
@@ -1075,8 +1070,9 @@ local `main` guarantees divergence the moment its PR merges. These rules keep
 Before pushing shipped Skill changes, follow
 [skill release readiness](daymade-skill/skill-creator/references/release-readiness.md).
 The existing pre-push entry checks committed current-review evidence for the exact head.
-Local installed-content adoption is a post-publication gate only when local availability
-is authorized; do not make it a pre-push prerequisite or claim parity from publication alone.
+For releases that include local availability, follow the
+[installation target preflight](daymade-skill/skill-creator/references/release-readiness.md#preflight-the-local-installation-target)
+and [local adoption](daymade-skill/skill-creator/references/release-readiness.md#post-publication-local-adoption).
 
 `.githooks/pre-commit` and `.githooks/pre-push` dispatch to
 `scripts/git-mainline-guard.mjs`, which rejects direct local-main work and stale
@@ -1135,8 +1131,6 @@ route above before treating another writer's unrelated changes as a reason to
 leave the task waiting. This does not permit overwriting that writer's files or
 claiming the whole checkout is current.
 
-For divergent local `main`, recovery-material selection or branch/worktree retirement,
-follow [git-safety-net](git-safety-net/SKILL.md).
 For named linked-worktree retirement, including a materialized Git LFS file, follow the
 [worktree retirement procedure](git-safety-net/references/merge_verification.md#worktree-retirement--prove-the-checkout-is-disposable-before-removal)
 for preparation, recovery and current-state verification.
@@ -1216,11 +1210,7 @@ The marketplace is configured in `.claude-plugin/marketplace.json`:
    - Bump when: Adding/removing skills, adding/removing suite plugins, major marketplace restructuring
    - Semantic versioning: MAJOR.MINOR.PATCH
 
-2. **Plugin release identity** (`.claude-plugin/marketplace.json` → `plugins[].version`)
-   - The registered plugin owns the release version. Suite members share their suite's
-     version; a standalone Skill uses its own plugin entry.
-   - Follow [skill-creator's versioning contract](daymade-skill/skill-creator/SKILL.md)
-     for change classification and release identity.
+2. [Plugin release identity](daymade-skill/skill-creator/references/publishing-and-packaging.md#step-8-update-marketplace)
 
 ### ⚠️ Updating Existing Skills (MANDATORY)
 

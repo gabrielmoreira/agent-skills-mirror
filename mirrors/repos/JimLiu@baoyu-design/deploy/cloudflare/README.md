@@ -163,6 +163,8 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_CONTENT_SAME_SITE` | `true` for one zone serving both origins (step 4). Off by default; the person's decision. With it, the site runs no `page` artifacts. |
 | `OA_PAGE_NETWORK` | What a `page` artifact may fetch: `self` (default) its own origin only, `https` any https origin too. Another value is a configuration error naming it. |
 | `OA_TYPES_PUBLISH` | Who may publish a type to the site: `admins` (default), `members` or `off`, as on Node; always `off` with `OA_CONTENT_SAME_SITE`. Another value is a configuration error naming it. See [Published types](#published-types). |
+| `OA_SAMPLE` | `viewer-key` (default): a page's `sample` and an editor's model features use each viewer's own key, kept in their browser, which calls the endpoint itself; `off`: not offered (a page's call rejects `tools_unavailable`). Another value is a configuration error naming it. See `docs/hosting.md`, "Pages and editors that ask a model". |
+| `OA_SAMPLE_ENDPOINTS` | Comma-separated https origins a viewer may use as a model endpoint; the app origin's `connect-src` allows exactly these. Unset: any https endpoint. |
 | `OA_OWNER_KEY` | Required while the owner-key sign-in is on (the default). A Worker cannot print a key it made up. |
 | `OA_DEBUG_STATS` | Local only: `1` adds `x-open-artifact-d1: queries=…;read=…;written=…` to every answer and answers `/__open-artifact/stats`. Honoured only while `OA_APP_ORIGIN` is a localhost origin. |
 

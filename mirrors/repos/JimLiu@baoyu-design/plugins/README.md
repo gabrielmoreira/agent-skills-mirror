@@ -40,6 +40,34 @@ https://<site>/t/<id>` installs one from its page on a site, through that site's
 on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one. `open-artifact import <zip>` brings an artifact's archive in from
 another computer.
 
+A page that asks a model (`use("sample")`) can be answered by an agent app with its own model and plan, once the
+person picks that app in the consent dialog. The daemon reaches each app by the best way it has
+([Answering pages' model calls](../docs/integrating/sampling.md#other-ways-your-app-can-answer)):
+
+| App | Answers by | Notes |
+|---|---|---|
+| Pi | its adapter (`sample.create`) | the session's model, with images when that model reads them; streaming, page tools, cancel |
+| OMP | its adapter (`sample.create`) | the tiers from your `smol` / `default` / `slow` roles, images when the session's model reads them; streaming, page tools, cancel |
+| DeepSeek Harness | its adapter (`sample.create`) | its default model (the session's for "the model you use"), text only; streaming, page tools, cancel |
+| Hermes Agent | its adapter (`sample.create`, through `open-artifact harness --stdio`) | your active Hermes model (`ctx.llm`), text only; the answer arrives in one piece, page tools are described in text, a request cannot be stopped; a model the page names only with `llm.model_override` granted |
+| Claude Code, GitHub Copilot CLI | its command line (`generate` in the shipped profile, run with no tools) | listed only when `claude` / `copilot` is found on this computer |
+| Codex, Cursor | its command line (`generate`, run read-only) | listed only when `codex` / `cursor-agent` is found; the dialog says the command line can still read files while it writes |
+| any MCP client that declares `sampling` | MCP sampling (`sampling/createMessage`) | the answer arrives in one piece; through `open-artifact mcp` or HTTP MCP |
+| Antigravity, ZCode, ChatGPT | MCP sampling only, if their MCP client declares it | no adapter that declares `caps.sample` and no `generate` in their profiles |
+
+How far each row was checked: the adapters' rows (Pi, OMP, DeepSeek Harness, Hermes Agent) are what their code and
+tests show, against the kit's fake daemon with the app's model call faked: the apps themselves were not run for
+them. Each command-line entry was checked against one captured run of that app's command line. MCP sampling was
+tested with a fake MCP client only.
+
+An app whose adapter later declares `caps.sample` answers by it instead of its command line.
+`open-artifact doctor --harness <name>` says which way an app answers by, or why it cannot.
+
+A page can also call tools of MCP servers (`use("mcp")`): the connectors set up on this computer, or, as
+`host:<name>`, a server an agent app lends through its adapter (Harness API feature `mcp.proxy`,
+[Lending your app's connectors to pages](../docs/integrating/connectors.md)). None of the plugins here lends its
+servers.
+
 Pages open where the person already is: in the app itself when its adapter can show them (DeepSeek Harness), else
 in the agent app's built-in browser (Codex, Cursor, Claude, Antigravity, VS Code), which the agent opens with the page's
 `view_url`. The daemon opens the computer's browser only when the agent asks it to (`Artifact {action: "open"}`), which

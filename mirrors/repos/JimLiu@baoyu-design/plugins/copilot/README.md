@@ -53,6 +53,22 @@ To keep them under your own Open Artifact folder instead (`~/OpenArtifact/<proje
 - `skills/open-artifact/`: the skill, carrying the daemon;
 - `hooks.json`: `sessionStart`, `userPromptTransformed` and `agentStop`.
 
+## Pages that ask a model
+
+A page can ask a model for text (`use("sample")`). The Copilot CLI can answer it with your own GitHub Copilot plan:
+the page's consent dialog lists **GitHub Copilot**, "through its command line", with the line "Uses your GitHub
+Copilot plan." Nothing is sent until you allow the page, and the Shell's AI models panel shows each artifact's calls.
+
+- Each round runs `copilot -p` once, in an empty temporary folder, with every tool denied, no custom instructions and
+  no built-in MCP servers (`generate` in `packages/daemon/harnesses/copilot.json`). The page's prompt never becomes a
+  turn of your session.
+- Every tier answers with the Copilot CLI's own default model. The answer streams. Text only, no images; a page's
+  tools are described to the model in text.
+- It is offered only when `copilot` is on `PATH` (or `OPEN_ARTIFACT_COPILOT_BIN` names the program).
+  `open-artifact doctor --harness copilot` says whether Copilot can answer, and by which way.
+
+This entry was checked against one captured run of `copilot`.
+
 ## Publish to a server
 
 The Copilot CLI passes its environment to the plugin's MCP server, so `OPEN_ARTIFACT_REMOTE` (and the other

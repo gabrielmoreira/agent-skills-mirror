@@ -250,6 +250,40 @@ export function cardOf(report) {
 
 `on('artifact')` 报告作品库里每个 `created`、`updated` 或 `removed` 的作品，以及谁改的、改了哪些文件。只有当你的 harness 的某个会话拥有它时，`session` 和 `workspace` 才有值；`removed` 报告不带会话，所以要按链接找卡片：同一个文件里的 `followArtifacts` 会把它从每个会话里删掉。用 `open-artifact://artifact/<id>` 链接作键：daemon 换端口重启后页面地址会变，`viewUrl(url)` 给出当前地址。
 
+## 可选：替页面调用模型
+
+页面可以向模型要一段文字，由用户选谁来回答。给 `createHarness` 传 `sample`，你的应用就成了可选的一项：它用自己的模型和额度回答每一轮，授权、次数上限、缓存和工具的多轮循环仍由 daemon 负责。
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  wake,
+  sample: {
+    caps: { stream: true },
+    run: async (round, { onText, signal }) => myModel.answer(round, { onText, signal }),   // → { text, stop, model?, usage? }
+  },
+});
+```
+
+这一轮不是拥有该作品的会话里的回合：没有历史，没有会话的工具，`session` 只供参考。[替页面调用模型](integrating/sampling.zh-CN.md)讲了一轮的内容、流式输出、取消、拒绝和测试。
+
+## 可选：把你的应用的 MCP 服务器借给页面
+
+页面可以调用 MCP 服务器的工具。除了这台电脑的连接器（`connectors.json`），它还可以用 `host:<名字>` 指明你的应用的某个服务器。给 `createHarness` 传 `mcp` 就能把它们借出去：你列出服务器和工具、执行每次调用，页面的声明、用户的许可、对可能改动数据的调用的确认和计数仍由 daemon 负责。
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  wake,
+  mcp: {
+    listTools: async ({ server }) => ({ servers: await myApp.mcpServers(server) }),   // [{ server, tools, authStatus? }]
+    callTool: async ({ server, tool, arguments: args }, { signal }) => myApp.mcpClient(server).callTool({ name: tool, arguments: args }, { signal }),
+  },
+});
+```
+
+[把你的应用的连接器借给页面](integrating/connectors.zh-CN.md)讲了检查的顺序、拒绝、取消和测试。
+
 ## 命令与 skill
 
 人通过输入命令来要一个作品。默认是 `/open-artifact <type> <要做什么>`；你的应用可以用自己的命令名，写在 `commands`（`createHarness({ commands: ['artifact'] })`）或 profile 里。
@@ -308,6 +342,8 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 框架、顶层视图、源、缩略图、主题 | [integrating/embedding.zh-CN.md](integrating/embedding.zh-CN.md) |
 | 页面在另一台电脑上的类型 | [integrating/remote-types.zh-CN.md](integrating/remote-types.zh-CN.md) |
 | 哪个运行时会启动、更新、锁定版本 | [integrating/runtime.zh-CN.md](integrating/runtime.zh-CN.md) |
+| 用你应用的模型替页面调用模型 | [integrating/sampling.zh-CN.md](integrating/sampling.zh-CN.md) |
+| 把你应用的 MCP 服务器借给页面 | [integrating/connectors.zh-CN.md](integrating/connectors.zh-CN.md) |
 | 不用 JavaScript 写的适配器 | [integrating/non-node.zh-CN.md](integrating/non-node.zh-CN.md) |
 | 信任边界汇总 | [integrating/security.zh-CN.md](integrating/security.zh-CN.md) |
 | 假 daemon、`doctor`、CI | [integrating/testing.zh-CN.md](integrating/testing.zh-CN.md) |

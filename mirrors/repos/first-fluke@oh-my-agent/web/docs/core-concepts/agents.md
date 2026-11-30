@@ -107,7 +107,7 @@ flowchart TD
     same -->|no| spawn
 ```
 
-> **Per-agent model dispatch:** each role's vendor, model, and effort come from `.agents/oma-config.yaml` (or `.agents/oma-config.cue`, with an optional `.local` overlay). With `model_preset: auto`, the default for new installs, roles without an `agents:` override follow the current runtime's native agent and model settings; `model_preset: free` always dispatches through `oma agent spawn`. See [Per-Agent Models](../guide/per-agent-models.md) for configuration details and [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) to inspect the live matrix.
+> **Per-agent model dispatch:** each role's vendor, model, and effort come from `.agents/oma-config.yaml`. With `model_preset: auto`, the default for new installs, roles without an `agents:` override follow the current runtime's native agent and model settings; `model_preset: free` always dispatches through `oma agent spawn`. See [Per-Agent Models](../guide/per-agent-models.md) for configuration details and [`oma doctor --profile`](../cli-interfaces/commands.md#doctor) to inspect the live matrix.
 
 ---
 
@@ -481,9 +481,9 @@ The coverage matrix has four layers (L3, L4, mesh, L7), four boundaries (multi-t
 - Document the bug under `.agents/results/bugs/`: the condensed report in `resources/debugging-checklist.md`, or the full `resources/bug-report-template.md` for Complex or CRITICAL/HIGH bugs
 
 **Code intelligence tools used (Gortex or Serena):**
-- `find_symbol("functionName")` or Gortex symbol navigation: locate the function
-- `find_referencing_symbols("Component")` or Gortex impact analysis: find all usages
-- `search_for_pattern("error pattern")` or Gortex search: find similar issues
+- `s.lsp.find_symbol` or Gortex symbol navigation: locate the function
+- `s.lsp.find_referencing_symbols` or Gortex impact analysis: find all usages
+- `s.fs.search_for_pattern` or Gortex search: find similar issues
 
 ---
 

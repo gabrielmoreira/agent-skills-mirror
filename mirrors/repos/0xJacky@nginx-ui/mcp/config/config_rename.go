@@ -79,6 +79,15 @@ func handleNginxConfigRename(ctx context.Context, request mcpgo.CallToolRequest)
 		}
 	}
 
+	// Nothing may be moved into, out of or over the nginx modules
+	// directory, whose files load_module trusts without the two-factor
+	// step-up: neither end may lie in it or hold it.
+	for _, path := range []string{origFullPath, newFullPath} {
+		if err := config.ValidateConfigWritePath(path); err != nil {
+			return nil, err
+		}
+	}
+
 	if helper.FileExists(newFullPath) {
 		return nil, ErrFileAlreadyExists
 	}

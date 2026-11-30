@@ -201,6 +201,34 @@ open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIG
 
 每个角色在页面上能做什么、哪些内容和发布它的电脑同步：见 [站点上的 Page](types/page.zh-CN.md#在站点上)。
 
+## 调用模型的页面和编辑器
+
+声明了 `sample` 的页面，以及编辑器里用模型的功能（Sheets 的 **Suggest tools**），在站点上（Node 或 Cloudflare）用的是**看的人自己
+的 key**。站点自己没有 key，不用登录模型服务商，也不会列出 Agent 应用。
+
+- 第一次调用会弹出和电脑上一样的授权对话框。看的人在那里添加模型来源，也可以在主页的**模型**标签页里添加：endpoint、API
+  key 和要用的模型。key 存在这个浏览器里，按应用源和登录的账号分开（没登录的人记在 `anon` 下）。勾选**只在这个标签页用**，
+  key 只留在标签页的内存里，刷新就没了。**忘掉**会把它删掉。退出登录会先从这个浏览器里删掉这个账号的 key，再通知站点；允许过什么、
+  用量记录都还在。改一个已存的来源时，只有类型和 endpoint 的源都没变，key 才会保留；改了其中任何一个，都要重新填 key。
+- 只有在看的人自己在站点上拥有的作品里，才能把页面允许给“所有 Page 作品”或“所有作品”。别人的作品里，对话框只提供“这个页面”，
+  之前更宽的允许在那里也不算数。
+- 浏览器从不跟随 endpoint 的重定向：被重定向的调用或连接测试以 `upstream_error` 失败，并请对方填最终地址。key 被拒时用固定的
+  说明，key（或它的一段）从不出现在任何消息里。
+- key 在浏览器里由站点自己的代码经手，任何让人填 key 的网页都是这样：看的人只应该在信任的站点上填，也可以勾**只在这个标签页用**、
+  用设了额度上限的 key 来少担风险。表单里有这句提示。
+- 浏览器自己调用 endpoint，从应用源上的 Shell 发出。key 不会到页面、内层 shell 或站点的服务器。所以**endpoint 必须允许来自
+  站点应用源的调用（CORS）**。很多服务商的 API 不允许；常见做法是用一个允许的网关（比如 OpenAI 兼容的代理）。表单里的“测试
+  连接”会说明浏览器连不上。https 站点上，endpoint 要是 https（或 `localhost`）；公网站点调用看的人自己网络里的地址，浏览器
+  也可能拦下，除非 endpoint 允许。
+- 允许、限额、AI 标记和它的用量面板和电脑上一样，按浏览器和账号分别记。
+- **`OA_SAMPLE`**：`viewer-key`（默认）或 `off`。`off` 时没有模型标签页，也不弹对话框；页面的调用以 `tools_unavailable`
+  拒绝，编辑器也不提供用模型的功能。启动输出里的 `models:` 一行会写明。
+- **`OA_SAMPLE_ENDPOINTS`**：看的人只能用这些 endpoint，用逗号分隔的源（`https://api.openai.com,https://gateway.example.com`）。
+  不设就是任意 https endpoint。应用源的 `connect-src` 放行这个列表（或 `https:`）；页面自己的源从不放宽。
+- 站点的服务器从不调用模型：类型在服务端的 `sample` 在站点上会被拒绝。
+- 站点不提供连接器：页面的 `use("mcp")` 仍会拿到它的命名空间，但每次调用都以 `server_not_connected` 拒绝。连接器只在
+  所有者自己的电脑上。
+
 ## 发布的类型
 
 运行页面的 **Node** 站点也会保存人们发布给它的类型（`open-artifact types publish`，见

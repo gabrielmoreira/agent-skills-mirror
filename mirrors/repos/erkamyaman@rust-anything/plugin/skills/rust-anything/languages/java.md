@@ -2,7 +2,10 @@
 
 The bridge is typed JNI with a generated binary wire, in wrapper classes that keep the original
 `public static` methods. `char`, `Object`, unordered `Set`, `BigInteger`/`BigDecimal`, functional
-interfaces, streams, generic and variadic methods stay in Java. When the unit imports classes from
+interfaces, streams, generic and variadic methods stay in Java, and so does a method that reads app
+state: a singleton (`LocaleManager.instance()`, `getInstance()`), a static field that is not
+`final`, the clock or the default locale, directly or through the unit's other methods. Port its
+pure part with that state as parameters. When the unit imports classes from
 outside it, set `CLASSPATH` to the jars and class folders the project builds against before
 `record`, `diff` and `bench`.
 

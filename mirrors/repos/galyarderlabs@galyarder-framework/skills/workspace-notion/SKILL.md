@@ -26,7 +26,7 @@ This skill is Notion-native. The workspace is the source and the destination. Us
 - The operator asks to capture knowledge, prepare meeting materials, or turn a spec into linked tasks, all inside Notion
 - The operator names a Notion page, database, or workspace as the source
 
-Do not use this for web research. That is `grounded-research`. Do not use this for the operator's Obsidian vault. That is `second-brain`.
+Do not use this for web research. That is `grounded-research`. Do not use this for the operator's personal knowledge vault. That is `second-brain`.
 
 ## Prerequisites
 

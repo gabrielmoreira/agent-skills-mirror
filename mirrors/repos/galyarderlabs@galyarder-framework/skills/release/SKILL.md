@@ -3,7 +3,7 @@ name: release
 description: >
   Coordinate a Forge Anything release: semver from package.json, checks and
   gates through scripts/release.sh, and a version tag that triggers the
-  release workflow to build the prebuilt forge binaries and create the
+  release workflow to build the prebuilt forge-anything binaries and create the
   GitHub Release. Use when leadership asks to ship a release, not merely
   to discuss versioning.
 ---
@@ -57,7 +57,7 @@ If any precondition fails, stop and report the blocker.
 Forge Anything releases with semver:
 
 1. `package.json` is the only version source. The tag is `v<version>` (for example `v3.0.2`).
-2. Pushing the tag triggers `.github/workflows/release.yml`, which builds the `forge` CLI for 5 targets (Linux x86_64 and aarch64, macOS x86_64 and aarch64, Windows x86_64), smoke-checks each binary it can run, and creates the GitHub Release with the 5 archives plus `SHA256SUMS`. Release notes are generated from merged PRs.
+2. Pushing the tag triggers `.github/workflows/release.yml`, which builds the `forge-anything` CLI for 5 targets (Linux x86_64 and aarch64, macOS x86_64 and aarch64, Windows x86_64), smoke-checks each binary it can run, and creates the GitHub Release with the 5 archives plus `SHA256SUMS`. Release notes are generated from merged PRs.
 3. `install.sh` installs the prebuilt binary from the latest GitHub Release (or a specific version), verifying its SHA256 against `SHA256SUMS`.
 4. There is no npm publish, no canary, no Docker image, no `releases/` directory, no `workflow_dispatch`, and no pnpm. The branch is `main`, not `master`. Do not use the old calver and canary wording in any release work.
 
@@ -134,7 +134,7 @@ If the workflow fails, fix the cause on `main` and ship a new patch version. Nev
 
 ```bash
 FORGE_VERSION=<version> ./install.sh --prefix /tmp/forge-<version>-check
-/tmp/forge-<version>-check/forge --version
+/tmp/forge-anything-<version>-check/forge-anything --version
 ```
 
 3. Smoke-test the published binaries end to end:
@@ -143,7 +143,7 @@ FORGE_VERSION=<version> ./install.sh --prefix /tmp/forge-<version>-check
 ./scripts/docker-onboard-smoke.sh --from-release <version>
 ```
 
-This downloads the published release and checks the install, the reported version, `forge smoke`, and a scaffold. It only works once a published release with assets exists: the first binary release is what proves this path. If no release assets exist yet, say so instead of claiming the check ran.
+This downloads the published release and checks the install, the reported version, `forge-anything smoke`, and a scaffold. It only works once a published release with assets exists: the first binary release is what proves this path. If no release assets exist yet, say so instead of claiming the check ran.
 4. Confirm the default path: a plain `./install.sh` installs the version marked latest.
 
 ## Step 7  Manual paths (only when the workflow did not create the release)

@@ -76,7 +76,7 @@ A marketing plan and its materials (context document, audit findings, copy, CRO 
 - Every CRO change has a hypothesis written before the test and a result read after it.
 - The product marketing context is current: version and changelog show the last change.
 
-## How this skill carries the Forge value
+## The Forge Mark
 
 No AI slop: copy uses customer words and numbers, not hype adjectives. Flow ideas to give back: the package ends as published pages, shipped copy, and running tests, not as a plan document. Everything evidence-based: claims trace to analytics, search data, or named experiments. Report by work: each piece of work reports what was done, what the data said, and what is next. Use related skills: `seo-audit` and `analytics-tracking` from the repo, plus `campaign-analytics` where it fits. Update the agent memory: record positioning changes, test results, and AI search standing in the growth-strategist memory.
 

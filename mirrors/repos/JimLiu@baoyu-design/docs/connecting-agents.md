@@ -495,7 +495,9 @@ An agent that cannot run Open Artifact on its computer (a hosted agent, a phone 
 
    and the metadata names the authorization server (`/oauth/authorize`, `/oauth/token`, `/oauth/register`,
    `/oauth/revoke`; OAuth 2.1 with PKCE). Clients register themselves, use a Client ID Metadata Document (an https
-   client id), or are listed by the site's admin in `OA_OAUTH_CLIENTS`.
+   client id), or are listed by the site's admin in `OA_OAUTH_CLIENTS`. The address a client comes back to must be
+   one it registered. For an `http` address on the client's own computer (`127.0.0.1`, `[::1]` or `localhost`) the
+   port may differ, since such clients open a new port at each sign-in; the host, path and query must still match.
 2. The person signs in to the site if needed and sees the consent page:
 
    > **Connect an app** — Test MCP client asks to use Open Artifact on this site as you. It runs at 127.0.0.1:9, and
@@ -555,6 +557,18 @@ the page there shows them with **Data as of <time>, from <owner>'s computer**.
 Not run here: no dashboard with a live connector was published while writing this guide. The behaviour above is read
 from `packages/daemon/src/data-refresh.ts`, the Share panel and the Data editor; the repository's
 `e2e/host-data.test.mjs` and `e2e/cloudflare-data.test.mjs` cover it.
+
+## Pages that use a model or connectors
+
+A page published to a site keeps its declaration, but what it reaches there differs from your computer:
+
+- **`sample`** runs with **each viewer's own key**, added in the same consent dialog and kept in their browser, which
+  calls the endpoint itself. Your keys, your agent apps and your permissions stay on your computer; a viewer allows
+  the page again for themselves. The site's operator may turn this off (`OA_SAMPLE=off`); then the page's calls reject
+  and it should show that a model is not available. See
+  [Pages and editors that ask a model](hosting.md#pages-and-editors-that-ask-a-model).
+- **`mcp`** is not served on a site: every call rejects `server_not_connected`. Unlike a Data dashboard, a page's
+  connector answers are not taken on your computer and put on the site.
 
 ## Limits
 

@@ -33,6 +33,43 @@ artifact (the name is made for one artifact and one person). A hostile page gets
 on its own origin, with no page token, no cookie and the network policy the site sets; what it asks the inner shell
 for is checked on the site against the viewer's live role. A viewer reads what a viewer may, whatever the page says.
 
+### Connectors your app lends to pages
+
+When your caps declare `mcp`, a page can call the servers your app is connected to, as `host:<name>`
+([connectors](connectors.md)). What a page can reach that way, and what stands in between:
+
+- **Only what it declared, only what you list.** The page names each server and tool in its declaration when the agent
+  publishes it; any other call fails `not_in_manifest` before you are asked. A server you do not list in
+  `mcp.listTools` is `server_not_connected`. The page never learns your other servers, their credentials, or anything
+  about your sessions.
+- **The person allows it, per artifact.** The first call to a connector opens a dialog in the Shell that names the
+  page, the connector, that an agent app lends it, and the tools the page declares, with "Don't allow" focused. The
+  answer is kept for that artifact only, never for its type or for every artifact. A tool your listing marks
+  `readOnlyHint: true` then runs; any other call opens a confirmation that shows the tool and its arguments (and a
+  warning when you mark it `destructiveHint`), unless the person chose to remember it (this tool, or all declared
+  tools). A `watchTool` poll never asks: a call that would need the person fails instead. Where no Shell shows the
+  page, the call waits on a link to answer in Open Artifact.
+- **What the daemon keeps:** the declaration check, the permissions (`grants.json`, artifact tier only, "Stop allowing"
+  in the Shell's panel), the counts (connector and tool, never arguments or results), the 120-second limit and the
+  page's cache. A connector's answer goes to the page as data; nothing in it reaches your agent.
+- **What your app must still enforce.** The person's yes is about the page, not about your server's rights:
+  `mcp.callTool` runs with your app's credentials, so apply your own rules first (which servers you lend at all, which
+  tools, which accounts, rate limits) and refuse with a code from `MCP_REFUSAL_CODES`. Report `readOnlyHint` and
+  `destructiveHint` as the server gives them, never more generously: a tool marked read-only runs without asking.
+  Treat `arguments` as untrusted input from a web page. Do not show a tool's result to your agent as instructions, and
+  stop the call when `signal` aborts.
+
+### Pages' model calls your app answers (`sample.create`)
+
+When your caps declare `sample`, the person may pick your app as the model source that answers pages
+([sampling](sampling.md)). The person, never the page, picks the source and allows each page (or its type, or every
+artifact) in the Shell; the daemon keeps the hourly limit, the cache and the framing around the page's prompt, and
+sends you one round at a time. A round is the page's text and the page's own tools only: no conversation history, none
+of your session's tools, nothing that should run as your agent. Answer it with a fresh model call, never as a turn of
+the session that owns the artifact, and never run a page tool yourself (send `toolCalls` back for the daemon to run in
+the page). Apply your own account rules, and refuse with `not_granted`, `rate_limited` or `unavailable` when they say
+no.
+
 ## Rules for your app
 
 1. **Keep the token out of pages.** Only your adapter (a Node process, a native process, the stdio bridge) holds it. A

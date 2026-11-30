@@ -14,7 +14,8 @@ Options:
 
 | Option | What it does |
 | --- | --- |
-| `--only design,design-system` | Run some suites only (file names in `e2e/` without `.test.mjs`). |
+| `--only design,design-system` | Run some suites only (file names in `e2e/` without `.test.mjs`). A suite run in parts brings its parts (`design` brings `design-2` and `design-3`). |
+| `--concurrency 4` | Run that many suites at once (`E2E_CONCURRENCY`). The default is half the cores, at least 2 and at most 8. |
 | `--no-browser` | Skip the Chrome checks (`E2E_BROWSER=0`). |
 | `--keep` | Keep the temporary folders and print their paths (`E2E_KEEP=1`). |
 | `--dir <path>` | Test another copy of `artifact-types/` (`E2E_DIR`). |
@@ -25,11 +26,15 @@ Chrome is found in its usual places, or set `E2E_CHROME` to its path. `E2E_HEADF
 
 Each test file runs its own server, with its own `OPEN_ARTIFACT_TYPE_SERVER_HOME` and `HOME`. It never meets the server you use yourself, or another test file's server.
 
+Several test files run at once (`--concurrency`), each in a process of its own. The longest suites start first (the `SLOW` list in `run.mjs`), so none of them starts last and runs on alone while the others are done; the rest follow by name. `run.mjs` starts the files with `run()` from `node:test`, not `node --test`, which sorts them by name. A full run took about 23 minutes two suites at a time; with the design suite in parts, about 6 eight at a time (on 18 cores). The design suite, the longest by far, runs its cases in Chrome in three parts side by side: `design.test.mjs` runs the shared main path and a third of them, and `design-2.test.mjs` and `design-3.test.mjs` import it as `design.test.mjs?part=2` and `?part=3`, each with a server of its own (`spec.part` in `lib/editor.mjs`). The cases are dealt out in turn, so each one makes and opens the artifact it needs. When you add a suite that takes a minute or more, put it in `SLOW`.
+
 `run.mjs` points `OPEN_ARTIFACT_HOME_WORKSPACE` at a temporary folder (unless you set it): an artifact a suite makes without naming a folder, from a session of an app without a profile, goes under the person's Open Artifact folder, and that must never be your real `~/OpenArtifact`.
 
 When Chrome stops a frame's renderer (Chrome shows the frame as gone and the page around it carries on), the harness says so: the page gets a `renderer crashed: <frame>` problem, and a `waitFor` that times out or an `inFrame` that finds no framed page fails with that line, not with a plain timeout. Nothing is retried. Chrome keeps the crash's minidump in its own Crashpad folder (`~/Library/Application Support/Google/Chrome/Crashpad/completed` on a Mac).
 
 The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a tab's page and frames only, never in a worker: workers are attached so their errors and exits are seen, and that is all. Chrome 157 stops the renderer when `location` is read in a module worker whose script has not all arrived, and the suites' questions start with `location.hostname…`. That was the `renderer crashed: iframe …/whiteboard/…` the Cloudflare suites showed on about one first load in four (the whiteboard starts its `whiteboard-looks` worker while the test waits for the board). `browser-lib.test.mjs` holds the case.
+
+The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) presses over a frame of another origin (the artifact's frame: another site, so another process) only once the tab has drawn what its page holds: two animation frames of the top page with the element under the point holding still, and a moment for a tab just brought to the front to show. It then presses where that element is by then. Chrome sends a mouse event to such a frame by the regions of the last frame the tab drew, not by the document. Pressed at once, a Shell dialog or menu just added over the artifact's frame let the press through to the frame under it, and a tab just brought to the front could miss its frame: about one press in fifteen, more on a busy machine. That was the "timed out waiting for the page to start a run" of the sample suites (the press on the page, or on "Allow this page", went elsewhere, and the cases after it failed in turn) and the "cover never went" of `host-refresh` (its press on Refresh went to the board). A person presses only on what has been drawn. Anywhere else, and in a tab with no frame in a process of its own, the mouse presses at once: Chrome hit-tests the document as it is, and a wait would only let what the case measured move before the press. Waiting before every press did that in the docs comment cases (a card still sliding into place took the press meant for its Reply box). `browser-lib.test.mjs` holds the cases.
 
 `cloudflare.test.mjs` seeds its rooms from fixture folders in `test-artifacts/` and compares a room's files with the folder's. Both sides leave out what git does not keep there: the folder's `.gitignore` and the machine-local state it names (`_agent/`, `history/`, `.artifact*`, `.sharing.json`, `*.log`, `*.tmp`, `.DS_Store`), which opening a fixture on your computer leaves behind. A local run so seeds what CI seeds (`packages/host-cloudflare/test/room-node.test.ts` does the same).
 
@@ -83,12 +88,12 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - A second folder joins the same server at its own address, and a save through one address lands only in that address's folder. Eight editor tabs open on one server all still reach it, and each is counted as an open page. Each page's event stream is a WebSocket, so it does not use up Chrome's six HTTP connections per host. A folder of the other type joins the same server too, and `status` lists them all.
 - `stop` ends the server and removes `server.json`. Run again, it says that no server is running.
 
-**Design only** (`design.test.mjs`)
+**Design only** (`design.test.mjs`, its cases in Chrome in three parts with `design-2.test.mjs` and `design-3.test.mjs`)
 
 - `check` names the missing `support.js` line, and flags a board that `canvas.json` does not place. It takes a `{{hole}}` in a `style-hover` (before, the hole's braces read as a way out of the rule and check failed), and still flags a `style-hover` that closes the rule.
 - `list` finds design systems under the given folders, and returns none when there are none.
 - In Chrome:
-  - Send to agent: the composer's request reaches `wait`;
+  - Send to agent: the composer's request, from a page of its own, reaches `wait`;
   - Send to agent with two elements selected (a click, then a Shift-click on the artboard) and two lines typed: the request in `_agent/done` has `userText` with the line break, its `text` starts with it, and its `selectionSnapshot` says `2 selected elements` with both items (and no `where`: the fixture canvas names no page), though Escape clears the selection right after Send;
   - Send to agent with 2,667 CJK characters (8,001 bytes of UTF-8) is not sent: the page says "That’s too long to send.", the composer stays open with the draft, and nothing is queued;
   - a comment in the Shell's comment layer: the box stops at 4,096 characters (its `maxLength`); 1,366 CJK characters (4,098 bytes of UTF-8) are not sent, the page says "That comment is too long." and the draft stays; a short comment is then saved to `comments.json` and listed in the comments panel (as the owner and as a commenter by link);
@@ -465,6 +470,7 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 **The Chrome harness itself** (`browser-lib.test.mjs`, Chrome only)
 
 - A page of its own on a local server starts a module worker; the server sends the start of the worker's script and holds the rest. While it is held, the suites' usual question (`location.hostname…`) is asked forty times: only the page answers, no renderer crashes and no problem is recorded. Once the script arrives the worker runs, and is still not asked.
+- A page on `127.0.0.1` with its frame on `localhost` (an out-of-process frame) under it: forty times, an overlay is added over the frame and pressed at once with the real mouse, and the press reaches the overlay, not the frame. Forty times, a small overlay that slides down as it shows is measured as it is put in and pressed there, and the press reaches the overlay where it went. Forty times, a second tab comes to the front and then the first, which is pressed at once inside its frame, and the press reaches the frame. Without the harness's wait for the tab to draw, a few presses in forty went astray, and every press on the sliding overlay did.
 
 **Exports on a cloud host** (`host-exports.test.mjs`, Chrome only)
 
@@ -491,13 +497,163 @@ The harness asks its questions (`waitFor`, `evaluateAll`, `load`'s `ready`) in a
 - Files (`assets`, `downloads`): an uploaded SVG is stored under `_blobs/` with its bytes and drawn from its `url`; `list()` gives it with `usage`, the same bytes again are the same asset, the page's Export button downloads a JSON file the browser saves, and `delete` takes it off the list, the page and the disk.
 - Feedback (`comments`): a thread the page places and sends reaches `ArtifactComments` `read` with its anchor and the agent's status, in `comments.json`; the agent's reply reaches the page as the agent's.
 - Self-edit (nothing declared): `artifact.publish` of a file beside the page writes it and keeps the view running; `ifMatch` with an old sha256 is refused as `conflict`. Then the page publishes itself (`outerHTML` with a new heading): it is not refused as stale after its own file writes, its answer is not an error, both open views reload with the new heading, and `index.html` is the page as written, without the runtime served in its `<head>`. (Before the fix, the view kept the version it loaded with, so its own file writes made its next publish a `conflict`; the reload that a page publish starts rejected that publish's own pending call; and the boot script and runtime tag were written into the file and ran twice on every later load.)
-- Capabilities: `mcp`, `sample`, `tts` and `paste` give a namespace whose calls reject with their codes (`server_not_connected`, `tools_unavailable`, `capability_disabled`); an unknown name and an undeclared `db` give `null`; `artifact` and `self` are the same; `user.me()` is the owner, with no email. In two views, a message on the `team` sub-room reaches only that sub-room, and one on the room itself only the room.
+- Capabilities: `mcp` declared as `true` (no servers named, so not served; see `page-mcp.test.mjs`), `tts` and `paste` give a namespace whose calls reject with their codes (`server_not_connected`, `capability_disabled`); `sample`, which is served (see `page-sample.test.mjs`), refuses a malformed call as `invalid_request` before it leaves the page, with no dialog; an unknown name and an undeclared `db` give `null`; `artifact` and `self` are the same; `user.me()` is the owner, with no email. In two views, a message on the `team` sub-room reaches only that sub-room, and one on the room itself only the room.
+
+**A page asks a model** (`page-sample.test.mjs`, Chrome only)
+
+- A daemon in the test's process (its consent cooldown shortened to 2.5 s through the `sampleConsentCooldownMs` option; 30 s otherwise) and the model gateway's fake model server (`@open-artifact/model-gateway/testing`), which speaks the OpenAI, Anthropic and Gemini streaming protocols and records every request. Each page is made the way an agent makes one (`Artifact` publish declaring `sample`, then `fixtures/page-sample/index.html`: a text box, Summarize, Cancel, JSON and With tool, and every run recorded in `window.runs`). Each run asks about a text of its own, since the gateway answers a repeated question from its cache.
+- First click: the Shell's consent dialog opens with no source and Allow off. "Add a model source…" opens the form in the dialog; with the fake's OpenAI-compatible address and a key typed in, Fetch models lists its three models, Test connection succeeds and Save selects the new source, shown by the last four characters of its key. Allow this page: the text streams in (several `onText` calls, each the last one plus its delta) and ends as the fake's answer, asked of the default model with the key in `Authorization`.
+- Reload: the page is allowed, and a click asks nothing. A second artifact: the saved source is preselected, and "Don't allow" has the focus (not the checked source, so a stray Enter allows nothing; the page's frame may hold it a moment first, from the press that started the run, until the Shell takes it back); "Don't allow" rejects `not_granted`, a second click in the same view is refused with no dialog, and so is a click after a reload (the refusal holds for the artifact); once the permission is taken back (`grants.revoke`, as the AI models panel does), the next click asks again.
+- Escape closes the dialog without an answer (`dismissed`): the call is refused, a click within the cooldown opens no dialog, and one after it does.
+- Cancel mid-stream: the call rejects `cancelled`, the fake sees its request aborted, and no `onText` comes after. `sample.json`: a JSON reply resolves parsed; a reply without JSON rejects `invalid_json` with the raw text. With tool: the fake asks for `word_count`, the page runs it once, and the second round, sent the tool's result, answers.
+- A 401 from the source rejects `session_expired`, a 429 `rate_limited`, and the source answers again afterwards. Sources of the other two protocols (added with `models.set` from the Shell, the page switched to each with `grants.revoke` and `provider`) answer through the fake's Anthropic and Gemini endpoints with their own auth headers.
+- "Allow all Page artifacts" and "Always allow" (the split button's menu): a new artifact's first call opens no dialog. `grants.revoke`: the next call asks again; a second Shell of the artifact opened while the question waits shows the dialog too (it reads the open questions with `grants.list`), and answering there closes the first one's.
+- The inner shell opened alone, with no Shell listening: the call waits, the page shows the "Allow in Open Artifact" link to the artifact's Shell, and once that Shell's dialog is answered the call goes on and the link goes.
+- The key never comes back out: not in what the page's origin and the inner shell's can fetch (their own routes and the daemon's Library reads), not in the Shell's reads, not in an event sent to the Shells, not in a log line or `daemon.log`; the fake saw each key only in its protocol's auth header. `models.set`, `models.test`, `grants.revoke` and `grants.answer` with `X-Open-Artifact-Agent` are refused (403), and `models.test` then sends nothing.
+- `OA_E2E_SHOTS=<folder>` saves screenshots of the steps a person sees, in a 1280×800 viewport in the light theme: `01-page-before.png` … `11-inner-shell-ask-link.png` (the empty dialog, the form, the fetched models, the selected source, mid-stream, done, refused, the tool round, the Allow menu, the inner shell's link). Unset, none is taken. `page.screenshot(file)` and `screenshots()` in `lib/browser.mjs` do it.
+
+The daemon is started with `harnessCli: async () => []`, so no agent app's command line on the machine running the
+suite becomes a source and the first dialog has none.
+
+**A person sees and steers a page's model use** (`page-sample-usage.test.mjs`, Chrome only)
+
+- A daemon in the test's process (`harnessCli: async () => []`, consent cooldown 2.5 s), the fake model server, and
+  page artifacts made the way an agent makes one from `fixtures/page-sample-usage/index.html` (Caption, Caption a
+  picture, Permission state, Ask permission, Manage; each call recorded in `window.runs`, each permissions answer in
+  `window.perms`). One OpenAI-compatible source is saved with `models.set` from the home page before the cases run.
+- "Always allow" switched on in Settings → Models: a new artifact's first call opens no dialog, and the notice under
+  the bar ("This page started using an AI model…") and the AI mark, naming the source, show; the notice takes no focus.
+  "Not this page" on the notice confirms in place, the next call is `not_granted` without a question, `grants.list`
+  says `denied`, and the AI models panel says not allowed and offers to ask again. Two refused calls in one minute are
+  listed in its recent calls as one row, "not allowed ×2", with no tokens, and count neither today nor in the hour.
+- "Always allow" switched off: the next new artifact asks again. The panel's numbers (today, this month, all time, and
+  "x / limit this hour") each move by one after a call, and both calls are listed. Another source picked in the panel's
+  "Change source" answers the next call (over the Anthropic protocol, with its own key) with no new question, and the
+  mark names it.
+- In a window 520 px tall the panel does not scroll as a whole: its numbers scroll inside it under the wheel, and the
+  title, the close button and the footer's buttons stay in view.
+- `permissions.state("sample")` is `granted` for an allowed page and `prompt` for a new one, without a dialog;
+  `permissions.request("sample")` on a new page opens the consent dialog with no model call, Allow resolves
+  `{sample: "granted"}` and records the permission, and a call then asks nothing; `permissions.manage()` opens the
+  panel.
+- A page that declares images draws a 2400×1800 noisy PNG (over the 2 MB cap) and sends it: the dialog says images go
+  too, and the fake receives one JPEG within the cap and much smaller than the picture as drawn.
+- Settings → Models → Edit on the saved source opens the form in place, with the key not shown; a new name saved
+  changes that source (not a new one), and the kept key still answers.
+- "More ways to allow" opens with one click (the page behind the dialog is inert and the dialog has the focus); the
+  first Escape shuts the menu and leaves the dialog, the second closes it and the call is `not_granted`.
+- The last case runs Chrome with `--lang=zh-CN` in the dark theme and checks the Chinese words of the Settings switch,
+  the notice, the panel, the edit form and the dialog's menu.
+- `OA_E2E_SHOTS=<folder>` saves `en-01-settings-always-on.png` … `en-13-more-ways-menu.png` (English, light theme) and
+  `zh-01-settings.png` … `zh-05-consent-menu.png` (Simplified Chinese, dark theme), all 1280×800 except
+  `en-07b-panel-short-window.png` (1280×520).
+
+**An agent app answers a page's model call** (`page-sample-harness.test.mjs`, Chrome only)
+
+- A daemon in the test's process, a page made the way an agent makes one (`fixtures/page-sample/index.html`), and
+  four apps as model sources (one per way, and the command line twice: read-only and with its tools off). Each app gets an artifact of its own, owned by a session of that app; the
+  person clicks the page's button, the dialog lists the app by its name and has it selected (the owner's app comes
+  first), and the person allows it with the mouse. No real agent app and no real model runs.
+- The adapter: a `harness-kit` harness `e2e-kit` (profile title "Kit Agent") declaring `caps.sample` with streaming.
+  The text streams in from its `sample.delta`s and ends as its answer; the title bar's AI badge names "Kit Agent".
+- The command line, read-only: a user profile `e2e-cli` ("Fake CLI App", `isolation: "read-only"`) whose `generate`
+  runs `packages/daemon/test/fixtures/fake-cli.mjs` (`FAKE_LINES` scripts its output), handed to the daemon with
+  `harnessCli`. It is listed first (its session owns the artifact) but not selected: another source is. The person
+  clicks it; its row warns that it reads files, the dialog says it is for this page only, and there is no "More ways to
+  allow". Its lines stream in and the badge names it, with estimated token numbers; `grants.json` has it for that
+  artifact and for nothing wider.
+- The command line with its tools off: a second profile `e2e-cli-safe` ("Fake Safe CLI", `isolation: "no-tools"`) is
+  selected, and "More ways to allow" offers "Allow all Page artifacts" and "Always allow, don’t ask again"; the person
+  picks the first, the answer streams in, and `grants.json` has it for the `page` type. Its profile also takes
+  `["--model","${model}"]` and `["--effort","${effort}"]`, lists its models (`listModels` runs `fake-cli.mjs
+  list-models`, which prints `FAKE_MODELS`), and leaves a helper running in its process group (`FAKE_WORKER`, as
+  Cursor's `worker-server`): with nothing chosen it is given neither flag, and the helper ends with it.
+- Choosing its model and effort: on the home page's Settings → Models, the person presses Change on "Fake Safe CLI",
+  opens the default model's picker (the count says its 3 models), types "large think" and presses Enter (the closest
+  match, `fake-large-thinking`, not the words typed), types `fake-next` for the quick model (no match: "Use
+  “fake-next”"), picks Extra high, and saves. The row says `Model fake-large-thinking · Effort Extra high`,
+  `models.json` has the `harness` choice, and a new Page artifact's call runs the command line with `--model
+  fake-large-thinking --effort xhigh`; its helper ends with it again.
+- Choosing them in the consent dialog: the Page tier is taken back and a new Page artifact asks. Under the sources, the
+  dialog shows "Fake Safe CLI"'s model `fake-large-thinking` and effort `xhigh`, and says the change is kept for the
+  source. The person searches "small" and presses Enter (the model is picked, the dialog stays open and the page still
+  waits), picks Low, and allows this page. Only then does `models.json` change (`default` `fake-small`, `quick`
+  `fake-next` untouched, `effort` `low`), and the call runs with `--model fake-small --effort low`.
+- Changing them in the AI models panel: on the same page the AI mark opens the panel, which shows `fake-small` and
+  `low` under "Model and effort". Picking Medium says "Saved for Fake Safe CLI." and `models.json` has `medium` at
+  once; searching "large" and pressing Enter keeps `fake-large` (the quick tier untouched), and the source line shows
+  it. The panel is closed and the page's next call runs with `--model fake-large --effort medium` (not the cached
+  answer of the old model).
+- The AI mark after a change of source: the MCP client's artifact is switched to "Fake Safe CLI" and asks again. The
+  mark names the source in use, and its note says "Fake MCP App reported no token numbers for 1 of 2 calls", never that
+  "Fake Safe CLI" did (its numbers are estimated). These five cases run last, in this order.
+- MCP sampling: a fake MCP client (`clientInfo` "Fake MCP App") initializes with `sampling`, opens `GET /mcp` with its
+  session id and answers `sampling/createMessage` by POST. Its answer arrives in one piece and the badge names it,
+  reporting no token numbers.
+- `OA_E2E_SHOTS=<folder>` saves `kit-1-dialog.png`, `kit-2-streaming.png`, `kit-3-badge.png`, `cli-0-not-picked.png`,
+  `cli-1-dialog.png`, `cli-2-streaming.png`, `cli-3-badge.png`, `mcp-1-dialog.png`, `mcp-2-answer.png`,
+  `mcp-3-badge.png`, `safe-1-dialog.png`, `safe-1-tiers.png`, `safe-2-streaming.png`, `safe-3-badge.png`,
+  `choice-1-picker.png`, `choice-2-form.png`, `choice-3-dialog.png` and `choice-4-panel.png` (1280×800, light
+  theme).
+
+**A page uses connectors** (`page-mcp.test.mjs`, Chrome only)
+
+- A daemon in the test's process whose `connectors.json` names one stdio MCP server, `notes`
+  (`fixtures/page-mcp/notes-mcp.mjs`: `list_notes`, `tick` and `broken` are read-only, `broken` always fails,
+  `add_note` is not read-only, `secret` is never declared). The page is made the way an agent makes one (`Artifact`
+  publish declaring `capabilities.mcp` with `notes` and `host:notes`, then `fixtures/page-mcp/index.html`: Load notes,
+  Add note, and every call recorded in `window.calls`, every watch in `window.watches`). The person answers the
+  Shell's questions with the real mouse.
+- Publish refuses a server with no tools, and names a declared connector this computer does not have.
+- Before consent, `listTools` gives the declared names only, with `authStatus: "unknown"`; an undeclared tool or server
+  is `not_in_manifest`; a watch fails `consent_required`; nothing is asked.
+- Load notes asks for the connector once, naming its declared tools, with "Don't allow" focused; after Allow the read-only call runs, and later
+  ones run without a question. `server(name).tool()` resolves the payload, `callTool` the whole result with `payload`.
+- Add note is confirmed with its arguments and three choices, "Don't allow" focused. Allow once lets that call only; Don't allow refuses the
+  next one `not_granted` and keeps the connector allowed; right after it, another write is refused `not_granted`
+  with no question (the cooldown, 2.5 s here through `sampleConsentCooldownMs`, 30 s otherwise); a write whose
+  arguments are over 64 KB is `bad_request` with no question; a watch of the write fails `approval_required` with no
+  question; once the cooldown is over, Always allow this tool lets later writes of it run.
+- `broken` rejects `tool_error`, its whole result on the error. Cache: by default each read-only call runs;
+  `staleTime` keeps an answer (with `cache.storedAt`), `cache: false` and `invalidate` skip or drop it, two identical
+  calls under way run once, and writes are never kept.
+- `watchTool` on `tick` (every 30 s): data at once, again on `invalidate`, and again after the interval.
+- `host:notes` with no agent app lending it is `server_not_connected`, asked nothing. Then a `harness-kit` harness lends
+  `notes` (`createHarness({ mcp })` with `examples/harness-node/mcp.mjs`): the question names the app that lends it,
+  the call reaches the app with the artifact's id, and `grants.json` records the lender.
+- Two writes to `host:notes` at once: one confirmation is open at a time (the second asks only after the first is
+  answered). The first's text holds a bell and a right-to-left override: the dialog shows them as `\u0007` and
+  `\u202e`, never the characters, under a line with the size and "1 top-level key"; the tool gets the text as sent.
+- The title menu's entry and the panel are then called "AI models and connectors"; the panel lists both connectors in its Connectors section with their calls and failures;
+  Stop allowing `notes` makes the next call ask again.
+- `OA_E2E_SHOTS=<folder>` saves `01-page.png` … `10-asked-again.png`, with `08b-confirm-escaped.png` (1280×800, light theme). The watch case waits
+  about 30 s for its interval.
+
+**A built-in editor asks a model** (`sheets-sample.test.mjs`, Chrome only)
+
+- A daemon in the test's process with one OpenAI-compatible source pointing at the fake model server (written with `writeModels` before it starts; `harnessCli` finds no agent apps, so the computer's own never show), and a Sheets artifact made with `Artifact` publish, its cells written with the type's `update`. This is the editor runtime's `sample`: the Sheets editor, the Shell's broker, the type server's `_api/sample` stream, the Type API as `runtime: 'editor'`.
+- The person selects a cell, opens its menu with a right click and types what they want; **Suggest tools** is offered (the host serves `sample`). Picking it opens the Shell's consent dialog for the artifact, with the fake's source, the only one, already picked; the person allows the sheet. The fake answers with the id of the Bold tool among the commands it is offered; the menu then offers Bold, with Enter on it. The request went to the quick model with the key in `Authorization` and carried the words typed; the Shell's badge shows the call.
+- The person takes the suggestion. By Enter: the focus is back in the menu's field after the dialog, and once the answer has settled (540 ms, so an Enter already on its way does not take a row nobody has seen) Enter makes the cell bold and closes the menu. By a click, in a second cell: the same ask opens no dialog now; a row that lands under a resting mouse ignores it until it moves, so the mouse moves onto Bold the way a person's does and clicks it once the answer has settled; that cell turns bold too, and the badge counts two calls. `type.sample.state` says `granted`.
+- `OA_E2E_SHOTS=<folder>` saves `01-menu-typed.png`, `02-consent.png`, `03-tools-suggested.png` and `04-applied.png` (both cells bold; 1280×800, light theme).
 
 **A page artifact on a cloud host** (`host-page.test.mjs`, Chrome only)
 
 - A daemon linked to a Node host publishes a synthetic poll `page` (database, comments, who is viewing) and a second page. The owner's page runs on a page host of its own (`<id>--<opaque>`), with no page token in its address; its logo loads; a vote, a comment and a note reach the computer's folder, and a database file written there shows on the page.
 - With a `Host` header: the page host answers no API, a page host made up for the other artifact is refused, and the page cannot reach the shell's API.
 - Shared by link as viewer, then commenter, then editor: each role can do what it may and no more, on the same page host while it keeps access. Once the guest is removed, their page host is refused and the owner's still answers.
+
+**A page asks a model on a site, with the viewer's own key** (`host-sample.test.mjs`, Chrome only)
+
+- A Node host started from source (`packages/host/src/node/main.ts serve`, no daemon) with a page declaring `sample` (`fixtures/page-sample/index.html`) and `test-artifacts/sheets/sales` imported into it, the owner signed in with the printed sign-in link, and the model gateway's fake model server, which answers CORS preflights. The start says `models: viewer key (any https endpoint)`.
+- The owner clicks Summarize: the Shell's consent dialog lists no source. Adding one from it, the form says the key stays in this browser for this account and goes only to the endpoint, shows no `${ENV}` hint and offers "This tab only"; the connection test answers, Save picks the new source, Allow streams the answer. The fake got the call from the app origin (an `Origin` header, after a preflight) with the key in `Authorization`; the key is under `oa.models.v1:<account>` in this browser, and neither the host's log nor any file in its data folder holds it.
+- A reload keeps the permission and the key: another call opens no dialog, and the AI models panel's Today goes from 1 to 2.
+- Sheets on the same site: Suggest tools runs through the same key (the dialog has the saved source picked; the fake names Bold, the menu offers it; the request came from the browser).
+- The owner's dialog offers the wider tiers ("More ways to allow"); the page made public, a second browser (anonymous) has no key: its dialog lists no source and offers "this page" only, as on any artifact the viewer does not own. The owner signs out from the home page: `oa.models.v1:<account>` is gone; the permissions and usage stay.
+- `OA_SAMPLE_ENDPOINTS=https://api.example.com` (a second host): the home page has a Models tab with no agent apps; saving the fake's endpoint is refused, naming the allowed one, and the app's `connect-src` is the list.
+- A page declaring `mcp` (the `notes` connector) on the same site: `use("mcp")` gives the whole namespace, and `callTool`, `server("notes").list_notes()`, `listTools`, `describeTool` and `openArtifact.mcp.callTool` reject `server_not_connected`, a `watchTool` handler hears that error, `invalidate` does nothing, and `permissions.state("mcp:notes")` is `unavailable`. No connector dialog opens, and the Shell asks the site nothing about grants, connectors or usage.
+- `OA_SAMPLE=off` (a third host): no Models tab, no dialog, no AI mark; the page's call and `limits()` reject `tools_unavailable`, nothing reaches the fake, and `connect-src` has no `https:`.
+- The Cloudflare host runs the same Shell and hand-off with the same settings; a Worker is not run here, so its unit tests cover it (`packages/host-cloudflare/test/config.test.ts`, `page-room.test.ts`).
+- `OA_E2E_SHOTS=<folder>` saves `en-01-consent-empty.png` … `en-09-off.png` (English, light theme) and `zh-01-add-source.png`, `zh-02-settings.png` (Simplified Chinese, dark theme), 1280×800.
 
 **A person's own type on a cloud host** (`host-types.test.mjs`, Chrome only)
 

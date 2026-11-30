@@ -120,9 +120,16 @@ one version stays at the path and the other is saved beside it as
 </conflicts>
 
 <commands>
-`kortix drive` reaches all of Drive over the API, as the user who started this
-session and with their folder access, including folders not mounted here.
-Paths are Drive paths (`/Users/<name>/plan.md`), not `/drives` paths.
+`kortix drive` reaches Drive over the API. Paths are Drive paths
+(`/Users/<name>/plan.md`), not `/drives` paths.
+
+- In the user's own private session it acts as the user, with their folder
+  access, also for folders not mounted here.
+- In a shared, chat or scheduled session it reaches exactly the folders this
+  session may mount: the ones added to its agent and its thread's folder, at
+  the same read or write level. This includes folders that did not fit in
+  the session's mounts. It never reaches a person's own folder (`~` names no
+  folder there).
 
 | Command | What it does |
 | --- | --- |
@@ -135,9 +142,14 @@ Paths are Drive paths (`/Users/<name>/plan.md`), not `/drives` paths.
 | `kortix drive access <path>` | Who has access to a folder, with grant ids |
 
 - Every command takes `--json`.
-- `kortix drive` works only in the user's own private session. In a shared,
-  chat or scheduled session it answers 403: use the folders mounted in the
-  session, or ask the user to make the change in Drive.
+- Outside the user's own private session, a folder not added to the agent
+  answers 404 `folder_not_granted_to_agent`, and a write to a read folder
+  answers 403 `folder_read_only_for_agent`. Do not save the work elsewhere.
+  Tell the user which folder to add to which agent (Drive → Share, or
+  `kortix drive share <folder> --agent <name> [--write]` from a project
+  admin's own session).
+- A session never changes sharing: `kortix drive share` answers 403
+  `session_cannot_share` there.
 - In a private channel's thread `kortix drive` writes only that channel's
   folder; everything else is read-only (403 on a write).
 - `kortix search <words> [--path <folder>] [--json]` finds files by name and
@@ -145,8 +157,24 @@ Paths are Drive paths (`/Users/<name>/plan.md`), not `/drives` paths.
   fit in its mounts. It works in every session. Search before you ask the
   user where something is. Hits are Drive paths: open one through its mount
   (`/drives/README.md` maps folders to mounts), or with `kortix drive cat
-  <path>` in the user's own private session.
+  <path>`.
 </commands>
+
+<scheduled>
+A scheduled or triggered run is not the person's session. It reaches only the
+folders added to its agent (and its thread's folder), at the level added. A
+run that worked in the person's chat can fail unattended. Before you turn one
+on:
+
+1. List every Drive folder the run reads or writes.
+2. `kortix drive access <folder>` for each: the agent must be in the grants,
+   with `write` for a folder it writes.
+3. Add a missing one with `kortix drive share <folder> --agent <name>
+   [--write]` from a project admin's own session, or ask the user to add it
+   in Drive (Share → the agent).
+4. `kortix triggers fire <slug>` once, and check that the run read and wrote
+   those folders before you call the schedule done.
+</scheduled>
 
 <limits>
 - A file written here is visible elsewhere within seconds, not instantly.

@@ -7,6 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Watchdog incident cooldown** (`daymade-macos` v1.34.39 → v1.34.40). Add the verification case for independent incidents whose recovery overlaps.
+
+- **prior-work-retrieval** (`daymade-claude-code` v5.3.27 → v5.3.28). Reproduce required-source drift and verify that it blocks active retrieval while completed obligations stay retired during ordinary continuations.
+
+- **Antigravity takeover replay** (`daymade-claude-code` v5.3.26 → v5.3.27). Route maintenance to the replay and take the fixture inputs and expected results from the selected eval case.
+
+- **github-ops** (v1.20.9 → v1.20.10). Verify comparison bases for baseline-relative CI reuse and coordinate overlapping PRs before requesting more CI.
+
+- **github-ops** (v1.20.8 → v1.20.9). Route landing preflight through its canonical procedure and clarify the diagnostic for incomplete check evidence.
+
+- **Antigravity takeover** (`daymade-claude-code` v5.3.25 → v5.3.26). Add a case where the current agent acts on the exact original request despite a later CLI input bearing the same source label.
+
+- **github-ops** (v1.20.7 → v1.20.8). Parse complete GitHub check-run pages and bind legacy commit statuses to the reviewed commit in the landing preflight.
+
+- **setup-notifications-via-wecom** (`setup-notifications-via-wecom` v1.4.0 → v1.4.1). Move the historical unknown reconciliation contract into a skill-local reference and route `SKILL.md` and `CLAUDE.md` to that SSOT without changing reconciliation behavior.
+- **setup-notifications-via-wecom** (`setup-notifications-via-wecom` v1.3.0 → v1.4.0). Reconcile reviewed historical unknown/interrupted notification receipts through a dry-run and hash-bound ledger without resending, deleting, rewriting, or marking them delivered; keep new unknowns active and preserve `45009` as the retryable outcome.
+- **git-safety-net** (`git-safety-net` v1.32.0 → v1.33.0). Add an owner-authorized, stash-free shared-checkout WIP wrapper with executable snapshot recovery, hidden-index-state rejection, patch preflight, untracked preservation, and byte-level verification.
+- **read-codex-history** (`daymade-claude-code` v5.3.24 → v5.3.25). Add a stale shared-index fallback that narrows Codex candidates through native inventory and verifies them with the exact Session reader without raw corpus scans.
+- **macos-cleaner** (`daymade-macos` v1.34.38 → v1.34.39). Classify retired Docker data before backing it up and verify useful records at their destination. Limit inventory output to necessary metadata and disable volume seeding during content inspection.
+- **ghostty-use** (`ghostty-use` v1.17.3 → v1.17.4). Locate already-open recovered sessions by their current Ghostty windows and tabs, and verify an authorized on-screen handoff.
+- **Antigravity history and takeover** (`daymade-claude-code` v5.3.22 → v5.3.23). Read exact session evidence with an optional step boundary and let the current agent continue unfinished work. Expose an anchored timeline and original records for local viewers.
+- **skill-governance** (`daymade-skill` v1.84.10 → v1.84.11). Record Antigravity manifest projection separately from model catalog visibility.
+- **claude-code-hooks** (`daymade-claude-code` v5.3.23 → v5.3.24). Document Antigravity turn-scoped hook deduplication and continuation verification.
+- **llm-eval-harness** (v1.8.0 → v1.9.0). Add paired JSON and SSE checks for union-typed tool arguments and document evidence for vendor reports.
+
+- **transcript-fixer** (`daymade-audio` v1.65.14 → v1.65.15). Document preview command boundaries and distinguish the corpus check that accompanies a dictionary write.
+- **skill-creator** (`daymade-skill` v1.84.9 → v1.84.10). Verify local-write fixtures with isolated sync queues and blocked outbound access, then read back the local result.
+- **claude-code-hooks** (`daymade-claude-code` v5.3.21 → v5.3.22). Route recurring inspection blocks to the audit guide and verify a valid original input and a matching must-block case.
+
+- **lark-cli-router** (v1.0.8 → v1.0.9). Request the approved profile scope in one authorization, distinguish the consent deadline from credential lifetime and renewal, and resume the original target read after consent.
+- **git-safety-net** (`git-safety-net` v1.31.2 → v1.32.0). Distinguish missing working-tree files from unmaterialized LFS payloads during loss audits; verify the exact pointer, OID, size and local object before reporting loss, and keep local recoverability separate from remote persistence.
+
+- **skill-creator** (`daymade-skill` v1.84.8 → v1.84.9). Inspect the actual local installation route and checkout before preparing releases that include local availability.
+- **git-safety-net** (`git-safety-net` v1.31.1 → v1.31.2). Clarify when to keep the only recovery copy and how to verify delivery of a useful report from a retired branch that also held superseded work.
+
+- **git-safety-net** (`git-safety-net` v1.31.0 → v1.31.1): Explicitly prohibit using a single/blanket offline backup archive (`git bundle` + `.diff` + copied untracked files) to sweep-delete unreviewed branches or dirty worktrees as closeout; require four-way per-item content disposition (`LAND` / `SUPERSEDED` / `DISCARD` / `KEEP`) in `SKILL.md` Outcome contract & Mode E, align `references/merge_verification.md` and `references/recovery_playbook.md` so already-merged/superseded items retire without an archive graveyard and external exports stay limited to short-lived single-target rollback guards or explicit user export requests, and add eval #13.
+- **local-codex** (`daymade-codex` v2.4.25 → v2.4.26). Check managed workers for CLI version and model parity after verifying the local controller, including when it already runs the target release.
+- **read-codex-history** (`daymade-claude-code` v5.3.20 → v5.3.21). Attribute interrupted terminals before lookup, reconcile already-reopened IDs, and route an authorized Ghostty reopen by destination.
+- **ghostty-use** (`ghostty-use` v1.17.2 → v1.17.3). Correlate remote-client exits with local terminal and exact session evidence. Verify native Tab layout and that wheel scrolling moves the transcript while preserving composer text.
 - **local-codex** (`daymade-codex` v2.4.24 → v2.4.25): Document exact-release standalone CLI and shared App Server prerelease upgrades and avoid duplicate SQLite integrity scans during diagnostics.
 - **skill-creator** (`daymade-skill` v1.84.7 → v1.84.8). Generate release review templates that require a recorded passing verdict before attestation, and document the three paths to assign for a public Skill release.
 - **frontend-visual-qa** (`frontend-visual-qa` v1.22.11 → v1.22.12): Add remote Electron CDP capture over loopback `--remote-debugging-port` (with multi-window URL target filtering and macOS Cocoa `-AppleLanguages` locale checks) to `references/journey-and-page-contracts.md`, and add the fixed-width dialog/onboarding lengthened-copy horizontal overflow trap (`minmax(0, 1fr)` + `white-space: normal`) to `references/interaction-complexity-and-motion.md`.
@@ -517,6 +556,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **ghostty-use** (v1.11.3 → v1.11.4): Document the resolver-replay diagnosis for active-but-unresolved sessions, the empty-tab unresolved case, and the kimi-cu side-channel snapshot check with its window-visibility versus process-liveness boundary.
 - **ghostty-use** (v1.11.2 → v1.11.3): Raise the bounded transcript-identity head budget from 256KB to 1MB so Claude sessions with large front-loaded system records resolve to their transcripts instead of failing closed into unresolved live TUIs; foreign, missing or invalid sessionId heads and over-budget files remain rejected.
 - **asr-transcribe-to-text** (`daymade-audio` v1.57.5 → v1.57.6): Preserve original-speed upload and source-time review requirements; make metered speedup conditional on user permission and a verified mapping back to the original media.
+- **tibo-reset-codex** (`tibo-reset-codex` v2.8.3 → v2.8.4). Route renewal planning through the account SOP, calculate remaining work from current inputs, and judge balance changes from the verified account window.
+- **tibo-reset-codex** (`tibo-reset-codex` v2.8.2 → v2.8.3). Plan banked resets against verified renewal dates and distinguish redeeming a reset from consuming the restored allowance.
 - **tibo-reset-codex** (v2.8.1 → v2.8.2): Route monitor-stop requests directly to the actual host's lifecycle procedure; preserve read-only research boundaries and verify all in-scope schedulers stopped without querying reset sources.
 
 - **macos-watchdog** (`daymade-macos` v1.30.2 → v1.30.3): Diagnose invisible local notifications through sender, application, Focus and sharing settings; verify the requested display surface through the installed sender while preserving authorization and job state.

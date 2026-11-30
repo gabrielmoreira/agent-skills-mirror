@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DeadInternetStudios/100x-engineer-skill` — 26 default patterns, 0 followed patterns, 66 file(s) materialized.
+Mirror of `DeadInternetStudios/100x-engineer-skill` — 26 default patterns, 0 followed patterns, 68 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DeadInternetStudios/100x-engineer-skill` — 26 default patterns, 0 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 66 |
+| Files         | 68 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -71,60 +71,62 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`plugins/100x/skills/100x-solo/SKILL.md`](plugins/100x/skills/100x-solo/SKILL.md) |
 | 11 | ✓ | [`plugins/100x/skills/100x-status/SKILL.md`](plugins/100x/skills/100x-status/SKILL.md) |
 | 12 | ✓ | [`plugins/100x/skills/100x-wrapup/SKILL.md`](plugins/100x/skills/100x-wrapup/SKILL.md) |
-| 13 | ✓ | [`plugins/100x/skills/100x/references/kinds.md`](plugins/100x/skills/100x/references/kinds.md) |
-| 14 | ✓ | [`plugins/100x/skills/100x/references/must-not-break.md`](plugins/100x/skills/100x/references/must-not-break.md) |
-| 15 | ✓ | [`plugins/100x/skills/100x/references/properties.md`](plugins/100x/skills/100x/references/properties.md) |
-| 16 | ✓ | [`plugins/100x/skills/100x/references/shots.md`](plugins/100x/skills/100x/references/shots.md) |
-| 17 | ✓ | [`plugins/100x/skills/100x/SKILL.md`](plugins/100x/skills/100x/SKILL.md) |
-| 18 | ✓ | [`skills/100x-adhd/SKILL.md`](skills/100x-adhd/SKILL.md) |
-| 19 | ✓ | [`skills/100x-bakeoff/SKILL.md`](skills/100x-bakeoff/SKILL.md) |
-| 20 | ✓ | [`skills/100x-continue/SKILL.md`](skills/100x-continue/SKILL.md) |
-| 21 | ✓ | [`skills/100x-grind/SKILL.md`](skills/100x-grind/SKILL.md) |
-| 22 | ✓ | [`skills/100x-judge/SKILL.md`](skills/100x-judge/SKILL.md) |
-| 23 | ✓ | [`skills/100x-mockup/SKILL.md`](skills/100x-mockup/SKILL.md) |
-| 24 | ✓ | [`skills/100x-overnight/SKILL.md`](skills/100x-overnight/SKILL.md) |
-| 25 | ✓ | [`skills/100x-report/SKILL.md`](skills/100x-report/SKILL.md) |
-| 26 | ✓ | [`skills/100x-setup/SKILL.md`](skills/100x-setup/SKILL.md) |
-| 27 | ✓ | [`skills/100x-solo/SKILL.md`](skills/100x-solo/SKILL.md) |
-| 28 | ✓ | [`skills/100x-status/SKILL.md`](skills/100x-status/SKILL.md) |
-| 29 | ✓ | [`skills/100x-wrapup/SKILL.md`](skills/100x-wrapup/SKILL.md) |
-| 30 | ✓ | [`skills/100x/assets/asset-check.mjs`](skills/100x/assets/asset-check.mjs) |
-| 31 | ✓ | [`skills/100x/assets/economy-simulator.mjs`](skills/100x/assets/economy-simulator.mjs) |
-| 32 | ✓ | [`skills/100x/assets/fresh-data-check.mjs`](skills/100x/assets/fresh-data-check.mjs) |
-| 33 | ✓ | [`skills/100x/assets/money-checks.test.mjs`](skills/100x/assets/money-checks.test.mjs) |
-| 34 | ✓ | [`skills/100x/assets/property-checker.mjs`](skills/100x/assets/property-checker.mjs) |
-| 35 | ✓ | [`skills/100x/assets/seed-localstorage.js`](skills/100x/assets/seed-localstorage.js) |
-| 36 | ✓ | [`skills/100x/references/apps.md`](skills/100x/references/apps.md) |
-| 37 | ✓ | [`skills/100x/references/build.md`](skills/100x/references/build.md) |
-| 38 | ✓ | [`skills/100x/references/core.md`](skills/100x/references/core.md) |
-| 39 | ✓ | [`skills/100x/references/decisions.md`](skills/100x/references/decisions.md) |
-| 40 | ✓ | [`skills/100x/references/depth.md`](skills/100x/references/depth.md) |
-| 41 | ✓ | [`skills/100x/references/fill.md`](skills/100x/references/fill.md) |
-| 42 | ✓ | [`skills/100x/references/finish.md`](skills/100x/references/finish.md) |
-| 43 | ✓ | [`skills/100x/references/kinds.md`](skills/100x/references/kinds.md) |
-| 44 | ✓ | [`skills/100x/references/looks.md`](skills/100x/references/looks.md) |
-| 45 | ✓ | [`skills/100x/references/mobile-web.md`](skills/100x/references/mobile-web.md) |
-| 46 | ✓ | [`skills/100x/references/must-not-break.md`](skills/100x/references/must-not-break.md) |
-| 47 | ✓ | [`skills/100x/references/open.md`](skills/100x/references/open.md) |
-| 48 | ✓ | [`skills/100x/references/plans.md`](skills/100x/references/plans.md) |
-| 49 | ✓ | [`skills/100x/references/polish.md`](skills/100x/references/polish.md) |
-| 50 | ✓ | [`skills/100x/references/principles.md`](skills/100x/references/principles.md) |
-| 51 | ✓ | [`skills/100x/references/profile.default.md`](skills/100x/references/profile.default.md) |
-| 52 | ✓ | [`skills/100x/references/prompt-example.md`](skills/100x/references/prompt-example.md) |
-| 53 | ✓ | [`skills/100x/references/prompt.md`](skills/100x/references/prompt.md) |
-| 54 | ✓ | [`skills/100x/references/properties.md`](skills/100x/references/properties.md) |
-| 55 | ✓ | [`skills/100x/references/rules.md`](skills/100x/references/rules.md) |
-| 56 | ✓ | [`skills/100x/references/ship.md`](skills/100x/references/ship.md) |
-| 57 | ✓ | [`skills/100x/references/shots.md`](skills/100x/references/shots.md) |
-| 58 | ✓ | [`skills/100x/references/solo.md`](skills/100x/references/solo.md) |
-| 59 | ✓ | [`skills/100x/references/unattended.md`](skills/100x/references/unattended.md) |
-| 60 | ✓ | [`skills/100x/references/variants.md`](skills/100x/references/variants.md) |
-| 61 | ✓ | [`skills/100x/references/voice.md`](skills/100x/references/voice.md) |
-| 62 | ✓ | [`skills/100x/references/watchdog.md`](skills/100x/references/watchdog.md) |
-| 63 | ✓ | [`skills/100x/references/words.md`](skills/100x/references/words.md) |
-| 64 | ✓ | [`skills/100x/SKILL.md`](skills/100x/SKILL.md) |
-| 65 | ✓ | [`standalone/prove-it/SKILL.md`](standalone/prove-it/SKILL.md) |
-| 66 | ✓ | [`vendor/unslop-text/SKILL.md`](vendor/unslop-text/SKILL.md) |
+| 13 | ✓ | [`plugins/100x/skills/100x/references/decisions.md`](plugins/100x/skills/100x/references/decisions.md) |
+| 14 | ✓ | [`plugins/100x/skills/100x/references/kinds.md`](plugins/100x/skills/100x/references/kinds.md) |
+| 15 | ✓ | [`plugins/100x/skills/100x/references/must-not-break.md`](plugins/100x/skills/100x/references/must-not-break.md) |
+| 16 | ✓ | [`plugins/100x/skills/100x/references/properties.md`](plugins/100x/skills/100x/references/properties.md) |
+| 17 | ✓ | [`plugins/100x/skills/100x/references/shots.md`](plugins/100x/skills/100x/references/shots.md) |
+| 18 | ✓ | [`plugins/100x/skills/100x/SKILL.md`](plugins/100x/skills/100x/SKILL.md) |
+| 19 | ✓ | [`skills/100x-adhd/SKILL.md`](skills/100x-adhd/SKILL.md) |
+| 20 | ✓ | [`skills/100x-bakeoff/SKILL.md`](skills/100x-bakeoff/SKILL.md) |
+| 21 | ✓ | [`skills/100x-continue/SKILL.md`](skills/100x-continue/SKILL.md) |
+| 22 | ✓ | [`skills/100x-grind/SKILL.md`](skills/100x-grind/SKILL.md) |
+| 23 | ✓ | [`skills/100x-judge/SKILL.md`](skills/100x-judge/SKILL.md) |
+| 24 | ✓ | [`skills/100x-mockup/SKILL.md`](skills/100x-mockup/SKILL.md) |
+| 25 | ✓ | [`skills/100x-overnight/SKILL.md`](skills/100x-overnight/SKILL.md) |
+| 26 | ✓ | [`skills/100x-report/SKILL.md`](skills/100x-report/SKILL.md) |
+| 27 | ✓ | [`skills/100x-setup/SKILL.md`](skills/100x-setup/SKILL.md) |
+| 28 | ✓ | [`skills/100x-solo/SKILL.md`](skills/100x-solo/SKILL.md) |
+| 29 | ✓ | [`skills/100x-status/SKILL.md`](skills/100x-status/SKILL.md) |
+| 30 | ✓ | [`skills/100x-wrapup/SKILL.md`](skills/100x-wrapup/SKILL.md) |
+| 31 | ✓ | [`skills/100x/assets/asset-check.mjs`](skills/100x/assets/asset-check.mjs) |
+| 32 | ✓ | [`skills/100x/assets/economy-simulator.mjs`](skills/100x/assets/economy-simulator.mjs) |
+| 33 | ✓ | [`skills/100x/assets/fresh-data-check.mjs`](skills/100x/assets/fresh-data-check.mjs) |
+| 34 | ✓ | [`skills/100x/assets/money-checks.test.mjs`](skills/100x/assets/money-checks.test.mjs) |
+| 35 | ✓ | [`skills/100x/assets/property-checker.mjs`](skills/100x/assets/property-checker.mjs) |
+| 36 | ✓ | [`skills/100x/assets/seed-localstorage.js`](skills/100x/assets/seed-localstorage.js) |
+| 37 | ✓ | [`skills/100x/references/apps.md`](skills/100x/references/apps.md) |
+| 38 | ✓ | [`skills/100x/references/build.md`](skills/100x/references/build.md) |
+| 39 | ✓ | [`skills/100x/references/core.md`](skills/100x/references/core.md) |
+| 40 | ✓ | [`skills/100x/references/decisions.md`](skills/100x/references/decisions.md) |
+| 41 | ✓ | [`skills/100x/references/depth.md`](skills/100x/references/depth.md) |
+| 42 | ✓ | [`skills/100x/references/fill.md`](skills/100x/references/fill.md) |
+| 43 | ✓ | [`skills/100x/references/finish.md`](skills/100x/references/finish.md) |
+| 44 | ✓ | [`skills/100x/references/kinds.md`](skills/100x/references/kinds.md) |
+| 45 | ✓ | [`skills/100x/references/looks.md`](skills/100x/references/looks.md) |
+| 46 | ✓ | [`skills/100x/references/mobile-web.md`](skills/100x/references/mobile-web.md) |
+| 47 | ✓ | [`skills/100x/references/must-not-break.md`](skills/100x/references/must-not-break.md) |
+| 48 | ✓ | [`skills/100x/references/open.md`](skills/100x/references/open.md) |
+| 49 | ✓ | [`skills/100x/references/plans.md`](skills/100x/references/plans.md) |
+| 50 | ✓ | [`skills/100x/references/polish.md`](skills/100x/references/polish.md) |
+| 51 | ✓ | [`skills/100x/references/principles.md`](skills/100x/references/principles.md) |
+| 52 | ✓ | [`skills/100x/references/profile.default.md`](skills/100x/references/profile.default.md) |
+| 53 | ✓ | [`skills/100x/references/prompt-example.md`](skills/100x/references/prompt-example.md) |
+| 54 | ✓ | [`skills/100x/references/prompt.md`](skills/100x/references/prompt.md) |
+| 55 | ✓ | [`skills/100x/references/properties.md`](skills/100x/references/properties.md) |
+| 56 | ✓ | [`skills/100x/references/rules.md`](skills/100x/references/rules.md) |
+| 57 | ✓ | [`skills/100x/references/ship.md`](skills/100x/references/ship.md) |
+| 58 | ✓ | [`skills/100x/references/shots.md`](skills/100x/references/shots.md) |
+| 59 | ✓ | [`skills/100x/references/solo.md`](skills/100x/references/solo.md) |
+| 60 | ✓ | [`skills/100x/references/trust.md`](skills/100x/references/trust.md) |
+| 61 | ✓ | [`skills/100x/references/unattended.md`](skills/100x/references/unattended.md) |
+| 62 | ✓ | [`skills/100x/references/variants.md`](skills/100x/references/variants.md) |
+| 63 | ✓ | [`skills/100x/references/voice.md`](skills/100x/references/voice.md) |
+| 64 | ✓ | [`skills/100x/references/watchdog.md`](skills/100x/references/watchdog.md) |
+| 65 | ✓ | [`skills/100x/references/words.md`](skills/100x/references/words.md) |
+| 66 | ✓ | [`skills/100x/SKILL.md`](skills/100x/SKILL.md) |
+| 67 | ✓ | [`standalone/prove-it/SKILL.md`](standalone/prove-it/SKILL.md) |
+| 68 | ✓ | [`vendor/unslop-text/SKILL.md`](vendor/unslop-text/SKILL.md) |
 
 ---
 

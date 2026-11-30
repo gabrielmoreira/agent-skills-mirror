@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mvschwarz/openrig` — 26 default patterns, 0 followed patterns, 125 file(s) materialized.
+Mirror of `mvschwarz/openrig` — 26 default patterns, 0 followed patterns, 134 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mvschwarz/openrig` — 26 default patterns, 0 followed patterns, 125 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 125 |
+| Files         | 134 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -182,8 +182,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 121 | ✓ | [`skills/CHANGELOG.md`](skills/CHANGELOG.md) |
 | 122 | ✓ | [`skills/LICENSE`](skills/LICENSE) |
 | 123 | ✓ | [`skills/README.md`](skills/README.md) |
-| 124 | ✓ | [`skills/rigs/references/installing-for-someone.md`](skills/rigs/references/installing-for-someone.md) |
-| 125 | ✓ | [`skills/rigs/SKILL.md`](skills/rigs/SKILL.md) |
+| 124 | ✓ | [`skills/rigs/references/codex-rules-offer.md`](skills/rigs/references/codex-rules-offer.md) |
+| 125 | ✓ | [`skills/rigs/references/following-the-work.md`](skills/rigs/references/following-the-work.md) |
+| 126 | ✓ | [`skills/rigs/references/install-and-plugin.md`](skills/rigs/references/install-and-plugin.md) |
+| 127 | ✓ | [`skills/rigs/references/installing-for-someone.md`](skills/rigs/references/installing-for-someone.md) |
+| 128 | ✓ | [`skills/rigs/references/joining-and-people.md`](skills/rigs/references/joining-and-people.md) |
+| 129 | ✓ | [`skills/rigs/references/opening-the-view.md`](skills/rigs/references/opening-the-view.md) |
+| 130 | ✓ | [`skills/rigs/references/seat-prompts.md`](skills/rigs/references/seat-prompts.md) |
+| 131 | ✓ | [`skills/rigs/references/staying-with-the-person.md`](skills/rigs/references/staying-with-the-person.md) |
+| 132 | ✓ | [`skills/rigs/references/troubleshooting.md`](skills/rigs/references/troubleshooting.md) |
+| 133 | ✓ | [`skills/rigs/references/writes-and-scope.md`](skills/rigs/references/writes-and-scope.md) |
+| 134 | ✓ | [`skills/rigs/SKILL.md`](skills/rigs/SKILL.md) |
 
 ---
 

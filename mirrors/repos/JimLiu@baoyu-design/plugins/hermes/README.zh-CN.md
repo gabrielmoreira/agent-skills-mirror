@@ -39,6 +39,12 @@ node ~/.hermes/plugins/open-artifact/skills/open-artifact/scripts/open-artifact.
 
 Hermes 没有自己的页面视图：agent 会把页面的 `view_url` 给你，或者用 `Artifact {action: "open"}` 在电脑的浏览器里打开。
 
+## 页面向 Hermes 的模型提问
+
+页面向模型要文字时（`use("sample")`），可以由 Hermes 来回答，用的是你在 Hermes 里正在用的服务商和模型，以及它已有的登录（`ctx.llm`）。在你同意之前不会花任何额度：页面会先在同意对话框里问你由哪个模型来源回答，Hermes 是其中一个可选项。之后每次回答用了哪个模型、多少 token，都会显示在 Shell 里这份作品的用量中。这一轮只带页面自己的文字，从不带你的对话，Hermes 也不会为它运行任何工具。
+
+限制：答案一次性给出，不会边写边显示；请求发出后无法中途停止（页面不再等待，Hermes 会把这次调用做完）；只有文字，不收图片；页面的工具以文字形式告诉模型，而不是作为工具传过去。Hermes 用你当前的模型回答。页面指定的模型，只有在你给插件授予 `llm.model_override` 之后才会使用（`hermes plugins enable open-artifact` 会询问；旧的 `plugins.entries.open-artifact.llm.allow_model_override: true` 也有效）。Hermes 的登录或 key 被拒时，页面会提示你重新登录 Hermes。
+
 ## 作品放在哪里
 
 新作品放在你自己的 Open Artifact 文件夹下，每个项目一个文件夹：`~/OpenArtifact/<项目>/<slug>`（`policy.artifacts: "home"`），仓库保持干净。想放进项目里，在你自己的终端运行 `open-artifact config set artifactsLocation workspace`。见[设置](../../docs/settings.zh-CN.md)。
@@ -64,4 +70,4 @@ daemon 给 Hermes 用的 profile 是 `packages/daemon/harnesses/hermes.json`（h
 node --test plugins/hermes/test/hermes.test.mjs   # npm test 的一部分；没有 python3 时会跳过并说明
 ```
 
-它先核对 `schemas.json` 与 daemon 的工具定义一致、插件的 hello 与随包 profile 一致，再在一个假的 Hermes gateway（`test/fake_gateway.py`）里对着临时 `OPEN_ARTIFACT_HOME` 中的真实 daemon 运行插件：注册工具和 hook、做出一份作品、作品主人的 Ask 实时成为用户消息、协作者的话不会成为用户消息、宿主拒收的唤醒在下一轮作为数据交给会话。
+它先核对 `schemas.json` 与 daemon 的工具定义一致、插件的 hello 与随包 profile 一致，再在一个假的 Hermes gateway（`test/fake_gateway.py`）里对着临时 `OPEN_ARTIFACT_HOME` 中的真实 daemon 运行插件：注册工具和 hook、做出一份作品、作品主人的 Ask 实时成为用户消息、协作者的话不会成为用户消息、宿主拒收的唤醒在下一轮作为数据交给会话。`test/sample_cases.py` 在把 Hermes 的模型调用换成假的情况下（不调用任何模型）检查页面的模型请求：发出去的消息、拒绝时的代码、模型的选择；还有一轮请求经真实的 stdio bridge 到 kit 的假 daemon 再回来。

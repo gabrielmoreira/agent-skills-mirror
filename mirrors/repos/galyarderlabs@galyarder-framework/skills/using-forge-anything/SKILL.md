@@ -55,11 +55,8 @@ Skills use Claude Code tool names. Other platforms: `references/copilot-tools.md
 
 Recommended MCP servers:
 - **RTK**: https://github.com/rtk-ai/rtk
-- **Linear**: https://linear.app/docs/mcp
 - **Stitch**: https://stitch.withgoogle.com/docs/mcp/setup
 - **BrowserOS**: https://docs.browseros.com/features/use-with-claude-code
-- **Context7**: https://context7.com/docs/resources/all-clients
-- **Sequential Thinking**: https://mcpservers.org/servers/modelcontextprotocol/sequentialthinking
 
 # Using Skills
 
@@ -136,8 +133,8 @@ The skill itself tells you which.
 
 Some parts of Forge Anything are optional expansion paths, not mandatory base workflow.
 
-- **Foundation layer**: RTK, Linear, orchestration discipline, verification, TDD, debugging, and the core engineering / growth / security roles.
-- **Expansion layer**: domain-specific stacks such as Obsidian workflows or founder-facing capital workflows.
+- **Foundation layer**: RTK, orchestration discipline, verification, TDD, debugging, and the core engineering / growth / security roles.
+- **Expansion layer**: domain-specific stacks such as personal knowledge workflows or founder-facing capital workflows.
 
 When the task is explicitly about company-building rather than product-building, route into the founder expansion stack: `fundraising-operator`, `founder-context`, `pitch-deck`, `investor-research`, `fundraising-email`, `data-room`, `board-update`, `accelerator-application`, `market-research`, and `founder-thought-leadership`.
 

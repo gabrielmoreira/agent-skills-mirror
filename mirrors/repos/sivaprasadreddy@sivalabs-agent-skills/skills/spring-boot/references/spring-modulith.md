@@ -5,7 +5,7 @@ Follow these principles when using Spring Modulith:
 - Add the following BOM with the latest version of Spring Modulith
     ```xml
     <properties>
-        <spring-modulith.version>2.0.3</spring-modulith.version>
+        <spring-modulith.version>2.2.0</spring-modulith.version>
     </properties>
   
     <dependencyManagement>
@@ -50,7 +50,7 @@ Follow these principles when using Spring Modulith:
     spring.modulith.events.republish-outstanding-events-on-restart=true
     ```
 
-- Write ModularityTest in the base package to verify the Spring Modulith rules.
+- Write `ModularityTest` in the base package to verify the Spring Modulith rules.
     ```java
     package dev.sivalabs.projectname;
 
@@ -77,17 +77,29 @@ Follow these principles when using Spring Modulith:
     import org.springframework.modulith.ApplicationModule;
     ```
   
-- Enable access to domain models as NamedInterfaces by creating `package-info.java` inside `shared` package as follows:
+- Expose only the domain classes that other modules need (Commands, Results, Value Objects, Exceptions, Events, etc.) by making them `public` and annotating each type with `@NamedInterface("modulename-public-api")`:
     ```java
-    @NamedInterface("modulename-models")
-    package dev.sivalabs.projectname.modulename.domain.models;
-    
+    package dev.sivalabs.projectname.users.domain;
+
     import org.springframework.modulith.NamedInterface;
+
+    @NamedInterface("users-public-api")
+    public record CreateUserCmd(String name, String email) {}
     ```
   
-- Make JPA entities, Repositories, Mappers as package-protected visibility (non-public).
-- Create a `{Module}API.java` in the module's root package to expose only public API method and delegate the logic to services.
-- Make sure there are no cyclic-dependencies between modules.
+    ```java
+    package dev.sivalabs.projectname.users.domain;
+
+    import org.springframework.modulith.NamedInterface;
+
+    @NamedInterface("users-public-api")
+    public class UserNotFoundException extends RuntimeException {
+        public UserNotFoundException(String message) { super(message); }
+    }
+    ```
+  Do NOT annotate the `domain` package itself (`package-info.java`) with `@NamedInterface`, as that would expose every public class in the package.
+  
+- See [code-organization.md](code-organization.md) for the package layout, visibility rules and the `{Module}API` facade.
 - For asynchronous communication use event-driven processing with Spring Modulith's event infrastructure.
     ```java
     import org.springframework.modulith.events.ApplicationModuleListener;

@@ -53,17 +53,17 @@
 
 > Este documento es una traducción del `README.md` en inglés. En caso de discrepancia, prevalece la [versión en inglés](../../README.md).
 
-### 💡 AIPOCH Open-Science v1.3.5 — Novedades
+### 💡 AIPOCH Open-Science v1.4.0 — Novedades
 
-_24 de noviembre de 2026_
+_29 de noviembre de 2026_
 
-- **Actualizaciones de macOS más pequeñas**: Las actualizaciones dentro de la aplicación ahora descargan deltas firmados en lugar de instaladores completos, por lo que la mayoría de las actualizaciones transfieren una fracción de los bytes.
-- **Lea la literatura sin perder su lugar**: Las figuras y tablas se previsualizan desde las referencias en el texto, y los pasajes seleccionados se traducen in situ en el lector de PDF.
-- **Más formas de conectar modelos**: Las puertas de enlace en la nube (Cloudflare AI Gateway, AWS Bedrock Runtime, Microsoft Foundry, Vectrust) y los ajustes predefinidos locales (Ollama, LM Studio, llama.cpp, vLLM) se suman al catálogo de proveedores.
-- **Una aplicación más ligera y estable**: El historial de transcripciones y las figuras de Notebook se cargan bajo demanda, y la admisión de memoria de Notebook se reverifica antes de continuar el trabajo.
-- **Mejor recuperación**: La reanudación de sesiones resiste proveedores no disponibles, y la traducción de PDF conserva el diseño nativo con mayor fidelidad.
+- **Una configuración inicial renovada**: Las nuevas instalaciones se abren con una animación de bienvenida y luego le guían para conectar un proveedor y realizar una configuración avanzada opcional hasta una confirmación de que todo está listo para explorar.
+- **Encuentre sesiones más rápido**: La barra lateral de sesiones gana las opciones de contraer/expandir todo, ordenación por última actualización o por título, y búsqueda por título en proyectos largos.
+- **Un lector de PDF más rápido y capaz**: Busque el texto que seleccionó con Cmd/Ctrl+F —incluso entre saltos de línea—, con renderizado de páginas densas más rápido y figuras más gestión de modelos en el acceso web remoto.
+- **Destinos de modelos compartidos para Notebooks**: Un proveedor personalizado guardado con una URL base HTTP remota ahora puede conceder al código de Notebook acceso al mismo destino, con una advertencia sobre texto sin cifrar y revocación explícita.
+- **Sesiones y actualizaciones más estables**: Los Notebooks se recuperan mientras la limpieza anterior aún está pendiente, los modelos de Anthropic descubiertos vuelven a informar sus ventanas de contexto, y las notificaciones de actualización no quedan ocultas bajo la barra de título de Windows.
 
-[Notas completas v1.3.5](https://github.com/aipoch/open-science/releases/tag/v1.3.5)
+[Notas completas v1.4.0](https://github.com/aipoch/open-science/releases/tag/v1.4.0)
 
 <a id="share-your-research"></a>
 
@@ -127,24 +127,11 @@ En Windows, reinstalar conserva los datos de investigación. Para una limpieza c
 
 ### 2. Complete la configuración inicial
 
-Siga el asistente: **Entorno → Ubicación de datos → Entorno de ejecución del agente → Proveedor de modelo → Entorno de ejecución de Notebook**.
-
-Complete las comprobaciones obligatorias del entorno y del runtime del agente y pruebe la conexión al modelo. Python/R Notebook es opcional; Notebook y la ubicación de datos pueden ajustarse más adelante en Configuración.
+Al iniciar la aplicación por primera vez, siga el asistente para conectar su proveedor de modelos. En la configuración avanzada opcional puede elegir dónde guardar los datos o configurar el agente o el Notebook. Confirme la configuración para empezar a usar la aplicación.
 
 En los ajustes del sistema encontrará las opciones de apariencia y notificaciones. La sección **General** incluye la guía de instalación y actualización manuales.
 
 La antigua pestaña Modelo ahora se llama **Capacidades locales** e incluye extracción de PDF, paquetes de idioma OCR y narración de investigaciones. La narración local requiere un modelo de voz instalado localmente.
-
-<table>
-<tr>
-<td width="50%"> <img src="../images/readme/onboarding-environment.jpg" alt="Comprobaciones automáticas del entorno durante el primer inicio de AIPOCH Open-Science"> </td>
-<td width="50%"> <img src="../images/readme/onboarding-model-provider.jpg" alt="Configuración del proveedor de modelos durante el primer inicio de AIPOCH Open-Science"> </td>
-</tr>
-<tr>
-<td align="center"> <sub> Comprobaciones de red, almacenamiento y compatibilidad del host </sub> </td>
-<td align="center"> <sub> Proveedor, clave API, endpoint y validación de modelo </sub> </td>
-</tr>
-</table>
 
 ### 3. Iniciar un proyecto de investigación
 

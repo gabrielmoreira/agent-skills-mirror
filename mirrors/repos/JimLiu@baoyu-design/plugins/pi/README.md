@@ -41,6 +41,21 @@ To try it for one run without installing it, use `pi -e ./plugins/pi`. Upgrade w
 Pi has no page view of its own: `Artifact {action: "open"}` opens the page in the computer's browser, and the agent
 gives you its `view_url` too.
 
+## Pages that ask a model
+
+A page can ask a model for text (`sample`). When you pick Pi as the page's model source, Pi answers with the model
+your session uses and the keys or logins Pi already has: nothing new to set up. You are asked before a page can use a
+model at all, and the Shell shows how much each artifact has used. When Pi's key or login is missing or rejected, the
+page tells you to sign in to Pi again; when its text does not fit the model's context, it says so.
+
+The request goes straight to the model, outside the session: it is not added to the conversation, and Pi runs none of
+its own tools for it (a page's tools run in the page). Limits:
+
+- One model: the session's (`/model` changes it). There are no separate fast or most capable ones; a page that asks
+  for one gets the session's model.
+- Images only when that model reads them, as of when Pi connected to Open Artifact.
+- An older Pi without `ctx.modelRegistry` does not offer this.
+
 ## Where artifacts go
 
 New artifacts go under your own Open Artifact folder, one folder per project: `~/OpenArtifact/<project>/<slug>`. Pi

@@ -73,7 +73,7 @@ open-artifact types from ./saved-page/index.html --id cite-check --scope project
 
 - 页面里自带的那份框架运行时会被去掉，改用 Open Artifact 自己的。
 - 页面没有声明能力时，会替它声明代码里调用到的能力。返回结果在 `capabilities.inferred` 里列出它们，另有
-  `stubbed`（`mcp`、`sample`、`tts`、`paste` 在这里只会返回错误）和 `unknown`（Open Artifact 没有的名字，比如
+  `stubbed`（`tts`、`paste` 在这里只会返回错误）和 `unknown`（Open Artifact 没有的名字，比如
   网络权限；要访问的网站请改写进 `openArtifact.network`）。
 - `artifact-type.json` 的名称、描述和图标取自 `metadata.json`，每项一行、超长截断；`--name` 优先。图标只有是页面
   旁边的普通图片文件（`.svg`、`.png`、`.webp`、`.jpg`、`.gif` 或 `.ico`，不超过 512 KB）时才复制。版本是 `1.0.0`。
@@ -95,7 +95,7 @@ open-artifact types check ./path/to/folder --for-share
 
 它列出错误（类型跑不起来）和提醒（可能和本意不符），有错误时退出码是 1。会查这些：id 不合法、清单解析不了、
 声明块不是纯数据（或者用了 `let`/`const`）、能力名不认识、`SKILL.md` 缺少开头的 front matter、id 和内置类型
-撞名。只有桩实现的能力（`mcp`、`sample`、`tts`、`paste`）算提醒：它们在这台电脑上只会返回错误。
+撞名。只有桩实现的能力（`tts`、`paste`）算提醒：它们在这台电脑上只会返回错误。
 `--for-share` 再加上给别人用的类型要满足的规则：`slug`、`uid`、`name`、`version`、`description` 都要有；
 `entry` 不能启动程序，也不能指向网址；不能有符号链接和点开头的文件；最多 2000 个文件，单个文件不超过 16 MiB，
 总共不超过 64 MiB。

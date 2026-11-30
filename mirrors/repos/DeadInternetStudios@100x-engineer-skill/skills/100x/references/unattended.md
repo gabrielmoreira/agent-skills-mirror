@@ -6,7 +6,7 @@ Done when the run reaches `100x finish` without a question to the owner, or ends
 
 ## Set up
 
-1. Set the clock to the wake time with `100x clock set <time>`, and arm the watchdog. See the watchdog (`references/watchdog.md`). Log it. A child of a night skips the watchdog, because the thread that started it holds one for the whole night, and a second one would revive a thread that is meant to be retried. When the owner gave a length of work, add `--fill`, and `100x finish` refuses until the work time is over. Use the time with `references/fill.md`.
+1. Set the clock to the wake time with `100x clock set <time>`, and arm the watchdog, which the clock lets you make and which ends when the clock does. See the watchdog (`references/watchdog.md`). Log it. A child of a night skips the watchdog, because the thread that started it holds one for the whole night, and a second one would revive a thread that is meant to be retried. When the owner gave a length of work, add `--fill`, and `100x finish` refuses until the work time is over. Use the time with `references/fill.md`.
 2. The pre-flight is a statement. Send it and keep working.
 3. Keep `.100x/STATE.md` true at every boundary, so a resumed thread knows exactly where to continue.
 4. Commit at least every 30 minutes of work, so a crash loses little.

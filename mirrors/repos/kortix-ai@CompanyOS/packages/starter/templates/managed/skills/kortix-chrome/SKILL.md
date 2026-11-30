@@ -92,6 +92,11 @@ asking*, *ask first* (your first `use` shows a prompt in Chrome and waits up to
   `Auto-launch failed … No webSocketDebuggerUrl`): no browser is attached. It was
   released, the user pressed Stop, or Chrome closed. Run `kortix chrome use`;
   after a Stop it answers `chrome_denied`, so ask the user first.
+- **`Chrome does not let Kortix control this tab`**: Chrome blocks debugging
+  that one page, most often because another extension (a password manager)
+  shows its own frame in it. Your other tabs keep working: `tab <id>` another
+  one or `tab new`. Do not retry that tab. If the task needs that page, tell the
+  user in one line.
 - **`kortix chrome` is unknown, or `/kortix/chrome/*` answers 404**: this sandbox
   still runs an older Kortix runtime. It updates itself when the turn ends. Tell
   the user in one line to send the request again, then stop. Do not inspect or

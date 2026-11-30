@@ -316,6 +316,46 @@ which files. `session` and `workspace` are set when one of your harness's sessio
 no session, so find the card by its link: `followArtifacts` in the same file drops it from every session. Keep the `open-artifact://artifact/<id>` link as the key: the page address can
 change when the daemon restarts on another port, and `viewUrl(url)` gives the current one.
 
+## Optional: answer pages' model calls
+
+A page can ask a model for text, and the person picks who answers. Pass `sample` to `createHarness` and your app is one
+of the choices: it answers each round with its own model and quota, while the daemon keeps consent, limits, the cache
+and the tool rounds.
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  wake,
+  sample: {
+    caps: { stream: true },
+    run: async (round, { onText, signal }) => myModel.answer(round, { onText, signal }),   // → { text, stop, model?, usage? }
+  },
+});
+```
+
+The round is not a turn of the session that owns the artifact: no history, no session tools, and `session` only for
+reference. [Sampling](integrating/sampling.md) covers the round, streaming, cancelling, refusing and testing it.
+
+## Optional: lend your app's MCP servers to pages
+
+A page can call tools of MCP servers. Besides the computer's connectors (`connectors.json`), it can name one of your
+app's servers as `host:<name>`. Pass `mcp` to `createHarness` to lend them: you list the servers and their tools and
+run each call, while the daemon keeps the page's declaration, the person's permission, the confirmation of calls that
+may change something, and the counts.
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  wake,
+  mcp: {
+    listTools: async ({ server }) => ({ servers: await myApp.mcpServers(server) }),   // [{ server, tools, authStatus? }]
+    callTool: async ({ server, tool, arguments: args }, { signal }) => myApp.mcpClient(server).callTool({ name: tool, arguments: args }, { signal }),
+  },
+});
+```
+
+[Connectors](integrating/connectors.md) covers the order of checks, refusals, cancelling and testing.
+
 ## Commands and the skill
 
 The person types a command to ask for an artifact. The default is `/open-artifact <type> <what to make>`; your app may use
@@ -399,6 +439,8 @@ Shell shows your harness name as it is.
 | Frames, top-level views, origins, thumbnails, theming | [integrating/embedding.md](integrating/embedding.md) |
 | Types whose pages live on another computer | [integrating/remote-types.md](integrating/remote-types.md) |
 | Which runtime runs, updates, pins | [integrating/runtime.md](integrating/runtime.md) |
+| Answering pages' model calls with your app's model | [integrating/sampling.md](integrating/sampling.md) |
+| Lending your app's MCP servers to pages | [integrating/connectors.md](integrating/connectors.md) |
 | Adapters not written in JavaScript | [integrating/non-node.md](integrating/non-node.md) |
 | Trust boundaries in one place | [integrating/security.md](integrating/security.md) |
 | The fake daemon, `doctor`, CI | [integrating/testing.md](integrating/testing.md) |

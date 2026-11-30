@@ -77,6 +77,18 @@ An editor’s own Ask field (Slides, Design, Design System, Whiteboard, Sheets, 
 neither is what the editor adds after them (the selection, the slide). The whiteboard’s cursor chat is a short bubble
 and stops at 500 characters.
 
+### Editors that use your own AI model
+
+A built-in editor can ask the model sources you set up on this computer (the Shell's AI models panel), the same way a
+page does. Sheets does today: **Suggest tools** in a cell's menu, formulas, conditional formatting rules and charts
+from words, version summaries, and the descriptions of charts in an exported `.xlsx`. The first ask that you make
+opens the Shell's consent dialog, where you pick a source and allow the artifact (or its type, or every artifact);
+exporting an `.xlsx` with charts asks in that dialog too, without calling a model. Asks the editor makes in the
+background never open the dialog: they wait until the artifact is allowed. The Shell's AI badge counts the calls.
+A guest's editor does not ask, and neither does one on a site set to `OA_SAMPLE=off` or in an older Open Artifact. On
+a site the editor uses the viewer's own key, added in the same dialog and kept in their browser
+([Hosting](hosting.md#pages-and-editors-that-ask-a-model)).
+
 ## Cross-type workflows
 
 - **Design System → Design / Slides / Data / Motion**: Create a brand kit once (`design-system`), then tell your agent *"use our Acme design system"* when making a UI mockup, pitch deck, dashboard, or launch animation. The agent installs the system's tokens, fonts, and (for Design) live component bundles so the editor's color/type pickers reflect your brand.
@@ -92,4 +104,4 @@ and stops at 500 characters.
 - [Data](types/data.md) — Live dashboards & reports from MCP connectors, CSV/JSON uploads, calculations, Sources & Remix
 - [Docs](types/docs.md) — Tabbed living documents with smart chips, tracked suggestions, Mermaid diagrams, Word/PDF import & export
 - [Motion](types/motion.md) — Deterministic HTML/CSS/JS animated films with score, voiceover, by-hand editing, MP4/GIF export
-- [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages)
+- [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools)

@@ -117,6 +117,10 @@ the same authorized run reuses its own active lease instead of posting another
 status comment. Exhausted service failures remain failures for normal queue
 recovery, not successful supersession. Other workers' leases remain protected.
 
+When a re-review attempt ends without publishing a review or reporting a specific
+reason, the command acknowledgement says `Waiting` while the queue decides
+whether to retry. A known non-retryable failure can show `Failed` immediately.
+
 A queued command can reuse its acknowledgement ID under a later review owner.
 For the same reviewed revision, a later report may replace the older durable
 review only while a freshly elected status lease matches the report's original
@@ -184,23 +188,37 @@ editing its acknowledgement, then converges on one status comment containing
 both `clawsweeper-command-ack:<source-comment-id>` and a version-specific
 `clawsweeper-command-status` marker. Retries may repeat GitHub reads and writes,
 but they must reuse the command receipt and must not enqueue the same comment
-version twice. The first progress update replaces the queued notice, so the
+version twice. An edit that only adds or removes trailing whitespace on an
+accepted re-review keeps the original review and status marker. Editing the
+requested focus creates a new version with its own receipt. The first progress update replaces the queued notice, so the
 receipt shows the current command state.
 
 Automatically received pull requests keep their lightweight
-`clawsweeper-pr-ack` receipt separate from command status. When a deterministic
-input refusal (any non-retryable agent-input scan reason, or `source_incompatible`) stops
-review, ClawSweeper edits that exact trusted-bot receipt with bounded,
-reason-specific guidance. It never reproduces scanner findings, detected values,
-paths, or source excerpts. The failure ledger records whether the edit was
+`clawsweeper-pr-ack` receipt separate from command status. The opening text only
+confirms receipt, so it stays accurate when a requested review posts its own
+verdict. A status edit also replaces the old opening promise on existing receipts.
+
+When a deterministic input refusal (any non-retryable agent-input scan reason,
+or `source_incompatible`) stops review, ClawSweeper edits that exact trusted-bot
+receipt with bounded, reason-specific guidance. It never reproduces scanner
+findings, detected values, paths, or source excerpts. The failure ledger records whether the edit was
 observed, failed, or unavailable; failed delivery raises operator health without
 restarting the unchanged review. A later queue claim replaces the blocked
 section with a start notice linked to the run. The notice records an event so it
 stays accurate if that run loses its lease and can no longer edit the receipt.
-A successful review replaces the notice with a completed state. If the pull request closes during review, the same
-receipt records that the review ended. Failure to persist either terminal state
-leaves the workflow durably failed while queue completion still prevents a
-review loop. Scheduled PR claims recover the same trusted receipt and bind its
+When a newer revision supersedes an automatic attempt, the queue records the
+receipt ID with the supersession. Its alarm replaces that run’s start notice
+or its generation-complete notice with “review superseded” before dispatching a
+successor. Delivery can retry while the supersession audit is retained. A newer
+owner that takes the receipt’s status fence takes precedence. A late callback
+from the old run cannot edit it.
+A superseded publication handoff releases the producer’s temporary banner or
+removes its status from an existing verdict. An ordinary queued handoff expires
+the matching lease and retains its marker for publication. A successful review
+replaces the notice with a completed state. If the pull request closes during
+review, the same receipt records that the review ended. Failure to persist
+either terminal state leaves the workflow durably failed while queue completion
+still prevents a review loop. Scheduled PR claims recover the same trusted receipt and bind its
 ID to the active queue lease before editing it. Source-authority fallback waits for the acknowledgement
 lookup to resolve, with a bounded crash-recovery deadline, so it cannot normally
 enqueue a routed review before the receipt identity is durable. Webhook
@@ -886,6 +904,9 @@ review-activity receipts reconcile managed labels only while those receipts matc
 Captured activity before review completion can be reconciled; human activity in or after
 the completion timestamp's whole second blocks label updates. This preserves
 GitHub's timestamp precision even when `reviewed_at` includes milliseconds.
+If the PR advertises inline comments but the paginated list is empty, label
+reconciliation can use a matching GraphQL activity cursor that confirms zero
+reviews and zero threads. Close decisions still require the advertised counts.
 OpenClaw Bay is unaffected: no observer data contract or controls change.
 
 PR reports include `pull_head_sha` in front matter when GitHub provides it.

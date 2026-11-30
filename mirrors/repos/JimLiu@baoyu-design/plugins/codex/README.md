@@ -43,6 +43,24 @@ refuses the write). See [Settings](../../docs/settings.md).
 - `skills/open-artifact/`: the skill, carrying the daemon;
 - `hooks/hooks.json`: SessionStart, UserPromptSubmit and Stop.
 
+## Pages that ask a model
+
+A page can ask a model for text (`use("sample")`). The Codex CLI can answer it with your own Codex plan: the page's
+consent dialog lists **Codex**, "through its command line", with the line "Uses your Codex plan. While it writes,
+Codex's command line can still read files on this computer, and text in the page could steer it to." Nothing is sent
+until you allow the page, and the Shell's AI models panel shows each artifact's calls.
+
+- Each round runs `codex exec --sandbox read-only --ephemeral` once, in an empty temporary folder, without your Codex
+  config or rules (`generate` in `packages/daemon/harnesses/codex.json`). Its arguments make it read-only but cannot
+  take its tools away, hence the notice. The page's prompt never becomes a turn of your session.
+- Every tier answers with Codex's own default model. The answer arrives whole, not as it is written. Text only, no
+  images; a page's tools are described to the model in text.
+- It is offered only when `codex` is on `PATH`, or the copy inside the ChatGPT desktop app is installed (or
+  `OPEN_ARTIFACT_CODEX_BIN` names the program). `open-artifact doctor --harness codex` says whether Codex can answer,
+  and by which way.
+
+This entry was checked against one captured run of `codex`.
+
 ## Publish to a server
 
 Codex gives a plugin's MCP server only a few variables of its own (`HOME`, `PATH`, `USER`, …), so `OPEN_ARTIFACT_*`

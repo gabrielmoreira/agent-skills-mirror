@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 from .base import (
     WATERMARK, load_css, annotate_first_occurrences, protect_math, restore_math,
-    mark_handout_completion_blocks, wrap_handout_completion_details,
+    mark_handout_completion_blocks, wrap_handout_completion_details, style_source_markers,
 )
 
 FONT_AWESOME_CSS_URL = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -1165,7 +1165,7 @@ def build_html(
         protected_md,
         required=require_interactive_quiz,
     )
-    body_html = annotate_first_occurrences(_render_body(prepared_md))
+    body_html = annotate_first_occurrences(_render_body(style_source_markers(prepared_md)))
     body_html = wrap_handout_completion_details(mark_handout_completion_blocks(body_html))
     body_html = restore_math(body_html, maths)
     body_html = _normalize_course_header(body_html)

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.2"
+  version: "0.1.3"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -21,10 +21,10 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
 
 1. Briefs. Split what the owner wrote into separate ideas. Wake time from the owner's words. With none, use 07:00 and log it. Never ask what a brief means: take the most reasonable reading and log it. With no brief at all there is nothing to read, so ask for one and start nothing until it comes. A length of work ("work for 10 hours", "use all night") means use all of it, called fill. The wake time is then that length from now.
 2. Model. `100x config target overnight` is the model for the children. Empty means they follow this thread, except where `helper.only` is set: then `100x night next` hands out the locked selection, never an empty target. Calling this skill is the owner's consent for children. An app with no subagent tool runs the first brief here and lists the rest as not started.
-3. One brief. Run the pipeline of the `100x` skill here, record `Mode: overnight` under Modifiers in `project.md`, and send its pre-flight (step 8, at most 12 lines). Follow `100x ref unattended` for how to decide without asking. After `100x init` run `100x clock set <wake time>`, or for fill `100x clock set "<the length>" --fill`, for example `100x clock set "for 10 hours" --fill`. Arm the watchdog, see `100x ref watchdog`. With fill, after the first working version follow `100x ref fill` until `100x finish` accepts. Finish with `100x finish`. Skip the rest of this list.
+3. One brief. Run the pipeline of the `100x` skill here, record `Mode: overnight` under Modifiers in `project.md`, and send its pre-flight (step 8, at most 12 lines). Follow `100x ref unattended` for how to decide without asking. After `100x init` run `100x clock set <wake time>`, or for fill `100x clock set "<the length>" --fill`, for example `100x clock set "for 10 hours" --fill`. Arm the watchdog, see `100x ref watchdog`, only when the owner gave the wake time or the length: the clock you just set is its end. With the defaulted 07:00, arm none and log that. With fill, after the first working version follow `100x ref fill` until `100x finish` accepts. Finish with `100x finish`. Skip the rest of this list.
 4. Several briefs.
    - `100x night start --until <wake time> --brief "<text>" ...`, or `--file` for a file with briefs separated by a line of `---`. It makes one folder per brief. A brief the owner wants as a mockup goes in with `--mockup "<text>"` and runs with `100x-mockup`. No word inside a brief decides that. `--parallel N` sets how many run at once, 2 by default. `--fill` makes every child use all the time, so set `--parallel` to the number of briefs.
-   - Arm the watchdog for this thread, see `100x ref watchdog`. Children arm none.
+   - Arm the watchdog for this thread, see `100x ref watchdog`, only when the owner gave the wake time or a length of work: the night is its end, unless a clock is also running in this folder, and then `100x watchdog prompt` names the clock's end. With the defaulted 07:00, arm none and log that. Children arm none.
    - Send a pre-flight of at most 8 lines, for several briefs only. How many briefs, the wake time, how many at once, the model in plain words. Keep working.
 5. The loop, in your own turn, until nothing is waiting or running, or the wake time comes.
    - `100x night next --json`. When it has `delegateTask`, start it with your app's subagent tool unchanged, then `100x night record <slug> <taskId>` and log the start. In Cursor start it with `100x helper run` from `100x ref apps`, never the Task tool. When it says `none`, wait.

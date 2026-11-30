@@ -51,6 +51,21 @@ After that the process's bridge takes wakes too; the classic CLI queues the owne
 Hermes has no page view of its own: the agent gives you the page's `view_url`, or `Artifact {action: "open"}` opens it
 in the computer's browser.
 
+## Pages asking Hermes's model
+
+A page that asks a model for text (`use("sample")`) can be answered by Hermes, with the provider and model you use in
+Hermes and the sign-in it already holds (`ctx.llm`). Nothing is spent until you allow it: the page first asks you, in
+its consent dialog, which model source may answer, and Hermes is one you can pick. Each answer's model and tokens are
+then shown in the Shell's usage for that artifact. The round carries only the page's own text, never your
+conversation, and Hermes runs none of its tools for it.
+
+Limits: the answer arrives whole, not as it is written; a request cannot be stopped once it is sent (the page stops
+waiting, Hermes finishes the call); text only, no images; the page's tools are described to the model in text rather
+than passed as tools. Hermes answers with your active model. A model the page names is used only after you grant the
+plugin `llm.model_override` (`hermes plugins enable open-artifact` asks; the older
+`plugins.entries.open-artifact.llm.allow_model_override: true` also works). When Hermes's sign-in or key is
+rejected, the page is told to sign in to Hermes again.
+
 ## Where artifacts go
 
 New artifacts go under your own Open Artifact folder, one folder per project: `~/OpenArtifact/<project>/<slug>`
@@ -93,4 +108,6 @@ node --test plugins/hermes/test/hermes.test.mjs   # part of npm test; skipped, s
 It checks `schemas.json` against the daemon's tool definitions and the plugin's hello against the shipped profile,
 then runs the plugin in a fake Hermes gateway (`test/fake_gateway.py`) against a real daemon in a temporary
 `OPEN_ARTIFACT_HOME`: the tools and hooks are registered, an artifact is made, the owner's Ask arrives live as a user
-turn, a collaborator's never does, and a wake the host refuses is handed to the next turn as data.
+turn, a collaborator's never does, and a wake the host refuses is handed to the next turn as data. `test/sample_cases.py`
+checks a page's model round with Hermes's model call faked (no model is called): the messages it sends, the refusal
+codes, the model choice; and a round goes through the real stdio bridge to the kit's fake daemon and back.

@@ -125,7 +125,9 @@ A `page` artifact uses one more name per person under the same wildcard: the art
 shell at `/page/<page token>/`, and the page itself runs on `art-<id>--<opaque>.oa-content.example.net`, read only. The
 opaque part is an HMAC of the signing key over the artifact, the person and the site epoch; it lasts while the person
 keeps access. `docs/hosting.md` ("Page artifacts") has the details; `OA_PAGE_NETWORK` sets what pages may fetch. With
-`OA_CONTENT_SAME_SITE=true` the host runs no pages and refuses to take one.
+`OA_CONTENT_SAME_SITE=true` the host runs no pages and refuses to take one. A page that declares `sample` asks a model with
+the viewer's own key, which their browser keeps and calls the endpoint with (`OA_SAMPLE`, `OA_SAMPLE_ENDPOINTS`; see
+`docs/hosting.md`, "Pages and editors that ask a model").
 
 ## On a home or office network
 
@@ -300,6 +302,8 @@ made with it is still needed.
 | `OA_TYPES_DIR` | the checkout's `artifact-types` | Each type's `artifact-type.json` and `SKILL.md`, which the MCP tools describe to agents; its `page` folder is the page type the host runs. |
 | `OA_PAGE_NETWORK` | `self` | What a `page` artifact may fetch: `self` (its own origin only) or `https` (any https origin too). |
 | `OA_TYPES_PUBLISH` | `admins` | Who may publish a type to the site: `admins`, `members` or `off`. Always `off` with `OA_CONTENT_SAME_SITE=true`. Published types live in `<OA_DATA_DIR>/types/<uid>/<version>/`; their pages fetch only what their manifest's `openArtifact.network` lists. |
+| `OA_SAMPLE` | `viewer-key` | Whether a page's `sample` and an editor's model features work on the site: `viewer-key` (each viewer adds their own key, kept in their browser; the browser calls the endpoint, never this server) or `off` (no Models tab, no dialog; a page's call rejects `tools_unavailable`). The start-up line `models:` says which. |
+| `OA_SAMPLE_ENDPOINTS` | any https | Comma-separated origins a viewer may use as a model endpoint (`https://api.openai.com,https://gateway.example.com`); the app origin's `connect-src` allows exactly these. Unset: any https endpoint (`connect-src https:`). |
 
 ### Remote MCP
 
@@ -470,6 +474,9 @@ streamable HTTP.
   - by a Client ID Metadata Document (a client id that is an https URL);
   - by being listed in `OA_OAUTH_CLIENTS`;
   - by dynamic registration.
+- **Redirect addresses** must be ones the client registered. An `http` address on the client's own computer
+  (`127.0.0.1`, `[::1]` or `localhost`) matches on any port, as native clients open a new one at each sign-in; the
+  host, path and query must still match, and the token request must repeat the exact address it was sent back to.
 - A browser-based client must call from the app origin or from one listed in `OA_MCP_ORIGINS`.
 
 Without a token, `/mcp` answers 401 with a pointer to the resource metadata. The OAuth flow and the tools were

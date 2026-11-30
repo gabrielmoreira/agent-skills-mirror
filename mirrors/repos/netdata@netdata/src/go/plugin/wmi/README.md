@@ -10,8 +10,14 @@ integration page, generated from [`collector/windows/metadata.yaml`](collector/w
 
 ## Build
 
-The plugin is experimental. Netdata packages do not include it, and source builds include it only on request: pass
-`--enable-plugin-wmi` to `netdata-installer.sh`, or configure CMake with `-DENABLE_PLUGIN_WMI=ON`.
+Linux builds include the plugin by default: native packages ship it as `netdata-plugin-wmi`, which the `netdata`
+package recommends, and static installers, Docker images and `netdata-installer.sh` builds contain it. On other
+platforms it is built only on request: pass `--enable-plugin-wmi` to `netdata-installer.sh`, or configure CMake with
+`-DENABLE_PLUGIN_WMI=ON`. `--disable-plugin-wmi` and `-DENABLE_PLUGIN_WMI=OFF` leave it out.
+
+Installed plugins are `root:netdata` with mode `0750` and the `CAP_NET_RAW` file capability, which ping needs; there is
+no setuid fallback. The Docker image makes the plugin setuid root instead, so it still starts when the container
+runtime drops `NET_RAW` (ping is then disabled).
 
 To build a standalone executable from `src/go` (no C compiler needed):
 
@@ -42,7 +48,7 @@ the SHA-1 name-based UUID, in the DNS namespace, of `wmi:` plus the UUID in lowe
 firmware reports no usable UUID (empty, all zeros, all F's or a known firmware placeholder) gets `wmi:` plus its
 canonical `host` (a lowercase DNS name without the trailing dot, or an unmapped IP address) instead. The startup check
 reads the UUID and fixes the GUID for the life of the job; every collection reads it again as its first query and fails,
-publishing nothing, while the host reports another identity (`collector/windows/identity.go`). The plugin never logs
+publishing nothing, while the host reports another identity (`collector/windows/host_scope.go`). The plugin never logs
 the UUID. To see a host's UUID:
 
 ```powershell
@@ -67,8 +73,8 @@ A performance counter set's WMI class name cannot be guessed from the counter se
 after their service and object (`Win32_PerfRawData_PerfNet_Server` for the Server object), manifest-based ones after
 their provider: often `Counters` (`Win32_PerfRawData_Counters_SMBServerShares` for SMB Server Shares), but not always
 (`Win32_PerfRawData_MicrosoftWindowsW32TimePerf_WindowsTimeService` for Windows Time Service). A query for a name that
-does not exist fails with `StatusInvalidClass`, exactly as for a counter set the host does not have, so list the
-classes on the host before concluding that one is missing:
+does not exist fails with `StatusInvalidClass`, exactly as for a counter set the host does not have, and the plugin
+then queries that metric group only once an hour. List the classes on the host before concluding that one is missing:
 
 ```powershell
 Get-CimClass -ClassName Win32_PerfRawData_* | Where-Object CimClassName -Match 'SMB' | Select-Object CimClassName
