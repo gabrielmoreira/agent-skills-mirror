@@ -67,11 +67,11 @@ Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 27 followed patter
 - `type-resolution-system.md`
 - `type-resolution-roadmap.md`
 - `MIGRATION.md`
+- `docs/mcp-reference.md`
 - `docs/editor-setup.md`
 - `docs/deployment.md`
 - `docs/languages/README.md`
 - `docs/cli-reference.md`
-- `docs/mcp-reference.md`
 - `docs/wiki-generation.md`
 - `SECURITY.md`
 - `Documentation/kilo-code-mcp.md`

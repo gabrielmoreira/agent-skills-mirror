@@ -207,9 +207,9 @@ env.OA_CONTENT_ORIGIN ("http://{id}.content.localhost:8787")      Environment Va
 
 ### 5. 确认 zone 没有别的用途
 
-路由 `*.example.com/*` 会把这个 zone 下的**每个**主机名都交给 Worker。问人这个 zone 上有没有别的服务。有的话，换一个
-zone，或者在控制台（**Workers Routes**）里给那个主机名加一条不指定 Worker 的路由；越具体的路由优先。2026-11-22 看到：
-那个 zone 没有别的用途。
+路由 `*.example.com/*` 会把这个 zone 下的**每个**主机名都交给 Worker。问人这个 zone 上有没有别的服务。有的话，给作品的
+名字加一个后缀（[zone 上还有别的服务](#zone-上还有别的服务)），或者换一个 zone，或者在控制台（**Workers Routes**）里给
+那个主机名加一条不指定 Worker 的路由；越具体的路由优先。2026-11-22 看到：那个 zone 没有别的用途。
 
 ### 6. 第一次部署
 
@@ -416,6 +416,39 @@ curl -s -o /dev/null -w '%{http_code}\n' https://www.example.com/
 OA_CONTENT_SAME_SITE=true allows it …` 说明 `vars` 里少了这个变量。`app.example.com` 上出现 421，说明 `OA_APP_ORIGIN`
 和它不完全一致。应用上出现证书错误：Custom Domain 没有加上（`wrangler deploy` 会按 `routes` 加上它）。
 
+## zone 上还有别的服务
+
+zone 上还有别的东西（挂在 Custom Domain 上的博客、有自己 DNS 记录的网站）时，路由 `*.example.com/*` 也会接走它们的请求，
+Worker 回答 421。这样每个名字都要一条不指定 Worker 的路由，以后新加的服务在加上之前都是坏的。换个做法：让每个作品的名字
+以固定后缀结尾，只路由这些名字：
+
+```jsonc
+"routes": [{ "pattern": "*-oa.example.com/*", "zone_name": "example.com" }],
+"vars": {
+  "OA_APP_ORIGIN": "https://open-artifact.<your-subdomain>.workers.dev",
+  "OA_CONTENT_ORIGIN": "https://{id}-oa.example.com"
+}
+```
+
+- 作品在 `art-<id>-oa.example.com` 上，page 作品的页面在 `art-<id>--<24 个字符>-oa.example.com` 上。两者都在 zone 下
+  一级，Universal SSL 覆盖它们，和 `{id}.example.com` 一样。
+- 后缀以短横线开头，后面是字母和数字（`-oa`、`-art`、`-oa-2`），最多 8 个字符：page 主机名那一段已经占了 DNS 一段最多
+  63 个字符里的 55 个。更长的启动时会被拒绝。
+- 第 8 步的 `AAAA * 100::` 记录仍然要加：DNS 通配符只代表整段。有自己记录的名字照旧，只有以 `-oa.example.com` 结尾的
+  名字会到 Worker。
+- 路由里的 `*` 匹配任意字符，包括点，所以 `x.y-oa.example.com` 这样更深的名字也会到 Worker；它回答 421，和其他既不是
+  应用也不是作品的名字一样。
+- page 作品的内层外壳允许嵌入 `https://*.example.com`（CSP 的 `*` 不能和别的字符共用一段）。内层外壳是站点自己的代码，
+  应用在任何地方都拒绝被嵌入。
+- 用[只有一个域名](#只有一个域名)时，应用的 Custom Domain `app.example.com` 不再匹配这条路由，直接由 Custom Domain 回答。
+
+**没有在真实 zone 上运行过。** 依据 Cloudflare 的 “Routes” 页面（2026-11-30 读）：路由的主机名可以以 `*` 开头，它匹配
+任意个任意字符；示例是 `*example.com` 和 `*.example.com`，所以 `*-oa.example.com` 这样的写法是从这条规则推出来的，不是
+亲眼看到的。在 Node 站点上用 Chrome（`e2e/host-content-suffix.test.mjs`，`http://{id}-oa.content.localhost:<port>`）
+上传的 page 作品能运行。
+
+**检查**，部署之后：从应用里能打开作品，zone 上别的服务照旧回答。
+
 ## Cloudflare 上的 Link 令牌
 
 Worker 旁边没有能操作目录库的命令行，所以 `open-artifact-host link-token` 在这里是应用源上的一个 API，给已登录的站点
@@ -484,8 +517,8 @@ await (await fetch('/api/open-artifact.admin.link-tokens.revoke', { method: 'POS
 自己的页面主机 `art-<id>--<24 个字符>.example.com` 上看到页面，这个主机只提供页面的文件。两者都在作品的 Durable Object 里
 运行，和它的文件、数据库在一起。
 
-- **路由和 DNS 不用改。** 页面主机只是内容源通配符下的又一个名字：路由 `*.example.com/*` 把它送到 Worker，第 8 步的
-  `AAAA * 100::` 记录解析它，Universal SSL 也覆盖它（它在 zone 下一级）。内容源更深（`{id}.content.example.com`）时，页面
+- **路由和 DNS 不用改。** 页面主机只是内容源通配符下的又一个名字：路由 `*.example.com/*`（或 `*-oa.example.com/*`，
+  见[zone 上还有别的服务](#zone-上还有别的服务)）把它送到 Worker，第 8 步的 `AAAA * 100::` 记录解析它，Universal SSL 也覆盖它（它在 zone 下一级）。内容源更深（`{id}.content.example.com`）时，页面
   主机一样深，需要同样的付费证书。
 - Worker 把页面主机的请求不带 cookie 地交给作品的对象，对象按这个人当前的权限检查 `--` 后面的部分：这个人失去权限，或者
   所有人被登出时，它就失效。

@@ -38,7 +38,7 @@ the one for the part you are changing.
 - Say what changes for the person or agent using it, then what you changed.
 - List the commands you ran and what they reported. A change people can see comes with a screenshot; a fix, with one
   before and one after.
-- The Check workflow builds and runs `npm run check` on Node 22.18 and Node 24 for every pull request. On a first
+- The Check workflow builds and runs `npm run check` on Node 24 for every pull request. On a first
   pull request it starts once a maintainer approves it.
 
 ## Windows

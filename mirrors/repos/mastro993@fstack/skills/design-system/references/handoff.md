@@ -16,7 +16,7 @@ Done when the plan holds the catalog with a tier for every component, every oppo
 
 ## Issues
 
-Load the create-issues skill and follow it. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, then atoms, molecules, organisms). Each issue also carries the components and call sites of [formats.md](formats.md#issue). Done when that skill hands back.
+Open issues on the project's tracker. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, then atoms, molecules, organisms). Each issue also carries the components and call sites of [formats.md](formats.md#issue). Done when the issues are filed, or their plan waits on the user's yes.
 
 ## Building in a new session
 

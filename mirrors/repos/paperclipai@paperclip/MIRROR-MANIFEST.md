@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `paperclipai/paperclip` — 26 default patterns, 12 followed patterns, 359 file(s) materialized.
+Mirror of `paperclipai/paperclip` — 26 default patterns, 12 followed patterns, 358 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `paperclipai/paperclip` — 26 default patterns, 12 followed patterns,
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 12 |
-| Files         | 359 |
+| Files         | 358 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -334,101 +334,100 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 262 | ✓ | [`packages/paperclip-runner/devtools/issue-thread/src/fonts/NOTICE.md`](packages/paperclip-runner/devtools/issue-thread/src/fonts/NOTICE.md) |
 | 263 | ✓ | [`packages/paperclip-runner/src/drivers/codex/AGENTS.md`](packages/paperclip-runner/src/drivers/codex/AGENTS.md) |
 | 264 | ✓ | [`packages/plugins/plugin-llm-wiki/agents/wiki-maintainer/AGENTS.md`](packages/plugins/plugin-llm-wiki/agents/wiki-maintainer/AGENTS.md) |
-| 265 | ✓ | [`packages/plugins/plugin-llm-wiki/fixtures/basic-root/AGENTS.md`](packages/plugins/plugin-llm-wiki/fixtures/basic-root/AGENTS.md) |
-| 266 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/index-refresh/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/index-refresh/SKILL.md) |
-| 267 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/paperclip-distill/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/paperclip-distill/SKILL.md) |
-| 268 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-ingest/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-ingest/SKILL.md) |
-| 269 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-lint/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-lint/SKILL.md) |
-| 270 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-maintainer/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-maintainer/SKILL.md) |
-| 271 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-query/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-query/SKILL.md) |
-| 272 | ✓ | [`packages/plugins/plugin-llm-wiki/templates/AGENTS.md`](packages/plugins/plugin-llm-wiki/templates/AGENTS.md) |
-| 273 | ✓ | [`packages/skills-catalog/catalog/bundled/docs/doc-maintenance/SKILL.md`](packages/skills-catalog/catalog/bundled/docs/doc-maintenance/SKILL.md) |
-| 274 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/issue-triage/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/issue-triage/SKILL.md) |
-| 275 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/reflection-coach/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/reflection-coach/SKILL.md) |
-| 276 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/status-card-query/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/status-card-query/SKILL.md) |
-| 277 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/summarize-status/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/summarize-status/SKILL.md) |
-| 278 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/task-planning/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/task-planning/SKILL.md) |
-| 279 | ✓ | [`packages/skills-catalog/catalog/bundled/product/paperclip-capsules/SKILL.md`](packages/skills-catalog/catalog/bundled/product/paperclip-capsules/SKILL.md) |
-| 280 | ✓ | [`packages/skills-catalog/catalog/bundled/product/wireframe/SKILL.md`](packages/skills-catalog/catalog/bundled/product/wireframe/SKILL.md) |
-| 281 | ✓ | [`packages/skills-catalog/catalog/bundled/quality/qa-acceptance/SKILL.md`](packages/skills-catalog/catalog/bundled/quality/qa-acceptance/SKILL.md) |
-| 282 | ✓ | [`packages/skills-catalog/catalog/bundled/software-development/github-pr-workflow/SKILL.md`](packages/skills-catalog/catalog/bundled/software-development/github-pr-workflow/SKILL.md) |
-| 283 | ✓ | [`packages/skills-catalog/catalog/optional/browser/agent-browser/SKILL.md`](packages/skills-catalog/catalog/optional/browser/agent-browser/SKILL.md) |
-| 284 | ✓ | [`packages/skills-catalog/catalog/optional/content/release-announcement/SKILL.md`](packages/skills-catalog/catalog/optional/content/release-announcement/SKILL.md) |
-| 285 | ✓ | [`packages/skills-catalog/catalog/optional/content/simplified-english/SKILL.md`](packages/skills-catalog/catalog/optional/content/simplified-english/SKILL.md) |
-| 286 | ✓ | [`packages/skills-catalog/catalog/optional/finance/ramp/SKILL.md`](packages/skills-catalog/catalog/optional/finance/ramp/SKILL.md) |
-| 287 | ✓ | [`packages/skills-catalog/catalog/optional/product/design-critique/SKILL.md`](packages/skills-catalog/catalog/optional/product/design-critique/SKILL.md) |
-| 288 | ✓ | [`packages/skills-catalog/catalog/optional/software-development/prepare-mcp-integration/SKILL.md`](packages/skills-catalog/catalog/optional/software-development/prepare-mcp-integration/SKILL.md) |
-| 289 | ✓ | [`packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/ceo/AGENTS.md`](packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/ceo/AGENTS.md) |
-| 290 | ✓ | [`packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/cto/AGENTS.md`](packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/cto/AGENTS.md) |
-| 291 | ✓ | [`packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/qa/AGENTS.md`](packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/qa/AGENTS.md) |
-| 292 | ✓ | [`packages/teams-catalog/catalog/bundled/product/product-design/agents/ux-designer/AGENTS.md`](packages/teams-catalog/catalog/bundled/product/product-design/agents/ux-designer/AGENTS.md) |
-| 293 | ✓ | [`packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/cto/AGENTS.md`](packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/cto/AGENTS.md) |
-| 294 | ✓ | [`packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/qa/AGENTS.md`](packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/qa/AGENTS.md) |
-| 295 | ✓ | [`packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/senior-coder/AGENTS.md`](packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/senior-coder/AGENTS.md) |
-| 296 | ✓ | [`packages/teams-catalog/catalog/optional/communications/speko-company-phone-agent/agents/speko-company-phone-agent/AGENTS.md`](packages/teams-catalog/catalog/optional/communications/speko-company-phone-agent/agents/speko-company-phone-agent/AGENTS.md) |
-| 297 | ✓ | [`packages/teams-catalog/catalog/optional/content/content-machine/agents/content-lead/AGENTS.md`](packages/teams-catalog/catalog/optional/content/content-machine/agents/content-lead/AGENTS.md) |
-| 298 | ✓ | [`packages/teams-catalog/catalog/optional/content/content-machine/skills/content-calendar/SKILL.md`](packages/teams-catalog/catalog/optional/content/content-machine/skills/content-calendar/SKILL.md) |
-| 299 | ✓ | [`server/src/built-ins/agents/reflection-coach/AGENTS.md`](server/src/built-ins/agents/reflection-coach/AGENTS.md) |
-| 300 | ✓ | [`server/src/built-ins/agents/summarizer/AGENTS.md`](server/src/built-ins/agents/summarizer/AGENTS.md) |
-| 301 | ✓ | [`server/src/onboarding-assets/ceo/AGENTS.md`](server/src/onboarding-assets/ceo/AGENTS.md) |
-| 302 | ✓ | [`server/src/onboarding-assets/default/AGENTS.md`](server/src/onboarding-assets/default/AGENTS.md) |
-| 303 | ✓ | [`server/src/onboarding-assets/first-task/chief-of-staff/AGENTS.md`](server/src/onboarding-assets/first-task/chief-of-staff/AGENTS.md) |
-| 304 | ✓ | [`server/src/onboarding-assets/first-task/skills/first-task/SKILL.md`](server/src/onboarding-assets/first-task/skills/first-task/SKILL.md) |
-| 305 | ✓ | [`skills-releases/paperclip/v0/references/artifacts.md`](skills-releases/paperclip/v0/references/artifacts.md) |
-| 306 | ✓ | [`skills-releases/paperclip/v0/references/cases.md`](skills-releases/paperclip/v0/references/cases.md) |
-| 307 | ✓ | [`skills-releases/paperclip/v0/references/routines.md`](skills-releases/paperclip/v0/references/routines.md) |
-| 308 | ✓ | [`skills-releases/paperclip/v0/SKILL.md`](skills-releases/paperclip/v0/SKILL.md) |
-| 309 | ✓ | [`skills-releases/paperclip/v7-roster/references/artifacts.md`](skills-releases/paperclip/v7-roster/references/artifacts.md) |
-| 310 | ✓ | [`skills-releases/paperclip/v7-roster/references/cases.md`](skills-releases/paperclip/v7-roster/references/cases.md) |
-| 311 | ✓ | [`skills-releases/paperclip/v7-roster/references/routines.md`](skills-releases/paperclip/v7-roster/references/routines.md) |
-| 312 | ✓ | [`skills-releases/paperclip/v7-roster/SKILL.md`](skills-releases/paperclip/v7-roster/SKILL.md) |
-| 313 | ✓ | [`skills/agentmail/SKILL.md`](skills/agentmail/SKILL.md) |
-| 314 | ✓ | [`skills/complain/LICENSE`](skills/complain/LICENSE) |
-| 315 | ✓ | [`skills/complain/SKILL.md`](skills/complain/SKILL.md) |
-| 316 | ✓ | [`skills/paperclip-board/SKILL.md`](skills/paperclip-board/SKILL.md) |
-| 317 | ✓ | [`skills/paperclip-converting-plans-to-tasks/SKILL.md`](skills/paperclip-converting-plans-to-tasks/SKILL.md) |
-| 318 | ✓ | [`skills/paperclip-create-agent/references/agent-instruction-templates.md`](skills/paperclip-create-agent/references/agent-instruction-templates.md) |
-| 319 | ✓ | [`skills/paperclip-create-agent/references/agents/coder.md`](skills/paperclip-create-agent/references/agents/coder.md) |
-| 320 | ✓ | [`skills/paperclip-create-agent/references/agents/qa.md`](skills/paperclip-create-agent/references/agents/qa.md) |
-| 321 | ✓ | [`skills/paperclip-create-agent/references/agents/securityengineer.md`](skills/paperclip-create-agent/references/agents/securityengineer.md) |
-| 322 | ✓ | [`skills/paperclip-create-agent/references/agents/uxdesigner.md`](skills/paperclip-create-agent/references/agents/uxdesigner.md) |
-| 323 | ✓ | [`skills/paperclip-create-agent/references/api-reference.md`](skills/paperclip-create-agent/references/api-reference.md) |
-| 324 | ✓ | [`skills/paperclip-create-agent/references/baseline-role-guide.md`](skills/paperclip-create-agent/references/baseline-role-guide.md) |
-| 325 | ✓ | [`skills/paperclip-create-agent/references/draft-review-checklist.md`](skills/paperclip-create-agent/references/draft-review-checklist.md) |
-| 326 | ✓ | [`skills/paperclip-create-agent/SKILL.md`](skills/paperclip-create-agent/SKILL.md) |
-| 327 | ✓ | [`skills/paperclip/references/api-reference.md`](skills/paperclip/references/api-reference.md) |
-| 328 | ✓ | [`skills/paperclip/references/artifacts.md`](skills/paperclip/references/artifacts.md) |
-| 329 | ✓ | [`skills/paperclip/references/cases.md`](skills/paperclip/references/cases.md) |
-| 330 | ✓ | [`skills/paperclip/references/company-skills.md`](skills/paperclip/references/company-skills.md) |
-| 331 | ✓ | [`skills/paperclip/references/issue-documents.md`](skills/paperclip/references/issue-documents.md) |
-| 332 | ✓ | [`skills/paperclip/references/issue-workspaces.md`](skills/paperclip/references/issue-workspaces.md) |
-| 333 | ✓ | [`skills/paperclip/references/routines.md`](skills/paperclip/references/routines.md) |
-| 334 | ✓ | [`skills/paperclip/references/run-diagnostics.md`](skills/paperclip/references/run-diagnostics.md) |
-| 335 | ✓ | [`skills/paperclip/references/workflows.md`](skills/paperclip/references/workflows.md) |
-| 336 | ✓ | [`skills/paperclip/scripts/paperclip-issue-update.sh`](skills/paperclip/scripts/paperclip-issue-update.sh) |
-| 337 | ✓ | [`skills/paperclip/scripts/paperclip-upload-artifact.sh`](skills/paperclip/scripts/paperclip-upload-artifact.sh) |
-| 338 | ✓ | [`skills/paperclip/scripts/submit-agent-commentary.mjs`](skills/paperclip/scripts/submit-agent-commentary.mjs) |
-| 339 | ✓ | [`skills/paperclip/SKILL.md`](skills/paperclip/SKILL.md) |
-| 340 | ✓ | [`skills/para-memory-files/references/schemas.md`](skills/para-memory-files/references/schemas.md) |
-| 341 | ✓ | [`skills/para-memory-files/SKILL.md`](skills/para-memory-files/SKILL.md) |
-| 342 | ✓ | [`skills/slack/SKILL.md`](skills/slack/SKILL.md) |
-| 343 | ✓ | [`skills/suggestion-box/LICENSE`](skills/suggestion-box/LICENSE) |
-| 344 | ✓ | [`skills/suggestion-box/SKILL.md`](skills/suggestion-box/SKILL.md) |
-| 345 | ✓ | [`tests/runner-e2e/fixtures/git-streaming/AGENTS.md`](tests/runner-e2e/fixtures/git-streaming/AGENTS.md) |
-| 346 | ✓ | [`tests/runner-e2e/fixtures/warm-continuity/AGENTS.md`](tests/runner-e2e/fixtures/warm-continuity/AGENTS.md) |
-| 347 | ✓ | [`ui/public/fonts/NOTICE.md`](ui/public/fonts/NOTICE.md) |
-| 348 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 349 | → | [`doc/connections/AI-CONNECTIONS.md`](doc/connections/AI-CONNECTIONS.md) |
-| 350 | → | [`doc/connections/MEMORY.md`](doc/connections/MEMORY.md) |
-| 351 | → | [`doc/execution-github-identity.md`](doc/execution-github-identity.md) |
-| 352 | → | [`doc/harness-availability.md`](doc/harness-availability.md) |
-| 353 | → | [`doc/plugins/PLUGIN_SPEC.md`](doc/plugins/PLUGIN_SPEC.md) |
-| 354 | → | [`maps/agent-access-map/README.md`](maps/agent-access-map/README.md) |
-| 355 | → | [`maps/feature-map/README.md`](maps/feature-map/README.md) |
-| 356 | → | [`maps/README.md`](maps/README.md) |
-| 357 | → | [`maps/storybook-map/README.md`](maps/storybook-map/README.md) |
-| 358 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 359 | → | [`rules/README.md`](rules/README.md) |
+| 265 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/index-refresh/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/index-refresh/SKILL.md) |
+| 266 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/paperclip-distill/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/paperclip-distill/SKILL.md) |
+| 267 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-ingest/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-ingest/SKILL.md) |
+| 268 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-lint/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-lint/SKILL.md) |
+| 269 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-maintainer/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-maintainer/SKILL.md) |
+| 270 | ✓ | [`packages/plugins/plugin-llm-wiki/skills/wiki-query/SKILL.md`](packages/plugins/plugin-llm-wiki/skills/wiki-query/SKILL.md) |
+| 271 | ✓ | [`packages/plugins/plugin-llm-wiki/templates/AGENTS.md`](packages/plugins/plugin-llm-wiki/templates/AGENTS.md) |
+| 272 | ✓ | [`packages/skills-catalog/catalog/bundled/docs/doc-maintenance/SKILL.md`](packages/skills-catalog/catalog/bundled/docs/doc-maintenance/SKILL.md) |
+| 273 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/issue-triage/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/issue-triage/SKILL.md) |
+| 274 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/reflection-coach/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/reflection-coach/SKILL.md) |
+| 275 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/status-card-query/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/status-card-query/SKILL.md) |
+| 276 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/summarize-status/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/summarize-status/SKILL.md) |
+| 277 | ✓ | [`packages/skills-catalog/catalog/bundled/paperclip-operations/task-planning/SKILL.md`](packages/skills-catalog/catalog/bundled/paperclip-operations/task-planning/SKILL.md) |
+| 278 | ✓ | [`packages/skills-catalog/catalog/bundled/product/paperclip-capsules/SKILL.md`](packages/skills-catalog/catalog/bundled/product/paperclip-capsules/SKILL.md) |
+| 279 | ✓ | [`packages/skills-catalog/catalog/bundled/product/wireframe/SKILL.md`](packages/skills-catalog/catalog/bundled/product/wireframe/SKILL.md) |
+| 280 | ✓ | [`packages/skills-catalog/catalog/bundled/quality/qa-acceptance/SKILL.md`](packages/skills-catalog/catalog/bundled/quality/qa-acceptance/SKILL.md) |
+| 281 | ✓ | [`packages/skills-catalog/catalog/bundled/software-development/github-pr-workflow/SKILL.md`](packages/skills-catalog/catalog/bundled/software-development/github-pr-workflow/SKILL.md) |
+| 282 | ✓ | [`packages/skills-catalog/catalog/optional/browser/agent-browser/SKILL.md`](packages/skills-catalog/catalog/optional/browser/agent-browser/SKILL.md) |
+| 283 | ✓ | [`packages/skills-catalog/catalog/optional/content/release-announcement/SKILL.md`](packages/skills-catalog/catalog/optional/content/release-announcement/SKILL.md) |
+| 284 | ✓ | [`packages/skills-catalog/catalog/optional/content/simplified-english/SKILL.md`](packages/skills-catalog/catalog/optional/content/simplified-english/SKILL.md) |
+| 285 | ✓ | [`packages/skills-catalog/catalog/optional/finance/ramp/SKILL.md`](packages/skills-catalog/catalog/optional/finance/ramp/SKILL.md) |
+| 286 | ✓ | [`packages/skills-catalog/catalog/optional/product/design-critique/SKILL.md`](packages/skills-catalog/catalog/optional/product/design-critique/SKILL.md) |
+| 287 | ✓ | [`packages/skills-catalog/catalog/optional/software-development/prepare-mcp-integration/SKILL.md`](packages/skills-catalog/catalog/optional/software-development/prepare-mcp-integration/SKILL.md) |
+| 288 | ✓ | [`packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/ceo/AGENTS.md`](packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/ceo/AGENTS.md) |
+| 289 | ✓ | [`packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/cto/AGENTS.md`](packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/cto/AGENTS.md) |
+| 290 | ✓ | [`packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/qa/AGENTS.md`](packages/teams-catalog/catalog/bundled/company-defaults/core-exec-team/agents/qa/AGENTS.md) |
+| 291 | ✓ | [`packages/teams-catalog/catalog/bundled/product/product-design/agents/ux-designer/AGENTS.md`](packages/teams-catalog/catalog/bundled/product/product-design/agents/ux-designer/AGENTS.md) |
+| 292 | ✓ | [`packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/cto/AGENTS.md`](packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/cto/AGENTS.md) |
+| 293 | ✓ | [`packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/qa/AGENTS.md`](packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/qa/AGENTS.md) |
+| 294 | ✓ | [`packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/senior-coder/AGENTS.md`](packages/teams-catalog/catalog/bundled/software-development/product-engineering/agents/senior-coder/AGENTS.md) |
+| 295 | ✓ | [`packages/teams-catalog/catalog/optional/communications/speko-company-phone-agent/agents/speko-company-phone-agent/AGENTS.md`](packages/teams-catalog/catalog/optional/communications/speko-company-phone-agent/agents/speko-company-phone-agent/AGENTS.md) |
+| 296 | ✓ | [`packages/teams-catalog/catalog/optional/content/content-machine/agents/content-lead/AGENTS.md`](packages/teams-catalog/catalog/optional/content/content-machine/agents/content-lead/AGENTS.md) |
+| 297 | ✓ | [`packages/teams-catalog/catalog/optional/content/content-machine/skills/content-calendar/SKILL.md`](packages/teams-catalog/catalog/optional/content/content-machine/skills/content-calendar/SKILL.md) |
+| 298 | ✓ | [`server/src/built-ins/agents/reflection-coach/AGENTS.md`](server/src/built-ins/agents/reflection-coach/AGENTS.md) |
+| 299 | ✓ | [`server/src/built-ins/agents/summarizer/AGENTS.md`](server/src/built-ins/agents/summarizer/AGENTS.md) |
+| 300 | ✓ | [`server/src/onboarding-assets/ceo/AGENTS.md`](server/src/onboarding-assets/ceo/AGENTS.md) |
+| 301 | ✓ | [`server/src/onboarding-assets/default/AGENTS.md`](server/src/onboarding-assets/default/AGENTS.md) |
+| 302 | ✓ | [`server/src/onboarding-assets/first-task/chief-of-staff/AGENTS.md`](server/src/onboarding-assets/first-task/chief-of-staff/AGENTS.md) |
+| 303 | ✓ | [`server/src/onboarding-assets/first-task/skills/first-task/SKILL.md`](server/src/onboarding-assets/first-task/skills/first-task/SKILL.md) |
+| 304 | ✓ | [`skills-releases/paperclip/v0/references/artifacts.md`](skills-releases/paperclip/v0/references/artifacts.md) |
+| 305 | ✓ | [`skills-releases/paperclip/v0/references/cases.md`](skills-releases/paperclip/v0/references/cases.md) |
+| 306 | ✓ | [`skills-releases/paperclip/v0/references/routines.md`](skills-releases/paperclip/v0/references/routines.md) |
+| 307 | ✓ | [`skills-releases/paperclip/v0/SKILL.md`](skills-releases/paperclip/v0/SKILL.md) |
+| 308 | ✓ | [`skills-releases/paperclip/v7-roster/references/artifacts.md`](skills-releases/paperclip/v7-roster/references/artifacts.md) |
+| 309 | ✓ | [`skills-releases/paperclip/v7-roster/references/cases.md`](skills-releases/paperclip/v7-roster/references/cases.md) |
+| 310 | ✓ | [`skills-releases/paperclip/v7-roster/references/routines.md`](skills-releases/paperclip/v7-roster/references/routines.md) |
+| 311 | ✓ | [`skills-releases/paperclip/v7-roster/SKILL.md`](skills-releases/paperclip/v7-roster/SKILL.md) |
+| 312 | ✓ | [`skills/agentmail/SKILL.md`](skills/agentmail/SKILL.md) |
+| 313 | ✓ | [`skills/complain/LICENSE`](skills/complain/LICENSE) |
+| 314 | ✓ | [`skills/complain/SKILL.md`](skills/complain/SKILL.md) |
+| 315 | ✓ | [`skills/paperclip-board/SKILL.md`](skills/paperclip-board/SKILL.md) |
+| 316 | ✓ | [`skills/paperclip-converting-plans-to-tasks/SKILL.md`](skills/paperclip-converting-plans-to-tasks/SKILL.md) |
+| 317 | ✓ | [`skills/paperclip-create-agent/references/agent-instruction-templates.md`](skills/paperclip-create-agent/references/agent-instruction-templates.md) |
+| 318 | ✓ | [`skills/paperclip-create-agent/references/agents/coder.md`](skills/paperclip-create-agent/references/agents/coder.md) |
+| 319 | ✓ | [`skills/paperclip-create-agent/references/agents/qa.md`](skills/paperclip-create-agent/references/agents/qa.md) |
+| 320 | ✓ | [`skills/paperclip-create-agent/references/agents/securityengineer.md`](skills/paperclip-create-agent/references/agents/securityengineer.md) |
+| 321 | ✓ | [`skills/paperclip-create-agent/references/agents/uxdesigner.md`](skills/paperclip-create-agent/references/agents/uxdesigner.md) |
+| 322 | ✓ | [`skills/paperclip-create-agent/references/api-reference.md`](skills/paperclip-create-agent/references/api-reference.md) |
+| 323 | ✓ | [`skills/paperclip-create-agent/references/baseline-role-guide.md`](skills/paperclip-create-agent/references/baseline-role-guide.md) |
+| 324 | ✓ | [`skills/paperclip-create-agent/references/draft-review-checklist.md`](skills/paperclip-create-agent/references/draft-review-checklist.md) |
+| 325 | ✓ | [`skills/paperclip-create-agent/SKILL.md`](skills/paperclip-create-agent/SKILL.md) |
+| 326 | ✓ | [`skills/paperclip/references/api-reference.md`](skills/paperclip/references/api-reference.md) |
+| 327 | ✓ | [`skills/paperclip/references/artifacts.md`](skills/paperclip/references/artifacts.md) |
+| 328 | ✓ | [`skills/paperclip/references/cases.md`](skills/paperclip/references/cases.md) |
+| 329 | ✓ | [`skills/paperclip/references/company-skills.md`](skills/paperclip/references/company-skills.md) |
+| 330 | ✓ | [`skills/paperclip/references/issue-documents.md`](skills/paperclip/references/issue-documents.md) |
+| 331 | ✓ | [`skills/paperclip/references/issue-workspaces.md`](skills/paperclip/references/issue-workspaces.md) |
+| 332 | ✓ | [`skills/paperclip/references/routines.md`](skills/paperclip/references/routines.md) |
+| 333 | ✓ | [`skills/paperclip/references/run-diagnostics.md`](skills/paperclip/references/run-diagnostics.md) |
+| 334 | ✓ | [`skills/paperclip/references/workflows.md`](skills/paperclip/references/workflows.md) |
+| 335 | ✓ | [`skills/paperclip/scripts/paperclip-issue-update.sh`](skills/paperclip/scripts/paperclip-issue-update.sh) |
+| 336 | ✓ | [`skills/paperclip/scripts/paperclip-upload-artifact.sh`](skills/paperclip/scripts/paperclip-upload-artifact.sh) |
+| 337 | ✓ | [`skills/paperclip/scripts/submit-agent-commentary.mjs`](skills/paperclip/scripts/submit-agent-commentary.mjs) |
+| 338 | ✓ | [`skills/paperclip/SKILL.md`](skills/paperclip/SKILL.md) |
+| 339 | ✓ | [`skills/para-memory-files/references/schemas.md`](skills/para-memory-files/references/schemas.md) |
+| 340 | ✓ | [`skills/para-memory-files/SKILL.md`](skills/para-memory-files/SKILL.md) |
+| 341 | ✓ | [`skills/slack/SKILL.md`](skills/slack/SKILL.md) |
+| 342 | ✓ | [`skills/suggestion-box/LICENSE`](skills/suggestion-box/LICENSE) |
+| 343 | ✓ | [`skills/suggestion-box/SKILL.md`](skills/suggestion-box/SKILL.md) |
+| 344 | ✓ | [`tests/runner-e2e/fixtures/git-streaming/AGENTS.md`](tests/runner-e2e/fixtures/git-streaming/AGENTS.md) |
+| 345 | ✓ | [`tests/runner-e2e/fixtures/warm-continuity/AGENTS.md`](tests/runner-e2e/fixtures/warm-continuity/AGENTS.md) |
+| 346 | ✓ | [`ui/public/fonts/NOTICE.md`](ui/public/fonts/NOTICE.md) |
+| 347 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 348 | → | [`doc/connections/AI-CONNECTIONS.md`](doc/connections/AI-CONNECTIONS.md) |
+| 349 | → | [`doc/connections/MEMORY.md`](doc/connections/MEMORY.md) |
+| 350 | → | [`doc/execution-github-identity.md`](doc/execution-github-identity.md) |
+| 351 | → | [`doc/harness-availability.md`](doc/harness-availability.md) |
+| 352 | → | [`doc/plugins/PLUGIN_SPEC.md`](doc/plugins/PLUGIN_SPEC.md) |
+| 353 | → | [`maps/agent-access-map/README.md`](maps/agent-access-map/README.md) |
+| 354 | → | [`maps/feature-map/README.md`](maps/feature-map/README.md) |
+| 355 | → | [`maps/README.md`](maps/README.md) |
+| 356 | → | [`maps/storybook-map/README.md`](maps/storybook-map/README.md) |
+| 357 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 358 | → | [`rules/README.md`](rules/README.md) |
 
 ---
 

@@ -317,6 +317,13 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) 
 - Following the link inside the page, with the real mouse, both ways: the new page shows and the Shell never covers it (a static page never reports, so nothing would lift a cover before `FRAME_READY_FALLBACK_MS`).
 - Refresh in the artifact options covers the page, and the cover goes on the page's `load`, well before the 1.5 s fallback.
 
+**The agent at work on what its turn works on** (`shell-agent-turn.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary home, the built Design type, and a session attached with `harness-kit` that owns an empty canvas.
+- The session runs a turn about something else: the empty canvas keeps asking for an artboard and the Shell's top bar does not say the agent is working.
+- The turn reads the canvas: the canvas says the agent is working, as the top bar does, before anything is written. The turn ends: the canvas asks for an artboard again.
+- A Page that does not ask makes no reads of the agent status; once it asks during a turn that made it, it hears that the agent is working, and that it stopped once the turn ends; eight asks at once leave one read every ten seconds.
+
 **Making an artifact without an agent** (`home-new.test.mjs`, Chrome only)
 
 - A real daemon, started in the test's own process from source in a temporary home, and no agent session.
@@ -333,6 +340,7 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) 
 - The view declares `loopbackNetwork`, and with it granted the static page shows inside the Shell inside the view; the view's notice stays hidden past its wait for the Shell's `shell_hello`.
 - With it denied, Chrome blocks the frame (Local Network Access), and the view says the page did not show, naming its address, with Retry, Open in browser and the address to copy. Open in browser sends `ui/open-link` with `view_url`; the host opens it, so the notice does not say the page may not have opened. Once the permission is granted, Retry shows the page and the notice goes.
 - When the host answers `ui/open-link` with `isError`, offers no `openLinks`, or never answers, Open in browser shows `view_url` to copy: at once on the host's answer, after the view's 3 s wait when none comes. Close hides it, and the page stays.
+- The library (`ShowArtifact {}`, `?show=library`, skipped when the build has no library page): the view frames `/_open-artifact/home/library/` with no bar, light as the host says, no notice. Clicking the `linked` card shows that artifact's Shell in the same view with the bar and a **Library** button; **Library** goes back to the cards. Clicking a type tile makes one more artifact, titled "Untitled …" (or "未命名…"), and shows it.
 - With a Codex card's CSP, the view hears the refusal (`securitypolicyviolation`) and says so before its 4 s wait for `shell_hello` ends: the app does not let the page's address show in the conversation, with Open in browser and the address to copy, no Retry, and the browser's own error page hidden. Open in browser sends `ui/open-link`, and the notice stays as it was after the wait.
 
 **Cloud host on a LAN, set up in advance** (`host-auto.test.mjs`, Chrome only)
@@ -624,6 +632,9 @@ suite becomes a source and the first dialog has none.
 - Two writes to `host:notes` at once: one confirmation is open at a time (the second asks only after the first is
   answered). The first's text holds a bell and a right-to-left override: the dialog shows them as `\u0007` and
   `\u202e`, never the characters, under a line with the size and "1 top-level key"; the tool gets the text as sent.
+- Three writes to `host:notes` at once, the first answered "Always allow this tool": the two waiting behind it run
+  without a question of their own, all three within seconds (a waiting call that the answer settled used to leave the
+  ones after it waiting for the page's 15-minute limit).
 - The title menu's entry and the panel are then called "AI models and connectors"; the panel lists both connectors in its Connectors section with their calls and failures;
   Stop allowing `notes` makes the next call ask again.
 - `OA_E2E_SHOTS=<folder>` saves `01-page.png` … `10-asked-again.png`, with `08b-confirm-escaped.png` (1280×800, light theme). The watch case waits
@@ -641,6 +652,11 @@ suite becomes a source and the first dialog has none.
 - A daemon linked to a Node host publishes a synthetic poll `page` (database, comments, who is viewing) and a second page. The owner's page runs on a page host of its own (`<id>--<opaque>`), with no page token in its address; its logo loads; a vote, a comment and a note reach the computer's folder, and a database file written there shows on the page.
 - With a `Host` header: the page host answers no API, a page host made up for the other artifact is refused, and the page cannot reach the shell's API.
 - Shared by link as viewer, then commenter, then editor: each role can do what it may and no more, on the same page host while it keeps access. Once the guest is removed, their page host is refused and the owner's still answers.
+
+**A content origin with a label suffix** (`host-content-suffix.test.mjs`, Chrome only)
+
+- A Node host started from source with `OA_CONTENT_ORIGIN=http://{id}-oa.content.localhost:<port>` (no daemon): its start says pages are on, on `<id>--<opaque>-oa.content.localhost` hosts.
+- The owner signs in with the printed link and uploads the synthetic poll `page` (`fixtures/page-site`, with a `.artifact.json`) from the home page: the inner shell runs on `art-<id>-oa.content.localhost`, the page on its page host `art-<id>--<opaque>-oa.content.localhost` and its logo loads, with no problem in the console. The inner shell's `frame-src` is `http://*.content.localhost:<port>`: a source with the suffix in it (`*-oa.…`) is invalid, and Chrome blocks the page.
 
 **A page asks a model on a site, with the viewer's own key** (`host-sample.test.mjs`, Chrome only)
 

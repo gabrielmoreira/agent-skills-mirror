@@ -2,10 +2,10 @@
 name: 100x-grind
 description: "Use for /100x-grind, or when the owner wants work judged and fixed until a judge says yes: 'grind it', 'keep going until it is ready to ship', 'do not stop until the judge is happy'. Keeps judge rounds going past the usual count until a fresh judge says ready to ship with no blocker or major finding. A brief builds first. It stops early only when three ship tests in a row bring nothing better, at 15 rounds, or when the clock has no room. Only for a 100x project with judge rounds, never for carrying on an ordinary code task until its tests pass."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.3"
+  version: "0.1.4"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 

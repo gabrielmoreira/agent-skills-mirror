@@ -506,6 +506,8 @@ An agent that cannot run Open Artifact on its computer (a hosted agent, a phone 
    > answer comments, and get the comments and requests sent to your agent; see how your artifacts are shared.
 
    **Allow** sends the client back with a code it exchanges for a token (valid 3600 s, refreshed by the client).
+   Each refresh gives a new refresh token. For a minute the one it replaced still gives the same new tokens, so two
+   refreshes at once or a retry after a lost answer keep the app connected; used later, it disconnects the app.
 3. The tools are `Artifact`, `ArtifactComments`, `ArtifactData` and `ShowArtifact`.
 
 **Check:** ask the agent to list your artifacts (`Artifact {action: "list"}`); it shows them with your role.

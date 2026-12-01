@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/clickclack` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `openclaw/clickclack` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/clickclack` — 26 default patterns, 0 followed patterns, 2 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,8 +59,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/skills/crabbox/SKILL.md`](.agents/skills/crabbox/SKILL.md) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 1 | ✓ | [`.agents/skills/AGENTS.md`](.agents/skills/AGENTS.md) |
+| 2 | ✓ | [`.agents/skills/CLAUDE.md`](.agents/skills/CLAUDE.md) |
+| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 
 ---
 

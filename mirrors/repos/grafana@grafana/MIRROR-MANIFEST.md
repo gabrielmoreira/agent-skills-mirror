@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `grafana/grafana` — 26 default patterns, 10 followed patterns, 50 file(s) materialized.
+Mirror of `grafana/grafana` — 26 default patterns, 10 followed patterns, 51 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `grafana/grafana` — 26 default patterns, 10 followed patterns, 50 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 10 |
-| Files         | 50 |
+| Files         | 51 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -108,16 +108,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`public/app/features/dashboard-scene/AGENTS.md`](public/app/features/dashboard-scene/AGENTS.md) |
 | 39 | ✓ | [`public/app/features/expressions/components/SqlExpressions/SqlEditor/AGENTS.md`](public/app/features/expressions/components/SqlExpressions/SqlEditor/AGENTS.md) |
 | 40 | ✓ | [`public/app/plugins/panel/AGENTS.md`](public/app/plugins/panel/AGENTS.md) |
-| 41 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 42 | → | [`contribute/backend/style-guide.md`](contribute/backend/style-guide.md) |
-| 43 | → | [`contribute/create-feature-request.md`](contribute/create-feature-request.md) |
-| 44 | → | [`contribute/create-pull-request.md`](contribute/create-pull-request.md) |
-| 45 | → | [`contribute/developer-guide.md`](contribute/developer-guide.md) |
-| 46 | → | [`contribute/documentation/README.md`](contribute/documentation/README.md) |
-| 47 | → | [`contribute/internationalization.md`](contribute/internationalization.md) |
-| 48 | → | [`contribute/style-guides/frontend.md`](contribute/style-guides/frontend.md) |
-| 49 | → | [`contribute/style-guides/testing.md`](contribute/style-guides/testing.md) |
-| 50 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 41 | ✓ | [`public/app/plugins/panel/stat/v2/AGENTS.md`](public/app/plugins/panel/stat/v2/AGENTS.md) |
+| 42 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 43 | → | [`contribute/backend/style-guide.md`](contribute/backend/style-guide.md) |
+| 44 | → | [`contribute/create-feature-request.md`](contribute/create-feature-request.md) |
+| 45 | → | [`contribute/create-pull-request.md`](contribute/create-pull-request.md) |
+| 46 | → | [`contribute/developer-guide.md`](contribute/developer-guide.md) |
+| 47 | → | [`contribute/documentation/README.md`](contribute/documentation/README.md) |
+| 48 | → | [`contribute/internationalization.md`](contribute/internationalization.md) |
+| 49 | → | [`contribute/style-guides/frontend.md`](contribute/style-guides/frontend.md) |
+| 50 | → | [`contribute/style-guides/testing.md`](contribute/style-guides/testing.md) |
+| 51 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

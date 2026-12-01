@@ -6,6 +6,50 @@ Every release of Open Artifact: the `@open-artifact/*` libraries, `@open-artifac
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.19.1] - 2026-11-30
+
+Show the shared library in Antigravity and restore artifact thumbnails on the daemon home page.
+
+### Changed
+
+- Antigravity's sidebar and side pane show the same library page as the DSH plugin and Open Artifact Desktop, with type tiles, artifact cards, thumbnails, search, filters and runtime updates. Cards open artifacts in the same view with a Library button to return; type tiles create and open an untitled artifact.
+
+### Fixed
+
+- The daemon home page displays saved artifact thumbnails using their Library API URLs and refreshes them when their content changes.
+
+## [0.19.0] - 2026-11-30
+
+Let pages and Sheets use AI models, call connectors with permission, and show when an agent is working on each artifact.
+
+### Added
+
+- Pages can ask a model for text, optionally with image input, using `use("sample")`, and built-in editors gain the same capability, including Sheets' model-backed features. Sources include personal API keys for OpenAI-, Anthropic- and Gemini-compatible endpoints, an agent app's model through its adapter or MCP sampling, and the installed Claude Code, Copilot, Cursor or Codex command line. Hosted pages can use the viewer's own key directly from the browser.
+- Settings → Models manages sources, model choices, effort and call limits. A page's consent dialog offers permission for that artifact, its type or all artifacts; its AI models panel shows usage, recent calls and controls to change or revoke permission. The Shell marks model use and explains calls allowed by an existing grant.
+- Pages can call declared connector tools with `use("mcp")`, including connectors lent by an agent app as `host:<name>`. Each connector needs permission, and a call to a tool not marked read-only asks for confirmation with its full arguments.
+- Antigravity can open the Open Artifact library from its left sidebar or side-pane menu. The home library checks the runtime version and offers an update banner.
+- Hosted artifact domains can put a fixed suffix after `{id}` in their first label, such as `https://{id}-oa.example.com`, so a Cloudflare route can serve artifacts without taking over other services on the zone.
+
+### Changed
+
+- The Shell, library and editors show an agent at work only on artifacts involved in its current turn: an artifact tool names it, the agent reports opening or writing it, or the session takes its request or comment. A turn about something else leaves the session's other artifacts idle. Pages begin polling agent status only after asking the agent.
+- Artifact file listings return up to 400 files per page with `total_files` and `next_cursor`; `cursor` and `limit` read subsequent pages. Preview instructions prefer the agent app's built-in browser, and harness rules arrive in agent instructions.
+- Slides have rounded corners and theme-aware stage shadows. Motion's action bar is streamlined. The website demos include flowing Whiteboard arrows and a Docs table of contents, and its install picker includes OMP and Hermes Agent.
+- `npm run desktop -- --shared-home` opens the person's real library with the existing daemon. Incomplete runtime bundles now fail their build with a missing-file report; pull requests and pushes to main are built, typechecked and unit-tested on Node 24.
+
+### Fixed
+
+- Link messages continue after an artifact is permanently deleted, including messages whose numbers fall behind the stream's cursor. Remote MCP apps and Links can retry a refresh token for one minute without losing their sign-in. OAuth loopback redirect addresses can use a different port while retaining their registered host, path and query.
+- Artifact publishing rejects quoted and control-character paths and malformed file-list entries before writing, preventing missing content from being mistaken for a deletion. Link sync and page reads retain support for existing quoted filenames. File reads handle atomic saves, and a page's next read sees the hash of the file it just published.
+- Duplicating artifacts works under Windows user folders with non-ASCII names. Docs captures comment text when Comment is pressed and refuses a comment whose text was deleted. Data's file editor locks immediately on Save, including while a loader is running.
+- Every connector call waiting behind one confirmation resumes once it is answered. Model usage lists calls by the time they were made, the AI models panel scrolls within its window, and command-line model calls stop helper processes left by their children. Input-method listener cleanup works on Node 22 and 24.
+
+### Integrators
+
+- Optional Harness features `sample.create` and `mcp.proxy` let adapters answer model rounds and lend MCP servers. Adapter capabilities declare support; model rounds support `sample.delta` and `sample.cancel`, and connector calls support `mcp.listTools`, `mcp.callTool` and `mcp.cancel`. The stdio bridge forwards them, and `harness-kit` provides the corresponding handlers.
+- Shipped Claude Code, Copilot, Cursor and Codex profiles declare `generate` commands and model-selection options. Commands come only from shipped or user-owned profile files. The runtime capability contract is 1.5.0; Shell embed events add `model_use` and `model_notice`, and doctor reports each app's model source.
+- Library `owner.working` and Type API agent presence identify work on that artifact in the current turn. Report a session's running state and the artifacts it opens or writes so pages can follow the work. The Harness protocol version remains 1.
+
 ## [0.18.0] - 2026-11-27
 
 Draw and rearrange designs across artboards, navigate and animate whiteboards, and work with connected tables and richer documents.
@@ -775,6 +819,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.19.1]: https://github.com/JimLiu/open-artifact/compare/v0.19.0...v0.19.1
+[0.19.0]: https://github.com/JimLiu/open-artifact/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/JimLiu/open-artifact/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/JimLiu/open-artifact/compare/v0.16.3...v0.17.0
 [0.16.3]: https://github.com/JimLiu/open-artifact/compare/v0.16.2...v0.16.3

@@ -4,7 +4,7 @@ description: Git best practices, branching strategies, commit conventions, and P
 license: MIT
 metadata:
   author: AsyrafHussin
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Git Workflow
@@ -34,46 +34,47 @@ Reference these guidelines when:
 
 ### 1. Commit Messages (CRITICAL)
 
-- `commit-conventional` - Use conventional commits
-- `commit-atomic` - Atomic commits (one logical change)
-- `commit-present-tense` - Use imperative present tense
-- `commit-meaningful` - Descriptive, meaningful messages
-- `commit-body` - Add body for complex changes
+- `commit-conventional-format` - Use conventional commits
+- `commit-atomic-changes` - Atomic commits (one logical change)
+- `commit-imperative-mood` - Use imperative present tense
+- `commit-meaningful-subject` - Descriptive, meaningful messages
+- `commit-body-context` - Add body for complex changes
+- `commit-breaking-changes` - Mark breaking changes (`!` and `BREAKING CHANGE:`)
 - `commit-references` - Reference issues/tickets
 - `commit-git-hooks` - Enforce standards with Husky + commitlint
 
 ### 2. Branching Strategy (HIGH)
 
-- `branch-naming` - Consistent branch naming
-- `branch-feature` - Feature branch workflow
+- `branch-naming-convention` - Consistent branch naming
+- `branch-feature-workflow` - Feature branch workflow
 - `branch-main-protected` - Protect main branch
 - `branch-short-lived` - Keep branches short-lived
 - `branch-delete-merged` - Delete merged branches
-- `branch-release` - Release branch strategy
+- `branch-release-strategy` - Release branch strategy
 - `branch-workflow-strategies` - GitFlow vs GitHub Flow vs Trunk-Based
 - `branch-monorepo` - Monorepo git workflows
 
 ### 3. Pull Requests (HIGH)
 
-- `pr-small` - Keep PRs small and focused
-- `pr-description` - Write clear descriptions
+- `pr-small-focused` - Keep PRs small and focused
+- `pr-description-template` - Write clear descriptions
 - `pr-reviewers` - Request appropriate reviewers
-- `pr-ci-pass` - Ensure CI passes
-- `pr-squash` - Squash when appropriate
-- `pr-draft` - Use draft PRs for WIP and early feedback
+- `pr-ci-checks` - Ensure CI passes
+- `pr-squash-merge` - Squash when appropriate
+- `pr-draft-usage` - Use draft PRs for WIP and early feedback
 
 ### 4. History Management (MEDIUM)
 
-- `history-rebase` - Rebase vs merge
+- `history-rebase-vs-merge` - Rebase vs merge
 - `history-no-force-push` - Avoid force push to shared branches
-- `history-clean` - Keep history clean
-- `history-tags` - Use tags for releases
+- `history-clean-commits` - Keep history clean
+- `history-tags-releases` - Use tags for releases
 - `history-worktree` - Work on multiple branches with git worktree
 
 ### 5. Collaboration (MEDIUM)
 
 - `collab-code-review` - Effective code reviews
-- `collab-conflicts` - Handle merge conflicts
+- `collab-conflict-resolution` - Handle merge conflicts
 - `collab-communication` - Communicate changes
 - `collab-gitignore` - .gitignore best practices
 
@@ -176,9 +177,9 @@ hotfix/*      # Production hotfixes
 release/*     # Release preparation
 
 # Workflow
-git checkout main
+git switch main
 git pull origin main
-git checkout -b feature/user-profile
+git switch -c feature/user-profile   # older: git checkout -b
 
 # Work on feature...
 git add .
@@ -284,14 +285,14 @@ PR #1: Add entire user authentication system
 
 ```bash
 # ✅ Rebase for feature branches (clean history)
-git checkout feature/my-feature
+git switch feature/my-feature
 git fetch origin
 git rebase origin/main
 # Resolve any conflicts
-git push --force-with-lease  # Only your branch!
+git push --force-with-lease --force-if-includes  # Only your branch!
 
 # ✅ Merge for integrating to main (preserve context)
-git checkout main
+git switch main
 git merge --no-ff feature/my-feature
 # Creates merge commit, preserves branch history
 
@@ -419,8 +420,8 @@ git diff HEAD~1
 git reset --soft HEAD~1
 
 # Discard local changes
-git checkout -- file.ts
-git restore file.ts  # Git 2.23+
+git restore file.ts            # Git 2.23+ (older: git checkout -- file.ts)
+git restore --staged file.ts   # Unstage, keep the changes
 
 # Stash changes
 git stash
@@ -538,13 +539,13 @@ Closes #issue-number
 
 ## Metadata
 
-**Skill Version:** 1.2.0
-**Last Updated:** 2026-03-08
+**Skill Version:** 1.3.0
+**Last Updated:** 2026-11-30
 **Total Rules:** 31
 **Categories:** 5 (Commit Messages, Branching Strategy, Pull Requests, History Management, Collaboration)
 
 **Compatible With:**
-- Git 2.0+
+- Git 2.23+ (`git switch` / `git restore`; `git checkout` is the older equivalent); current release Git 2.56
 - GitHub, GitLab, Bitbucket, Azure DevOps
 
 **Recommended Tools:**

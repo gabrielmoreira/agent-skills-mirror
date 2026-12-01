@@ -44,8 +44,8 @@ cd apps/desktop && npm run package:release      # Developer ID signed, notarized
 
 Node.js **22.18+** is required.
 
-The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 22.18 and
-Node 24 (the oldest `engines` allows, and the release workflows' version) for every pull request and every push to
+The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the
+release workflows' version) for every pull request and every push to
 `main`; it does not run `npm run e2e`.
 
 ## Documentation sync rule (mandatory)

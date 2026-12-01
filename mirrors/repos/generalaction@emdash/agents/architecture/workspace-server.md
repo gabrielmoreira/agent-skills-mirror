@@ -128,7 +128,7 @@ The wire contract is versioned with a single [semver](https://semver.org) string
 [`packages/core/src/workspace-server/versions/index.ts`](../../packages/core/src/workspace-server/versions/index.ts):
 
 ```ts
-export const PROTOCOL_VERSION = '9.1.0';
+export const PROTOCOL_VERSION = '13.0.0';
 ```
 
 ### What each component means
@@ -168,6 +168,10 @@ export const PROTOCOL_VERSION = '9.1.0';
 - Add a required field to an existing schema in a minor bump.
 - Repurpose an existing field for a different meaning — add a new field and deprecate the old one.
 - Remove a field or procedure without a major bump and a deprecation window.
+
+`git.repository.fetchPrForReview` is deprecated in protocol 13. The desktop PR store uses
+`git.repository.fetch` with a refspec. The workspace server continues to serve the old job until a
+protocol major release can remove it after the deprecation window.
 
 ### Discriminated unions
 

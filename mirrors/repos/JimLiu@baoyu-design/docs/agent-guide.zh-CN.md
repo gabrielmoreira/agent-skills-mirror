@@ -28,7 +28,7 @@
 | `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`delete`、`share` | 发现类型和已有作品、创建/更新项目文件、调用类型专属动作（`check`、`upload`、`context`、`snapshot`、`read`、`update`、`export`、`import`、`asking` 等）、打开页面或面板。 |
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 读写 `db` 文档库类型（`whiteboard`、`data`、`motion`）的 JSON 文档，支持原子批处理。 |
 | `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 读取评论线程、以 Agent 身份回复、标记已解决/重新打开，或阻塞等待页面发来的评论。 |
-| `ShowArtifact` | `{url}` | *仅在支持 MCP Apps（`io.modelcontextprotocol/ui`）的应用中可见。* 将作品实时页面直接嵌入对话窗口中。应用不让页面在卡片里显示时（Codex 的卡片只显示 https 页面，本机页面会被拒绝），卡片会立刻说明情况，并给出“在浏览器中打开”（Open in browser）和可复制的页面地址。 |
+| `ShowArtifact` | `{url?}` | *仅在支持 MCP Apps（`io.modelcontextprotocol/ui`）的应用中可见。* 将作品实时页面嵌入应用中；省略 `url` 时（例如从 Antigravity 左侧边栏或侧边面板 `+` 菜单直接打开）打开 Open Artifact 作品库：与 DSH 和 Desktop 相同的作品库页面，点卡片在同一视图里打开作品（带返回作品库的 **Library** 按钮），点类型卡片新建一个作品。应用不让页面在卡片里显示时（Codex 的卡片只显示 https 页面，本机页面会被拒绝），卡片会立刻说明情况，并给出“在浏览器中打开”（Open in browser）和可复制的页面地址。 |
 
 ### B. 命令行回退（未接入 MCP 的任意 Agent）
 
@@ -88,6 +88,7 @@ node <skill>/scripts/open-artifact.mjs wait --timeout 600000
 
 - **原地更新**：先用 `Artifact {action: "list"}` 找到原作品并直接修改，不要为新版本再新建一个重复作品。
 - **先读后写**：`list` 会把被用户改过的作品标为 `changed`，`read` 会在 `changed_files` 列出被修改的文件。写入前务必先重新读取最新内容。
+- **大作品文件清单分页**：`Artifact {action: "read", url}`（以及带 `path` 读取文件夹）每页最多返回 400 个文件，并附带 `total_files`。还有更多文件时会返回 `next_cursor`，传入 `cursor`（及可选 `limit`，上限 400）即可继续翻页。
 - **带上版本校验（`if_match` / revision）**：
   - `Artifact {action: "publish", url, files, if_match}`：传入上次读取得到的各文件 `sha256`。
   - `ArtifactData` 对已有文档执行 `set` / `delete` 时传入 `if_match: "<sha256>"`。

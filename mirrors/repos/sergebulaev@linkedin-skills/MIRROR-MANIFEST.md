@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sergebulaev/linkedin-skills` — 26 default patterns, 0 followed patterns, 75 file(s) materialized.
+Mirror of `sergebulaev/linkedin-skills` — 26 default patterns, 0 followed patterns, 80 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sergebulaev/linkedin-skills` — 26 default patterns, 0 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 75 |
+| Files         | 80 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -109,31 +109,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 48 | ✓ | [`skills/linkedin-humanizer/sub-skills/detector-tester.md`](skills/linkedin-humanizer/sub-skills/detector-tester.md) |
 | 49 | ✓ | [`skills/linkedin-humanizer/sub-skills/emoji-detector.md`](skills/linkedin-humanizer/sub-skills/emoji-detector.md) |
 | 50 | ✓ | [`skills/linkedin-humanizer/sub-skills/illustration.md`](skills/linkedin-humanizer/sub-skills/illustration.md) |
-| 51 | ✓ | [`skills/linkedin-humanizer/sub-skills/post-audit.md`](skills/linkedin-humanizer/sub-skills/post-audit.md) |
-| 52 | ✓ | [`skills/linkedin-humanizer/sub-skills/rules-explainer.md`](skills/linkedin-humanizer/sub-skills/rules-explainer.md) |
-| 53 | ✓ | [`skills/linkedin-humanizer/sub-skills/voice-profile.md`](skills/linkedin-humanizer/sub-skills/voice-profile.md) |
-| 54 | ✓ | [`skills/linkedin-interviewer/references/question-bank.md`](skills/linkedin-interviewer/references/question-bank.md) |
-| 55 | ✓ | [`skills/linkedin-interviewer/SKILL.md`](skills/linkedin-interviewer/SKILL.md) |
-| 56 | ✓ | [`skills/linkedin-post-writer/references/algorithm-heuristics.md`](skills/linkedin-post-writer/references/algorithm-heuristics.md) |
-| 57 | ✓ | [`skills/linkedin-post-writer/references/hook-formulas.md`](skills/linkedin-post-writer/references/hook-formulas.md) |
-| 58 | ✓ | [`skills/linkedin-post-writer/references/humanizer-checklist.md`](skills/linkedin-post-writer/references/humanizer-checklist.md) |
-| 59 | ✓ | [`skills/linkedin-post-writer/references/reach-caveats-2026.md`](skills/linkedin-post-writer/references/reach-caveats-2026.md) |
-| 60 | ✓ | [`skills/linkedin-post-writer/SKILL.md`](skills/linkedin-post-writer/SKILL.md) |
-| 61 | ✓ | [`skills/linkedin-profile-optimizer/references/about-section-templates.md`](skills/linkedin-profile-optimizer/references/about-section-templates.md) |
-| 62 | ✓ | [`skills/linkedin-profile-optimizer/references/banner-photo-specs.md`](skills/linkedin-profile-optimizer/references/banner-photo-specs.md) |
-| 63 | ✓ | [`skills/linkedin-profile-optimizer/references/experience-skills-rules.md`](skills/linkedin-profile-optimizer/references/experience-skills-rules.md) |
-| 64 | ✓ | [`skills/linkedin-profile-optimizer/references/featured-section-playbook.md`](skills/linkedin-profile-optimizer/references/featured-section-playbook.md) |
-| 65 | ✓ | [`skills/linkedin-profile-optimizer/references/profile-headline-formulas.md`](skills/linkedin-profile-optimizer/references/profile-headline-formulas.md) |
-| 66 | ✓ | [`skills/linkedin-profile-optimizer/SKILL.md`](skills/linkedin-profile-optimizer/SKILL.md) |
-| 67 | ✓ | [`skills/linkedin-reply-handler/references/examples.md`](skills/linkedin-reply-handler/references/examples.md) |
-| 68 | ✓ | [`skills/linkedin-reply-handler/references/filtering-rules.md`](skills/linkedin-reply-handler/references/filtering-rules.md) |
-| 69 | ✓ | [`skills/linkedin-reply-handler/references/reply-templates.md`](skills/linkedin-reply-handler/references/reply-templates.md) |
-| 70 | ✓ | [`skills/linkedin-reply-handler/references/threading-rules.md`](skills/linkedin-reply-handler/references/threading-rules.md) |
-| 71 | ✓ | [`skills/linkedin-reply-handler/SKILL.md`](skills/linkedin-reply-handler/SKILL.md) |
-| 72 | ✓ | [`skills/linkedin-repurposer/SKILL.md`](skills/linkedin-repurposer/SKILL.md) |
-| 73 | ✓ | [`skills/linkedin-thread-monitor/references/output-spec.md`](skills/linkedin-thread-monitor/references/output-spec.md) |
-| 74 | ✓ | [`skills/linkedin-thread-monitor/references/thread-timing.md`](skills/linkedin-thread-monitor/references/thread-timing.md) |
-| 75 | ✓ | [`skills/linkedin-thread-monitor/SKILL.md`](skills/linkedin-thread-monitor/SKILL.md) |
+| 51 | ✓ | [`skills/linkedin-humanizer/sub-skills/judge.md`](skills/linkedin-humanizer/sub-skills/judge.md) |
+| 52 | ✓ | [`skills/linkedin-humanizer/sub-skills/learn-from-edits.md`](skills/linkedin-humanizer/sub-skills/learn-from-edits.md) |
+| 53 | ✓ | [`skills/linkedin-humanizer/sub-skills/post-audit.md`](skills/linkedin-humanizer/sub-skills/post-audit.md) |
+| 54 | ✓ | [`skills/linkedin-humanizer/sub-skills/rubric-setup.md`](skills/linkedin-humanizer/sub-skills/rubric-setup.md) |
+| 55 | ✓ | [`skills/linkedin-humanizer/sub-skills/rules-explainer.md`](skills/linkedin-humanizer/sub-skills/rules-explainer.md) |
+| 56 | ✓ | [`skills/linkedin-humanizer/sub-skills/voice-profile.md`](skills/linkedin-humanizer/sub-skills/voice-profile.md) |
+| 57 | ✓ | [`skills/linkedin-interviewer/references/question-bank.md`](skills/linkedin-interviewer/references/question-bank.md) |
+| 58 | ✓ | [`skills/linkedin-interviewer/SKILL.md`](skills/linkedin-interviewer/SKILL.md) |
+| 59 | ✓ | [`skills/linkedin-post-writer/references/algorithm-heuristics.md`](skills/linkedin-post-writer/references/algorithm-heuristics.md) |
+| 60 | ✓ | [`skills/linkedin-post-writer/references/hook-formulas.md`](skills/linkedin-post-writer/references/hook-formulas.md) |
+| 61 | ✓ | [`skills/linkedin-post-writer/references/humanizer-checklist.md`](skills/linkedin-post-writer/references/humanizer-checklist.md) |
+| 62 | ✓ | [`skills/linkedin-post-writer/references/pair-mode.md`](skills/linkedin-post-writer/references/pair-mode.md) |
+| 63 | ✓ | [`skills/linkedin-post-writer/references/reach-caveats-2026.md`](skills/linkedin-post-writer/references/reach-caveats-2026.md) |
+| 64 | ✓ | [`skills/linkedin-post-writer/references/source-grounding.md`](skills/linkedin-post-writer/references/source-grounding.md) |
+| 65 | ✓ | [`skills/linkedin-post-writer/SKILL.md`](skills/linkedin-post-writer/SKILL.md) |
+| 66 | ✓ | [`skills/linkedin-profile-optimizer/references/about-section-templates.md`](skills/linkedin-profile-optimizer/references/about-section-templates.md) |
+| 67 | ✓ | [`skills/linkedin-profile-optimizer/references/banner-photo-specs.md`](skills/linkedin-profile-optimizer/references/banner-photo-specs.md) |
+| 68 | ✓ | [`skills/linkedin-profile-optimizer/references/experience-skills-rules.md`](skills/linkedin-profile-optimizer/references/experience-skills-rules.md) |
+| 69 | ✓ | [`skills/linkedin-profile-optimizer/references/featured-section-playbook.md`](skills/linkedin-profile-optimizer/references/featured-section-playbook.md) |
+| 70 | ✓ | [`skills/linkedin-profile-optimizer/references/profile-headline-formulas.md`](skills/linkedin-profile-optimizer/references/profile-headline-formulas.md) |
+| 71 | ✓ | [`skills/linkedin-profile-optimizer/SKILL.md`](skills/linkedin-profile-optimizer/SKILL.md) |
+| 72 | ✓ | [`skills/linkedin-reply-handler/references/examples.md`](skills/linkedin-reply-handler/references/examples.md) |
+| 73 | ✓ | [`skills/linkedin-reply-handler/references/filtering-rules.md`](skills/linkedin-reply-handler/references/filtering-rules.md) |
+| 74 | ✓ | [`skills/linkedin-reply-handler/references/reply-templates.md`](skills/linkedin-reply-handler/references/reply-templates.md) |
+| 75 | ✓ | [`skills/linkedin-reply-handler/references/threading-rules.md`](skills/linkedin-reply-handler/references/threading-rules.md) |
+| 76 | ✓ | [`skills/linkedin-reply-handler/SKILL.md`](skills/linkedin-reply-handler/SKILL.md) |
+| 77 | ✓ | [`skills/linkedin-repurposer/SKILL.md`](skills/linkedin-repurposer/SKILL.md) |
+| 78 | ✓ | [`skills/linkedin-thread-monitor/references/output-spec.md`](skills/linkedin-thread-monitor/references/output-spec.md) |
+| 79 | ✓ | [`skills/linkedin-thread-monitor/references/thread-timing.md`](skills/linkedin-thread-monitor/references/thread-timing.md) |
+| 80 | ✓ | [`skills/linkedin-thread-monitor/SKILL.md`](skills/linkedin-thread-monitor/SKILL.md) |
 
 ---
 

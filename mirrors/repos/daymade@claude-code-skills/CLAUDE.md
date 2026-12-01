@@ -128,8 +128,8 @@ Before presenting an improvement diagnosis, follow its
 For verification of changed state side effects, artifact reuse or prerequisite
 handling, read `skill-evolver/references/behavior-replay-cases.md`.
 
-For product-audit confidence, API consumer coverage and recommendation priority,
-enter [product-analysis's synthesis method](product-analysis/references/synthesis_methodology.md).
+For product-audit confidence, API consumer coverage, priority, and recommendations
+based on competitors or proxy metrics, use [product analysis synthesis](product-analysis/references/synthesis_methodology.md).
 
 For evidence-based improvement of an existing application, enter
 [app-evolver](app-evolver/SKILL.md). For released-artifact or runtime evidence,
@@ -490,8 +490,10 @@ For exact-file allocation or an already collected inventory, use the
 When changing measurement, run the SOP's targeted regression suite before shipping.
 For an already-copied directory moving to an external disk, enter
 [macos-cleaner's relocation SOP](daymade-macos/macos-cleaner/references/external-cold-archives.md#verify-an-already-copied-directory-lightly).
-For OrbStack image discovery and physical-release diagnosis, use its
-[Docker reference](daymade-macos/macos-cleaner/references/docker_analysis.md#step-2b-orbstack-specific-analysis).
+For Docker container and volume retirement, use the
+[Docker verification procedure](daymade-macos/macos-cleaner/references/docker_analysis.md#step-2c-double-check-verification-protocol).
+For OrbStack image discovery and physical-release diagnosis, use
+[OrbStack analysis](daymade-macos/macos-cleaner/references/docker_analysis.md#step-2b-orbstack-specific-analysis).
 For Docker build-cache eviction, enter the
 [exact-record BuildKit procedure](daymade-macos/macos-cleaner/references/docker_analysis.md#exact-record-buildkit-eviction).
 For uv cache diagnosis or retirement, enter
@@ -523,7 +525,8 @@ and on-demand tool flags;
 timeouts and additional test steps. For required-check readback, bootstrap mismatches, installation stalls,
 test failures and temporary-Git cleanup, follow [CI operations](references/ci-operations.md).
 
-For CI demand, notification overload, exhausted allowance or repeated validation,
+For CI demand, notification overload, exhausted allowance, PR-to-merge validation
+reuse or overlapping PR checks,
 enter [github-ops' CI demand workflow](github-ops/references/ci-demand-and-notifications.md).
 For missing PR checks or fork runs awaiting approval, follow
 [the run-state diagnosis](github-ops/references/workflow_operations.md#resolve-missing-checks-and-fork-approval).

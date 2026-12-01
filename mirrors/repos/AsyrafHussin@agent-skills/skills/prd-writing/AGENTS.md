@@ -1,7 +1,7 @@
 # PRD Writing - Complete Reference
 
-**Version:** 1.0.0
-**Date:** March 2026
+**Version:** 1.0.1
+**Date:** November 2026
 **License:** MIT
 
 ## Abstract
@@ -370,7 +370,7 @@ charts, exportable reports, and custom date ranges.
 | Role | Person | Priority | Key Concern |
 |------|--------|----------|-------------|
 | Product Owner | Sarah | User engagement metrics | Must show daily active users |
-| Engineering Lead | Ahmad | Technical feasibility | Team has 2 devs available |
+| Engineering Lead | Alex | Technical feasibility | Team has 2 devs available |
 | Sales | Wei | Client-facing demos | Needs export to PDF |
 | Design | Priya | Usability | Mobile responsive required |
 
@@ -772,7 +772,7 @@ Google Docs link in Slack            (external, not versioned)
 ---
 title: URL Shortener
 status: approved | draft | deprecated
-author: Asyraf Hussin
+author: Alex Morgan
 created: 2026-03-24
 updated: 2026-03-24
 ---
@@ -1134,7 +1134,7 @@ Non-functional requirements (NFRs) define how the system should behave — perfo
 - **NFR-12:** System operates normally with database queue driver
 
 ### Accessibility
-- **NFR-13:** All pages meet WCAG 2.1 AA compliance
+- **NFR-13:** All pages meet WCAG 2.2 AA compliance
 - **NFR-14:** Full keyboard navigation support
 - **NFR-15:** Forms have associated labels and error messages
 
@@ -1320,7 +1320,7 @@ List all external dependencies, internal prerequisites, and potential blockers. 
 | Dependency | Owner | Status | Blocks |
 |-----------|-------|--------|--------|
 | Analytics page design mockups | Priya (Design) | In progress, ETA Mar 28 | US-5, US-6 |
-| Queue worker deployment | Ahmad (DevOps) | Not started | Click tracking (FR-14) |
+| Queue worker deployment | Alex (DevOps) | Not started | Click tracking (FR-14) |
 | Database migration review | Sarah (DBA) | Scheduled Mar 26 | All data model work |
 
 ### External Dependencies
@@ -1999,8 +1999,8 @@ Status: Draft → Under Review → Approved
 
 | Version | Date | Reviewer | Changes |
 |---------|------|----------|---------|
-| Draft | Mar 20 | Asyraf (Product) | Initial draft |
-| v0.2 | Mar 22 | Ahmad (Engineering) | Revised NFRs; added queue dependency |
+| Draft | Mar 20 | Sam (Product) | Initial draft |
+| v0.2 | Mar 22 | Alex (Engineering) | Revised NFRs; added queue dependency |
 | v0.3 | Mar 23 | Priya (Design) | Updated user stories with UX feedback |
 | v1.0 | Mar 24 | All stakeholders | Approved for development |
 
@@ -2016,7 +2016,7 @@ Status: Draft → Under Review → Approved
 > "Should we support CSV export from day one?" — Wei (Sales)
 > **Decision:** Deferred to v1.1. Added to Out of Scope section.
 
-> "p95 < 100ms for redirects might be tight with geo lookup" — Ahmad
+> "p95 < 100ms for redirects might be tight with geo lookup" — Alex
 > **Decision:** Geo lookup moved to async job. Redirect itself < 100ms.
 ```
 

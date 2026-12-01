@@ -2,10 +2,10 @@
 name: 100x-setup
 description: "Use for /100x-setup, or when the owner wants to choose the models, effort or judge for 100x, or a 100x doctor check says settings are missing. Asks one question, 'which models do which job', sorts the answer into jobs and saves it."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.3"
+  version: "0.1.4"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -17,7 +17,7 @@ Done when `100x config validate` is clean and the reply shows the jobs as saved,
 
 ## Voice
 
-Shortest possible. One idea per line, no paragraphs, no preamble. Use the phrases in `100x ref words`. Never show a config key, a setting value or a model id to the owner. Show a model by the name the owner used or the app's list gives, like "Sonnet" or "Opus". Say "judge", not "reviewer". Say "this chat", never "thread". A job with no model of its own shows the model in this chat by name, like "Overnight: Sonnet, same as this chat". Say "max", "extra high" or "high" for effort. Keys and ids appear only in the commands you run. The whole voice is in `100x ref voice`.
+Shortest possible. One idea per line, no paragraphs, no preamble. Use the phrases in `100x ref words`. Do not show a config key, a setting value or a model id unless the owner asks for them, and always say in plain words what you changed and in which file (the global settings are `~/.100x/config.json`). Show a model by the name the owner used or the app's list gives, like "Sonnet" or "Opus". Say "judge", not "reviewer". Say "this chat", never "thread". A job with no model of its own shows the model in this chat by name, like "Overnight: Sonnet, same as this chat". Say "max", "extra high" or "high" for effort. Keys and ids appear in the commands you run, and the owner can ask for them. The whole voice is in `100x ref voice`.
 
 ## Steps
 

@@ -168,7 +168,7 @@ When implementation, architecture, or release behavior changes, update the close
 4. New check logic should expose testable validation functions and include a corrupted-input regression test.
 5. `test:release:compat` is the explicit release integration matrix: read-only production Worker exports are supplied through `CLAWKET_RELEASE_SNAPSHOTS`, exercised locally with historical and candidate Bridges. Missing snapshots must fail. Local code rollback is not proof of Cloudflare migration rollback.
 6. Tests that require an external checkout or live service must have an explicit integration command and must not make the CI-safe gate depend on a developer's home directory. Keep the ordinary `npm test` command as the broader local suite.
-7. Owner decision 2026-10-07: dependency advisories do not block PR merges. `npm run security:audit` checks both lockfiles in the independent weekly/manual `Dependency security review` workflow, outside the required gate; findings and malformed reports still fail that review. Before an authorized release, assess a fresh report against the actual shipped dependencies and record fixes or owner-accepted risks (see `docs/ci.md`). Suppressing a finding in the report needs owner approval, naming one advisory in one package with a reason and expiry; expired or unused exceptions fail the review. Current: GHSA-86w9-cpqp-85rv (node-forge via Expo CLI code signing, no patched release), GHSA-vfj7-8cjw-p6xm (braces via micromatch in the Expo/Metro bundler and Jest, no patched release), and GHSA-wq5f-xc86-pv6w (Miniflare's exact sharp 0.35.4 dependency; adopt the upstream fix without a native override, owner-approved 2026-10-07), all until 2026-11-01. Mobile's direct sharp build-tool dependency must use patched 0.35.5 or later.
+7. Owner decision 2026-10-07: dependency advisories do not block PR merges. `npm run security:audit` checks both lockfiles in the independent weekly/manual `Dependency security review` workflow, outside the required gate; findings and malformed reports still fail that review. Before an authorized release, assess a fresh report against the actual shipped dependencies and record fixes or owner-accepted risks (see `docs/ci.md`). Suppressing a finding in the report needs owner approval, naming one advisory in one package with a reason and expiry; expired or unused exceptions fail the review. Current: GHSA-mrhx-c7xc-m3w5 in zod 3.25.76, Expo CLI build tooling with no patched 3.x, until 2027-01-31 (owner approval 2026-12-01); see `docs/ci.md`. The 2026-11-01 node-forge, braces and sharp exceptions were removed on 2026-11-30 after node-forge 1.4.4, Miniflare's patched sharp and the braces advisory's withdrawal cleared them. GHSA-qr28-fpjm-wq7f (decode-uri-component) was cleared on 2026-12-01 by React Navigation core 7.24, which drops query-string. Mobile's direct sharp build-tool dependency must use patched 0.35.5 or later.
 
 `relay:test:integration` runs self-contained local Relay/model servers and recorded mobile adapters. Real local-model inference uses `test:local-model:recovery` (`CLAWKET_RECOVERY_CONFIG`) or `test:local-model:preview` (`CLAWKET_LOCAL_MODEL_PREVIEW_SMOKE=1`, optional model endpoint configuration); these commands fail when prerequisites are absent, never silently skip.
 
@@ -240,9 +240,9 @@ Before handling any frame, verify that its WebSocket is still the current owner,
 
 Keep the root Vitest worker pool pinned to patched `tinypool` 2.1.2, compatible with the repository’s Node 22 baseline, and root/standalone Mobile source maps pinned to `source-map-js` 1.2.2. Audit both lockfiles; preserve existing approved exceptions without broad suppression.
 
-Keep shell-quote pinned to patched 1.11.0 in both install entry points and the Claude Agent SDK's MCP SDK peer pinned to patched 1.31.0 in the root overrides.
+Keep shell-quote pinned to patched 1.11.0 in both install entry points, and in the root overrides the Claude Agent SDK's MCP SDK peer pinned to patched 1.32.2 and ts-jest's handlebars to patched 4.7.10.
 
-Keep Wrangler on a security-patched v4 release (current minimum 4.144.0) with its matching Miniflare/workerd dependencies. Do not force a transitive native override to hide an audit finding; validate the resolved lockfile with both dependency audits and v1 replay after toolchain changes.
+Keep Wrangler on a security-patched v4 release (current minimum 4.153.0, the first whose Miniflare pins patched sharp 0.35.5 and undici 7.30.1) with its matching Miniflare/workerd dependencies. Do not force a transitive native override to hide an audit finding; validate the resolved lockfile with both dependency audits and v1 replay after toolchain changes.
 
 ## First Registry migration recovery
 
@@ -263,6 +263,10 @@ Owner-authorized Codex work is specified in `docs/3.1/codex.md`. New device pair
 ## Claude Code 3.1 extension
 
 Owner-authorized Claude Code work is specified in `docs/3.1/claude-code.md`. Use the official Agent SDK and the installed unmodified CLI; authentication stays in Claude's native flow. Discover Desktop/CLI projects and histories read-only. An idle owner is still an owner; discovery and resume do not constitute live attach. Never take over an unknown or active owner, harvest Desktop credentials, or advertise unverified native control. Preserve existing backends and isolate any Claude Preview resources.
+
+## DeepSeek Harness 3.1 extension
+
+Owner-authorized DeepSeek Harness (`dsh`) work is specified in `docs/3.1/deepseek-harness.md`. The Bridge runs one Clawket-owned `dsh --profile acp` child (desktop-bundled runtime first, then the npm CLI) and reads `$DSH_HOME` history read-only. Never attach to the desktop's private Web Host or read its browser secret, and never start a second Web Host on the shared home (`workspace.json` has no cross-process lock). dsh's flock lease decides who writes a conversation; a refusal is `in_use`. Hold a conversation only while a turn runs or an approval waits. Preserve existing backends; DeepSeek Harness Registry/Relay resources are isolated per environment.
 
 ## Official Connection Domain Rule
 

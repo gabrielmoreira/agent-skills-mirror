@@ -41,6 +41,7 @@ Every command prints its own flags and subcommands: `kortix <command> --help`.
 kortix whoami                                   # which project + account this token has
 kortix secrets set <NAME>=-                     # store a value you already have (stdin); --scope connector
 kortix secrets request <NAME>                   # mint a link for a human to enter a value you lack
+kortix secrets create-service-account BOT_TOKEN --name bot --role member --json # create + store directly; no bearer returned
 kortix sessions status                          # every agent on the project + what it's doing now
 kortix sessions new --json --wait --prompt "…"  # spawn a subagent, get a ready session id
 kortix connectors call <connector> <action> '…' # run a configured connector action (server-side)
@@ -146,3 +147,5 @@ CLI: `kortix sessions model get [session-id]`, `set [session-id] <model>`,
 and `switch [session-id] <model> --prompt "Continue verification" --idempotency-key verification-model-1`.
 The new verbs default to `KORTIX_SESSION_ID`. The existing `sessions model <session-id> <model>` remains supported.
 Never send a peer message to yourself to continue a model switch.
+
+Service-account secret provisioning is interactive-only and stores an App-only secret without returning its bearer or injecting it into the requesting sandbox. Use the existing server-side App secret mapping. App code controls its runtime secret values; never deploy code that logs or exposes them.

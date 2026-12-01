@@ -258,7 +258,7 @@ naming the variable and what is wrong with it.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `OA_APP_ORIGIN` | `http://localhost:4900` | The app origin. It must be https unless it is localhost or a private network's name ([On a home or office network](#on-a-home-or-office-network)). It decides the session cookie: `__Host-oa_session` with `Secure` on https. |
-| `OA_CONTENT_ORIGIN` | `http://{id}.content.localhost:4900` | The content origin template. `{id}` must be the first label. It must be a different site from the app, unless `OA_CONTENT_SAME_SITE` is on. The same http rule applies. |
+| `OA_CONTENT_ORIGIN` | `http://{id}.content.localhost:4900` | The content origin template. `{id}` must start the first label; a fixed suffix of a dash, letters and digits may follow it there, up to 8 characters (`https://{id}-oa.example.com`). It must be a different site from the app, unless `OA_CONTENT_SAME_SITE` is on. The same http rule applies. |
 | `OA_CONTENT_SAME_SITE` | `false` | `true` lets the content origin be on the app's registrable domain (one domain for both). The person who runs the site decides, after reading "One domain for both" in `docs/hosting.md`. The app's host must still not be, or be under, a content host (no `art-` label). |
 | `OA_ALLOW_HTTP` | `false` | `true` allows plain http for any name, not only localhost and a private network. |
 | `OA_SIGNING_KEYS` | required, except on localhost or a private network, where `<OA_DATA_DIR>/keys.json` is made | Comma-separated secrets of at least 32 characters each. The first one signs and encrypts; all of them verify. |
@@ -455,7 +455,8 @@ OPEN_ARTIFACT_PUBLISH=auto      # optional: publish new artifacts by themselves
 ```
 
 At start the daemon adds the remote as the default and signs in with the token once. The token rotates on that first
-use, so it cannot be used again. Without a token, the daemon still adds the remote and shows an approval link in
+use; for a minute it still gives the same new tokens (a retry after a lost answer), and after that it cannot be used
+again. Without a token, the daemon still adds the remote and shows an approval link in
 `open-artifact remote status`, in the Share panel and once to the agent. `link-token --revoke <id>` signs that
 computer out.
 
@@ -477,6 +478,9 @@ streamable HTTP.
 - **Redirect addresses** must be ones the client registered. An `http` address on the client's own computer
   (`127.0.0.1`, `[::1]` or `localhost`) matches on any port, as native clients open a new one at each sign-in; the
   host, path and query must still match, and the token request must repeat the exact address it was sent back to.
+- **Tokens:** an access token lasts an hour; a refresh gives new access and refresh tokens. For a minute the refresh
+  token it replaced gives the same new tokens again, so two refreshes at once or a retry after a lost answer keep the
+  client connected. Used later, it revokes the client's access, as a stolen refresh token would be.
 - A browser-based client must call from the app origin or from one listed in `OA_MCP_ORIGINS`.
 
 Without a token, `/mcp` answers 401 with a pointer to the resource metadata. The OAuth flow and the tools were

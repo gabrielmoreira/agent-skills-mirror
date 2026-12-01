@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langfuse/langfuse` — 26 default patterns, 0 followed patterns, 195 file(s) materialized.
+Mirror of `langfuse/langfuse` — 26 default patterns, 0 followed patterns, 196 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langfuse/langfuse` — 26 default patterns, 0 followed patterns, 195 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 195 |
+| Files         | 196 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -171,89 +171,90 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 110 | ✓ | [`.agents/skills/linear-agent-writes/SKILL.md`](.agents/skills/linear-agent-writes/SKILL.md) |
 | 111 | ✓ | [`.agents/skills/pnpm-upgrade-package/agents/openai.yaml`](.agents/skills/pnpm-upgrade-package/agents/openai.yaml) |
 | 112 | ✓ | [`.agents/skills/pnpm-upgrade-package/scripts/check-release-age-window.mjs`](.agents/skills/pnpm-upgrade-package/scripts/check-release-age-window.mjs) |
-| 113 | ✓ | [`.agents/skills/pnpm-upgrade-package/scripts/lib/workspace-utils.mjs`](.agents/skills/pnpm-upgrade-package/scripts/lib/workspace-utils.mjs) |
-| 114 | ✓ | [`.agents/skills/pnpm-upgrade-package/SKILL.md`](.agents/skills/pnpm-upgrade-package/SKILL.md) |
-| 115 | ✓ | [`.agents/skills/posthog-instrumentation/references/posthog-best-practices.md`](.agents/skills/posthog-instrumentation/references/posthog-best-practices.md) |
-| 116 | ✓ | [`.agents/skills/posthog-instrumentation/references/posthog-code-patterns.md`](.agents/skills/posthog-instrumentation/references/posthog-code-patterns.md) |
-| 117 | ✓ | [`.agents/skills/posthog-instrumentation/SKILL.md`](.agents/skills/posthog-instrumentation/SKILL.md) |
-| 118 | ✓ | [`.agents/skills/react-component-cleaner/references/component-cleanup-todolist.md`](.agents/skills/react-component-cleaner/references/component-cleanup-todolist.md) |
-| 119 | ✓ | [`.agents/skills/react-component-cleaner/SKILL.md`](.agents/skills/react-component-cleaner/SKILL.md) |
-| 120 | ✓ | [`.agents/skills/react-component-guidelines/SKILL.md`](.agents/skills/react-component-guidelines/SKILL.md) |
-| 121 | ✓ | [`.agents/skills/refactor-react-effects/agents/openai.yaml`](.agents/skills/refactor-react-effects/agents/openai.yaml) |
-| 122 | ✓ | [`.agents/skills/refactor-react-effects/references/refactoring-patterns.md`](.agents/skills/refactor-react-effects/references/refactoring-patterns.md) |
-| 123 | ✓ | [`.agents/skills/refactor-react-effects/SKILL.md`](.agents/skills/refactor-react-effects/SKILL.md) |
-| 124 | ✓ | [`.agents/skills/security-review/references/checklist.md`](.agents/skills/security-review/references/checklist.md) |
-| 125 | ✓ | [`.agents/skills/security-review/references/client-telemetry-privacy.md`](.agents/skills/security-review/references/client-telemetry-privacy.md) |
-| 126 | ✓ | [`.agents/skills/security-review/references/outbound-url-validation.md`](.agents/skills/security-review/references/outbound-url-validation.md) |
-| 127 | ✓ | [`.agents/skills/security-review/references/secret-read-paths.md`](.agents/skills/security-review/references/secret-read-paths.md) |
-| 128 | ✓ | [`.agents/skills/security-review/SKILL.md`](.agents/skills/security-review/SKILL.md) |
-| 129 | ✓ | [`.agents/skills/seed-test-data/agents/openai.yaml`](.agents/skills/seed-test-data/agents/openai.yaml) |
-| 130 | ✓ | [`.agents/skills/seed-test-data/SKILL.md`](.agents/skills/seed-test-data/SKILL.md) |
-| 131 | ✓ | [`.agents/skills/sentry-instrumentation/references/sentry-capture-contract.md`](.agents/skills/sentry-instrumentation/references/sentry-capture-contract.md) |
-| 132 | ✓ | [`.agents/skills/sentry-instrumentation/SKILL.md`](.agents/skills/sentry-instrumentation/SKILL.md) |
-| 133 | ✓ | [`.agents/skills/skill-creator/agents/openai.yaml`](.agents/skills/skill-creator/agents/openai.yaml) |
-| 134 | ✓ | [`.agents/skills/skill-creator/assets/skill-creator-small.svg`](.agents/skills/skill-creator/assets/skill-creator-small.svg) |
-| 135 | ✓ | [`.agents/skills/skill-creator/assets/skill-creator.png`](.agents/skills/skill-creator/assets/skill-creator.png) |
-| 136 | ✓ | [`.agents/skills/skill-creator/license.txt`](.agents/skills/skill-creator/license.txt) |
-| 137 | ✓ | [`.agents/skills/skill-creator/references/openai_yaml.md`](.agents/skills/skill-creator/references/openai_yaml.md) |
-| 138 | ✓ | [`.agents/skills/skill-creator/scripts/generate_openai_yaml.py`](.agents/skills/skill-creator/scripts/generate_openai_yaml.py) |
-| 139 | ✓ | [`.agents/skills/skill-creator/scripts/init_skill.py`](.agents/skills/skill-creator/scripts/init_skill.py) |
-| 140 | ✓ | [`.agents/skills/skill-creator/scripts/quick_validate.py`](.agents/skills/skill-creator/scripts/quick_validate.py) |
-| 141 | ✓ | [`.agents/skills/skill-creator/SKILL.md`](.agents/skills/skill-creator/SKILL.md) |
-| 142 | ✓ | [`.agents/skills/storybook/SKILL.md`](.agents/skills/storybook/SKILL.md) |
-| 143 | ✓ | [`.agents/skills/turborepo/command/turborepo.md`](.agents/skills/turborepo/command/turborepo.md) |
-| 144 | ✓ | [`.agents/skills/turborepo/references/best-practices/dependencies.md`](.agents/skills/turborepo/references/best-practices/dependencies.md) |
-| 145 | ✓ | [`.agents/skills/turborepo/references/best-practices/packages.md`](.agents/skills/turborepo/references/best-practices/packages.md) |
-| 146 | ✓ | [`.agents/skills/turborepo/references/best-practices/RULE.md`](.agents/skills/turborepo/references/best-practices/RULE.md) |
-| 147 | ✓ | [`.agents/skills/turborepo/references/best-practices/structure.md`](.agents/skills/turborepo/references/best-practices/structure.md) |
-| 148 | ✓ | [`.agents/skills/turborepo/references/boundaries/RULE.md`](.agents/skills/turborepo/references/boundaries/RULE.md) |
-| 149 | ✓ | [`.agents/skills/turborepo/references/caching/gotchas.md`](.agents/skills/turborepo/references/caching/gotchas.md) |
-| 150 | ✓ | [`.agents/skills/turborepo/references/caching/remote-cache.md`](.agents/skills/turborepo/references/caching/remote-cache.md) |
-| 151 | ✓ | [`.agents/skills/turborepo/references/caching/RULE.md`](.agents/skills/turborepo/references/caching/RULE.md) |
-| 152 | ✓ | [`.agents/skills/turborepo/references/ci/github-actions.md`](.agents/skills/turborepo/references/ci/github-actions.md) |
-| 153 | ✓ | [`.agents/skills/turborepo/references/ci/patterns.md`](.agents/skills/turborepo/references/ci/patterns.md) |
-| 154 | ✓ | [`.agents/skills/turborepo/references/ci/RULE.md`](.agents/skills/turborepo/references/ci/RULE.md) |
-| 155 | ✓ | [`.agents/skills/turborepo/references/ci/vercel.md`](.agents/skills/turborepo/references/ci/vercel.md) |
-| 156 | ✓ | [`.agents/skills/turborepo/references/cli/commands.md`](.agents/skills/turborepo/references/cli/commands.md) |
-| 157 | ✓ | [`.agents/skills/turborepo/references/cli/RULE.md`](.agents/skills/turborepo/references/cli/RULE.md) |
-| 158 | ✓ | [`.agents/skills/turborepo/references/configuration/global-options.md`](.agents/skills/turborepo/references/configuration/global-options.md) |
-| 159 | ✓ | [`.agents/skills/turborepo/references/configuration/gotchas.md`](.agents/skills/turborepo/references/configuration/gotchas.md) |
-| 160 | ✓ | [`.agents/skills/turborepo/references/configuration/RULE.md`](.agents/skills/turborepo/references/configuration/RULE.md) |
-| 161 | ✓ | [`.agents/skills/turborepo/references/configuration/tasks.md`](.agents/skills/turborepo/references/configuration/tasks.md) |
-| 162 | ✓ | [`.agents/skills/turborepo/references/environment/gotchas.md`](.agents/skills/turborepo/references/environment/gotchas.md) |
-| 163 | ✓ | [`.agents/skills/turborepo/references/environment/modes.md`](.agents/skills/turborepo/references/environment/modes.md) |
-| 164 | ✓ | [`.agents/skills/turborepo/references/environment/RULE.md`](.agents/skills/turborepo/references/environment/RULE.md) |
-| 165 | ✓ | [`.agents/skills/turborepo/references/filtering/patterns.md`](.agents/skills/turborepo/references/filtering/patterns.md) |
-| 166 | ✓ | [`.agents/skills/turborepo/references/filtering/RULE.md`](.agents/skills/turborepo/references/filtering/RULE.md) |
-| 167 | ✓ | [`.agents/skills/turborepo/references/watch/RULE.md`](.agents/skills/turborepo/references/watch/RULE.md) |
-| 168 | ✓ | [`.agents/skills/turborepo/SKILL.md`](.agents/skills/turborepo/SKILL.md) |
-| 169 | ✓ | [`.agents/skills/weekly-production-review/agents/openai.yaml`](.agents/skills/weekly-production-review/agents/openai.yaml) |
-| 170 | ✓ | [`.agents/skills/weekly-production-review/SKILL.md`](.agents/skills/weekly-production-review/SKILL.md) |
-| 171 | ✓ | [`.cursor/Dockerfile`](.cursor/Dockerfile) |
-| 172 | ✓ | [`.cursor/environment.json`](.cursor/environment.json) |
-| 173 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 174 | ✓ | [`ai-gateway/AGENTS.md`](ai-gateway/AGENTS.md) |
-| 175 | ✓ | [`ai-gateway/src/providers/usage/AGENTS.md`](ai-gateway/src/providers/usage/AGENTS.md) |
-| 176 | ✓ | [`ai-gateway/src/spend/AGENTS.md`](ai-gateway/src/spend/AGENTS.md) |
-| 177 | ✓ | [`ee/AGENTS.md`](ee/AGENTS.md) |
-| 178 | ✓ | [`packages/langfuse-skills/halo/langfuse/SKILL.md`](packages/langfuse-skills/halo/langfuse/SKILL.md) |
-| 179 | ✓ | [`packages/native/AGENTS.md`](packages/native/AGENTS.md) |
-| 180 | ✓ | [`packages/shared/AGENTS.md`](packages/shared/AGENTS.md) |
-| 181 | ✓ | [`packages/shared/scripts/seeder/AGENTS.md`](packages/shared/scripts/seeder/AGENTS.md) |
-| 182 | ✓ | [`packages/shared/src/features/query/AGENTS.md`](packages/shared/src/features/query/AGENTS.md) |
-| 183 | ✓ | [`packages/shared/src/server/ingestion/AGENTS.md`](packages/shared/src/server/ingestion/AGENTS.md) |
-| 184 | ✓ | [`packages/shared/src/server/pricing-tiers/AGENTS.md`](packages/shared/src/server/pricing-tiers/AGENTS.md) |
-| 185 | ✓ | [`web/.agents/skills/vercel-composition-patterns/AGENTS.md`](web/.agents/skills/vercel-composition-patterns/AGENTS.md) |
-| 186 | ✓ | [`web/.agents/skills/vercel-composition-patterns/SKILL.md`](web/.agents/skills/vercel-composition-patterns/SKILL.md) |
-| 187 | ✓ | [`web/.agents/skills/vercel-react-best-practices/AGENTS.md`](web/.agents/skills/vercel-react-best-practices/AGENTS.md) |
-| 188 | ✓ | [`web/.agents/skills/vercel-react-best-practices/SKILL.md`](web/.agents/skills/vercel-react-best-practices/SKILL.md) |
-| 189 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 190 | ✓ | [`web/src/features/ai-gateway/AGENTS.md`](web/src/features/ai-gateway/AGENTS.md) |
-| 191 | ✓ | [`web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md`](web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md) |
-| 192 | ✓ | [`web/src/features/evals/AGENTS.md`](web/src/features/evals/AGENTS.md) |
-| 193 | ✓ | [`web/src/features/evals/v2/AGENTS.md`](web/src/features/evals/v2/AGENTS.md) |
-| 194 | ✓ | [`web/src/features/slack/AGENTS.md`](web/src/features/slack/AGENTS.md) |
-| 195 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
+| 113 | ✓ | [`.agents/skills/pnpm-upgrade-package/scripts/check-release-age-window.test.mjs`](.agents/skills/pnpm-upgrade-package/scripts/check-release-age-window.test.mjs) |
+| 114 | ✓ | [`.agents/skills/pnpm-upgrade-package/scripts/lib/workspace-utils.mjs`](.agents/skills/pnpm-upgrade-package/scripts/lib/workspace-utils.mjs) |
+| 115 | ✓ | [`.agents/skills/pnpm-upgrade-package/SKILL.md`](.agents/skills/pnpm-upgrade-package/SKILL.md) |
+| 116 | ✓ | [`.agents/skills/posthog-instrumentation/references/posthog-best-practices.md`](.agents/skills/posthog-instrumentation/references/posthog-best-practices.md) |
+| 117 | ✓ | [`.agents/skills/posthog-instrumentation/references/posthog-code-patterns.md`](.agents/skills/posthog-instrumentation/references/posthog-code-patterns.md) |
+| 118 | ✓ | [`.agents/skills/posthog-instrumentation/SKILL.md`](.agents/skills/posthog-instrumentation/SKILL.md) |
+| 119 | ✓ | [`.agents/skills/react-component-cleaner/references/component-cleanup-todolist.md`](.agents/skills/react-component-cleaner/references/component-cleanup-todolist.md) |
+| 120 | ✓ | [`.agents/skills/react-component-cleaner/SKILL.md`](.agents/skills/react-component-cleaner/SKILL.md) |
+| 121 | ✓ | [`.agents/skills/react-component-guidelines/SKILL.md`](.agents/skills/react-component-guidelines/SKILL.md) |
+| 122 | ✓ | [`.agents/skills/refactor-react-effects/agents/openai.yaml`](.agents/skills/refactor-react-effects/agents/openai.yaml) |
+| 123 | ✓ | [`.agents/skills/refactor-react-effects/references/refactoring-patterns.md`](.agents/skills/refactor-react-effects/references/refactoring-patterns.md) |
+| 124 | ✓ | [`.agents/skills/refactor-react-effects/SKILL.md`](.agents/skills/refactor-react-effects/SKILL.md) |
+| 125 | ✓ | [`.agents/skills/security-review/references/checklist.md`](.agents/skills/security-review/references/checklist.md) |
+| 126 | ✓ | [`.agents/skills/security-review/references/client-telemetry-privacy.md`](.agents/skills/security-review/references/client-telemetry-privacy.md) |
+| 127 | ✓ | [`.agents/skills/security-review/references/outbound-url-validation.md`](.agents/skills/security-review/references/outbound-url-validation.md) |
+| 128 | ✓ | [`.agents/skills/security-review/references/secret-read-paths.md`](.agents/skills/security-review/references/secret-read-paths.md) |
+| 129 | ✓ | [`.agents/skills/security-review/SKILL.md`](.agents/skills/security-review/SKILL.md) |
+| 130 | ✓ | [`.agents/skills/seed-test-data/agents/openai.yaml`](.agents/skills/seed-test-data/agents/openai.yaml) |
+| 131 | ✓ | [`.agents/skills/seed-test-data/SKILL.md`](.agents/skills/seed-test-data/SKILL.md) |
+| 132 | ✓ | [`.agents/skills/sentry-instrumentation/references/sentry-capture-contract.md`](.agents/skills/sentry-instrumentation/references/sentry-capture-contract.md) |
+| 133 | ✓ | [`.agents/skills/sentry-instrumentation/SKILL.md`](.agents/skills/sentry-instrumentation/SKILL.md) |
+| 134 | ✓ | [`.agents/skills/skill-creator/agents/openai.yaml`](.agents/skills/skill-creator/agents/openai.yaml) |
+| 135 | ✓ | [`.agents/skills/skill-creator/assets/skill-creator-small.svg`](.agents/skills/skill-creator/assets/skill-creator-small.svg) |
+| 136 | ✓ | [`.agents/skills/skill-creator/assets/skill-creator.png`](.agents/skills/skill-creator/assets/skill-creator.png) |
+| 137 | ✓ | [`.agents/skills/skill-creator/license.txt`](.agents/skills/skill-creator/license.txt) |
+| 138 | ✓ | [`.agents/skills/skill-creator/references/openai_yaml.md`](.agents/skills/skill-creator/references/openai_yaml.md) |
+| 139 | ✓ | [`.agents/skills/skill-creator/scripts/generate_openai_yaml.py`](.agents/skills/skill-creator/scripts/generate_openai_yaml.py) |
+| 140 | ✓ | [`.agents/skills/skill-creator/scripts/init_skill.py`](.agents/skills/skill-creator/scripts/init_skill.py) |
+| 141 | ✓ | [`.agents/skills/skill-creator/scripts/quick_validate.py`](.agents/skills/skill-creator/scripts/quick_validate.py) |
+| 142 | ✓ | [`.agents/skills/skill-creator/SKILL.md`](.agents/skills/skill-creator/SKILL.md) |
+| 143 | ✓ | [`.agents/skills/storybook/SKILL.md`](.agents/skills/storybook/SKILL.md) |
+| 144 | ✓ | [`.agents/skills/turborepo/command/turborepo.md`](.agents/skills/turborepo/command/turborepo.md) |
+| 145 | ✓ | [`.agents/skills/turborepo/references/best-practices/dependencies.md`](.agents/skills/turborepo/references/best-practices/dependencies.md) |
+| 146 | ✓ | [`.agents/skills/turborepo/references/best-practices/packages.md`](.agents/skills/turborepo/references/best-practices/packages.md) |
+| 147 | ✓ | [`.agents/skills/turborepo/references/best-practices/RULE.md`](.agents/skills/turborepo/references/best-practices/RULE.md) |
+| 148 | ✓ | [`.agents/skills/turborepo/references/best-practices/structure.md`](.agents/skills/turborepo/references/best-practices/structure.md) |
+| 149 | ✓ | [`.agents/skills/turborepo/references/boundaries/RULE.md`](.agents/skills/turborepo/references/boundaries/RULE.md) |
+| 150 | ✓ | [`.agents/skills/turborepo/references/caching/gotchas.md`](.agents/skills/turborepo/references/caching/gotchas.md) |
+| 151 | ✓ | [`.agents/skills/turborepo/references/caching/remote-cache.md`](.agents/skills/turborepo/references/caching/remote-cache.md) |
+| 152 | ✓ | [`.agents/skills/turborepo/references/caching/RULE.md`](.agents/skills/turborepo/references/caching/RULE.md) |
+| 153 | ✓ | [`.agents/skills/turborepo/references/ci/github-actions.md`](.agents/skills/turborepo/references/ci/github-actions.md) |
+| 154 | ✓ | [`.agents/skills/turborepo/references/ci/patterns.md`](.agents/skills/turborepo/references/ci/patterns.md) |
+| 155 | ✓ | [`.agents/skills/turborepo/references/ci/RULE.md`](.agents/skills/turborepo/references/ci/RULE.md) |
+| 156 | ✓ | [`.agents/skills/turborepo/references/ci/vercel.md`](.agents/skills/turborepo/references/ci/vercel.md) |
+| 157 | ✓ | [`.agents/skills/turborepo/references/cli/commands.md`](.agents/skills/turborepo/references/cli/commands.md) |
+| 158 | ✓ | [`.agents/skills/turborepo/references/cli/RULE.md`](.agents/skills/turborepo/references/cli/RULE.md) |
+| 159 | ✓ | [`.agents/skills/turborepo/references/configuration/global-options.md`](.agents/skills/turborepo/references/configuration/global-options.md) |
+| 160 | ✓ | [`.agents/skills/turborepo/references/configuration/gotchas.md`](.agents/skills/turborepo/references/configuration/gotchas.md) |
+| 161 | ✓ | [`.agents/skills/turborepo/references/configuration/RULE.md`](.agents/skills/turborepo/references/configuration/RULE.md) |
+| 162 | ✓ | [`.agents/skills/turborepo/references/configuration/tasks.md`](.agents/skills/turborepo/references/configuration/tasks.md) |
+| 163 | ✓ | [`.agents/skills/turborepo/references/environment/gotchas.md`](.agents/skills/turborepo/references/environment/gotchas.md) |
+| 164 | ✓ | [`.agents/skills/turborepo/references/environment/modes.md`](.agents/skills/turborepo/references/environment/modes.md) |
+| 165 | ✓ | [`.agents/skills/turborepo/references/environment/RULE.md`](.agents/skills/turborepo/references/environment/RULE.md) |
+| 166 | ✓ | [`.agents/skills/turborepo/references/filtering/patterns.md`](.agents/skills/turborepo/references/filtering/patterns.md) |
+| 167 | ✓ | [`.agents/skills/turborepo/references/filtering/RULE.md`](.agents/skills/turborepo/references/filtering/RULE.md) |
+| 168 | ✓ | [`.agents/skills/turborepo/references/watch/RULE.md`](.agents/skills/turborepo/references/watch/RULE.md) |
+| 169 | ✓ | [`.agents/skills/turborepo/SKILL.md`](.agents/skills/turborepo/SKILL.md) |
+| 170 | ✓ | [`.agents/skills/weekly-production-review/agents/openai.yaml`](.agents/skills/weekly-production-review/agents/openai.yaml) |
+| 171 | ✓ | [`.agents/skills/weekly-production-review/SKILL.md`](.agents/skills/weekly-production-review/SKILL.md) |
+| 172 | ✓ | [`.cursor/Dockerfile`](.cursor/Dockerfile) |
+| 173 | ✓ | [`.cursor/environment.json`](.cursor/environment.json) |
+| 174 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 175 | ✓ | [`ai-gateway/AGENTS.md`](ai-gateway/AGENTS.md) |
+| 176 | ✓ | [`ai-gateway/src/providers/usage/AGENTS.md`](ai-gateway/src/providers/usage/AGENTS.md) |
+| 177 | ✓ | [`ai-gateway/src/spend/AGENTS.md`](ai-gateway/src/spend/AGENTS.md) |
+| 178 | ✓ | [`ee/AGENTS.md`](ee/AGENTS.md) |
+| 179 | ✓ | [`packages/langfuse-skills/halo/langfuse/SKILL.md`](packages/langfuse-skills/halo/langfuse/SKILL.md) |
+| 180 | ✓ | [`packages/native/AGENTS.md`](packages/native/AGENTS.md) |
+| 181 | ✓ | [`packages/shared/AGENTS.md`](packages/shared/AGENTS.md) |
+| 182 | ✓ | [`packages/shared/scripts/seeder/AGENTS.md`](packages/shared/scripts/seeder/AGENTS.md) |
+| 183 | ✓ | [`packages/shared/src/features/query/AGENTS.md`](packages/shared/src/features/query/AGENTS.md) |
+| 184 | ✓ | [`packages/shared/src/server/ingestion/AGENTS.md`](packages/shared/src/server/ingestion/AGENTS.md) |
+| 185 | ✓ | [`packages/shared/src/server/pricing-tiers/AGENTS.md`](packages/shared/src/server/pricing-tiers/AGENTS.md) |
+| 186 | ✓ | [`web/.agents/skills/vercel-composition-patterns/AGENTS.md`](web/.agents/skills/vercel-composition-patterns/AGENTS.md) |
+| 187 | ✓ | [`web/.agents/skills/vercel-composition-patterns/SKILL.md`](web/.agents/skills/vercel-composition-patterns/SKILL.md) |
+| 188 | ✓ | [`web/.agents/skills/vercel-react-best-practices/AGENTS.md`](web/.agents/skills/vercel-react-best-practices/AGENTS.md) |
+| 189 | ✓ | [`web/.agents/skills/vercel-react-best-practices/SKILL.md`](web/.agents/skills/vercel-react-best-practices/SKILL.md) |
+| 190 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 191 | ✓ | [`web/src/features/ai-gateway/AGENTS.md`](web/src/features/ai-gateway/AGENTS.md) |
+| 192 | ✓ | [`web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md`](web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/AGENTS.md) |
+| 193 | ✓ | [`web/src/features/evals/AGENTS.md`](web/src/features/evals/AGENTS.md) |
+| 194 | ✓ | [`web/src/features/evals/v2/AGENTS.md`](web/src/features/evals/v2/AGENTS.md) |
+| 195 | ✓ | [`web/src/features/slack/AGENTS.md`](web/src/features/slack/AGENTS.md) |
+| 196 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
 
 ---
 

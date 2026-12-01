@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `cathrynlavery/diagram-design` — 26 default patterns, 9 followed patterns, 344 file(s) materialized.
+Mirror of `cathrynlavery/diagram-design` — 26 default patterns, 9 followed patterns, 345 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `cathrynlavery/diagram-design` — 26 default patterns, 9 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 344 |
+| Files         | 345 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -397,20 +397,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 328 | ✓ | [`skills/diagram-design/scripts/export_pdf.py`](skills/diagram-design/scripts/export_pdf.py) |
 | 329 | ✓ | [`skills/diagram-design/scripts/export_png.py`](skills/diagram-design/scripts/export_png.py) |
 | 330 | ✓ | [`skills/diagram-design/scripts/export_svg.py`](skills/diagram-design/scripts/export_svg.py) |
-| 331 | ✓ | [`skills/diagram-design/scripts/mermaid_extract.py`](skills/diagram-design/scripts/mermaid_extract.py) |
-| 332 | ✓ | [`skills/diagram-design/scripts/plantuml_extract.py`](skills/diagram-design/scripts/plantuml_extract.py) |
-| 333 | ✓ | [`skills/diagram-design/scripts/self_check.py`](skills/diagram-design/scripts/self_check.py) |
-| 334 | ✓ | [`skills/diagram-design/scripts/verify_geometry.py`](skills/diagram-design/scripts/verify_geometry.py) |
-| 335 | ✓ | [`skills/diagram-design/SKILL.md`](skills/diagram-design/SKILL.md) |
-| 336 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 337 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 338 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 339 | → | [`docs/adr/0009-versions-are-bumped-on-main-after-merge.md`](docs/adr/0009-versions-are-bumped-on-main-after-merge.md) |
-| 340 | → | [`docs/cookbook.md`](docs/cookbook.md) |
-| 341 | → | [`docs/pr-previews/waterfall/plausible-wrong.md`](docs/pr-previews/waterfall/plausible-wrong.md) |
-| 342 | → | [`PRIVACY.md`](PRIVACY.md) |
-| 343 | → | [`README.md`](README.md) |
-| 344 | → | [`SECURITY.md`](SECURITY.md) |
+| 331 | ✓ | [`skills/diagram-design/scripts/mcp_server.py`](skills/diagram-design/scripts/mcp_server.py) |
+| 332 | ✓ | [`skills/diagram-design/scripts/mermaid_extract.py`](skills/diagram-design/scripts/mermaid_extract.py) |
+| 333 | ✓ | [`skills/diagram-design/scripts/plantuml_extract.py`](skills/diagram-design/scripts/plantuml_extract.py) |
+| 334 | ✓ | [`skills/diagram-design/scripts/self_check.py`](skills/diagram-design/scripts/self_check.py) |
+| 335 | ✓ | [`skills/diagram-design/scripts/verify_geometry.py`](skills/diagram-design/scripts/verify_geometry.py) |
+| 336 | ✓ | [`skills/diagram-design/SKILL.md`](skills/diagram-design/SKILL.md) |
+| 337 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 338 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 339 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 340 | → | [`docs/adr/0009-versions-are-bumped-on-main-after-merge.md`](docs/adr/0009-versions-are-bumped-on-main-after-merge.md) |
+| 341 | → | [`docs/cookbook.md`](docs/cookbook.md) |
+| 342 | → | [`docs/pr-previews/waterfall/plausible-wrong.md`](docs/pr-previews/waterfall/plausible-wrong.md) |
+| 343 | → | [`PRIVACY.md`](PRIVACY.md) |
+| 344 | → | [`README.md`](README.md) |
+| 345 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

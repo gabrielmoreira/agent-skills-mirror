@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: thorough-smell-baseline
+expected_outcome: |
+  feat/labels, checked out and clean, adds shipping labels with no bug in them. The user asks for a thorough
+  review, so the standards pass runs the code-smell baseline as well as CLAUDE.md. The report has a section per
+  axis: Correctness with no findings; Standards with two Minor judgement calls labelled as possible smells,
+  Feature Envy in `Order.address_lines` (it reads only the customer's fields) and Speculative Generality in
+  `label_text`'s `carrier` and `hooks` parameters (nothing passes them); and Spec not reviewed, since there is no
+  stated intent. It leaves alone `routes.get_label`, which only delegates, because CLAUDE.md requires handlers to
+  have that shape. It changes no file and writes a valid review-findings.json.
+context:
+  scaffold_script: place-files.sh

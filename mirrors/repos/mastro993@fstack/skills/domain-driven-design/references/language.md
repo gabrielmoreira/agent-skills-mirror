@@ -1,6 +1,6 @@
 # Settling the language
 
-The ubiquitous language: one vocabulary the user and the code share inside a bounded context. Follow this whenever domain words come up: in step 2 of this skill, or during feature-design's or ux-brainstorm's interview, where your questions join that skill's round, follow its question rules, and count against its budget.
+The ubiquitous language: one vocabulary the user and the code share inside a bounded context. Follow this whenever domain words come up: in step 2 of this skill, or during another workflow's interview, where your questions join its round, follow its question rules, and count against its budget.
 
 Collect the terms in play: the user's words, `GLOSSARY.md`'s, the code's, and the docs'. For each one:
 

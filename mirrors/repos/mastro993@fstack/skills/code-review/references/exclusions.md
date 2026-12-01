@@ -1,6 +1,6 @@
 # Exclusions
 
-A candidate that matches any rule below is dropped. Check them in order and stop at the first that matches.
+A candidate that matches any rule below is dropped. Check them in order and stop at the first that matches. A code smell from the standards baseline (`problem` starts `Possible`) skips rules 3 and 5 and the inclusion bar, and is judged by the smell rule in verifier.md instead.
 
 1. **Pre-existing**: the problem is already there at base, and the change neither introduced it nor made it reachable. A change that adds the first caller passing a bad input to old code did introduce it.
 2. **Correct after all**: it looks wrong and behaves right: a guard upstream, a type or schema that rules the input out, callers that never pass it, a test that pins the behavior as intended.
@@ -20,4 +20,4 @@ Keep only a finding that will fail to compile or parse, will produce wrong resul
 
 - **critical-only**: the bar alone: it fails to compile or parse, gives wrong results whatever the input, or breaks a quoted rule. Critical and Important only; no questions.
 - **balanced** (default): the bar, plus a reachable edge case with a concrete trigger you can name (an empty list, a boundary value, a retry, a second call). Critical and Important only; up to 3 questions.
-- **thorough**: as balanced, plus Minor findings: real, low impact, still never style.
+- **thorough**: as balanced, plus Minor findings: real, low impact, still never style; these include the code smells of the standards baseline.

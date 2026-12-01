@@ -1,6 +1,6 @@
 ---
 name: improve
-version: 3.28.3
+version: 3.29.1
 description: 'The improvement skill. Understand the ask, examine the target, challenge the first read, decide on one change (or argue for redesign, or declare silence), honor the operator''s supervision or delegation boundary, act, reflect, record, and report the result clearly. USE WHEN: improve, audit, review, fix, refactor, redesign, evaluate, what would make this better, am I missing something.'
 argument-hint: 'The target to improve, and optionally the concern (correctness, simplicity, performance, etc.)'
 ---
@@ -31,7 +31,7 @@ Full statement of the principles: [PRINCIPLES.md](../PRINCIPLES.md) — read it 
 
 **Apply [Intent](../intent/SKILL.md) automatically now.** Intent is an ingress service of ACS, not a command the operator must remember to invoke. Do not ask the operator to run it separately. Continue to step 2 when done.
 
-Tell the operator what is happening in one useful sentence: Intent is interpreting this prompt as the mandate for the current run (within the governing Goal where one exists), then will honor the explicit supervision or delegation boundary before Improve continues. A repository-level `goal.md` is not required for the first run. When no durable Goal exists, the confirmed interpretation, current conversation, and target evidence govern this iteration.
+Tell the operator what is happening in one useful sentence: Intent is interpreting this prompt as the mandate for the current run (within the governing Goal where one exists), then will honor the explicit supervision or delegation boundary before Improve continues. A repository-level `goal.md` is not required for the first run. When no durable Goal exists, the confirmed interpretation, current conversation, and target evidence govern this iteration. Where `record.py skills` can run, check the installed skills before examining; if they are changed, outdated or unknown, say so to the operator now (outdated means reinstall before relying on them), because they are the instructions governing this run.
 
 If this is a standalone Improve installation and Intent is unavailable: before examining anything, narrate your interpretation of what you've been asked to do, in your own words. State what you believe the goal is and what would count as success. If your interpretation diverges from a literal reading of the request, say so explicitly so the operator can correct course before you act.
 

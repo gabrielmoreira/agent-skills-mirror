@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `NousResearch/hermes-agent` — 26 default patterns, 0 followed patterns, 474 file(s) materialized.
+Mirror of `NousResearch/hermes-agent` — 26 default patterns, 0 followed patterns, 475 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `NousResearch/hermes-agent` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 474 |
+| Files         | 475 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -528,11 +528,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 467 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
 | 468 | ✓ | [`tools/AGENTS.md`](tools/AGENTS.md) |
 | 469 | ✓ | [`tui_gateway/AGENTS.md`](tui_gateway/AGENTS.md) |
-| 470 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 471 | ✓ | [`website/docs/developer-guide/architecture.md`](website/docs/developer-guide/architecture.md) |
-| 472 | ✓ | [`website/docs/user-guide/features/skills.md`](website/docs/user-guide/features/skills.md) |
-| 473 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/developer-guide/architecture.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/developer-guide/architecture.md) |
-| 474 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/features/skills.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/features/skills.md) |
+| 470 | ✓ | [`utils/AGENTS.md`](utils/AGENTS.md) |
+| 471 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 472 | ✓ | [`website/docs/developer-guide/architecture.md`](website/docs/developer-guide/architecture.md) |
+| 473 | ✓ | [`website/docs/user-guide/features/skills.md`](website/docs/user-guide/features/skills.md) |
+| 474 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/developer-guide/architecture.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/developer-guide/architecture.md) |
+| 475 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/features/skills.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/features/skills.md) |
 
 ---
 

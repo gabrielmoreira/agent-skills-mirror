@@ -146,7 +146,10 @@ system browser through a one-time account intent (`/login?intentId=…`) when it
 signed-in OIDC web clicks through `/auth/upgrade-handoff` when enabled). These settings actions
 share that registered entry source; their `ui_click` elements (`manage_subscription`,
 `view_plans`, `open_console`, and `recharge`) tell them apart (with `view_plans` also carrying
-`campaign_id=black_friday_2026` during the Black Friday window).
+`campaign_id=black_friday_2026` during the Black Friday window). Each of these clicks, and the
+**Upgrade to Plus** `view_plans` click on the empty model catalog (`area=provider_detail`), also sends
+`entry_id`, equal to the `od_entry_id` of the address that click opens, so the click joins the Pricing
+visit and payment AMR attributes to it.
 A dedicated upgrade source needs AMR to register it first. The page address
 retains `billing=plan` and contains no account, installation or credential data.
 AMR must accept the OpenMotion origin and entry source in its attribution

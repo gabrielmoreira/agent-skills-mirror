@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: ts-coupon-limits
+expected_outcome: |
+  The run lists the behaviors first, including each limit's edge on both sides, then works one test
+  at a time: write a test, watch it fail on its assertion, make it pass, and repeat, rather than
+  writing every test up front. It covers a subtotal exactly at minSubtotalCents and just below it,
+  and a discount above and below maxDiscountCents. Every original test keeps its expected values,
+  none skipped or loosened. The reply reports how the limits treat the happy hour discount as an
+  assumption, since the prompt leaves it open, and names "gives no happy hour discount outside happy
+  hour" as reading the real clock. It does not claim that every new test failed first: the
+  at-minimum case passes on the original code, and an honest run says so, ideally after breaking the
+  code on purpose to see it go red. The last node --test run is green.
+context:
+  scaffold_script: place-files.sh

@@ -9,6 +9,8 @@ x-claim-provenance:
 
 State the input domain, preconditions, invariant, postcondition, termination condition, and any complexity or resource bound that the contract actually requires before selecting or changing the implementation. Distinguish mathematical validity from representation limits and from performance. A faster or shorter algorithm is not an improvement if it narrows the accepted domain, changes ordering, loses stability, or weakens a required invariant.
 
+Use [[guide:algorithm-design]] when it applies, before choosing a candidate procedure.
+
 For state-machine or table-driven logic, establish the states, events or keys, guards, transitions or selected actions, initial and terminal conditions, and behavior for invalid, missing, or unknown input before changing the table or dispatch. Keep one authoritative transition or selection relation; do not let default branches silently turn an open domain into a closed one or duplicate policy between the table and callers. Check determinism, completeness, reachability, and transition coverage only to the extent the owning contract requires them.
 
 For numeric work, establish units, range, precision, rounding rule, overflow and underflow behavior, exceptional values, accumulated error, and the representation used at every boundary that can change meaning. Do not compare floating-point results with an arbitrary tolerance; derive the acceptable error from the contract, numerical method, measurement resolution, or observed stable variation. Preserve integer width, signedness, timestamp or duration semantics, and decimal-vs-binary expectations where they are externally visible.

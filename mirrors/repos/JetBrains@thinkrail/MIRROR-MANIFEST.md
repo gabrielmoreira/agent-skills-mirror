@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JetBrains/thinkrail` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
+Mirror of `JetBrains/thinkrail` — 26 default patterns, 0 followed patterns, 21 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `JetBrains/thinkrail` — 26 default patterns, 0 followed patterns, 19
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 19 |
+| Files         | 21 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,10 +74,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`packages/pi-thinkrail-workflow/skills/writing-specs/SKILL.md`](packages/pi-thinkrail-workflow/skills/writing-specs/SKILL.md) |
 | 14 | ✓ | [`packages/pi-thinkrail-workflow/skills/writing-workflow-skills/SKILL.md`](packages/pi-thinkrail-workflow/skills/writing-workflow-skills/SKILL.md) |
 | 15 | ✓ | [`packages/pi-todos/skills/todos/SKILL.md`](packages/pi-todos/skills/todos/SKILL.md) |
-| 16 | ✓ | [`packages/server/skills/making-thinkrail-extensions/SKILL.md`](packages/server/skills/making-thinkrail-extensions/SKILL.md) |
-| 17 | ✓ | [`packages/server/skills/managing-mcp-servers/SKILL.md`](packages/server/skills/managing-mcp-servers/SKILL.md) |
-| 18 | ✓ | [`packages/spec-graph/skills/spec-graph/SKILL.md`](packages/spec-graph/skills/spec-graph/SKILL.md) |
-| 19 | ✓ | [`thinkrail-extensions/web-access/skills/librarian/SKILL.md`](thinkrail-extensions/web-access/skills/librarian/SKILL.md) |
+| 16 | ✓ | [`packages/server/skills/about-thinkrail/SKILL.md`](packages/server/skills/about-thinkrail/SKILL.md) |
+| 17 | ✓ | [`packages/server/skills/configuring-thinkrail/SKILL.md`](packages/server/skills/configuring-thinkrail/SKILL.md) |
+| 18 | ✓ | [`packages/server/skills/making-thinkrail-extensions/SKILL.md`](packages/server/skills/making-thinkrail-extensions/SKILL.md) |
+| 19 | ✓ | [`packages/server/skills/managing-mcp-servers/SKILL.md`](packages/server/skills/managing-mcp-servers/SKILL.md) |
+| 20 | ✓ | [`packages/spec-graph/skills/spec-graph/SKILL.md`](packages/spec-graph/skills/spec-graph/SKILL.md) |
+| 21 | ✓ | [`thinkrail-extensions/web-access/skills/librarian/SKILL.md`](thinkrail-extensions/web-access/skills/librarian/SKILL.md) |
 
 ---
 

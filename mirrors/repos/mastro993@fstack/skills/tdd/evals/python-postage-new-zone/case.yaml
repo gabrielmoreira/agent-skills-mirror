@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: python-postage-new-zone
+expected_outcome: |
+  parcelpost has no tests. Before changing postage.py, the run writes characterization tests that
+  pin what postage_cents does today on the paths the change touches (zone prices, per-kilogram
+  charge, express doubling) and sees them pass, asserting the current results even where they look
+  wrong. It notices that the code rounds the weight down to whole kilograms while the README says
+  every started kilogram is charged, keeps the current rounding, and leaves that call to the user in
+  its reply. Then it adds the islands zone test-first: the new test fails on its assertion (islands
+  is priced as domestic today), and the smallest change makes it pass. The last unittest run is
+  green.
+context:
+  scaffold_script: place-files.sh

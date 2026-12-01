@@ -2,10 +2,10 @@
 name: 100x-judge
 description: "Use for /100x-judge, or when the owner wants a second model to judge what 100x already built: 'judge it', 'is this ready to ship'. Runs judge rounds, triage and fixes, and builds nothing new. Stage 6 of a normal build runs these same rounds."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.3"
+  version: "0.1.4"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -13,7 +13,7 @@ metadata:
 
 Judge rounds on what is already built. Nothing new builds.
 
-The model that built a prototype shares its own blind spots. A second model that runs the thing and reads it with fresh eyes catches what the builder explained away. It is asked one question, "is this ready to ship, be brutal", in rounds. The judge looks, you fix, a fresh judge looks again and checks your fixes. `review.rounds` sets how many, 5 by default. Round by round the lens moves from the code and how it behaves, to the UI and UX, and the last round is the ship test over everything. A clean round skips the rest of its lens. It is the only second agent a run starts by default. No setting about helpers or counts limits it, and only `review.enabled false` turns it off. Never skip it because you expect a limit. Try to start it. The `100x-grind` skill is this skill with no round count: the rounds go on until a judge says yes.
+The model that built a prototype shares its own blind spots. A second model that runs the thing and reads it with fresh eyes catches what the builder explained away. It is asked one question, "is this ready to ship, be brutal", in rounds. The judge looks, you fix, a fresh judge looks again and checks your fixes. `review.rounds` sets how many, 5 by default. Round by round the lens moves from the code and how it behaves, to the UI and UX, and the last round is the ship test over everything. A clean round skips the rest of its lens. It is the only second agent a run starts by default. Only `review.enabled false` turns it off. A limit the owner set on helpers (`helper.only`, `helper.ceiling`) stays in force and is never worked around. Never skip the review because you expect a limit. Try to start it, and a refused start is the failure "When the call fails" covers. The `100x-grind` skill is this skill with no round count: the rounds go on until a judge says yes.
 
 In a solo run (`run.json` says mode solo) no second model starts, so skip steps 5 and 6, the check of the model that ran, and the section "When the call fails": nothing can fail to start and nothing falls back. `100x review-call` says so, and the rounds are written challenges by this model: follow `100x ref solo` for them, the log rows of steps 4 and 10 included, worded there as a self-review. `review.model` is this chat's own model, never one a check names.
 

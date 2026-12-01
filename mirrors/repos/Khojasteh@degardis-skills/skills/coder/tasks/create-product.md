@@ -7,10 +7,10 @@ goal: The bounded product the requester authorized exists in its destination, sa
 knowledge:
 - authorized-software-surface
 - project-grounding
-- design-integrity
-- change-scope
 guides:
 - change-contract
+- change-scope
+- design-integrity
 - user-interface-work
 - design-selection
 - failure-investigation

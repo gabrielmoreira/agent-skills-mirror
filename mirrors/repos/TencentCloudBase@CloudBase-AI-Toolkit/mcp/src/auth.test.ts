@@ -318,6 +318,55 @@ describe("auth config resolution", () => {
     );
   });
 
+  it("buildDeviceLoginOptions should put the requested envId in the auth URL top-level query", async () => {
+    const { buildDeviceLoginOptions } = await import("./auth.js");
+
+    const loginOptions = buildDeviceLoginOptions(
+      {
+        authMode: "device",
+        oauthCustom: false,
+        usesToolboxDefaults: true,
+      },
+      { site: "domestic", envId: "ethan01-d6gve6s8d57a1e48" },
+    );
+
+    const authUrl = (loginOptions.getAuthUrl as (u: string) => string)(
+      "https://tcb.cloud.tencent.com/dev#/cli-auth?user_code=WDJB-MJHT&from=cli&flow=device",
+    );
+    expect(authUrl).toBe(
+      "https://tcb.cloud.tencent.com/dev?envId=ethan01-d6gve6s8d57a1e48#/cli-auth?user_code=WDJB-MJHT&from=cli&flow=device&allowNoEnv=true",
+    );
+  });
+
+  it("appendEnvIdParam should rewrite the inner _redirect_uri auth page without eating outer params", async () => {
+    const { appendEnvIdParam } = await import("./auth.js");
+    const inner = "https://tcb.cloud.tencent.com/dev#/cli-auth?from=cli&flow=device";
+    const outer = `https://tcb.cloud.tencent.com/login?cliAuth=1&_redirect_uri=${encodeURIComponent(inner)}&port=12345`;
+
+    const result = appendEnvIdParam(outer, "ethan01-d6gve6s8d57a1e48");
+    const parsed = new URL(result);
+
+    expect(parsed.searchParams.get("port")).toBe("12345");
+    expect(parsed.searchParams.get("_redirect_uri")).toBe(
+      "https://tcb.cloud.tencent.com/dev?envId=ethan01-d6gve6s8d57a1e48#/cli-auth?from=cli&flow=device",
+    );
+  });
+
+  it("appendEnvIdParam should not overwrite an existing envId", async () => {
+    const { appendEnvIdParam } = await import("./auth.js");
+    const url = "https://tcb.cloud.tencent.com/dev?envId=env-existing#/cli-auth?user_code=WDJB-MJHT";
+    expect(appendEnvIdParam(url, "env-requested")).toBe(url);
+  });
+
+  it("appendEnvIdParam should skip invalid values and non-official hosts", async () => {
+    const { appendEnvIdParam } = await import("./auth.js");
+    const custom = "https://example.com/dev#/cli-auth?user_code=WDJB-MJHT";
+    expect(appendEnvIdParam(custom, "env-requested")).toBe(custom);
+    const official = "https://tcb.cloud.tencent.com/dev#/cli-auth";
+    expect(appendEnvIdParam(official, "undefined")).toBe(official);
+    expect(appendEnvIdParam(official, "  ")).toBe(official);
+  });
+
   it("buildDeviceLoginOptions should leave a custom verification_uri untouched", async () => {
     const { buildDeviceLoginOptions } = await import("./auth.js");
 

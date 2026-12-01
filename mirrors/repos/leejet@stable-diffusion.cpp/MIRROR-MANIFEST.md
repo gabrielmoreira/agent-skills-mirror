@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `leejet/stable-diffusion.cpp` — 26 default patterns, 3 followed patterns, 7 file(s) materialized.
+Mirror of `leejet/stable-diffusion.cpp` — 26 default patterns, 4 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `leejet/stable-diffusion.cpp` — 26 default patterns, 3 followed patt
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 3 |
-| Files         | 7 |
+| Followed pats | 4 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `leejet/stable-diffusion.cpp` — 26 default patterns, 3 followed patt
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/development/dgl.md`
+- `docs/development/weights.md`
 - `examples/server/recipes/README.md`
 - `docs/dgl-builtins.md`
 
@@ -66,8 +67,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`docs/development/c_api.md`](docs/development/c_api.md) |
 | 4 | ✓ | [`docs/guides/c_api.md`](docs/guides/c_api.md) |
 | 5 | → | [`docs/development/dgl.md`](docs/development/dgl.md) |
-| 6 | → | [`docs/dgl-builtins.md`](docs/dgl-builtins.md) |
-| 7 | → | [`examples/server/recipes/README.md`](examples/server/recipes/README.md) |
+| 6 | → | [`docs/development/weights.md`](docs/development/weights.md) |
+| 7 | → | [`docs/dgl-builtins.md`](docs/dgl-builtins.md) |
+| 8 | → | [`examples/server/recipes/README.md`](examples/server/recipes/README.md) |
 
 ---
 

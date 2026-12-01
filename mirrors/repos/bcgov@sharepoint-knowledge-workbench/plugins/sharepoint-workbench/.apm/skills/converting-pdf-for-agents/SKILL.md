@@ -16,7 +16,7 @@ Turns a text-layer PDF into topic pages plus an index, in **agent-optimized Mark
 
 - Text-layer PDFs only; pages without text are reported, never guessed (no default OCR).
 - Know the output format first: ask `(a) agent-md` vs `(b) html` unless already specified.
-- Page text is copied unchanged; AI only proposes topic boundaries/titles for weak PDFs, and `build` waits for confirmation unless `structure` is `strong` on a fast-path request.
+- Page text is copied unchanged; review the proposed topic titles and page numbers with the user before every build, including strong-structure requests. Inspect the printed contents when present and report suspicious or duplicated extracted text rather than silently correcting it.
 - Write job artifacts only under the caller's working folder (`temp/<job>/` or `working/<job>/`), never inside the skill folder.
 - Tenant writes are dry-run by default: `scripts/Publish-PdfHtmlSite.ps1` performs zero tenant I/O without `-Execute -ConfirmToken PUBLISH-PDF-HTML-SITE`.
 
@@ -40,9 +40,9 @@ python scripts/convert_pdf.py verify <job>/sp --online <job>/sp/online.json
 
 ## Workflow
 
-1. **Choose format & inputs**: confirm `agent-md` or `html`, source PDF(s), and destination (local folder or SharePoint site via `.psd1` config / `-SiteUrl`).
-2. **Check & Plan**: run `convert_pdf.py check`, then `plan`. For `strong` structure (`outline`/`font`), topics are auto-extracted; for `weak` structure, propose topics from `pages-digest.md` per [conversion-rules.md](references/conversion-rules.md).
-3. **Confirm & Build**: confirm `topics.xlsx` (or fast-path when `strong`), then run `build --format <chosen>`. Every build runs `scripts/check_links.py` and writes `validation.json`.
+1. **Choose format & inputs**: confirm `agent-md` or `html`, source PDF(s), and destination. For SharePoint, confirm the resolved target site URL, existing PDF path, destination folder and branding as a single focused interview; see [sharepoint-publishing.md](references/sharepoint-publishing.md). Reuse supplied answers and consult any caller-provided destination map.
+2. **Check & Plan**: run `convert_pdf.py check`, then `plan`. Inspect `quality_flags`, topics and `pages-digest.md`; compare with the printed contents when present. Flags are review signals, not proof a bookmark is wrong. For weak structure, revise or propose topics per [conversion-rules.md](references/conversion-rules.md).
+3. **Confirm & Build**: show topic titles and PDF page numbers, explain concerns and get confirmation of `topics.xlsx` or `topics.csv`, then run `build --format <chosen>`. Every build runs `scripts/check_links.py` and writes `validation.json`.
 4. **Publish HTML to SharePoint (optional)**: run `convert_pdf.py publish` to split `SitePages/<folder>/*.html` and `SiteAssets/<folder>/*` into a local mirror + `publish-plan.json`, run `Publish-PdfHtmlSite.ps1` dry-run first, execute with `-Execute -ConfirmToken PUBLISH-PDF-HTML-SITE`, and verify with `convert_pdf.py verify <sp> --online <sp>/online.json`.
 
 ## Scripts
@@ -55,7 +55,7 @@ python scripts/convert_pdf.py verify <job>/sp --online <job>/sp/online.json
 | `scripts/Publish-PdfHtmlSite.ps1` | PnP.PowerShell publisher for `publish-plan.json` using `.psd1` config (`-ConfigPath` / `-SiteUrl`) |
 | `scripts/Get-WorkbenchConnectionConfig.ps1` | Shared `.psd1` connection config resolver |
 | `scripts/build_html_fallback.py` | Standalone HTML-only fallback (`pdfplumber` + `pdftoppm`) |
-| `scripts/selftest.py` | End-to-end deterministic self-test (`98` checks) |
+| `scripts/selftest.py` | End-to-end deterministic self-test |
 
 ## Verification
 

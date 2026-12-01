@@ -74,9 +74,12 @@ it could act as whoever opens it. So:
 
 - The content origin must be a **different registrable domain** from the app (`example.net` against `example.com`, not
   just another sub-domain). Both hosts refuse to start otherwise.
-- `{id}` must be the whole first label of the content host. It is the artifact id with `_` turned into `-`, so
+- `{id}` must start the first label of the content host. It is the artifact id with `_` turned into `-`, so
   `art_0mwr…` is served at `art-0mwr….oa-content.example.net`. The content origin therefore needs a **wildcard** DNS
-  name.
+  name. A fixed suffix may follow `{id}` in that label, a dash then letters and digits, at most 8 characters:
+  `https://{id}-oa.example.com` serves `art_0mwr…` at `art-0mwr…-oa.example.com`. That is for a Cloudflare zone shared
+  with other services ([Other services on the zone](hosting-cloudflare.md#other-services-on-the-zone)); elsewhere the
+  whole label is simpler.
 
 **Which name answers what.** In every layout (two domains, one domain, a LAN, Node or Cloudflare) the site looks at
 the name a request was sent to (its `Host`, upper or lower case, with the default port or without) and answers:

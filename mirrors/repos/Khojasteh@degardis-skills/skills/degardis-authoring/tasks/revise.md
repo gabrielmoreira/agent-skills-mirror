@@ -2,7 +2,7 @@
 title: Revise existing Degardis source
 cues:
 - the requester asks for and authorizes a change to existing Degardis source, and the host permits it
-goal: Implement the authorized behavior in the effective compiler's accepted format, account for every affected starting contribution, and support the completion claim against the exact final state.
+goal: The authorized behavior implemented, every affected starting contribution accounted for, and the exact final state holding under all four skill judgments where the change reaches.
 knowledge:
 - working-accounts
 - evidence-bounds
@@ -45,6 +45,6 @@ handoffs:
 
 Frame the change before editing: what the request authorizes, which behavior is meant to change, the obligations the change brings in or affects, and what already owns them. A request asks for its behavior delivered correctly and completely, so it covers what that behavior needs wherever it reaches: what a widened outcome needs, and each edit elsewhere without which another construct would no longer agree with it. Where the requested change or an edit it needs would also alter how a case the request does not decide behaves, as an addition can or an edit to a statement other cases share, that part waits for the requester to accept it.
 
-Before the first edit, establish the [[guide:behavioral-preservation]] account and record every affected starting contribution with inspectable evidence. When it applies, read [[guide:whole-construct-rewrite]] before the change edits maintained source.
+Before the first edit, establish the [[guide:behavioral-preservation]] account with inspectable evidence for each affected starting contribution. When it applies, read [[guide:whole-construct-rewrite]] before the change edits maintained source.
 
-After the last edit, read every changed generated page end to end as a cold reader who never saw the old text: the changed lines show the edit, not the page, and a sentence that read correctly beside its predecessor can read as its opposite alone, or make sense only beside it. Begin final validation only once the [[guide:obligation-ledger]], the [[guide:construct-agreements]], and the cases [[guide:path-rehearsal]] records are each closed on that state, every affected member has a terminal disposition, and every required case passes. Hand a review verifying this revision the findings it closed and every construct it added, changed, or removed.
+After the last edit, read each changed generated page end to end as a cold reader who never saw the old text: the changed lines show the edit, not the page, and a sentence that read correctly beside its predecessor can read as its opposite alone, or make sense only beside it. Begin final validation only once the [[guide:obligation-ledger]], the [[guide:construct-agreements]], and the cases [[guide:path-rehearsal]] records are each closed on that state, every affected member has a terminal disposition, every required case passes, and that reading finds no source defect where the change reaches. Hand a review verifying this revision the findings it closed and every construct it added, changed, or removed.

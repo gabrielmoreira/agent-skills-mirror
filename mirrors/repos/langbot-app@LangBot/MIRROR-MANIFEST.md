@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `langbot-app/LangBot` — 26 default patterns, 3 followed patterns, 287 file(s) materialized.
+Mirror of `langbot-app/LangBot` — 26 default patterns, 3 followed patterns, 296 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langbot-app/LangBot` — 26 default patterns, 3 followed patterns, 28
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 287 |
+| Files         | 296 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -345,9 +345,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 282 | ✓ | [`skills/test/lbs-cli.test.ts`](skills/test/lbs-cli.test.ts) |
 | 283 | ✓ | [`skills/test/test_agent_run_ledger_policy.py`](skills/test/test_agent_run_ledger_policy.py) |
 | 284 | ✓ | [`skills/test/test_complex_agent_task_verify.py`](skills/test/test_complex_agent_task_verify.py) |
-| 285 | → | [`dev-docs/architecture/application-api.md`](dev-docs/architecture/application-api.md) |
-| 286 | → | [`dev-docs/architecture/backend-i18n.md`](dev-docs/architecture/backend-i18n.md) |
-| 287 | → | [`dev-docs/CROSS_COMPONENT_TESTING.md`](dev-docs/CROSS_COMPONENT_TESTING.md) |
+| 285 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-deploy/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-deploy/SKILL.md) |
+| 286 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-dev/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-dev/SKILL.md) |
+| 287 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-eba-adapter-dev/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-eba-adapter-dev/SKILL.md) |
+| 288 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-env-setup/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-env-setup/SKILL.md) |
+| 289 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-mcp-ops/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-mcp-ops/SKILL.md) |
+| 290 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-plugin-dev/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-plugin-dev/SKILL.md) |
+| 291 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-skills-maintenance/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-skills-maintenance/SKILL.md) |
+| 292 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-space-ops/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-space-ops/SKILL.md) |
+| 293 | ✓ | [`src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-testing/SKILL.md`](src/langbot/pkg/api/http/service/assistant_skill_catalog/langbot-testing/SKILL.md) |
+| 294 | → | [`dev-docs/architecture/application-api.md`](dev-docs/architecture/application-api.md) |
+| 295 | → | [`dev-docs/architecture/backend-i18n.md`](dev-docs/architecture/backend-i18n.md) |
+| 296 | → | [`dev-docs/CROSS_COMPONENT_TESTING.md`](dev-docs/CROSS_COMPONENT_TESTING.md) |
 
 ---
 

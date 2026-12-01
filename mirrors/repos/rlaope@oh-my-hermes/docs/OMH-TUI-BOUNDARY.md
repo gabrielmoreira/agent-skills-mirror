@@ -312,19 +312,51 @@ reply), running and failed nodes open, layers set apart by blank rows, folded
 to fit the view's cap before a count row cuts it; Down gives the tree the keys
 (the arrows and Space fold), and a new turn keeps the open run's lanes in the
 roster. A run that is over leaves the view as the turn that ended it ends (the
-owner's call of 2026-10-26); its end print in the transcript and `/dag` keep
-its graph. In `/dag`, `e` opens the highlighted DAG node’s evidence and returns to
-the graph; `r` refreshes evidence. The pager reads only that node’s bounded local
-handoff from the current stored session’s DAG record. It never searches another
-ledger, follows symlinks, opens a link, reads a remote backend, sends a prompt, or
-changes a run. The terminal renders a static A2UI v1 Basic Catalog subset
-(`Card`, `Column`, `Text`, `Divider`) with inert Markdown fallback.
+owner's call of 2026-10-26); its end print stays in the transcript.
+
+In `/dag`, `h` opens Runs. The history reader checks local DAG records across
+verified segments of the current conversation on a background thread. Selecting
+a run pins its owner segment and run ID. If the record is missing or unreadable,
+the pager does not substitute another run. Saved graphs remain browsable after
+the live HUD entry expires; missing child telemetry is labeled separately.
+
+`e` opens the highlighted node’s evidence and returns to the graph; `r` refreshes
+the current view. Evidence reads a bounded local handoff for the selected node
+from its owning DAG record. For a saved run, the owner segment must belong to
+the current conversation. The pager does not open links, read a remote backend,
+send prompts, or change runs. The terminal renders a static A2UI v1 Basic Catalog
+subset (`Card`, `Column`, `Text`, `Divider`) with inert Markdown fallback.
 
 Two keys in the agent list, and in the tree on the highlighted node's
 child, act on that agent, and only on the person's keypress: `x` interrupts it
 (`subagent.interrupt`) once a second `x` confirms, and `s` steers it
 (`subagent.steer`) with text the person then types and sends; the TUI never
 interrupts, steers or answers for a subagent on its own.
+
+The tree's top row is the run's own, and two more keys act there, again only
+on the person's keypress. `x`, once a second `x` confirms, pauses the whole
+run: the TUI first records the pause in the run's own record under the OMH
+home (the children the person asked to stop, by node), then asks Hermes to
+interrupt exactly those children (`subagent.interrupt`, one each; another
+run's children and helpers beside the run are never asked), and stops the
+parent's turn (`session.interrupt`, sent with no turn running too, so Hermes'
+own latch keeps a child's completion from opening a turn). It never cancels
+the run and never closes the session. A record that cannot be written
+interrupts nothing and says so, and with no live session nothing is recorded.
+`x` again on a run already paused asks only the children it still has, and
+leaves the turn then running alone. The notice counts what Hermes answered (took
+the interrupt, had already finished, refused), never that a child has
+stopped. `r` resumes: the record drops the pause and reopens only the nodes
+the person stopped, as fresh attempts that spend no repair cycle and no
+provider fallback, and the TUI sends `continue` as a typed prompt would go
+(queued behind a running turn). Nothing else lifts a pause: no completion
+event, reopened session, hook or agent call hands out a node of a paused run,
+names its verify node to the parent, or adds a repair or extend node to it
+(`plugin_bundle/omh/dag_pause.py`, `dag_run.offerable`). `x` on one node's
+child records the same intent for that child before the interrupt, so its
+stop is not read as a failure. Esc stops the parent's turn only, as before;
+when children of an open run go on, a line says how many and where to pause
+them.
 
 Enter on an agent (the list, a click on its row, a tree node's child) shows
 that subagent's session on the main screen, as Claude Code shows a
@@ -497,7 +529,10 @@ and model-chain picker already write under the OMH home (the HUD fan-out cache
 and its lock, and the chains `/omh-model` saves); the models the person last
 switched to, `<omh_home>/tui/recent-models.json` (the model and provider of
 each switch Hermes confirmed, at most five, nothing else, written atomically;
-bare `/model` lists them first, and without an OMH home nothing is kept); and a fallback marker at the
+bare `/model` lists them first, and without an OMH home nothing is kept); the open dag-ulw run's record, only on
+the person's pause, single-child stop or resume key on its tree ([Agent views](#agent-views): the pause and the
+children asked to stop, under the record's own lock, and with no OMH home or stored session nothing is read or
+written); and a fallback marker at the
 path `omh` named, holding what the TUI printed about why it did not start,
 which `omh` prints again once Hermes' own terminal (which clears the screen)
 closes, and then removes. A pasted clipboard image is saved by Hermes' own

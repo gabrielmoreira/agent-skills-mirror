@@ -1,14 +1,14 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs the project's own test, typecheck, lint, and build tooling. Hands behavior changes to the test-driven-development skill from the same plugin when the user or a calling skill asks for it.
+compatibility: Needs the project's own test, typecheck, lint, and build tooling. Hands behavior changes to the tdd skill from the same plugin when the user or a calling skill asks for it.
 ---
 
 # Implement
 
 Write the code as if the requirement had been a founding assumption: the **end state** a fresh design would have, reached in the smallest diff that gets there. The opposite is a **bolt-on**: one more flag, branch, per-call check, or wrapper beside the old design. It is small today and costs a branch forever. Leave the code simpler than you found it: fewer branches, layers, and moving parts behind the same or a smaller surface.
 
-When another skill called this one (such as implement-issue), its rules win wherever the two differ: scope, test handling, stop rules, and the reply.
+When another skill called this one, its rules win wherever the two differ: scope, test handling, stop rules, and the reply.
 
 ## Principles
 
@@ -43,7 +43,7 @@ Done when you can state the end state in a few lines: its types, where parsing h
 
 Reach the end state in single-purpose steps, behavior and structure apart, in this order: delete what nothing uses, lay the shared shape (types, schema, the boundary parse, test fakes), build on it, and delete what it replaced last. After each step, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files).
 
-- **Behavior changes** go test-first: a failing test through the public interface with the expected value taken from the requirement, then the code. Follow the test-driven-development skill when the user or a calling skill asks for it.
+- **Behavior changes** go test-first: a failing test through the public interface with the expected value taken from the requirement, then the code. Follow the tdd skill when the user or a calling skill asks for it.
 - **Refactors** keep every observable result. A test that breaks while behavior holds was pinned to internals: rewrite it through the public interface and report it.
 - **Propagate** every reference to what changed: types, call sites, docs, README tables, examples, rationale.
 
@@ -59,7 +59,7 @@ Done when the checks match or beat the first run and the diff passes each princi
 
 Reply in this shape, dropping empty lines:
 
-```
+```text
 <what changed, one line>
 End state: <one sentence: the shape, where parsing happens, what replaces what>
 Removed: <what you deleted>

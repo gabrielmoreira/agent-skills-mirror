@@ -1,16 +1,16 @@
 ---
 name: design-tips
-description: "Design · 30 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 31 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 ---
 
-# Design · 30 tips
+# Design · 31 tips
 
-Copybook's 30 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 31 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 125 tips.
+- If none fits, say so and suggest copybook, which looks through all 127 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -42,5 +42,6 @@ Copybook's 30 tips on design, most saved first. Each tip's text, where it goes a
 | [Unslop prompt for pages that look AI-made](references/unslop-prompt.md) `unslop-prompt` | Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass. |
 | [703 Opus 5.5 video prompts, one remade for you](references/703-video-prompts-one-remade.md) `703-video-prompts-one-remade` | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
 | [Hallmark: audit and redesign AI-looking pages](references/hallmark-audit-and-redesign.md) `hallmark-audit-and-redesign` | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
+| [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | [Internet Archive public-domain clips and music](references/internet-archive-clips-and-music.md) `internet-archive-clips-and-music` | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
 | [Refero style prompt: design plan before code](references/refero-style-prompt.md) `refero-style-prompt` | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |

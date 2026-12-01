@@ -5,7 +5,7 @@ Scouts only read files and list what they find, so they run on the cheapest fast
 Last checked 2026-11-14. Model names go stale quickly: to update the map, edit that harness's row, or add a row for a new harness.
 
 | Harness | Subagent tool | How to spawn a scout | Cheap model |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Claude Code | `Agent` | `subagent_type: "general-purpose"`, `model: "haiku"` | `haiku` |
 | Codex | `spawn_agent` | `model: "gpt-6-luna"`, `reasoning_effort: "low"`, when the tool takes them | `gpt-6-luna` |
 | Copilot CLI | `task` | the built-in `task` agent, which already runs on a cheap model | built-in |

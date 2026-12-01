@@ -7,10 +7,10 @@ goal: A decision-ready plan connects the requested outcome to the available star
 knowledge:
 - authorized-software-surface
 - project-grounding
-- design-integrity
-- change-scope
 guides:
 - change-contract
+- change-scope
+- design-integrity
 - user-interface-work
 - design-selection
 - failure-investigation

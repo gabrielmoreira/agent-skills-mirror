@@ -22,6 +22,7 @@ One per tier, plus a bug, all from one grocery-ordering app. Each shows the cont
 **Tier**: M. About 900 lines across checkout, ordering, and the courier app.
 **Triggers**: size (vertical slices), feature flag (customers would see a half-built checkout).
 **Issues**: parent "Scheduled deliveries" with
+
 1. "Customers can book a delivery slot at checkout" (tracer bullet behind `scheduled_delivery`: R1, and slots shown to couriers as a plain list). Trigger: size.
 2. "Full slots can't be booked" (R2, R3). Blocked by 1. Trigger: size, business rule.
 3. "Customers can reschedule until 2 hours before" (R4). Blocked by 1; parallel with 2 (rescheduling touches the order page, capacity touches the slot service). Trigger: size, path.
@@ -34,6 +35,7 @@ One per tier, plus a bug, all from one grocery-ordering app. Each shows the cont
 **Tier**: L. Checkout, refunds, a card migration, and an ordered rollout, with one open question: whether provider B can import provider A's card tokens.
 **Triggers**: unknowns (token import), refactor first (payment calls are spread across checkout), release ordering (expand, migrate, contract), feature flag.
 **Issues**: parent "Payments move to provider B", which says the plan is re-evaluated when the spike closes, with
+
 1. "Decide how saved cards move to provider B" (spike, time-boxed to 2 days, output an ADR). Trigger: unknowns.
 2. "Checkout charges through one payment interface" (behavior-preserving refactor). Parallel with 1. Trigger: refactor first.
 3. "New payments go through provider B behind a flag" (tracer bullet, R1, R5). Blocked by 1, 2. Trigger: release ordering (expand).
@@ -55,5 +57,6 @@ One per tier, plus a bug, all from one grocery-ordering app. Each shows the cont
 **Tier**: S by size, moved to M by the trigger. Without the 31 customers, this would be one issue.
 **Triggers**: data repair (refunding the double charges is its own verified job).
 **Issues**: parent "Payment retries charge twice" with
+
 1. "A payment retry never charges twice": a failing test that times out the first call and asserts one charge, plus the fix.
 2. "Customers charged twice last month are refunded" (a one-off script with a dry run and a report). Parallel with 1 (a script, no shared files). Trigger: data repair.

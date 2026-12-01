@@ -1,7 +1,7 @@
 ---
 name: design-system
 description: Use when the user wants to create, audit, extend, or consolidate a design system, UI kit, or shared component library, or write a DESIGN.md, such as "set up a design system", "our buttons all look different", "we keep rebuilding the same modal", "add a Select to our UI kit", or "clean up our theme tokens".
-compatibility: Needs the ux-brainstorm and create-issues skills from the same plugin. Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Mobbin MCP for inspiration, subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues.
 ---
 
 # Design system
@@ -50,7 +50,7 @@ Each finding states the problem, its evidence (`file:line`), and the change you 
 
 ## 3. Direction, when the look is open
 
-The look is open when the project has no tokens and no design system, when the user asks for a new visual style or a rebrand, or when they bring a rough idea ("calm, friendly, a bit like Headspace"), a screenshot, or a request to find inspiration; then follow [references/direction.md](references/direction.md), which hands the choice to ux-brainstorm. When existing tokens settle the look and the work is consolidation, skip this step. Done when the user picked a direction, or the step was skipped with its reason.
+The look is open when the project has no tokens and no design system, when the user asks for a new visual style or a rebrand, or when they bring a rough idea ("calm, friendly, a bit like Headspace"), a screenshot, or a request to find inspiration; then follow [references/direction.md](references/direction.md). When existing tokens settle the look and the work is consolidation, skip this step. Done when the user picked a direction, or the step was skipped with its reason.
 
 ## 4. Spec
 

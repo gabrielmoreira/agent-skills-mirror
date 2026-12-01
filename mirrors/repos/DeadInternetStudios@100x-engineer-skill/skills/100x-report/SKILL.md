@@ -2,10 +2,10 @@
 name: 100x-report
 description: "Use for /100x-report, or when the owner comes back and asks what 100x finished: 'what got built', 'show me the report', 'morning report'. Ranks the finished runs, says what each is and why the judge held any back, lists the runs still being built, and opens the gallery page. Nothing builds."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Install the tool as the repository README says. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.3"
+  version: "0.1.4"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -26,7 +26,7 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - An empty ranking is a result. Say so, then run `100x registry list --all` to look for older runs before concluding nothing finished.
    - A run the page left out because its record is damaged is named in the command's warnings, with the command that drops it. Repeat that warning.
    - Words after the call that are not `all` or a window are a request you do not know. Ask what they want to see, as "When you are not sure" in the `100x` skill says.
-2. For clicking, run `100x morning --serve --detach --open`. The page serves from 127.0.0.1 with a random token in the URL. Run starts a prototype's dev server, waits for its port and opens it. Stop ends it. `100x morning --stop` ends the server and every prototype it started.
+2. For clicking, run `100x morning --serve --detach --open`. The page serves from 127.0.0.1 with a random token in the URL, which works only on this machine while the server runs and opens nothing else. Run starts a prototype's dev server, waits for its port and opens it. Stop ends it. `100x morning --stop` ends the server and every prototype it started.
 3. Reply from the ranking, in its words and its order. Draw no table, no second page and no summary of your own over it.
    - One line with the counts. For example "4 finished. 2 ready to ship, 1 fine, 1 needing work."
    - For each run, the ranking's lines: rank, title, what it is, then the moment. A run marked `look` keeps its `look` line and its `why` lines.

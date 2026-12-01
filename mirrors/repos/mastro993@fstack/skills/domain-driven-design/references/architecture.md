@@ -35,7 +35,7 @@ A light context needs only the separation that keeps rules testable: handlers or
 
 Group code by domain concept (`credentials/`, `presentation/`), not by technical type (`models/`, `services/`, `controllers/`). Module names are part of the ubiquitous language: low coupling between modules, high cohesion within. A bounded context is usually one top-level module, with its domain, application, and adapter code inside it:
 
-```
+```text
 src/
   credentials/          ← bounded context
     domain/             ← aggregates, value objects, events, ports

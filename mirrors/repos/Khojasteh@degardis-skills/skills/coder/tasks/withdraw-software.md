@@ -6,10 +6,10 @@ goal: The requested capability or construct is withdrawn to the authorized degre
 knowledge:
 - authorized-software-surface
 - project-grounding
-- design-integrity
-- change-scope
 guides:
 - change-contract
+- change-scope
+- design-integrity
 - user-interface-work
 - design-selection
 - failure-investigation

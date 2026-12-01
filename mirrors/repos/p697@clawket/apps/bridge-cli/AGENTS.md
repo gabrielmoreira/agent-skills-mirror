@@ -115,9 +115,13 @@ Claude pairing discovery and SDK startup share the runtime's Desktop-first execu
 
 Claude first-time detached pairing must carry the resolved device scope into the child even when adding a not-yet-created `--config` path. Existing scoped configurations are never silently widened.
 
+## DeepSeek Harness
+
+`clawket deepseek-harness pair` / `pair --backend deepseek-harness` always pairs the whole computer (no `--project`; chats started on the phone default to the saved chats folder). The executable resolves desktop app bundle first, then `dsh` on PATH; `--dsh-command` pins a custom one. State lives under `~/.clawket/deepseek-harness/device/<environment>`; reset leaves `$DSH_HOME` untouched. See `../../docs/3.1/deepseek-harness.md`.
+
 ## 3.1 release
 
-The authorized Bridge patch release is `3.1.18`. Keep the publish guard aligned with the CLI manifest; internal workspace and App versions remain unchanged. Preserve the existing OpenClaw/Hermes pair behavior for old clients. `pair choose` is interactive and read-only until selection; explicit `--backend` is required for agent/script prompts. Client distribution is a separate release stage.
+The authorized Bridge patch release is `3.1.20`. Keep the publish guard aligned with the CLI manifest; internal workspace and App versions remain unchanged. Preserve the existing OpenClaw/Hermes pair behavior for old clients. `pair choose` is interactive and read-only until selection; explicit `--backend` is required for agent/script prompts. Client distribution is a separate release stage.
 
 Codex and Claude Code pairing saves a `Product · Device name` default via `src/device-connection-name.ts`: prefer the bounded macOS ComputerName lookup, then hostname, then the plain product name. Reuse the saved label for Registry registration, encrypted invitations and Relay/local QR output; explicit pairing backfills a missing/blank saved label, preserving every nonblank saved name. The authenticated access-code refresh synchronizes that saved label to Registry so claims cannot restore an old product-only name. Ordinary run/start/restart never generate or migrate labels, and computer renames never regenerate a saved label. Project/device scope and connection identity never come from the display name; keep device labels out of diagnostics and persistent logs.
 
@@ -127,7 +131,7 @@ Codex `permission_configuration_diagnostic` logs only the runtime's fixed failur
 
 ## Pairing progress
 
-`src/progress.ts` draws one live status line while `pair`, `pair choose` discovery, `refresh-code` and Agent/local-model pairing wait. It draws only on an interactive stderr outside CI and `TERM=dumb`; `--json`, pipes and scripts keep byte-identical output. Detached Agent children forward step text over IPC (`<backend>.progress`), and the launching terminal closes the line with ✔/✖ before printing a code, QR or error. Step text must never contain codes, tokens or payloads.
+`src/progress.ts` draws one live status line while `pair`, `pair choose` discovery, `refresh-code` and Agent/local-model pairing wait. It draws only on an interactive stderr outside CI and `TERM=dumb`; `--json`, pipes and scripts keep byte-identical output. Detached Agent children forward step text over IPC (`<backend>.progress`), and the launching terminal closes the line with ✔/✖ before printing a code, QR or error. Step text must never contain codes, tokens or payloads. A detached `--foreground` child that fails before readiness sends its error once as one bounded line (`<backend>.failed`, `src/agent-startup.ts`) and the launcher settles on `close`, after the IPC channel drains, so the terminal shows the actual reason (for example an outdated Codex) plus the logs command instead of only "exited during startup". `pair choose` prints a not-ready Agent's reason on an indented line under its row.
 
 ## Unified Bridge update
 

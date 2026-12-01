@@ -73,7 +73,7 @@ use Illuminate\Queue\Attributes\UniqueFor;
 #[UniqueFor(3600)]   // lock expires after 1 hour (in case worker dies)
 class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 {
-    use Dispatchable, Queueable;
+    use Queueable;
 
     public function __construct(public readonly int $productId) {}
 
@@ -151,4 +151,4 @@ grep -rEnB1 '->charges->create|->payments->create|Stripe::|Http::post\(' --inclu
 #  - ShouldBeUnique on the class
 ```
 
-Reference: [Laravel 13 — Queues: Unique Jobs](https://laravel.com/docs/13.x/queues#unique-jobs) · [Stripe — Idempotent Requests](https://docs.stripe.com/api/idempotent_requests) · Internal: cross-cuts with `technical-debt`'s `defensive-missing-real` rule
+Reference: [Laravel 13 — Queues: Unique Jobs](https://laravel.com/docs/13.x/queues#unique-jobs) · [Stripe — Idempotent Requests](https://docs.stripe.com/api/idempotent_requests) · Internal: cross-cuts with `code-slop`'s `defensive-missing-real` rule

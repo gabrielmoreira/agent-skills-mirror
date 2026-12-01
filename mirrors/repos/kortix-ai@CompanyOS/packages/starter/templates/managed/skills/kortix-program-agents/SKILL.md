@@ -21,6 +21,11 @@ that sends App events, and give a trigger on those events to the program agent.
 
 <shape>
 ```yaml
+environments:
+  janitor:
+    repos: [{ path: /workspace }]
+    setup: [pnpm install --frozen-lockfile]
+    network: { allow: [api.github.com, registry.npmjs.org] }
 agents:
   janitor:
     description: Closes pull requests idle for 30 days.
@@ -28,9 +33,7 @@ agents:
     timeout: 10m
     secrets: [GITHUB_TOKEN]
     kortix_permissions: [workspace.gitops.read]
-    workspace:
-      repos: [{ path: /workspace }]
-      setup: [pnpm install --frozen-lockfile]
+    environment: janitor
 
 triggers:
   - slug: janitor-hourly
@@ -44,14 +47,14 @@ triggers:
 - `run` is one shell command (1 to 4096 characters). Put the logic in a file in the repository.
 - `run` excludes `model`, `prompt` and `prompt_file`: validation fails with them.
 - Model keys (`variant`, `temperature`, `codemode`, `skills`, …) have no effect: validation warns.
-- `workspace.repos` clones the repository (needs `workspace.gitops.read`); `workspace.setup` installs dependencies. The command waits for both.
+- The environment's `repos` clones the repository (needs `workspace.gitops.read`); its `setup` installs dependencies. The command waits for both. Its `network` limits what the program reaches.
 - `timeout`: the run limit, `1s` to `6h`, default `30m`.
 - A trigger of a program agent omits `prompt`: its input is then the whole payload as JSON. `run.payload` adds fixed parameters to it.
-- `session: reuse` on a frequent trigger: one session whose computer resumes with dependencies installed. The default `fresh` starts a new computer and runs `workspace.setup` on every fire.
+- `session: reuse` on a frequent trigger: one session whose computer resumes with dependencies installed. The default `fresh` starts a new computer and runs the environment's `setup` on every fire.
 </shape>
 
 <contract>
-One turn = one run of the command, in the first `workspace.repos` path (else `/workspace`):
+One turn = one run of the command, in the environment's first `repos` path (else `/workspace`):
 
 | | |
 | --- | --- |

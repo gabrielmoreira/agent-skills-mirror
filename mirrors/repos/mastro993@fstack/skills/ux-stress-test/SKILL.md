@@ -2,7 +2,7 @@
 name: ux-stress-test
 description: Use when the user wants to stress-test UX flows, simulate first-time users, run usability or persona testing, or do pre-launch QA of a web app.
 disable-model-invocation: true
-compatibility: Needs the create-issues skill from the same plugin, subagents, Chrome, browser-use (uv tool install browser-use) or playwright-cli as a fallback, and the app's source code to fix.
+compatibility: Needs subagents, Chrome, browser-use (uv tool install browser-use) or playwright-cli as a fallback, and the app's source code to fix.
 ---
 
 # UX stress test
@@ -30,7 +30,7 @@ Done when every field of the persona brief (step 2) has a value and the app resp
 
 Spawn all five in one message, as general-purpose subagents. Give each exactly this brief, filled in, and nothing about the codebase or your guesses:
 
-```
+```text
 You are the <persona> persona in a UX stress test of a web app. Read and follow, in order:
 1. <skill-dir>/references/persona-protocol.md
 2. <skill-dir>/references/personas/<persona>.md
@@ -59,7 +59,7 @@ Rank issues by **how many personas hit them**, 5 down to 1; break ties by severi
 Write `RUN/round-1/issues.md` as one ranked table:
 
 | # | Issue | Hit by | Severity | Where | Root cause | Findings |
-|---|-------|--------|----------|-------|------------|----------|
+| --- | --- | --- | --- | --- | --- | --- |
 | UX-01 | Password rule only revealed by a generic error | 4/5: impatient, mobile, non-native, breaker | blocker | /signup | Rule enforced server-side only; error says "Invalid input" | [impatient-r1-02](impatient/02-signup-error.png), [mobile-r1-03](mobile/03-invalid-input.png), … |
 
 Tag an issue **needs owner** when code can't decide it (legal text, prices, brand voice, business rules), noting what the owner must supply. Those can only be filed, not fixed.

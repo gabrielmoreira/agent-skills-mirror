@@ -81,7 +81,8 @@ class _MarkdownBlockParser(HTMLParser):
         if self._kind is None:
             self._buffer.clear()
             return
-        text = self._clean("".join(self._buffer))
+        raw_text = "".join(self._buffer)
+        text = raw_text if self._kind == "code" else self._clean(raw_text)
         if text:
             kind = self._kind
             if kind == "paragraph" and source_marker_label(text):
@@ -175,10 +176,13 @@ class _MarkdownBlockParser(HTMLParser):
             self._table_rows = None
         elif tag == "a" and self._link_stack:
             href = self._link_stack.pop()
-            if href and self._kind is not None:
-                visible = self._clean("".join(self._buffer))
+            target = self._cell
+            if target is None and self._kind is not None:
+                target = self._buffer
+            if href and target is not None:
+                visible = self._clean("".join(target))
                 if href not in visible:
-                    self._buffer.append(f" ({href})")
+                    target.append(f" ({href})")
 
     def handle_data(self, data: str) -> None:
         if self._cell is not None:
@@ -219,32 +223,30 @@ def _estimated_lines(text: str, width_inches: float = 11.7, font_size: int = BOD
 
 
 def _split_long_text(text: str, limit: int = MAX_TEXT_CHARS) -> list[str]:
+    """Split into contiguous chunks without changing source characters."""
     if len(text) <= limit:
         return [text]
-    sentences = re.split(r"(?<=[。！？；.!?;])\s*", text)
     pieces: list[str] = []
-    current = ""
-    for sentence in sentences:
-        if not sentence:
-            continue
-        while len(sentence) > limit:
-            cut = limit
-            boundary = max(sentence.rfind(" ", 0, limit), sentence.rfind("，", 0, limit), sentence.rfind(",", 0, limit))
-            if boundary > limit // 2:
-                cut = boundary + 1
-            if current:
-                pieces.append(current)
-                current = ""
-            pieces.append(sentence[:cut].strip())
-            sentence = sentence[cut:].strip()
-        if current and len(current) + len(sentence) + 1 > limit:
-            pieces.append(current)
-            current = sentence
+    start = 0
+    while start < len(text):
+        end = min(start + limit, len(text))
+        if end == len(text):
+            pieces.append(text[start:end])
+            break
+
+        chunk = text[start:end]
+        sentence_breaks = list(re.finditer(r"[。！？；.!?;]\s*", chunk))
+        if sentence_breaks:
+            cut = sentence_breaks[-1].end()
         else:
-            current = f"{current} {sentence}".strip()
-    if current:
-        pieces.append(current)
-    return pieces or [text]
+            whitespace_breaks = list(re.finditer(r"\s+", chunk))
+            cut = whitespace_breaks[-1].end() if whitespace_breaks else len(chunk)
+
+        pieces.append(text[start : start + cut])
+        start += cut
+    if "".join(pieces) != text:
+        raise RuntimeError("Long-text pagination changed source characters")
+    return pieces
 
 
 def _set_background(slide, color: RGBColor) -> None:
@@ -473,12 +475,13 @@ def _add_table_slides(prs: Presentation, title: str, rows: list[list[str]]) -> N
     if columns == 0:
         return
     max_cell_chars = max((len(cell) for row in rows for cell in row), default=0)
+    normalized_rows = [row + [""] * (columns - len(row)) for row in rows]
+
     def add_fallback_slides() -> None:
         fallback: list[Block] = []
-        for row in rows:
-            text = " | ".join(cell for cell in row if cell)
-            if text:
-                fallback.append(Block(kind="bullet", text=text))
+        for row in normalized_rows:
+            if any(row):
+                fallback.append(Block(kind="bullet", text=" | ".join(row)))
             else:
                 fallback.append(Block(kind="paragraph", text="\u00a0"))
         page: list[Block] = []
@@ -508,7 +511,6 @@ def _add_table_slides(prs: Presentation, title: str, rows: list[list[str]]) -> N
     if columns > 6 or max_cell_chars > 180:
         add_fallback_slides()
         return
-    normalized_rows = [row + [""] * (columns - len(row)) for row in rows]
     header = normalized_rows[0]
     body = normalized_rows[1:]
     font_size = 12 if columns >= 4 or max_cell_chars > 60 else 14

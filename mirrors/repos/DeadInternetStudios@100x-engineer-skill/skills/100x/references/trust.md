@@ -48,7 +48,8 @@ Each one changes something outside the run's own folder, or runs something the r
 
 | Operation | Starts only when | What it touches | Held by |
 |---|---|---|---|
-| `100x install`, `100x install --uninstall` | the owner types it | links in `~/.agents/skills` and `~/.local/bin`, files in `~/.100x`, links it made are the only ones it removes | text |
+| `100x install`, `100x install --uninstall`, `scripts/install.sh` | the owner types it. You tell them the command and wait | links in `~/.agents/skills` and `~/.local/bin`, files in `~/.100x`, links it made are the only ones it removes | text |
+| A pinned release install | the owner runs the chain on the install page, which stops before npm runs anything when the SHA-256 differs, so the command enforces the check and you never do. Never pipe a download into a shell | the machine's tools | the command chain |
 | `100x browsers` | the owner asked for screenshots or checks, `100x browsers --check` says it is missing, and you said what it installs | Playwright and Chromium into `~/.100x`, pinned by version and SHA-512, scripts off | text, and the pin check in the command |
 | `100x helper setup`, `100x helper login` | the owner asked for a Cursor judge or a bake-off, and approves the login in the browser | the Cursor SDK into `~/.100x` (pinned), a key kept by the SDK in `~/.cursor/sdk` | text, and the pin check; the login needs the owner's click |
 | `100x config set ... --global`, `100x config role ... --global` | the owner asked for that setting in this chat | `~/.100x/config.json` | text |

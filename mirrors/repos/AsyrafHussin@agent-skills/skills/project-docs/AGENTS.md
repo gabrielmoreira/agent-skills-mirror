@@ -1,8 +1,8 @@
 # Project Documentation - Complete Reference
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 **Organization:** Agent Skills Contributors
-**Date:** May 2026
+**Date:** November 2026
 **License:** MIT
 
 ## Abstract
@@ -599,7 +599,7 @@ A docs folder degrades one bad name at a time. `MyNotes.md` makes `JohnsThoughts
 ```
 ❌ MyNotes.md
 ❌ JohnsArchitectureThoughts.md
-❌ Asyraf-deployment-draft.md
+❌ alex-deployment-draft.md
 ```
 
 **Why bad:** docs belong to the project, not a person. If only one person can maintain it, it's not documentation — it's a private note. Use the issue tracker or a personal scratchpad.
@@ -1350,7 +1350,7 @@ grep -rEcH "(this document|you should|let'?s (dive|look|start))" --include='*.md
   | awk -F: '{ if ($2 > 5) print "BLOATY: " $1 " (" $2 " matching lines)" }'
 ```
 
-Reference: [Strunk & White — Omit Needless Words](https://en.wikipedia.org/wiki/The_Elements_of_Style) · [Diátaxis — "less is more"](https://diataxis.fr/) · Internal: [`quality-ai-slop`](quality-ai-slop.md) (AI-style filler patterns)
+Reference: [Strunk & White — Omit Needless Words](https://en.wikipedia.org/wiki/The_Elements_of_Style) · [Diátaxis — "less is more"](https://diataxis.fr/) · Internal: [`quality-ai-slop`](rules/quality-ai-slop.md) (AI-style filler patterns)
 
 ---
 
@@ -1359,7 +1359,7 @@ Reference: [Strunk & White — Omit Needless Words](https://en.wikipedia.org/wik
 
 **Impact: HIGH (AI-generated content has telltale fingerprints that erode docs quality file-by-file)**
 
-[`cleanup-ai-junk`](cleanup-ai-junk.md) covers whole files agents leave behind. This rule covers **content inside otherwise-legitimate docs** — a README, an architecture overview, a runbook — that has been bulked up with AI-style filler. The patterns are recognizable; once you see them, you can't unsee them.
+[`cleanup-ai-junk`](rules/cleanup-ai-junk.md) covers whole files agents leave behind. This rule covers **content inside otherwise-legitimate docs** — a README, an architecture overview, a runbook — that has been bulked up with AI-style filler. The patterns are recognizable; once you see them, you can't unsee them.
 
 ## Slop fingerprints in content
 
@@ -1488,7 +1488,7 @@ done
 
 **Never** rewrite docs *with another LLM* without close review — you'll just produce different slop. Use the model to draft, then read every line as a human and cut ruthlessly.
 
-Reference: Internal: [`cleanup-ai-junk`](cleanup-ai-junk.md) (junk files) · [`quality-conciseness`](quality-conciseness.md) (general bloat) · [On Bullshit (Frankfurt)](https://en.wikipedia.org/wiki/On_Bullshit) — yes, really
+Reference: Internal: [`cleanup-ai-junk`](rules/cleanup-ai-junk.md) (junk files) · [`quality-conciseness`](rules/quality-conciseness.md) (general bloat) · [On Bullshit (Frankfurt)](https://en.wikipedia.org/wiki/On_Bullshit) — yes, really
 
 ---
 
@@ -1826,7 +1826,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude-mail './**/*.md' README.md
+          args: --no-progress './**/*.md' README.md
           fail: true
 ```
 
@@ -1874,11 +1874,12 @@ grep -rEnH '\[(click here|here|this|this link|read more|more|link)\]\(' \
 ORG_REPO="your-org/your-repo"
 grep -rEnH "github\.com/$ORG_REPO/(blob|tree)/" --include='*.md' .
 
-# Run link checker locally
-npx lychee --no-progress './**/*.md' README.md
+# Run link checker locally (lychee is a Rust binary: brew install lychee, cargo install lychee,
+# or docker run --rm -v "$PWD":/input lycheeverse/lychee; the npm package named lychee is unrelated)
+lychee --no-progress './**/*.md' README.md
 ```
 
-Reference: [Lychee](https://github.com/lycheeverse/lychee) · [markdown-link-check](https://github.com/tcort/markdown-link-check) · [WCAG 2.4.4 — Link Purpose](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html)
+Reference: [Lychee](https://github.com/lycheeverse/lychee) · [markdown-link-check](https://github.com/tcort/markdown-link-check) · [WCAG 2.4.4 — Link Purpose](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html)
 
 ---
 
@@ -2359,7 +2360,7 @@ An architecture doc from 2022 might still be accurate or might be wildly out of 
 ```markdown
 # Architecture Overview
 
-_Last verified on a fresh checkout: 2026-04-12 by @asyraf_
+_Last verified on a fresh checkout: 2026-04-12 by @owner_
 
 ## System layout
 
@@ -2372,7 +2373,7 @@ Or as a table at the top:
 | Field | Value |
 |---|---|
 | Last verified | 2026-04-12 |
-| Verified by   | @asyraf |
+| Verified by   | @owner  |
 | Owner         | @org/platform |
 ```
 
@@ -2429,7 +2430,7 @@ Don't block PRs on freshness dates — that creates noise. Instead, prompt with 
     # Open a GitHub issue listing stale docs (or post to Slack)
 ```
 
-Reference: [Diátaxis — keeping documentation maintained](https://diataxis.fr/) · Internal: `docs-outdated-architecture` rule in the [technical-debt](../../technical-debt) skill covers detection of stale content
+Reference: [Diátaxis — keeping documentation maintained](https://diataxis.fr/) · Internal: `docs-outdated-architecture` rule in the [technical-debt](../technical-debt) skill covers detection of stale content
 
 ---
 

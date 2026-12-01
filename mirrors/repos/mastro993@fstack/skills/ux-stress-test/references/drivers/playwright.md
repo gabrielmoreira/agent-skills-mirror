@@ -13,7 +13,7 @@ Setting `PLAYWRIGHT_MCP_OUTPUT_DIR` on `open` keeps the session's snapshots and 
 ## Actions
 
 | To | Do |
-|----|----|
+| --- | --- |
 | See the screen | `playwright-cli -s=<session> screenshot --filename=<output-dir>/NN-slug.png`, then open the PNG |
 | Find what you can act on | `playwright-cli -s=<session> snapshot`: element refs such as `e12` |
 | Click or tap | `click e12` |

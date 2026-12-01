@@ -1,6 +1,6 @@
 # Network policy gateway design (KRTX-259)
 
-Status: design only. No sandbox egress is blocked by this document. Do not advertise enforcement until the isolation and bypass tests below pass.
+Status: superseded on 2026-11-30. Platinum now enforces each sandbox's outbound policy on the host, and Kortix compiles it from `environments.<name>.network` (see `../SKILL.md`). This design stays for its threat model: the bypass classes and gates below are the checklist that enforcement is verified against.
 
 ## Boundary
 

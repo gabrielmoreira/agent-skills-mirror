@@ -1,3 +1,0 @@
-interface:
-  display_name: "Test-Driven Development"
-  short_description: "Build in red-green-refactor steps with a lean test suite"

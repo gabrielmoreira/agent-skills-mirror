@@ -2,6 +2,17 @@
 
 This changelog summarizes significant changes to the installable skill.
 
+## [2.6.1](https://github.com/Khojasteh/degardis-skills/releases/download/skills-2026-11-30/degardis-authoring.zip) - 2026-11-30
+
+Degardis Authoring 2.6.1 fixes a defect that let a concrete request take over authoring decisions. A proposed edit, wording, or check could decide a change before the authoring guidance examined it, and in a long conversation the skill's guidance could stop governing the work. Now the agent treats a proposal as the behavior wanted, decides its form under the guidance, and checks that guidance again on every turn. A revision or plan counts as finished only when the result meets the skill's own standards wherever the change reaches, not only when the requested behavior works.
+
+- A new principle, Authoring judgment across turns, applies before the agent acts on each message that starts or steers work on a skill. It also applies when a report, a finding, or another agent's result proposes a diagnosis, change, or check, and when work resumes with the governing guidance out of view. Your outcome, scope, permissions, and limits bind the work. A proposed edit, wording, placement, or acceptance check tells the agent what behavior is wanted, with only the authority of whoever proposed it. The agent decides the form under the authoring guidance, and where the result differs from the proposal, it says how and why. Wording fixed by an outside authority, such as license or regulatory text, stays as written.
+- At each of those points, the agent records what the message or material changes and which requirements govern its next decision. It reopens any guidance for that decision that is no longer in view, even if it read that guidance earlier.
+- Wording you prescribe is no longer copied into the skill as written; it follows the new principle. A point written from a request, report, or finding covers every case that shares the same underlying decision within what you authorized. Each path outside that is reported as not covered.
+- A repair goes only to a cause that evidence has established. A diagnosis, yours included, establishes a cause only through the evidence behind it. While the cause is still open, the agent names the check that would decide it and leaves the repair open. Behavior you want can still be added on its own merits, but it isn't presented as the fix. When an agent misses or misreads guidance, the fix improves that guidance's reach or wording instead of adding a second copy.
+- A revision is finished only when its final state passes all four of the skill's judgments where the change reaches: compiler checks, coverage, meaning, and reach. Final validation starts only after the agent's cold reading of each changed page finds no defect where the change reaches.
+- A plan is finished only when the target it describes would pass the same four judgments where the change reaches.
+
 ## [2.6.0](https://github.com/Khojasteh/degardis-skills/releases/download/skills-2026-11-10/degardis-authoring.zip) - 2026-11-10
 
 Degardis Authoring 2.6 gives helper agents the guidance their tasks need and checks the work they return against that guidance. Longer delegated tasks can retain a whole instruction source's workflow and progress tracking, while settled decisions remain requirements and blocked work stays visible. Skills that select these delegation principles carry the revised guidance.

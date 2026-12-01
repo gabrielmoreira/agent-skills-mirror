@@ -171,8 +171,12 @@ startup banner. It includes the selector when you supply one. Relative
 profile paths resolve from the checkout root.
 `make prod-logs` requires an explicitly selected profile to be a readable
 regular file and reports the path on failure.
-YAML and runtime-state locations remain separate selectors;
+The file can also set the config and runtime-state locations
+(`DEER_FLOW_CONFIG_PATH`, `DEER_FLOW_EXTENSIONS_CONFIG_PATH`, `DEER_FLOW_HOME`),
+and a shell export still wins;
 see [production env files](../../backend/docs/CONFIGURATION.md#production-compose-env-files).
+`make down` resolves those paths for Compose and can stop the stack even when
+the runtime home or config files are unavailable.
 
 For persistent deployments, configure `database.backend` as `sqlite` or
 `postgres`. The selected backend is shared by the LangGraph checkpointer,
@@ -372,8 +376,10 @@ If you prefer running services locally:
 Before starting local development, follow the [configuration guide](configuration.md)
 to run `make setup` from the repository root or prepare `config.yaml` manually.
 
-`make dev` needs a valid configuration file. Set `DEER_FLOW_CONFIG_PATH` to
-point at a specific file. Otherwise, DeerFlow looks for `config.yaml` under
+`make dev` and `make start` need a valid configuration file. Set
+`DEER_FLOW_CONFIG_PATH` to select a specific file. Relative paths start in
+`backend/`, so `DEER_FLOW_CONFIG_PATH=custom.yaml` selects
+`backend/custom.yaml`. With no explicit path, DeerFlow looks for `config.yaml` under
 `DEER_FLOW_PROJECT_ROOT`, which defaults to the checkout root. It then falls back
 to the checkout's `backend/config.yaml` and `config.yaml` in that order.
 

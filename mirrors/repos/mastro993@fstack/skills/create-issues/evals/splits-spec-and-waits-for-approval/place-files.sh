@@ -3,7 +3,7 @@ set -eu
 here="$(dirname "$0")"
 fd="$here/../../../feature-design/evals"
 cp -R "$fd/challenges-idea-before-interview/files/." .
-cp -R "$fd/issues-pick-hands-off-to-create-issues/files/readwell/." readwell/
+cp -R "$fd/issues-pick-plans-issues/files/readwell/." readwell/
 cp -R "$here/files/." .
 git init -q --bare remote/readwell.git
 git -C readwell init -q -b main

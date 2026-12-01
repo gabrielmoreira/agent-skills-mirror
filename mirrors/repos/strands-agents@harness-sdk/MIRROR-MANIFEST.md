@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `strands-agents/harness-sdk` — 26 default patterns, 10 followed patterns, 67 file(s) materialized.
+Mirror of `strands-agents/harness-sdk` — 26 default patterns, 11 followed patterns, 72 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `strands-agents/harness-sdk` — 26 default patterns, 10 followed patt
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 10 |
-| Files         | 67 |
+| Followed pats | 11 |
+| Files         | 72 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,6 +60,7 @@ Mirror of `strands-agents/harness-sdk` — 26 default patterns, 10 followed patt
 - `team/FEATURE_LIFECYCLE.md`
 - `team/designs/README.md`
 - `strands-py/docs/STYLE_GUIDE.md`
+- `strands-rs/docs/TESTING.md`
 - `site/CONTRIBUTING.md`
 
 ## File Index
@@ -112,29 +113,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 42 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 43 | ✓ | [`harness-py/AGENTS.md`](harness-py/AGENTS.md) |
 | 44 | ✓ | [`harness-py/CLAUDE.md`](harness-py/CLAUDE.md) |
-| 45 | ✓ | [`harness-ts/AGENTS.md`](harness-ts/AGENTS.md) |
-| 46 | ✓ | [`harness-ts/CLAUDE.md`](harness-ts/CLAUDE.md) |
-| 47 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
-| 48 | ✓ | [`site/CLAUDE.md`](site/CLAUDE.md) |
-| 49 | ✓ | [`site/SITE-ARCHITECTURE.md`](site/SITE-ARCHITECTURE.md) |
-| 50 | ✓ | [`strands-cli/AGENTS.md`](strands-cli/AGENTS.md) |
-| 51 | ✓ | [`strands-cli/CLAUDE.md`](strands-cli/CLAUDE.md) |
-| 52 | ✓ | [`strands-py/AGENTS.md`](strands-py/AGENTS.md) |
-| 53 | ✓ | [`strands-py/CLAUDE.md`](strands-py/CLAUDE.md) |
-| 54 | ✓ | [`strands-ts/AGENTS.md`](strands-ts/AGENTS.md) |
-| 55 | ✓ | [`strands-ts/CLAUDE.md`](strands-ts/CLAUDE.md) |
-| 56 | ✓ | [`test-infra/AGENTS.md`](test-infra/AGENTS.md) |
-| 57 | ✓ | [`test-infra/CLAUDE.md`](test-infra/CLAUDE.md) |
-| 58 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 59 | → | [`site/CONTRIBUTING.md`](site/CONTRIBUTING.md) |
-| 60 | → | [`strands-py/docs/STYLE_GUIDE.md`](strands-py/docs/STYLE_GUIDE.md) |
-| 61 | → | [`team/API_BAR_RAISING.md`](team/API_BAR_RAISING.md) |
-| 62 | → | [`team/COMPLEXITY.md`](team/COMPLEXITY.md) |
-| 63 | → | [`team/DECISIONS.md`](team/DECISIONS.md) |
-| 64 | → | [`team/designs/README.md`](team/designs/README.md) |
-| 65 | → | [`team/FEATURE_LIFECYCLE.md`](team/FEATURE_LIFECYCLE.md) |
-| 66 | → | [`team/PR.md`](team/PR.md) |
-| 67 | → | [`team/TENETS.md`](team/TENETS.md) |
+| 45 | ✓ | [`harness-rs/AGENTS.md`](harness-rs/AGENTS.md) |
+| 46 | ✓ | [`harness-rs/docs/PARITY.md`](harness-rs/docs/PARITY.md) |
+| 47 | ✓ | [`harness-ts/AGENTS.md`](harness-ts/AGENTS.md) |
+| 48 | ✓ | [`harness-ts/CLAUDE.md`](harness-ts/CLAUDE.md) |
+| 49 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
+| 50 | ✓ | [`site/CLAUDE.md`](site/CLAUDE.md) |
+| 51 | ✓ | [`site/SITE-ARCHITECTURE.md`](site/SITE-ARCHITECTURE.md) |
+| 52 | ✓ | [`strands-cli/AGENTS.md`](strands-cli/AGENTS.md) |
+| 53 | ✓ | [`strands-cli/CLAUDE.md`](strands-cli/CLAUDE.md) |
+| 54 | ✓ | [`strands-py/AGENTS.md`](strands-py/AGENTS.md) |
+| 55 | ✓ | [`strands-py/CLAUDE.md`](strands-py/CLAUDE.md) |
+| 56 | ✓ | [`strands-rs/AGENTS.md`](strands-rs/AGENTS.md) |
+| 57 | ✓ | [`strands-rs/docs/PARITY.md`](strands-rs/docs/PARITY.md) |
+| 58 | ✓ | [`strands-ts/AGENTS.md`](strands-ts/AGENTS.md) |
+| 59 | ✓ | [`strands-ts/CLAUDE.md`](strands-ts/CLAUDE.md) |
+| 60 | ✓ | [`test-infra/AGENTS.md`](test-infra/AGENTS.md) |
+| 61 | ✓ | [`test-infra/CLAUDE.md`](test-infra/CLAUDE.md) |
+| 62 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 63 | → | [`site/CONTRIBUTING.md`](site/CONTRIBUTING.md) |
+| 64 | → | [`strands-py/docs/STYLE_GUIDE.md`](strands-py/docs/STYLE_GUIDE.md) |
+| 65 | → | [`strands-rs/docs/TESTING.md`](strands-rs/docs/TESTING.md) |
+| 66 | → | [`team/API_BAR_RAISING.md`](team/API_BAR_RAISING.md) |
+| 67 | → | [`team/COMPLEXITY.md`](team/COMPLEXITY.md) |
+| 68 | → | [`team/DECISIONS.md`](team/DECISIONS.md) |
+| 69 | → | [`team/designs/README.md`](team/designs/README.md) |
+| 70 | → | [`team/FEATURE_LIFECYCLE.md`](team/FEATURE_LIFECYCLE.md) |
+| 71 | → | [`team/PR.md`](team/PR.md) |
+| 72 | → | [`team/TENETS.md`](team/TENETS.md) |
 
 ---
 

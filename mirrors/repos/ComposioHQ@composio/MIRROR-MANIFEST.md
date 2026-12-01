@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 82 file(s) materialized.
+Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 84 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 82
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 82 |
+| Files         | 84 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -126,28 +126,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 58 | ✓ | [`docs/app/llms.txt/route.ts`](docs/app/llms.txt/route.ts) |
 | 59 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
 | 60 | ✓ | [`docs/content/toolkits/faq/gemini.md`](docs/content/toolkits/faq/gemini.md) |
-| 61 | ✓ | [`python/AGENTS.md`](python/AGENTS.md) |
-| 62 | ✓ | [`python/providers/AGENTS.md`](python/providers/AGENTS.md) |
-| 63 | ✓ | [`skills/composio/references/errors.md`](skills/composio/references/errors.md) |
-| 64 | ✓ | [`skills/composio/references/for-you.md`](skills/composio/references/for-you.md) |
-| 65 | ✓ | [`skills/composio/references/platform.md`](skills/composio/references/platform.md) |
-| 66 | ✓ | [`skills/composio/SKILL.md`](skills/composio/SKILL.md) |
-| 67 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
-| 68 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
-| 69 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
-| 70 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
-| 71 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
-| 72 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
-| 73 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
-| 74 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
-| 75 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 76 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
-| 77 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 78 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
-| 79 | → | [`GLOSSARY.md`](GLOSSARY.md) |
-| 80 | → | [`python/docs/release.md`](python/docs/release.md) |
-| 81 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
-| 82 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
+| 61 | ✓ | [`docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md`](docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md) |
+| 62 | ✓ | [`docs/public/assets/skills/migrate-browser-use-to-hyperbrowser/SKILL.md`](docs/public/assets/skills/migrate-browser-use-to-hyperbrowser/SKILL.md) |
+| 63 | ✓ | [`python/AGENTS.md`](python/AGENTS.md) |
+| 64 | ✓ | [`python/providers/AGENTS.md`](python/providers/AGENTS.md) |
+| 65 | ✓ | [`skills/composio/references/errors.md`](skills/composio/references/errors.md) |
+| 66 | ✓ | [`skills/composio/references/for-you.md`](skills/composio/references/for-you.md) |
+| 67 | ✓ | [`skills/composio/references/platform.md`](skills/composio/references/platform.md) |
+| 68 | ✓ | [`skills/composio/SKILL.md`](skills/composio/SKILL.md) |
+| 69 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
+| 70 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
+| 71 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
+| 72 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
+| 73 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
+| 74 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
+| 75 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
+| 76 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
+| 77 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 78 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
+| 79 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 80 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| 81 | → | [`GLOSSARY.md`](GLOSSARY.md) |
+| 82 | → | [`python/docs/release.md`](python/docs/release.md) |
+| 83 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
+| 84 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
 
 ---
 

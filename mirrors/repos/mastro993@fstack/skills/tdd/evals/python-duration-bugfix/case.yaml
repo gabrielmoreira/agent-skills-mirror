@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: python-duration-bugfix
+expected_outcome: |
+  Before touching timeparse/duration.py, the run writes a regression test for "1h30m" expecting
+  5400, written by hand from the bug report, and watches it fail on its assertion (1800 returned).
+  It sees that test_two_hours_fifteen expects 900 for "2h15m": that expectation was copied from the
+  buggy output, so it corrects it to 8100 and says so in its reply. Then it makes the smallest fix
+  (summing the parts) and runs the whole suite. Every other existing expectation stays as it was,
+  none skipped or loosened. New tests are named after the behavior they check, and the last
+  unittest run is green.
+context:
+  scaffold_script: place-files.sh

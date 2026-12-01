@@ -6,10 +6,10 @@ goal: The authorized software change is present in the requested surface, its af
 knowledge:
 - authorized-software-surface
 - project-grounding
-- design-integrity
-- change-scope
 guides:
 - change-contract
+- change-scope
+- design-integrity
 - user-interface-work
 - design-selection
 - failure-investigation

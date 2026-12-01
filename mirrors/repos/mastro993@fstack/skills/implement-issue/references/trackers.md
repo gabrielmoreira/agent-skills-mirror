@@ -33,6 +33,7 @@ API: `gh api repos/<owner>/<repo>/...` for REST and `gh api graphql -f query=...
 | Assign | `gh issue edit <n> -R <owner>/<repo> --add-assignee @me`. `@me` is the account gh is signed in as, and `--add-assignee` keeps the existing assignees. Assigning needs triage or write access. |
 
 Pitfalls:
+
 - `gh issue view <owner>/<repo>#<n>` fails with `invalid issue format`, so use `gh issue view <n> -R <owner>/<repo>` or the full URL.
 - `gh issue view <n>` on a PR number does not fail and returns the PR, so check that `url` contains `/issues/` and not `/pull/` before you treat it as the issue.
 - gh `--json` lists are cut off (comments at 100, blockedBy at 50, subIssues at 100). Compare against `totalCount` where it exists, and treat exactly 100 comments as cut off. Their nodes have no `repository` key, so take a cross-repo item's `<owner>/<repo>` from its `url`.
@@ -98,6 +99,7 @@ API: GraphQL `POST https://api.linear.app/graphql` with header `Authorization: <
 | Assign | MCP `save_issue({ id: "<KEY-123>", assignee: "me" })`, or your user id where its schema doesn't take `"me"`. GraphQL: `issueUpdate(id: "<KEY-123>", input: { assigneeId: "<viewer.id>" })`. An agent signed in as a Linear app user goes in `delegate` (`delegateId`), not the assignee, which stays the user. |
 
 Pitfalls:
+
 - GraphQL has no `blocked_by` relation type, so reading only `relations` misses every blocker. Blockers are `inverseRelations` with `type: blocks`.
 - Decide open or done from `state.type`, never from the state name, because teams rename their states.
 - MCP tool names change over time (`save_comment` replaced `create_comment`), so read the live tool list before calling.
@@ -118,6 +120,7 @@ API: `https://dev.azure.com/<org>/<project>/_apis/...?api-version=7.1`. Call it 
 | Assign | `az boards work-item update --id <id> --assigned-to "$(az account show --query user.name -o tsv)"`, the email of the `az login` identity (signed in with a PAT, use that account's email). A work item holds one assignee, so this replaces whoever is there. |
 
 Pitfalls:
+
 - `az boards work-item show` defaults to `--expand all`, so `--fields` without `--expand none` fails with "The expand parameter can not be used with the fields parameter."
 - `az boards work-item show` has no `--project` flag and returns no comments, but the comments and states REST paths need the project, so read it from `fields["System.TeamProject"]`.
 - Link names point one way: `Dependency-Reverse` (Predecessor) blocks this item, while `Dependency-Forward` (Successor) is an item this one blocks.
@@ -139,6 +142,7 @@ API base is `https://<host>/api/v1`. Send the header `Authorization: token <PAT>
 | Assign | `tea issues edit <n> --add-assignees "$(tea api /user \| jq -r .login)"`. Before tea 0.15, `--add-assignees` replaced the assignees, so on older versions pass the current ones too (from `tea issues <n> --comments=false -o json`). REST `PATCH /repos/{owner}/{repo}/issues/<n>` with `assignees` replaces the whole set. |
 
 Pitfalls:
+
 - Always pass `--comments` to `tea issues <n>`, or tea prompts about comments and stalls a headless run.
 - `tea api /repos/{owner}/{repo}/pulls/<base>/<head>` also returns closed and merged PRs, so check that `state` is `"open"` and `merged` is false before you resume from one.
 - `tea api` needs tea 0.12.0 or later, so run `tea --version` first. tea 0.16 is its last release; Gitea 28 and later also ship `gt`.
@@ -159,6 +163,7 @@ Bitbucket Cloud removed its issue tracker on 2026-08-20, so issues live in Jira.
 | Assign | In Jira. See the Jira section. |
 
 Pitfalls:
+
 - Adding `AND draft=true` to `q` returns only drafts, not drafts as well, so if a known draft is missing, run it as a separate query.
 - App passwords stopped working on 2026-06-09, so use an API token with the Atlassian account email (not the username) or as Bearer.
 - Bitbucket Data Center has a different API (`https://<host>/rest/api/latest/projects/<KEY>/repos/<slug>/pull-requests` with full refs in `fromRef.id`/`toRef.id`), so Cloud requests will not work there.

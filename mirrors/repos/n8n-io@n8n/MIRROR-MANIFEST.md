@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `n8n-io/n8n` — 26 default patterns, 14 followed patterns, 352 file(s) materialized.
+Mirror of `n8n-io/n8n` — 26 default patterns, 14 followed patterns, 353 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `n8n-io/n8n` — 26 default patterns, 14 followed patterns, 352 file(s
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 352 |
+| Files         | 353 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -402,28 +402,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 328 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/README.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/README.md) |
 | 329 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/encryption/README.md`](packages/quality/testing/playwright/tests/infrastructure/encryption/README.md) |
 | 330 | ✓ | [`packages/quality/testing/playwright/tests/performance/README.md`](packages/quality/testing/playwright/tests/performance/README.md) |
-| 331 | ✓ | [`packages/quality/testing/README.md`](packages/quality/testing/README.md) |
-| 332 | ✓ | [`packages/quality/testing/test-impact/README.md`](packages/quality/testing/test-impact/README.md) |
-| 333 | ✓ | [`packages/workflow/README.md`](packages/workflow/README.md) |
-| 334 | ✓ | [`scripts/dev-metrics/README.md`](scripts/dev-metrics/README.md) |
-| 335 | ✓ | [`scripts/experimental/rig/README.md`](scripts/experimental/rig/README.md) |
-| 336 | ✓ | [`scripts/instance-seeding/AGENTS.md`](scripts/instance-seeding/AGENTS.md) |
-| 337 | ✓ | [`scripts/mutation-health/README.md`](scripts/mutation-health/README.md) |
-| 338 | ✓ | [`security/sca/README.md`](security/sca/README.md) |
-| 339 | → | [`.claude/plugins/n8n/README.md`](.claude/plugins/n8n/README.md) |
-| 340 | → | [`.devcontainer/codespaces/README.md`](.devcontainer/codespaces/README.md) |
-| 341 | → | [`.github/DEVELOPING_V3.md`](.github/DEVELOPING_V3.md) |
-| 342 | → | [`.github/pull_request_title_conventions.md`](.github/pull_request_title_conventions.md) |
-| 343 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 344 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 345 | → | [`CONTRIBUTOR_LICENSE_AGREEMENT.md`](CONTRIBUTOR_LICENSE_AGREEMENT.md) |
-| 346 | → | [`docs/adr/README.md`](docs/adr/README.md) |
-| 347 | → | [`docs/backend/README.md`](docs/backend/README.md) |
-| 348 | → | [`packages/cli/test/integration/eventbus/README-manual-test-syslog.md`](packages/cli/test/integration/eventbus/README-manual-test-syslog.md) |
-| 349 | → | [`packages/quality/environments/containers/README.md`](packages/quality/environments/containers/README.md) |
-| 350 | → | [`packages/quality/policy/code-health/README.md`](packages/quality/policy/code-health/README.md) |
-| 351 | → | [`packages/quality/testing/playwright/README.md`](packages/quality/testing/playwright/README.md) |
-| 352 | → | [`README.md`](README.md) |
+| 331 | ✓ | [`packages/quality/testing/playwright/tests/smoke/README.md`](packages/quality/testing/playwright/tests/smoke/README.md) |
+| 332 | ✓ | [`packages/quality/testing/README.md`](packages/quality/testing/README.md) |
+| 333 | ✓ | [`packages/quality/testing/test-impact/README.md`](packages/quality/testing/test-impact/README.md) |
+| 334 | ✓ | [`packages/workflow/README.md`](packages/workflow/README.md) |
+| 335 | ✓ | [`scripts/dev-metrics/README.md`](scripts/dev-metrics/README.md) |
+| 336 | ✓ | [`scripts/experimental/rig/README.md`](scripts/experimental/rig/README.md) |
+| 337 | ✓ | [`scripts/instance-seeding/AGENTS.md`](scripts/instance-seeding/AGENTS.md) |
+| 338 | ✓ | [`scripts/mutation-health/README.md`](scripts/mutation-health/README.md) |
+| 339 | ✓ | [`security/sca/README.md`](security/sca/README.md) |
+| 340 | → | [`.claude/plugins/n8n/README.md`](.claude/plugins/n8n/README.md) |
+| 341 | → | [`.devcontainer/codespaces/README.md`](.devcontainer/codespaces/README.md) |
+| 342 | → | [`.github/DEVELOPING_V3.md`](.github/DEVELOPING_V3.md) |
+| 343 | → | [`.github/pull_request_title_conventions.md`](.github/pull_request_title_conventions.md) |
+| 344 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 345 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 346 | → | [`CONTRIBUTOR_LICENSE_AGREEMENT.md`](CONTRIBUTOR_LICENSE_AGREEMENT.md) |
+| 347 | → | [`docs/adr/README.md`](docs/adr/README.md) |
+| 348 | → | [`docs/backend/README.md`](docs/backend/README.md) |
+| 349 | → | [`packages/cli/test/integration/eventbus/README-manual-test-syslog.md`](packages/cli/test/integration/eventbus/README-manual-test-syslog.md) |
+| 350 | → | [`packages/quality/environments/containers/README.md`](packages/quality/environments/containers/README.md) |
+| 351 | → | [`packages/quality/policy/code-health/README.md`](packages/quality/policy/code-health/README.md) |
+| 352 | → | [`packages/quality/testing/playwright/README.md`](packages/quality/testing/playwright/README.md) |
+| 353 | → | [`README.md`](README.md) |
 
 ---
 

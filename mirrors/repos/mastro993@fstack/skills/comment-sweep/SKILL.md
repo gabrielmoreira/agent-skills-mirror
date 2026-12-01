@@ -80,7 +80,7 @@ When you can't settle a comment, let the cost of being wrong decide. Noise is ch
 
 Write the inventory to `inventory.txt` in the work directory, each line ending in its verdict, `=> delete: <reason>`, `=> trim: <reason>`, or `=> keep: <reason>`:
 
-```
+```text
 src/orders.ts:12-15: doc: Gets the order. @param id the id => trim: restated
 src/orders.ts:31: comment: loop over items => delete: narration
 src/orders.ts:40: comment: Stripe wants minor units: https://docs.stripe.com/currencies => keep: why
@@ -136,7 +136,7 @@ Done when `check` ends in `ok` with every `CUT` and `DIRECTIVE` it printed read 
 
 `check` printed the counts, and then the inventory with each surviving comment at its line now and each deleted one at its old line, marked `(before)`. It computed those lines from the diff, so take every number and location in the report from that output as printed. Use this shape and drop empty sections:
 
-```
+```text
 Comment sweep: <branch> vs <base> (or: full, <paths>), <N> comments in <M> files
 
 Deleted <D>: <count per reason: narration, restated, history, dead code, ...>

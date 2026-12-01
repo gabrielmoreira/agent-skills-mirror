@@ -18,6 +18,9 @@ planned, in flight, or parked, so another person or agent can pick it up.
 
 | Topic | Status |
 |---|---|
+| [`volume-first/`](volume-first/README.md) | planned (Marko, 2026-11-30): the workspace is one volume (`/config` + Drive), git is a background two-way sync, no change requests; `config` write is a scope; P0 Platinum retention, P1 reads, P2 no change requests, P3 sync, P4 cutover; stopgap #13386 |
+| [`event-core/`](event-core/README.md) | parked, intent only: the event log as the core primitive (every source in, a handler per event type, lineage as the graph); verdict: consolidate the 7+ per-source stores behind triggers, no rewrite; D1–D6 open (Marko, 2026-11-30) |
+| [`managed-pi-agents/`](managed-pi-agents/README.md) | parked, intent only: managed pi agents in Platinum (loop in a durable object, the sandbox is tools), Kortix wraps them; research done, D1–D7 open; D7: Platinum becomes the AI agent cloud, Kortix is the product layer and customer #1 (Marko, 2026-11-30) |
 | [`change-request-auto-merge/`](change-request-auto-merge/README.md) | parked, not built: change requests merge by themselves by default, gated by a Kortix permission (Marko, 2026-11-28) |
 | [`automation-test-gate/`](automation-test-gate/README.md) | planned, not built: an agent's automation goes live only after its test on every path (API-side rule); kortixd half shipped in #13195, #13210 |
 | [`continual-learning/`](continual-learning/README.md) | planned, not built: learning built into My Kortix and the default harness (observe, learner agent, self-written eval gate, skill and eval maintenance); 4 decisions open |
@@ -40,3 +43,4 @@ planned, in flight, or parked, so another person or agent can pick it up.
 | [`prompt-identity/`](prompt-identity/README.md) | building (`prompt-identity`): one id per prompt, visible from accept to answer |
 | [`my-kortix-account-actions/`](my-kortix-account-actions/README.md) | planned: account-level My Kortix actions as server-side held approvals |
 | [`oauth-mfa-level/`](oauth-mfa-level/README.md) | closed, not needed: bound grants pass the MFA gate; only grants made before v0.15.3 need a reconnect. The App viewer half shipped in #12423 |
+| [`synthetic-users-rl-envs/`](synthetic-users-rl-envs/README.md) | parked, intent only: generated RL environments and synthetic users for My Kortix (2026-11-29) |

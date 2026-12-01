@@ -5,7 +5,7 @@ How the common review bots behave, checked November 2026. Bots change: when one 
 REST shows a bot as `<login>[bot]`; GraphQL's `author.login` drops the `[bot]`.
 
 | Bot (login) | Ask for a review | Reviews on its own | Clean result | Installed if |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | CodeRabbit (`coderabbitai`) | `@coderabbitai review` (changes since its last review); `@coderabbitai full review` starts over | on open and every push; skips drafts | `CodeRabbit` check finishes; summary says "No actionable comments were generated in the recent review." A clean pass may post no review at all | `.coderabbit.yaml` |
 | Pullfrog (`pullfrog`) | comment `@pullfrog` | on open and every push; skips drafts | COMMENTED review starting `✅ No new issues found.`; `pullfrog` check "Pullfrog run completed" | workflow using `pullfrog/pullfrog` |
 | Claude Code Review app (`claude`) | new top-level comment `@claude review` (whole PR) | per repo: once, every push, or manual; skips drafts | `Claude Code Review` check ends neutral "Code review found no issues"; "skipped — no new changes" when the diff didn't change | no file; its check on earlier PRs |

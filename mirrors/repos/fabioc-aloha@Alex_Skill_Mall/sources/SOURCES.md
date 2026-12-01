@@ -6,18 +6,18 @@
 | --- | --- | --- | --- | --- | --- | ---: |
 | [ai-research-skills](../catalog/stores/ai-research-skills.md) | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | `.` | community-curated | false | - | 100 |
 | [alirezarezvani-claude-skills](../catalog/stores/alirezarezvani-claude-skills.md) | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | `.` | community-curated | false | - | 47 |
-| [antigravity-awesome-skills](../catalog/stores/antigravity-awesome-skills.md) | [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) | `skills` | community-curated | false | - | 3040 |
-| [awesome-copilot](../catalog/stores/awesome-copilot.md) | [github/awesome-copilot](https://github.com/github/awesome-copilot) | `.` | github-community | false | - | 575 |
+| [antigravity-awesome-skills](../catalog/stores/antigravity-awesome-skills.md) | [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) | `skills` | community-curated | false | - | 3086 |
+| [awesome-copilot](../catalog/stores/awesome-copilot.md) | [github/awesome-copilot](https://github.com/github/awesome-copilot) | `.` | github-community | false | - | 580 |
 | [azure-functions-skills](../catalog/stores/azure-functions-skills.md) | [Azure/azure-functions-skills](https://github.com/Azure/azure-functions-skills) | `.` | microsoft-official | false | MIT | 6 |
 | [azure-git-ape](../catalog/stores/azure-git-ape.md) | [Azure/git-ape](https://github.com/Azure/git-ape) | `.` | microsoft-official | false | MIT | 3 |
-| [azure-sdk-tools](../catalog/stores/azure-sdk-tools.md) | [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools) | `.` | microsoft-official | false | MIT | 30 |
+| [azure-sdk-tools](../catalog/stores/azure-sdk-tools.md) | [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools) | `.` | microsoft-official | false | MIT | 31 |
 | [buildwithclaude](../catalog/stores/buildwithclaude.md) | [davepoon/buildwithclaude](https://github.com/davepoon/buildwithclaude) | `plugins` | community-curated | false | - | 121 |
 | [claude-code-plugins-plus-skills](../catalog/stores/claude-code-plugins-plus-skills.md) | [jeremylongshore/claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) | `.` | community-curated | false | - | 24 |
 | [claude-skills](../catalog/stores/claude-skills.md) | [anthropics/skills](https://github.com/anthropics/skills) | `.` | anthropic-official | false | - | 20 |
 | [context-engineering-kit](../catalog/stores/context-engineering-kit.md) | [NeoLabHQ/context-engineering-kit](https://github.com/NeoLabHQ/context-engineering-kit) | `plugins` | community-curated | false | - | 13 |
 | [copilot-agents-dojo](../catalog/stores/copilot-agents-dojo.md) | [andreaswasita/copilot-agents-dojo](https://github.com/andreaswasita/copilot-agents-dojo) | `skills` | domain | false | - | 29 |
-| [databricks-agent-skills](../catalog/stores/databricks-agent-skills.md) | [databricks/databricks-agent-skills](https://github.com/databricks/databricks-agent-skills) | `.` | databricks-official | false | - | 42 |
-| [daymade-claude-code-skills](../catalog/stores/daymade-claude-code-skills.md) | [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills) | `.` | community-curated | false | - | 125 |
+| [databricks-agent-skills](../catalog/stores/databricks-agent-skills.md) | [databricks/databricks-agent-skills](https://github.com/databricks/databricks-agent-skills) | `.` | databricks-official | false | - | 41 |
+| [daymade-claude-code-skills](../catalog/stores/daymade-claude-code-skills.md) | [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills) | `.` | community-curated | false | - | 126 |
 | [designer-skills](../catalog/stores/designer-skills.md) | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | `.` | community-curated | false | MIT | 9 |
 | [devexpress-agent-skills](../catalog/stores/devexpress-agent-skills.md) | [DevExpress/agent-skills](https://github.com/DevExpress/agent-skills) | `plugins` | devexpress-official | false | MIT | 9 |
 | [dotnet-maui-labs](../catalog/stores/dotnet-maui-labs.md) | [dotnet/maui-labs](https://github.com/dotnet/maui-labs) | `.` | dotnet-official | false | MIT | 19 |
@@ -29,8 +29,8 @@
 | [garden-skills](../catalog/stores/garden-skills.md) | [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) | `skills` | community-curated | false | - | 6 |
 | [github-actions-migrations](../catalog/stores/github-actions-migrations.md) | [github/actions-migrations-via-copilot](https://github.com/github/actions-migrations-via-copilot) | `.` | github-official | false | - | 3 |
 | [github-copilot-plugins](../catalog/stores/github-copilot-plugins.md) | [github/copilot-plugins](https://github.com/github/copilot-plugins) | `plugins` | github-official | false | - | 2 |
-| [google-skills](../catalog/stores/google-skills.md) | [google/skills](https://github.com/google/skills) | `skills` | google-official | false | Apache-2.0 | 219 |
-| [huggingface-skills](../catalog/stores/huggingface-skills.md) | [huggingface/skills](https://github.com/huggingface/skills) | `skills` | huggingface-official | false | Apache-2.0 | 25 |
+| [google-skills](../catalog/stores/google-skills.md) | [google/skills](https://github.com/google/skills) | `skills` | google-official | false | Apache-2.0 | 221 |
+| [huggingface-skills](../catalog/stores/huggingface-skills.md) | [huggingface/skills](https://github.com/huggingface/skills) | `skills` | huggingface-official | false | Apache-2.0 | 20 |
 | [libukai-awesome-agent-skills](../catalog/stores/libukai-awesome-agent-skills.md) | [libukai/awesome-agent-skills](https://github.com/libukai/awesome-agent-skills) | `skills` | community-curated | false | - | 0 |
 | [marketingskills](../catalog/stores/marketingskills.md) | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `.` | domain | false | - | 58 |
 | [mcp-servers](../catalog/stores/mcp-servers.md) | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | `src` | anthropic-official | false | - | 7 |
@@ -51,7 +51,7 @@
 | [n-skills](../catalog/stores/n-skills.md) | [numman-ali/n-skills](https://github.com/numman-ali/n-skills) | `skills` | community-curated | false | - | 5 |
 | [planning-with-files](../catalog/stores/planning-with-files.md) | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | `skills` | reference | false | - | 6 |
 | 🏆 [plugin-mall](../catalog/stores/plugin-mall.md) | [fabioc-aloha/Alex_Skill_Mall](https://github.com/fabioc-aloha/Alex_Skill_Mall) | `plugins` | first-party | true | PolyForm-Noncommercial-1.0.0 | 359 |
-| [qdrant-skills](../catalog/stores/qdrant-skills.md) | [qdrant/skills](https://github.com/qdrant/skills) | `.` | qdrant-official | false | Apache-2.0 | 16 |
+| [qdrant-skills](../catalog/stores/qdrant-skills.md) | [qdrant/skills](https://github.com/qdrant/skills) | `.` | qdrant-official | false | Apache-2.0 | 17 |
 | [spec-kit](../catalog/stores/spec-kit.md) | [github/spec-kit](https://github.com/github/spec-kit) | `.` | github-official | false | - | 7 |
 | [styleseed](../catalog/stores/styleseed.md) | [bitjaru/styleseed](https://github.com/bitjaru/styleseed) | `engine/.claude/skills` | domain | false | MIT | 1 |
 | [vercel-agent-skills](../catalog/stores/vercel-agent-skills.md) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `skills` | vercel-official | false | - | 9 |
@@ -59,4 +59,4 @@
 | [wshobson-agents](../catalog/stores/wshobson-agents.md) | [wshobson/agents](https://github.com/wshobson/agents) | `.` | community-quality | false | - | 94 |
 
 ---
-*Generated by `scripts/render-catalog.cjs` at 2026-11-23T22:22:47.594Z*
+*Generated by `scripts/render-catalog.cjs` at 2026-11-30T23:54:04.616Z*

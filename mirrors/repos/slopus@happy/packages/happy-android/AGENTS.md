@@ -48,6 +48,10 @@ Preserve credential and push compatibility on upgrades.
   (`ComposeFab(onVoice)`); the call's bar (`CallFrame`, after Telegram-iOS's
   in-call status bar) slides down over the status bar and pushes the whole
   window, the top app bar first, down by its height, taking the top inset.
+  The slide lays the screens out again each frame but never composes them
+  again: `ProvideWindowLayout` keeps the window's height
+  (`LocalWindowInfo.containerSize`), not the shrinking root's, so the static
+  `LocalWindowLayout` stays put (`CallBarLayoutTest`).
   A full-screen dialog goes through `PageDialog` or `WindowDialog` so that it
   carries the bar.
   It ends when the app leaves the foreground or another account opens. For launch it connects to a public agent by its ID
@@ -249,9 +253,10 @@ win:
   its kind, and TalkBack hears the kind after each row's name
   (`ui/home/AccountMenu.kt`); picking one switches
   (`AppGraph.open`). Settings on the right. On a phone an agent
-  connection's avatar opens the drawer instead (Steve: the instance's
-  picture stays), with search alone on the right: the account menu and
-  Settings are the drawer's (see "Phone drawer"). The legacy home and agent
+  connection's bar starts with the drawer's ☰, then the avatar, which is
+  still the account menu and switches (Steve: the instance's picture
+  stays), with search alone on the right: Settings is the drawer's, whose
+  header is the same menu (see "Phone drawer"). The legacy home and agent
   home share one bar (`AgentTopBar`, `BarTitle`): the account's name as
   the title. While the link is on its way (iOS 7aee3a9b8, Telegram's
   title) "Waiting for network…", "Connecting…" or "Updating…" stands in
@@ -334,9 +339,10 @@ win:
   (`ui/chat/ComposeChat.kt`, iOS's LegacyComposeStart): its composer
   writes the account's new-session draft; centred between the bar and the
   composer (`ui/chat/NewWorkPanel.kt`, iOS's NewWorkPanel/NewWorkLayout),
-  at most 256 wide, sit the kind's picture (77, 0.6 of an empty state's), Session | Bot | Task (only once some computer of this account has a Happy Agent that makes a
-  bot or a task: a Happy CLI-only account has a session alone to make, so
-  no choice shows; a kind no computer makes is dimmed), the computer
+  at most 256 wide, sit the kind's picture (77, 0.6 of an empty state's), Session | Task (only once some computer of this account has a Happy Agent that makes a
+  task: a Happy CLI-only account has a session alone to make, so
+  no choice shows; Task is dimmed while no computer makes it; no Bot for
+  now, Kirill), the computer
   (always, with an Online / Offline · 3d / Happy Agent offline chip on its
   corner, "Loading computers…" until they are in), then a session's folder
   and harness, or a bot's name (a refusal said inside the field), each a
@@ -365,9 +371,9 @@ win:
   a refused or failed start says why and keeps the text; leaving before
   the computer answers stops the start and the draft stays. On a tablet
   the sidebar's New session opens the same chat as the main panel's root. An
-  agent connection's empty chat asks Task or Bot and an
-  optional name in the same place; its first send makes that kind under
-  that name (`POST /v0/tasks` or `/v0/bots`, once, the same ids on a
+  agent connection's empty chat would ask Task or Bot and an
+  optional name in the same place (a task alone for now, see "No making
+  bots"); its first send makes that kind under that name (`POST /v0/tasks` or `/v0/bots`, once, the same ids on a
   retry) and only then sends, so a refusal keeps the text and says why.
   Left unsent, the next compose opens it as it was (`AgentSession.unsentWork`).
 - **Home cards:** the legacy home's rows sit in the agent home's inset
@@ -1713,11 +1719,24 @@ change its wire behaviour on Android alone.
   (`ServerSignInState.Done.photoFailed`).
   Then the server's onboarding (`ui/gates/CloudOnboardingFlow.kt`,
   `OnboardingPlan`): desktop's walk step for step, its order, words and
-  progress bar, Back to the step before and Save and exit, but for what a
-  phone doesn't do: no server creation, profile and photo one step (the
+  progress bar, Back to the step before and Save and exit (a round ✕ in
+  the back's style, `CloudOnboardingTags.SAVE_EXIT`; Exit, `EXIT`, while a
+  step blocks), but for what a phone doesn't do: no server creation, profile and photo one step (the
   retired `avatar` and `adminBot` gates dropped), `computer` and the
   payment gates passed over, and the phone's own step Turn on
-  notifications. A joiner who walked a step ends in their Your Joy
+  notifications. Every step is raised (`CloudFrame(raised = true)`): a
+  128 scene 8 under the bar, the title and body at their gaps, the list
+  right under the body scrolling alone between it and the pinned actions,
+  faded at both; the bar and progress never hide. The AI step is desktop's
+  (`ui/gates/CloudAiProviders.kt`, CloudOnboardingProviderRows and
+  ProviderDialog): ChatGPT, Claude, xAI, Amazon Bedrock, Custom endpoint,
+  as `capabilities` offers them (Bedrock and Custom for providers.manage
+  only), each with its accounts counted from `GET /v0/cloud/providers`'
+  credentials (a custom endpoint from `/v0/config`'s providers with a
+  `protocol`), opening that provider's own bottom sheet: save line,
+  Connect with, its steps, then "<Provider> connected" with Add another
+  and Done. Continue is on once an account is or the gate is done.
+  `CloudOnboardingFixturesActivity --es ai chatgpt=2,claude=1` shows it. A joiner who walked a step ends in their Your Joy
   (`ConversationApi.joyAgentId`, the active `joy` bot), never the Chief
   of Staff. The choice, sign-in, servers, onboarding and scanner stay
   upright on a phone (`PortraitOnPhone`); a tablet turns.
@@ -3137,18 +3156,31 @@ the stack, always in the tree so the stack keeps its place). Its header is
 the open account's picture and name, which opens the account menu
 (`AccountMenuDropdown`: switch, Add, Happy Cloud); then Home, Activity
 (its unread count), Artifacts, Plugins and Pipelines where the connection
-has them (`AgentDrawerItems`), and Settings at the foot. The item for the
+has them (`AgentDrawerItems`), and Settings at the foot. Every item and the
+header's switcher is Material's 56 pill, fully round (`AgentDrawerSpec.itemShape`;
+a card's 26 on it left flat sides, Kirill: "squished"), full width, which
+the header lights as one when pressed. The item for the
 stack's root is lit; anything opened from home lights Home. A pick is the stack's new root over
 home at once (`MainPanel.drawerOpener`, the sidebar's `showRoot`), Home
 pops to home alone (`showHome`), and the drawer closes. Such a root's back
 is the drawer's ☰ (`BackOrSidebarToggle`, `DrawerButton`); system back
-goes to home. Home's bar is the account's avatar, which opens the drawer
-(`AccountAvatarButton`; Steve wants the instance's picture kept), the
+goes to home. Home's bar is the drawer's ☰ (`DrawerButton`, Steve: "it
+should also have hamburger menu"), the account's avatar, which is the
+account menu and switches as the drawer's header does
+(`AccountMenuButton`; Steve wants the instance's picture kept), the
 name and search; home lists the shared
 bot, bots and tasks alone (`AgentFeed.withoutPlaces`; projects' chats are
 found by search), as iOS's does. The drawer
-opens from that avatar, a root's ☰, and by a swipe while home or a drawer
-root is on top. The
+opens from home's ☰, a root's ☰, and by a swipe on any screen of the
+stack (Steve: "swipe should work as well on any screen"), pushed ones
+included, but Happy Cloud's onboarding, a gate. The swipe is Material's
+own drawer drag, which takes a horizontal drag that starts anywhere over
+the screen: one that starts inside the system's back-gesture inset at the
+window's edge is the system's (predictive) back, as on every Android app,
+so nothing is excluded from that gesture (no
+`systemGestureExclusion`); a scroller under the finger keeps its own
+drag. `AgentPhoneDrawerTest` swipes it open over a screen pushed on home.
+The
 tablet's sidebar is home as before, its places card in the drawer's
 order. Happy CLI accounts have no drawer.
 
@@ -3210,9 +3242,14 @@ daemon sends none, and its bots stay as they were). `agent/Bots.kt` reads it
   Placement follows `kind` alone and editing `editable` alone, never
   `isAdmin` or `systemKey` (any pair of kind and admin reads). An unknown
   kind is listed as a bot.
-- **No making bots:** on Happy Cloud, or wherever a bot carries a kind
-  (`AgentSession.makesBots`), new work is a task: no Task | Bot choice, and a
-  kept or asked-for Bot choice becomes a task (`NewWork.bots`).
+- **No making bots, anywhere, for now** (Kirill): every agent connection,
+  local Happy Agent and Happy Cloud alike (`AgentSession.makesBots` is
+  false), makes new work a task: no Task | Bot choice, and a kept or
+  asked-for Bot choice becomes a task (`NewWork.bots`). Happy Cloud refuses
+  a person's `POST /v0/bots` anyway (its admin bot makes bots). A Happy
+  account's empty chat offers Session | Task and `/new` no Session | Bot.
+  The bot-making code under them (`/v0/bots`, the spawn's bot target,
+  `BotKindHeader`, `NewWorkPanel`'s choice) stays for when it comes back.
 - **Settings:** an `editable` bot's agent page has a Bot Settings row
   (`ui/bots/BotSettingsRoute`): its picture (`PUT`/`DELETE
   /v0/bots/:id/avatar`, at once), name and multiline instructions, Save in

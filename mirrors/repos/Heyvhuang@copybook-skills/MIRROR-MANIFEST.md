@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 0 followed patterns, 43 file(s) materialized.
+Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 0 followed patterns, 61 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 43 |
+| Files         | 61 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -100,8 +100,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 39 | ✓ | [`plugins/copybook/skills/model-tips/SKILL.md`](plugins/copybook/skills/model-tips/SKILL.md) |
 | 40 | ✓ | [`plugins/copybook/skills/review-tips/SKILL.md`](plugins/copybook/skills/review-tips/SKILL.md) |
 | 41 | ✓ | [`plugins/copybook/skills/writing-tips/SKILL.md`](plugins/copybook/skills/writing-tips/SKILL.md) |
-| 42 | ✓ | [`standalone/coordinator/skills/coordinator/SKILL.md`](standalone/coordinator/skills/coordinator/SKILL.md) |
-| 43 | ✓ | [`standalone/coordinator/skills/parallel-goal-fleet/SKILL.md`](standalone/coordinator/skills/parallel-goal-fleet/SKILL.md) |
+| 42 | ✓ | [`plugins/skills/skills/find-root-cause/example.md`](plugins/skills/skills/find-root-cause/example.md) |
+| 43 | ✓ | [`plugins/skills/skills/find-root-cause/SKILL.md`](plugins/skills/skills/find-root-cause/SKILL.md) |
+| 44 | ✓ | [`plugins/skills/skills/optimize-react/example.md`](plugins/skills/skills/optimize-react/example.md) |
+| 45 | ✓ | [`plugins/skills/skills/optimize-react/SKILL.md`](plugins/skills/skills/optimize-react/SKILL.md) |
+| 46 | ✓ | [`plugins/skills/skills/polish-video-motion/example.md`](plugins/skills/skills/polish-video-motion/example.md) |
+| 47 | ✓ | [`plugins/skills/skills/polish-video-motion/SKILL.md`](plugins/skills/skills/polish-video-motion/SKILL.md) |
+| 48 | ✓ | [`plugins/skills/skills/review-my-changes/example.md`](plugins/skills/skills/review-my-changes/example.md) |
+| 49 | ✓ | [`plugins/skills/skills/review-my-changes/SKILL.md`](plugins/skills/skills/review-my-changes/SKILL.md) |
+| 50 | ✓ | [`plugins/skills/skills/ship-web-video/example.md`](plugins/skills/skills/ship-web-video/example.md) |
+| 51 | ✓ | [`plugins/skills/skills/ship-web-video/SKILL.md`](plugins/skills/skills/ship-web-video/SKILL.md) |
+| 52 | ✓ | [`plugins/skills/skills/test-in-browser/example.md`](plugins/skills/skills/test-in-browser/example.md) |
+| 53 | ✓ | [`plugins/skills/skills/test-in-browser/SKILL.md`](plugins/skills/skills/test-in-browser/SKILL.md) |
+| 54 | ✓ | [`plugins/skills/skills/test-ui-worst-case/example.md`](plugins/skills/skills/test-ui-worst-case/example.md) |
+| 55 | ✓ | [`plugins/skills/skills/test-ui-worst-case/SKILL.md`](plugins/skills/skills/test-ui-worst-case/SKILL.md) |
+| 56 | ✓ | [`plugins/skills/skills/verify-work-done/example.md`](plugins/skills/skills/verify-work-done/example.md) |
+| 57 | ✓ | [`plugins/skills/skills/verify-work-done/SKILL.md`](plugins/skills/skills/verify-work-done/SKILL.md) |
+| 58 | ✓ | [`plugins/skills/skills/write-video-brief/example.md`](plugins/skills/skills/write-video-brief/example.md) |
+| 59 | ✓ | [`plugins/skills/skills/write-video-brief/SKILL.md`](plugins/skills/skills/write-video-brief/SKILL.md) |
+| 60 | ✓ | [`standalone/coordinator/skills/coordinator/SKILL.md`](standalone/coordinator/skills/coordinator/SKILL.md) |
+| 61 | ✓ | [`standalone/coordinator/skills/parallel-goal-fleet/SKILL.md`](standalone/coordinator/skills/parallel-goal-fleet/SKILL.md) |
 
 ---
 

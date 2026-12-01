@@ -14,7 +14,7 @@ Match basis to contribution:
 - protective guidance needs the hazard, applicability, safer action, and override evidence; and
 - other guidance needs the situation, action, benefit, and evidence favoring it.
 
-Unless the requester prescribes the wording itself, an account of what went wrong or what is wanted, whether the requester's own, a report they supply, or a finding drawn from either, is basis for the behavior it asks for, not for the words or reach it arrives in: it describes the cases in front of its writer, in that writer's terms, so a point that copies it decides only those cases. The same cause can act on paths the account never saw, so find every path in the source whose reader can meet it, and write the point at the width of every case sharing the cause on all of them, in terms the child agent can resolve; before keeping it, test it from each such path on a case unlike the account's in what the point covers.
+A request, report, or finding may describe only the cases that prompted it. Find every source path where the reader can face the same underlying decision. Within the authorized outcome, cover every case governed by that decision and express the contribution in terms the child agent can resolve; report each path outside it as uncovered. Before keeping it, test it from each affected path with a case that differs from the supplied cases in what the contribution governs.
 
 When it applies, read [[guide:using-an-example]] before an example is used.
 

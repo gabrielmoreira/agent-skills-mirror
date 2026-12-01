@@ -222,7 +222,8 @@ pasted.
 ### 5. Check the zone is unused
 
 The route `*.example.com/*` sends **every** host under the zone to the Worker. Ask the person whether anything else
-runs on the zone. If something does, use another zone, or add a route for that host with no Worker in the dashboard
+runs on the zone. If something does, give the artifacts a label suffix instead ([Other services on the
+zone](#other-services-on-the-zone)), use another zone, or add a route for that host with no Worker in the dashboard
 (**Workers Routes**); the most specific route wins. Seen on 2026-11-22: the zone was unused.
 
 ### 6. First deploy
@@ -443,6 +444,41 @@ domain, OA_CONTENT_SAME_SITE=true allows it …` means the variable is missing f
 means `OA_APP_ORIGIN` does not match it exactly. A certificate error on the app: the Custom Domain was not added
 (`wrangler deploy` adds it from `routes`).
 
+## Other services on the zone
+
+When the zone also serves other things (a blog on a Custom Domain, a site on its own DNS record), the route
+`*.example.com/*` takes their requests too, and the Worker answers them with a 421. Each such name then needs a route
+with no Worker, and one added later breaks until it gets one. Instead, end every artifact's name with a fixed suffix
+and route only those names:
+
+```jsonc
+"routes": [{ "pattern": "*-oa.example.com/*", "zone_name": "example.com" }],
+"vars": {
+  "OA_APP_ORIGIN": "https://open-artifact.<your-subdomain>.workers.dev",
+  "OA_CONTENT_ORIGIN": "https://{id}-oa.example.com"
+}
+```
+
+- Artifacts are served at `art-<id>-oa.example.com`, page artifacts' pages at `art-<id>--<24 characters>-oa.example.com`.
+  Both are one level under the zone, so Universal SSL covers them, as it does `{id}.example.com`.
+- The suffix is a dash, then letters and digits (`-oa`, `-art`, `-oa-2`), at most 8 characters: a page host's label
+  already has 55 of the 63 a DNS label may hold. A longer one is refused at start.
+- The `AAAA * 100::` record of step 8 is still needed: a DNS wildcard stands for whole labels. Names with records of
+  their own keep them, and only names ending in `-oa.example.com` reach the Worker.
+- The route's `*` matches any characters, dots included, so a deeper name such as `x.y-oa.example.com` also reaches the
+  Worker; it answers a 421, as for any name that is not the app's or an artifact's.
+- Page artifacts' inner shell allows framing `https://*.example.com` (a CSP `*` may not share a label with other
+  characters). The inner shell is the site's own code, and the app refuses to be framed anywhere.
+- With [One domain for both](#one-domain-for-both), the app's Custom Domain `app.example.com` no longer matches the
+  route, so the Custom Domain answers it directly.
+
+**Not run on a real zone.** From Cloudflare's "Routes" page (read 2026-11-30): a route's host name may begin with `*`,
+which "matches zero or more of any character"; its examples are `*example.com` and `*.example.com`, so a pattern such
+as `*-oa.example.com` is taken from that rule, not seen. On the Node host in Chrome (`e2e/host-content-suffix.test.mjs`,
+`http://{id}-oa.content.localhost:<port>`), an uploaded page artifact runs.
+
+**Check**, once deployed: an artifact opens from the app, and another service on the zone answers as before.
+
 ## Link tokens on Cloudflare
 
 A Worker has no command line next to its catalog, so `open-artifact-host link-token` is an API on the app origin,
@@ -515,7 +551,8 @@ A `page` artifact (a free HTML page an agent wrote, [Page](types/page.md)) runs 
 Object, next to its files and database.
 
 - **Routes and DNS need nothing new.** A page host is one more name under the content origin's wildcard: the route
-  `*.example.com/*` sends it to the Worker, the `AAAA * 100::` record of step 8 resolves it, and Universal SSL covers
+  `*.example.com/*` (or `*-oa.example.com/*`, [Other services on the zone](#other-services-on-the-zone)) sends it to
+  the Worker, the `AAAA * 100::` record of step 8 resolves it, and Universal SSL covers
   it (it is one level under the zone). With a deeper content origin (`{id}.content.example.com`), page hosts are as
   deep, and need the same paid certificate.
 - The Worker sends a page host to the artifact's object with no cookie, and the object checks the part after `--`

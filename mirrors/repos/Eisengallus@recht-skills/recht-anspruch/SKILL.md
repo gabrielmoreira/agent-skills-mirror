@@ -1,6 +1,6 @@
 ---
 name: recht-anspruch
-version: 0.0.1
+version: 0.0.2
 description: >
   Das Prüfprogramm juristischer Texte im deutschen Zivilrecht prüfen: Arbeitet ein Gutachten
   oder Schriftsatz die in Betracht kommenden Anspruchskategorien vollständig und in tragfähiger

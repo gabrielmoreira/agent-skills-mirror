@@ -1,7 +1,7 @@
 ---
 name: feature-design
 description: Use when the user has a rough idea for a feature, product change, or new capability and wants to brainstorm, shape, design, or spec it before building, such as "I'm thinking of adding…", "how should we approach…", "help me design…", or "write a spec for…".
-compatibility: Needs the domain-driven-design, ux-brainstorm, test-driven-development, and create-issues skills from the same plugin. Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff.
 ---
 
 # Feature design
@@ -74,9 +74,9 @@ Each question:
 - an example with realistic data ("Ana offers her Friday shift; Ben sees…"), often enough by itself;
 - a diagram for flows, states, or how parts relate (Mermaid when the harness renders it, otherwise ASCII);
 - side-by-side mockups in the question tool's option previews, when it has them;
-- a small interactive HTML prototype when the choice is about feel or a multi-step flow, rendered inline when the harness can and opened in the browser otherwise. When the whole question is what a screen should look like, hand that part to the ux-brainstorm skill.
+- a small interactive HTML prototype when the choice is about feel or a multi-step flow, rendered inline when the harness can and opened in the browser otherwise. When the whole question is what a screen should look like, brainstorm that screen's UX with prototypes the user picks from, then carry its pick back here.
 
-**Sharpen the glossary.** Settle the words that come up per the domain-driven-design skill's [language rules](../domain-driven-design/references/language.md); its questions join this round.
+**Sharpen the glossary.** Settle the shared language as words come up: what to call each concept and what each term means, one meaning per term. Those questions join this round.
 
 After each round, record the answers as numbered decisions. When the third round is answered, or no remaining question would change the spec, turn every question still open into an assumption, using the option you would have recommended.
 
@@ -84,7 +84,7 @@ Done when every ranked question has a numbered decision or an assumption.
 
 ## 4. Design
 
-Make every technical decision: architecture, data, interfaces, libraries, rollout. Run the domain-driven-design skill's Architecture part first; the boundaries, architecture, and aggregates it hands back are technical decisions, and its ADRs and context map are linked from the spec. Shape each one from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
+Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first: module, service, or bounded-context boundaries, how the parts integrate, and aggregate size, recorded in a context map and ADRs that the spec links. Shape each one from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
 
 Done when each technical decision names the numbered decision or constraint that calls for it.
 
@@ -92,8 +92,8 @@ Done when each technical decision names the numbered decision or constraint that
 
 Write everything into the repository, so the next session and the next feature design start from files. Formats are in [references/formats.md](references/formats.md); where the project already keeps a glossary, ADRs, or specs, its location and format win.
 
-- **ADRs**, in `docs/adr/`: one per non-trivial decision, product or technical, that domain-driven-design hasn't already recorded. When a decision replaces an earlier ADR, mark the old one superseded and link both ways, so the ADRs agree with each other.
-- **Glossary and context map**: domain-driven-design keeps them as terms and boundaries settle; check they hold every one agreed here.
+- **ADRs**, in `docs/adr/`: one per non-trivial decision, product or technical, not already recorded. When a decision replaces an earlier ADR, mark the old one superseded and link both ways, so the ADRs agree with each other.
+- **Glossary and context map**: check they hold every term and boundary agreed here.
 - **Existing docs**: update every page under `docs/` whose description the feature makes wrong.
 - **Spec**, in `docs/specs/<slug>.md`: the numbered decisions, the assumptions, the design with a link to each ADR, the acceptance checks, and the slices in implementation order, each with its own checks and what it depends on.
 

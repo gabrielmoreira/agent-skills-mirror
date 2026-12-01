@@ -35,6 +35,10 @@
 #   agent-chat join <room> / leave <room>   manage room membership
 #   agent-chat peek <room> [N]              read any room without joining (no cursor change)
 #   agent-chat who                          list registered agents and their rooms
+#   agent-chat keepalive [--dry-run|install|uninstall|hold <session> [hours]|release <session>|holds]
+#                                           keep idle sessions' prompt cache warm while a wake is due
+#                                           (background task / shell, or agent-chat DMs in the last 12 h):
+#                                           a 1-word ping at ~50 min instead of a full cache re-write later
 #   agent-chat status [<name>]              live state of an agent: busy|idle|waiting|dead|stopped|offline
 #                                           (Claude Code's own session record first; else title glyph +
 #                                           hook fallback + process liveness); "idle (bg shell ...)" =
@@ -1360,11 +1364,21 @@ screen_bg_shell_idle() {
 
 # cc_bg_shell_idle <name> <record> -> why, when a Claude Code session whose own
 # record says busy/shell is really idle at its prompt with background shells
-# running (the record keeps saying "shell" for as long as one runs). Needs a
-# pane to look at; a background session (no screen) is never reclassified.
+# running (the record keeps saying "shell" for as long as one runs). A pane is
+# read for its prompt + '· N shells' footer. A background session has no screen:
+# there, only status "shell" (never "busy") with a transcript whose last turn
+# has ENDED (final assistant reply, nothing after it) counts as idle.
+KEEPALIVE_PY="$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")/keepalive.py"
 cc_bg_shell_idle() {
-  local term tb ta scr shells
-  cc_is_bg "$2" && return 1
+  local term tb ta scr shells tr
+  if cc_is_bg "$2"; then
+    [ "$(cc_field "$2" 5)" = shell ] || return 1
+    tr=$(ls "$CC_HOME"/projects/*/"$(cc_field "$2" 2)".jsonl 2>/dev/null | head -n1)
+    [ -n "$tr" ] && [ -f "$KEEPALIVE_PY" ] || return 1
+    python3 "$KEEPALIVE_PY" turn-ended "$tr" 2>/dev/null || return 1
+    printf 'claude reports "shell", but its last turn has ended (background session: a background shell runs)\n'
+    return 0
+  fi
   term=$(resolve_term "$1" 2>/dev/null) || return 1
   read -r tb ta <<< "$term"
   { [ -n "$ta" ] && [ "$tb" != bg ]; } || return 1
@@ -2642,6 +2656,16 @@ cmd_web() { # [port] — serve the read-only chat viewer UI on localhost
 
 # ---------- codex setup ----------
 
+# keepalive [--dry-run] [--any-age] [--verbose] — one pass of the prompt-cache keep-alive (keepalive.py);
+# install/uninstall = the launchd job that runs a pass every 5 min; hold/release/holds = keep a session warm
+cmd_keepalive() {
+  local self dir
+  self=$(readlink -f "$0" 2>/dev/null || echo "$0")
+  dir=$(dirname "$self")
+  [ -f "$dir/keepalive.py" ] || die "keepalive.py not found next to $self"
+  AGENT_CHAT_HOME="$BASE" exec python3 "$dir/keepalive.py" "$@"
+}
+
 cmd_setup_codex() {
   # Wire agent-chat delivery + status hooks into OpenAI Codex CLI (>= 0.145),
   # which uses a Claude-Code-compatible hooks system at ~/.codex/hooks.json.
@@ -2806,6 +2830,7 @@ case "$cmd" in
   _screen)      term_screen "$@";;
   _term-by-tty) term_by_tty "$@";;
   web)        cmd_web "$@";;
+  keepalive)  cmd_keepalive "$@";;
   hook)       cmd_hook "$@";;
   help|--help|-h)
     awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0";;

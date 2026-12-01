@@ -26,7 +26,7 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
   - `support` — bundles `dist/server/support.js` (`.dc.html` runtime)
   - `editors` — runs Vite builds for all 8 editors in `packages/*-editor` (each in its own process)
   - `types` — copies `dist/server/` into every `artifact-types/<type>/scripts/`
-  - `shell` — builds `dist/daemon/shell/` and `dist/daemon/home/`
+  - `shell` — builds `dist/daemon/shell/` and `dist/daemon/home/` (the home page and, in `home/library/`, the library page MCP Apps views frame)
   - `frame` — builds `dist/daemon/frame-host/`; its `client/` holds `runtime.js`, `shell.js` and `imports.js`, plus `sample.js`, `mcp.js` and `mcp-shell.js`, which a page loads only on its first `use("sample")` or `use("mcp")`
   - `dsh` — builds `plugins/dsh/` (`lib/`, the vendored daemon in `vendor/`, and the launcher `scripts/open-artifact.mjs` that makes the folder a runtime folder); `lib/client.js` bundles the library page from `packages/library-page`, with React left to DSH's loader
   - `sea` — the single executable `dist/sea/open-artifact-<platform>-<arch>` for this platform (`scripts/build-sea.mjs`; `--node <file>` or `OPEN_ARTIFACT_SEA_NODE` picks the Node to embed, an official build of Node 25.5+). Never part of the full build; needs `npm run build` and `node scripts/build-skill.mjs` first.
@@ -59,8 +59,8 @@ folder, and `e2e/run.mjs` does the same for the suites: a test that makes an art
 writes into the real `~/OpenArtifact`. Running one test file by hand, pass the same flag
 (`node --import ./scripts/test-env.mjs --test <file>`), or use `packages/daemon/test/helpers.ts`, which sets it too.
 
-The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 22.18 and
-Node 24 (the oldest `engines` allows, and the release workflows' version) for every pull request and every push to
+The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the
+release workflows' version) for every pull request and every push to
 `main`. It does not run the E2E suites, which need Chrome; run those yourself for the types a change touches.
 
 E2E tests copy built `artifact-types/` folders into isolated temporary directories outside the repo and drive them with Node's WebSocket client over Chrome DevTools Protocol (see `e2e/README.md`).

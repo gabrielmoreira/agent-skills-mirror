@@ -80,6 +80,25 @@ class ScriptsTest(unittest.TestCase):
         ctx = self.collect()
         self.assertEqual((ctx["history"], ctx["passes"]), ("0", "bugs security standards"))
 
+    def test_standards_runs_at_thorough_without_rules_files(self):
+        self.git("checkout", "-q", "main")
+        self.git("rm", "-q", "CLAUDE.md", "REVIEW.md")
+        self.commit("No rules")
+        self.git("checkout", "-q", "-B", "feat")
+        self.write("src/mul.py", "def mul(a, b):\n    return a * b\n")
+        self.commit("Add mul")
+        self.assertEqual(self.collect("--strictness", "balanced")["passes"], "bugs security")
+        self.assertEqual(self.collect("--strictness", "thorough")["passes"], "bugs security standards")
+
+    def test_contributing_guides_are_rules_files(self):
+        self.git("checkout", "-q", "main")
+        self.write("CONTRIBUTING.md", "- Name tests after the behavior.\n")
+        self.commit("Contributing guide")
+        self.git("checkout", "-q", "-B", "feat")
+        self.write("src/mul.py", "def mul(a, b):\n    return a * b\n")
+        self.commit("Add mul")
+        self.assertEqual(self.collect()["rules"], "CLAUDE.md REVIEW.md CONTRIBUTING.md")
+
     def test_uncommitted_work_is_a_stable_snapshot(self):
         self.write("src/calc.py", "def add(a, b):\n    return b + a\n")
         self.write("src/new.py", "X = 1\n")
@@ -139,11 +158,12 @@ class ScriptsTest(unittest.TestCase):
         self.commit("Subtract instead")
         return Path(self.collect("--strictness", strictness)["work_dir"])
 
-    def rank(self, verdicts, strictness="balanced", work=None):
+    def rank(self, verdicts, strictness="balanced", work=None, passes=()):
         work = work or self.review(strictness)
         (work / "verdicts-1.json").write_text(json.dumps(verdicts))
         out = self.repo / "review-findings.json"
-        proc = self.run_script(RANK, str(work), "--engine", "general finder", "--out", str(out))
+        extra = ["--passes", " ".join(passes)] if passes else []
+        proc = self.run_script(RANK, str(work), "--engine", "general finder", *extra, "--out", str(out))
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return proc.stdout.splitlines(), json.loads(out.read_text())
 
@@ -157,8 +177,28 @@ class ScriptsTest(unittest.TestCase):
                                 {"verdict": "dropped", "path": "x", "start_line": 1, "end_line": 1, "why": "nit"}])
         self.assertEqual([f["id"] + f["severity"] for f in doc["findings"]], ["F1Critical", "F2Important"])
         self.assertEqual(doc["questions"][0]["id"], "Q1")
-        self.assertEqual(lines[1], "src/calc.py:L2: Critical Critical problem. Add.")
-        self.assertEqual(lines[-1].split(" · ", 1)[1], "1 Critical: fix before merge · 1 Important: fix before proceeding")
+        self.assertEqual(lines[1:3], ["## Correctness", "src/calc.py:L2: Critical Critical problem. Add."])
+        self.assertEqual(lines[-3:-1], ["## Questions", "q: src/calc.py:L1: Why?"])
+
+    def test_rank_reports_each_axis_apart(self):
+        spec = self.verdict("Critical", line=1, **{"pass": "spec"})
+        smell = self.verdict("Minor", **{"pass": "standards", "problem": "Possible Feature Envy: `add` reads `b`."})
+        lines, doc = self.rank([self.verdict("Important"), spec, smell], strictness="thorough",
+                               passes=("bugs", "security", "standards"))
+        self.assertEqual([f["pass"] for f in doc["findings"]], ["spec", "bugs", "standards"])
+        self.assertEqual(lines[1:7], ["## Correctness", "src/calc.py:L2: Important Important problem.",
+                                      "## Standards", "src/calc.py:L2: Minor Possible Feature Envy: `add` reads `b`.",
+                                      "## Spec", "src/calc.py:L1: Critical Critical problem."])
+        self.assertEqual(lines[-1].split(" · ", 1)[1],
+                         "Correctness 1, worst Important: fix before proceeding · Standards 1, worst Minor: note for later"
+                         " · Spec 1, worst Critical: fix before merge")
+
+    def test_rank_names_the_axes_it_did_not_review(self):
+        lines, _ = self.rank([self.verdict("Critical")], passes=("bugs", "security"))
+        self.assertEqual(lines[3:7], ["## Standards", "Not reviewed: no rules files.", "## Spec", "Not reviewed: no stated intent."])
+        self.assertTrue(lines[-1].endswith(" · Standards not reviewed · Spec not reviewed"))
+        lines, _ = self.rank([], passes=("bugs", "security", "standards"))
+        self.assertTrue(lines[0].endswith("is empty. Not reviewed: Spec (no stated intent)."))
 
     def test_rank_applies_strictness(self):
         question = {"verdict": "question", "path": "src/calc.py", "start_line": 1, "end_line": 1, "question": "Why?"}

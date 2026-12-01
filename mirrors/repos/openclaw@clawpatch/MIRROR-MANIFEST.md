@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/clawpatch` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
+Mirror of `openclaw/clawpatch` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/clawpatch` — 26 default patterns, 0 followed patterns, 4 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 4 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,10 +59,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/skills/crabbox/SKILL.md`](.agents/skills/crabbox/SKILL.md) |
-| 2 | ✓ | [`.agents/skills/release-clawpatch/agents/openai.yaml`](.agents/skills/release-clawpatch/agents/openai.yaml) |
-| 3 | ✓ | [`.agents/skills/release-clawpatch/SKILL.md`](.agents/skills/release-clawpatch/SKILL.md) |
-| 4 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 1 | ✓ | [`.agents/skills/AGENTS.md`](.agents/skills/AGENTS.md) |
+| 2 | ✓ | [`.agents/skills/CLAUDE.md`](.agents/skills/CLAUDE.md) |
+| 3 | ✓ | [`.agents/skills/release-clawpatch/agents/openai.yaml`](.agents/skills/release-clawpatch/agents/openai.yaml) |
+| 4 | ✓ | [`.agents/skills/release-clawpatch/SKILL.md`](.agents/skills/release-clawpatch/SKILL.md) |
+| 5 | ✓ | [`AGENTS.md`](AGENTS.md) |
 
 ---
 

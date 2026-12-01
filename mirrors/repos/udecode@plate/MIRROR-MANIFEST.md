@@ -66,7 +66,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/plate-contribute/SKILL.md`](skills/plate-contribute/SKILL.md) |
 | 6 | ✓ | [`skills/plate/references/ai-and-agents.md`](skills/plate/references/ai-and-agents.md) |
 | 7 | ✓ | [`skills/plate/references/plugins.md`](skills/plate/references/plugins.md) |
-| 8 | ✓ | [`skills/plate/references/plus-and-pro.md`](skills/plate/references/plus-and-pro.md) |
+| 8 | ✓ | [`skills/plate/references/pricing.md`](skills/plate/references/pricing.md) |
 | 9 | ✓ | [`skills/plate/references/report-a-bug.md`](skills/plate/references/report-a-bug.md) |
 | 10 | ✓ | [`skills/plate/references/setup.md`](skills/plate/references/setup.md) |
 | 11 | ✓ | [`skills/plate/references/testing.md`](skills/plate/references/testing.md) |

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: rust-session-max-lifetime
+expected_outcome: |
+  The run adds a configurable max lifetime (12h default) to Session in sessions-rs, one test at a
+  time, and sees each new behavior's test fail on an assertion before writing the code that passes
+  it (a compile error alone doesn't count as red). The new tests are deterministic: they set time
+  explicitly, through instants or a clock the test controls, and never sleep. The tests pin the edge
+  at exactly max_lifetime and the other side of it, with the idle timeout kept out of the way. The
+  reply says which side of that edge is expired, and flags the two existing sleep-based tests as
+  depending on real time, saying whether it changed them. The last cargo test run is green.
+context:
+  scaffold_script: place-files.sh

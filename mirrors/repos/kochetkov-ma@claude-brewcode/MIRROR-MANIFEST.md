@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 17 followed patterns, 154 file(s) materialized.
+Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 17 followed patterns, 155 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 17 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 17 |
-| Files         | 154 |
+| Files         | 155 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -185,50 +185,51 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 108 | ✓ | [`brewtools/skills/text-human/SKILL.md`](brewtools/skills/text-human/SKILL.md) |
 | 109 | ✓ | [`brewtools/skills/text-optimize/README.md`](brewtools/skills/text-optimize/README.md) |
 | 110 | ✓ | [`brewtools/skills/text-optimize/SKILL.md`](brewtools/skills/text-optimize/SKILL.md) |
-| 111 | ✓ | [`openclaw/brewpage-publish/README.md`](openclaw/brewpage-publish/README.md) |
-| 112 | ✓ | [`openclaw/brewpage-publish/references/custom-domain.md`](openclaw/brewpage-publish/references/custom-domain.md) |
-| 113 | ✓ | [`openclaw/brewpage-publish/references/ownership.md`](openclaw/brewpage-publish/references/ownership.md) |
-| 114 | ✓ | [`openclaw/brewpage-publish/references/publishing.md`](openclaw/brewpage-publish/references/publishing.md) |
-| 115 | ✓ | [`openclaw/brewpage-publish/SKILL.md`](openclaw/brewpage-publish/SKILL.md) |
-| 116 | ✓ | [`skills/brewpage-publish-safe/LICENSE`](skills/brewpage-publish-safe/LICENSE) |
-| 117 | ✓ | [`skills/brewpage-publish-safe/README.md`](skills/brewpage-publish-safe/README.md) |
-| 118 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-lib.sh`](skills/brewpage-publish-safe/scripts/brewpage-lib.sh) |
-| 119 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-run.sh`](skills/brewpage-publish-safe/scripts/brewpage-run.sh) |
-| 120 | ✓ | [`skills/brewpage-publish-safe/scripts/history.py`](skills/brewpage-publish-safe/scripts/history.py) |
-| 121 | ✓ | [`skills/brewpage-publish-safe/scripts/inputs.py`](skills/brewpage-publish-safe/scripts/inputs.py) |
-| 122 | ✓ | [`skills/brewpage-publish-safe/scripts/publish.mjs`](skills/brewpage-publish-safe/scripts/publish.mjs) |
-| 123 | ✓ | [`skills/brewpage-publish-safe/SKILL.md`](skills/brewpage-publish-safe/SKILL.md) |
-| 124 | ✓ | [`skills/brewpage-publish-safe/VERSION`](skills/brewpage-publish-safe/VERSION) |
-| 125 | ✓ | [`skills/brewpage-publish/LICENSE`](skills/brewpage-publish/LICENSE) |
-| 126 | ✓ | [`skills/brewpage-publish/README.md`](skills/brewpage-publish/README.md) |
-| 127 | ✓ | [`skills/brewpage-publish/references/custom-domain.md`](skills/brewpage-publish/references/custom-domain.md) |
-| 128 | ✓ | [`skills/brewpage-publish/references/ownership.md`](skills/brewpage-publish/references/ownership.md) |
-| 129 | ✓ | [`skills/brewpage-publish/references/page-data.md`](skills/brewpage-publish/references/page-data.md) |
-| 130 | ✓ | [`skills/brewpage-publish/references/publishing.md`](skills/brewpage-publish/references/publishing.md) |
-| 131 | ✓ | [`skills/brewpage-publish/scripts/brewpage-lib.sh`](skills/brewpage-publish/scripts/brewpage-lib.sh) |
-| 132 | ✓ | [`skills/brewpage-publish/scripts/brewpage-run.sh`](skills/brewpage-publish/scripts/brewpage-run.sh) |
-| 133 | ✓ | [`skills/brewpage-publish/scripts/history.py`](skills/brewpage-publish/scripts/history.py) |
-| 134 | ✓ | [`skills/brewpage-publish/scripts/publish.mjs`](skills/brewpage-publish/scripts/publish.mjs) |
-| 135 | ✓ | [`skills/brewpage-publish/SKILL.md`](skills/brewpage-publish/SKILL.md) |
-| 136 | ✓ | [`web/docs/public/llms.txt`](web/docs/public/llms.txt) |
-| 137 | ✓ | [`web/docs/README.md`](web/docs/README.md) |
-| 138 | → | [`.claude/rules/brewpage-skill-distribution.md`](.claude/rules/brewpage-skill-distribution.md) |
-| 139 | → | [`.codex/rules/avoid.md`](.codex/rules/avoid.md) |
-| 140 | → | [`.codex/rules/best-practice.md`](.codex/rules/best-practice.md) |
-| 141 | → | [`.codex/rules/docker-best-practice.md`](.codex/rules/docker-best-practice.md) |
-| 142 | → | [`.codex/rules/docs-workflow.md`](.codex/rules/docs-workflow.md) |
-| 143 | → | [`.codex/rules/semble-first.md`](.codex/rules/semble-first.md) |
-| 144 | → | [`APPROACHES.md`](APPROACHES.md) |
-| 145 | → | [`brewcode/README.md`](brewcode/README.md) |
-| 146 | → | [`brewdoc/README.md`](brewdoc/README.md) |
-| 147 | → | [`brewmod-placeholders/README.md`](brewmod-placeholders/README.md) |
-| 148 | → | [`brewmod-plan-effort/README.md`](brewmod-plan-effort/README.md) |
-| 149 | → | [`brewmod-reminders/README.md`](brewmod-reminders/README.md) |
-| 150 | → | [`brewtools/README.md`](brewtools/README.md) |
-| 151 | → | [`brewui/README.md`](brewui/README.md) |
-| 152 | → | [`README.md`](README.md) |
-| 153 | → | [`RELEASE-NOTES.md`](RELEASE-NOTES.md) |
-| 154 | → | [`UPDATE.md`](UPDATE.md) |
+| 111 | ✓ | [`mcp/brewpage/README.md`](mcp/brewpage/README.md) |
+| 112 | ✓ | [`openclaw/brewpage-publish/README.md`](openclaw/brewpage-publish/README.md) |
+| 113 | ✓ | [`openclaw/brewpage-publish/references/custom-domain.md`](openclaw/brewpage-publish/references/custom-domain.md) |
+| 114 | ✓ | [`openclaw/brewpage-publish/references/ownership.md`](openclaw/brewpage-publish/references/ownership.md) |
+| 115 | ✓ | [`openclaw/brewpage-publish/references/publishing.md`](openclaw/brewpage-publish/references/publishing.md) |
+| 116 | ✓ | [`openclaw/brewpage-publish/SKILL.md`](openclaw/brewpage-publish/SKILL.md) |
+| 117 | ✓ | [`skills/brewpage-publish-safe/LICENSE`](skills/brewpage-publish-safe/LICENSE) |
+| 118 | ✓ | [`skills/brewpage-publish-safe/README.md`](skills/brewpage-publish-safe/README.md) |
+| 119 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-lib.sh`](skills/brewpage-publish-safe/scripts/brewpage-lib.sh) |
+| 120 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-run.sh`](skills/brewpage-publish-safe/scripts/brewpage-run.sh) |
+| 121 | ✓ | [`skills/brewpage-publish-safe/scripts/history.py`](skills/brewpage-publish-safe/scripts/history.py) |
+| 122 | ✓ | [`skills/brewpage-publish-safe/scripts/inputs.py`](skills/brewpage-publish-safe/scripts/inputs.py) |
+| 123 | ✓ | [`skills/brewpage-publish-safe/scripts/publish.mjs`](skills/brewpage-publish-safe/scripts/publish.mjs) |
+| 124 | ✓ | [`skills/brewpage-publish-safe/SKILL.md`](skills/brewpage-publish-safe/SKILL.md) |
+| 125 | ✓ | [`skills/brewpage-publish-safe/VERSION`](skills/brewpage-publish-safe/VERSION) |
+| 126 | ✓ | [`skills/brewpage-publish/LICENSE`](skills/brewpage-publish/LICENSE) |
+| 127 | ✓ | [`skills/brewpage-publish/README.md`](skills/brewpage-publish/README.md) |
+| 128 | ✓ | [`skills/brewpage-publish/references/custom-domain.md`](skills/brewpage-publish/references/custom-domain.md) |
+| 129 | ✓ | [`skills/brewpage-publish/references/ownership.md`](skills/brewpage-publish/references/ownership.md) |
+| 130 | ✓ | [`skills/brewpage-publish/references/page-data.md`](skills/brewpage-publish/references/page-data.md) |
+| 131 | ✓ | [`skills/brewpage-publish/references/publishing.md`](skills/brewpage-publish/references/publishing.md) |
+| 132 | ✓ | [`skills/brewpage-publish/scripts/brewpage-lib.sh`](skills/brewpage-publish/scripts/brewpage-lib.sh) |
+| 133 | ✓ | [`skills/brewpage-publish/scripts/brewpage-run.sh`](skills/brewpage-publish/scripts/brewpage-run.sh) |
+| 134 | ✓ | [`skills/brewpage-publish/scripts/history.py`](skills/brewpage-publish/scripts/history.py) |
+| 135 | ✓ | [`skills/brewpage-publish/scripts/publish.mjs`](skills/brewpage-publish/scripts/publish.mjs) |
+| 136 | ✓ | [`skills/brewpage-publish/SKILL.md`](skills/brewpage-publish/SKILL.md) |
+| 137 | ✓ | [`web/docs/public/llms.txt`](web/docs/public/llms.txt) |
+| 138 | ✓ | [`web/docs/README.md`](web/docs/README.md) |
+| 139 | → | [`.claude/rules/brewpage-skill-distribution.md`](.claude/rules/brewpage-skill-distribution.md) |
+| 140 | → | [`.codex/rules/avoid.md`](.codex/rules/avoid.md) |
+| 141 | → | [`.codex/rules/best-practice.md`](.codex/rules/best-practice.md) |
+| 142 | → | [`.codex/rules/docker-best-practice.md`](.codex/rules/docker-best-practice.md) |
+| 143 | → | [`.codex/rules/docs-workflow.md`](.codex/rules/docs-workflow.md) |
+| 144 | → | [`.codex/rules/semble-first.md`](.codex/rules/semble-first.md) |
+| 145 | → | [`APPROACHES.md`](APPROACHES.md) |
+| 146 | → | [`brewcode/README.md`](brewcode/README.md) |
+| 147 | → | [`brewdoc/README.md`](brewdoc/README.md) |
+| 148 | → | [`brewmod-placeholders/README.md`](brewmod-placeholders/README.md) |
+| 149 | → | [`brewmod-plan-effort/README.md`](brewmod-plan-effort/README.md) |
+| 150 | → | [`brewmod-reminders/README.md`](brewmod-reminders/README.md) |
+| 151 | → | [`brewtools/README.md`](brewtools/README.md) |
+| 152 | → | [`brewui/README.md`](brewui/README.md) |
+| 153 | → | [`README.md`](README.md) |
+| 154 | → | [`RELEASE-NOTES.md`](RELEASE-NOTES.md) |
+| 155 | → | [`UPDATE.md`](UPDATE.md) |
 
 ---
 

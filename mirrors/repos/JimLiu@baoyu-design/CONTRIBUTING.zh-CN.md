@@ -34,7 +34,7 @@ npm run check
 - 一个 PR 只做一件事，关联它要修的 issue。
 - 先说用的人或 Agent 会看到什么变化，再说改了什么。
 - 列出你跑了哪些命令、结果是什么。看得见的改动附截图；修 bug 的附修之前和修之后各一张。
-- Check 工作流会在每个 PR 上、在 Node 22.18 和 Node 24 上构建并跑 `npm run check`。第一次提 PR 时，要等维护者批准后才会开始跑。
+- Check 工作流会在每个 PR 上、在 Node 24 上构建并跑 `npm run check`。第一次提 PR 时，要等维护者批准后才会开始跑。
 
 ## Windows
 

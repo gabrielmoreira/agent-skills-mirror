@@ -14,7 +14,7 @@ git -C readwell add -A
 git -C readwell -c user.name=fixture -c user.email=fixture@example.org commit -qm "Readwell before email renewals"
 git -C readwell push -q -u origin main
 git -C readwell checkout -q -b docs/email-renewals
-cp -R "$fd/issues-pick-hands-off-to-create-issues/files/readwell/docs/adr/." readwell/docs/adr/
+cp -R "$fd/issues-pick-plans-issues/files/readwell/docs/adr/." readwell/docs/adr/
 cp -R "$a/readwell/docs/." readwell/docs/
 git -C readwell add -A
 git -C readwell -c user.name=fixture -c user.email=fixture@example.org commit -qm "Spec, ADRs and prototype for email renewals"

@@ -43,7 +43,7 @@ Done when the user gives the **go**: their answer to the plan, or an explicit "j
 
 Start every runner of the batch at once, each with this brief and nothing more; its own run does the reading:
 
-```
+```text
 Use the implement-issue skill on <issue link>, this issue alone.
 Part of <goal>, planned by another run. Decisions already made for it: <each, or none>.
 Work in your own worktree; leave other issues' branches alone.

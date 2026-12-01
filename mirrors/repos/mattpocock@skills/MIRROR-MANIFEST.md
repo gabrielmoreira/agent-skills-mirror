@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mattpocock/skills` — 26 default patterns, 9 followed patterns, 131 file(s) materialized.
+Mirror of `mattpocock/skills` — 26 default patterns, 9 followed patterns, 139 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mattpocock/skills` — 26 default patterns, 9 followed patterns, 131 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 131 |
+| Files         | 139 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -143,61 +143,69 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 74 | ✓ | [`skills/in-progress/claude-handoff/SKILL.md`](skills/in-progress/claude-handoff/SKILL.md) |
 | 75 | ✓ | [`skills/in-progress/loop-me/agents/openai.yaml`](skills/in-progress/loop-me/agents/openai.yaml) |
 | 76 | ✓ | [`skills/in-progress/loop-me/SKILL.md`](skills/in-progress/loop-me/SKILL.md) |
-| 77 | ✓ | [`skills/in-progress/README.md`](skills/in-progress/README.md) |
-| 78 | ✓ | [`skills/in-progress/setup-ts-deep-modules/agents/openai.yaml`](skills/in-progress/setup-ts-deep-modules/agents/openai.yaml) |
-| 79 | ✓ | [`skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs`](skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs) |
-| 80 | ✓ | [`skills/in-progress/setup-ts-deep-modules/SKILL.md`](skills/in-progress/setup-ts-deep-modules/SKILL.md) |
-| 81 | ✓ | [`skills/in-progress/software-factory/EXAMPLE-TASKS.md`](skills/in-progress/software-factory/EXAMPLE-TASKS.md) |
-| 82 | ✓ | [`skills/in-progress/software-factory/GIT-HOSTS.md`](skills/in-progress/software-factory/GIT-HOSTS.md) |
-| 83 | ✓ | [`skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md`](skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md) |
-| 84 | ✓ | [`skills/in-progress/software-factory/RUNNERS.md`](skills/in-progress/software-factory/RUNNERS.md) |
-| 85 | ✓ | [`skills/in-progress/software-factory/SKILL.md`](skills/in-progress/software-factory/SKILL.md) |
-| 86 | ✓ | [`skills/in-progress/software-factory/TICKET-TRACKERS.md`](skills/in-progress/software-factory/TICKET-TRACKERS.md) |
-| 87 | ✓ | [`skills/in-progress/writing-beats/agents/openai.yaml`](skills/in-progress/writing-beats/agents/openai.yaml) |
-| 88 | ✓ | [`skills/in-progress/writing-beats/SKILL.md`](skills/in-progress/writing-beats/SKILL.md) |
-| 89 | ✓ | [`skills/in-progress/writing-fragments/agents/openai.yaml`](skills/in-progress/writing-fragments/agents/openai.yaml) |
-| 90 | ✓ | [`skills/in-progress/writing-fragments/SKILL.md`](skills/in-progress/writing-fragments/SKILL.md) |
-| 91 | ✓ | [`skills/in-progress/writing-shape/agents/openai.yaml`](skills/in-progress/writing-shape/agents/openai.yaml) |
-| 92 | ✓ | [`skills/in-progress/writing-shape/SKILL.md`](skills/in-progress/writing-shape/SKILL.md) |
-| 93 | ✓ | [`skills/misc/git-guardrails-claude-code/agents/openai.yaml`](skills/misc/git-guardrails-claude-code/agents/openai.yaml) |
-| 94 | ✓ | [`skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh`](skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh) |
-| 95 | ✓ | [`skills/misc/git-guardrails-claude-code/SKILL.md`](skills/misc/git-guardrails-claude-code/SKILL.md) |
-| 96 | ✓ | [`skills/misc/migrate-to-shoehorn/agents/openai.yaml`](skills/misc/migrate-to-shoehorn/agents/openai.yaml) |
-| 97 | ✓ | [`skills/misc/migrate-to-shoehorn/SKILL.md`](skills/misc/migrate-to-shoehorn/SKILL.md) |
-| 98 | ✓ | [`skills/misc/README.md`](skills/misc/README.md) |
-| 99 | ✓ | [`skills/misc/scaffold-exercises/agents/openai.yaml`](skills/misc/scaffold-exercises/agents/openai.yaml) |
-| 100 | ✓ | [`skills/misc/scaffold-exercises/SKILL.md`](skills/misc/scaffold-exercises/SKILL.md) |
-| 101 | ✓ | [`skills/misc/setup-pre-commit/agents/openai.yaml`](skills/misc/setup-pre-commit/agents/openai.yaml) |
-| 102 | ✓ | [`skills/misc/setup-pre-commit/SKILL.md`](skills/misc/setup-pre-commit/SKILL.md) |
-| 103 | ✓ | [`skills/productivity/grill-me/agents/openai.yaml`](skills/productivity/grill-me/agents/openai.yaml) |
-| 104 | ✓ | [`skills/productivity/grill-me/SKILL.md`](skills/productivity/grill-me/SKILL.md) |
-| 105 | ✓ | [`skills/productivity/grilling/agents/openai.yaml`](skills/productivity/grilling/agents/openai.yaml) |
-| 106 | ✓ | [`skills/productivity/grilling/SKILL.md`](skills/productivity/grilling/SKILL.md) |
-| 107 | ✓ | [`skills/productivity/handoff/agents/openai.yaml`](skills/productivity/handoff/agents/openai.yaml) |
-| 108 | ✓ | [`skills/productivity/handoff/SKILL.md`](skills/productivity/handoff/SKILL.md) |
-| 109 | ✓ | [`skills/productivity/README.md`](skills/productivity/README.md) |
-| 110 | ✓ | [`skills/productivity/teach/agents/openai.yaml`](skills/productivity/teach/agents/openai.yaml) |
-| 111 | ✓ | [`skills/productivity/teach/GLOSSARY-FORMAT.md`](skills/productivity/teach/GLOSSARY-FORMAT.md) |
-| 112 | ✓ | [`skills/productivity/teach/LEARNING-RECORD-FORMAT.md`](skills/productivity/teach/LEARNING-RECORD-FORMAT.md) |
-| 113 | ✓ | [`skills/productivity/teach/MISSION-FORMAT.md`](skills/productivity/teach/MISSION-FORMAT.md) |
-| 114 | ✓ | [`skills/productivity/teach/RESOURCES-FORMAT.md`](skills/productivity/teach/RESOURCES-FORMAT.md) |
-| 115 | ✓ | [`skills/productivity/teach/SKILL.md`](skills/productivity/teach/SKILL.md) |
-| 116 | ✓ | [`skills/productivity/to-questionnaire/agents/openai.yaml`](skills/productivity/to-questionnaire/agents/openai.yaml) |
-| 117 | ✓ | [`skills/productivity/to-questionnaire/SKILL.md`](skills/productivity/to-questionnaire/SKILL.md) |
-| 118 | ✓ | [`skills/productivity/wait-what/agents/openai.yaml`](skills/productivity/wait-what/agents/openai.yaml) |
-| 119 | ✓ | [`skills/productivity/wait-what/SKILL.md`](skills/productivity/wait-what/SKILL.md) |
-| 120 | ✓ | [`skills/productivity/writing-for-agents/agents/openai.yaml`](skills/productivity/writing-for-agents/agents/openai.yaml) |
-| 121 | ✓ | [`skills/productivity/writing-for-agents/SKILL-MECHANICS.md`](skills/productivity/writing-for-agents/SKILL-MECHANICS.md) |
-| 122 | ✓ | [`skills/productivity/writing-for-agents/SKILL.md`](skills/productivity/writing-for-agents/SKILL.md) |
-| 123 | → | [`.out-of-scope/frozen-misc-skills.md`](.out-of-scope/frozen-misc-skills.md) |
-| 124 | → | [`.out-of-scope/harness-name-collisions.md`](.out-of-scope/harness-name-collisions.md) |
-| 125 | → | [`.out-of-scope/mainstream-issue-trackers-only.md`](.out-of-scope/mainstream-issue-trackers-only.md) |
-| 126 | → | [`.out-of-scope/native-question-tool.md`](.out-of-scope/native-question-tool.md) |
-| 127 | → | [`.out-of-scope/new-skills.md`](.out-of-scope/new-skills.md) |
-| 128 | → | [`.out-of-scope/question-limits.md`](.out-of-scope/question-limits.md) |
-| 129 | → | [`.out-of-scope/setup-skill-verify-mode.md`](.out-of-scope/setup-skill-verify-mode.md) |
-| 130 | → | [`.out-of-scope/subagent-recursion.md`](.out-of-scope/subagent-recursion.md) |
-| 131 | → | [`SCOPE.md`](SCOPE.md) |
+| 77 | ✓ | [`skills/in-progress/perfect-docs/agents/openai.yaml`](skills/in-progress/perfect-docs/agents/openai.yaml) |
+| 78 | ✓ | [`skills/in-progress/perfect-docs/examples.md`](skills/in-progress/perfect-docs/examples.md) |
+| 79 | ✓ | [`skills/in-progress/perfect-docs/guides.md`](skills/in-progress/perfect-docs/guides.md) |
+| 80 | ✓ | [`skills/in-progress/perfect-docs/learn.md`](skills/in-progress/perfect-docs/learn.md) |
+| 81 | ✓ | [`skills/in-progress/perfect-docs/links.md`](skills/in-progress/perfect-docs/links.md) |
+| 82 | ✓ | [`skills/in-progress/perfect-docs/reference.md`](skills/in-progress/perfect-docs/reference.md) |
+| 83 | ✓ | [`skills/in-progress/perfect-docs/SKILL.md`](skills/in-progress/perfect-docs/SKILL.md) |
+| 84 | ✓ | [`skills/in-progress/perfect-docs/style.md`](skills/in-progress/perfect-docs/style.md) |
+| 85 | ✓ | [`skills/in-progress/README.md`](skills/in-progress/README.md) |
+| 86 | ✓ | [`skills/in-progress/setup-ts-deep-modules/agents/openai.yaml`](skills/in-progress/setup-ts-deep-modules/agents/openai.yaml) |
+| 87 | ✓ | [`skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs`](skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs) |
+| 88 | ✓ | [`skills/in-progress/setup-ts-deep-modules/SKILL.md`](skills/in-progress/setup-ts-deep-modules/SKILL.md) |
+| 89 | ✓ | [`skills/in-progress/software-factory/EXAMPLE-TASKS.md`](skills/in-progress/software-factory/EXAMPLE-TASKS.md) |
+| 90 | ✓ | [`skills/in-progress/software-factory/GIT-HOSTS.md`](skills/in-progress/software-factory/GIT-HOSTS.md) |
+| 91 | ✓ | [`skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md`](skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md) |
+| 92 | ✓ | [`skills/in-progress/software-factory/RUNNERS.md`](skills/in-progress/software-factory/RUNNERS.md) |
+| 93 | ✓ | [`skills/in-progress/software-factory/SKILL.md`](skills/in-progress/software-factory/SKILL.md) |
+| 94 | ✓ | [`skills/in-progress/software-factory/TICKET-TRACKERS.md`](skills/in-progress/software-factory/TICKET-TRACKERS.md) |
+| 95 | ✓ | [`skills/in-progress/writing-beats/agents/openai.yaml`](skills/in-progress/writing-beats/agents/openai.yaml) |
+| 96 | ✓ | [`skills/in-progress/writing-beats/SKILL.md`](skills/in-progress/writing-beats/SKILL.md) |
+| 97 | ✓ | [`skills/in-progress/writing-fragments/agents/openai.yaml`](skills/in-progress/writing-fragments/agents/openai.yaml) |
+| 98 | ✓ | [`skills/in-progress/writing-fragments/SKILL.md`](skills/in-progress/writing-fragments/SKILL.md) |
+| 99 | ✓ | [`skills/in-progress/writing-shape/agents/openai.yaml`](skills/in-progress/writing-shape/agents/openai.yaml) |
+| 100 | ✓ | [`skills/in-progress/writing-shape/SKILL.md`](skills/in-progress/writing-shape/SKILL.md) |
+| 101 | ✓ | [`skills/misc/git-guardrails-claude-code/agents/openai.yaml`](skills/misc/git-guardrails-claude-code/agents/openai.yaml) |
+| 102 | ✓ | [`skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh`](skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh) |
+| 103 | ✓ | [`skills/misc/git-guardrails-claude-code/SKILL.md`](skills/misc/git-guardrails-claude-code/SKILL.md) |
+| 104 | ✓ | [`skills/misc/migrate-to-shoehorn/agents/openai.yaml`](skills/misc/migrate-to-shoehorn/agents/openai.yaml) |
+| 105 | ✓ | [`skills/misc/migrate-to-shoehorn/SKILL.md`](skills/misc/migrate-to-shoehorn/SKILL.md) |
+| 106 | ✓ | [`skills/misc/README.md`](skills/misc/README.md) |
+| 107 | ✓ | [`skills/misc/scaffold-exercises/agents/openai.yaml`](skills/misc/scaffold-exercises/agents/openai.yaml) |
+| 108 | ✓ | [`skills/misc/scaffold-exercises/SKILL.md`](skills/misc/scaffold-exercises/SKILL.md) |
+| 109 | ✓ | [`skills/misc/setup-pre-commit/agents/openai.yaml`](skills/misc/setup-pre-commit/agents/openai.yaml) |
+| 110 | ✓ | [`skills/misc/setup-pre-commit/SKILL.md`](skills/misc/setup-pre-commit/SKILL.md) |
+| 111 | ✓ | [`skills/productivity/grill-me/agents/openai.yaml`](skills/productivity/grill-me/agents/openai.yaml) |
+| 112 | ✓ | [`skills/productivity/grill-me/SKILL.md`](skills/productivity/grill-me/SKILL.md) |
+| 113 | ✓ | [`skills/productivity/grilling/agents/openai.yaml`](skills/productivity/grilling/agents/openai.yaml) |
+| 114 | ✓ | [`skills/productivity/grilling/SKILL.md`](skills/productivity/grilling/SKILL.md) |
+| 115 | ✓ | [`skills/productivity/handoff/agents/openai.yaml`](skills/productivity/handoff/agents/openai.yaml) |
+| 116 | ✓ | [`skills/productivity/handoff/SKILL.md`](skills/productivity/handoff/SKILL.md) |
+| 117 | ✓ | [`skills/productivity/README.md`](skills/productivity/README.md) |
+| 118 | ✓ | [`skills/productivity/teach/agents/openai.yaml`](skills/productivity/teach/agents/openai.yaml) |
+| 119 | ✓ | [`skills/productivity/teach/GLOSSARY-FORMAT.md`](skills/productivity/teach/GLOSSARY-FORMAT.md) |
+| 120 | ✓ | [`skills/productivity/teach/LEARNING-RECORD-FORMAT.md`](skills/productivity/teach/LEARNING-RECORD-FORMAT.md) |
+| 121 | ✓ | [`skills/productivity/teach/MISSION-FORMAT.md`](skills/productivity/teach/MISSION-FORMAT.md) |
+| 122 | ✓ | [`skills/productivity/teach/RESOURCES-FORMAT.md`](skills/productivity/teach/RESOURCES-FORMAT.md) |
+| 123 | ✓ | [`skills/productivity/teach/SKILL.md`](skills/productivity/teach/SKILL.md) |
+| 124 | ✓ | [`skills/productivity/to-questionnaire/agents/openai.yaml`](skills/productivity/to-questionnaire/agents/openai.yaml) |
+| 125 | ✓ | [`skills/productivity/to-questionnaire/SKILL.md`](skills/productivity/to-questionnaire/SKILL.md) |
+| 126 | ✓ | [`skills/productivity/wait-what/agents/openai.yaml`](skills/productivity/wait-what/agents/openai.yaml) |
+| 127 | ✓ | [`skills/productivity/wait-what/SKILL.md`](skills/productivity/wait-what/SKILL.md) |
+| 128 | ✓ | [`skills/productivity/writing-for-agents/agents/openai.yaml`](skills/productivity/writing-for-agents/agents/openai.yaml) |
+| 129 | ✓ | [`skills/productivity/writing-for-agents/SKILL-MECHANICS.md`](skills/productivity/writing-for-agents/SKILL-MECHANICS.md) |
+| 130 | ✓ | [`skills/productivity/writing-for-agents/SKILL.md`](skills/productivity/writing-for-agents/SKILL.md) |
+| 131 | → | [`.out-of-scope/frozen-misc-skills.md`](.out-of-scope/frozen-misc-skills.md) |
+| 132 | → | [`.out-of-scope/harness-name-collisions.md`](.out-of-scope/harness-name-collisions.md) |
+| 133 | → | [`.out-of-scope/mainstream-issue-trackers-only.md`](.out-of-scope/mainstream-issue-trackers-only.md) |
+| 134 | → | [`.out-of-scope/native-question-tool.md`](.out-of-scope/native-question-tool.md) |
+| 135 | → | [`.out-of-scope/new-skills.md`](.out-of-scope/new-skills.md) |
+| 136 | → | [`.out-of-scope/question-limits.md`](.out-of-scope/question-limits.md) |
+| 137 | → | [`.out-of-scope/setup-skill-verify-mode.md`](.out-of-scope/setup-skill-verify-mode.md) |
+| 138 | → | [`.out-of-scope/subagent-recursion.md`](.out-of-scope/subagent-recursion.md) |
+| 139 | → | [`SCOPE.md`](SCOPE.md) |
 
 ---
 

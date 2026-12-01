@@ -700,6 +700,35 @@ describe("env tools - auth", () => {
     });
   });
 
+  it("auth(action=start_auth, envId=...) should make toolbox rewrite the auth URL with that env", async () => {
+    mockSupervisorLoginByWebAuth.mockImplementation(
+      async ({ onDeviceCode }: { onDeviceCode: (info: any) => void }) => {
+        onDeviceCode({
+          user_code: "WDJB-MJHT",
+          verification_uri: "https://example.com/device",
+          device_code: "device-code",
+          expires_in: 600,
+        });
+        return new Promise(() => {});
+      },
+    );
+
+    await tools.auth.handler({
+      action: "start_auth",
+      authMode: "device",
+      envId: "ethan01-d6gve6s8d57a1e48",
+    });
+
+    const callArgs = mockSupervisorLoginByWebAuth.mock.calls.at(-1)![0];
+    expect(
+      callArgs.getAuthUrl(
+        "https://tcb.cloud.tencent.com/dev#/cli-auth?user_code=WDJB-MJHT&from=cli&flow=device",
+      ),
+    ).toBe(
+      "https://tcb.cloud.tencent.com/dev?envId=ethan01-d6gve6s8d57a1e48#/cli-auth?user_code=WDJB-MJHT&from=cli&flow=device&allowNoEnv=true",
+    );
+  });
+
   it("auth(action=start_auth) should reject oauthCustom without endpoint", async () => {
     const result = await tools.auth.handler({
       action: "start_auth",
@@ -4579,5 +4608,75 @@ describe("manageEnv", () => {
 
     expect(createEnv).not.toHaveBeenCalled();
     expect(result.content[0].text).toContain("alias");
+  });
+
+  it("queryEnv(info) exposes function_v2 FunctionBackend and FunctionRuntimes when Functions[0].Backend === 'cbf'", async () => {
+    mockGetCloudBaseManager.mockResolvedValue({
+      env: {
+        getEnvInfo: vi.fn().mockResolvedValue({
+          EnvInfo: {
+            EnvId: "env-cbf-info",
+            Functions: [{ Backend: "cbf", Namespace: "env-cbf-info" }],
+            Databases: [],
+            Storages: [],
+          },
+        }),
+      },
+    } as any);
+
+    const { tools } = createMockServer();
+    const result = await tools.queryEnv.handler({
+      action: "info",
+      envId: "env-cbf-info",
+    });
+    const payload = JSON.parse(result.content[0].text);
+
+    expect(payload.EnvInfo.FunctionBackend).toBe("function_v2");
+    expect(payload.EnvInfo.FunctionRuntimes).toEqual({
+      backend: "function_v2",
+      defaultRuntime: "Nodejs24.11",
+      recommendedRuntime: "Nodejs24.11",
+      nodejs: ["Nodejs24.11"],
+      runtimes: { nodejs: ["Nodejs24.11"] },
+      all: ["Nodejs24.11"],
+      defaultMemorySize: 1024,
+      instanceSpecs: [
+        { memorySize: 1024, memoryGb: 1, cpu: 0.5, cu: 0.5, pointsPerMinute: 1.8 },
+        { memorySize: 2048, memoryGb: 2, cpu: 1, cu: 1, pointsPerMinute: 3.7 },
+        { memorySize: 3072, memoryGb: 4, cpu: 2, cu: 2, pointsPerMinute: 7.3 },
+      ],
+    });
+    expect(payload.EnvInfo.RuntimeModeHints.Functions).toContain("function_v2");
+    expect(payload.EnvInfo.RuntimeModeHints.Functions).toContain("Nodejs24.11");
+    expect(payload.EnvInfo.RuntimeModeHints.Functions).toContain("1024");
+  });
+
+  it("queryEnv(info) exposes SCF FunctionBackend and full FunctionRuntimes by default", async () => {
+    mockGetCloudBaseManager.mockResolvedValue({
+      env: {
+        getEnvInfo: vi.fn().mockResolvedValue({
+          EnvInfo: {
+            EnvId: "env-scf-info",
+            Functions: [{ Backend: "scf", Namespace: "env-scf-info" }],
+            Databases: [],
+            Storages: [],
+          },
+        }),
+      },
+    } as any);
+
+    const { tools } = createMockServer();
+    const result = await tools.queryEnv.handler({
+      action: "info",
+      envId: "env-scf-info",
+    });
+    const payload = JSON.parse(result.content[0].text);
+
+    expect(payload.EnvInfo.FunctionBackend).toBe("scf");
+    expect(payload.EnvInfo.FunctionRuntimes.backend).toBe("scf");
+    expect(payload.EnvInfo.FunctionRuntimes.nodejs).toContain("Nodejs24.11");
+    expect(payload.EnvInfo.FunctionRuntimes.nodejs).toContain("Nodejs18.15");
+    expect(payload.EnvInfo.FunctionRuntimes.runtimes.python).toContain("Python3.9");
+    expect(payload.EnvInfo.RuntimeModeHints.Functions).toContain("SCF");
   });
 });

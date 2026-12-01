@@ -75,7 +75,7 @@ The module's `README.md`, written for people:
 
 ## Issue
 
-The create-issues skill owns the issue format. Each design-system issue adds these to its implementation notes and acceptance criteria:
+Each design-system issue adds these to its implementation notes and acceptance criteria:
 
 ```md
 ## Components

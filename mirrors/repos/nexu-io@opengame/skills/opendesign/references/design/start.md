@@ -1,0 +1,42 @@
+# OpenDesign Design Studio
+
+Author, iterate, annotate, version, and export HTML design deliverables through the unified `opendesign_*` MCP kernel. Always pass explicit `studio="design"` on project, file, verify, studio_action, and present calls.
+
+## Supported scenarios
+
+| Scenario (`scenario`) | Deliverable |
+| --- | --- |
+| `prototype` | Responsive interactive HTML web app (`index.html`) |
+| `mobile-app` | Mobile-first interactive HTML app prototype |
+| `deck` | Single-file 1920×1080 interactive HTML slide deck with speaker notes |
+| `document` | Print-ready semantic HTML document (`@media print`) |
+| `web-clone` | Functional responsive HTML rebuild |
+| `live-artifact` | Data-driven interactive dashboard (`data.json` + safe rendering) |
+| `webgl` | Real-time WebGL2 canvas experience with DPR cap |
+
+## Core Kernel v2 lifecycle
+
+1. **Discover templates & design systems (optional)**:
+   - `opendesign_catalog(kind="templates"|"design_systems"|"skills", action="list"|"search"|"get", studio="design", scenario?, query?)`.
+2. **Create or inspect project**:
+   - Create (flat fields accepted directly—no nested `params` required): `opendesign_project_write(action="create", studio="design", scenario, title, requestId, templateId?, designSystemId?)`.
+   - Inspect existing project (always read latest `revision` before editing): `opendesign_project_read(action="get"|"list"|"versions", studio="design", projectId?)`.
+3. **Read before editing**:
+   - `opendesign_file_read(studio="design", projectId, path?, offset?, length?)`.
+4. **Write atomically with optimistic revision lock**:
+   - `opendesign_file_write(action="write", studio="design", projectId, expectedRevision, requestId, summary, files=[{ path, content }], deletes?, entry?)`.
+   - Always pass the exact latest `expectedRevision` from create/get/previous write and a fresh stable `requestId` per logical edit. Each write creates an immutable `vN` version snapshot.
+   - Import a pinned workspace asset into the project: `opendesign_file_write(action="import_asset", studio="design", projectId, expectedRevision, requestId, assetId, versionId, path?)`.
+5. **Annotations, version restore, verification, and export**:
+   - Review comments: `opendesign_studio_action(studio="design", projectId, action="comments", requestId?, params={ subAction: "list"|"create"|"update"|"delete", expectedRevision?, commentId?, expectedCommentRevision?, text?, status?, anchor? })`. Note `subAction: "list"` is read-only.
+   - Restore earlier version: `opendesign_project_write(action="restore_version", studio="design", projectId, versionId, expectedRevision, requestId)`.
+   - Verify entry & file integrity: `opendesign_verify(studio="design", projectId, verifier="check")`.
+   - Export package/file (`zip`, `open-design`, `html`, `pdf`, `png`, `pptx`): `opendesign_studio_action(studio="design", projectId, action="export", requestId, params={ format, versionId?, outputPath? })`.
+   - Cloud web publish (only when explicitly requested): `opendesign_publish(target="cloud_web", action="deploy"|"deploy_status"|"unpublish", studio="design", projectId, requestId?)`.
+6. **Present in Design Studio**:
+   - `opendesign_present(target="artifact", studio="design", projectId)`.
+
+## Hard invariants
+
+- **Never omit `expectedRevision`** on Design file writes, comment mutations, or version restores; re-read via `opendesign_project_read(action="get", studio="design", projectId)` if a revision conflict occurs.
+- **L2 craft guides on demand**: Read `opendesign://workflow/design/<section>` (`scenarios`, `iterate`, `export`, `systems`) when specific deck protocol, annotation anchors, or export details are needed.

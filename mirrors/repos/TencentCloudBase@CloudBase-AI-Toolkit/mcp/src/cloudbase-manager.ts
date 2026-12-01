@@ -14,10 +14,12 @@ import { isCloudMode } from './utils/cloud-mode.js';
 import {
     clearEnvBinding,
     noteEnvBinding,
+    readRequestedEnvId,
     type EnvSource,
 } from './utils/env-binding.js';
 import { createLocalCloudApiRequestFn, resolveLocalEndpoint } from './local-endpoint.js';
 import { buildDescribeEnvsFilter } from './utils/describe-envs-query.js';
+import { normalizeEnvIdValue } from './utils/env-id.js';
 
 export type EnvCandidate = {
     envId: string;
@@ -319,7 +321,8 @@ export async function resolveEnvCandidateByEnvId(options: {
     return undefined;
 }
 
-function throwAuthRequiredError(): never {
+function throwAuthRequiredError(envId?: string): never {
+    const normalizedEnvId = normalizeEnvIdValue(envId);
     throwToolPayloadError({
         ok: false,
         code: "AUTH_REQUIRED",
@@ -328,6 +331,9 @@ function throwAuthRequiredError(): never {
             suggestedArgs: {
                 action: "start_auth",
                 authMode: "device",
+                // 回传调用方已经指定的环境，让后续 start_auth 预选同一个环境；
+                // 否则授权页会落到账号第一个环境，用户还得手动切换。
+                ...(normalizedEnvId ? { envId: normalizedEnvId } : {}),
             },
         }),
     });
@@ -408,6 +414,13 @@ class EnvironmentManager {
 
     // 获取环境ID的核心逻辑
     async getEnvId(): Promise<string> {
+        // 0. 本次调用显式传入的 envId 优先于任何绑定，且不写入进程缓存。
+        const requestedEnvId = readRequestedEnvId();
+        if (requestedEnvId) {
+            noteEnvBinding({ envId: requestedEnvId, source: "cloudBaseOptions" });
+            return requestedEnvId;
+        }
+
         // 1. 优先使用内存缓存
         if (this.cachedEnvId) {
             debug('使用内存缓存的环境ID:', { envId: this.cachedEnvId });
@@ -575,7 +588,7 @@ async function getCloudBaseManagerCloudMode(options: GetManagerOptions): Promise
     const requireEnvId = options.requireEnvId !== false;
     const cloudBaseOptions = options.cloudBaseOptions;
     if (!requestHasCloudCredentials(cloudBaseOptions)) {
-        throwAuthRequiredError();
+        throwAuthRequiredError(cloudBaseOptions?.envId);
     }
     const resolvedEnvId = await resolveCloudModeEnvId(cloudBaseOptions, requireEnvId);
     return createCloudBaseManagerWithOptions({
@@ -602,6 +615,11 @@ export async function getEnvId(cloudBaseOptions?: CloudBaseOptions): Promise<str
 }
 
 async function resolveEnvIdForCall(cloudBaseOptions?: CloudBaseOptions): Promise<string> {
+    const requestedEnvId = readRequestedEnvId();
+    if (requestedEnvId) {
+        noteEnvBinding({ envId: requestedEnvId, source: "cloudBaseOptions" });
+        return requestedEnvId;
+    }
     if (cloudBaseOptions?.envId) {
         debug('使用传入的 envId:', { envId: cloudBaseOptions.envId });
         noteEnvBinding({ envId: cloudBaseOptions.envId, source: "cloudBaseOptions" });
@@ -862,7 +880,7 @@ export async function getCloudBaseManager(options: GetManagerOptions = {}): Prom
             if (authState.status === 'PENDING') {
                 await throwPendingAuthError();
             }
-            throwAuthRequiredError();
+            throwAuthRequiredError(cloudBaseOptions?.envId);
             return undefined as never; // unreachable, helps TypeScript narrow
         }
         const {

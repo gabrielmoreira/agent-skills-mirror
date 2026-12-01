@@ -133,7 +133,7 @@ awk -F'\t' -v out="$work/paths.txt" -v code_out="$work/code-paths.tsv" '
     gsub(/\/\/+/, "/", p); return p
   }
   function noncode(p) {
-    if (p ~ /(^|\/)(CLAUDE|AGENTS|REVIEW)\.md$/) return 0
+    if (p ~ /(^|\/)(CLAUDE|AGENTS|REVIEW|CONTRIBUTING|CODING_STANDARDS)\.md$/) return 0
     return p ~ /(^|\/)(docs?|dist|build|vendor|node_modules)\// ||
       p ~ /\.(md|mdx|rst|adoc|lock|min\.js|map|svg|png|jpe?g|gif|ico|pdf|woff2?)$/ ||
       p ~ /(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|go\.sum|Cargo\.lock|poetry\.lock|uv\.lock|Gemfile\.lock|composer\.lock|LICENSE[^\/]*)$/ ||
@@ -165,7 +165,7 @@ fi
 : > "$work/rules.txt"
 awk '{ print "."; n = split($0, part, "/"); d = ""; for (i = 1; i < n; i++) { d = d (i > 1 ? "/" : "") part[i]; print d } }' \
   "$work/paths.txt" | sort -u | while read -r dir; do
-  for name in CLAUDE.md AGENTS.md REVIEW.md; do
+  for name in CLAUDE.md AGENTS.md REVIEW.md CONTRIBUTING.md CODING_STANDARDS.md; do
     p=$name
     [ "$dir" = . ] || p=$dir/$name
     if git cat-file -e "$base_sha:$p" 2>/dev/null; then
@@ -321,7 +321,8 @@ history=0
 [ ! -f "$work/history-comments.md" ] || history=$((history + $(wc -l < "$work/history-comments.md")))
 [ ! -f "$work/existing-comments.md" ] || history=$((history + $(grep -c '^- ' "$work/existing-comments.md" || true)))
 passes="bugs security"
-[ ! -s "$work/rules.txt" ] || passes="$passes standards"
+# At thorough, standards runs without rules files too, for the code-smell baseline.
+{ [ ! -s "$work/rules.txt" ] && [ "$strictness" != thorough ]; } || passes="$passes standards"
 [ "$history" = 0 ] || passes="$passes history"
 [ "$intent" = none ] || passes="$passes spec"
 

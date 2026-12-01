@@ -31,6 +31,11 @@ Each synced comment includes the durable identity marker:
 ClawSweeper edits that comment in place instead of posting repeated comments.
 Report front matter stores the synced comment id, URL, hash, and sync time.
 
+Apply publishes the review comment before the final close checks. A closure
+recommendation in that comment describes the review even if the item later
+closes or a check keeps it open. A merged fixing PR and related items explain
+the recommendation. GitHub records the outcome in the item timeline.
+
 A newly completed exact-head re-review refreshes the existing comment's
 `reviewed_at` and review-version marker even when its verdict and prose are
 unchanged. Reapplying that same completed review remains idempotent; item-update
@@ -215,9 +220,10 @@ from the old run cannot edit it.
 A superseded publication handoff releases the producer’s temporary banner or
 removes its status from an existing verdict. An ordinary queued handoff expires
 the matching lease and retains its marker for publication. A successful review
-replaces the notice with a completed state. If the pull request closes during
-review, the same receipt records that the review ended. Failure to persist
-either terminal state leaves the workflow durably failed while queue completion
+replaces the notice with a completed state. The receipt writer checks the pull
+request's live state even when generation produced a report. If the pull
+request closed during review, the receipt explains that no verdict was published.
+Failure to persist either terminal state leaves the workflow durably failed while queue completion
 still prevents a review loop. Scheduled PR claims recover the same trusted receipt and bind its
 ID to the active queue lease before editing it. Source-authority fallback waits for the acknowledgement
 lookup to resolve, with a bounded crash-recovery deadline, so it cannot normally
@@ -315,7 +321,7 @@ merge, and why not yet" in this order:
 9. `## Findings` always renders for completed reviews. Its leading block lists
    up to three review findings and three security concerns as
    `- [P1] title — \`file:line\``, or `None.`; review history and the comment
-router parse only this block. A `### Provenance`subsection lists`overrides_without_reason`and`unknown`provenance entries, and a`### Tests` subsection lists low-value tests (file and reason) and the
+   router parse only this block. A `### Provenance`subsection lists`overrides_without_reason`and`unknown`provenance entries, and a`### Tests` subsection lists low-value tests (file and reason) and the
    missing end-to-end scenario. Neither subsection uses P-severity labels, so
    neither starts repair routing.
 
@@ -901,6 +907,13 @@ owned by the separate guarded apply lane.
 
 Completed current-head PR reviews carrying complete source, timeline, and
 review-activity receipts reconcile managed labels only while those receipts match.
+For labels, the source and timeline receipt is `review_human_activity_revision`,
+which leaves out bot and app comments and events: another bot posting or editing
+its comment while the review runs no longer skips every review label. Closes
+still compare the full source and timeline receipts.
+If a complete read proves this receipt changed, ordinary exact publication of
+a completed keep-open PR review requests a fresh review before publishing the
+verdict. This lets the retry publish readiness and retire intake labels together.
 Captured activity before review completion can be reconciled; human activity in or after
 the completion timestamp's whole second blocks label updates. This preserves
 GitHub's timestamp precision even when `reviewed_at` includes milliseconds.
@@ -912,6 +925,12 @@ OpenClaw Bay is unaffected: no observer data contract or controls change.
 PR reports include `pull_head_sha` in front matter when GitHub provides it.
 ClawSweeper copies that SHA into the hidden markers, and review publication
 checks the current source identity before applying the result.
+
+When comment maintenance finds a keep-open verdict for an older PR head, it
+removes the review-derived labels and edits the durable comment to name the
+reviewed and live heads. It checks the live head's review activity throughout
+that cleanup. A native review on the new head can invalidate the old verdict
+without requiring another Codex review.
 
 ## Operational Notes
 

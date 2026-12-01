@@ -2,7 +2,21 @@
 
 Use these when the project has no format of its own. When it does (an existing glossary, ADR folder, or spec folder), follow its location, numbering, and template instead. Create files and folders only when there is something to write.
 
-The glossary and ADRs use [domain-driven-design's formats](../../domain-driven-design/references/formats.md).
+## Glossary: `GLOSSARY.md`
+
+One entry per term, with a section per bounded context once there are several:
+
+```md
+**Renew**:
+Push a loan's due date back by one loan period; allowed once, and not while a hold waits.
+_Code_: `loan.renew()` · _Avoid_: extend
+```
+
+One or two sentences on what it is in the domain, the type, method, or event that carries it, and the words not to use.
+
+## ADR: `docs/adr/NNNN-slug.md`
+
+Numbered after the highest existing one. A title that states the decision, then one to three sentences: the context, the decision, and why. Add **Considered** for rejected options worth remembering, above all the ones the user turned down, and a status only when it isn't simply accepted: `superseded by [NNNN](…)` on the old record, `supersedes [NNNN](…)` on the new one.
 
 ## Spec: `docs/specs/<slug>.md`
 

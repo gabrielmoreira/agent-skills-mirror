@@ -2,7 +2,7 @@
 
 The brief for whoever takes the inventory: you on a small sweep, a scout on a big one. For a scout, fill in the `<...>` fields and send the block as its whole prompt. Taking the inventory is reading and nothing else, so any subagent can do it, even one without a shell.
 
-```
+```text
 You list code comments exactly as they are. Listing is the whole job: the judging and the editing
 happen elsewhere.
 

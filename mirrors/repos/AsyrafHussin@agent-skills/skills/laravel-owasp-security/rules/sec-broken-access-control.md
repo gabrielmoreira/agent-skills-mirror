@@ -13,7 +13,7 @@ tags: security, access-control, authorization, middleware, owasp-a01
 
 - **Risk**: Attackers access other users' records, perform admin actions, or read sensitive data by manipulating IDs or bypassing role checks
 - **Impact**: Full data breach, privilege escalation, unauthorized transactions
-- **OWASP**: A01:2021 — the most common critical vulnerability across web applications
+- **OWASP**: A01:2025 — Broken Access Control, still the top category in the Top 10:2025. SSRF (CWE-918) is rolled into it in 2025; CSRF (CWE-352) and open redirect (CWE-601) are mapped here too
 
 ## Incorrect
 
@@ -130,7 +130,7 @@ class PaymentController extends Controller
 {
     public function show(Payment $payment)
     {
-        $this->authorize('view', $payment);
+        Gate::authorize('view', $payment);   // the Laravel 11+ base Controller has no authorize() helper
 
         return Inertia::render('payments/show', ['payment' => $payment]);
     }
@@ -180,9 +180,9 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
 | Pattern | Use Case |
 |---------|----------|
 | `->where('user_id', auth()->id())->findOrFail($id)` | Scope any resource to current user |
-| `$this->authorize('action', $model)` | Policy-based authorization per action |
+| `Gate::authorize('action', $model)` in a controller | Policy-based authorization per action (`$this->authorize()` needs the `AuthorizesRequests` trait, which the Laravel 11+ base `Controller` no longer includes) |
 | `Route::middleware('role:admin')` | Protect admin route groups |
 | `abort_unless($condition, 403)` | Inline authorization guard |
-| `Gate::authorize('action', $model)` | Gate-based authorization in services |
+| `Gate::authorize('action', $model)` in a service | Gate-based authorization outside controllers |
 
-Reference: [OWASP Laravel Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Laravel_Cheat_Sheet.html)
+Reference: [OWASP Laravel Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Laravel_Cheat_Sheet.html) | [OWASP A01:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)

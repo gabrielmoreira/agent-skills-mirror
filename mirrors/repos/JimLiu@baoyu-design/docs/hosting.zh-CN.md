@@ -66,8 +66,11 @@ Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格
 为什么要分开：作品的页面是人或 Agent 写的 HTML，它绝不能读到登录 cookie，否则就能冒充打开它的人。所以：
 
 - 内容源必须是和应用**不同的可注册域名**（`example.net` 对 `example.com`，光换个子域名不行）。不满足时站点拒绝启动。
-- `{id}` 必须是内容主机名的第一段，完整的一段。它是作品 id 把 `_` 换成 `-`，所以 `art_0mwr…` 在
-  `art-0mwr….oa-content.example.net` 上。因此内容源需要一个**通配**的 DNS 名字。
+- `{id}` 必须在内容主机名第一段的开头。它是作品 id 把 `_` 换成 `-`，所以 `art_0mwr…` 在
+  `art-0mwr….oa-content.example.net` 上。因此内容源需要一个**通配**的 DNS 名字。`{id}` 后面在同一段里可以跟一个固定后缀，
+  以短横线开头、由字母和数字组成，最多 8 个字符：`https://{id}-oa.example.com` 让 `art_0mwr…` 在
+  `art-0mwr…-oa.example.com` 上。它是给和别的服务共用的 Cloudflare zone 用的
+  （[zone 上还有别的服务](hosting-cloudflare.zh-CN.md#zone-上还有别的服务)）；别的场合用整段更简单。
 
 **哪个名字回答什么。** 不管哪种布局（两个域名、一个域名、内网、Node 还是 Cloudflare），站点都看请求发往的名字（它的
 `Host`，大小写不论，带不带默认端口都一样），然后：

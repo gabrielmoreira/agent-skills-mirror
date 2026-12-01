@@ -138,7 +138,7 @@ await oa.attach({ ...callerOf(agent), title: agent.title, status: 'running' });
 await oa.status(callerOf(agent), 'idle');
 ```
 
-`session` 是你给它的 id，`workspace` 是它工作的项目目录。重连后 kit 会重新挂上每个会话。会话不在时收件箱里攒下的消息，挂上时会交给你的 `wake` 回调。
+`session` 是你给它的 id，`workspace` 是它工作的项目目录。会话处于 `running` 时，这一回合正在处理的 artifact（对它调用过工具、创建、打开或写过它，或收下了它的唤醒）从那一刻起，页面和 Shell 顶栏都显示 Agent 正在工作（空画布显示这一句，不再提示添加内容）；它拥有的其他 artifact 页面保持原样。回合结束时把它设回 `idle`。重连后 kit 会重新挂上每个会话。会话不在时收件箱里攒下的消息，挂上时会交给你的 `wake` 回调。
 
 ### 注册工具
 

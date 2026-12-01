@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `earendil-works/pi` — 26 default patterns, 5 followed patterns, 27 file(s) materialized.
+Mirror of `earendil-works/pi` — 26 default patterns, 6 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `earendil-works/pi` — 26 default patterns, 5 followed patterns, 27 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 27 |
+| Followed pats | 6 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `earendil-works/pi` — 26 default patterns, 5 followed patterns, 27 f
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `apps/p2/docs/plugin-practices.md`
+- `apps/p4/docs/README.md`
 - `apps/p3/docs/README.md`
 - `.pi/skills/p2-ui.md`
 - `.pi/skills/interactive-testing.md`
@@ -90,6 +91,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 25 | → | [`.pi/skills/release.md`](.pi/skills/release.md) |
 | 26 | → | [`apps/p2/docs/plugin-practices.md`](apps/p2/docs/plugin-practices.md) |
 | 27 | → | [`apps/p3/docs/README.md`](apps/p3/docs/README.md) |
+| 28 | → | [`apps/p4/docs/README.md`](apps/p4/docs/README.md) |
 
 ---
 

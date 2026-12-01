@@ -2,8 +2,10 @@
 
 The Open Artifact library page as a React component: the list of artifacts (grid or list, search, filters by type,
 project and date), new artifacts from the type tiles, rename, pin, copy link, delete with undo, thumbnails, an update panel,
-"What's new" and the changelog. Two hosts mount it: the DSH plugin (`plugins/dsh`) in DSH's sidebar, bundled into
-its `lib/client.js`, and Open Artifact Desktop (`apps/desktop`) as its home tab, bundled into the window's page. The
+"What's new" and the changelog. Three hosts mount it: the DSH plugin (`plugins/dsh`) in DSH's sidebar, bundled into
+its `lib/client.js`; Open Artifact Desktop (`apps/desktop`) as its home tab, bundled into the window's page; and the
+daemon's library page (`packages/shell/src/home/library/`, built into `dist/daemon/home/library/` and served at
+`/_open-artifact/home/library/`), which an agent app's MCP Apps view (Antigravity's sidebar) frames. The
 package is private: hosts in this repository bundle it.
 
 The page knows nothing of the app around it. A host gives it its routes, its app and its words through the interfaces

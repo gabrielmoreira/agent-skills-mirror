@@ -102,7 +102,8 @@ node plugins/dsh/scripts/build.mjs     # lib/, vendor/, scripts/open-artifact.mj
 node --test plugins/dsh/test/*.test.ts # part of npm test
 ```
 
-`--no-vendor` leaves `vendor/` as it is.
+`--no-vendor` leaves `vendor/` as it is. Otherwise a missing build output (run `npm run build` first) or a daemon that
+does not bundle fails the build.
 
 `node plugins/dsh/test/look/look.mjs capture <dir>` renders the Open Artifact page in Chrome in 19 states and 4 looks
 (light, dark, with and without macOS) on a fake DSH, and `compare <a> <b>` diffs two captures: DOM, computed styles

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Jeffallan/claude-skills` — 26 default patterns, 0 followed patterns, 72 file(s) materialized.
+Mirror of `Jeffallan/claude-skills` — 26 default patterns, 0 followed patterns, 73 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Jeffallan/claude-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 72 |
+| Files         | 73 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -104,33 +104,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 43 | ✓ | [`plugin/skills/pandas-pro/SKILL.md`](plugin/skills/pandas-pro/SKILL.md) |
 | 44 | ✓ | [`plugin/skills/php-pro/SKILL.md`](plugin/skills/php-pro/SKILL.md) |
 | 45 | ✓ | [`plugin/skills/playwright-expert/SKILL.md`](plugin/skills/playwright-expert/SKILL.md) |
-| 46 | ✓ | [`plugin/skills/postgres-pro/SKILL.md`](plugin/skills/postgres-pro/SKILL.md) |
-| 47 | ✓ | [`plugin/skills/prompt-engineer/SKILL.md`](plugin/skills/prompt-engineer/SKILL.md) |
-| 48 | ✓ | [`plugin/skills/python-pro/SKILL.md`](plugin/skills/python-pro/SKILL.md) |
-| 49 | ✓ | [`plugin/skills/rag-architect/SKILL.md`](plugin/skills/rag-architect/SKILL.md) |
-| 50 | ✓ | [`plugin/skills/rails-expert/SKILL.md`](plugin/skills/rails-expert/SKILL.md) |
-| 51 | ✓ | [`plugin/skills/react-expert/SKILL.md`](plugin/skills/react-expert/SKILL.md) |
-| 52 | ✓ | [`plugin/skills/react-native-expert/SKILL.md`](plugin/skills/react-native-expert/SKILL.md) |
-| 53 | ✓ | [`plugin/skills/rust-engineer/SKILL.md`](plugin/skills/rust-engineer/SKILL.md) |
-| 54 | ✓ | [`plugin/skills/salesforce-developer/SKILL.md`](plugin/skills/salesforce-developer/SKILL.md) |
-| 55 | ✓ | [`plugin/skills/secure-code-guardian/SKILL.md`](plugin/skills/secure-code-guardian/SKILL.md) |
-| 56 | ✓ | [`plugin/skills/security-reviewer/SKILL.md`](plugin/skills/security-reviewer/SKILL.md) |
-| 57 | ✓ | [`plugin/skills/shopify-expert/SKILL.md`](plugin/skills/shopify-expert/SKILL.md) |
-| 58 | ✓ | [`plugin/skills/spark-engineer/SKILL.md`](plugin/skills/spark-engineer/SKILL.md) |
-| 59 | ✓ | [`plugin/skills/spec-miner/SKILL.md`](plugin/skills/spec-miner/SKILL.md) |
-| 60 | ✓ | [`plugin/skills/spring-boot-engineer/SKILL.md`](plugin/skills/spring-boot-engineer/SKILL.md) |
-| 61 | ✓ | [`plugin/skills/sql-pro/SKILL.md`](plugin/skills/sql-pro/SKILL.md) |
-| 62 | ✓ | [`plugin/skills/sre-engineer/SKILL.md`](plugin/skills/sre-engineer/SKILL.md) |
-| 63 | ✓ | [`plugin/skills/swift-expert/SKILL.md`](plugin/skills/swift-expert/SKILL.md) |
-| 64 | ✓ | [`plugin/skills/terraform-engineer/SKILL.md`](plugin/skills/terraform-engineer/SKILL.md) |
-| 65 | ✓ | [`plugin/skills/test-master/SKILL.md`](plugin/skills/test-master/SKILL.md) |
-| 66 | ✓ | [`plugin/skills/the-fool/SKILL.md`](plugin/skills/the-fool/SKILL.md) |
-| 67 | ✓ | [`plugin/skills/ticket-guard/SKILL.md`](plugin/skills/ticket-guard/SKILL.md) |
-| 68 | ✓ | [`plugin/skills/typescript-pro/SKILL.md`](plugin/skills/typescript-pro/SKILL.md) |
-| 69 | ✓ | [`plugin/skills/vue-expert-js/SKILL.md`](plugin/skills/vue-expert-js/SKILL.md) |
-| 70 | ✓ | [`plugin/skills/vue-expert/SKILL.md`](plugin/skills/vue-expert/SKILL.md) |
-| 71 | ✓ | [`plugin/skills/websocket-engineer/SKILL.md`](plugin/skills/websocket-engineer/SKILL.md) |
-| 72 | ✓ | [`plugin/skills/wordpress-pro/SKILL.md`](plugin/skills/wordpress-pro/SKILL.md) |
+| 46 | ✓ | [`plugin/skills/playwright-recording-processor/SKILL.md`](plugin/skills/playwright-recording-processor/SKILL.md) |
+| 47 | ✓ | [`plugin/skills/postgres-pro/SKILL.md`](plugin/skills/postgres-pro/SKILL.md) |
+| 48 | ✓ | [`plugin/skills/prompt-engineer/SKILL.md`](plugin/skills/prompt-engineer/SKILL.md) |
+| 49 | ✓ | [`plugin/skills/python-pro/SKILL.md`](plugin/skills/python-pro/SKILL.md) |
+| 50 | ✓ | [`plugin/skills/rag-architect/SKILL.md`](plugin/skills/rag-architect/SKILL.md) |
+| 51 | ✓ | [`plugin/skills/rails-expert/SKILL.md`](plugin/skills/rails-expert/SKILL.md) |
+| 52 | ✓ | [`plugin/skills/react-expert/SKILL.md`](plugin/skills/react-expert/SKILL.md) |
+| 53 | ✓ | [`plugin/skills/react-native-expert/SKILL.md`](plugin/skills/react-native-expert/SKILL.md) |
+| 54 | ✓ | [`plugin/skills/rust-engineer/SKILL.md`](plugin/skills/rust-engineer/SKILL.md) |
+| 55 | ✓ | [`plugin/skills/salesforce-developer/SKILL.md`](plugin/skills/salesforce-developer/SKILL.md) |
+| 56 | ✓ | [`plugin/skills/secure-code-guardian/SKILL.md`](plugin/skills/secure-code-guardian/SKILL.md) |
+| 57 | ✓ | [`plugin/skills/security-reviewer/SKILL.md`](plugin/skills/security-reviewer/SKILL.md) |
+| 58 | ✓ | [`plugin/skills/shopify-expert/SKILL.md`](plugin/skills/shopify-expert/SKILL.md) |
+| 59 | ✓ | [`plugin/skills/spark-engineer/SKILL.md`](plugin/skills/spark-engineer/SKILL.md) |
+| 60 | ✓ | [`plugin/skills/spec-miner/SKILL.md`](plugin/skills/spec-miner/SKILL.md) |
+| 61 | ✓ | [`plugin/skills/spring-boot-engineer/SKILL.md`](plugin/skills/spring-boot-engineer/SKILL.md) |
+| 62 | ✓ | [`plugin/skills/sql-pro/SKILL.md`](plugin/skills/sql-pro/SKILL.md) |
+| 63 | ✓ | [`plugin/skills/sre-engineer/SKILL.md`](plugin/skills/sre-engineer/SKILL.md) |
+| 64 | ✓ | [`plugin/skills/swift-expert/SKILL.md`](plugin/skills/swift-expert/SKILL.md) |
+| 65 | ✓ | [`plugin/skills/terraform-engineer/SKILL.md`](plugin/skills/terraform-engineer/SKILL.md) |
+| 66 | ✓ | [`plugin/skills/test-master/SKILL.md`](plugin/skills/test-master/SKILL.md) |
+| 67 | ✓ | [`plugin/skills/the-fool/SKILL.md`](plugin/skills/the-fool/SKILL.md) |
+| 68 | ✓ | [`plugin/skills/ticket-guard/SKILL.md`](plugin/skills/ticket-guard/SKILL.md) |
+| 69 | ✓ | [`plugin/skills/typescript-pro/SKILL.md`](plugin/skills/typescript-pro/SKILL.md) |
+| 70 | ✓ | [`plugin/skills/vue-expert-js/SKILL.md`](plugin/skills/vue-expert-js/SKILL.md) |
+| 71 | ✓ | [`plugin/skills/vue-expert/SKILL.md`](plugin/skills/vue-expert/SKILL.md) |
+| 72 | ✓ | [`plugin/skills/websocket-engineer/SKILL.md`](plugin/skills/websocket-engineer/SKILL.md) |
+| 73 | ✓ | [`plugin/skills/wordpress-pro/SKILL.md`](plugin/skills/wordpress-pro/SKILL.md) |
 
 ---
 

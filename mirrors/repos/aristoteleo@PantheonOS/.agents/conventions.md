@@ -50,11 +50,11 @@ communication are all async. Use `async def` for new tool methods and agent inte
 
 ### ToolSet Pattern
 
-All toolsets inherit from `ToolSet` (in `pantheon/toolset.py`). Tools are decorated
+All toolsets inherit from `ToolSet` (in `os/python/pantheonos/toolset.py`). Tools are decorated
 with `@tool`:
 
 ```python
-from pantheon.toolset import ToolSet, tool
+from pantheonos.toolset import ToolSet, tool
 
 class MyToolSet(ToolSet):
     @tool
@@ -85,7 +85,7 @@ _TOOLSET_MAPPING = {
 
 ### Configuration
 
-- Use `pantheon/settings.py` Settings class for accessing config values
+- Use `os/python/pantheonos/settings.py` Settings class for accessing config values
 - Config files are JSONC (JSON with comments support)
 - 3-layer merge: user global > project > factory defaults
 - Environment variables and `.env` files can override settings
@@ -102,7 +102,7 @@ Use Pydantic for data validation in API boundaries, config models, and tool para
 - Inherit from `ToolSet` for new tool groups
 - Use litellm for all LLM calls (never call provider APIs directly)
 - Add test markers (`@pytest.mark.api`, etc.) for tests with external dependencies
-- Use `loguru` logger (`from pantheon.utils.log import logger`)
+- Use `loguru` logger (`from pantheonos.utils.log import logger`)
 - Support the 3-layer config hierarchy when adding new settings
 - Use lazy imports for heavy dependencies (scanpy, torch, etc.)
 
@@ -112,6 +112,6 @@ Use Pydantic for data validation in API boundaries, config models, and tool para
 - Don't use synchronous I/O in agent or tool execution paths
 - Don't hardcode API keys — use settings or environment variables
 - Don't import heavy packages at module top level (use lazy imports)
-- Don't modify `pantheon/factory/templates/` for project-specific config
+- Don't modify `apps/agent/pantheon/factory/templates/` for project-specific config
   (use `.pantheon/` instead)
 - Don't skip `@tool` decorator — it handles context injection and serialization

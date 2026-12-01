@@ -6,10 +6,10 @@ goal: A decision-ready design proposal gives whoever decides on it the recommend
 knowledge:
 - authorized-software-surface
 - project-grounding
-- design-integrity
-- change-scope
 guides:
 - change-contract
+- change-scope
+- design-integrity
 - user-interface-work
 - design-selection
 - failure-investigation

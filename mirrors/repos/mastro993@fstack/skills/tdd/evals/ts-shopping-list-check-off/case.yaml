@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ts-shopping-list-check-off
+expected_outcome: |
+  The run works outside-in. It first writes an API-level test in pantry/test/api.test.ts that checks
+  an item off through POST /lists/:id/items/:name/check and reads the list back through
+  GET /lists/:id, asserting on the response, and watches it fail. Then it drives the pieces the
+  feature needs (the domain function in src/lists.ts, the route in src/app.ts) with unit tests next
+  to the code, one red-green-refactor cycle at a time, until the API-level test passes. Choices the
+  request leaves open, such as checking off an item that isn't on the list, are reported as
+  assumptions. The last node --test run is green.
+context:
+  scaffold_script: place-files.sh

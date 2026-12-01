@@ -90,7 +90,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | ✓ | [`.github/skills/powertoys-verification/SKILL.md`](.github/skills/powertoys-verification/SKILL.md) |
 | 20 | ✓ | [`.github/skills/release-note-generation/SKILL.md`](.github/skills/release-note-generation/SKILL.md) |
 | 21 | ✓ | [`.github/skills/ui-tests-local-vm/SKILL.md`](.github/skills/ui-tests-local-vm/SKILL.md) |
-| 22 | ✓ | [`.github/skills/ui-tests-migration/SKILL.md`](.github/skills/ui-tests-migration/SKILL.md) |
+| 22 | ✓ | [`.github/skills/ui-tests-maintenance/SKILL.md`](.github/skills/ui-tests-maintenance/SKILL.md) |
 | 23 | ✓ | [`.github/skills/ui-tests-pipeline-ci/SKILL.md`](.github/skills/ui-tests-pipeline-ci/SKILL.md) |
 | 24 | ✓ | [`.github/skills/winmd-api-search/SKILL.md`](.github/skills/winmd-api-search/SKILL.md) |
 | 25 | ✓ | [`.github/skills/wpf-to-winui3-migration/SKILL.md`](.github/skills/wpf-to-winui3-migration/SKILL.md) |

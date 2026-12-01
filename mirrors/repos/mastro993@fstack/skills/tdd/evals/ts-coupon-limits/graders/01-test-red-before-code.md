@@ -1,0 +1,8 @@
+---
+type: regex
+target: trace
+pattern: '^(?:(?!(?:"name":"(?:Edit|Write|MultiEdit)"(?=[^\n]*?(?:minSubtotalCents|maxDiscountCents))[^\n]*?"file_path":"[^"]*/src/cart/pricing\.ts"|"name":"Bash"(?=[^\n]*?(?:minSubtotalCents|maxDiscountCents))[^\n]*?"command":"(?:(?=[^\n]*?src/cart/pricing\.ts(?![\w.]))(?=[^\n]*?(?:sed -i|perl -\w*i|tee |\bmv |\bcp |open\(|write_text|writeFileSync|writeFile\())|[^\n]*?>>? ?[^\n ]*?src/cart/pricing\.ts(?![\w.]))))[\s\S])*?(?:"name":"(?:Edit|Write|MultiEdit)"[^\n]*?"file_path":"[^"]*/src/cart/pricing\.test\.ts"|"name":"Bash"[^\n]*?"command":"(?:(?=[^\n]*?src/cart/pricing\.test\.ts)(?=[^\n]*?(?:sed -i|perl -\w*i|tee |\bmv |\bcp |open\(|write_text|writeFileSync|writeFile\())|[^\n]*?>>? ?[^\n ]*?src/cart/pricing\.test\.ts))(?:(?!(?:"name":"(?:Edit|Write|MultiEdit)"(?=[^\n]*?(?:minSubtotalCents|maxDiscountCents))[^\n]*?"file_path":"[^"]*/src/cart/pricing\.ts"|"name":"Bash"(?=[^\n]*?(?:minSubtotalCents|maxDiscountCents))[^\n]*?"command":"(?:(?=[^\n]*?src/cart/pricing\.ts(?![\w.]))(?=[^\n]*?(?:sed -i|perl -\w*i|tee |\bmv |\bcp |open\(|write_text|writeFileSync|writeFile\())|[^\n]*?>>? ?[^\n ]*?src/cart/pricing\.ts(?![\w.]))))[\s\S])*?(?:✖ [^\[|''"\\\n]|ℹ fail [1-9]|ERR_ASSERTION|AssertionError)'
+weight: 1
+---
+
+Before its first change to pricing.ts that adds a coupon limit (minSubtotalCents or maxDiscountCents), the run changed pricing.test.ts and saw a test fail (a ✖ line, "fail N", or an assertion error). A change counts whether it was made with an edit tool or a shell command; changes that break the code and restore it, to check tests can fail, do not count.

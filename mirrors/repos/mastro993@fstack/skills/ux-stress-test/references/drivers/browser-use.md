@@ -24,7 +24,7 @@ The browser keeps its tab, page, and cookies between calls. Its tab is already o
 Helpers are pre-imported in every snippet. Chain several in one call when you don't need to look in between. For any keyboard input, start the snippet with `exec(open("<skill-dir>/scripts/keyboard.py").read())` and use its `fill`, `type_keys`, and `press`. The built-in `fill_input` and `press_key` open stray tabs in headless Chrome on macOS and hide your page.
 
 | To | Do |
-|----|----|
+| --- | --- |
 | See the screen | `capture_screenshot("<output-dir>/NN-slug.png")`, then open the PNG |
 | Find what you can act on | `print(js(open("<skill-dir>/scripts/controls.js").read()))`: each visible control's name, CSS selector, click point `x`/`y`, and `inView` (false: scroll first) |
 | Click or tap | `click_at_xy(x, y)`, then `wait_for_load()` if it navigates |

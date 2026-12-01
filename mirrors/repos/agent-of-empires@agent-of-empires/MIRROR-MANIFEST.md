@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followed patterns, 27 file(s) materialized.
+Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 9 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followe
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 27 |
+| Followed pats | 9 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 8 followe
 
 - `docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`
 - `docs/adr/0004-cli-writes-through-the-daemon.md`
+- `docs/development/debugging-ci-flakes.md`
 - `CONTRIBUTING.md`
 - `MAINTAINERS.md`
 - `CODE_OF_CONDUCT.md`
@@ -91,8 +92,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
 | 24 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
 | 25 | → | [`docs/development.md`](docs/development.md) |
-| 26 | → | [`docs/development/releases.md`](docs/development/releases.md) |
-| 27 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 26 | → | [`docs/development/debugging-ci-flakes.md`](docs/development/debugging-ci-flakes.md) |
+| 27 | → | [`docs/development/releases.md`](docs/development/releases.md) |
+| 28 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
 
 ---
 

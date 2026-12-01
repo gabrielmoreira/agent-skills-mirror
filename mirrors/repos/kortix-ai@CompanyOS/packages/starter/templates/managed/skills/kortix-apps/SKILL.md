@@ -271,6 +271,10 @@ kortix apps access <app> --viewer api
 - In the browser: `createKortix({ backendUrl: '/_kortix/api/v1', getToken: kortixAppViewerToken() })`
   from `@kortix/sdk`. Never call `https://api.kortix.com/v1` from the browser.
 - Never give the App a personal PAT or API key. Never log the viewer headers.
+- In a workspace that requires MFA, the viewer token passes the second factor
+  for 8 h after the viewer opened the App from Kortix with it. After that the
+  API answers `403 account_mfa_required` with `reopen_required: true`: ask the
+  viewer to open the App again from Kortix.
 
 ## Apps that use other Apps
 

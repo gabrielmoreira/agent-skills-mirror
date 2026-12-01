@@ -92,5 +92,6 @@ Read back with `gh pr view --json title,body,url`: the title as written, every p
 The link and the title, then a line each for what the reviewer should know and what's left to the user, dropping empty lines:
 
 **fix(checkout): [#42] reject expired coupons** — https://github.com/readwell-dev/shop/pull/57 (draft)
+
 - Previews: checkout before and after, attached.
 - Left to you: the two manual checks, and marking it ready.

@@ -29,7 +29,7 @@ Check available types silently with `Artifact {action: "list", scope: "types"}` 
 | `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `delete`, `share` | Discover types/artifacts, create/update project files, invoke type actions (`check`, `upload`, `context`, `snapshot`, `read`, `update`, `export`, `import`, `asking`, …), open pages/panels. |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | Read and atomically write JSON documents for `db`-backed types (`whiteboard`, `data`, `motion`). |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | Read comment threads, reply as the agent, resolve/reopen threads, or block waiting for user comments. |
-| `ShowArtifact` | `{url}` | *Shown only in apps supporting MCP Apps (`io.modelcontextprotocol/ui`).* Embeds the live artifact page directly inside the chat conversation. When the app keeps the page out of the card (Codex shows only https pages in its cards, so it refuses the local page), the card says so at once and offers Open in browser and the page's address to copy. |
+| `ShowArtifact` | `{url?}` | *Shown only in apps supporting MCP Apps (`io.modelcontextprotocol/ui`).* Embeds the live artifact page (or the Open Artifact library when `url` is omitted, such as when opened from Antigravity's left sidebar or side-pane `+` menu: the library page DSH and Desktop show, whose cards open an artifact in the same view with a **Library** button back, and whose type tiles make a new one). When the app keeps the page out of the card (Codex shows only https pages in its cards, so it refuses the local page), the card says so at once and offers Open in browser and the page's address to copy. |
 
 ### B. CLI fallback (any agent without MCP tools)
 
@@ -89,6 +89,7 @@ Users actively edit artifacts in the live browser page between turns. Always gua
 
 - **Reuse the existing artifact**: Find it with `Artifact {action: "list"}` and modify it in place. Do not create duplicate artifacts for new versions.
 - **Read before editing**: `list` flags user-edited artifacts as `changed`; `read` reports `changed_files`. Always re-read touched files/documents/cells before editing.
+- **Large file lists**: `Artifact {action: "read", url}` (and folder reads with `path`) returns up to 400 files per page with `total_files`. When more files remain, it returns `next_cursor`; pass `cursor` (and optional `limit`, up to 400) to page through the rest.
 - **Pass `if_match`**:
   - On `Artifact {action: "publish", url, files, if_match}`: pass each file's `sha256` from your last read.
   - On `ArtifactData` `set` / `delete` of an existing doc: pass `if_match: "<sha256>"`.

@@ -1592,6 +1592,18 @@ do not count toward the bound, and gstack reads them in git calls of at most
 on this branch matching <patterns>. They are not in your diff; do not report on
 their absence.`
 
+**Edits after review.** A file that changed since review and that the base
+policy's selection at HEAD excludes (a golden a base merge regenerated, say) is
+in no reader's diff, so `gstack-ship-release finish` routes it as `excluded=<n>` on
+`ROUTE:` and prints `REVIEW_EXCLUDED: <path>`, instead of stopping for a new
+review of a diff that leaves it out (GBRA-108: a regenerated golden on
+gbrain#10787). It reads the same selection `gstack-ship-receipt write` records,
+from `origin/<base>`, so a branch's own patterns never count; a kept file (a
+gate path, a gate-tagged, code, config or agent-prose file), a file under the
+base policy's `review.risk_paths` and every other file still stop. CI and the
+finish lanes still test the excluded file, and it does not stale the Step 14.5
+docs audit.
+
 <a id="review-content-patterns"></a>
 ### `review_content_patterns`: published data with code-shaped names
 
@@ -1817,7 +1829,9 @@ construction:
    `blocking` is a CRITICAL defect: a test that would fail, a production break, a
    security or data-loss defect. Everything else (an advisory, an informational
    item, a test gap, a wording note) is below the floor. Pass 1 fixes findings in
-   the diff (`scope: fix`). A blocking finding in code the PR did not change is
+   the diff (`scope: fix`). A CRITICAL `testing` finding on a test file the diff does
+   not touch (an unchanged test the diff breaks) is a blocking defect and `scope: fix`,
+   since the test passed on the base (HARN-92). Any other blocking finding in code the PR did not change is
    `scope: defer`: `gstack-review-scope defer` records it for the PR, files no
    issue, and `render` writes it under `## Deferred findings` in the PR body, which
    goes through the PR body's publication scan. Below-floor findings outside the diff,

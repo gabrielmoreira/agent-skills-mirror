@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `backnotprop/plannotator` — 26 default patterns, 13 followed patterns, 62 file(s) materialized.
+Mirror of `backnotprop/plannotator` — 26 default patterns, 13 followed patterns, 63 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `backnotprop/plannotator` — 26 default patterns, 13 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 13 |
-| Files         | 62 |
+| Files         | 63 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -87,52 +87,53 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`apps/skills/claude/plannotator-inbox/SKILL.md`](apps/skills/claude/plannotator-inbox/SKILL.md) |
 | 15 | ✓ | [`apps/skills/claude/plannotator-last/SKILL.md`](apps/skills/claude/plannotator-last/SKILL.md) |
 | 16 | ✓ | [`apps/skills/claude/plannotator-review/SKILL.md`](apps/skills/claude/plannotator-review/SKILL.md) |
-| 17 | ✓ | [`apps/skills/core/plannotator-annotate/SKILL.md`](apps/skills/core/plannotator-annotate/SKILL.md) |
-| 18 | ✓ | [`apps/skills/core/plannotator-inbox/SKILL.md`](apps/skills/core/plannotator-inbox/SKILL.md) |
-| 19 | ✓ | [`apps/skills/core/plannotator-last/SKILL.md`](apps/skills/core/plannotator-last/SKILL.md) |
-| 20 | ✓ | [`apps/skills/core/plannotator-review/SKILL.md`](apps/skills/core/plannotator-review/SKILL.md) |
-| 21 | ✓ | [`apps/skills/core/plannotator/SKILL.md`](apps/skills/core/plannotator/SKILL.md) |
-| 22 | ✓ | [`apps/skills/extra/plannotator-compound/SKILL.md`](apps/skills/extra/plannotator-compound/SKILL.md) |
-| 23 | ✓ | [`apps/skills/extra/plannotator-setup-goal/SKILL.md`](apps/skills/extra/plannotator-setup-goal/SKILL.md) |
-| 24 | ✓ | [`apps/skills/extra/plannotator-visual-explainer/SKILL.md`](apps/skills/extra/plannotator-visual-explainer/SKILL.md) |
-| 25 | ✓ | [`apps/vibe/skills/plannotator-annotate/SKILL.md`](apps/vibe/skills/plannotator-annotate/SKILL.md) |
-| 26 | ✓ | [`apps/vibe/skills/plannotator-last/SKILL.md`](apps/vibe/skills/plannotator-last/SKILL.md) |
-| 27 | ✓ | [`apps/vibe/skills/plannotator-review/SKILL.md`](apps/vibe/skills/plannotator-review/SKILL.md) |
-| 28 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 29 | ✓ | [`docs/agent-guides/inbox-accounts.md`](docs/agent-guides/inbox-accounts.md) |
-| 30 | ✓ | [`docs/agent-guides/inbox-canvas.md`](docs/agent-guides/inbox-canvas.md) |
-| 31 | ✓ | [`docs/agent-guides/inbox-cloudflare-access.md`](docs/agent-guides/inbox-cloudflare-access.md) |
-| 32 | ✓ | [`docs/agent-guides/inbox-compose.md`](docs/agent-guides/inbox-compose.md) |
-| 33 | ✓ | [`docs/agent-guides/inbox-files-and-guides.md`](docs/agent-guides/inbox-files-and-guides.md) |
-| 34 | ✓ | [`docs/agent-guides/inbox-foundation.md`](docs/agent-guides/inbox-foundation.md) |
-| 35 | ✓ | [`docs/agent-guides/inbox-grid.md`](docs/agent-guides/inbox-grid.md) |
-| 36 | ✓ | [`docs/agent-guides/inbox-launch.md`](docs/agent-guides/inbox-launch.md) |
-| 37 | ✓ | [`docs/agent-guides/inbox-messages.md`](docs/agent-guides/inbox-messages.md) |
-| 38 | ✓ | [`docs/agent-guides/inbox-notifications-and-agents.md`](docs/agent-guides/inbox-notifications-and-agents.md) |
-| 39 | ✓ | [`docs/agent-guides/inbox-phones-and-security.md`](docs/agent-guides/inbox-phones-and-security.md) |
-| 40 | ✓ | [`docs/agent-guides/inbox-plans.md`](docs/agent-guides/inbox-plans.md) |
-| 41 | ✓ | [`docs/agent-guides/inbox-review-only.md`](docs/agent-guides/inbox-review-only.md) |
-| 42 | ✓ | [`docs/agent-guides/inbox-routines.md`](docs/agent-guides/inbox-routines.md) |
-| 43 | ✓ | [`docs/agent-guides/inbox-run-and-secrets.md`](docs/agent-guides/inbox-run-and-secrets.md) |
-| 44 | ✓ | [`docs/agent-guides/inbox-ship.md`](docs/agent-guides/inbox-ship.md) |
-| 45 | ✓ | [`docs/agent-guides/inbox-system.md`](docs/agent-guides/inbox-system.md) |
-| 46 | ✓ | [`docs/agent-guides/inbox-window.md`](docs/agent-guides/inbox-window.md) |
-| 47 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
-| 48 | ✓ | [`packages/ui/CLAUDE.md`](packages/ui/CLAUDE.md) |
-| 49 | ✓ | [`packages/ui/PELE.md`](packages/ui/PELE.md) |
-| 50 | → | [`docs/agent-guides/annotate.md`](docs/agent-guides/annotate.md) |
-| 51 | → | [`docs/agent-guides/claude-code-mod.md`](docs/agent-guides/claude-code-mod.md) |
-| 52 | → | [`docs/agent-guides/code-review.md`](docs/agent-guides/code-review.md) |
-| 53 | → | [`docs/agent-guides/environment.md`](docs/agent-guides/environment.md) |
-| 54 | → | [`docs/agent-guides/guides-and-shared-ui.md`](docs/agent-guides/guides-and-shared-ui.md) |
-| 55 | → | [`docs/agent-guides/inbox-machines.md`](docs/agent-guides/inbox-machines.md) |
-| 56 | → | [`docs/agent-guides/inbox.md`](docs/agent-guides/inbox.md) |
-| 57 | → | [`docs/agent-guides/mobile.md`](docs/agent-guides/mobile.md) |
-| 58 | → | [`docs/agent-guides/opencode-t3-and-codex.md`](docs/agent-guides/opencode-t3-and-codex.md) |
-| 59 | → | [`docs/agent-guides/plan-review.md`](docs/agent-guides/plan-review.md) |
-| 60 | → | [`docs/agent-guides/project-and-development.md`](docs/agent-guides/project-and-development.md) |
-| 61 | → | [`docs/agent-guides/server-and-storage.md`](docs/agent-guides/server-and-storage.md) |
-| 62 | → | [`packages/ui/README.md`](packages/ui/README.md) |
+| 17 | ✓ | [`apps/skills/core/diagram/SKILL.md`](apps/skills/core/diagram/SKILL.md) |
+| 18 | ✓ | [`apps/skills/core/plannotator-annotate/SKILL.md`](apps/skills/core/plannotator-annotate/SKILL.md) |
+| 19 | ✓ | [`apps/skills/core/plannotator-inbox/SKILL.md`](apps/skills/core/plannotator-inbox/SKILL.md) |
+| 20 | ✓ | [`apps/skills/core/plannotator-last/SKILL.md`](apps/skills/core/plannotator-last/SKILL.md) |
+| 21 | ✓ | [`apps/skills/core/plannotator-review/SKILL.md`](apps/skills/core/plannotator-review/SKILL.md) |
+| 22 | ✓ | [`apps/skills/core/plannotator/SKILL.md`](apps/skills/core/plannotator/SKILL.md) |
+| 23 | ✓ | [`apps/skills/extra/plannotator-compound/SKILL.md`](apps/skills/extra/plannotator-compound/SKILL.md) |
+| 24 | ✓ | [`apps/skills/extra/plannotator-setup-goal/SKILL.md`](apps/skills/extra/plannotator-setup-goal/SKILL.md) |
+| 25 | ✓ | [`apps/skills/extra/plannotator-visual-explainer/SKILL.md`](apps/skills/extra/plannotator-visual-explainer/SKILL.md) |
+| 26 | ✓ | [`apps/vibe/skills/plannotator-annotate/SKILL.md`](apps/vibe/skills/plannotator-annotate/SKILL.md) |
+| 27 | ✓ | [`apps/vibe/skills/plannotator-last/SKILL.md`](apps/vibe/skills/plannotator-last/SKILL.md) |
+| 28 | ✓ | [`apps/vibe/skills/plannotator-review/SKILL.md`](apps/vibe/skills/plannotator-review/SKILL.md) |
+| 29 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 30 | ✓ | [`docs/agent-guides/inbox-accounts.md`](docs/agent-guides/inbox-accounts.md) |
+| 31 | ✓ | [`docs/agent-guides/inbox-canvas.md`](docs/agent-guides/inbox-canvas.md) |
+| 32 | ✓ | [`docs/agent-guides/inbox-cloudflare-access.md`](docs/agent-guides/inbox-cloudflare-access.md) |
+| 33 | ✓ | [`docs/agent-guides/inbox-compose.md`](docs/agent-guides/inbox-compose.md) |
+| 34 | ✓ | [`docs/agent-guides/inbox-files-and-guides.md`](docs/agent-guides/inbox-files-and-guides.md) |
+| 35 | ✓ | [`docs/agent-guides/inbox-foundation.md`](docs/agent-guides/inbox-foundation.md) |
+| 36 | ✓ | [`docs/agent-guides/inbox-grid.md`](docs/agent-guides/inbox-grid.md) |
+| 37 | ✓ | [`docs/agent-guides/inbox-launch.md`](docs/agent-guides/inbox-launch.md) |
+| 38 | ✓ | [`docs/agent-guides/inbox-messages.md`](docs/agent-guides/inbox-messages.md) |
+| 39 | ✓ | [`docs/agent-guides/inbox-notifications-and-agents.md`](docs/agent-guides/inbox-notifications-and-agents.md) |
+| 40 | ✓ | [`docs/agent-guides/inbox-phones-and-security.md`](docs/agent-guides/inbox-phones-and-security.md) |
+| 41 | ✓ | [`docs/agent-guides/inbox-plans.md`](docs/agent-guides/inbox-plans.md) |
+| 42 | ✓ | [`docs/agent-guides/inbox-review-only.md`](docs/agent-guides/inbox-review-only.md) |
+| 43 | ✓ | [`docs/agent-guides/inbox-routines.md`](docs/agent-guides/inbox-routines.md) |
+| 44 | ✓ | [`docs/agent-guides/inbox-run-and-secrets.md`](docs/agent-guides/inbox-run-and-secrets.md) |
+| 45 | ✓ | [`docs/agent-guides/inbox-ship.md`](docs/agent-guides/inbox-ship.md) |
+| 46 | ✓ | [`docs/agent-guides/inbox-system.md`](docs/agent-guides/inbox-system.md) |
+| 47 | ✓ | [`docs/agent-guides/inbox-window.md`](docs/agent-guides/inbox-window.md) |
+| 48 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
+| 49 | ✓ | [`packages/ui/CLAUDE.md`](packages/ui/CLAUDE.md) |
+| 50 | ✓ | [`packages/ui/PELE.md`](packages/ui/PELE.md) |
+| 51 | → | [`docs/agent-guides/annotate.md`](docs/agent-guides/annotate.md) |
+| 52 | → | [`docs/agent-guides/claude-code-mod.md`](docs/agent-guides/claude-code-mod.md) |
+| 53 | → | [`docs/agent-guides/code-review.md`](docs/agent-guides/code-review.md) |
+| 54 | → | [`docs/agent-guides/environment.md`](docs/agent-guides/environment.md) |
+| 55 | → | [`docs/agent-guides/guides-and-shared-ui.md`](docs/agent-guides/guides-and-shared-ui.md) |
+| 56 | → | [`docs/agent-guides/inbox-machines.md`](docs/agent-guides/inbox-machines.md) |
+| 57 | → | [`docs/agent-guides/inbox.md`](docs/agent-guides/inbox.md) |
+| 58 | → | [`docs/agent-guides/mobile.md`](docs/agent-guides/mobile.md) |
+| 59 | → | [`docs/agent-guides/opencode-t3-and-codex.md`](docs/agent-guides/opencode-t3-and-codex.md) |
+| 60 | → | [`docs/agent-guides/plan-review.md`](docs/agent-guides/plan-review.md) |
+| 61 | → | [`docs/agent-guides/project-and-development.md`](docs/agent-guides/project-and-development.md) |
+| 62 | → | [`docs/agent-guides/server-and-storage.md`](docs/agent-guides/server-and-storage.md) |
+| 63 | → | [`packages/ui/README.md`](packages/ui/README.md) |
 
 ---
 
