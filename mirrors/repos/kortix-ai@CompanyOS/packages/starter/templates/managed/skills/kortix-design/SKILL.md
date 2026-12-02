@@ -216,6 +216,10 @@ Remove every one you find:
 2. Check the screenshots against the style the user asked for (or the
    default look), "Components", the dashboard section when it applies, and "Signs of a
    sloppy, AI-made page".
-3. Fix what fails, then screenshot again. You are done when the new
-   screenshots pass every check.
+3. Fix what fails in one pass, then screenshot once more to confirm the
+   fixes. Stop there: further polish is for the user to ask for.
+
+A single page shared as an artifact (an explainer, a report, a deck) follows
+the artifact's "Check once" rule (`kortix-artifacts`) instead: one look at
+desktop and phone width, one fix pass.
 

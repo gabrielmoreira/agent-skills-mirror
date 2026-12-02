@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 83 file(s) materialized.
+Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 84 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 83 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 83 |
+| Files         | 84 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -141,8 +141,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 79 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
 | 80 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
 | 81 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
-| 82 | → | [`blueprints/README.md`](blueprints/README.md) |
-| 83 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
+| 82 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
+| 83 | → | [`blueprints/README.md`](blueprints/README.md) |
+| 84 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
 
 ---
 

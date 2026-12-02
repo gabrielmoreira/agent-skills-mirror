@@ -2,7 +2,7 @@
 
 # Core Loop Engines, Genre Modifiers, and Quality Floor
 
-Read alongside [3C contracts](game-3c-modules.md) during planning. Pick **one primary Core Loop Engine** (plus at most one complementary secondary engine) and instantiate its Target Bar and Hard Fails in `design/plan.md`.
+**Scope:** Optional deep genre mechanics & balance reference (load only for complex multi-level puzzles, strategy-combo, or economy tuning). Pick **one primary Core Loop Engine** (plus at most one complementary secondary engine) and instantiate its Target Bar and Hard Fails in your plan.
 
 ## 1. Universal Quality Floor (Every Game)
 
@@ -66,4 +66,4 @@ Read alongside [3C contracts](game-3c-modules.md) during planning. Pick **one pr
 - **Horror / escape:** Chained spatial clues, readable light/dark contrast, telegraphed threat cues, touch-reachable interactions.
 - **Visual novel (`story`):** Consistent character/scene illustration, tap-to-complete / tap-to-advance dialogue box, ≥ 3 stateful choices, ≥ 2 endings, backlog, readable `390×844` layout.
 - **Co-op survival (existing multiplayer):** Distinct enemy roles, Boss telegraph, ally revive ring, `?room=` auto-join verified via `playtest`.
-- **Playable Ad:** Follows [game-playable-ad.md](game-playable-ad.md) overrides.
+- **Playable Ad:** Follows the playable-ad format overrides routed from `section="start"`.

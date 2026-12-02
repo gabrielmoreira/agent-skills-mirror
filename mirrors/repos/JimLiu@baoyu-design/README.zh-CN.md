@@ -143,7 +143,7 @@ CLI 可以看到完整列表。
 
 ## 开发
 
-怎么准备环境、要跑什么、PR 要写什么，见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。
+由于 PR 较多、维护精力有限，目前不再接受外部 PR；如遇到问题，请描述清楚后[提交 Issue](https://github.com/JimLiu/open-artifact/issues/new/choose)。本地环境准备和 Issue 说明见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
 
 ### 从源码构建
 

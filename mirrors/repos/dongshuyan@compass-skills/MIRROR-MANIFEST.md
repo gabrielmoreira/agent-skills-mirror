@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `dongshuyan/compass-skills` — 26 default patterns, 0 followed patterns, 125 file(s) materialized.
+Mirror of `dongshuyan/compass-skills` — 26 default patterns, 0 followed patterns, 131 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dongshuyan/compass-skills` — 26 default patterns, 0 followed patter
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 125 |
+| Files         | 131 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -148,42 +148,48 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 87 | ✓ | [`skills/session-handoff-prompt/scripts/smoke_test_handoff.py`](skills/session-handoff-prompt/scripts/smoke_test_handoff.py) |
 | 88 | ✓ | [`skills/session-handoff-prompt/scripts/validate_handoff_prompt.py`](skills/session-handoff-prompt/scripts/validate_handoff_prompt.py) |
 | 89 | ✓ | [`skills/session-handoff-prompt/SKILL.md`](skills/session-handoff-prompt/SKILL.md) |
-| 90 | ✓ | [`skills/task-clarifier/agents/openai.yaml`](skills/task-clarifier/agents/openai.yaml) |
-| 91 | ✓ | [`skills/task-clarifier/evals/test_behavior_guards.py`](skills/task-clarifier/evals/test_behavior_guards.py) |
-| 92 | ✓ | [`skills/task-clarifier/evals/test_trigger_contract.py`](skills/task-clarifier/evals/test_trigger_contract.py) |
-| 93 | ✓ | [`skills/task-clarifier/SKILL.md`](skills/task-clarifier/SKILL.md) |
-| 94 | ✓ | [`skills/task-forest/agents/openai.yaml`](skills/task-forest/agents/openai.yaml) |
-| 95 | ✓ | [`skills/task-forest/assets/task-forest-overview.html`](skills/task-forest/assets/task-forest-overview.html) |
-| 96 | ✓ | [`skills/task-forest/references/concurrency.md`](skills/task-forest/references/concurrency.md) |
-| 97 | ✓ | [`skills/task-forest/references/goal-alignment.md`](skills/task-forest/references/goal-alignment.md) |
-| 98 | ✓ | [`skills/task-forest/references/html-visualization-contract.md`](skills/task-forest/references/html-visualization-contract.md) |
-| 99 | ✓ | [`skills/task-forest/references/integration-contract.md`](skills/task-forest/references/integration-contract.md) |
-| 100 | ✓ | [`skills/task-forest/references/node-types.md`](skills/task-forest/references/node-types.md) |
-| 101 | ✓ | [`skills/task-forest/references/schema.md`](skills/task-forest/references/schema.md) |
-| 102 | ✓ | [`skills/task-forest/references/session-close-workflow.md`](skills/task-forest/references/session-close-workflow.md) |
-| 103 | ✓ | [`skills/task-forest/scripts/task_forest_html.py`](skills/task-forest/scripts/task_forest_html.py) |
-| 104 | ✓ | [`skills/task-forest/scripts/task_forest_ordering.py`](skills/task-forest/scripts/task_forest_ordering.py) |
-| 105 | ✓ | [`skills/task-forest/scripts/task_forest.py`](skills/task-forest/scripts/task_forest.py) |
-| 106 | ✓ | [`skills/task-forest/scripts/validate_task_forest_export.py`](skills/task-forest/scripts/validate_task_forest_export.py) |
-| 107 | ✓ | [`skills/task-forest/SKILL.md`](skills/task-forest/SKILL.md) |
-| 108 | ✓ | [`skills/task-planner/agents/openai.yaml`](skills/task-planner/agents/openai.yaml) |
-| 109 | ✓ | [`skills/task-planner/assets/report.html`](skills/task-planner/assets/report.html) |
-| 110 | ✓ | [`skills/task-planner/references/plan-format.md`](skills/task-planner/references/plan-format.md) |
-| 111 | ✓ | [`skills/task-planner/scripts/events.py`](skills/task-planner/scripts/events.py) |
-| 112 | ✓ | [`skills/task-planner/scripts/model.py`](skills/task-planner/scripts/model.py) |
-| 113 | ✓ | [`skills/task-planner/scripts/plan.py`](skills/task-planner/scripts/plan.py) |
-| 114 | ✓ | [`skills/task-planner/SKILL.md`](skills/task-planner/SKILL.md) |
-| 115 | ✓ | [`skills/user-profile-keeper/agents/openai.yaml`](skills/user-profile-keeper/agents/openai.yaml) |
-| 116 | ✓ | [`skills/user-profile-keeper/references/examples.md`](skills/user-profile-keeper/references/examples.md) |
-| 117 | ✓ | [`skills/user-profile-keeper/references/privacy-boundary.md`](skills/user-profile-keeper/references/privacy-boundary.md) |
-| 118 | ✓ | [`skills/user-profile-keeper/references/profile-schema.md`](skills/user-profile-keeper/references/profile-schema.md) |
-| 119 | ✓ | [`skills/user-profile-keeper/references/questionnaire.md`](skills/user-profile-keeper/references/questionnaire.md) |
-| 120 | ✓ | [`skills/user-profile-keeper/references/task-clarifier-integration.md`](skills/user-profile-keeper/references/task-clarifier-integration.md) |
-| 121 | ✓ | [`skills/user-profile-keeper/references/update-policy.md`](skills/user-profile-keeper/references/update-policy.md) |
-| 122 | ✓ | [`skills/user-profile-keeper/scripts/onboarding_webui.py`](skills/user-profile-keeper/scripts/onboarding_webui.py) |
-| 123 | ✓ | [`skills/user-profile-keeper/scripts/profile_store.py`](skills/user-profile-keeper/scripts/profile_store.py) |
-| 124 | ✓ | [`skills/user-profile-keeper/scripts/smoke_test_onboarding.py`](skills/user-profile-keeper/scripts/smoke_test_onboarding.py) |
-| 125 | ✓ | [`skills/user-profile-keeper/SKILL.md`](skills/user-profile-keeper/SKILL.md) |
+| 90 | ✓ | [`skills/task-alignment/agents/openai.yaml`](skills/task-alignment/agents/openai.yaml) |
+| 91 | ✓ | [`skills/task-alignment/evals/test_auto_trigger_contract.py`](skills/task-alignment/evals/test_auto_trigger_contract.py) |
+| 92 | ✓ | [`skills/task-alignment/evals/test_behavior_guards.py`](skills/task-alignment/evals/test_behavior_guards.py) |
+| 93 | ✓ | [`skills/task-alignment/evals/test_split_contract.py`](skills/task-alignment/evals/test_split_contract.py) |
+| 94 | ✓ | [`skills/task-alignment/evals/test_trigger_contract.py`](skills/task-alignment/evals/test_trigger_contract.py) |
+| 95 | ✓ | [`skills/task-alignment/SKILL.md`](skills/task-alignment/SKILL.md) |
+| 96 | ✓ | [`skills/task-clarifier/agents/openai.yaml`](skills/task-clarifier/agents/openai.yaml) |
+| 97 | ✓ | [`skills/task-clarifier/evals/test_behavior_guards.py`](skills/task-clarifier/evals/test_behavior_guards.py) |
+| 98 | ✓ | [`skills/task-clarifier/evals/test_trigger_contract.py`](skills/task-clarifier/evals/test_trigger_contract.py) |
+| 99 | ✓ | [`skills/task-clarifier/SKILL.md`](skills/task-clarifier/SKILL.md) |
+| 100 | ✓ | [`skills/task-forest/agents/openai.yaml`](skills/task-forest/agents/openai.yaml) |
+| 101 | ✓ | [`skills/task-forest/assets/task-forest-overview.html`](skills/task-forest/assets/task-forest-overview.html) |
+| 102 | ✓ | [`skills/task-forest/references/concurrency.md`](skills/task-forest/references/concurrency.md) |
+| 103 | ✓ | [`skills/task-forest/references/goal-alignment.md`](skills/task-forest/references/goal-alignment.md) |
+| 104 | ✓ | [`skills/task-forest/references/html-visualization-contract.md`](skills/task-forest/references/html-visualization-contract.md) |
+| 105 | ✓ | [`skills/task-forest/references/integration-contract.md`](skills/task-forest/references/integration-contract.md) |
+| 106 | ✓ | [`skills/task-forest/references/node-types.md`](skills/task-forest/references/node-types.md) |
+| 107 | ✓ | [`skills/task-forest/references/schema.md`](skills/task-forest/references/schema.md) |
+| 108 | ✓ | [`skills/task-forest/references/session-close-workflow.md`](skills/task-forest/references/session-close-workflow.md) |
+| 109 | ✓ | [`skills/task-forest/scripts/task_forest_html.py`](skills/task-forest/scripts/task_forest_html.py) |
+| 110 | ✓ | [`skills/task-forest/scripts/task_forest_ordering.py`](skills/task-forest/scripts/task_forest_ordering.py) |
+| 111 | ✓ | [`skills/task-forest/scripts/task_forest.py`](skills/task-forest/scripts/task_forest.py) |
+| 112 | ✓ | [`skills/task-forest/scripts/validate_task_forest_export.py`](skills/task-forest/scripts/validate_task_forest_export.py) |
+| 113 | ✓ | [`skills/task-forest/SKILL.md`](skills/task-forest/SKILL.md) |
+| 114 | ✓ | [`skills/task-planner/agents/openai.yaml`](skills/task-planner/agents/openai.yaml) |
+| 115 | ✓ | [`skills/task-planner/assets/report.html`](skills/task-planner/assets/report.html) |
+| 116 | ✓ | [`skills/task-planner/references/plan-format.md`](skills/task-planner/references/plan-format.md) |
+| 117 | ✓ | [`skills/task-planner/scripts/events.py`](skills/task-planner/scripts/events.py) |
+| 118 | ✓ | [`skills/task-planner/scripts/model.py`](skills/task-planner/scripts/model.py) |
+| 119 | ✓ | [`skills/task-planner/scripts/plan.py`](skills/task-planner/scripts/plan.py) |
+| 120 | ✓ | [`skills/task-planner/SKILL.md`](skills/task-planner/SKILL.md) |
+| 121 | ✓ | [`skills/user-profile-keeper/agents/openai.yaml`](skills/user-profile-keeper/agents/openai.yaml) |
+| 122 | ✓ | [`skills/user-profile-keeper/references/examples.md`](skills/user-profile-keeper/references/examples.md) |
+| 123 | ✓ | [`skills/user-profile-keeper/references/privacy-boundary.md`](skills/user-profile-keeper/references/privacy-boundary.md) |
+| 124 | ✓ | [`skills/user-profile-keeper/references/profile-schema.md`](skills/user-profile-keeper/references/profile-schema.md) |
+| 125 | ✓ | [`skills/user-profile-keeper/references/questionnaire.md`](skills/user-profile-keeper/references/questionnaire.md) |
+| 126 | ✓ | [`skills/user-profile-keeper/references/task-clarifier-integration.md`](skills/user-profile-keeper/references/task-clarifier-integration.md) |
+| 127 | ✓ | [`skills/user-profile-keeper/references/update-policy.md`](skills/user-profile-keeper/references/update-policy.md) |
+| 128 | ✓ | [`skills/user-profile-keeper/scripts/onboarding_webui.py`](skills/user-profile-keeper/scripts/onboarding_webui.py) |
+| 129 | ✓ | [`skills/user-profile-keeper/scripts/profile_store.py`](skills/user-profile-keeper/scripts/profile_store.py) |
+| 130 | ✓ | [`skills/user-profile-keeper/scripts/smoke_test_onboarding.py`](skills/user-profile-keeper/scripts/smoke_test_onboarding.py) |
+| 131 | ✓ | [`skills/user-profile-keeper/SKILL.md`](skills/user-profile-keeper/SKILL.md) |
 
 ---
 

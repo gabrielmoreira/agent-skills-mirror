@@ -2,7 +2,9 @@
 
 # Game Review Rubric
 
-Run this before setting `status: "ready"` or publishing. Automated checks raise the floor; headless captures do not replace human play, real GPU/touch performance, or audible review.
+**Scope:** Optional audit checklist for complex Full Track, 3D, or Playable Ad builds (Fast Track single-pass verification is self-contained in `SKILL.md`).
+
+Automated checks raise the floor; headless captures do not replace human play, real GPU/touch performance, or audible review.
 
 ## 1. Mechanical & Functional Gate (Fix Every Failure Before `ready`)
 
@@ -15,18 +17,18 @@ Run this before setting `status: "ready"` or publishing. Automated checks raise 
    - `openmotion_game_validate` passes with zero blocking diagnostics (and resolve any 3D kinematics static warnings).
    - Games using `logic.js`: 3-tier `openmotion_game_simulate` passes (`reference` wins, degraded struggles, `idle` loses cleanly).
    - All games (primary for `realtime-3d` / `sandbox-explore`): `openmotion_game_playtest` passes all assertions — `window.__omGame.runSelfTests()`, `stats.kinematics` stability assertions on 3D humanoid builds, multi-point `{ type: "screenshot" }` + `{ type: "burst" }` motion inspection, and zero horizontal overflow at `390×844` under peak HUD density.
-7. **Visual Critique & Focused Polish Pass (`Full Track` / `realtime-3d`):** Inspect the first passing contact sheet against `design/style.md` across 5 pillars and run one focused polish pass if any underperforms:
+7. **Visual Critique & Focused Polish Pass (`Full Track` / `realtime-3d`):** Inspect the first passing contact sheet against your pinned style direction across 5 pillars and run one focused polish pass if any underperforms:
    - *Lighting & Atmosphere:* Style-matched key/fill/fog/IBL, selective bloom where fitting, zero GLSL `NaN` artifacts.
-   - *Pose, Rig & Smooth Motion:* Native Mixamo clips and/or `vendor/HumanoidRigController.js` driving grounded stances, real hand-socket weapons, smooth `Quaternion.slerp`, and clean `burst` motion continuity — no upright A-pose puppets, 30 Hz leg flicker, or 1-frame limb snaps ([game-3d-animation.md](game-3d-animation.md)).
+   - *Pose, Rig & Smooth Motion:* Native Mixamo clips and/or `vendor/HumanoidRigController.js` driving grounded stances, real hand-socket weapons, smooth `Quaternion.slerp`, and clean `burst` motion continuity — no upright A-pose puppets, 30 Hz leg flicker, or 1-frame limb snaps.
    - *Material & Landmark Parity:* Held gear and primary-sightline props match hero PBR fidelity (no flat single-color extrusions beside sculpted PBR characters).
    - *Action Feedback:* Crisp trails, radial sparks (`fog: false`), hit-stop/recoil, and reciprocal hit reactions.
    - *Camera Stability:* Smooth follow/lookAt damping, bounded yaw deltas, unobstructed sightlines in close quarters.
 8. **Audio & accessibility:** User-gesture AudioContext unlock, responsive SFX **and** a looping BGM bed (generated or WebAudio fallback unless silence was requested), mute toggle for both, playable muted, graceful asset-load fallbacks, `prefers-reduced-motion` respect (no > 3 Hz full-screen flashes), and touch controls (≥ 48–56 px targets).
-9. **Metadata, cover & licenses:** Game-only 1280×720 cover via `openmotion_game_capture_cover`, concise English + `zh-CN` metadata via `openmotion_game_update_meta`, and preserved `vendor/` / `characters/` licenses.
+9. **Metadata, cover & licenses:** Game-only 1280×720 (landscape) or 720×1280 (portrait) cover via `openmotion_game_capture_cover`, concise English + `zh-CN` metadata via `openmotion_game_update_meta`, and preserved `vendor/` / `characters/` licenses.
 
 ## 2. Playable-Ad Addendum
 
-For **Format: playable ad**, score each criterion 0 (missing), 1 (partial), or 2 (meets [game-playable-ad.md](game-playable-ad.md)) in `design/verification.md`. Ship only with zero `0`s and total ≥ 10/12:
+For **Format: playable ad**, verify each criterion below (0 = missing, 1 = partial, 2 = complete); ship only with zero `0`s and total ≥ 10/12:
 
 | Criterion | 2 means |
 |---|---|

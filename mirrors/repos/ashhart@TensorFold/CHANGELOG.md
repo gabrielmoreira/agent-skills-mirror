@@ -4,6 +4,108 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- Inkling 2 Mini EXL3 on Metal: `--parallel` lanes are capped to what the stream-state pool holds for short requests, so a 16 GB Mac at `--parallel 8` runs 5 lanes instead of failing extra streams with InklingStateFull; larger Macs keep every lane. Thanks @grantoverton.
+
+- Qwen3.5-2B on Metal: the forward runs on a concurrent encoder with same-input launches fused and greedy tokens picked on the GPU, with identical output (`TF_QWEN35_METAL_SERIAL=1` restores the serial path).
+
+- GigaChat 4: a host-only family package (config admission, FP8 and BF16 weight maps, layer plans, norm sites, memory floors) checked against the 708B release; the 37B checks run against a local copy of its headers. Thanks @rootsbymenda.
+
+- Inkling 2 Mini on CUDA: prompt Q, K and V in 128 x 64 tiles with the same fmaf chains; with #5841, prompts run about 2.2x faster on a DGX Spark with identical tokens. Thanks @jschmied.
+
+- Engines: every engine init made with `create` applies its struct's field defaults, so served paths no longer read uninitialised fields (Flash Next CUDA pocket row scales, Flash Next Metal penalties, Qwen3.8-27B saved-state spares, DeepSeek V4.1 boot check, GLM Metal round fence); a host test guards it.
+
+- Qwen3.5 CUDA: a loop schedule no longer implies SenseNova's arithmetic; only a `sensenova_loop` config does. Thanks @philip-pentatonic (#5806).
+
+- CUDA kernel contract: the GLM wide-expert fact-down cases simulate their fp32 sums, so gate 4 checks them.
+
+- CUDA kernel contract: five launch-limit records match their live kernels again (nvcc 13.0).
+
+- ERNIE 5.5 CUDA tests: the DSA layer gate on synthetic weights, split across two ranks and unsplit. Thanks @Bizuayeu.
+
+- Inkling 2 CUDA: bf16 row dots on prompt chunks of 129 rows or more take 32 x 16 tiles, with the same sums. Thanks @jschmied.
+
+- Tests: the Inkling 2 Metal host tests compile again after the relative-bias reuse. Thanks @jishnuvenugopal.
+
+- Multi-machine links: a peer's frames can no longer make a rank over-allocate or read past a layer (plan link, cluster exchange, KV handoff manifests), and a fuzz test covers every peer-frame decoder.
+
+- HIP prompt attention tile (`tf_fa_paged_*`, `tf_fa_wide_*`): a row that meets a NaN attention score before any finite one now gives NaN, as float64 does, instead of 0 or a finite value. Replies change only where a NaN or infinity was already in the attention inputs (#5192, refs #1821).
+
+- Tools: `pr_check.py` takes unchanged files' text from the base blobs instead of reading every file from disk, with the same findings; much faster on Windows. Thanks @Bizuayeu.
+
+- Inkling 2 on Metal: decode runs its six attention projections as one dispatch over the six output segments, each row computed exactly as by its own projection; on an M3 Ultra Inkling 2 Mini decodes 3% faster at one stream and about 1% faster at four, with every token unchanged (#5005). Thanks to @gilby.
+
+- Tests: the Metal limits contract resolves the Flash Next penalties launch instead of failing it as unknown. Thanks @jishnuvenugopal.
+
+- CUDA (GLM vision): the q/k norm sums go through the shared `tf_common::warp_sum`, with the same machine code. Thanks @lxman.
+
+- Hunyuan-4 Flash: native CUDA W8A16 serving on two and four GB10s (tensor parallel), with BF16 Engram rows through the shared lookup. Thanks @GrgaPalcic.
+
+- Metal (Nemotron-3.5-Lightning): drafted output equals plain decoding again on M1 Macs; drafted verification runs the one-row attention plain decoding uses (#5223).
+
+- Diagnostics: `TF_EXPLAIN=1` logs which kernel or path each operation group took and why a faster one was not chosen (Qwen3.5 on CUDA and Metal, Inkling 2 on Metal); off by default.
+
+- Loading: the checkpoint prefetch planner hands back an exact copy of its read spans, so its allocation no longer depends on the heap's layout. Thanks @Bizuayeu.
+
+- CUDA (Windows): Flash Next INT4 kernels build with NVCC on Windows; the explicit instantiations carry the same qualifiers as their definitions. Thanks @Maharajahu.
+
+- Inkling 2 Mini on Metal: full EXL3 trellis engine and DFlash2 stack (Refs #4475) (#5610). Thanks to @grantoverton.
+
+- Kolibri-1: one real layer on Metal and CUDA is judged against the float64 reference within a stated bound, with planted faults that must go red (tests only). Thanks @jschmied.
+
+- ERNIE 5.5: the HCA layer gate runs a whole HCA block on synthetic weights, the same bytes unsplit and on two ranks. Thanks @Bizuayeu.
+
+- CUDA: SiTU activation rows (`tf_situ_rows`) in the core act_rows image, sharing one body with the MXFP4 experts, with the same output bits. Thanks @Bizuayeu.
+
+- Quality suite: MMLU and long-context replies get 512 and 1024 tokens (were 32 and 48), so a thinking model that keeps its thinking on reaches an answer; the suite digest is now `cb6d38c977a7`, and the catalog keeps citing the earlier receipts until each checkpoint is run again. Thanks @joshuaswarren.
+
+- Flash Next on CUDA: Living Weights lessons train again. A training pass's kept read-out had too little scratch since the prompt scratch was sized by use, so every lesson stopped at its first training pass with `UnexpectedTensor` and kept nothing; serving is unchanged.
+
+- HIP: Inkling 2 dense bf16 projections under HIP-DOT-Q4, with their kernel contract; Inkling 2 HIP modules share one family module. Thanks @AbrahamCete.
+
+- Inkling 2 CUDA: a Mini sliding layer runs its message attention once and its three roles' gates and mixes as one launch each, with the same output bits. Thanks @jschmied.
+
+- CUDA: the opt-in two-stage Qwen prompt tile asks for two CTAs an SM (nvcc 13.3 gave it one on GB10), and a stages2 occupancy refusal fails that kernel alone instead of stopping the whole kernel contract (#4951).
+
+- Flash Next Metal: wide per-layer-embedding (PLE) row batches are read on the host worker threads, with the same output bits. Thanks @noskodev.
+
+- ERNIE 5.5: synthetic weights for the layer gates, each tensor made from its name, with the same bytes from Zig and Python. Thanks @Bizuayeu.
+
+- Inkling 2 CUDA: DFlash2 drafting, exact against plain decoding, with kernel-contract records and an opt-in per-round trace (TF_INK2_ROUND_TRACE).
+
+- Tests: the load-prefetch allocation-failure test refuses resizes, so it passes from a checkout at any path length. Thanks @Bizuayeu.
+
+- Kolibri-1: scratch rows and sliding rings are sized from the serving context instead of a fixed 8,192-row grid, with the same output tokens. Thanks @jschmied.
+
+- Inkling 2 Mini on Metal: each relative-bias value is computed once per visit and key with the same bits, and the series fixes the attention geometry it needs; output is unchanged (#5664).
+
+- Inkling 2 Metal: FP8 weights decode through an exact LUT with UE8M0 scales, and wide rows run in parallel, with the same output bits. Thanks @gilby.
+
+- MOSS-Image: runtime LoRAs chosen per request (`"loras"` in `POST /v1/images/generations`, up to 8, from `TF_LORA_DIR`) on top of the checkpoint's own bf16 weights through one exact path; nothing is merged, and requests without LoRAs are unchanged (#4732). Thanks to @ZackSample.
+
+- Qwen3.5 CUDA: opt-in `TF_QWEN_LAZY_SAVE=1` keeps a saved prompt state's key/value rows in the cache that wrote them and copies them to the host only when needed, so resuming the same conversation copies far less (default off). Thanks @jojomondag.
+
+- Tests: the Kolibri-1 CUDA layer tests (`kolibri-reference`, `kolibri-layers`) refuse an IDs fixture shorter than their cases read, and the float64 reference refuses a token ID past the vocabulary, each by name instead of reading past the buffer; nothing served changes.
+
+- Tests: the prompt-cache borrowed-spill test waits on the write's completion instead of on scheduling, so it no longer flakes under load.
+
+- Build: Windows host steps skip the WindowsApps python3 alias, so the Metal lint step runs there (fixes the Windows failure from #5691).
+
+
+
+- HIP: Inkling 2 Mini's per-stream state and prompt snapshots on one HIP rank, saved and restored byte for byte (not yet used by serving). Thanks @AbrahamCete.
+
+- Inkling 2 Mini on Metal: plain decode can pick its tokens on the GPU with TF_INK2_GPU_TOKENS=1 (default off); tokens are unchanged and decode is 2.5-5% faster from 510 to 16K tokens on an M5 Ultra (#5655).
+
+- Inkling 2 CUDA: prompt snapshots persist through the kept-image disk store, with identity checks and safe fallback on bad images.
+
+- inkling2 cuda: Mini streams share one cache allocation; one attention launch per group over all streams (#5696). Thanks to @jschmied.
+
+- Web: the packaged page is rebuilt from the current web/ui sources.
+
+- deepseek_v41: a kit with no paged _fused prints the paged contract cases as not run (#5741). Thanks to @Defilan.
+
+
+
 - App: images returned by MCP tools stay in the conversation and reach the next model request, with trust labels and byte limits.
 
 - GLM-5.3 on two GB10s: TP2 decode sums the ranks and applies hc_post inside the RoCE gather, and runs the shared expert beside the routed experts, with identical output (`TF_GLM_GATHER_POST=0`, `TF_GLM_SHARED_EXPERT=0` restore the old paths).
@@ -78,6 +180,7 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - CI: pull requests run the Linux jobs; the Windows, macOS and second Linux test jobs run on main, nightly and on demand, where landing trains already cover those platforms.
 
 - XPU: the Qwen3.8-27B runner builds again: it gets its `device_id` import (#5646, fixes #5629, thanks @devopsfortunato).
+- GLM-5.3-Flash on CUDA, opt-in and off by default: `TF_GLM_DRAFT_NOISE` makes a sampled stream's DFlash2 draft pick follow the target's own keyed draw at each token's position, so more drafts survive verification; `TF_GLM_DRAFT_EDGE`, `TF_GLM_DRAFT_BETA` and `TF_GLM_DRAFT_CUTS` weight the selector's codebook term, set the drafts' chance temperature and choose the chain cut by the number of streams in a pass. Drafts only: replies are unchanged, and with every knob unset the picks, chances and rounds are exactly as before.
 
 - Kolibri-1 on Metal, slice 1: core Metal blocks and a synthetic-checkpoint forward, checked by an exact token and route gate against a float64 reference; no served path changes yet (#5529). Thanks to @jschmied.
 
@@ -320,6 +423,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - Build: 80 lines of CUDA host-test registrations move from `zig/build/cuda.zig` to `zig/build/cuda_host_more.zig`, unchanged, so the file stays under the line cap; every build step and dependency is the same (#5416).
 
 - GLM tests: the shared-window check sizes its comparison buffers and per-stream arrays from the engine's window_rows instead of a literal row count, so a stream bringing more rows into a shared verify is reported rather than written past the arrays (#5394). Thanks to @BadAd84.
+
+- Prompt cache: a state the disk tier recalls within `min_gap` under the rewind point becomes the rewind state, so the store no longer keeps a second copy of the rewind beside it (about 684 MiB less in the RAM tier per rewind turn at 21k tokens, same replies) (#5738).
 
 
 ## 1.3.7

@@ -34,6 +34,19 @@ not the MCP tool names.
 | `editor_reload_plugin` | Reload the plugin and wait for reconnect (works with external and plugin-managed servers) |
 | `animation_create` | Create an Animation clip (auto-creates AnimationPlayer + library if missing) |
 
+For a single 3D viewport screenshot, `editor_screenshot` accepts
+`render_mode="normal"` for scene lighting or `render_mode="unshaded"`
+to see material colors without lighting. Omit the mode to capture the current
+editor display. [Lighting comparison example](screenshot-testing.md#compare-a-material-with-and-without-scene-lighting)
+
+A framed 3D screenshot also accepts `orthographic_view` for a standard axis
+view or a custom elevation and azimuth. [Orthographic room views](screenshot-testing.md#inspect-a-room-in-orthographic-projection)
+
+Use `editor_manage(op="viewport_overlays_get")` to read the first 3D viewport's
+grid and node-gizmo settings and the editor-wide grid switch. For a single
+3D viewport screenshot, `show_grid` and `show_gizmos` override those local
+settings for the captured image. [Grid and gizmo examples](screenshot-testing.md#compare-grid-and-gizmo-overlays)
+
 `node_set_property` accepts a `PackedByteArray` value as a JSON list of whole
 numbers from 0 to 255, with at most 65,536 bytes per value. For example,
 `value=[0,128,255]` writes three bytes and `value=[]` clears the array.
@@ -218,6 +231,31 @@ field is the reliable error channel for MCP-written code: the parse failure
 may never ring the `new_errors_since_last_call` doorbell (see "Headless
 sessions" above, #766).
 
+`script_create`, `script_patch` and `filesystem_manage(op="write_text")` of a
+`.gd` or `.cs` file also report the file's Script Editor tab as
+`script_editor` (#1272):
+
+- `"reloaded"`: the tab had no unsaved edits and now shows the written text.
+  The plugin calls Godot's `ScriptEditor.reload_open_files()`, the check Godot
+  otherwise runs only when its window regains focus. That check covers every
+  open tab, so other clean tabs whose files changed on disk reload too.
+- `"not_open"`: no Script Editor tab shows the file.
+- `"unsaved_changes_kept"`: the tab has unsaved edits, so it is left alone and
+  still shows them. Godot's "files changed on disk" dialog appears on its next
+  check (window focus, or saving that script). Choose Reload to take the MCP
+  write or Resave to overwrite it with the buffer. Saving a scene saves all
+  open scripts without that check, which also overwrites the MCP write.
+- `"auto_reload_disabled"`: the tab is clean, but the editor setting
+  `text_editor/behavior/files/auto_reload_scripts_on_external_change` is off.
+  The tab is left for Godot to ask about on its next check.
+- `"unavailable"`: the editor has no Script Editor.
+
+If another tab has unsaved edits to a file that also changed on disk, Godot
+may show its dialog for that file when a write reloads tabs. Text files open
+in the Script Editor (`.json`, `.txt` and so on) are not covered: Godot does
+not let a plugin find out which file a clean text tab shows. Godot reloads
+them when its window regains focus.
+
 ### C# support
 
 GDScript (`.gd`) is the full contract above. C# (`.cs`) is **text-only**
@@ -278,30 +316,62 @@ Calls take the form:
 | `node_manage` | `get_children`, `get_groups`, `delete`, `duplicate`, `rename`, `move`, `reparent`, `set_editable_children`, `add_to_group`, `remove_from_group` |
 | `script_manage` | `read`, `detach`, `find_symbols` (`.gd` and `.cs`) |
 | `project_manage` | `stop`, `settings_get`, `settings_set`, `set_main_scene` |
-| `editor_manage` | `state`, `selection_get`, `selection_set`, `monitors_get`, `quit`, `logs_clear`, `game_eval` |
+| `editor_manage` | `state`, `selection_get`, `selection_set`, `viewport_overlays_get`, `monitors_get`, `quit`, `logs_clear`, `game_eval` |
 | `session_manage` | `list` |
 | `test_manage` | `results_get` |
-| `animation_manage` | `tree_point_add`, `tree_point_set`, `tree_point_remove`, `tree_create`, `tree_get`, `tree_node_add`, `tree_node_remove`, `tree_node_set`, `tree_connect`, `tree_disconnect`, `tree_transition_add`, `tree_transition_set`, `tree_transition_remove`, `library_add`, `library_remove`, `library_list`, `player_create`, `delete`, `validate`, `add_property_track`, `add_method_track`, `set_autoplay`, `play`, `stop`, `list`, `get`, `create_simple`, `preset_fade`, `preset_slide`, `preset_shake`, `preset_pulse` |
-| `material_manage` | `create`, `set_param`, `set_shader_param`, `get`, `list`, `assign`, `apply_to_node`, `apply_preset`, `visual_shader_create_graph`, `visual_shader_get`, `visual_shader_node_catalog`, `visual_shader_edit`, `shader_create`, `shader_get`, `shader_validate`, `shader_patch` |
+| `animation_manage` | `tree_point_add`, `tree_point_set`, `tree_point_remove`, `tree_create`, `tree_get`, `tree_node_add`, `tree_node_remove`, `tree_node_set`, `tree_connect`, `tree_disconnect`, `tree_transition_add`, `tree_transition_set`, `tree_transition_remove`, `library_add`, `library_remove`, `library_list`, `player_create`, `delete`, `validate`, `add_property_track`, `add_method_track`, `add_audio_track`, `set_autoplay`, `play`, `stop`, `list`, `get`, `create_simple`, `preset_fade`, `preset_slide`, `preset_shake`, `preset_pulse` |
+| `material_manage` | `create`, `set_param`, `set_shader_param`, `get`, `list`, `inspect_surfaces`, `assign`, `apply_to_node`, `apply_preset`, `visual_shader_create_graph`, `visual_shader_get`, `visual_shader_node_catalog`, `visual_shader_edit`, `shader_create`, `shader_get`, `shader_validate`, `shader_patch` |
 | `audio_manage` | `bus_list`, `bus_add`, `bus_remove`, `bus_set`, `bus_effect_add`, `bus_effect_set`, `bus_effect_remove`, `bus_layout_save`, `player_create`, `player_set_stream`, `player_set_playback`, `play`, `stop`, `list` |
 | `particle_manage` | `create`, `set_main`, `set_process`, `set_draw_pass`, `restart`, `get`, `apply_preset` |
-| `camera_manage` | `create`, `configure`, `set_limits_2d`, `set_damping_2d`, `follow_2d`, `get`, `list`, `apply_preset` |
+| `camera_manage` | `create`, `configure`, `set_limits_2d`, `set_damping_2d`, `follow_2d`, `get`, `list`, `check_framing`, `apply_preset` |
 | `signal_manage` | `list`, `connect`, `disconnect` |
 | `input_map_manage` | `list`, `add_action`, `ensure_action`, `remove_action`, `bind_event`, `ensure_binding` |
-| `game_manage` | `get_scene_tree`, `get_node_info`, `get_ui_elements`, `suspend`, `resume`, `next_frame`, `debug_status`, `input_key`, `input_mouse`, `input_gamepad`, `input_action`, `input_sequence`, `input_state` |
+| `game_manage` | `get_scene_tree`, `get_node_info`, `get_ui_elements`, `suspend`, `resume`, `next_frame`, `debug_status`, `input_key`, `type_text`, `input_mouse`, `input_gamepad`, `input_action`, `input_sequence`, `input_state` |
 | `autoload_manage` | `list`, `add`, `remove` |
 | `filesystem_manage` | `read_text`, `write_text`, `import_get`, `import_set`, `reimport`, `scan`, `search`, `move`, `rename`, `remove` |
 | `theme_manage` | `create`, `set_color`, `set_constant`, `set_font_size`, `set_stylebox_flat`, `set_stylebox_texture`, `set_font`, `set_icon`, `stylebox_override`, `apply` |
 | `ui_manage` | `set_anchor_preset`, `set_text`, `set_richtext`, `build_layout`, `draw_recipe` |
-| `resource_manage` | `search`, `load`, `inspect`, `assign`, `get_info`, `create`, `set_properties`, `sprite_frames_create`, `curve_set_points`, `environment_create`, `physics_shape_autofit`, `physics_shape_generate`, `gradient_texture_create`, `noise_texture_create` |
+| `resource_manage` | `search`, `load`, `inspect`, `mesh_surface_formats`, `assign`, `get_info`, `create`, `set_properties`, `sprite_frames_create`, `curve_set_points`, `environment_create`, `physics_shape_autofit`, `physics_shape_generate`, `gradient_texture_create`, `noise_texture_create` |
 | `api_manage` | `get_class` |
 | `client_manage` | `status`, `configure`, `remove` |
 | `tilemap_manage` | `tilemap_set_cell`, `tilemap_set_cells_rect`, `tilemap_clear`, `tilemap_get_cells` |
 | `tileset_manage` | `tileset_create_atlas`, `tileset_get_atlas_tiles`, `tileset_get_atlas_image` |
 | `gridmap_manage` | `gridmap_set_item`, `gridmap_fill`, `gridmap_clear`, `gridmap_get_used_cells`, `gridmap_list_library_items` |
 | `navigation_manage` | `bake`, `path_get` |
-| `csg_manage` | `csg_create`, `csg_set_operation` |
+| `csg_manage` | `csg_create`, `csg_set_operation`, `bake_mesh` |
 | `custom_manage` | `list`, `invoke` |
+
+`animation_manage(op="add_audio_track")` adds a native, undoable audio track to
+an existing animation. Pass `player_path`, `animation_name`, `target_node_path`,
+and a nonempty `keyframes` list with `time` and the `stream_path` of a saved
+`res://` AudioStream for each cue.
+Optional `start_offset` and `end_offset` trim the beginning and end of the stream
+and default to zero. Times and offsets are finite nonnegative seconds. Key times
+must be distinct at Godot's track precision. Pass `target_node_path` relative to
+the AnimationPlayer's `root_node`. The target must resolve to an `AudioStreamPlayer`,
+`AudioStreamPlayer2D`, or `AudioStreamPlayer3D` in the edited scene. An existing
+audio track for the same resolved target is refused before mutation. Use
+`animation_manage(op="get")` to inspect the stored audio keys.
+
+`camera_manage(op="check_framing", params={"camera_path":"/Main/Camera3D",
+"target_paths":["/Main/AssetMesh"]})` checks the static mesh bounds of 1–16
+explicit `MeshInstance3D` nodes in the named `Camera3D`'s world. Use `scene_file`
+to pin the edited scene. The response includes the camera's scene path,
+projection and actual viewport size used for the test. Each target has a
+scene path, a `status`, and the named `outside_planes` and `crossed_planes`.
+
+- `contained` means all eight transformed bounds corners are inside or on every plane.
+- `outside` means at least one plane excludes every corner.
+- `possible_overlap` means one or more planes split the corners and none
+  excludes the whole box. Edge and corner cases may still put the box wholly
+  outside the view.
+
+The operation reads the edited scene without capturing an image. Check
+`viewport_size` when comparing the result with a running game. A headless
+editor or a differently sized game window can give the camera a different
+aspect ratio. Results cover static mesh bounds. Render
+layers, hidden nodes, occlusion, runtime animation and shader deformation are
+outside the check.
 
 `resource_manage(op="physics_shape_generate")` keeps `shape_type="box"` as its default.
 Explicit `shape_type="auto"` chooses box, sphere, capsule or cylinder for the corresponding
@@ -388,9 +458,18 @@ is at most 256 KiB, after expanding a compressed container, are also scanned
 for exact serialized path/UID bytes. Serialized strings in larger binary
 owners that are not engine dependencies remain outside static discovery, like
 computed runtime paths. Unreadable
-metadata, discovery deadline/cancellation and discovery budgets return
-`FILESYSTEM_DISCOVERY_FAILED`; semantic refusals remain `INVALID_PARAMS`.
-Linked paths are refused, including when `force=true`. Engine metadata, VCS
+metadata, discovery deadline/cancellation, discovery budgets, a link met in
+the project walk, entries changing during discovery and a UID the cache does
+not resolve return `FILESYSTEM_DISCOVERY_FAILED`, with `data.sub_code` naming
+which: `DISCOVERY_EXPIRED`, `DISCOVERY_CANCELLED`, `DISCOVERY_ENTRY_LIMIT`,
+`DISCOVERY_BYTE_LIMIT`, `DISCOVERY_OWNER_TOO_LARGE`,
+`DISCOVERY_DIRECTORY_UNREADABLE`, `DISCOVERY_OWNER_UNREADABLE`,
+`DISCOVERY_BINARY_UNREADABLE`, `DISCOVERY_LINKED_ENTRY`, `DISCOVERY_CHANGED`
+or `DISCOVERY_UID_UNRESOLVED`. A cancelled request's response is never
+delivered, so callers do not see `DISCOVERY_CANCELLED`; it exists for the
+discovery job itself. Semantic refusals remain `INVALID_PARAMS`.
+A mutation path that is itself linked is refused with `INVALID_PARAMS`,
+including when `force=true`. Engine metadata, VCS
 internals and the loaded plugin implementation are excluded. Hidden folders and
 folders holding a `.gdignore`, which Godot neither imports nor tracks, are left
 out of discovery unless they hold or lie inside the mutation path; their
@@ -473,6 +552,32 @@ array (each step's `at_frame`/`action`/`pressed`), and `actions_pressed_at_end`
 release stays down) and must be released before the next check. Follow with `get_node_info` / `get_scene_tree` to assert the
 resulting world state.
 
+`game_manage(op="input_key", params={"key": "", "pressed": True, "echo": False, "unicode": None})`
+accepts an optional `unicode` parameter — either an integer Unicode scalar
+codepoint (`0`–`0x10FFFF`, excluding UTF-16 surrogates `0xD800`–`0xDFFF`) or a
+single-character string (normalized to its integer codepoint). Populating
+`InputEventKey.unicode` is required for `LineEdit`, `TextEdit`, and other
+text controls to insert characters. `key` may be omitted when a non-zero
+`unicode` value is provided (`keycode`, `physical_keycode`, and `key_label`
+stay `KEY_NONE`), while omitting `unicode` or passing `unicode=0` still
+requires a valid `key`. When `unicode` is supplied, the reply includes the
+resolved `unicode` integer.
+
+`game_manage(op="type_text", params={"text": ..., "submit": False})` types a
+non-empty string (ASCII, CJK/Unicode, `\n`, `\r`, `\t`) into the running
+game's currently focused `Control` (`LineEdit`, `TextEdit`, etc.) by injecting
+paired press/release `InputEventKey` events with `unicode` codepoints
+populated. Payloads are capped at 4,096 characters; UTF-16 surrogates and
+control characters other than `\n`, `\r`, and `\t` are refused with
+`INVALID_PARAMS`. `\r\n` collapses to a single `KEY_ENTER` tap (standalone
+`\r`/`\n` also emits `KEY_ENTER`, and `\t` emits `KEY_TAB`); printable ASCII
+maps to its Godot `Key` constant with `shift_pressed` preserved across press
+and release for `A`–`Z`, while non-ASCII characters use `KEY_NONE` with
+`unicode` set. Setting `submit=True` appends a `KEY_ENTER` tap after typing.
+The reply reports `sent`, `text`, `characters_typed`, `events_sent`,
+`submitted`, and `focus_owner` (the runtime path of the focused `Control`, or
+`""` if none).
+
 Every rolled-up tool also accepts an optional top-level `session_id` for
 per-call multi-editor routing (sibling of `op` and `params`, *not* nested
 inside `params`).
@@ -495,6 +600,7 @@ don't, and the only path that supports `session_id` pinning.
 | `godot://node/{path}/properties` | All properties of a node by scene path |
 | `godot://node/{path}/children` | Direct children (name, type, path each) |
 | `godot://node/{path}/groups` | Group memberships for a node |
+| `godot://node/{path}/material_surfaces` | Mesh surface materials, active sources, and instance overrides in the active editor |
 | `godot://class/{class_name}` | ClassDB metadata: properties, methods, signals, enums, constants, inheritance, and defaults |
 | `godot://script/{path}` | GDScript source by res:// path (drop the `res://` prefix) |
 | `godot://project/info` | Active project metadata |
@@ -572,6 +678,14 @@ are refused during validation. A post-save cache refresh failure explicitly repo
 
 ### Inspect a live native resource
 
+`resource_manage(op="mesh_surface_formats", params={"node_path":"/Main/Wall"})` reads
+one placed native ArrayMesh. Each row contains its surface index, Godot's numeric
+primitive type and format mask, and the names of the present array channels.
+Use `scene_file` to guard the edited scene. `offset` starts at zero, `limit`
+defaults to 16 (maximum 32), and `next_offset` is null on the last page.
+The operation reads cached surface metadata without extracting vertices or
+generating procedural meshes.
+
 `resource_manage(op="inspect", params={"node_path":"/Main/Collider","property":"shape","depth":2})`
 reads a Resource already assigned to a native node property. It does not load,
 save, duplicate, or mutate resources. Existing node reads and `load` keep their
@@ -599,6 +713,70 @@ result is capped at 64 KiB, including graph and truncation metadata. This is not
 a cap on the surrounding MCP wire frame. A result that cannot fit is refused
 with an explicit size error; reducing depth can make the request fit.
 
+### Find which material a mesh surface uses
+
+```python
+material_manage(op="inspect_surfaces", params={
+    "node_path": "/Level/Door/Mesh",
+    "scene_file": "res://levels/demo.tscn",
+}, session_id=level_editor_session)
+```
+
+The read includes unsaved changes in the edited scene, including assignments
+inside linked scene instances. `scene_file` optionally guards against a tab
+switch. The equivalent active-session resource for this mesh is
+`godot://node/Level/Door/Mesh/material_surfaces`.
+
+Each surface has an index, an authored name when available, and a slot such
+as `surface_1` that you can pass to `material_manage(op="assign")`. Read
+`active_material` and `active_source` to see what Godot uses. For example,
+if the glass row lists frosted glass under `surface_override` and wood under
+`active_material`, then `active_source: "material_override"` identifies a
+whole-door override. The original `mesh_material` and the surface override
+are both visible while that override is in effect. `material_overlay` draws
+over the active material on all surfaces.
+
+Unassigned materials are `null`. A meshless node has `mesh: null` and zero
+surfaces. Resource descriptors contain `class`, `resource_name`,
+`resource_path`, and a string `instance_id`. Names and paths may be empty.
+Compare IDs within one editor session to distinguish anonymous materials or
+recognize a shared resource. Use paths for comparisons across editor restarts.
+
+### Bake a CSG doorway into a reusable mesh
+
+```python
+csg_manage(
+    op="bake_mesh",
+    params={
+        "path": "/Workshop/Doorway",
+        "resource_path": "res://meshes/doorway.res",
+        "scene_file": "res://levels/workshop.tscn",
+    },
+    session_id=workshop_editor,
+)
+```
+
+Choose the CSG root that owns the combined geometry. The bake uses the live
+editor geometry, including unsaved changes, and saves vertices in that root's
+local coordinates. Assign the resulting `ArrayMesh` to a `MeshInstance3D` in
+another scene. Moving the new instance places the entire doorway.
+
+By default the mesh keeps its surface materials. External material assets stay
+linked, and scene-local materials are embedded in the new file. Set `apply_material_override`
+to `True` to put the root's whole-node material override on every surface. When
+the root has no override, the original surfaces keep their materials. Collision
+and overlays belong to the source node. The source blockout stays editable,
+and subsequent geometry edits require another bake to a fresh path.
+
+The destination must be a fresh `res://` file ending in `.res` or `.tres`.
+The editor refuses linked paths and rechecks the destination after staging the
+mesh. On Unix, an independent writer that creates the file between this final
+check and the rename can have its file replaced.
+Call the operation directly so Godot can finish updating the CSG geometry.
+The response includes `resource_path`, `surface_count`, and
+`material_override_applied`. File creation returns `undoable: false`
+with a reason and a cleanup hint.
+
 ### Refresh generated physics shapes
 
 `resource_manage(op="physics_shape_generate", params={"paths":["/Main/Mesh"],"overwrite":true})`
@@ -620,6 +798,13 @@ revalidate against intervening edits, then commit one undo action. Each returned
 The 4 ms budget applies to cooperative preparation. Final validation and the
 atomic undo action cannot yield; a maximum-size batch can exceed that budget.
 
+
+### Animation tracks on resources
+
+`animation_manage add_property_track` and `create_simple` can animate properties
+on assigned resources. For example, `Indicator:material_override:albedo_color`
+accepts color keys, and `Indicator:material_override:albedo_color:a` accepts
+numeric alpha keys. See the [door indicator recipe](animation-recipes.md#animate-a-door-indicators-material).
 
 ### Animation libraries
 

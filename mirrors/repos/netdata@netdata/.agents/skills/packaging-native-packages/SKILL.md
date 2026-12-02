@@ -1,6 +1,6 @@
 ---
 name: packaging-native-packages
-description: Change, review or troubleshoot native DEB/RPM packages, CPack component dependencies, paired or independently versioned payloads, account creation, scriptlet ordering and installed ownership. For repository submission or promotion use packaging-component-releases. Static makeself builds use packaging-static-installer.
+description: Change, review or troubleshoot native DEB/RPM packages, add or retire a distro, or diagnose a package-builder image. Covers CPack dependencies, versioned payloads, account creation, scriptlets and installed ownership. Repository submission uses packaging-component-releases. Static builds use packaging-static-installer.
 ---
 
 # Native Package Changes
@@ -17,7 +17,9 @@ its distro; a build request alone does not authorize installing packages on the 
 
 | Task | Read |
 |---|---|
+| Add or retire a distro, or change a package-builder image | `./SKILL.md#distro-support-and-builder-images` |
 | Add a component or change default plugin delivery | `./SKILL.md#preserve-dependency-policy`; component registry and plugin install rules |
+| Add a script- or data-only package, or change a package's architecture | `./SKILL.md#package-architecture` |
 | Package a versioned runtime or helper | `./SKILL.md#versioned-payloads` and the component recipe |
 | Diagnose a missing account or wrong installed owner | `./SKILL.md#account-creation-and-payload-ownership`; selected scriptlets and transaction log |
 | Investigate source/updater callers or shared service integration | `.agents/skills/packaging-installers/SKILL.md`; package hook semantics stay here |
@@ -33,8 +35,25 @@ its distro; a build request alone does not authorize installing packages on the 
   feature defaults and component install rules.
 - `packaging/cmake/pkg-files/deb/` and `packaging/cmake/pkg-files/rpm/`: maintainer scripts; open the selected file,
   including templates, instead of inferring behavior from its name.
-- `packaging/build-package.sh` and `.github/workflows/packaging.yml`: native build/test orchestration and target matrix.
+- `packaging/build-package.sh`, `.github/workflows/packaging.yml` and `.github/scripts/pkg-test.sh`: native build,
+  install test, and publication orchestration.
 - `packaging/runtime-check.sh`: runtime artifact checks, including executable presence and selected plugin privileges.
+
+## Distro Support And Builder Images
+
+1. Use `packaging/PLATFORM_SUPPORT.md#currently-supported-platforms` and the active `include` entries in
+   `.github/data/distros.yml` to identify support, package format, architectures, builder revision, target
+   distro base image, and repository destination. For a retirement, review `.github/workflows/platform-eol-check.yml`,
+   retained distro entries, and any supported branch that still uses the image.
+2. From the Agent root, generate the full native matrix with `python3 .github/scripts/gen-matrix-packaging.py 0`
+   and the repo-config matrix with `python3 .github/scripts/gen-matrix-repoconfig.py`. Both require
+   `ruamel.yaml`. The native workflow builds in the versioned helper image and tests the packages in
+   the distro base image. `.github/workflows/repoconfig-packages.yml` uses that base image to build repo-config packages.
+3. Use the [helper-images maintainer instructions](https://github.com/netdata/helper-images/blob/master/AGENTS.md)
+   for Dockerfiles, cross-platform builds, and publication. For a new native lane, verify its exact tag and
+   platform in the registry pulled by `.github/workflows/packaging.yml` before enabling the lane. Record the
+   image digest, Agent revision, generated matrix entries, and the affected package build and install results.
+   Check helper image builds when changing the shared `packaging/check-for-go-toolchain.sh` script.
 
 ## Preserve Dependency Policy
 
@@ -50,6 +69,18 @@ its distro; a build request alone does not authorize installing packages on the 
   selected recommended components is a separate policy in `packaging/cmake/Modules/Packaging.cmake`.
 - Preserve package-family conventions: the DEB suggestions list and conditional, versioned RPM suggestions have
   different forms. Validate both with the feature enabled and disabled; do not impose symmetry without evidence.
+
+## Package Architecture
+
+- Every Agent package MUST be built for its lane's architecture, including script- and data-only packages: no DEB
+  `Architecture: all` and, by the same convention, no RPM `noarch`. `packaging/cmake/Modules/Packaging.cmake` states
+  the rule at its DEB options. `all`/`noarch` fits only a package built once per distribution, such as the
+  `packaging/repoconfig/` packages.
+- Failure mode: all DEB lanes of a distribution upload into one repository directory, so an `all` package arrives from
+  each lane under one filename with different bytes (build-time archive timestamps). The signed index keeps one copy,
+  a cache can keep serving another, and APT fails with a size or hash mismatch.
+- Moving an installed package between `all` and the native architecture is a normal APT upgrade; validate such a
+  change with a real transaction from the previous package.
 
 ## Versioned Payloads
 
@@ -91,9 +122,6 @@ For repository submission, managed archives or an SRE release handoff, use
 - Check emitted package headers, not just generated CPack variables. CPack RPM has no per-component license field;
   the data-only template `packaging/cmake/pkg-files/rpm/ip-intel-data.spec.in` supplies its license while retaining
   generated identity, conflict and file lists. A global license change would affect unrelated components.
-- Preserve the publication lane's artifact identity when splitting data. Architecture-independent payload bytes do
-  not by themselves justify all/noarch packages emitted independently by every architecture lane; check uploader
-  filenames and repository ingestion before changing that convention.
 
 ## Transaction Inputs
 

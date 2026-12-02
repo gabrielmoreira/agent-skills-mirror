@@ -12,7 +12,8 @@ Most bugs a review misses are not in the diff. They sit in a file nobody touched
 
 ```bash
 git rev-parse --abbrev-ref HEAD
-base=$(git merge-base HEAD <base branch, usually main>)
+BASE_BRANCH=main
+base=$(git merge-base HEAD "$BASE_BRANCH")
 git log --oneline $base..HEAD
 git diff --stat $base
 ```

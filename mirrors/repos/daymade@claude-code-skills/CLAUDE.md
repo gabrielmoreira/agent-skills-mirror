@@ -232,8 +232,10 @@ Proxy-selection and disruptive VPN changes follow tunnel-doctor's
 [Network Extension recovery section](tunnel-doctor/references/network_change_recovery.md#network-extension-state-and-stale-listener-recovery).
 For Shadowrocket module activation or database rule-order claims, use the same
 proxy-conflict reference; keep its dated build observations separate from current write acceptance.
-When a watchdog is suspected, first align the actual actor and state transitions through
+When a watchdog is suspected, a scheduled job stops completing, or a running
+LaunchAgent misses initial HTTP readiness or times out, use
 [macos-watchdog troubleshooting](daymade-macos/macos-watchdog/SKILL.md#troubleshooting-quick-map).
+For a scheduled release job, including a shared job with an active batch, follow the [periodic deployment replay](daymade-macos/macos-watchdog/references/event-driven-observers.md#periodic-deployment-replay).
 When independent watchdog faults overlap and notifications repeat, use [incident cooldown and recovery](daymade-macos/macos-watchdog/references/alert-discipline.md#channel-isolation-and-fingerprint-stability).
 For an interrupted batch collector, follow [interrupted-batch recovery](daymade-macos/macos-watchdog/references/interrupted-batches.md). For intermittent network evidence, use the [collection and recovery acceptance SOP](debugging-network-issues/references/intermittent-evidence-collection.md).
 For unresolved tunnel packet-loss
@@ -376,13 +378,15 @@ controls, deks and expanded summaries, use its
 [publication journey calibration](frontend-visual-qa/references/publication-journey-cases.md).
 For the pre-release ancillary-copy gate or density/layout comparisons, follow
 [information necessity](frontend-visual-qa/references/history-derived-checklist.md#information-necessity-before-layout).
-Before measuring loading speed, read its
+For loading speed, including a slow or blank first open, test the reported browser URL and follow the
 [cache and timing comparison](frontend-visual-qa/references/browser-driving-and-observation-traps.md#separate-freshness-checks-from-performance-comparisons).
 For build reuse across source refs, a target redeployed during acceptance, or competing
 current/old pickup URLs, load its
 [delivery verification procedure](frontend-visual-qa/references/delivery-verification.md).
 For changed asynchronous loading or saving, or nested zoomable workspaces, use its
 [journey and state matrix](frontend-visual-qa/references/journey-and-page-contracts.md#journey-and-state-matrix).
+For a layout jump or lost selection during a view switch, use the
+[pending-response transition check](frontend-visual-qa/references/browser-driving-and-observation-traps.md#check-layout-and-selection-during-a-pending-response).
 For continuous zoom and level-of-detail changes on the same map, use its
 [continuous-map recipe](frontend-visual-qa/references/journey-and-page-contracts.md#continuous-zoomable-maps).
 For collection readiness, exact report reading or retained drafts and return state, use its
@@ -475,7 +479,7 @@ For Skill eval grading, aggregation or previous-iteration review, follow
 and [the viewer workflow](daymade-skill/skill-creator/references/paired-evaluation.md#step-4-grade-aggregate-and-launch-the-viewer).
 Keep assertion identity, missing-data semantics and viewer startup instructions in those owners.
 
-When review, replay or evaluation needs input copies or task-output closeout, follow
+When review, replay, evaluation, build or preview needs an isolated input copy or task-output closeout, follow
 [the materialization SOP](daymade-skill/skill-creator/references/materialization-budget.md)
 from the locked skill-creator project above. Its
 [CLI](daymade-skill/skill-creator/scripts/materialize.py) owns argument parsing,
@@ -503,12 +507,13 @@ For Cargo or manual CI cleanup, read its
 [artifact selection rules](daymade-macos/macos-cleaner/references/cleanup_targets.md#cargo-and-manual-ci-outputs).
 When free space falls during cleanup, or copy semantics are used to estimate
 reclaim, follow [growth attribution and target allocation](daymade-macos/macos-cleaner/references/growth_attribution.md#target-allocation-and-mixed-free-space-windows).
+For a disk still filling, start with [the active writer](daymade-macos/macos-cleaner/references/growth_attribution.md#6-disk-full-emergencies-still-enter-through-here).
 
 ### Automated Test Suites (CI)
 
 For third-party model speed, protocol, concurrency or answer collection, enter
-[llm-eval-harness](llm-eval-harness/SKILL.md). For a streaming tool-call defect
-report, follow the [vendor evidence protocol](llm-eval-harness/references/vendor_evidence_protocol.md#evidence-package-what-to-capture-per-request).
+[llm-eval-harness](llm-eval-harness/SKILL.md). When a streaming tool-call defect
+report needs the original response, follow [Paired wire evidence](llm-eval-harness/references/vendor_evidence_protocol.md#paired-wire-evidence).
 For machine results, consumed inputs,
 retained answers, output-directory reuse or interrupted runs, read its
 [machine-result contract](llm-eval-harness/references/machine-results.md).
@@ -530,6 +535,8 @@ reuse or overlapping PR checks,
 enter [github-ops' CI demand workflow](github-ops/references/ci-demand-and-notifications.md).
 For missing PR checks or fork runs awaiting approval, follow
 [the run-state diagnosis](github-ops/references/workflow_operations.md#resolve-missing-checks-and-fork-approval).
+For a check queued on a self-hosted runner, follow
+[runner recovery and original-run verification](github-ops/references/workflow_operations.md#monitoring-runs).
 For zero-step spending-limit or billing blocks before an authorized bypass merge, follow
 [pre-merge local CI equivalence](github-ops/references/workflow_operations.md#pre-merge-local-ci-equivalence-for-zero-step-budget-blocks).
 For self-hosted routing, resource limits, checkout-dependent cache resolution or cache persistence, follow its
@@ -654,6 +661,8 @@ Context-veto CLI regressions live in
 
 ### Feishu User Login Recovery
 
+For a Feishu user workflow with unverified scopes for later operations, or
+before requesting consent, enter [workflow scope preflight](lark-cli-router/references/auth-recovery.md#check-workflow-scopes).
 When the version-matched identity guide requires restoring an authorized user
 login, or the user has just completed consent and the original read needs to
 resume, enter [authorization recovery](lark-cli-router/references/auth-recovery.md).
@@ -676,6 +685,11 @@ For updates that preserve manual formatting or change table/page width, enter
 
 For deleted documents or Wiki spaces, missing-space responses, or an empty
 recycle bin, enter [lark-cli-router's deletion and recovery route](lark-cli-router/SKILL.md#deleted-documents-and-wiki-spaces).
+
+### Feishu Group Messages
+
+For a group handoff or a reply to a specific message, follow
+[lark-cli-router's group-message workflow](lark-cli-router/SKILL.md#group-messages).
 
 ### Feishu External Collaboration
 
@@ -989,9 +1003,10 @@ For staged-set inspection, deletions or entries outside this task, follow
 For inbound coordination during delivery or closeout, use
 [agent-message's receiving route](agent-message/SKILL.md#收到-peer-消息先分流再核前提).
 
-For first-push route selection, branch publication or PR creation, read
-[the publication preflight and recipe](github-ops/references/pr_operations.md#basic-pr-creation)
-before preparing the task checkout, including sparse and `--no-checkout` worktrees.
+For first-push route selection, branch publication or PR creation, enter
+[publication preparation](github-ops/references/pr_operations.md#basic-pr-creation).
+Before sending the candidate, follow
+[candidate merge-tree preflight](github-ops/references/pr_operations.md#preflight-the-candidate-merge-tree).
 
 For repository recovery, a divergent local `main`, or convergence under concurrent work, enter
 [git-safety-net's Outcome contract](git-safety-net/SKILL.md#outcome-contract--keep-the-safety-net-subordinate-to-the-users-job).
@@ -1009,9 +1024,11 @@ For a failed fast-forward, a partly synchronized checkout, or a shared-checkout 
 [guarded checkout recovery procedure](git-safety-net/references/prevention_practices.md#guarded-checkout-recovery).
 For local snapshot failures involving an index lock or commit-hook refusal, use its
 [snapshot recovery procedure](git-safety-net/references/recovery_playbook.md#blocked-local-snapshots).
-When a tracked file is absent from the worktree, use its
-[unmaterialized LFS triage](git-safety-net/references/recovery_playbook.md#a-missing-working-tree-file-may-be-an-unmaterialized-lfs-object)
-before reporting loss; the procedure owns carrier enumeration and the local-versus-remote conclusion boundary.
+For missing LFS media or unexpected cache growth, start with the
+[read-only LFS audit](git-safety-net/references/recovery_playbook.md#a-missing-working-tree-file-may-be-an-unmaterialized-lfs-object)
+before inspecting the worktree. For disk attribution, cache cleanup or recovery, follow the
+[Git LFS object cache procedure](daymade-macos/macos-cleaner/references/cleanup_targets.md#git-lfs-object-caches-gitlfsobjects).
+After archiving a hydrated LFS working copy, use [pointer-only retirement](git-safety-net/references/recovery_playbook.md#retire-a-hydrated-lfs-copy-to-pointers) before replacing local files.
 For Tibo's application retry and acceptance, follow
 [the forecast journal owner](tibo-reset-codex/references/forecast-feedback.md#快照诊断与显式恢复).
 For inherited upload restrictions, source paths hidden by ignore rules, or selected/delegated

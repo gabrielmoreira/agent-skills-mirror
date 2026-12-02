@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: split-mixed-caching-page
+expected_outcome: |
+  docs/caching.md is restructured into separate pages by type: an explanation of how the cache works, a how-to
+  guide to clear the cache, and a reference for the settings. The pages link to each other. Headings are
+  sentence case, each page has one level-1 heading, task headings start with a bare verb, and concept headings
+  are noun phrases. The clear-cache procedure is a numbered list, one action per step. Every setting name,
+  default, and command from the original survives unchanged.
+context:
+  scaffold_script: place-files.sh

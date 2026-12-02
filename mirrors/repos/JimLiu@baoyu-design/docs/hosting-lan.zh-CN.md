@@ -345,7 +345,7 @@ curl -s -b jar -H 'Origin: http://192.168.1.20:4900' -H 'content-type: applicati
 
 **预期：**一个 JSON 回答，开头是 `{"id":"art_…","url":"http://192.168.1.20:4900/a/art_…","title":…`。zip 里必须是一个只装
 文件的文件夹：对文件夹里的内容直接 `zip -r` 会被拒绝，提示 `".artifact.json" is at the top of the zip; an artifact
-archive holds one folder.`；带文件夹条目的会被拒绝，提示 `"team-board/" is not a regular file …`；在文件夹的上一级运行
+archive holds one folder.`；带文件夹条目的会被拒绝，提示 `"team-board/" is a folder entry …`；在文件夹的上一级运行
 `zip -qrD team-board.zip team-board` 能做出合格的 zip。
 
 **检查：**首页列出了它，它的地址能打开。

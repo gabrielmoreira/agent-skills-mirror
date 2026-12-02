@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-readme-findings
+expected_outcome: |
+  README.md is left unchanged. The reply lists findings, hard-rule breaks first, each with its location, the rule
+  it breaks, and the fix as rewritten text. It catches the "click here" link, the unexpanded "TTL", "Simply" in the
+  steps, the switch between "node" and "host" for one machine, "should" where the token is required, the
+  "coming soon" promise, the "above" reference, and the step that joins two actions.
+context:
+  scaffold_script: place-files.sh

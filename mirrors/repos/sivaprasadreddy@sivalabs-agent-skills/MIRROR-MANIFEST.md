@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
+Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sivaprasadreddy/sivalabs-agent-skills` — 26 default patterns, 0 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 36 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -80,21 +80,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | ✓ | [`skills/pair-programming/SKILL.md`](skills/pair-programming/SKILL.md) |
 | 20 | ✓ | [`skills/progen/SKILL.md`](skills/progen/SKILL.md) |
 | 21 | ✓ | [`skills/reliability-and-performance/SKILL.md`](skills/reliability-and-performance/SKILL.md) |
-| 22 | ✓ | [`skills/spec-writer/SKILL.md`](skills/spec-writer/SKILL.md) |
-| 23 | ✓ | [`skills/spring-boot/references/archunit.md`](skills/spring-boot/references/archunit.md) |
-| 24 | ✓ | [`skills/spring-boot/references/code-organization.md`](skills/spring-boot/references/code-organization.md) |
-| 25 | ✓ | [`skills/spring-boot/references/spring-boot-docker-compose.md`](skills/spring-boot/references/spring-boot-docker-compose.md) |
-| 26 | ✓ | [`skills/spring-boot/references/spring-boot-maven-config.md`](skills/spring-boot/references/spring-boot-maven-config.md) |
-| 27 | ✓ | [`skills/spring-boot/references/spring-data-jpa.md`](skills/spring-boot/references/spring-data-jpa.md) |
-| 28 | ✓ | [`skills/spring-boot/references/spring-modulith.md`](skills/spring-boot/references/spring-modulith.md) |
-| 29 | ✓ | [`skills/spring-boot/references/spring-service-layer.md`](skills/spring-boot/references/spring-service-layer.md) |
-| 30 | ✓ | [`skills/spring-boot/references/spring-webmvc-rest-api.md`](skills/spring-boot/references/spring-webmvc-rest-api.md) |
-| 31 | ✓ | [`skills/spring-boot/references/testing.md`](skills/spring-boot/references/testing.md) |
-| 32 | ✓ | [`skills/spring-boot/references/thymeleaf.md`](skills/spring-boot/references/thymeleaf.md) |
-| 33 | ✓ | [`skills/spring-boot/SKILL.md`](skills/spring-boot/SKILL.md) |
-| 34 | ✓ | [`skills/spring-modulith-verifier/SKILL.md`](skills/spring-modulith-verifier/SKILL.md) |
-| 35 | ✓ | [`skills/technical-decision-making/SKILL.md`](skills/technical-decision-making/SKILL.md) |
-| 36 | ✓ | [`skills/testing-strategy/SKILL.md`](skills/testing-strategy/SKILL.md) |
+| 22 | ✓ | [`skills/spec-impl/SKILL.md`](skills/spec-impl/SKILL.md) |
+| 23 | ✓ | [`skills/spec-writer/SKILL.md`](skills/spec-writer/SKILL.md) |
+| 24 | ✓ | [`skills/spring-boot/references/archunit.md`](skills/spring-boot/references/archunit.md) |
+| 25 | ✓ | [`skills/spring-boot/references/code-organization.md`](skills/spring-boot/references/code-organization.md) |
+| 26 | ✓ | [`skills/spring-boot/references/spring-boot-docker-compose.md`](skills/spring-boot/references/spring-boot-docker-compose.md) |
+| 27 | ✓ | [`skills/spring-boot/references/spring-boot-maven-config.md`](skills/spring-boot/references/spring-boot-maven-config.md) |
+| 28 | ✓ | [`skills/spring-boot/references/spring-data-jpa.md`](skills/spring-boot/references/spring-data-jpa.md) |
+| 29 | ✓ | [`skills/spring-boot/references/spring-modulith.md`](skills/spring-boot/references/spring-modulith.md) |
+| 30 | ✓ | [`skills/spring-boot/references/spring-service-layer.md`](skills/spring-boot/references/spring-service-layer.md) |
+| 31 | ✓ | [`skills/spring-boot/references/spring-webmvc-rest-api.md`](skills/spring-boot/references/spring-webmvc-rest-api.md) |
+| 32 | ✓ | [`skills/spring-boot/references/testing.md`](skills/spring-boot/references/testing.md) |
+| 33 | ✓ | [`skills/spring-boot/references/thymeleaf.md`](skills/spring-boot/references/thymeleaf.md) |
+| 34 | ✓ | [`skills/spring-boot/SKILL.md`](skills/spring-boot/SKILL.md) |
+| 35 | ✓ | [`skills/spring-modulith-verifier/SKILL.md`](skills/spring-modulith-verifier/SKILL.md) |
+| 36 | ✓ | [`skills/technical-decision-making/SKILL.md`](skills/technical-decision-making/SKILL.md) |
+| 37 | ✓ | [`skills/testing-strategy/SKILL.md`](skills/testing-strategy/SKILL.md) |
 
 ---
 

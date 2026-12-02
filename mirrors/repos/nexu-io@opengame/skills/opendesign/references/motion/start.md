@@ -1,6 +1,6 @@
 # OpenDesign Motion Studio
 
-Create, locally edit, template-adapt, verify, and export editable Hyperframes HTML/GSAP motion compositions through the unified `opendesign_*` MCP kernel. Always pass explicit `studio="motion"` on project, file, verify, studio_action, and present calls.
+Author, edit, template-adapt, lint, and export Hyperframes HTML/GSAP motion videos with `opendesign_*` tools, supplying explicit `studio="motion"` for every project, file, lint, action, and preview request.
 
 ## Choose the right motion route
 

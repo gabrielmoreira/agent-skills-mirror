@@ -92,7 +92,7 @@ Find the topic, read "The rule today", then open the records it names. Where rec
 
 ### Front door and security
 
-The rule today: Collie manages one front door, `tailscale serve`, and every other tunnel is the operator's own (0001). When Cloudflare Access is configured the bridge verifies its signed token on every remote request (0081), and one build serves any mount path (0052). The idle lock is a pause, not an access control (0007). Collie sent no data until 1.26.x; since 1.27.0 it sends one anonymous daily ping, on by default and with four switches that turn it off (0129, which replaced 0034; 0134 adds one hashed field to the trouble tally).
+The rule today: Collie manages one front door, `tailscale serve`, and every other tunnel is the operator's own (0001). When Cloudflare Access is configured the bridge verifies its signed token on every remote request (0081), and one build serves any mount path (0052). The idle lock is a pause, not an access control (0007). Collie sent no data until 1.26.x; since 1.27.0 it sends one anonymous daily ping, on by default and with four switches that turn it off (0129, which replaced 0034; 0134 adds one hashed field to the trouble tally, and 0190, proposed, a hash of a dialog's outline and a send's failed step).
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -102,8 +102,9 @@ The rule today: Collie manages one front door, `tailscale serve`, and every othe
 | [0052](./0052-one-build-serves-any-mount.md) | The mount path is a runtime setting; one build serves any mount. | Accepted |
 | [0081](./0081-a-front-doors-signed-identity-is-verified-cloudflare-access-is-the-first-preset.md) | A front door's signed identity is verified; Cloudflare Access is the first preset. | Accepted |
 | [0087](./0087-the-on-device-store-is-one-thing.md) | The phone keeps session content in one IndexedDB store, with caps and one wipe at unpair. | Accepted |
-| [0129](./0129-an-anonymous-install-count-on-by-default.md) | One anonymous install ping a day, on by default, with four ways to turn it off. | Accepted, amended in scope by 0134 |
-| [0134](./0134-the-trouble-tally-names-the-dialog-by-a-hash-of-its-key-hint-row.md) | The trouble tally may carry a hash of the dialog's key-hint row. | Accepted |
+| [0129](./0129-an-anonymous-install-count-on-by-default.md) | One anonymous install ping a day, on by default, with four ways to turn it off. | Accepted, amended in scope by 0134 and 0190 |
+| [0134](./0134-the-trouble-tally-names-the-dialog-by-a-hash-of-its-key-hint-row.md) | The trouble tally may carry a hash of the dialog's key-hint row. | Accepted, amended in scope by 0190 |
+| [0190](./0190-the-trouble-tally-names-a-dialog-by-its-outline-and-a-send-by-its-step.md) | The trouble tally may carry a hash of a dialog's outline (row classes and listed interface words, no text) and a send's failed step as a closed code. | Proposed |
 | [0160](./0160-a-repository-file-changes-what-collie-shows-and-nothing-else.md) | A repository's own `collie.toml` changes what Collie shows and nothing else; its picture is a still raster that stands in for the agent logo, never for the Collie mark, and a push shows only the page's own copy. | Accepted, superseded in part by 0164 |
 | [0164](./0164-a-push-shows-the-project-picture-as-its-icon.md) | A push with a project picture shows it as the notification's icon, a small square; no push sets `image`. | Accepted |
 | [0034](./0034-collie-collects-nothing-and-opt-in-is-the-ceiling.md) | Collie collects nothing, and opt-in is the ceiling. | Superseded by 0129 |
@@ -329,26 +330,28 @@ The rule today: [0146](./0146-a-durable-agent-is-a-session-with-no-screen-that-a
 
 ### Usage and accounts
 
-The rule today: 0149 states the usage figures. The context and the cost are the session's and come from what the harness states: Claude's beacon hooks with the window size from the wrapped statusLine (the wrap is the default), the session logs and model catalogs for the other harnesses, and a token count where no window is stated. The account windows are the agent's own list, asked of the vendor with the login the harness keeps on this machine, read for one request and not stored, per account folder. 0115 and 0118 are stubs that point at it. An account is a label, a harness and a folder the agent already understands, and the person signs in inside the agent (0141, which stays live beside 0149 for the roads it closed). This section holds two topics, and the prompt cache and its alerts stay apart as they are: a cache rule shown on screen carries a dated source (0041), and a notification kind is a bridge-wide switch that defaults off (0042).
+The rule today: 0149 states the usage figures. The context and the cost are the session's and come from what the harness states: Claude's beacon hooks with the window size from the wrapped statusLine (the wrap is the default), the session logs and model catalogs for the other harnesses, and a token count where no window is stated. The account windows are the agent's own list, per account folder, and only what the agent states: Claude's from the wrapped statusLine, Codex's from its own session files. Collie reads no login token and calls no vendor endpoint with one (0191, which removed the login road of 0118 and 0149 rule 6, and OpenCode Go and Grok with it). 0115 and 0118 are stubs that point at 0149 and 0191. An account is a label, a harness and a folder the agent already understands, and the person signs in inside the agent (0141, which stays live beside 0149 for the roads it closed). This section holds two topics, and the prompt cache and its alerts stay apart as they are: a cache rule shown on screen carries a dated source (0041), and a notification kind is a bridge-wide switch that defaults off (0042).
 
 | # | Decision | Status |
 | --- | --- | --- |
-| [0149](./0149-usage-figures-are-what-the-agent-states-and-the-account-is-asked-with-its-own-login.md) | Usage figures are what the agent states; the account windows are asked with the harness's own login, per account folder. | Accepted |
+| [0191](./0191-collie-reads-no-login-token-account-windows-come-from-what-the-agent-states.md) | Collie reads no login token; account windows come only from what the agent states (Claude's wrapped statusLine, Codex's session files). | Accepted |
+| [0149](./0149-usage-figures-are-what-the-agent-states-and-the-account-is-asked-with-its-own-login.md) | Usage figures are what the agent states; the account windows are asked with the harness's own login, per account folder. | Accepted, superseded in part by 0191 |
 | [0041](./0041-cache-rules-are-sourced-claims.md) | Every cache number shown carries a dated source. | Accepted |
 | [0042](./0042-notification-kinds-and-the-cache-watch.md) | A notification kind is a bridge-wide switch that defaults off; a cache watch is per pane. | Accepted |
 | [0115](./0115-usage-numbers-come-from-the-operators-own-statusline.md) | Usage context comes from the operator's own statusLine wrapper and the journal. | Superseded by 0149 |
-| [0118](./0118-account-windows-come-from-the-vendors-usage-endpoint-with-the-operators-own-login.md) | Account windows come from the vendor's usage endpoint with the operator's own login. | Superseded by 0149 |
+| [0118](./0118-account-windows-come-from-the-vendors-usage-endpoint-with-the-operators-own-login.md) | Account windows come from the vendor's usage endpoint with the operator's own login. | Superseded by 0149 and 0191 |
 | [0141](./0141-an-account-is-a-folder-the-agent-already-understands.md) | An account is a label, a harness and a folder the agent already understands. | Accepted |
 
 ### Speech
 
-The rule today: Speech to text is a provider seam Collie owns, off by default and set up by a CLI act (0029). Two newer records each name one exception: Whistle may be set up from Settings and runs on the phone or the host from one vendored engine (0096), and a write device may switch the host between Whistle, Codex and Off (0097).
+The rule today: Speech to text is a provider seam Collie owns, off by default and set up by a CLI act (0029). Whistle may be set up from Settings and runs on the phone or the host from one vendored engine (0096). Speech uses no other vendor's login: the `codex` provider is removed, a setting that names it is off, a write device may switch the host between Whistle and Off, and Whistle is what `collie stt setup` offers first (0192, which replaced 0097 and the codex half of 0029).
 
 | # | Decision | Status |
 | --- | --- | --- |
-| [0029](./0029-speech-to-text-is-a-provider-seam-collie-owns.md) | Speech to text is a provider seam Collie owns, off by default and set up by a CLI act. | Accepted, amended in scope by 0096, 0097 |
-| [0096](./0096-speech-can-stay-on-the-phone.md) | Speech can run on the phone or the host from one vendored, hash-pinned engine. | Accepted, amended in scope by 0097 |
-| [0097](./0097-codex-speech-can-be-chosen-from-settings.md) | A write device may switch the host's speech between Whistle, Codex and Off from Settings. | Accepted |
+| [0029](./0029-speech-to-text-is-a-provider-seam-collie-owns.md) | Speech to text is a provider seam Collie owns, off by default and set up by a CLI act. | Accepted, amended in scope by 0096, superseded in part by 0192 |
+| [0096](./0096-speech-can-stay-on-the-phone.md) | Speech can run on the phone or the host from one vendored, hash-pinned engine. | Accepted, amended in scope by 0192 |
+| [0192](./0192-speech-uses-no-other-vendors-login.md) | Speech uses no other vendor's login: the Codex provider is removed, a setting that names it is off, and Whistle is the default. | Accepted |
+| [0097](./0097-codex-speech-can-be-chosen-from-settings.md) | A write device may switch the host's speech between Whistle, Codex and Off from Settings. | Superseded by 0192 |
 
 ### Tricks and the Hill
 

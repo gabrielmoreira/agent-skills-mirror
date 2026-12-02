@@ -150,7 +150,7 @@ CLI を実行すると、一覧がすべて表示されます。
 
 ## 開発
 
-環境の準備、実行するコマンド、プルリクエストに書くことは [CONTRIBUTING.md](CONTRIBUTING.md)（英語）にあります。
+PR の増加とメンテナンス体制の都合により、現在外部からのプルリクエストは受け付けていません。問題を見つけた場合は、状況を詳しく書いて [Issue を作成](https://github.com/JimLiu/open-artifact/issues/new/choose)してください。ローカル環境の準備や Issue のガイドラインは [CONTRIBUTING.md](CONTRIBUTING.md)（英語）にあります。
 
 ### ソースからビルド
 

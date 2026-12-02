@@ -17,7 +17,7 @@ Apply **only the section** matching your game's control and camera profile. Tran
 - **Readability & occlusion clarity:** Interactive cards/tiles clearly pop above the table surface. Partially covered board tiles remain scannable (clear staggered peek + muted dimming rather than opaque black squares), while genuinely buried stacks stay hidden until revealed.
 - **Focused gaze-zone readouts:** Anchor primary constraints (energy/cost, tray capacity, enemy intent with icon + bold value + timing) in one scannable slot that updates synchronously on input.
 - **Responsive input & layout:** Touch targets ≥ 48–56 px with clean spacing; drag actions preview snap slots; zero double-submits or silent > 500 ms input locks; no clipped numbers or overflow at `390×844` under peak HUD density.
-- **Verify:** Pass `movementThreshold: 0` in `openmotion_game_playtest`, capture active peak-density `390×844` screenshots, and run solvability/balance sweeps in `simulate` or local Node. Lookup trigger: constructive solvable puzzle dealing → [game-lookup.md](game-lookup.md).
+- **Verify:** Pass `movementThreshold: 0` in `openmotion_game_playtest`, capture active peak-density `390×844` screenshots, and run solvability/balance sweeps in `simulate` or local Node (consult official solver math on demand if constructive solvable dealing is non-trivial).
 
 ---
 
@@ -49,4 +49,4 @@ Design 3D controls, space, and visuals from **player intuition first** so every 
 - **Verify:**
   - Encode the game's 3–5 highest-risk 3D invariants (boundary/actor/prop collisions, finite entity states, space/camera clearances, core combat/interaction transitions, loading-overlay unmount) in **`window.__omGame.runSelfTests()`**.
   - Run consolidated `openmotion_game_playtest` scripts exercising real hazards (wall graze, aim/fire, vehicle/interior entry) with `{ type: "screenshot", label }` at key moments and inspect for camera clipping, floating geometry, texture stretching, and HUD clearance.
-  - **Lookup trigger:** Non-trivial 3D capsule slide, arcade drift state machines, FPS recoil/aim math, or custom Three.js shaders → [game-lookup.md](game-lookup.md).
+  - **Lookup trigger:** Consult solver/physics references on demand only for non-trivial 3D capsule slide, arcade drift state machines, FPS recoil/aim math, or custom Three.js shaders.

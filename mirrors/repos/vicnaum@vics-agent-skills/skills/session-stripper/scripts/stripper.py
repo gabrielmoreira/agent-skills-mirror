@@ -6,6 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import argparse
+import io
+import json
+from contextlib import redirect_stderr, redirect_stdout
 
 from lib.analyze import analyze_session, health_check
 from lib.strip_tools import strip_tools
@@ -151,6 +154,9 @@ def _prepare_target(args, operation: str, default_mode: str = "fork"):
     from lib.pending import is_pending, ensure_pending, pending_path, original_of
     from lib.fork import find_reusable_fork, read_state, is_untouched, write_state
     target = Path(args.session).expanduser().absolute()
+    in_place = getattr(args, "in_place", False) or default_mode == "in-place"
+    if getattr(args, "new_fork", False) and (in_place or is_pending(target)):
+        raise SystemExit("stripper: --new-fork requires a non-pending session and fork mode")
     if is_pending(target):
         # An explicit pending copy: the in-place flow, whatever the default.
         # (The preserved-thinking step and calibration read the live original.)
@@ -159,11 +165,10 @@ def _prepare_target(args, operation: str, default_mode: str = "fork"):
         args.no_backup = True
         return args.session
 
-    in_place = getattr(args, "in_place", False) or default_mode == "in-place"
     if not in_place:
         args.no_backup = True
         state = read_state(target)
-        if state and state.get("source") and is_untouched(target, state):
+        if state and state.get("source") and is_untouched(target, state) and not getattr(args, "new_fork", False):
             # A stripper fork nobody has resumed: chain this pass onto it.
             args._pt_source = state["source"]
             args._calibration = _calibration_of(state["source"]) or state.get("calibration")
@@ -297,9 +302,49 @@ def _preserved_thinking_step(args):
 def run_command(args):
     """Run a parsed command, then the preserved-thinking step, then (fork
     mode) record the fork's state and say how to resume it."""
-    args.func(args)
+    result = args.func(args)
     _preserved_thinking_step(args)
     _finish_fork(args)
+    return result
+
+
+def run_json(args):
+    """Use the CLI's exit status and publish one machine-readable result on stdout."""
+    out, err = io.StringIO(), io.StringIO()
+    source = str(Path(args.session).expanduser().absolute())
+    measure = args.command in ("strip-all", "compact-range")
+    dry_run = getattr(args, "dry_run", False)
+    code = 0
+    result = {"ok": True, "source": source, "path": source}
+    with redirect_stdout(out), redirect_stderr(err):
+        try:
+            if measure:
+                from lib.chain import compute_active_chain_tokens, load_session
+                before = compute_active_chain_tokens(load_session(source))
+            result.update(run_command(args) or {})
+            path = str(Path(args.session).expanduser().absolute())
+            result["path"] = path
+            fork = getattr(args, "_fork_result", None)
+            if fork and not dry_run:
+                result["fork"] = Path(fork).stem
+            if measure:
+                if dry_run:
+                    after = max(0, before - result.get("tokens_saved", 0))
+                else:
+                    after = compute_active_chain_tokens(load_session(path))
+                result.update(tokens_before=before, tokens_after=after, tokens_saved=max(0, before - after))
+        except SystemExit as exc:
+            code = exc.code if isinstance(exc.code, int) else int(exc.code is not None)
+            if code:
+                result.update(ok=False, error=str(exc.code) if isinstance(exc.code, str) else
+                              (err.getvalue() or out.getvalue()).strip()[-1500:] or f"exit {code}")
+        except Exception as exc:
+            code = 1
+            result.update(ok=False, error=f"{type(exc).__name__}: {exc}")
+    if args.command == "verify":
+        result["valid"] = code == 0
+    print(json.dumps(result, ensure_ascii=False))
+    return code
 
 
 def _finish_fork(args):
@@ -415,7 +460,7 @@ def cmd_strip_all(args):
     if args.tools:
         tools = [t.strip() for t in args.tools.split(",")]
 
-    strip_tools(
+    tool_stats = strip_tools(
         args.session,
         dry_run=args.dry_run,
         no_backup=args.no_backup,
@@ -427,7 +472,7 @@ def cmd_strip_all(args):
         keep_last_lines=args.keep_last_lines,
     )
 
-    strip_thinking(
+    thinking_stats = strip_thinking(
         args.session,
         dry_run=args.dry_run,
         no_backup=True,  # already backed up by strip_tools (or skipped)
@@ -439,9 +484,10 @@ def cmd_strip_all(args):
     # long sessions they can outweigh thinking several times over. Opt out with
     # --keep-attachments. Note this ignores --from/--to: the policy is
     # "keep the newest of each kind", which is a whole-session notion.
+    attachment_stats = {}
     if not getattr(args, "keep_attachments", False):
         print()
-        strip_attachments(
+        attachment_stats = strip_attachments(
             args.session,
             dry_run=args.dry_run,
             no_backup=True,  # already backed up above
@@ -450,6 +496,7 @@ def cmd_strip_all(args):
     _reset_usage_after_strip(args.session, args.dry_run,
                              enabled=not getattr(args, "no_usage_reset", False),
                              calibration=getattr(args, "_calibration", None))
+    return {"tokens_saved": sum(s.get("est_tokens_saved", 0) for s in (tool_stats, thinking_stats, attachment_stats))}
 
 
 def cmd_reset_usage(args):
@@ -494,6 +541,28 @@ def cmd_verify(args):
     _hint_pending(args.session)
     ok = health_check(args.session)
     sys.exit(0 if ok else 1)
+
+
+def cmd_chain(args):
+    """Active-chain positions, with dialogue and origin metadata for external consumers."""
+    if args.tool_output_min_chars is not None:
+        from lib.persist_tools import tool_outputs
+        results = tool_outputs(args.session, args.tool_output_min_chars)
+        print(f"Large inline tool results: {len(results)}")
+        return {"tool_results": results}
+    from lib.chain import load_session, walk_active_chain
+    rows = []
+    keys = ("type", "origin", "turnOrigin", "promptSource", "isSidechain", "isMeta", "isCompactSummary")
+    for record in walk_active_chain(load_session(args.session)):
+        row = {key: record[key] for key in keys if key in record}
+        content = (record.get("message") or {}).get("content")
+        if isinstance(content, list):
+            content = [{k: b[k] for k in ("type", "text") if k in b}
+                       for b in content if isinstance(b, dict)]
+        row["message"] = {"content": content}
+        rows.append(row)
+    print(f"Active chain: {len(rows)} records")
+    return {"chain": rows}
 
 
 def cmd_snapshot(args):
@@ -634,7 +703,7 @@ def cmd_persist_range(args):
     _prepare_target(args, f"persist-range --from {args.from_pos} --to {args.to_pos} "
                        f"--kinds {','.join(kinds)} --min-chars {args.min_chars} "
                        f"--keep-recent {args.keep_recent}")
-    persist_range(
+    stats = persist_range(
         args.session,
         from_pos=args.from_pos or 0,
         to_pos=args.to_pos,
@@ -642,8 +711,12 @@ def cmd_persist_range(args):
         min_chars=args.min_chars or 0,
         keep_recent=args.keep_recent or 0,
         summaries_file=args.summaries_file,
+        only_summarized_tools=args.only_summarized_tools,
         dry_run=args.dry_run, no_backup=args.no_backup,
     )
+    if args.only_summarized_tools:
+        _reset_usage_after_strip(args.session, args.dry_run, calibration=getattr(args, "_calibration", None))
+    return stats
 
 
 def cmd_migrate_persisted(args):
@@ -664,9 +737,10 @@ def cmd_compact_range(args):
     from lib.compact_range import RangeRefused
     _prepare_target(args, f"compact-range --from {args.from_pos} --to {args.to_pos}")
     try:
-        compact_range(args.session, from_pos=args.from_pos, to_pos=args.to_pos,
-                      summary=args.summary,
-                      dry_run=args.dry_run, no_backup=args.no_backup)
+        stats = compact_range(args.session, from_pos=args.from_pos, to_pos=args.to_pos,
+                              summary=args.summary,
+                              dry_run=args.dry_run, no_backup=args.no_backup)
+        return {"tokens_saved": stats["est_tokens_saved"]}
     except RangeRefused as e:
         print(f"refused: {e}", file=sys.stderr)
         sys.exit(2)
@@ -842,6 +916,12 @@ def main():
     p_verify.add_argument("session", help="Path to session JSONL file")
     p_verify.set_defaults(func=cmd_verify)
 
+    p_chain = subparsers.add_parser("chain", help="Show the active chain (use --json for dialogue records)")
+    p_chain.add_argument("--tool-output-min-chars", type=int, default=None,
+                         help="Return inline text tool results of at least N chars instead of dialogue")
+    p_chain.add_argument("session", help="Path to session JSONL file")
+    p_chain.set_defaults(func=cmd_chain)
+
     # snapshot — explicit copy-first entry point (mutating commands also
     # auto-create this on first use)
     p_snapshot = subparsers.add_parser(
@@ -980,6 +1060,8 @@ def main():
                                   help="Skip the last N qualifying blocks (preserve tail)")
     p_persist_range.add_argument("--summaries-file", type=str, default=None,
                                   help="JSON file mapping pos:N / toolu_X / msg:UUID → summary")
+    p_persist_range.add_argument("--only-summarized-tools", action="store_true",
+                                  help="Persist only mapped tool IDs, with a session-scoped sidecar")
     add_fork_args(p_persist_range)
     p_persist_range.set_defaults(func=cmd_persist_range)
 
@@ -1054,12 +1136,17 @@ def main():
                            help="Print only the path (for $(...) capture)")
     p_current.set_defaults(func=cmd_current)
 
+    for command in (p_strip_all, p_compact_range, p_persist_range, p_reset_usage, p_apply, p_verify, p_chain):
+        command.add_argument("--json", dest="json_output", action="store_true", help="Print one JSON result")
+
     args = parser.parse_args()
 
     if not args.command:
         parser.print_help()
         sys.exit(1)
 
+    if getattr(args, "json_output", False):
+        sys.exit(run_json(args))
     run_command(args)
 
 

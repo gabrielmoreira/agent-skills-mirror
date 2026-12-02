@@ -11,14 +11,14 @@ A game is a local HTML/ESM project under workspace `games/<id>/`. HTTP and MCP o
 ```
 
 - Supported `genre` values (`shared/game-contract.ts`): `shooter`, `platformer`, `story` (visual novel), `casual`, `racing`, `horror` (defaults to `casual`). Preserve the exact sub-genre/concept in `prompt`.
-- Leave `style` omitted or `null` unless the user requested one of `pixel`, `minimal`, `ascii`, `voxel`, `anime`, `3d`. **Always pass `style: "3d"` on 3D briefs** so vendored Three.js and `vendor/HumanoidRigController.js` are scaffolded.
+- Leave `style` omitted or `null` unless the user requested one of `pixel`, `minimal`, `ascii`, `voxel`, `anime`, `3d`. **Always pass `style: "3d"` on 3D briefs** so vendored Three.js and the five shared 3D runtime kits (`vendor/HumanoidRigController.js`, `vendor/VisualKit.js`, `vendor/VfxKit.js`, `vendor/CollisionProbe.js`, `vendor/GameFeel.js`) are scaffolded.
 - Replace the neutral starter (`templates/game-kits/arcade-2d/`) palette, copy, and rules completely.
 
 | Path | Responsibility | Editable via `write_files`? |
 |---|---|---|
 | `index.html`, `client.js`, `style.css`, `src/*.js` | Presentation, inputs, modular game code | Yes (UTF-8 text only, ≤ 8 MiB/batch) |
 | `logic.js` | Optional deterministic 6-export rule module (`meta`, `setup`, `validateAction`, `applyAction`, `isGameOver`, `viewFor`, plus optional `referenceRoute`, `summarize`) | Yes |
-| `design/plan.md`, `design/style.md`, `design/assets.csv`, `design/verification.md` | Brief, style, manifest, verification evidence (excluded from publish/export) | Yes |
+| `design/plan.md`, `design/assets.csv` (optional `design/*.md`) | Compact Full Track brief/manifest (skipped on Fast Track; excluded from publish/export) | Yes |
 | `vendor/`, `characters/`, `assets/` | Local runtime libraries/media (preserve licenses) | Local files only (never base64 binaries) |
 | `assets-raw/` | Optional 4K raw masters/working files (excluded from publish/export) | Local files only |
 | `game.json`, `trailer/` | Service-owned metadata & trailer outputs | Never via `write_files` |
@@ -34,7 +34,7 @@ A game is a local HTML/ESM project under workspace `games/<id>/`. HTTP and MCP o
 
 ## 3. Server-Owned Playtest & Cover Capture
 
-**Never operate or screenshot the user's visible browser, desktop, tabs or profile.** `openmotion_game_playtest` and `openmotion_game_capture_cover` run isolated headless Chrome (SwiftShader, 1280×720, ephemeral loopback server, offline request blocking).
+**Never operate or screenshot the user's visible browser, desktop, tabs or profile.** `openmotion_game_playtest` and `openmotion_game_capture_cover` run isolated headless Chrome (SwiftShader, 1280×720 landscape or 720×1280 portrait matching `orientation`, ephemeral loopback server, offline request blocking).
 
 ### Client Hook Contract (`window.__omGame`)
 
@@ -51,7 +51,7 @@ window.__omGame = {
 - When `phase === 'loading'` (or `#start` is disabled during async GLB/media loading), `playtest` and `capture_cover` wait up to `waitForReadyMs` (0–30000 ms, default 10000 ms) before clicking `#start`.
 - **`openmotion_game_playtest` scripts** support `key`, `mouse`, `wait`, `action`, **`{ "type": "screenshot", "label": "midgame" }`**, and **`{ "type": "burst", "count": 4, "intervalMs": 100, "label": "strike" }`** (up to 8 total captures per client under `assets/playtests/`, automatically tiled into `contactSheetPath`). Always pass explicit `scripts` matching real bindings (pass `movementThreshold: 0` for non-moving puzzle/card games).
 - If `window.__omGame.runSelfTests()` or `getStats().kinematics` exists, `playtest` automatically runs/checks them and merges assertions alongside `playerCount`, `phase`, `scriptedMovement`, `mobileHorizontalOverflow` (`390×844`), and multiplayer `autoJoin`.
-- **`openmotion_game_capture_cover`** captures only the game canvas/`#game` at 1280×720 to `assets/cover.png` and sets metadata. `openmotion_game_update_meta` enforces ≥ 960×540 and 16:9 ±5% covers, plus concise `title`, `description`, `controls`, and `zh-CN` `i18n`.
+- **`openmotion_game_capture_cover`** captures the visible game surface (`#game`, largest visible canvas, or DOM/SVG game stage) at 1280×720 (landscape) or 720×1280 (portrait) to `assets/cover.png` and sets metadata. `openmotion_game_update_meta` enforces ≥ 960×540 (16:9 ±5%) covers for landscape games and ≥ 540×960 (9:16 ±5%) or ≥ 960×540 (16:9 ±5%) covers for portrait games, plus concise `title`, `description`, `controls`, and `zh-CN` `i18n`.
 
 ## 4. Local Publish, Cloud Share (`web_publish`) & Offline ZIP (`exportZip`)
 

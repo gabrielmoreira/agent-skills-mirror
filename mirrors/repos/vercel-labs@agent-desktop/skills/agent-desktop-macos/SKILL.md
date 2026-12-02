@@ -17,13 +17,7 @@ never authorizes `--headed`; only the user's explicit request does.
 
 The sandbox provider on macOS is `macos`: a macOS VM that needs an Apple Silicon Mac, macOS 13 or later on the host and in the guest, and Xcode Command Line Tools. The first setup needs a person in the guest window; clones need none. See `agent-browser.dev/desktop/sandboxes/macos`.
 
-`agent-desktop status` reports `permissions` and `supported_surfaces`.
-Accessibility must be `granted` for observation and actions; Screen Recording
-must be `granted` for screenshots, including session screenshot artifacts.
-Grant access to the app that launches the CLI and to the binary if listed
-separately. Ask the user to change the relevant privacy permissions, then confirm
-with `agent-desktop permissions`. A new CLI call sees a new grant; a batch
-retains its process's cached report.
+`agent-desktop status` reports `permissions` and `supported_surfaces`. Accessibility must be `granted` for observation and actions; Screen Recording must be `granted` for screenshots, including session screenshot artifacts. Grant access to the app that launches the CLI and to the binary if listed separately. Ask the user to change the relevant privacy permissions, then confirm with `agent-desktop permissions`. A new CLI call sees a new grant; a batch retains its process's cached report.
 
 `permissions` does not prompt. Requests use a bounded isolated helper.
 The permission guide opens a visible settings page and guide panel, so ask the
@@ -42,6 +36,7 @@ may report `unknown` when consent would require a prompt.
 - `menu` and `menubar` observations are application-owned and can omit `data.window`.
   An app without an ordinary window may still expose process-owned surfaces.
   Inspect `supported_surfaces` rather than assuming every surface exists.
+- `click` never runs `AXOpen` on a member of a selectable collection: an element that reports `AXSelected`, or one below an element that reports `AXSelectedChildren`, `AXSelectedRows` or `AXSelectedCells`, such as a file icon. It selects the member. Use `double-click` to open it.
 - `press --app` headless: `return` and `escape` run as accessibility actions on the focused element. Any other key needs a focused element in the
   app (`ACTION_FAILED`, `details.check: process_focus`, `not_delivered` otherwise). A modifier shortcut never runs a menu item: `click` the item.
 - `agent-desktop press escape --app <app>` closes an open menu or popover with its
@@ -49,8 +44,8 @@ may report `unknown` when consent would require a prompt.
   with `--window-id <id>` it closes the surface that window or the app shows. A
   popover can appear a moment after the click that opens it: read it with
   `snapshot --app <app> --surface popover`.
-- `list-surfaces` lists the sheets, dialogs and popovers of every window, not only
-  the focused one. A system service panel, such as AirDrop from a share, is a dialog.
+- `list-surfaces` lists the sheets, alerts and popovers of every window, not only the focused one. A modal dialog and a system service panel, such as AirDrop from a share, are `alert` surfaces; there is no `dialog` kind.
+- Notifications read Notification Center. `list-notifications` refuses with `POLICY_DENIED` while Notification Center is closed because opening it takes focus, and works headless once the panel is open. `dismiss-notification`, `dismiss-all-notifications` and `notification-action` always require `--headed`; use `--headed` only when the user asks.
 - Headless menu-opening and dialog-opening actions can refuse before delivery.
   A label ending in an ellipsis predicts a dialog; it does not prove one exists.
   A click on a button inside a popover refuses with `kind: popover_command`: a

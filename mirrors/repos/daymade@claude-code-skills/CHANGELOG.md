@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **macos-watchdog** (`daymade-macos` v1.34.46 → v1.34.47). Clarify deployment acceptance for jobs that adopt releases on a trigger and shared jobs that need an idle cutover.
+- **macos-cleaner** (`daymade-macos` v1.34.45 → v1.34.46). Attribute ongoing growth to the active writer across the worktree, cache and staging. Verify both live writes and historical originals after an external cutover.
+- **git-safety-net** (v1.33.3 → v1.33.4). Preserve exact external LFS originals and pending upload objects before replacing hydrated working files with pointers.
+- **skill-creator** (`daymade-skill` v1.84.14 → v1.84.15). Apply the input and output budget before creating a single isolated build or preview.
+- **macos-watchdog** (`daymade-macos` v1.34.44 → v1.34.45). Verify a status change from existing records while a shared scheduled job finishes its active batch, then check the next ordinary run after switching.
+- **git-safety-net** (`git-safety-net` v1.33.2 → v1.33.3). Verify which archive files and media survive a batch of merged PRs before retiring source refs.
+- **skill-creator** (`daymade-skill` v1.84.13 → v1.84.14). Exempt ordinary regular-file Markdown changes from exact-head release review, keep code/mixed/mode changes fail-closed, and make the standard review procedure rebind-ready without another reviewer after content-equivalent main integration.
+- **lark-cli-router** (v1.0.11 → v1.0.12). Check workflow, app and user scopes before asking for consent, and resume the workflow once its required scopes are verified.
+- **frontend-visual-qa** (v1.22.14 → v1.22.15). Verify scroll, selection, and content while a view-switch request is pending and again after it resolves.
+
+- **skill-creator** (`daymade-skill` v1.84.12 → v1.84.13). Preserve wire-level request shape when distilling historical network flows, verify the real transport against loopback, and separate reviewer budget from fixing reproduced blockers.
+- **github-ops** (v1.20.12 → v1.20.13). Index GitHub's moved-base merge rejection into the existing update-branch and fresh-head workflow.
+- **git-safety-net** (v1.33.1 → v1.33.2). Route missing LFS media and unexpected cache growth to the same fixed-commit audit from the repository instructions and the Skill.
+
+- **macos-cleaner** (`daymade-macos` v1.34.43 → v1.34.44). Verify truncated Git LFS cache objects against complete originals and test byte-exact recovery before cleanup.
+- **git-safety-net** (v1.33.0 → v1.33.1). Use stored Git blobs first in read-only Git LFS audits and account for cache writes from worktree comparisons.
+
+- **macos-watchdog** (`daymade-macos` v1.34.42 → v1.34.43). Diagnose HTTP timeouts from a running LaunchAgent, compare scheduling classes under controlled load, and verify recovery through the ordinary consumer.
+- **github-ops** (v1.20.10 → v1.20.11). Show how a queued check resumes after runner recovery and how to verify the current head when the base moves.
+- **ghostty-use** (v1.17.5 → v1.18.0). Save UU pane text and exact session IDs locally, plan moves to a chosen Ghostty window, and verify direct tabs and in-flight handoffs.
+- **claude-code-hooks** (`daymade-claude-code` v5.3.28 → v5.3.29): Document why raw JSON is not an informed approval surface and how to verify shared plain-text rendering through actual dialog `argv` and the installed entry.
+- **lark-cli-router** (v1.0.10 → v1.0.11). Route standalone group handoffs to a new message and replies to a verified source message.
+- **macos-watchdog** (`daymade-macos` v1.34.40 → v1.34.41). Diagnose a running job with stale results by sampling the parent and blocked child before restarting.
+- **frontend-visual-qa** (v1.22.13 → v1.22.14). Verify slow or blank first opens on the original browser URL. Measure when the requested item becomes usable and separate document, frontend resource, and data request timings.
+- **frontend-visual-qa** (v1.22.12 → v1.22.13). Verify multi-camera playback with the deployed role and media. Report reference parity, cold seeking, and playback drift separately.
+- **skill-creator** (`daymade-skill` v1.84.11 → v1.84.12). Identify the paths that require review after integrating main and route scan-cache failures to the publication guard's recovery steps.
+
+- **ghostty-use** (v1.17.4 → v1.17.5). Attach live UU Remote sessions in Ghostty, recheck newly created tabs, and verify the current tmux client and visible tab.
+- **lark-cli-router** (v1.0.9 → v1.0.10). Record effective reader access independently of the sharing setting and hand off only the remaining permission changes to the owner.
+- **macos-watchdog** (`daymade-macos` v1.34.41 → v1.34.42). Replay a scheduled release change through its consumer and check credential availability, nested deadlines, and recovery after an operator stop.
+
+- **llm-eval-harness** (v1.9.1). Document how to pair streaming tool-call results with request-scoped wire evidence.
+
 - **product-analysis** (v1.0.6 → v1.0.7). Test competitor-inspired recommendations and proxy metrics against the user's decision and compare actual task outcomes when the effect is unknown.
 
 - **Watchdog incident cooldown** (`daymade-macos` v1.34.39 → v1.34.40). Add the verification case for independent incidents whose recovery overlaps.
@@ -16,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Antigravity takeover replay** (`daymade-claude-code` v5.3.26 → v5.3.27). Route maintenance to the replay and take the fixture inputs and expected results from the selected eval case.
 
 - **github-ops** (v1.20.9 → v1.20.10). Verify comparison bases for baseline-relative CI reuse and coordinate overlapping PRs before requesting more CI.
+- **github-ops** (v1.20.11 → v1.20.12). Preflight the candidate merge tree before publishing and verify that authorized byte-exact originals remain retrievable after branch retirement.
 
 - **github-ops** (v1.20.8 → v1.20.9). Route landing preflight through its canonical procedure and clarify the diagnostic for incomplete check evidence.
 

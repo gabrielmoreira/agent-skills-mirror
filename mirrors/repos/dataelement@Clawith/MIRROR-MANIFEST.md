@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dataelement/Clawith` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `dataelement/Clawith` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dataelement/Clawith` — 26 default patterns, 0 followed patterns, 8 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,9 +64,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`backend/AGENTS.md`](backend/AGENTS.md) |
 | 4 | ✓ | [`backend/alembic/AGENTS.md`](backend/alembic/AGENTS.md) |
 | 5 | ✓ | [`backend/app/dao/AGENTS.md`](backend/app/dao/AGENTS.md) |
-| 6 | ✓ | [`backend/scripts/AGENTS.md`](backend/scripts/AGENTS.md) |
-| 7 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 8 | ✓ | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
+| 6 | ✓ | [`backend/app/services/recruitment_assets/author-capability/SKILL.md`](backend/app/services/recruitment_assets/author-capability/SKILL.md) |
+| 7 | ✓ | [`backend/scripts/AGENTS.md`](backend/scripts/AGENTS.md) |
+| 8 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 9 | ✓ | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
 
 ---
 

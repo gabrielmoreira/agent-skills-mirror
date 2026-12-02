@@ -133,7 +133,7 @@ Skillshare 配置中。schema 是仓库中的 `schemas/mcp.schema.json`。
 
 Client ID 有 `claude`、`codex`、`cursor`、`vscode`、`opencode`、`kilocode`、
 `grok`、`antigravity`、`amp`、`claude-desktop`、`cline`、`copilot`、`factory`、`gemini`、
-`goose`、`hermes`、`junie`、`kiro`、`lmstudio`、`warp`、`windsurf`、`pi` 和 `omp`。
+`goose`、`hermes`、`junie`、`kiro`、`lmstudio`、`openclaw`、`warp`、`windsurf`、`pi` 和 `omp`。
 `--target` 和 `--from` 也接受 `agy` 和 `antigravity-cli`（其他命令对 Antigravity CLI 的称呼），
 并将它们视为 `antigravity`；source 中保存的是 `antigravity`。
 `grok` 指的是官方的 xAI Grok CLI。Server 名称使用字母、
@@ -153,10 +153,12 @@ servers:
     targets: [codex, claude]
     options:
       codex:
-        default_tools_approval_mode: approve
+        default_tools_approval_mode: prompt
       claude:
         timeout: 600000
 ```
+
+`prompt` 会让 Codex 在运行这个 server 的工具前先询问。本页之前的示例用的是 `approve`，会不经询问直接运行。Skillshare 会按原样写入你保存的值，不会自动修改；如果你照旧示例设置过，又希望 Codex 先询问，请改为 `prompt` 再运行 `skillshare sync mcp`。
 
 - 值可以是字符串、数字、布尔值、由它们组成的列表，或由它们组成的映射。`null` 和映射列表会被拒绝，因为并非每种原生格式都能把它们写回。
 - Skillshare 根据 server 自身设置写入的字段会被拒绝，例如 `url`、`command`、`env`、`headers`、`type`、`enabled` 或 Codex 的 `enabled_tools`。
@@ -169,8 +171,8 @@ servers:
 - import 会把 Agent 的原生字段中此处没有可移植形式的部分，放在该 Agent 的 ID 下，例如 Claude Code 的 `alwaysLoad` 会放在 `options.claude` 下。名称（或其内部名称）看起来是凭据的字段（`auth`、`key`、`token`、`secret`、`bearer`、`cookie` 等），以及上述规则拒绝的字段，会显示 warning 并被省略。未指定 `--from` 导入的文件或粘贴的文本，或在控制台粘贴 JSON 且 **From** 保持 **Any Agent** 时，其格式是推测的，因此原生字段会列为 warning 并被省略。
 - 当 sync 重新创建条目时，例如重命名之后，会再次写入这些字段。
   当 source 删掉某个 option 时，下一次 sync 会移除它写入的字段，除非 Agent 在此之后改过它；那属于需要 import 或 replace 的冲突。
-- 在仪表板中，server 对话框的 **其他 Agent 设置** 可以编辑它们：选择 Agent，再以 JSON 对象输入字段。
-  清空文字会移除该 Agent 的 `options`。
+- 在仪表板中，server 对话框会把每个已勾选的 Agent 列为独立区块：选择 Agent，再以 JSON 对象输入字段。
+  对于 Codex 和 Claude Code，**插入示例** 会在空文本框中填入一个可编辑的示例字段。清空文字会移除该 Agent 的 `options`。
 
 ### 保留 server 但不同步 {#keep-a-server-without-syncing-it}
 
@@ -234,11 +236,14 @@ skillshare mcp edit docs --target claude   # 把它加回来
 | [Junie](https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html) | `~/.junie/mcp/mcp.json` | `.junie/mcp/mcp.json` | `mcpServers` |
 | [Kiro](https://kiro.dev/docs/mcp/configuration/) | `~/.kiro/settings/mcp.json` | `.kiro/settings/mcp.json` | `mcpServers` |
 | [LM Studio](https://lmstudio.ai/docs/app/mcp) | `~/.lmstudio/mcp.json` | 仅限 Global | `mcpServers` |
+| [OpenClaw](https://docs.openclaw.ai/tools/mcp) | `~/.openclaw/openclaw.json` | 仅限 Global | `mcp.servers` |
 | [Warp](https://docs.warp.dev/agents/capabilities/mcp/) | `~/.warp/.mcp.json` | `.warp/.mcp.json` | `mcpServers` |
 | [Windsurf (Cascade)](https://docs.devin.ai/desktop/cascade/mcp) | `~/.codeium/windsurf/mcp_config.json` | 仅限 Global | `mcpServers` |
 | [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi/blob/v18.6.1/docs/mcp-config.md) | `~/.omp/agent/mcp.json` | `.omp/mcp.json` | `mcpServers` |
 
 Hermes 仅支持 Global MCP，使用 `mcp_servers`（YAML）；支持 stdio 和 Streamable HTTP，拒绝导入 SSE。绝对路径 `HERMES_HOME` 可选择其他 home/profile；未指定时使用 default profile，Windows 默认为 `%LOCALAPPDATA%/hermes`。不自动跟踪 active profile、`--profile` 或 `HERMES_DATA_DIR_SUFFIX`。`fromEnv` 写为 `${VAR}`，env/header 导入也接受 `${env:VAR}`。使用 `options.hermes: {auth: oauth}` 启用原生 OAuth；导入会保留 `auth`／`oauth`，其中的明文凭据会阻止导入，请先改为完整的 `${VAR}` 引用。其他原生字段与任何 Agent 一样，放在 `options.hermes` 下。登录、`.env`、token 和 refresh state 由 Hermes 管理，在相同 profile 执行 `hermes mcp login NAME`。YAML 保留规则与限制同 Goose。
+
+OpenClaw 在 `openclaw.json` 的 `mcp.servers` 下保存 server。Sync 遵循与 OpenClaw 相同的变量和顺序：`OPENCLAW_CONFIG_PATH`（文件）、`OPENCLAW_STATE_DIR`（其所在文件夹）、`OPENCLAW_PROFILE`（`~/.openclaw-<profile>`）和 `OPENCLAW_HOME`（home 文件夹）；每个路径都必须是绝对路径。Skillshare 中 OpenClaw 没有 project MCP 目标。编辑会保留注释、其他设置和非托管 server。OpenClaw 自己写入后，文件会变成普通 JSON；以 JSON5 语法手写的文件（如不带引号的键或单引号）无法编辑，在设置、`mcp` 或 `mcp.servers` 中使用 `$include` 的文件同样无法编辑。远程 server 会写入 `transport: streamable-http`，因为否则 OpenClaw 会使用 SSE 连接；导入 SSE server，或没有 `transport` 的 `url`，都会被阻止。`fromEnv` 写为 `${VAR}`，而 OpenClaw 只读取大写名称，因此小写的 `fromEnv` 会被拒绝。工具策略会变为 `toolFilter`：`allow` 对应 `include`，`deny` 对应 `exclude`，`*` 模式相同。其他字段（如 `requestTimeoutMs`）放在 `options.openclaw` 下；OpenClaw 拒绝的名称（如 `timeout` 或 `workingDirectory`）在那里同样会被拒绝。导入会在 `options.openclaw` 下保留 `auth` 和 `oauth`；登录本身由 OpenClaw 管理。
 
 仪表盘的 server 表单编辑 HTTP header 的方式与编辑环境变量相同，
 包括 `fromEnv` 引用。**View what each Agent gets** 位于某个 server 的菜单中，
@@ -326,7 +331,7 @@ client 还没写入文件时，打开最近一个已存在的文件夹。这样�
   Skillshare 管理的是默认 profile 的文件。
 
 环境引用对 Amp、Copilot CLI、
-Factory、Gemini CLI 和 Kiro 导出为 `${VARIABLE}`，对 Cline 和 Windsurf 导出为
+Factory、Gemini CLI、Hermes Agent、Kiro 和 OpenClaw（仅限大写名称）导出为 `${VARIABLE}`，对 Cline 和 Windsurf 导出为
 `${env:VARIABLE}`。Claude Desktop、Goose、Junie、LM Studio 和 Warp 目前会拒绝
 `fromEnv` 和 `bearerToken` 的导出，因为它们的原生插值方式尚未得到验证。
 请使用不带自定义凭据的连接，或在受支持的情况下在接收方
@@ -671,7 +676,7 @@ mcp:
   **Only in this project** 列出只存在于该项目中的 server。
 - 在 MCP 页面上，server 的对话框有 **Loads in**：**Every project**，或 **Chosen
   projects**。只要有共享 server，列表就会分成 **Global** 和 **Only in chosen projects** 两区，共享 server 的行会显示 **N projects**。展开该行，或在对话框中选择 **Chosen projects**，会为 `mcp.projects` 的每个根目录列出一个勾选框。**Save** 会一次性在所有勾选或取消勾选的根目录的 `use` 中加入或移除该名称。**Add folder…** 会加入尚未列出的根目录；它没有自己的 `targets`，所以使用 `mcp.targets`。若某个根目录自己定义了同名 server，会标上 **Has its own** 和该名称。每个列出的根目录上的箭头会打开该项目的 **MCP** 标签页；它会等到勾选（在对话框中还包括其他字段）已保存或放弃后才执行。
-- 使用共享 server 的项目可以 [override](#override-a-shared-server) 其中一部分设置。在 MCP 页面展开该行，每个使用该 server 的项目都会显示它的 override；若项目继承了 Pi 的 tool exposure，则显示该值，并带有 **Override** 或 **Edit override**；行标题会统计 override 的数量。server 对话框中的项目列表也显示相同内容，但没有按钮。在项目的 **MCP** 标签页上，被 override 的 server 会带 **Overridden** 标签，其下一行说明该项目改了什么，铅笔按钮会打开同一个对话框。对话框以只读方式显示连接，并提供 Agents、Pi 的 tool exposure 和 tool policy，三者在你选择值之前都跟随 MCP 页面；**Reset to default** 可清除其中一项。保存会替换该根目录的 override，并保留对话框不显示的设置，例如其他 `piOptions` 或 `options`。当共享 server 设置了 Pi 的 `toolExposure` 时，工具会被锁定，因为 Pi 不接受与它并用的 tool policy。
+- 使用共享 server 的项目可以 [override](#override-a-shared-server) 其中一部分设置。在 MCP 页面展开该行，每个使用该 server 的项目都会显示它的 override；若项目继承了 Pi 的 tool exposure，则显示该值，并带有 **Override** 或 **Edit override**；行标题会统计 override 的数量。server 对话框中的项目列表也显示相同内容，但没有按钮。在项目的 **MCP** 标签页上，被 override 的 server 会带 **Overridden** 标签，其下一行说明该项目改了什么，铅笔按钮会打开同一个对话框。对话框以只读方式显示连接，并提供 Agents、**Pi tool exposure**（只有 Pi 会读取，其信息图标也这样说明）和 tool policy，三者在你选择值之前都跟随 MCP 页面；**Reset to default** 可清除其中一项。保存会替换该根目录的 override，并保留对话框不显示的设置，例如其他 `piOptions` 或 `options`。当共享 server 设置了 Pi 的 `toolExposure` 时，工具会被锁定，因为 Pi 不接受与它并用的 tool policy。
 - 已关闭的 server 会显示它在哪些 Agent 中被关闭的 logo。已开启的 server 会显示加载它的 Agent；
   被同名的项目 server 取代时则不显示。如果项目的某个 Agent 没有
   按项目的开关，该行会说明这个 server 在那里仍会加载。如果某个条目列出了自己的
@@ -1197,6 +1202,7 @@ skillshare mcp import github --from claude --target pi --tools-deny get_secret
 | [Codex](https://developers.openai.com/codex/config-reference) | `enabled_tools` 和 `disabled_tools`，只写精确名称。Codex 会在 `enabled_tools` 之后应用 `disabled_tools` | `allow` 中的 `*` 通配符；`deny` 中无法折叠进精确 `allow` 列表的 `*` 通配符 |
 | [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | `tools`：允许的精确名称减去被拒绝的名称，否则为 `["*"]` | `allow` 中的 `*` 通配符；当 `allow` 没有列出精确名称时的 `deny`，因为 Copilot 没有拒绝列表 |
 | [OpenCode](https://opencode.ai/docs/permissions/)、[Kilo Code](https://kilo.ai/docs/code-with-ai/platforms/cli#permissions) | 无 | 全部。两者只在顶层 `permission` 映射中过滤工具，其 key 为 `<server>_<tool>`，位于该 server 条目之外 |
+| [OpenClaw](https://docs.openclaw.ai/tools/mcp) | `toolFilter`：由 `allow` 生成 `include`（`*` 除外），由 `deny` 生成 `exclude`，`*` 通配符相同 | 无 |
 | 其他所有 Agent | 无 | 全部 |
 
 在 Pi 中，精确的工具名称优先于任何通配符，因此被某个拒绝通配符匹配到的允许精确名称
@@ -1226,7 +1232,7 @@ Codex 的 `enabled_tools` 和 `disabled_tools` 是受管理字段：清除策略
 
 ### 仪表盘中的工具设置 {#tool-policy-dashboard}
 
-server 对话框在 targets 之后有一个 **工具** 区块，除 `disabled` 条目外每个 server 都有。
+server 对话框有一个 **工具** 区块，除 `disabled` 条目外每个 server 都有。
 这个区块始终显示。标题旁的信息图标说明这个区块，摘要显示 `全部工具`、策略内容
 （例如 `只允许 1 个，排除 2 个`），或加载工具后的 `已选 9 / 14`。
 
@@ -1346,8 +1352,9 @@ Pi 1.0.1 起，Pi 的 `/mcp` 可以在项目中添加只有 `enabled`、`exposur
   其次是第一个匹配的通配符。导入和 JSON/YAML 转换会保留通配符的顺序。`exposure` 也决定
   [`tools`](#tool-policy) 允许列表保留的工具如何提供。更推荐用 `tools` 代替 `toolExposure`，
   因为它也能作用于其他 Agent；同一个 server 不能同时设置 `tools` 和 `toolExposure`。
-- `timeout`（正数秒）、`cwd`、`enabled`、`oauth` 和 `auth` 会被验证。`description`
-  等未知字段会原样传递。
+- `description`（Pi 0.99.2 以上）用一句话说明这个 server 提供什么。Pi 会用它在系统提示词中列出该 server，
+  并在工具搜索中用它为该 server 的工具排序。
+- `timeout`（正数秒）、`cwd`、`description`、`enabled`、`oauth` 和 `auth` 会被验证。未知字段会原样传递。
 - `auth: {provider: NAME}` 会把该 provider 的 `/login` token 作为 bearer token 发送。
   它需要 https 的 `url`（localhost 可用 http），且只能在 global 模式使用，因为 Pi 只从
   global 文件读取它。
@@ -1359,7 +1366,7 @@ Pi 1.0.1 起，Pi 的 `/mcp` 可以在项目中添加只有 `enabled`、`exposur
 - 顶层 `settings` 和 `autoEnableCodemode` 不是 server 选项：请直接在 Pi 中编辑，
   同步会保留它们。
 - 凭据请使用环境引用。可移植的 env/headers 中的 `!command` 字面值会被拒绝，
-  `piOptions` 中任何位置的命令值也一样，包括 `oauth.clientId` 这类非 secret 字段。
+  `piOptions` 中任何位置的命令值也一样，包括 `oauth.clientId` 这类非 secret 字段。`description` 是例外：Pi 把它当作纯文本读取，所以可以以 `!` 开头。
 
 清空 JSON，或从中移除某个字段时，如果该字段由 Skillshare 写入且未被修改，下次同步
 就会把它从 Pi 的文件中移除。你自己在 Pi 中添加的字段会保留。Skillshare 写入、
@@ -1370,8 +1377,8 @@ skillshare mcp edit docs --pi-options '{"timeout":60}' --no-tui
 skillshare mcp edit docs --pi-options '{}' --no-tui
 ```
 
-在仪表盘中，server 对话框的 Pi 区块有 **工具暴露模式** 和 **其他 Pi 设置**。
-**Pi 设置** 和 **工具暴露模式** 旁边的信息图标会解释它们，**Pi 设置** 旁边的链接
+在仪表盘中，server 对话框的 Pi 区块有 **描述**、**工具暴露模式** 和 **其他 Pi 设置**。
+当 **其他 Pi 设置** 只包含上方字段所设的内容时，**插入示例** 会向其中添加可编辑的示例字段。**Pi 设置** 和 **工具暴露模式** 旁边的信息图标会解释它们，**Pi 设置** 旁边的链接
 会打开 Pi 的 MCP 文档。对话框会在你保存之前标出 **其他 Pi 设置** 中的
 `pi-mcp-adapter` 字段。工具区块有设置时，**工具暴露模式** 仍可编辑；此时只有
 **其他 Pi 设置** 中的 `toolExposure` 会被拒绝，因为它由 `tools` 写入。在 server 的 client 列表中，Pi 的开关

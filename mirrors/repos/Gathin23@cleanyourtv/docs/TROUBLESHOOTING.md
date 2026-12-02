@@ -230,6 +230,14 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
 
 ## Working on the TV
 
+- **Sony: the 4K, terrestrial, BS and CS remote keys show no picture or drop to Home** (KJ-48A9S, Japan,
+  Android 10, `BRAVIA_UR3_JP`). `tools/tv.py 'logcat -d -b crash'` shows Sony's TV app, `com.sony.dtv.tvx`,
+  dying with a `NullPointerException` in `XmlBlock.nativeGetStyleAttribute`, under `TvView.resetSurfaceView`
+  and `TvView.tune`; when it dies the TV falls back to Home. It was not the debloat: the global setting
+  `debug_view_attributes` was `1` (Android's view attribute inspection, a developer setting; what switched it
+  on there is not known). Check with `tools/tv.py 'settings get global debug_view_attributes'` and, if it
+  says `1`, undo it with `tools/tv.py 'settings delete global debug_view_attributes'`. The keys worked again,
+  also after a restart.
 - **Chained `pm` commands** (`pm disable a; pm disable b`) may silently stop after the first. Run
   one per shell call; `--batch` does exactly that.
 - **YouTube Kids opens a "YouTube Kids has moved" notice instead of videos.** The standalone
@@ -952,6 +960,11 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   Thomson 40FG2S14W (Expressluck `nagata`, Android TV 14 `UKNV.260317.001`) and both fallbacks are there,
   but that boot has not been tried ([notes](devices/thomson-40fg2s14w.md),
   [#1350](https://github.com/Gathin23/cleanyourtv/issues/1350)).
+  The boot that settles it has to be a real one: the remote's power button puts most sets in standby, where
+  Android never restarts, so a handover can look right for weeks and the first `reboot` or mains power cycle
+  is the one that goes black, with user 0 left in `BOOTING` (a projector woken from fast standby for three
+  weeks, [#4478](https://github.com/Gathin23/cleanyourtv/issues/4478),
+  [notes](devices/xgimi-z9x-dohko-android14.md)).
 - **Stuck on the boot animation after the launcher change, ADB gone** (JVC LT-43N7115, CVTE
   `TP.SK706S.PC822`, Android 11, [#741](https://github.com/Gathin23/cleanyourtv/discussions/741)): the stock
   launcher `com.cvte.tv.launcher.space` was disabled and a remote-key helper enabled before one reboot.

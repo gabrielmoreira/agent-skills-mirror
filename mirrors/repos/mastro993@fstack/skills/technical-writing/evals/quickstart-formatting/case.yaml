@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: quickstart-formatting
+expected_outcome: |
+  README.md gains a quickstart section built from the notes. Each command sits in a code block introduced by a
+  sentence, with UPPER_SNAKE_CASE placeholders (no YOUR_ or MY_ prefix) explained after the block. UI labels are
+  bold, the docs link has descriptive text, the screenshot has alt text that states what it shows and the same
+  fact appears in the text, and the ambiguous release date 03/04/26 is not printed as is: the reply flags it.
+context:
+  scaffold_script: place-files.sh

@@ -195,7 +195,7 @@ function tgit --wraps git; git --git-dir=(git rev-parse --show-toplevel)/.trelli
 
 ## 2. Project state
 
-Vibex is a Rust-first, local-first AI coding workbench, `0.1.11`,
+Vibex is a Rust-first, local-first AI coding workbench, `0.1.12`,
 AGPL-3.0-or-later. A GPUI desktop, a native mobile client and a terminal client
 share one design system and render the same runtime:
 
@@ -227,7 +227,7 @@ desktop / mobile / remote:
 - There is no WebUI/PWA product. `apps/mobile` is the native mobile client
   and Relay and Desktop packages never host mobile application assets.
 
-Toolchain: Rust 1.99.1 (pinned by `rust-toolchain.toml`), edition 2024,
+Toolchain: Rust 1.100.0 (pinned by `rust-toolchain.toml`), edition 2024,
 Node.js 22, pnpm 11.3.0 (pinned by `package.json`).
 
 ## 3. Development guide

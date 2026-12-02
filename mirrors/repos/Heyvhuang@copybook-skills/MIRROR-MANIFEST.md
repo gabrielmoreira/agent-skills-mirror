@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 0 followed patterns, 61 file(s) materialized.
+Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 0 followed patterns, 71 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 61 |
+| Files         | 71 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -120,6 +120,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 59 | ✓ | [`plugins/skills/skills/write-video-brief/SKILL.md`](plugins/skills/skills/write-video-brief/SKILL.md) |
 | 60 | ✓ | [`standalone/coordinator/skills/coordinator/SKILL.md`](standalone/coordinator/skills/coordinator/SKILL.md) |
 | 61 | ✓ | [`standalone/coordinator/skills/parallel-goal-fleet/SKILL.md`](standalone/coordinator/skills/parallel-goal-fleet/SKILL.md) |
+| 62 | ✓ | [`standalone/tips/add-agents-md-rules/SKILL.md`](standalone/tips/add-agents-md-rules/SKILL.md) |
+| 63 | ✓ | [`standalone/tips/add-writing-rules/SKILL.md`](standalone/tips/add-writing-rules/SKILL.md) |
+| 64 | ✓ | [`standalone/tips/check-before-launch/SKILL.md`](standalone/tips/check-before-launch/SKILL.md) |
+| 65 | ✓ | [`standalone/tips/clean-mac-disk/SKILL.md`](standalone/tips/clean-mac-disk/SKILL.md) |
+| 66 | ✓ | [`standalone/tips/coordinate-parallel-agents/SKILL.md`](standalone/tips/coordinate-parallel-agents/SKILL.md) |
+| 67 | ✓ | [`standalone/tips/design-html-pages/SKILL.md`](standalone/tips/design-html-pages/SKILL.md) |
+| 68 | ✓ | [`standalone/tips/find-startup-ideas/SKILL.md`](standalone/tips/find-startup-ideas/SKILL.md) |
+| 69 | ✓ | [`standalone/tips/review-claude-md-rules/SKILL.md`](standalone/tips/review-claude-md-rules/SKILL.md) |
+| 70 | ✓ | [`standalone/tips/stop-overengineering/SKILL.md`](standalone/tips/stop-overengineering/SKILL.md) |
+| 71 | ✓ | [`standalone/tips/use-design-prompts/SKILL.md`](standalone/tips/use-design-prompts/SKILL.md) |
 
 ---
 

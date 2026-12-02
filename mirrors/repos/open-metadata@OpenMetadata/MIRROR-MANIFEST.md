@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `open-metadata/OpenMetadata` — 26 default patterns, 5 followed patterns, 188 file(s) materialized.
+Mirror of `open-metadata/OpenMetadata` — 26 default patterns, 5 followed patterns, 189 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `open-metadata/OpenMetadata` — 26 default patterns, 5 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 188 |
+| Files         | 189 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -245,12 +245,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 180 | ✓ | [`skills/vendor/web-design-guidelines/SKILL.md`](skills/vendor/web-design-guidelines/SKILL.md) |
 | 181 | ✓ | [`skills/vendor/web-design-guidelines/VENDORED.md`](skills/vendor/web-design-guidelines/VENDORED.md) |
 | 182 | ✓ | [`skills/verification/SKILL.md`](skills/verification/SKILL.md) |
-| 183 | ✓ | [`skills/writing-playwright-tests/SKILL.md`](skills/writing-playwright-tests/SKILL.md) |
-| 184 | → | [`.claude/rules/migrations.md`](.claude/rules/migrations.md) |
-| 185 | → | [`.claude/rules/schema-first.md`](.claude/rules/schema-first.md) |
-| 186 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 187 | → | [`DEVELOPER.md`](DEVELOPER.md) |
-| 188 | → | [`docs/index.md`](docs/index.md) |
+| 183 | ✓ | [`skills/writing-browser-tests/SKILL.md`](skills/writing-browser-tests/SKILL.md) |
+| 184 | ✓ | [`skills/writing-playwright-tests/SKILL.md`](skills/writing-playwright-tests/SKILL.md) |
+| 185 | → | [`.claude/rules/migrations.md`](.claude/rules/migrations.md) |
+| 186 | → | [`.claude/rules/schema-first.md`](.claude/rules/schema-first.md) |
+| 187 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 188 | → | [`DEVELOPER.md`](DEVELOPER.md) |
+| 189 | → | [`docs/index.md`](docs/index.md) |
 
 ---
 

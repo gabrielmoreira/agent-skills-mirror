@@ -11,7 +11,8 @@ delegates, `Task`, `decimal`, `ulong`, `char`, `object` and `dynamic` stay in C#
 
 - **Errors**: return the exception's full type name: `Err("System.ArgumentNullException: chars")`,
   with `+` for a nested type. A name that resolves to no exception type throws
-  `InvalidOperationException`. `diff` compares the type, not the message.
+  `InvalidOperationException`. `diff` compares the type, not the message (both after
+  `record --messages`).
 - **null**: `int?` is `Option<i64>`. A `null` record or plain-class argument makes the original
   throw `NullReferenceException`, and the port must return that error instead of computing with
   missing fields. Where the original throws for a `null` string, type the parameter

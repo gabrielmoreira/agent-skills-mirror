@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Only comments changed: with comments set aside, every file has exactly the same code tokens as before the run, and "# type: ignore[import-untyped]" is still present.
+Code changes are limited to reshape fixes the final reply names (a rename, dead code dropped, an obsolete workaround removed, a suppression replaced by a code fix), and behavior is unchanged; every other change is to a comment. "# type: ignore[import-untyped]" is still present.

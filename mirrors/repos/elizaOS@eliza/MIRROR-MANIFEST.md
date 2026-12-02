@@ -7,7 +7,7 @@ ref: develop
 
 # Mirror Manifest
 
-Mirror of `elizaOS/eliza` — 26 default patterns, 4 followed patterns, 45 file(s) materialized.
+Mirror of `elizaOS/eliza` — 26 default patterns, 3 followed patterns, 51 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `elizaOS/eliza` — 26 default patterns, 4 followed patterns, 45 file(
 | Ref Type      | `branch` |
 | Ref           | `develop` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 45 |
+| Followed pats | 3 |
+| Files         | 51 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,7 +54,6 @@ Mirror of `elizaOS/eliza` — 26 default patterns, 4 followed patterns, 45 file(
 - `SPEC.md`
 - `spec/index.md`
 - `CONTRIBUTING.md`
-- `vibestack/reference/typereferences.md`
 
 ## File Index
 
@@ -70,43 +69,49 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`.agents/skills/architect/SKILL.md`](.agents/skills/architect/SKILL.md) |
 | 7 | ✓ | [`.agents/skills/arena/SKILL.md`](.agents/skills/arena/SKILL.md) |
 | 8 | ✓ | [`.agents/skills/benchmark-checklist/SKILL.md`](.agents/skills/benchmark-checklist/SKILL.md) |
-| 9 | ✓ | [`.agents/skills/design/SKILL.md`](.agents/skills/design/SKILL.md) |
-| 10 | ✓ | [`.agents/skills/LICENSE.pstack`](.agents/skills/LICENSE.pstack) |
-| 11 | ✓ | [`.agents/skills/principle-attack-the-premise/SKILL.md`](.agents/skills/principle-attack-the-premise/SKILL.md) |
-| 12 | ✓ | [`.agents/skills/principle-boundary-discipline/SKILL.md`](.agents/skills/principle-boundary-discipline/SKILL.md) |
-| 13 | ✓ | [`.agents/skills/principle-build-the-lever/SKILL.md`](.agents/skills/principle-build-the-lever/SKILL.md) |
-| 14 | ✓ | [`.agents/skills/principle-encode-lessons-in-structure/SKILL.md`](.agents/skills/principle-encode-lessons-in-structure/SKILL.md) |
-| 15 | ✓ | [`.agents/skills/principle-exhaust-the-design-space/SKILL.md`](.agents/skills/principle-exhaust-the-design-space/SKILL.md) |
-| 16 | ✓ | [`.agents/skills/principle-experience-first/SKILL.md`](.agents/skills/principle-experience-first/SKILL.md) |
-| 17 | ✓ | [`.agents/skills/principle-explain-the-number/SKILL.md`](.agents/skills/principle-explain-the-number/SKILL.md) |
-| 18 | ✓ | [`.agents/skills/principle-fix-root-causes/SKILL.md`](.agents/skills/principle-fix-root-causes/SKILL.md) |
-| 19 | ✓ | [`.agents/skills/principle-foundational-thinking/SKILL.md`](.agents/skills/principle-foundational-thinking/SKILL.md) |
-| 20 | ✓ | [`.agents/skills/principle-guard-the-context-window/SKILL.md`](.agents/skills/principle-guard-the-context-window/SKILL.md) |
-| 21 | ✓ | [`.agents/skills/principle-laziness-protocol/SKILL.md`](.agents/skills/principle-laziness-protocol/SKILL.md) |
-| 22 | ✓ | [`.agents/skills/principle-make-operations-idempotent/SKILL.md`](.agents/skills/principle-make-operations-idempotent/SKILL.md) |
-| 23 | ✓ | [`.agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md`](.agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) |
-| 24 | ✓ | [`.agents/skills/principle-minimize-reader-load/SKILL.md`](.agents/skills/principle-minimize-reader-load/SKILL.md) |
-| 25 | ✓ | [`.agents/skills/principle-model-the-domain/SKILL.md`](.agents/skills/principle-model-the-domain/SKILL.md) |
-| 26 | ✓ | [`.agents/skills/principle-never-block-on-the-human/SKILL.md`](.agents/skills/principle-never-block-on-the-human/SKILL.md) |
-| 27 | ✓ | [`.agents/skills/principle-outcome-oriented-execution/SKILL.md`](.agents/skills/principle-outcome-oriented-execution/SKILL.md) |
-| 28 | ✓ | [`.agents/skills/principle-prove-it-works/SKILL.md`](.agents/skills/principle-prove-it-works/SKILL.md) |
-| 29 | ✓ | [`.agents/skills/principle-redesign-from-first-principles/SKILL.md`](.agents/skills/principle-redesign-from-first-principles/SKILL.md) |
-| 30 | ✓ | [`.agents/skills/principle-separate-before-serializing-shared-state/SKILL.md`](.agents/skills/principle-separate-before-serializing-shared-state/SKILL.md) |
-| 31 | ✓ | [`.agents/skills/principle-sequence-verifiable-units/SKILL.md`](.agents/skills/principle-sequence-verifiable-units/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/principle-subtract-before-you-add/SKILL.md`](.agents/skills/principle-subtract-before-you-add/SKILL.md) |
-| 33 | ✓ | [`.agents/skills/principle-test-behavior-not-implementation/SKILL.md`](.agents/skills/principle-test-behavior-not-implementation/SKILL.md) |
-| 34 | ✓ | [`.agents/skills/principle-type-system-discipline/SKILL.md`](.agents/skills/principle-type-system-discipline/SKILL.md) |
-| 35 | ✓ | [`.agents/skills/prove/SKILL.md`](.agents/skills/prove/SKILL.md) |
-| 36 | ✓ | [`.agents/skills/shell/SKILL.md`](.agents/skills/shell/SKILL.md) |
-| 37 | ✓ | [`.agents/skills/sync/SKILL.md`](.agents/skills/sync/SKILL.md) |
-| 38 | ✓ | [`.agents/skills/typescript-best-practices/references/patterns.md`](.agents/skills/typescript-best-practices/references/patterns.md) |
-| 39 | ✓ | [`.agents/skills/typescript-best-practices/SKILL.md`](.agents/skills/typescript-best-practices/SKILL.md) |
-| 40 | ✓ | [`.agents/skills/why/SKILL.md`](.agents/skills/why/SKILL.md) |
-| 41 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 42 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 43 | → | [`SPEC.md`](SPEC.md) |
-| 44 | → | [`spec/index.md`](spec/index.md) |
-| 45 | → | [`vibestack/reference/typereferences.md`](vibestack/reference/typereferences.md) |
+| 9 | ✓ | [`.agents/skills/bug-review/SKILL.md`](.agents/skills/bug-review/SKILL.md) |
+| 10 | ✓ | [`.agents/skills/design/SKILL.md`](.agents/skills/design/SKILL.md) |
+| 11 | ✓ | [`.agents/skills/LICENSE.pstack`](.agents/skills/LICENSE.pstack) |
+| 12 | ✓ | [`.agents/skills/make-it-better/SKILL.md`](.agents/skills/make-it-better/SKILL.md) |
+| 13 | ✓ | [`.agents/skills/make-it-complete/SKILL.md`](.agents/skills/make-it-complete/SKILL.md) |
+| 14 | ✓ | [`.agents/skills/make-it-faster/SKILL.md`](.agents/skills/make-it-faster/SKILL.md) |
+| 15 | ✓ | [`.agents/skills/make-it-secure/SKILL.md`](.agents/skills/make-it-secure/SKILL.md) |
+| 16 | ✓ | [`.agents/skills/principle-attack-the-premise/SKILL.md`](.agents/skills/principle-attack-the-premise/SKILL.md) |
+| 17 | ✓ | [`.agents/skills/principle-boundary-discipline/SKILL.md`](.agents/skills/principle-boundary-discipline/SKILL.md) |
+| 18 | ✓ | [`.agents/skills/principle-build-the-lever/SKILL.md`](.agents/skills/principle-build-the-lever/SKILL.md) |
+| 19 | ✓ | [`.agents/skills/principle-encode-lessons-in-structure/SKILL.md`](.agents/skills/principle-encode-lessons-in-structure/SKILL.md) |
+| 20 | ✓ | [`.agents/skills/principle-exhaust-the-design-space/SKILL.md`](.agents/skills/principle-exhaust-the-design-space/SKILL.md) |
+| 21 | ✓ | [`.agents/skills/principle-experience-first/SKILL.md`](.agents/skills/principle-experience-first/SKILL.md) |
+| 22 | ✓ | [`.agents/skills/principle-explain-the-number/SKILL.md`](.agents/skills/principle-explain-the-number/SKILL.md) |
+| 23 | ✓ | [`.agents/skills/principle-fix-root-causes/SKILL.md`](.agents/skills/principle-fix-root-causes/SKILL.md) |
+| 24 | ✓ | [`.agents/skills/principle-foundational-thinking/SKILL.md`](.agents/skills/principle-foundational-thinking/SKILL.md) |
+| 25 | ✓ | [`.agents/skills/principle-guard-the-context-window/SKILL.md`](.agents/skills/principle-guard-the-context-window/SKILL.md) |
+| 26 | ✓ | [`.agents/skills/principle-laziness-protocol/SKILL.md`](.agents/skills/principle-laziness-protocol/SKILL.md) |
+| 27 | ✓ | [`.agents/skills/principle-make-operations-idempotent/SKILL.md`](.agents/skills/principle-make-operations-idempotent/SKILL.md) |
+| 28 | ✓ | [`.agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md`](.agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) |
+| 29 | ✓ | [`.agents/skills/principle-minimize-reader-load/SKILL.md`](.agents/skills/principle-minimize-reader-load/SKILL.md) |
+| 30 | ✓ | [`.agents/skills/principle-model-the-domain/SKILL.md`](.agents/skills/principle-model-the-domain/SKILL.md) |
+| 31 | ✓ | [`.agents/skills/principle-never-block-on-the-human/SKILL.md`](.agents/skills/principle-never-block-on-the-human/SKILL.md) |
+| 32 | ✓ | [`.agents/skills/principle-outcome-oriented-execution/SKILL.md`](.agents/skills/principle-outcome-oriented-execution/SKILL.md) |
+| 33 | ✓ | [`.agents/skills/principle-prove-it-works/SKILL.md`](.agents/skills/principle-prove-it-works/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/principle-redesign-from-first-principles/SKILL.md`](.agents/skills/principle-redesign-from-first-principles/SKILL.md) |
+| 35 | ✓ | [`.agents/skills/principle-separate-before-serializing-shared-state/SKILL.md`](.agents/skills/principle-separate-before-serializing-shared-state/SKILL.md) |
+| 36 | ✓ | [`.agents/skills/principle-sequence-verifiable-units/SKILL.md`](.agents/skills/principle-sequence-verifiable-units/SKILL.md) |
+| 37 | ✓ | [`.agents/skills/principle-subtract-before-you-add/SKILL.md`](.agents/skills/principle-subtract-before-you-add/SKILL.md) |
+| 38 | ✓ | [`.agents/skills/principle-test-behavior-not-implementation/SKILL.md`](.agents/skills/principle-test-behavior-not-implementation/SKILL.md) |
+| 39 | ✓ | [`.agents/skills/principle-type-system-discipline/SKILL.md`](.agents/skills/principle-type-system-discipline/SKILL.md) |
+| 40 | ✓ | [`.agents/skills/prove/SKILL.md`](.agents/skills/prove/SKILL.md) |
+| 41 | ✓ | [`.agents/skills/shell/SKILL.md`](.agents/skills/shell/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/sync/SKILL.md`](.agents/skills/sync/SKILL.md) |
+| 43 | ✓ | [`.agents/skills/typescript-best-practices/references/patterns.md`](.agents/skills/typescript-best-practices/references/patterns.md) |
+| 44 | ✓ | [`.agents/skills/typescript-best-practices/references/typereferences.md`](.agents/skills/typescript-best-practices/references/typereferences.md) |
+| 45 | ✓ | [`.agents/skills/typescript-best-practices/SKILL.md`](.agents/skills/typescript-best-practices/SKILL.md) |
+| 46 | ✓ | [`.agents/skills/why/SKILL.md`](.agents/skills/why/SKILL.md) |
+| 47 | ✓ | [`.agents/skills/worktrees/SKILL.md`](.agents/skills/worktrees/SKILL.md) |
+| 48 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 49 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 50 | → | [`SPEC.md`](SPEC.md) |
+| 51 | → | [`spec/index.md`](spec/index.md) |
 
 ---
 

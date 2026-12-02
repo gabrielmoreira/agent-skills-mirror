@@ -507,7 +507,8 @@ await (await fetch('/api/open-artifact.admin.link-tokens.revoke', { method: 'POS
 ## Sign-in providers and Cloudflare Access
 
 Providers work as on Node ([hosting-server.md](hosting-server.md#sign-in-providers)), with the callback on the app
-origin: `https://open-artifact.<your-subdomain>.workers.dev/auth/<id>/callback`. Put `OA_AUTH` in with
+origin: `https://open-artifact.<your-subdomain>.workers.dev/auth/oidc:<id>/callback` for OIDC providers, or
+`.../auth/github/callback` for GitHub. Put `OA_AUTH` in with
 `wrangler secret put OA_AUTH`, since it holds client secrets.
 
 **Cloudflare Access** can sign people in instead: `{"kind":"cloudflare-access","teamDomain":"https://<team>.cloudflareaccess.com","aud":"<application AUD tag>"}`

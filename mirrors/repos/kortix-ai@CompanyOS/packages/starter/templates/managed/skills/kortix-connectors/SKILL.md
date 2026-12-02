@@ -88,6 +88,20 @@ Every time you call a profile you have not listed accounts for:
 
 Report which account ran when it could matter: read the result's `account`.
 
+**Which agents can call a profile** is two gates, and both must pass: the
+agent's grant (`connectors:` in kortix.yaml) and an account the agent may use.
+A shared account limited to named agents
+(`kortix connectors connections share <connection-id> --agent <name>`) refuses
+every other agent, so a grant alone does not mean the agent can call.
+`kortix connectors agents <slug>` answers both. Per agent (`--json`):
+`may_use` (granted, and a shared account allows it), `can_call` (it can call
+now) and `blocked_by` (`not_granted`, `no_account`, `not_signed_in`,
+`policy_set_missing`). Per shared account: `allowed_agents`. Answer "who can
+use X" from `may_use` and `can_call`, never from `granted` alone, and say
+when the only allowed account still needs a sign-in. A private account
+reaches an agent only in its owner's private sessions: it is counted in
+`private_accounts`, never credited to an agent.
+
 ```sh
 $ kortix connectors accounts gmail
   LABEL                 CONNECTED AS          OWNER    DEFAULT  CONNECTION ID
@@ -243,7 +257,7 @@ kortix connectors policy gmail effective --policy-set read_only         # what e
 kortix connectors policy-sets gmail rename read_only readonly           # agents move with it
 kortix connectors policy-sets gmail rm readonly                         # refused while an agent uses it
 kortix agents scope support --policy-set gmail=read_only                # gmail=base removes the entry
-kortix connectors agents gmail                                          # who calls gmail, with which set
+kortix connectors agents gmail                                          # who can call gmail, through which account, with which set
 kortix connectors rules                                                 # every agent × every profile
 ```
 

@@ -41,9 +41,27 @@ send, stop, action, rename, close, reopen and starter. Reads stay open.
 
 | runtime | the descendant check | what you set |
 | --- | --- | --- |
-| Bun on Linux | On by default. Bun reads the caller's process id off the socket | Nothing. `callerCheck: "off"` turns it off |
+| Bun on Linux | On by default. Bun reads the caller's process id off the socket | Nothing. `callerCheck: "off"` turns it off. A function adds your own rule |
 | Bun on macOS, or any other system but Linux | Cannot run. The start fails with an error that names `callerCheck` | `callerCheck: "off"` |
-| Node, any system | Cannot run: Node cannot read the caller of a socket. The durable agent writes one line at start that says so | Nothing. `callerCheck` is not read |
+| Node, any system | Cannot run: Node cannot read the caller of a socket. The durable agent writes one line at start that says so | Nothing. A function in `callerCheck` stops the start; any other value is not read |
+
+A durable agent can add its own rule with a function in `callerCheck`. Use it when the tools that may
+reach the socket are not started by the durable agent, so they are not its descendants. The function
+adds to the descendant check and never replaces it. An act from the durable agent, a descendant or a
+caller the SDK cannot place is still refused, and the function is not called. For every other caller,
+the function gets `{ pid, relation }` and returns `true` or `false`, or a promise of one. Only `true`
+lets the act through. `false`, a throw, a rejected promise or no answer within 2 seconds gives 403
+`caller-refused`. Reads never call it. A function needs Bun on Linux, like the descendant check.
+
+```js
+import { openCollie, systemdUnitOf } from "@colliepwa/durable-sdk";
+
+const collie = await openCollie({
+  hostName: "jobs",
+  // Accept acts only from the Collie service, found by its systemd unit.
+  callerCheck: ({ pid }) => pid !== undefined && systemdUnitOf(pid) === "collie.service",
+});
+```
 
 Without the check, any process of your user can answer a card, a tool the agent runs included. Run
 the agent's tools in a sandbox that cannot reach the socket. The socket needs a system with file
@@ -72,7 +90,7 @@ With no `socket` option, the path comes from `COLLIE_DURABLE_SOCKET`, the variab
 | `hostName` | The durable agent's own name in its hello, cut to 64 bytes. Required | None |
 | `tailLimit` | How many raw events each pane keeps for Collie's reads | 500, at most 1000 |
 | `caps` | What the durable agent says it can do ([Caps](#caps)) | Everything the SDK can do |
-| `callerCheck` | `descendant` or `off`. Read on Bun only | `descendant` |
+| `callerCheck` | `descendant`, `off`, or a function `(caller) => boolean`, your own rule on top of the descendant check. Read on Bun only. On Node a function stops the start | `descendant` |
 | `hooks` | One named place for each act the phone sends ([Hooks and history](#hooks-and-history)) | None |
 | `warn` | Where the SDK writes its one-line notes, for example about a Collie that speaks another wire version | `console.warn` |
 | `onRename` | Deprecated. The old name of `hooks.onRename`, kept for one release, without the request id | None |
@@ -291,6 +309,9 @@ declared.
 | `history` | Serves its conversations, open and closed |
 | `reopen` | Shows a closed conversation again |
 
+A durable agent that does not declare `send` has no text box on the phone. If it also has no open question, no
+`actions`, no `abort` and no `starters`, the bar under the conversation is not drawn either.
+
 Left out, `caps` turns on everything the SDK can do, and `history` once `history()` has a provider.
 Given, it is the whole list: a cap it does not name is off, so `{ asks: true }` declares the `asks` cap alone.
 To turn one off and keep the rest, spread `ALL_CAPS`: `{ ...ALL_CAPS, steer: false }`. A route whose
@@ -322,6 +343,8 @@ The root import also exports the parts `openCollie` is made of, and the rules it
 | `ANSWER_TEXT_MAX`, `ANSWER_TEXT_DEFAULT`, `ANSWER_TEXT_BYTES` | 2000 and 500 characters, and 8000 bytes |
 | `ALL_CAPS`, `PROTOCOL_RANGE`, `SOCKET_ENV` | Every cap on, the wire versions the SDK speaks, and the name `COLLIE_DURABLE_SOCKET` |
 | `MemoryReceiptStore`, `RECEIPTS_PER_GROUP` | The default receipt store, and its 1000 per group |
+| `systemdUnitOf(pid)` | The systemd user unit of a process, such as `collie.service`, read from the cgroup v2 line of `/proc/<pid>/cgroup`. The path must be `/user.slice/user-<uid>.slice/user@<uid>.service/`, then only slices, then one last `.service` or `.scope`, with `<uid>` the uid that runs the SDK. Anything else is undefined: a unit nested in a unit, a system unit, another user's unit, cgroup v1 only. It never throws. It checks where systemd placed the process; a process of your user can move itself into a unit's cgroup (its pid into `cgroup.procs`), so it is a convenience, not a wall, and the sandbox stays the gate |
+| `CallerInfo`, `CallerRule`, `Relation` | The caller a `callerCheck` function gets (`pid` and `relation`), the function's type, and the relation: `self`, `descendant`, `other` or `unknown` |
 
 Every type on the wire and every hook payload is exported too, from `src/core/types.ts`.
 
@@ -405,7 +428,7 @@ The package has its own version, apart from Collie's, and names the wire version
 
 | | today | what it means |
 | --- | --- | --- |
-| `SDK_VERSION` | 0.2.0 | The package version. Until the package leaves the dist-tag experimental, a minor release may change the API |
+| `SDK_VERSION` | 0.3.1 | The package version. Until the package leaves the dist-tag experimental, a minor release may change the API |
 | `WIRE_VERSION` | 1 | The durable wire version the package speaks |
 
 Collie speaks one wire version and accepts the one before it for one minor release after a new one

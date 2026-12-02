@@ -1,0 +1,9 @@
+quickstart (v2 released 03/04/26)
+
+install: pip install relay-cli
+log in: relay login --token <your token>   (token from Settings > API tokens in the web app)
+create a project: relay projects create <name> --region <region>   regions are eu-west or us-east
+then open the web app, go to Projects, pick yours, you should see the status badge go green = Healthy
+screenshot: images/dashboard.svg (the project page with the green Healthy badge)
+send a test event: relay events send --project <name> --payload '{"ping": true}'
+full docs -> click here https://docs.relay.example/quickstart

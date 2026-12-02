@@ -168,8 +168,11 @@ export class TeamSkills implements OnModuleInit {
 ```
 
 `registerSkills()` works before and after startup; `removeSkills()` takes a
-source back out. Both reject, leaving the served catalog untouched, when the
-change cannot be applied (missing folder, name collision).
+source back out. `removeSkills()` matches sources by identity, not by skill
+name, so pass the same path, `defineSkill()` result or adapter object you
+added. Both reject, leaving the served catalog untouched, when the change
+cannot be applied (missing folder, name collision, an invalid skill under
+`strict`).
 
 ## Skills that change
 
@@ -260,7 +263,11 @@ new McpStrategy({ /* … */ skills: { source } });
 `skillEntry(path, files)` from the SDK builds a valid entry — digests, sizes,
 frontmatter — from one skill's files. A custom `source` is the whole catalog:
 it cannot be combined with `sources` or `registerSkills()`, and
-`reloadSkills()` then only sends the change notification.
+`reloadSkills()` then only sends the change notification. A `SkillSource` given
+anywhere else (`skills: source`, in `sources`, to `registerSkills()`) fails at
+startup or at the call with a hint to use `skills: { source }`. Do not pass an
+SDK `SkillsExtension` or `SkillCatalog` yourself: McpStrategy builds and
+attaches the extension.
 
 ## Options
 
@@ -335,9 +342,8 @@ const policy = await skills.read(entries[0], 'references/refund-policy.md');
 - **A server that starts without skills** declares the extension once the first
   one is registered — for new sessions and every `2026-07-28` request. A
   2025-era session opened earlier keeps the capabilities it negotiated.
-- **Requires `@modelcontextprotocol/server` 2.4.0 or newer.** The SDK's skills
-  module is loaded only when a strategy has skills, so apps on an older SDK are
-  unaffected until they use the option.
+- **Requires `@modelcontextprotocol/server` 2.4.0 or newer**, the first release
+  with the Skills extension. That is the floor of the package's peer range.
 - **Do not attach the SDK extension yourself** (`loadSkills(dir).attach(server)`
   in a `serverMutator`). The strategy binds its own resource handlers, so the
   skill files would be listed but unreadable. Use the `skills` option.

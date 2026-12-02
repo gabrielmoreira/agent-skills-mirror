@@ -60,8 +60,30 @@ writes into the real `~/OpenArtifact`. Running one test file by hand, pass the s
 (`node --import ./scripts/test-env.mjs --test <file>`), or use `packages/daemon/test/helpers.ts`, which sets it too.
 
 The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the
-release workflows' version) for every pull request and every push to
-`main`. It does not run the E2E suites, which need Chrome; run those yourself for the types a change touches.
+release workflows' version), on Ubuntu, for every pull request and every push to
+`main`. Check (Windows) (`.github/workflows/ci-windows.yml`) runs the same steps on Windows. It is a workflow of its
+own, with its own concurrency group, so a slow or stuck run there never keeps the next Check run waiting; a new push
+replaces its run in progress, and a run is stopped after 20 minutes. Its job checks out with LF line endings. Neither
+workflow runs the E2E suites, which need Chrome; run those yourself for the types a change touches.
+
+#### Tests that also run on Windows
+
+The unit tests pass on Windows, and a new test has to as well. What usually breaks one there:
+
+- **Paths.** Build an expected path the way the code does (`join`, `resolve('/tmp/x')`), not as a literal with `/`:
+  on Windows `resolve('/tmp/x')` is `D:\tmp\x`. Entry names inside a zip or a tar always use `/`.
+- **Imports.** `import()`, `--import` and an `import` written into a generated script take a URL
+  (`pathToFileURL(path).href` or `new URL('./x.ts', import.meta.url).href`), never a path: `C:\…` reads as a URL of
+  the scheme `c:`.
+- **A child's output.** Split it with `/\r?\n/`: Python and other programs write CRLF to a pipe there.
+- **What Windows does not have.** Permission bits (a file reads back 0666), a signal a child can handle or ignore
+  (any signal ends it at once), process groups, a `"` or `:` in a file name, renaming a folder something has open. Keep
+  the rest of the test running and leave out only that assertion (`if (process.platform !== 'win32') …`), or skip the
+  one test with its reason (`{ skip: process.platform === 'win32' ? 'why' : false }`).
+- **Programs on the PATH.** A bare name finds only an `.exe`; npm's commands are `.cmd` files.
+- **The room in Node.** The suites in `packages/host-cloudflare/test` that run the room on its SQLite file system are
+  skipped on Windows: that file system is POSIX, as in workerd, while the host code it runs joins paths with
+  `node:path`.
 
 E2E tests copy built `artifact-types/` folders into isolated temporary directories outside the repo and drive them with Node's WebSocket client over Chrome DevTools Protocol (see `e2e/README.md`).
 

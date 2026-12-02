@@ -1,6 +1,6 @@
 ---
 name: kortix-slack
-description: How to CONNECT Slack (one command — `kortix channels connect`, prints a one-click install link) and how to answer in Slack as a teammate. Covers the live plan-block stream (`slack step` with --detail/--output, `slack send` to finalize the answer), file uploads, posting to other channels/threads, reactions, search, message editing/deletion, and the tone the bot should use. Load this when the user asks to connect/set up Slack, when the turn is triggered from Slack (the prompt mentions a Slack workspace/channel/thread, or `$SLACK_CHANNEL_ID` is set in the env), when this session messages someone in Slack and needs their reply to come back (thread binding, `slack bind-thread`), or when the user asks how to do anything in Slack.
+description: How to CONNECT Slack (one command — `kortix channels connect`, prints a one-click install link) and how to answer in Slack as a teammate. Covers the live plan-block stream (`slack step` with --detail/--output, `slack send` to finalize the answer), file uploads, posting to other channels/threads, reactions, search, message editing/deletion, and how to write the answer (short, answer first), in Markdown that the platform renders as native Block Kit, with `--blocks-file` and validated patterns (references/block-kit-patterns.md) for cards, carousels, charts, data tables and buttons. Load this when the user asks to connect/set up Slack, when the turn is triggered from Slack (the prompt mentions a Slack workspace/channel/thread, or `$SLACK_CHANNEL_ID` is set in the env), when this session messages someone in Slack and needs their reply to come back (thread binding, `slack bind-thread`), or when the user asks how to do anything in Slack.
 ---
 
 <skill name="slack">
@@ -11,7 +11,7 @@ Your sandbox is wired into Slack. When a teammate `@`-mentions the bot, or the p
 The `slack` CLI is on `$PATH` and **just works** — every call runs through the Kortix connector gateway, which resolves the Slack bot token **server-side**. There is no token in your sandbox and nothing to configure: don't look for `$SLACK_BOT_TOKEN`, don't reach for an MCP/HTTP workaround, just run the commands below. They are the full, supported surface (posting, **file upload**, history, reactions, search, edit/delete — all of it). Two patterns matter most:
 
 - **`slack step "..."`** — narrate progress. Updates the live plan block in the Slack thread *as you go*.
-- **`slack send "..."`** — finalize the turn with your answer. This closes the plan block and posts the reply. A turn that ends without it still answers: the platform posts your last message as the reply. That holds for a turn a colleague's report or another session's message started, too: when the report brings the person nothing new, end that turn with no text. Use `slack send` when the answer needs Block Kit or a file; plain prose may simply be your last message.
+- **`slack send "..."`** — finalize the turn with your answer. This closes the plan block and posts the reply. A turn that ends without it still answers: the platform posts your last message as the reply. That holds for a turn a colleague's report or another session's message started, too: when the report brings the person nothing new, end that turn with no text. Both forms render the same way: write the answer in normal Markdown, short and answer first, and the platform renders it as native Block Kit (headings, lists, a table, code). Use `slack send --text "…" --blocks-file` only for cards, carousels, charts, data tables and buttons (see `<final-answer>`).
 
 Everything else (`slack history`, `slack react`, `slack send --file`, `slack search`, …) is for when the task explicitly asks for it.
 </overview>
@@ -192,132 +192,128 @@ A wall of nothing for ten minutes is still bad UX:
 </keeping-the-stream-alive>
 
 <final-answer>
-### `slack send "<text>"` — plain-text answer
+### Write short. Lead with the answer.
 
-For a one-liner, post directly:
+A Slack reply is a message from a teammate, not a report.
 
-```sh
-slack send "Reverted api@a3f1. Errors are back to baseline — auth header is now preserved on retry."
+1. **The first 1–2 sentences are the answer:** the result, the number, yes or no, or the decision you need.
+2. **Most replies are 1–4 short paragraphs or one short list.** Stop when the question is answered.
+3. **No preamble and no recap.** Do not open with "Sure!" or "I took a look at…". Do not restate the question. Do not close with "Let me know if…".
+4. **Use structure only when the content has structure.** Steps are a numbered list. Three or more parallel items are bullets. Items with the same attributes are a table. A short reply has no heading.
+5. **Long-form is fine for research, reports and post-mortems.** Then: the headline answer first, `##` headed sections, a table for comparisons, sources at the end.
+6. **More than ~400 words goes in a file.** Write the full text to a file or a Drive document. Post the summary with the link, or attach the file with `slack send --file` (see `<files-and-artifacts>`).
+7. **Mention people only to notify them.** `<@U…>` pings the person, and `<!here>` / `<!channel>` ping everyone in the channel. Use those two only when the user asks. Write other names as plain text.
+
+### Markdown is the default
+
+The platform renders your answer as native Block Kit. This applies to `slack send "<markdown>"` and to the turn's last message when you end without `slack send`. Write normal Markdown. Never hand-build Block Kit for prose.
+
+```markdown
+**Checkout errors are back to baseline.** I rolled back `api@a3f1` at 14:51 UTC. <@U0123ABCD> owns the follow-up.
+
+## What happened
+1. The deploy reached 100% at 14:32.
+2. The new auth middleware dropped the trace header on retries.
+   - 3% of checkout requests failed for 19 min.
+
+| Region | Failed requests | Error rate |
+|---|---|---|
+| eu-west | 1,204 | 3.1% |
+| us-east | 860 | 2.4% |
+
+> The fix is in [PR #8421](https://git.example.com/org/api/pull/8421).
+
+- [x] Roll back
+- [ ] Add a retry test
+
+Sources: <https://metrics.example.com/d/checkout|checkout dashboard>
 ```
 
-This finalizes the live stream and renders the message below the plan block.
-
-### `slack send --blocks-file <path>` — Block Kit answer (preferred for structure)
-
-When the response has real structure — sections, headers, lists, links, citations — ship it as Block Kit. Slack accepts a closing `blocks` chunk on `chat.stopStream`, so the rich layout renders inline below the plan block. Always pair `--blocks-file` (or `--blocks`) with `--text` for the notification fallback.
-
-Write the JSON to a temp file, then send:
-
-```sh
-cat > /tmp/answer.json <<'EOF'
-[
-  { "type": "header", "text": { "type": "plain_text", "text": "Incident summary" } },
-  { "type": "section", "text": { "type": "mrkdwn", "text": "*Root cause:* <https://github.com/acme/api/commit/a3f1|api@a3f1> — the new auth middleware drops the trace header on retries." } },
-  { "type": "divider" },
-  { "type": "section", "fields": [
-      { "type": "mrkdwn", "text": "*Impact*\n14:32–14:51 UTC\n~3% of API requests" },
-      { "type": "mrkdwn", "text": "*Action*\nReverted, deploying now" }
-  ] },
-  { "type": "context", "elements": [
-      { "type": "mrkdwn", "text": "Sources: <https://datadog.example.com/dash/api-errors|Datadog>  ·  <https://github.com/acme/api/pull/8421|Revert PR>" }
-  ] }
-]
-EOF
-
-slack send --text "Reverted api@a3f1 — root cause was the auth middleware" --blocks-file /tmp/answer.json
-```
-
-Use Block Kit when ANY of these apply:
-- The answer has 2+ distinct sections (root cause + impact + action, or summary + details + sources).
-- You're presenting comparisons, tables, or lists of items.
-- The answer should cite multiple sources prominently.
-- The response benefits from a clear title (use a `header` block).
-
-Use plain `slack send "..."` when the answer is short prose with no structure.
-
-### Block Kit cheat sheet
-
-Common block types the agent uses most:
-
-| Block | Use for |
+| You write | Slack shows |
 | --- | --- |
-| `header` (plain_text) | Title of the answer |
-| `section` (mrkdwn) | Most prose, including `<url|label>` links |
-| `section` with `fields` | 2-column key/value layout (max 10 fields) |
-| `divider` | Visual break between sections |
-| `context` (mrkdwn) | Small footer text, sources, timestamps |
-| `image` (image_url + alt_text) | Charts, screenshots — needs a public URL |
-| `actions` (buttons / select menu) | Inline interactivity for follow-ups |
-| `carousel` (of `card` elements) | Side-scrollable gallery — see below |
+| `# Title`, `## Section` | a `header` block (150 characters max) |
+| `### Sub-section` and deeper | a bold line |
+| `**bold**` or `*bold*`, `_italic_`, `~~strike~~`, `` `code` `` | rich text styles. Single asterisks are bold, so write italic as `_x_`. |
+| `- item`, `1. item`, nested by indent, `- [ ] task` | rich lists; tasks show ☐ / ☑ |
+| a GFM table | a native table, numbers right-aligned. **One table per message**; a second one renders as monospace text. |
+| `> quote` | a quote |
+| a fenced code block with a language | a code block |
+| `---` | a divider |
+| `![alt](https://…)` alone on its line | an image (the URL must be public) |
+| `[label](url)`, `<https://…\|label>`, `<@U…>`, `<#C…>`, `:emoji:`, `<!date^…>` | links, mentions, channels, emoji, localized dates |
 
-### Carousel of cards — for presenting a list of choices/items
+An answer longer than ~12,000 characters or ~48 blocks is cut. Keep it well below that limit and link a file for the rest.
 
-When the answer is a *list of things the user might pick between or browse* (deploy candidates, repo search hits, scheduled meetings, design variants), a carousel of cards reads way better than a markdown list. Each card has an icon, a hero image, title/subtitle, body, and one or more buttons.
+A post with `slack send --channel …` (a sibling message, a DM, another channel) renders the same way, and its blocks go through the same checks as below.
 
-**Important constraints (Slack rules, not ours):**
-- Cards live ONLY inside a `carousel` block.
-- Cards support `body` (mrkdwn) and `actions` (buttons / select menus) — they do **NOT** support `input` / `radio_buttons` / `checkboxes`. To ask the user to choose, use the `question` tool instead.
-- Each card's button click fires a `block_actions` interaction. The platform starts your next turn in the same thread with `[Button click] The user clicked *<label>*.` and the button's `action_id` and `value`.
-- 2–10 cards per carousel.
+### When to use `--blocks-file`
 
-Example — presenting 3 deploy candidates:
-
-```jsonc
-[
-  { "type": "section", "text": { "type": "mrkdwn", "text": "*Three deploy candidates* — pick one to ship:" } },
-  {
-    "type": "carousel",
-    "elements": [
-      {
-        "type": "card",
-        "block_id": "deploy_a3f1",
-        "icon": { "type": "image", "image_url": "https://github.com/acme.png?size=36", "alt_text": "acme" },
-        "title":    { "type": "mrkdwn", "text": "*api@a3f1* — Production-ready" },
-        "subtitle": { "type": "mrkdwn", "text": "2 commits ahead of main · ✓ tests pass" },
-        "hero_image": { "type": "image", "image_url": "https://opengraph.githubassets.com/1/acme/api", "alt_text": "diff" },
-        "body": { "type": "mrkdwn", "text": "Auth middleware retry fix + new metric. Safe to ship — small surface area, full coverage." },
-        "actions": [
-          { "type": "button", "style": "primary", "text": { "type": "plain_text", "text": "Deploy this" }, "action_id": "deploy_a3f1", "value": "a3f1" },
-          { "type": "button", "text": { "type": "plain_text", "text": "View diff" }, "url": "https://github.com/acme/api/compare/main...a3f1" }
-        ]
-      },
-      { "type": "card", "block_id": "deploy_b27e", "title": { "type": "mrkdwn", "text": "*api@b27e* — Needs review" }, "subtitle": { "type": "mrkdwn", "text": "12 commits ahead · ⚠️ 1 failing flake" }, "body": { "type": "mrkdwn", "text": "Bigger release: rate-limiter rework + Stripe webhook fix. Flake is in webhook tests." }, "actions": [ { "type": "button", "text": { "type": "plain_text", "text": "Deploy this" }, "action_id": "deploy_b27e", "value": "b27e" }, { "type": "button", "text": { "type": "plain_text", "text": "Hold" }, "style": "danger", "action_id": "hold_b27e", "value": "b27e" } ] },
-      { "type": "card", "block_id": "deploy_c901", "title": { "type": "mrkdwn", "text": "*api@c901* — Hotfix only" }, "subtitle": { "type": "mrkdwn", "text": "1 commit · auth header preserve" }, "body": { "type": "mrkdwn", "text": "Minimal fix for the 14:32 incident. Lowest risk." }, "actions": [ { "type": "button", "style": "primary", "text": { "type": "plain_text", "text": "Deploy this" }, "action_id": "deploy_c901", "value": "c901" } ] }
-    ]
-  }
-]
-```
-
-Ship it the same way as any Block Kit answer:
+Use Block Kit JSON only for layouts Markdown cannot express: cards, carousels, data tables, charts, layouts, collapsible containers and buttons.
 
 ```sh
-slack send --text "Pick a deploy candidate" --blocks-file /tmp/candidates.json
+slack send --text "<the answer in one line>" --blocks-file /tmp/answer.json
 ```
 
-**When to reach for carousel:**
-- 2–6 items the user is choosing between, each with non-trivial context (subtitle, body, hero image).
-- The agent expects the user's button click to become the *next* prompt, not a fill-in form.
+- **`--text` carries the real answer in one line.** Notifications and screen readers show only `--text`. If Slack rejects the blocks, the thread shows `--text` followed by the plain text of your blocks. Never write "Done." or "See below".
+- **Prose goes in a `markdown` block.** `{"type":"markdown","text":"…"}` between cards renders exactly like a Markdown answer.
+- **Validate before you send.** `curl -s https://slack.com/api/blocks.validate --data-urlencode "blocks@/tmp/answer.json"` returns `{"ok":true}`. It needs no token. It checks block fields only, not the per-message limits below.
+- **Copy a pattern.** `references/block-kit-patterns.md` has a validated template for every row with a pattern name below. Read it before you write blocks.
 
-**When NOT to:**
-- For plain choices with no card-worthy context (use `question` instead).
-- For 1 item (just a section) or 7+ items (split, paginate, or summarize).
-- For a quick yes/no (use `question`).
+| Content | Layout | How |
+| --- | --- | --- |
+| Status update | 1–3 lines of Markdown. Several items with states: tag pills. | Markdown, or pattern "Status update with tag pills" |
+| Yes/no answer | The answer in bold first, then 1–2 lines of reason | Markdown |
+| Comparison | The recommendation first, then a Markdown table. Options the user picks from, each with a picture or details: a carousel. | Markdown, or "Carousel of options" |
+| List of items or tickets | Up to 5: a Markdown list with links. A button per item: sections. More than 5, or sortable: a data table. | Markdown, "Ticket list: small", "Ticket list: data table" |
+| Table of numbers, budget, expenses | A Markdown table (numbers right-align). Next to buttons, a card or a chart: a `table` block. | Markdown, or "Budget / expense table" |
+| KPI strip | 2–3 numbers side by side | "KPI strip" |
+| Trend, share of a whole | A chart, with the key number in text above it | "Data visualization: bar / line / pie" |
+| Research result with sources | Markdown: headline answer, `##` sections, a table, a sources list at the end. With citations and collapsed detail: blocks. | Markdown, or "Deep research result" |
+| Incident summary | Header with severity, fields, timeline, cause, links | "Incident summary" |
+| Deploy or PR preview | A card with a screenshot and link buttons | "Deploy / PR preview card" |
+| Approval request (your own next step) | One action: a card. Several: a carousel. | "Approval card", "Approval carousel" |
+| Schedule, itinerary, calendar | Sections with `<!date^…>` times and fields | "Itinerary / schedule" |
+| Error | Markdown: what failed, why, what is saved, the next step. One-click fixes: recovery buttons. | Markdown, or "Error with recovery buttons" |
+| Choices | The `question` tool, never a list in a message | `<asking-the-user>` |
+| File or log output | Up to ~15 lines: a fenced code block. Longer: a collapsed container, or `slack send --file`. | Markdown, or "Log output" |
 
-Full Block Kit reference: <https://docs.slack.dev/reference/block-kit/blocks/>
+### Limits that matter
 
-### Tone (applies to either mode)
+Slack rejects a whole message for one field over a limit. The server fixes what it can before it posts:
 
-Reply like a colleague messaging on Slack:
+| Item | Limit | Over the limit, the server… |
+| --- | --- | --- |
+| Blocks per message | 50. The platform uses 2 (the plan block and the footer), so you have 48. | keeps the first 48 |
+| `header` | 150 characters, plain text | clips it |
+| `section` | text 3,000 characters; up to 10 `fields` of 2,000 | clips them |
+| `context` / `actions` | 10 elements / 25 elements; button label 75 characters | keeps the first ones; clips labels |
+| `card` | title and subtitle 150, body and subtext 200, up to 3 buttons, buttons only | clips text; keeps the first 3 buttons |
+| `carousel` | 1–10 cards, cards only | keeps the first 10 |
+| `table` | 100 rows × 20 columns, 10,000 characters across all cells, **one per message** | trims rows and columns; renders a second table as monospace text |
+| `data_table` | a header row plus 200 rows, 20 columns, `caption` required, 20,000 characters | nothing: Slack rejects it |
+| `data_visualization` | **2 per message**; title 50; pie 1–12 segments; bar, line, area 1–12 series × 1–20 points; labels 20 | drops a third chart |
+| `markdown` | 12,000 characters across all markdown blocks of the message | renders it; drops markdown past 12,000 |
+| `container` | 10 child blocks; no `markdown`, `card`, `carousel`, `data_table` or chart inside | keeps 10; renders a markdown child as rich text |
+| `alert` | modals only, not messages | converts it to a section |
+| `plan`, `context_actions`, `file`, `auth_provider` | not for agent messages | drops them |
+| `**bold**` or `[label](url)` in a mrkdwn field | mrkdwn uses `*bold*` and `<url\|label>` | converts them |
 
-- **No preamble.** Don't open with "Sure!" / "I've taken a look and…". Get to the answer.
-- **Slack mrkdwn.** `*bold*` (single asterisks), `_italic_`, `` `code` ``, ` ```code blocks``` `. Markdown-style `**bold**` renders as literal asterisks — don't use it.
-- **Short.** A few sentences > a wall of text. Use bullet lists for ≥3 items.
-- **Link with `<url|text>`.** Slack's syntax, not Markdown `[label](url)`.
-- **No XML / no "Here's a summary:" headers.** This is a chat message, not a report.
+If Slack still rejects the blocks, the answer falls back to `--text` followed by the plain text of your blocks (headers, sections, card bodies, table rows).
+
+### Buttons
+
+- **Link button** (has `url`): opens the link. It does not start a turn.
+- **Action button** (has `action_id` and `value`, no `url`): a click starts your next turn in the same thread with `[Button click] The user clicked *<label>*.`, the `action_id` and the `value`. Put what you need to act in `value`, for example `pr:128:merge`.
+- **Every click starts a turn**, a repeated click too. Check whether the action already ran before you run it again.
+- **Only buttons deliver a choice.** A select menu, overflow menu, date picker, checkbox or input in your message does not pass the picked value to you.
+- **A button needs this session's thread.** It works on your answer and on a `slack send --channel … --thread …` post. A top-level post with no thread drops the click.
+- **One `primary` button per message.** Leave Skip, Cancel and Reject unstyled.
+- **Kortix prefixes are reserved.** An `action_id` that starts with `approval_`, `qa_`, `review_`, `set_agent` or another Kortix prefix is renamed, so it can never act as a platform control.
+- **Approvals that grant something stay with Kortix's own approval flow.** Connector approvals, access requests and permission grants post Kortix's approval card. Never build an agent button for them. Your own Approve button only tells you to go ahead with your next step. The action still runs under the normal connector rules.
 
 ### One `slack send` per turn
 
-Each turn finalizes exactly one stream. Don't call `slack send` twice — the second call exits 1 with `reason: turn_finalized` because the stream is already closed. If you need to deliver multiple things, fold them into one Block Kit message or use `slack send --channel ...` for sibling posts.
+Each turn finalizes exactly one answer. A second `slack send` exits 1 with `reason: turn_finalized`. To deliver several things, put them in one message, or post siblings with `slack send --channel ... --thread ...`.
 
 ### When `slack send` fails
 
@@ -343,8 +339,9 @@ The answer arrives as your NEXT turn, with full context:
 | When you want to… | Use |
 | --- | --- |
 | Ask the user to choose | `question` tool |
+| Offer options that each need a picture or details to choose well | a carousel of cards (`references/block-kit-patterns.md`, "Carousel of options"); a click starts your next turn |
 | Ask something genuinely open-ended | `slack send` with the question |
-| Deliver the final answer / summary | `slack send` |
+| Deliver the final answer / summary | `slack send` (Markdown) |
 | Show progress along the way | `slack step` |
 | Post a separate message to another channel | `slack send --channel ...` |
 
@@ -474,7 +471,8 @@ Full help: `slack help`.
 </other-surfaces>
 
 <gotchas>
-- **`*bold*` not `**bold**`.** Slack uses single asterisks. Double-asterisk markdown renders as literal asterisks.
+- **Write the answer in Markdown.** `**bold**` and `*bold*` both render bold in the answer; write italic as `_italic_`. Inside `slack step` text and mrkdwn fields of your own blocks, use Slack syntax: `*bold*`, `<url|label>`.
+- **`--text` is the answer in one line.** With `--blocks-file`, it is the notification and the fallback when Slack rejects the blocks. Never "Done.".
 - **`slack step` after `slack send` fails** (exit 1, `turn_finalized`). The plan block is closed once the answer ships. Always send the answer last.
 - **`slack send --file` does NOT finalize the stream.** It posts a separate file message. Follow it with a regular `slack send "..."` to close the turn.
 - **`$SLACK_CHANNEL_ID`, `$SLACK_THREAD_TS`, `$SLACK_TRIGGER_TS` are pre-injected on Slack turns.** Use them — don't hard-code IDs.

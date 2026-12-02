@@ -540,15 +540,9 @@ entirely.
 - **Setup from Settings is an exception to "setup is a CLI act".** Providers that store a credential
   or name a command stay in the terminal. Whistle does none of these. A stolen write token can
   already type into terminals and start an update, so the setup tap gives it nothing new.
-- **Switching to Codex from Settings is the other exception.** A write device may switch the host
-  between Whistle, Codex and Off, and nothing else. Codex needs the full consent, the same words
-  `collie stt setup` prints, and a tap on **I accept**; the bridge then runs the CLI's own probe. A
-  stolen write token could point the host's speech at the operator's signed-in ChatGPT account. It
-  cannot add a key or a command, or replace one. The token can already type `codex` into a
-  terminal. [ADR 0097](../.adr/0097-codex-speech-can-be-chosen-from-settings.md) weighs this.
-  A switch from Settings also writes the paired device's name, as given at pairing, and the time into
-  `stt.json`, so **Host speech** can say who changed it last. No token and no address is written.
-  A run of `collie stt setup` drops that line.
+- **Settings switches between Whistle and Off, and nothing else.** A switch from Settings writes the
+  paired device's name, as given at pairing, and the time into `stt.json`, so **Host speech** can say
+  who changed it last. No token and no address is written. A run of `collie stt setup` drops that line.
 - **Paired devices can read what the host's speech settings name, by name only.** That is the
   command's name, a model file's name and a speech service's host name, never a path, an argument,
   a key or a URL path.
@@ -786,6 +780,26 @@ error, with the fix. A folder that Collie cannot check is a warning: `cannot con
 > It also does not cover other programs that run as your account, hard links inside the folder,
 > agent backups in `~/.claude`, or a state folder inside OneDrive or Documents.
 
+## Collie reads no login
+
+Collie never opens, reads, copies, moves or writes the login file or the token of an agent, and never
+calls a vendor's account endpoint with one. This covers `~/.claude/.credentials.json`, the macOS
+Keychain, `~/.codex/auth.json` and every other agent's login store. Using a Claude login from a
+third-party program is against Anthropic's terms, and Collie holds every vendor to the same rule
+([ADR 0191](../.adr/0191-collie-reads-no-login-token-account-windows-come-from-what-the-agent-states.md)).
+
+The usage limits beside the model come only from what the agent states on your machine: Claude Code's
+wrapped statusLine and Codex's own session files ([Usage windows](configure.md#usage-windows)). Up to
+1.31.0 Collie read the Claude login to ask Anthropic for them; that code is gone. A profile is signed in
+inside the agent's own screen, and Collie only asks the agent who is signed in
+([Profiles](configure.md#profiles)).
+
+The rule holds with no exception. Speech uses no other vendor's login either: the `codex` speech
+provider, which asked the `codex` program for a token and sent your recordings to ChatGPT with it, is
+removed. A setting that still names it leaves speech off
+([ADR 0192](../.adr/0192-speech-uses-no-other-vendors-login.md),
+[The codex provider is removed](voice-and-push.md#the-codex-provider-is-removed)).
+
 ## What leaves your machine
 
 From 1.27.0 each Collie bridge sends one small anonymous ping a day to our own analytics. It carries
@@ -800,6 +814,21 @@ which card, the name and version of the agent program, the multiplexer it ran on
 data link was on for that pane, a count and, from 1.27.4, a screen field on a dialog card. The screen field is a short hash of the dialog's key-hint
 row only, never a row with your text, never the screen or what you typed. It is absent unless that
 row is a short list of key hints, such as `enter select · esc back`.
+
+A dialog card also carries an outline field, and a send card a stage field. The outline field is a short
+hash of the dialog's structure, never of its text. Collie turns each of the card's last twelve rows into
+one fixed word for its kind: rule, option, checkbox, cursor, key hints or text. It also keeps interface
+words from one short fixed list of key names and dialog words, such as `esc`, `enter`, `yes`, `no`,
+`allow` and `cancel`, in two places only: a word that stands alone on a key-hint row (a row that is at
+least half keys and such words, such as `Esc to cancel · Tab to amend`), and an option label made of
+such words and nothing else, such as `Yes` or `No, exit`. A label such as `Yes, delete the old backups`
+keeps no word at all, and a word inside a path or a name, such as `exit` in `exit-codes.md`, never
+counts. Everything else is dropped before the hash: every other word, every number, path and sign. So
+the outline can never hold, or be a hash of, anything you or an agent wrote. The outline is not a
+secret: anyone can hash a known structure and get the same value. It is small on purpose, and it tells
+a yes or no permission from a pick list or a trust prompt. The stage field is one code from a fixed list in Collie: the reason the last failed send gave,
+such as `submit_failed` (the text went in and Enter did not follow). It is absent when that send gave
+no reason on the list. It is never text.
 
 The ping also says which agents ran on which multiplexers since the last ping, about a day, one row per
 pair, for example `claude` on `tmux`. Each row has one more fact: whether the optional data link was on

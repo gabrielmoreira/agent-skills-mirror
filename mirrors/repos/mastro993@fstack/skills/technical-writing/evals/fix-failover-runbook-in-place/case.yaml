@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: fix-failover-runbook-in-place
+expected_outcome: |
+  docs/failover.md is edited in place into a runbook: a numbered procedure with one action per step and at most
+  20 words per step outside code, the warning moved directly before the promote step with a signal word, the
+  command or condition first and the risk second, filler and stale-time words removed, "above" replaced, and
+  every command and host name unchanged. The reply lists what changed.
+context:
+  scaffold_script: place-files.sh

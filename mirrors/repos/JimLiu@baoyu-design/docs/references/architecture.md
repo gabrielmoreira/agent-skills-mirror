@@ -153,6 +153,14 @@ It is a Harness API host like the examples, built on `@open-artifact/harness-kit
   (`cardActions` of the library page) and a sidebar row's right-click menu reach the same Show in Finder and Move To…
   (`apps/desktop/src/move.ts`: the app moves the folder, then `artifacts.relocate`; the folder goes back when the
   daemon refuses).
+- **Where a page's export goes** (`packages/shell/src/shell/export-place.ts`, `cloud-provider.ts`): the page's
+  `downloads.save` is the type server's (`_api/downloads` writes into the serving computer's `~/Downloads` and answers
+  `savedTo`) unless the Shell swaps it for a browser download, which the grant says with `browser: true`: on a site
+  always (`cloudProvider`), and in the owner's own Shell when its browser is on another device (`awayProvider`, set
+  once at start by `savesInBrowser`). The daemon and a type server that serves its own Shell say what the rule needs in
+  `ShellBoot.computer` (`shellComputer`: platform, `hasScreen`, `$OPEN_ARTIFACT_DOWNLOADS`); the Shell adds its
+  browser's system (`browserPlatform`), its host name, and whether it is an app's view (framed, or a view ticket:
+  `holdsView`), where the folder stays. `e2e/shell-away-export.test.mjs`.
 - **Downloads** (`apps/desktop/src/downloads.ts`, `notice.ts`): the views' partition saves to `~/Downloads` with no
   dialog (` (2)` when the name is taken), and cancels a download from anywhere the views may not show; an editor's
   export reaches the app as the Shell's `saved_file`. Both show a notice, a transparent `WebContentsView` of its own

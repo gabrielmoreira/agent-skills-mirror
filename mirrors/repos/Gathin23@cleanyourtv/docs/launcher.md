@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md#the-launcher)
 
-A small native home screen for Android TV: **about 567 KB**, plain Java, built for TVs with 1 GB of RAM.
+A small native home screen for Android TV: **about 575 KB**, plain Java, built for TVs with 1 GB of RAM.
 No blur, no video, no network permission, no background services. This page has the details the
 README leaves out: settings, languages, remote keys and building it yourself. Every key a theme can
 set is in [`themes/README.md`](../themes/README.md#keys), and the opt-in switches with their
@@ -25,9 +25,15 @@ The build reads one project property, `launcherApplicationId`
 ([`launcher/app/build.gradle`](../launcher/app/build.gradle)), and answers `com.gathin.tvhome` when it is
 not passed. It exists because some firmware only accepts a package name it allowlists as Home, so those
 sets are built under another id - `com.ts.launcher` on China-market Xiaomi, `com.coocaa.cleanhome` on a
-Coocaa. `launcher/build-and-install.sh` builds and installs the default id, so a set that needs another
-one is built and installed by hand: `./gradlew assembleRelease -PlauncherApplicationId=<id>` leaves the
-APK in `launcher/app/build/outputs/apk/release/app-release.apk`. The
+Coocaa. `launcher/build-and-install.sh` builds and installs the default id, and takes another one itself:
+`LAUNCHER_APPLICATION_ID=com.ts.launcher launcher/build-and-install.sh` (the PowerShell twin's
+`-LauncherApplicationId`) builds the APK under it and addresses it in the steps after - the start check,
+the Home handover, the accessibility grants - instead of the default. It is opt-in with no detection: the
+allowlist is a property of the installed launcher, so nothing tells a China set from a global one
+beforehand. The classes do not follow the id, so the component reads
+`com.ts.launcher/com.gathin.tvhome.MainActivity`, and the scripts spell the class out when the two names
+differ. Building outside the script still works: `./gradlew assembleRelease -PlauncherApplicationId=<id>`
+leaves the APK in `launcher/app/build/outputs/apk/release/app-release.apk`. The
 [device notes](devices/) and [Troubleshooting](TROUBLESHOOTING.md) name the id each such set wants.
 
 ## Configure
@@ -94,7 +100,7 @@ home picker.
 
 English, German, Danish, Spanish, Latin American Spanish, Catalan, French, Russian, Serbian (Latin), Polish, Czech, Italian, Portuguese,
 Turkish, Arabic, Hebrew, Simplified Chinese, Traditional Chinese (Taiwan), Thai, Finnish, Vietnamese,
-Bangla, Indonesian, Norwegian Bokmål, Swedish, Dutch, Uzbek (Latin), Ukrainian, Korean and Asturian. The launcher follows the TV's language. Android 13+ can set it for the launcher
+Bangla, Indonesian, Norwegian Bokmål, Swedish, Dutch, Uzbek (Latin), Ukrainian, Korean, Asturian and Hungarian. The launcher follows the TV's language. Android 13+ can set it for the launcher
 alone: `tools/tv.py 'cmd locale set-app-locales com.gathin.tvhome --locales ca'`.
 
 Hebrew mirrors the layout:

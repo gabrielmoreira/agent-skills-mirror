@@ -2,7 +2,7 @@
 
 # Game Brief Standard
 
-`design/plan.md` (~1 page) is the single source of truth for the run, paired with `design/style.md` (visual direction) and `design/assets.csv` (asset manifest). Describe observable player experience, concrete thresholds, and hard invariants — not class names. Tag user-specified requirements `[locked]`, goals `[target]`, and defaults `[assumption]`.
+**Scope:** Optional Full-Track brief template (skipped on Fast Track and Custom Remix). When used, keep a single compact `design/plan.md` (~1 page) describing observable player experience, visual direction, concrete thresholds, and hard invariants — not class names. Tag user-specified requirements `[locked]`, goals `[target]`, and defaults `[assumption]`.
 
 ## 1. Routing & Genre Authenticity Anchor (Top of `design/plan.md`)
 
@@ -31,7 +31,7 @@ Fast Track may compress sections 4, 6, and 9 to 1–2 lines. Keep `## Difficulty
 | **4. Retention / Exploration Hooks** | 2–3 hooks fit to the loop (near-miss tension, combo synergy, discovery landmarks, progression jumps) | Observable in mid-game state |
 | **5. Feel** | ≥ 3 proportional feedback channels on core verbs (motion/hit-stop/shake/particles/audio) | Logged in `design/verification.md` |
 | **6. Share & Framing** | Striking active gameplay frame (for cover) + clean end/milestone card where applicable | Verified in cover & playtest shots |
-| **7. Style** | Concise cohesive English style direction (`design/style.md`) + role contrast (ground vs hero vs signal) | Fresh-eyes screenshot review |
+| **7. Style** | Concise cohesive English style prefix (inline or in `design/plan.md`) + role contrast (ground vs hero vs signal) | Fresh-eyes screenshot review |
 | **8. Scope & Budget** | Must have / not this time; planned multimodal assets; frame & payload budget (large open worlds start as one dense playable district/island) | `validate` + `?debug` + bundle `sizeBreakdown` |
 | **9. Asset Manifest** | `design/assets.csv` (`asset,source,license,cost` + role/status); plan real multimodal art/audio/3D where fitting, list fallbacks cleanly | Zero 404s or broken fallbacks |
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `infiniflow/ragflow` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
+Mirror of `infiniflow/ragflow` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `infiniflow/ragflow` — 26 default patterns, 0 followed patterns, 7 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 7 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,13 +59,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/rules/named.md`](.agents/rules/named.md) |
-| 2 | ✓ | [`.agents/skills/go-naming/SKILL.md`](.agents/skills/go-naming/SKILL.md) |
-| 3 | ✓ | [`.agents/skills/react-doctor/references/explain.md`](.agents/skills/react-doctor/references/explain.md) |
-| 4 | ✓ | [`.agents/skills/react-doctor/SKILL.md`](.agents/skills/react-doctor/SKILL.md) |
-| 5 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 6 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 7 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`.agents/rules/named.md`](.agents/rules/named.md) |
+| 3 | ✓ | [`.agents/skills/go-naming/SKILL.md`](.agents/skills/go-naming/SKILL.md) |
+| 4 | ✓ | [`.agents/skills/react-doctor/references/explain.md`](.agents/skills/react-doctor/references/explain.md) |
+| 5 | ✓ | [`.agents/skills/react-doctor/SKILL.md`](.agents/skills/react-doctor/SKILL.md) |
+| 6 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 7 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 8 | ✓ | [`plugins/ragflow/skills/ragflow-deploy/SKILL.md`](plugins/ragflow/skills/ragflow-deploy/SKILL.md) |
+| 9 | ✓ | [`plugins/ragflow/skills/ragflow-mcp/SKILL.md`](plugins/ragflow/skills/ragflow-mcp/SKILL.md) |
+| 10 | ✓ | [`plugins/ragflow/skills/ragflow-python-sdk/SKILL.md`](plugins/ragflow/skills/ragflow-python-sdk/SKILL.md) |
+| 11 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
 
 ---
 

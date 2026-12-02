@@ -1,6 +1,6 @@
-# Review · 17 tips
+# Review · 18 tips
 
-Copybook's 17 tips on review. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../review-tips/references/<name>.md`.
+Copybook's 18 tips on review. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../review-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -21,3 +21,4 @@ Copybook's 17 tips on review. The order is by saves, not by fit: read the whole 
 | 1-1-on-your-week-from-git-log | Moving this week or just busy: 7 days of git log and sessions, every judgment backed by a commit or conversation, 3 commitments. |
 | state-machine-check | Bugs between a feature's states: every state from UI to server on one HTML page, then a numbered list with file, line and why. |
 | parallel-cloud-pr-checks | PRs wait their turn for one machine's checks: each head runs your gate in its own cloud session and gets a PASS or FAIL comment. |
+| passing-check-rule | All checks pass and a bug still ships: each check's command, output and coverage, and for each pass one bug it would let through. |

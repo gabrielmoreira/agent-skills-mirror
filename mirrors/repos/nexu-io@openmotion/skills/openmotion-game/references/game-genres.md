@@ -1,47 +1,69 @@
-# Genre recipes and quality floor
+> Written for OpenMotion; see [source and execution notes](../PROVENANCE.md).
 
-Read this after the design system and before writing code. Pick the recipe that matches the brief (or the closest one for a free-form brief), copy its acceptance list into `design/plan.md`, and verify each item in `design/verification.md`. These are floors, not ceilings.
+# Core Loop Engines, Genre Modifiers, and Quality Floor
 
-## 1. Quality floor for every game
+Read alongside [3C contracts](game-3c-modules.md) during planning. Pick **one primary Core Loop Engine** (plus at most one complementary secondary engine) and instantiate its Target Bar and Hard Fails in `design/plan.md`.
 
-**Game-first screen.** The playfield fills the viewport from the first frame. The title or end card is one small centered overlay (title, one-line goal, one big button) that disappears on the first input. Never lay the page out as a landing page: no hero headline, marketing slogan or feature list beside the game, no game framed in a small box inside a web page. HUD text stays on the edges and stays short. One tap, click, Enter or Space starts the game within one second of load.
+## 1. Universal Quality Floor (Every Game)
 
-**Readable goal in three seconds.** The first screen states the goal in under 12 words and shows the controls as short key or touch hints. A first-time player must know what to do without reading a paragraph.
+- **Context-appropriate entry & viewport:** Full-viewport playfield (`100dvh`), never a boxed widget beside a landing page.
+  - *Lightweight 2D / arcade / playable ads*: render the live scene immediately and accept the first input within 1 s.
+  - *Heavy-asset or atmospheric builds (multi-MB 3D GLBs, rich texture/audio packs, or pointer/audio-gesture-gated worlds)*: use a crisp, high-fidelity loading cover with real asset progress, prioritized cover preloading, locked in-game inputs while loading, an explicit `#start` entry CTA once ready, and complete overlay cleanup on entry (set `phase: 'loading' → 'ready' → 'playing'` so `playtest` and `capture_cover` wait cleanly).
+- **3-second clarity:** Goal and core controls readable immediately without tutorial paragraphs.
+- **Multi-channel feel:** Primary verbs trigger ≥ 3 proportional feedback channels (motion/hit-stop/shake/particles/flash/WebAudio).
+- **Art & asset authenticity:** Distinct figure-ground contrast (ground < obstacles < hero & focal signals). Prioritize real generated/imported assets for visual anchors (human/anime characters, portraits, key art, 3D hero/vehicles, music, voice) when models or local assets are available; keep procedural fallbacks crisp when unavailable or declined.
+- **Single tuning block & responsive controls:** Keep gameplay/feel tunables in one top-level `config` block. Support keyboard/mouse and touch (`≥ 48–56 px` targets, clean `390×844` layout).
+- **Verification hook contract:** Expose `window.__omGame = { getState, getStats, sendAction, runSelfTests }`. `getState()` returns `{ selfId, players: { [selfId]: { connected: true, x, z } }, phase, result }` with top-level `phase` in `'loading' | 'ready' | 'playing' | 'explore' | 'sandbox' | 'win' | 'loss'`. Use `runSelfTests()` to expose deterministic project-specific invariant checks.
 
-**Feel (juice).** Every player action and every important event gets feedback within one frame: at least three of screen shake, hit-stop, particles, floating score or damage numbers, flash, squash and stretch, and a synthesized WebAudio sound. Count and name them in `design/verification.md`.
+## 2. Starter Chassis & Runtime Freedom
 
-**Session shape.** One run lasts 30–120 s for arcade and party games (story and puzzle games may run longer but must checkpoint). Difficulty ramps on a stated curve. Death or loss to restart takes two seconds or less. Show the score and a locally stored best score at the end.
+- **`arcade-2d`:** Default solo chassis (`index.html`, `logic.js`, `client.js`, `style.css`). Passing `style: "3d"` also copies vendored Three.js into `vendor/`.
+- **`coop-3d`:** Existing multiplayer shooter/3D kit (`vendor/`, `characters/`, rooms).
+- **Choose the runtime that fits the game:** Keep deterministic `logic.js` + `openmotion_game_simulate` for rule/score/puzzle/card/turn-based and light arcade games. For high-entity-density 3D worlds, vehicle physics, voxel sandboxes or narrative experiences where single-file VM JSON serialization would distort the architecture, write clean modular local ESM (`src/*.js`) and verify via `validate` (ESM import graph) + `openmotion_game_playtest` (`runSelfTests()` + multi-point screenshots) — never bolt on a fake `logic.js` stub.
 
-**Art floor.** Use one palette with named roles from the style formula. Characters and key objects need a readable silhouette (a head, a face, a shape language), not bare circles or boxes. Prefer bundled CC0 assets (`characters/` KayKit models in 3D drafts) over primitives, and code-drawn sprites with outlines, highlights and two-tone shading over flat fills. If the user approves paid generation, use it for the cover and the 2–6 most visible sprites first. Never ship placeholder geometry as the hero.
+## 3. Core Loop Engines (Pick 1 Primary)
 
-**Touch.** Implement touch controls that fit the genre (tap, drag, on-screen stick, big buttons at least 56 px). Portrait games must be fully playable at 390×844 with thumbs.
+### Puzzle & Space Pressure (`puzzle-pressure`)
+*Examples: tile-stack match, unscrewing, parking-jam, tight-grid match.*
+- **Driver:** Finite buffer/space tension + partial occlusion + "one move short" compulsion.
+- **Target bar:** Fast confident Level-1 win (10–20 s); Level 2+ creates genuine buffer pressure; boards guaranteed solvable by construction (reverse-dealing or invariant solver); 2–3 bounded recovery lifelines.
+- **Hard fail:** Unsolvable random deals; unreadable blacked-out partially covered tiles (keep exposed under-tiles visibly dimmed in `viewFor` while hiding only truly buried blind stacks); zero low-slot warning; cheating `pilot`.
+- **Verify:** 3-tier `openmotion_game_simulate` (`reference` wins, degraded struggles on L2, `idle` loses via silent `config.idleLossTicks`) + optional multi-seed local Node sweep + `playtest` max-density `390×844` check.
 
-**Test hook.** Expose `window.__omGame = { getState, getStats, sendAction }`; `getState()` returns `selfId`, `players[selfId]` with `x`/`z`, `phase` (`playing`, `win`, `loss` or the kit's phases) and `result`. Export `pilot(state)` and build `referenceRoute` from it so `openmotion_game_simulate` proves the game can be won and that idle loses.
+### Strategy & Build Synergy (`strategy-combo`)
+*Examples: deckbuilders, tactical cards, survivor/roguelike builds, tower defense, auto-battlers.*
+- **Driver:** Meaningful resource trade-offs + multiplicative synergy + randomness **before** player decisions.
+- **Target bar:** ≥ 2 viable choices per decision; synergistic builds clearly outperform naive additive picks (`≥ 1.5×`); ≥ 2 winning archetypes against escalating peaks/bosses.
+- **Hard fail:** Repeated unplayable dead hands; one dominant option clearing > 80% regardless of synergy; flat invisible upgrades.
+- **Verify:** 3-tier `openmotion_game_simulate` (synergy `reference` vs naive weak vs `idle` via `config.idleAutoPassTicks`) + `playtest` visual/HUD density check.
 
-## 2. Starter kits
+### Skill, Flow & Dynamic Tension (`skill-flow`)
+*Examples: racing, 2D/3D shooters, physics merge, platformers, rhythm, action arenas, runners.*
+- **Driver:** Risk-reward execution at control's edge + escalating tempo + clutch near-miss recovery.
+- **Target bar:** Smooth tempo ramp; high-skill moves (drift boost, parry, headshot, chain merge, graze) pay off visibly; fair AI/rivals; brief post-hit cushion (`i-frames ≥ 0.4 s`) in survival action.
+- **Hard fail:** Instant unavoidable deaths < 10 s or forever-flat difficulty; frozen/teleporting AI; skill fails to separate outcomes.
+- **Verify:** `openmotion_game_simulate` (when using `logic.js`, with a real `config` milestone for endless modes) + `openmotion_game_playtest` exercising core movement/collision/combat and `runSelfTests()`.
 
-- **coop-3d**: multiplayer shooter or 3D briefs. Three.js arena, KayKit Mage/Knight, rooms, revive, waves.
-- **arcade-2d**: everything else. A full-screen canvas, fixed-step local loop over `logic.js`, keyboard, mouse, touch and one-button input, juice helpers, best score, a portrait/landscape switch and the test hook. It ships a tiny "catch sparks, dodge rocks" sample. Replace the sample rules, art and strings, but keep the loop, input layer, hook and pilot/referenceRoute pattern. For 3D single-player briefs, keep the arcade-2d input, loop and hook, and render with the vendored Three.js.
-- If your draft lacks the kit you need, read it from `templates/game-kits/<kit>/` when your host can read files. Otherwise build the same structure yourself.
+### Progression & Variable Rewards (`progression-rng`)
+*Examples: chest/loot RPGs, incremental clickers, collection builders, idle/tycoon loops.*
+- **Driver:** Rapid anticipation cadence + milestone power jumps + qualitative rule unlocks.
+- **Target bar:** Noticeable early progression every ≤ 20–30 s; pity protection softens dry streaks; balanced sources and sinks; qualitative unlocks alongside numeric growth.
+- **Hard fail:** Repetitive tapping wall with zero feedback; `NaN`/`Infinity` overflow; trivial instant max-out.
+- **Verify:** `openmotion_game_simulate` or `runSelfTests()` checking milestone unlocks, finite numbers, pity bounds, and terminal/session goals.
 
-## 3. Recipes
+### Sandbox, Exploration & Interactive Worlds (`sandbox-explore`)
+*Examples: open-world 3D islands/cities, free driving/flight, voxel building/destruction, narrative adventure / visual novel, cozy simulation.*
+- **Driver:** Curiosity, spatial agency, tactile world response, discovery landmarks, and player-directed goals (or branching story choices) — **never force a fake countdown loss timer onto an open exploration or cozy world**.
+- **Target bar:** Immediate visual landmarks drawing the eye; responsive traversal/interaction physics (walk, fly, drive, enter spaces, manipulate objects) that behave consistently with player intuition; meaningful world reaction or discovery/mission hooks; clear mode/control indicator.
+- **Hard fail:** Unplayable physical breaks (falling through terrain, walking/flying through solid walls/actors, `NaN` entity disappearance, trapped camera inside interiors/vehicles); dead non-interactive scenery masquerading as interactive space; stuck loading overlay or leaked inputs before entry.
+- **Verify:** `openmotion_game_validate` (ESM graph + CSP) + `openmotion_game_playtest` running **`window.__omGame.runSelfTests()`** (verifying 3–5 world invariants: collision/physics, space/camera traversal, finite entity state, key interaction/reset, loading-to-play lifecycle) + multi-point `{ type: "screenshot", label }` inspection across entry, exploration, and key interactions.
 
-Each recipe lists the core loop, the must-haves and the acceptance checks.
+## 4. Compact Genre Modifiers (Apply Only When Relevant)
 
-**Platformer.** Run, jump, reach the exit. Must have: coyote time (about 0.1 s), jump buffering, variable jump height, a camera that leads the player, at least one full level with a checkpoint and an exit, at least two hazard or enemy types, stomp or attack, collectibles with a count. Pixel style: integer scaling and `image-rendering: pixelated`. Accept: reference route reaches the exit; idle loses on a timer or hazard; touch has left, right and jump.
-
-**One-button / hypercasual.** One input (tap, click, Space, Enter) does everything. Must have: under 3 s to understand, a skill timing window that tightens over time, instant restart, score plus best, a near-miss or perfect bonus, strong juice on every input. Accept: only one input is bound; difficulty measurably ramps (log the window or speed per minute); death to restart ≤ 2 s.
-
-**Racing.** Laps or a timed course with rivals. Must have: track bounds, at least two AI racers that follow a racing line and can overtake, a position readout (1st/2nd/…), lap or checkpoint counter, boost or drift, a finish screen with place and time. Accept: reference finishes first; idle finishes last or times out; touch has steer and throttle.
-
-**Horror / puzzle escape.** Explore, find clues, escape under threat. Must have: at least two chained puzzles (for example find a code → open a safe), a threat with telegraphed approach (sound or light cues), a fail state, darkness with a light source, fog and an ambient sound bed, a readable interaction prompt. Accept: reference escapes; idle is caught or runs out of time; every clue is reachable on touch.
-
-**Story / visual novel.** Read, choose, reach an ending. Must have: a portrait or background per scene in one consistent style, a typewriter text box that a tap completes and a second tap advances, at least three choices that change later text, at least two distinct endings, a chapter or scene restart, a choice log or back-log. Accept: the reference route reaches an ending; an alternate route reaches a different ending; text is readable at 390×844.
-
-**Co-op survival (zombies and friends).** The coop-3d kit's loop with enemies themed to the brief. Must have: three or more enemy types, waves with a boss, revive, ammo or resource pickups, a reason to stand together. Accept: the multiplayer checks in the flow reference plus reference-win and idle-loss with 1 and 2 players.
-
-**Versus reaction / party.** 2–4 players compete in short rounds. Must have: the server decides signal timing and order (clients never send their own timestamps), a false-start penalty, 10–20 rounds in about a minute, a live scoreboard and a final ranking, big portrait buttons. Accept: two clients in one room see the same round; the earlier server-received tap wins; a false start is penalized.
-
-## 4. Playable ads
-
-A brief with **Format: playable ad** (portrait, single player) follows the [playable-ad recipe](game-playable-ad.md) instead of this file's title-screen and session rules: first-frame play with a hand tutorial on the exact touch target, 3–8 short levels (obvious first win, near fail, twist), win and fail end cards with Play again and a CTA routed through `openStore()`, one tunables block, one self-contained `index.html`, and its own presets for pull-the-pin, eat-and-grow, crowd battle, runner, merge-style puzzles and twelve more genres. The quality floor of section 1 still applies, except that the first touch on the playfield replaces the start button and no best score is stored.
+- **Platformer:** Coyote time (~0.1 s), jump buffer (~0.1 s), variable jump height, lead camera, checkpoint + exit; pixel art uses `image-rendering: pixelated`.
+- **One-button / hypercasual:** Single bound verb (tap/click/Space/Enter), unmistakable timing cue vs hazard, tightening window, instant restart ≤ 2 s.
+- **Racing:** Clear track landmarks, competitive AI lines, live rank/lap readout, enter/hold/release drift recovery.
+- **Horror / escape:** Chained spatial clues, readable light/dark contrast, telegraphed threat cues, touch-reachable interactions.
+- **Visual novel (`story`):** Consistent character/scene illustration, tap-to-complete / tap-to-advance dialogue box, ≥ 3 stateful choices, ≥ 2 endings, backlog, readable `390×844` layout.
+- **Co-op survival (existing multiplayer):** Distinct enemy roles, Boss telegraph, ally revive ring, `?room=` auto-join verified via `playtest`.
+- **Playable Ad:** Follows [game-playable-ad.md](game-playable-ad.md) overrides.

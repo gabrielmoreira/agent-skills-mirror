@@ -163,19 +163,19 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) 
 
 **Slides: where the controls sit** (`slides.test.mjs`, the two-slide inline-style deck, Chrome only)
 
-- View heads the rail; the top-right row has Add slide right before Present, and no other Add slide is on the page.
-- The bottom-right card holds the pager and the zoom, right of the insert toolbar and within 16px of the stage's right and bottom edges. It reads `1 / 2` with Previous slide unavailable; Next slide shows the second slide (`2 / 2`) and Previous slide comes back.
+- The rail is a panel of its own (a background other than the stage's and a right edge), headed by a bare "+" Add slide at its start and View at its end; that Add slide opens the layout picker and is the only one on the page.
+- The top-right card (with a shadow, within 16px of the stage's top and right edges) holds Present, Properties and the zoom in that order; there is no pager. The zoom menu opens downward.
 - Video is a button of its own beside Image or video: its menu has Upload video… and Embed a video link…, which opens the video link dialog. On a deck without slides the waiting insert tools are Text, Image or video, Video, Table and Shapes.
 
 **Slides: who else is here** (`slides.test.mjs`, the two-slide inline-style deck in two tabs, Chrome only)
 
-- With a second viewer on the deck, the "People here and following" button shows at the top-right, level with the row of Add slide and Present, and neither it nor anything around it up to that row has a background or a shadow: it is a plain button on the stage, not a floating card.
+- With a second viewer on the deck, the "People here and following" button shows at the top-right, level with the top-right card, and neither it nor anything around it up to that card has a background or a shadow: it is a plain button on the stage, not a floating card.
 
 **Slides: a narrow window and the Comment button** (`slides.test.mjs`, the two-slide inline-style deck in its Shell, Chrome only)
 
-- At 1400px the rail shows and the pager card sits beside the toolbar. The toolbar's Comment button turns comment mode on (pressed) and opens All comments; the stage ends where the panel's reserved room starts, and the properties panel is not shown under it. Comment again closes both.
-- At 900px the rail hides, View moves over the stage, and the toolbar ends left of the pager card. At 640px the pager card goes above the toolbar (`data-open-artifact-corner="above"`) without overlapping it.
-- View › Slide thumbnails shows the rail in the narrow window; back at 1400px the rail shows and the card is beside the toolbar again.
+- At 1400px the rail shows and there is no top-left card. The toolbar's Comment button turns comment mode on (pressed) and opens All comments; the stage ends where the panel's reserved room starts, and the properties panel is not shown under it. Comment again closes both.
+- At 900px the rail hides, and a card at the top-left of the stage holds Add slide and View.
+- View › Slide thumbnails shows the rail in the narrow window; back at 1400px the rail shows and the top-left card goes.
 
 **Slides: videos** (`slides.test.mjs`, a deck of its own with an uploaded clip recorded in the browser and a YouTube video with an uploaded still, Chrome only)
 
@@ -252,6 +252,15 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) 
 **Docs: the More menu's icons** (`docs.test.mjs`, the word count case, Chrome only)
 
 - Every icon in the More menu starts at the same left edge. Before, Show all comments and Version history drew an empty check column before their icons, so those two stood a column to the right of the others.
+
+**Docs: a dropdown template in Insert dropdown** (`docs.test.mjs`, the last case of the first group, Chrome only)
+
+- `/drop` + Enter on a new line opens Insert dropdown; pressing its Status template puts a dropdown chip in, and the doc then holds one list, Status (`read`). Then the server is stopped under the open page: a second Insert dropdown's Priority template becomes "Create failed — retry", can be pressed again, and the menu stays open. Before, a template whose list could not be made (the page's server gone, as after a daemon restart left a tab with unsaved edits on the old port) left its row as it was, so the press looked like it did nothing.
+
+**Docs: a page left open while the daemon restarts** (`docs-restart.test.mjs`, a real daemon run from source on a temporary home and a free port, with the built Docs type, two cases, Chrome only)
+
+- A new doc is opened in the Shell and the daemon is stopped and started again under it; a call on the doc starts the Docs server again on its old port, which no longer has the old page open. Words typed into the old page after the restart: within 5 seconds its banner is `outdated` ("This page is out of date, so it can’t save"), not "keep it open", the text can't be edited, and nothing is saved. Its Reload saves the words once, and the reloaded page shows them with no banner.
+- The same with the words typed while the daemon is down: the banner says the edits wait (`unsaved`), the page waits out its retries for 6 seconds, and within 5 seconds of the daemon being back the banner is `outdated`; Reload saves the words once. Before, the page took the old port's `not_found` (refused with no CORS header, so the Shell saw a network error) for a server it could not reach, and kept saying "Some edits aren't saved. They're only on this page, so keep it open." although they could never be saved there.
 
 **Docs: wide tables** (`docs.test.mjs`, two cases in the "wide tables and folded sections" group, Chrome only)
 
@@ -431,6 +440,13 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) 
 - (a) While the app and its shell run, watch keeps running.
 - (b) The shell is killed outright: watch exits.
 - (c) The app is killed and its shell stays (as a monitor does on Windows): watch exits, and the shell ends after it.
+
+**Where the owner's export goes** (`shell-away-export.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACT_HOME` and `HOME` (so the computer's Downloads folder is the run's own) on a free port; a host connects with `createHarness` and opens a deck in the Shell. Chrome downloads into a temporary folder.
+- From a browser on the daemon's own system, "Current slide as image" in the Shell's Export tab lands in the computer's Downloads folder, and the browser downloads nothing.
+- From a browser whose user agent names another system, the same row is the browser's own download, and nothing lands in the computer's folder.
+- A second daemon started with `OPEN_ARTIFACT_DOWNLOADS=browser`: the browser downloads on the daemon's own system too.
 
 **Saving while a person edits** (`shell-save.test.mjs`, Chrome only)
 

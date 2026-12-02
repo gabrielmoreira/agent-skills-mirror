@@ -2,105 +2,40 @@
 
 # Game Audio
 
-Use this reference for music, SFX, ambience, and spoken character lines. Generate through `openmotion_generate_asset` after model discovery, a stated cost and approval, then normalize and mix locally for predictable in-game loudness.
+Every playable game needs responsive SFX **and** a looping BGM bed (unless silence is explicitly requested). Generate music, voice, and signature SFX through live OpenMotion capabilities (`music`, `speech`, `sound-effects`) when usable; synthesize instant UI/micro-SFX (and offline BGM/SFX fallbacks) in Web Audio.
 
-## Discover the live contracts
+## 1. Live Discovery & Routing
 
-Run before the first audio job:
+Discover live audio capabilities first (`openmotion_capability_discover` `modality:"audio"`, or `openmotion_media_use` `{"action":"inspect","modality":"audio"}` + `models` `refresh:true` + `reference`), using only live-returned model IDs and options (prefer `account` → `opendesign` → BYOK; check `mode` `"text-to-audio"` vs `"text-to-speech"`, never guess from vendor names):
 
-```text
-Parameter translation brief (not a shell command). Map only supported fields; do not forward historical flags blindly.
-DISCOVER/INSPECT available model using openmotion_media_use action=models: --audio --json
-DISCOVER/INSPECT available model using openmotion_media_use action=models: seed_audio
+| Need | Capability / Model (When Live) | Key Rules |
+|---|---|---|
+| Looping BGM / boss theme | `music` (`elevenlabs-music-v2`) | Prompt mood, tempo, instruments, `instrumental, no vocals`, clean loop ending; use provider-native length option (`duration` on account, `music_length_ms` on Cloud) |
+| Signature SFX & ambience loops | `sound-effects` (`elevenlabs-sound-v3`) | Only when active in live discovery; keep prompt concise (`≤ 400 chars`, hard cap `450`); supports `duration_seconds` (`0.5–30`), `loop`, `prompt_influence` (`0–1`). Budget ~3–6 signature clips |
+| Voice lines / announcer | `speech` (`elevenlabs-v3`, `byteplus-tts-2`) | Exact spoken line only in prompt; pick `parameters.voice` from live listed voices; reuse one voice per speaker and show subtitles |
+| Instant UI/micro-SFX & fallbacks | Web Audio synthesis | Zero-latency procedural SFX (and fallback whenever a live model is unavailable/declined) |
 
-```
+Poll jobs with `action:"status"` until `completed`, never auto-retry failed paid jobs, and wire completed audio cleanly for the active execution mode:
+- **Stage 1 (local workspace):** Download each finished audio file one-by-one into `./assets/audio/` and load via relative `./assets/audio/<file>` path using `fetch` + `ctx.decodeAudioData` (zero remote cloud URLs left in local code).
+- **Stage 2 (cloud-hosted Shelf):** Load via literal `/motion-api/assets/<assetId>/versions/<versionId>/media` URLs.
+Always include silent fallback to Web Audio on load failure so audio never blocks gameplay.
 
-Use `seed_audio` by default. Use `sonilo_music` or `mirelo_text_to_audio` only when the user requests those specialist models or their live contracts fit better. Use `inworld_text_to_speech` only for explicit TTS with one of its listed voices.
+## 2. Web Audio SFX & BGM Fallback
 
-## Commands
+- **Layered SFX:** Build a compact helper routed to `sfxBus` using filtered noise bursts, resonant sine/triangle envelopes, and `±5%` pitch variation (avoid harsh raw square beeps). Rate-limit rapid stacked impacts.
+- **Dynamic coupling:** Couple audio to gameplay state (duck ambience/ordinary hits `-3` to `-6 dB` on critical cues/boss telegraphs, shift intensity or filter cutoff across phases).
 
-General audio, SFX, or ambience:
+## Web Audio BGM fallback
 
-```text
-Parameter translation brief (not a shell command). Map only supported fields; do not forward historical flags blindly.
-REQUEST via openmotion_generate_asset after supported-schema mapping, stated cost and approval: seed_audio \
-  --prompt "short isolated sword impact, dry studio recording, no music" \
-  --wait \
-  --json
+When no live music model is usable or generation is declined, do **not** drop BGM — schedule a lightweight 8–16 bar looping groove on `musicBus` after the first user gesture:
 
-```
+- Use a look-ahead scheduler anchored to `ctx.currentTime` (never raw `setInterval`, which drifts or throttles in background tabs) with 2–3 soft voices (warm bassline, filtered chord pad/pluck, optional subtle pulse).
+- Keep `musicBus` around `-18` to `-20 dBFS`, react to danger/phase shifts, and pause/suspend cleanly on mute, `visibilitychange`, end-card, or container pause without stacking duplicate loops on restart.
 
-Specialist instrumental music:
+## 3. Mix, Loudness & Verification
 
-```text
-Parameter translation brief (not a shell command). Map only supported fields; do not forward historical flags blindly.
-DISCOVER/INSPECT available model using openmotion_media_use action=models: sonilo_music
-REQUEST via openmotion_generate_asset after supported-schema mapping, stated cost and approval: sonilo_music \
-  --prompt "instrumental cozy forest loop, warm marimba and soft strings, no vocals" \
-  --duration 30 \
-  --wait \
-  --json
+Route `voiceBus` (`-6 dBFS`), `sfxBus` (`-10` to `-12 dBFS`), and `musicBus` (`-18` to `-20 dBFS`, duck ~6 dB under voice) into one master compressor (`true peak <= -3 dBFS`). Loop BGM with `AudioBufferSourceNode.loop` and short fades; never stack raw model outputs at full gain.
 
-```
-
-Specialist legacy SFX:
-
-```text
-Parameter translation brief (not a shell command). Map only supported fields; do not forward historical flags blindly.
-DISCOVER/INSPECT available model using openmotion_media_use action=models: mirelo_text_to_audio
-REQUEST via openmotion_generate_asset after supported-schema mapping, stated cost and approval: mirelo_text_to_audio \
-  --prompt "single heavy wooden door slam, close microphone, no ambience" \
-  --duration 2 \
-  --wait \
-  --json
-
-```
-
-Explicit TTS:
-
-```text
-Parameter translation brief (not a shell command). Map only supported fields; do not forward historical flags blindly.
-DISCOVER/INSPECT available model using openmotion_media_use action=models: inworld_text_to_speech
-REQUEST via openmotion_generate_asset after supported-schema mapping, stated cost and approval: inworld_text_to_speech \
-  --prompt "The gate is open. Move!" \
-  --voice "<exact voice value from model get>" \
-  --wait \
-  --json
-
-```
-
-Pass only parameters shown by `model get`; do not forward provider-specific keys.
-
-## Scope
-
-- Music: at most two looping tracks for a small game; one per major scene is usually enough.
-- SFX: prioritize the primary verb, damage/feedback, pickup/reward, important environment, then one ambience layer. Keep small games to roughly five essential effects.
-- Voice: lock one voice per speaking entity and reuse it. Keep lines short enough not to block gameplay.
-- Generate independent clips concurrently, but wait for every manifest row and save its result under the project `assets/` directory.
-
-## Prompt rules
-
-- Describe one sound per SFX prompt. Do not request a complete mixed scene.
-- State `no music`, `no voice`, or `no ambience` when isolation matters.
-- Music prompts specify mood, tempo, instrumentation, and `instrumental/no vocals` when lyrics are unwanted.
-- Voice prompts contain the exact line; performance direction belongs in the model-supported prompt, not undocumented flags.
-- Preserve the game's STYLE FORMULA conceptually through material, era, energy, and tonal language even though audio is not visual.
-
-## Mix and ear safety
-
-Normalize locally before wiring clips into the game:
-
-- Voice around -6 dBFS.
-- SFX around -10 to -12 dBFS.
-- Music around -18 to -20 dBFS.
-- Final true peak at or below -3 dBFS.
-
-Voice stays above SFX; SFX stays above music. Loop ambience/music in playback code and add short fades at loop boundaries. Never stack raw model outputs at full gain.
-
-## Verification
-
-- Every audio manifest row resolves without a 404.
-- Autoplay restrictions are handled: start/resume the audio context from a user gesture.
-- Pause or mute audio when the page loses focus if that matches the game profile.
-- The game remains playable with sound disabled.
-- Test on phone speakers as well as headphones when mobile is in scope.
+- Zero 404s on audio URLs in `openmotion_game_playtest`.
+- Unlock/resume `AudioContext` on first user gesture; provide a mute toggle controlling both BGM and SFX; stay playable muted.
+- Headless playtest does not verify audible quality — report audio listening as unverified in the final summary.

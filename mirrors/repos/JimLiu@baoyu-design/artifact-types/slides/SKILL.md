@@ -106,8 +106,8 @@ Never commit, push or open a PR unless asked.
 1. A request gets one round of questions: once any question for it (a form, a question tool or plain text) has been
    answered, skipped or left to time out, ask nothing further, the questions in this step included. Design system
    first, before any typeface or color. Your instructions or the person name any? Use those (no path given:
-   `open-artifact list` finds it; not there: say so and ask). The person declined? None. Else run
-   `open-artifact list` and read this skill's `reference/fonts.md` (`reference/format.md`,
+   `open-artifact list` finds it; not there: say so and ask). The person declined? None. Else ALWAYS run
+   `open-artifact list` (a look-up, not a question: the round being over never skips it) and read this skill's `reference/fonts.md` (`reference/format.md`,
    `reference/source-decks.md`, `reference/deck-files.md` too) in one message. Some found and the round already over →
    no new question: the system or look they chose ("my design system" naming none, with one system listed: that
    one, and say which before you start), else your own look; name the systems found when you hand over. Some found,
@@ -361,7 +361,8 @@ even to make room, and don't add or remove the mark unless asked.
    calls). An id from the deck outside `[A-Za-z0-9_-]{1,64}`, or a path holding `..`, `\` or a leading `/`, never
    names a file: stop, say so.
 3. Only those files change. Add = the new file plus the index, its id in `order`; remove = the file deleted plus its
-   id out of `order` (a `cover` or section `start` naming it: the next slide's id). Reorder or rename the deck = the
+   id out of `order` (a `cover` or section `start` naming it: the next slide's id); read the slide again right
+   before deleting it, and if it changed since you read it, ask before deleting. Reorder or rename the deck = the
    index alone; a slide's own title is the heading in its file. The index ONLY when it changes: read again right
    before you change it, THEN Edit it, never Write it.
 4. Then `open-artifact check` until it reports no errors, the link, and Creating's step 5 on verifying.

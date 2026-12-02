@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `vercel/next.js` — 26 default patterns, 0 followed patterns, 88 file(s) materialized.
+Mirror of `vercel/next.js` — 26 default patterns, 0 followed patterns, 89 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vercel/next.js` — 26 default patterns, 0 followed patterns, 88 file
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 88 |
+| Files         | 89 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -145,8 +145,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 84 | ✓ | [`skills/next-partial-prefetching-optimizer/reference/red-test-robustness.md`](skills/next-partial-prefetching-optimizer/reference/red-test-robustness.md) |
 | 85 | ✓ | [`skills/next-partial-prefetching-optimizer/rig-template.md`](skills/next-partial-prefetching-optimizer/rig-template.md) |
 | 86 | ✓ | [`skills/next-partial-prefetching-optimizer/SKILL.md`](skills/next-partial-prefetching-optimizer/SKILL.md) |
-| 87 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 88 | ✓ | [`turbopack/AGENTS.md`](turbopack/AGENTS.md) |
+| 87 | ✓ | [`skills/next-performance/SKILL.md`](skills/next-performance/SKILL.md) |
+| 88 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 89 | ✓ | [`turbopack/AGENTS.md`](turbopack/AGENTS.md) |
 
 ---
 

@@ -194,16 +194,17 @@ Follow [connecting-agents.md](connecting-agents.md#connect-a-computer-to-a-site)
 ## Sign-in providers
 
 `OA_AUTH` is a JSON array of sign-in methods, on one line in `.env`. Each redirect provider has a callback address to
-register with it: `<app origin>/auth/<id>/callback`.
+register with it: `<app origin>/auth/oidc:<id>/callback` for OIDC providers, or `<app origin>/auth/github/callback` for
+GitHub.
 
 | Provider | Entry | Callback address to register |
 | --- | --- | --- |
 | Owner key | `{"kind":"owner-key"}` | none |
-| Google (OIDC) | `{"kind":"oidc","id":"google","name":"Google","issuer":"https://accounts.google.com","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/google/callback` |
+| Google (OIDC) | `{"kind":"oidc","id":"google","name":"Google","issuer":"https://accounts.google.com","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/oidc:google/callback` |
 | GitHub (an **OAuth app**, not a GitHub App) | `{"kind":"github","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/github/callback` |
-| Any OIDC (Okta, Keycloak, Authentik, Microsoft Entra) | `{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff","clientId":"…","clientSecret":"…","scopes":["openid","email","profile","groups"]}` | `https://artifacts.example.com/auth/sso/callback` |
+| Any OIDC (Okta, Keycloak, Authentik, Microsoft Entra) | `{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff","clientId":"…","clientSecret":"…","scopes":["openid","email","profile","groups"]}` | `https://artifacts.example.com/auth/oidc:sso/callback` |
 
-- `id` is lower-case letters, digits, `-` and `_`; it is the part of the callback address after `/auth/`.
+- `id` is lower-case letters, digits, `-` and `_`; for OIDC it sits after `/auth/oidc:` in the callback address.
 - An OIDC `issuer` must be https. An email counts only when the provider says it is verified; groups come from the
   `groups` claim. GitHub asks for `read:user user:email`.
 - Keep `{"kind":"owner-key"}` in the list until another admin can sign in.

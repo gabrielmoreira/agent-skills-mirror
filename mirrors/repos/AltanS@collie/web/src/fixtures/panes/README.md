@@ -2702,8 +2702,17 @@ account offered.
 | Fixture | State / what's in it |
 |---|---|
 | `codex--v0162-idle.txt` | Codex 0.162.1 start screen and an empty input box (`›`), footer `GPT-6-Luna low · <cwd>` and the `← for agents · ? for shortcuts` hint row |
-| `codex--v0162-picker-model.txt` | `/model` picker, title `Select Model and Effort`, eight numbered rows, `› ` on the current one, footer `enter select · esc back`. The corpus had no 0.16x picker |
-| `codex--v0162-picker-permissions.txt` | `/permissions` picker, title `Update Model Permissions`, four numbered rows (`Ask for approval`, `Approve for me`, `Full Access`, `Read Only`), `› ` on the first |
+| `codex--v0162-picker-model.txt` | `/model` picker, title `Select Model and Effort`, eight numbered rows, `› ` on the current one, footer `enter select · esc back`. The corpus had no 0.16x picker. Lifts as a pointed list (`codex/picker.ts`): one option per row, the walk then Enter, never a digit, and `Back` sends Escape |
+| `codex--v0162-picker-model-moved.txt` | **Derived**, not captured: the capture above with `›` and the reverse video moved one row down, onto `5. GPT-5.6-Sol`; `(current)` stays on row 4. Its walk pair |
+| `codex--v0162-picker-permissions.txt` | `/permissions` picker, title `Update Model Permissions`, four numbered rows (`Ask for approval`, `Approve for me`, `Full Access`, `Read Only`), `› ` on the first. Three descriptions wrap onto rows indented to the description column; they belong to their row and are never options. Lifts as a pointed list (`codex/picker.ts`) |
+| `codex--v0162-picker-permissions-moved.txt` | **Derived**, not captured: the capture above with `›` and the reverse video moved from row 1 (and its two wrapped rows) onto `2. Approve for me`. Its walk pair |
+| `codex--v0172-picker-model-top.txt` | Codex 0.172.0 `/model` picker (2026-11-30), the top of an 11-model list drawn as a window of 8: title (indented two spaces), two blank rows, `1.` to `8.` (`› ` on `7. GPT-6-Luna (current)`), a row that holds only `↓` right above the footer. Only the picker rows are kept: the start banner and the blank screen above the title are cut away, so no Codex name is on it. Lifts as a pointed list (`codex/picker.ts`), eight options plus `Back` |
+| `codex--v0172-picker-model-scrolled.txt` | The same list, pointer on `9. GPT-5.6-Terra`: title, one blank row, a row that holds only `↑`, the window `2.` to `9.`, the `↓` row, footer. Same cut as above |
+| `codex--v0172-picker-model-unnumbered.txt` | The same list, pointer on row 10 (`GPT-5.6-Luna`): window `3.` to `9.` and one row with no number (the number column is blank, the label one column right of a numbered label), `↑` above, `↓` below. Codex prints numbers up to 9 only. Same cut as above |
+| `codex--v0172-picker-model-end.txt` | The same list, pointer on the last row (`GPT-5.5`, unnumbered): `↑`, window `4.` to `9.` and two unnumbered rows, then a blank row instead of `↓`, then the footer. One more Down on the last row wraps to row 1 (captured, not kept). Same cut as above |
+| `codex--v0172-picker-permissions.txt` | `/permissions` picker on 0.172.0: title, two blank rows, four numbered rows (`› ` on `1. Ask for approval (current)`), a blank row, the footer. The `(current)` mark is part of the label. Same cut as above |
+| `codex--v0172-picker-effort.txt` | Codex 0.172.0 reasoning-effort list (2026-11-30), the second list after Enter on a model in `/model`: title `Select Reasoning Level for GPT-6-Luna` (indented two spaces), two blank rows, five numbered rows (`1. Low` to `5. More reasoning…`, `› ` on `2. Medium (default) (current)`), a blank row, the footer `enter default · s session · esc back`. Only the picker rows are kept, as for the 0.172.0 `/model` fixtures. Lifts as a pointed list (`codex/picker.ts`), five options plus `Back` |
+| `codex--v0172-picker-effort-moved.txt` | The same list with the pointer one row down, on `3. High`; `(current)` stays on row 2. Captured (one Down), not derived. Its walk pair |
 | `codex--v0162-resume-search.txt` | `/resume` list with the `Type to search` field, the filter row and the two-row key hint |
 | `claude--v2301-idle.txt` | Claude Code 2.1.301 fresh idle box: placeholder `Try "..."`, one footer row with the mode text and `◐ medium · /effort` on its right |
 | `claude--v2301-hold-subagent.txt` | A background subagent has a permission request pending (a PermissionRequest hook is holding it) and the main screen shows NO dialog: a free-looking box with a suggestion, `Waiting for 1 background agent to finish`, and the agents panel |
@@ -3924,8 +3933,8 @@ pty; after the viewer leaves the core puts the terminal back to 200 x 120. Claud
 `--permission-mode default` and a scratch `CLAUDE_CONFIG_DIR`; pi and omp called a local fake model (no
 spend). pi carries its stock `examples/extensions/question.ts`. Drafts were typed through the bridge's
 reply route (`submit: false`, the core's framed attach), the two paragraphs with `ctrl+j` between.
-Privacy: the user name in the lab paths became `alice` (same length), and omp's `…n/.cache` the
-matching `…e/.cache`; no other private text was on screen. The lab is
+Privacy: the user name in the lab paths became `alice` (same length), and omp's clipped copy of it
+before `/.cache` the matching `…e/.cache`; no other private text was on screen. The lab is
 `experiments/herdr-core-coverage/lab/` in the workspace, the findings `04-live-lab.md` there.
 
 | Fixture | State | Reads as (current reader) |
@@ -4335,3 +4344,21 @@ the form's labels are the lab's own neutral text; the folder in the statusline i
 | `omp--v19-0-0-ask-review-empty--w120.txt` | `dialog` | The review page with no answer: `○ Pick a colour`, `Red   Green   Blue`, `❯ Submit`. Enter there sends no answer: the card with Escape |
 | `omp--v19-0-0-ask-multi--w120.txt` | `dialog` | `Ask · 0 of 3 answered`: a radio question open, a checkbox question and another radio question folded. The card with Escape |
 | `omp--v19-0-0-ask-answered--w80.txt` | `idle` | After Submit: the box collapsed to `✔ Pear`, the agent's reply, the idle composer. No card |
+
+## omp 19.1.1 Ask form, answered (issue 866, a live lab on 2026-11-30, 120 columns)
+
+`tmux capture-pane -e` of a scratch omp 19.1.1 in a scratch tmux, one read after each key, cut to the rows
+from the prompt down. The prompt and the labels are the lab's own; the folder in the statusline is neutral.
+On a one-field form Enter on an option submits it (`omp/ASK_NOTES.md`, "omp 19.1.1"). Some captures hold
+earlier answers of the same question above the form, from the lab's retries.
+
+| Fixture | State | What it shows |
+| --- | --- | --- |
+| `omp--v19-1-1-ask-default--w120.txt` | `dialog` | `Which colour?`: Red, Green, Blue, `Other: type your own`, the pointer and `◉` (the model's `checked` default) on Red. The question card |
+| `omp--v19-1-1-ask-default-moved--w120.txt` | `dialog` | The same after one Down: the pointer on Green, `◉` still on Red. The walk pair |
+| `omp--v19-1-1-ask-answered--w120.txt` | `running` | Enter on Green: the box collapsed to `✔ Green` at once, no review page; the turn retries under it. No card; the echo `Green` |
+| `omp--v19-1-1-ask-nodefault--w120.txt` | `dialog` | The same question with no default: the pointer on Red, no `◉`, two collapsed answers above. The question card |
+| `omp--v19-1-1-ask-nodefault-moved--w120.txt` | `dialog` | The same after one Down: the pointer on Green. The walk pair |
+| `omp--v19-1-1-ask-nodefault-answered--w120.txt` | `running` | Enter on Green: the newest box collapsed to `✔ Green`, under `✔ Green` and `✔ Red`. No card; the echo `Green` |
+| `omp--v19-1-1-ask-review--w120.txt` | `dialog` | Down past `Other`: the review page, `✓ Which colour?`, `✓ Red   Green   Blue`, `❯ Submit`. The review card |
+| `omp--v19-1-1-ask-review-up--w120.txt` | `dialog` | Up from the review page: the question again, the pointer on `Other` (`Other:  type your own`). No card; the Surface reads it `unreadable` |

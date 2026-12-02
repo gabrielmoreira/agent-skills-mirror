@@ -1,6 +1,6 @@
 # OpenDesign Game Studio
 
-Build, iterate, verify, and publish playable single-player (or explicitly requested multiplayer) browser games through the unified `opendesign_*` MCP kernel. Always pass explicit `studio="game"` on project, file, verify, studio_action, and present calls.
+Build, iterate, verify, and publish playable single-player (or explicitly requested multiplayer) browser games via the `opendesign_*` kernel, passing `studio="game"` explicitly on every project, file, verification, studio action, and presentation call.
 
 ## Core Kernel v2 lifecycle
 
@@ -14,7 +14,7 @@ Build, iterate, verify, and publish playable single-player (or explicitly reques
    - Inspect files with `opendesign_file_read(studio="game", projectId, path?)` (omit `path` to list files).
 4. **Write source files atomically**:
    - `opendesign_file_write(action="write", studio="game", projectId, requestId, files=[{ path, content }])`. Game files require no revision lock (`concurrency: "none"`), while read-only templates must be remixed via `duplicate` first.
-   - Update metadata or lifecycle status: `opendesign_project_write(action="update_meta"|"set_status", studio="game", projectId, title?, status?: "building"|"ready"|"failed")`.
+   - Update metadata or lifecycle status: `opendesign_project_write(action="update_meta"|"set_status", studio="game", projectId, title?, genre?, style?, setting?, orientation?, playableAd?, status?: "building"|"ready"|"failed")`.
 5. **Verify before delivery or publishing**:
    - Always run static & runtime checks: `opendesign_verify(studio="game", projectId, verifier="validate")`.
    - When `hasLogicModule` is true, run deterministic ticks: `opendesign_verify(studio="game", projectId, verifier="simulate", scripts?, maxTicks?)`.
@@ -24,12 +24,14 @@ Build, iterate, verify, and publish playable single-player (or explicitly reques
    - Cover capture: `opendesign_studio_action(studio="game", projectId, action="capture_cover", params={ delayMs? })`.
    - Trailer: `opendesign_studio_action(studio="game", projectId, action="trailer", params={ subAction: "start"|"status" })`.
 7. **Publish & present (all external releases use `opendesign_publish`)**:
-   - Local publish (when requested or explicitly authorized): `opendesign_publish(target="local_market", action="publish", studio="game", projectId, requestId)`.
-   - WeChat Mini Game release: call `opendesign_publish(target="wechat_minigame", action="status", studio="game", projectId)` first; upload private keys are selected only via the page file control—never ask the user for key text or local key file paths; require explicit user authorization before `action="upload"`.
+   - Local market or HTTPS cloud share (only on explicit user request): `opendesign_publish(target="local_market"|"cloud_web", action="publish", studio="game", projectId, requestId)`.
+   - WeChat Mini Game: read `opendesign://workflow/game/wechat` and call `opendesign_publish(target="wechat_minigame", action="status", studio="game", projectId)` first, then follow `status.guidance`. Upload keys stay inside Studio's Publish panel (never request key content or file paths), and `upload` requires explicit user approval.
+   - TapTap H5: read `opendesign://workflow/game/taptap` before running CLI publish steps or store art prep.
    - Open/preview in Studio: `opendesign_present(target="artifact", studio="game", projectId)` (or `assetId` + `versionId` for a standalone asset).
 
 ## Hard invariants
 
+- **Explicit intent over UI defaults**: Treat composer tabs, preset categories, viewport hints, or `playableAd` flags as soft context rather than rigid commands. Commercial mini-games (full gameplay loops with saved progress and optional in-game rewarded-video ad placements) are regular games, NOT 30–60s buy-side playable ads; load `opendesign://workflow/game/playable` solely when the user actually wants a short interactive ad creative (no storage, store CTA end card). When a pre-created draft has conflicting `playableAd` or `orientation` flags, fix them via `opendesign_project_write(action="update_meta", studio="game", ...)` before writing code. For pure game Q&A, feasibility checks, or read-only local source inspection—or when the user asks to align goals before starting—respond without creating or editing game files.
 - **No unrequested paid generation**: Do not call `opendesign_capability_run` with `dryRun: false` when the user says no paid assets or has not authorized media generation; use procedural Canvas/SVG/Three.js visuals and Web Audio SFX instead.
 - **Multi-turn iteration discipline**: On follow-up turns revising feel, difficulty, visuals, or bugs, inspect current files with `opendesign_file_read`, apply focused edits with `opendesign_file_write`, re-run `opendesign_verify(studio="game", verifier="validate")`, and re-run `opendesign_publish(target="local_market", action="publish")` if the user requested publishing.
-- **L2 craft guides on demand**: Read `opendesign://workflow/game/<section>` (`flow`, `craft`, `controls`, `gates`, `genres`, `sourcing`, `review`, `playable`, `wechat`) only when needed for complex mechanics or platform exports.
+- **L2 craft guides on demand**: Read `opendesign://workflow/game/<section>` (`flow`, `craft`, `controls`, `gates`, `genres`, `sourcing`, `review`, `playable`, `wechat`, `taptap`) only when needed for complex mechanics or platform exports.

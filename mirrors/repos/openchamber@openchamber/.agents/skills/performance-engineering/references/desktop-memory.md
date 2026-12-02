@@ -86,6 +86,7 @@ List layers with `LayerTree.enable` and `LayerTree.compositingReasons`; the laye
 - A scale stand for the main process: seed a home with `scripts/perf/seed-session-list.mjs`, launch the packaged build on it once for a few minutes so message search finishes its first index, and copy that home as the seed for every launch. Without the index each launch backfills every session, which is a first-launch cost, not the daily one. Keep the Electron user data directory between launches of one build, or every launch runs without its compile cache.
 - A workload of real clicks on sidebar rows (`Input.dispatchMouseEvent`) exercises session switching. For an agent turn, create a session on a cheap model with the `plan` agent through the managed OpenCode (`POST /api/session`, then `/api/session/:id/prompt`), open it in the window, and wait for the `idle` message.
 - When matching processes with `ps`, anchor on the executable path at the start of the command: a shell whose command line quotes the app's path matches a loose pattern and reads as a 2 MB process.
+- In a Node server-only comparison, set skip-start with an explicit loopback fixture `OPENCODE_PORT`. Run every launch in its own process group, track detached children by a unique run marker, and verify the process table is clean before the next launch. A stray OpenCode process can change memory pressure and invalidate the series.
 - Startup allocations of the main process: launch with `--inspect-brk=127.0.0.1:9229`, start `HeapProfiler.startSampling` with both `includeObjectsCollectedBy*GC` flags, then `Runtime.runIfWaitingForDebugger`.
 
 ## Reference figures
@@ -141,3 +142,31 @@ The main process alone, measured later in November 2026 on packaged builds in an
 | Message search worker without zod | 3.2 MB of worker heap |
 | No source map support inside the asar | about 1 MB of heap and 1 MB of `malloc` |
 
+### Desktop server bundling, second round
+
+Six interleaved launches of the packaged ARM64 app on an M5 Mac, two per
+variant, with 5,652 synthetic sessions and a warm search index. Each launch
+settled for 60 seconds, ran the same 20-tool fixture turn, then settled for
+120 seconds. The table contains main-process medians.
+
+| Metric | Original | Compaction only | Split bundles and compaction |
+|---|---:|---:|---:|
+| Peak startup footprint (MiB) | 290.4 | 275.4 | 250.5 |
+| Footprint at 60 seconds (MiB) | 136.2 | 141.1 | 128.6 |
+| Footprint after the turn, 120 seconds and GC (MiB) | 133.3 | 131.7 | 124.2 |
+| RSS after the turn, 120 seconds and GC (MiB) | 345.1 | 343.0 | 331.5 |
+| Startup CPU to OpenCode readiness (ms) | 1,361 | 1,446 | 1,376 |
+
+Both split launches had a lower startup peak than either original launch
+(247.7 to 253.2 vs. 287.2 to 293.7 MiB). The startup CPU gain seen in Node
+did not carry over to the packaged app. In the Node heap snapshots, split
+bundles and compaction cut the total loaded script count from 1,528 to 802
+and the server's own count from 815 to 124.
+
+One large bundle lost on process memory in the clean Linux Node runs: median
+peak RSS rose from 220.0 to 237.4 MiB despite a smaller JS heap. The ASCII-only
+monolith brought the peak back to 228.7 MiB, still above baseline. For split
+bundles, a separate printer-only experiment left 68 non-ASCII characters in
+the main chunk, mostly in regex literals, so it remained wide. The shipped
+build keeps modules with observable non-ASCII regex or tagged-template text
+out of the large chunks and uses the ASCII printer on the rest.

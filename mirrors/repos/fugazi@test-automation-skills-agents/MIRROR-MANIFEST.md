@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `fugazi/test-automation-skills-agents` — 26 default patterns, 5 followed patterns, 155 file(s) materialized.
+Mirror of `fugazi/test-automation-skills-agents` — 26 default patterns, 5 followed patterns, 156 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `fugazi/test-automation-skills-agents` — 26 default patterns, 5 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 155 |
+| Files         | 156 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -159,65 +159,66 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 94 | ✓ | [`skills/playwright-regression-testing/references/regression-selection.md`](skills/playwright-regression-testing/references/regression-selection.md) |
 | 95 | ✓ | [`skills/playwright-regression-testing/references/regression-strategy.md`](skills/playwright-regression-testing/references/regression-strategy.md) |
 | 96 | ✓ | [`skills/playwright-regression-testing/SKILL.md`](skills/playwright-regression-testing/SKILL.md) |
-| 97 | ✓ | [`skills/qa-investigation/LICENSE.txt`](skills/qa-investigation/LICENSE.txt) |
-| 98 | ✓ | [`skills/qa-investigation/references/examples.md`](skills/qa-investigation/references/examples.md) |
-| 99 | ✓ | [`skills/qa-investigation/references/flow.md`](skills/qa-investigation/references/flow.md) |
-| 100 | ✓ | [`skills/qa-investigation/references/templates.md`](skills/qa-investigation/references/templates.md) |
-| 101 | ✓ | [`skills/qa-investigation/SKILL.md`](skills/qa-investigation/SKILL.md) |
-| 102 | ✓ | [`skills/qa-manual-istqb/LICENSE.txt`](skills/qa-manual-istqb/LICENSE.txt) |
-| 103 | ✓ | [`skills/qa-manual-istqb/references/automation-playwright-best-practices.md`](skills/qa-manual-istqb/references/automation-playwright-best-practices.md) |
-| 104 | ✓ | [`skills/qa-manual-istqb/references/bug-report-quality.md`](skills/qa-manual-istqb/references/bug-report-quality.md) |
-| 105 | ✓ | [`skills/qa-manual-istqb/references/defect-lifecycle.md`](skills/qa-manual-istqb/references/defect-lifecycle.md) |
-| 106 | ✓ | [`skills/qa-manual-istqb/references/experience-based-techniques.md`](skills/qa-manual-istqb/references/experience-based-techniques.md) |
-| 107 | ✓ | [`skills/qa-manual-istqb/references/istqb-glossary.md`](skills/qa-manual-istqb/references/istqb-glossary.md) |
-| 108 | ✓ | [`skills/qa-manual-istqb/references/regression-suite-strategy.md`](skills/qa-manual-istqb/references/regression-suite-strategy.md) |
-| 109 | ✓ | [`skills/qa-manual-istqb/references/risk-based-testing.md`](skills/qa-manual-istqb/references/risk-based-testing.md) |
-| 110 | ✓ | [`skills/qa-manual-istqb/references/static-testing.md`](skills/qa-manual-istqb/references/static-testing.md) |
-| 111 | ✓ | [`skills/qa-manual-istqb/references/test-design-techniques.md`](skills/qa-manual-istqb/references/test-design-techniques.md) |
-| 112 | ✓ | [`skills/qa-manual-istqb/references/test-estimation.md`](skills/qa-manual-istqb/references/test-estimation.md) |
-| 113 | ✓ | [`skills/qa-manual-istqb/references/test-levels-types.md`](skills/qa-manual-istqb/references/test-levels-types.md) |
-| 114 | ✓ | [`skills/qa-manual-istqb/references/test-monitoring-metrics.md`](skills/qa-manual-istqb/references/test-monitoring-metrics.md) |
-| 115 | ✓ | [`skills/qa-manual-istqb/references/test-process-and-deliverables.md`](skills/qa-manual-istqb/references/test-process-and-deliverables.md) |
-| 116 | ✓ | [`skills/qa-manual-istqb/scripts/qa_artifacts.mjs`](skills/qa-manual-istqb/scripts/qa_artifacts.mjs) |
-| 117 | ✓ | [`skills/qa-manual-istqb/SKILL.md`](skills/qa-manual-istqb/SKILL.md) |
-| 118 | ✓ | [`skills/qa-manual-istqb/templates/bug-log.csv`](skills/qa-manual-istqb/templates/bug-log.csv) |
-| 119 | ✓ | [`skills/qa-manual-istqb/templates/bug-report.md`](skills/qa-manual-istqb/templates/bug-report.md) |
-| 120 | ✓ | [`skills/qa-manual-istqb/templates/exploratory-charter.md`](skills/qa-manual-istqb/templates/exploratory-charter.md) |
-| 121 | ✓ | [`skills/qa-manual-istqb/templates/playwright-spec.ts`](skills/qa-manual-istqb/templates/playwright-spec.ts) |
-| 122 | ✓ | [`skills/qa-manual-istqb/templates/regression-suite.md`](skills/qa-manual-istqb/templates/regression-suite.md) |
-| 123 | ✓ | [`skills/qa-manual-istqb/templates/risk-assessment-matrix.md`](skills/qa-manual-istqb/templates/risk-assessment-matrix.md) |
-| 124 | ✓ | [`skills/qa-manual-istqb/templates/test-cases.csv`](skills/qa-manual-istqb/templates/test-cases.csv) |
-| 125 | ✓ | [`skills/qa-manual-istqb/templates/test-conditions.md`](skills/qa-manual-istqb/templates/test-conditions.md) |
-| 126 | ✓ | [`skills/qa-manual-istqb/templates/test-environment-checklist.md`](skills/qa-manual-istqb/templates/test-environment-checklist.md) |
-| 127 | ✓ | [`skills/qa-manual-istqb/templates/test-plan.md`](skills/qa-manual-istqb/templates/test-plan.md) |
-| 128 | ✓ | [`skills/qa-manual-istqb/templates/test-summary-report.md`](skills/qa-manual-istqb/templates/test-summary-report.md) |
-| 129 | ✓ | [`skills/qa-manual-istqb/templates/traceability-matrix.csv`](skills/qa-manual-istqb/templates/traceability-matrix.csv) |
-| 130 | ✓ | [`skills/webapp-selenium-testing/LICENSE.txt`](skills/webapp-selenium-testing/LICENSE.txt) |
-| 131 | ✓ | [`skills/webapp-selenium-testing/references/file-map-template.md`](skills/webapp-selenium-testing/references/file-map-template.md) |
-| 132 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-debugging.md`](skills/webapp-selenium-testing/references/locator-strategies-debugging.md) |
-| 133 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-hierarchy.md`](skills/webapp-selenium-testing/references/locator-strategies-hierarchy.md) |
-| 134 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-patterns.md`](skills/webapp-selenium-testing/references/locator-strategies-patterns.md) |
-| 135 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-quick-reference.md`](skills/webapp-selenium-testing/references/locator-strategies-quick-reference.md) |
-| 136 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-selectors.md`](skills/webapp-selenium-testing/references/locator-strategies-selectors.md) |
-| 137 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-base-page.md`](skills/webapp-selenium-testing/references/page-object-model-base-page.md) |
-| 138 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-basics.md`](skills/webapp-selenium-testing/references/page-object-model-basics.md) |
-| 139 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-best-practices.md`](skills/webapp-selenium-testing/references/page-object-model-best-practices.md) |
-| 140 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-components.md`](skills/webapp-selenium-testing/references/page-object-model-components.md) |
-| 141 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-pages.md`](skills/webapp-selenium-testing/references/page-object-model-pages.md) |
-| 142 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-patterns.md`](skills/webapp-selenium-testing/references/page-object-model-patterns.md) |
-| 143 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-advanced.md`](skills/webapp-selenium-testing/references/wait-strategies-advanced.md) |
-| 144 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-basics.md`](skills/webapp-selenium-testing/references/wait-strategies-basics.md) |
-| 145 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-best-practices.md`](skills/webapp-selenium-testing/references/wait-strategies-best-practices.md) |
-| 146 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-custom-waits.md`](skills/webapp-selenium-testing/references/wait-strategies-custom-waits.md) |
-| 147 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-expected-conditions.md`](skills/webapp-selenium-testing/references/wait-strategies-expected-conditions.md) |
-| 148 | ✓ | [`skills/webapp-selenium-testing/scripts/pom-template.xml`](skills/webapp-selenium-testing/scripts/pom-template.xml) |
-| 149 | ✓ | [`skills/webapp-selenium-testing/scripts/setup-maven-project.ps1`](skills/webapp-selenium-testing/scripts/setup-maven-project.ps1) |
-| 150 | ✓ | [`skills/webapp-selenium-testing/SKILL.md`](skills/webapp-selenium-testing/SKILL.md) |
-| 151 | → | [`docs/getting-started.md`](docs/getting-started.md) |
-| 152 | → | [`docs/references/authoring-agents.md`](docs/references/authoring-agents.md) |
-| 153 | → | [`docs/references/authoring-skills.md`](docs/references/authoring-skills.md) |
-| 154 | → | [`docs/skill-anatomy.md`](docs/skill-anatomy.md) |
-| 155 | → | [`references/testing-anti-patterns.md`](references/testing-anti-patterns.md) |
+| 97 | ✓ | [`skills/qa-functional-testing/SKILL.md`](skills/qa-functional-testing/SKILL.md) |
+| 98 | ✓ | [`skills/qa-investigation/LICENSE.txt`](skills/qa-investigation/LICENSE.txt) |
+| 99 | ✓ | [`skills/qa-investigation/references/examples.md`](skills/qa-investigation/references/examples.md) |
+| 100 | ✓ | [`skills/qa-investigation/references/flow.md`](skills/qa-investigation/references/flow.md) |
+| 101 | ✓ | [`skills/qa-investigation/references/templates.md`](skills/qa-investigation/references/templates.md) |
+| 102 | ✓ | [`skills/qa-investigation/SKILL.md`](skills/qa-investigation/SKILL.md) |
+| 103 | ✓ | [`skills/qa-manual-istqb/LICENSE.txt`](skills/qa-manual-istqb/LICENSE.txt) |
+| 104 | ✓ | [`skills/qa-manual-istqb/references/automation-playwright-best-practices.md`](skills/qa-manual-istqb/references/automation-playwright-best-practices.md) |
+| 105 | ✓ | [`skills/qa-manual-istqb/references/bug-report-quality.md`](skills/qa-manual-istqb/references/bug-report-quality.md) |
+| 106 | ✓ | [`skills/qa-manual-istqb/references/defect-lifecycle.md`](skills/qa-manual-istqb/references/defect-lifecycle.md) |
+| 107 | ✓ | [`skills/qa-manual-istqb/references/experience-based-techniques.md`](skills/qa-manual-istqb/references/experience-based-techniques.md) |
+| 108 | ✓ | [`skills/qa-manual-istqb/references/istqb-glossary.md`](skills/qa-manual-istqb/references/istqb-glossary.md) |
+| 109 | ✓ | [`skills/qa-manual-istqb/references/regression-suite-strategy.md`](skills/qa-manual-istqb/references/regression-suite-strategy.md) |
+| 110 | ✓ | [`skills/qa-manual-istqb/references/risk-based-testing.md`](skills/qa-manual-istqb/references/risk-based-testing.md) |
+| 111 | ✓ | [`skills/qa-manual-istqb/references/static-testing.md`](skills/qa-manual-istqb/references/static-testing.md) |
+| 112 | ✓ | [`skills/qa-manual-istqb/references/test-design-techniques.md`](skills/qa-manual-istqb/references/test-design-techniques.md) |
+| 113 | ✓ | [`skills/qa-manual-istqb/references/test-estimation.md`](skills/qa-manual-istqb/references/test-estimation.md) |
+| 114 | ✓ | [`skills/qa-manual-istqb/references/test-levels-types.md`](skills/qa-manual-istqb/references/test-levels-types.md) |
+| 115 | ✓ | [`skills/qa-manual-istqb/references/test-monitoring-metrics.md`](skills/qa-manual-istqb/references/test-monitoring-metrics.md) |
+| 116 | ✓ | [`skills/qa-manual-istqb/references/test-process-and-deliverables.md`](skills/qa-manual-istqb/references/test-process-and-deliverables.md) |
+| 117 | ✓ | [`skills/qa-manual-istqb/scripts/qa_artifacts.mjs`](skills/qa-manual-istqb/scripts/qa_artifacts.mjs) |
+| 118 | ✓ | [`skills/qa-manual-istqb/SKILL.md`](skills/qa-manual-istqb/SKILL.md) |
+| 119 | ✓ | [`skills/qa-manual-istqb/templates/bug-log.csv`](skills/qa-manual-istqb/templates/bug-log.csv) |
+| 120 | ✓ | [`skills/qa-manual-istqb/templates/bug-report.md`](skills/qa-manual-istqb/templates/bug-report.md) |
+| 121 | ✓ | [`skills/qa-manual-istqb/templates/exploratory-charter.md`](skills/qa-manual-istqb/templates/exploratory-charter.md) |
+| 122 | ✓ | [`skills/qa-manual-istqb/templates/playwright-spec.ts`](skills/qa-manual-istqb/templates/playwright-spec.ts) |
+| 123 | ✓ | [`skills/qa-manual-istqb/templates/regression-suite.md`](skills/qa-manual-istqb/templates/regression-suite.md) |
+| 124 | ✓ | [`skills/qa-manual-istqb/templates/risk-assessment-matrix.md`](skills/qa-manual-istqb/templates/risk-assessment-matrix.md) |
+| 125 | ✓ | [`skills/qa-manual-istqb/templates/test-cases.csv`](skills/qa-manual-istqb/templates/test-cases.csv) |
+| 126 | ✓ | [`skills/qa-manual-istqb/templates/test-conditions.md`](skills/qa-manual-istqb/templates/test-conditions.md) |
+| 127 | ✓ | [`skills/qa-manual-istqb/templates/test-environment-checklist.md`](skills/qa-manual-istqb/templates/test-environment-checklist.md) |
+| 128 | ✓ | [`skills/qa-manual-istqb/templates/test-plan.md`](skills/qa-manual-istqb/templates/test-plan.md) |
+| 129 | ✓ | [`skills/qa-manual-istqb/templates/test-summary-report.md`](skills/qa-manual-istqb/templates/test-summary-report.md) |
+| 130 | ✓ | [`skills/qa-manual-istqb/templates/traceability-matrix.csv`](skills/qa-manual-istqb/templates/traceability-matrix.csv) |
+| 131 | ✓ | [`skills/webapp-selenium-testing/LICENSE.txt`](skills/webapp-selenium-testing/LICENSE.txt) |
+| 132 | ✓ | [`skills/webapp-selenium-testing/references/file-map-template.md`](skills/webapp-selenium-testing/references/file-map-template.md) |
+| 133 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-debugging.md`](skills/webapp-selenium-testing/references/locator-strategies-debugging.md) |
+| 134 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-hierarchy.md`](skills/webapp-selenium-testing/references/locator-strategies-hierarchy.md) |
+| 135 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-patterns.md`](skills/webapp-selenium-testing/references/locator-strategies-patterns.md) |
+| 136 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-quick-reference.md`](skills/webapp-selenium-testing/references/locator-strategies-quick-reference.md) |
+| 137 | ✓ | [`skills/webapp-selenium-testing/references/locator-strategies-selectors.md`](skills/webapp-selenium-testing/references/locator-strategies-selectors.md) |
+| 138 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-base-page.md`](skills/webapp-selenium-testing/references/page-object-model-base-page.md) |
+| 139 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-basics.md`](skills/webapp-selenium-testing/references/page-object-model-basics.md) |
+| 140 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-best-practices.md`](skills/webapp-selenium-testing/references/page-object-model-best-practices.md) |
+| 141 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-components.md`](skills/webapp-selenium-testing/references/page-object-model-components.md) |
+| 142 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-pages.md`](skills/webapp-selenium-testing/references/page-object-model-pages.md) |
+| 143 | ✓ | [`skills/webapp-selenium-testing/references/page-object-model-patterns.md`](skills/webapp-selenium-testing/references/page-object-model-patterns.md) |
+| 144 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-advanced.md`](skills/webapp-selenium-testing/references/wait-strategies-advanced.md) |
+| 145 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-basics.md`](skills/webapp-selenium-testing/references/wait-strategies-basics.md) |
+| 146 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-best-practices.md`](skills/webapp-selenium-testing/references/wait-strategies-best-practices.md) |
+| 147 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-custom-waits.md`](skills/webapp-selenium-testing/references/wait-strategies-custom-waits.md) |
+| 148 | ✓ | [`skills/webapp-selenium-testing/references/wait-strategies-expected-conditions.md`](skills/webapp-selenium-testing/references/wait-strategies-expected-conditions.md) |
+| 149 | ✓ | [`skills/webapp-selenium-testing/scripts/pom-template.xml`](skills/webapp-selenium-testing/scripts/pom-template.xml) |
+| 150 | ✓ | [`skills/webapp-selenium-testing/scripts/setup-maven-project.ps1`](skills/webapp-selenium-testing/scripts/setup-maven-project.ps1) |
+| 151 | ✓ | [`skills/webapp-selenium-testing/SKILL.md`](skills/webapp-selenium-testing/SKILL.md) |
+| 152 | → | [`docs/getting-started.md`](docs/getting-started.md) |
+| 153 | → | [`docs/references/authoring-agents.md`](docs/references/authoring-agents.md) |
+| 154 | → | [`docs/references/authoring-skills.md`](docs/references/authoring-skills.md) |
+| 155 | → | [`docs/skill-anatomy.md`](docs/skill-anatomy.md) |
+| 156 | → | [`references/testing-anti-patterns.md`](references/testing-anti-patterns.md) |
 
 ---
 

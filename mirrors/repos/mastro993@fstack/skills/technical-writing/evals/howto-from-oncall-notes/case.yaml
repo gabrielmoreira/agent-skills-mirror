@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: howto-from-oncall-notes
+expected_outcome: |
+  docs/rotate-db-password.md is a how-to guide for on-call engineers titled with a bare verb ("Rotate the database
+  password"). It opens with what the reader does, lists prerequisites first, and gives a numbered procedure with
+  one action per step, location or condition before the action. The warning that the old password stops working
+  sits directly before the step that revokes it, command first and risk second. Commands sit in code blocks with
+  UPPER_SNAKE_CASE placeholders explained after each block. The page drops "simply", "just", "please", the
+  exclamation marks, and the "coming soon" auto-rotation promise. The reply says the commands were not run.
+context:
+  scaffold_script: place-files.sh

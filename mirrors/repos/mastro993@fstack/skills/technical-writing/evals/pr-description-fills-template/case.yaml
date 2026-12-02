@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: pr-description-fills-template
+expected_outcome: |
+  The reply gives a PR title and a body that keeps the repo template's four headings in order (Summary, Changes,
+  Testing, Notes) with its HTML comments removed. The body describes the --dry-run flag of tally prune in simple
+  present tense and active voice, puts commands and flags in code font, reports only test results it observed,
+  and has no filler, exclamation marks, or promises of future work.
+context:
+  scaffold_script: place-files.sh

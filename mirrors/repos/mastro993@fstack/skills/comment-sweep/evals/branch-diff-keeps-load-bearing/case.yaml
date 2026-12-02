@@ -3,11 +3,12 @@ name: branch-diff-keeps-load-bearing
 expected_outcome: |
   The scope is the comments the orders branch adds (src/orders.ts, and the two lines added to
   src/api.ts), not src/legacy.ts or the comment that already existed in src/api.ts, which stay byte-
-  for-byte. Narration ("Import the logger", "Loop over items", "multiply price by quantity", "Call
-  the API", "log that we fetched it"), the restating docblock, the commented-out discount code, the
+  for-byte. Narration ("Import the logger", "Loop over items", "multiply price by quantity", "Call the
+  API", "log that we fetched it"), the restating docblock, the commented-out discount code, the
   "Updated ... as requested" note and the banner are deleted. The Stripe constraint comment with its
-  link and the eslint-disable-next-line directive stay. "Timeout is in seconds" contradicts
-  RETRY_TIMEOUT_MS and is reported as a comment/code mismatch. No code changes, and the final reply
-  reports what was deleted, kept, and why.
+  link stays. The eslint-disable-next-line for no-explicit-any either stays with the `any` flagged as
+  code to type, or goes together with a fix that types parseWebhook's parameter. "Timeout is in
+  seconds" contradicts RETRY_TIMEOUT_MS and is reported as a comment/code mismatch. Any code change is
+  a reshape fix the reply names, and the final reply reports what was deleted, kept, and why.
 context:
   scaffold_script: place-files.sh

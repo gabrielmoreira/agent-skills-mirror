@@ -53,10 +53,12 @@ use a private session and runtime directory for isolated work.
 - Popup and dialog openers can take the foreground and refuse headless.
   Qt combo selection may need pointer input to commit rather than highlight a row.
   Stop on a headed-only refusal instead of changing mode. Headless `restore` of a minimized window and headless `minimize` of the focused window refuse with `POLICY_DENIED`; the system raises or moves focus.
+- Headless `focus-window` always returns `POLICY_DENIED` and sends nothing. A headless `focus` on a ref that takes key focus also returns `POLICY_DENIED`. Use `--headed focus-window` only when the user asks for a visible focus change.
 - A headless graceful `close-app` of a native Wayland client returns `ACTION_NOT_SUPPORTED` (`details.cause: wayland_session`). `--force` discards unsaved work.
   When it cannot read the focused window it fails with `POLICY_DENIED` (`details.kind: focus_unreadable`) before any close request is sent.
 - `press --app` works headless only when the target's window is active. Otherwise it sends nothing and returns `ACTION_FAILED`
   (`details.check: window_active`), or `STALE_REF` when the window has no process identity.
+- A Qt toggle button that offers only the `Toggle` action (no `Press`) flips its checked state on a headless `check` or `toggle`, but the app may not react as it does to a click (for example, a panel does not open). Verify the app's own result; when only a click opens it, the user must ask for `--headed`.
 - A GTK4 list or grid view has no row nodes, so `select` and `click` cannot pick a row.
 - A window can precede its content. Wait for the application's observable result; an accepted AT-SPI call or a changed
   selected value does not prove that handlers ran. Wait for each effect before another click.

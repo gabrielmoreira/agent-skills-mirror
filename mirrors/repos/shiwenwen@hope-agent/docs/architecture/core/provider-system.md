@@ -157,6 +157,10 @@ Unbiased 直连模板使用 `openai-chat` 和 `https://api.unbiased.ai/v1`，复
 - Google 直连新建候选移除 2026-10-08 弃用并转向新版的 `gemini-3.7-flash` / `gemini-3.5-flash`，以及 2026-09-18 起仅限既有用户的 Gemini 2.5 三项；已有配置和网关不自动改写，替代稳定模型已在模板中。[官方变更记录](https://ai.google.dev/gemini-api/docs/changelog)
 - 新模型模板与大盘估算使用基础输入/输出价。Haiku 5.5 超过 100,000 输入令牌时为 $0.50/$2.50，Grok 4.7 超过 200K 时为 $4/$12；单组价格配置无法表达这些阶梯与缓存费，用户价格继续优先，估算不等于账单。
 
+#### 命令行初始化模板
+
+命令行初始化的 Anthropic 直连模板在 `Primary model id` 中预填 `claude-sonnet-5-5`。Anthropic 将 Claude Sonnet 4.5 及其未带日期的别名列入 2026-11-30 的退役范围。确认该步骤时，初始化通过 `add_and_activate_provider` 保存并激活用户确认的模型。用户可以在提示处输入其他型号，已有连接可在模型设置中手动迁移。[Anthropic 退役公告](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model)
+
 #### 模型目录补全
 
 `provider-setup/model-catalog.ts` 聚合全部内置模板，供新增与编辑模型时的 `ModelIdCombobox` 按模型 ID、显示名或服务商名检索。目录不发起网络探测，也不代表当前端点实际支持该模型；占位模型不进入候选。搜索优先按输入 ID 的大小写完整匹配，再做不区分大小写的模糊匹配，防止原厂与网关的大小写变体排序混淆。同一大小写敏感 ID 只有在输入模态、上下文窗口、最大输出与推理能力一致时才合并，能力不同的来源保留独立候选。
@@ -218,7 +222,7 @@ Google 官方 HTTPS 端点的精确 ID 将 `minimal` 调整为 `low`、`xhigh/ma
 
 Google 于 2026-10-13 将 `gemini-4-argon` 标为 GA。其模型页给出统一 1,048,576 输入/输出上下文与同步 65,536 最大输出；超过 65,536 的 long decode 需 Interactions API 后台执行，Hope 当前适配器不走该协议。模板只声明文本/图片，因为这是已核验的 OpenAI Chat 兼容输入；不把原生音频、视频、PDF 或服务端工具计为 Hope 已接入。官方 OpenAI 兼容层列出此模型的 `reasoning_effort` 映射，并支持 Chat Completions、流式与函数调用；仅官方 Google HTTPS 主机、443 端口及精确模型 ID 应用 `minimal → low`、`xhigh/max → high` 映射，未设置或 `none` 不发送参数并保留 Google 默认 `medium`，因此不能表示为关闭思考。
 
-模板与成本估算同步标准付费档当前输入/输出价 $2/$10 每百万令牌，官方促销截止 2026-11-30，12-01 起为 $4/$20。它不支持 Free tier 或 Google AI Pro；缓存仅隐式，费用不在标量模板价格内。当前数据可用于同期估算，不代表账单；到期前须重新核价。[GA 更新](https://ai.google.dev/gemini-api/docs/changelog)、[模型限制](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon)、[OpenAI 兼容](https://ai.google.dev/gemini-api/docs/openai)、[官方价格](https://ai.google.dev/gemini-api/docs/pricing)。
+2026-12-01 复核官方价目：Gemini 直连模板与使用大盘的内置估算表采用 Standard 付费档基础价格，输入 $4、输出 $20，单位为每百万令牌。大盘优先使用用户保存的模型单价。它不支持 Free tier 或 Google AI Pro。Google 的隐式缓存输入价为每百万令牌 $0.20，标量价格只覆盖普通输入和输出，账单按实际请求渠道及费率核对。[GA 更新](https://ai.google.dev/gemini-api/docs/changelog)、[模型限制](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon)、[OpenAI 兼容](https://ai.google.dev/gemini-api/docs/openai)、[官方价格](https://ai.google.dev/gemini-api/docs/pricing)。
 
 #### Anthropic 工作区鉴权
 

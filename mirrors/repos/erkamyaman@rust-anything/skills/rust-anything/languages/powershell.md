@@ -11,7 +11,8 @@ starts a new `pwsh` per command, no port fixes that. Needs PowerShell 7.4 or lat
 
 - **Errors**: `throw "text"` raises `System.Management.Automation.RuntimeException`, and so does
   `Err("text")`; `Err("System.ArgumentException: message")` raises that type. `diff` compares the
-  exception type and the text written to other streams, not the message.
+  exception type and the text written to other streams, not the message (both after
+  `record --messages`).
 - **Output**: every value a function does not assign or discard is output, not only what `return`
   names, and arrays unroll on the way out: no output reads as `$null`, one item as that item,
   `,@(x)` keeps the array. Port the value `$r = f ...` sees (a `Vec` for several items).

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vllm-project/vllm` — 26 default patterns, 6 followed patterns, 50 file(s) materialized.
+Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 61 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `vllm-project/vllm` — 26 default patterns, 6 followed patterns, 50 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 50 |
+| Followed pats | 5 |
+| Files         | 61 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,11 +51,10 @@ Mirror of `vllm-project/vllm` — 26 default patterns, 6 followed patterns, 50 f
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `docs/contributing/incremental_build.md`
-- `docs/contributing/model/tests.md`
+- `docs/contributing/agent-workflow.md`
+- `docs/contributing/model/basic.md`
 - `SECURITY.md`
 - `docs/usage/security.md`
-- `docs/contributing/vulnerability_management.md`
 - `docs/contributing/editing-agent-instructions.md`
 
 ## File Index
@@ -99,21 +98,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 33 | ✓ | [`.agents/skills/triton-kernel-writing/agents/openai.yaml`](.agents/skills/triton-kernel-writing/agents/openai.yaml) |
 | 34 | ✓ | [`.agents/skills/triton-kernel-writing/SKILL.md`](.agents/skills/triton-kernel-writing/SKILL.md) |
 | 35 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 36 | ✓ | [`csrc/AGENTS.md`](csrc/AGENTS.md) |
-| 37 | ✓ | [`rust/AGENTS.md`](rust/AGENTS.md) |
-| 38 | ✓ | [`rust/src/bench/AGENTS.md`](rust/src/bench/AGENTS.md) |
-| 39 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 40 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
-| 41 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
-| 42 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
-| 43 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
-| 44 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
-| 45 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
-| 46 | → | [`docs/contributing/incremental_build.md`](docs/contributing/incremental_build.md) |
-| 47 | → | [`docs/contributing/model/tests.md`](docs/contributing/model/tests.md) |
-| 48 | → | [`docs/contributing/vulnerability_management.md`](docs/contributing/vulnerability_management.md) |
-| 49 | → | [`docs/usage/security.md`](docs/usage/security.md) |
-| 50 | → | [`SECURITY.md`](SECURITY.md) |
+| 36 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 37 | ✓ | [`csrc/AGENTS.md`](csrc/AGENTS.md) |
+| 38 | ✓ | [`csrc/CLAUDE.md`](csrc/CLAUDE.md) |
+| 39 | ✓ | [`docs/contributing/incremental_build.md`](docs/contributing/incremental_build.md) |
+| 40 | ✓ | [`docs/contributing/model/registration.md`](docs/contributing/model/registration.md) |
+| 41 | ✓ | [`rust/AGENTS.md`](rust/AGENTS.md) |
+| 42 | ✓ | [`rust/CLAUDE.md`](rust/CLAUDE.md) |
+| 43 | ✓ | [`rust/src/bench/AGENTS.md`](rust/src/bench/AGENTS.md) |
+| 44 | ✓ | [`rust/src/bench/CLAUDE.md`](rust/src/bench/CLAUDE.md) |
+| 45 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 46 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
+| 47 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
+| 48 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
+| 49 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
+| 50 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
+| 51 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
+| 52 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
+| 53 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
+| 54 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
+| 55 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
+| 56 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
+| 57 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
+| 58 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
+| 59 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
+| 60 | → | [`docs/usage/security.md`](docs/usage/security.md) |
+| 61 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

@@ -1,12 +1,12 @@
 ---
 name: fast-anything
-description: Speed up a slow Python, Node.js/TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C# or R app by porting its hottest pure functions to Rust and proving each port gives the same results on real recorded calls. Use when the user wants their Python code faster, asks about hot paths or profiling, or says "rewrite the slow part in Rust".
+description: Speed up a slow Python, Node.js/TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R or PowerShell app by porting its hottest pure functions to Rust and proving each port gives the same results on real recorded calls. Use when the user wants their Python code faster, asks about hot paths or profiling, or says "rewrite the slow part in Rust".
 ---
 
 # fast-anything
 
 The `fast-anything` CLI measures, records, builds, checks and swaps. You write the Rust.
-(The same steps are MCP tools: `fast_scan`, `fast_port`, `fast_verify`, `fast_enable`, `fast_bench`, `fast_report`.)
+(The same steps are MCP tools: `fast_scan`, `fast_port`, `fast_verify`, `fast_enable`, `fast_bench`, `fast_report`; `fast_languages` and `fast_doctor` say what it speaks and what is installed.)
 
 ## Loop
 
@@ -17,7 +17,7 @@ The `fast-anything` CLI measures, records, builds, checks and swaps. You write t
    `.fast/ports/<id>/` with a stub and a `TASK.md`. Read TASK.md fully: it names the editable file and can
    contain real argument and return values from the workload. If the workload has sensitive data, record with a
    representative workload using synthetic or sanitized values.
-3. **Write the Rust** in the editable file TASK.md names (`src/lib.rs`, or `src/port.rs` for Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R; the other file is generated glue):
+3. **Write the Rust** in the editable file TASK.md names (`src/lib.rs`, or `src/port.rs` for Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R, PowerShell; the other file is generated glue):
    - Same semantics: Unicode code points (`.chars()`; JavaScript compares UTF-16 units), integer ranges, float operation order, error cases.
    - Fast: borrow, no needless allocation, ASCII fast paths, `with_capacity`.
    - Keep the function and module names. Run `cargo check` in the crate.

@@ -1724,7 +1724,10 @@ future inventory reviews do not need to re-infer their role from code.
   [kurone-kito/idd-skill#3576](https://github.com/kurone-kito/idd-skill/pull/3576)
   review).
   During a re-import, `idd-onboard --import` may restore the target's four
-  command rows in `.github/idd/config.json` after the template copy.
+  command rows in `.github/idd/config.json` after the template copy. It also
+  restores an operator-set `pre-push-validate-windows` row (#5420): the row is
+  inserted after `post-fix-validate` when the template has none, and an entry
+  that could not be written is reported in `commandRowsNotRestored`.
   Keep that file in scope with `--path-prefix .github/idd/config.json`, and
   repeat `--normalize-json-key` for only `commands.install-deps`,
   `commands.fix-validate`, `commands.pre-push-validate`, and
@@ -1883,7 +1886,10 @@ future inventory reviews do not need to re-infer their role from code.
   with the pre-import target-base value after proving the target still matches
   it and upstream still has its restoration placeholder; repeat it for the
   four command keys above (`install-deps` and the three validate-command keys)
-  and add the config path prefix to this command.
+  and add the config path prefix to this command. The optional
+  `pre-push-validate-windows` row needs no flag of its own: the import check
+  allows it only when all four flags above are present and the target holds the
+  same value as the pre-import base (#5420).
 
   ```sh
   node node_modules/@kurone-kito/idd-skill/scripts/verify-import-mirror.mjs \
@@ -12066,7 +12072,7 @@ The report's `refusal.name` uses one of these names:
 
 `scripts/claimed-push.mjs` (bin `idd-claimed-push`) pushes the claimed
 branch only after the claim, the worktree location, the B3 scope check,
-and the configured `commands.pre-push-validate` gate have passed, in that
+and the configured gate have passed (see step 4 of the gate below), in that
 order. The
 overview's [claim revalidation gate](../.github/instructions/idd-overview-core.instructions.md#claim-revalidation-gate)
 and its rule to judge a command set by its own exit status say the same
@@ -12279,11 +12285,19 @@ node scripts/claimed-push.mjs --issue <n> --claim-id <id> --agent-id <id> \
    `status.showUntrackedFiles` setting cannot hide files and a
    `diff.ignoreSubmodules` or `submodule.<name>.ignore` setting cannot hide
    a dirty submodule (next action: stage and commit, then rerun),
-   records `git rev-parse HEAD`, runs the effective
-   `commands.pre-push-validate` in the worktree through
+   records `git rev-parse HEAD`, runs the effective gate command in the
+   worktree (`commands.pre-push-validate`, or on win32 the entry described
+   below) through
    `idd-local-admission` (issue `#4525`; on Windows, where admission is
    off, in a shell directly), then requires a clean tree again (next
-   action: commit or discard what the gate changed, then rerun). A gate
+   action: commit or discard what the gate changed, then rerun). On win32 the
+   gate command is `commands.pre-push-validate-windows` when that entry in the
+   repository's own `.github/idd/config.json` is usable: a non-empty string
+   after trimming, with no upper-case double-brace placeholder token and no `replace-me:`
+   prefix. The user-global tier never supplies it, and an unusable entry falls
+   back to `commands.pre-push-validate`. A gate that exits with a failure names
+   the key that ran in its refusal, for example
+   `commands.pre-push-validate-windows exited 3`. A gate
    that exits non-zero or ends by signal refuses with the next action to
    fix the failure, commit, and rerun, except four exits of the admitted
    call, whose next action names the stderr line that decides it. Exit

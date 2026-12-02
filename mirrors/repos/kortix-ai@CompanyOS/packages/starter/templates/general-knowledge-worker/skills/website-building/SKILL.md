@@ -1,6 +1,6 @@
 ---
 name: website-building
-description: "Use for distinctive production-grade websites, landing pages, and interactive web experiences with strong design and QA discipline."
+description: "Use for distinctive production-grade websites, landing pages, and interactive web experiences with strong design and QA discipline. Not for a single HTML page shared as an artifact (an explainer, a report, a deck): that is kortix-artifacts."
 defaultProjectInstall: true
 defaultProjectInstallOrder: 80
 ---
@@ -8,6 +8,8 @@ defaultProjectInstallOrder: 80
 # Website Building
 
 Build distinctive, production-grade websites where every site looks DIFFERENT. Every choice — type, color, motion, layout — must be derived from the subject matter. Run the palette generator (`bun run shared/generate-palette.ts "keywords"`) to create a unique color scheme for each project. NEVER reuse the same palette across sites.
+
+**One page shared as an artifact is not a website project.** An explainer, a one-page report or a deck goes through `kortix-artifacts`: build it once, look once at desktop and phone width, fix once, hand it over. Skip this skill's research, palette, logo and Visual QA stages for it.
 
 **Load the `kortix-design` skill first.** It owns the design loop (brief, token plan, swap test, slop sweep, screenshot check), the craft rules and the motion rules. When a file here disagrees with it on a visual choice, `kortix-design` wins. This skill owns the scaffolds, the palette generator, preview and QA mechanics.
 

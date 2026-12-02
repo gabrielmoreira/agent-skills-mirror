@@ -313,8 +313,8 @@ OpenGame 在 [`templates/games/`](../templates/games/) 中内置了 **25 款开�
 1. **静态规范与 50-Tick 逻辑冒烟 (`openmotion_game_validate`)** —— 校验 `index.html`、资源策略与确定性核心导出，确保单帧逻辑 `< 5 ms`。
 2. **三档无头数值仿真 (`openmotion_game_simulate`)** —— 无需拉起浏览器即可自动验证：标准操作路线能达成真正胜利里程碑、弱操作路线会吃力受挫、挂机路线会在 `< 2500` tick 内正常失败。
 3. **无头 Chrome 真操作试玩 (`openmotion_game_playtest`)** —— 启动 1–4 个独立浏览器客户端执行真实键鼠/触屏脚本，核验 3C 操控手感、`390×844` 移动端适配、生成素材加载状态，以及控制台/网络零报错。
-4. **纯画布高清封面截取 (`openmotion_game_capture_cover`)** —— 在隔离的无头 Chrome 中自动截取 `1280×720` 游戏画布 PNG 到 `assets/cover.png`。
-5. **自动实机预告片 (`openmotion_game_trailer`)** —— 自动录制 3 段 5 秒 `1280×720` 实机片段，合成约 19 秒带封面与「立即游玩」尾板的可编辑视频工程并渲染为 MP4，直接用于社媒宣发。
+4. **纯画布高清封面截取 (`openmotion_game_capture_cover`)** —— 在隔离的无头 Chrome 中自动截取 `1280×720`（竖屏游戏 `720×1280`）游戏画布 PNG 到 `assets/cover.png`。
+5. **自动实机预告片 (`openmotion_game_trailer`)** —— 自动录制 3 段 5 秒 `1280×720`（竖屏游戏 `720×1280`）实机片段，合成约 19 秒带封面与「立即游玩」尾板的可编辑视频工程并渲染为 MP4，直接用于社媒宣发。
 
 <a id="publish-monetize"></a>
 
@@ -327,7 +327,7 @@ OpenGame 在 [`templates/games/`](../templates/games/) 中内置了 **25 款开�
 | **本地游玩与模板库** | 一键发布到本地 OpenGame Studio 游戏市场（`openmotion_game_publish`），支持游玩计数、收藏与一键 Remix | **TOP 100 赚钱小游戏模板专栏**，覆盖高变现玩法壳子，拿来即可复刻换皮 |
 | **一键公网分享链接** | 登录后通过 OpenDesign Cloud（`openmotion_assets_use action="web_publish"`）自动重写本地素材路径、压缩资源并生成可分享的在线游玩 URL | 自定义域名与可嵌入试玩卡片 |
 | **移动端试玩广告（9 大网络）** | 内置 **9:16 Playable Ad 模式**（`playableAd: true`），上架面板直接铺开 **9 个试玩广告网络卡片**（**MRAID**、**AppLovin**、**Google Ads**、**Unity**、**Meta**、**TikTok / Pangle**、**Mintegral**、**Moloco**、**Liftoff**）：点选网络并填商店链接即可导出合规单文件 HTML / Zip 包，自动匹配各网络 CTA 钩子与包体校验，并附 8 家主流广告网络后台直达链接（MRAID 通用规范可直接用于对应网络后台） | 多网络一键批量导出与自动素材 A/B 变体 |
-| **TapTap（官方 CLI Agent 上架）** | 在上架面板点 **TapTap** 卡片，由 Agent 接手调用官方 **`@taptap/cli`**（[指南](../skills/openmotion-game/references/taptap-h5-publish.md)）：缺 CLI 自动安装 → 发登录链接由用户本人授权 → 创建游戏 → 自动打 H5 包并预检（超过 64 MiB 自动暂停提醒压缩素材）→ 上传并绑定主包 → 自动生成并写入 512×512 图标、1920×1080 宣传图与商店资料 → 横屏游戏由 Agent 用一次无头试玩自拍 3 张实机截图（竖屏游戏请用户提供 3 张竖屏截图），并提议用用户自己的 Agent 或 OpenDesign 生图做成带卖点文案的商店截图和 16:9 宣传图。签协议、填资质与最终提审仍由用户本人确认 | 更完整的提审预检 |
+| **TapTap（官方 CLI Agent 上架）** | 在上架面板点 **TapTap** 卡片，由 Agent 接手调用官方 **`@taptap/cli`**（[指南](../skills/openmotion-game/references/taptap-h5-publish.md)）：缺 CLI 自动安装 → 发登录链接由用户本人授权 → 创建游戏 → 自动打 H5 包并预检（超过 64 MiB 自动暂停提醒压缩素材）→ 上传并绑定主包 → 自动生成并写入 512×512 图标、1920×1080 宣传图与商店资料 → 由 Agent 用一次无头试玩按游戏方向自动截取 3 张实机截图（横屏 `1280×720` / 竖屏 `720×1280`），并提议用用户自己的 Agent 或 OpenDesign 生图做成带卖点文案的商店截图和 16:9 宣传图。签协议、填资质与最终提审仍由用户本人确认 | 更完整的提审预检 |
 | **游戏平台与小游戏（8 大平台）** | 统一上架面板覆盖 **8 个游戏平台**——**微信小游戏**（3 步上架向导，支持扫码预览与上传）、**TapTap**（H5 自动打包 + 官方 CLI Agent 上架）、**小红书**、**抖音互动空间**与 **itch.io** 支持面板自动打包与预检；**抖音小游戏**与 **QQ 小游戏** 提供分步 DevTools / 后台手动上传引导；**Telegram** 通过发布 OpenDesign 在线链接并在 BotFather 绑定机器人接入；同时配套自动录制的实机 MP4 预告片 | 补齐抖音小游戏、QQ 小游戏等平台的自动打包与更深度 Agent 上架，以及 Poki / CrazyGames 等海外 Web 门户 |
 | **AI 模型游乐场** | 本地单人试玩与已有联机房间的自动入房测试 | **多模型实时游戏对战（AI Arena）**——让多个大模型在游戏里同场实时博弈 |
 
@@ -405,7 +405,7 @@ OpenGame 通过本地 stdio MCP 暴露完整的游戏开发与测试工具集（
 | `openmotion_game_validate` | 校验 `index.html`、资源规范、确定性核心导出并执行 50-tick 逻辑冒烟测试 |
 | `openmotion_game_simulate` | 无需浏览器运行三档有界确定性仿真（标准路线通关 / 弱操作受挫 / 挂机失败） |
 | `openmotion_game_playtest` | 启动隔离无头 Chrome（1–4 客户端）验证真实操控、390×844 竖屏布局及控制台无报错 |
-| `openmotion_game_capture_cover` | 直接截取纯游戏画布的 `1280×720` 高清 PNG 保存到 `assets/cover.png` |
+| `openmotion_game_capture_cover` | 直接截取纯游戏画布的 `1280×720`（竖屏 `720×1280`）高清 PNG 保存到 `assets/cover.png` |
 | `openmotion_game_trailer` | 后台录制真实玩法片段并合成导出约 19 秒可编辑 MP4 宣传预告片 |
 | `openmotion_game_set_status` | 更新游戏构建状态（`building`、`ready`、`failed`） |
 | `openmotion_game_publish` | 重新校验并将游戏发布到本地 Game Studio 市场 |

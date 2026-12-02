@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ChromeDevTools/chrome-devtools-mcp` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `ChromeDevTools/chrome-devtools-mcp` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ChromeDevTools/chrome-devtools-mcp` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,19 +63,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`skills/a11y-debugging/references/a11y-snippets.md`](skills/a11y-debugging/references/a11y-snippets.md) |
 | 4 | ✓ | [`skills/a11y-debugging/SKILL.md`](skills/a11y-debugging/SKILL.md) |
-| 5 | ✓ | [`skills/chrome-devtools-cli/references/installation.md`](skills/chrome-devtools-cli/references/installation.md) |
-| 6 | ✓ | [`skills/chrome-devtools-cli/SKILL.md`](skills/chrome-devtools-cli/SKILL.md) |
-| 7 | ✓ | [`skills/chrome-devtools/SKILL.md`](skills/chrome-devtools/SKILL.md) |
-| 8 | ✓ | [`skills/cookie-debugging/SKILL.md`](skills/cookie-debugging/SKILL.md) |
-| 9 | ✓ | [`skills/debug-optimize-lcp/references/elements-and-size.md`](skills/debug-optimize-lcp/references/elements-and-size.md) |
-| 10 | ✓ | [`skills/debug-optimize-lcp/references/lcp-breakdown.md`](skills/debug-optimize-lcp/references/lcp-breakdown.md) |
-| 11 | ✓ | [`skills/debug-optimize-lcp/references/lcp-snippets.md`](skills/debug-optimize-lcp/references/lcp-snippets.md) |
-| 12 | ✓ | [`skills/debug-optimize-lcp/references/optimization-strategies.md`](skills/debug-optimize-lcp/references/optimization-strategies.md) |
-| 13 | ✓ | [`skills/debug-optimize-lcp/SKILL.md`](skills/debug-optimize-lcp/SKILL.md) |
-| 14 | ✓ | [`skills/inspect-in-devtools/SKILL.md`](skills/inspect-in-devtools/SKILL.md) |
-| 15 | ✓ | [`skills/memory-leak-debugging/references/common-leaks.md`](skills/memory-leak-debugging/references/common-leaks.md) |
-| 16 | ✓ | [`skills/memory-leak-debugging/SKILL.md`](skills/memory-leak-debugging/SKILL.md) |
-| 17 | ✓ | [`skills/troubleshooting/SKILL.md`](skills/troubleshooting/SKILL.md) |
+| 5 | ✓ | [`skills/chrome-devtools-cli/references/debugging-and-network.md`](skills/chrome-devtools-cli/references/debugging-and-network.md) |
+| 6 | ✓ | [`skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md`](skills/chrome-devtools-cli/references/emulation-extensions-and-pwa.md) |
+| 7 | ✓ | [`skills/chrome-devtools-cli/references/installation.md`](skills/chrome-devtools-cli/references/installation.md) |
+| 8 | ✓ | [`skills/chrome-devtools-cli/references/performance-and-memory.md`](skills/chrome-devtools-cli/references/performance-and-memory.md) |
+| 9 | ✓ | [`skills/chrome-devtools-cli/SKILL.md`](skills/chrome-devtools-cli/SKILL.md) |
+| 10 | ✓ | [`skills/chrome-devtools/SKILL.md`](skills/chrome-devtools/SKILL.md) |
+| 11 | ✓ | [`skills/cookie-debugging/SKILL.md`](skills/cookie-debugging/SKILL.md) |
+| 12 | ✓ | [`skills/debug-optimize-lcp/references/elements-and-size.md`](skills/debug-optimize-lcp/references/elements-and-size.md) |
+| 13 | ✓ | [`skills/debug-optimize-lcp/references/lcp-breakdown.md`](skills/debug-optimize-lcp/references/lcp-breakdown.md) |
+| 14 | ✓ | [`skills/debug-optimize-lcp/references/lcp-snippets.md`](skills/debug-optimize-lcp/references/lcp-snippets.md) |
+| 15 | ✓ | [`skills/debug-optimize-lcp/references/optimization-strategies.md`](skills/debug-optimize-lcp/references/optimization-strategies.md) |
+| 16 | ✓ | [`skills/debug-optimize-lcp/SKILL.md`](skills/debug-optimize-lcp/SKILL.md) |
+| 17 | ✓ | [`skills/inspect-in-devtools/SKILL.md`](skills/inspect-in-devtools/SKILL.md) |
+| 18 | ✓ | [`skills/memory-leak-debugging/references/common-leaks.md`](skills/memory-leak-debugging/references/common-leaks.md) |
+| 19 | ✓ | [`skills/memory-leak-debugging/SKILL.md`](skills/memory-leak-debugging/SKILL.md) |
+| 20 | ✓ | [`skills/troubleshooting/SKILL.md`](skills/troubleshooting/SKILL.md) |
 
 ---
 

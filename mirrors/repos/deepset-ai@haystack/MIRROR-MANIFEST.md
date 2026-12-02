@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `deepset-ai/haystack` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `deepset-ai/haystack` — 26 default patterns, 0 followed patterns, 16
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 16 |
+| Followed pats | 1 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `deepset-ai/haystack` — 26 default patterns, 0 followed patterns, 16
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `.github/REJECTED_PULL_REQUESTS.md`
 
 ## File Index
 
@@ -75,6 +75,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`releasenotes/notes/CLAUDE.md`](releasenotes/notes/CLAUDE.md) |
 | 15 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
 | 16 | ✓ | [`test/CLAUDE.md`](test/CLAUDE.md) |
+| 17 | → | [`.github/REJECTED_PULL_REQUESTS.md`](.github/REJECTED_PULL_REQUESTS.md) |
 
 ---
 

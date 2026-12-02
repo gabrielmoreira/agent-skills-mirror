@@ -800,9 +800,12 @@ func (s *Server) notifySessions(n string) {
 	s.pendingNotifications[n] = nil
 	// Legacy (pre-SEP-2575) sessions receive list-changed notifications on the
 	// shared session channel without opt-in; collect them while we hold the lock.
+	// A session with no recorded version is skipped: it is a legacy session
+	// before initialize, or a 2026-07-28 request not yet handled, whose only
+	// stream may be a subscriptions/listen that did not ask for n.
 	var legacySessions []*ServerSession
 	for _, sess := range s.sessions {
-		if sess.negotiatedLegacyProtocol() {
+		if v := sess.protocolVersion(); v != "" && v < protocolVersion20260728 {
 			legacySessions = append(legacySessions, sess)
 		}
 	}
@@ -1317,14 +1320,21 @@ func (s *Server) unsubscribe(ctx context.Context, req *UnsubscribeRequest) (*emp
 // listenID removes the session's entry whichever requests made it; a valid one
 // removes only that listen's ID, and the entry with the last of them, since
 // other listens on the session may hold the URI too. The UnsubscribeHandler is
-// called either way.
+// called either way, but an ended listen is removed even if it returns an error.
 func (s *Server) endSubscription(ctx context.Context, req *UnsubscribeRequest, listenID jsonrpc.ID) (*emptyResult, error) {
 	if s.opts.UnsubscribeHandler == nil {
 		return nil, jsonrpc2.ErrMethodNotFound
 	}
 
 	if err := s.opts.UnsubscribeHandler(ctx, req); err != nil {
-		return nil, err
+		// Legacy resources/unsubscribe request client is waiting for the error.
+		// An ended modern subscriptions/listen, has no one to receive it,
+		// so log it and remove listen.
+		if !listenID.IsValid() {
+			return nil, err
+		}
+		s.opts.Logger.Debug("UnsubscribeHandler failed for ended listen",
+			"uri", req.Params.URI, "session_id", req.Session.ID(), "error", err)
 	}
 
 	s.mu.Lock()
@@ -1371,6 +1381,11 @@ func cloneListens(registry map[*ServerSession][]jsonrpc.ID) map[*ServerSession][
 	}
 	return listens
 }
+
+// unsubscribeTeardownTimeout bounds the UnsubscribeHandler call made when a
+// subscriptions/listen ends. The listen's context is already cancelled by
+// then, so the handler gets a fresh one that still carries its values.
+const unsubscribeTeardownTimeout = 5 * time.Second
 
 func (s *Server) subscriptionsListen(ctx context.Context, req *SubscriptionsListenRequest) (*SubscriptionsListenResult, error) {
 	requestID, ok := ctx.Value(idContextKey{}).(jsonrpc.ID)
@@ -1422,13 +1437,17 @@ func (s *Server) subscriptionsListen(ctx context.Context, req *SubscriptionsList
 		if err != nil {
 			return nil, err
 		}
-		defer s.endSubscription(ctx, &UnsubscribeRequest{
-			Session: req.Session,
-			Params: &UnsubscribeParams{
-				URI:  uri,
-				Meta: req.Params.GetMeta(),
-			},
-		}, requestID)
+		defer func() {
+			cleanupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), unsubscribeTeardownTimeout)
+			defer cancel()
+			s.endSubscription(cleanupCtx, &UnsubscribeRequest{
+				Session: req.Session,
+				Params: &UnsubscribeParams{
+					URI:  uri,
+					Meta: req.Params.GetMeta(),
+				},
+			}, requestID)
+		}()
 	}
 
 	ackParams := &SubscriptionsAcknowledgedParams{

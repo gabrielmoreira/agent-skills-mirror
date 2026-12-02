@@ -281,8 +281,10 @@ merge, and why not yet" in this order:
    ranked value also shows its six-point score: S is `6/6`, A is `5/6`, B is
    `4/6`, C is `3/6`, D is `2/6`, and F is `1/6`. The `Proof confidence` row
    pairs the reviewer's tier with their recorded evidence assessment. When host
-   policy waives a proof request, the comment explains the waiver below the
-   scores. The reviewer's grades still supply the rating label. When missing proof
+   policy waives a recorded request for contributor action, the score table uses
+   the recorded proof status and the rating rubric so it can omit the request.
+   The comment explains the waiver below the scores. The reviewer's grades still
+   supply the rating label. When missing proof
    blocks merge, the row only points to `Before merge`, which owns the proof
    ask. Evidence entries that only repeat the proof statement are dropped, and
    label justifications state only the label meaning. The rating scale and
@@ -332,10 +334,17 @@ notes do not create decisions or Before-merge blockers. A recorded design decisi
 cited in a maintainer-authored PR counts as accepted within its current scope.
 Stored-data changes require compatibility evidence, not human acknowledgement.
 Codex records this in `realBehaviorProof.dataModelCompatibility`; only
-`insufficient` adds the `Add data-model compatibility proof` blocker. The host
-does not classify paths or patches for config or stored-data changes. Defects,
-security concerns, missing proof, and undecided product or plugin API direction
-still block. Readiness does not itself grant merge authority.
+`insufficient` adds the `Add data-model compatibility proof` blocker. This
+checklist item also covers a D/F patch rating when the reviewer gives no
+separate repair or repeats the upgrade-proof request. In those cases it keeps
+the author follow-up on the PR. The reviewer puts the upgrade run in the
+compatibility assessment and reserves rating steps for additional repairs.
+For stored reports, the renderer recognizes the checkbox title, detail or both,
+including a trailing “before merge.” It keeps other wording because a rating
+step can include an independent repair. The host does not classify paths or
+patches for config or stored-data changes. Defects, security concerns, missing
+proof, and undecided product or plugin API direction still block. Readiness does
+not itself grant merge authority.
 
 The review prompt keeps evidence-backed implementation choices with the PR owner:
 individually source-verified oracle/snapshot/baseline exceptions for tool-owned
@@ -493,8 +502,12 @@ testing proof path, security, evidence (security concern detail, acceptance
 criteria, what was checked, likely related people tied to a verified commit;
 unverified routing candidates are not published), PR surface, review metrics
 (only when present), stored-data warnings, root-cause clusters, proof
-suggestions, labels, optional rank-up moves, a one-line rating scale, a
-one-line workflow note, and review history.
+suggestions, labels, rating guidance, a one-line rating scale, a one-line workflow
+note, and review history. The reviewer reserves rating suggestions for discretionary
+improvements, except at patch tier D/F where remediation belongs in `Before merge`.
+Stored rating steps can also mention required checks, proof, or owner decisions.
+The public heading describes their effect on the score without waiving those requirements.
+Re-reviews read both `Rating guidance` and the older `Rank-up moves` heading.
 
 The label section explicitly says `No label changes.` when the publisher supplies
 confirmed previous labels, the review is not failed, and owned-label

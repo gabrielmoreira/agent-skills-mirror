@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pulumi/agent-skills` — 26 default patterns, 2 followed patterns, 34 file(s) materialized.
+Mirror of `pulumi/agent-skills` — 26 default patterns, 2 followed patterns, 35 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pulumi/agent-skills` — 26 default patterns, 2 followed patterns, 34
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 34 |
+| Files         | 35 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -89,11 +89,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`pulumi/skills/pulumi-context-api/SKILL.md`](pulumi/skills/pulumi-context-api/SKILL.md) |
 | 28 | ✓ | [`pulumi/skills/pulumi-create-agent/SKILL.md`](pulumi/skills/pulumi-create-agent/SKILL.md) |
 | 29 | ✓ | [`pulumi/skills/pulumi-debug-failed-operation/SKILL.md`](pulumi/skills/pulumi-debug-failed-operation/SKILL.md) |
-| 30 | ✓ | [`pulumi/skills/pulumi-esc/SKILL.md`](pulumi/skills/pulumi-esc/SKILL.md) |
-| 31 | ✓ | [`pulumi/skills/pulumi-overview/SKILL.md`](pulumi/skills/pulumi-overview/SKILL.md) |
-| 32 | ✓ | [`pulumi/skills/pulumi-setup-agent-automation/SKILL.md`](pulumi/skills/pulumi-setup-agent-automation/SKILL.md) |
-| 33 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 34 | → | [`README.md`](README.md) |
+| 30 | ✓ | [`pulumi/skills/pulumi-delivery/SKILL.md`](pulumi/skills/pulumi-delivery/SKILL.md) |
+| 31 | ✓ | [`pulumi/skills/pulumi-esc/SKILL.md`](pulumi/skills/pulumi-esc/SKILL.md) |
+| 32 | ✓ | [`pulumi/skills/pulumi-overview/SKILL.md`](pulumi/skills/pulumi-overview/SKILL.md) |
+| 33 | ✓ | [`pulumi/skills/pulumi-setup-agent-automation/SKILL.md`](pulumi/skills/pulumi-setup-agent-automation/SKILL.md) |
+| 34 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 35 | → | [`README.md`](README.md) |
 
 ---
 

@@ -1,55 +1,80 @@
 # Publish a game as a WeChat Mini Game
 
-## Guiding the user, one step at a time
+## Publish coordination & Studio panel
 
-When the user asks to publish the game on WeChat (or chooses **Publish → WeChat Mini Game**), you guide them in this conversation. The panel on the right only shows the steps and where they are; it has no instructions or controls. The page itself shows two small controls under your messages when their step comes: **Choose the .key file** (step 3; the file goes straight to this computer, never into the chat or to you) and the preview QR code (step 6). So every instruction comes from you, one step per message.
+In OpenDesign Studio, the right-hand **Publish → WeChat Mini Game** panel runs a self-contained 3-step wizard (**Config → Port → Preview & upload**): it handles AppID entry, selecting the local `.key` file (saved directly to `~/.config/opendesign-wechat/`, never entering chat), IP allowlist verification, silent background porting, preview QR display, and uploading.
+
+When a user asks in chat or via an external MCP host to publish, check progress, troubleshoot a port, or prepare review copy, coordinate from live local-service state instead of guessing UI widgets. Never tell the user to look for a button or QR code under chat messages.
+
+### Tool mapping (Kernel v2 and Legacy)
+
+Use the tools exposed by your active MCP connection:
+
+| Operation | Kernel v2 (`opendesign_*`) | Legacy (`openmotion_*`) |
+| --- | --- | --- |
+| WeChat publish actions (`status`, `set_appid`, `ip_check`, `preview`, `upload`, `confirm`, `confirm_upload`) | `opendesign_publish(target="wechat_minigame", studio="game", projectId, action, ...)` | `openmotion_game_wechat(id, action, ...)` |
+| Write ported files under `wechat-minigame/` | `opendesign_file_write(action="write", studio="game", projectId, requestId, files)` | `openmotion_game_write_files(id, files)` |
+| Restore web game lifecycle status (`ready`) | `opendesign_project_write(action="set_status", studio="game", projectId, status="ready")` | `openmotion_game_set_status(id, status="ready")` |
+| Open the game in Studio (external MCP hosts) | `opendesign_present(target="artifact", studio="game", projectId)` | Share the Studio game URL from `openmotion_game_get(id)` |
 
 ### Rules
 
-- **Read progress, never guess it.** Start with `openmotion_game_wechat` `action:"status"`. Every action returns the same status. Say a step is done only when that status says `done`; the panel ticks it from the same data. If you ask the user to do something and they say "done", call the matching action (check, confirm) before moving on.
-- **One step per message.** Each message has: the step number and name, numbered exactly like the panel: main steps "step 4 of 8 · IP allowlist" (8 main steps), going-live steps "going live 2 of 4 · review" (never "of 12"), written in the user's language (in Chinese: 「第 4/8 步 · IP 白名单」「正式上线 2/4 · 提审」), where to go (with the link), what to click (numbered), what they get back, and one line on why. Then stop and wait.
-- **Who does what.** Only the user, in the Mini Program console (mp.weixin.qq.com, the Mini Program console, not the Official Account console): register, copy the AppID, download the upload key, edit the IP allowlist, add testers, add the category, submit for review, file the Mini Program and release. You: read status, run checks, make the preview code, upload, port the game, and write the review copy. OpenDesign saves the key locally.
-- **Never ask for, read or print the upload key.** If the user pastes key text into the chat, tell them it should not be in the conversation, do not repeat it, and ask them to use **Choose the .key file** under your message instead. The key stays in `~/.config/opendesign-wechat/`.
-- **Quote WeChat, do not paraphrase results.** For checks, preview and upload, report what the tool returned (address, version, time, error text), then what to do next.
+- **Read live state and follow `status.guidance`.** Start with `action:"status"`. Every action returns the latest progress plus `guidance` (`nextStep`, `owner`, `nextToolAction`, `requiresUserAuthorization`, `workspaceRelativePaths`, `summary`). Report a step done only when `steps` marks it `done`. Use `set_appid` to store an AppID; `confirm` accepts only the 6 console milestones (`account`, `testers`, `category`, `review`, `filing`, `release`).
+- **One step per message.** Explain where the user is, where to go (WeChat Console link or Studio's right-hand **Publish → WeChat Mini Game** panel), numbered clicks, expected output, and one concise line on why. Then wait.
+- **Who does what.** Only the user, in the Mini Program console (`https://mp.weixin.qq.com/`, Mini Program console rather than Official Account console): register, copy AppID, download the upload key, edit the IP allowlist, add testers, add the service category, submit for review, complete filing, and release. Studio's right-hand Publish panel saves the `.key` file locally and displays the preview QR. The Agent reads status, runs checks/porting/preview/authorized upload, and drafts review copy.
+- **Never ask for, read, or print the upload key.** Never inspect a local `.key` path the user mentions or ask them to paste PEM content. If they share key text or a key path in chat, tell them not to send keys in conversation and direct them to select the `.key` file in Studio's right-hand **Publish → WeChat Mini Game** panel (in an external MCP host, open the game in Studio first).
+- **Quote WeChat, do not paraphrase results.** Report exact returned values (egress IP, version, timestamp, or error text) and concrete next actions. When a user asks for the project directory, report `workspaceRelativePaths` relative to the OpenDesign workspace data directory rather than any temporary chat work folder.
 
 ### The steps
 
-1. **Account** (`account`). Registration page: https://mp.weixin.qq.com/wxopen/waregister?action=step1 . Choose Mini Program, then the **Games** category; category and account type cannot be changed later. When they say it is registered, call `confirm` `step:"account"`.
-2. **AppID** (`appid`). Console → Management → Development management → Development settings → copy the AppID (starts with `wx`). When they paste it, call `set_appid`.
-3. **Upload key** (`key`). Same page → Mini Program code upload → Generate (an administrator scans) → **Download the key before clicking Done**; WeChat allows only 3 a day. Then tell them to click **Choose the .key file** under this message. Check with `status` that `hasKey` is true. If a later check, preview or upload comes back with `keyRejected: true`, WeChat refused this key (wrong file, or a key for another AppID): say so, and tell them to download the key for this AppID again and click **Choose the .key file** under your message; the page shows it only in that case.
-4. **IP allowlist** (`ip`). Call `ip_check` first. If allowed, say so and move on. If not, give the exact address from `result.ip`: same page → IP allowlist → Edit (administrator scans) → add that address on its own line, keep the existing ones, save. When they say it is added, call `ip_check` again. With a proxy or VPN the address differs from IP websites; the check uses the address WeChat itself sees.
-5. **Port** (`port`). Port the game as below. Tell the user it takes a few minutes and that the web game does not change.
-6. **Preview code** (`preview`). Call `preview`. Tell them the QR code is shown under this message, that only administrators, developers and testers can open it, and that it expires; others who scan see "no access".
-7. **Upload** (`upload`). Propose `nextVersion` and a one-line description and ask them to confirm or change both, then call `upload`. Before that, the upload is not authorized: preview and build never imply upload.
-   - `outcome:"done"`: say the version is now a development version that only they can open.
-   - `outcome:"failed"`: give the error text and the fix (wrong key or AppID → download the key again for this AppID; `-10008` → step 4; version → use a higher number).
-   - `outcome:"unknown"`: WeChat did not answer, so the version **may already be there**. Do not upload again yet. Ask them to open Version management → Development versions and look for that version and time. Then call `confirm_upload` with `present:true` or `false`. Upload again only after `present:false` (or with `confirmMissing:true` if they cannot check).
-8. **Trial version and testers** (`testers`). Version management → Development versions → Set as trial version; Member management → Testers → Add each friend's WeChat ID; send them the trial QR code. Call `confirm` `step:"testers"`. Then say who can play now: their testers in WeChat, and anyone with the OpenDesign link as a web page. Ask whether they want everyone on WeChat to play; the next four steps are only for that.
+1. **Account** (`account`). Registration: `https://mp.weixin.qq.com/wxopen/waregister?action=step1` — choose Mini Program → **Games** (account type and category are permanent). When confirmed, call `confirm` (`step:"account"`).
+2. **AppID** (`appid`). Console → Management → Development management → Development settings → copy AppID (`wx` + 16 hex chars). When provided, call `set_appid` (never `confirm`).
+3. **Upload key** (`key`). Same Console page → Mini Program code upload → Generate (admin scans) → **Download the key before clicking Done** (limit: 3 downloads/day). Direct the user to select the `.key` file in Studio's right-hand **Publish → WeChat Mini Game** panel. Verify via `status` that `hasKey` is `true` and `keyRejected` is `false`. If `keyRejected` becomes `true`, tell the user WeChat refused the key for this AppID and have them replace it in the right-hand Publish panel.
+4. **IP allowlist** (`ip`). Call `ip_check` first. If `allowed: true`, proceed. If blocked, give the exact `result.ip` WeChat saw: Console → IP allowlist → Edit (admin scans) → add that address on its own line without removing existing entries → Save. Re-run `ip_check` after they confirm.
+5. **Port** (`port`). Port the web game per the porting section below (note the web game stays unchanged).
+6. **Preview code** (`preview`). Call `preview`. Tell the user the preview QR is ready in Studio's right-hand **Publish → WeChat Mini Game** panel (Step 3 · Preview & upload), expires shortly, and only admins/developers/testers can scan it.
+7. **Upload** (`upload`). Propose `nextVersion` and a one-line description and ask the user to confirm or edit both before calling `upload` (preview/build never authorize upload).
+   - `outcome:"done"`: the version is now a development version visible to project members.
+   - `outcome:"failed"`: report the exact error and fix (key/AppID mismatch → replace `.key` in Publish panel; `-10008` → step 4; version conflict → bump version).
+   - `outcome:"unknown"`: WeChat did not answer in time, so the version **may already exist**. Do not retry yet. Ask the user to check Console → Management → Version management → Development versions for that version/time, then call `confirm_upload` (`present: true` or `false`). Retry only after `present: false` (or `confirmMissing: true` if they cannot verify).
+8. **Trial version and testers** (`testers`). Console → Version management → Development versions → Set as trial version; Member management → Testers → Add testers' WeChat IDs and share the trial QR. Call `confirm` (`step:"testers"`). Then ask whether they want to launch publicly to all WeChat users (going-live steps below).
 
-Going live (only if they want every WeChat user to play):
+Going live (only if publishing publicly to all WeChat users):
 
-9. **Service category** (`category`). Settings → Basic settings → Service category → Add → Games and the type that fits. Also check name, icon and description there. `confirm`.
-10. **Review** (`review`). First write the review copy for them, from `status.game` and the game files, in their language, ready to paste: a one-line intro (≤ 30 characters), a short description of how to play, the version notes for this upload, and a content self-check (no login, no payment, no user-generated content, no external links, unless the game has them). Use only facts from this game; do not copy fixed templates. Then: Version management → Submit for review next to the trial version → fill in → submit. `confirm`.
-11. **Filing** (`filing`). Only the account owner can do this: their own ID card and a face check in WeChat. Home page → Mini Program filing. It can run while the review runs. `confirm` when submitted.
-12. **Release** (`release`). After both review and filing pass: Version management → Release. `confirm`. Then everyone on WeChat can find and play it.
+9. **Service category** (`category`). Settings → Basic settings → Service category → Add → Games (matching sub-category), and check name, icon, and description. Call `confirm` (`step:"category"`).
+10. **Review** (`review`). Draft paste-ready review copy in the user's language grounded strictly in `status.game` and actual game files: a one-line intro (≤ 30 characters), gameplay summary, version notes, and content self-check (login/payment/UGC/external links). Console → Version management → Submit for review next to the trial version. Call `confirm` (`step:"review"`).
+11. **Filing** (`filing`). Account owner completes ID card + WeChat face verification under Home page → Mini Program filing (can run in parallel with review). Call `confirm` (`step:"filing"`).
+12. **Release** (`release`). After both review and filing pass: Version management → Release. Call `confirm` (`step:"release"`).
 
-For a later update, start at step 6 with the next version; category and filing are not repeated.
+For subsequent updates, start from step 6 with the next patch version; category and filing do not repeat.
 
 ## Port a web game to a WeChat Mini Game
 
-Use this when the user publishes an OpenMotion game to WeChat. The output is a Mini Game project the local service uploads with miniprogram-ci, so it must run without a browser DOM.
+Use this when porting an OpenDesign / OpenMotion web game into a WeChat Mini Game package uploaded via `miniprogram-ci`, where no browser DOM exists.
 
 ## Output
 
-Write the project into the game, under `wechat-minigame/`, with `openmotion_game_write_files` (text files only):
+Write the ported text files into the game under `wechat-minigame/` using your active game file-write tool (see the Tool mapping table above):
 
-- `wechat-minigame/game.js` — the whole game.
+- `wechat-minigame/game.js` — the game code (boot + main loop).
+- `wechat-minigame/images/`, `wechat-minigame/audio/` … — compressed asset files, and subpackage folders when the assets exceed the main-package budget (see Package size).
 - `wechat-minigame/game.json` — `{"deviceOrientation":"portrait"}` (or `"landscape"` for a landscape game).
-- `wechat-minigame/project.config.json` — `{"appid":"touristappid","compileType":"game","projectname":"<ascii-slug>","setting":{"es6":true,"minified":true}}`. The local service passes the real AppID at upload time.
-- `wechat-minigame/mock-wx-test.js` — the node smoke test below. It is excluded from the upload.
-- `wechat-minigame/port-report.json` — written only after the smoke test passes (see below).
+- `wechat-minigame/project.config.json` — `{"appid":"touristappid","compileType":"game","projectname":"<ascii-slug>","setting":{"es6":true,"minified":true}}`. The local service supplies the real AppID at upload time.
+- `wechat-minigame/mock-wx-test.js` — the Node smoke test below (excluded from upload).
+- `wechat-minigame/port-report.json` — written last, only after the smoke test passes (excluded from upload).
 
-Keep the main package under 4 MB. No network requests, no `eval` / `new Function`, no external resources.
+No network requests, no `eval` / `new Function`, no external resources.
+
+## Package size (check before porting)
+
+WeChat caps the **main package at 4 MB** and **all packages together at 30 MB**. Most hosted templates ship more than 4 MB of assets, so a single `game.js` with everything inlined does not fit. Budget first:
+
+1. **Measure.** Add up the web game's images, audio, models and fonts. Code-drawn games (no or few asset files) stay single-package: `game.js` + small images, nothing else to do.
+2. **Compress before splitting.** Downscale images to the largest size actually drawn on screen (rarely above 1024 px), re-encode PNG photos/backgrounds as JPEG (quality 80), keep PNG only where transparency is needed, re-encode audio as mono MP3 at 64–96 kbps and cut silence, drop assets the game never loads. Keep PNG/JPEG for images (WebP is not reliably supported on older iOS WeChat).
+3. **Split what still does not fit.** Keep boot code, the title screen and the first level in the main package. Move the rest into folders declared in `game.json`, e.g. `{"deviceOrientation":"portrait","subpackages":[{"name":"assets","root":"assets/"}]}`, give every folder subpackage its own entry file (`wechat-minigame/assets/game.js`; an empty file is fine for an asset-only subpackage), and load them with `wx.loadSubpackage({ name: 'assets', success, fail })` before first use — show a loading state on the canvas meanwhile, and the 「哎呀，出错了，请重启试试吧~」 screen on `fail`.
+4. **Stop if it still exceeds 30 MB** after compression: tell the user which assets are largest and that the game needs lighter assets for WeChat; do not drop gameplay content silently.
+
+The local service measures the main package without declared subpackage roots, `mock-*.js`, `port-report.json` and `packOptions.ignore` entries in `project.config.json`, and reports an estimate over either limit as `status.project.sizeWarning` — treat it as a must-fix before handing off. `preview` / `upload` are refused (`PORT_NOT_READY`) until the smoke test has passed and each folder subpackage has its `game.js`; WeChat itself enforces the size limits on the built package. Report the main-package and total sizes from `status.project` (`mainPackageBytes`, `totalBytes`).
 
 ## Rules
 
@@ -59,20 +84,20 @@ Keep the main package under 4 MB. No network requests, no `eval` / `new Function
 - **Safe area:** read `wx.getMenuButtonBoundingClientRect()` and keep the HUD below the capsule button in the top-right corner.
 - **Storage:** `wx.getStorageSync` / `wx.setStorageSync` for best score and settings (same keys as the web game).
 - **Audio:** `wx.createWebAudioContext()` when available; stay silent when it is not.
-- **Images:** `wx.createImage()`; inline images become files under `wechat-minigame/images/` only when they are small; otherwise draw them in code.
+- **Images:** `wx.createImage()` with files under `wechat-minigame/images/` (or a subpackage folder), compressed as in Package size; draw simple shapes in code instead of shipping them as images.
 - **Same game:** keep rules, numbers, colors, copy and win/lose/restart exactly as in the web game.
 - **Errors:** catch errors in the main loop and draw 「哎呀，出错了，请重启试试吧~」 instead of a blank screen.
 
 ## Smoke test (required)
 
-`wechat-minigame/mock-wx-test.js` builds a minimal `wx` stub in node (a fake 2D context that records calls, touch handlers you can trigger, an in-memory storage), loads `game.js`, simulates start and three taps, and asserts: no exception, the score or state changed, storage was written. Run it with `node wechat-minigame/mock-wx-test.js` through the tools available to you; the port is done only when it passes.
+`wechat-minigame/mock-wx-test.js` builds a minimal `wx` stub in Node (a fake 2D context recording draw calls, triggerable touch handlers, and in-memory storage), loads `game.js`, simulates start and three taps, and asserts: no exception, score or state changed, and storage was written. Run `node wechat-minigame/mock-wx-test.js`; the port is complete only when it passes.
 
-When it passes, write `wechat-minigame/port-report.json` last: `{"smokeTest":"passed","runId":"<run id from the request, if given>","output":"<the test's last output line>","files":[{"path":"game.js","bytes":12345}]}`. The publish status reads this file; never write it before the test passes. It is excluded from the upload.
+When it passes, write `wechat-minigame/port-report.json` last: `{"smokeTest":"passed","runId":"<run id from the request, if given>","output":"<the test's last output line>","files":[{"path":"game.js","bytes":12345}]}`. Never write it before the test passes.
 
-Writing files marks the game as `building`, which hides the web game behind "Agent is running". The port does not change the web game, so after `port-report.json` is written call `openmotion_game_set_status` with `status:"ready"` (only if the game was ready or published before the port). Never call it with `building` for a port.
+Writing game files switches lifecycle status to `building`, which hides the web game behind "Agent is running". Because porting does not modify the web game, restore status to `ready` using your active game status tool right after writing `port-report.json` (only if the game was `ready` or `published` before porting). Never set status to `building` during a port.
 
 ## Report
 
-End with three short lines: the files and their sizes, the smoke-test output, and what still needs a real device (touch feel, audio, safe area on notched phones).
+End with three short lines: written files and byte sizes (main package and total vs. 4 MB / 30 MB), smoke-test output, and what still needs real-device verification (touch feel, audio, safe area on notched phones).
 
-The reference port of 「叠月亮」 followed exactly these rules.
+The reference port of 「叠月亮」 followed these exact rules.

@@ -52,6 +52,15 @@
 - 官方推荐 Interactions API（默认服务端存储，`store:false` 时要客户端完整重放）；generateContent 标 legacy 但完整支持。FunctionResponse 字段名在迁移清单写 `call_id`、REST schema 写 `id`，以实际 wire 为准。
 - `@ai-sdk/google@4.0.6`：显式 temperature 会原样发出；历史缺 thoughtSignature 时自动注入 `skip_thought_signature_validator` 并报 warning（离线抓包）。
 
+### Google Antigravity 条款（2026-12-01，读 antigravity.google/terms 原文）
+
+- 第 6 条禁止：把 Antigravity 发放的凭据（如 OAuth token）直接用在官方运行时之外的第三方软件里；修改或绕过运行时，或把 harness 当作裸模型代理给外部 agent loop / 推理后端；多人共享、汇集或转售个人额度。
+- 第 6 条允许：通过受支持的接口运行未修改的 harness，原文列举了用第三方 UI 包装（如 agent client protocol）、被另一个 harness 当工具或子 Agent 调用、CLI headless 模式，以及 custom agents / MCP / skills / rules / hooks / plugins 等扩展机制。
+- 违规后果是暂停 Antigravity 访问，有申诉途径，不影响 Google 账号其他服务。
+- 第 5 条：交互数据默认用于改进 Google 的产品和模型，可在设置里关闭；关闭后仍会用于提供服务和安全。
+- 第 8 条：主模型选第三方模型时受该模型条款约束，Anthropic 模型适用其商业条款。
+- 条款没有提到额度查询。未实测：CLI 的 ACP / headless 协议细节，本机未安装。
+
 ### 智谱 GLM Coding Plan（2026-08-26；标 08-14 的为当时快照）
 
 - 中国区只列 GLM-5.3 和 GLM-5.3-Flash，全套餐开放；旧 5.2 / 5.1 自动路由到 5.3，旧 5-Turbo / 4.7 路由到 5.3-Flash。
@@ -177,6 +186,8 @@
 - `error` 类别包含 exception 和 message 事件；只查 `event.type:error` 会漏掉 message。`client_discard`、`network_error`、日志 buffer overflow 不计入已接收 error。fingerprint 合并后每条事件仍各自计额度；`tracesSampleRate: 0` 只关 tracing，不采样 error。（2026-09-21）
 - `stats_v2` 是接收量统计，不能和账单逐条对上；Issue 列表的 count 是生命周期累计数。`extras` 里的字段在 Discover 里不能聚合，要聚合得设成 tag。（2026-09）
 - 换 DSN 的新包不会让已安装的旧包停止上报，要立刻止住只能在服务端停用旧 key；项目 key 默认 `rateLimit=null`。release 名和内置 DSN 都能被伪造，不能证明发送方身份。（2026-09-21）
+- `@sentry/node` 10.69.0 的默认集成里有 `VercelAI`：它订阅 AI SDK（`ai` 7.0.11）的 `ai:telemetry` diagnostics channel，工具 `execute()` 一抛错就以 `auto.vercelai.channel`、`handled:false` 调 `captureException`，message 即原始抛出文本，并附带 `vercel.ai.tool.name` / `vercel.ai.tool.callId` tag。`tracesSampleRate: 0` 不是 nullish，`hasSpansEnabled` 判真，所以 `VercelAI`/`OpenAI`/`Anthropic_AI`/`Google_GenAI`/`LangChain`/`LangGraph` 这批 auto-performance 集成照样装上。`@sentry/electron` 7.16.0 main 自己拼默认列表，不调 `getAutoPerformanceIntegrations`，没有这批集成。（2026-11-22 离线实测）
+- Node stack parser 会把多行 Error **message** 里形如 `    at xxx (yyy)` 的行解析成栈帧：`filename` 和 `module` 变成 `yyy`，没有 lineno/colno。所以只清洗 message 不清洗栈帧，文本仍会泄漏。（2026-11-22 离线实测）
 
 ## 发版与更新
 

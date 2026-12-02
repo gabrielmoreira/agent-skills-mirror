@@ -2,7 +2,7 @@
 
 # Core Game Design Principles (Optional Deep Appendix)
 
-Load on demand when designing non-trivial mechanics, progression economies, or diagnosing why a playable loop feels flat. Execution routing, pipeline cadence, and verification contracts live in `SKILL.md` and [game-gates.md](game-gates.md) — never add extra blocking phases from this appendix.
+**Scope:** Optional mechanics/economy appendix — load only when diagnosing why a complex progression loop feels flat. Execution routing and verification contracts live in `SKILL.md` (`section="start"`) — never add extra blocking phases from this appendix.
 
 ## 1. Fundamental Laws
 

@@ -156,7 +156,9 @@ with them, edit and comment together, and your agents publish to it. The guides 
 
 ## Development
 
-How to set up, what to run and what a pull request needs: [CONTRIBUTING.md](CONTRIBUTING.md).
+We are no longer accepting external pull requests due to limited bandwidth — if you run into a problem, please describe
+it clearly and [open an issue](https://github.com/JimLiu/open-artifact/issues/new/choose). For local setup and issue
+guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Build from source
 

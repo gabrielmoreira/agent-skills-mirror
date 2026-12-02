@@ -108,9 +108,13 @@ permanently. Never bundle unreviewed branches into a catch-all offline archive i
 
 ## The authoritative "is anything at risk" check
 
-Before anything else, answer the only question that matters — *is any committed or uncommitted
-state present only locally?* When every worktree/ref/tag/reflog/stash/dangler enumerated by the full audit
-is inside the declared evidence scope, check every place local work hides:
+For missing LFS media or unexpected LFS cache growth, start with the
+[read-only LFS audit](#a-missing-working-tree-file-may-be-an-unmaterialized-lfs-object)
+before running the general worktree audit.
+
+For a general worktree audit, check whether any committed or uncommitted state exists only
+locally. Run the full audit when its worktrees, refs, tags, reflogs, stashes and dangling
+objects are all inside the declared evidence scope:
 
 ```bash
 scripts/git_loss_audit.sh
@@ -122,35 +126,49 @@ remote-ref lookup instead, and state that other worktrees/refs/tags/reflogs/stas
 
 ### A missing working-tree file may be an unmaterialized LFS object
 
-A missing `.mp4`, image or other filter-managed path is not sufficient evidence of data loss.
-Check the exact committed representation before deciding whether recovery is needed:
+For missing LFS media or unexpected cache growth, use stored Git blobs and direct file
+reads before the general worktree audit. A worktree comparison such as `git diff --quiet`
+can invoke the LFS `clean` filter and write an object even if the index is unchanged.
+Skipping smudge skips materialization and still allows `clean`.
+
+Locate the checkout's effective object store and reference stores. If the investigation
+starts with a cache object, inspect it directly and look for its OID in stored pointer
+blobs. For a missing path, fix the commit SHA and check the stored representation:
 
 ```bash
-git -C <repo> show HEAD:'<exact path>' | git lfs pointer --check --strict --stdin
-git -C <repo> lfs ls-files --long --size --json -I '<exact path>' HEAD
 git -C <repo> lfs env
+git -C <repo> cat-file -s '<commit-sha>:<exact path>'
 ```
 
-The first command identifies a canonical LFS pointer; the second supplies the full OID and
-size without changing the checkout. The third exposes the local carrier layout. Enumerate
-`LocalMediaDir` and every `LocalReferenceDirs` entry (the latter is populated by reference
-clones/alternates), then compare each candidate object's byte count and SHA-256 with the
-pointer. Do not treat `lfs ls-files`'s `downloaded` flag as a complete inventory: it can be
-false while a reference carrier still supplies the object. Record one of these distinct states:
+For a small, nonempty candidate blob, use a fresh scratch directory outside the checkout:
+
+```bash
+git -C <repo> cat-file blob '<commit-sha>:<exact path>' > '<scratch>/pointer' &&
+  test -s '<scratch>/pointer' &&
+  git -C <repo> lfs pointer --check --strict --file '<scratch>/pointer'
+```
+
+Require the full command chain to pass. Read a 64-hex OID from `oid sha256:` and a
+decimal byte count from `size` in the same saved pointer. If either field is missing,
+continue ordinary file triage. Git LFS listing filters accept patterns, so a path containing pattern characters
+can select a different file. Enumerate `LocalMediaDir` and every `LocalReferenceDirs`
+entry, then compare each candidate object's byte count and SHA-256 with the pointer.
+The `downloaded` flag from an LFS listing can be false while a reference carrier still
+supplies the object. Record the observed state:
 
 | Observation | Permitted conclusion |
 |---|---|
-| No committed path, non-pointer blob, or noncanonical pointer | This probe does not establish an LFS payload; continue ordinary file/content triage |
-| Pointer and matching object in `LocalMediaDir` or any `LocalReferenceDirs` carrier | `unmaterialized_but_locally_recoverable`; the missing worktree file is not lost data |
-| Configured carrier is unreadable or its bytes cannot be validated | Local state is unknown; preserve available carriers and resolve that exact gap |
-| Pointer exists but every accessible configured carrier lacks a matching object | Local payload is unavailable or corrupt; preserve any remaining carrier and use the repository's authorized recovery route |
-| Pointer and a matching local carrier exist, remote not checked | Local recoverability only; remote persistence is unknown |
+| No committed path, empty blob, missing pointer fields, or failed strict check | This probe does not establish an LFS payload; continue ordinary file/content triage |
+| Pointer and matching object in `LocalMediaDir` or any `LocalReferenceDirs` carrier | `unmaterialized_but_locally_recoverable` |
+| No match has been verified and a configured carrier is unreadable or unvalidated | Local state is unknown. Preserve available carriers and resolve the gap |
+| Pointer exists, all configured carriers were checked, and none matches | Local payload is unavailable or corrupt. Preserve remaining carriers and use the authorized recovery route |
 
-Do not run `git lfs fsck` as a read-only probe: it can move corrupted objects into
-`.git/lfs/bad`. Do not fetch, smudge, restore or delete the only carrier merely to answer
-this audit. When remote persistence is part of the claim, query the configured endpoint
-for the exact OID or perform an authorized fetch into a temporary location, then verify
-the retrieved bytes. The worktree-retirement proof in
+`git lfs fsck` can move corrupt cache objects. Keep it, the general audit
+script, fetch, status and worktree comparisons outside this read-only phase. Leave
+materialization, recovery and deletion for the authorized action. A matching local
+object supports local recoverability. For remote persistence, verify the exact OID
+at the configured endpoint or verify the bytes from an authorized fetch into temporary
+storage. The worktree-retirement proof in
 [worktree-retirement-helper.md](worktree-retirement-helper.md#materialized-files-in-the-shared-lfs-store)
 answers a different question and does not replace this general loss triage.
 
@@ -178,6 +196,31 @@ questions. To confirm a single commit is safe on a remote:
 ```bash
 git branch -r --contains <sha>       # lists remote branches that contain it (empty = local-only)
 ```
+
+## Retire a hydrated LFS copy to pointers
+
+Use this only for an authorized, exact set of regular media files with a
+verified external copy. Keep the [read-only audit](#a-missing-working-tree-file-may-be-an-unmaterialized-lfs-object)
+separate from the retirement.
+
+1. Pin the checkout, its HEAD, the stage-zero index entries and the destination
+   volume identity. For each exact path, use literal Git path handling and
+   `git check-attr -z filter -- <path>` to confirm it is LFS-managed. Inspect
+   the stored index blob directly and check its pointer strictly. Keep conflicted
+   entries, ambiguous attributes and paths changed by an active writer out of
+   the replacement.
+2. Compare the size and SHA-256 of the current working file with its verified
+   external counterpart. Derive the working file's pointer from those bytes.
+   If it differs from the index pointer, or there is no index entry, preserve
+   the working file with its own OID. Before changing that path, verify its
+   object at the correct OID in the external `LocalMediaDir` reported by
+   `git lfs env` for this checkout. This is the active upload store for pending
+   local content. If either copy cannot be verified, retain the working file.
+3. Recheck the file, index entry and store, then atomically replace only the
+   working file with its strict pointer. Leave the index unchanged. Read back
+   the pointer, the scoped index entries, any pending upload object and the
+   original via its external consumer. A local match proves local recoverability.
+   Remote persistence needs the endpoint evidence from the read-only audit.
 
 ## Linked worktrees and detached worktree HEADs
 

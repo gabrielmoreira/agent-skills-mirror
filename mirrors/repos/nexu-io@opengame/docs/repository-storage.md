@@ -21,6 +21,45 @@ npm start
 
 To run the local Game Studio against the published Prism game directory, set `OPENGAME_PRISM_ENV=dev` or `prod` and set `OPENGAME_PRISM_INTERNAL_ORIGIN` to the internal Prism HTTPS origin before starting the server. The server checks the selected environment for a new publication on catalog or template access at most once a minute. It verifies and caches the exact archives referenced by the published cards in the local workspace. The corporate network is required for a cold source download. After a successful refresh, the cache retires superseded publications last used over an hour ago. It keeps archive objects referenced by either environment. Workspace games and Remix copies use normal local storage. To prepare a snapshot separately, run `node scripts/sync-prism-game-templates.ts dev /path/to/cache` and set `OPENGAME_PRISM_TEMPLATE_DIR` to the returned templates directory. Use a separate cache directory for a snapshot you want to keep pinned.
 
+### Contribute a hosted game without Prism access
+
+Use the Node version pinned in CI. A normal checkout reads the repository catalog and downloads games from the public release CDN. For a game with source in `templates/games/<id>/`, edit that source directly. For a card-only game, open its verified R2 bundle in a separate directory:
+
+```sh
+node scripts/game-template-edits.ts open 3d-mahjong ../game-work
+OPENGAME_PRISM_TEMPLATE_DIR="$PWD/../game-work" npm run dev
+```
+
+Edit the files in `../game-work/3d-mahjong/` and refresh the preview. To contribute the change, close the preview, then run:
+
+```sh
+node scripts/game-template-edits.ts save 3d-mahjong ../game-work
+git diff --stat
+git status --short
+```
+
+Include the changed source under `templates/game-edits/<id>/`, the download index, and any changed card or cover in your PR. The edit stores the original public bundle digest, changed files and deletions. Unchanged artwork stays in R2. Reviewers can run the same `open` command against the PR using a fresh directory even before its new bundle has been published. Do not commit the expanded working directory. Each changed file in a hosted edit must fit the 1 MiB ordinary Git limit. Unchanged files can be larger. Larger replacements require a maintainer to publish a new base bundle before updating the pin. A merged edit pin becomes available on the public CDN when the main publisher finishes. If publication fails, rerun the publisher for that commit after correcting the failure; the prior object remains available by its original digest.
+
+### Deliver a GitHub template change to Prism dev
+
+When game template changes reach `main`, **Deploy game templates to Prism dev** stages a catalog and all playable ZIPs for that commit on a GitHub-hosted runner. The dedicated internal runner takes that artifact, verifies the files and publishes to Prism dev. The hosted packager can read pinned public base archives for existing games. The staged artifact is retained for seven days. The independent **Publish playable game template bundles** workflow keeps game packages available to external contributors. The dev release does not wait for its R2 uploads. Production promotion is a separate Prism operation.
+
+For a preview or a retry, select **Actions → Deploy game templates to Prism dev → Run workflow** on main. Enter the full commit SHA and choose **plan**, or choose **publish** and provide a new dev version. Commits predating automatic delivery can use the catalog from their successful public publisher run. Each internal run has a private log indexed by GitHub run ID and attempt. The public summary shows aggregate counts and the result.
+
+Configure a dedicated organization runner group named `opengame-prism-dev` for this repository only. In its workflow access settings, restrict access to `nexu-io/opengame/.github/workflows/deploy-game-templates-dev.yml@refs/heads/main` **before registering the internal runner**. Configure the `prism-dev` GitHub environment for main deployments. The runner needs outbound access to GitHub and the public CDN, internal access to Prism, a dev publishing identity, and persistent private storage in `OPENGAME_DEPLOY_STATE`. Set `OPENGAME_PRISM_DEV_CHANNEL_URL` to the game directory's dev/default channel JSON and `OPENGAME_PRISM_INTERNAL_ORIGIN` to its HTTPS file origin on the runner. Keep Prism credentials on that machine. Only a read-only GitHub job token is passed by the workflow.
+
+On an internal machine with corporate network access, Python 3.11+, curl, GitHub CLI and the authenticated Prism CLI, run the importer from a trusted checkout. Configure `OPENGAME_PRISM_WORKSPACE` and `OPENGAME_PRISM_FOLDER` for the game file library and `OPENGAME_PRISM_PLAYER_URL` to the approved internal preview player's file URL. Review the plan, then deploy the selected commit to `dev/default`:
+
+```sh
+python3 scripts/deploy-game-templates-dev.py --commit "$GIT_SHA" --diff
+python3 scripts/deploy-game-templates-dev.py --commit "$GIT_SHA" --apply \
+  --version "$NEW_DEV_VERSION" --receipts "$HOME/.local/state/opengame/$GIT_SHA"
+```
+
+The importer fetches the verified catalog for that exact main commit. It takes ZIPs directly from the staged artifact. For older catalog-only artifacts it reads the pinned public ZIPs. It verifies the SHA-256 before uploading missing ZIPs into the internal file library, saves a separate version and publishes dev after checking all locales and the current dev head. Retain the receipts for retry and recovery. If another publication changes dev, review a fresh plan. Public R2 files are release assets. Game source changes go through GitHub, and editorial settings and dev publication permissions stay in Prism. Coordinate dev publishing with other editors so only one publication runs at a time. Backend deployment is independent.
+
+Existing editorial order, visibility, tags, CMS-only cards and translations missing from Git are preserved. New cards start hidden; editors choose when to list them. An explicitly withdrawn repository template is hidden. Updated playable sources reference the new package. The shared ZIP player follows the new package. Custom standalone preview URLs and editorial cover overrides remain managed in Prism. When changing the gameplay of a template with a standalone preview, update and check that preview in Prism as part of the release. The normal local startup continues to use the repository and R2. Only an internal tester who opts into `OPENGAME_PRISM_ENV=dev` needs Prism connectivity.
+
 The corporate OpenGame server can use Prism's internal file library for migrated games. Mount the verified Prism bundle index as a read-only JSON file and set `OPENGAME_PRISM_BUNDLE_INDEX` to its path before starting the server. The file uses the same `schemaVersion: 1`, `games[id].sha256`, and `games[id].bytes` format as `templates/game-downloads.json`. Preview and Remix for those IDs use the pinned archive at `/files/<sha256>` on `OPENGAME_PRISM_INTERNAL_ORIGIN`. Other IDs follow the existing release or local source path. To roll back, mount the previous index and restart.
 
 The checked-in `.lfsconfig` excludes LFS downloads by default. Normal clones with Git LFS installed keep pointers until you request the media. Without Git LFS installed, pointers remain ordinary text files. GitHub and local Markdown viewers load registered public README images/GIFs directly, without CMS authentication or an LFS download. Those previews require internet access. Built-in Studio templates and repository catalog source retain their local dependencies. Linked CMS references are not made available offline.

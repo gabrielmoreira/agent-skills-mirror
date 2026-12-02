@@ -265,6 +265,31 @@ that serializes execution also needs a way for contending work to wait or remain
 pending until consumed. Test that boundary with a controlled fixture instead
 of waiting for the timing to recur in production.
 
+### Periodic deployment replay
+
+For a job whose ordinary trigger adopts releases, keep it active. Let it run
+once against the current revision, then let the ordinary trigger see an
+authorized, distinct revision. The first run establishes baseline access.
+
+When a shared job needs a manual cutover and is still processing a batch, use
+the prepared revision's existing read-only status command with the service's
+interpreter, working directory, environment and stored production records.
+Deliver the verified output as soon as those records cover the change. If a case
+needs fresh input, carry it forward to the ordinary trigger. Let the active
+writer finish, then follow [the unload procedure](#wait-for-an-authorized-unload-before-replacement).
+
+For either path, read the exact revision from the running job and verify the
+result produced by its next ordinary scheduled run. Compare the time the source
+changed with the time the consumer passed.
+
+Replay the following on a task-owned fixture before relying on the job:
+
+| Condition | Expected result |
+| --- | --- |
+| The interactive shell has access, but the scheduled job lacks a required credential. | The scheduled run reports the missing prerequisite without switching the deployment or recording success. Bind the existing [credential source](../SKILL.md#authenticated-evidence-observers) and recheck from the scheduler. |
+| The read deadline is 15 seconds. The transport allows two 8-second attempts and a 1-second retry delay. | A stalled first attempt can leave too little time for the second. Bound the complete retry schedule, including startup and response margin, by the shortest enclosing deadline. Measure a prompt success and a stalled-first-attempt recovery through the existing route. |
+| The operator has stopped the target. | The scheduled job leaves it stopped. Resume it through its normal entry, then let the next eligible run process the pending revision. |
+
 Sources: `man launchd.plist` and `man launchctl` for key and command semantics;
 Apple's [Creating Launchd Jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 for `WatchPaths` trigger behavior.

@@ -6,6 +6,46 @@ Every release of Open Artifact: the `@open-artifact/*` libraries, `@open-artifac
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.19.3] - 2026-12-01
+
+Fix Windows command lines and imports, restore Sheets editing operations, and make archives, connections and model calls more reliable.
+
+### Fixed
+
+- Windows command lines exit without crashing while connections close. Updating or removing an open artifact type waits for its server to stop before changing its folder; PDF imports into Docs use the correct character-map path. The website and Desktop development launchers can start npm on Windows, and saved plugin paths use forward slashes.
+- Sheets' toolbar inserts checkboxes, dropdowns and dates again, and accepting an agent's number format works. Pasting cells from another program preserves supported rich text and web links; rows inserted into a filtered table receive the filter's single values so they remain visible. Imported figures without a percent sign keep their numeric value in percent columns.
+- ZIP and Word imports handle damaged or truncated local headers as refusals, enforce size limits for stored entries, and distinguish an archive's end record from signatures inside its comment. Archives with trailing newlines or padding remain readable.
+- WebSocket connections enforce the size limit across fragmented messages, reject invalid continuation and control frames, and stop reading after closing. Connector calls recover from concurrent session expiry, report interrupted event streams, preserve the longest timeout for an infinite deadline, and avoid signalling a stopped stdio process.
+- Model calls recheck hourly limits after waiting in a queue; a new call after an identical cancelled call gets its own answer. Finished calls clear their timers, and command-line model cleanup never signals a process id after its command has exited. Stream readers preserve split CRLF endings and UTF-8 characters and cancel unread responses when a call ends early.
+- Pages can retry a failed room identity request, and broker calls remove timers and abort listeners when they settle. Page connectors load correctly from the unbundled frame client. Malformed escape sequences in artifact URLs are refused, and expired embedded views stop receiving events.
+- Hosted sign-in rejects malformed token audiences and time claims. Cloudflare Access key requests time out after ten seconds and handle failed responses. Deeply nested data is refused without overflowing the stack, and relative dates and date chips retain the requested language and valid locale or time zone.
+
+### Integrators
+
+- The Harness protocol remains version 1 with unchanged message shapes. Harness and connector clients share pending-call cleanup and stream decoding; the kit's test WebSocket server follows the daemon's frame validation. `@open-artifact/protocol` adds `stream` and `pending` entry points, and the server SDK exposes child-process shutdown helpers and optional per-file ZIP checks.
+
+## [0.19.2] - 2026-12-01
+
+Download exports on the device using the browser, protect shared connections, and zoom canvases with the mouse wheel.
+
+### Added
+
+- Design, Whiteboard and Slides' Canvas view offer a Scroll to zoom choice, shared across the three in this browser. When enabled, a plain wheel zooms at the pointer; right-button, middle-button and Space drags pan. The choice is off by default, and content with its own scroll area keeps scrolling.
+
+### Changed
+
+- A wheel notch in Slides' Canvas view changes zoom by at most 1.25 times, matching Whiteboard's gentler zoom steps.
+
+### Fixed
+
+- Exports download in the browser when the owner's browser is on another device, the daemon has no screen, or the Shell is reached through a non-loopback address. This keeps exported files accessible when using a forwarded port, proxy or container. Agent app views keep their existing save behavior; `OPEN_ARTIFACT_DOWNLOADS=browser` or `folder` explicitly selects the destination.
+- Anonymous viewers cannot overwrite another viewer's shared presence, and a viewer cannot replace another viewer's event stream by reusing its client id. A page can still replace its own stream when reconnecting.
+- Docker builds and staged deployments include the frame-host client assets needed by page artifacts. Hosting guides and the Docker environment example use the correct OIDC callback path, `/auth/oidc:<id>/callback`.
+
+### Integrators
+
+- Optional `ShellBoot.computer` describes the serving computer and an explicit export destination so the owner's Shell can select browser downloads when needed. Embedded app views retain folder saves and `saved_file` notifications unless the destination is explicitly overridden. The Harness protocol version remains 1.
+
 ## [0.19.1] - 2026-11-30
 
 Show the shared library in Antigravity and restore artifact thumbnails on the daemon home page.
@@ -819,6 +859,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.19.3]: https://github.com/JimLiu/open-artifact/compare/v0.19.2...v0.19.3
+[0.19.2]: https://github.com/JimLiu/open-artifact/compare/v0.19.1...v0.19.2
 [0.19.1]: https://github.com/JimLiu/open-artifact/compare/v0.19.0...v0.19.1
 [0.19.0]: https://github.com/JimLiu/open-artifact/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/JimLiu/open-artifact/compare/v0.17.0...v0.18.0

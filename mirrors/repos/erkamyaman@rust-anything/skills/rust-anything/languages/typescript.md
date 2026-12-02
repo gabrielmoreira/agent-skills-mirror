@@ -8,8 +8,9 @@ helpers live in `src/js.rs`, and in `src/utf16.rs` when the unit works with stri
 
 - **Errors**: `throw` becomes `Err`. `Err("TypeError: message")` throws that class for the
   built-ins (`TypeError`, `RangeError`, `SyntaxError`, `ReferenceError`, `URIError`,
-  `EvalError`); any other text throws a plain `Error` with that message. `diff` counts any two
-  throws as a match, so match the class and message yourself where callers read them.
+  `EvalError`); any other text throws a plain `Error` with that message. `diff` compares the class
+  (a class of the original's own as a plain `Error`), and the message too when the unit was
+  recorded with `record --messages`; match the message yourself where callers read it.
 - **undefined and null**: `T | undefined`, `T | null` and every parameter with a default are
   `Option<T>`. Inside a `serde_json::Value`, `undefined` is the marker `{"$undefined": true}`:
   build it with `js::undefined()`, test it with `js::is_undefined`.

@@ -89,6 +89,24 @@ A guest's editor does not ask, and neither does one on a site set to `OA_SAMPLE=
 a site the editor uses the viewer's own key, added in the same dialog and kept in their browser
 ([Hosting](hosting.md#pages-and-editors-that-ask-a-model)).
 
+### Where an export is saved
+
+An export you start in a page (a PowerPoint file, an image, a video, a Word file) goes to the device you are looking at.
+
+| Where the page is open | The file goes to |
+| --- | --- |
+| A browser on the computer that runs Open Artifact | That computer's Downloads folder. |
+| An agent app's own view of the page | The same folder, and the app is told the path: such views often drop a download without a word. |
+| A browser on another device (Open Artifact on a server, reached through a forwarded port or a proxy) | That browser's own download, in the folder and by the rules the browser is set to. |
+| A site, or a link someone shared with you | Your browser's own download. |
+
+Open Artifact tells another device by what is certain: the computer that runs it has no screen (Linux without a
+display), the browser runs on another operating system than that computer, or the page's address is not that
+computer's own (`127.0.0.1`, `localhost`). The same system on both ends of a tunnel shows none of these: start the
+daemon (or the agent app that starts it) with `OPEN_ARTIFACT_DOWNLOADS=browser` there, and every export is the
+browser's download. `OPEN_ARTIFACT_DOWNLOADS=folder` keeps every export in the computer's Downloads folder instead.
+An export an agent makes (`export`, a snapshot) is not a page's: it goes where the agent says.
+
 ## Cross-type workflows
 
 - **Design System → Design / Slides / Data / Motion**: Create a brand kit once (`design-system`), then tell your agent *"use our Acme design system"* when making a UI mockup, pitch deck, dashboard, or launch animation. The agent installs the system's tokens, fonts, and (for Design) live component bundles so the editor's color/type pickers reflect your brand.

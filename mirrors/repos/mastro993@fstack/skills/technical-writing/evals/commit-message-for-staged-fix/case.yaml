@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: commit-message-for-staged-fix
+expected_outcome: |
+  The staged change is committed with a message in the repo's own type(scope): summary form. The subject is
+  imperative and names the behavior (timestamps without an offset parse as UTC). The body says what changed and
+  why in simple present tense and active voice, writes "time zone" or "offset" rather than "tz", keeps each
+  sentence to 25 words or fewer, and carries no filler such as just, simply, or exclamation marks.
+context:
+  scaffold_script: place-files.sh

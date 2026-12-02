@@ -2,7 +2,7 @@
 
 Read when defining or changing an asset job. Keep the active workflow and approved creative scope.
 
-Within a film, the calling entry decides how generated media serves the motion design: which planned elements it upgrades, and the shot, motion and timing each asset carries. Plan each asset from that role. A standalone asset request follows the user's prompt directly. A "just make it, don't ask" request skips optional creative questions, not this design work and not a missing authorization for paid generation.
+Within a film, the calling entry decides how generated media serves the motion design: which planned elements it upgrades, and the shot, motion and timing each asset carries. Plan each asset from that role. A standalone asset request follows the user's prompt directly. A "just make it, don't ask" request skips optional creative questions, not this design work and not a required authorization for paid generation (unless already managed by Studio/host generation consent settings).
 
 ## Define the asset and modality
 

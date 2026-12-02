@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tradermonty/claude-trading-skills` — 26 default patterns, 5 followed patterns, 1468 file(s) materialized.
+Mirror of `tradermonty/claude-trading-skills` — 26 default patterns, 5 followed patterns, 1483 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tradermonty/claude-trading-skills` — 26 default patterns, 5 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 1468 |
+| Files         | 1483 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -1482,55 +1482,70 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1417 | ✓ | [`skills/value-dividend-screener/scripts/tests/test_shared_fmp_transport.py`](skills/value-dividend-screener/scripts/tests/test_shared_fmp_transport.py) |
 | 1418 | ✓ | [`skills/value-dividend-screener/SKILL.md`](skills/value-dividend-screener/SKILL.md) |
 | 1419 | ✓ | [`skills/vcp-screener/references/fmp_api_endpoints.md`](skills/vcp-screener/references/fmp_api_endpoints.md) |
-| 1420 | ✓ | [`skills/vcp-screener/references/scoring_system.md`](skills/vcp-screener/references/scoring_system.md) |
-| 1421 | ✓ | [`skills/vcp-screener/references/vcp_methodology.md`](skills/vcp-screener/references/vcp_methodology.md) |
-| 1422 | ✓ | [`skills/vcp-screener/requirements.txt`](skills/vcp-screener/requirements.txt) |
-| 1423 | ✓ | [`skills/vcp-screener/scripts/_fmp_compat.py`](skills/vcp-screener/scripts/_fmp_compat.py) |
-| 1424 | ✓ | [`skills/vcp-screener/scripts/_price_bars.py`](skills/vcp-screener/scripts/_price_bars.py) |
-| 1425 | ✓ | [`skills/vcp-screener/scripts/calculators/__init__.py`](skills/vcp-screener/scripts/calculators/__init__.py) |
-| 1426 | ✓ | [`skills/vcp-screener/scripts/calculators/execution_state.py`](skills/vcp-screener/scripts/calculators/execution_state.py) |
-| 1427 | ✓ | [`skills/vcp-screener/scripts/calculators/forward_outcome.py`](skills/vcp-screener/scripts/calculators/forward_outcome.py) |
-| 1428 | ✓ | [`skills/vcp-screener/scripts/calculators/pattern_classifier.py`](skills/vcp-screener/scripts/calculators/pattern_classifier.py) |
-| 1429 | ✓ | [`skills/vcp-screener/scripts/calculators/pivot_proximity_calculator.py`](skills/vcp-screener/scripts/calculators/pivot_proximity_calculator.py) |
-| 1430 | ✓ | [`skills/vcp-screener/scripts/calculators/relative_strength_calculator.py`](skills/vcp-screener/scripts/calculators/relative_strength_calculator.py) |
-| 1431 | ✓ | [`skills/vcp-screener/scripts/calculators/trend_template_calculator.py`](skills/vcp-screener/scripts/calculators/trend_template_calculator.py) |
-| 1432 | ✓ | [`skills/vcp-screener/scripts/calculators/vcp_pattern_calculator.py`](skills/vcp-screener/scripts/calculators/vcp_pattern_calculator.py) |
-| 1433 | ✓ | [`skills/vcp-screener/scripts/calculators/volume_pattern_calculator.py`](skills/vcp-screener/scripts/calculators/volume_pattern_calculator.py) |
-| 1434 | ✓ | [`skills/vcp-screener/scripts/coverage_client.py`](skills/vcp-screener/scripts/coverage_client.py) |
-| 1435 | ✓ | [`skills/vcp-screener/scripts/evaluation_coverage.py`](skills/vcp-screener/scripts/evaluation_coverage.py) |
-| 1436 | ✓ | [`skills/vcp-screener/scripts/fmp_client.py`](skills/vcp-screener/scripts/fmp_client.py) |
-| 1437 | ✓ | [`skills/vcp-screener/scripts/historical_report.py`](skills/vcp-screener/scripts/historical_report.py) |
-| 1438 | ✓ | [`skills/vcp-screener/scripts/historical_scanner.py`](skills/vcp-screener/scripts/historical_scanner.py) |
-| 1439 | ✓ | [`skills/vcp-screener/scripts/price_bar_utils.py`](skills/vcp-screener/scripts/price_bar_utils.py) |
-| 1440 | ✓ | [`skills/vcp-screener/scripts/report_generator.py`](skills/vcp-screener/scripts/report_generator.py) |
-| 1441 | ✓ | [`skills/vcp-screener/scripts/scorer.py`](skills/vcp-screener/scripts/scorer.py) |
-| 1442 | ✓ | [`skills/vcp-screener/scripts/screen_vcp.py`](skills/vcp-screener/scripts/screen_vcp.py) |
-| 1443 | ✓ | [`skills/vcp-screener/scripts/tests/conftest.py`](skills/vcp-screener/scripts/tests/conftest.py) |
-| 1444 | ✓ | [`skills/vcp-screener/scripts/tests/healthy_remaining_reports.json`](skills/vcp-screener/scripts/tests/healthy_remaining_reports.json) |
-| 1445 | ✓ | [`skills/vcp-screener/scripts/tests/healthy_short_history.json`](skills/vcp-screener/scripts/tests/healthy_short_history.json) |
-| 1446 | ✓ | [`skills/vcp-screener/scripts/tests/test_evaluation_coverage.py`](skills/vcp-screener/scripts/tests/test_evaluation_coverage.py) |
-| 1447 | ✓ | [`skills/vcp-screener/scripts/tests/test_fmp_client_historical.py`](skills/vcp-screener/scripts/tests/test_fmp_client_historical.py) |
-| 1448 | ✓ | [`skills/vcp-screener/scripts/tests/test_fmp_stable_migration.py`](skills/vcp-screener/scripts/tests/test_fmp_stable_migration.py) |
-| 1449 | ✓ | [`skills/vcp-screener/scripts/tests/test_historical_vcp.py`](skills/vcp-screener/scripts/tests/test_historical_vcp.py) |
-| 1450 | ✓ | [`skills/vcp-screener/scripts/tests/test_history_problem.py`](skills/vcp-screener/scripts/tests/test_history_problem.py) |
-| 1451 | ✓ | [`skills/vcp-screener/scripts/tests/test_plan_gated_message.py`](skills/vcp-screener/scripts/tests/test_plan_gated_message.py) |
-| 1452 | ✓ | [`skills/vcp-screener/scripts/tests/test_price_bars_contract.py`](skills/vcp-screener/scripts/tests/test_price_bars_contract.py) |
-| 1453 | ✓ | [`skills/vcp-screener/scripts/tests/test_price_gap_review_compatibility.py`](skills/vcp-screener/scripts/tests/test_price_gap_review_compatibility.py) |
-| 1454 | ✓ | [`skills/vcp-screener/scripts/tests/test_remaining_price_gaps.py`](skills/vcp-screener/scripts/tests/test_remaining_price_gaps.py) |
-| 1455 | ✓ | [`skills/vcp-screener/scripts/tests/test_vcp_price_gaps.py`](skills/vcp-screener/scripts/tests/test_vcp_price_gaps.py) |
-| 1456 | ✓ | [`skills/vcp-screener/scripts/tests/test_vcp_screener.py`](skills/vcp-screener/scripts/tests/test_vcp_screener.py) |
-| 1457 | ✓ | [`skills/vcp-screener/SKILL.md`](skills/vcp-screener/SKILL.md) |
-| 1458 | ✓ | [`skills/weekly-performance-digest/references/weekly-digest-metrics.md`](skills/weekly-performance-digest/references/weekly-digest-metrics.md) |
-| 1459 | ✓ | [`skills/weekly-performance-digest/requirements.txt`](skills/weekly-performance-digest/requirements.txt) |
-| 1460 | ✓ | [`skills/weekly-performance-digest/scripts/generate_weekly_digest.py`](skills/weekly-performance-digest/scripts/generate_weekly_digest.py) |
-| 1461 | ✓ | [`skills/weekly-performance-digest/scripts/tests/conftest.py`](skills/weekly-performance-digest/scripts/tests/conftest.py) |
-| 1462 | ✓ | [`skills/weekly-performance-digest/scripts/tests/test_generate_weekly_digest.py`](skills/weekly-performance-digest/scripts/tests/test_generate_weekly_digest.py) |
-| 1463 | ✓ | [`skills/weekly-performance-digest/SKILL.md`](skills/weekly-performance-digest/SKILL.md) |
-| 1464 | → | [`docs/dev/maintenance-runbook.md`](docs/dev/maintenance-runbook.md) |
-| 1465 | → | [`docs/dev/production-verification.md`](docs/dev/production-verification.md) |
-| 1466 | → | [`docs/dev/provider-contracts.md`](docs/dev/provider-contracts.md) |
-| 1467 | → | [`docs/dev/release-compatibility.md`](docs/dev/release-compatibility.md) |
-| 1468 | → | [`workflows/README.md`](workflows/README.md) |
+| 1420 | ✓ | [`skills/vcp-screener/references/minervini_2021_usic_entries.csv`](skills/vcp-screener/references/minervini_2021_usic_entries.csv) |
+| 1421 | ✓ | [`skills/vcp-screener/references/minervini_setup_taxonomy.md`](skills/vcp-screener/references/minervini_setup_taxonomy.md) |
+| 1422 | ✓ | [`skills/vcp-screener/references/scoring_system.md`](skills/vcp-screener/references/scoring_system.md) |
+| 1423 | ✓ | [`skills/vcp-screener/references/vcp_methodology.md`](skills/vcp-screener/references/vcp_methodology.md) |
+| 1424 | ✓ | [`skills/vcp-screener/requirements.txt`](skills/vcp-screener/requirements.txt) |
+| 1425 | ✓ | [`skills/vcp-screener/scripts/_fmp_compat.py`](skills/vcp-screener/scripts/_fmp_compat.py) |
+| 1426 | ✓ | [`skills/vcp-screener/scripts/_price_bars.py`](skills/vcp-screener/scripts/_price_bars.py) |
+| 1427 | ✓ | [`skills/vcp-screener/scripts/calculators/__init__.py`](skills/vcp-screener/scripts/calculators/__init__.py) |
+| 1428 | ✓ | [`skills/vcp-screener/scripts/calculators/breakout_today_calculator.py`](skills/vcp-screener/scripts/calculators/breakout_today_calculator.py) |
+| 1429 | ✓ | [`skills/vcp-screener/scripts/calculators/execution_state.py`](skills/vcp-screener/scripts/calculators/execution_state.py) |
+| 1430 | ✓ | [`skills/vcp-screener/scripts/calculators/forward_outcome.py`](skills/vcp-screener/scripts/calculators/forward_outcome.py) |
+| 1431 | ✓ | [`skills/vcp-screener/scripts/calculators/pattern_classifier.py`](skills/vcp-screener/scripts/calculators/pattern_classifier.py) |
+| 1432 | ✓ | [`skills/vcp-screener/scripts/calculators/pivot_proximity_calculator.py`](skills/vcp-screener/scripts/calculators/pivot_proximity_calculator.py) |
+| 1433 | ✓ | [`skills/vcp-screener/scripts/calculators/relative_strength_calculator.py`](skills/vcp-screener/scripts/calculators/relative_strength_calculator.py) |
+| 1434 | ✓ | [`skills/vcp-screener/scripts/calculators/setup_candidate_calculator.py`](skills/vcp-screener/scripts/calculators/setup_candidate_calculator.py) |
+| 1435 | ✓ | [`skills/vcp-screener/scripts/calculators/setup_rank_calculator.py`](skills/vcp-screener/scripts/calculators/setup_rank_calculator.py) |
+| 1436 | ✓ | [`skills/vcp-screener/scripts/calculators/trend_template_calculator.py`](skills/vcp-screener/scripts/calculators/trend_template_calculator.py) |
+| 1437 | ✓ | [`skills/vcp-screener/scripts/calculators/vcp_pattern_calculator.py`](skills/vcp-screener/scripts/calculators/vcp_pattern_calculator.py) |
+| 1438 | ✓ | [`skills/vcp-screener/scripts/calculators/volume_pattern_calculator.py`](skills/vcp-screener/scripts/calculators/volume_pattern_calculator.py) |
+| 1439 | ✓ | [`skills/vcp-screener/scripts/coverage_client.py`](skills/vcp-screener/scripts/coverage_client.py) |
+| 1440 | ✓ | [`skills/vcp-screener/scripts/eval_minervini_recall.py`](skills/vcp-screener/scripts/eval_minervini_recall.py) |
+| 1441 | ✓ | [`skills/vcp-screener/scripts/evaluation_coverage.py`](skills/vcp-screener/scripts/evaluation_coverage.py) |
+| 1442 | ✓ | [`skills/vcp-screener/scripts/fmp_client.py`](skills/vcp-screener/scripts/fmp_client.py) |
+| 1443 | ✓ | [`skills/vcp-screener/scripts/historical_report.py`](skills/vcp-screener/scripts/historical_report.py) |
+| 1444 | ✓ | [`skills/vcp-screener/scripts/historical_scanner.py`](skills/vcp-screener/scripts/historical_scanner.py) |
+| 1445 | ✓ | [`skills/vcp-screener/scripts/price_bar_utils.py`](skills/vcp-screener/scripts/price_bar_utils.py) |
+| 1446 | ✓ | [`skills/vcp-screener/scripts/report_generator.py`](skills/vcp-screener/scripts/report_generator.py) |
+| 1447 | ✓ | [`skills/vcp-screener/scripts/scorer.py`](skills/vcp-screener/scripts/scorer.py) |
+| 1448 | ✓ | [`skills/vcp-screener/scripts/screen_vcp.py`](skills/vcp-screener/scripts/screen_vcp.py) |
+| 1449 | ✓ | [`skills/vcp-screener/scripts/tests/conftest.py`](skills/vcp-screener/scripts/tests/conftest.py) |
+| 1450 | ✓ | [`skills/vcp-screener/scripts/tests/healthy_remaining_reports.json`](skills/vcp-screener/scripts/tests/healthy_remaining_reports.json) |
+| 1451 | ✓ | [`skills/vcp-screener/scripts/tests/healthy_short_history.json`](skills/vcp-screener/scripts/tests/healthy_short_history.json) |
+| 1452 | ✓ | [`skills/vcp-screener/scripts/tests/test_breakout_today.py`](skills/vcp-screener/scripts/tests/test_breakout_today.py) |
+| 1453 | ✓ | [`skills/vcp-screener/scripts/tests/test_eval_minervini_recall.py`](skills/vcp-screener/scripts/tests/test_eval_minervini_recall.py) |
+| 1454 | ✓ | [`skills/vcp-screener/scripts/tests/test_evaluation_coverage.py`](skills/vcp-screener/scripts/tests/test_evaluation_coverage.py) |
+| 1455 | ✓ | [`skills/vcp-screener/scripts/tests/test_fmp_client_historical.py`](skills/vcp-screener/scripts/tests/test_fmp_client_historical.py) |
+| 1456 | ✓ | [`skills/vcp-screener/scripts/tests/test_fmp_stable_migration.py`](skills/vcp-screener/scripts/tests/test_fmp_stable_migration.py) |
+| 1457 | ✓ | [`skills/vcp-screener/scripts/tests/test_focus.py`](skills/vcp-screener/scripts/tests/test_focus.py) |
+| 1458 | ✓ | [`skills/vcp-screener/scripts/tests/test_historical_vcp.py`](skills/vcp-screener/scripts/tests/test_historical_vcp.py) |
+| 1459 | ✓ | [`skills/vcp-screener/scripts/tests/test_history_problem.py`](skills/vcp-screener/scripts/tests/test_history_problem.py) |
+| 1460 | ✓ | [`skills/vcp-screener/scripts/tests/test_plan_gated_message.py`](skills/vcp-screener/scripts/tests/test_plan_gated_message.py) |
+| 1461 | ✓ | [`skills/vcp-screener/scripts/tests/test_price_bars_contract.py`](skills/vcp-screener/scripts/tests/test_price_bars_contract.py) |
+| 1462 | ✓ | [`skills/vcp-screener/scripts/tests/test_price_gap_review_compatibility.py`](skills/vcp-screener/scripts/tests/test_price_gap_review_compatibility.py) |
+| 1463 | ✓ | [`skills/vcp-screener/scripts/tests/test_remaining_price_gaps.py`](skills/vcp-screener/scripts/tests/test_remaining_price_gaps.py) |
+| 1464 | ✓ | [`skills/vcp-screener/scripts/tests/test_setup_candidate_calculator.py`](skills/vcp-screener/scripts/tests/test_setup_candidate_calculator.py) |
+| 1465 | ✓ | [`skills/vcp-screener/scripts/tests/test_setup_candidate_integration.py`](skills/vcp-screener/scripts/tests/test_setup_candidate_integration.py) |
+| 1466 | ✓ | [`skills/vcp-screener/scripts/tests/test_setup_rank.py`](skills/vcp-screener/scripts/tests/test_setup_rank.py) |
+| 1467 | ✓ | [`skills/vcp-screener/scripts/tests/test_short_base.py`](skills/vcp-screener/scripts/tests/test_short_base.py) |
+| 1468 | ✓ | [`skills/vcp-screener/scripts/tests/test_us_universe.py`](skills/vcp-screener/scripts/tests/test_us_universe.py) |
+| 1469 | ✓ | [`skills/vcp-screener/scripts/tests/test_vcp_price_gaps.py`](skills/vcp-screener/scripts/tests/test_vcp_price_gaps.py) |
+| 1470 | ✓ | [`skills/vcp-screener/scripts/tests/test_vcp_screener.py`](skills/vcp-screener/scripts/tests/test_vcp_screener.py) |
+| 1471 | ✓ | [`skills/vcp-screener/scripts/us_universe.py`](skills/vcp-screener/scripts/us_universe.py) |
+| 1472 | ✓ | [`skills/vcp-screener/SKILL.md`](skills/vcp-screener/SKILL.md) |
+| 1473 | ✓ | [`skills/weekly-performance-digest/references/weekly-digest-metrics.md`](skills/weekly-performance-digest/references/weekly-digest-metrics.md) |
+| 1474 | ✓ | [`skills/weekly-performance-digest/requirements.txt`](skills/weekly-performance-digest/requirements.txt) |
+| 1475 | ✓ | [`skills/weekly-performance-digest/scripts/generate_weekly_digest.py`](skills/weekly-performance-digest/scripts/generate_weekly_digest.py) |
+| 1476 | ✓ | [`skills/weekly-performance-digest/scripts/tests/conftest.py`](skills/weekly-performance-digest/scripts/tests/conftest.py) |
+| 1477 | ✓ | [`skills/weekly-performance-digest/scripts/tests/test_generate_weekly_digest.py`](skills/weekly-performance-digest/scripts/tests/test_generate_weekly_digest.py) |
+| 1478 | ✓ | [`skills/weekly-performance-digest/SKILL.md`](skills/weekly-performance-digest/SKILL.md) |
+| 1479 | → | [`docs/dev/maintenance-runbook.md`](docs/dev/maintenance-runbook.md) |
+| 1480 | → | [`docs/dev/production-verification.md`](docs/dev/production-verification.md) |
+| 1481 | → | [`docs/dev/provider-contracts.md`](docs/dev/provider-contracts.md) |
+| 1482 | → | [`docs/dev/release-compatibility.md`](docs/dev/release-compatibility.md) |
+| 1483 | → | [`workflows/README.md`](workflows/README.md) |
 
 ---
 

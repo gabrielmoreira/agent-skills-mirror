@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `getpaseo/paseo` — 26 default patterns, 53 followed patterns, 70 file(s) materialized.
+Mirror of `getpaseo/paseo` — 26 default patterns, 52 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `getpaseo/paseo` — 26 default patterns, 53 followed patterns, 70 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 53 |
-| Files         | 70 |
+| Followed pats | 52 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,7 +73,6 @@ Mirror of `getpaseo/paseo` — 26 default patterns, 53 followed patterns, 70 fil
 - `docs/custom-providers.md`
 - `docs/plugins.md`
 - `docs/website-i18n.md`
-- `docs/service-proxy.md`
 - `docs/relay-endpoint-security.md`
 - `docs/development.md`
 - `docs/rpc-namespacing.md`
@@ -170,17 +169,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 57 | → | [`docs/release.md`](docs/release.md) |
 | 58 | → | [`docs/rpc-namespacing.md`](docs/rpc-namespacing.md) |
 | 59 | → | [`docs/running-indicators.md`](docs/running-indicators.md) |
-| 60 | → | [`docs/service-proxy.md`](docs/service-proxy.md) |
-| 61 | → | [`docs/terminal-activity.md`](docs/terminal-activity.md) |
-| 62 | → | [`docs/terminal-performance.md`](docs/terminal-performance.md) |
-| 63 | → | [`docs/terminal-rendering.md`](docs/terminal-rendering.md) |
-| 64 | → | [`docs/terminal-worker.md`](docs/terminal-worker.md) |
-| 65 | → | [`docs/testing.md`](docs/testing.md) |
-| 66 | → | [`docs/timeline-sync.md`](docs/timeline-sync.md) |
-| 67 | → | [`docs/unistyles.md`](docs/unistyles.md) |
-| 68 | → | [`docs/website-i18n.md`](docs/website-i18n.md) |
-| 69 | → | [`public-docs/hub/security.md`](public-docs/hub/security.md) |
-| 70 | → | [`SECURITY.md`](SECURITY.md) |
+| 60 | → | [`docs/terminal-activity.md`](docs/terminal-activity.md) |
+| 61 | → | [`docs/terminal-performance.md`](docs/terminal-performance.md) |
+| 62 | → | [`docs/terminal-rendering.md`](docs/terminal-rendering.md) |
+| 63 | → | [`docs/terminal-worker.md`](docs/terminal-worker.md) |
+| 64 | → | [`docs/testing.md`](docs/testing.md) |
+| 65 | → | [`docs/timeline-sync.md`](docs/timeline-sync.md) |
+| 66 | → | [`docs/unistyles.md`](docs/unistyles.md) |
+| 67 | → | [`docs/website-i18n.md`](docs/website-i18n.md) |
+| 68 | → | [`public-docs/hub/security.md`](public-docs/hub/security.md) |
+| 69 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

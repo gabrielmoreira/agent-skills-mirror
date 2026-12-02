@@ -56,6 +56,13 @@ page and its descendants, read
 changes. It also covers inspecting and reusing a group the user created manually.
 Use the embedded IM, Wiki and Drive guides for the actual commands.
 
+## Group messages
+
+Send a new message for a standalone notice, handoff, or link delivery. Use the
+embedded IM guide's reply action when responding to a specific message, after
+verifying its message ID and conversation. Follow the host's Feishu send
+authorization for the resolved recipient and content.
+
 ## Workflow
 
 For authorized bulk page- or minute-permission changes (including cross-tenant grants, export/copy settings, or interrupted permission updates),
@@ -145,6 +152,9 @@ a replacement.
 6. For writes, use `--dry-run` when the command supports a useful preview. If a
    high-risk write exits `10`, present the proposed action and wait for explicit
    human confirmation; never append `--yes` automatically.
+   For a user-identity workflow with later operations whose scopes have not
+   been verified, use the [scope preflight](references/auth-recovery.md#check-workflow-scopes)
+   before the first operation. Use the same preflight before requesting consent.
 7. Separate transport completion from business success. Process exit `0` alone
    does not prove the requested result; for JSON output, inspect `ok` and errors
    as well. Outer `ok == true` does not prove each item succeeded. Do not test for

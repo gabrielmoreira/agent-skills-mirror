@@ -132,7 +132,7 @@ source가 한 번 저장되기 전에 검증되며, 이후의 네이티브 파�
 
 Client ID는 `claude`, `codex`, `cursor`, `vscode`, `opencode`, `kilocode`,
 `grok`, `antigravity`, `amp`, `claude-desktop`, `cline`, `copilot`, `factory`, `gemini`,
-`goose`, `hermes`, `junie`, `kiro`, `lmstudio`, `warp`, `windsurf`, `pi`, `omp`입니다.
+`goose`, `hermes`, `junie`, `kiro`, `lmstudio`, `openclaw`, `warp`, `windsurf`, `pi`, `omp`입니다.
 `--target`과 `--from`은 다른 명령이 Antigravity CLI를 부르는 이름인 `agy`와 `antigravity-cli`도
 `antigravity`로 받으며, source에는 `antigravity`가 저장됩니다.
 `grok`은 공식 xAI Grok CLI를 의미합니다. 서버 이름은 문자, 숫자, 점, 밑줄, 하이픈을
@@ -151,10 +151,12 @@ servers:
     targets: [codex, claude]
     options:
       codex:
-        default_tools_approval_mode: approve
+        default_tools_approval_mode: prompt
       claude:
         timeout: 600000
 ```
+
+`prompt`를 지정하면 Codex는 이 서버의 도구를 실행하기 전에 확인을 요청합니다. 이 페이지의 이전 예시는 `approve`였으며, 이 값은 확인 없이 실행합니다. Skillshare는 저장된 값을 그대로 쓰고 자동으로 바꾸지 않습니다. 이전 예시를 복사했고 Codex가 확인을 요청하길 원한다면 `prompt`로 바꾸고 `skillshare sync mcp`를 실행하세요.
 
 - 값은 문자열, 숫자, 불리언, 그 목록, 또는 그 매핑입니다. `null`과 매핑의 목록은 거부됩니다. 모든 네이티브 형식이 이를 다시 쓸 수 있는 것은 아니기 때문입니다.
 - `url`, `command`, `env`, `headers`, `type`, `enabled`, Codex `enabled_tools`처럼 Skillshare가 서버 자체 설정에서 작성하는 필드는 거부됩니다.
@@ -168,8 +170,9 @@ servers:
 - import는 여기에 이식 가능한 형태가 없는 Agent의 네이티브 필드를 해당 Agent의 ID 아래에 넣습니다. 예를 들어 Claude Code의 `alwaysLoad`는 `options.claude` 아래에 들어갑니다. 이름(또는 내부 이름)이 자격 증명을 나타내는 필드(`auth`, `key`, `token`, `secret`, `bearer`, `cookie` 등)와 위 규칙이 거부하는 필드는 경고와 함께 제외됩니다. `--from` 없이 가져온 파일이나 붙여넣은 텍스트, 또는 대시보드에서 **From**을 **Any Agent**로 둔 채 붙여넣은 JSON은 형식을 추측하므로, 그 네이티브 필드는 경고로 표시되고 제외됩니다.
 - sync는 이름 변경 후처럼 항목을 다시 만들 때 해당 필드를 다시 작성합니다.
   source에서 option을 빼면 다음 sync가 작성했던 필드를 제거합니다. 단, 그 뒤 Agent가 변경했다면 제거하지 않으며, 이는 import 또는 replace로 해결할 충돌입니다.
-- 대시보드에서는 서버 대화 상자의 **기타 Agent 설정**에서 편집합니다. Agent를 고른 뒤 필드를 JSON
-  객체로 입력합니다. 텍스트를 비우면 해당 Agent의 `options`가 제거됩니다.
+- 대시보드에서는 서버 대화 상자에 체크한 Agent마다 섹션이 나열됩니다. Agent를 고른 뒤 필드를 JSON
+  객체로 입력합니다. Codex와 Claude Code에서는 **예시 넣기**가 빈 입력란에 편집할 예시 필드를
+  채워 줍니다. 텍스트를 비우면 해당 Agent의 `options`가 제거됩니다.
 
 ### Keep a server without syncing it {#keep-a-server-without-syncing-it}
 
@@ -233,11 +236,14 @@ client에서 동작합니다.
 | [Junie](https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html) | `~/.junie/mcp/mcp.json` | `.junie/mcp/mcp.json` | `mcpServers` |
 | [Kiro](https://kiro.dev/docs/mcp/configuration/) | `~/.kiro/settings/mcp.json` | `.kiro/settings/mcp.json` | `mcpServers` |
 | [LM Studio](https://lmstudio.ai/docs/app/mcp) | `~/.lmstudio/mcp.json` | Global only | `mcpServers` |
+| [OpenClaw](https://docs.openclaw.ai/tools/mcp) | `~/.openclaw/openclaw.json` | Global only | `mcp.servers` |
 | [Warp](https://docs.warp.dev/agents/capabilities/mcp/) | `~/.warp/.mcp.json` | `.warp/.mcp.json` | `mcpServers` |
 | [Windsurf (Cascade)](https://docs.devin.ai/desktop/cascade/mcp) | `~/.codeium/windsurf/mcp_config.json` | Global only | `mcpServers` |
 | [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi/blob/v18.6.1/docs/mcp-config.md) | `~/.omp/agent/mcp.json` | `.omp/mcp.json` | `mcpServers` |
 
 Hermes는 Global MCP만 지원하며 `mcp_servers`(YAML)를 사용합니다. stdio와 Streamable HTTP를 지원하고 SSE 가져오기는 거부합니다. 절대 경로 `HERMES_HOME`으로 다른 home/profile을 선택할 수 있습니다. 지정하지 않으면 default profile(Windows: `%LOCALAPPDATA%/hermes`)을 사용하며 active profile, `--profile`, `HERMES_DATA_DIR_SUFFIX`는 추적하지 않습니다. `fromEnv`는 `${VAR}`를 출력하고 env/header 가져오기는 `${env:VAR}`도 허용합니다. OAuth는 `options.hermes: {auth: oauth}`로 설정합니다. 가져오기는 `auth`/`oauth`를 유지하지만 일반 텍스트 자격 증명은 거부하므로 전체 값을 `${VAR}` 참조로 바꾸세요. 다른 네이티브 필드는 모든 Agent와 마찬가지로 `options.hermes` 아래에 들어갑니다. 로그인, `.env`, token 및 refresh state는 Hermes가 관리합니다. 같은 profile에서 `hermes mcp login NAME`을 실행하세요. YAML 보존 규칙과 제한은 Goose와 같습니다.
+
+OpenClaw는 `openclaw.json`의 `mcp.servers` 아래에 서버를 보관합니다. Sync는 OpenClaw와 같은 변수를 같은 순서로 따릅니다: `OPENCLAW_CONFIG_PATH`(파일), `OPENCLAW_STATE_DIR`(해당 폴더), `OPENCLAW_PROFILE`(`~/.openclaw-<profile>`), `OPENCLAW_HOME`(home 폴더). 각 경로는 절대 경로여야 합니다. Skillshare에는 OpenClaw용 프로젝트 MCP 대상이 없습니다. 편집해도 주석, 다른 설정, 관리 대상이 아닌 서버는 유지됩니다. OpenClaw가 직접 쓰면 파일이 일반 JSON이 됩니다. 따옴표 없는 키나 작은따옴표 같은 JSON5 문법으로 직접 작성한 파일은 편집할 수 없으며, 설정, `mcp`, `mcp.servers`에 `$include`를 사용하는 파일도 편집할 수 없습니다. 원격 서버에는 `transport: streamable-http`를 작성합니다. 지정하지 않으면 OpenClaw가 SSE로 연결하기 때문입니다. SSE 서버나 `transport` 없는 `url`을 가져오는 것은 차단됩니다. `fromEnv`는 `${VAR}`를 작성하며 OpenClaw는 대문자 이름만 읽으므로 소문자 `fromEnv`는 거부됩니다. 도구 정책은 `toolFilter`가 됩니다: `allow`는 `include`, `deny`는 `exclude`이며 `*` 패턴은 같습니다. `requestTimeoutMs` 같은 다른 필드는 `options.openclaw` 아래에 들어가며, `timeout`이나 `workingDirectory`처럼 OpenClaw가 거부하는 이름은 그곳에서도 거부됩니다. 가져오기는 `auth`와 `oauth`를 `options.openclaw` 아래에 유지합니다. 로그인 자체는 OpenClaw가 관리합니다.
 
 대시보드의 서버 폼은 `fromEnv` 참조를 포함해 HTTP 헤더를 환경 변수와 동일한 방식으로
 편집합니다. 서버 메뉴와 폼의 파일 개수 옆에 있는 **View what each Agent gets**는,
@@ -328,7 +334,7 @@ mode에서는 프로젝트에 MCP 파일이 있거나 client가 전역적으로 
 - VS Code는 `User/profiles/` 아래의 기본이 아닌 각 프로필마다 별도의 `mcp.json`을
   유지합니다. Skillshare는 기본 프로필의 파일을 관리합니다.
 
-환경 참조는 Amp, Copilot CLI, Factory, Gemini CLI, Kiro에 대해 `${VARIABLE}`로,
+환경 참조는 Amp, Copilot CLI, Factory, Gemini CLI, Hermes Agent, Kiro, OpenClaw(대문자 이름만)에 대해 `${VARIABLE}`로,
 Cline과 Windsurf에 대해 `${env:VARIABLE}`로 내보내집니다. Claude Desktop, Goose,
 Junie, LM Studio, Warp는 네이티브 보간이 검증되지 않았기 때문에 현재 `fromEnv`와
 `bearerToken` export를 거부합니다. 사용자 정의 자격 증명이 없는 연결을 사용하거나,
@@ -687,7 +693,7 @@ Global mode에서는 대시보드에 **프로젝트** 페이지가 있습니다.
   **Only in this project**는 해당 프로젝트에만 존재하는 서버를 나열합니다.
 - MCP 페이지에서 서버의 대화상자에는 **Loads in**이 있습니다: **Every project** 또는
   **Chosen projects**. shared 서버가 있으면 목록이 **Global**과 **Only in chosen projects**로 나뉘고, shared 서버의 행에는 **N projects**가 표시됩니다. 그 행을 펼치거나 대화 상자에서 **Chosen projects**를 고르면 `mcp.projects`의 루트마다 체크박스가 나옵니다. **Save**는 체크하거나 해제한 모든 루트의 `use`에서 이름을 한 번에 추가하거나 제거합니다. **Add folder…**는 아직 목록에 없는 루트를 추가하며, 자체 `targets`가 없으므로 `mcp.targets`를 사용합니다. 같은 이름의 서버를 자체적으로 정의한 루트에는 **Has its own**과 그 이름이 표시됩니다. 각 루트의 화살표는 그 프로젝트의 **MCP** 탭을 엽니다. 체크 표시가 저장되거나 취소될 때까지(대화상자에서는 다른 필드도 포함해) 기다립니다.
-- shared 서버를 사용하는 프로젝트는 그 설정 일부를 [override](#override-a-shared-server)할 수 있습니다. MCP 페이지에서 행을 펼치면 그 서버를 쓰는 각 프로젝트의 override가 표시되고, override 없이 Pi의 tool exposure를 상속하면 그 값이 표시됩니다. 각 행에는 **Override** 또는 **Edit override**가 있으며, 행 헤더에는 override 개수가 표시됩니다. 서버 대화상자의 프로젝트 목록도 같은 내용을 버튼 없이 보여 줍니다. 프로젝트의 **MCP** 탭에서는 override한 서버에 **Overridden** 태그가 붙고, 그 아래 한 줄에 프로젝트가 바꾸는 내용이 표시되며, 연필 버튼을 누르면 같은 대화상자가 열립니다. 대화상자는 연결을 읽기 전용으로 보여 주고 Agents, Pi의 tool exposure, tool policy를 설정할 수 있게 하며, 각각 값을 고르기 전까지는 MCP 페이지를 따릅니다. **Reset to default**는 하나를 되돌립니다. 저장하면 root의 override가 교체되지만, 대화상자에 표시되지 않는 설정(다른 `piOptions`나 `options` 등)은 유지됩니다. shared 서버가 Pi의 `toolExposure`를 설정하면 Pi가 tool policy와 함께 쓰는 것을 거부하므로 도구는 잠깁니다.
+- shared 서버를 사용하는 프로젝트는 그 설정 일부를 [override](#override-a-shared-server)할 수 있습니다. MCP 페이지에서 행을 펼치면 그 서버를 쓰는 각 프로젝트의 override가 표시되고, override 없이 Pi의 tool exposure를 상속하면 그 값이 표시됩니다. 각 행에는 **Override** 또는 **Edit override**가 있으며, 행 헤더에는 override 개수가 표시됩니다. 서버 대화상자의 프로젝트 목록도 같은 내용을 버튼 없이 보여 줍니다. 프로젝트의 **MCP** 탭에서는 override한 서버에 **Overridden** 태그가 붙고, 그 아래 한 줄에 프로젝트가 바꾸는 내용이 표시되며, 연필 버튼을 누르면 같은 대화상자가 열립니다. 대화상자는 연결을 읽기 전용으로 보여 주고 Agents, **Pi tool exposure**(Pi만 읽으며 정보 아이콘에도 그렇게 적혀 있습니다), tool policy를 설정할 수 있게 하며, 각각 값을 고르기 전까지는 MCP 페이지를 따릅니다. **Reset to default**는 하나를 되돌립니다. 저장하면 root의 override가 교체되지만, 대화상자에 표시되지 않는 설정(다른 `piOptions`나 `options` 등)은 유지됩니다. shared 서버가 Pi의 `toolExposure`를 설정하면 Pi가 tool policy와 함께 쓰는 것을 거부하므로 도구는 잠깁니다.
 - 꺼져 있는 서버는 꺼져 있는 Agent의 로고를 표시합니다. 켜져 있는 서버는 로드되는 Agent를 표시하고,
   같은 이름의 프로젝트 서버로 대체되면 아무것도 표시하지 않습니다. 프로젝트의 Agent 중 하나에
   프로젝트별 스위치가 없으면, 해당 행은 그 Agent에서는 서버가 여전히 로드된다고
@@ -1239,6 +1245,7 @@ skillshare mcp import github --from claude --target pi --tools-deny get_secret
 | [Codex](https://developers.openai.com/codex/config-reference) | `enabled_tools`와 `disabled_tools`, 정확한 이름만. Codex는 `enabled_tools` 다음에 `disabled_tools`를 적용합니다 | `allow`의 `*` 패턴; 정확한 `allow` 목록으로 합칠 수 없는 `deny`의 `*` 패턴 |
 | [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | `tools`: 허용된 정확한 이름에서 거부된 이름을 뺀 것, 그렇지 않으면 `["*"]` | `allow`의 `*` 패턴; `allow`가 정확한 이름을 나열하지 않을 때의 `deny`(Copilot에는 거부 목록이 없음) |
 | [OpenCode](https://opencode.ai/docs/permissions/), [Kilo Code](https://kilo.ai/docs/code-with-ai/platforms/cli#permissions) | 없음 | 전부. 둘 다 서버 항목 밖의 최상위 `permission` 맵에서 `<server>_<tool>` 키로만 도구를 거릅니다 |
+| [OpenClaw](https://docs.openclaw.ai/tools/mcp) | `toolFilter`: `allow`에서 `include`(`*`인 경우 제외), `deny`에서 `exclude`, `*` 패턴은 동일 | 없음 |
 | 그 밖의 모든 Agent | 없음 | 전부 |
 
 Pi에서는 정확한 도구 이름이 어떤 패턴보다 우선하므로, 거부된 패턴과 일치하는 허용된
@@ -1270,7 +1277,7 @@ Pi의 `toolExposure`는 서버의 `exposure`와 함께 그 정책을 작성했�
 
 ### 대시보드의 도구 {#tool-policy-dashboard}
 
-서버 대화상자에는 target 다음에 **도구** 섹션이 있으며, `disabled` 항목을 제외한 모든
+서버 대화상자에는 **도구** 섹션이 있으며, `disabled` 항목을 제외한 모든
 서버에 표시됩니다. 이 섹션은 항상 표시됩니다. 제목 옆의 정보 아이콘이 섹션을
 설명하고, 요약에는 `모든 도구`, 정책 내용(예: `1개만 허용, 2개 제외`), 또는 도구를 불러온 뒤의
 `9 / 14 선택됨`이 표시됩니다.
@@ -1407,8 +1414,10 @@ Pi 1.0.4의 `--no-mcp`는 해당 실행에서 MCP를 비활성화합니다. `--t
   [`tools`](#tool-policy) 허용 목록이 남긴 도구를 어떻게 제공할지도 정합니다. `toolExposure`보다
   다른 Agent에도 전달되는 `tools`를 우선 사용하세요. 한 서버에 `tools`와 `toolExposure`를
   함께 설정할 수는 없습니다.
-- `timeout`(양수 초), `cwd`, `enabled`, `oauth`, `auth`는 검증됩니다. `description` 같은
-  알 수 없는 필드는 그대로 전달됩니다.
+- `description`(Pi 0.99.2 이상)은 서버가 무엇을 제공하는지 한 문장으로 설명합니다. Pi는 이 설명과 함께
+  서버를 시스템 프롬프트에 나열하고, 도구 검색에서 이 설명으로 서버의 도구 순위를 매깁니다.
+- `timeout`(양수 초), `cwd`, `description`, `enabled`, `oauth`, `auth`는 검증됩니다. 알 수 없는
+  필드는 그대로 전달됩니다.
 - `auth: {provider: NAME}`은 해당 provider의 `/login` 토큰을 bearer 토큰으로 보냅니다.
   https `url`(localhost는 http도 가능)이 필요하며, Pi가 global 파일에서만 읽으므로 global
   모드에서만 쓸 수 있습니다.
@@ -1422,7 +1431,7 @@ Pi 1.0.4의 `--no-mcp`는 해당 실행에서 MCP를 비활성화합니다. `--t
   편집하세요. sync는 이를 유지합니다.
 - 자격 증명은 환경 참조로 두세요. 이식 가능한 env/headers의 `!command` 리터럴 값은
   거부되며, `oauth.clientId` 같은 비밀이 아닌 필드를 포함해 `piOptions` 어디에서든
-  명령 값은 거부됩니다.
+  명령 값은 거부됩니다. `description`은 예외입니다. Pi가 이를 일반 텍스트로 읽으므로 `!`로 시작해도 됩니다.
 
 JSON을 지우거나 JSON에서 필드를 제거하면, Skillshare가 작성했고 변경되지 않은 필드는
 다음 sync에서 Pi 파일에서도 제거됩니다. Pi에서 직접 추가한 필드는 유지됩니다.
@@ -1433,8 +1442,8 @@ skillshare mcp edit docs --pi-options '{"timeout":60}' --no-tui
 skillshare mcp edit docs --pi-options '{}' --no-tui
 ```
 
-대시보드에서는 서버 대화상자의 Pi 블록에 **도구 노출 모드**와 **기타 Pi 설정**이
-있습니다. **Pi 설정**과 **도구 노출 모드** 옆의 정보 아이콘이 이를 설명하며, **Pi 설정**
+대시보드에서는 서버 대화상자의 Pi 섹션에 **설명**, **도구 노출 모드**, **기타 Pi 설정**이
+있습니다. **기타 Pi 설정**에 위의 필드가 설정한 내용만 있는 동안에는 **예시 넣기**가 편집할 예시 필드를 추가합니다. **Pi 설정**과 **도구 노출 모드** 옆의 정보 아이콘이 이를 설명하며, **Pi 설정**
 옆의 링크는 Pi의 MCP 문서를 엽니다. 대화상자는 저장하기 전에 **기타 Pi 설정**의
 `pi-mcp-adapter` 필드를 표시해 줍니다. 도구 섹션에 설정이 있어도 **도구 노출 모드**는
 편집할 수 있습니다. 이때는 `tools`가 작성하는 **기타 Pi 설정**의 `toolExposure`만 거부됩니다.

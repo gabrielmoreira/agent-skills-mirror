@@ -51,6 +51,25 @@ Put the agent's tools in a sandbox that cannot reach the socket, treat the card 
 than a gate, or run the durable agent on Bun. `callerCheck: "off"` is the durable agent's own choice to run
 without the check.
 
+The descendant check only knows the processes the durable agent started. A durable agent whose tools
+start in another way, such as from a separate service, adds its own rule with a function in
+`callerCheck`. The function runs after the descendant check and only for a caller that passed it. It
+can refuse, never allow more. This rule accepts acts only from the Collie service:
+
+```js
+callerCheck: ({ pid }) => pid !== undefined && systemdUnitOf(pid) === "collie.service",
+```
+
+`systemdUnitOf` names a unit only when the process sits directly in a unit of your own user's
+systemd manager: the cgroup path is `/user.slice/user-<uid>.slice/user@<uid>.service/`, then only
+slices, then one last `.service` or `.scope`. `<uid>` is the uid that runs the durable agent. A unit
+nested inside another unit, a system unit, another user's unit and a system with only cgroup v1 give
+no name, so the rule refuses.
+
+This checks where systemd placed the process. It is a convenience, not a wall: a process of your user
+can move itself into a unit's cgroup by writing its pid to that cgroup's `cgroup.procs`, or start
+itself in a unit of that name. The sandbox stays the gate.
+
 ## The socket transport
 
 A private socket keeps out every other user, and its only gate is the path.

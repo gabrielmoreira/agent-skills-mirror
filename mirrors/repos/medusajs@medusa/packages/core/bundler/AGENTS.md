@@ -4,7 +4,7 @@ Bundles the compiled backend of a Medusa app (`.medusa/server`) into one file, `
 
 ## Using this package
 
-`@medusajs/medusa`'s `build` command is the only caller (`packages/medusa/src/commands/build.ts`). It is an optional peer dependency of `@medusajs/medusa`, so a project that bundles adds `@medusajs/bundler` to its own dependencies, in the same version:
+`@medusajs/medusa`'s `build` command is the only caller (`packages/medusa/src/commands/build.ts`). It is a regular dependency of `@medusajs/medusa`, in the same version, so projects don't install it themselves:
 
 ```ts
 const { bundleBackend } = await import("@medusajs/bundler")
@@ -20,6 +20,7 @@ await bundleBackend({
 ```
 
 - Public API (`src/index.ts`): `bundleBackend`, `BUNDLE_FILE_NAME` (`medusa-bundle.js`), `BUNDLE_MARKER`, and the types `BundleBackendOptions` and `Collected`. Everything else is internal.
+- The launcher also has `check`, run only through `node medusa-bundle.js check` (never by the CLI): the bundle's load check, implemented in `@medusajs/medusa`'s `commands/check-bundle.ts`. `bundleBackend` writes `medusa-bundle.packages.json` (the `package.json` of every package copied into the output's `node_modules`, as `nm:` keys) for it to verify.
 - `medusa start` and `medusa db:migrate*` only hand over to `medusa-bundle.js` when its first line is `BUNDLE_MARKER` (`packages/cli/medusa-cli/cli.js`, and `src/create-cli.ts` for `start` when `cli.js` fell back to the full CLI).
 - The collection pass (booting the compiled app without a database to find the manifest, loaded files and file reads) is not here: `@medusajs/medusa` runs it (`commands/utils/bundle/collect.ts`, `collect-runner.ts`) and passes the result as `collect`. `Collected` is the shape it returns.
 - No runtime dependency on any `@medusajs/*` package. `@medusajs/framework` is a dev dependency for `import type` only; anything resolved from Medusa (dotenv, `@medusajs/utils`, `@medusajs/cli`) is resolved from `medusaDist`.
@@ -56,6 +57,7 @@ yarn test
 - The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `bundle-flags.js` in `@medusajs/cli`.
 - `transforms.ts` rewrites `getCallerFilePath` in `@medusajs/utils`; if the compiled output changes, the build fails on purpose rather than shipping wrong paths.
 - `findPackageRoot` is cached per directory and includes the filesystem root; `nearestPackageDir` is not cached and never checks the root. `isBuildToolingPath` (trace) matches the `node_modules` path, `BUILD_TOOLING` against a package name elsewhere.
-- Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app.
+- A plugin's `.medusa/server/src` folder is bundled whole (`pluginDirs`), like the app and first-party packages: its loaders scan folders at run time (jobs, migration scripts) that the collection pass doesn't import.
+- Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app. Only list packages nothing needs at run time: `@swc/helpers` is required by code swc compiled, so the `@swc` scope is not excluded as a whole.
 - Files the collection pass saw read outside the app are embedded in the bundle (served by the virtual fs) only when they are inside a `node_modules` directory or a bundled package's root (`isEmbeddable`). A file a configuration reads while loading (a certificate or secret) is never embedded.
 - `esbuild` is loaded lazily inside `bundleBackend` so importing this package costs nothing when no bundle is built.

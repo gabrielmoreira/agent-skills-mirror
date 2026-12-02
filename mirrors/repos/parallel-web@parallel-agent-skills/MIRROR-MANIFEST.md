@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `parallel-web/parallel-agent-skills` — 26 default patterns, 0 followed patterns, 29 file(s) materialized.
+Mirror of `parallel-web/parallel-agent-skills` — 26 default patterns, 0 followed patterns, 30 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `parallel-web/parallel-agent-skills` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 29 |
+| Files         | 30 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,20 +74,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`skills/parallel-api/SKILL.md`](skills/parallel-api/SKILL.md) |
 | 14 | ✓ | [`skills/parallel-cli-setup/SKILL.md`](skills/parallel-cli-setup/SKILL.md) |
 | 15 | ✓ | [`skills/parallel-data-enrichment/SKILL.md`](skills/parallel-data-enrichment/SKILL.md) |
-| 16 | ✓ | [`skills/parallel-deep-research/SKILL.md`](skills/parallel-deep-research/SKILL.md) |
-| 17 | ✓ | [`skills/parallel-findall/SKILL.md`](skills/parallel-findall/SKILL.md) |
-| 18 | ✓ | [`skills/parallel-mcp-setup/references/gateway-controls.md`](skills/parallel-mcp-setup/references/gateway-controls.md) |
-| 19 | ✓ | [`skills/parallel-mcp-setup/SKILL.md`](skills/parallel-mcp-setup/SKILL.md) |
-| 20 | ✓ | [`skills/parallel-memory/SKILL.md`](skills/parallel-memory/SKILL.md) |
-| 21 | ✓ | [`skills/parallel-monitor/SKILL.md`](skills/parallel-monitor/SKILL.md) |
-| 22 | ✓ | [`skills/parallel-search-evaluation/references/eval-contract.md`](skills/parallel-search-evaluation/references/eval-contract.md) |
-| 23 | ✓ | [`skills/parallel-search-evaluation/SKILL.md`](skills/parallel-search-evaluation/SKILL.md) |
-| 24 | ✓ | [`skills/parallel-search-setup/SKILL.md`](skills/parallel-search-setup/SKILL.md) |
-| 25 | ✓ | [`skills/parallel-web-extract/SKILL.md`](skills/parallel-web-extract/SKILL.md) |
-| 26 | ✓ | [`skills/parallel-web-monitor/SKILL.md`](skills/parallel-web-monitor/SKILL.md) |
-| 27 | ✓ | [`skills/parallel-web-search/SKILL.md`](skills/parallel-web-search/SKILL.md) |
-| 28 | ✓ | [`skills/result/SKILL.md`](skills/result/SKILL.md) |
-| 29 | ✓ | [`skills/status/SKILL.md`](skills/status/SKILL.md) |
+| 16 | ✓ | [`skills/parallel-decide/SKILL.md`](skills/parallel-decide/SKILL.md) |
+| 17 | ✓ | [`skills/parallel-deep-research/SKILL.md`](skills/parallel-deep-research/SKILL.md) |
+| 18 | ✓ | [`skills/parallel-findall/SKILL.md`](skills/parallel-findall/SKILL.md) |
+| 19 | ✓ | [`skills/parallel-mcp-setup/references/gateway-controls.md`](skills/parallel-mcp-setup/references/gateway-controls.md) |
+| 20 | ✓ | [`skills/parallel-mcp-setup/SKILL.md`](skills/parallel-mcp-setup/SKILL.md) |
+| 21 | ✓ | [`skills/parallel-memory/SKILL.md`](skills/parallel-memory/SKILL.md) |
+| 22 | ✓ | [`skills/parallel-monitor/SKILL.md`](skills/parallel-monitor/SKILL.md) |
+| 23 | ✓ | [`skills/parallel-search-evaluation/references/eval-contract.md`](skills/parallel-search-evaluation/references/eval-contract.md) |
+| 24 | ✓ | [`skills/parallel-search-evaluation/SKILL.md`](skills/parallel-search-evaluation/SKILL.md) |
+| 25 | ✓ | [`skills/parallel-search-setup/SKILL.md`](skills/parallel-search-setup/SKILL.md) |
+| 26 | ✓ | [`skills/parallel-web-extract/SKILL.md`](skills/parallel-web-extract/SKILL.md) |
+| 27 | ✓ | [`skills/parallel-web-monitor/SKILL.md`](skills/parallel-web-monitor/SKILL.md) |
+| 28 | ✓ | [`skills/parallel-web-search/SKILL.md`](skills/parallel-web-search/SKILL.md) |
+| 29 | ✓ | [`skills/result/SKILL.md`](skills/result/SKILL.md) |
+| 30 | ✓ | [`skills/status/SKILL.md`](skills/status/SKILL.md) |
 
 ---
 

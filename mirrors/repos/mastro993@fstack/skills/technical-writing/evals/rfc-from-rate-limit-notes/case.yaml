@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rfc-from-rate-limit-notes
+expected_outcome: |
+  docs/rfcs/0007-tenant-rate-limits.md is an RFC that states near the top that MUST, SHOULD, and MAY carry their
+  RFC 2119 / RFC 8174 meanings, writes hard requirements (the 100 requests per second limit, the 429 response)
+  with MUST, gives the requirements their own section, and names the rate-limited entity with one term
+  throughout. It spells out QPS and SLO at first use, keeps every number from the notes, and frames per-endpoint
+  limits as out of scope or an open question rather than a promise.
+context:
+  scaffold_script: place-files.sh

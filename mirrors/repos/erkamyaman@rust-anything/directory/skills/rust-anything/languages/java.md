@@ -14,7 +14,8 @@ outside it, set `CLASSPATH` to the jars and class folders the project builds aga
 - **Errors**: `Err("NumberFormatException: message")` throws that class. A simple name is looked up
   in `java.lang`, `java.util`, `java.io`, `java.time` and `java.util.concurrent`; any other class
   takes its full name (`com.acme.ParseException`). `diff` compares the exception class, not the
-  message. A Rust panic becomes a `RuntimeException` that never matches.
+  message (both after `record --messages`). A Rust panic becomes a `RuntimeException` that never
+  matches.
 - **null**: a boxed `Integer` is not optional; `Optional<T>` and `OptionalInt` are `Option`. A
   `null` `String` argument throws `NullPointerException` in the wrapper before Rust runs.
 - **Numbers**: `int`, `long`, `short` and `byte` are all `i64` in the port, but Java wraps at the

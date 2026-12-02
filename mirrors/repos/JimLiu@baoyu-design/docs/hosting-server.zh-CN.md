@@ -182,16 +182,17 @@ A new owner key replaces the old one. Sign in as the owner at:
 
 ## 登录方式
 
-`OA_AUTH` 是一个 JSON 数组，在 `.env` 里写成一行。每个跳转式登录服务都要登记一个回调地址：`<应用源>/auth/<id>/callback`。
+`OA_AUTH` 是一个 JSON 数组，在 `.env` 里写成一行。每个跳转式登录服务都要登记回调地址：OIDC 登录服务使用
+`<应用源>/auth/oidc:<id>/callback`，GitHub 使用 `<应用源>/auth/github/callback`。
 
 | 登录服务 | 配置项 | 要登记的回调地址 |
 | --- | --- | --- |
 | Owner key | `{"kind":"owner-key"}` | 无 |
-| Google（OIDC） | `{"kind":"oidc","id":"google","name":"Google","issuer":"https://accounts.google.com","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/google/callback` |
+| Google（OIDC） | `{"kind":"oidc","id":"google","name":"Google","issuer":"https://accounts.google.com","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/oidc:google/callback` |
 | GitHub（**OAuth App**，不是 GitHub App） | `{"kind":"github","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/github/callback` |
-| 其他 OIDC（Okta、Keycloak、Authentik、Microsoft Entra） | `{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff","clientId":"…","clientSecret":"…","scopes":["openid","email","profile","groups"]}` | `https://artifacts.example.com/auth/sso/callback` |
+| 其他 OIDC（Okta、Keycloak、Authentik、Microsoft Entra） | `{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff","clientId":"…","clientSecret":"…","scopes":["openid","email","profile","groups"]}` | `https://artifacts.example.com/auth/oidc:sso/callback` |
 
-- `id` 只能用小写字母、数字、`-` 和 `_`；它就是回调地址里 `/auth/` 后面那一段。
+- `id` 只能用小写字母、数字、`-` 和 `_`；在 OIDC 回调地址里接在 `/auth/oidc:` 后面。
 - OIDC 的 `issuer` 必须是 https。只有登录服务标明已验证的邮箱才算数；群组取自 `groups` 声明。GitHub 申请的权限是
   `read:user user:email`。
 - 在另一个管理员能登录之前，保留 `{"kind":"owner-key"}`。

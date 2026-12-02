@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `metalbear-co/mirrord` — 26 default patterns, 3 followed patterns, 93 file(s) materialized.
+Mirror of `metalbear-co/mirrord` — 26 default patterns, 3 followed patterns, 95 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `metalbear-co/mirrord` — 26 default patterns, 3 followed patterns, 9
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 93 |
+| Files         | 95 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -143,17 +143,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 80 | ✓ | [`skills/skills/mirrord-propagation-discovery/SKILL.md`](skills/skills/mirrord-propagation-discovery/SKILL.md) |
 | 81 | ✓ | [`skills/skills/mirrord-quickstart/README.md`](skills/skills/mirrord-quickstart/README.md) |
 | 82 | ✓ | [`skills/skills/mirrord-quickstart/SKILL.md`](skills/skills/mirrord-quickstart/SKILL.md) |
-| 83 | ✓ | [`skills/skills/mirrord-temporal/README.md`](skills/skills/mirrord-temporal/README.md) |
-| 84 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-property-list.md`](skills/skills/mirrord-temporal/references/temporal-property-list.md) |
-| 85 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-split-config.md`](skills/skills/mirrord-temporal/references/temporal-split-config.md) |
-| 86 | ✓ | [`skills/skills/mirrord-temporal/SKILL.md`](skills/skills/mirrord-temporal/SKILL.md) |
-| 87 | ✓ | [`skills/skills/mirrord-up/README.md`](skills/skills/mirrord-up/README.md) |
-| 88 | ✓ | [`skills/skills/mirrord-up/references/schema.json`](skills/skills/mirrord-up/references/schema.json) |
-| 89 | ✓ | [`skills/skills/mirrord-up/SKILL.md`](skills/skills/mirrord-up/SKILL.md) |
-| 90 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 91 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 92 | → | [`STYLE.md`](STYLE.md) |
-| 93 | → | [`xtask/README.md`](xtask/README.md) |
+| 83 | ✓ | [`skills/skills/mirrord-replay/README.md`](skills/skills/mirrord-replay/README.md) |
+| 84 | ✓ | [`skills/skills/mirrord-replay/SKILL.md`](skills/skills/mirrord-replay/SKILL.md) |
+| 85 | ✓ | [`skills/skills/mirrord-temporal/README.md`](skills/skills/mirrord-temporal/README.md) |
+| 86 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-property-list.md`](skills/skills/mirrord-temporal/references/temporal-property-list.md) |
+| 87 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-split-config.md`](skills/skills/mirrord-temporal/references/temporal-split-config.md) |
+| 88 | ✓ | [`skills/skills/mirrord-temporal/SKILL.md`](skills/skills/mirrord-temporal/SKILL.md) |
+| 89 | ✓ | [`skills/skills/mirrord-up/README.md`](skills/skills/mirrord-up/README.md) |
+| 90 | ✓ | [`skills/skills/mirrord-up/references/schema.json`](skills/skills/mirrord-up/references/schema.json) |
+| 91 | ✓ | [`skills/skills/mirrord-up/SKILL.md`](skills/skills/mirrord-up/SKILL.md) |
+| 92 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 93 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 94 | → | [`STYLE.md`](STYLE.md) |
+| 95 | → | [`xtask/README.md`](xtask/README.md) |
 
 ---
 

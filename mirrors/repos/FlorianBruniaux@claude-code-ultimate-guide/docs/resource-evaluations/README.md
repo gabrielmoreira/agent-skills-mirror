@@ -37,6 +37,7 @@ Les documents de travail bruts (prompts Perplexity, audits clients) restent dans
 
 | Ressource | Score Initial | Score Final | Décision | Fichier |
 |-----------|---------------|-------------|----------|---------|
+| **A Visual Guide to Agent Harnesses** (Maarten Grootendorst, November 30, 2026) | 3/5 | **3/5** | Selective integration: secondary anatomy of Pi, OpenCode, Hermes and OpenClaw, no performance measurements; two mechanisms read in pinned code, nothing run: OpenClaw's pre-compaction memory flush is supported with conditions, the stated Hermes skill-review trigger does not match the code, and its default skill writes need no human approval | [grootendorst-visual-guide-agent-harnesses.md](./grootendorst-visual-guide-agent-harnesses.md) |
 | **e2e** (e2e-inc/e2e, agentic end-to-end testing framework and `npx e2e mcp` server; issue #112) | 3/5 | **3/5** | Short entry under Browser automation in mcp-servers-ecosystem.md, documentation review only: replay covers `agent.act` steps verified by a later check (`assert`, `waitFor`, `extract` always call the model), Claude Code plugin ships skills without the MCP server, pre-1.0, telemetry on by default; suggestion is vendor-authored and star history could not be checked; nothing run | [e2e-agentic-testing-framework.md](./e2e-agentic-testing-framework.md) |
 | **GenAI Days Nantes, compte rendu d’Emmanuel Sciara** (19 novembre 2026) | 3/5 | **3/5** | Intégration ciblée : évaluateurs spécialisés et calibration, champions et formation par rôle, procédures support explicites. Récit secondaire, sans replays ni comparaison de performance vérifiés. | [genai-days-nantes-sciara.md](./genai-days-nantes-sciara.md) |
 | **git-ai** (line-level AI attribution in git notes, built from source at `5420ab9` and tested) | 4/5 | **4/5** | Integrated in ai-traceability.md §3.4 and new §3.5 "Provenance in git notes" plus a diagram in 12-enterprise-governance.md: note on `refs/notes/ai` held through amend, rebase and `git merge --squash` in a local test with the `mock_ai` preset; plain `notes.rewriteRef` covers amend and rebase but not squash; forge merge-button rewrites, cherry-pick and pushing git-ai notes not tested; unsourced "AI Code Halflife 3.33 years" withdrawn | [git-ai-provenance-notes.md](./git-ai-provenance-notes.md) |
@@ -67,6 +68,7 @@ Les documents de travail bruts (prompts Perplexity, audits clients) restent dans
 | **Learn Harness Engineering** | 3/5 | **3/5** | Teaching cases with reproduced failure controls; no production scaffold endorsement | [learn-harness-engineering-2026.md](./learn-harness-engineering-2026.md) |
 | **AutoHarness** | 3/5 | **3/5** | Skill maintenance case with targeted counterexamples; no live benefit measurement | [autoharness-2026.md](./autoharness-2026.md) |
 | **AI Agents Push Humans Out of the Loop** | 4/5 | **4/5** | Position paper informs supervision exercises; no local human outcomes claimed | [human-oversight-agents-2608-23642.md](./human-oversight-agents-2608-23642.md) |
+| **Liu and Han: What Does a Harness Buy?** (arXiv v2) | 3/5 | **3/5** | Selective integration: one scoped Opus 5.5 harness comparison; no ranking and no conclusion about user configuration | [liu-han-what-does-a-harness-buy.md](./liu-han-what-does-a-harness-buy.md) |
 | **Marmelab and harness evaluation evidence** | 4/5 | **4/5** | Selective integration: tested controls, reviewer ablations, evaluation limits and context-file corrections | [harness-evidence-marmelab-2026.md](./harness-evidence-marmelab-2026.md) |
 | **Jev / TypeSafe AI** (typed decisions) | 3/5 | **3/5** | Work in progress: API evidence, independent reports and experiment criteria; no production recommendation | [jev-typesafe-system-one.md](./jev-typesafe-system-one.md) |
 | **DarkMoon and Strix** (agentic pentesting) | 3/5 | **3/5** | Documented comparison and evidence requirements; no performance ranking or production endorsement | [darkmoon-strix-agentic-pentesting.md](./darkmoon-strix-agentic-pentesting.md) |
@@ -139,4 +141,4 @@ Ressources surveillées mais pas encore intégrées : [watch-list.md](./watch-li
 
 ---
 
-**Last updated**: 2026-10-24 (206 Markdown files on disk, 83 indexed above; the disk/index gap remains a separate maintenance backlog)
+**Last updated**: 2026-12-01 (220 Markdown files on disk, 97 index rows above; the disk/index gap remains a separate maintenance backlog)

@@ -35,7 +35,7 @@ const box = el.getBoundingClientRect();
 const over = [...el.querySelectorAll('*')].filter((c) => c.getBoundingClientRect().right > box.right + 1);
 const pageScroll = document.documentElement.scrollWidth > innerWidth;
 const broken = [...document.images].filter((i) => i.complete && i.naturalWidth === 0);
-const words = document.body.innerText.match(/\b(undefined|null|NaN|\[object Object\])\b/g);
+const words = document.body.innerText.match(/\b(?:undefined|null|NaN)\b|\[object Object\]/g);
 ```
 
 Also check plurals ("1 tasks"), number formatting, an empty list that shows nothing, and a button pushed out of view. Take a screenshot of each failing case. Every failure goes on a list with its data set and width.

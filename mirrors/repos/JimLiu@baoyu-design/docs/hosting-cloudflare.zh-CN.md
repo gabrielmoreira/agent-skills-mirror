@@ -476,8 +476,8 @@ await (await fetch('/api/open-artifact.admin.link-tokens.revoke', { method: 'POS
 
 ## 登录方式和 Cloudflare Access
 
-登录方式和 Node 版一样（[hosting-server.zh-CN.md](hosting-server.zh-CN.md#登录方式)），回调地址在应用源上：
-`https://open-artifact.<your-subdomain>.workers.dev/auth/<id>/callback`。`OA_AUTH` 里有客户端密钥，用
+登录方式和 Node 版一样（[hosting-server.zh-CN.md](hosting-server.zh-CN.md#登录方式)），回调地址在应用源上：OIDC 服务填
+`https://open-artifact.<your-subdomain>.workers.dev/auth/oidc:<id>/callback`，GitHub 填 `.../auth/github/callback`。`OA_AUTH` 里有客户端密钥，用
 `wrangler secret put OA_AUTH` 设置。
 
 **Cloudflare Access** 也可以负责登录：在 `OA_AUTH` 里写

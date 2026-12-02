@@ -2,7 +2,7 @@
 
 # Procedural Animation — Non-Humanoid Branch (Three.js)
 
-Use for non-humanoid creatures and machines where Mixamo humanoid rigging does not apply: dragons, quadrupeds, snakes, spiders, fish, slimes, drones, mechs. Build the creature as a **hierarchy of pivoted Three.js groups** and drive motion analytically in code. (For articulated humanoids, always use real Mixamo rigging + `vendor/HumanoidRigController.js` per [game-3d-animation.md](game-3d-animation.md).)
+**Scope:** Optional specialty guide for non-humanoid procedural rigs (dragons, quadrupeds, snakes, spiders, fish, slimes, drones, mechs). Build the creature as a **hierarchy of pivoted Three.js groups** and drive motion analytically in code. (For articulated humanoids, use Mixamo rigging + `vendor/HumanoidRigController.js` per `section="start"` routing.)
 
 ## 1. Hierarchy & Optional Soft-Body Skinning
 

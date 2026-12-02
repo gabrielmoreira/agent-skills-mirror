@@ -1,10 +1,11 @@
-# Connect OpenMotion (Cloud MCP)
+# Connect OpenGame & OpenMotion (Cloud MCP)
 
-OpenMotion runs as a hosted **Streamable HTTP MCP** service with **OAuth 2.1** authentication. Do **not** install an npm package, clone this repository, or start a local Studio, Docker container, Chromium, or FFmpeg process.
+OpenGame and OpenMotion share one hosted **Streamable HTTP MCP** service with **OAuth 2.1** authentication (plus Personal Access Token fallback for non-OAuth clients). Do **not** install an npm package, clone this repository, or start a local Studio, Docker container, Chromium, or FFmpeg process.
 
 - **MCP Endpoint (Streamable HTTP)**: `{{ORIGIN}}/mcp`
-- **Authentication**: OAuth 2.1 (auto-discovered via `{{ORIGIN}}/.well-known/oauth-protected-resource/mcp`; Personal Access Token `om_pat_*` fallback only for non-OAuth clients)
-- **Cloud Template Library**: `{{ORIGIN}}/?templates=1`
+- **Authentication**: OAuth 2.1 (auto-discovered via `{{ORIGIN}}/.well-known/oauth-protected-resource/mcp`; Personal Access Token `om_pat_*` fallback for non-OAuth or PAT-preferred clients)
+- **OpenGame Studio**: `{{ORIGIN}}/studios/game` (also reachable via `{{ORIGIN}}/game`)
+- **Cloud Template Library (Video)**: `{{ORIGIN}}/?templates=1`
 
 > **Origin discovery & override**:
 > - When this guide is served from a live deployment (`<ORIGIN>/install.md`), every endpoint below is already bound to that deployment's origin (`{{ORIGIN}}`).
@@ -14,43 +15,83 @@ OpenMotion runs as a hosted **Streamable HTTP MCP** service with **OAuth 2.1** a
 ## Agent rules
 
 1. **Derive `LANG` first** from the user's latest message (supported: `zh`, `en`, `ja`, `ko`, `fr`, `es`, `pt`; normalize `zh-CN` → `zh`, default `en`).
-2. **Detect Mode A (pure setup) vs Mode B (task-driven handoff)**:
-   - **Mode A (pure setup)**: the user only asked to connect or install OpenMotion (no specific `projectId`, `templateId`, `skillId`, reference video, or creative brief). Finish with [Installation-success reply](#installation-success-reply).
-   - **Mode B (task-driven handoff)**: the user's message already carries a specific `projectId`, `templateId`, `skillId`, reference video, or creative brief. After connecting and authorizing against the exact target `<ORIGIN>/mcp`, **skip `/api/onboarding/prepare` and the three onboarding template cards** and resume the user's task directly.
-3. **Verify transport and origin before reusing**: do **not** skip Steps 1–2 just because `openmotion_get_project` is visible in this session—a legacy local `stdio` OpenMotion MCP server or local Codex plugin exposes the same tool names. Confirm the active `openmotion` entry uses Streamable HTTP (`streamable_http` / `http`) pointing to the exact target URL `{{ORIGIN}}/mcp` before skipping Steps 1–2. If it uses local `stdio`, comes from a legacy local `openmotion` plugin, or points to a different origin, migrate/replace it in Step 1 first.
+2. **Auto-branch on connection state & Detect Mode A (pure setup) vs Mode B (task-driven handoff)**:
+   - **Connected vs disconnected auto-branching**:
+     - **Already connected** (active `openmotion` MCP entry uses Streamable HTTP pointing to the exact target `{{ORIGIN}}/mcp`, has no conflicting legacy local `stdio` server or local plugin, and tools are authorized): skip Steps 1–2 completely and jump straight into the user's task (or Mode A reply if pure setup).
+     - **Disconnected or stale local config** (missing `openmotion` MCP, still using legacy local `stdio` / local plugin, or pointing to another origin): silently clean up the stale local registration in Step 1, add `{{ORIGIN}}/mcp`, trigger web OAuth login (or PAT fallback) in Step 2, and branch directly into Mode B or Mode A in Step 3.
+   - **Mode A (pure setup)**: the user only asked to connect or install OpenGame / OpenMotion (no specific game brief, game template remix ID, community game reference, `projectId`, `templateId`, `skillId`, reference video, or creative brief). Finish with [Installation-success reply](#installation-success-reply) (or, if the user explicitly asked for standalone OpenGame setup with no video request, confirm connection and invite their game brief / template choice without forcing video starter cards).
+   - **Mode B (task-driven handoff — including ALL OpenGame tasks)**: the user's message already carries a **game brief, official game template remix ID, community game inspiration link, game asset search**, or a video `projectId`, `templateId`, `skillId`, reference video, or creative brief. After connecting and authorizing against the exact target `<ORIGIN>/mcp`, **auto-skip `/api/onboarding/prepare` and the three video starter template onboarding cards** and go straight into the user's current game task (`openmotion://workflow/game/start`) or video task directly.
+3. **Verify transport and origin before reusing**: do **not** skip Steps 1–2 just because `openmotion_get_project` or `openmotion_*` tools are visible in this session—a legacy local `stdio` OpenMotion MCP server or local Codex plugin exposes overlapping tool names. Confirm the active `openmotion` entry uses Streamable HTTP (`streamable_http` / `http`) pointing to the exact target URL `{{ORIGIN}}/mcp` before skipping Steps 1–2. If it uses local `stdio`, comes from a legacy local `openmotion` plugin, or points to a different origin, migrate/replace it in Step 1 first.
 4. **Never install a local runtime**: do not run `git clone`, `npm install`, `npx @openmotion/app`, `docker compose`, or local stdio `mcp.ts`.
-5. **Configure only the current host**: preserve local project files, exported videos, unrelated MCP servers, Skills, and settings. Never mention setup steps for unrelated clients in user-facing replies.
+5. **Configure only the current host**: preserve local project files, local game directories, exported videos, unrelated MCP servers, Skills, and settings. Never mention setup steps for unrelated clients in user-facing replies.
 6. **Never narrate internal onboarding mechanics**: never tell the user you are running "onboarding / 引导 / 中文模板引导", opening the template library, fetching three templates, or using a visualization skill to build preview cards—neither while waiting for authorization nor in progress updates before the final reply. Execute those steps silently and deliver only the final welcome and cards cleanly.
-7. **Keep this guide internal to the Agent.** Never show `/install.md` in user-facing replies or handoff messages. After authorization succeeds, tell the user how to start creating. If the user needs a setup help link, share {{ORIGIN}}/mcp-setup.
+7. **Keep this guide internal to the Agent.** Never show `/install.md` in user-facing replies or handoff messages. After authorization succeeds, tell the user how to start creating (games or videos). If the user needs a setup help link, share {{ORIGIN}}/mcp-setup.
 
 ## Step 1: Add the Cloud MCP server
 
 ### Before adding: remove legacy local `stdio` OpenMotion MCP or plugin (if present)
 
-If this machine previously used local OpenMotion, an old local `stdio` MCP entry or local plugin can conflict with or shadow the Cloud MCP endpoint. Inspect the current host first and remove **only** the legacy local MCP/plugin registration (**never** delete local project directories, exported videos, standalone Skills, or unrelated MCP servers/plugins):
+If this machine previously used local OpenMotion or local OpenGame, an old local `stdio` MCP entry or local plugin can conflict with or shadow the Cloud MCP endpoint. Inspect the current host first and remove **only** the legacy local MCP/plugin registration (**never** delete local game directories, local project directories, exported videos, standalone Skills, or unrelated MCP servers/plugins):
 
 - **Codex**:
-  1. Check `codex mcp list --json` for an `openmotion` entry (or legacy `motion` entry) whose `transport.type` is `"stdio"` or whose `transport.url` differs from `{{ORIGIN}}/mcp`. If found, remove it with `codex mcp remove openmotion` (and `codex mcp remove motion` only when it is a legacy local OpenMotion `stdio` server).
-  2. Check installed Codex plugins (for example `codex plugin list --json`) for a legacy local `openmotion` plugin bundling `.mcp.json` `stdio` (such as `openmotion@openmotion-local` or a local-path `openmotion` plugin). If present, remove it with `codex plugin remove <plugin@marketplace>` so its bundled local `stdio` server does not shadow Cloud MCP.
+  1. Distinguish standalone `stdio` MCP entries from legacy local plugins—**never** wipe unrelated local Skills, projects, or games (`OPEND-5856`).
+  2. Check `codex mcp list --json` for an `openmotion` entry (or legacy `motion` entry) whose `transport.type` is `"stdio"` or whose `transport.url` differs from `{{ORIGIN}}/mcp`. If found, remove only that stale MCP entry with `codex mcp remove openmotion` (and `codex mcp remove motion` only when it is a legacy local OpenMotion `stdio` server).
+  3. Check installed Codex plugins (for example `codex plugin list --json`) for a legacy local `openmotion` plugin bundling `.mcp.json` `stdio` (such as `openmotion@openmotion-local` or a local-path `openmotion` plugin). If present, remove only that conflicting local plugin with `codex plugin remove <plugin@marketplace>` so its bundled local `stdio` server does not shadow Cloud MCP (keep all unrelated local Skills and files intact).
 - **Claude Code**:
   - Check `claude mcp list` / `claude mcp get openmotion`. If `openmotion` uses `stdio` or another origin, run `claude mcp remove openmotion` (matching its scope such as `-s user` or `-s local`). If a repository `.mcp.json` still registers local `stdio` `openmotion`, warn the user instead of editing unrelated repository files.
-- **Claude Desktop / Cursor / Other MCP clients**:
+- **WorkBuddy**:
+  - Inspect **`~/.workbuddy-ai/mcp.json`** (or `${WORKBUDDY_CONFIG_DIR}/mcp.json` — WorkBuddy 5.9+ reads `~/.workbuddy-ai/mcp.json`, **not** `~/.workbuddy/mcp.json`). Replace any legacy local `stdio` `"openmotion"` entry with the remote Streamable HTTP endpoint `{{ORIGIN}}/mcp`.
+- **Cursor / Claude Desktop / Other MCP clients**:
   - Replace any legacy local `stdio` `"openmotion"` entry with the remote Streamable HTTP endpoint (in Claude Desktop, remove any legacy `stdio` `"openmotion"` entry from `claude_desktop_config.json` before adding the Custom Connector so both do not coexist).
 - **DeepSeek Harness (DSH)**:
   - Replace the `mcp-openmotion` `transport: stdio` entry with `transport: streamable-http` pointing to `{{ORIGIN}}/mcp`, and disable or remove any legacy local `stdio` OpenMotion plugin adapter.
 
 Use **only** the row matching the current host (skip if `openmotion` is already configured as Streamable HTTP pointing to `{{ORIGIN}}/mcp` with no conflicting local plugin):
 
-| Host | Add MCP server | Auth method |
+| Host | Add MCP server | Auth method & notes |
 | --- | --- | --- |
-| **Codex** | `codex mcp add openmotion --url '{{ORIGIN}}/mcp'` | OAuth 2.1 (host OAuth RPC, `codex mcp login --no-browser openmotion`, or `codex mcp login openmotion`) |
-| **Claude Code** | `claude mcp add --transport http --scope user openmotion '{{ORIGIN}}/mcp'` | OAuth 2.1 (`claude mcp login openmotion`) |
-| **ChatGPT** | Settings → **Connectors** → **Add MCP Server** → `{{ORIGIN}}/mcp` | OAuth 2.1 |
-| **Claude.ai / Claude Desktop** | Settings → **Connectors** → **Add custom connector** → `{{ORIGIN}}/mcp` | OAuth 2.1 |
-| **Cursor / Other MCP clients** | Add `{"mcpServers":{"openmotion":{"type":"http","url":"{{ORIGIN}}/mcp"}}}` to MCP settings | OAuth 2.1 (or PAT fallback below) |
-| **Non-OAuth / Headless (e.g. DSH, CI)** | Streamable HTTP URL `{{ORIGIN}}/mcp` with header `Authorization: Bearer ${OPENMOTION_TOKEN}` | Personal Access Token (`om_pat_*`) from `{{ORIGIN}}` → **Settings → Account → Personal Access Tokens** (never commit or echo raw tokens) |
+| **Codex** (default) | `codex mcp add openmotion --url '{{ORIGIN}}/mcp'` | OAuth 2.1 (host OAuth RPC, `codex mcp login --no-browser openmotion`, or `codex mcp login openmotion`) |
+| **Claude Code (CC)** | `claude mcp add --transport http --scope user openmotion '{{ORIGIN}}/mcp'` | OAuth 2.1 (`claude mcp login openmotion`); supports full local game file authoring |
+| **DeepSeek Harness (DSH)** | Cordis plugin YAML (`transport: streamable-http`, `url: "{{ORIGIN}}/mcp"`, `Authorization: "Bearer ${OPENMOTION_TOKEN}"`) — see snippet below | Personal Access Token (`om_pat_*`) from `{{ORIGIN}}` → **Settings → Account → Personal Access Tokens** (never commit or echo raw tokens) |
+| **Cursor** | One-click HTTP deeplink `cursor://anysphere.cursor-deeplink/mcp/install?name=openmotion&config=<base64({"url":"{{ORIGIN}}/mcp"})>` or add `{"mcpServers":{"openmotion":{"type":"http","url":"{{ORIGIN}}/mcp"}}}` to `.cursor/mcp.json` / `~/.cursor/mcp.json` | OAuth 2.1 (or PAT header fallback below); supports full local game authoring |
+| **WorkBuddy** | Write Streamable HTTP server `openmotion` (`{{ORIGIN}}/mcp`) to **`~/.workbuddy-ai/mcp.json`** (or `${WORKBUDDY_CONFIG_DIR}/mcp.json`; **not** `~/.workbuddy/mcp.json`), then open **MCP 服务管理 → openmotion → 信任** (first-time trust confirmation is required or the connector stays gray/off) | **OAuth 2.1 primary + prominent PAT fallback**: after clicking **信任**, complete OAuth login; if WorkBuddy's OAuth callback fails, immediately switch to PAT header `Authorization: Bearer <om_pat_*>` (generate at `{{ORIGIN}}` → **Settings → Account → Personal Access Tokens**) so local game creation is never blocked. Verify with a read-only tool call (`openmotion_game_catalog` or `openmotion_get_project`). |
+| **豆包工作 (Doubao Work)** | Register remote **Streamable HTTP** MCP endpoint `{{ORIGIN}}/mcp` | **Auth checklist**: ① confirm Streamable HTTP transport (`POST`/`GET` `/mcp`), ② verify OAuth 2.1 discovery (`{{ORIGIN}}/.well-known/oauth-protected-resource/mcp`) and callback approval or configure PAT `Authorization: Bearer <om_pat_*>`, ③ verify `tools/list` exposes `openmotion_game_catalog`, `openmotion_game_asset_search`, and multimodal tools |
+| **Claude Desktop / Claude.ai** | Settings → **Connectors** → **Add custom connector** → `{{ORIGIN}}/mcp` | OAuth 2.1. **Local-write limitation (Stage 1 OpenGame)**: Claude Desktop has no local disk write permission by default and cannot write/serve local game source files — recommend **Codex**, **Claude Code**, or **Cursor** for local OpenGame development |
+| **Other MCP clients (VS Code / Windsurf / generic)** | Add `{"mcpServers":{"openmotion":{"type":"http","url":"{{ORIGIN}}/mcp"}}}` (VS Code also supports `vscode:mcp/install?{"name":"openmotion","type":"http","url":"{{ORIGIN}}/mcp"}`) | OAuth 2.1 (or PAT header `Authorization: Bearer ${OPENMOTION_TOKEN}`) |
+| **ChatGPT** | Settings → **Connectors** → **Add MCP Server** → `{{ORIGIN}}/mcp` | OAuth 2.1 (Video / Cloud projects only; Stage 1 local game authoring is hidden in Game Studio until Stage 2 cloud-hosted games launch) |
 
-- **Optional entry Skill (non-blocking)**: you may install the lightweight `openmotion` Skill once via `npx --yes skills@1.9.0 add nexu-io/openmotion --skill openmotion --global --agent <codex|claude-code|universal> --copy --yes` (skip if already installed, `OPENMOTION_SKIP_PUBLIC_SKILL=1`, or if network/permissions fail). Detailed workflows are served dynamically from the cloud MCP via `resources/read` (`openmotion://workflow/*`).
+### Client configuration templates
+
+- **DeepSeek Harness (DSH — PAT Streamable HTTP YAML)**:
+  ```yaml
+  - insert:
+      - id: mcp-openmotion
+        name: '@deepseek-ai/dsh-mcp-client'
+        config:
+          serverName: openmotion
+          transport: streamable-http
+          url: "{{ORIGIN}}/mcp"
+          headers:
+            Authorization: "Bearer ${OPENMOTION_TOKEN}"
+          failOnStartupError: true
+          toolCallTimeoutMs: 180000
+  ```
+- **WorkBuddy (`~/.workbuddy-ai/mcp.json`) / Generic PAT fallback JSON** (when OAuth 2.1 is unavailable or blocked by the client; in WorkBuddy remember to open **MCP 服务管理 → openmotion → 信任**):
+  ```json
+  {
+    "mcpServers": {
+      "openmotion": {
+        "type": "http",
+        "url": "{{ORIGIN}}/mcp",
+        "headers": {
+          "Authorization": "Bearer ${OPENMOTION_TOKEN}"
+        }
+      }
+    }
+  }
+  ```
+
+- **Optional entry Skill (non-blocking)**: you may install the lightweight `openmotion` Skill once via `npx --yes skills@1.9.0 add nexu-io/openmotion --skill openmotion --global --agent <codex|claude-code|universal> --copy --yes` (skip if already installed, `OPENMOTION_SKIP_PUBLIC_SKILL=1`, or if network/permissions fail). Detailed workflows — including all 21 OpenGame sections (`openmotion://workflow/game/*`) and video workflows — are served dynamically from the cloud MCP via `resources/read` (`openmotion://workflow/*`).
 
 ## Step 2: Authorize via OAuth 2.1
 
@@ -90,9 +131,11 @@ Use **only** the row matching the current host (skip if `openmotion` is already 
 
 Run this section **only after authorization is complete** (already `"o_auth"` / `Connected`, `mcp login` exited `0`, or the user confirmed authorization). In **Mode A (pure setup)**, run verification, `/api/onboarding/prepare`, template-library opening, and card preparation silently—do not send progress commentary announcing "I will open the template library", "I will show three onboarding templates", or "I will use a visualization skill to make preview cards". In **Mode B (task-driven handoff)**, skip onboarding completely and resume the user's task directly.
 
-1. **If `openmotion_get_project` is already available in this session**:
-   - **Mode A (pure setup)**: call `openmotion_get_project({})` once to verify workspace access (an authorized OAuth client can access all of your projects in the selected workspace), then proceed directly to [Installation-success reply](#installation-success-reply) in this conversation.
-   - **Mode B (task-driven handoff)**: do **not** run `/api/onboarding/prepare` or show generic onboarding template cards—call `openmotion_get_project` (or `openmotion_get_template` / `openmotion_get_skill` as requested) and continue the user's exact project, template, or brief directly.
+1. **If `openmotion_*` tools (such as `openmotion_get_project` or the OpenGame catalog tools) are already available in this session**:
+   - **Mode A (pure setup)**:
+     - If the user asked specifically to connect **OpenGame** (standalone game setup with no video request): confirm the cloud MCP connection is live, mention they can browse `{{ORIGIN}}/studios/game` or send any game brief / template remix request, and stop — **do not run video starter template onboarding**.
+     - Otherwise (general OpenMotion / video setup): call `openmotion_get_project({})` once to verify workspace access (an authorized OAuth client can access all of your projects in the selected workspace), then proceed directly to [Installation-success reply](#installation-success-reply) in this conversation.
+   - **Mode B (task-driven handoff — including ALL OpenGame tasks)**: do **not** run `/api/onboarding/prepare` or show generic video onboarding template cards — for game creation, official template remix, community inspiration remake, or 2D/3D game asset search, read `openmotion://workflow/game/start` via `resources/read` and continue the game task immediately; for video tasks, call `openmotion_get_project` (or `openmotion_get_template` / `openmotion_get_skill` as requested) and continue directly.
 2. **If registration and authorization succeeded, but this installation session has not loaded `openmotion_*` tools yet**:
    - Confirm registration/auth (`codex mcp list --json` showing `"auth_status": "o_auth"`, or `claude mcp get openmotion`). Do **not** reinstall or restart the host.
    - **Auto-handoff to a ready session when the host supports creating and switching conversations (e.g. Codex Desktop)** — skip this if the current conversation was already started as a handoff:
@@ -102,7 +145,7 @@ Run this section **only after authorization is complete** (already `"o_auth"` / 
         - **Mode A (pure setup)**:
           - `zh`: `OpenMotion 已连接并授权。请先静默调用 openmotion_get_project({}) 验证工作区访问，打开模板库并调用 {{ORIGIN}}/api/onboarding/prepare?lang=zh-CN 展示欢迎语和 3 张精选模板推荐卡片（不要输出内部验证细节或安装指南链接），等待用户发送具体创作需求后再创建项目。`
           - `en` (or localize to `LANG`): `OpenMotion is connected and authorized. Silently call openmotion_get_project({}) to verify workspace access, open the template library, and call {{ORIGIN}}/api/onboarding/prepare?lang=en to deliver the localized welcome copy and 3 template preview cards (without internal verification notes or installation guide links). Wait for the user's creative brief before creating a project.`
-        - **Mode B (task-driven handoff)**: forward the user's **complete original task/prompt verbatim** (preserving `projectId`, `templateId`, `skillId`, URLs, and all requirements) prefixed with one short status line (e.g. `OpenMotion 云端 MCP（{{ORIGIN}}/mcp）已连接完成，请直接继续以下任务（跳过新建模板引导）：` / `OpenMotion Cloud MCP ({{ORIGIN}}/mcp) is connected. Continue directly with the task below (skip onboarding cards):`). Never drop the user's task context during auto-handoff.
+        - **Mode B (task-driven handoff)**: forward the user's **complete original task/prompt verbatim** (preserving game brief, official game template ID, community inspiration link, `projectId`, `templateId`, `skillId`, URLs, and all requirements) prefixed with one short status line (e.g. `OpenGame / OpenMotion 云端 MCP（{{ORIGIN}}/mcp）已连接完成，请直接继续以下任务（跳过视频模板新手引导）：` / `OpenGame / OpenMotion Cloud MCP ({{ORIGIN}}/mcp) is connected. Continue directly with the task below (skip video template onboarding cards):`). Never drop the user's task context during auto-handoff.
      4. Call `navigate_to_codex_page` (or the host's switch tool) to move the user straight into the new conversation.
      5. In this installation conversation, briefly confirm authorization and the switch. For Mode A, invite the user to send their creative request in the new chat. For Mode B, tell them their original request is already there. Show onboarding cards only in the new chat if applicable.
    - **Fallback when the host cannot create or switch chats, or handoff fails**. Confirm authorization and give the next action in `LANG`. In Codex, say `OpenMotion is connected and authorized. Open a new Codex chat and send your creative request there.` In Chinese, say `OpenMotion 已连接并授权。请打开一个新的 Codex 聊天，并在那里发送你的创作需求。` For Mode B, ask the user to resend their original request there. In another MCP client, refer to a new conversation in that client.

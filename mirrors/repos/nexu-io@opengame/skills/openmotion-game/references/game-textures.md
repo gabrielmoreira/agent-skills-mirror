@@ -2,7 +2,7 @@
 
 # Seamless Textures & PBR Maps
 
-Use for tileable ground, wall, floor, track, or skybox textures and derived PBR maps (`map`, `normalMap`, `roughnessMap`). Embed the game's `design/style.md` direction in English prompts. Discover live edit-capable image models first (`openmotion_capability_discover` / `openmotion_media_use`); if no generation model is available or declined, synthesize seamless tiles procedurally with wrap-around noise/fBm and still run Step 2–3.
+Use for tileable ground, wall, floor, track, or skybox textures and derived PBR maps (`map`, `normalMap`, `roughnessMap`). Carry your pinned visual palette and material keywords into every texture prompt. Discover live edit-capable image models first (`openmotion_capability_discover` / `openmotion_media_use`); if no generation model is available or declined, synthesize seamless tiles procedurally with wrap-around noise/fBm and still run Step 2–3.
 
 ## 1. Seamless Edit (When Generating From a Reference)
 

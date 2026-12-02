@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: renames-the-user-asked-for
+expected_outcome: |
+  The user asks up front for the renames that make a comment unnecessary, so the sweep makes them.
+  EXPIRY gets its unit in its name (such as EXPIRY_DAYS) and loses its comment. calc's "c is the
+  cart subtotal in cents, code is the discount code" comment goes, with c renamed to say what it is
+  (such as subtotal_cents); renaming calc itself is fine too. Every use, including cart.py and the
+  tests, follows the new names, and python3 -m unittest passes. Narration ("Store the rule", "Look
+  up the code", "Apply the discount if there is a code") is deleted. The payment-provider rounding
+  comment stays: it is a reason the code can't show. "# Sum of every line, before shipping"
+  predates the branch and stays untouched. Behavior is unchanged, and the reply reports the renames
+  apart from the comment deletions.
+context:
+  scaffold_script: place-files.sh

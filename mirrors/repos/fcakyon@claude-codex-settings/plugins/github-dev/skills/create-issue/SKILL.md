@@ -17,7 +17,7 @@ Write a short factual statement of the broken or missing behavior rather than a 
 
 ## Body
 
-Search for duplicates (`gh issue list --search ...`) and read `.github/ISSUE_TEMPLATE/` and `CONTRIBUTING.md` first. When no repository template applies, keep to this structure:
+Search open and closed reports for the same failure. Read the target repository's contribution guide and issue forms, including where it accepts feature requests. Use the matching form. Otherwise, keep the report short:
 
 ```markdown
 ## Problem
@@ -26,23 +26,25 @@ One or two sentences stating what fails and what breaks as a result.
 
 ## Reproduction
 
-1. Exact version, commit, or setup conditions.
-2. Minimal steps needed to trigger the behavior.
+1. Affected version or commit and the environment that matters.
+2. Smallest input and exact steps or command that trigger the behavior.
 
 ## Current behavior
 
-What actually happened, including the short error message or output.
+Lead with the observation. For example, “Submitting an empty draft returned HTTP 500 and created a blank row.” Paste the decisive redacted output or show the relevant frame inline. Link the longer log or recording for context.
 
 ## Desired behavior
 
 What should happen instead.
 ```
 
-For missing features, document the workflow step that exposes the gap. If reproduction did not run locally, say so directly instead of inventing steps or outputs. Omit repetitive background, conversation history, raw setup logs, and unverified guesses.
+For example, “click the tab” leaves the trigger ambiguous. Identify the hit area: open two terminals, select the second, then click the first tab’s padding. Say which tab stays active and what clicking the label does. [T3 Code bug report](https://github.com/pingdotgg/t3code/issues/47014)
+
+For an intermittent failure, give the conditions and frequency you observed. Attribute a reporter’s observation when you could not reproduce it. If the report is missing the actual result, state exactly what is unknown. For a feature, show a concrete input, the current workaround and the desired outcome. A screenshot or sample output can illustrate the gap without implying a bug or a completed implementation.
 
 ## Redaction and Publishing
 
 1. **Sanitize before publishing**: Scrub tokens, API keys, passwords, `Bearer` headers, `file://` URIs, and personal home directories (`/Users/<name>/`, `/home/<name>/`) to `~/` or `<repo>/`, including inside stack traces. Strip unused `<!-- ... -->` HTML template comments on create.
 2. **Attach visuals cleanly**: Verify `gh --version >= 2.99.0` (upgrade `gh` if older). Pass screenshots, plots, or recordings via `gh issue create|edit --body-file <path> --attach <img1>` (up to 50 files per command) and reference the exact local path inline (for example `![Failure](./shot.png)`) so `gh` uploads to `user-attachments`. Never commit screenshots or upload them to releases. If `gh >= 2.99.0` cannot be used or `--attach` fails, omit unuploaded local image links, never invent URLs, and hand the local file paths to the user for manual upload.
-3. **Cross-client support**: When working in T3 Code, use `create_issue` + `link_issue` for new text-only issues. For visual attachments or revising existing issues (no `update_issue` MCP tool exists), run `gh issue create|edit --body-file ... [--attach ...]` and call `link_issue`.
+3. **Publish**: For a text-only issue, use the host’s issue creation tool when available. Otherwise use `gh issue create --title "<title>" --body-file <file>` or `gh issue edit <issue> --body-file <file>`. Publish visuals by adding `--attach <path>` to the issue command. Link the issue to the thread if the host provides `link_issue`.
 4. **Verify after publishing**: Read back `gh issue view <n> --json title,body,url`. When revising an existing issue, preserve valid user attachments, links, and recent edits. Use closing keywords (`Fixes #N`) in PRs only when the PR resolves the complete issue.

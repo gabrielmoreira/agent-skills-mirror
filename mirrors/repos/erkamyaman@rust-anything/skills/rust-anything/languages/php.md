@@ -12,7 +12,8 @@ functions kept in PHP) moves to a file that stays required.
 
 - **Errors**: `Err("TypeError: message")` throws that class, and so does a namespaced class name
   (`Err("App\\Errors\\ParseError: message")`) when the class exists; any other text throws a
-  `RuntimeException`. `diff` compares the class, not the message. The original's own parameter
+  `RuntimeException`. `diff` compares the class, not the message (both after
+  `record --messages`). The original's own parameter
   types run in the generated wrapper too, so a `TypeError` for a wrong argument happens before Rust.
 - **null**: `?int` and `int|null` are `Option<i64>`.
 - **Numbers**: an `int` that overflows becomes a float (`PHP_INT_MAX + 1` is

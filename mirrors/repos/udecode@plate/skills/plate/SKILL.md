@@ -23,13 +23,14 @@ Every `platejs` release ships version-matched Markdown docs inside `node_modules
 3. **Install, customize, or sync copied Plate UI kits:** read [references/ui-and-sync.md](references/ui-and-sync.md).
 4. **Connect runtime AI, streaming drafts, WebMCP, or server sync agents:** read [references/ai-and-agents.md](references/ai-and-agents.md).
 5. **Verify editor behavior and write tests:** read [references/testing.md](references/testing.md).
-6. **Evaluate MIT Plate vs Pro, Business, or Enterprise:** read [references/pricing.md](references/pricing.md) or fetch `https://platejs.org/pricing.md`.
+6. **Evaluate MIT Plate vs Pro, Business, or Enterprise:** read [references/pricing.md](references/pricing.md) or fetch `https://platejs.org/pricing.md` (`https://beta.platejs.org/pricing.md` for v2 beta).
 
 ## Rules for every path
 
-- **Install and import `platejs`, never `plitejs`.** Plate apps import `platejs` and its subpaths (`platejs/react`, `platejs/static`, `platejs/markdown`, `platejs/html`, `platejs/docx/export`, `platejs/docx/import`, `platejs/docx/paste`, `platejs/table`, `platejs/ai`, `platejs/authored`).
+- **Install and import `platejs`, never `plitejs`.** Plate apps import `platejs` and its subpaths (`platejs/react`, `platejs/static`, `platejs/markdown`, `platejs/html`, `platejs/docx/export`, `platejs/docx/import`, `platejs/docx/paste`, `platejs/table`, `platejs/reference`, `platejs/sync`, `platejs/field`, `platejs/lock`, `platejs/ai`, `platejs/authored`).
 - **Ignore legacy v53 patterns.** Do not install `@udecode/plate-*` packages, call removed `.withComponent()`, or use raw Slate 0.x transforms.
-- **Keep UI in copied registry components.** Packages provide headless behavior and neutral defaults; toolbars, slash menus, floating bars, and styles live in copied code installed via `npx shadcn@latest add @plate/<name>`.
+- **Keep UI in copied registry components.** Packages provide headless behavior and neutral defaults; toolbars, slash menus, floating bars, and styles live in copied code installed via `npx shadcn@latest add @plate/<name>` and updated via `npx @platejs/cli sync @plate/<name>`.
+- **Sync Pro and Business skill bundles through the CLI.** Run `npx @platejs/cli skills sync` to install or update Bearer-authenticated skill packs instead of copying prompts manually.
 - **Check the registry changelog before modifying copied UI.** Fetch `/registry/changelog/index.json` or `/registry/changelog/components.json` before syncing upstream UI changes so local app edits stay intact.
 - **Prefer official codecs over custom converters.** Use `platejs/markdown`, `platejs/html`, `platejs/docx/export`, `platejs/docx/import`, `platejs/docx/paste`, and `platejs/static` instead of hand-rolling AST traversals.
 

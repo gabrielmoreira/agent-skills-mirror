@@ -367,8 +367,8 @@ curl -s -b jar -H 'Origin: http://192.168.1.20:4900' -H 'content-type: applicati
 
 **Expect:** a JSON answer starting `{"id":"art_…","url":"http://192.168.1.20:4900/a/art_…","title":…`. A zip must hold
 one folder with files only: one made with `zip -r` of the folder's contents is refused with `".artifact.json" is at
-the top of the zip; an artifact archive holds one folder.`, and one with folder entries with `"team-board/" is not a
-regular file …`; `zip -qrD team-board.zip team-board` (from the folder's parent) makes a good one.
+the top of the zip; an artifact archive holds one folder.`, and one with folder entries with `"team-board/" is a
+folder entry …`; `zip -qrD team-board.zip team-board` (from the folder's parent) makes a good one.
 
 **Check:** the home page lists it, and its address opens it.
 

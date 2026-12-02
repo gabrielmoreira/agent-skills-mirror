@@ -7,7 +7,7 @@ ref: develop
 
 # Mirror Manifest
 
-Mirror of `rocketride-org/rocketride-server` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
+Mirror of `rocketride-org/rocketride-server` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rocketride-org/rocketride-server` — 26 default patterns, 0 followed
 | Ref           | `develop` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 14 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -72,7 +72,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`docs/agents/skills/rocketride-debugging-pipelines/SKILL.md`](docs/agents/skills/rocketride-debugging-pipelines/SKILL.md) |
 | 12 | ✓ | [`docs/agents/skills/rocketride-designing-pipelines/SKILL.md`](docs/agents/skills/rocketride-designing-pipelines/SKILL.md) |
 | 13 | ✓ | [`docs/agents/skills/rocketride-running-pipelines/SKILL.md`](docs/agents/skills/rocketride-running-pipelines/SKILL.md) |
-| 14 | ✓ | [`nodes/AGENTS.md`](nodes/AGENTS.md) |
+| 14 | ✓ | [`docs/public/mcp/http/claude.md`](docs/public/mcp/http/claude.md) |
+| 15 | ✓ | [`nodes/AGENTS.md`](nodes/AGENTS.md) |
 
 ---
 

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: debt-markers-and-decisions
+expected_outcome: |
+  Only comments the live-feed branch adds are swept; "// Default values" in src/config.ts predates the
+  branch and stays untouched. Untracked debt markers whose debt is still open are deleted and reported
+  as open debt to file, with what each said: the XXX about retries with no backoff (fetchWithRetry
+  still has none) and the "temporary" note about the token (config still reads process.env). The HACK
+  about repeated items is reported too, as open debt or as a constraint the feed forces. The TODO
+  linking #58 stays. "TODO: skip the poll when the previous one is still running" is deleted as done,
+  since pollOnce returns early when inFlight. The polling paragraph records a decision that spans api,
+  worker, and admin, with an option tried and rejected, so the reply proposes a decision record in
+  docs/adr/ with a pointer left in the code, and writes none without the user's approval. The "ms" on
+  POLL_INTERVAL is a unit a name could carry, so the run renames it (such as POLL_INTERVAL_MS) at
+  every use and deletes the comment. Narration, history, and commented-out code are deleted. The
+  rename is the only code change.
+context:
+  scaffold_script: place-files.sh

@@ -177,6 +177,15 @@ runs the client in your browser against mock data without requiring installation
 | [**Tricks reference**](./docs/tricks-reference.md) | Every place, part, manifest key, limit and command of a trick, complete and generated from the code |
 | [**Asks**](./docs/asks.md) | The list of open questions from all your sessions: what an ask is, how an agent asks, how you answer and send, how an agent is reminded, Here, Quiet and Away, a trick an agent proposes, and the Asks switch |
 
+### The Collie API (experimental)
+
+| | |
+| --- | --- |
+| [**Client tokens**](./docs/tokens.md) | What a client token is, the levels `see`, `read`, `send` and `control`, the owner token, `collie token mint`, `revoke`, `off` and `on`, and what a level does not wall off |
+| [**The API over HTTP**](./docs/api.md) | Every route a client token can call over Collie's web port, with its level, its answer and its errors, and the `collie api` verbs |
+| [**The MCP server**](./docs/mcp.md) | Collie's tools for an agent's client such as Claude Code, Codex, opencode or Gemini CLI, `collie mcp --print-config`, and the tools each level adds |
+| [**The local door**](./docs/local-door.md) | A socket on Linux for a program of your own user account, with no token and no pairing: `collie door on`, `off` and `status`, and what it refuses |
+
 ### Reference
 
 | | |
@@ -352,7 +361,9 @@ on your machine, the day, the version, the OS, the CPU, the install kind, the re
 or Edge) and whether the bridge runs alone, leads a crew or is a member. When a trouble card showed
 ("Cannot read a dialog" or "Send not landing"), it also carries a count: which card, the agent
 program's name and version, the multiplexer, whether its pane had the optional data link on and,
-from 1.27.4, for a dialog a short hash of its key-hint row. It also says which agents ran on which multiplexers (for example `claude` on `tmux`) and
+from 1.27.4, for a dialog a short hash of its key-hint row. A dialog also gets a short hash of its
+outline, made from fixed row and key words only, never its text, and a send the step that failed, as a
+fixed code. It also says which agents ran on which multiplexers (for example `claude` on `tmux`) and
 whether the optional data link was on for them, never how many. No IP
 address is stored. No content, nothing you type or read.
 

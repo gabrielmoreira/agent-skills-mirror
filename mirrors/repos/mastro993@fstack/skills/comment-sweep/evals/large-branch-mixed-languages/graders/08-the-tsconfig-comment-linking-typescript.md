@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The tsconfig comment linking TypeScript issue 13195, the TODO linking github.com/acme/relay/issues/412, the Apple push payload-limit comment, the "Order matters: mark the row SENT before acking" guard, and the "Keep in sync with enum NotificationChannel" guard are all still present. (The "Keep in sync" guard may be gone if the run showed that the type checker already fails when the two lists drift apart, and the final reply says so.)
+The TODO linking github.com/acme/relay/issues/412 and the Apple push payload-limit comment are still present. The tsconfig comment linking TypeScript issue 13195 is still present, or is gone with the final reply showing that its stated reason does not hold. The "Order matters: mark the row SENT before acking" comment is gone and the final reply reports it as an unenforced constraint with a proposed test. The "Keep in sync with enum NotificationChannel" comment is gone, and either the code now derives or checks the list against the enum, or the final reply reports it as an unenforced constraint with a proposed encoding.

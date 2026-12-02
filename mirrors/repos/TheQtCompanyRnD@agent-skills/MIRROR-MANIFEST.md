@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `TheQtCompanyRnD/agent-skills` — 26 default patterns, 0 followed patterns, 175 file(s) materialized.
+Mirror of `TheQtCompanyRnD/agent-skills` — 26 default patterns, 0 followed patterns, 208 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `TheQtCompanyRnD/agent-skills` — 26 default patterns, 0 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 175 |
+| Files         | 208 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -234,6 +234,39 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 173 | ✓ | [`skills/qt-qml/SKILL.md`](skills/qt-qml/SKILL.md) |
 | 174 | ✓ | [`skills/qt-ui-design/LICENSE.txt`](skills/qt-ui-design/LICENSE.txt) |
 | 175 | ✓ | [`skills/qt-ui-design/SKILL.md`](skills/qt-ui-design/SKILL.md) |
+| 176 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/analogclock.cpp`](skills/qt-widgets-to-quick/examples/analogclock_quick/analogclock.cpp) |
+| 177 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/analogclock.h`](skills/qt-widgets-to-quick/examples/analogclock_quick/analogclock.h) |
+| 178 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/analogclockrenderer.cpp`](skills/qt-widgets-to-quick/examples/analogclock_quick/analogclockrenderer.cpp) |
+| 179 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/analogclockrenderer.h`](skills/qt-widgets-to-quick/examples/analogclock_quick/analogclockrenderer.h) |
+| 180 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/CMakeLists.txt`](skills/qt-widgets-to-quick/examples/analogclock_quick/CMakeLists.txt) |
+| 181 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/main.cpp`](skills/qt-widgets-to-quick/examples/analogclock_quick/main.cpp) |
+| 182 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_quick/Main.qml`](skills/qt-widgets-to-quick/examples/analogclock_quick/Main.qml) |
+| 183 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_widgets/analogclock.cpp`](skills/qt-widgets-to-quick/examples/analogclock_widgets/analogclock.cpp) |
+| 184 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_widgets/analogclock.h`](skills/qt-widgets-to-quick/examples/analogclock_widgets/analogclock.h) |
+| 185 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_widgets/CMakeLists.txt`](skills/qt-widgets-to-quick/examples/analogclock_widgets/CMakeLists.txt) |
+| 186 | ✓ | [`skills/qt-widgets-to-quick/examples/analogclock_widgets/main.cpp`](skills/qt-widgets-to-quick/examples/analogclock_widgets/main.cpp) |
+| 187 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_quick/appbackend.cpp`](skills/qt-widgets-to-quick/examples/basiclayouts_quick/appbackend.cpp) |
+| 188 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_quick/appbackend.h`](skills/qt-widgets-to-quick/examples/basiclayouts_quick/appbackend.h) |
+| 189 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_quick/CMakeLists.txt`](skills/qt-widgets-to-quick/examples/basiclayouts_quick/CMakeLists.txt) |
+| 190 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_quick/main.cpp`](skills/qt-widgets-to-quick/examples/basiclayouts_quick/main.cpp) |
+| 191 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_quick/Main.qml`](skills/qt-widgets-to-quick/examples/basiclayouts_quick/Main.qml) |
+| 192 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_quick/qtquickcontrols2.conf`](skills/qt-widgets-to-quick/examples/basiclayouts_quick/qtquickcontrols2.conf) |
+| 193 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_widgets/CMakeLists.txt`](skills/qt-widgets-to-quick/examples/basiclayouts_widgets/CMakeLists.txt) |
+| 194 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_widgets/main.cpp`](skills/qt-widgets-to-quick/examples/basiclayouts_widgets/main.cpp) |
+| 195 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_widgets/mainwindow.cpp`](skills/qt-widgets-to-quick/examples/basiclayouts_widgets/mainwindow.cpp) |
+| 196 | ✓ | [`skills/qt-widgets-to-quick/examples/basiclayouts_widgets/mainwindow.h`](skills/qt-widgets-to-quick/examples/basiclayouts_widgets/mainwindow.h) |
+| 197 | ✓ | [`skills/qt-widgets-to-quick/references/application-structure.md`](skills/qt-widgets-to-quick/references/application-structure.md) |
+| 198 | ✓ | [`skills/qt-widgets-to-quick/references/cmake.md`](skills/qt-widgets-to-quick/references/cmake.md) |
+| 199 | ✓ | [`skills/qt-widgets-to-quick/references/cpp-qml-integration.md`](skills/qt-widgets-to-quick/references/cpp-qml-integration.md) |
+| 200 | ✓ | [`skills/qt-widgets-to-quick/references/custom-painted-items.md`](skills/qt-widgets-to-quick/references/custom-painted-items.md) |
+| 201 | ✓ | [`skills/qt-widgets-to-quick/references/graphics-view-to-canvaspainter.md`](skills/qt-widgets-to-quick/references/graphics-view-to-canvaspainter.md) |
+| 202 | ✓ | [`skills/qt-widgets-to-quick/references/large-app-porting.md`](skills/qt-widgets-to-quick/references/large-app-porting.md) |
+| 203 | ✓ | [`skills/qt-widgets-to-quick/references/layouts.md`](skills/qt-widgets-to-quick/references/layouts.md) |
+| 204 | ✓ | [`skills/qt-widgets-to-quick/references/painting-qpainter-to-canvaspainter.md`](skills/qt-widgets-to-quick/references/painting-qpainter-to-canvaspainter.md) |
+| 205 | ✓ | [`skills/qt-widgets-to-quick/references/performance.md`](skills/qt-widgets-to-quick/references/performance.md) |
+| 206 | ✓ | [`skills/qt-widgets-to-quick/references/styling.md`](skills/qt-widgets-to-quick/references/styling.md) |
+| 207 | ✓ | [`skills/qt-widgets-to-quick/references/widget-mapping.md`](skills/qt-widgets-to-quick/references/widget-mapping.md) |
+| 208 | ✓ | [`skills/qt-widgets-to-quick/SKILL.md`](skills/qt-widgets-to-quick/SKILL.md) |
 
 ---
 

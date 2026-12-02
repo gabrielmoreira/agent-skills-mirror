@@ -1,5 +1,10 @@
 # 公开变更记录
 
+## 2026-11-30: Refresh the Game Studio landing page
+
+- Play on-demand highlights for all eight Money games covers and all seven Viral games covers. Both galleries share a stable mode switch and a publishing platform directory under the headline.
+- Link six genre shortcuts to the composer picker and move random play to the template toolbar.
+
 ## 2026-11-25: Preserve optional template-copy attribution
 
 - Carry template and copy-attempt identity from Studio copy actions through existing template-read telemetry, including manual clipboard fallback.

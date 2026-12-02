@@ -324,11 +324,11 @@ made with it is still needed.
   - The default scopes are `openid email profile`. You can change them with `"scopes": [...]`.
   - An email counts only when the provider says it is verified (`email_verified`).
   - Groups come from the `groups` claim.
-  - The callback URL to register with the provider is `<OA_APP_ORIGIN>/auth/<id>/callback`.
+  - The callback URL to register with the provider is `<OA_APP_ORIGIN>/auth/oidc:<id>/callback`.
 - **GitHub** (`{"kind":"github","clientId":"…","clientSecret":"…"}`). Create an OAuth app (not a GitHub App) with the
   callback URL `<OA_APP_ORIGIN>/auth/github/callback`. The host asks for `read:user user:email`.
 
-Google, with the callback `https://artifacts.example.com/auth/google/callback` registered in the Google Cloud console:
+Google, with the callback `https://artifacts.example.com/auth/oidc:google/callback` registered in the Google Cloud console:
 
 ```sh
 OA_AUTH='[{"kind":"owner-key"},
@@ -337,7 +337,7 @@ OA_AUTH='[{"kind":"owner-key"},
 ```
 
 Any other OIDC provider, such as Okta, Keycloak, Authentik or Microsoft Entra, works the same way with its issuer
-URL. This example uses the callback `https://artifacts.example.com/auth/sso/callback`:
+URL. This example uses the callback `https://artifacts.example.com/auth/oidc:sso/callback`:
 
 ```sh
 OA_AUTH='[{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff",

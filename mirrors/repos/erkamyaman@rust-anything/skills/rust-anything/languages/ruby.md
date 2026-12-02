@@ -8,7 +8,8 @@ that `yield` stay in Ruby. Building the extension needs Ruby 3.
 ## Constructs
 
 - **Errors**: `Err("ArgumentError: message")` raises that class; any other text raises a
-  `RuntimeError`. `diff` compares the exception class, not the message.
+  `RuntimeError`. `diff` compares the exception class, not the message (both after
+  `record --messages`).
 - **nil**: `[String, nil]` is `Option<String>`. An index out of range returns `nil` instead of
   failing (`"abc"[5]`, `[1, 2, 3][0, -1]`), and the next method call on it raises
   `NoMethodError`: port that raise, never a Rust panic.

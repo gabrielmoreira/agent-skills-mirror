@@ -1,160 +1,60 @@
 ---
 name: comment-sweep
 description: Use when the user wants the comments in their branch, diff, or whole repository cleaned up or audited, such as "clean up the comments I added before review", "strip the AI slop", "remove the commented-out code", "sweep every comment in the repo", or "do these comments earn their place?".
-compatibility: Needs git and python3. Big sweeps go faster with subagents.
+compatibility: Needs git.
 ---
 
 # Comment sweep
 
-Every comment costs the reader time and goes stale the moment the code moves on; generated code adds them by the dozen. You sweep comments: delete each one that doesn't earn its place, change nothing but comments, and prove it. Code that leans on a comment to make sense is a **reshape target**: you report it, and the user decides whether to fix the code.
+Comments rot: no compiler checks them, and generated code adds them by the dozen. The default verdict is **delete**, and the keep list is a short leash: a comment survives only as a directive, a contract, a foreign why, or a tracked TODO. Doubt after investigating means delete. Code that leans on a comment to make sense is the real problem, and its fix is code.
 
-Three kinds of work, three workers. Bookkeeping is `scripts/sweep.py`, in this skill's directory: what is in scope, the routine deletions, the proof. Finding the comments is reading, and no script reads every syntax, so the **inventory** is taken by you on a small sweep and by cheap **scouts** on a big one. Judging each comment is yours alone.
+## Steps
 
-## 1. Scope
+1. **Scope.** The default is **branch scope**: comments on lines the branch adds or changes since its merge-base with the default branch, or with the base the user names, counting staged, unstaged, and untracked work.
 
-```bash
-python3 <skill-dir>/scripts/sweep.py scope [--full] [--base REF] [PATH ...]
-```
+   ```sh
+   git diff "$(git merge-base HEAD <base>)"   # committed, staged, and unstaged changes
+   git ls-files --others --exclude-standard   # untracked files
+   ```
 
-- **Branch scope**, the default: every comment on a line the branch adds or changes since its merge-base with origin's default branch, staged, unstaged, and untracked work included. Pass `--base` when the branch merges somewhere else.
-- **Full scope**, `--full`: every comment in the repo, when the user asks for it: "the whole repo", "every comment", "not just my changes".
+   **Full scope**, every comment in the repo, is for when the user asks for it. Paths the user names narrow either scope. Generated, vendored, minified, lock, and migration files are **skipped**: list them and leave them byte-identical. Find every comment syntax each file holds (HTML, template, MDX, notebook code cells, shell, Docker, Terraform, TOML): a Python docstring is a comment; text inside a string, template literal, or regex is code. Then read the repo's rules on comments: AGENTS.md, CLAUDE.md, CONTRIBUTING.md, and lint rules that require docs (eslint jsdoc/require-jsdoc, Rust missing_docs, revive exported, ruff or pydocstyle D rules, detekt UndocumentedPublic\*). Done when you hold every in-scope comment and the repo's doc rules.
 
-Paths narrow either scope to what the user names.
+2. **Judge** each comment against the verdicts below. Investigate every comment that claims **weight** before judging it: IMPORTANT, do not remove, order matters, keep in sync, too risky, fine for now, workarounds, long justifications, and every lint or type suppression. Read the nearby code, trace the symbol it names and its callers, read its history (`git log -L`), and look up the suppressed rule. Done when every in-scope comment has a verdict and a reason, and every weighty verdict names its evidence (a caller, a commit, a version, the rule's docs).
 
-`scope` prints a work directory, a `skip:` line for each generated, vendored, minified, lock, binary, or migration file (the sweep leaves those alone), the batches, and `small` or `big`. The work directory holds a snapshot of the files for step 5 and, per batch, a `batch-<n>.files` list and in branch scope a `batch-<n>.diff`, whose `+` lines are the lines in scope.
+3. **Edit** comments. Delete a comment whole: its markers, its line when nothing else is on it, and the blank line its removal doubles. Trim a kept comment by cutting, keeping the original words. Fix spacing by hand, on touched lines only. In branch scope, comments the branch didn't touch stay byte-identical, even in files it touched. Done when every verdict is applied.
 
-In branch scope, comments the branch didn't touch stay exactly as they are, even in files it did touch: sweeping them bloats the diff, buries the blame, and puts unrelated risk in the PR. When the user names a file or directory without asking for a full sweep, sweep what the branch changed there, and tell them the older comments are out of scope unless they want a full sweep of it.
+4. **Fix** the trivial reshape targets and approved encodings in scope: a rename (follow every caller, tests included), a dead path or parameter dropped, the real API used, a workaround removed when the pinned version already fixes its upstream bug. Keep behavior unchanged, and fix the cause; a guard against the symptom is never the fix. A suppression goes only when the code becomes correct; loosening a type or check to quiet the tool is no fix, so the suppression stays and is reported. A fix that needs a design, or changes a public name or signature that code outside the repo may use, stops at a sketch in the report. When the root cause is out of scope, make the smallest in-scope fix and report the rest as open. Done when each reshape target is fixed or has its sketch.
 
-Done when `scope` has run on the final scope.
+5. **Verify.** Read the full diff. Then run once, only what the repo already has set up: its tests when code or a docstring with examples changed, the doc-requiring linter when you deleted or trimmed docs, and the tool that reads a suppression you removed. A tool that needs installing first is reported as not run, with its command. A failure on lines the sweep didn't touch predates it: name it and move on. Done when every changed line is a judged comment edit or a reshape fix the report names, behavior is unchanged, out-of-scope comments and skipped files are byte-identical, and the repo's checks pass or are reported as not run.
 
-## 2. Inventory
+6. **Report** what the list below names, then offer the encodings for unenforced constraints and the sketches for open reshape targets. Leave every change uncommitted for the user to review.
 
-The inventory is one line per comment in scope, `path:line: kind: text`, taken by following `references/inventory.md`. `kind` is `comment`, `doc` (a docstring or doc comment on a declaration), or `directive`: a **load-bearing** comment, one a tool reads.
+## Keep
 
-- **Small**: take it yourself, from `batch-1.diff` in branch scope and from the files `batch-1.files` lists in full scope. Under a few thousand lines a scout costs more than it saves, because judging has you read around every comment anyway.
-- **Big**: send one scout per batch, all in one message so they run in parallel. A scout's whole prompt is the brief with its batch filled in, and it runs on the cheap model `references/models.md` names for your harness. Without subagents, take the batches yourself, one at a time.
+- **Directive**: a comment a tool reads. Licence, copyright, SPDX, and attribution for copied code; @generated; build tags and pragmas; `SAFETY:`; Deprecated:; doctests and doc examples; docstrings read at runtime (CLI help, OpenAPI); formatter switches (prettier-ignore, fmt: off/on); and suppressions (eslint-disable, @ts-expect-error, noqa, type: ignore, swiftlint:, ktlint-disable) of a rule that is style-only, pedantic, or wrong for this line.
+- **Contract**: a doc comment a repo rule requires, or a public API's contract (inputs, errors, units, invariants, thread-safety). Trim it to the contract.
+- **Foreign why**: non-obvious behavior forced by something this code cannot change (an external dependency, platform, vendor, or protocol), proven true today on a live path; or an issue, RFC, or spec link that explains a constraint the code can't express.
+- **Tracked TODO**: a TODO that links an open issue. One linked to a closed issue is deleted, or relinked to its follow-up issue.
 
-Then, while any scouts run, read the repo's own rules on comments: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, and lint config that requires docs (`jsdoc/require-jsdoc`, `#![deny(missing_docs)]`, revive or golint `exported`, ruff or pydocstyle `D` rules, checkstyle `Javadoc*`, detekt `UndocumentedPublic*`).
+## Delete
 
-Scouts mislabel comments and miss some. The labels are yours to correct as you judge: a comment you'd call a directive is one, whatever the scout said. The misses are caught by step 4's `unlisted` net.
+Everything else goes, whole: a long justification with no keep verdict is deleted entirely, never trimmed into a shorter one. These verdicts also carry follow-up work:
 
-Done when the inventory covers every file of every batch, and you have noted each repo rule that requires a comment, or found none.
+- **Reshape target**: a surprise in our own code. Delete the comment, and flag the exact symbol with the code change that makes the behavior obvious without prose: a rename, extraction, type, assertion, or restructure (`timeout // ms` → `timeoutMs`; "must be called on the main thread" → a main-thread annotation). A suppression of a rule that catches real bugs (correctness, safety, types) makes the guilty code a reshape target; the suppression stays until the fix, and goes with it.
+- **Constraint**: a rule about our own code that must keep holding (ordering, keep-in-sync, thread or actor, an invariant), or a decision that spans several modules or records rejected options. Propose the cheapest encoding: a test, assertion, type, annotation, or lint rule; for a decision, a decision record (ADR) in the repo's decision log with a one-line pointer at the code site. Encode it only with the user's approval, which an unattended run needs already in its request. Approved: encode it, then delete the comment. Otherwise delete the comment and report the constraint as **unenforced**, with its encoding.
+- **Debt**: TODO, FIXME, HACK, XXX, "temporary", "workaround until…". Done in the code: delete. Tracked: keep. Untracked and still open: paying it changes behavior, so delete the comment and report it as **open debt** to file, with what it said.
+- **Mismatch**: a false or stale comment. Delete it or cut its false part, and report it: the code may be the bug.
 
-## 3. Judge every comment
+## Report
 
-Judge from the inventory. For each comment, read the range that settles it (`sed -n '<from>,<to>p'`): the lines around it, the declaration it documents, and for a guard its callers and history. Narration or dead code is often settled by its inventory line and a glance at the next few lines. A whole file earns a read only when a guard's truth depends on all of it. On a big sweep these ranges are the saving the scouts bought, however small each file looks.
+Name each item's location, and take every count from the final diff.
 
-A comment earns its place only when it tells the reader something **true** that they can't get from the code, its names and types, its tests, or `git log`, and that the code can't be made to say. Ask in order and stop at the first answer:
-
-1. **Load-bearing?** A **directive** stays, and so does a **required doc**, a comment a repo rule requires, trimmed to its contract. The one exception is an **unused directive**: a suppression its own tool proves unused (step 5).
-2. **True?** Read the code it describes. A false or stale comment goes, or loses its false part, and the report lists it as a **mismatch**, because the code may be the bug.
-3. **Already said?** If the code, a name, a type, or a test says it, the comment goes.
-4. **Could the code say it?** A rename, an extracted function or constant, a type, an assertion, or a test. Then it's a **reshape** target, and the comment stays until that code change lands: deleting it first loses the knowledge while the surprise stays.
-5. Otherwise it stays, cut down to the part that earns its place.
-
-**Noise** goes without a second look:
-
-- **narration** of what the next lines do; a docblock with the signature **restated** (`@param id the id`, `Returns the user.`);
-- **history** and conversation: "fixed the bug", "now uses X", "added for the refactor", "as requested", author and date stamps. Git keeps history;
-- **dead code**: commented-out code. Git keeps that too;
-- a **banner** or divider. A file that needs them wants splitting, so a long one becomes a reshape target;
-- a **done todo**, whose work is already in the code, and an empty doc **stub**.
-
-What usually stays:
-
-- **licence**, copyright, and attribution for copied code;
-- a **contract**: a doc comment on the public API that states inputs, errors, invariants, units, thread-safety;
-- a **header** that says what the module or file is for, beyond what its name already says;
-- a **runtime doc**, a docstring a tool reads at runtime: click, typer, and argparse print them as help, FastAPI publishes them in OpenAPI, Sphinx renders them. Search for those uses before touching a docstring;
-- the **why** of a **foreign** constraint that forces this shape (a vendor bug, a platform quirk, a protocol or spec rule), best with a link;
-- **evidence** the code can't carry: a benchmark, an incident, an issue, RFC, or ADR link;
-- a **tracked todo**: a TODO or FIXME that links an open issue.
-
-A **guard** warns against a real mistake: a warning (`IMPORTANT`, `do not remove`, `order matters`, `keep in sync with`), a workaround, or an untracked TODO, FIXME, or HACK. Deleting a true one costs an incident later, so investigate each: read its callers, then its history (`git log -L <start>,<end>:<file>`, the PR behind the commit, the issue it links). Every verdict on a guard names the evidence that settled it: a caller, a commit, a PR, or a version.
-
-- A warning that is still true and that no test, type, or lint enforces is a reshape target: name the cheapest encoding (a test, an assertion, a type, a lint rule) and keep the comment until it exists. An **obsolete guard**, proven so, goes.
-- A workaround for an upstream bug: compare the pinned version with the version that fixed it. Fixed upstream makes the workaround code itself a reshape target.
-- An **untracked todo** that names a real open defect stays, and the report lists it so the user can file it.
-
-When you can't settle a comment, let the cost of being wrong decide. Noise is cheap to restore from git, so it goes. A guard or a why you couldn't verify stays, as **unverified** with what you checked.
-
-Write the inventory to `inventory.txt` in the work directory, each line ending in its verdict, `=> delete: <reason>`, `=> trim: <reason>`, or `=> keep: <reason>`:
-
-```text
-src/orders.ts:12-15: doc: Gets the order. @param id the id => trim: restated
-src/orders.ts:31: comment: loop over items => delete: narration
-src/orders.ts:40: comment: Stripe wants minor units: https://docs.stripe.com/currencies => keep: why
-```
-
-Start the reason with the bold word above that names its case, then a comma and any detail: `check` counts the report by the words before the first comma. Line numbers and text stay as the inventory took them, from before any edit: the script works from those, and `sweep.py --help` has the rest of its contract.
-
-Done when every line of `inventory.txt` ends in a verdict.
-
-## 4. Edit
-
-```bash
-python3 <skill-dir>/scripts/sweep.py apply
-```
-
-`apply` first checks the inventory, and stops on a line it can't use: `UNJUDGED` and `UNPARSED` want a verdict or the format above, and `OUTSIDE` marks a comment on no line in scope, which the sweep leaves alone, so drop that line. Then it deletes each `delete` comment it can match word for word to its inventory line, and prints two lists.
-
-`unlisted` is the net under the inventory, and the cross-check on the scouts: each line in scope that holds a comment marker and that no inventory line covers. Markers turn up in strings too, so read each one. For a comment the inventory missed, add its line to `inventory.txt` with a verdict and run `apply` again: it skips what is already edited. A batch with many misses was read badly: take its inventory again yourself.
-
-`by hand` is the rest of the edits: every trim, and the deletes `apply` won't guess at, such as a docstring, a comment in the middle of a line, a nested block, a notebook cell, or an inventory line whose number or words are off. Make those edits yourself, comments only:
-
-- Delete a comment whole: its markers, its line when nothing else is on it, and the blank line its removal doubles.
-- Trim a kept comment by cutting: what remains is the part that earned its place, in its original words.
-- Fix spacing by hand on the lines the sweep touched. A formatter run over whole files reflows lines the branch never changed.
-
-Done when `apply` has run, every `unlisted` line is settled, and every `by hand` line is edited.
-
-## 5. Verify
-
-```bash
-python3 <skill-dir>/scripts/sweep.py check
-```
-
-`check` compares the working tree with the snapshot and the inventory, and prints a line per finding:
-
-- `CODE`: a changed line that no delete or trim verdict covers. Revert it when it is code, or a comment outside the inventory. When it is the comment itself and the inventory had its line wrong, correct `inventory.txt` and run `check` again.
-- `DIRECTIVE`: a changed directive. Revert it, unless you removed a suppression on purpose. Then prove it unused with the tool that reads it: `eslint --report-unused-disable-directives`, `tsc` (an unused `@ts-expect-error` fails it), `ruff check --select RUF100`, mypy's `--warn-unused-ignores`, or the linter's equivalent, and give it the verdict `delete: unused directive`. If the tool still needs it, or can't run here, revert.
-- `CUT`: an edit `check` couldn't match to the inventory's words, with what went. Read each one: only comment text may be gone.
-- `UNAPPLIED`: finish that edit. `UNJUDGED`, `UNPARSED`, `OUTSIDE`: as in step 4, and revert any edit made to an `OUTSIDE` comment.
-- `STRAY`: a file outside the scope changed. Remove what your own checks left behind (`__pycache__`, build output) and revert anything else.
-
-`check` has read the whole diff, so its findings are all of it you need to read: it proves the sweep touched nothing but inventoried comments. A comment edit can still trip three of the repo's own tools, so run those that apply, once, after the sweep:
-
-- its linter, when a rule requires docs and you deleted or trimmed a `doc`;
-- the tool that reads a directive you removed;
-- its tests, when you changed a docstring or a doc comment with examples in it.
-
-Run a tool the repo already has set up. One that would need a toolchain or the dependencies installed first is reported as not run, with the command for the user to run: a comment sweep doesn't earn the cost of installing it. A failure on a line the sweep left alone predates it: name it in the report and move on.
-
-Done when `check` ends in `ok` with every `CUT` and `DIRECTIVE` it printed read and sound, and each tool that applies has passed or is reported as not run, with its command.
-
-## 6. Report
-
-`check` printed the counts, and then the inventory with each surviving comment at its line now and each deleted one at its old line, marked `(before)`. It computed those lines from the diff, so take every number and location in the report from that output as printed. Use this shape and drop empty sections:
-
-```text
-Comment sweep: <branch> vs <base> (or: full, <paths>), <N> comments in <M> files
-
-Deleted <D>: <count per reason: narration, restated, history, dead code, ...>
-  each guard deleted: path:line (before) — the evidence it was obsolete
-Kept <K>: <count per reason>
-  each guard or why kept: path:line — reason
-Trimmed <T>:
-  path:line — what went, and why
-Reshape targets:
-  path:line `symbol` — the code change that makes the comment unnecessary
-Mismatches:
-  path:line — the comment said X, the code does Y
-Untracked TODOs:
-  path:line — what it says
-Unverified:
-  path:line — what you checked
-Skipped: <files and why>
-Verified: sweep.py check <result>; <lint, typecheck, and test commands and results>
-```
-
-Then offer the reshape targets. If the user picks some, make each one a separate change from the sweep, with the project's tests passing, and delete the comment it replaces in the same change.
+- The scope, and how many comments were deleted and kept.
+- Deleted per verdict, with the evidence for each investigated comment; kept per verdict.
+- Reshapes fixed: the symbol and the change.
+- Reshape targets left open, with the sketch.
+- Unenforced constraints, with the proposed encoding.
+- Mismatches.
+- Open debt to file, with what each comment said.
+- Skipped files.
+- Each check run and its result, and the command for each check not run.

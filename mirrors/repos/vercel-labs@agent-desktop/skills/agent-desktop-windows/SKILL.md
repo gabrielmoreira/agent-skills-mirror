@@ -15,14 +15,12 @@ never authorizes `--headed`; only the user's explicit request does.
 
 ## Setup and permissions
 
-Run `agent-desktop status` in the signed-in user's interactive desktop session.
-`permissions.accessibility` reports whether UI Automation can be created:
-`granted`, `denied`, or `unknown`. `automation` is `not_required`;
-`screen_recording` is `not_required` when a capture backend is available,
-otherwise `unknown`. There is no permission dialog that bypasses a session or
-integrity boundary. Services, secure or locked desktops, and another user's
-session are not supported targets.
-Use `agent-desktop permissions` to recheck after the user fixes access.
+Run `agent-desktop status` in the signed-in user's interactive desktop session. `permissions.accessibility`
+reports whether UI Automation can be created: `granted`, `denied`, or `unknown`. `automation` is
+`not_required`; `screen_recording` is `not_required` when a capture backend is available, otherwise `unknown`.
+There is no permission dialog that bypasses a session or integrity boundary. Services, secure or locked
+desktops, and another user's session are not supported targets. Use `agent-desktop permissions` to recheck
+after the user fixes access.
 
 Quote refs in PowerShell: `'@s8f3k2p9:e1'`. A bare `@token` invokes splatting.
 Use `$env:NAME = 'value'` for environment variables.
@@ -53,6 +51,8 @@ PowerShell appends a line ending to piped text, so `--stdin` keeps it; use `cmd 
   `ACTION_FAILED` (`details.check: process_focus`, `not_delivered`). There is no background key route.
 - `--trace PATH`: the file's folder must exist and have a private DACL (you, SYSTEM, Administrators). A folder that grants `Users` write gives `INVALID_ARGS`.
 - A grid reports `row_count` and `column_count`. A row is a record: find it by its own name, and its cells through it. `agent-desktop click` on a grid cell that lists `Click` selects the row that holds it. A cell carries no grid position.
+- A virtualized list builds only the rows near the screen. `agent-desktop select @list "<name>"` reaches a far row by name when the list exposes the item container pattern. A ref to a row that scrolled out of the built set answers `STALE_REF`; select it by name again.
+- `set-value` and `clear` on a native Edit or RichEdit control replace the text as an edit (select all, then `EM_REPLACESEL`), so the app sees a change and asks to save on close. The step is `Win32.EM_REPLACESEL`. No focus moves.
 - A field whose text is longer than 2048 characters cannot be read: `get` returns `ACTION_FAILED` with `details.kind: "value_exceeds_read_limit"` and the length. Do not retry it. `clear`, `set-value`, `focus` and `click` on its ref still work.
 - `agent-desktop launch` takes an absolute executable path or a bare program name in the
   Windows or System32 directory, not an arbitrary display name or a PATH search.
