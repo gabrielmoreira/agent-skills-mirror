@@ -193,6 +193,8 @@ skills/
     references/    # visual-language.md, screenshot-capture.md, animation-and-sound.md
   architecture-diagram-author/
     SKILL.md
+    scripts/       # theme_prevaiq.py (applies the prevaiq colour theme to a .drawio)
+    references/    # themes.md (default and prevaiq palettes, role styles)
   build-presentation/
     SKILL.md
   container-engine-compat/

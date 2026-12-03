@@ -1,6 +1,6 @@
 ---
 name: kortix-system
-description: "How Kortix works and how to change a Kortix workspace from a session: land work through a change request, drive Kortix with the in-sandbox `kortix` CLI, keep files where they last, store or request credentials, schedule work, know the computer a session runs on (its own microVM, its desktop, what lasts) make an installed package last for every session (an environment's image), control what a sandbox can reach on the network (an environment's `network`), know what the session runtime (pi) can and cannot do, and edit or fix `kortix.yaml`. Load when the user asks what Kortix can do or how it works; asks to create or change an agent, skill, tool, command, extension, permission, model, trigger or loop; asks whether an agent got better or worse, or to benchmark, eval or compare agents or models; asks to save, persist, schedule or ship work; asks what machine you run on, to install software for good, to allow or block a host, or why a connection is refused, or to put something on \"my desktop\"; you just sent, submitted or started something whose result comes later (a reply, an order, a deploy, a change request, a person's answer); or your system prompt lists `kortix.yaml` issues."
+description: "Operate Kortix workspaces, agents, sessions, credentials, schedules and change requests; diagnose manifest or runtime issues."
 ---
 <skill name="kortix-system">
 <live-skills>
@@ -38,7 +38,7 @@ A flag-gated skill exists only while its flag is on.
 Your session runs on its own microVM: a whole Linux computer, root through
 `sudo`. `/MACHINE.md` lists its tools and explains its desktop.
 - `/workspace`: this session's files, kept for the life of the session.
-- `/drives` (Drive): your files and the company's, kept until deleted. Save what the user keeps in `/drives/me` (`kortix-drives`). No `/drives`: Drive is off.
+- Drive keeps files across sessions. Load `kortix-drives` for access and paths; no mount does not mean Drive is off.
 - Anything else (home, `/tmp`, installed packages) can be gone when the session reopens.
   To keep a package for every session, add it to your environment's image and install it now too.
   A host refused under your prompt's `## Network` is policy: `kortix sessions network`; a CR adds it to `allow`.
@@ -50,6 +50,13 @@ Keep big files out of Git: every clone downloads the whole repository.
 512 MiB compressed, running sessions stop picking up config changes. Put
 media and datasets in object storage; add build output to `.gitignore`.
 </machine>
+<deliverables>
+Load `kortix-artifacts` for any deliverable meant to be read, kept or shared:
+briefs, call prep, reports, research, plans, comparisons, decks and dashboards.
+Publish a doc or HTML artifact by default and present its app link with `show`.
+Short answers stay in chat. Explicit download formats and other file outputs
+use `kortix-drives`; do not substitute a raw Drive Markdown file for an artifact.
+</deliverables>
 <change-requests>
 ## Land work through a change request
 A commit that stays on your session branch reaches no other session. A
@@ -117,7 +124,7 @@ state. Use `git` and the file tools for files and commits.
 </cli>
 
 <credentials>
-## Credentials: never send the user to a settings page
+## Credentials
 
 1. Read `$KORTIX_SECRET_CAPABILITIES` first: a JSON list of the secrets this
    session may use, without values. Each entry's `delivery`:
@@ -134,9 +141,8 @@ state. Use `git` and the file tools for files and commits.
    (`--scope connector` for a connector's key). `403`: go to step 3.
 3. You lack the value: mint a link, put the URL in your reply, end the turn.
    A key your code reads: `kortix secrets request NAME` (`--scope connector`
-   keeps a connector's key out of the sandbox). An app account:
-   `kortix connectors connect <slug> --label "<name>"` (`--owner project` for
-   a shared company account). Never ask for a key in chat.
+   keeps a connector's key out of the sandbox). For app sign-in, load
+   `kortix-connectors` for account ownership and consent. Never ask for a key in chat.
 
 Slack is a channel, not a secret: `kortix channels connect` prints its
 install link. Owners, accounts, `not granted`, `undecryptable`:
@@ -144,57 +150,22 @@ install link. Owners, accounts, `not granted`, `undecryptable`:
 </credentials>
 
 <scheduling>
-## Follow through: never wait blind
+## Follow through
+Load `references/scheduling.md` before scheduling or starting a long job.
+It owns signal selection, cadence, fallback loops, end dates, quiet checks,
+watcher Apps and cleanup. Set the wake-up before ending a wait on an outside
+result; hand-offs and workflows report back without polling.
 
-After any action whose result comes later (a message sent, an order or form
-submitted, a CR opened, a deploy started, a question to a person, a page to
-watch), set up this session's wake-up before you end the turn. Nobody asks.
-
-| You are now waiting on | Wake this session with |
-| --- | --- |
-| A reply to an email or message | A loop. Also a connector event when that app is connected (flag `event_triggers`): `kortix triggers add "…" --on event --connector <slug> --event <TYPE>` (types: `kortix triggers events --connector <slug>`) |
-| A change request | `kortix triggers add "…" --on cr-merged --cr <id>` |
-| A deploy, a CI run, a job | `kortix triggers add "…" --on webhook --secret-env <NAME>` when it can call a URL, else `kortix loop "…" --every 15m` |
-| A person's answer | `kortix loop "…" --in 4h --every 6h` |
-| A page, a status or a price that changes on its own ("tell me whenever …") | A watcher App that posts App events, then `kortix triggers add "…" --on app --app <slug>`: no model runs until it changes (`references/scheduling.md` → Watch 24/7). A loop only for a wait that ends within a day |
-| A hand-off, a teammate, a workflow | Nothing: it reports back by itself |
-
-- Write the loop text for the turn that wakes: what you sent, to whom, what
-  to check, what to do on each outcome, the end date (default 14 days). Tell
-  the person in one line when you check and until when.
-- On each fire: check, act, report what changed. After empty checks, replace
-  the loop with a slower one. Done or past the end date: `kortix loops rm`
-  and `kortix triggers rm` every one. Playbook: `references/scheduling.md`.
-- Long jobs (many parts, many days): plan, delegate (`agent`, `workflow`),
-  set the wake-ups, keep the state in `out/status.md`, set Kortix up when the
-  work repeats, close out: `references/scheduling.md` → Long jobs.
-
-| Workspace work | A `kortix.yaml` trigger (fields: `references/kortix/kortix-yaml.md`) |
-| --- | --- |
-| Recurring (a daily digest), or one-off | `on: { cron: "0 0 9 * * 1-5", timezone: <IANA> }`, `on: { every: 1h }`, `on: { at: <ISO-8601> }` |
-| Workspace code on a cadence, no agent | `run: { app: <slug>, path: /tick }` |
-| A system that can call a URL, or a watcher App | `on: { webhook: { secret: <SECRET_NAME> } }`, `on: { event, app }` |
-
-- A loop or a session trigger lives in the database: no CR. Every fire is a
-  model turn. `403 feature_disabled`: Loops are off. Tell the user
-  (`kortix workspaces features enable reminders`). Meanwhile, an `at` trigger
-  starts a fresh session at the time: put the full context in its prompt.
-- `kortix triggers add|rm|enable|disable` edit `kortix.yaml`: a trigger fires
-  after its CR merges, or at once with `--apply` (through the API, gated by
-  your `kortix_permissions`). Then `kortix triggers fire <slug>` once.
-- Nobody watches a scheduled run: push what matters, stay silent otherwise. It reaches only the Drive folders added to its agent: add them first (`kortix-drives` → scheduled runs).
-- Say "scheduled run" or "loop" to people, not "cron job".
+A loop lives in the database; a manifest trigger follows the CR procedure.
+A scheduled run reaches only Drive folders added to its agent: load
+`kortix-drives` → scheduled runs. My Kortix uses its `kortix_schedules` tool,
+which creates automations paused until tested; never bypass it with shell writes.
+To wake on an event another session, App or tool emits: `kortix triggers add "…" --on log --event <type>` (`kortix-events`).
 </scheduling>
 
 <evals>
-## Measure an agent before you change it
-A change to an agent's prompt, skills, tools or model is a guess until a score
-says otherwise. With the `evals` flag on, load the `kortix-evals` skill first:
-score a baseline, make one change, score again (`kortix evals compare`). Keep
-the change only when more tasks pass and none gets worse; say the score in the
-CR. Two models or prompts compare the same way. People see jobs in Customize →
-Evals. Flag off: say Evals exists behind it and offer to turn it on; do not
-build a scoring system of your own.
+Before changing an agent, load `kortix-evals` when enabled. It owns baseline,
+comparison and regression gates. Flag off: explain the limit, never invent a scorer.
 </evals>
 
 <runtime>
@@ -243,7 +214,7 @@ environments: { ops: { image: python:3.12-slim, network: { allow: [pypi.org] }, 
 agents:
   kortix:
     description: Front-door agent.
-    mode: primary                         # primary | subagent | all
+    primary: true                         # shown up front (sidebar); leave it out otherwise
     prompt_file: agents/kortix.md         # or prompt: "…"
     permission: { bash: { "git push --force *": ask, "*": allow } }
     tools: "*"                            # "*" is every name; `all` is the same
@@ -255,7 +226,6 @@ agents:
     secrets: [ORDERS_API_KEY]
     kortix_permissions: [workspace.read, workspace.gitops.read, workspace.gitops.push]
   researcher:
-    mode: subagent
     prompt: Research the question. Cite every source.
     tools: [read, grep, web_search, scrape_webpage]
     skills: [kortix-system, triage]
@@ -271,7 +241,16 @@ triggers:
   skill, `kortix-system` included. `skills` and `extensions` also take
   `{ exclude: [names] }`: every one but those.
 - A grant is `all`, `none` or a list of registered names. `subagents` names
-  declared agents with `mode: subagent` or `all`.
+  other declared, enabled agents.
+- An agent shows up front (the sidebar and the composer's agent list) only
+  with `primary: true`. Add it only when people will talk to that agent
+  directly; leave it out otherwise. Every agent can be started by people,
+  triggers, channels, Apps and other agents. Keep 7 or fewer primary
+  (`kortix validate` warns past that). `mode` and `hidden` are deprecated:
+  `kortix validate --fix` rewrites them.
+- Before you add an agent: a better way to do a job is a skill; the same job
+  on a schedule is a trigger on an existing agent. Only work that needs its
+  own connectors, secrets, model or permissions is a new agent.
 - `tools`: set it on every agent: `all`, `none`, a list, or `{ exclude:
   [names] }`. Omitted, the agent gets every tool and `kortix validate` warns.
   A `tools:` registry entry with a Kortix tool's name replaces that tool.

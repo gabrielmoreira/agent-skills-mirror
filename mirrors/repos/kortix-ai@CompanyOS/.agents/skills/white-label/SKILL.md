@@ -9,7 +9,7 @@ The license is `WHITE-LABEL-LICENSE.md` at the repository root. Read its summary
 first. The agreement there is the binding text. Do not paraphrase it as legal
 advice.
 
-The one requirement: the partner uses Platinum as its exclusive compute provider,
+The core requirement: the partner uses Platinum as its exclusive compute provider,
 for every service Platinum offers (sandboxes today; volumes, runners, AI compute,
 and inference when Platinum offers them and Kortix uses them).
 

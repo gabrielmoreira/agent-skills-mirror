@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `devops-engineer` agent: read `agents/devops-engineer/SOUL.md` and follow it.
+**Note**: Act as the `devops-engineer` agent: read `.agents/agents/devops-engineer/SOUL.md` and follow it.

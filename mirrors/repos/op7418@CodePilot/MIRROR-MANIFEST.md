@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `op7418/CodePilot` — 26 default patterns, 5 followed patterns, 28 file(s) materialized.
+Mirror of `op7418/CodePilot` — 26 default patterns, 6 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `op7418/CodePilot` — 26 default patterns, 5 followed patterns, 28 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 28 |
+| Followed pats | 6 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `op7418/CodePilot` — 26 default patterns, 5 followed patterns, 28 fi
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/rules/release.md`
+- `docs/exec-plans/active/antigravity-runtime.md`
 - `docs/guardrails/README.md`
 - `docs/design.md`
 - `docs/exec-plans/README.md`
@@ -87,10 +88,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 22 | ✓ | [`docs/guardrails/WorkspaceSidebar.md`](docs/guardrails/WorkspaceSidebar.md) |
 | 23 | ✓ | [`src/lib/bridge/AGENTS.md`](src/lib/bridge/AGENTS.md) |
 | 24 | → | [`docs/design.md`](docs/design.md) |
-| 25 | → | [`docs/exec-plans/README.md`](docs/exec-plans/README.md) |
-| 26 | → | [`docs/external-facts.md`](docs/external-facts.md) |
-| 27 | → | [`docs/guardrails/README.md`](docs/guardrails/README.md) |
-| 28 | → | [`docs/rules/release.md`](docs/rules/release.md) |
+| 25 | → | [`docs/exec-plans/active/antigravity-runtime.md`](docs/exec-plans/active/antigravity-runtime.md) |
+| 26 | → | [`docs/exec-plans/README.md`](docs/exec-plans/README.md) |
+| 27 | → | [`docs/external-facts.md`](docs/external-facts.md) |
+| 28 | → | [`docs/guardrails/README.md`](docs/guardrails/README.md) |
+| 29 | → | [`docs/rules/release.md`](docs/rules/release.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `firebase/agent-skills` — 26 default patterns, 0 followed patterns, 95 file(s) materialized.
+Mirror of `firebase/agent-skills` — 26 default patterns, 0 followed patterns, 100 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `firebase/agent-skills` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 95 |
+| Files         | 100 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -148,12 +148,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 87 | ✓ | [`skills/firebase-remote-config-basics/references/ios_setup.md`](skills/firebase-remote-config-basics/references/ios_setup.md) |
 | 88 | ✓ | [`skills/firebase-remote-config-basics/SKILL.md`](skills/firebase-remote-config-basics/SKILL.md) |
 | 89 | ✓ | [`skills/firebase-security-rules-auditor/SKILL.md`](skills/firebase-security-rules-auditor/SKILL.md) |
-| 90 | ✓ | [`skills/firestore-rules-creation/SKILL.md`](skills/firestore-rules-creation/SKILL.md) |
-| 91 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/.gitignore`](skills/xcode-project-setup/scripts/xcode_spm_setup/.gitignore) |
-| 92 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/Package.resolved`](skills/xcode-project-setup/scripts/xcode_spm_setup/Package.resolved) |
-| 93 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/Package.swift`](skills/xcode-project-setup/scripts/xcode_spm_setup/Package.swift) |
-| 94 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/Sources/main.swift`](skills/xcode-project-setup/scripts/xcode_spm_setup/Sources/main.swift) |
-| 95 | ✓ | [`skills/xcode-project-setup/SKILL.md`](skills/xcode-project-setup/SKILL.md) |
+| 90 | ✓ | [`skills/firebase-ssr/references/angular-ssr.md`](skills/firebase-ssr/references/angular-ssr.md) |
+| 91 | ✓ | [`skills/firebase-ssr/references/nextjs.md`](skills/firebase-ssr/references/nextjs.md) |
+| 92 | ✓ | [`skills/firebase-ssr/references/remix.md`](skills/firebase-ssr/references/remix.md) |
+| 93 | ✓ | [`skills/firebase-ssr/references/token-transport.md`](skills/firebase-ssr/references/token-transport.md) |
+| 94 | ✓ | [`skills/firebase-ssr/SKILL.md`](skills/firebase-ssr/SKILL.md) |
+| 95 | ✓ | [`skills/firestore-rules-creation/SKILL.md`](skills/firestore-rules-creation/SKILL.md) |
+| 96 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/.gitignore`](skills/xcode-project-setup/scripts/xcode_spm_setup/.gitignore) |
+| 97 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/Package.resolved`](skills/xcode-project-setup/scripts/xcode_spm_setup/Package.resolved) |
+| 98 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/Package.swift`](skills/xcode-project-setup/scripts/xcode_spm_setup/Package.swift) |
+| 99 | ✓ | [`skills/xcode-project-setup/scripts/xcode_spm_setup/Sources/main.swift`](skills/xcode-project-setup/scripts/xcode_spm_setup/Sources/main.swift) |
+| 100 | ✓ | [`skills/xcode-project-setup/SKILL.md`](skills/xcode-project-setup/SKILL.md) |
 
 ---
 

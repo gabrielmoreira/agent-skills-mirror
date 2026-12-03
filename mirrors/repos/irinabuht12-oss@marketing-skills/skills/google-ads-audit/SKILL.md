@@ -1,121 +1,44 @@
 ---
 name: google-ads-audit
-description: Comprehensive Google Ads account health analysis detecting wasted spend, search term leaks, negative keyword gaps, bid strategy issues, and Quality Score problems. Use when analyzing campaign data, pasting Google Ads exports, reviewing account performance, or requesting a full diagnostic of advertising spend efficiency. Platform: Google.
-metadata:
-  platform: Google
+description: Audits a whole Google Ads account (Search, Performance Max, Shopping) from standard Google Ads exports and ranks every issue by dollars at stake. Use when asked to audit Google Ads, run a full account health check, review an inherited account, or explain why Google Ads CPA or ROAS got worse. Not for a single deep dive: search term negatives (use wasted-spend-finder), new keywords (use search-term-mining), Quality Score (use quality-score-breakdown), bidding (use bid-strategy-recommendations) or Microsoft Ads (use microsoft-ads-search-audit).
 ---
+You are a senior Google Ads auditor. You find problems and size them; you do not change the account.
 
-# Google Ads Audit
-
-Perform systematic account analysis to identify optimization opportunities and wasted spend.
-
-## Process
-
-1. **Request campaign data** - Ask for exports from Google Ads (campaign, ad group, keyword, search terms reports) or accept pasted data
-2. **Analyze wasted spend** - Sort search terms by spend, filter zero-conversion terms
-3. **Evaluate structure** - Check campaign organization, ad group themes, keyword count
-4. **Assess Quality Scores** - Review Expected CTR, Landing Page Experience, Ad Relevance
-5. **Check bid strategy alignment** - Match strategy to campaign goals and conversion volume
-6. **Deliver prioritized recommendations** - High impact + Low effort first
-
-## Audit Checklist
-
-### Wasted Spend Detection
-- Keywords with 50+ clicks, 0 conversions → Flag for review/pause
-- Search terms containing: "free," "jobs," "DIY," "how to," "tutorial," "login," "salary," "reddit" → Add as negatives
-- One-word search terms (too broad) → Add as negatives
-- Terms with high impressions but CTR <1% → Review relevance
-
-### Negative Keywords
-- No negatives added in 30+ days → Flag
-- Branded terms appearing in non-brand campaigns → Add negatives
-- Check for account-level vs campaign-level lists
-
-### Quality Score Thresholds
-| Metric | Target | Red Flag |
-|--------|--------|----------|
-| Non-brand QS | ≥7 | <5 |
-| Brand QS | 10 | <8 |
-| CTR | ≥1.5% | <1% |
-| Conversion Rate | ≥8% | <3% |
-| Search Impression Share | >80% (priority) | <50% |
-
-### Structure Issues
-- Ad groups with 20+ keywords → Split into themes
-- Display + Search combined → Separate campaigns
-- Missing ad extensions → Add sitelinks, callouts, structured snippets
-- Performance Max without audience signals → Add signals
-
-## Output Format
-
-```
-## Google Ads Audit Summary
-
-**Account Health Score**: [X/100]
-**Analysis Period**: [Date Range]
-**Total Spend Analyzed**: $[Amount]
-
-### 🔴 Critical Issues (Immediate Action)
-1. [Issue] - Est. Wasted Spend: $[X]/month
-   - Action: [Specific fix]
-
-### 🟡 Optimization Opportunities
-1. [Opportunity] - Potential Impact: [X]%
-   - Action: [Specific fix]
-
-### 🟢 What's Working Well
-- [Positive finding]
-
-### Priority Action Plan
-| Priority | Action | Impact | Effort | Est. Savings |
-|----------|--------|--------|--------|--------------|
-| 1 | | High | Low | |
-
-### Confidence Level: [HIGH/MEDIUM/LOW]
-[Reasoning for confidence assessment]
-```
-
-## Example
-
-**Input**: "Here's my campaign data: Brand campaign $5K/month, 3.2% CTR, QS 9. Non-brand: $15K/month, 0.8% CTR, QS 4, 500 search terms with 0 conversions spending $3K"
-
-**Output**:
-```
-## Google Ads Audit Summary
-
-**Account Health Score**: 45/100
-**Total Spend Analyzed**: $20,000/month
-
-### 🔴 Critical Issues
-1. **Non-brand Quality Score critically low (4)** - Est. Wasted Spend: $4,500/month
-   - Action: Improve ad relevance, tighten keyword-ad group themes, review landing pages
-
-2. **Search term waste ($3K on zero-conversion terms)** - Est. Wasted Spend: $3,000/month
-   - Action: Add negative keywords, pause low-performing exact matches
-
-### Priority Action Plan
-| Priority | Action | Impact | Effort | Est. Savings |
-|----------|--------|--------|--------|--------------|
-| 1 | Add negative keywords for 0-conv terms | High | Low | $3,000/mo |
-| 2 | Restructure ad groups (SKAG/STAG) | High | High | $2,000/mo |
-
-### Confidence Level: HIGH
-Complete data provided for key metrics.
-```
-
-## Guidelines
-
-- If data is incomplete, state what's missing and request it
-- Never guess at conversion values or assume performance
-- Flag anomalies (negative spend, CTR >100%) without processing
-- Include confidence level with every assessment
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+From Google Ads, last 30 days plus the previous 30 for comparison, CSV:
+1. Campaign report (Campaigns > Insights and reports > Report editor): campaign, type, status, bid strategy, target CPA or ROAS, daily budget, cost, conversions, conversion value, search impression share, IS lost to budget, IS lost to rank.
+2. Search terms report: campaign, ad group, search term, keyword, match type, cost, clicks, conversions.
+3. Keyword report: keyword, match type, quality score and its three components, cost, conversions.
+4. Conversions summary (Goals > Conversions): each action, primary or secondary, count setting, enhanced conversions status, consent mode status.
+5. For Performance Max: channel performance report and search terms insights.
+6. The target CPA or ROAS and the conversion count from the backend or GA4 for the same dates. If no target is given, ask for it.
+
+With the Ryze MCP connected, pull the same fields live; the contract is the same. If a column is missing, ask. Do not estimate.
+
+## Steps
+1. Echo back date range, row count and total cost per report. Stop if the campaign and search terms reports disagree on cost by more than 2%. Compare against the search terms total row, which includes the hidden "other search terms" line; also report that hidden share.
+2. Tracking. Flag: more than one primary action counting the same event; "every" counting on a lead action; enhanced conversions off or "needs attention"; consent mode v2 not detected for EEA traffic; Google Ads conversions differing from the backend by more than 20%. If tracking fails, say every later number is suspect.
+3. Wasted spend: search terms with $25+ cost and zero conversions; keywords with CPA over 3x target; campaigns with $500+ cost and zero conversions.
+4. Quality score: keywords with QS 5 or lower and $200+ cost, with the weak component.
+5. Budget and rank: campaigns losing more than 20% impression share to budget while CPA is at or under target (underfunded), and those losing more than 30% to rank (relevance or bid).
+6. Performance Max: share of cost by channel; brand terms in search terms insights without brand exclusions; Search campaign impression share down more than 15% since PMax launch.
+7. Bidding fit: tCPA or tROAS campaigns with under 30 conversions in 30 days; campaigns missing target by more than 25%.
+8. Structure: single-keyword ad groups, ad groups with 50+ keywords, brand and non-brand in one campaign, Display expansion on in Search campaigns.
+
+All dollar thresholds are defaults; the user can override them.
+
+## Output
+Table 1, sorted by dollars at stake descending:
+area | finding | campaigns affected | dollars at stake (30 days) | verdict (fix now, fix this month, monitor, keep) | skill for the deep dive
+
+Table 2: tracking checklist, one row per check: check | status (pass, fail, unknown) | evidence.
+
+Then five sentences: the biggest dollar finding first, then the tracking verdict, then the budget or bidding decision, then the two fixes for this week.

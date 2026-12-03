@@ -9,6 +9,6 @@ supersedes: 2026-09-28T161235Z-never-trigger-ci-on-a-pull-request-into-main-the-
 
 **Trigger surface:** Adding a PR label, writing agent or factory instructions, editing `tests.yml` / `deploy-preview.yml` triggers or concurrency.
 
-**Incident:** 2026-09-28. The first fix (PR #7995) removed the labels entirely; a person could no longer ask for CI before a merge. The old labels re-ran on every push, and every agent PR carried `preview`, which drove ~$60/day of Blacksmith spend. A labelled run also shared the PR's concurrency group, so a later push cancelled it.
+**Incident:** 2026-09-28. The first fix (PR #7995) removed the labels entirely; a person could no longer ask for CI before a merge. The old labels re-ran on every push, and every agent PR carried `preview`, which drove most of the Blacksmith spend. A labelled run also shared the PR's concurrency group, so a later push cancelled it.
 
 **Enforcement:** `tests/unit/sandbox-workflow.test.ts` pins both label gates to the label-added event, the separate `-label` concurrency group, and `deploy-preview.yml` without a push event; it fails when any other workflow triggers on a pull request into `main`.

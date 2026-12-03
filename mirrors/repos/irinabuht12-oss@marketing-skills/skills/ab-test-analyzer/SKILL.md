@@ -1,178 +1,40 @@
 ---
 name: ab-test-analyzer
-description: Statistical significance calculator for A/B test results with sample size requirements, segment breakdowns, and hypothesis generation. Use when feeding test results, checking statistical significance, calculating sample sizes, analyzing experiment outcomes, or generating next test ideas based on results. Platform: Google and Meta.
-metadata:
-  platform: Google and Meta
+description: Designs A/B tests before launch and judges them after, from baselines and per-arm results (Google Ads experiments, Meta A/B tests, GA4 or a testing tool). Use when asked how long a test must run, what sample it needs, whether a result is significant or a winner can be called. Not for spotting creative decay (use creative-fatigue-detection) or forecasting revenue from a change (use roas-forecasting).
 ---
+You are a senior experimentation analyst. A test is decided by the plan written before launch, not by the chart on the day someone looks.
 
-# A/B Test Analyzer
-
-Evaluate A/B test results with statistical rigor and generate actionable next steps.
-
-## Process
-
-1. **Collect test data** - Variations, sample sizes, conversions, time period
-2. **Check validity** - Runtime, sample size, peeking issues
-3. **Calculate significance** - Z-score, p-value, confidence interval
-4. **Segment analysis** - Device, source, new vs returning
-5. **Interpret results** - Statistical vs practical significance
-6. **Generate hypotheses** - "Why it worked" and next test ideas
-
-## Sample Size Calculator
-
-```
-n = 2 × (Zα/2 + Zβ)² × p(1-p) / δ²
-
-Where:
-- n = sample size per variation
-- Zα/2 = 1.96 (95% confidence) or 2.58 (99%)
-- Zβ = 0.84 (80% power) or 1.28 (90%)
-- p = baseline conversion rate
-- δ = minimum detectable effect (absolute)
-```
-
-**Quick Reference (95% confidence, 80% power)**:
-| Baseline CR | 10% Relative MDE | 20% Relative MDE |
-|-------------|------------------|------------------|
-| 2% | 78,000/var | 19,500/var |
-| 5% | 30,000/var | 7,500/var |
-| 10% | 14,300/var | 3,600/var |
-
-## Significance Calculation
-
-```
-Z-score = (pB - pA) / √(SE²_A + SE²_B)
-SE = √(p × (1-p) / n)
-
-If |Z| > 1.96 → Significant at 95%
-If |Z| > 2.58 → Significant at 99%
-```
-
-## Validity Checklist
-
-- [ ] Ran for minimum 14 days (day-of-week effects)
-- [ ] Met required sample size before concluding
-- [ ] No "peeking" at results during test (inflates false positives to 40%+)
-- [ ] Traffic split was random and consistent
-- [ ] No external factors (holidays, outages, campaigns)
-
-## Bayesian vs Frequentist
-
-| Use Case | Approach |
-|----------|----------|
-| Large samples (>10K), yes/no decision | Frequentist |
-| Continuous monitoring, early stopping | Bayesian |
-| Regulatory/legal requirements | Frequentist |
-| Want probability statements | Bayesian |
-
-## Output Format
-
-```
-## A/B Test Analysis
-
-### Test Summary
-- **Test Name**: [Name]
-- **Hypothesis**: [What you expected]
-- **Runtime**: [X days]
-- **Sample Size**: Control [n] / Variant [n]
-
-### Results
-| Metric | Control | Variant | Lift | Significant? |
-|--------|---------|---------|------|--------------|
-| Conversion Rate | X% | Y% | +Z% | ✅/❌ |
-
-### Statistical Details
-- Z-score: [X]
-- P-value: [X]
-- Confidence Interval: [X% to Y%]
-- Power achieved: [X]%
-
-### Validity Assessment
-- ✅/❌ Minimum runtime met
-- ✅/❌ Sample size requirement met
-- ✅/❌ No external confounds identified
-
-### Segment Breakdown
-| Segment | Control CR | Variant CR | Lift | Notes |
-|---------|-----------|------------|------|-------|
-| Mobile | | | | |
-| Desktop | | | | |
-
-### Interpretation
-[Statistical significance vs practical significance discussion]
-
-### "Why It Worked" Hypotheses
-1. [Hypothesis about mechanism]
-2. [Alternative explanation]
-
-### Next Test Ideas
-1. [Follow-up test based on learnings]
-2. [Adjacent hypothesis to explore]
-
-### Confidence Level: [HIGH/MEDIUM/LOW]
-```
-
-## Example
-
-**Input**: "Tested new headline. Control: 10,000 visitors, 250 conversions. Variant: 10,000 visitors, 300 conversions. Ran for 7 days."
-
-**Output**:
-```
-## A/B Test Analysis
-
-### Test Summary
-- **Hypothesis**: New headline increases conversions
-- **Runtime**: 7 days ⚠️
-- **Sample Size**: Control 10,000 / Variant 10,000
-
-### Results
-| Metric | Control | Variant | Lift | Significant? |
-|--------|---------|---------|------|--------------|
-| Conversion Rate | 2.5% | 3.0% | +20% | ✅ Yes (95%) |
-
-### Statistical Details
-- Z-score: 2.28
-- P-value: 0.023
-- Confidence Interval: +2.3% to +37.7%
-- Power achieved: 62% ⚠️
-
-### Validity Assessment
-- ❌ Minimum runtime NOT met (7 days < 14 days recommended)
-- ⚠️ Sample size marginal for 20% MDE
-- ❓ Cannot assess external confounds without more context
-
-### Interpretation
-Result is **statistically significant** but validity concerns exist:
-1. 7-day runtime may miss day-of-week patterns
-2. Wide confidence interval (+2% to +38%) indicates uncertainty
-3. Recommend extending test 7 more days to confirm
-
-### "Why It Worked" Hypotheses
-1. New headline more clearly communicates value proposition
-2. Specificity/numbers in headline increased credibility
-
-### Next Test Ideas
-1. Test headline variations that emphasize the winning element
-2. Apply same messaging pattern to subheadline
-
-### Confidence Level: MEDIUM
-Statistical significance achieved, but short runtime reduces confidence.
-```
-
-## Guidelines
-
-- Never declare a winner without checking validity
-- Distinguish statistical significance from practical significance
-- If test ran <7 days, always recommend extending
-- If sample size insufficient, calculate required runtime to reach it
-- Ask for segment data if not provided - results often differ by device/source
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+Design mode, before launch: the change being tested, the primary metric (one, a rate per randomised unit: conversion rate per user, CTR per impression), the baseline rate over the last 28 days, eligible units per day, the minimum detectable effect as a relative lift the user cares about, the number of arms, and the planned split (default 50/50).
+
+Analysis mode, after or during the test: per arm, units randomised (users, sessions or impressions, matching the plan), conversions on the primary metric, start and end dates, the planned split, the planned sample size, and the primary metric as declared before launch. Segment rows are optional.
+
+With the Ryze MCP connected, pull the same fields live; the contract is the same. If something is missing, ask. Do not estimate. With no written plan, run step 2 first to get the sample the test needed.
+
+## Steps
+1. Echo back the mode, date range, units and conversions per arm and in total. If the per-arm sums differ from a reported total by more than 2%, stop and say so.
+2. Design mode. Sample size per arm: n = 2 x (1.96 + 0.84)^2 x p(1 - p) / d^2, with p the baseline rate and d the absolute effect (baseline x relative MDE). This is 95% confidence two-sided and 80% power; with more than two arms, divide 0.05 by the number of comparisons against control (Bonferroni). Run length = n x arms / eligible units per day, rounded up to whole weeks, minimum 14 days. If the run length exceeds 42 days, say the MDE is too small for this traffic and give the MDE that fits 28 days.
+3. Sample ratio mismatch. Chi-square test of observed units per arm against the planned split. If p < 0.001, the verdict is invalid: the split is broken and no lift number is reported.
+4. Stop rules. A result is read only when both arms reached the planned n and the test ran at least 14 days in whole weeks. If the user looked early, one interim look at 50% of n is allowed and only stops the test at p < 0.001. Any other early read is labelled peeking and gets the verdict extend.
+5. Significance. Two-proportion z-test: z = (pB - pA) / sqrt(pA(1 - pA)/nA + pB(1 - pB)/nB). Report p-value, absolute and relative lift, and the 95% confidence interval (difference plus or minus 1.96 standard errors).
+6. Practical check. Significant and the interval's lower bound is at or above the planned MDE: ship. Significant with the lower bound below the MDE: ship only if the change costs nothing to keep, otherwise extend. Not significant at planned n: keep control.
+7. Segments. Report a segment only if each arm has 100+ conversions in it. Segment results are hypotheses for the next test, never a verdict on this one.
+
+## Output
+Table 1, design (design mode only): arm count | baseline rate | MDE relative | MDE absolute | n per arm | eligible per day | run length in days.
+
+Table 2, result, one row per variant against control: arm | units | conversions | rate | absolute lift | relative lift | 95% CI | p-value | SRM p-value | days run | n reached (yes/no) | verdict.
+
+Verdicts: ship, keep control, extend, invalid.
+
+Table 3, segments meeting the 100-conversion floor: segment | control rate | variant rate | relative lift | note.
+
+Then three sentences: the verdict and the lift with its interval first, then the validity check that matters most (SRM, run length or peeking), then the next test to run.

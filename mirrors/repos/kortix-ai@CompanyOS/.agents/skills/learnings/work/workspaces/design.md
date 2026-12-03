@@ -726,7 +726,7 @@ timeout (the `20261011111553399_session_log_tables.sql` convention). No shared e
 | M2, M3 | exist | unchanged | — |
 | M4 | new `.sql` | `DROP VIEW IF EXISTS kortix.workspaces`; `CREATE TABLE IF NOT EXISTS kortix.workspaces` (C1) + indexes + RLS + grants; `kortix.person_deletion_requests (user_id PK, requested_at, scheduled_for, status, completed_at)` + RLS; the five C1 functions | new objects only |
 | M5a–c | new `.sql` ×3 | AFTER INSERT/UPDATE/DELETE row triggers calling `workspaces_reconcile_account`: on `projects` (the columns the table mirrors), on `accounts`, on `account_deletion_requests`; plus the `split_pending` trigger on `projects` (finding 27) | one table per file, 3 s |
-| M6 | new `.concurrent.ts` (`// batched-dml:`) | `workspaces_reconcile_account` for every account, 500 per batch by `account_id` (~49k accounts) | row locks |
+| M6 | new `.concurrent.ts` (`// batched-dml:`) | `workspaces_reconcile_account` for every account, 500 per batch by `account_id` | row locks |
 | M7a–n | new `.sql` | `ADD COLUMN workspace_id uuid` (nullable, no default: catalog-only) + `BEFORE INSERT OR UPDATE OF account_id` trigger `NEW.workspace_id := kortix.workspace_id_of_account(NEW.account_id)` on the 44 expand tables (§6.2). One file per hot table (`credit_ledger`, `credit_accounts`, `credit_usage`, `credit_purchases`, `sandbox_compute_sessions`, `account_session_activity`, `billing_customers`, `account_memberships`, `oauth_access_tokens`); the rest ≤ 8 per file | one hot table per file, 3 s |
 | M8 | **not a migration** (moved 2026-11-06, see "M8 is a background job" below): the leader job `workspace-id-fill` (`apps/api/src/workspaces/id-fill.ts`) | Fill `workspace_id` where NULL: keyset on the primary key (`ctid` ranges for composite keys), 5,000 rows per batch, smallest table first, 250 ms between batches. Skips `split_pending` accounts (NULL until the split). | row locks, one batch at a time |
 | M9 | new `.sql` (billing, wave 2) | `credit_accounts.comp_plan_until timestamptz` | `credit_accounts`, 3 s |
@@ -772,9 +772,9 @@ Decisions taken while building, each within C1:
   It is classified `excluded` in `workspace-key-classes.ts` with a note:
   classify it before R2a (it is workspace-owned like `oauth_access_tokens`).
 
-**Measured on the 1/20 prod-shape seed** (2,453 accounts, 472 projects, 20
-legacy accounts with 69 active projects, plus 430,000 synthetic `credit_ledger`
-rows = 8.6M / 20, 275 MB), run on a database at the `origin/dev` migration
+**Measured on a scaled-down prod-shape seed** (thousands of accounts, hundreds
+of projects, legacy accounts with several active projects each, plus hundreds of
+thousands of synthetic `credit_ledger` rows, 275 MB), run on a database at the `origin/dev` migration
 level, local PostgreSQL 17.6:
 
 | Migration | 1/20 | Prod estimate (×20) |
@@ -1177,13 +1177,13 @@ service signatures become `workspaceId` in the same R3 image that renames the co
 
 | Measure | Count |
 |---|---|
-| Legacy accounts (2+ active projects) | 401, holding 1,034 active projects; 633 would move |
-| … with ≤ 1 member | 390 of 401 |
-| … actually paying (paid tier or purchased credits) | 91; 276 of their projects move |
-| … with a stale `stripe_subscription_id` on Free | 149 |
-| One-project accounts | 8,069 |
-| Accounts with no active project | 40,639; 224 on a paid tier; 27,706 with a credit balance |
-| Archived projects | 383, in 194 accounts |
+| Legacy accounts (2+ active projects) | a few hundred; most of their projects would move |
+| … with ≤ 1 member | almost all |
+| … actually paying (paid tier or purchased credits) | a minority; their projects move too |
+| … with a stale `stripe_subscription_id` on Free | some |
+| One-project accounts | thousands |
+| Accounts with no active project | most accounts; some on a paid tier, many with a credit balance |
+| Archived projects | a few hundred |
 | Relations carrying both keys | 84 (512 GB; `audit_events` ~400 GB) |
 | Relations carrying only `account_id` | 77 (5.5 GB; `credit_ledger` 4.5 GB) |
 | Relations carrying only `project_id` | 48 (1 GB) |

@@ -215,6 +215,10 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`) 
 - At 1200px two bars float on top. Playback holds Play, Back to the start and Loop, a divider, then the time (and Mute, for a film with sound); Actions ends with Export, Full screen, More and Properties. Neither has a shape menu or a Comments button (comments sit in the Shell's header).
 - At 340px the two join into one bar at the bottom, with Properties in it.
 
+**Motion: stills without a login keychain** (`motion-stills.test.mjs`, one case, Chrome only; skipped on Windows)
+
+- Under a `HOME` with no login keychain, `stills` draws a PNG, and on macOS its Chrome is started with `--use-mock-keychain`, so it never stops at "Keychain Not Found". The browser runs through a stand-in that writes down its switches and, on macOS, will not start Chrome without that one: before the fix the case fails there instead of putting the dialog on the screen.
+
 **Sheets** (`sheets.test.mjs`)
 
 - `read` on a folder with no Sheet is refused; a first `update` makes the Sheet (one blank `Sheet1`) and applies its edits.

@@ -1,0 +1,98 @@
+# ralph-core
+
+Ralph's agent-independent logic: the goal record and the status report.
+Private, not published.
+
+## Contract
+
+- **No host APIs.** Nothing here imports `claude-code`, touches `$`, or uses
+  Node: every function that needs the outside world takes an `IO`
+  ([`context-packet`](../context-packet)). The same code runs inside the
+  Claude Code mod (which vendors it, see below), in the CLI and in tests.
+- **State file** `.ralph/goal.json`:
+
+  ```json
+  { "version": 1,
+    "goals": { "claude-code:<sessionId>": {
+      "sessionId": "…", "condition": "…", "state": "active",
+      "createdAt": "…", "updatedAt": "…", "rotations": 0 } } }
+  ```
+
+  Goals are keyed by `<agent>:<sessionId>` (`sessionKey`), never by
+  directory or terminal, so concurrent sessions in one repo never share a
+  goal. A missing or unreadable file (bad JSON, another schema version, no
+  read permission) reads as no goals, and an entry without a string
+  `condition`/`state` and an integer `rotations` is dropped; reading never
+  throws.
+- **Writes** (`updateGoals`, `updateFile`): compare-and-swap through
+  `IO.write`'s `ifVersion`, re-reading whenever another writer moved the file
+  first (20 attempts, then an error), so concurrent sessions never drop each
+  other's change. A `goal.json` that exists but can't be read as goals is
+  never overwritten: the write throws instead. An entry Ralph can't read
+  (another session's, hand-edited) is written back untouched. goal.json keeps
+  the newest 100 `met`/`cleared` goals (`MAX_ENDED_GOALS`) and the newest 100
+  `active`/`paused` ones (`MAX_RUNNING_GOALS`, e.g. of sessions that ended
+  without a `/clear`), by `updatedAt`; the full history stays in the event log.
+- **Goal Keeper** (`onGoalCommand(io, key, sessionId, args)`): `/goal
+  <condition>` starts an `active` goal (the same condition while it is
+  `active` or `paused` keeps the running record; another condition replaces
+  it with a fresh one), `/goal clear` marks it `cleared` (a `met` or
+  `cleared` goal is left as is), a bare `/goal` changes nothing.
+- **Restore after /clear** (`carryGoalAcrossClear(io, fromKey, to, native)`):
+  `native` is what the old session's transcript last said about its goal
+  (`nativeGoalFromTranscript`, reading the native `/goal`'s private
+  `goal_status` records; `scanNativeGoal` reads a transcript back from the end in
+  overlapping 1 MiB steps, at most 64 MiB, so a verdict far behind later work
+  still counts; `none` = unknown). Conditions compare whitespace-insensitively. Shown `met`/`cleared` (for this
+  condition, or with none named) → the record is marked so and stays under
+  the old key. Otherwise an `active` record moves to the new key with its
+  history (`createdAt`, `rotations`) and is returned for the caller to
+  re-arm. A record already `met`/`cleared` is never returned.
+- **Pause / resume / re-arm / settle** (`pauseGoal`, `resumeGoal`,
+  `claimRearm`, `releaseRearm`, `settleGoal`): `active` ⇄ `paused` (logged
+  `paused`/`resumed`). Every goal carried across `/clear` is marked
+  `needsRearm` (its native goal ended with the old session). A re-arm first
+  takes the flag with `claimRearm` (compare-and-swap: only for an `active`
+  goal with that condition, and only one of two racing re-arms), and
+  `releaseRearm` puts it back when the engine refuses. `resumeGoal` returns
+  `rearm: true` while the flag stands, also for an `active` goal, so a
+  refused re-arm can be retried. `settleGoal` marks an `active`/`paused` goal
+  `met`/`cleared` when the transcript says so (`nativeEnding`,
+  whitespace-insensitive condition match).
+- **Status** (`statusReport(goal, usage?)`, `statusLine(goal, usage)`,
+  `formatTokens`): `/ralph status` text and the status line
+  `goal active · ctx 212K/1M · rotation 3`, which Claude Code shows as
+  `ralph: goal active · …` (undefined without a goal).
+- **Event log** `.ralph/events.jsonl`: one JSON object per line, `{ t, event,
+  key, … }`, appended for every change (`captured` with `condition` and
+  `replaced` when it replaced another; `cleared`; `met`/`cleared` with `via:
+  "transcript"`; `carried` with `from`; `paused`, `resumed`; the adapter's `rearmed`,
+  `compacted` and `failed`).
+  Earlier lines are kept verbatim (a line cut by a crash gets its newline
+  back first); `readEvents` skips a damaged line or one that isn't an event.
+  Past `EVENTS_MAX_CHARS` (512 Ki UTF-16 units, under `$.fs.read`'s 4 MiB)
+  the log is appended to `.ralph/events.1.jsonl` (compare-and-swap; the
+  oldest lines drop past 2 × `EVENTS_MAX_CHARS`) and starts again. A writer
+  that lost the race for the log can repeat lines in the archive, never drop
+  another's: a consumer counting archived events should dedupe on `t` and
+  `key`. `goal.json` is the record and the log its trail: they can't change
+  in one step, so a failed append after a recorded change throws "the goal
+  was recorded, but its … event was not logged".
+- **Display**: `display()` turns control characters into `?`; every report
+  passes goal text through it, since `.ralph/` may be committed.
+- **API** (`src/index.ts`): `GOAL_FILE`, `sessionKey`, `parseGoals`,
+  `readGoals`, `goalFor`, `updateGoals`, `MAX_ENDED_GOALS`, `MAX_RUNNING_GOALS`, `onGoalCommand`, `updateFile`,
+  `EVENTS_FILE`, `EVENTS_ARCHIVE`, `EVENTS_MAX_CHARS`, `appendEvent`,
+  `readEvents`, `carryGoalAcrossClear`, `nativeGoalFromTranscript`,
+  `scanNativeGoal`, `nativeEnding`, `pauseGoal`, `resumeGoal`, `claimRearm`, `releaseRearm`, `settleGoal`,
+  `statusReport`, `statusLine`, `formatTokens`, `display`.
+
+## Tests
+
+`npm run test:ts` (Node's test runner, from the repo root).
+
+## The plugin's copy
+
+A Claude Code hooks module may import only files inside its plugin folder, so
+`npm run vendor` copies `src/` into `adapter-claude-code/vendor/ralph-core/src`.
+Edit here, never in the copy; CI fails when the copy is stale.

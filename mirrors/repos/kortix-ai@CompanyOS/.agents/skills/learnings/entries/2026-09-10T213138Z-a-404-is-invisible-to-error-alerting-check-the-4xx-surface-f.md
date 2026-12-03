@@ -9,8 +9,7 @@ commit: b068d62921
 a correct-looking `404` never appears in them. Sweep the 4xx surface by route
 periodically and ask what SHOULD have happened. *Incident:* `POST
 /v1/webhooks/user-created` has 404'd on **every new user signup since at least
-2026-07-12** — 9 calls for 9 signups on 2026-09-04, 45 for 47 on 2026-09-10,
-with ~4x retries on busy days, roughly 3,000 signups in 60 days. No such handler
+2026-07-12** — one call per signup, with ~4x retries on busy days. No such handler
 has ever existed in the repo; `/v1/webhooks/:triggerId` reads `user-created` as
 a trigger slug no project defines. Whatever it was meant to trigger has not run
 for two months, and nothing alerted because the API answered "correctly".

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `reacher-z/ClawBench` — 26 default patterns, 21 followed patterns, 32 file(s) materialized.
+Mirror of `reacher-z/ClawBench` — 26 default patterns, 21 followed patterns, 33 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `reacher-z/ClawBench` — 26 default patterns, 21 followed patterns, 3
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 21 |
-| Files         | 32 |
+| Files         | 33 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -90,27 +90,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`src/clawbench/runtime/chrome-extension/README.md`](src/clawbench/runtime/chrome-extension/README.md) |
 | 10 | ✓ | [`src/clawbench/runtime/harnesses/webbrain/README.md`](src/clawbench/runtime/harnesses/webbrain/README.md) |
 | 11 | ✓ | [`test-cases/environmental-observation/README.md`](test-cases/environmental-observation/README.md) |
-| 12 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 13 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 14 | → | [`docs/answer-mode-tasks.md`](docs/answer-mode-tasks.md) |
-| 15 | → | [`docs/cli.md`](docs/cli.md) |
-| 16 | → | [`docs/comparison.md`](docs/comparison.md) |
-| 17 | → | [`docs/faq.md`](docs/faq.md) |
-| 18 | → | [`docs/featured.md`](docs/featured.md) |
-| 19 | → | [`docs/getting-started.md`](docs/getting-started.md) |
-| 20 | → | [`docs/news.md`](docs/news.md) |
-| 21 | → | [`docs/README.md`](docs/README.md) |
-| 22 | → | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
-| 23 | → | [`docs/reproduce.md`](docs/reproduce.md) |
-| 24 | → | [`docs/results.md`](docs/results.md) |
-| 25 | → | [`docs/trace-cookbook.md`](docs/trace-cookbook.md) |
-| 26 | → | [`docs/walkthrough.md`](docs/walkthrough.md) |
-| 27 | → | [`eval/agentic_eval.md`](eval/agentic_eval.md) |
-| 28 | → | [`eval/README.md`](eval/README.md) |
-| 29 | → | [`eval/scoring.md`](eval/scoring.md) |
-| 30 | → | [`README.md`](README.md) |
-| 31 | → | [`src/clawbench/runtime/runtime-server/README.md`](src/clawbench/runtime/runtime-server/README.md) |
-| 32 | → | [`src/README.md`](src/README.md) |
+| 12 | ✓ | [`test-cases/scientific-databases/README.md`](test-cases/scientific-databases/README.md) |
+| 13 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 14 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 15 | → | [`docs/answer-mode-tasks.md`](docs/answer-mode-tasks.md) |
+| 16 | → | [`docs/cli.md`](docs/cli.md) |
+| 17 | → | [`docs/comparison.md`](docs/comparison.md) |
+| 18 | → | [`docs/faq.md`](docs/faq.md) |
+| 19 | → | [`docs/featured.md`](docs/featured.md) |
+| 20 | → | [`docs/getting-started.md`](docs/getting-started.md) |
+| 21 | → | [`docs/news.md`](docs/news.md) |
+| 22 | → | [`docs/README.md`](docs/README.md) |
+| 23 | → | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
+| 24 | → | [`docs/reproduce.md`](docs/reproduce.md) |
+| 25 | → | [`docs/results.md`](docs/results.md) |
+| 26 | → | [`docs/trace-cookbook.md`](docs/trace-cookbook.md) |
+| 27 | → | [`docs/walkthrough.md`](docs/walkthrough.md) |
+| 28 | → | [`eval/agentic_eval.md`](eval/agentic_eval.md) |
+| 29 | → | [`eval/README.md`](eval/README.md) |
+| 30 | → | [`eval/scoring.md`](eval/scoring.md) |
+| 31 | → | [`README.md`](README.md) |
+| 32 | → | [`src/clawbench/runtime/runtime-server/README.md`](src/clawbench/runtime/runtime-server/README.md) |
+| 33 | → | [`src/README.md`](src/README.md) |
 
 ---
 

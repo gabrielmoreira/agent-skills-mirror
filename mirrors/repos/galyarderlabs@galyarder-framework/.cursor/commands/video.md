@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `videomaker` agent: read `agents/videomaker/SOUL.md` and follow it.
+**Note**: Act as the `videomaker` agent: read `.agents/agents/videomaker/SOUL.md` and follow it.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/vscode` — 26 default patterns, 3 followed patterns, 240 file(s) materialized.
+Mirror of `microsoft/vscode` — 26 default patterns, 3 followed patterns, 241 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/vscode` — 26 default patterns, 3 followed patterns, 240 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 240 |
+| Files         | 241 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -278,29 +278,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 215 | ✓ | [`src/vs/sessions/skills/generate-run-commands/SKILL.md`](src/vs/sessions/skills/generate-run-commands/SKILL.md) |
 | 216 | ✓ | [`src/vs/sessions/skills/html-preview/SKILL.md`](src/vs/sessions/skills/html-preview/SKILL.md) |
 | 217 | ✓ | [`src/vs/sessions/skills/merge/SKILL.md`](src/vs/sessions/skills/merge/SKILL.md) |
-| 218 | ✓ | [`src/vs/sessions/skills/sync-upstream/SKILL.md`](src/vs/sessions/skills/sync-upstream/SKILL.md) |
-| 219 | ✓ | [`src/vs/sessions/skills/sync/SKILL.md`](src/vs/sessions/skills/sync/SKILL.md) |
-| 220 | ✓ | [`src/vs/sessions/skills/update-pr/SKILL.md`](src/vs/sessions/skills/update-pr/SKILL.md) |
-| 221 | ✓ | [`src/vs/sessions/skills/update-skills/SKILL.md`](src/vs/sessions/skills/update-skills/SKILL.md) |
-| 222 | ✓ | [`src/vs/sessions/skills/vscode-ui/SKILL.md`](src/vs/sessions/skills/vscode-ui/SKILL.md) |
-| 223 | ✓ | [`src/vs/sessions/test/e2e/README.md`](src/vs/sessions/test/e2e/README.md) |
-| 224 | ✓ | [`src/vs/workbench/contrib/imageCarousel/AGENTS.md`](src/vs/workbench/contrib/imageCarousel/AGENTS.md) |
-| 225 | ✓ | [`src/vs/workbench/contrib/modernUI/README.md`](src/vs/workbench/contrib/modernUI/README.md) |
-| 226 | ✓ | [`src/vs/workbench/contrib/onboarding/README.md`](src/vs/workbench/contrib/onboarding/README.md) |
-| 227 | ✓ | [`src/vs/workbench/contrib/terminalContrib/README.md`](src/vs/workbench/contrib/terminalContrib/README.md) |
-| 228 | ✓ | [`src/vs/workbench/services/themes/README.md`](src/vs/workbench/services/themes/README.md) |
-| 229 | ✓ | [`src/vscode-dts/README.md`](src/vscode-dts/README.md) |
-| 230 | ✓ | [`test/automation/README.md`](test/automation/README.md) |
-| 231 | ✓ | [`test/integration/browser/README.md`](test/integration/browser/README.md) |
-| 232 | ✓ | [`test/monaco/README.md`](test/monaco/README.md) |
-| 233 | ✓ | [`test/README.md`](test/README.md) |
-| 234 | ✓ | [`test/sanity/README.md`](test/sanity/README.md) |
-| 235 | ✓ | [`test/smoke/README.md`](test/smoke/README.md) |
-| 236 | ✓ | [`test/smoke/src/areas/policy/README.md`](test/smoke/src/areas/policy/README.md) |
-| 237 | ✓ | [`test/unit/README.md`](test/unit/README.md) |
-| 238 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 239 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 240 | → | [`README.md`](README.md) |
+| 218 | ✓ | [`src/vs/sessions/skills/present-work/SKILL.md`](src/vs/sessions/skills/present-work/SKILL.md) |
+| 219 | ✓ | [`src/vs/sessions/skills/sync-upstream/SKILL.md`](src/vs/sessions/skills/sync-upstream/SKILL.md) |
+| 220 | ✓ | [`src/vs/sessions/skills/sync/SKILL.md`](src/vs/sessions/skills/sync/SKILL.md) |
+| 221 | ✓ | [`src/vs/sessions/skills/update-pr/SKILL.md`](src/vs/sessions/skills/update-pr/SKILL.md) |
+| 222 | ✓ | [`src/vs/sessions/skills/update-skills/SKILL.md`](src/vs/sessions/skills/update-skills/SKILL.md) |
+| 223 | ✓ | [`src/vs/sessions/skills/vscode-ui/SKILL.md`](src/vs/sessions/skills/vscode-ui/SKILL.md) |
+| 224 | ✓ | [`src/vs/sessions/test/e2e/README.md`](src/vs/sessions/test/e2e/README.md) |
+| 225 | ✓ | [`src/vs/workbench/contrib/imageCarousel/AGENTS.md`](src/vs/workbench/contrib/imageCarousel/AGENTS.md) |
+| 226 | ✓ | [`src/vs/workbench/contrib/modernUI/README.md`](src/vs/workbench/contrib/modernUI/README.md) |
+| 227 | ✓ | [`src/vs/workbench/contrib/onboarding/README.md`](src/vs/workbench/contrib/onboarding/README.md) |
+| 228 | ✓ | [`src/vs/workbench/contrib/terminalContrib/README.md`](src/vs/workbench/contrib/terminalContrib/README.md) |
+| 229 | ✓ | [`src/vs/workbench/services/themes/README.md`](src/vs/workbench/services/themes/README.md) |
+| 230 | ✓ | [`src/vscode-dts/README.md`](src/vscode-dts/README.md) |
+| 231 | ✓ | [`test/automation/README.md`](test/automation/README.md) |
+| 232 | ✓ | [`test/integration/browser/README.md`](test/integration/browser/README.md) |
+| 233 | ✓ | [`test/monaco/README.md`](test/monaco/README.md) |
+| 234 | ✓ | [`test/README.md`](test/README.md) |
+| 235 | ✓ | [`test/sanity/README.md`](test/sanity/README.md) |
+| 236 | ✓ | [`test/smoke/README.md`](test/smoke/README.md) |
+| 237 | ✓ | [`test/smoke/src/areas/policy/README.md`](test/smoke/src/areas/policy/README.md) |
+| 238 | ✓ | [`test/unit/README.md`](test/unit/README.md) |
+| 239 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 240 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 241 | → | [`README.md`](README.md) |
 
 ---
 

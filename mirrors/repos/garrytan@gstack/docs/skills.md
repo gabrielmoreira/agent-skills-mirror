@@ -1,6 +1,19 @@
 # Skill Deep Dives
 
-Detailed guides for every gstack skill — philosophy, workflow, and examples.
+Overview of all 63 gstack skills — install packs, tiers, and evidence status — plus deep-dive guides for 47 skills below (4 sub-skills are covered inside `#qa` and `#browse`, and the remaining 12 link directly to their `SKILL.md` reference).
+
+## Default install (Core-10) and opt-in packs
+
+Running `./setup` installs the **Core-10** workflow pack plus the always-enabled `/gstack-upgrade` updater by default so your agent's skill catalog stays fast and focused:
+`/office-hours`, `/autoplan`, `/plan-ceo-review`, `/plan-eng-review`, `/review`, `/qa`, `/gstack-ship`, `/careful`, `/freeze`, `/unfreeze`, and `/gstack-upgrade`.
+
+The remaining 52 specialized skills stay in the repository and are grouped into opt-in packs in [`packs/skill-packs.json`](../packs/skill-packs.json) (with a machine-readable catalog at [`packs/opt-in-manifest.json`](../packs/opt-in-manifest.json)):
+
+- **Add packs:** `./setup --pack design,ios` (available packs: `design`, `ios`, `browser`, `release`, `ops`, `dev-tools`, `gbrain`, or `full` for all skills).
+- **Replace single-skill includes:** `./setup --include codex,retro`.
+- **Add single skills without replacing saved packs/includes:** `./setup --add-include digital-twin` (supports `--host claude` and `--host codex`).
+- **One-shot override:** `GSTACK_SKILL_PACKS=design ./setup` (does not overwrite saved config).
+- **Saved config:** `./setup --pack ...` persists `skill_packs` (and `--include` persists `skill_includes`) in `bin/gstack-config`, and `bin/gstack-relink` respects both. Downgrading a pack cleanly prunes gstack-owned symlinks while leaving user-owned skills untouched.
 
 ## Skills by tier
 
@@ -10,7 +23,7 @@ The README shows only the Core and Sprint tiers. Removed skills, such as `/inves
 |------|----------------|--------|
 | **Core** | Start here; enough to know if gstack is for you | `/office-hours`, `/review`, `/qa`, `/gstack-ship` |
 | **Sprint** | The rest of a plan-build-ship sprint | `/autoplan`, `/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review`, `/build-check`, `/careful`, `/land-and-deploy`, `/retro` |
-| **Review, test and safety** | Deeper reviews, second opinions, guards and post-ship checks | `/plan-devex-review`, `/devex-review`, `/qa-only`, `/codex`, `/claude-code`, `/guard`, `/freeze`, `/unfreeze`, `/canary`, `/benchmark`, `/setup-deploy`, `/document-release`, `/spec` |
+| **Review, test and safety** | Deeper reviews, second opinions, guards and post-ship checks | `/plan-devex-review`, `/devex-review`, `/qa-only`, `/digital-twin`, `/codex`, `/claude-code`, `/guard`, `/freeze`, `/unfreeze`, `/canary`, `/benchmark`, `/setup-deploy`, `/document-release`, `/spec` |
 | **Design** | Design systems, mockups, HTML and motion | `/design-consultation`, `/design-shotgun`, `/design-html`, `/design-review`, `/design-motion` |
 | **Browser** | The browser every other browser skill stands on | `/browse`, `/open-gstack-browser`, `/setup-browser-cookies`, `/scrape`, `/skillify`, `/pair-agent` |
 | **iOS** | QA and fixes on a real iPhone or iPad | `/ios-qa`, `/ios-fix`, `/ios-design-review`, `/ios-clean`, `/ios-sync` |
@@ -34,8 +47,8 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | Skill | Evidence | Your specialist | What they do |
 |-------|----------|----------------|--------------|
 | [`/office-hours`](#office-hours) | untested | **YC Office Hours** | Start here. Six forcing questions that reframe your product before you write code. Pushes back on your framing, challenges premises, generates implementation alternatives. Design doc feeds into every downstream skill. |
-| [`/spec`](../spec/SKILL.md) | untested | **Spec Author** | Turn vague intent into a precise, executable spec in five phases. Backlog-ready output that downstream skills can pick up. Optional agent spawn at the end. |
-| [`/plan-ceo-review`](#plan-ceo-review) | untested | **CEO / Founder** | Rethink the problem. Find the 10-star product hiding inside the request. Four modes: Expansion, Selective Expansion, Hold Scope, Reduction. |
+| [`/spec`](../spec/SKILL.md) | untested | **Spec Author** | Turn vague intent into a precise, executable spec in five phases. Files a GitHub issue, optionally spawns a Claude Code agent in a fresh worktree, and lets `/gstack-ship` close the source issue on merge. |
+| [`/plan-ceo-review`](#plan-ceo-review) | no difference | **CEO / Founder** | Rethink the problem. Find the 10-star product hiding inside the request. Four modes: Expansion, Selective Expansion, Hold Scope, Reduction. |
 | [`/plan-eng-review`](#plan-eng-review) | untested | **Eng Manager** | Lock in architecture, data flow, diagrams, edge cases, and tests. Forces hidden assumptions into the open. |
 | [`/plan-design-review`](#plan-design-review) | untested | **Senior Designer** | Interactive plan-mode design review. Rates each dimension 0-10, explains what a 10 looks like, fixes the plan. Works in plan mode. |
 | [`/design-consultation`](#design-consultation) | untested | **Design Partner** | Build a complete design system from scratch. Knows the landscape, proposes creative risks, generates realistic product mockups. Design at the heart of all other phases. |
@@ -65,7 +78,6 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | [`/plan-devex-review`](../plan-devex-review/SKILL.md) | untested | **DX Reviewer** | Plan-stage DX review. TTHW (time-to-hello-world), magical moments, friction points, persona traces, and error messages scored for the agents that read them ([agent-ready errors](agent-ready-errors.md)). Three modes: Expansion, Polish, Triage. |
 | [`/devex-review`](../devex-review/SKILL.md) | untested | **DX Reviewer (live)** | Live developer experience audit. Walks the actual onboarding flow, measures TTHW, catches the docs lies, and triggers CLI errors the way an agent meets them (no terminal, contained, redacted) through `gstack-error-capture`. |
 | [`/plan-tune`](../plan-tune/SKILL.md) | untested | **Question Tuner** | Self-tune AskUserQuestion sensitivity per question. Mark questions as never-ask, always-ask, or only-for-one-way. |
-| [`/spec`](../spec/SKILL.md) | untested | **Spec Author** | Turn vague intent into a precise, executable spec in five phases. Files a GitHub issue, optionally spawns a Claude Code agent in a fresh worktree, and lets `/gstack-ship` close the source issue on merge. |
 | [`/learn`](#learn) | untested | **Memory** | Manage what gstack learned across sessions. Review, search, prune, and export project-specific patterns and preferences. `/learn taste` turns the UI corrections you made this session into DESIGN.md rules you approve. |
 | [`/context-save`](../context-save/SKILL.md) | untested | **Save State** | Save working context (git state, decisions, remaining work) so any future session can resume. |
 | [`/context-restore`](../context-restore/SKILL.md) | untested | **Restore State** | Resume from a saved context, even across Conductor workspace handoffs. |
@@ -73,6 +85,7 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | [`/deslop-shared-libs`](#deslop-shared-libs) | untested | **Shared Code Reviewer** | Find worthwhile shared-code extractions in recent work. Recommendations only. |
 | [`/write-skill`](#write-skill) | untested | **Skill Editor** | Write or improve an agent skill without bloat: edit ladder, size per level, skill-to-bin drift check, full diets with a before/after test. |
 | [`/test-audit`](#test-audit) | untested | **Test Auditor** | Sweep existing tests for low-value, implementation-coupled or duplicate tests. Report-only unless you approve a batch. |
+| [`/digital-twin`](#digital-twin) | untested | **Digital Twin E2E** | Headless end-to-end tests with local, contract-checked fakes of Stripe, Slack, GitHub and other APIs, loopback-only `BASE_URL` guards, and observed receipts (`bin/gstack-e2e-receipt`). |
 | [`/landing-report`](../landing-report/SKILL.md) | untested | **Ship Queue Dashboard** | Read-only snapshot of the workspace-aware ship queue. Which version slots are claimed, which sibling workspaces have WIP. |
 | [`/captain`](#captain) | untested | **Crew Controller** (Capy only: [crew/](../crew/README.md)) | Run many coding agents from one controller. Lanes build and send a READY block; the controller validates it, merges through trains (stamp on call, verify, merge with the expected head, verify again; `train land` per slot under `changelog_fragments`), keeps the digest, relays approvals in three fixed shapes and runs a daily flaky-fix pass. Also answers to `/crew`. |
 | [`/benchmark-models`](../benchmark-models/SKILL.md) | untested | **Model Benchmark** | Side-by-side cross-model benchmark for skills (Claude vs GPT vs Gemini, plus particle-1 and DeepSeek V4.1 Flash through OpenRouter). Latency, tokens, cost, optional LLM-judged quality. |
@@ -774,7 +787,7 @@ This is where the model should stop behaving like a brainstorm partner and start
 
 ### Test bootstrap
 
-If your project doesn't have a test framework, `/gstack-ship` sets one up — detects your runtime, researches the best framework, installs it, writes 3-5 real tests for your actual code, sets up CI/CD (GitHub Actions), and creates TESTING.md. 100% test coverage is the goal — tests make vibe coding safe instead of yolo coding.
+If your project doesn't have a test framework, `/gstack-ship` sets one up — detects your runtime, researches the best framework, installs it, writes 3-5 real tests for your actual code, sets up CI/CD (GitHub Actions), and creates TESTING.md with behavior-first rules: test observable behavior, invariants and contracts rather than internal implementation details. If an existing TESTING.md or CLAUDE.md still carries the old 100%-coverage boilerplate, `/gstack-ship` offers once to replace it, and only edits a clean, tracked file.
 
 ### Coverage audit
 
@@ -969,6 +982,10 @@ gstack's own templates and for any skill folder you own.
 `/write-skill` is not `/skillify`: `/skillify` codifies a browser scrape into a browser-skill. Adapted from
 [nicobailon/skill-diet](https://github.com/nicobailon/skill-diet) (MIT). The first diet, /learn, cut its template from
 5,797 to 2,955 bytes.
+
+## `/digital-twin`
+
+Opt-in (`dev-tools` pack; add without overwriting saved packs via `./setup --add-include digital-twin`). Guides headless end-to-end tests against external APIs (Stripe, Slack, GitHub, Linear, OAuth, email) using contract-checked local HTTP fakes, mandatory loopback-only `BASE_URL` confinement, ephemeral `127.0.0.1:0` port binding, response-time `Retry-After` HTTP-date headers, and observed execution via `bin/gstack-e2e-receipt`. Try it offline in under 3 minutes with `bin/gstack-e2e-receipt demo`. Full guide and multi-language examples: [docs/digital-twin.md](digital-twin.md).
 
 ## `/test-audit`
 

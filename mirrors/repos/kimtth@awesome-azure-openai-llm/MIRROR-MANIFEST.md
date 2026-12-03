@@ -59,10 +59,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agent/skills/fetch-llm-apps/SKILL.md`](.agent/skills/fetch-llm-apps/SKILL.md) |
-| 2 | ✓ | [`.agent/skills/fetch-llm-papers/SKILL.md`](.agent/skills/fetch-llm-papers/SKILL.md) |
-| 3 | ✓ | [`.agent/skills/land-section-entries/SKILL.md`](.agent/skills/land-section-entries/SKILL.md) |
-| 4 | ✓ | [`.agent/skills/update-cite-count/SKILL.md`](.agent/skills/update-cite-count/SKILL.md) |
+| 1 | ✓ | [`.github/skills/fetch-llm-apps/SKILL.md`](.github/skills/fetch-llm-apps/SKILL.md) |
+| 2 | ✓ | [`.github/skills/fetch-llm-papers/SKILL.md`](.github/skills/fetch-llm-papers/SKILL.md) |
+| 3 | ✓ | [`.github/skills/land-section-entries/SKILL.md`](.github/skills/land-section-entries/SKILL.md) |
+| 4 | ✓ | [`.github/skills/update-cite-count/SKILL.md`](.github/skills/update-cite-count/SKILL.md) |
 
 ---
 

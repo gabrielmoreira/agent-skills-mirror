@@ -192,6 +192,66 @@ encrypted in `apps/api/.env` as `BLOCKED_COMMIT_TERMS`, comma-separated.
 - The hooks do not see PR titles, PR bodies, or comments. Those stay your
   responsibility.
 
+## Commit messages and PR text are public forever: keep confidential context out
+
+This repo is public. Anyone can read every commit message, branch name, PR
+title, PR body, and PR comment. A commit pushed to a PR stays on GitHub after
+its branch is deleted. The squash merge writes the PR title into the commit
+message on `dev`. History on `dev` is never rewritten, so a line that lands
+there stays public forever. Write as if a competitor and an attacker read it.
+They can.
+
+**Say what the code change does. Keep the context behind it vague.** The diff
+is public anyway. The reasons, people, numbers, and systems behind it are
+not.
+
+**Leave out, in addition to customer data and PII (the rule above):**
+
+- **Security detail before the fix is in prod.** No exploit path, no
+  triggering input, no "any user could read X", no exposure window.
+  Self-hosters run older versions, so a detailed message is a working
+  exploit. Write `fix(auth): tighten session token scope checks`. Put the
+  detail in the Linear issue or a private GitHub security advisory.
+- **Internal infrastructure identifiers.** Cloud account IDs, ARNs, database
+  hostnames and project refs, bucket names, internal IPs, dashboard and
+  monitor IDs. Write the class: "the dev database", "the prod worker
+  service".
+- **Private links.** Linear, Slack, Sentry, PostHog, Miro, Notion, artifact,
+  and document URLs. A Linear URL carries the issue title. Cite the bare key:
+  `KRTX-1234`.
+- **Business numbers.** Revenue, spend, vendor bills and discounts, margins,
+  user, customer, and usage counts, growth figures. Public list prices are
+  allowed.
+- **Incident narrative.** Who was affected, how many, for how long, and the
+  internal timeline. Write the fixed behavior: "a session keeps its replies
+  after a re-open".
+- **People and internal process.** Who approved, who asked, who caused a bug,
+  what was said in Slack or on a call. Write the decision, not the person.
+- **Plans not in the diff.** Roadmap, partners, deals, unannounced launches,
+  and pricing changes.
+- **Evidence from a real environment.** Paste output from your local stack or
+  from synthetic data. Replace real IDs, hosts, and log lines with
+  placeholders such as `<session_id>`.
+
+**When in doubt, leave it out. Vague beats leaked.** The precision rules in
+"How to communicate" apply to the code change: the route, the flag, the
+status code. They never require confidential context.
+
+**Tracked text is public too.** Docs, skills, the learnings ledger, and code
+comments follow the same list. Keep the lesson and give sizes in rough
+terms: "thousands of accounts", "hundreds of dollars a day". An identifier
+that code needs to run stays in the code that uses it.
+
+**Nothing checks this rule but you.** The blocked-terms guard above catches
+only listed customer terms, and it never sees PR text. Read the title and
+body once more before `gh pr merge`: either can end up in the commit
+message.
+
+**If confidential text reaches GitHub,** edit the PR title, body, or comment
+at once, then delete the old revision from its edit history (the "edited"
+menu). If it reached a commit on `dev`, do not rewrite history. Report the
+SHA to the user.
+
 ## How to communicate: precise, technically accurate, no fluff
 
 Write every response — chat, PR text, commit messages, code comments, docs — in
@@ -614,7 +674,7 @@ See `tests/e2e/helpers/session-auth.ts` for the exact calls.
   `runs-on: ${{ vars.CI_RUNNER_<tier> || '<label>' }}`. Setting a
   `CI_RUNNER_<tier>` repository variable moves that tier to another pool
   without a PR. Never default a job to a paid runner (Blacksmith, a GitHub
-  larger runner): Blacksmith billed ~$2.7k in September 2026 for minutes
+  larger runner): Blacksmith billed thousands of dollars in September 2026 for minutes
   GitHub gives this repo for free. `tests/unit/image-build-speed-workflow.test.ts`
   enforces the free default.
 - `.github/workflows/tests.yml` holds the seven contract lanes — `core-flows`,

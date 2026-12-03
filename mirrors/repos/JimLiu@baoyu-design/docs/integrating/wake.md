@@ -165,7 +165,8 @@ The `wake` callback answers with a status, or `{ status, session }`:
 | `resumed` | you resumed a session that had no live agent and gave it the message | is done |
 | `drafted` | you put it in the session's input for the person to send (`caps.wake.mode: 'draft'`) | is done; it does not also queue it |
 | `queued` | you queued it in your app (HTTP polling adapters answer this) | is done |
-| `failed` | you could not take it | keeps it in the session's inbox |
+| `held` | you leave it in the inbox and start the session's turn yourself, which takes it (an app that types into the agent's terminal) | keeps it in the session's inbox, and does not run the profile's nudge (feature `wake.held`; the kit answers `failed` to a daemon without it) |
+| `failed` | you could not take it | keeps it in the session's inbox, and runs the profile's nudge when it has one |
 
 A callback that throws or takes longer than `wakeTimeoutMs` (default 25 seconds) answers `failed`. The daemon itself
 waits 30 seconds for an adapter's answer.

@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `mrdoob/three.js` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `mrdoob/three.js` — 26 default patterns, 2 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `mrdoob/three.js` — 26 default patterns, 0 followed patterns, 2 file
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 2 |
+| Followed pats | 2 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,8 @@ Mirror of `mrdoob/three.js` — 26 default patterns, 0 followed patterns, 2 file
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `.github/CONTRIBUTING.md`
+- `.github/pull_request_template.md`
 
 ## File Index
 
@@ -59,8 +60,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
-| 2 | ✓ | [`llms.txt`](llms.txt) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
+| 3 | ✓ | [`llms.txt`](llms.txt) |
+| 4 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
+| 5 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
 
 ---
 

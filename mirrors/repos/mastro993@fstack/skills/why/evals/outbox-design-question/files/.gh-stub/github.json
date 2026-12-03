@@ -1,0 +1,37 @@
+{
+ "repo": "acme/shop",
+ "pulls": [
+  {
+   "number": 27, "title": "Send the confirmation email after the order commits", "state": "MERGED", "mergedAt": "2026-04-08T11:20:00Z",
+   "headRefName": "email-after-commit", "baseRefName": "main", "author": "desk-lead",
+   "body": "Closes #26.\n\nThe mailer was called inside the transaction, so when the payment insert failed after it, the order rolled back but the customer already had a confirmation email. Sending after the commit means we only email for orders that exist.",
+   "closingIssuesReferences": [26]
+  },
+  {
+   "number": 31, "title": "Queue confirmation emails through an outbox table", "state": "MERGED", "mergedAt": "2026-06-15T09:45:00Z",
+   "headRefName": "email-outbox", "baseRefName": "main", "author": "desk-lead",
+   "body": "Closes #29.\n\nSending after the commit (#27) loses the email whenever the process dies between the commit and the send, and a mailer outage now fails checkout for an order that is already saved. placeOrder now writes the email into an `outbox` table inside the order's transaction, so the email exists exactly when the order does. A worker sends outbox rows and marks them sent; it retries until the mailer accepts.",
+   "closingIssuesReferences": [29],
+   "reviews": [
+    {"author": "readwell-dev", "state": "COMMENTED", "body": "Could we keep the direct call and just retry the mailer a few times after the commit? This is a lot of machinery."},
+    {"author": "desk-lead", "state": "COMMENTED", "body": "In-process retries still lose the email on a restart, and we deploy a dozen times a day; that is how most of the #29 orders lost theirs. The row has to be written in the same transaction as the order."},
+    {"author": "readwell-dev", "state": "APPROVED", "body": "Fair. LGTM."}
+   ]
+  },
+  {
+   "number": 34, "title": "Split orders.js into orders/ and outbox/ modules", "state": "MERGED", "mergedAt": "2026-09-02T16:10:00Z",
+   "headRefName": "split-modules", "baseRefName": "main", "author": "drive-by-dev",
+   "body": "File moves and import updates only."
+  }
+ ],
+ "issues": [
+  {
+   "number": 26, "title": "Customers emailed for orders that failed", "state": "CLOSED", "author": "assist-bot", "labels": ["bug"],
+   "body": "Support has 14 tickets this week from customers who got an order confirmation but have no order and were never charged. In each case the payment step failed and the order rolled back."
+  },
+  {
+   "number": 29, "title": "Some orders never got a confirmation email", "state": "CLOSED", "author": "desk-lead", "labels": ["bug"],
+   "body": "Since #27, about 1 in 300 orders has no confirmation email. The gaps line up with deploys (the process restarts right after the commit) and with the mailer outage on June 3, when checkout also returned 500 for orders that were saved."
+  }
+ ]
+}

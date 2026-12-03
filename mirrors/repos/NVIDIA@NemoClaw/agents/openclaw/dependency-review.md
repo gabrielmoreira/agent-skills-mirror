@@ -31,7 +31,9 @@ Update it and `agents/openclaw/mcporter-runtime/package*.json` together whenever
 - Security override: `ip-address@10.3.1` (`sha512-1e9d3kb97NHJTIJDZW9rKqW2h6+dFa50Dy0fpPSMQp2ADje5gvKsXmdiK6dwY5t76TaTt5+P5N1Y/LoToIxP6g==`) replaces `express-rate-limit`'s vulnerable `10.2.0` resolution. `GHSA-mwp4-54f8-5fhr` affects releases through `10.3.0`; the replacement remains within the declared `^10.2.0` range, adds the leading-zero IPv4 rejection and host-only subnet classification required for trust-boundary checks, and preserves Node `>= 12`. Remove the override when the declared graph resolves to a reviewed release outside the affected range.
 
 Both image paths install the committed graph with `npm ci --ignore-scripts --omit=dev` because the published package declares no install-time lifecycle script and NemoClaw needs only its already-built CLI.
-The reviewed audit wrapper reports lower-severity production findings and blocks unaccepted high or critical advisories. The default `ci/npm-audit-exceptions.json` registry is empty. Any future exception must match one advisory, graph, package, installed version, and severity; identify an owner and NemoClaw tracking issue; state a decision, rationale, and expiry no more than 30 days away; and include compensating controls for temporary risk acceptance. Missing, malformed, expired, overlong, mismatched, or unused exceptions fail closed. The repository-wide audit also rejects exceptions for unknown graph IDs. Registry signature verification remains a separate control.
+The reviewed audit wrapper reports lower-severity production findings and blocks unaccepted high or critical advisories. Each entry in `ci/npm-audit-exceptions.json` must match one advisory, graph, package, installed version and severity. Entries identify an owner and a NemoClaw tracking issue, explain the decision and expire within 30 days. Temporary risk acceptances also record compensating controls. Missing, malformed, expired, overlong, mismatched, or unused exceptions fail closed. The repository-wide audit also rejects exceptions for unknown graph IDs. Registry signature verification remains a separate control.
+
+The tar 7.5.22 decisions cover the reviewed OpenClaw 2026.10.5, 2026.9.5 and 2026.9.7 runtimes and the copy bundled with npm in the reviewed archive graph. Reassess the extraction paths when the callers or archive recipe change, and remove the entries by December 29, 2026. [Tar advisory follow-up](https://github.com/NVIDIA/NemoClaw/issues/14974)
 
 ## Managed messaging proxy address remediation
 
@@ -60,7 +62,7 @@ The PR and main `real-openclaw-dist-harness` jobs run those three runtime probes
 
 ### OpenClaw 2026.10.5 plugins
 
-The audit inventory also includes the reviewed `@openclaw/discord`, `@openclaw/googlechat`, and `@openclaw/slack` 2026.10.5 archives.
+The audit inventory also includes the reviewed `@openclaw/discord`, `@openclaw/googlechat`, `@openclaw/slack`, and `@openclaw/whatsapp` 2026.10.5 archives.
 `patchOpenClaw105PluginDependencies` in `scripts/lib/openclaw-npm-remediation.mts` owns their installed-tree remediation.
 It checks each plugin's name, version, dependency declarations, and affected dependency tree before replacement.
 Each replacement must match both its registry archive integrity and its reviewed extracted-tree digest.
@@ -68,9 +70,18 @@ A completed replacement must match the same final tree before a retry can reuse 
 
 | Plugin | Reviewed replacement |
 |---|---|
-| Discord | Zod 4.6.6 and Undici 8.12.3. The embedded Discord SDK retains its `zod/v3` API and receives the digest-checked bounded-collection repair. |
+| Discord | ws 8.23.0, Zod 4.6.6, and Undici 8.12.3. The embedded Discord SDK retains its `zod/v3` API and receives the digest-checked bounded-collection repair. |
 | Google Chat | Zod 4.6.6. This recipe does not replace its HTTP client. |
 | Slack | Zod 4.6.6, Undici 8.12.3, and body-parser 2.4.0. The parser retains local content-type 2.1.0 and qs 6.16.1 so incompatible ancestor copies cannot satisfy its imports. |
+| WhatsApp | ws 8.23.0 inside Baileys 7.0.0-rc14. The recipe verifies Baileys and its declared `^8.13.0` range before replacing its private WebSocket package. |
+
+The production OpenClaw, migration, managed messaging, and Pi locks also pin ordinary ws resolutions to 8.23.0 for [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+The bundled recipe accepts only the reviewed ws 8.22.0 source tree or the complete 8.23.0 replacement tree. It verifies the replacement archive integrity and extracted tree before atomic activation. The default pending-pong limit remains enabled.
+
+The retained 2026.9.2 and 2026.9.5 Discord and WhatsApp archives bundle the unmodified upstream ws 8.21.3. The same recipe replaces it with 8.23.0 in those archives and in installed sandboxes that still select them. It accepts only the 8.21.3 source tree for those versions, and updates Discord's exact ws declaration. The archives' reviewed full-package digests include the replacement.
+`test/agents/openclaw/openclaw-bundled-ws.test.ts` covers private consumer resolution, integrity rejection, repeated application, and activation failure recovery.
+`test/install/remediate-openclaw-runtime-dependencies.test.ts` exercises the installed WhatsApp runtime path and lock update.
+Remove the ws rewrites and overrides only when all supported upstream graphs and reviewed plugin archives resolve a patched release and the real consumers pass without remediation.
 
 The archive audit verifies the final remediated plugin tree before installation.
 The official-install path verifies OpenClaw's trusted provenance record before invoking the same recipe.

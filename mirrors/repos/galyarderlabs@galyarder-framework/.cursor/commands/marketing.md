@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `seo-audit` skill: read `skills/seo-audit/SKILL.md` and follow it.
+**Note**: Use the `seo-audit` skill: read `.agents/skills/seo-audit/SKILL.md` and follow it.

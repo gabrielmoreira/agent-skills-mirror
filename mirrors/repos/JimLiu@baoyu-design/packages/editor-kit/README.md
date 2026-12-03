@@ -15,6 +15,8 @@ callbacks the kit calls. The kit never imports an editor.
 |---|---|---|
 | `@open-artifact/editor-kit` | Pure modules: stores, controllers, helpers (`src/index.ts`) | `.ts` only. No React views, no `@open-artifact/ui`, lucide or Base UI. Loads in `node --test`. |
 | `@open-artifact/editor-kit/react` | The shared views (`src/react.ts`) | May import `@open-artifact/ui`, React, lucide. |
+| `@open-artifact/editor-kit/video-shrink` | Shrinking videos over the 20 MB limit before they are stored (`src/video-shrink/`): the plan for each try, the queue (`queueShrink`, `cancelShrink`, `useVideoShrink`), the messages, and the worker it starts (mediabunny) | `.ts` only. Kept out of the pure entry so editors without videos do not bundle the worker. |
+| `@open-artifact/editor-kit/video-shrink/notice` | `VideoShrinkNotice`: the toast that shows the queue's progress and Cancel | Mount it once in an editor that queues shrinks. |
 | `@open-artifact/editor-kit/styles.css` | `@source "./"`, so Tailwind scans the kit for class names | Import it after the UI kit's sheet. |
 
 `test/isolation.test.ts` enforces these rules: it checks every import in
@@ -40,6 +42,7 @@ Pure entry (`src/`):
 | `shell.ts` | `agentChrome`, `chromeReporter` (deduped reports), `createShellBridge` (a bridge with a React hook for what the Shell draws). |
 | `agent.ts` | `agentResultMessage(result, subject)`, `sendFailure`, `watchAgentStatus`. |
 | `downloads.ts` | `saveFile` (host downloads, else the browser), `browserDownload`, `browserDownloadUrl`. |
+| `follow.ts` | `createFollower(host)`: following the agent's work on a canvas (frames new work once the agent is quiet, counts what lands out of view and on which side, stops when the viewer takes over). The editor supplies boxes, camera and timers through a `FollowHost`. |
 | `design-systems.ts` | `createSystemsLoader(adapter)`: reads installed design systems under `project/ds/` and reloads them when they change. |
 | `stash.ts` | `storedJson`, `stashFresh`, `STASH_KEEP_MS`, `normalizeJson`: recovery stashes in `localStorage`. |
 | `page-link.ts` | `#page=` links and browser history for pages. |

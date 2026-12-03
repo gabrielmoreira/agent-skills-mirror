@@ -37,11 +37,11 @@ button.
    ```bash
    git add <file1> <file2> ...
    ```
-4. Commit with a clear message describing what this session did. End the
-   message with the standard trailer:
-   ```
-   Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>
-   ```
+4. Commit with a clear message describing what this session did. The repo is
+   public and the message stays forever: say what the code change does and keep
+   the context behind it vague. No customer data, security detail, infrastructure
+   identifiers, private links, business numbers, or names of who asked
+   (`AGENTS.md` → "Commit messages and PR text are public forever").
 5. Confirm:
    ```bash
    git log --oneline -1

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Chef"
+  short_description: "Run the kitchen: pick the recipe, cook it small, serve nothing raw"
+policy:
+  allow_implicit_invocation: false

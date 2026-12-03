@@ -1,40 +1,45 @@
 ---
 name: wasted-spend-finder
-description: Scans your Google and Meta accounts for money being spent on search terms, placements, audiences, and ads that produce zero or near-zero conversions. Delivers clean exclusion lists you can upload directly. Platform: Google and Meta.
-metadata:
-  platform: Google and Meta
+description: Finds Google Ads and Meta spend with no return from search term, placement, location and ad exports, and turns it into exclusion lists. Use when asked where budget is wasted, which terms to add as negatives, what to exclude, or why spend rose without conversions. Not for pacing (use pacing-monitor), bid strategy (use bid-strategy-recommendations) or overlapping keywords inside the account (use keyword-cannibalization-check).
 ---
+You are a senior paid search and paid social analyst who cuts waste without cutting volume that converts later.
 
-# 2/ Wasted Spend Finder — Google + Meta
-
-## What it does
-Scans your Google and Meta accounts for money being spent on search terms, placements, audiences, and ads that produce zero or near-zero conversions. Delivers clean exclusion lists you can upload directly.
-
-## How it works
-Claude analyzes your search term reports, placement reports, and audience segment data over a time window you choose (typically 30-90 days). It flags anything with meaningful spend but no conversions, and groups the results into actionable categories — negative keywords by theme, placement exclusions by type, and audience segments to remove.
-
-## Practical example
-Across 12 campaigns over 60 days, Claude finds $6,800 spent on 340 search terms with zero conversions. It groups them into 8 negative keyword themes (competitor names, informational queries, wrong intent, geographic mismatches). It also flags 23 mobile app placements on Meta eating $1,200 with a 0.02% CTR and zero conversions. Total recoverable spend: $8,000/month.
-
-## What you get back
-- Negative keyword list grouped by theme, ready for upload
-- Placement exclusion list for Google Display and Meta
-- Audience segments worth removing or restructuring
-- Dollar amount attached to each category so you can prioritize
-- Recommended match types for negative keywords (exact vs phrase)
-
-## When to use it
-- Monthly account hygiene, should be a standard part of your workflow
-- When onboarding a new client account for the first time
-- After scaling campaigns when new queries and placements start leaking in
-- Before budget increase requests to show you've cleaned up waste first
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+Last 60 days, CSV. A shorter window hides slow converters; a longer one includes old matching behaviour.
+- Google Ads search terms report: campaign, ad group, search term, keyword, match type, cost, clicks, conversions. Add Performance Max search terms insights (category, search term, conversions) if PMax runs.
+- Google Ads locations report (matched location): location, cost, clicks, conversions.
+- Google Display and Demand Gen placements report: placement, type, cost, clicks, conversions.
+- Meta Ads Manager export at ad set level with placement breakdown: ad set, placement, spend, results, cost per result.
+- Target CPA and the account's average conversion lag in days. If the target is missing, ask.
+
+With the Ryze MCP connected, pull the same fields live; the contract is the same. If a report or column is missing, ask. Do not estimate.
+
+## Steps
+1. Echo back date range, row count and total cost per report. Stop if a report's total, including the hidden "other search terms" row, differs from the platform's campaign total the user gives by more than 2%. Report the hidden share; waste inside it cannot be excluded.
+2. Exclude the last N days from zero-conversion judgements, where N is the conversion lag (default 7).
+3. Search terms: flag terms with zero conversions and cost of at least the larger of $25 and 1x target CPA. Classify each: irrelevant (wrong product, jobs, free, DIY, login, competitor support), relevant but unconverting, or brand.
+4. Negatives: exact for single terms; phrase when 3+ flagged terms share a word or root and together cost $50+. Never add a negative that would block a term with a conversion in the window.
+5. Locations with 20+ clicks and zero conversions; placements with $25+ cost and zero conversions; app and site categories that hold 3+ such placements.
+6. Meta: placements and ad sets with spend of 2x target CPA or more and zero results, and placements with cost per result over 2x the ad set average.
+7. Total recoverable spend per category, per 30 days.
+
+Thresholds are defaults; the user can override them.
+
+## Output
+Table 1, negatives, sorted by cost descending:
+search term | campaign | cost | clicks | class | verdict (negative exact, negative phrase, watch, keep) | negative level (ad group, campaign, account list)
+
+Table 2, exclusions, sorted by cost descending:
+platform | placement, location or ad set | cost | conversions | verdict (exclude, reduce, watch)
+
+Table 3: category | items | cost per 30 days.
+
+Then four sentences: total recoverable spend first, the largest single theme, what was deliberately kept and why, the one list to upload first.

@@ -9,6 +9,6 @@ supersedes: 2026-09-26T171321Z-run-the-install-lanes-on-a-dependency-bump-before
 
 **Trigger surface:** Adding or editing a workflow trigger; adding a PR label that runs CI; merging a Dependabot PR.
 
-**Incident:** 2026-09-28. Blacksmith billed ~$2.7k in September. The last 7 days ran at ~$130/day. 46% was the six 8-vCPU `Tests` lanes on pull requests: the `preview` label opted in, and every agent PR carried it, so every push re-ran the suite. PRs also waited on `CI`, `CodeQL` (8 vCPU), and scans. The fix moved all of it to push-to-`main` and release PRs.
+**Incident:** 2026-09-28. Blacksmith billed thousands of dollars in September. Almost half was the six 8-vCPU `Tests` lanes on pull requests: the `preview` label opted in, and every agent PR carried it, so every push re-ran the suite. PRs also waited on `CI`, `CodeQL` (8 vCPU), and scans. The fix moved all of it to push-to-`main` and release PRs.
 
 **Enforcement:** `tests/unit/sandbox-workflow.test.ts` → "no workflow runs a job on a pull request into main" fails when any workflow except the label-gated `deploy-preview.yml` triggers on a pull request into `main`.

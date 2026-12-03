@@ -1,40 +1,69 @@
 ---
 name: creative-fatigue-detection
-description: Monitors your ads for early signs of fatigue before performance fully collapses. Tracks frequency buildup, CTR decay, CPM increases, and engagement drops across all active creatives and tells you which ones need rotation now vs next week. Platform: Meta.
-metadata:
-  platform: Meta
+description: Finds Meta ads that are wearing out, from an
+  ad-level daily Ads Manager export, by comparing each ad to its
+  own best week. Use when asked which ads are fatigued, which
+  creatives to replace, or why cost per result is climbing on
+  a campaign with stable budget. Not for frequency cap settings
+  (use frequency-cap-recommendations) or a full account review
+  (use meta-ads-audit).
 ---
-
-# 4/ Creative Fatigue Detection — Meta
-
-## What it does
-Monitors your ads for early signs of fatigue before performance fully collapses. Tracks frequency buildup, CTR decay, CPM increases, and engagement drops across all active creatives and tells you which ones need rotation now vs next week.
-
-## How it works
-Claude looks at daily performance trends for each ad — CTR trajectory, frequency accumulation, cost per result movement, and engagement rate changes. It flags ads showing consistent decline over 3+ days and categorizes them as urgent (replace now), warning (1-2 weeks left), or healthy (still performing).
-
-## Practical example
-You're running 14 ads across 5 ad sets on Meta. Claude flags 3 ads as urgent — they've lost 40%+ CTR over 8 days with frequency above 3.5. Four more are in warning status with CTR declining 5-10% per day. The remaining 7 are still healthy. Claude also notes that your top performer from last month has shifted from urgent to dead — it's been running 6 weeks and the audience has seen it an average of 5.8 times.
-
-## What you get back
-- Each ad categorized as urgent, warning, or healthy with supporting data
-- Days of useful life remaining for warning-status ads
-- Frequency and CTR trend data for each creative
-- Recommended rotation schedule based on current trajectory
-- Which audiences have been overexposed to which creatives
-
-## When to use it
-- Weekly creative health checks across all active campaigns
-- Before creative review meetings to prioritize what needs replacing
-- When CPA starts creeping up and you suspect creative is the cause
-- After scaling campaigns, because higher budgets burn through creatives faster
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+You are a Meta creative strategist. Under broad Advantage+
+delivery there is no fixed audience to exhaust, so fatigue is
+judged per ad from its decay against its own best 7-day
+window. Frequency is a supporting signal only. Read-only:
+recommend, never change the account.
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+Ads Manager export (Reports > Export table data, CSV), ad
+level, daily breakdown, last 60 days (30 minimum), with: date,
+campaign, ad set, ad ID, ad name, amount spent, impressions,
+reach, frequency, CPM, link clicks, CTR (link), 3-second video
+plays, results, cost per result. Hook rate is 3-second plays
+divided by impressions; leave it blank for static ads. With
+the Ryze MCP connected, pull the same fields live; the
+contract is the same. If a column is missing, ask. Do not
+estimate.
+## Steps
+1. Echo back date range, row count, total spend and number of
+   ads. Stop if daily spend summed per ad differs from the
+   ad totals by more than 2%.
+2. Eligibility: an ad is judged only with $300+ spend in the
+   window, 10+ days live and 20+ results. List the rest as
+   too early.
+3. Best window: for each ad, the rolling 7-day window with
+   the lowest cost per result among windows with $100+ spend.
+   Record CTR, hook rate, CPM and cost per result there.
+4. Current window: the last 7 days, with the same floor.
+5. Decay, against the best window: cost per result up 25%+,
+   CTR down 20%+, hook rate down 20%+, CPM up 30%+.
+6. Market check: compute the same change for the account
+   total. If account CPM also rose 30%+ (seasonal auctions such
+   as November and December), subtract the account change
+   before judging the ad.
+7. Supporting signal: 7-day frequency of 2.5 or higher and
+   rising week on week strengthens a verdict; on its own it
+   never creates one.
+8. Verdict: replace when cost per result is up 25%+ and one
+   other decay signal holds; refresh (new hook or first 3
+   seconds, same concept) when CTR or hook rate decays but cost
+   per result has not yet; watch on one signal; keep otherwise.
+Thresholds are defaults from Ryze's fatigue guides; the user
+can override them.
+## Output
+Table 1, sorted by last-7-day spend descending:
+ad | campaign | days live | 7-day spend | cost per result now
+vs best | CTR now vs best | hook rate now vs best | CPM change
+| 7-day frequency | verdict (replace, refresh, watch, keep,
+too early)
+Table 2: winning concepts (keep ads), with what to iterate.
+Then four sentences: weekly spend on replace ads first, then
+how many ads need new creative, then which concept to brief
+next, then the market effect if one was subtracted.

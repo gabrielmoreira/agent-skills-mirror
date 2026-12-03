@@ -43,9 +43,9 @@
 * **Complete Closed-Form Equations (`SPEC-1..SPEC-k`):**
   [Write out EVERY governing equation AND every auxiliary closed-form sub-formula—coefficients, direction/grid vectors, index sets, recurrences, boundary conditions, and normalizations—explicitly in LaTeX `$$ ... $$` so ZERO symbols on any right-hand side remain undefined prose.]
 * **Variable, Domain & Shape Ledger:**
-  [List every input, parameter, internal state, and output symbol with its exact mathematical domain (e.g., $\mathbb{C}^d$ vs. $\mathbb{R}^d$, $\mathbb{N}_0^d$), array/tensor shape, role (`input` / `parameter` / `internal` / `output`), and unit.]
+  [List every input, parameter, internal state, and output symbol with its exact mathematical domain (defaulting to real $\mathbb{R}^d$, $\mathbb{N}_0^d$ unless the source explicitly invokes $\mathbb{C}^d$), array/tensor shape, role (`input` / `parameter` / `internal` / `output`), and unit.]
 * **Structural Preconditions vs. Assumptions & Epistemic Uncertainties:**
   [Separate $O(1)/O(N)$ caller-checkable structural constraints from theoretical regularity/convergence assumptions, and carry forward any `<uncertain>` or `<illegible/>` provenance items from `SOURCE_OCR.md`.]
 * **Published Anchor Reference Values & Verification Conditioning:**
-  [Record exact numerical reference values/tables reported in the source (when present) and justify recommended `rtol`, `atol`, and `equivalence_mode` from floating-point conditioning.]
+  [Record exact numerical reference values/tables reported in the source (when present), document the target `precision` (`"float64"` default when unspecified; honor `"float32"` / `"float16"` / `"int64"` / `"int32"` / `"arbitrary"` when specified by the source), and justify recommended `rtol`, `atol`, and `equivalence_mode` from floating-point conditioning.]
 

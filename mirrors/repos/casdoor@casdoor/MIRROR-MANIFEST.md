@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `casdoor/casdoor` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `casdoor/casdoor` — 26 default patterns, 1 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `casdoor/casdoor` — 26 default patterns, 0 followed patterns, 2 file
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 2 |
+| Followed pats | 1 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `casdoor/casdoor` — 26 default patterns, 0 followed patterns, 2 file
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `SECURITY.md`
 
 ## File Index
 
@@ -59,8 +59,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 2 | ✓ | [`mcp/util.go`](mcp/util.go) |
+| 1 | ✓ | [`.cursor/rules/security.mdc`](.cursor/rules/security.mdc) |
+| 2 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 3 | ✓ | [`.windsurfrules`](.windsurfrules) |
+| 4 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 5 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 6 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 7 | ✓ | [`mcp/util.go`](mcp/util.go) |
+| 8 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

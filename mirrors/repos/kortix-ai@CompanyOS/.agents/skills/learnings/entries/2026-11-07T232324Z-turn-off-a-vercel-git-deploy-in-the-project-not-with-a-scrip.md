@@ -9,6 +9,6 @@ supersedes: 2026-08-10T191010Z-the-prod-frontend-must-never-deploy-before-the-ap
 
 **Trigger surface:** Changing `apps/web/vercel.json`, the Vercel project's Git settings, or how a Vercel project deploys.
 
-**Incident:** 2026-11-07 cost review. Dev, staging and prod no longer deployed from Git, but every push to any branch still created a Vercel deployment. The ignore script cancelled it after ~20 s on a 30-core build machine. That was 1,892 cancelled builds from 2026-11-01 to 2026-11-07, ~77 % of the web project's build cost (~$260 a month). The Git connection was removed, and the script was deleted.
+**Incident:** 2026-11-07 cost review. Dev, staging and prod no longer deployed from Git, but every push to any branch still created a Vercel deployment. The ignore script cancelled it after ~20 s on a 30-core build machine. That was 1,892 cancelled builds from 2026-11-01 to 2026-11-07, most of the web project's build cost. The Git connection was removed, and the script was deleted.
 
 **Enforcement:** `tests/unit/web-ecs-workflow.test.ts` requires `git.deploymentEnabled: false` and no `ignoreCommand` in `apps/web/vercel.json`. It also checks the ignore script is gone. The project's missing Git connection lives only in Vercel's settings. No test reads it.

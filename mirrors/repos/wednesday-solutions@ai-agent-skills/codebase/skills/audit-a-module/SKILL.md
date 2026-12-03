@@ -7,7 +7,7 @@ description: "Health check one module or service and recommend what to do with i
 
 ## 1. Gather, in parallel where you can
 - **Purpose:** what it does in two sentences, from its code, README and callers.
-- **Shape:** size, public surface, what it imports, what imports it (use `blast-radius` for the full list and score).
+- **Shape:** size, public surface, what it imports, what imports it (use `see-what-a-change-breaks` for the full list and score).
 - **Tests:** which tests cover it, whether they test behaviour, and roughly what share of its public surface is covered.
 - **History:** churn over 90 days, bug-fix commits (`git log --grep -i fix`), how many people touch it.
 - **Rules:** any architecture rule it breaks (`stay-in-the-lines`), and any danger zone in `CODEBASE.md`.
@@ -17,7 +17,7 @@ description: "Health check one module or service and recommend what to do with i
 | | |
 |---|---|
 | What it does | … |
-| Risk | score and band from `blast-radius` |
+| Risk | score and band from `see-what-a-change-breaks` |
 | Dependents | count, and which cross a boundary |
 | Tests | covered / thin / none |
 | Churn | commits and fixes in 90 days |

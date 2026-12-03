@@ -16,7 +16,7 @@
 
 The agent answers every request as markdown prose. Structured requests ("pick the best hotel", "compare these three plans", "show revenue by month") come back as long paragraphs, markdown tables, or mermaid diagrams. The user must read the whole answer to find the one number or the one recommendation they asked for. Charts written as markdown do not look like charts.
 
-Kortix serves about 500k users on web and mobile, and third parties build their own apps on `@kortix/sdk`. Each host would have to build its own rich answer rendering. Today none of them do.
+Kortix serves its users on web and mobile, and third parties build their own apps on `@kortix/sdk`. Each host would have to build its own rich answer rendering. Today none of them do.
 
 **Evidence level:** founder observation of real sessions. There is no quantitative baseline yet (for example, the share of turns that contain a table, or a comparison). Phase 0 (§11) measures one.
 

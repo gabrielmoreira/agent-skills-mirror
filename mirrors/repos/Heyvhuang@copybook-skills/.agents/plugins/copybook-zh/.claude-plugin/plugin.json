@@ -1,0 +1,35 @@
+{
+  "name": "copybook-zh",
+  "version": "1.0.49",
+  "description": "The Chinese edition of Copybook has ended, and this plugin now carries the same English skills as copybook: install copybook and remove copybook-zh. Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
+  "author": {
+    "name": "Copybook",
+    "url": "https://copybook.page"
+  },
+  "homepage": "https://copybook.page",
+  "repository": "https://github.com/Heyvhuang/copybook-skills",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "skills",
+    "prompts",
+    "agents-md",
+    "coding-agents"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://copybook.page/skills",
+  "supportUrl": "https://copybook.page/support",
+  "privacyPolicyUrl": "https://copybook.page/privacy",
+  "termsOfServiceUrl": "https://copybook.page/terms",
+  "skills": [
+    "./skills/copybook",
+    "./skills/codebase-tips",
+    "./skills/review-tips",
+    "./skills/design-tips",
+    "./skills/long-run-tips",
+    "./skills/model-tips",
+    "./skills/launch-tips",
+    "./skills/writing-tips"
+  ]
+}

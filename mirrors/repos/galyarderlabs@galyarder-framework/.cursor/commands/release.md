@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `finishing-a-development-branch` skill (read `skills/finishing-a-development-branch/SKILL.md`) and the `writing-skills` skill (read `skills/writing-skills/SKILL.md`).
+**Note**: Use the `finishing-a-development-branch` skill (read `.agents/skills/finishing-a-development-branch/SKILL.md`) and the `writing-skills` skill (read `.agents/skills/writing-skills/SKILL.md`).

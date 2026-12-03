@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `verification-before-completion` skill (read `skills/verification-before-completion/SKILL.md`) and the `systematic-debugging` skill (read `skills/systematic-debugging/SKILL.md`).
+**Note**: Use the `verification-before-completion` skill (read `.agents/skills/verification-before-completion/SKILL.md`) and the `systematic-debugging` skill (read `.agents/skills/systematic-debugging/SKILL.md`).

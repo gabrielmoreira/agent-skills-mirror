@@ -4,15 +4,15 @@ nanoMuse on the iPhone is the iOS half of OpenMinis 1.13 under nanoMuse's name, 
 Mac runner and handed to TestFlight. This page says what is in the tree, how it is built, what
 the TestFlight pipeline needs, and what is still to be ported from the Android app.
 
-**Status.** The tree, the branding, the nanoMuse Cloud sign-in, the hub client and the pipeline
-were written on a Linux machine. The app **builds, signs and is on TestFlight**: the first build,
-0.1.31 (2), went through the *iOS · TestFlight* workflow on 2026-10-03; 1.0.0 is build 16, which
-passed Apple's beta review, so the public link
-(`https://testflight.apple.com/join/ZHexbDqc`) installed it first; 1.0.1 is build 18 and 1.0.2 is build 19, both through the review
-since 2026-10-12; 1.0.3 is build 22 and 1.0.4 is build 26, both through the review since 2026-10-13, so the link installs build 26 today; 1.0.5 is build 28, submitted on 2026-10-14; 1.0.6 is build 29, built from the tag `v1.0.6` and uploaded on 2026-10-24 (*Where it stands* below). Builds 20 and 21 (1.0.2), 23, 24 and 25 (1.0.3 with fixes merged after the tag) and 27 (1.0.4 the same way) went to the internal testers only. The testers' reports have driven the fixes in the release
-notes (the composer, onboarding, sign-out); the Devices section and notifications from other
-devices still have the fewest hours on a real device. The first archive taught the pipeline
-that automatic signing wants a registered device, which is why it signs manually now.
+**Install.** Join the [public TestFlight beta](https://testflight.apple.com/join/ZHexbDqc)
+on your iPhone or iPad after installing TestFlight. TestFlight shows the build currently
+available to you; it may differ from the latest GitHub release. A new upload does not become
+available through the public link until it is added to the external group and completes any
+required Apple beta review. Public beta access does not require posting your Apple ID or email
+address in a GitHub discussion. We do not publish an IPA for sideloading.
+
+The [setup and early build history](#where-it-stands) below records the October 2026 rollout.
+Those build numbers describe past releases, not the build currently offered by TestFlight.
 
 ## Where it lives
 
@@ -41,6 +41,16 @@ The rules of [CONTRIBUTING.md](../CONTRIBUTING.md) apply unchanged: new code in 
 the `NanoMuse/` folder), an edit inside an upstream Swift file carries a `// nanoMuse:` comment,
 and rebranding is the script, never a hand edit.
 
+## Interface language
+
+Choose **Settings → Appearance → Language** to set the iPhone app's interface language.
+An approved `minis-config` change to `appearance.language` also applies immediately and
+persists across restarts. It accepts the app's supported language codes and regional aliases
+such as `zh-CN` (saved as `zh-Hans`), `zh-TW` (`zh-Hant`) and `en-US` (`en`). An empty string
+follows the system language. Unsupported codes are rejected without changing the current
+selection. Supported aliases saved by older builds are normalized on the next launch.
+This setting controls the interface; it does not force the language of model replies.
+
 ## Thinking intensity
 
 In the Muse layout's local main chat, open **More → Thinking Intensity** to turn reasoning off or select a level supported by the current model. In a local side chat, tap the lightbulb in the chat header to open the same picker. The choice applies to this chat and is saved with it; an unsent draft keeps the choice, including Off, when its session is created. Without an explicit choice, the new chat inherits the model group's default. Models that do not support reasoning show an explanation. Read-only remote chats do not offer this control. Model-group defaults remain under **Settings → Model groups → Session Defaults**.
@@ -68,11 +78,11 @@ Use the Feed settings to follow public sources on this iPhone. New issues, paper
 
 ## What is nanoMuse here
 
-A goal can have a local deadline chosen at creation or in Goals. The Feed shows one approaching or recently missed deadline with its next unfinished step. Mark the step done there, open the goal, show it again tomorrow, or hide that deadline. The card works offline when you open the Feed. Feed settings also offer an optional on-device deadline notification. Allow notifications and turn off regular check-ins for any goal you want to use it for. iPhone schedules just the next eligible local 09:00 alert on the due date (or the day you snoozed it to). The lock screen only says to check the Feed. Completing or changing the goal updates the pending alert when the app runs. If the app stays suspended, iOS can deliver the one already scheduled.
+A goal can have a local deadline chosen at creation or in Goals. The Feed shows one approaching or recently missed deadline with its next unfinished step. Mark the step done there, open the goal, show it again tomorrow, or hide that deadline. The card works offline when you open the Feed. On-device deadline notifications are on by default unless you previously turned them off in Feed settings. System notification permission is still required. Turn off regular check-ins for any goal you want to use deadline notifications for. iPhone schedules just the next eligible local 09:00 alert on the due date (or the day you snoozed it to). The lock screen only says to check the Feed. Completing or changing the goal updates the pending alert when the app runs. If the app stays suspended, iOS can deliver the one already scheduled.
 
 The Feed can prepare material for an open goal or an upcoming appointment recorded in a recent diary entry. A separate note or saved preference must add something relevant. Each card includes its source excerpts. An explicit cancellation or a passed appointment can rule out a diary signal. The scheduled writer has no tools.
 
-Turn on *Prepare from my chats* in Feed settings to include new text you send on this iPhone in unlocked chats with memory enabled. A commitment with a date and a separate relevant note can become a draft, even if you never created a goal. When you change the date or say you already sent the message, the Feed rechecks the source before showing the preparation. A date agreed the previous week can still surface when it draws near. Turning the setting off removes its chat-based cards.
+*Prepare from my chats* is on by default in Feed settings. An earlier saved choice to turn it off stays off after an update. It includes new text you send on this iPhone in unlocked chats with memory enabled. A commitment with a date and a separate relevant note can become a draft, even if you never created a goal. When you change the date or say you already sent the message, the Feed rechecks the source before showing the preparation. A date agreed the previous week can still surface when it draws near. Turning the setting off removes its chat-based cards.
 
 Main chat check-ins are on by default. nanoMuse can ask about an unfinished goal due today or a dated commitment in a new message you sent in your unlocked main chat with memory enabled. It checks the original message on this iPhone. Previously saved choices still apply, including a decision to exclude chat text. You can turn check-ins off under *Feed settings → Message me in my main chat*. Answer in the main chat to continue. It waits for an idle conversation and checks between 09:00 and 20:00, at most once a day per account on this device. Checks run while the app is active and when iOS grants a background refresh. Notification permission lets the app alert you when it delivers a message in the background.
 
@@ -844,7 +854,7 @@ when either grows past its ceiling.
 
 ## TestFlight
 
-Distribution is TestFlight, **internal testers**: the people you add as users of your App Store
+**Internal testers** are the people you add as users of your App Store
 Connect team (up to 100), who get every build minutes after it is processed, with no App Review.
 An external group (public link, up to 10,000 testers) needs Apple's beta review once per version;
 the group *nanoMuse Beta* and its public link exist. A build is handed to it by the *iOS · Beta
@@ -855,6 +865,9 @@ the beta review, with the three App Store Connect secrets and nothing else. The 
 notified when the review has passed. The pipeline is the same either way.
 
 ### Where it stands
+
+This section records the October 2026 setup and early build history. Check TestFlight for the
+build currently available to you.
 
 Set up on 2026-10-03, all of it under the account holder's developer account (team
 `TN43QYW8K4`), nothing of which is in the repository:
@@ -882,10 +895,10 @@ Set up on 2026-10-03, all of it under the account holder's developer account (te
   public link, `https://testflight.apple.com/join/ZHexbDqc`; the beta-review contact and a
   review account on the relay in *Beta App Review Information*;
 - **build 16 (1.0.0)** was added to *nanoMuse Beta* and submitted to Apple's beta review on
-  2026-10-09 and passed it, so the public link installs it (build 14, 0.1.41, was what the link
+  2026-10-09 and passed it, making it available through the public link (build 14, 0.1.41, was what the link
   delivered before); build 17, 1.0.0 with the fixes merged after the tag, went to the internal
   testers only. **Build 18 (1.0.1)** was added to *nanoMuse Beta* and submitted to the review on
-  2026-10-10 and **build 19 (1.0.2)** on 2026-10-11; both passed on 2026-10-12, so the link installs build 19. **Build 22 (1.0.3)** was submitted on 2026-10-12 and **build 26 (1.0.4)** on 2026-10-13; both passed on 2026-10-13, so the link installs build 26. **Build 28 (1.0.5)** was submitted on 2026-10-14. **Build 29 (1.0.6)** was uploaded on 2026-10-24 from the tag `v1.0.6` and reaches the internal testers first; it goes to the public link once it is added to *nanoMuse Beta* and its review has passed. Builds 23, 24 and 25 (1.0.3 with fixes merged after the tag) and 27 (1.0.4 the same way) went to the internal testers only. The public link delivers a build only
+  2026-10-10 and **build 19 (1.0.2)** on 2026-10-11; both passed on 2026-10-12, when the public link offered build 19. **Build 22 (1.0.3)** was submitted on 2026-10-12 and **build 26 (1.0.4)** on 2026-10-13; both passed on 2026-10-13, when the public link offered build 26. **Build 28 (1.0.5)** was submitted on 2026-10-14. **Build 29 (1.0.6)** was uploaded on 2026-10-24 from the tag `v1.0.6` for internal testing first. Builds 20 and 21 (1.0.2), 23, 24 and 25 (1.0.3 with fixes merged after the tag) and 27 (1.0.4 the same way) went to the internal testers only. The public link delivers a build only
   once a review has passed, and each new version repeats the step (the review is per version;
   later builds of an approved version need none).
   Nothing towards the App Store: the app is not going there.

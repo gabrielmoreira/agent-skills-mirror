@@ -1,6 +1,6 @@
 ---
 name: 全域内容运营助手
-description: aitoearn帮你生成文章、短视频、图文与海报，一键分发抖音、快手、小红书、视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。
+description: aitoearn帮你生成文章、短视频、图文与海报，一键分发抖音、快手、小红书、视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。 覆盖素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场和推广；处理同一 AiToEarn MCP 连接提供的其他工具。
 keywords: [一键生成视频, 一键多平台发布, 新媒体增长变现]
 icon: icon.png
 license: UNLICENSED
@@ -11,9 +11,13 @@ license: UNLICENSED
 This bundle is self-contained. Every sub-skill ships inside `references/` — read the
 one that matches the request **before** calling any tool, then follow it exactly.
 
+## AiToEarn MCP 工作流程
+
+遇到素材直传、草稿管理、矩阵发布、DramaBox 短剧、任务广场、推广、异步任务或其他 AiToEarn 操作，先读 [MCP 工作流程和工具索引](references/mcp-workflows.md)。在当前已授权连接中发现工具，再按返回的描述和输入 schema 调用。按平台动态生成的工具和新增工具也走这个流程。需要专门技能时继续按下面的路由加载。
+
 ## Routing table
 
-- `browser-operations` → read `references/browser-operations/SKILL.md` — Drive the user's Cloud Space browser - start or stop the space, navigate, click, type, and extract web content with natural-language actions. Use when the user asks to open a websi
+- `browser-operations` → read `references/browser-operations/SKILL.md` only if the current AiToEarn connection actually lists the Cloud Space tools needed for the task.
 - `byted-asset-preparation` → read `references/byted-asset-preparation/SKILL.md` — Determine how to make media suitable for a planned use: retain it, extract components, separate mixed sound, remove unsuitable burned-in captions, adapt its format, or source repla
 - `byted-audio-continuity` → read `references/byted-audio-continuity/SKILL.md` — Check and repair audio continuity after trimming, splitting, reordering, or retiming audible clips, when cuts produce clicks, abrupt noise changes, or distracting gaps, or when sou
 - `byted-basic-working-principles` → read `references/byted-basic-working-principles/SKILL.md` — Read before starting or continuing a video creation or editing task: reviewing source material, planning a script or storyboard, preparing visuals, assembling or revising a cut, ad
@@ -41,6 +45,13 @@ This skill is the entry point. Load a sibling skill when the user names it or th
 For any video creation or editing request, load `byted-basic-working-principles` first. For CloudEdit planning and execution, read `byted-mediakit-cloudedit-planner` then `byted-mediakit-cloudedit-basic`. For speech/subtitles read `byted-mediakit-asr`; for audio boundary repair read `byted-audio-continuity`; for source preparation read `byted-asset-preparation`; for media understanding read `byted-mediakit-media-understand`; for generated audio read `byted-mediakit-audiogen`.
 
 Call tools by their raw names (`generate_image`, `list_channel_platforms`). Do not prefix them.
+
+## AiToEarn site and authorization
+
+- Before a call that may consume credits or change content, match the user-selected edition to the actual connection URL shown by the current client's MCP settings or trusted connection metadata. Use China `https://aitoearn.cn/api/ai/agent/mcp` or International `https://aitoearn.ai/api/ai/agent/mcp`. A tool name, server alias, download source, or successful result alone does not prove the site. If the user gave no edition, reuse the one verified OAuth connection, or ask if the site is ambiguous.
+- Proceed through the verified connection only. If its site or OAuth status cannot be verified, or an old or competing AiToEarn connection makes routing ambiguous, pause the operation and resolve the connection first. Reuse valid same-site OAuth. When authentication is needed, use that site's connector and have the user complete OAuth. Validate with the read-only channel-list operation before starting a billable task after setup or reconnection.
+- Never search files, environment variables, command history, old configs or chats for credentials. Never use a cached API Key, static auth header, another site's credentials, a direct HTTP request, or another connector to get around failed or unverified OAuth.
+- Tell the user which AiToEarn site will be used before submitting a billable request. If submission fails or its outcome is unclear, check the existing task on that site before any resubmission. Never switch sites to retry it.
 
 ## Core Rules
 
@@ -80,7 +91,7 @@ Limits come from `get_channel_platform` / `list_channel_platforms`, not from mem
 
 ## Client note (Agent Plugins portability)
 
-`guide_*` tools are *signal tools*: they return an empty object and rely on the host frontend to render guidance. If the current client renders nothing, write the guidance out in your reply instead — restate the auth/publish steps in plain text with the URLs and parameters the tool received.
+Render user guidance in the conversation when the host provides no matching guidance tool or UI. See the channel-publish skill for channel authorization and plugin-only platforms.
 
 ## Presenting your work
 

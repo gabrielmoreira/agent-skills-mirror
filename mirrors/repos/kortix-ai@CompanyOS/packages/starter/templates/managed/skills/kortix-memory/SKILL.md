@@ -1,60 +1,25 @@
 ---
 name: kortix-memory
-description: How to read, write, and curate workspace memory in `memory/` — the workspace brain. Load this skill whenever you (or a scheduled memory curator) need to add, update, or reorganize what this workspace knows about itself. Defines the rubric for what belongs in memory, the file structure, and the change-request flow for landing memory edits on `main`.
+description: "Load to curate durable workspace knowledge in the shared repository memory."
 ---
 
 <skill name="kortix-memory">
 
 <overview>
-Every Kortix workspace has a **workspace brain** at `memory/` — a
-folder of curated markdown files describing what this workspace is,
-which connections it uses, the conventions the team works by, and
-the decisions worth not re-litigating.
+Workspace memory is curated, team-shared Markdown about the workspace's purpose,
+connections, conventions and decisions. Use the file tools, not the retired
+`memory` tool. Load `kortix-drives` before reading or saving memory: its
+`<memory>` routing table owns placement and privacy. Personal or private-channel
+facts never become repository memory merely because their folder is unavailable.
 
-Read and edit the files under `memory/` with the file tools (`read`,
-`write`, `edit`, `bash`). A workspace that keeps its brain somewhere else
-(an older layout, `.kortix/memory/`) works the same way at that path.
-The `memory` tool that edited this folder is retired (2026-10-30): a
-workspace that ejected it into `tools/memory.ts` keeps its own copy.
-
-`MEMORY.md` is the **index**. Memory is **not** auto-injected into the
-prompt — the **memory protocol** is: at the start of a task, read
-`memory/MEMORY.md` (`kortix files cat memory/MEMORY.md`, no clone needed)
-to recover prior context, then read the sub-files (`overview.md`,
-`connections.md`, etc.) the index points at when they're relevant.
-Record anything durable as you go — your context window may reset at any
-time, so what isn't written to `memory/` is lost. `/workspace` starts
-empty: to edit memory, run `kortix workspaces clone` (it clones the
-repository onto your session branch), edit `memory/` in the clone, commit,
-push, and open a change request (`kortix cr open`).
-
-Memory is **continuously CRUD'd**:
-
-- Agents curate memory as they work. They add a durable fact when they
-  find it, update a stale file, and delete a wrong one.
-- A new workspace has no scheduled curator. A workspace may add one: an agent
-  that a cron trigger runs, which surveys recent activity and curates the
-  folder (see `<curator>` below).
-- Both consult this skill for the rubric.
-
-Memory is **team-shared**: it lives in the repo, every session sees the
-same content. Edits land on `main` only via a Kortix change request —
-never by pushing directly.
+Read the routed index at task start, then relevant sub-files. For repository
+memory, read `memory/MEMORY.md` with `kortix files cat` without cloning;
+use the workspace's existing path if it has an older layout.
 </overview>
 
 <when-to-load>
-Load this skill when you:
-
-- Discover a workspace convention, connection detail, decision, or
-  workaround that should outlast this session
-- Notice the workspace brain is out of date or contradicts current code
-- Are a scheduled curator agent running its memory pass
-- Want to know if something is worth writing down (use the rubric below)
-- Need to add, rename, split, or delete a memory file
-- Want to know how memory edits reach `main`
-
-Skip this skill for one-off questions about *operating* code. Workspace
-memory is about durable knowledge, not session state.
+Curate a durable fact, correct stale knowledge, reorganize the index, or run
+a curator pass. Session state and facts already documented elsewhere do not belong here.
 </when-to-load>
 
 <file-layout>
@@ -69,17 +34,9 @@ memory/
 └── decisions.md        Architectural and business decisions worth not re-debating.
 ```
 
-Add new files freely when a topic deserves its own page (one topic per
-file, kebab-case filename). **Always** keep `MEMORY.md` in sync — one
-line per sub-file, format:
-
-```
-- [filename.md](filename.md) — one-line hook of what's inside
-```
-
-Don't move content out of `MEMORY.md` if it's a single line that
-already lives in the index — keep that one line. Sub-files exist when
-there's enough depth to warrant a click.
+Use the index and topic-file format in `kortix-drives` → `<memory>`.
+Create a topic page only when its depth warrants it; a one-line fact may stay
+in the index. Keep `MEMORY.md` synchronized with additions and removals.
 </file-layout>
 
 <rubric>
@@ -130,43 +87,13 @@ there's enough depth to warrant a click.
 </rubric>
 
 <writing>
-
-### Editing memory
-
-Read memory without a clone: `kortix files cat memory/MEMORY.md` and
-`kortix files ls memory`. To change it, work in a clone of the repository
-(`kortix workspaces clone`, then `cd` into it; `/workspace` has none at boot)
-and use the file tools on its `memory/` folder. Edits land on `main` through
-the normal change-request flow (below).
-
-1. Read `memory/MEMORY.md` (and list `memory/`) to see what's there.
-2. Identify the right file. Most additions fit `overview.md`,
-   `connections.md`, `conventions.md`, or `decisions.md`. `write` a
-   new file only when a topic deserves its own page.
-3. Change an existing file with `edit`. Keep entries short, factual, and
-   consistent with the surrounding prose.
-4. If you added, renamed, or deleted a file, update `MEMORY.md` so the
-   index matches the folder. The index is the table of contents every
-   agent reads first — keep it accurate.
-5. If something turned out to be wrong, delete it (`rm`). Don't leave
-   stale facts to confuse future agents.
-
-### Landing memory on `main`
-
-Session branches die when sessions end. Memory edits reach `main`
-only via a Kortix change request — same path as any code change:
-
-```sh
-git add -A -- memory
-git commit -m "memory: <one-line summary of what changed>"
-git push origin HEAD
-kortix cr open \
-  --title "memory: <one-line summary>" \
-  --description "What changed and why."
-```
-
-The user reviews and merges. Don't merge your own CR.
-
+1. Read the routed index and list its folder.
+2. Edit the existing topic file; create a kebab-case file only for a distinct topic.
+3. Keep entries factual and short. Delete wrong entries.
+4. Update `MEMORY.md` after adding, renaming or deleting a file.
+5. For repository edits, load `kortix-system` and follow `<change-requests>`
+   in a workspace clone. Never push directly to the default branch or merge
+   your own CR without the required user request and permission.
 </writing>
 
 <curator>
@@ -192,26 +119,9 @@ curator's prompt. A merged CR takes effect on the next run.
 </curator>
 
 <gotchas>
-
-- **The index is read first; sub-files are on demand.** Don't dump
-  every fact into `MEMORY.md` — keep it a clean table of contents and
-  push depth into sub-files the agent reads only when relevant.
-- **Read your memory before you start.** Nothing is auto-injected;
-  if you skip `memory/MEMORY.md`, you work blind to what the workspace
-  already knows. The agent rules say the same thing — this is the
-  memory protocol.
-- **Memory files are markdown, not databases.** Avoid heavy
-  formatting, tables of 50 rows, or auto-generated content. If you
-  catch yourself writing a script to generate a memory file, that
-  content probably belongs in code, not memory.
-- **Memory edits must go through CR.** Direct pushes to `main` bypass
-  the user-review contract — the same rule as code. Every memory edit
-  ends with `kortix cr open`.
-- **Don't put secrets in memory.** Memory is read into context and
-  committed to the repo. Secrets, tokens, API keys, and PII belong in
-  the Kortix Secrets Manager, surfaced as env vars at runtime — not in
-  `memory/`.
-
+Keep the index a table of contents, not a dump. Use small Markdown topic files,
+not generated databases. Load `kortix-system` → `<credentials>` for secrets;
+never store credentials or PII in shared memory.
 </gotchas>
 
 </skill>

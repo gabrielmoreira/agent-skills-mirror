@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `saas-finops-optimization` skill (read `skills/saas-finops-optimization/SKILL.md`) and the `finance-based-pricing-advisor` skill (read `skills/finance-based-pricing-advisor/SKILL.md`).
+**Note**: Use the `saas-finops-optimization` skill (read `.agents/skills/saas-finops-optimization/SKILL.md`) and the `finance-based-pricing-advisor` skill (read `.agents/skills/finance-based-pricing-advisor/SKILL.md`).

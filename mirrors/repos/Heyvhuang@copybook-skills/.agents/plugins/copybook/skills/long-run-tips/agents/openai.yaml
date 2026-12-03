@@ -1,0 +1,5 @@
+interface:
+  display_name: "long-run-tips"
+  short_description: "Long runs · 18 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
+policy:
+  allow_implicit_invocation: false

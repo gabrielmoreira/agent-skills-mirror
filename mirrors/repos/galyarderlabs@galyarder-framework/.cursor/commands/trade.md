@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `trading-quant` agent (read `agents/trading-quant/SOUL.md`) for the signal and the `trading-discipline` agent (read `agents/trading-discipline/SOUL.md`) for the gate and execution. No order goes out without the operator's explicit approval for that exact order.
+**Note**: Act as the `trading-quant` agent (read `.agents/agents/trading-quant/SOUL.md`) for the signal and the `trading-discipline` agent (read `.agents/agents/trading-discipline/SOUL.md`) for the gate and execution. No order goes out without the operator's explicit approval for that exact order.

@@ -409,7 +409,7 @@ request marked staged needs the person's confirmation first.
 
 ## Sharing and export
 
-The global frame’s Share panel provides invite links and the Export tab for PDF, PowerPoint, HTML and current-slide PNG.
+Use **Download** beside **Present** to save a PDF, PowerPoint, HTML or current-slide PNG. The global frame’s **Share** panel also offers these formats in its **Export** tab alongside invite links.
 The editor supplies format options and renders the selected file. A link to a slide keeps its stable slide ID.
 
 ## Comments

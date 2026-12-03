@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pydantic/logfire` — 26 default patterns, 1 followed patterns, 13 file(s) materialized.
+Mirror of `pydantic/logfire` — 26 default patterns, 2 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `pydantic/logfire` — 26 default patterns, 1 followed patterns, 13 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 13 |
+| Followed pats | 2 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `pydantic/logfire` — 26 default patterns, 1 followed patterns, 13 fi
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `dev-docs/documentation-style-guide.md`
+- `dev-docs/integration-guidelines.md`
 
 ## File Index
 
@@ -59,19 +60,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/skills/update-deps/SKILL.md`](.agents/skills/update-deps/SKILL.md) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 4 | ✓ | [`docs/how-to-guides/codex-logfire-exporter.md`](docs/how-to-guides/codex-logfire-exporter.md) |
-| 5 | ✓ | [`docs/how-to-guides/mcp-server.md`](docs/how-to-guides/mcp-server.md) |
-| 6 | ✓ | [`docs/how-to-guides/skills.md`](docs/how-to-guides/skills.md) |
-| 7 | ✓ | [`docs/integrations/agent-frameworks/CLAUDE.md`](docs/integrations/agent-frameworks/CLAUDE.md) |
-| 8 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-evals/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-evals/SKILL.md) |
-| 9 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-gateway/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-gateway/SKILL.md) |
-| 10 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-infrastructure/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-infrastructure/SKILL.md) |
-| 11 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-instrumentation/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-instrumentation/SKILL.md) |
-| 12 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-setup/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-setup/SKILL.md) |
-| 13 | → | [`dev-docs/documentation-style-guide.md`](dev-docs/documentation-style-guide.md) |
+| 1 | ✓ | [`.agents/skills/review-integration/SKILL.md`](.agents/skills/review-integration/SKILL.md) |
+| 2 | ✓ | [`.agents/skills/update-deps/SKILL.md`](.agents/skills/update-deps/SKILL.md) |
+| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 5 | ✓ | [`docs/how-to-guides/codex-logfire-exporter.md`](docs/how-to-guides/codex-logfire-exporter.md) |
+| 6 | ✓ | [`docs/how-to-guides/mcp-server.md`](docs/how-to-guides/mcp-server.md) |
+| 7 | ✓ | [`docs/how-to-guides/skills.md`](docs/how-to-guides/skills.md) |
+| 8 | ✓ | [`docs/integrations/agent-frameworks/CLAUDE.md`](docs/integrations/agent-frameworks/CLAUDE.md) |
+| 9 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-evals/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-evals/SKILL.md) |
+| 10 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-gateway/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-gateway/SKILL.md) |
+| 11 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-infrastructure/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-infrastructure/SKILL.md) |
+| 12 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-instrumentation/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-instrumentation/SKILL.md) |
+| 13 | ✓ | [`logfire-sdk/logfire/.agents/skills/logfire-setup/SKILL.md`](logfire-sdk/logfire/.agents/skills/logfire-setup/SKILL.md) |
+| 14 | → | [`dev-docs/documentation-style-guide.md`](dev-docs/documentation-style-guide.md) |
+| 15 | → | [`dev-docs/integration-guidelines.md`](dev-docs/integration-guidelines.md) |
 
 ---
 

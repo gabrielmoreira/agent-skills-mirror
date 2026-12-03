@@ -41,6 +41,12 @@ explain a non-visual video exception in one sentence.
 
 **English only**, every section. Keep the template headings unchanged.
 
+**The title and body stay public forever; the title becomes the commit on `dev`.** Say what the
+code change does and keep the context behind it vague: no security detail before the fix
+is in prod, no infrastructure identifiers, private links, business numbers, incident
+narrative, or names of who approved or asked (`AGENTS.md` → "Commit messages and PR text
+are public forever").
+
 **Style rules.** Each one saves the reviewer a question.
 
 - Describe behavior, not code. Name who (user, admin, agent, self-host operator), where
@@ -153,3 +159,6 @@ When some uploads fail, `gh` still creates or updates the PR and exits non-zero.
 4. Check for customer names, people's names, emails, and real prod IDs. The commit hooks do
    not read PR titles, bodies, or attachments (`AGENTS.md` → "NEVER write customer data or
    PII"). Write the class instead: "a customer reported", `<session_id>`.
+5. Check for confidential context: exploit detail, infrastructure identifiers, private
+   links, business numbers, incident narrative, and who approved or asked (`AGENTS.md` →
+   "Commit messages and PR text are public forever"). When in doubt, leave it out.

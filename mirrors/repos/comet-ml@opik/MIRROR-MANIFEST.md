@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `comet-ml/opik` — 26 default patterns, 0 followed patterns, 95 file(s) materialized.
+Mirror of `comet-ml/opik` — 26 default patterns, 0 followed patterns, 102 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `comet-ml/opik` — 26 default patterns, 0 followed patterns, 95 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 95 |
+| Files         | 102 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -105,55 +105,62 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 44 | ✓ | [`.agents/skills/local-dev/SKILL.md`](.agents/skills/local-dev/SKILL.md) |
 | 45 | ✓ | [`.agents/skills/metrics-instrumentation/SKILL.md`](.agents/skills/metrics-instrumentation/SKILL.md) |
 | 46 | ✓ | [`.agents/skills/opik-backend/clickhouse.md`](.agents/skills/opik-backend/clickhouse.md) |
-| 47 | ✓ | [`.agents/skills/opik-backend/migrations.md`](.agents/skills/opik-backend/migrations.md) |
-| 48 | ✓ | [`.agents/skills/opik-backend/mysql.md`](.agents/skills/opik-backend/mysql.md) |
-| 49 | ✓ | [`.agents/skills/opik-backend/permissions.md`](.agents/skills/opik-backend/permissions.md) |
-| 50 | ✓ | [`.agents/skills/opik-backend/SKILL.md`](.agents/skills/opik-backend/SKILL.md) |
-| 51 | ✓ | [`.agents/skills/opik-backend/streaming.md`](.agents/skills/opik-backend/streaming.md) |
-| 52 | ✓ | [`.agents/skills/opik-backend/testing.md`](.agents/skills/opik-backend/testing.md) |
-| 53 | ✓ | [`.agents/skills/opik-external-integrations/references.md`](.agents/skills/opik-external-integrations/references.md) |
-| 54 | ✓ | [`.agents/skills/opik-external-integrations/SKILL.md`](.agents/skills/opik-external-integrations/SKILL.md) |
-| 55 | ✓ | [`.agents/skills/opik-external-integrations/workflow.md`](.agents/skills/opik-external-integrations/workflow.md) |
-| 56 | ✓ | [`.agents/skills/opik-frontend/code-quality.md`](.agents/skills/opik-frontend/code-quality.md) |
-| 57 | ✓ | [`.agents/skills/opik-frontend/forms.md`](.agents/skills/opik-frontend/forms.md) |
-| 58 | ✓ | [`.agents/skills/opik-frontend/performance.md`](.agents/skills/opik-frontend/performance.md) |
-| 59 | ✓ | [`.agents/skills/opik-frontend/permissions.md`](.agents/skills/opik-frontend/permissions.md) |
-| 60 | ✓ | [`.agents/skills/opik-frontend/responsive-design.md`](.agents/skills/opik-frontend/responsive-design.md) |
-| 61 | ✓ | [`.agents/skills/opik-frontend/SKILL.md`](.agents/skills/opik-frontend/SKILL.md) |
-| 62 | ✓ | [`.agents/skills/opik-frontend/testing.md`](.agents/skills/opik-frontend/testing.md) |
-| 63 | ✓ | [`.agents/skills/opik-frontend/ui-components.md`](.agents/skills/opik-frontend/ui-components.md) |
-| 64 | ✓ | [`.agents/skills/opik-integrations/python.md`](.agents/skills/opik-integrations/python.md) |
-| 65 | ✓ | [`.agents/skills/opik-integrations/SKILL.md`](.agents/skills/opik-integrations/SKILL.md) |
-| 66 | ✓ | [`.agents/skills/opik-integrations/typescript.md`](.agents/skills/opik-integrations/typescript.md) |
-| 67 | ✓ | [`.agents/skills/opik-integrations/workflow.md`](.agents/skills/opik-integrations/workflow.md) |
-| 68 | ✓ | [`.agents/skills/playwright-pom-discovery/SKILL.md`](.agents/skills/playwright-pom-discovery/SKILL.md) |
-| 69 | ✓ | [`.agents/skills/python-sdk/agents/refactor-helper.md`](.agents/skills/python-sdk/agents/refactor-helper.md) |
-| 70 | ✓ | [`.agents/skills/python-sdk/error-handling.md`](.agents/skills/python-sdk/error-handling.md) |
-| 71 | ✓ | [`.agents/skills/python-sdk/good-code.md`](.agents/skills/python-sdk/good-code.md) |
-| 72 | ✓ | [`.agents/skills/python-sdk/SKILL.md`](.agents/skills/python-sdk/SKILL.md) |
-| 73 | ✓ | [`.agents/skills/python-sdk/testing.md`](.agents/skills/python-sdk/testing.md) |
-| 74 | ✓ | [`.agents/skills/query-performance/environments.md`](.agents/skills/query-performance/environments.md) |
-| 75 | ✓ | [`.agents/skills/query-performance/instrumentation.md`](.agents/skills/query-performance/instrumentation.md) |
-| 76 | ✓ | [`.agents/skills/query-performance/rendering.md`](.agents/skills/query-performance/rendering.md) |
-| 77 | ✓ | [`.agents/skills/query-performance/SKILL.md`](.agents/skills/query-performance/SKILL.md) |
-| 78 | ✓ | [`.agents/skills/reactive-threading/SKILL.md`](.agents/skills/reactive-threading/SKILL.md) |
-| 79 | ✓ | [`.agents/skills/README.md`](.agents/skills/README.md) |
-| 80 | ✓ | [`.agents/skills/typescript-sdk/SKILL.md`](.agents/skills/typescript-sdk/SKILL.md) |
-| 81 | ✓ | [`.agents/skills/typescript-sdk/testing.md`](.agents/skills/typescript-sdk/testing.md) |
-| 82 | ✓ | [`.agents/skills/write-docs/SKILL.md`](.agents/skills/write-docs/SKILL.md) |
-| 83 | ✓ | [`.agents/skills/writing-e2e-tests/conventions.md`](.agents/skills/writing-e2e-tests/conventions.md) |
-| 84 | ✓ | [`.agents/skills/writing-e2e-tests/SKILL.md`](.agents/skills/writing-e2e-tests/SKILL.md) |
-| 85 | ✓ | [`.agents/skills/writing-visual-tests/SKILL.md`](.agents/skills/writing-visual-tests/SKILL.md) |
-| 86 | ✓ | [`.claude/rules/sdks/python/testing.md`](.claude/rules/sdks/python/testing.md) |
-| 87 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 88 | ✓ | [`.github/instructions/python_sdk.instructions.md`](.github/instructions/python_sdk.instructions.md) |
-| 89 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 90 | ✓ | [`apps/opik-backend/AGENTS.md`](apps/opik-backend/AGENTS.md) |
-| 91 | ✓ | [`apps/opik-documentation/AGENTS.md`](apps/opik-documentation/AGENTS.md) |
-| 92 | ✓ | [`sdks/genui/AGENTS.md`](sdks/genui/AGENTS.md) |
-| 93 | ✓ | [`sdks/opik_optimizer/AGENTS.md`](sdks/opik_optimizer/AGENTS.md) |
-| 94 | ✓ | [`sdks/python/AGENTS.md`](sdks/python/AGENTS.md) |
-| 95 | ✓ | [`sdks/typescript/AGENTS.md`](sdks/typescript/AGENTS.md) |
+| 47 | ✓ | [`.agents/skills/opik-backend/config.md`](.agents/skills/opik-backend/config.md) |
+| 48 | ✓ | [`.agents/skills/opik-backend/design.md`](.agents/skills/opik-backend/design.md) |
+| 49 | ✓ | [`.agents/skills/opik-backend/filter-field-types.md`](.agents/skills/opik-backend/filter-field-types.md) |
+| 50 | ✓ | [`.agents/skills/opik-backend/http-clients.md`](.agents/skills/opik-backend/http-clients.md) |
+| 51 | ✓ | [`.agents/skills/opik-backend/migrations.md`](.agents/skills/opik-backend/migrations.md) |
+| 52 | ✓ | [`.agents/skills/opik-backend/mysql.md`](.agents/skills/opik-backend/mysql.md) |
+| 53 | ✓ | [`.agents/skills/opik-backend/performance.md`](.agents/skills/opik-backend/performance.md) |
+| 54 | ✓ | [`.agents/skills/opik-backend/permissions.md`](.agents/skills/opik-backend/permissions.md) |
+| 55 | ✓ | [`.agents/skills/opik-backend/reactive.md`](.agents/skills/opik-backend/reactive.md) |
+| 56 | ✓ | [`.agents/skills/opik-backend/SKILL.md`](.agents/skills/opik-backend/SKILL.md) |
+| 57 | ✓ | [`.agents/skills/opik-backend/storage.md`](.agents/skills/opik-backend/storage.md) |
+| 58 | ✓ | [`.agents/skills/opik-backend/streaming.md`](.agents/skills/opik-backend/streaming.md) |
+| 59 | ✓ | [`.agents/skills/opik-backend/testing.md`](.agents/skills/opik-backend/testing.md) |
+| 60 | ✓ | [`.agents/skills/opik-external-integrations/references.md`](.agents/skills/opik-external-integrations/references.md) |
+| 61 | ✓ | [`.agents/skills/opik-external-integrations/SKILL.md`](.agents/skills/opik-external-integrations/SKILL.md) |
+| 62 | ✓ | [`.agents/skills/opik-external-integrations/workflow.md`](.agents/skills/opik-external-integrations/workflow.md) |
+| 63 | ✓ | [`.agents/skills/opik-frontend/code-quality.md`](.agents/skills/opik-frontend/code-quality.md) |
+| 64 | ✓ | [`.agents/skills/opik-frontend/forms.md`](.agents/skills/opik-frontend/forms.md) |
+| 65 | ✓ | [`.agents/skills/opik-frontend/performance.md`](.agents/skills/opik-frontend/performance.md) |
+| 66 | ✓ | [`.agents/skills/opik-frontend/permissions.md`](.agents/skills/opik-frontend/permissions.md) |
+| 67 | ✓ | [`.agents/skills/opik-frontend/responsive-design.md`](.agents/skills/opik-frontend/responsive-design.md) |
+| 68 | ✓ | [`.agents/skills/opik-frontend/SKILL.md`](.agents/skills/opik-frontend/SKILL.md) |
+| 69 | ✓ | [`.agents/skills/opik-frontend/testing.md`](.agents/skills/opik-frontend/testing.md) |
+| 70 | ✓ | [`.agents/skills/opik-frontend/ui-components.md`](.agents/skills/opik-frontend/ui-components.md) |
+| 71 | ✓ | [`.agents/skills/opik-integrations/python.md`](.agents/skills/opik-integrations/python.md) |
+| 72 | ✓ | [`.agents/skills/opik-integrations/SKILL.md`](.agents/skills/opik-integrations/SKILL.md) |
+| 73 | ✓ | [`.agents/skills/opik-integrations/typescript.md`](.agents/skills/opik-integrations/typescript.md) |
+| 74 | ✓ | [`.agents/skills/opik-integrations/workflow.md`](.agents/skills/opik-integrations/workflow.md) |
+| 75 | ✓ | [`.agents/skills/playwright-pom-discovery/SKILL.md`](.agents/skills/playwright-pom-discovery/SKILL.md) |
+| 76 | ✓ | [`.agents/skills/python-sdk/agents/refactor-helper.md`](.agents/skills/python-sdk/agents/refactor-helper.md) |
+| 77 | ✓ | [`.agents/skills/python-sdk/error-handling.md`](.agents/skills/python-sdk/error-handling.md) |
+| 78 | ✓ | [`.agents/skills/python-sdk/good-code.md`](.agents/skills/python-sdk/good-code.md) |
+| 79 | ✓ | [`.agents/skills/python-sdk/SKILL.md`](.agents/skills/python-sdk/SKILL.md) |
+| 80 | ✓ | [`.agents/skills/python-sdk/testing.md`](.agents/skills/python-sdk/testing.md) |
+| 81 | ✓ | [`.agents/skills/query-performance/environments.md`](.agents/skills/query-performance/environments.md) |
+| 82 | ✓ | [`.agents/skills/query-performance/instrumentation.md`](.agents/skills/query-performance/instrumentation.md) |
+| 83 | ✓ | [`.agents/skills/query-performance/rendering.md`](.agents/skills/query-performance/rendering.md) |
+| 84 | ✓ | [`.agents/skills/query-performance/SKILL.md`](.agents/skills/query-performance/SKILL.md) |
+| 85 | ✓ | [`.agents/skills/reactive-threading/SKILL.md`](.agents/skills/reactive-threading/SKILL.md) |
+| 86 | ✓ | [`.agents/skills/README.md`](.agents/skills/README.md) |
+| 87 | ✓ | [`.agents/skills/typescript-sdk/SKILL.md`](.agents/skills/typescript-sdk/SKILL.md) |
+| 88 | ✓ | [`.agents/skills/typescript-sdk/testing.md`](.agents/skills/typescript-sdk/testing.md) |
+| 89 | ✓ | [`.agents/skills/write-docs/SKILL.md`](.agents/skills/write-docs/SKILL.md) |
+| 90 | ✓ | [`.agents/skills/writing-e2e-tests/conventions.md`](.agents/skills/writing-e2e-tests/conventions.md) |
+| 91 | ✓ | [`.agents/skills/writing-e2e-tests/SKILL.md`](.agents/skills/writing-e2e-tests/SKILL.md) |
+| 92 | ✓ | [`.agents/skills/writing-visual-tests/SKILL.md`](.agents/skills/writing-visual-tests/SKILL.md) |
+| 93 | ✓ | [`.claude/rules/sdks/python/testing.md`](.claude/rules/sdks/python/testing.md) |
+| 94 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 95 | ✓ | [`.github/instructions/python_sdk.instructions.md`](.github/instructions/python_sdk.instructions.md) |
+| 96 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 97 | ✓ | [`apps/opik-backend/AGENTS.md`](apps/opik-backend/AGENTS.md) |
+| 98 | ✓ | [`apps/opik-documentation/AGENTS.md`](apps/opik-documentation/AGENTS.md) |
+| 99 | ✓ | [`sdks/genui/AGENTS.md`](sdks/genui/AGENTS.md) |
+| 100 | ✓ | [`sdks/opik_optimizer/AGENTS.md`](sdks/opik_optimizer/AGENTS.md) |
+| 101 | ✓ | [`sdks/python/AGENTS.md`](sdks/python/AGENTS.md) |
+| 102 | ✓ | [`sdks/typescript/AGENTS.md`](sdks/typescript/AGENTS.md) |
 
 ---
 

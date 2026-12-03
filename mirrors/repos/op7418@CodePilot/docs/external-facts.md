@@ -59,7 +59,37 @@
 - 违规后果是暂停 Antigravity 访问，有申诉途径，不影响 Google 账号其他服务。
 - 第 5 条：交互数据默认用于改进 Google 的产品和模型，可在设置里关闭；关闭后仍会用于提供服务和安全。
 - 第 8 条：主模型选第三方模型时受该模型条款约束，Anthropic 模型适用其商业条款。
-- 条款没有提到额度查询。未实测：CLI 的 ACP / headless 协议细节，本机未安装。
+- 条款没有提到额度查询。
+
+### Antigravity CLI `agy` 1.5.21（2026-12-02，macOS arm64 本机实测，个人账号）
+
+- `agy acp` 是 ACP v1 stdio 服务，`agentInfo.name` 为 `Antigravity ACP Server`。能力：`loadSession`、会话 `resume / close / load / list / additionalDirectories`、图片输入、内嵌资源；不支持音频。`authMethods`：`oauth-personal`、`oauth-business`、`gemini-api-key`、`agent-platform`。
+- `initialize` 返回 `_meta.antigravity.systemPrompt.append: true`。没有核实它是否属于条款里的「supported prompt extensions」。
+- `session/new` 返回 20 个带档位后缀的模型 ID（Gemini 4 Neon / Carbon / Hydrogen、三个 Orchestrator、Claude Opus 5.5、Claude Sonnet 5.5），以及 `model` / `thought_level` / `mode` 三个 `configOptions`。`thought_level` 为 low / medium / high / xhigh，可选项随模型变化。客户端自报 `codepilot` 时也返回了两个 Claude 模型；未实测选中后 turn 能否执行。
+- `agy models` 在管道输出（非 TTY）时向 stdout 输出纯 TSV（`<modelId>\t<Display Name>`，与 `session/new` 的 `models.availableModels` 20 项一致），加载提示走 stderr，不创建会话；样本见 `docs/research/antigravity-acp-poc/fixtures/cli-models.tsv`。注意 `agy models` 输出的带思考档位变体 ID 以 `-low` / `-medium` / `-high` / `-xhigh` 结尾，且不含 `configOptions`；若未来出现名称天然以这四个词结尾的基础模型，仅按后缀归并会产生误合并，需结合会话 `configOptions` 复核。
+- 只调用 `initialize` + `session/new`（不发任何 `session/prompt`）**仍会在 `agy conversations list` 中留下会话记录**（2026-12-02 实测确认，测试会话已用 `agy conversations clean` 删除）；因此禁止为了获取模型列表而建空会话。
+- 模式四个：`default`（编辑和命令前询问）、`accept-edits`、`auto`（安全命令自动批准，不可逆操作询问）、`plan`。2026-12-02 实测：`auto` 下工作区内写文件、`cat`、`rm` 均由 `agy` 自动放行（0 次权限请求）；`plan` 下要求写文件与跑命令时未改动工作区目标文件、未执行目标命令，仅只读探查并在自身 artifact 目录写 `implementation_plan.md` 请用户审阅。
+- 权限走 `session/request_permission`，选项只有 `allow_once` 和 `reject_once`。工作区内读文件不请求权限。拒绝后该 turn 直接以 `end_turn` 结束，没有后续模型文本。
+- 取消用 `session/cancel` 通知，`session/prompt` 返回 `stopReason: "cancelled"`；挂起的权限请求不需要回应。
+- `session/resume` 跨进程可用，不重放历史；`session/load` 会把全部历史重放成 `user_message_chunk` / `agent_message_chunk`。两者都保留上下文。2026-12-02 边界实测：
+  - 传入不存在的 ID 或已用 `agy conversations clean` 删除的会话 ID，`session/resume` 均返回 `{ code: -32603, message: "Failed to read session <sessionId>; retry, or load it with session/load" }`（样本 `resume-nonexistent-session.ndjson`、`resume-deleted-session.ndjson`）；错误文案带 `retry`，说明 `agy` 本身对「暂时读取失败」与「会话不存在」返回同一错误形状。
+  - 传入与创建时不同的现存 `cwd` 时，`session/resume` 成功，返回相同的 `sessionId` 且完整保留上下文（样本 `resume-different-cwd.ndjson`）。副作用：`agy` 会带着旧目录里记住的路径与文件上下文在新目录中继续执行。
+- `session/list` 返回该账号在本机的全部会话，包括用户在终端里建的，不按客户端区分。
+- 同一个 `agy acp` 进程可以并行跑多个会话的 turn，事件按 `sessionId` 区分。
+- 每个 turn 推送 `usage_update { used, size }`（size 实测 1048576）和 harness 自动生成的会话标题 `session_info_update { title }`；`session/prompt` 响应带 input / output / cached / thought token 数，没有金额。最小 turn 约 15.6K input tokens。
+- `agy -p "/usage" --output-format json` 的 `command.data.groups[].buckets[]` 给出 `id`（`gemini-weekly` / `gemini-5h` / `3p-weekly` / `3p-5h`）、`window`、`remaining_fraction`、`reset_time`；不消耗额度。没用过的 bucket `reset_time` 是 `1970-01-01T00:00:00Z`。
+- 官方权限文档（antigravity.google/docs/permissions，2026-12-02 读）：桌面版权限预设为 Request Review / Default / Auto / Turbo；Turbo 关闭终端沙箱、命令不受限、可访问整个文件系统，浏览器上传文件仍需逐次批准。CLI 的 `--dangerously-skip-permissions` 等同 `toolPermission: always-proceed`；`auto` 模式下沙箱内命令直接执行，沙箱外命令自动评估，只有高风险或不可逆操作才询问。allow / ask / deny 规则始终优先于预设。
+- 实测 `agy acp --dangerously-skip-permissions`：写文件和跑命令不再发 `session/request_permission`；`session/new` 返回的模式仍是 `default`（参数不体现在模式里）；参数是进程级的；带参数进程与普通进程之间双向 `session/resume` 均已实测通过且上下文完整保留（2026-12-02）。`agy acp --help` 还列出面向内部的参数（`--cloud_code_endpoint`、`--override_user_agent_name`、`--use_stubby_auth`、`--gemini-dir` 等）；顶层有 `--settings`、`--mode`、`--sandbox`。
+- 未实测：未登录时的错误与 `authenticate` 流程、Windows / Linux、ACP elicitation、turn 进行中追加 prompt。完整记录和帧样本在 `docs/research/antigravity-acp-poc/`。
+
+### Antigravity CLI 安装位置（2026-12-02，读官方安装脚本 `antigravity.google/cli/install.sh` / `install.ps1` 与 antigravity.google/docs/install；未在 Windows / Linux 实机验证）
+
+- macOS / Linux：`curl -fsSL https://antigravity.google/cli/install.sh | bash`，默认装到 `~/.local/bin/agy`，`--dir` 可改。单个原生可执行文件；Linux 按 glibc / musl 分两种构建，x64 和 arm64 都有，Android（Termux）有单独构建。本机 macOS 实际位置与此一致。
+- Windows：`irm https://antigravity.google/cli/install.ps1 | iex`（另有 `install.cmd`），默认装到 `%LOCALAPPDATA%\agy\bin\agy.exe`，`--dir` 可改。是原生 `.exe`，不是 `.cmd` 包装。
+- 两个脚本最后都运行 `agy install` 配置 shell PATH；第三方实测（computingforgeeks，Ubuntu）称它只提示、没有自动加进 PATH。Windows 上新 PATH 要新开终端才生效。
+- 脚本写明 `agy` 在日常运行中后台自动更新。
+- 登录态存在系统钥匙串：macOS Keychain、Linux Secret Service（dbus）、Windows 凭据管理器（官方认证文档）。
+- 仅第三方说法、未核实：Windows 可用 `winget install Google.AntigravityCLI` 安装（安装位置不明）；CPU 不支持 AES 指令的虚拟机上 `agy` 会崩溃；没有 Homebrew formula 和 npm 包（`brew install --cask antigravity` 装的是桌面版）。
 
 ### 智谱 GLM Coding Plan（2026-08-26；标 08-14 的为当时快照）
 

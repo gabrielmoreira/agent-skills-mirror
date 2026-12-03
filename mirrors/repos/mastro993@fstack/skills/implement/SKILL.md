@@ -1,69 +1,53 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs the project's own test, typecheck, lint, and build tooling. Hands behavior changes to the tdd skill from the same plugin when the user or a calling skill asks for it.
+compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd and code-review skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
 ---
 
 # Implement
 
-Write the code as if the requirement had been a founding assumption: the **end state** a fresh design would have, reached in the smallest diff that gets there. The opposite is a **bolt-on**: one more flag, branch, per-call check, or wrapper beside the old design. It is small today and costs a branch forever. Leave the code simpler than you found it: fewer branches, layers, and moving parts behind the same or a smaller surface.
+Take a code change from request to a reviewed commit on its branch: ground, build test-first, verify, commit, then have a fresh reviewer check the work and fix what it finds.
 
-When another skill called this one, its rules win wherever the two differ: scope, test handling, stop rules, and the reply.
+When another skill called this one, its rules win wherever the two differ: scope, tests, commits, review, stop rules, and the reply.
 
-## Principles
+## 1. Ground
 
-Each principle is a short file in `references/` with the rule and the test that checks it. Read every file whose trigger the change meets, in one batch, before designing.
+Read the code the change touches and its callers. Run the project's existing checks once (its test, typecheck, lint, and build scripts or CI steps): this is the **baseline**, and it records every check already failing. Report a kind of check the project lacks as not run, and work with the checks it has; never install one for the occasion.
 
-| Read | When the change |
-| --- | --- |
-| [redesign-from-first-principles.md](references/redesign-from-first-principles.md) | adds a requirement to existing code |
-| [subtract-before-you-add.md](references/subtract-before-you-add.md) | leaves code the end state no longer needs, or tempts a helper, option, or guard for a case that doesn't exist yet |
-| [laziness-protocol.md](references/laziness-protocol.md) | makes a choice (a mode, format, or setting) that more than one place acts on |
-| [foundational-thinking.md](references/foundational-thinking.md) | adds or changes types, stored data, or state that several actors touch |
-| [model-the-domain.md](references/model-the-domain.md) | adds stateful logic, a flag beside another flag, or a branch to a chain |
-| [type-system-discipline.md](references/type-system-discipline.md) | designs or changes types |
-| [boundary-discipline.md](references/boundary-discipline.md) | reads outside input (env, config, CLI args, files, network, rows) or wires validation and error handling |
-| [make-operations-idempotent.md](references/make-operations-idempotent.md) | changes state in a job, command, import, or handler that can crash, retry, or rerun |
-| [separate-before-serializing-shared-state.md](references/separate-before-serializing-shared-state.md) | has concurrent workers, processes, or branches writing the same file, key, or object |
-| [migrate-callers-then-delete-legacy-apis.md](references/migrate-callers-then-delete-legacy-apis.md) | replaces an internal API, helper, or module |
-| [outcome-oriented-execution.md](references/outcome-oriented-execution.md) | is a rewrite or migration planned in several steps |
-| [build-the-lever.md](references/build-the-lever.md) | is more than a couple of obvious edits: repeated edits, a data fix, an analysis, or a claim no test proves |
-| [test-behavior-not-implementation.md](references/test-behavior-not-implementation.md) | writes, changes, or keeps a test |
-| [minimize-reader-load.md](references/minimize-reader-load.md) | adds or moves code a reader must trace (every change, for step 3) |
+When the change would break something outside the repo relies on (a public API, a CLI, a schema or file format another program reads), ask before building: the options, the cost of each, your recommendation first. With no one to answer, keep outside callers working and say so.
 
-## 1. Design the end state
+On the default branch, create a branch named the way the repo names them. Note the SHA of HEAD: the **base** the review starts from.
 
-Read the code the change touches and its callers, and run the project's checks once so you know what already fails. The checks are the ones the project already has (its test, typecheck, lint, and build scripts or CI steps); a kind it lacks is reported as not run, never installed or borrowed for the occasion. Then decide, before editing, what the code would look like had this requirement been there from the start, following the principles you read.
-
-When the end state changes something outside the repo is known to rely on (a public API, a CLI, a schema or file format another program reads), ask before building: the bolt-on, the redesign, the cost of each, your recommendation first. With no one to answer, take the option that keeps outside callers working and say so. State only this code reads (its own files and caches, and what its docs say about them) is the code's to change; say how what is already on disk carries over.
-
-Done when you can state the end state in a few lines: its types, where parsing happens, what replaces what, what gets deleted, and which work gets a lever.
+Done when you know every caller of what changes, the baseline and base are recorded, and you are on a working branch.
 
 ## 2. Build
 
-Reach the end state in single-purpose steps, behavior and structure apart, in this order: delete what nothing uses, lay the shared shape (types, schema, the boundary parse, test fakes), build on it, and delete what it replaced last. After each step, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files).
+Follow the tdd skill for every behavior change: a feature, a fix, a changed rule. Refactors keep every observable result; a test that breaks while behavior holds was pinned to internals, so rewrite it through the public interface and report it.
 
-- **Behavior changes** go test-first: a failing test through the public interface with the expected value taken from the requirement, then the code. Follow the tdd skill when the user or a calling skill asks for it.
-- **Refactors** keep every observable result. A test that breaks while behavior holds was pinned to internals: rewrite it through the public interface and report it.
-- **Propagate** every reference to what changed: types, call sites, docs, README tables, examples, rationale.
+Work in **thin slices**, one thing at a time, the project building after each. After each slice, run typecheck and the one test file that covers it. Propagate every reference to what changed: call sites, docs, the README, examples. An improvement you notice outside the request goes to Follow-ups, with that code left as it is.
 
-Done when the end state stands: every caller moved, every listed deletion made, every reference propagated, and each lever built.
+When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis.
 
-## 3. Check
+Done when every behavior in the request has a passing test, every reference is propagated, and the full suite has run on the result.
 
-Rerun the checks on the final tree and match or beat the first run; when no check exercises a changed command, job, or server, run it once. Read the whole diff once as a new reader would, against the tests in the principles you read, and fix what you find.
+## 3. Verify and commit
 
-Done when the checks match or beat the first run and the diff passes each principle's test.
+Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the files you changed to the current branch.
+
+Done when every check matches or beats the baseline and `git status` shows none of your changes left uncommitted.
+
+## 4. Review
+
+Start a fresh subagent that didn't write the code, and brief it to follow the code-review skill on `<base>..HEAD`, with the user's request quoted as the requirements. Give it SHAs and paths only; this conversation and your reasoning stay with you, so the reviewer doesn't share your blind spots. Without subagents, follow the code-review skill yourself and say in the reply that the review wasn't independent.
+
+Act on each finding:
+
+- **Confirmed and in scope**: fix it, a bug fix starting with its failing test. Commit the fixes on top and rerun the checks as in step 3.
+- **One you disagree with**: decline it, with the reason.
+- **Outside the request**: add it to Follow-ups.
+
+Done when every finding is fixed, declined with a reason, or listed as a follow-up. Stop at the committed branch: pushing, opening a pull request, and merging are the user's call.
 
 ## Report
 
-Reply in this shape, dropping empty lines:
-
-```text
-<what changed, one line>
-End state: <one sentence: the shape, where parsing happens, what replaces what>
-Removed: <what you deleted>
-Levers: <each tool beyond the tests: what it did or proved, kept or deleted>
-Verified: <checks and results, against the first run>
-Decisions · Follow-ups: <each>
-```
+Report what changed, with the branch and its commits; the checks against the baseline; each review finding and what became of it; the decisions you made; and the follow-ups.

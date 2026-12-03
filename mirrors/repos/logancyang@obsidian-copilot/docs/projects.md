@@ -16,6 +16,8 @@ Copilot opens the new Project immediately. Creation asks only for a name. Use **
 
 Each Project has a folder under `<Copilot folder>/projects/`. The default root is `copilot/projects/`. Its `project.md` file stores Project details and the context list. Its `AGENTS.md` file contains the instructions you own and edit.
 
+With [Miyo](vault-search-and-indexing.md), notes you keep in a Project's folder are searchable like the rest of your vault. When Copilot registers your vault with Miyo, it excludes the Copilot folder's other subfolders and leaves `projects/` indexed. Miyo keeps the folder rules a vault was registered with, so if they exclude the whole Copilot folder, exclude its subfolders other than `projects/` instead in the Miyo app.
+
 ## Add Project instructions
 
 In a Project chat, open the Project info menu beside the name and select **AGENTS.md** under **Project folder**. You can also select **Project settings** beside the name, or **Edit project** from the Projects list, and edit **Project instructions**. Each opens the same Project file.
@@ -34,7 +36,7 @@ Keep stable rules in `AGENTS.md` and put one-off requests in chat. Start a new P
 
 ## Browse Project files
 
-A Project opens on its **Files** tab, beside **Recent chats**. When the Project has no chats, **Files** appears alone below the message box. It shows the Project folder as a tree, folders first. **Linked** lists the notes, folders, tags, properties, and web and YouTube links linked to the Project.
+A Project opens on its **Files** tab, beside **Recent chats**. It shows the Project folder as a tree, folders first. **Linked** lists the notes, folders, tags, properties, and web and YouTube links linked to the Project.
 
 - Select a file to open it, or a folder to expand it.
 - Drag a file into the message box to add it to your message.
@@ -87,8 +89,8 @@ Inside a Project:
 
 - **Recent chats** and **Chat history** show that Project's conversations.
 - **New chat** starts a clean conversation with the latest Project instructions and context.
-- **Leave project**, the back arrow in the header, returns to the Copilot Chat home screen.
-- With the Copilot Navigator open, the back arrow is hidden: the Project name in the header returns to the Project's home screen, and **New chat** in the Navigator returns to the Copilot Chat home screen.
+- **Home**, at the left of the header, returns to the Copilot Chat home screen.
+- The Project name beside it returns to the Project's home screen.
 - **Project settings** beside the name edits the Project, and **Reveal project folder in vault** shows its folder in the file explorer.
 
 From the Projects list, hover over a Project to **Reveal in vault**, **Edit project**, **Archive**, or **Delete** it. The global **Recent chats** list on the Copilot Chat home screen includes conversations from across Projects.

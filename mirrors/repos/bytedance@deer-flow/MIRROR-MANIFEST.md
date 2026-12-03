@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bytedance/deer-flow` — 26 default patterns, 71 followed patterns, 294 file(s) materialized.
+Mirror of `bytedance/deer-flow` — 26 default patterns, 71 followed patterns, 297 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bytedance/deer-flow` — 26 default patterns, 71 followed patterns, 2
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 71 |
-| Files         | 294 |
+| Files         | 297 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -349,80 +349,83 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 218 | ✓ | [`skills/public/vercel-deploy/SKILL.md`](skills/public/vercel-deploy/SKILL.md) |
 | 219 | ✓ | [`skills/public/video-generation/AGENTS.md`](skills/public/video-generation/AGENTS.md) |
 | 220 | ✓ | [`skills/public/video-generation/scripts/generate.py`](skills/public/video-generation/scripts/generate.py) |
-| 221 | ✓ | [`skills/public/video-generation/SKILL.md`](skills/public/video-generation/SKILL.md) |
-| 222 | ✓ | [`skills/public/web-design-guidelines/SKILL.md`](skills/public/web-design-guidelines/SKILL.md) |
-| 223 | ✓ | [`tests/skills/fixtures/legacy-xls/README.md`](tests/skills/fixtures/legacy-xls/README.md) |
-| 224 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 225 | → | [`backend/docs/BATCH_CONTINUATION.md`](backend/docs/BATCH_CONTINUATION.md) |
-| 226 | → | [`backend/docs/CONFIGURATION.md`](backend/docs/CONFIGURATION.md) |
-| 227 | → | [`backend/docs/extension-model-invocation.md`](backend/docs/extension-model-invocation.md) |
-| 228 | → | [`backend/docs/FILE_UPLOAD.md`](backend/docs/FILE_UPLOAD.md) |
-| 229 | → | [`backend/docs/GITHUB_AGENTS.md`](backend/docs/GITHUB_AGENTS.md) |
-| 230 | → | [`backend/docs/IM_CHANNEL_CONNECTIONS.md`](backend/docs/IM_CHANNEL_CONNECTIONS.md) |
-| 231 | → | [`backend/docs/KNOWLEDGE.md`](backend/docs/KNOWLEDGE.md) |
-| 232 | → | [`backend/docs/MCP_SERVER.md`](backend/docs/MCP_SERVER.md) |
-| 233 | → | [`backend/docs/MEMORY_SETTINGS_REVIEW.md`](backend/docs/MEMORY_SETTINGS_REVIEW.md) |
-| 234 | → | [`backend/docs/TUI.md`](backend/docs/TUI.md) |
-| 235 | → | [`backend/packages/harness/deerflow/agents/memory/backends/honcho/README.md`](backend/packages/harness/deerflow/agents/memory/backends/honcho/README.md) |
-| 236 | → | [`backend/packages/harness/deerflow/agents/memory/backends/mem0/README.md`](backend/packages/harness/deerflow/agents/memory/backends/mem0/README.md) |
-| 237 | → | [`backend/packages/harness/deerflow/community/boxd_sandbox/README.md`](backend/packages/harness/deerflow/community/boxd_sandbox/README.md) |
-| 238 | → | [`backend/packages/harness/deerflow/community/tenki/README.md`](backend/packages/harness/deerflow/community/tenki/README.md) |
-| 239 | → | [`backend/packages/harness/deerflow/community/vefaas_sandbox/README.md`](backend/packages/harness/deerflow/community/vefaas_sandbox/README.md) |
-| 240 | → | [`backend/README.md`](backend/README.md) |
-| 241 | → | [`backend/scripts/benchmark/context_snapshot/README.md`](backend/scripts/benchmark/context_snapshot/README.md) |
-| 242 | → | [`backend/scripts/benchmark/deermem_scope_isolation/README.md`](backend/scripts/benchmark/deermem_scope_isolation/README.md) |
-| 243 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 244 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 245 | → | [`docker/lark-cli-broker/README.md`](docker/lark-cli-broker/README.md) |
-| 246 | → | [`docker/lark-cli-init/README.md`](docker/lark-cli-init/README.md) |
-| 247 | → | [`docs/agent-service-topology.md`](docs/agent-service-topology.md) |
-| 248 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| 249 | → | [`docs/capability-center.md`](docs/capability-center.md) |
-| 250 | → | [`docs/database-forward-revision-recovery.md`](docs/database-forward-revision-recovery.md) |
-| 251 | → | [`docs/full-stack-plugins.md`](docs/full-stack-plugins.md) |
-| 252 | → | [`docs/guide/api-and-client.md`](docs/guide/api-and-client.md) |
-| 253 | → | [`docs/guide/browser-control.md`](docs/guide/browser-control.md) |
-| 254 | → | [`docs/guide/configuration.md`](docs/guide/configuration.md) |
-| 255 | → | [`docs/guide/context.md`](docs/guide/context.md) |
-| 256 | → | [`docs/guide/deployment.md`](docs/guide/deployment.md) |
-| 257 | → | [`docs/guide/file-previews.md`](docs/guide/file-previews.md) |
-| 258 | → | [`docs/guide/im-channels.md`](docs/guide/im-channels.md) |
-| 259 | → | [`docs/guide/knowledge-retrieval.md`](docs/guide/knowledge-retrieval.md) |
-| 260 | → | [`docs/guide/mcp.md`](docs/guide/mcp.md) |
-| 261 | → | [`docs/guide/memory.md`](docs/guide/memory.md) |
-| 262 | → | [`docs/guide/observability.md`](docs/guide/observability.md) |
-| 263 | → | [`docs/guide/projects.md`](docs/guide/projects.md) |
-| 264 | → | [`docs/guide/sandbox.md`](docs/guide/sandbox.md) |
-| 265 | → | [`docs/guide/scheduled-tasks.md`](docs/guide/scheduled-tasks.md) |
-| 266 | → | [`docs/guide/security.md`](docs/guide/security.md) |
-| 267 | → | [`docs/guide/sharing.md`](docs/guide/sharing.md) |
-| 268 | → | [`docs/guide/skills-and-tools.md`](docs/guide/skills-and-tools.md) |
-| 269 | → | [`docs/guide/subagents.md`](docs/guide/subagents.md) |
-| 270 | → | [`docs/guide/tui.md`](docs/guide/tui.md) |
-| 271 | → | [`docs/guide/workspace.md`](docs/guide/workspace.md) |
-| 272 | → | [`docs/OPENVIKING.md`](docs/OPENVIKING.md) |
-| 273 | → | [`docs/plans/2026-07-10-pluggable-authorization-rfc.md`](docs/plans/2026-07-10-pluggable-authorization-rfc.md) |
-| 274 | → | [`docs/plans/2026-08-24-subagent-batch-capacity-implementation.md`](docs/plans/2026-08-24-subagent-batch-capacity-implementation.md) |
-| 275 | → | [`docs/task-continuity.md`](docs/task-continuity.md) |
-| 276 | → | [`examples/deerflow-extension-agent-teams/README.md`](examples/deerflow-extension-agent-teams/README.md) |
-| 277 | → | [`examples/deerflow-extension-bookmarks/README.md`](examples/deerflow-extension-bookmarks/README.md) |
-| 278 | → | [`examples/deerflow-extension-jev-screening/README.md`](examples/deerflow-extension-jev-screening/README.md) |
-| 279 | → | [`examples/deerflow-extension-knowledge-management/README.md`](examples/deerflow-extension-knowledge-management/README.md) |
-| 280 | → | [`examples/deerflow-extension-knowledge-management/VALIDATION.md`](examples/deerflow-extension-knowledge-management/VALIDATION.md) |
-| 281 | → | [`examples/deerflow-extension-knowledge-platform/README.md`](examples/deerflow-extension-knowledge-platform/README.md) |
-| 282 | → | [`examples/deerflow-extension-retrieval/README.md`](examples/deerflow-extension-retrieval/README.md) |
-| 283 | → | [`examples/deerflow-extension-weknora/README.md`](examples/deerflow-extension-weknora/README.md) |
-| 284 | → | [`examples/deerflow-extension-workflows/README.md`](examples/deerflow-extension-workflows/README.md) |
-| 285 | → | [`Install.md`](Install.md) |
-| 286 | → | [`README_fr.md`](README_fr.md) |
-| 287 | → | [`README_ja.md`](README_ja.md) |
-| 288 | → | [`README_ko.md`](README_ko.md) |
-| 289 | → | [`README_pt.md`](README_pt.md) |
-| 290 | → | [`README_ru.md`](README_ru.md) |
-| 291 | → | [`README_zh.md`](README_zh.md) |
-| 292 | → | [`README.md`](README.md) |
-| 293 | → | [`RELEASING.md`](RELEASING.md) |
-| 294 | → | [`SECURITY.md`](SECURITY.md) |
+| 221 | ✓ | [`skills/public/video-generation/scripts/preflight.py`](skills/public/video-generation/scripts/preflight.py) |
+| 222 | ✓ | [`skills/public/video-generation/scripts/stitch.sh`](skills/public/video-generation/scripts/stitch.sh) |
+| 223 | ✓ | [`skills/public/video-generation/SKILL.md`](skills/public/video-generation/SKILL.md) |
+| 224 | ✓ | [`skills/public/video-generation/templates/commercial-short-ad.md`](skills/public/video-generation/templates/commercial-short-ad.md) |
+| 225 | ✓ | [`skills/public/web-design-guidelines/SKILL.md`](skills/public/web-design-guidelines/SKILL.md) |
+| 226 | ✓ | [`tests/skills/fixtures/legacy-xls/README.md`](tests/skills/fixtures/legacy-xls/README.md) |
+| 227 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 228 | → | [`backend/docs/BATCH_CONTINUATION.md`](backend/docs/BATCH_CONTINUATION.md) |
+| 229 | → | [`backend/docs/CONFIGURATION.md`](backend/docs/CONFIGURATION.md) |
+| 230 | → | [`backend/docs/extension-model-invocation.md`](backend/docs/extension-model-invocation.md) |
+| 231 | → | [`backend/docs/FILE_UPLOAD.md`](backend/docs/FILE_UPLOAD.md) |
+| 232 | → | [`backend/docs/GITHUB_AGENTS.md`](backend/docs/GITHUB_AGENTS.md) |
+| 233 | → | [`backend/docs/IM_CHANNEL_CONNECTIONS.md`](backend/docs/IM_CHANNEL_CONNECTIONS.md) |
+| 234 | → | [`backend/docs/KNOWLEDGE.md`](backend/docs/KNOWLEDGE.md) |
+| 235 | → | [`backend/docs/MCP_SERVER.md`](backend/docs/MCP_SERVER.md) |
+| 236 | → | [`backend/docs/MEMORY_SETTINGS_REVIEW.md`](backend/docs/MEMORY_SETTINGS_REVIEW.md) |
+| 237 | → | [`backend/docs/TUI.md`](backend/docs/TUI.md) |
+| 238 | → | [`backend/packages/harness/deerflow/agents/memory/backends/honcho/README.md`](backend/packages/harness/deerflow/agents/memory/backends/honcho/README.md) |
+| 239 | → | [`backend/packages/harness/deerflow/agents/memory/backends/mem0/README.md`](backend/packages/harness/deerflow/agents/memory/backends/mem0/README.md) |
+| 240 | → | [`backend/packages/harness/deerflow/community/boxd_sandbox/README.md`](backend/packages/harness/deerflow/community/boxd_sandbox/README.md) |
+| 241 | → | [`backend/packages/harness/deerflow/community/tenki/README.md`](backend/packages/harness/deerflow/community/tenki/README.md) |
+| 242 | → | [`backend/packages/harness/deerflow/community/vefaas_sandbox/README.md`](backend/packages/harness/deerflow/community/vefaas_sandbox/README.md) |
+| 243 | → | [`backend/README.md`](backend/README.md) |
+| 244 | → | [`backend/scripts/benchmark/context_snapshot/README.md`](backend/scripts/benchmark/context_snapshot/README.md) |
+| 245 | → | [`backend/scripts/benchmark/deermem_scope_isolation/README.md`](backend/scripts/benchmark/deermem_scope_isolation/README.md) |
+| 246 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 247 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 248 | → | [`docker/lark-cli-broker/README.md`](docker/lark-cli-broker/README.md) |
+| 249 | → | [`docker/lark-cli-init/README.md`](docker/lark-cli-init/README.md) |
+| 250 | → | [`docs/agent-service-topology.md`](docs/agent-service-topology.md) |
+| 251 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 252 | → | [`docs/capability-center.md`](docs/capability-center.md) |
+| 253 | → | [`docs/database-forward-revision-recovery.md`](docs/database-forward-revision-recovery.md) |
+| 254 | → | [`docs/full-stack-plugins.md`](docs/full-stack-plugins.md) |
+| 255 | → | [`docs/guide/api-and-client.md`](docs/guide/api-and-client.md) |
+| 256 | → | [`docs/guide/browser-control.md`](docs/guide/browser-control.md) |
+| 257 | → | [`docs/guide/configuration.md`](docs/guide/configuration.md) |
+| 258 | → | [`docs/guide/context.md`](docs/guide/context.md) |
+| 259 | → | [`docs/guide/deployment.md`](docs/guide/deployment.md) |
+| 260 | → | [`docs/guide/file-previews.md`](docs/guide/file-previews.md) |
+| 261 | → | [`docs/guide/im-channels.md`](docs/guide/im-channels.md) |
+| 262 | → | [`docs/guide/knowledge-retrieval.md`](docs/guide/knowledge-retrieval.md) |
+| 263 | → | [`docs/guide/mcp.md`](docs/guide/mcp.md) |
+| 264 | → | [`docs/guide/memory.md`](docs/guide/memory.md) |
+| 265 | → | [`docs/guide/observability.md`](docs/guide/observability.md) |
+| 266 | → | [`docs/guide/projects.md`](docs/guide/projects.md) |
+| 267 | → | [`docs/guide/sandbox.md`](docs/guide/sandbox.md) |
+| 268 | → | [`docs/guide/scheduled-tasks.md`](docs/guide/scheduled-tasks.md) |
+| 269 | → | [`docs/guide/security.md`](docs/guide/security.md) |
+| 270 | → | [`docs/guide/sharing.md`](docs/guide/sharing.md) |
+| 271 | → | [`docs/guide/skills-and-tools.md`](docs/guide/skills-and-tools.md) |
+| 272 | → | [`docs/guide/subagents.md`](docs/guide/subagents.md) |
+| 273 | → | [`docs/guide/tui.md`](docs/guide/tui.md) |
+| 274 | → | [`docs/guide/workspace.md`](docs/guide/workspace.md) |
+| 275 | → | [`docs/OPENVIKING.md`](docs/OPENVIKING.md) |
+| 276 | → | [`docs/plans/2026-07-10-pluggable-authorization-rfc.md`](docs/plans/2026-07-10-pluggable-authorization-rfc.md) |
+| 277 | → | [`docs/plans/2026-08-24-subagent-batch-capacity-implementation.md`](docs/plans/2026-08-24-subagent-batch-capacity-implementation.md) |
+| 278 | → | [`docs/task-continuity.md`](docs/task-continuity.md) |
+| 279 | → | [`examples/deerflow-extension-agent-teams/README.md`](examples/deerflow-extension-agent-teams/README.md) |
+| 280 | → | [`examples/deerflow-extension-bookmarks/README.md`](examples/deerflow-extension-bookmarks/README.md) |
+| 281 | → | [`examples/deerflow-extension-jev-screening/README.md`](examples/deerflow-extension-jev-screening/README.md) |
+| 282 | → | [`examples/deerflow-extension-knowledge-management/README.md`](examples/deerflow-extension-knowledge-management/README.md) |
+| 283 | → | [`examples/deerflow-extension-knowledge-management/VALIDATION.md`](examples/deerflow-extension-knowledge-management/VALIDATION.md) |
+| 284 | → | [`examples/deerflow-extension-knowledge-platform/README.md`](examples/deerflow-extension-knowledge-platform/README.md) |
+| 285 | → | [`examples/deerflow-extension-retrieval/README.md`](examples/deerflow-extension-retrieval/README.md) |
+| 286 | → | [`examples/deerflow-extension-weknora/README.md`](examples/deerflow-extension-weknora/README.md) |
+| 287 | → | [`examples/deerflow-extension-workflows/README.md`](examples/deerflow-extension-workflows/README.md) |
+| 288 | → | [`Install.md`](Install.md) |
+| 289 | → | [`README_fr.md`](README_fr.md) |
+| 290 | → | [`README_ja.md`](README_ja.md) |
+| 291 | → | [`README_ko.md`](README_ko.md) |
+| 292 | → | [`README_pt.md`](README_pt.md) |
+| 293 | → | [`README_ru.md`](README_ru.md) |
+| 294 | → | [`README_zh.md`](README_zh.md) |
+| 295 | → | [`README.md`](README.md) |
+| 296 | → | [`RELEASING.md`](RELEASING.md) |
+| 297 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

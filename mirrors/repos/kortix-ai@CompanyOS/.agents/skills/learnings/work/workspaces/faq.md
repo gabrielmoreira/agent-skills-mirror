@@ -17,8 +17,8 @@ makes creation one click, so PR 1 closes it. The free grant is 500 credits a
 month per account (`billing/services/free-tier.ts:22`, rotation
 `free-tier-rotation.ts:43`), with no per-person cap, no card, no rate limit on
 account creation, no captcha. Managed models are paid-only, so free credits buy
-compute, storage and BYOK fees only. Prod: 34,980 accounts hold a grant
-(median 16 credits); 24 people own 2+ accounts (max 13).
+compute, storage and BYOK fees only. On prod, most accounts hold a small
+grant, and a few people own several accounts each.
 
 - **PR 1 rule:** the free grant and its monthly rotation apply to the first
   workspace a person creates. Every further workspace that person creates
@@ -84,10 +84,10 @@ PR 1 needs no data migration.
 
 | Today (prod) | After PR 1 |
 |---|---|
-| 8,049 accounts with exactly 1 project | already a workspace; nothing changes |
-| 40,618 accounts with 0 projects (auto-created personal accounts) | not listed as a workspace. "Create workspace" reuses the person's newest empty owned account, so any plan or credits on it stay |
-| 401 accounts with 2+ projects (1,034 projects; 25 active, 11 active and paying, 0 with SSO, 0 with an enterprise contract) | each project shows as its own workspace row; they share billing and members until the split |
-| 49,032 people with a membership | sign-in unchanged; the last-workspace cookie lands them where they were |
+| Accounts with exactly 1 project (most accounts with a project) | already a workspace; nothing changes |
+| Accounts with 0 projects (auto-created personal accounts) | not listed as a workspace. "Create workspace" reuses the person's newest empty owned account, so any plan or credits on it stay |
+| Accounts with 2+ projects (a small minority; few active, none with SSO or an enterprise contract) | each project shows as its own workspace row; they share billing and members until the split |
+| People with a membership | sign-in unchanged; the last-workspace cookie lands them where they were |
 
 **The split (later, stage 9b).** `transferProjectOwnership`
 (`projects/lib/project-transfer.ts:255`) already moves a project to another

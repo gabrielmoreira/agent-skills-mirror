@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.4"
+  version: "0.1.5"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -45,4 +45,4 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
 
 ## Reply
 
-The output of `100x finish` is the final message. Put one line above it: "Green light after N rounds." or "Stopped after N rounds, <why>. <the one decision>." Point to `100x-report` for the gallery. No questions.
+The output of `100x finish` is the final message. Put one line above it: "Green light after N rounds." or "Stopped after N rounds, <why>. <the one decision>." Point to `100x-report` for the gallery. The output ends with the closing line, the mode, who worked and a light, and nothing goes after it. No questions.

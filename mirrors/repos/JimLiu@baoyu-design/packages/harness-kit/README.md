@@ -17,7 +17,8 @@ const harness = await createHarness({
   agentName: 'Assistant',
   commands: ['artifact'],
   runtime: { dir: '/path/to/@open-artifact/cli', version: '0.16.1' }, // starts the daemon when none runs
-  // Give a message to a session: 'delivered' | 'resumed' | 'drafted' | 'queued' | 'failed' (the daemon keeps it),
+  // Give a message to a session: 'delivered' | 'resumed' | 'drafted' | 'queued' | 'held' (the daemon keeps it, you start
+  // the turn) | 'failed' (the daemon keeps it),
   // or { status, session }. Only the owner's words (source.from.kind === 'owner') should become a user turn.
   // source.requests[] may carry userText and selectionSnapshot (feature wake.request.parts) for the chat to show.
   wake: async ({ session, text, source }) => ((await myApp.deliver(session, text, source)) ? 'delivered' : 'failed'),
@@ -39,7 +40,9 @@ harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, ar
   kit's own attach after a reconnect, what `wake` did not take goes back to the daemon's inbox (`inbox.return`), so
   the session's next `call()` or wait has it; a daemon without that feature leaves it with the kit, which adds it to
   the session's next `call()`.
-- A `wake` callback that throws or takes longer than `wakeTimeoutMs` (25 s) answers `failed`.
+- A `wake` callback that throws or takes longer than `wakeTimeoutMs` (25 s) answers `failed`. `held` keeps the message
+  in the inbox like `failed` but tells the daemon not to run the profile's nudge, because your app starts the turn; to a
+  daemon without the feature `wake.held` the kit sends `failed`.
 - `caps` in `hello` follow from the callbacks: `wake` only with a `wake` callback, `open` only with an `open` callback
   (`{ embed, origins, remote }` with `embed`). `options.caps` adds `tools`, `library`, `wake.resume`, `wake.mode`.
 - Under `embed.remote: 'ask'` (the default) a remote type's page reaches `open` only after `allowRemote` said yes.

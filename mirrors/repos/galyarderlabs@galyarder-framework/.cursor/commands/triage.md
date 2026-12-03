@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `systematic-debugging` skill: read `skills/systematic-debugging/SKILL.md` and follow it.
+**Note**: Use the `systematic-debugging` skill: read `.agents/skills/systematic-debugging/SKILL.md` and follow it.

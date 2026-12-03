@@ -24,6 +24,10 @@ Every entry here is a bug that shipped. When a hook misbehaves, match the
   ```
   (Shipped in qlmanage-guard 2026-07-21; caught because the test table's block
   rows all read exit 0.)
+  This heredoc assumes the shell can write its temporary files when needed.
+  On a write-denying host, run a standalone Python helper that reads the event
+  from stdin and emit literal warnings with `printf`.
+  See [Pitfall 77](#77-bash-32-drops-hook-warnings-when-it-cannot-create-redirection-temp-files).
 
 ---
 
@@ -236,6 +240,9 @@ Every entry here is a bug that shipped. When a hook misbehaves, match the
   [hook_patterns.md](hook_patterns.md#json-event-contract) and
   [Pattern E](hook_patterns.md#pattern-e--stop-hook-react-to-claudes-own-output)
   for the full working shape.
+  The heredoc still needs any temporary files the shell uses for redirection.
+  On write-denying hosts, use a standalone Python helper and `printf` for
+  literal warnings. See [Pitfall 77](#77-bash-32-drops-hook-warnings-when-it-cannot-create-redirection-temp-files).
 - **Fix — if you're stuck with `-c "…"`:** every literal `"` and `` ` `` in
   the embedded source — code AND comments — must be backslash-escaped
   (`\"`, `` \` ``); for CJK prose comments, prefer corner brackets `「」` or
@@ -1253,6 +1260,9 @@ this list and describe defects you reach by asking a different question):
 - Does an injected message **come out with a passage missing**, stderr showing
   `command not found` and the exit code still 0? → an unquoted heredoc running
   the prose's markdown backticks as commands (#40).
+- Does Bash report **`cannot create temp file for here document`**, or does a hook
+  exit 0 with its warning missing in a read-only sandbox? →
+  [Pitfall 77](#77-bash-32-drops-hook-warnings-when-it-cannot-create-redirection-temp-files).
 - Does a "re-run when this file changes" scheduler **run its expensive check
   once and never again**? → `stat` without `-L` reading the symlink's mtime,
   not the file it points to (#41).
@@ -2209,6 +2219,9 @@ this list and describe defects you reach by asking a different question):
   ```
   An exit-code-only suite is structurally blind here — see the `says` rows in
   `scripts/test_hook.sh`, and the general statement of this gap in #14.
+  Quoted heredocs still require access to any temporary files the shell uses.
+  On write-denying hosts, use `printf` for literal warnings and a standalone
+  Python helper. See [Pitfall 77](#77-bash-32-drops-hook-warnings-when-it-cannot-create-redirection-temp-files).
 
 ---
 
@@ -3061,19 +3074,15 @@ this list and describe defects you reach by asking a different question):
   poisons everything after it; the error then surfaces at EOF or at a random
   later line. The same bytes at top level parse fine — identical body outside
   `$( )`, different verdict — which sends you hunting in the wrong place. The
-  fix is structural, not quote-whack-a-mole: **hoist the heredoc out of the
-  command substitution.** Read the program into a variable at top level (top-level
-  quoted heredocs are immune — verified against the failing bytes), then execute
-  it *through the environment*, not the command line:
+  fix on a host that supports heredoc redirection is to **hoist the heredoc out
+  of the command substitution.** Read the program into a variable at top level,
+  where the failing body parses, and pass it to Python:
   `IFS= read -rd '' PROG <<'EOF' … EOF || true`, then
-  `PROG="$PROG" python3 -c 'import os;exec(os.environ["PROG"])'` — env values are
-  never re-parsed by the shell, so `$`, backticks, and backslashes pass through
-  byte-exact. Do **not** reach for `python3 -c "$PROG"`: inside double quotes the
-  program text is re-expanded — a regex like `$((…))` in a comment becomes
-  arithmetic expansion and `$(…)` becomes command substitution, the same bug
-  class in a new costume (and a cousin of #9). Do not "fix" it by rebalancing
-  quotes in the comments either — the next comment re-breaks it; the hoisted
-  form makes the body permanently inert to the shell parser.
+  `PROG="$PROG" python3 -c 'import os;exec(os.environ["PROG"])'`.
+  `python3 -c "$PROG"` also passes the variable's contents literally, including
+  any `$()` or backticks. If the shell cannot write the temporary files the
+  heredoc needs, run a standalone Python helper and use `printf` for literal
+  warnings. See [Pitfall 77](#77-bash-32-drops-hook-warnings-when-it-cannot-create-redirection-temp-files).
 - **Real case (2026-10-03/04, a 61-hook guard fleet):** a routine commit edited
   four hook files whose Python bodies lived in `$(python3 - <<'EOF' …)` blocks.
   Comment edits left a stray backtick in one body and an escaped `\"` in another;
@@ -3673,3 +3682,73 @@ action, and a nonblocking fault must not be reported as a healthy no-match.
   `agy -p` process and read its transcript to verify the reminder, that the
   continuation stops after one attempt, and that the command reaches a terminal
   response. If model quota prevents a response, report the live check as blocked.
+
+## 76. An output-shape whitelist is only as safe as the complete runtime pipeline
+
+- **Failure:** a guard exempts a command because its regex appears to emit only
+  names, while the executable pipeline can still emit source values. In the
+  2026-12-02 sensitive-config repair, `rg -o '^[A-Z_0-9]+(?==)' -P .env` looked
+  name-only, but `RIPGREP_CONFIG_PATH` could inject `--json` and make the first
+  stage print a complete `NAME=value` line. Adding `--no-config` only to that
+  stage was still insufficient: a second `rg` in the pipeline inherited its own
+  injected `--regexp` and file operands, bypassed stdin, and read the source
+  directly. A `.env*` basename also did not prove a regular file—an
+  `.env`-named directory was searched recursively. These are runtime properties
+  of the whole command, not properties of the visible regex.
+- **Fix:** define the protected output first: no raw source value may appear on
+  stdout **or stderr** under any accepted shape. Prefer a structured,
+  condition-only probe that reads keys or explicitly selected fields and has a
+  fixed result/error schema; keep raw readers and fragile name-extraction
+  pipelines blocked. If a pipeline exemption is unavoidable, validate every
+  stage with the actual executables, implicit configuration, operand types and
+  both output streams. Include environment-injected options, downstream stages,
+  directory recursion, multiline values and diagnostics that can echo a regex
+  from a protected pattern file. When that proof is unavailable or a new stage
+  changes the shape, remove the exemption rather than adding another narrow
+  bypass. A blocked legitimate query must name the safe alternative.
+- **Bidirectional calibration:** use synthetic canaries only. The healthy control
+  must return the expected names and no value. Dangerous controls must cover
+  injected configuration in the first and a later pipeline stage, a directory
+  operand, a value containing newlines, and stderr from a malformed protected
+  pattern. Require the canary value to be absent from both streams and the raw
+  command to be refused; separately exercise the safe probe's success and error
+  paths. A green regex unit test or a clean `--no-config` invocation on one stage
+  does not establish pipeline safety. See also #35 for pipeline status and #63
+  for testing the actual allowed/degraded paths.
+
+## 77. Bash 3.2 drops hook warnings when it cannot create redirection temp files
+
+- **Symptom:** a warning disappears in a read-only sandbox such as macOS
+  Seatbelt. Bash reports a redirection error on stderr, and a script without
+  `-e` can continue to `exit 0` with no warning output. With `-e`, an unguarded
+  failure exits early.
+- **Cause:** stock macOS `/bin/bash` (3.2.57) uses `sh-thd-*` files in a
+  system temporary directory such as `/tmp` for both `<<'EOF'` and `<<<`.
+  These redirections can fail even with a writable `$TMPDIR` when the
+  sandbox blocks the system temporary directory.
+- **Fix:** emit safety-critical messages with `printf` and pass data to child
+  programs via arguments or environment variables. Add a regression test
+  using `/bin/bash` in a write-denying sandbox with `$TMPDIR` unavailable.
+  Block the system temporary directory and assert the exact warning output
+  and intended exit status.
+
+## 78. A consolidated dispatcher hides the hook target from top-level settings
+
+- **Failure:** the host registers `policy-dispatcher.py` in `settings.json` or
+  `~/.codex/hooks.json`. Searching those files for `hook-script.py` returns zero
+  hits even when the dispatcher invokes it. An updated source checkout and a
+  symlink pointing to it can both look correct while the dispatcher still runs
+  a versioned plugin cache copy.
+- **Fix:** start with the effective hook entry for the active profile, event
+  and matcher. Read the registered dispatcher and the state or snapshot
+  manifest it actually consumes. Follow its selection and resolve any symlinks
+  to identify the exact invoked target, whether it is a source checkout or a
+  versioned cache copy. Compare that file's bytes or SHA-256 digest with the
+  intended update. Open the configuration, dispatcher and manifest by path.
+  Avoid recursive scans of home directories, plugin caches or archive stores.
+- **Bidirectional calibration:** replay a realistic matching payload and a
+  healthy non-matching payload through the registered dispatcher with its
+  resolved target. Check the expected block or advisory on the matching case
+  and the expected pass or silence on the control. Before claiming live
+  deployment, observe the host use that entry on a matching event in a fresh
+  native session.

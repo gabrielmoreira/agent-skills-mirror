@@ -147,7 +147,6 @@ Mirror of `daymade/claude-code-skills` — 26 default patterns, 150 followed pat
 - `github-review-pr/references/behavioral-impact-review.md`
 - `daymade-skill/skill-creator/references/release-readiness.md`
 - `references/git-publication-transport.md`
-- `daymade-skill/skill-creator/references/sanitization_checklist.md`
 - `kimi-use/references/kimi-cu-desktop-automation.md`
 - `kimi-use/references/driving-kimi-app.md`
 - `youtube-downloader/references/internal-sop.md`
@@ -166,6 +165,7 @@ Mirror of `daymade/claude-code-skills` — 26 default patterns, 150 followed pat
 - `README.md`
 - `README.zh-CN.md`
 - `CHANGELOG.md`
+- `daymade-skill/skill-creator/references/sanitization_checklist.md`
 - `references/bounded-io.md`
 - `daymade-skill/skill-creator/references/skill-development-methodology.md`
 - `agent-message/references/local-coordination.md`

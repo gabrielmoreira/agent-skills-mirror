@@ -1,6 +1,6 @@
 ---
 name: kortix-evals
-description: "Eval-driven development for agents: write tasks with a verifier that scores them, run an agent on them, read the score, change the agent, run again, and keep only changes that score better. Tasks use the Harbor format (instruction.md, task.toml, tests/test.sh writes the reward), suites live under `evals:` in kortix.yaml, `kortix evals` runs and compares them, and `kortix evals judge` scores open-ended work with a model. Load before you build or change an agent, its prompt, skills, tools or model; when someone asks whether an agent got better or worse; when asked to benchmark, eval, evalmaxx or benchmaxx; to run Terminal-Bench or another Harbor dataset; or to write an eval task or a grader."
+description: "Load before changing agents, prompts, skills, tools, or models, or to write graders, run Harbor tasks, benchmark, and compare scores."
 metadata:
   kortix-feature-flag: evals
 ---
@@ -35,51 +35,23 @@ same table `kortix evals compare` prints.
 </overview>
 
 <loop>
-The eval loop. Follow it for any change to an agent.
+1. Write 5–20 tasks covering real uses, failures and hard cases; add one per
+   bug. Verify end state, not claimed success. Push tasks and measure before
+   merging with `run --path <dir> --ref <branch> --agent <name>`.
+2. Prove tasks: `run <suite> --agent oracle --agent nop --wait` must score
+   oracle 1, nop 0 on every task. Otherwise fix the task.
+3. Baseline: `run <suite> --attempts 3 --wait`; retain its job id.
+4. Inspect failures with `show <job>` and `trial <job> <trial> --file
+   verifier/test-stdout.txt`. `agent/session-log.json` (under `steps/<step>/agent/`
+   for multi-step tasks) preserves actions after workspace teardown.
+5. Change one prompt, skill, tool or model, rerun unchanged tasks with 3+
+   attempts, then `compare <baseline> <candidate>` task by task.
+6. Keep only a higher pass@1 with no task regression. Commit suite, job ids
+   and before/after score; land through `kortix-system`'s CR procedure.
 
-1. **Write the tasks.** Each task is one thing the agent must do, with a
-   verifier that checks the end state, not the transcript wording. Start
-   with 5 to 20 tasks that cover the real uses, the hard cases and the ways
-   the agent fails today. Add a task for every bug you fix.
-   Tasks you just wrote run from your session branch: commit, `git push`,
-   then run with `--ref <branch>` (and `--path <dir>` before the suite is in
-   kortix.yaml). Do not merge first to measure: merging changes the
-   workspace for everyone, so offer it after the baseline, when the person
-   wants the tasks kept.
-   ```bash
-   kortix evals run --path evals/refunds --agent support-replies --ref "$(git rev-parse --abbrev-ref HEAD)" --wait
-   ```
-2. **Prove each task.** Run `oracle` (it runs `solution/solve.sh`) and `nop`
-   (it does nothing). Every task must score 1 with oracle and 0 with nop.
-   A task that passes with nop is broken: its verifier checks nothing.
-   ```bash
-   kortix evals run smoke --agent oracle --agent nop --wait
-   ```
-3. **Baseline.** Run the agent as it is, with 3 attempts or more: one
-   attempt hides luck. Note the job id.
-   ```bash
-   kortix evals run <suite> --attempts 3 --wait
-   ```
-4. **Read the failures.** `kortix evals show <job>` lists every trial.
-   `kortix evals trial <job> <trial> --file verifier/test-stdout.txt` shows
-   why a trial failed; `--file agent/session-log.json` (`steps/<step>/agent/` for a multi-step task) holds what the agent did, also after a fresh workspace is gone. Find
-   the cause, not the symptom.
-5. **Change one thing.** The prompt, a skill, a tool, the model. One change
-   per run, or you cannot tell which change moved the score.
-6. **Run again and compare, task by task.**
-   ```bash
-   kortix evals run <suite> --attempts 3 --wait
-   kortix evals compare <baseline_job> <new_job>
-   ```
-   Keep the change only when pass@1 rises and no task got worse. A task that
-   got worse is a regression even when the total rose.
-7. **Commit the change with its score** in the commit message: the suite,
-   both job ids, pass@1 before and after.
-
-Do not tune the agent to the tasks' wording, and never read `tests/` into
-the agent's prompt or skills: that raises the score and not the agent.
-Keep a few tasks out of the loop (a second suite) and check them at the
-end; a change that helps only the tasks you looked at is overfitting.
+Never leak tests into the agent's prompt/skills or tune to task wording.
+Keep held-out tasks for the final check. Setup/model outages are errors, not
+behavioral scores; do not call an unmeasured change better.
 </loop>
 
 <tasks>
@@ -131,8 +103,12 @@ Kortix runs these Harbor task features as Harbor does:
   sandbox that gets only the artifacts, never the agent's filesystem.
 - `.harborignore` in `tests/` and `solution/`.
 
-Kortix does not run yet, and says why instead of running it: multi-step tasks
-(`[[steps]]`), docker-compose environments, a restricted network
+Multi-step tasks use `[[steps]]`, continuing the same session; each step has
+its own instruction, setup, verifier and solution. Use `[metadata.kortix]
+workspace = "fresh"` for workspace-state tests. Fresh trials get isolated
+accounts/projects; provider credentials are not automatically copied.
+
+Unsupported tasks fail with a reason: docker-compose environments, a restricted network
 (`network_mode = "no-network"`/`allowlist`, `allow_internet = false`: Kortix
 cannot enforce it, so the score would not be comparable), `mcp_servers`,
 Windows, GPUs. `kortix evals tasks <suite>` names each unsupported task and why.
@@ -180,12 +156,9 @@ Pin the judge model (`--model <id>`, or `KORTIX_EVAL_JUDGE_MODEL` in
 `[verifier.env]`): scores from two judge models do not compare. Judge one
 property per criterion, say what earns 1.0, and run 3 attempts or more.
 
-Every trial of a job runs in the same workspace. A check of workspace state
-(triggers, invites, connectors, members) sees what other trials did, before and
-during this one. Check what this trial's session did instead:
-`kortix sessions log "$KORTIX_SESSION_ID" --json`, and read only the inputs of
-its tool calls, never their output (help text names commands too). Remove what
-a trial created in the verifier, after grading.
+Workspace-state graders must isolate trials (`workspace = "fresh"`) or check
+only this session's changes. Session-log checks read tool inputs, not outputs
+that may quote help. Clean up created state after grading.
 
 Never write a 0 when the judge fails (`|| echo '{"accurate": 0}' > …`). A
 missing CLI or a model outage then reads as a worse agent. Let the verifier
@@ -253,7 +226,7 @@ its content hash, so a re-run runs the same tasks.
   counts 0 for it.
 - pass@k is Harbor's unbiased estimate, `1 − C(n−c, k) / C(n, k)` per task
   (n attempts, c passed), averaged over tasks. It exists only when every
-  reward is one key of 0 or 1; a graded task reports its mean instead.
+  reward value is 0 or 1 (all keys must pass); a graded task reports its mean instead.
   Report pass@1; pass@3 shows what more attempts would buy.
 - Each score carries a 95% interval (`± x`). Two scores whose intervals
   overlap are not a clear change: add tasks or attempts before you call it.

@@ -1,27 +1,18 @@
 ---
 name: kortix-user-memory
-description: "Per-user memory in the user's own Drive folder: `/drives/me/Memory`. Who this user is, how they like to work, what they corrected, what they are working on — kept across every session they start, private to them. Load at the start of a task for a person, when the user says remember / forget / you should know, when they correct how you work, or when you learn a durable fact about them."
+description: "Load for a person’s durable preferences, corrections, context, or requests to remember or forget."
 ---
 
 <skill name="kortix-user-memory">
 
 <overview>
-Each person in a Kortix workspace has their own folder in Drive,
-`Users/<name>`, mounted in their sessions at `/drives/me` (and
-`~/Desktop`). Kortix creates `/drives/me/Memory` in it. That folder is this
-user's memory: what you keep about THIS person, read back in every session
-they start.
+Personal memory is Markdown in the user's Drive Memory folder, editable by
+that user in Drive → My files → Memory. Load `kortix-drives` first: it owns
+folder discovery, access, memory routing and conflicts. This skill owns the
+personal-memory rubric and remember/forget protocol, not shared workspace memory.
 
-- It is private to the user until they share their folder.
-- It syncs with the Kortix web app (Drive → My files → Memory) within
-  seconds. The user can read, edit and delete every file there.
-- It is plain markdown. Use the file tools (`read`, `write`, `edit`, `bash`).
-- `Memory/mykortix/` in it is My Kortix's: one page per fact that My
-  Kortix keeps with its `kortix_memory` tool. Read it if it helps; leave
-  its files to My Kortix and the user.
-
-User memory is not workspace or team memory. Where every other fact goes is
-the one table in the `kortix-drives` skill (`<memory>`).
+`Memory/mykortix/` belongs to My Kortix and the user: read when useful,
+but leave its files to them.
 </overview>
 
 <protocol>
@@ -38,35 +29,15 @@ the one table in the `kortix-drives` skill (`<memory>`).
 5. **Forget on request.** "Forget X" deletes the entry and its index line.
    Never keep a copy elsewhere.
 
-`/drives/me` is the folder of the session's owner. In a session several
-people use (a shared session, a channel thread), keep only the owner's facts
-there. In a private channel's thread `/drives/me` is read-only: save nothing
-there, and keep what you learn in the channel's memory (the
-`kortix-channel-memory` skill). When `/drives/me` is absent (Volumes off for the workspace, or no
-personal folder in `/drives/README.md`), there is no user memory: do not
-write one anywhere else, and tell the user if they asked you to remember
-something.
+Apply the owner's identity and private-channel restrictions from `kortix-drives`.
+No writable personal mount means no personal-memory write: never substitute repo
+or another folder, and tell the user if they asked you to remember something.
 </protocol>
 
 <layout>
-```
-/drives/me/Memory/
-├── MEMORY.md        Index. Read first. One line per file.
-├── profile.md       Role, team, expertise, time zone, languages.
-├── preferences.md   Tone, formats, tools, defaults they want.
-├── feedback.md      Corrections and confirmed approaches, each with the why.
-└── work.md          Ongoing work, goals, deadlines (absolute dates).
-```
-
-Create a file the first time it has content, not before. Add a new
-kebab-case file when one topic outgrows its file. Keep `MEMORY.md` in sync,
-one line per file:
-
-```
-- [preferences.md](preferences.md) — short answers, tables over prose, EU date format
-```
-
-Create the folder if it is missing: `mkdir -p /drives/me/Memory`.
+Use the topic-file format and index rules in `kortix-drives` → `<memory>`.
+Suggested topics: profile, preferences, feedback and work. Create only files
+with content, inside the writable personal folder; never create a missing mount.
 </layout>
 
 <rubric>
@@ -104,16 +75,11 @@ Create the folder if it is missing: `mkdir -p /drives/me/Memory`.
 </rubric>
 
 <gotchas>
-- **Two sessions, one file.** The user may run several sessions at once.
-  Read the file just before you edit it, and change only your lines. A
-  clash leaves a `(conflict ...)` copy beside the file (the `kortix-drives`
-  skill): tell the user, do not delete it.
-- **The user's edits win.** A file the user changed in the web app is the
-  truth. Do not restore what they removed.
-- **Shared folder = shared memory.** A user who shares their folder in
-  Drive shares `Memory/` with it. Keep it to work facts.
-- **Small files.** The index stays under ~40 lines and each file under ~200.
-  Split or prune before that.
+- Follow `kortix-drives` for concurrent edits and conflict copies; never delete
+  a conflict copy without the user's request.
+- The user's edits win. Never restore facts they removed.
+- Sharing the personal folder shares its memory too; keep it to work facts.
+- Keep the index under about 40 lines and topic files under about 200.
 </gotchas>
 
 </skill>

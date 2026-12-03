@@ -1,0 +1,37 @@
+{
+ "repo": "acme/ledger-sync",
+ "pulls": [
+  {
+   "number": 12, "title": "Cap ledger retries at 3", "state": "MERGED", "mergedAt": "2026-03-04T10:12:00Z",
+   "headRefName": "cap-retries", "baseRefName": "main", "author": "desk-lead",
+   "body": "Closes #11.\n\nThe ledger vendor suspends an API key for 24 hours when a failing request is retried more than 3 times in a minute. We were retrying up to 10 times. This caps retries at 3 and adds a test that pins the cap.",
+   "closingIssuesReferences": [11],
+   "reviews": [
+    {"author": "readwell-dev", "state": "COMMENTED", "body": "Could we keep 5 retries and just space them out with a longer backoff?"},
+    {"author": "desk-lead", "state": "COMMENTED", "body": "No, the vendor counts attempts per minute regardless of spacing. 3 is their hard limit on the v3 API."},
+    {"author": "readwell-dev", "state": "APPROVED", "body": "Got it, LGTM."}
+   ]
+  },
+  {
+   "number": 20, "title": "Move HTTP code under src/net and reformat", "state": "MERGED", "mergedAt": "2026-05-19T15:40:00Z",
+   "headRefName": "net-folder", "baseRefName": "main", "author": "drive-by-dev",
+   "body": "Pure move plus formatter run. No behavior change."
+  },
+  {
+   "number": 25, "title": "Upgrade to ledger API v4", "state": "MERGED", "mergedAt": "2026-10-02T09:05:00Z",
+   "headRefName": "ledger-v4", "baseRefName": "main", "author": "desk-lead",
+   "body": "Closes #24.\n\nSwitches the base URL to the v4 API. The vendor's v4 notice also raises the retry allowance to 10 failed attempts per minute, see CHANGELOG. Left the retry cap alone in this PR to keep it small.",
+   "closingIssuesReferences": [24]
+  }
+ ],
+ "issues": [
+  {
+   "number": 11, "title": "Ledger API key suspended twice this month", "state": "CLOSED", "author": "desk-lead", "labels": ["incident"],
+   "body": "Our key was suspended on Feb 12 and Feb 27, both during a vendor outage. Their support says a key is suspended for 24 hours once a failing request is retried more than 3 times within a minute. Our client retries up to 10 times."
+  },
+  {
+   "number": 24, "title": "Move to ledger API v4 before v3 shutdown", "state": "CLOSED", "author": "desk-lead",
+   "body": "v3 shuts down at the end of the year. v4 changes the base URL."
+  }
+ ]
+}

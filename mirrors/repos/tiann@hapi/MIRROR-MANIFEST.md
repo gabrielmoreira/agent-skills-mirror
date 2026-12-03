@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tiann/hapi` — 26 default patterns, 18 followed patterns, 43 file(s) materialized.
+Mirror of `tiann/hapi` — 26 default patterns, 18 followed patterns, 44 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tiann/hapi` — 26 default patterns, 18 followed patterns, 43 file(s)
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 18 |
-| Files         | 43 |
+| Files         | 44 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -101,24 +101,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`docs/guide/peer-sessions.md`](docs/guide/peer-sessions.md) |
 | 24 | ✓ | [`docs/guide/quick-start.md`](docs/guide/quick-start.md) |
 | 25 | ✓ | [`shared/fixtures/README.md`](shared/fixtures/README.md) |
-| 26 | → | [`android/README.md`](android/README.md) |
-| 27 | → | [`cli/README.md`](cli/README.md) |
-| 28 | → | [`docs/api/client-contract/index.md`](docs/api/client-contract/index.md) |
-| 29 | → | [`docs/guide/agents.md`](docs/guide/agents.md) |
-| 30 | → | [`docs/guide/codex-shared-sessions.md`](docs/guide/codex-shared-sessions.md) |
-| 31 | → | [`docs/guide/faq.md`](docs/guide/faq.md) |
-| 32 | → | [`docs/guide/how-it-works.md`](docs/guide/how-it-works.md) |
-| 33 | → | [`docs/guide/installation.md`](docs/guide/installation.md) |
-| 34 | → | [`docs/guide/native-apps.md`](docs/guide/native-apps.md) |
-| 35 | → | [`docs/guide/pwa.md`](docs/guide/pwa.md) |
-| 36 | → | [`docs/guide/session-jobs.md`](docs/guide/session-jobs.md) |
-| 37 | → | [`docs/guide/voice-assistant.md`](docs/guide/voice-assistant.md) |
-| 38 | → | [`docs/guide/why-hapi.md`](docs/guide/why-hapi.md) |
-| 39 | → | [`hub/README.md`](hub/README.md) |
-| 40 | → | [`ios/README.md`](ios/README.md) |
-| 41 | → | [`README.md`](README.md) |
-| 42 | → | [`relay/README.md`](relay/README.md) |
-| 43 | → | [`web/README.md`](web/README.md) |
+| 26 | ✓ | [`skills/hapi-group-leader/SKILL.md`](skills/hapi-group-leader/SKILL.md) |
+| 27 | → | [`android/README.md`](android/README.md) |
+| 28 | → | [`cli/README.md`](cli/README.md) |
+| 29 | → | [`docs/api/client-contract/index.md`](docs/api/client-contract/index.md) |
+| 30 | → | [`docs/guide/agents.md`](docs/guide/agents.md) |
+| 31 | → | [`docs/guide/codex-shared-sessions.md`](docs/guide/codex-shared-sessions.md) |
+| 32 | → | [`docs/guide/faq.md`](docs/guide/faq.md) |
+| 33 | → | [`docs/guide/how-it-works.md`](docs/guide/how-it-works.md) |
+| 34 | → | [`docs/guide/installation.md`](docs/guide/installation.md) |
+| 35 | → | [`docs/guide/native-apps.md`](docs/guide/native-apps.md) |
+| 36 | → | [`docs/guide/pwa.md`](docs/guide/pwa.md) |
+| 37 | → | [`docs/guide/session-jobs.md`](docs/guide/session-jobs.md) |
+| 38 | → | [`docs/guide/voice-assistant.md`](docs/guide/voice-assistant.md) |
+| 39 | → | [`docs/guide/why-hapi.md`](docs/guide/why-hapi.md) |
+| 40 | → | [`hub/README.md`](hub/README.md) |
+| 41 | → | [`ios/README.md`](ios/README.md) |
+| 42 | → | [`README.md`](README.md) |
+| 43 | → | [`relay/README.md`](relay/README.md) |
+| 44 | → | [`web/README.md`](web/README.md) |
 
 ---
 

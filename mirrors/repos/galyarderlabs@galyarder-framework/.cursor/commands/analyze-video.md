@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `video-analyst` agent (read `agents/video-analyst/SOUL.md`). This analyzes an existing video; /video produces one.
+**Note**: Act as the `video-analyst` agent (read `.agents/agents/video-analyst/SOUL.md`). This analyzes an existing video; /video produces one.

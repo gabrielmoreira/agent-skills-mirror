@@ -6,21 +6,25 @@ folders of files that open in one local page where you view, edit and comment: `
 
 ## Install
 
-Download `open-artifact-plugins.zip` from [GitHub Releases](https://github.com/JimLiu/open-artifact/releases),
-extract it and install the `antigravity/` folder.
+Install directly from the [prebuilt Antigravity plugin repository](https://github.com/JimLiu/open-artifact-agy) with `agy`:
 
 ```bash
-agy plugin install "/path/to/open-artifact-plugins/antigravity"
+agy plugin install https://github.com/JimLiu/open-artifact-agy
 ```
 
-For a manual install, copy that folder to `~/.gemini/config/plugins/open-artifact/`. Restart Antigravity to load
-the MCP server. Antigravity asks you to allow each Open Artifact tool call until you choose to always allow it.
+If you prefer an offline ZIP or do not have the `agy` CLI, download `open-artifact-plugins.zip` from
+[GitHub Releases](https://github.com/JimLiu/open-artifact/releases), extract it, and either install the `antigravity/`
+folder with `agy plugin install "/path/to/open-artifact-plugins/antigravity"` or copy it to
+`~/.gemini/config/plugins/open-artifact/`.
+
+Restart Antigravity to load the MCP server. Antigravity asks you to allow each Open Artifact tool call until you choose
+to always allow it.
 
 ## Upgrade
 
-Install the `antigravity/` folder from the new ZIP with the same command. For a manual install, replace the entire
-`~/.gemini/config/plugins/open-artifact/` folder, retaining the installed folder name `open-artifact`. Restart
-Antigravity and start a new conversation.
+Re-run the same `agy plugin install https://github.com/JimLiu/open-artifact-agy` command. For a manual install, replace
+the entire `~/.gemini/config/plugins/open-artifact/` folder with the new `antigravity/` folder from the release ZIP,
+retaining the installed folder name `open-artifact`. Restart Antigravity and start a new conversation.
 
 ## Where artifacts go
 

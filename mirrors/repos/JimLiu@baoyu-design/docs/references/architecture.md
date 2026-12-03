@@ -5,7 +5,7 @@ Load this reference when working across packages, daemon/Shell communication, MC
 ## High-level data flow
 
 ```text
-Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, ZCode, DSH, Pi, OMP, ChatGPT, or CLI)
+Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, ZCode, DSH, Pi, OMP, ChatGPT, or CLI; Orca's plugin for the agents in its terminals)
    │  MCP tools (Artifact, ArtifactData, ArtifactComments, ShowArtifact) or CLI
    ▼
 packages/daemon (local open-artifact daemon, one per machine)
@@ -69,7 +69,7 @@ packages/daemon (local open-artifact daemon, one per machine)
 | `packages/host` | Node.js self-hosted site server (`packages/host/README.md`). |
 | `packages/host-cloudflare` | Cloudflare Workers + D1 + Durable Objects site (`deploy/cloudflare/README.md`). |
 | `packages/host-plugin` | Plugin contract for custom auth, permissions, policy rules, webhooks, and invite emails (`packages/host-plugin/README.md`). |
-| `plugins/` | Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill). See `plugins/README.md`. |
+| `plugins/` | Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. See `examples/README.md`. |
 
 ### Desktop app
@@ -261,10 +261,10 @@ in a tabbed stage and plays the replay of the one on show. See `website/README.m
 - **Tools** (defined in `packages/protocol/src/tools.ts`, implemented in `packages/daemon/src/tools.ts`):
   - `Artifact`: `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `delete`, `share`.
   - `ArtifactData`: `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`.
-  - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`.
+  - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID.
   - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifact**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifact/home/library/`, `LIBRARY_PATH`; the home page `/` when a build has none), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@open-artifact/library-page` over the daemon's same-origin Library API, speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id, frames that artifact's Shell, and shows a **Library** button back. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
 - **CLI parity**: `skills/open-artifact/scripts/open-artifact.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifact --version` / `-v` prints the runtime's version.
-- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox, delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifact watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifact watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
 
 - **What the person typed and selected** (`wake.request.parts`; `normalizeUserText`, `normalizeSelectionSnapshot` and
   `withRequestParts` in `packages/protocol/src/wake.ts`): an editor's `agent.send` may add `userText` (its words) and
@@ -279,7 +279,8 @@ in a tabbed stage and plays the replay of the one on show. See `website/README.m
   `packages/docs-editor/src/comments/send-parts.ts`), `DbHost.sendThread` keeps the words only when `threadUserText`
   finds them in the thread's newest message (the sender's, perhaps after an `@agent` mention), and
   `threadRequestText` then starts the request's `text` with them. The page's broker (`packages/runtime/src/broker.ts`)
-  passes both on to the Shell, which hands them to the type server as they are.
+  passes both on to the Shell, which hands them to the type server as they are. Docs addresses a checked reply
+  to the agent before saving it, so the live send and offline replay both use this path.
 - **Agent apps as model sources** (`packages/daemon/src/models/harness-sources.ts`): `HarnessSources` lists each app
   once (`harness:<name>`), by the best way it has now: `adapter` (a hub connection that declared `caps.sample`; its
   rounds go through `HarnessHub.sampleRound`, `sample.create` with `SAMPLE_ROUND_TIMEOUT_MS`, `sample.cancel` on

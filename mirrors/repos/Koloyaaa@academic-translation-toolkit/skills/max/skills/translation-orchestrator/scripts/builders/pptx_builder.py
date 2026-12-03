@@ -35,6 +35,8 @@ BODY_FONT_SIZE = 20
 MAX_BODY_LINES = 12
 MAX_BODY_ITEMS = 5
 MAX_TEXT_CHARS = 340
+MAX_BULLET_LEVEL = 5
+BULLET_LEVEL_INDENT = 0.3
 
 
 @dataclass
@@ -127,7 +129,7 @@ class _MarkdownBlockParser(HTMLParser):
                 if is_ordered:
                     marker = f"{next_number}. "
                     self._list_stack[-1] = (True, next_number + 1)
-            self._start_text("bullet", ordered=ordered, marker=marker)
+            self._start_text("bullet", self._li_depth - 1, ordered=ordered, marker=marker)
         elif tag == "p":
             if self._kind != "bullet":
                 self._flush_text()
@@ -143,8 +145,21 @@ class _MarkdownBlockParser(HTMLParser):
         elif tag in {"th", "td"} and self._row is not None:
             self._cell = []
         elif tag == "img":
+            resume_kind = self._kind
+            resume_level = self._level
+            resume_ordered = self._ordered
+            resume_marker = self._marker
+            buffered_text = "".join(self._buffer)
+            has_prior_text = bool(buffered_text if resume_kind == "code" else self._clean(buffered_text))
             self._flush_text()
             self.blocks.append(Block(kind="image", src=(attrs_map.get("src") or "").strip(), alt=(attrs_map.get("alt") or "").strip()))
+            if resume_kind is not None:
+                self._start_text(
+                    resume_kind,
+                    resume_level,
+                    resume_ordered,
+                    marker=resume_marker if not has_prior_text else "",
+                )
         elif tag == "a":
             self._link_stack.append((attrs_map.get("href") or "").strip())
         elif tag == "br" and self._kind is not None:
@@ -220,6 +235,48 @@ def _estimated_lines(text: str, width_inches: float = 11.7, font_size: int = BOD
     capacity = max(15.0, width_inches * 72 / (font_size * 1.12))
     explicit_lines = text.splitlines() or [text]
     return max(1, sum(max(1, math.ceil(_display_width(line) / capacity)) for line in explicit_lines))
+
+
+def _block_text_layout(kind: str, level: int = 0) -> tuple[float, int]:
+    if kind == "source":
+        return 11.9, 12
+    if kind == "code":
+        return 11.7, 16
+    if kind == "completion":
+        return 11.45, 18
+    if kind == "bullet":
+        indent = min(max(level, 0), MAX_BULLET_LEVEL) * BULLET_LEVEL_INDENT
+        return 11.45 - indent, BODY_FONT_SIZE
+    return 11.85, BODY_FONT_SIZE
+
+
+def _split_text_for_layout(text: str, width_inches: float, font_size: int) -> list[str]:
+    """Split text at line boundaries so no body item exceeds its line budget."""
+    chunks: list[str] = []
+    current = ""
+
+    def fitting_parts(part: str) -> list[str]:
+        if _estimated_lines(part, width_inches, font_size) <= MAX_BODY_LINES:
+            return [part]
+        smaller_limit = max(1, len(part) // 2)
+        smaller_parts = _split_long_text(part, smaller_limit)
+        if smaller_parts == [part]:
+            raise RuntimeError("Unable to paginate a text block within the slide line budget")
+        return [piece for smaller in smaller_parts for piece in fitting_parts(smaller)]
+
+    for line in text.splitlines(keepends=True) or [text]:
+        for part in _split_long_text(line):
+            for fitting in fitting_parts(part):
+                if current and _estimated_lines(current + fitting, width_inches, font_size) > MAX_BODY_LINES:
+                    chunks.append(current)
+                    current = ""
+                current += fitting
+
+    if current or not chunks:
+        chunks.append(current)
+    if "".join(chunks) != text:
+        raise RuntimeError("Text pagination changed source characters")
+    return chunks
 
 
 def _split_long_text(text: str, limit: int = MAX_TEXT_CHARS) -> list[str]:
@@ -336,7 +393,8 @@ def _add_text_item(slide, block: Block, top: float) -> float:
         left, width, font_size, color, alignment = 0.92, 11.45, 18, INK, PP_ALIGN.LEFT
         prefix = ""
     elif block.kind == "bullet":
-        left, width, font_size, color, alignment = 1.08, 11.45, BODY_FONT_SIZE, INK, PP_ALIGN.LEFT
+        indent = min(max(block.level, 0), MAX_BULLET_LEVEL) * BULLET_LEVEL_INDENT
+        left, width, font_size, color, alignment = 1.08 + indent, 11.45 - indent, BODY_FONT_SIZE, INK, PP_ALIGN.LEFT
         prefix = block.marker if block.ordered else ""
     else:
         left, width, font_size, color, alignment = 0.78, 11.85, BODY_FONT_SIZE, INK, PP_ALIGN.LEFT
@@ -366,7 +424,7 @@ def _add_text_item(slide, block: Block, top: float) -> float:
             line.fill.fore_color.rgb = RGBColor(190, 199, 207)
             line.line.fill.background()
     elif block.kind == "bullet" and not block.ordered:
-        dot = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.82), Inches(top + 0.14), Inches(0.11), Inches(0.11))
+        dot = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(left - 0.26), Inches(top + 0.14), Inches(0.11), Inches(0.11))
         dot.fill.solid()
         dot.fill.fore_color.rgb = TEAL
         dot.line.fill.background()
@@ -643,19 +701,11 @@ def build_pptx(markdown_text: str, output_path: str | Path, asset_root: str | Pa
             continuation += 1
             heading_pending = False
             continue
-        chunks = _split_long_text(block.text)
+        width, font_size = _block_text_layout(block.kind, block.level)
+        chunks = _split_text_for_layout(block.text, width, font_size)
         for chunk_index, chunk in enumerate(chunks):
-            piece = Block(kind=block.kind, text=chunk, ordered=block.ordered, marker=block.marker if chunk_index == 0 else "")
-            if piece.kind == "completion":
-                lines = _estimated_lines(chunk, 11.45, 18)
-            elif piece.kind == "bullet":
-                lines = _estimated_lines(chunk, 11.45, BODY_FONT_SIZE)
-            elif piece.kind == "source":
-                lines = _estimated_lines(chunk, 11.9, 12)
-            elif piece.kind == "code":
-                lines = _estimated_lines(chunk, 11.7, 16)
-            else:
-                lines = _estimated_lines(chunk, 11.85, BODY_FONT_SIZE)
+            piece = Block(kind=block.kind, text=chunk, level=block.level, ordered=block.ordered, marker=block.marker if chunk_index == 0 else "")
+            lines = _estimated_lines(chunk, width, font_size)
             item_limit_reached = len(group) >= MAX_BODY_ITEMS and piece.kind != "source"
             if group and (item_limit_reached or group_lines + lines > MAX_BODY_LINES):
                 flush_group()

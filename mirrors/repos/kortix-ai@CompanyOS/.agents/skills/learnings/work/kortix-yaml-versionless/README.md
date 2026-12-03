@@ -13,7 +13,7 @@ Validation says, per line, what is supported and what to change.
 
 ## 2026-10-30, later: older formats still work (supersedes the hard cut's "Old files" row)
 
-A census of dev (1,527 projects, read-only, counts only) before the merge:
+A census of dev (read-only, counts only) before the merge:
 675 on `kortix_version: 2`, 91 with only a `kortix.toml`, 715 with no
 manifest, 46 on the v3 shape. 188 of the 766 legacy projects belong to real
 accounts and 24 were active in the last 30 days. Prod received the v3 starter

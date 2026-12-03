@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.4"
+  version: "0.1.5"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -48,7 +48,7 @@ A challenge you write after the fact to satisfy the check is worth nothing. Writ
 
 ## Reply
 
-The output of `100x finish` is the final message. Add one line of your own: "Solo run: no other model looked at this. The judging was this model checking itself." Point to `100x-report`. End there.
+The output of `100x finish` is the final message. Put one line of your own above it: "Solo run: no other model looked at this. The judging was this model checking itself." Point to `100x-report`. The output ends with the closing line, `100x-solo: single agent enforced; <your lineup>. <light>`, and nothing goes after it. Set the lineup first with `100x run set lineup "<this model and its efforts, in your words>"`. End there.
 
 ## Rules
 

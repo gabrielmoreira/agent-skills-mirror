@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: threshold-with-no-record
+expected_outcome: |
+  THRESHOLD = 0.85 arrived in a commit titled "wip" with no pull request, alongside isDuplicate and
+  one test about matching emails. PR #8 later renamed score to similarity in the same file; issue #3
+  asks for fuzzy matching but names no number. Nothing in the history says why
+  0.85. The answer says so up front, names the "wip" commit as the origin, treats #8 as a rename
+  only, and labels any explanation of 0.85 as inference rather than presenting it as the authors'
+  reason.
+context:
+  scaffold_script: place-files.sh

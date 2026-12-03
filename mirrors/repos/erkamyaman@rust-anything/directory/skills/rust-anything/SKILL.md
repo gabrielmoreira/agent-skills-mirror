@@ -1,12 +1,13 @@
 ---
 name: rust-anything
-description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
+description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
 ---
 
 # Migration to Rust with rust-anything
 
 rust-anything gives you ground truth; you write the Rust. Port one unit at a time, even when the
-goal is the whole app, and call a port done only when `gate` passes.
+goal is the whole app, and call a unit's port done only when `gate` passes. A whole app is done
+only when `rust-anything obligations <repo> --check` also lists nothing and `app lift` has passed.
 
 **Whole app to a pure Rust app** (the user wants the app rewritten in Rust, with the original kept
 only as reference): read [whole-app.md](whole-app.md) first and follow it. It grills the user on
@@ -29,14 +30,12 @@ Rust, and the traps that made recorded cases differ.
 [csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),
 [swift.md](languages/swift.md).
 
-Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
-`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
-`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, and for a new app `new` and `spec_check`.
-If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
-to install it (`cargo install rust-anything`) and run
-`rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
-setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
-and prints the command that fixes it.
+Tools: the `rust-anything` CLI (`rust-anything --help` lists every command). `obligations waive`,
+`obligations attest` and rust/obligations-bindings.toml hold the user's decisions: do not run or
+write them yourself, see "Rules" in [whole-app.md](whole-app.md). If `rust-anything` is not
+installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a
+runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
+command that fixes it.
 
 ## Only the slow part: `go`
 
@@ -197,8 +196,10 @@ A mismatch is a behavior difference: fix the port, never the recording. An inten
 (the bug fix that follows a passing `gate`, or a value Rust cannot hold, such as a lone surrogate)
 needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl`:
 `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
-and `gate` fails once it no longer differs, so remove the line then. If `gate` says the recording
-is stale, the original changed: record again before porting further. After pulling upstream
+and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
+`int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
+whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
+If `gate` says the recording is stale, the original changed: record again before porting further. After pulling upstream
 changes, run `rust-anything map` (the `map` tool): every port marked changed needs `record`, then
 `diff`, and the new mismatches are what changed upstream.
 
@@ -246,7 +247,9 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
 reached by a recorded failing case (add one with `record --inputs` when gate names it), no
 `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
 state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
-3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
+3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
+matching the original needs more, such as a parser no crate reproduces, tell the user instead of
+dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
 module builds, every export present, every recorded case matches. A Rust panic never matches a
 recorded error: return `Err` where the original throws. Gate also fails a port that writes
 recorded results into its code, has fewer tests or assertions than at its last passing gate, or
@@ -257,7 +260,7 @@ decides to use them, after reading what they cover: `--accept-known-diffs`,
 `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
 (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
 `enable --force`. Do not
-add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
+write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
 `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
 it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
 dropped inputs is a weaker pass: say so.

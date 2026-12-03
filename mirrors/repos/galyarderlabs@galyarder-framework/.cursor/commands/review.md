@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `code-reviewer` agent: read `agents/code-reviewer/SOUL.md` and follow it.
+**Note**: Act as the `code-reviewer` agent: read `.agents/agents/code-reviewer/SOUL.md` and follow it.

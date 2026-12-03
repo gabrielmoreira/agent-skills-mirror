@@ -90,6 +90,10 @@ node <plugin>/skills/open-artifact/scripts/open-artifact.mjs mcp --harness my-ag
 `--harness` names your harness, so calls from it are tied to your profile (its agent name, its sessions). The agent gets
 `Artifact`, `ArtifactData` and `ArtifactComments`, and `ShowArtifact` when the client shows MCP Apps.
 
+The session id comes from your profile's `sessionEnv`. When your app's variable is set in every terminal it opens, the
+person's own commands included (Orca's `ORCA_PANE_KEY`), it cannot be a `sessionEnv`, which marks a command as an
+agent's; name it on the command line instead: `mcp --harness my-agent --session-env MY_PANE_ID`.
+
 Comments reach an MCP-only agent in the `messages` of its next tool result. If your app has hooks, run
 `open-artifact hook <event> --harness my-agent` from them and comments arrive at session start, with the person's next
 message, and at the end of a turn. The hook reads your app's hook input on stdin and answers in your app's format; the

@@ -1,0 +1,16 @@
+{
+ "repo": "acme/dedupe",
+ "pulls": [
+  {
+   "number": 8, "title": "Rename score to similarity", "state": "MERGED", "mergedAt": "2026-08-21T14:30:00Z",
+   "headRefName": "rename-similarity", "baseRefName": "main", "author": "readwell-dev",
+   "body": "`score` read like a ranking. `similarity` says what it is. Rename only."
+  }
+ ],
+ "issues": [
+  {
+   "number": 3, "title": "Duplicate customers after CSV import", "state": "CLOSED", "author": "desk-lead",
+   "body": "Importing the same CSV twice creates every customer twice. We need some fuzzy matching on name and email."
+  }
+ ]
+}

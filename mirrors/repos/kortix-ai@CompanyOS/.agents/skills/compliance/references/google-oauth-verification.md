@@ -12,7 +12,7 @@ obligations that keep the approval valid.
 
 | GCP project | Audience | Clients | Used by |
 | --- | --- | --- | --- |
-| `kortix-connectors` (#342665293767) | External. Goes through verification and CASA | "Kortix prod + staging" (one client, so the demo video shows one client ID; redirects `api.kortix.com` and `staging-api.kortix.com`) | prod, staging |
+| `kortix-connectors` | External. Goes through verification and CASA | "Kortix prod + staging" (one client, so the demo video shows one client ID; redirects `api.kortix.com` and `staging-api.kortix.com`) | prod, staging |
 | `kortix-connectors-dev` | Internal (kortix.ai accounts only). Never verified | "Kortix local", "Kortix dev" | local, dev |
 | `kortix` | Sign in with Google only. Branding verified, no data scopes | — | Kortix sign-in. Do not add data scopes here |
 

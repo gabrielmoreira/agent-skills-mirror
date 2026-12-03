@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DuarteSantos8/openGym` — 26 default patterns, 1 followed patterns, 32 file(s) materialized.
+Mirror of `DuarteSantos8/openGym` — 26 default patterns, 1 followed patterns, 35 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DuarteSantos8/openGym` — 26 default patterns, 1 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 32 |
+| Files         | 35 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -72,25 +72,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`mcp/scripts/pair.mjs`](mcp/scripts/pair.mjs) |
 | 12 | ✓ | [`mcp/src/api-client.js`](mcp/src/api-client.js) |
 | 13 | ✓ | [`mcp/src/http.js`](mcp/src/http.js) |
-| 14 | ✓ | [`mcp/src/index.js`](mcp/src/index.js) |
-| 15 | ✓ | [`mcp/src/labels.js`](mcp/src/labels.js) |
-| 16 | ✓ | [`mcp/src/remote.js`](mcp/src/remote.js) |
-| 17 | ✓ | [`mcp/src/routine-tools.js`](mcp/src/routine-tools.js) |
-| 18 | ✓ | [`mcp/src/server.js`](mcp/src/server.js) |
-| 19 | ✓ | [`mcp/src/state.js`](mcp/src/state.js) |
-| 20 | ✓ | [`mcp/src/tools.js`](mcp/src/tools.js) |
-| 21 | ✓ | [`mcp/src/write-tools.js`](mcp/src/write-tools.js) |
-| 22 | ✓ | [`mcp/test/http.e2e.test.js`](mcp/test/http.e2e.test.js) |
-| 23 | ✓ | [`mcp/test/labels.test.js`](mcp/test/labels.test.js) |
-| 24 | ✓ | [`mcp/test/log-workout.e2e.test.js`](mcp/test/log-workout.e2e.test.js) |
-| 25 | ✓ | [`mcp/test/oauth.e2e.test.js`](mcp/test/oauth.e2e.test.js) |
-| 26 | ✓ | [`mcp/test/remote.test.js`](mcp/test/remote.test.js) |
-| 27 | ✓ | [`mcp/test/state.test.js`](mcp/test/state.test.js) |
-| 28 | ✓ | [`mcp/test/tools.test.js`](mcp/test/tools.test.js) |
-| 29 | ✓ | [`mcp/test/write-tools.test.js`](mcp/test/write-tools.test.js) |
-| 30 | ✓ | [`mcp/vitest.config.js`](mcp/vitest.config.js) |
-| 31 | ✓ | [`website/llms.txt`](website/llms.txt) |
-| 32 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 14 | ✓ | [`mcp/src/i18n.js`](mcp/src/i18n.js) |
+| 15 | ✓ | [`mcp/src/index.js`](mcp/src/index.js) |
+| 16 | ✓ | [`mcp/src/labels.js`](mcp/src/labels.js) |
+| 17 | ✓ | [`mcp/src/remote.js`](mcp/src/remote.js) |
+| 18 | ✓ | [`mcp/src/routine-tools.js`](mcp/src/routine-tools.js) |
+| 19 | ✓ | [`mcp/src/server.js`](mcp/src/server.js) |
+| 20 | ✓ | [`mcp/src/state.js`](mcp/src/state.js) |
+| 21 | ✓ | [`mcp/src/tools.js`](mcp/src/tools.js) |
+| 22 | ✓ | [`mcp/src/write-tools.js`](mcp/src/write-tools.js) |
+| 23 | ✓ | [`mcp/test/http.e2e.test.js`](mcp/test/http.e2e.test.js) |
+| 24 | ✓ | [`mcp/test/i18n.test.js`](mcp/test/i18n.test.js) |
+| 25 | ✓ | [`mcp/test/labels.test.js`](mcp/test/labels.test.js) |
+| 26 | ✓ | [`mcp/test/log-workout.e2e.test.js`](mcp/test/log-workout.e2e.test.js) |
+| 27 | ✓ | [`mcp/test/oauth.e2e.test.js`](mcp/test/oauth.e2e.test.js) |
+| 28 | ✓ | [`mcp/test/remote.test.js`](mcp/test/remote.test.js) |
+| 29 | ✓ | [`mcp/test/routine-tools.test.js`](mcp/test/routine-tools.test.js) |
+| 30 | ✓ | [`mcp/test/state.test.js`](mcp/test/state.test.js) |
+| 31 | ✓ | [`mcp/test/tools.test.js`](mcp/test/tools.test.js) |
+| 32 | ✓ | [`mcp/test/write-tools.test.js`](mcp/test/write-tools.test.js) |
+| 33 | ✓ | [`mcp/vitest.config.js`](mcp/vitest.config.js) |
+| 34 | ✓ | [`website/llms.txt`](website/llms.txt) |
+| 35 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 
 ---
 

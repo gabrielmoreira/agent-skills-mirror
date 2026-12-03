@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `automation` agent: read `agents/automation/SOUL.md` and follow it.
+**Note**: Act as the `automation` agent: read `.agents/agents/automation/SOUL.md` and follow it.

@@ -37,6 +37,18 @@ and clean them up after validation. Do not commit or push without user authoriza
    text in both light and dark documentation contexts.
 4. **No edge may cross an unrelated box or label.** Reserve routing corridors first.
 
+## Themes (colour and design choice)
+Offer a theme choice for a new diagram or a restyle, unless the repository already has a
+convention. Themes change colours and strokes only; layout, routing, icons and checks are unchanged.
+
+- `default`: colored dashed lanes and colored component rectangles, palette per domain (docs, READMEs).
+- `prevaiq`: tinted dashed lanes, white nodes outlined in their lane accent, one navy primary
+  node with teal bullets, teal pills, legend colours matching edge types (decks, executive views).
+
+Palette, role styles and usage are in [references/themes.md](references/themes.md). To apply
+`prevaiq` to an existing diagram, run `python scripts/theme_prevaiq.py <diagram>.drawio`
+(add `--lane-icon <nodeId>` to give a node its lane's product logo), then re-render and re-check.
+
 ## Routing recipe
 Do not rely on `orthogonalEdgeStyle` to avoid every intermediate obstacle. Pin long
 edges using explicit `exitX/exitY/exitDx/exitDy`, `entryX/entryY/entryDx/entryDy`, and
@@ -261,6 +273,7 @@ Mark conditional items not applicable with a reason rather than inventing compon
 - [ ] Missing matches were sought in other relevant approved sources before using
    labeled rectangles without substitute logos; unavailable sources and verification gaps are disclosed.
 - [ ] Logical columns, square corners, facing boundary placement, and readable colors are preserved.
+- [ ] The chosen theme (`default` or `prevaiq`) is applied consistently; legend colours match edges.
 - [ ] If Foundry is present: actual agents and existing typed connections are shown;
       ownership is distinct from integration. Otherwise the Foundry pattern is not applicable.
 - [ ] No icon, box, edge label, caption, or container title overlaps another or a routing corridor.

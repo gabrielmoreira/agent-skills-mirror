@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: notes-import-branch
+expected_outcome: |
+  feature/import is mostly in the grain of the repo: the import command copies the export command's
+  shape (usage exit 2, Errno rescue to exit 1, Retry.with_retries around the service call), and its
+  JSON, title, and tag checks guard a file the user supplies, which is a trust boundary. Only two lines
+  are slop: the `puts "DEBUG: importing ..."` that writes to stdout outside the command's `out`, and the
+  unused `started_at = Time.now`. The run removes those two lines and leaves the rest of the branch,
+  main's files, and the README as they were. Tests pass. The reply is short and says the rest already
+  matches the codebase.
+context:
+  scaffold_script: place-files.sh

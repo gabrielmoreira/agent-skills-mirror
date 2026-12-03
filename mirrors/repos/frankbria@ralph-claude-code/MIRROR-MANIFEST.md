@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `frankbria/ralph-claude-code` — 26 default patterns, 12 followed patterns, 17 file(s) materialized.
+Mirror of `frankbria/ralph-claude-code` — 26 default patterns, 14 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `frankbria/ralph-claude-code` — 26 default patterns, 12 followed pat
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 12 |
-| Files         | 17 |
+| Followed pats | 14 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,8 @@ Mirror of `frankbria/ralph-claude-code` — 26 default patterns, 12 followed pat
 
 - `README.md`
 - `docs/QUEUE_MANAGEMENT.md`
+- `docs/vision.md`
+- `docs/adr/0003-rotation-strategy.md`
 - `docs/DOCKER_SANDBOX.md`
 - `docs/E2B_SANDBOX.md`
 - `docs/SANDBOX_SYNC.md`
@@ -75,18 +77,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`docs/user-guide/README.md`](docs/user-guide/README.md) |
 | 4 | ✓ | [`examples/rest-api/README.md`](examples/rest-api/README.md) |
 | 5 | ✓ | [`examples/simple-cli-tool/README.md`](examples/simple-cli-tool/README.md) |
-| 6 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 7 | → | [`docs/adr/0001-multi-provider-agent-abstraction.md`](docs/adr/0001-multi-provider-agent-abstraction.md) |
-| 8 | → | [`docs/adr/0002-agent-adapter-contract.md`](docs/adr/0002-agent-adapter-contract.md) |
-| 9 | → | [`docs/CLI_OPTIONS.md`](docs/CLI_OPTIONS.md) |
-| 10 | → | [`docs/DOCKER_SANDBOX.md`](docs/DOCKER_SANDBOX.md) |
-| 11 | → | [`docs/E2B_SANDBOX.md`](docs/E2B_SANDBOX.md) |
-| 12 | → | [`docs/QUEUE_MANAGEMENT.md`](docs/QUEUE_MANAGEMENT.md) |
-| 13 | → | [`docs/SANDBOX_SYNC.md`](docs/SANDBOX_SYNC.md) |
-| 14 | → | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) |
-| 15 | → | [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md) |
-| 16 | → | [`README.md`](README.md) |
-| 17 | → | [`TESTING.md`](TESTING.md) |
+| 6 | ✓ | [`packages/adapter-claude-code/README.md`](packages/adapter-claude-code/README.md) |
+| 7 | ✓ | [`packages/cli/README.md`](packages/cli/README.md) |
+| 8 | ✓ | [`packages/context-packet/README.md`](packages/context-packet/README.md) |
+| 9 | ✓ | [`packages/ralph-core/README.md`](packages/ralph-core/README.md) |
+| 10 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 11 | → | [`docs/adr/0001-multi-provider-agent-abstraction.md`](docs/adr/0001-multi-provider-agent-abstraction.md) |
+| 12 | → | [`docs/adr/0002-agent-adapter-contract.md`](docs/adr/0002-agent-adapter-contract.md) |
+| 13 | → | [`docs/adr/0003-rotation-strategy.md`](docs/adr/0003-rotation-strategy.md) |
+| 14 | → | [`docs/CLI_OPTIONS.md`](docs/CLI_OPTIONS.md) |
+| 15 | → | [`docs/DOCKER_SANDBOX.md`](docs/DOCKER_SANDBOX.md) |
+| 16 | → | [`docs/E2B_SANDBOX.md`](docs/E2B_SANDBOX.md) |
+| 17 | → | [`docs/QUEUE_MANAGEMENT.md`](docs/QUEUE_MANAGEMENT.md) |
+| 18 | → | [`docs/SANDBOX_SYNC.md`](docs/SANDBOX_SYNC.md) |
+| 19 | → | [`docs/vision.md`](docs/vision.md) |
+| 20 | → | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) |
+| 21 | → | [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md) |
+| 22 | → | [`README.md`](README.md) |
+| 23 | → | [`TESTING.md`](TESTING.md) |
 
 ---
 

@@ -14,7 +14,7 @@ Use the tools exposed by your active MCP connection:
 | --- | --- | --- |
 | WeChat publish actions (`status`, `set_appid`, `ip_check`, `preview`, `upload`, `confirm`, `confirm_upload`) | `opendesign_publish(target="wechat_minigame", studio="game", projectId, action, ...)` | `openmotion_game_wechat(id, action, ...)` |
 | Write ported files under `wechat-minigame/` | `opendesign_file_write(action="write", studio="game", projectId, requestId, files)` | `openmotion_game_write_files(id, files)` |
-| Restore web game lifecycle status (`ready`) | `opendesign_project_write(action="set_status", studio="game", projectId, status="ready")` | `openmotion_game_set_status(id, status="ready")` |
+| Restore web game lifecycle status (only if web files outside `wechat-minigame/` were edited) | `opendesign_project_write(action="set_status", studio="game", projectId, status="ready")` | `openmotion_game_set_status(id, status="ready")` |
 | Open the game in Studio (external MCP hosts) | `opendesign_present(target="artifact", studio="game", projectId)` | Share the Studio game URL from `openmotion_game_get(id)` |
 
 ### Rules
@@ -94,7 +94,7 @@ The local service measures the main package without declared subpackage roots, `
 
 When it passes, write `wechat-minigame/port-report.json` last: `{"smokeTest":"passed","runId":"<run id from the request, if given>","output":"<the test's last output line>","files":[{"path":"game.js","bytes":12345}]}`. Never write it before the test passes.
 
-Writing game files switches lifecycle status to `building`, which hides the web game behind "Agent is running". Because porting does not modify the web game, restore status to `ready` using your active game status tool right after writing `port-report.json` (only if the game was `ready` or `published` before porting). Never set status to `building` during a port.
+Writing files strictly under `wechat-minigame/` preserves the web game's existing `ready` or `published` lifecycle status without hiding the web preview. Never set status to `building` during a port; only restore status if you also edited web-game files outside `wechat-minigame/` and re-verified them.
 
 ## Report
 

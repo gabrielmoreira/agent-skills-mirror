@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `test-driven-development` skill: read `skills/test-driven-development/SKILL.md` and follow it.
+**Note**: Use the `test-driven-development` skill: read `.agents/skills/test-driven-development/SKILL.md` and follow it.

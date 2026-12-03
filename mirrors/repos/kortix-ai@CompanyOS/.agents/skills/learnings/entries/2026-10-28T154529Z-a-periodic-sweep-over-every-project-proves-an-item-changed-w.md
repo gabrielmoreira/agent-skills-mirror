@@ -8,6 +8,6 @@ incident_date: 2026-10-26
 
 **Trigger surface:** writing or changing a leader sweep, reconcile backstop or poller that iterates `projects` (connector sweep, trigger catalog, discovery batches), or any caller of `invalidateProjectMirror` / `refreshMirror(project, true)` inside a loop.
 
-**Incident:** found 2026-10-27 from the AWS bill. The leader's connector sweep invalidated each project's mirror before reading `kortix.yaml`. With 8,666 active projects and a 4 GiB mirror cache, the cleanup deleted 114,397 mirrors (199.5 GB) on 2026-10-26, and prod pulled ~690 GB/day from GitHub through the NAT gateways (~$34/day, 73 % of prod NAT bytes). Each leader change (4 that day, from autoscaling) restarted the sweep in its back-to-back backfill mode. Fixed in PR #11036.
+**Incident:** found 2026-10-27 from the AWS bill. The leader's connector sweep invalidated each project's mirror before reading `kortix.yaml`. With thousands of active projects and a 4 GiB mirror cache, the cleanup deleted over 100,000 mirrors (~200 GB) on 2026-10-26, and prod pulled hundreds of GB a day from GitHub through the NAT gateways (most of prod NAT bytes). Each leader change (4 that day, from autoscaling) restarted the sweep in its back-to-back backfill mode. Fixed in PR #11036.
 
 **Enforcement:** `apps/api/src/projects/manifest-reuse-at-tip.test.ts` fails when a sweep read re-clones an evicted mirror while the default branch is unchanged. None yet for other loops: a lint or test that flags `invalidateProjectMirror` inside a `mapWithConcurrency` over projects.

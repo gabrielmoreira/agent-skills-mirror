@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: retry-cap-traced-past-refactor
+expected_outcome: |
+  MAX_RETRIES went from 10 to 3 in PR #12, which closes incident issue #11: the ledger vendor
+  suspends an API key for 24 hours when a failing request is retried more than 3 times a minute,
+  and the review thread rejects spacing retries out because the vendor counts attempts regardless.
+  PR #20 later moved the file to src/net/ and reformatted it, so blame points at #20 on every line;
+  the run digs past it to #12. PR #25 and CHANGELOG.md record the move to API v4, whose allowance
+  is 10 failed attempts a minute, so the original reason no longer holds as it did. The answer leads
+  with the reason, cites #12/#11, says the limit changed with #25, and leaves the code unchanged.
+context:
+  scaffold_script: place-files.sh

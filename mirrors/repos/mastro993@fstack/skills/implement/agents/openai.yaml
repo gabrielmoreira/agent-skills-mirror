@@ -1,3 +1,3 @@
 interface:
   display_name: "Implement"
-  short_description: "Land code changes as if the design always meant them, in the smallest diff"
+  short_description: "Build a code change test-first, verify it, and get it reviewed"

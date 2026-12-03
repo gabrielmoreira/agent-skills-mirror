@@ -1,0 +1,66 @@
+{
+  "name": "copybook",
+  "owner": {
+    "name": "Copybook",
+    "url": "https://copybook.page"
+  },
+  "metadata": {
+    "description": "Skills that pick the prompt, rule or setup that fits the task your coding agent is on, from the posts readers saved most on X. Install copybook."
+  },
+  "plugins": [
+    {
+      "name": "copybook",
+      "source": "./.agents/plugins/copybook",
+      "description": "Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
+      "category": "development",
+      "keywords": [
+        "claude-code",
+        "codex",
+        "skills",
+        "prompts",
+        "agents-md",
+        "coding-agents"
+      ]
+    },
+    {
+      "name": "coordinator",
+      "source": "./plugins/coordinator",
+      "description": "One session runs a team of Claude Code and Codex workers through the night: it splits the work into lanes, one worker and one branch each, and brings you only the decisions that are yours.",
+      "category": "development",
+      "keywords": [
+        "claude-code",
+        "codex",
+        "agents",
+        "multi-agent",
+        "coordinator",
+        "herdr"
+      ]
+    },
+    {
+      "name": "skills",
+      "source": "./plugins/skills",
+      "description": "Popular open-source skills for coding agents, rewritten by Copybook. Each loads by itself when the task fits.",
+      "category": "development",
+      "keywords": [
+        "claude-code",
+        "codex",
+        "skills",
+        "coding-agents"
+      ]
+    },
+    {
+      "name": "copybook-zh",
+      "source": "./.agents/plugins/copybook-zh",
+      "description": "The Chinese edition of Copybook has ended, and this plugin now carries the same English skills as copybook: install copybook and remove copybook-zh. Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
+      "category": "development",
+      "keywords": [
+        "claude-code",
+        "codex",
+        "skills",
+        "prompts",
+        "agents-md",
+        "coding-agents"
+      ]
+    }
+  ]
+}

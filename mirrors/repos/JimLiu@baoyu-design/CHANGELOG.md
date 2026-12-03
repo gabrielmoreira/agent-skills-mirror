@@ -6,6 +6,34 @@ Every release of Open Artifact: the `@open-artifact/*` libraries, `@open-artifac
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.20.0] - 2026-12-02
+
+Present slides in a separate window, annotate dashboard versions, and keep Design comments attached as layouts change.
+
+### Added
+
+- Slides can present full screen, in the current window, or in a separate window. The separate window shows the deck while the editor shows the controls, slide count, timer, and optional speaker notes.
+- Dashboard editors can add, edit, or clear a note on a version in History. A noted version is preserved as a snapshot and retained ahead of unnoted versions. `open-artifact history` includes the notes in its text and JSON output.
+- Slides supports keyboard navigation in comment mode and actions on slide thumbnails. Editor menus respond to their displayed shortcuts while open, and screen readers announce the shortcuts by name.
+
+### Changed
+
+- Slides brings Add slide and View to the slide rail and groups Present, properties, and zoom above the stage. Motion updates its stage layout, toolbar, and volume control.
+- Design area comments include a summary of the elements and text inside the selected region to give the agent context for a reply.
+
+### Fixed
+
+- Design keeps comment pins and highlights on their selected list rows and regions as layouts reflow. Overview thumbnails refresh when their imported components change, including through nested imports.
+- Docs preserves unsaved edits when the daemon restarts and offers a reload to replay them. Dropdown creation reports failures and offers a retry, and checked follow-up replies reach the agent even without a typed mention.
+- Slides identifies slides that changed before unsaved edits are restored and offers to keep the newer version. If an agent repair request cannot be sent, the editor shows it in a copyable field.
+- Dashboard calculations can omit inputs when they read no data. Design System and Slides retry transient file-read failures during loading, and editors show clearer feedback for failed operations and invalid field values.
+- Windows can start the Hermes bridge through npm command shims and close its child processes cleanly. Comment writes recover from temporary file locks, folder events avoid unnecessary refreshes, and requested download names are handled consistently across platforms.
+
+### Integrators
+
+- The comments tool accepts full thread IDs and unique prefixes of at least three characters for reads, replies, resolves, and reopens. Comment mutations reject missing or ambiguous threads before dispatch. `@open-artifact/protocol` exports the shared thread lookup.
+- Runtime capability contract 1.6.0 adds `history.note` for dashboard version notes.
+
 ## [0.19.3] - 2026-12-01
 
 Fix Windows command lines and imports, restore Sheets editing operations, and make archives, connections and model calls more reliable.
@@ -859,6 +887,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.20.0]: https://github.com/JimLiu/open-artifact/compare/v0.19.3...v0.20.0
 [0.19.3]: https://github.com/JimLiu/open-artifact/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/JimLiu/open-artifact/compare/v0.19.1...v0.19.2
 [0.19.1]: https://github.com/JimLiu/open-artifact/compare/v0.19.0...v0.19.1

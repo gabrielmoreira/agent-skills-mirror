@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retrospective"
+  short_description: "Find what keeps going wrong and the guardrails that stop it"
+policy:
+  allow_implicit_invocation: false

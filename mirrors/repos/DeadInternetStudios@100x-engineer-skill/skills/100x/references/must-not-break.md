@@ -40,6 +40,8 @@ More detail for each kind is in [kinds.md](kinds.md). The `properties` kind and 
 
 A check that has never failed proves nothing. Put in one real defect, in the project's own code. Change how you round, tighten a limit, remove the viewport meta, serve old data. Watch the check fail with a message that names the defect. Then undo it. Do this on a throwaway copy (`mkdir -p /tmp/red && git archive HEAD | tar -x -C /tmp/red`), never in the project. The copy has no `.100x`, because git does not keep it, so copy the check file into it by hand when it lives in `.100x/must-not-break/`. If the check stays green with the defect in, it is not testing the project. Log it.
 
+For the `properties` kind, `100x verify mutate <id>` does this step on a row. It plants the defects in copies, so the project is not touched, and the first one it catches is the failing run to keep. Read its survivors before you call the check done.
+
 When the check is a project test, add one test that runs the check with a bad input and checks that the exit code is 1. Then the next change that breaks the check also fails `npm test`.
 
 ## Step 4. Fix the cause

@@ -8,10 +8,10 @@ Follow `SKILL.md` for mode detection, fast-to-first-play pacing, multimodal disc
 
 | Step | Stage 1 (Cloud MCP Supply + Local Disk) | Stage 2 (Cloud-Hosted Shelf / Sandbox) |
 |---|---|---|
-| **Seed project** | `openmotion_game_catalog` (`get_template` bundle ZIP or `list_kits`/`get_kit` starter kit) → download & extract into `./<game-slug>/` | `openmotion_game_create` (or Remix owned draft) + `openmotion_game_get` |
+| **Seed project** | `opendesign_catalog` (`kind: "templates"` `action: "get"` bundle ZIP, or `kind: "kits"` starter kit) → download & extract into `./<game-slug>/` | `openmotion_game_create` (or Remix owned draft) + `openmotion_game_get` |
 | **Edit files** | Native host file tools directly inside `./<game-slug>/` | Batched `openmotion_game_write_files` (UTF-8, ≤ 8 MiB/batch) |
 | **Cloud multimodal assets** | Download each completed file individually (one-by-one) into `./assets/` and load via relative `./assets/...` paths (never leave temporary/remote URLs in source) | Persist directly in hosted Shelf and embed literal `/motion-api/assets/<assetId>/versions/<versionId>/media` URLs |
-| **Free 2D/3D assets** | `openmotion_game_asset_search` → download direct allowlisted URLs into `./assets/` with license files | `openmotion_asset_manage` (`search_models`/`acquire_model`) or catalog import |
+| **Free 2D/3D assets** | `opendesign_catalog` `kind: "models_2d" | "models_3d"` → download direct allowlisted URLs into `./assets/` with license files | `openmotion_asset_manage` (`search_models`/`acquire_model`) or catalog import |
 | **Preview & verify** | Local Node ESM/logic sweeps + `window.__omGame.runSelfTests()` + localhost HTTP server (`node serve.mjs` / `npx --yes serve` / `python3 -m http.server`, never `file://`) | `openmotion_game_validate` → `openmotion_game_simulate` → `openmotion_game_playtest` → `capture_cover` → `publish` / `web_publish` |
 
 ## 1. Create & Project Layout (Stage 2 Hosted & Local Mirror)
@@ -20,7 +20,7 @@ Follow `SKILL.md` for mode detection, fast-to-first-play pacing, multimodal disc
 {"tool":"openmotion_game_create","arguments":{"prompt":"<brief summary>","genre":"shooter","style":"3d"}}
 ```
 
-- Supported `genre` values (`shared/game-contract.ts`): `shooter`, `platformer`, `story` (visual novel), `casual`, `racing`, `horror` (defaults to `casual`). Preserve the exact sub-genre/concept in `prompt`.
+- Supported `genre` values (`shared/game-contract.ts`): `shooter`, `platformer`, `story` (visual novel), `casual`, `racing`, `horror`, `strategy` (tower defense) (defaults to `casual`). Preserve the exact sub-genre/concept in `prompt`.
 - Leave `style` omitted or `null` unless the user requested one of `pixel`, `minimal`, `ascii`, `voxel`, `anime`, `3d`. **Always pass `style: "3d"` on 3D briefs** so vendored Three.js and `vendor/HumanoidRigController.js` are scaffolded.
 - Replace the neutral starter (`templates/game-kits/arcade-2d/`) palette, copy, and rules completely.
 

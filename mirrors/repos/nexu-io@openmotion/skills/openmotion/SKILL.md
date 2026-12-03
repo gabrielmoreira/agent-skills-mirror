@@ -9,7 +9,7 @@ Build and remix playable 2D/3D/9:16 browser games with OpenGame (using Cloud MCP
 
 ## Connect once
 
-Discover the current host's MCP tools first, and verify that the active `openmotion` MCP entry uses **Streamable HTTP** pointing to the target deployment origin (not a legacy local `stdio` server or local Codex plugin exposing the same tool names). If connected to the target deployment origin, continue directly into the user's game task (`openmotion://workflow/game/start`) or call `openmotion_get_project` to identify the workspace and resume existing video work. Preserve local game folders, projects, credentials, project/version identities and unrelated host settings. Do not reinstall or re-authenticate a working connection. An authorized OAuth client can access all of your projects in the selected workspace.
+Discover the current host's MCP tools first, and verify that the active `openmotion` MCP entry uses **Streamable HTTP** pointing to the target deployment origin (not a legacy local `stdio` server or local Codex plugin exposing the same tool names). If connected to the target deployment origin, continue directly into the user's game task (`opendesign://workflow/game/start`) or call `openmotion_get_project` to identify the workspace and resume existing video work. Preserve local game folders, projects, credentials, project/version identities and unrelated host settings. Do not reinstall or re-authenticate a working connection. An authorized OAuth client can access all of your projects in the selected workspace.
 
 When the user asks how to get an update, match the guidance to their installation. The hosted MCP and its workflow resources update on the server; keep the working connection. For a standalone copy of this Skill, rerun the original Skills CLI installation for the same host and scope. In the packaged desktop app, use **Check for Updates** in the application menu and follow its download and restart prompts. The local development launcher checks a clean official source checkout for updates once per day. A source checkout can update with `git pull --ff-only` on a clean `main`, then repeat its documented dependency and build steps. Preserve local changes and finish active exports before restarting.
 
@@ -32,7 +32,7 @@ Read the selected installed Skill, or its full MCP resource through `resources/r
 
 | User intent | Skill | MCP resource |
 | --- | --- | --- |
-| Build, remix, verify, or port a playable 2D/3D/9:16 browser game (or search free 2D/3D game assets) | openmotion-game | `openmotion://workflow/game/start` |
+| Build, remix, verify, or port a playable 2D/3D/9:16 browser game (or search free 2D/3D game assets) | openmotion-game | `opendesign://workflow/game/start` |
 | Original video, narrative, motion or sound design | openmotion-director | `openmotion://workflow/director/start` |
 | Browse or adapt an existing editable template | openmotion-template-to-video | `openmotion://workflow/template/start` |
 | Recreate a reference video for this film | openmotion-recreate | `openmotion://workflow/recreate/start` |

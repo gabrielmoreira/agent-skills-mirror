@@ -20,7 +20,7 @@ in `packages/sdk/src/core/turns/state.ts`.
 
 **Incident:** 2026-10-02, production. A project's chain answered 1,251 requests
 of its sessions from a Kortix model in 39 minutes after a ChatGPT plan reached
-its usage limit, and Kortix debited $13.86 for them. The session composer kept
+its usage limit, and Kortix debited the account for them. The session composer kept
 naming the selected ChatGPT model. Each turn and the session total showed $0,
 because the browser prices a `codex/…` model at zero. The project spend
 breakdown listed the charges under the ChatGPT model. The gateway billed

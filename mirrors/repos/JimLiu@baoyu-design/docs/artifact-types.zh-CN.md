@@ -8,7 +8,7 @@ Open Artifact 内置了 **9 种 Artifact 类型**。每种类型都包含一套�
 
 | 类型 ID | 详细指南 | 适用场景 | 存储方式与标识文件 | 支持导入 | 支持导出 | 支持设计系统 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `slides` | [Slides 幻灯片](types/slides.zh-CN.md) | 演示文稿、融资推介、分享讲稿、汇报 PPT | 项目文件（`project/deck.json`） | 图片、视频、字体 | PDF、PPTX、HTML、PNG | 支持 |
+| `slides` | [Slides 幻灯片](types/slides.zh-CN.md) | 演示文稿、融资推介、分享讲稿、汇报 PPT | 项目文件（`project/deck.json`） | 图片、视频、字体 | 通过 **Download** 下载 PDF、PPTX、HTML、PNG | 支持 |
 | `design` | [Design 设计画布](types/design.zh-CN.md) | UI 界面、落地页、App 原型、可点击交互原型、海报、印刷品 | 项目文件（`project/canvas.json`） | 图片、视频、字体、CSS/JS | PNG、JPEG、PDF、HTML（含 Figma 采集页、Entire project (.zip)，项目太大时分成几个编号的 zip） | 支持 |
 | `design-system` | [Design System 设计系统](types/design-system.zh-CN.md) | 品牌手册、设计令牌（tokens）、字体规范、实时组件预览、品牌素材库 | 项目文件（`project/design-system.json`） | 代码仓库、设计稿文件、品牌素材 | 供其他类型安装复用（自动生成 `tokens.css`、`manifest.json`、`api/`） | —（作为来源） |
 | `whiteboard` | [Whiteboard 白板](types/whiteboard.zh-CN.md) | 头脑风暴、复盘、流程图、架构图、思维导图、工作坊 | 实时文档库（`db/board/meta.json`） | 图片、SVG、交互网页嵌入 | PNG、流动箭头的 GIF 动图和 MP4 视频（及 `.zip` 归档） | 否 |
@@ -17,6 +17,8 @@ Open Artifact 内置了 **9 种 Artifact 类型**。每种类型都包含一套�
 | `docs` | [Docs 协作文档](types/docs.zh-CN.md) | 方案、规格说明、计划书、报告、手册、备忘录、会议纪要 | 多标签页块/字符库（`doc/doc.json`） | Markdown、纯文本、Word（`.docx`）、PDF | Markdown、Word（`.docx`）、PDF、HTML（及 `.zip` 归档） | 否 |
 | `motion` | [Motion 短动画](types/motion.zh-CN.md) | 产品宣传片、原理科普动画、发布短片、功能演示、片头片尾、动图 GIF | 实时文档库（`db/film/meta.json`） | 图片、字体、视频/音频素材 | MP4、GIF、独立 HTML 播放器、源码 ZIP | 支持 |
 | `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件 | —（可发布到 Node 或 Cloudflare 站点） | 否 |
+
+Design 支持拖框评论。评论框随对应布局移动或缩放，Agent 可以读到留言时框内元素的摘要。
 
 ### 不经 Agent 新建
 

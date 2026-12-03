@@ -14,7 +14,8 @@ SKILLS = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SKILLS / "agent-chat" / "scripts"))
 import keepalive as _ka  # noqa: E402
-from sess_branches import CLAUDE_HOME, SESSION_ID, branch_heads  # noqa: E402
+from sess_branches import (CLAUDE_HOME, SESSION_ID, branch_heads, first_prompt, lineage_title,  # noqa: E402
+                           real_title, transcript_titles)
 from sess_state import StateStore  # noqa: E402
 
 API_VERSION = 1
@@ -24,6 +25,12 @@ _STRIPPER = SKILLS / "session-stripper" / "scripts" / "stripper.py"
 load_holds = _ka.load_holds
 parse_ts = _ka.parse_ts
 session_record = _ka.session_record
+
+
+def turn_ended(path):
+    """True when the session's last turn has finished (it is at its prompt), even if its record still says
+    busy/shell because background shells are running."""
+    return bool(_ka.turn_ended(path))
 
 
 def scan_transcript(path, process_start, *, tail_bytes=4_000_000):

@@ -11,7 +11,7 @@ manifest its owner wrote wrong are customer state: the product already says so
 where the owner can see it, and paging on it teaches everyone to ignore the
 channel. *Incident:* `[session-lifecycle] command dead-lettered` fired 7,761
 times in seven days; 3,113 of the last 3,238 (96%) were cron triggers firing
-into accounts that cannot pay, one account contributing 2,131. The real signal
+into accounts that cannot pay, one account contributing thousands. The real signal
 — `delivery outcome: pending`, `runtime unreachable` — was a hundred times
 rarer than the noise burying it. An unrecognised message must stay `error`;
 only a recognised customer-state message is demoted. *Enforcer:*

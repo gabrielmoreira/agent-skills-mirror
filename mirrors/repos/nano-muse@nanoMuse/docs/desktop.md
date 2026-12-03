@@ -48,7 +48,7 @@ If the desktop host exits after startup, the app tries to restart it once. After
 
 In Feed settings, *Public sources* lists accounts, projects, researchers, topics and websites nanoMuse can check for you. For example, mentioning a repository you maintain can start a watch for issues there. Repeated references can suggest a source for confirmation. A site can advertise its own RSS or Atom feed. You can follow, pause or dismiss individual sources. The first read establishes a baseline. With desktop running, daily preparation and chat check-ins enabled, a relevant new item can start a conversation in your main chat. Read the [source coverage](app.md#following-public-sources-over-time) for the research identifiers, polling intervals and limits.
 
-To also see these updates on your phone, turn on conversation sync for both devices and enable sharing of public updates in this computer’s Feed settings. Future messages based only on public evidence can then appear in the main chat of the same account.
+To also see these updates on your phone, turn on conversation sync for both devices. Sharing public updates is on by default in this computer’s Feed settings, unless you previously turned it off. Future messages based only on public evidence can then appear in the main chat of the same account. Older updates are not copied, and messages based on private sources stay on this computer.
 
 ## Updating on Windows
 
@@ -542,6 +542,11 @@ chat ticked moves the main chat too. Nothing falls
 back on its own. A failed studio round or clip set asks you to fix or choose a provider of
 your own; there is no hosted Cloud media retry.
 
+If the provider rejects the output token limit, the error card says the turn stopped
+because of that setting and keeps the original error under *What came back*. Retry
+after the model configuration is corrected, or open Settings → Models to choose
+another model. Starting a new chat does not correct an invalid output setting.
+
 While signed in, the page starts with one switch, *Use nanoMuse Cloud models*. Off, the
 account's models leave every picker and the automatic order, the harness's side calls (a
 chat's title, a compaction) run on the chat row's own model instead, and a chat that still
@@ -854,8 +859,10 @@ warning in the iOS app fails its build: the helper is nanoMuse code.
   about 150 ms per click), and its X11 input region, which Chromium clears whenever the
   window's bounds change, is set again after every such change; should a click ever reach
   the glow anyway, the app sets the region again on the spot and writes one line to the
-  log (`glow: the pointer reached the glow …`). Typing and keys do not move the pointer,
-  so the glow stays up for them and focus is untouched. A window manager is needed for a
+  log (`glow: the pointer reached the glow …`). Repeated changes to the glow bounds keep
+  pending actions waiting for the latest input-region repair instead of leaving an older
+  wait unresolved. Closing the glow releases those waits. Typing and keys do not move the
+  pointer, so the glow stays up for them and focus is untouched. A window manager is needed for a
   sensible picture (without one Electron's capturer can return a black frame; the runtime
   then falls back to its own capture). Steps that act on your behalf (Enter, a submit, heavy shortcuts, clicks on words
   from the sensitive list) wait for the card in the chat or on the capsule; *Allow once*

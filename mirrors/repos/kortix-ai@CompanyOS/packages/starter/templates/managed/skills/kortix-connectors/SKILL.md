@@ -1,32 +1,20 @@
 ---
 name: kortix-connectors
-description: Use Kortix connectors to reach external systems from a session, an App, a Convex backend, or an external program. Use the `kortix connectors` CLI for agent work, `@kortix/sdk` for durable TypeScript workflows and for App, backend, and script code, and the hosted Kortix MCP server (`<api>/v1/mcp`) for an MCP client outside Kortix. Load this skill to inspect, add, connect, or call external tools without exposing third-party credentials to the sandbox, an App, or a backend.
+description: "Load to discover, install, connect, select accounts, govern, or call external systems through Kortix connectors."
 ---
 
 <skill name="kortix-connectors">
 
 <model>
-Three things, one per question:
+| Concept | Meaning |
+| --- | --- |
+| Profile (connector) | One transport to an app (for example Linear/MCP), installed once per way; its slug identifies calls. |
+| Account | Call identity: workspace-shared or member-private sign-in; several per profile. |
+| Rule/policy set | Named tool rules for one agent on a profile, assigned in `agents.<name>.policy_sets`. |
 
-- **Profile** (a connector): ONE way to reach an app, such as Linear over MCP.
-  Its slug is what `kortix connectors call <slug> <action>` takes. An app is
-  installed once per way.
-- **Account**: WHO a call runs as. A sign-in on the profile, shared with the
-  workspace or private to one member. One profile holds several.
-- **Rule set** (a policy set): WHAT one agent may do on the profile. Named
-  tool rules, given to an agent in `agents.<name>.policy_sets`.
-
-Every call is decided in this order. The first layer with a matching rule
-decides:
-
-1. workspace `policies:` (nothing overrides them);
-2. the calling agent's rule set on this profile;
-3. the profile's base `policies:`;
-4. `sensitive: true` → approval;
-5. `policy.default_mode`.
-
-The gateway holds every credential, applies these rules, runs the call, and
-audits it. The sandbox carries only `KORTIX_TOKEN`.
+First matching layer wins: workspace `policies:` (unoverrideable) → agent's profile rule set →
+profile base `policies:` → `sensitive: true` approval → `policy.default_mode`.
+Gateway holds credentials, enforces, executes and audits; sandbox holds only `KORTIX_TOKEN`.
 </model>
 
 <fast-path>
@@ -73,20 +61,16 @@ and which layer decided.
 </fast-path>
 
 <accounts>
-Never assume one profile means one account. Never infer accounts from a
-`get_profile`/`whoami` call: it answers only for the account it ran as.
+List uninspected profiles with `kortix connectors accounts <slug>` (default first).
+Never infer account count from `get_profile`/`whoami`: those describe only the selected account.
 
-Every time you call a profile you have not listed accounts for:
+| Accounts | Action |
+| --- | --- |
+| One | Call. |
+| Several, human named one | `--account <label|id|me|project>`; `me` = private default, `project` = shared default. |
+| Several, unclear | Ask. No selection/default → `account_required`; human pins with `accounts <slug> --default <label>`. |
 
-1. `kortix connectors accounts <slug>` lists them, default first.
-2. One account: call.
-3. Several, and the human named one: pass `--account <label|id|me|project>`
-   (`me` = your own private default, `project` = the shared default).
-4. Several, and it is unclear which one: ASK. With nothing named and nothing
-   pinned the call is refused (`account_required`). A human pins a default
-   with `kortix connectors accounts <slug> --default <label>`.
-
-Report which account ran when it could matter: read the result's `account`.
+Read result `account`; report the identity when relevant.
 
 **Which agents can call a profile** is two gates, and both must pass: the
 agent's grant (`connectors:` in kortix.yaml) and an account the agent may use.
@@ -102,15 +86,8 @@ when the only allowed account still needs a sign-in. A private account
 reaches an agent only in its owner's private sessions: it is counted in
 `private_accounts`, never credited to an agent.
 
-```sh
-$ kortix connectors accounts gmail
-  LABEL                 CONNECTED AS          OWNER    DEFAULT  CONNECTION ID
-  personal@example.com  personal@example.com  private  no       11111111-…
-  work@example.com      work@example.com      private  no       22222222-…
-```
-
-Asked "check my gmail" here, ask which mailbox. Told "the work one", call
-with `--account "work@example.com"` and say "Checked work@example.com — …".
+Example: two Gmail mailboxes and “check my gmail” → ask which. For “the work one”,
+pass its label in `--account` and report “Checked <work label>”.
 
 **Another account** ("connect my other Gmail"): mint a link with a label,
 `kortix connectors connect <slug> --label "Personal Gmail"`. The human names
@@ -127,10 +104,8 @@ kortix connectors call kortix_email reply_message \
 </accounts>
 
 <approvals>
-A rule may hold a call for a human. Pass `--reason "<what this does>"` on
-every write whose args are only ids (`send_draft`: who it goes to, the
-subject, the body; a delete: what goes). The approver sees it next to the
-args.
+For writes with id-only args, pass `--reason "<what this does>"` for the approver:
+`send_draft` needs recipients/subject/body; deletion needs what goes.
 
 A held call returns `approval_url`: share it, then stop the turn. Approve
 runs the call once, as you, and your next prompt carries the result. Do not
@@ -146,6 +121,7 @@ arguments and `--account`) within 15 minutes, and that call runs once. In a Slac
 approval card in the thread (`approval_instructions` says so): do not repost
 the link.
 </approvals>
+
 
 <adding-connectors>
 Search the catalog first:
@@ -180,19 +156,15 @@ kortix connectors catalog install kortix:gmail --name "Support inbox"
 kortix connectors catalog install <id> --way <way-id>
 ```
 
-Install is idempotent: the same app the same way exits 3 and names the slug
-it already has. `--new-profile` makes a second profile; use it only for a
-human who asks for one. Another way of connecting (Stripe over MCP and over
-REST) is its own profile: different tools, different sign-in.
+Install is idempotent (same app/way → exit 3 + existing slug).
+`--new-profile` requires a human request. Different transports (Stripe MCP vs REST)
+are separate profiles with different tools/sign-ins.
 
-The catalog is an index, not a list of what may be connected. Prefer the
-vendor's own MCP server over Composio whenever it exists. A way marked
-`catalogue has no URL` installs with the server URL: get it from the human or
-the vendor's docs, then
+Prefer vendor MCP over Composio. The catalog is an incomplete index, not an allowlist.
+For `catalogue has no URL`, obtain the URL from vendor docs/human, then
 `kortix connectors catalog install <id> --way <way-id> --url <url>`.
-The catalog is large, not complete. When it lacks the app, search the web for
-the vendor's MCP server (its developer docs, registry.modelcontextprotocol.io)
-or OpenAPI spec, then add it:
+For a missing app, find vendor MCP (developer docs/registry.modelcontextprotocol.io)
+or OpenAPI spec, then add:
 
 ```sh
 kortix connectors add acme --provider mcp --url https://mcp.acme.com/mcp --transport http --apply
@@ -206,10 +178,9 @@ needs a one-time approval of that exact URL: the answer is
 `custom_connector_needs_human` with a `setup_url`. Hand the human the link;
 it opens the server prefilled, and adding it is the approval. Do not retry.
 
-Credentials:
-- an API key the human gave you: `kortix secrets set NAME=- --scope connector`,
-  then `kortix connectors secret <slug> NAME`;
-- a key you lack: `kortix secrets request NAME --scope connector`;
+Credentials: load `kortix-system` → `<credentials>` for secure intake; use
+`--scope connector` and bind the stored key with `kortix connectors secret <slug> NAME`.
+Connector-specific OAuth setup:
 - OAuth2 client credentials (an OpenAPI or HTTP API with a client id and
   secret): `kortix connectors credential <slug> --oauth2-client-credentials
   --token-url <url> --client-id <id> --client-secret-from - [--scope "<a b>"]`,
@@ -283,51 +254,19 @@ kortix connectors rules                                                 # every 
 </policy-sets>
 
 <sdk-workflows>
-Use `@kortix/sdk` for dependent calls, pagination, branching, retries, or
-reusable scripts. `references/sdk.md` has the full pattern.
-
-```ts
-import { createKortix } from '@kortix/sdk';
-
-const kortix = createKortix({
-  backendUrl: process.env.KORTIX_API_URL!,
-  getToken: async () => process.env.KORTIX_TOKEN ?? null,
-});
-const connectors = process.env.KORTIX_PROJECT_ID
-  ? kortix.project(process.env.KORTIX_PROJECT_ID).connectors
-  : kortix.connectors;
-
-const result = await connectors.call(
-  'kortix_email.reply_message',
-  { thread_id: '<thread-id>', message_id: '<message-id>', text: 'Reply text' },
-  { account: '<inbox address>' },
-);
-if (!result.ok) throw new Error(`Call failed: ${result.reason ?? result.status ?? 'unknown'}`);
-```
-
-Run scripts with `bun run path/to/script.ts`. Keep provider credentials out
-of code and repository files.
+Use `@kortix/sdk` for dependent calls, pagination, branching, retries, reusable
+scripts and all App/backend/program code. Load `references/sdk.md` for client
+setup, typed calls, examples, result envelopes and ambiguous-write handling.
+Use `bun run path/to/script.ts`; never put provider credentials in code.
 </sdk-workflows>
 
 <from-apps-and-backends>
-App, Convex backend and external-program code calls connectors through
-`@kortix/sdk` too. Never give that code a provider key when a connector
-exists: a raw key skips rules, approvals and audit. The Kortix credential
-decides which accounts a call reaches:
-
-| Where the code runs | Credential | Reaches |
-|---|---|---|
-| App, browser | `backendUrl: '/_kortix/api/v1'` + `kortixAppViewerToken()` (App set to `--viewer api`) | the viewer's shared and private accounts |
-| App, server | `createAppViewerKortix(request, { backendUrl })` | the same, per request |
-| Convex action, App job with no viewer | a service account bearer (`kortix_sa_…`) in an env var | shared accounts nobody narrowed; never a private one |
-| External program, CI | a personal access token, `kortix tokens new <name> --workspace <id>` | the token owner's shared and private accounts |
-
-A service account is a human step: ask the person to run
-`kortix tokens service-accounts new <name>` and
-`kortix access grant --service-account <id> --role member --workspace <id>`,
-and to store the bearer (`npx convex env set KORTIX_API_KEY …` for Convex; a
-workspace secret under `apps.<slug>.secrets` for an App, not named `KORTIX_*`).
-Build the rest while you wait. Recipes: `references/sdk.md`.
+Load `references/sdk.md` → “Calling from an App, a backend, or a script”
+before writing integration code. It owns client setup and credential scope:
+viewer identity per request for interactive Apps; human-provisioned service
+accounts for unattended jobs (shared accounts only); workspace-bound PATs for
+external programs. Never substitute a provider key or a shared personal token
+for the viewer. Load `kortix-system` → `<credentials>` for secure intake.
 </from-apps-and-backends>
 
 <rules>

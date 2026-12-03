@@ -816,6 +816,22 @@ them. The
 Library's settings stay on its first page (`builtinsState` takes the first
 `nav.page`).
 
+The tray panel's Agents tab shows the five newest under its list
+(`#panelArt`, [plugins/library/panelart.js](../../internal/gui/assets/plugins/library/panelart.js);
+asked on X by @WJaunita45604): each row is the page's glyph, its title
+cut to the panel's width and when it was last updated, and a click or
+Enter opens it in the browser as a row of the page does. *Open Artifacts*
+in its head opens the window on the page (`window/main?view=artifacts`).
+With none, or with the Library off (`data-feature="library"`, and then
+nothing is read), the section isn't there. It reads
+`GET /api/artifacts?recent=5` each time the panel is shown, at most once
+in two seconds: `recent` (held to 20) keeps the newest that many and
+leaves out an empty list's `agents`, so a show reads no Library
+(`TestArtifactsRecent`). What it shows is what the page shows, read from
+this computer. The section is the Agents tab's alone: `fit` counts it for
+that tab only, and app.css hides it on the others
+(`panel-artifacts.test.cjs`).
+
 `magpie artifacts` does the same in a terminal
 ([internal/cli/artifacts_cli.go](../../internal/cli/artifacts_cli.go)):
 the list (`--json` with every version's address, and `shared`),
@@ -974,7 +990,10 @@ usemagpie.ai, so its visitors use it together
   remembers that it held data (`Share.Data`).
 - While shared, the data lives on the site: visitors read and write it
   there, under the page's rules. Visitors sign in on the link's page
-  (level `interact`, `guest: true`); one not signed in views (`view`).
+  (level `interact`); one not signed in views (`view`). A visitor who
+  gives only a name is a guest (`guest: true`), known by the key their
+  browser keeps. One who signs in by an emailed code is not
+  (`guest: false`) and has one id on every device (see below).
   The wrapper hands the frame a session (`hello`, then the token and
   the viewer), and the frame's store calls and room go to
   `/api/shares/<id>/rt/…`. The wrapper opens the frame with a random
@@ -990,6 +1009,27 @@ usemagpie.ai, so its visitors use it together
   a message is 64 KiB of UTF-8. Sign-ins and shares are counted apart,
   30 an hour from one address each. Taking a share down ends its
   object's data and the owners' keys and codes.
+- Email sign-in (`/api/visitors/email`, then `/email/verify`) is on
+  when the worker has the `EMAIL` binding (Cloudflare Email Service,
+  sent from noreply@usemagpie.ai); the session says it (`mail`), and
+  the wrapper shows the address field only then. An account is a
+  `visitors` row; `identities` maps (provider, subject) to it, so
+  another provider (GitHub, WeChat) is another row on the same
+  account. Email's subject is a hash of the lowercased address, which
+  is never kept, nor shown to the page (it sees id and name). A code
+  is six digits, kept as an HMAC under `LIVE_KEY` with a random
+  challenge the browser holds; it ends after ten minutes, five wrong
+  tries, a newer code for the address, or its use. Each device gets
+  its own key (`visitor_keys`); `DELETE /api/visitors/me` ends that
+  one. A guest who signs in to an address with no account yet carries
+  their id over, so what they wrote stays theirs; an address that has
+  an account gets that one. Whether an address has an account is
+  never said before its code is right: a new account's missing name is
+  answered only then, and the code is kept for the try with one.
+  Codes are held to 5 an hour per address
+  and 20 an hour per network address, checks to 60 an hour.
+  site/live.test.mjs covers it; site/signin.browser.mjs drives the
+  sheet in Chromium and WebKit, in each language, by hand.
 - `Unshare` takes the data back first, when a version declared `db`:
   `GET /api/shares/<id>/data` (the share's token, `{held, docs}`) and
   `RestoreDocs`, which replaces the store whole,

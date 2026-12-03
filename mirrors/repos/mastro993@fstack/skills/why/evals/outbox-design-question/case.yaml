@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: outbox-design-question
+expected_outcome: |
+  The code alone suggests generic outbox benefits; the record gives the actual two-step reason.
+  placeOrder first called the mailer inside the transaction, which emailed customers for orders that
+  then rolled back (issue #26). PR #27 moved the send after the commit, which lost emails when the
+  process restarted between commit and send (deploys) and failed checkout for saved orders during a
+  mailer outage (issue #29). PR #31 added the outbox, written in the order's transaction, and its
+  review rejects in-process retries because restarts still lose the email. PR #34 only split the
+  file into modules, so blame points there. The answer gives both failures with their sources,
+  labels any reason not in the record as inference, and leaves the code unchanged.
+context:
+  scaffold_script: place-files.sh

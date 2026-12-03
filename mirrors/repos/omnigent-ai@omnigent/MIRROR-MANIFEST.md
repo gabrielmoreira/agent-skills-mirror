@@ -120,9 +120,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 58 | ✓ | [`omnigent/onboarding/agent/skills/build-omnigent/SKILL.md`](omnigent/onboarding/agent/skills/build-omnigent/SKILL.md) |
 | 59 | ✓ | [`omnigent/onboarding/agent/skills/detect-framework/SKILL.md`](omnigent/onboarding/agent/skills/detect-framework/SKILL.md) |
 | 60 | ✓ | [`omnigent/onboarding/agent/skills/omnigent-knowledge/SKILL.md`](omnigent/onboarding/agent/skills/omnigent-knowledge/SKILL.md) |
-| 61 | ✓ | [`omnigent/resources/skills/gadget/SKILL.md`](omnigent/resources/skills/gadget/SKILL.md) |
-| 62 | ✓ | [`omnigent/resources/skills/import-memory/SKILL.md`](omnigent/resources/skills/import-memory/SKILL.md) |
-| 63 | ✓ | [`omnigent/resources/skills/save-workflow/SKILL.md`](omnigent/resources/skills/save-workflow/SKILL.md) |
+| 61 | ✓ | [`omnigent/resources/skills/import-memory/SKILL.md`](omnigent/resources/skills/import-memory/SKILL.md) |
+| 62 | ✓ | [`omnigent/resources/skills/save-workflow/SKILL.md`](omnigent/resources/skills/save-workflow/SKILL.md) |
+| 63 | ✓ | [`omnigent/resources/skills/space/SKILL.md`](omnigent/resources/skills/space/SKILL.md) |
 | 64 | ✓ | [`omnigent/resources/skills/workflow/SKILL.md`](omnigent/resources/skills/workflow/SKILL.md) |
 | 65 | ✓ | [`tests/e2e/AGENTS.md`](tests/e2e/AGENTS.md) |
 | 66 | ✓ | [`tests/integration/AGENTS.md`](tests/integration/AGENTS.md) |

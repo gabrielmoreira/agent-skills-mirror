@@ -20,15 +20,13 @@ Prod, read-only aggregates, 2026-11-05:
 
 | Measure | Count |
 |---|---|
-| Accounts | 49,068 |
-| Accounts with 0 active projects (personal accounts bootstrapped at signup) | 40,618 |
-| Accounts with exactly 1 active project | 8,049 (95.3% of accounts with a project) |
-| Accounts with 2+ active projects | 401 (1,034 projects); max 23 |
-| … that opened 2+ projects in the last 30 days | 25 |
-| … that ever purchased credits | 36 |
-| … active 2+ and ever purchased | 11 |
-| … with an active enterprise contract | 0 |
-| Users who belong to 2+ accounts | 58 of 49,032 |
+| Accounts with 0 active projects (personal accounts bootstrapped at signup) | most accounts |
+| Accounts with exactly 1 active project | ~95% of accounts with a project |
+| Accounts with 2+ active projects | the other ~5%; max 23 projects |
+| … that opened 2+ projects in the last 30 days | a few |
+| … that ever purchased credits | a few |
+| … with an active enterprise contract | none |
+| Users who belong to 2+ accounts | a few dozen |
 
 The copy is also inconsistent. In `apps/web/translations/en.json` the word
 "workspace" already means 4 things: the account, the project, a Slack
@@ -206,8 +204,8 @@ R2a-0 migration ran at 18:14 UTC. Step 1 of the order below is done.
 
 | Gate item | Prod now | Query |
 |---|---|---|
-| 0 `split_pending` | 1,036 projects in 401 accounts. `dry_run`; no `workspace_split` setting. 635 `planned` runs, 0 `held` (D12 live), last plan 21:18 UTC. 0 rows in `workspace_split_emails` | `projects WHERE status='active' AND split_pending`; `workspace_split_runs GROUP BY phase, mode` |
-| 0 NULL `workspace_id` where the account has a live workspace | 1 row (`audit_reconciliation_state`, the account below). Every other NULL row belongs to a `split_pending` account (e.g. `credit_ledger` 6,647,733) or a deleted account (`credit_ledger` 2,538,109; `billing_customers` 203,683; `credit_accounts` 202,029) | per expand table: `workspace_id IS NULL`, split by `accounts` row and `split_pending` |
+| 0 `split_pending` | Every project of the 2+ accounts. `dry_run`; no `workspace_split` setting. 635 `planned` runs, 0 `held` (D12 live), last plan 21:18 UTC. 0 rows in `workspace_split_emails` | `projects WHERE status='active' AND split_pending`; `workspace_split_runs GROUP BY phase, mode` |
+| 0 NULL `workspace_id` where the account has a live workspace | 1 row (`audit_reconciliation_state`, the account below). Every other NULL row belongs to a `split_pending` account (millions of `credit_ledger` rows) or a deleted account (`credit_ledger`, `billing_customers`, `credit_accounts`) | per expand table: `workspace_id IS NULL`, split by `accounts` row and `split_pending` |
 | Fill job | finished 2026-11-10 02:00:30 UTC: 987,280 rows, 2,187 batches, 19 min. Rate in the last 24 h: 0 (nothing left to fill) | `platform_settings` `workspace_id_fill_progress` |
 | 0 shadow mismatches for 7 days | 0 `[workspaces] shadow_mismatch` log lines since the R1 deploy (2026-11-10 01:40 UTC). The counter is per process and resets on deploy; the log line in Better Stack is the durable signal | Better Stack ClickHouse, source "Kortix API (prod)", `raw LIKE '%shadow_mismatch%'` |
 | Invariants I1–I12 exit 0 | not yet: I1 0, I4 9, I6 1, I9 1, I10 57, I11 1, I12 1; I2, I3, I5, I7, I8 0 (no `done` run yet) | the SQL of `split/invariants.ts`, read-only session |
@@ -227,7 +225,7 @@ Prod, read-only, 2026-11-10 ~15:00 UTC. It corrects the table below.
 
 | Gate item | Prod now |
 |---|---|
-| 0 `split_pending` projects | 1,036 in 401 accounts. Split still `dry_run` (no `workspace_split` setting). Plan: 635 moves, 358 from 311 free accounts, 277 from 90 paying accounts (all `account_has_billing`, 0 IdP). D12 removes the paying hold |
+| 0 `split_pending` projects | Every project of the 2+ accounts. Split still `dry_run` (no `workspace_split` setting). Plan: hundreds of moves, from free and paying accounts (every paying one `account_has_billing`, none with an IdP). D12 removes the paying hold |
 | 0 NULL `workspace_id` | The `workspace-id-fill` job FINISHED at 02:00 UTC (`workspace_id_fill_progress.finished_at`); nothing it can fill is left. Of the NULL `credit_ledger` rows (1% sample), ~71% belong to `split_pending` accounts (filled when they split) and ~29% to deleted accounts (no `accounts` row; they stay NULL, see design.md §2) |
 
 Found before `apply`: the split left a moved session box's legacy sandbox key

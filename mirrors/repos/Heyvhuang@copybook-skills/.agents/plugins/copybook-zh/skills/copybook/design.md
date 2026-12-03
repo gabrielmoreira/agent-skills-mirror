@@ -1,0 +1,37 @@
+# Design · 31 tips
+
+Copybook's 31 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+
+| Tip | What it does |
+| --- | --- |
+| two-agents-md-lines | Clean up decorative page copy such as a redundant tagline or eyebrow. Keep functional labels and instructions. |
+| huashu-art-motion-35-art-styles | You want Van Gogh, Monet or Bauhaus moving: drawn in code, and a delivery check rejects any film where almost nothing moves. |
+| 8-frontend-reference-sites | Stuck on style, components, motion, a demo video or polish: 8 sites sorted by that, saved so Claude Code knows which to use. |
+| 120-sample-motion-library | Motion effects you pick by clicking: 120 labelled samples in 5 packs; tick the ones you like and Claude Code builds them in. |
+| good-css-css-check | Hover stuck on phones, forms red before anyone types: 47 modern CSS techniques and a list of what your styles get wrong. |
+| video-sound-by-measurement | Opus 5.5 can't hear its own soundtrack: beats from librosa, the grid checked below 120 Hz, loudness measured on the MP4. |
+| 4-person-motion-video-team | A motion video in Claude Code: breakdown, storyboard and review subagents around a main session on HyperFrames; you direct. |
+| claude-motion-project-animation | What in your project is worth animating: storyboards by Anthropic's Motion guide, your pick built in HyperFrames. |
+| design-md-from-sites-you-like | Pages look AI-made since Opus hasn't seen what you like: 3-5 screenshots become a DESIGN.md; add taste-skill and Impeccable. |
+| tasteskill-v2-ai-look-check | Pages that look AI-made at a glance: every tell at desktop, tablet and phone widths, FAIL before WARN, code untouched. |
+| dashboard-redesign-2-skills | Dashboards that look AI-made on sight: ui-ux-pro-max and frontend-design in one redesign prompt, then a four-angle review. |
+| screenshot-first-ui-rebuild | UI hierarchy and density problems: every page screenshotted, then rebuilt on only a spacing scale, type scale and up to 5 colors. |
+| codex-computer-use-as-mcp-server | A fast browser for Claude Code: ChatGPT's computer use as a local MCP server, clicking pages and comparing live with local. |
+| html-page-prompt-more-diagrams | Claude Code's HTML pages are a wall of text: diagrams built to fit, real photos and data, the screen checked before publishing. |
+| ui-ux-audit-as-a-senior-designer | A review with a designer's authority: taste baseline, correctness fixed, cheap-looking parts found, big changes proposed. |
+| lemo-opuscar-launch-films | No video model on hand: narration by TTS, music from free sample libraries, every frame in one of 43 styles, 30 to 60 minutes. |
+| 4-starts-for-code-only-animation | An animation you love, a one-line idea, a character image or an art style: a prompt for each, one HTML file rendered, plus sound. |
+| awesome-design-md-shadcn-skill | Pages still look like default shadcn: a Stripe or Linear style DESIGN.md, every component restyled, a design system page too. |
+| component-stress-test | Sample data proves little: the real component rendered in every state that matters, fixed only where a failure reproduces. |
+| 6-chatgpt-photo-prompts | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
+| every-ui-state-with-design | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
+| image-options-in-one-grid | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
+| learn-taste-design-corrections | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
+| pixel-art-rendering-rules | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
+| 5-design-prompts | A site that looks like every other AI site: a DESIGN.md from 10 real sites, 3 mockups to choose from and a harsh 1 to 10 score. |
+| unslop-prompt | Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass. |
+| 703-video-prompts-one-remade | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
+| hallmark-audit-and-redesign | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
+| 12-named-motions | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
+| internet-archive-clips-and-music | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
+| refero-style-prompt | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |

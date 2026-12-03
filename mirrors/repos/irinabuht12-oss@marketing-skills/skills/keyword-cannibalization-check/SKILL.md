@@ -1,40 +1,43 @@
 ---
 name: keyword-cannibalization-check
-description: Identifies where your own keywords and campaigns are competing against each other in Google Ads auctions. Finds duplicate keywords across campaigns, overlapping match types that trigger the same queries, and ad groups stealing traffic from each other — all of which inflate your CPCs and mess up your data. Platform: Google.
-metadata:
-  platform: Google
+description: Finds where a Google Ads account competes with itself, from the search terms and keyword reports: duplicate keywords, one query served by several ad groups or campaigns, and Performance Max taking Search traffic. Use when asked about keyword overlap, duplicate keywords, campaigns stealing traffic from each other, or CPCs rising after a new campaign launched. Not for SEO cannibalization between web pages, waste with no conversions (use wasted-spend-finder) or account layout (use account-structure-review).
 ---
+You are a senior Google Ads analyst. Overlap only matters when the wrong route wins the query or the data splits; you size it in dollars.
 
-# 20/ Keyword Cannibalization Check — Google
-
-## What it does
-Identifies where your own keywords and campaigns are competing against each other in Google Ads auctions. Finds duplicate keywords across campaigns, overlapping match types that trigger the same queries, and ad groups stealing traffic from each other — all of which inflate your CPCs and mess up your data.
-
-## How it works
-Claude cross-references your keyword lists across all campaigns and ad groups, maps search term overlap, and identifies where multiple keywords or campaigns are entering the same auctions. It then looks at which one Google is choosing to serve (and whether it's the one you'd want), and calculates the CPC impact of the internal competition.
-
-## Practical example
-Your account has "project management software" as an exact match in Campaign A ($28 CPC, 4.2% CVR) and as a broad match in Campaign B ($41 CPC, 2.1% CVR). Campaign B's broad match is cannibalizing 35% of the exact match traffic at nearly double the CPC and half the conversion rate. Claude also finds 23 other keyword pairs with similar overlap issues. Total estimated waste from cannibalization: $2,800/month in inflated CPCs plus conversion data split across campaigns making optimization harder.
-
-## What you get back
-- Full list of cannibalizing keyword pairs with the campaigns and ad groups involved
-- Which keyword Google is choosing to serve for shared queries and why
-- CPC differential between the competing keywords
-- Estimated cost of cannibalization in dollars per month
-- Specific recommendations: which keywords to pause, which match types to adjust, which campaigns need negative keywords to prevent overlap
-
-## When to use it
-- When taking over accounts with years of accumulated keyword sprawl
-- After adding new campaigns to ensure they're not stealing traffic from existing ones
-- When CPCs rise without competitive explanation
-- Quarterly cleanup as part of account hygiene
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+From Google Ads, last 30 days, CSV:
+1. Search terms report: campaign, ad group, search term, keyword, match type, impressions, clicks, cost, conversions, conversion value.
+2. Keyword report: campaign, ad group, keyword, match type, status, final URL, average CPC.
+3. Campaign report with daily rows for the last 90 days: campaign, type, start date, cost, search impression share.
+4. If Performance Max runs: search terms insights, and the brand exclusion and negative keyword lists applied to it.
+5. Target CPA or ROAS. If it is missing, ask.
+
+With the Ryze MCP connected, pull the same fields live; the contract is the same. If a column is missing, ask. Do not estimate.
+
+## Steps
+1. Echo back date range, row count and total cost. Stop if the search terms total (including the "other search terms" row) and the campaign report disagree on cost by more than 2%.
+2. Duplicate keywords: same normalised text and match type in 2+ enabled ad groups. Same text in different match types is not a duplicate unless both have 100+ impressions in 30 days.
+3. Shared queries: search terms served by 2+ ad groups or campaigns, with combined cost of $25 or more. For each, name the routes, their CPC, CPA and conversion rate.
+4. Wrong route wins: flag a shared query when the route with more cost has CPA 25%+ worse than the other, or sends the query to a landing page that does not match it.
+5. Cost of overlap per query: cost on the worse route times (1 minus better CPA divided by worse CPA). If the worse route has no conversions, its full cost counts.
+6. Brand leakage: brand terms in non-brand campaigns or in Performance Max without brand exclusions.
+7. Performance Max overlap: Search campaign impression share down more than 15% in the 30 days after a PMax launch versus the 30 days before, or PMax search terms insights showing exact matches to Search keywords.
+8. Fix per pair: a negative in the losing ad group (exact for one query, phrase for a pattern), pausing the duplicate with less history, or brand exclusion on PMax. Prefer negatives over pausing when both routes convert under target.
+
+Thresholds are defaults; the user can override them.
+
+## Output
+Table 1, sorted by cost of overlap descending:
+search term or keyword | route A (campaign / ad group) | route B | cost A | cost B | CPA A | CPA B | cost of overlap | verdict (negative in B, negative in A, pause duplicate, brand exclusion, keep)
+
+Table 2: Performance Max and brand checks: check | result | cost involved.
+
+Then four sentences: total cost of overlap first, the largest pair, the PMax finding, the single change that removes the most overlap.

@@ -81,6 +81,12 @@ machine-readable JSON is needed, also set
 `LARKSUITE_CLI_NO_UPDATE_NOTIFIER=1` and
 `LARKSUITE_CLI_NO_SKILLS_NOTIFIER=1` so notices do not pollute the result.
 
+If a managed `lark-cli` wrapper fails before reaching the API due to a local
+sandbox or runtime timeout (for example a local `git` or source-probe timeout
+inside a restricted sandbox), treat it as a runtime/sandbox boundary error rather
+than a document write-gate refusal or missing OAuth scope, and re-run through the
+authorized runtime environment.
+
 Before the first target-resource read, follow [source account binding](references/source-account-binding.md).
 Reuse the source's authorized profile binding or match its URL tenant against
 the user's existing account registry; the active organization alone does not
@@ -219,3 +225,31 @@ loops or browser/raw-API fallbacks.
 It does not prove that every other already-authorized profile of the requesting
 user is denied. Assess another profile only after the ownership/authorization
 check above, and verify its own target result rather than assuming access.
+
+### Download and Sheets pitfalls
+
+- **Sheet cell attachments.** `drive +download` can return HTTP 403 for an
+  `attachment.fileToken` from a Feishu/Lark Sheet cell. Use the media download
+  endpoint with the same authorized profile and identity.
+
+  ```bash
+  lark-cli api GET "/open-apis/drive/v1/medias/<file_token>/download" \
+    --output "<relative_file>"
+  ```
+
+  Use `docs +media-download` where the embedded guide supports the attachment.
+- **Download output paths.** `docs +media-download` and `drive +download`
+  allow `--output` paths under the current working directory, the temp root,
+  or `~/files`. The temp root is `/tmp` on Unix and the account's temp directory
+  on Windows. Paths outside those roots are rejected with `unsafe output path`
+  (exit code 2). Use one of those roots, or change into the destination
+  directory and pass a relative filename to `--output` (the built-in denylist
+  still applies). The raw `lark-cli api GET ... --output ...` form can reach
+  the HTTP request with an output path outside these roots.
+- **Sheet metadata.** `sheets +info` is absent (observed in lark-cli 1.0.96). Use
+  `sheets +workbook-info` to list worksheets. To query sheet IDs, titles, and
+  grid properties through the Sheets v3 API, run the following command.
+
+  ```bash
+  lark-cli api GET "/open-apis/sheets/v3/spreadsheets/<spreadsheet_token>/sheets/query"
+  ```

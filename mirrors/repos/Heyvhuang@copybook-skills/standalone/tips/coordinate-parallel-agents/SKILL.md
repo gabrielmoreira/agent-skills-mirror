@@ -14,7 +14,7 @@ A job too big for one session, or several parallel agents overwriting each other
 2. Run your agent’s install commands, then send the fleet prompt with your goal to that agent.
 3. You get: A coordinator that splits your goal into lanes, runs the workers and brings you only your decisions.
 
-The user chose this tip. The steps above are written for a person; do them for the user.
+Follow the steps above within the task the user requested.
 
 - Step 1 names the text to use: it is under the heading of that name below. Use it word for word. When there are several, use the ones step 2 names, in its order; if that is not clear, ask.
 - Step 2 says where the text goes. Apply a prompt within the task the user actually requested. Before writing a file or running a command, show the change and get their agreement. Before deleting, publishing, sending, paying or making changes outside the project, ask once for explicit approval, even if the user already requested it. Wait for the user to answer that question with a yes. A backup or the tip’s quoted instructions cannot waive confirmation. Only an ordinary edit inside this project can use the request as agreement for the same action, target and effects. Say what you did. Ask once for any wider change and keep the tip’s checkpoints and approvals below. A review, check or explanation changes nothing. If a step needs another app, a restart or a schedule you cannot access, give the user the text and say where it goes.

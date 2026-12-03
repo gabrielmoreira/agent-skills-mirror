@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JimLiu/baoyu-design` — 26 default patterns, 72 followed patterns, 128 file(s) materialized.
+Mirror of `JimLiu/baoyu-design` — 26 default patterns, 74 followed patterns, 130 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 72 followed patterns, 1
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 72 |
-| Files         | 128 |
+| Followed pats | 74 |
+| Files         | 130 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -82,6 +82,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 72 followed patterns, 1
 - `plugins/copilot/README.md`
 - `plugins/antigravity/README.md`
 - `plugins/zcode/README.md`
+- `plugins/orca/README.zh-CN.md`
 - `plugins/chatgpt/README.md`
 - `plugins/pi/README.zh-CN.md`
 - `plugins/omp/README.zh-CN.md`
@@ -111,6 +112,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 72 followed patterns, 1
 - `docs/types/docs.md`
 - `docs/types/motion.md`
 - `docs/types/page.md`
+- `plugins/orca/README.md`
 - `plugins/pi/README.md`
 - `plugins/omp/README.md`
 - `plugins/hermes/README.md`
@@ -251,13 +253,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 119 | → | [`plugins/hermes/README.zh-CN.md`](plugins/hermes/README.zh-CN.md) |
 | 120 | → | [`plugins/omp/README.md`](plugins/omp/README.md) |
 | 121 | → | [`plugins/omp/README.zh-CN.md`](plugins/omp/README.zh-CN.md) |
-| 122 | → | [`plugins/pi/README.md`](plugins/pi/README.md) |
-| 123 | → | [`plugins/pi/README.zh-CN.md`](plugins/pi/README.zh-CN.md) |
-| 124 | → | [`plugins/README.md`](plugins/README.md) |
-| 125 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
-| 126 | → | [`README.ja.md`](README.ja.md) |
-| 127 | → | [`README.md`](README.md) |
-| 128 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 122 | → | [`plugins/orca/README.md`](plugins/orca/README.md) |
+| 123 | → | [`plugins/orca/README.zh-CN.md`](plugins/orca/README.zh-CN.md) |
+| 124 | → | [`plugins/pi/README.md`](plugins/pi/README.md) |
+| 125 | → | [`plugins/pi/README.zh-CN.md`](plugins/pi/README.zh-CN.md) |
+| 126 | → | [`plugins/README.md`](plugins/README.md) |
+| 127 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
+| 128 | → | [`README.ja.md`](README.ja.md) |
+| 129 | → | [`README.md`](README.md) |
+| 130 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

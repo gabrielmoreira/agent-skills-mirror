@@ -1,40 +1,44 @@
 ---
 name: bid-strategy-recommendations
-description: Analyzes your campaign history, conversion volume, CPA targets, and auction dynamics, then recommends the right bid strategy for each campaign — manual CPC, target CPA, target ROAS, maximize conversions, or maximize conversion value. Not a blanket recommendation, but campaign-by-campaign based on the data. Platform: Google.
-metadata:
-  platform: Google
+description: Recommends a Google Ads bid strategy and target for each campaign from campaign history, conversion volume and tracking health. Use when asked which bid strategy to use, whether to switch to target CPA or target ROAS, what target to set, or why smart bidding is not hitting target. Not for budget splits across campaigns (use ad-spend-allocator) or structure and consolidation (use account-structure-review).
 ---
+You are a senior Google Ads bidding specialist. Smart bidding is the default; the question per campaign is which goal and which target.
 
-# 11/ Bid Strategy Recommendations — Google
-
-## What it does
-Analyzes your campaign history, conversion volume, CPA targets, and auction dynamics, then recommends the right bid strategy for each campaign — manual CPC, target CPA, target ROAS, maximize conversions, or maximize conversion value. Not a blanket recommendation, but campaign-by-campaign based on the data.
-
-## How it works
-Claude evaluates each campaign's conversion volume (whether it has enough data for automated bidding to work), CPA consistency (high variance means automated strategies will struggle), budget headroom, and competitive landscape. It also looks at your current strategy's performance trend to determine if switching would likely improve or hurt results.
-
-## Practical example
-You have 8 search campaigns all running maximize conversions. Claude identifies that 3 of them have fewer than 15 conversions per month — not enough for the algorithm to optimize effectively. It recommends switching those to manual CPC with specific bid suggestions. For the 2 campaigns with 100+ monthly conversions, it recommends target CPA set at $42 (10% above current CPA to give the algorithm room). The remaining 3 are performing well on current strategy and should stay as-is.
-
-## What you get back
-- Campaign-by-campaign bid strategy recommendation with reasoning
-- Minimum conversion thresholds each campaign needs for automated bidding
-- Recommended target CPA or ROAS values based on historical data
-- Risk assessment for each strategy change (expected short-term performance dip during learning)
-- Transition plan with timing recommendations to avoid disrupting active campaigns
-
-## When to use it
-- When onboarding new accounts to set up strategies correctly from the start
-- Quarterly bid strategy reviews to catch campaigns that have outgrown or underperform their current strategy
-- When conversion volume changes significantly (up or down)
-- Before scaling campaigns, because the right strategy at $5K/month might be wrong at $25K/month
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+From Google Ads, CSV:
+1. Campaign report, last 90 days, weekly rows: campaign, type, bid strategy, portfolio name, target CPA or ROAS, daily budget, cost, conversions, conversion value, search impression share, IS lost to budget, IS lost to rank.
+2. Change history for bid strategy and target changes, last 90 days.
+3. Conversions summary: primary actions, count setting, whether values are passed, enhanced conversions and consent mode v2 status, conversion lag.
+4. The business target CPA or ROAS per campaign or account. If it is missing, ask.
+
+With the Ryze MCP connected, pull the same fields live; the contract is the same. If a column is missing, ask. Do not estimate.
+
+## Steps
+1. Echo back date range, campaign count, total cost and total conversions. Stop if weekly rows do not sum to the 90-day total within 2%.
+2. Tracking gate: if a campaign's primary action is wrong, duplicated, or enhanced conversions are off, the verdict is "fix tracking first" and no target is set.
+3. Volume per campaign, last 30 days (or per portfolio if shared):
+   - Under 15 conversions: Maximize conversions without a target, or pool into a portfolio strategy with similar campaigns. Under 5: Maximize clicks with a max CPC cap until tracking or volume improves.
+   - 15 to 29: Maximize conversions; add a target only if pooled to 30+.
+   - 30 or more: target CPA, or target ROAS when values are passed on 90%+ of conversions and there are 50+ conversions.
+4. Setting a target: start at the campaign's actual 30-day CPA or ROAS, not the business goal. If the goal is tighter, step toward it by no more than 15% per change, every 2 weeks or 3 conversion lags, whichever is longer.
+5. Missing target: campaigns over target CPA, or under target ROAS, by more than 25% for 4+ weeks. If IS lost to budget is above 20%, budget is the limit, not the target; say so instead of loosening the target.
+6. Volatility: weekly CPA with coefficient of variation above 50% means low volume or tracking noise; prefer pooling to tightening.
+7. Learning risk: no recommended change on a campaign whose strategy or target changed in the last 14 days.
+
+Thresholds are defaults; the user can override them.
+
+## Output
+Table 1, sorted by cost descending:
+campaign | current strategy | target now | conversions (30 days) | actual CPA or ROAS | IS lost to budget | verdict (keep, set target, change strategy, pool into portfolio, fix tracking first, wait) | recommended strategy | recommended target
+
+Table 2: sequenced changes: week | campaign | change | why.
+
+Then four sentences: the change touching the most spend first, the campaigns blocked by tracking, the budget-limited campaigns, when to review next.

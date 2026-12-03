@@ -55,7 +55,7 @@ window.__omGame = {
 
 ## 4. Local Publish, Cloud Share (`web_publish`) & Offline ZIP (`exportZip`)
 
-- **Local publish:** `openmotion_game_validate` → `openmotion_game_set_status("ready")` → authorized `openmotion_game_publish` (workspace catalog only; never implies public hosting). Editing source via `write_files` demotes `ready`/`published` back to `building`.
+- **Local publish:** `openmotion_game_validate` → `openmotion_game_set_status("ready")` → authorized `openmotion_game_publish` (workspace catalog only; never implies public hosting). Editing playable source via `write_files` demotes `ready`/`published` back to `building`, while writing only non-playable auxiliary files (`wechat-minigame/`, `design/`, `assets/playtests/`, `assets-raw/`) preserves existing status.
 - **Cloud share (`openmotion_assets_use` `action:"web_publish"`, `targetKind:"game"`):** Explicitly requested only (requires signed-in OpenDesign account). Supports `command: "publish" | "status" | "unpublish" | "list"`.
 - **Unified lossless delivery (`web_publish` + `exportZip`):** Both share `buildPublishBundle()`:
   1. Excludes `game.json`, `design/`, `trailer/`, `assets/playtests/`, and `assets-raw/`.

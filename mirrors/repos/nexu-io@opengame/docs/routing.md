@@ -33,7 +33,7 @@ Every workspace destination has a canonical semantic pathname. Do not add new `/
 | Specialty studios | `/studios/:studioId` · `/studios/:studioId/:scene` | Covers `shorts`, `marketing`, `explainer`, `3d`, and `game` (with optional `?skill=...` or `?game=...`). |
 | Workflows / Scenarios | `/scenarios` · `/scenarios/:id` | Scenario hub (`?category=...`) and workspace (`?run=...&step=...&mode=agent`). |
 | Skills library | `/skills` · `/skills/:id` | Optional `?category=...`. |
-| Models & Model Hubs | `/models/:id` · `/model-hub/:id` | Provider-qualified model IDs are URL-encoded in `:id`. |
+| Models & Model Hubs | `/models/:id` · `/model-hub/:id` | Provider-qualified model IDs are URL-encoded in `:id`. Hub ids and the category aliases (`image`, `video`, `game`) live in `studio/src/motion/modelHubRoutes.ts`; a bare `/model-hub` or an unknown hub id resolves to Explore. Every `/model-hub` URL is standalone. |
 | Workspace assets | `/assets` · `/assets/:id` | Optional `?version=...` on `/assets/:id`. |
 | Brand Kit | `/brand-kit` · `/brand-kit/:id` | Official collection, `mine`, `new`, or a saved kit ID. |
 | Settings center | `/settings/:section` (including `/settings/mcp`) | Optional `?provider=...` on `/settings/providers` and `?entry_from=...` while inside Settings. |
@@ -44,6 +44,7 @@ Every workspace destination has a canonical semantic pathname. Do not add new `/
 
 - **Cross-page overlays and host embeds** remain orthogonal query parameters that compose cleanly on top of any canonical path: `?templates=1`, `?collection=...`, `?view=creators`, `?creator=...`, `?template=...`, `?embed=1`, `?hostChrome=1`, `?tracking_context=...`. Root template/embed links (`/?templates=1&embed=1`, `/?hostChrome=1`) intentionally stay at `/` without redirecting.
 - **Legacy bookmarks** (`/?page=...`, bare `/`, `/?project=...#project/...`, `/#project/...`, `/?session=...`) are transparently redirected in place via `LegacyQueryRedirect.tsx` (`replace`), preserving all orthogonal query parameters and `#project/...` hashes.
+- **Model hub aliases and fallbacks** (`/model-hub`, `/model-hub/image`, `/model-hub/<unknown>`, `/?page=model-hub`) are not handled by `LegacyQueryRedirect`: `readWorkspacePage` resolves them to a hub or to Explore, and an effect in `WorkspaceFrame.tsx` rewrites the address in place (`replace`) to `/model-hub/<hub-id>` or `/explore`, preserving orthogonal query parameters.
 
 ## Rules for adding or modifying a page
 

@@ -157,7 +157,7 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
 | `prompt_sent` | API | a person sends a prompt: the prompt POST, or inside the session create (workspace home, mobile, sessions board) | `model` (`default` = the project default), `attachment_count`, `at_create` |
 | `turn_completed` | API | an agent turn of a person's session ends | `status` (ok, error, aborted), `end_reason`, `duration_ms` |
 | `secret_created` | API | a new project secret (never its name or value) | `name_kind` (provider, other), `strategy` |
-| `provider_configured` | API | an LLM provider is connected | `provider`, `method` (api_key, oauth, subscription) |
+| `provider_configured` | API | an LLM provider is connected: a key saved in the Models dialog (`POST /v1/accounts/:id/secret-resources`, uuid from the key id), a key through the old project-secrets route, a ChatGPT or OpenCode device login, a Claude login | `provider` (a catalog id; a custom provider is `custom`), `method` (api_key, oauth, subscription); `backfilled: true` on the keys saved 2026-11-06 → 2026-12-02 before the dialog route sent it |
 | `provider_verified` | API | a provider credential check | `provider`, `state` |
 | `model_changed` | API | a person switches a session's model | `from`, `to`, `live_push` |
 | `connector_added` | API | a connector is added (never its slug) | `provider`, `app` |
@@ -210,6 +210,7 @@ model, a plan refusal) also fires `turn_completed`.
 - `provider_configured` is optional because only the Free plan needs a
   connected provider: it cannot use Kortix models (`plan_upgrade_required`).
   A paid plan skips the step and still counts.
+- Before 2026-12-02 a key saved in the Models dialog sent no `provider_configured`, so the step counted only ChatGPT and Claude logins (about 40 % of the people who connected a model). 306 keys from 2026-11-06 to 2026-12-02 19:22Z were backfilled from prod `account_secret_resources` with the live event's uuid; the keys saved between that time and the release that ships the fix are backfilled the same way after the release. A second run sends no duplicate: the uuid is the same.
 - The funnels use `session_created`, not `session_started`: one session boots
   many times.
 - An invited person never creates a workspace, so the self-serve funnel would

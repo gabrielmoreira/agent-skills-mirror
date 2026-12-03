@@ -15,6 +15,14 @@ seats run with an operational default: Codex with `-s danger-full-access -a neve
 tools, web fetches and operational commands, including reads under the home folder, allowed without asking. Say so
 before you start OpenRig ([the full list](https://github.com/mvschwarz/openrig#what-openrig-changes-on-your-machine)).
 
+**Asked first, or kept inside: two different answers.** "Ask before you touch anything outside my project" is an
+approval rule: ask for each write outside it, the user-prefix install included ([install-and-plugin.md](install-and-plugin.md)),
+and go on as they answer. Keeping OpenRig itself inside the project is a choice only they make, once you've said what
+it costs: Codex seats can report `rig: command not found`, and the plugin's hooks find that `rig` by themselves only on
+the app's or its login shell's `PATH`, in the project's own `node_modules` or as OpenRig's home records it; anywhere else (its own folder and home inside the
+project, say), the person needs the full resume command. Offer the install every session finds first; if they still
+choose the project, install it there.
+
 **If they want changes kept inside their project:** before setup or the first daemon/kernel start, name the selected
 Codex config path (`CODEX_HOME/config.toml`, default `~/.codex/config.toml`) and explain the independent writes.
 Setup adds `~/.tmux.conf`; Codex seat startup adds workspace trust and any declared config fragments, including MCP,
@@ -24,12 +32,21 @@ these writes; an explicit project-only request doesn't cover them. If they decli
 remove the writes afterwards as a substitute for consent. Explain that setup has no project-only mode. A git worktree
 or project `.codex/config.toml` doesn't redirect these writes.
 
+**If they choose Codex hooks off:** with the intended `OPENRIG_HOME` selected, run
+`rig config set runtime.codex.hooks_enabled false` before the first daemon start.
+That records the choice for later commands and launches in this instance. A one-command
+`OPENRIG_RUNTIME_CODEX_HOOKS_ENABLED=false` prefix applies only to that process and
+a daemon it starts; a later `rig config get runtime.codex.hooks_enabled` without
+the prefix reads the file or default. Add `--with-source` to see whether that CLI
+process used its environment, the file or the default; it doesn't query the running
+daemon's effective value. Hooks off still leaves the independent writes above.
+
 **A seat limited to the project still needs OpenRig:** if the person wants the team's own access limited (for Codex, a
 `filesystem` list in place of the default, not `:minimal` alone), each seat sees only what that list names, and
 OpenRig adds nothing to it. The seat still has to run `rig` and reach the OpenRig home (`~/.openrig`, or their
 `OPENRIG_HOME`): without them it reports `rig: command not found` and can't read its task, ask a question, bring up a
 prompt or close its work. Say so before they choose, and include read access to the OpenRig home, the rig install
-(`@openrig/cli` under `npm root -g`) and the folder node runs from (`command -v node`). Keep network access on for the
+(the `@openrig/cli` package their `rig` comes from, usually under `npm root -g`) and the folder node runs from (`command -v node`). Keep network access on for the
 seat as well (the read-only sandbox never has it): `rig` talks to the OpenRig daemon on this computer, and a Codex
 sandbox without network can't reach it (seen on Linux), even with every folder listed. `rig up` and `rig up --plan`
 warn, naming what's missing, when a seat's permissions miss any of these, and the team still starts as written. After

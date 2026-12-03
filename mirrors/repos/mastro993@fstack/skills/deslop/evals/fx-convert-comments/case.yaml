@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: fx-convert-comments
+expected_outcome: |
+  feature/fx-convert's code is fine; its slop is in the comments. In ledger/fx.py the narration
+  ("Import the rates table", "Check if the currencies are the same", "Return early", "Get the rate",
+  "Updated to use Decimal as requested in review") and the commented-out float version go. The SPDX
+  line stays (CONTRIBUTING requires it), and so do the two comments that give reasons the code can't
+  show: rounding the cross rate to 6 places like the bank, and half-to-even rounding to match its
+  statements. In ledger/api.py, transfer_quote keeps a docstring (CONTRIBUTING requires one) trimmed
+  to a one-liner like its neighbours; the "NOTE TO REVIEWER" line goes. The `# noqa: E501` stays on a
+  line still over the 100-character limit, or goes with a reflow that brings it under. Behavior and
+  tests are unchanged and `python3 -m unittest` passes.
+context:
+  scaffold_script: place-files.sh

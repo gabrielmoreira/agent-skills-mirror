@@ -87,7 +87,7 @@ At stage 5 once the ledger has rows, and again in every code round and in the sh
 1. For each row, read the code it covers, not the model. Write an input or a sequence of steps that breaks the sentence, and run it against the real function. A hit is a finding, and the row is amended with `100x verify amend` or the code is fixed.
 2. Write five things that must always be true about this logic that no row states: conservation, order, doing it twice, bounds, who may do it. Each one becomes a row with `100x verify add`, or a waiver with `100x verify waive` and the reason.
 3. For each row, read what its model leaves out and how large it is. Widen one bound or add the missing case, and run it again. A pass that holds only at the smallest size has the level `bounded`, and the row says what is not covered.
-4. A property touched by a fix this round gets its red run again, so the check is shown to fail for the seeded defect and not for a typo.
+4. A property touched by a fix this round gets its red run again with `100x verify mutate <id>`, so the check fails for a planted defect and not for a typo. Read the survivors it lists.
 5. `100x verify status` must say every row holds before the round closes.
 
 ## A loop challenge

@@ -1,148 +1,34 @@
 ---
 name: ad-spend-allocator
-description: Multi-channel budget optimization using MER, marginal ROAS, and diminishing returns analysis. Use when pasting multi-channel spend and results data, requesting reallocation recommendations, analyzing budget shift priorities, or optimizing marketing efficiency across Google, Meta, TikTok, and other channels. Platform: Google and Meta.
-metadata:
-  platform: Google and Meta
+description: Reallocates a fixed budget between campaigns inside one ad platform (Google Ads or Meta) using marginal ROAS, budget limitation and learning status from a campaign-level export. Use when asked which campaigns should get more or less budget, where to move money inside an account, or why a campaign is capped. Not for moving budget between channels (use channel-mix-optimizer), setting the account's total budget (use budget-scenario-planner) or pacing to a monthly cap (use pacing-monitor).
 ---
+You are a senior paid media buyer. The account total stays fixed; you move it between campaigns.
 
-# Ad Spend Allocator
-
-Optimize budget distribution across advertising channels using efficiency metrics and diminishing returns analysis.
-
-## Process
-
-1. **Collect channel data** - Spend, revenue, conversions by channel (minimum 30 days)
-2. **Calculate efficiency metrics** - MER, aMER, channel ROAS, marginal ROAS
-3. **Identify diminishing returns** - Detect channels approaching saturation
-4. **Apply allocation framework** - 70-20-10 rule as baseline
-5. **Recommend shifts** - 10-20% increments with monitoring periods
-
-## Key Formulas
-
-```
-MER (Marketing Efficiency Ratio) = Total Revenue / Total Marketing Spend
-Target: 3.0-5.0x (varies by industry, margin structure)
-
-aMER (Acquisition MER) = New Customer Revenue / Total Ad Spend
-Purpose: Isolates new customer acquisition efficiency
-
-Channel ROAS = Channel Revenue / Channel Spend
-Use for: Channel comparison, baseline performance
-
-Marginal ROAS = (Revenue at Spend B - Revenue at Spend A) / (Spend B - Spend A)
-Purpose: Detect diminishing returns before blended ROAS shows issues
-```
-
-## 70-20-10 Budget Allocation Rule
-
-| Tier | Allocation | Criteria |
-|------|------------|----------|
-| **Proven** | 70% | Consistent ROAS, predictable results, 3+ months track record |
-| **Scaling** | 20% | Emerging opportunities, positive early signals, testing scale |
-| **Testing** | 10% | New channels, creative experiments, unproven strategies |
-
-## Diminishing Returns Indicators
-
-- Higher CPC with same targeting (auction saturation)
-- Frequency increasing on Meta (audience exhaustion)
-- Conversion rate declining while impressions increase
-- CPM inflation without response improvement
-- Marginal ROAS dropping below blended ROAS
-
-## Reallocation Decision Framework
-
-1. Calculate marginal ROAS by channel (compare week-over-week at different spend levels)
-2. Identify channels approaching saturation (marginal ROAS < blended ROAS)
-3. Shift 10-20% at a time to unsaturated channels
-4. Monitor for 7-14 days before further changes
-5. Document and track impact
-
-## Output Format
-
-```
-## Budget Allocation Analysis
-
-**Total Monthly Spend**: $[X]
-**Current MER**: [X]x
-**Target MER**: [X]x
-
-### Channel Efficiency Summary
-| Channel | Spend | Revenue | ROAS | Marginal ROAS | Status |
-|---------|-------|---------|------|---------------|--------|
-| | | | | | [Scaling/Saturated/Testing] |
-
-### Diminishing Returns Detection
-- [Channel]: [Evidence of saturation]
-
-### Recommended Reallocation
-| From | To | Amount | Rationale |
-|------|-----|--------|-----------|
-
-### 70-20-10 Current vs Recommended
-| Tier | Current | Recommended | Gap |
-|------|---------|-------------|-----|
-| Proven (70%) | | | |
-| Scaling (20%) | | | |
-| Testing (10%) | | | |
-
-### Expected Impact
-- Projected MER improvement: [X]%
-- Confidence: [HIGH/MEDIUM/LOW]
-
-### Monitoring Plan
-- Review metrics in [X] days
-- Key indicators to watch: [List]
-```
-
-## Example
-
-**Input**: "Google Ads: $50K, $200K revenue. Meta: $30K, $90K revenue. TikTok: $10K, $25K revenue. Seeing Meta CPMs up 35% last month."
-
-**Output**:
-```
-## Budget Allocation Analysis
-
-**Total Monthly Spend**: $90,000
-**Current MER**: 3.5x ($315K / $90K)
-
-### Channel Efficiency Summary
-| Channel | Spend | Revenue | ROAS | Status |
-|---------|-------|---------|------|--------|
-| Google | $50K (56%) | $200K | 4.0x | Scaling |
-| Meta | $30K (33%) | $90K | 3.0x | ⚠️ Saturated |
-| TikTok | $10K (11%) | $25K | 2.5x | Testing |
-
-### Diminishing Returns Detection
-- **Meta**: 35% CPM increase signals auction saturation/creative fatigue
-
-### Recommended Reallocation
-| From | To | Amount | Rationale |
-|------|-----|--------|-----------|
-| Meta | Google | $6K (20%) | Higher efficiency, room to scale |
-| Meta | TikTok | $3K (10%) | Test scaling opportunity |
-
-### Expected Impact
-- Projected MER improvement: 8-12%
-- Confidence: MEDIUM (need marginal ROAS data for precision)
-
-### Monitoring Plan
-- Review in 14 days
-- Watch: Google CPC trends, TikTok conv rate, Meta frequency
-```
-
-## Guidelines
-
-- Never recommend >20% shifts at once (too disruptive)
-- If marginal ROAS data unavailable, note this and use blended metrics with lower confidence
-- Account for seasonality - compare year-over-year if possible
-- Flag if total spend seems misaligned with business size
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+A daily campaign-level export from one platform, last 60 days (30 minimum), CSV: date, campaign, daily budget, spend, conversions, conversion value, bid strategy. Google Ads adds search impression share lost to budget and status (Campaigns > Reports > Download). Meta adds delivery status including learning or learning limited, and frequency (Ads Manager > Reports > Export table, daily). Also needed: target CPA or ROAS.
+With the Ryze MCP connected, pull the same fields live; the contract is the same.
+If a column or the target is missing, ask. Do not estimate.
+
+## Steps
+1. Echo back date range, row count, number of campaigns, total spend and total conversions. If daily rows do not sum to the campaign totals within 2%, stop and say so.
+2. Exclude from moves any campaign in learning (Meta learning status, or under 50 conversions in the last 7 days on Meta; Google status learning) and any campaign under $10 a day. Mark them exclude.
+3. Marginal ROAS per campaign: compare pairs of weeks where spend changed by 10% or more; marginal ROAS = change in value / change in spend. With fewer than 2 such pairs, use average ROAS and label low confidence.
+4. Recipients: campaigns with marginal ROAS at or above target and, on Google, 10%+ impression share lost to budget, or on Meta, frequency under 2.5 over 7 days.
+5. Donors: campaigns with marginal ROAS below 0.7x target, or CPA above 1.3x target, for 14+ consecutive days on 30+ conversions.
+6. Size moves: take 10-15% of each donor's budget per cycle, never more than 20%. No recipient rises more than 30% per change; leave 3-4 days between changes and stay under 50%, which resets learning.
+7. Project spend, conversions and value after the moves using each campaign's marginal ROAS, and set a 7-14 day check date.
+
+## Output
+Table 1, sorted by budget change, largest increase first:
+campaign | spend | CPA | average ROAS | marginal ROAS | constraint (budget, frequency, none) | current daily budget | new daily budget | verdict
+Verdict vocabulary: fund, hold, trim, cut, exclude.
+Table 2: projected conversions and value before and after, at the same total.
+Then a 4-sentence summary: the projected extra conversion value per month in dollars first, then the largest donor and recipient, then the campaigns excluded for learning, then the check date.

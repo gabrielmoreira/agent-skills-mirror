@@ -19,7 +19,7 @@ or a tick it calls (`projects/maintenance.ts`, `projects/reaping/`,
 retention) set `updatedAt: new Date()` on every session whose branch it
 deleted. The first sessions created in August crossed 90 days on 2026-11-01.
 From then on, every user saw their 90-day-old sessions in the sidebar's
-"Today" section. 3,146 sessions in 630 projects in 7 days. A user who opened
+"Today" section, across hundreds of projects in 7 days. A user who opened
 one waited ~100 s for a cold start of a 3-month-old box.
 
 **Enforcement:**

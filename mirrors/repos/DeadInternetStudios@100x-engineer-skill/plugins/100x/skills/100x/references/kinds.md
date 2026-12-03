@@ -51,9 +51,9 @@ Anything with logic that can be stated: a workflow, a permission rule, a state m
 1. Find the well defined part and pull it into functions that only use their inputs.
 2. Write the six properties in plain sentences with the repo's names: state, transitions, preconditions, postconditions, invariants and liveness under named assumptions. [properties.md](properties.md) has the table and the procedure.
 3. Start from `assets/property-checker.mjs`. Replace the implementation block with imports of the project's own functions and the model block with the properties. The checker visits every reachable state and prints `pass` or `FAIL` for each invariant, each step's guard and postcondition, deadlock, coverage and each liveness line, with the shortest steps to a failure.
-4. Record each property with `100x verify add`, with a failing run on a seeded defect in `verify/red/<id>.txt`, then `100x verify run`.
+4. Record each property with `100x verify add` and `100x verify run`. Then run `100x verify mutate <id>`. It plants single-edit defects in copies of the covered code and keeps the first one the check catches as `verify/red/<id>.txt`. Read every survivor it lists. The model must try zero, a negative, a fraction and a value past each limit, say how a refusal fails, and pin every field a step changes, as [properties.md](properties.md) says.
 
-Done means every property holds at the level the ledger names, `100x verify status` shows no stale, broken or unproven row, and the output says whether the search was exhaustive. Show the check can fail: remove a guard, change a limit, or make one step loop, and watch a named property go red. `FAIL guard:pay` means the code and the spec disagree about when a step is allowed. `FAIL live:...` gives the steps into the state the run never leaves.
+Done means every property holds at the level the ledger names, `100x verify status` shows no stale, broken or unproven row, and the output says whether the search was exhaustive. Show the check can fail. The `100x verify mutate` count says how many planted defects it noticed. By hand you can also remove a guard, change a limit, or make one step loop, and watch a named property go red. `FAIL guard:pay` means the code and the spec disagree about when a step is allowed. `FAIL live:...` gives the steps into the state the run never leaves.
 
 ## fresh-data
 

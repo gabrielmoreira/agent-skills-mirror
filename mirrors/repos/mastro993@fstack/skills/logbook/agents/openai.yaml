@@ -1,0 +1,5 @@
+interface:
+  display_name: "Logbook"
+  short_description: "Log an agent's decisions and checks with evidence, and have someone else check the log"
+policy:
+  allow_implicit_invocation: false

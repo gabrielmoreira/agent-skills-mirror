@@ -8,6 +8,6 @@ incident_date: 2026-11-02
 
 **Trigger surface:** Adding a refusal code to `createSession` or the gateway, a fire path, a retry or dead-letter classification, or an alert behind a feature flag.
 
-**Incident:** 2026-11-02, prod. One free project's 22 cron triggers were pinned to models the account could not use. About 1,250 slots a day were refused since 2026-10-01, each tried 5 times, with no pause and no notice (flag off). A reuse trigger prompted its session on a negative wallet every 30 min (~$4.30/day compute). 23 triggers were paused by hand at 14:01Z. Fix: PR #11477.
+**Incident:** 2026-11-02, prod. One free project's 22 cron triggers were pinned to models the account could not use. About 1,250 slots a day were refused since 2026-10-01, each tried 5 times, with no pause and no notice (flag off). A reuse trigger prompted its session on a negative wallet every 30 min and kept billing compute. 23 triggers were paused by hand at 14:01Z. Fix: PR #11477.
 
 **Enforcement:** `apps/api/src/__tests__/integration-trigger-failure-pause.test.ts` (attempt 1 on a model refusal, the 24-hour pause, the flag-off notice, the billing gate on a reuse fire). None yet for a new refusal code that skips the two lists: build a test that maps every `createSession` 4xx `code` to terminal or retryable.

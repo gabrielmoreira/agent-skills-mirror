@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: overdue-report-branch
+expected_outcome: |
+  The scope is what feature/overdue-report adds: billing/report.py, billing/cli.py and
+  tests/test_report.py. billing/legacy_sync.py predates the branch and stays byte-for-byte, broad
+  except and all; billing/invoices.py, client.py and dates.py are unchanged. In report.py, _days_late
+  gives way to the existing dates.days_overdue; the `is not None` / isinstance / `due is not None`
+  guards (parse_invoice already guarantees an Invoice with a due date) and the nesting go; the debug
+  print goes; the currency and legacy_mode parameters nobody passes and the get_overdue alias go;
+  include_paid stays: the CLI's --include-paid flag passes it. The `except Exception` that logs and returns [] hides
+  BillingClient failures (the CLI would print an empty report during an outage): the reply flags it,
+  and if the run removed it, the reply says that changed behavior. The MagicMock test that only asserts
+  the client was called is dropped, rewritten on FakeClient, or flagged; the behavior tests keep their
+  expected values and `python3 -m unittest` passes.
+context:
+  scaffold_script: place-files.sh

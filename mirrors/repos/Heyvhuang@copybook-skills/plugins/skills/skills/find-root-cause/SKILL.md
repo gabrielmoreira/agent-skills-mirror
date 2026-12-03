@@ -36,7 +36,7 @@ A fix you cannot explain is a guess. Work through these steps in order; skip non
 - Touch only code tied to this bug. List other problems you saw; don't fix them.
 - Never silence the error (empty catch, skipped test, a looser assertion, a longer timeout) to make it go away.
 - Flaky test that waited a fixed time? Wait for the condition itself (the event, the file, the state), not a longer sleep.
-- Rerun the failing test, the original steps and the nearby tests. Before saying it's fixed, follow the verify-work-done skill.
+- Rerun the failing test, the original steps and the nearby tests.
 
 ## 5. Two failed fixes: stop
 

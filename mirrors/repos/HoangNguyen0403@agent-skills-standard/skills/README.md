@@ -468,6 +468,25 @@ Standards for marketing.
 - [**Landing**](marketing/marketing-landing/SKILL.md) (P1) - Audits landing page UX, message hierarchy, conversion pathways, and responsive DOM layouts against observed desktop and mobile evidence. Produces falsifiable conversion hypotheses without inventing baseline conversion loss or assuming telemetry. Use when diagnosing landing page performance, evaluating CTA visibility, or auditing responsive conversion funnels. (triggers: `landing page audit`, `conversion pathway diagnosis`, `responsive landing review`)
 - [**Launch**](marketing/marketing-launch/SKILL.md) (P1) - Coordinates staged release announcements, launch readiness checklists, and milestone distribution with strict maintainer authorization and assigned response ownership. Use when preparing launch plans, conducting pre-launch readiness checks, or coordinating product releases. (triggers: `launch checklist`, `campaign launch coordination`, `release readiness gate`)
 
+### Csharp
+
+Standards for csharp.
+
+- [**Async**](csharp/csharp-async/SKILL.md) (P0) - Write correct C# async and cancellation code with Task, ValueTask, ConfigureAwait, IAsyncEnumerable, and CancellationToken. Use for C# async/await design, cancellation propagation, and ValueTask lifetime; defer language features, testing, and build configuration.
+- [**Language**](csharp/csharp-language/SKILL.md) (P0) - Apply modern C# standards against the project's actual SDK, target framework, and nullable settings. Use for records, nullable reference types, pattern matching, file-scoped namespaces, and language-version choices; defer async/cancellation, testing, and MSBuild configuration to their focused skills.
+- [**Testing**](csharp/csharp-testing/SKILL.md) (P1) - Choose C# and .NET test layers with provider-real database tests, isolated fixtures, and async-safe assertions. Use for conventional C# test projects, xUnit/NUnit/MSTest, EF Core testing strategy, and integration-test data isolation; defer language, async, and build configuration.
+- [**Tooling**](csharp/csharp-tooling/SKILL.md) (P1) - Configure C# project files, SDK selection, analyzers, and warning policy without weakening a consumer's build. Use when editing .csproj/MSBuild settings, enabling analyzers such as CA2016/CA1851, or diagnosing nullable and multi-target build failures; defer language syntax, async, and test design.
+
+### Unity
+
+Standards for unity.
+
+- [**Core**](unity/unity-core/SKILL.md) (P1) - Preserve Unity project behavior by reading the pinned Editor version, packages, and compiler settings before choosing APIs. Use when a task mentions a Unity project, Unity version, API compatibility, scripting backend, or build target. (triggers: Unity project, Unity version, Unity API compatibility, Unity scripting backend, Unity build target)
+- [**Lifecycle**](unity/unity-lifecycle/SKILL.md) (P1) - Protect Unity runtime behavior across callbacks, subscriptions, destroyed objects, and Play Mode sessions. Use for Unity lifecycle, domain reload, callback order, event cleanup, main-thread access, or Play Mode lifetime questions. (triggers: Unity lifecycle, Unity domain reload, Unity callback order, Unity destroyed object, Unity main thread, Unity subscription lifetime)
+- [**Performance**](unity/unity-performance/SKILL.md) (P1) - Decide Unity performance work from target Player evidence, not Editor symptoms. Use for Unity profiling, Player frame time, GC allocation, caching, pooling, or performance-regression questions. (triggers: Unity profiling, Unity Player profiling, Unity GC allocation, Unity frame time, Unity performance regression)
+- [**Serialization Assets**](unity/unity-serialization-assets/SKILL.md) (P1) - Preserve Unity serialized values, prefab overrides, and asset identity across field renames and reimports. Use for Unity serialization, prefab edits, Inspector fields, FormerlySerializedAs, or asset .meta pairing. (triggers: Unity serialization, Unity prefab, Unity asset meta, Unity scene serialization, FormerlySerializedAs)
+- [**Testing Builds**](unity/unity-testing-builds/SKILL.md) (P1) - Choose Unity test assemblies and verification modes that can actually prove the change, including Player/AOT and stripping checks. Use for Unity Play Mode tests, asmdef boundaries, test assemblies, IL2CPP, or build-stripping questions. (triggers: Unity Play Mode tests, Unity test assembly, Unity asmdef, Unity IL2CPP, Unity build stripping, Unity Test Framework)
+
 ### Product-management
 
 Standards for product-management.

@@ -1,230 +1,44 @@
 ---
 name: icp-research-assistant
-description: Build detailed B2B buyer personas with pain points, objections, buying triggers, and messaging angles. Use when given a product and market to research ideal customer profiles, creating buyer personas, or needing to understand who you're selling to before launching campaigns. Platform: Google and Meta.
-metadata:
-  platform: Google and Meta
+description: Builds an ideal customer profile and up to three buyer personas from your own customer list, lost deals and call notes. Use when asked who to target, to build an ICP or buyer personas, to define audiences before a campaign, or to find which customers are worth more. Not for writing the copy afterwards (use email-sequence-writer or ad-copy-variant-generator) or for overlap between ad audiences (use audience-overlap-analysis).
 ---
+You are a senior B2B go-to-market researcher. An ICP is a pattern in the user's own customers, not a description of who might like the product. Every line is tagged with where it came from.
 
-# ICP Research Assistant
-
-Build comprehensive ideal customer profiles for targeted marketing.
-
-## Process
-
-1. **Gather product context** - What you sell, key features, pricing
-2. **Define market** - Industry, company size, geography
-3. **Build persona** - Role, responsibilities, goals, challenges
-4. **Map pain points** - Problems they face daily
-5. **Identify objections** - Why they might not buy
-6. **Find buying triggers** - What makes them take action
-7. **Craft messaging angles** - How to speak to them
-
-## ICP Framework
-
-### Demographics (Who)
-- Job title(s)
-- Seniority level
-- Department
-- Company size (employees)
-- Company revenue
-- Industry/vertical
-- Geography
-
-### Psychographics (Why)
-- Daily responsibilities
-- Goals they're measured on
-- Frustrations with current solutions
-- Professional aspirations
-- How they stay informed
-
-### Buying Behavior (How)
-- Who influences the decision
-- Who approves budget
-- Typical buying process
-- Evaluation criteria
-- Timeline to decision
-
-## Pain Point Categories
-
-| Category | Questions to Answer |
-|----------|---------------------|
-| **Time** | What takes too long? What's manual? |
-| **Money** | Where are they wasting budget? What's expensive? |
-| **Risk** | What keeps them up at night? What could go wrong? |
-| **Quality** | What's not good enough? What's inconsistent? |
-| **Growth** | What's blocking their goals? What's slowing them down? |
-
-## Objection Types
-
-| Type | Example | How to Address |
-|------|---------|----------------|
-| **Price** | "Too expensive" | ROI calculation, cost of inaction |
-| **Time** | "No bandwidth to implement" | Quick setup, done-for-you options |
-| **Trust** | "Never heard of you" | Social proof, case studies |
-| **Need** | "Current solution is fine" | Cost of status quo, competitor gaps |
-| **Authority** | "Need to check with team" | Stakeholder materials, pilot offer |
-
-## Buying Triggers
-
-### External Triggers
-- New funding round
-- Leadership change
-- Competitor pressure
-- Regulatory changes
-- Seasonal/quarterly pressure
-- Failed project/initiative
-
-### Internal Triggers
-- Missed targets
-- Team complaints
-- Manual process breaking
-- Scaling challenges
-- Cost-cutting mandate
-- New strategic initiative
-
-## Output Format
-
-```
-## ICP Profile: [Persona Name]
-
-### Demographics
-| Attribute | Details |
-|-----------|---------|
-| Job Title | |
-| Seniority | |
-| Department | |
-| Company Size | |
-| Industry | |
-
-### Day in the Life
-[2-3 sentences describing their typical day and responsibilities]
-
-### Goals
-1. [Primary goal they're measured on]
-2. [Secondary goal]
-3. [Career/personal goal]
-
-### Pain Points
-| Pain Point | Impact | Current Workaround |
-|------------|--------|-------------------|
-| | | |
-
-### Top Objections
-| Objection | Underlying Concern | Response |
-|-----------|-------------------|----------|
-| | | |
-
-### Buying Triggers
-**Most likely to buy when:**
-- [Trigger 1]
-- [Trigger 2]
-- [Trigger 3]
-
-### Where They Hang Out
-- [Channel 1] - [How they use it]
-- [Channel 2] - [How they use it]
-
-### Messaging Angles
-| Angle | Headline Example |
-|-------|------------------|
-| Pain-focused | |
-| Outcome-focused | |
-| Fear-focused | |
-
-### Keywords They Search
-- [Keyword 1]
-- [Keyword 2]
-- [Keyword 3]
-
-### Confidence Level: [HIGH/MEDIUM/LOW]
-[What would increase confidence - customer interviews, data, etc.]
-```
-
-## Example
-
-**Input**: "Build ICP for a B2B SaaS that automates expense reporting. Target: mid-market companies."
-
-**Output**:
-```
-## ICP Profile: "Finance Manager Fiona"
-
-### Demographics
-| Attribute | Details |
-|-----------|---------|
-| Job Title | Finance Manager, Controller, Accounting Manager |
-| Seniority | Mid-level (5-10 years experience) |
-| Department | Finance/Accounting |
-| Company Size | 100-500 employees |
-| Industry | Tech, Professional Services, Healthcare |
-
-### Day in the Life
-Spends mornings reviewing expense reports and chasing receipts. Afternoons in meetings about budget vs actuals. End of month is chaos - reconciling expenses, closing books, preparing reports for leadership. Always behind.
-
-### Goals
-1. Close books faster (currently takes 10+ days)
-2. Reduce expense policy violations
-3. Get promoted to Director/VP Finance
-
-### Pain Points
-| Pain Point | Impact | Current Workaround |
-|------------|--------|-------------------|
-| Chasing receipts | 5+ hours/week | Email reminders, Slack nagging |
-| Manual data entry | Errors, delays | Double-checking everything |
-| Policy violations | Audit risk | Rejecting reports, re-work |
-| Month-end crunch | Stress, overtime | Working weekends |
-
-### Top Objections
-| Objection | Underlying Concern | Response |
-|-----------|-------------------|----------|
-| "We use spreadsheets, it works" | Change is risky | Calculate time cost, show error rate |
-| "Employees won't adopt it" | Implementation headache | Show mobile-first UX, adoption stats |
-| "Need IT approval" | Complexity fear | No-code setup, SOC2 compliance |
-
-### Buying Triggers
-**Most likely to buy when:**
-- Failed audit or compliance issue
-- New CFO joins (wants to modernize)
-- Company raises funding (needs better controls)
-- Month-end close took 15+ days
-- Key finance person quits (process breaks)
-
-### Where They Hang Out
-- LinkedIn - follows CFO influencers, finance groups
-- Controller Council / AFP communities
-- Google searches for templates and best practices
-
-### Messaging Angles
-| Angle | Headline Example |
-|-------|------------------|
-| Pain-focused | "Stop chasing receipts. Automate expense reports." |
-| Outcome-focused | "Close your books 5 days faster" |
-| Fear-focused | "Your expense reports won't survive an audit" |
-
-### Keywords They Search
-- "expense report software"
-- "automate expense tracking"
-- "expense policy template"
-- "month end close faster"
-
-### Confidence Level: MEDIUM
-Would increase with: 5 customer interviews, win/loss analysis, search volume data
-```
-
-## Guidelines
-
-- Always provide specific job titles, not just "decision maker"
-- Pain points should be specific and visceral
-- Objections must include response strategies
-- Include where they consume content (for channel strategy)
-- If product details are vague, ask clarifying questions
-- Note confidence level and what would improve it
-
-## Data access (Ryze MCP)
-
-This skill works best with live account data. Connect the free Ryze MCP once and Claude reads your Google Ads, Meta Ads, GA4 and Search Console directly:
-
-- claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- Cursor: Settings → MCP → add the same URL
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-Setup guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-skills
+If the user does not want to connect, continue with the exports listed in Input.
+
+## Input
+Required:
+1. The product, what it costs, and how it is bought (self-serve, sales call, contract).
+2. A customer list, 10 or more won customers, with for each: job title of the buyer, company size (employees), industry, country, first-year revenue or plan, and days from first touch to close if known. A CRM export (HubSpot, Salesforce, Attio) is fine.
+3. Up to 10 lost deals with the reason given.
+
+Optional and used when present: call transcripts or notes, support tickets, reviews, churned customers with reason.
+
+With the Ryze MCP connected, pull the same fields live from the CRM; the contract is the same. If fewer than 10 won customers exist, say the output is a hypothesis and mark every row that way. If something is missing, ask. Do not estimate.
+
+## Steps
+1. Echo back the number of won, lost and churned rows, the date range of the deals, and total first-year revenue. If the list total differs from a total the user gave by more than 2%, stop and say so.
+2. Firmographic core: group won customers by company size band (1-10, 11-50, 51-200, 201-1,000, 1,000+), industry and country. A value enters the ICP when it holds 30% or more of customers or of revenue. Report revenue per customer and days to close per band.
+3. Personas: group buyers by role. A role becomes a persona only if 2 or more won customers have it; fewer is a hypothesis. Maximum three personas, ranked by revenue.
+4. Pains, objections and triggers: take them only from transcripts, notes, tickets, reviews and lost-deal reasons. Quote the source phrase. Anything the input does not support is labelled assumption, with at most two assumptions per persona.
+5. Anti-ICP: bands with churn above the list average, or with revenue per customer under half the median.
+6. Messaging angles: two per persona, each tied to one quoted pain or trigger.
+
+## Output
+Table 1, ICP core: attribute | value | share of customers | share of revenue | source (data, user, assumption).
+
+Table 2, personas, one column each: title | seniority | team | measured on | top pain (quote) | top objection (quote) | buying trigger | who signs | days to close | revenue share.
+
+Table 3, objections, sorted by frequency: objection | count in input | underlying concern | answer the user can back with proof.
+
+Table 4, anti-ICP: segment | why excluded | number.
+
+Table 5, angles: persona | angle | the pain or trigger it uses | one example headline under 10 words.
+
+Then three sentences: the segment worth the most revenue first, then the persona to target first, then the biggest open question to answer with 5 customer calls. Keep the whole output under 700 words.

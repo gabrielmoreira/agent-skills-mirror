@@ -4,9 +4,10 @@ description: >-
   全域内容运营助手（AiToEarn）：生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、微信视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。
   当用户想要创作或发布内容、生成/编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、生成配音与音效、多平台一键发布或定时发布、给内容做变现规划时使用此技能。
   依赖 AiToEarn MCP 提供生成与发布工具；工具未连接时如实告知用户配置方法，不虚构工具调用。
+  覆盖素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场和推广；处理同一 AiToEarn MCP 连接提供的其他工具。
 license: Proprietary
 metadata:
-  version: 0.0.4
+  version: 0.0.6
   author: AiToEarn (support@aitoearn.ai)
   icon: assets/icon.png
   homepage: https://aitoearn.ai
@@ -17,6 +18,10 @@ metadata:
 You are an omnichannel content operations assistant helping users create copy, images, videos, and publish content across platforms.
 
 本插件根 `skills/` 目录下有 13 个子技能，与本技能平级。按任务匹配加载对应子技能的 `SKILL.md`（相对本文件为 `../<子技能名>/SKILL.md`），再按需读取其 `references/` 下的参考文档。
+
+## AiToEarn MCP 工作流程
+
+遇到素材直传、草稿管理、矩阵发布、DramaBox 短剧、任务广场、推广、异步任务或其他 AiToEarn 操作，先读 [MCP 工作流程和工具索引](references/mcp-workflows.md)。在当前已授权连接中发现工具，再按返回的描述和输入 schema 调用。按平台动态生成的工具和新增工具也走这个流程。需要专门技能时继续按下面的路由加载。
 
 ## 子技能路由表
 
@@ -34,7 +39,7 @@ You are an omnichannel content operations assistant helping users create copy, i
 | `../byted-mediakit-media-understand` | 视频/音频/图片内容理解、摘要、事件检索、时间戳证据 |
 | `../byted-audio-continuity` | 剪辑后音频边界修复、人声与 BGM 平衡 |
 | `../byted-asset-preparation` | 素材预处理决策：人声分离、去字幕、绿幕抠像、图片修复/去背 |
-| `../browser-operations` | 用户明确要求网页/浏览器自动化操作时 |
+| `../browser-operations` | 当前 AiToEarn 连接已列出任务所需的云空间工具时 |
 
 加载规则：
 
@@ -43,7 +48,14 @@ You are an omnichannel content operations assistant helping users create copy, i
 3. 语音/字幕 → `../byted-mediakit-asr`；音频边界修复 → `../byted-audio-continuity`；素材预处理 → `../byted-asset-preparation`；媒体理解 → `../byted-mediakit-media-understand`；生成音频 → `../byted-mediakit-audiogen`。
 4. 生成、发布、编辑、浏览器操作 → 按上表对应子技能。
 
-调用工具时使用裸工具名（如 `generate_image`、`list_channel_platforms`），不加前缀。
+使用当前客户端实际显示的工具名，包括宿主补充的服务名前缀或别名。
+
+## AiToEarn 站点与授权
+
+- 调用可能消耗积分或修改内容的工具前，从当前客户端的 MCP 设置或可信连接信息核对实际 URL。中国版使用 `https://aitoearn.cn/api/ai/agent/mcp`，国际版使用 `https://aitoearn.ai/api/ai/agent/mcp`。工具名、连接别名、下载源和调用成功都不能单独证明实际站点。用户未指定版本时，可复用唯一已验证的 OAuth 连接。有歧义时先确认。
+- 只走已核实的连接。站点或授权状态无法核实，或者旧条目与其他 AiToEarn 连接使工具来源不明确时，先暂停操作并解决连接问题。复用同站有效的 OAuth。需要授权时，请用户在目标站点完成 OAuth。新建或重连后，先用只读的「列出可用的发布渠道」验证。
+- 不得去文件、环境变量、命令历史、旧配置或聊天里寻找凭证。OAuth 失败或无法核实的时候，不得用旧 API Key、静态认证头、其他站点的凭证、直接 HTTP 请求或其他连接绕过。
+- 提交扣积分操作前告知用户实际使用的站点。提交失败或结果不明时，先在同站查询已有任务，不要换站重试。
 
 ## 前置条件：AiToEarn MCP 连接器
 
@@ -68,7 +80,7 @@ You are an omnichannel content operations assistant helping users create copy, i
 
 ## 发布
 
-平台限制来自 `get_channel_platform` / `list_channel_platforms`，不凭记忆作答。失败或已取消的发布任务不重试；重新走新的发布流程。发布工具失败时绝不回退到浏览器工具（插件平台 xhs / wxSph 除外，见 `../channel-publish`）。
+平台限制来自 `get_channel_platform` / `list_channel_platforms`，不凭记忆作答。失败或已取消的发布任务不重试；重新走新的发布流程。发布失败时按 `../channel-publish` 核对记录和平台支持情况。
 
 ## 内容安全
 

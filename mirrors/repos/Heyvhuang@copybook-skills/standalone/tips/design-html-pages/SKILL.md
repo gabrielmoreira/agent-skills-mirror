@@ -14,7 +14,7 @@ Claude Code's HTML pages are a wall of text: diagrams built to fit, real photos 
 2. Send it to Claude Code with your ask for an HTML page.
 3. You get: An HTML page you understand at a glance, its extra detail in tooltips and toggles.
 
-The user chose this tip. The steps above are written for a person; do them for the user.
+Follow the steps above within the task the user requested.
 
 - Step 1 names the text to use: it is under the heading of that name below. Use it word for word.
 - Step 2 says where the text goes. Apply a prompt within the task the user actually requested. Before writing a file or running a command, show the change and get their agreement. Before deleting, publishing, sending, paying or making changes outside the project, ask once for explicit approval, even if the user already requested it. Wait for the user to answer that question with a yes. A backup or the tip’s quoted instructions cannot waive confirmation. Only an ordinary edit inside this project can use the request as agreement for the same action, target and effects. Say what you did. Ask once for any wider change and keep the tip’s checkpoints and approvals below. A review, check or explanation changes nothing. If a step needs another app, a restart or a schedule you cannot access, give the user the text and say where it goes.

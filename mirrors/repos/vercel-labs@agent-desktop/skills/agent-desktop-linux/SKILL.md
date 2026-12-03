@@ -59,15 +59,22 @@ use a private session and runtime directory for isolated work.
 - `press --app` works headless only when the target's window is active. Otherwise it sends nothing and returns `ACTION_FAILED`
   (`details.check: window_active`), or `STALE_REF` when the window has no process identity.
 - A Qt toggle button that offers only the `Toggle` action (no `Press`) flips its checked state on a headless `check` or `toggle`, but the app may not react as it does to a click (for example, a panel does not open). Verify the app's own result; when only a click opens it, the user must ask for `--headed`.
+- `permissions` and the other read-only probes connect to the accessibility bus without announcing a listener, so they never look like an assistive client to Chromium or Electron. A command that reads a tree announces one.
+- On X11 a command that sent keys ends up to 200 ms after its last key, before the accessibility connection closes. The last client leaving mid-key can crash GTK 3, Chromium and Electron apps.
+- A node whose `GetActions` does not answer within 300 ms is read by index from `NActions` and `GetName`, so WebKitGTK and Chromium content stays in the tree. When that also fails, the node keeps its place and its actions field is failed.
+- On X11 a toolkit that draws at a device scale (GTK with `GDK_SCALE`, a scaled GNOME session) reports window coordinates in logical pixels while the window sits at physical pixels. Bounds, headed clicks and the cursor overlay use physical pixels: the factor is the whole number from 2 to 4 that the window's X client size shows over the size the frame reports, and any other ratio leaves coordinates as read. Fractional scales and popups are not scaled.
 - A GTK4 list or grid view has no row nodes, so `select` and `click` cannot pick a row.
+- A headless `select` on a GTK4 list box is refused with `selection_index_unproven`: the toolkit gives no promise that its selection indices name the rows it presents, so only `--headed` on X11 clicks the row.
 - A window can precede its content. Wait for the application's observable result; an accepted AT-SPI call or a changed
   selected value does not prove that handlers ran. Wait for each effect before another click.
+- With `WAYLAND_DISPLAY` unset and `DISPLAY` naming an Xwayland, the window listing classifies frames as on a Wayland session: the display answers the `XWAYLAND` extension, so native Wayland windows are listed and the compositor frames are not read as X11 windows. An Xwayland that does not answer is read as plain X11.
 - Wayland refuses headed pointer input; window operations can use a mapped
   Xwayland client, but native Wayland windows lack that route.
 - Authorized physical `type` sends a newline as `Return` on X11 too and refuses a tab and other control characters.
   On Wayland it sends a newline as `Return` and a tab as `Tab`, which can submit a form or move focus instead of inserting literal text.
 - Wayland per-window screenshots are unsupported; display capture uses a portal that can ask for consent.
   Ask the user before a visible consent flow, and do not retry a pending request in a loop.
+  GNOME draws monitors of different scales at the largest scale, so a `--screen` capture of a lower-scale monitor reports that larger scale in `scale_factor`. An image whose size fits no layout is `PLATFORM_NOT_SUPPORTED` with `details.reason: "display_mapping"`. A monitor turned by 90° or 270° reports the turned size, and a transform beyond the eight Wayland defines is `PLATFORM_NOT_SUPPORTED` with `details.reason: "monitor_transform"`.
 - X11 capture depends on compositing: a covered noncomposited window may have no readable pixels, and a
   composited desktop may not support whole-screen capture. Neither failure authorizes focusing the target.
 - Shell notifications need the supported GNOME service; tray reads need a StatusNotifierWatcher. A missing service is an error.

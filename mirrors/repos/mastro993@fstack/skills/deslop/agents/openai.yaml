@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deslop"
+  short_description: "Make the code an agent wrote on a branch match its codebase before review"

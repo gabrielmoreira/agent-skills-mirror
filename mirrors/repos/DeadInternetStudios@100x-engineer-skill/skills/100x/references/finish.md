@@ -36,6 +36,7 @@ Set each fact with `100x run`, never by editing the file.
 100x run push tryFirst "Open the shop and buy the first upgrade"
 100x run push mustNotBreak '{"kind":"screen-sizes","status":"pass","summary":"0 broken of 212 elements across 15 viewports and 3 states"}'
 100x run set review '{"status":"reviewed","model":"<model id>"}'
+100x run set lineup "<the models that worked and the rough split, as far as you know it>"
 100x run set polishPasses 3
 100x run push features '{"name":"Prestige","cutHint":"delete src/features/prestige and its line in features.js"}'
 100x run push nextAsks "Daily rewards"
@@ -47,6 +48,7 @@ Set each fact with `100x run`, never by editing the file.
 - `runCmd` is the project's own start command, the one the owner types in the project folder (`npm start`). It never has `100x` in it and no port of yours: the report page sets the port from `url` itself, and `100x finish` refuses a `runCmd` that runs `100x`, or one that names a package script or a file the project folder does not have (`npm run serve` with no such script). `url` is the address it opens at by default. Leave `url` out for a command line tool, and the morning page offers the command to copy instead of a Run button.
 - `hero` is the screenshot that sells the moment. A phone portrait of the signature moment is usually right. Pick it from the final shots and look at it.
 - `tryFirst` is two to four steps that reach the moment fast, written for someone who has never seen it.
+- `lineup` is who worked, in your own words, on one line of 100 characters at most, such as `<model> builds, <model> judges` with the real names. Add a split in percent only when you know it. It can be a rough guess, and the closing line shows it as written, so say nothing about a split you do not know, and never copy a line from a guide. 100x cannot see which model this chat runs on, so with no lineup the line names only the judge and the helper models it recorded. Leave the mode and the light out: `100x finish` writes both from the run, a ship verdict only earns a green light when a judge looked at it and no check failed, and `100x run set lineup` refuses a text with a line break, a light word or a whole line in it. `100x finish --check` warns when no lineup is set.
 - An unreviewed run uses `100x run set review '{"status":"unreviewed","note":"<reason>"}'`. Reviewed counts come from the triage files, so leave them out.
 - A mockup also sets `100x run set mode mockup`. Then `100x finish` accepts UNREVIEWED without a judge attempt and needs no must-not-break check. A solo run sets `100x run set mode solo` and no other mode. `100x finish` then checks the challenge files in `.100x/solo` (`100x solo check` runs the same check), the suspicions in every round and loop file, that no helper or judge command started, and marks the review as a self-review. `review.model` is the model of this chat. No other run sets `mode`.
 - `ship` is optional. `100x run set ship '{"preview":"https://...","note":""}'`.
@@ -59,6 +61,6 @@ Set each fact with `100x run`, never by editing the file.
 4. `100x finish`. It copies the hero, writes the report as a page (`.100x/REPORT.html`) and as text (`.100x/REPORT.md`), adds the run to the registry behind the report page, writes `.100x/finished.json`, and prints the summary.
 5. Disarm the watchdog if you armed one. See `references/watchdog.md`.
 6. `100x log done "<verdict> and <n> decisions" "run closed" "<finish output line>" done`. The last row of the log is a `done` row.
-7. Send the finish output as the final message. Add the UNREVIEWED reason if there is one. If it has a `Look first.` line, keep it where it is, right after the verdict: a failed check, a broken screen size, no judge, or a judge who said not ready to ship. Stop. Do not ask what to do next.
+7. Send the finish output as the final message. Anything of your own, such as the UNREVIEWED reason, goes above it. If it has a `Look first.` line, keep it where it is, right after the verdict: a failed check, a broken screen size, no judge, or a judge who said not ready to ship. The last line of the output is the closing line, `<mode>: <how staffed>; <lineup>. <light>`, for a self-judged solo run `100x-solo: single agent enforced; <lineup>. green light, self-judged`. Send it as it is and add nothing after it. Stop. Do not ask what to do next.
 
 `100x report` rebuilds both reports from the run facts if you edit them later.

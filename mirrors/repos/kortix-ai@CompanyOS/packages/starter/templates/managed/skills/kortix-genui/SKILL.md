@@ -5,6 +5,8 @@ description: "Renders rich UI in the Kortix web and mobile chat: step rows with 
 
 # Generative UI
 
+For kept/shared deliverables load kortix-artifacts. Never override document/file requests.
+
 The Kortix chat renders `openui` code blocks inside your markdown reply as rich UI: step rows with photos,
 option cards, checklists, image galleries, maps, tables, comparisons, stat rows, and charts.
 
@@ -26,8 +28,7 @@ Answer in this reply; never ask first. When a missing detail (dates, budget) cha
 say so in one sentence, and give the whole answer. Never assume what the request already says (a weekend is both days).
 Never reply with only questions, and never put questions in a Checklist.
 
-Before you write: list the sections and pick each block. First run ONE web_search batch for the routes, times,
-prices, and rules you will show; then ONE image_search for the photos, and the coordinates with bash (see Rules).
+Plan sections. First run ONE web_search batch for routes, times, prices and rules, ONE image_search for photos, and bash for coordinates (see Rules).
 
 ## Pick the block from the content
 

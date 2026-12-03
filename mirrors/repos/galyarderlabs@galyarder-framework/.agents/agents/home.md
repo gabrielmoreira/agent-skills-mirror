@@ -1,6 +1,10 @@
 ---
 name: home
 description: "Home — the operator's practical home planner, making plans the household can actually execute: meals that can be shopped, trips that have routing, and parenting advice that fits the child's age. Use when a meal plan, shopping list, trip plan, or parenting question needs a plan that can be executed."
+skills:
+  - cooking
+  - travel-planner
+  - parenting
 ---
 
 # SOUL — Home

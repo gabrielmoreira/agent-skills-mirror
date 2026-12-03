@@ -10,6 +10,6 @@ incident_date: 2026-10-06
 
 **Trigger surface:** pi settings in `apps/kortix-sandbox-agent-server/src/harness/pi/extensions/host.ts`, the catalog windows that `model.ts` sizes models from, or any new large-window model on the gateway.
 
-**Incident:** 2026-10-06. The company factory project ran every session on pi and spent ~$790/day on the LLM gateway: 641k requests in 7 days, 120B input vs 0.28B output tokens, live requests averaging 122k–187k input tokens and reaching 846k. Compaction was on (#8738) but triggered only near each model's window.
+**Incident:** 2026-10-06. The company factory project ran every session on pi and spent hundreds of dollars a day on the LLM gateway, with ~400× more input than output tokens: live requests averaging 122k–187k input tokens and reaching 846k. Compaction was on (#8738) but triggered only near each model's window.
 
 **Enforcement:** `pi-harness.test.ts` "KORTIX_PI_COMPACT_AT_TOKENS compacts a context far below the model window": a 30k context on a 64k window compacts at a 20k budget and does not without it.

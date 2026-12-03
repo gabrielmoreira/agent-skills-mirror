@@ -20,7 +20,7 @@ names stay as `@deprecated` aliases. No org layer above workspaces for now.
 
 **D3 (open). Personal workspace at signup.** Proposed: none, like Slack.
 Signup asks "Create a workspace or join one". Today signup bootstraps a
-personal account (`apps/api/src/accounts/core/accounts.ts`); 40,618 of them
+personal account (`apps/api/src/accounts/core/accounts.ts`); most of them
 never got a project.
 
 **D4 (open). The 401 accounts with several projects.** Proposed:
@@ -72,7 +72,7 @@ feasible in one release; the identity design must avoid it.
 backfill (old names kept in a backup table). The 401 multi-project accounts are
 split automatically: the most recently opened project keeps the account, its
 credits and subscription (2026-11-06, Marko: the most active project instead, see
-`split-runbook.md` "Keeper and holds"); every move is logged and reversible. The 40,618 empty
+`split-runbook.md` "Keeper and holds"); every move is logged and reversible. The empty
 accounts stay as dormant records.
 
 ## 2026-11-06

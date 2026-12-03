@@ -5,8 +5,8 @@ commit: d6d3de1653
 ---
 # "Accepted" read right after an async submit sees nothing yet
 
-**Incident.** Found while tracing the sweep kill above. On prod, 1,580 of
-1,604 session-creating first turns in 7 days ended `abandoned`, and none was
+**Incident.** Found while tracing the sweep kill above. On prod, ~98% of
+session-creating first turns in 7 days ended `abandoned`, and none was
 ever accepted. The same holds every day back to the ledger's first rows
 (2026-08-19). A median of 12.6 s after start, the ledger dropped the turn while
 OpenCode ran it. In 7 days, 125 such turns demonstrably kept working, 75 for

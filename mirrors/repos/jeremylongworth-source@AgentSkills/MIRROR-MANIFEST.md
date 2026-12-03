@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `jeremylongworth-source/AgentSkills` — 26 default patterns, 0 followed patterns, 548 file(s) materialized.
+Mirror of `jeremylongworth-source/AgentSkills` — 26 default patterns, 0 followed patterns, 553 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `jeremylongworth-source/AgentSkills` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 548 |
+| Files         | 553 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -599,14 +599,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 538 | ✓ | [`skills/visual-ui-ux-audit/agents/openai.yaml`](skills/visual-ui-ux-audit/agents/openai.yaml) |
 | 539 | ✓ | [`skills/visual-ui-ux-audit/references/visual-audit-checklist.md`](skills/visual-ui-ux-audit/references/visual-audit-checklist.md) |
 | 540 | ✓ | [`skills/visual-ui-ux-audit/SKILL.md`](skills/visual-ui-ux-audit/SKILL.md) |
-| 541 | ✓ | [`skills/write-spec/agents/openai.yaml`](skills/write-spec/agents/openai.yaml) |
-| 542 | ✓ | [`skills/write-spec/references/write-spec-checklist.md`](skills/write-spec/references/write-spec-checklist.md) |
-| 543 | ✓ | [`skills/write-spec/SKILL.md`](skills/write-spec/SKILL.md) |
-| 544 | ✓ | [`templates/hosts/.cursor/rules/agent-skills.mdc`](templates/hosts/.cursor/rules/agent-skills.mdc) |
-| 545 | ✓ | [`templates/hosts/.github/copilot-instructions.md`](templates/hosts/.github/copilot-instructions.md) |
-| 546 | ✓ | [`templates/hosts/AGENTS.md`](templates/hosts/AGENTS.md) |
-| 547 | ✓ | [`templates/hosts/CLAUDE.md`](templates/hosts/CLAUDE.md) |
-| 548 | ✓ | [`templates/hosts/GEMINI.md`](templates/hosts/GEMINI.md) |
+| 541 | ✓ | [`skills/vtk-professional-rendering/agents/openai.yaml`](skills/vtk-professional-rendering/agents/openai.yaml) |
+| 542 | ✓ | [`skills/vtk-professional-rendering/references/production-toolkit.md`](skills/vtk-professional-rendering/references/production-toolkit.md) |
+| 543 | ✓ | [`skills/vtk-professional-rendering/references/quality-and-benchmarks.md`](skills/vtk-professional-rendering/references/quality-and-benchmarks.md) |
+| 544 | ✓ | [`skills/vtk-professional-rendering/references/rendering-workflow.md`](skills/vtk-professional-rendering/references/rendering-workflow.md) |
+| 545 | ✓ | [`skills/vtk-professional-rendering/SKILL.md`](skills/vtk-professional-rendering/SKILL.md) |
+| 546 | ✓ | [`skills/write-spec/agents/openai.yaml`](skills/write-spec/agents/openai.yaml) |
+| 547 | ✓ | [`skills/write-spec/references/write-spec-checklist.md`](skills/write-spec/references/write-spec-checklist.md) |
+| 548 | ✓ | [`skills/write-spec/SKILL.md`](skills/write-spec/SKILL.md) |
+| 549 | ✓ | [`templates/hosts/.cursor/rules/agent-skills.mdc`](templates/hosts/.cursor/rules/agent-skills.mdc) |
+| 550 | ✓ | [`templates/hosts/.github/copilot-instructions.md`](templates/hosts/.github/copilot-instructions.md) |
+| 551 | ✓ | [`templates/hosts/AGENTS.md`](templates/hosts/AGENTS.md) |
+| 552 | ✓ | [`templates/hosts/CLAUDE.md`](templates/hosts/CLAUDE.md) |
+| 553 | ✓ | [`templates/hosts/GEMINI.md`](templates/hosts/GEMINI.md) |
 
 ---
 

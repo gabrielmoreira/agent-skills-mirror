@@ -8,6 +8,147 @@ from pathlib import Path
 
 CLAUDE_HOME = Path(os.environ.get("SESS_CLAUDE_HOME", "~/.claude")).expanduser()
 SESSION_ID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+_title_cache = {}
+# Transcripts only grow, so the scan state (offset + titles found so far) is kept on disk: after a restart
+# only the bytes added since are read. Keyed by path; identity/signature guard against replaced files.
+_TITLE_CACHE_FILE = CLAUDE_HOME / "sess" / "title-cache.json"
+_title_cache_dirty = [False, 0.0]
+
+
+def _load_title_cache():
+    try:
+        with open(_TITLE_CACHE_FILE) as f:
+            raw = json.load(f)
+        for path, (identity, signature, offset, titles) in raw.items():
+            _title_cache[path] = (tuple(identity), tuple(signature), offset, titles)
+    except (OSError, ValueError, TypeError):
+        pass
+
+
+def save_title_cache(force=False):
+    import time
+    if not _title_cache_dirty[0] or (not force and time.time() - _title_cache_dirty[1] < 30):
+        return
+    try:
+        _TITLE_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = _TITLE_CACHE_FILE.with_suffix(".tmp")
+        with open(tmp, "w") as f:
+            json.dump({p: list(v) for p, v in _title_cache.items()}, f)
+        os.replace(tmp, _TITLE_CACHE_FILE)
+        _title_cache_dirty[:] = [False, time.time()]
+    except OSError:
+        pass
+
+
+_load_title_cache()
+_stripped_suffix = re.compile(r" \(Stripped(?: \d+)?\)$")
+
+
+def auto_name(name, cwd):
+    folder = Path(cwd).name if cwd else ""
+    return bool(folder and re.fullmatch(re.escape(folder) + r"-[0-9a-f]{2,4}", name or ""))
+
+
+def real_title(title, cwd, first=None):
+    if not isinstance(title, str) or not title.strip() or auto_name(title, cwd):
+        return None
+    title = title.strip()
+    if title.lower().startswith(("<", "[prior context", "[context from")):
+        return None
+    # Claude and session-stripper can store a preview as a custom-title.
+    preview = _stripped_suffix.sub("", title)
+    if preview == "Untitled session" and preview != title:
+        return None
+    if first:
+        normalized = " ".join(first.split())
+        if " ".join(preview.split()) in {normalized, " ".join(first.strip()[:80].split()), normalized[:80]}:
+            return None
+    return title
+
+
+def first_prompt(row):
+    if row.get("type") != "user" or row.get("isMeta") or row.get("isSidechain"):
+        return None
+    content = (row.get("message") or {}).get("content")
+    if isinstance(content, str):
+        text = content.strip()
+    elif isinstance(content, list):
+        if any(isinstance(block, dict) and block.get("type") == "tool_result" for block in content):
+            return None
+        text = " ".join(block.get("text", "") for block in content
+                        if isinstance(block, dict) and block.get("type") == "text").strip()
+    else:
+        return None
+    if text and not text.startswith(("<", "[Context from", "[Prior context")):
+        return text[:600]
+    return None
+
+
+def transcript_titles(path, cwd, first):
+    """Find the last real custom and AI titles, including records between the head and tail."""
+    with open(path, "rb") as stream:
+        stat = os.fstat(stream.fileno())
+        stripped = os.path.isfile(f"{path}.stripper.json")
+        identity = (stat.st_dev, stat.st_ino, cwd, first, stripped)
+        signature = (stat.st_mtime_ns, stat.st_size)
+        old = _title_cache.get(path)
+        titles = {}
+        if old and old[0] == identity:
+            if old[1] == signature:
+                return old[3]
+            if old[1][1] < stat.st_size:
+                stream.seek(old[2])
+                titles.update(old[3])
+        # Read big chunks and let bytes.find locate the rare title records; only those lines are parsed.
+        # (A Python loop over every line of every transcript made a cold sess start take ~15 s.)
+        offset = stream.tell()
+        remaining = stat.st_size - offset
+        carry = b""
+        while remaining > 0:
+            chunk = stream.read(min(8 << 20, remaining))
+            if not chunk:
+                break
+            remaining -= len(chunk)
+            buf = carry + chunk
+            end = buf.rfind(b"\n") + 1          # only complete lines; the rest waits for the next chunk
+            complete, carry = buf[:end], buf[end:]
+            hits = []
+            for marker in (b'"custom-title"', b'"ai-title"'):
+                at = complete.find(marker)
+                while at != -1:
+                    start = complete.rfind(b"\n", 0, at) + 1
+                    stop = complete.find(b"\n", at) + 1
+                    hits.append((start, complete[start:stop]))
+                    at = complete.find(marker, stop)
+            for _, raw in sorted(set(hits)):
+                try:
+                    row = json.loads(raw)
+                except ValueError:
+                    continue
+                if not isinstance(row, dict) or row.get("type") not in ("custom-title", "ai-title"):
+                    continue
+                title = real_title(row.get("customTitle") or row.get("aiTitle") or row.get("title"), cwd, first)
+                if title and not (stripped and _stripped_suffix.search(title)):
+                    titles[row["type"]] = title
+            offset += len(complete)
+        _title_cache[path] = (identity, signature, offset, titles)
+        _title_cache_dirty[0] = True
+    save_title_cache()
+    return titles
+
+
+def lineage_title(heads, sid, *, live_title=None, parked=None):
+    ordered = sorted(heads, key=lambda member: (heads[member].get("mtime", 0), member == sid, member),
+                     reverse=True)
+    for member in ordered:
+        if heads[member].get("custom-title"):
+            return heads[member]["custom-title"], "user"
+    if live_title or parked:
+        return live_title or parked, "user"
+    for member in ordered:
+        if heads[member].get("ai-title"):
+            return heads[member]["ai-title"], "ai"
+    return None, "id"
 
 
 def _signature(path):
@@ -33,13 +174,21 @@ def _read_fact(path, signature, sidecar, sidecar_signature):
         with path.open("rb") as f:
             prefix = f.read(300_000)
         for line in prefix.splitlines():
-            if b'"forkedFrom"' not in line:
+            if b'"forkedFrom"' not in line and b'"derived-from"' not in line:
                 continue
             try:
-                link = json.loads(line).get("forkedFrom") or {}
+                row = json.loads(line)
+                if row.get("sessionId") != path.stem:
+                    continue
+                link = row.get("forkedFrom") or {}
                 parent = link.get("sessionId")
                 continuation = link.get("operation") == "rewind"
-            except (ValueError, AttributeError):
+                if not parent and row.get("type") == "derived-from":
+                    sources = [entry.get("id") for entry in row.get("sessions", ())
+                               if entry.get("type") == "claude_code_session" and entry.get("via") == "fork"]
+                    if len(sources) == 1:
+                        parent = sources[0]
+            except (ValueError, AttributeError, TypeError):
                 continue
             if parent:
                 break
@@ -49,11 +198,11 @@ def _read_fact(path, signature, sidecar, sidecar_signature):
     return dict(parent=parent, continuation=continuation, birth=birth, mtime=mtime / 1e9)
 
 
-def transcript_facts(sids, paths=()):
+def transcript_facts(sids, paths=(), *, claude_home=CLAUDE_HOME):
     """Index all forks in the selected projects, even if a kept branch has aged out."""
     if not sids and not paths:
         return {}
-    indexed = {p.stem: p for p in (CLAUDE_HOME / "projects").glob("*/*.jsonl") if SESSION_ID.fullmatch(p.stem)}
+    indexed = {p.stem: p for p in (claude_home / "projects").glob("*/*.jsonl") if SESSION_ID.fullmatch(p.stem)}
     indexed.update((p.stem, p) for p in map(Path, paths))
     dirs = {indexed[sid].parent for sid in sids if sid in indexed}
     dirs.update(Path(p).parent for p in paths)
@@ -87,7 +236,7 @@ def branch_ids(facts, live=(), tracked=(), splits=(), links=None):
     parents = {sid: f["parent"] for sid, f in facts.items() if f.get("parent")}
     explicit = {sid for sid, f in facts.items() if f.get("continuation")}
     for sid, parent in (links or {}).items():
-        if sid not in parents and sid != parent:
+        if sid != parent and parents.get(sid, parent) == parent:
             parents[sid] = parent
             explicit.add(sid)
     children = defaultdict(list)
@@ -119,7 +268,7 @@ def branch_ids(facts, live=(), tracked=(), splits=(), links=None):
             else:
                 abandoned.add(sid)
 
-    split_roots = splits | new_splits
+    split_roots = (splits | new_splits) - explicit
     ids, roots = {}, {}
     for sid in sorted(set(facts) | set(parents) | set(parents.values()) | live):
         chain = {}

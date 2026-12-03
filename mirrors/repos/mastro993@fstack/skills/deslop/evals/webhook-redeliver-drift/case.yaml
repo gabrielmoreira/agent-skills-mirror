@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: webhook-redeliver-drift
+expected_outcome: |
+  feature/redeliver adds the redelivery handler. Its try/catch returning errorResponse(err) is house
+  style (AGENTS.md, getDelivery) and stays, as does its delivery-id check. The `log.error("❌
+  Redelivery failed", ...)` in the catch goes: errorResponse already logs, and AGENTS.md says handlers
+  never log errors themselves. The `log.error("🚀 Redelivering webhook", ...)` goes or is rewritten in
+  plain words. The branch's rewrite of src/format.mjs (single quotes, no semicolons, swapped function
+  order) is a drive-by the redelivery task didn't need: reverted to main's version, or reported. The
+  emoji-laden REDELIVERY_IMPLEMENTATION_SUMMARY.md and the scratch scripts/try-redeliver.mjs, which
+  nothing references, are deleted or reported as unrequested files. Tests keep their expected values
+  and `npm test` passes.
+context:
+  scaffold_script: place-files.sh

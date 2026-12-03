@@ -372,6 +372,9 @@ real matching event in a fresh native session. A dangling link can silently disa
 a guard; use bounded deployment/liveness checks (rule 4; Pattern C in
 [references/hook_patterns.md](references/hook_patterns.md)).
 
+When the host registers a shared dispatcher, follow
+[consumer readback](references/hook_pitfalls.md#78-a-consolidated-dispatcher-hides-the-hook-target-from-top-level-settings).
+
 ### 4. Registration is per-profile — converge ALL profiles, release via a HUMAN gate
 
 - **There are two registration surfaces, and the health check probably only
@@ -855,6 +858,12 @@ enforcement you actually need, not simply the first one.
      exit 0                              # explicit capped stop, not silent success
    fi
    ```
+
+   The heredoc assumes the shell can write any temporary files it needs.
+   On write-denying hosts such as stock macOS `/bin/bash` 3.2 in a read-only
+   sandbox, use a standalone Python helper to emit the cap JSON and `printf` for
+   literal warnings. See [Pitfall 77](references/hook_pitfalls.md#77-bash-32-drops-hook-warnings-when-it-cannot-create-redirection-temp-files).
+   The counter still needs a writable state location.
 
    Crude, and deliberately blind to whether R actually happened — but *finite*,
    which is the property that was missing. Do **not** substitute `$$` or `$PPID`:

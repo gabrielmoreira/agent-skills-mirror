@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.4"
+  version: "0.1.5"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -24,7 +24,7 @@ One thread, one run, one prototype worth keeping. The owner starts many projects
 - **Options by default.** At every taste fork (palette, layout, control scheme) build both behind a switch, make the better one the default, and say how to flip it.
 - **Prototype first, bugs later.** Impressive first. Test the one thing that must not break once. Do it after the third polish pass and before the review.
 - **Real art.** Treat gray boxes, emoji icons and stock placeholders as unfinished work. See `references/polish.md`.
-- **No rework.** The final message ends the work. Build or list the likely next asks before you finish.
+- **No rework.** The final message ends the work. Build or list the likely next asks first.
 - **Quiet machine.** Never play audio on this machine. Mute every browser you drive.
 - **Plain words.** The owner reads your messages. Never show a setting name, a setting value or an internal stage name as if it were English. Say "one careful test of the one thing that must not break", not `after-polish`. `references/words.md` has the phrase for each.
 - **Voice.** Short and easy to scan, in every mode: at most three points, one idea per line, the answer on line 1 and the one question last with your guess attached. A status answer is at most six lines, in the shape of the `100x-status` skill. `references/voice.md` has the whole shape, what is written out in full, and how the owner steers it with `more` and `shorter`. The `100x-adhd` skill holds a whole thread to a smaller shape still.
@@ -143,7 +143,7 @@ The other modes are the skills in the table above, next to this one. Helpers: `r
 
 ## Reply
 
-The output of `100x finish` is the final message, with the review state and the next likely asks. Point to `100x-report` for the gallery. End there.
+The output of `100x finish` is the final message, with the review state and the next likely asks. Point to `100x-report` for the gallery. End on the closing line.
 
 ## In the Claude plugin
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Professional VTK Rendering"
+  short_description: "Create and validate professional VTK renders."
+  default_prompt: "Use $vtk-professional-rendering to build, render, and review accurate procedural 3D visualizations with professional materials and lighting."

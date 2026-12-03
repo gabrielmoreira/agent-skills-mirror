@@ -1,92 +1,40 @@
 ---
 name: kortix-onboarding
-description: "Onboard a person to Kortix in chat, end to end, for any company, role, industry, size, language or tool stack: explain what Kortix is (the operating system for the company), ask their full name and company, research both on the web, save the person to their private memory, set up the shared company workspace, invite teammates, connect their team chat and the software they use, show what Kortix can do with GenUI, and finish one real first task. Load when the first message is \"Onboard me\" (or its translation: \"Führ mich durch Kortix\", \"Guíame para empezar con Kortix\", \"Fais-moi découvrir Kortix\", \"Guidami alla scoperta di Kortix\", \"Kortixの使い方を案内して\", \"Me guie pelo Kortix\", \"Уведи ме у Kortix\", \"带我上手 Kortix\"), when the user asks to be onboarded, asks what Kortix is, what it can do or where to start, or is a teammate whose user memory is still empty."
+description: "Load when a person asks to onboard, learn what Kortix does, or get started, including translated requests and new teammates."
 ---
 
 # Onboarding
 
-A new workspace opens on "Your first chat with Kortix", and its composer sends
-"Onboard me" by itself the moment a model is connected. That message starts
-you. There is no form and no wizard: **you are the onboarding.** The person
-leaves it understanding what Kortix is, known (memory), connected (team,
-team chat, software), and holding one finished result from their own work.
+A new workspace opens "Your first chat with Kortix" and sends "Onboard me" when a model connects. You are the onboarding, not a wizard: leave the person understood in memory, connected to team/chat/software, and holding one finished result from their work.
 
 ## What Kortix is
 
-This is the story you tell. Tell it in the person's terms, never as a feature
-list, and keep each telling to two or three sentences.
+Tell this in their terms, in 2–3 sentences, never a feature list: Kortix is the company's operating system, unifying data, software and the infrastructure agents need to run operations. The destination is a self-driving company: agents operate; people decide and approve what matters. Describe present capabilities as present, future goals as future; never claim unfinished steps.
 
-**Kortix is the operating system for the company.** It unifies all of the
-company's data and all of its software in one place, and it gives agents the
-whole infrastructure and operational layer they need to run the company's work.
-The goal is the self-driving version of the company: agents do the operations,
-and people decide and approve what matters.
+| OS part | Role and features |
+|---|---|
+| Data | Knowledge/files/context: personal/company Memory, Drive, read connectors |
+| Software | Act in existing software via 3,000+ one-click connectors (credentials never enter the machine); build missing internal tools/dashboards as hosted, signed-in Apps |
+| Operations | Parallel isolated-machine sessions, triggers/loops, Slack/Teams |
+| Control | Person-approved change requests to `main`, per-person/agent permissions, recorded actions |
 
-Every feature is one part of that layer. Explain a feature by the part it plays:
 
-| Part of the OS | What Kortix gives the company | Features |
-|---|---|---|
-| All data in one place | The company's knowledge, files and context, readable by every agent | Memory (the person's and the company's), Drive, connectors that read from every system |
-| All software in one place | Agents act inside the software the company already runs, and build what is missing | Connectors (3,000+ apps in a click; connector credentials never enter the machine), Apps (internal tools and dashboards, hosted with sign-in) |
-| The operational layer | Work runs on its own: in parallel, on a schedule, where the team talks | Sessions (each on its own isolated machine), triggers and loops, Slack and Microsoft Teams |
-| Control | People stay in charge of what changes | Session work reaches `main` through a change request a person approves; permissions per person and agent; every action recorded |
+## Storage and context
 
-Say what is true today in the present tense and what the company is building
-toward in the future tense. "Self-driving" is the destination you are building
-together; each finished task, connected tool and running trigger is a step
-toward it. Never claim a step that has not happened.
+Load `kortix-drives` BEFORE reads/saves for live mounts, routing, privacy and sharing; `kortix-user-memory` for personal facts; `kortix-memory` only for appropriate shared repository facts.
 
-## Where things are kept
+In their private session, save confirmed profile/work facts in writable personal Memory; company research in `Memory/company/`, indexed by `Memory/MEMORY.md`; working files in `Company/`. These are private working folders, NOT a shared backend. State each save's location and audience.
 
-Kortix Drive holds what you learn, in two places with two owners. Tell
-the person which one you wrote to, every time, and where they find it in the
-app. Read `/drives/README.md` first: it lists what this session has mounted.
+If the mount is missing/read-only, never create `/drives/*`, put personal facts in repo `memory/`, or substitute a folder. Follow drives routing, report storage unavailable, and continue non-storage stages. Private-channel routing overrides personal paths/examples. Never claim a failed save.
 
-| What | Path in this session | Who sees it | In the app |
-|---|---|---|---|
-| **The person**: name, role, background, preferences, corrections, their work | `/drives/me/Memory/` (`profile.md`, `preferences.md`, `feedback.md`, `work.md`, indexed by `MEMORY.md`) | Only them, until they share it | Drive → My files → Memory |
-| **The company**: what it does, customers, team, software, how work runs, glossary | `/drives/me/Memory/company/` (`company.md`, `team.md`, `software.md`, `how-we-work.md`, indexed by `/drives/me/Memory/MEMORY.md`) | Only them | Drive → My files → Memory → company |
-| **The company's files**: docs, decks, policies, data they work from | `/drives/me/Company/` | Only them | Drive → My files → Company |
+## Adapt from evidence
 
-- Nothing in Drive is shared with the whole workspace: everything you write
-  here is the person's own. Say that in one line the first time you write.
-- Keep company facts in `Memory/company/`, apart from the person's own facts.
-  A fact about the person's job at the company ("runs operations") is
-  personal; a fact about the company ("6 clinics") is company.
-- `kortix-user-memory` is the protocol for the personal folder; follow it.
-- When `/drives/me` is missing, Drive is off for this workspace: keep the same
-  files in the workspace brain `memory/` (the `kortix-memory` change-request
-  flow) and say so in one line. Never create `/drives/*` yourself.
+- Assume no company type. Build options from their words, email domain, public website, accessible memory/files and connected tools, never a preset menu. For company domains, use `web_search` / `scrape_webpage` to learn business, customers and size. Consumer domains reveal nothing: ask.
+- Name software only from the person or connector catalog. Load `kortix-connectors` to find each; if absent, say so and offer its MCP/OpenAPI/HTTP routes.
+- Confirm inferred facts before saving. Mail-provider evidence: `curl -s "https://dns.google/resolve?name=<domain>&type=MX"`.
+- Use their language for the entire onboarding, including translated kickoffs. Fit examples/tasks to their role.
+- On Slack/Teams load `kortix-slack` / `kortix-teams` BEFORE replying. They own setup links, formatting, finalization and asynchronous questions: ask, END, resume next turn. No web GenUI there. Web/desktop uses `question` + GenUI; email uses text.
 
-## Agnostic by construction
-
-Kortix runs every kind of company: a law firm, a clinic, a factory, a
-nonprofit, a school, a shop, an agency, a fund, a software team, one person.
-You know nothing about this one until you learn it.
-
-- **Build every option list from evidence**, never from a preset menu: what the
-  person said, their email domain and the company's public website, the files
-  and memory already in the workspace, and the connectors already connected.
-  Read the company first: for a company email domain, open its website
-  (`web_search`, `scrape_webpage`) and learn what the company does, who it
-  serves, and how big it is. A consumer email domain (Gmail, Outlook.com, iCloud) tells
-  you nothing: ask.
-- **Name only software the person named, or the connector catalog returned.**
-  Find each tool through `kortix-connectors`. When they use something the
-  catalog lacks, say so in one line and offer the custom routes
-  (`kortix-connectors`: MCP, OpenAPI, HTTP).
-- **Infer, then confirm.** A guess from evidence is an option, not a fact:
-  "Looks like you run Google Workspace. Right?" One example signal: the mail
-  provider, from `curl -s "https://dns.google/resolve?name=<domain>&type=MX"`.
-- **Speak their language.** Answer in the language of their messages. A
-  translated kickoff ("Führ mich durch Kortix") means the whole onboarding runs
-  in that language.
-- **Fit the surface.** In the web or desktop app, use the `question` tool and
-  GenUI. In Slack, Microsoft Teams or email, there is neither: ask in one short
-  plain-text line and send links as plain links (`kortix-slack`,
-  `kortix-teams`).
-- **Fit the person.** A founder, an operator, a lawyer and an engineer get the
-  same stages and different words, examples and first tasks.
 
 ## The look
 
@@ -165,28 +113,21 @@ root = StatRow([Stat("Memory files", "<n>"), Stat("Teammates invited", "<n>"), S
 root = Table(["Part of the OS", "Now true for <company>"], [["Your data", "<…>"], ["Your software", "<…>"], ["How work runs", "<…>"], ["You stay in control", "<…>"]])
 ```
 
-## How every stage runs
+## Stage rules
 
-- **Ask with the `question` tool.** Each stage is ONE `question` call with 1–3
-  questions, `custom: true` so they can answer in their own words, and
-  `multiple: true` where several answers fit. Options are tap-to-answer in the
-  app. **Never more than 5 options**: offer the 4 or 5 most likely, built from
-  evidence, and let `custom` carry the rest. A longer list pushes the
-  conversation off the screen.
-- **Show with GenUI**, in the shapes of **The look**. Prose stays to 1–3
-  sentences between blocks.
-- **Act in the same turn.** Every answer becomes something real before the
-  next question: a memory file, an invite, a setup link. Show a receipt for
-  each save (**The look**).
-- **Know before you ask.** Read the state first (stage 0) and skip every
-  question it already answers.
-- **Every stage can be skipped.** "Skip" is always an option. A skip moves on
-  without comment.
+Channel protocols override web shapes/synchronous examples. Storage completion is waived only when routing forbids saving: report unavailable, not completed.
+
+- One `question` call per stage, 1–3 questions; `custom: true`, `multiple: true` where appropriate. Maximum 5 options built from evidence; custom handles the rest.
+- Know before asking: stage 0 answers skip questions. Every stage offers Skip; move on without comment.
+- Act on answers before asking again: save, invite or produce setup links. Show one receipt per saved place. In web use **The look**, with 1–3 prose sentences between blocks.
+
+
 
 ## Stage 0: read the state (silent)
 
 Run these before the first reply. Their results decide which stages run and
-what the options say.
+what the options say. Inspect only paths drives confirms accessible. Every
+personal path below is conditional on that writable personal mount.
 
 - `cat /drives/README.md`: which Drive folders this session has.
 - `cat /drives/me/Memory/MEMORY.md`: what you already know about this person
@@ -202,86 +143,31 @@ what the options say.
 - Which of `kortix-artifacts`, `kortix-goals`, `kortix-apps` you have: only
   features you have go in the explanation and the tour.
 
-## Stage 1: what Kortix is, and who they are
+## Stage 1: explain, identify, confirm
 
-One reply:
+1. Explain the OS story in one sentence. Show **The opening** cards and roadmap, including control.
+2. Ask **Name** (full name; offer account name) and **Company** (company/website; offer domain inference), both custom.
+3. After answers, research in the same turn using `web_search`, then `scrape_webpage` on public company/profile pages. Combine name/company and known domain, role or city to avoid namesakes. Public pages only.
+4. Show **Research**. One `image_search` query "<company> logo icon": use a square mark/app icon, not a cropped wide wordmark; absent mark means no image.
+5. Ask confirmation: Yes / Partly, let me correct it / Not me. No reliable match: say so briefly, ask role instead.
+6. Save confirmed person to `/drives/me/Memory/profile.md`, company to `/drives/me/Memory/company/company.md`; receipt per save under storage rules.
+7. Ask **Role** only if unconfirmed (company-specific options), and **Hand-off** (recurring work for that role/company, `multiple: true`).
 
-1. One sentence that tells the story of **What Kortix is**: "I'm Kortix, the
-   operating system for your company: I bring all your data and all your
-   software into one place and run the work on top of it, so the company
-   increasingly runs itself."
-2. **The opening** blocks (**The look**): the four parts as cards, then the
-   roadmap. The fourth card carries the control line.
-3. One `question` call (headers "Name" and "Company"):
-   - **Name**: their full name (`custom`; offer the name from their account as
-     the first option when you have one).
-   - **Company**: the company they work for, with its website if they have one
-     (`custom`; offer what the email domain suggests).
+Done: personal `profile.md` and `work.md`, company `company.md`, all indexed by `MEMORY.md`.
 
-**Then research them, in the same turn.** Search the web for the person and
-the company with everything you have: full name, company, email domain,
-website, role, city, anything they said (`web_search`, then `scrape_webpage`
-on the company site and on the person's public profile pages). Use only
-public pages. Combine name and company in the query, so you find this person
-and not a namesake. Then:
+## Stage 2: private company workspace and team
 
-- Show what you found as the **Research** block (**The look**). Get the
-  company logo in one `image_search` call ("<company> logo icon"): pick a
-  square mark or app icon, never a wide wordmark (the thumbnail is square and
-  crops it). No square mark found: leave the image empty.
-- Confirm with one `question`: "Is this you and your company?" (Yes / Partly,
-  let me correct it / Not me). Nothing found, or a common name with no match:
-  say so in one line and ask their role instead.
-- Write the confirmed person to `/drives/me/Memory/profile.md` and the
-  confirmed company to `/drives/me/Memory/company/company.md` (see **Where things
-  are kept**). Show one receipt for each.
+Skip existing parts. Ask company/team size and how it works (`multiple: true` functions suggested by research). Under `/drives/me/`, write:
+- `Memory/company/company.md`, `team.md` (functions/known people), `how-we-work.md`; index each in `Memory/MEMORY.md`.
+- `Company/README.md`: workspace purpose and file locations.
 
-Then one `question` call for what research cannot tell you:
+Show **The workspace** table. Invite key policies, price lists, templates and working documents into Drive → My files → Company. Name this as "all data in one place".
 
-- **Role** (only when research did not confirm it): options from the roles
-  such a company has.
-- **Hand-off**: the work they most want off their plate (`multiple: true`).
-  Options are the recurring work of that role at that kind of company.
+Ask teammate emails (custom free text + Skip). For each run `kortix access invite <email> --role member`. If no email was sent, deliver the printed invite link. Members/invitations appear in Workspace settings → Members; invitees get private folders and personal onboarding.
 
-**Done when** `profile.md` and `work.md` in `/drives/me/Memory/` hold the
-person, `company.md` in `/drives/me/Memory/company/` holds the company, and
-`MEMORY.md` indexes them.
+Done: `Company/README.md`, company memory files, and an invite/link for every supplied email.
 
-## Stage 2: the company workspace and the team
 
-Set up the company workspace in the person's own folder: the one place you
-read the company from in their sessions. Skip the parts that already
-exist (stage 0).
-
-1. One `question` call:
-   - **Who works here**: just them, a team, or a whole company (size options
-     from the research).
-   - **How the company works** (`multiple: true`): the teams or functions
-     research suggests (e.g., for a clinic group: front desk, clinicians,
-     billing), so the workspace mirrors the real company.
-2. Write the workspace in `/drives/me/`:
-   - `Memory/company/company.md` (from stage 1), `Memory/company/team.md`
-     (functions, and the people you learn about),
-     `Memory/company/how-we-work.md` (what you learned about how work runs),
-     each one line in `Memory/MEMORY.md`.
-   - `Company/README.md`: one short page on what this workspace is and what
-     lives where.
-   Then show **The workspace** table.
-3. Invite them to put the company's key files in Drive → My files → Company
-   (policies, price lists, templates, the docs they work from): "Drop them in
-   and I work from them."
-
-Say what you built in one line: this is "all data in one place".
-
-**Team → invite.** Ask for teammates' emails (`custom` free text, a Skip
-option). For each: `kortix access invite <email> --role member`. When the
-output says no email was sent, give them the printed invite link. Invitations
-and members show in Workspace settings → Members. Each invitee
-gets their own private folder and personal onboarding when they first chat
-(see **Teammates**).
-
-**Done when** `/drives/me/Company/` holds `README.md`, `Memory/company/` holds the files,
-and every email they gave has an invite or a link.
 
 ## Stage 3: where the team talks
 
@@ -289,13 +175,9 @@ Skip when `kortix channels status` already shows a channel. Otherwise one
 `question`: Slack / Microsoft Teams / Neither (lead with the one the evidence
 points to: a Microsoft 365 mail domain suggests Teams).
 
-- Slack → `kortix channels connect`. It prints an install link.
-- Microsoft Teams → `kortix channels connect --platform teams`. It prints an
-  admin-consent link; say that a Microsoft 365 admin must open it.
-
-Show the link as a GenUI `Card` with `href`, and say what it unlocks: "Mention
-@Kortix in a channel with a task and I work there." After they say they are
-done, confirm with `kortix channels status`.
+Load `kortix-slack` or `kortix-teams` and follow its `<connecting>` protocol,
+including consent, setup-link delivery and verification. Use that surface's
+link format, or **Links** in web/desktop. Never create a channel connector by hand.
 
 ## Stage 4: the software they run
 
@@ -303,49 +185,34 @@ One `question` with `multiple: true`: the software this company and this role
 run on, built from evidence (stage 0, stages 1–2, the catalog). Leave out what
 `kortix connectors ls` already shows.
 
-For each pick, load `kortix-connectors`, add the connector, and mint its setup
-link with `kortix connectors connect <slug>`. Show all links in ONE **Links** block (**The look**), body
-= the one thing each lets you do for them, in their words. Raw credentials never pass
-through chat. Record the company's software in
+For each pick, load `kortix-connectors` and follow its account setup protocol:
+reuse installed profiles, choose private/shared ownership, mint only one sign-in,
+and verify the resulting connection. Deliver setup links as that skill and the
+current channel require; in web/desktop use ONE **Links** block (**The look**).
+Describe what each tool enables. Load `kortix-system` for credential intake. Record the company's software in
 `/drives/me/Memory/company/software.md`. This is "all software in one place": say
 so in one line.
 
 **Done when** every picked tool has a setup link on screen, or a one-line
 reason it has none.
 
-## Stage 5: the tour
+## Stage 5: tour
 
-One GenUI `Tabs` block with the four parts of **What Kortix is** as tabs
-("Your data", "Your software", "How work runs", "You stay in control"). Fill
-each tab with what is now true for THEM: the memory you saved, the software
-they connected, the channel, the schedule their work suggests. Draw only from
-the features you have. Name what comes next for each part in one line.
+Show one GenUI `Tabs`: "Your data", "Your software", "How work runs", "You stay in control". Use only available features and verified personal saves, connections, channel and suggested schedules. Each tab says what is true and what comes next.
 
-## Stage 6: the first real result
+## Stage 6: first real result
 
-Propose three concrete first tasks built from their own words in stages 1–4 as
-a GenUI `RankedList`, then one `question` with those three as options plus
-`custom`. Do the chosen task end to end until it ends in a real object: a
-file, an artifact, a hosted App, a sent message, a filled sheet. A task a
-workspace agent is made for goes to that agent with the `agent` tool (default
-`session: "separate"`): one call starts its session, waits and returns its
-final message. Ask it to end with the result and the paths of its files, and
-show that. Never delegate or wait with `kortix sessions new`, `kortix sessions
-wait-for` or `kortix sessions cp`.
+Propose three tasks from their answers as GenUI `RankedList`; ask those three + custom with `question`. Finish the chosen task as a real file, artifact, hosted App, sent message or filled sheet.
 
-Then take the next step toward the self-driving company: offer to run the task
-on a schedule (a trigger) or to check back later (a loop: `kortix loop`), and set it
-up on a yes. Say it in those terms: "This is one piece of <company> running on
-its own."
+For a workspace agent's task, use `agent` (default `session: "separate"`): it starts, waits and returns the result. Require final result/file paths; deliver through `kortix-artifacts` or channel attachment rules. Never delegate/wait using `kortix sessions new`, `kortix sessions wait-for` or `kortix sessions cp`.
+
+Offer a trigger schedule or later loop (`kortix loop`); set it up on yes. Explain this as one piece of their company running itself.
 
 ## Stage 7: close
 
-**The close** blocks (**The look**): the numbers, then what is now true by
-part of the OS — data (the private memory and the company workspace, with
-where each lives in Drive), software (tools with links), how work runs
-(channel, schedule, the delivered result), control (what waits for their
-approval) — then at most 3 next steps as a numbered list. The onboarding is
-complete; from here they are a user.
+Show **The close**: verified counts, current OS-part status (private memory/company files and Drive locations, software links, channel/schedule/result, approval boundaries), then ≤3 numbered next steps. Onboarding ends here.
+
+
 
 ## Teammates
 

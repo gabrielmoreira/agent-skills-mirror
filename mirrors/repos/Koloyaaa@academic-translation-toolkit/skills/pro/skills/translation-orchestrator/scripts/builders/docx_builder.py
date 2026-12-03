@@ -492,8 +492,8 @@ def _add_blockquote(doc, el):
         before = len(doc.paragraphs)
         if child.tag == "p":
             _add_paragraph(doc, child)
-        elif child.tag in {"ul", "ol"}:
-            _add_list(doc, child)
+        elif child.tag in {"ul", "ol", "table"} and child.tag in _TAG_HANDLERS:
+            _TAG_HANDLERS[child.tag](doc, child)
         created.extend(doc.paragraphs[before:])
     for para in created:
         _apply_completion_style(para)

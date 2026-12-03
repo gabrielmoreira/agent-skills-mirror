@@ -29,7 +29,7 @@ had.
 5. A per-key access control (Armor FGAC) only works after the split above.
    Do the split first, then restrict the prod keypair.
 6. Classify each environment's data explicitly. The dev Supabase project
-   holds 2.7k signups that the owner classifies as synthetic; that decision
+   holds signups that the owner classifies as synthetic; that decision
    is recorded, not assumed. Until the shared vendor keys are split, only
    `.env` qualifies for people without production clearance.
 

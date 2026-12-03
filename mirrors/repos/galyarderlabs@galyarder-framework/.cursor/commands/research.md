@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `research` agent: read `agents/research/SOUL.md` and follow it.
+**Note**: Act as the `research` agent: read `.agents/agents/research/SOUL.md` and follow it.

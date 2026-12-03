@@ -20,8 +20,8 @@ credit-plan / paid-tier account from the floor entirely — added to fix a COPY
 bug ("Your team isn't on a plan yet" shown to a paying Team account), by
 removing metering instead of fixing the words.
 
-Measured on one 6-seat account: `grantForSeats(6)` = $150/mo included usage,
-wallet $0.00, `credit_ledger` $588.81, and the gate admitting every create /
+Measured on one multi-seat account: the wallet at $0.00, `credit_ledger`
+well past the seats' included usage, and the gate admitting every create /
 start / wake / prompt / gateway call. Past $0 every debit returned
 `success:false`, no ledger row was written, and "Spent this period" — which
 SUMs `credit_ledger` — silently froze while compute kept burning.

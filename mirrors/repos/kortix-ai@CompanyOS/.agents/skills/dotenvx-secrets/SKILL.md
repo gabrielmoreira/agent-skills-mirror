@@ -69,7 +69,7 @@ There are **four environments**, each a separate encrypted file with its **own k
   only the shared-value match, never a prod host or a LIVE key. Do not add to that file to make the test pass — split the
   credential.
 - **`.env.dev`**: the `Kortix DEV` Supabase project holds signups from
-  dev.kortix.com (2,793 users on 2026-08-26). The owner classifies them as
+  dev.kortix.com. The owner classifies them as
   synthetic test accounts, so dev is not customer data. It is still not safe
   for people without production clearance until every prod-shared vendor key
   in `scripts/secrets-shared-with-prod.allowlist` is split (dev/staging carry
@@ -87,7 +87,7 @@ There are **four environments**, each a separate encrypted file with its **own k
   metadata, terraform inputs, Cloudflare tokens, the owner record of dead prod
   keys) are listed in `scripts/secrets-file-only.allowlist`. Run it with an MFA
   session: `pnpm test:envs --sm` (uses `AWS_PROFILE=kortix-mfa`; refresh with
-  `aws sts get-session-token --serial-number arn:aws:iam::935064898258:mfa/markokraemer-mfa --token-code <code>`).
+  `aws sts get-session-token --serial-number arn:aws:iam::<account_id>:mfa/<your-mfa-device> --token-code <code>`).
   Direction rule: SM → file for anything already running; file → SM only as a
   deliberate change with a rollout (`aws secretsmanager put-secret-value`).
 - **Which region to edit.** Each blob lives in exactly one region: the region

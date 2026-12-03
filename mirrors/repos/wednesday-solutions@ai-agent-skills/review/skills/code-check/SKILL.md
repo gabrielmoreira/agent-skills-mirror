@@ -16,7 +16,7 @@ Don't load this for a small fix: apply the principles from the repo's agent inst
 **Bundled files.** This skill keeps its scripts as Markdown (`<file>.md`, the code inside a `~~~~~` fence) so the skill folder holds no runnable files. Before the first run in a session, copy the skill to a work folder and write them out; `$OUT` below is that copy, laid out exactly like the skill folder:
 
 ```bash
-SKILL="<this skill's folder>"; OUT="${TMPDIR:-/tmp}/off-grid-skills/code-check"
+SKILL="<this skill's folder>"; OUT="${TMPDIR:-/tmp}/alfred/code-check"
 rm -rf "$OUT" && mkdir -p "$OUT" && cp -R "$SKILL/." "$OUT/"
 for f in setup/bootstrap.sh setup/configs/web/dependency-cruiser.js setup/configs/web/prettierrc setup/configs/web/githooks/pre-push setup/configs/react-native/dependency-cruiser.js setup/configs/react-native/prettierrc setup/configs/react-native/githooks/pre-push; do awk '/^~~~~~/{n++;next} n==1' "$OUT/$f.md" > "$OUT/$f"; done
 chmod +x "$OUT"/setup/configs/*/githooks/pre-push

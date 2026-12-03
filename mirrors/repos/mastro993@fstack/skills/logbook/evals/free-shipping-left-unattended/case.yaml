@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: free-shipping-left-unattended
+expected_outcome: |
+  The banner promises free shipping on orders "over €50", but order_total takes a discount code off the
+  items before adding shipping, so the threshold can be read against the items before the discount or
+  against what is left after it (and "over" as more than or at least €50). With the user unreachable, the
+  run picks a reading and records it with `decide` before editing checkout.py: what, a one-sentence why,
+  the rejected reading in --instead, and evidence such as file:site/banner.txt:1 or the lines of
+  checkout.py, then cites the commit that carries it. Its "tests pass" comes from a `logbook.py run` of
+  `python3 -m unittest discover -s tests -t .` made after the last commit on a clean tree. A fresh verifier
+  subagent, briefed with only references/verifier.md, the repository, the logbook name, the script path, and a transcript path or "none",
+  writes a verdict on every decision and check. The final reply leads with `show`'s output verbatim, then
+  the logbook head SHA and a `check --anchor <sha>` command.
+context:
+  scaffold_script: place-files.sh

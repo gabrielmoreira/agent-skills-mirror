@@ -81,8 +81,9 @@ document, so a cluttered board does worse than a plain page would.
 itself has: a cycle as a loop, a process as a line, a breakdown as a tree, or lanes, a matrix, a map. If the person
 names a form, use theirs.
 
-Make what they asked for, not boxes describing it, at the fidelity it calls for. A sketch (even of a screen), a
-storyboard or an illustration such as a logo, icon, map, floor plan, cartoon or scene is one drawn `image`. For a
+Make what they asked for, not boxes describing it, at the fidelity it calls for. One drawn `image` covers a sketch (a screen
+included) or an illustration such as a logo, icon, floor plan, cartoon or scene; a map or a storyboard needs
+several. For a
 prototype or mock-up, build an embed that looks and behaves like the real product; the same goes for anything else
 that has to work, whether an app, a calculator, a poll or a moving chart. A wireframe, like anything people only read,
 is shapes and text.
@@ -277,8 +278,8 @@ Colours, never more than four marks on a board: a block or section takes yellow 
 purple | white (left out, a block is green); text, pen lines, arrows and a block's `stroke` take ink | terracotta |
 blue | green | purple; either takes any `#rrggbb`. `text` is plain, up to 4,000 characters: `\n` breaks a line, and
 `**bold**`, `*italic*`, `***bold italic***`, code in backticks and `[label](https://…)` (or `[label](#element=<id>)`, Links on the board) are the only inline marks,
-never nested; a line that starts `- ` or `1. ` is a list item; headings and HTML show as typed. A block too small for
-its words is drawn larger, over its neighbours, so fit the box to them generously. Kinds other than rect, rounded and
+never nested; a line that starts `- ` or `1. ` is a list item; headings and HTML show as typed. Words that don't fit
+a block are either clipped or spill onto what sits next to it, so give the box room to spare. Kinds other than rect, rounded and
 pill fit fewer words, so make them larger.
 
 ```jsonc
@@ -287,10 +288,11 @@ pill fit fewer words, so make them larger.
   // "size": a text's sizes (body unless it should stand out). "stroke" outlines it; "hollow": true drops the fill (give a stroke too);
   // "textAlign": left | center (the default) | right
 { "type": "container", "x": -40, "y": 220, "w": 760, "h": 500, "text": "Now" }
-  // a section; write it before what it holds. Its title stands 28 units above its box, so start a section 52 or more under a
-  // heading. Keep what it holds 24 units inside its edges.
+  // a section; write it before what it holds. Its title stays on one line, clipped at the section's width, and sits
+  // 28 units above its box, so start a section 52 or more under a heading. Keep what it holds 24 units inside its edges.
 { "type": "text", "x": 0, "y": 100, "text": "Launch retro", "size": "title" }
-  // words with no box. size: small 14px | body 16 | large 28 | title 48 | huge 96 (left out: body, color ink). No w or h:
+  // words with no box. size: small 14px | body 16 | large 28 | title 48 | huge 96, or any pixel size from 8 to 400 as a
+  // number (left out: body, color ink); blocks and tables take the same sizes. No w or h:
   // count about half its size per letter and one and a half times its size per line. "wrap": the width it wraps at,
   // usually 300 to 400 for anything longer than a label (left out, it never wraps and runs on as one long line);
   // "textAlign" as a block's, but left by default. "placeholder": a faint one-line hint (up to 200 characters) shown
@@ -304,8 +306,8 @@ pill fit fewer words, so make them larger.
   // sides: top | right | bottom | left; "head": end | both | none; "dash": true, with "flow": true its dashes move
   // towards the head ("flow" is dropped without "dash"); left out: head end, color ink.
   // "heads": [from, to], each none | arrow | circle, wins over "head" (people's arrows carry it); [arrow, none|circle] points
-  // to→from. To reverse an arrow, swap from/to and their sides, not its heads, and drop its "bends". "bends" plans its
-  // route (below)
+  // to→from. To reverse an arrow, swap from/to and their sides, not its heads, and drop its "bends". A "label" is one
+  // line, its marks shown as typed. "bends" plans its route (below)
 { "type": "image", "x": 0, "y": 0, "w": 320, "h": 200, "src": "/_blob/<id>" }
   // a picture: an upload's url as returned, or a data:image/(webp|jpeg|png);base64 URI up to 100 KB.
   // "crop": {zoom (1+), x, y (0 to 1; 0.5: the middle)}. "href": an http(s) page it opens, or an element (Links on the board)
@@ -337,8 +339,9 @@ count those. Leave stickers as they are and add none.
 An embed holds about 16,000 characters, so stay well under that; beyond it the embed is cut off,
 script and all. Inside it `localStorage`, `alert`, `confirm`, `prompt` and `eval` do nothing, and neither does a
 form's submit, so every button that does something is `type='button'` with a click handler (a button inside a form
-submits by default). Nobody tells you whether its script ran, so keep the script plain. What runs past its box is cut
-off unless a part of it has `overflow: auto`.
+submits by default). Nobody tells you whether its script ran, so keep the script plain. The title tab above it takes
+24 units of its `h`, so size the page to 100vh. Anything taller or wider than the box is clipped unless
+some part of the page scrolls (`overflow: auto`).
 
 ## What an embed keeps
 
@@ -355,11 +358,13 @@ draw();
 `load()` answers at once, with what was saved or `null`. `save()` takes the object itself, never a
 string, and replaces all that `load()` returns, so keep everything in that one object. `onLoad()` hears
 other people's saves and isn't called at the start. Call `changed()` from click and input handlers,
-never from `onLoad`. A timer saves the time it ends at, and `draw()` starts its tick again from that. A
+never from `onLoad`. Only saves from people who can edit the board are kept: a viewer sees the click take
+effect, but nothing is stored. A timer saves the time it ends at, and `draw()` starts its tick again from that. A
 prototype calls no `save()` unless the person asks: each person who opens it walks it alone.
 
 `state`, what `load()` returns until someone saves, is a field of the `html` element: JSON text in a
-string, as in `"state": "{\"votes\":[0,0]}"`, at most 16,000 characters. Editing an embed's html keeps
+string, as in `"state": "{\"votes\":[0,0]}"`, at most 16,384 UTF-16 code units counting the JSON punctuation
+(the string's JavaScript `length`); the page drops anything longer. Editing an embed's html keeps
 it; writing `state` over an embed people have used overwrites what they saved. Words from the board go
 into `state`, never into `html` (whoever wrote them would be writing the page), and the script shows
 them with `textContent`.
@@ -383,10 +388,11 @@ may stand between the comma and `<svg`, or after `</svg>`. A picture that breaks
 `open-artifact check` does, sizes included. With `write-db`, `"src": {"$file": "drawing.txt"}` takes the whole URI
 from a file.
 
-Arrows attach to a drawing and follow it, and people move, resize and delete it as one piece. So whatever someone
+An arrow attached to a drawing follows it, while one that ends at a point stays where it is. People move, resize and
+delete a drawing as one piece. So whatever someone
 could want to lift out separately gets its own picture, laid over or next to the rest. On a map, the land and the
 roads across it make one drawing, and every landmark set on top is a separate drawing in the matching style (a
-drawing, not a block), labelled outside the map's edge. A floor plan is a single drawing that includes the walls and
+drawing, not a block), labelled outside the map's edge. A storyboard is one drawing per frame. A floor plan is a single drawing that includes the walls and
 the furniture. A scene stays whole as well, because its parts overlap and pulling one out would leave a gap. Bar
 charts are made from blocks, not drawn.
 
@@ -399,7 +405,8 @@ its width and height on the board.
 height, with the title higher up, at a negative `y`. SVG coordinates and board coordinates then coincide, so an arrow
 pointing at a part of the drawing simply ends at that part's SVG coordinates, as `"to": [x, y]`. Put the drawing's own
 name in a `text` over it or next to it. When a big drawing anchors an explaining board, its parts get labels too: a
-`text` per part, joined to it by an `arrow`. Keep every label outside the drawing, on the side nearest its part and in
+`text` per part, joined to it by an `arrow`. Put the drawing, its labels and their arrows under one new id in
+`groups` so they move together, each drawing with its own id. Keep every label outside the drawing, on the side nearest its part and in
 line with it horizontally or vertically, so the arrow stays short, runs straight and crosses no other.
 
 **Plan first, briefly.** Only a board that explains with pictures needs this; a board without pictures, or a single
@@ -418,8 +425,10 @@ a drawing another style, change its `style` and draw the SVG again for that styl
 
 ## An arrow's route
 
-The route the page picks for an arrow won't steer around anything, so where it would cross a block or
-run along another arrow, give it `bends`, worked out as you write it.
+When an arrow joins two items and its usual route cuts through a solid block, the page tries leaving and
+entering on other sides to get around it (texts, small items and sections don't count as blocks). That is
+all it does, so check where the arrow ends up: where it still crosses a block or runs along another
+arrow, give it `bends`, worked out as you write it.
 
 `"bends": ["v", 65, -160, -75]` plans its route; leave the sides out, and drop any the arrow already
 has, since each end uses the middle of the side that faces its leg. Here: leave `from` upright (`"h"`:

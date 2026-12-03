@@ -58,6 +58,13 @@ Rejected:
   (`git-proxy/project-snapshot-store-proxy.ts`). The API creates it with a
   30-day expiry rule (`ensureProjectSnapshotBucket()`). The external mode
   below drops this wiring with the store.
+- Config archives (the config release cache, `KORTIX_CONFIG_ARCHIVE_S3_*`)
+  share that bucket under the `config-releases/` prefix, as prod shares its
+  snapshot bucket. The expiry rule owns retention
+  (`KORTIX_CONFIG_ARCHIVE_RETAIN_PER_PROJECT=0`). They do not use Supabase
+  Storage's S3 endpoint: Storage verifies a signature against the host of its
+  `STORAGE_PUBLIC_URL`, and the API calls it on `supabase-kong:8000`, so every
+  request there answered `403 SignatureDoesNotMatch`.
 
 ## External object store (AWS S3 / R2)
 
@@ -135,6 +142,11 @@ bucket:
   KORTIX_PROJECT_SNAPSHOT_S3_BUCKET=<bucket> KORTIX_PROJECT_SNAPSHOT_S3_REGION=<region>`.
   Leave `_ENDPOINT`, `_PUBLIC_ENDPOINT` and the key pair empty on AWS.
   Sandboxes download presigned regional S3 URLs directly.
+- Config archives follow these keys into the same bucket, under
+  `config-releases/` (`EXTERNAL_CONFIG_ARCHIVE_API_ENV` in
+  `compose-assets.ts`). The grant above covers them. Without a snapshot
+  bucket the API logs a warning at boot and builds every archive from its Git
+  mirror.
 
 Verified 2026-11-04 on an AWS self-host box in external mode, on v0.14.18:
 the first archive (40.6 MB, 1,882 files) was built in 29 s, and a new session

@@ -14,7 +14,7 @@ duplicates with `msg.includes('duplicate key')` — never matched, so a correctl
 refused re-grant logged an error every nine minutes for four days (1,118 of
 them, one account); (2) the audit ingest classified retryability on `code`
 alone, so `PostgresError: the database system is shutting down` answered 500 and
-dropped the batch — 21,102 exceptions / 244 users, 19,193 on one day; (3)
+dropped the batch — thousands of exceptions across hundreds of users, most on one day; (3)
 `app.onError` logged `-> 403 [HTTPException]` with the reason only in structured
 context, and Better Stack groups on the message, so 2,338 denials collapsed into
 one unactionable bucket. *Fix:* one cause-walking helper per area

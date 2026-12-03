@@ -1,106 +1,44 @@
 ---
 name: kortix-harness-refinement
-description: The continual-harness refinement protocol — how an agent inspects its recent trajectory for failure signatures and improves its own harness (agent prompts, sub-agents, skills, memory) in place, mid-session, landing changes on the session branch immediately and promoting them to `main` only through a change request. Load this skill when a refinement prompt arrives mid-session, when a workspace's scheduled reflection agent runs, or whenever you decide your own scaffolding needs repair. The sub-agent fan-out in this skill is for a top-level reflection run only; if you loaded this as a subagent, do the four passes yourself and skip the fan-out.
+description: "Load for in-session harness repair or a scheduled reflection on recurring agent failures."
 ---
 
 <skill name="kortix-harness-refinement">
 
 <overview>
-Your **harness** is everything in this repo that shapes how agents work
-here. It has five components, all in git:
+Harness = prompts, sub-agents, skills, tools/extensions and shared memory.
+`kortix-system` owns registry, grants and config lifecycle; load it first.
+This protocol repairs observed recurring failures, not speculative weaknesses.
 
-| Component | Location | What it is |
-|---|---|---|
-| **Prompts** | `agents/<name>.md`, named by `agents.<name>.prompt_file` in `kortix.yaml` (or inline `agents.<name>.prompt`) | Each agent's instructions and strategy |
-| **Sub-agents** | `agents.<name>` blocks with `mode: subagent`; an agent starts only the ones in its `agents.<name>.subagents` | Specialist agents the orchestrator invokes |
-| **Skills** | `skills/<name>/SKILL.md`, registered under `skills:`; an agent loads only the ones in its `agents.<name>.skills` | Reusable routines: text heuristics and guides |
-| **Tools** | `tools/<name>.ts`, registered under `tools:`; pi packages under `extensions:`, enabled by `agents.<name>.extensions` | Executable code: wrappers, scripts, automations |
-| **Memory** | `memory/` | Persistent facts, strategies, observations |
-
-An agent's model, permission and grants live in its `agents.<name>` block
-in `kortix.yaml`.
-
-**Refinement** means: read your recent trajectory, find where the harness
-failed you, and fix the harness — not just the immediate task. A memory
-edit is readable on your next turn: memory is plain files. An edit to an
-agent prompt, skill, or tool reaches sessions once its change request
-merges; a running session loads it with `kortix sessions reload <session id>`.
-You do not restart, and the value compounds over the life of the workspace.
-
-This protocol has two operating modes:
-
-1. **In-session refinement (self-invoked)** — YOU run it, inside your own
-   working session, the moment a failure signature costs you twice. Also
-   run a checkpoint on long sessions: after every ~25 turns of work, pause
-   and scan your recent turns before continuing. You refine based on YOUR
-   OWN trajectory, then resume the task.
-2. **Workspace-level reflection (optional)** — a new workspace has no
-   reflection agent and no reflection trigger. A workspace may add one: an
-   agent (for example `agents/harness-reflector.md`) that a cron trigger in
-   `kortix.yaml` runs. It fans out read-only reviewer subagents to work
-   through every recent session's full history, aggregates their findings,
-   and refines the shared harness on `main` via a change request. Every
-   run creates a sandbox. This skill is its protocol: the agent's prompt
-   only needs to load it.
+Self-invoke after a failure costs you twice, and scan roughly every 25 turns
+of long work; then resume the task. Optional scheduled reflection reviews
+recent sessions in a new sandbox. New workspaces have no reflection trigger.
+Memory edits are readable immediately; other harness edits apply after CR
+merge/reload, not merely after editing a session branch.
 </overview>
 
 <failure-signatures>
-Scan the trajectory window (your recent turns, or the digest) for these
-signatures. Each one names the component to fix:
-
-- **Repeated tool/command failures** — the same command or tool errors
-  more than once, or you retried a broken approach. → Repair the tool,
-  or record the working alternative in a skill.
-- **Rediscovery loops** — you (or another session) re-derived something a
-  past session already knew (an API quirk, a file location, a decision).
-  → Memory entry.
-- **Stalled objectives** — turns pass without progress toward the stated
-  goal; you circled, re-read, or re-planned without acting. → Prompt
-  guidance for the responsible agent, or a decomposition sub-agent.
-- **Repeated multi-step patterns** — you performed the same 3+ step
-  sequence more than twice by hand. → Codify it: a skill (if guidance)
-  or a tool (if executable).
-- **Exception-raising code** — an executable tool or script (a `tools:`
-  module or an `extensions:` package in `kortix.yaml`) raised; you worked
-  around it instead of fixing it. → Repair the code now.
-- **Missed opportunities** — information or shortcuts visible in the
-  trajectory that no component captured. → Whichever component fits.
+| Evidence | Repair |
+|---|---|
+| repeated tool errors or exception workaround | fix executable tool; capture working alternative |
+| rediscovering an existing fact/decision | update routed memory |
+| stalled objective, repeated planning without progress | responsible prompt or useful decomposition |
+| same 3+ step sequence performed twice | existing skill for guidance, tool for execution |
+| missed shortcut/information | whichever component owns it |
 </failure-signatures>
 
 <four-passes>
-Run four passes over the harness; skills and tools share one. Every pass is
-CRUD: create, update, or **delete**. Deletion is a first-class outcome — a
-harness accumulates cruft without it.
+Every pass may create, update or delete; prefer existing owners.
+1. Prompts: compare responsible instructions to failures; tighten ignored
+   rules, add missing guidance, remove text that earns no tokens.
+2. Sub-agents: add only recurring work needing separate scope/prompt;
+   edit implicated agents; delete unproductive ones after checking use.
+3. Skills/tools: codify successful sequences; repair tools that raised.
+   Register new files and grant them to callers under `kortix-system`.
+4. Memory: load `kortix-drives` for routing/privacy and `kortix-memory` for
+   shared-fact rubric; correct gaps, demote obsolete entries, update index.
 
-**Pass 1 — Prompts (Δp).** Reread the responsible agent's prompt file
-against the identified failures. Tighten instructions that were ignored,
-add the missing rule, remove guidance that no longer earns its tokens.
-Keep prompts short; a prompt that only grows is a failing prompt.
-
-**Pass 2 — Sub-agents (ΔG).** Create a sub-agent only for a pattern that
-recurred across the window AND needs its own scoped permissions or
-prompt: an `agents.<name>` block with `mode: subagent`, added to the
-orchestrator's `subagents` list. Edit sub-agents implicated in failures.
-Delete sub-agents that have not been invoked productively — check before
-keeping.
-
-**Pass 3 — Skills and tools (ΔK).** Codify successful sequences from the
-trajectory into a skill (guidance) or a tool (executable). Repair every
-tool the trajectory shows raising exceptions. Prefer editing an existing
-skill over creating a near-duplicate. A new skill is a folder named after
-it (`skills/<name>/SKILL.md`), registered under `skills:` and added to the
-`skills` grant of each agent that needs it. A new tool is registered under
-`tools:` and reaches each agent whose `tools` grant includes it. An
-unregistered file reaches no agent.
-
-**Pass 4 — Memory (ΔM).** Follow the `kortix-memory` skill's rubric with
-the file tools on `memory/`: fill gaps the trajectory exposed, update stale
-entries, demote or delete entries about areas the workspace has moved past.
-Keep `MEMORY.md` in sync.
-
-Scope discipline: fix what the trajectory shows. Do not speculatively
-rewrite components with no observed failure. Most refinement runs should
-touch one or two components, not all five.
+Fix only observed failures, usually one or two components, not all five.
 </four-passes>
 
 <project-review-fanout>
@@ -134,39 +72,15 @@ CRs. Only the orchestrating reflection agent writes.
 </project-review-fanout>
 
 <landing-rules>
-**In-session refinement (session branch — immediate):**
+Load `kortix-system` and follow `<change-requests>` for clone, sync, commit,
+push, CR and review. Keep harness changes separate from task/code work; stage
+only the harness paths you changed. Use one `harness: …` CR per session and
+update it rather than opening another. Include observed failures and evidence.
+Never merge your own harness CR: an authorized independent reviewer does.
 
-1. Apply the edits in your clone of the repository (`kortix workspaces clone`;
-   `/workspace` has none at boot). They do not change the config this
-   session runs: agents, skills and tools compile from the base branch.
-   They take effect once the change request merges, in new sessions and in
-   running ones when they are idle (`kortix sessions reload <session id>`
-   applies it now).
-2. Commit them separately from task work:
-
-   ```sh
-   # Stages the harness files this project has. Add any other harness path you edited.
-   git add -A -- $(ls -d kortix.yaml agents skills tools extensions commands memory 2>/dev/null)
-   git commit -m "harness: <one-line summary of what failed and what changed>"
-   ```
-
-3. Push and open (or update) ONE change request per session for harness
-   promotion to `main`:
-
-   ```sh
-   git push origin HEAD
-   kortix cr open --title "harness: <summary>" \
-     --description "Failure signatures observed, edits per component, evidence (commands/turns)."
-   ```
-
-   If this session already has an open `harness:` CR, push to it instead
-   of opening a second one.
-4. Return to the task. A refinement interruption ends with you resuming
-   what you were doing, with the improved harness in effect.
-
-**Workspace-level reflection:** all edits land only
-via a CR against `main`. Nothing applies immediately; the merged CR is
-what future sessions inherit.
+Edits to prompts, skills and tools do not change this session's compiled config.
+They apply after merge; `kortix sessions reload <session id>` loads it now.
+Memory is readable immediately after editing. Resume the interrupted task.
 </landing-rules>
 
 <guardrails>
@@ -193,15 +107,5 @@ what future sessions inherit.
   agent permission blocks, or CR review requirements — as a "refinement".
 </guardrails>
 
-<self-invocation>
-Nobody schedules in-session refinement for you — it is your discipline.
-Invoke this protocol the moment a failure signature costs you twice, and
-as a checkpoint on long sessions (roughly every 25 turns of work). A
-workspace's scheduled reflection run, when it has one, is the backstop,
-not the mechanism: it
-only sees what sessions left behind, while you can record the fix while the
-evidence is fresh: memory helps on your next turn, and prompt, skill, and
-tool fixes help every session once the change request merges.
-</self-invocation>
 
 </skill>

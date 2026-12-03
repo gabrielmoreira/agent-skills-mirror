@@ -13,6 +13,7 @@ every type, with each type's own editor and comments inside. `/open-artifact sli
 | [`copilot/`](copilot/README.md) | GitHub Copilot CLI, VS Code agent mode (Copilot harness) | MCP tools, skill, hooks | at session start, with the next message (CLI), at the end of a turn |
 | [`antigravity/`](antigravity/README.md) | Google Antigravity (`agy` CLI, app) | MCP tools, skill, hooks | at session start, before each model call, at the end of a turn (the turn goes on); an idle conversation is started with `agentapi send-message` |
 | [`zcode/`](zcode/README.md) | ZCode | MCP tools, skill, hooks, extension | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (the extension starts a turn the moment they are sent) |
+| [`orca/`](orca/README.md) | Orca (the agents in its terminals) | pages as tabs in Orca's browser, a sidebar panel, a status bar item; for agents with no plugin of their own, an MCP server you add in Orca's settings | through each agent's own plugin; when the agent is done (idle), the plugin also types one fixed line into its terminal so the turn starts (a worker on `harness-kit` that answers `held`) |
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifact sidebar page, comment cards, `/open-artifact` | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
 | [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifact` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`omp/`](omp/README.md) | OMP (`omp` CLI) | native tools, skill, system prompt, `/open-artifact` | right away: the owner's words as a user message (a new turn when OMP is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
@@ -21,13 +22,13 @@ every type, with each type's own editor and comments inside. `/open-artifact sli
 | [`../skills/open-artifact/`](../skills/open-artifact/SKILL.md) | any other agent that reads skills | the command line | in the result of any call, or by `wait` |
 
 Whatever the app, comments also come back in the `messages` of any Open Artifact tool result, and an agent can
-wait for them (`ArtifactComments {action: "wait"}`).
+wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters.
 
 Comments go to the session that owns the artifact. One the person made on the home page or opened from a folder has
 no owner session: what is sent from it waits, and goes once to the session that becomes its owner, by `adopt`, by
 writing it through the tools, or because the person picked that session in the page's Ask pane (which lists the
 sessions online now; with none, it offers a prompt to paste into one). A comment that names the agent with `@` is sent
-the same way as **Send to agent**.
+the same way as **Send to agent**. Docs follow-ups submitted with that box checked reach the same owner session.
 
 `/open-artifact new-type` asks the agent to make a type of its own rather than an artifact, with the skill's
 `reference/new-type.md` and the `open-artifact types new | check | from | list | pack` commands
@@ -113,6 +114,13 @@ both are loaded as TypeScript as they are. OMP scans the `skills/` folder of an 
 daemon answers). OMP 19.2.1's marketplace installer refuses npm sources, so there is no OMP catalog in `dist/plugins`:
 install `omp-open-artifact` from npm directly (`omp plugin install npm:omp-open-artifact`).
 
+`orca/` is an Orca app plugin, not an agent plugin: `build-plugins.mjs` bundles its worker (`src/main.mjs`, with
+`harness-kit`) into `dist/main.mjs`, copies the manifest, the panel (`panel/index.tsx`, which Orca compiles when it loads)
+and the icon, and adds no skill. Orca installs it from a repository whose root is that folder, `JimLiu/open-artifact-orca`
+(`orca plugin install JimLiu/open-artifact-orca` takes the newest `vX.Y.Z` tag): each release's Publish to npm run commits the
+build there and tags it, with `scripts/publish-orca-repo.mjs`. Its panel tests run under Orca's own runner, `orca plugin test plugins/orca`; the
+worker's run in `npm test`.
+
 `hermes/` is a Hermes Agent plugin in Python (standard library only) that runs `open-artifact harness --stdio`.
 Hermes loads it from `~/.hermes/plugins/open-artifact` as it is: there is nothing to build, and it is copied into
 `dist/plugins/hermes/` with the skill like the other folders. It runs the runtime that skill carries
@@ -184,7 +192,7 @@ A call that names no folder leaves the choice to the daemon. With nothing set, i
 | Codex | `<workspace>/artifacts/<slug>` | `codex --add-dir ~/OpenArtifact`, or `sandbox_workspace_write.writable_roots` in `config.toml` |
 | GitHub Copilot CLI | `<workspace>/artifacts/<slug>` | `copilot --add-dir ~/OpenArtifact` |
 | Cursor | `<workspace>/artifacts/<slug>` | none found for `cursor-agent` short of `--force` |
-| Antigravity, ZCode, DeepSeek Harness | `<workspace>/artifacts/<slug>` | not measured |
+| Antigravity, ZCode, DeepSeek Harness, the `orca` MCP server | `<workspace>/artifacts/<slug>` | not measured |
 | ChatGPT on the web | `<workspace>/artifacts/<slug>` | keep the workspace: the connector knows its artifacts by that path |
 | Pi, the skill's command line, an app without a profile | `~/OpenArtifact/<project>/<slug>` | nothing to set |
 
@@ -207,6 +215,9 @@ told it may write the Open Artifact folder. The whole of it, with what was measu
   Codex `hookSpecificOutput.additionalContext` and Stop `decision: "block"`; Cursor `additional_context` and stop
   `followup_message`; Copilot `additionalContext`, `userPromptTransformed` → `modifiedTransformedPrompt`, and
   `agentStop` `decision: "block"`; Antigravity `injectSteps` system messages and Stop `decision: "continue"`.
+- **`--session-env <VAR>`:** `mcp --session-env ORCA_PANE_KEY` takes the session id from that variable, for an app
+  that sets it in every terminal (Orca), so it cannot be a profile's `sessionEnv` without marking the person's own
+  commands as an agent's.
 - **Version:** `… open-artifact.mjs --version` (or `-v`) prints the version of the runtime a plugin carries.
 - **Harness profiles** (`packages/daemon/harnesses/<name>.json`) give the page the agent's name ("Ask Claude",
   "Ask Codex", …) and the session variable.

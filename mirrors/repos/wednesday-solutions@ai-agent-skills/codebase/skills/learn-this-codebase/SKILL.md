@@ -26,4 +26,4 @@ Write it to `CODEBASE.md`, short enough to read in five minutes. Note the commit
 ## 3. Onboarding someone
 Walk them through, in order: what it does, the main modules, the riskiest files and why, what changed in the last 30 days, the rules not to break, where tests are thin. End with "Which area do you want to dig into first?"
 
-Before anyone edits, use `blast-radius`.
+Before anyone edits, use `see-what-a-change-breaks`.

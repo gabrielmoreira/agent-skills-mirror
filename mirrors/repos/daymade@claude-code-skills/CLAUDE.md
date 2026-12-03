@@ -346,6 +346,7 @@ For raw-JSON fast-path filters or PATH-preceding OS command wrappers, read
 [hook_pitfalls.md #71/#72](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md).
 For duplicate hook firing across a compatibility-alias Skill rename, read
 [hook_pitfalls.md #74](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#74-renaming-a-hook-bearing-plugin-while-keeping-a-compatibility-alias-plugin-fires-the-same-hook-twice).
+To verify which hook a consolidated dispatcher actually runs, read [hook_pitfalls.md #78](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#78-a-consolidated-dispatcher-hides-the-hook-target-from-top-level-settings).
 
 Python entry points registered as synchronous Claude Code/Codex lifecycle hooks or
 background services (LaunchAgents included) must call a fixed direct interpreter
@@ -416,6 +417,8 @@ For browser visibility, hidden-page polling (query eligibility, scheduling oppor
 keep adapter requirements and invocation examples in that reference.
 For timed-out screenshots or blank hidden-window captures, follow its
 [background capture diagnosis](frontend-visual-qa/references/browser-driving-and-observation-traps.md#background-screenshot-failure-does-not-establish-a-page-failure).
+For remote packaged Electron apps over SSH or non-English macOS locale checks, follow its
+[remote Electron CDP and macOS locale verification](frontend-visual-qa/references/journey-and-page-contracts.md#remote-electron-cdp-and-macos-locale-verification).
 For changed contribution views or multi-item reads, use that same journey contract
 for source-derived coverage and partial-result recovery; keep the detailed recipe
 with the Skill.
@@ -838,6 +841,12 @@ them instead of restating volatile protocol facts.
 For terminal snapshots, recovery, or finding restored tabs the user cannot see, start with
 the [`ghostty-use` decision tree](ghostty-use/SKILL.md#entry-decision-tree).
 
+To reopen explicit Antigravity conversation IDs with an optional shell alias, [reconstruct the recovery manifest](ghostty-use/SKILL.md#no-suitable-snapshot-reconstruct-the-recovery-manifest) using [ghostty_session.py](ghostty-use/scripts/ghostty_session.py) and [ghostty_windows.py](ghostty-use/scripts/ghostty_windows.py) as the executable authorities.
+
+For an authorized batch restore, follow [the restore protocol](ghostty-use/references/restore_mechanics.md#the-working-protocol)
+and check [history readiness](ghostty-use/references/restore_mechanics.md#verify-history-readiness-after-process-reconciliation)
+before reporting that the conversations are ready to read.
+
 For one-shot helper exits or attribution of an exited terminal, enter
 [helper terminals and original sessions](ghostty-use/SKILL.md#one-shot-helper-terminals-and-original-sessions).
 
@@ -850,7 +859,10 @@ That SOP owns the shell/executable binding and the limits of identity evidence.
 For Codex model-request failures, including `400 Bad Request`, enter
 [model-request diagnostics](daymade-codex/local-codex/references/model-request-diagnostics.md).
 
-For a general local Codex upgrade, enter the
+For `-c` suppression of MCP servers and external plugins in headless `codex exec` or `codex exec resume`, follow [local-codex headless overrides](daymade-codex/local-codex/SKILL.md#suppress-mcp-servers-and-external-plugins-in-headless-runs).
+For safe direct `~/.codex/` config reads, follow [local-codex safety notes](daymade-codex/local-codex/SKILL.md#safety-notes).
+
+For a local Codex upgrade or a cached standalone install blocked on release metadata, enter the
 [coordinated CLI and App Server procedure](daymade-codex/local-codex/references/shared-daemon-maintenance.md#upgrade-the-cli-and-shared-app-server-together).
 For native updater eligibility or an authorized shared backend restart, enter
 [shared daemon maintenance](daymade-codex/local-codex/references/shared-daemon-maintenance.md).
@@ -897,6 +909,11 @@ or recording, reviewing or withdrawing a forecast, load
 [forecast_log.py](tibo-reset-codex/scripts/forecast_log.py) as the executable
 authority for CLI and local journal layout. Keep detailed commands and changing
 account or forecast state out of this file.
+
+### Subscription Quota Calibration
+
+For Antigravity or Codex subscription dollar calibration and lockout forensics, enter [ai-quota-calibrator](ai-quota-calibrator/SKILL.md) and use [calibrate_quota.py](ai-quota-calibrator/scripts/calibrate_quota.py) as the executable authority.
+Use [window alignment](ai-quota-calibrator/references/methodology.md#7-window-alignment--mixed-model-hours) to distinguish a rolling-window opening from prior-window expiry or unlock.
 
 ### WeCom Send Boundary
 
@@ -1012,6 +1029,13 @@ For repository recovery, a divergent local `main`, or convergence under concurre
 [git-safety-net's Outcome contract](git-safety-net/SKILL.md#outcome-contract--keep-the-safety-net-subordinate-to-the-users-job).
 For branch or ref retirement, follow
 [Preservation before retirement](git-safety-net/references/merge_verification.md#preservation-before-retirement).
+For unmerged historical branches or dirty worktrees, require per-item disposition under
+[Mode E](git-safety-net/SKILL.md#mode-e--retire-worktrees-stashes-and-branches-safely)
+instead of packing unresolved work into a catch-all offline backup.
+For live or scheduled runtime WIP, follow
+[staged runtime WIP landing](git-safety-net/references/merge_verification.md#production-runtime-wip--land-in-batches-before-touching-the-runtime-original);
+for offsite backup claims, follow
+[Offsite backup acceptance](git-safety-net/references/recovery_playbook.md#offsite-backup-acceptance).
 For consolidating completed-task evidence, enter
 [task evidence closeout](daymade-macos/macos-cleaner/references/task-evidence-closeout.md).
 For stash export or independent recovery, follow the
@@ -1195,7 +1219,7 @@ Skills for public distribution must NOT contain:
 2. **Global PII Guard pre-commit hook** (`~/scripts/git-pii-guard/pre-commit`) — blocks staged PII/secrets and generated/local artifact paths
 3. **Global PII Guard pre-push hook** (`~/scripts/git-pii-guard/pre-push`) — scans commits about to be pushed, catching bad local history before it hits GitHub
 4. **gitleaks** (`.gitleaks.toml`) — deep scan with custom rules for this repo
-5. **AI semantic read-through** — pattern-based scans only match patterns someone listed, and are blind to private content with **no keyword** — a real name in another language (gitleaks doesn't cover CJK), a verbatim line from a real transcript, a real example dropped into an illustration. Before publishing, **read the whole skill yourself and judge each concrete name/example/snippet semantically** ("generic placeholder / public entity, or lifted from a real project / person / transcript?"). A green scan is **not** a clean bill of health; "grep found nothing" only means your word list didn't fire. Method: [`daymade-skill/skill-creator/references/sanitization_checklist.md`](./daymade-skill/skill-creator/references/sanitization_checklist.md).
+5. **AI semantic read-through** — Before publishing, review skill contents, Git branch names, commit messages, and PR titles and descriptions using the [sanitization checklist](./daymade-skill/skill-creator/references/sanitization_checklist.md#checklist-before-completion).
 
 Most repositories enable PII Guard via `~/scripts/git-pii-guard/manage.sh enable <repo-path>`. This repository instead points `core.hooksPath` at the canonical primary checkout's absolute `.githooks` directory: its versioned dispatchers run the repository mainline guard and then require an external shared PII guard and publication runtime. Missing dependencies block the push; they do not degrade to a mainline-only success.
 For repo-specific additions:

@@ -18,7 +18,7 @@ able to end a rest by hand (`POST …/secret-resources/:secretId/retry`,
 **Incident:** 2026-10-06. A project's ChatGPT connection hit its weekly plan
 limit and rested for the hinted 4 days. The owner reset ChatGPT usage, but
 nothing re-tried the connection, so every request fell back to the paid
-`glm-5.3-flash` route (about $790/day of gateway spend) until someone
+`glm-5.3-flash` route (hundreds of dollars a day of gateway spend) until someone
 reconnected the account. Fixed in #9257 (`7c51a3f343`): the first resolve after
 the probe time lifts the rest once across replicas; a still-limited provider
 rests it again on its next 429.

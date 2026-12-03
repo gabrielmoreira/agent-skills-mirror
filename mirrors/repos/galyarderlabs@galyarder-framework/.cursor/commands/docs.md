@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `doc-maintenance` skill: read `skills/doc-maintenance/SKILL.md` and follow it.
+**Note**: Use the `doc-maintenance` skill: read `.agents/skills/doc-maintenance/SKILL.md` and follow it.

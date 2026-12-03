@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.4"
+  version: "0.1.5"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -31,7 +31,7 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - Wait the way `100x ref apps` says, then `100x night status`. Where the app wakes your thread when a child ends, do other work and end the turn. Elsewhere `sleep 240` in the shell and look again. A call that waits on a child gives up after about a minute, so do not use one.
    - A child that ended while its project is not finished is retried once. `100x night next --retry <slug>`, start it, record it. After two attempts, `100x night block <slug> "<what its log shows>"`.
    - Child output stays in the children. Read a child's result only when it ends.
-6. Wake time or nothing left. `100x night end`, disarm the watchdog, then follow the `100x-report` skill. That ranking is the final message. Add every blocked project with its reason, and every project that was never started.
+6. Wake time or nothing left. `100x night end`, disarm the watchdog, then follow the `100x-report` skill. That ranking is the final message. Add every blocked project with its reason, and every project that was never started. End with one closing line of your own, in the shape each child's `100x finish` prints: `100x-overnight: <how many children and who worked>; <your words on the split>. <light>`. The light is green when every child finished with a ship verdict that no judge refused, red when any run failed a check or was refused, and yellow otherwise or when a project was blocked or never started. Nothing goes after it.
 
 ## What the children do
 

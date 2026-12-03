@@ -1,6 +1,6 @@
 ---
 name: kortix-chrome
-description: Drive the USER'S OWN Chrome (their real logged-in session) from a Kortix session, over CDP, through the Kortix Chrome extension. Load this when the task needs the user's logins or real browser state ("my browser", "my Chrome", "while I'm logged in", "check my inbox / dashboard / account", a site that needs the user's login, 2FA or cookies), or when a site blocks or captchas the sandbox's cloud browser. For public pages and anything that needs no login, use the sandbox browser (`agent-browser`) instead.
+description: "Load to use the user’s Chrome, logged-in browser state, or a site that blocks the sandbox browser."
 metadata:
   kortix-feature-flag: chrome
 ---
@@ -8,14 +8,10 @@ metadata:
 <skill name="kortix-chrome">
 
 <overview>
-The user installs the Kortix extension in Chrome once. `kortix chrome use`
-then attaches that Chrome to this session, and `agent-browser` drives it
-through a CDP endpoint on `127.0.0.1:9333`. It is the user's real chrome:
-their cookies, logins and extensions.
-
-Use the sandbox browser (`agent-browser` with no `--cdp`) when no login is
-needed. Use the user's browser when the user says "my browser" or "my Chrome",
-or the task needs their logged-in state.
+The extension exposes the user's real Chrome, cookies and logins through
+`kortix chrome use` and local CDP port `9333`. For public pages without login,
+use sandbox `agent-browser` instead. Browser transport never grants permission
+to act beyond the user's task.
 </overview>
 
 <flow>

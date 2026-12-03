@@ -1,6 +1,6 @@
 ---
 name: compliance
-description: "Customer-facing compliance duties that code runs: the subprocessor list and its automatic 30-day DPA notice, Terms of Service changes, customer logo use (publicity), and the audit evidence it leaves. Load WHENEVER you add, remove or change a subprocessor (a new model provider, host, email or analytics vendor), route customer data to a new third party, touch apps/web/.../legal/subprocessors, packages/shared/src/subprocessors.ts or apps/api/src/billing/services/subprocessor-notices.ts, the Terms of Service text or packages/shared/src/terms.ts, or need proof for an auditor that customers were notified. Load too for staff access to a customer account: act-as impersonation, 'Open as admin', and its audit trail; and for a penetration test report: the status of each finding and the risks Kortix accepts. Load too for the 90-day deletion of a terminated account's data (the retention backstop, kortix.retention_erasures, RETENTION_ERASURE_MODE) and its monthly evidence. Load too for the Google OAuth verification of the Kortix Google connectors: a Google scope change, the privacy policy's Google user data section, the demo video, the yearly CASA security assessment."
+description: "Customer-facing compliance duties that code runs: the subprocessor list and its automatic 30-day DPA notice, Terms of Service changes, customer logo use (publicity), and the audit evidence it leaves. Load WHENEVER you add, remove or change a subprocessor (a new model provider, host, email or analytics vendor), route customer data to a new third party, touch apps/web/.../legal/subprocessors, packages/shared/src/subprocessors.ts or apps/api/src/billing/services/subprocessor-notices.ts, the Terms of Service text or packages/shared/src/terms.ts, or need proof for an auditor that customers were notified. Load too for staff access to a customer account: act-as impersonation, 'Open as admin', and its audit trail; and for a penetration test report: the status of each finding and the risks Kortix accepts. Load too for the 90-day deletion of a terminated account's data (the retention backstop, kortix.retention_erasures, RETENTION_ERASURE_MODE) and its monthly evidence. Load too for the Google OAuth verification of the Kortix Google connectors: a Google scope change, the privacy policy's Google user data section, the demo video, the yearly CASA security assessment. Load too for DPA signing: the Documenso link in Workspace settings › Legal, the DPA template and its direct link, a new DPA version."
 ---
 
 # Compliance
@@ -19,7 +19,11 @@ The Data Processing Addendum (DPA) promises three things that code keeps:
 
 A new vendor that sees customer data is a subprocessor: a model provider for
 Kortix-managed models, a host, an email, log or analytics vendor. A model a
-customer reaches with their own key is not one.
+customer reaches with their own key is not one. Platinum Inference upstreams
+count, every kind: chat, image, speech-to-text (dictation) and text-to-speech
+(voice), and every fallback in a chain. On 2026-11-11 dictation moved to
+Inworld with a Google fallback and neither had a row until 2026-12-03 (the
+learnings ledger, entry of 2026-12-03).
 
 1. Sign or accept the vendor's DPA. For an inference vendor, confirm zero data
    retention for our account.
@@ -96,6 +100,47 @@ give every account.
 
 `apps/api/src/__tests__/integration-subprocessor-notices.test.ts`:
 `pnpm test -- --db-only integration-subprocessor-notices`.
+
+## Self-serve DPA signing (Documenso link)
+
+Every plan may sign the DPA. Signing is optional.
+
+An owner or admin opens Workspace settings › Legal
+(`/workspaces/<id>/admin/legal`) and selects "Sign the DPA". The button opens
+the public direct link of the DPA template in the `kortix` Documenso team, in a
+new tab. The signer enters the company's details, their name and email, and
+signs there. Kortix signed the template's PDF once, so nobody countersigns.
+Documenso emails the signed copy to the signer, and the template's Kortix CC
+recipient gets a copy. The white-label agreement works the same way
+(`WHITE-LABEL-LICENSE.md`).
+
+- Code: the pane `apps/web/src/features/accounts/settings/legal-tab.tsx`. The
+  link is `DPA_SIGN_URL` in that file. While it is `null`, the pane says
+  signing is not set up and names legal@kortix.com. Self-host does not show
+  the pane.
+- No API route, table, webhook or secret. Kortix keeps no signing state in the
+  product: the signed copies are the completed documents of the DPA template
+  in the Documenso team.
+- Documenso is not a subprocessor. It is Kortix's own contract tool and
+  receives no workspace data. The first design (#13518: in-app form, API,
+  webhook, `kortix.dpa_agreements`) was replaced by the link on 2026-12-03.
+
+### Publish the DPA, or a new version of it
+
+1. The PDF must be complete before anyone signs it. Fill the Kortix parts of
+   Schedule C (the deployment record: subprocessor register, countries,
+   retention, security specification, transfer mechanism, SCC choices) with
+   Kortix's standard answers. Schedule C says no website register counts, so
+   `/legal/subprocessors` does not replace the register. An authorized Kortix
+   signer signs the Kortix block on the acceptance page.
+2. Documenso team `kortix` › Templates: a new template from that PDF. One
+   recipient, role Signer, for the direct link. Give it Text fields for the
+   customer parts (legal name and address, privacy contact, signer title),
+   plus Name, Email, Signature and Date fields. Add a Kortix recipient with
+   role CC.
+3. Template › Direct link: turn it on and copy the link.
+4. Set `DPA_SIGN_URL` to the link, merge and deploy the web app. Turn off the
+   direct link of the old template.
 
 ## Change the Terms of Service
 

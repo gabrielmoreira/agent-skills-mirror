@@ -2,8 +2,8 @@
 name: open-artifact
 description: Make an Open Artifact (a slide deck, a design canvas, a whiteboard, a data dashboard, a doc, a short animated motion piece, …) as a folder of files that opens as a live local page where the person views, edits, comments and exports, with their comments coming back to you. Use when the person types `/open-artifact <type> <what to make>`, or asks for something they will look at closely, keep, change, comment on or present - a presentation, pitch or talk deck; app screens, a mockup, a landing page, a poster, flyer or graphic, or "a few options" to look at; a brainstorm or retro board, a flowchart or an architecture sketch; a dashboard, metrics page, KPI tracker or recurring report from their data; a document, report, proposal, plan, spec, memo, notes or other writing to keep, share or comment on; a short animated video, an explainer, a promo, motion graphics or a GIF; a widget or mini game - or asks to keep or share a diagram you drew. Not for answers read once, code, or a file in a format they named.
 argument-hint: <type> <what to make>
-generated-by: open-artifact 0.19.3
-etag: 060ad4fa66ebeae3
+generated-by: open-artifact 0.20.0
+etag: 8eb8ad76dfa73650
 ---
 
 # Make an artifact: `/open-artifact <type> <what to make>`
@@ -146,7 +146,8 @@ first, `[Open Artifact] …`, that says why you have it and when it was sent. De
 To handle them: read the threads with `ArtifactComments {action: "read", url}`, read the artifact's files again (the
 person may have edited them in the page), make the change, then answer each thread with
 `ArtifactComments {action: "reply", url, thread_id, text, resolve: true}` in one or two lines on what you changed, or
-why you did not. In the conversation, say only that you answered in the threads. Answer only threads sent to you.
+why you did not. In the conversation, say only that you answered in the threads. Answer only threads sent to you. A Docs follow-up submitted with "Send to OMP" checked comes back in the same thread.
+Use the full thread ID from the message or a unique prefix of at least three characters.
 When a request points at the page ("this one", "make it bigger") and the thread's `anchor` does not settle what,
 `Artifact {action: "call", url, name: "context"}` tells you what the person has selected and where they are looking.
 When a type lists the `asking` action and you are about to ask the person something while its page is open, call

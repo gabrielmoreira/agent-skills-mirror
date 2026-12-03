@@ -135,6 +135,12 @@ saved in `rust/app-cases/rust-anything.json`; see
 [Saved settings](https://github.com/erkamyaman/rust-anything/blob/main/docs/whole-apps.md#saved-settings-rustapp-casesrust-anythingjson)
 for which settings stick, merge, or clear on re-record.
 
+Then list what the original offers and what no case exercises yet:
+`rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
+candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
+`enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
+proven complete: the detectors list what they recognise, and the user attests the rest.
+
 ## 4. Build the front door
 
 Create `rust/app`, which owns the entry point from now on, with the argument parser, config
@@ -153,7 +159,8 @@ its own and proxies to it, for a library (no `main`, no server, or `--library`) 
 that lists every unit's exports. `replay` against the front door must match 100% before any unit
 moves. Count the fallbacks: the **fallback rate** is the share of cases (for a library, of public
 exports) the original still answers, and it only goes down. The code in `rust/app` is yours once
-scaffolded: `front-door` never overwrites it.
+scaffolded: `front-door` never overwrites it. If it reads a CLI or server as a library and finds
+no exports, record the app first. For a library, check that you passed its root folder.
 
 ## 5. Port every unit
 
@@ -199,17 +206,38 @@ treats as impossible, marked `// INFALLIBLE: <why>`; `gate` fails on any other i
 original returns an error, and on an error path no recorded case reaches.
 
 Stop at the checkpoints from `DECISIONS.md`, and report the units done, gate results, `replay`
-results, the fallback rate and what is left. At each checkpoint, update `MAP.md` and write
+results, the fallback rate, what is left, and the number of blockers `rust-anything obligations <repo>
+--check` lists. At each checkpoint, update `MAP.md` and write
 `rust/HANDOFF.md` for a fresh session: where the port stands (fallback rate, the wave, the next
 unit), what is in progress or broken, and links to `MAP.md`, the ADRs that matter now and the last
 replay report, plus the skill to load next (this one). Point to files; copy nothing from them.
 
 ## 6. Lift to a pure Rust app
 
-When the fallback rate is zero and every unit passes `gate`, run
-`rust-anything app lift <repo>`. It refuses until both hold and lists every blocker (cases still
-falling back, by name, or for a library the exports still only in the original; glue still a
-stub; units failing gate). Then, on a copy first, it:
+When the fallback rate is zero, every unit passes `gate` and `rust-anything obligations <repo>
+--check` lists nothing, run `rust-anything app lift <repo>`. It refuses until the first two hold
+and lists the blockers it found (cases still falling back, by name, or for a library the exports
+still only in the original; glue still a stub; units failing gate). It also refuses while the
+obligation registry is open (`rust-anything obligations <repo> --check` lists everything, and the
+`obligations_check` tool says the same). A failure before those checks (no front door, a crate
+that cannot be found, a gate error) stops with its own error and says nothing of the registry:
+run `obligations --check` yourself. There are four kinds of blocker, and for each one you record a
+case that really exercises it first; what no case can cover goes to the user, who waives it,
+attests the family or binds cases to it (see the rules below):
+
+- an obligation without a case;
+- a family that is not attested, or whose attestation no longer matches the ledger;
+- an expected file with a `...` line (narrow it with an input that makes the output stable);
+- a fallback outside the registry (see below).
+
+Before the lift, collect the fallbacks the front door still sends to the original: run it next to
+the original with `RUST_ANYTHING_FALLBACK_JOURNAL=<file>` set, over the real workload, then
+`rust-anything obligations fallbacks <journal> --repo <repo> --write --inputs <file>`. The stored
+`rust/obligations-fallbacks.jsonl` holds command lines as typed, so review it before committing.
+A journal never holds a stdin or a body: complete those entries by hand in the `--inputs` file,
+record them, and the fallback is explained by a case.
+
+Then, on a copy first, the lift:
 
 1. Deletes the fallback path and the kill switches.
 2. Turns each unit crate into a plain library of `rust/app`: no `cdylib`, bindings, generated
@@ -264,3 +292,31 @@ interactive bash script that walks them through one step at a time, says what to
 waits for Enter, checks the result where a command can (the new binary answers, a health route is
 up), and offers the way back at each step (the original kept beside the new app). Tell the user
 to run it.
+
+## Rules
+
+1. Never declare the port finished, propose the switch-over or write a final report while
+   `rust-anything obligations <repo> --check` lists a blocker or fails. The report gives the exact
+   count of blockers AND the list of what a decision closed instead of a case: the items waived,
+   the families attested and the obligations bound by hand. The `obligations_check` tool returns
+   them as `waived`, `attested` and `closed_by_binding`; with the CLI, read `obligations <repo>
+   --check --json` (`waived`, `attested`) and `obligations <repo> --evidence` (the entries in the
+   state `declared`).
+2. Never run `rust-anything obligations waive` or `obligations attest` on your own initiative,
+   and never write a binding on your own either: waiving an obligation, attesting a family and
+   binding cases to an obligation are the user's decisions, and the reason is theirs. Present
+   each item to the user (its id, what it is, the candidate entry; for a binding the obligation,
+   the case and the reason); the user decides item by item. Never use a `*` pattern to waive what
+   the user has not seen.
+3. Never delete or hand-edit `rust/obligations-decisions.toml`, `rust/obligations-fallbacks.jsonl`
+   or the ADRs that `waive` and `attest` wrote in `rust/DECISIONS.md` (the ADRs you write yourself
+   in step 1 are yours). A binding is one `[[bind]]` table in `rust/obligations-bindings.toml`
+   with three keys, all required: `obligation` (an id from the ledger, bound once), `cases` (a
+   non-empty array of case references: `cli:<name>`, `http:<name>` or `unit:<crate>:<line>`, of
+   cases that exist and are not skipped) and `reason` (why the cases exercise the obligation).
+   It holds even for a case that failed or never reached the obligation, and it leaves no ADR and
+   no decision entry: that is why it is the user's call, to be written only on their yes and
+   never to a case that fails or does not reach the obligation.
+4. Never change a recorded case to make a port match; changing one needs the user's approval
+   (step 7). Narrowing a `...` wildcard or normalizing noise in a case (step 3) is not that: it
+   follows the user's answer on each `order` or `lines` case.

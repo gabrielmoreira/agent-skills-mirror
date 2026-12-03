@@ -453,6 +453,14 @@ Delete forever keeps it hidden. The recording's promises hold in the trash:
 the hourly cleanup erases trashed gateway text past the days kept, "Delete
 saved conversations…" erases it too (the notes stay, so Restore can still
 list the session), and `HasGatewayConversations` counts it.
+A native session `sessions.Delete` moves to the trash hides the gateway's
+record of it the same way, by every id a request names it by (`GatewayKeys`)
+that the gateway has a record of (`DeleteSeen`), up to the delete
+(`hideGateway`; the note's `hid`): with its files gone, the
+record was listed in its place as seen only through the gateway, and its
+tab kept its count (handy on Discord). Restore takes those entries out
+(`unhideGateway`); a request after the delete lists it again. Test:
+`TestDeletedSessionIsNoGatewayRow`.
 Implementation: [`internal/sessions/gateway_delete.go`](../../internal/sessions/gateway_delete.go),
 `Restore` in [`internal/sessions/manage.go`](../../internal/sessions/manage.go), and
 [`internal/gui/sessions_manage.go`](../../internal/gui/sessions_manage.go).
@@ -462,7 +470,12 @@ rows in the agent's own database or store) and whose command is found nowhere
 registry's PATH, as `proc.FindTool` and the Agents page look) is forgettable (_SekiBetu_ on X): its rows get Delete, which
 only hides them through the same hidden list (`sessions.Forget`, trash note
 marked `forgot`; the agent's own files are not touched), and no Resume
-(`resumeFor`), for any agent with a command (Pi too). Restore unhides. With
+(`resumeFor`), for any agent with a command (Pi too). Restore unhides.
+The tab of such an agent not shown counts its rows as its list does, without
+the hidden ones (`forgottenOffCounts`), and an agent with none left has no
+tab: `agentCounts` counts files, so the tab said 2 after both were deleted,
+0 once clicked and 2 again from another tab (handy on Discord,
+`TestForgottenSessionsLeaveTheirTabsCount`). With
 the command installed nothing changes: a Pi in a Node manager's folder that
 magpie's PATH doesn't reach keeps its Resume (eachgo on Discord).
 Tests: `TestUninstalledAgentSessionsAreForgotten`, `TestCLIFoundOffPath`,
@@ -559,7 +572,10 @@ choice and the agents found (`sessions.Found`, by a stat of each agent's
 folder, nothing in it read; WSL distros are not looked into, Allow all
 covers them), and `sessions/manage` carries the same as `reads`. While
 `asked` is false the Sessions page shows the consent (`consentCard` in
-the sessions plugin): each agent found with a switch, off; Allow selected
+the sessions plugin, a card as wide as the gateway conversations card,
+which shows beside it since manage lists gateway sessions before any
+agent is read): each agent found a chip with its own switch, off, in a
+wrapping row, the buttons under it; Allow selected
 saves `all: false` with each agent picked or not, Allow all `all: true`.
 A choice with `all` false reads no agent it doesn't name. An agent off
 and found here is `new` in `found` unless it was turned off on its own:
@@ -569,8 +585,9 @@ Privacy row, `magpie sessions read off <agent>`) records it in
 agent found after the first choice, and one left off in that choice's
 list (Antigravity 2.0 beside agy CLI: baysonfox on X, whose app calls
 made without magpie were counted nowhere), are asked about once more:
-on the Sessions page (`laterCard`: Show their sessions sends each
-`true`, Keep off `false`) and above Usage › Requests' rows (`readsLater`
+on the Sessions page (`laterCard`, a card as wide as the gateway
+conversations card under it, its agents a wrapping row of chips beside
+the buttons: Show their sessions sends each `true`, Keep off `false`) and above Usage › Requests' rows (`readsLater`
 in the usage plugin's `page.js`: Count / Don't count, the same posts).
 An agent turned off in Settings before `kept` existed has no entry and
 is asked once (`TestSessionReadsUncheckedAgentAskedAgain`,
@@ -621,7 +638,16 @@ The stats' `keys` name these sessions too (`MergeExternalStats`), since
 Usage › Sessions lists only the keys it is given (linkaww on Discord: a
 Docker magpie in gateway mode listed almost none;
 `TestGatewayStatsNameTheGatewaySessions`,
-`TestGatewayModeStatsNameTheGatewaySessions`). Usage › Context's Tuned for
+`TestGatewayModeStatsNameTheGatewaySessions`). The stats are kept per
+range and read again behind once 10 s old (`statsForGen`), but the
+gateway's part follows the usage log at once: each range keeps its native
+stats, native keys and the log's version they were merged at
+(`statsBase`), and an ask after a call was written merges the gateway's
+sessions again onto them before answering (`gatewayNow`). Before, a new
+gateway session was in `/api/sessions` but not in the kept keys, so the
+page left it out until a later poll, and a Reload within seconds found
+nothing new (gakiclin1 on X: Requests kept updating, Sessions didn't;
+`TestStatsNameANewGatewaySessionAtOnce`). Usage › Context's Tuned for
 you is left out (`/api/tune` says `gateway: true`, and Use and Undo are
 refused): it replays this computer's agent files, so it said Claude Code
 made 0 requests (`TestTuneInGatewayModeIsLeftOut`,

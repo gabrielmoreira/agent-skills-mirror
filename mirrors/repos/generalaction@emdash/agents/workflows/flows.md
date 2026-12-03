@@ -26,8 +26,9 @@ Conventions that apply throughout:
 
 `pnpm install` is the whole setup: any pnpm on PATH provisions the pinned pnpm
 and Node itself (see [quickstart](../quickstart.md)), installs dependencies,
-builds the isolated system-Node better-sqlite3 side project, and rebuilds the
-app's better-sqlite3 for the Electron ABI. Playwright browsers for the app's
+builds the isolated system-Node better-sqlite3 side project, and runs the
+app's better-sqlite3 rebuild (a no-op where better-sqlite3 ships a Node-API
+prebuild, which both runtimes load). Playwright browsers for the app's
 browser test project are the one extra step, only needed for tests:
 `pnpm exec playwright install` (the doctor checks it).
 
@@ -107,8 +108,8 @@ schema work: `EMDASH_DB_FILE=/tmp/emdash-scratch.db pnpm run dev`.
   `browser`. The browser project needs Playwright browsers — run the doctor.
 - CI (`code-consistency-check.yml`) gates `format:check`, `typecheck`, `lint`,
   and `test` via `nx affected`. The Playwright-backed `browser` projects (app
-  and chat-ui) are skipped when Vitest detects CI until browser provisioning is
-  proven stable there.
+  and chat-ui) are skipped when Vitest detects CI; `browser-tests.yml` runs them
+  for affected projects with `EMDASH_TEST_BROWSER_IN_CI=1`.
 - The remote WSS test requires Docker and the workspace-server stack
   (`pnpm run run:docker-remote` from `apps/workspace-server/`) and sets
   `EMDASH_TEST_REMOTE_WSS=1` itself. Run the doctor first; it reports Docker
@@ -164,9 +165,11 @@ running (doctor reports it). See
   The release script tests check both channels' generated desktop entries and
   package metadata. Before shipping changes here, verify dock grouping and icons
   in GNOME with native Wayland and XWayland, including stable and canary together.
-- `rebuild` force-rebuilds better-sqlite3 for the installed Electron version
-  (auto-detected). node-pty is never rebuilt — its N-API prebuild serves both
-  runtimes. Offline fallback: append `--build-from-source`.
+- `rebuild` runs electron-rebuild for better-sqlite3. Since better-sqlite3 13
+  ships Node-API prebuilds for Linux, macOS and Windows on x64 and arm64, which
+  Node and Electron both load, it compiles nothing there; it only removes a stale
+  compiled `build/` and compiles on other platforms. node-pty is never rebuilt —
+  its N-API prebuild serves both runtimes.
 - Run `prune:boundary-allowlists` after fixing boundary violations; root lint
   fails while the allowlists carry stale entries. The allowlists are
   shrink-only — the script removes entries that no longer violate and never

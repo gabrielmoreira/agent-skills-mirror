@@ -1,26 +1,31 @@
 ---
 name: competitor-gap
-description: Find keywords a competitor ranks for that the user's site doesn't — the content gap, prioritized by volume and winnability. Use when asked "what does competitor.com rank for", "keyword gap vs X", "steal competitor keywords", or "why do they outrank us".
+description: Find keywords a competitor ranks for that the user's site doesn't - the content gap, prioritized by volume and winnability. Use when asked "what does competitor.com rank for", "keyword gap vs X", "steal competitor keywords", or "why do they outrank us".
 ---
 
 # Competitor Gap
 
-## Requires
+## First run
 
-The free Ryze MCP connector (`https://connector.get-ryze.ai/mcp`). Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`. claude.ai / Desktop / Cursor: add it as a custom connector with the same URL. Setup: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=open-seo-mcp-skills
+On first use, offer two choices before accessing any account:
+
+- **Use Ryze:** Open [Ryze AI](https://www.get-ryze.ai/) to connect the relevant platforms in the user's workspace and work there, or connect Claude to the hosted MCP through the [setup guide](https://help.get-ryze.ai/claude/connect). In Claude Code, run `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp` if the plugin has not already added it. Complete authentication in `/mcp`. Confirm the workspace and account before reading live data. Leave the login and permission grant to the user. Live tools require an active Ryze plan or trial.
+- **Use existing exports:** If the user prefers no connection, accept only exports that cover the needed data and matching periods. Use the provided evidence and explain any checks that cannot run. Do not send files to the connector or estimate missing platform metrics.
+
+Only list tools and read authorized data for this skill. If the required tool or account is unavailable, use the relevant fallback below.
 
 Their rankings are estimates (DataForSEO), yours are real (GSC). Diff them.
 
 ## Workflow
 
-1. **Competitor's keywords.** Via the workspace's DataForSEO tools — Labs `ranked_keywords` for the competitor domain (request shape: `native__get_provider_docs`, provider `dataforseo`). Pull top ~500 by volume. If DataForSEO isn't exposed in this workspace, check for connected `ahrefs`/`semrush` providers and use their organic-keywords endpoint instead; if none, stop and say which connection is missing.
-2. **Competitor overview.** Labs `domain_rank_overview` — their estimated organic traffic and keyword count, for context.
-3. **Your keywords.** `google_search_console__runRawSearchAnalytics`, dimension `["query"]`, last 90 days, high rowLimit — the full set of queries the user's site gets impressions for.
+1. **Competitor's keywords.** Via the workspace's DataForSEO tools - Labs `ranked_keywords` for the competitor domain (request shape: `native__get_provider_docs`, provider `dataforseo`). Pull top ~500 by volume. If DataForSEO isn't exposed in this workspace, check for connected `ahrefs`/`semrush` providers and use their organic-keywords endpoint instead; if none, stop and say which connection is missing.
+2. **Competitor overview.** Labs `domain_rank_overview` - their estimated organic traffic and keyword count, for context.
+3. **Your keywords.** `google_search_console__runRawSearchAnalytics`, dimension `["query"]`, last 90 days, high rowLimit - the full set of queries the user's site gets impressions for.
 4. **Diff into three buckets:**
-   - **Gap** — competitor ranks top 20, you have zero impressions → new content needed
-   - **Behind** — you both rank but they're ≥ 5 spots ahead → improve existing page
-   - **Ahead** — you outrank them (report briefly; it's the moat)
-5. **Prioritize** the Gap and Behind buckets by volume × relevance to the user's product. Drop branded competitor terms unless the user wants comparison pages — then list them separately as "vs / alternative" page candidates.
+   - **Gap** - competitor ranks top 20, you have zero impressions → new content needed
+   - **Behind** - you both rank but they're ≥ 5 spots ahead → improve existing page
+   - **Ahead** - you outrank them (report briefly; it's the moat)
+5. **Prioritize** the Gap and Behind buckets by volume × relevance to the user's product. Drop branded competitor terms unless the user wants comparison pages - then list them separately as "vs / alternative" page candidates.
 
 ## Output
 

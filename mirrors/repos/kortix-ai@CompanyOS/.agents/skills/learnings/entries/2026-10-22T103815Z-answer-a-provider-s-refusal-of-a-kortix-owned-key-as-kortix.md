@@ -8,6 +8,6 @@ incident_date: 2026-10-21
 
 **Trigger surface:** adding or changing a service in `apps/api/src/router/config/proxy-services.ts`, or any code that calls a third party with a platform key on a user's behalf.
 
-**Incident:** 2026-10-21, KRTX-3022. The Kortix Tavily account reached its plan limit (38,003 of 38,000 searches). The same key is in the dev, staging and prod env files. From then on, every `web_search` in a session failed with `432 … Please upgrade your plan or contact support@tavily.com`. Users were told to upgrade a plan they do not have. The proxy passed provider 4xx through without a log line, so nothing alerted. A dogfood session found it first.
+**Incident:** 2026-10-21, KRTX-3022. The Kortix Tavily account reached its plan's search limit. The same key is in the dev, staging and prod env files. From then on, every `web_search` in a session failed with `432 … Please upgrade your plan or contact support@tavily.com`. Users were told to upgrade a plan they do not have. The proxy passed provider 4xx through without a log line, so nothing alerted. A dogfood session found it first.
 
 **Enforcement:** `apps/api/src/router/routes/proxy/handlers-platform-refusal.test.ts` (PR for KRTX-3022). It fails when a platform-key 401/402/429/432 passes through, when the error line is missing, or when a caller's own key stops passing through. Still to build: an alert on the error line, and a usage check of each platform key (Tavily `GET /usage`) before it runs out.

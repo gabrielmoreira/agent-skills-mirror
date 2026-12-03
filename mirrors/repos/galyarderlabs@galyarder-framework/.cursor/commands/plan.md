@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Use the `writing-plans` skill: read `skills/writing-plans/SKILL.md` and follow it.
+**Note**: Use the `writing-plans` skill: read `.agents/skills/writing-plans/SKILL.md` and follow it.

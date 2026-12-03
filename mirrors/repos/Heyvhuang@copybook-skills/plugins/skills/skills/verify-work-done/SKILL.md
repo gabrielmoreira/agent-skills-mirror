@@ -33,7 +33,6 @@ Rules for every run:
 ## 3. Report what the output shows
 
 - Passed: say it with the command and the count ("`pnpm test`: 214 passed, 0 failed, at a1b2c3d").
-- For each pass, name one bug that could still ship with it green. If you can't name one, say which part a person should look at and leave the work open.
 - Failed: say it failed, with the lines that matter. Don't round "3 failures" down to "mostly passing".
 - Not run (no access, too slow, needs the user's account): say "not run" and why. An unrun check is not a pass.
 - No "should", "probably" or "looks good" about something you could have run.

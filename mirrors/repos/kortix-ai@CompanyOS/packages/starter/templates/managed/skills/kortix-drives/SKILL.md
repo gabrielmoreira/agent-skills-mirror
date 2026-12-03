@@ -1,35 +1,20 @@
 ---
 name: kortix-drives
-description: "The workspace's Drive under `/drives`: the user's own folder (their desktop, also at `~/Desktop`) and any other folder `/drives/README.md` lists, synced with the Kortix web app and every other session. A program the user wants \"on my desktop\" is not a file: the `kortix-computer` skill says where it goes. Load before you read or save a file the user should keep, look for the user's notes, preferences or context, keep memory across sessions (with `kortix-user-memory`), or when you see a file named `... (conflict <date> <time>)...`."
+description: "Read or save durable files, route personal and shared memory, find Drive context, or resolve sync conflicts."
 ---
 
 <skill name="kortix-drives">
 
 <overview>
-**Drive** is the workspace's folder tree. It lives outside this sandbox,
-syncs both ways within seconds with the Kortix web app and with every other
-session that mounts it, keeps a version history, and outlives this session.
-Each folder under `/drives` is one folder of Drive that this session may use.
+Drive is the durable versioned folder tree, synced with the app and other
+mounted sessions within seconds. `/workspace` lasts for this session;
+home, `/tmp` and installed packages may disappear. Durable tools belong in
+the environment image.
 
-What is kept:
-
-- `/workspace` holds this session's files, kept for the life of the session.
-- `/drives` (Drive) holds the user's own files, kept across sessions until
-  deleted.
-- Anything else (home directory, `/tmp`, installed packages) can be gone when
-  the session reopens. Put tools in a sandbox template.
-
-`/drives/README.md` is the live map for THIS session: which folders are
-mounted, where, read-only or read-write, and any open conflicts. Kortix
-rewrites it whenever access changes. Read it first; never edit it.
-
-**No `/drives/README.md` means no Drive is mounted here.** A My Kortix
-session outside a Space thread mounts none, and nor does an inline colleague
-or a workflow agent it starts. Then the file tools cannot see Drive: reach it
-only with `kortix drive` (below), and save a file the user keeps with
-`kortix drive put <local> "~/From sessions/<session title>/<file>"` (`~` is
-the user's own folder, `/Users/<name>`). `/workspace` is this session's
-alone: no other session and not the web app's Files read it.
+Read `/drives/README.md` first: it lists mounts, access and conflicts; never
+edit it. Missing README means no mount, not no Drive. My Kortix outside a
+Space and its inline/workflow colleagues use `kortix drive`, not file tools.
+Their `/workspace` files are not visible in Drive or other sessions.
 </overview>
 
 <layout>
@@ -42,15 +27,27 @@ alone: no other session and not the web app's Files read it.
 | `/drives/<name>` | any other folder a workspace admin granted to this agent | as granted |
 
 - Look in `/drives/me` for the user's context before you ask them for it.
-- Save files you make for the user in `/drives/me`. Only the user sees it.
-- Nothing in Drive is shared with the whole workspace. Another folder the README
-  lists is seen by others: put work there only when it is meant for them, and
-  never copy the user's own files there unless the user asks.
-- Access can change while you run. Re-read `/drives/README.md` when a path you
-  expected is missing or refuses writes.
+- Never copy personal files into another mount or shared folder unless the user asks.
 </layout>
 
+<deliverables>
+Load `kortix-artifacts`: readable deliverables default to published doc/HTML
+artifacts shown with `show`. Their files already live in Drive; no duplicate
+Markdown under `From sessions`.
+
+Explicit formats (PDF/DOCX/CSV), images, datasets and downloadable code remain
+files. Save in the personal mount, or `kortix drive put <local>
+"~/From sessions/<session title>/<file>"`; revise the same path, show the result
+and name its Drive location. Scratch stays in `/workspace`.
+Refusal never authorizes wider access or copying private content elsewhere;
+state the limit and offer only a permitted fallback.
+</deliverables>
+
 <memory>
+`/drives/me` belongs to the session owner. In shared sessions and channel
+threads, store only that owner's personal facts there, never another
+participant's. Private-channel confinement below takes precedence.
+
 Memory is Markdown files in these folders. People read and edit the same
 files in the Kortix web app (Memory tabs and Drive). This is the one table of
 where a durable fact goes:

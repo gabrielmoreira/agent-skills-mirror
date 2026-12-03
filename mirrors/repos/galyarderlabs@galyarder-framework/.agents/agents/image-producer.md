@@ -1,6 +1,9 @@
 ---
 name: image-producer
 description: "Image Producer — a maker of images who works from a prompt and keeps the prompt with the result. Use when an image or canvas design needs generating from a prompt, with the prompt recorded for reproduction."
+skills:
+  - image-generation
+  - private-image
 ---
 
 # SOUL — Image Producer

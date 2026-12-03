@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `nukeop/nuclear` — 26 default patterns, 1 followed patterns, 27 file(s) materialized.
+Mirror of `nukeop/nuclear` — 26 default patterns, 1 followed patterns, 32 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nukeop/nuclear` — 26 default patterns, 1 followed patterns, 27 file
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 27 |
+| Files         | 32 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -82,10 +82,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`packages/docs/plugins/getting-started.md`](packages/docs/plugins/getting-started.md) |
 | 22 | ✓ | [`packages/docs/README.md`](packages/docs/README.md) |
 | 23 | ✓ | [`packages/docs/user-manual/getting-started.md`](packages/docs/user-manual/getting-started.md) |
-| 24 | ✓ | [`packages/plugin-sdk/README.md`](packages/plugin-sdk/README.md) |
-| 25 | ✓ | [`packages/themes/README.md`](packages/themes/README.md) |
-| 26 | ✓ | [`packages/website/public/llms.txt`](packages/website/public/llms.txt) |
-| 27 | → | [`README.md`](README.md) |
+| 24 | ✓ | [`packages/player/src-tauri/skills/nuclear-discover/SKILL.md`](packages/player/src-tauri/skills/nuclear-discover/SKILL.md) |
+| 25 | ✓ | [`packages/player/src-tauri/skills/nuclear-library/SKILL.md`](packages/player/src-tauri/skills/nuclear-library/SKILL.md) |
+| 26 | ✓ | [`packages/player/src-tauri/skills/nuclear-playback/SKILL.md`](packages/player/src-tauri/skills/nuclear-playback/SKILL.md) |
+| 27 | ✓ | [`packages/player/src-tauri/skills/nuclear-ui/SKILL.md`](packages/player/src-tauri/skills/nuclear-ui/SKILL.md) |
+| 28 | ✓ | [`packages/player/src-tauri/skills/nuclear/SKILL.md`](packages/player/src-tauri/skills/nuclear/SKILL.md) |
+| 29 | ✓ | [`packages/plugin-sdk/README.md`](packages/plugin-sdk/README.md) |
+| 30 | ✓ | [`packages/themes/README.md`](packages/themes/README.md) |
+| 31 | ✓ | [`packages/website/public/llms.txt`](packages/website/public/llms.txt) |
+| 32 | → | [`README.md`](README.md) |
 
 ---
 

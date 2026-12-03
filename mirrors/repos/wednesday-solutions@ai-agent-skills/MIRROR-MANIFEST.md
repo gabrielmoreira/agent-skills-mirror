@@ -62,10 +62,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`codebase/skills/audit-a-module/SKILL.md`](codebase/skills/audit-a-module/SKILL.md) |
-| 4 | ✓ | [`codebase/skills/blast-radius/SKILL.md`](codebase/skills/blast-radius/SKILL.md) |
-| 5 | ✓ | [`codebase/skills/deploy-without-fear/SKILL.md`](codebase/skills/deploy-without-fear/SKILL.md) |
-| 6 | ✓ | [`codebase/skills/learn-this-codebase/SKILL.md`](codebase/skills/learn-this-codebase/SKILL.md) |
-| 7 | ✓ | [`codebase/skills/plan-from-scratch/SKILL.md`](codebase/skills/plan-from-scratch/SKILL.md) |
+| 4 | ✓ | [`codebase/skills/deploy-without-fear/SKILL.md`](codebase/skills/deploy-without-fear/SKILL.md) |
+| 5 | ✓ | [`codebase/skills/learn-this-codebase/SKILL.md`](codebase/skills/learn-this-codebase/SKILL.md) |
+| 6 | ✓ | [`codebase/skills/plan-from-scratch/SKILL.md`](codebase/skills/plan-from-scratch/SKILL.md) |
+| 7 | ✓ | [`codebase/skills/see-what-a-change-breaks/SKILL.md`](codebase/skills/see-what-a-change-breaks/SKILL.md) |
 | 8 | ✓ | [`codebase/skills/stay-in-the-lines/SKILL.md`](codebase/skills/stay-in-the-lines/SKILL.md) |
 | 9 | ✓ | [`codebase/skills/tests-for-old-code/SKILL.md`](codebase/skills/tests-for-old-code/SKILL.md) |
 | 10 | ✓ | [`review/skills/code-check/SKILL.md`](review/skills/code-check/SKILL.md) |

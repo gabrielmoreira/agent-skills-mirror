@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 84 file(s) materialized.
+Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 85 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 84 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 84 |
+| Files         | 85 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -126,24 +126,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 64 | ✓ | [`eval/iterative_format_optimizer/skills/inference-format-optimizer/SKILL.md`](eval/iterative_format_optimizer/skills/inference-format-optimizer/SKILL.md) |
 | 65 | ✓ | [`python/a2ui_a2a/CHANGELOG.md`](python/a2ui_a2a/CHANGELOG.md) |
 | 66 | ✓ | [`python/a2ui_adk/CHANGELOG.md`](python/a2ui_adk/CHANGELOG.md) |
-| 67 | ✓ | [`python/a2ui_agent/CHANGELOG.md`](python/a2ui_agent/CHANGELOG.md) |
-| 68 | ✓ | [`python/a2ui_core/CHANGELOG.md`](python/a2ui_core/CHANGELOG.md) |
-| 69 | ✓ | [`skills/a2ui/SKILL.md`](skills/a2ui/SKILL.md) |
-| 70 | ✓ | [`swift/AGENTS.md`](swift/AGENTS.md) |
-| 71 | ✓ | [`swift/CHANGELOG.md`](swift/CHANGELOG.md) |
-| 72 | ✓ | [`swift/CODING_STANDARDS.md`](swift/CODING_STANDARDS.md) |
-| 73 | ✓ | [`tools/composer/AGENTS.md`](tools/composer/AGENTS.md) |
-| 74 | ✓ | [`typescript/agents/a2ui_agent/CHANGELOG.md`](typescript/agents/a2ui_agent/CHANGELOG.md) |
-| 75 | ✓ | [`typescript/catalogs/mcp/CHANGELOG.md`](typescript/catalogs/mcp/CHANGELOG.md) |
-| 76 | ✓ | [`typescript/catalogs/vegachart/CHANGELOG.md`](typescript/catalogs/vegachart/CHANGELOG.md) |
-| 77 | ✓ | [`typescript/core/web_core/CHANGELOG.md`](typescript/core/web_core/CHANGELOG.md) |
-| 78 | ✓ | [`typescript/renderers/angular/CHANGELOG.md`](typescript/renderers/angular/CHANGELOG.md) |
-| 79 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
-| 80 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
-| 81 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
-| 82 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
-| 83 | → | [`blueprints/README.md`](blueprints/README.md) |
-| 84 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
+| 67 | ✓ | [`python/a2ui_agent_experimental/CHANGELOG.md`](python/a2ui_agent_experimental/CHANGELOG.md) |
+| 68 | ✓ | [`python/a2ui_agent/CHANGELOG.md`](python/a2ui_agent/CHANGELOG.md) |
+| 69 | ✓ | [`python/a2ui_core/CHANGELOG.md`](python/a2ui_core/CHANGELOG.md) |
+| 70 | ✓ | [`skills/a2ui/SKILL.md`](skills/a2ui/SKILL.md) |
+| 71 | ✓ | [`swift/AGENTS.md`](swift/AGENTS.md) |
+| 72 | ✓ | [`swift/CHANGELOG.md`](swift/CHANGELOG.md) |
+| 73 | ✓ | [`swift/CODING_STANDARDS.md`](swift/CODING_STANDARDS.md) |
+| 74 | ✓ | [`tools/composer/AGENTS.md`](tools/composer/AGENTS.md) |
+| 75 | ✓ | [`typescript/agents/a2ui_agent/CHANGELOG.md`](typescript/agents/a2ui_agent/CHANGELOG.md) |
+| 76 | ✓ | [`typescript/catalogs/mcp/CHANGELOG.md`](typescript/catalogs/mcp/CHANGELOG.md) |
+| 77 | ✓ | [`typescript/catalogs/vegachart/CHANGELOG.md`](typescript/catalogs/vegachart/CHANGELOG.md) |
+| 78 | ✓ | [`typescript/core/web_core/CHANGELOG.md`](typescript/core/web_core/CHANGELOG.md) |
+| 79 | ✓ | [`typescript/renderers/angular/CHANGELOG.md`](typescript/renderers/angular/CHANGELOG.md) |
+| 80 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
+| 81 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
+| 82 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
+| 83 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
+| 84 | → | [`blueprints/README.md`](blueprints/README.md) |
+| 85 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
 
 ---
 

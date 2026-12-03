@@ -9,4 +9,4 @@
 
 ---
 
-**Note**: Act as the `release-manager` agent (read `agents/release-manager/SOUL.md`) and run the release through `scripts/release.sh`.
+**Note**: Act as the `release-manager` agent (read `.agents/agents/release-manager/SOUL.md`) and run the release through `scripts/release.sh`.

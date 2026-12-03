@@ -1,6 +1,6 @@
 ---
 name: comment-sweep
-description: Use when the user wants the comments in their branch, diff, or whole repository cleaned up or audited, such as "clean up the comments I added before review", "strip the AI slop", "remove the commented-out code", "sweep every comment in the repo", or "do these comments earn their place?".
+description: Use when the user wants the comments in their branch, diff, or whole repository cleaned up or audited, such as "clean up the comments I added before review", "strip the AI-written comments", "remove the commented-out code", "sweep every comment in the repo", or "do these comments earn their place?".
 compatibility: Needs git.
 ---
 

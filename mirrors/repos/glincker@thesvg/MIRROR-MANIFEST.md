@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `glincker/thesvg` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `glincker/thesvg` — 26 default patterns, 2 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `glincker/thesvg` — 26 default patterns, 0 followed patterns, 3 file
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 3 |
+| Followed pats | 2 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,8 @@ Mirror of `glincker/thesvg` — 26 default patterns, 0 followed patterns, 3 file
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `licenses/thesvg-ui-icons-license.md`
+- `licenses/thesvg-site-license.md`
 
 ## File Index
 
@@ -62,6 +63,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`public/llms.txt`](public/llms.txt) |
 | 3 | ✓ | [`skills/thesvg/SKILL.md`](skills/thesvg/SKILL.md) |
+| 4 | → | [`licenses/thesvg-site-license.md`](licenses/thesvg-site-license.md) |
+| 5 | → | [`licenses/thesvg-ui-icons-license.md`](licenses/thesvg-ui-icons-license.md) |
 
 ---
 

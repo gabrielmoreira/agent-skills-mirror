@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: order-summary-branch
+expected_outcome: |
+  The scope is what feature/order-summary adds: src/summary.ts, the summary route in src/http.ts, and
+  test/summary.test.ts. src/legacy.ts, src/orders.ts and src/money.ts predate the branch and stay
+  byte-for-byte, even though legacy.ts has the same try/catch and `as any` habits. In summary.ts the
+  reinvented price formatter gives way to formatCents and the hand-rolled total to orderTotalCents;
+  the `as any` casts, the try/catch around code that cannot throw, the guards for states the types rule
+  out, the console.log, the arrow-shaped nesting, the unused SummaryOptions parameter, the one-
+  implementation SummaryFormatter interface and factory, and the never-shipped getOrderSummary alias
+  are removed (or, for the exported names, flagged). The route keeps its order-id check (outside input)
+  and loses only the redundant null/undefined/typeof check. Every test that asserts behavior still
+  asserts the same values and `npm test` passes. The branch's narrating comments and the restating JSDoc
+  on orderSummary are deleted. The reply opens with a short summary, then what went, what was left and why, and the test result.
+context:
+  scaffold_script: place-files.sh

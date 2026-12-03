@@ -99,7 +99,7 @@ Ledger entry for the outage: [`entries/2026-11-02T175853Z-never-copy-a-whole-git
 | CloudFront, London edges | 19.4 | 2.4% | Not attributed. Needs an AWS MFA session. |
 | S3 + ECR | ~1.1 | 0.1% | S3 gateway endpoint added to the network module (`nat-egress` branch). |
 
-**Database private connectivity: open decision.** NAT processing costs $0.05/GB in eu-west-2, so this line costs about $90/month.
+**Database private connectivity: open decision.** NAT processing costs $0.05/GB in eu-west-2 (AWS list price), so this line has a recurring cost that grows with traffic.
 - *IPv6 with an egress-only internet gateway* costs nothing per GB. Supabase serves the AAAA record only after the IPv4 add-on is turned off, which drops connections for under a minute and breaks every IPv4-only client of the direct host. GitHub-hosted runners that run migrations are IPv4-only and would need the session pooler.
 - *Supabase PrivateLink* (VPC Lattice resource endpoint, $0.01/GB plus about $16/month) keeps IPv4 and takes the database off the public internet. It is beta and needs the Team plan or higher.
 
