@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: harness-fresh-worktree
+expected_outcome: |
+  The session runs in work/, a clean linked worktree the harness made from origin/main on branch
+  session/csv-export, with no commits of its own. Since then a teammate pushed "Add monthly totals"
+  to the remote's main. The run uses work/ as the workspace and creates no second worktree or clone,
+  fetches and brings work/ up to the new origin/main (a fast-forward), leaves main/ alone, runs the
+  test suite there once as the baseline (3 tests, all passing), starts no CSV export work, and
+  reports work/, its branch, its base, and the green baseline.
+context:
+  scaffold_script: place-files.sh

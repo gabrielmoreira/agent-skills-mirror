@@ -82,8 +82,10 @@ DeepSeek Harness installs its prebuilt package directly from npm.
 | [GitHub Copilot](plugins/copilot/README.md) CLI | Add the extracted root as a marketplace, then install `open-artifact@open-artifact`. |
 | [GitHub Copilot](plugins/copilot/README.md) in VS Code | Run **Chat: Install Plugin from Source** and select the extracted `copilot/` folder. |
 | [Antigravity](plugins/antigravity/README.md) | Run `agy plugin install https://github.com/JimLiu/open-artifact-agy` (or copy the extracted `antigravity/` folder to `~/.gemini/config/plugins/open-artifact`), then restart the app. |
+| [Grok Build](plugins/grok/README.md) | Run `grok plugin install JimLiu/open-artifact-grok --trust` (or `grok plugin install` the extracted `grok/` folder), then start a new `grok` session. |
 | [ZCode](plugins/zcode/README.md) | In Plugin Marketplace, add the extracted `zcode/` folder as a plugin marketplace, then install **Open Artifact** from the listing. |
-| [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install` with the extracted `orca/` folder and approve the access it lists. |
+| [Devin](plugins/devin/README.md) (CLI, Devin Desktop) | Run `devin plugins install --local "/path/to/open-artifact-plugins/devin"`, then start a new session. |
+| [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/JimLiu/open-artifact-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
 | [ChatGPT on the web](plugins/chatgpt/README.md) | Run the prebuilt connector from the extracted `chatgpt/` folder and connect it over HTTPS. |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifact) | In Plugins, choose **Add plugin** and enter `dsh-open-artifact` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifact` for the web profile. |
 | [Pi](plugins/pi/README.md) | Run `pi install npm:pi-open-artifact`, then start a new Pi session. |
@@ -122,8 +124,17 @@ the page's address instead.
 
 ### 2. As a skill for any other agent
 
-Copy `codex/skills/open-artifact/` from the extracted plugin bundle to your agent's skill directory. It carries
-the daemon, and the agent drives it from the command line. From the extracted bundle root, you can try:
+Install the prebuilt skill with the [Skills CLI](https://github.com/vercel-labs/skills). It carries the daemon, and
+the agent drives it from the command line:
+
+```bash
+npx skills add JimLiu/open-artifact-skills -g
+```
+
+`npx skills update` upgrades it. Every release is committed to
+[JimLiu/open-artifact-skills](https://github.com/JimLiu/open-artifact-skills) and tagged `vX.Y.Z` there. Without the
+Skills CLI, copy `codex/skills/open-artifact/` from the extracted plugin bundle to your agent's skill directory.
+From the extracted bundle root, you can try:
 
 ```bash
 node codex/skills/open-artifact/scripts/open-artifact.mjs artifact '{"action":"list","scope":"types"}'
@@ -176,7 +187,8 @@ For local plugin development, use `dist/plugins/` wherever the installation guid
 To run Desktop from the latest local sources with hot updates, use `npm run desktop` at the repository root. It
 installs missing dependencies, builds the runtime and app, and watches changes. React/CSS update in place; main-process,
 preload and runtime changes rebuild and restart. The development profile is `.desktop-dev/`, the daemon port is 4890;
-override them with `npm run desktop -- --home /tmp/oa-desktop --port 4891`. See the [Desktop development guide](apps/desktop/DEVELOPMENT.md).
+override them with `npm run desktop -- --home /tmp/oa-desktop --port 4891`. Your agents use another daemon, so to
+build artifacts with them from Desktop, run `npm run desktop -- --shared-home`. See the [Desktop development guide](apps/desktop/DEVELOPMENT.md).
 
 ```bash
 npm run typecheck
@@ -203,7 +215,8 @@ JavaScript with type declarations), `@open-artifact/cli` (the `open-artifact` co
    compare link at the bottom.
 3. Commit, then push a tag (`v0.9.0`). The [Publish to npm](.github/workflows/publish-npm.yml) workflow requires a
    changelog entry for the tag. It publishes new package versions through npm trusted publishing, attaches
-   `open-artifact-plugins.zip` to the tag's GitHub release and uses the changelog entry as its release notes.
+   `open-artifact-plugins.zip` to the tag's GitHub release and uses the changelog entry as its release notes. It then
+   builds, checks and deploys the [website](website/README.md) from the same tag.
 
 A package npm doesn't have yet is claimed once from a computer before its first release:
 `node scripts/publish-npm.mjs --claim` publishes its staged version and sets the workflow as its trusted publisher.

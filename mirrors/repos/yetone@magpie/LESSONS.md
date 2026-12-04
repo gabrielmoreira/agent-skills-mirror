@@ -120,6 +120,16 @@ made up.**
   Truncated and empty bodies go in the tests.
 - Seen 1× (2026-10-05).
 
+**A fixture copied from someone else's repo brings its license with it.**
+- 138e68834e (12-04) copied 15 files of GoogleChrome/modern-web-guidance
+  (Apache-2.0) into internal/skillscan/testdata/webguide, and its body
+  named the license, but no copy of it went in. Apache-2.0 asks for one
+  with every redistribution; b8859ea43f added the upstream LICENSE.
+- Copy the upstream LICENSE (and NOTICE, if there is one) into the
+  fixture's folder in the same commit, and run the tests again: a
+  scanner that walks the folder reads it too.
+- Seen 1× (2026-12-04).
+
 **When the vendor refuses magpie but serves its own client on the same
 account, diff every header of the failing request against the official
 client's. Do that before adding retries or fallbacks.**
@@ -255,6 +265,20 @@ without, until the code is right.**
 - Test each step, wrong code and no code included, with a known and an
   unknown address, and assert the answers are the same.
 - Seen 1× (2026-12-02).
+
+**A value handed to another program as an argument can be read as its
+switch. No shell is not the same as safe.**
+- fe40b803d (#8763) opened a sign-in's link in the browser BROWSER names,
+  as an argument of its own, through exec with no shell. The review
+  called that safe. A link starting "-" (or "/" on Windows) was read as
+  a switch, and Chromium's --gpu-launcher runs a command; open, xdg-open
+  and rundll32 took such an argument too. The links come from vendors
+  and plugins. 7ced5776b opens only a link with a scheme, at the one
+  place every opener passes, with a test red on the old code.
+- Before calling an exec safe, ask what the program does with an
+  argument starting "-", "/" or "@", and where the value came from.
+  Refuse it, or put it after "--" when the program honours that.
+- Seen 1× (2026-12-03).
 
 **A file another process rewrites is read as possibly half-written.**
 - #1928's host.js `mdev()` read models.json while catalog.Sync rewrote it
@@ -851,6 +875,35 @@ had when it was taken, not when it is looked at.**
   cut's test was green with the fix taken out.
 - Seen 1× (2026-11-17).
 
+**A goroutine that outlives its request takes the swappable values it
+reads when it starts.**
+- #8873 (12-03): ubuntu's -race job went red twice in a row on
+  TestFactoryStandardOutLeavesCore. Its swap of `awaitAllowance` raced
+  a narrowWhenRead goroutine that an earlier Codex test had begun and
+  never waited for. Every test that swaps the var waits on `narrowing`
+  for its own goroutines; none waits for another test's. The issue was
+  filed "not taking it" with the subtest named as the reader, so the
+  first fix to reach for (wait in that subtest) would have missed it.
+- A `var x = pkg.Func, swapped in tests` read off the request is a race
+  with whichever test swaps it next. Hand the goroutine the value when it
+  is started, and test it with a swap that doesn't wait.
+- Seen 1× (2026-12-03).
+
+**A test that passes alone and fails in the full run is reading state an
+earlier test left, and a user's long-running magpie holds that state
+too.**
+- #8824: TestClaudeCodeTemporaryAuthErrorIsAskedAgain was red in every
+  full gateway run on 12-03 and green alone, and got four "seen again"
+  comments, two calling it load. The cause (b57b58f47e): earlier tests
+  left a kept 5h window for the account, every Claude reply then carried
+  its `-reset` header, and retryAfterSaid read that as "try again in
+  hours". So any real Claude account with a kept window never retried a
+  passing 5xx. The flake was the only sign of a user bug.
+- Reproduce it with the order that fails (the files before it, by
+  -run), find the state, then ask what a user's process holds after the
+  same calls. Clearing the state in the test alone hides the bug.
+- Seen 1× (2026-12-04).
+
 **A fake or child process a test starts ends when the test does**, and
 **a timing test leaves room on both sides**, are in the code standards
 since 10-11. See [Moved to the code standards](#moved-to-the-code-standards).
@@ -1049,6 +1102,20 @@ every route and field, not only its own tests.**
 
 ## Red tests and releases
 
+**An injection that turns the old test red shows the cause could happen,
+not that it did. Check it against CI's own numbers first.**
+- e63902a75b (12-04) blamed another goroutine's burst for
+  TestModelCountKeptWhileNothingChanged on ubuntu CI. An injected 5MB
+  burst turned the old test red, so it shipped. CI then failed twice more
+  with the same 238800 bytes a call, which a burst would not repeat to the
+  byte. The cause was os.Environ() in the stamp, sized to every variable
+  the test process ever set (4824111c37).
+- A number that repeats across runs is deterministic: measure each part
+  of the path on the failing side (here env, stamp, kept) before choosing
+  a story. The first commit's body and the issue both said the wrong thing
+  and had to be corrected.
+- Seen 1× (2026-12-04).
+
 **Flaky tests: find the cause.** "A test that fails on main is a bug to fix
 now" is in the code standards. What the reviews found about finding the
 cause:
@@ -1165,6 +1232,16 @@ cause:
     fork for three days, until ubuntu CI went red at e2837854e. It
     landed unchanged in 3ff812e63, red 3 of 3 on the old test with a
     60ms late request.
+  - 12-04: a fifth time. yinwu01 posted three commits for #8062
+    (TestGatewayFollowsSharingChangedElsewhere: a child process held a
+    copy of the closed `[::]:P` listener between fork and exec, so the
+    move back to 127.0.0.1:P was refused on Linux) on 11-30, with a
+    forced-window reproduction red on the old tests. They sat four days
+    while ubuntu race CI went red on it again at 903ead17ac, and landed
+    unchanged in f1e95b4d77. The rule has been in the code standards
+    since 10-28; it is broken by a scan that never looks. On 12-04, 108
+    open issues had a patch or a fix branch in a comment. The tick that
+    checks main's reds searches their issues for one first.
   - One test's subtests were filed three times: #2169, #2711 and #2737
     are all TestTranslatedStreamKeepsClientAlive. Search the test's name
     before filing, and file per test.
@@ -1343,16 +1420,8 @@ for a red's issue (in the code standards) covers bugs too.
 - Seen 1× (2026-10-16).
 
 **Never merge a PR whose own new test fails, or with known problems a
-review listed.** (Merging only the reviewed head, and writing what was run
-before the merge, are in the code standards.)
-- #885 and #826 merged with their own new test failing. #846 merged with
-  four known-wrong translations. Fix or file the problems first.
-- plugins#1183 (11-15): the harm scan asked for a test of the tool-loop
-  case, where a dropped signed thought could be refused. The PR merged
-  38 minutes later. The merge comment argued the case away and added no
-  such test. A case a review asks to test gets a test, or an issue that
-  says it is untested.
-- Seen 2× (2026-10-05, 2026-11-15).
+review listed** is in the code standards since 12-04. See
+[Moved to the code standards](#moved-to-the-code-standards).
 
 **An issue that names two problems is closed when both are fixed.**
 - #2449's title named a lost tail and plugin hosts outliving their
@@ -1426,9 +1495,22 @@ failure behind it.**
 - think-tags 0.1.1 can't publish (E404, publish.yml isn't its trusted
   publisher, plugins#180), so every plugins publish run since b3a860c is
   red, and a new package's failure would look the same.
-- Check each package with `npm view --prefer-online`, not the run's
-  colour, until the known red is fixed.
-- Seen 1× (2026-10-17).
+- Check each package with `npm view --prefer-online --registry
+  https://registry.npmjs.org`, not the run's colour, until the known red
+  is fixed.
+- 12-03: none of the last 40 publish runs is green. The reds are
+  middleware-system-prompt 0.1.1 (plugins#887) and think-tags 0.1.2
+  (#180), both waiting on the owner's `npm trust`. A check of all 125
+  packages against registry.npmjs.org found nothing else stale, but a
+  check through HQ's npm config reads registry.npmmirror.com and showed
+  devin 0.1.51 missing eight hours after it was published. A check that
+  doesn't name the registry can call a published version missing, or a
+  missing one published.
+- 97 of the 125 packages have never reached npm: a first version needs
+  NPM_TOKEN, publish.sh skips them without a red, and magpie installs
+  them from `dist`. That's by design (publish.yml's header), but it means
+  the run's colour says nothing about them at all.
+- Seen 2× (2026-10-17, 2026-12-03).
 
 **A GUI suite with hundreds of known reds is not a baseline.** "The same
 files fail at base" passes any change while main carries that many.
@@ -1546,6 +1628,13 @@ standards since 10-18, widened to a worktree and its logs. See
 
 ## Moved to the code standards
 
+- **Nothing a review found is merged as is** (10-05, 11-15, 12-04).
+  #885 and #826 merged with their own new test failing, #846 with four
+  known-wrong translations. On 11-15 plugins#1183 merged 38 minutes after
+  a harm scan asked for a tool-loop test, without one. On 12-04
+  plugins#1949 (06ecc9ae) merged with "Left as is" for a header comment
+  that said the fetch rewrites fields the code sends as given; fixed in
+  plugins 39cb7b7b (subq 0.1.1).
 - **Work on a path every request or poll takes is costed at that rate
   and its largest input** (10-14, 10-18, 12-02). On 12-02 ggbdpq's #8491
   patch read and parsed every synced day of every other computer since a

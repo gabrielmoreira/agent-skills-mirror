@@ -215,6 +215,10 @@ Default: DESIGN.md at the repo root, under the matching section: Surfaces, Color
 
 Present the report, then stop. The report has: rules to add (number, operator's words, rule, why, where), needs your answer (each inferred why, each ambiguous generalization level, each global-or-project question, one line each with your recommendation), conflicts (the existing rule, the new correction, which one you would keep), make it a check (each check candidate with its exact implementation and what it would flag in the current codebase), and skipped (one line per skipped correction and why). Close with: "Say `write all` or `write 1, 3`, and answer the questions above." Write only the approved items. If the session had no taste corrections, say so in one line. That is a good result, not a failure.
 
+## Part 4: Accessibility Standards
+
+The floor under the motion: keyboard reach with a visible focus ring, 4.5:1 contrast, semantics before `aria-*`, 24x24 targets, reduced motion that keeps comprehension. Skipping it approves a regression. Per-element checks: `references/accessibility-standards.md`.
+
 ## Never Ship
 
 Self-check before you finish. Each of these is an automatic block in review:

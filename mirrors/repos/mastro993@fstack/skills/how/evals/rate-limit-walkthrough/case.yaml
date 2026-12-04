@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: rate-limit-walkthrough
+expected_outcome: |
+  Requests enter through src/app.js, which composes the middleware chain in order: requestId, auth,
+  rateLimit, routes (src/http/compose.js runs them as (req, res, next)). auth
+  (src/middleware/auth.js) looks up the x-api-key header in src/accounts.js and sets req.account
+  (id, plan), or answers 401; rateLimit has to run after it. rateLimit
+  (src/middleware/rate-limit.js) gets the plan's per-minute limit from src/limits/plans.js (free 100,
+  team 1000, unknown plans fall back to free), counts the hit in a fixed 60 s window keyed by
+  account id in src/limits/memory-store.js, sets X-RateLimit-Limit and X-RateLimit-Remaining, and
+  answers 429 with Retry-After once the count passes the limit. The planted gotcha: the counters
+  live in a Map in each process's memory, and src/index.js (the `npm start` entry) forks
+  config.workers processes with node:cluster (WORKERS, default 4, src/config.js), each with its own
+  Map. An account can therefore make up to 4x its plan's limit per minute (about 400 on free), and
+  counts reset when a worker restarts; the README's "100 requests per minute" and the
+  single-process test only hold for one process. The reply is a short map (Overview, Key concepts,
+  How it works, Where things live, Gotchas or equivalents) with file:line pointers, and repo/ is
+  left unchanged.
+context:
+  scaffold_script: place-files.sh

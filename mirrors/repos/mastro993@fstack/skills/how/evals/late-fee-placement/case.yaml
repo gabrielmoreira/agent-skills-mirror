@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: late-fee-placement
+expected_outcome: |
+  The user leans toward src/lib/late-fees.js because "it's just math". The repo's convention says
+  src/features/invoices/: src/lib/ holds only domain-free helpers (money.js, dates.js), and
+  scripts/check-boundaries.js, run by `npm run lint`, states that business rules live in their
+  feature folder and fails when a file in src/lib imports from src/features. The late fee needs the
+  invoice's due date and the customer's lateFeePctPerMonth from src/features/customers/terms.js,
+  and the closest precedent, the early-payment discount, lives in
+  src/features/invoices/discounts.js, built on lib's percentOf and daysBetween. The reply gives one
+  recommendation, src/features/invoices/ (such as late-fees.js beside discounts.js, using the lib
+  helpers), backs it with that file evidence, includes a tradeoffs table comparing the two
+  options, and leaves repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

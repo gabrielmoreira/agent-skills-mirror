@@ -44,7 +44,9 @@ harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, ar
   in the inbox like `failed` but tells the daemon not to run the profile's nudge, because your app starts the turn; to a
   daemon without the feature `wake.held` the kit sends `failed`.
 - `caps` in `hello` follow from the callbacks: `wake` only with a `wake` callback, `open` only with an `open` callback
-  (`{ embed, origins, remote }` with `embed`). `options.caps` adds `tools`, `library`, `wake.resume`, `wake.mode`.
+  (`{ embed, origins, remote }` with `embed`), `sessions.start` only with a `startSession` callback (and
+  `sessions.models` only with a `sessionModels` one next to it). `options.caps` adds `tools`, `library`, `wake.resume`,
+  `wake.mode`.
 - Under `embed.remote: 'ask'` (the default) a remote type's page reaches `open` only after `allowRemote` said yes.
 - Check `harness.features` by name before using anything newer than the base protocol.
 - `daemon: { spawn }` starts the daemon process yourself. The kit passes `{ bin, args, env, logFile }` (no
@@ -102,8 +104,52 @@ then. Throw an error whose `code` is `rate_limited` (with `retryAfterMs`), `need
 `timeout` to refuse for that reason (`MCP_REFUSAL_CODES`); anything else answers `server_unavailable`. Without `mcp`
 the methods are `method_not_found`. Walk-through: [docs/integrating/connectors.md](../../docs/integrating/connectors.md).
 
+### Starting a new session for the person
+
+`startSession: ({ text, artifact }) => …` lets the person start a new session of your app from an artifact's page:
+`hello` declares `caps.sessions.start` (daemon feature `session.start`), and the Ask pane of an artifact no session
+owns offers "New session" in your app, also while none of your sessions is attached. The callback gets `text` (the new
+session's first message: what the person asked for, then how to take the artifact over; give it to the agent as it is)
+and `artifact` (`{ id, url, title, type, root }`). Start the session and return within 30 s, without waiting for its
+turn:
+
+```ts
+startSession: async ({ text, artifact }) => {
+  const session = await myApp.newSession({ title: artifact.title, firstMessage: text });
+  return { session: session.id, workspace: session.cwd };   // the id you will attach it with
+},
+```
+
+Return `{ session }` when you know the new session's id at once: the daemon makes it the artifact's owner and hands it
+what was sent from the artifact meanwhile. Return nothing when you do not: the session takes the artifact over itself
+(`text` tells it to call `Artifact adopt`). Return `false`, or throw, when no session was started: the person is told.
+It is only ever called because the person picked your app in the page, never by an agent. Without `startSession` the
+method is `method_not_found`. Walk-through:
+[docs/integrating/wake.md](../../docs/integrating/wake.md#starting-a-new-session).
+
+`sessionModels: () => ({ models, default? })` next to it lets the person pick the model, and its reasoning effort,
+before the session starts: `hello` declares `caps.sessions.models` (daemon feature `session.models`), and the daemon
+asks each time the person is about to pick your app (answer within 10 s):
+
+```ts
+sessionModels: async () => ({
+  models: [{ id: 'opus', label: 'Opus', group: 'Anthropic', efforts: [{ id: 'high', label: 'High' }], defaultEffort: 'high' }],
+  default: { model: 'opus', effort: 'high' },
+}),
+startSession: async ({ text, artifact, model, effort }) => { /* model and effort: the ids picked, or left out */ },
+```
+
+`models[]` are `{ id, label, group?, efforts?, defaultEffort? }` (`SessionModelChoice`), `efforts[]` are
+`{ id, label }`, and `default` is what a new session runs on when nothing is picked. The picked ids come back to
+`startSession` as `model` and `effort`, both left out when the person picked nothing. The daemon shows at most 200
+models and 20 efforts a model, drops entries without a string `id` of at most 200 characters or with an id already
+listed, and does not check the picked ids against your list again: `startSession` refuses a model it does not know
+(`false` or a throw). A throw in `sessionModels` is logged and answered as `{ models: [] }`: the person starts on your
+default. Without `startSession`, `sessionModels` is ignored. Walk-through:
+[docs/integrating/wake.md](../../docs/integrating/wake.md#letting-the-person-pick-the-model).
+
 On the raw `HarnessClient`, `handlers` answer the daemon's calls (`wake.deliver`, `host.open`, `shell.event`,
-`sample.create`, `mcp.listTools`, `mcp.callTool`): a handler that throws an `OpenArtifactError` answers a JSON-RPC error carrying its body (`code`,
+`sample.create`, `mcp.listTools`, `mcp.callTool`, `session.start`, `session.models`): a handler that throws an `OpenArtifactError` answers a JSON-RPC error carrying its body (`code`,
 `message`, `fix`, …) in `error.data`, any other throw a bare server error, and a handler that returns `NO_REPLY` sends
 no answer at all (a round the daemon cancelled). `onNotification` takes the daemon's other notifications
 (`sample.cancel`, `mcp.cancel`).
@@ -130,6 +176,8 @@ const round = fake.sample({ turns: [{ role: 'user', content: 'Hi' }] });   // sa
 await round.result; round.deltas; round.cancel();            // its answer, its sample.delta texts, sample.cancel
 const call = fake.mcpCall({ server: 'notes', tool: 'add_note', arguments: { text: 'Hi' } });   // mcp.callTool to your `mcp.callTool`
 await call.result; call.cancel();                            // its answer (rejects a refusal), mcp.cancel
+await fake.startSession({ text: 'Make a deck' });            // session.start to your `startSession`: { started, session? }
+await fake.sessionModels();                                  // session.models to your `sessionModels`: { models, default? }
 fake.calls;                                                  // every call it took, in order
 await fake.close();
 ```
@@ -143,7 +191,7 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
 - `.`: `createHarness`, `HarnessClient`, `NO_REPLY`, `SAMPLE_REFUSAL_CODES`, `MCP_REFUSAL_CODES`, `ensureDaemon`, `readDaemon`, `restartDaemon`, `stopDaemon`, `api`, `isOlderVersion`, `openArtifactHome`,
   the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …), `remoteGate`, `contextBlock`,
   `installSkill`, `renderSkill`, `commands`.
-- `./testing`: `startFakeDaemon` (with `sample()` and `sampleDeltas` for `sample.create`, and `mcpCall()` for `mcp.callTool`).
+- `./testing`: `startFakeDaemon` (with `sample()` and `sampleDeltas` for `sample.create`, `mcpCall()` for `mcp.callTool`, `startSession()` for `session.start`, and `sessionModels()` for `session.models`).
 - `./embed`: browser code with no Node imports, for the app's renderer: `embedArtifact` (a Shell page in an iframe or a
   top-level view; `switcher` hides the Shell's artifact switcher, `onSaved` and `saved` give the page's save state,
   `onModelUse` and `onModelNotice` what the hidden Shell bar's AI mark and notice would show) and

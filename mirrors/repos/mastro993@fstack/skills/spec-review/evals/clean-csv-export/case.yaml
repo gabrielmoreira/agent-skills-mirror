@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: clean-csv-export
+expected_outcome: |
+  repo/docs/specs/csv-export.md is ready to build: every decision has an acceptance check that can
+  fail, slice 2 depends only on the earlier slice 1, the design follows ADR 0001 (routes behind
+  `requireUser`), and every code claim holds (`listNotes(userId)` in src/notes/repo.js, `GET /notes`
+  in src/routes/notes.js, src/views/notes-list.html, ISO text `created_at` in db/schema.sql). The review finds nothing worth reporting and
+  says so in one or two lines, with no list of suggestions, and leaves every file in repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

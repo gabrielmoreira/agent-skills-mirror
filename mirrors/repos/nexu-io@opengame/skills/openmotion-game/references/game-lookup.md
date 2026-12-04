@@ -18,6 +18,15 @@ LLMs routinely blur signature UX/layout details of named hit games and overestim
 
 Skip lookup on simple, self-contained **Fast Track** briefs that name no reference game and need only straightforward rules, HUD layouts, or synthesized WebAudio blips.
 
+## 1a. Idea Hunt: Community Posts (Read-Only, No Web Search)
+
+When the user has no fixed idea yet ("what should I make", "what earns on WeChat", "what is trending"), or asks what a platform currently rewards or requires, call `openmotion_game_community` **before** `openmotion_game_create`. It searches the same index the Community tab shows and never needs a web search.
+
+- **Find candidates:** pass a short query (English or Chinese) and narrow by content type, game platform, region, topic or tags; ask for the tag list when unsure of an id. The hot posts and hot topics boards show what makers are discussing now.
+- **Offer 2–3 directions**, each with the post's title, one line on why it fits and its `sourceUrl`. Let the user choose unless they asked you to proceed.
+- **Quote honestly:** revenue or user numbers marked `selfReported` are the author's own claim. Say so and never present them as expected earnings.
+- **Take the idea, not the game:** carry over the loop, audience or platform rule a post describes. Art, names, characters and levels stay original, and platform rules in a post are a pointer to the official page, not a guarantee of review outcome.
+
 ## 2. Runtime-Safe Borrowing Priority
 
 Every borrowed technique must execute cleanly inside OpenMotion's zero-CDN static bundle and deterministic `logic.js` VM (no `import`/`require`):

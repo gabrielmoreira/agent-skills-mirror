@@ -183,7 +183,7 @@ export type MessageParam = z.infer<typeof MessageParamSchema>;
 
 ### 类型守卫与 `unknown` 收窄
 
-- **边界值先校验再收窄**：外部输入、JSON/文件载荷、上游 HTTP 2xx 业务载荷与 `catch` 捕获的 `unknown`，统一通过 Zod Schema 或 `is` 类型守卫收窄，**禁止用 `as T`、`as Record<string, unknown>`、`as never`、`as unknown as` 绕过运行时校验**（测试同理：用真实工厂或窄契约替身，不将残缺对象强转为完整上下文）。实体 ID 同样在边界校验并规范化：外部入参用 `createEntityIdSchema` / `EntityIdStringSchema` 校验并统一为小写 hex；`normalizeEntityId` 不做校验（非法值原样返回），只用于已确认合法的 ID。后续的比较、去重、`Map` key、置顶与排除都使用规范化后的值，与数据库等值语义保持一致。
+- **边界值先校验再收窄**：外部输入、JSON/文件载荷、上游 HTTP 2xx 业务载荷与 `catch` 捕获的 `unknown`，统一通过 Zod Schema 或 `is` 类型守卫收窄，**禁止用类型断言绕过运行时校验**（测试同理：用真实工厂或窄契约替身，不将残缺对象强转为完整上下文）。实体 ID 同样在边界校验并规范化：外部入参用 `createEntityIdSchema` / `EntityIdStringSchema` 校验并统一为小写 hex；`normalizeEntityId` 不做校验（非法值原样返回），只用于已确认合法的 ID。后续的比较、去重、`Map` key、置顶与排除都使用规范化后的值，与数据库等值语义保持一致。
 - **读取 `unknown` 对象属性用 `in` 检查存在性**：对象判非空后以 `'code' in err` 或 `Object.hasOwn` 判定，不靠 `as { code?: string }` 扩充形状，避免 `null` 或非对象抛出新异常。
 - **禁止半截类型守卫**：守卫声明的目标类型所依赖的所有字段都须经过验证，不能仅查单个判别字段（如 `role`）即断言为完整复杂类型。
 
@@ -360,6 +360,42 @@ async createAppAndInitVersion({ data, tx }: { data: CreateAppWriteInput; tx?: Db
 }
 ```
 
+### 对象存储（S3）与数据库事务一致性
+
+S3 与数据库不共享分布式事务，所有跨库一致性统一依托 `s3_ttls` 生命周期表（写前挂 TTL → 事务内原子改/删 TTL → 定时清理任务物理执行）保证：**数据库事务内严禁执行任何 S3 物理 I/O**（事务回调内的直接调用已由 `fastgpt/no-s3-io-in-transaction` 静态拦截，跨函数调用链须同等遵守），且严禁引入或使用「拷贝后立即删源对象」的 `move` 语义。
+
+| 操作类型 | 事务外（S3 物理操作） | 事务内（仅操作 `s3_ttls`） | 失败/回滚兜底 |
+| --- | --- | --- | --- |
+| **上传** | 先写临时 TTL 再上传（`createUpload*URL` / `upload` / `uploadSkillPackage`） | `removeS3TTL` / `refreshAvatar` / `removePackageTTL` 转永久 | 临时 TTL 到期由 `clearExpiredMinioFiles` 回收 |
+| **复制 / 替代移动** | 事务外 `copy` / `copyAvatar` / `copySkillPackage`（默认带 24h 临时 TTL） | 目标 key 转正；源对象若无原临时 TTL 则写 60s 延迟 TTL | 目标副本靠临时 TTL 回收，源对象保留可重试 |
+| **替换** | 新对象先在事务外上传或拷贝（带临时 TTL） | 同一事务内新对象去 TTL + 旧对象写 60s 延迟 TTL（如 `refreshAvatar(new, old, session)`） | 回滚后新对象自动过期、旧对象完好无损 |
+| **单对象删除** | 无（不在请求链路直接物理删对象） | 同一事务内通过 `scheduleS3Deletion` / `deleteAvatar(old, session)` / `refreshAvatar(null, old, session)` 写入 `S3_OBJECT_DELETE_DELAY_MS`（60s）延迟 TTL | 事务回滚则 TTL 写回滚，不误删生产文件 |
+| **按前缀 / 批量清理** | 事务提交成功后或 `tx.afterCommit` 派发 `addDeleteJob({ prefix / keys })` | 不向 `s3_ttls` 写目录/前缀任务 | 事务回滚时不派发；提交后由 BullMQ 重试兜底 |
+
+- **写前预占 ID**：需要把业务 ID 编入 S3 key（如 `datasetId`、`skillId`）时，在事务外先 `new Types.ObjectId()` 生成 ID 并完成上传/拷贝，再在事务内携带同一 `_id` 落库并移除 TTL。
+- **默认值与历史 Mongo 头像区分**：`S3BaseBucket.copy({ from, to, options })` 与 `S3AvatarSource.copyAvatar({ key, teamId, filename, temporary })` 均默认 `temporary = true`（写入 24h 临时 TTL）；除已明确无事务回滚路径的场景外，禁止显式传 `temporary: false`。业务入口复制可能包含历史 Mongo 图片的头像时，统一在事务外调 `prepareS3AvatarCopy({ teamId, imageUrl })` 仅复制 S3 托管头像，在事务内调 `copyLegacyMongoAvatar({ teamId, imageUrl, session })` 复制历史 Mongo 二进制图片，确保两类后端回滚语义一致。
+- **区分省略与显式清空**：`refreshAvatar(undefined | '', old, session)` 视为本次不更新并直接返回；删除或清空旧头像必须显式调用 `deleteAvatar(old, session)` 或 `refreshAvatar(null, old, session)`。
+
+```typescript
+// ❌ 不好的实践：在事务内拷贝或直接物理删除 S3 对象（回滚会泄漏副本或误删线上旧文件）
+await mongoSessionRun(async (session) => {
+  await MongoApp.updateOne({ _id: appId }, { avatar: newAvatar }, { session });
+  await getS3AvatarSource().copyAvatar({ key: sourceAvatar, teamId, filename: 'avatar.png' });
+  await getS3AvatarSource().removeObject(oldKey);
+});
+
+// ✅ 好的实践：事务外带临时 TTL 拷贝 S3 头像；事务内处理历史 Mongo 头像与 s3_ttls；按前缀清理放提交后
+const preparedAvatar = await prepareS3AvatarCopy({ teamId, imageUrl: sourceAvatar });
+await mongoSessionRun(async (session) => {
+  const avatar = await copyLegacyMongoAvatar({ teamId, imageUrl: preparedAvatar, session });
+  await MongoApp.updateOne({ _id: appId }, { avatar }, { session });
+  await getS3AvatarSource().refreshAvatar(avatar, oldAvatar, session);
+});
+// 仅删除单个旧头像时，在删除业务记录的同一事务内调用 deleteAvatar(oldAvatar, session)
+// 删库/删集合等按前缀批量清理，仅在事务提交成功后（或 tx.afterCommit 中）派发队列
+await getS3DatasetSource().deleteDatasetFilesByPrefix({ datasetId });
+```
+
 ### 显式投影与大字段过滤
 
 - 业务列表、检索与批量回表查询须显式指定投影，仅读取所需字段，避免无投影拉取 `content`、`vectorData`、`fileContent`、大二进制等大字段。
@@ -496,7 +532,7 @@ export const cleanCountLimit = async ({
 
 ### 规避高开销类型实例化热点，不以牺牲契约为代价
 
-- **动态 i18n Key 收窄调用边界**：项目 i18next 联合类型包含数千个 key，禁止对运行期动态字符串直接写 `t(dynamicKey as any)` 或 `t(dynamicKey as ParseKeys)`；应先将 `t` 收窄为 `(key: string, options?: Record<string, unknown>) => string` 或通过统一动态翻译 helper 调用。
+- **动态 i18n Key 收窄调用边界**：项目 i18next 联合类型包含数千个 key，运行期动态字符串在 React 组件/Hook 中统一使用 `useSafeTranslation()`（`@fastgpt/web/hooks/useSafeTranslation`），静态映射保留字面量联合类型（`as const`），避免触发全量重载分发。
 - **表单泛型剔除无关递归字段**：`useForm<T>()` 仅包含表单实际 `register` / `watch` 的字段，用 `Omit<...>` 排除深层递归字段（如 `workflow`），避免 `FieldPath<T>` 递归路径展开爆炸。
 - **严禁破坏公共类型契约的“伪优化”**：不得为压 `.d.ts` 体积将公开 Zod Object 强擦除为 `z.ZodType`（会丢失 `.shape` / `.strict()` / `.safeExtend()`），也不得破坏已发布 SDK 的 `protected` 继承契约。
 
@@ -504,9 +540,9 @@ export const cleanCountLimit = async ({
 // ❌ 不好的实践：触发全量 6,000+ i18n key 重载分发
 const text = t(dynamicLabel as any);
 
-// ✅ 好的实践：在边界收窄动态翻译签名（静态字面量 key 仍直接调用 t('ns:key')）
-const translate = t as (key: string, options?: Record<string, unknown>) => string;
-const text = translate(dynamicLabel);
+// ✅ 好的实践：React 组件/Hook 使用 useSafeTranslation() 直接消费动态 key
+const { t } = useSafeTranslation();
+const text = t(dynamicLabel);
 ```
 
 ### `tsconfig.json` 与 `tsconfig.typecheck.json` 职责分离

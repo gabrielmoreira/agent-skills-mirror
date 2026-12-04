@@ -26,7 +26,7 @@ references when their surfaces are affected, including the IBM.d exception.
 | Migrating go.d V1 collector to V2 | `src/go/plugin/go.d/docs/migrate-v1-to-v2.md` | Follow its context/name compatibility contract and chart/dimension ID policy. |
 | go.d V2 implementation details | `.agents/skills/collectors-go-framework-v2/SKILL.md`, `src/go/pkg/metrix/README.md`, `src/go/plugin/framework/charttpl/README.md`, `src/go/plugin/framework/chartengine/README.md` | Skill for maintainer style, READMEs for framework API contracts. Editing `metrix` or framework packages is framework-gated work. |
 | New go.d discoverer or changed discovery capability, ownership or lifecycle | `.agents/skills/collectors-go-design/SKILL.md#the-collector-design-note` and its architecture gate | Implementation under `src/go/plugin/go.d/discovery/sdext/discoverer/`; shared engine under `src/go/plugin/agent/discovery/`. |
-| go.d helper packages | `src/go/plugin/go.d/docs/helper-packages.md` | Check existing HTTP, config-option, matcher, logger, socket, command, SQL, ping, log-file, and cloud-auth helpers before adding custom plumbing. |
+| go.d helper packages | `src/go/plugin/go.d/docs/helper-packages.md` | Check existing HTTP, config-option, matcher, logger, socket, command, SQL, ping, log-file, event-journal, and cloud-auth helpers before adding custom plumbing. |
 | Collector design across plugins | `.agents/skills/collectors-authoring/SKILL.md` | NIDL, cardinality, obsoletion, missing data, logging, config discipline. |
 | `metadata.yaml` content (what the integration page says) | `.agents/skills/collectors-metadata-yaml/SKILL.md` | One contract per field; metric and option rows mirror the code; the alert table is derived from `health.d` through the declared metric contexts. Empty auto-detection and performance fields render claims that MUST be true; actionable limits need explicit text. |
 | Integration pipeline, generated docs | `.agents/skills/integrations-lifecycle/SKILL.md`, `.agents/skills/integrations-lifecycle/consistency.md` | Source and generated artifacts MUST stay synchronized. |
@@ -129,7 +129,9 @@ every cycle.
 - Keep bench comments in sync with the code they measure, in the same change, with self-contained wording (no
   round or session references).
 - Attribute allocations with `-memprofile` and `-memprofilerate=1` (`pprof -sample_index=alloc_objects`). macOS CPU
-  profiles over-attribute runtime syscalls; read them with `-focus` on the benchmark body.
+  profiles over-attribute runtime syscalls; read them with `-focus` on the benchmark body. Profile a single-goroutine
+  benchmark there with the test binary run with `-test.cpu 1` and a raised `GOGC` (for example `GOGC=1600`): idle Ps
+  stay out of the samples and GC workers take a smaller share of them.
 - Verify reused or stack storage with `-gcflags=-m` and an allocation benchmark. Escape analysis is field-insensitive:
   a buffer reachable through a struct whose other fields escape moves to the heap.
 - An interface call the compiler cannot devirtualize makes its arguments escape: a callback passed to it escapes with

@@ -4,6 +4,124 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
+# [2.1.336](https://github.com/Piebald-AI/claude-code-system-prompts/commit/ae1a4d6)
+
+_+5,335 tokens_
+
+- Agent Prompt: /schedule slash command — Writes recurring times with an IANA time zone in `CRON_TZ` so they stay at the intended local hour when clocks change; one-time runs still use UTC.
+- Agent Prompt: Status line setup — Explains that the context percentage uses the automatic compaction window when there is one, and derives the remaining percentage from it.
+- Data: Allowed MCP servers setting — Explains when managed server lists also apply to local MCP servers added in Claude Desktop, and which setting controls where.
+- Data: Data visualization marks and anatomy — Keeps a bar's end label to one number and moves extra values, names, and notes to other parts of the chart.
+- Data: MCP server status error_code field — Adds a code for a Claude connector omitted under a managed deny rule, where reconnecting won't help.
+- Data: Organization sign-in and required Anthropic sign-in guidance — Adds `allowedAdminConsoleOrgUUIDs` beside `forceLoginOrgUUID` and clarifies that device policy controls which other sign-ins or API keys can be used.
+- Data: SDK API error kind field — Identifies a login that would replace a managed organization sign-in and tells SDK hosts not to open their own sign-in screen for it.
+- Data: SDK can_use_tool decision_reason_code field — Adds a reason for a file write held for a person's approval by a shell check.
+- Data: SDK startup failure reason codes — Covers missing or conflicting `additionalDirectories` initialization and tells hosts to offer a new sign-in, not a logout, after an organization sign-in expires.
+- Data: SDK summary_ends_in_waiting_note and task notification waiting_on_agents fields — Clarify how a client learns that Claude Code gave up trying to wake a subagent, even when no final report arrives.
+- Data: SDK ui_attach draws field — Adds `ClientFocus` for desktop clients that support focusing the indicated control when a pane is shown.
+- Data: Server classifier instruction file retry warning — Says retries can omit instruction text or user settings' block rules, rather than saying the server checks the start of the same files.
+- Data: Tool result display metadata field — Distinguishes permission decisions made by SDK host policy from answers that a person gave.
+- Skill: Artifact design page contract — Uses the local date for today and advises simplifying or paging large lists to avoid slow redraws on phones and tablets.
+- Skill: Computer Use MCP — Directs live websites to whichever browser tools are available, without falling back to clicking web pages through desktop controls.
+- Skill: Steward stop over Remote Control — Drops the statement that the watch's limits stay in place after a remote stop.
+- System Reminder: Artifact comment wakes stopped by user — Clarifies that the stop applies to comment wakes and keeps the distinction between a stopped watch and one that wasn't active.
+- System Reminder: Compacted conversation (user messages and full replies variants) — Says refused or stopped calls can appear in the recap with long inputs cut, and tells Claude not to copy those inputs.
+- System Reminder: Steward unreadable gitattributes merge refusal — Tells the user to stop the watch before the manual steps and restart it after merging or widening the checkout.
+- System Reminder: Resume agents interrupted by container restart — Splits the restart guidance by whether the session resumes the agents itself or needs Claude to ask them to continue.
+- Tool Description: PowerShell — Makes the command-description guidance conditional for sessions where read-only commands can omit it.
+- Tool Description: SendFeedback drafting guidance — Narrows when to draft feedback to failures that cost the user something, and explains that the user can send or dismiss the card after the turn.
+- **NEW:** Data: Background MCP task completion guidance — Explains when a task result can wake the chat, when a user message may be needed, and when to report the result before calling tools.
+- **NEW:** Data: Organization sign-in certificate chain could not be verified — Gives IT teams likely explanations for a sign-in certificate chain that Claude Code cannot verify.
+- **NEW:** Data: SDK initialize additionalDirectories parameter — Documents passing extra folders over stdin at startup with the matching initialize option, rather than adding each one to the command line.
+- **NEW:** Data: SDK MCP server manifest replacesTools field — Lets a host supply a replacement tool list for an already connected server to use on a future turn.
+- **NEW:** Data: SDK permission answer decisionClassification field — Lets a local host distinguish a policy decision from an actual user approval or denial, so a policy allow doesn't imply the user is present.
+- **NEW:** Data: SDK result startup_failure_reason field — Documents which startup failures produce a structured result on the stream and which need a host opt-in.
+- **NEW:** Data: SDK subagent MCP App server metadata — Reports which MCP server actually ran a subagent's app tool call when the host can verify the result's origin.
+- **NEW:** Data: SDK tool_use_labels field — Supplies clients with status text for a tool call while it runs and when it succeeds or fails.
+- **NEW:** System Reminder: Background MCP task check-in — Tells Claude to look once at a long-running task, stop it if it's stuck, and otherwise leave it running without waiting for it.
+- **NEW:** System Reminder: Compacted conversation with reply endings — Introduces the recap that keeps only the ends of long replies and warns that some saved tool inputs are incomplete.
+- **NEW:** System Reminder: Interrupted agent restart guidance — Adds separate messages for automatic resumption, agents parked until a new user message is read, and work that needs checking before a relaunch.
+- **NEW:** System Reminder: Tool effects survive edits to earlier messages — Warns that rewinding a conversation doesn't undo file edits, outside actions, or interpreter state, so Claude should check before repeating work.
+- **NEW:** Tool Parameter: Bash and PowerShell command descriptions for changes — Ask for a short explanation of commands that change something and allow descriptions to be omitted for read-only commands.
+
+# [2.1.335](https://github.com/Piebald-AI/claude-code-system-prompts/commit/81bcf5c)
+
+_+446 tokens_
+
+- Agent Prompt: App task list end-of-turn check (both variants) — Requires checking work when the task asks for it, and treats a draft as unfinished when a task calls for an outside action.
+- Agent Prompt: /schedule slash command — Moves environment selection into its own guidance and shows the ID, rather than the name and ID, for a newly created environment.
+- Data: Claude API reference (PHP) — Updates the error example to use `APIStatusException::getType()` from SDK 1.5.0 onward instead of the `type` property.
+- Data: SDK api_error_params field — Adds the `largest_part` parameter for errors where automatic compaction repeatedly fails to make enough room.
+- Data: SDK set_model error and success response fields — Clarify that an update for a running turn may follow the answer, dropping the claim that it may come before.
+- Data: SDK stream event owed rows field — Describes `project_doc_reads` as recording a change to Project documents rather than Claude Code's own read.
+- Data: SDK task_updated review_warning field — Notes the exception to the server's omission rule for agents a client launches, whose warning has fixed text.
+- Data: Self-hosted runner orchestrator command help — Documents the option to pass the runner's request to omit agent proxy session tokens through to the hook.
+- Data: Self-hosted runner session metrics help — Clarifies when stale or already-ended sessions count as drops rather than child exits or failures reported to the server.
+- Skill: Computer-use MCP — Supplies the bulk ToolSearch result limit from the session instead of hard-coding 30 in the example.
+- Skill: Design-sync Artifacts MCP call instructions — Use bulk file reads when offered, or assemble the file in order from paged responses when reading one path at a time.
+- System Prompt: Saving skills via file delivery and System Prompt: Skill save permission note — Distinguish delivering a file from saving a skill, and explain that saving depends on the user's app as well as organization settings.
+- System Prompt: Saving skills via review proposals and Tool Description: Skill proposal rendering — Limit proposals to `SKILL.md` and separate them from changes that need delivery as a complete skill package.
+- System Reminder: Browser extension not connected (mobile) and System Reminder: Remote Chrome browser extension not connected — Give likely reasons Chrome can't be reached and clarify what the user should check before retrying.
+- Tool Description: Plugin organization submission and replacement — Reports a rate-limit wait and tells Claude not to retry either the same plugin or another one before the wait ends.
+- **NEW:** Data: MCP hook managed server setup guidance — Gives administrators supported ways to set up an MCP server that answers an organization's hook and warns about side effects of the managed file option.
+- **NEW:** Data: Scheduled task runner target selection — Lets the user choose a hosted environment or a named self-hosted pool, without assuming the pool has Anthropic's cloud protections.
+- **NEW:** Data: SDK interrupt response turn field — Distinguishes a Stop that interrupted a turn, found it idle, or left it running because it didn't cover the current message.
+- **NEW:** Data: SDK Remote Control current_model field — Reports the running session's model at connect time so Remote Control clients can match it rather than switching it to their own default.
+- **NEW:** Data: SendUserFile linked copy tool unavailable — Explains what wasn't sent, when other files can go through, and how a cloud file can be sent without a linked computer.
+- **NEW:** Skill: Claude API preferred local authentication instructions — Prefer Claude Console browser sign-in for local API use, and warn that an expired Claude Code login can switch the session to Console billing.
+- **NEW:** Skill: Steward stop over Remote Control — Treats the user's own remote stop message as a request to end the watch without removing its limits.
+- **NEW:** System Prompt: Background command session wait window — Explains how long a background command can wake the session after a reply and when the user won't hear its result until they return.
+- **NEW:** System Prompt: MCP tools missing under managed settings — Tells Claude to name possible policy blocks rather than saying tools are still connecting or starting another thread with the same limits.
+- **NEW:** System Reminder: Claude in Chrome organization mismatch and Chrome extension connection failed across organizations — Tell the user to switch organizations in Chrome before retrying, without asking them to reinstall the extension.
+- **NEW:** System Reminder: Selected remote Chrome browser unreachable — Tells Claude how to explain a failure to reach the selected browser and offer alternatives if a retry isn't useful.
+- **NEW:** Tool Description: Skill proposal packaging instructions — Tells Claude to send the complete skill folder when changing files other than `SKILL.md`, so the saved package doesn't lose files the user still needs.
+- **REMOVED:** Data: Managed Agents quickstart — Bug hunter — Removes the bug-hunter quickstart from the extracted reference prompts.
+- **REMOVED:** Skill: Claude API deprecated or retired models notice — Removes the separate prompt that summarized retiring models found in the project and suggested replacements.
+- **REMOVED:** System Reminder: BrowserBatch outside auto mode refusal (navigate first) — Removes the separate refusal text that described allowing a leading navigation to an approved site.
+
+# [2.1.334](https://github.com/Piebald-AI/claude-code-system-prompts/commit/f9a2f7b)
+
+_+5,302 tokens_
+
+- Agent Prompt: Claude Code guide — Leaves out the instruction to find and continue a previous guide with `SendMessage` in diskless sessions.
+- Data: Artifact ask-first intake form instructions and Tool Description: Artifact type discovery guidance — If the user chose no default design system, offer original looks instead of offering the listed systems or asking again.
+- Data: Claude Code gateway customer-routed inference protocol — Documents retries that leave out a field when the model rejects disabled thinking or a non-default temperature.
+- Data: Get task output control request — Clarifies that tenant workers on tool containers can read background output when that support is switched on for the session.
+- Data: MCP call check_permissions field — Drops the note that connector card answers can't allow a host's call; slash-command tool grants still don't apply.
+- Data: SDK API error kind, api_error_type and api_error_params fields — Distinguish context overflow from request-size refusals, missing credentials from revoked tokens, and describe stream cutoffs and plan-limit messages.
+- Data: SDK can_use_tool decision_reason_code field — Documents a permission prompt for a call sent to the user's Claude app that returned no result; Allow tries it again.
+- Data: SDK interrupt spare_background_tasks field — Drops the server exception from the description of the per-request option to stop a turn without stopping running tasks.
+- Data: SDK read_file upload_if_larger field — Clarifies that outside internal builds it won't upload from self-hosted runners, bring-your-own-cloud runners, or cloud sessions with no environment type.
+- Data: SDK startup failure reason codes — Adds reasons for a missing or ambiguous resume target and for Consumer Terms that must be reviewed in the terminal or on the web.
+- Data: SDK warning hook_no_verdict field — Clarifies that the warning is sent once per hook per process, or per session when the process hosts several.
+- Data: Self-hosted runner orchestrator command help and System Prompt: Self-hosted runner doctor — Document restricting health and metrics endpoints to the local host, and explain why network probes and scrapes then fail.
+- Data: Tool result display metadata field — Includes NotebookEdit beside Edit and Write among results that can be marked as screened by a plugin or hook.
+- Skill: Artifact design page contract — Tells pages that load libraries or large files to show text earlier and report download progress using received bytes.
+- Skill: Code Review default-branch REVIEW.md instructions — Adds folder-level rules for their own files, with no `@` includes or finding suppression, and explains what to report if a read fails.
+- Skill: Design-sync artifact support unavailable — Clarifies that `/clear` isn't enough when terminal users need to restart Claude Code for the tool's capabilities to be checked again.
+- Skill: Design-sync Artifact tool call instructions — Covers file removals in publish plans, raises the guide's size limits, and offers a new artifact or a local build when an existing one won't fit.
+- Skill: Design-sync design system move to Claude — If sign-in trouble persists or the user can't sign in, ask whether the design system moved to Claude and use its artifact link if supplied.
+- System Reminder: Steward merge permission handoff — Tells users when to restart `/steward` after a manual merge or adding an Ask rule, and leaves that rule option out in Don't Ask mode.
+- System Reminder: Tool calls lost to session restart — Narrows this part of the reminder to the restart itself; the other cases and the check-before-repeating advice now have separate text.
+- Tool Description: Background monitor (streaming events) — Points to a background agent for a wait that can finish after the reply, with its commands run in the foreground.
+- Tool Description: Browser unlinked chat cloud fallback guidance, Claude in Chrome switched-off and unlinked chat guidance, and Computer use unlinked chat guidance — Direct users to add a folder from their desktop app to link a chat to that computer, rather than sending another message alone.
+- Tool Description: ReadFile (both variants) — Where enabled, describes full-text reads for longer PDFs without a page range, and warns against reprocessing refused images when image decoding is restricted.
+- Tool Description: RemoteTrigger prompt — Explains GitHub webhook events and filters, including draft events, and tells Claude to leave trigger removal to the scheduled task's page.
+- Tool Description: REPL persistent helper interface — Stops requesting agent-context declarations in the REPL help shown to Claude.
+- **NEW:** Data: SDK tool result file_refusal field — Gives hosts a typed reason a file tool refused a call, with details like a suggested path or the file's size when available.
+- **NEW:** Data: SDK resultEndsInWaitingNote and summary_ends_in_waiting_note fields — Let a host tell that a subagent's last result or summary line means it's still waiting on background work.
+- **NEW:** Data: SDK user message wakeup_source and wakeup_prompt fields — Identify scheduler-generated message echoes and carry the original text of eligible scheduled prompts to the VS Code panel.
+- **NEW:** Data: SDK plugin pane placement field — Documents minimized widgets and full-window panes, with full-window placement requiring an action by the host's own user.
+- **NEW:** Data: SDK can_use_tool ask_rule_source field — Shows the editor panel which source supplied the first matching Ask rule, for display only.
+- **NEW:** Data: SDK get_task_output liveReply field — Documents replies that go to current clients without being saved, including streamed agent messages on Remote Control sessions that report support.
+- **NEW:** Data: SendUserFile recovery after sign-out — Tells Claude to report the failed delivery and wait for a new user message before retrying the upload with a fresh sign-in.
+- **NEW:** Skill: Design-sync missing Artifact tool instructions — Explains session and settings requirements when the Artifact tool is missing, and tells the user to start a new session once they’re met.
+- **NEW:** System Prompt: Background agent session after reply — Explains how finite jobs can continue after a reply and why commands in the cloud environment still need foreground calls.
+- **NEW:** System Reminder: Earlier and prior-turn tool calls missing from context — Adds separate openings for unseen calls and missing prior results, with shared advice to check what ran before retrying.
+- **NEW:** System Reminder: Oversized text attachments (both variants) — Distinguishes between a preview with only the ends of each attachment and a saved file Claude can open for more context.
+- **NEW:** System Reminder: PDF attachments read before reply — Explains the automatic text read and tells Claude to open specific pages as images when an answer may depend on a chart, picture, or scan.
+- **REMOVED:** Data: REPL asynchronous and synchronous context API declarations — Drops both sets of context API declarations from the extracted prompt collection.
+
 # [2.1.333](https://github.com/Piebald-AI/claude-code-system-prompts/commit/39e6e63)
 
 _+13,277 tokens_

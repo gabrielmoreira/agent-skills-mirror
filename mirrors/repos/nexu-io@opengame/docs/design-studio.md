@@ -36,12 +36,13 @@ Every content write verifies `expectedRevision` (SHA-256 of sorted project files
 
 ## MCP tools & annotation loop
 
-Four public MCP tools back Design Studio (using the same `DesignProjects` domain service as the `/motion-api/design/*` HTTP adapter):
+Five public MCP tools back Design Studio (using the same `DesignProjects` domain service as the `/motion-api/design/*` HTTP adapter):
 
 1. `openmotion_design_catalog` (read-only): list/read scenarios, starter templates (`library/design/templates`), design systems (`library/design/systems`), design Skills (`library/design/skills`) and craft rules (`library/design/craft`).
-2. `openmotion_design_project`: `create`, `list`, `get`, `rename`, `duplicate`, `trash`, `restore`, `delete` (trashed only), `open` (returns `previewUrl` and `editorUrl`), `open_in`, `export` and `import`.
-3. `openmotion_design_edit`: `read_file` (paged), `write` (atomic multi-file + deletes with `expectedRevision` → new `vN`), `list_versions`, `restore_version`.
+2. `openmotion_design_project`: `create`, `list`, `get`, `rename`, `duplicate`, `trash`, `restore`, `delete` (trashed only), `open` (returns `previewUrl` and `editorUrl`), `open_in`, `export` (returns a safe same-origin `downloadUrl` + `exportId`), `import`, `deploy`, `deploy_status` and `unpublish`.
+3. `openmotion_design_edit`: `read_file` (paged), `write` (atomic multi-file + deletes with `expectedRevision` → new `vN`), `import_asset`, `list_versions`, `restore_version`.
 4. `openmotion_design_comments`: `list`, `create`, `update` (`open` → `resolved` with `expectedCommentRevision`), `delete`.
+5. `openmotion_design_verify` (read-only): isolated headless Chromium verification across viewports and interaction steps, diagnostic contact-sheet capture outside the project tree, and deck HTML / revision-matched `.pptx` OOXML checks.
 
 Workflow guide URI: `openmotion://workflow/design/start` (references: `scenarios`, `iterate`, `export`, `systems`).
 

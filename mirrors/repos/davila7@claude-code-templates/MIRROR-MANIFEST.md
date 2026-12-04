@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `davila7/claude-code-templates` — 26 default patterns, 0 followed patterns, 1199 file(s) materialized.
+Mirror of `davila7/claude-code-templates` — 26 default patterns, 0 followed patterns, 1200 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `davila7/claude-code-templates` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 1199 |
+| Files         | 1200 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -1175,89 +1175,90 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1114 | ✓ | [`cli-tool/components/skills/web-development/fastapi-endpoint/SKILL.md`](cli-tool/components/skills/web-development/fastapi-endpoint/SKILL.md) |
 | 1115 | ✓ | [`cli-tool/components/skills/web-development/firecrawl-scraper/SKILL.md`](cli-tool/components/skills/web-development/firecrawl-scraper/SKILL.md) |
 | 1116 | ✓ | [`cli-tool/components/skills/web-development/hono/SKILL.md`](cli-tool/components/skills/web-development/hono/SKILL.md) |
-| 1117 | ✓ | [`cli-tool/components/skills/web-development/nextjs-app-router-patterns/SKILL.md`](cli-tool/components/skills/web-development/nextjs-app-router-patterns/SKILL.md) |
-| 1118 | ✓ | [`cli-tool/components/skills/web-development/progressive-web-app/SKILL.md`](cli-tool/components/skills/web-development/progressive-web-app/SKILL.md) |
-| 1119 | ✓ | [`cli-tool/components/skills/web-development/react-best-practices/SKILL.md`](cli-tool/components/skills/web-development/react-best-practices/SKILL.md) |
-| 1120 | ✓ | [`cli-tool/components/skills/web-development/react-component-performance/references/examples.md`](cli-tool/components/skills/web-development/react-component-performance/references/examples.md) |
-| 1121 | ✓ | [`cli-tool/components/skills/web-development/react-component-performance/SKILL.md`](cli-tool/components/skills/web-development/react-component-performance/SKILL.md) |
-| 1122 | ✓ | [`cli-tool/components/skills/web-development/react-native-architecture/SKILL.md`](cli-tool/components/skills/web-development/react-native-architecture/SKILL.md) |
-| 1123 | ✓ | [`cli-tool/components/skills/web-development/react-state-management/SKILL.md`](cli-tool/components/skills/web-development/react-state-management/SKILL.md) |
-| 1124 | ✓ | [`cli-tool/components/skills/web-development/roier-seo/SKILL.md`](cli-tool/components/skills/web-development/roier-seo/SKILL.md) |
-| 1125 | ✓ | [`cli-tool/components/skills/web-development/segment-cdp/SKILL.md`](cli-tool/components/skills/web-development/segment-cdp/SKILL.md) |
-| 1126 | ✓ | [`cli-tool/components/skills/web-development/shadcn/cli.md`](cli-tool/components/skills/web-development/shadcn/cli.md) |
-| 1127 | ✓ | [`cli-tool/components/skills/web-development/shadcn/customization.md`](cli-tool/components/skills/web-development/shadcn/customization.md) |
-| 1128 | ✓ | [`cli-tool/components/skills/web-development/shadcn/rules/composition.md`](cli-tool/components/skills/web-development/shadcn/rules/composition.md) |
-| 1129 | ✓ | [`cli-tool/components/skills/web-development/shadcn/SKILL.md`](cli-tool/components/skills/web-development/shadcn/SKILL.md) |
-| 1130 | ✓ | [`cli-tool/components/skills/web-development/shopify-apps/SKILL.md`](cli-tool/components/skills/web-development/shopify-apps/SKILL.md) |
-| 1131 | ✓ | [`cli-tool/components/skills/web-development/shopify-development/SKILL.md`](cli-tool/components/skills/web-development/shopify-development/SKILL.md) |
-| 1132 | ✓ | [`cli-tool/components/skills/web-development/sveltekit/SKILL.md`](cli-tool/components/skills/web-development/sveltekit/SKILL.md) |
-| 1133 | ✓ | [`cli-tool/components/skills/web-development/tailwind-design-system/SKILL.md`](cli-tool/components/skills/web-development/tailwind-design-system/SKILL.md) |
-| 1134 | ✓ | [`cli-tool/components/skills/web-development/tanstack-query-expert/SKILL.md`](cli-tool/components/skills/web-development/tanstack-query-expert/SKILL.md) |
-| 1135 | ✓ | [`cli-tool/components/skills/web-development/tavily-web/SKILL.md`](cli-tool/components/skills/web-development/tavily-web/SKILL.md) |
-| 1136 | ✓ | [`cli-tool/components/skills/web-development/upstash-qstash/SKILL.md`](cli-tool/components/skills/web-development/upstash-qstash/SKILL.md) |
-| 1137 | ✓ | [`cli-tool/components/skills/web-development/web-performance-optimization/SKILL.md`](cli-tool/components/skills/web-development/web-performance-optimization/SKILL.md) |
-| 1138 | ✓ | [`cli-tool/components/skills/web-development/zod-validation-expert/SKILL.md`](cli-tool/components/skills/web-development/zod-validation-expert/SKILL.md) |
-| 1139 | ✓ | [`cli-tool/components/skills/web-development/zustand-store-ts/SKILL.md`](cli-tool/components/skills/web-development/zustand-store-ts/SKILL.md) |
-| 1140 | ✓ | [`cli-tool/components/skills/workflow-automation/dependabot-review/SKILL.md`](cli-tool/components/skills/workflow-automation/dependabot-review/SKILL.md) |
-| 1141 | ✓ | [`cli-tool/components/skills/workflow-automation/github-actions-templates/SKILL.md`](cli-tool/components/skills/workflow-automation/github-actions-templates/SKILL.md) |
-| 1142 | ✓ | [`cli-tool/components/skills/workflow-automation/github-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/github-automation/SKILL.md) |
-| 1143 | ✓ | [`cli-tool/components/skills/workflow-automation/github-workflow-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/github-workflow-automation/SKILL.md) |
-| 1144 | ✓ | [`cli-tool/components/skills/workflow-automation/gitops-workflow/SKILL.md`](cli-tool/components/skills/workflow-automation/gitops-workflow/SKILL.md) |
-| 1145 | ✓ | [`cli-tool/components/skills/workflow-automation/inngest/SKILL.md`](cli-tool/components/skills/workflow-automation/inngest/SKILL.md) |
-| 1146 | ✓ | [`cli-tool/components/skills/workflow-automation/jira-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/jira-automation/SKILL.md) |
-| 1147 | ✓ | [`cli-tool/components/skills/workflow-automation/linear-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/linear-automation/SKILL.md) |
-| 1148 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n-workflow-patterns/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n-workflow-patterns/SKILL.md) |
-| 1149 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/BUILTIN_FUNCTIONS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/BUILTIN_FUNCTIONS.md) |
-| 1150 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/COMMON_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/COMMON_PATTERNS.md) |
-| 1151 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/DATA_ACCESS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/DATA_ACCESS.md) |
-| 1152 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/ERROR_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/ERROR_PATTERNS.md) |
-| 1153 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/SKILL.md) |
-| 1154 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/COMMON_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/COMMON_PATTERNS.md) |
-| 1155 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/DATA_ACCESS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/DATA_ACCESS.md) |
-| 1156 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/ERROR_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/ERROR_PATTERNS.md) |
-| 1157 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/SKILL.md) |
-| 1158 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/STANDARD_LIBRARY.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/STANDARD_LIBRARY.md) |
-| 1159 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/COMMON_MISTAKES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/COMMON_MISTAKES.md) |
-| 1160 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/EXAMPLES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/EXAMPLES.md) |
-| 1161 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/SKILL.md) |
-| 1162 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SEARCH_GUIDE.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SEARCH_GUIDE.md) |
-| 1163 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SKILL.md) |
-| 1164 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/VALIDATION_GUIDE.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/VALIDATION_GUIDE.md) |
-| 1165 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/WORKFLOW_GUIDE.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/WORKFLOW_GUIDE.md) |
-| 1166 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/DEPENDENCIES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/DEPENDENCIES.md) |
-| 1167 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/OPERATION_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/OPERATION_PATTERNS.md) |
-| 1168 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/SKILL.md) |
-| 1169 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/ERROR_CATALOG.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/ERROR_CATALOG.md) |
-| 1170 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/FALSE_POSITIVES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/FALSE_POSITIVES.md) |
-| 1171 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/SKILL.md) |
-| 1172 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/ai_agent_workflow.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/ai_agent_workflow.md) |
-| 1173 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/database_operations.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/database_operations.md) |
-| 1174 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/http_api_integration.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/http_api_integration.md) |
-| 1175 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/scheduled_tasks.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/scheduled_tasks.md) |
-| 1176 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/SKILL.md) |
-| 1177 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/webhook_processing.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/webhook_processing.md) |
-| 1178 | ✓ | [`cli-tool/components/skills/workflow-automation/planning-with-files/examples.md`](cli-tool/components/skills/workflow-automation/planning-with-files/examples.md) |
-| 1179 | ✓ | [`cli-tool/components/skills/workflow-automation/planning-with-files/reference.md`](cli-tool/components/skills/workflow-automation/planning-with-files/reference.md) |
-| 1180 | ✓ | [`cli-tool/components/skills/workflow-automation/planning-with-files/SKILL.md`](cli-tool/components/skills/workflow-automation/planning-with-files/SKILL.md) |
-| 1181 | ✓ | [`cli-tool/components/skills/workflow-automation/rote/SKILL.md`](cli-tool/components/skills/workflow-automation/rote/SKILL.md) |
-| 1182 | ✓ | [`cli-tool/components/skills/workflow-automation/slack-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/slack-automation/SKILL.md) |
-| 1183 | ✓ | [`cli-tool/components/skills/workflow-automation/trigger-dev/SKILL.md`](cli-tool/components/skills/workflow-automation/trigger-dev/SKILL.md) |
-| 1184 | ✓ | [`cli-tool/components/skills/workflow-automation/workflow-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/workflow-automation/SKILL.md) |
-| 1185 | ✓ | [`cli-tool/components/skills/workflow-automation/yeet/SKILL.md`](cli-tool/components/skills/workflow-automation/yeet/SKILL.md) |
-| 1186 | ✓ | [`cli-tool/components/skills/workflow-automation/zapier-make-patterns/SKILL.md`](cli-tool/components/skills/workflow-automation/zapier-make-patterns/SKILL.md) |
-| 1187 | ✓ | [`cli-tool/templates/common/CLAUDE.md`](cli-tool/templates/common/CLAUDE.md) |
-| 1188 | ✓ | [`cli-tool/templates/javascript-typescript/CLAUDE.md`](cli-tool/templates/javascript-typescript/CLAUDE.md) |
-| 1189 | ✓ | [`cli-tool/templates/javascript-typescript/examples/node-api/CLAUDE.md`](cli-tool/templates/javascript-typescript/examples/node-api/CLAUDE.md) |
-| 1190 | ✓ | [`cli-tool/templates/javascript-typescript/examples/react-app/CLAUDE.md`](cli-tool/templates/javascript-typescript/examples/react-app/CLAUDE.md) |
-| 1191 | ✓ | [`cli-tool/templates/python/CLAUDE.md`](cli-tool/templates/python/CLAUDE.md) |
-| 1192 | ✓ | [`cli-tool/templates/python/examples/django-app/CLAUDE.md`](cli-tool/templates/python/examples/django-app/CLAUDE.md) |
-| 1193 | ✓ | [`cli-tool/templates/python/examples/fastapi-app/CLAUDE.md`](cli-tool/templates/python/examples/fastapi-app/CLAUDE.md) |
-| 1194 | ✓ | [`cli-tool/templates/python/examples/flask-app/CLAUDE.md`](cli-tool/templates/python/examples/flask-app/CLAUDE.md) |
-| 1195 | ✓ | [`cli-tool/templates/ruby/CLAUDE.md`](cli-tool/templates/ruby/CLAUDE.md) |
-| 1196 | ✓ | [`cli-tool/templates/ruby/examples/rails-app/CLAUDE.md`](cli-tool/templates/ruby/examples/rails-app/CLAUDE.md) |
-| 1197 | ✓ | [`cloudflare-workers/mcp/skills/component-review/SKILL.md`](cloudflare-workers/mcp/skills/component-review/SKILL.md) |
-| 1198 | ✓ | [`cloudflare-workers/mcp/skills/skill-over-mcp/SKILL.md`](cloudflare-workers/mcp/skills/skill-over-mcp/SKILL.md) |
-| 1199 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
+| 1117 | ✓ | [`cli-tool/components/skills/web-development/keenable-search/SKILL.md`](cli-tool/components/skills/web-development/keenable-search/SKILL.md) |
+| 1118 | ✓ | [`cli-tool/components/skills/web-development/nextjs-app-router-patterns/SKILL.md`](cli-tool/components/skills/web-development/nextjs-app-router-patterns/SKILL.md) |
+| 1119 | ✓ | [`cli-tool/components/skills/web-development/progressive-web-app/SKILL.md`](cli-tool/components/skills/web-development/progressive-web-app/SKILL.md) |
+| 1120 | ✓ | [`cli-tool/components/skills/web-development/react-best-practices/SKILL.md`](cli-tool/components/skills/web-development/react-best-practices/SKILL.md) |
+| 1121 | ✓ | [`cli-tool/components/skills/web-development/react-component-performance/references/examples.md`](cli-tool/components/skills/web-development/react-component-performance/references/examples.md) |
+| 1122 | ✓ | [`cli-tool/components/skills/web-development/react-component-performance/SKILL.md`](cli-tool/components/skills/web-development/react-component-performance/SKILL.md) |
+| 1123 | ✓ | [`cli-tool/components/skills/web-development/react-native-architecture/SKILL.md`](cli-tool/components/skills/web-development/react-native-architecture/SKILL.md) |
+| 1124 | ✓ | [`cli-tool/components/skills/web-development/react-state-management/SKILL.md`](cli-tool/components/skills/web-development/react-state-management/SKILL.md) |
+| 1125 | ✓ | [`cli-tool/components/skills/web-development/roier-seo/SKILL.md`](cli-tool/components/skills/web-development/roier-seo/SKILL.md) |
+| 1126 | ✓ | [`cli-tool/components/skills/web-development/segment-cdp/SKILL.md`](cli-tool/components/skills/web-development/segment-cdp/SKILL.md) |
+| 1127 | ✓ | [`cli-tool/components/skills/web-development/shadcn/cli.md`](cli-tool/components/skills/web-development/shadcn/cli.md) |
+| 1128 | ✓ | [`cli-tool/components/skills/web-development/shadcn/customization.md`](cli-tool/components/skills/web-development/shadcn/customization.md) |
+| 1129 | ✓ | [`cli-tool/components/skills/web-development/shadcn/rules/composition.md`](cli-tool/components/skills/web-development/shadcn/rules/composition.md) |
+| 1130 | ✓ | [`cli-tool/components/skills/web-development/shadcn/SKILL.md`](cli-tool/components/skills/web-development/shadcn/SKILL.md) |
+| 1131 | ✓ | [`cli-tool/components/skills/web-development/shopify-apps/SKILL.md`](cli-tool/components/skills/web-development/shopify-apps/SKILL.md) |
+| 1132 | ✓ | [`cli-tool/components/skills/web-development/shopify-development/SKILL.md`](cli-tool/components/skills/web-development/shopify-development/SKILL.md) |
+| 1133 | ✓ | [`cli-tool/components/skills/web-development/sveltekit/SKILL.md`](cli-tool/components/skills/web-development/sveltekit/SKILL.md) |
+| 1134 | ✓ | [`cli-tool/components/skills/web-development/tailwind-design-system/SKILL.md`](cli-tool/components/skills/web-development/tailwind-design-system/SKILL.md) |
+| 1135 | ✓ | [`cli-tool/components/skills/web-development/tanstack-query-expert/SKILL.md`](cli-tool/components/skills/web-development/tanstack-query-expert/SKILL.md) |
+| 1136 | ✓ | [`cli-tool/components/skills/web-development/tavily-web/SKILL.md`](cli-tool/components/skills/web-development/tavily-web/SKILL.md) |
+| 1137 | ✓ | [`cli-tool/components/skills/web-development/upstash-qstash/SKILL.md`](cli-tool/components/skills/web-development/upstash-qstash/SKILL.md) |
+| 1138 | ✓ | [`cli-tool/components/skills/web-development/web-performance-optimization/SKILL.md`](cli-tool/components/skills/web-development/web-performance-optimization/SKILL.md) |
+| 1139 | ✓ | [`cli-tool/components/skills/web-development/zod-validation-expert/SKILL.md`](cli-tool/components/skills/web-development/zod-validation-expert/SKILL.md) |
+| 1140 | ✓ | [`cli-tool/components/skills/web-development/zustand-store-ts/SKILL.md`](cli-tool/components/skills/web-development/zustand-store-ts/SKILL.md) |
+| 1141 | ✓ | [`cli-tool/components/skills/workflow-automation/dependabot-review/SKILL.md`](cli-tool/components/skills/workflow-automation/dependabot-review/SKILL.md) |
+| 1142 | ✓ | [`cli-tool/components/skills/workflow-automation/github-actions-templates/SKILL.md`](cli-tool/components/skills/workflow-automation/github-actions-templates/SKILL.md) |
+| 1143 | ✓ | [`cli-tool/components/skills/workflow-automation/github-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/github-automation/SKILL.md) |
+| 1144 | ✓ | [`cli-tool/components/skills/workflow-automation/github-workflow-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/github-workflow-automation/SKILL.md) |
+| 1145 | ✓ | [`cli-tool/components/skills/workflow-automation/gitops-workflow/SKILL.md`](cli-tool/components/skills/workflow-automation/gitops-workflow/SKILL.md) |
+| 1146 | ✓ | [`cli-tool/components/skills/workflow-automation/inngest/SKILL.md`](cli-tool/components/skills/workflow-automation/inngest/SKILL.md) |
+| 1147 | ✓ | [`cli-tool/components/skills/workflow-automation/jira-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/jira-automation/SKILL.md) |
+| 1148 | ✓ | [`cli-tool/components/skills/workflow-automation/linear-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/linear-automation/SKILL.md) |
+| 1149 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n-workflow-patterns/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n-workflow-patterns/SKILL.md) |
+| 1150 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/BUILTIN_FUNCTIONS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/BUILTIN_FUNCTIONS.md) |
+| 1151 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/COMMON_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/COMMON_PATTERNS.md) |
+| 1152 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/DATA_ACCESS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/DATA_ACCESS.md) |
+| 1153 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/ERROR_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/ERROR_PATTERNS.md) |
+| 1154 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-javascript/SKILL.md) |
+| 1155 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/COMMON_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/COMMON_PATTERNS.md) |
+| 1156 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/DATA_ACCESS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/DATA_ACCESS.md) |
+| 1157 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/ERROR_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/ERROR_PATTERNS.md) |
+| 1158 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/SKILL.md) |
+| 1159 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/STANDARD_LIBRARY.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-code-python/STANDARD_LIBRARY.md) |
+| 1160 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/COMMON_MISTAKES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/COMMON_MISTAKES.md) |
+| 1161 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/EXAMPLES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/EXAMPLES.md) |
+| 1162 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-expression-syntax/SKILL.md) |
+| 1163 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SEARCH_GUIDE.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SEARCH_GUIDE.md) |
+| 1164 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/SKILL.md) |
+| 1165 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/VALIDATION_GUIDE.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/VALIDATION_GUIDE.md) |
+| 1166 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/WORKFLOW_GUIDE.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-mcp-tools-expert/WORKFLOW_GUIDE.md) |
+| 1167 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/DEPENDENCIES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/DEPENDENCIES.md) |
+| 1168 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/OPERATION_PATTERNS.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/OPERATION_PATTERNS.md) |
+| 1169 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-node-configuration/SKILL.md) |
+| 1170 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/ERROR_CATALOG.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/ERROR_CATALOG.md) |
+| 1171 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/FALSE_POSITIVES.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/FALSE_POSITIVES.md) |
+| 1172 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/SKILL.md) |
+| 1173 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/ai_agent_workflow.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/ai_agent_workflow.md) |
+| 1174 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/database_operations.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/database_operations.md) |
+| 1175 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/http_api_integration.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/http_api_integration.md) |
+| 1176 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/scheduled_tasks.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/scheduled_tasks.md) |
+| 1177 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/SKILL.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/SKILL.md) |
+| 1178 | ✓ | [`cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/webhook_processing.md`](cli-tool/components/skills/workflow-automation/n8n/n8n-workflow-patterns/webhook_processing.md) |
+| 1179 | ✓ | [`cli-tool/components/skills/workflow-automation/planning-with-files/examples.md`](cli-tool/components/skills/workflow-automation/planning-with-files/examples.md) |
+| 1180 | ✓ | [`cli-tool/components/skills/workflow-automation/planning-with-files/reference.md`](cli-tool/components/skills/workflow-automation/planning-with-files/reference.md) |
+| 1181 | ✓ | [`cli-tool/components/skills/workflow-automation/planning-with-files/SKILL.md`](cli-tool/components/skills/workflow-automation/planning-with-files/SKILL.md) |
+| 1182 | ✓ | [`cli-tool/components/skills/workflow-automation/rote/SKILL.md`](cli-tool/components/skills/workflow-automation/rote/SKILL.md) |
+| 1183 | ✓ | [`cli-tool/components/skills/workflow-automation/slack-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/slack-automation/SKILL.md) |
+| 1184 | ✓ | [`cli-tool/components/skills/workflow-automation/trigger-dev/SKILL.md`](cli-tool/components/skills/workflow-automation/trigger-dev/SKILL.md) |
+| 1185 | ✓ | [`cli-tool/components/skills/workflow-automation/workflow-automation/SKILL.md`](cli-tool/components/skills/workflow-automation/workflow-automation/SKILL.md) |
+| 1186 | ✓ | [`cli-tool/components/skills/workflow-automation/yeet/SKILL.md`](cli-tool/components/skills/workflow-automation/yeet/SKILL.md) |
+| 1187 | ✓ | [`cli-tool/components/skills/workflow-automation/zapier-make-patterns/SKILL.md`](cli-tool/components/skills/workflow-automation/zapier-make-patterns/SKILL.md) |
+| 1188 | ✓ | [`cli-tool/templates/common/CLAUDE.md`](cli-tool/templates/common/CLAUDE.md) |
+| 1189 | ✓ | [`cli-tool/templates/javascript-typescript/CLAUDE.md`](cli-tool/templates/javascript-typescript/CLAUDE.md) |
+| 1190 | ✓ | [`cli-tool/templates/javascript-typescript/examples/node-api/CLAUDE.md`](cli-tool/templates/javascript-typescript/examples/node-api/CLAUDE.md) |
+| 1191 | ✓ | [`cli-tool/templates/javascript-typescript/examples/react-app/CLAUDE.md`](cli-tool/templates/javascript-typescript/examples/react-app/CLAUDE.md) |
+| 1192 | ✓ | [`cli-tool/templates/python/CLAUDE.md`](cli-tool/templates/python/CLAUDE.md) |
+| 1193 | ✓ | [`cli-tool/templates/python/examples/django-app/CLAUDE.md`](cli-tool/templates/python/examples/django-app/CLAUDE.md) |
+| 1194 | ✓ | [`cli-tool/templates/python/examples/fastapi-app/CLAUDE.md`](cli-tool/templates/python/examples/fastapi-app/CLAUDE.md) |
+| 1195 | ✓ | [`cli-tool/templates/python/examples/flask-app/CLAUDE.md`](cli-tool/templates/python/examples/flask-app/CLAUDE.md) |
+| 1196 | ✓ | [`cli-tool/templates/ruby/CLAUDE.md`](cli-tool/templates/ruby/CLAUDE.md) |
+| 1197 | ✓ | [`cli-tool/templates/ruby/examples/rails-app/CLAUDE.md`](cli-tool/templates/ruby/examples/rails-app/CLAUDE.md) |
+| 1198 | ✓ | [`cloudflare-workers/mcp/skills/component-review/SKILL.md`](cloudflare-workers/mcp/skills/component-review/SKILL.md) |
+| 1199 | ✓ | [`cloudflare-workers/mcp/skills/skill-over-mcp/SKILL.md`](cloudflare-workers/mcp/skills/skill-over-mcp/SKILL.md) |
+| 1200 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
 
 ---
 

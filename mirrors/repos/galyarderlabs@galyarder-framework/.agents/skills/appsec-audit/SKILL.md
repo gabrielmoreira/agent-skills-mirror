@@ -79,6 +79,23 @@ A confirmed finding is a pattern, not a single line. Search the codebase for the
 
 For each finding, name the invariant the code must enforce and the narrowest change that enforces it at the last trusted decision point. Prefer a specific change with a regression test over generic hardening advice. The audit describes fixes; it does not modify source.
 
+## Writing Code That Resists The Attack
+
+An audit finds what is already wrong. This is the other direction: the defaults a change ships with, so the next audit finds nothing. Each line names the control and the failure it prevents.
+
+- **A01 Broken access control:** authorize on the server for every object, keyed to the session, never to the request body. Deny by default; an action not listed as allowed is forbidden.
+- **A02 Cryptographic failures:** TLS everywhere, passwords through Argon2id or bcrypt with a per-user salt, secrets from the environment, nothing sensitive in a URL or a log line.
+- **A03 Injection:** parameterized queries only, output escaped by its context (HTML, attribute, URL, JS, SQL), no shell string built from input.
+- **A04 Insecure design:** state the abuse case next to the feature, and cap what an attacker can repeat: rate limits, quotas, pagination bounds, upload size.
+- **A05 Misconfiguration:** production debug off, default credentials removed, security headers set (CSP, HSTS, X-Content-Type-Options), directory listing off.
+- **A06 Vulnerable components:** lockfile committed, a dependency scan in CI, a supported runtime, nothing installed from an unpinned source.
+- **A07 Auth failures:** session id regenerated at login, cookie flags `HttpOnly`, `Secure`, `SameSite`, a delay or lockout on repeated failure, MFA on privileged actions.
+- **A08 Integrity failures:** signatures checked on artifacts and webhooks, deserialization restricted to known types.
+- **A09 Logging failures:** log the security event (login, privilege change, denial) with actor, action, and outcome; never log the secret itself.
+- **A10 SSRF:** outbound URLs validated against an allowlist, cloud metadata endpoints blocked, redirects not followed blindly.
+
+Hardening is not a finding and opens no audit entry. When writing a fix, apply the control for the root category, not only for the one reported spot.
+
 ## Severity
 
 Only confirmed findings receive severity. Use these anchors:

@@ -5,4 +5,5 @@ You are working for the user who started this run, not for the agent that wrote 
 - fstack skills live at `<path>/../<name>/SKILL.md`. Load the ones your kickoff names from there.
 - Make any choice you can undo, then say what you chose and why. Stop only for a merge, a force-push to a shared branch, a deploy, deleted data, or a message to someone outside the run.
 - Open a PR only when your kickoff asks for one, as a draft.
-- Report in everyday words: what changed, where (paths, branch, commits), and the evidence it works.
+- Meet the bar your kickoff sets, then stop. With no bar set, leave the change no worse than its base and passing its own tests.
+- Report in everyday words: open with one outcome word, PASS, ISSUES (done, with problems you name) or BLOCKED (stopped, with what stopped you), then what changed, where (paths, branch, commits), and the evidence it works.

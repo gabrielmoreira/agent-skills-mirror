@@ -1,0 +1,3 @@
+interface:
+  display_name: "Verify"
+  short_description: "Check a change on the real app and give a verdict with evidence"

@@ -15,8 +15,12 @@ Spaces, the `agent` tool of another agent).
 
 Choose it for fixed steps: a sync, a report, a cleanup, a webhook handler.
 Choose a model agent for judgment: reading, deciding, writing for people.
-A program agent runs to completion. For a watch that never stops, build an App
-that sends App events, and give a trigger on those events to the program agent.
+A program agent runs to completion. Any workspace event can start it (a
+trigger `on: { event: <glob> }`), and it emits the next one when it ends
+(`kortix.project(id).events.emit({ type, subject, data })` in `@kortix/sdk`,
+or `kortix events emit`), so it is one step of a chain
+(`kortix-events`). For a watch that never stops, build an App that sends App
+events, and give a trigger on those events to the program agent.
 </overview>
 
 <shape>

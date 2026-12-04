@@ -37,7 +37,7 @@ hooks:
           command: "SH=\"\"; for c in \"${PWF_SCRIPT_DIR}/skill-hook.sh\" \"${CLAUDE_SKILL_DIR}/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files-zh/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files/scripts/skill-hook.sh\" \"$HOME/.claude/plugins/marketplaces/planning-with-files/scripts/skill-hook.sh\"; do [ -f \"$c\" ] && { SH=\"$c\"; break; }; done; [ -n \"$SH\" ] && sh \"$SH\" --event=precompact; exit 0"
 metadata:
 
-  version: "3.29.3"
+  version: "3.29.4"
 
 ---
 
@@ -139,8 +139,9 @@ PowerShell 使用 `check-complete.ps1 -Validate -PlanFile path/to/task_plan.md`�
 在做重大决策之前，读取计划文件。这会让目标出现在你的注意力窗口中。
 
 ### 4. 行动后更新
-完成任何阶段后：
-- 标记阶段状态：`in_progress` → `complete`
+随工作进展更新计划：
+- 核实每项任务的结果后再勾选 `[x]`。尚未完成或未经核实的任务保留 `[ ]`。
+- 只有在工作已核实、清单没有待办项时，才把阶段标为 `complete`。如果某项任务跳过或延期，在清单外注明原因。如有后续任务，附上链接。
 - 记录遇到的任何错误
 - 记下创建/修改的文件
 

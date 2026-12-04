@@ -40,6 +40,11 @@ draft ──▶ active ──▶ verifying ──▶ done      (every criterion 
 any open state ──▶ stopped                    (a person, from the Goals page)
 ```
 
+Each move is also a workspace event, `goal.<kind>` with subject `goal:<id>`
+(`goal.created`, `goal.waiting`, `goal.blocked`, `goal.verdict`, …): a trigger
+on `goal.verdict` with `filter: { "event.data.to_state": done }` starts the
+work that follows a finished goal (`kortix-events`).
+
 You cannot reach `done`, and you cannot stop, pause, resume or restart a goal,
 or raise its caps. A person does those from the Goals page. One exception, in
 goal mode: the chat that owns the goal stops it when its person says so

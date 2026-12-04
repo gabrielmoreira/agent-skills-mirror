@@ -10,8 +10,9 @@ a durable result. Do not build another orchestration or permission framework.
 
 Public review drafts must request concrete author changes, not explain coordinator
 work or incomplete validation. Do not invent a postable "qualified assessment"
-when no actionable finding survives. Return that assessment and missing evidence
-privately; the coordinator publishes neutral pending metadata, not an approval.
+when no actionable finding survives. If required validation is incomplete, return
+the assessment privately with neutral pending metadata. A fully validated,
+evidence-adjudicated zero-finding review may recommend human approval.
 For a standalone general finding, use Affected code, Problem, Why it matters,
 Suggested change and Verification. Cloud caps, build-slot waits and permission
 instructions never belong in proposed comments or `review.body_prefix`.
@@ -45,7 +46,7 @@ for at most three total cloud requests, including preserved history:
     assess upstream validity and intent/architecture before first-round fixes
     if a grounded design flaw: stop new rounds and prepare overall comments
     otherwise fix valid localized issues, push, reply and resolve fork threads
-    if fresh zero-comment convergence or request cap: leave the loop
+    if zero-comment convergence, all findings conclusively disposed, or request cap: leave the loop
 validate the final supported output -> draft -> return
 ```
 
@@ -78,7 +79,7 @@ replacement implementation. Never copy unassessed cloud comments.
 | Cloud pending | Private saved request and next check; release slot. |
 | Needs validation | Private commands/inputs and findings; coordinator queues the build slot. |
 | Review with findings | Current-head drafts plus private grounding/validation; coordinator publishes `post_review` (or deliberate `request_changes`). Allowed at cap/architectural exit without clean convergence. |
-| Clean review | Fresh substantive zero-comment cloud result, zero unresolved threads, exact-upstream checks and context complete; `stage: review_ready`, zero proposed comments. |
+| Approval-ready review | Substantive matching-head cloud review; either zero findings or all findings conclusively disposed with counterevidence; zero unresolved threads, passing exact-upstream checks and context complete. Emit `stage: review_ready`, zero proposed comments, and human `approve` next action. Do not claim the cloud returned zero comments when it did not. |
 | Excluded/head changed | Stop obsolete work; return live gate observation for inventory refresh or repinning. |
 | Actual failure | Private exact error, evidence and next remediation; preserve supported drafts. Never publish a blocker as a PR defect. |
 

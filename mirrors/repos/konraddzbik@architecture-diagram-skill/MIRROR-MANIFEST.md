@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `konraddzbik/architecture-diagram-skill` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `konraddzbik/architecture-diagram-skill` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `konraddzbik/architecture-diagram-skill` — 26 default patterns, 0 fo
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,11 +66,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/architecture-diagram/examples/cicd-pipeline.json`](skills/architecture-diagram/examples/cicd-pipeline.json) |
 | 6 | ✓ | [`skills/architecture-diagram/examples/event-driven.json`](skills/architecture-diagram/examples/event-driven.json) |
 | 7 | ✓ | [`skills/architecture-diagram/examples/rag-eskadra-bielik.json`](skills/architecture-diagram/examples/rag-eskadra-bielik.json) |
-| 8 | ✓ | [`skills/architecture-diagram/references/component-library.md`](skills/architecture-diagram/references/component-library.md) |
-| 9 | ✓ | [`skills/architecture-diagram/references/flow-design-patterns.md`](skills/architecture-diagram/references/flow-design-patterns.md) |
-| 10 | ✓ | [`skills/architecture-diagram/references/screenshot.js`](skills/architecture-diagram/references/screenshot.js) |
-| 11 | ✓ | [`skills/architecture-diagram/references/validation.md`](skills/architecture-diagram/references/validation.md) |
-| 12 | ✓ | [`skills/architecture-diagram/SKILL.md`](skills/architecture-diagram/SKILL.md) |
+| 8 | ✓ | [`skills/architecture-diagram/mcp/server.js`](skills/architecture-diagram/mcp/server.js) |
+| 9 | ✓ | [`skills/architecture-diagram/mcp/viewer.html`](skills/architecture-diagram/mcp/viewer.html) |
+| 10 | ✓ | [`skills/architecture-diagram/references/component-library.md`](skills/architecture-diagram/references/component-library.md) |
+| 11 | ✓ | [`skills/architecture-diagram/references/flow-design-patterns.md`](skills/architecture-diagram/references/flow-design-patterns.md) |
+| 12 | ✓ | [`skills/architecture-diagram/references/screenshot.js`](skills/architecture-diagram/references/screenshot.js) |
+| 13 | ✓ | [`skills/architecture-diagram/references/spec.js`](skills/architecture-diagram/references/spec.js) |
+| 14 | ✓ | [`skills/architecture-diagram/references/validation.md`](skills/architecture-diagram/references/validation.md) |
+| 15 | ✓ | [`skills/architecture-diagram/SKILL.md`](skills/architecture-diagram/SKILL.md) |
 
 ---
 

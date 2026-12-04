@@ -242,7 +242,7 @@ Guardian Switch：统一防直连开关（6 节）
 - [Agent 的工作方式](line-optimization.md#agent-的工作方式)
 - [第一步：按现象定位要优化什么（R02 一、八）](line-optimization.md#第一步按现象定位要优化什么r02-一八)
 - [第二步：决定搭配方案（R02 三、综合评价）](line-optimization.md#第二步决定搭配方案r02-三综合评价)
-- [第三步：逐项应用（每项一张变更卡）](line-optimization.md#第三步逐项应用每项一张变更卡)
+- [第三步：按计划应用](line-optimization.md#第三步按计划应用)
   - [3.1 用 SSH 连接家宽出口（方案 A，推荐入门）](line-optimization.md#31-用-ssh-连接家宽出口方案-a推荐入门)
   - [3.2 Xvfb / noVNC：让桌面连接更轻](line-optimization.md#32-xvfb--novnc让桌面连接更轻)
   - [3.3 需要端口中转时：Realm 最小示例（方案 B，或改善 SSH 到 B）](line-optimization.md#33-需要端口中转时realm-最小示例方案-b或改善-ssh-到-b)

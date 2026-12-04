@@ -18,9 +18,11 @@ in examples and verification scenarios, never in runtime special cases.
 
 ## Commands
 
-Each platform adapter compiles only on its own OS and the workspace names all three, so an unscoped `cargo build`,
-`cargo test --workspace` or `cargo clippy --all-targets` fails on every host. Scope cargo to the host's package set,
-the same set `.githooks/pre-commit` uses:
+Each platform adapter compiles only on its own OS. The workspace default members are the core crate and the CLI, so a
+bare `cargo build`, `cargo test` or `cargo clippy --all-targets`, with no `-p` and no `--workspace`, compiles the host
+adapter through the CLI's target-gated dependency and never reads the other two. Adding `--workspace` selects all
+three adapters, which fail to compile on every host. Scope the commands to the host's package set instead, the same
+set `.githooks/pre-commit` uses:
 
 ```bash
 HOST_PKGS=(-p agent-desktop-core -p agent-desktop-macos -p agent-desktop -p agent-desktop-ffi)

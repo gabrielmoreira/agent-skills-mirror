@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JimLiu/baoyu-design` — 26 default patterns, 74 followed patterns, 130 file(s) materialized.
+Mirror of `JimLiu/baoyu-design` — 26 default patterns, 77 followed patterns, 133 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 74 followed patterns, 1
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 74 |
-| Files         | 130 |
+| Followed pats | 77 |
+| Files         | 133 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,7 +81,9 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 74 followed patterns, 1
 - `plugins/cursor/README.md`
 - `plugins/copilot/README.md`
 - `plugins/antigravity/README.md`
+- `plugins/grok/README.md`
 - `plugins/zcode/README.md`
+- `plugins/devin/README.md`
 - `plugins/orca/README.zh-CN.md`
 - `plugins/chatgpt/README.md`
 - `plugins/pi/README.zh-CN.md`
@@ -97,6 +99,7 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 74 followed patterns, 1
 - `CONTRIBUTING.md`
 - `apps/desktop/DEVELOPMENT.zh-CN.md`
 - `CHANGELOG.md`
+- `website/README.md`
 - `apps/desktop/RELEASING.zh-CN.md`
 - `docs/overview.md`
 - `docs/artifact-types.md`
@@ -173,20 +176,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 39 | ✓ | [`skills/open-artifact/reference/new-type.md`](skills/open-artifact/reference/new-type.md) |
 | 40 | ✓ | [`skills/open-artifact/scripts/open-artifact.mjs`](skills/open-artifact/scripts/open-artifact.mjs) |
 | 41 | ✓ | [`skills/open-artifact/SKILL.md`](skills/open-artifact/SKILL.md) |
-| 42 | ✓ | [`test-artifacts/README.md`](test-artifacts/README.md) |
-| 43 | ✓ | [`website/playground/engines/README.md`](website/playground/engines/README.md) |
-| 44 | ✓ | [`website/playground/showcase/design-system/project/components/Button/README.md`](website/playground/showcase/design-system/project/components/Button/README.md) |
-| 45 | ✓ | [`website/playground/showcase/design-system/project/components/RoastCard/README.md`](website/playground/showcase/design-system/project/components/RoastCard/README.md) |
-| 46 | ✓ | [`website/playground/showcase/design-system/project/components/Switch/README.md`](website/playground/showcase/design-system/project/components/Switch/README.md) |
-| 47 | ✓ | [`website/playground/showcase/design-system/project/components/TabBar/README.md`](website/playground/showcase/design-system/project/components/TabBar/README.md) |
-| 48 | ✓ | [`website/playground/showcase/design-system/project/components/Tabs/README.md`](website/playground/showcase/design-system/project/components/Tabs/README.md) |
-| 49 | ✓ | [`website/playground/showcase/design-system/project/components/Tag/README.md`](website/playground/showcase/design-system/project/components/Tag/README.md) |
-| 50 | ✓ | [`website/playground/showcase/design-system/project/components/TextField/README.md`](website/playground/showcase/design-system/project/components/TextField/README.md) |
-| 51 | ✓ | [`website/playground/showcase/design-system/project/components/Toast/README.md`](website/playground/showcase/design-system/project/components/Toast/README.md) |
-| 52 | ✓ | [`website/playground/showcase/design-system/project/components/Wordmark/README.md`](website/playground/showcase/design-system/project/components/Wordmark/README.md) |
-| 53 | ✓ | [`website/playground/showcase/design-system/project/README.md`](website/playground/showcase/design-system/project/README.md) |
-| 54 | ✓ | [`website/playground/showcase/README.md`](website/playground/showcase/README.md) |
-| 55 | ✓ | [`website/README.md`](website/README.md) |
+| 42 | ✓ | [`skills/README.md`](skills/README.md) |
+| 43 | ✓ | [`test-artifacts/README.md`](test-artifacts/README.md) |
+| 44 | ✓ | [`website/playground/engines/README.md`](website/playground/engines/README.md) |
+| 45 | ✓ | [`website/playground/showcase/design-system/project/components/Button/README.md`](website/playground/showcase/design-system/project/components/Button/README.md) |
+| 46 | ✓ | [`website/playground/showcase/design-system/project/components/RoastCard/README.md`](website/playground/showcase/design-system/project/components/RoastCard/README.md) |
+| 47 | ✓ | [`website/playground/showcase/design-system/project/components/Switch/README.md`](website/playground/showcase/design-system/project/components/Switch/README.md) |
+| 48 | ✓ | [`website/playground/showcase/design-system/project/components/TabBar/README.md`](website/playground/showcase/design-system/project/components/TabBar/README.md) |
+| 49 | ✓ | [`website/playground/showcase/design-system/project/components/Tabs/README.md`](website/playground/showcase/design-system/project/components/Tabs/README.md) |
+| 50 | ✓ | [`website/playground/showcase/design-system/project/components/Tag/README.md`](website/playground/showcase/design-system/project/components/Tag/README.md) |
+| 51 | ✓ | [`website/playground/showcase/design-system/project/components/TextField/README.md`](website/playground/showcase/design-system/project/components/TextField/README.md) |
+| 52 | ✓ | [`website/playground/showcase/design-system/project/components/Toast/README.md`](website/playground/showcase/design-system/project/components/Toast/README.md) |
+| 53 | ✓ | [`website/playground/showcase/design-system/project/components/Wordmark/README.md`](website/playground/showcase/design-system/project/components/Wordmark/README.md) |
+| 54 | ✓ | [`website/playground/showcase/design-system/project/README.md`](website/playground/showcase/design-system/project/README.md) |
+| 55 | ✓ | [`website/playground/showcase/README.md`](website/playground/showcase/README.md) |
 | 56 | ✓ | [`website/site/README.md`](website/site/README.md) |
 | 57 | → | [`apps/desktop/DEVELOPMENT.md`](apps/desktop/DEVELOPMENT.md) |
 | 58 | → | [`apps/desktop/DEVELOPMENT.zh-CN.md`](apps/desktop/DEVELOPMENT.zh-CN.md) |
@@ -249,19 +252,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 115 | → | [`plugins/codex/README.md`](plugins/codex/README.md) |
 | 116 | → | [`plugins/copilot/README.md`](plugins/copilot/README.md) |
 | 117 | → | [`plugins/cursor/README.md`](plugins/cursor/README.md) |
-| 118 | → | [`plugins/hermes/README.md`](plugins/hermes/README.md) |
-| 119 | → | [`plugins/hermes/README.zh-CN.md`](plugins/hermes/README.zh-CN.md) |
-| 120 | → | [`plugins/omp/README.md`](plugins/omp/README.md) |
-| 121 | → | [`plugins/omp/README.zh-CN.md`](plugins/omp/README.zh-CN.md) |
-| 122 | → | [`plugins/orca/README.md`](plugins/orca/README.md) |
-| 123 | → | [`plugins/orca/README.zh-CN.md`](plugins/orca/README.zh-CN.md) |
-| 124 | → | [`plugins/pi/README.md`](plugins/pi/README.md) |
-| 125 | → | [`plugins/pi/README.zh-CN.md`](plugins/pi/README.zh-CN.md) |
-| 126 | → | [`plugins/README.md`](plugins/README.md) |
-| 127 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
-| 128 | → | [`README.ja.md`](README.ja.md) |
-| 129 | → | [`README.md`](README.md) |
-| 130 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 118 | → | [`plugins/devin/README.md`](plugins/devin/README.md) |
+| 119 | → | [`plugins/grok/README.md`](plugins/grok/README.md) |
+| 120 | → | [`plugins/hermes/README.md`](plugins/hermes/README.md) |
+| 121 | → | [`plugins/hermes/README.zh-CN.md`](plugins/hermes/README.zh-CN.md) |
+| 122 | → | [`plugins/omp/README.md`](plugins/omp/README.md) |
+| 123 | → | [`plugins/omp/README.zh-CN.md`](plugins/omp/README.zh-CN.md) |
+| 124 | → | [`plugins/orca/README.md`](plugins/orca/README.md) |
+| 125 | → | [`plugins/orca/README.zh-CN.md`](plugins/orca/README.zh-CN.md) |
+| 126 | → | [`plugins/pi/README.md`](plugins/pi/README.md) |
+| 127 | → | [`plugins/pi/README.zh-CN.md`](plugins/pi/README.zh-CN.md) |
+| 128 | → | [`plugins/README.md`](plugins/README.md) |
+| 129 | → | [`plugins/zcode/README.md`](plugins/zcode/README.md) |
+| 130 | → | [`README.ja.md`](README.ja.md) |
+| 131 | → | [`README.md`](README.md) |
+| 132 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 133 | → | [`website/README.md`](website/README.md) |
 
 ---
 

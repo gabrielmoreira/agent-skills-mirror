@@ -149,7 +149,7 @@ For non-interactive installs, global installs, agent-specific installs, updates,
 | **cuDNN Frontend** | Install cuDNN and compile, serialize, and reload C++ execution plans. | [`cudnn-compile-and-serialize`](skills/cudnn-compile-and-serialize), [`cudnn-install`](skills/cudnn-install) |
 | **cuGraph** | Accelerate graph analytics with cuGraph and pylibcugraph, including multi-GPU and multi-node workflows. | [`accelerated-computing-cugraph`](skills/accelerated-computing-cugraph) |
 | **cuML** | Official NVIDIA-authored guidance for cuML GPU machine learning, scikit-learn acceleration with cuml.accel, API compatibility, multi-GPU process execution, and model export. | [`cuml`](skills/cuml) |
-| **cuOpt** | GPU-accelerated optimization — LP, MILP, QP, and VRP. | [`cuopt-multi-objective-exploration`](skills/cuopt-multi-objective-exploration) |
+| **cuOpt** | GPU-accelerated optimization — LP, MILP, QP, and VRP. | [`cuopt-multi-objective-exploration`](skills/cuopt-multi-objective-exploration), [`cuopt-mip-algorithm-discovery`](skills/cuopt-mip-algorithm-discovery) |
 | **CUTLASS** | Help developers migrate CuTe DSL code across releases using official deprecation guidance. | [`cute-dsl-deprecation-migration`](skills/cute-dsl-deprecation-migration) |
 | **DALI** | GPU-accelerated data loading and processing with NVIDIA DALI. | [`dali-dynamic-mode`](skills/dali-dynamic-mode) |
 | **DAQIRI** | Guide DAQIRI setup, configuration, troubleshooting, and first benchmarks. | [`daqiri-onboarding`](skills/daqiri-onboarding) |
@@ -230,7 +230,7 @@ The `nvidia-skills` discovery plugin is the one exception: it is built in this r
 <!-- plugins-table-start -->
 | Plugin | Description | Version | Skills | Source |
 |--------|-------------|---------|--------|--------|
-| `nvidia-bionemo` | NVIDIA BioNeMo skills for biomolecular research: structure prediction, docking, generative chemistry, genomics, protein design, and workflow validation. | `0.2.6` | 43 | [BioNeMo](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit) |
+| `nvidia-bionemo` | NVIDIA BioNeMo skills for biomolecular research: structure prediction, docking, generative chemistry, genomics, protein design, and workflow validation. | `0.2.7` | 43 | [BioNeMo](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit) |
 | `nvidia-doca` | NVIDIA DOCA skills for developing, deploying, operating, and debugging applications on BlueField DPUs and ConnectX networking devices. | `1.0.1` | 53 | [DOCA](https://github.com/NVIDIA-DOCA/doca-skills) |
 | `nvidia-nvflare` | NVIDIA FLARE skills for federated learning conversion, job diagnosis, federated statistics, and Auto-FL optimization and reporting. | `1.0.2` | 9 | [NVIDIA FLARE](https://github.com/NVIDIA/NVFlare) |
 | `nvidia-skills` | Find the right NVIDIA skill for GPU acceleration, CUDA, AI agents, data loading, training, inference, robotics, Physical AI, Omniverse, simulation, and other NVIDIA-powered workflows. | `2.0.1` | 1 | This repo (built from `plugins.d/`) |

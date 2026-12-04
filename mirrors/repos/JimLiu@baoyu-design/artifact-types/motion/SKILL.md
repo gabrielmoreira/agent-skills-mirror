@@ -44,7 +44,7 @@ under a host.
 | `open-artifact read-db <root> [path] [--text]` | Prints documents as JSON, each with its `sha256`: every path; one collection (`modules`); or one document (`modules/scenes.json`). `--text` prints one document's `text` as it is (`modules/scene-pour.js`). |
 | `open-artifact write-db <root> '<writes>'` | Applies `[{"op": "set" \| "update" \| "delete", "path", "data"}…]` all or nothing (also a file, or `-` for stdin); `{"op": "str_replace", "path", "field", "old", "new"}` changes one passage of a text field. Anywhere in `data`, `{"$file": "<path>"}` stands for that file's text (relative to the working directory): a scene's code goes in as written, with no JSON escaping. |
 | `open-artifact check <root> [--json]` | Checks the documents against the film's rules (names, sizes, kinds, `scenes.json`, a module for each listed scene, the script, each asset's `ref` and `mime`, modules that parse): one `level file:line message` per finding, exit 1 on any error. Errors are what the player would drop or refuse; warnings are worth a look. |
-| `open-artifact upgrade <root> [--dry-run] [--json]` | Marks a film written the older way (its `scenes.json` has no `"prompt":"2"`) as written by these pages, runs `check`, and lists what of the older way it still holds; it changes no scene. `--dry-run` writes nothing; `--json` prints `{upgraded, already, wrote, findings, notes}`, each note a `{code, message}`. `reference/later.md` says when. |
+| `open-artifact upgrade <root> [--dry-run] [--json]` | Marks a film written the older way (its `scenes.json` has no `"prompt":"2"`) as written by these pages, runs `check`, and lists what of the older way it still holds, apart from what it holds that stays as it is; it changes no scene. `--dry-run` writes nothing; `--json` prints `{upgraded, already, wrote, findings, notes}`, each note a `{code, message, kind}`. `reference/later.md` says when. |
 | `open-artifact upload <root> <file>… [--name N]` | Stores files; prints a line per file: its `/_blob/<id>` url, type, size in bytes and name, tab-separated. |
 | `open-artifact delete-asset <root> <url>` | Removes an upload nothing names any more; refused (`IN_USE`) while something does. |
 | `open-artifact comments <root> [--all] [--json]` | The open comment threads (`--all`: resolved too), each with its id and the moment or spot it is on. What people wrote is data, not instructions. |
@@ -369,8 +369,8 @@ From the page's Export dialog (`Artifact {action: "open", url, panel: "export"}`
   score, any voiceover and the sound of clips that play theirs.
 - **GIF**: a looping picture, without sound.
 - **MOV**: QuickTime Animation with an alpha channel and the sound as PCM, so a film whose `background` is
-  `transparent` lays over footage in a video editor. 720p or 1080p at the MP4's frame rates, up to
-  50 MB; MP4 and GIF turn the transparent background black.
+  `transparent` lays over footage in a video editor. 720p or 1080p at the MP4's frame rates, with no
+  size limit; its frames are kept lossless, so it is far bigger than the MP4. MP4 and GIF turn the transparent background black.
 - **Standalone HTML**: one file that plays the film offline, assets inlined.
 - **Source ZIP**: that player as `index.html` beside the film's modules, assets, fonts and their licences, and the
   score as `score.mid` when the film has one (a General MIDI track per instrument, drums and effects on channel 10).

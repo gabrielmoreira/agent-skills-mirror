@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `t3dotgg/tstack` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
+Mirror of `t3dotgg/tstack` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `t3dotgg/tstack` — 26 default patterns, 0 followed patterns, 14 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 14 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,18 +61,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`skills/babysit-pr/scripts/pr-wait`](skills/babysit-pr/scripts/pr-wait) |
 | 2 | ✓ | [`skills/babysit-pr/SKILL.md`](skills/babysit-pr/SKILL.md) |
-| 3 | ✓ | [`skills/council/SKILL.md`](skills/council/SKILL.md) |
-| 4 | ✓ | [`skills/file-pr/SKILL.md`](skills/file-pr/SKILL.md) |
-| 5 | ✓ | [`skills/full-send/agents/openai.yaml`](skills/full-send/agents/openai.yaml) |
-| 6 | ✓ | [`skills/full-send/SKILL.md`](skills/full-send/SKILL.md) |
-| 7 | ✓ | [`skills/full-stop/agents/openai.yaml`](skills/full-stop/agents/openai.yaml) |
-| 8 | ✓ | [`skills/full-stop/SKILL.md`](skills/full-stop/SKILL.md) |
-| 9 | ✓ | [`skills/leaving-pr-comments/agents/openai.yaml`](skills/leaving-pr-comments/agents/openai.yaml) |
-| 10 | ✓ | [`skills/leaving-pr-comments/SKILL.md`](skills/leaving-pr-comments/SKILL.md) |
-| 11 | ✓ | [`skills/modernize/agents/openai.yaml`](skills/modernize/agents/openai.yaml) |
-| 12 | ✓ | [`skills/modernize/SKILL.md`](skills/modernize/SKILL.md) |
-| 13 | ✓ | [`skills/sol-loop/SKILL.md`](skills/sol-loop/SKILL.md) |
-| 14 | ✓ | [`skills/takeover/SKILL.md`](skills/takeover/SKILL.md) |
+| 3 | ✓ | [`skills/catch-up/SKILL.md`](skills/catch-up/SKILL.md) |
+| 4 | ✓ | [`skills/council/SKILL.md`](skills/council/SKILL.md) |
+| 5 | ✓ | [`skills/file-pr/SKILL.md`](skills/file-pr/SKILL.md) |
+| 6 | ✓ | [`skills/full-send/agents/openai.yaml`](skills/full-send/agents/openai.yaml) |
+| 7 | ✓ | [`skills/full-send/SKILL.md`](skills/full-send/SKILL.md) |
+| 8 | ✓ | [`skills/full-stop/agents/openai.yaml`](skills/full-stop/agents/openai.yaml) |
+| 9 | ✓ | [`skills/full-stop/SKILL.md`](skills/full-stop/SKILL.md) |
+| 10 | ✓ | [`skills/leaving-pr-comments/agents/openai.yaml`](skills/leaving-pr-comments/agents/openai.yaml) |
+| 11 | ✓ | [`skills/leaving-pr-comments/SKILL.md`](skills/leaving-pr-comments/SKILL.md) |
+| 12 | ✓ | [`skills/modernize/agents/openai.yaml`](skills/modernize/agents/openai.yaml) |
+| 13 | ✓ | [`skills/modernize/SKILL.md`](skills/modernize/SKILL.md) |
+| 14 | ✓ | [`skills/sol-loop/SKILL.md`](skills/sol-loop/SKILL.md) |
+| 15 | ✓ | [`skills/takeover/SKILL.md`](skills/takeover/SKILL.md) |
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: implement
 description: Use when writing or changing code, such as adding a feature, fixing a bug, changing a business rule, refactoring or simplifying a module, replacing an internal API and migrating its callers, or another skill's handoff of a code change.
-compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd and code-review skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
+compatibility: Needs git and the project's own test, typecheck, lint, and build tooling. Follows the tdd, code-review, and workspace skills from the same plugin, and starts a fresh subagent for the review when the harness has one.
 ---
 
 # Implement
@@ -12,27 +12,31 @@ When another skill called this one, its rules win wherever the two differ: scope
 
 ## 1. Ground
 
-Read the code the change touches and its callers. Run the project's existing checks once (its test, typecheck, lint, and build scripts or CI steps): this is the **baseline**, and it records every check already failing. Report a kind of check the project lacks as not run, and work with the checks it has; never install one for the occasion.
+Read the code the change touches and its callers.
+
+On the default branch with a clean tree, create a branch in place, named the way the repo names them or as a calling skill names it. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, follow the workspace skill instead, handing it the branch name a calling skill gave.
+
+The **baseline** records every check already failing. Take the workspace skill's when it ran, or a calling skill's when the caller recorded one; otherwise run it as the workspace skill's Baseline step says.
 
 When the change would break something outside the repo relies on (a public API, a CLI, a schema or file format another program reads), ask before building: the options, the cost of each, your recommendation first. With no one to answer, keep outside callers working and say so.
 
-On the default branch, create a branch named the way the repo names them. Note the SHA of HEAD: the **base** the review starts from.
+Note the SHA of HEAD: the **base** the review starts from.
 
 Done when you know every caller of what changes, the baseline and base are recorded, and you are on a working branch.
 
 ## 2. Build
 
-Follow the tdd skill for every behavior change: a feature, a fix, a changed rule. Refactors keep every observable result; a test that breaks while behavior holds was pinned to internals, so rewrite it through the public interface and report it.
+Follow the tdd skill for every behavior change: a feature, a fix, a changed rule. This skill commits, so a fix gets tdd's red commit before the fix is built. Refactors keep every observable result; a test that breaks while behavior holds was pinned to internals, so rewrite it through the public interface and report it.
 
 Work in **thin slices**, one thing at a time, the project building after each. After each slice, run typecheck and the one test file that covers it. Propagate every reference to what changed: call sites, docs, the README, examples. An improvement you notice outside the request goes to Follow-ups, with that code left as it is.
 
 When the same failure survives two different attempts (an attempt is one hypothesis changed and run), stop and report the error, each attempt, and your best hypothesis.
 
-Done when every behavior in the request has a passing test, every reference is propagated, and the full suite has run on the result.
+Done when every behavior in the request has a passing test, or the passing runnable check tdd chose in its place, every reference is propagated, and the full suite has run on the result.
 
 ## 3. Verify and commit
 
-Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the files you changed to the current branch.
+Rerun every baseline check on the final tree; a run from before the last edit doesn't count. When no check exercises a changed command, job, or server, run it once. Every claim in the reply rests on output seen in this step. Then commit the rest of your changes to the current branch.
 
 Done when every check matches or beats the baseline and `git status` shows none of your changes left uncommitted.
 
@@ -42,7 +46,7 @@ Start a fresh subagent that didn't write the code, and brief it to follow the co
 
 Act on each finding:
 
-- **Confirmed and in scope**: fix it, a bug fix starting with its failing test. Commit the fixes on top and rerun the checks as in step 3.
+- **Confirmed and in scope**: fix it, a bug fix starting with its failing test and red commit. Commit the fixes on top and rerun the checks as in step 3.
 - **One you disagree with**: decline it, with the reason.
 - **Outside the request**: add it to Follow-ups.
 
@@ -50,4 +54,4 @@ Done when every finding is fixed, declined with a reason, or listed as a follow-
 
 ## Report
 
-Report what changed, with the branch and its commits; the checks against the baseline; each review finding and what became of it; the decisions you made; and the follow-ups.
+Report what changed, with the branch and its commits; the checks against the baseline; for each fix, the run where its test failed before the fix (the command and its failing line) and the run where it passed after; each review finding and what became of it; the decisions you made; and the follow-ups.

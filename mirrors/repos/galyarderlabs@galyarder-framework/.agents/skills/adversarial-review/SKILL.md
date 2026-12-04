@@ -89,6 +89,46 @@ Measure before judging. Performance work without measurement is guessing.
 - Against a baseline: what was measured, with what tool, before and after the change?
 - Do not demand optimization without evidence of a problem. Premature optimization adds complexity that costs more than the performance it gains.
 
+## What To Check On Each Axis
+
+Each axis has its own failure modes. Run the checks that apply to the diff; a check you cannot answer is a finding, not a pass.
+
+**Correctness**
+
+- The tests assert the requirement, not the implementation: they would fail if the behavior changed
+- Edge inputs are covered: empty, one, many, duplicate, out of order, very large, unicode, timezone
+- Error paths return something the caller can act on, and no failure is swallowed into a default
+- Concurrency, retries, and partial writes leave no half state
+- The change does what the task asked, no more; an unrelated edit is a separate change
+
+**Readability and simplicity**
+
+- A name says what the thing is, and a comment says why, not what
+- Control flow reads top to bottom; no flag argument that switches between three behaviors
+- No abstraction is added for a second caller that does not exist yet
+- Deleted code is deleted, not commented out or renamed to `_unused`
+
+**Architecture**
+
+- The change respects the module boundary it touches and adds no import cycle
+- The dependency points inward, toward the domain, not outward to a framework detail
+- The public surface added is the smallest that solves the problem
+- Failure handling matches the layer: retry, degrade, or fail loudly, stated explicitly
+
+**Security**
+
+- Every input crossing a trust boundary is validated at the boundary, and authorization is checked server side
+- Secrets come from configuration, never from source, logs, or error messages
+- Queries are parameterized, output is escaped by its context, and no new sink is added without a guard
+- An auth-sensitive change names the threat it defends against, not just the test that passes
+
+**Performance**
+
+- The claim comes with a number: a benchmark, a profile, a query plan, or a measured latency
+- The change adds no query, call, or render inside a loop that runs per item
+- The hot path allocates and copies no more than before, and the payload stays bounded
+- A regression is compared against a baseline, not against a feeling
+
 ## The Doubt Cycle
 
 For non-trivial decisions inside the change, run the doubt cycle with a fresh-context reviewer biased to disprove:

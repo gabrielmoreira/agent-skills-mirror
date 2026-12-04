@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 512 file(s) materialized.
+Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 511 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 512 fi
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 512 |
+| Files         | 511 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -547,33 +547,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 483 | ✓ | [`packages/alint/README.md`](packages/alint/README.md) |
 | 484 | ✓ | [`packages/builtin-agents/src/agents/page-agent/README.md`](packages/builtin-agents/src/agents/page-agent/README.md) |
 | 485 | ✓ | [`packages/builtin-tool-auv/README.md`](packages/builtin-tool-auv/README.md) |
-| 486 | ✓ | [`packages/database/src/repositories/channel/README.md`](packages/database/src/repositories/channel/README.md) |
-| 487 | ✓ | [`packages/database/src/repositories/ftsSearchDocument/migration/README.md`](packages/database/src/repositories/ftsSearchDocument/migration/README.md) |
-| 488 | ✓ | [`packages/electron-client-ipc/README.md`](packages/electron-client-ipc/README.md) |
-| 489 | ✓ | [`packages/electron-client-ipc/README.zh-CN.md`](packages/electron-client-ipc/README.zh-CN.md) |
-| 490 | ✓ | [`packages/electron-mac-notifications/README.md`](packages/electron-mac-notifications/README.md) |
-| 491 | ✓ | [`packages/electron-mac-permission-guide/README.md`](packages/electron-mac-permission-guide/README.md) |
-| 492 | ✓ | [`packages/electron-mac-sidebar-glass/README.md`](packages/electron-mac-sidebar-glass/README.md) |
-| 493 | ✓ | [`packages/electron-server-ipc/README.md`](packages/electron-server-ipc/README.md) |
-| 494 | ✓ | [`packages/electron-server-ipc/README.zh-CN.md`](packages/electron-server-ipc/README.zh-CN.md) |
-| 495 | ✓ | [`packages/file-loaders/README.md`](packages/file-loaders/README.md) |
-| 496 | ✓ | [`packages/file-loaders/README.zh-CN.md`](packages/file-loaders/README.zh-CN.md) |
-| 497 | ✓ | [`packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md`](packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md) |
-| 498 | ✓ | [`packages/i18n-extractor/README.md`](packages/i18n-extractor/README.md) |
-| 499 | ✓ | [`packages/mcp-elicitation/README.md`](packages/mcp-elicitation/README.md) |
-| 500 | ✓ | [`packages/memory-user-memory/benchmarks/locomo/README.md`](packages/memory-user-memory/benchmarks/locomo/README.md) |
-| 501 | ✓ | [`packages/openapi/README.md`](packages/openapi/README.md) |
-| 502 | ✓ | [`packages/prompts/README.md`](packages/prompts/README.md) |
-| 503 | ✓ | [`packages/sdk/examples/README.md`](packages/sdk/examples/README.md) |
-| 504 | ✓ | [`packages/sdk/README.md`](packages/sdk/README.md) |
-| 505 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
-| 506 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
-| 507 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
-| 508 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
-| 509 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
-| 510 | → | [`DESIGN.md`](DESIGN.md) |
-| 511 | → | [`README.md`](README.md) |
-| 512 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 486 | ✓ | [`packages/database/src/repositories/ftsSearchDocument/migration/README.md`](packages/database/src/repositories/ftsSearchDocument/migration/README.md) |
+| 487 | ✓ | [`packages/electron-client-ipc/README.md`](packages/electron-client-ipc/README.md) |
+| 488 | ✓ | [`packages/electron-client-ipc/README.zh-CN.md`](packages/electron-client-ipc/README.zh-CN.md) |
+| 489 | ✓ | [`packages/electron-mac-notifications/README.md`](packages/electron-mac-notifications/README.md) |
+| 490 | ✓ | [`packages/electron-mac-permission-guide/README.md`](packages/electron-mac-permission-guide/README.md) |
+| 491 | ✓ | [`packages/electron-mac-sidebar-glass/README.md`](packages/electron-mac-sidebar-glass/README.md) |
+| 492 | ✓ | [`packages/electron-server-ipc/README.md`](packages/electron-server-ipc/README.md) |
+| 493 | ✓ | [`packages/electron-server-ipc/README.zh-CN.md`](packages/electron-server-ipc/README.zh-CN.md) |
+| 494 | ✓ | [`packages/file-loaders/README.md`](packages/file-loaders/README.md) |
+| 495 | ✓ | [`packages/file-loaders/README.zh-CN.md`](packages/file-loaders/README.zh-CN.md) |
+| 496 | ✓ | [`packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md`](packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md) |
+| 497 | ✓ | [`packages/i18n-extractor/README.md`](packages/i18n-extractor/README.md) |
+| 498 | ✓ | [`packages/mcp-elicitation/README.md`](packages/mcp-elicitation/README.md) |
+| 499 | ✓ | [`packages/memory-user-memory/benchmarks/locomo/README.md`](packages/memory-user-memory/benchmarks/locomo/README.md) |
+| 500 | ✓ | [`packages/openapi/README.md`](packages/openapi/README.md) |
+| 501 | ✓ | [`packages/prompts/README.md`](packages/prompts/README.md) |
+| 502 | ✓ | [`packages/sdk/examples/README.md`](packages/sdk/examples/README.md) |
+| 503 | ✓ | [`packages/sdk/README.md`](packages/sdk/README.md) |
+| 504 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
+| 505 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
+| 506 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
+| 507 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
+| 508 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
+| 509 | → | [`DESIGN.md`](DESIGN.md) |
+| 510 | → | [`README.md`](README.md) |
+| 511 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

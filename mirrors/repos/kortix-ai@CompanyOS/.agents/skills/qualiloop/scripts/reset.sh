@@ -120,7 +120,8 @@ done
 # Gateway budgets: a test that sets a spend limit (e.g. "set a monthly credit limit for me") leaves a
 # block in place that stops every later conversation (2026-11-30: a $150/month member block with $148
 # spent). Member budgets go back to warn only; the project budget is a spend decision, so it is reset
-# only to QUALILOOP_PROJECT_BUDGET_USD when that is set, as one monthly block.
+# only to QUALILOOP_PROJECT_BUDGET_USD when that is set, as one monthly block. Agent and group budgets
+# are never part of the baseline: they are deleted.
 step "gateway budgets"
 budgets=$(api GET "/workspaces/$P/gateway/budgets" | jq -c '(.budgets // .)[]')
 n=0
@@ -131,6 +132,9 @@ while IFS= read -r b; do
   if [ "$scope" = member ] && [ "$act" = block ]; then
     api DELETE "/workspaces/$P/gateway/budgets/$(uri "$bid")" >/dev/null
     api PUT "/workspaces/$P/gateway/budgets" "$(jq -cn --arg u "$(jq -r .subject_user_id <<<"$b")" '{scope:"member",subject_user_id:$u,limit_usd:15,period:"day",action:"warn"}')" >/dev/null
+    n=$((n + 1))
+  elif [ "$scope" = agent ] || [ "$scope" = group ]; then
+    api DELETE "/workspaces/$P/gateway/budgets/$(uri "$bid")" >/dev/null
     n=$((n + 1))
   elif [ "$scope" = project ] && [ -n "${QUALILOOP_PROJECT_BUDGET_USD:-}" ] && { [ "$lim" != "$QUALILOOP_PROJECT_BUDGET_USD" ] || [ "$per" != month ] || [ "$act" != block ]; }; then
     api DELETE "/workspaces/$P/gateway/budgets/$(uri "$bid")" >/dev/null
@@ -184,6 +188,7 @@ check sessions "api GET '/projects/$P/sessions?limit=200' | jq length"
 check artifacts "api GET /projects/$P/artifacts | jq '.artifacts | length'"
 check invites "api GET /accounts/$W/invites | jq length"
 check "member blocks" "api GET /workspaces/$P/gateway/budgets | jq '[(.budgets // .)[] | select(.scope == \"member\" and .action == \"block\")] | length'"
+check "agent and group budgets" "api GET /workspaces/$P/gateway/budgets | jq '[(.budgets // .)[] | select(.scope == \"agent\" or .scope == \"group\")] | length'"
 check "agent models" "api GET /workspaces/$P/model-defaults | jq '.agentDefaults // {} | length'"
 check "home files" "api GET '/drives/$D/files?path=$(uri "$home")' | jq '.entries | length'"
 exit $left

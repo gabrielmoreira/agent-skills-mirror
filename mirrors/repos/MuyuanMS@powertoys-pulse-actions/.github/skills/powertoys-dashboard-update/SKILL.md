@@ -71,6 +71,8 @@ architectural early exit. Selection and deadline differ, not review policy.
   incomplete assessments privately with neutral pending metadata in public data.
 - Keep cloud review required. Use the PR skill's three-request loop and
   architectural exit; do not invent another review policy here.
+- A fully validated review with all cloud findings conclusively disposed may
+  recommend human `approve`; do not require a zero-comment rerun or post approval.
 - A failed PR does not prevent other PRs from delivering. Notifications and
   project synchronization are side effects, not gates for PR review dispatch.
 

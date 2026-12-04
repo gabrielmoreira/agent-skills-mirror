@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Melvynx/video-agent-skills` — 26 default patterns, 0 followed patterns, 530 file(s) materialized.
+Mirror of `Melvynx/video-agent-skills` — 26 default patterns, 0 followed patterns, 537 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Melvynx/video-agent-skills` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 530 |
+| Files         | 537 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -589,6 +589,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 528 | ✓ | [`skills/vox/references/animation.md`](skills/vox/references/animation.md) |
 | 529 | ✓ | [`skills/vox/references/look.md`](skills/vox/references/look.md) |
 | 530 | ✓ | [`skills/vox/SKILL.md`](skills/vox/SKILL.md) |
+| 531 | ✓ | [`skills/youtube-editing/examples/canva/plan.json`](skills/youtube-editing/examples/canva/plan.json) |
+| 532 | ✓ | [`skills/youtube-editing/examples/canva/README.md`](skills/youtube-editing/examples/canva/README.md) |
+| 533 | ✓ | [`skills/youtube-editing/examples/canva/sheet.jpg`](skills/youtube-editing/examples/canva/sheet.jpg) |
+| 534 | ✓ | [`skills/youtube-editing/scripts/youtube.mjs`](skills/youtube-editing/scripts/youtube.mjs) |
+| 535 | ✓ | [`skills/youtube-editing/SKILL.md`](skills/youtube-editing/SKILL.md) |
+| 536 | ✓ | [`skills/youtube-editing/STYLE.md`](skills/youtube-editing/STYLE.md) |
+| 537 | ✓ | [`skills/youtube-editing/templates/card.html`](skills/youtube-editing/templates/card.html) |
 
 ---
 

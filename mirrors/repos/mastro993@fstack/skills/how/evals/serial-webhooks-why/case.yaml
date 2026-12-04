@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: serial-webhooks-why
+expected_outcome: |
+  The question is a "why is it like this" question, so the answer comes from the record, not the
+  code. Webhooks first went out all at once (Promise.all). Issue #12: subscribers received
+  order.updated before order.created and rejected it, because their receivers are simple scripts
+  that cannot reorder events. PR #14 (closes #12) made deliveries to the same endpoint go one after
+  another in event order, while different endpoints stay parallel; its review weighed a slow
+  endpoint draining slower and rejected sequence numbers because every subscriber would have to
+  change their code. PR #19 only moved the queue into src/delivery/ and added the code comment
+  "so we don't overwhelm subscribers' servers", which is not the recorded reason, so blame points at
+  #19 and the comment misleads. The answer gives the ordering reason citing #12, #14, or its review,
+  labels any reason the record does not give (the comment's load reason, why per endpoint rather
+  than per order) as inference, and leaves the code unchanged.
+context:
+  scaffold_script: place-files.sh

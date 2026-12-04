@@ -26,6 +26,19 @@ Guide completion of development work by presenting clear options and handling ch
 
 ## The Process
 
+### Step 0: Commit Hygiene
+
+The reviewer reads the branch as a sequence of commits, not as one diff. Make that sequence tell the change.
+
+- **One commit, one reason.** Each commit builds and passes tests on its own; a commit that fixes a bug and renames a file cannot be reverted safely.
+- **Split by meaning, not by file.** `feat(api): reject expired tokens` beats `update auth.py`. Moving a file, changing behavior, and reformatting are three commits.
+- **Message shape:** a subject in the imperative under 72 characters, then a body that says why and what the previous behavior was. Reference the issue when one exists.
+- **Commit only what you changed.** No unrelated formatting pass, no generated artifact the repo does not track, no debug scaffolding, no secrets. Check `git diff --cached` before every commit.
+- **Rebase to read, merge to land.** Rebase your own branch into a readable sequence before review; do not rewrite history someone has already reviewed.
+- **A messy worktree gets split, not squashed.** Group hunks by intent with `git add -p`, commit per group, then read `git log --stat` and check it tells the story of the change.
+
+If the operator wants a single commit, squash at merge time and keep the reason in the commit body.
+
 ### Step 1: Verify Tests
 
 **Before presenting options, verify tests pass:**

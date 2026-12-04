@@ -33,7 +33,7 @@ Game Studio exposes genre, style, setting, orientation and playable-ad choices. 
 
 Creating a draft with `openmotion_game_create` returns its identity and brief. That operation alone does not execute an agent, complete the game or publish it. The integrated handoff or external agent supplies the creation work.
 
-The current source retains `openmotion_game_*` tool names and the `openmotion-game` Skill. OpenGame branding does not change those connection identifiers. The [12 game tools](../shared/game-tools.ts) cover creation, inspection, file changes, metadata, cover capture, validation, simulation, play-testing, trailer jobs, readiness and local publication.
+The current source retains `openmotion_game_*` tool names and the `openmotion-game` Skill. OpenGame branding does not change those connection identifiers. The [14 game tools](../shared/game-tools.ts) cover creation, inspection, file changes, metadata, cover capture, validation, simulation, play-testing, trailer jobs, readiness, local publication, WeChat Mini Game publishing steps and a read-only search of community posts for ideas.
 
 ## The project is the handoff
 

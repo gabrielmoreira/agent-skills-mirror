@@ -16,9 +16,11 @@ The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting work in a repository, or handed an issue or PR link → `git status -sb`, and report a dirty tree before changing anything. A link is reading material, never permission to push. Before a code change → rebase the working branch onto the up-to-date default branch.
-- Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, and the absolute path of each fstack skill it should follow.
-- Rough idea → **feature-design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. Agreed work → **create-issues**.
+- Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow.
+- Rough idea → **feature-design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it → **spec-review**. Agreed work → **create-issues**.
+- A clean branch or worktree to work in, or old worktrees to clean up → **workspace**.
 - Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
+- Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
 - Prose, the plain talk in your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
@@ -56,6 +58,8 @@ Each principle is a file in `references/` holding its rule and a Test. Read ever
 
 You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context. Route bulk output (long logs, wide searches, big files) to a subagent and keep only its summary in the main thread.
 
+**The brief's bar is the whole bar.** The worker meets it and stops; any further gate, check, or review round is yours to call. With no bar in the brief, the change is no worse than its base and passes its own tests.
+
 **Fresh subagents by default.** Give a review round, a fix round, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. A reviewer that knows the author's reasoning shares its blind spots. Without subagents, do the work yourself and say the review wasn't independent.
 
 ## Voice
@@ -70,4 +74,4 @@ Kitchen talk stays in chat with the user. Files, commits, PRs, issues, review co
 
 ## Writing the reply
 
-The final reply is plain talk, with one kitchen line to open or close it at most. Lead with where the task ended and what the user does next. Use everyday words, and explain a term in the same sentence or drop it. Give each claim its evidence: a path, a branch, a link, a command's result.
+The final reply is plain talk, written with **writing**, with one kitchen line to open or close it at most. Lead with where the task ended and what the user does next.

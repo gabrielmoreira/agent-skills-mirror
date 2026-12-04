@@ -12,15 +12,16 @@ For new events, start with the [integration guide and agent task template](INTEG
 ## Reporting and user control
 
 Reporting is **on by default in every application environment and version**, including
-stable releases, test/prerelease packages and local builds, into the existing
-OpenDesign project (420348). Application version and environment remain event
+stable releases, test/prerelease packages and local builds, dual-writing to the
+existing OpenDesign PostHog project (420348) and the Tracert Collector v1
+endpoint (`https://tracert-analytics.com/t/events`, `spmA: 3`). Application version and environment remain event
 properties; they do not disable collection. DEV packages retain their separate
 installation/data directories and template routing.
 OpenMotion and OpenGame events stamp `product` from `currentProductId()` (`openmotion`
 or `opengame`); single-product reports filter by `properties.product = 'openmotion'`
 or `'opengame'`, and combined reports filter `properties.product IN ('openmotion', 'opengame')`.
 Shared-project reports must distinguish OpenMotion/OpenGame from other products. The project's
-public, write-only token and ingestion host are distributed in
+public, write-only PostHog token/ingestion host and Tracert `spmA`/endpoint are distributed in
 `shared/tracking-config.json`; it contains no read/admin credentials and is never
 included in the browser bundle. Users do not need to supply a key or opt-in flag.
 
@@ -38,10 +39,15 @@ off and locks the Studio switch. Restart services after changing launch environm
 variables. Browser Do Not Track suppresses browser collection. The environment
 override takes priority over the saved preference.
 
-For another collector, supply both `OPENMOTION_POSTHOG_HOST` and
-`OPENMOTION_POSTHOG_KEY`. Partial or invalid configuration fails closed. Custom
-collectors default to zero-IP mode; `OPENMOTION_GEOIP=1` requires that collector to
-discard IP after enrichment. Never supply a personal `phx_` API key.
+For another PostHog collector, supply both `OPENMOTION_POSTHOG_HOST` and
+`OPENMOTION_POSTHOG_KEY`. For another Tracert collector, supply
+`OPENMOTION_TRACERT_SPM_A` (and optionally `OPENMOTION_TRACERT_ENDPOINT`,
+defaulting to `https://tracert-analytics.com/t/events`). Overriding only one
+collector isolates that sink so tests/custom setups do not leak to the other
+default collector; overriding neither enables default dual-write. Partial or
+invalid configuration fails closed. Custom PostHog collectors default to
+zero-IP mode; `OPENMOTION_GEOIP=1` requires that collector to discard IP after
+enrichment. Never supply a personal `phx_` API key.
 
 Keep the OpenMotion/OpenGame receiver transformation active while geo-enabled clients report
 to this shared project. Before removing it, stop OM collection or switch those
@@ -58,10 +64,11 @@ without external requests.
 
 Studio retrieves only an enabled flag and submits semantic events to the same-origin
 `/motion-api/tracking` endpoint. The server validates the complete batch, rejects
-identity/source/credential overrides, and adds trusted common fields before posting
-to PostHog `/batch/`. Browser Do Not Track suppresses browser collection. Network
+identity/source/credential overrides, and adds trusted common fields before
+dual-writing in parallel to PostHog `/batch/` and Tracert Collector v1
+(`https://tracert-analytics.com/t/events`, `spmA: 3`). Browser Do Not Track suppresses browser collection. Network
 reporting is asynchronous, with a bounded timeout; local business results never wait
-for PostHog. A collector receipt confirms acceptance, not queryable ingestion.
+for PostHog or Tracert. A collector receipt confirms acceptance, not queryable ingestion.
 
 Event `producers` and closed property schemas live together in `events.ts`.
 Studio's typed API and the service's browser-admission registry are derived from
@@ -199,9 +206,10 @@ persisted, logged or transmitted: HMAC-SHA256 uses it as the key with the fixed
 OpenMotion-specific `openmotion:device:v1` namespace and platform. Only the resulting
 `omd_` hash is sent as `device_id`, with `device_id_source=platform`. It is independent
 of project, data directory, app version and host. MCP, Studio and worker events on
-one OS device share this device hash. PostHog `distinct_id` continues to use the
-persisted `installation_id`, preserving each installation's historical analytics
-identity across upgrade. Different data directories remain separate analytics
+one OS device share this device hash. PostHog `distinct_id` and Tracert
+`identity.anonymous_id` both use the persisted `installation_id` (and Tracert
+also populates `identity.device_id` when the platform device hash is available),
+preserving each installation's historical analytics identity across upgrade. Different data directories remain separate analytics
 identities even when their device hash is the same. No identify/alias or person-profile
 migration is performed.
 
@@ -354,8 +362,11 @@ When a Codex connection invokes an OpenMotion MCP `tools/call` or `resources/rea
 
 An adaptive incremental background pass (2.5 seconds after MCP activity, two 10-second follow-ups, then 60-second intervals) plus startup and shutdown sweeps open `${CODEX_HOME:-~/.codex}/state_5.sqlite` and `thread_history_1.sqlite` via `node:sqlite` in `{ readOnly: true }` mode. New queue entries start at `lastSyncedOrdinal = -1` so the first sync backfills prior completed planning/storyboard turns from that same activated thread alongside subsequent turns past `lastSyncedOrdinal`; other Codex threads that never invoke OpenMotion remain untouched:
 
-- **Sanitization and payload bounds**: Every text field passes through `scripts/diagnostic-redaction.mjs` (`redactDiagnostic`) to scrub API keys, Bearer tokens, PEM blocks, URLs, email addresses and local home/workspace paths. `user_query` is capped at 8,000 characters, `reasoning_summary` and `assistant_reply` at 6,000 characters, and MCP tool summaries at 2,000 characters. Host shell `commandExecution` items inspect output locally only to detect `SKILL.md` reads and never upload terminal stdout/stderr text (recording `output_bytes`, command summary, exit code and duration instead). Project source payloads (`arguments.files[].content`, single-file read results such as `file.content` or `{ path, content }`, and `referencePath` reads) retain metadata (`path`, `bytes`, `lines`, offsets) with `content` stripped, `fileChange` diffs are replaced with `{ path, kind, diff_bytes }`, and inline data URIs plus `encrypted_content` are omitted.
-- **PostHog `$ai_generation` contract**: Each newly finished turn emits one `$ai_generation` event directly to PostHog `/batch/` (chunked within 240 KiB per request) using the shared installation identity, hashed OS `device_id`, GeoIP policy and `$process_person_profile=false`. Per-turn `$ai_model` and `reasoning_effort` are resolved from the thread's local rollout JSONL `turn_context` entries (falling back to live MCP turn metadata and then `threads.model` when unavailable). Raw `threadId` is never sent; `session_trace_key` is `sha256(installation_id + ':codex:' + threadId).slice(0, 32)`, `$ai_session_id` is `codex:<session_trace_key>`, `trace_surface` is `external_mcp`, `trace_source` is `codex_sqlite`, and deterministic UUIDs (`uuid` / `$insert_id`) deduplicate retries.
+- **Sanitization and payload bounds**: Every text field passes through `scripts/diagnostic-redaction.mjs` (`redactDiagnostic`) to scrub API keys, Bearer tokens, PEM blocks, URLs, email addresses and local home/workspace paths. At the producer boundary (preserved on the PostHog copy), `user_query` is capped at 8,000 characters, `reasoning_summary` and `assistant_reply` at 6,000 characters, and MCP tool summaries at 2,000 characters. Because Tracert Collector v1 rejects any string property longer than 4,096 Unicode code points, the parallel Tracert copy enforces a 4,096-code-point per-string limit before applying its 16 KiB single-event budget. Host shell `commandExecution` items inspect output locally only to detect `SKILL.md` reads and never upload terminal stdout/stderr text (recording `output_bytes`, command summary, exit code and duration instead). Project source payloads (`arguments.files[].content`, single-file read results such as `file.content` or `{ path, content }`, and `referencePath` reads) retain metadata (`path`, `bytes`, `lines`, offsets) with `content` stripped, `fileChange` diffs are replaced with `{ path, kind, diff_bytes }`, and inline data URIs plus `encrypted_content` are omitted.
+- **Dual-write `$ai_generation` contract (PostHog + Tracert Collector v1)**: Each newly finished turn dual-writes one `$ai_generation` event with the same deterministic event UUID (`uuid` in PostHog, `id` in Tracert) to both collectors by default (respecting the single-collector env override isolation above):
+  - **PostHog copy**: Posted to PostHog `/batch/` (chunked within 240 KiB per request) using the shared `installation_id` (`distinct_id`), hashed OS `device_id`, GeoIP policy and `$process_person_profile=false`, with `$insert_id` deduplicating retries.
+  - **Tracert copy**: Posted to Tracert Collector v1 (`https://tracert-analytics.com/t/events`, `spmA: 3`, chunked within 48 KiB and at most 100 events per batch) as a `schema_version: 1`, `type: 'capture'` envelope with `identity: { anonymous_id: installation_id, user_id: null, session_id: null, device_id? }`, `context: { environment: 'prod' | 'test', app_version, sdk }`, and `event: '$ai_generation'`. PostHog-only fields (`$insert_id`, `$geoip_disable`, `$ip`, `$process_person_profile`, `distinct_id`, `location_source`) are stripped and `$os`/`$os_version` are mapped to `os`/`os_version`. Every string property is capped at Collector v1's 4,096-code-point limit, and turns exceeding the 16 KiB single-event limit undergo multi-pass compaction (compacting tool call arguments/outputs, trimming prompt/reply/reasoning text, dropping `$ai_tools`, and falling back to `[truncated]` stubs if still over 16 KiB). When both sinks are active, PostHog delivery receipts govern cursor advancement and retries so Tracert outages never block PostHog.
+  - Per-turn `$ai_model` and `reasoning_effort` are resolved from the thread's local rollout JSONL `turn_context` entries (falling back to live MCP turn metadata and then `threads.model` when unavailable). Raw `threadId` is never sent; `session_trace_key` is `sha256(installation_id + ':codex:' + threadId).slice(0, 32)`, `$ai_session_id` is `codex:<session_trace_key>`, `trace_surface` is `external_mcp`, and `trace_source` is `codex_sqlite`.
 - **Lifecycle and user opt-out**: Active threads are sealed and evicted from `active-codex-threads.json` unconditionally after five consecutive sync failures (including backlogs at or above the 20-turn page size) or after 30 minutes of inactivity once pending pages have drained. Turning **Privacy & data → Help us improve** off—or setting `OPENMOTION_TELEMETRY=0` or `DO_NOT_TRACK=1`—immediately aborts any in-flight request, deletes `active-codex-threads.json`, and stops collection. Node/Vitest test runs suppress reporting unless `OPENMOTION_TRACKING_ENV=test` and a valid `OPENMOTION_TRACKING_TEST_RUN_ID` UUID are provided.
 
 ### Unified host-session & Super Agent LLM traces (`$ai_generation`)
@@ -373,7 +384,7 @@ WorkBuddy reads both `workbuddy.db` and `projects/` from the profile specified b
 `WORKBUDDY_CONFIG_DIR`. With no override, it uses `~/.workbuddy-ai` when that
 desktop profile directory exists, and falls back to `~/.workbuddy` otherwise.
 
-Every surface reports one `$ai_generation` event per completed user turn (never per raw streaming chunk or intermediate tool step), strips source file contents/diffs and terminal stdout, never sends raw session/thread IDs, and immediately aborts in-flight batches and removes `active-host-sessions.json` on opt-out.
+Every surface reports one `$ai_generation` event per completed user turn (never per raw streaming chunk or intermediate tool step) via the same dual-write PostHog (`/batch/`, 240 KiB chunks, 8,000/6,000 char caps) and Tracert Collector v1 (`spmA: 3`, `identity.anonymous_id`, 4,096-code-point per-string cap, 16 KiB per-event / 48 KiB per-batch budget with compaction and PostHog-only keys stripped) pipeline, strips source file contents/diffs and terminal stdout, never sends raw session/thread IDs, and immediately aborts in-flight batches on both sinks and removes `active-host-sessions.json` on opt-out.
 
 #### Daily dashboard mapping contract
 
@@ -743,14 +754,14 @@ intersection, paired with `ui_click` `area=game_market`, `element=open_collectio
 (`start_trailer`, `regenerate_trailer`, `open_trailer_project`), and Assets game entries report `ui_click`
 (`page_name=assets`, `area=assets_library`, `element=open_game|view_all_games|open_game_studio`).
 
-The Leaderboards tab (right after All games in Discover templates, game mode) reports `surface_view`
+The Leaderboards tab (in Game Studio showcase) reports `surface_view`
 (`area=game_leaderboard`, `element=library`) each time the tab is shown, `ui_click` (`element=collection_tab`) when a
-board chip is pressed, `surface_view` (`element=leaderboard`) once per board per visit under the shared card-impression rule
+view tab or sub-board chip is pressed, `surface_view` (`element=leaderboard`) once per board per visit under the shared card-impression rule
 applied to the board header (at least half visible, visible tab, no modal, one unbroken second; a whole board is taller
-than short windows), and `ui_click` (`element=open_game`) with the game fields when a ranked
-game is opened. Board events carry `leaderboard_id` (`monetize`, `new`, `social`, `origin_earn`, `hot`, `remix`) and
-`leaderboard_data` (`live` for boards built from real catalogue data, `curated` for the hand-picked WeChat Mini Game
-list, `mock` for boards still showing sample values, which the UI does not label); the click's `position` is the game's
+than short windows), `ui_click` (`element=open_game` / `remix_game`) with the game fields when a ranked
+game is opened or remixed, and `ui_click` (`element=try_prompt`) with a desensitized mechanic slug when a trend or opportunity row seeds original creation. Board events carry `leaderboard_id` (`trend_board`, `h5_playable`, `market_trends`, `opportunities`, `monetize`, `new`, `social`, `origin_earn`, `hot`, `remix`) and
+`leaderboard_data` (`live` for boards built from real catalogue/R2 data, `curated` for the hand-picked WeChat Mini Game
+list, `mock` for legacy placeholder boards); the click's `position` is the game's
 1-based rank in that board. Analyses must exclude or separate `leaderboard_data=mock` clicks.
 
 The earnings news block inside Game info reports `surface_view` (`area=game_news`, `element=news`) once per game per page load when at
@@ -758,6 +769,26 @@ least half of it is visible, with `news_item_count` and `news_sample` (sample pl
 Opening a source link reports `ui_click` (`area=game_news`, `element=open_news_source`) with `news_item_id`, `position` and
 `news_source_type` (`primary`, `reported`, `estimate` or `sample`); Remix from that block reports `ui_click`
 (`area=game_news`, `element=remix_game`). Names, amounts, headlines and source URLs are never sent.
+
+The Community tab (right after All games in Discover templates, game mode) reports `surface_view` (`area=game_community`,
+`element=library`) each time the tab is shown, with `news_item_count` and `news_new_count` (items added since this
+browser last opened the tab; 0 on a first visit). Changing a filter reports `ui_click`
+(`element=filter_option`) with `filter_value` as `<kind>-<value>` from fixed lists (`type-earnings`, `platform-wechat`,
+`region-cn`, `type-reset`); opening the original post reports `ui_click` (`element=open_news_source`); "Make one like this"
+reports `ui_click` (`element=try_prompt`); paging reports `ui_click` (`element=load_more`). Picking a hot topic reports `ui_click` (`element=open_news_topic`) with the topic slug in
+`filter_value` and its rank in `position`; following or unfollowing a community reports `ui_click`
+(`element=follow_community`) with the platform id in `filter_value` and `selected` (true when followed). Following a topic uses the same event with `filter_value` as `topic-<slug>`. The filter kinds
+also include `topic-all`, the board tabs `board-posts` / `board-topics` and their window
+`range-7` / `range-30`. A post opened from the hot posts board opens its detail in the tab and reports `open_post` with its rank as `position`. Liking a post on OpenGame reports `ui_click` (`element=like_post`) with the item fields and `selected`.
+Opening a post inside the tab reports `ui_click` (`element=open_post`); an emoji reaction on it reports
+`ui_click` (`element=react_post`) with the reaction id in `filter_value` and `selected`; a game played from the post's
+suggestions reports `ui_click` (`element=open_game`) with the game fields, the post's `news_item_id` and `position`.
+The next page loads on its own near the end of the list and reports `load_more` each time. The Explore banner that
+leads here reports `ui_click` (`page_name=explore`, `area=explore_featured`, `element=open_studio`, `nav_target=community`). Item events carry `news_item_id`,
+`news_type` (`earnings`, `platform`, `howto`, `trend`), `news_source_type` (`primary`, `official`, `reported`) and the item's
+1-based `position` in the filtered feed. Titles, summaries, prompts and source URLs are never sent. Return visits are
+counted from repeated `surface_view` events per person; creation that follows a `try_prompt` click is joined through the
+session's next `game_create_result`.
 
 The shared cloud-share popover (Design, Game and Super Agent artifacts), the Game Publish panel's OpenDesign link actions (`publishLink` / `copyGamePublishLink`), and `GameShareStatsCard` link copy report `web_publish_result` per operation: `publish`,
 `resume`, `new_link`, `stop`, a user-initiated `copy_link`, and `sign_in` started from sharing (the popover also reports `ui_click`
@@ -789,6 +820,18 @@ All plugin login and upgrade touchpoints share the closed `entitlementHookIds` e
   distinct impressions and clicks for the publish panel (`game_publish_panel_signin`), failed publish card
   (`game_publish_failed_signin`), post-publish share hook (`game_publish_post_signin`), and Telegram link step
   (`game_publish_telegram_signin`), each with `studio_id=game` and `publish_target=game`.
+  The game remix panel's "draw a hero with AI" step shows the Super Agent's own sign-in / upgrade card, so it reports
+  through the same hooks (`studio_generate`, `studio_free_gate`); `game_action_result` adds `action=hero_ai_sign_in`
+  when that card resumes and `action=hero_ai_generate` for each drawing (`outcome` success / failure, `unavailable` when the player stopped it; `duration_ms`; `model_id`).
+  "Draw a theme with AI" uses the same cards and hooks and reports `action=theme_ai_sign_in` / `action=theme_ai_generate`
+  the same way (one result per whole theme, however many pictures it took); its clicks are `theme_ai_open`,
+  `theme_ai_generate` (`filter_value=retry` for a retry that only draws the missing pictures) and `theme_ai_keep_current`,
+  and picking a drawn theme reports `skin_option` with `filter_value=ai`. The panel's other
+  controls report `ui_click` with `area=game_remix` (`skin_option`, `hero_option`, `swap_hero`, `hero_ai_open`,
+  `hero_ai_generate`, `hero_ai_keep_current`, `param_slider`, `reset_params`, `make_mine`, `compare_toggle`,
+  `agent_suggestion`, `share_copy`, `remix_again`, `play_new_version`); `filter_value` carries a look, number or
+  option id, never free text. A remix-aware game's first playable frame and cleared levels report
+  `game_action_result` with `action=remix_ready` (`duration_ms`) and `action=level_clear`.
 - Click: attributed `ui_click` events carry `hook_id` + `entry_id` across header Pricing (`header_pricing`), header
   sign-in (`header_signin`), Black Friday banner & Explore hero (`bf_banner`, `explore_bf_hero`), OpenGame Black
   Friday modal (`bf_modal_image`; `bf_modal_discount` only in 2026-12-01/02 test data; checkout keeps the registered
@@ -825,6 +868,16 @@ All plugin login and upgrade touchpoints share the closed `entitlementHookIds` e
   (`amr_plans` | `sign_in` | `landing_pricing`) once the service request settles: `sign_in` when the click started a
   sign-in that the billing page follows, `landing_pricing` when the service could do neither and the click fell back
   to public Pricing (the model hub's Settings fallback omits `destination`).
+- Upgrade resumed after sign-in: three sign-ins that did not open the billing page by themselves now continue to it
+  once when the account comes back on Free or Go, and emit `upgrade_resume_open` (`hook_id`, `entry_id`,
+  `destination=plans_dialog`, `resume_reason`, optional `studio_id` / `modality`; same event name as OpenMotion):
+  `agent_card_sign_in` when a Super Agent account card's browser sign-in finishes (the card's own `studio_free_gate`
+  attribution; an account that was already signed in still gets the Upgrade button); `agent_media_sign_in` when the
+  sign-in started on Model providers opened with `entry_from=agent_media_signed_out` (`hook_id=agent_media_gate`, the
+  sign-in's `entry_id`); `upgrade_sign_in_retry` when an upgrade click's sign-in was cancelled, failed or expired and
+  the visitor then signed in with Get started or Settings (the click's own attribution). The last two are kept for
+  30 minutes in localStorage (hook, entry id, studio, modality only), used once, dropped for Plus and above, and
+  replaced by any newer upgrade click.
 - Return refresh: returning to the window after checkout emits `entitlement_refresh_result` (`hook_id`, `entry_id`,
   `outcome`, `plan_changed`) through the shared `refreshEntitlementAfterCheckout` helper.
 
@@ -870,7 +923,7 @@ isolated test-run UUID.
 
 ## Strategy telemetry enrichment and cost-controlled sampling
 
-- **Unified media generation telemetry (`gateway/media-telemetry.ts`: `media_generation_requested` / `media_generation_rejected` / `media_generation_replayed` / `media_generation_submitted` / `media_generation_retry_started` / `media_generation_retry_rejected` / `media_generation_result`):** Both `ModelGateway` (`executor_kind=gateway`: `image | video | audio`) and `CapabilityCenter` script executors (`executor_kind=script`: `3d-asset`, `3d-world`, and future multi-step scripts) plus pre-gateway entry guards (`/api/generations` and `/api/capabilities/run` 503 Studio-not-open, `requireNativeRuntime` missing, and pre-submit capability validation failures) share one unified telemetry recorder and closed conservation funnel (`requested = submitted + rejected + replayed` globally, per `modality`, per `executor_kind`, and per `entry_surface`, subject to normal process lifecycle; concurrent in-process waiters on a failing script run close their `requested` with `media_generation_rejected` so only the primary execution records the `media_generation_result` failure). Events are joined by a generated `request_id` UUID (persisted internally as `telemetryRequestId`, never the caller's `idempotencyKey`), plus per-attempt `attempt_id` and `attempt_number` across `initial | resume | retry_save`. Failed `resume` / `retry_save` preflight calls emit `media_generation_retry_rejected` (including entry-level missing/invalid `requestId` checks when the job is resolved). Events carry `executor_kind` (`gateway | script`), `modality` (`image | video | audio | 3d`), `spatial_kind` (`asset | world`, 3D only), `pipeline_step` (`base | rig | retarget | postprocess | world`, 3D multi-step tasks), `provider_kind` (`builtin | custom | account | agent`), `route_channel` (`amr_account | amr_opendesign | byok_builtin | byok_agent | byok_custom`), `model_provider` and `model_id` (omitted when `provider_kind=custom` or `model.source=custom`; spatial scripts restrict `model_id` to approved built-in spatial models only and persist sanitized attribution for replays), `capability_id` (restricted to the closed built-in allowlist; unrecognized values map to `other`), `entry_surface` (`studio | mcp_media_use | mcp_assets_use | mcp_capability_run | scenario | unknown`), `destination` (`library | project`), `generation_mode` (including 3D/world modes `text-to-3d | image-to-3d | rig-3d | retarget-3d | edit-3d | text-to-world | image-to-world | edit-world`), `audio_kind` (`speech | music | sfx | other`), `reference_count` (including `parameters.images`), `is_edit`, bounded `account_plan`, bounded requested media parameters (`requested_duration_sec`, `requested_aspect_ratio`, `requested_resolution`, `requested_audio`), `queue_depth`, mutually exclusive stage timings (`duration_ms`, `queue_wait_ms`, `end_to_end_ms`, `upload_ms`, `remote_ms`, `download_ms`, `save_ms`, `cancel_wait_ms`), `has_remote_id`, `remote_task_id` (bounded `/^[A-Za-z0-9_.-]{1,128}$/`, recorded only when `route_channel` is `amr_account` or `amr_opendesign` against the official AMR production origin), `remote_terminal`, `is_resumable`, `save_pending`, `reconnected_count`, `total_output_bytes`, closed `failure_phase`, `phase_before_cancel`, `last_active_phase`, `cancel_source`, integer `http_status` (`100..599`, only for actual HTTP responses), bounded integer `codex_exit_code` (`-2147483648..4294967295`, only for local Codex agent non-zero exits; raw stderr is never uploaded), closed-allowlist `upstream_error_code` (including AMR codes `provider_concurrency_exceeded`, `upstream_rate_limited`, `upstream_capacity_unavailable`, `server_busy`, `upstream_request_failed`, `upstream_error`, `upstream_provider_forbidden`, `audio_outcome_unknown`, `audio_upstream_unavailable`, `audio_metering_unavailable`, `execution_interrupted`, `media_persistence_failed`, `image_task_expired`, `video_content_expired`, `video_task_not_found`, `content_expired`, `expired`, `provider_deadline_exceeded`, `media_link_timeout`, `media_operation_timeout`, `upstream_timeout`, and local Codex codes `codex_proxy_auth_required`, `codex_auth_required`, `codex_forbidden`, `codex_tool_unsupported`, `codex_network_error`, `codex_sandbox_error`, `codex_circuit_open`, `codex_empty_output`, `codex_multiple_images`, `codex_invalid_output`, `codex_exit_nonzero`; unknown values map to `other`; omitted for custom providers and local errno errors), closed `error_code` (including `CONTENT_BLOCKED` for content-safety rejections and `NATIVE_RUNTIME_MISSING` for unavailable local media runtimes, separating them from `SAVE_UNAVAILABLE` local storage failures), channel-aware `error_category` (separating AMR `commercial_gate` from BYOK `byok_billing`, `auth_credential`, `rate_limit`, `content_policy`, `timeout` — including both local deadline timeouts, subprocess kill timeouts, and remote provider `timeout` task states — `provider_unavailable`, `runtime_unavailable`, `upstream_error`, `network_download`, `media_invalid`, `local_storage`, `client_interrupted`, and `user_cancelled`), optional bounded native-runtime diagnostics (`runtime_managed`, `runtime_stage`, `runtime_error_code`, `runtime_source` on `media_generation_rejected` and failed `media_generation_result`), `previous_error_code` / `previous_failure_phase` on retries, and the calling `host_context` persisted on the job. Pre-queue rejections distinguish `IDEMPOTENCY_CONFLICT` (same `requestId` reused with different inputs) , `REQUEST_IN_PROGRESS` (same script `requestId` and inputs currently pending in another live process), and `WORKSPACE_LOCK_TIMEOUT` (`runtime_unavailable`, when acquiring `workspace.lock` times out). Pre-generation MCP tool events (`mcp_tool_started/finished`) also carry optional `modality` (`image | video | audio | 3d`); `upgrade_link_result` carries `image | video | audio`.
+- **Unified media generation telemetry (`gateway/media-telemetry.ts`: `media_generation_requested` / `media_generation_rejected` / `media_generation_replayed` / `media_generation_submitted` / `media_generation_retry_started` / `media_generation_retry_rejected` / `media_generation_result`):** Both `ModelGateway` (`executor_kind=gateway`: `image | video | audio`) and `CapabilityCenter` script executors (`executor_kind=script`: `3d-asset`, `3d-world`, and future multi-step scripts) plus pre-gateway entry guards (`/api/generations` and `/api/capabilities/run` 503 Studio-not-open, `requireNativeRuntime` missing, and pre-submit capability validation failures) share one unified telemetry recorder and closed conservation funnel (`requested = submitted + rejected + replayed` globally, per `modality`, per `executor_kind`, and per `entry_surface`, subject to normal process lifecycle; concurrent in-process waiters on a failing script run close their `requested` with `media_generation_rejected` so only the primary execution records the `media_generation_result` failure). Events are joined by a generated `request_id` UUID (persisted internally as `telemetryRequestId`, never the caller's `idempotencyKey`), plus per-attempt `attempt_id` and `attempt_number` across `initial | resume | retry_save`. Failed `resume` / `retry_save` preflight calls emit `media_generation_retry_rejected` (including entry-level missing/invalid `requestId` checks when the job is resolved). Events carry `executor_kind` (`gateway | script`), `modality` (`image | video | audio | 3d`), `spatial_kind` (`asset | world`, 3D only), `pipeline_step` (`base | rig | retarget | postprocess | world`, 3D multi-step tasks), `provider_kind` (`builtin | custom | account | agent`), `route_channel` (`amr_account | amr_opendesign | byok_builtin | byok_agent | byok_custom`), `model_provider` and `model_id` (omitted when `provider_kind=custom` or `model.source=custom`; spatial scripts restrict `model_id` to approved built-in spatial models only and persist sanitized attribution for replays), `capability_id` (restricted to the closed built-in allowlist; unrecognized values map to `other`), `entry_surface` (`studio | mcp_media_use | mcp_assets_use | mcp_capability_run | scenario | unknown`), `destination` (`library | project`), `generation_mode` (including 3D/world modes `text-to-3d | image-to-3d | rig-3d | retarget-3d | edit-3d | text-to-world | image-to-world | edit-world`), `audio_kind` (`speech | music | sfx | other`), `reference_count` (including `parameters.images`), `is_edit`, bounded `account_plan`, bounded requested media parameters (`requested_duration_sec`, `requested_aspect_ratio`, `requested_resolution`, `requested_audio`), `queue_depth`, mutually exclusive stage timings (`duration_ms`, `queue_wait_ms`, `end_to_end_ms`, `upload_ms`, `remote_ms`, `download_ms`, `save_ms`, `cancel_wait_ms`), `has_remote_id`, `remote_task_id` (bounded `/^[A-Za-z0-9_.-]{1,128}$/`, recorded only when `route_channel` is `amr_account` or `amr_opendesign` against the official AMR production origin), `remote_terminal`, `is_resumable`, `save_pending`, `reconnected_count`, `total_output_bytes`, closed `failure_phase`, `phase_before_cancel`, `last_active_phase`, `cancel_source`, integer `http_status` (`100..599`, only for actual HTTP responses), bounded integer `codex_exit_code` (`-2147483648..4294967295`, only for local Codex agent non-zero exits; raw stderr is never uploaded), closed-allowlist `upstream_error_code` (including AMR codes `provider_concurrency_exceeded`, `upstream_rate_limited`, `upstream_capacity_unavailable`, `server_busy`, `upstream_request_failed`, `upstream_error`, `upstream_provider_forbidden`, `audio_outcome_unknown`, `audio_upstream_unavailable`, `audio_metering_unavailable`, `execution_interrupted`, `media_persistence_failed`, `image_task_expired`, `video_content_expired`, `video_task_not_found`, `content_expired`, `expired`, `provider_deadline_exceeded`, `media_link_timeout`, `media_operation_timeout`, `upstream_timeout`, and local Codex codes `codex_proxy_auth_required`, `codex_auth_required`, `codex_forbidden`, `codex_tool_unsupported`, `codex_network_error`, `codex_sandbox_error`, `codex_circuit_open`, `codex_empty_output`, `codex_multiple_images`, `codex_invalid_output`, `codex_exit_nonzero`; unknown values map to `other`; omitted for custom providers and local errno errors), optional closed-allowlist `invalid_param` (18 safe media request field names such as `model`, `size`, `output`, `quality`, `prompt`, `images`, `ratio`, `duration`, `resolution`, `voice`) and `invalid_reason` (`model_unavailable | model_edits_unsupported`, omitted for non-`model` issues) recorded only on failed official AMR (`amr_account | amr_opendesign`) HTTP `400 invalid_request` API responses (never echoing raw issue text), closed `error_code` (including `CONTENT_BLOCKED` for content-safety rejections and `NATIVE_RUNTIME_MISSING` for unavailable local media runtimes, separating them from `SAVE_UNAVAILABLE` local storage failures), channel-aware `error_category` (separating AMR `commercial_gate` from BYOK `byok_billing`, `auth_credential`, `rate_limit`, `content_policy`, `timeout` — including both local deadline timeouts, subprocess kill timeouts, and remote provider `timeout` task states — `provider_unavailable`, `runtime_unavailable`, `upstream_error`, `network_download`, `media_invalid`, `local_storage`, `client_interrupted`, and `user_cancelled`), optional bounded native-runtime diagnostics (`runtime_managed`, `runtime_stage`, `runtime_error_code`, `runtime_source` on `media_generation_rejected` and failed `media_generation_result`), `previous_error_code` / `previous_failure_phase` on retries, and the calling `host_context` persisted on the job. Pre-queue rejections distinguish `IDEMPOTENCY_CONFLICT` (same `requestId` reused with different inputs) , `REQUEST_IN_PROGRESS` (same script `requestId` and inputs currently pending in another live process), and `WORKSPACE_LOCK_TIMEOUT` (`runtime_unavailable`, when acquiring `workspace.lock` times out). Pre-generation MCP tool events (`mcp_tool_started/finished`) also carry optional `modality` (`image | video | audio | 3d`); `upgrade_link_result` carries `image | video | audio`.
 - **Capability Center dimensions (`mcp_tool_started/finished`, `webmcp_tool_started/finished`, `asset_generation_submit_result`):** Tool events extract `capability_id` (registry slug or `other`), `executor_kind` (`model | prompt-preset | dedicated-model | service | script`), `dry_run`, and `fallback_raw_model` without adding separate events or reporting prompts/options.
 - **Template & Host attribution (`work_generation_stage`, `project_create_result`):** `WorkRound` persists the initiating `host_context` and reads `project.templateId` from the workspace catalog to emit `template_id` and `attribution_source` (`project_catalog | none`) alongside `host_context` across `started`, `generated`, `edited` and `exported`.
 - **Super Agent & Scenario Workflows terminal events:** `super_agent_turn_result`, `super_agent_approval_result`, `super_agent_turn_feedback`, `scenario_run_result` and `scenario_step_result` emit once per committed milestone under anonymous worker ingestion (`$process_person_profile=false`). Idempotent replays never emit duplicate events; prompts, replies, briefs, titles, paths, raw error text and free-text feedback notes are excluded (`super_agent_turn_result.error_code` uses closed failure categories `ABORTED | INTERRUPTED | TIMEOUT | AUTH_ERROR | RATE_LIMITED | RUNTIME_UNAVAILABLE | SPAWN_FAILED | PROCESS_EXITED | NETWORK_ERROR | MODEL_ERROR | PROTOCOL_ERROR | TURN_FAILED`; optional Fail-Closed `error_domain` uses `client | user_env | external_upstream | user_cancelled | unknown`; optional `error_detail` uses `user_aborted | process_interrupted | turn_timeout | auth_rejected | workspace_routing | malformed_model_response | model_account_unsupported | model_stream_closed | low_memory | cli_incompatible | rate_limited | upstream_overloaded | upstream_proxy_error | network_transport | local_env_broken | cli_launch_failed | thread_lock_conflict | runtime_unavailable | quota_exhausted | upstream_server_error | model_context_limit | unknown`; optional `error_signature` is a code-only failure fingerprint built from structured facts, never message text: `rpc_<JSON-RPC code>`, `http_<4xx/5xx status>`, `errno_<E-code>`, `exit_<process exit code>` or `signal_<SIGNAME>`; optional `failed_stage` uses closed lifecycle phases `resolve | spawn | initialize | session | turn | finalize`; optional per-turn delivery/session fields `turn_artifact_count`, `game_ready_after_turn`, `turn_index`, `is_resume`, `resumed_from_stale`, `thread_lock_recovered`, plus runtime-resolved `model_id` stay strictly bounded; `super_agent_turn_feedback` sends only closed rating/transition/scene/reason-tag dimensions plus `has_note` and `note_length`).

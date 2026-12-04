@@ -26,10 +26,22 @@ The home page's **New artifact** offers every built-in type, in two groups. **St
 Slides, Design System) makes the artifact with its type's starting files and opens it in its editor, so you can write
 it yourself; on a Design System's welcome page, **Start by hand** goes to its sections to add colors, type and
 spacing. **Make with an agent** (Design, Data, Motion, Page) makes the artifact for an agent to build, because
-building these by hand is not there yet: Design, Data and Motion open empty, with the prompt to hand them to an agent.
-Write what it should be in **What should it be?** above that prompt (its subject, content, audience, brand): it goes
-before the prompt you copy or send, so the agent has something to build. With nothing written and nothing in the
-title, the agent asks you what it should be first.
+building these by hand is not there yet: Design, Data and Motion open empty, on a page that hands them to an agent.
+Write what it should be in **What should it be?** (its subject, content, audience, brand), then pick who builds it
+under **Hand it to an agent** and click **Hand over**: a session that is online now in one of your agent apps, or a
+**New session** in an agent app that can start one: a connected app such as DeepSeek Harness, or Antigravity while it is running. For a new session, where the app lists its models, you also pick the model and its reasoning effort under the picker (an app lists an effort only when it has one): it starts on the app's default (**Default model**, which leaves the choice to the app, when the app names none), and your last choice for that app is kept for the next time. That session gets what you wrote and the artifact, the page
+says it has it, and the artifact shows there as soon as its first file is written. The Ask pane opens beside the page
+by itself (close it and it stays closed). While no session owns the artifact, its message box hands over too: the
+same picker is under it, **Hand over** takes the place of **Send**, and what you write there goes to the session you
+pick with the artifact (the Enter key does the same). That holds for a written artifact no session owns as well.
+The picker also lists, under **Recent sessions**, sessions you used lately in an app the daemon can wake through its
+own command line, such as your Antigravity conversations while Antigravity is running: one you pick there is sent a
+message to take the artifact over, and owns it once the app takes that message. Once
+a session has it, the pane is where you follow the agent and say more. Beside **Send** the same picker says who gets
+what you send: it starts on the artifact's current session, and you can pick another session or a new one instead,
+which moves the artifact there (useful when the session that had it is gone). With no session online, start one
+in an agent app and paste the prompt under the picker into it (**Copy**): what you wrote goes before it. With nothing
+written and nothing in the title, the agent asks you what it should be first.
 An empty artifact of a "start right away" type also shows **Start blank** in the Shell, which keeps the artifact's
 owner. Types made on this computer are listed after these, as before. Whatever you make on the home page belongs to
 no agent session until one takes it over.

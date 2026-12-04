@@ -78,6 +78,22 @@ Retrofitting forgetting onto years of records is a migration nobody does, so the
 
 No consolidation pass, no pruning job, no scheduled rewrite runs until it has been run once by hand against real history and shown to change a decision. If it changed nothing, scheduling it only makes noise.
 
+## Session and Rules-File Hygiene
+
+Memory is one of three stores, and the cheapest one to get wrong. Put each fact where it is cheapest to keep correct.
+
+- **Rules file (`AGENTS.md` or `CLAUDE.md`):** lasting rules only, short bullets under a heading, no duplicates, no procedure steps. A rule that needs examples is a skill.
+- **Skill:** a reusable procedure with steps and exit criteria, generic, no personal data. When the operator corrects how a job is done twice, it belongs here.
+- **Memory:** facts and preferences that survive across tasks: names, sites, decisions, constraints. Not procedures, not secrets, not a transcript.
+
+Session hygiene, in the order things usually go wrong:
+
+1. **Start clean.** Load the rules file, the current plan, and the task. Do not carry a previous task's reasoning into a new one; a stale assumption is worse than none.
+2. **Watch the budget.** Quality degrades before the window is full. At roughly two thirds of the context, either finish the slice and record the state, or start a fresh session with a written handoff.
+3. **Write the handoff before you compact.** Decisions taken, files touched, what is proven, what is open. A handoff that names evidence survives compaction; a summary of your reasoning does not.
+4. **Prune on a schedule.** Each pass removes what is settled, merges what repeats, and keeps what still changes a decision.
+5. **Never store a secret.** A key in a memory, a rules file, or a skill is a leak with a long life.
+
 ## MEMORY.md Rules for Forge Agents
 
 Every Forge agent keeps one MEMORY.md, and this skill owns its shape:

@@ -223,6 +223,18 @@ You MUST complete each phase before proceeding to the next.
 
    This is NOT a failed hypothesis - this is a wrong architecture.
 
+## Phase 5: Recovery After the Fix
+
+A fix that stops the error but leaves the mess behind is half a fix. Close the loop before calling it done.
+
+1. **Restore state.** If the bug wrote bad data, ran a partial migration, or left a lock, a queue, or a cache inconsistent, repair it with a written, reversible step, and record what was repaired.
+2. **Re-run the failure.** The original reproduction, the regression test, and one adjacent path you suspected. A fix that only passes the new test has not been proven against the old failure.
+3. **Check the blast radius.** Name every caller, job, or dataset that ran while the bug was live, and state for each whether it was affected.
+4. **Record the incident.** One durable note: symptom, root cause, the fix, the affected range, and the guard that stops it recurring. It exists so the next person skips the whole investigation.
+5. **Remove the scaffolding.** Debug prints, feature flags, temporary endpoints, and widened permissions added to reproduce the bug come out, or are listed as deliberate with a removal date.
+
+Stop condition: the failure cannot be reproduced, the regression test fails on the old code and passes on the new, and the affected range is written down.
+
 ## Red Flags - STOP and Follow Process
 
 If you catch yourself thinking:

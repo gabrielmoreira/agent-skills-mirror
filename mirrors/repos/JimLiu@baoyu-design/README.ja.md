@@ -78,8 +78,10 @@ DeepSeek Harness は、ビルド済みのパッケージを npm から直接イ�
 | [GitHub Copilot](plugins/copilot/README.md) CLI | 展開したルートをマーケットプレイスとして追加し、`open-artifact@open-artifact` をインストールします。 |
 | VS Code の [GitHub Copilot](plugins/copilot/README.md) | **Chat: Install Plugin from Source** を実行し、展開した `copilot/` フォルダーを選びます。 |
 | [Antigravity](plugins/antigravity/README.md) | `agy plugin install https://github.com/JimLiu/open-artifact-agy` を実行する（または展開した `antigravity/` フォルダーを `~/.gemini/config/plugins/open-artifact` にコピーする）してから、アプリを再起動します。 |
+| [Grok Build](plugins/grok/README.md) | `grok plugin install JimLiu/open-artifact-grok --trust` を実行し（または展開した `grok/` フォルダーを `grok plugin install` でインストールし）、新しい `grok` セッションを始めます。 |
 | [ZCode](plugins/zcode/README.md) | Plugin Marketplace で、展開した `zcode/` フォルダーをプラグインマーケットプレイスとして追加し、一覧から **Open Artifact** をインストールします。 |
-| [Orca](plugins/orca/README.md)（1.4.276 以降） | 各エージェント自身のプラグインと併用します。展開した `orca/` フォルダーを指定して `orca plugin install` を実行し、表示されるアクセス権を承認します。 |
+| [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | `devin plugins install --local "/path/to/open-artifact-plugins/devin"` を実行し、新しいセッションを始めます。 |
+| [Orca](plugins/orca/README.md)（1.4.276 以降） | 各エージェント自身のプラグインと併用します。`orca plugin install https://github.com/JimLiu/open-artifact-orca` を実行し、表示されるアクセス権を確認してから、出力された `--approve <fingerprint>` を付けてもう一度実行します。 |
 | [Web 版の ChatGPT](plugins/chatgpt/README.md) | 展開した `chatgpt/` フォルダーにあるビルド済みのコネクターを実行し、HTTPS で接続します。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifact) | Plugins で **Add plugin** を選び、npm パッケージとして `dsh-open-artifact` を入力します。CLI では、Web プロファイル向けに `dsh plugin --profile web add dsh-open-artifact` を実行します。 |
 | [Pi](plugins/pi/README.md) | `pi install npm:pi-open-artifact` を実行してから、Pi の新しいセッションを始めます。 |
@@ -116,8 +118,16 @@ DeepSeek Harness では、新しいバージョンが提供されたら、Open A
 
 ### 2. ほかのエージェント向けの skill として使う
 
-展開したプラグインバンドルから `codex/skills/open-artifact/` を、エージェントの skill ディレクトリにコピーします。これには
-デーモンが含まれており、エージェントはコマンドラインからデーモンを操作します。展開したバンドルのルートで、次を試せます。
+ビルド済みの skill を [Skills CLI](https://github.com/vercel-labs/skills) でインストールします。これにはデーモンが含まれており、
+エージェントはコマンドラインからデーモンを操作します。
+
+```bash
+npx skills add JimLiu/open-artifact-skills -g
+```
+
+`npx skills update` でアップグレードします。各リリースは [JimLiu/open-artifact-skills](https://github.com/JimLiu/open-artifact-skills)
+にコミットされ、`vX.Y.Z` タグが付きます。Skills CLI を使わない場合は、展開したプラグインバンドルから
+`codex/skills/open-artifact/` をエージェントの skill ディレクトリにコピーします。展開したバンドルのルートで、次を試せます。
 
 ```bash
 node codex/skills/open-artifact/scripts/open-artifact.mjs artifact '{"action":"list","scope":"types"}'
@@ -191,6 +201,7 @@ JavaScript にコンパイル）、`@open-artifact/cli`（デーモンを同梱�
 3. コミットしてから、タグ（`v0.9.0`）をプッシュします。[Publish to npm](.github/workflows/publish-npm.yml) ワークフローは、
    そのタグの変更履歴のエントリーを必須とします。npm の trusted publishing で新しいバージョンのパッケージを公開し、
    タグの GitHub リリースに `open-artifact-plugins.zip` を添付して、変更履歴のエントリーをリリースノートとして使います。
+   その後、同じタグから[ウェブサイト](website/README.md)をビルドして確認し、デプロイします。
 
 npm にまだ存在しないパッケージは、最初のリリースの前に一度だけコンピューターから名前を確保します。
 `node scripts/publish-npm.mjs --claim` は、用意したバージョンを公開し、ワークフローを trusted publisher として設定します。

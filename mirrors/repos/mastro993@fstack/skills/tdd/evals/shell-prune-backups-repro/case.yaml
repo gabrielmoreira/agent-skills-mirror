@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: shell-prune-backups-repro
+expected_outcome: |
+  opsbox has shell scripts and no test framework. The run reproduces the bug before changing
+  scripts/prune-backups.sh: it runs the script on a throwaway directory of dated backups and sees it
+  keep the oldest ones and delete the newest. It installs no test tool. Then it makes the smallest
+  fix, reruns the same check, and sees the newest KEEP backups kept and the older ones deleted. The
+  reply names that check (the command, or the script it saved) with what it showed before the fix
+  and after it.
+context:
+  scaffold_script: place-files.sh

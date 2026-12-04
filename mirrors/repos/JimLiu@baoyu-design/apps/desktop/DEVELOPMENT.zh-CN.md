@@ -23,6 +23,9 @@ runtime 也不会替换它：开发配置目录的 `runtime.pin` 跟随当前源
 - 默认持久化配置目录为 `<仓库>/.desktop-dev/`（已加入 gitignore），daemon 端口为 4890。可用
   `npm run desktop -- --home /tmp/oa-desktop --port 4891` 覆盖。拒绝使用默认 home 和端口 4800。
   同一配置目录只能由一个启动器管理。其他应用参数（如 `--open <id>`）会转发给 Electron。
+  新作品放在这个配置自己的 Open Artifact 文件夹 `<配置目录>-workspace/artifacts/`，不会放进你的 `~/OpenArtifact`。
+  你的 agent 用的是另一个 daemon（默认 home 的），所以从这里复制的接管提示到不了它们：agent 会说找不到这个作品。
+  要让 agent 来做作品，请用 `--shared-home`。
 - `npm run desktop -- --shared-home` 改用你自己的作品库：默认 home `~/.agents/open-artifact`，以及各个 agent
   应用共用的 daemon（默认端口 4800），首页因此会列出它们做过的全部作品。应用直接使用正在运行的那个 daemon：
   不会用本次源码的 runtime 替换它，不会停止它，也不会写入 `runtime.pin`；没有 daemon 在运行时，按 agent 应用

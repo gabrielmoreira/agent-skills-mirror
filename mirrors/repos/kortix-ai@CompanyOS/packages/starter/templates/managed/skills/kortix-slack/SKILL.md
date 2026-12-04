@@ -12,6 +12,8 @@ Slack mentions and replies from the thread starter open turns here. Posts use yo
 - `slack send "..."`: finalize the answer. Without it, the platform posts your last message, including turns started by another session's report. If a report adds nothing for the person, end with no text.
 
 Both answer forms render normal Markdown as Block Kit. Reserve `slack send --text "…" --blocks-file` for rich layouts. Other commands below are task-driven.
+
+Every message the bot admits is also a workspace event, `slack.message.received` (subject: the thread; `event.data.where`: the channel id). Any trigger can react to it beside the thread's own session: `kortix-events`.
 </overview>
 
 <thread-binding>

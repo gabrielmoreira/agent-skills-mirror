@@ -358,6 +358,9 @@ whole-path findings, including the declared controls, deks and expanded summarie
 against failing and healthy cases. These supplement the existing necessity check,
 not a style score.
 
+For multi-round visual polish, use the [double-blind critique and convergence stop gate](references/history-derived-checklist.md#double-blind-visual-critique-and-convergence-stop-gate)
+and the four [visual and responsive craft checks](references/history-derived-checklist.md#visual-and-responsive-craft-checks).
+
 Some defects produce no diagnostic anywhere: a global reset outranking a
 component's own styles, a library renaming its internal DOM classes so whole
 rule groups match nothing, a font family declared but never shipped, geometry
@@ -520,6 +523,10 @@ patch the verifier in memory to hide the profile difference.
 
 ### 5. Exercise Journeys And Outputs
 
+When an action can start parallel reads of the same endpoint, use the
+[parallel response check](references/browser-driving-and-observation-traps.md#bind-parallel-responses-to-the-action)
+before interpreting an empty result or timeout.
+
 For changed data-bound contribution views or multi-item reads, apply the linked
 journey contract's bounded-window coverage, visible contribution and mixed-result
 recovery checks before granting a pass. These are auditor actions through the
@@ -568,6 +575,8 @@ For a media library, evidence/review viewer or a video-download complaint, load
 [media playback and output cases](references/media-playback-and-output.md)
 before choosing samples. It covers poster-to-playback geometry, portrait/landscape,
 image notices, compatible previews, source identity, seeking and actual downloaded bytes.
+For a download that moves from an embedded browser to a system browser, follow
+the same reference's [native handoff check](references/media-playback-and-output.md#embedded-to-system-browser-downloads).
 
 Load
 [references/journey-and-page-contracts.md](references/journey-and-page-contracts.md)

@@ -16,7 +16,7 @@ Done when the plan holds the catalog with a tier for every component, every oppo
 
 ## Issues
 
-Open issues on the project's tracker. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, then atoms, molecules, organisms). Each issue also carries the components and call sites of [formats.md](formats.md#issue). Done when the issues are filed, or their plan waits on the user's yes.
+Follow the create-issues skill to open the issues. The contract is `DESIGN.md` and the plan, or the confirmed system when the user picked Issues alone; its slices are a proposed split, in build order (tokens, then atoms, molecules, organisms). Each issue also carries the components and call sites of [formats.md](formats.md#issue). Done when the issues are filed, or their plan waits on the user's yes.
 
 ## Building in a new session
 
@@ -24,7 +24,7 @@ Ask whether to start building now. On yes, start a new session with the harness'
 
 The prompt names the plan or the issues, `DESIGN.md`, and the first slice, and says:
 
-- build the slices in order, one at a time, each with its tests, and keep the app working after each;
+- follow the implement-issue skill for the issues, or the implement skill for the plan's slices, one slice at a time in order, keeping the app working after each;
 - write the module README from the plan's outline in the first slice, and add each component to its catalog as it lands;
 - ask before adding any dependency, or before changing a spec file beyond what the plan approved.
 

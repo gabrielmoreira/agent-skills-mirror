@@ -25,6 +25,10 @@ the checkout's version, and runtime downloads are disabled for this run.
 - The default persistent profile is `<repo>/.desktop-dev/` (gitignored), with daemon port 4890. Use
   `npm run desktop -- --home /tmp/oa-desktop --port 4891` to choose another. The default home and port 4800 are refused.
   One launcher may own a profile at a time. Other Electron app options, such as `--open <id>`, are forwarded.
+  New artifacts go into the profile's own Open Artifact folder, `<profile>-workspace/artifacts/`, never your
+  `~/OpenArtifact`. Your agents use another daemon (the default home's), so a take-over prompt copied from this run
+  does not reach them: the agent says it cannot find the artifact. To build an artifact with an agent, use
+  `--shared-home`.
 - `npm run desktop -- --shared-home` runs on your own library instead: the default home `~/.agents/open-artifact` and
   the daemon your agents' apps use (port 4800 by default), so the home page lists every artifact they made. The app
   uses that daemon as it runs (it never replaces it with this checkout's runtime, never stops it, and never writes

@@ -3,6 +3,18 @@
 每次更新的详细发布说明。
 
 
+## v0.22.15 — 2026-12-04
+
+### 🚀 日更：新增 1 个 Skills，总计 3234
+
+来源：头部技能仓库（obra/superpowers、addyosmani/agent-skills、wshobson/agents 等），按质量规则筛选（SKILL.md 800B-30KB、完整 YAML 元数据、有效 description）。
+
+#### 部分新增亮点（前 30 个）
+- `figure-view` — Use when an agent produces or hands over a diagram, chart, screenshot or other image file: render HTML, SVG, PNG, JPG, G
+
+---
+
+
 ## v0.22.14 — 2026-11-22
 
 ### 🚀 日更：新增 6 个 Skills，总计 3233

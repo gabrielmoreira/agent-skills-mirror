@@ -14,7 +14,7 @@ plain folders on disk.
 | `skills/open-artifact/` | Unified `/open-artifact <type>` skill + vendored daemon. |
 | `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
 | `crates/` | Rust crates compiled to WebAssembly (`packages/wasm-*/generated/` is committed). |
-| `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `zcode`, `dsh`, `pi`, `omp`, `hermes`, `chatgpt`) and the Orca app plugin (`orca`). |
+| `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `dsh`, `pi`, `omp`, `hermes`, `chatgpt`) and the Orca app plugin (`orca`). |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. |
 | `apps/desktop/` | Open Artifact Desktop (Electron, strict TypeScript): sidebar, tabs of artifacts, the library page as home, bundled runtime, no agent. Own `package.json`; not a workspace, not in `npm test`. |
 | `website/` | Official website: static site (`site/`) + live in-browser demos (`playground/`). Own builds and lockfiles; not a workspace, not in `npm test`. |
@@ -48,7 +48,8 @@ The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` a
 release workflows' version), on Ubuntu, for every pull request and every push to
 `main`; it does not run `npm run e2e`. Check (Windows) (`ci-windows.yml`) runs the same steps on Windows, as a
 workflow of its own. Tests must pass on both: see "Tests that also run on Windows" in
-`docs/references/build-test-release.md`.
+`docs/references/build-test-release.md`. Website (`website.yml`) builds `website/` and runs its checks in Chrome
+(`npm run verify` there) for the same pull requests and pushes.
 
 ## Documentation sync rule (mandatory)
 
@@ -71,7 +72,9 @@ See [docs/references/docs-maintenance.md](docs/references/docs-maintenance.md) f
 ## Releasing
 
 Every release gets a `CHANGELOG.md` entry written from commit history; the Publish to npm workflow refuses a tag
-without one and uses the entry as the GitHub release notes.
+without one and uses the entry as the GitHub release notes. A release also publishes the website: after npm, the
+workflow builds the tag, runs the website's checks and deploys it to openartifact.net (`website.yml`, with the
+`CLOUDFLARE_API_TOKEN` secret). A release is done only when that `website` job has passed.
 
 1. Raise the version everywhere it is kept (`@open-artifact/*` packages, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes`, every plugin
    manifest including `plugins/orca/orca-plugin.json`, and the marketplaces share one version).

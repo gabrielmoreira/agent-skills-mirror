@@ -1,0 +1,31 @@
+{
+  "_comment": "Speakers slide (s-speakers, right after the title). Fill from the intake: name, role, contacts, photo. Photos go in media/raw/ (never committed); run python people.py after media.py. Omit 'photo' to get an initials avatar. 'crop' is optional: circle centre and radius in source pixels (default: centred, upper part of the photo). Keep this file local if it holds real people.",
+  "kicker": "Your speakers today",
+  "title": "Who is <span class=\"grad\">presenting</span>",
+  "people": [
+    {
+      "key": "speaker1",
+      "name": "Alex Martin",
+      "role": "Solution Engineer · Cloud & AI",
+      "company": "Microsoft",
+      "email": "alex.martin@example.com",
+      "teams": true,
+      "linkedin": "",
+      "photo": "",
+      "crop": null,
+      "says": "I’ll take you through the announcements and the demo: architecture, proofs of concept, how it runs."
+    },
+    {
+      "key": "speaker2",
+      "name": "Sam Durand",
+      "role": "Solution Sales Specialist",
+      "company": "Microsoft",
+      "email": "sam.durand@example.com",
+      "teams": true,
+      "linkedin": "",
+      "photo": "",
+      "crop": null,
+      "says": "I help you turn what you see today into a plan: pilots, licensing and the right programmes."
+    }
+  ]
+}

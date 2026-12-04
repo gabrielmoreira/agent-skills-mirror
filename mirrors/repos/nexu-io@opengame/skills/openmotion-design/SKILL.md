@@ -1,16 +1,16 @@
 ---
 name: openmotion-design
 description: >-
-  Create, revise, version, annotate, import and export HTML Design Studio projects
+  Create, revise, verify, version, annotate, import and export HTML Design Studio projects
   (interactive web/app prototypes, 16:9 slide decks with speaker notes, print-ready documents,
   website clones, data-backed live artifacts and WebGL2 experiences) through openmotion_design_catalog,
-  openmotion_design_project, openmotion_design_edit and openmotion_design_comments.
-  OpenMotion runs no internal design agent: external Agents author and iterate over MCP while Design Studio previews, annotates and exports.
+  openmotion_design_project, openmotion_design_edit, openmotion_design_verify and openmotion_design_comments.
+  OpenMotion runs no internal design agent: external Agents author and iterate over MCP while Design Studio previews, verifies, annotates and exports.
 ---
 
 # OpenMotion Design Studio
 
-Author and iterate HTML design deliverables through the four Design Studio MCP tools so the user can inspect responsive views (Desktop, Tablet, Mobile), annotate elements, compare versions, export (ZIP, Open Design package, standalone HTML, PDF, PNG, PPTX) and open projects in local editors.
+Author, verify and iterate HTML design deliverables through the five Design Studio MCP tools so the user can inspect responsive views (Desktop, Tablet, Mobile), annotate elements, compare versions, export (ZIP, Open Design package, standalone HTML, PDF, PNG, PPTX) and open projects in local editors.
 
 ## Scenarios
 
@@ -31,7 +31,8 @@ For editable motion films and timeline graphics (`motion-design`, `hyperframes`)
 2. **Create or inspect the project:** call `openmotion_design_project` (`action="create"` with `scenario`, optional `templateId` / `designSystemId` and stable `requestId`; or `action="get"` for an existing `projectId` to read its `revision` and file list).
 3. **Read before editing:** read existing files with `openmotion_design_edit` (`action="read_file"`, paging with `offset` when `nextOffset` is non-null).
 4. **Write atomically with revision protection:** save complete files via `openmotion_design_edit` (`action="write"`, passing `expectedRevision`, `requestId`, `files` and a short `summary`). Every write creates an immutable `vN` version snapshot. To embed a pinned image from the OpenMotion asset library, call `openmotion_design_edit` (`action="import_asset"`, passing `assetId`, `versionId`, `expectedRevision` and `requestId`) to copy the binary into `assets/` and reference the returned project-relative path in HTML.
-5. **Present in Design Studio:** call `openmotion_design_project` (`action="open"`) and share the returned `editorUrl` / `previewUrl` so the user can review and annotate.
+5. **Verify in headless Chromium before delivery:** call `openmotion_design_verify` (`projectId`, optional `entry`, `viewports` such as desktop `1280×768` + mobile `390×844`, optional `steps` like `click`, `fill`, `select`, `wait`, `assertSelector`, `assertNoOverflow`, and `checkExportedPptx` for decks). Inspect the returned `overflowX`, `consoleErrors`, `pageErrors`, `brokenImages`, `pptxAudit`, and visually check `contactSheetPath` (written to a workspace diagnostic directory outside project files). Fix any layout overflow, broken images, runtime errors, or missing PPTX speaker notes before finishing. Always use `openmotion_design_verify` instead of shelling out to host browsers (`ego-browser`) or writing ad-hoc Python inspection scripts.
+6. **Present in Design Studio:** call `openmotion_design_project` (`action="open"`) and share the returned `editorUrl` / `previewUrl` (and same-origin `downloadUrl` for exports — never local OS paths) so the user can review and annotate.
 
 ## Reference guides
 

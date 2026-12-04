@@ -1,6 +1,6 @@
 ---
 name: kortix-channel-memory
-description: "Memory of a channel or DM thread: Markdown files in the channel's `Memory/` folder (or, in a DM, `/drives/me/Memory/<agent>/`), the same files people see in the Memory tab. Load at the start of a thread in a channel or DM, when the user says remember / note / you should know, when you learn something the next thread there should know, and when the user asks to rename, describe or set up the space (its tabs, agents or members): `kortix spaces`."
+description: "Memory of a channel or DM thread: Markdown files in the channel's `Memory/` folder (or, in a DM, `/drives/me/Memory/<agent>/`), the same files people see in the Memory tab. Load at the start of a thread in a channel or DM, when the user says remember / note / you should know, when you learn something the next thread there should know, and when the user asks to rename, describe or set up the space (its tabs or members): `kortix spaces`."
 metadata:
   kortix-feature-flag: chat
 ---
@@ -91,7 +91,6 @@ work for: `kortix spaces` (the space defaults to this thread's).
 | see it | `kortix spaces get` |
 | add a tab | `kortix spaces tabs add <file\|folder\|artifact\|app\|link> "<title>" <ref>` |
 | remove or move a tab | `kortix spaces tabs rm <id\|title>`, `kortix spaces tabs move <id\|title> <position>` |
-| set its agents | `kortix spaces agents set <name>...` (the first is its default) |
 | add or remove people | `kortix spaces members add <email>...`, `kortix spaces members rm <email>` |
 | post news or a question in the space's main chat | `kortix spaces post [<space>] "<text>"` (a new top-level message from you) |
 | post into one of its threads | `kortix spaces post [<space>] "<text>" --thread <thread id>` (add `--ask` when that thread's agent must answer) |
@@ -100,9 +99,11 @@ work for: `kortix spaces` (the space defaults to this thread's).
 - A page for a tab: write a `.md` or self-contained `.html` file in this
   space's files folder, then add a `file` tab whose ref is its Drive path
   (`/Company/Channels/<slug>/<file>`; `kortix spaces get` shows the slug).
+- A channel has no agents of its own: any agent can be called from it with
+  `@agent`. There is nothing to add or remove.
 - A 403 means the person may not make that change (only a channel's
-  creator or a workspace manager renames, describes and sets agents; a member
-  adds people). Tell the user in one line; never work around it.
+  creator or a workspace manager renames and describes it; a member adds
+  people). Tell the user in one line; never work around it.
 - A space's main chat is its shared feed: post what others there should
   know, a question for a person, or a request that needs someone; tag them.
   `<space>` is `#slug` for a channel or `dm:<agent>` for the person's DM.

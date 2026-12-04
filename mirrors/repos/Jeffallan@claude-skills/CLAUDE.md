@@ -300,6 +300,8 @@ This runs [skill-linter](https://pypi.org/project/skill-linter/), configured in 
 - `skill-linter release` checks the shipped plugin tree (manifest, commands map, marketplace entry), then runs every other rule: frontmatter, names and descriptions, sections and references, Markdown syntax (unclosed fences, table separators, comments and column counts), commands, the changelog and stamped counts
 - `skill-linter stamp --check` fails when a stamped count or version is stale
 
+CI also runs `make test` (in `.github/workflows/validate.yml`): `make guard-check` fails when `plugin/runtime/guard.pyz` was not rebuilt after a change under `runtime/`, then the guard's and the scripts' pytest suites and the shell suites run.
+
 **Options:**
 ```bash
 uvx skill-linter@0.5.1 check --skill react-expert   # One skill's rules only
@@ -326,6 +328,12 @@ The plugin ships from the `plugin/` folder on `main`: `.claude-plugin/marketplac
 - Marketplace users get whatever `main` holds when they update, so merge to `main` only at release
 - A file the plugin needs at runtime must live under `plugin/`, or it will be missing from installs
 - `plugin/LICENSE` is a copy of the root `LICENSE`; change both together
+
+---
+
+## Codebase Docs
+
+The docs for this repository's own code (the guard runtime, the scripts and the site) are indexed in [docs/README.md](docs/README.md). Known problems and open questions are in [docs/intake-findings.md](docs/intake-findings.md).
 
 ---
 

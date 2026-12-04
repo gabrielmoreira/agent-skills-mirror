@@ -335,9 +335,12 @@ For an existing hook's usefulness, repeated work, verdict reuse or latency, foll
 [effect and cost audit](daymade-claude-code/claude-code-hooks/references/effect-and-cost-audit.md).
 For shared selection, source refresh, deadlines, status or rollback changes, load
 the Skill's [lifecycle regression template](daymade-claude-code/claude-code-hooks/references/shared-engine-lifecycle.md).
-For hook model-context delivery claims or ordinary-interface notification visibility, use
-[hook_pitfalls.md #66](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md);
-for current-version/partial-structure SQLite upgrades, use that file's #59.
+For native user-message delivery and effect, use
+[reminder auditing](daymade-claude-code/claude-code-hooks/references/effect-and-cost-audit.md#audit-a-reminders-delivery-and-effect).
+For hook-injected context or ordinary-interface notification visibility, use
+[notification visibility](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#66-hook-emission-and-model-context-records-do-not-prove-that-a-notification-is-visible-in-the-ordinary-interface).
+For current-version/partial-structure SQLite upgrades, use
+[schema migration checks](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#59-adding-a-column-without-bumping-the-schema-version-makes-the-migration-never-run--and-every-writer-fails-open-at-once).
 Before accepting persisted evidence that releases a hook block, read
 [release-evidence failure handling](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#68-invalid-release-evidence-can-escape-into-an-outer-fail-open-handler).
 For Git inspections whose stdout must not hide a nonzero exit, or dispatcher-owned
@@ -394,9 +397,9 @@ For collection readiness, exact report reading or retained drafts and return sta
 [collection and context checks](frontend-visual-qa/references/journey-and-page-contracts.md#collection-readiness-and-retained-context).
 For save or confirmation controls replaced by a result, follow its
 [action-target transition check](frontend-visual-qa/references/journey-and-page-contracts.md#action-targets-after-confirmation).
-For repeated journey positions or measured wheel sensitivity, use its
-[route contract](frontend-visual-qa/references/journey-and-page-contracts.md#route-and-addressability)
-and [received-input recipe](frontend-visual-qa/references/browser-driving-and-observation-traps.md#wheel-requests-are-not-browser-received-wheel-events).
+For copied object links, selection through multiple entries, or repeated
+journey positions, follow [navigation and occurrence preservation](frontend-visual-qa/references/journey-and-page-contracts.md#navigation-and-occurrence-preservation).
+For measured wheel sensitivity, follow the [received-input recipe](frontend-visual-qa/references/browser-driving-and-observation-traps.md#wheel-requests-are-not-browser-received-wheel-events).
 Before drawing page relationships or a click-through journey, use
 [the topology/visit distinction](data-visualization-discipline/references/visual-form-selection.md#关系拓扑与有序旅程).
 For live status, attention filters, retention intent or excluded-record recovery, follow its
@@ -538,8 +541,8 @@ reuse or overlapping PR checks,
 enter [github-ops' CI demand workflow](github-ops/references/ci-demand-and-notifications.md).
 For missing PR checks or fork runs awaiting approval, follow
 [the run-state diagnosis](github-ops/references/workflow_operations.md#resolve-missing-checks-and-fork-approval).
-For a check queued on a self-hosted runner, follow
-[runner recovery and original-run verification](github-ops/references/workflow_operations.md#monitoring-runs).
+For self-hosted CI, see [queued jobs](github-ops/references/workflow_operations.md#monitoring-runs)
+and [failed steps](github-ops/references/workflow_operations.md#triaging-shared-self-hosted-runner-contention-and-transport-resets).
 For zero-step spending-limit or billing blocks before an authorized bypass merge, follow
 [pre-merge local CI equivalence](github-ops/references/workflow_operations.md#pre-merge-local-ci-equivalence-for-zero-step-budget-blocks).
 For self-hosted routing, resource limits, checkout-dependent cache resolution or cache persistence, follow its
@@ -589,7 +592,7 @@ Keep decision criteria and verification details in those owners.
 
 ### Acoustic diagnostics
 
-For waveform, speech-cut or tail-level diagnosis, enter
+For waveform, speech-cut, tail level or voiceover timing and pitch, enter
 [audio-router's acoustic workflow](daymade-audio/audio-router/references/acoustic-diagnostics.md).
 
 ### Transcript Correction
@@ -725,7 +728,8 @@ For CLI/hook manifest selection or continuation in an already-running host, read
 For failures while completing a retrieval, enter
 [receipt completion and freshness](daymade-claude-code/prior-work-retrieval/SKILL.md#5-complete-the-reuse-receipt).
 
-For an existing hook integration or a blocked read-only discovery command, use its
+For an existing hook integration, a reminder that mistakenly arms retrieval, or
+a blocked read-only discovery command, use its
 [companion-hook procedure](daymade-claude-code/prior-work-retrieval/SKILL.md#companion-hooks)
 and [discovery boundaries](daymade-claude-code/prior-work-retrieval/SKILL.md#boundaries).
 For a stale required-source receipt, check the
@@ -1032,6 +1036,9 @@ For branch or ref retirement, follow
 For unmerged historical branches or dirty worktrees, require per-item disposition under
 [Mode E](git-safety-net/SKILL.md#mode-e--retire-worktrees-stashes-and-branches-safely)
 instead of packing unresolved work into a catch-all offline backup.
+When evidence or source identity drifts before an authorized recovery-artifact deletion, enter
+[Evidence rebind before apply](git-safety-net/SKILL.md#evidence-rebind-before-apply--rebuild-every-derived-binding-after-drift);
+that section owns the complete rebind, preflight and fresh-review sequence.
 For live or scheduled runtime WIP, follow
 [staged runtime WIP landing](git-safety-net/references/merge_verification.md#production-runtime-wip--land-in-batches-before-touching-the-runtime-original);
 for offsite backup claims, follow
@@ -1235,7 +1242,7 @@ If it fires, fix the issue — do NOT use `--no-verify` to bypass.
 - Move detailed documentation to `references/` files
 - Avoid duplication between SKILL.md and references
 - Keep `tunnel-doctor` environment-neutral: it may teach discovery and presence checks, but exact private node labels, billing identities, endpoints, credentials, and current chain state remain in the owning private configuration/Skill and must not be copied into this public repository.
-- For kimi-cu desktop input or recovery, enter [desktop automation](kimi-use/references/kimi-cu-desktop-automation.md); for Kimi.app mode and driver setup, enter [driving Kimi.app](kimi-use/references/driving-kimi-app.md). Network-path diagnosis remains with [tunnel-doctor](tunnel-doctor/SKILL.md).
+- For kimi-cu desktop input and recovery, enter [desktop automation](kimi-use/references/kimi-cu-desktop-automation.md). For discovery that succeeds but actual desktop reads fail, enter [window and AX recovery](kimi-use/references/kimi-cu-desktop-automation.md#窗口与-ax-树恢复). For mailbox operations, enter [scoped cleanup and readback](kimi-use/references/kimi-cu-desktop-automation.md#批量清理邮件). For Kimi.app mode and driver setup, enter [driving Kimi.app](kimi-use/references/driving-kimi-app.md). Network-path diagnosis remains with [tunnel-doctor](tunnel-doctor/SKILL.md).
 - Scripts must be executable with proper shebangs
 - All bundled resources must be referenced in SKILL.md
 

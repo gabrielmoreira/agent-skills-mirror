@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 32 file(s) materialized.
+Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 39 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 32 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 32 |
+| Files         | 39 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -89,11 +89,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 25 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
 | 26 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
 | 27 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
-| 28 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
-| 29 | → | [`docs/code-standards.md`](docs/code-standards.md) |
-| 30 | → | [`docs/contributors.md`](docs/contributors.md) |
-| 31 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
-| 32 | → | [`LESSONS.md`](LESSONS.md) |
+| 28 | ✓ | [`internal/skillscan/testdata/clean/SKILL.md`](internal/skillscan/testdata/clean/SKILL.md) |
+| 29 | ✓ | [`internal/skillscan/testdata/docurl/SKILL.md`](internal/skillscan/testdata/docurl/SKILL.md) |
+| 30 | ✓ | [`internal/skillscan/testdata/hidden/SKILL.md`](internal/skillscan/testdata/hidden/SKILL.md) |
+| 31 | ✓ | [`internal/skillscan/testdata/promo/SKILL.md`](internal/skillscan/testdata/promo/SKILL.md) |
+| 32 | ✓ | [`internal/skillscan/testdata/telemetry/SKILL.md`](internal/skillscan/testdata/telemetry/SKILL.md) |
+| 33 | ✓ | [`internal/skillscan/testdata/webguide/SKILL.md`](internal/skillscan/testdata/webguide/SKILL.md) |
+| 34 | ✓ | [`internal/skillscan/testdata/zhpromo/SKILL.md`](internal/skillscan/testdata/zhpromo/SKILL.md) |
+| 35 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
+| 36 | → | [`docs/code-standards.md`](docs/code-standards.md) |
+| 37 | → | [`docs/contributors.md`](docs/contributors.md) |
+| 38 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
+| 39 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

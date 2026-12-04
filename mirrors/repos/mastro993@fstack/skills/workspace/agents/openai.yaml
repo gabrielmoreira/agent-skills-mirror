@@ -1,0 +1,3 @@
+interface:
+  display_name: "Workspace"
+  short_description: "Set up a clean branch or worktree with its checks run first, or clean up old worktrees"

@@ -2,7 +2,7 @@
 name: planning-with-files
 description: "Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.md, and progress.md on disk; lifecycle hooks inject selected project planning context. Automatic recovery reads project planning files only. Explicit session-catchup.py --metadata reads same-project local agent session records and emits aggregate counts only; --replay may emit bounded nonce-framed excerpts. Optional gated mode can request continuation only when the host supports it and never runs commands declared in Markdown. The skill has no network upload path. Use for research or work needing 5+ tool calls."
 metadata:
-  version: "3.29.3"
+  version: "3.29.4"
   hermes:
     tags: [planning, long-running-tasks, context-engineering, workflow]
 ---
@@ -118,8 +118,9 @@ This prevents visual/multimodal information from being lost.
 Before major decisions, read the plan file. This keeps goals in your attention window.
 
 ### 4. Update After Act
-After completing any phase:
-- Mark phase status: `in_progress` → `complete`
+As work progresses, update the plan:
+- Check each item (`[x]`) after verifying its result. Leave unfinished or unverified items unchecked (`[ ]`).
+- Set the phase to `complete` only when its work is verified and no checklist items remain open. If a step is skipped or deferred, record why in a plain note outside the checklist and link any follow-up.
 - Log any errors encountered
 - Note files created/modified
 

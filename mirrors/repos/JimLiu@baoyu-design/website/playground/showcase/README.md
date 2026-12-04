@@ -31,7 +31,7 @@ request to another host. Artifact content is in English.
 | `showcase/<demo>/…` | The artifact folder |
 | `demos/<demo>.demo.json` | The demo: `id`, `type`, `typeTitle`, `title`, `source` (the folder, from the repo root), optional `prefix`, `add`, `omit` (see `scripts/make-seeds.mjs`), the simulated agent's script (`agent`) and the replay (`replay`) |
 | `scripts/verify/<demo>.mjs` | The demo's browser checks |
-| `src/replay/types/<demo>.ts` | Only when the replay needs it: the demo's hooks (`ReplayHooks` in `src/replay/replay.ts`): where the comment goes when only the built artifact can say, when the editor is up, and what the page does while the build's steps land (a long doc follows the writing) |
+| `src/replay/types/<demo>.ts` | Only when the replay needs it: the demo's hooks (`ReplayHooks` in `src/replay/replay.ts`): where the comment goes when only the built artifact can say, when the editor is up, what the page does while the build's steps land (a long doc follows the writing), and what the person does before the comment (stop a film that plays as it is made) |
 
 Three demos are written by a generator, which is where to change them: `docs/make.mjs` and `sheets/make.mjs` run the
 replay's own edits through the real engine, so the plain demo and the replayed one end with the same document, and

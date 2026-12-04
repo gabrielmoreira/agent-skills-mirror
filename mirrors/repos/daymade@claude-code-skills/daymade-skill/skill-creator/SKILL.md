@@ -36,9 +36,8 @@ not authorize history access, new capabilities, agent fan-out or publication.
    update path. Keep distinct permission or lifecycle boundaries distinct.
 3. Establish canonical source ownership before writing; see
    [Edit Skills at Source Location](#critical-edit-skills-at-source-location).
-   For an existing skill, freeze its complete bundle and inventory its jobs,
-   interfaces, failure/recovery cases and variants before the first edit; see
-   [Step 4](#step-4-edit-the-skill).
+   For an existing skill, bind the original bundle and select the preservation
+   path before the first edit in [Step 4](#step-4-edit-the-skill).
 4. List the proposed changes, then select the lowest verification tier that can
    falsify them. Keep evaluation authorization separate from risk classification.
    Record the tier, reason and default evidence in the existing plan/TodoList when
@@ -85,7 +84,7 @@ record which generic mechanics its verification protocol replaces.
 | Actual third-party installation/debugging work being distilled | [Wrapper workflow](workflows/wrapper-skill/workflow.md); verify installation state rather than force incompatible file assertions |
 | Explicitly approved earlier local sessions, with known session/time/scope boundaries | [Conversation mining](workflows/conversation-mining/workflow.md); retrieve through the owning index and exact reader, then use manifest → discover → redact → chunk for selected corpus distillation. For cross-task improvement, load its matched-case route before selecting changes; agents receive only prepared, redacted evidence |
 | User-endorsed finished artifacts used to extract preferences | [Artifact corpus distillation](workflows/artifact-corpus-distillation/workflow.md); extract evidence-backed decision rules, not merely a sample catalog |
-| Authorized old/new or no-skill comparison | [Paired evaluation](references/paired-evaluation.md) and [schemas](references/eval_pipeline_schemas.md); use the original immutable old skill for existing-skill comparisons |
+| Authorized old/new or no-skill comparison | [Paired evaluation](references/paired-evaluation.md) and [schemas](references/eval_pipeline_schemas.md); use the original immutable old skill for existing-skill comparisons. If the user explicitly authorizes a recurring multi-version stratified backtest and release-gate training loop (frozen strata, negative-reject cases, an anti-overfit audit, dual independent blind judges, and an append-only ledger), hand off to an optional local release-gate trainer adapter only when it is already present and accessible, with built-in [Paired evaluation](references/paired-evaluation.md) as the fallback. |
 | Real missed/misfired trigger requiring description tuning | [Description triggering](references/description-triggering.md); first verify a working probe, inspect every skill call, and distinguish invocation from output correctness |
 | Claude.ai, Cowork or a host missing a pipeline capability | [Host adaptations](references/host-adaptations.md); use actual tools and disclose omitted comparisons rather than simulate independent evidence |
 
@@ -183,9 +182,8 @@ for locked dependencies or clean caches as part of ordinary skill work.
 ## Step 4: Edit the Skill
 
 For an existing skill, read [existing-skill migration](references/existing-skill-migration.md)
-before the first edit. Freeze the entire auditable old bundle from a full immutable
-ref or provenance-bearing snapshot; preserve its inclusion policy using
-[snapshot archives](references/source-snapshot-archives.md).
+before the first edit. Apply its [migration gate](references/existing-skill-migration.md#existing-skill-migration-gate)
+to choose direct immutable-ref diff or full audit.
 
 Classify representation changes separately from retirement, narrowing, redesign,
 factual repair and lossy summarization. Compression permits relocation/deduplication,
@@ -193,9 +191,11 @@ not silent behavior removal. Preserve each old scenario's trigger, decision inpu
 supported action, stop/confirmation, recovery boundary and verification path.
 Retirement or changed boundaries require traceable authorization.
 
+For a full audit, freeze the entire auditable old bundle from a full immutable
+ref or provenance-bearing snapshot and preserve its [inclusion policy](references/source-snapshot-archives.md).
 Run compare → classify → verify. Review every unmatched old unit with the owning
-current file, locatable evidence and semantic reason; surviving only in tests,
-evals or an unreachable reference is a gap. Regenerate stale reviews after edits.
+current file, locatable evidence and semantic reason. Treat survival only in tests,
+evals or an unreachable reference as a gap. Regenerate stale reviews after edits.
 Inspect changed prose pointers, sibling references and every affected routing
 surface in `SKILL.md` with the migration guide's validation and
 reference/self-application checks; text survival or a link from one unrelated

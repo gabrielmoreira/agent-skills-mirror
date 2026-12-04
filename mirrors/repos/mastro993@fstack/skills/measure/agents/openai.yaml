@@ -1,0 +1,3 @@
+interface:
+  display_name: "Measure"
+  short_description: "Answer a question about a number with its spread, or vet a number someone reported"

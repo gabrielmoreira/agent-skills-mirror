@@ -36,7 +36,7 @@ hooks:
         - type: command
           command: "SH=\"\"; for c in \"${PWF_SCRIPT_DIR}/skill-hook.sh\" \"${CLAUDE_SKILL_DIR}/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files-de/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files/scripts/skill-hook.sh\" \"$HOME/.claude/plugins/marketplaces/planning-with-files/scripts/skill-hook.sh\"; do [ -f \"$c\" ] && { SH=\"$c\"; break; }; done; [ -n \"$SH\" ] && sh \"$SH\" --event=precompact; exit 0"
 metadata:
-  version: "3.29.3"
+  version: "3.29.4"
 ---
 
 # Dateiplanungssystem
@@ -136,8 +136,9 @@ Dies verhindert den Verlust visueller/multimodaler Informationen.
 Lies die Planungsdateien vor wichtigen Entscheidungen. Prüfe dabei besonders Ziel und nächsten Schritt.
 
 ### 4. Nach Aktionen aktualisieren
-Nach Abschluss jeder Phase:
-- Markiere Phasenstatus: `in_progress` → `complete`
+Halte den Plan während der Arbeit aktuell:
+- Hake einen Schritt erst ab (`[x]`), wenn du sein Ergebnis geprüft hast. Offene oder ungeprüfte Schritte bleiben bei `[ ]`.
+- Setze die Phase erst auf `complete`, wenn die Arbeit geprüft ist und alle Punkte abgehakt sind. Wenn du einen Schritt auslässt oder verschiebst, halte den Grund außerhalb der Checkliste fest und verweise gegebenenfalls auf die Folgeaufgabe.
 - Protokolliere alle aufgetretenen Fehler
 - Notiere erstellte/geänderte Dateien
 

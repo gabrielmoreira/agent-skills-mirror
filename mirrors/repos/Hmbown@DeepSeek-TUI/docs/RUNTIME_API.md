@@ -4327,6 +4327,16 @@ projection instead of accepting a silent gap.
 runtimes without a requested route still produce a typed SDK
 `RuntimeCapabilityError`.
 
+A runtime that advertises `fleet_worker_provider_pins` accepts `worker.provider` together with a concrete `worker.model` on a Fleet task. Send the exact configured provider ID. Older runtimes omit the flag, so clients should limit explicit model selections to the inherited provider. A saved member’s pinned route takes precedence and conflicting task pins fail validation.
+
+Use the `fleet_mission_board` capability in `GET /v1/runtime/info` to select the run membership and board APIs.
+
+`GET /v1/fleet/runs/{run_id}/membership` returns the coordinator, the selected run’s task and worker IDs, and transcript availability. A caller can set `coordinator_thread_id` when creating a run. The ID must identify an open thread in the Fleet workspace. A worker reports `thread` when one active runtime thread holds its receipt’s saved session, `saved_session` when only the saved transcript is available, or `unavailable`. Read `GET /v1/threads/{id}/fleet-runs` to look up runs from a conversation.
+
+`GET /v1/fleet/runs/{run_id}/board` replays addressed Agent Mail events for one mission. It accepts `after` (a sequence returned by the same board) and `limit` (1–100), and returns `run_id`, `events`, `next_after` and `has_more`. Treat each event as the current delivery record for its `envelope.message_id`. Events carry `sequence`, sender, destination, content and status in the existing mail schema. Subscribe at `/board/events` using `Last-Event-ID` to resume the stream. Both reads leave mail delivery untouched.
+
+`POST /v1/fleet/runs/{run_id}/board` accepts the Agent Mail send body. The Engine verifies both open thread addresses against the same mission and uses the source Engine thread ID as `sender.identity`, then applies the existing idempotency and safe-boundary delivery rules. Reusing a message ID for another mission is a conflict. Older runs without addressable membership remain readable but cannot address a worker until the Engine can prove its current thread. Direct inbox mail from earlier releases is not imported into a run by inference.
+
 Verification:
 
 ```bash
@@ -4534,6 +4544,26 @@ no zero or final-reason guess is made. This bounded compatibility input does not
 establish complete chat or Codex parity.
 
 ## Local whale voice
+
+A host-token client can list saved specialists with `GET /v1/whales` and create one with
+`POST /v1/whales`. Send a lowercase specialist `id`, a display `name`, and optional
+`purpose`, `soul`, `model`, `model_provider_id`, `external_agent_id`, `color`,
+`permission_posture`, `child_posture` and `home_thread_id`. A home must be an active
+Engine thread created with the same `whale_id`. The Platform owns account-agent associations.
+The Engine saves a native TOML profile in the personal agents directory. The
+profile ID remains stable when the display name changes. The list response
+contains a `whales` array and an `unreadable_profiles` count. Detail and mutation responses contain a single row.
+
+Read `GET /v1/whales/{id}` before editing. Send its quoted SHA-256 `revision` in
+`If-Match` with `PATCH /v1/whales/{id}`. A stale revision returns 412.
+`DELETE /v1/whales/{id}` retires the source outside profile discovery and
+accepts an optional revision. Existing threads keep their captured settings.
+`POST /v1/whales/{id}/recycle` accepts an optional `workspace`, creates a
+home conversation and returns its `home_thread_id`. Send a unique `Idempotency-Key`
+header per user action. Retry with the same key and workspace to recover the original
+home. A new action can supersede an interrupted, uncommitted reservation. The original key
+then reports that its home is unavailable. A missing specialist returns HTTP 404 with `error.code=saved_whale_not_found`. The previous conversation
+remains accessible through the thread API.
 
 A local whale's `SOUL.md` describes its personality and voice. Read the exact local file with `GET /v1/whale/soul` and save it with `PUT /v1/whale/soul`. Both operations require the host Runtime token. The response carries the path, text, revision and writable state. Send the returned revision quoted in `If-Match` with a JSON object containing `text`. A stale edit returns HTTP 412 so the editor can keep the draft. Files are private to the current OS user (mode 0600 on Unix), UTF-8, regular single-link files with a 16 KiB limit. An existing `SOUL.md` requires a matching `whale.toml` identity (`id = "default"`); an absent local whale is created only by an explicit save. A concurrent edit returns HTTP 409 instead of waiting for the other writer. An explicitly imported account whale has a read-only local copy.
 

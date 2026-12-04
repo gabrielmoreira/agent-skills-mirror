@@ -74,8 +74,10 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 | [GitHub Copilot](plugins/copilot/README.md) CLI | 把解压目录添加为插件市场，再安装 `open-artifact@open-artifact`。 |
 | VS Code 里的 [GitHub Copilot](plugins/copilot/README.md) | 运行 **Chat: Install Plugin from Source**，选择解压出的 `copilot/`。 |
 | [Antigravity](plugins/antigravity/README.md) | 运行 `agy plugin install https://github.com/JimLiu/open-artifact-agy`（或把解压出的 `antigravity/` 复制到 `~/.gemini/config/plugins/open-artifact`），然后重启应用。 |
+| [Grok Build](plugins/grok/README.md) | 运行 `grok plugin install JimLiu/open-artifact-grok --trust`（或用 `grok plugin install` 安装解压出的 `grok/`），再开一个新的 `grok` 会话。 |
 | [ZCode](plugins/zcode/README.md) | 在插件市场里把解压出的 `zcode/` 添加为插件市场，再从列表安装 **Open Artifact**。 |
-| [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：对解压出的 `orca/` 运行 `orca plugin install`，并批准它列出的权限。 |
+| [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | 运行 `devin plugins install --local "/path/to/open-artifact-plugins/devin"`，再开一个新会话。 |
+| [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/JimLiu/open-artifact-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
 | [网页版 ChatGPT](plugins/chatgpt/README.md) | 从解压出的 `chatgpt/` 运行预构建连接器，再通过 HTTPS 接入。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifact) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifact`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifact`。 |
 | [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifact`，再开一个新的 Pi 会话。 |
@@ -110,7 +112,14 @@ Agent。不支持 MCP Apps 的应用看不到这个工具。Codex 的卡片只�
 
 ### 2. 作为 skill 给其他 Agent 用
 
-把解压目录里的 `codex/skills/open-artifact/` 复制到 Agent 的 skill 目录。它自带后台服务，Agent 可以通过命令行使用。
+用 [Skills CLI](https://github.com/vercel-labs/skills) 安装预构建的 skill。它自带后台服务，Agent 通过命令行使用：
+
+```bash
+npx skills add JimLiu/open-artifact-skills -g
+```
+
+升级用 `npx skills update`。每个版本都会提交到 [JimLiu/open-artifact-skills](https://github.com/JimLiu/open-artifact-skills)
+并打上 `vX.Y.Z` tag。不用 Skills CLI 的话，把解压目录里的 `codex/skills/open-artifact/` 复制到 Agent 的 skill 目录。
 在解压目录中可以运行：
 
 ```bash
@@ -161,7 +170,8 @@ node scripts/build-plugins.mjs
 要用本地最新源码启动 Desktop 并启用热更新，在仓库根目录运行 `npm run desktop`。它会补齐缺失依赖，
 构建 runtime 和应用，并监听修改。React/CSS 原地更新；主进程、preload 和 runtime 修改后重新构建并重启。
 开发配置目录默认为 `.desktop-dev/`，daemon 端口为 4890；可用
-`npm run desktop -- --home /tmp/oa-desktop --port 4891` 覆盖。详见 [Desktop 开发指南](apps/desktop/DEVELOPMENT.zh-CN.md)。
+`npm run desktop -- --home /tmp/oa-desktop --port 4891` 覆盖。agent 用的是另一个 daemon，要在 Desktop 里让 agent
+来做作品，请运行 `npm run desktop -- --shared-home`。详见 [Desktop 开发指南](apps/desktop/DEVELOPMENT.zh-CN.md)。
 
 ```bash
 npm run typecheck
@@ -186,7 +196,7 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
    `## [x.y.z] - 日期`，按 Added / Changed / Fixed 写清用户能感知的变化，并在文末补上对比链接。
 3. 提交后推送 tag（如 `v0.9.0`）。CHANGELOG.md 里没有这个版本的条目时，[Publish to npm](.github/workflows/publish-npm.yml)
    工作流会直接停下。有对应条目时，工作流通过 trusted publishing 发布 npm 上还没有的版本，并在该 tag 的 GitHub Release
-   上传 `open-artifact-plugins.zip`，用该条目作为发布说明。
+   上传 `open-artifact-plugins.zip`，用该条目作为发布说明。之后它从同一个 tag 构建、检查并部署[官网](website/README.md)。
 
 在本机也可以运行 `node scripts/publish-npm.mjs` 发布 npm 包，可加 `--dry-run` 预览。
 新包首次发布时，用 `node scripts/publish-npm.mjs --claim` 发布已准备好的包，并将工作流设为其 trusted publisher。

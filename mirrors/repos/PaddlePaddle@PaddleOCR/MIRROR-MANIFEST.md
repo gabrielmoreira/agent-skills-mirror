@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `PaddlePaddle/PaddleOCR` — 26 default patterns, 12 followed patterns, 57 file(s) materialized.
+Mirror of `PaddlePaddle/PaddleOCR` — 26 default patterns, 13 followed patterns, 58 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `PaddlePaddle/PaddleOCR` — 26 default patterns, 12 followed patterns
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 12 |
-| Files         | 57 |
+| Followed pats | 13 |
+| Files         | 58 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,6 +60,7 @@ Mirror of `PaddlePaddle/PaddleOCR` — 26 default patterns, 12 followed patterns
 - `readme/README_ru.md`
 - `readme/README_es.md`
 - `readme/README_ar.md`
+- `docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md`
 - `docs/version3.x/installation.en.md`
 - `awesome_projects.md`
 - `docs/papers.en.md`
@@ -117,16 +118,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 45 | ✓ | [`skills/README.md`](skills/README.md) |
 | 46 | → | [`awesome_projects.md`](awesome_projects.md) |
 | 47 | → | [`docs/papers.en.md`](docs/papers.en.md) |
-| 48 | → | [`docs/version3.x/installation.en.md`](docs/version3.x/installation.en.md) |
-| 49 | → | [`README.md`](README.md) |
-| 50 | → | [`readme/README_ar.md`](readme/README_ar.md) |
-| 51 | → | [`readme/README_cn.md`](readme/README_cn.md) |
-| 52 | → | [`readme/README_es.md`](readme/README_es.md) |
-| 53 | → | [`readme/README_fr.md`](readme/README_fr.md) |
-| 54 | → | [`readme/README_ja.md`](readme/README_ja.md) |
-| 55 | → | [`readme/README_ko.md`](readme/README_ko.md) |
-| 56 | → | [`readme/README_ru.md`](readme/README_ru.md) |
-| 57 | → | [`readme/README_tcn.md`](readme/README_tcn.md) |
+| 48 | → | [`docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md`](docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md) |
+| 49 | → | [`docs/version3.x/installation.en.md`](docs/version3.x/installation.en.md) |
+| 50 | → | [`README.md`](README.md) |
+| 51 | → | [`readme/README_ar.md`](readme/README_ar.md) |
+| 52 | → | [`readme/README_cn.md`](readme/README_cn.md) |
+| 53 | → | [`readme/README_es.md`](readme/README_es.md) |
+| 54 | → | [`readme/README_fr.md`](readme/README_fr.md) |
+| 55 | → | [`readme/README_ja.md`](readme/README_ja.md) |
+| 56 | → | [`readme/README_ko.md`](readme/README_ko.md) |
+| 57 | → | [`readme/README_ru.md`](readme/README_ru.md) |
+| 58 | → | [`readme/README_tcn.md`](readme/README_tcn.md) |
 
 ---
 

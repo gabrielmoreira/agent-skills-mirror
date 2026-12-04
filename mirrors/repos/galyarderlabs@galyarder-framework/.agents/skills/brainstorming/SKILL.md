@@ -76,6 +76,17 @@ digraph brainstorming {
 
 **The terminal state is invoking writing-plans.** Do NOT invoke frontend-design, mcp-builder, or any other implementation skill. The ONLY skill you invoke after brainstorming is writing-plans.
 
+## Mode: One Question at a Time
+
+When the ask is underspecified, do not propose a design yet. Interview until the intent is clear.
+
+- **One question per turn.** Five questions at once get five shallow answers. Each answer decides the next question.
+- **Ask for the fact behind the wish.** "Build me a dashboard" hides who reads it, what decision it serves, and what happens if the number is wrong. Ask those, in that order, and stop when the answer stops changing the design.
+- **Offer real options, not open prompts.** Two or three concrete choices with their trade-offs move faster than "what do you want?".
+- **Name the assumption you are about to make.** If the operator does not know, state the default you will take, why, and what would make you revisit it.
+- **Stop at enough, not at perfect.** When the unknowns left are cheap to change later, start building and record them as open questions.
+- **Write the answer down.** Intent, constraints, the decision, and the open questions go into the plan or the spec. An interview whose outcome lives only in the chat did not happen.
+
 ## The Process
 
 **Understanding the idea:**

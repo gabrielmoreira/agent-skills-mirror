@@ -93,7 +93,20 @@ npm run serve                 # serve dist/ at http://127.0.0.1:4330/
 
 ## Deploy
 
-`website/dist/` is a plain static folder. Publish it as it is.
+openartifact.net is a Cloudflare Worker with static assets (`wrangler.jsonc`). Each release deploys it: pushing a `v*`
+tag runs the Publish to npm workflow, whose `website` job (`.github/workflows/website.yml`) builds the tag, runs
+`npm run verify` and then `npm run deploy`, with the repository secret `CLOUDFLARE_API_TOKEN`. A push to `main` builds
+and checks the site but does not deploy it.
+
+To deploy between releases from a computer signed in to Cloudflare (`npx wrangler login`), build `main` and check it
+first:
+
+```bash
+SITE_URL=https://openartifact.net node website/build.mjs
+cd website && npm run verify && npm run deploy
+```
+
+Elsewhere, `website/dist/` is a plain static folder. Publish it as it is.
 
 - **GitHub Pages**: upload `dist/` with `actions/upload-pages-artifact`. It already has `.nojekyll` and `404.html`.
   For a project page, build with `SITE_BASE=/<repo>/`.

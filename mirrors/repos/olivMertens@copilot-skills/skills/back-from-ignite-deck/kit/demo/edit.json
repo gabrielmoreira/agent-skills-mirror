@@ -1,0 +1,19 @@
+{
+  "_comment": "Edit of the raw take (record.cjs) into the deck's demo video. Marks are the names logged by record.cjs. Regions (x, y, w) are in the 1600x900 frame (h = w*9/16).",
+  "out": "demo.mp4",
+  "chapters": "demo.chapters.json",
+  "fastForward": { "from": "ask", "fromOffset": 0.8, "to": "answer_done", "toOffset": 0.5, "targetSeconds": 20, "minSpeed": 4 },
+  "end": "end",
+  "hold": 6.0,
+  "stops": [
+    { "at": "answer_done", "offset": 3.0, "x": 960, "y": 105, "w": 640, "title": "Ground", "text": "What the agent retrieved, and from where" },
+    { "at": "trace", "offset": 3.0, "x": 20, "y": 120, "w": 1080, "title": "Measure", "text": "Every tool call is timed: start with the slowest step" },
+    { "at": "denied", "offset": 1.5, "x": 10, "y": 380, "w": 620, "title": "Govern", "text": "A non-approved model is denied at deployment time" }
+  ],
+  "acts": [
+    { "text": "1 · Ground  —  one question, several sources", "from": "open", "to": "read_done" },
+    { "text": "2 · Measure  —  trace and evaluation", "from": "trace", "to": "gov" },
+    { "text": "3 · Govern  —  approved models, budget", "from": "gov", "to": "END" }
+  ],
+  "fonts": { "bold": "C\\:/Windows/Fonts/segoeuib.ttf", "regular": "C\\:/Windows/Fonts/segoeui.ttf" }
+}

@@ -15,6 +15,8 @@ description: "Load to discover, install, connect, select accounts, govern, or ca
 First matching layer wins: workspace `policies:` (unoverrideable) → agent's profile rule set →
 profile base `policies:` → `sensitive: true` approval → `policy.default_mode`.
 Gateway holds credentials, enforces, executes and audits; sandbox holds only `KORTIX_TOKEN`.
+
+A connected app's events (a new email, an issue) are workspace events, `connector.<app>.<type>`, once a connector event trigger subscribes to them (`kortix triggers events --connector <slug>`, flag `event_triggers`). Hook them: `kortix-events`.
 </model>
 
 <fast-path>
@@ -94,6 +96,17 @@ pass its label in `--account` and report “Checked <work label>”.
 the account and chooses who can use it; you are told its name. Never install
 a second profile to get a second account.
 
+**Phone** numbers are accounts of `kortix_phone`. Kortix fills in the number you
+text and call from; name it with `--account` when the workspace has several:
+```sh
+kortix connectors accounts kortix_phone
+kortix connectors call kortix_phone send_message '{"to":"+14155550123","text":"On it."}' --account "<number or label>"
+kortix connectors call kortix_phone place_call '{"to":"+14155550123","mode":"agent"}'
+```
+A number on "replies only" texts and calls only people who reached it first.
+`"mode":"socket"` returns `audio_url`: a WebSocket URL with the call's live
+audio that you, or any client you give it to, connect to (PCM16LE, 16 kHz).
+
 **Email** inboxes are accounts of `kortix_email`. Kortix fills in `inbox_id`:
 ```sh
 kortix connectors accounts kortix_email
@@ -136,9 +149,9 @@ kortix connectors catalog show kortix:gmail         # every way to connect it + 
 Ways to connect, best first (the first is marked `recommended`):
 
 0. built by Kortix (`kind: kortix`): the channels Slack, Microsoft Teams,
-   Email, Telegram and Discord, and Computer. They are never installed. The
+   Email, Telegram, Discord and Phone, and Computer. They are never installed. The
    human sets them up: `kortix channels connect` (Slack; `--platform teams`),
-   `kortix channels email inboxes add`, Telegram and Discord on their web
+   `kortix channels email inboxes add`, `kortix channels phone add`, Telegram and Discord on their web
    pages, Computer
    with `npx --yes @kortix/agent-tunnel@latest connect` on that machine or
    the desktop app;
@@ -286,10 +299,10 @@ for the viewer. Load `kortix-system` → `<credentials>` for secure intake.
 - Confirm irreversible work before a destructive call.
 - `rm --apply`, `add --apply`, `catalog install` and the `policy` and
   `policy-sets` commands change `kortix.yaml` on the default branch at once,
-  with no change request. Run them only for what the human asked. To propose
-  a change for review, edit `kortix.yaml` in your clone and open a change
-  request; merging one that changes `connectors`, `policies` or `policy`
-  needs `workspace.connector.write`.
+  with no change request. Run them only for what the human asked. To change
+  it through a change request, edit `kortix.yaml` in your clone and open one
+  (act on its outcome line: `kortix-system`); merging one that changes
+  `connectors`, `policies` or `policy` needs `workspace.connector.write`.
 - Never write a key, token or password into a file: code, `kortix.yaml`
   (`headers:` included) or `.env`. Store it with `kortix secrets set` or
   `kortix secrets request` (Credentials above). A change request whose commits

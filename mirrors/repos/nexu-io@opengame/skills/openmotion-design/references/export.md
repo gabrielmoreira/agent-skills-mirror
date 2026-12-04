@@ -4,6 +4,10 @@
 
 Call `openmotion_design_project` with `action="export"`, `projectId`, `format`, and optional `versionId` / `filePath` / `outputPath`:
 
+- Export filenames preserve valid Unicode characters (including Chinese, Japanese and Korean titles) while stripping only path-unsafe characters.
+- The tool returns a safe same-origin `downloadUrl` (`/motion-api/design/projects/.../exports/...?download=1`), `filename`, `sizeBytes`, and `exportId` without leaking host OS filesystem paths. Present the download card or same-origin `downloadUrl` to the user rather than raw local paths.
+- For `pptx` deck exports, call `openmotion_design_verify` (`checkExportedPptx=true` or pass `exportId`) to verify 16:9 dimensions, slide count, non-empty slides, and speaker-notes coverage without external Python scripts.
+
 | Format | Output | Notes |
 | --- | --- | --- |
 | `zip` | Standard ZIP of visible project files | Portable source archive |

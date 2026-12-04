@@ -196,6 +196,7 @@ result lists the skipped ones in `warnings`.
 - **Remote skills:** Compares installed version with remote HEAD
 - **Modified skills:** Remote skills edited since install are `modified`; `update` skips them unless given `--merge` (keep edits, merge upstream) or `--force` (discard edits). `check <name> --diff` shows the edits
 - **Local skills:** Shown as "local source"
+- **New upstream:** Lists skills added to a source repo since the last install or update from it and not installed (`new_skills` in `--json`). Read-only; `update --discover` installs them. A source installed before this record existed reports none until its next install or update
 - **Targets validation:** Warns about unknown target names in skill-level `targets` field
 
 With `follow_source_links: true`, check a followed Git checkout by its link name:
@@ -218,6 +219,7 @@ skillshare update --all          # All tracked repos + skills
 skillshare update --all -n       # Preview updates
 skillshare update --all --diff   # Show file-level change summary
 skillshare update my-skill --merge  # Keep local edits, merge upstream changes
+skillshare update --all --discover  # Also install skills added upstream since the last install/update
 
 # Project
 skillshare update my-skill -p       # Update project skill
@@ -238,11 +240,14 @@ skillshare update _repo --force -p  # Discard local changes
 | `--skip-audit` | Skip security audit gate |
 | `--json` | JSON output |
 | `--diff` | Show file-level change summary after update |
+| `--discover` | Also install skills added to a source repo since the last install or update from it, through the same audit as `install`; not with `--dry-run`, skills only |
+
+`--discover` installs each new skill beside the skills already installed from its source (their shared group, else the top level); a name already in use is skipped. A blocked skill's row names its first finding, and Next names a `skillshare install` for each blocked or failed one, since the update records it as seen. Without it, an update that finds new skills prints how many were left, and the next `check` no longer lists them. With `--json`, the new skills an update left uninstalled are in `new_skills`.
 
 With `follow_source_links: true`, `update --all` skips followed Git checkouts,
 even with `--force`; update them by name instead.
 
-**Safety:** Tracked repos with uncommitted changes are skipped, and repos whose git status cannot be read fail. A remote skill whose files changed since install is skipped too; `check` reports it as `modified`. Use `--force` to override all three, or `--merge` to keep a modified skill's edits and merge upstream's changes into them. After a clean merge the skill stays `modified`, so later updates need `--merge` again.
+**Safety:** Tracked repos with uncommitted changes are skipped, and repos whose git status cannot be read fail. A remote skill whose files changed since install is skipped too; `check` reports it as `modified`. Use `--force` to override all three, or `--merge` to keep a modified skill's edits and merge upstream's changes into them. After a clean merge the skill stays `modified`, so later updates need `--merge` again. A tracked repo checked out on another branch than the one it records is skipped with an error (`checked out feature, tracking main`), and `--force` does not change that; `git switch` back first.
 
 Only one skillshare process updates a Git checkout at a time; another waits up to a minute, then fails with `another skillshare process is still updating <path>`.
 

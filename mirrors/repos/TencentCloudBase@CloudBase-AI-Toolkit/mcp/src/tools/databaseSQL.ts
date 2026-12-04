@@ -5,7 +5,7 @@ import {
   getEnvId,
   logCloudBaseResult,
 } from "../cloudbase-manager.js";
-import { ExtendedMcpServer } from "../server.js";
+import type { ExtendedMcpServer } from "../server-contract.js";
 import { t } from "../i18n/index.js";
 import { buildJsonToolResult, ToolNextStep } from "../utils/tool-result.js";
 import { getConsoleDevUrl } from "../utils/site-map.js";
@@ -18,7 +18,15 @@ const MYSQL_GATE_CACHE = new Map<string, boolean>();
  * Returns an error result if blocked, or null if MySQL is available/can't be determined.
  */
 async function checkMysqlGate(server: ExtendedMcpServer): Promise<any> {
-  const { envId } = server.cloudBaseOptions ?? {};
+  const options = server.cloudBaseOptions;
+  let envId = options?.envId;
+  if (!envId) {
+    try {
+      envId = await getEnvId(options);
+    } catch {
+      return null;
+    }
+  }
   if (!envId) return null;
 
   if (MYSQL_GATE_CACHE.has(envId)) {
@@ -33,7 +41,9 @@ async function checkMysqlGate(server: ExtendedMcpServer): Promise<any> {
   }
 
   try {
-    const manager = await getCloudBaseManager({ cloudBaseOptions: { envId } });
+    const manager = await getCloudBaseManager({
+      cloudBaseOptions: { ...options, envId },
+    });
     const envInfo: any = await manager.env.getEnvInfo?.();
     const backends = envInfo?.EnvInfo?.RuntimeBackends;
     if (backends?.postgresql === true && backends?.mysql !== true) {
@@ -45,10 +55,12 @@ async function checkMysqlGate(server: ExtendedMcpServer): Promise<any> {
         nextActions: [{ tool: "managePgDatabase", params: { action: "execute" }, description: t("databaseSQL.gate.useManagePg") }],
       });
     }
-  } catch { /* probe failure — allow through */ }
-
-  MYSQL_GATE_CACHE.set(envId, true);
-  return null;
+    MYSQL_GATE_CACHE.set(envId, true);
+    return null;
+  } catch {
+    // Probe failure is inconclusive. Do not cache a positive result.
+    return null;
+  }
 }
 const QUERY_MYSQL_DATABASE = "queryMysqlDatabase";
 const MANAGE_MYSQL_DATABASE = "manageMysqlDatabase";

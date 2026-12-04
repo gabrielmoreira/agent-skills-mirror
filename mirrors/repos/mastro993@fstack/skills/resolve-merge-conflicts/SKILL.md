@@ -75,13 +75,7 @@ During a rebase, run the fast checks (typecheck or build, and the tests of the f
 
 Done when every check passes, or fails identically on the base.
 
-## 6. Verify the app
-
-When the conflicting code changes what a user sees or does and the project runs locally (dev server, CLI, simulator), start it with the harness's run or preview tool or the documented start command. Exercise both sides' behavior: the landing side's feature, and the base change it was combined with.
-
-Done when you've seen both behaviors work, or can name what you couldn't run and why (secrets, services, hardware).
-
-## 7. Finish
+## 6. Finish
 
 - **Merge**: `git commit --no-edit`, adding a body line for each non-mechanical hunk: what was combined or dropped, and why.
 - **Rebase**: `GIT_EDITOR=true git rebase --continue` keeps each commit's message. Repeat steps 2–5 at every stop until git reports the rebase done, so every commit is replayed with its resolution. `git rebase --skip` would drop the commit's other changes along with its conflict.
@@ -93,13 +87,12 @@ When the conflict was a PR's, push: `git push` after a merge, `git push --force-
 
 Done when no operation is in progress and the result is either pushed or deliberately left local.
 
-## 8. Report
+## 7. Report
 
 For each non-mechanical conflict, give the file, each side's intent with its source (as links), and the resolution: combined, or the side taken and what the other loses. Cover all mechanical conflicts in one line. Then list:
 
 - the semantic conflicts found;
 - the checks run, with their results;
-- what you exercised in the app;
-- anything you couldn't recover or verify;
+- anything you couldn't recover;
 - bugs you noticed that are out of scope;
 - after a rebase, the starting SHA.

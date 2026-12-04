@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patterns, 72 file(s) materialized.
+Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patterns, 73 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 17 |
-| Files         | 72 |
+| Files         | 73 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -93,60 +93,61 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 16 | ✓ | [`scripts/e2e/opencode-diagnostics/README.md`](scripts/e2e/opencode-diagnostics/README.md) |
 | 17 | ✓ | [`scripts/e2e/opencode-input-modalities/README.md`](scripts/e2e/opencode-input-modalities/README.md) |
 | 18 | ✓ | [`scripts/e2e/opencode-status-recovery/README.md`](scripts/e2e/opencode-status-recovery/README.md) |
-| 19 | ✓ | [`scripts/e2e/sentry-sdk-envelope/README.md`](scripts/e2e/sentry-sdk-envelope/README.md) |
-| 20 | ✓ | [`scripts/fixtures/native-teammate-attachments/README.md`](scripts/fixtures/native-teammate-attachments/README.md) |
-| 21 | ✓ | [`scripts/tsconfig/README.md`](scripts/tsconfig/README.md) |
-| 22 | ✓ | [`src/features/agent-graph/README.md`](src/features/agent-graph/README.md) |
-| 23 | ✓ | [`src/features/announcements/README.md`](src/features/announcements/README.md) |
-| 24 | ✓ | [`src/features/chat-visualizations/README.md`](src/features/chat-visualizations/README.md) |
-| 25 | ✓ | [`src/features/CLAUDE.md`](src/features/CLAUDE.md) |
-| 26 | ✓ | [`src/features/custom-team-templates/README.md`](src/features/custom-team-templates/README.md) |
-| 27 | ✓ | [`src/features/document-preview/README.md`](src/features/document-preview/README.md) |
-| 28 | ✓ | [`src/features/editor-tab-sessions/README.md`](src/features/editor-tab-sessions/README.md) |
-| 29 | ✓ | [`src/features/external-agent-connection/README.md`](src/features/external-agent-connection/README.md) |
-| 30 | ✓ | [`src/features/gateway-provider/README.md`](src/features/gateway-provider/README.md) |
-| 31 | ✓ | [`src/features/manual-message-queue/README.md`](src/features/manual-message-queue/README.md) |
-| 32 | ✓ | [`src/features/member-log-reads/README.md`](src/features/member-log-reads/README.md) |
-| 33 | ✓ | [`src/features/notification-channels/README.md`](src/features/notification-channels/README.md) |
-| 34 | ✓ | [`src/features/notification-channels/renderer/assets/provider-logos/README.md`](src/features/notification-channels/renderer/assets/provider-logos/README.md) |
-| 35 | ✓ | [`src/features/opencode-compatibility/README.md`](src/features/opencode-compatibility/README.md) |
-| 36 | ✓ | [`src/features/opencode-runtime-installer/README.md`](src/features/opencode-runtime-installer/README.md) |
-| 37 | ✓ | [`src/features/pr-monitor/README.md`](src/features/pr-monitor/README.md) |
-| 38 | ✓ | [`src/features/project-folder/README.md`](src/features/project-folder/README.md) |
-| 39 | ✓ | [`src/features/recent-projects/README.md`](src/features/recent-projects/README.md) |
-| 40 | ✓ | [`src/features/task-folders/README.md`](src/features/task-folders/README.md) |
-| 41 | ✓ | [`src/features/team-direct-chats/README.md`](src/features/team-direct-chats/README.md) |
-| 42 | ✓ | [`src/features/team-group-chats/README.md`](src/features/team-group-chats/README.md) |
-| 43 | ✓ | [`src/features/team-import/README.md`](src/features/team-import/README.md) |
-| 44 | ✓ | [`src/features/team-message-history/README.md`](src/features/team-message-history/README.md) |
-| 45 | ✓ | [`src/features/team-project-context/README.md`](src/features/team-project-context/README.md) |
-| 46 | ✓ | [`src/features/team-provisioning/README.md`](src/features/team-provisioning/README.md) |
-| 47 | ✓ | [`src/features/team-read-recovery/README.md`](src/features/team-read-recovery/README.md) |
-| 48 | ✓ | [`src/features/team-task-detail/core/domain/README.md`](src/features/team-task-detail/core/domain/README.md) |
-| 49 | ✓ | [`src/features/team-templates/README.md`](src/features/team-templates/README.md) |
-| 50 | ✓ | [`src/features/user-attention/README.md`](src/features/user-attention/README.md) |
-| 51 | ✓ | [`src/features/workspace-trust/README.md`](src/features/workspace-trust/README.md) |
-| 52 | ✓ | [`src/renderer/features/CLAUDE.md`](src/renderer/features/CLAUDE.md) |
-| 53 | ✓ | [`tools/opencode-console-wrapper/README.md`](tools/opencode-console-wrapper/README.md) |
-| 54 | ✓ | [`tools/owned-process-broker/README.md`](tools/owned-process-broker/README.md) |
-| 55 | ✓ | [`vendor/pr-monitor/README.md`](vendor/pr-monitor/README.md) |
-| 56 | → | [`.github/CLA.md`](.github/CLA.md) |
-| 57 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
-| 58 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
-| 59 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 60 | → | [`AGENT_CRITICAL_GUARDRAILS.md`](AGENT_CRITICAL_GUARDRAILS.md) |
-| 61 | → | [`docs/development/ui-form-conventions.md`](docs/development/ui-form-conventions.md) |
-| 62 | → | [`docs/FEATURE_ARCHITECTURE_STANDARD.md`](docs/FEATURE_ARCHITECTURE_STANDARD.md) |
-| 63 | → | [`docs/GIT_DELIVERY_POLICY.md`](docs/GIT_DELIVERY_POLICY.md) |
-| 64 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
-| 65 | → | [`docs/research/desktop-comparison-2026-11-06.md`](docs/research/desktop-comparison-2026-11-06.md) |
-| 66 | → | [`docs/research/gastown-paperclip-comparison-2026-06-25.md`](docs/research/gastown-paperclip-comparison-2026-06-25.md) |
-| 67 | → | [`docs/research/openrig-comparison-2026-10-06.md`](docs/research/openrig-comparison-2026-10-06.md) |
-| 68 | → | [`docs/team-management/debugging-agent-teams.md`](docs/team-management/debugging-agent-teams.md) |
-| 69 | → | [`docs/team-management/team-provisioning-target-architecture.md`](docs/team-management/team-provisioning-target-architecture.md) |
-| 70 | → | [`README.md`](README.md) |
-| 71 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
-| 72 | → | [`src/features/README.md`](src/features/README.md) |
+| 19 | ✓ | [`scripts/e2e/pr-monitor/README.md`](scripts/e2e/pr-monitor/README.md) |
+| 20 | ✓ | [`scripts/e2e/sentry-sdk-envelope/README.md`](scripts/e2e/sentry-sdk-envelope/README.md) |
+| 21 | ✓ | [`scripts/fixtures/native-teammate-attachments/README.md`](scripts/fixtures/native-teammate-attachments/README.md) |
+| 22 | ✓ | [`scripts/tsconfig/README.md`](scripts/tsconfig/README.md) |
+| 23 | ✓ | [`src/features/agent-graph/README.md`](src/features/agent-graph/README.md) |
+| 24 | ✓ | [`src/features/announcements/README.md`](src/features/announcements/README.md) |
+| 25 | ✓ | [`src/features/chat-visualizations/README.md`](src/features/chat-visualizations/README.md) |
+| 26 | ✓ | [`src/features/CLAUDE.md`](src/features/CLAUDE.md) |
+| 27 | ✓ | [`src/features/custom-team-templates/README.md`](src/features/custom-team-templates/README.md) |
+| 28 | ✓ | [`src/features/document-preview/README.md`](src/features/document-preview/README.md) |
+| 29 | ✓ | [`src/features/editor-tab-sessions/README.md`](src/features/editor-tab-sessions/README.md) |
+| 30 | ✓ | [`src/features/external-agent-connection/README.md`](src/features/external-agent-connection/README.md) |
+| 31 | ✓ | [`src/features/gateway-provider/README.md`](src/features/gateway-provider/README.md) |
+| 32 | ✓ | [`src/features/manual-message-queue/README.md`](src/features/manual-message-queue/README.md) |
+| 33 | ✓ | [`src/features/member-log-reads/README.md`](src/features/member-log-reads/README.md) |
+| 34 | ✓ | [`src/features/notification-channels/README.md`](src/features/notification-channels/README.md) |
+| 35 | ✓ | [`src/features/notification-channels/renderer/assets/provider-logos/README.md`](src/features/notification-channels/renderer/assets/provider-logos/README.md) |
+| 36 | ✓ | [`src/features/opencode-compatibility/README.md`](src/features/opencode-compatibility/README.md) |
+| 37 | ✓ | [`src/features/opencode-runtime-installer/README.md`](src/features/opencode-runtime-installer/README.md) |
+| 38 | ✓ | [`src/features/pr-monitor/README.md`](src/features/pr-monitor/README.md) |
+| 39 | ✓ | [`src/features/project-folder/README.md`](src/features/project-folder/README.md) |
+| 40 | ✓ | [`src/features/recent-projects/README.md`](src/features/recent-projects/README.md) |
+| 41 | ✓ | [`src/features/task-folders/README.md`](src/features/task-folders/README.md) |
+| 42 | ✓ | [`src/features/team-direct-chats/README.md`](src/features/team-direct-chats/README.md) |
+| 43 | ✓ | [`src/features/team-group-chats/README.md`](src/features/team-group-chats/README.md) |
+| 44 | ✓ | [`src/features/team-import/README.md`](src/features/team-import/README.md) |
+| 45 | ✓ | [`src/features/team-message-history/README.md`](src/features/team-message-history/README.md) |
+| 46 | ✓ | [`src/features/team-project-context/README.md`](src/features/team-project-context/README.md) |
+| 47 | ✓ | [`src/features/team-provisioning/README.md`](src/features/team-provisioning/README.md) |
+| 48 | ✓ | [`src/features/team-read-recovery/README.md`](src/features/team-read-recovery/README.md) |
+| 49 | ✓ | [`src/features/team-task-detail/core/domain/README.md`](src/features/team-task-detail/core/domain/README.md) |
+| 50 | ✓ | [`src/features/team-templates/README.md`](src/features/team-templates/README.md) |
+| 51 | ✓ | [`src/features/user-attention/README.md`](src/features/user-attention/README.md) |
+| 52 | ✓ | [`src/features/workspace-trust/README.md`](src/features/workspace-trust/README.md) |
+| 53 | ✓ | [`src/renderer/features/CLAUDE.md`](src/renderer/features/CLAUDE.md) |
+| 54 | ✓ | [`tools/opencode-console-wrapper/README.md`](tools/opencode-console-wrapper/README.md) |
+| 55 | ✓ | [`tools/owned-process-broker/README.md`](tools/owned-process-broker/README.md) |
+| 56 | ✓ | [`vendor/pr-monitor/README.md`](vendor/pr-monitor/README.md) |
+| 57 | → | [`.github/CLA.md`](.github/CLA.md) |
+| 58 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
+| 59 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
+| 60 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 61 | → | [`AGENT_CRITICAL_GUARDRAILS.md`](AGENT_CRITICAL_GUARDRAILS.md) |
+| 62 | → | [`docs/development/ui-form-conventions.md`](docs/development/ui-form-conventions.md) |
+| 63 | → | [`docs/FEATURE_ARCHITECTURE_STANDARD.md`](docs/FEATURE_ARCHITECTURE_STANDARD.md) |
+| 64 | → | [`docs/GIT_DELIVERY_POLICY.md`](docs/GIT_DELIVERY_POLICY.md) |
+| 65 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
+| 66 | → | [`docs/research/desktop-comparison-2026-11-06.md`](docs/research/desktop-comparison-2026-11-06.md) |
+| 67 | → | [`docs/research/gastown-paperclip-comparison-2026-06-25.md`](docs/research/gastown-paperclip-comparison-2026-06-25.md) |
+| 68 | → | [`docs/research/openrig-comparison-2026-10-06.md`](docs/research/openrig-comparison-2026-10-06.md) |
+| 69 | → | [`docs/team-management/debugging-agent-teams.md`](docs/team-management/debugging-agent-teams.md) |
+| 70 | → | [`docs/team-management/team-provisioning-target-architecture.md`](docs/team-management/team-provisioning-target-architecture.md) |
+| 71 | → | [`README.md`](README.md) |
+| 72 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
+| 73 | → | [`src/features/README.md`](src/features/README.md) |
 
 ---
 

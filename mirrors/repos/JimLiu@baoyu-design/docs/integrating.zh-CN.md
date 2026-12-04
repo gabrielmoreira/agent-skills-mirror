@@ -37,7 +37,7 @@
 | 3. 页面放进你的界面 | `open` 回调和嵌入方式 | 聊天旁边的页面 | 同上，另外 **Ask** 会新建或打开你的会话 |
 | 4. 作品库 | 根据作品事件生成卡片或列表 | 消息下面的卡片，或你自己的作品列表 | 同上 |
 
-已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity 和 ZCode 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）和 OMP（`plugins/omp`）是基于 kit 的完整适配器；Hermes Agent（`plugins/hermes`）是通过 `open-artifact harness --stdio` 接入的 Python 完整适配器。[`plugins/README.md`](../plugins/README.md) 列出了它们。
+已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity、Grok Build、ZCode 和 Devin 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）和 OMP（`plugins/omp`）是基于 kit 的完整适配器；Hermes Agent（`plugins/hermes`）是通过 `open-artifact harness --stdio` 接入的 Python 完整适配器。[`plugins/README.md`](../plugins/README.md) 列出了它们。
 
 ## 第 0 层：skill 和命令行
 
@@ -74,7 +74,7 @@ node <plugin>/skills/open-artifact/scripts/open-artifact.mjs mcp --harness my-ag
 
 会话 id 来自 profile 的 `sessionEnv`。如果你的应用在它打开的每个终端里都设置这个变量，连人自己运行的命令也有（比如 Orca 的 `ORCA_PANE_KEY`），它就不能当 `sessionEnv`，因为 `sessionEnv` 会把命令标记为 agent 的；改在命令行上指明：`mcp --harness my-agent --session-env MY_PANE_ID`。
 
-只用 MCP 的 Agent 在下一次工具结果的 `messages` 里收到评论。如果应用有 hooks，在 hooks 里运行 `open-artifact hook <event> --harness my-agent`，评论就会在会话开始、人发下一条消息、回合结束时送到。hook 从 stdin 读你应用的 hook 输入，并按你应用的格式回答；用哪种格式由 profile 的 `hookDialect` 决定（`claude-code`、`cursor`、`copilot`、`antigravity`，或你自己的映射，见 [Profile 参考](spec/profile.zh-CN.md)）。
+只用 MCP 的 Agent 在下一次工具结果的 `messages` 里收到评论。如果应用有 hooks，在 hooks 里运行 `open-artifact hook <event> --harness my-agent`，评论就会在会话开始、人发下一条消息、回合结束时送到。hook 从 stdin 读你应用的 hook 输入，并按你应用的格式回答；用哪种格式由 profile 的 `hookDialect` 决定（`claude-code`、`cursor`、`copilot`、`antigravity`、`grok`，或你自己的映射，见 [Profile 参考](spec/profile.zh-CN.md)）。
 
 用一个 profile 告诉 daemon 你的 harness 是什么。把它放在插件里，由人（或在人自己的终端里运行的安装程序）添加：
 
@@ -186,6 +186,17 @@ export function wakeHandler(sessions, { onWake = () => undefined } = {}) {
 ```
 
 只有所有者的话才变成用户回合。作品分享对象写的评论、后台任务完成的通知，都是 Agent 在下一回合看到的提示。接不住时回答 `failed`：daemon 会把消息留在收件箱里。[唤醒](integrating/wake.zh-CN.md) 解释每种回答，以及为什么要这样分流。
+
+用户在主页新建的作品没有可以唤醒的会话。传入 `startSession` 后，它的页面会提供在你的应用里开“新会话”，即使你的应用当时一个会话都没挂上：kit 会声明 `caps.sessions.start`，你的回调负责新开一个会话，并把 `text` 作为它的第一条消息（[新开一个会话](integrating/wake.zh-CN.md#新开一个会话)）：
+
+```js
+startSession: async ({ text, artifact }) => {
+  const session = await myApp.newSession({ title: artifact.title, firstMessage: text });
+  return { session: session.id }; // daemon 会把它设为作品的所有者
+},
+```
+
+再传入 `sessionModels`，用户就能先挑模型和它的推理强度；它们作为 `model` 和 `effort` 传给 `startSession`（[让用户挑模型](integrating/wake.zh-CN.md#让用户挑模型)）。
 
 ### 检查
 
@@ -316,7 +327,9 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | `adapter` | 同一个文件，`"source": "adapter"` | 你的适配器，在 `hello` 里（`profile`） | 随附的 profile，逐字段覆盖 |
 | `shipped` | 运行时里的 `packages/daemon/harnesses/<name>.json` | Open Artifact 的发布版本 | 默认值 |
 
-适配器几乎可以报告关于自己的一切，但永远不能设置 `nudge`、`mcp`、`skillsDir`、`sessionWorkspace`、`source` 或 `name`：`nudge` 和 `sessionWorkspace` 会让 daemon 运行程序或读取文件，所以只有随 Open Artifact 发布的文件或人自己添加的文件才能写它们。报告的 profile 永远不会覆盖人自己的文件。[Profile 参考](spec/profile.zh-CN.md) 列出每个字段。
+适配器几乎可以报告关于自己的一切，但永远不能设置 `nudge`、`start`、`mcp`、`skillsDir`、`sessionWorkspace`、`source` 或 `name`：`nudge`、`start` 和 `sessionWorkspace` 会让 daemon 运行程序或读取文件，所以只有随 Open Artifact 发布的文件或人自己添加的文件才能写它们。报告的 profile 永远不会覆盖人自己的文件。[Profile 参考](spec/profile.zh-CN.md) 列出每个字段。
+
+没有适配器的应用，也能作为“新会话”提供给没有会话拥有的作品：它 profile 里的 `start` 写明 daemon 用哪条命令行去新开会话（[Profile 参考](spec/profile.zh-CN.md#start)）。
 
 把应用给人看的名字写在 profile 的 `title` 里；用 kit 时，`createHarness({ profile: { title: 'My App' } })` 会在 `hello` 里报告它。Shell 在所有给人看 harness 名字的地方都用它：提问面板（“消息会发给做这个作品的 My App 会话”）、打开会话的按钮和菜单项，以及首页上的所有者标记。没有标题时，Shell 原样显示你的 harness 名字。
 
@@ -340,7 +353,7 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 主题 | 页面 |
 | --- | --- |
 | 三个工具、操作类别、会话权限、归属 | [integrating/tools.zh-CN.md](integrating/tools.zh-CN.md) |
-| 唤醒的路由、回答、恢复、nudge | [integrating/wake.zh-CN.md](integrating/wake.zh-CN.md) |
+| 唤醒的路由、回答、恢复、新开会话、nudge | [integrating/wake.zh-CN.md](integrating/wake.zh-CN.md) |
 | 框架、顶层视图、源、缩略图、主题 | [integrating/embedding.zh-CN.md](integrating/embedding.zh-CN.md) |
 | 页面在另一台电脑上的类型 | [integrating/remote-types.zh-CN.md](integrating/remote-types.zh-CN.md) |
 | 哪个运行时会启动、更新、锁定版本 | [integrating/runtime.zh-CN.md](integrating/runtime.zh-CN.md) |

@@ -84,9 +84,11 @@ rendering of it: `designs/hiring-plan-2027/`).
 - A refused call prints `{"ok": false, "code", "message", "data"?}` and exits 1; nothing of it was written. Its
   message says what to fix; fix that, don't resend it unchanged. A usage error prints `{"error", "message"}` on
   stderr and exits 2.
-- **While the page's server has the doc open**, every call goes through it: the open pages show a write at once,
-  and the server is the only writer, so never edit the JSON files by hand. A server started before the skill was
-  updated keeps the old code: `stop`, then `open`.
+- **While the page's server has the doc open**, send your calls through it: the open pages show a write at once.
+  The commands here find a server `open` started and go through it; under Open Artifact, run them with its
+  `Artifact call` tool. A command that cannot reach the server (a sandbox without local network) writes the folder
+  itself: it waits for a write in progress, and the open pages show it a moment later. Never edit the JSON files by
+  hand. A server started before the skill was updated keeps the old code: `stop`, then `open`.
 - `open` starts a server on this machine: if your commands run in a sandbox without local network, run `open`,
   `share` and `wait` with local network allowed, asking for that permission if your commands need approval.
   Commands that only read and write files work in the sandbox. The page's address changes when the server

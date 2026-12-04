@@ -30,7 +30,7 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
   - `frame` — builds `dist/daemon/frame-host/`; its `client/` holds `runtime.js`, `shell.js` and `imports.js`, plus `sample.js`, `mcp.js` and `mcp-shell.js`, which a page loads only on its first `use("sample")` or `use("mcp")`
   - `dsh` — builds `plugins/dsh/` (`lib/`, the vendored daemon in `vendor/`, and the launcher `scripts/open-artifact.mjs` that makes the folder a runtime folder); `lib/client.js` bundles the library page from `packages/library-page`, with React left to DSH's loader
   - `sea` — the single executable `dist/sea/open-artifact-<platform>-<arch>` for this platform (`scripts/build-sea.mjs`; `--node <file>` or `OPEN_ARTIFACT_SEA_NODE` picks the Node to embed, an official build of Node 25.5+). Never part of the full build; needs `npm run build` and `node scripts/build-skill.mjs` first.
-- `node scripts/build-plugins.mjs --only <app>` — builds one plugin (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `zcode`, `chatgpt`, `orca`). Pass `--no-skill` to reuse an already-built skill. `orca` carries no skill: its worker is bundled to `dist/main.mjs`.
+- `node scripts/build-plugins.mjs --only <app>` — builds one plugin (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `chatgpt`, `orca`). Pass `--no-skill` to reuse an already-built skill. `orca` carries no skill: its worker is bundled to `dist/main.mjs`.
 - `node scripts/build-wasm.mjs` — compiles Rust crates under `crates/` and updates committed output under `packages/wasm-*/generated/`.
 
 ## Testing & verification
@@ -62,12 +62,25 @@ folder, and `e2e/run.mjs` does the same for the suites: a test that makes an art
 writes into the real `~/OpenArtifact`. Running one test file by hand, pass the same flag
 (`node --import ./scripts/test-env.mjs --test <file>`), or use `packages/daemon/test/helpers.ts`, which sets it too.
 
+Both also point `OPEN_ARTIFACT_APP_HOME` at an empty temporary folder (unless it is set): the home folder `~/` stands
+for in a profile's `nudge` and `start` (`appHome` in `packages/daemon/src/nudge.ts`; default: the person's home), where
+agent apps keep their programs and the files they write while they run. A daemon under test therefore never offers,
+wakes or starts a session of an agent app it would find there, such as an Antigravity that happens to be running on the
+machine (its hub file is looked for under `~/.gemini`). A command a profile names by an absolute path or on `PATH`
+(Codex's `nudge`) is not looked for under it. `helpers.ts` does not set this one, so pass the preload when running a
+daemon test file by hand.
+
 The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the
 release workflows' version), on Ubuntu, for every pull request and every push to
 `main`. Check (Windows) (`.github/workflows/ci-windows.yml`) runs the same steps on Windows. It is a workflow of its
 own, with its own concurrency group, so a slow or stuck run there never keeps the next Check run waiting; a new push
 replaces its run in progress, and a run is stopped after 20 minutes. Its job checks out with LF line endings. Neither
 workflow runs the E2E suites, which need Chrome; run those yourself for the types a change touches.
+
+Website (`.github/workflows/website.yml`) runs for the same pull requests and pushes: the root `npm ci` and
+`npm run build`, the website's own installs, the playground's typecheck, `node website/build.mjs` and
+`cd website && npm run verify` in the runner's Chrome. A failed run keeps the demos' screenshots as the
+`website-screenshots` artifact. The release workflow calls it to deploy the site (see [Releasing](#releasing)).
 
 #### Tests that also run on Windows
 
@@ -84,9 +97,8 @@ The unit tests pass on Windows, and a new test has to as well. What usually brea
   the rest of the test running and leave out only that assertion (`if (process.platform !== 'win32') …`), or skip the
   one test with its reason (`{ skip: process.platform === 'win32' ? 'why' : false }`).
 - **Programs on the PATH.** A bare name finds only an `.exe`; npm's commands are `.cmd` files.
-- **The room in Node.** The suites in `packages/host-cloudflare/test` that run the room on its SQLite file system are
-  skipped on Windows: that file system is POSIX, as in workerd, while the host code it runs joins paths with
-  `node:path`.
+- **The room in Node.** The room's SQLite file system uses POSIX paths, as in workerd. The product room host suite
+  loads hosted code with POSIX path handling on every platform. The standalone room suite is skipped on Windows.
 
 E2E tests copy built `artifact-types/` folders into isolated temporary directories outside the repo and drive them with Node's WebSocket client over Chrome DevTools Protocol (see `e2e/README.md`).
 
@@ -96,7 +108,9 @@ From the root, `npm run desktop` (`scripts/dev-desktop.mjs`) installs missing de
 the root runtime and skill plus Desktop, then serves the renderer through loopback Vite with React Fast Refresh and
 CSS hot updates. Main/preload changes rebuild and restart Electron; runtime inputs also rebuild, stop the dedicated
 daemon and copy the runtime before restarting, so same-version source changes take effect. Defaults: gitignored
-`.desktop-dev/`, daemon port 4890; override with `--home` / `--port`. `--shared-home` runs on the default home and the
+`.desktop-dev/`, daemon port 4890, new artifacts in `<home>-workspace/` (guarded runs pass
+`OPEN_ARTIFACT_HOME_WORKSPACE`); override with `--home` / `--port`. Agents use the default home's daemon, so a
+take-over prompt copied from this run does not reach them (the agent is told so); use `--shared-home` to try that. `--shared-home` runs on the default home and the
 daemon the person's agents use instead (`profile.sharedHome`): no runtime handed to the kit (that daemon is never
 replaced, and the checkout's runtime is never registered there), no `stopDaemon`, no `runtime.pin`, runtime
 updates left on, and runtime changes after the first build rebuild Desktop only (`sharedRuntimeChange`). A per-profile launcher lock prevents two watchers
@@ -191,7 +205,8 @@ frame-host client that the root `npm run build` produced and bundles the Docs/Sh
 `node website/build.mjs` builds both into `website/dist/` (site at the root, playground under `playground/`; `SITE_BASE`,
 `SITE_URL`); `cd website && npm run verify` checks every internal link, the home page's live stage (which frames the
 demos and plays their replays) and the playground's headless-Chrome checks against it (`playground/scripts/verify.mjs`,
-one file of checks per demo in `scripts/verify/`, each demo's replay included). See `website/README.md`.
+one file of checks per demo in `scripts/verify/`, each demo's replay included). The Website workflow runs both on every
+pull request and push to `main`, and a release deploys the result to openartifact.net. See `website/README.md`.
 
 ## Releasing
 
@@ -205,10 +220,13 @@ The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which 
    `[x.y.z]: https://github.com/JimLiu/open-artifact/compare/v<prev>...vx.y.z`
    From 0.14.0, when a file in `INTEGRATOR_PATHS` (`scripts/changelog.mjs`: `packages/protocol/src/{harness,wake,shell}.ts`, `packages/harness-kit/src/`, `packages/daemon/harnesses/`, `packages/daemon/src/stdio-bridge.ts`) changed since the previous tag, the entry also needs `### Integrators` saying what changed for apps built on the Harness API or the kit (or that nothing they use did).
 4. **Verify changelog**: `node scripts/changelog.mjs --check x.y.z` (it fails a release that needs `### Integrators` and lacks it, naming the files; in a shallow clone it skips that rule with a warning). The Publish to npm workflow checks out with `fetch-depth: 0`, so there the rule is always checked.
-5. **Commit, tag, and push**: tag `vx.y.z` and push the tag. `.github/workflows/publish-npm.yml` validates the changelog entry, publishes new versions to npm via trusted publishing, attaches `open-artifact-plugins.zip` to the GitHub Release, uses the changelog entry as release notes, and—when the `ANTIGRAVITY_DEPLOY_KEY` (or `ANTIGRAVITY_REPO_TOKEN`) secret is configured—syncs `dist/plugins/antigravity/` to `JimLiu/open-artifact-agy` via `scripts/publish-antigravity-repo.mjs` (for `agy plugin install https://github.com/JimLiu/open-artifact-agy`), and—when the `ORCA_PLUGIN_DEPLOY_KEY` (or `ORCA_PLUGIN_REPO_TOKEN`) secret is configured—commits `dist/plugins/orca/` to `JimLiu/open-artifact-orca` and tags it `vx.y.z` via `scripts/publish-orca-repo.mjs` (Orca installs the newest `vX.Y.Z` tag there, for `orca plugin install JimLiu/open-artifact-orca`; the script refuses a tag whose version is not `plugins/orca/orca-plugin.json`'s).
+5. **Commit, tag, and push**: tag `vx.y.z` and push the tag. `.github/workflows/publish-npm.yml` validates the changelog entry, publishes new versions to npm via trusted publishing, attaches `open-artifact-plugins.zip` to the GitHub Release, uses the changelog entry as release notes, and—when the `ANTIGRAVITY_DEPLOY_KEY` (or `ANTIGRAVITY_REPO_TOKEN`) secret is configured—syncs `dist/plugins/antigravity/` to `JimLiu/open-artifact-agy` via `scripts/publish-antigravity-repo.mjs` (for `agy plugin install https://github.com/JimLiu/open-artifact-agy`), and—when the `GROK_PLUGIN_DEPLOY_KEY` (or `GROK_PLUGIN_REPO_TOKEN`) secret is configured—syncs `dist/plugins/grok/` to `JimLiu/open-artifact-grok` via `scripts/publish-grok-repo.mjs` (for `grok plugin install JimLiu/open-artifact-grok --trust`; that repository is what the Grok plugin marketplace lists), and—when the `ORCA_PLUGIN_DEPLOY_KEY` (or `ORCA_PLUGIN_REPO_TOKEN`) secret is configured—commits `dist/plugins/orca/` to `JimLiu/open-artifact-orca` and tags it `vx.y.z` via `scripts/publish-orca-repo.mjs` (Orca installs the newest `vX.Y.Z` tag there, for `orca plugin install JimLiu/open-artifact-orca`; the script refuses a tag whose version is not `plugins/orca/orca-plugin.json`'s), and—when the `SKILLS_DEPLOY_KEY` (or `SKILLS_REPO_TOKEN`) secret is configured—commits the built `skills/open-artifact/` to `JimLiu/open-artifact-skills` (at `skills/open-artifact/`, not the root: the Skills CLI's snapshot install keeps only `SKILL.md` of a root skill; `skills/README.md` becomes the repository's README) and tags it `vx.y.z` via `scripts/publish-skills-repo.mjs` (for `npx skills add JimLiu/open-artifact-skills`; the script refuses a tag whose version is not the skill's `vendor/runtime.json`).
+6. **The website follows**: once the publish job has passed, the same run's `website` job (`.github/workflows/website.yml` with `deploy: true`) builds the tag, runs the website's checks and deploys it to openartifact.net with `wrangler deploy`. It needs the repository secret `CLOUDFLARE_API_TOKEN` (a Cloudflare API token that may deploy the Worker: the "Edit Cloudflare Workers" template) and fails without it. When the job fails, the packages are already published: fix the cause and re-run the failed job, or, when the fix is a new commit, deploy from a computer (see `website/README.md`).
 
 Local/first-time helpers:
 - `node scripts/publish-npm.mjs --dry-run` — preview local npm publishing.
 - `node scripts/publish-npm.mjs --claim` — claim a brand-new npm package and register the GitHub Actions workflow as its trusted publisher.
 - `node scripts/publish-antigravity-repo.mjs [--build] [--dry-run]` — sync `dist/plugins/antigravity/` to `JimLiu/open-artifact-agy` and push the `v<version>` tag locally.
+- `node scripts/publish-grok-repo.mjs [--build] [--dry-run]` — sync `dist/plugins/grok/` to `JimLiu/open-artifact-grok` and push the `v<version>` tag from this computer (`--dry-run` lists the changes and pushes nothing).
 - `node scripts/publish-orca-repo.mjs [--build] [--dry-run]` — commit `dist/plugins/orca/` to `JimLiu/open-artifact-orca` and push the `v<version>` tag from this computer (`--dry-run` lists the changes and pushes nothing).
+- `node scripts/publish-skills-repo.mjs [--build] [--dry-run]` — commit the built `skills/open-artifact/` to `JimLiu/open-artifact-skills` and push the `v<version>` tag from this computer (`--dry-run` lists the changes and pushes nothing).

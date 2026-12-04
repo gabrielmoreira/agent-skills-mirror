@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spec Review"
+  short_description: "Give a spec or plan fresh eyes and report only the gaps that survive verification"

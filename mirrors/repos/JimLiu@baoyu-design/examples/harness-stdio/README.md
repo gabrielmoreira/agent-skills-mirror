@@ -37,8 +37,11 @@ Options: `--harness` (default `example-stdio`), `--session` (default `py-1`), `-
 2. `hello` comes first and carries no token (the bridge reads `daemon.json`); its `harness` must equal `--harness`.
    Its `caps` say which calls you answer: `wake` gets you `wake.deliver`, `open` gets you `host.open`, `sample` gets
    you `sample.create` (a page's model round: [sampling](../../docs/integrating/sampling.md#without-the-kit)) and
-   `mcp` gets you `mcp.listTools` and `mcp.callTool` ([connectors](../../docs/integrating/connectors.md#without-the-kit)).
-   This host declares neither.
+   `mcp` gets you `mcp.listTools` and `mcp.callTool` ([connectors](../../docs/integrating/connectors.md#without-the-kit)),
+   and `sessions: {"start": true}` gets you `session.start` (the person has your app start a new session:
+   [wake](../../docs/integrating/wake.md#starting-a-new-session)); with `"models": true` next to it you also get
+   `session.models` (the models that session can run on, for the person to pick one). This host declares none of the
+   three.
 3. Everything else is the Harness API as over the WebSocket: `session.attach`, `tools.list`, `tools.call` (with
    `caller: {session, workspace}`), `subscribe`, `skill.get`, …
 4. The bridge's own requests have ids `d1`, `d2`, …; answer each with the same id. They can arrive while one of your

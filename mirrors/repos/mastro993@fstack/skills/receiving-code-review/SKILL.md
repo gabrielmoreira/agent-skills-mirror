@@ -1,7 +1,7 @@
 ---
 name: receiving-code-review
 description: Use when the user wants review feedback on their change dealt with, such as "address the review", "handle the PR comments", "go through the bot feedback", "what do we do about the bot's comments?", or "the fixes are pushed, finish the review replies", or when a review-findings.json from the code-review skill arrives. Not for writing a review.
-compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to a subagent, or to the fixing skill the user names.
+compatibility: Needs git, jq, python3, and for pull requests the gh CLI (authenticated). Pipeline mode hands fixes to a subagent that follows the implement skill from the same plugin, or the fixing skill the user names.
 ---
 
 # Receiving code review
@@ -90,8 +90,8 @@ Done when the plan validates.
 ## 4. Hand off the fixes (pipeline)
 
 1. Post the reject and clarify replies: `scripts/post_replies.sh resolution-plan.json`. It holds accepted items back until their fix is published and never posts on needs-human items.
-2. Hand the plan to a fresh subagent with this brief, opening it with "Load <skill>." when the user named a fixing skill; without subagents, follow the brief yourself, working from the plan alone:
-   > Fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order go in one commit. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Run the project's checks, commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch>. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
+2. Hand the plan to a fresh subagent with this brief, naming the fixing skill the user named in place of the implement skill; without subagents, follow the implement skill yourself under the brief's rules, working from the plan alone:
+   > Follow the implement skill to fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order share one fix commit, which its red test commit may precede. These rules win over the skill's. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Skip the skill's review step: each fix is checked against its brief after you report, and the PR's reviewers check it too. Commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch>. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
 3. The fixer doesn't judge. A brief it can't meet comes back to you, and you decide that item again.
 
 Done when each ordered accept item has a pushed commit or a reason.

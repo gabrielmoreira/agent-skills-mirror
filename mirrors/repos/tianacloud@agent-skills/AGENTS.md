@@ -1,0 +1,309 @@
+# Repository Guidance
+
+This repository contains Agent Skills for Tiana Cloud. The directories directly
+under `skills/` are the canonical source for every distribution format.
+
+- Keep each `SKILL.md` concise and move conditional detail into directly linked
+  files under `references/`.
+- Describe shipped behavior from current product documentation and
+  implementations. Keep proposed interfaces visibly marked as preview or
+  design-only.
+- Do not add an MCP declaration until Tiana has a real user-facing MCP service.
+- Keep the version in `package.json`, `plugin.json`, skill metadata, and
+  WorkBuddy packaging metadata aligned.
+- Run `npm run validate:ci` before submitting changes.
+
+Template file installation format 2 is a coordinated source candidate until the
+target service is deployed and its file capability enabled. File seeds come from
+the reviewed source archive, are emitted as independent installation materials,
+and keep source.zip for server byte comparison. An installer's direct mode is
+independent of a publisher omitting source; --without-source remains available
+for no-file legacy packages. Preserve the shared raw UTF-8 digest vector, 16 MiB/
+256-file limits, safe paths, clean-build exclusion and root platform-icon exception.
+Ordinary source initialization explicitly prepares the new Web's file directory
+once; Web updates never reseed modified/deleted files. Validate packaging and
+canonical distributions without treating local checks as cloud acceptance. This
+work does not bump package versions, install skills globally or publish npm.
+
+
+## Skill 分发内容保持平台中立
+
+- 所有对外分发的 Skill 内容禁止出现宿主或竞品平台名称，包括 WorkBuddy、千问／QwenWork、豆包／Doubao 等。此要求覆盖 SKILL.md、frontmatter、references、脚本、示例、文件名、链接及随技能发布的 README；所有渠道使用同一份平台中立内容。
+- Skill 只描述 Tiana 能力，以及通用的宿主环境、实际 CLI 入口、来源参数和升级方式。不要把平台名单、渠道值、专用目录名或某个平台的接入说明写入 Skill。
+- 平台名称、渠道常量及专用适配留在各平台的打包脚本、连接器配置和独立接入材料中，不复制进 Skill。不得用“仅在其他平台时执行”等条件说明把这些名称带回 Skill。
+- 修改后运行 `npm run validate:ci`；发布前检查最终 npm 与各渠道 ZIP 中的全部 Skill 文件（含嵌套 ZIP）。必须同时修正规范源和重新生成的发布包，不能只改某份临时产物。
+
+## Platform packaging
+
+For platform delivery, run the corresponding script from the repository root:
+
+- Doubao: `./scripts/doubao_packaging` generates the complete delivery ZIP.
+- WorkBuddy: `./scripts/workbuddy_packaging` generates the Connector ZIP.
+- QwenWork: `./scripts/qwen_packaging` generates one desktop CLI and Skills ZIP.
+
+All scripts run without arguments and print the final ZIP's absolute path last.
+Doubao and Qwen builds require Go, Python and npm on the packaging machine;
+they download pinned CLI module source and published Skills. Their native CLI
+binaries run without a Go installation.
+
+## Management origin and public installation
+
+CLI defaults to online when TIANA_API_ORIGIN is absent. Inherit a configured
+launcher environment. When the user explicitly selects an origin in the current
+task, pass that same value to every subsequent CLI/native Git subprocess using
+the execution environment or the same shell invocation. Separate tool calls do
+not share exports. Keep this task selection out of persistent startup files,
+skill installation files and app source. CLI account/pending state is origin-scoped.
+
+The installer copies canonical skills; first use installs a missing CLI and then
+continues the user's application task. Require CLI 1.0.1 or a newer stable release;
+existing installations upgrade through the confirmed update flow. Online uses
+system CA trust. Staging trust is bundled and selected by CLI; browser trust is a
+developer prerequisite. WorkBuddy fixes online through its cli.json environment
+and uses ordinary login/status/logout, including status quota-failure behavior.
+
+## Account-authenticated application guidance (2026-09-27)
+
+User authorized adapting skills to serverless-js/CLI account authentication and
+explicitly required no old-version compatibility or fallback. This is a deliberate
+migration of generated application guidance, not a release of the underlying SDK
+or hosted runtime. Preserve the management-origin selection rules above.
+
+- Canonical SQL examples live in tiana-sqlite/references/js-sdk.md. Require a
+  verified SDK supporting auth: TianaAuthProvider and window.tiana.auth. Reuse the
+  shared provider/adapter; connection() supplies routing/protocol metadata only.
+  Do not read tianaToken snapshots, pass both credential sources or fall back to
+  instance/static tokens when a provider is unavailable or fails.
+- No release containing the new SDK auth interface has been published by this
+  task. Use only an authorized verified candidate or a subsequently verified real
+  release, never invent a version. No dependency/skill version bump in this task.
+- CLI local preview delivers a separate browser login's account/tenant access
+  token. Refresh stays in CLI memory; the original CLI account file is untouched.
+  The token has broader permissions than an endpoint grant. Hosted MGR Bootstrap
+  must be upgraded before publishing applications generated by these instructions;
+  report that dependency as blocked, not as an excuse to generate legacy code.
+- No skill-owned refresh loop, refresh-token read/storage, origin override or SQL
+  replay. Ambiguous refresh needs login; ambiguous writes need independent reads.
+  Browser brokers may expose generic errors rather than specific SDK error codes.
+- No storage/API/package-format change here. Existing app snapshots are not
+  automatically rewritten. Generated apps now require the coordinated SDK/runtime
+  rollout; rollback of rollout must not restore an inaccurate instance-only scope
+  claim or silently add compatibility the user explicitly rejected.
+- Validate all six validate:ci stages and canonical distribution content. Exercise
+  the documented provider sample, missing-provider rejection, parameter binding
+  and no-replay behavior with fixtures; do not claim deployed service acceptance.
+
+
+## API origin and web CLI naming (2026-09-27)
+
+User renamed the launcher variable to TIANA_API_ORIGIN and the CLI apps group to
+web; root CLI help labels web/sqlite/git as Products. Use only those names in
+canonical skills, examples, troubleshooting and auth fixtures; no old aliases.
+Skills use the management-origin selection rules above.
+The environment rename does not change saved-origin keys or credentials. The
+command rename does not change MGR API paths, Web/release identity or retry
+rules. Existing launch scripts must migrate; no package version is invented and
+no deployment is implied. Keep the provider-only account-auth instructions from
+the previous decision. Validate all six CI checks and canonical archive contents;
+roll back CLI and skill command/routing names together if rollback is requested.
+
+
+## Web identity and entry routes
+
+Use `tiana web`. MGR creates globally unique 12-character Web identities with
+a lowercase letter first and lowercase letters or digits thereafter.
+Create sends name, optional description and request_id; save `data.id` as the
+manifest's `web_id` and reuse it for upload/status/delete. Creation retries retain
+the original request_id and exact name/description.
+
+Management routes are `/api/v1/web-projects`; hosted entry is
+`https://<id>.<site-host>/web/<id>/` using the returned endpoint, and
+Console detail is `/console/web/<id>`. Project, release and deletion JSON use `id`;
+Bootstrap and manifests use `web_id`. The server inserts the absolute Bootstrap
+script URL into fixed index.html. Build output contains modules, assets and
+`tiana.app.json`. MGR uses `mgr_web_projects` and `mgr_web_releases` with `web_id`
+relation columns. Web product errors use `WEB_*`.
+
+Validate returned identity binding, retry recovery, preview routes and canonical
+skill archives with the matching CLI/MGR/Web changes.
+
+
+## Web listing and deletion work in progress (2026-09-27)
+
+List uses the existing owner-scoped MGR cursor API. Plain output is ID/NAME;
+interactive terminals page, scripts/JSON collect pages. Bind origin/user/tenant
+through traversal, reject malformed/nonadvancing cursors and foreign records,
+cap traversal at 10000 pages. Exact-name resolution must inspect all pages and
+reject duplicates, never choose the first match. No new storage or Control API.
+Validate multi-page output, terminal quit, bad cursors, and identity isolation.
+
+User subsequently chose A; the approved deletion contract is recorded below.
+
+
+## Approved Web deletion — Web lifecycle (2026-09-27)
+
+User approved deleting all Web versions/origin files while retaining SQLite/Git,
+and merging deletion state into mgr_web_projects. Retain request_id creation
+idempotency. Only add state (active/deleting/deleted), delete_requested_at and
+deleted_at, plus index(state,tenant_id,web_id). Do not add a separate deletion
+table or delete_storage_namespace/delete_error_code/delete_next_attempt_at fields.
+
+Mark under the Web row lock shared with version creation. Allow deletion of empty,
+uploading and published Web projects; incomplete local CLI creation stays
+protected by the pending-command lock. Active-only
+reads and publication prevent reusing deleted IDs. Owner-scoped receipts remain
+on Web rows; previously accepted create requests cannot resurrect them.
+
+Every minute, cleanup visits <=10 apps within 20 seconds. An in-memory cursor
+prevents failed rows starving later ones; restart needs only durable deleting
+state. Each app uses a <=5-second transaction holding its row FOR UPDATE SKIP
+LOCKED through bounded OSS I/O and metadata commit. This consumes a DB connection
+and can delay mutation of that deleting row, but avoids stored leases and skips
+competing workers. No new Actor Call/Monitor API. Cancellation/crash rolls back
+SQL; OSS deletion is idempotent. Preserve <=500 object/metadata batch bounds.
+
+Check existing version storage_namespace before every cleanup batch, preserving
+version records until objects are cleared. Empty apps need no OSS access. Errors
+remain in maintenance logs with resource identity; state stays deleting for a
+later pass. No persisted error code, per-row retry schedule, upload grace or daily
+sweep. CLI --wait polls state until completion/cancellation; it cannot present a
+stored cleanup failure. Origin cleanup cannot revoke issued URLs/cached copies.
+
+Web lifecycle metadata is stored on mgr_web_projects; immutable releases are stored in
+mgr_web_releases. Keep creation request identity and descriptions across the
+coordinated Web table and field rename.
+
+Verify real MySQL migration recovery/drift, state defaults, missing forbidden
+fields/table, upload/delete serialization, worker exclusion/cancellation/restart,
+storage mismatch, empty app handling, bounded version cleanup, fair traversal,
+terminal receipts and CLI recovery. Run full MGR tests/race/vet and skills checks.
+
+
+## Web creation description (2026-09-27)
+
+User requested `web create -m` for application descriptions. Implement optional
+`--description` / `-m`, default empty, max 1024 UTF-8 bytes; preserve whitespace,
+line breaks and tabs, reject invalid UTF-8/other control characters. Store only
+Web metadata; do not change ID generation, routing or manifests. Create/list/
+detail JSON expose description; plain list keeps its existing ID/NAME format.
+
+Creation intent includes the exact description. The same tenant/owner/request ID
+must match name and description; conflicts never overwrite metadata or mint a
+replacement request. Verify the returned description before clearing intent.
+
+MGR persists descriptions on Web metadata. Coordinate MGR/CLI/Console behavior;
+rollback must not discard descriptions. No extra index or Control read is needed.
+
+Test empty/Unicode/multiline/max-byte/invalid inputs, exact receipt validation,
+lost-response retry and pending-description conflicts, MySQL persistence/list/
+detail and migration crash/drift, then full race/vet and skills validation.
+
+
+## Immutable Web source association (2026-09-27)
+
+The application detail page had no persisted source association despite source
+being pushed to Tiana Git. Add optional paired git_instance_id/source_commit to
+schema-1 CSR manifests. Git ID must identify a git- resource; commit is full
+lowercase SHA-1 (40 hex) or SHA-256 (64 hex). Both omitted means no association.
+CLI preserves both through upload/receipt verification; MGR stores them in the
+existing release manifest JSON and includes them in its immutable fingerprint.
+No table, column, index or schema-version change. Existing releases are not edited;
+changing or adding provenance requires a new version. Console displays current
+and historical version-specific repository links and commits.
+
+At PUT time, MGR makes one indexed tenant-scoped product metadata read, requiring
+an active Git instance not pending deletion. No Control/Actor Call/Monitor or Git
+object read/grant is added. This is point-in-time validation, not a retention lock:
+a repository may later be deleted without erasing historical provenance. The
+publisher asserts the commit; skills verify the remote version ref before upload.
+This metadata is not cryptographic proof that binaries were built from that commit.
+No tokens, arbitrary remote URLs or new permissions are stored or exposed.
+
+Persist the repository ID in source configuration, derive commit from clean HEAD
+into ignored build output after committing; never create a self-referential source
+commit. Preserve prior working changes. Build/receipt validation, immutable replay,
+tenant isolation, typed-nil/unavailable validation, JSON persistence, browser links
+and responsive layout require tests. Publish CLI/MGR/Console together before using
+new manifests; old strict decoders reject them. Rollback must keep new manifest
+fields and fingerprints readable and must not rewrite published versions. No
+commit, push or service deployment is authorized by this implementation note.
+
+
+## Coordinated main publication (2026-09-27)
+
+The user explicitly authorized commit and push to main for cli, agent-skills,
+mgr, web and serverless-js, followed by Gaia deployment of MGR and Web. This
+supersedes earlier implementation-only publication restrictions for the pending
+changes in this session. Preserve all already-reviewed pending work; integrate
+remote main without rewriting history. No npm release/version bump is implied.
+The paired source association requires the matching client/server rollout and a
+new immutable application version. Deployment settings remain owned by the
+deployment system. Verify remote commit identities, clean source image provenance,
+Gaia success/IN_SYNC and live readiness/auth boundaries after deployment.
+
+
+## Serverless Web candidate (2026-10-03)
+
+The user's approved replacement supersedes earlier Web release/OSS guidance in this file: one instance-backed Web, one overwritten `.tweb`, empty root web.yaml plus public data/, no versions or migrations. Publication is `web publish` via Gateway business control using a valid target-scoped Endpoint, Instance, Group or Tenant Token; uploaded acknowledgment precedes reload. Status receipts are bounded App memory, 404 means unknown. Site reads tiana.app.json as an ordinary archived resource; DB/Git are optional and MGR never manages publication. Preserve account-auth browser SDK behavior and task-scoped origin selection. This is coordinated unpublished source behavior until a verified rollout, not a package version bump.
+
+## Web project parameters v1.1 (current source candidate)
+
+The approved replacement retires tiana.app.json and supersedes manifest guidance above. MGR web_project owns Web title/description, create-only entry, DB/Git/commit, owner/admin access gates and revision CAS; instance config contains only generic fields. create --entry fixes the entry including an omitted file-hosting mode; update/publish/serve cannot override it. No style argument. Modules load CSS themselves. Templates use window.tiana.appId at runtime, build scripts report management parameters without writing them into dist, and serve requires a Web ID and reads the MGR project. Publication remains channel 1 with a valid target-scoped Token; channel 0 native GET/HEAD and v4 stay unchanged. No migration, schema upgrade, package release or deployment is implied by this source work.
+
+
+## Type-independent data Token authorization
+
+Token scope is independent of instance engine and business channel. Endpoint,
+Instance, Group and Tenant credentials may authorize SQLite, Git or Web when
+valid and their scope covers the target. Web publication/control still requires
+an authenticated credential even when resource reads are anonymous; do not add
+an instance-kind whitelist. Preserve expiry, revocation, owner revisions, quota,
+instance enablement and protocol checks. Site/project owner/admin policies and
+MGR session/tenant/role checks remain separate from data authorization.
+
+CLI Web publication/status uses the same explicit TIANA_TOKEN / TIANA_TOKEN_FILE
+precedence as other connections, otherwise the pinned account's access token.
+It never reads local instance-token caches or retries with alternate credentials.
+The account still resolves MGR project metadata. Unknown publication outcomes
+retain their identity/archive and are never automatically replayed. No wire,
+schema, token issuance, storage or Gateway–Agent version changes are involved.
+This current decision supersedes earlier instance-only Web publication and
+account-credentials-never-reach-Gateway guidance.
+
+## CLI 1.0.0 and Rust SDK reference baseline
+
+Canonical instructions require CLI 1.0.1 or newer stable; minimum-version
+validation is separate from the daily update reminder. CLI and Skills versions
+remain independently numbered. Rust SQL uses sdk-rust-sqlite Git v1.0.0 with the
+same core Git revision as its manifest; Git tags do not imply crates.io 1.0.0.
+Validate the documented Cargo consumer and package-installed CLI help/version,
+alongside canonical archives and installer checks. Browser serverless-js remains
+an independent dependency. No protocol, credential-store or database changes.
+
+
+## Reviewed publication and CLI guidance (unpublished source corrections)
+
+Use running plus both matching target checksums to confirm serving; upload receipt success and outer query success do not establish activation. An expired receipt remains unknown while matching current content can still be confirmed. No automatic PUT replay or synthesized publish ID. Repeated assets prefix plus entry directory is valid.
+
+Management JSON examples require the matching fixed CLI release and help verification; all matching list pages are collected. Login/pending fields describe only verified facts, local failures preserve resumable state, and previous-platform pending recovery uses an explicit original path without deleting identities. Keep branch creation's no-resume limitation and immutable target/operation receipts. No version bump, registry publication or skill installation is authorized here. Validate fresh-agent publication and CLI reference scenarios plus validate:ci and canonical distributions.
+
+
+## 1.0.2 release baseline
+
+Skills 1.0.2 requires the matching CLI 1.0.1 stable release for management JSON
+and local-state/login fixes. Keep all four skill metadata/update-check versions,
+package/lock/plugin and Connector metadata aligned. The CLI version floor is
+independent of SDK Git tags and package versions; SDK references are unchanged.
+Verify canonical distribution and fresh registry installation after publication.
+
+Web delivery uses the four addresses returned by CLI 1.0.24 or newer; their distinct
+purposes and host-dependent image display are documented in csr-apps.md. Current-App
+invitations use app-sharing.md and web share get/set; installable template sharing
+continues through share-template.md. Publication and each setting have separate results.
+
+Channel-specific CLI builds expose their build default through version --json.
+Use the matching channel platform package for upgrades and verify that default
+after replacing the actual host entrypoint. Doubao and Qwen packagers compile pinned
+CLI module source and own their channel values. The WorkBuddy packager generates
+its source environment configuration for the npm-installed generic CLI; canonical Skills consume the generic
+version field and preserve the package-specific upgrade path.

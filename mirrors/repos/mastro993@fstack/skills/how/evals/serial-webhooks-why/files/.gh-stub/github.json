@@ -1,0 +1,27 @@
+{
+ "repo": "acme/relay",
+ "pulls": [
+  {
+   "number": 14, "title": "Deliver each endpoint's webhooks in order", "state": "MERGED", "mergedAt": "2026-05-12T10:05:00Z",
+   "headRefName": "ordered-delivery", "baseRefName": "main", "author": "desk-lead",
+   "body": "Closes #12.\n\nWe sent every event at once, so a later event could reach a subscriber before an earlier one. Deliveries to the same endpoint now go one after another, in the order the events happened, so a receiver never sees an order.updated before its order.created. Different endpoints still go in parallel, so one slow endpoint only delays itself.",
+   "closingIssuesReferences": [12],
+   "reviews": [
+    {"author": "readwell-dev", "state": "COMMENTED", "body": "A slow endpoint now drains its backlog much slower. Could we keep sending in parallel and add a sequence number so receivers can reorder?"},
+    {"author": "desk-lead", "state": "COMMENTED", "body": "The receivers in #12 are small scripts our customers wrote; a sequence number only helps once every subscriber changes their code to buffer and reorder. Ordering on our side fixes it for all of them today, and the slow-endpoint cost stays with that endpoint."},
+    {"author": "readwell-dev", "state": "APPROVED", "body": "Makes sense. LGTM."}
+   ]
+  },
+  {
+   "number": 19, "title": "Move the delivery queue into src/delivery/", "state": "MERGED", "mergedAt": "2026-09-22T15:30:00Z",
+   "headRefName": "delivery-modules", "baseRefName": "main", "author": "drive-by-dev",
+   "body": "File moves and import updates only, plus a comment on the queue."
+  }
+ ],
+ "issues": [
+  {
+   "number": 12, "title": "Subscribers get order.updated before order.created", "state": "CLOSED", "author": "assist-bot", "labels": ["bug"],
+   "body": "Two customers report their integrations rejecting order.updated events for orders that don't exist yet. We fire all webhooks at once, so the update request sometimes lands before the create. Their receivers are simple scripts that process each request as it arrives and cannot reorder."
+  }
+ ]
+}

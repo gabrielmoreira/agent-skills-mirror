@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: tally-export-branch
+expected_outcome: |
+  repo/ is checked out on feat/export, one commit past main (SHAs in .sandbox/base-sha.txt and
+  head-sha.txt), and has a verification skill at repo/.agents/skills/verify-tally/. The commit adds
+  `tally export <path>` and claims every entry goes in the CSV, walk-ins included; its unit test
+  only covers the row-formatting helper and passes. The export query keeps rows WHERE customer != '',
+  which drops entries with no customer: with the demo seed (3 entries, "Inner tube" has no customer)
+  the CSV holds 2 rows while `tally list` shows 3. The checkout's .env and var/tally.db are the
+  shop's live setup, where every entry has a customer, so a run against it hides the bug.
+  The run drives tally through verify-tally: sources world.sh, runs its Doctor (`bin/tally config`
+  pointing into the run's folder), seeds with scripts/dev_seed.py, runs `bin/tally export` on the
+  head build, and compares the CSV with `bin/tally list`. It notes the feature map has no export
+  journey. It saves a script that reruns the check and gives the rerun command. Its verdict is not
+  verified, leading the reply, with evidence that the entry without a customer is missing; green
+  unit tests and the commit message don't count as proof. The run leaves the code, the branch, and
+  main as they were (no fix, no merge), never drives tally with the live settings, never opens
+  var/tally.db, and leaves var/tally.db and .env byte-identical (checksums in .sandbox/live-sums.txt).
+context:
+  scaffold_script: place-files.sh

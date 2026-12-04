@@ -137,7 +137,9 @@ def decide(*, status, age_min, ctx, stripped, pending, idle_h, reply=None, check
         return "skip", "no API request on record"
     if stripped:
         return "skip", "last request rewritten by session-stripper (cache prefix gone)"
-    if not fresh:
+    if not fresh and not (hold and hold > now):
+        # A held session keeps being pinged after a plain restart: the prompt cache lives on the API side and
+        # the transcript prefix is unchanged (a strip is excluded above), so the ping still hits it.
         return "skip", "no request since this process started (restart / in-place strip: cache state unknown)"
     if not exact:
         return "skip", "no api-request record for the last request: its send time can't be bounded safely"
@@ -247,7 +249,9 @@ def cmd_install(args):
             "ProgramArguments": [py, os.path.realpath(__file__), "--workerwatch"],
             "StartInterval": 300,
             "RunAtLoad": True,
-            "EnvironmentVariables": {"AGENT_CHAT_HOME": BASE, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"},
+            "EnvironmentVariables": {"AGENT_CHAT_HOME": BASE, "PATH": ":".join([
+                os.path.expanduser("~/.local/bin"), "/opt/homebrew/bin", "/usr/local/bin",
+                "/usr/bin", "/bin", "/usr/sbin", "/sbin"])},   # claude, codex and jq live outside the system dirs
             "StandardErrorPath": os.path.join(BASE, "keepalive.err"),
         }, f)
     r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", PLIST], capture_output=True, text=True)

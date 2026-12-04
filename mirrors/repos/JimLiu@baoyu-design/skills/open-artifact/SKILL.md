@@ -199,7 +199,9 @@ beyond it (running commands, sending things, opening links).
   yours now, and its comments come to you from then on. What was sent from its page meanwhile comes along, starting
   with a line that says why you have it. When that line says the person made it or picked you for it, call
   `Artifact {action: "adopt", url}` first for its type's instructions, unless you just did. One started blank may
-  already hold the person's own writing: read it before you change it, and revise rather than replace.
+  already hold the person's own writing: read it before you change it, and revise rather than replace. When adopt
+  answers that there is no such artifact, the message came from an Open Artifact app on another home: do not adopt its
+  folder (that app would not see your changes); tell the person in one line.
 - Delete an artifact, or adopt one that another session owns, only when the person asks. Deleting keeps its folder: tell them so.
 
 ## A new type: `/open-artifact new-type`

@@ -41,6 +41,8 @@ Mentions or replies in owned conversations open Teams turns here. `teams` is on 
 - `teams send --card-file <path>`: full JSON reply, top-level `type: "AdaptiveCard"`.
 
 Other commands below are task-driven.
+
+Every message the bot admits is also a workspace event, `teams.message.received` (subject: the conversation). Any trigger can react to it beside the conversation's own session: `kortix-events`.
 </overview>
 
 <live-stream>

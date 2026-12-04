@@ -19,9 +19,9 @@ next-release docs may appear alongside prior-version metadata. This
 occurred in the [PR #4601 review on 2026-10-21](https://github.com/kurone-kito/idd-skill/pull/4601#discussion_r4334064889).
 
 Until the next signed tag is published, use the agent-entry guide at the
-latest published signed tag. The latest is `v0.18.0`:
+latest published signed tag. The latest is `v0.19.0`:
 
-[Agent-entry and verification guide at v0.18.0](https://github.com/kurone-kito/idd-skill/blob/v0.18.0/idd-template/docs/onboarding/agent-entry-and-verification.md).
+[Agent-entry and verification guide at v0.19.0](https://github.com/kurone-kito/idd-skill/blob/v0.19.0/idd-template/docs/onboarding/agent-entry-and-verification.md).
 
 ## Flag-name and field-name conventions
 
@@ -11011,7 +11011,11 @@ by hand. Rationale and observed cases:
     (rate/usage-limit) are
     deliberately **not** excluded this way — an undispositioned one left on a
     merged PR still indicates a skipped E6 disposition and stays a genuine
-    signal. Each finding carries an `advisoryBot` flag (`isKnownReviewBot` or a
+    signal. The Dependabot labels note (#5449) is also excluded from the
+    feedback set: a top-level comment whose author is the Dependabot identity
+    and whose trimmed body equals the single-label template exactly. Any extra
+    text leaves the comment counted, and review threads are never excluded this
+    way. Each finding carries an `advisoryBot` flag (`isKnownReviewBot` or a
     configured `advisoryBotLogins` author) so the operator can prioritize human
     feedback over capricious advisory-bot noise.
   - **Open and ready** (kurone-kito/idd-skill#4162): a date-window run

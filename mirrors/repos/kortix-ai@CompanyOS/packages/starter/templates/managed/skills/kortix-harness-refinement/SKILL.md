@@ -76,7 +76,8 @@ Load `kortix-system` and follow `<change-requests>` for clone, sync, commit,
 push, CR and review. Keep harness changes separate from task/code work; stage
 only the harness paths you changed. Use one `harness: …` CR per session and
 update it rather than opening another. Include observed failures and evidence.
-Never merge your own harness CR: an authorized independent reviewer does.
+Never merge your own harness CR by hand. Where the workspace does not merge it by itself, an authorized independent reviewer does.
+Read the outcome line `cr open` prints and act on it (`kortix-system`).
 
 Edits to prompts, skills and tools do not change this session's compiled config.
 They apply after merge; `kortix sessions reload <session id>` loads it now.
@@ -88,8 +89,9 @@ Memory is readable immediately after editing. Resume the interrupted task.
   `/opt/kortix/managed-skills` and replaces them on every update, and
   `skills:` refuses a `kortix-` name. To extend platform behavior, create
   a workspace skill with a different name.
-- **Never merge your own harness CR.** A reviewer (human, or a reviewer
-  agent with merge rights) does. The CR gate is what makes self-authored
+- **Never merge your own harness CR by hand.** Where the workspace does not
+  merge it by itself, a reviewer (human, or a reviewer agent with merge rights)
+  does. The CR gate is what makes self-authored
   harness edits safe; self-authored + self-merged scaffolding is known to
   degrade agent performance.
 - **One concern per CR.** Harness CRs contain only harness changes

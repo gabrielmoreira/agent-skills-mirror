@@ -87,6 +87,18 @@ When the frontier is empty, write the outcome down as a durable artifact, not as
 
 Where the repo keeps decision records, file the record there. Where a glossary or ADR exists for the work, update it in the same pass so the shared language stays honest.
 
+## Decision-Level Doubt
+
+The doubt cycle in `adversarial-review` reviews a change. Run the same cycle on a decision before it becomes one, with three differences.
+
+- **The unit is the decision**, plus the artifact it governs, never your reasoning trail. A reviewer who follows your path inherits your blind spot.
+- **The evidence is quoted**: the operator's actual requirement and the constraint list it must satisfy. A decision judged against nothing cannot be refuted.
+- **A finding resolves to one of three records**: confirmed (the decision changes), refuted (say why in one line), or open (it goes to the operator as a question with your recommendation).
+
+Run it when the decision introduces branching behavior, crosses a module, service, or team boundary, asserts a property nothing verifies, rests on a fact a future reader cannot see, or costs real money to reverse. Skip it when reversing costs a minute.
+
+Record the outcome where the work lives, in the plan or the decision record: the decision, the assumption that survived, and the condition that would reopen it. Uncertainty that is written down is a risk; uncertainty that stays in your head is a surprise.
+
 ## Output
 
 - The assumption ledger with a status for every assumption

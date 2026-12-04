@@ -30,8 +30,9 @@ Author, iterate, annotate, version, and export HTML design deliverables through 
 5. **Annotations, version restore, verification, and export**:
    - Review comments: `opendesign_studio_action(studio="design", projectId, action="comments", requestId?, params={ subAction: "list"|"create"|"update"|"delete", expectedRevision?, commentId?, expectedCommentRevision?, text?, status?, anchor? })`. Note `subAction: "list"` is read-only.
    - Restore earlier version: `opendesign_project_write(action="restore_version", studio="design", projectId, versionId, expectedRevision, requestId)`.
-   - Verify entry & file integrity: `opendesign_verify(studio="design", projectId, verifier="check")`.
-   - Export package/file (`zip`, `open-design`, `html`, `pdf`, `png`, `pptx`): `opendesign_studio_action(studio="design", projectId, action="export", requestId, params={ format, versionId?, outputPath? })`.
+   - Fast static check: `opendesign_verify(studio="design", projectId, verifier="check")`.
+   - Full headless verification (prototypes, apps, and decks): `opendesign_verify(studio="design", projectId, verifier="verify", viewports?, steps?, checkExportedPptx?, exportId?)` audits horizontal overflow (`overflowX`), console/page errors, broken images, interactive flows, deck/exported `.pptx` 16:9 ratio & speaker-notes coverage, and saves a labeled `contactSheetPath` outside project files. Prefer `opendesign_verify` over host browsers (`ego-browser`) or ad-hoc Python scripts.
+   - Export package/file (`zip`, `open-design`, `html`, `pdf`, `png`, `pptx`): `opendesign_studio_action(studio="design", projectId, action="export", requestId, params={ format, versionId?, outputPath? })` — returns a safe same-origin `downloadUrl`, Unicode-preserving `filename`, `sizeBytes`, and `exportId` without exposing host OS paths.
    - Cloud web publish (only when explicitly requested): `opendesign_publish(target="cloud_web", action="deploy"|"deploy_status"|"unpublish", studio="design", projectId, requestId?)`.
 6. **Present in Design Studio**:
    - `opendesign_present(target="artifact", studio="design", projectId)`.

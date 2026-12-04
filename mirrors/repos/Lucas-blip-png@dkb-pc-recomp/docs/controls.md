@@ -124,6 +124,27 @@ Each face-button symbol names the button that does it, so it follows `pad_layout
 
 Every prompt is a glyph of one font, `scft/NinDev-HardKey.bfotf`, the same in each `Font/Font*.Nin_Ounce_NVN2.bfarc.zs`: an irregular plate with the button's letter cut out of it (`tools/dkb_prompt_survey.py` found it). The setup runs `tools/dkb_ps_prompts.py`, which keeps each plate of the user's own font and cuts the PlayStation symbol into it instead of the letter: the symbols, the 1 and the 2 are drawn by the tool, and the L and R are the game's, from its ZL and ZR glyphs. It writes `romfs-patches-ps` and `romfs-patches-ps-nintendo`, and `romfs-patches-ps-senw` and `romfs-patches-ps-eswn` for the two mixes (the positions of A, B, X and Y: south, east, west, north), next to `romfs-index.bin`; `runtime/romfs.c` (`ps_prompts_init`) loads the one for the face buttons in effect next to the other overlays, which replace no Font archive. The D-pad, the sticks, Home and the controller pictures stay as the game draws them.
 
+## Keyboard prompts (Bananza)
+
+`pad_prompts = keyboard` (**Keyboard** in F1 > Controls > Button Prompt Style) makes every A, B, X, Y, L, R, ZL, ZR, + and - prompt show the first key bound to that button in F1 > Controls > Mouse & Keyboard, so a player on mouse and keyboard reads `E` where the game says A. It takes effect at the next start.
+
+The overlay is made for the bindings of the moment, and the runtime builds nothing. Setup makes it from the `bind_` lines of the install's `dkb.ini` (`romfs-patches-keyboard` next to `romfs-index.bin`) and makes it again when they change. After rebinding in F1, the Button Prompt Style row says the keyboard prompts need the setup run again: its manifest records a hash of the `bind_` lines it was made from (`binds=` on the first line). To make it without setup, run `.venv-py314\Scripts\python tools\dkb_ps_prompts.py --romfs <install>\romfs --out <install>\romfs-patches-keyboard --keyboard dkb.ini` (a few seconds). Without the folder the log says `pad_prompts = keyboard, but ... has no manifest.tsv` and the Switch prompts stay. `--keyboard` with no file uses the default keys.
+
+Labels are drawn by the tool in a 5x7 pixel font, one to three characters per plate, from the first `key:` entry of the button's `bind_` line (`key:default` stands for the default keys; a line with no `key:` entry leaves the button its Switch glyph):
+
+| Key | Label | Key | Label |
+|---|---|---|---|
+| a-z, 0-9 | the character | space | SP |
+| tab | TB | enter, backspace | EN, BS |
+| lshift, rshift | hollow up arrow | lctrl, rctrl | CT |
+| lalt, capslock | AL, CL | up, down, left, right | arrows |
+| mouse_l, mouse_r, mouse_m | M1, M2, M3 | mouse_x1, mouse_x2 | M4, M5 |
+| f2 to f7, f9, f12 | F2 to F7, F9, F12 | num0 to num9 | N0 to N9 |
+| num_add, num_sub, num_mul, num_div, num_decimal | N+, N-, N*, N/, N. | insert, delete, home, end | IN, DL, HM, ED |
+| pageup, pagedown | PU, PD | minus, equals, brackets, semicolon, apostrophe, comma, period, slash, backslash, grave | - = [ ] ; ' , . / \ ` |
+
+The D-pad, stick clicks, diamonds and controller pictures stay as the game draws them.
+
 ## Window keys
 
 | Key | Gamepad | Action |
@@ -134,6 +155,9 @@ Every prompt is a glyph of one font, `scft/NinDev-HardKey.bfotf`, the same in ea
 
 A hint with the settings shortcuts shows at the top left for 15 seconds after the game starts, until the menu is
 opened once; turn it off with **Start-up hint** in F1 > Menu (`menu_hint = 0`, or `DKB_MENU_HINT`).
+
+The menu's size follows the window's height. `menu_scale` in `dkb.ini` (percent, 50 to 200) makes it larger or
+smaller; the handheld profiles set 120, as their screens are small.
 
 By default, the original immediate Minus + Plus settings shortcut remains available and follows the current bindings.
 Enable **Fullscreen hold shortcut** in F1 > Controls > Controller (`pad_fullscreen_hold = 1`, or

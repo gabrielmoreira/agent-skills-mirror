@@ -5,7 +5,7 @@ Load this reference when working across packages, daemon/Shell communication, MC
 ## High-level data flow
 
 ```text
-Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, ZCode, DSH, Pi, OMP, ChatGPT, or CLI; Orca's plugin for the agents in its terminals)
+Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode, Devin, DSH, Pi, OMP, ChatGPT, or CLI; Orca's plugin for the agents in its terminals)
    │  MCP tools (Artifact, ArtifactData, ArtifactComments, ShowArtifact) or CLI
    ▼
 packages/daemon (local open-artifact daemon, one per machine)
@@ -85,7 +85,9 @@ It is a Harness API host like the examples, built on `@open-artifact/harness-kit
   page. Packaged apps always load the built file with its production CSP. The runner watches authored inputs, ignores
   generated output, serializes rebuilds, and asks Electron to quit over process IPC through the unsaved-work guard.
   Runtime rebuilds stop the profile's daemon before replacing its carried files; an explicit `daemon.bin` and bundled
-  update policy plus the development profile's version pin keep the run on this checkout. The gitignored `.desktop-dev/` profile and port 4890 are defaults;
+  update policy plus the development profile's version pin keep the run on this checkout. The gitignored `.desktop-dev/` profile and port 4890 are defaults
+  (a guarded profile also gives its daemon `OPEN_ARTIFACT_HOME_WORKSPACE=<home>-workspace`, `profile.workspace`, so
+  its artifacts never land in the person's `~/OpenArtifact`);
   the launcher owns its profile through a lock and cleans up Vite and its development daemon on exit.
 - **Runtime**: it carries the built `skills/open-artifact` as `resources/runtime` (`apps/desktop/scripts/build-runtime.ts`)
   and registers it with the kit (`runtime: { dir, version, update: 'prompt' }`); the kit starts the daemon with the
@@ -100,7 +102,9 @@ It is a Harness API host like the examples, built on `@open-artifact/harness-kit
   goes to the system browser (`external.ts`: only http(s), the userinfo dropped), new windows are denied; subframes
   are checked at `will-frame-navigate` and again at each `will-redirect` (allowed origins, plus the video players a
   slide frames, `VIDEO_PLAYERS` in `navigation.ts`, and the frames inside one). Permissions are denied except
-  `clipboard-sanitized-write`.
+  `clipboard-sanitized-write` and `fullscreen`. A page in HTML full screen (a deck's Present → Full screen) takes the
+  window to full screen and its view is laid over the whole window (`followHtmlFullScreen` in `artifact-view.ts`); it
+  leaves full screen when the window does or another tab comes forward.
 - **Reconnect**: when the daemon goes away the views stay and the bar says it is reconnecting; the kit's reconnect
   runs `ensureDaemon`, so a daemon that was stopped (not only restarted) is started again while the app runs. Once
   connected, each tab without unsaved work is loaded again with a new view (the view's key and the type servers' ports
@@ -262,9 +266,10 @@ in a tabbed stage and plays the replay of the one on show. See `website/README.m
   - `Artifact`: `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `delete`, `share`.
   - `ArtifactData`: `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`.
   - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID.
-  - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifact**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifact/home/library/`, `LIBRARY_PATH`; the home page `/` when a build has none), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@open-artifact/library-page` over the daemon's same-origin Library API, speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id, frames that artifact's Shell, and shows a **Library** button back. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
+  - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifact**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifact/home/library/`, `LIBRARY_PATH`; the home page `/` when a build has none), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@open-artifact/library-page` over the daemon's same-origin Library API, speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id, frames that artifact's Shell, and shows a **Library** button back. The page can also go elsewhere by itself (the Shell's Switch artifact, All artifacts or close button set `location.href`), so the view follows what its frame says without loading it again: a `shell_hello` from the daemon's origin for another artifact (`art_…` id) puts that artifact in the bar, Open in browser and Send comments, and a `home_hello` while an artifact shows takes the view back to its library (for a card in the conversation, which had none, the home page it reached becomes its library). The view keeps the address its frame is at, not the iframe's `src`, so reopening an artifact after such a move loads it. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
 - **CLI parity**: `skills/open-artifact/scripts/open-artifact.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifact --version` / `-v` prints the runtime's version.
 - **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifact watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **Request ledger** (`packages/daemon/src/requests.ts`): where each request and comment thread a page sent stands, by its id (`waiting`, `taken`, `drafted`, `done`, `stopped`, `failed`), a file per artifact under `requests/`. It is the one place that state is kept: `Inbox`'s `queued`/`taken`/`returned` options, the router's live delivery and the hub's `turnEnded`/`pollTook` tell it, and nothing else works the state out. Pages read it by id (`TypeApiPresence.requests` → `AgentStatus.requests`; `request/state` on the event stream and `ArtifactView.requests` for the Shell). What waits for an artifact follows its owner (`WakeRouter.follow`: a message that comes to wait in an inbox whose session no longer owns the artifact moves on). `packages/daemon/test/request-ledger.model.test.ts` plays seeded random sequences of sends, attaches, polls, hooks, give-backs and owner changes against a real daemon and checks after every step that each request is in exactly one place and that the ledger agrees with the inboxes. On a site the catalog's `request_states` table is the same record (`Catalog.requestsOf`), written with the outbox row; the owner's daemon reports changes over `link.requests` (`LinkHub.requestState`), and both hosts give it in `typeApi.presence`. See [wake.md](../integrating/wake.md#where-each-request-stands).
 
 - **What the person typed and selected** (`wake.request.parts`; `normalizeUserText`, `normalizeSelectionSnapshot` and
   `withRequestParts` in `packages/protocol/src/wake.ts`): an editor's `agent.send` may add `userText` (its words) and
@@ -371,7 +376,10 @@ in a tabbed stage and plays the replay of the one on show. See `website/README.m
   artifact as `open-artifact-home`, then clears `owner` and `createdBy`; it writes only `.artifact.json`, so `bootOf`
   says `empty` (no `detect` file) and `shellBoot` returns before opening the page, and the Shell shows `EmptyArtifact`
   with the hand-over prompt (`takeOverPrompt`: adopt, build, and ask the person what it should be when neither the
-  message nor the title says). What the person types in its "What should it be?" goes before the prompt
+  message nor the title says). It, and the Shell's `takeOverText`, end with `TAKE_OVER_OTHER_HOME`
+  (`packages/protocol/src/tools.ts`): an agent whose daemon serves another home has no such artifact, and `adopt`'s
+  `not_found` for a well-formed id (`notHere` in `tools.ts`) says so and not to adopt the folder, which would make a
+  second record on it whose writes the app's page never sees. What the person types in its "What should it be?" goes before the prompt
   (`withBrief` in `packages/shell/src/shell/model.ts`), as `artifacts.create`'s `prompt` does. The type server's `open` writes its type's starting files when the marker is missing
   (`TYPES[type].scaffold` in `packages/type-server/src/server.ts`): `startBlank` opens the page (`openPage`) for that
   and refuses with `unsupported` when the artifact is still empty after it. `artifacts.create { blank: true }` uses it
@@ -408,12 +416,99 @@ in a tabbed stage and plays the replay of the one on show. See `website/README.m
   (live, else back to the inbox with its own `at`, and a nudge); it takes each out of the inbox (`Inbox.takeFirst`) just
   before sending it, so the session taking its inbox meanwhile gets each once, and a process killed during a send loses
   at most that one. `artifacts.assign { id, session }` takes a session key that `harnesses` lists as live, with a
-  session id, refuses an artifact that has an owner (`conflict`) and a session not online (`not_found`),
+  session id, or one it lists in `recent`: a session seen in the last 24 hours (`sessions.json`) that is not attached,
+  of an app whose profile `nudge` can run now (`HarnessHub.recentSessions` with `nudgeReady` in `nudge.ts`, at most 5
+  an app, the latest first). For a recent one the nudge command is run and awaited first, with `handOverPrompt` as its
+  text (`takeOverPrompt` for an empty artifact, else adopt and read it first); only when it succeeds is the session
+  made the owner and `handOff` run, so what waited is in its inbox for the turn that was started; a failed command
+  answers 502 `unavailable` and changes nothing. It refuses an artifact that has an owner (`conflict`) unless the
+  request says `move: true` (the person picked another session in the Ask pane): the owner changes, and the store's
+  `owner` event has `WakeRouter.ownerChanged` move what still waited with the session it leaves; picking the session
+  that has it changes nothing. It refuses a session that is neither live nor recent (`not_found`),
   and is the person's only: `originRefusal` (the check `types.*` routes use) and any `X-Open-Artifact-Agent` header
-  answer 403 `not_granted`; it logs an `audit:` line. The Shell's Ask pane (`AssignBox` in `AskPane.tsx`, with
-  `assignableSessions` and `takeOverText` in `shell/model.ts`) lists the live sessions for an artifact no session
-  owns, or, with none online, the prompt to copy. Opening, editing or commenting from the Shell or the home page never
-  changes an owner.
+  answer 403 `not_granted`; it logs an `audit:` line. The Shell offers the hand-over in one picker (`HandOver.tsx`: `HandOverPicker`, with
+  `handOverChoices` in `shell/model.ts`, which reads `harnesses`): the live sessions (`artifacts.assign`), then the
+  connected apps whose adapter says `caps.sessions.start` and the apps `harnesses` lists in `starters` (`artifacts.start`, one entry per app), then the `recent` sessions (`recentSessions` in `shell/model.ts`: named by the app, then the session's title, else its folder, else the start of its id, with when it was last seen; `artifacts.assign`), under a heading each when more than one kind is offered; the picker starts on the first live session, else the first app, else the latest recent session. It names the
+  connected agent apps that offer neither (an adapter with `caps.tools` and no live session), for the prompt to be
+  pasted there. For an app whose adapter also says `caps.sessions.models`, the picker reads `harnesses.models`
+  once the app is picked and adds a model picker and, for a model with efforts, an effort picker (`modelPick` and
+  `modelGroups` in `shell/model.ts`: the person's last choice for that app, kept in `localStorage` under
+  `START_MODEL_KEY`, while still listed, else the app's default; an app that names none gets a **Default model**
+  option, `offersAppDefault`, which sends no model); what is picked goes out as the
+  `model` and `effort` of `artifacts.start`, and **Hand over** waits for the list. The Ask pane shows the picker
+  under its message box for any artifact no session owns, in place of **Send** (`AskPane.tsx`): what is in the box
+  goes with the artifact, and Enter hands over too (`submitRef`); with nobody to pick, **Send** stays, what is sent
+  waits, and a written artifact's pane offers `takeOverText` to copy (`TakeOverPrompt`). An empty artifact shows the
+  picker on its own page as well. Once a session owns the artifact, the pane keeps the picker beside Send whenever
+  there is someone else to pick (`stay` of `HandOverPicker`): it starts on the owner ("current session"), where the
+  button is the form's Send, and any other choice hands over with `move` (`handOver` in `shell/actions.ts`: the
+  artifact moves first, then what is in the box is sent, so it goes to the session picked). The empty page is `EmptyArtifact` in
+  `Stage.tsx`): `handOver` in `shell/actions.ts` sends what the person wrote before the boot's `prompt` (`withBrief`)
+  with the artifact, as `artifacts.ask` first, so it waits in `unowned` and is handed over by the assign, or as the
+  `text` of `artifacts.start`; the pane's log keeps only what the person wrote. Once a session owns the empty artifact
+  the page says so and looks for its first file (`checkWritten`: on `artifacts/changed` and every 2 s while the tab
+  shows, it asks `artifacts.boot` again and shows the page when the boot is no longer `empty`). The Ask pane opens by
+  itself, before the first paint, only beside an empty artifact no session owns in a view at least 768 px wide
+  (`askOpensByItself`); the person closing it there is kept in `localStorage` (`open-artifact-ask-closed`) until they
+  open it on one again, `?ask=1` opens it and `?ask=0` keeps it closed. A pane the Shell opened leaves the focus on the
+  page. Opening, editing or commenting from the Shell or the home page never changes an owner.
+
+- **A new session for an artifact no session owns** (`daemon.ts` `R.start`, `HarnessHub.sessionStarter`/`startSession`):
+  an adapter that says `caps.sessions.start` in `hello` (the kit: a `startSession` callback; kept in a reported
+  profile by `validCaps`) is listed by `harnesses` in `adapters[]` like any other, also with `sessions: []`.
+  `artifacts.start { id, adapter, text?, model?, effort? }` (`StartSessionRequest`) is the person's only, with the same two refusals
+  as `artifacts.assign`; it refuses an artifact that has an owner (`conflict`, unless `move: true`, as there) and an adapter id that is not a
+  connected WebSocket adapter with the cap (`not_found`). The daemon calls `session.start { text, artifact }` on that
+  connection (feature `session.start`, `SESSION_START_TIMEOUT_MS`): `text` is the person's text (`askRequestText`)
+  followed by `takeOverPrompt` unless it names the artifact's link already, or the prompt alone. `started: false`, an
+  adapter error or a dropped connection answers `unavailable`/`disconnected` (502), no answer `timeout` (504), and
+  nothing changes. With a `session` in the answer the daemon remembers that session (`HarnessHub.remember`, so it is
+  not gone before the app attaches it), makes it the owner and hands over what waited as `artifacts.assign` does
+  (`handOff(…, 'assign')`, `deliverWaiting`); without one the owner stays empty until the new session calls `adopt`,
+  as the text tells it to. An artifact a session took while the app was starting stays with that session. The stdio
+  bridge forwards `session.start` when the host's caps declare `sessions.start`; `doctor --session` lists the cap and
+  warns when the daemon lacks the feature.
+
+- **The model of that new session** (`daemon.ts` `R.sessionModels`, `HarnessHub.sessionModels`, `sessionModelsOf` in
+  `harness.ts`): an adapter that also says `caps.sessions.models` (the kit: a `sessionModels` callback next to
+  `startSession`; `validCaps` keeps `models` only next to `start: true`) answers `session.models {}` (feature
+  `session.models`, `SESSION_MODELS_TIMEOUT_MS`, 10 s). `GET harnesses.models?adapter=<id>` asks it and answers
+  `SessionModelsResult` (`{ models, default? }`) after `sessionModelsOf` cut it down: at most 200 models with a
+  non-empty `id` of at most 200 characters (no whitespace at its ends, no second one with the same id), `label` and
+  `group` cut to 200 characters (a missing label is the id), at most 20 `efforts` a model by the same rule,
+  `defaultEffort` only when it is one of them, `default` only when it names a model kept (and an effort that model
+  offers). An adapter without both caps, a poller, an unknown id, an error or no answer is `{ models: [] }` (200), so
+  the person starts on the app's default; the route refuses another origin (`originRefusal`, 403 `not_granted`), a
+  `POST` (405) and a missing `adapter` (`invalid_argument`). `artifacts.start` takes `model` and `effort` (trimmed,
+  at most 200 characters each): `invalid_argument` for `effort` without `model` and for `model` when the adapter does
+  not say `caps.sessions.models`; they go into `session.start` only when given, and into the `audit:` line. The daemon
+  does not check them against the adapter's list again: the adapter refuses a model it does not know. The stdio bridge
+  forwards `session.models` when the host's caps declare `sessions.start` and `sessions.models`; `doctor --session`
+  lists the cap and warns when it is declared without `sessions.start` or the daemon lacks the feature.
+
+- **A new session of an app that has no adapter** (`packages/daemon/src/session-starter.ts`, `startOf` and
+  `validStart` in `harness-profiles.ts`, `startByProfile` in `daemon.ts`): a profile's `start` (`HarnessStart`:
+  `{ command, args, env?, envFile?, session?, models? }`) is the app's own command line, read like `nudge` only from a
+  shipped profile or the person's own (`NEVER_FROM_ADAPTER`; `addUserProfile` checks it). `GET harnesses` adds
+  `starters` (`profileStarters`: `{ id: "profile:<harness>", harness, title, models }`, `PROFILE_STARTER_PREFIX`; left
+  out when empty) for each profiled harness (`profiledHarnesses`) whose `start` can run now: its program is found
+  (`nudgeProgram`) and its environment can be made (`commandEnv`: with an `envFile`, a live file, so the app runs). A
+  harness with a connected, non-polling adapter that says `caps.sessions.start` is skipped: the adapter is asked. The
+  Shell's `handOverChoices` merges `starters` into the same list of apps (one entry per app, and an app offered this
+  way is not also named as one to paste the prompt into). `harnesses.models?adapter=profile:<harness>` answers the
+  profile's `models` (`profileSessionModels`: no efforts, no default). `artifacts.start` with such an id has the same
+  refusals as for an adapter, then: `not_found` for a profile with no `start`, `invalid_argument` for an `effort` and
+  for a `model` the profile does not list, and `startProfileSession` runs the command without a shell (`execFile`,
+  `PROFILE_START_TIMEOUT_MS`, 30 s; on Windows only an `.exe`, as a nudge). `startArgs` fills `${text}` (the person's
+  text and `takeOverPrompt`) in as one argument and keeps a group with `${model}` or `${title}` (the title made one
+  line, at most 200 characters) only when its value is there and would not begin an argument with `-`. An app that is
+  not running, a missing program or a failed command answers `unavailable` (502). `startedSession` reads the new
+  session's id at the profile's `session` path in the JSON printed: with one, that session becomes the owner as after
+  an adapter's `session.start`; without, the session adopts the artifact itself. Shipped: `antigravity`
+  (`agentapi new-conversation`, models `flash_lite`, `flash`, `pro`). `appHome` in `nudge.ts` is the folder `~/`
+  stands for in a profile's `nudge` and `start`: `OPEN_ARTIFACT_APP_HOME`, else the person's home; the tests point it
+  at an empty folder (`scripts/test-env.mjs`, `e2e/run.mjs`), so a daemon under test never offers, wakes or starts a
+  session of an app it would find there (a running Antigravity, by its hub file).
 
 - **Where a new artifact goes** (`Tools.place` in `packages/daemon/src/tools.ts`, `project.ts`, `settings.ts`,
   `config.ts`): a `publish` that names no `folder` is placed by `artifactsLocation`, `home`
@@ -710,7 +805,7 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `harness.ts` | The WebSocket and polling endpoints, `hello`, sessions, tool calls, `host.open`, `wake.deliver`, events. |
 | `harness-features.ts` | The feature names `hello` lists and the protocol versions (`PROTOCOL_MIN`/`PROTOCOL_MAX`). Within a version, only additions. |
 | `stdio-bridge.ts` | `harness --stdio`: JSON lines on stdin/stdout; starts the daemon, says `hello` with the token, reconnects and attaches sessions again. |
-| `harness-profiles.ts`, `hook-dialects.ts`, `nudge.ts` | Shipped (`packages/daemon/harnesses/*.json`), adapter-reported and person-added profiles; hook input/output formats; waking idle sessions. |
+| `harness-profiles.ts`, `hook-dialects.ts`, `nudge.ts`, `session-starter.ts` | Shipped (`packages/daemon/harnesses/*.json`), adapter-reported and person-added profiles; hook input/output formats; waking idle sessions; starting a session of an app by its profile's `start` command. |
 | `harness-skill.ts` | `skill.get` and `commands.list`: the skill and the per-type commands rendered for a harness. |
 | `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.context` for the owner session. |
 | `ownership.ts`, `release-guard.ts` | Which session owns an artifact (and when that moves); artifacts written by a newer type release are read-only. |

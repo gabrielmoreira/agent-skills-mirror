@@ -6,6 +6,81 @@ Every release of Open Artifact: the `@open-artifact/*` libraries, `@open-artifac
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.21.2] - 2026-12-03
+
+Hand artifacts to another agent session and open Design at the intended zoom.
+
+### Added
+
+- The Shell can hand an artifact to a live or recent agent session, or start a new one in a supported app. Choose a model and reasoning effort when the app offers them. Pending requests and comments follow the artifact to its new owner.
+
+### Changed
+
+- Newly written artifacts can open automatically, and the Shell remembers Ask pane preferences.
+
+### Fixed
+
+- A multi-page Design opens fitted to its launch page. Prototype and artboard links keep the linked artboard in view.
+- The Orca plugin reports agent status changes that occur while a session connects.
+
+### Integrators
+
+- Harness adapters can advertise `caps.sessions.start` and `caps.sessions.models` and answer `session.start` and `session.models`. Harness Kit exposes callbacks for both. Trusted profiles can also define a `start` command. DSH supports starting sessions through its adapter, and the shipped Antigravity profile uses a start command.
+- The local harness listing can include recent sessions and available session starters. `artifacts.assign` and `artifacts.start` accept `move: true` to transfer ownership and pending messages.
+
+## [0.21.1] - 2026-12-03
+
+Follow individual agent requests through completion, play Design prototypes one screen at a time, and use Open Artifact from Grok Build or local Devin sessions.
+
+### Added
+
+- Design's Prototype view opens one screen at a time. Follow links between screens, fill the canvas with the current screen, or return to the previous canvas position.
+- The Grok Build CLI and local Devin agents (CLI and Desktop) can open artifacts and receive comments through their plugins.
+
+### Changed
+
+- Design's tools now sit at the bottom of the canvas. Artboard titles offer playback on the canvas or in full screen, export of individual artboards, and export of selected artboards together as a PDF.
+
+### Fixed
+
+- Whiteboard and the Shell's Ask pane track each request by ID, so another request finishing cannot mark yours done. Requests and comments waiting for an agent follow the artifact when it changes owners. Hosted pages receive status updates when the owner's agent takes or finishes a request.
+- The type server's command-line entry point is executable again.
+
+### Integrators
+
+- `artifacts.ask` and `agent.send` return a request ID. Clients can subscribe to `request/state` and read per-request states from artifact presence after reconnecting. Hosts can negotiate `features.requests` to receive updates over `link.requests`.
+- The new `grok` and `devin` harness profiles support their respective hook formats. The Devin integration uses `DEVIN_PROJECT_DIR` to locate the workspace.
+
+## [0.21.0] - 2026-12-03
+
+Edit Motion films on a timeline, follow an agent around a canvas, and open artifacts directly from Orca terminals.
+
+### Added
+
+- Motion adds a filmstrip timeline for trimming and arranging scenes, scene transitions, multitrack audio, titles, media overlays, and captions with SRT and VTT import and export. A film can keep several versions and aspect ratios. The new `upgrade` command can preview a migration and preserves a version of the original film.
+- The Orca plugin opens artifacts in browser tabs, lists them in the workspace panel, and delivers page messages to the agent that owns the artifact. Orca and Antigravity plugins are available from dedicated repositories. Agents that load skills can install the prebuilt skill and daemon with `npx skills add JimLiu/open-artifact-skills -g`.
+- In Design, an agent can bring an artboard, page, area, or passage of text into view for people following along. Whiteboard can follow new work, point to additions outside the viewport, and zoom to a box. Text sizes on the board can be set in pixels.
+- Docs adds captioned figures, font and paragraph controls, table borders and alignment, and links to headings. Tables have handles to resize columns together or add a row or column. History shows the suggestions present at a selected revision.
+- Sheets adds formula columns to connected tables, time-entry shortcuts, access to named versions beyond the loaded history, and playback controls for its walkthrough.
+
+### Changed
+
+- Locally served designs accept individual assets up to 200 MB and projects up to 1 GB. Design and Whiteboard can shrink large videos on import. Full-length Design exports expand scrollable content and wait for images.
+- Motion can export MOV files beyond the previous 50 MB limit. Video export can fall back to 720p when the browser cannot encode 1080p.
+- An empty dashboard lists imported files and their status. Build sends the chosen format and files together and shows whether the request reached an agent.
+
+### Fixed
+
+- Docs preserves writes from command-line scripts while the document is open. The editor picks them up, and exports include them.
+- Slides followers see the slide the presenter is showing. Starting a presentation ends following, and slides can take over the whole screen in Desktop.
+- Embedded MCP App views fill their available height. After an artifact switch, the toolbar, comment delivery, and browser link follow the artifact on screen.
+- The library keeps the latest trash listing when a move or undo overlaps a refresh. Desktop development and test runs place new artifacts in their own workspace, and take-over prompts explain when an agent is connected to a different home.
+
+### Integrators
+
+- Hosts that start an idle agent themselves can answer `wake.deliver` with `held`. The daemon keeps the message in the inbox and skips the profile nudge. Harness Kit falls back to `failed` on daemons without `wake.held`. The MCP command accepts `--session-env <VAR>` to read a terminal's session ID.
+- Runtime contract 1.7.0 adds `shows` to agent status for Design navigation requests. Contract 1.8.0 adds `assets.maxBytes` so editors can read the host's upload limit.
+
 ## [0.20.0] - 2026-12-02
 
 Present slides in a separate window, annotate dashboard versions, and keep Design comments attached as layouts change.
@@ -887,6 +962,9 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.21.2]: https://github.com/JimLiu/open-artifact/compare/v0.21.1...v0.21.2
+[0.21.1]: https://github.com/JimLiu/open-artifact/compare/v0.21.0...v0.21.1
+[0.21.0]: https://github.com/JimLiu/open-artifact/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/JimLiu/open-artifact/compare/v0.19.3...v0.20.0
 [0.19.3]: https://github.com/JimLiu/open-artifact/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/JimLiu/open-artifact/compare/v0.19.1...v0.19.2

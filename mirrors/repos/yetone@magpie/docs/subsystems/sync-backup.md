@@ -497,6 +497,30 @@ clock.
   (below) or portable mode (`internal/appdir`); docs/start's
   `#data-folder` gives all three (`TestAutoInsideMagpiesFolder`,
   `auto-backup.test.cjs`).
+- **iCloud Drive** ([`icloud.go`](../../internal/backup/icloud.go),
+  iTialx on X): on a Mac whose
+  `~/Library/Mobile Documents/com~apple~CloudDocs` is a folder, the status
+  has `icloud` and Change… opens the app's menu with iCloud Drive and
+  Choose a folder…. iCloud Drive posts `set {icloud: true}` (`UseICloud`):
+  `Dir` becomes `iCloud Drive/magpie/<computer>`, made then, the computer
+  named as sync names it (`usage.Computer`, what a file name can't hold
+  made `-`, else its id). Each Mac has its own folder, so one's schedule,
+  pruning and list never take another's backups for its own; the full path
+  is saved, so renaming the Mac later doesn't move it. Restoring on a new
+  Mac is Choose a folder… on the old one's. `icloudPath` (the folder's path
+  in iCloud Drive) names it "iCloud Drive › magpie › <computer>".
+  Optimize Mac Storage's evicted files are a backup not read yet
+  (`unread`, counted beside the versions, never "None yet"): a dataless
+  file (`SF_DATALESS`, macOS 14 on) is not read, since that waits on the
+  download under `autoMu`, and a `.<name>.icloud` placeholder (macOS 12
+  and 13) stands for `<name>`, pruned by it. Each gets
+  `brctl download` at most every ten minutes (`askDownload`) and is read
+  at a later look. A read that fails for any other reason is unread too
+  and not cached, so it is tried again; only a read, a damaged file or a
+  newer magpie's is cached. A conflict copy (`… 2.json`) is at no
+  backup's name. A folder in iCloud Drive with iCloud Drive gone (signed
+  out) is an error, and nothing makes a plain folder in its place
+  (`ICloudGone`; `icloud_test.go`, `auto-backup-icloud.test.cjs`).
 - **Sign-ins:** off unless picked (`SignIns`, with `Passphrase`); see
   [Sign-ins, when picked](#sign-ins-when-picked).
 - **Plugins:** ride the providers part. `AddPlugins` only adds, so a removal is
@@ -506,6 +530,20 @@ clock.
   can't be removed (its agent is on magpie) is tried again next sync. A plugin
   added on one side stays (dolacmeo on X; `TestSyncPluginRemovalSpreads`). Not
   yet: an older sync with no record (`state.Plugins` empty) removes nothing.
+- **Saved proxies:** ride the providers part (`Bundle.Proxies`, taken out of
+  the settings), their passwords and SSH keys only when the providers' keys
+  go. `bring` puts them in before the providers, as `backup.Restore` does, so
+  a provider's, an account's or a model's `@id` choice resolves on the
+  computer it comes to; sync, Restore from the server and Undo all go through
+  it. They are merged (`settings.MergeProxies`): one with the same id takes
+  the sent address, name and login, a keyless one keeping the password set
+  here; one only here stays, so an Undo or a sync never takes a proxy away.
+  Before #8634 `bring` left them out (ManTouMT), so a computer that joined
+  then has the providers naming a proxy it lacks (`provider.ProxyGone`).
+  A state from then has no `proxies` mark (`state.Proxies`); its next sync
+  puts the server's file's proxies in once, though nothing changed on either
+  side, and writes nothing up (`healProxies`, `TestSyncBringsSavedProxies`,
+  `TestSyncPutsInProxiesOlderSyncsLeftOut`, `TestRestoreBringsSavedProxies`).
 - **Memory:** on unless turned off (`Memory`), merged memory by memory in
   `syncOnce` after the sign-ins, never replaced as a part; see
   [Memory's backups and sync](memory.md#backups-and-sync).

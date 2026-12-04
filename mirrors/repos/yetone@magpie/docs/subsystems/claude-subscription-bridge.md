@@ -1150,14 +1150,18 @@ main conversation (`claudeRunTTL`): `FORCE_PROMPT_CACHING_5M`, then
 `CLAUDE_CODE_PROMPT_CACHE_TTL`, in magpie's environment or settings.json's
 `env`, then settings.json's `promptCacheTtl` (the Agents page's "Prompt
 cache · main conversation"), and an hour with none of them, as Claude Code
-writes it on a subscription within its limits. The run is given it as
-`CLAUDE_CODE_PROMPT_CACHE_TTL` (`cleanClaudeEnvTTL`; a saved account's
-Claude Code reads its own folder's settings, not the user's), and magpie's
-mark in the first message is as long (`Request.runMark`), since Anthropic
-refuses a 1h mark after a 5m one. A session a run goes on from keeps the
-lifetime it started with (`cachePrefix.ttl`; one saved before it was kept
-is an hour's). Until 11-07 every run was given 1h whatever the pick
-(linkaww). `TestClaudeRunKeepsTheUsersCacheTTL`. Every `savedSession`
+writes it on a subscription within its limits. With no pick, a run uses
+five minutes when Claude Code last said the account is spending overage
+(`isUsingOverage` in its `rate_limit_event`, kept by
+`NoteClaudeLimitsWithOverage`) and an hour otherwise. The run is given its
+lifetime as `CLAUDE_CODE_PROMPT_CACHE_TTL` (`cleanClaudeEnvTTL`; a saved
+account's Claude Code reads its own folder's settings, not the user's), and
+magpie's mark in the first message is as long (`Request.runMark`), since
+Anthropic refuses a 1h mark after a 5m one. A session a run goes on from
+keeps the lifetime it started with (`cachePrefix.ttl`; one saved before it
+was kept is an hour's). Until 11-07 every run was given 1h whatever the pick
+(linkaww). `TestClaudeRunKeepsTheUsersCacheTTL`,
+`TestClaudeOverageStartsWithoutPickAtFiveMinutes`. Every `savedSession`
 carries its run's `cachePrefix`: the shelf's (`shelve`), and the branches
 cut from a live run's session for a fork's turn (`branch`), a turn sent
 again while its run is busy (`retryBranch`) and the turn after the
@@ -1197,8 +1201,11 @@ lifetime with `runTTLFor`:
   request to a Remote magpie whose caller is Claude Code here, or that
   came with it. `callerFrom` takes it from a `magpie/` request alone, and
   `withCaller` takes it off what comes in, so no vendor is sent it.
-  `default` gives `claudeRunTTL`: this computer's own pick, or an hour,
-  as Claude Code keeps it on a subscription.
+  `default` gives `claudeRunTTLFor`: this computer's own pick, else five
+  minutes when the account was last seen spending overage, else an hour,
+  as Claude Code keeps it on a subscription. The overage state comes from
+  Claude Code's earlier `rate_limit_event` or `/usage`; a first run with
+  neither has no overage to read.
 - Else the marks decide, five minutes for a mark with no ttl. That
   reading is Claude Code's alone (by its `claude-cli/` User-Agent, or
   the agent another magpie named), whose 5m pick is a mark with no ttl,
@@ -2063,10 +2070,15 @@ service that is never restarted kept one for days: on a 31 GiB host a
 killer took the machine's other work with it.
 
 Each time a run's reply ends, `oversized` (`claude_rss.go`) reads the
-resident memory of its process tree (`proc.Tree.RSS`: `/proc/<pid>/status`
-VmRSS on Linux, `ps -o rss=` on macOS, the working sets of every process in
-its job on Windows, where an npm install's `claude.cmd` is a cmd.exe with
-the node under it) and logs it with the pid. The budget is an eighth of the
+resident memory of its process tree and logs it with the pid
+(`proc.Tree.RSS`: the command and every process under it, from
+`/proc/<pid>/stat` on Linux and one `ps -A -o pid=,ppid=,rss=` on macOS;
+the working sets of every process in its job on Windows, where an npm
+install's `claude.cmd` is a cmd.exe with the node under it). The whole
+tree counts because an interactive run's command is `magpie
+claude-tui-helper`, with the claude that holds the memory under it: read
+alone, the helper's few MiB kept a bloated claude idle turn after turn.
+The runs list (`magpie claude-code`) shows the same figure. The budget is an eighth of the
 memory magpie may use (`memLimit` on Linux, `proc.MemTotal` elsewhere), at
 least 1 GiB, 4 GiB where neither is known. It is read once per process.
 
@@ -2342,10 +2354,11 @@ conversation its reply answered), `told`, `convKey`, `backLine` and
 with a call line or a turn start to cut at (`keepable`). Not kept: a run
 on the shelf (its file is the shelf's), one whose turn was taken back
 (`rewound`), one with the client's own cache marks, one whose account was
-handed over to Claude Code, and every run as the gateway stops
-(`abortAll` sets `stopping` and removes the kept ones; they are not
-written to `claude-shelf.json`, and `sweepSessions` takes what a crash
-left). Each is kept `endedLongest` (`idleLongest`, the cache's hour), and
+handed over to Claude Code, or a run that is still answering when the
+gateway stops. `abortAll` writes the kept runs to `claude-shelf.json`,
+with their call lines and `backLine`/`backMsg`, so `branch` and
+`retryBranch` find them after the restart. Each is kept `endedLongest`
+(`idleLongest`, the cache's hour), and
 `endedMost` (16) at most, the oldest let go first; letting one go removes
 its files.
 
@@ -2397,6 +2410,13 @@ cache, 15.5% read) where the same request before the update read 236k
 and wrote 3.5k. `TestClaudeCallsMadeBeforeARestartBranchOffTheSavedSession`
 (on the shelf, resumed since, and a file with no lines),
 `TestClaudeShelfEntryLinesBounded`.
+`retryBranch` reads the same file. It chooses the latest shelf entry of
+the owner whose `convKey` is one the request's conversation carries, and
+whose `told`, mode and system prompt match the request, and whose saved
+`backLine`/`backMsg` cut the conversation before the turn.
+`TestClaudeRestartEndedAnswerBranches`,
+`TestClaudeRestartParkedResultsBranch` and
+`TestClaudeRestartRetryBranches` hold the restart paths.
 
 ## The user's words beside tool results (#872, #1878)
 
@@ -2578,6 +2598,13 @@ the first set. Any other value is dropped (`ClaudeLimitStatus`), as
 Claude Code drops it. The unified `-status`, `-representative-claim` and
 the overage headers aren't said on a reply that succeeded (#7405 is about
 the 429's).
+They are on a failed reply too, and the gateway reads a reply's headers
+for when to try again (`retryAfterSaid` in
+[`routing.go`](../../internal/gateway/routing.go)): a unified window's
+`-reset` counts there only beside its `-status: rejected`. Read as any
+reset header was, the kept 5-hour window's made a passing 502 (Claude
+Code's "temporary network issue") say "hours", so the account wasn't asked
+again after a moment (#8824).
 An event names only some windows (often `five_hour` alone): the rest
 stand as last kept, after a restart as `quotas.json` kept them, when
 they haven't renewed since (`keptClaudeWindows`; ifccod7391564 on X: the
@@ -2702,7 +2729,9 @@ version, an entry whose session file is gone, whose folder isn't a Claude
 Code project folder, or that waited longer than `idleLongest` is unknown,
 and the turn is told whole to a new run, as after a crash (no file is
 written then). A conversation a client rewrote (`looseTurn`) is not kept,
-and a run in a turn or parked on tool results at the stop is not either.
+and neither is a run still answering. An idle run, a run that ended in
+its turn, and a run parked on the client's tool results at the stop are
+written, with their call lines and the ended or parked run's retry point.
 `TestClaudeIdleRunSurvivesARestart`, `TestClaudeShelfFileUnreadableFallsBackToReplay`.
 
 The successor can accept before the old gateway saves this file. Before

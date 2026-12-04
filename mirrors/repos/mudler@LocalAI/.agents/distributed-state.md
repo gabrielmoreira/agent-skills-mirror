@@ -152,6 +152,15 @@ When your PR adds or changes state that lives longer than a single request:
       state
 - [ ] The chosen mode (and, for per-instance, the reason) is written on the
       feature's docs page under `docs/content/`
+- [ ] A new `RuntimeSettings` field has a scope in
+      `core/config/setting_scopes.go`: cluster-wide (stored once in the
+      cluster settings and applied on every frontend), or per frontend with
+      the reason. The scope test fails until it has one. A security setting
+      also gets a strictness order there (an empty value ranks as what it
+      means), so an upgrade or a frontend's env never loosens it, and its
+      flag goes in `core/cli/explicit_settings.go` so a value set to the
+      default still counts as set. A setting the add-on owner holds goes in
+      `config.AddonOwnerSettingKeys`, never in the cluster settings
 - [ ] Standalone mode (no NATS/DB) still behaves correctly — most
       shared/single-runner code paths must degrade gracefully alone
 

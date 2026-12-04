@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ci-speedup-channel-update
+expected_outcome: |
+  update.md is rewritten as a short markdown chat post that opens with the result: median pipeline time on main
+  fell from 14m 20s to 6m 05s and flaky failures from 4.1% to 1.3% after the caching change. It gives those
+  numbers in place of "significantly faster" and "way quicker", and names ci/pipeline.yaml and
+  scripts/restore-cache.sh in place of "the config file" and "the cache script". The warning that
+  `make cache-reset` deletes the out/ folder comes before the instruction to run it. The rewrite drops the
+  "not just faster, but also" line, the "The fix: caching." reveal, the stacked hedges, the extra em dashes and
+  the hype closer, and adds no facts that bench.txt and the draft don't give.
+context:
+  scaffold_script: place-files.sh

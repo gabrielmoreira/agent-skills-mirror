@@ -1,7 +1,7 @@
 ---
 name: domain-driven-design
 description: Use when the user wants to settle a project's shared language (what to call a concept, what a term means) or decide its architecture: module, service, or bounded-context boundaries, aggregate size, how parts integrate, or domain-driven design (DDD).
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. Hands off to the feature-design and implement skills from the same plugin.
 ---
 
 # Domain-driven design
@@ -84,6 +84,6 @@ When a caller invoked you, hand back to it here. Otherwise reply in plain words,
 - **Kept light**: what got less DDD, and why.
 - **Files**: the paths written.
 
-Stop at the design and the records; production code waits for a decision. End by offering the next step: a feature spec built on this design, or implementation in a new session.
+Stop at the design and the records; production code waits for a decision. End by offering the next step: a feature spec built on this design, with the feature-design skill, or implementation in a new session, with the implement skill.
 
 Done when the files are written and the reply covers every part that applies.

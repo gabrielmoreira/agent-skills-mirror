@@ -97,8 +97,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`package/official-site/docs/guide/install.md`](package/official-site/docs/guide/install.md) |
 | 28 | ✓ | [`package/official-site/en/docs/guide/install.md`](package/official-site/en/docs/guide/install.md) |
 | 29 | ✓ | [`package/official-site/public/install.md`](package/official-site/public/install.md) |
-| 30 | ✓ | [`package/official-site/public/showcase/README.md`](package/official-site/public/showcase/README.md) |
-| 31 | ✓ | [`package/official-site/README.md`](package/official-site/README.md) |
+| 30 | ✓ | [`package/official-site/README.md`](package/official-site/README.md) |
+| 31 | ✓ | [`package/official-site/scripts/home-assets/README.md`](package/official-site/scripts/home-assets/README.md) |
 | 32 | ✓ | [`package/server/alembic_sqlite/README.md`](package/server/alembic_sqlite/README.md) |
 | 33 | ✓ | [`package/server/alembic/README.md`](package/server/alembic/README.md) |
 | 34 | ✓ | [`package/server/app/service/agent/skills/album-doctor/SKILL.md`](package/server/app/service/agent/skills/album-doctor/SKILL.md) |

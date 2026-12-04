@@ -7,7 +7,7 @@ ref: v3
 
 # Mirror Manifest
 
-Mirror of `nocobase/nocobase` — 26 default patterns, 2 followed patterns, 268 file(s) materialized.
+Mirror of `nocobase/nocobase` — 26 default patterns, 2 followed patterns, 272 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nocobase/nocobase` — 26 default patterns, 2 followed patterns, 268 
 | Ref           | `v3` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 268 |
+| Files         | 272 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -267,67 +267,71 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 205 | ✓ | [`packages/plugins/app-plugin-scheduler/README.md`](packages/plugins/app-plugin-scheduler/README.md) |
 | 206 | ✓ | [`packages/plugins/app-plugin-scheduler/skill-evals/nocobase-scheduler-manage/README.md`](packages/plugins/app-plugin-scheduler/skill-evals/nocobase-scheduler-manage/README.md) |
 | 207 | ✓ | [`packages/plugins/app-plugin-scheduler/skills/nocobase-app-plugin-scheduler/SKILL.md`](packages/plugins/app-plugin-scheduler/skills/nocobase-app-plugin-scheduler/SKILL.md) |
-| 208 | ✓ | [`packages/plugins/app-plugin-template-print/README.md`](packages/plugins/app-plugin-template-print/README.md) |
-| 209 | ✓ | [`packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md`](packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md) |
-| 210 | ✓ | [`packages/plugins/app-plugin-users/AGENTS.md`](packages/plugins/app-plugin-users/AGENTS.md) |
-| 211 | ✓ | [`packages/plugins/app-plugin-users/CLAUDE.md`](packages/plugins/app-plugin-users/CLAUDE.md) |
-| 212 | ✓ | [`packages/plugins/app-plugin-users/README.md`](packages/plugins/app-plugin-users/README.md) |
-| 213 | ✓ | [`packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md`](packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md) |
-| 214 | ✓ | [`packages/plugins/app-plugin-verification/AGENTS.md`](packages/plugins/app-plugin-verification/AGENTS.md) |
-| 215 | ✓ | [`packages/plugins/app-plugin-verification/CLAUDE.md`](packages/plugins/app-plugin-verification/CLAUDE.md) |
-| 216 | ✓ | [`packages/plugins/app-plugin-verification/README.md`](packages/plugins/app-plugin-verification/README.md) |
-| 217 | ✓ | [`packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md`](packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md) |
-| 218 | ✓ | [`packages/README.md`](packages/README.md) |
-| 219 | ✓ | [`packages/templates/app-template-default/AGENTS.md`](packages/templates/app-template-default/AGENTS.md) |
-| 220 | ✓ | [`packages/templates/app-template-default/CLAUDE.md`](packages/templates/app-template-default/CLAUDE.md) |
-| 221 | ✓ | [`packages/templates/app-template-default/client/extensions/nocobase-workflow-management/README.md`](packages/templates/app-template-default/client/extensions/nocobase-workflow-management/README.md) |
-| 222 | ✓ | [`packages/templates/app-template-default/tests/fixtures/form-feedback/README.md`](packages/templates/app-template-default/tests/fixtures/form-feedback/README.md) |
-| 223 | ✓ | [`packages/templates/app-template-default/tests/fixtures/submission/README.md`](packages/templates/app-template-default/tests/fixtures/submission/README.md) |
-| 224 | ✓ | [`packages/templates/app-template-examples/AGENTS.md`](packages/templates/app-template-examples/AGENTS.md) |
-| 225 | ✓ | [`packages/templates/app-template-examples/CLAUDE.md`](packages/templates/app-template-examples/CLAUDE.md) |
-| 226 | ✓ | [`packages/templates/app-template-examples/client/extensions/nocobase-workflow-management/README.md`](packages/templates/app-template-examples/client/extensions/nocobase-workflow-management/README.md) |
-| 227 | ✓ | [`packages/templates/app-template-examples/tests/fixtures/form-feedback/README.md`](packages/templates/app-template-examples/tests/fixtures/form-feedback/README.md) |
-| 228 | ✓ | [`packages/tools/app-installer/README.md`](packages/tools/app-installer/README.md) |
-| 229 | ✓ | [`packages/tools/app-testing/README.md`](packages/tools/app-testing/README.md) |
-| 230 | ✓ | [`packages/tools/create-app/README.md`](packages/tools/create-app/README.md) |
-| 231 | ✓ | [`packages/tools/create-plugin/README.md`](packages/tools/create-plugin/README.md) |
-| 232 | ✓ | [`packages/tools/create-plugin/template/AGENTS.md`](packages/tools/create-plugin/template/AGENTS.md) |
-| 233 | ✓ | [`packages/tools/create-plugin/template/CLAUDE.md`](packages/tools/create-plugin/template/CLAUDE.md) |
-| 234 | ✓ | [`packages/tools/create-plugin/template/database/README.md`](packages/tools/create-plugin/template/database/README.md) |
-| 235 | ✓ | [`packages/tools/create-plugin/template/README.md`](packages/tools/create-plugin/template/README.md) |
-| 236 | ✓ | [`packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md`](packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md) |
-| 237 | ✓ | [`packages/tools/dev-config/eslint/README.md`](packages/tools/dev-config/eslint/README.md) |
-| 238 | ✓ | [`packages/tools/dev-config/oxlint/README.md`](packages/tools/dev-config/oxlint/README.md) |
-| 239 | ✓ | [`packages/tools/dev-config/prettier/README.md`](packages/tools/dev-config/prettier/README.md) |
-| 240 | ✓ | [`packages/tools/dev-config/README.md`](packages/tools/dev-config/README.md) |
-| 241 | ✓ | [`packages/tools/dev-config/tsconfig/README.md`](packages/tools/dev-config/tsconfig/README.md) |
-| 242 | ✓ | [`packages/tools/dev-config/vite/README.md`](packages/tools/dev-config/vite/README.md) |
-| 243 | ✓ | [`packages/tools/dev-config/vitest/README.md`](packages/tools/dev-config/vitest/README.md) |
-| 244 | ✓ | [`packages/tools/typescript7/README.md`](packages/tools/typescript7/README.md) |
-| 245 | ✓ | [`skills/nocobase-app-installer/references/remote-deployment.md`](skills/nocobase-app-installer/references/remote-deployment.md) |
-| 246 | ✓ | [`skills/nocobase-app-installer/SKILL.md`](skills/nocobase-app-installer/SKILL.md) |
-| 247 | ✓ | [`skills/nocobase-app-plugin-development/SKILL.md`](skills/nocobase-app-plugin-development/SKILL.md) |
-| 248 | ✓ | [`skills/nocobase-create-app/SKILL.md`](skills/nocobase-create-app/SKILL.md) |
-| 249 | ✓ | [`skills/README.md`](skills/README.md) |
-| 250 | ✓ | [`tests/fixtures/list-recovery/preview/README.md`](tests/fixtures/list-recovery/preview/README.md) |
-| 251 | ✓ | [`tests/fixtures/list-recovery/README.md`](tests/fixtures/list-recovery/README.md) |
-| 252 | ✓ | [`ui-library/registry/agents/agent-chat/README.md`](ui-library/registry/agents/agent-chat/README.md) |
-| 253 | ✓ | [`ui-library/registry/agents/agent-queue/README.md`](ui-library/registry/agents/agent-queue/README.md) |
-| 254 | ✓ | [`ui-library/registry/agents/README.md`](ui-library/registry/agents/README.md) |
-| 255 | ✓ | [`ui-library/registry/approval/README.md`](ui-library/registry/approval/README.md) |
-| 256 | ✓ | [`ui-library/registry/auth/device-approval/README.md`](ui-library/registry/auth/device-approval/README.md) |
-| 257 | ✓ | [`ui-library/registry/auth/README.md`](ui-library/registry/auth/README.md) |
-| 258 | ✓ | [`ui-library/registry/authorization/README.md`](ui-library/registry/authorization/README.md) |
-| 259 | ✓ | [`ui-library/registry/components/README.md`](ui-library/registry/components/README.md) |
-| 260 | ✓ | [`ui-library/registry/file/file-component-ui/README.md`](ui-library/registry/file/file-component-ui/README.md) |
-| 261 | ✓ | [`ui-library/registry/inbox/inbox/README.md`](ui-library/registry/inbox/inbox/README.md) |
-| 262 | ✓ | [`ui-library/registry/inbox/README.md`](ui-library/registry/inbox/README.md) |
-| 263 | ✓ | [`ui-library/registry/lifecycle/README.md`](ui-library/registry/lifecycle/README.md) |
-| 264 | ✓ | [`ui-library/registry/lifecycle/workflow-management/README.md`](ui-library/registry/lifecycle/workflow-management/README.md) |
-| 265 | ✓ | [`ui-library/registry/notification/notification-logs-ui/README.md`](ui-library/registry/notification/notification-logs-ui/README.md) |
-| 266 | ✓ | [`ui-library/registry/task-center/README.md`](ui-library/registry/task-center/README.md) |
-| 267 | → | [`.changeset/README.md`](.changeset/README.md) |
-| 268 | → | [`README.md`](README.md) |
+| 208 | ✓ | [`packages/plugins/app-plugin-table-views/AGENTS.md`](packages/plugins/app-plugin-table-views/AGENTS.md) |
+| 209 | ✓ | [`packages/plugins/app-plugin-table-views/CLAUDE.md`](packages/plugins/app-plugin-table-views/CLAUDE.md) |
+| 210 | ✓ | [`packages/plugins/app-plugin-table-views/README.md`](packages/plugins/app-plugin-table-views/README.md) |
+| 211 | ✓ | [`packages/plugins/app-plugin-table-views/skills/nocobase-app-plugin-table-views/SKILL.md`](packages/plugins/app-plugin-table-views/skills/nocobase-app-plugin-table-views/SKILL.md) |
+| 212 | ✓ | [`packages/plugins/app-plugin-template-print/README.md`](packages/plugins/app-plugin-template-print/README.md) |
+| 213 | ✓ | [`packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md`](packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md) |
+| 214 | ✓ | [`packages/plugins/app-plugin-users/AGENTS.md`](packages/plugins/app-plugin-users/AGENTS.md) |
+| 215 | ✓ | [`packages/plugins/app-plugin-users/CLAUDE.md`](packages/plugins/app-plugin-users/CLAUDE.md) |
+| 216 | ✓ | [`packages/plugins/app-plugin-users/README.md`](packages/plugins/app-plugin-users/README.md) |
+| 217 | ✓ | [`packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md`](packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md) |
+| 218 | ✓ | [`packages/plugins/app-plugin-verification/AGENTS.md`](packages/plugins/app-plugin-verification/AGENTS.md) |
+| 219 | ✓ | [`packages/plugins/app-plugin-verification/CLAUDE.md`](packages/plugins/app-plugin-verification/CLAUDE.md) |
+| 220 | ✓ | [`packages/plugins/app-plugin-verification/README.md`](packages/plugins/app-plugin-verification/README.md) |
+| 221 | ✓ | [`packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md`](packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md) |
+| 222 | ✓ | [`packages/README.md`](packages/README.md) |
+| 223 | ✓ | [`packages/templates/app-template-default/AGENTS.md`](packages/templates/app-template-default/AGENTS.md) |
+| 224 | ✓ | [`packages/templates/app-template-default/CLAUDE.md`](packages/templates/app-template-default/CLAUDE.md) |
+| 225 | ✓ | [`packages/templates/app-template-default/client/extensions/nocobase-workflow-management/README.md`](packages/templates/app-template-default/client/extensions/nocobase-workflow-management/README.md) |
+| 226 | ✓ | [`packages/templates/app-template-default/tests/fixtures/form-feedback/README.md`](packages/templates/app-template-default/tests/fixtures/form-feedback/README.md) |
+| 227 | ✓ | [`packages/templates/app-template-default/tests/fixtures/submission/README.md`](packages/templates/app-template-default/tests/fixtures/submission/README.md) |
+| 228 | ✓ | [`packages/templates/app-template-examples/AGENTS.md`](packages/templates/app-template-examples/AGENTS.md) |
+| 229 | ✓ | [`packages/templates/app-template-examples/CLAUDE.md`](packages/templates/app-template-examples/CLAUDE.md) |
+| 230 | ✓ | [`packages/templates/app-template-examples/client/extensions/nocobase-workflow-management/README.md`](packages/templates/app-template-examples/client/extensions/nocobase-workflow-management/README.md) |
+| 231 | ✓ | [`packages/templates/app-template-examples/tests/fixtures/form-feedback/README.md`](packages/templates/app-template-examples/tests/fixtures/form-feedback/README.md) |
+| 232 | ✓ | [`packages/tools/app-installer/README.md`](packages/tools/app-installer/README.md) |
+| 233 | ✓ | [`packages/tools/app-testing/README.md`](packages/tools/app-testing/README.md) |
+| 234 | ✓ | [`packages/tools/create-app/README.md`](packages/tools/create-app/README.md) |
+| 235 | ✓ | [`packages/tools/create-plugin/README.md`](packages/tools/create-plugin/README.md) |
+| 236 | ✓ | [`packages/tools/create-plugin/template/AGENTS.md`](packages/tools/create-plugin/template/AGENTS.md) |
+| 237 | ✓ | [`packages/tools/create-plugin/template/CLAUDE.md`](packages/tools/create-plugin/template/CLAUDE.md) |
+| 238 | ✓ | [`packages/tools/create-plugin/template/database/README.md`](packages/tools/create-plugin/template/database/README.md) |
+| 239 | ✓ | [`packages/tools/create-plugin/template/README.md`](packages/tools/create-plugin/template/README.md) |
+| 240 | ✓ | [`packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md`](packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md) |
+| 241 | ✓ | [`packages/tools/dev-config/eslint/README.md`](packages/tools/dev-config/eslint/README.md) |
+| 242 | ✓ | [`packages/tools/dev-config/oxlint/README.md`](packages/tools/dev-config/oxlint/README.md) |
+| 243 | ✓ | [`packages/tools/dev-config/prettier/README.md`](packages/tools/dev-config/prettier/README.md) |
+| 244 | ✓ | [`packages/tools/dev-config/README.md`](packages/tools/dev-config/README.md) |
+| 245 | ✓ | [`packages/tools/dev-config/tsconfig/README.md`](packages/tools/dev-config/tsconfig/README.md) |
+| 246 | ✓ | [`packages/tools/dev-config/vite/README.md`](packages/tools/dev-config/vite/README.md) |
+| 247 | ✓ | [`packages/tools/dev-config/vitest/README.md`](packages/tools/dev-config/vitest/README.md) |
+| 248 | ✓ | [`packages/tools/typescript7/README.md`](packages/tools/typescript7/README.md) |
+| 249 | ✓ | [`skills/nocobase-app-installer/references/remote-deployment.md`](skills/nocobase-app-installer/references/remote-deployment.md) |
+| 250 | ✓ | [`skills/nocobase-app-installer/SKILL.md`](skills/nocobase-app-installer/SKILL.md) |
+| 251 | ✓ | [`skills/nocobase-app-plugin-development/SKILL.md`](skills/nocobase-app-plugin-development/SKILL.md) |
+| 252 | ✓ | [`skills/nocobase-create-app/SKILL.md`](skills/nocobase-create-app/SKILL.md) |
+| 253 | ✓ | [`skills/README.md`](skills/README.md) |
+| 254 | ✓ | [`tests/fixtures/list-recovery/preview/README.md`](tests/fixtures/list-recovery/preview/README.md) |
+| 255 | ✓ | [`tests/fixtures/list-recovery/README.md`](tests/fixtures/list-recovery/README.md) |
+| 256 | ✓ | [`ui-library/registry/agents/agent-chat/README.md`](ui-library/registry/agents/agent-chat/README.md) |
+| 257 | ✓ | [`ui-library/registry/agents/agent-queue/README.md`](ui-library/registry/agents/agent-queue/README.md) |
+| 258 | ✓ | [`ui-library/registry/agents/README.md`](ui-library/registry/agents/README.md) |
+| 259 | ✓ | [`ui-library/registry/approval/README.md`](ui-library/registry/approval/README.md) |
+| 260 | ✓ | [`ui-library/registry/auth/device-approval/README.md`](ui-library/registry/auth/device-approval/README.md) |
+| 261 | ✓ | [`ui-library/registry/auth/README.md`](ui-library/registry/auth/README.md) |
+| 262 | ✓ | [`ui-library/registry/authorization/README.md`](ui-library/registry/authorization/README.md) |
+| 263 | ✓ | [`ui-library/registry/components/README.md`](ui-library/registry/components/README.md) |
+| 264 | ✓ | [`ui-library/registry/file/file-component-ui/README.md`](ui-library/registry/file/file-component-ui/README.md) |
+| 265 | ✓ | [`ui-library/registry/inbox/inbox/README.md`](ui-library/registry/inbox/inbox/README.md) |
+| 266 | ✓ | [`ui-library/registry/inbox/README.md`](ui-library/registry/inbox/README.md) |
+| 267 | ✓ | [`ui-library/registry/lifecycle/README.md`](ui-library/registry/lifecycle/README.md) |
+| 268 | ✓ | [`ui-library/registry/lifecycle/workflow-management/README.md`](ui-library/registry/lifecycle/workflow-management/README.md) |
+| 269 | ✓ | [`ui-library/registry/notification/notification-logs-ui/README.md`](ui-library/registry/notification/notification-logs-ui/README.md) |
+| 270 | ✓ | [`ui-library/registry/task-center/README.md`](ui-library/registry/task-center/README.md) |
+| 271 | → | [`.changeset/README.md`](.changeset/README.md) |
+| 272 | → | [`README.md`](README.md) |
 
 ---
 

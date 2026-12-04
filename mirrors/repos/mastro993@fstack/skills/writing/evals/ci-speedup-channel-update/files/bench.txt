@@ -1,0 +1,17 @@
+CI caching change, merged 2026-11-27
+
+median pipeline time on main
+  before (last 200 runs before merge): 14m 20s
+  after  (first 200 runs after merge):  6m 05s
+
+flaky failure rate on main
+  before: 4.1%
+  after:  1.3%
+
+files changed
+  ci/pipeline.yaml         cache key now includes the lockfile hash
+  scripts/restore-cache.sh restores the dependency cache before install
+
+developer action
+  run `make cache-reset` once on each laptop
+  it deletes the out/ folder

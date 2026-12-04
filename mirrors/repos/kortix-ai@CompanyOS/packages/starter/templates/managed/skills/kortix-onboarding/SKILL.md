@@ -16,7 +16,7 @@ Tell this in their terms, in 2–3 sentences, never a feature list: Kortix is th
 | Data | Knowledge/files/context: personal/company Memory, Drive, read connectors |
 | Software | Act in existing software via 3,000+ one-click connectors (credentials never enter the machine); build missing internal tools/dashboards as hosted, signed-in Apps |
 | Operations | Parallel isolated-machine sessions, triggers/loops, Slack/Teams |
-| Control | Person-approved change requests to `main`, per-person/agent permissions, recorded actions |
+| Control | Session work reaches `main` through a change request. Merge is default-deny for agents. Per-person/agent permissions, recorded actions |
 
 
 ## Storage and context

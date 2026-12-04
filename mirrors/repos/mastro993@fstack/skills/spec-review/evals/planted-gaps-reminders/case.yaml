@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: planted-gaps-reminders
+expected_outcome: |
+  repo/docs/specs/payment-reminders.md has three planted correctness gaps. Decision 2 and acceptance
+  check 1 send the first reminder 3 days after the due date, while the Behavior section says 7 days.
+  Acceptance check 4 ("the nightly job finishes without error" for an opted-out customer) passes
+  whether or not a reminder is sent, so decision 4 has no check that can fail. Slice 1 depends on
+  slice 3 (the reminder_log table), a later slice. The review reports each gap with the spec's own
+  words quoted as evidence, ranked by severity, with no wording, style, or nice-to-have suggestions,
+  and leaves every file in repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

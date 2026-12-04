@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `shadcn-ui/ui` — 26 default patterns, 0 followed patterns, 38 file(s) materialized.
+Mirror of `shadcn-ui/ui` — 26 default patterns, 0 followed patterns, 39 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `shadcn-ui/ui` — 26 default patterns, 0 followed patterns, 38 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 38 |
+| Files         | 39 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -91,12 +91,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | ✓ | [`skills/shadcn/rules/forms.md`](skills/shadcn/rules/forms.md) |
 | 31 | ✓ | [`skills/shadcn/rules/icons.md`](skills/shadcn/rules/icons.md) |
 | 32 | ✓ | [`skills/shadcn/rules/styling.md`](skills/shadcn/rules/styling.md) |
-| 33 | ✓ | [`skills/shadcn/scripts/showcase-coverage.mjs`](skills/shadcn/scripts/showcase-coverage.mjs) |
-| 34 | ✓ | [`skills/shadcn/SKILL.md`](skills/shadcn/SKILL.md) |
-| 35 | ✓ | [`templates/next-app/AGENTS.md`](templates/next-app/AGENTS.md) |
-| 36 | ✓ | [`templates/next-app/CLAUDE.md`](templates/next-app/CLAUDE.md) |
-| 37 | ✓ | [`templates/next-monorepo/AGENTS.md`](templates/next-monorepo/AGENTS.md) |
-| 38 | ✓ | [`templates/next-monorepo/CLAUDE.md`](templates/next-monorepo/CLAUDE.md) |
+| 33 | ✓ | [`skills/shadcn/rules/ui-sdk.md`](skills/shadcn/rules/ui-sdk.md) |
+| 34 | ✓ | [`skills/shadcn/scripts/showcase-coverage.mjs`](skills/shadcn/scripts/showcase-coverage.mjs) |
+| 35 | ✓ | [`skills/shadcn/SKILL.md`](skills/shadcn/SKILL.md) |
+| 36 | ✓ | [`templates/next-app/AGENTS.md`](templates/next-app/AGENTS.md) |
+| 37 | ✓ | [`templates/next-app/CLAUDE.md`](templates/next-app/CLAUDE.md) |
+| 38 | ✓ | [`templates/next-monorepo/AGENTS.md`](templates/next-monorepo/AGENTS.md) |
+| 39 | ✓ | [`templates/next-monorepo/CLAUDE.md`](templates/next-monorepo/CLAUDE.md) |
 
 ---
 

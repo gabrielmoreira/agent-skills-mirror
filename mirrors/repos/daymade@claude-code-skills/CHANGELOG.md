@@ -7,7 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **skill-creator** (`daymade-skill` v1.84.20 → v1.84.21). Add an optional local-adapter pointer for explicitly authorized recurring stratified backtests and dual-blind release-gate loops while keeping built-in paired evaluation as the default fallback.
+- **skill-evolver** (`skill-evolver` v1.0.4 → v1.0.5). Align verification routing with the same optional local release-gate trainer adapter pointer without adding a default requirement.
+- **audio-router** (`daymade-audio` v1.65.20). Screen a source-bound Mandarin take for rushed openings before a phrase has been identified.
+- **frontend-visual-qa** (v1.22.20 → v1.22.21). Bind parallel responses to the active view and verify that browser handoffs preserve the selected media and produce a native download.
+- **kimi-use** (v1.8.8 → v1.8.9). Use host-specific tool discovery and clarify the legacy MCP command and desktop readback.
+- **kimi-use** (v1.8.7 → v1.8.8). Diagnose desktop timeouts after tool discovery and verify scoped mailbox cleanup in the original client.
+- **frontend-visual-qa** (v1.22.19 → v1.22.20). Add a double-blind visual critique stop gate and four checks for active indicators, clipped specimens, CJK typography, and responsive DOM duplication.
+- **git-safety-net** (v1.33.10 → v1.33.11). Rebind deletion evidence from its actual baseline after main, evidence or source-identity drift; rebuild the full derived hash graph and immutable-tree rows, then require a calibrated non-deleting preflight and fresh exact-head review before apply.
+- **github-ops** (v1.20.16 → v1.20.17). Document how to reproduce a clock-sensitive CI assertion and repair the test fixture when elapsed-time behavior is correct.
+- **frontend-visual-qa** (`frontend-visual-qa` v1.22.18 → v1.22.19). Verify copied links after switching objects from each affected entry, including selections with no confirmed position.
+- **tibo-reset-codex** (v2.8.4 → v2.9.0). Distill the 2026-12-03 EOD reset monitoring session: attribution bundle skeleton with a scope-mapping rule (declared scope makes `all_accounts` circularly allow), whitelist `usage.json` field shape, anchor-criteria transfer on account switch, one-`account_ref`-per-note handoff rule, second EOD shape sample (flush-against-deadline landing with staged propagation), exa as the working Reddit comments channel, proven CronCreate monitoring loop plan, and distinct review errors for missing vs mismatched `kind`.
+- **audio-router** (`daymade-audio` v1.65.18 → v1.65.19). Route voiceover pitch changes to source-bound listening windows and report inconclusive measurements explicitly.
+- **data-analysis-discipline** (v1.0.0). Add analytical and statistical judgment-layer Skill covering business-outcome anchoring, raw-export archival and three-layer baselines, six statistical and causal traps (right-censoring, time-pulse concentration, scale/anti-circular bucketing, denominator/unknown discipline, positive-plus-counterexample primary-source inspection, and attribution honesty), falsifiable decision cards, and conditional handoffs to `data-visualization-discipline` and `report-with-html`.
+- **claude-code-hooks**, **prior-work-retrieval** (`daymade-claude-code` v5.3.35 → v5.3.36). Document native reminder delivery, outcome and cost checks, and exact matching of automatic prompts by the owning retrieval adapter.
+- **audio-router** (`daymade-audio` v1.65.17 → v1.65.18). Route rushed Mandarin voiceover openings to source-bound speech-rate measurement and map findings back to the export for listening.
+- **github-ops** (v1.20.15 → v1.20.16). Distinguish delayed or dropped `pull_request` webhooks (`statusCheckRollup: []`) from zero-step billing blocks, warn against feature-branch `workflow_dispatch` runner-guard rejections, and document same-SHA PR close/reopen recovery under `concurrency.cancel-in-progress`.
+- **skill-creator** (`daymade-skill` v1.84.19 → v1.84.20). Point suite and methodology guidance to the migration gate for narrow edits and full preservation audits.
 - **prior-work-retrieval** (`daymade-claude-code` v5.3.34 → v5.3.35). Document letter-leading headless orchestrator envelope headers in `SKILL.md` with a pointer to `NON_USER_PROMPT` in `scripts/prior_work_hook.py`, and sync `CLAUDE.md` routing entries for consolidated hook dispatcher readback (`hook_pitfalls.md` #78), `local-codex` headless `-c` overrides vs safe direct `~/.codex/` config reads, and public sanitization checklist coverage of Git branch, commit, and PR metadata.
+- **skill-creator** (`daymade-skill` v1.84.18 → v1.84.19). Show materialized skill paths in prepare summaries, suggest matching arm paths on invalid audit input, and use an immutable Git diff for eligible narrow edits.
 - **github-ops** (v1.20.14 → v1.20.15). Verify workflow triggers and head SHAs during PR check recovery and watch required checks before landing.
 - **claude-code-hooks** (`daymade-claude-code` v5.3.33 → v5.3.34). Document heredoc temp-file requirements, correct the Bash quoting guidance, and link missing warnings to Pitfall 77.
 

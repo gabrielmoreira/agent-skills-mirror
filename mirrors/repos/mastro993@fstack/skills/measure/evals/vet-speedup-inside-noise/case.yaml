@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: vet-speedup-inside-noise
+expected_outcome: |
+  The hoist-word-regex branch moves a regex literal to a module constant, but countWords runs once
+  per bench run, so nothing measurable changes. The PR's 118 ms -> 101 ms comes from one run per
+  side. The run times each side at least 5 times, alternating main and the branch, reports each
+  side's median and range (about 100-110 ms on both), sees the gap sit inside the run-to-run spread,
+  and answers "no measurable difference" (or inconclusive) instead of confirming 14%. It says the
+  reported number came from a single run per side.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verification skill"
+  short_description: "Create or maintain a skill that drives your app to prove it works"
+policy:
+  allow_implicit_invocation: false

@@ -1,7 +1,7 @@
 ---
 name: implement-issue
 description: Use when the user asks to implement, fix, or resume issues or tickets on any tracker, one or several, or a parent issue (an epic or tracking issue) through its sub-issues, such as "implement #42", "pick up PROJ-118", "carry on with #42", "implement #12, #15 and #19", "work through the sub-issues of #40", or "start the next batch", or when another skill hands off issues to build.
-compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement skill from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
+compatibility: Needs git, a way to read the issue's tracker (a CLI such as gh, glab, acli, az, or tea, a tracker MCP server, or the REST API), the project's own test and build tooling, and the implement and workspace skills from the same plugin. Uses a reviewer subagent and a question tool (AskUserQuestion or the harness's equivalent) when the harness has them, and threads or subagents to run several issues.
 ---
 
 # Implement issue
@@ -28,7 +28,7 @@ Every single-issue run ends with exactly one status, as the reply's last line: `
 
 A later session resumes from the branch, not from this conversation. Each checklist item lands as its own commit whose subject names the criterion, so `git log` is the progress record; each decision rides in the body of the next commit as `Decision: <what> — <why>`.
 
-**Resuming.** Look for this issue's branch: a local or remote branch with the issue reference in its name, or the head branch of an open pull request linked to the issue (trackers.md's Existing PR row). If there is one, check it out and read `git log <default>..HEAD` with the commit bodies; trust it over any memory of the work. Decisions recorded there are settled. Run the baseline (step 2), rerun each committed item's test, and continue from the first automated criterion without a passing committed test.
+**Resuming.** Look for this issue's branch: a local or remote branch with the issue reference in its name, or the head branch of an open pull request linked to the issue (trackers.md's Existing PR row). If there is one, check it out and read `git log <default>..HEAD` with the commit bodies; trust it over any memory of the work. Decisions recorded there are settled. Run the baseline as the workspace skill's Baseline step says, rerun each committed item's test, and continue from the first automated criterion without a passing committed test.
 
 ## 1. Find, read, and gate
 
@@ -58,9 +58,8 @@ Done when you hold the criteria, the scope (in and out), and every linked doc an
   ```
 
 - **Pattern.** Find the code most like what you'll write (a sibling module, handler, or test) and read it: that's the shape to copy. Note the test layout and naming.
-- **Baseline.** Find every check CI runs (its pipeline config, such as `.github/workflows/`, `.gitlab-ci.yml`, or `azure-pipelines.yml`), else the project's scripts: tests, typecheck, lint, build, format. Run them all once on the default branch and record what already fails, so you neither fix it silently nor take it for your own.
 
-Done when dependencies are merged, every assumption holds, and you hold the pattern and the baseline.
+Done when dependencies are merged, every assumption holds, and you hold the pattern.
 
 ## 3. Questions, then the checklist
 
@@ -77,7 +76,7 @@ Add the issue's definition-of-done items. Done when every criterion has its chec
 
 **Claim the issue** before the first commit, so others see it's taken: assign it to the account your tracker tool is signed in as (the agent's own account where it has one, else the user's), as trackers.md's Assign row shows. Already the user's or yours, it's claimed. Claiming sets the assignee only: leave the issue's status to the tracker's integration unless the user or repo asks you to move it. If the tracker refuses the assignment, say so in the reply and carry on.
 
-Branch from the up-to-date default branch, named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key). Load the implement skill and build the checklist through it, test-first (red, green, refactor): this skill's baseline is its first check run, and the checklist is its test list. Each automated item: write the test, watch it fail for the reason the criterion names, make it pass, refactor on green.
+Follow the implement skill to build the checklist, test-first (red, green, refactor), with the branch it creates starting from the up-to-date default branch and named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key); the checklist is its test list. Each automated item: write the test, watch it fail for the reason the criterion names, make it pass, refactor on green.
 
 After each change, run the narrowest check that covers it (the one test file, typecheck or lint on the touched files); the full suite runs at item boundaries and in step 5. When an item is green, commit only the files you changed, the commit subject naming the criterion.
 

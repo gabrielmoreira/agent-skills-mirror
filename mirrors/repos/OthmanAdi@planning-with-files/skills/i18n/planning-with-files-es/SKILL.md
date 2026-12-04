@@ -36,7 +36,7 @@ hooks:
         - type: command
           command: "SH=\"\"; for c in \"${PWF_SCRIPT_DIR}/skill-hook.sh\" \"${CLAUDE_SKILL_DIR}/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files-es/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files/scripts/skill-hook.sh\" \"$HOME/.claude/plugins/marketplaces/planning-with-files/scripts/skill-hook.sh\"; do [ -f \"$c\" ] && { SH=\"$c\"; break; }; done; [ -n \"$SH\" ] && sh \"$SH\" --event=precompact; exit 0"
 metadata:
-  version: "3.29.3"
+  version: "3.29.4"
 ---
 
 # Sistema de Planificación con Archivos
@@ -143,8 +143,9 @@ Esto previene la pérdida de información visual/multimodal.
 Antes de tomar decisiones importantes, lee los archivos de planificación. Esto pone los objetivos en tu ventana de atención.
 
 ### 4. Actualizar tras actuar
-Tras completar cualquier fase:
-- Marca el estado de la fase: `in_progress` → `complete`
+Actualiza el plan a medida que avances:
+- Marca cada tarea con `[x]` después de comprobar el resultado. Deja con `[ ]` las tareas pendientes o sin verificar.
+- Pon la fase en `complete` solo cuando hayas comprobado el trabajo y no queden casillas abiertas. Si omites o aplazas una tarea, explica el motivo en una nota fuera de la lista y enlaza la tarea de seguimiento si la hay.
 - Registra cualquier error encontrado
 - Anota los archivos creados/modificados
 

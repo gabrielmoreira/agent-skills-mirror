@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `garrytan/gstack` — 26 default patterns, 9 followed patterns, 111 file(s) materialized.
+Mirror of `garrytan/gstack` — 26 default patterns, 8 followed patterns, 109 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `garrytan/gstack` — 26 default patterns, 9 followed patterns, 111 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 9 |
-| Files         | 111 |
+| Followed pats | 8 |
+| Files         | 109 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,7 +59,6 @@ Mirror of `garrytan/gstack` — 26 default patterns, 9 followed patterns, 111 fi
 - `docs/BROWSER_INTERNALS.md`
 - `docs/SLOP_SCAN.md`
 - `docs/CHANGELOG_STYLE.md`
-- `docs/OPENCLAW_PUBLISHING.md`
 
 ## File Index
 
@@ -113,71 +112,69 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 44 | ✓ | [`docs/ship-policy.md`](docs/ship-policy.md) |
 | 45 | ✓ | [`docs/skills.md`](docs/skills.md) |
 | 46 | ✓ | [`docs/TEST_PORTFOLIO.md`](docs/TEST_PORTFOLIO.md) |
-| 47 | ✓ | [`docs/test-audit-2026-10.md`](docs/test-audit-2026-10.md) |
-| 48 | ✓ | [`docs/unattended.md`](docs/unattended.md) |
-| 49 | ✓ | [`docs/writing-prs.md`](docs/writing-prs.md) |
-| 50 | ✓ | [`document-generate/SKILL.md`](document-generate/SKILL.md) |
-| 51 | ✓ | [`document-release/SKILL.md`](document-release/SKILL.md) |
-| 52 | ✓ | [`eval-plan/SKILL.md`](eval-plan/SKILL.md) |
-| 53 | ✓ | [`freeze/SKILL.md`](freeze/SKILL.md) |
-| 54 | ✓ | [`gstack-upgrade/SKILL.md`](gstack-upgrade/SKILL.md) |
-| 55 | ✓ | [`gstack/llms.txt`](gstack/llms.txt) |
-| 56 | ✓ | [`guard/SKILL.md`](guard/SKILL.md) |
-| 57 | ✓ | [`health/SKILL.md`](health/SKILL.md) |
-| 58 | ✓ | [`ios-clean/SKILL.md`](ios-clean/SKILL.md) |
-| 59 | ✓ | [`ios-design-review/SKILL.md`](ios-design-review/SKILL.md) |
-| 60 | ✓ | [`ios-fix/SKILL.md`](ios-fix/SKILL.md) |
-| 61 | ✓ | [`ios-qa/SKILL.md`](ios-qa/SKILL.md) |
-| 62 | ✓ | [`ios-sync/SKILL.md`](ios-sync/SKILL.md) |
-| 63 | ✓ | [`land-and-deploy/SKILL.md`](land-and-deploy/SKILL.md) |
-| 64 | ✓ | [`landing-report/SKILL.md`](landing-report/SKILL.md) |
-| 65 | ✓ | [`learn/SKILL.md`](learn/SKILL.md) |
-| 66 | ✓ | [`make-pdf/SKILL.md`](make-pdf/SKILL.md) |
-| 67 | ✓ | [`model-overlays/claude.md`](model-overlays/claude.md) |
-| 68 | ✓ | [`model-overlays/gemini.md`](model-overlays/gemini.md) |
-| 69 | ✓ | [`modernize/SKILL.md`](modernize/SKILL.md) |
-| 70 | ✓ | [`office-hours/SKILL.md`](office-hours/SKILL.md) |
-| 71 | ✓ | [`open-gstack-browser/SKILL.md`](open-gstack-browser/SKILL.md) |
-| 72 | ✓ | [`openclaw/skills/gstack-openclaw-ceo-review/SKILL.md`](openclaw/skills/gstack-openclaw-ceo-review/SKILL.md) |
-| 73 | ✓ | [`openclaw/skills/gstack-openclaw-office-hours/SKILL.md`](openclaw/skills/gstack-openclaw-office-hours/SKILL.md) |
-| 74 | ✓ | [`openclaw/skills/gstack-openclaw-retro/SKILL.md`](openclaw/skills/gstack-openclaw-retro/SKILL.md) |
-| 75 | ✓ | [`pair-agent/SKILL.md`](pair-agent/SKILL.md) |
-| 76 | ✓ | [`plan-ceo-review/SKILL.md`](plan-ceo-review/SKILL.md) |
-| 77 | ✓ | [`plan-design-review/SKILL.md`](plan-design-review/SKILL.md) |
-| 78 | ✓ | [`plan-devex-review/SKILL.md`](plan-devex-review/SKILL.md) |
-| 79 | ✓ | [`plan-eng-review/SKILL.md`](plan-eng-review/SKILL.md) |
-| 80 | ✓ | [`plan-tune/SKILL.md`](plan-tune/SKILL.md) |
-| 81 | ✓ | [`qa-only/SKILL.md`](qa-only/SKILL.md) |
-| 82 | ✓ | [`qa/SKILL.md`](qa/SKILL.md) |
-| 83 | ✓ | [`qm/sandbox/skills/gstack-plan/SKILL.md`](qm/sandbox/skills/gstack-plan/SKILL.md) |
-| 84 | ✓ | [`qm/sandbox/skills/gstack-review/SKILL.md`](qm/sandbox/skills/gstack-review/SKILL.md) |
-| 85 | ✓ | [`retro/SKILL.md`](retro/SKILL.md) |
-| 86 | ✓ | [`review/SKILL.md`](review/SKILL.md) |
-| 87 | ✓ | [`runaway-stopper/SKILL.md`](runaway-stopper/SKILL.md) |
-| 88 | ✓ | [`scrape/SKILL.md`](scrape/SKILL.md) |
-| 89 | ✓ | [`setup-browser-cookies/SKILL.md`](setup-browser-cookies/SKILL.md) |
-| 90 | ✓ | [`setup-deploy/SKILL.md`](setup-deploy/SKILL.md) |
-| 91 | ✓ | [`setup-gbrain/SKILL.md`](setup-gbrain/SKILL.md) |
-| 92 | ✓ | [`ship/SKILL.md`](ship/SKILL.md) |
-| 93 | ✓ | [`SKILL.md`](SKILL.md) |
-| 94 | ✓ | [`skillify/SKILL.md`](skillify/SKILL.md) |
-| 95 | ✓ | [`spec/SKILL.md`](spec/SKILL.md) |
-| 96 | ✓ | [`sync-gbrain/SKILL.md`](sync-gbrain/SKILL.md) |
-| 97 | ✓ | [`test-audit/SKILL.md`](test-audit/SKILL.md) |
-| 98 | ✓ | [`test/fixtures/context-bill/tree-a/alpha/SKILL.md`](test/fixtures/context-bill/tree-a/alpha/SKILL.md) |
-| 99 | ✓ | [`test/fixtures/context-bill/tree-a/beta/SKILL.md`](test/fixtures/context-bill/tree-a/beta/SKILL.md) |
-| 100 | ✓ | [`ubicloud/SKILL.md`](ubicloud/SKILL.md) |
-| 101 | ✓ | [`unfreeze/SKILL.md`](unfreeze/SKILL.md) |
-| 102 | ✓ | [`write-skill/SKILL.md`](write-skill/SKILL.md) |
-| 103 | → | [`docs/BROWSER_INTERNALS.md`](docs/BROWSER_INTERNALS.md) |
-| 104 | → | [`docs/CHANGELOG_STYLE.md`](docs/CHANGELOG_STYLE.md) |
-| 105 | → | [`docs/howto-ios-testing-with-gstack.md`](docs/howto-ios-testing-with-gstack.md) |
-| 106 | → | [`docs/OPENCLAW_PUBLISHING.md`](docs/OPENCLAW_PUBLISHING.md) |
-| 107 | → | [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) |
-| 108 | → | [`docs/SLOP_SCAN.md`](docs/SLOP_SCAN.md) |
-| 109 | → | [`docs/support-tiers.md`](docs/support-tiers.md) |
-| 110 | → | [`docs/test-value-bar.md`](docs/test-value-bar.md) |
-| 111 | → | [`docs/TESTING_INTERNALS.md`](docs/TESTING_INTERNALS.md) |
+| 47 | ✓ | [`docs/unattended.md`](docs/unattended.md) |
+| 48 | ✓ | [`docs/writing-prs.md`](docs/writing-prs.md) |
+| 49 | ✓ | [`document-generate/SKILL.md`](document-generate/SKILL.md) |
+| 50 | ✓ | [`document-release/SKILL.md`](document-release/SKILL.md) |
+| 51 | ✓ | [`eval-plan/SKILL.md`](eval-plan/SKILL.md) |
+| 52 | ✓ | [`freeze/SKILL.md`](freeze/SKILL.md) |
+| 53 | ✓ | [`gstack-upgrade/SKILL.md`](gstack-upgrade/SKILL.md) |
+| 54 | ✓ | [`gstack/llms.txt`](gstack/llms.txt) |
+| 55 | ✓ | [`guard/SKILL.md`](guard/SKILL.md) |
+| 56 | ✓ | [`health/SKILL.md`](health/SKILL.md) |
+| 57 | ✓ | [`ios-clean/SKILL.md`](ios-clean/SKILL.md) |
+| 58 | ✓ | [`ios-design-review/SKILL.md`](ios-design-review/SKILL.md) |
+| 59 | ✓ | [`ios-fix/SKILL.md`](ios-fix/SKILL.md) |
+| 60 | ✓ | [`ios-qa/SKILL.md`](ios-qa/SKILL.md) |
+| 61 | ✓ | [`ios-sync/SKILL.md`](ios-sync/SKILL.md) |
+| 62 | ✓ | [`land-and-deploy/SKILL.md`](land-and-deploy/SKILL.md) |
+| 63 | ✓ | [`landing-report/SKILL.md`](landing-report/SKILL.md) |
+| 64 | ✓ | [`learn/SKILL.md`](learn/SKILL.md) |
+| 65 | ✓ | [`make-pdf/SKILL.md`](make-pdf/SKILL.md) |
+| 66 | ✓ | [`model-overlays/claude.md`](model-overlays/claude.md) |
+| 67 | ✓ | [`model-overlays/gemini.md`](model-overlays/gemini.md) |
+| 68 | ✓ | [`modernize/SKILL.md`](modernize/SKILL.md) |
+| 69 | ✓ | [`office-hours/SKILL.md`](office-hours/SKILL.md) |
+| 70 | ✓ | [`open-gstack-browser/SKILL.md`](open-gstack-browser/SKILL.md) |
+| 71 | ✓ | [`openclaw/skills/gstack-openclaw-ceo-review/SKILL.md`](openclaw/skills/gstack-openclaw-ceo-review/SKILL.md) |
+| 72 | ✓ | [`openclaw/skills/gstack-openclaw-office-hours/SKILL.md`](openclaw/skills/gstack-openclaw-office-hours/SKILL.md) |
+| 73 | ✓ | [`openclaw/skills/gstack-openclaw-retro/SKILL.md`](openclaw/skills/gstack-openclaw-retro/SKILL.md) |
+| 74 | ✓ | [`pair-agent/SKILL.md`](pair-agent/SKILL.md) |
+| 75 | ✓ | [`plan-ceo-review/SKILL.md`](plan-ceo-review/SKILL.md) |
+| 76 | ✓ | [`plan-design-review/SKILL.md`](plan-design-review/SKILL.md) |
+| 77 | ✓ | [`plan-devex-review/SKILL.md`](plan-devex-review/SKILL.md) |
+| 78 | ✓ | [`plan-eng-review/SKILL.md`](plan-eng-review/SKILL.md) |
+| 79 | ✓ | [`plan-tune/SKILL.md`](plan-tune/SKILL.md) |
+| 80 | ✓ | [`qa-only/SKILL.md`](qa-only/SKILL.md) |
+| 81 | ✓ | [`qa/SKILL.md`](qa/SKILL.md) |
+| 82 | ✓ | [`qm/sandbox/skills/gstack-plan/SKILL.md`](qm/sandbox/skills/gstack-plan/SKILL.md) |
+| 83 | ✓ | [`qm/sandbox/skills/gstack-review/SKILL.md`](qm/sandbox/skills/gstack-review/SKILL.md) |
+| 84 | ✓ | [`retro/SKILL.md`](retro/SKILL.md) |
+| 85 | ✓ | [`review/SKILL.md`](review/SKILL.md) |
+| 86 | ✓ | [`runaway-stopper/SKILL.md`](runaway-stopper/SKILL.md) |
+| 87 | ✓ | [`scrape/SKILL.md`](scrape/SKILL.md) |
+| 88 | ✓ | [`setup-browser-cookies/SKILL.md`](setup-browser-cookies/SKILL.md) |
+| 89 | ✓ | [`setup-deploy/SKILL.md`](setup-deploy/SKILL.md) |
+| 90 | ✓ | [`setup-gbrain/SKILL.md`](setup-gbrain/SKILL.md) |
+| 91 | ✓ | [`ship/SKILL.md`](ship/SKILL.md) |
+| 92 | ✓ | [`SKILL.md`](SKILL.md) |
+| 93 | ✓ | [`skillify/SKILL.md`](skillify/SKILL.md) |
+| 94 | ✓ | [`spec/SKILL.md`](spec/SKILL.md) |
+| 95 | ✓ | [`sync-gbrain/SKILL.md`](sync-gbrain/SKILL.md) |
+| 96 | ✓ | [`test-audit/SKILL.md`](test-audit/SKILL.md) |
+| 97 | ✓ | [`test/fixtures/context-bill/tree-a/alpha/SKILL.md`](test/fixtures/context-bill/tree-a/alpha/SKILL.md) |
+| 98 | ✓ | [`test/fixtures/context-bill/tree-a/beta/SKILL.md`](test/fixtures/context-bill/tree-a/beta/SKILL.md) |
+| 99 | ✓ | [`ubicloud/SKILL.md`](ubicloud/SKILL.md) |
+| 100 | ✓ | [`unfreeze/SKILL.md`](unfreeze/SKILL.md) |
+| 101 | ✓ | [`write-skill/SKILL.md`](write-skill/SKILL.md) |
+| 102 | → | [`docs/BROWSER_INTERNALS.md`](docs/BROWSER_INTERNALS.md) |
+| 103 | → | [`docs/CHANGELOG_STYLE.md`](docs/CHANGELOG_STYLE.md) |
+| 104 | → | [`docs/howto-ios-testing-with-gstack.md`](docs/howto-ios-testing-with-gstack.md) |
+| 105 | → | [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) |
+| 106 | → | [`docs/SLOP_SCAN.md`](docs/SLOP_SCAN.md) |
+| 107 | → | [`docs/support-tiers.md`](docs/support-tiers.md) |
+| 108 | → | [`docs/test-value-bar.md`](docs/test-value-bar.md) |
+| 109 | → | [`docs/TESTING_INTERNALS.md`](docs/TESTING_INTERNALS.md) |
 
 ---
 

@@ -32,8 +32,12 @@ Or start with no agent: on the home page, click **New artifact**, pick **Docs**,
 ### Edit, review suggestions & export
 - **Write & organize**: Edit directly in the rich-text editor, add tabs/subtabs in the sidebar, insert dates, dropdowns, or checklists.
 - **Table of contents**: Type `/` and pick **Table of contents**. It lists the tab's headings (down to level 3) as links and follows them as you rename, add or remove headings. Select it to reach its bar (or press F6), and press Esc to leave it.
+- **Move a table**: Point at a table and a handle appears on its left. Drag it to move the whole table between other blocks (not into a table); click it to select all the table's cells.
+- **Resize a table**: Point at a table and drag the ↔ handle at its bottom-right corner. Every column grows or shrinks in proportion, up to the room beside the text, and the table snaps to the text's width or that room as you near them. Undo takes it back in one step.
+- **Add a last row or column**: Point at a table's last column and a **+** bar appears beside the table; point at its last row and one appears below it. Click it to add a column after the last one (or a row after the last one), with the caret in the new cell level with where you clicked.
 - **Word count**: The **More** menu (⋯) shows the words and characters of the open tab, and of the selection when there is one. Chinese and Japanese text is counted word by word.
 - **Link to a selection**: Select some words and click **Copy link to selection** (⌘/Ctrl+Alt+L). Opening the link scrolls to those words and highlights them.
+- **Link to a heading**: Point at a heading and a link button appears after its last word. Click it to copy a link to that heading.
 - **Review suggestions**: Accept or reject proposed edits inline, or pin comments on words/suggestions and click **Send to agent**. In an existing thread, leave **Send to agent** checked to send your follow-up, or uncheck it to leave a comment for people. If the connection drops, Docs sends your comment or reply when it reconnects. A new comment keeps the selection you made when you sent it. If those words are deleted before it goes out, it isn't posted: the comment box tells you so and keeps what you wrote, and a comment sent after reconnecting shows as not posted, with its words to copy.
 - **Comments**: `@` mentions a person or the agent (a comment that mentions the agent goes to it). Assign a thread from its menu, or check **Assign to** when your comment mentions one person. The comments list filters by **Open**, **Involving you**, **Resolved** and **All**, and marks replies you haven't read.
 - **Import files**: Ask your agent to import an existing `.md`, `.docx`, or `.pdf` as a new tab.
@@ -59,7 +63,7 @@ Or start with no agent: on the home page, click **New artifact**, pick **Docs**,
 
 ### Key rules for agents
 1. **Skeleton first**: Create the doc with a title, headings, and `pending` blocks, show the page right away, and replace pending blocks one section per `update` so the user watches it fill live.
-2. **Never write `<root>/doc/` directly** (and never use `Artifact publish` with `files` for Docs): always go through `create`, `read`, `update`, `batch`, `delete`, `import`, `export`.
+2. **Never write `<root>/doc/` directly** (and never use `Artifact publish` with `files` for Docs): always go through `create`, `read`, `update`, `batch`, `delete`, `import`, `export`. Under the daemon, run them with `Artifact call` rather than the script: the call goes through the open page's server. A script run that cannot reach the server writes the folder under the doc's write lock (`doc/.write.lock`), and the server reads it again within a second, so the open page shows it and later writes keep it.
 3. **Pass `ifRev`** on updates to avoid overwriting concurrent user edits, and use `"suggest": true` when revising a user's existing prose unless they asked for direct edits.
 4. Put chips (`<?oa block KEY?>`) cleanly in markdown with definitions in `blocks` (`pending`, `date`, `mention`, `dropdown`, `paragraph`).
 

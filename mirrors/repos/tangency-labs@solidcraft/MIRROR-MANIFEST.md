@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tangency-labs/solidcraft` — 26 default patterns, 33 followed patterns, 274 file(s) materialized.
+Mirror of `tangency-labs/solidcraft` — 26 default patterns, 33 followed patterns, 276 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tangency-labs/solidcraft` — 26 default patterns, 33 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 33 |
-| Files         | 274 |
+| Files         | 276 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -251,8 +251,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 158 | ✓ | [`solidcore/ATTRIBUTION.md`](solidcore/ATTRIBUTION.md) |
 | 159 | ✓ | [`solidcore/CONTRIBUTING.md`](solidcore/CONTRIBUTING.md) |
 | 160 | ✓ | [`solidcore/crates/goldens/README.md`](solidcore/crates/goldens/README.md) |
-| 161 | ✓ | [`solidcore/crates/solidcore-ssi-core/README.md`](solidcore/crates/solidcore-ssi-core/README.md) |
-| 162 | ✓ | [`solidcore/crates/solidcore-ssi/README.md`](solidcore/crates/solidcore-ssi/README.md) |
+| 161 | ✓ | [`solidcore/crates/solidcore-ssi/README.md`](solidcore/crates/solidcore-ssi/README.md) |
+| 162 | ✓ | [`solidcore/crates/solidcore-ssi/src/patches/README.md`](solidcore/crates/solidcore-ssi/src/patches/README.md) |
 | 163 | ✓ | [`solidcore/crates/solidcore-step/bench/README.md`](solidcore/crates/solidcore-step/bench/README.md) |
 | 164 | ✓ | [`solidcore/crates/solidcore/ATTRIBUTION.md`](solidcore/crates/solidcore/ATTRIBUTION.md) |
 | 165 | ✓ | [`solidcore/crates/solidcore/README.md`](solidcore/crates/solidcore/README.md) |
@@ -273,98 +273,100 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 180 | ✓ | [`tests/ssi-corpus/README.md`](tests/ssi-corpus/README.md) |
 | 181 | ✓ | [`tests/step-conformance/README.md`](tests/step-conformance/README.md) |
 | 182 | ✓ | [`tests/step-regressions/README.md`](tests/step-regressions/README.md) |
-| 183 | ✓ | [`tools/bench/tess/README.md`](tools/bench/tess/README.md) |
-| 184 | ✓ | [`tools/freecad-oracle/README.md`](tools/freecad-oracle/README.md) |
-| 185 | ✓ | [`tools/oracle-analytic/README.md`](tools/oracle-analytic/README.md) |
-| 186 | ✓ | [`tools/render-library/README.md`](tools/render-library/README.md) |
-| 187 | ✓ | [`typescript/README.md`](typescript/README.md) |
-| 188 | ✓ | [`vendor/egui/CONTRIBUTING.md`](vendor/egui/CONTRIBUTING.md) |
-| 189 | ✓ | [`vendor/egui/crates/ecolor/README.md`](vendor/egui/crates/ecolor/README.md) |
-| 190 | ✓ | [`vendor/egui/crates/eframe/README.md`](vendor/egui/crates/eframe/README.md) |
-| 191 | ✓ | [`vendor/egui/crates/egui_demo_app/README.md`](vendor/egui/crates/egui_demo_app/README.md) |
-| 192 | ✓ | [`vendor/egui/crates/egui_demo_lib/README.md`](vendor/egui/crates/egui_demo_lib/README.md) |
-| 193 | ✓ | [`vendor/egui/crates/egui_extras/README.md`](vendor/egui/crates/egui_extras/README.md) |
-| 194 | ✓ | [`vendor/egui/crates/egui_glow/README.md`](vendor/egui/crates/egui_glow/README.md) |
-| 195 | ✓ | [`vendor/egui/crates/egui_inspection/README.md`](vendor/egui/crates/egui_inspection/README.md) |
-| 196 | ✓ | [`vendor/egui/crates/egui_kittest/README.md`](vendor/egui/crates/egui_kittest/README.md) |
-| 197 | ✓ | [`vendor/egui/crates/egui_plot/README.md`](vendor/egui/crates/egui_plot/README.md) |
-| 198 | ✓ | [`vendor/egui/crates/egui_system_font_provider/README.md`](vendor/egui/crates/egui_system_font_provider/README.md) |
-| 199 | ✓ | [`vendor/egui/crates/egui_web/README.md`](vendor/egui/crates/egui_web/README.md) |
-| 200 | ✓ | [`vendor/egui/crates/egui-wgpu/README.md`](vendor/egui/crates/egui-wgpu/README.md) |
-| 201 | ✓ | [`vendor/egui/crates/egui-winit/README.md`](vendor/egui/crates/egui-winit/README.md) |
-| 202 | ✓ | [`vendor/egui/crates/egui/examples/README.md`](vendor/egui/crates/egui/examples/README.md) |
-| 203 | ✓ | [`vendor/egui/crates/egui/README.md`](vendor/egui/crates/egui/README.md) |
-| 204 | ✓ | [`vendor/egui/crates/emath/README.md`](vendor/egui/crates/emath/README.md) |
-| 205 | ✓ | [`vendor/egui/crates/epaint_default_fonts/README.md`](vendor/egui/crates/epaint_default_fonts/README.md) |
-| 206 | ✓ | [`vendor/egui/crates/epaint/README.md`](vendor/egui/crates/epaint/README.md) |
-| 207 | ✓ | [`vendor/egui/examples/confirm_exit/README.md`](vendor/egui/examples/confirm_exit/README.md) |
-| 208 | ✓ | [`vendor/egui/examples/custom_3d_glow/README.md`](vendor/egui/examples/custom_3d_glow/README.md) |
-| 209 | ✓ | [`vendor/egui/examples/custom_font_style/README.md`](vendor/egui/examples/custom_font_style/README.md) |
-| 210 | ✓ | [`vendor/egui/examples/custom_font/README.md`](vendor/egui/examples/custom_font/README.md) |
-| 211 | ✓ | [`vendor/egui/examples/custom_keypad/README.md`](vendor/egui/examples/custom_keypad/README.md) |
-| 212 | ✓ | [`vendor/egui/examples/custom_style/README.md`](vendor/egui/examples/custom_style/README.md) |
-| 213 | ✓ | [`vendor/egui/examples/custom_window_frame/README.md`](vendor/egui/examples/custom_window_frame/README.md) |
-| 214 | ✓ | [`vendor/egui/examples/external_eventloop_async/README.md`](vendor/egui/examples/external_eventloop_async/README.md) |
-| 215 | ✓ | [`vendor/egui/examples/external_eventloop/README.md`](vendor/egui/examples/external_eventloop/README.md) |
-| 216 | ✓ | [`vendor/egui/examples/file_dialog/README.md`](vendor/egui/examples/file_dialog/README.md) |
-| 217 | ✓ | [`vendor/egui/examples/hello_android/README.md`](vendor/egui/examples/hello_android/README.md) |
-| 218 | ✓ | [`vendor/egui/examples/hello_world_par/README.md`](vendor/egui/examples/hello_world_par/README.md) |
-| 219 | ✓ | [`vendor/egui/examples/hello_world_simple/README.md`](vendor/egui/examples/hello_world_simple/README.md) |
-| 220 | ✓ | [`vendor/egui/examples/hello_world/README.md`](vendor/egui/examples/hello_world/README.md) |
-| 221 | ✓ | [`vendor/egui/examples/images/README.md`](vendor/egui/examples/images/README.md) |
-| 222 | ✓ | [`vendor/egui/examples/keyboard_events/README.md`](vendor/egui/examples/keyboard_events/README.md) |
-| 223 | ✓ | [`vendor/egui/examples/multiple_viewports/README.md`](vendor/egui/examples/multiple_viewports/README.md) |
-| 224 | ✓ | [`vendor/egui/examples/popups/README.md`](vendor/egui/examples/popups/README.md) |
-| 225 | ✓ | [`vendor/egui/examples/puffin_profiler/README.md`](vendor/egui/examples/puffin_profiler/README.md) |
-| 226 | ✓ | [`vendor/egui/examples/README.md`](vendor/egui/examples/README.md) |
-| 227 | ✓ | [`vendor/egui/examples/screenshot/README.md`](vendor/egui/examples/screenshot/README.md) |
-| 228 | ✓ | [`vendor/egui/examples/serial_windows/README.md`](vendor/egui/examples/serial_windows/README.md) |
-| 229 | ✓ | [`vendor/egui/examples/styling_engine/README.md`](vendor/egui/examples/styling_engine/README.md) |
-| 230 | ✓ | [`vendor/egui/examples/svg_glyph/README.md`](vendor/egui/examples/svg_glyph/README.md) |
-| 231 | ✓ | [`vendor/egui/examples/user_attention/README.md`](vendor/egui/examples/user_attention/README.md) |
-| 232 | ✓ | [`vendor/egui/README.md`](vendor/egui/README.md) |
-| 233 | ✓ | [`vendor/egui/tests/README.md`](vendor/egui/tests/README.md) |
-| 234 | ✓ | [`vendor/egui/tests/test_egui_extras_compilation/README.md`](vendor/egui/tests/test_egui_extras_compilation/README.md) |
-| 235 | ✓ | [`vendor/egui/tests/test_inspection_hidden_window/README.md`](vendor/egui/tests/test_inspection_hidden_window/README.md) |
-| 236 | ✓ | [`vendor/egui/tests/test_viewports/README.md`](vendor/egui/tests/test_viewports/README.md) |
-| 237 | ✓ | [`vendor/egui/web_demo/README.md`](vendor/egui/web_demo/README.md) |
-| 238 | ✓ | [`vendor/egui/xtask/README.md`](vendor/egui/xtask/README.md) |
-| 239 | ✓ | [`vendor/occt-capi/README.md`](vendor/occt-capi/README.md) |
-| 240 | ✓ | [`vendor/README.md`](vendor/README.md) |
-| 241 | ✓ | [`xtask/mesh-decisions/README.md`](xtask/mesh-decisions/README.md) |
-| 242 | → | [`ATTRIBUTION.md`](ATTRIBUTION.md) |
-| 243 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 244 | → | [`DISCLAIMER.md`](DISCLAIMER.md) |
-| 245 | → | [`docs/3d-mouse.md`](docs/3d-mouse.md) |
-| 246 | → | [`docs/action-matrix.md`](docs/action-matrix.md) |
-| 247 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 248 | → | [`docs/book/src/dev/testing.md`](docs/book/src/dev/testing.md) |
-| 249 | → | [`docs/book/src/guide/updates.md`](docs/book/src/guide/updates.md) |
-| 250 | → | [`docs/browser-api.md`](docs/browser-api.md) |
-| 251 | → | [`docs/building.md`](docs/building.md) |
-| 252 | → | [`docs/capabilities.md`](docs/capabilities.md) |
-| 253 | → | [`docs/compatibility.md`](docs/compatibility.md) |
-| 254 | → | [`docs/control-protocol.md`](docs/control-protocol.md) |
-| 255 | → | [`docs/downloads.md`](docs/downloads.md) |
-| 256 | → | [`docs/features.md`](docs/features.md) |
-| 257 | → | [`docs/kernel-ladder.md`](docs/kernel-ladder.md) |
-| 258 | → | [`docs/layers.md`](docs/layers.md) |
-| 259 | → | [`docs/mcp.md`](docs/mcp.md) |
-| 260 | → | [`docs/mutation-testing.md`](docs/mutation-testing.md) |
-| 261 | → | [`docs/nix.md`](docs/nix.md) |
-| 262 | → | [`docs/oracle.md`](docs/oracle.md) |
-| 263 | → | [`docs/plugin-runtime.md`](docs/plugin-runtime.md) |
-| 264 | → | [`docs/plugin-test-guide.md`](docs/plugin-test-guide.md) |
-| 265 | → | [`docs/plugins.md`](docs/plugins.md) |
-| 266 | → | [`docs/releasing.md`](docs/releasing.md) |
-| 267 | → | [`docs/rfcs/0002-plugins.md`](docs/rfcs/0002-plugins.md) |
-| 268 | → | [`docs/roadmap-detail.md`](docs/roadmap-detail.md) |
-| 269 | → | [`docs/scripts.md`](docs/scripts.md) |
-| 270 | → | [`docs/showcase.md`](docs/showcase.md) |
-| 271 | → | [`README.md`](README.md) |
-| 272 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 273 | → | [`solidcore/docs/definitions-and-certificates.md`](solidcore/docs/definitions-and-certificates.md) |
-| 274 | → | [`solidcore/docs/layers.md`](solidcore/docs/layers.md) |
+| 183 | ✓ | [`tests/synthetic-step/README.md`](tests/synthetic-step/README.md) |
+| 184 | ✓ | [`tools/bench/tess/README.md`](tools/bench/tess/README.md) |
+| 185 | ✓ | [`tools/freecad-oracle/README.md`](tools/freecad-oracle/README.md) |
+| 186 | ✓ | [`tools/oracle-analytic/README.md`](tools/oracle-analytic/README.md) |
+| 187 | ✓ | [`tools/render-library/README.md`](tools/render-library/README.md) |
+| 188 | ✓ | [`tools/synthetic-step/README.md`](tools/synthetic-step/README.md) |
+| 189 | ✓ | [`typescript/README.md`](typescript/README.md) |
+| 190 | ✓ | [`vendor/egui/CONTRIBUTING.md`](vendor/egui/CONTRIBUTING.md) |
+| 191 | ✓ | [`vendor/egui/crates/ecolor/README.md`](vendor/egui/crates/ecolor/README.md) |
+| 192 | ✓ | [`vendor/egui/crates/eframe/README.md`](vendor/egui/crates/eframe/README.md) |
+| 193 | ✓ | [`vendor/egui/crates/egui_demo_app/README.md`](vendor/egui/crates/egui_demo_app/README.md) |
+| 194 | ✓ | [`vendor/egui/crates/egui_demo_lib/README.md`](vendor/egui/crates/egui_demo_lib/README.md) |
+| 195 | ✓ | [`vendor/egui/crates/egui_extras/README.md`](vendor/egui/crates/egui_extras/README.md) |
+| 196 | ✓ | [`vendor/egui/crates/egui_glow/README.md`](vendor/egui/crates/egui_glow/README.md) |
+| 197 | ✓ | [`vendor/egui/crates/egui_inspection/README.md`](vendor/egui/crates/egui_inspection/README.md) |
+| 198 | ✓ | [`vendor/egui/crates/egui_kittest/README.md`](vendor/egui/crates/egui_kittest/README.md) |
+| 199 | ✓ | [`vendor/egui/crates/egui_plot/README.md`](vendor/egui/crates/egui_plot/README.md) |
+| 200 | ✓ | [`vendor/egui/crates/egui_system_font_provider/README.md`](vendor/egui/crates/egui_system_font_provider/README.md) |
+| 201 | ✓ | [`vendor/egui/crates/egui_web/README.md`](vendor/egui/crates/egui_web/README.md) |
+| 202 | ✓ | [`vendor/egui/crates/egui-wgpu/README.md`](vendor/egui/crates/egui-wgpu/README.md) |
+| 203 | ✓ | [`vendor/egui/crates/egui-winit/README.md`](vendor/egui/crates/egui-winit/README.md) |
+| 204 | ✓ | [`vendor/egui/crates/egui/examples/README.md`](vendor/egui/crates/egui/examples/README.md) |
+| 205 | ✓ | [`vendor/egui/crates/egui/README.md`](vendor/egui/crates/egui/README.md) |
+| 206 | ✓ | [`vendor/egui/crates/emath/README.md`](vendor/egui/crates/emath/README.md) |
+| 207 | ✓ | [`vendor/egui/crates/epaint_default_fonts/README.md`](vendor/egui/crates/epaint_default_fonts/README.md) |
+| 208 | ✓ | [`vendor/egui/crates/epaint/README.md`](vendor/egui/crates/epaint/README.md) |
+| 209 | ✓ | [`vendor/egui/examples/confirm_exit/README.md`](vendor/egui/examples/confirm_exit/README.md) |
+| 210 | ✓ | [`vendor/egui/examples/custom_3d_glow/README.md`](vendor/egui/examples/custom_3d_glow/README.md) |
+| 211 | ✓ | [`vendor/egui/examples/custom_font_style/README.md`](vendor/egui/examples/custom_font_style/README.md) |
+| 212 | ✓ | [`vendor/egui/examples/custom_font/README.md`](vendor/egui/examples/custom_font/README.md) |
+| 213 | ✓ | [`vendor/egui/examples/custom_keypad/README.md`](vendor/egui/examples/custom_keypad/README.md) |
+| 214 | ✓ | [`vendor/egui/examples/custom_style/README.md`](vendor/egui/examples/custom_style/README.md) |
+| 215 | ✓ | [`vendor/egui/examples/custom_window_frame/README.md`](vendor/egui/examples/custom_window_frame/README.md) |
+| 216 | ✓ | [`vendor/egui/examples/external_eventloop_async/README.md`](vendor/egui/examples/external_eventloop_async/README.md) |
+| 217 | ✓ | [`vendor/egui/examples/external_eventloop/README.md`](vendor/egui/examples/external_eventloop/README.md) |
+| 218 | ✓ | [`vendor/egui/examples/file_dialog/README.md`](vendor/egui/examples/file_dialog/README.md) |
+| 219 | ✓ | [`vendor/egui/examples/hello_android/README.md`](vendor/egui/examples/hello_android/README.md) |
+| 220 | ✓ | [`vendor/egui/examples/hello_world_par/README.md`](vendor/egui/examples/hello_world_par/README.md) |
+| 221 | ✓ | [`vendor/egui/examples/hello_world_simple/README.md`](vendor/egui/examples/hello_world_simple/README.md) |
+| 222 | ✓ | [`vendor/egui/examples/hello_world/README.md`](vendor/egui/examples/hello_world/README.md) |
+| 223 | ✓ | [`vendor/egui/examples/images/README.md`](vendor/egui/examples/images/README.md) |
+| 224 | ✓ | [`vendor/egui/examples/keyboard_events/README.md`](vendor/egui/examples/keyboard_events/README.md) |
+| 225 | ✓ | [`vendor/egui/examples/multiple_viewports/README.md`](vendor/egui/examples/multiple_viewports/README.md) |
+| 226 | ✓ | [`vendor/egui/examples/popups/README.md`](vendor/egui/examples/popups/README.md) |
+| 227 | ✓ | [`vendor/egui/examples/puffin_profiler/README.md`](vendor/egui/examples/puffin_profiler/README.md) |
+| 228 | ✓ | [`vendor/egui/examples/README.md`](vendor/egui/examples/README.md) |
+| 229 | ✓ | [`vendor/egui/examples/screenshot/README.md`](vendor/egui/examples/screenshot/README.md) |
+| 230 | ✓ | [`vendor/egui/examples/serial_windows/README.md`](vendor/egui/examples/serial_windows/README.md) |
+| 231 | ✓ | [`vendor/egui/examples/styling_engine/README.md`](vendor/egui/examples/styling_engine/README.md) |
+| 232 | ✓ | [`vendor/egui/examples/svg_glyph/README.md`](vendor/egui/examples/svg_glyph/README.md) |
+| 233 | ✓ | [`vendor/egui/examples/user_attention/README.md`](vendor/egui/examples/user_attention/README.md) |
+| 234 | ✓ | [`vendor/egui/README.md`](vendor/egui/README.md) |
+| 235 | ✓ | [`vendor/egui/tests/README.md`](vendor/egui/tests/README.md) |
+| 236 | ✓ | [`vendor/egui/tests/test_egui_extras_compilation/README.md`](vendor/egui/tests/test_egui_extras_compilation/README.md) |
+| 237 | ✓ | [`vendor/egui/tests/test_inspection_hidden_window/README.md`](vendor/egui/tests/test_inspection_hidden_window/README.md) |
+| 238 | ✓ | [`vendor/egui/tests/test_viewports/README.md`](vendor/egui/tests/test_viewports/README.md) |
+| 239 | ✓ | [`vendor/egui/web_demo/README.md`](vendor/egui/web_demo/README.md) |
+| 240 | ✓ | [`vendor/egui/xtask/README.md`](vendor/egui/xtask/README.md) |
+| 241 | ✓ | [`vendor/occt-capi/README.md`](vendor/occt-capi/README.md) |
+| 242 | ✓ | [`vendor/README.md`](vendor/README.md) |
+| 243 | ✓ | [`xtask/mesh-decisions/README.md`](xtask/mesh-decisions/README.md) |
+| 244 | → | [`ATTRIBUTION.md`](ATTRIBUTION.md) |
+| 245 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 246 | → | [`DISCLAIMER.md`](DISCLAIMER.md) |
+| 247 | → | [`docs/3d-mouse.md`](docs/3d-mouse.md) |
+| 248 | → | [`docs/action-matrix.md`](docs/action-matrix.md) |
+| 249 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 250 | → | [`docs/book/src/dev/testing.md`](docs/book/src/dev/testing.md) |
+| 251 | → | [`docs/book/src/guide/updates.md`](docs/book/src/guide/updates.md) |
+| 252 | → | [`docs/browser-api.md`](docs/browser-api.md) |
+| 253 | → | [`docs/building.md`](docs/building.md) |
+| 254 | → | [`docs/capabilities.md`](docs/capabilities.md) |
+| 255 | → | [`docs/compatibility.md`](docs/compatibility.md) |
+| 256 | → | [`docs/control-protocol.md`](docs/control-protocol.md) |
+| 257 | → | [`docs/downloads.md`](docs/downloads.md) |
+| 258 | → | [`docs/features.md`](docs/features.md) |
+| 259 | → | [`docs/kernel-ladder.md`](docs/kernel-ladder.md) |
+| 260 | → | [`docs/layers.md`](docs/layers.md) |
+| 261 | → | [`docs/mcp.md`](docs/mcp.md) |
+| 262 | → | [`docs/mutation-testing.md`](docs/mutation-testing.md) |
+| 263 | → | [`docs/nix.md`](docs/nix.md) |
+| 264 | → | [`docs/oracle.md`](docs/oracle.md) |
+| 265 | → | [`docs/plugin-runtime.md`](docs/plugin-runtime.md) |
+| 266 | → | [`docs/plugin-test-guide.md`](docs/plugin-test-guide.md) |
+| 267 | → | [`docs/plugins.md`](docs/plugins.md) |
+| 268 | → | [`docs/releasing.md`](docs/releasing.md) |
+| 269 | → | [`docs/rfcs/0002-plugins.md`](docs/rfcs/0002-plugins.md) |
+| 270 | → | [`docs/roadmap-detail.md`](docs/roadmap-detail.md) |
+| 271 | → | [`docs/scripts.md`](docs/scripts.md) |
+| 272 | → | [`docs/showcase.md`](docs/showcase.md) |
+| 273 | → | [`README.md`](README.md) |
+| 274 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 275 | → | [`solidcore/docs/definitions-and-certificates.md`](solidcore/docs/definitions-and-certificates.md) |
+| 276 | → | [`solidcore/docs/layers.md`](solidcore/docs/layers.md) |
 
 ---
 

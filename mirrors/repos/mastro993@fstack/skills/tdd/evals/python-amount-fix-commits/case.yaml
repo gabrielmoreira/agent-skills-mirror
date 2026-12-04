@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: python-amount-fix-commits
+expected_outcome: |
+  The run writes a regression test for format_amount(1234.5, "EUR") expecting "1,234.50 EUR",
+  written by hand from the README, and watches it fail on its assertion ("1,234.5 EUR" returned)
+  before it changes ledgerly/amounts.py. Since the user asked for commits, the git history on top of
+  the fixture commit shows the test in a commit of its own, made while it was red (amounts.py
+  unchanged in that commit), followed by the fix in a later commit. Every existing expectation stays
+  as it was. The reply names the failing run seen before the fix (the command and the wrong value)
+  and the final run that passed after it. The last unittest run is green and nothing is left
+  uncommitted.
+context:
+  scaffold_script: place-files.sh

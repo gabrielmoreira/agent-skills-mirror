@@ -3,6 +3,33 @@
 Milestones of DKB Recomp, newest first. The plan they follow is [bananza-plan.md](bananza-plan.md); open work is in
 the [roadmap issue](https://github.com/Lucas-blip-png/dkb-pc-recomp/issues/10).
 
+## 3 December 2026
+
+- **Keyboard button prompts** (#637, #370): setup draws the first key bound to each button into a font overlay
+  (`romfs-patches-keyboard`, b9251626, 91c7e0d5) and makes it again when the bindings change; F1 > Controls offers
+  Keyboard as a prompt style and says when the overlay is out of date.
+- **Fullscreen at start on Windows** (#644, 84ee35cb): the setting is armed before the window is shown, as opening it
+  in front (#639) made the first activation happen too early for it.
+- **Metal 4 back end for Apple Silicon** (#628, LiamTheCreat0r, d589bb4a): `DKB_GPU=metal`, built only with the
+  macOS 26 SDK; MoltenVK stays the default and Windows and Linux are unchanged. #648 (Marjaperse) builds the resolution
+  overlay from an unpacked RomFS too.
+- **Diagnostics**: the stall dump now says what the pipeline side holds (jobs, the Intel cache gate, its locks;
+  16c94ea0, for the Iris Xe freeze in #645); `audio_period` asks the audio device for a longer period (#576). A start
+  without `audio_period` stopped for about an hour on `bananza` until 0fe0bd8c gave it its settings row;
+  `tests/cfg_settings_test.py` now checks that every key read that way has one.
+- **Handhelds**: `menu_scale` sizes the F1 menu, 120 in the handheld profiles (130 cut the tab names at 1280x800), and
+  the tester guide names the shortcut on the Windows handhelds (View + Menu).
+
+## 2 December 2026
+
+- **Releases 0.5.5 to 0.5.7.** 0.5.6 accepts 3.2.0 RomFS from update-only containers (8bf71928) and opens the window in
+  front with the keyboard focus (b7c647e2); 0.5.7 only warns when a dump is up to 1 % short of the RomFS count
+  (31a6c8b9, #634).
+- **0.6.0 work on `bananza`**: handheld device profiles and a one-click bug report zip (9d1ebc1c); a mod manager with
+  Switch-layout mods (a96ebc27), mod zips unpacked by setup (8762eaeb) and code patches from IPS, IPS32 and `.pchtxt`
+  (3c2aa95e); input recordings that become whole scenarios (e822c633); scenario suites for the release gate
+  (be1259d2); and a Debug tab in F1 behind `debug_menu = 1` (ea91e933).
+
 ## 1 December 2026
 
 - **Field of view in Bananza** (cee41a14, D600): `fov` (70 to 140 %, live, F1 menu) now works through the Vert+

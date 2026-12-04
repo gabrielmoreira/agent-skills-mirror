@@ -1,7 +1,7 @@
 ---
 name: pr-babysit
 description: Use when the user asks to monitor, watch, babysit, or keep an eye on a pull request through CI, review, and merge, or to get a PR green or mergeable.
-compatibility: Needs the gh CLI (authenticated), git, python3, and a checkout of the PR's repository to push fixes from.
+compatibility: Needs the gh CLI (authenticated), git, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts skill from the same plugin.
 ---
 
 # PR babysit
@@ -22,7 +22,7 @@ Wait with a host PR-watch tool if you have one (e.g. `watch_pull_request`). Othe
 Fix failures and review comments as you normally would, minding these:
 
 - **The user's checkout.** If it has uncommitted changes or another branch checked out, leave it untouched (no switch, stash, or commit). Work in `git worktree add --detach ../<repo>-pr-<n> origin/<head branch>` (after `git fetch`) and push with `git push origin HEAD:<head branch>`.
-- **Base moved.** On `BEHIND` with no conflict, `gh pr update-branch <n>` merges the base in on GitHub. On `MERGE CONFLICT`, resolve the conflicts by merging the base into the PR branch (never rebase: the shared branch keeps its history): work out why each side changed, resolve, run the checks, commit, and push. If the push dismissed approvals, re-request those reviewers.
+- **Base moved.** On `BEHIND` with no conflict, `gh pr update-branch <n>` merges the base in on GitHub. On `MERGE CONFLICT`, follow the resolve-merge-conflicts skill to merge the base into the PR branch, under these rules: merge, never rebase (the shared branch keeps its history); when the user's checkout is busy, work and push in the worktree from the bullet above rather than a second one, and leave it for Finishing to remove; fold its report into your one-line update after the push and into the final recap. If the push dismissed approvals, re-request those reviewers.
 - **CI.** Fetch a failed run's logs once (`gh run view <id> --log-failed`) and work from that output; to look over many runs or checks, use one `gh run list` or `gh pr checks` call with `--json` and only the fields you need. A failure that also happens on the base branch isn't this PR's to fix: report it. Infra failures (runner lost, network timeouts) get one `gh run rerun <id> --failed`. Stop and ask after two failed attempts at the same check.
 - **The user's calls.** Design changes, scope growth, and disagreeing with a human reviewer go to the user, and the reply stays theirs to post.
 - **Bots.** Check a bot's claim against the code before acting; if it's wrong, reply briefly with why.

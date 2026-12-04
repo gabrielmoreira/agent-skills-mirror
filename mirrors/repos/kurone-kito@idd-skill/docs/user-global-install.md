@@ -132,6 +132,65 @@ to the `instructions` array. The rest of the file stays as it was. When an entry
 file does not exist, the installer creates it as a whole file that the receipt
 lists.
 
+## Receipt ownership on chezmoi-managed homes
+
+The installer writes `receipt.json` in the data root when it runs
+`--install-user-global`. Chezmoi does not deploy that file by default. A home
+whose payload chezmoi applies therefore has no receipt, and activation reports
+`migration-required` with receipt status `absent`.
+
+Decision (issue #5469, option 1): the installer owns the receipt on each
+machine, chezmoi deploys it there, and each re-import regenerates it.
+
+The receipt records absolute paths, so it describes the machine that wrote it.
+The parser checks the `current` link entry and the OpenCode instruction target
+against the data root. Other entries, such as the skill dispatch files and the
+harness entry files, are absolute paths under the user's home. A receipt can
+therefore parse while listing another home's paths. Copy a receipt only to the
+machine that wrote it, and do not template one across machines (preventive; no
+observed incident yet).
+
+Consumer steps for each machine, as part of the re-import procedure:
+
+0. Start from destinations the installer can own. The installer does not adopt
+   existing files. It keeps an existing file whose bytes match what it would
+   write, without listing it in the receipt, and it refuses an existing file
+   that differs. If chezmoi has already written the skill or entry files, both
+   cases apply, so reconcile them first. Observed in issue `#5469`: the install
+   refused an existing skill file that no receipt owned.
+1. Run `node scripts/idd-onboard.mjs --install-user-global` from the released
+   checkout. It writes the payload, the `current` link, and `receipt.json`. It
+   does not prepare a selection. Without a receipt, activation reports
+   `migration-required` (observed in issue `#5469`).
+2. Prepare the selected set from inside the checkout. Run
+   `node scripts/idd-onboard.mjs --distribution prepare` with `--session-id <id>`
+   and `--source <checkout>`, as described in
+   [Distribution selection](#distribution-selection). Bind refuses until a
+   verified, prepared selection exists. A bound session without preparation
+   reports `preparation-missing`, not `ready`.
+3. Put the `receipt.json` that exists after step 2 under chezmoi management for
+   that machine only. Chezmoi must be told to manage it, because it does not do
+   so by default. Capture it after preparation: prepare adds the prepared-set
+   entries to the receipt. In a verified run, a receipt captured before prepare
+   gave `migration-required`, and the one captured after gave
+   `binding-required`.
+4. Refresh on every re-import, and whenever the prepared set changes. Repeat
+   steps 1 to 3, because the receipt records the hash of each installed file
+   and the version link. A conflicting receipt is reported as
+   `not-verified-usable` (preventive; no observed incident yet). See
+   [Skill dispatch and migration](#skill-dispatch-and-migration).
+5. In each repository session, when activation reports `binding-required`, run
+   `node scripts/idd-onboard.mjs --distribution bind --session-id <id>`, then
+   rerun activation. It reports `ready` only after step 2 has succeeded.
+
+Verification on the released tag `v0.19.0` (isolated `HOME` and
+`XDG_DATA_HOME`, WSL, no real home touched): with the receipt present,
+activation reports `binding-required` (unpinned route: `coherent-candidate`;
+pinned route: `pin-preserved`). With the receipt absent it reports
+`migration-required`. After the receipt is restored and bind runs, both routes
+report `ready` with verdict `session-bound`. The pinned route used the
+`ephemeral-npx` helper runtime with `packageSpec` set to the `v0.19.0` commit.
+
 ## Skill dispatch and migration
 
 Each installed skill's `SKILL.md` keeps its original `name` and `description`
@@ -345,7 +404,10 @@ markers, CI and waiver decisions, and handoff. Examples are `mergePolicy`,
 legacy root `idd-policy.json`, user-global and override values for these keys
 are dropped. The legacy file blocks them by its presence alone. Without any such
 file they apply as usual. The full list is `REPOSITORY_POLICY_FIELDS` in
-`src/scripts/layered-policy.mts`. One exception applies to
+`src/scripts/layered-policy.mts`. `instructionsSource` is a further exception:
+its user-global and override values are dropped in every case, even when the
+repository has no configuration file, as `dangerouslyAutoDecide`,
+`standingApprovals`, and `autoDecide` are. One exception applies to
 `issueAuthoring.adversarialReview`. The user-global fragment is retained when
 the repository leaves that fragment absent, so its `delegate` and `waitCeiling`
 keys both reach the resolver. Only the issue-authoring delegate reads the
@@ -463,6 +525,23 @@ with a non-null `instructionsRoot`, the agent opens
 `.github/instructions/idd-overview-core.instructions.md` under that root and
 follows the phase routing from there. At `binding-required` the agent binds
 first. In every other state it stops and follows `selection.recovery`.
+
+A repository can opt in to its own instruction files with `instructionsSource`
+set to `repository-local` in `.github/idd/config.json`. The default is
+`distribution`, which means no opt-in. The setting is read only from the default
+branch, through the local object of `refs/remotes/origin/HEAD`, with no network
+call. The value and the instruction-file tree come from that commit, and the
+working tree is compared with it, never trusted as is. A default branch that has
+not been fetched is seen as it was at the last fetch. Any unresolved read means
+no opt-in; this fail-closed rule is a precaution (preventive; no observed
+incident yet). An opted-in checkout whose instruction files match the default-branch
+tree by Git object ID, and whose session ID is non-empty, reports `ready` with
+`instructionsRoot` set to the checkout root and `selection.reason` set to
+`repository-instructions-opt-in`. It needs no bind and no prepare. Such a
+checkout skips distribution selection, including repository pins and session
+bindings. A receipt whose status is `conflict`, and a policy diagnostic, still
+return today's output. Every other case keeps today's output, and the stop rule
+in the paragraph above applies to its non-ready states.
 
 The gate is only half the check. A session-aware run that is `active` but has
 no session ID reports `selection.status` as not ready and `instructionsRoot` as

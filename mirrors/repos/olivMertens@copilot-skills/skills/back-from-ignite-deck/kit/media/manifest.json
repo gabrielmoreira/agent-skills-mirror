@@ -1,0 +1,21 @@
+{
+  "_comment": "Media of the deck. Raw files live in media/raw (downloaded by harvest.py or by hand). media.py turns them into media/media.json (data URIs) used by {{IMG:key}}.",
+  "images": {
+    "shot_budget": { "file": "sample-budget.png", "maxWidth": 1200 }
+  },
+  "videos": {
+    "_comment": "GIF or MP4 demos -> short silent H.264 MP4 (15 fps). start/duration in seconds to trim.",
+    "clip_optimizer": { "file": "sample-optimizer.gif", "width": 1120, "start": 0, "duration": null },
+    "clip_policy": { "file": "sample-policy.mp4", "width": 1132, "start": 0, "duration": null }
+  },
+  "crops": {
+    "_comment": "Readable crops of a big screenshot (form fields, tables): box = [left, top, right, bottom] in the raw image.",
+    "shot_budget_form": { "file": "sample-budget.png", "box": [0, 0, 1200, 300], "maxWidth": 1500 }
+  },
+  "youtube": {
+    "_comment": "key -> YouTube id. harvest.py --youtube downloads the thumbnails (media/raw/yt_<id>.jpg).",
+    "yt_keynote": "ZR4v1c4CClc",
+    "yt_brk243": "7XIe7PRR4fc",
+    "yt_brk251": "jiOBXBAruCM"
+  }
+}

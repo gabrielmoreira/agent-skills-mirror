@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `supabase/supabase` — 26 default patterns, 0 followed patterns, 93 file(s) materialized.
+Mirror of `supabase/supabase` — 26 default patterns, 0 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `supabase/supabase` — 26 default patterns, 0 followed patterns, 93 f
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 93 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -93,65 +93,39 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 32 | ✓ | [`.agents/skills/safe-sql-execution/SKILL.md`](.agents/skills/safe-sql-execution/SKILL.md) |
 | 33 | ✓ | [`.agents/skills/studio-e2e-tests/SKILL.md`](.agents/skills/studio-e2e-tests/SKILL.md) |
 | 34 | ✓ | [`.agents/skills/studio-error-handling/SKILL.md`](.agents/skills/studio-error-handling/SKILL.md) |
-| 35 | ✓ | [`.agents/skills/studio-mock-api-tests/SKILL.md`](.agents/skills/studio-mock-api-tests/SKILL.md) |
-| 36 | ✓ | [`.agents/skills/studio-queries/SKILL.md`](.agents/skills/studio-queries/SKILL.md) |
+| 35 | ✓ | [`.agents/skills/studio-queries/SKILL.md`](.agents/skills/studio-queries/SKILL.md) |
+| 36 | ✓ | [`.agents/skills/studio-routes/SKILL.md`](.agents/skills/studio-routes/SKILL.md) |
 | 37 | ✓ | [`.agents/skills/studio-shortcuts/SKILL.md`](.agents/skills/studio-shortcuts/SKILL.md) |
-| 38 | ✓ | [`.agents/skills/studio-testing/SKILL.md`](.agents/skills/studio-testing/SKILL.md) |
-| 39 | ✓ | [`.agents/skills/studio-ui-patterns/SKILL.md`](.agents/skills/studio-ui-patterns/SKILL.md) |
-| 40 | ✓ | [`.agents/skills/telemetry-standards/SKILL.md`](.agents/skills/telemetry-standards/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/test-the-docs/reference/sandbox-setup.md`](.agents/skills/test-the-docs/reference/sandbox-setup.md) |
-| 42 | ✓ | [`.agents/skills/test-the-docs/reference/snippet-classes.md`](.agents/skills/test-the-docs/reference/snippet-classes.md) |
-| 43 | ✓ | [`.agents/skills/test-the-docs/reference/verification-report.md`](.agents/skills/test-the-docs/reference/verification-report.md) |
-| 44 | ✓ | [`.agents/skills/test-the-docs/sandbox/.empty/.keep`](.agents/skills/test-the-docs/sandbox/.empty/.keep) |
-| 45 | ✓ | [`.agents/skills/test-the-docs/sandbox/.gitignore`](.agents/skills/test-the-docs/sandbox/.gitignore) |
-| 46 | ✓ | [`.agents/skills/test-the-docs/sandbox/compose.yaml`](.agents/skills/test-the-docs/sandbox/compose.yaml) |
-| 47 | ✓ | [`.agents/skills/test-the-docs/sandbox/Dockerfile`](.agents/skills/test-the-docs/sandbox/Dockerfile) |
-| 48 | ✓ | [`.agents/skills/test-the-docs/sandbox/run.sh`](.agents/skills/test-the-docs/sandbox/run.sh) |
-| 49 | ✓ | [`.agents/skills/test-the-docs/SKILL.md`](.agents/skills/test-the-docs/SKILL.md) |
-| 50 | ✓ | [`.agents/skills/turbo-scripts/scripts/audit.mjs`](.agents/skills/turbo-scripts/scripts/audit.mjs) |
-| 51 | ✓ | [`.agents/skills/turbo-scripts/SKILL.md`](.agents/skills/turbo-scripts/SKILL.md) |
-| 52 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md`](.agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md) |
-| 53 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md`](.agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md) |
-| 54 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/patterns-children-over-render-props.md`](.agents/skills/vercel-composition-patterns/rules/patterns-children-over-render-props.md) |
-| 55 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/patterns-explicit-variants.md`](.agents/skills/vercel-composition-patterns/rules/patterns-explicit-variants.md) |
-| 56 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/react19-no-forwardref.md`](.agents/skills/vercel-composition-patterns/rules/react19-no-forwardref.md) |
-| 57 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/state-context-interface.md`](.agents/skills/vercel-composition-patterns/rules/state-context-interface.md) |
-| 58 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/state-decouple-implementation.md`](.agents/skills/vercel-composition-patterns/rules/state-decouple-implementation.md) |
-| 59 | ✓ | [`.agents/skills/vercel-composition-patterns/rules/state-lift-state.md`](.agents/skills/vercel-composition-patterns/rules/state-lift-state.md) |
-| 60 | ✓ | [`.agents/skills/vercel-composition-patterns/SKILL.md`](.agents/skills/vercel-composition-patterns/SKILL.md) |
-| 61 | ✓ | [`.agents/skills/vitest/GENERATION.md`](.agents/skills/vitest/GENERATION.md) |
-| 62 | ✓ | [`.agents/skills/vitest/references/advanced-environments.md`](.agents/skills/vitest/references/advanced-environments.md) |
-| 63 | ✓ | [`.agents/skills/vitest/references/advanced-projects.md`](.agents/skills/vitest/references/advanced-projects.md) |
-| 64 | ✓ | [`.agents/skills/vitest/references/advanced-type-testing.md`](.agents/skills/vitest/references/advanced-type-testing.md) |
-| 65 | ✓ | [`.agents/skills/vitest/references/advanced-vi.md`](.agents/skills/vitest/references/advanced-vi.md) |
-| 66 | ✓ | [`.agents/skills/vitest/references/core-cli.md`](.agents/skills/vitest/references/core-cli.md) |
-| 67 | ✓ | [`.agents/skills/vitest/references/core-config.md`](.agents/skills/vitest/references/core-config.md) |
-| 68 | ✓ | [`.agents/skills/vitest/references/core-describe.md`](.agents/skills/vitest/references/core-describe.md) |
-| 69 | ✓ | [`.agents/skills/vitest/references/core-expect.md`](.agents/skills/vitest/references/core-expect.md) |
-| 70 | ✓ | [`.agents/skills/vitest/references/core-hooks.md`](.agents/skills/vitest/references/core-hooks.md) |
-| 71 | ✓ | [`.agents/skills/vitest/references/core-test-api.md`](.agents/skills/vitest/references/core-test-api.md) |
-| 72 | ✓ | [`.agents/skills/vitest/references/features-concurrency.md`](.agents/skills/vitest/references/features-concurrency.md) |
-| 73 | ✓ | [`.agents/skills/vitest/references/features-context.md`](.agents/skills/vitest/references/features-context.md) |
-| 74 | ✓ | [`.agents/skills/vitest/references/features-coverage.md`](.agents/skills/vitest/references/features-coverage.md) |
-| 75 | ✓ | [`.agents/skills/vitest/references/features-filtering.md`](.agents/skills/vitest/references/features-filtering.md) |
-| 76 | ✓ | [`.agents/skills/vitest/references/features-mocking.md`](.agents/skills/vitest/references/features-mocking.md) |
-| 77 | ✓ | [`.agents/skills/vitest/references/features-snapshots.md`](.agents/skills/vitest/references/features-snapshots.md) |
-| 78 | ✓ | [`.agents/skills/vitest/SKILL.md`](.agents/skills/vitest/SKILL.md) |
-| 79 | ✓ | [`.agents/skills/write-the-docs/reference/content-type-gate.md`](.agents/skills/write-the-docs/reference/content-type-gate.md) |
-| 80 | ✓ | [`.agents/skills/write-the-docs/reference/drafting-mechanics.md`](.agents/skills/write-the-docs/reference/drafting-mechanics.md) |
-| 81 | ✓ | [`.agents/skills/write-the-docs/SKILL.md`](.agents/skills/write-the-docs/SKILL.md) |
-| 82 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 83 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 84 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
-| 85 | ✓ | [`apps/docs/CLAUDE.md`](apps/docs/CLAUDE.md) |
-| 86 | ✓ | [`apps/kb/AGENTS.md`](apps/kb/AGENTS.md) |
-| 87 | ✓ | [`apps/kb/CLAUDE.md`](apps/kb/CLAUDE.md) |
-| 88 | ✓ | [`apps/learn/public/llms.txt`](apps/learn/public/llms.txt) |
-| 89 | ✓ | [`apps/studio/.claude/skills/explorer/SKILL.md`](apps/studio/.claude/skills/explorer/SKILL.md) |
-| 90 | ✓ | [`apps/studio/AGENTS.md`](apps/studio/AGENTS.md) |
-| 91 | ✓ | [`apps/studio/CLAUDE.md`](apps/studio/CLAUDE.md) |
-| 92 | ✓ | [`apps/www/app/llms.txt/route.ts`](apps/www/app/llms.txt/route.ts) |
-| 93 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 38 | ✓ | [`.agents/skills/studio-testing/references/msw-component-tests.md`](.agents/skills/studio-testing/references/msw-component-tests.md) |
+| 39 | ✓ | [`.agents/skills/studio-testing/SKILL.md`](.agents/skills/studio-testing/SKILL.md) |
+| 40 | ✓ | [`.agents/skills/studio-ui-patterns/SKILL.md`](.agents/skills/studio-ui-patterns/SKILL.md) |
+| 41 | ✓ | [`.agents/skills/telemetry-standards/SKILL.md`](.agents/skills/telemetry-standards/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/test-the-docs/reference/sandbox-setup.md`](.agents/skills/test-the-docs/reference/sandbox-setup.md) |
+| 43 | ✓ | [`.agents/skills/test-the-docs/reference/snippet-classes.md`](.agents/skills/test-the-docs/reference/snippet-classes.md) |
+| 44 | ✓ | [`.agents/skills/test-the-docs/reference/verification-report.md`](.agents/skills/test-the-docs/reference/verification-report.md) |
+| 45 | ✓ | [`.agents/skills/test-the-docs/sandbox/.empty/.keep`](.agents/skills/test-the-docs/sandbox/.empty/.keep) |
+| 46 | ✓ | [`.agents/skills/test-the-docs/sandbox/.gitignore`](.agents/skills/test-the-docs/sandbox/.gitignore) |
+| 47 | ✓ | [`.agents/skills/test-the-docs/sandbox/compose.yaml`](.agents/skills/test-the-docs/sandbox/compose.yaml) |
+| 48 | ✓ | [`.agents/skills/test-the-docs/sandbox/Dockerfile`](.agents/skills/test-the-docs/sandbox/Dockerfile) |
+| 49 | ✓ | [`.agents/skills/test-the-docs/sandbox/run.sh`](.agents/skills/test-the-docs/sandbox/run.sh) |
+| 50 | ✓ | [`.agents/skills/test-the-docs/SKILL.md`](.agents/skills/test-the-docs/SKILL.md) |
+| 51 | ✓ | [`.agents/skills/turbo-scripts/scripts/audit.mjs`](.agents/skills/turbo-scripts/scripts/audit.mjs) |
+| 52 | ✓ | [`.agents/skills/turbo-scripts/SKILL.md`](.agents/skills/turbo-scripts/SKILL.md) |
+| 53 | ✓ | [`.agents/skills/write-the-docs/reference/content-type-gate.md`](.agents/skills/write-the-docs/reference/content-type-gate.md) |
+| 54 | ✓ | [`.agents/skills/write-the-docs/reference/drafting-mechanics.md`](.agents/skills/write-the-docs/reference/drafting-mechanics.md) |
+| 55 | ✓ | [`.agents/skills/write-the-docs/SKILL.md`](.agents/skills/write-the-docs/SKILL.md) |
+| 56 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 57 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 58 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
+| 59 | ✓ | [`apps/docs/CLAUDE.md`](apps/docs/CLAUDE.md) |
+| 60 | ✓ | [`apps/kb/AGENTS.md`](apps/kb/AGENTS.md) |
+| 61 | ✓ | [`apps/kb/CLAUDE.md`](apps/kb/CLAUDE.md) |
+| 62 | ✓ | [`apps/learn/public/llms.txt`](apps/learn/public/llms.txt) |
+| 63 | ✓ | [`apps/studio/.claude/skills/explorer/SKILL.md`](apps/studio/.claude/skills/explorer/SKILL.md) |
+| 64 | ✓ | [`apps/studio/AGENTS.md`](apps/studio/AGENTS.md) |
+| 65 | ✓ | [`apps/studio/CLAUDE.md`](apps/studio/CLAUDE.md) |
+| 66 | ✓ | [`apps/www/app/llms.txt/route.ts`](apps/www/app/llms.txt/route.ts) |
+| 67 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 
 ---
 

@@ -1,0 +1,63 @@
+{
+  "_comment": "One file to adapt per deck. Paths are relative to this kit folder.",
+  "slug": "contoso-foundry-ignite-2026",
+  "title": "Contoso · What's new in Microsoft Foundry · Back from Ignite 2026",
+  "brand": "Back from Ignite 2026",
+  "lang": "en",
+  "out": "../contoso-foundry-ignite-2026.html",
+  "slides": "slides.html",
+  "sources": "sources.json",
+  "config": "config.js",
+  "links": "links.js",
+  "references": {
+    "kicker": "Appendix · References",
+    "title": "Every claim, <span class=\"grad\">sourced slide by slide</span>",
+    "note": "Public pages, checked on 1 December 2026. Statuses (GA, preview) as published at Ignite 2026.",
+    "seg": 4
+  },
+  "noSourcesNeeded": [
+    "s-title",
+    "s-speakers",
+    "s-agenda",
+    "s-links",
+    "s-replays",
+    "s-outro",
+    "s-refs"
+  ],
+  "files": {
+    "DEMOVIDEO": "demo/demo.mp4"
+  },
+  "demo": {
+    "chapters": "demo/demo.chapters.json",
+    "ffWindow": [
+      0,
+      0
+    ],
+    "camera": "[[0,F]]"
+  },
+  "fit": {
+    "skip": [
+      "s-title",
+      "s-demovideo"
+    ],
+    "maxZoom": 1.45
+  },
+  "pptx": {
+    "sequentialZooms": [
+      "s-screens"
+    ],
+    "_comment": "gallery slides whose enlarged views follow in sequence in PowerPoint (like → in the HTML); other zooms become hidden slides opened by a click"
+  },
+  "research": {
+    "log": "research/facts.md",
+    "requiredSourceTypes": [
+      "book-of-news",
+      "product-blog",
+      "tech-blog",
+      "learn",
+      "sessions"
+    ],
+    "_comment": "build.py refuses to build without this log (except with --allow-missing while drafting)"
+  },
+  "speakers": "speakers.json"
+}

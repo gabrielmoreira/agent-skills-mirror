@@ -38,11 +38,12 @@ Clarity outranks both: break any rule before you write something unclear. The pr
 
 ## Reviewing
 
-When asked to review text, run steps 2 to 6 on it as a check, and reply with findings. Each finding gives the location, the rule it breaks, and the fix as rewritten text. Hard-rule breaks come first, then defaults, each group in document order. A sample that fails when you run it is a hard-rule finding. Done when every rule in this skill and its references has been checked against the text. For example:
+When asked to review text, run steps 2 to 6 on it as a check, and reply with findings. Each finding gives the location, the rule it breaks, and the fix as rewritten text. When the rule is a base tell, name it in words, such as "description in place of a name", and add its ID (`T26`) only when the review goes to another skill or agent. A tell ranks as a default unless a hard rule here covers it. Hard-rule breaks come first, then defaults, each group in document order. A sample that fails when you run it is a hard-rule finding. Done when every rule in this skill and its references has been checked against the text. For example:
 
 - `docs/deploy.md`, step 3, hard, one instruction per sentence: "Build the image and push it to the registry." → step 3 "Build the image." and step 4 "Push the image to the registry."
 - `docs/deploy.md`, "Roll back a release", hard, warning placement: the warning opens the section, two steps before the `db reset` command it covers → move it directly before step 3.
 - `README.md`, "Configure", default, requirement words: "You should set `API_TOKEN`." → "You must set the `API_TOKEN` variable."
+- `docs/queue.md`, step 2, default, description in place of a name: "Raise the limit in the config file." → "Raise `max_retries` in `config/queue.yaml`."
 
 When the user asks you to fix the text instead, edit it in place under the base's rules for someone else's text. List the changes the same way.
 

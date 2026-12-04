@@ -22,6 +22,12 @@ computed from the usage ledger and is not persisted. Window projections and
 routing summaries reuse versioned log snapshots; appends and rewrites invalidate
 them, and price/provider changes also invalidate priced projections. Single-session
 lookups use the cached identity index. Native exclusions are applied per caller.
+The kept projection goes with the Sessions page's stats, once no page has
+asked for two minutes or the app's page has gone away (`letGoStats`,
+`usage.ForgetGatewaySessions`); the next ask counts the ledger again. It was
+kept for the life of the process, and the start's warm-up builds it, so an
+idle app held it too: ~90 MB of a 140 MB idle heap over 250k calls in 17k
+gateway sessions (`TestForgetGatewaySessionsLetsGo`, `TestIdleStatsLetGo`).
 
 WorkBuddy and CodeBuddy Code name their conversation in `X-Conversation-ID`.
 The gateway reads it as a native session header, after the existing native
@@ -266,6 +272,28 @@ Verification: `TestUsageAliasCountsTwoIdsAsOne`,
 `TestUsageFoundGroupNames`, `TestCodexEffortFoundGroupNames`,
 `TestLedgerFoundGroupNames`.
 
+The Usage page names a model as the Providers page does (lcy257 on X:
+Qoder's `jmodel` read as its id while the Providers page said Step-5).
+`provider.ShownNames` maps `provider/model` to the name the provider's list
+gives the model or the one the user gave it (`SetModelName`), for every
+ready provider, switched off ones too; a model called by its id alone isn't
+in it. usageapi reads it when a page is built
+([`model_names.go`](../../internal/usageapi/model_names.go)): a ledger row
+gets `model_name`, and `req_name` when the agent asked for a named model by
+`provider/model` (through `magpie/` or not), or for the row's model by its
+bare id; the split by
+model at a provider (`modelAt`), the speeds by provider and the overview's
+Models say the name, and the split by model alone and the speeds by model
+say it when every provider naming the model gives it one name. The log,
+the request cache (`rowSource`), filters and search keep the ids, so a
+rename shows on earlier calls at once and needs no rebuild; the Requests
+cells and a request's details show the id on hover. A model the user turned
+off isn't in the catalog and is read by its id. Under Model IDs as names
+the Providers page names a model by its id, so `ShownNames` keeps only the
+names the user gave (#8645). The TUI's usage table still lists `provider/model` ids.
+`TestUsageNamesModelsAsProvidersDo`, `TestUsageNamesFollowModelIDsAsNames`,
+`usage-model-names.test.cjs`.
+
 The Usage page can clear its figures (CrazyMouse_TT on X): a model's row's
 "…" has "Clear usage…", and "Clear all usage…" sits under the lists. Each
 asks first, then `POST /api/usage/clear` adds a mark to `usageCleared` in
@@ -287,6 +315,49 @@ of the same model or of everything takes an earlier one's place. Usage ›
 Sessions is not cleared. Verification: `TestClearedUsageLeavesThePages`,
 `TestClearUsageKeepsOneMarkAModel`, `TestUsageClearRoute`,
 `usage-clear.test.cjs`.
+
+A router model's calls are counted in the Models list by the model the
+router picked (shisheng00 on X: Fireworks Nexus's `auto` was one row
+whichever model answered). `usage.Picked` (picked.go) says a call's
+`Served` is the router's pick when its model is a router (bare `auto`,
+`default` or `free`, as catalog's `routerIDs`: Nexus's auto, OpenRouter's
+`openrouter/auto`, Copilot's and Cursor's auto) or another magpie's
+`group/` or `auto/` id, and the reply named a model that isn't the router.
+The overview (`summaryCounts.add`) and a page's own summary (`direct`)
+key such a group `provider/router → picked`, with Model the picked one;
+`Group.Asked` reads the router back from it, and usageapi names the row
+`auto → <model>` with the router in `asked`. A call whose reply named no
+model stays the router's row, and a model asked by its own name and
+answered under another (a swap, a dated name) stays under the one asked.
+The row's Set price… and Clear usage… act on the router, which its calls
+were made and are priced under. `/api/model-speeds` sums the picks back
+into the router's ref, the one an agent's picker offers. Only the summary
+changes: picked.go is in neither `rowSource` nor `logSource`, so no row or
+log cache is made again.
+
+The Requests page's Model speed table ranks the picks apart too:
+`speedRank.add` (speed_rank.go, in neither list) keys a router's call
+`router → picked` (`rankedModel`), and `ModelSpeed` gives the pick as
+Model and the router as `asked`, in the Models view and at each provider.
+usageapi names such a row as the Models list does, `auto → <model>`. Its
+Check… checks the router, the model a check can ask for, and the router's
+check shows on each of its picks. The counts are kept in page-v1.json,
+so the change raised `settledCountVersion` to 12: each user's settled
+page cells are counted once again on the first start, not the row or log
+caches. The chart's Split by (model, model · provider), its filter and
+the agents' models still go by the model asked: their keys are made in
+request_cells.go, ledger.go and request_page.go, which are rows' and log
+blocks' code, so splitting them would rebuild every user's
+requests-v1.bin and log index on upgrade. The Requests page's search
+finds the served name, and a request's detail shows it. Usage › Sessions
+lists a session's models by the model asked. Verification:
+`TestModelsCountARoutersCallsByTheModelItPicked`, `TestPicked`,
+`TestGroupAskedIsTheRouter`, `TestDirectCountsARoutersCallsByTheModelItPicked`,
+`TestModelsNameTheRouterAndTheModelItPicked`,
+`TestModelSpeedsSumARoutersPicks`, `TestModelSpeedRankByTheModelARouterPicked`,
+`TestSpeedsNameTheRouterAndTheModelItPicked`,
+`TestNexusAutoSpeedsByTheModelItPicked`, `TestSettledCountedAsVersioned`,
+`usage-picked-model.test.cjs`, `usage-speed-picked.test.cjs`.
 
 Claude Code's sessions are read from every folder it is run in
 (`appdir.ClaudeHomes`, `sessions.ClaudeDirs`): `$CLAUDE_CONFIG_DIR` or
@@ -596,7 +667,11 @@ Settings › Privacy, *Agents' session history* (`renderSessionReads` in
 the sessions plugin's `settings.js`), has *Agents found later* (`all`, sent with each listed agent
 at the value its row shows) and a row per agent.
 `magpie sessions read [on|off all|<agent>…]` shows and changes the same
-choice from the CLI (`sessionReadsTo`); while it is not asked,
+choice from the CLI (`sessionReadsTo`). Its `on|off all` is every
+agent (`sessions.SetEveryRead`): `all`, each agent found, and each one a
+choice was saved for, its folder there or not, since an agent's own
+entry is asked before `all` (#8794,
+`TestSessionsReadAllIncludesAbsentSavedAgents`). While it is not asked,
 `magpie sessions` says so on stderr and the TUI's empty Sessions page
 says how (`sessNothing`). With no provider set up, Claude Code's and Codex's sessions, and each
 call's tokens and duration, need only this consent: the session files are
@@ -684,6 +759,27 @@ they are the parent's `sub_usage`. There is no Calls reader, as the
 gateway's own record of LiveAgent's calls carries no session, and no
 resume command or delete. Tests: `TestLiveAgentSessions` (the issue's
 literal `session_meta`), `TestLiveAgentTranscript`, `TestLiveAgentRoot`.
+
+Devin CLI's sessions (cryingLiu on X: its calls were counted, but a search
+found nothing it said; [`devin.go`](../../internal/sessions/devin.go)) are
+the sessions its calls are read from (`devinCallFiles`,
+[`calls_devin.go`](../../internal/sessions/calls_devin.go)): a row of
+`<data>/devin/cli/sessions.db` as `sessions.db#<id>`, or a folder store's
+`sessions/<id>/log.jsonl` with `meta.json` beside it, a session in both
+listed once from the one written last. Either is parsed whole. The title
+column (or `meta.json`'s) is its name, the first message with
+`is_user_input` its prompt title, `working_directory` its folder. Devin
+writes a prompt again each time it builds its context
+(`compact/prior_node_ids`) and each reply twice, so a message is read once by
+its `message_id`, and a request's tokens once by its `request_id`, as
+Usage counts them. The transcript has what the user typed (a user message
+Devin wrote itself is context), and the agent's words and tool calls. The
+sessions testdata/devin holds (Devin CLI 3000.11.234) have no other kind
+of message, so what a tool answered and a compaction's summary are not
+read. `linesFile` is false for Devin, since a database row is no file to
+prefilter; the said index reads a changed session whole. No resume command
+or delete. Tests: `TestDevinSessions`, `TestDevinTranscript`,
+`TestDevinSearch`.
 
 CatPaw's sessions (KenyonCode on X,
 [`catpaw.go`](../../internal/sessions/catpaw.go)) are the conversations
@@ -944,6 +1040,14 @@ it used to read the cut start again, so its "go on from" past the cut never
 reached the end. The Markdown export reads the whole file and was never
 cut. Verification: `TestTranscriptAfterReadsTheRest`,
 `TestSessionTextReadsPastTheCut`; browser `sessions-talk-rest.test.cjs`.
+
+A `from` that was given wins over `find`, 0 included (`ReadAsk.FromSet`):
+`--from 0` (or `from: 0`, `"0"` in `read_session`) starts at the first
+message. Without `from` (or with `null`), `find` starts a few messages
+before the words. Before, 0 couldn't be told from no `from`, so `--from 0
+--find …` started at the words and left the session's start out (#8103,
+ManTouMT). Verification: `TestSessionsShowExplicitFromZero`,
+`TestSessionsMCPReadAtTheWords`.
 
 Each part of a transcript is cut to its first `partMax` (8,000)
 characters, its `cut` the characters left off, while the search index
@@ -1259,13 +1363,20 @@ model.
 the Usage page's summary and request ledger from the same builders as the
 window's `/api/usage` and `/api/usage/requests`
 ([`internal/usageapi`](../../internal/usageapi/usageapi.go)), read-only and
-without conversation text. They follow `/v1/magpie/quotas`' guard: this
+without conversation text. The summary is the gateway's calls alone
+(`usageapi.State` and `usage.Summarize`). The complete request ledger
+includes the agents' own calls read from their session files, and its
+totals, `through`, `direct` and `by` cover every matching request even
+when `limit=1` limits `rows` to one. They follow `/v1/magpie/quotas`'
+guard: this
 machine, or another with an enabled gateway key, behind the same Host check.
 A key that is held (`heldKey`: a budget, models or accounts) is refused the
 summary and gets the ledger filtered to its own `CallerKey`, with its filter
 lists cut to its own rows (`usageapi.OwnPage`): the ledger's facets are drawn
 from every call in the period, so without the cut they would name other keys.
 `TestUsageOverGateway` covers both, and a red when either cut is removed.
+`TestUsageSummaryIsGatewayOnlyAndRequestsIncludeSessions` fixes the two
+scopes over the real gateway handlers and `lanGuard` (#8311, zane668).
 A page of the ledger, the heatmap and a key's own page take a turn before
 they read anything (`usage.QueryPageContext`, `HeatmapOfContext`,
 [`query_gate.go`](../../internal/usage/query_gate.go)): three are worked
@@ -1497,6 +1608,22 @@ agent's launch command (the gateway's variables and `--model`) with
 Subagents (`parent_conversation_id`) are not read. On Windows, agy's
 conversations in a WSL distro's `~/.gemini/antigravity-cli` are read with
 the distro's other sessions (`wslScan`, `TestWSLAntigravityApp`).
+Cindy runs agy ACP as a plugin with an isolated data folder for each
+Antigravity account. `cindyAgyDirs` lists
+`<Cindy data>/owners/*/plugin-engine-accounts/_root__cindy-antigravity-acp/agy/*/.gemini/antigravity-cli`,
+for both the `Cindy` and `CindyGlobal` builds, under the exact plugin id.
+Their conversations are sessions and call sources as agy's own are, and
+`Dirs`, `Found` and Memory's listed-conversation reader take them from the
+same `agySessionDirs`/`agyDataDirs` path (sevenqcx, #8547,
+`TestCindyIsolatedAgySessions`). Each account's conversation ids have a
+stable `cindy-<path hash>-` prefix, and agy parent links are folded inside
+one data folder alone, so equal ids or a parent id from another account
+stay separate (`TestCindyIsolatedAgyAccountsKeepParentsAndIDsApart`).
+Calls carry the prefixed session and their transcript path, and Memory
+reads each from that transcript. They are read only and offer no resume,
+since plain `agy --conversation` would open agy's own account rather than
+the isolated one Cindy selected. A sibling Cindy plugin's agy-shaped folder
+is not read.
 agy's calls are also read from the profile T3 Code gives each of its
 Antigravity instances (`t3AgyDirs`): T3 Code runs `agy acp --gemini-dir
 <profile> --app-data-dir antigravity-acp` on the instance's own Google

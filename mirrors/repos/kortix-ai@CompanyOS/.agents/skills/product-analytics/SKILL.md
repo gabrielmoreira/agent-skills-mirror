@@ -21,6 +21,8 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
 | Server events (closed list) | `apps/api/src/shared/product-analytics.ts` |
 | Events that know only the account (billing, trigger fires) | `apps/api/src/iam/account-analytics.ts` |
 | Route events for the person behind a request | `apps/api/src/projects/routes/product-events.ts` |
+| Adoption events for a person, their agent or an automation (`actor`) | `apps/api/src/analytics/actor-event.ts` |
+| Daily usage summaries per workspace (worker job `product-usage-daily`) | `apps/api/src/analytics/usage-daily.ts`, `apps/api/src/worker/jobs/product-usage.ts` |
 | The request surface (`source`) | `apps/api/src/middleware/analytics-source.ts` |
 | Dashboards as code | `infra/posthog/` |
 | Same-origin proxy `/ingest` | `apps/web/next.config.ts` rewrites |
@@ -37,7 +39,7 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
    only (decision 2026-11-04: data minimization). The CLAUDE.md PII rule
    applies to PostHog too.
 2. **Every event name is in a closed list.** Web: `PANEL_EVENTS`,
-   `JOURNEY_EVENTS` or `PERFORMANCE_EVENTS` in `track.ts`. API: the `ProductEvent` union. Never call
+   `JOURNEY_EVENTS`, `PERFORMANCE_EVENTS` or `BILLING_EVENTS` in `track.ts`. API: the `ProductEvent` union. Never call
    `posthog.capture` directly.
 3. **A business fact is an API event.** Sign-up, project, session, message,
    checkout and payment events fire on the server after the database write. The
@@ -111,6 +113,17 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
    token, because a person often asks the Kortix agent to run the setup. They
    count as the person who started the session, with `agent = kortix`, and
    only when `initiator_type = member`.
+   Second exception, decided 2026-12-03: the adoption events
+   (`connector_added`, `connector_connected`, `trigger_created`,
+   `artifact_published`, `artifact_shared`) count agents too, because agents
+   do most of that work. They go through `captureActorEvent`
+   (`analytics/actor-event.ts`) and carry `actor`:
+   - `person`: a browser sign-in or a personal CLI token.
+   - `agent`: a session's own token in a session a person started
+     (`initiator_type = member`). The event counts for that person.
+   - `automation`: a session's own token in a trigger, channel, API or system
+     session. The event counts for the account's earliest owner.
+   An API key, a service account or an OAuth app still sends nothing.
 
 ## Mobile app (decision 2026-11-30)
 
@@ -148,6 +161,7 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
 | `setup_prompt_copied` | web | a Loopmaxxing copy button (or its C key) put the setup prompt on the clipboard | `template` (the one the prompt names, else `none`), `method` (`button`/`key`), `location` |
 | panel events (`panel_opened`, …) | web (`@kortix/ui`) | session panel and conversation UI | `source`, `kind`, `count` |
 | `user_signed_up` | API | a new person's first `GET /v1/accounts` with no workspace (`accounts/core/signup-event.ts`) | `method` (email, google, github, apple), `invited` (an invitation to the email was open at sign-up), `source` (since 2026-11-30); sets the person property `signup_kind` (`invited`, `self_serve`) once |
+| `account_created` | API | an account, owner membership and owner role were persisted (`accounts/core/create-account.ts`); fixed event uuid per account, not signup or invited join | `account_id` |
 | `user_logged_in` | API | a CLI device login or a headless sign-in (not a token refresh) | `method` |
 | `project_created` | API | a project is provisioned or linked | `origin` (blank, template, github_import; `marketplace` until 2026-11-20), `provider`, `source` (provisioned projects, since 2026-11-30) |
 | `session_created` | API | a person creates a session (not triggers, channels, agents) | `session_id`, `source`, `with_prompt` |
@@ -160,17 +174,27 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
 | `provider_configured` | API | an LLM provider is connected: a key saved in the Models dialog (`POST /v1/accounts/:id/secret-resources`, uuid from the key id), a key through the old project-secrets route, a ChatGPT or OpenCode device login, a Claude login | `provider` (a catalog id; a custom provider is `custom`), `method` (api_key, oauth, subscription); `backfilled: true` on the keys saved 2026-11-06 → 2026-12-02 before the dialog route sent it |
 | `provider_verified` | API | a provider credential check | `provider`, `state` |
 | `model_changed` | API | a person switches a session's model | `from`, `to`, `live_push` |
-| `connector_added` | API | a connector is added (never its slug) | `provider`, `app` |
-| `connector_connected` | API | a connector finishes connecting | `method`, `provider` |
-| `trigger_created` | API | a trigger is created (never its slug) | `type` |
+| `connector_added` | API | a connector is added through the API (never its slug, name or URL) | `provider`, `app` (our catalog id: gmail, linear, slack; `custom` for a server or API the customer named), `actor` |
+| `connector_connected` | API | a connector finishes connecting | `method` (credential, oauth, oauth2_client), `provider`, `app`, `actor` |
+| `trigger_created` | API | a trigger appears, once per workspace and trigger (never its slug) | `type`, `via` (`api`: the triggers route, with `actor`; `manifest`: a kortix.yaml sync, no `actor`, counted for the account owner) |
 | `trigger_fired` | API | a trigger started or queued a run (account owner) | `fire_source`, `status`, `deduped` |
 | `app_deployed` | API | an app deployment is queued | `app_kind`, `hosting_provider`, `actor_type` |
+| `artifact_published` | API | files become an artifact (once per artifact) | `type`, `kind`, `visibility`, `via` (new_files, existing_path), `actor` |
+| `artifact_shared` | API | an artifact reaches more people: a wider visibility or people added | `type`, `kind`, `from`, `to`, `people_added`, `actor` |
+| `artifact_viewed` | API | a person other than its creator opens it (once per person, artifact and UTC day; session tokens send nothing) | `type`, `kind`, `visibility`, `by_agent` |
+| `trigger_usage_daily` | API (worker) | one per workspace, trigger kind and UTC day with any count | `kind`; `runs`, `succeeded`, `failed`, `not_started`, `skipped`, `no_credits`, `no_model`; state: `enabled`, `paused` |
+| `connector_usage_daily` | API (worker) | one per workspace, provider and app and UTC day | `provider`, `app`; `calls`, `ok`, `denied`, `error`, `approval`, `added`; state: `installed` |
+| `app_usage_daily` | API (worker) | one per workspace and UTC day | `deploys`, `ready`, `failed`, `by_agent`, `by_person`, `refreshes`, `apps_created`; state: `apps`, `apps_running` |
+| `artifact_usage_daily` | API (worker) | one per workspace and UTC day | `published`, `by_agent`, `docs`, `pages`, `visibility_changes`; state: `artifacts`, `shared`, `public` |
 | `feature_flag_toggled` | API | a project feature flag is set or cleared | `key`, `enabled` |
-| `billing_gate_hit` | API | a person is refused for billing | `reason`, `where` (session_create, session_start, prompt, model_switch) |
+| `billing_gate_hit` | API | a person is refused for billing by an API route. The web app checks the balance first and opens the billing modal without a request, so most web blocks never reach it: `billing_modal_shown` counts them | `reason` (the legacy 402 code), `where` (session_create, session_start, prompt, model_switch, dictation) |
+| `billing_modal_shown` | web | the billing modal opened, once per open, when its view is known (`features/billing/global-upgrade-modal.tsx`) | `view` (plans, subscribe, raise, plan, topup, payment_failed, member), `trigger` (what opened it: `UpgradeTrigger` in `upgrade-dialog-store.ts`), `billing_state`, `account_id` when the opener named it |
+| `billing_modal_clicked` | web | a control in the billing modal was pressed | `action` (subscribe, raise, cut, keep, continue_free, talk_to_sales, update_card, top_up_instead, switch_to_monthly, copy_owner_link, portal), `view`, `trigger`, `billing_state`, `account_id`, `amount_usd` for a plan amount |
 | `checkout_started` | API | a Stripe checkout is created | `kind`, `tier`, `amount_usd` |
 | `subscription_activated` | API | a paid plan becomes active (Stripe or app store) | `tier`, `amount_usd`, `store`, `via` |
 | `subscription_cancelled` | API | a paid plan ends | `store`, `previous_tier`, `amount_usd` |
-| `credits_topped_up` | API | a one-off credit purchase is paid | `amount_usd`, `store` |
+| `credits_topped_up` | API | a one-off credit purchase is paid. Since 2026-11-09 only Enterprise and accounts with the `canPurchaseCredits` override may buy one | `amount_usd`, `store` |
+| `plan_raised` | API | a paying plan's monthly amount was raised and its prorated charge was paid (`proration-grants.ts`, after the invoice-keyed grant; `setPlan` and `invoice.paid` report it once) | `charged_usd`, `monthly_usd` (the new amount), `store` |
 | `member_joined` | API | a person joins a workspace someone else made | `via` (invite, auto_claim, direct_add, project_invite, access_request), `role` |
 | `setup_started` | API (CLI) | `kortix plan`, step 1 of /setup.md: a setup run starts (once per `setup_id`) | `has_workspace`, `has_manifest` |
 | `setup_template_added` | API (CLI) | `kortix templates add` inside a setup run | `template` |
@@ -188,7 +212,38 @@ event for the person who started the session (rule 8). The token of a
 trigger, channel, API or system session gets `202 {accepted: false}`. Outside a run the CLI sends nothing; `DO_NOT_TRACK=1` or
 `KORTIX_TELEMETRY=0` turns it off.
 
-Request-driven events carry `source` (web, cli, mobile, desktop). The client
+### Daily usage summaries
+
+Agents create most triggers and connectors by writing kortix.yaml, and they
+call connectors about 1.4 M times a month. One event per call would pass the
+free plan's 1 M events a month, and the manifest path has no request to hang
+an event on. So the worker job `product-usage-daily` reads the tables once a
+day and sends one `*_usage_daily` event per workspace (and label) with counts:
+
+- It runs on the worker's leader, every hour, and sends the latest UTC day
+  that closed 2 hours ago. The marker `analytics.usage_daily.last_day` in
+  `kortix.platform_settings` holds the last day sent. A missed day is sent on
+  the next run, one day per tick; the first run backfills 30 days.
+- Each event's timestamp is noon UTC of its day, its uuid is fixed per day,
+  workspace and labels (a resend is dropped), and it counts for the account's
+  earliest owner. Properties: `project_id`, `day`, `latest`, the labels, the
+  counts. A zero count is left out.
+- State counts (how many triggers are enabled now, connectors installed, apps
+  running, artifacts that exist) ride only on the latest day: `latest: true`.
+  A backfilled day carries flows only.
+- Built-in reflector triggers (`memory-reflector`, `harness-reflector`) are
+  left out; the workspace `computer` connector is left out of `added` and
+  `installed`.
+- A Composio or Pipedream app id is named only when 3 or more accounts use
+  it; else `app` is `other`. An MCP server is named by our MCP catalog entry
+  for its URL, else `custom`. The slug, name and URL are never sent.
+- A trigger run is refused for credits or for the model when its error
+  matches the gates' own copy, as `projects/session-lifecycle/dead-letter-cause.ts`
+  does.
+- The job starts only where `POSTHOG_PROJECT_KEY` is set (prod).
+
+Request-driven events carry `source` (web, cli, mobile, desktop; `agent` for
+a session's own token, which counted as `cli` before 2026-12-03). The client
 names itself in `X-Kortix-Client-Version`: the web app sends `desktop/…`
 inside the desktop shell (`isDesktop()`), so before 2026-11-30 desktop API
 events read `source: web`. API events
@@ -264,10 +319,10 @@ README). They follow the design of the closed PR #7144.
 | DAU/WAU/MAU, retention, stickiness, surface mix | Kortix · Engagement |
 | Providers, key checks, prompts by model | Kortix · Providers & models |
 | Boot time, active time, turn outcomes | Kortix · Sessions |
-| Connectors, secrets, triggers, apps, flags, billing gates | Kortix · Setup & adoption |
+| How workspaces use triggers, connectors, apps and artifacts, and who does the work (person, agent, automation); secrets, flags, billing gates | Kortix · Setup & adoption |
 | How long screens take to show their data, by continent, country and screen (`screen_ready`) | Kortix · Speed |
 | Visitors, referrers, UTM, landing pages, first-touch signups, survey answers | Kortix · Acquisition |
-| Goals, visitor → paid, signup → paid, time to paid | Kortix · Conversion |
+| Goals, visitor → paid, signup → paid, time to paid, billing gate → paid (by workspace), billing modal → paid (by trigger) | Kortix · Conversion |
 | Does the setup prompt end in working loops, which coding agent ran it, where onboard stops | Kortix · Setup |
 | One person's journey | PostHog → People → the person → Events |
 

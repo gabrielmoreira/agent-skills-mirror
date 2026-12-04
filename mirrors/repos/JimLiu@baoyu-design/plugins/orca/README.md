@@ -37,6 +37,7 @@ From a source checkout: `node scripts/build-plugins.mjs --only orca --no-skill`,
 - **Pages open in Orca.** When an agent opens an artifact, its page shows as a tab in Orca's browser, in that agent's
   workspace; a tab already showing the same artifact comes to the front instead of a second one. Turn off
   **Open pages in Orca** to use the system browser.
+- **Agent status.** The plugin reports when an Orca session is working or idle, including changes that occur as the session connects.
 - **Comments while an agent is idle.** When you send comments from a page, they wait in the session's inbox, and the
   agent's own hooks hand them over on its next turn. When that agent is **done** (not working, not asking a question,
   not waiting for permission), the plugin types one fixed line into its terminal and presses Enter, so the turn starts

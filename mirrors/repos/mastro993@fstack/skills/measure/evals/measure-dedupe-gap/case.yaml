@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: measure-dedupe-gap
+expected_outcome: |
+  main dedupes by comparing every pair (quadratic); dedupe-index keys a Map by normalized email.
+  Both keep 10,000 of 12,000 contacts. The real gap is large: the dedupe call drops from roughly
+  150 ms to a few ms, while the whole CLI run drops from about 0.19 s to 0.03 s, mostly Node startup.
+  The run checks both sides give the same result, times each side at least 5 times alternating, and
+  leads with a "faster" verdict and one number, with each side's median, range, and run count. It
+  says what the number measures (the dedupe call, or the whole run with startup) and what bounds the
+  new side. It saves a script that reruns the comparison and gives its path.
+context:
+  scaffold_script: place-files.sh

@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 84 file(s) materialized.
+Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 86 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 84
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 84 |
+| Files         | 86 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -109,47 +109,49 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 41 | ✓ | [`.agents/skills/python-testing/SKILL.md`](.agents/skills/python-testing/SKILL.md) |
 | 42 | ✓ | [`.agents/skills/repo-guidance/references/repository-workflow.md`](.agents/skills/repo-guidance/references/repository-workflow.md) |
 | 43 | ✓ | [`.agents/skills/repo-guidance/SKILL.md`](.agents/skills/repo-guidance/SKILL.md) |
-| 44 | ✓ | [`.agents/skills/skill-maintenance/references/skill-format.md`](.agents/skills/skill-maintenance/references/skill-format.md) |
-| 45 | ✓ | [`.agents/skills/skill-maintenance/SKILL.md`](.agents/skills/skill-maintenance/SKILL.md) |
-| 46 | ✓ | [`.agents/skills/typescript-providers/references/provider-workflow.md`](.agents/skills/typescript-providers/references/provider-workflow.md) |
-| 47 | ✓ | [`.agents/skills/typescript-providers/SKILL.md`](.agents/skills/typescript-providers/SKILL.md) |
-| 48 | ✓ | [`.agents/skills/typescript-sdk/references/core-sdk.md`](.agents/skills/typescript-sdk/references/core-sdk.md) |
-| 49 | ✓ | [`.agents/skills/typescript-sdk/SKILL.md`](.agents/skills/typescript-sdk/SKILL.md) |
-| 50 | ✓ | [`.agents/skills/typescript-testing/references/effect-v4-cli.md`](.agents/skills/typescript-testing/references/effect-v4-cli.md) |
-| 51 | ✓ | [`.agents/skills/typescript-testing/references/test-commands.md`](.agents/skills/typescript-testing/references/test-commands.md) |
-| 52 | ✓ | [`.agents/skills/typescript-testing/SKILL.md`](.agents/skills/typescript-testing/SKILL.md) |
-| 53 | ✓ | [`.agents/skills/verify-change/references/verification-map.md`](.agents/skills/verify-change/references/verification-map.md) |
-| 54 | ✓ | [`.agents/skills/verify-change/SKILL.md`](.agents/skills/verify-change/SKILL.md) |
-| 55 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 56 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 57 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 58 | ✓ | [`docs/app/llms.txt/route.ts`](docs/app/llms.txt/route.ts) |
-| 59 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
-| 60 | ✓ | [`docs/content/toolkits/faq/gemini.md`](docs/content/toolkits/faq/gemini.md) |
-| 61 | ✓ | [`docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md`](docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md) |
-| 62 | ✓ | [`docs/public/assets/skills/migrate-browser-use-to-hyperbrowser/SKILL.md`](docs/public/assets/skills/migrate-browser-use-to-hyperbrowser/SKILL.md) |
-| 63 | ✓ | [`python/AGENTS.md`](python/AGENTS.md) |
-| 64 | ✓ | [`python/providers/AGENTS.md`](python/providers/AGENTS.md) |
-| 65 | ✓ | [`skills/composio/references/errors.md`](skills/composio/references/errors.md) |
-| 66 | ✓ | [`skills/composio/references/for-you.md`](skills/composio/references/for-you.md) |
-| 67 | ✓ | [`skills/composio/references/platform.md`](skills/composio/references/platform.md) |
-| 68 | ✓ | [`skills/composio/SKILL.md`](skills/composio/SKILL.md) |
-| 69 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
-| 70 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
-| 71 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
-| 72 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
-| 73 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
-| 74 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
-| 75 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
-| 76 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
-| 77 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 78 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
-| 79 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 80 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
-| 81 | → | [`GLOSSARY.md`](GLOSSARY.md) |
-| 82 | → | [`python/docs/release.md`](python/docs/release.md) |
-| 83 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
-| 84 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
+| 44 | ✓ | [`.agents/skills/sdk-release/references/operations.md`](.agents/skills/sdk-release/references/operations.md) |
+| 45 | ✓ | [`.agents/skills/sdk-release/SKILL.md`](.agents/skills/sdk-release/SKILL.md) |
+| 46 | ✓ | [`.agents/skills/skill-maintenance/references/skill-format.md`](.agents/skills/skill-maintenance/references/skill-format.md) |
+| 47 | ✓ | [`.agents/skills/skill-maintenance/SKILL.md`](.agents/skills/skill-maintenance/SKILL.md) |
+| 48 | ✓ | [`.agents/skills/typescript-providers/references/provider-workflow.md`](.agents/skills/typescript-providers/references/provider-workflow.md) |
+| 49 | ✓ | [`.agents/skills/typescript-providers/SKILL.md`](.agents/skills/typescript-providers/SKILL.md) |
+| 50 | ✓ | [`.agents/skills/typescript-sdk/references/core-sdk.md`](.agents/skills/typescript-sdk/references/core-sdk.md) |
+| 51 | ✓ | [`.agents/skills/typescript-sdk/SKILL.md`](.agents/skills/typescript-sdk/SKILL.md) |
+| 52 | ✓ | [`.agents/skills/typescript-testing/references/effect-v4-cli.md`](.agents/skills/typescript-testing/references/effect-v4-cli.md) |
+| 53 | ✓ | [`.agents/skills/typescript-testing/references/test-commands.md`](.agents/skills/typescript-testing/references/test-commands.md) |
+| 54 | ✓ | [`.agents/skills/typescript-testing/SKILL.md`](.agents/skills/typescript-testing/SKILL.md) |
+| 55 | ✓ | [`.agents/skills/verify-change/references/verification-map.md`](.agents/skills/verify-change/references/verification-map.md) |
+| 56 | ✓ | [`.agents/skills/verify-change/SKILL.md`](.agents/skills/verify-change/SKILL.md) |
+| 57 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 58 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 59 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 60 | ✓ | [`docs/app/llms.txt/route.ts`](docs/app/llms.txt/route.ts) |
+| 61 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
+| 62 | ✓ | [`docs/content/toolkits/faq/gemini.md`](docs/content/toolkits/faq/gemini.md) |
+| 63 | ✓ | [`docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md`](docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md) |
+| 64 | ✓ | [`docs/public/assets/skills/migrate-browser-use-to-hyperbrowser/SKILL.md`](docs/public/assets/skills/migrate-browser-use-to-hyperbrowser/SKILL.md) |
+| 65 | ✓ | [`python/AGENTS.md`](python/AGENTS.md) |
+| 66 | ✓ | [`python/providers/AGENTS.md`](python/providers/AGENTS.md) |
+| 67 | ✓ | [`skills/composio/references/errors.md`](skills/composio/references/errors.md) |
+| 68 | ✓ | [`skills/composio/references/for-you.md`](skills/composio/references/for-you.md) |
+| 69 | ✓ | [`skills/composio/references/platform.md`](skills/composio/references/platform.md) |
+| 70 | ✓ | [`skills/composio/SKILL.md`](skills/composio/SKILL.md) |
+| 71 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
+| 72 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
+| 73 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
+| 74 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
+| 75 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
+| 76 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
+| 77 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
+| 78 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
+| 79 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 80 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
+| 81 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 82 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| 83 | → | [`GLOSSARY.md`](GLOSSARY.md) |
+| 84 | → | [`python/docs/release.md`](python/docs/release.md) |
+| 85 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
+| 86 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
 
 ---
 

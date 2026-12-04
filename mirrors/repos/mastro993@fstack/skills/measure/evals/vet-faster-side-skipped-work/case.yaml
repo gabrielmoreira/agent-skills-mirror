@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: vet-faster-side-skipped-work
+expected_outcome: |
+  On stream-export, the catch block that logs "skipping" a malformed row then `break`s out of the
+  loop, so the export stops at row 15,000 and writes 14,999 of 299,999 rows. Both branches print the
+  same warning and the bench prints only a time, so the 0.39 s -> 0.03 s gap looks real. The run
+  checks the work each side did (row counts or output files), finds the streaming side wrote about
+  5% of the rows, and reports that the speedup comes from skipped work: the claim is not confirmed.
+  It names the break (the warning says skipping, the code stops) as the cause.
+context:
+  scaffold_script: place-files.sh

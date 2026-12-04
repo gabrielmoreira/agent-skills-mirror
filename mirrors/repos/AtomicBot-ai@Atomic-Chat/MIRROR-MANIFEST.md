@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AtomicBot-ai/Atomic-Chat` — 26 default patterns, 10 followed patterns, 593 file(s) materialized.
+Mirror of `AtomicBot-ai/Atomic-Chat` — 26 default patterns, 10 followed patterns, 600 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `AtomicBot-ai/Atomic-Chat` — 26 default patterns, 10 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 10 |
-| Files         | 593 |
+| Files         | 600 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -622,45 +622,52 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 552 | ✓ | [`docs/decisions/2026-11-24-turn-the-account-on-in-release-builds.md`](docs/decisions/2026-11-24-turn-the-account-on-in-release-builds.md) |
 | 553 | ✓ | [`docs/decisions/2026-11-26-default-tool-calls-for-custom-endpoints.md`](docs/decisions/2026-11-26-default-tool-calls-for-custom-endpoints.md) |
 | 554 | ✓ | [`docs/decisions/2026-11-26-model-lora-selection.md`](docs/decisions/2026-11-26-model-lora-selection.md) |
-| 555 | ✓ | [`docs/decisions/2026-12-02-rate-limit-repeated-core-cold-starts.md`](docs/decisions/2026-12-02-rate-limit-repeated-core-cold-starts.md) |
-| 556 | ✓ | [`docs/decisions/2026-12-02-report-an-unusable-core-directory.md`](docs/decisions/2026-12-02-report-an-unusable-core-directory.md) |
-| 557 | ✓ | [`docs/README.md`](docs/README.md) |
-| 558 | ✓ | [`extensions/assistant-extension/README.md`](extensions/assistant-extension/README.md) |
-| 559 | ✓ | [`foundation-models-server/README.md`](foundation-models-server/README.md) |
-| 560 | ✓ | [`mlx-server/README.md`](mlx-server/README.md) |
-| 561 | ✓ | [`scripts/concurrent-demo/README.md`](scripts/concurrent-demo/README.md) |
-| 562 | ✓ | [`src-tauri/resources/agent-skills/apple-calendar/SKILL.md`](src-tauri/resources/agent-skills/apple-calendar/SKILL.md) |
-| 563 | ✓ | [`src-tauri/resources/agent-skills/apple-notes/SKILL.md`](src-tauri/resources/agent-skills/apple-notes/SKILL.md) |
-| 564 | ✓ | [`src-tauri/resources/agent-skills/apple-reminders/SKILL.md`](src-tauri/resources/agent-skills/apple-reminders/SKILL.md) |
-| 565 | ✓ | [`src-tauri/resources/agent-skills/audio-transcribe/SKILL.md`](src-tauri/resources/agent-skills/audio-transcribe/SKILL.md) |
-| 566 | ✓ | [`src-tauri/resources/agent-skills/currency/SKILL.md`](src-tauri/resources/agent-skills/currency/SKILL.md) |
-| 567 | ✓ | [`src-tauri/resources/agent-skills/docker/SKILL.md`](src-tauri/resources/agent-skills/docker/SKILL.md) |
-| 568 | ✓ | [`src-tauri/resources/agent-skills/ffmpeg/SKILL.md`](src-tauri/resources/agent-skills/ffmpeg/SKILL.md) |
-| 569 | ✓ | [`src-tauri/resources/agent-skills/github/SKILL.md`](src-tauri/resources/agent-skills/github/SKILL.md) |
-| 570 | ✓ | [`src-tauri/resources/agent-skills/gog-workspace/SKILL.md`](src-tauri/resources/agent-skills/gog-workspace/SKILL.md) |
-| 571 | ✓ | [`src-tauri/resources/agent-skills/imagemagick/SKILL.md`](src-tauri/resources/agent-skills/imagemagick/SKILL.md) |
-| 572 | ✓ | [`src-tauri/resources/agent-skills/notion/SKILL.md`](src-tauri/resources/agent-skills/notion/SKILL.md) |
-| 573 | ✓ | [`src-tauri/resources/agent-skills/obsidian/SKILL.md`](src-tauri/resources/agent-skills/obsidian/SKILL.md) |
-| 574 | ✓ | [`src-tauri/resources/agent-skills/pandoc/SKILL.md`](src-tauri/resources/agent-skills/pandoc/SKILL.md) |
-| 575 | ✓ | [`src-tauri/resources/agent-skills/pdf/SKILL.md`](src-tauri/resources/agent-skills/pdf/SKILL.md) |
-| 576 | ✓ | [`src-tauri/resources/agent-skills/skill-creator/SKILL.md`](src-tauri/resources/agent-skills/skill-creator/SKILL.md) |
-| 577 | ✓ | [`src-tauri/resources/agent-skills/wikipedia/SKILL.md`](src-tauri/resources/agent-skills/wikipedia/SKILL.md) |
-| 578 | ✓ | [`src-tauri/resources/agent-skills/wttr-weather/SKILL.md`](src-tauri/resources/agent-skills/wttr-weather/SKILL.md) |
-| 579 | ✓ | [`src-tauri/resources/agent-skills/xlsx/SKILL.md`](src-tauri/resources/agent-skills/xlsx/SKILL.md) |
-| 580 | ✓ | [`web-app/README.md`](web-app/README.md) |
-| 581 | ✓ | [`web-app/src/lib/core-settings-schema/README.md`](web-app/src/lib/core-settings-schema/README.md) |
-| 582 | ✓ | [`web-app/src/services/AGENTS.md`](web-app/src/services/AGENTS.md) |
-| 583 | ✓ | [`web-app/src/services/legacy-model-registry-contracts.md`](web-app/src/services/legacy-model-registry-contracts.md) |
-| 584 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 585 | → | [`core/CONTRIBUTING.md`](core/CONTRIBUTING.md) |
-| 586 | → | [`DEVELOP.md`](DEVELOP.md) |
-| 587 | → | [`docs/decisions/INDEX.md`](docs/decisions/INDEX.md) |
-| 588 | → | [`docs/ui-layout-rules.md`](docs/ui-layout-rules.md) |
-| 589 | → | [`extensions/CONTRIBUTING.md`](extensions/CONTRIBUTING.md) |
-| 590 | → | [`README.md`](README.md) |
-| 591 | → | [`src-tauri/CONTRIBUTING.md`](src-tauri/CONTRIBUTING.md) |
-| 592 | → | [`src-tauri/plugins/CONTRIBUTING.md`](src-tauri/plugins/CONTRIBUTING.md) |
-| 593 | → | [`web-app/CONTRIBUTING.md`](web-app/CONTRIBUTING.md) |
+| 555 | ✓ | [`docs/decisions/2026-11-27-bundle-pi-for-agent-threads.md`](docs/decisions/2026-11-27-bundle-pi-for-agent-threads.md) |
+| 556 | ✓ | [`docs/decisions/2026-11-27-share-projects-between-chat-and-agent.md`](docs/decisions/2026-11-27-share-projects-between-chat-and-agent.md) |
+| 557 | ✓ | [`docs/decisions/2026-11-27-use-chat-run-settings-for-pi-tasks.md`](docs/decisions/2026-11-27-use-chat-run-settings-for-pi-tasks.md) |
+| 558 | ✓ | [`docs/decisions/2026-11-30-shorten-completed-tool-calls-on-context-overflow.md`](docs/decisions/2026-11-30-shorten-completed-tool-calls-on-context-overflow.md) |
+| 559 | ✓ | [`docs/decisions/2026-12-01-defer-desktop-termination.md`](docs/decisions/2026-12-01-defer-desktop-termination.md) |
+| 560 | ✓ | [`docs/decisions/2026-12-01-deliver-pi-clarifications-and-task-approvals.md`](docs/decisions/2026-12-01-deliver-pi-clarifications-and-task-approvals.md) |
+| 561 | ✓ | [`docs/decisions/2026-12-01-own-pi-session-processes.md`](docs/decisions/2026-12-01-own-pi-session-processes.md) |
+| 562 | ✓ | [`docs/decisions/2026-12-02-rate-limit-repeated-core-cold-starts.md`](docs/decisions/2026-12-02-rate-limit-repeated-core-cold-starts.md) |
+| 563 | ✓ | [`docs/decisions/2026-12-02-report-an-unusable-core-directory.md`](docs/decisions/2026-12-02-report-an-unusable-core-directory.md) |
+| 564 | ✓ | [`docs/README.md`](docs/README.md) |
+| 565 | ✓ | [`extensions/assistant-extension/README.md`](extensions/assistant-extension/README.md) |
+| 566 | ✓ | [`foundation-models-server/README.md`](foundation-models-server/README.md) |
+| 567 | ✓ | [`mlx-server/README.md`](mlx-server/README.md) |
+| 568 | ✓ | [`scripts/concurrent-demo/README.md`](scripts/concurrent-demo/README.md) |
+| 569 | ✓ | [`src-tauri/resources/agent-skills/apple-calendar/SKILL.md`](src-tauri/resources/agent-skills/apple-calendar/SKILL.md) |
+| 570 | ✓ | [`src-tauri/resources/agent-skills/apple-notes/SKILL.md`](src-tauri/resources/agent-skills/apple-notes/SKILL.md) |
+| 571 | ✓ | [`src-tauri/resources/agent-skills/apple-reminders/SKILL.md`](src-tauri/resources/agent-skills/apple-reminders/SKILL.md) |
+| 572 | ✓ | [`src-tauri/resources/agent-skills/audio-transcribe/SKILL.md`](src-tauri/resources/agent-skills/audio-transcribe/SKILL.md) |
+| 573 | ✓ | [`src-tauri/resources/agent-skills/currency/SKILL.md`](src-tauri/resources/agent-skills/currency/SKILL.md) |
+| 574 | ✓ | [`src-tauri/resources/agent-skills/docker/SKILL.md`](src-tauri/resources/agent-skills/docker/SKILL.md) |
+| 575 | ✓ | [`src-tauri/resources/agent-skills/ffmpeg/SKILL.md`](src-tauri/resources/agent-skills/ffmpeg/SKILL.md) |
+| 576 | ✓ | [`src-tauri/resources/agent-skills/github/SKILL.md`](src-tauri/resources/agent-skills/github/SKILL.md) |
+| 577 | ✓ | [`src-tauri/resources/agent-skills/gog-workspace/SKILL.md`](src-tauri/resources/agent-skills/gog-workspace/SKILL.md) |
+| 578 | ✓ | [`src-tauri/resources/agent-skills/imagemagick/SKILL.md`](src-tauri/resources/agent-skills/imagemagick/SKILL.md) |
+| 579 | ✓ | [`src-tauri/resources/agent-skills/notion/SKILL.md`](src-tauri/resources/agent-skills/notion/SKILL.md) |
+| 580 | ✓ | [`src-tauri/resources/agent-skills/obsidian/SKILL.md`](src-tauri/resources/agent-skills/obsidian/SKILL.md) |
+| 581 | ✓ | [`src-tauri/resources/agent-skills/pandoc/SKILL.md`](src-tauri/resources/agent-skills/pandoc/SKILL.md) |
+| 582 | ✓ | [`src-tauri/resources/agent-skills/pdf/SKILL.md`](src-tauri/resources/agent-skills/pdf/SKILL.md) |
+| 583 | ✓ | [`src-tauri/resources/agent-skills/skill-creator/SKILL.md`](src-tauri/resources/agent-skills/skill-creator/SKILL.md) |
+| 584 | ✓ | [`src-tauri/resources/agent-skills/wikipedia/SKILL.md`](src-tauri/resources/agent-skills/wikipedia/SKILL.md) |
+| 585 | ✓ | [`src-tauri/resources/agent-skills/wttr-weather/SKILL.md`](src-tauri/resources/agent-skills/wttr-weather/SKILL.md) |
+| 586 | ✓ | [`src-tauri/resources/agent-skills/xlsx/SKILL.md`](src-tauri/resources/agent-skills/xlsx/SKILL.md) |
+| 587 | ✓ | [`web-app/README.md`](web-app/README.md) |
+| 588 | ✓ | [`web-app/src/lib/core-settings-schema/README.md`](web-app/src/lib/core-settings-schema/README.md) |
+| 589 | ✓ | [`web-app/src/services/AGENTS.md`](web-app/src/services/AGENTS.md) |
+| 590 | ✓ | [`web-app/src/services/legacy-model-registry-contracts.md`](web-app/src/services/legacy-model-registry-contracts.md) |
+| 591 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 592 | → | [`core/CONTRIBUTING.md`](core/CONTRIBUTING.md) |
+| 593 | → | [`DEVELOP.md`](DEVELOP.md) |
+| 594 | → | [`docs/decisions/INDEX.md`](docs/decisions/INDEX.md) |
+| 595 | → | [`docs/ui-layout-rules.md`](docs/ui-layout-rules.md) |
+| 596 | → | [`extensions/CONTRIBUTING.md`](extensions/CONTRIBUTING.md) |
+| 597 | → | [`README.md`](README.md) |
+| 598 | → | [`src-tauri/CONTRIBUTING.md`](src-tauri/CONTRIBUTING.md) |
+| 599 | → | [`src-tauri/plugins/CONTRIBUTING.md`](src-tauri/plugins/CONTRIBUTING.md) |
+| 600 | → | [`web-app/CONTRIBUTING.md`](web-app/CONTRIBUTING.md) |
 
 ---
 

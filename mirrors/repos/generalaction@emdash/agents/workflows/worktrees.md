@@ -26,12 +26,26 @@
 - when a stale git registration (worktree directory deleted out-of-band) blocks the requested
   path or branch, `inspect` runs `git worktree prune`; locked registrations are kept, and
   working-tree files are never deleted (removing by path could hit a concurrent recreation)
+- deleting a worktree the registry created finishes a removal git left half done (admin entry
+  gone, directory and its `.git` file still there): the directory is removed only after the
+  checks in `leftoverRemovalRefusal` pass (no overlap with the repository, a listed worktree or
+  another registered workspace; no nested `.git`, mount point or unreadable directory below
+  it; scan bounded); a refusal says what was found. Registered or adopted worktrees are never
+  removed this way. The Workspaces delete dialog states a worktree's uncommitted changes, or
+  that a worktree Git cannot read may hold some
 - newly created task branches use `git worktree add --no-track`; the selected base ref is a
   starting point, not the branch's upstream
 - gitignored files named in `preservePatterns` are copied from the repository into the new
   worktree as a durable background step, using copy-on-write (`cp -c` on APFS,
   `--reflink=auto` on Linux) with a plain-copy fallback; nothing is copied without
   configured patterns
+- deleting, deactivating or cleaning a workspace first stops its running artifact copy and
+  waits for it (a cancelled `cp` is awaited until it exits), so nothing is written into a
+  worktree being removed; if the copy has not stopped within 30 s, the delete or clean is refused
+  as busy and nothing is removed. A stopped copy returns to `pending` and replays on the next
+  activation; deactivation no longer waits for an unfinished copy. A task deleted while its worktree
+  could not be removed shows "Worktree not removed"; the workspace stays under Project →
+  Workspaces for a retry
 - there are no built-in preserve defaults: the `.env` family is no longer copied
   automatically — projects that relied on it must add `preservePatterns` (behavior
   change in workspace-lifecycle-v2; `excludePatterns` was removed at the same time and

@@ -65,6 +65,18 @@ Create alerts with the right channel per severity: email, Slack, PagerDuty, or D
 
 For every deploy on the hosting platform, record the site, the method (git push or CLI), the branch, the build result, the preview or production URL, and the log location. For a failed deploy, read the build log first: the usual causes are a build command or publish directory mismatch, missing environment variables, and authentication failure. Diagnose from the log, not from a guess, and report the log excerpt with the cause.
 
+## Beyond Errors: Metrics, Traces, and SLOs
+
+Error tracking says something broke. This half says whether the system is healthy while nothing is breaking, which is the question the operator asks in between.
+
+- **Four signals per service.** Traffic (requests per second), errors (rate, not count), latency (p50, p95 and p99, never the mean alone), and saturation (queue depth, pool usage, CPU or memory against its limit). A dashboard missing one of the four hides the failure mode that comes next.
+- **One trace across the boundary.** Instrument the inbound request, the outbound call, and the database query with one trace id, propagated. Put that id on every error report and every log line for the request, so a Sentry issue and a slow span are the same object.
+- **Logs carry context, not volume.** Structured fields: request id, tenant or user id, route, duration, outcome. Log where you can act, and drop the chatter that only inflates the bill.
+- **Objectives before alerts.** Name the one number worth paging for (availability, or the share of requests under a latency threshold), state the window and the error budget, and alert on burn rate rather than on a single spike. Alert on symptoms a user feels; keep cause-level metrics for triage.
+- **Verify the pipeline.** Send one synthetic event and follow it from SDK to dashboard to alert delivery. Instrumentation nobody can see is decoration.
+
+Report the four signals, the objective with its budget, and the trace and log fields in use. Name what is not instrumented yet: a gap you know about is not an outage you learn about at 3am.
+
 ## Output
 
 - A triage report: open issues with trace context, fix status, and whether each error has stopped

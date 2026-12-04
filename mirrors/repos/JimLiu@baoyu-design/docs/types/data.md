@@ -34,7 +34,7 @@
 
 ### Explore, filter & revise
 - **Inspect provenance**: Open the **Sources** side panel to verify queries, attached files, and refresh timestamps.
-- **Filter & edit copy**: Use interactive filters on the page, click text to hand-edit copy, or click **Import a file** on an empty dashboard to upload CSV/TSV/JSON/Excel files.
+- **Filter & edit copy**: Use interactive filters on the page, click text to hand-edit copy, or start an empty dashboard from the page: pick a format, add CSV/TSV/JSON/Excel files with **Import a file** (each is listed by name once stored, and can be removed), then press **Build** to send your agent both. When no agent has the dashboard yet, the page says the request waits; **Ask Agent** hands it to a session or gives the prompt to paste into one.
 - **Remix or refine with your agent**: Pin comments on charts or numbers and click **Send to agent**, or remix a dashboard into a story/visual short.
 - **Export**: Open **Share → Export** to download PDF, HTML, or JSON, or pick **Print…** for the browser's print dialog. The PDF shows the dashboard as it is now (the open tab, the filters in effect) at the width you see it: upright sheets for a narrow dashboard, sheets on their side for a wide one, US Letter or A4 by your browser's language. A box that scrolls on screen (a long table) is printed whole, and a card stays on one sheet when it fits.
 

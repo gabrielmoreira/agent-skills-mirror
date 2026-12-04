@@ -1,0 +1,17 @@
+# generated or local-only files (never commit customer media)
+media/raw/
+media/media.json
+media/_clip.mp4
+icons/*.svg
+!icons/README.md
+demo/*.mp4
+demo/*.chapters.json
+demo/raw/
+fit.css
+node_modules/
+*.html
+!engine.html
+!slides.html
+!title_art.html
+../*.html
+shots/

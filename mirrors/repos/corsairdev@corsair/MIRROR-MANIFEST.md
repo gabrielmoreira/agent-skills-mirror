@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `corsairdev/corsair` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
+Mirror of `corsairdev/corsair` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `corsairdev/corsair` — 26 default patterns, 0 followed patterns, 5 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 5 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,8 +62,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 3 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
-| 4 | ✓ | [`skills/corsair/SKILL.md`](skills/corsair/SKILL.md) |
-| 5 | ✓ | [`www/public/llms.txt`](www/public/llms.txt) |
+| 4 | ✓ | [`skills/corsair-workspace/references/automations.md`](skills/corsair-workspace/references/automations.md) |
+| 5 | ✓ | [`skills/corsair-workspace/references/inbox.md`](skills/corsair-workspace/references/inbox.md) |
+| 6 | ✓ | [`skills/corsair-workspace/references/log.md`](skills/corsair-workspace/references/log.md) |
+| 7 | ✓ | [`skills/corsair-workspace/references/memory.md`](skills/corsair-workspace/references/memory.md) |
+| 8 | ✓ | [`skills/corsair-workspace/references/notifications.md`](skills/corsair-workspace/references/notifications.md) |
+| 9 | ✓ | [`skills/corsair-workspace/references/people.md`](skills/corsair-workspace/references/people.md) |
+| 10 | ✓ | [`skills/corsair-workspace/SKILL.md`](skills/corsair-workspace/SKILL.md) |
+| 11 | ✓ | [`skills/corsair/SKILL.md`](skills/corsair/SKILL.md) |
+| 12 | ✓ | [`www/public/llms.txt`](www/public/llms.txt) |
 
 ---
 

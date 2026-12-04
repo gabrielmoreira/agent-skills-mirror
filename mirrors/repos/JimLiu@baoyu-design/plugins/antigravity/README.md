@@ -90,3 +90,32 @@ While the conversation is idle, the daemon starts a turn in it with the app's ow
 `OPEN_ARTIFACT_ANTIGRAVITY_AGENTAPI`), pointed at the running app by its hub file in
 `~/.gemini/antigravity/daemon/`; that turn's hooks then hand over the comments. When the app is not running, the
 comments wait for the conversation's next turn.
+
+## New session from an artifact's page
+
+An artifact no session owns (one you made on the home page, or a folder you opened) can be handed to a new Antigravity
+conversation from its page. While the Antigravity app is running, the page offers **New session in Antigravity** under
+**Hand it to an agent**, on an empty artifact's page and under the Ask pane's message box, with a model to pick:
+**Default model** (Antigravity's own choice), or **Flash Lite**, **Flash** or **Pro**, Antigravity's own tiers (this
+command has no separate reasoning effort setting). The picker starts on **Default model**, and your last choice is
+kept for the next time. **Hand over** starts a conversation
+named after the artifact, whose first message is what you wrote and how to take the artifact over; that conversation
+owns the artifact at once, and what you send from the page goes to it.
+
+The daemon starts it with the app's own command line (`agentapi new-conversation`, found as above, or set
+`OPEN_ARTIFACT_ANTIGRAVITY_AGENTAPI`), pointed at the running app by its hub file. When the app is not running, the
+page does not offer it: open Antigravity, or paste the page's prompt into a conversation. A new conversation has no
+workspace folder until it works in one, so the daemon records none for it at first.
+
+The same picker lists, under **Recent sessions**, up to five Antigravity conversations the daemon heard from in the
+last day (their hooks ran), named by the folder they work in and when they were last active, since Antigravity gives
+a conversation's title to nobody. Picking one sends it a message through the same command line (`agentapi
+send-message`) saying the artifact is its to take over; when Antigravity takes the message, that conversation owns
+the artifact and finds what you wrote in its inbox. If it does not (the conversation is gone), nothing changes and
+the page says so.
+
+So a page opened from the plugin's own **Open Artifact** view in Antigravity, where no conversation made the
+artifact, still reaches an agent: write in the Ask pane, pick a new session or a recent one, and **Hand over**.
+
+Checked by hand with Antigravity 2.37.0 on macOS (a conversation is created and its id read; a message is sent to an
+existing conversation and its turn starts); not on Windows or Linux.

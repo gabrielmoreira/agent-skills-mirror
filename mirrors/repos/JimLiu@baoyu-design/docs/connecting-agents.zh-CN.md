@@ -261,6 +261,7 @@ open-artifact unpublish art_0mwrwt1jtf8c269e185698c2e
 | `CLAUDECODE`、`CLAUDE_CODE_SESSION_ID` | Claude Code |
 | `CODEX_THREAD_ID` | Codex |
 | `ANTIGRAVITY_AGENT`、`ANTIGRAVITY_CONVERSATION_ID` | Antigravity |
+| `GROK_AGENT`、`GROK_SESSION_ID` | Grok Build |
 | 每个 Agent 应用配置的 `sessionEnv` | `<OPEN_ARTIFACT_HOME>/harnesses/*.json` 里的配置，以及 Open Artifact 自带的配置（自带的没有比上面更多的变量） |
 
 `remote status`、`remote list`、`daemon …` 和 Agent 自己的工具不受影响。在这里只设了 `CLAUDE_CODE_SESSION_ID` 时运行过：
@@ -440,6 +441,7 @@ link: published art_0mwrwucojb833c54804e959cb to work by itself
 | Cursor | 团队管理员在 Cursor 控制台设置 **Open Artifact server**（`OPEN_ARTIFACT_SERVER`）；或者启动 Cursor 的环境里的 `OPEN_ARTIFACT_REMOTE`；或者 `preset.json` | 同 Claude Code | 用探针跑过 cursor-agent；控制台设置和 Cursor 应用本身没试 |
 | GitHub Copilot CLI | 启动 `copilot` 的环境里的 `OPEN_ARTIFACT_REMOTE`，或者 `preset.json` | 同 Claude Code | 用探针运行过；VS Code 的 agent 模式没试 |
 | Antigravity | `preset.json` | `preset.json`、命令行或分享面板 | 读了文档；没有运行 |
+| Grok Build | 启动 `grok` 的环境里的 `OPEN_ARTIFACT_REMOTE`，或者 `preset.json` | 同 Claude Code | 用探针运行过 |
 | DeepSeek Harness | 它运行时的环境，或者 `preset.json` | 同 Claude Code | 读了插件代码；没有运行 |
 | 网页版 ChatGPT | `open-artifact chatgpt` 的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |
 | 任何带 skill 的 Agent | Agent 运行 `open-artifact` 时的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |

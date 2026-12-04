@@ -282,6 +282,7 @@ when one is set. The full list (`packages/daemon/src/agent-session.ts`):
 | `CLAUDECODE`, `CLAUDE_CODE_SESSION_ID` | Claude Code |
 | `CODEX_THREAD_ID` | Codex |
 | `ANTIGRAVITY_AGENT`, `ANTIGRAVITY_CONVERSATION_ID` | Antigravity |
+| `GROK_AGENT`, `GROK_SESSION_ID` | Grok Build |
 | the `sessionEnv` of each agent app profile | the profiles in `<OPEN_ARTIFACT_HOME>/harnesses/*.json` and the ones shipped with Open Artifact (the shipped ones add none beyond the above) |
 
 `remote status`, `remote list`, `daemon …` and the agent's own tools are not refused. Run here with only
@@ -474,6 +475,7 @@ differ in what they pass on (from `plugins/README.md`, which records how each wa
 | Cursor | A team admin sets **Open Artifact server** (`OPEN_ARTIFACT_SERVER`) in the Cursor dashboard; or `OPEN_ARTIFACT_REMOTE` in the environment Cursor starts in; or `preset.json` | As Claude Code | cursor-agent with a probe; the dashboard setting and the Cursor app not tried |
 | GitHub Copilot CLI | `OPEN_ARTIFACT_REMOTE` in the environment `copilot` starts in, or `preset.json` | As Claude Code | Run with a probe; VS Code agent mode not tried |
 | Antigravity | `preset.json` | `preset.json`, the CLI or the Share panel | Docs read; not run |
+| Grok Build | `OPEN_ARTIFACT_REMOTE` in the environment `grok` starts in, or `preset.json` | As Claude Code | Run with a probe |
 | DeepSeek Harness | The environment it runs in, or `preset.json` | As Claude Code | Read from the plugin's code; not run |
 | ChatGPT on the web | The environment of `open-artifact chatgpt`, or `preset.json` | As Claude Code | Read from the code; not run |
 | Any agent with the skill | The environment the agent runs `open-artifact` in, or `preset.json` | As Claude Code | Read from the code; not run |

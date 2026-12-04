@@ -153,10 +153,11 @@ can open the dashboard can read the whole file, however little the page shows. T
 live or that they want kept. Write it when they say no to live data. Don't offer live data for such a file, now or
 later.
 
-**Imported files** — on a dashboard with no page yet, someone who can edit picks a format and can press Import a
-file. The page stores each file they choose as an upload and sends you a request listing each one's name, `/_blob/<id>`
-url and kind, with the format they picked (also in the request's `selection`). Build that format, as for the view
-context's `form`. A CSV, TSV or JSON upload is attached as it is: a file source with that `url`, its name and its
+**Imported files** — on a dashboard with no page yet, someone who can edit picks a format, can add files with Import a
+file, and presses Build. The page stores each file they choose as an upload and sends you one request listing each
+one's name, `/_blob/<id>` url and kind, with the format they picked (also in the request's `selection`). Build that
+format, as for the view context's `form`. A Build with no file names only the format (`selection` `about: "start"`):
+ask where the numbers come from, as `reference/questions.md` says. A CSV, TSV or JSON upload is attached as it is: a file source with that `url`, its name and its
 format. An Excel workbook is no format a source reads. Read it from `<root>/_blobs/` (the file whose name starts with
 its id) with your own tools, upload each sheet you use as its own CSV (`open-artifact upload <root> <file> --name
 "<workbook> - <sheet>.csv"`) and attach those. Title rows, merged headers, totals and notes around a table aren't
@@ -362,7 +363,7 @@ short `reference/visual-short.md`. Before you rebuild the dashboard in another p
 
 ## Requests from the page
 
-People send requests from the dashboard: Import a file on an empty dashboard ("Imported files" above), Remix (a new
+People send requests from the dashboard: Build on an empty dashboard ("Imported files" above), Remix (a new
 format, written as a draft: `reference/remix.md`), the pencil's
 offer to make an older page editable by hand (`reference/one-writer.md`, "Rewriting an older page"), the Design page's
 Change (`reference/design-system.md`, "The Change button"), Connect or Reconnect on a source whose connector isn't set

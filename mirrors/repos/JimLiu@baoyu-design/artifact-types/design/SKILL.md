@@ -41,7 +41,8 @@ Read `<root>/project/canvas.json`: none, or `boards` empty: if just made, see Cr
 
 Tell the person what happens on the canvas, never the mechanism.
 When your reply mentions an artboard or a canvas page, give its link: the editor's `url` followed by `#artboard-<name>` (the
-artboard selected and in view), `#play-<name>` (running on the canvas) or `#page-<id>` (a page id from the index).
+artboard selected and in view), `#play-<name>` (running: an interactive artboard as a screen of Prototype view, any other
+on the canvas) or `#page-<id>` (a page id from the index).
 `<name>` is its path under `project/` without `.dc.html`, in lower case, each run of other characters one `-`
 (`screens/Sign In.dc.html` → `screens-sign-in`). A name that fits two artboards opens nothing.
 Asked to send it to apps like Canva: there is no Send to here; point the person to **Share → Export** in the global frame shell to

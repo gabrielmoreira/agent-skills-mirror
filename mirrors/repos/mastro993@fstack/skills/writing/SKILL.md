@@ -7,7 +7,7 @@ description: 'Use when writing or editing prose that people will read, such as e
 
 Write text a person reads once and acts on. Fix what the text says before how it says it: a draft with no clear point, no specific claim, or no source stays bad however clean its words get. The habits that mark prose as machine-made, the **tells**, are symptoms of that problem. Sentence shapes outlast word fashions, so the check looks for tells first and words last.
 
-These are the base rules for any text. A calling skill can add rules for its kind of text, and where they differ from these, its rules win.
+These are the base rules for all text you write: drafts the user asks for, and your own replies, status updates, hand-offs, and logs. A calling skill can add rules for its kind of text, and where they differ from these, its rules win.
 
 ## Steps
 
@@ -26,7 +26,7 @@ These are the base rules for any text. A calling skill can add rules for its kin
 - **Bottom line first.** The first one or two sentences carry it, and the rest follows in order of importance: an inverted pyramid. "In today's fast-moving world, payments matter…" → "Your refund arrives within 3 working days."
 - **Write past the curse of knowledge.** Define each term the reader may not know where it first appears ("Arabidopsis, a flowering mustard plant"), and spell out each abbreviation they may not know. Keep the terms they use themselves: a database team reading about indexes already knows what an index is.
 - **Every sentence adds information.** Open with the point and end at the last fact.
-- **Every claim is specific.** Name its source ("the March customer survey found…") or drop it.
+- **Every claim is specific.** Name its source ("the March customer survey found…") or drop it. Give the number in place of an adverb ("loads much faster" → "loads in 0.8 s instead of 3 s"). Name the real file, command, symbol, or person in place of a description ("the export helper" → `exportInvoices()`), exactly as the sources or your own run give it.
 
 ## Facts
 
@@ -50,7 +50,8 @@ Every name, date, number, contact, owner, and citation comes from the sources: t
 These take judgment; apply them case by case.
 
 - Address the reader as "you", in the active voice: "Submit the form." Give steps as plain commands and leave the reader to judge what is easy.
-- Keep sentences under about 25 words and each paragraph to one idea. Vary sentence length: an even cadence reads as machine-made.
+- Give each sentence one idea and each paragraph one topic. Keep sentences under about 25 words and instructions under about 20; split a longer one. Vary sentence length: an even cadence reads as machine-made.
+- Put a warning or condition before the step it applies to: "Run `db reset`. It deletes every table." → "`db reset` deletes every table. Back up the database, then run it."
 - Keep a human voice. Greetings, transitions, a formal register, and correct grammar are normal writing; keep them where the genre expects them. Prose scrubbed flat reads as machine-made too, though reference text rightly stays neutral.
 - When the user shares a sample of their writing, match its habits. For long or personal text, ask for two or three paragraphs of it.
 

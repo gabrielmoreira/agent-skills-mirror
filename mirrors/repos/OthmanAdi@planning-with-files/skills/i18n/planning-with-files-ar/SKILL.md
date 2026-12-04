@@ -36,7 +36,7 @@ hooks:
         - type: command
           command: "SH=\"\"; for c in \"${PWF_SCRIPT_DIR}/skill-hook.sh\" \"${CLAUDE_SKILL_DIR}/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files-ar/scripts/skill-hook.sh\" \"$HOME/.claude/skills/planning-with-files/scripts/skill-hook.sh\" \"$HOME/.claude/plugins/marketplaces/planning-with-files/scripts/skill-hook.sh\"; do [ -f \"$c\" ] && { SH=\"$c\"; break; }; done; [ -n \"$SH\" ] && sh \"$SH\" --event=precompact; exit 0"
 metadata:
-  version: "3.29.3"
+  version: "3.29.4"
 ---
 
 # نظام تخطيط الملفات
@@ -137,8 +137,9 @@ sh "$PWF_SKILL_DIR/scripts/check-complete.sh" --validate path/to/task_plan.md
 قبل اتخاذ قرار مهم، اقرأ ملفات التخطيط. هذا يجعل الأهداف تظهر في نافذة انتباهك.
 
 ### 4. حدّث بعد العمل
-بعد اكتمال أي مرحلة:
-- علّم حالة المرحلة: `in_progress` → `complete`
+حدّث الخطة أثناء العمل:
+- ضع علامة `[x]` أمام كل خطوة بعد التحقق من نتيجتها. اترك `[ ]` أمام الخطوات التي لم تنجزها أو لم تتحقق منها.
+- غيّر حالة المرحلة إلى `complete` بعد التحقق من العمل وإنجاز جميع الخطوات المدرجة فيها. إذا تجاوزت خطوة أو أجّلتها، فاذكر السبب في ملاحظة خارج القائمة وأضف رابط مهمة المتابعة إن وُجدت.
 - سجّل أي أخطاء واجهتك
 - دوّن الملفات التي تم إنشاؤها/تعديلها
 

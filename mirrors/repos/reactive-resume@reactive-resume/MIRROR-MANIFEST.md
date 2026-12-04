@@ -74,7 +74,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`.agents/docs/runbooks/container-publishing.md`](.agents/docs/runbooks/container-publishing.md) |
 | 14 | ✓ | [`.agents/docs/runbooks/mobile-ci.md`](.agents/docs/runbooks/mobile-ci.md) |
 | 15 | ✓ | [`.agents/docs/runbooks/mobile-releases.md`](.agents/docs/runbooks/mobile-releases.md) |
-| 16 | ✓ | [`.agents/docs/runbooks/turbo-remote-cache.md`](.agents/docs/runbooks/turbo-remote-cache.md) |
+| 16 | ✓ | [`.agents/docs/runbooks/vite-task-cache.md`](.agents/docs/runbooks/vite-task-cache.md) |
 | 17 | ✓ | [`.agents/skills/fill-translations/agents/openai.yaml`](.agents/skills/fill-translations/agents/openai.yaml) |
 | 18 | ✓ | [`.agents/skills/fill-translations/evals/evals.json`](.agents/skills/fill-translations/evals/evals.json) |
 | 19 | ✓ | [`.agents/skills/fill-translations/SKILL.md`](.agents/skills/fill-translations/SKILL.md) |

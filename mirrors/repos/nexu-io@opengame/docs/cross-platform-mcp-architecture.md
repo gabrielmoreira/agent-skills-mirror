@@ -121,7 +121,7 @@ OpenMotion's desktop wrapper lives in the standalone `desktop/` package so root 
 - **Branded Frameless Splash Screen (`desktop/src/splash.ts`, `desktop/src/splash.html`)**: Displays the OpenMotion mark and status while the local Node sidecar boots, with OS light/dark parity, reduced-motion support, and interactive **Retry** / **Export Logs** actions if startup fails.
 - **Sidecar Supervision (`desktop/src/sidecar.ts`)**: Launches `server.ts` on a free `127.0.0.1` loopback port with isolated `<userData>/workspace` data storage and awaits `/api/health`, terminating cleanly on quit or before auto-update relaunch.
 - **Structured Desktop Logs & Redacted Diagnostics (`desktop/src/logger.ts`, `scripts/diagnostics.mjs`)**: Writes bounded, secret-redacted `main.log`, `renderer.log`, `sidecar.log`, `gpu-info.json`, and crash detection markers (`session-state.json`) under `<userData>/logs/desktop/` and automatically bundles them into `logs/desktop/` when exporting diagnostic ZIPs.
-- **Native Menus & Auto-Updater (`desktop/src/menu.ts`, `desktop/src/updater.ts`)**: Exposes **Check for Updates…** (`electron-updater` over GitHub Releases `stable`/`beta`), **Export Diagnostic Logs…**, **Report an Issue…**, and **Join Community** (Feishu Group / Discord).
+- **Native Menus & Auto-Updater (`desktop/src/menu.ts`, `desktop/src/updater.ts`)**: Exposes **Check for Updates…** (`electron-updater` over GitHub Releases `stable`/`beta`), **Export Diagnostic Logs…**, **Report an Issue…**, and **Join Community (Discord)**.
 
 ---
 

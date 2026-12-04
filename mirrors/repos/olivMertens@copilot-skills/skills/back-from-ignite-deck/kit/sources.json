@@ -1,0 +1,24 @@
+{
+  "_comment": "slide id -> [[label, url], ...]. The first entry shows in the slide footer, all of them on the generated References slide. Only public pages you opened and checked.",
+  "s-agents": [
+    ["Foundry Blog · Agent Service at Ignite 2026", "https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/"],
+    ["Learn · Register external agents", "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent"],
+    ["Foundry Blog · Copilot harness in Foundry Agent Service", "https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/"]
+  ],
+  "s-improve": [
+    ["Azure Blog · Continuous improvement in Foundry", "https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/"],
+    ["Foundry Blog · Evaluation (GA / preview)", "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/"]
+  ],
+  "s-screens": [
+    ["Azure Blog · Agent Optimizer (clip 1)", "https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/"],
+    ["Foundry Blog · Toolboxes (clip 2)", "https://devblogs.microsoft.com/foundry/build-once-reuse-across-your-agent-fleet-tools-and-toolboxes-in-foundry/"],
+    ["Foundry Blog · Cost controls (clip 3)", "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/"]
+  ],
+  "s-demovideo": [
+    ["Learn · Register external agents", "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent"]
+  ],
+  "s-ga": [
+    ["Foundry Blog · Status of every feature", "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/"],
+    ["Ignite 2026 · Book of News", "https://news.microsoft.com/events/ignite/2026/book-of-news/"]
+  ]
+}

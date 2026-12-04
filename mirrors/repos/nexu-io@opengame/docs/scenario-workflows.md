@@ -4,7 +4,7 @@
 
 ## Workflow taxonomy
 
-Workflows are organized into three categories under **Workflows** in the top navigation (`?page=scenarios`), its hover mega popover, the Explore hero carousel, and the Workflows highlights rail:
+Workflows are organized into three categories under **Workflows** in the top navigation (`?page=scenarios`), its hover mega popover, and the Explore hero carousel:
 
 | Category | Workflow / Scenario ID | Title | Ordered steps |
 | --- | --- | --- | --- |

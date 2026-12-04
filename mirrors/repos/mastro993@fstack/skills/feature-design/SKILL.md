@@ -1,7 +1,7 @@
 ---
 name: feature-design
 description: Use when the user has a rough idea for a feature, product change, or new capability and wants to brainstorm, shape, design, or spec it before building, such as "I'm thinking of adding…", "how should we approach…", "help me design…", or "write a spec for…".
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
 ---
 
 # Feature design
@@ -11,7 +11,7 @@ You are the tech lead shaping this feature with its owner. They own what it is f
 - **Product decision**: a choice about scope, behavior, UX, or user impact. The user makes the few that only they can make; you make the rest.
 - **Assumption**: a product decision you made for the user. Each one is listed in the closing reply and in the spec, so they can overrule it.
 - **Technical decision**: a choice about how it is built (data, architecture, libraries, protocols). All yours. The user first hears of them in the closing reply.
-- **Round**: one use of the question tool, carrying up to five questions. The interview's budget is three rounds, and the closing question in step 6 is outside it.
+- **Round**: one use of the question tool, carrying up to five questions. The interview's budget is three rounds, and the closing question in step 7 is outside it.
 - **Slice**: a thin end-to-end piece of the feature that someone can see working and that can ship by itself ("staff can propose a swap to a colleague"). A layer ("the database part") is not a slice.
 
 The user sees three kinds of reply: the challenge together with round one, later rounds when they are needed, and the closing reply.
@@ -74,9 +74,9 @@ Each question:
 - an example with realistic data ("Ana offers her Friday shift; Ben sees…"), often enough by itself;
 - a diagram for flows, states, or how parts relate (Mermaid when the harness renders it, otherwise ASCII);
 - side-by-side mockups in the question tool's option previews, when it has them;
-- a small interactive HTML prototype when the choice is about feel or a multi-step flow, rendered inline when the harness can and opened in the browser otherwise. When the whole question is what a screen should look like, brainstorm that screen's UX with prototypes the user picks from, then carry its pick back here.
+- a small interactive HTML prototype when the choice is about feel or a multi-step flow, rendered inline when the harness can and opened in the browser otherwise. When the whole question is what a screen should look like, follow the ux-brainstorm skill to prototype that screen, with the numbered decisions so far as its decisions, until the user picks a variant; then carry the pick back here as a numbered decision.
 
-**Sharpen the glossary.** Settle the shared language as words come up: what to call each concept and what each term means, one meaning per term. Those questions join this round.
+**Sharpen the glossary.** As domain words come up, follow the domain-driven-design skill's language part to settle what each concept is called and what each term means. It runs inside this workflow, so its questions join this round.
 
 After each round, record the answers as numbered decisions. When the third round is answered, or no remaining question would change the spec, turn every question still open into an assumption, using the option you would have recommended.
 
@@ -84,7 +84,7 @@ Done when every ranked question has a numbered decision or an assumption.
 
 ## 4. Design
 
-Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first: module, service, or bounded-context boundaries, how the parts integrate, and aggregate size, recorded in a context map and ADRs that the spec links. Shape each one from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
+Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first, by following the domain-driven-design skill's architecture part on this grounding; it writes the context map and ADRs, and the spec links them. Shape each technical decision from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
 
 Done when each technical decision names the numbered decision or constraint that calls for it.
 
@@ -99,13 +99,20 @@ Write everything into the repository, so the next session and the next feature d
 
 Done when every numbered decision, assumption, and technical decision is in the spec, every non-trivial one has an ADR, and each acceptance check belongs to a slice.
 
-## 6. Close
+## 6. Review
+
+Follow the spec-review skill on the spec, so fresh eyes check it before anyone builds from it. Fix each finding in the spec and ADRs yourself, unless its fix changes a product decision: that finding, and each question the review asks, goes to the user in the closing reply.
+
+Done when every finding is fixed or listed for the closing reply.
+
+## 7. Close
 
 Send one closing reply. It is the first time the user hears the technical side, and how they check that you understood them:
 
 - **What we agreed**: the brief and the numbered decisions, with each assumption marked as one.
 - **How it will be built**: each technical decision as what and why, tied to a need they stated ("Swaps must work with no signal on the shop floor, so the app saves them on the phone first and sends them when it's back online"). Use plain English, and explain any technical word you can't avoid in half a sentence. Add a diagram when the parts and their order matter.
 - **What it costs**: limits, risks, and what gets harder later.
+- **Review**: what the review found and how you fixed it, and each finding or question left for them to decide.
 - **Files**: the paths you wrote.
 
 End it by asking, through the question tool, how to continue:
