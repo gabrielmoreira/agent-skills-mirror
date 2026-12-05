@@ -9,7 +9,7 @@
 ## Key features
 
 - **Your own page, whole**: no template, framework or build step. The page's `<title>` is the artifact's title.
-- **Runtime capabilities you declare**: the page asks `window.openArtifact.use("db")` (`window.claude` is the same object, for pages written for claude.ai) for a small shared database, uploads, a file to save, who is viewing, live messages between open views, comments, one of your model sources (`sample`) and tools of your connectors (`mcp`). Only what the agent declares is granted, and you allow models and connectors yourself.
+- **Runtime capabilities you declare**: the page asks `window.openArtifacts.use("db")` (`window.claude` is the same object, for pages written for claude.ai) for a small shared database, uploads, a file to save, who is viewing, live messages between open views, comments, one of your model sources (`sample`) and tools of your connectors (`mcp`). Only what the agent declares is granted, and you allow models and connectors yourself.
 - **Live**: every open view reloads when `index.html` or the declaration changes; database writes show in every view at once.
 - **Comments**: with `comments` declared, threads are kept beside the page and answered by the agent.
 - **On a site too**: a page published to a site (self-hosted Node, or Cloudflare) runs there for everyone it is shared with, each person on a page host of their own; the database, comments and uploads sync both ways with this computer.
@@ -17,24 +17,24 @@
 ## How to use (for users)
 
 ```text
-/open-artifact page a unit converter for cooking measures
-/open-artifact page a team lunch poll that remembers everyone's vote
-/open-artifact page a small memory game with emoji cards
+/open-artifacts page a unit converter for cooking measures
+/open-artifacts page a team lunch poll that remembers everyone's vote
+/open-artifacts page a small memory game with emoji cards
 ```
 
 Ask in plain words too ("make me a widget", "做个小游戏"): with no type word, the agent's quickstart picks `page` when nothing else fits.
 
 ## How to use (for agents)
 
-- **Type ID**: `page` (`type_url: "open-artifact://type/page"`)
+- **Type ID**: `page` (`type_url: "open-artifacts://type/page"`)
 - **Storage model**: the folder itself. `<root>/index.html` is the page; other files beside it are served by relative URL. `<root>/db/` holds the database (one JSON file per document), `<root>/_blobs/` uploads, `<root>/comments.json` comments. The declared capabilities are kept in the artifact's record and in `<root>/.artifact.json`.
-- **Runtime**: served by `frame-host` in page mode, on the artifact's own origin (`<id>.frame.localhost`). The type folder has no `index.html`; its manifest says `openArtifact.style: "page"`.
+- **Runtime**: served by `frame-host` in page mode, on the artifact's own origin (`<id>.frame.localhost`). The type folder has no `index.html`; its manifest says `openArtifacts.style: "page"`.
 
 ### Workflow & commands
 
 | Task | Under daemon (MCP tools) |
 | --- | --- |
-| Create, declaring capabilities | `Artifact {action: "publish", type_url: "open-artifact://type/page", title, capabilities: {"db": true}, open: "after_first_write"}` |
+| Create, declaring capabilities | `Artifact {action: "publish", type_url: "open-artifacts://type/page", title, capabilities: {"db": true}, open: "after_first_write"}` |
 | Write the page | Your file tools into `root`, or `Artifact {action: "publish", url, files: {"index.html": "…"}}` |
 | Change the declaration | `Artifact {action: "publish", url, capabilities: {…}}` (files may be left out) |
 | Read or write its database | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
@@ -57,7 +57,7 @@ Capabilities served on this computer: `db`, `artifact`, `assets`, `downloads`, `
 
 ### On a site
 
-A page goes to a site (`open-artifact publish <id>`, publishing by itself, or `Artifact share {cloud}` where the
+A page goes to a site (`open-artifacts publish <id>`, publishing by itself, or `Artifact share {cloud}` where the
 person lets agents publish) when the site runs pages: its Link `hello` says `features.pages`. An older site, or one in
 single-domain mode (`OA_CONTENT_SAME_SITE`), refuses it with `unsupported`, and the page stays on this computer. The
 Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cloudflare.md#page-artifacts)).
@@ -72,14 +72,16 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   declaration travels on its own: a change made here goes to the site, and one the owner makes there (the site's MCP,
   owner only) comes back; open pages reload with it.
 - **Network**: the site's `OA_PAGE_NETWORK` decides it for every page: `self` (default), the page's own origin only;
-  `https`, any https origin too, and `network.origins()` then answers `["https:"]`.
+  `https`, any https origin too, and `network.origins()` then answers `["https:"]`. `OA_PAGE_CDN_ORIGINS` lists CDN
+  origins scripts, stylesheets and fonts may also load from (unset by default). On this computer the built-in page
+  type runs without this policy, so a page that loads from a CDN works here and may not on a site.
 - **Not on a site**: snapshots (pictures) are made on this computer from the working copy, as for other types.
 
 ### Key rules for agents
 
 1. Write one self-contained document: inline CSS and scripts or put them in files beside it; a CDN may not load.
 2. Give it a `<title>`.
-3. Ask for each capability with `await window.openArtifact.use(name)` and handle `null`.
+3. Ask for each capability with `await window.openArtifacts.use(name)` and handle `null`.
 4. Keep state that must last or be shared in `db`, not `localStorage`.
 5. Never write `.artifact.json`, `db/`, `history/`, `comments.json` or names starting with `.` or `_` yourself.
 6. `artifact.publish(html)` from the page replaces `index.html` only if nobody else changed it since that view loaded (else `conflict`); every view reloads. A page that sends its own `outerHTML` gets back the file it was written as: the runtime served in its `<head>` is not saved.
@@ -99,7 +101,7 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 - **It only reads.** The snapshot is a visitor of its own with your view of the page: it can read the database, files and comments, and every write is refused. A page that writes as it loads (a visit counter, a seed) shows that write refused in the picture, where you would see it succeed.
 - **Nobody sees it.** It is no participant for other open views, reloads none of them, wakes no agent, and its pictures are not served, archived, duplicated or synced to a site.
 - **It does not wait forever.** The picture is taken once the page has drawn; an artifact with no `index.html` is pictured with its empty state, and a page that has not started within 8 seconds with its "did not start" card.
-- **This computer only.** It needs Chrome, Chromium or Edge (`OPEN_ARTIFACT_CHROME` names another); without one the answer is `unsupported`. A page published to a site is drawn from its working copy here; a site makes no pictures.
+- **This computer only.** It needs Chrome, Chromium or Edge (`OPEN_ARTIFACTS_CHROME` names another); without one the answer is `unsupported`. A page published to a site is drawn from its working copy here; a site makes no pictures.
 
 ### Design guidance
 
@@ -122,8 +124,8 @@ A page can register a listener with `comments.onSendToAgent(fn)`. Listeners run 
 A page module can import a capability by name. A declared database supplies its synchronous document and collection builders immediately.
 
 ```js
-import db from '/_/openartifact:db';
-import use, { at } from '/_/openartifact:use';
+import db from '/_/openartifacts:db';
+import use, { at } from '/_/openartifacts:use';
 
 if (db.available) {
   const doc = db.collection('votes').doc('first');
@@ -134,14 +136,17 @@ const room = await use('room');
 if (room.available) room.on('vote', renderVote);
 ```
 
-`at(name)` returns a stable reference synchronously. The default `use(name)` waits for the frame handshake and resolves to that same reference. Use `available` to check this viewer's declaration and grant. Calls on an unavailable reference reject with `not_granted`. An explicit contract can be requested with `/_/openartifact:db@0.2.92` or `at('db', {contract: '0.2.92'})`. The host accepts its current contract exactly. The page's existing `window.openArtifact.use(name)` still resolves to its namespace or `null`.
+`at(name)` returns a stable reference synchronously. The default `use(name)` waits for the frame handshake and resolves to that same reference. Use `available` to check this viewer's declaration and grant. Calls on an unavailable reference reject with `not_granted`. An explicit contract can be requested with `/_/openartifacts:db@0.2.92` or `at('db', {contract: '0.2.92'})`. The host accepts its current contract exactly. The page's existing `window.openArtifacts.use(name)` still resolves to its namespace or `null`.
 
-TypeScript pages can import `at` and the default `use` from `@open-artifact/server-sdk/frame/imports`. To use that specifier directly in a browser, place this import map before the page's module scripts. Both names then resolve to the host's accessor.
+A page written before the rename keeps working: `/_/openartifact:<name>` imports the same module as
+`/_/openartifacts:<name>`, and `window.openArtifact` is the same object as `window.openArtifacts`.
+
+TypeScript pages can import `at` and the default `use` from `@openartifactsai/server-sdk/frame/imports`. To use that specifier directly in a browser, place this import map before the page's module scripts. Both names then resolve to the host's accessor.
 
 ```html
 <script type="importmap">
-{"imports":{"@open-artifact/server-sdk/frame/imports":"/_/openartifact:use"}}
+{"imports":{"@openartifactsai/server-sdk/frame/imports":"/_/openartifacts:use"}}
 </script>
 ```
 
-Check `ref.available` before using synchronous members such as `db.collection()`. The SDK types describe this host's page capabilities, including immutable database snapshots and the nullable sender identity in room events. Import `FramePageRuntime` from `@open-artifact/server-sdk/frame/page-api` as a type when passing the injected runtime to a page component.
+Check `ref.available` before using synchronous members such as `db.collection()`. The SDK types describe this host's page capabilities, including immutable database snapshots and the nullable sender identity in room events. Import `FramePageRuntime` from `@openartifactsai/server-sdk/frame/page-api` as a type when passing the injected runtime to a page component.

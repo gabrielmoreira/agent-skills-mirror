@@ -199,9 +199,8 @@ Connector-specific OAuth setup:
   --token-url <url> --client-id <id> --client-secret-from - [--scope "<a b>"]`,
   secret on stdin. Kortix fetches and refreshes the tokens.
 
-Pipedream exists only for rollback compatibility with already-declared
-connectors. Never add one. If the
-catalog and the web have nothing, stop, explain the gap, and ask the human.
+If the catalog and the web have nothing, stop, explain the gap, and ask the
+human.
 </adding-connectors>
 
 <policy-sets>

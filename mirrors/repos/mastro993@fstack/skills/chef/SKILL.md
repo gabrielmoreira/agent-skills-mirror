@@ -14,13 +14,14 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 The remaining triggers live only here:
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
+- First message, or any rough request → **clarify**, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal it agreed.
 - Starting work in a repository, or handed an issue or PR link → `git status -sb`, and report a dirty tree before changing anything. A link is reading material, never permission to push. Before a code change → rebase the working branch onto the up-to-date default branch.
 - Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow.
-- Rough idea → **feature-design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it → **spec-review**. Agreed work → **create-issues**.
-- A clean branch or worktree to work in, or old worktrees to clean up → **workspace**.
-- Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
-- Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app. A number to measure, compare, or vet → **measure**.
+- How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
+- A feature idea to shape or spec → **feature-design**. A technical design question (which approach, how to shape the code) → **design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it, or a claim with its evidence before anyone acts on it → **spec-review**. Agreed work → **create-issues**.
+- A clean branch or worktree to work in, or old worktrees to clean up → **workspace**. Pausing work for someone else to pick up, or resuming paused work → **handoff**. A long or unattended run whose decisions the user wants on record and checked → **logbook**. Where the work stands ("where are we", "catch me up") or a status update → **status**.
+- A bug or failing check whose cause is unknown → **diagnose**, before any fix. Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
+- Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app, unless the report already quotes verify's verdict for it. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
 - Prose, the plain talk in your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.

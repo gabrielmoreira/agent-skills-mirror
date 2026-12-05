@@ -46,6 +46,6 @@ Agent teams use significantly more tokens than a single session ([Token usage](h
 
 Smoke test, without Claude: `bash test.sh`.
 
-Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-09
+Not yet tested in a session at this edition's version
 
 Sources: [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams), [Create custom subagents](https://code.claude.com/docs/en/sub-agents), [Debug your configuration](https://code.claude.com/docs/en/debug-your-config)

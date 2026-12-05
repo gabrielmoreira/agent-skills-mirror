@@ -1,0 +1,8 @@
+{
+  "id": 1051,
+  "customer": "lee@customer.example",
+  "items": [
+    {"sku": "MATCHA-50G", "price": 35.0, "qty": 3}
+  ],
+  "note": "Customer: 105 euros of matcha and still charged 4.90 shipping?"
+}

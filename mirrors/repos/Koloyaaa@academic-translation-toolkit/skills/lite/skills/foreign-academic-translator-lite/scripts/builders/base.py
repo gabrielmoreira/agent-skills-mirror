@@ -31,6 +31,29 @@ def annotate_first_occurrences(text: str) -> str:
     return _SPAN_RE.sub(_replace, text)
 
 
+def _replace_source_markers_outside_code(markdown_text: str, replace) -> str:
+    """Keep fenced and indented code literal while styling standalone labels."""
+    result = []
+    fence_char = None
+    fence_length = 0
+    for line in markdown_text.splitlines(keepends=True):
+        if fence_char:
+            result.append(line)
+            if re.match(r"^ {0,3}" + re.escape(fence_char) + r"{" + str(fence_length) + r",}[ \t]*(?:\r?\n)?$", line):
+                fence_char = None
+            continue
+        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence_char = opening.group(1)[0]
+            fence_length = len(opening.group(1))
+            result.append(line)
+        elif line.startswith(("    ", "\t")):
+            result.append(line)
+        else:
+            result.append(_SOURCE_MARKER_MD_LINE_RE.sub(replace, line))
+    return "".join(result)
+
+
 def style_source_markers(markdown_text: str) -> str:
     """Render standalone source-page labels as centered HTML markers."""
     def replace(match: re.Match) -> str:
@@ -44,7 +67,7 @@ def style_source_markers(markdown_text: str) -> str:
             '</p>\n\n'
         )
 
-    return _SOURCE_MARKER_MD_LINE_RE.sub(replace, markdown_text)
+    return _replace_source_markers_outside_code(markdown_text, replace)
 
 
 # 公式占位符保护：markdown 转换前先把 LaTeX 公式替换为占位符 @@MATHn@@，

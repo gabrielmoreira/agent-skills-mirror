@@ -4,6 +4,19 @@
 Job Manager owns publication, job routing, execution and response framing. The
 [process boundary](../../plugin/framework/functions/README.md) owns protocol input.
 
+## Function access
+
+The Agent checks the access mask from the Function registration before invoking the handler.
+Set the `FunctionConfig` flag that describes the intended audience. When flags are combined,
+the strongest requirement applies.
+
+| Flag | Required permissions | Published mask |
+|---|---|---|
+| None | No Function-specific permissions | `0x0000` |
+| `RequireSameSpace` | Signed in and a member of the Agent's Space | `0x0003` |
+| `RequireCloud` | Same-Space membership and sensitive-data access | `0x0013` |
+| `RequireCommercial` | Same-Space membership, sensitive-data access, and a commercial Space | `0x0017` |
+
 ## Accepted selector forms
 
 `ParamOption.Aliases` and `ParamConfig.ValueSeparator` serialize optional discovery metadata for alternate input
@@ -117,8 +130,10 @@ storage, parsing or validation of extra inputs; the handler owns those semantics
 
 `ParseRawParams` reads the named inputs of a `RawMethodRequest`. A name takes its value from the first source that
 has it: `key:value` or `key=value` arguments, then the payload `selections` object, then top-level payload fields.
-A non-empty payload must be a JSON object. The returned `RawParams` provides:
+In an argument, the first `:` or `=` separates the key from the value. A non-empty payload must be a JSON object.
+The returned `RawParams` provides:
 
+- `Has(name)` reports whether the request supplied the name, including an explicit empty or null value.
 - `String(name)`: one string, or a one-element string array (a single selection); `""` when absent.
 - `TimeRange(now)`: `after` and `before` as Unix seconds, nil when absent. Values are integer seconds in years 1-9999.
   As in the [query API](../../../web/api/queries/README.md), `before <= 0` is relative to now and a negative `after`

@@ -2,7 +2,7 @@
 
 [中文](artifact-types.zh-CN.md)
 
-Open Artifact ships with **9 built-in artifact types**. Each type combines a plain on-disk storage format, a dedicated interactive web editor, comment anchoring, version history, export pipelines, and a self-contained skill (`artifact-types/<type>/SKILL.md`) that teaches any AI agent how to author and revise it. The exception is `page`: a free HTML page the agent writes whole, with no editor or exports of its own.
+Open Artifacts ships with **9 built-in artifact types**. Each type combines a plain on-disk storage format, a dedicated interactive web editor, comment anchoring, version history, export pipelines, and a self-contained skill (`artifact-types/<type>/SKILL.md`) that teaches any AI agent how to author and revise it. The exception is `page`: a free HTML page the agent writes whole, with no editor or exports of its own.
 
 ## All 9 built-in types at a glance
 
@@ -57,21 +57,21 @@ Both users and agents can use these rules to pick the right type quickly:
 - **Page last**: Choose **`page`** only when none of the above fits: a small interactive thing (a tool, a calculator, a mini game, an explainer page) the agent writes as one HTML page, with the runtime capabilities it declares.
 - **Design System first**: If you have brand guidelines, a product codebase, or recurring visual deliverables, build a **`design-system`** first—then **`design`**, **`slides`**, **`data`**, and **`motion`** can install and reuse its exact colors, typography, fonts, and components.
 
-> **For agents:** If the user does not specify a type word after `/open-artifact`, call `Artifact {action: "quickstart", intent: "<what they asked for>"}`. The daemon recommends the best installed type and returns `related` artifacts (such as existing `design-system` folders) you can reuse.
+> **For agents:** If the user does not specify a type word after `/open-artifacts`, call `Artifact {action: "quickstart", intent: "<what they asked for>"}`. The daemon recommends the best installed type and returns `related` artifacts (such as existing `design-system` folders) you can reuse.
 
 ## How artifact types store data (for agents & developers)
 
-Open Artifact uses three storage styles, plus the free page—knowing which style a type uses tells you immediately how agents read and write it:
+Open Artifacts uses three storage styles, plus the free page—knowing which style a type uses tells you immediately how agents read and write it:
 
 1. **Project files (`slides`, `design`, `design-system`)**
    - Content lives as human-readable files under `<root>/project/` (index JSON + HTML/CSS/Markdown/tokens).
    - Agents write files directly into `<root>/project/` with their normal file tools (or `Artifact {action: "publish", url, files}`), and validate with `Artifact {action: "call", url, name: "check"}`.
 2. **Live JSON document store (`whiteboard`, `data`, `motion`)**
-   - Content lives as small JSON documents under `<root>/db/<collection>/<id>.json`, synced in real time via `@open-artifact/live-store`.
-   - Agents read and write through `ArtifactData` (`get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`) under a host, or `open-artifact read-db` / `write-db` standalone.
+   - Content lives as small JSON documents under `<root>/db/<collection>/<id>.json`, synced in real time via `@openartifactsai/live-store`.
+   - Agents read and write through `ArtifactData` (`get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`) under a host, or `open-artifacts read-db` / `write-db` standalone.
 3. **Structured operational stores (`sheets`, `docs`)**
    - Content is maintained as structured revisions/operations (`sheet/edits.jsonl` for Sheets; block & character-ID trees in `doc/` for Docs).
-   - Agents never edit the JSON files by hand; instead they call type actions via `Artifact {action: "call", url, name: "read" | "update" | "batch" | ...}` (or standalone `open-artifact read` / `update` / `batch`).
+   - Agents never edit the JSON files by hand; instead they call type actions via `Artifact {action: "call", url, name: "read" | "update" | "batch" | ...}` (or standalone `open-artifacts read` / `update` / `batch`).
 
 4. **A free page (`page`)**
    - The folder itself: `<root>/index.html` is the page, written whole by the agent, with files beside it. It has no editor of its own; it keeps data through the runtime capabilities it declares (`db/`, `_blobs/`, `comments.json`).
@@ -99,7 +99,7 @@ from words, version summaries, and the descriptions of charts in an exported `.x
 opens the Shell's consent dialog, where you pick a source and allow the artifact (or its type, or every artifact);
 exporting an `.xlsx` with charts asks in that dialog too, without calling a model. Asks the editor makes in the
 background never open the dialog: they wait until the artifact is allowed. The Shell's AI badge counts the calls.
-A guest's editor does not ask, and neither does one on a site set to `OA_SAMPLE=off` or in an older Open Artifact. On
+A guest's editor does not ask, and neither does one on a site set to `OA_SAMPLE=off` or in an older Open Artifacts. On
 a site the editor uses the viewer's own key, added in the same dialog and kept in their browser
 ([Hosting](hosting.md#pages-and-editors-that-ask-a-model)).
 
@@ -109,22 +109,22 @@ An export you start in a page (a PowerPoint file, an image, a video, a Word file
 
 | Where the page is open | The file goes to |
 | --- | --- |
-| A browser on the computer that runs Open Artifact | That computer's Downloads folder. |
+| A browser on the computer that runs Open Artifacts | That computer's Downloads folder. |
 | An agent app's own view of the page | The same folder, and the app is told the path: such views often drop a download without a word. |
-| A browser on another device (Open Artifact on a server, reached through a forwarded port or a proxy) | That browser's own download, in the folder and by the rules the browser is set to. |
+| A browser on another device (Open Artifacts on a server, reached through a forwarded port or a proxy) | That browser's own download, in the folder and by the rules the browser is set to. |
 | A site, or a link someone shared with you | Your browser's own download. |
 
-Open Artifact tells another device by what is certain: the computer that runs it has no screen (Linux without a
+Open Artifacts tells another device by what is certain: the computer that runs it has no screen (Linux without a
 display), the browser runs on another operating system than that computer, or the page's address is not that
 computer's own (`127.0.0.1`, `localhost`). The same system on both ends of a tunnel shows none of these: start the
-daemon (or the agent app that starts it) with `OPEN_ARTIFACT_DOWNLOADS=browser` there, and every export is the
-browser's download. `OPEN_ARTIFACT_DOWNLOADS=folder` keeps every export in the computer's Downloads folder instead.
+daemon (or the agent app that starts it) with `OPEN_ARTIFACTS_DOWNLOADS=browser` there, and every export is the
+browser's download. `OPEN_ARTIFACTS_DOWNLOADS=folder` keeps every export in the computer's Downloads folder instead.
 An export an agent makes (`export`, a snapshot) is not a page's: it goes where the agent says.
 
 ## Cross-type workflows
 
 - **Design System → Design / Slides / Data / Motion**: Create a brand kit once (`design-system`), then tell your agent *"use our Acme design system"* when making a UI mockup, pitch deck, dashboard, or launch animation. The agent installs the system's tokens, fonts, and (for Design) live component bundles so the editor's color/type pickers reflect your brand.
-- **Your own types**: Because each type is a self-contained folder with `artifact-type.json`, you can make your own: `open-artifact types new <id>` (or **New type** in the home page's Types tab) writes one that works as is, `open-artifact types from <page artifact | saved page>` turns a page (or one saved from claude.ai) into one, and `open-artifact types check` says what is wrong. A project's types are limited (like an installed type's) until you trust the project; you can turn any type off. `open-artifact types publish <id>` puts a type of your own on a Node site, so artifacts of it publish there. See [Making your own artifact types](custom-types.md). Agents discover everything available via `Artifact {action: "list", scope: "types"}`.
+- **Your own types**: Because each type is a self-contained folder with `artifact-type.json`, you can make your own: `open-artifacts types new <id>` (or **New type** in the home page's Types tab) writes one that works as is, `open-artifacts types from <page artifact | saved page>` turns a page (or one saved from claude.ai) into one, and `open-artifacts types check` says what is wrong. A project's types are limited (like an installed type's) until you trust the project; you can turn any type off. `open-artifacts types publish <id>` puts a type of your own on a Node site, so artifacts of it publish there. See [Making your own artifact types](custom-types.md). Agents discover everything available via `Artifact {action: "list", scope: "types"}`.
 
 ## Detailed guides by type
 

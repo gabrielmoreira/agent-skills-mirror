@@ -1,14 +1,13 @@
 # Models, effort and cost
 
-<sub>Topic · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Topic · Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Which model and effort level a task needs, and what a session costs.
 
 ## Lessons
 
-- Beginner: [Install, sign in and look around](../beginner/01-install-and-look-around.md)
-- Intermediate: [Pick the model and effort](../intermediate/03-model-and-effort.md)
-- Intermediate Electives: [The status line](../intermediate/electives/status-line.md), [Fast mode](../intermediate/electives/fast-mode.md)
+- Intermediate: [Bring in a second reviewer](../../courses/real-world/docs/intermediate/04-bring-in-a-second-reviewer.md)
+- Intermediate lab: [Model and effort, one variable at a time](../../courses/real-world/docs/intermediate/lab-model-and-effort.md)
 
 ## Reference
 

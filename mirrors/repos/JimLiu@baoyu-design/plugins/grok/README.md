@@ -1,27 +1,27 @@
-# Open Artifact for Grok Build
+# Open Artifacts for Grok Build
 
 For xAI's Grok Build (the `grok` command line and its terminal UI). Slide decks, design canvases, whiteboards,
 spreadsheets, data dashboards, docs, animated films and design systems as folders of files that open in one local page
-where you view, edit and comment: `/open-artifact slides …`, `design …`, `whiteboard …`, `sheets …`, `data …`,
+where you view, edit and comment: `/open-artifacts slides …`, `design …`, `whiteboard …`, `sheets …`, `data …`,
 `docs …`, `motion …` or `page …`. Needs Node.js 22.18+.
 
 ## Install
 
-Install it from the [prebuilt Grok plugin repository](https://github.com/JimLiu/open-artifact-grok):
+Install it from the [prebuilt Grok plugin repository](https://github.com/openartifactsai/open-artifacts-grok):
 
 ```bash
-grok plugin install JimLiu/open-artifact-grok --trust
+grok plugin install openartifactsai/open-artifacts-grok --trust
 ```
 
-Without network access to GitHub, download `open-artifact-plugins.zip` from
-[GitHub Releases](https://github.com/JimLiu/open-artifact/releases), extract it, and install the `grok/` folder:
+Without network access to GitHub, download `open-artifacts-plugins.zip` from
+[GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases), extract it, and install the `grok/` folder:
 
 ```bash
-grok plugin install "/path/to/open-artifact-plugins/grok" --trust
+grok plugin install "/path/to/open-artifacts-plugins/grok" --trust
 ```
 
 `--trust` lets the plugin's hooks and MCP server run; without it Grok asks first. Start a new `grok` session to load
-it. `grok inspect` lists the `open-artifact` skill, its three hooks and its MCP server.
+it. `grok inspect` lists the `open-artifacts` skill, its three hooks and its MCP server.
 
 If Grok already loads the Claude Code plugin of the same name (Grok reads Claude Code's plugins too), this one takes
 its place in Grok: it names the `grok` harness, so sessions show as Grok Build and comments are sent the way Grok reads
@@ -30,18 +30,28 @@ them.
 ## Upgrade
 
 ```bash
-grok plugin update open-artifact
+grok plugin update open-artifacts
 ```
 
 or run the install command again. Start a new session afterwards.
+
+## Switching from `open-artifact`
+
+Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
+itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)).
+To switch, remove the old plugin, then install `open-artifacts` as in [Install](#install):
+
+```bash
+grok plugin uninstall open-artifact
+```
 
 ## Where artifacts go
 
 New artifacts go in the folder Grok works in: `artifacts/<slug>`. In a Git checkout the daemon adds
 `artifacts/.gitignore` when it makes that folder, so they stay out of `git status` (delete the file to track them).
 
-`open-artifact config set artifactsLocation home` keeps them under your own Open Artifact folder instead
-(`~/OpenArtifact/<project>/<slug>`). Whether Grok lets its agent write there without asking was not measured; when it
+`open-artifacts config set artifactsLocation home` keeps them under your own Open Artifacts folder instead
+(`~/OpenArtifacts/<project>/<slug>`). Whether Grok lets its agent write there without asking was not measured; when it
 does not, the agent sends the files through the daemon. See [Settings](../../docs/settings.md).
 
 ## What it adds
@@ -49,13 +59,13 @@ does not, the agent sends the files through the daemon. See [Settings](../../doc
 - `.grok-plugin/plugin.json`: the manifest;
 - `.mcp.json`: the `Artifact`, `ArtifactData`, `ArtifactComments` and `ShowArtifact` tools (stdio, through the local
   daemon);
-- `skills/open-artifact/`: the skill, carrying the daemon;
+- `skills/open-artifacts/`: the skill, carrying the daemon;
 - `hooks/hooks.json`: `SessionStart`, `PostToolUse` and `Stop`.
 
-Grok looks for skills in nested folders too, so besides `open-artifact` it lists each type's own skill that the
-plugin carries (`slides`, `docs`, `whiteboard`, … from `skills/open-artifact/vendor/artifact-types/`; a name another
-skill holds shows as `open-artifact:<name>`). Each of them makes and changes its type through the same tools, so
-either way in works; `/open-artifact <type> …` stays the one to type. A plugin's manifest cannot narrow this: a path
+Grok looks for skills in nested folders too, so besides `open-artifacts` it lists each type's own skill that the
+plugin carries (`slides`, `docs`, `whiteboard`, … from `skills/open-artifacts/vendor/artifact-types/`; a name another
+skill holds shows as `open-artifacts:<name>`). Each of them makes and changes its type through the same tools, so
+either way in works; `/open-artifacts <type> …` stays the one to type. A plugin's manifest cannot narrow this: a path
 to the one `SKILL.md` loads no skill at all.
 
 ## Opening artifacts
@@ -66,9 +76,9 @@ Grok Build has no page view of its own, so an artifact opens in your computer's 
 ## Publish to a server
 
 Grok starts an MCP server with only the variables its `.mcp.json` names, so the plugin passes on
-`OPEN_ARTIFACT_REMOTE`, `OPEN_ARTIFACT_REMOTE_NAME`, `OPEN_ARTIFACT_REMOTE_TOKEN`, `OPEN_ARTIFACT_PUBLISH` and
-`OPEN_ARTIFACT_REMOTE_INSECURE_HTTP` from the environment `grok` starts in. `~/.agents/open-artifact/preset.json` works
-however Grok was started, and `open-artifact remote add <name> <https://host>` links a server yourself. See
+`OPEN_ARTIFACTS_REMOTE`, `OPEN_ARTIFACTS_REMOTE_NAME`, `OPEN_ARTIFACTS_REMOTE_TOKEN`, `OPEN_ARTIFACTS_PUBLISH` and
+`OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP` from the environment `grok` starts in. `~/.agents/open-artifacts/preset.json` works
+however Grok was started, and `open-artifacts remote add <name> <https://host>` links a server yourself. See
 [the plugins README](../README.md#use-a-server-instead-of-this-computer).
 
 ## Send to agent

@@ -1,4 +1,4 @@
-# Open Artifact 文档中心
+# Open Artifacts 文档中心
 
 [English](README.md)
 
@@ -8,10 +8,11 @@
 
 | 文档 | 什么时候看 |
 | --- | --- |
-| [什么是 Open Artifact？](overview.zh-CN.md) | 想快速了解 Open Artifact 是什么、有什么核心优势、本地 daemon/Shell/Agent 如何闭环协作，以及如何上手。 |
+| [什么是 Open Artifacts？](overview.zh-CN.md) | 想快速了解 Open Artifacts 是什么、有什么核心优势、本地 daemon/Shell/Agent 如何闭环协作，以及如何上手。 |
 | [Artifact 类型总览](artifact-types.zh-CN.md) | 想对比全部 9 种内置 Artifact 类型、判断某个需求该选哪种类型，或了解各种存储模型。 |
 | [Agent 使用指南](agent-guide.zh-CN.md) | 你是 AI Agent（或正在为 Agent 配置工作流），需要快速掌握 MCP 工具、CLI 回退、创建流程、评论处理与安全规则。 |
-| [设置，以及作品存在哪里](settings.zh-CN.md) | 想知道新作品的文件夹放在哪（你的 Open Artifact 文件夹还是项目里），想为全部作品、某个项目或某一个作品选位置，或者想查看和修改 Open Artifact 的设置（`open-artifact config`），包括页面调用模型和连接器时用到的模型来源、许可和用量文件。 |
+| [设置，以及作品存在哪里](settings.zh-CN.md) | 想知道新作品的文件夹放在哪（你的 Open Artifacts 文件夹还是项目里），想为全部作品、某个项目或某一个作品选位置，或者想查看和修改 Open Artifacts 的设置（`open-artifacts config`），包括页面调用模型和连接器时用到的模型来源、许可和用量文件。 |
+| [把作品分享到网上](sharing.zh-CN.md) | 想给一个作品一个任何人都能打开的只读链接：登录分享服务、分享、更新、停止（`open-artifacts account`、`open-artifacts share`）。 |
 | [自己做作品类型](custom-types.zh-CN.md) | 想把反复要做的一种页面做成自己的类型：新建、检查、试用，把页面变成类型，停用类型，信任项目里的类型。 |
 
 ## 各 Artifact 类型详细指南
@@ -45,13 +46,13 @@
 
 每篇部署指南同时写给人和替人操作的 Agent：步骤均有编号，给出确切命令、预期输出、检查方法和排错提示，并在开头列出 Agent 必须先问人、不能自行猜测的问题。
 
-## 把 Open Artifact 接入 Agent 产品
+## 把 Open Artifacts 接入 Agent 产品
 
 写给发布 Agent 应用（桌面应用、IDE 扩展、命令行 Agent、带本地助手的网页应用）的工程师：让应用里的 Agent 能做作品，作品页面显示在应用里，人在页面上写的评论能回到 Agent：
 
 | 指南 | 什么时候看 |
 | --- | --- |
-| [接入 Open Artifact](integrating.zh-CN.md) | 从这里开始：从一个 skill 文件到在你的界面里显示页面的各个层级，附示例代码和上线前检查清单。 |
+| [接入 Open Artifacts](integrating.zh-CN.md) | 从这里开始：从一个 skill 文件到在你的界面里显示页面的各个层级，附示例代码和上线前检查清单。 |
 | [Agent 工具](integrating/tools.zh-CN.md) | 调用方、用于审批提示的操作类别、哪些数据会离开电脑、会话权限、归属。 |
 | [唤醒](integrating/wake.zh-CN.md) | 评论和页面请求怎么到达正确的会话；所有者与协作者的区别。 |
 | [在你的界面里显示页面](integrating/embedding.zh-CN.md) | 框架与顶层视图、允许的源、Shell 的请求、缩略图。 |
@@ -62,6 +63,7 @@
 | [把你的应用的连接器借给页面](integrating/connectors.zh-CN.md) | 页面以 `host:<名字>` 调用你的应用的 MCP 服务器：`mcp.listTools` 和 `mcp.callTool`（特性 `mcp.proxy`）。 |
 | [安全](integrating/security.zh-CN.md)、[测试](integrating/testing.zh-CN.md)、[已知限制](integrating/limits.zh-CN.md) | 信任边界、假 daemon 与 `doctor`、目前还不能用的部分。 |
 | [Harness API](spec/harness-api.zh-CN.md)、[Embed](spec/embed.zh-CN.md)、[Profile](spec/profile.zh-CN.md) 参考 | 每个方法、消息和字段。 |
+| [分享到网上：路由和服务](spec/share-service.zh-CN.md) | Shell 驱动的 daemon `webshare.*` 路由和事件，以及 daemon 调用的分享服务 API。 |
 
 可运行的代码：[examples/](../examples/README.md)。
 

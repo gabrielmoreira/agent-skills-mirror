@@ -19,7 +19,7 @@ which data type it produces, or how the closest existing collectors in its domai
 | `freebsd.plugin` / `macos.plugin` | C | platform-specific | `src/collectors/{freebsd,macos}.plugin/` | OS analogs of `proc.plugin` |
 | `statsd.plugin` (internal) | C | All | `src/collectors/statsd.plugin/` | StatsD ingestion + synthetic_charts |
 | `log2journal` | C | Linux | `src/collectors/log2journal/` | Parse application logs into the systemd journal |
-| Niche C plugins | C | various | `src/collectors/<name>.plugin/` | freeipmi, nfacct, tc, xenstat, debugfs, diskspace, slabinfo, idlejitter, timex, cups, ioping, perf |
+| Niche C plugins | C | various | `src/collectors/<name>.plugin/` | freeipmi, nfacct, tc, xenstat, debugfs, diskspace, slabinfo, idlejitter, timex, cups, perf |
 | `go.d.plugin` | Go (no CGO) | All | `src/go/plugin/go.d/` | Application integrations |
 | `ibm.d.plugin` | Go + CGO | Linux, IBM i | `src/go/plugin/ibm.d/modules/` | IBM workloads (DB2, IBM i / AS-400, IBM MQ, WebSphere) |
 | `scripts.d.plugin` | Go (no CGO) | All | `src/go/plugin/scripts.d/` | Nagios-compatible check scripts (`nagios` module) |
@@ -231,7 +231,7 @@ don't open private sockets, don't poll log files.
 Both client and server roles exist in C, Go, and Rust:
 
 - C: `src/libnetdata/netipc/`
-- Go: `src/go/pkg/netipc/`
+- Go: module `github.com/netdata/plugin-ipc/src/go`, packages under `pkg/netipc/` (a module dependency, not vendored)
 - Rust: `src/crates/netipc/`
 
 `cgroups.plugin` (`src/collectors/cgroups.plugin/cgroup-netipc.c`) is a real example of a netipc server offering cgroup
@@ -250,7 +250,10 @@ DB collectors often pair metrics (uptime, connections, query rates, replication 
   `collect_process_list.go`.
 - **PostgreSQL** (`src/go/plugin/go.d/collector/postgres/`) — metrics + `pgfunc/top_queries.go` +
   `pgfunc/running_queries.go` behind `pgfunc.Deps`, on their own connection pool (the metrics connection when the
-  server refuses a second one).
+  server refuses a second one). `pgfunc/query_plan_session.go` is the reference for EXPLAIN of statement text from a
+  statistics view. It runs on a connection of its own per request, in a read-only transaction with statement and
+  lock timeouts. A lexical gate admits read statements only. The server also enforces a single statement through
+  the extended protocol, because the simple protocol runs every statement in the text.
 - MongoDB / Redis are metrics-only today, but the same Function pattern fits if the use case demands it.
 
 Before adding a query Function, decide whether it is in scope for the current

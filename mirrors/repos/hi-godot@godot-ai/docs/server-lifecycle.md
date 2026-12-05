@@ -207,8 +207,12 @@ or eliminate concurrent-launch races. An unanswered port with no record can
 still leave startup blocked when that deadline expires.
 
 1. Read the private per-port capability record.
-2. Probe `/godot-ai/status` with its HTTP bearer and enforce the 8 KiB response
-   bound.
+2. Probe `/godot-ai/status` with a proof of the record's HTTP capability over
+   a fresh challenge, never the bearer itself, and enforce the 8 KiB response
+   bound. Believe the reply only with the server's proof over the same
+   challenge and body. A server from 4.4.2 or earlier cannot answer the
+   proof; the bearer follows only when the operating system shows the
+   listener is the current user's own process (see the status route below).
 3. If the authenticated endpoint has the expected version and WS port, adopt
    its transport authority. Adoption deliberately carries no process grant.
 4. If the HTTP port is free, check the WebSocket port too: the server binds
@@ -272,7 +276,29 @@ the file, and it grants no transport or replacement authority
 The Python server owns the private record and a per-port launch claim. A
 launch that cannot take the claim waits ten seconds for the incumbent, then
 fails; the failed lifespan ends the process by itself, and its startup report
-carries the cause. HTTP, status, and lease routes require the HTTP bearer. The
+carries the cause. HTTP and lease routes require the HTTP bearer. The status
+route accepts the bearer too, but neither the editor nor the attach bridge
+sends it there to a listener it has not identified: a status probe is the
+first request to a port, before the listener is known to be a godot-ai
+server, so the bearer would go to whoever holds the port (#1339). The probe sends a random challenge and an HMAC over
+it, keyed by the record's HTTP capability, and believes a reply only when it
+carries the server's HMAC over the same challenge and the exact response
+body. That proof is accepted on `GET /godot-ai/status` and nowhere else, so a
+listener that captures one can at most read the real server's status
+document. A godot-ai server from before the proof (4.4.2 or earlier) refuses
+the scheme and can only be verified with the bearer. The editor sends it
+only after the operating system shows that the listener on the port is the
+current user's own process: every listening socket's owner in
+`/proc/net/tcp` on Linux, the owner SID of every listening PID on Windows,
+and on macOS an `lsof` listener of the current user on exactly
+`127.0.0.1:<port>`. Such a process can already read the capability record,
+so the bearer tells it nothing new. This is what lets an update replace the
+old server that an attached AI client keeps alive across it. When ownership
+cannot be shown, the editor blocks with a message naming an older server
+and does not adopt or replace it. The ownership check and the request are
+not atomic: a bearer sent after the listener changed belongs to the
+instance that just left the port. The attach bridge has no such check and
+exits with `BACKEND_UNVERIFIABLE`. The
 editor WebSocket stays on IPv4 loopback and uses a transcript-bound
 challenge/response before the editor reveals project metadata. There is no
 legacy v3 protocol fallback, tokenless retry, or bare URL fallback in v4. One

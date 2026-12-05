@@ -323,8 +323,8 @@ OpenGame 在 [`templates/games/`](templates/games/) 中内置了 **25 款开箱�
 
 | 环节 | 当前已支持 | 路线图（推进中） |
 | --- | --- | --- |
-| **本地游玩与模板库** | 一键发布到本地 OpenGame Studio 游戏市场（`openmotion_game_publish`），支持游玩计数、收藏与一键 Remix | **TOP 100 赚钱小游戏模板专栏**，覆盖高变现玩法壳子，拿来即可复刻换皮 |
-| **一键公网分享链接** | 登录后通过 OpenDesign Cloud（`openmotion_assets_use action="web_publish"`）自动重写本地素材路径、压缩资源并生成可分享的在线游玩 URL | 自定义域名与可嵌入试玩卡片 |
+| **本地游玩与模板库** | 一键发布到本地 OpenGame Studio 游戏市场（`opendesign_publish target="local_market"`），支持游玩计数、收藏与一键 Remix | **TOP 100 赚钱小游戏模板专栏**，覆盖高变现玩法壳子，拿来即可复刻换皮 |
+| **一键公网分享链接** | 登录后通过 OpenDesign Cloud（`opendesign_publish target="cloud_web"`）自动重写本地素材路径、压缩资源并生成可分享的在线游玩 URL | 自定义域名与可嵌入试玩卡片 |
 | **移动端试玩广告（9 大网络）** | 内置 **9:16 Playable Ad 模式**（`playableAd: true`），上架面板直接铺开 **9 个试玩广告网络卡片**（**MRAID**、**AppLovin**、**Google Ads**、**Unity**、**Meta**、**TikTok / Pangle**、**Mintegral**、**Moloco**、**Liftoff**）：点选网络并填商店链接即可导出合规单文件 HTML / Zip 包，自动匹配各网络 CTA 钩子与包体校验，并附 8 家主流广告网络后台直达链接（MRAID 通用规范可直接用于对应网络后台） | 多网络一键批量导出与自动素材 A/B 变体 |
 | **TapTap（官方 CLI Agent 上架）** | 在上架面板点 **TapTap** 卡片，由 Agent 接手调用官方 **`@taptap/cli`**（[指南](skills/openmotion-game/references/taptap-h5-publish.md)）：缺 CLI 自动安装 → 发登录链接由用户本人授权 → 创建游戏 → 自动打 H5 包并预检（超过 64 MiB 自动暂停提醒压缩素材）→ 上传并绑定主包 → 自动生成并写入 512×512 图标、1920×1080 宣传图与商店资料 → 由 Agent 用一次无头试玩按游戏方向自动截取 3 张实机截图（横屏 `1280×720` / 竖屏 `720×1280`），并提议用用户自己的 Agent 或 OpenDesign 生图做成带卖点文案的商店截图和 16:9 宣传图。签协议、填资质与最终提审仍由用户本人确认 | 更完整的提审预检 |
 | **游戏平台与小游戏（8 大平台）** | 统一上架面板覆盖 **8 个游戏平台**——**微信小游戏**（3 步上架向导，支持扫码预览与上传）、**TapTap**（H5 自动打包 + 官方 CLI Agent 上架）、**小红书**、**抖音互动空间**与 **itch.io** 支持面板自动打包与预检；**抖音小游戏**与 **QQ 小游戏** 提供分步 DevTools / 后台手动上传引导；**Telegram** 通过发布 OpenDesign 在线链接并在 BotFather 绑定机器人接入；同时配套自动录制的实机 MP4 预告片 | 补齐抖音小游戏、QQ 小游戏等平台的自动打包与更深度 Agent 上架，以及 Poki / CrazyGames 等海外 Web 门户 |
@@ -388,7 +388,7 @@ OpenGame 在 [`templates/games/`](templates/games/) 中内置了 **25 款开箱�
 }
 ```
 
-> 请将 `MOTION_DATA_DIR` 指向仓库目录之外的绝对路径，确保你的游戏工程、生成素材和 API 密钥与仓库更新完全隔离。若在源码部署下使用统一 15 工具的 OpenDesign Kernel v2（`opendesign_*`，安装包 `openmotion setup` 已默认启用），可在 `env` 中增加 `"OPENDESIGN_MCP_KERNEL": "v2"` 并安装 `--skill opendesign`。完整接入细节见 [部署与配置指南](docs/opengame-setup.md) · [系统架构说明](docs/opengame-architecture.md)。
+> 请将 `MOTION_DATA_DIR` 指向仓库目录之外的绝对路径，确保你的游戏工程、生成素材和 API 密钥与仓库更新完全隔离。源码部署现已默认启用统一 15 工具的 **OpenDesign Kernel v2**（`opendesign_*`，与 `/mcp` 和 `openmotion setup` 保持一致），同时服务端保留旧版 `openmotion_*` 兼容；仅当旧客户端明确需要旧工具列表时再在 `env` 中设置 `"OPENDESIGN_MCP_KERNEL": "legacy"`。完整接入细节见 [部署与配置指南](docs/opengame-setup.md) · [系统架构说明](docs/opengame-architecture.md)。
 
 ### 12 个游戏专用 MCP 工具
 

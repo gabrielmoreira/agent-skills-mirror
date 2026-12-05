@@ -23,8 +23,8 @@
 
 ### 创建幻灯片
 ```text
-/open-artifact slides 为我们的开发者工具做一个 6 页投资人推介 PPT
-/open-artifact slides 用 Acme 设计系统做一份 10 页的 Q3 研发复盘（4:3 比例）
+/open-artifacts slides 为我们的开发者工具做一个 6 页投资人推介 PPT
+/open-artifacts slides 用 Acme 设计系统做一份 10 页的 Q3 研发复盘（4:3 比例）
 ```
 
 也可以不用 Agent 直接开始：在主页点 **新建作品**（英文界面是 **New artifact**），选 **Slides**，起个名字，就会打开一份还没有幻灯片的演示文稿编辑器；点舞台中间的 **Add slide**，选一种版式（空白、标题、章节、要点等），加上第一页，再自己动手改。点 **Send to agent** 发出的内容会先等着，直到有会话接手这份演示文稿。
@@ -43,7 +43,7 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`slides`（`type_url: "open-artifact://type/slides"`）
+- **类型 ID**：`slides`（`type_url: "open-artifacts://type/slides"`）
 - **存储结构**：项目文件位于 `<root>/project/`：
   - `project/deck.json` — 索引文件（`v: 5`、`createdOnFiles`、`lists: "css"`、`format: {v: 1, shared: ["project/deck.css"]}`、`title`、`order`、`cover`、`sections`、`faces`、可选 `size: "4:3"`、`designSystems`）。
   - `project/deck.css` — 全局 CSS 变量和复用布局样式（禁用 `@import`）。
@@ -59,11 +59,11 @@
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/slides/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/slides", title, open: "after_first_write"}` | `open-artifact open <root> --type slides --title "<标题>" --json` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/slides", title, open: "after_first_write"}` | `open-artifacts open <root> --type slides --title "<标题>" --json` |
 | 写入内容 | 用文件工具写入 `<root>/project/deck.json`、`deck.css` 和 `slides/*.html`（或带 `if_match` 调用 `Artifact publish`） | 直接写入 `<root>/project/` |
-| 上传图片/字体 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifact upload <root> <file>...` |
-| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| 查看选中项 | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| 上传图片/字体 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>...` |
+| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| 查看选中项 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Agent 关键规则
 1. 选色和选字体前先检查是否存在可复用的 `design-system`；若安装，需把 `tokens.json` 与用到的字体/素材复制到 `project/ds/<folder>/` 并在 `project/deck.css` 中声明变量。

@@ -79,10 +79,10 @@ Mirror of `brycewang-stanford/Auto-Empirical-Research-Skills` — 26 default pat
 - `README-ja.md`
 - `README-ko.md`
 - `docs/TRUST.md`
+- `docs/SKILL_AUDIT.md`
 - `INSTALL.md`
 - `README-zh-CN.md`
 - `docs/INSTALL.md`
-- `docs/SKILL_AUDIT.md`
 - `docs/CHOOSING_A_SKILL.md`
 - `docs/GETTING_STARTED.md`
 - `docs/GOLDEN_WORKFLOWS.md`

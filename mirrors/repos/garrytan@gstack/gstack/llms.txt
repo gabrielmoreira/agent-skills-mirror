@@ -18,8 +18,9 @@ Conventions:
 - [/canary](canary/SKILL.md): Post-deploy canary monitoring.
 - [/captain](captain/SKILL.md): Control a crew of coding agents (/crew): lanes send READY; controller merges trains, keeps the digest, and fixes flakes.
 - [/careful](careful/SKILL.md): Safety guardrails for destructive commands.
+- [/ci-audit](ci-audit/SKILL.md): Audit GitHub Actions workflows, runner spend, cache reuse, concurrency, and VM defaults.
 - [/codex](codex/SKILL.md): OpenAI Codex CLI wrapper — three modes.
-- [/context-restore](context-restore/SKILL.md): Restore working context saved earlier by /context-save.
+- [/context-restore](context-restore/SKILL.md): Restore working context from /context-save.
 - [/context-save](context-save/SKILL.md): Save working context.
 - [/design-consultation](design-consultation/SKILL.md): Design consultation: researches your space, proposes a complete design system, and previews fonts and colors.
 - [/design-html](design-html/SKILL.md): Design finalization: generates production-quality Pretext-native HTML/CSS.
@@ -70,7 +71,7 @@ Conventions:
 - [/spec](spec/SKILL.md): Turn vague intent into a precise, executable spec in five phases.
 - [/sync-gbrain](sync-gbrain/SKILL.md): Keep gbrain current with this repo and refresh agent search guidance in CLAUDE.md and AGENTS.md.
 - [/test-audit](test-audit/SKILL.md): Find low-value or duplicate tests and the test-only code they keep alive.
-- [/ubicloud](ubicloud/SKILL.md): Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM with reaper and watchdog.
+- [/ubicloud](ubicloud/SKILL.md): Run a suite, build or eval on an ephemeral 4-vCPU Ubicloud VM with reaper and watchdog.
 - [/unfreeze](unfreeze/SKILL.md): Clear the freeze boundary set by /freeze, allowing edits to all directories again.
 - [/write-skill](write-skill/SKILL.md): Write or slim an agent skill without bloat: edit ladder, levels, drift and size checks, full diets.
 

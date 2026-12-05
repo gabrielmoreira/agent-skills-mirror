@@ -358,6 +358,19 @@ write.**
   a sandbox HOME.
 - Seen 1× (2026-10-11).
 
+**A workaround pasted into a second test goes into a helper instead.**
+- WebKit's "… due to access control checks." page error is filtered
+  in each GUI test on its own: by 12-05, 50 files had their own copy of
+  the one-line filter. 54bb3bce63 and bd149d5ea7 (12-05) added two
+  more, one with a regex of its own. Each of the 1980 other files that
+  collect page errors goes red the first time its page has such a read
+  under load. Five tests have an open issue each (#8841, #9036, #9020,
+  #8739, #2572), and none of them is about the cause (#9046).
+- Before pasting a filter, a wait or a retry into a test, grep for how
+  many tests already have it. From the second copy on, put it where
+  every test passes through, or fix what makes it necessary.
+- Seen 1× (2026-12-05).
+
 **A sibling the body names and leaves alone gets an issue in the same
 commit.**
 - d4a1b9baa (#2634) ended a think block at the first `</think>` no
@@ -420,6 +433,22 @@ could match the same key.**
   email share it, so removing one deleted auth.json for both (c13f3bfb). The
   sign-out rule was then rewritten again (4c35c1b8).
 - Seen 1× (2026-10-05).
+
+**A change to what a saved hash or cache key is made of moves it for
+every user on upgrade.** Before changing a hash's input, or a file a key
+is made from, find what was saved under the old key and say what the
+next start does with it.
+- e8e3a3eb2 (11-27, v0.1.4970) touched usage.go, one of the files
+  requests-v1.bin's key hashes (rowSource), for a small speed-up. Every
+  upgrader rebuilt every session's call shards. 3b7a657e7 put usage.go
+  back byte for byte.
+- a95847ccb (12-04, ManTouMT) made hashes() treat an empty Env as none.
+  Collect has written Env as [] since 11-12, so every library hash a
+  sync saved holds it. On upgrade each library without variables would
+  have counted as changed on both sides, and "the newer stays" can drop
+  the other computer's real change. a64e4164c took it back and pinned
+  the hash to what Collect writes (TestLibraryEnvNotUnset).
+- Seen 2× (2026-11-27, 2026-12-04).
 
 **When you hand users a writable copy, test "user edits it, then sync".**
 - 3c7ceb68's "Give skills as Copies" undid the user's own edits on the next
@@ -807,14 +836,6 @@ browser API is tried in the real Linux app too.
   (f5dd4d604, a reporter on X).
 - Seen 1× (2026-10-12).
 
-**A path that differs by OS is tested with each OS's value.**
-- ee7a9b24a (10-11) read Grok App's folder from $XDG_DATA_HOME on Linux.
-  The test sandbox set HOME, XDG_CONFIG_HOME and XDG_CACHE_HOME but not
-  XDG_DATA_HOME, so the drift test was red on ubuntu CI (f38f65030). Force
-  the OS switch in a test, and give the sandbox every variable the code
-  reads.
-- Seen 1× (2026-10-11).
-
 **Two paths are compared with links followed on both sides.**
 - 3bb9575dc followed the rtk path's links and compared it with a winget
   record read as written. macOS's /var is a link to /private/var, so
@@ -1099,6 +1120,51 @@ every route and field, not only its own tests.**
 - Run the whole internal/cli and internal/gui packages for a new route
   or field; `grep -n` the parity map for the route before pushing.
 - Seen 2× (2026-11-11, 2026-11-12).
+
+**A test that bounds a process-wide counter takes the least of several
+rounds.** runtime.MemStats' TotalAlloc and Mallocs count every
+goroutine, another test's still at work included.
+- #8886 (12-02): kept model counts went red on ubuntu CI at 238800
+  bytes from os.Environ() sized by earlier tests' Setenv.
+- #7032 (12-04): one poll's 4.16 MB against a 3.55 MB bound on macOS
+  CI, red on main. 8c00b130f5 grows the session before each of five
+  polls and bounds the least; broken by hand, the least is 7.66 MB.
+- Seen 2× (2026-12-02, 2026-12-04).
+
+**What saves a file writes where it read it, not where a path names
+it at the end.**
+- #8960 (12-04): library.save() named library.json again at the write.
+  A sync or read that outlived a hub-on test saved that library over
+  the next test's, and TestWSLOwnFolderTargets found the hub on in its
+  own library on ubuntu CI. dc8b5fdcac keeps the file it was read
+  from; its test moves XDG_CONFIG_HOME between the load and the save.
+- When a red shows state the test never set, look for a load, slow
+  work, then a save that names its file again.
+- Seen 1× (2026-12-04).
+
+**A test that plays two processes runs the second as another process.**
+A `t.Setenv` meant for "another shell" is read by every goroutine of
+the one it runs in, a gateway it serves included.
+- #8967 (12-04): TestServingWritesDownWhereItListens served with
+  MAGPIE_ADDR pinned, then cleared it to ask what another shell is
+  told. The gateway's follow loop read the cleared variable, moved to
+  settings' 3425 and the note with it; red on ubuntu race CI, and on a
+  machine with 3425 free it took the real gateway's port. 3ac8a88781
+  starts the test binary again for the other shell; forcing the loop's
+  look after the old Setenv reproduces CI's failure.
+- Seen 1× (2026-12-04).
+
+**A new lookup of what this computer has installed is stubbed in every
+test that reaches it, not only the new feature's own.**
+- #8984 (12-04): 01e418f1ba and ddc68ac2ea had Air say "OpenCode isn't
+  installed here" from a PATH and IDE-folder lookup. Air's own tests
+  stubbed it; the every-agent drift and port tests didn't, so they
+  passed on the machine the change was run on, which has OpenCode, and
+  were red on mote's full run and on ubuntu CI. 733a49553b gives them a
+  sandboxed OpenCode.
+- Grep the tests that walk All() when an agent gains a lookup, and run
+  them where the binary isn't (mote has no opencode).
+- Seen 1× (2026-12-04).
 
 ## Red tests and releases
 
@@ -1389,6 +1455,13 @@ names every file and owns none.
   tick it off there.
 - Seen 1× (2026-12-01).
 
+**A run left for after the push is a run nobody reads** is part of "A
+record is written once its run has ended" in the code standards since
+12-05: seen 12-02, 12-04 and 12-05, under a rule already moved on 11-18.
+Before pushing a layout change, run the GUI files that draw what it
+moves at every width they test, not the files named for the feature. See
+[Moved to the code standards](#moved-to-the-code-standards).
+
 ## Merging and closing
 
 **A patch on any issue is a pull request in all but name, and is
@@ -1524,7 +1597,14 @@ files fail at base" passes any change while main carries that many.
   of the open ones, or fixes the file it touched. Measure a change by
   the reds it adds, test by test. A matching file count at base is not
   that measure.
-- Seen 1× (2026-11-16).
+- 12-04: f67b6f6e7b (local HTTPS trust) changed Settings' Network
+  part and named 18 GUI files red "the same way at origin/main", two
+  of them Settings files (settings-groups #8861, settings-search
+  #7605), and took none of them. It fixed the one red it added
+  (panel-shortcut), and said so. That day 591 "gui tests" issues were
+  open, none assigned: 85 opened since 12-01, 33 closed. The pile grows
+  by about 17 a day.
+- Seen 2× (2026-11-16, 2026-12-04).
 
 **Keep the issue open until the reporter's case works. Reopen when they say
 it doesn't.**
@@ -1628,6 +1708,14 @@ standards since 10-18, widened to a worktree and its logs. See
 
 ## Moved to the code standards
 
+- **A path or rule that differs by OS is tested on each OS** (10-11,
+  12-04, 12-05). On 12-05 32a6edd7ae's TestCindyOffReadsNoneOfItsAgyOrCodex
+  placed Cindy's files under CindyDirs() and then set XDG_CONFIG_HOME.
+  On Linux os.UserConfigDir() follows it, so the files were left in a
+  folder no longer Cindy's and the test was red on ubuntu CI (#9038,
+  d1a35a8f89). Its body said xiaomi-gpu was unreachable "so no
+  wsl-run", and was pushed without a Linux run: an honest record of a
+  check that should have waited or gone to CI first.
 - **Nothing a review found is merged as is** (10-05, 11-15, 12-04).
   #885 and #826 merged with their own new test failing, #846 with four
   known-wrong translations. On 11-15 plugins#1183 merged 38 minutes after
@@ -1650,6 +1738,10 @@ standards since 10-18, widened to a worktree and its logs. See
   later with internal/dirent (#7031) and an internal/gui test (#7032)
   red, both "pass alone": the tag shipped past two reds no one had
   looked at.
+  On 12-05 7a7a01a0c4 recorded its full suite as "queued on mote …
+  not finished at push", the third day (12-02, 12-04) a run left for
+  after the push wrote no result anywhere. A new lesson is first
+  checked against this list: the 12-02 entry restated this rule.
 - **One full suite runs on a machine at a time** (10-16, 10-17, 11-16).
   On 11-16 64c426158 ran the GUI suite on mica beside another session's
   full suite, was pushed with it still running, and named its 90 reds by

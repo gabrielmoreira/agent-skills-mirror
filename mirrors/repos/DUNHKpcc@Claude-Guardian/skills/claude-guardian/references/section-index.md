@@ -121,12 +121,13 @@ Contact phases and execution boundary（4 节）
 
 ## egress-ip-options.md
 
-本机路线：固定出口 IP 的三种来源（2026-10-21）（7 节）
+本机路线：固定出口 IP 的三种来源（2026-10-21）（8 节）
 
 - [三种来源](egress-ip-options.md#三种来源)
 - [推荐](egress-ip-options.md#推荐)
 - [教程范围](egress-ip-options.md#教程范围)
 - [自建梯提示词（简版）](egress-ip-options.md#自建梯提示词简版)
+- [自建梯 + 独享静态住宅出口（Clash / Mihomo）](egress-ip-options.md#自建梯--独享静态住宅出口clash--mihomo)
 - [自建梯怎么选 VPS](egress-ip-options.md#自建梯怎么选-vps)
 - [线路优化](egress-ip-options.md#线路优化)
 - [选好之后](egress-ip-options.md#选好之后)

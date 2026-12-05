@@ -1,21 +1,21 @@
-# Open Artifact for Pi
+# Open Artifacts for Pi
 
 [中文](README.zh-CN.md)
 
 Slide decks, design canvases, whiteboards, spreadsheets, data dashboards, docs, animated films and design systems as
 folders of files that open in one local page where you view, edit and comment, made by
-[Pi](https://pi.dev). Type `/open-artifact slides a 6-slide pitch for this repo` (or `design …`, `whiteboard …`,
+[Pi](https://pi.dev). Type `/open-artifacts slides a 6-slide pitch for this repo` (or `design …`, `whiteboard …`,
 `sheets …`, `data …`, `docs …`, `motion …`, `page …`).
 
-This is a Pi package (`pi-open-artifact`) with one extension. It is a full adapter (L3) over the Harness API, built on
-`@open-artifact/harness-kit`, and it carries the Open Artifact runtime (`@open-artifact/cli`).
+This is a Pi package (`pi-open-artifacts`) with one extension. It is a full adapter (L3) over the Harness API, built on
+`@openartifactsai/harness-kit`, and it carries the Open Artifacts runtime (`@openartifactsai/cli`).
 
 ## Install
 
 Pi (tested with 1.6.1) on Node.js 22.19 or later, as Pi needs.
 
 ```bash
-pi install npm:pi-open-artifact
+pi install npm:pi-open-artifacts
 ```
 
 From a source checkout of this repository, after `npm ci`, `npm run build` and `node scripts/build-skill.mjs` (the
@@ -27,15 +27,26 @@ pi install ./plugins/pi
 
 To try it for one run without installing it, use `pi -e ./plugins/pi`. Upgrade with `pi update --extensions`.
 
+## Switching from `pi-open-artifact`
+
+Up to 0.22 this package was `pi-open-artifact`, with the `/open-artifact` command. It keeps working until you switch,
+and `pi update --extensions` brings it one last update, 0.23.0 (see
+[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). To switch, then start a new Pi session:
+
+```bash
+pi remove npm:pi-open-artifact
+pi install npm:pi-open-artifacts
+```
+
 ## What it gives Pi
 
 | Part | Does |
 | --- | --- |
 | Tools `Artifact`, `ArtifactData`, `ArtifactComments` | Registered as Pi tools with the daemon's own schemas. Each call names the Pi session, so the artifacts it makes belong to that session. A daemon error fails the call, and its text keeps everything the daemon said (a conflict's current files included). Esc stops waiting for a call; nothing else times a call out. |
-| Comments and requests from the page | They reach the session that owns the artifact right away. Your own words become a user message: a new turn when Pi is idle, steered into the running turn otherwise. A collaborator's comment or a system message (a background task's result) becomes an `open-artifact` custom message that the model reads and that is never taken for your words; it wakes an idle Pi the same way. What was sent while the session was closed comes when you open it again (`pi --resume`). |
-| System prompt | The always-on Open Artifact prompt, as its own `<open_artifact>` section of Pi's system prompt. |
-| Skill `open-artifact` | Rendered for Pi (native tools, pages in the computer's browser) into `~/.open-artifact/skills/pi/` and given to Pi on start. `/skill:open-artifact` loads it. |
-| Command `/open-artifact <type> <what to make>` | Runs the skill with your request, with the installed types as completions. |
+| Comments and requests from the page | They reach the session that owns the artifact right away. Your own words become a user message: a new turn when Pi is idle, steered into the running turn otherwise. A collaborator's comment or a system message (a background task's result) becomes an `open-artifacts` custom message that the model reads and that is never taken for your words; it wakes an idle Pi the same way. What was sent while the session was closed comes when you open it again (`pi --resume`). |
+| System prompt | The always-on Open Artifacts prompt, as its own `<open_artifacts>` section of Pi's system prompt. |
+| Skill `open-artifacts` | Rendered for Pi (native tools, pages in the computer's browser) into `~/.agents/open-artifacts/skills/pi/` and given to Pi on start. `/skill:open-artifacts` loads it. |
+| Command `/open-artifacts <type> <what to make>` | Runs the skill with your request, with the installed types as completions. |
 | Session state | `running` while Pi works and `idle` when it has settled, so pages say whether the agent is busy. Files Pi's own `write` and `edit` tools change are reported (`agent.wrote`), so an open page follows at once. |
 
 Pi has no page view of its own: `Artifact {action: "open"}` opens the page in the computer's browser, and the agent
@@ -53,29 +64,29 @@ its own tools for it (a page's tools run in the page). Limits:
 
 - One model: the session's (`/model` changes it). There are no separate fast or most capable ones; a page that asks
   for one gets the session's model.
-- Images only when that model reads them, as of when Pi connected to Open Artifact.
+- Images only when that model reads them, as of when Pi connected to Open Artifacts.
 - An older Pi without `ctx.modelRegistry` does not offer this.
 
 ## Where artifacts go
 
-New artifacts go under your own Open Artifact folder, one folder per project: `~/OpenArtifact/<project>/<slug>`. Pi
+New artifacts go under your own Open Artifacts folder, one folder per project: `~/OpenArtifacts/<project>/<slug>`. Pi
 lets its agent write there, and the repository stays clean. To keep them in the project instead
-(`<session's folder>/artifacts/<slug>`), run `open-artifact config set artifactsLocation workspace` in your terminal,
+(`<session's folder>/artifacts/<slug>`), run `open-artifacts config set artifactsLocation workspace` in your terminal,
 with `--local` for one project only. See [Settings](../../docs/settings.md).
 
 ## How it starts the daemon
 
 A Pi session that never makes an artifact starts nothing. When a daemon already runs at session start, the session
-connects and attaches, so comments reach it. Otherwise the first Open Artifact tool call starts the newest compatible
-runtime on this computer (this package's `@open-artifact/cli` is one) and connects. A reconnect attaches the session
+connects and attaches, so comments reach it. Otherwise the first Open Artifacts tool call starts the newest compatible
+runtime on this computer (this package's `@openartifactsai/cli` is one) and connects. A reconnect attaches the session
 again. `/new`, `/resume`, `/fork` and `/reload` close the old session's connection, and the new session makes its own.
 
 The daemon's profile for Pi is `packages/daemon/harnesses/pi.json` (harness `pi`). Pi's shell commands carry
-`PI_CODING_AGENT` and `PI_SESSION_ID`, so an `open-artifact` command the agent runs is known as Pi's, and the commands
+`PI_CODING_AGENT` and `PI_SESSION_ID`, so an `open-artifacts` command the agent runs is known as Pi's, and the commands
 that are the person's (publishing, sites) refuse to run there.
 
-Set `PI_OPEN_ARTIFACT_DEBUG=1` to have the extension write what it does to stderr. To check a running session, run
-`open-artifact doctor --harness pi --session <id>` (the session id is Pi's `/session`).
+Set `PI_OPEN_ARTIFACTS_DEBUG=1` to have the extension write what it does to stderr. To check a running session, run
+`open-artifacts doctor --harness pi --session <id>` (the session id is Pi's `/session`).
 
 ## Build and test
 

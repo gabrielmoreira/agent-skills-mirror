@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diagnose"
+  short_description: "Find the root cause of a bug, crash, slowdown, or leak, with a reproduction and runtime evidence"
+policy:
+  allow_implicit_invocation: false

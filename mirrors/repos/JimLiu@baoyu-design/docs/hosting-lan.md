@@ -2,7 +2,7 @@
 
 [中文](hosting-lan.zh-CN.md)
 
-**At the end** you will have an Open Artifact site on one always-on computer of your network, at an address like
+**At the end** you will have an Open Artifacts site on one always-on computer of your network, at an address like
 `http://192.168.1.20:4900`. Everyone on the same network can open what is shared with them, and your agents can publish
 to it. It uses plain http, so it needs no domain and no certificate.
 
@@ -34,7 +34,7 @@ For a site on the internet, see [hosting-server.md](hosting-server.md) or [hosti
 
 ## How plain http is allowed
 
-Both the site and your computer's Open Artifact allow `http://` only for names that are on this computer or a
+Both the site and your computer's Open Artifacts allow `http://` only for names that are on this computer or a
 private network. This is decided from the name **as written**; nothing is looked up in DNS
 (`packages/protocol/src/network.ts`):
 
@@ -50,7 +50,7 @@ which **Tailscale** uses for its `100.x.y.z` addresses; it is shared address spa
 rule does not treat it as one. `0.0.0.0` and look-alike spellings (octal, hex, empty labels) are refused too.
 
 On the site, `OA_ALLOW_HTTP=true` allows http for any name. On your computer, `remote add … --insecure-http` (or
-`OPEN_ARTIFACT_REMOTE_INSECURE_HTTP=1`) does the same.
+`OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP=1`) does the same.
 
 ## Choose the names
 
@@ -79,7 +79,7 @@ curl -s http://127-0-0-1.nip.io:4977/
 **Expect** (status 421):
 
 ```
-127-0-0-1.nip.io:4977 is not this site's app host nor an artifact's: Open Artifact does not answer it.
+127-0-0-1.nip.io:4977 is not this site's app host nor an artifact's: Open Artifacts does not answer it.
 ```
 
 `curl -s http://www.127-0-0-1.nip.io:4977/` and `curl -s http://localhost:4977/` answered the same with their own
@@ -89,7 +89,7 @@ Note for the DNS route: the two names should be different sites. `oa.lan` and `o
 `{id}.nas.lan` are not, and the site refuses them (run here):
 
 ```
-open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN (http://nas.lan:4977), so that artifact pages cannot reach the session cookie: use another registrable domain. With only one domain, OA_CONTENT_SAME_SITE=true allows it, at a cost: read "One domain for both" in docs/hosting.md first.
+open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN (http://nas.lan:4977), so that artifact pages cannot reach the session cookie: use another registrable domain. With only one domain, OA_CONTENT_SAME_SITE=true allows it, at a cost: read "One domain for both" in docs/hosting.md first.
 ```
 
 If the network's DNS can only answer under one name, see [One domain for both](#one-domain-for-both) below.
@@ -104,7 +104,7 @@ asks and shows them that table first. Two names are better, and `nip.io` gives t
 Use these instead of the exports in [step 3](#3-make-the-owner-sign-in-address), and follow the steps as written:
 
 ```bash
-export OA_APP_ORIGIN=http://nas.lan:4900 OA_CONTENT_ORIGIN='http://{id}.nas.lan:4900' OA_CONTENT_SAME_SITE=true OA_DATA_DIR="$HOME/.open-artifact-host"
+export OA_APP_ORIGIN=http://nas.lan:4900 OA_CONTENT_ORIGIN='http://{id}.nas.lan:4900' OA_CONTENT_SAME_SITE=true OA_DATA_DIR="$HOME/.open-artifacts-host"
 ```
 
 The DNS server must answer `nas.lan` and every `*.nas.lan` with the computer's address (dnsmasq:
@@ -125,15 +125,15 @@ and deleted. The commands send the name in a `Host` header to the address, so th
 curl -s -H 'Host: www.nas.lan:4900' http://192.168.1.20:4900/
 ```
 
-**Expect:** `www.nas.lan:4900 is not this site's app host nor an artifact's: Open Artifact does not answer it.`
+**Expect:** `www.nas.lan:4900 is not this site's app host nor an artifact's: Open Artifacts does not answer it.`
 (status 421).
 
 ```bash
-curl -s -o /dev/null -D - -H 'Host: nas.lan:4900' -H 'cookie: oa_session=a; oa_session=b' http://192.168.1.20:4900/api/open-artifact.auth.me | grep -ci '^set-cookie'
+curl -s -o /dev/null -D - -H 'Host: nas.lan:4900' -H 'cookie: oa_session=a; oa_session=b' http://192.168.1.20:4900/api/open-artifacts.auth.me | grep -ci '^set-cookie'
 ```
 
 **Expect:** `5` (the copies deleted on `nas.lan`, on its paths, and with `Domain=nas.lan`), and in the site's log
-`refused duplicate cookies (oa_session) on /api/open-artifact.auth.me: another host of this domain set them`.
+`refused duplicate cookies (oa_session) on /api/open-artifacts.auth.me: another host of this domain set them`.
 
 **If it fails:** `must be a different site … OA_CONTENT_SAME_SITE=true allows it` means the setting is not in the
 site's environment (a systemd unit or launchd plist needs it too). `the app's host name (art-app.nas.lan) is, or is
@@ -157,7 +157,7 @@ with dashes.
 ### 1. Get the program and build it
 
 ```bash
-git clone https://github.com/JimLiu/open-artifact.git && cd open-artifact
+git clone https://github.com/openartifactsai/open-artifacts.git && cd open-artifacts
 ```
 
 ```bash
@@ -219,7 +219,7 @@ The **owner key** is a secret sign-in address for you, the person running the si
 admin. Make it before the first start, so it is printed here and not into a service log:
 
 ```bash
-export OA_APP_ORIGIN=http://192.168.1.20:4900 OA_CONTENT_ORIGIN='http://{id}.192-168-1-20.nip.io:4900' OA_DATA_DIR="$HOME/.open-artifact-host"
+export OA_APP_ORIGIN=http://192.168.1.20:4900 OA_CONTENT_ORIGIN='http://{id}.192-168-1-20.nip.io:4900' OA_DATA_DIR="$HOME/.open-artifacts-host"
 ```
 
 ```bash
@@ -229,7 +229,7 @@ node packages/host/src/node/main.ts owner-key
 **Expect:**
 
 ```
-Generated a signing key for this local host in /Users/you/.open-artifact-host/keys.json.
+Generated a signing key for this local host in /Users/you/.open-artifacts-host/keys.json.
 A new owner key replaces the old one. Sign in as the owner at:
   http://192.168.1.20:4900/auth/sign-in#key=<secret>
 ```
@@ -240,7 +240,7 @@ private address; anywhere else you must set `OA_SIGNING_KEYS` yourself.
 
 **Check:** `ls -l "$OA_DATA_DIR"` shows `host.db` and `keys.json`, both `-rw-------`.
 
-**If it fails:** a message starting `open-artifact-host: OA_…` names the setting that is wrong (see
+**If it fails:** a message starting `open-artifacts-host: OA_…` names the setting that is wrong (see
 [If the site refuses to start](#if-the-site-refuses-to-start)).
 
 Run here, with the loopback addresses.
@@ -257,19 +257,19 @@ OA_BIND=192.168.1.20 OA_PORT=4900 node packages/host/src/node/main.ts serve
 **Expect:**
 
 ```
-Open Artifact host 0.16.1 listening on http://192.168.1.20:4900
+Open Artifacts host 0.16.1 listening on http://192.168.1.20:4900
   app:     http://192.168.1.20:4900
   content: http://{id}.192-168-1-20.nip.io:4900
-  data:   /Users/you/.open-artifact-host
+  data:   /Users/you/.open-artifacts-host
 ```
 
 **Check**, from another terminal:
 
 ```bash
-curl -s http://192.168.1.20:4900/__open-artifact/health
+curl -s http://192.168.1.20:4900/__open-artifacts/health
 ```
 
-**Expect:** `{"openArtifact":1,"version":"0.16.1"}`. (The health address answers on any name, for load balancers and
+**Expect:** `{"openArtifacts":1,"version":"0.16.1"}`. (The health address answers on any name, for load balancers and
 container checks; everything else answers only on the site's own names.) Then from **another computer** on the network,
 open `http://192.168.1.20:4900/`: it goes to the sign-in page.
 
@@ -279,7 +279,7 @@ the router). It works here but not from another computer: see [step 5](#5-open-t
 Run here with `OA_BIND=127.0.0.1 OA_PORT=4977` and `OA_APP_ORIGIN=http://127.0.0.1:4977`. The start-up lines were:
 
 ```
-Open Artifact host 0.16.1 listening on http://127.0.0.1:4977
+Open Artifacts host 0.16.1 listening on http://127.0.0.1:4977
   app:     http://127.0.0.1:4977
   content: http://{id}.127-0-0-1.nip.io:4977
   data:   /private/tmp/…/run8/host
@@ -326,7 +326,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -c jar -H 'Origin: http
 the owner key."). Then
 
 ```bash
-curl -s -b jar http://192.168.1.20:4900/api/open-artifact.auth.me
+curl -s -b jar http://192.168.1.20:4900/api/open-artifacts.auth.me
 ```
 
 answers the `Owner` with `"siteRole":"admin"`. The `Origin` header may be left out (a client without a browser's
@@ -362,7 +362,7 @@ site runs; the address printed is built from `OA_APP_ORIGIN`, so a missing expor
 
 ```bash
 curl -s -b jar -H 'Origin: http://192.168.1.20:4900' -H 'content-type: application/zip' \
-  --data-binary @team-board.zip http://192.168.1.20:4900/api/open-artifact.artifacts.import
+  --data-binary @team-board.zip http://192.168.1.20:4900/api/open-artifacts.artifacts.import
 ```
 
 **Expect:** a JSON answer starting `{"id":"art_…","url":"http://192.168.1.20:4900/a/art_…","title":…`. A zip must hold
@@ -380,7 +380,7 @@ Run here: the folder import, the zip import with the CLI, both refusals and the 
 Follow [connecting-agents.md](connecting-agents.md#connect-a-computer-to-a-site), with the site's address:
 
 ```bash
-open-artifact remote add home http://192.168.1.20:4900
+open-artifacts remote add home http://192.168.1.20:4900
 ```
 
 Plain http on a private address is accepted without a flag. For a `nip.io` name the command first prints
@@ -393,21 +393,21 @@ step 3 first, as the same user and with the same `OA_DATA_DIR`.
 
 ### Linux: systemd
 
-Not run here (macOS). `/etc/open-artifact/host.env` (mode 600, owned by root):
+Not run here (macOS). `/etc/open-artifacts/host.env` (mode 600, owned by root):
 
 ```
 OA_APP_ORIGIN=http://192.168.1.20:4900
 OA_CONTENT_ORIGIN=http://{id}.192-168-1-20.nip.io:4900
 OA_BIND=192.168.1.20
 OA_PORT=4900
-OA_DATA_DIR=/var/lib/open-artifact
+OA_DATA_DIR=/var/lib/open-artifacts
 ```
 
-`/etc/systemd/system/open-artifact.service`:
+`/etc/systemd/system/open-artifacts.service`:
 
 ```ini
 [Unit]
-Description=Open Artifact site
+Description=Open Artifacts site
 After=network-online.target
 Wants=network-online.target
 
@@ -415,8 +415,8 @@ Wants=network-online.target
 Type=simple
 User=oa
 Group=oa
-WorkingDirectory=/opt/open-artifact
-EnvironmentFile=/etc/open-artifact/host.env
+WorkingDirectory=/opt/open-artifacts
+EnvironmentFile=/etc/open-artifacts/host.env
 ExecStart=/usr/bin/node packages/host/src/node/main.ts serve
 Restart=on-failure
 RestartSec=5
@@ -424,23 +424,23 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
-ReadWritePaths=/var/lib/open-artifact
+ReadWritePaths=/var/lib/open-artifacts
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-`/opt/open-artifact` is the built checkout, `oa` a user made for it, and `/var/lib/open-artifact` a folder `oa` owns.
+`/opt/open-artifacts` is the built checkout, `oa` a user made for it, and `/var/lib/open-artifacts` a folder `oa` owns.
 `serve` stops cleanly on SIGTERM, which is what `systemctl stop` sends.
 
 ```bash
-sudo systemctl daemon-reload && sudo systemctl enable --now open-artifact
+sudo systemctl daemon-reload && sudo systemctl enable --now open-artifacts
 ```
 
-**Check:** `systemctl status open-artifact` shows `active (running)`; `journalctl -u open-artifact -n 20` shows the
+**Check:** `systemctl status open-artifacts` shows `active (running)`; `journalctl -u open-artifacts -n 20` shows the
 `listening on` lines; the health check from step 4 answers.
 
-**If it fails:** `journalctl -u open-artifact` shows the `open-artifact-host: OA_…` message. With a LAN address in
+**If it fails:** `journalctl -u open-artifacts` shows the `open-artifacts-host: OA_…` message. With a LAN address in
 `OA_BIND`, the network may not be up yet at boot: `network-online.target` above waits for it, and `Restart=on-failure`
 tries again.
 
@@ -463,7 +463,7 @@ put it in `/Library/LaunchDaemons` with a `UserName` key):
     <string>serve</string>
   </array>
   <key>WorkingDirectory</key>
-  <string>/Users/you/open-artifact</string>
+  <string>/Users/you/open-artifacts</string>
   <key>EnvironmentVariables</key>
   <dict>
     <key>OA_APP_ORIGIN</key>
@@ -475,7 +475,7 @@ put it in `/Library/LaunchDaemons` with a `UserName` key):
     <key>OA_PORT</key>
     <string>4900</string>
     <key>OA_DATA_DIR</key>
-    <string>/Users/you/.open-artifact-host</string>
+    <string>/Users/you/.open-artifacts-host</string>
     <key>NODE_OPTIONS</key>
     <string>--disable-warning=ExperimentalWarning</string>
   </dict>
@@ -484,9 +484,9 @@ put it in `/Library/LaunchDaemons` with a `UserName` key):
   <key>KeepAlive</key>
   <true/>
   <key>StandardOutPath</key>
-  <string>/Users/you/Library/Logs/open-artifact-host.log</string>
+  <string>/Users/you/Library/Logs/open-artifacts-host.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/you/Library/Logs/open-artifact-host.log</string>
+  <string>/Users/you/Library/Logs/open-artifacts-host.log</string>
 </dict>
 </plist>
 ```
@@ -514,12 +514,12 @@ Not run here: Docker was not installed. Behind no proxy, on a LAN, with the repo
 `compose.yaml` in a folder of its own:
 
 ```yaml
-name: open-artifact-lan
+name: open-artifacts-lan
 services:
   host:
     build:
-      context: /opt/open-artifact      # the checkout
-    image: open-artifact-host:local
+      context: /opt/open-artifacts      # the checkout
+    image: open-artifacts-host:local
     restart: unless-stopped
     init: true
     environment:
@@ -534,7 +534,7 @@ volumes:
 ```
 
 The image sets `OA_DATA_DIR=/data`, `OA_BIND=0.0.0.0` (inside the container) and `OA_PORT=4900`, runs as the `node`
-user, and has a health check on `/__open-artifact/health`.
+user, and has a health check on `/__open-artifacts/health`.
 
 ```bash
 docker compose up -d --build
@@ -547,7 +547,7 @@ docker compose exec host node packages/host/src/node/main.ts owner-key
 **Expect:** the `Sign in as the owner at:` address, as in step 3. (Without this, the first start prints the address
 once in `docker compose logs host`.) The signing key is made in the volume's `keys.json`.
 
-**Check:** `docker compose ps` shows `healthy`; `curl -s http://192.168.1.20:4900/__open-artifact/health`.
+**Check:** `docker compose ps` shows `healthy`; `curl -s http://192.168.1.20:4900/__open-artifacts/health`.
 
 ## The owner key, backups and upgrades
 
@@ -557,25 +557,25 @@ once in `docker compose logs host`.) The signing key is made in the volume's `ke
 - **Back up** while the site runs:
 
   ```bash
-  OA_DATA_DIR="$HOME/.open-artifact-host" BACKUP_DIR="$HOME/oa-backups" sh deploy/backup.sh
+  OA_DATA_DIR="$HOME/.open-artifacts-host" BACKUP_DIR="$HOME/oa-backups" sh deploy/backup.sh
   ```
 
-  **Expect:** `wrote /Users/you/oa-backups/open-artifact-20261122T094930Z.tar.gz (112640 bytes)` (run here). The
+  **Expect:** `wrote /Users/you/oa-backups/open-artifacts-20261122T094930Z.tar.gz (112640 bytes)` (run here). The
   archive holds `.backup-host.db` (an exact copy of the catalog), `artifacts/` and `keys.json`. `BACKUP_KEEP` (default
   7) archives are kept. An artifact being edited at that moment can be caught half-way through a change. Schedule it
   with cron or a second launchd job.
 - **Restore:** stop the site, unpack into an empty folder, rename the catalog, start with that folder:
 
   ```bash
-  mkdir -m 700 "$HOME/.open-artifact-host-restored"
+  mkdir -m 700 "$HOME/.open-artifacts-host-restored"
   ```
 
   ```bash
-  tar -xzf "$HOME/oa-backups/open-artifact-20261122T094930Z.tar.gz" -C "$HOME/.open-artifact-host-restored"
+  tar -xzf "$HOME/oa-backups/open-artifacts-20261122T094930Z.tar.gz" -C "$HOME/.open-artifacts-host-restored"
   ```
 
   ```bash
-  mv "$HOME/.open-artifact-host-restored/.backup-host.db" "$HOME/.open-artifact-host-restored/host.db"
+  mv "$HOME/.open-artifacts-host-restored/.backup-host.db" "$HOME/.open-artifacts-host-restored/host.db"
   ```
 
   Then start it with `OA_DATA_DIR` set to that folder. **Check:** the health answer, then the owner key that was valid
@@ -583,6 +583,10 @@ once in `docker compose logs host`.) The signing key is made in the volume's `ke
   owner key signed in (303), and an artifact page answered 200.
 - **Upgrade:** back up, then `git pull && npm ci && npm run build`, then restart the service. The catalog migrates by
   itself on start. Not run here as an upgrade between two versions.
+- **A host from before 0.23:** without `OA_DATA_DIR`, its data is in `~/.open-artifact-host`, the old name. It goes on
+  using that folder while there is no `~/.open-artifacts-host`; nothing is moved. To use the new name, stop the service
+  and rename the folder (`mv ~/.open-artifact-host ~/.open-artifacts-host`); a service that sets `OA_DATA_DIR` changes
+  nothing.
 
 ## Security, plainly
 
@@ -610,12 +614,12 @@ once in `docker compose logs host`.) The signing key is made in the volume's `ke
   `OA_ALLOW_HTTP=true` on the site and `--insecure-http` on each computer, and the site then also needs
   `OA_SIGNING_KEYS` set by you (a signing key is only made automatically for a loopback or private app origin). Run
   here: with an app origin of `http://100.101.102.103:4977` and `OA_ALLOW_HTTP=true`, the site stopped with
-  `open-artifact-host: OA_SIGNING_KEYS: is required: …`; without `OA_ALLOW_HTTP` it stopped with `must use https`; and
-  `open-artifact remote add pub http://100.101.102.103:4977` answered:
+  `open-artifacts-host: OA_SIGNING_KEYS: is required: …`; without `OA_ALLOW_HTTP` it stopped with `must use https`; and
+  `open-artifacts remote add pub http://100.101.102.103:4977` answered:
 
   ```
-  open-artifact: http://100.101.102.103:4977: a host must use https (http only on this computer or a private network: a private address, .local, .lan, .home.arpa, .internal or a one-word name).
-    Use its https address. If it really is on a network you trust and has no https, add it with --insecure-http (OPEN_ARTIFACT_REMOTE_INSECURE_HTTP=1).
+  open-artifacts: http://100.101.102.103:4977: a host must use https (http only on this computer or a private network: a private address, .local, .lan, .home.arpa, .internal or a one-word name).
+    Use its https address. If it really is on a network you trust and has no https, add it with --insecure-http (OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP=1).
   ```
 
   Tailscale's own traffic is encrypted by WireGuard, but the rule is about the name, not the tunnel. A whole Tailscale
@@ -648,4 +652,4 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 - A dashboard's figures on the site come from the owner's computer: as of the last refresh (every 6 hours by
   default), and only after the owner confirms that its data may be published.
 - Several settings are described in `packages/host/README.md`: sign-in providers, `OA_SIGNUP`, `OA_LINK_MAX_ROLE`,
-  `OA_PUBLIC_ACCESS`, `OA_TRASH_DAYS`, `OA_PAGE_NETWORK`, `OA_SAMPLE`.
+  `OA_PUBLIC_ACCESS`, `OA_TRASH_DAYS`, `OA_PAGE_NETWORK`, `OA_PAGE_CDN_ORIGINS`, `OA_SAMPLE`.

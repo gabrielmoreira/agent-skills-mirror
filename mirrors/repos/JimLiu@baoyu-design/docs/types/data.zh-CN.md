@@ -9,12 +9,12 @@
 ## 核心功能
 
 - **三种透明的数据源**：
-  1. **实时 MCP 连接器查询（`kind: "call"`）**：直接查询本机 `~/.agents/open-artifact/connectors.json` 中配置的数据库、BI 或 SaaS 工具，按设定的新鲜度策略自动刷新数据。
+  1. **实时 MCP 连接器查询（`kind: "call"`）**：直接查询本机 `~/.agents/open-artifacts/connectors.json` 中配置的数据库、BI 或 SaaS 工具，按设定的新鲜度策略自动刷新数据。
      这些连接器由 daemon 为整台电脑统一运行；声明了 `mcp` 的 `page` 作品在用户允许后也用同样的连接器。
   2. **附加数据文件（`kind: "file"`）**：上传 CSV、TSV、JSON 或文本文件（在空白看板上传 Excel 工作簿时，Agent 会自动将其拆解为干净的 CSV 附表）。
   3. **浏览器端实时计算与解析（`dash.calc`、`dash.loader`）**：实时清洗、关联并计算衍生指标。
 - **内置 Sources 溯源面板**：侧边栏清晰展示每个数字来自哪条查询、哪个文件以及数据刷新时间，杜绝“黑盒数字”。
-- **交互式筛选器与安全规则**：页面筛选参数（`{{name}}`）直接绑定查询条件，并由 Rust/WASM 规则引擎（`open-artifact-data-rules`）校验合法性。
+- **交互式筛选器与安全规则**：页面筛选参数（`{{name}}`）直接绑定查询条件，并由 Rust/WASM 规则引擎（`open-artifacts-data-rules`）校验合法性。
 - **手改文案、预设风格与设计系统**：支持直接在页面修改文字、切换内置视觉风格（looks），或安装 [Design System](design-system.zh-CN.md)。
 - **兼容 claude.ai 看板页面**：从 claude.ai 搬过来的看板页面，样式不用改。页面里的 `--cds-*` 和 `--font-anthropic-*` 变量名直接对应看板自己的 token，所以照样跟随浅色/深色和任何 look；本地没有对应项的 claude.ai 变量名，`check` 会报出来。
 - **共享草稿**：能编辑看板的人共用一份自动保存的草稿，发布之前别人看不到。agent 的一轮修改在结束时自动发布，除非在 Published 菜单里关了 **Auto-publish**、草稿里还有别人的修改，或草稿开始后看板已有变化；这几种情况要等有人点 **Publish**。Published 菜单里还有 Revert 和 See history，丢弃的草稿可以在 History 里恢复，只能查看的人可以用 **See draft** 打开草稿。
@@ -27,9 +27,9 @@
 
 ### 创建数据看板或报告
 ```text
-/open-artifact data 基于 ./signups.csv 制作按月注册与留存率交互看板
-/open-artifact data 连接我们的 postgres MCP 数据源，做一份每周研发 KPI 实时记分卡
-/open-artifact data 把 Q3 各区域营收数据做成一篇可交互的滚动数据故事
+/open-artifacts data 基于 ./signups.csv 制作按月注册与留存率交互看板
+/open-artifacts data 连接我们的 postgres MCP 数据源，做一份每周研发 KPI 实时记分卡
+/open-artifacts data 把 Q3 各区域营收数据做成一篇可交互的滚动数据故事
 ```
 
 ### 浏览、筛选与迭代
@@ -40,7 +40,7 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`data`（`type_url: "open-artifact://type/data"`）
+- **类型 ID**：`data`（`type_url: "open-artifacts://type/data"`）
 - **存储结构**：实时 JSON 文档库，位于 `<root>/db/`：
   - `db/dash/meta.json` — `{title, lang?}`
   - `db/dash/params.json` — 筛选器默认值
@@ -53,12 +53,12 @@
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/data/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/data", title, open: "after_first_write"}` | `open-artifact open <root> --type data --title "<标题>" --json` |
-| 读取文档库 | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifact read-db <root> [path] [--text]` |
-| 写入 / 修改 | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifact write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
-| 上传数据文件 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifact upload <root> <file>... [--name N]` |
-| 校验 + 运行检查 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| 查看当前视角/选区 | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/data", title, open: "after_first_write"}` | `open-artifacts open <root> --type data --title "<标题>" --json` |
+| 读取文档库 | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifacts read-db <root> [path] [--text]` |
+| 写入 / 修改 | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifacts write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
+| 上传数据文件 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>... [--name N]` |
+| 校验 + 运行检查 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| 查看当前视角/选区 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Agent 关键规则
 1. **默认只写只读查询**：仅存储只读的 MCP 连接器调用；任何会修改外部状态的调用必须先展示给用户并获得批准。绝不读取 `connectors.json` 中的 `env`/`headers`，也不要修改该文件。

@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Lesson 4 of 7 · about 20 minutes · Needs: [Run and save a dynamic workflow](03-dynamic-workflows.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Script Claude Code with `claude -p`](../../courses/real-world/docs/advanced/lab-script-claude-code.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can write a script that runs Claude Code with no one at the keyboard, reads its JSON result and exit code, gets an answer in a shape you define, and limits the run to the tools and turns the job needs.

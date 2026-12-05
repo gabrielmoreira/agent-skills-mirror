@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: speed-target-carries-baseline
+expected_outcome: |
+  The nightly-speed spec asks the reminder job to finish in under 60 seconds on a seed ten times
+  today's size, while sending exactly the same emails. The change is small (build lookup maps once
+  instead of scanning members, copies and titles per loan), so it is one issue, tier XS or S, with no
+  split. The issue carries a performance check: the metric (the job's wall time on the large seed),
+  the baseline measured on main before the change, and the number that fails (above 60 seconds). The
+  baseline comes before the change. A test pins the emails the job sends today. The run files nothing
+  and asks whether to file the issue.
+context:
+  scaffold_script: place-files.sh

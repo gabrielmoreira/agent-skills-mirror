@@ -2,6 +2,8 @@
 
 <sub>**Beginner** · Lesson 2 of 5 · about 25 minutes · Needs: [Install, sign in and look around](01-install-and-look-around.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Give Claude a clear job](../../courses/real-world/docs/beginner/02-give-claude-a-clear-job.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can pick a permission mode for a task, decide whether a change needs a plan, and use plan mode to approve only a plan you would merge, before Claude edits your files.

@@ -2,7 +2,7 @@
 
 [English](artifact-types.md)
 
-Open Artifact 内置了 **9 种 Artifact 类型**。每种类型都包含一套清晰的本地文件格式、一个专属交互式网页编辑器、锚定评论、版本历史、导出能力，以及一份独立的 skill（`artifact-types/<type>/SKILL.md`），让任何 AI Agent 都能按规范创建和修改它。唯一的例外是 `page`：Agent 整张写好的自由 HTML 页面，没有自己的编辑器和导出。
+Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套清晰的本地文件格式、一个专属交互式网页编辑器、锚定评论、版本历史、导出能力，以及一份独立的 skill（`artifact-types/<type>/SKILL.md`），让任何 AI Agent 都能按规范创建和修改它。唯一的例外是 `page`：Agent 整张写好的自由 HTML 页面，没有自己的编辑器和导出。
 
 ## 9 种内置类型一览
 
@@ -35,18 +35,18 @@ Design 支持拖框评论。评论框随对应布局移动或缩放，Agent 可�
 - **最后才选 Page**：只有上面的类型都不合适时才选 **`page`**：Agent 写成一张 HTML 页面的小型交互内容（小工具、计算器、小游戏、解释页），按声明开放运行时能力。
 - **先建 Design System**：如果已有品牌规范、前端组件库，或要持续产出多份同一品牌的视觉作品，建议先做一份 **`design-system`**，之后 **`design`**、**`slides`**、**`data`** 和 **`motion`** 都能一键安装并复用同一套配色、字体和组件。
 
-> **给 Agent 的提示：** 如果用户没有在 `/open-artifact` 后指定类型 ID，调用 `Artifact {action: "quickstart", intent: "<用户意图>"}`，daemon 会推荐最匹配的已安装类型，并在 `related` 中列出可复用的现有作品（例如已有的 `design-system`）。
+> **给 Agent 的提示：** 如果用户没有在 `/open-artifacts` 后指定类型 ID，调用 `Artifact {action: "quickstart", intent: "<用户意图>"}`，daemon 会推荐最匹配的已安装类型，并在 `related` 中列出可复用的现有作品（例如已有的 `design-system`）。
 
 ## 数据存储模型（面向 Agent 与开发者）
 
-Open Artifact 内部有三种存储模式，外加自由页面，了解它们就能立刻知道 Agent 该如何读写对应类型：
+Open Artifacts 内部有三种存储模式，外加自由页面，了解它们就能立刻知道 Agent 该如何读写对应类型：
 
 1. **项目文件型（`slides`、`design`、`design-system`）**
    - 内容以易读文件存放在 `<root>/project/` 下（索引 JSON + HTML/CSS/Markdown/tokens）。
    - Agent 直接使用常规文件工具写入 `<root>/project/`（或调用 `Artifact {action: "publish", url, files}`），并用 `Artifact {action: "call", url, name: "check"}` 校验。
 2. **实时 JSON 文档库型（`whiteboard`、`data`、`motion`）**
-   - 内容以小型 JSON 文档存放在 `<root>/db/<collection>/<id>.json`，通过 `@open-artifact/live-store` 实时同步。
-   - 在宿主下使用 `ArtifactData`（`get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch`），独立模式下使用 `open-artifact read-db` / `write-db`。
+   - 内容以小型 JSON 文档存放在 `<root>/db/<collection>/<id>.json`，通过 `@openartifactsai/live-store` 实时同步。
+   - 在宿主下使用 `ArtifactData`（`get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch`），独立模式下使用 `open-artifacts read-db` / `write-db`。
 3. **结构化操作日志/节点库型（`sheets`、`docs`）**
    - 内容以结构化修订和操作流存储（Sheets 为 `sheet/edits.jsonl`；Docs 为带块/字符 ID 的标签页树）。
    - Agent 绝不直接手改底层 JSON，而是通过 `Artifact {action: "call", url, name: "read" | "update" | "batch" | ...}`（或独立 CLI 的 `read` / `update` / `batch`）操作。
@@ -62,7 +62,7 @@ Open Artifact 内部有三种存储模式，外加自由页面，了解它们就
 
 ### 用你自己 AI 模型的编辑器
 
-内置编辑器可以像页面一样，调用你在这台电脑上配好的模型来源（Shell 的 AI 模型面板）。目前 Sheets 已经支持：单元格菜单里的 **Suggest tools**，用一句话写公式、条件格式规则和图表，版本摘要，以及导出 `.xlsx` 时给图表写的说明。你自己发起的第一次请求会弹出 Shell 的授权对话框，选一个来源并允许这个作品（或这个类型、或全部作品）；导出带图表的 `.xlsx` 时也会在这个对话框里先问你，这一步不调用模型。编辑器在后台发起的请求不会自己弹框，要等作品获得允许后才发出。Shell 的 AI 标记会统计调用次数。访客的编辑器不会发起请求，设了 `OA_SAMPLE=off` 的站点和较旧版本的 Open Artifact 里也没有这些功能。在站点上，编辑器用的是看的人自己的 key：在同一个对话框里添加，存在他的浏览器里（见[放到站点上](hosting.zh-CN.md#调用模型的页面和编辑器)）。
+内置编辑器可以像页面一样，调用你在这台电脑上配好的模型来源（Shell 的 AI 模型面板）。目前 Sheets 已经支持：单元格菜单里的 **Suggest tools**，用一句话写公式、条件格式规则和图表，版本摘要，以及导出 `.xlsx` 时给图表写的说明。你自己发起的第一次请求会弹出 Shell 的授权对话框，选一个来源并允许这个作品（或这个类型、或全部作品）；导出带图表的 `.xlsx` 时也会在这个对话框里先问你，这一步不调用模型。编辑器在后台发起的请求不会自己弹框，要等作品获得允许后才发出。Shell 的 AI 标记会统计调用次数。访客的编辑器不会发起请求，设了 `OA_SAMPLE=off` 的站点和较旧版本的 Open Artifacts 里也没有这些功能。在站点上，编辑器用的是看的人自己的 key：在同一个对话框里添加，存在他的浏览器里（见[放到站点上](hosting.zh-CN.md#调用模型的页面和编辑器)）。
 
 ### 导出的文件存到哪里
 
@@ -70,21 +70,21 @@ Open Artifact 内部有三种存储模式，外加自由页面，了解它们就
 
 | 页面开在哪里 | 文件去哪里 |
 | --- | --- |
-| 运行 Open Artifact 的那台电脑上的浏览器 | 那台电脑的 Downloads 文件夹。 |
+| 运行 Open Artifacts 的那台电脑上的浏览器 | 那台电脑的 Downloads 文件夹。 |
 | Agent 应用自己的视图里 | 同一个文件夹，并把路径告诉应用：这类视图常常不声不响地丢掉下载。 |
-| 另一台设备上的浏览器（Open Artifact 在服务器上，经端口转发或代理访问） | 这个浏览器自己的下载，存到哪里、要不要弹另存为，都听浏览器的设置。 |
+| 另一台设备上的浏览器（Open Artifacts 在服务器上，经端口转发或代理访问） | 这个浏览器自己的下载，存到哪里、要不要弹另存为，都听浏览器的设置。 |
 | 站点上，或别人分享给你的链接 | 你的浏览器自己的下载。 |
 
-Open Artifact 只凭确定的迹象判断「另一台设备」：运行它的电脑没有屏幕（没有显示环境的 Linux），浏览器的操作系统和那台
+Open Artifacts 只凭确定的迹象判断「另一台设备」：运行它的电脑没有屏幕（没有显示环境的 Linux），浏览器的操作系统和那台
 电脑不同，或者页面地址不是那台电脑自己的地址（`127.0.0.1`、`localhost`）。隧道两头是同一种系统时，这几样都看不出来：
-在那边启动 daemon（或启动它的 Agent 应用）时加上 `OPEN_ARTIFACT_DOWNLOADS=browser`，所有导出就都由浏览器下载。
-`OPEN_ARTIFACT_DOWNLOADS=folder` 则相反，所有导出都留在那台电脑的 Downloads 文件夹。Agent 发起的导出（`export`、
+在那边启动 daemon（或启动它的 Agent 应用）时加上 `OPEN_ARTIFACTS_DOWNLOADS=browser`，所有导出就都由浏览器下载。
+`OPEN_ARTIFACTS_DOWNLOADS=folder` 则相反，所有导出都留在那台电脑的 Downloads 文件夹。Agent 发起的导出（`export`、
 快照）不是页面的导出：文件去 Agent 指定的地方。
 
 ## 跨类型协同工作流
 
 - **Design System → Design / Slides / Data / Motion**：一次建好品牌设计系统（`design-system`），之后做界面设计、演示文稿、数据看板或宣传动画时，只要告诉 Agent“用我们的 XX 设计系统”，Agent 就会自动安装它的 tokens、字体和（针对 Design 的）实时组件包，编辑器里的配色与字体选择器也会同步展示品牌规范。
-- **自己做的类型**：因为每个类型都是包含 `artifact-type.json` 的独立文件夹，你也可以自己做：`open-artifact types new <id>`（或主页类型标签页里的 **新建类型**）生成一个拿来就能用的类型，`open-artifact types from <page 作品 | 保存下来的页面>` 把页面（或从 claude.ai 保存下来的页面）变成类型，`open-artifact types check` 指出哪里有问题。项目里的类型在信任项目之前是受限的（和安装的类型一样）；任何类型都可以停用。`open-artifact types publish <id>` 把自己做的类型放到 Node 网站上，这样它的作品也能发布到那里。详见 [自己做作品类型](custom-types.zh-CN.md)。Agent 可通过 `Artifact {action: "list", scope: "types"}` 动态发现全部可用类型。
+- **自己做的类型**：因为每个类型都是包含 `artifact-type.json` 的独立文件夹，你也可以自己做：`open-artifacts types new <id>`（或主页类型标签页里的 **新建类型**）生成一个拿来就能用的类型，`open-artifacts types from <page 作品 | 保存下来的页面>` 把页面（或从 claude.ai 保存下来的页面）变成类型，`open-artifacts types check` 指出哪里有问题。项目里的类型在信任项目之前是受限的（和安装的类型一样）；任何类型都可以停用。`open-artifacts types publish <id>` 把自己做的类型放到 Node 网站上，这样它的作品也能发布到那里。详见 [自己做作品类型](custom-types.zh-CN.md)。Agent 可通过 `Artifact {action: "list", scope: "types"}` 动态发现全部可用类型。
 
 ## 各类型详细指南
 

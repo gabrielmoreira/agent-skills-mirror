@@ -42,7 +42,7 @@ What the daemon never sends to a remote type:
 | --- | --- |
 | a redirect is never followed (the request would go, body and all, somewhere else) | `server_failed`, naming the address |
 | a JSON answer is read up to 32 MiB | `server_failed` |
-| an archive (`/__open-artifact/archive`, what publishing to a site takes) is read up to 128 MiB; an error body up to 64 KiB | `server_failed` |
+| an archive (`/__open-artifacts/archive`, what publishing to a site takes) is read up to 128 MiB; an error body up to 64 KiB | `server_failed` |
 | before creating an artifact, the address must answer at all (any HTTP status) | an error whose fix suggests a local type |
 
 ## Before the call: telling the person
@@ -77,16 +77,25 @@ else the agent gives the person the link.
 Which policy is yours to choose. A host that keeps its own navigation allowlist uses `ask` (the default) or `deny`,
 and lets the remote origins in only for that view, after the yes. `allow` is for a host whose pane is already a
 general-purpose browser with no allowlist, as DeepSeek Harness's Browser tab is
-([plugins/dsh](../../plugins/dsh/README.md#remote-type-pages)); `open-artifact doctor --harness <name>` shows each host's
+([plugins/dsh](../../plugins/dsh/README.md#remote-type-pages)); `open-artifacts doctor --harness <name>` shows each host's
 policy for each remote type. `embedOrigins()` lists them with
 `kind: "url"` and `remote: true`; [`examples/harness-node/allowlist.mjs`](../../examples/harness-node/allowlist.mjs)
 leaves them out until `trust(origin)`.
 
+## Type servers from before the rename
+
+A type server built before the rename, on this computer or another, answers `/__open-artifact/*` rather than
+`/__open-artifacts/*`. The daemon asks the new path first; on a 404 it asks the older one, and from then on goes there
+at once, calling reserved actions by their older names (`open-artifact.db.*`, `open-artifact.comments.*`). Its ready
+line and health may carry only the older marker, `openArtifact`; both are accepted. A server on the current
+`@openartifactsai/server-sdk` answers both paths and both markers, reads the `OPEN_ARTIFACT_*` variables an older daemon
+sets, and falls back from `/api/open-artifacts.type.*` to `/api/open-artifact.type.*` the same way.
+
 ## Checking it
 
-`open-artifact doctor` probes each enabled remote type with a plain GET (no body, no token, no secret, no path, no
-redirect followed): `/__open-artifact/health` when it declares `open`, `actions` or `share`, else its base address, and
-`/__open-artifact/actions` when it declares actions. With `--harness <name>`, it warns when that harness's
+`open-artifacts doctor` probes each enabled remote type with a plain GET (no body, no token, no secret, no path, no
+redirect followed): `/__open-artifacts/health` when it declares `open`, `actions` or `share`, else its base address, and
+`/__open-artifacts/actions` when it declares actions. With `--harness <name>`, it warns when that harness's
 `embed.remote` is `deny`.
 
 ## See also

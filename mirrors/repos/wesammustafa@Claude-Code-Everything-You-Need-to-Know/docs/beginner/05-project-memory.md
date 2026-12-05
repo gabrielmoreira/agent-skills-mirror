@@ -2,6 +2,8 @@
 
 <sub>**Beginner** · Lesson 5 of 5 · about 20 minutes · Needs: [Your first change, from request to commit](03-first-change.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Decide what Claude should remember](../../courses/real-world/docs/intermediate/01-decide-what-to-remember.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can write a short, true project CLAUDE.md, show that a new session follows it, and decide which memory file each instruction belongs in.

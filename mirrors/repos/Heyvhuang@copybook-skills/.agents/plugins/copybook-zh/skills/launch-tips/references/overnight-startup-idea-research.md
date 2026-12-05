@@ -1,6 +1,6 @@
 # Overnight market research for startup ideas
 
-Looking for a startup idea people would pay for: a night of quoted, linked complaints, then 3 scored ideas nobody covers yet.
+Looking for a startup idea people would pay for: a night of quoted, linked complaints, then 3 scored ideas with a 14-day MVP plan.
 
 ## Steps
 

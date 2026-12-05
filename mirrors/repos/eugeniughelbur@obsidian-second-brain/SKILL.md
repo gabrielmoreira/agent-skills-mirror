@@ -986,7 +986,7 @@ Plain English: "what's hot on X about AI", "X pulse on vibe coding", "what shoul
 
 ### `/research [topic]`
 
-**Web research with citations** via Perplexity Sonar Pro. Deep dossier: summary, key facts (with recency markers), timeline, key players, contrarian views, further reading, open questions.
+**Web research with citations** via Perplexity's Agent API. Deep dossier: summary, key facts (with recency markers), timeline, key players, contrarian views, further reading, open questions.
 
 Steps:
 1. Resolve the topic
@@ -1005,9 +1005,9 @@ Plain English: "research X", "look up X", "find me info on X". Note: "do deep re
 
 Steps (4 phases):
 1. **Vault scan** - find existing notes mentioning the topic (the baseline)
-2. **Gap analysis** - Perplexity sonar-pro identifies what's missing/stale, emits 3-5 targeted queries
+2. **Gap analysis** - Perplexity at medium effort identifies what's missing/stale, emits 3-5 targeted queries
 3. **Gap-fill** - runs each query via Perplexity (web) or Grok+Live Search (X)
-4. **Synthesis** - Perplexity sonar-deep-research produces a delta report (what's new, what's confirmed, contradictions, recommended vault updates, open questions)
+4. **Synthesis** - Perplexity at high effort produces a delta report (what's new, what's confirmed, contradictions, recommended vault updates, open questions)
 
 Then:
 - Writes synthesis to `Research/Deep/YYYY-MM-DD - <slug>.md`
@@ -1299,6 +1299,24 @@ A background agent that fires automatically whenever Claude compacts the convers
 **Debugging:** The agent logs to `/tmp/obsidian-bg-agent.log`. Check there if updates aren't appearing.
 
 **Safety:** The agent never deletes, archives, or merges anything. It only adds or updates. If the summary has nothing vault-worthy, it exits without touching the vault.
+
+---
+
+## Idle Save (Stop + SessionEnd Hook)
+
+Saves a chat to the vault when nobody asked. Without it, the vault learns what a session did only when the user runs `/obsidian-save`.
+
+**What it does:** After each reply a timer starts. If the chat is still quiet when it ends (5 minutes by default), a headless `claude -p` saves the new part of the chat, the way `/obsidian-save` does. When a chat closes or is cleared, it saves at once.
+
+**What it sends:** only what the user and the agent said since the last save, read with the `scripts/session_archive.py` chat reader. Tool calls, tool output and injected context are dropped, and secret-shaped strings are masked. A hand-run `/obsidian-save` moves the start past what it saved. A failed save gives its turns back for the next one.
+
+**Setup:** set `OBSIDIAN_IDLE_SAVE_ENABLED=1` in the `env` section of `~/.claude/settings.json`. A plugin install registers the hooks itself. A skill install also needs the `hooks` block from [`hooks/idle-save.hook.example.json`](hooks/idle-save.hook.example.json).
+
+**Knobs:** `OBSIDIAN_IDLE_SAVE_SECONDS` (default 300), `OBSIDIAN_IDLE_SAVE_MODEL` (default `sonnet`), `OBSIDIAN_IDLE_SAVE_MIN_CHARS` (default 1500). Each save is one extra Claude run.
+
+**Debugging:** every decision is one JSON line in `<vault>/.claude-runs/YYYY-MM-DD.jsonl` with `"hook": "idle-save"` (`starting`, `completed`, `failed`, `too_small`, `busy`). The headless run's own output is in `~/.config/obsidian-second-brain/idle-save/run.log`.
+
+**Safety:** same limits as the PostCompact agent: filesystem tools only, no MCP, add or update only. The save also runs with every hook off, so your own hooks do not fire on each save. One save runs at a time across all sessions. It skips headless runs, so it never saves its own run or the PostCompact agent's.
 
 ---
 

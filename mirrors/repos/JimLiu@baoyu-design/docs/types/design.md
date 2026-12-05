@@ -23,9 +23,9 @@
 
 ### Create a design canvas
 ```text
-/open-artifact design three landing page options for a specialty coffee roaster
-/open-artifact design mobile onboarding flow (4 screens) with interactive Play mode
-/open-artifact design an A4 conference poster using our brand design system
+/open-artifacts design three landing page options for a specialty coffee roaster
+/open-artifacts design mobile onboarding flow (4 screens) with interactive Play mode
+/open-artifacts design an A4 conference poster using our brand design system
 ```
 
 ### Edit, preview & export
@@ -54,11 +54,11 @@
 
 ### Using a Gemini model?
 
-On a Gemini model (in [Antigravity](../../plugins/antigravity/README.md) or another app), pair Design with Google's [`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) skill: it guides visual direction, color, typography, layout and motion, while the Design skill covers how the canvas is written. Open Artifact does not ship it; install it from [`google-gemini/demolab`](https://github.com/google-gemini/demolab) as that repository's README describes (for one skill: `npx skills add google-gemini/demolab --skill gemini-frontend-design`). Without it, the agent mentions the link once before it starts a design, so you can install it first, and goes on without it unless you say otherwise.
+On a Gemini model (in [Antigravity](../../plugins/antigravity/README.md) or another app), pair Design with Google's [`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) skill: it guides visual direction, color, typography, layout and motion, while the Design skill covers how the canvas is written. Open Artifacts does not ship it; install it from [`google-gemini/demolab`](https://github.com/google-gemini/demolab) as that repository's README describes (for one skill: `npx skills add google-gemini/demolab --skill gemini-frontend-design`). Without it, the agent mentions the link once before it starts a design, so you can install it first, and goes on without it unless you say otherwise.
 
 ## How to use (for agents)
 
-- **Type ID**: `design` (`type_url: "open-artifact://type/design"`)
+- **Type ID**: `design` (`type_url: "open-artifacts://type/design"`)
 - **Storage model**: Project files under `<root>/project/`:
   - `project/canvas.json` — index (`v: 3`, `createdOnFiles`, `title`, `launch`, `pages`, `boards`, `order`, `notes`, `designSystems`).
   - `project/<path>.dc.html` — one Design Component file per artboard (`Main.dc.html` as entry; frame `w`/`h` between 40 and 8000 px).
@@ -69,11 +69,11 @@ On a Gemini model (in [Antigravity](../../plugins/antigravity/README.md) or anot
 
 | Task | Under daemon (MCP tools) | Standalone CLI (`artifact-types/design/scripts/cli.mjs`) |
 | --- | --- | --- |
-| Create | `Artifact {action: "publish", type_url: "open-artifact://type/design", title, open: "after_first_write"}` | `open-artifact open <root> --type design --title "<title>" --json` |
+| Create | `Artifact {action: "publish", type_url: "open-artifacts://type/design", title, open: "after_first_write"}` | `open-artifacts open <root> --type design --title "<title>" --json` |
 | Write artboards | Write `<root>/project/canvas.json` and `*.dc.html` with file tools (or `Artifact publish` with `if_match`) | Write directly under `<root>/project/` |
-| Upload assets | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifact upload <root> <file>...` |
-| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| Inspect selection | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| Upload assets | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifacts upload <root> <file>...` |
+| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| Inspect selection | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Key rules for agents
 1. Check for an existing `design-system` first. If using one with a component bundle (`window.<Ns>`), mount its real components rather than hand-coding look-alikes, and copy its files under `project/ds/<folder>/`.

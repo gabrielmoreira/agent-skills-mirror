@@ -2,7 +2,7 @@
 
 [简体中文](RELEASING.zh-CN.md)
 
-Open Artifact Desktop ships for macOS Apple Silicon as a Developer ID signed, hardened, notarized and stapled app
+Open Artifacts Desktop ships for macOS Apple Silicon as a Developer ID signed, hardened, notarized and stapled app
 inside a ZIP and a signed, notarized, stapled DMG. Its stable bundle ID is `dev.openartifact.desktop`. Desktop,
 its lockfile and the bundled runtime use the same version. Signed releases check GitHub for desktop updates;
 the runtime's own updates are separate. Artifact apps created on the user's Mac still receive local ad hoc signatures.
@@ -14,10 +14,12 @@ Use a **Developer ID Application** certificate with its matching private key, ex
 Keep the encrypted `.p12` and private-key backup outside the repository and store the password separately in a keychain
 or password manager. Verify restoration by importing into a temporary keychain and signing a real executable.
 
-The local setup stores encrypted material under `~/.open-artifact-release/signing/`, with an inventory identifying
+The local setup stores encrypted material under `~/.open-artifacts-release/signing/`, with an inventory identifying
 the certificate, Team ID and the password's keychain service/account. A local backup still needs a separate secure
 backup for recovery on another Mac. Never commit or upload private keys, `.p12`, `.p8`, passwords or keychain databases
-as release files or Actions artifacts.
+as release files or Actions artifacts. A setup made before the rename to Open Artifacts can keep its
+`~/.open-artifact-release/` folder and its `open-artifact-notary` profile: nothing reads the folder by name, and
+`OA_NOTARY_PROFILE` names the profile.
 
 Public identity lookup:
 
@@ -29,9 +31,9 @@ For notarization use either an Apple Account with an **app-specific password** o
 The normal Apple Account password is not a notarization credential. Configure a local profile interactively:
 
 ```bash
-xcrun notarytool store-credentials open-artifact-notary \
+xcrun notarytool store-credentials open-artifacts-notary \
   --apple-id '<Apple Account>' --team-id '<TEAM_ID>'
-xcrun notarytool history --keychain-profile open-artifact-notary
+xcrun notarytool history --keychain-profile open-artifacts-notary
 ```
 
 For a team API key, use `--key /secure/AuthKey_<KEY_ID>.p8 --key-id <KEY_ID> --issuer <ISSUER_ID>` instead.
@@ -53,7 +55,7 @@ Create the repository Environment **`macos-release`**, allowing the `main` branc
 Alternatively replace the two Apple Account secrets with `OA_NOTARY_API_KEY_BASE64`, `OA_NOTARY_KEY_ID` and
 `OA_NOTARY_ISSUER_ID` (team API key). Configure one notarization method. Secrets are supplied only to the credential
 step. It imports the certificate into a temporary keychain, signs/runs a probe, checks the exact fingerprint and
-Apple access, and stores a temporary `open-artifact-notary` profile. The keychain password is generated for each run.
+Apple access, and stores a temporary `open-artifacts-notary` profile. The keychain password is generated for each run.
 An `always()` cleanup step restores the keychain search list and deletes the temporary material on success or failure.
 
 Start with the **Desktop macOS** workflow, `mode=validate`, on `main`. This checks credentials without building or
@@ -66,8 +68,9 @@ gh workflow run desktop-macos.yml --ref main -f mode=package
 
 All modes validate the tag input before checkout and require its commit to be on `origin/main` before executing
 repository code or accessing signing credentials. `package` builds and tests the runtime and desktop app, signs and notarizes the app and DMG, and uploads only the ZIP,
-DMG, two `.sha256` files, `release.json` and `desktop-updates-darwin-arm64.json` as the
-`open-artifact-desktop-macos-arm64` Actions artifact (14 days).
+DMG, two `.sha256` files, `release.json` and `open-artifacts-updates-darwin-arm64.json`, plus the update files of
+Open Artifact 0.19.x apps (`Open-Artifact-<VERSION>-darwin-arm64.zip` and `desktop-updates-darwin-arm64.json`, see
+[below](#from-open-artifact-019x)), as the `open-artifacts-desktop-macos-arm64` Actions artifact (14 days).
 It creates no GitHub Release. The workflow uses a native arm64 `macos-15` runner; no Rust/WASM rebuild is needed because
 the generated WASM is committed.
 
@@ -86,7 +89,8 @@ gh workflow run desktop-macos.yml --ref main -f mode=publish -f tag=desktop-v<VE
 
 Both paths build from the tag, run desktop checks, notarize/staple the app before archiving, verify the extracted ZIP's
 signature, fingerprint, ticket and Gatekeeper assessment, separately sign/notarize/staple the DMG, and test the signed
-packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option.
+packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option;
+it declares `open-artifacts` and, for links written before the rename, `open-artifact`.
 
 The separate publisher receives no Apple secrets. It checks the source, signer and file hashes, creates a draft,
 uploads and downloads every asset for comparison, publishes, then checks anonymous public downloads. Desktop tags
@@ -99,11 +103,11 @@ version/tag. The source commit, signer, Apple submission IDs and SHA-256 hashes 
 ## Desktop automatic updates
 
 Release packaging sets `desktopUpdates: true` in the signed app's package metadata and generates
-`desktop-updates-darwin-arm64.json` from the final notarized ZIP. This static Squirrel JSON feed names the stable
+`open-artifacts-updates-darwin-arm64.json` from the final notarized ZIP. This static Squirrel JSON feed names the stable
 version, GitHub ZIP URL, byte count and SHA-256. The publisher verifies these against the ZIP and includes the feed
 in all upload and public download checks. No mutable branch feed, update server or change to GitHub Latest is needed.
 
-The app checks the public `JimLiu/open-artifact` GitHub Releases API 15 seconds after launch and every 6 hours,
+The app checks the public `openartifactsai/open-artifacts` GitHub Releases API 15 seconds after launch and every 6 hours,
 selecting the highest newer stable `desktop-v*` release with an uploaded arm64 ZIP and feed. Drafts, prereleases,
 npm tags and releases without update metadata are skipped. API or metadata failures show a retryable error.
 Settings → Desktop application updates and the app menu's Check for App Updates offer manual checks. A newer version
@@ -127,6 +131,48 @@ incorrect SHA-256 and a damaged code signature, cancellation at the unsaved-work
 save, native restart/installation and retained document content. The installed bytes, signature, stapled ticket and
 Gatekeeper assessment matched the notarized target. The fixtures use a dedicated repository, bundle ID and profile;
 they are test versions, separate from production releases. Test mode remains unable to check or install updates.
+
+### From Open Artifact 0.19.x
+
+Desktop apps released before the rename (Open Artifact 0.19.x) ask the releases of `JimLiu/open-artifact` for
+`desktop-updates-darwin-arm64.json` and `Open-Artifact-<VERSION>-darwin-arm64.zip`, and accept only a feed whose ZIP
+address is `https://github.com/JimLiu/open-artifact/releases/download/desktop-v<VERSION>/Open-Artifact-<VERSION>-darwin-arm64.zip`.
+So that they keep updating:
+
+- Each release also carries the same signed ZIP under its old name and the old feed naming it at that address
+  (`writeUpdateFeed`; `validateCandidate` and the publisher check both against the signed ZIP). Apps of now read only
+  `open-artifacts-updates-darwin-arm64.json`, so the two feeds never mix.
+- After the repository moved to `openartifactsai/open-artifacts`, GitHub sends the old repository's API and download
+  addresses on to it. **Never create a repository named `JimLiu/open-artifact` again** (nor fork into that name): that
+  ends the redirect, and every 0.19.x app stops finding updates.
+- The ZIP is the same signed app (bundle ID `dev.openartifact.desktop`, same Team ID), so the native updater takes it
+  as an update of the installed app.
+
+What a person with 0.19.x sees:
+
+1. The app finds the new version as before (after launch, every 6 hours, or Check for App Updates), downloads it with
+   progress and installs it on Restart and Update or at quit. The new app takes the old one's place: the package keeps
+   its file name, `/Applications/Open Artifact.app`; inside, it is Open Artifacts. Renaming the package by hand is
+   fine. Installing from the new DMG instead puts `Open Artifacts.app` beside the old one, which can then be deleted.
+2. At its first start, before anything opens it, `~/Library/Application Support/Open Artifact` is renamed to
+   `Open Artifacts`, with a link left at the old path for older copies and for artifact apps built by 0.19.x: the
+   window, the settings (`settings.json`, update preferences included) and the sign-ins are kept. If an old copy still
+   runs in that folder, the new start hands over to it, as a second start does, and the rename waits for a start
+   without it; a rename that fails keeps the old folder in use and is tried again next time.
+3. Sign-ins and site data stay readable: a session folder made before the rename keeps using the keychain item
+   "Open Artifact Safe Storage" (recorded in its `safe-storage.json`), and the partitions' folders take their new names.
+4. Artifacts installed as apps stay in `~/Applications/Open Artifact Apps` and keep working; they are rebuilt and
+   uninstalled there. New installs go to `~/Applications/Open Artifacts Apps`, and the old folder is removed once it
+   holds no app.
+5. `open-artifact://artifact/<id>` links written before keep opening their artifacts.
+
+The compatibility code is in `src/legacy.ts`. Turning the bridge off later (`LEGACY_UPDATE_BRIDGE`) leaves 0.19.x apps
+two steps: to the newest release that still carries the old files, then from there.
+
+Before the first release under the new name, rehearse it like the drill above: a signed 0.19.x app updating to the
+candidate through the moved repository, then signing in, the settings and an installed artifact app checked after the
+restart. The unit tests run 0.19.2's own feed check against the release files, but not the native updater, the
+keychain or GitHub's redirect.
 
 ## Local packaging and checks
 

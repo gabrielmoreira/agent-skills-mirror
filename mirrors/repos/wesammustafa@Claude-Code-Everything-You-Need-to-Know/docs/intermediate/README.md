@@ -2,6 +2,8 @@
 
 <sub>**Intermediate** · about 4 hours · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. Learn this level in the course's [Intermediate level](../../courses/real-world/docs/intermediate/README.md). The page stays only because Claude Code Quest's tests are built from it.
+
 One developer's setup. You shape Claude Code to your own project: skills, project memory, model and effort, permissions and the sandbox, hooks, subagents, MCP servers and plugins.
 
 ## You're ready for this level if you can

@@ -145,7 +145,7 @@ Each rule below is a correction the code forced. The *Why* cites the source.
 | Sample numbers | A number in a fictional company's sample data is fine. A number that reads as a Kortix metric, ranking or certification is not. | solutions/types |
 | Screenshots | Never swap a built artifact for a picture of a product surface that does not exist. | solutions/types |
 | Third-party tools | Name a third-party tool only if it is in the connector catalog. | solutions/types |
-| Self-host | The first run asks six things and no model key. GitHub connects in the dashboard (Settings → Git). Models are BYOK in the app. Pipedream is optional. The stack has no Redis and no separate worker. Link `/docs/host`. | self-hosted |
+| Self-host | The first run asks six things and no model key. GitHub connects in the dashboard (Settings → Git). Models are BYOK in the app. Composio is optional. The stack has no Redis and no separate worker. Link `/docs/host`. | self-hosted |
 | Desktop and mobile | macOS ships one universal `.dmg`. Linux desktop is x86_64 only. No Windows CLI binary: say "macOS and Linux, WSL on Windows". No Chrome extension exists. Neither mobile app is public: show a status, not a store link. State re-verified before each launch. | download (gate dated v0.11.0, 2026-07-28) |
 | About page | Training, RL and evals are not shipped. Write them as direction, in the future tense. | about |
 | Careers | Invent nothing about employment: no salary band, equity, benefits, headcount or remote policy. The only locations are Belgrade, Serbia and San Francisco. Ask for a link to a CV, never an attachment. No ATS, no jobs alias. | careers |

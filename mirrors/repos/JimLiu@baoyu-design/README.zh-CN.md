@@ -1,13 +1,13 @@
-# Open Artifact
+# Open Artifacts
 
 [English](README.md) · 简体中文 · [日本語](README.ja.md)
 
 > **前身是 `baoyu-design`。** 本项目由 [baoyu-design](https://github.com/JimLiu/baoyu-design)（旧地址会自动跳转到这里）
-> 演变而来。baoyu-design 把 claude.ai 风格的 Artifact 类型带到了本地编码 Agent 上，每种类型一个 skill。Open Artifact
-> 把它们重做成一套开放、不绑定任何 Agent 的格式：一个本地守护进程（daemon）、一个页面框架、一个 `/open-artifact`
+> 演变而来。baoyu-design 把 claude.ai 风格的 Artifact 类型带到了本地编码 Agent 上，每种类型一个 skill。Open Artifacts
+> 把它们重做成一套开放、不绑定任何 Agent 的格式：一个本地守护进程（daemon）、一个页面框架、一个 `/open-artifacts`
 > skill，再为每个 Agent 应用各配一个插件。
 
-**Open Artifact 让任何编码 Agent 都能做出可以打开、编辑、评论的东西，而不只是一堆文件。** 你让 Agent 做一份幻灯片、
+**Open Artifacts 让任何编码 Agent 都能做出可以打开、编辑、评论的东西，而不只是一堆文件。** 你让 Agent 做一份幻灯片、
 一套 UI 设计、一个设计系统、一块白板、一张表格、一个数据看板、一份文档或一段短动画，Agent 写出一个普通的文件夹；本地页面用真正的编辑器打开它，你可以直接改标题、
 挪便利贴、留评论、导出。点"Send to agent"，你的评论就回到 Agent 的会话里。
 
@@ -18,7 +18,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 里的工具，每个连接器都要你先允许（见[设置](docs/settings.zh-CN.md#模型允许和连接器)）。
 
 ```
-  你 ──"/open-artifact slides a 6-slide pitch"──▶ Agent（Claude Code、Codex、Cursor、Copilot……）
+  你 ──"/open-artifacts slides a 6-slide pitch"──▶ Agent（Claude Code、Codex、Cursor、Copilot……）
                                                     │ 写文件
                                                     ▼
                                           ./my-deck/project/deck.json + slides/*.html
@@ -32,14 +32,14 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 完整的双语（中/英）用户与 Agent 文档在 [docs/](docs/README.zh-CN.md)：
 
-- [什么是 Open Artifact？](docs/overview.zh-CN.md) — 核心概念、核心优势与快速上手。
+- [什么是 Open Artifacts？](docs/overview.zh-CN.md) — 核心概念、核心优势与快速上手。
 - [Artifact 类型总览](docs/artifact-types.zh-CN.md) — 对比全部 9 种类型、选型建议与存储模型。
 - [Agent 使用指南](docs/agent-guide.zh-CN.md) — MCP 工具、CLI 回退、生命周期、评论处理与安全边界。
-- [设置，以及作品存在哪里](docs/settings.zh-CN.md) — 放在项目里还是 `~/OpenArtifact` 下、怎么选，以及 `open-artifact config`。
+- [设置，以及作品存在哪里](docs/settings.zh-CN.md) — 放在项目里还是 `~/OpenArtifacts` 下、怎么选，以及 `open-artifacts config`。
 
 ### 在做 Agent 产品？
 
-如果你发布的是一个 Agent 应用（桌面应用、IDE 扩展、命令行，或带本地助手的网页应用），可以把 Open Artifact 做进去：你的 Agent 通过它自己的工具创建作品，页面显示在你的界面里，人从页面发出的评论送到正确的会话。从[把 Open Artifact 接入 Agent 产品](docs/integrating.zh-CN.md)开始；Node SDK 是 [`@open-artifact/harness-kit`](packages/harness-kit/README.md)，[examples/](examples/README.md) 里有可以运行的适配器。不是用 JavaScript 写的应用用 stdio 桥（`open-artifact harness --stdio`）。
+如果你发布的是一个 Agent 应用（桌面应用、IDE 扩展、命令行，或带本地助手的网页应用），可以把 Open Artifacts 做进去：你的 Agent 通过它自己的工具创建作品，页面显示在你的界面里，人从页面发出的评论送到正确的会话。从[把 Open Artifacts 接入 Agent 产品](docs/integrating.zh-CN.md)开始；Node SDK 是 [`@openartifactsai/harness-kit`](packages/harness-kit/README.md)，[examples/](examples/README.md) 里有可以运行的适配器。不是用 JavaScript 写的应用用 stdio 桥（`open-artifacts harness --stdio`）。
 
 ## Artifact 类型
 
@@ -62,45 +62,49 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 ### 1. 作为 Agent 应用的插件（推荐）
 
-安装 **Node.js 22.18+**，然后到 [GitHub Releases](https://github.com/JimLiu/open-artifact/releases) 的
-**Assets** 下载 `open-artifact-plugins.zip`。解压到一个长期保留的位置，用解压出的 `open-artifact-plugins/`
+安装 **Node.js 22.18+**，然后到 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 的
+**Assets** 下载 `open-artifacts-plugins.zip`。解压到一个长期保留的位置，用解压出的 `open-artifacts-plugins/`
 目录按下表安装。包内已包含 skill、后台服务和编辑器。DeepSeek Harness 直接从 npm 安装预构建包。
 
 | Agent 应用 | 安装方法 |
 |---|---|
-| [Claude Code](plugins/claude-code/README.md)（CLI、桌面版、IDE） | 把解压目录添加为插件市场，再安装 `open-artifact@open-artifact`。 |
-| [Codex](plugins/codex/README.md)（CLI、应用）和 ChatGPT 桌面版 | 用 `codex plugin marketplace add` 添加解压目录，再到 Plugins 安装 **Open Artifact**。 |
-| [Cursor](plugins/cursor/README.md) | 把解压出的 `cursor/` 复制到 `~/.cursor/plugins/local/open-artifact`，再运行 **Developer: Reload Window**。 |
-| [GitHub Copilot](plugins/copilot/README.md) CLI | 把解压目录添加为插件市场，再安装 `open-artifact@open-artifact`。 |
+| [Claude Code](plugins/claude-code/README.md)（CLI、桌面版、IDE） | 把解压目录添加为插件市场，再安装 `open-artifacts@open-artifacts`。 |
+| [Codex](plugins/codex/README.md)（CLI、应用）和 ChatGPT 桌面版 | 用 `codex plugin marketplace add` 添加解压目录，再到 Plugins 安装 **Open Artifacts**。 |
+| [Cursor](plugins/cursor/README.md) | 把解压出的 `cursor/` 复制到 `~/.cursor/plugins/local/open-artifacts`，再运行 **Developer: Reload Window**。 |
+| [GitHub Copilot](plugins/copilot/README.md) CLI | 把解压目录添加为插件市场，再安装 `open-artifacts@open-artifacts`。 |
 | VS Code 里的 [GitHub Copilot](plugins/copilot/README.md) | 运行 **Chat: Install Plugin from Source**，选择解压出的 `copilot/`。 |
-| [Antigravity](plugins/antigravity/README.md) | 运行 `agy plugin install https://github.com/JimLiu/open-artifact-agy`（或把解压出的 `antigravity/` 复制到 `~/.gemini/config/plugins/open-artifact`），然后重启应用。 |
-| [Grok Build](plugins/grok/README.md) | 运行 `grok plugin install JimLiu/open-artifact-grok --trust`（或用 `grok plugin install` 安装解压出的 `grok/`），再开一个新的 `grok` 会话。 |
-| [ZCode](plugins/zcode/README.md) | 在插件市场里把解压出的 `zcode/` 添加为插件市场，再从列表安装 **Open Artifact**。 |
-| [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | 运行 `devin plugins install --local "/path/to/open-artifact-plugins/devin"`，再开一个新会话。 |
-| [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/JimLiu/open-artifact-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
+| [Antigravity](plugins/antigravity/README.md) | 运行 `agy plugin install https://github.com/openartifactsai/open-artifacts-agy`（或把解压出的 `antigravity/` 复制到 `~/.gemini/config/plugins/open-artifacts`），然后重启应用。 |
+| [Grok Build](plugins/grok/README.md) | 运行 `grok plugin install openartifactsai/open-artifacts-grok --trust`（或用 `grok plugin install` 安装解压出的 `grok/`），再开一个新的 `grok` 会话。 |
+| [ZCode](plugins/zcode/README.md) | 在插件市场里把解压出的 `zcode/` 添加为插件市场，再从列表安装 **Open Artifacts**。 |
+| [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | 运行 `devin plugins install --local "/path/to/open-artifacts-plugins/devin"`，再开一个新会话。 |
+| [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
 | [网页版 ChatGPT](plugins/chatgpt/README.md) | 从解压出的 `chatgpt/` 运行预构建连接器，再通过 HTTPS 接入。 |
-| [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifact) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifact`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifact`。 |
-| [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifact`，再开一个新的 Pi 会话。 |
-| [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifact`，再开一个新的 OMP 会话。 |
-| [Hermes Agent](plugins/hermes/README.zh-CN.md) | 把解压出的 `hermes/` 文件夹链接为 `~/.hermes/plugins/open-artifact`，运行 `hermes plugins enable open-artifact`，再用 `hermes config set plugins.entries.open-artifact.allow_gateway_injection true` 允许它发起新一轮。 |
+| [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifacts`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifacts`。 |
+| [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifacts`，再开一个新的 Pi 会话。 |
+| [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifacts`，再开一个新的 OMP 会话。 |
+| [Hermes Agent](plugins/hermes/README.zh-CN.md) | 把解压出的 `hermes/` 文件夹链接为 `~/.hermes/plugins/open-artifacts`，运行 `hermes plugins enable open-artifacts`，再用 `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true` 允许它发起新一轮。 |
 
 升级时下载新版 ZIP，把解压目录替换到原来的路径，再按表中对应的指南刷新插件。如果原来的插件市场还指向源码仓库，
 按对应指南把市场切换到解压目录。
 
-DeepSeek Harness 有新版时，可以在 Open Artifact 页面点击「更新」。如果之前链接的是本地源码目录，先在插件页面
-移除该插件，再从 npm 添加 `dsh-open-artifact`。
+从 Open Artifact（0.22 及以前，插件名是 `open-artifact`）升级过来：换装之前，旧插件照常能用，它的运行时也照常自动更新。
+换装就是卸载旧插件，再按上表安装 `open-artifacts`；细节见 [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin)，
+各应用的命令在对应指南里。
+
+DeepSeek Harness 有新版时，可以在 Open Artifacts 页面点击「更新」。如果之前链接的是本地源码目录，先在插件页面
+移除该插件，再从 npm 添加 `dsh-open-artifacts`。
 
 在新会话里试试下面的提示语。
 
 ```text
-/open-artifact slides a 6-slide pitch for this repo
-/open-artifact design three landing page options for a coffee shop
-/open-artifact whiteboard a retro board for last sprint
-/open-artifact sheets 按类别统计并汇总的月度预算表
-/open-artifact data 基于 signups.csv 制作按月注册看板
-/open-artifact docs 一份 2027 年的招聘计划，包括岗位、预算和时间线
-/open-artifact motion a 20-second launch animation for this app
-/open-artifact page a team lunch poll that remembers every vote
+/open-artifacts slides a 6-slide pitch for this repo
+/open-artifacts design three landing page options for a coffee shop
+/open-artifacts whiteboard a retro board for last sprint
+/open-artifacts sheets 按类别统计并汇总的月度预算表
+/open-artifacts data 基于 signups.csv 制作按月注册看板
+/open-artifacts docs 一份 2027 年的招聘计划，包括岗位、预算和时间线
+/open-artifacts motion a 20-second launch animation for this app
+/open-artifacts page a team lunch poll that remembers every vote
 ```
 
 插件会添加 `Artifact`、`ArtifactData` 和 `ArtifactComments` 三个 MCP 工具、这个 skill，以及把页面评论带回会话的
@@ -115,15 +119,15 @@ Agent。不支持 MCP Apps 的应用看不到这个工具。Codex 的卡片只�
 用 [Skills CLI](https://github.com/vercel-labs/skills) 安装预构建的 skill。它自带后台服务，Agent 通过命令行使用：
 
 ```bash
-npx skills add JimLiu/open-artifact-skills -g
+npx skills add openartifactsai/open-artifacts-skills -g
 ```
 
-升级用 `npx skills update`。每个版本都会提交到 [JimLiu/open-artifact-skills](https://github.com/JimLiu/open-artifact-skills)
-并打上 `vX.Y.Z` tag。不用 Skills CLI 的话，把解压目录里的 `codex/skills/open-artifact/` 复制到 Agent 的 skill 目录。
+升级用 `npx skills update`。每个版本都会提交到 [openartifactsai/open-artifacts-skills](https://github.com/openartifactsai/open-artifacts-skills)
+并打上 `vX.Y.Z` tag。不用 Skills CLI 的话，把解压目录里的 `codex/skills/open-artifacts/` 复制到 Agent 的 skill 目录。
 在解压目录中可以运行：
 
 ```bash
-node codex/skills/open-artifact/scripts/open-artifact.mjs artifact '{"action":"list","scope":"types"}'
+node codex/skills/open-artifacts/scripts/open-artifacts.mjs artifact '{"action":"list","scope":"types"}'
 ```
 
 ### 3. 单独使用某一种类型
@@ -147,13 +151,13 @@ CLI 可以看到完整列表。
 - [家里或办公室内网的站点](docs/hosting-lan.zh-CN.md)：不要域名，走 http。
 - [带域名的自有服务器站点](docs/hosting-server.zh-CN.md)：Docker Compose 加 Caddy、登录方式、AWS。
 - [Cloudflare 上的站点](docs/hosting-cloudflare.zh-CN.md)：一个 Worker，加 D1 和 Durable Objects。
-- [连接你的电脑和 Agent](docs/connecting-agents.zh-CN.md)：`open-artifact remote add`、发布、自动发布新建的作品、安装时的
+- [连接你的电脑和 Agent](docs/connecting-agents.zh-CN.md)：`open-artifacts remote add`、发布、自动发布新建的作品、安装时的
   预设、远程 MCP、仪表盘的数据。
 - [插件](docs/plugins.zh-CN.md)：接入公司账号登录、来自你自己服务的权限、操作规则、事件通知和邀请邮件；怎么用插件，怎么写插件。
 
 ## 开发
 
-由于 PR 较多、维护精力有限，目前不再接受外部 PR；如遇到问题，请描述清楚后[提交 Issue](https://github.com/JimLiu/open-artifact/issues/new/choose)。本地环境准备和 Issue 说明见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
+由于 PR 较多、维护精力有限，目前不再接受外部 PR；如遇到问题，请描述清楚后[提交 Issue](https://github.com/openartifactsai/open-artifacts/issues/new/choose)。本地环境准备和 Issue 说明见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
 
 ### 从源码构建
 
@@ -188,22 +192,28 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
 
 ### 发布
 
-`node scripts/build-npm.mjs` 把要发布的包整理到 `dist/npm/`：`@open-artifact/*` 库包（编译成 JavaScript，带类型声明）、
-`@open-artifact/cli`（自带 daemon 的 `open-artifact` 命令）、`dsh-open-artifact`、`pi-open-artifact` 和 `omp-open-artifact`。发布新版的步骤：
+`node scripts/build-npm.mjs` 把要发布的包整理到 `dist/npm/`：`@openartifactsai/*` 库包（编译成 JavaScript，带类型声明）、
+`@openartifactsai/cli`（自带 daemon 的 `open-artifacts` 命令）、`dsh-open-artifacts`、`pi-open-artifacts` 和 `omp-open-artifacts`。发布新版的步骤：
 
 1. 改高版本号（所有包和插件清单共用一个版本号）。
 2. 运行 `node scripts/changelog.mjs` 列出上一个 tag 以来的提交，据此在 [CHANGELOG.md](CHANGELOG.md) 顶部加一节
    `## [x.y.z] - 日期`，按 Added / Changed / Fixed 写清用户能感知的变化，并在文末补上对比链接。
 3. 提交后推送 tag（如 `v0.9.0`）。CHANGELOG.md 里没有这个版本的条目时，[Publish to npm](.github/workflows/publish-npm.yml)
    工作流会直接停下。有对应条目时，工作流通过 trusted publishing 发布 npm 上还没有的版本，并在该 tag 的 GitHub Release
-   上传 `open-artifact-plugins.zip`，用该条目作为发布说明。之后它从同一个 tag 构建、检查并部署[官网](website/README.md)。
+   上传 `open-artifacts-plugins.zip`，用该条目作为发布说明。官网不在本仓库维护，在发布之后另行部署。
 
 在本机也可以运行 `node scripts/publish-npm.mjs` 发布 npm 包，可加 `--dry-run` 预览。
 新包首次发布时，用 `node scripts/publish-npm.mjs --claim` 发布已准备好的包，并将工作流设为其 trusted publisher。
 
-Open Artifact Desktop 共用版本号，使用独立的 `desktop-v<版本>` tag。[Desktop macOS 工作流](.github/workflows/desktop-macos.yml)
+0.23.0 是改名为 Open Artifacts 后的第一版，还要在本机用旧名字再发一次，让按旧名字装的东西能更新上来：
+`node scripts/build-npm.mjs --legacy` 准备 `@open-artifact/cli`、`dsh-open-artifact`、`pi-open-artifact` 和 `omp-open-artifact`，
+`node scripts/publish-npm.mjs --legacy` 发布它们，之后 `node scripts/publish-npm.mjs --deprecate-legacy` 把旧名字标为 deprecated
+（见 [Build, test and release](docs/references/build-test-release.md#releasing)）。
+
+Open Artifacts Desktop 共用版本号，使用独立的 `desktop-v<版本>` tag。[Desktop macOS 工作流](.github/workflows/desktop-macos.yml)
 完成 Developer ID 签名、Apple 公证并在 GitHub 发布 ZIP / DMG 和更新清单。macOS Apple Silicon 正式签名版默认从
 GitHub 检查桌面应用更新；有更新时，侧边栏“设置”右边显示更新按钮，点击可查看下载进度并重启安装，也可开启自动下载。
+Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装成应用的作品和 `open-artifact://` 链接都保留。
 配置见[桌面应用发布指南](apps/desktop/RELEASING.zh-CN.md)。
 
 ## 仓库结构
@@ -211,14 +221,14 @@ GitHub 检查桌面应用更新；有更新时，侧边栏“设置”右边显�
 | 路径 | 内容 |
 |---|---|
 | `artifact-types/` | 九种类型，各自是一个 skill：`SKILL.md`、`reference/`、`artifact-type.json`（`page` 没有自己的编辑器和 CLI）。 |
-| `skills/open-artifact/` | 统一的 `/open-artifact <type>` skill；`vendor/`（构建产物）里是 daemon。 |
+| `skills/open-artifacts/` | 统一的 `/open-artifacts <type>` skill；`vendor/`（构建产物）里是 daemon。 |
 | `plugins/` | 为各个 Agent 应用打包的 skill，带 hooks 和 MCP 配置（[README](plugins/README.md)）。 |
 | **平台** | |
-| `packages/daemon` | `open-artifact` daemon：类型注册、artifact 库、Agent 工具、MCP、唤醒路由、Harness API。 |
+| `packages/daemon` | `open-artifacts` daemon：类型注册、artifact 库、Agent 工具、MCP、唤醒路由、Harness API。 |
 | `packages/shell` | daemon 的页面：包住每个 artifact 的 Shell 框架，以及首页。 |
 | `packages/protocol` | daemon、harness 适配器、类型服务、Shell 和页面之间共享的类型化协议。 |
 | `packages/harness-kit` | Agent 应用用来连接 daemon、显示页面和接收唤醒的 SDK（[README](packages/harness-kit/README.md)）。 |
-| `packages/runtime` | `window.openartifact`，页面使用的能力 API（文件、上传、用户、Agent、在线状态、下载）。 |
+| `packages/runtime` | `window.openartifacts`，页面使用的能力 API（文件、上传、用户、Agent、在线状态、下载）。 |
 | `packages/type-server`、`packages/server-sdk` | 每种类型的本地服务和 `cli.mjs`；服务端共享代码。 |
 | **类型** | |
 | `packages/slides-core`、`slides-editor` | Slides 的数据模型（HTML 子集、`deck.json`）和编辑器。 |

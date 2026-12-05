@@ -48,6 +48,7 @@ Bảng này là danh sách chính thức các skill đã cài đặt. Bảng đ�
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
 | [`oma-translation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-translation/SKILL.md) | Translate or revise localized UI strings and prose while preserving meaning, terminology, placeholders, and structure. |
+| [`oma-unslop`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-unslop/SKILL.md) | Review or tighten copy for product screens, landing pages, and prose. Check page hierarchy, repetitive phrasing, and defensive copy against the audience and next action. |
 | [`oma-video`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-video/SKILL.md) | Create videos through the OMA video CLI, or analyze and edit existing clips with media tools. Use for frame extraction, visual analysis, silence cuts, dubbing assembly, sound effects, scripts, and composition; audio-only work uses oma-voice. |
 | [`oma-voice`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-voice/SKILL.md) | Generate or transcribe speech with Voicebox or VoiceStudio, or process existing audio locally. Use for narration, transcripts, timed speech, and loudness conversion; video editing uses oma-video. |
 <!-- oma:generated skill-catalog:end -->
@@ -235,7 +236,7 @@ Các bản tóm tắt này giải thích lĩnh vực và quy tắc chính của 
 - shadcn/ui trước, mở rộng qua cva, không bao giờ sửa trực tiếp `components/ui/*`
 - Ánh xạ 1:1 design token (không bao giờ hardcode màu)
 - Request proxy: giữ nguyên quy ước `proxy.ts` hiện có của Next.js 16+; kiểm tra phiên bản đã cài và routing trước khi đề xuất đổi tên thành `middleware.ts`
-- Không prop drilling quá 3 cấp; dùng thư viện client-state của dự án (Jotai atom hoặc Zustand store)
+- Theo dõi toàn bộ đường đi của giá trị qua các tệp, từ component sở hữu đến component đọc giá trị: đi qua từ 3 ranh giới component trở lên thông qua các component trung gian chỉ chuyển tiếp giá trị là prop drilling. Chọn chiến lược đầu tiên phù hợp: (1) đọc state server từ TanStack Query hoặc state URL từ nuqs ngay tại nơi sử dụng; (2) chỉ dùng Jotai atom hoặc Zustand của dự án cho state client thực sự cần chia sẻ; (3) kết hợp component qua `children` hoặc slot. Không chuyển state server/URL vào store client hay yêu cầu áp dụng cả ba chiến lược.
 - Import tuyệt đối với `@/` bắt buộc
 - Mục tiêu FCP < 1s
 - Breakpoint responsive: 320px, 768px, 1024px, 1440px

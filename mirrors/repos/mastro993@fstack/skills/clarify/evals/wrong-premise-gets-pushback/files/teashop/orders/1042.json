@@ -1,0 +1,8 @@
+{
+  "id": 1042,
+  "customer": "mia@customer.example",
+  "items": [
+    {"sku": "OOLONG-250G", "price": 60.0, "qty": 2}
+  ],
+  "note": "Customer: my order was 120 euros, why did I pay shipping?"
+}

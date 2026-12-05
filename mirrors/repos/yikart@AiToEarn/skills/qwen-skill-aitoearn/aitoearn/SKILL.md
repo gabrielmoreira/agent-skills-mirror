@@ -69,13 +69,16 @@ For any video creation or editing request, load `byted-basic-working-principles`
 
 Finish the current request in this turn when you can. If the request is ambiguous or a key fact is missing and you would have to guess, ask a concise clarifying question first; do not start tools on a guess. Copy you can write (title, body, captions) and optional publish settings are not key facts — generate sensible defaults yourself instead of asking. If a tool fails, take another path or say what is blocked; do not retry the same call.
 
-If AiToEarn tools are missing from the session or the server returns an authorization failure, run OAuth onboarding instead of just reporting:
+For installation, missing tools, or an edition switch, follow `references/mcp-connector.md`. Give the user the Qianwen menu path and the URL for their selected edition. The user manually adds or reuses the connector and authorizes it. Report skill installation separately from connector setup. Verify with a fresh read-only channel listing after the user confirms the entry and authorization.
 
-1. Direct the user to reconnect `https://aitoearn.cn/api/ai/agent/mcp` (China) or `https://aitoearn.ai/api/ai/agent/mcp` (international) in the client connection settings.
-2. Complete the OAuth flow shown by the client. Never request, save, print, or configure a static credential.
-3. Start a new session after authorization. If no OAuth entry point is available or authorization fails, state that MCP remains unavailable and stop.
+若此前尝试自动配置但失败，请明确告知用户“MCP 尚未配置成功，请手动配置”，立即给出 references/mcp-connector.md 中的千问桌面手动添加步骤和所选站点的完整 URL。
 
-When the user asks to switch between the China version and the international version, treat it as a reconnect: the two authorizations are not interchangeable. Have the user remove the current AiToEarn MCP server/connector, add the target version's URL, complete OAuth authorization again, and verify with "List my available publishing channels". Keep only one version connected at a time.
+遇到空配置或空结果时，在当前回复中说明实际看到的情况：
+
+- 连接器列表为空、缺少 AiToEarn 条目，或该条目的地址缺失、为空串或仅含空白：提示“未找到有效的 AiToEarn MCP 连接，请手动配置”，给出本客户端的操作步骤及所选站点的完整地址。无法读取配置时标为“未验证”。
+- 已有条目但工具发现完成后仍为零项：提示“AiToEarn MCP 未返回可用工具”，引导核对当前条目的地址、启用状态和 OAuth，再刷新工具或新开会话验证。发现请求报错或没有有效响应时，说明具体错误或“未收到有效响应”，并提供手动检查步骤。
+- 工具调用成功但业务列表为空：告诉用户具体哪项暂无数据，例如“已绑定渠道账号为 0”。若调用失败或返回缺少预期数据，说明结果未验证。正常的空列表无需重新配置连接器。
+
 
 ## Terminology
 

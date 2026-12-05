@@ -220,6 +220,7 @@ throughput investigations, use [debugging-network-issues](debugging-network-issu
 For Tailscale online/DERP with ordinary SSH/TCP timeout, use
 [DERP userspace recovery](tunnel-doctor/SKILL.md#step-2b-1-tailscale-onlinederp-but-ordinary-ssh-tcp-times-out);
 its Step 6 DERP-userspace acceptance branch is the authority for that recovery.
+For a self-hosted checkout stall, use [GitHub Actions route diagnosis](tunnel-doctor/SKILL.md#github-api-and-actions-under-tun).
 For a container healthcheck or internal RPC failure while the host probe succeeds,
 use tunnel-doctor's [container consumer path](tunnel-doctor/SKILL.md#2g-4-deploy-scripts-and-container-healthchecks-probe-localhost-through-proxy).
 For named Peer Relay trials or network speed claims, use
@@ -389,6 +390,10 @@ current/old pickup URLs, load its
 [delivery verification procedure](frontend-visual-qa/references/delivery-verification.md).
 For changed asynchronous loading or saving, or nested zoomable workspaces, use its
 [journey and state matrix](frontend-visual-qa/references/journey-and-page-contracts.md#journey-and-state-matrix).
+For concurrent reads on the same endpoint, follow the
+[parallel response check](frontend-visual-qa/references/browser-driving-and-observation-traps.md#bind-parallel-responses-to-the-action).
+For downloads that move from an embedded browser to a system browser, follow the
+[native handoff check](frontend-visual-qa/references/media-playback-and-output.md#embedded-to-system-browser-downloads).
 For a layout jump or lost selection during a view switch, use the
 [pending-response transition check](frontend-visual-qa/references/browser-driving-and-observation-traps.md#check-layout-and-selection-during-a-pending-response).
 For continuous zoom and level-of-detail changes on the same map, use its
@@ -845,11 +850,11 @@ them instead of restating volatile protocol facts.
 For terminal snapshots, recovery, or finding restored tabs the user cannot see, start with
 the [`ghostty-use` decision tree](ghostty-use/SKILL.md#entry-decision-tree).
 
-To reopen explicit Antigravity conversation IDs with an optional shell alias, [reconstruct the recovery manifest](ghostty-use/SKILL.md#no-suitable-snapshot-reconstruct-the-recovery-manifest) using [ghostty_session.py](ghostty-use/scripts/ghostty_session.py) and [ghostty_windows.py](ghostty-use/scripts/ghostty_windows.py) as the executable authorities.
-
-For an authorized batch restore, follow [the restore protocol](ghostty-use/references/restore_mechanics.md#the-working-protocol)
-and check [history readiness](ghostty-use/references/restore_mechanics.md#verify-history-readiness-after-process-reconciliation)
-before reporting that the conversations are ready to read.
+After a crash or reboot, [select the archive](ghostty-use/references/restore_mechanics.md#choose-the-recovery-archive-after-an-interruption)
+before following the [restore protocol](ghostty-use/references/restore_mechanics.md#the-working-protocol).
+Use [Kimi for Ghostty observation](ghostty-use/SKILL.md#ghostty-interaction-channel)
+and verify [history readiness](ghostty-use/references/restore_mechanics.md#verify-history-readiness-after-process-reconciliation)
+before reporting restored conversations as ready to read.
 
 For one-shot helper exits or attribution of an exited terminal, enter
 [helper terminals and original sessions](ghostty-use/SKILL.md#one-shot-helper-terminals-and-original-sessions).
@@ -960,13 +965,11 @@ When renaming a Skill while keeping a compatibility shim, follow
 [marketplace-dev's compatibility-shim checklist](daymade-claude-code/marketplace-dev/references/suite_consolidation_workflow.md#renaming-a-skill-while-keeping-a-compatibility-shim)
 for source, README, and cross-repo drift, then reconcile multi-host hook deduplication via
 [skill-governance §8](daymade-skill/skill-governance/references/skill-surface-governance.md#reconcile-a-compatibility-alias-skill-rename).
-For a daemon using a pinned plugin copy, follow the
+Before upgrading a profile launcher or source-sync daemon linked to a pinned
+plugin copy, follow the
 [pin-update workflow](daymade-claude-code/claude-switch-models-setup/references/troubleshooting.md#advance-the-pin).
 For a named-target availability verdict, use the
 [target-verdict procedure](daymade-skill/skill-governance/references/skill-surface-governance.md#named-target-verdict).
-Keep its invocation and result contract in that owner.
-For recorder deployment, follow that workflow's ordinary-copy migration and
-link readback; retaining a LaunchAgent wrapper does not update its files.
 
 The syncer's managed marketplace identities, conventional checkout candidates,
 and generated watch paths are owned by `sync-local-skill-sources.py`; derive them

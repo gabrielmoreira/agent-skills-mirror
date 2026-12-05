@@ -21,7 +21,7 @@ Steps 1–2 keep the logbook while you work; steps 3–4 check it before the use
 
    A **fork** is a point where another capable engineer could reasonably have gone another way, and the choice shapes the result: an approach, library, data shape, or design; reading an ambiguous requirement one way; an assumption made in place of a question to the absent user (decide, record it, keep going); cutting or adding scope; skipping, deleting, loosening, or disabling a test, lint rule, type check, or hook; working around a failure instead of fixing it. Edits that follow from an earlier entry ride on that entry.
 
-   Record each fork **before** acting on it, so the reason is the one you held at the time; the entry stores the commit it was written at. Keep `--what` to a few words and `--why` to one sentence, name the main rejected option in `--instead`, and cite what drove the choice: the lines you read, or the check that showed a problem. Citing evidence that doesn't exist fails. Once the commit carrying the fork lands, cite it. When an approach is dropped, record a **pivot** that replaces its entry, with what you learned and what showed it.
+   Record each fork **before** acting on it, so the reason is the one you held at the time; the entry stores the commit it was written at. Keep `--what` to a few words and `--why` to one sentence, name the main rejected option in `--instead`, and cite what drove the choice: the lines you read, or the check that showed a problem. Citing evidence that doesn't exist fails. Once the commit carrying the fork lands, cite it. When an approach is dropped, record a **pivot** that replaces its entry, with what you learned and what showed it. When the work follows a plan or a calling skill's steps, pass `--phase` with the step each entry belongs to.
 
    Every "passes", "builds", "fixed", or "reproduced" goes through `run`: the script runs the command and records its exit code, the commit, whether the tree had uncommitted changes, and the output tail, so the check is observed, not claimed. Run the final checks after the last commit on a clean tree; a check against older code or uncommitted work doesn't prove the final state.
 
@@ -30,7 +30,7 @@ Steps 1–2 keep the logbook while you work; steps 3–4 check it before the use
      --instead "send inside the order transaction" --evidence file:src/orders/place.js:40-52
    logbook.py cite <id> --evidence commit:<sha>
    logbook.py decide --replaces <id> --what "..." --why "<what was learned>" --evidence entry:<check id>
-   logbook.py run --what "unit tests pass" -- npm test
+   logbook.py run --phase verify --what "unit tests pass" -- npm test
    ```
 
    Evidence is `commit:<sha>`, `file:<path>:<line>[-<end>]` (the lines' text is stored), or `entry:<id>`. Done when every fork has an entry written before the code acting on it, and every claim of a passing check has a check entry.

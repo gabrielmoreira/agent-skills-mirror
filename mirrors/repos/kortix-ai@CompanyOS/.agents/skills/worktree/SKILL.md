@@ -372,6 +372,11 @@ isolation worktree (`git worktree list` entries under
 - **Stale Claude lock:** the agent pid is gone or its start time differs
   (reused pid). The lock is lifted, then `git worktree remove` runs without
   `--force`, so a checkout with changes can never go.
+- **Bind mounts** (`ptxp work localize` puts `node_modules`, `.next` and
+  `target` on a box's scratch disk): a swept dir that is a mount point is
+  emptied, not deleted. A removed checkout's mounts are emptied and unmounted
+  (`umount`, then `sudo -n umount`); one that stays mounted fails that
+  removal with its path; the other checkouts are still cleaned.
 - **Pressure mode** (free space < 15 GB): build output is swept in every
   stopped, unbusy checkout regardless of idle time; removal drops to 12h; and
   the machine caches are trimmed: `pnpm store prune` (the store all worktrees

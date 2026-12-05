@@ -1,6 +1,6 @@
 # Electron host example
 
-An Electron agent app on `@open-artifact/harness-kit`: a chat column on the left, the artifact's page on the right in a
+An Electron agent app on `@openartifactsai/harness-kit`: a chat column on the left, the artifact's page on the right in a
 top-level `WebContentsView`.
 
 > **Barely run.** Electron is not a dependency of this repository. The example has been started only far enough to
@@ -21,7 +21,7 @@ npx electron@latest .          # or an Electron you have installed
 ```
 
 Like `harness-node`, it connects through `connectHarness`, so it carries the runtime `hostRuntime()` finds: the
-installed `@open-artifact/cli`, or the repository's built `skills/open-artifact` (run `npm run build` and
+installed `@openartifactsai/cli`, or the repository's built `skills/open-artifacts` (run `npm run build` and
 `node scripts/build-plugins.mjs` at the root first). A shipped app passes the runtime folder it carries inside its
 bundle ([runtime](../../docs/integrating/runtime.md)).
 
@@ -75,7 +75,7 @@ Type `make My first note` to have the scripted agent create an artifact; it open
   (`OriginAllowlist` in `harness-node/allowlist.mjs`). It never opens all of loopback. Remote origins get in only after
   the person agreed in the `allowRemote` dialog; a no is not remembered, so the next open of that page asks again.
 - **Isolation.** Pages run with `sandbox`, `contextIsolation`, no Node, no preload, and their own storage partition
-  (`persist:open-artifact-pages`).
+  (`persist:open-artifacts-pages`).
 - **Subframes and clipboard.** `blob:` and `about:srcdoc` subframes are allowed. The only permission granted is
   `clipboard-sanitized-write`, and only to allowed origins.
 - **Links out.** New windows and navigations outside the allowlist open in the system browser (`shell.openExternal`);

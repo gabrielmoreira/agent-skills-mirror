@@ -1,17 +1,17 @@
-# Open Artifact for Pi
+# Open Artifacts for Pi
 
 [English](README.md)
 
-让 [Pi](https://pi.dev) 做幻灯片、设计画布、白板、电子表格、数据看板、文档、动画短片和设计系统：每件作品是一个文件夹，在同一个本地页面里查看、编辑和评论。输入 `/open-artifact slides 为这个仓库做一份 6 页的路演稿`（或 `design …`、`whiteboard …`、`sheets …`、`data …`、`docs …`、`motion …`、`page …`）。
+让 [Pi](https://pi.dev) 做幻灯片、设计画布、白板、电子表格、数据看板、文档、动画短片和设计系统：每件作品是一个文件夹，在同一个本地页面里查看、编辑和评论。输入 `/open-artifacts slides 为这个仓库做一份 6 页的路演稿`（或 `design …`、`whiteboard …`、`sheets …`、`data …`、`docs …`、`motion …`、`page …`）。
 
-这是一个 Pi 包（`pi-open-artifact`），里面只有一个扩展。它基于 `@open-artifact/harness-kit`，是 Harness API 上的完整适配器（L3），并自带 Open Artifact 运行时（`@open-artifact/cli`）。
+这是一个 Pi 包（`pi-open-artifacts`），里面只有一个扩展。它基于 `@openartifactsai/harness-kit`，是 Harness API 上的完整适配器（L3），并自带 Open Artifacts 运行时（`@openartifactsai/cli`）。
 
 ## 安装
 
 需要 Pi（已用 1.6.1 测试）和 Pi 要求的 Node.js 22.19 及以上。
 
 ```bash
-pi install npm:pi-open-artifact
+pi install npm:pi-open-artifacts
 ```
 
 在本仓库的源码目录里，先运行 `npm ci`、`npm run build` 和 `node scripts/build-skill.mjs`（构建扩展要启动的运行时），再：
@@ -22,15 +22,24 @@ pi install ./plugins/pi
 
 只想试一次、不安装，用 `pi -e ./plugins/pi`。升级用 `pi update --extensions`。
 
+## 从 `pi-open-artifact` 换过来
+
+0.22 及以前这个包叫 `pi-open-artifact`，命令是 `/open-artifact`。换之前它照常能用，`pi update --extensions` 还会给它最后一次更新，0.23.0（见[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)）。换装后开一个新的 Pi 会话：
+
+```bash
+pi remove npm:pi-open-artifact
+pi install npm:pi-open-artifacts
+```
+
 ## 给 Pi 带来什么
 
 | 部分 | 作用 |
 | --- | --- |
 | 工具 `Artifact`、`ArtifactData`、`ArtifactComments` | 以 daemon 自己的参数 schema 注册为 Pi 工具。每次调用都带上 Pi 的会话，做出的作品归这个会话。daemon 返回错误时调用失败，错误文本保留 daemon 说的全部内容（冲突时包括文件的当前内容）。按 Esc 停止等待；除此之外调用不设超时。 |
-| 页面上的评论和请求 | 立刻送到拥有该作品的会话。你本人的话作为用户消息：Pi 空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为 `open-artifact` 自定义消息交给模型，不会被当作你说的话；Pi 空闲时同样会被唤醒。会话关闭期间发来的消息，在你重新打开它（`pi --resume`）时送达。 |
-| 系统提示词 | 常驻的 Open Artifact 提示词，作为 Pi 系统提示词里单独的 `<open_artifact>` 一节。 |
-| Skill `open-artifact` | 按 Pi 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.open-artifact/skills/pi/`，启动时交给 Pi。用 `/skill:open-artifact` 加载。 |
-| 命令 `/open-artifact <类型> <要做什么>` | 带着你的要求运行这个 skill，并把已安装的类型作为补全。 |
+| 页面上的评论和请求 | 立刻送到拥有该作品的会话。你本人的话作为用户消息：Pi 空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为 `open-artifacts` 自定义消息交给模型，不会被当作你说的话；Pi 空闲时同样会被唤醒。会话关闭期间发来的消息，在你重新打开它（`pi --resume`）时送达。 |
+| 系统提示词 | 常驻的 Open Artifacts 提示词，作为 Pi 系统提示词里单独的 `<open_artifacts>` 一节。 |
+| Skill `open-artifacts` | 按 Pi 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/pi/`，启动时交给 Pi。用 `/skill:open-artifacts` 加载。 |
+| 命令 `/open-artifacts <类型> <要做什么>` | 带着你的要求运行这个 skill，并把已安装的类型作为补全。 |
 | 会话状态 | Pi 工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙。Pi 自己的 `write` 和 `edit` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 
 Pi 没有自己的页面视图：`Artifact {action: "open"}` 在电脑的浏览器里打开页面，agent 也会把 `view_url` 给你。
@@ -42,16 +51,16 @@ Pi 没有自己的页面视图：`Artifact {action: "open"}` 在电脑的浏览�
 请求直接发给模型，不经过会话：不进入对话记录，Pi 也不为它运行自己的任何工具（页面的工具在页面里运行）。限制：
 
 - 只有一个模型：会话正在用的那个（用 `/model` 换）。没有单独的快速模型或最强模型；页面要它们时，用的仍是会话的模型。
-- 只有在 Pi 连上 Open Artifact 时会话的模型能读图片，才接收图片。
+- 只有在 Pi 连上 Open Artifacts 时会话的模型能读图片，才接收图片。
 - 没有 `ctx.modelRegistry` 的旧版 Pi 不提供这项功能。
 
 ## 它怎样启动 daemon
 
-从不做作品的 Pi 会话什么也不启动。会话开始时如果已有 daemon 在运行，会话就连上并 attach，评论能送到它。否则，第一次调用 Open Artifact 工具时，启动这台电脑上最新的兼容运行时（本包的 `@open-artifact/cli` 是其中之一）并连接。重连后会话会再次 attach。`/new`、`/resume`、`/fork` 和 `/reload` 会关闭旧会话的连接，新会话自己建立连接。
+从不做作品的 Pi 会话什么也不启动。会话开始时如果已有 daemon 在运行，会话就连上并 attach，评论能送到它。否则，第一次调用 Open Artifacts 工具时，启动这台电脑上最新的兼容运行时（本包的 `@openartifactsai/cli` 是其中之一）并连接。重连后会话会再次 attach。`/new`、`/resume`、`/fork` 和 `/reload` 会关闭旧会话的连接，新会话自己建立连接。
 
-daemon 里 Pi 的 profile 是 `packages/daemon/harnesses/pi.json`（harness 名 `pi`）。Pi 执行的 shell 命令带有 `PI_CODING_AGENT` 和 `PI_SESSION_ID`，所以 agent 运行的 `open-artifact` 命令会被识别为 Pi 的，属于本人的命令（发布、站点）在那里会拒绝运行。
+daemon 里 Pi 的 profile 是 `packages/daemon/harnesses/pi.json`（harness 名 `pi`）。Pi 执行的 shell 命令带有 `PI_CODING_AGENT` 和 `PI_SESSION_ID`，所以 agent 运行的 `open-artifacts` 命令会被识别为 Pi 的，属于本人的命令（发布、站点）在那里会拒绝运行。
 
-设置 `PI_OPEN_ARTIFACT_DEBUG=1`，扩展会把它做的事写到 stderr。要检查一个正在运行的会话，运行 `open-artifact doctor --harness pi --session <id>`（会话 id 见 Pi 的 `/session`）。
+设置 `PI_OPEN_ARTIFACTS_DEBUG=1`，扩展会把它做的事写到 stderr。要检查一个正在运行的会话，运行 `open-artifacts doctor --harness pi --session <id>`（会话 id 见 Pi 的 `/session`）。
 
 ## 构建和测试
 

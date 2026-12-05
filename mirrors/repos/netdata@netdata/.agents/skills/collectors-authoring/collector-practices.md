@@ -38,6 +38,15 @@ When you cannot measure a value this iteration, emit nothing for that dimension.
 knows collection is broken. Defaulting to `0` fabricates a working state and hides the bug. Past pain in
 `src/collectors/proc.plugin/proc_net_dev.c` (search `shouldn't use 0 value, but NULL`).
 
+Sources that keep cumulative counters per entry and evict or reset entries independently (`pg_stat_statements`,
+statement-digest tables, plan caches) can lose entries between reads. Compute deltas per entry. A lower counter
+signals a whole-entry reset only when the source resets the counters together and wrapping is excluded. If a separate
+query supplies reset or visibility metadata, verify that it applies to the scanned rows before publishing deltas
+or updating rankings. Discard a read that fails mid-rows. When the
+previous snapshot is not comparable (another server instance, changed row visibility, a window much longer than the
+read interval), start a new baseline and publish a gap for that window. Example:
+`src/go/plugin/go.d/collector/postgres/statements.go`.
+
 ### 1.5 Obsolete what's gone
 
 End an entity's chart lifecycle when the source establishes that it was removed or the operator intentionally
@@ -327,15 +336,19 @@ relevant Function schema, such as `src/plugins.d/FUNCTION_UI_SCHEMA.json` or
 ### 2.9 Cross-plugin enrichment via netipc
 
 When one collector needs data from another, use **netipc** — never shell out, open private sockets, poll log files, or
-reinvent IPC. In-tree libraries:
+reinvent IPC. Libraries:
 
 - C: `src/libnetdata/netipc/`
-- Go: `src/go/pkg/netipc/`
+- Go: module `github.com/netdata/plugin-ipc/src/go`, packages under `pkg/netipc/` (a module dependency, not vendored)
 - Rust: `src/crates/netipc/`
 
 Both clients (consume) and servers (offer) exist in all three languages. Real example:
 `src/collectors/cgroups.plugin/cgroup-netipc.c` is a netipc server offering cgroup metadata to other plugins. Upstream
 spec, tests, fuzz suite: <https://github.com/netdata/plugin-ipc>.
+
+- Go endpoints MUST take the run directory and auth token from `src/go/pkg/netipcenv`, which matches the C helpers.
+- A job whose unit several hosts can collect registers the unit with its plugin's `Consumer` from
+  `src/go/pkg/ownership`, which asks the ownership provider; the rules are in the package's `ARCHITECTURE.md`.
 
 ## 3. Structuring dashboards
 
@@ -504,7 +517,7 @@ than copying go.d wiring or applying the new-go.d V2 mandate to it.
 | log2journal | parsing application logs into the journal | `src/collectors/log2journal/log2journal.d/` |
 | Auto-discovery rules | adding service-detection rules | `src/go/plugin/go.d/config/go.d/sd/{net_listeners,docker,snmp,http}.conf` |
 | Topology library | topology producers in Go | `src/go/pkg/topology/v1` |
-| netipc cross-plugin enrichment | C / Go / Rust | `src/libnetdata/netipc/`, `src/go/pkg/netipc/`, `src/crates/netipc/` |
+| netipc cross-plugin enrichment | C / Go / Rust | `src/libnetdata/netipc/`, Go module `github.com/netdata/plugin-ipc/src/go`, `src/crates/netipc/` |
 | DYNCFG protocol | dynamic configuration | `src/plugins.d/DYNCFG.md`, `docs/developer-and-contributor-corner/dyncfg.md` |
 | Health alerts | adding, changing, or reviewing an alert/template | `.agents/skills/health-alert-authoring/SKILL.md` |
 | Integration page content | what each `metadata.yaml` field says and how it reads | `.agents/skills/collectors-metadata-yaml/SKILL.md` |

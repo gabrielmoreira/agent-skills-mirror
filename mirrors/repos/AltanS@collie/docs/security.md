@@ -89,6 +89,17 @@ shell pane or a terminal of your own. With no bridge running, or a bridge that d
 pane, it does not refuse. The check is a speed bump, not a wall
 ([What a program running as you can still do](#what-a-program-running-as-you-can-still-do)).
 
+Two rules use this check. `collie trick on`, `collie trick auto <id> on`, `collie tricks on`,
+`collie asks on`, `collie asks clear --spoken`, `collie asks state here|quiet|away` and every
+`collie token` verb run in a multiplexer pane only when the running bridge says the pane is a shell.
+They refuse when no bridge answers, too. `collie pair` and `collie door on` refuse only when the
+bridge says an agent works in the pane, and run when it cannot tell. A process with no pane markers
+is never refused by either rule. `pair` and `door on` keep the second rule on purpose. The bridge can
+tell only about panes of the multiplexer it watches. A pane of another multiplexer, or of another
+tmux server or Herdr socket, always reads as "cannot tell", also while Collie runs. With the first
+rule, a person who works in such a pane could not pair a phone from inside it, and starting Collie
+would not help.
+
 Each pairing writes one `pair` line to the audit log. The line names the device's label, the route
 the claim came by, and the pane that made the code. The route is an address class: `loopback`,
 `tailnet`, `lan` or `internet`, never the address. Behind a front door on the same machine, such as
@@ -697,6 +708,43 @@ The prompt cache watch list names a pane the same way, after its workspace. Coll
 in `cache-watch.json` in its state folder and shows it in the watch list. With `COLLIE_REDACT` on,
 Collie masks the label before it stores it and again when it lists it, so a label stored with the mask
 off is masked in the list too.
+
+## What a program in a pane signals
+
+A program in a pane can ring the bell, ask for a notification, report progress, listen on a port and
+copy text, and on [Rex](rex.md#what-a-program-tells-its-terminal) Collie shows each one. Any program can
+send these, so Collie treats their text as program text:
+
+- **Notifications** are off until you turn on **Program notifications** in Settings, Notifications. A push
+  reads `Program in` and then the name you gave the session, never the title the program set. The mark
+  comes first, so a phone that cuts a long title keeps it. The program cannot remove it, so its push never
+  looks like one of Collie's own, for example a permission request. A session with an agent that Collie
+  tracks sends none: Collie's own push already covers that agent. Its words go only in the text below the title. They lose control and direction codes
+  and every secret shape before they are cut to one line, and the push is masked again as every push is. A
+  session sends at most three at once, and then one a minute. All sessions together send at most five at
+  once, and then one a minute. Only the lead's
+  own sessions can send one; a crew member's cannot.
+- **Ports** reach the phone as a port number and, when your tailnet reaches the port, a link that Collie
+  builds from this machine's tailnet name. Collie uses a name for a link only once it proved that the name
+  resolves to addresses this machine holds, so a name that points to a proxy on another machine never
+  opens another host's port. Until a name passes, ports show with no link. The address, the process and
+  its user stay on the machine. In a crew the lead keeps only a member's port number and whether the
+  member linked it. The lead builds the link itself from the host name it dials for that member, only when
+  the member's own link names that host or the lead dials its short form, and gives no link when it dials
+  an IP address. A
+  link does not open a firewall: a firewall on the machine can still block the port.
+- **Copies** stay in the bridge's memory for ten minutes, up to 256 KiB, and never reach a disk or a log.
+  The session row says only that a copy exists, with its size. Only a paired device that may write to
+  the session can fetch the text, and only by the copy's random id; a read-only device and every client
+  token are refused. The session list carries the copy mark only to a request that is positively a paired
+  device; every other caller, a program through the [local door](#the-local-door) included, gets the list
+  without it. The text is cleaned as the screen is, and masked when `COLLIE_REDACT` is on. The
+  audit line names the copy's id and size, never its text. In a crew the lead masks a member's copy
+  again. A member sends the copy mark and its port links only to a lead that says it reads them, so a lead
+  of an older version cannot pass them on to its devices.
+
+No program text of a notification or a copy goes to a console line, an event, a receipt, the audit trail,
+an install ping or a snapshot.
 
 ## Sent: the shell lines you sent
 

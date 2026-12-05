@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `koala73/worldmonitor` — 26 default patterns, 3 followed patterns, 130 file(s) materialized.
+Mirror of `koala73/worldmonitor` — 26 default patterns, 3 followed patterns, 135 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `koala73/worldmonitor` — 26 default patterns, 3 followed patterns, 1
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 130 |
+| Files         | 135 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -108,89 +108,94 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 45 | ✓ | [`.agents/skills/verify-worldmonitor/steps/prediction-shift-signal-modal.mjs`](.agents/skills/verify-worldmonitor/steps/prediction-shift-signal-modal.mjs) |
 | 46 | ✓ | [`.agents/skills/verify-worldmonitor/steps/search-sent-alerts.mjs`](.agents/skills/verify-worldmonitor/steps/search-sent-alerts.mjs) |
 | 47 | ✓ | [`.agents/skills/verify-worldmonitor/steps/strategic-posture-level.mjs`](.agents/skills/verify-worldmonitor/steps/strategic-posture-level.mjs) |
-| 48 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 49 | ✓ | [`antigravity-plugin/skills/chokepoint-check/SKILL.md`](antigravity-plugin/skills/chokepoint-check/SKILL.md) |
-| 50 | ✓ | [`antigravity-plugin/skills/conflict-pulse/SKILL.md`](antigravity-plugin/skills/conflict-pulse/SKILL.md) |
-| 51 | ✓ | [`antigravity-plugin/skills/country-briefing/SKILL.md`](antigravity-plugin/skills/country-briefing/SKILL.md) |
-| 52 | ✓ | [`antigravity-plugin/skills/hazard-watch/SKILL.md`](antigravity-plugin/skills/hazard-watch/SKILL.md) |
-| 53 | ✓ | [`antigravity-plugin/skills/market-snapshot/SKILL.md`](antigravity-plugin/skills/market-snapshot/SKILL.md) |
-| 54 | ✓ | [`antigravity-plugin/skills/world-brief/SKILL.md`](antigravity-plugin/skills/world-brief/SKILL.md) |
-| 55 | ✓ | [`claude-plugin/skills/chokepoint-check/SKILL.md`](claude-plugin/skills/chokepoint-check/SKILL.md) |
-| 56 | ✓ | [`claude-plugin/skills/conflict-pulse/SKILL.md`](claude-plugin/skills/conflict-pulse/SKILL.md) |
-| 57 | ✓ | [`claude-plugin/skills/country-briefing/SKILL.md`](claude-plugin/skills/country-briefing/SKILL.md) |
-| 58 | ✓ | [`claude-plugin/skills/hazard-watch/SKILL.md`](claude-plugin/skills/hazard-watch/SKILL.md) |
-| 59 | ✓ | [`claude-plugin/skills/market-snapshot/SKILL.md`](claude-plugin/skills/market-snapshot/SKILL.md) |
-| 60 | ✓ | [`claude-plugin/skills/world-brief/SKILL.md`](claude-plugin/skills/world-brief/SKILL.md) |
-| 61 | ✓ | [`docs/Docs_To_Review/ARCHITECTURE.md`](docs/Docs_To_Review/ARCHITECTURE.md) |
-| 62 | ✓ | [`public/.well-known/agent-skills/assess-energy-shock/SKILL.md`](public/.well-known/agent-skills/assess-energy-shock/SKILL.md) |
-| 63 | ✓ | [`public/.well-known/agent-skills/check-airport-delays/SKILL.md`](public/.well-known/agent-skills/check-airport-delays/SKILL.md) |
-| 64 | ✓ | [`public/.well-known/agent-skills/check-chokepoint-status/SKILL.md`](public/.well-known/agent-skills/check-chokepoint-status/SKILL.md) |
-| 65 | ✓ | [`public/.well-known/agent-skills/check-country-risk/SKILL.md`](public/.well-known/agent-skills/check-country-risk/SKILL.md) |
-| 66 | ✓ | [`public/.well-known/agent-skills/check-forecast-signals/SKILL.md`](public/.well-known/agent-skills/check-forecast-signals/SKILL.md) |
-| 67 | ✓ | [`public/.well-known/agent-skills/check-sanctions-pressure/SKILL.md`](public/.well-known/agent-skills/check-sanctions-pressure/SKILL.md) |
-| 68 | ✓ | [`public/.well-known/agent-skills/compare-macro-history/SKILL.md`](public/.well-known/agent-skills/compare-macro-history/SKILL.md) |
-| 69 | ✓ | [`public/.well-known/agent-skills/fetch-country-brief/SKILL.md`](public/.well-known/agent-skills/fetch-country-brief/SKILL.md) |
-| 70 | ✓ | [`public/.well-known/agent-skills/fetch-news-digest/SKILL.md`](public/.well-known/agent-skills/fetch-news-digest/SKILL.md) |
-| 71 | ✓ | [`public/.well-known/agent-skills/fetch-resilience-score/SKILL.md`](public/.well-known/agent-skills/fetch-resilience-score/SKILL.md) |
-| 72 | ✓ | [`public/.well-known/agent-skills/get-market-quotes/SKILL.md`](public/.well-known/agent-skills/get-market-quotes/SKILL.md) |
-| 73 | ✓ | [`public/.well-known/agent-skills/get-prediction-markets/SKILL.md`](public/.well-known/agent-skills/get-prediction-markets/SKILL.md) |
-| 74 | ✓ | [`public/.well-known/agent-skills/lookup-bilateral-tariff/SKILL.md`](public/.well-known/agent-skills/lookup-bilateral-tariff/SKILL.md) |
-| 75 | ✓ | [`public/.well-known/agent-skills/lookup-us-import-duty/SKILL.md`](public/.well-known/agent-skills/lookup-us-import-duty/SKILL.md) |
-| 76 | ✓ | [`public/.well-known/agent-skills/monitor-energy-disruptions/SKILL.md`](public/.well-known/agent-skills/monitor-energy-disruptions/SKILL.md) |
-| 77 | ✓ | [`public/.well-known/agent-skills/monitor-health-alerts/SKILL.md`](public/.well-known/agent-skills/monitor-health-alerts/SKILL.md) |
-| 78 | ✓ | [`public/.well-known/agent-skills/monitor-internet-outages/SKILL.md`](public/.well-known/agent-skills/monitor-internet-outages/SKILL.md) |
-| 79 | ✓ | [`public/.well-known/agent-skills/monitor-supply-chain-stress/SKILL.md`](public/.well-known/agent-skills/monitor-supply-chain-stress/SKILL.md) |
-| 80 | ✓ | [`public/.well-known/agent-skills/monitor-webcams/SKILL.md`](public/.well-known/agent-skills/monitor-webcams/SKILL.md) |
-| 81 | ✓ | [`public/.well-known/agent-skills/prepare-travel-risk-assessment/SKILL.md`](public/.well-known/agent-skills/prepare-travel-risk-assessment/SKILL.md) |
-| 82 | ✓ | [`public/.well-known/agent-skills/research-stocks/SKILL.md`](public/.well-known/agent-skills/research-stocks/SKILL.md) |
-| 83 | ✓ | [`public/.well-known/agent-skills/scan-cyber-threats/SKILL.md`](public/.well-known/agent-skills/scan-cyber-threats/SKILL.md) |
-| 84 | ✓ | [`public/.well-known/agent-skills/trace-trade-flows/SKILL.md`](public/.well-known/agent-skills/trace-trade-flows/SKILL.md) |
-| 85 | ✓ | [`public/.well-known/agent-skills/track-climate-hazards/SKILL.md`](public/.well-known/agent-skills/track-climate-hazards/SKILL.md) |
-| 86 | ✓ | [`public/.well-known/agent-skills/track-conflict-events/SKILL.md`](public/.well-known/agent-skills/track-conflict-events/SKILL.md) |
-| 87 | ✓ | [`public/.well-known/agent-skills/track-earthquakes/SKILL.md`](public/.well-known/agent-skills/track-earthquakes/SKILL.md) |
-| 88 | ✓ | [`public/.well-known/agent-skills/track-military-flights/SKILL.md`](public/.well-known/agent-skills/track-military-flights/SKILL.md) |
-| 89 | ✓ | [`public/.well-known/agent-skills/track-tariff-trends/SKILL.md`](public/.well-known/agent-skills/track-tariff-trends/SKILL.md) |
-| 90 | ✓ | [`public/.well-known/agent-skills/track-unrest-events/SKILL.md`](public/.well-known/agent-skills/track-unrest-events/SKILL.md) |
-| 91 | ✓ | [`public/.well-known/agent-skills/track-vessel-traffic/SKILL.md`](public/.well-known/agent-skills/track-vessel-traffic/SKILL.md) |
-| 92 | ✓ | [`public/api/llms.txt`](public/api/llms.txt) |
-| 93 | ✓ | [`public/developers/llms.txt`](public/developers/llms.txt) |
-| 94 | ✓ | [`public/llms.txt`](public/llms.txt) |
-| 95 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
-| 96 | ✓ | [`server/AGENTS.md`](server/AGENTS.md) |
-| 97 | ✓ | [`skills/assess-energy-shock/SKILL.md`](skills/assess-energy-shock/SKILL.md) |
-| 98 | ✓ | [`skills/check-airport-delays/SKILL.md`](skills/check-airport-delays/SKILL.md) |
-| 99 | ✓ | [`skills/check-chokepoint-status/SKILL.md`](skills/check-chokepoint-status/SKILL.md) |
-| 100 | ✓ | [`skills/check-country-risk/SKILL.md`](skills/check-country-risk/SKILL.md) |
-| 101 | ✓ | [`skills/check-forecast-signals/SKILL.md`](skills/check-forecast-signals/SKILL.md) |
-| 102 | ✓ | [`skills/check-sanctions-pressure/SKILL.md`](skills/check-sanctions-pressure/SKILL.md) |
-| 103 | ✓ | [`skills/compare-macro-history/SKILL.md`](skills/compare-macro-history/SKILL.md) |
-| 104 | ✓ | [`skills/fetch-country-brief/SKILL.md`](skills/fetch-country-brief/SKILL.md) |
-| 105 | ✓ | [`skills/fetch-news-digest/SKILL.md`](skills/fetch-news-digest/SKILL.md) |
-| 106 | ✓ | [`skills/fetch-resilience-score/SKILL.md`](skills/fetch-resilience-score/SKILL.md) |
-| 107 | ✓ | [`skills/get-market-quotes/SKILL.md`](skills/get-market-quotes/SKILL.md) |
-| 108 | ✓ | [`skills/get-prediction-markets/SKILL.md`](skills/get-prediction-markets/SKILL.md) |
-| 109 | ✓ | [`skills/lookup-bilateral-tariff/SKILL.md`](skills/lookup-bilateral-tariff/SKILL.md) |
-| 110 | ✓ | [`skills/lookup-us-import-duty/SKILL.md`](skills/lookup-us-import-duty/SKILL.md) |
-| 111 | ✓ | [`skills/monitor-energy-disruptions/SKILL.md`](skills/monitor-energy-disruptions/SKILL.md) |
-| 112 | ✓ | [`skills/monitor-health-alerts/SKILL.md`](skills/monitor-health-alerts/SKILL.md) |
-| 113 | ✓ | [`skills/monitor-internet-outages/SKILL.md`](skills/monitor-internet-outages/SKILL.md) |
-| 114 | ✓ | [`skills/monitor-supply-chain-stress/SKILL.md`](skills/monitor-supply-chain-stress/SKILL.md) |
-| 115 | ✓ | [`skills/monitor-webcams/SKILL.md`](skills/monitor-webcams/SKILL.md) |
-| 116 | ✓ | [`skills/prepare-travel-risk-assessment/SKILL.md`](skills/prepare-travel-risk-assessment/SKILL.md) |
-| 117 | ✓ | [`skills/research-stocks/SKILL.md`](skills/research-stocks/SKILL.md) |
-| 118 | ✓ | [`skills/scan-cyber-threats/SKILL.md`](skills/scan-cyber-threats/SKILL.md) |
-| 119 | ✓ | [`skills/trace-trade-flows/SKILL.md`](skills/trace-trade-flows/SKILL.md) |
-| 120 | ✓ | [`skills/track-climate-hazards/SKILL.md`](skills/track-climate-hazards/SKILL.md) |
-| 121 | ✓ | [`skills/track-conflict-events/SKILL.md`](skills/track-conflict-events/SKILL.md) |
-| 122 | ✓ | [`skills/track-earthquakes/SKILL.md`](skills/track-earthquakes/SKILL.md) |
-| 123 | ✓ | [`skills/track-military-flights/SKILL.md`](skills/track-military-flights/SKILL.md) |
-| 124 | ✓ | [`skills/track-tariff-trends/SKILL.md`](skills/track-tariff-trends/SKILL.md) |
-| 125 | ✓ | [`skills/track-unrest-events/SKILL.md`](skills/track-unrest-events/SKILL.md) |
-| 126 | ✓ | [`skills/track-vessel-traffic/SKILL.md`](skills/track-vessel-traffic/SKILL.md) |
-| 127 | ✓ | [`src/components/AGENTS.md`](src/components/AGENTS.md) |
-| 128 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 129 | → | [`CONCEPTS.md`](CONCEPTS.md) |
-| 130 | → | [`docs/architecture/five-factor-scorecard-v1.md`](docs/architecture/five-factor-scorecard-v1.md) |
+| 48 | ✓ | [`.agents/uphill/metrics/field.mjs`](.agents/uphill/metrics/field.mjs) |
+| 49 | ✓ | [`.agents/uphill/metrics/footprint.mjs`](.agents/uphill/metrics/footprint.mjs) |
+| 50 | ✓ | [`.agents/uphill/metrics/synthetic.mjs`](.agents/uphill/metrics/synthetic.mjs) |
+| 51 | ✓ | [`.agents/uphill/uphill.baseline.yaml`](.agents/uphill/uphill.baseline.yaml) |
+| 52 | ✓ | [`.agents/uphill/uphill.yaml`](.agents/uphill/uphill.yaml) |
+| 53 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 54 | ✓ | [`antigravity-plugin/skills/chokepoint-check/SKILL.md`](antigravity-plugin/skills/chokepoint-check/SKILL.md) |
+| 55 | ✓ | [`antigravity-plugin/skills/conflict-pulse/SKILL.md`](antigravity-plugin/skills/conflict-pulse/SKILL.md) |
+| 56 | ✓ | [`antigravity-plugin/skills/country-briefing/SKILL.md`](antigravity-plugin/skills/country-briefing/SKILL.md) |
+| 57 | ✓ | [`antigravity-plugin/skills/hazard-watch/SKILL.md`](antigravity-plugin/skills/hazard-watch/SKILL.md) |
+| 58 | ✓ | [`antigravity-plugin/skills/market-snapshot/SKILL.md`](antigravity-plugin/skills/market-snapshot/SKILL.md) |
+| 59 | ✓ | [`antigravity-plugin/skills/world-brief/SKILL.md`](antigravity-plugin/skills/world-brief/SKILL.md) |
+| 60 | ✓ | [`claude-plugin/skills/chokepoint-check/SKILL.md`](claude-plugin/skills/chokepoint-check/SKILL.md) |
+| 61 | ✓ | [`claude-plugin/skills/conflict-pulse/SKILL.md`](claude-plugin/skills/conflict-pulse/SKILL.md) |
+| 62 | ✓ | [`claude-plugin/skills/country-briefing/SKILL.md`](claude-plugin/skills/country-briefing/SKILL.md) |
+| 63 | ✓ | [`claude-plugin/skills/hazard-watch/SKILL.md`](claude-plugin/skills/hazard-watch/SKILL.md) |
+| 64 | ✓ | [`claude-plugin/skills/market-snapshot/SKILL.md`](claude-plugin/skills/market-snapshot/SKILL.md) |
+| 65 | ✓ | [`claude-plugin/skills/world-brief/SKILL.md`](claude-plugin/skills/world-brief/SKILL.md) |
+| 66 | ✓ | [`docs/Docs_To_Review/ARCHITECTURE.md`](docs/Docs_To_Review/ARCHITECTURE.md) |
+| 67 | ✓ | [`public/.well-known/agent-skills/assess-energy-shock/SKILL.md`](public/.well-known/agent-skills/assess-energy-shock/SKILL.md) |
+| 68 | ✓ | [`public/.well-known/agent-skills/check-airport-delays/SKILL.md`](public/.well-known/agent-skills/check-airport-delays/SKILL.md) |
+| 69 | ✓ | [`public/.well-known/agent-skills/check-chokepoint-status/SKILL.md`](public/.well-known/agent-skills/check-chokepoint-status/SKILL.md) |
+| 70 | ✓ | [`public/.well-known/agent-skills/check-country-risk/SKILL.md`](public/.well-known/agent-skills/check-country-risk/SKILL.md) |
+| 71 | ✓ | [`public/.well-known/agent-skills/check-forecast-signals/SKILL.md`](public/.well-known/agent-skills/check-forecast-signals/SKILL.md) |
+| 72 | ✓ | [`public/.well-known/agent-skills/check-sanctions-pressure/SKILL.md`](public/.well-known/agent-skills/check-sanctions-pressure/SKILL.md) |
+| 73 | ✓ | [`public/.well-known/agent-skills/compare-macro-history/SKILL.md`](public/.well-known/agent-skills/compare-macro-history/SKILL.md) |
+| 74 | ✓ | [`public/.well-known/agent-skills/fetch-country-brief/SKILL.md`](public/.well-known/agent-skills/fetch-country-brief/SKILL.md) |
+| 75 | ✓ | [`public/.well-known/agent-skills/fetch-news-digest/SKILL.md`](public/.well-known/agent-skills/fetch-news-digest/SKILL.md) |
+| 76 | ✓ | [`public/.well-known/agent-skills/fetch-resilience-score/SKILL.md`](public/.well-known/agent-skills/fetch-resilience-score/SKILL.md) |
+| 77 | ✓ | [`public/.well-known/agent-skills/get-market-quotes/SKILL.md`](public/.well-known/agent-skills/get-market-quotes/SKILL.md) |
+| 78 | ✓ | [`public/.well-known/agent-skills/get-prediction-markets/SKILL.md`](public/.well-known/agent-skills/get-prediction-markets/SKILL.md) |
+| 79 | ✓ | [`public/.well-known/agent-skills/lookup-bilateral-tariff/SKILL.md`](public/.well-known/agent-skills/lookup-bilateral-tariff/SKILL.md) |
+| 80 | ✓ | [`public/.well-known/agent-skills/lookup-us-import-duty/SKILL.md`](public/.well-known/agent-skills/lookup-us-import-duty/SKILL.md) |
+| 81 | ✓ | [`public/.well-known/agent-skills/monitor-energy-disruptions/SKILL.md`](public/.well-known/agent-skills/monitor-energy-disruptions/SKILL.md) |
+| 82 | ✓ | [`public/.well-known/agent-skills/monitor-health-alerts/SKILL.md`](public/.well-known/agent-skills/monitor-health-alerts/SKILL.md) |
+| 83 | ✓ | [`public/.well-known/agent-skills/monitor-internet-outages/SKILL.md`](public/.well-known/agent-skills/monitor-internet-outages/SKILL.md) |
+| 84 | ✓ | [`public/.well-known/agent-skills/monitor-supply-chain-stress/SKILL.md`](public/.well-known/agent-skills/monitor-supply-chain-stress/SKILL.md) |
+| 85 | ✓ | [`public/.well-known/agent-skills/monitor-webcams/SKILL.md`](public/.well-known/agent-skills/monitor-webcams/SKILL.md) |
+| 86 | ✓ | [`public/.well-known/agent-skills/prepare-travel-risk-assessment/SKILL.md`](public/.well-known/agent-skills/prepare-travel-risk-assessment/SKILL.md) |
+| 87 | ✓ | [`public/.well-known/agent-skills/research-stocks/SKILL.md`](public/.well-known/agent-skills/research-stocks/SKILL.md) |
+| 88 | ✓ | [`public/.well-known/agent-skills/scan-cyber-threats/SKILL.md`](public/.well-known/agent-skills/scan-cyber-threats/SKILL.md) |
+| 89 | ✓ | [`public/.well-known/agent-skills/trace-trade-flows/SKILL.md`](public/.well-known/agent-skills/trace-trade-flows/SKILL.md) |
+| 90 | ✓ | [`public/.well-known/agent-skills/track-climate-hazards/SKILL.md`](public/.well-known/agent-skills/track-climate-hazards/SKILL.md) |
+| 91 | ✓ | [`public/.well-known/agent-skills/track-conflict-events/SKILL.md`](public/.well-known/agent-skills/track-conflict-events/SKILL.md) |
+| 92 | ✓ | [`public/.well-known/agent-skills/track-earthquakes/SKILL.md`](public/.well-known/agent-skills/track-earthquakes/SKILL.md) |
+| 93 | ✓ | [`public/.well-known/agent-skills/track-military-flights/SKILL.md`](public/.well-known/agent-skills/track-military-flights/SKILL.md) |
+| 94 | ✓ | [`public/.well-known/agent-skills/track-tariff-trends/SKILL.md`](public/.well-known/agent-skills/track-tariff-trends/SKILL.md) |
+| 95 | ✓ | [`public/.well-known/agent-skills/track-unrest-events/SKILL.md`](public/.well-known/agent-skills/track-unrest-events/SKILL.md) |
+| 96 | ✓ | [`public/.well-known/agent-skills/track-vessel-traffic/SKILL.md`](public/.well-known/agent-skills/track-vessel-traffic/SKILL.md) |
+| 97 | ✓ | [`public/api/llms.txt`](public/api/llms.txt) |
+| 98 | ✓ | [`public/developers/llms.txt`](public/developers/llms.txt) |
+| 99 | ✓ | [`public/llms.txt`](public/llms.txt) |
+| 100 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
+| 101 | ✓ | [`server/AGENTS.md`](server/AGENTS.md) |
+| 102 | ✓ | [`skills/assess-energy-shock/SKILL.md`](skills/assess-energy-shock/SKILL.md) |
+| 103 | ✓ | [`skills/check-airport-delays/SKILL.md`](skills/check-airport-delays/SKILL.md) |
+| 104 | ✓ | [`skills/check-chokepoint-status/SKILL.md`](skills/check-chokepoint-status/SKILL.md) |
+| 105 | ✓ | [`skills/check-country-risk/SKILL.md`](skills/check-country-risk/SKILL.md) |
+| 106 | ✓ | [`skills/check-forecast-signals/SKILL.md`](skills/check-forecast-signals/SKILL.md) |
+| 107 | ✓ | [`skills/check-sanctions-pressure/SKILL.md`](skills/check-sanctions-pressure/SKILL.md) |
+| 108 | ✓ | [`skills/compare-macro-history/SKILL.md`](skills/compare-macro-history/SKILL.md) |
+| 109 | ✓ | [`skills/fetch-country-brief/SKILL.md`](skills/fetch-country-brief/SKILL.md) |
+| 110 | ✓ | [`skills/fetch-news-digest/SKILL.md`](skills/fetch-news-digest/SKILL.md) |
+| 111 | ✓ | [`skills/fetch-resilience-score/SKILL.md`](skills/fetch-resilience-score/SKILL.md) |
+| 112 | ✓ | [`skills/get-market-quotes/SKILL.md`](skills/get-market-quotes/SKILL.md) |
+| 113 | ✓ | [`skills/get-prediction-markets/SKILL.md`](skills/get-prediction-markets/SKILL.md) |
+| 114 | ✓ | [`skills/lookup-bilateral-tariff/SKILL.md`](skills/lookup-bilateral-tariff/SKILL.md) |
+| 115 | ✓ | [`skills/lookup-us-import-duty/SKILL.md`](skills/lookup-us-import-duty/SKILL.md) |
+| 116 | ✓ | [`skills/monitor-energy-disruptions/SKILL.md`](skills/monitor-energy-disruptions/SKILL.md) |
+| 117 | ✓ | [`skills/monitor-health-alerts/SKILL.md`](skills/monitor-health-alerts/SKILL.md) |
+| 118 | ✓ | [`skills/monitor-internet-outages/SKILL.md`](skills/monitor-internet-outages/SKILL.md) |
+| 119 | ✓ | [`skills/monitor-supply-chain-stress/SKILL.md`](skills/monitor-supply-chain-stress/SKILL.md) |
+| 120 | ✓ | [`skills/monitor-webcams/SKILL.md`](skills/monitor-webcams/SKILL.md) |
+| 121 | ✓ | [`skills/prepare-travel-risk-assessment/SKILL.md`](skills/prepare-travel-risk-assessment/SKILL.md) |
+| 122 | ✓ | [`skills/research-stocks/SKILL.md`](skills/research-stocks/SKILL.md) |
+| 123 | ✓ | [`skills/scan-cyber-threats/SKILL.md`](skills/scan-cyber-threats/SKILL.md) |
+| 124 | ✓ | [`skills/trace-trade-flows/SKILL.md`](skills/trace-trade-flows/SKILL.md) |
+| 125 | ✓ | [`skills/track-climate-hazards/SKILL.md`](skills/track-climate-hazards/SKILL.md) |
+| 126 | ✓ | [`skills/track-conflict-events/SKILL.md`](skills/track-conflict-events/SKILL.md) |
+| 127 | ✓ | [`skills/track-earthquakes/SKILL.md`](skills/track-earthquakes/SKILL.md) |
+| 128 | ✓ | [`skills/track-military-flights/SKILL.md`](skills/track-military-flights/SKILL.md) |
+| 129 | ✓ | [`skills/track-tariff-trends/SKILL.md`](skills/track-tariff-trends/SKILL.md) |
+| 130 | ✓ | [`skills/track-unrest-events/SKILL.md`](skills/track-unrest-events/SKILL.md) |
+| 131 | ✓ | [`skills/track-vessel-traffic/SKILL.md`](skills/track-vessel-traffic/SKILL.md) |
+| 132 | ✓ | [`src/components/AGENTS.md`](src/components/AGENTS.md) |
+| 133 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 134 | → | [`CONCEPTS.md`](CONCEPTS.md) |
+| 135 | → | [`docs/architecture/five-factor-scorecard-v1.md`](docs/architecture/five-factor-scorecard-v1.md) |
 
 ---
 

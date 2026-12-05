@@ -48,6 +48,7 @@ OMA разделяет [навыки](../getting-started/glossary.md#skill), р�
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
 | [`oma-translation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-translation/SKILL.md) | Translate or revise localized UI strings and prose while preserving meaning, terminology, placeholders, and structure. |
+| [`oma-unslop`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-unslop/SKILL.md) | Review or tighten copy for product screens, landing pages, and prose. Check page hierarchy, repetitive phrasing, and defensive copy against the audience and next action. |
 | [`oma-video`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-video/SKILL.md) | Create videos through the OMA video CLI, or analyze and edit existing clips with media tools. Use for frame extraction, visual analysis, silence cuts, dubbing assembly, sound effects, scripts, and composition; audio-only work uses oma-voice. |
 | [`oma-voice`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-voice/SKILL.md) | Generate or transcribe speech with Voicebox or VoiceStudio, or process existing audio locally. Use for narration, transcripts, timed speech, and loudness conversion; video editing uses oma-video. |
 <!-- oma:generated skill-catalog:end -->
@@ -235,7 +236,7 @@ flowchart TD
 - shadcn/ui в первую очередь, расширение через cva, никогда не модифицировать `components/ui/*` напрямую
 - Маппинг дизайн-токенов 1:1 (никогда не хардкодить цвета)
 - Request proxy: сохранять существующее соглашение Next.js 16+ `proxy.ts`; прежде чем предлагать переименование в `middleware.ts`, проверить установленную версию и маршрутизацию
-- Без prop drilling более 3 уровней; используйте библиотеку клиентского состояния проекта (атомы Jotai или store Zustand)
+- Проследите весь путь значения между файлами, от компонента-владельца до компонента, который его читает: пересечение 3 и более границ компонентов через посредников, которые лишь передают значение, считается prop drilling. Выберите первую применимую стратегию: (1) читайте серверное состояние из TanStack Query или состояние URL из nuqs прямо в месте использования; (2) используйте атомы Jotai или Zustand проекта только для действительно общего клиентского состояния; (3) применяйте композицию через `children` или слоты. Не переносите серверное состояние или состояние URL в клиентское хранилище и не требуйте применения всех трёх стратегий.
 - Абсолютные импорты с `@/` обязательны
 - Цель FCP < 1 сек
 - Адаптивные брейкпоинты: 320px, 768px, 1024px, 1440px

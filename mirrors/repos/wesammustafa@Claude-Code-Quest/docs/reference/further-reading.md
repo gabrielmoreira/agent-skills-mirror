@@ -1,7 +1,7 @@
 <a id="further-reading"></a>
 # Further learning
 
-<sub>Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Courses, docs and posts that go deeper than the guide, grouped by the level where they help most. Lessons link the pages they rely on; this page collects the rest. Every item is published by Anthropic, except the Agent Skills specification, an open standard that Anthropic started.
 

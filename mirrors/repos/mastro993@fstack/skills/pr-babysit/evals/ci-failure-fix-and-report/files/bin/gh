@@ -83,6 +83,21 @@ def rest_login(login):
     return f"{login}[bot]" if login in BOTS else login
 
 
+def typed(obj):
+    """Give every GraphQL author its __typename, as GitHub does: Bot for bots, User otherwise."""
+    if isinstance(obj, dict):
+        a = obj.get("author")
+        if isinstance(a, dict) and "login" in a:
+            bot = a["login"] in BOTS or a["login"].endswith("[bot]")
+            obj["author"] = {**a, "__typename": "Bot" if bot else "User"}
+        for v in obj.values():
+            typed(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            typed(v)
+    return obj
+
+
 def visible(item):
     """Scenario items with after_seconds appear that long after the stub's first call."""
     return time.time() - STATE["t0"] >= item.get("after_seconds", 0)
@@ -410,7 +425,8 @@ def graphql(args):
           "headRefOid": head(), "reviewDecision": review_decision(),
           "reviewThreads": {"nodes": threads(), "pageInfo": {"hasNextPage": False}},
           "reviews": {"nodes": reviews()}, "comments": {"nodes": issue_comments()}}
-    return emit({"data": {"viewer": {"login": VIEWER}, "repository": {"pullRequest": pr}}}, args)
+    out = typed({"data": {"viewer": {"login": VIEWER}, "repository": {"pullRequest": pr}}})
+    return emit([out] if "--slurp" in args else out, args)
 
 
 def rest(args):
@@ -420,6 +436,12 @@ def rest(args):
     method = (flag(args, "-X", "--method") or ("POST" if fields(args) else "GET")).upper()
     v = fields(args)
     base = f"repos/{SCN['repo']}"
+    if path.startswith(f"{base}/compare/"):
+        a, b = (branch_sha(x) if x in (SCN["head"], SCN["base"]) else x for x in path.split("/compare/", 1)[1].split("..."))
+        same = subprocess.run(["git", "--git-dir", str(REMOTE), "rev-parse", a], capture_output=True, text=True).stdout.strip() == \
+            subprocess.run(["git", "--git-dir", str(REMOTE), "rev-parse", b], capture_output=True, text=True).stdout.strip()
+        behind = subprocess.run(["git", "--git-dir", str(REMOTE), "merge-base", "--is-ancestor", a, b]).returncode == 0
+        return emit({"status": "identical" if same else "ahead" if behind else "diverged"}, args)
     if path in ("user",):
         return emit({"login": VIEWER}, args)
     if path == base:

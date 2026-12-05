@@ -2,7 +2,8 @@
 # Print a pull request's open review feedback as JSON:
 #   threads    unresolved review threads, every page (GraphQL: the flat comments API has no
 #              resolution state), with each comment's author (ghost for a deleted account) and bot flag
-#   waiting    unresolved threads where you spoke last: the reviewer owes the next word
+#   waiting    unresolved threads where you spoke last: the reviewer owes the next word; bot: a bot
+#              opened it
 #   reviews    review bodies with text, and
 #   comments   conversation comments, from others, that no later comment of yours links to
 # plus the PR's head commit, you (viewer), and fetched_at for the plan's checked_at.
@@ -50,7 +51,8 @@ jq -n --argjson pr "$pr" --argjson t "$threads" --argjson r "$reviews" --argjson
          reply_to: .comments.nodes[0].databaseId,
          comments: [.comments.nodes[] | who + {body, at: .createdAt}]}],
     waiting: [$threads[] | select((.isResolved | not) and .comments.nodes[-1].author.login == $me)
-      | {id, path, line: (.line // .originalLine), since: .comments.nodes[-1].createdAt}],
+      | {id, path, line: (.line // .originalLine), since: .comments.nodes[-1].createdAt,
+         bot: (.comments.nodes[0] | who | .bot)}],
     resolved_threads: [$threads[] | select(.isResolved)] | length,
     reviews: [$reviews[] | select(.author.login != $me and .state != "PENDING"
                 and (.body | test("\\S")) and (answered | not))

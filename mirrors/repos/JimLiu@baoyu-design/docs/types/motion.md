@@ -27,9 +27,9 @@
 
 ### Create an animated film
 ```text
-/open-artifact motion a 20-second launch animation for our open-source CLI tool
-/open-artifact motion a 30-second animated explainer showing how DNS resolution works
-/open-artifact motion a 10-second looping promo GIF using our Acme design system
+/open-artifacts motion a 20-second launch animation for our open-source CLI tool
+/open-artifacts motion a 30-second animated explainer showing how DNS resolution works
+/open-artifacts motion a 10-second looping promo GIF using our Acme design system
 ```
 
 ### Play, tweak by hand & export
@@ -41,7 +41,7 @@
 
 ## How to use (for agents)
 
-- **Type ID**: `motion` (`type_url: "open-artifact://type/motion"`)
+- **Type ID**: `motion` (`type_url: "open-artifacts://type/motion"`)
 - **Storage model**: Live JSON document store under `<root>/db/`:
   - `db/film/meta.json` — `{"v": 1, "title", "updatedAt"}`
   - `db/film/script.json` — `{"code": "window.CUT = kit.scenes();"}` (written last in the first batch)
@@ -56,15 +56,15 @@
 
 | Task | Under daemon (MCP tools) | Standalone CLI (`artifact-types/motion/scripts/cli.mjs`) |
 | --- | --- | --- |
-| Create | `Artifact {action: "publish", type_url: "open-artifact://type/motion", title, open: "after_first_write"}` | `open-artifact open <root> --type motion --title "<title>" --json` |
-| Read store | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifact read-db <root> [path] [--text]` |
-| Write / batch | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifact write-db <root> '<writes>'` (supports `{"$file":"..."}`) |
-| Upload media/audio | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifact upload <root> <file>... [--name N]` |
-| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| Look at frames | `Artifact {action: "call", url, name: "snapshot"}` (the page as it draws now) | `open-artifact stills <root> --at <t1,t2,...> [--scale n]` |
-| Bring an older film up to date | `Artifact {action: "call", url, name: "upgrade"}` | `open-artifact upgrade <root> [--dry-run] [--json]` |
-| Signal waiting for user | `Artifact {action: "call", url, name: "asking"}` | `open-artifact asking <root> [--done]` |
-| Inspect time/scene/version | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| Create | `Artifact {action: "publish", type_url: "open-artifacts://type/motion", title, open: "after_first_write"}` | `open-artifacts open <root> --type motion --title "<title>" --json` |
+| Read store | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifacts read-db <root> [path] [--text]` |
+| Write / batch | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifacts write-db <root> '<writes>'` (supports `{"$file":"..."}`) |
+| Upload media/audio | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifacts upload <root> <file>... [--name N]` |
+| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| Look at frames | `Artifact {action: "call", url, name: "snapshot"}` (the page as it draws now) | `open-artifacts stills <root> --at <t1,t2,...> [--scale n]` |
+| Bring an older film up to date | `Artifact {action: "call", url, name: "upgrade"}` | `open-artifacts upgrade <root> [--dry-run] [--json]` |
+| Signal waiting for user | `Artifact {action: "call", url, name: "asking"}` | `open-artifacts asking <root> [--done]` |
+| Inspect time/scene/version | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Key rules for agents
 1. **Open early on rough cut**: Write `film/meta`, `modules/scenes.json` (`"stage": "rough"`, `"prompt": "2"`), `modules/base.css`, and `film/script` first and show the page immediately—before authoring final scenes or score—so the user watches progress live.

@@ -63,7 +63,7 @@ A format that the repo, a template, or the calling skill sets for this text wins
 - Headings in sentence case, naming the content.
 - Bold for the rare phrase the reader must not miss. Bullets stay plain. Emoji only where the user's own writing uses them.
 - Prose for a line of reasoning, a list for items the reader scans, a table when several items share several attributes.
-- At most one em dash per paragraph; commas, colons, and parentheses carry the rest.
+- Break a sentence with a period or a comma; em dashes stay out of the text. A hyphen or en dash in a range ("1-5") is fine.
 
 ## Editing someone else's text
 

@@ -14,7 +14,7 @@ raw color allowed).
 | --- | --- | --- | --- |
 | `button` | every clickable control; variants and sizes in `SKILL.md` "Button conventions" | `#comp-button` | use |
 | `button-group` | two or more buttons that serve one surface, one variant, `gap-px` | `#comp-button-group` | use |
-| `toggle` | a two-state button | `#comp-toggle` | use |
+| `toggle` | a two-state button | `#comp-toggle` | not for new code: 0 uses. A view switch is a segmented `TabsList` |
 | `switch` | an on/off setting | `#comp-switch` | use |
 | `checkbox`, `checkbox-group` | multi-select | `#comp-checkbox` | use |
 | `radio-group` | single-select, few options | `#comp-radio` | use |
@@ -37,7 +37,7 @@ raw color allowed).
 | `calendar`, `date-range-picker` | a date or a range | `#comp-calendar` | use |
 | `phone-input` | a phone number with a country | | use |
 | `emoji-picker`, `project-icon-picker`, `glyph-picker`, `glyph-face`, `glyph-registry` | an icon or emoji for a project; the glyph set and its tints | `#comp-emoji-picker`, `#comp-project-icon-picker` | use |
-| `page-search-bar` | compact page-header search beside the primary action | `#pat-search-bar` | use |
+| `page-search-bar` | compact page-header search beside the primary action | `#pat-search-bar` | not for new code: use `ExpandableSearch` or `InputGroupSearch` ([`tabs-and-search.md`](tabs-and-search.md)) |
 
 ## Surfaces and layout
 
@@ -81,8 +81,9 @@ raw color allowed).
 | `badge` | a status chip; variants carry the hue | `#comp-badge` | use |
 | `status` | `StatusDot`, `StatusBadge`, `DiffStat`, the `STATUS_*` maps | `#pat-status` | use |
 | `status-ring` | the shared status circle geometry | | internal |
-| `tag` | a removable tag | | use |
-| `alert` | inline status and warning messages | `#comp-alert` | use |
+| `tag` | a removable tag | | not for new code: raw palette colors. Use `Badge` |
+| `callout` | an `Alert` with no fill and no glyph, for a note inside running content | | use |
+| `alert` | one conditional inline message; draws its own glyph | `#comp-alert` | use |
 | `toast` | `successToast`, `errorToast`, `infoToast`, `warningToast`, `progressToast`, `loadingToast`; the only toast surface | `#comp-toast` | use |
 | `progress`, `progress-ring`, `histogram-bars` | progress that moves only when the backend stage moves; small bars | `#comp-progress` | use |
 | `system-message`, `message`, `bubble`, `chain-of-thought` | session transcript rows | | use |

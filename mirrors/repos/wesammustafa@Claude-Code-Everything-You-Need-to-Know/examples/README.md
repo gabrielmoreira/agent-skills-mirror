@@ -1,6 +1,6 @@
 # Examples
 
-Copy-ready files for the lessons: skills, hooks, subagents and settings snippets. Each sits in the folder of the lesson that uses it, under `examples/<level>/<NN-lesson>/`.
+Copy-ready skills, hooks, subagents and settings snippets, written for the guide's earlier course. That course is retired, but each example still works once copied into a project. Each sits in the folder of the earlier lesson that used it, under `examples/<level>/<NN-lesson>/`.
 
 Nothing here runs on its own. Files that Claude Code would load from a project carry a different name in this folder, so they stay inert until you copy them:
 
@@ -13,11 +13,11 @@ Every executable example follows the guide's [safety contract](../CONTRIBUTING.m
 
 ## Index
 
-Each example is listed here, with its lesson, platforms and test line.
+Each example is listed here, with the course page on its subject, its platforms and its test line.
 
-- [`intermediate/01-first-skill/`](intermediate/01-first-skill/README.md): the `five-whys` skill and the unfinished `tdd` skill, for [Turn a repeated workflow into a skill](../docs/intermediate/01-first-skill.md). Any platform. Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-06.
-- [`intermediate/05-hooks/`](intermediate/05-hooks/README.md): three teaching hooks (protect-files, format-after-edit and desktop-notify) and the settings that register them, for [Enforce a rule with a hook](../docs/intermediate/05-hooks.md). macOS, Linux and WSL 2, with bash, jq and python3. `protect-files.sh`: Tested in Claude Code v2.1.309 (stable) on macOS, 2026-11-05. The rest: Tested in Claude Code v2.1.309 (stable) on Linux, 2026-11-03.
-- [`intermediate/06-subagents/`](intermediate/06-subagents/README.md): the read-only `code-reviewer` subagent, for [Delegate to a custom subagent](../docs/intermediate/06-subagents.md). Any platform. Tested in Claude Code v2.1.309 (stable) on Linux, 2026-11-03.
-- [`intermediate/07-mcp/`](intermediate/07-mcp/README.md): Chrome DevTools MCP at project scope, pinned, with its data flows to Google and npm turned off, for [Connect a tool with MCP](../docs/intermediate/07-mcp.md). macOS, Linux and WSL 2, with Node.js and Chrome. Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-06.
-- [`advanced/06-share-your-setup/`](advanced/06-share-your-setup/README.md): the `team-tools` marketplace, its `team-kit` plugin (the `onboard` skill and the read-only `config-reviewer` subagent) and the settings that share it, for [Share your setup with a team](../docs/advanced/06-share-your-setup.md). Any platform; its smoke test needs bash, jq and awk. Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-09.
-- [`advanced/electives/agent-teams/`](advanced/electives/agent-teams/README.md): the read-only `security-reviewer` and `test-reviewer` subagents, for the [Agent teams](../docs/advanced/electives/agent-teams.md) Elective. Any platform; its smoke test needs bash and awk. Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-09.
+- [`intermediate/01-first-skill/`](intermediate/01-first-skill/README.md): the `five-whys` skill and the unfinished `tdd` skill, on the subject of [Turn a repeated job into a skill](../courses/real-world/docs/intermediate/02-turn-a-repeated-job-into-a-skill.md). Any platform. Not yet tested in a session at this edition's version.
+- [`intermediate/05-hooks/`](intermediate/05-hooks/README.md): three teaching hooks (protect-files, format-after-edit and desktop-notify) and the settings that register them, on the subject of [Hooks that fail closed](../courses/real-world/docs/intermediate/lab-hooks-fail-closed.md). macOS, Linux and WSL 2, with bash, jq and python3. Not yet tested in a session at this edition's version.
+- [`intermediate/06-subagents/`](intermediate/06-subagents/README.md): the read-only `code-reviewer` subagent, on the subject of [Bring in a second reviewer](../courses/real-world/docs/intermediate/04-bring-in-a-second-reviewer.md). Any platform. Not yet tested in a session at this edition's version.
+- [`intermediate/07-mcp/`](intermediate/07-mcp/README.md): Chrome DevTools MCP at project scope, pinned, with its data flows to Google and npm turned off, on the subject of [Connect an outside tool when it earns its place](../courses/real-world/docs/intermediate/05-connect-an-outside-tool.md). macOS, Linux and WSL 2, with Node.js and Chrome. Not yet tested in a session at this edition's version.
+- [`advanced/06-share-your-setup/`](advanced/06-share-your-setup/README.md): the `team-tools` marketplace, its `team-kit` plugin (the `onboard` skill and the read-only `config-reviewer` subagent) and the settings that share it, on the subject of [Evaluate, trial and share a plugin](../courses/real-world/docs/intermediate/lab-evaluate-and-share-a-plugin.md). Any platform; its smoke test needs bash, jq and awk. Not yet tested in a session at this edition's version.
+- [`advanced/electives/agent-teams/`](advanced/electives/agent-teams/README.md): the read-only `security-reviewer` and `test-reviewer` subagents, on the subject of [Choose how to split the work](../courses/real-world/docs/advanced/01-split-the-work.md). Any platform; its smoke test needs bash and awk. Not yet tested in a session at this edition's version.

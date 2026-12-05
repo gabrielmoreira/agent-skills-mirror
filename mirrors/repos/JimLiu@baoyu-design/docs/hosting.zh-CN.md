@@ -2,7 +2,7 @@
 
 [English](hosting.md)
 
-Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格、仪表盘、白板、设计稿、动效。**站点**是一台服务器，它给这些
+Open Artifacts 在你自己的电脑上生成作品：幻灯片、文档、表格、仪表盘、白板、设计稿、动效。**站点**是一台服务器，它给这些
 作品一个**网址**，你的电脑关机也能打开。别人在站点上登录，打开分享给自己的作品，一起编辑、评论。你的 Agent 把作品
 **发布**到站点，之后还是在你的电脑上继续改。
 
@@ -26,9 +26,9 @@ Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格
 | --- | --- | --- |
 | 站点 | host | 服务器：Node 版（`packages/host`）或 Cloudflare 版（`packages/host-cloudflare`）。 |
 | 网址 | view URL、`/a/<id>` | 作品在站点上打开的地址。 |
-| 连接站点 | `remote add` | 把你电脑上的 Open Artifact 关联到一个站点。 |
+| 连接站点 | `remote add` | 把你电脑上的 Open Artifacts 关联到一个站点。 |
 | 发布 / 取消发布 | Link `import` / `unpublish` | 把作品放上站点，或者撤下来。 |
-| 你电脑上的 Open Artifact | daemon | Agent 应用启动的本地程序，每个作品对应一个文件夹。 |
+| 你电脑上的 Open Artifacts | daemon | Agent 应用启动的本地程序，每个作品对应一个文件夹。 |
 | room | artifact object、room | 一个作品在站点上的实时副本（在 Cloudflare 上是一个 Durable Object）。 |
 
 ## 各部分怎么配合
@@ -37,7 +37,7 @@ Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格
  Agent 应用（Claude Code、Codex、Cursor……）
         |  MCP 工具
         v
- 你电脑上的 Open Artifact  ----- 发布，之后双向同步 ----->  站点
+ 你电脑上的 Open Artifacts  ----- 发布，之后双向同步 ----->  站点
  （daemon，每个作品一个文件夹）  <---- 评论、请求、改动 ---  （应用源 + 内容源）
                                                               ^
                                         浏览器里的人 ---------+
@@ -47,12 +47,14 @@ Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格
 - Agent 在你的电脑上创建和修改作品，和没有站点时一样。
 - **发布**把作品复制到站点。从此你电脑上的文件夹就是**工作副本**：你的改动推送到站点，别人在站点上的改动回到文件夹。
   两边冲突时以站点为准，你的版本保存在文件夹的 `_agent/conflicts/` 里。
-- 别人在站点上发给 Agent 的评论和请求，会送到你电脑上的 Open Artifact，再交给你的 Agent。你的电脑关机时，它们在站点
+- 别人在站点上发给 Agent 的评论和请求，会送到你电脑上的 Open Artifacts，再交给你的 Agent。你的电脑关机时，它们在站点
   上等着。
 - **取消发布**把站点上那份移到站点的回收站。你电脑上的文件夹保留，并带上站点上的最新改动。回收站保留
   `OA_TRASH_DAYS` 天（默认 30 天；`0` 表示一直保留，直到所有者永久删除），首页的回收站会写明保留多久。首页的**上传**接收
   不超过站点上限的 `.zip`（Node 上 100 MiB，Cloudflare 上 32 MiB），更大的文件在发送前就会被拒绝。
-- 没法在本地运行 Open Artifact 的 Agent，可以通过**远程 MCP**（站点上的 `/mcp`）直接使用站点。
+- 首页列出你的作品和别人分享给你的作品，置顶的在前，其余按最近修改排。列表上方的搜索框按标题找作品，**筛选**可以按
+  类型、最近修改时间、是否已分享、是否置顶缩小范围。搜索和筛选只在当前页面有效，不会保存。
+- 没法在本地运行 Open Artifacts 的 Agent，可以通过**远程 MCP**（站点上的 `/mcp`）直接使用站点。
 
 ## 两个源
 
@@ -80,11 +82,11 @@ Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格
 - 作品页面只在那个作品自己的内容主机名上回答；
 - 其他到达站点的名字（同一域名下的其他名字比如 `www.example.com`、不带前缀的内容域名、应用用名字时服务器的 IP 地址、
   应用是 `127.0.0.1` 时的 `localhost`、末尾带点的名字）一律回答 **421** 和一行文字
-  `<name> is not this site's app host nor an artifact's: Open Artifact does not answer it.`：没有页面、没有 cookie、没有
+  `<name> is not this site's app host nor an artifact's: Open Artifacts does not answer it.`：没有页面、没有 cookie、没有
   跳转、没有表单，GET 和写请求都一样；
 - 没有可用 `Host` 的请求（缺了，或者不是主机名）回答 **400** `The request has no valid Host header.`
 
-健康检查（`/__open-artifact/health`）是唯一的例外：它在任何名字上都回答，这样负载均衡或容器检查可以按地址探测服务器。
+健康检查（`/__open-artifacts/health`）是唯一的例外：它在任何名字上都回答，这样负载均衡或容器检查可以按地址探测服务器。
 在代理后面时，只有 Node 上设了 `OA_TRUST_PROXY=1`，站点才按 `X-Forwarded-Host` 判断；否则看代理发来的 `Host`，所以代理
 必须把原来的名字传过来。
 
@@ -109,7 +111,7 @@ Open Artifact 在你自己的电脑上生成作品：幻灯片、文档、表格
 不打开这个设置时，这样的一对会被拒绝，提示里会点名这个设置：
 
 ```
-open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN (http://nas.lan:4977), so that artifact pages cannot reach the session cookie: use another registrable domain. With only one domain, OA_CONTENT_SAME_SITE=true allows it, at a cost: read "One domain for both" in docs/hosting.md first.
+open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN (http://nas.lan:4977), so that artifact pages cannot reach the session cookie: use another registrable domain. With only one domain, OA_CONTENT_SAME_SITE=true allows it, at a cost: read "One domain for both" in docs/hosting.md first.
 ```
 
 打开之后，主机名仍然要分开。应用的主机名不能是内容主机名，也不能在某个内容主机名下面：`art-app.nas.lan` 当应用会被
@@ -199,6 +201,10 @@ open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIG
   测试站点）。启动输出里的 `tls-ask:` 一行会写明当前是哪种模式。
 - **`OA_PAGE_NETWORK`**：`self`（默认），页面只能访问自己的源；`https`，还能访问任意 https 源，这时 `network.origins()`
   返回 `["https:"]`。
+- **`OA_PAGE_CDN_ORIGINS`**：用逗号分隔的 https 源，页面可以从这些源加载脚本、样式表和字体，给从 CDN 导入库的页面用
+  （`OA_PAGE_CDN_ORIGINS=https://cdn.jsdelivr.net,https://cdnjs.cloudflare.com`）。只放行加载：页面仍然不能对它们
+  `fetch`、嵌入框架或提交表单，`network.origins()` 也不列出它们。只写源，不带路径、通配符，不能是 http。不设置（默认）时
+  不额外放行。只作用于内置的 page 类型，已发布的类型仍按它清单里的列表。启动输出的 `pages:` 一行会列出它们。
 - **只有一个域名**（`OA_CONTENT_SAME_SITE=true`）：站点不运行页面，发布页面会被拒绝，启动输出会写 `pages: off`。Cloudflare
   站点也运行页面（见 [Page 作品](hosting-cloudflare.zh-CN.md#page-作品)）。
 
@@ -234,7 +240,7 @@ open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIG
 
 ## 发布的类型
 
-运行页面的 **Node** 站点也会保存人们发布给它的类型（`open-artifact types publish`，见
+运行页面的 **Node** 站点也会保存人们发布给它的类型（`open-artifacts types publish`，见
 [发布到网站](custom-types.zh-CN.md#发布到网站)），并运行用它们做的作品。
 
 - **`OA_TYPES_PUBLISH`**：谁可以发布类型。`admins`（默认：站点管理员）、`members`（任何有账号的人）或 `off`（谁都不行；
@@ -245,18 +251,18 @@ open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIG
   在站点数据库的 `types` 表里。备份时和数据文件夹的其他内容一起备份。
 - **类型在站点上能做什么**：服务器上什么都不运行。保存任何东西之前，包会按 `types install` 的方式检查（一个文件夹、普通文件、
   没有 `..` 和链接、大小限制、字面量声明），而且只收页面能原样提供的类型：没有 `entry`、不是页面类型。它的页面在作品的
-  页面主机上、在沙盒框架里运行，Content-Security-Policy 由清单的 `openArtifact.network` 列表生成（`OA_PAGE_NETWORK` 不会
+  页面主机上、在沙盒框架里运行，Content-Security-Policy 由清单的 `openArtifacts.network` 列表生成（`OA_PAGE_NETWORK` 不会
   放宽它）。站点上的 agent 会被告知：类型里的文字出自它的发布者。
 - **管理员需要知道的**：管理员可以为任何人的类型发布新版本，也可以取消发布。还有作品在用的类型取消发布时只会下架（作品照常
   打开）；没有作品再用时才会删除。一个 id 归第一个占用它的 `uid`；内置类型的 id 永远不会被占用。每次发布和取消发布都记入审计
   日志（`type.publish`、`type.unpublish`），改变谁能看到也会记入（`type.visibility`）；插件可以用 `type.publish` 守卫
   拒绝一次发布（见[插件](plugins.zh-CN.md)）。
 - **类型页面**：每个类型在 `/t/<id>` 有一个页面，主页有一个 **类型** 标签页（见
-  [网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。页面和背后的接口（`/api/open-artifact.types`、`.type`、
+  [网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。页面和背后的接口（`/api/open-artifacts.types`、`.type`、
   `.types.package`、`.types.update`、`.types.unpublish`）只把类型显示给能下载它的人，对其他人的回答和不存在的 id 一样。
   没登录的人只有在 `OA_PUBLIC_ACCESS=true` 时才能看到 `link` 类型。发布者或管理员可以在页面上改变谁能看到它或取消发布；
   让更多人看到需要 `OA_TYPES_PUBLISH` 此刻允许发布的人。电脑凭页面地址安装
-  （`open-artifact types install https://<站点>/t/<id>`）。
+  （`open-artifacts types install https://<站点>/t/<id>`）。
 - **站点上的 agent**：站点的 MCP 在内置类型旁边列出这个人能列出的已发布类型，标明出自发布者（`third_party_notice`），
   并能用它们做作品；已下架的类型不能再做新作品，MCP 的工具都不能发布、修改或取消发布类型。
 - Cloudflare 站点也保存发布的类型，存在 D1 里，每个包最多 16 MiB（见 [Cloudflare 上发布的类型](hosting-cloudflare.zh-CN.md#发布的类型)）。
@@ -294,7 +300,7 @@ open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIG
 | HTTPS | 没有，走 http（仅限内网） | 有，Caddy 自动申请证书 | 有，用 Cloudflare 的 |
 | 费用 | 电费 | 服务器和域名 | 实际可用的是 Workers Paid（每月最低 5 美元），超出部分按量计费 |
 | 备份 | `deploy/backup.sh` | `deploy/backup.sh`，AWS 上每天自动 | 目录库用 D1 Time Travel；作品各自导出 zip |
-| 做不到 | 网络外的人访问；加密传输 | 在一个域名上，没法把两个源隔得和两个域名时一样开 | `open-artifact-host` 命令（`link-token` 由管理 API 代替）；超过 32 MiB 的上传；构建之后新加的类型 |
+| 做不到 | 网络外的人访问；加密传输 | 在一个域名上，没法把两个源隔得和两个域名时一样开 | `open-artifacts-host` 命令（`link-token` 由管理 API 代替）；超过 32 MiB 的上传；构建之后新加的类型 |
 | 写指南时运行过 | 是，在一台电脑上用 `127-0-0-1.nip.io`（不是真实内网） | 不用 Docker 的站点，运行过；Docker、Caddy、AWS 没有 | 本地 `wrangler dev` 运行过；2026-11-22 做过一次真实部署 |
 
 然后连接你的电脑和 Agent：[connecting-agents.zh-CN.md](connecting-agents.zh-CN.md)。

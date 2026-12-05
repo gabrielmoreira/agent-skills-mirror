@@ -22,9 +22,9 @@
 
 ### 创建或导入文档
 ```text
-/open-artifact docs 一份 2027 年招聘计划，分岗位、预算、时间线三个标签页
-/open-artifact docs 导入 ./spec.docx，并以修订建议模式优化表达清晰度
-/open-artifact docs 一份认证服务迁移技术 RFC，带 Mermaid 时序图
+/open-artifacts docs 一份 2027 年招聘计划，分岗位、预算、时间线三个标签页
+/open-artifacts docs 导入 ./spec.docx，并以修订建议模式优化表达清晰度
+/open-artifacts docs 一份认证服务迁移技术 RFC，带 Mermaid 时序图
 ```
 
 也可以不用 Agent 直接开始：在主页点 **新建作品**（英文界面是 **New artifact**），选 **Docs**，起个名字，就会打开一份空白文档的编辑器，自己动手写。在这里点 **Send to agent** 发出的评论会先等着，直到有会话接手这份文档（它调了 `adopt`，或你在 Ask 面板里选了一个会话），那个会话再收到它，只收到一次。
@@ -45,21 +45,21 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`docs`（`type_url: "open-artifact://type/docs"`）
+- **类型 ID**：`docs`（`type_url: "open-artifacts://type/docs"`）
 - **存储结构**：带块/字符 ID 的多标签页文档库，位于 `<root>/doc/`（`doc/doc.json`）。**严禁手动编辑 `<root>/doc/` 下的文件**，必须通过类型动作操作。
 
 ### 常用工作流与命令
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/docs/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/docs", title, open: "after_first_write"}`，再 `call` `create` | `open-artifact create <root> <birth-json>`（或 `--markdown <file>`） |
-| 导入文件 | `Artifact {action: "call", url, name: "import", args: {file: "<绝对路径>", name?}}` | `open-artifact import <root> <file> [--name n]` |
-| 读取大纲/正文/搜索/历史/建议 | `Artifact {action: "call", url, name: "read", args: {call: {ref, payload: {kind: "outline" \| "view" \| "search" \| "markdown" \| "history" \| "suggestions"}}}}` | `open-artifact read <root> [<tab> [--view \| --search ... \| --markdown \| --suggestions \| --history]]` |
-| 修改 / 提修订建议 | `Artifact {action: "call", url, name: "update", args: {call: {ref, payload: {ops: [...], ifRev?, suggest?: true}}}}` | `open-artifact update <root> '{"tab":"<tab>","ops":[...],"suggest":true}'` |
-| 批量建标签页 / 下拉列表 | `Artifact {action: "call", url, name: "batch", args: {call: ...}}` | `open-artifact batch <root> <call>` |
-| 上传图片 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifact upload <root> <file>...` |
-| 导出 | `Artifact {action: "call", url, name: "export", args: {format: "md" \| "docx" \| "pdf" \| "html", tab?, paper?, out?}}` | `open-artifact export <root> --format docx\|pdf\|html [--tab t] [--paper a4\|letter] [--out file]` |
-| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/docs", title, open: "after_first_write"}`，再 `call` `create` | `open-artifacts create <root> <birth-json>`（或 `--markdown <file>`） |
+| 导入文件 | `Artifact {action: "call", url, name: "import", args: {file: "<绝对路径>", name?}}` | `open-artifacts import <root> <file> [--name n]` |
+| 读取大纲/正文/搜索/历史/建议 | `Artifact {action: "call", url, name: "read", args: {call: {ref, payload: {kind: "outline" \| "view" \| "search" \| "markdown" \| "history" \| "suggestions"}}}}` | `open-artifacts read <root> [<tab> [--view \| --search ... \| --markdown \| --suggestions \| --history]]` |
+| 修改 / 提修订建议 | `Artifact {action: "call", url, name: "update", args: {call: {ref, payload: {ops: [...], ifRev?, suggest?: true}}}}` | `open-artifacts update <root> '{"tab":"<tab>","ops":[...],"suggest":true}'` |
+| 批量建标签页 / 下拉列表 | `Artifact {action: "call", url, name: "batch", args: {call: ...}}` | `open-artifacts batch <root> <call>` |
+| 上传图片 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>...` |
+| 导出 | `Artifact {action: "call", url, name: "export", args: {format: "md" \| "docx" \| "pdf" \| "html", tab?, paper?, out?}}` | `open-artifacts export <root> --format docx\|pdf\|html [--tab t] [--paper a4\|letter] [--out file]` |
+| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 
 ### Agent 关键规则
 1. **先骨架后填充**：先用标题与各章节 `pending` 块建好文档并立刻展示页面，再逐章 `update` 替换占位块，让用户实时看到内容生成。

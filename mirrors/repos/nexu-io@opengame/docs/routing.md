@@ -33,7 +33,7 @@ Every workspace destination has a canonical semantic pathname. Do not add new `/
 | Design Studio | `/design/:scene` · `/design/projects/:id` | HTML Design Studio scenes (`prototype`, `deck`, `document`, `web-clone`, `projects`) and project editor. Legacy Design image links rewrite to `/create/:scene`. |
 | Sound Studio & Audio tab | `/sound` · `/sound/:tab` · `/audio/:tab` | `/sound` opens Sound Studio home; `/sound/:tab` opens Sound Studio workbench; `/audio/:tab` opens the top-level Audio tab. |
 | Specialty studios | `/studios/:studioId` · `/studios/:studioId/:scene` | Covers `shorts`, `marketing`, `explainer`, `3d`, and `game` (with optional `?skill=...` or `?game=...`). |
-| Workflows / Scenarios | `/scenarios` · `/scenarios/:id` | Scenario hub (`?category=...`) and workspace (`?run=...&step=...&mode=agent`). |
+| Workflows / Scenarios | `/scenarios` · `/scenarios/:id` | Scenario hub (`?category=...`) and workspace (`?run=...&step=...&mode=agent`). The Design Studio entry uses `/scenarios/design-full-chain?entry=design` to open a fresh design draft. |
 | Skills library | `/skills` · `/skills/:id` | Optional `?category=...`. |
 | Models & Model Hubs | `/models/:id` · `/model-hub/:id` | Provider-qualified model IDs are URL-encoded in `:id`. Hub ids and the category aliases (`image`, `video`, `game`) live in `studio/src/motion/modelHubRoutes.ts`; a bare `/model-hub` or an unknown hub id resolves to Explore. Every `/model-hub` URL is standalone. |
 | Workspace assets | `/assets` · `/assets/:id` | Optional `?version=...` on `/assets/:id`. |

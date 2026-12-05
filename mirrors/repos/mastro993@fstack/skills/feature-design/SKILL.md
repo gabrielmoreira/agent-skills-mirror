@@ -1,7 +1,8 @@
 ---
 name: feature-design
-description: Use when the user has a rough idea for a feature, product change, or new capability and wants to brainstorm, shape, design, or spec it before building, such as "I'm thinking of adding…", "how should we approach…", "help me design…", or "write a spec for…".
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
+description: Shape a rough feature idea with its owner into a spec someone can build from.
+disable-model-invocation: true
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the how, design, domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
 ---
 
 # Feature design
@@ -23,7 +24,7 @@ Research with the Exa MCP (when its tools aren't listed yet, look them up with T
 The project and the world are the source of truth; what the user says about them is a claim to check. Before replying at all:
 
 - **Decisions**: read every ADR (they are short, and the one you skip is the one you will contradict), the glossary, the README, and every page under `docs/` that touches the idea.
-- **Code**: read what the idea touches: what exists today, what already half-solves the problem, the data and rules behind it, and the stack's constraints.
+- **Code**: follow `../how/SKILL.md` from this file on the area the idea touches, asking what exists today, what already half-solves the problem, the data and rules behind it, and the stack's constraints. Its map is your grounding, not a reply to the user.
 - **Tracker**: look for issues that already ask for this, or decided against it.
 - **Outside**: research how established products solve the same problem, and what the libraries or platforms involved can and can't do. Trust what you find over what you remember.
 
@@ -84,7 +85,7 @@ Done when every ranked question has a numbered decision or an assumption.
 
 ## 4. Design
 
-Make every technical decision: architecture, data, interfaces, libraries, rollout. Decide the architecture first, by following the domain-driven-design skill's architecture part on this grounding; it writes the context map and ADRs, and the spec links them. Shape each technical decision from the numbered decisions and the project's constraints (existing architecture, ADRs, stack, scale), research anything you plan to depend on, and choose the smallest design that makes the agreed behavior hold.
+Make every technical decision: architecture, data, interfaces, libraries, rollout. Research anything you plan to depend on, then read `../design/SKILL.md` from this file and follow its "Inside another workflow" part, with this grounding as its map and the numbered decisions as its spec. It compares the shapes, settles boundaries with domain-driven-design, writes the ADRs and context map, and hands back each decision with its reasons; the spec links them.
 
 Done when each technical decision names the numbered decision or constraint that calls for it.
 

@@ -20,7 +20,7 @@ Look up the PR the user named, or the current branch's: `gh pr view --json numbe
 
 ## 2. Babysit it
 
-Load the pr-babysit skill and run it to the end: it does the watching, fixing, replying, re-requesting, progress lines, and finishing. Shipping is the go-ahead it otherwise waits for: the PR leaves draft (step 1), and you merge it once step 4's gate holds, which ends the babysit. Steps 3 and 4 run inside that loop.
+Load the pr-babysit skill and run it to the end: it does the watching, CI and conflict fixes, review feedback (handed to the receiving-code-review skill, which fixes and replies), re-requesting, progress lines, and finishing. Shipping is the go-ahead it otherwise waits for: the PR leaves draft (step 1), and you merge it once step 4's gate holds, which ends the babysit. Steps 3 and 4 run inside that loop.
 
 ## 3. Review rounds
 
@@ -28,7 +28,7 @@ A **round** is one review of the current head from each automated reviewer on th
 
 1. **Find the reviewers**: bots that reviewed or commented on this PR or recent ones, and bots whose config or workflow is in the repo. [references/review-bots.md](references/review-bots.md) has, per common bot, its trigger, whether it re-reviews each push on its own, and what clean looks like; for an unlisted bot, its earlier comments show the trigger.
 2. **Get a review of the current head from each.** Bots that review on open or push need nothing from you but a few minutes' wait; ask the others once per head with their trigger. If a bot hasn't answered 15 minutes after it should have, ask once more, then leave it out of the round and tell the user.
-3. **Handle the findings** as pr-babysit's Acting section says. When a bot answers your reply with nothing new (a thanks), resolve its thread; unlike a human, the bot never will:
+3. **Handle the findings**: pr-babysit hands them to the receiving-code-review skill. When a bot answers your reply with nothing new (a thanks), resolve its thread; unlike a human, the bot never will:
 
    ```bash
    gh api graphql -f query='mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }' -f id=<thread id>

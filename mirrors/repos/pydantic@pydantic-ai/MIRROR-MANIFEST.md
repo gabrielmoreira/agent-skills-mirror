@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pydantic/pydantic-ai` — 26 default patterns, 47 followed patterns, 327 file(s) materialized.
+Mirror of `pydantic/pydantic-ai` — 26 default patterns, 46 followed patterns, 327 file(s) materialized.
 
 ## Metadata
 
@@ -17,7 +17,7 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 47 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 47 |
+| Followed pats | 46 |
 | Files         | 327 |
 
 ## Default Sparse Patterns  *(included from config)*
@@ -71,12 +71,12 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 47 followed patterns, 
 - `docs/ui/overview.md`
 - `docs/realtime/deployment.md`
 - `docs/workspace.md`
-- `src/pydantic_ai_pax/README.md`
 - `docs/durable_execution/overview.md`
 - `docs/deferred-tools.md`
 - `docs/capabilities/web-fetch.md`
 - `docs/input.md`
 - `docs/tools-advanced.md`
+- `docs/harness/plan-mode.md`
 - `docs/harness/code-mode.md`
 - `docs/capabilities/mcp.md`
 - `docs/mcp/client.md`
@@ -88,6 +88,7 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 47 followed patterns, 
 - `docs/timeouts.md`
 - `docs/models/overview.md`
 - `docs/harness/background-tools.md`
+- `docs/harness/peers.md`
 - `docs/harness/shell.md`
 - `docs/harness/bubblewrap-sandbox.md`
 - `docs/harness/ssh-workspace.md`
@@ -95,9 +96,7 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 47 followed patterns, 
 - `docs/harness/modal-sandbox.md`
 - `docs/harness/sprites-sandbox.md`
 - `docs/harness/daytona-sandbox.md`
-- `src/pydantic_ai_pax/PLUGINS.md`
 - `docs/harness/subagents.md`
-- `docs/harness/peers.md`
 
 ## File Index
 
@@ -232,205 +231,205 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 125 | ✓ | [`docs/harness/deny-unanswered.md`](docs/harness/deny-unanswered.md) |
 | 126 | ✓ | [`docs/harness/detect-loops.md`](docs/harness/detect-loops.md) |
 | 127 | ✓ | [`docs/harness/docker-container.md`](docs/harness/docker-container.md) |
-| 128 | ✓ | [`docs/harness/dynamic-workflow.md`](docs/harness/dynamic-workflow.md) |
-| 129 | ✓ | [`docs/harness/exa-search.md`](docs/harness/exa-search.md) |
-| 130 | ✓ | [`docs/harness/filesystem.md`](docs/harness/filesystem.md) |
-| 131 | ✓ | [`docs/harness/github.md`](docs/harness/github.md) |
-| 132 | ✓ | [`docs/harness/goal.md`](docs/harness/goal.md) |
-| 133 | ✓ | [`docs/harness/google-workspace.md`](docs/harness/google-workspace.md) |
-| 134 | ✓ | [`docs/harness/grain.md`](docs/harness/grain.md) |
-| 135 | ✓ | [`docs/harness/guardrails.md`](docs/harness/guardrails.md) |
-| 136 | ✓ | [`docs/harness/integrations.md`](docs/harness/integrations.md) |
-| 137 | ✓ | [`docs/harness/ipython-code-mode.md`](docs/harness/ipython-code-mode.md) |
-| 138 | ✓ | [`docs/harness/keenable-search.md`](docs/harness/keenable-search.md) |
-| 139 | ✓ | [`docs/harness/kubernetes-sandbox.md`](docs/harness/kubernetes-sandbox.md) |
-| 140 | ✓ | [`docs/harness/label-cross-model-history.md`](docs/harness/label-cross-model-history.md) |
-| 141 | ✓ | [`docs/harness/linear.md`](docs/harness/linear.md) |
-| 142 | ✓ | [`docs/harness/localstack.md`](docs/harness/localstack.md) |
-| 143 | ✓ | [`docs/harness/logfire-mcp.md`](docs/harness/logfire-mcp.md) |
-| 144 | ✓ | [`docs/harness/macroscope.md`](docs/harness/macroscope.md) |
-| 145 | ✓ | [`docs/harness/managed-prompt.md`](docs/harness/managed-prompt.md) |
-| 146 | ✓ | [`docs/harness/media.md`](docs/harness/media.md) |
-| 147 | ✓ | [`docs/harness/model-router.md`](docs/harness/model-router.md) |
-| 148 | ✓ | [`docs/harness/notion.md`](docs/harness/notion.md) |
-| 149 | ✓ | [`docs/harness/opensandbox-sandbox.md`](docs/harness/opensandbox-sandbox.md) |
-| 150 | ✓ | [`docs/harness/ordinal.md`](docs/harness/ordinal.md) |
-| 151 | ✓ | [`docs/harness/pax.md`](docs/harness/pax.md) |
-| 152 | ✓ | [`docs/harness/permissions.md`](docs/harness/permissions.md) |
-| 153 | ✓ | [`docs/harness/pgtask.md`](docs/harness/pgtask.md) |
-| 154 | ✓ | [`docs/harness/pixeltable.md`](docs/harness/pixeltable.md) |
-| 155 | ✓ | [`docs/harness/planning.md`](docs/harness/planning.md) |
-| 156 | ✓ | [`docs/harness/playwright.md`](docs/harness/playwright.md) |
-| 157 | ✓ | [`docs/harness/posthog.md`](docs/harness/posthog.md) |
-| 158 | ✓ | [`docs/harness/prompt-injection-defender.md`](docs/harness/prompt-injection-defender.md) |
-| 159 | ✓ | [`docs/harness/pydantic-ai-docs.md`](docs/harness/pydantic-ai-docs.md) |
-| 160 | ✓ | [`docs/harness/pylon.md`](docs/harness/pylon.md) |
-| 161 | ✓ | [`docs/harness/refine-output.md`](docs/harness/refine-output.md) |
-| 162 | ✓ | [`docs/harness/render-sandbox.md`](docs/harness/render-sandbox.md) |
-| 163 | ✓ | [`docs/harness/render-workflows.md`](docs/harness/render-workflows.md) |
-| 164 | ✓ | [`docs/harness/repair-tool-arguments.md`](docs/harness/repair-tool-arguments.md) |
-| 165 | ✓ | [`docs/harness/repo-context.md`](docs/harness/repo-context.md) |
-| 166 | ✓ | [`docs/harness/report-remaining-budget.md`](docs/harness/report-remaining-budget.md) |
-| 167 | ✓ | [`docs/harness/report-stale-files.md`](docs/harness/report-stale-files.md) |
-| 168 | ✓ | [`docs/harness/report-tool-errors.md`](docs/harness/report-tool-errors.md) |
-| 169 | ✓ | [`docs/harness/require-verification.md`](docs/harness/require-verification.md) |
-| 170 | ✓ | [`docs/harness/researcher.md`](docs/harness/researcher.md) |
-| 171 | ✓ | [`docs/harness/skills.md`](docs/harness/skills.md) |
-| 172 | ✓ | [`docs/harness/slack.md`](docs/harness/slack.md) |
-| 173 | ✓ | [`docs/harness/smart-search.md`](docs/harness/smart-search.md) |
-| 174 | ✓ | [`docs/harness/smol-sandbox.md`](docs/harness/smol-sandbox.md) |
-| 175 | ✓ | [`docs/harness/spend.md`](docs/harness/spend.md) |
-| 176 | ✓ | [`docs/harness/stackone.md`](docs/harness/stackone.md) |
-| 177 | ✓ | [`docs/harness/system-reminders.md`](docs/harness/system-reminders.md) |
-| 178 | ✓ | [`docs/harness/tool-bridge.md`](docs/harness/tool-bridge.md) |
-| 179 | ✓ | [`docs/harness/tool-budgets.md`](docs/harness/tool-budgets.md) |
-| 180 | ✓ | [`docs/harness/tool-call-judge.md`](docs/harness/tool-call-judge.md) |
-| 181 | ✓ | [`docs/harness/trajectory-judge.md`](docs/harness/trajectory-judge.md) |
-| 182 | ✓ | [`docs/harness/warn-on-cache-busts.md`](docs/harness/warn-on-cache-busts.md) |
-| 183 | ✓ | [`docs/harness/work-log.md`](docs/harness/work-log.md) |
-| 184 | ✓ | [`docs/harness/wrap-up-at-limits.md`](docs/harness/wrap-up-at-limits.md) |
-| 185 | ✓ | [`docs/harness/youdotcom.md`](docs/harness/youdotcom.md) |
-| 186 | ✓ | [`docs/hooks.md`](docs/hooks.md) |
-| 187 | ✓ | [`docs/index.md`](docs/index.md) |
-| 188 | ✓ | [`docs/mcp/overview.md`](docs/mcp/overview.md) |
-| 189 | ✓ | [`docs/model_aliases/AGENTS.md`](docs/model_aliases/AGENTS.md) |
-| 190 | ✓ | [`docs/model_aliases/CLAUDE.md`](docs/model_aliases/CLAUDE.md) |
-| 191 | ✓ | [`docs/models/anthropic.md`](docs/models/anthropic.md) |
-| 192 | ✓ | [`docs/models/azure.md`](docs/models/azure.md) |
-| 193 | ✓ | [`docs/models/bedrock.md`](docs/models/bedrock.md) |
-| 194 | ✓ | [`docs/models/cerebras.md`](docs/models/cerebras.md) |
-| 195 | ✓ | [`docs/models/cloudflare.md`](docs/models/cloudflare.md) |
-| 196 | ✓ | [`docs/models/cohere.md`](docs/models/cohere.md) |
-| 197 | ✓ | [`docs/models/compatible-apis.md`](docs/models/compatible-apis.md) |
-| 198 | ✓ | [`docs/models/crusoe.md`](docs/models/crusoe.md) |
-| 199 | ✓ | [`docs/models/decision.md`](docs/models/decision.md) |
-| 200 | ✓ | [`docs/models/deepseek.md`](docs/models/deepseek.md) |
-| 201 | ✓ | [`docs/models/github-copilot.md`](docs/models/github-copilot.md) |
-| 202 | ✓ | [`docs/models/google-cloud.md`](docs/models/google-cloud.md) |
-| 203 | ✓ | [`docs/models/google.md`](docs/models/google.md) |
-| 204 | ✓ | [`docs/models/groq.md`](docs/models/groq.md) |
-| 205 | ✓ | [`docs/models/huggingface.md`](docs/models/huggingface.md) |
-| 206 | ✓ | [`docs/models/meta.md`](docs/models/meta.md) |
-| 207 | ✓ | [`docs/models/mistral.md`](docs/models/mistral.md) |
-| 208 | ✓ | [`docs/models/moonshotai.md`](docs/models/moonshotai.md) |
-| 209 | ✓ | [`docs/models/ollama.md`](docs/models/ollama.md) |
-| 210 | ✓ | [`docs/models/openai-chatgpt.md`](docs/models/openai-chatgpt.md) |
-| 211 | ✓ | [`docs/models/openai-codex.md`](docs/models/openai-codex.md) |
-| 212 | ✓ | [`docs/models/openai.md`](docs/models/openai.md) |
-| 213 | ✓ | [`docs/models/openrouter.md`](docs/models/openrouter.md) |
-| 214 | ✓ | [`docs/models/snowflake.md`](docs/models/snowflake.md) |
-| 215 | ✓ | [`docs/models/system-one.md`](docs/models/system-one.md) |
-| 216 | ✓ | [`docs/models/typesafe.md`](docs/models/typesafe.md) |
-| 217 | ✓ | [`docs/models/xai.md`](docs/models/xai.md) |
-| 218 | ✓ | [`docs/models/zai.md`](docs/models/zai.md) |
-| 219 | ✓ | [`docs/multi-agent-applications.md`](docs/multi-agent-applications.md) |
-| 220 | ✓ | [`docs/native-tools.md`](docs/native-tools.md) |
-| 221 | ✓ | [`docs/realtime/AGENTS.md`](docs/realtime/AGENTS.md) |
-| 222 | ✓ | [`docs/realtime/audio.md`](docs/realtime/audio.md) |
-| 223 | ✓ | [`docs/realtime/azure.md`](docs/realtime/azure.md) |
-| 224 | ✓ | [`docs/realtime/CLAUDE.md`](docs/realtime/CLAUDE.md) |
-| 225 | ✓ | [`docs/realtime/gemini.md`](docs/realtime/gemini.md) |
-| 226 | ✓ | [`docs/realtime/history.md`](docs/realtime/history.md) |
-| 227 | ✓ | [`docs/realtime/lifecycle.md`](docs/realtime/lifecycle.md) |
-| 228 | ✓ | [`docs/realtime/openai.md`](docs/realtime/openai.md) |
-| 229 | ✓ | [`docs/realtime/overview.md`](docs/realtime/overview.md) |
-| 230 | ✓ | [`docs/realtime/tools.md`](docs/realtime/tools.md) |
-| 231 | ✓ | [`docs/realtime/turns.md`](docs/realtime/turns.md) |
-| 232 | ✓ | [`docs/realtime/xai.md`](docs/realtime/xai.md) |
-| 233 | ✓ | [`docs/retries.md`](docs/retries.md) |
-| 234 | ✓ | [`docs/third-party-tools.md`](docs/third-party-tools.md) |
-| 235 | ✓ | [`docs/toolsets.md`](docs/toolsets.md) |
-| 236 | ✓ | [`docs/ui/ag-ui.md`](docs/ui/ag-ui.md) |
-| 237 | ✓ | [`docs/ui/vercel-ai.md`](docs/ui/vercel-ai.md) |
-| 238 | ✓ | [`docs/workspace-custom.md`](docs/workspace-custom.md) |
-| 239 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/building-pydantic-ai-agents/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/building-pydantic-ai-agents/SKILL.md) |
-| 240 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-agno-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-agno-to-pydantic-ai/SKILL.md) |
-| 241 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-claude-agent-sdk-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-claude-agent-sdk-to-pydantic-ai/SKILL.md) |
-| 242 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-google-adk-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-google-adk-to-pydantic-ai/SKILL.md) |
-| 243 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-langchain-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-langchain-to-pydantic-ai/SKILL.md) |
-| 244 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-mastra-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-mastra-to-pydantic-ai/SKILL.md) |
-| 245 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-openai-agents-sdk-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-openai-agents-sdk-to-pydantic-ai/SKILL.md) |
-| 246 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-pi-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-pi-to-pydantic-ai/SKILL.md) |
-| 247 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-vercel-ai-sdk-and-eve-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-vercel-ai-sdk-and-eve-to-pydantic-ai/SKILL.md) |
-| 248 | ✓ | [`pydantic_ai_slim/pydantic_ai/AGENTS.md`](pydantic_ai_slim/pydantic_ai/AGENTS.md) |
-| 249 | ✓ | [`pydantic_ai_slim/pydantic_ai/capabilities/AGENTS.md`](pydantic_ai_slim/pydantic_ai/capabilities/AGENTS.md) |
-| 250 | ✓ | [`pydantic_ai_slim/pydantic_ai/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/CLAUDE.md) |
-| 251 | ✓ | [`pydantic_ai_slim/pydantic_ai/durable_exec/AGENTS.md`](pydantic_ai_slim/pydantic_ai/durable_exec/AGENTS.md) |
-| 252 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/AGENTS.md`](pydantic_ai_slim/pydantic_ai/models/AGENTS.md) |
-| 253 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/anthropic/AGENTS.md`](pydantic_ai_slim/pydantic_ai/models/anthropic/AGENTS.md) |
-| 254 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/models/CLAUDE.md) |
-| 255 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/openai/AGENTS.md`](pydantic_ai_slim/pydantic_ai/models/openai/AGENTS.md) |
-| 256 | ✓ | [`pydantic_ai_slim/pydantic_ai/native_tools/AGENTS.md`](pydantic_ai_slim/pydantic_ai/native_tools/AGENTS.md) |
-| 257 | ✓ | [`pydantic_ai_slim/pydantic_ai/native_tools/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/native_tools/CLAUDE.md) |
-| 258 | ✓ | [`pydantic_ai_slim/pydantic_ai/profiles/AGENTS.md`](pydantic_ai_slim/pydantic_ai/profiles/AGENTS.md) |
-| 259 | ✓ | [`pydantic_ai_slim/pydantic_ai/providers/AGENTS.md`](pydantic_ai_slim/pydantic_ai/providers/AGENTS.md) |
-| 260 | ✓ | [`pydantic_ai_slim/pydantic_ai/realtime/AGENTS.md`](pydantic_ai_slim/pydantic_ai/realtime/AGENTS.md) |
-| 261 | ✓ | [`pydantic_ai_slim/pydantic_ai/realtime/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/realtime/CLAUDE.md) |
-| 262 | ✓ | [`pydantic_ai_slim/pydantic_ai/toolsets/AGENTS.md`](pydantic_ai_slim/pydantic_ai/toolsets/AGENTS.md) |
-| 263 | ✓ | [`pydantic_ai_slim/pydantic_ai/ui/AGENTS.md`](pydantic_ai_slim/pydantic_ai/ui/AGENTS.md) |
-| 264 | ✓ | [`pydantic_ai_slim/pydantic_ai/ui/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/ui/CLAUDE.md) |
-| 265 | ✓ | [`src/pydantic_ai_harness/agent_docs/concurrency.md`](src/pydantic_ai_harness/agent_docs/concurrency.md) |
-| 266 | ✓ | [`src/pydantic_ai_harness/agent_docs/index.md`](src/pydantic_ai_harness/agent_docs/index.md) |
-| 267 | ✓ | [`src/pydantic_ai_harness/AGENTS.md`](src/pydantic_ai_harness/AGENTS.md) |
-| 268 | ✓ | [`src/pydantic_ai_harness/CLAUDE.md`](src/pydantic_ai_harness/CLAUDE.md) |
-| 269 | ✓ | [`src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/migrating-deep-agents-to-pydantic-ai-harness/SKILL.md`](src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/migrating-deep-agents-to-pydantic-ai-harness/SKILL.md) |
-| 270 | ✓ | [`src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/pydantic-ai-harness/SKILL.md`](src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/pydantic-ai-harness/SKILL.md) |
-| 271 | ✓ | [`src/pydantic_ai_pax/AGENTS.md`](src/pydantic_ai_pax/AGENTS.md) |
-| 272 | ✓ | [`src/pydantic_ai_pax/CLAUDE.md`](src/pydantic_ai_pax/CLAUDE.md) |
-| 273 | ✓ | [`src/pydantic_ai_pax/MODEL_SETTINGS_AUDIT.md`](src/pydantic_ai_pax/MODEL_SETTINGS_AUDIT.md) |
-| 274 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 275 | ✓ | [`tests/benchmarks/AGENTS.md`](tests/benchmarks/AGENTS.md) |
-| 276 | ✓ | [`tests/benchmarks/CLAUDE.md`](tests/benchmarks/CLAUDE.md) |
-| 277 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
-| 278 | ✓ | [`tests/harness/AGENTS.md`](tests/harness/AGENTS.md) |
-| 279 | ✓ | [`tests/harness/CLAUDE.md`](tests/harness/CLAUDE.md) |
-| 280 | ✓ | [`tests/harness/skills/temporal_workspace/skills/reviewer/SKILL.md`](tests/harness/skills/temporal_workspace/skills/reviewer/SKILL.md) |
-| 281 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 282 | → | [`agent_docs/complexity.md`](agent_docs/complexity.md) |
-| 283 | → | [`agent_docs/index.md`](agent_docs/index.md) |
-| 284 | → | [`docs/agent.md`](docs/agent.md) |
-| 285 | → | [`docs/capabilities/instrumentation.md`](docs/capabilities/instrumentation.md) |
-| 286 | → | [`docs/capabilities/mcp.md`](docs/capabilities/mcp.md) |
-| 287 | → | [`docs/capabilities/select-model.md`](docs/capabilities/select-model.md) |
-| 288 | → | [`docs/capabilities/web-fetch.md`](docs/capabilities/web-fetch.md) |
-| 289 | → | [`docs/cli.md`](docs/cli.md) |
-| 290 | → | [`docs/deferred-tools.md`](docs/deferred-tools.md) |
-| 291 | → | [`docs/dependencies.md`](docs/dependencies.md) |
-| 292 | → | [`docs/durable_execution/overview.md`](docs/durable_execution/overview.md) |
-| 293 | → | [`docs/evals.md`](docs/evals.md) |
-| 294 | → | [`docs/graph.md`](docs/graph.md) |
-| 295 | → | [`docs/harness/background-tools.md`](docs/harness/background-tools.md) |
-| 296 | → | [`docs/harness/bubblewrap-sandbox.md`](docs/harness/bubblewrap-sandbox.md) |
-| 297 | → | [`docs/harness/code-mode.md`](docs/harness/code-mode.md) |
-| 298 | → | [`docs/harness/daytona-sandbox.md`](docs/harness/daytona-sandbox.md) |
-| 299 | → | [`docs/harness/e2b-sandbox.md`](docs/harness/e2b-sandbox.md) |
-| 300 | → | [`docs/harness/index.md`](docs/harness/index.md) |
-| 301 | → | [`docs/harness/memory.md`](docs/harness/memory.md) |
-| 302 | → | [`docs/harness/modal-sandbox.md`](docs/harness/modal-sandbox.md) |
-| 303 | → | [`docs/harness/peers.md`](docs/harness/peers.md) |
-| 304 | → | [`docs/harness/shell.md`](docs/harness/shell.md) |
-| 305 | → | [`docs/harness/sprites-sandbox.md`](docs/harness/sprites-sandbox.md) |
-| 306 | → | [`docs/harness/ssh-workspace.md`](docs/harness/ssh-workspace.md) |
-| 307 | → | [`docs/harness/step-persistence.md`](docs/harness/step-persistence.md) |
-| 308 | → | [`docs/harness/subagents.md`](docs/harness/subagents.md) |
-| 309 | → | [`docs/harness/tool-output-limits.md`](docs/harness/tool-output-limits.md) |
-| 310 | → | [`docs/input.md`](docs/input.md) |
-| 311 | → | [`docs/logfire.md`](docs/logfire.md) |
-| 312 | → | [`docs/mcp/client.md`](docs/mcp/client.md) |
-| 313 | → | [`docs/message-history.md`](docs/message-history.md) |
-| 314 | → | [`docs/models/overview.md`](docs/models/overview.md) |
-| 315 | → | [`docs/output.md`](docs/output.md) |
-| 316 | → | [`docs/persistence.md`](docs/persistence.md) |
-| 317 | → | [`docs/realtime/deployment.md`](docs/realtime/deployment.md) |
-| 318 | → | [`docs/timeouts.md`](docs/timeouts.md) |
-| 319 | → | [`docs/tools-advanced.md`](docs/tools-advanced.md) |
-| 320 | → | [`docs/tools.md`](docs/tools.md) |
-| 321 | → | [`docs/ui/overview.md`](docs/ui/overview.md) |
-| 322 | → | [`docs/version-policy.md`](docs/version-policy.md) |
-| 323 | → | [`docs/web.md`](docs/web.md) |
-| 324 | → | [`docs/workspace.md`](docs/workspace.md) |
-| 325 | → | [`src/pydantic_ai_pax/PLUGINS.md`](src/pydantic_ai_pax/PLUGINS.md) |
-| 326 | → | [`src/pydantic_ai_pax/README.md`](src/pydantic_ai_pax/README.md) |
+| 128 | ✓ | [`docs/harness/dynamic-output.md`](docs/harness/dynamic-output.md) |
+| 129 | ✓ | [`docs/harness/dynamic-workflow.md`](docs/harness/dynamic-workflow.md) |
+| 130 | ✓ | [`docs/harness/exa-search.md`](docs/harness/exa-search.md) |
+| 131 | ✓ | [`docs/harness/filesystem.md`](docs/harness/filesystem.md) |
+| 132 | ✓ | [`docs/harness/github.md`](docs/harness/github.md) |
+| 133 | ✓ | [`docs/harness/goal.md`](docs/harness/goal.md) |
+| 134 | ✓ | [`docs/harness/google-workspace.md`](docs/harness/google-workspace.md) |
+| 135 | ✓ | [`docs/harness/grain.md`](docs/harness/grain.md) |
+| 136 | ✓ | [`docs/harness/guardrails.md`](docs/harness/guardrails.md) |
+| 137 | ✓ | [`docs/harness/integrations.md`](docs/harness/integrations.md) |
+| 138 | ✓ | [`docs/harness/ipython-code-mode.md`](docs/harness/ipython-code-mode.md) |
+| 139 | ✓ | [`docs/harness/keenable-search.md`](docs/harness/keenable-search.md) |
+| 140 | ✓ | [`docs/harness/kubernetes-sandbox.md`](docs/harness/kubernetes-sandbox.md) |
+| 141 | ✓ | [`docs/harness/label-cross-model-history.md`](docs/harness/label-cross-model-history.md) |
+| 142 | ✓ | [`docs/harness/linear.md`](docs/harness/linear.md) |
+| 143 | ✓ | [`docs/harness/localstack.md`](docs/harness/localstack.md) |
+| 144 | ✓ | [`docs/harness/logfire-mcp.md`](docs/harness/logfire-mcp.md) |
+| 145 | ✓ | [`docs/harness/macroscope.md`](docs/harness/macroscope.md) |
+| 146 | ✓ | [`docs/harness/managed-prompt.md`](docs/harness/managed-prompt.md) |
+| 147 | ✓ | [`docs/harness/media.md`](docs/harness/media.md) |
+| 148 | ✓ | [`docs/harness/model-router.md`](docs/harness/model-router.md) |
+| 149 | ✓ | [`docs/harness/notion.md`](docs/harness/notion.md) |
+| 150 | ✓ | [`docs/harness/opensandbox-sandbox.md`](docs/harness/opensandbox-sandbox.md) |
+| 151 | ✓ | [`docs/harness/ordinal.md`](docs/harness/ordinal.md) |
+| 152 | ✓ | [`docs/harness/pax.md`](docs/harness/pax.md) |
+| 153 | ✓ | [`docs/harness/permissions.md`](docs/harness/permissions.md) |
+| 154 | ✓ | [`docs/harness/pgtask.md`](docs/harness/pgtask.md) |
+| 155 | ✓ | [`docs/harness/pixeltable.md`](docs/harness/pixeltable.md) |
+| 156 | ✓ | [`docs/harness/planning.md`](docs/harness/planning.md) |
+| 157 | ✓ | [`docs/harness/playwright.md`](docs/harness/playwright.md) |
+| 158 | ✓ | [`docs/harness/posthog.md`](docs/harness/posthog.md) |
+| 159 | ✓ | [`docs/harness/prompt-injection-defender.md`](docs/harness/prompt-injection-defender.md) |
+| 160 | ✓ | [`docs/harness/pydantic-ai-docs.md`](docs/harness/pydantic-ai-docs.md) |
+| 161 | ✓ | [`docs/harness/pylon.md`](docs/harness/pylon.md) |
+| 162 | ✓ | [`docs/harness/refine-output.md`](docs/harness/refine-output.md) |
+| 163 | ✓ | [`docs/harness/render-sandbox.md`](docs/harness/render-sandbox.md) |
+| 164 | ✓ | [`docs/harness/render-workflows.md`](docs/harness/render-workflows.md) |
+| 165 | ✓ | [`docs/harness/repair-tool-arguments.md`](docs/harness/repair-tool-arguments.md) |
+| 166 | ✓ | [`docs/harness/repo-context.md`](docs/harness/repo-context.md) |
+| 167 | ✓ | [`docs/harness/report-remaining-budget.md`](docs/harness/report-remaining-budget.md) |
+| 168 | ✓ | [`docs/harness/report-stale-files.md`](docs/harness/report-stale-files.md) |
+| 169 | ✓ | [`docs/harness/report-tool-errors.md`](docs/harness/report-tool-errors.md) |
+| 170 | ✓ | [`docs/harness/require-verification.md`](docs/harness/require-verification.md) |
+| 171 | ✓ | [`docs/harness/researcher.md`](docs/harness/researcher.md) |
+| 172 | ✓ | [`docs/harness/skills.md`](docs/harness/skills.md) |
+| 173 | ✓ | [`docs/harness/slack.md`](docs/harness/slack.md) |
+| 174 | ✓ | [`docs/harness/smart-search.md`](docs/harness/smart-search.md) |
+| 175 | ✓ | [`docs/harness/smol-sandbox.md`](docs/harness/smol-sandbox.md) |
+| 176 | ✓ | [`docs/harness/spend.md`](docs/harness/spend.md) |
+| 177 | ✓ | [`docs/harness/stackone.md`](docs/harness/stackone.md) |
+| 178 | ✓ | [`docs/harness/system-reminders.md`](docs/harness/system-reminders.md) |
+| 179 | ✓ | [`docs/harness/timers.md`](docs/harness/timers.md) |
+| 180 | ✓ | [`docs/harness/tool-bridge.md`](docs/harness/tool-bridge.md) |
+| 181 | ✓ | [`docs/harness/tool-budgets.md`](docs/harness/tool-budgets.md) |
+| 182 | ✓ | [`docs/harness/tool-call-judge.md`](docs/harness/tool-call-judge.md) |
+| 183 | ✓ | [`docs/harness/trajectory-judge.md`](docs/harness/trajectory-judge.md) |
+| 184 | ✓ | [`docs/harness/warn-on-cache-busts.md`](docs/harness/warn-on-cache-busts.md) |
+| 185 | ✓ | [`docs/harness/work-log.md`](docs/harness/work-log.md) |
+| 186 | ✓ | [`docs/harness/wrap-up-at-limits.md`](docs/harness/wrap-up-at-limits.md) |
+| 187 | ✓ | [`docs/harness/youdotcom.md`](docs/harness/youdotcom.md) |
+| 188 | ✓ | [`docs/hooks.md`](docs/hooks.md) |
+| 189 | ✓ | [`docs/index.md`](docs/index.md) |
+| 190 | ✓ | [`docs/mcp/overview.md`](docs/mcp/overview.md) |
+| 191 | ✓ | [`docs/model_aliases/AGENTS.md`](docs/model_aliases/AGENTS.md) |
+| 192 | ✓ | [`docs/model_aliases/CLAUDE.md`](docs/model_aliases/CLAUDE.md) |
+| 193 | ✓ | [`docs/models/anthropic.md`](docs/models/anthropic.md) |
+| 194 | ✓ | [`docs/models/azure.md`](docs/models/azure.md) |
+| 195 | ✓ | [`docs/models/bedrock.md`](docs/models/bedrock.md) |
+| 196 | ✓ | [`docs/models/cerebras.md`](docs/models/cerebras.md) |
+| 197 | ✓ | [`docs/models/cloudflare.md`](docs/models/cloudflare.md) |
+| 198 | ✓ | [`docs/models/cohere.md`](docs/models/cohere.md) |
+| 199 | ✓ | [`docs/models/compatible-apis.md`](docs/models/compatible-apis.md) |
+| 200 | ✓ | [`docs/models/crusoe.md`](docs/models/crusoe.md) |
+| 201 | ✓ | [`docs/models/decision.md`](docs/models/decision.md) |
+| 202 | ✓ | [`docs/models/deepseek.md`](docs/models/deepseek.md) |
+| 203 | ✓ | [`docs/models/github-copilot.md`](docs/models/github-copilot.md) |
+| 204 | ✓ | [`docs/models/google-cloud.md`](docs/models/google-cloud.md) |
+| 205 | ✓ | [`docs/models/google.md`](docs/models/google.md) |
+| 206 | ✓ | [`docs/models/groq.md`](docs/models/groq.md) |
+| 207 | ✓ | [`docs/models/huggingface.md`](docs/models/huggingface.md) |
+| 208 | ✓ | [`docs/models/meta.md`](docs/models/meta.md) |
+| 209 | ✓ | [`docs/models/mistral.md`](docs/models/mistral.md) |
+| 210 | ✓ | [`docs/models/moonshotai.md`](docs/models/moonshotai.md) |
+| 211 | ✓ | [`docs/models/ollama.md`](docs/models/ollama.md) |
+| 212 | ✓ | [`docs/models/openai-chatgpt.md`](docs/models/openai-chatgpt.md) |
+| 213 | ✓ | [`docs/models/openai-codex.md`](docs/models/openai-codex.md) |
+| 214 | ✓ | [`docs/models/openai.md`](docs/models/openai.md) |
+| 215 | ✓ | [`docs/models/openrouter.md`](docs/models/openrouter.md) |
+| 216 | ✓ | [`docs/models/snowflake.md`](docs/models/snowflake.md) |
+| 217 | ✓ | [`docs/models/system-one.md`](docs/models/system-one.md) |
+| 218 | ✓ | [`docs/models/typesafe.md`](docs/models/typesafe.md) |
+| 219 | ✓ | [`docs/models/xai.md`](docs/models/xai.md) |
+| 220 | ✓ | [`docs/models/zai.md`](docs/models/zai.md) |
+| 221 | ✓ | [`docs/multi-agent-applications.md`](docs/multi-agent-applications.md) |
+| 222 | ✓ | [`docs/native-tools.md`](docs/native-tools.md) |
+| 223 | ✓ | [`docs/realtime/AGENTS.md`](docs/realtime/AGENTS.md) |
+| 224 | ✓ | [`docs/realtime/audio.md`](docs/realtime/audio.md) |
+| 225 | ✓ | [`docs/realtime/azure.md`](docs/realtime/azure.md) |
+| 226 | ✓ | [`docs/realtime/CLAUDE.md`](docs/realtime/CLAUDE.md) |
+| 227 | ✓ | [`docs/realtime/gemini.md`](docs/realtime/gemini.md) |
+| 228 | ✓ | [`docs/realtime/history.md`](docs/realtime/history.md) |
+| 229 | ✓ | [`docs/realtime/lifecycle.md`](docs/realtime/lifecycle.md) |
+| 230 | ✓ | [`docs/realtime/openai.md`](docs/realtime/openai.md) |
+| 231 | ✓ | [`docs/realtime/overview.md`](docs/realtime/overview.md) |
+| 232 | ✓ | [`docs/realtime/tools.md`](docs/realtime/tools.md) |
+| 233 | ✓ | [`docs/realtime/turns.md`](docs/realtime/turns.md) |
+| 234 | ✓ | [`docs/realtime/xai.md`](docs/realtime/xai.md) |
+| 235 | ✓ | [`docs/retries.md`](docs/retries.md) |
+| 236 | ✓ | [`docs/third-party-tools.md`](docs/third-party-tools.md) |
+| 237 | ✓ | [`docs/toolsets.md`](docs/toolsets.md) |
+| 238 | ✓ | [`docs/ui/ag-ui.md`](docs/ui/ag-ui.md) |
+| 239 | ✓ | [`docs/ui/vercel-ai.md`](docs/ui/vercel-ai.md) |
+| 240 | ✓ | [`docs/workspace-custom.md`](docs/workspace-custom.md) |
+| 241 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/building-pydantic-ai-agents/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/building-pydantic-ai-agents/SKILL.md) |
+| 242 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-agno-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-agno-to-pydantic-ai/SKILL.md) |
+| 243 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-claude-agent-sdk-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-claude-agent-sdk-to-pydantic-ai/SKILL.md) |
+| 244 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-google-adk-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-google-adk-to-pydantic-ai/SKILL.md) |
+| 245 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-langchain-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-langchain-to-pydantic-ai/SKILL.md) |
+| 246 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-mastra-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-mastra-to-pydantic-ai/SKILL.md) |
+| 247 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-openai-agents-sdk-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-openai-agents-sdk-to-pydantic-ai/SKILL.md) |
+| 248 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-pi-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-pi-to-pydantic-ai/SKILL.md) |
+| 249 | ✓ | [`pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-vercel-ai-sdk-and-eve-to-pydantic-ai/SKILL.md`](pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-vercel-ai-sdk-and-eve-to-pydantic-ai/SKILL.md) |
+| 250 | ✓ | [`pydantic_ai_slim/pydantic_ai/AGENTS.md`](pydantic_ai_slim/pydantic_ai/AGENTS.md) |
+| 251 | ✓ | [`pydantic_ai_slim/pydantic_ai/capabilities/AGENTS.md`](pydantic_ai_slim/pydantic_ai/capabilities/AGENTS.md) |
+| 252 | ✓ | [`pydantic_ai_slim/pydantic_ai/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/CLAUDE.md) |
+| 253 | ✓ | [`pydantic_ai_slim/pydantic_ai/durable_exec/AGENTS.md`](pydantic_ai_slim/pydantic_ai/durable_exec/AGENTS.md) |
+| 254 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/AGENTS.md`](pydantic_ai_slim/pydantic_ai/models/AGENTS.md) |
+| 255 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/anthropic/AGENTS.md`](pydantic_ai_slim/pydantic_ai/models/anthropic/AGENTS.md) |
+| 256 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/models/CLAUDE.md) |
+| 257 | ✓ | [`pydantic_ai_slim/pydantic_ai/models/openai/AGENTS.md`](pydantic_ai_slim/pydantic_ai/models/openai/AGENTS.md) |
+| 258 | ✓ | [`pydantic_ai_slim/pydantic_ai/native_tools/AGENTS.md`](pydantic_ai_slim/pydantic_ai/native_tools/AGENTS.md) |
+| 259 | ✓ | [`pydantic_ai_slim/pydantic_ai/native_tools/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/native_tools/CLAUDE.md) |
+| 260 | ✓ | [`pydantic_ai_slim/pydantic_ai/profiles/AGENTS.md`](pydantic_ai_slim/pydantic_ai/profiles/AGENTS.md) |
+| 261 | ✓ | [`pydantic_ai_slim/pydantic_ai/providers/AGENTS.md`](pydantic_ai_slim/pydantic_ai/providers/AGENTS.md) |
+| 262 | ✓ | [`pydantic_ai_slim/pydantic_ai/realtime/AGENTS.md`](pydantic_ai_slim/pydantic_ai/realtime/AGENTS.md) |
+| 263 | ✓ | [`pydantic_ai_slim/pydantic_ai/realtime/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/realtime/CLAUDE.md) |
+| 264 | ✓ | [`pydantic_ai_slim/pydantic_ai/toolsets/AGENTS.md`](pydantic_ai_slim/pydantic_ai/toolsets/AGENTS.md) |
+| 265 | ✓ | [`pydantic_ai_slim/pydantic_ai/ui/AGENTS.md`](pydantic_ai_slim/pydantic_ai/ui/AGENTS.md) |
+| 266 | ✓ | [`pydantic_ai_slim/pydantic_ai/ui/CLAUDE.md`](pydantic_ai_slim/pydantic_ai/ui/CLAUDE.md) |
+| 267 | ✓ | [`src/pydantic_ai_harness/agent_docs/concurrency.md`](src/pydantic_ai_harness/agent_docs/concurrency.md) |
+| 268 | ✓ | [`src/pydantic_ai_harness/agent_docs/index.md`](src/pydantic_ai_harness/agent_docs/index.md) |
+| 269 | ✓ | [`src/pydantic_ai_harness/AGENTS.md`](src/pydantic_ai_harness/AGENTS.md) |
+| 270 | ✓ | [`src/pydantic_ai_harness/CLAUDE.md`](src/pydantic_ai_harness/CLAUDE.md) |
+| 271 | ✓ | [`src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/migrating-deep-agents-to-pydantic-ai-harness/SKILL.md`](src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/migrating-deep-agents-to-pydantic-ai-harness/SKILL.md) |
+| 272 | ✓ | [`src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/pydantic-ai-harness/SKILL.md`](src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/pydantic-ai-harness/SKILL.md) |
+| 273 | ✓ | [`src/pydantic_ai_pax/AGENTS.md`](src/pydantic_ai_pax/AGENTS.md) |
+| 274 | ✓ | [`src/pydantic_ai_pax/CLAUDE.md`](src/pydantic_ai_pax/CLAUDE.md) |
+| 275 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 276 | ✓ | [`tests/benchmarks/AGENTS.md`](tests/benchmarks/AGENTS.md) |
+| 277 | ✓ | [`tests/benchmarks/CLAUDE.md`](tests/benchmarks/CLAUDE.md) |
+| 278 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
+| 279 | ✓ | [`tests/harness/AGENTS.md`](tests/harness/AGENTS.md) |
+| 280 | ✓ | [`tests/harness/CLAUDE.md`](tests/harness/CLAUDE.md) |
+| 281 | ✓ | [`tests/harness/skills/temporal_workspace/skills/reviewer/SKILL.md`](tests/harness/skills/temporal_workspace/skills/reviewer/SKILL.md) |
+| 282 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 283 | → | [`agent_docs/complexity.md`](agent_docs/complexity.md) |
+| 284 | → | [`agent_docs/index.md`](agent_docs/index.md) |
+| 285 | → | [`docs/agent.md`](docs/agent.md) |
+| 286 | → | [`docs/capabilities/instrumentation.md`](docs/capabilities/instrumentation.md) |
+| 287 | → | [`docs/capabilities/mcp.md`](docs/capabilities/mcp.md) |
+| 288 | → | [`docs/capabilities/select-model.md`](docs/capabilities/select-model.md) |
+| 289 | → | [`docs/capabilities/web-fetch.md`](docs/capabilities/web-fetch.md) |
+| 290 | → | [`docs/cli.md`](docs/cli.md) |
+| 291 | → | [`docs/deferred-tools.md`](docs/deferred-tools.md) |
+| 292 | → | [`docs/dependencies.md`](docs/dependencies.md) |
+| 293 | → | [`docs/durable_execution/overview.md`](docs/durable_execution/overview.md) |
+| 294 | → | [`docs/evals.md`](docs/evals.md) |
+| 295 | → | [`docs/graph.md`](docs/graph.md) |
+| 296 | → | [`docs/harness/background-tools.md`](docs/harness/background-tools.md) |
+| 297 | → | [`docs/harness/bubblewrap-sandbox.md`](docs/harness/bubblewrap-sandbox.md) |
+| 298 | → | [`docs/harness/code-mode.md`](docs/harness/code-mode.md) |
+| 299 | → | [`docs/harness/daytona-sandbox.md`](docs/harness/daytona-sandbox.md) |
+| 300 | → | [`docs/harness/e2b-sandbox.md`](docs/harness/e2b-sandbox.md) |
+| 301 | → | [`docs/harness/index.md`](docs/harness/index.md) |
+| 302 | → | [`docs/harness/memory.md`](docs/harness/memory.md) |
+| 303 | → | [`docs/harness/modal-sandbox.md`](docs/harness/modal-sandbox.md) |
+| 304 | → | [`docs/harness/peers.md`](docs/harness/peers.md) |
+| 305 | → | [`docs/harness/plan-mode.md`](docs/harness/plan-mode.md) |
+| 306 | → | [`docs/harness/shell.md`](docs/harness/shell.md) |
+| 307 | → | [`docs/harness/sprites-sandbox.md`](docs/harness/sprites-sandbox.md) |
+| 308 | → | [`docs/harness/ssh-workspace.md`](docs/harness/ssh-workspace.md) |
+| 309 | → | [`docs/harness/step-persistence.md`](docs/harness/step-persistence.md) |
+| 310 | → | [`docs/harness/subagents.md`](docs/harness/subagents.md) |
+| 311 | → | [`docs/harness/tool-output-limits.md`](docs/harness/tool-output-limits.md) |
+| 312 | → | [`docs/input.md`](docs/input.md) |
+| 313 | → | [`docs/logfire.md`](docs/logfire.md) |
+| 314 | → | [`docs/mcp/client.md`](docs/mcp/client.md) |
+| 315 | → | [`docs/message-history.md`](docs/message-history.md) |
+| 316 | → | [`docs/models/overview.md`](docs/models/overview.md) |
+| 317 | → | [`docs/output.md`](docs/output.md) |
+| 318 | → | [`docs/persistence.md`](docs/persistence.md) |
+| 319 | → | [`docs/realtime/deployment.md`](docs/realtime/deployment.md) |
+| 320 | → | [`docs/timeouts.md`](docs/timeouts.md) |
+| 321 | → | [`docs/tools-advanced.md`](docs/tools-advanced.md) |
+| 322 | → | [`docs/tools.md`](docs/tools.md) |
+| 323 | → | [`docs/ui/overview.md`](docs/ui/overview.md) |
+| 324 | → | [`docs/version-policy.md`](docs/version-policy.md) |
+| 325 | → | [`docs/web.md`](docs/web.md) |
+| 326 | → | [`docs/workspace.md`](docs/workspace.md) |
 | 327 | → | [`THREAT_MODEL.md`](THREAT_MODEL.md) |
 
 ---

@@ -4,9 +4,38 @@ Editions of this guide, newest first. An edition is tagged `vYYYY.MM`, and a cor
 
 ## Unreleased
 
-Baseline: Claude Code v2.1.311 (stable), frozen on 2026-11-08.
+Baseline: Claude Code v2.1.311 (stable), frozen on 2026-12-04.
 
-Every change in the next edition is verified against this version, the `stable` dist-tag of [`@anthropic-ai/claude-code`](https://www.npmjs.com/package/@anthropic-ai/claude-code?activeTab=versions) on 2026-11-08. It stays frozen until the edition ships, unless a later `stable` release removes, renames or changes the default of something a lesson teaches. It moved earlier from v2.1.292 because v2.1.302 changed the permission mode a `claude -p` run starts in when nothing sets one ([CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21302)). It moved from v2.1.308 to the then-current `stable` for the cutover edition, which re-verifies every stamped page, first to v2.1.309 and then to v2.1.311 before that edition's dry-runs.
+Every change in the next edition is verified against this version, the baseline edition v2027.01 shipped with. It stays frozen until that edition ships, unless a later `stable` release removes, renames or changes the default of something a lesson teaches.
+
+## v2027.01 - 2026-12-04
+
+Verified against Claude Code v2.1.311 (stable).
+
+A new course, set at the Juniper Street Bakery, played in Claude Code Quest with a terminal built into the app. The guide's earlier course is retired.
+
+### Added
+
+- The bakery course: three levels, [Beginner](courses/real-world/docs/beginner/README.md), [Intermediate](courses/real-world/docs/intermediate/README.md) and [Advanced](courses/real-world/docs/advanced/README.md), each with five lessons, a capstone and optional labs. Each lesson starts from its own files: the bakery's repository as it stands on that lesson's day.
+- In Claude Code Quest on your machine, each step has a real terminal beside it, where you start your own Claude Code. The app lays each lesson's starting files in `project/` and sets earlier work aside under `.practice/` rather than deleting it. The app itself has no AI in it, never runs Claude Code for you, and makes no request over the internet.
+- README's [Two ways to play](README.md#two-ways-to-play): in your browser at questerm.com, or on your machine with your real Claude Code.
+
+### Changed
+
+- The practice template, [claude-code-practice](https://github.com/wesammustafa/claude-code-practice), holds the bakery course, and its README opens with Pip and the course's three levels, shown from the guide repository at the release tag. A copy made from it before keeps the course it was made with.
+- The repository's license is the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- The [topic pages](docs/topics/README.md), [Commands by level](docs/reference/commands.md), the [Feature map](docs/reference/feature-map.md), the [Glossary](docs/reference/glossary.md), README and the Stubs link the course's pages. A command or feature no course page uses keeps its official link and no credit.
+- [Models and effort](docs/reference/models.md) and the Feature map follow the docs on fast mode: fast mode for Opus 4.8 was removed, and fast mode on Fable 5.2 needs v2.1.321 or later. Version notes say what `best`, `sonnet` and `opus` resolve to from v2.1.321 and v2.1.332, and where `ultrathink` raises effort from v2.1.316.
+- [SECURITY](SECURITY.md) says the Claude Code Quest server also lays each lesson's files in `project/` and runs your own shell in its built-in terminal.
+- Every topic and reference page is re-verified against Claude Code v2.1.311 (stable). Every example's test line says it is not yet tested in a session at this edition's version.
+- Claude Code Quest fixes from the Beginner, Intermediate and Advanced dry-runs of the earlier course (#245 to #282), and dependency updates (#287).
+
+### Removed
+
+<a id="removed-earlier-course"></a>
+- The earlier course is retired. Each of its pages under `docs/beginner/`, `docs/intermediate/` and `docs/advanced/` says so and names the course page on the same subject, and README's reference list no longer lists them. They stay only because Claude Code Quest's tests are built from them, keep the Stamp they had, and a later release moves them out of `docs/`.
+- README's commands that upgraded a copy in the old layout, and the CI proof that ran them.
+- The `lesson-quotes` check and its quoted-lines list, and README's step and level GIFs and its Try it now image.
 
 ## v2026.12 - 2026-11-01
 

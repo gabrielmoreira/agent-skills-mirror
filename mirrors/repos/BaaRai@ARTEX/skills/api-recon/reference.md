@@ -301,7 +301,7 @@ When the server validates sessions step by step (signed cookies that cannot be f
 3. **Phase 1b**: path anchor window expansion + binding layer → `param_candidates.json` (section J)
 4. Reverse-engineer A1/A2/A3 → write a site-specific `config.json`
 5. **Read and adjust** `runtime_harvest.js` / `preload.js` before executing
-6. `runtimeMode=depth`: `npm install` → run the adjusted harvest script
+6. `runtimeMode=depth`: `npm ci --ignore-scripts` (installs the versions in `package-lock.json`) → run the adjusted harvest script
 7. `runtimeMode=coverage/both`: inject the adjusted preload at document-start → browser MCP dynamic enumeration + **parameter trigger matrix**
 8. Modules do not render → **section I permission-tree restoration** → patch stubs → rerun
 9. Multi-sample parameter diff + error-driven inference → `params_merged.json`

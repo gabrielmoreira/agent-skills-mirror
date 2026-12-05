@@ -22,9 +22,9 @@
 
 ### Create or import a doc
 ```text
-/open-artifact docs a 2027 hiring plan with tabs for Roles, Budget, and Timeline
-/open-artifact docs import ./spec.docx and propose edits for clarity as suggestions
-/open-artifact docs a technical RFC for migrating our auth service, including a Mermaid sequence diagram
+/open-artifacts docs a 2027 hiring plan with tabs for Roles, Budget, and Timeline
+/open-artifacts docs import ./spec.docx and propose edits for clarity as suggestions
+/open-artifacts docs a technical RFC for migrating our auth service, including a Mermaid sequence diagram
 ```
 
 Or start with no agent: on the home page, click **New artifact**, pick **Docs**, and name it. A blank doc opens in its editor and you write in it yourself. A comment you **Send to agent** there waits until a session takes the doc (it calls `adopt`, or you pick one in the Ask pane), and that session then gets it once.
@@ -45,21 +45,21 @@ Or start with no agent: on the home page, click **New artifact**, pick **Docs**,
 
 ## How to use (for agents)
 
-- **Type ID**: `docs` (`type_url: "open-artifact://type/docs"`)
+- **Type ID**: `docs` (`type_url: "open-artifacts://type/docs"`)
 - **Storage model**: Structured tabbed block/character-ID store under `<root>/doc/` (`doc/doc.json`). **Never edit files under `<root>/doc/` by hand**—always call the type's actions.
 
 ### Workflow & commands
 
 | Task | Under daemon (MCP tools) | Standalone CLI (`artifact-types/docs/scripts/cli.mjs`) |
 | --- | --- | --- |
-| Create | `Artifact {action: "publish", type_url: "open-artifact://type/docs", title, open: "after_first_write"}` then `call` `create` | `open-artifact create <root> <birth-json>` (or `--markdown <file>`) |
-| Import file | `Artifact {action: "call", url, name: "import", args: {file: "<abs path>", name?}}` | `open-artifact import <root> <file> [--name n]` |
-| Read outline / view / search / history / suggestions | `Artifact {action: "call", url, name: "read", args: {call: {ref, payload: {kind: "outline" \| "view" \| "search" \| "markdown" \| "history" \| "suggestions"}}}}` | `open-artifact read <root> [<tab> [--view \| --search ... \| --markdown \| --suggestions \| --history]]` |
-| Edit / propose suggestions | `Artifact {action: "call", url, name: "update", args: {call: {ref, payload: {ops: [...], ifRev?, suggest?: true}}}}` | `open-artifact update <root> '{"tab":"<tab>","ops":[...],"suggest":true}'` |
-| Batch tabs / enums | `Artifact {action: "call", url, name: "batch", args: {call: ...}}` | `open-artifact batch <root> <call>` |
-| Upload picture | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifact upload <root> <file>...` |
-| Export | `Artifact {action: "call", url, name: "export", args: {format: "md" \| "docx" \| "pdf" \| "html", tab?, paper?, out?}}` | `open-artifact export <root> --format docx\|pdf\|html [--tab t] [--paper a4\|letter] [--out file]` |
-| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
+| Create | `Artifact {action: "publish", type_url: "open-artifacts://type/docs", title, open: "after_first_write"}` then `call` `create` | `open-artifacts create <root> <birth-json>` (or `--markdown <file>`) |
+| Import file | `Artifact {action: "call", url, name: "import", args: {file: "<abs path>", name?}}` | `open-artifacts import <root> <file> [--name n]` |
+| Read outline / view / search / history / suggestions | `Artifact {action: "call", url, name: "read", args: {call: {ref, payload: {kind: "outline" \| "view" \| "search" \| "markdown" \| "history" \| "suggestions"}}}}` | `open-artifacts read <root> [<tab> [--view \| --search ... \| --markdown \| --suggestions \| --history]]` |
+| Edit / propose suggestions | `Artifact {action: "call", url, name: "update", args: {call: {ref, payload: {ops: [...], ifRev?, suggest?: true}}}}` | `open-artifacts update <root> '{"tab":"<tab>","ops":[...],"suggest":true}'` |
+| Batch tabs / enums | `Artifact {action: "call", url, name: "batch", args: {call: ...}}` | `open-artifacts batch <root> <call>` |
+| Upload picture | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifacts upload <root> <file>...` |
+| Export | `Artifact {action: "call", url, name: "export", args: {format: "md" \| "docx" \| "pdf" \| "html", tab?, paper?, out?}}` | `open-artifacts export <root> --format docx\|pdf\|html [--tab t] [--paper a4\|letter] [--out file]` |
+| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 
 ### Key rules for agents
 1. **Skeleton first**: Create the doc with a title, headings, and `pending` blocks, show the page right away, and replace pending blocks one section per `update` so the user watches it fill live.

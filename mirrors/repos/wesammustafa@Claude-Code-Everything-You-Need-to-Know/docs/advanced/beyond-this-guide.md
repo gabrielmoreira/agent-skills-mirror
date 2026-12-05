@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. Learn this level in the course's [Advanced level](../../courses/real-world/docs/advanced/README.md). The page stays only because Claude Code Quest's tests are built from it.
+
 Where to go once you finish Advanced. The guide teaches one developer's use of Claude Code, alone or with a team. Building your own agents and MCP servers, running Claude Code for a whole organization, and getting a team to adopt it are separate jobs with their own official docs, so this page links them and doesn't teach them.
 
 Every item is published by Anthropic, except the MCP project's pages on modelcontextprotocol.io.

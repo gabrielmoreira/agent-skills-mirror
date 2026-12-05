@@ -1,16 +1,16 @@
 # Subagents and parallel work
 
-<sub>Topic · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Topic · Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Ways to split work across contexts and sessions: subagents, worktrees, `/batch`, dynamic workflows and agent teams.
 
 ## Lessons
 
-- Intermediate: [Delegate to a custom subagent](../intermediate/06-subagents.md)
-- Advanced: [Parallel sessions with worktrees](../advanced/01-parallel-sessions.md)
-- Advanced: [Choose an orchestration pattern](../advanced/02-orchestration-patterns.md)
-- Advanced: [Run and save a dynamic workflow](../advanced/03-dynamic-workflows.md)
-- Advanced Electives: [Agent teams](../advanced/electives/agent-teams.md), [Agent view](../advanced/electives/agent-view.md)
+- Intermediate: [Bring in a second reviewer](../../courses/real-world/docs/intermediate/04-bring-in-a-second-reviewer.md)
+- Advanced: [Choose how to split the work](../../courses/real-world/docs/advanced/01-split-the-work.md)
+- Advanced: [Reconcile conflicting findings](../../courses/real-world/docs/advanced/02-reconcile-findings.md)
+- Advanced lab: [Parallel worktrees and real merges](../../courses/real-world/docs/advanced/lab-parallel-worktrees.md)
+- Advanced lab: [Goals and saved workflows](../../courses/real-world/docs/advanced/lab-goals-and-workflows.md)
 
 ## Official docs
 

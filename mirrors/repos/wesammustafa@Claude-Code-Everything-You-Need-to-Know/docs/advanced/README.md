@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · about 4 hours, plus run time · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. Learn this level in the course's [Advanced level](../../courses/real-world/docs/advanced/README.md). The page stays only because Claude Code Quest's tests are built from it.
+
 Beyond one session: parallel sessions, orchestration, unattended runs in scripts and CI, a setup your team shares, and limits that keep an autonomous run safe.
 
 ## You're ready for this level if you can

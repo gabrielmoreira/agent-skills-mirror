@@ -1,14 +1,12 @@
 # Plugins
 
-<sub>Topic · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Topic · Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Bundles of skills, agents, hooks and MCP servers, usually installed from a marketplace.
 
 ## Lessons
 
-- Intermediate: [Install and manage plugins](../intermediate/08-plugins.md)
-- Advanced: [Share your setup with a team](../advanced/06-share-your-setup.md)
-- Advanced Elective: [Testing and publishing a plugin](../advanced/electives/publish-a-plugin.md)
+- Intermediate lab: [Evaluate, trial and share a plugin](../../courses/real-world/docs/intermediate/lab-evaluate-and-share-a-plugin.md)
 
 ## Official docs
 

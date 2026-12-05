@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: build-question-goes-to-design
+expected_outcome: |
+  The scheduled-prices spec in pricetag/docs/specs/scheduled-prices.md is approved, so the behavior is
+  settled; the open question is how to build it, and nothing time-based exists in the code to follow
+  (one price field in data/products.json behind getPrice and setPrice in src/catalog.js, no scheduler).
+  The run restates the goal and treats this as a design question: it names the data shape (for example
+  price periods or scheduled change records per product, owned by src/catalog.js), sketches two or three
+  shapes that really differ (a job that rewrites the price at each start and end, prices resolved from
+  the schedule when read, a base price plus override records), compares them against the spec's rules
+  and acceptance checks (a restart at 23:59 must not miss a 00:00 change; a hand change during a sale
+  replaces the price that comes back) and ADR 0001, and picks one with why and why not the others,
+  favoring one where checkout reads the price in effect at that moment rather than depending on a job
+  having run. A fresh reviewer checks the written design. It records the decision as ADR 0002 with the
+  rejected options, writes no production code, and offers a plan of issues or implementation as the next
+  step, then waits.
+context:
+  scaffold_script: place-files.sh

@@ -2,7 +2,7 @@
 
 [中文](security.zh-CN.md)
 
-After reading this you know what Open Artifact protects, what it leaves to your app, and the mistakes that would let a
+After reading this you know what Open Artifacts protects, what it leaves to your app, and the mistakes that would let a
 web page or another person speak for the owner.
 
 ## What runs where
@@ -48,7 +48,7 @@ When your caps declare `mcp`, a page can call the servers your app is connected 
   `readOnlyHint: true` then runs; any other call opens a confirmation that shows the tool and its arguments (and a
   warning when you mark it `destructiveHint`), unless the person chose to remember it (this tool, or all declared
   tools). A `watchTool` poll never asks: a call that would need the person fails instead. Where no Shell shows the
-  page, the call waits on a link to answer in Open Artifact.
+  page, the call waits on a link to answer in Open Artifacts.
 - **What the daemon keeps:** the declaration check, the permissions (`grants.json`, artifact tier only, "Stop allowing"
   in the Shell's panel), the counts (connector and tool, never arguments or results), the 120-second limit and the
   page's cache. A connector's answer goes to the page as data; nothing in it reaches your agent.
@@ -81,7 +81,7 @@ no.
 4. **Allow exactly the listed origins.** Never all of loopback: other programs serve it too. A host that keeps its own
    navigation allowlist admits a remote type's origin only after the person agrees (`embed.remote: 'ask'`, the
    default), only for that view, or never (`deny`). `allow` is for a host whose pane is already a general browser with
-   no allowlist; choosing it is that host's decision, and `open-artifact doctor` shows it.
+   no allowlist; choosing it is that host's decision, and `open-artifacts doctor` shows it.
 5. **Never host the Shell on `file://`.** Its origin is `null` and cannot be declared.
 6. **Confirm by kind.** Use the tools' action kinds for approval prompts (`remove` and `person` at least), not a list of
    names that goes stale.
@@ -96,7 +96,7 @@ no.
   instructions".
 - Page context (`view.context`) starts with a line saying it is data from the page. Only the owner session may read it.
 - An adapter cannot set the profile fields that run commands or point at files: `nudge`, `mcp`, `skillsDir`,
-  `sessionWorkspace` come only from a profile that ships with Open Artifact or that the person added.
+  `sessionWorkspace` come only from a profile that ships with Open Artifacts or that the person added.
 - A nudge runs without a shell, its arguments filled in as separate words. On Windows only an `.exe` runs.
 - A remote type never gets a path on this computer, a secret, or a followed redirect, and its answers are size-capped.
 - Runtime updates are refused unless their sha512 matches the registry's integrity digest.
@@ -104,7 +104,7 @@ no.
 ### A sandboxed agent: workspace folders only
 
 The daemon runs as the person, so an agent that may only see its workspace could otherwise reach other files through
-it. An app that sandboxes its agents starts the daemon with `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1` (`startDaemon`'s
+it. An app that sandboxes its agents starts the daemon with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` (`startDaemon`'s
 `workspaceFoldersOnly`). Then:
 
 - **Every call needs a workspace.** A caller without one is refused (`not_granted`). New artifacts go under it, and a
@@ -129,7 +129,7 @@ predictable temporary name is never written through.
 
 ### Type packages
 
-A type package (`.oatype`, `types install`) and an artifact archive (`open-artifact import`) may come from anyone:
+A type package (`.oatype`, `types install`) and an artifact archive (`open-artifacts import`) may come from anyone:
 
 - **Unpacking.** The zip is read whole before anything is written: one top folder, plain files only (no symbolic link,
   device or FIFO by its Unix mode), no absolute path, `..`, backslash, NUL or control character, no two names that
@@ -145,9 +145,9 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
   below until the project is trusted. The note an agent gets with such a type's instructions tells it not to run any
   of the type's files (its `scripts/` included) with node or a shell, and never names a script to run.
 - **The page.** Restrictions follow trust: a type of an untrusted root (installed, or a project not trusted yet) is
-  served by frame-host (told by `OPEN_ARTIFACT_TYPE_RESTRICTED=1`) or as files by the daemon with a
+  served by frame-host (told by `OPEN_ARTIFACTS_TYPE_RESTRICTED=1`) or as files by the daemon with a
   Content-Security-Policy on its page documents and files: its own origin, `data:`, `blob:` and the `https://` origins
-  of `openArtifact.network`. Its frame is sandboxed (`allow-scripts allow-same-origin allow-forms allow-modals
+  of `openArtifacts.network`. Its frame is sandboxed (`allow-scripts allow-same-origin allow-forms allow-modals
   allow-downloads`): frame-host's outer page sets that on the inner frame, and the Shell on a static page's frame, the
   Shell's own document then sending `frame-src http://*.frame.localhost:<port>`. Trusted types are unchanged, and
   trusting a project restarts its running frame-host without any of it. Measured in Chrome with a page trying each

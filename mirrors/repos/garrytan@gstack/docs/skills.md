@@ -29,7 +29,7 @@ The README shows only the Core and Sprint tiers. Removed skills, such as `/inves
 | **iOS** | QA and fixes on a real iPhone or iPad | `/ios-qa`, `/ios-fix`, `/ios-design-review`, `/ios-clean`, `/ios-sync` |
 | **Docs and memory** | Documents, diagrams, saved context and GBrain | `/document-generate`, `/make-pdf`, `/diagram`, `/learn`, `/context-save`, `/context-restore`, `/setup-gbrain`, `/sync-gbrain` |
 | **Factory (Capy)** | Running many agent threads on Capy | `/captain`, `/runaway-stopper`, `/ubicloud`, `/landing-report` |
-| **Maintainer** | Evals, skill editing, test hygiene and upkeep | `/eval-plan`, `/benchmark-models`, `/write-skill`, `/test-audit`, `/deslop-shared-libs`, `/modernize`, `/health`, `/plan-tune`, `/gstack-upgrade` |
+| **Maintainer** | Evals, skill editing, test hygiene and upkeep | `/eval-plan`, `/benchmark-models`, `/write-skill`, `/test-audit`, `/deslop-shared-libs`, `/modernize`, `/health`, `/ci-audit`, `/plan-tune`, `/gstack-upgrade` |
 
 ## Which review should I use?
 
@@ -67,7 +67,7 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | [`/modernize`](#modernize) | untested | **Stale-PR Maintainer** | Bring an aging PR onto its current base and decide whether it should still exist: MODERNIZE, REWORK or CLOSE. Reads what moved under the PR for conflicts in meaning, proves the rebase with `git range-diff`, pushes with a lease pinned to the observed head, and never closes a PR on its own. |
 | [`/canary`](#canary) | untested | **SRE** | Post-deploy monitoring loop. Watches for console errors, performance regressions, and page failures in your Aside browser. |
 | [`/benchmark`](#benchmark) | untested | **Performance Engineer** | Baseline page load times, Core Web Vitals, and resource sizes. Compare before/after on every PR. Track trends over time. |
-| [`/ubicloud`](#ubicloud) | untested | **Remote Runner** | Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs with a reaper, quota preflight, a hang watchdog and one committed verify per repository. |
+| [`/ubicloud`](#ubicloud) | untested | **Remote Runner** | Run a suite, build or eval on an ephemeral 4-vCPU Ubicloud VM (default `standard-4`): TTL-named VMs with reaper, owner-age sweep, quota preflight, hang watchdog and committed verify. |
 | [`/runaway-stopper`](#runaway-stopper) | untested | **Spend Warden** | Find runaway Capy threads and subagents, stop or rotate them at a clean point, and set the defaults that keep them from coming back. |
 | [`/document-release`](#document-release) | untested | **Technical Writer** | Audit relevant docs on every ship before final verification; standalone runs can also update docs after a PR exists. Catches stale READMEs and reports unresolved gaps. |
 | [`/document-generate`](../document-generate/SKILL.md) | untested | **Technical Writer** | Generate Diataxis docs (tutorial / how-to / reference / explanation) for a feature from code. |
@@ -82,6 +82,7 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | [`/context-save`](../context-save/SKILL.md) | untested | **Save State** | Save working context (git state, decisions, remaining work) so any future session can resume. |
 | [`/context-restore`](../context-restore/SKILL.md) | untested | **Restore State** | Resume from a saved context, even across Conductor workspace handoffs. |
 | [`/health`](../health/SKILL.md) | untested | **Code Quality Dashboard** | Wraps type checker, linter, tests, dead code detection. Computes a weighted 0-10 score; tracks trends over time. |
+| [`/ci-audit`](../ci-audit/SKILL.md) | untested | **CI Cost & Hygiene Auditor** | Audit GitHub Actions workflows, live runner spend, provider billing CSVs, weekly CI-00 alarms, cache/reuse efficiency, concurrency cancellation, CI history scripts, and ephemeral VMs (static, diff, and run modes) via `bin/gstack-ci-audit`. |
 | [`/deslop-shared-libs`](#deslop-shared-libs) | untested | **Shared Code Reviewer** | Find worthwhile shared-code extractions in recent work. Recommendations only. |
 | [`/write-skill`](#write-skill) | untested | **Skill Editor** | Write or improve an agent skill without bloat: edit ladder, size per level, skill-to-bin drift check, full diets with a before/after test. |
 | [`/test-audit`](#test-audit) | untested | **Test Auditor** | Sweep existing tests for low-value, implementation-coupled or duplicate tests. Report-only unless you approve a batch. |
@@ -1118,13 +1119,15 @@ RUNAWAY: thread=PROJ-71 verdict=ROTATE own=677M(exact) total=953M ...
 
 This is my **Remote Runner**.
 
-A suite that takes an hour on a 4-core sandbox takes minutes on a `standard-16`
-VM. `/ubicloud` runs it there through one entry point, `bin/gstack-ubi`
-(`scripts/ubicloud/ubi-runner.sh`), with the discipline a shared quota needs:
-every VM is named `ubirun-<owner>-<epoch>-<suffix>-t<hours>`, so its owner
-(`UBI_OWNER`, required to create one) and TTL (`UBI_TTL_HOURS`, default 3) are
-visible to everyone; every `up` first reaps its own owner's VMs whose TTL ended,
-and those with no TTL once they are 4 hours old, never another owner's; every run
+`/ubicloud` runs remote suites, builds, and evals on ephemeral Ubicloud VMs
+through one entry point, `bin/gstack-ubi` (`scripts/ubicloud/ubi-runner.sh`),
+defaulting to `standard-4` (4 vCPU; pass `-s standard-16/30/60` only when a
+build or test suite needs extra CPU or RAM), with the discipline a shared quota
+needs: every VM is named `ubirun-<owner>-<epoch>-<suffix>-t<hours>`, so its
+owner (`UBI_OWNER`, required to create one) and TTL (`UBI_TTL_HOURS`, default 3;
+unkept TTLs cap at 24h in `sweep`) are visible to everyone; every `up` first
+reaps its own owner's expired VMs and runs a default 4-hour owner-age sweep
+(`UBI_GC_HOURS=4`, set `0` to disable), never touching another owner's; every run
 ends with `UBICLOUD: left=0` or fails; the
 quota preflight refuses before the create request when the project's running
 VMs plus the new size exceed the known ceiling (`UBI_QUOTA_VCPUS`, or the
@@ -1145,9 +1148,9 @@ runner destroys its VM on every exit path only while it is alive.
 You:   /ubicloud run the full verify
 
 Claude: UBICLOUD_API_KEY: set; UBI_OWNER=lane7
-        gstack-ubi verify  (.gstack/ubicloud.json: bootstrap.sh, "bash scripts/verify.sh", standard-16)
+        gstack-ubi verify  (.gstack/ubicloud.json: bootstrap.sh, "bash scripts/verify.sh", standard-4)
         ubi-runner: reap: no expired VMs
-        ubi-runner: creating eu-central-h1/ubirun-lane7-1761500000-9f3a2c10-t3 (standard-16)
+        ubi-runner: creating eu-central-h1/ubirun-lane7-1761500000-9f3a2c10-t3 (standard-4)
         ubi-runner: ubirun-lane7-1761500000-9f3a2c10-t3 carries a 3h TTL (this owner's next up or reap destroys it once it expires); if this process dies first: gstack-ubi down ubirun-lane7-1761500000-9f3a2c10-t3
         ubi-runner: heartbeat: command 300s elapsed, last output 2s ago
         ubi-runner: command exited 0 after 1140s

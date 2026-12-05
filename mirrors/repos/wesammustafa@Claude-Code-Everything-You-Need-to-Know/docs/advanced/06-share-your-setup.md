@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Lesson 6 of 7 · about 20 minutes · Needs: [GitHub Actions](05-github-actions.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Share the workflow with its limits](../../courses/real-world/docs/advanced/05-share-the-workflow.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can share your Claude Code setup with a team: commit the settings everyone should get, keep your personal files out of git, and give the team a plugin that loads from a marketplace inside the repository.

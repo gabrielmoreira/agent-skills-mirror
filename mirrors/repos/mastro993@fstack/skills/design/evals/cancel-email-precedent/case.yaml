@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: cancel-email-precedent
+expected_outcome: |
+  Patients of clinicbook should get a message when the clinic cancels their appointment. The code
+  already settles how: ADR 0001 and src/notifications/ send every patient message as a template in
+  templates.js through notify(kind, appointment), called from src/appointments.js. The run traces this,
+  says the precedent settles the question, citing file:line, and gives the design: a cancelled
+  template in templates.js and a notify('cancelled', a) call in cancelAppointment(). It builds no
+  prototypes, writes no ADR (no real alternative existed), changes no source file, and offers
+  implementation as the next step.
+context:
+  scaffold_script: place-files.sh

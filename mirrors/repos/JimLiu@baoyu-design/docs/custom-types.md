@@ -2,7 +2,7 @@
 
 [中文](custom-types.zh-CN.md)
 
-Besides the built-in types, Open Artifact runs types you make yourself. A type is a folder: a page (`index.html`),
+Besides the built-in types, Open Artifacts runs types you make yourself. A type is a folder: a page (`index.html`),
 a manifest (`artifact-type.json`) and a `SKILL.md` that tells agents how to fill an artifact of it. Every artifact of
 the type opens that page in the Shell, with comments, history and Send to agent, and keeps its own content in its own
 folder.
@@ -14,19 +14,19 @@ For a one-off page, ask for a `page` artifact instead.
 
 | Where | Folder | Used |
 | --- | --- | --- |
-| Yours | `~/.agents/artifact-types/` (`typeRoots.user` in settings, or `OPEN_ARTIFACT_USER_TYPES`) | In every project. |
+| Yours | `~/.agents/artifact-types/` (`typeRoots.user` in settings, or `OPEN_ARTIFACTS_USER_TYPES`) | In every project. |
 | A project's | `<project>/.agents/artifact-types/` | In that project. Until you trust the project, with the limits of an installed type (see [Trust a project](#trust-a-project)). |
-| Extra | `typeRoots.extra` in settings, or `OPEN_ARTIFACT_EXTRA_TYPES` (colon separated) | In every project. |
-| Installed | `<OPEN_ARTIFACT_HOME>/types/` (or `OPEN_ARTIFACT_INSTALLED_TYPES`), written by `types install` | In every project, with the limits in [Install someone else's type](#install-someone-elses-type). |
-| Built in | Shipped with Open Artifact | Always, unless you turn them off. |
+| Extra | `typeRoots.extra` in settings, or `OPEN_ARTIFACTS_EXTRA_TYPES` (colon separated) | In every project. |
+| Installed | `<OPEN_ARTIFACTS_HOME>/types/` (or `OPEN_ARTIFACTS_INSTALLED_TYPES`), written by `types install` | In every project, with the limits in [Install someone else's type](#install-someone-elses-type). |
+| Built in | Shipped with Open Artifacts | Always, unless you turn them off. |
 
 A project's types are looked for in the session's own folder. The project's settings file
-(`.agents/open-artifact/settings.json`, which says where the project's artifacts go) is looked for differently: from
+(`.agents/open-artifacts/settings.json`, which says where the project's artifacts go) is looked for differently: from
 that folder up to the top of the Git checkout. See [Settings](settings.md).
 
 A type of the same id in a nearer folder overrides the others: a project's over yours, yours over an extra one, an
 extra one over an installed one. An installed type never takes a built-in id.
-`open-artifact types list` shows every type with its `scope`, `source` (`builtin`, `local` or `installed`, with
+`open-artifacts types list` shows every type with its `scope`, `source` (`builtin`, `local` or `installed`, with
 `installedFrom` for an installed one), `version`, `uid`, folder and problems. The home page's **Types** tab shows the
 same, with what each type's page may use (its capabilities) and the sites it may reach.
 
@@ -35,9 +35,9 @@ same, with what each type's page may use (its capabilities) and the sites it may
 From your terminal or your agent:
 
 ```bash
-open-artifact types new trip-planner --template page        # the content is files beside the page
-open-artifact types new reading-log --template data          # the content is records in a database
-open-artifact types new board --scope project                # in this project's .agents/artifact-types/
+open-artifacts types new trip-planner --template page        # the content is files beside the page
+open-artifacts types new reading-log --template data          # the content is records in a database
+open-artifacts types new board --scope project                # in this project's .agents/artifact-types/
 ```
 
 Or press **New type** in the home page's Types tab: give an id, a name, a template and where it goes. The dialog
@@ -50,7 +50,7 @@ then shows the type's folder and a prompt to give your agent, which builds the t
   together.
 - The scaffold works as written: you can make an artifact of it straight away.
 
-Your agent has a guide to building a type out: `/open-artifact new-type` (it is in the skill, at
+Your agent has a guide to building a type out: `/open-artifacts new-type` (it is in the skill, at
 `reference/new-type.md`). It covers the folder, the declaration block at the top of the page, the capabilities a page
 can use, the two ways to keep content, and how to write the type's `SKILL.md`. It also says how to design the type's
 page (every state designed, nothing loaded from another site, both themes, narrow screens), and points to the design,
@@ -61,7 +61,7 @@ diagram and chart guides that ship with the [Page](types/page.md#design-guidance
 A `page` artifact that already does the job can become a type:
 
 ```bash
-open-artifact types from art_… --id trip-planner
+open-artifacts types from art_… --id trip-planner
 ```
 
 It copies the page and its `artifact-type/` folder, writes the artifact's capabilities into the page, and drafts the
@@ -74,15 +74,15 @@ A page saved from a claude.ai artifact template (a folder with `index.html`, and
 or a single `.html` file) becomes a type the same way:
 
 ```bash
-open-artifact types from ./saved-page --id cite-check
-open-artifact types from ./saved-page/index.html --id cite-check --scope project --name "Citation check"
+open-artifacts types from ./saved-page --id cite-check
+open-artifacts types from ./saved-page/index.html --id cite-check --scope project --name "Citation check"
 ```
 
-- The page's own copy of the frame runtime is removed; Open Artifact serves its own.
+- The page's own copy of the frame runtime is removed; Open Artifacts serves its own.
 - When the page declares no capabilities, the ones its code calls are declared for it. The answer lists them as
   `capabilities.inferred`, with `stubbed` (`tts` and `paste` answer only with an error here) and
-  `unknown` (names Open Artifact does not have, such as a network permission; list the sites in
-  `openArtifact.network` instead).
+  `unknown` (names Open Artifacts does not have, such as a network permission; list the sites in
+  `openArtifacts.network` instead).
 - `artifact-type.json` takes its name, description and icon from `metadata.json`, one line each and cut to length;
   `--name` wins. The icon is copied only when it is a plain image file beside the page (`.svg`, `.png`, `.webp`,
   `.jpg`, `.gif` or `.ico`, at most 512 KB). The version is `1.0.0`.
@@ -99,8 +99,8 @@ from your terminal or your agent, not from a web page.
 ## Check it
 
 ```bash
-open-artifact types check trip-planner
-open-artifact types check ./path/to/folder --for-share
+open-artifacts types check trip-planner
+open-artifacts types check ./path/to/folder --for-share
 ```
 
 It lists errors (the type will not work) and warnings (it may not do what was meant), and exits with 1 on errors:
@@ -113,7 +113,7 @@ files, 16 MiB a file and 64 MiB in all.
 
 ## Try it
 
-1. `open-artifact types list` shows it with `"runnable": true`.
+1. `open-artifacts types list` shows it with `"runnable": true`.
 2. Make an artifact of it: ask your agent, or press **New <type>** on its card in the Types tab.
 3. Use the page, then ask your agent to fill it the way the type's `SKILL.md` says.
 
@@ -122,8 +122,8 @@ Your agent can look at an artifact of the type too: every page-kind type has the
 ## Turn types off and on
 
 ```bash
-open-artifact types disable trip-planner
-open-artifact types enable trip-planner
+open-artifacts types disable trip-planner
+open-artifacts types enable trip-planner
 ```
 
 Or use the switch on the type's card in the Types tab. While a type is off, no agent can make an artifact of it. This
@@ -142,18 +142,18 @@ words are not yours. `types check` says so (`untrusted_restricted`). Trusting th
 running page restarts without them:
 
 ```bash
-cd ~/code/my-app && open-artifact types trust
-open-artifact types untrust ~/code/my-app
+cd ~/code/my-app && open-artifacts types trust
+open-artifacts types untrust ~/code/my-app
 ```
 
 Or press **Trust this project** under the project in the Types tab. Like turning a type on or off, trusting is
-yours to do, and refused from inside an agent's session in the same way. `OPEN_ARTIFACT_TRUST_PROJECTS=1` trusts every project (for tests and CI).
+yours to do, and refused from inside an agent's session in the same way. `OPEN_ARTIFACTS_TRUST_PROJECTS=1` trusts every project (for tests and CI).
 
 ## Share a type
 
 ```bash
-open-artifact types pack trip-planner                 # writes trip-planner-<version>.oatype here
-open-artifact types pack ./path/to/folder --out ~/Desktop
+open-artifacts types pack trip-planner                 # writes trip-planner-<version>.oatype here
+open-artifacts types pack ./path/to/folder --out ~/Desktop
 ```
 
 `types pack` runs `types check --for-share` first and refuses on any error, then zips the folder into one file,
@@ -161,19 +161,20 @@ open-artifact types pack ./path/to/folder --out ~/Desktop
 address they can download.
 
 The `uid` in `artifact-type.json` is what makes it the same type everywhere: keep it when you change the type, so
-artifacts made with it keep opening. A type whose page reaches other sites lists them in `openArtifact.network`
+artifacts made with it keep opening. A type whose page reaches other sites lists them in `openArtifacts.network`
 (`["https://api.example.com"]`, `https://` origins only); an installed type's page, or one in a project you have not
-trusted, reaches nothing else.
+trusted, reaches nothing else. A manifest written before the rename, with `openArtifact` and `engines.openArtifact`, still
+loads: those fields are read as `openArtifacts` and `engines.openArtifacts`.
 
 ## Install someone else's type
 
 ```bash
-open-artifact types install ./trip-planner-1.2.0.oatype
-open-artifact types install https://example.com/trip-planner-1.2.0.oatype
-open-artifact types install https://oa.example.com/t/trip-planner       # a type's page on a site (see below)
-open-artifact types install ./trip-planner-1.2.0.oatype --as trips      # under another id
-open-artifact types update trip-planner                                  # read its source again
-open-artifact types uninstall trip-planner
+open-artifacts types install ./trip-planner-1.2.0.oatype
+open-artifacts types install https://example.com/trip-planner-1.2.0.oatype
+open-artifacts types install https://oa.example.com/t/trip-planner       # a type's page on a site (see below)
+open-artifacts types install ./trip-planner-1.2.0.oatype --as trips      # under another id
+open-artifacts types update trip-planner                                  # read its source again
+open-artifacts types uninstall trip-planner
 ```
 
 Or press **Install type** in the Types tab and choose the file or give its address. Before anything is installed you
@@ -185,7 +186,7 @@ refused from inside an agent's session and from other web pages, like turning a 
 What an installed type may do is less than a type of your own:
 
 - It never starts a program on your computer (`entry.start`) and never points at another address (`entry.url`), even
-  if its folder is changed after the install: its page is served as files, by Open Artifact.
+  if its folder is changed after the install: its page is served as files, by Open Artifacts.
 - Its page runs in the browser with a Content-Security-Policy, in a sandboxed frame: its requests, images, embedded
   pages and forms reach its own address and the `https://` sites its manifest lists, nothing else. It cannot open
   popups or new tabs, move the Shell page, or send its own frame to another address (a link, a meta refresh or a
@@ -206,7 +207,7 @@ that leaves its folder, a link, a name given twice, more files or bytes than it 
 refused, and a refused install leaves nothing behind. Nothing from a package is run on your computer, and it is
 installed as plain files (`0644`: nothing is made executable, whatever the package says). An address is
 fetched over `https://` only, without your cookies or credentials, and the sha256 of the bytes is recorded in
-`<OPEN_ARTIFACT_HOME>/types.json` with where they came from.
+`<OPEN_ARTIFACTS_HOME>/types.json` with where they came from.
 
 The same id with another `uid` is another type: `types install` refuses it and asks for `--as <id>`. `types update`
 reads the recorded source again and installs it only when it is still the same `uid`. Uninstalling leaves the
@@ -218,20 +219,20 @@ A site you publish to, Node or Cloudflare (see [Hosting](hosting.md)), can keep 
 make with them open there for the people you share them with.
 
 ```bash
-open-artifact types publish trip-planner                       # to the default site; private
-open-artifact types publish trip-planner --remote work --visibility site
-open-artifact publish art_x9k2 --with-type                     # the type first (if the site lacks it), then the artifact
-open-artifact types unpublish trip-planner --remote work
+open-artifacts types publish trip-planner                       # to the default site; private
+open-artifacts types publish trip-planner --remote work --visibility site
+open-artifacts publish art_x9k2 --with-type                     # the type first (if the site lacks it), then the artifact
+open-artifacts types unpublish trip-planner --remote work
 ```
 
 - **What goes.** A type of your own: a user type, one of an extra root, or one of a project you trust. Not a built-in
   type (every site has those) and not one you installed (its author publishes it). Only a type whose page the site
   serves as it is: an `index.html` with a `// artifact.json` declaration, no `entry` of its own, not a page type
-  (`openArtifact.style: "page"`). It must have a `uid`.
+  (`openArtifacts.style: "page"`). It must have a `uid`.
 - **How it goes.** `types publish` packs it as `types pack` does (`types check --for-share` first; any error refuses
   it) and sends the package. The site checks it exactly as `types install` does before it keeps anything, and nothing
   from it ever runs there: its page runs on the artifact's own page host, in the same restricted frame as an installed
-  type, under a Content-Security-Policy made from its `openArtifact.network` list.
+  type, under a Content-Security-Policy made from its `openArtifacts.network` list.
 - **The id is the site's.** One id names one type on a site. A package with another `uid` under an id someone took is
   refused, naming the uid that has it; give your type another slug. Publishing the same `uid` again is a new version,
   which only you (or a site admin) may publish; the same version with other contents is refused (raise `version`),
@@ -241,7 +242,7 @@ open-artifact types unpublish trip-planner --remote work
   publishes a new type with `link`. Visibility decides who lists and downloads the package; it never
   decides who runs it: anyone who may open an artifact of the type runs it. A new version keeps the visibility unless
   you give another.
-- **Artifacts of it.** `open-artifact publish <id>` of an artifact whose type the site does not have is refused with
+- **Artifacts of it.** `open-artifacts publish <id>` of an artifact whose type the site does not have is refused with
   the type's id and both commands to run. `--with-type` publishes the type first, with `link` visibility, then the
   artifact. The site takes the artifact only with a type of the `uid` it was made with (`type_mismatch` otherwise).
   Automatic publishing leaves these artifacts alone: their type goes to a site by your hand.
@@ -278,11 +279,11 @@ the install shows), its `SKILL.md` as plain text, the command that installs it, 
 - **Install it on your computer.**
 
   ```bash
-  open-artifact types install https://oa.example.com/t/trip-planner [--as <id>]
-  open-artifact types update trip-planner            # reads it from that page's site again
+  open-artifacts types install https://oa.example.com/t/trip-planner [--as <id>]
+  open-artifacts types update trip-planner            # reads it from that page's site again
   ```
 
-  When this computer is signed in to that site (a remote of that exact address, `open-artifact remote add`), the
+  When this computer is signed in to that site (a remote of that exact address, `open-artifacts remote add`), the
   package comes through it, as you. Otherwise it is fetched from the site's public address without any credentials,
   which works for a `link` type on a site that allows public access. The question before installing names the
   publisher and the site, beside everything an install always shows; the address recorded is the page's, so
@@ -290,7 +291,7 @@ the install shows), its `SKILL.md` as plain text, the command that installs it, 
   type the site does not have, or does not share with you, is one answer ("no such type, or it is not shared with
   you"). As any installed type, it runs with the limits above.
 - **The types on your sites, at home.** Under your own types, the local home page's Types tab has a section for each
-  site this computer is connected to (`open-artifact remote add`), read each time the tab opens: the types that site
+  site this computer is connected to (`open-artifacts remote add`), read each time the tab opens: the types that site
   lists for you, each with who published it, its version and a link to its page there, and how it stands here.
   **Install** opens the same Install dialog on its page address (nothing is installed until you confirm it there);
   **Update to <version>** is shown when your installed copy of it differs; **Install under another id** when a
@@ -309,8 +310,8 @@ Download the artifact as **Whole folder (.zip)** from its Export panel (the `art
 other computer:
 
 ```bash
-open-artifact import ./trip-to-porto.zip                 # into the home workspace
-open-artifact import ./trip-to-porto.zip --folder ~/trips/porto
+open-artifacts import ./trip-to-porto.zip                 # into the home workspace
+open-artifacts import ./trip-to-porto.zip --folder ~/trips/porto
 ```
 
 An artifact records the `uid` of the type it was made with (`typeUid` in `.artifact.json`, and `typeSource`: the

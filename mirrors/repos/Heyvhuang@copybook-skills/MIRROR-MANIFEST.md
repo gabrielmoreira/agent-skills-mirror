@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 1 followed patterns, 433 file(s) materialized.
+Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 1 followed patterns, 439 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Heyvhuang/copybook-skills` — 26 default patterns, 1 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 433 |
+| Files         | 439 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -445,53 +445,59 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 384 | ✓ | [`plugins/skills/skills/find-root-cause/SKILL.md`](plugins/skills/skills/find-root-cause/SKILL.md) |
 | 385 | ✓ | [`plugins/skills/skills/find-stale-docs/example.md`](plugins/skills/skills/find-stale-docs/example.md) |
 | 386 | ✓ | [`plugins/skills/skills/find-stale-docs/SKILL.md`](plugins/skills/skills/find-stale-docs/SKILL.md) |
-| 387 | ✓ | [`plugins/skills/skills/optimize-hot-path/example.md`](plugins/skills/skills/optimize-hot-path/example.md) |
-| 388 | ✓ | [`plugins/skills/skills/optimize-hot-path/SKILL.md`](plugins/skills/skills/optimize-hot-path/SKILL.md) |
-| 389 | ✓ | [`plugins/skills/skills/optimize-react/example.md`](plugins/skills/skills/optimize-react/example.md) |
-| 390 | ✓ | [`plugins/skills/skills/optimize-react/SKILL.md`](plugins/skills/skills/optimize-react/SKILL.md) |
-| 391 | ✓ | [`plugins/skills/skills/plan-fixes-for-agents/example.md`](plugins/skills/skills/plan-fixes-for-agents/example.md) |
-| 392 | ✓ | [`plugins/skills/skills/plan-fixes-for-agents/SKILL.md`](plugins/skills/skills/plan-fixes-for-agents/SKILL.md) |
-| 393 | ✓ | [`plugins/skills/skills/polish-ui-details/example.md`](plugins/skills/skills/polish-ui-details/example.md) |
-| 394 | ✓ | [`plugins/skills/skills/polish-ui-details/SKILL.md`](plugins/skills/skills/polish-ui-details/SKILL.md) |
-| 395 | ✓ | [`plugins/skills/skills/polish-video-motion/example.md`](plugins/skills/skills/polish-video-motion/example.md) |
-| 396 | ✓ | [`plugins/skills/skills/polish-video-motion/SKILL.md`](plugins/skills/skills/polish-video-motion/SKILL.md) |
-| 397 | ✓ | [`plugins/skills/skills/review-my-changes/example.md`](plugins/skills/skills/review-my-changes/example.md) |
-| 398 | ✓ | [`plugins/skills/skills/review-my-changes/SKILL.md`](plugins/skills/skills/review-my-changes/SKILL.md) |
-| 399 | ✓ | [`plugins/skills/skills/run-affected-tests/example.md`](plugins/skills/skills/run-affected-tests/example.md) |
-| 400 | ✓ | [`plugins/skills/skills/run-affected-tests/SKILL.md`](plugins/skills/skills/run-affected-tests/SKILL.md) |
-| 401 | ✓ | [`plugins/skills/skills/ship-web-video/example.md`](plugins/skills/skills/ship-web-video/example.md) |
-| 402 | ✓ | [`plugins/skills/skills/ship-web-video/SKILL.md`](plugins/skills/skills/ship-web-video/SKILL.md) |
-| 403 | ✓ | [`plugins/skills/skills/split-boolean-props/example.md`](plugins/skills/skills/split-boolean-props/example.md) |
-| 404 | ✓ | [`plugins/skills/skills/split-boolean-props/SKILL.md`](plugins/skills/skills/split-boolean-props/SKILL.md) |
-| 405 | ✓ | [`plugins/skills/skills/stop-destructive-git/example.md`](plugins/skills/skills/stop-destructive-git/example.md) |
-| 406 | ✓ | [`plugins/skills/skills/stop-destructive-git/SKILL.md`](plugins/skills/skills/stop-destructive-git/SKILL.md) |
-| 407 | ✓ | [`plugins/skills/skills/test-in-browser/example.md`](plugins/skills/skills/test-in-browser/example.md) |
-| 408 | ✓ | [`plugins/skills/skills/test-in-browser/SKILL.md`](plugins/skills/skills/test-in-browser/SKILL.md) |
-| 409 | ✓ | [`plugins/skills/skills/test-ui-worst-case/example.md`](plugins/skills/skills/test-ui-worst-case/example.md) |
-| 410 | ✓ | [`plugins/skills/skills/test-ui-worst-case/SKILL.md`](plugins/skills/skills/test-ui-worst-case/SKILL.md) |
-| 411 | ✓ | [`plugins/skills/skills/verify-work-done/example.md`](plugins/skills/skills/verify-work-done/example.md) |
-| 412 | ✓ | [`plugins/skills/skills/verify-work-done/SKILL.md`](plugins/skills/skills/verify-work-done/SKILL.md) |
-| 413 | ✓ | [`plugins/skills/skills/write-domain-glossary/example.md`](plugins/skills/skills/write-domain-glossary/example.md) |
-| 414 | ✓ | [`plugins/skills/skills/write-domain-glossary/SKILL.md`](plugins/skills/skills/write-domain-glossary/SKILL.md) |
-| 415 | ✓ | [`plugins/skills/skills/write-issue-briefs/example.md`](plugins/skills/skills/write-issue-briefs/example.md) |
-| 416 | ✓ | [`plugins/skills/skills/write-issue-briefs/SKILL.md`](plugins/skills/skills/write-issue-briefs/SKILL.md) |
-| 417 | ✓ | [`plugins/skills/skills/write-session-handoff/example.md`](plugins/skills/skills/write-session-handoff/example.md) |
-| 418 | ✓ | [`plugins/skills/skills/write-session-handoff/SKILL.md`](plugins/skills/skills/write-session-handoff/SKILL.md) |
-| 419 | ✓ | [`plugins/skills/skills/write-video-brief/example.md`](plugins/skills/skills/write-video-brief/example.md) |
-| 420 | ✓ | [`plugins/skills/skills/write-video-brief/SKILL.md`](plugins/skills/skills/write-video-brief/SKILL.md) |
-| 421 | ✓ | [`standalone/coordinator/skills/coordinator/SKILL.md`](standalone/coordinator/skills/coordinator/SKILL.md) |
-| 422 | ✓ | [`standalone/coordinator/skills/parallel-goal-fleet/SKILL.md`](standalone/coordinator/skills/parallel-goal-fleet/SKILL.md) |
-| 423 | ✓ | [`standalone/tips/add-agents-md-rules/SKILL.md`](standalone/tips/add-agents-md-rules/SKILL.md) |
-| 424 | ✓ | [`standalone/tips/add-writing-rules/SKILL.md`](standalone/tips/add-writing-rules/SKILL.md) |
-| 425 | ✓ | [`standalone/tips/check-before-launch/SKILL.md`](standalone/tips/check-before-launch/SKILL.md) |
-| 426 | ✓ | [`standalone/tips/clean-mac-disk/SKILL.md`](standalone/tips/clean-mac-disk/SKILL.md) |
-| 427 | ✓ | [`standalone/tips/coordinate-parallel-agents/SKILL.md`](standalone/tips/coordinate-parallel-agents/SKILL.md) |
-| 428 | ✓ | [`standalone/tips/design-html-pages/SKILL.md`](standalone/tips/design-html-pages/SKILL.md) |
-| 429 | ✓ | [`standalone/tips/find-startup-ideas/SKILL.md`](standalone/tips/find-startup-ideas/SKILL.md) |
-| 430 | ✓ | [`standalone/tips/review-agent-rules/SKILL.md`](standalone/tips/review-agent-rules/SKILL.md) |
-| 431 | ✓ | [`standalone/tips/stop-overengineering/SKILL.md`](standalone/tips/stop-overengineering/SKILL.md) |
-| 432 | ✓ | [`standalone/tips/use-design-prompts/SKILL.md`](standalone/tips/use-design-prompts/SKILL.md) |
-| 433 | → | [`LICENSE-NOTICES.md`](LICENSE-NOTICES.md) |
+| 387 | ✓ | [`plugins/skills/skills/optimize-agent-usage/example.md`](plugins/skills/skills/optimize-agent-usage/example.md) |
+| 388 | ✓ | [`plugins/skills/skills/optimize-agent-usage/SKILL.md`](plugins/skills/skills/optimize-agent-usage/SKILL.md) |
+| 389 | ✓ | [`plugins/skills/skills/optimize-hot-path/example.md`](plugins/skills/skills/optimize-hot-path/example.md) |
+| 390 | ✓ | [`plugins/skills/skills/optimize-hot-path/SKILL.md`](plugins/skills/skills/optimize-hot-path/SKILL.md) |
+| 391 | ✓ | [`plugins/skills/skills/optimize-react/example.md`](plugins/skills/skills/optimize-react/example.md) |
+| 392 | ✓ | [`plugins/skills/skills/optimize-react/SKILL.md`](plugins/skills/skills/optimize-react/SKILL.md) |
+| 393 | ✓ | [`plugins/skills/skills/plan-fixes-for-agents/example.md`](plugins/skills/skills/plan-fixes-for-agents/example.md) |
+| 394 | ✓ | [`plugins/skills/skills/plan-fixes-for-agents/SKILL.md`](plugins/skills/skills/plan-fixes-for-agents/SKILL.md) |
+| 395 | ✓ | [`plugins/skills/skills/polish-ui-details/example.md`](plugins/skills/skills/polish-ui-details/example.md) |
+| 396 | ✓ | [`plugins/skills/skills/polish-ui-details/SKILL.md`](plugins/skills/skills/polish-ui-details/SKILL.md) |
+| 397 | ✓ | [`plugins/skills/skills/polish-video-motion/example.md`](plugins/skills/skills/polish-video-motion/example.md) |
+| 398 | ✓ | [`plugins/skills/skills/polish-video-motion/SKILL.md`](plugins/skills/skills/polish-video-motion/SKILL.md) |
+| 399 | ✓ | [`plugins/skills/skills/review-my-changes/example.md`](plugins/skills/skills/review-my-changes/example.md) |
+| 400 | ✓ | [`plugins/skills/skills/review-my-changes/SKILL.md`](plugins/skills/skills/review-my-changes/SKILL.md) |
+| 401 | ✓ | [`plugins/skills/skills/run-affected-tests/example.md`](plugins/skills/skills/run-affected-tests/example.md) |
+| 402 | ✓ | [`plugins/skills/skills/run-affected-tests/SKILL.md`](plugins/skills/skills/run-affected-tests/SKILL.md) |
+| 403 | ✓ | [`plugins/skills/skills/ship-web-video/example.md`](plugins/skills/skills/ship-web-video/example.md) |
+| 404 | ✓ | [`plugins/skills/skills/ship-web-video/SKILL.md`](plugins/skills/skills/ship-web-video/SKILL.md) |
+| 405 | ✓ | [`plugins/skills/skills/split-boolean-props/example.md`](plugins/skills/skills/split-boolean-props/example.md) |
+| 406 | ✓ | [`plugins/skills/skills/split-boolean-props/SKILL.md`](plugins/skills/skills/split-boolean-props/SKILL.md) |
+| 407 | ✓ | [`plugins/skills/skills/stop-destructive-git/example.md`](plugins/skills/skills/stop-destructive-git/example.md) |
+| 408 | ✓ | [`plugins/skills/skills/stop-destructive-git/SKILL.md`](plugins/skills/skills/stop-destructive-git/SKILL.md) |
+| 409 | ✓ | [`plugins/skills/skills/test-in-browser/example.md`](plugins/skills/skills/test-in-browser/example.md) |
+| 410 | ✓ | [`plugins/skills/skills/test-in-browser/SKILL.md`](plugins/skills/skills/test-in-browser/SKILL.md) |
+| 411 | ✓ | [`plugins/skills/skills/test-ui-worst-case/example.md`](plugins/skills/skills/test-ui-worst-case/example.md) |
+| 412 | ✓ | [`plugins/skills/skills/test-ui-worst-case/SKILL.md`](plugins/skills/skills/test-ui-worst-case/SKILL.md) |
+| 413 | ✓ | [`plugins/skills/skills/trim-rules-for-model/example.md`](plugins/skills/skills/trim-rules-for-model/example.md) |
+| 414 | ✓ | [`plugins/skills/skills/trim-rules-for-model/SKILL.md`](plugins/skills/skills/trim-rules-for-model/SKILL.md) |
+| 415 | ✓ | [`plugins/skills/skills/verify-work-done/example.md`](plugins/skills/skills/verify-work-done/example.md) |
+| 416 | ✓ | [`plugins/skills/skills/verify-work-done/SKILL.md`](plugins/skills/skills/verify-work-done/SKILL.md) |
+| 417 | ✓ | [`plugins/skills/skills/write-codex-goal/example.md`](plugins/skills/skills/write-codex-goal/example.md) |
+| 418 | ✓ | [`plugins/skills/skills/write-codex-goal/SKILL.md`](plugins/skills/skills/write-codex-goal/SKILL.md) |
+| 419 | ✓ | [`plugins/skills/skills/write-domain-glossary/example.md`](plugins/skills/skills/write-domain-glossary/example.md) |
+| 420 | ✓ | [`plugins/skills/skills/write-domain-glossary/SKILL.md`](plugins/skills/skills/write-domain-glossary/SKILL.md) |
+| 421 | ✓ | [`plugins/skills/skills/write-issue-briefs/example.md`](plugins/skills/skills/write-issue-briefs/example.md) |
+| 422 | ✓ | [`plugins/skills/skills/write-issue-briefs/SKILL.md`](plugins/skills/skills/write-issue-briefs/SKILL.md) |
+| 423 | ✓ | [`plugins/skills/skills/write-session-handoff/example.md`](plugins/skills/skills/write-session-handoff/example.md) |
+| 424 | ✓ | [`plugins/skills/skills/write-session-handoff/SKILL.md`](plugins/skills/skills/write-session-handoff/SKILL.md) |
+| 425 | ✓ | [`plugins/skills/skills/write-video-brief/example.md`](plugins/skills/skills/write-video-brief/example.md) |
+| 426 | ✓ | [`plugins/skills/skills/write-video-brief/SKILL.md`](plugins/skills/skills/write-video-brief/SKILL.md) |
+| 427 | ✓ | [`standalone/coordinator/skills/coordinator/SKILL.md`](standalone/coordinator/skills/coordinator/SKILL.md) |
+| 428 | ✓ | [`standalone/coordinator/skills/parallel-goal-fleet/SKILL.md`](standalone/coordinator/skills/parallel-goal-fleet/SKILL.md) |
+| 429 | ✓ | [`standalone/tips/add-agents-md-rules/SKILL.md`](standalone/tips/add-agents-md-rules/SKILL.md) |
+| 430 | ✓ | [`standalone/tips/add-writing-rules/SKILL.md`](standalone/tips/add-writing-rules/SKILL.md) |
+| 431 | ✓ | [`standalone/tips/check-before-launch/SKILL.md`](standalone/tips/check-before-launch/SKILL.md) |
+| 432 | ✓ | [`standalone/tips/clean-mac-disk/SKILL.md`](standalone/tips/clean-mac-disk/SKILL.md) |
+| 433 | ✓ | [`standalone/tips/coordinate-parallel-agents/SKILL.md`](standalone/tips/coordinate-parallel-agents/SKILL.md) |
+| 434 | ✓ | [`standalone/tips/design-html-pages/SKILL.md`](standalone/tips/design-html-pages/SKILL.md) |
+| 435 | ✓ | [`standalone/tips/find-startup-ideas/SKILL.md`](standalone/tips/find-startup-ideas/SKILL.md) |
+| 436 | ✓ | [`standalone/tips/review-agent-rules/SKILL.md`](standalone/tips/review-agent-rules/SKILL.md) |
+| 437 | ✓ | [`standalone/tips/stop-overengineering/SKILL.md`](standalone/tips/stop-overengineering/SKILL.md) |
+| 438 | ✓ | [`standalone/tips/use-design-prompts/SKILL.md`](standalone/tips/use-design-prompts/SKILL.md) |
+| 439 | → | [`LICENSE-NOTICES.md`](LICENSE-NOTICES.md) |
 
 ---
 

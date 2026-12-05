@@ -84,6 +84,6 @@ When a caller invoked you, hand back to it here. Otherwise reply in plain words,
 - **Kept light**: what got less DDD, and why.
 - **Files**: the paths written.
 
-Stop at the design and the records; production code waits for a decision. End by offering the next step: a feature spec built on this design, with the feature-design skill, or implementation in a new session, with the implement skill.
+Stop at the design and the records; production code waits for a decision. End by offering the next step: a feature spec built on this design, by following `../feature-design/SKILL.md` from this file, or implementation in a new session, with the implement skill.
 
 Done when the files are written and the reply covers every part that applies.

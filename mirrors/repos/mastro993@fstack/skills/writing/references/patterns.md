@@ -61,6 +61,6 @@ Other skills cite a tell by its ID, such as `T8` for a padded triple; text for p
 - `T41` A bold label opening every bullet → plain bullets.
 - `T42` Raw `##` or `**` where markdown doesn't render → plain text.
 - `T43` Emoji in headings or bullets, where the user's own writing has none → remove them.
-- `T44` Several em dashes in one paragraph → commas, colons, parentheses.
+- `T44` An em dash: "The fix — caching — works." → a period or a comma.
 - `T45` Arrows and other hard-to-type characters in prose → words.
 - `T46` A table holding two or three values → a sentence.

@@ -2,6 +2,8 @@
 
 <sub>**Beginner** · Lesson 1 of 5 · about 20 minutes · Needs: [Beginner index](README.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Start Claude Code and check what it tells you](../../courses/real-world/docs/beginner/01-start-and-check.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can install Claude Code, start it safely in a repository, stop it mid-answer, tell which model and account a session uses, and check what it tells you against the code.

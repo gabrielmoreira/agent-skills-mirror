@@ -15,7 +15,7 @@ The deliverable is a short ranked list of prompt groups worth caring about, with
 
 The project-context tools are free and shared with the app and other agents.
 
-1. External MCP clients: resolve the project with `list_projects`, ask only if the match is ambiguous, then call `get_project_context`. In SAM, use the current project and context already injected into the conversation; SAM has no `get_project_context` tool and needs no project selection or connection setup.
+1. External MCP clients: resolve the project with `list_projects` (pass the site's `domain`), ask only if the match is ambiguous, then call `get_project_context`. It also says whether Search Console is connected, and the recent reports, so skip `list_reports` and `list_search_console_sites`. In SAM, use the current project and context already injected into the conversation; SAM has no `get_project_context` tool and needs no project selection or connection setup.
 2. This workflow needs a brand, its website and a rough idea of what it sells. Reuse `business_overview`, audience, competitors and key pages. If `business_overview` is empty, infer it from the site, confirm it in one question, and save it with `update_project_context`.
 3. Read `get_ai_visibility_tracker` to learn the saved topics and prompts. Prompts already tracked are marked `tracked` in research results; do not present them as new ideas. `brandMentioned` matches the tracker's own brand, the `brands` row with `own: true`; if that name is not how people write the brand, treat brand mentions as unknown and say so.
 4. Check the research log for prompt research under 30 days old on the same keywords. Reuse it instead of paying again unless the user asks for fresh data.
@@ -25,7 +25,7 @@ The project-context tools are free and shared with the app and other agents.
 
 - `research_ai_visibility_prompts`: questions about one keyword, matched in questions and answers and kept only when a model judges they use the keyword in the business's sense (from the project's business overview), with near-duplicates merged and the most common first. Niche keywords may return few prompts. Each prompt has cited `sources` (with `own` marked), `ownDomainCited`, `brandMentioned` and `tracked`. One prompt search and one relevance check per keyword, cached for 24 hours. US English only. Requires a paid plan in hosted mode.
 - `explore_prompt`: optional. Asks ChatGPT one prompt through its API and returns today's answer, citations, a `brandMentioned` flag for `highlightBrand`, and `fanOutQueries`, the web searches the model ran before answering. Charged at actual usage per uncached answer; cached answers are free for seven days. Requires a paid plan in hosted mode.
-- `list_saved_keywords` and, when connected, a bounded `get_search_console_performance` read: free sources of head terms the business already cares about.
+- `list_saved_keywords` and, when `get_project_context` says Search Console is connected, a bounded `get_search_console_performance` read: free sources of head terms the business already cares about.
 
 Research uses usage credits. The questions come mostly from Google "People also ask" data, not logged ChatGPT prompts, and nobody can see how often a question is asked in ChatGPT. Never present a question as a real user prompt or attach a demand number to it.
 
@@ -85,7 +85,7 @@ Deliver through the `seo-report` skill, saving with `skill: "ai-prompt-research"
    - **Why**: the observations. Representative prompts, the brand's presence, the cited domains with their source type.
 3. **Prompts worth tracking**: the 10–20 exact prompts, grouped, ready to add.
 4. **All prompt groups**: one table. Group | Example prompt | Prompts | Brand cited or mentioned | Most-cited domains. The openings are the `pick` rows.
-5. **How this report was made**: the fixed skill link line from `seo-report` (URL `https://openseo.so/docs/skills/ai-prompt-research`, text "OpenSEO AI Prompt Research skill"), the keywords researched, the market (US English), the research date, any prompt checked with `explore_prompt`, and a note that the questions and answers come from DataForSEO's dataset, built mostly from Google "People also ask" questions, not logged ChatGPT prompts or OpenSEO's own collected answers.
+5. **How this report was made**: the fixed skill link line from the report format (URL `https://openseo.so/docs/skills/ai-prompt-research`, text "OpenSEO AI Prompt Research skill"), the keywords researched, the market (US English), the research date, any prompt checked with `explore_prompt`, and a note that the questions and answers come from DataForSEO's dataset, built mostly from Google "People also ask" questions, not logged ChatGPT prompts or OpenSEO's own collected answers.
 
 In chat, lead with one shareable line built from the evidence, for example: "ChatGPT's answers about AI meeting notes cite G2 and two Reddit threads, not your site." Then the report link.
 

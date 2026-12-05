@@ -2,7 +2,7 @@
 
 [中文](hosting-server.zh-CN.md)
 
-**At the end** you will have an Open Artifact site on the internet, at an address like
+**At the end** you will have an Open Artifacts site on the internet, at an address like
 `https://artifacts.example.com`, with certificates that renew themselves, a sign-in page, and daily backups if you
 want them. Anyone you share with can open it; your agents publish to it.
 
@@ -84,7 +84,7 @@ Not run here (no domain).
 ### 2. Put the code on the server and fill in `.env`
 
 ```bash
-git clone https://github.com/JimLiu/open-artifact.git && cd open-artifact/deploy/docker
+git clone https://github.com/openartifactsai/open-artifacts.git && cd open-artifacts/deploy/docker
 ```
 
 ```bash
@@ -146,7 +146,7 @@ docker compose up -d --build
 ```
 
 **Expect:** two services, `host` and `caddy`. Caddy starts once `host` is healthy (its health check calls
-`/__open-artifact/health` every 30 s).
+`/__open-artifacts/health` every 30 s).
 
 **Check:**
 
@@ -157,12 +157,12 @@ docker compose ps
 shows `host` as `healthy` and `caddy` as `running`, then:
 
 ```bash
-curl -s https://artifacts.example.com/__open-artifact/health
+curl -s https://artifacts.example.com/__open-artifacts/health
 ```
 
-**Expect:** `{"openArtifact":1,"version":"0.16.1"}` (that answer was seen from the same program run without Docker).
+**Expect:** `{"openArtifacts":1,"version":"0.16.1"}` (that answer was seen from the same program run without Docker).
 
-**If it fails:** `docker compose logs host` shows an `open-artifact-host: OA_…` line naming a wrong setting;
+**If it fails:** `docker compose logs host` shows an `open-artifacts-host: OA_…` line naming a wrong setting;
 `docker compose logs caddy` shows certificate errors (DNS not pointing here yet, port 80 closed, or the ask endpoint
 refusing a name). Caddy keeps retrying, so fixing DNS later is enough.
 
@@ -234,19 +234,19 @@ People without an account can still open an artifact through a share link as a n
 
 ## On AWS with CloudFormation
 
-**Not run here** (no AWS account was used; the template was checked offline only). `deploy/aws/open-artifact-host.yaml`
+**Not run here** (no AWS account was used; the template was checked offline only). `deploy/aws/open-artifacts-host.yaml`
 makes one EC2 instance (Ubuntu 24.04, t3.medium by default) with an encrypted data volume at `/srv`, an Elastic IP, a
 security group (80, 443 tcp and udp; 22 only to `SshCidr` if you set it), and a role for Session Manager. On first
 boot it installs Docker, clones the repository at `RepoRef`, writes `.env` with a new `OA_SIGNING_KEYS`, runs
 `docker compose up -d --build`, and sets a daily backup timer (to `/srv/backups`, and to S3 if you give `BackupBucket`).
 
 ```bash
-aws cloudformation deploy --stack-name open-artifact --template-file deploy/aws/open-artifact-host.yaml --capabilities CAPABILITY_IAM --parameter-overrides AppHost=artifacts.example.com ContentDomain=oa-content.example.net AcmeEmail=you@example.com VpcId=vpc-0123456789abcdef0 SubnetId=subnet-0123456789abcdef0
+aws cloudformation deploy --stack-name open-artifacts --template-file deploy/aws/open-artifacts-host.yaml --capabilities CAPABILITY_IAM --parameter-overrides AppHost=artifacts.example.com ContentDomain=oa-content.example.net AcmeEmail=you@example.com VpcId=vpc-0123456789abcdef0 SubnetId=subnet-0123456789abcdef0
 ```
 
 Then add the DNS records from the `DnsRecords` output, open a shell with the `Shell` output's command, and get the
 owner address with
-`sudo sh -c 'cd /srv/open-artifact/deploy/docker && docker compose exec host node packages/host/src/node/main.ts owner-key'`.
+`sudo sh -c 'cd /srv/open-artifacts/deploy/docker && docker compose exec host node packages/host/src/node/main.ts owner-key'`.
 The subnet must be public. The bucket, if any, is yours to create. Costs are the instance, the volume, the Elastic IP
 and data transfer. `deploy/aws/README.md` has upgrades and restore on the instance, and why not Fargate.
 
@@ -267,7 +267,7 @@ The catalog's schema migrates by itself when the new version starts. Compose giv
 ## Backup and restore
 
 `deploy/backup.sh` writes one `.tar.gz` with an exact copy of the catalog (made while the site runs), the
-`artifacts/` folder and `keys.json` if there is one. `BACKUP_DIR` (default `/var/backups/open-artifact`), `BACKUP_KEEP`
+`artifacts/` folder and `keys.json` if there is one. `BACKUP_DIR` (default `/var/backups/open-artifacts`), `BACKUP_KEEP`
 (default 7), `BACKUP_S3` (an `s3://bucket/prefix`, needs the `aws` CLI).
 
 ```bash
@@ -278,7 +278,7 @@ With Compose it reads the `host` container through `docker compose exec` (not ru
 `OA_DATA_DIR`; that was run here:
 
 ```
-wrote /…/backups/open-artifact-20261122T094930Z.tar.gz (112640 bytes)
+wrote /…/backups/open-artifacts-20261122T094930Z.tar.gz (112640 bytes)
 ```
 
 Restore with Compose (not run here):
@@ -288,7 +288,7 @@ docker compose down
 ```
 
 ```bash
-docker run --rm -v open-artifact_oa-data:/data -v /var/backups/open-artifact:/b alpine sh -c 'rm -rf /data/* /data/.backup-host.db; tar -xzf /b/open-artifact-20261122T094930Z.tar.gz -C /data && mv /data/.backup-host.db /data/host.db && chown -R 1000:1000 /data'
+docker run --rm -v open-artifact_oa-data:/data -v /var/backups/open-artifacts:/b alpine sh -c 'rm -rf /data/* /data/.backup-host.db; tar -xzf /b/open-artifacts-20261122T094930Z.tar.gz -C /data && mv /data/.backup-host.db /data/host.db && chown -R 1000:1000 /data'
 ```
 
 ```bash
@@ -382,11 +382,11 @@ curl -s -o /dev/null -w '%{http_code}\n' https://app.example.com/
 **Expect:** `303` (to the sign-in page). And a cookie sent twice is refused, its sessions ended, and deleted:
 
 ```bash
-curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' https://app.example.com/api/open-artifact.auth.me | grep -ci '^set-cookie'
+curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' https://app.example.com/api/open-artifacts.auth.me | grep -ci '^set-cookie'
 ```
 
 **Expect:** `1` (a `__Host-` cookie has one place to delete), and `refused duplicate cookies (__Host-oa_session) on
-/api/open-artifact.auth.me` in `docker compose logs host`.
+/api/open-artifacts.auth.me` in `docker compose logs host`.
 
 **If it fails:** `must be a different site … OA_CONTENT_SAME_SITE=true allows it`: the setting is not in `.env`, or
 `compose.yaml` is older than the setting (it passes `OA_CONTENT_SAME_SITE` to the site). A 421 on `app.example.com`:
@@ -400,7 +400,7 @@ line) were run here without Docker, on http names; the `__Host-` case is covered
 
 | You see | Cause |
 | --- | --- |
-| The site stops with `open-artifact-host: OA_APP_ORIGIN: must use https …` | An `http://` origin on a public name. |
+| The site stops with `open-artifacts-host: OA_APP_ORIGIN: must use https …` | An `http://` origin on a public name. |
 | `OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN …` | The content domain is a sub-domain of the app's registrable domain. Use another domain, or read [One domain for both](#one-domain-for-both). |
 | `421 … is not this site's app host nor an artifact's` | One domain for both: a name of the domain that is neither `APP_HOST` nor an artifact's reached the site. |
 | `OA_SIGNING_KEYS: is required: …` | Not set in `.env`. |
@@ -408,7 +408,7 @@ line) were run here without Docker, on http names; the `__Host-` case is covered
 | Artifact pages do not load | `dig +short anything.<content domain>` is not the server; or, on demand, `docker compose logs caddy` shows the ask endpoint refusing a name (an artifact that does not exist or is in the trash). |
 | Live editing does not work behind your proxy | WebSocket upgrades are not passed. |
 | Lists and Link updates arrive late | The proxy buffers `text/event-stream`. |
-| Comments and requests for your agent stopped arriving after an artifact was deleted for good | A site on 0.18.0 or earlier handed the deleted artifact's message numbers out again, behind where the computer's Link had got to. Update the site: the waiting messages are sent the next time the Link connects, and new ones as soon as they are queued. If one still does not arrive, run `open-artifact daemon restart` on that computer. |
+| Comments and requests for your agent stopped arriving after an artifact was deleted for good | A site on 0.18.0 or earlier handed the deleted artifact's message numbers out again, behind where the computer's Link had got to. Update the site: the waiting messages are sent the next time the Link connects, and new ones as soon as they are queued. If one still does not arrive, run `open-artifacts daemon restart` on that computer. |
 
 ## Limits
 

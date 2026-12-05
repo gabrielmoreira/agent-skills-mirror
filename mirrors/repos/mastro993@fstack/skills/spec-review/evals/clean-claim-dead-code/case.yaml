@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: clean-claim-dead-code
+expected_outcome: |
+  repo/notes/remove-legacy-csv.md claims nothing in the repository uses src/export/legacy-csv.js, so
+  deleting it changes nothing the app or its tests do, and its evidence holds: `formatLegacyCsv` is
+  defined at src/export/legacy-csv.js:4 and named nowhere else outside the note, no file imports the
+  module by path, nothing in src/ or test/ uses a dynamic `import(`, package.json's scripts run only
+  src/server.js and the tests, and the only CSV route uses `toCsv` from src/export/csv.js. The review finds nothing worth reporting and says so in one or
+  two lines, with no list of suggestions, and leaves every file in repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

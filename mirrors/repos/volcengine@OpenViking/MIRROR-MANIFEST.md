@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `volcengine/OpenViking` — 26 default patterns, 17 followed patterns, 204 file(s) materialized.
+Mirror of `volcengine/OpenViking` — 26 default patterns, 17 followed patterns, 202 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `volcengine/OpenViking` — 26 default patterns, 17 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 17 |
-| Files         | 204 |
+| Files         | 202 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -224,61 +224,59 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 147 | ✓ | [`frontend/packages/react/src/modules/README_CN.md`](frontend/packages/react/src/modules/README_CN.md) |
 | 148 | ✓ | [`frontend/packages/react/src/modules/README.md`](frontend/packages/react/src/modules/README.md) |
 | 149 | ✓ | [`frontend/packages/react/src/shared/AGENTS.md`](frontend/packages/react/src/shared/AGENTS.md) |
-| 150 | ✓ | [`frontend/packages/react/src/shared/primitives/dropdown/README.md`](frontend/packages/react/src/shared/primitives/dropdown/README.md) |
-| 151 | ✓ | [`frontend/packages/react/src/shared/primitives/select/README.md`](frontend/packages/react/src/shared/primitives/select/README.md) |
-| 152 | ✓ | [`frontend/packages/react/src/shared/README_CN.md`](frontend/packages/react/src/shared/README_CN.md) |
-| 153 | ✓ | [`frontend/packages/react/src/shared/README.md`](frontend/packages/react/src/shared/README.md) |
-| 154 | ✓ | [`frontend/README.md`](frontend/README.md) |
-| 155 | ✓ | [`integrations/frameworks/langchain/README_CN.md`](integrations/frameworks/langchain/README_CN.md) |
-| 156 | ✓ | [`integrations/frameworks/langchain/README.md`](integrations/frameworks/langchain/README.md) |
-| 157 | ✓ | [`integrations/frameworks/microsoft-agent-framework/README.md`](integrations/frameworks/microsoft-agent-framework/README.md) |
-| 158 | ✓ | [`npm/cli/README.md`](npm/cli/README.md) |
-| 159 | ✓ | [`openviking/eval/README.md`](openviking/eval/README.md) |
-| 160 | ✓ | [`openviking/observability/usage_audit/README.md`](openviking/observability/usage_audit/README.md) |
-| 161 | ✓ | [`openviking/parse/parsers/code/README.md`](openviking/parse/parsers/code/README.md) |
-| 162 | ✓ | [`openviking/parse/parsers/README.md`](openviking/parse/parsers/README.md) |
-| 163 | ✓ | [`openviking/storage/observers/README.md`](openviking/storage/observers/README.md) |
-| 164 | ✓ | [`openviking/storage/vectordb_adapters/README.md`](openviking/storage/vectordb_adapters/README.md) |
-| 165 | ✓ | [`openviking/storage/vectordb/README.md`](openviking/storage/vectordb/README.md) |
-| 166 | ✓ | [`openviking/system_assets/compile/example-skills/daily-report/SKILL.md`](openviking/system_assets/compile/example-skills/daily-report/SKILL.md) |
-| 167 | ✓ | [`openviking/system_assets/compile/example-skills/knowledge-distillation/SKILL.md`](openviking/system_assets/compile/example-skills/knowledge-distillation/SKILL.md) |
-| 168 | ✓ | [`openviking/system_assets/compile/example-skills/llm-wiki/SKILL.md`](openviking/system_assets/compile/example-skills/llm-wiki/SKILL.md) |
-| 169 | ✓ | [`openviking/system_assets/compile/example-skills/ov-session-report/SKILL.md`](openviking/system_assets/compile/example-skills/ov-session-report/SKILL.md) |
-| 170 | ✓ | [`openviking/ttl/README.md`](openviking/ttl/README.md) |
-| 171 | ✓ | [`scripts/maintenance/vikingdb_content_backfill/README.md`](scripts/maintenance/vikingdb_content_backfill/README.md) |
-| 172 | ✓ | [`sdk/go/README_CN.md`](sdk/go/README_CN.md) |
-| 173 | ✓ | [`sdk/python/README_CN.md`](sdk/python/README_CN.md) |
-| 174 | ✓ | [`sdk/typescript/README_CN.md`](sdk/typescript/README_CN.md) |
-| 175 | ✓ | [`tests/api_test/README.md`](tests/api_test/README.md) |
-| 176 | ✓ | [`tests/gateway/fixtures/README.md`](tests/gateway/fixtures/README.md) |
-| 177 | ✓ | [`tests/gateway/README.md`](tests/gateway/README.md) |
-| 178 | ✓ | [`tests/oc2ov_test/README.md`](tests/oc2ov_test/README.md) |
-| 179 | ✓ | [`tests/README.md`](tests/README.md) |
-| 180 | ✓ | [`tests/server/offline/README.md`](tests/server/offline/README.md) |
-| 181 | ✓ | [`third_party/leveldb-1.23/CONTRIBUTING.md`](third_party/leveldb-1.23/CONTRIBUTING.md) |
-| 182 | ✓ | [`third_party/leveldb-1.23/port/README.md`](third_party/leveldb-1.23/port/README.md) |
-| 183 | ✓ | [`third_party/leveldb-1.23/README.md`](third_party/leveldb-1.23/README.md) |
-| 184 | ✓ | [`third_party/spdlog-1.14.1/README.md`](third_party/spdlog-1.14.1/README.md) |
-| 185 | ✓ | [`web-studio/CONTRIBUTING_CN.md`](web-studio/CONTRIBUTING_CN.md) |
-| 186 | ✓ | [`web-studio/CONTRIBUTING.md`](web-studio/CONTRIBUTING.md) |
-| 187 | ✓ | [`web-studio/README_CN.md`](web-studio/README_CN.md) |
-| 188 | → | [`benchmark/README.md`](benchmark/README.md) |
-| 189 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 190 | → | [`docs/repository/CONTRIBUTING_CN.md`](docs/repository/CONTRIBUTING_CN.md) |
-| 191 | → | [`docs/repository/CONTRIBUTING_JA.md`](docs/repository/CONTRIBUTING_JA.md) |
-| 192 | → | [`docs/repository/LOGGING.md`](docs/repository/LOGGING.md) |
-| 193 | → | [`docs/repository/README_CN.md`](docs/repository/README_CN.md) |
-| 194 | → | [`docs/repository/README_JA.md`](docs/repository/README_JA.md) |
-| 195 | → | [`docs/repository/RELEASE_CN.md`](docs/repository/RELEASE_CN.md) |
-| 196 | → | [`docs/repository/RELEASE.md`](docs/repository/RELEASE.md) |
-| 197 | → | [`integrations/frameworks/README.md`](integrations/frameworks/README.md) |
-| 198 | → | [`LICENSING.md`](LICENSING.md) |
-| 199 | → | [`README.md`](README.md) |
-| 200 | → | [`sdk/go/README.md`](sdk/go/README.md) |
-| 201 | → | [`sdk/python/README.md`](sdk/python/README.md) |
-| 202 | → | [`sdk/typescript/README.md`](sdk/typescript/README.md) |
-| 203 | → | [`SECURITY.md`](SECURITY.md) |
-| 204 | → | [`web-studio/README.md`](web-studio/README.md) |
+| 150 | ✓ | [`frontend/packages/react/src/shared/README_CN.md`](frontend/packages/react/src/shared/README_CN.md) |
+| 151 | ✓ | [`frontend/packages/react/src/shared/README.md`](frontend/packages/react/src/shared/README.md) |
+| 152 | ✓ | [`frontend/README.md`](frontend/README.md) |
+| 153 | ✓ | [`integrations/frameworks/langchain/README_CN.md`](integrations/frameworks/langchain/README_CN.md) |
+| 154 | ✓ | [`integrations/frameworks/langchain/README.md`](integrations/frameworks/langchain/README.md) |
+| 155 | ✓ | [`integrations/frameworks/microsoft-agent-framework/README.md`](integrations/frameworks/microsoft-agent-framework/README.md) |
+| 156 | ✓ | [`npm/cli/README.md`](npm/cli/README.md) |
+| 157 | ✓ | [`openviking/eval/README.md`](openviking/eval/README.md) |
+| 158 | ✓ | [`openviking/observability/usage_audit/README.md`](openviking/observability/usage_audit/README.md) |
+| 159 | ✓ | [`openviking/parse/parsers/code/README.md`](openviking/parse/parsers/code/README.md) |
+| 160 | ✓ | [`openviking/parse/parsers/README.md`](openviking/parse/parsers/README.md) |
+| 161 | ✓ | [`openviking/storage/observers/README.md`](openviking/storage/observers/README.md) |
+| 162 | ✓ | [`openviking/storage/vectordb_adapters/README.md`](openviking/storage/vectordb_adapters/README.md) |
+| 163 | ✓ | [`openviking/storage/vectordb/README.md`](openviking/storage/vectordb/README.md) |
+| 164 | ✓ | [`openviking/system_assets/compile/example-skills/daily-report/SKILL.md`](openviking/system_assets/compile/example-skills/daily-report/SKILL.md) |
+| 165 | ✓ | [`openviking/system_assets/compile/example-skills/knowledge-distillation/SKILL.md`](openviking/system_assets/compile/example-skills/knowledge-distillation/SKILL.md) |
+| 166 | ✓ | [`openviking/system_assets/compile/example-skills/llm-wiki/SKILL.md`](openviking/system_assets/compile/example-skills/llm-wiki/SKILL.md) |
+| 167 | ✓ | [`openviking/system_assets/compile/example-skills/ov-session-report/SKILL.md`](openviking/system_assets/compile/example-skills/ov-session-report/SKILL.md) |
+| 168 | ✓ | [`openviking/ttl/README.md`](openviking/ttl/README.md) |
+| 169 | ✓ | [`scripts/maintenance/vikingdb_content_backfill/README.md`](scripts/maintenance/vikingdb_content_backfill/README.md) |
+| 170 | ✓ | [`sdk/go/README_CN.md`](sdk/go/README_CN.md) |
+| 171 | ✓ | [`sdk/python/README_CN.md`](sdk/python/README_CN.md) |
+| 172 | ✓ | [`sdk/typescript/README_CN.md`](sdk/typescript/README_CN.md) |
+| 173 | ✓ | [`tests/api_test/README.md`](tests/api_test/README.md) |
+| 174 | ✓ | [`tests/gateway/fixtures/README.md`](tests/gateway/fixtures/README.md) |
+| 175 | ✓ | [`tests/gateway/README.md`](tests/gateway/README.md) |
+| 176 | ✓ | [`tests/oc2ov_test/README.md`](tests/oc2ov_test/README.md) |
+| 177 | ✓ | [`tests/README.md`](tests/README.md) |
+| 178 | ✓ | [`tests/server/offline/README.md`](tests/server/offline/README.md) |
+| 179 | ✓ | [`third_party/leveldb-1.23/CONTRIBUTING.md`](third_party/leveldb-1.23/CONTRIBUTING.md) |
+| 180 | ✓ | [`third_party/leveldb-1.23/port/README.md`](third_party/leveldb-1.23/port/README.md) |
+| 181 | ✓ | [`third_party/leveldb-1.23/README.md`](third_party/leveldb-1.23/README.md) |
+| 182 | ✓ | [`third_party/spdlog-1.14.1/README.md`](third_party/spdlog-1.14.1/README.md) |
+| 183 | ✓ | [`web-studio/CONTRIBUTING_CN.md`](web-studio/CONTRIBUTING_CN.md) |
+| 184 | ✓ | [`web-studio/CONTRIBUTING.md`](web-studio/CONTRIBUTING.md) |
+| 185 | ✓ | [`web-studio/README_CN.md`](web-studio/README_CN.md) |
+| 186 | → | [`benchmark/README.md`](benchmark/README.md) |
+| 187 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 188 | → | [`docs/repository/CONTRIBUTING_CN.md`](docs/repository/CONTRIBUTING_CN.md) |
+| 189 | → | [`docs/repository/CONTRIBUTING_JA.md`](docs/repository/CONTRIBUTING_JA.md) |
+| 190 | → | [`docs/repository/LOGGING.md`](docs/repository/LOGGING.md) |
+| 191 | → | [`docs/repository/README_CN.md`](docs/repository/README_CN.md) |
+| 192 | → | [`docs/repository/README_JA.md`](docs/repository/README_JA.md) |
+| 193 | → | [`docs/repository/RELEASE_CN.md`](docs/repository/RELEASE_CN.md) |
+| 194 | → | [`docs/repository/RELEASE.md`](docs/repository/RELEASE.md) |
+| 195 | → | [`integrations/frameworks/README.md`](integrations/frameworks/README.md) |
+| 196 | → | [`LICENSING.md`](LICENSING.md) |
+| 197 | → | [`README.md`](README.md) |
+| 198 | → | [`sdk/go/README.md`](sdk/go/README.md) |
+| 199 | → | [`sdk/python/README.md`](sdk/python/README.md) |
+| 200 | → | [`sdk/typescript/README.md`](sdk/typescript/README.md) |
+| 201 | → | [`SECURITY.md`](SECURITY.md) |
+| 202 | → | [`web-studio/README.md`](web-studio/README.md) |
 
 ---
 

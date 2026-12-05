@@ -2,41 +2,41 @@
 
 [English](settings.md)
 
-一个作品就是磁盘上的一个文件夹。这一页讲新作品放在哪、怎么选，以及 Open Artifact 的设置存在哪：一份你自己的文件，
+一个作品就是磁盘上的一个文件夹。这一页讲新作品放在哪、怎么选，以及 Open Artifacts 的设置存在哪：一份你自己的文件，
 加上项目里可选的一份。
 
 ## 新作品放在哪
 
-agent 的调用没有指定文件夹时，Open Artifact 自己选一个，并按标题起名：
+agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并按标题起名：
 
 | 位置 | 文件夹 | 含义 |
 | --- | --- | --- |
-| `home` | `~/OpenArtifact/<项目>/<slug>` | 放在你的 **Open Artifact 文件夹**下，每个项目一个文件夹。仓库里什么都不多，`git status` 保持干净；检出目录或 worktree 删了，作品还在。 |
+| `home` | `~/OpenArtifacts/<项目>/<slug>` | 放在你的 **Open Artifacts 文件夹**下，每个项目一个文件夹。仓库里什么都不多，`git status` 保持干净；检出目录或 worktree 删了，作品还在。 |
 | `workspace` | `<会话的文件夹>/artifacts/<slug>` | 放在 agent 工作的文件夹里。作品和代码在一起，可以一起提交。 |
 
 什么都没设置时，用哪个：
 
 | 会话所在的应用 | 默认 | 原因 |
 | --- | --- | --- |
-| Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifact-文件夹)）；其余几个在实测之前保持一致。 |
-| 网页版 ChatGPT（`open-artifact chatgpt`） | `workspace` | 这个连接器按路径区分自己的作品。 |
-| Pi、OMP、Hermes Agent、`open-artifact` 命令行、没有 profile 的应用 | `home` | 没有东西拦着写。 |
-| 用 `OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon 的应用 | 始终 `workspace` | 受限的 daemon 把所有文件夹都留在工作区里，任何设置和调用都改不了。 |
+| Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifacts-文件夹)）；其余几个在实测之前保持一致。 |
+| 网页版 ChatGPT（`open-artifacts chatgpt`） | `workspace` | 这个连接器按路径区分自己的作品。 |
+| Pi、OMP、Hermes Agent、`open-artifacts` 命令行、没有 profile 的应用 | `home` | 没有东西拦着写。 |
+| 用 `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon 的应用 | 始终 `workspace` | 受限的 daemon 把所有文件夹都留在工作区里，任何设置和调用都改不了。 |
 
-如果是应用的默认值让作品落进了 Git 检出目录，而且 `artifacts/` 这个文件夹是 Open Artifact 这次新建的，它会同时
+如果是应用的默认值让作品落进了 Git 检出目录，而且 `artifacts/` 这个文件夹是 Open Artifacts 这次新建的，它会同时
 写一个 `artifacts/.gitignore`（只有一行 `*`），这样作品不会出现在 `git status` 里。想让 Git 跟踪它们，删掉这个文件
 就行。文件夹原本就在，或者位置是你、项目或这次调用选的，就不写 `.gitignore`：那种情况下作品本来就是要给 Git 看的。
 
-你在主页上做的作品（没有会话）仍然放在 `~/OpenArtifact/artifacts/<slug>`，和以前一样。
+你在主页上做的作品（没有会话）仍然放在 `~/OpenArtifacts/artifacts/<slug>`，和以前一样。
 
-### Open Artifact 文件夹
+### Open Artifacts 文件夹
 
 ```text
-~/OpenArtifact/
+~/OpenArtifacts/
 ├── artifacts/                     在主页上做的
 │   └── reading-list/
 ├── shop/                          项目 ~/code/shop
-│   ├── .open-artifact-project.json
+│   ├── .open-artifacts-project.json
 │   ├── launch-plan/
 │   └── q3-review/
 └── app-3f9c/                      第二个文件夹名也叫 "app" 的项目
@@ -45,47 +45,47 @@ agent 的调用没有指定文件夹时，Open Artifact 自己选一个，并按
 - **项目**指会话所在的 Git 检出目录（它的顶层文件夹），不管 agent 是在里面哪一级启动的。同一个仓库的所有 worktree
   是同一个项目。不在任何检出目录里的文件夹，自己就是一个项目。带有项目设置文件（见[下文](#项目的文件)）的文件夹
   也是一个项目，monorepo 里的某个包可以这样单独算。
-- 项目在这里的文件夹按项目文件夹的名字起名。`.open-artifact-project.json` 记着它装的是哪个项目；两个项目重名时，
+- 项目在这里的文件夹按项目文件夹的名字起名。`.open-artifacts-project.json` 记着它装的是哪个项目；两个项目重名时，
   第二个会加上路径哈希的几位（`app-3f9c`），每次都是同样的几位。
-- 这个文件夹本身就是设置里的 `homeWorkspace`（`open-artifact config set homeWorkspace ~/Documents/Artifacts`）。
+- 这个文件夹本身就是设置里的 `homeWorkspace`（`open-artifacts config set homeWorkspace ~/Documents/Artifacts`）。
 
 “这个项目的作品”（`Artifact {action: "list"}` 给会话看的，以及 `quickstart` 建议复用的）指为这个项目做的作品，不管
 文件夹在哪，再加上文件夹位于会话文件夹之内的作品。
 
-你自己也能按项目看。在首页（`open-artifact open`），每张卡片会写出作品所属的项目（鼠标停上去显示完整的文件夹），
+你自己也能按项目看。在首页（`open-artifacts open`），每张卡片会写出作品所属的项目（鼠标停上去显示完整的文件夹），
 作品属于不止一个项目时，列表上方多出一行用来筛选：**全部**、每个项目和它的作品数，以及**不属于项目**（在首页
 创建的，或者在记录项目之前创建的）。两个同名的项目用各自所在的文件夹区分（`app (work)`、`app (play)`）。在
-Open Artifact Desktop 里，作品库在每个标题下写出项目，筛选菜单多了**项目**子菜单，搜索能按项目路径找，鼠标停在
+Open Artifacts Desktop 里，作品库在每个标题下写出项目，筛选菜单多了**项目**子菜单，搜索能按项目路径找，鼠标停在
 侧边栏的某一行上也会显示项目。
 
 ### 怎么选
 
 | 你想要 | 做法 |
 | --- | --- |
-| 某一个作品放到别处 | 告诉 agent：“放到项目里”或“放到我的 Open Artifact 文件夹”。它会传 `location: "workspace"` 或 `location: "home"`。给出确切路径时，它传 `folder`。放着设置和密钥的 `~/.agents/open-artifact/`（或 `$OPEN_ARTIFACT_HOME`）里面的文件夹，或者包含它的文件夹，会被拒绝（`invalid_argument`）。 |
-| 全部放进 Open Artifact 文件夹 | `open-artifact config set artifactsLocation home`，并且[让你的应用能写那里](#让你的应用能写-open-artifact-文件夹)。 |
-| 全部放在工作区，Git 能看到 | `open-artifact config set artifactsLocation workspace` |
-| 某个项目不一样，只对你自己 | 在项目里：`open-artifact config set artifactsLocation home --local` |
-| 某个项目对所有人都一样 | 在项目里：`open-artifact config set artifactsLocation workspace --project`，然后提交 `.agents/open-artifact/settings.json` |
-| 恢复默认 | `open-artifact config unset artifactsLocation`（上面两种分别加 `--local` 或 `--project`） |
+| 某一个作品放到别处 | 告诉 agent：“放到项目里”或“放到我的 Open Artifacts 文件夹”。它会传 `location: "workspace"` 或 `location: "home"`。给出确切路径时，它传 `folder`。放着设置和密钥的 `~/.agents/open-artifacts/`（或 `$OPEN_ARTIFACTS_HOME`）里面的文件夹，或者包含它的文件夹，会被拒绝（`invalid_argument`）。 |
+| 全部放进 Open Artifacts 文件夹 | `open-artifacts config set artifactsLocation home`，并且[让你的应用能写那里](#让你的应用能写-open-artifacts-文件夹)。 |
+| 全部放在工作区，Git 能看到 | `open-artifacts config set artifactsLocation workspace` |
+| 某个项目不一样，只对你自己 | 在项目里：`open-artifacts config set artifactsLocation home --local` |
+| 某个项目对所有人都一样 | 在项目里：`open-artifacts config set artifactsLocation workspace --project`，然后提交 `.agents/open-artifacts/settings.json` |
+| 恢复默认 | `open-artifacts config unset artifactsLocation`（上面两种分别加 `--local` 或 `--project`） |
 
 已有的东西都不会动：设置只决定**下一个**作品放哪，之前做的作品留在原处，也仍然在它所属项目的列表里。
 
-## 让你的应用能写 Open Artifact 文件夹
+## 让你的应用能写 Open Artifacts 文件夹
 
 agent 用自己的文件工具写作品的文件。多数 agent 应用只让这些工具写工作文件夹，所以它们的默认值是 `workspace`。
-要在这类应用里用 `home`，把 Open Artifact 文件夹加进它可以写的文件夹：
+要在这类应用里用 `home`，把 Open Artifacts 文件夹加进它可以写的文件夹：
 
 | 应用 | 设置 | 实测 |
 | --- | --- | --- |
-| Claude Code | `claude --add-dir ~/OpenArtifact`，或在它的设置里写 `"permissions": {"additionalDirectories": ["/Users/you/OpenArtifact"]}` | 2.1.318：加了之后，`acceptEdits` 模式不用确认就能写。`auto` 模式什么都不用加。 |
-| Codex | `codex --add-dir ~/OpenArtifact`，或在 `config.toml` 里写 `sandbox_workspace_write.writable_roots = ["/Users/you/OpenArtifact"]` | 0.171.0-alpha：不加的话，`workspace-write` 拒绝写入。 |
-| GitHub Copilot CLI | `copilot --add-dir ~/OpenArtifact` | 1.0.114：不加的话，写入要等你批准。 |
+| Claude Code | `claude --add-dir ~/OpenArtifacts`，或在它的设置里写 `"permissions": {"additionalDirectories": ["/Users/you/OpenArtifacts"]}` | 2.1.318：加了之后，`acceptEdits` 模式不用确认就能写。`auto` 模式什么都不用加。 |
+| Codex | `codex --add-dir ~/OpenArtifacts`，或在 `config.toml` 里写 `sandbox_workspace_write.writable_roots = ["/Users/you/OpenArtifacts"]` | 0.171.0-alpha：不加的话，`workspace-write` 拒绝写入。 |
+| GitHub Copilot CLI | `copilot --add-dir ~/OpenArtifacts` | 1.0.114：不加的话，写入要等你批准。 |
 | Cursor CLI | 没找到：`--add-dir` 不起作用。`--force` 放开所有写入。 | 2026.11.13 |
 | Pi | 不用设置。 | 1.6.1 |
 
 以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、DeepSeek Harness、OMP、各应用交互界面里的
-确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。Open Artifact 不会替你改别的应用的权限设置。
+确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。Open Artifacts 不会替你改别的应用的权限设置。
 
 作品的文件夹在 agent 的工作文件夹之外时，新建的结果里会说明。写不进去的 agent 仍然可以填内容：
 `Artifact {action: "publish", url, files: {...}}` 让 daemon 代写这些文件。
@@ -94,23 +94,24 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 
 ### 你的文件
 
-`~/.agents/open-artifact/settings.json`（设置了 `$OPEN_ARTIFACT_HOME` 时是 `$OPEN_ARTIFACT_HOME/settings.json`）保存你在
+`~/.agents/open-artifacts/settings.json`（设置了 `$OPEN_ARTIFACTS_HOME` 时是 `$OPEN_ARTIFACTS_HOME/settings.json`）保存你在
 这台电脑上对所有应用和项目的设置。里面只有你改过的内容。和作品位置有关的键：
 
 | 键 | 默认 | 含义 |
 | --- | --- | --- |
 | `artifactsLocation` | 不设 | `home` 或 `workspace`。不设：用应用的默认值，见上表。 |
-| `artifactsDir` | `artifacts` | 工作区下那个文件夹的名字；主页上做的作品在 Open Artifact 文件夹下也用它。 |
-| `homeWorkspace` | `~/OpenArtifact` | 你的 Open Artifact 文件夹。文件里没设时，`OPEN_ARTIFACT_HOME_WORKSPACE` 可以指定它；Desktop 的开发或测试运行会把它设为 `<home>-workspace`。 |
+| `artifactsDir` | `artifacts` | 工作区下那个文件夹的名字；主页上做的作品在 Open Artifacts 文件夹下也用它。 |
+| `homeWorkspace` | `~/OpenArtifacts` | 你的 Open Artifacts 文件夹。文件里没设时，`OPEN_ARTIFACTS_HOME_WORKSPACE` 可以指定它；Desktop 的开发或测试运行会把它设为 `<home>-workspace`。不设、没有 `~/OpenArtifacts` 而有 `~/OpenArtifact`（0.23 之前的名字）时，用后者。 |
 | `projects` | 不设 | 你对单个项目的设置，按项目文件夹：`{"~/code/shop": {"artifactsLocation": "home"}}`。由 `config set --local` 写入。这里的 `artifactsDir` 相对于项目的文件夹。 |
 
 其余的键（类型、信任的项目、站点、端口、运行时）各有自己的命令，见[自己做作品类型](custom-types.zh-CN.md)、
-[连接你的电脑和 Agent](connecting-agents.zh-CN.md) 和[运行时与更新](integrating/runtime.zh-CN.md)。安装预设
+[连接你的电脑和 Agent](connecting-agents.zh-CN.md) 和[运行时与更新](integrating/runtime.zh-CN.md)；`share`（分享服务，以及是否允许分享到网上）见
+[把作品分享到网上](sharing.zh-CN.md#设置)。安装预设
 （`preset.json`）是另一回事：它在安装时给电脑指定站点，不设置这一页里的任何东西。
 
 ### 项目的文件
 
-`<项目>/.agents/open-artifact/settings.json`，和项目的类型（`.agents/artifact-types/`）在一起。把它提交进仓库，在这个
+`<项目>/.agents/open-artifacts/settings.json`，和项目的类型（`.agents/artifact-types/`）在一起。把它提交进仓库，在这个
 仓库里工作的每个人得到同样的结果。它可以设两个键：
 
 | 键 | 含义 |
@@ -122,10 +123,13 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 { "artifactsLocation": "workspace", "artifactsDir": "docs/artifacts" }
 ```
 
-这个文件里其他的键一律忽略。仓库可能是任何人写的：它不能让自己被信任，不能挪走你的 Open Artifact 文件夹，不能
-添加站点，也不能打开发布。`open-artifact config list` 会列出被忽略的键。
+这个文件里其他的键一律忽略。仓库可能是任何人写的：它不能让自己被信任，不能挪走你的 Open Artifacts 文件夹，不能
+添加站点，也不能打开发布。`open-artifacts config list` 会列出被忽略的键。
 
-Open Artifact 从会话的文件夹往上找这个文件，找到 Git 检出目录的顶层为止，用最近的那一份。它不会找到检出目录
+0.23 之前设好的仓库，这个文件在 `.agents/open-artifact/settings.json`：旁边没有 `.agents/open-artifacts/settings.json`
+时读它，`config set --project` 也写进它，你仓库里的东西一概不挪（见 [0.23 之前的名字](#023-之前的名字)）。
+
+Open Artifacts 从会话的文件夹往上找这个文件，找到 Git 检出目录的顶层为止，用最近的那一份。它不会找到检出目录
 之外；周围没有检出目录时，只看会话自己的文件夹；它也绝不会把你自己的设置文件当成项目的。（项目的**类型**仍然
 只在会话的文件夹里找，见[自定义类型](custom-types.zh-CN.md)。）
 
@@ -134,32 +138,48 @@ Open Artifact 从会话的文件夹往上找这个文件，找到 Git 检出目�
 从高到低：
 
 1. 调用：`folder`（确切路径），其次 `location`。
-2. 受限的 daemon（`OPEN_ARTIFACT_WORKSPACE_FOLDERS_ONLY=1`）：工作区。
+2. 受限的 daemon（`OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1`）：工作区。
 3. 你对这个项目的设置（`projects`，`config set --local`）。
 4. 项目的文件。
 5. 你的 `artifactsLocation`。
 6. 应用的默认值（它的 harness profile 里的 `policy.artifacts`）。
 7. `home`。
 
-## `open-artifact config`
+## `open-artifacts config`
 
 ```bash
-open-artifact config                          # 这里实际生效的设置（JSON）：每个值，以及是谁设的
-open-artifact config get artifactsLocation    # 一个值
-open-artifact config set artifactsLocation home             # 写进你的 settings.json
-open-artifact config set artifactsLocation home --local     # 只对你、只对这个项目
-open-artifact config set artifactsDir docs/artifacts --project   # 写进这个项目的设置文件
-open-artifact config unset artifactsLocation [--local | --project]
+open-artifacts config                          # 这里实际生效的设置（JSON）：每个值，以及是谁设的
+open-artifacts config get artifactsLocation    # 一个值
+open-artifacts config set artifactsLocation home             # 写进你的 settings.json
+open-artifacts config set artifactsLocation home --local     # 只对你、只对这个项目
+open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个项目的设置文件
+open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`。`--project` 和 `--local` 只接受前两个。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`share.endpoint`、`share.enabled`。`--project` 和 `--local` 只接受前两个。`share.*` 两个键见[把作品分享到网上](sharing.zh-CN.md#设置)。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
   `harness`（应用的默认值）或 `default`。`project.ignored` 列出项目文件里没被采用的键。
-- `set` 和 `unset` 经过 daemon，所以改动立刻生效。手动改了文件之后，重启它：`open-artifact daemon restart`。
+- `set` 和 `unset` 经过 daemon，所以改动立刻生效。手动改了文件之后，重启它：`open-artifacts daemon restart`。
 - **只有你能改设置。**在 agent 的会话里，`config set` 和 `config unset` 会被拒绝，和信任项目、发布一样；`list` 和
   `get` 在哪都能用。`--project` 在文件里什么都不剩时会把文件删掉。
+
+## 0.23 之前的名字
+
+0.23 之前 Open Artifacts 叫 Open Artifact，文件夹和环境变量也用这个名字。它们照样能用：已有的安装、旧版的应用和
+插件、你自己的文件都和原来一样。新建的东西只用新名字。
+
+| 0.23 之前 | 现在 | 怎么处理 |
+| --- | --- | --- |
+| 主目录 `~/.agents/open-artifact` | `~/.agents/open-artifacts` | 0.23 及以后的程序（daemon、命令行、Desktop、应用的适配器）第一次启动时，把它挪到新位置，并在旧位置留一个链接（Windows 上是 junction），旧版本照样找得到你的作品库。挪不动时（Windows 上旧版本的程序还开着里面的文件），这次用旧目录，下次启动再试。两个目录都在时，用旧的，什么都不挪：`open-artifacts doctor` 会警告，并说明怎么只留一个。用 `OPEN_ARTIFACTS_HOME` 或 `--home` 指定的主目录原样使用，除非指的正是这两个位置之一。 |
+| Open Artifacts 文件夹 `~/OpenArtifact` | `~/OpenArtifacts` | 你的设置没指定 `homeWorkspace`、没有 `~/OpenArtifacts` 而有 `~/OpenArtifact` 时用它。不挪。 |
+| 项目的 `.agents/open-artifact/settings.json` | `.agents/open-artifacts/settings.json` | 没有新文件时读它；`config set --project` 写进它。等仓库里的每个人都用上 0.23 或更新的版本，再自己把文件夹改名。 |
+| Open Artifacts 文件夹下项目文件夹里的 `.open-artifact-project.json` | `.open-artifacts-project.json` | 仍然表明这个文件夹属于哪个项目。新建的文件夹用新名字。 |
+| 环境变量 `OPEN_ARTIFACT_*`（`OPEN_ARTIFACT_HOME`、`OPEN_ARTIFACT_PORT` 等） | `OPEN_ARTIFACTS_*` | 新名字没设时，旧名字当新名字用。Open Artifacts 启动的程序（daemon、类型服务、运行时的命令行）两套名字都拿到。 |
+| 机器策略文件 `/Library/Application Support/Open Artifact/policy.json`、`/etc/open-artifact/policy.json`、`%ProgramData%\Open Artifact\policy.json` | `Open Artifacts`、`open-artifacts` | 新文件不在时读它（[运行时与更新](integrating/runtime.zh-CN.md)）。 |
+| 自托管站点的数据 `~/.open-artifact-host` | `~/.open-artifacts-host` | 没设 `OA_DATA_DIR`、只有旧目录时用它（[自托管](hosting.zh-CN.md)）。 |
+| Motion 配音用的包 `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/tts` | 原地使用；新装的放到新目录。 |
 
 ## 模型、允许和连接器
 
@@ -168,12 +188,12 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 **Agent 应用**（见 [plugins](../plugins/README.md)）。页面还可以调用你的连接器的工具（`use("mcp")`）。这些都不会放进
 作品文件夹，所以导出或复制作品时一样也带不走。
 
-| 文件（在 `~/.agents/open-artifact/` 里，或 `$OPEN_ARTIFACT_HOME`） | 存的是 | 在哪里改 |
+| 文件（在 `~/.agents/open-artifacts/` 里，或 `$OPEN_ARTIFACTS_HOME`） | 存的是 | 在哪里改 |
 | --- | --- | --- |
-| `models.json`（`$OPEN_ARTIFACT_MODELS` 可指定别的路径） | 你的密钥来源（含各自的推理强度）、默认来源、限额，以及你为每个 Agent 应用的命令行选的模型和推理强度（`harness`）。写入时权限是 `0600`；密钥可以写成 `${ENV_VAR}`，从环境变量里读。没有哪个接口会返回密钥：列表里只显示最后四个字符。 | 首页的**设置 → 模型**；授权对话框里的**添加模型来源…** |
+| `models.json`（`$OPEN_ARTIFACTS_MODELS` 可指定别的路径） | 你的密钥来源（含各自的推理强度）、默认来源、限额，以及你为每个 Agent 应用的命令行选的模型和推理强度（`harness`）。写入时权限是 `0600`；密钥可以写成 `${ENV_VAR}`，从环境变量里读。没有哪个接口会返回密钥：列表里只显示最后四个字符。 | 首页的**设置 → 模型**；授权对话框里的**添加模型来源…** |
 | `grants.json` | 你允许过什么：一个作品、某个类型的所有作品，或所有作品（**以后都允许**）；用**这个页面不允许**拒绝的页面；以及每个作品的连接器许可。作品删除后，它的条目一起删掉。 | 页面第一次调用时弹出的对话框；页面的 **AI 模型**面板；**设置 → 模型 → 允许** |
 | `usage/models.jsonl` | 每次模型调用一行：时间、哪个作品、来源、模型、token（精确、估算或未报告）、耗时、结果。从不记提示词和回答，也从不记密钥。你拒绝的调用也会记下，显示为「未允许」，不计入任何合计；同一个作品在同一分钟里同一错误码的拒绝合成一行，带一个次数（面板里显示 ×N）。超过 400 天的记录合成每个作品一条合计；超过 50,000 行时，最早的几天合成每天一条合计。文件不会越来越大，合计也不变。 | 不用改：只是记录 |
-| `connectors.json`（`$OPEN_ARTIFACT_CONNECTORS` 可指定别的路径） | 你的连接器：页面和 Data 看板可以调用的 MCP 服务器。 | 手动编辑（[Data](types/data.zh-CN.md)） |
+| `connectors.json`（`$OPEN_ARTIFACTS_CONNECTORS` 可指定别的路径） | 你的连接器：页面和 Data 看板可以调用的 MCP 服务器。 | 手动编辑（[Data](types/data.zh-CN.md)） |
 | `connector-usage.json` | 每个作品对每个连接器、每个工具的调用：次数、失败次数、最后一次调用。从不记参数和结果。 | 不用改：只是记录 |
 
 `models.json` 里的限额，都在**设置 → 模型 → 限额**里：
@@ -199,7 +219,7 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 
 允许和撤销：
 
-- 页面第一次调用时，Open Artifact 窗口里会弹出对话框：选一个来源，再选**允许这个页面**、**所有「<类型>」作品都允许**
+- 页面第一次调用时，Open Artifacts 窗口里会弹出对话框：选一个来源，再选**允许这个页面**、**所有「<类型>」作品都允许**
   或**以后都允许，不再问**。**不允许**就拒绝。因类型或**以后都允许**而放行的页面不弹对话框，窗口会在顶栏下方提示，并带
   **管理**和**这个页面不允许**两个按钮。
 - 窗口里的 **AI** 标记打开页面的 **AI 模型**面板（页面用到连接器后叫 **AI 模型和连接器**）：来源，今天、本月和累计的
@@ -215,38 +235,41 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
   （消息里会请你填最终地址）；接口拒绝密钥时用固定的说明，任何消息都不带密钥或它的一段。
 - agent 没法替你允许任何东西：改来源、限额和许可的接口会拒绝来自 agent 会话内部的请求，agent 也不会替你编辑这些文件。
 
-`open-artifact doctor --harness <名字>` 有一项 `harness-generate` 检查（**Model source**）：这个应用现在能不能替页面
+`open-artifacts doctor --harness <名字>` 有一项 `harness-generate` 检查（**Model source**）：这个应用现在能不能替页面
 回答模型调用，走哪条路（它的适配器、它的 MCP 客户端，还是它的命令行）。它从不调用模型。
 
-**在站点上**（自托管的 Open Artifact），页面的模型调用同样用你自己的密钥，但密钥存在你的浏览器里、只属于你在这个站点
+**在站点上**（自托管的 Open Artifacts），页面的模型调用同样用你自己的密钥，但密钥存在你的浏览器里、只属于你在这个站点
 上的账户，由浏览器直接调用接口，从不经过站点的服务器（接口必须允许来自这个站点的调用，即 CORS）。选**只在这个标签页用，
 不保存**，密钥就只留在这个标签页的内存里。你的许可和用量也存在浏览器里，退出登录会先忘掉这个账户的密钥。只有在这个站点上你自己拥有的作品里，才能按类型或对所有作品允许。站点的运营者可以
 关掉这项功能，或限定可用的接口（[自托管](hosting.zh-CN.md)）。站点上的页面用不了连接器。
 
-## 检查：`open-artifact doctor`
+## 检查：`open-artifacts doctor`
 
 ```bash
-open-artifact doctor --harness claude-code      # 在项目里运行；--workspace <dir> 指定另一个文件夹
+open-artifacts doctor --harness claude-code      # 在项目里运行；--workspace <dir> 指定另一个文件夹
 ```
 
 它的检查里有四项和这一页有关：
 
 | 检查 | 说明 |
 | --- | --- |
-| `home-workspace` | 你的 Open Artifact 文件夹，以及它能不能写（还没建出来不算问题）。不能写时失败。 |
-| `artifacts-location` | 这个应用在这个文件夹里的会话把新作品放在哪，是谁选的。位置是你的 Open Artifact 文件夹、而这个应用只让 agent 写工作文件夹时（Claude Code、Codex、Copilot CLI、Cursor），给出警告和要加的设置。对 Claude Code 和 Codex，doctor 会读应用自己的设置（`~/.claude/settings.json` 和项目里的 `.claude/settings*.json`；`~/.codex/config.toml`），里面已经放行这个文件夹就报 ok；命令行上给的 `--add-dir` 它看不到。 |
+| `home-workspace` | 你的 Open Artifacts 文件夹，以及它能不能写（还没建出来不算问题）。不能写时失败。 |
+| `artifacts-location` | 这个应用在这个文件夹里的会话把新作品放在哪，是谁选的。位置是你的 Open Artifacts 文件夹、而这个应用只让 agent 写工作文件夹时（Claude Code、Codex、Copilot CLI、Cursor），给出警告和要加的设置。对 Claude Code 和 Codex，doctor 会读应用自己的设置（`~/.claude/settings.json` 和项目里的 `.claude/settings*.json`；`~/.codex/config.toml`），里面已经放行这个文件夹就报 ok；命令行上给的 `--add-dir` 它看不到。 |
 | `project-settings` | 项目的设置文件和它设了什么；有没被采用的键，或者文件不是 JSON 对象时给出警告；还有你对这个项目自己的设置。 |
 | `settings-projects` | 你的设置里 `projects` 的条目，文件夹已经不在了，或者不是用绝对路径命名的，给出警告。 |
+
+它的 `home` 检查会说 0.23 之前的主目录是不是已经挪过来；旧目录还在用（两个目录都在，或者挪不动）时给出警告和
+处理办法。
 
 doctor 只读取：它不改你的设置，也不改别的应用的设置。
 
 ## 给 agent
 
 - 不要自己编文件夹。不传 `folder`：daemon 来选，并按标题起名。
-- 人要求放在项目里（“放仓库里”“和代码一起提交”）：`location: "workspace"`。要放进他们的 Open Artifact 文件夹：
+- 人要求放在项目里（“放仓库里”“和代码一起提交”）：`location: "workspace"`。要放进他们的 Open Artifacts 文件夹：
   `location: "home"`。给了确切路径：`folder`。工作区受限的应用会拒绝 `location: "home"`（`not_granted`）。
 - 新建结果里的 `root` 就是写文件的地方。它在你的工作文件夹之外时，结果的 `notes` 会说明：告诉人文件夹在哪；如果
   你的应用不让你往那里写，用 `Artifact {action: "publish", url, files}` 发送文件。
-- 不要自己运行 `open-artifact config set`，也不要为了改作品位置去编辑任何一份设置文件。把命令告诉人。
+- 不要自己运行 `open-artifacts config set`，也不要为了改作品位置去编辑任何一份设置文件。把命令告诉人。
 - 不要编辑 `models.json`、`grants.json` 或 `connectors.json`，也不要替人允许页面使用模型或连接器。你写的页面用到模型
   或连接器时，要能处理 `not_granted` 这个结果：告诉人去哪里允许（对话框，或页面的 **AI 模型**面板）。

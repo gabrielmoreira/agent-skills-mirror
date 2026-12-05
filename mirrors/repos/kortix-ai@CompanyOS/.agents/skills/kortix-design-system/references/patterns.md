@@ -147,9 +147,9 @@ silent:* the table. Rendered at `/design-system#states-action`.
 
 | State | What changes | Code |
 | --- | --- | --- |
-| Idle | nothing | `<Button size="sm" variant="secondary"><PlusIcon className="size-3.5 shrink-0" />Save</Button>` |
-| Pending | the glyph becomes `Loading`, the control is disabled and `aria-busy` | `{pending ? <Loading className="size-3.5 shrink-0" /> : <PlusIcon … />}` |
-| Done | the glyph becomes a check in place; one `successToast('Saved')` | `<CheckIcon className="text-kortix-green size-3.5 shrink-0" />` |
+| Idle | nothing | `<Button size="sm" variant="secondary"><PlusIcon />Save</Button>` (the Button sizes the glyph) |
+| Pending | the glyph becomes `Loading`, the control is disabled and `aria-busy` | `{pending ? <Loading /> : <PlusIcon />}` |
+| Done | the glyph becomes a check in place; one `successToast('Saved')` | `<SolidCheckIcon className="text-kortix-green" />` |
 | Disabled | `disabled:opacity-50`, pointer events off | `disabled` |
 
 Success is a toast or an in-place glyph swap. It is never an inline "Saved"

@@ -12,7 +12,7 @@
 - **Living brand book**: Author `project/README.md` plus up to 24 extra Markdown guideline sections, topped by a live visual cover (`components/Cover/preview.html`).
 - **Live component previews & API props**: Showcase real components via `components/<Comp>/preview.html` alongside usage guidelines (`README.md`) and TypeScript prop tables (`<Comp>.d.ts`), loaded from a local component bundle (`components/bundle.js` + `bundle.css`).
 - **Organized brand asset library**: Group logos, icons, illustrations, videos, and PDFs under `project/assets/<Group>/` with configurable tile sizes (`xl` to `xs`).
-- **Auto-generated outputs**: Every save (or `open-artifact generate`) automatically regenerates `tokens.css`, `manifest.json`, `api/` cards, and the README usage block from `tokens.json`—keeping one source of truth.
+- **Auto-generated outputs**: Every save (or `open-artifacts generate`) automatically regenerates `tokens.css`, `manifest.json`, `api/` cards, and the README usage block from `tokens.json`—keeping one source of truth.
 - **Built from real sources**: Extract exact tokens, fonts, and exported components directly from an existing code repository, design tool export, or brand folder—or start lean from scratch.
 - **Cross-artifact reuse**: Other artifacts (`design`, `slides`, `data`, `motion`) install a Design System so their color/type menus, fonts, and components stay synced with your brand.
 
@@ -20,8 +20,8 @@
 
 ### Create a design system
 ```text
-/open-artifact design-system extract our brand tokens, fonts and React components from ./src
-/open-artifact design-system create a brand book for Acme from these logo files and guidelines
+/open-artifacts design-system extract our brand tokens, fonts and React components from ./src
+/open-artifacts design-system create a brand book for Acme from these logo files and guidelines
 ```
 
 Without an agent: **New** on the home page starts a Design System blank and opens it. On its welcome page, **Start by
@@ -35,11 +35,11 @@ hand** goes to its sections, where you add colors, type, spacing and assets your
 
 ## How to use (for agents)
 
-- **Type ID**: `design-system` (`type_url: "open-artifact://type/design-system"`)
+- **Type ID**: `design-system` (`type_url: "open-artifacts://type/design-system"`)
 - **Storage model**: Project files under `<root>/project/`:
   - `project/design-system.json` — index (`v: 3`, `layout: "files"`, `createdOnFiles`, `title`, `namespace`, `libraries`, `groups`, `assetGroups`, `lastChange`). **Always write this file LAST.**
   - `project/tokens.json` — structured list-based tokens (`{"tokens": [{"name","value","usage"}]}` per family; `type` uses `fonts`, `families`, `groups`). *Note: Convert W3C DTCG map-shaped JSON to list shape before writing.*
-  - `project/README.md` (+ optional `*.md` sections) — brand book; never edit inside the `<!-- open-artifact:usage -->` block.
+  - `project/README.md` (+ optional `*.md` sections) — brand book; never edit inside the `<!-- open-artifacts:usage -->` block.
   - `project/components/<Comp>/` — `preview.html`, `README.md`, `<Comp>.d.ts`, plus `components/bundle.js`, `bundle.css`, `index.d.ts`, `lib/*.js`, and `components/Cover/preview.html`.
   - `project/assets/<Group>/<file>` & `project/fonts/<file>` — prefer real files over uploads so they copy cleanly when installed into other artifacts.
   - **Generated (never hand-write)**: `tokens.css`, `manifest.json`, `api/*`.
@@ -48,10 +48,10 @@ hand** goes to its sections, where you add colors, type, spacing and assets your
 
 | Task | Under daemon (MCP tools) | Standalone CLI (`artifact-types/design-system/scripts/cli.mjs`) |
 | --- | --- | --- |
-| Create | `Artifact {action: "publish", type_url: "open-artifact://type/design-system", title, open: "after_first_write"}` | `open-artifact open <root> --type design-system --title "<name>" --json` |
-| Generate derived files | `Artifact {action: "call", url, name: "generate"}` | `open-artifact generate <root>` |
-| Upload media to group | `Artifact {action: "call", url, name: "upload", args: {file, group}}` | `open-artifact upload <root> <file> --group <Group>` |
-| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
+| Create | `Artifact {action: "publish", type_url: "open-artifacts://type/design-system", title, open: "after_first_write"}` | `open-artifacts open <root> --type design-system --title "<name>" --json` |
+| Generate derived files | `Artifact {action: "call", url, name: "generate"}` | `open-artifacts generate <root>` |
+| Upload media to group | `Artifact {action: "call", url, name: "upload", args: {file, group}}` | `open-artifacts upload <root> <file> --group <Group>` |
+| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 
 ### Key rules for agents
 1. Write `project/design-system.json` **once, last** after reading it fresh—so you never clobber edits or media a user added in the page. Update `lastChange`.

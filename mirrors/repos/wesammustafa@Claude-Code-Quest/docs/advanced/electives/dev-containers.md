@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Elective · about 20 minutes, plus run time · Needs: [Put bounds on autonomous runs](../07-bounded-runs.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. Learn this level in the course's [Advanced level](../../../courses/real-world/docs/advanced/README.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this Elective you can run Claude Code inside a dev container, keep your sign-in across a rebuild, and let it work unattended behind a firewall.

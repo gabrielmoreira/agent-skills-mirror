@@ -1,6 +1,6 @@
 ---
 name: write-session-handoff
-description: "Use when asked for a handoff, to hand this off, start a new session, compact the conversation, continue tomorrow, pick this up later, or when context is full. Writes one handoff file outside the repo that separates proven checks from stale ones, links existing specs instead of copying them, and redacts secrets so a fresh agent can resume safely. Not for proving the work is done right now (verify-work-done)."
+description: "Use when asked for a handoff or a resume note, to hand this off, to leave notes for whoever takes over (a teammate or another agent), start a new session, compact the conversation, continue tomorrow, pick this up later, or when context is full. Writes one handoff file outside the repo that separates proven checks from stale ones, links existing specs instead of copying them, and redacts secrets so a fresh agent can resume safely. Not for proving the work is done right now (verify-work-done)."
 license: MIT (see LICENSE)
 ---
 

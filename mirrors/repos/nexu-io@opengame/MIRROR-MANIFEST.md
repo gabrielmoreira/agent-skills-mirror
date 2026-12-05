@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nexu-io/opengame` — 26 default patterns, 31 followed patterns, 1002 file(s) materialized.
+Mirror of `nexu-io/opengame` — 26 default patterns, 31 followed patterns, 1003 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nexu-io/opengame` — 26 default patterns, 31 followed patterns, 1002
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 31 |
-| Files         | 1002 |
+| Files         | 1003 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -1054,43 +1054,44 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 963 | ✓ | [`template-library/product-promo/vendor/gsap-3.14.2/README.md`](template-library/product-promo/vendor/gsap-3.14.2/README.md) |
 | 964 | ✓ | [`templates/game-kits/characters/README.md`](templates/game-kits/characters/README.md) |
 | 965 | ✓ | [`templates/game-kits/coop-3d/design/verification.md`](templates/game-kits/coop-3d/design/verification.md) |
-| 966 | ✓ | [`templates/games/glyph-garden/DESIGN.md`](templates/games/glyph-garden/DESIGN.md) |
-| 967 | ✓ | [`templates/games/lighthouse-log/DESIGN.md`](templates/games/lighthouse-log/DESIGN.md) |
-| 968 | ✓ | [`templates/games/skyline-courier/DESIGN.md`](templates/games/skyline-courier/DESIGN.md) |
-| 969 | ✓ | [`templates/games/starlight-bastion/DESIGN.md`](templates/games/starlight-bastion/DESIGN.md) |
-| 970 | ✓ | [`templates/games/tidebreaker/DESIGN.md`](templates/games/tidebreaker/DESIGN.md) |
-| 971 | ✓ | [`tracking/README.md`](tracking/README.md) |
-| 972 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 973 | → | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md) |
-| 974 | → | [`docs/assets.md`](docs/assets.md) |
-| 975 | → | [`docs/brand-kits.md`](docs/brand-kits.md) |
-| 976 | → | [`docs/design-system.md`](docs/design-system.md) |
-| 977 | → | [`docs/i18n.md`](docs/i18n.md) |
-| 978 | → | [`docs/install.md`](docs/install.md) |
-| 979 | → | [`docs/mcp-phase1-tools.md`](docs/mcp-phase1-tools.md) |
-| 980 | → | [`docs/model-gateway.md`](docs/model-gateway.md) |
-| 981 | → | [`docs/opengame-architecture.md`](docs/opengame-architecture.md) |
-| 982 | → | [`docs/opengame-setup.md`](docs/opengame-setup.md) |
-| 983 | → | [`docs/product/architecture.md`](docs/product/architecture.md) |
-| 984 | → | [`docs/product/changes.md`](docs/product/changes.md) |
-| 985 | → | [`docs/README.md`](docs/README.md) |
-| 986 | → | [`docs/release-workflows.md`](docs/release-workflows.md) |
-| 987 | → | [`docs/repository-migration.md`](docs/repository-migration.md) |
-| 988 | → | [`docs/repository-storage.md`](docs/repository-storage.md) |
-| 989 | → | [`docs/routing.md`](docs/routing.md) |
-| 990 | → | [`docs/usage.md`](docs/usage.md) |
-| 991 | → | [`install.md`](install.md) |
-| 992 | → | [`library/ENTRY_TEMPLATE.md`](library/ENTRY_TEMPLATE.md) |
-| 993 | → | [`library/README.md`](library/README.md) |
-| 994 | → | [`library/README.zh-CN.md`](library/README.zh-CN.md) |
-| 995 | → | [`packages/design-system/brand/BRANDKIT.md`](packages/design-system/brand/BRANDKIT.md) |
-| 996 | → | [`packages/design-system/README.md`](packages/design-system/README.md) |
-| 997 | → | [`packages/open-design-ui/README.md`](packages/open-design-ui/README.md) |
-| 998 | → | [`README.ja.md`](README.ja.md) |
-| 999 | → | [`README.md`](README.md) |
-| 1000 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 1001 | → | [`studio/skill-cover-attribution.md`](studio/skill-cover-attribution.md) |
-| 1002 | → | [`templates/game-kits/vendor/NOTICE-GameFactory-3A.md`](templates/game-kits/vendor/NOTICE-GameFactory-3A.md) |
+| 966 | ✓ | [`templates/game-kits/props/README.md`](templates/game-kits/props/README.md) |
+| 967 | ✓ | [`templates/games/glyph-garden/DESIGN.md`](templates/games/glyph-garden/DESIGN.md) |
+| 968 | ✓ | [`templates/games/lighthouse-log/DESIGN.md`](templates/games/lighthouse-log/DESIGN.md) |
+| 969 | ✓ | [`templates/games/skyline-courier/DESIGN.md`](templates/games/skyline-courier/DESIGN.md) |
+| 970 | ✓ | [`templates/games/starlight-bastion/DESIGN.md`](templates/games/starlight-bastion/DESIGN.md) |
+| 971 | ✓ | [`templates/games/tidebreaker/DESIGN.md`](templates/games/tidebreaker/DESIGN.md) |
+| 972 | ✓ | [`tracking/README.md`](tracking/README.md) |
+| 973 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 974 | → | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md) |
+| 975 | → | [`docs/assets.md`](docs/assets.md) |
+| 976 | → | [`docs/brand-kits.md`](docs/brand-kits.md) |
+| 977 | → | [`docs/design-system.md`](docs/design-system.md) |
+| 978 | → | [`docs/i18n.md`](docs/i18n.md) |
+| 979 | → | [`docs/install.md`](docs/install.md) |
+| 980 | → | [`docs/mcp-phase1-tools.md`](docs/mcp-phase1-tools.md) |
+| 981 | → | [`docs/model-gateway.md`](docs/model-gateway.md) |
+| 982 | → | [`docs/opengame-architecture.md`](docs/opengame-architecture.md) |
+| 983 | → | [`docs/opengame-setup.md`](docs/opengame-setup.md) |
+| 984 | → | [`docs/product/architecture.md`](docs/product/architecture.md) |
+| 985 | → | [`docs/product/changes.md`](docs/product/changes.md) |
+| 986 | → | [`docs/README.md`](docs/README.md) |
+| 987 | → | [`docs/release-workflows.md`](docs/release-workflows.md) |
+| 988 | → | [`docs/repository-migration.md`](docs/repository-migration.md) |
+| 989 | → | [`docs/repository-storage.md`](docs/repository-storage.md) |
+| 990 | → | [`docs/routing.md`](docs/routing.md) |
+| 991 | → | [`docs/usage.md`](docs/usage.md) |
+| 992 | → | [`install.md`](install.md) |
+| 993 | → | [`library/ENTRY_TEMPLATE.md`](library/ENTRY_TEMPLATE.md) |
+| 994 | → | [`library/README.md`](library/README.md) |
+| 995 | → | [`library/README.zh-CN.md`](library/README.zh-CN.md) |
+| 996 | → | [`packages/design-system/brand/BRANDKIT.md`](packages/design-system/brand/BRANDKIT.md) |
+| 997 | → | [`packages/design-system/README.md`](packages/design-system/README.md) |
+| 998 | → | [`packages/open-design-ui/README.md`](packages/open-design-ui/README.md) |
+| 999 | → | [`README.ja.md`](README.ja.md) |
+| 1000 | → | [`README.md`](README.md) |
+| 1001 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 1002 | → | [`studio/skill-cover-attribution.md`](studio/skill-cover-attribution.md) |
+| 1003 | → | [`templates/game-kits/vendor/NOTICE-GameFactory-3A.md`](templates/game-kits/vendor/NOTICE-GameFactory-3A.md) |
 
 ---
 

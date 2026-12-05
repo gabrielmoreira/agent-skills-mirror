@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Lesson 3 of 7 · about 20 minutes, plus run time · Needs: [Choose an orchestration pattern](02-orchestration-patterns.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Goals and saved workflows](../../courses/real-world/docs/advanced/lab-goals-and-workflows.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can keep one session working until a check you can run passes, with `/goal`, and save an audit that fans out across many files, with each finding checked by a second agent, as a workflow command that takes its folder from `args`.

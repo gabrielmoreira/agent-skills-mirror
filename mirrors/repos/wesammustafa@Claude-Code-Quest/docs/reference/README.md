@@ -1,6 +1,6 @@
 # Reference
 
-<sub>Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Pages to look things up in. Each one adds a table or decision aid that the official docs don't have, and links the official pages for everything else.
 

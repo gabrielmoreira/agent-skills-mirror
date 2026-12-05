@@ -39,6 +39,25 @@ Agent 说明方向和需要注意的点；用户买好 VPS 并给出访问方式
 
 [S10 第七节：3x-ui、REALITY、Hysteria2、证书与订阅实战](../sources/S10-windows-deployment-sanitized.md#vps-protocols)保留了完整排障过程；客户端 UDP 和配置是否加载接着看[第八节](../sources/S10-windows-deployment-sanitized.md#verge-runtime)。这是历史版本组合的案例，先核对当前版本与实际客户端，不把“全系不兼容”等原作者判断当通则；安装、订阅和证书操作仍按原有授权执行。
 
+## 自建梯 + 独享静态住宅出口（Clash / Mihomo）
+
+想要「自建梯搭配家宽出口」又不想拼车，可以单独买一个独享的静态住宅 IP 当最终出口，例如合作伙伴 [ProxyLane](https://proxylane.dev/go/cg-docs)（原生住宅 ISP，一人独享，严格筛查 IP 和子网；优惠码 `GUARDIAN30` 静态 IP 7 折）。
+
+流量路径：本机 Clash → 你的自建梯（VPS）→ 静态住宅 IP → Claude。在 Clash Verge / FlClash（Mihomo 内核）里加一个节点，用 `dialer-proxy` 先连自建梯：
+
+```yaml
+proxies:
+  - name: 静态住宅出口
+    type: socks5
+    server: 你的静态 IP
+    port: 端口
+    username: 用户名
+    password: 密码
+    dialer-proxy: 你的自建梯节点名
+```
+
+然后把 Claude 相关规则指向「静态住宅出口」。导入后按[网络与解决方法](network-and-remedies.md)确认出口 IP 已经是这个静态 IP，并且 IPv6 已堵住。
+
 ## 自建梯怎么选 VPS
 
 已收录三类 VPS 推荐报告，见 [VPS 推荐报告索引](../sources/vps-recommendations/INDEX.md)：

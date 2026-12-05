@@ -234,7 +234,7 @@ day and sends one `*_usage_daily` event per workspace (and label) with counts:
 - Built-in reflector triggers (`memory-reflector`, `harness-reflector`) are
   left out; the workspace `computer` connector is left out of `added` and
   `installed`.
-- A Composio or Pipedream app id is named only when 3 or more accounts use
+- A Composio app id is named only when 3 or more accounts use
   it; else `app` is `other`. An MCP server is named by our MCP catalog entry
   for its URL, else `custom`. The slug, name and URL are never sent.
 - A trigger run is refused for credits or for the model when its error

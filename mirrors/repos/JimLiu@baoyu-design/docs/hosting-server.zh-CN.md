@@ -2,7 +2,7 @@
 
 [English](hosting-server.md)
 
-**做完以后**，你会在互联网上有一个 Open Artifact 站点，地址类似 `https://artifacts.example.com`，证书自动续期，有登录页，
+**做完以后**，你会在互联网上有一个 Open Artifacts 站点，地址类似 `https://artifacts.example.com`，证书自动续期，有登录页，
 需要的话还有每天的备份。你分享给谁，谁就能打开；你的 Agent 发布到这里。
 
 **开始之前**你需要：
@@ -77,7 +77,7 @@ dig +short anything.oa-content.example.net
 ### 2. 把代码放到服务器上，填写 `.env`
 
 ```bash
-git clone https://github.com/JimLiu/open-artifact.git && cd open-artifact/deploy/docker
+git clone https://github.com/openartifactsai/open-artifacts.git && cd open-artifacts/deploy/docker
 ```
 
 ```bash
@@ -135,7 +135,7 @@ OA_SIGNUP=invite
 docker compose up -d --build
 ```
 
-**预期：** 两个服务，`host` 和 `caddy`。`host` 健康之后 Caddy 才启动（健康检查每 30 秒访问一次 `/__open-artifact/health`）。
+**预期：** 两个服务，`host` 和 `caddy`。`host` 健康之后 Caddy 才启动（健康检查每 30 秒访问一次 `/__open-artifacts/health`）。
 
 **检查：**
 
@@ -146,12 +146,12 @@ docker compose ps
 显示 `host` 为 `healthy`，`caddy` 为 `running`。然后：
 
 ```bash
-curl -s https://artifacts.example.com/__open-artifact/health
+curl -s https://artifacts.example.com/__open-artifacts/health
 ```
 
-**预期：** `{"openArtifact":1,"version":"0.16.1"}`（这个应答是在不用 Docker 运行同一个程序时看到的）。
+**预期：** `{"openArtifacts":1,"version":"0.16.1"}`（这个应答是在不用 Docker 运行同一个程序时看到的）。
 
-**失败时：** `docker compose logs host` 里有 `open-artifact-host: OA_…` 一行，指出哪个设置不对；`docker compose logs caddy`
+**失败时：** `docker compose logs host` 里有 `open-artifacts-host: OA_…` 一行，指出哪个设置不对；`docker compose logs caddy`
 里是证书错误（DNS 还没指过来、80 端口没开，或者 ask 接口拒绝了某个名字）。Caddy 会一直重试，之后把 DNS 改好就行。
 
 未运行（没有 Docker）。
@@ -221,18 +221,18 @@ OA_AUTH=[{"kind":"owner-key"},{"kind":"github","clientId":"Iv1.abc","clientSecre
 
 ## 在 AWS 上用 CloudFormation
 
-**未运行**（没有用 AWS 账号；模板只做了离线检查）。`deploy/aws/open-artifact-host.yaml` 创建一台 EC2 实例（默认 Ubuntu
+**未运行**（没有用 AWS 账号；模板只做了离线检查）。`deploy/aws/open-artifacts-host.yaml` 创建一台 EC2 实例（默认 Ubuntu
 24.04、t3.medium），带一块挂在 `/srv` 的加密数据卷、一个弹性 IP、一个安全组（80，443 的 tcp 和 udp；22 端口只在设了
 `SshCidr` 时对它开放），以及一个用于 Session Manager 的角色。首次启动时它安装 Docker，按 `RepoRef` 克隆仓库，写好带新
 `OA_SIGNING_KEYS` 的 `.env`，运行 `docker compose up -d --build`，并设置每天的备份定时器（写到 `/srv/backups`，给了
 `BackupBucket` 的话也传到 S3）。
 
 ```bash
-aws cloudformation deploy --stack-name open-artifact --template-file deploy/aws/open-artifact-host.yaml --capabilities CAPABILITY_IAM --parameter-overrides AppHost=artifacts.example.com ContentDomain=oa-content.example.net AcmeEmail=you@example.com VpcId=vpc-0123456789abcdef0 SubnetId=subnet-0123456789abcdef0
+aws cloudformation deploy --stack-name open-artifacts --template-file deploy/aws/open-artifacts-host.yaml --capabilities CAPABILITY_IAM --parameter-overrides AppHost=artifacts.example.com ContentDomain=oa-content.example.net AcmeEmail=you@example.com VpcId=vpc-0123456789abcdef0 SubnetId=subnet-0123456789abcdef0
 ```
 
 然后按输出 `DnsRecords` 添加 DNS 记录，用输出 `Shell` 里的命令打开一个 shell，再用
-`sudo sh -c 'cd /srv/open-artifact/deploy/docker && docker compose exec host node packages/host/src/node/main.ts owner-key'`
+`sudo sh -c 'cd /srv/open-artifacts/deploy/docker && docker compose exec host node packages/host/src/node/main.ts owner-key'`
 拿到 owner 地址。子网必须是公有子网。如果要用存储桶，需要你自己先建好。费用包括实例、数据卷、弹性 IP 和数据传输。
 `deploy/aws/README.md`（英文）里有实例上的升级、恢复，以及为什么不用 Fargate。
 
@@ -252,7 +252,7 @@ Docker 时就是 `git pull && npm ci && npm run build`，再重启你的服务�
 ## 备份和恢复
 
 `deploy/backup.sh` 写出一个 `.tar.gz`，里面有目录库的精确副本（站点运行中生成）、`artifacts/` 目录，以及 `keys.json`（如果
-有）。设置项：`BACKUP_DIR`（默认 `/var/backups/open-artifact`）、`BACKUP_KEEP`（默认 7）、`BACKUP_S3`（一个
+有）。设置项：`BACKUP_DIR`（默认 `/var/backups/open-artifacts`）、`BACKUP_KEEP`（默认 7）、`BACKUP_S3`（一个
 `s3://bucket/prefix`，需要 `aws` 命令行）。
 
 ```bash
@@ -262,7 +262,7 @@ deploy/backup.sh
 用 Compose 时它通过 `docker compose exec` 读取 `host` 容器（未运行）。不用 Docker 时设置 `OA_DATA_DIR`，这种方式运行过：
 
 ```
-wrote /…/backups/open-artifact-20261122T094930Z.tar.gz (112640 bytes)
+wrote /…/backups/open-artifacts-20261122T094930Z.tar.gz (112640 bytes)
 ```
 
 用 Compose 恢复（未运行）：
@@ -272,7 +272,7 @@ docker compose down
 ```
 
 ```bash
-docker run --rm -v open-artifact_oa-data:/data -v /var/backups/open-artifact:/b alpine sh -c 'rm -rf /data/* /data/.backup-host.db; tar -xzf /b/open-artifact-20261122T094930Z.tar.gz -C /data && mv /data/.backup-host.db /data/host.db && chown -R 1000:1000 /data'
+docker run --rm -v open-artifact_oa-data:/data -v /var/backups/open-artifacts:/b alpine sh -c 'rm -rf /data/* /data/.backup-host.db; tar -xzf /b/open-artifacts-20261122T094930Z.tar.gz -C /data && mv /data/.backup-host.db /data/host.db && chown -R 1000:1000 /data'
 ```
 
 ```bash
@@ -361,11 +361,11 @@ curl -s -o /dev/null -w '%{http_code}\n' https://app.example.com/
 **预期：** `303`（跳到登录页）。发送两次的 cookie 被拒绝、它的会话被结束、副本被删除：
 
 ```bash
-curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' https://app.example.com/api/open-artifact.auth.me | grep -ci '^set-cookie'
+curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' https://app.example.com/api/open-artifacts.auth.me | grep -ci '^set-cookie'
 ```
 
 **预期：** `1`（`__Host-` cookie 只有一个地方要删），`docker compose logs host` 里有 `refused duplicate cookies
-(__Host-oa_session) on /api/open-artifact.auth.me`。
+(__Host-oa_session) on /api/open-artifacts.auth.me`。
 
 **如果失败：** `must be a different site … OA_CONTENT_SAME_SITE=true allows it`：`.env` 里没有这个设置，或者 `compose.yaml`
 比这个设置旧（新版会把 `OA_CONTENT_SAME_SITE` 传给站点）。`app.example.com` 上出现 421：`APP_HOST` 和你输入的名字对不上。
@@ -378,7 +378,7 @@ curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' 
 
 | 看到的现象 | 原因 |
 | --- | --- |
-| 站点停在 `open-artifact-host: OA_APP_ORIGIN: must use https …` | 公网名字用了 `http://` 源。 |
+| 站点停在 `open-artifacts-host: OA_APP_ORIGIN: must use https …` | 公网名字用了 `http://` 源。 |
 | `OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN …` | 内容域名是应用所在可注册域名的子域名。换一个域名，或者看[只有一个域名](#只有一个域名)。 |
 | `421 … is not this site's app host nor an artifact's` | 只有一个域名时：一个既不是 `APP_HOST`、也不属于作品的名字到了站点。 |
 | `OA_SIGNING_KEYS: is required: …` | `.env` 里没设。 |
@@ -386,7 +386,7 @@ curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' 
 | 作品页面打不开 | `dig +short anything.<内容域名>` 不是这台服务器；或者用按需证书时，`docker compose logs caddy` 显示 ask 接口拒绝了某个名字（作品不存在或在回收站里）。 |
 | 在你的代理后面实时编辑不工作 | 没有放行 WebSocket 升级。 |
 | 列表和 Link 的更新来得很慢 | 代理在缓冲 `text/event-stream`。 |
-| 永久删除一个作品后，发给 agent 的评论和请求再也收不到 | 0.18.0 及更早的站点会把删掉的作品用过的消息编号再发一次，落在电脑上的 Link 已经收到的位置之前。更新站点：在等的消息会在 Link 下次连上时发出，新消息一进队列就发出。还有没收到的，在那台电脑上运行 `open-artifact daemon restart`。 |
+| 永久删除一个作品后，发给 agent 的评论和请求再也收不到 | 0.18.0 及更早的站点会把删掉的作品用过的消息编号再发一次，落在电脑上的 Link 已经收到的位置之前。更新站点：在等的消息会在 Link 下次连上时发出，新消息一进队列就发出。还有没收到的，在那台电脑上运行 `open-artifacts daemon restart`。 |
 
 ## 限制
 

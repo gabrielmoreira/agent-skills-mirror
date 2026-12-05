@@ -5,7 +5,7 @@ Two agents, one rules file: plan first, smallest change, subagent roles, own the
 ## Steps
 
 1. Copy the AGENTS.md; the plugin command under it is for Claude Code users.
-2. Save it as AGENTS.md in your project, and add the line @AGENTS.md to any CLAUDE.md you have.
+2. Save it as AGENTS.md, or merge it into yours, and add the line @AGENTS.md to any CLAUDE.md.
 3. You get: Claude Code and Codex both plan first, make the smallest change, verify, and log every correction.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -93,7 +93,7 @@ This check is Copybook's, not part of the tip, and runs on the user's machine on
 
 ## Background
 
-Codex reads AGENTS.md natively. Recent versions of Claude Code read it too when there's no CLAUDE.md. Already have a CLAUDE.md? Add the line `@AGENTS.md` to it.
+Codex reads AGENTS.md natively. Recent versions of Claude Code read it too when there's no CLAUDE.md.
 
 Six sections:
 

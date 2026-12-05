@@ -48,6 +48,7 @@ Deze tabel is de gezaghebbende lijst van geïnstalleerde skills. `cli/scripts/ge
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
 | [`oma-translation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-translation/SKILL.md) | Translate or revise localized UI strings and prose while preserving meaning, terminology, placeholders, and structure. |
+| [`oma-unslop`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-unslop/SKILL.md) | Review or tighten copy for product screens, landing pages, and prose. Check page hierarchy, repetitive phrasing, and defensive copy against the audience and next action. |
 | [`oma-video`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-video/SKILL.md) | Create videos through the OMA video CLI, or analyze and edit existing clips with media tools. Use for frame extraction, visual analysis, silence cuts, dubbing assembly, sound effects, scripts, and composition; audio-only work uses oma-voice. |
 | [`oma-voice`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-voice/SKILL.md) | Generate or transcribe speech with Voicebox or VoiceStudio, or process existing audio locally. Use for narration, transcripts, timed speech, and loudness conversion; video editing uses oma-video. |
 <!-- oma:generated skill-catalog:end -->
@@ -235,7 +236,7 @@ Deze samenvattingen beschrijven het domein en de belangrijkste regels van elke s
 - shadcn/ui eerst, uitbreiden via cva; wijzig `components/ui/*` nooit rechtstreeks
 - Design tokens 1:1 mappen; hardcode nooit kleuren
 - Request-proxy: behoud een bestaande Next.js 16+-conventie met `proxy.ts`; controleer de geïnstalleerde versie en routering voordat je voorstelt om naar `middleware.ts` te hernoemen
-- Geen prop drilling voorbij 3 niveaus; gebruik de client-statebibliotheek van het project (Jotai-atoms of een Zustand-store)
+- Volg het volledige pad van de waarde over bestanden heen, van eigenaar tot lezer: 3 of meer componentgrenzen via tussenliggende componenten die de waarde alleen doorgeven is prop drilling. Kies de eerste toepasselijke strategie: (1) lees serverstate uit TanStack Query of URL-state uit nuqs direct waar deze wordt gebruikt; (2) gebruik Jotai-atoms of Zustand van het project alleen voor werkelijk gedeelde clientstate; (3) stel componenten samen met `children` of slots. Verplaats server-/URL-state niet naar een clientstore en vereis niet alle drie de strategieën.
 - Absolute imports met `@/` zijn verplicht
 - FCP-doel < 1s
 - Responsive breakpoints: 320px, 768px, 1024px, 1440px

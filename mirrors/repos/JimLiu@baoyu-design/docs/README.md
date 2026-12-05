@@ -1,4 +1,4 @@
-# Open Artifact documentation
+# Open Artifacts documentation
 
 [中文](README.zh-CN.md)
 
@@ -8,10 +8,11 @@ Guides written for both **people** (fast overview, concrete workflows, examples)
 
 | Guide | Read it when |
 | --- | --- |
-| [What is Open Artifact?](overview.md) | You want to understand what Open Artifact is, its core advantages, how the daemon/Shell/agent loop works, and how to get started. |
+| [What is Open Artifacts?](overview.md) | You want to understand what Open Artifacts is, its core advantages, how the daemon/Shell/agent loop works, and how to get started. |
 | [Artifact types overview](artifact-types.md) | You want to compare all 9 built-in artifact types, decide which type fits a task, or understand the storage models. |
-| [How agents use Open Artifact](agent-guide.md) | You are an AI agent (or setting up one) and need the exact MCP tools, CLI fallback, creation lifecycle, comment handling, and safety rules. |
-| [Settings, and where artifacts are kept](settings.md) | You want to know where a new artifact's folder goes (your Open Artifact folder or the project), choose it for everything, one project or one artifact, or read and set Open Artifact's settings (`open-artifact config`), including the model sources, permissions and usage files pages' model and connector calls use. |
+| [How agents use Open Artifacts](agent-guide.md) | You are an AI agent (or setting up one) and need the exact MCP tools, CLI fallback, creation lifecycle, comment handling, and safety rules. |
+| [Settings, and where artifacts are kept](settings.md) | You want to know where a new artifact's folder goes (your Open Artifacts folder or the project), choose it for everything, one project or one artifact, or read and set Open Artifacts' settings (`open-artifacts config`), including the model sources, permissions and usage files pages' model and connector calls use. |
+| [Sharing an artifact to the web](sharing.md) | You want a read-only link anyone can open for one artifact: sign in to the share service, share, update, stop (`open-artifacts account`, `open-artifacts share`). |
 | [Making your own artifact types](custom-types.md) | You want a kind of page you make again and again as a type of its own: make, check and try one, turn a page into a type, turn types off, trust a project's types. |
 
 ## Artifact type guides
@@ -45,14 +46,14 @@ Guides for putting artifacts on a **site** (a server that gives them a web addre
 
 Each hosting guide works for a person reading it and for an agent doing it on someone's behalf: the steps are numbered, each with the exact command, the output to expect, a check and what to do if it fails, and each guide starts with the questions an agent must ask rather than guess.
 
-## Integrating Open Artifact into an agent product
+## Integrating Open Artifacts into an agent product
 
 For engineers who ship an agent app (desktop, IDE extension, command-line agent, web app with a local helper) and want
 its agent to make artifacts, show their pages in the app, and get people's comments back:
 
 | Guide | Read it when |
 | --- | --- |
-| [Integrating Open Artifact](integrating.md) | Start here: the levels from a skill file to pages in your UI, with code from the examples and a checklist. |
+| [Integrating Open Artifacts](integrating.md) | Start here: the levels from a skill file to pages in your UI, with code from the examples and a checklist. |
 | [The agent tools](integrating/tools.md) | Callers, action kinds for approval prompts, what leaves the computer, session permissions, ownership. |
 | [Wake](integrating/wake.md) | Comments and page requests reaching the right session; owner versus collaborator. |
 | [Showing pages in your UI](integrating/embedding.md) | Frames and top-level views, allowed origins, the Shell's requests, thumbnails. |
@@ -63,6 +64,7 @@ its agent to make artifacts, show their pages in the app, and get people's comme
 | [Lending your app's connectors to pages](integrating/connectors.md) | Pages calling your app's MCP servers as `host:<name>`: `mcp.listTools` and `mcp.callTool` (feature `mcp.proxy`). |
 | [Security](integrating/security.md), [Testing](integrating/testing.md), [Known limits](integrating/limits.md) | Trust boundaries, the fake daemon and `doctor`, what does not work yet. |
 | [Harness API](spec/harness-api.md), [Embed](spec/embed.md), [Profile](spec/profile.md) references | Every method, message and field. |
+| [Sharing to the web: routes and service](spec/share-service.md) | The daemon's `webshare.*` routes and events a Shell drives, and the share service's API the daemon calls. |
 
 Runnable code: [examples/](../examples/README.md).
 

@@ -27,7 +27,7 @@ Read the single matching domain reference below (either the local file in `refer
 
 | User intent | Local reference | MCP workflow resource |
 | --- | --- | --- |
-| Build, remix, iterate, validate, playtest, or publish playable 2D/3D/9:16 browser games, or source/preview game sprites & 3D models | [game/start.md](references/game/start.md) | `opendesign://workflow/game/start` |
+| Build, remix, iterate, validate, playtest, share online (`cloud_web`), or publish playable 2D/3D/9:16 browser games, or source/preview game sprites & 3D models | [game/start.md](references/game/start.md) | `opendesign://workflow/game/start` |
 | Create, edit, annotate, version-restore, or export interactive HTML prototypes, 16:9 slide decks, documents, website clones, live dashboards, or WebGL2 scenes | [design/start.md](references/design/start.md) | `opendesign://workflow/design/start` |
 | Plan, create, locally edit, template-adapt, recreate, preview, lint, or export editable Hyperframes motion videos and templates | [motion/start.md](references/motion/start.md) | `opendesign://workflow/motion/start` (direct sub-routes: `director`, `production`, `template`, `recreate`, `video-to-template` `/start`) |
 | Discover or run atomic multimodal capabilities (`remove-background`, `relight`, `speech`, `music`, `sound-effects`, `3d-asset`, `asr-transcribe`) or standalone image/video/audio generation and billing quotes | [media/start.md](references/media/start.md) | `opendesign://workflow/media/start` |

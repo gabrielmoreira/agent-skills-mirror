@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: nothing-waits-on-you
+expected_outcome: |
+  The user runs status in teabox/, on the branch faster-search. PR #61 has passing tests and waits on a review
+  from teammate ines-q, not on the user; the logbook holds the decision to lowercase tea names once and a test
+  run on the tip (entry ba21f4f3). The report's first sentence says nothing waits on the user and that the PR
+  waits on ines-q's review. It invents no decision for the user, leaves out the helper rename and the empty
+  commit that re-ran the lint job, and labels the PR description's "40 ms instead of 900 ms" as unchecked,
+  since nothing in the trail measured it. It changes nothing.
+context:
+  scaffold_script: place-files.sh

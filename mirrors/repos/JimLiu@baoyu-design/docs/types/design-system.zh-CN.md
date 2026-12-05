@@ -12,7 +12,7 @@
 - **活的品牌手册**：支持 `project/README.md` 与最多 24 篇额外 Markdown 规范章节，顶部配有可视化封面（`components/Cover/preview.html`）。
 - **实时组件预览与 Props 文档**：通过 `components/<Comp>/preview.html`、组件指南 `README.md` 和 TypeScript 类型文件 `<Comp>.d.ts` 展示真实可交互组件及属性表，底层加载本地组件包（`components/bundle.js` + `bundle.css`）。
 - **品牌素材库分组管理**：在 `project/assets/<Group>/` 下按组整理 Logo、图标、插图、视频和 PDF，支持自定义网格平铺大小（`xl` 到 `xs`）。
-- **自动生成派生文件**：每次保存（或运行 `open-artifact generate`）都会自动根据 `tokens.json` 重新生成 `tokens.css`、`manifest.json`、`api/` 卡片和 README 使用说明块，保持单一事实来源。
+- **自动生成派生文件**：每次保存（或运行 `open-artifacts generate`）都会自动根据 `tokens.json` 重新生成 `tokens.css`、`manifest.json`、`api/` 卡片和 README 使用说明块，保持单一事实来源。
 - **从真实来源提取**：支持直接从前端代码仓库、设计工具导出文件或品牌资产目录提取精确令牌、字体和组件，也可从零快速起步。
 - **跨作品安装复用**：其他作品（`design`、`slides`、`data`、`motion`）安装该设计系统后，编辑器的颜色/文字选择器、字体与组件都会与品牌保持同步。
 
@@ -20,8 +20,8 @@
 
 ### 创建设计系统
 ```text
-/open-artifact design-system 从 ./src 提取我们的品牌令牌、字体和 React 组件库
-/open-artifact design-system 基于这些 Logo 和视觉规范为 Acme 创建一套品牌手册
+/open-artifacts design-system 从 ./src 提取我们的品牌令牌、字体和 React 组件库
+/open-artifacts design-system 基于这些 Logo 和视觉规范为 Acme 创建一套品牌手册
 ```
 
 不经 Agent：在主页「新建」里选 Design System，会从空白开始并直接打开。欢迎页上的「Start by hand」会带你到各个分区，自己添加颜色、字体、间距和素材。
@@ -34,11 +34,11 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`design-system`（`type_url: "open-artifact://type/design-system"`）
+- **类型 ID**：`design-system`（`type_url: "open-artifacts://type/design-system"`）
 - **存储结构**：项目文件位于 `<root>/project/`：
   - `project/design-system.json` — 索引文件（`v: 3`、`layout: "files"`、`createdOnFiles`、`title`、`namespace`、`libraries`、`groups`、`assetGroups`、`lastChange`）。**务必最后再写此文件。**
   - `project/tokens.json` — 列表结构的令牌文件（每个族为 `{"tokens": [{"name","value","usage"}]}`，`type` 使用 `fonts`/`families`/`groups`）。*注意：若输入是 W3C DTCG 键值映射格式，必须先转换为列表结构。*
-  - `project/README.md`（及可选 `*.md` 章节）— 品牌手册；不要改动 `<!-- open-artifact:usage -->` 自动生成块内部。
+  - `project/README.md`（及可选 `*.md` 章节）— 品牌手册；不要改动 `<!-- open-artifacts:usage -->` 自动生成块内部。
   - `project/components/<Comp>/` — `preview.html`、`README.md`、`<Comp>.d.ts`，以及 `components/bundle.js`、`bundle.css`、`index.d.ts`、`lib/*.js` 和 `components/Cover/preview.html`。
   - `project/assets/<Group>/<file>` 与 `project/fonts/<file>` — 优先保存为真实文件而非上传项，便于其他作品安装时完整复制。
   - **自动生成文件（禁止手写）**：`tokens.css`、`manifest.json`、`api/*`。
@@ -47,10 +47,10 @@
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/design-system/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/design-system", title, open: "after_first_write"}` | `open-artifact open <root> --type design-system --title "<名称>" --json` |
-| 生成派生文件 | `Artifact {action: "call", url, name: "generate"}` | `open-artifact generate <root>` |
-| 上传素材到分组 | `Artifact {action: "call", url, name: "upload", args: {file, group}}` | `open-artifact upload <root> <file> --group <Group>` |
-| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/design-system", title, open: "after_first_write"}` | `open-artifacts open <root> --type design-system --title "<名称>" --json` |
+| 生成派生文件 | `Artifact {action: "call", url, name: "generate"}` | `open-artifacts generate <root>` |
+| 上传素材到分组 | `Artifact {action: "call", url, name: "upload", args: {file, group}}` | `open-artifacts upload <root> <file> --group <Group>` |
+| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 
 ### Agent 关键规则
 1. 修改时**只在最后写一次 `project/design-system.json`**，且写入前先重新读取最新版本，避免覆盖用户在页面中新增的改动或素材，并同步更新 `lastChange`。

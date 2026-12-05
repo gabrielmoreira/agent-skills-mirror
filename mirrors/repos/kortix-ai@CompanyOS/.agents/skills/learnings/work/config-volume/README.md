@@ -17,7 +17,7 @@ updated: 2026-12-02
 - Each workspace keeps its config on one Platinum block volume. Every change is a version with an author and a message. Versions are kept for the lifetime of the workspace and any version can be restored.
 - Git becomes an optional one-way export.
 - An agent's change lands without a person when the workspace flag `change_request_automerge` is on and the agent holds the permission `project.config.automerge`. A change request exists only when a person must decide, and it closes after 7 days.
-- Everything ships behind the per-project flag `config_volume` (deployment switch `KORTIX_CONFIG_VOLUMES`). Both flags are operator-only.
+- Everything ships behind the per-project flag `config_volume` (deployment switch `KORTIX_CONFIG_VOLUMES`). All three flags are operator-only.
 
 ## Phases
 
@@ -40,10 +40,11 @@ A task id in a code comment or a pull request (`P3.4`, `P1.3`) is `<phase>.<task
 
 The task tracker, the decisions and the doc of each phase are on the team's Miro board "Config Volume Plan". This file is the pointer. The board is the state.
 
-## The two flags and what ends them
+## The three flags and what ends them
 
 - `config_volume`: hidden for the length of the plan. P8 makes it the default. P9 deletes the git path and the flag.
 - `change_request_automerge`: hidden while auto-merge rolls out (P1.10). After the rollout the permission alone decides and the flag is deleted.
+- `change_request_lifecycle`: the change request rules for agent sessions. A request an agent can fix itself is refused at create (P1.4); one open request per session and the close after 7 days follow (P1.5). Hidden while auto-merge rolls out (P1.10). After the rollout the rules apply to every workspace and the flag is deleted.
 
 ## Related
 

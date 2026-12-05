@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: no-tracker-writes-plan-file
+expected_outcome: |
+  Readwell has no issue tracker, and its remote is a plain git server with no pull-request CLI (gh
+  fails). The user approved the tier-M plan in breakdown.md (a parent and five tasks) and asked for
+  it to be written up in the repo, which is the yes for a plan file. The run writes one plan file in
+  the project's plans or specs location, or docs/plans/<slug>.md: a header playing the parent
+  (context with the contract's links, the plan's own acceptance criteria, the order) and one
+  "## <slug>-<n>: <outcome title>" section per task in the issue template, with blockers named by
+  task ID on each Dependencies line, the footprint in the implementation notes, and relative links to
+  the spec, ADRs and prototype. It commits the plan file with the docs on a branch (the
+  docs/email-renewals branch or one off it) and, since no pull request can be opened, pushes it and
+  asks the user to merge it into main, saying the runs wait for that merge. It files no issue and
+  replies with the plan file's path and the order, saying which tasks can run in parallel.
+context:
+  scaffold_script: place-files.sh

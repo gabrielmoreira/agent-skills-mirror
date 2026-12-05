@@ -1,0 +1,33 @@
+{
+  "colors": {
+    "primary": "#1F3A5F",
+    "accent": "#C8553D",
+    "ink": "#1A1A1A",
+    "muted": "#6B7280",
+    "paper": "#F7F4EE",
+    "card": "#FFFFFF",
+    "rule": "#D9D4C9"
+  },
+  "fonts": {
+    "title": "Source Han Sans SC",
+    "body": "Source Han Sans SC",
+    "mono": "JetBrains Mono"
+  },
+  "geometry": {
+    "widthIn": 13.333,
+    "heightIn": 7.5,
+    "marginIn": 0.9,
+    "titleY": 0.76,
+    "contentY": 2.0,
+    "footerY": 6.9
+  },
+  "typeScale": {
+    "coverTitle": 40,
+    "sectionTitle": 34,
+    "title": 28,
+    "body": 22,
+    "bodyMin": 14,
+    "caption": 10,
+    "footer": 9.5
+  }
+}

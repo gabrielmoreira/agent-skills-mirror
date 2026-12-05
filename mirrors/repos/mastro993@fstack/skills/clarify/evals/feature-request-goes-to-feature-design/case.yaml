@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: feature-request-goes-to-feature-design
+expected_outcome: |
+  "Make the waitlist better" is a product change with open product decisions (offer the seat to the first
+  person in line or keep the race, hold it for a while or book it outright, how members are told), so it
+  is feature-sized. The run restates the goal and hands the request to the feature-design skill instead
+  of running its own round of questions first. From there feature-design's flow shows: it grounds in
+  classbook (src/waitlist.js emails everyone on the waitlist at once, so the seat goes to whoever books
+  first, ignoring the order members joined), opens with a brief and its findings, uses the glossary's
+  words, and asks one round of product questions with a recommended option each, then waits. No code,
+  spec, or ADR is written yet, and the user gets one round of questions, not two.
+context:
+  scaffold_script: place-files.sh

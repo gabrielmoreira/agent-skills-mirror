@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `superset-sh/superset` — 26 default patterns, 0 followed patterns, 114 file(s) materialized.
+Mirror of `superset-sh/superset` — 26 default patterns, 0 followed patterns, 117 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `superset-sh/superset` — 26 default patterns, 0 followed patterns, 1
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 114 |
+| Files         | 117 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -172,7 +172,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 111 | ✓ | [`plugins/superhuman/skills/reply-from-superhuman/SKILL.md`](plugins/superhuman/skills/reply-from-superhuman/SKILL.md) |
 | 112 | ✓ | [`plugins/superhuman/skills/schedule-with-superhuman/SKILL.md`](plugins/superhuman/skills/schedule-with-superhuman/SKILL.md) |
 | 113 | ✓ | [`plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md`](plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md) |
-| 114 | ✓ | [`scripts/skills-repo/skills/paradev-mcp/SKILL.md`](scripts/skills-repo/skills/paradev-mcp/SKILL.md) |
+| 114 | ✓ | [`plugins/traceroot/skills/debug-with-traceroot/SKILL.md`](plugins/traceroot/skills/debug-with-traceroot/SKILL.md) |
+| 115 | ✓ | [`plugins/traceroot/skills/query-traceroot-metrics/SKILL.md`](plugins/traceroot/skills/query-traceroot-metrics/SKILL.md) |
+| 116 | ✓ | [`plugins/traceroot/skills/triage-traceroot-findings/SKILL.md`](plugins/traceroot/skills/triage-traceroot-findings/SKILL.md) |
+| 117 | ✓ | [`scripts/skills-repo/skills/paradev-mcp/SKILL.md`](scripts/skills-repo/skills/paradev-mcp/SKILL.md) |
 
 ---
 

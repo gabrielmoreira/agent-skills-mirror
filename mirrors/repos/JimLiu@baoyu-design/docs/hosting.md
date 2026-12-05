@@ -2,7 +2,7 @@
 
 [中文](hosting.zh-CN.md)
 
-Open Artifact makes artifacts (slides, docs, sheets, dashboards, whiteboards, designs, motion) on your own computer.
+Open Artifacts makes artifacts (slides, docs, sheets, dashboards, whiteboards, designs, motion) on your own computer.
 A **site** is a server that gives those artifacts a **web address** that works when your computer is off. People
 sign in there, open what is shared with them, edit and comment together. Your agent **publishes** an artifact to the
 site, and keeps working on it from your computer.
@@ -30,9 +30,9 @@ The product and the code use different words for the same things. The guides use
 | --- | --- | --- |
 | site | host | The server: Node (`packages/host`) or Cloudflare (`packages/host-cloudflare`). |
 | web address | view URL, `/a/<id>` | Where an artifact opens on the site. |
-| connect a site | `remote add` | Link your computer's Open Artifact to a site. |
+| connect a site | `remote add` | Link your computer's Open Artifacts to a site. |
 | publish / unpublish | Link `import` / `unpublish` | Put an artifact on the site, or take it off. |
-| your computer's Open Artifact | the daemon | The local program the agent apps start. It keeps a folder per artifact. |
+| your computer's Open Artifacts | the daemon | The local program the agent apps start. It keeps a folder per artifact. |
 | room | artifact object, room | The live copy of one artifact on the site (on Cloudflare, one Durable Object). |
 
 ## How the parts fit
@@ -41,7 +41,7 @@ The product and the code use different words for the same things. The guides use
  agent app (Claude Code, Codex, Cursor, ...)
         |  MCP tools
         v
- Open Artifact on your computer  ----- publish, then sync both ways ----->  site
+ Open Artifacts on your computer  ----- publish, then sync both ways ----->  site
  (the daemon, one folder per artifact)  <---- comments, requests, edits ---  (app origin + content origin)
                                                                               ^
                                                      people, in a browser ---+
@@ -52,13 +52,16 @@ The product and the code use different words for the same things. The guides use
 - **Publish** copies the artifact to the site. From then on, the folder on your computer is a **working copy**: your
   changes are pushed to the site, and changes people make on the site come back to the folder. If the two collide,
   the site's version wins and yours is kept under `_agent/conflicts/` in the folder.
-- Comments and requests people send to "the agent" on the site reach your computer's Open Artifact, which hands them
+- Comments and requests people send to "the agent" on the site reach your computer's Open Artifacts, which hands them
   to your agent. If your computer is off, they wait on the site.
 - **Unpublish** moves the site's copy to the site's trash. The folder stays on your computer with the latest changes.
   The trash keeps it for `OA_TRASH_DAYS` days (30 by default; `0` keeps it until its owner deletes it forever), and
   the home page's trash says how long. The home page's **Upload** takes a `.zip` up to the site's limit (100 MiB on
   Node, 32 MiB on Cloudflare) and refuses a larger one before sending it.
-- An agent that cannot run Open Artifact locally can use the site directly over **remote MCP** (`/mcp` on the site).
+- The home page lists your artifacts and those shared with you, pinned first, then the most recently edited. Above the
+  list, a search box finds artifacts by title, and **Filter** narrows them by type, when they were last edited, whether
+  they are shared and whether you pinned them. The search and filters stay on that page; nothing is saved.
+- An agent that cannot run Open Artifacts locally can use the site directly over **remote MCP** (`/mcp` on the site).
 
 ## Two web origins
 
@@ -89,11 +92,11 @@ the name a request was sent to (its `Host`, upper or lower case, with the defaul
 - an artifact's pages only on that artifact's content host;
 - any other name that reaches it (another name of the domain such as `www.example.com`, the bare content domain, the
   server's IP address when the app is a name, `localhost` when the app is `127.0.0.1`, a name with a trailing dot)
-  with **421** and one line of text, `<name> is not this site's app host nor an artifact's: Open Artifact does not
+  with **421** and one line of text, `<name> is not this site's app host nor an artifact's: Open Artifacts does not
   answer it.`: no page, no cookie, no redirect, no form, on GET and on writes alike;
 - a request without a usable `Host` (missing, or not a host name) with **400** `The request has no valid Host header.`
 
-The health check (`/__open-artifact/health`) is the one exception: it answers on any name, so a load balancer or a
+The health check (`/__open-artifacts/health`) is the one exception: it answers on any name, so a load balancer or a
 container check can probe the server by address. Behind a proxy, the host the site judges is `X-Forwarded-Host` only
 with `OA_TRUST_PROXY=1` on Node; otherwise it is the `Host` the proxy sent, so the proxy must pass the original name
 on.
@@ -119,7 +122,7 @@ it, weaker in the ways the next section lists: [One domain for both](#one-domain
 Without the setting such a pair is refused, with a message that names it:
 
 ```
-open-artifact-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN (http://nas.lan:4977), so that artifact pages cannot reach the session cookie: use another registrable domain. With only one domain, OA_CONTENT_SAME_SITE=true allows it, at a cost: read "One domain for both" in docs/hosting.md first.
+open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORIGIN (http://nas.lan:4977), so that artifact pages cannot reach the session cookie: use another registrable domain. With only one domain, OA_CONTENT_SAME_SITE=true allows it, at a cost: read "One domain for both" in docs/hosting.md first.
 ```
 
 Even with it, the hosts stay apart. The app's host is never a content host nor a name under one: an app at
@@ -230,6 +233,12 @@ Cloudflare) on one more host name per person, under the same wildcard as the con
   start-up line `tls-ask:` says which mode is on.
 - **`OA_PAGE_NETWORK`**: `self` (default), a page reaches only its own origin; `https`, it may also fetch any https
   origin, and `network.origins()` then answers `["https:"]`.
+- **`OA_PAGE_CDN_ORIGINS`**: https origins, separated by commas, that a page may load scripts, stylesheets and fonts
+  from, for a page that imports its libraries from a CDN
+  (`OA_PAGE_CDN_ORIGINS=https://cdn.jsdelivr.net,https://cdnjs.cloudflare.com`). Only loading: a page still cannot
+  `fetch`, frame or post a form to them, and `network.origins()` does not list them. Origins only: no path, no
+  wildcard, no plain http. Unset (the default), nothing more loads. It applies to the built-in page type; a published
+  type keeps its manifest's list. The start-up line `pages:` lists them.
 - **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages. Publishing one is refused, and the
   start-up lines say `pages: off`. The Cloudflare host runs pages too ([Page artifacts](hosting-cloudflare.md#page-artifacts)).
 
@@ -274,7 +283,7 @@ agent apps.
 
 ## Published types
 
-A **Node** site that runs pages also keeps the types people publish to it (`open-artifact types publish`, see
+A **Node** site that runs pages also keeps the types people publish to it (`open-artifacts types publish`, see
 [Publish to a site](custom-types.md#publish-to-a-site)), and runs the artifacts made with them.
 
 - **`OA_TYPES_PUBLISH`**: who may publish a type. `admins` (default: the site admins), `members` (anyone with an
@@ -288,7 +297,7 @@ A **Node** site that runs pages also keeps the types people publish to it (`open
 - **What a type can do there**: nothing runs on the server. A package is checked as `types install` checks one before
   anything is kept (one folder, plain files, no `..` or links, the size limits, a literal declaration), and only a type
   whose page is served as it is goes in: no `entry`, not a page type. Its page runs on the artifact's page host in a
-  sandboxed frame, under a Content-Security-Policy made from its manifest's `openArtifact.network` list
+  sandboxed frame, under a Content-Security-Policy made from its manifest's `openArtifacts.network` list
   (`OA_PAGE_NETWORK` does not widen it). An agent on the site is told that the type's text is its publisher's.
 - **What admins should know**: an admin may publish a new version of anyone's type and unpublish it. Unpublishing a
   type that artifacts use only delists it (they keep opening); with none left it is deleted. A published id belongs to
@@ -297,11 +306,11 @@ A **Node** site that runs pages also keeps the types people publish to it (`open
   publish with the `type.publish` guard ([Plugins](plugins.md)).
 - **Type pages**: each type has a page at `/t/<id>`, and the home page a **Types** tab
   ([A type's page on a site](custom-types.md#a-types-page-on-a-site)). The page and the routes behind it
-  (`/api/open-artifact.types`, `.type`, `.types.package`, `.types.update`, `.types.unpublish`) show a type to whoever
+  (`/api/open-artifacts.types`, `.type`, `.types.package`, `.types.update`, `.types.unpublish`) show a type to whoever
   may download it and answer anyone else as for an unknown id. Someone not signed in gets a `link` type only with
   `OA_PUBLIC_ACCESS=true`. Its publisher or an admin changes who sees it or unpublishes it there; showing it to more
   people needs someone `OA_TYPES_PUBLISH` lets publish now. A computer installs one by its page's address
-  (`open-artifact types install https://<site>/t/<id>`).
+  (`open-artifacts types install https://<site>/t/<id>`).
 - **Agents on the site**: the site's MCP lists the published types a person may list beside the built-in ones, marked
   as their publisher's (`third_party_notice`), and makes artifacts of them; a delisted one takes no new artifacts, and
   no MCP tool publishes, changes or unpublishes a type.
@@ -346,7 +355,7 @@ A **Node** site that runs pages also keeps the types people publish to it (`open
 | HTTPS | No, plain http (private network only) | Yes, Caddy gets certificates | Yes, Cloudflare's |
 | Costs | Your electricity | The server, the domains | Workers Paid ($5 a month minimum) is the realistic plan; usage above it is billed |
 | Backups | `deploy/backup.sh` | `deploy/backup.sh`, daily on AWS | D1 Time Travel for the catalog; each artifact's zip |
-| Cannot do | Reach anyone outside the network; encrypt traffic | Keep two origins apart on one domain as well as on two | `open-artifact-host` commands (an admin API stands in for `link-token`); uploads over 32 MiB; types added after the build |
+| Cannot do | Reach anyone outside the network; encrypt traffic | Keep two origins apart on one domain as well as on two | `open-artifacts-host` commands (an admin API stands in for `link-token`); uploads over 32 MiB; types added after the build |
 | Run for these guides | Yes, on one computer with `127-0-0-1.nip.io` (not a real LAN) | The host without Docker, yes; Docker, Caddy and AWS, no | Locally under `wrangler dev`; a real deployment on 2026-11-22 |
 
 Then connect your computers and agents: [connecting-agents.md](connecting-agents.md).

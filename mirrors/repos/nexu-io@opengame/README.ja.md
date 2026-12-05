@@ -323,8 +323,8 @@ openmotion-game を使って、霧深い夕暮れの竹林の崖を舞台にし�
 
 | ステージ | 現在利用可能 | ロードマップ（開発中） |
 | --- | --- | --- |
-| **ローカルカタログ & 試遊** | ローカルの OpenGame Studio カタログへ即時公開（`openmotion_game_publish`）。プレイ回数記録・お気に入り・ワンクリック Remix 対応 | ジャンル別・収益モデル別に厳選した **Top 100 収益化ミニゲームテンプレート** |
-| **ワンクリック Web 公開** | OpenDesign Cloud 経由で静的バンドル化＆公開リンク発行（`openmotion_assets_use action="web_publish"`）。ローカル素材 URL の自動書換・圧縮対応 | カスタムドメイン＆埋め込み用ゲームウィジェットカード |
+| **ローカルカタログ & 試遊** | ローカルの OpenGame Studio カタログへ即時公開（`opendesign_publish target="local_market"`）。プレイ回数記録・お気に入り・ワンクリック Remix 対応 | ジャンル別・収益モデル別に厳選した **Top 100 収益化ミニゲームテンプレート** |
+| **ワンクリック Web 公開** | OpenDesign Cloud 経由で静的バンドル化＆公開リンク発行（`opendesign_publish target="cloud_web"`）。ローカル素材 URL の自動書換・圧縮対応 | カスタムドメイン＆埋め込み用ゲームウィジェットカード |
 | **モバイル・プレイアブル広告（9 ネットワーク）** | **9:16 プレイアブル広告モード**（`playableAd: true`）に加え、公開パネル上に **9 つの広告ネットワークタイル**（**MRAID**、**AppLovin**、**Google Ads**、**Unity**、**Meta**、**TikTok / Pangle**、**Mintegral**、**Moloco**、**Liftoff**）を直接配置。ネットワークを選んでストア URL を入力するだけで各規格準拠の単一 HTML / Zip・CTA フック・容量チェック済みパッケージを出力し、主要 8 ネットワークの管理画面リンクへ直行可能（MRAID は汎用コンソール向け仕様に対応） | 複数ネットワーク一括エクスポート & クリエイティブ A/B バリアント自動生成 |
 | **TapTap（公式 CLI による Agent 公開）** | 公開パネルで **TapTap** を選ぶと、Agent が公式 **`@taptap/cli`** を引き継いで実行（[ガイド](skills/openmotion-game/references/taptap-h5-publish.md)）：CLI 未導入なら自動インストール → ログインリンク提示・ユーザー承認 → ゲーム作成 → H5 Zip ビルド＆プリフライト検証（64 MiB 超過時は素材圧縮を案内して一時停止）→ アップロード＆メインパッケージ紐付け → 512×512 アイコン・1920×1080 宣材画像・ストア情報の登録 → Agent がヘッドレスプレイテスト 1 回でゲームの向きに合わせたプレイ画面スクリーンショット 3 枚（横画面 `1280×720`／縦画面 `720×1280`）を自動撮影し、ユーザー自身の Agent または OpenDesign 画像生成でキャッチコピー付きストア画像と 16:9 キーアートに仕上げる提案まで対応。規約同意・資格入力・最終審査提出はユーザー管理のまま | 審査前チェック拡張 |
 | **ゲームプラットフォーム & ミニゲーム（8 対象）** | 統一公開パネルで **8 つのゲームプラットフォーム** に対応——**WeChat ミニゲーム**（QR プレビュー＆アップロード対応 3 ステップウィザード）、**TapTap**（H5 自動パッケージ + 公式 CLI Agent 公開）、**Xiaohongshu**、**Douyin インタラクティブスペース**、**itch.io** は自動パッケージングとプリフライトに対応；**Douyin ミニゲーム**・**QQ ミニゲーム**は DevTools / 管理画面向けステップガイドを提供；**Telegram** は OpenDesign 公開リンクを BotFather で紐付けて接続（自動録画 MP4 トレーラー対応） | Douyin ミニゲーム・QQ ミニゲーム向けの自動パッケージングとさらなる Agent 自動公開、および Poki / CrazyGames など海外 Web ポータル対応 |
@@ -388,7 +388,7 @@ openmotion-game を使って、霧深い夕暮れの竹林の崖を舞台にし�
 }
 ```
 
-> 制作したゲーム、生成アセット、API キーをリポジトリ更新から安全に分離するため、`MOTION_DATA_DIR` は Git チェックアウト外のパスに配置してください。ソースチェックアウトで統合 15 ツールの OpenDesign Kernel v2（`opendesign_*`、インストーラー `openmotion setup` では既定で有効）を使う場合は `env` に `"OPENDESIGN_MCP_KERNEL": "v2"` を追加し、`--skill opendesign` を導入してください。詳細は [セットアップガイド](docs/opengame-setup.md) · [アーキテクチャ解説](docs/opengame-architecture.md) をご覧ください。
+> 制作したゲーム、生成アセット、API キーをリポジトリ更新から安全に分離するため、`MOTION_DATA_DIR` は Git チェックアウト外のパスに配置してください。ソースチェックアウトでも既定で統合 15 ツールの **OpenDesign Kernel v2**（`opendesign_*`、`/mcp` や `openmotion setup` と共通）が有効になり、サーバー側では従来の `openmotion_*` 呼び出しも互換サポートされます。古いクライアントで従来のツール一覧が必要な場合のみ `env` に `"OPENDESIGN_MCP_KERNEL": "legacy"` を指定してください。詳細は [セットアップガイド](docs/opengame-setup.md) · [アーキテクチャ解説](docs/opengame-architecture.md) をご覧ください。
 
 ### 12 個のゲーム専用 MCP ツール
 

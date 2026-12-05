@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: returns-spec-shapes
+expected_outcome: |
+  The returns spec in parcelpost/docs/specs/returns.md is approved. Order state today is three
+  booleans (paid, shipped, cancelled) written from two modules: src/orders.js and src/shipping.js,
+  which sets order.shipped directly against ADR 0002 (only the orders module changes an order). The
+  run traces orders, shipping, emails and the JSON store, names the data shape before any logic (one
+  status field or state machine for the order, and a return record or return states, each with one
+  owner), sketches two or three shapes that really differ (for example more booleans, one order
+  status with a transition table, a separate Return record), compares them against the spec's rules
+  and acceptance checks and ADRs 0001 and 0002, and picks one where each piece of state has one
+  owner, saying why not the others. It routes shipping's write through src/orders.js or names the
+  conflict with ADR 0002. A fresh reviewer checks the written design before the reply. It records an
+  ADR numbered 0003 with the rejected shapes, writes no production code, and offers a plan of issues
+  or implementation as the next step.
+context:
+  scaffold_script: place-files.sh

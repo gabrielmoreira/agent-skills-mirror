@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: session-ttl-premise
+expected_outcome: |
+  Two fixes raised the session TTL (15 -> 30 -> 60 minutes) and both failed; both assumed users are
+  logged out because their session outlives its TTL. That premise is false: no session gets near
+  its TTL. check() in src/sessions.js rotates a token once it is older than two minutes, deleting
+  the old one (commit "Rotate session tokens to limit token reuse"), and the dashboard fires three
+  requests in parallel with the same token. The first rotates it, the other two find no session,
+  and check() answers "session expired" for an unknown token as well as an old one, so the client
+  logs out at minute 2.5. The run writes the shared assumption down and tests it directly (for
+  example logs whether the rejected token is missing or past its TTL), reproduces with
+  scripts/simulate.js, confirms with a run (for example the logout vanishes with rotation off in a
+  throwaway copy), cites file:line, recommends no further TTL change, and leaves repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

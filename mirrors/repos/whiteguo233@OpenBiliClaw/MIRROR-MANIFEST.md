@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `whiteguo233/OpenBiliClaw` — 26 default patterns, 1 followed patterns, 22 file(s) materialized.
+Mirror of `whiteguo233/OpenBiliClaw` — 26 default patterns, 1 followed patterns, 24 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `whiteguo233/OpenBiliClaw` — 26 default patterns, 1 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 22 |
+| Files         | 24 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,28 +59,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/add-platform-source/SKILL.md`](.claude/skills/add-platform-source/SKILL.md) |
-| 2 | ✓ | [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/verify/SKILL.md`](.claude/skills/verify/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/writing-specs/SKILL.md`](.claude/skills/writing-specs/SKILL.md) |
-| 5 | ✓ | [`.codex/skills/add-platform-source/SKILL.md`](.codex/skills/add-platform-source/SKILL.md) |
-| 6 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 7 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 8 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
-| 9 | ✓ | [`docs/mobile-connection.md`](docs/mobile-connection.md) |
-| 10 | ✓ | [`docs/partners.md`](docs/partners.md) |
-| 11 | ✓ | [`docs/platform-source-acceptance.dynamic-web.md`](docs/platform-source-acceptance.dynamic-web.md) |
-| 12 | ✓ | [`docs/platform-source-acceptance.github.md`](docs/platform-source-acceptance.github.md) |
-| 13 | ✓ | [`docs/platform-source-acceptance.instagram.md`](docs/platform-source-acceptance.instagram.md) |
-| 14 | ✓ | [`skills/browse/SKILL.md`](skills/browse/SKILL.md) |
-| 15 | ✓ | [`skills/comment_analysis/SKILL.md`](skills/comment_analysis/SKILL.md) |
-| 16 | ✓ | [`skills/openbiliclaw-adapter/SKILL.md`](skills/openbiliclaw-adapter/SKILL.md) |
-| 17 | ✓ | [`skills/search/SKILL.md`](skills/search/SKILL.md) |
-| 18 | ✓ | [`src/openbiliclaw/agent/skills_builtin/bangumi-advisor/SKILL.md`](src/openbiliclaw/agent/skills_builtin/bangumi-advisor/SKILL.md) |
-| 19 | ✓ | [`src/openbiliclaw/agent/skills_builtin/system-steward/SKILL.md`](src/openbiliclaw/agent/skills_builtin/system-steward/SKILL.md) |
-| 20 | ✓ | [`src/openbiliclaw/agent/skills_builtin/taste-companion/SKILL.md`](src/openbiliclaw/agent/skills_builtin/taste-companion/SKILL.md) |
-| 21 | ✓ | [`src/openbiliclaw/agent/skills_builtin/taste-explorer/SKILL.md`](src/openbiliclaw/agent/skills_builtin/taste-explorer/SKILL.md) |
-| 22 | → | [`docs/changelog.md`](docs/changelog.md) |
+| 1 | ✓ | [`.agents/skills/typesafe-ai/LICENSE`](.agents/skills/typesafe-ai/LICENSE) |
+| 2 | ✓ | [`.agents/skills/typesafe-ai/SKILL.md`](.agents/skills/typesafe-ai/SKILL.md) |
+| 3 | ✓ | [`.claude/skills/add-platform-source/SKILL.md`](.claude/skills/add-platform-source/SKILL.md) |
+| 4 | ✓ | [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md) |
+| 5 | ✓ | [`.claude/skills/verify/SKILL.md`](.claude/skills/verify/SKILL.md) |
+| 6 | ✓ | [`.claude/skills/writing-specs/SKILL.md`](.claude/skills/writing-specs/SKILL.md) |
+| 7 | ✓ | [`.codex/skills/add-platform-source/SKILL.md`](.codex/skills/add-platform-source/SKILL.md) |
+| 8 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 9 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 10 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
+| 11 | ✓ | [`docs/mobile-connection.md`](docs/mobile-connection.md) |
+| 12 | ✓ | [`docs/partners.md`](docs/partners.md) |
+| 13 | ✓ | [`docs/platform-source-acceptance.dynamic-web.md`](docs/platform-source-acceptance.dynamic-web.md) |
+| 14 | ✓ | [`docs/platform-source-acceptance.github.md`](docs/platform-source-acceptance.github.md) |
+| 15 | ✓ | [`docs/platform-source-acceptance.instagram.md`](docs/platform-source-acceptance.instagram.md) |
+| 16 | ✓ | [`skills/browse/SKILL.md`](skills/browse/SKILL.md) |
+| 17 | ✓ | [`skills/comment_analysis/SKILL.md`](skills/comment_analysis/SKILL.md) |
+| 18 | ✓ | [`skills/openbiliclaw-adapter/SKILL.md`](skills/openbiliclaw-adapter/SKILL.md) |
+| 19 | ✓ | [`skills/search/SKILL.md`](skills/search/SKILL.md) |
+| 20 | ✓ | [`src/openbiliclaw/agent/skills_builtin/bangumi-advisor/SKILL.md`](src/openbiliclaw/agent/skills_builtin/bangumi-advisor/SKILL.md) |
+| 21 | ✓ | [`src/openbiliclaw/agent/skills_builtin/system-steward/SKILL.md`](src/openbiliclaw/agent/skills_builtin/system-steward/SKILL.md) |
+| 22 | ✓ | [`src/openbiliclaw/agent/skills_builtin/taste-companion/SKILL.md`](src/openbiliclaw/agent/skills_builtin/taste-companion/SKILL.md) |
+| 23 | ✓ | [`src/openbiliclaw/agent/skills_builtin/taste-explorer/SKILL.md`](src/openbiliclaw/agent/skills_builtin/taste-explorer/SKILL.md) |
+| 24 | → | [`docs/changelog.md`](docs/changelog.md) |
 
 ---
 

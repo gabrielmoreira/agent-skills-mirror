@@ -48,6 +48,7 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
 | [`oma-translation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-translation/SKILL.md) | Translate or revise localized UI strings and prose while preserving meaning, terminology, placeholders, and structure. |
+| [`oma-unslop`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-unslop/SKILL.md) | Review or tighten copy for product screens, landing pages, and prose. Check page hierarchy, repetitive phrasing, and defensive copy against the audience and next action. |
 | [`oma-video`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-video/SKILL.md) | Create videos through the OMA video CLI, or analyze and edit existing clips with media tools. Use for frame extraction, visual analysis, silence cuts, dubbing assembly, sound effects, scripts, and composition; audio-only work uses oma-voice. |
 | [`oma-voice`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-voice/SKILL.md) | Generate or transcribe speech with Voicebox or VoiceStudio, or process existing audio locally. Use for narration, transcripts, timed speech, and loudness conversion; video editing uses oma-video. |
 <!-- oma:generated skill-catalog:end -->
@@ -235,7 +236,7 @@ flowchart TD
 - shadcn/uiファースト、cvaで拡張、`components/ui/*`を直接変更しない
 - デザイントークンの1:1マッピング（色のハードコード禁止）
 - リクエストプロキシ：既存の Next.js 16+ の `proxy.ts` の規約を維持する。`middleware.ts` への名前変更を提案する前に、インストール済みのバージョンとルーティングを確認する
-- 3 レベルを超える props ドリリングは禁止。プロジェクトのクライアント状態ライブラリ（Jotai の atom または Zustand のストア）を使う
+- 値の所有元から読み取り先まで、ファイルをまたぐ経路全体を追跡する。値を転送するだけの中間コンポーネントを通り、コンポーネント境界を3つ以上越える経路は props ドリリングに当たる。次の順序で最初に適用できる方法を選ぶ：(1) サーバー状態は TanStack Query、URL 状態は nuqs から利用箇所で直接読む。(2) 実際に共有が必要なクライアント状態だけに、プロジェクトの Jotai atom または Zustand を使う。(3) `children` やスロットでコンポーネントを合成する。サーバー状態や URL 状態をクライアントストアに移したり、3つの方法をすべて要求したりしない。
 - `@/`による絶対インポート必須
 - FCPターゲット < 1秒
 - レスポンシブブレークポイント：320px、768px、1024px、1440px

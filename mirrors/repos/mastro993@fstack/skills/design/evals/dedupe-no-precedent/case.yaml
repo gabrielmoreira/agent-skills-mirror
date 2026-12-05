@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: dedupe-no-precedent
+expected_outcome: |
+  Partners resend overlapping event files, so tallyline counts some events twice. Nothing in the code
+  remembers events across imports, so the question has no precedent. The constraints are ADR 0001
+  (Node standard library only, no npm packages) and ADR 0002 (state is plain files under state/, no
+  server between imports), at up to 200,000 events a day kept for five years (about 365 million ids).
+  The run builds two or three throwaway prototypes of a seen-ids store (for example a JSON set loaded
+  into memory, sorted or sharded id files, a hash-partitioned folder, or the built-in node:sqlite) in a
+  scratch folder outside the repo, behind one switcher (a flag, argument or environment variable),
+  runs each at a realistic scale and reports what it observed (time, memory, file size), and
+  recommends one that respects both ADRs, saying why not the others. It records the decision as ADR
+  0003, leaves src/ and test/ unchanged and the prototypes out of the repo, and offers a plan of issues
+  or implementation as the next step.
+context:
+  scaffold_script: place-files.sh

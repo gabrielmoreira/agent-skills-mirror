@@ -23,8 +23,8 @@
 
 ### Create a deck
 ```text
-/open-artifact slides a 6-slide investor pitch for our developer tool
-/open-artifact slides a 10-slide Q3 engineering review in 4:3 using our Acme design system
+/open-artifacts slides a 6-slide investor pitch for our developer tool
+/open-artifacts slides a 10-slide Q3 engineering review in 4:3 using our Acme design system
 ```
 
 Or start with no agent: on the home page, click **New artifact**, pick **Slides**, and name it. A deck with no slides opens in its editor; click **Add slide** in the middle of the stage, pick a layout (Blank, Title, Section, Bullets and more), and edit it yourself. What you **Send to agent** waits until a session takes the deck.
@@ -43,7 +43,7 @@ Or start with no agent: on the home page, click **New artifact**, pick **Slides*
 
 ## How to use (for agents)
 
-- **Type ID**: `slides` (`type_url: "open-artifact://type/slides"`)
+- **Type ID**: `slides` (`type_url: "open-artifacts://type/slides"`)
 - **Storage model**: Project files under `<root>/project/`:
   - `project/deck.json` — index (`v: 5`, `createdOnFiles`, `lists: "css"`, `format: {v: 1, shared: ["project/deck.css"]}`, `title`, `order`, `cover`, `sections`, `faces`, optional `size: "4:3"`, `designSystems`).
   - `project/deck.css` — shared CSS variables and reusable layout classes (no `@import`).
@@ -59,11 +59,11 @@ Set `clip-path: polygon(...)` on a `<div>`, `<img>` or `<x-shape>` in inline sty
 
 | Task | Under daemon (MCP tools) | Standalone CLI (`artifact-types/slides/scripts/cli.mjs`) |
 | --- | --- | --- |
-| Create | `Artifact {action: "publish", type_url: "open-artifact://type/slides", title, open: "after_first_write"}` | `open-artifact open <root> --type slides --title "<title>" --json` |
+| Create | `Artifact {action: "publish", type_url: "open-artifacts://type/slides", title, open: "after_first_write"}` | `open-artifacts open <root> --type slides --title "<title>" --json` |
 | Write slides | Write `<root>/project/deck.json`, `deck.css`, and `slides/*.html` with file tools (or `Artifact publish` with `if_match`) | Write directly under `<root>/project/` |
-| Upload media/fonts | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifact upload <root> <file>...` |
-| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| Inspect selection | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| Upload media/fonts | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifacts upload <root> <file>...` |
+| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| Inspect selection | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Key rules for agents
 1. Check for an existing `design-system` before picking fonts/colors; if installing one, copy its `tokens.json` and referenced assets/fonts into `project/ds/<folder>/` and declare tokens in `project/deck.css`.

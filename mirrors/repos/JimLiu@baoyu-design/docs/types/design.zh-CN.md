@@ -23,9 +23,9 @@
 
 ### 创建设计画布
 ```text
-/open-artifact design 给精品咖啡烘焙品牌做三套不同风格的落地页方案
-/open-artifact design 移动端注册引导流程（4 个界面），带可点击 Play 原型
-/open-artifact design 用我们的品牌设计系统做一张 A4 大会海报
+/open-artifacts design 给精品咖啡烘焙品牌做三套不同风格的落地页方案
+/open-artifacts design 移动端注册引导流程（4 个界面），带可点击 Play 原型
+/open-artifacts design 用我们的品牌设计系统做一张 A4 大会海报
 ```
 
 ### 编辑、预览与导出
@@ -54,11 +54,11 @@
 
 ### 用的是 Gemini 模型？
 
-用 Gemini 模型时（在 [Antigravity](../../plugins/antigravity/README.md) 或其他应用里），建议给 Design 搭配 Google 的 [`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) skill：它负责视觉方向、配色、字体、布局和动效，Design 自带的 skill 负责画布怎么写。Open Artifact 不附带这个 skill，请按 [`google-gemini/demolab`](https://github.com/google-gemini/demolab) 仓库 README 的说明安装（只装这一个：`npx skills add google-gemini/demolab --skill gemini-frontend-design`）。没装也能正常用：Agent 开始设计前会提一次这个链接，方便你先装上；你不说话它就照常往下做。
+用 Gemini 模型时（在 [Antigravity](../../plugins/antigravity/README.md) 或其他应用里），建议给 Design 搭配 Google 的 [`gemini-frontend-design`](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) skill：它负责视觉方向、配色、字体、布局和动效，Design 自带的 skill 负责画布怎么写。Open Artifacts 不附带这个 skill，请按 [`google-gemini/demolab`](https://github.com/google-gemini/demolab) 仓库 README 的说明安装（只装这一个：`npx skills add google-gemini/demolab --skill gemini-frontend-design`）。没装也能正常用：Agent 开始设计前会提一次这个链接，方便你先装上；你不说话它就照常往下做。
 
 ## Agent 怎么用
 
-- **类型 ID**：`design`（`type_url: "open-artifact://type/design"`）
+- **类型 ID**：`design`（`type_url: "open-artifacts://type/design"`）
 - **存储结构**：项目文件位于 `<root>/project/`：
   - `project/canvas.json` — 索引文件（`v: 3`、`createdOnFiles`、`title`、`launch`、`pages`、`boards`、`order`、`notes`、`designSystems`）。
   - `project/<path>.dc.html` — 每个画板对应一个 `.dc.html` 文件（入口通常命名为 `Main.dc.html`，画框宽高 40–8000 px）。
@@ -69,11 +69,11 @@
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/design/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/design", title, open: "after_first_write"}` | `open-artifact open <root> --type design --title "<标题>" --json` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/design", title, open: "after_first_write"}` | `open-artifacts open <root> --type design --title "<标题>" --json` |
 | 写入画板 | 用文件工具写 `<root>/project/canvas.json` 和 `*.dc.html`（或带 `if_match` 调用 `Artifact publish`） | 直接写入 `<root>/project/` |
-| 上传素材 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifact upload <root> <file>...` |
-| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| 查看选中项 | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| 上传素材 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>...` |
+| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| 查看选中项 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Agent 关键规则
 1. 设计前先检查是否已有可复用的 `design-system`；如果它包含组件包（`window.<Ns>`），必须挂载其真实组件而不要手写仿制品，并将其文件复制到 `project/ds/<folder>/`。

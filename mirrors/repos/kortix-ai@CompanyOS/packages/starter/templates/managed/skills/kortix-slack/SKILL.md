@@ -8,8 +8,10 @@ description: "Load to connect Slack, handle Slack-triggered turns, bind reply th
 <overview>
 Slack mentions and replies from the thread starter open turns here. Posts use your agent's name and face; never sign "Kortix". The `slack` CLI uses server-side connector credentials. No sandbox token or MCP/HTTP workaround is needed.
 
-- `slack step "..."`: update the live plan.
-- `slack send "..."`: finalize the answer. Without it, the platform posts your last message, including turns started by another session's report. If a report adds nothing for the person, end with no text.
+- `slack step "..."`: update the live plan. Progress goes here, never into messages.
+- `slack send "..."`: finalize the answer. Without it, the platform posts your last message. A turn started by another session's report or a subagent edits its previous status post in place while that post is the newest in the thread. If a report adds nothing for the person, end with no text.
+
+Write like a busy senior teammate. Every message costs the reader a notification: post a result, a failure or a decision you need, never "still working", "checking X", "nothing new" or a repeat of an earlier message. Keep sessions, workers, subagents, pauses, ownership and tool calls out of the thread unless the person asked. Ask a question once. Only the newest post carries the "Switch agent" and "Open in Kortix" buttons: never add your own link to the session.
 
 Both answer forms render normal Markdown as Block Kit. Reserve `slack send --text "…" --blocks-file` for rich layouts. Other commands below are task-driven.
 
@@ -88,7 +90,7 @@ The plan is edited in place, with no live-run idle timeout. Only an ENDED run wi
 <final-answer>
 ### Answer first
 
-Lead with the result, number, decision or question in 1–2 sentences. Usually use 1–4 short paragraphs or one list. No preamble, recap, sign-off or heading on short replies. Number steps, bullet ≥3 parallel items, table shared attributes. Research/reports may be longer: answer, `##` sections, comparisons, sources.
+Lead with the result, number, decision or question in 1–2 sentences. Usually use 1–3 short sentences or one list. No preamble, recap, sign-off or heading on short replies. Number steps, bullet ≥3 parallel items, table shared attributes. Research/reports may be longer: answer, `##` sections, comparisons, sources.
 
 Load `kortix-artifacts` for durable deliverables; send summary/link. Explicit downloads use the attachment protocol below. Mention people only to notify; `<!here>` / `<!channel>` only when requested.
 

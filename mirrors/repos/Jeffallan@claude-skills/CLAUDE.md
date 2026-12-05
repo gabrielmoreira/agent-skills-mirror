@@ -282,10 +282,16 @@ The social preview embeds skill, workflow, and reference counts but **not** the 
 When regeneration is needed:
 
 ```bash
-npx -y -p puppeteer node ./assets/capture-screenshot.js
+npx -y -p puppeteer sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v puppeteer)")")" node ./assets/capture-screenshot.js'
 ```
 
 This creates `assets/social-preview.png` from `assets/social-preview.html`.
+
+The GitHub repository description carries the skill count as well, and `stamp` cannot reach it. When `skillCount` changed, update it in the same release:
+
+```bash
+gh repo edit --description "<N> Specialized Skills for Full-Stack Developers. Transform Claude Code into your expert pair programmer."
+```
 
 ### 5. Validate
 
@@ -328,6 +334,45 @@ The plugin ships from the `plugin/` folder on `main`: `.claude-plugin/marketplac
 - Marketplace users get whatever `main` holds when they update, so merge to `main` only at release
 - A file the plugin needs at runtime must live under `plugin/`, or it will be missing from installs
 - `plugin/LICENSE` is a copy of the root `LICENSE`; change both together
+
+### 8. Announce the Release
+
+After the tag and the GitHub release are published, and after the social posts are live (the announcement links to them):
+
+1. Post a discussion in the **Announcements** category, titled `vX.Y.Z released: <N> contributors, <M> of them first-time`, from the template below. [Discussion #427](https://github.com/Jeffallan/claude-skills/discussions/427) for v0.5.4 is the worked example
+2. Add `Announcement and discussion: <discussion URL>` as the first line of the GitHub release notes
+
+Write the discussion yourself; do not let GitHub create it from the release (`discussion_category_name`). That discussion's body is the release notes, so the notification the contributors receive would carry the changelog and none of the post links.
+
+Counts: contributors are the handles in the version's `### Contributors` section, first-time means no credit in an earlier version's section, and pull requests are the merged contributor PRs that section names.
+
+```markdown
+vX.Y.Z is out: https://github.com/Jeffallan/claude-skills/releases/tag/vX.Y.Z
+
+<Two or three sentences: days since the last release, people, merged pull requests, first-time contributors, and the last release's contributor count for comparison. Thank them.>
+
+## What shipped
+
+- **<Area>:** <one line per highlight, at most five, in plain words>
+
+The full list is in the [changelog](https://github.com/Jeffallan/claude-skills/blob/main/CHANGELOG.md).
+
+## Share it
+
+Here are the posts acknowledging everyone's hard work. If you'd like to share or repost:
+
+- LinkedIn: <post URL>
+- X: <post URL>
+- Bluesky: <post URL>
+
+## Thank you
+
+<an @-mention for every handle in the version's Contributors section>
+
+## Want to help with the next one?
+
+Open issues are here: https://github.com/Jeffallan/claude-skills/issues
+```
 
 ---
 

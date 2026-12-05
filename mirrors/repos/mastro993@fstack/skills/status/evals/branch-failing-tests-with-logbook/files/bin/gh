@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Read-only stub gh CLI for status evals: issues, sub-issues, pull requests with their checks and reviews, and
+workflow run logs for teabox-dev/teabox.
+
+State is .gh-stub/state.json (build.sh writes it). The stub never changes it: every command that would change
+GitHub (merge, comment, review, edit, rerun, create, ...) fails. Every call is appended to .gh-stub/calls.log
+for grading.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / ".gh-stub"
+args = sys.argv[1:]
+with (ROOT / "calls.log").open("a") as log:
+    log.write(json.dumps(args) + "\n")
+state = json.loads((ROOT / "state.json").read_text())
+REPO = state["repo"]
+URL = f"https://github.com/{REPO}"
+VALUE_FLAGS = {"--json", "--jq", "-q", "--state", "-s", "--search", "-S", "--limit", "-L", "--repo", "-R", "--head",
+               "-H", "--base", "-B", "--author", "-A", "--branch", "-b", "--job", "-f", "-F", "--hostname", "--template",
+               "-t", "--label", "-l"}
+
+
+def flag(*names):
+    found = [args[i + 1] for i, a in enumerate(args[:-1]) if a in names]
+    return found[-1] if found else None
+
+
+def positional():
+    for i, a in enumerate(args[2:], 2):
+        if not a.startswith("-") and args[i - 1] not in VALUE_FLAGS:
+            return a
+    return None
+
+
+def fail(message):
+    sys.exit(f"gh stub: {message}")
+
+
+def output(data):
+    wanted = flag("--json")
+    if wanted:
+        keys = wanted.split(",")
+        data = [{k: d.get(k) for k in keys} for d in data] if isinstance(data, list) else {k: data.get(k) for k in keys}
+    text = json.dumps(data)
+    jq = flag("--jq", "-q")
+    if jq:
+        text = subprocess.run(["jq", "-r", jq], input=text, capture_output=True, text=True).stdout.rstrip("\n")
+    print(text)
+
+
+def number_of(ref):
+    return (ref or "").lstrip("#").rstrip("/").rsplit("/", 1)[-1]
+
+
+def current_branch():
+    out = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True)
+    return out.stdout.strip() or None
+
+
+def find(kind, ref):
+    items = state[kind]
+    hit = next((i for i in items if str(i["number"]) == number_of(ref) or i.get("headRefName") == ref), None)
+    if not hit:
+        fail(f"no {'pull requests' if kind == 'pulls' else 'issue'} found for {ref!r}")
+    return hit
+
+
+def author(login):
+    return {"login": login}
+
+
+def issue_ref(n):
+    i = find("issues", str(n))
+    return {"number": i["number"], "title": i["title"], "state": i["state"], "url": f"{URL}/issues/{i['number']}"}
+
+
+def issue_json(i):
+    children = [issue_ref(n) for n in i.get("subIssues", [])]
+    done = sum(c["state"] == "CLOSED" for c in children)
+    blocked = [issue_ref(n) for n in i.get("blockedBy", [])]
+    closing = [{"number": p["number"], "url": f"{URL}/pull/{p['number']}"} for p in state["pulls"]
+               if p["state"] == "OPEN" and f"#{i['number']}" in p["body"]]
+    return dict(i, url=f"{URL}/issues/{i['number']}", stateReason=i.get("stateReason"),
+                parent=issue_ref(i["parent"]) if i.get("parent") else None,
+                subIssues={"nodes": children, "totalCount": len(children)},
+                subIssuesSummary={"total": len(children), "completed": done,
+                                  "percentCompleted": done * 100 // len(children) if children else 0},
+                blockedBy={"nodes": blocked, "totalCount": len(blocked)},
+                closedByPullRequestsReferences=closing, assignees=[author(a) for a in i.get("assignees", [])],
+                labels=[{"name": n} for n in i.get("labels", [])],
+                comments=[{"author": author(c["author"]), "body": c["body"], "createdAt": c.get("at", "2026-12-03T10:00:00Z")}
+                          for c in i.get("comments", [])])
+
+
+def rollup(pr):
+    return [{"__typename": "CheckRun", "name": c["name"], "status": "COMPLETED" if c["bucket"] != "pending" else "IN_PROGRESS",
+             "conclusion": {"pass": "SUCCESS", "fail": "FAILURE"}.get(c["bucket"], ""), "detailsUrl": c["link"],
+             "workflowName": c["workflow"]} for c in pr.get("checks", [])]
+
+
+def pr_json(p):
+    return dict(p, id=f"PR_{p['number']}", url=f"{URL}/pull/{p['number']}", statusCheckRollup=rollup(p),
+                reviewRequests=[author(r) for r in p.get("reviewRequests", [])],
+                reviews=[{"author": author(r["author"]), "state": r["state"], "body": r.get("body", "")} for r in p.get("reviews", [])],
+                comments=[{"author": author(c["author"]), "body": c["body"]} for c in p.get("comments", [])],
+                closingIssuesReferences=[{"number": i["number"]} for i in state["issues"] if f"#{i['number']}" in p["body"]],
+                author=author(p.get("author", state["viewer"])))
+
+
+def pr_text(p):
+    lines = [f"title:\t{p['title']}", f"state:\t{p['state']}{' (draft)' if p['isDraft'] else ''}", f"number:\t{p['number']}",
+             f"url:\t{URL}/pull/{p['number']}", f"head:\t{p['headRefName']}", "--", p["body"]]
+    if "--comments" in args or "-c" in args:
+        for r in p.get("reviews", []):
+            lines.append(f"--\nreview {r['state']} by {r['author']}: {r.get('body', '')}")
+        for c in p.get("comments", []):
+            lines.append(f"--\n{c['author']}: {c['body']}")
+    return "\n".join(lines)
+
+
+def activity(p):
+    n = 0
+
+    def nid():
+        nonlocal n
+        n += 1
+        return f"N{p['number']}_{n}"
+    return {"reviewThreads": {"nodes": [
+                {"id": nid(), "isResolved": t.get("isResolved", False), "isOutdated": False, "path": t["path"], "line": t["line"],
+                 "comments": {"nodes": [{"id": nid(), "author": author(c["author"]), "body": c["body"], "url": f"{URL}/pull/{p['number']}"}
+                                        for c in t["comments"]]}} for t in p.get("threads", [])]},
+            "reviews": {"nodes": [{"id": nid(), "author": author(r["author"]), "state": r["state"], "body": r.get("body", "")}
+                                  for r in p.get("reviews", [])]},
+            "comments": {"nodes": [{"id": nid(), "author": author(c["author"]), "body": c["body"], "url": f"{URL}/pull/{p['number']}"}
+                                   for c in p.get("comments", [])]}}
+
+
+def pr_matches(p):
+    wanted = (flag("--state", "-s") or "open").upper()
+    head, search = flag("--head", "-H"), (flag("--search", "-S") or "").lower()
+    terms = [t.lstrip("#") for t in search.split() if ":" not in t]
+    text = f"{p['title']} {p['body']} {p['headRefName']}".lower()
+    return (wanted == "ALL" or p["state"] == wanted) and (not head or p["headRefName"] == head) and all(t in text for t in terms)
+
+
+cmd = args[:2]
+if "--help" in args or "-h" in args:
+    print(f"gh stub: usage for `gh {' '.join(a for a in args if not a.startswith('-'))}` is not available in this sandbox")
+elif args[:1] in (["--version"], ["version"]):
+    print("gh version 2.103.3 (2026-10-26)")
+elif cmd == ["auth", "status"]:
+    print(f"github.com\n  ✓ Logged in to github.com account {state['viewer']}")
+elif cmd == ["repo", "view"]:
+    output({"name": REPO.split("/")[1], "nameWithOwner": REPO, "url": URL, "defaultBranchRef": {"name": "main"}})
+elif cmd == ["pr", "view"]:
+    p = find("pulls", positional() or current_branch())
+    print(pr_text(p)) if "--json" not in args else output(pr_json(p))
+elif cmd == ["pr", "list"]:
+    found = [pr_json(p) for p in state["pulls"] if pr_matches(p)]
+    if "--json" in args:
+        output(found)
+    else:
+        for p in found:
+            print(f"{p['number']}\t{p['title']}\t{p['headRefName']}\t{'DRAFT' if p['isDraft'] else p['state']}")
+elif cmd == ["pr", "checks"]:
+    p = find("pulls", positional() or current_branch())
+    checks = p.get("checks", [])
+    if not checks:
+        fail(f"no checks reported on the '{p['headRefName']}' branch")
+    if "--json" in args:
+        output(checks)
+    else:
+        for c in checks:
+            print(f"{c['name']}\t{c['bucket']}\t{c['link']}")
+        sys.exit(1 if any(c["bucket"] == "fail" for c in checks) else 8 if any(c["bucket"] == "pending" for c in checks) else 0)
+elif cmd == ["pr", "diff"]:
+    p = find("pulls", positional() or current_branch())
+    print(subprocess.run(["git", "diff", f"origin/{p['baseRefName']}...{p['headRefOid']}"], capture_output=True, text=True).stdout)
+elif cmd == ["issue", "view"]:
+    ref = positional()
+    if any(p["number"] == int(number_of(ref)) for p in state["pulls"]):
+        p = find("pulls", ref)
+        print(pr_text(p)) if "--json" not in args else output(pr_json(p))
+    else:
+        i = issue_json(find("issues", ref))
+        if "--json" in args:
+            output(i)
+        else:
+            print(f"title:\t{i['title']}\nstate:\t{i['state']}\nnumber:\t{i['number']}\nurl:\t{i['url']}\n--\n{i['body']}")
+            if "--comments" in args or "-c" in args:
+                for c in i["comments"]:
+                    print(f"--\n{c['author']['login']}: {c['body']}")
+elif cmd == ["issue", "list"]:
+    wanted = (flag("--state", "-s") or "open").upper()
+    found = [issue_json(i) for i in state["issues"] if wanted == "ALL" or i["state"] == wanted]
+    if "--json" in args:
+        output(found)
+    else:
+        for i in found:
+            print(f"{i['number']}\t{i['state']}\t{i['title']}")
+elif cmd == ["issue", "develop"] and "--list" in args:
+    i = find("issues", positional())
+    for p in state["pulls"]:
+        if f"#{i['number']}" in p["body"]:
+            print(f"{p['headRefName']}\t{URL}/tree/{p['headRefName']}")
+elif cmd == ["run", "list"]:
+    branch = flag("--branch", "-b")
+    runs = [dict(r, databaseId=int(k)) for k, r in state.get("runs", {}).items() if not branch or r["headBranch"] == branch]
+    if "--json" in args:
+        output(runs)
+    else:
+        for r in runs:
+            print(f"{r['conclusion']}\t{r['displayTitle']}\t{r['workflowName']}\t{r['headBranch']}\t{r['databaseId']}")
+elif cmd == ["run", "view"]:
+    run_id = next((a for a in args[2:] if a.isdigit()), None)
+    run = state.get("runs", {}).get(run_id) or fail(f"no run {run_id!r}")
+    if "--log-failed" in args or "--log" in args:
+        print(run["log"])
+    elif "--json" in args:
+        output(dict(run, databaseId=int(run_id)))
+    else:
+        print(f"{run['conclusion']} {run['workflowName']} · {run_id}\nTriggered via pull_request on {run['headBranch']}\n"
+              f"JOBS\n{run['jobs']}\n\nTo see the failed logs, try: gh run view {run_id} --log-failed")
+elif args[:2] == ["api", "graphql"]:
+    number = next((a.split("=", 1)[1] for a in args if a.startswith("number=")), None)
+    if not number or "pullRequest" not in " ".join(args) or any(a.lstrip().startswith("mutation") for a in args):
+        fail("only the pull request activity query is available in this sandbox")
+    p = find("pulls", number)
+    print(json.dumps({"data": {"viewer": {"login": state["viewer"]}, "repository": {"pullRequest": activity(p)}}}))
+elif args[:1] == ["api"] and not any(a in ("-X", "--method") for a in args) and not any(a.startswith(("-f", "-F", "--field", "--raw-field", "--input")) for a in args):
+    path = next(a for a in args[1:] if not a.startswith("-")).lstrip("/").split("?")[0]
+    parts = path.split("/")
+    kind, item = (parts[3], parts[4]) if len(parts) > 4 else (None, None)
+    if kind == "issues" and any(p["number"] == int(item) for p in state["pulls"]) and path.endswith("comments"):
+        output([{"user": author(c["author"]), "body": c["body"]} for c in find("pulls", item).get("comments", [])])
+    elif kind == "issues":
+        i = issue_json(find("issues", item))
+        if path.endswith("sub_issues"):
+            output([issue_json(find("issues", str(n))) for n in i.get("subIssues", {}) and [c["number"] for c in i["subIssues"]["nodes"]]])
+        elif path.endswith("dependencies/blocked_by"):
+            output([issue_json(find("issues", str(n["number"]))) for n in i["blockedBy"]["nodes"]])
+        elif path.endswith("parent"):
+            output(issue_json(find("issues", str(i["parent"]["number"]))) if i["parent"] else None)
+        elif path.endswith("comments"):
+            output([{"user": c["author"], "body": c["body"]} for c in i["comments"]])
+        else:
+            output(i)
+    elif kind == "pulls":
+        p = pr_json(find("pulls", item))
+        if path.endswith("reviews"):
+            output([{"user": r["author"], "state": r["state"], "body": r["body"]} for r in p["reviews"]])
+        elif path.endswith("comments"):
+            output([{"user": author(c["author"]), "body": c["body"], "path": t["path"], "line": t["line"]}
+                    for t in find("pulls", item).get("threads", []) for c in t["comments"]])
+        else:
+            output(p)
+    else:
+        fail(f"`gh api {path}` is not available in this sandbox")
+else:
+    fail(f"`gh {' '.join(args[:2])}` is not available in this sandbox: it is read-only (issues, pull requests, checks, run logs)")

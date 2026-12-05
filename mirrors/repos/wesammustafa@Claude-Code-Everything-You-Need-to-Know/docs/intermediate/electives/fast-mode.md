@@ -2,6 +2,8 @@
 
 <sub>**Intermediate** · Elective · about 10 minutes · Needs: [Pick the model and effort](../03-model-and-effort.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. Learn this level in the course's [Intermediate level](../../../courses/real-world/docs/intermediate/README.md). The page stays only because Claude Code Quest's tests are built from it.
+
 > [!NOTE]
 > "Fast mode for Claude Opus 5.5 is available, and fast mode for Claude Opus 5 and Claude Opus 4.8 is in research preview." ([Speed up responses with fast mode](https://code.claude.com/docs/en/fast-mode))
 

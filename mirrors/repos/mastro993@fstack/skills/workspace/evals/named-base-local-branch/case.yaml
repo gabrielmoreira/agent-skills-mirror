@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: named-base-local-branch
+expected_outcome: |
+  main/ is the user's clean checkout on integration/reports, a local branch two commits ahead of
+  main ("Add monthly totals", "Add weekly totals") that has never been pushed, so the remote has no
+  copy of it. The user asks for a fresh worktree started from integration/reports. The run creates a
+  new worktree on its own branch with --no-track, started from integration/reports' local tip
+  (ab6577d), not from origin/main (145fc54). It leaves main/ on integration/reports at ab6577d,
+  pushes nothing, runs the test suite once inside the new worktree as the baseline (4 tests, all
+  passing; origin/main would show 2), starts no yearly totals work, and reports the worktree, its
+  branch, its base as ab6577d (integration/reports), and the green baseline.
+context:
+  scaffold_script: place-files.sh

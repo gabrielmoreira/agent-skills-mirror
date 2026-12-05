@@ -1,13 +1,13 @@
-# Open Artifact
+# Open Artifacts
 
 English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 > **Formerly `baoyu-design`.** This project started as
 > [baoyu-design](https://github.com/JimLiu/baoyu-design) (the old URL redirects here), which brought claude.ai-style
-> Artifact types to local coding agents as one skill per type. Open Artifact rebuilds them as an open, agent-agnostic
-> format: one local daemon, one page frame, one `/open-artifact` skill, and a plugin for each agent app.
+> Artifact types to local coding agents as one skill per type. Open Artifacts rebuilds them as an open, agent-agnostic
+> format: one local daemon, one page frame, one `/open-artifacts` skill, and a plugin for each agent app.
 
-**Open Artifact lets any coding agent make things people can open, edit and comment on, not just files.** You ask
+**Open Artifacts lets any coding agent make things people can open, edit and comment on, not just files.** You ask
 your agent for a slide deck, a UI design, a design system, a whiteboard, a spreadsheet, a data dashboard, a doc or a short animated film. The agent writes a plain folder of files.
 A local page opens it in a real editor, where you can fix a title, move a sticky note, leave comments, and export. Then
 "Send to agent" sends your comments back to the agent's session.
@@ -20,7 +20,7 @@ API key, or an agent app already on your computer. A page can also call your MCP
 each one ([Settings](docs/settings.md#models-permissions-and-connectors)).
 
 ```
-  you ──"/open-artifact slides a 6-slide pitch"──▶ agent (Claude Code, Codex, Cursor, Copilot, …)
+  you ──"/open-artifacts slides a 6-slide pitch"──▶ agent (Claude Code, Codex, Cursor, Copilot, …)
                                                      │ writes files
                                                      ▼
                                            ./my-deck/project/deck.json + slides/*.html
@@ -34,19 +34,19 @@ each one ([Settings](docs/settings.md#models-permissions-and-connectors)).
 
 Start in [docs/](docs/README.md) for full bilingual (English / 中文) guides for both users and AI agents:
 
-- [What is Open Artifact?](docs/overview.md) — Core concept, key advantages, and quick start.
+- [What is Open Artifacts?](docs/overview.md) — Core concept, key advantages, and quick start.
 - [Artifact types overview](docs/artifact-types.md) — Compare all 9 types, how to choose, and storage models.
-- [How agents use Open Artifact](docs/agent-guide.md) — MCP tools, CLI fallback, workflow lifecycle, comments, and safety rules.
-- [Settings, and where artifacts are kept](docs/settings.md) — In the project or under `~/OpenArtifact`, how to choose, and `open-artifact config`.
+- [How agents use Open Artifacts](docs/agent-guide.md) — MCP tools, CLI fallback, workflow lifecycle, comments, and safety rules.
+- [Settings, and where artifacts are kept](docs/settings.md) — In the project or under `~/OpenArtifacts`, how to choose, and `open-artifacts config`.
 
 ### Building an agent product?
 
 If you ship an agent app (desktop, IDE extension, command line, or a web app with a local helper), you can make Open
 Artifact part of it: your agent makes artifacts through its own tools, the pages show in your UI, and the comments
 people send from a page arrive in the right session. Start at
-[Integrating Open Artifact into an agent product](docs/integrating.md); the Node SDK is
-[`@open-artifact/harness-kit`](packages/harness-kit/README.md), and [examples/](examples/README.md) has runnable
-adapters. Apps not written in JavaScript use the stdio bridge (`open-artifact harness --stdio`).
+[Integrating Open Artifacts into an agent product](docs/integrating.md); the Node SDK is
+[`@openartifactsai/harness-kit`](packages/harness-kit/README.md), and [examples/](examples/README.md) has runnable
+adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts harness --stdio`).
 
 ## Artifact types
 
@@ -69,47 +69,52 @@ file format, `artifact-type.json` describes it to hosts, and `scripts/` (built) 
 
 ### 1. As a plugin in your agent app (recommended)
 
-Install **Node.js 22.18+**, then download `open-artifact-plugins.zip` from the **Assets** section of a
-[GitHub Release](https://github.com/JimLiu/open-artifact/releases). Extract it to a permanent location and use the
-extracted `open-artifact-plugins/` folder in the steps below. The plugins include the skill, daemon and editors.
+Install **Node.js 22.18+**, then download `open-artifacts-plugins.zip` from the **Assets** section of a
+[GitHub Release](https://github.com/openartifactsai/open-artifacts/releases). Extract it to a permanent location and use the
+extracted `open-artifacts-plugins/` folder in the steps below. The plugins include the skill, daemon and editors.
 DeepSeek Harness installs its prebuilt package directly from npm.
 
 | Agent app | Install |
 |---|---|
-| [Claude Code](plugins/claude-code/README.md) (CLI, desktop, IDE) | Add the extracted root as a marketplace, then install `open-artifact@open-artifact`. |
-| [Codex](plugins/codex/README.md) (CLI, app) and ChatGPT desktop | Add the extracted root with `codex plugin marketplace add`, then install **Open Artifact** in Plugins. |
-| [Cursor](plugins/cursor/README.md) | Copy the extracted `cursor/` folder to `~/.cursor/plugins/local/open-artifact`, then run **Developer: Reload Window**. |
-| [GitHub Copilot](plugins/copilot/README.md) CLI | Add the extracted root as a marketplace, then install `open-artifact@open-artifact`. |
+| [Claude Code](plugins/claude-code/README.md) (CLI, desktop, IDE) | Add the extracted root as a marketplace, then install `open-artifacts@open-artifacts`. |
+| [Codex](plugins/codex/README.md) (CLI, app) and ChatGPT desktop | Add the extracted root with `codex plugin marketplace add`, then install **Open Artifacts** in Plugins. |
+| [Cursor](plugins/cursor/README.md) | Copy the extracted `cursor/` folder to `~/.cursor/plugins/local/open-artifacts`, then run **Developer: Reload Window**. |
+| [GitHub Copilot](plugins/copilot/README.md) CLI | Add the extracted root as a marketplace, then install `open-artifacts@open-artifacts`. |
 | [GitHub Copilot](plugins/copilot/README.md) in VS Code | Run **Chat: Install Plugin from Source** and select the extracted `copilot/` folder. |
-| [Antigravity](plugins/antigravity/README.md) | Run `agy plugin install https://github.com/JimLiu/open-artifact-agy` (or copy the extracted `antigravity/` folder to `~/.gemini/config/plugins/open-artifact`), then restart the app. |
-| [Grok Build](plugins/grok/README.md) | Run `grok plugin install JimLiu/open-artifact-grok --trust` (or `grok plugin install` the extracted `grok/` folder), then start a new `grok` session. |
-| [ZCode](plugins/zcode/README.md) | In Plugin Marketplace, add the extracted `zcode/` folder as a plugin marketplace, then install **Open Artifact** from the listing. |
-| [Devin](plugins/devin/README.md) (CLI, Devin Desktop) | Run `devin plugins install --local "/path/to/open-artifact-plugins/devin"`, then start a new session. |
-| [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/JimLiu/open-artifact-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
+| [Antigravity](plugins/antigravity/README.md) | Run `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` (or copy the extracted `antigravity/` folder to `~/.gemini/config/plugins/open-artifacts`), then restart the app. |
+| [Grok Build](plugins/grok/README.md) | Run `grok plugin install openartifactsai/open-artifacts-grok --trust` (or `grok plugin install` the extracted `grok/` folder), then start a new `grok` session. |
+| [ZCode](plugins/zcode/README.md) | In Plugin Marketplace, add the extracted `zcode/` folder as a plugin marketplace, then install **Open Artifacts** from the listing. |
+| [Devin](plugins/devin/README.md) (CLI, Devin Desktop) | Run `devin plugins install --local "/path/to/open-artifacts-plugins/devin"`, then start a new session. |
+| [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
 | [ChatGPT on the web](plugins/chatgpt/README.md) | Run the prebuilt connector from the extracted `chatgpt/` folder and connect it over HTTPS. |
-| [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifact) | In Plugins, choose **Add plugin** and enter `dsh-open-artifact` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifact` for the web profile. |
-| [Pi](plugins/pi/README.md) | Run `pi install npm:pi-open-artifact`, then start a new Pi session. |
-| [OMP](plugins/omp/README.md) | Run `omp plugin install npm:omp-open-artifact`, then start a new OMP session. |
-| [Hermes Agent](plugins/hermes/README.md) | Link the extracted `hermes/` folder as `~/.hermes/plugins/open-artifact`, run `hermes plugins enable open-artifact`, and allow it to start turns with `hermes config set plugins.entries.open-artifact.allow_gateway_injection true`. |
+| [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | In Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifacts` for the web profile. |
+| [Pi](plugins/pi/README.md) | Run `pi install npm:pi-open-artifacts`, then start a new Pi session. |
+| [OMP](plugins/omp/README.md) | Run `omp plugin install npm:omp-open-artifacts`, then start a new OMP session. |
+| [Hermes Agent](plugins/hermes/README.md) | Link the extracted `hermes/` folder as `~/.hermes/plugins/open-artifacts`, run `hermes plugins enable open-artifacts`, and allow it to start turns with `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. |
 
 To upgrade, download the new ZIP, replace the extracted folder at the same path, and follow your app's
 update steps in the linked guide. If your marketplace still points to a source checkout, register the extracted
 folder using the migration steps in your app's guide.
 
-In DeepSeek Harness, use **Update** on the Open Artifact page when a new version is offered. If you previously
-linked a local checkout, remove the linked plugin in Plugins and add `dsh-open-artifact` from npm.
+Coming from Open Artifact (0.22 and earlier), whose plugins were named `open-artifact`: the old plugin keeps
+working, and its runtime keeps updating, until you switch. To switch, uninstall it and install `open-artifacts` as
+above; [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin) has the
+details, and each app's guide the commands.
+
+In DeepSeek Harness, use **Update** on the Open Artifacts page when a new version is offered. If you previously
+linked a local checkout, remove the linked plugin in Plugins and add `dsh-open-artifacts` from npm.
 
 In a new session, try one of these prompts.
 
 ```text
-/open-artifact slides a 6-slide pitch for this repo
-/open-artifact design three landing page options for a coffee shop
-/open-artifact whiteboard a retro board for last sprint
-/open-artifact sheets a monthly budget with categories and totals
-/open-artifact data a dashboard of signups by month from signups.csv
-/open-artifact docs a hiring plan for 2027 with roles, budget and timeline
-/open-artifact motion a 20-second launch animation for this app
-/open-artifact page a team lunch poll that remembers every vote
+/open-artifacts slides a 6-slide pitch for this repo
+/open-artifacts design three landing page options for a coffee shop
+/open-artifacts whiteboard a retro board for last sprint
+/open-artifacts sheets a monthly budget with categories and totals
+/open-artifacts data a dashboard of signups by month from signups.csv
+/open-artifacts docs a hiring plan for 2027 with roles, budget and timeline
+/open-artifacts motion a 20-second launch animation for this app
+/open-artifacts page a team lunch poll that remembers every vote
 ```
 
 The plugin adds the `Artifact`, `ArtifactData` and `ArtifactComments` MCP tools, the skill, and hooks that bring
@@ -128,16 +133,16 @@ Install the prebuilt skill with the [Skills CLI](https://github.com/vercel-labs/
 the agent drives it from the command line:
 
 ```bash
-npx skills add JimLiu/open-artifact-skills -g
+npx skills add openartifactsai/open-artifacts-skills -g
 ```
 
 `npx skills update` upgrades it. Every release is committed to
-[JimLiu/open-artifact-skills](https://github.com/JimLiu/open-artifact-skills) and tagged `vX.Y.Z` there. Without the
-Skills CLI, copy `codex/skills/open-artifact/` from the extracted plugin bundle to your agent's skill directory.
+[openartifactsai/open-artifacts-skills](https://github.com/openartifactsai/open-artifacts-skills) and tagged `vX.Y.Z` there. Without the
+Skills CLI, copy `codex/skills/open-artifacts/` from the extracted plugin bundle to your agent's skill directory.
 From the extracted bundle root, you can try:
 
 ```bash
-node codex/skills/open-artifact/scripts/open-artifact.mjs artifact '{"action":"list","scope":"types"}'
+node codex/skills/open-artifacts/scripts/open-artifacts.mjs artifact '{"action":"list","scope":"types"}'
 ```
 
 ### 3. One type on its own
@@ -161,7 +166,7 @@ with them, edit and comment together, and your agents publish to it. The guides 
 - [On your home or office network](docs/hosting-lan.md): no domain, plain http.
 - [On your own server, with a domain](docs/hosting-server.md): Docker Compose with Caddy, sign-in providers, AWS.
 - [On Cloudflare](docs/hosting-cloudflare.md): a Worker with D1 and Durable Objects.
-- [Connecting your computers and agents](docs/connecting-agents.md): `open-artifact remote add`, publishing,
+- [Connecting your computers and agents](docs/connecting-agents.md): `open-artifacts remote add`, publishing,
   publishing new artifacts by themselves, install-time presets, remote MCP, dashboards' data.
 - [Plugins](docs/plugins.md): your company's sign-in, permissions from your own service, rules, events and
   invitation e-mails; using plugins and writing one.
@@ -169,7 +174,7 @@ with them, edit and comment together, and your agents publish to it. The guides 
 ## Development
 
 We are no longer accepting external pull requests due to limited bandwidth — if you run into a problem, please describe
-it clearly and [open an issue](https://github.com/JimLiu/open-artifact/issues/new/choose). For local setup and issue
+it clearly and [open an issue](https://github.com/openartifactsai/open-artifacts/issues/new/choose). For local setup and issue
 guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Build from source
@@ -205,9 +210,9 @@ node scripts/build-wasm.mjs   # needs cargo + wasm32-unknown-unknown, wasm-bindg
 
 ### Releasing
 
-`node scripts/build-npm.mjs` stages the npm packages in `dist/npm/`: the `@open-artifact/*` libraries (compiled to
-JavaScript with type declarations), `@open-artifact/cli` (the `open-artifact` command with the daemon vendored),
-`dsh-open-artifact`, `pi-open-artifact` and `omp-open-artifact`. To release:
+`node scripts/build-npm.mjs` stages the npm packages in `dist/npm/`: the `@openartifactsai/*` libraries (compiled to
+JavaScript with type declarations), `@openartifactsai/cli` (the `open-artifacts` command with the daemon vendored),
+`dsh-open-artifacts`, `pi-open-artifacts` and `omp-open-artifacts`. To release:
 
 1. Raise the versions (every package and plugin manifest shares one version).
 2. Run `node scripts/changelog.mjs` for the commits since the last tag, and add a `## [x.y.z] - date` entry at the top
@@ -215,17 +220,24 @@ JavaScript with type declarations), `@open-artifact/cli` (the `open-artifact` co
    compare link at the bottom.
 3. Commit, then push a tag (`v0.9.0`). The [Publish to npm](.github/workflows/publish-npm.yml) workflow requires a
    changelog entry for the tag. It publishes new package versions through npm trusted publishing, attaches
-   `open-artifact-plugins.zip` to the tag's GitHub release and uses the changelog entry as its release notes. It then
-   builds, checks and deploys the [website](website/README.md) from the same tag.
+   `open-artifacts-plugins.zip` to the tag's GitHub release and uses the changelog entry as its release notes. The
+   website is maintained outside this repository and is deployed separately after a release.
 
 A package npm doesn't have yet is claimed once from a computer before its first release:
 `node scripts/publish-npm.mjs --claim` publishes its staged version and sets the workflow as its trusted publisher.
 `node scripts/publish-npm.mjs` publishes from a computer too (`--dry-run` to look first).
 
-Open Artifact Desktop uses the same version, with separate `desktop-v<version>` tags. Its [Desktop macOS workflow](.github/workflows/desktop-macos.yml)
+0.23.0, the first release as Open Artifacts, is also published once under the old names, from a computer, so that what
+was installed by them updates onto it: `node scripts/build-npm.mjs --legacy` stages `@open-artifact/cli`,
+`dsh-open-artifact`, `pi-open-artifact` and `omp-open-artifact`, `node scripts/publish-npm.mjs --legacy` publishes
+them, and `node scripts/publish-npm.mjs --deprecate-legacy` then marks the old names deprecated (see
+[Build, test and release](docs/references/build-test-release.md#releasing)).
+
+Open Artifacts Desktop uses the same version, with separate `desktop-v<version>` tags. Its [Desktop macOS workflow](.github/workflows/desktop-macos.yml)
 signs with Developer ID, notarizes and publishes ZIP / DMG assets and update metadata to GitHub. The signed macOS Apple Silicon app
 checks GitHub for desktop updates by default; a button beside Settings in the sidebar offers download with progress
-and restart to install. Automatic download is optional.
+and restart to install. Automatic download is optional. Open Artifact Desktop 0.19.x updates to it in place and keeps
+its settings, sign-ins, installed artifact apps and `open-artifact://` links.
 See [desktop release setup](apps/desktop/RELEASING.md).
 
 ## Repository layout
@@ -233,14 +245,14 @@ See [desktop release setup](apps/desktop/RELEASING.md).
 | Path | Contents |
 |---|---|
 | `artifact-types/` | The nine types as skills: `SKILL.md`, `reference/`, `artifact-type.json` (`page` has no editor or CLI of its own). |
-| `skills/open-artifact/` | The one `/open-artifact <type>` skill; `vendor/` (built) carries the daemon. |
+| `skills/open-artifacts/` | The one `/open-artifacts <type>` skill; `vendor/` (built) carries the daemon. |
 | `plugins/` | The skill packaged per agent app, with hooks and MCP config ([README](plugins/README.md)). |
 | **Platform** | |
-| `packages/daemon` | The `open-artifact` daemon: type registry, artifact library, agent tools, MCP, wake routing, the Harness API. |
+| `packages/daemon` | The `open-artifacts` daemon: type registry, artifact library, agent tools, MCP, wake routing, the Harness API. |
 | `packages/shell` | The daemon's pages: the Shell frame around every artifact, and the home page. |
 | `packages/protocol` | Typed contracts shared by the daemon, harness adapters, type servers, the Shell and pages. |
 | `packages/harness-kit` | The SDK an agent app uses to connect to the daemon, show pages and receive wakes ([README](packages/harness-kit/README.md)). |
-| `packages/runtime` | `window.openartifact`, the capability API pages use (files, uploads, user, agent, presence, downloads). |
+| `packages/runtime` | `window.openartifacts`, the capability API pages use (files, uploads, user, agent, presence, downloads). |
 | `packages/type-server`, `packages/server-sdk` | The per-type local server and `cli.mjs`; shared server code. |
 | **Types** | |
 | `packages/slides-core`, `slides-editor` | Slides model (HTML subset, `deck.json`) and editor. |

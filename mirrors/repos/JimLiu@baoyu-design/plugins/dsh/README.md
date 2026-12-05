@@ -1,7 +1,7 @@
-# Open Artifact for DeepSeek Harness
+# Open Artifacts for DeepSeek Harness
 
-`dsh-open-artifact` is the DeepSeek Harness (DSH) plugin of Open Artifact. It is a full adapter (level 3) built on
-`@open-artifact/harness-kit`, and the reference for an integration that shows pages inside the app. The integrator
+`dsh-open-artifacts` is the DeepSeek Harness (DSH) plugin of Open Artifacts. It is a full adapter (level 3) built on
+`@openartifactsai/harness-kit`, and the reference for an integration that shows pages inside the app. The integrator
 guide is [docs/integrating.md](../../docs/integrating.md).
 
 ## What it gives DSH
@@ -12,8 +12,8 @@ guide is [docs/integrating.md](../../docs/integrating.md).
 | Wakes | A comment or request from a page reaches the session that owns the artifact right away: a new turn when it idles, added to the running turn otherwise. The owner's words go in as the person's; a collaborator's message or a task result goes in as a notice. A session with no live agent is resumed through DSH's session controller (which answers with the agent, or in current DSH with `{ agent }` or `{ error }`); when nothing can take it, the answer is `failed` and the daemon keeps it in the inbox. | `src/server/wake.ts` |
 | New sessions | On the page of an artifact no session owns, the person picks **New session in DeepSeek Harness** with a model and reasoning effort from DSH's own catalog (`session.models`), and DSH starts a session whose first message is what they asked for (`session.start`). The session is started as the app starts one for the person (`sessionController.create`, `selectModel`, `prompt`), so the message is the person's own. It joins the workspace whose folder holds the artifact, else the first workspace the app lists (the plugin's `workspace` setting when it has none), and is attached at once. As in the app, DSH keeps the model picked as the default of its next new sessions. A model DSH no longer lists starts nothing. | `src/server/sessions.ts` |
 | Pages | `host.open` shows the Shell's `embed_url` in the session's Browser in the right sidebar, as a top-level view; what the Shell says comes back as `shell.event` | `src/server/host-open.ts`, `src/client/` |
-| Library | The Open Artifact page in the sidebar lists the library, with update checks and release notes. The page itself is `@open-artifact/library-page` (`packages/library-page`); the plugin gives it its routes, sessions, update offer and release notes, maps the page's `--oa-page-*` tokens onto DSH's (`src/client/styles.ts`), and adds the chat cards and the words that start a session (`src/client/words.ts`) | `src/server/routes.ts`, `updates.ts`, `changelog.ts`, `src/client/` |
-| Skill | `/open-artifact <type> …`, rendered by the daemon for DSH | `src/server/skill.ts` |
+| Library | The Open Artifacts page in the sidebar lists the library, with update checks and release notes. The page itself is `@openartifactsai/library-page` (`packages/library-page`); the plugin gives it its routes, sessions, update offer and release notes, maps the page's `--oa-page-*` tokens onto DSH's (`src/client/styles.ts`), and adds the chat cards and the words that start a session (`src/client/words.ts`) | `src/server/routes.ts`, `updates.ts`, `changelog.ts`, `src/client/` |
+| Skill | `/open-artifacts <type> …`, rendered by the daemon for DSH | `src/server/skill.ts` |
 | Status | A session going `running` and back to `idle` is passed on, so the Shell shows the agent working only while it is | `src/server/index.ts` |
 
 A request from a page shows in the chat as a card with the words the person typed (`userText`) and a chip of what was
@@ -36,7 +36,7 @@ before a page can use a model at all, and the Shell shows how much each artifact
 missing or rejected, the page tells you to sign in to DSH again; when its text does not fit the model's context, it
 says so.
 
-Each request is one request of DSH's model runtime, marked `open-artifact-sample`, outside every session: no session
+Each request is one request of DSH's model runtime, marked `open-artifacts-sample`, outside every session: no session
 reads or records it, and DSH runs none of its own tools for it (a page's tools run in the page). Limits:
 
 - One tier: DSH's default model. A page that asks for a fast or most capable one gets the default model.
@@ -47,11 +47,23 @@ reads or records it, and DSH runs none of its own tools for it (a page's tools r
 
 ## Install
 
-In DSH's Plugins, choose **Add plugin** and enter `dsh-open-artifact` as the npm package. In the CLI:
+In DSH's Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI:
 
 ```bash
-dsh plugin --profile web add dsh-open-artifact
+dsh plugin --profile web add dsh-open-artifacts
 ```
+
+## Switching from `dsh-open-artifact`
+
+Up to 0.22 the plugin was `dsh-open-artifact`. It keeps working until you switch, and its Open Artifact page offers it
+one last update, 0.23.0, after which it offers none (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). To
+switch, remove `dsh-open-artifact` in Plugins, then add `dsh-open-artifacts` as above. Keep only one of the two.
+
+A plugin added from a folder of this repository (a `link:` to `plugins/dsh`, as in development) is not updated by DSH
+and has no bridge: once the checkout has the rename, its `cordis.patch.yml` names `dsh-open-artifacts`, and DSH, which
+still knows it as `dsh-open-artifact`, does not load it (no Open Artifacts page in the sidebar). Build the checkout
+(`npm install && npm run build`), remove `dsh-open-artifact` in Plugins and add the folder again: it comes back as
+`dsh-open-artifacts`.
 
 ## Settings
 
@@ -59,7 +71,7 @@ dsh plugin --profile web add dsh-open-artifact
 | --- | --- | --- |
 | `agentName` | `Agent` | what the Shell calls the agent |
 | `autoStart` | `true` | start the daemon when none runs |
-| `daemonBin` | — | an `open-artifact.mjs` to start, skipping the runtime choice |
+| `daemonBin` | — | an `open-artifacts.mjs` to start, skipping the runtime choice |
 | `workspace` | — | the folder new artifacts go to when a session has none |
 
 ## Where artifacts go
@@ -67,16 +79,16 @@ dsh plugin --profile web add dsh-open-artifact
 New artifacts go in the session's folder (the `workspace` setting when a session has none): `artifacts/<slug>`. In a Git checkout the daemon adds
 `artifacts/.gitignore` when it makes that folder, so they stay out of `git status` (delete the file to track them).
 
-To keep them under your own Open Artifact folder instead (`~/OpenArtifact/<project>/<slug>`), run
-`open-artifact config set artifactsLocation home` in your terminal. Whether DSH lets its agent write outside the
+To keep them under your own Open Artifacts folder instead (`~/OpenArtifacts/<project>/<slug>`), run
+`open-artifacts config set artifactsLocation home` in your terminal. Whether DSH lets its agent write outside the
 working folder was not measured; when it does not, the agent sends the files through the daemon. See
 [Settings](../../docs/settings.md).
 
 ## How it starts the daemon
 
 DSH installs no dependencies of a plugin, so the build puts what the daemon needs into `vendor/`: the daemon as one
-file (`vendor/open-artifact.mjs`), the Shell and home pages, the type server and the built-in types, and the harness
-profiles (`src/server/vendor.ts`). It also writes `scripts/open-artifact.mjs` (the open-artifact skill's launcher) and
+file (`vendor/open-artifacts.mjs`), the Shell and home pages, the type server and the built-in types, and the harness
+profiles (`src/server/vendor.ts`). It also writes `scripts/open-artifacts.mjs` (the open-artifacts skill's launcher) and
 `vendor/runtime.json`, so the plugin folder is a runtime folder like the skill's: the plugin names it in `hello`, the
 daemon records it, and another app on this computer can start it.
 
@@ -84,28 +96,28 @@ When no daemon runs, the kit chooses among this vendored runtime, the runtimes o
 ones under `<home>/runtime/<version>/`, and starts the newest compatible one. A newer runtime already on the computer
 wins; the vendored one is never older than what runs, since `hello` declares it and the daemon replaces an older
 running one. The plugin declares its runtime with `update: "bundled"`: DSH's plugin manager updates the plugin, and the
-runtime with it ([runtime](../../docs/integrating/runtime.md)). `daemonBin` or `OPEN_ARTIFACT_DAEMON_BIN` names one
+runtime with it ([runtime](../../docs/integrating/runtime.md)). `daemonBin` or `OPEN_ARTIFACTS_DAEMON_BIN` names one
 entry instead and skips the choice.
 
 ## Remote type pages
 
 DSH declares `embed: { origins: [], mode: 'view', remote: 'allow' }` (`src/server/index.ts`): a remote type's page
 (one served from another computer) is shown without asking. DSH chose `allow` because its Browser tab is a
-general-purpose browser that goes wherever the person or the agent sends it, with no allowlist for Open Artifact to
+general-purpose browser that goes wherever the person or the agent sends it, with no allowlist for Open Artifacts to
 widen, and remote pages opened in that tab before the move to the kit too. `ask` would need an `allowRemote` dialog,
-for which DSH has no API. `open-artifact doctor --harness dsh` shows the policy for each remote type
+for which DSH has no API. `open-artifacts doctor --harness dsh` shows the policy for each remote type
 ([remote types](../../docs/integrating/remote-types.md)).
 
 ## Build and test
 
 ```bash
-node plugins/dsh/scripts/build.mjs     # lib/, vendor/, scripts/open-artifact.mjs and skills/open-artifact/SKILL.md (run by npm run build)
+node plugins/dsh/scripts/build.mjs     # lib/, vendor/, scripts/open-artifacts.mjs and skills/open-artifacts/SKILL.md (run by npm run build)
 node --test plugins/dsh/test/*.test.ts # part of npm test
 ```
 
 `--no-vendor` leaves `vendor/` as it is. Otherwise a missing build output (run `npm run build` first) or a daemon that
 does not bundle fails the build.
 
-`node plugins/dsh/test/look/look.mjs capture <dir>` renders the Open Artifact page in Chrome in 19 states and 4 looks
+`node plugins/dsh/test/look/look.mjs capture <dir>` renders the Open Artifacts page in Chrome in 19 states and 4 looks
 (light, dark, with and without macOS) on a fake DSH, and `compare <a> <b>` diffs two captures: DOM, computed styles
 and pixels. It is not part of `npm test`; run it before and after a change to the page's markup or CSS.

@@ -1,6 +1,6 @@
 # Notes for coding agents
 
-Open Artifact is an open, local-first platform that lets any coding agent produce live, editable, commentable artifacts
+Open Artifacts is an open, local-first platform that lets any coding agent produce live, editable, commentable artifacts
 (slides, UI designs, design systems, whiteboards, spreadsheets, data dashboards, docs, and animated films) stored as
 plain folders on disk.
 
@@ -11,13 +11,12 @@ plain folders on disk.
 | Path | Role |
 | --- | --- |
 | `artifact-types/<type>/` | Self-contained type skills (`SKILL.md`, `reference/`, `artifact-type.json`, built `scripts/`). |
-| `skills/open-artifact/` | Unified `/open-artifact <type>` skill + vendored daemon. |
+| `skills/open-artifacts/` | Unified `/open-artifacts <type>` skill + vendored daemon. |
 | `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
 | `crates/` | Rust crates compiled to WebAssembly (`packages/wasm-*/generated/` is committed). |
 | `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `dsh`, `pi`, `omp`, `hermes`, `chatgpt`) and the Orca app plugin (`orca`). |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. |
-| `apps/desktop/` | Open Artifact Desktop (Electron, strict TypeScript): sidebar, tabs of artifacts, the library page as home, bundled runtime, no agent. Own `package.json`; not a workspace, not in `npm test`. |
-| `website/` | Official website: static site (`site/`) + live in-browser demos (`playground/`). Own builds and lockfiles; not a workspace, not in `npm test`. |
+| `apps/desktop/` | Open Artifacts Desktop (Electron, strict TypeScript): sidebar, tabs of artifacts, the library page as home, bundled runtime, no agent. Own `package.json`; not a workspace, not in `npm test`. |
 | `docs/` | Bilingual user & agent guides (`*.md` and `*.zh-CN.md`), `docs/types/`, the integrator guide (`docs/integrating*`, `docs/spec/`), and contributor `docs/references/`. |
 | `scripts/` | Build, plugin packaging, WASM, npm staging/publishing, and changelog scripts. |
 | `e2e/` | End-to-end tests driving built artifact types via CLI and Chrome DevTools Protocol. |
@@ -34,9 +33,8 @@ npm test                       # Unit tests (node --test)
 npm run check                  # typecheck + unit tests
 npm run e2e                    # Full E2E suite (supports: --only <suite>, --no-browser, --concurrency <n>)
 npm run test:sea               # Build and test the single executable (official Node 25.5+; not in npm test)
-open-artifact doctor --harness <name> [--session <id>]   # Check a setup; with --session, an app's conformance run
+open-artifacts doctor --harness <name> [--session <id>]   # Check a setup; with --session, an app's conformance run
 node scripts/build-wasm.mjs    # Only needed when modifying Rust crates in crates/
-node website/build.mjs         # Website (site + playground) → website/dist/; needs npm run build first; see website/README.md
 cd apps/desktop && npm run setup && npm run check   # Desktop app: needs npm run build && node scripts/build-skill.mjs first
 cd apps/desktop && npm run package && npm run test:packaged   # Desktop: local ad hoc macOS .app and its checks
 cd apps/desktop && npm run package:release      # Developer ID signed, notarized ZIP/DMG; see apps/desktop/RELEASING.md
@@ -48,8 +46,7 @@ The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` a
 release workflows' version), on Ubuntu, for every pull request and every push to
 `main`; it does not run `npm run e2e`. Check (Windows) (`ci-windows.yml`) runs the same steps on Windows, as a
 workflow of its own. Tests must pass on both: see "Tests that also run on Windows" in
-`docs/references/build-test-release.md`. Website (`website.yml`) builds `website/` and runs its checks in Chrome
-(`npm run verify` there) for the same pull requests and pushes.
+`docs/references/build-test-release.md`.
 
 ## Documentation sync rule (mandatory)
 
@@ -59,11 +56,11 @@ documentation in the same change—both English (`*.md`) and Simplified Chinese 
 | If you change… | Update these docs |
 | --- | --- |
 | An artifact type's features, commands, format, imports, or exports | `artifact-types/<type>/SKILL.md` (+ `reference/`), `artifact-types/<type>/artifact-type.json`, `docs/types/<type>.md` & `.zh-CN.md`, and `docs/artifact-types.md` & `.zh-CN.md` (plus `README.md` & `README.zh-CN.md` if summary/exports change). |
-| Add or remove an artifact type | All of the above, plus `skills/open-artifact/SKILL.md`, `docs/README.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `plugins/README.md`, `docs/references/artifact-types.md`, and the type lists in `.github/ISSUE_TEMPLATE/bug.yml` & `feature.yml`. |
-| MCP tools, CLI commands, hooks, or comment/wake behavior | `skills/open-artifact/SKILL.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, and `docs/references/architecture.md`. |
+| Add or remove an artifact type | All of the above, plus `skills/open-artifacts/SKILL.md`, `docs/README.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `plugins/README.md`, `docs/references/artifact-types.md`, and the type lists in `.github/ISSUE_TEMPLATE/bug.yml` & `feature.yml`. |
+| MCP tools, CLI commands, hooks, or comment/wake behavior | `skills/open-artifacts/SKILL.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, and `docs/references/architecture.md`. |
 | The Harness API, `harness-kit`, the Shell embed protocol, harness profiles, or `examples/harness-*` | `docs/integrating*.md` and `docs/integrating/` (EN & zh-CN), `docs/spec/` (EN & zh-CN), `packages/harness-kit/README.md`, the example's README. |
 | Agent app plugins or install steps | `plugins/<app>/README.md`, `plugins/README.md`, `README.md` & `README.zh-CN.md`. |
-| Where new artifacts go, a settings key, `open-artifact config`, or a shipped profile's `policy.artifacts` | `docs/settings.md` & `.zh-CN.md`, `plugins/README.md` and the app's `plugins/<app>/README.md`, `docs/spec/profile.md` & `.zh-CN.md`, `docs/references/architecture.md`. |
+| Where new artifacts go, a settings key, `open-artifacts config`, or a shipped profile's `policy.artifacts` | `docs/settings.md` & `.zh-CN.md`, `plugins/README.md` and the app's `plugins/<app>/README.md`, `docs/spec/profile.md` & `.zh-CN.md`, `docs/references/architecture.md`. |
 | Self-hosting, remotes, or host plugins | `docs/hosting*.md`, `docs/connecting-agents*.md`, `docs/plugins*.md` (both EN & zh-CN), `packages/host/README.md`. |
 | Build scripts, workspace packages, or release workflow | `AGENTS.md`, `docs/references/build-test-release.md`, `docs/references/architecture.md` (and `CONTRIBUTING.md` when local setup or issue guidelines change). |
 
@@ -72,11 +69,10 @@ See [docs/references/docs-maintenance.md](docs/references/docs-maintenance.md) f
 ## Releasing
 
 Every release gets a `CHANGELOG.md` entry written from commit history; the Publish to npm workflow refuses a tag
-without one and uses the entry as the GitHub release notes. A release also publishes the website: after npm, the
-workflow builds the tag, runs the website's checks and deploys it to openartifact.net (`website.yml`, with the
-`CLOUDFLARE_API_TOKEN` secret). A release is done only when that `website` job has passed.
+without one and uses the entry as the GitHub release notes. A release is done when that workflow has passed. The
+website (open-artifacts.ai) is maintained outside this repository and is deployed separately after a release.
 
-1. Raise the version everywhere it is kept (`@open-artifact/*` packages, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes`, every plugin
+1. Raise the version everywhere it is kept (`@openartifactsai/*` packages, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes`, every plugin
    manifest including `plugins/orca/orca-plugin.json`, and the marketplaces share one version).
 2. Run `node scripts/changelog.mjs` to list commits since the last `v*` tag (`node scripts/changelog.mjs <from> <to>`
    for another range).
@@ -86,10 +82,16 @@ workflow builds the tag, runs the website's checks and deploys it to openartifac
    profiles, the stdio bridge) also needs `### Integrators`; `--check` names the files.
 4. Check it with `node scripts/changelog.mjs --check x.y.z` (a shallow clone skips the Integrators rule with a
    warning; the publish workflow fetches full history, so it checks it), commit, tag `vx.y.z`, and push the tag.
+5. 0.23.0 only (the rename): new npm names are claimed first with `node scripts/publish-npm.mjs --claim`. Once the
+   workflow has passed, from a computer signed in to npm: `node scripts/build-npm.mjs --legacy`,
+   `node scripts/publish-npm.mjs --legacy` (the bridge packages under the old names), then
+   `node scripts/publish-npm.mjs --deprecate-legacy`; `--dry-run` first for each. See
+   `docs/references/build-test-release.md` (Releasing, step 7).
 
 Desktop's package and lockfile share the runtime version. Its separate `desktop-vx.y.z` tag triggers
 `.github/workflows/desktop-macos.yml` (Developer ID signing, notarization, native checks, immutable GitHub assets).
-Release packaging also generates `desktop-updates-darwin-arm64.json` from the signed ZIP for the desktop updater.
+Release packaging also generates `open-artifacts-updates-darwin-arm64.json` from the signed ZIP for the desktop updater,
+plus the files Open Artifact 0.19.x apps update from (`desktop-updates-darwin-arm64.json`, the ZIP under its old name).
 Use `mode=validate` before the first release; secrets live in `macos-release`. See `apps/desktop/RELEASING.md` (EN / zh-CN).
 
 ## Progressive-loading references

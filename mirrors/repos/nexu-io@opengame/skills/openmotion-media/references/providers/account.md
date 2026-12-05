@@ -6,7 +6,7 @@ Checked against OpenDesign media HTTP API (`/api/v1/media/*`) and `@powerformer/
 
 - Sign in via **Settings → Model providers → OpenDesign → Sign in with OpenDesign** (credentials live in the per-user account directory and are never returned to the Agent).
 - `openmotion_media_use(action="inspect")` refreshes billing and returns advisory `mediaEntitlement`, `plan`, `hasBalance`, `paidGenerationPolicy`, and `entitledModelIds` (never raw dollar balances). Free/Go report `not-included` for non-entitled media; `unknown` continues to discovery. Follow [setup guidance](../setup.md) for sign-in or **Upgrade to Plus**.
-- Live media catalog comes from `GET /api/v1/media/models?include_audio=true` (same parser as OpenDesign Cloud). Signed-in accounts also include built-in audio fallbacks (`elevenlabs-v3`, `byteplus-tts-2`, `elevenlabs-music-v2`) when omitted by remote catalog; live entries take precedence. Call `action="models", provider="account", modality=..., refresh=true` only when needed; never guess model IDs.
+- Live media catalog comes from `GET /api/v1/media/models?include_audio=true&expand=schema` (same parser as OpenDesign Cloud, storing compact `limits` and unshielded `schemaVoices` alongside `capabilities`, while in-memory 3D discovery consumes `expand=schema` `operations`, `parameters`, and `limits`). Signed-in accounts also include built-in audio fallbacks (`elevenlabs-v3`, `byteplus-tts-2`, `elevenlabs-music-v2`) when omitted by remote catalog; live entries take precedence. Call `action="models", provider="account", modality=..., refresh=true` only when needed; never guess model IDs.
 
 ```json
 {"action":"generate","requestId":"account-image-one","model":"account:CATALOGUE_MODEL_ID","modality":"image","prompt":"A ceramic cup","parameters":{}}

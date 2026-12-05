@@ -13,7 +13,7 @@
   import {
     MaterialPreset, ForwardAxis, createMaterial, createRoundedBox,
     createSunLight, createFillLight, createSkyGradient, createWaterSurface,
-    createDistantRange, createCloudLayer, createContactShadow, prepareModel,
+    createDistantRange, createCloudLayer, createContactShadow, prepareModel, applySemanticPalette,
   } from './vendor/VisualKit.js';
 
   scene.add(createSkyGradient({ sunDirection: [0.3, 0.25, -1] }));
@@ -22,7 +22,11 @@
   const stoneMat = createMaterial(MaterialPreset.STONE, { color: 0x9b7a5e });
   const pillar = createRoundedBox({ width: 1.4, height: 5.5, depth: 1.4, radius: 0.08, material: stoneMat });
   const pool = createWaterSurface({ size: [10, 10], quality: 'standard' }); // tick with pool.userData.update(dt) & addRipple(x, z, strength)
-  prepareModel(importedGltf.scene, { height: 1.8, ground: true, forwardAxis: ForwardAxis.POSITIVE_Z });
+  prepareModel(importedGltf.scene, {
+    height: 1.8, ground: true, forwardAxis: ForwardAxis.POSITIVE_Z,
+    // Optional: restyle built-in semantic white-box props (`opengame-kits:*`) to match the game's theme
+    palette: { primary: 0x1e293b, secondary: 0x334155, trim: 0xf59e0b, accent: 0xf43f5e, emissive: 0x38bdf8, glass: 0x0ea5e9 },
+  });
   ```
 - **Pooled single-draw-call combat VFX & trails (`./vendor/VfxKit.js`) — use instead of per-particle `THREE.Sprite` arrays or ad-hoc shaders:**
   ```js
@@ -90,7 +94,9 @@ rig.update(dt, optionalAimOverlayOrNull);                // persistent Quaternio
 
 ## 3. Screen-Dominance 3D Asset Budget
 
-Check live capability discovery (`openmotion_capability_discover` `modality:"3d"`) first, then allocate 3D budget strictly by **Screen-Dominance × Gameplay-Focus**:
+Check live capability discovery (`openmotion_capability_discover` `action: "describe"` on `3d-asset`) first to inspect each active 3D model's server-published `operations` and `parameters` schema, then allocate 3D budget strictly by **Screen-Dominance × Gameplay-Focus**:
+
+- **Schema-driven polygon, PBR & GLB discipline (applies to every 3D model):** OpenGame's Three.js runtime (`GLTFLoader` + `HumanoidRigController.js`) imports binary **`.glb`** only and targets `<= 150k` total scene triangles. Whenever a 3D model's schema exposes polygon-count or PBR parameters (such as `face_count` / `face_limit`, `enable_pbr` / `pbr`) or defaults to industrial high-poly counts, explicitly pass browser-safe polygon budgets (`~10k–30k` faces, or chain a `retopology`/`decimate` pass via `parameters.original_model_task_id`) and enable PBR textures. For animated humanoids, pick a GLB-producing rig/retarget route (not an FBX-only rig endpoint).
 
 - **P0 — Focal Interactive Subjects (first priority):** Near-camera player hero/vehicle, primary boss/rival, and signature handheld weapon. Never spend 3D calls on corner/background ornaments while P0 actors remain primitive stacks. Tag targets in `design/assets.csv` with `priority` (`P0-focal` / `P1-instanced`) and `reuse_count`.
 - **P1 — Reusable Primary-Sightline Landmarks (1–2 instanced props):** High-reuse foreground props (`reuse_count >= 2`, e.g., braziers, pillars, gates, turrets) placed via clones or `InstancedMesh`.
@@ -102,8 +108,9 @@ Check live capability discovery (`openmotion_capability_discover` `modality:"3d"
 | :---: | :--- | :--- | :--- |
 | **1** | **Rigged & animated GLB** (`3d-asset` `operation:"rig_retarget"` + `retarget`, or user/CC0 `.glb`) | Humanoid heroes, bosses, NPCs | `rig_retarget` chains up to 3 paid tasks (base → Mixamo rig → clip); reuse `rigTaskId` via 1-step `retarget` for additional clips. Drive via `HumanoidRigController.js` |
 | **2** | **Static PBR GLB** (`3d-asset` `image_to_model` / `text_to_model`, `rigPreset:"none"`) | Rigid objects: vehicles, weapons, instanced props/landmarks | Prefer `image_to_model` from 1 isolated concept. Never pass `quad:true` (returns FBX). Never use for articulated humanoids |
-| **3** | **Procedural PBR Three.js + 2D textures/skybox** | Arenas, terrain, modular architecture, non-humanoid rigs | Note: `3d-world` (`worldlabs-atlas`) is a multi-step pipeline (`atlasTextToImage` → `atlasGenerate` → `splats2Mesh` `.glb`; no runtime `.spz` renderer) — do not rely on a single `3d-world` call alone |
-| **4** | **Bundled CC0 fallback** (`templates/game-kits/characters/Mage.glb`, `Knight.glb`) | Stylized fantasy humanoids when live `3d-asset` is unavailable | Keep `LICENSE-KayKit.txt`; retint materials and attach props via `HumanoidRigController.js` |
+| **3** | **Built-in semantic white-box GLB kits** (search catalog with `{"action":"search_models","query":"opengame-kits"}` or prop keywords, then acquire the selected `opengame-kits:*` ID) | Stylized hard-surface vehicles, turrets/towers, weapons, gates/chests/portals, puzzle mechanisms (zero-cost, offline-safe, `26–291 KB`) | Acquiring returns a publish-safe `mediaUrl` (`/motion-api/assets/<assetId>/versions/<versionId>/file`), `semanticSlots`, and `movableNodes`. Embed `mediaUrl` directly, restyle to match the game's theme via `prepareModel(gltf.scene, { palette: { primary, secondary, trim, accent, emissive, glass } })`, and animate named sub-nodes (`turret_head`, `main_rotor`, `crystal`, `chest_lid`, `gear_drive`, etc.) |
+| **4** | **Procedural PBR Three.js + 2D textures/skybox** | Arenas, terrain, water, skyboxes, colliders, VFX | Note: `3d-world` (`worldlabs-atlas`) is a multi-step pipeline (`atlasTextToImage` → `atlasGenerate` → `splats2Mesh` `.glb`; no runtime `.spz` renderer) — do not rely on a single `3d-world` call alone |
+| **5** | **Bundled CC0 fallback** (`templates/game-kits/characters/Mage.glb`, `Knight.glb`) | Stylized fantasy humanoids when live `3d-asset` is unavailable | Keep `LICENSE-KayKit.txt`; retint materials and attach props via `HumanoidRigController.js` |
 
 **Timeout recovery & URLs:** On MCP timeout for `3d-asset`/`3d-world`, re-invoke `openmotion_capability_run` with the **identical `requestId` and arguments** to resume from the saved checkpoint without re-billing. Embed completed/imported GLBs by their literal `/motion-api/assets/<assetId>/versions/<versionId>/media` URL (never base64).
 

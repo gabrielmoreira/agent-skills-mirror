@@ -1,0 +1,3 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Pause work so someone else can pick it up, or resume paused work and re-check what it claims"

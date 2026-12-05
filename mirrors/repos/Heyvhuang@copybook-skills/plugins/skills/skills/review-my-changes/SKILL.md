@@ -1,6 +1,6 @@
 ---
 name: review-my-changes
-description: "Use when the user asks to review a branch, a pull request, a diff or their work in progress before merging, or to check what a change might break. Follows every changed function to its callers outside the diff, proves each finding by running it, and ranks them by how often and how badly they would hit, leaving small ones as notes. Not for reviewing UI against design and accessibility rules (review-ui-code)."
+description: "Use when the user asks to review a branch, a pull request, a diff, a patch or their work in progress before merging, wants a read-only pre-merge pass, or asks what a change or a dependency bump might break (affected callers, blast radius). Follows every changed function to its callers outside the diff, proves each finding by running it, and ranks them by how often and how badly they would hit, leaving small ones as notes. Not for reviewing UI against design and accessibility rules (review-ui-code)."
 license: MIT (see LICENSE)
 ---
 

@@ -2,7 +2,7 @@
 
 Commands for reading an issue on each tracker and finding the pull requests linked to it on each code host. Read the parts for this issue's tracker and code host, and confirm the tool works (its auth check) before the first real call.
 
-Contents: [Identify the tracker](#identify-the-tracker) · [When they differ](#when-the-tracker-and-the-code-host-differ) · [GitHub](#github) · [GitLab](#gitlab) · [Jira](#jira) · [Linear](#linear) · [Azure DevOps](#azure-devops) · [Gitea and Forgejo](#gitea-and-forgejo) · [Bitbucket](#bitbucket) · [Anything else](#anything-else)
+Contents: [Identify the tracker](#identify-the-tracker) · [When they differ](#when-the-tracker-and-the-code-host-differ) · [GitHub](#github) · [GitLab](#gitlab) · [Jira](#jira) · [Linear](#linear) · [Azure DevOps](#azure-devops) · [Gitea and Forgejo](#gitea-and-forgejo) · [Bitbucket](#bitbucket) · [Plan file](#plan-file) · [Anything else](#anything-else)
 
 ## Identify the tracker
 
@@ -12,6 +12,7 @@ Contents: [Identify the tracker](#identify-the-tracker) · [When they differ](#w
 | `#123`, `<owner>/<repo>#123`, a bare number | The code host's own tracker (the git remote's host), unless the project says it tracks work elsewhere. On Azure Repos a bare number is a work item ID. |
 | `ABC-123` | A key-based tracker: usually Jira or Linear (also YouTrack and others). Settle which from the project's docs (README, CONTRIBUTING, AGENTS.md), the repo's autolinks (`gh api repos/<owner>/<repo>/autolinks`), recent PR titles and branch names, or the tool that finds the key. `GL-123` is a GitLab issue. |
 | `AB#123` | Azure Boards, referenced from GitHub. |
+| A path to a plan file, or a lowercase task ID `<plan-slug>-<n>` like `loan-reminders-2` | A [plan file](#plan-file) in the repository. |
 
 ## When the tracker and the code host differ
 
@@ -167,6 +168,29 @@ Pitfalls:
 - Adding `AND draft=true` to `q` returns only drafts, not drafts as well, so if a known draft is missing, run it as a separate query.
 - App passwords stopped working on 2026-06-09, so use an API token with the Atlassian account email (not the username) or as Bearer.
 - Bitbucket Data Center has a different API (`https://<host>/rest/api/latest/projects/<KEY>/repos/<slug>/pull-requests` with full refs in `fromRef.id`/`toRef.id`), so Cloud requests will not work there.
+
+## Plan file
+
+A markdown file in the repository that plays the tracker for a project without one. Its header plays the parent: a `# <title>`, Context with the contract's links, the plan's own Acceptance criteria, and the Order of the tasks. Each `## <id>: <title>` section after it is an issue, with Context, Scope, Acceptance criteria, Implementation notes, Dependencies, and Definition of done. It lives in the project's plans or specs folder, often `docs/plans/<plan-slug>.md`.
+
+Tools: git, plus the code host's CLI for pull requests when there is one.
+
+The file stays exactly as it landed on the default branch: **state comes from git**, through the task ID that the task's branch and every commit subject carry.
+
+| Need | How |
+| --- | --- |
+| Reference | The plan file's path plus a task ID, `<plan-slug>-<n>`, the slug being the file's name without `.md`. Find the file from an ID with `git ls-files '*<plan-slug>.md'`. The path alone names the whole plan, a parent. Name the branch `<id>-<short-name>` and start every commit subject with the ID, and a pull request's title too, so the work stays findable after a squash or rebase merge. |
+| Read | The task's section, and the header for the contract's links, as the file stands on the up-to-date default branch: `git fetch`, then `git show origin/<default>:<path>` (with no remote, the local `<default>`). |
+| State | **Done**: a merged PR, or commits on the default branch, carrying the ID (the commands under Pitfalls). **In flight**: a branch or open PR carrying the ID, not merged (Existing PR row). **To do**: neither. |
+| Blocked by | The task's Dependencies line, `Blocked by: <id>, …`. Each blocker must be done by the State row. |
+| Parent or children | The plan file is the parent, and its task sections are the children, in file order. The header's acceptance criteria are the parent's criteria. |
+| Existing PR | A local or remote branch carrying the ID: `git branch -a --list '*<id>-*'` after `git fetch`. Where the code host has a CLI, also an open PR whose head branch carries it: `gh pr list --state open --search "<id>" --json number,headRefName,isDraft,url`, or the equivalent from its section. |
+| Assign | Not available: a plan file has no assignees. |
+
+Pitfalls:
+
+- Match the ID whole: `loan-reminders-1` is also the start of `loan-reminders-12`, so a bare substring search picks up another task's work. Search the default branch with `git log origin/<default> --oneline -E --grep '(^|[^a-z0-9-])<id>([^0-9]|$)'`, and, where the code host has a CLI, its merged PRs with `gh pr list --state merged --search "<id>" --json number,title,headRefName,url` (or its equivalent), keeping those whose title or branch carries the whole ID.
+- Read the file from `origin/<default>`: runners start there, so the merged file is the one every run agrees on.
 
 ## Anything else
 

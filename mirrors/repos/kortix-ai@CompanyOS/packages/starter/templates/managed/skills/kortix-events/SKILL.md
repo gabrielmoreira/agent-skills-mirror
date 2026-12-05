@@ -77,7 +77,7 @@ Build a handler one of three ways:
 kortix triggers add "The export is done: {{ event.data.stdout }}" --on log --event build.export.finished
 kortix triggers add "Qualify {{ event.data.text }}" --on log --event "*.message.received" --agent sales
 kortix triggers add --on log --event "order.*" --run-app orders --path /placed
-kortix triggers add "CR merged: verify prod" --on cr-merged --cr 42          # = change_request.merged, subject cr:42
+kortix triggers add "CR merged: verify prod" --on cr-merged --cr 42          # = change_request.merged, subject cr:42; for a CR another session opened
 kortix triggers add "{{ event.name }}: {{ event.data }}" --on app --app status-watch --expect-event-within 1h   # = app.status-watch.*
 kortix triggers ls; kortix triggers info <id>; kortix triggers rm <id>
 ```

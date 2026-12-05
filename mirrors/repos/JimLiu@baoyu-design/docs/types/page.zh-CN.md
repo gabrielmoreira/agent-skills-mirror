@@ -9,7 +9,7 @@
 ## 核心功能
 
 - **整张页面由你决定**：没有模板、框架或构建步骤。页面的 `<title>` 就是 Artifact 的标题。
-- **按声明开放运行时能力**：页面通过 `window.openArtifact.use("db")`（`window.claude` 是同一个对象，为 claude.ai 写的页面可以照常运行）取得小型共享数据库、文件上传、给访问者保存的文件、当前访问者、打开页面之间的实时消息、评论、你的某个模型来源（`sample`）和你的连接器里的工具（`mcp`）。只开放 Agent 声明过的能力，模型和连接器还要你亲自允许。
+- **按声明开放运行时能力**：页面通过 `window.openArtifacts.use("db")`（`window.claude` 是同一个对象，为 claude.ai 写的页面可以照常运行）取得小型共享数据库、文件上传、给访问者保存的文件、当前访问者、打开页面之间的实时消息、评论、你的某个模型来源（`sample`）和你的连接器里的工具（`mcp`）。只开放 Agent 声明过的能力，模型和连接器还要你亲自允许。
 - **实时**：`index.html` 或能力声明变化时，所有打开的视图都会重新加载；数据库写入会立即出现在每个视图里。
 - **评论**：声明了 `comments` 后，评论线程保存在页面旁边，由 Agent 回复。
 - **也能放到站点上**：发布到站点（自建 Node 站点或 Cloudflare）的页面，对分享到的每个人都能运行，每人各有一个自己的页面主机；数据库、评论和上传的文件与这台电脑双向同步。
@@ -17,24 +17,24 @@
 ## 使用方法（用户）
 
 ```text
-/open-artifact page 一个做菜用的计量单位换算器
-/open-artifact page 一个能记住每个人选择的团队午餐投票
-/open-artifact page 一个用 emoji 卡片的翻牌记忆小游戏
+/open-artifacts page 一个做菜用的计量单位换算器
+/open-artifacts page 一个能记住每个人选择的团队午餐投票
+/open-artifacts page 一个用 emoji 卡片的翻牌记忆小游戏
 ```
 
 也可以直接用自然语言（"做个小工具""做个小游戏"）：不写类型词时，如果其他类型都不合适，Agent 的 quickstart 会推荐 `page`。
 
 ## 使用方法（Agent）
 
-- **类型 ID**：`page`（`type_url: "open-artifact://type/page"`）
+- **类型 ID**：`page`（`type_url: "open-artifacts://type/page"`）
 - **存储方式**：文件夹本身。`<root>/index.html` 是页面，旁边的其他文件按相对地址提供。`<root>/db/` 是数据库（每个文档一个 JSON 文件），`<root>/_blobs/` 是上传的文件，`<root>/comments.json` 是评论。声明的能力保存在 Artifact 记录和 `<root>/.artifact.json` 里。
-- **运行方式**：由 `frame-host` 以页面模式提供，每个 Artifact 有自己的源（`<id>.frame.localhost`）。类型文件夹里没有 `index.html`，清单中写的是 `openArtifact.style: "page"`。
+- **运行方式**：由 `frame-host` 以页面模式提供，每个 Artifact 有自己的源（`<id>.frame.localhost`）。类型文件夹里没有 `index.html`，清单中写的是 `openArtifacts.style: "page"`。
 
 ### 工作流与命令
 
 | 任务 | 守护进程下（MCP 工具） |
 | --- | --- |
-| 创建并声明能力 | `Artifact {action: "publish", type_url: "open-artifact://type/page", title, capabilities: {"db": true}, open: "after_first_write"}` |
+| 创建并声明能力 | `Artifact {action: "publish", type_url: "open-artifacts://type/page", title, capabilities: {"db": true}, open: "after_first_write"}` |
 | 写页面 | 用文件工具写入 `root`，或 `Artifact {action: "publish", url, files: {"index.html": "…"}}` |
 | 修改能力声明 | `Artifact {action: "publish", url, capabilities: {…}}`（可以不带 files） |
 | 读写数据库 | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
@@ -57,7 +57,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 
 ### 在站点上
 
-站点运行页面时（它的 Link `hello` 带 `features.pages`），页面可以发布过去：`open-artifact publish <id>`、自动发布，或者在
+站点运行页面时（它的 Link `hello` 带 `features.pages`），页面可以发布过去：`open-artifacts publish <id>`、自动发布，或者在
 用户允许 Agent 发布时用 `Artifact share {cloud}`。旧版站点、或单域名模式（`OA_CONTENT_SAME_SITE`）的站点会以 `unsupported`
 拒绝，页面留在本机。Cloudflare 站点和 Node 站点一样运行页面（见 [Page 作品](../hosting-cloudflare.zh-CN.md#page-作品)）。
 
@@ -68,14 +68,15 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 - **同步什么**：`index.html` 和旁边的文件、`db/`、`comments.json`、`_blobs/`，双向同步。能力声明单独同步：在本机改的会推到
   站点，所有者在站点上改的（站点的 MCP，只有所有者能改）会同步回来；打开的页面会按新声明重新加载。
 - **网络**：由站点的 `OA_PAGE_NETWORK` 统一决定：`self`（默认）只能访问页面自己的源；`https` 还能访问任意 https 源，这时
-  `network.origins()` 返回 `["https:"]`。
+  `network.origins()` 返回 `["https:"]`。`OA_PAGE_CDN_ORIGINS` 列出还可以加载脚本、样式表和字体的 CDN 源（默认不设）。
+  在这台电脑上，内置 page 类型不按这套策略运行，所以从 CDN 加载的页面在本机能用，到站点上不一定能用。
 - **站点上没有的**：快照（图片）和其他类型一样，在这台电脑上从工作副本生成。
 
 ### Agent 须知
 
 1. 写成一份自包含的文档：CSS 和脚本内联，或放在旁边的文件里；CDN 可能加载不到。
 2. 写上 `<title>`。
-3. 用 `await window.openArtifact.use(name)` 获取每个能力，并处理返回 `null` 的情况。
+3. 用 `await window.openArtifacts.use(name)` 获取每个能力，并处理返回 `null` 的情况。
 4. 需要长期保存或共享的状态放在 `db`，不要放在 `localStorage`。
 5. 不要自己写 `.artifact.json`、`db/`、`history/`、`comments.json` 或以 `.`、`_` 开头的文件。
 6. 页面里调用 `artifact.publish(html)` 时，只有在该视图加载后没有别人改过页面才会替换 `index.html`（否则返回 `conflict`）；之后所有视图都会重新加载。页面把自己的 `outerHTML` 发回来时，服务端注入 `<head>` 的运行时不会写进文件。
@@ -95,7 +96,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 - **只读。** 截图是一个独立的访问者，看到的页面和你看到的一样：能读数据库、文件和评论，所有写入都会被拒绝。加载时就写数据的页面（访问计数、初始化数据），截图里显示的是写入被拒，而你自己打开时看到的是写入成功。
 - **别人看不到它。** 它不会出现在其他打开的视图的参与者里，不会让它们重新加载，不会唤醒智能体；截图文件不会被页面访问到，也不会进入归档、副本或同步到站点。
 - **不会一直等。** 页面画好后才拍；没有 `index.html` 的作品拍到的是空状态，8 秒内没启动的页面拍到的是“页面未启动”卡片。
-- **只在本机。** 需要 Chrome、Chromium 或 Edge（可用 `OPEN_ARTIFACT_CHROME` 指定）；没有时返回 `unsupported`。发布到站点的页面用本机的工作副本来画；站点不生成图片。
+- **只在本机。** 需要 Chrome、Chromium 或 Edge（可用 `OPEN_ARTIFACTS_CHROME` 指定）；没有时返回 `unsupported`。发布到站点的页面用本机的工作副本来画；站点不生成图片。
 
 ### 设计指引
 
@@ -118,8 +119,8 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 页面模块可以按名称导入能力。声明了数据库后，即可同步构造文档或集合引用。
 
 ```js
-import db from '/_/openartifact:db';
-import use, { at } from '/_/openartifact:use';
+import db from '/_/openartifacts:db';
+import use, { at } from '/_/openartifacts:use';
 
 if (db.available) {
   const doc = db.collection('votes').doc('first');
@@ -130,14 +131,17 @@ const room = await use('room');
 if (room.available) room.on('vote', renderVote);
 ```
 
-`at(name)` 同步返回一个可复用的引用，默认导出的 `use(name)` 等待 frame 握手后返回同一引用。`available` 表示当前查看者能否使用声明的能力，调用不可用的能力会以 `not_granted` 拒绝。可以用 `/_/openartifact:db@0.2.92` 或 `at('db', {contract: '0.2.92'})` 指定契约，版本须与当前宿主提供的一致。页面原有的 `window.openArtifact.use(name)` 仍返回能力命名空间或 `null`。
+`at(name)` 同步返回一个可复用的引用，默认导出的 `use(name)` 等待 frame 握手后返回同一引用。`available` 表示当前查看者能否使用声明的能力，调用不可用的能力会以 `not_granted` 拒绝。可以用 `/_/openartifacts:db@0.2.92` 或 `at('db', {contract: '0.2.92'})` 指定契约，版本须与当前宿主提供的一致。页面原有的 `window.openArtifacts.use(name)` 仍返回能力命名空间或 `null`。
 
-TypeScript 页面可以从 `@open-artifact/server-sdk/frame/imports` 导入 `at` 和默认导出的 `use`。要在浏览器中直接使用这个包名，在页面的模块脚本前加上 import map，让它和页面模块地址指向宿主的同一份实现。
+改名前写的页面照常工作：`/_/openartifact:<name>` 导入的模块和 `/_/openartifacts:<name>` 是同一个，`window.openArtifact`
+和 `window.openArtifacts` 是同一个对象。
+
+TypeScript 页面可以从 `@openartifactsai/server-sdk/frame/imports` 导入 `at` 和默认导出的 `use`。要在浏览器中直接使用这个包名，在页面的模块脚本前加上 import map，让它和页面模块地址指向宿主的同一份实现。
 
 ```html
 <script type="importmap">
-{"imports":{"@open-artifact/server-sdk/frame/imports":"/_/openartifact:use"}}
+{"imports":{"@openartifactsai/server-sdk/frame/imports":"/_/openartifacts:use"}}
 </script>
 ```
 
-使用 `db.collection()` 等同步方法前先检查 `ref.available`。SDK 类型包含只读数据库快照，以及房间事件中可能为 `null` 的发送者身份。将注入的运行时传给页面组件时，可以从 `@open-artifact/server-sdk/frame/page-api` 导入 `FramePageRuntime` 类型。
+使用 `db.collection()` 等同步方法前先检查 `ref.available`。SDK 类型包含只读数据库快照，以及房间事件中可能为 `null` 的发送者身份。将注入的运行时传给页面组件时，可以从 `@openartifactsai/server-sdk/frame/page-api` 导入 `FramePageRuntime` 类型。

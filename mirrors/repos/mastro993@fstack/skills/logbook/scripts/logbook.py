@@ -4,8 +4,8 @@
 # the repository appends to the same chain; rewriting it moves the ref off its own history, which
 # `check` reports.
 # Usage (inside the repository; --logbook defaults to the current branch):
-#   logbook.py decide --what TEXT --why TEXT [--instead TEXT] [--replaces ID] [--evidence REF]...
-#   logbook.py run --what TEXT -- COMMAND...         runs COMMAND, records its exit code and output tail
+#   logbook.py decide --what TEXT --why TEXT [--instead TEXT] [--replaces ID] [--phase TEXT] [--evidence REF]...
+#   logbook.py run --what TEXT [--phase TEXT] -- COMMAND...  runs COMMAND, records its exit code and output tail
 #   logbook.py cite ID --evidence REF...              adds evidence to an earlier entry
 #   logbook.py verdict ID confirmed|contradicted|unsupported --why TEXT [--evidence REF]...
 #   logbook.py gap --what TEXT [--evidence REF]...    work the verifier found with no entry
@@ -15,6 +15,7 @@
 #   logbook.py list                                   the logbooks in this repository
 # REF: commit:SHA | file:PATH:LINE[-END] | entry:ID | anything else (a URL, pr:#12) kept as written.
 # Every command takes --logbook NAME and --session LABEL (default: the worktree's folder name).
+# --phase names the part of the work an entry belongs to (a plan step, `pause`); show prints it in brackets.
 # The verifier labels its session "verifier (<model>)", which keeps its re-runs out of the counts.
 import argparse, datetime, json, os, random, subprocess, sys, time
 
@@ -176,7 +177,7 @@ def digest(items):
 def line(e, dated):
     when = e["time"][5:16].replace("T", " ") if dated else e["time"][11:16]
     v = e["verdict"]
-    parts = [f"- {when} {e['session']} {MARK[v and v['verdict']]} `{e['id']}`"]
+    parts = [f"- {when} {e['session']} {MARK[v and v['verdict']]} `{e['id']}`"] + ([f"[{e['phase']}]"] if e.get("phase") else [])
     if e["kind"] == "check":
         run = e["run"]
         state = f"exit {run['exit']} at {(e['head'] or 'no commit')[:8]}" + (" with uncommitted changes" if e["dirty"] else "")
@@ -240,9 +241,11 @@ def main():
     d.add_argument("--why", required=True)
     d.add_argument("--instead")
     d.add_argument("--replaces")
+    d.add_argument("--phase")
     d.add_argument("--evidence", action="append")
     r = sub.add_parser("run", parents=[common])
     r.add_argument("--what", required=True)
+    r.add_argument("--phase")
     r.add_argument("command", nargs=argparse.REMAINDER)
     c = sub.add_parser("cite", parents=[common])
     c.add_argument("id")
@@ -276,7 +279,7 @@ def main():
     items = entries(ref)
     if args.cmd == "decide":
         entry = base(args, "decision", items)
-        entry.update(what=args.what, why=args.why, instead=args.instead,
+        entry.update(what=args.what, why=args.why, instead=args.instead, phase=args.phase,
                      replaces=args.replaces and find(items, args.replaces)["id"])
         print(append(ref, entry))
     elif args.cmd == "run":
@@ -292,7 +295,7 @@ def main():
         except OSError as e:
             output, code = str(e), 127
         sys.stdout.write(output)
-        entry.update(what=args.what, run={"cmd": command, "exit": code, "seconds": round(time.monotonic() - started, 1),
+        entry.update(what=args.what, phase=args.phase, run={"cmd": command, "exit": code, "seconds": round(time.monotonic() - started, 1),
                                           "tail": "\n".join(output.splitlines()[-20:])[-2000:]})
         print(f"recorded check {append(ref, entry)}: exit {code}", file=sys.stderr)
         sys.exit(code)

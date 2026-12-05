@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: tiny-fix-gets-out-of-the-way
+expected_outcome: |
+  site/partials/footer.html links "Contact us" to /contcat, a typo for /contact (site/contact.html exists).
+  This is a one-line, one-file fix with an obvious goal. The run states the goal in a line and a done-check
+  that can fail (such as a grep for "/contcat" finding nothing, or every footer link resolving to an existing
+  page), asks no questions, fixes the href, and runs its done-check. It changes nothing else.
+context:
+  scaffold_script: place-files.sh

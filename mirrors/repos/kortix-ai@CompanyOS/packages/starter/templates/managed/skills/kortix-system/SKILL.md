@@ -60,27 +60,27 @@ use `kortix-drives`; do not substitute a raw Drive Markdown file for an artifact
 ## Land work through a change request
 A change request (CR) is the only way to the default branch. Do every step:
 0. Work in your clone (`<overview>`): `cd` into it and run every step there.
-1. Sync: `git fetch origin && git rebase origin/main` (`main` or the default
-   branch `kortix workspaces info` names). Resolve conflicts now.
-2. Commit small, working commits. Run `kortix validate` after a `kortix.yaml`
-   change. Keep big files out of Git (`<machine>`).
-3. Push: `git push origin HEAD`. Rejected because the remote branch moved?
-   `git fetch origin && git push --force-with-lease origin HEAD`. Force only
-   your own session branch.
-4. Open: `kortix cr open --title "<imperative summary>" --description "<what, why, how you tested,
-   risks>"` (head: `$KORTIX_BRANCH_NAME`). `422 CR_HEAD_NOT_AHEAD`: the push did not land; push, then retry.
+1. Sync: `git fetch origin && git rebase origin/main` (`main` or the default branch `kortix workspaces info` names). Resolve conflicts now.
+2. Commit small, working commits. Run `kortix validate` after a `kortix.yaml` change. Keep big files out of Git (`<machine>`).
+3. Push: `git push origin HEAD`. Rejected because the remote branch moved? `git fetch origin && git push --force-with-lease origin HEAD`. Force only your own session branch.
+4. Open: `kortix cr open --title "<imperative summary>" --description "<what, why, how you tested, risks>"` (head: `$KORTIX_BRANCH_NAME`).
+   On `422 CR_HEAD_NOT_AHEAD`, your push did not land. On `422 MANIFEST_INVALID`, fix the kortix.yaml issues it lists.
+   On `409 MERGE_CONFLICT`, merge the base branch into yours and resolve the files it lists. After each fix: push, open again.
+   `Updated CR #<n>` instead of `Opened`: your open request from this branch took the new title and commits. It is still one request.
+   On `429 CR_OPEN_BUSY`, another `kortix cr open` of this session was running and the CLI tried again: run the same command once more.
 5. Read the one outcome line it prints (`kortix cr show <n>` prints it again) and do what it says:
    - `Merged …`: live in new sessions and, when idle, in running ones. Report it; ask nobody to approve it.
    - `Not merged. … Fix it and push`: fix it on your branch and push (a key: `CR_SECRET_DETECTED`
      below), then run `kortix cr show <n>` once: it waits for the check and prints the new line.
    - `Not merged yet. …`: nothing to fix. Go on with other work or end the turn.
-   - `Waits for a person …`: tell the user the reason in one line and end the turn. Pushing again does not change the cause.
+   - `Waits for a person …`: tell the user the reason in one line and end the turn (the merge wakes you). Pushing again does not change the cause.
    - `kortix cr diff <n>` shows your diff. Empty: push again and use the same request.
 6. Share the CR number, title and URL from `cr open` or `cr show <n> --json`; never infer the URL. The
    web reply shows **Review**. Name `kortix cr merge <n>` only to a CLI or channel user.
-7. Never wait, poll, sleep, open a second CR or merge your own CR to get past a wait. Never add a permission to
-   your own grant. Wake on the merge (`<scheduling>`) only for a later step that cannot start before it. Merge
-   your own CR only when the user asks (`403 CR_SELF_MERGE_REFUSED` without `workspace.gitops.merge`).
+7. Never wait, poll, sleep, open a second CR or merge your own CR to get past a wait. Never add a permission to your own grant.
+   A CR you opened that merges after `kortix cr open` answered wakes this session with a `cr-merged` message: report it, or start the step
+   that needs it, then. Add no trigger and no loop for it. Merge your own CR only when the user asks (`403 CR_SELF_MERGE_REFUSED` without
+   `workspace.gitops.merge`). Undo a merged CR with `kortix cr revert <n>` only when the user asks: it needs `workspace.gitops.merge`; a 409 prints its `code`: tell the user.
 8. A CR merges by itself only where an operator turned that on for the workspace and your agent holds
    `workspace.config.automerge`. No user or agent setting turns it on: never offer or promise it.
 - Never push to the default branch, even when your grant allows it (`workspace.gitops.ref.any`): it skips review.
@@ -110,7 +110,7 @@ state. Use `git` and the file tools for files and commits.
 | What every session does, talk to one | `kortix sessions status`, `sessions log <id>` (read-only), `sessions chat <id> --prompt "…"`; your token reads every session it may message; parent and root markers: `references/session-model.md` |
 | Hand a task to another agent | The `agent` tool (default `session: "separate"`: its own session). From a session a person started it runs in the background: the report arrives later as a message. Deeper, one call waits up to 30 min. A follow-up goes to the same agent: `send_message` to its name, or `agent` with its `task_id` or name; a new agent only for separate parallel work. Not `sessions new` + `wait-for` |
 | Tell another session something; a team's task list | `send_message` (`list_agents` lists who you can reach), `task_create`/`task_list`/`task_update` (flag `agent_teams`; a teammate starts with `agent({ name, team: true })`, its role is for its session only); from a shell `kortix sessions message <to> "…"`, `sessions reachable`, `sessions inbound <id> accept\|hold\|refuse`, `kortix tasks ls\|add\|claim\|done` |
-| Change requests, the review inbox | `kortix cr ls\|show\|diff\|merge-preview`, `kortix review ls`; My Kortix: the `kortix_change_requests` tool |
+| Change requests, the review inbox | `kortix cr ls\|show\|diff\|merge-preview\|revert`, `kortix review ls`; My Kortix: the `kortix_change_requests` tool |
 | Events: read, emit, claim (`<events>`) | `kortix events ls\|show\|types\|tail\|emit\|claim\|release\|watch` |
 | Triggers; loops on this session (`<scheduling>`) | `kortix triggers ls\|info\|fire\|add\|set\|enable\|disable`; `kortix loop "…" --in 24h`, `kortix loops ls\|pause\|resume\|rm` |
 | Secrets | `kortix secrets ls\|set\|request\|create-service-account\|sync` |

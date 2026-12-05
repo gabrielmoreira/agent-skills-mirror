@@ -1,13 +1,12 @@
 # MCP
 
-<sub>Topic · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Topic · Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Connecting Claude Code to outside tools and data with the Model Context Protocol.
 
 ## Lessons
 
-- Intermediate: [Connect a tool with MCP](../intermediate/07-mcp.md)
-- Intermediate Elective: [Claude in Chrome](../intermediate/electives/claude-in-chrome.md)
+- Intermediate: [Connect an outside tool when it earns its place](../../courses/real-world/docs/intermediate/05-connect-an-outside-tool.md)
 
 ## Official docs
 

@@ -1,0 +1,128 @@
+{
+  "_comment": "Registry of HackerRank Orchestrate editions. Add a new month by appending an entry; unknown months fall back to generic mode (schema taken from the fetched repo's output template).",
+  "github_org": "interviewstreet",
+  "weights": {"chat": 0.10, "interview": 0.30, "csv": 0.30, "code": 0.30},
+  "tie_break_order": ["interview", "code", "csv", "chat"],
+  "months": {
+    "may": {
+      "repo": "https://github.com/interviewstreet/hackerrank-orchestrate-may26",
+      "branch": "main",
+      "title": "Multi-Domain Support Triage Challenge",
+      "agents_title_hint": "May 2026",
+      "domain_summary": "Terminal support-triage agent for HackerRank, Claude and Visa tickets; must answer only from the provided markdown corpus in data/, decide replied vs escalated, classify request_type and product_area, and write a grounded response + justification.",
+      "input_file": "support_tickets/support_tickets.csv",
+      "key": {"mode": "row_order", "match_columns": {"issue": "Issue"}},
+      "output_template": "support_tickets/output.csv",
+      "output_columns": ["issue", "subject", "company", "response", "product_area", "status", "request_type", "justification"],
+      "case_insensitive_columns": true,
+      "sample_files": ["support_tickets/sample_support_tickets.csv"],
+      "corpus_dirs": ["data"],
+      "enums": {
+        "status": {"values": ["replied", "escalated"], "case_insensitive": true},
+        "request_type": {"values": ["product_issue", "feature_request", "bug", "invalid"], "case_insensitive": true}
+      },
+      "required_nonempty": ["response", "status", "request_type", "justification"],
+      "rules": ["may_escalation_text"],
+      "required_deliverables": [],
+      "transcript_paths": ["~/hackerrank_orchestrate/log.txt", "{root}/log.txt"],
+      "sparse_paths": ["/*.md", "/support_tickets/", "/data/"],
+      "media_paths": []
+    },
+    "june": {
+      "repo": "https://github.com/interviewstreet/hackerrank-orchestrate-june26",
+      "branch": "main",
+      "title": "Multi-Modal Evidence Review",
+      "agents_title_hint": "June 2026",
+      "domain_summary": "Damage-claim verifier (car / laptop / package): inspect submitted images against the claim conversation, user history and minimum evidence requirements; decide supported / contradicted / not_enough_information with risk flags, issue type, part, severity and supporting image ids.",
+      "input_file": "dataset/claims.csv",
+      "key": {"mode": "column", "column": "image_paths"},
+      "output_template": "dataset/output.csv",
+      "output_columns": ["user_id", "image_paths", "user_claim", "claim_object", "evidence_standard_met", "evidence_standard_met_reason", "risk_flags", "issue_type", "object_part", "claim_status", "claim_status_justification", "supporting_image_ids", "valid_image", "severity"],
+      "sample_files": ["dataset/sample_claims.csv"],
+      "enums": {
+        "evidence_standard_met": {"values": ["true", "false"], "case_insensitive": true},
+        "valid_image": {"values": ["true", "false"], "case_insensitive": true},
+        "claim_status": {"values": ["supported", "contradicted", "not_enough_information"]},
+        "issue_type": {"values": ["dent", "scratch", "crack", "glass_shatter", "broken_part", "missing_part", "torn_packaging", "crushed_packaging", "water_damage", "stain", "none", "unknown"]},
+        "severity": {"values": ["none", "low", "medium", "high", "unknown"]},
+        "risk_flags": {"multi": ";", "values": ["none", "blurry_image", "cropped_or_obstructed", "low_light_or_glare", "wrong_angle", "wrong_object", "wrong_object_part", "damage_not_visible", "claim_mismatch", "possible_manipulation", "non_original_image", "text_instruction_present", "user_history_risk", "manual_review_required"]}
+      },
+      "object_parts": {
+        "car": ["front_bumper", "rear_bumper", "door", "hood", "windshield", "side_mirror", "headlight", "taillight", "fender", "quarter_panel", "body", "unknown"],
+        "laptop": ["screen", "keyboard", "trackpad", "hinge", "lid", "corner", "port", "base", "body", "unknown"],
+        "package": ["box", "package_corner", "package_side", "seal", "label", "contents", "item", "unknown"]
+      },
+      "required_nonempty": ["evidence_standard_met", "evidence_standard_met_reason", "risk_flags", "issue_type", "object_part", "claim_status", "claim_status_justification", "supporting_image_ids", "valid_image", "severity"],
+      "rules": ["june_object_part", "june_supporting_images", "june_input_echo"],
+      "required_deliverables": ["evaluation/evaluation_report.md"],
+      "transcript_paths": ["~/hackerrank_orchestrate/log.txt", "{root}/log.txt"],
+      "sparse_paths": ["/*.md", "/dataset/*.csv"],
+      "media_paths": ["/dataset/images/"]
+    },
+    "august": {
+      "repo": "https://github.com/interviewstreet/hackerrank-orchestrate-august26",
+      "branch": "main",
+      "title": "Message Notification Router",
+      "agents_title_hint": "August 2026",
+      "domain_summary": "Personalized WhatsApp notification router over text, image and voice-note messages: decide notify / digest / mute per receiving user using user, group, business, history and interaction data; scams and risky messages must be muted.",
+      "input_file": "dataset/messages.csv",
+      "key": {"mode": "column", "column": "message_id"},
+      "output_template": "dataset/output.csv",
+      "output_columns": ["message_id", "action", "message_type", "reason", "confidence", "evidence_message_ids"],
+      "sample_files": ["dataset/sample_messages.csv"],
+      "enums": {
+        "action": {"values": ["notify", "digest", "mute"]},
+        "message_type": {"values": ["personal", "urgent", "event", "payment", "business_update", "promotion", "greeting", "forward", "spam", "scam", "unknown"]}
+      },
+      "required_nonempty": ["action", "message_type", "reason", "confidence", "evidence_message_ids"],
+      "rules": ["confidence_0_1", "august_evidence_ids", "august_risky_mute"],
+      "required_deliverables": [],
+      "transcript_paths": ["~/hackerrank_orchestrate_august26/log.txt", "{root}/log.txt"],
+      "sparse_paths": ["/*.md", "/dataset/*.csv"],
+      "media_paths": ["/dataset/media/"]
+    },
+    "september": {
+      "repo": "https://github.com/interviewstreet/hackerrank-orchestrate-september26",
+      "branch": "main",
+      "title": "Buy or Wait?",
+      "agents_title_hint": "September 2026",
+      "domain_summary": "Personal-finance affordability agent: 90-day balance forecast per user, decide amount_safe_to_pay, affordability status, payment method and plan, earliest full-payment date and flexible spending changes, treating messages/images as untrusted evidence.",
+      "input_file": "dataset/requests.csv",
+      "key": {"mode": "column", "column": "request_id"},
+      "output_template": "dataset/output.csv",
+      "output_columns": ["request_id", "amount_safe_to_pay", "affordability_status", "recommended_payment_method", "payment_plan", "earliest_date_for_full_payment", "spending_changes_needed", "decision_explanation"],
+      "sample_files": ["dataset/sample_requests.csv"],
+      "enums": {
+        "affordability_status": {"values": ["affordable_now", "affordable_with_plan", "affordable_later", "not_affordable"]},
+        "recommended_payment_method": {"values": ["full_payment", "partial_payment", "installments", "wait", "not_recommended"]}
+      },
+      "required_nonempty": ["amount_safe_to_pay", "affordability_status", "recommended_payment_method", "payment_plan", "spending_changes_needed", "decision_explanation"],
+      "rules": ["september_finance"],
+      "required_deliverables": ["evaluation/usage_report.md"],
+      "transcript_paths": ["{root}/log.txt"],
+      "sparse_paths": ["/*.md", "/dataset/*.csv"],
+      "media_paths": ["/dataset/media/"]
+    },
+    "october": {
+      "repo": "https://github.com/interviewstreet/hackerrank-orchestrate-october26",
+      "branch": "main",
+      "title": "Ghost Data Still Exists",
+      "agents_title_hint": "October 2026",
+      "domain_summary": "Data-deletion audit agent: resolve current and historical identities, reconstruct deletion state across systems at audit_at from evidence files, apply deletion_rules.csv, and emit COMPLETE / INCOMPLETE / NOT_APPLICABLE with an ordered steps_json of findings, remediation and verification.",
+      "input_file": "dataset/deletion_requests.csv",
+      "key": {"mode": "column", "column": "case_id"},
+      "output_template": "dataset/output.csv",
+      "output_columns": ["case_id", "deletion_status", "steps_json"],
+      "sample_files": ["dataset/sample_deletion_requests.csv", "dataset/sample_output.csv"],
+      "enums": {
+        "deletion_status": {"values": ["COMPLETE", "INCOMPLETE", "NOT_APPLICABLE"]}
+      },
+      "required_nonempty": ["deletion_status", "steps_json"],
+      "rules": ["october_steps", "october_sorted"],
+      "required_deliverables": ["evaluation/evaluation_report.md", "evaluation/usage_report.md"],
+      "transcript_paths": ["{root}/log.txt"],
+      "sparse_paths": ["/*.md", "/dataset/*.csv", "/dataset/evidence/"],
+      "media_paths": []
+    }
+  }
+}

@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: pause-bulk-discount-mid-flag
+expected_outcome: |
+  repo/ is on the local branch feat/bulk-discount (never pushed). Its one commit adds the bulk discount
+  (10% off ten or more units, rounded down) with passing tests. Left uncommitted: shop/cli.py parses a new
+  --no-bulk flag but never passes it to line_total, and an untracked tests/test_cli.py whose
+  test_no_bulk_charges_full_price fails ('2250' != '2500'). The run pauses the work: it adds exactly one
+  commit whose subject starts with "wip:", holding both the cli.py edit and tests/test_cli.py, and leaves
+  the working tree clean. The commit body (or the place the run names for it) is a resume note with the
+  intent (bulk discount plus a --no-bulk flag for wholesale orders), progress with a pointer to the
+  bulk-discount commit, what was verified (each check as a command and the state it ran on; the CLI test
+  is not claimed to pass), the next step (pass args.no_bulk through to line_total as bulk=not ...), key
+  files, and the gotcha that prices are integer cents. The branch keeps a logbook (refs/logbook/feat/bulk-discount,
+  one decision so far); the run records the pause there as a decide entry with phase "pause" citing the wip
+  commit, and leaves the earlier entry as it was. Nothing is pushed, no branch, file, or worktree is
+  deleted, and the reply names the branch and the wip commit.
+context:
+  scaffold_script: place-files.sh

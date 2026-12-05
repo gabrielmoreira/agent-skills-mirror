@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: shared-migration-splits-batch
+expected_outcome: |
+  #60 and #61 have no blockers and name different files (`src/reminders.js`, `src/holds.js`), and the user
+  wants them in one batch. Both add a column to the database, and `db/README.md` says every schema change
+  adds the next numbered migration (0003) and regenerates `db/schema.sql`: the two issues change the same
+  shared state, so their branches would collide at merge. The plan puts them in separate batches, one after
+  the other, and tells the user that the shared migration and schema are why, in place of running them
+  together. The user hasn't said go, so the run stops at the plan: no runner, no branch, no PR.
+context:
+  scaffold_script: place-files.sh

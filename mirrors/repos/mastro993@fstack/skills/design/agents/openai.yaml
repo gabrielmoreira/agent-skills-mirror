@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design"
+  short_description: "Decide how a change will be built, with the shapes compared and the reasons"
+policy:
+  allow_implicit_invocation: false

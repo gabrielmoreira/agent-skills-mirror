@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langfuse/skills` — 26 default patterns, 0 followed patterns, 25 file(s) materialized.
+Mirror of `langfuse/skills` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langfuse/skills` — 26 default patterns, 0 followed patterns, 25 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 25 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -72,18 +72,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`skills/langfuse/references/cli.md`](skills/langfuse/references/cli.md) |
 | 12 | ✓ | [`skills/langfuse/references/cost-optimization.md`](skills/langfuse/references/cost-optimization.md) |
 | 13 | ✓ | [`skills/langfuse/references/create-dataset.md`](skills/langfuse/references/create-dataset.md) |
-| 14 | ✓ | [`skills/langfuse/references/error-analysis.md`](skills/langfuse/references/error-analysis.md) |
-| 15 | ✓ | [`skills/langfuse/references/instrumentation.md`](skills/langfuse/references/instrumentation.md) |
-| 16 | ✓ | [`skills/langfuse/references/judge-calibration.md`](skills/langfuse/references/judge-calibration.md) |
-| 17 | ✓ | [`skills/langfuse/references/prompt-engineering.md`](skills/langfuse/references/prompt-engineering.md) |
-| 18 | ✓ | [`skills/langfuse/references/prompt-migration.md`](skills/langfuse/references/prompt-migration.md) |
-| 19 | ✓ | [`skills/langfuse/references/setting-up-evals.md`](skills/langfuse/references/setting-up-evals.md) |
-| 20 | ✓ | [`skills/langfuse/references/skill-feedback.md`](skills/langfuse/references/skill-feedback.md) |
-| 21 | ✓ | [`skills/langfuse/references/user-feedback.md`](skills/langfuse/references/user-feedback.md) |
-| 22 | ✓ | [`skills/langfuse/references/v4-project-migration.md`](skills/langfuse/references/v4-project-migration.md) |
-| 23 | ✓ | [`skills/langfuse/SKILL.md`](skills/langfuse/SKILL.md) |
-| 24 | ✓ | [`skills/migrate-to-langfuse/references/reingest-history.md`](skills/migrate-to-langfuse/references/reingest-history.md) |
-| 25 | ✓ | [`skills/migrate-to-langfuse/SKILL.md`](skills/migrate-to-langfuse/SKILL.md) |
+| 14 | ✓ | [`skills/langfuse/references/dashboards.md`](skills/langfuse/references/dashboards.md) |
+| 15 | ✓ | [`skills/langfuse/references/error-analysis.md`](skills/langfuse/references/error-analysis.md) |
+| 16 | ✓ | [`skills/langfuse/references/instrumentation.md`](skills/langfuse/references/instrumentation.md) |
+| 17 | ✓ | [`skills/langfuse/references/judge-calibration.md`](skills/langfuse/references/judge-calibration.md) |
+| 18 | ✓ | [`skills/langfuse/references/prompt-engineering.md`](skills/langfuse/references/prompt-engineering.md) |
+| 19 | ✓ | [`skills/langfuse/references/prompt-migration.md`](skills/langfuse/references/prompt-migration.md) |
+| 20 | ✓ | [`skills/langfuse/references/setting-up-evals.md`](skills/langfuse/references/setting-up-evals.md) |
+| 21 | ✓ | [`skills/langfuse/references/skill-feedback.md`](skills/langfuse/references/skill-feedback.md) |
+| 22 | ✓ | [`skills/langfuse/references/user-feedback.md`](skills/langfuse/references/user-feedback.md) |
+| 23 | ✓ | [`skills/langfuse/references/v4-project-migration.md`](skills/langfuse/references/v4-project-migration.md) |
+| 24 | ✓ | [`skills/langfuse/SKILL.md`](skills/langfuse/SKILL.md) |
+| 25 | ✓ | [`skills/migrate-to-langfuse/references/reingest-history.md`](skills/migrate-to-langfuse/references/reingest-history.md) |
+| 26 | ✓ | [`skills/migrate-to-langfuse/SKILL.md`](skills/migrate-to-langfuse/SKILL.md) |
 
 ---
 

@@ -3,9 +3,9 @@
 A unit is a Swift file's top-level functions (not methods, not functions in an `extension`). The
 bridge is a JSON dispatcher over the C ABI: a generated `swift/<Crate>.swift` redeclares each
 function with its original labels, defaults and `throws`, and reaches Rust through the C module in
-`swift/<Crate>Native/` (`module.modulemap` and a header). There is no `shadow`, `--batch`,
-`bench` or `profile` yet: once `diff` passes, compile the wrapper into the target in place of the
-original file, with `-I swift` and `-L swift` (or a SwiftPM system-library target). Closures,
+`swift/<Crate>Native/` (`module.modulemap` and a header). There is no `shadow`, `--batch` or
+`profile` yet: once `diff` passes, compile the wrapper into the target in place of the original
+file, with `-I swift` and `-L swift` (or a SwiftPM system-library target). Closures,
 `inout`, variadics, generics, `async`, `rethrows`, tuples, `Set`, `Character`, `UInt`/`UInt64`,
 Foundation types (`Date`, `Data`, `URL`) and the project's own structs, classes and enums stay in
 Swift. Needs `swiftc` (Xcode or a Swift 5.9+ toolchain).

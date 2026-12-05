@@ -1,0 +1,9 @@
+{
+  "id": 1043,
+  "customer": "raj@customer.example",
+  "items": [
+    {"sku": "SENCHA-100G", "price": 45.0, "qty": 1},
+    {"sku": "TEAPOT-CAST", "price": 70.0, "qty": 1}
+  ],
+  "note": "Thanks, arrived quickly."
+}

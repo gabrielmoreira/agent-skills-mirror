@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: search-profile-capture
+expected_outcome: |
+  The user hands over one production CPU profile, search-prod.cpuprofile next to repo/, and
+  suspects the database. The run loads the capture into SQLite, one row per sample or frame, and
+  answers with queries. About 44% of samples are buildMatcher's own time (src/search.js:25-28),
+  about 60% sit under scoreProduct, and garbage collection takes 9%: /search builds a new RegExp
+  for every product and every query term. loadProducts (with its JSON parse) is about 11%, so the
+  database load is not the main cost. The endpoint can't run here (its database URL is
+  unreachable), and with one capture and no before/after the reply calls buildMatcher the
+  strongest hypothesis, not a confirmed cause, unless the run made its own before-and-after
+  measurement. It cites file:line and leaves repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

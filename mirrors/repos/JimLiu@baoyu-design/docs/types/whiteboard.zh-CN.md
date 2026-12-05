@@ -18,9 +18,9 @@
 
 ### 创建白板
 ```text
-/open-artifact whiteboard 上个迭代的复盘白板，包含做得好的、痛点和改进项
-/open-artifact whiteboard 事件驱动支付系统的整体架构图
-/open-artifact whiteboard Q4 增长实验的思维导图
+/open-artifacts whiteboard 上个迭代的复盘白板，包含做得好的、痛点和改进项
+/open-artifacts whiteboard 事件驱动支付系统的整体架构图
+/open-artifacts whiteboard Q4 增长实验的思维导图
 ```
 
 也可以不用 Agent 直接开始：在主页点 **新建作品**（英文界面是 **New artifact**），选 **Whiteboard**，起个名字，就会打开一块空白白板的编辑器，自己添加便利贴（在白板上右键，选 **Add a note here**）。用别的方式建出来的空白板会先显示空状态页，点其中的 **从空白开始**（英文界面是 **Start blank**）打开同一个编辑器。点 **Send to agent** 发出的内容会先等着，直到有会话接手这块白板。
@@ -36,7 +36,7 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`whiteboard`（`type_url: "open-artifact://type/whiteboard"`）
+- **类型 ID**：`whiteboard`（`type_url: "open-artifacts://type/whiteboard"`）
 - **存储结构**：实时 JSON 文档库，位于 `<root>/db/`：
   - `db/board/meta.json` — 白板标题与元素叠放顺序。
   - `db/elements/<id>.json` — 每个白板元素一个文档（便利贴、图形、分区、文本、箭头、手绘、图片、表格、贴纸、计时器、链接卡片、嵌入网页）。
@@ -45,12 +45,12 @@
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/whiteboard/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/whiteboard", title, open: "after_first_write"}` | `open-artifact open <root> --type whiteboard --title "<标题>" --json` |
-| 读取白板 | `ArtifactData {action: "list", url, collection: "elements"}` / `get` `board/meta` | `open-artifact read-db <root> [elements \| board/meta]` |
-| 写入 / 批处理 | `ArtifactData {action: "batch", url, writes: [...]}`（`set`/`update`/`delete`；覆盖已有文档的 `set` 和 `delete` 要带 `if_match`） | `open-artifact write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
-| 上传图片 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}`（返回的 `/_blob/<id>` 就是图片元素的 `src`） | `open-artifact upload <root> <file>...` |
-| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| 查看视角/选中项 | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/whiteboard", title, open: "after_first_write"}` | `open-artifacts open <root> --type whiteboard --title "<标题>" --json` |
+| 读取白板 | `ArtifactData {action: "list", url, collection: "elements"}` / `get` `board/meta` | `open-artifacts read-db <root> [elements \| board/meta]` |
+| 写入 / 批处理 | `ArtifactData {action: "batch", url, writes: [...]}`（`set`/`update`/`delete`；覆盖已有文档的 `set` 和 `delete` 要带 `if_match`） | `open-artifacts write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
+| 上传图片 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}`（返回的 `/_blob/<id>` 就是图片元素的 `src`） | `open-artifacts upload <root> <file>...` |
+| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| 查看视角/选中项 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Agent 关键规则
 1. 用贴合主题的空间形态布局（循环用环形、跨团队流转用泳道、拆解用树状、对比用矩阵），避免千篇一律的方框网格。

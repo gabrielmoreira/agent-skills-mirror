@@ -1,6 +1,6 @@
-# Open Artifact on Cloudflare
+# Open Artifacts on Cloudflare
 
-This folder bundles [packages/host-cloudflare](../../packages/host-cloudflare) into the Open Artifact cloud host as a
+This folder bundles [packages/host-cloudflare](../../packages/host-cloudflare) into the Open Artifacts cloud host as a
 Worker. It is the same app as the Node host (`packages/host`): sign-in, the home page, the Shell, sharing, link guests,
 roles, the Link (a computer's daemon publishing and syncing), remote MCP with OAuth, and `page` artifacts (each
 person's page on a page host of their own). The catalog (users, sessions,
@@ -41,11 +41,11 @@ npm run dev                    # builds, then wrangler dev on :8787 with the sta
   `*.localhost` to this computer.
 - `PORT=8790 PERSIST_TO=/tmp/oa-state npm run dev` picks another port or state folder. `dev.sh` sets `OA_APP_ORIGIN`
   and `OA_CONTENT_ORIGIN` for the port. Any other arguments go to `wrangler dev`.
-- Link a computer to it: `open-artifact remote add local http://localhost:8787` (the daemon accepts http only for this
+- Link a computer to it: `open-artifacts remote add local http://localhost:8787` (the daemon accepts http only for this
   computer or a private network: a private address, `.local`, `.lan`, `.home.arpa`, `.internal`, a one-word name or a
   nip.io / sslip.io name spelling a private address) and approve the computer in the browser that opens.
 - Read or change the local catalog with wrangler. For example:
-  `./node_modules/.bin/wrangler d1 execute open-artifact --local --persist-to ./.state --command "SELECT id, title FROM artifacts"`.
+  `./node_modules/.bin/wrangler d1 execute open-artifacts --local --persist-to ./.state --command "SELECT id, title FROM artifacts"`.
 
 ## Tests
 
@@ -61,9 +61,9 @@ npm run e2e -- --only cloudflare                        # the rooms test Worker 
 ```
 
 The end-to-end tests build this folder and start `wrangler dev` with a temporary `--persist-to`. `cloudflare-link`,
-`cloudflare-page` and `cloudflare-types` also start real daemons, each with a temporary `OPEN_ARTIFACT_HOME` and a free port (never your own
+`cloudflare-page` and `cloudflare-types` also start real daemons, each with a temporary `OPEN_ARTIFACTS_HOME` and a free port (never your own
 home or port 4800). They skip when this folder has no `node_modules`, when `E2E_BROWSER=0`, when there is no Chrome, or before
-`npm run build`.
+`npm run build`, and `npm run e2e` names each suite it skipped, with the reason, after its totals.
 
 ## Deploy: from nothing to a running site
 
@@ -79,7 +79,7 @@ origins"). Two layouts:
 
 | Layout | `OA_APP_ORIGIN` (sign-in, home page, Shell, APIs, Link, `/mcp`) | `OA_CONTENT_ORIGIN` (each artifact on its own host) |
 | --- | --- | --- |
-| **One zone** (run on 2026-11-22) | `https://open-artifact.<your-subdomain>.workers.dev`, the Worker's own address | `https://{id}.example.com`, a wildcard route on a zone nothing else uses |
+| **One zone** (run on 2026-11-22) | `https://open-artifacts.<your-subdomain>.workers.dev`, the Worker's own address | `https://{id}.example.com`, a wildcard route on a zone nothing else uses |
 | **Two zones** (not run) | `https://artifacts.example.com`, a Custom Domain, with `workers_dev: false` | `https://{id}.example-content.com` |
 | **One zone for both** (`wrangler dev` only) | `https://app.example.com`, a Custom Domain on the same zone, with `workers_dev: false` and `OA_CONTENT_SAME_SITE=true` | `https://{id}.example.com` |
 
@@ -105,12 +105,12 @@ weakens is in `docs/hosting.md`, "One domain for both", and the setup in `docs/h
 cd deploy/cloudflare
 npm install
 ./node_modules/.bin/wrangler login
-./node_modules/.bin/wrangler d1 create open-artifact     # prints the database id
+./node_modules/.bin/wrangler d1 create open-artifacts     # prints the database id
 ```
 
 - If the login reaches more than one account, wrangler cannot choose one in a script: set
   `CLOUDFLARE_ACCOUNT_ID=<account-id>` (or `"account_id"` in your config, step 3) first. Seen on 2026-11-22.
-- `d1 create` prints a config snippet that names the binding after the database (`open_artifact`). **The Worker wants
+- `d1 create` prints a config snippet that names the binding after the database (`open_artifacts`). **The Worker wants
   the binding `DB`**: copy only the `database_id`, not the snippet.
 
 The Durable Object classes need nothing created by hand: the `migrations` entry in `wrangler.jsonc`
@@ -162,11 +162,12 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_APP_ORIGIN`, `OA_CONTENT_ORIGIN` | Must be `https`, except a `localhost` origin. `OA_ALLOW_HTTP` is refused. |
 | `OA_CONTENT_SAME_SITE` | `true` for one zone serving both origins (step 4). Off by default; the person's decision. With it, the site runs no `page` artifacts. |
 | `OA_PAGE_NETWORK` | What a `page` artifact may fetch: `self` (default) its own origin only, `https` any https origin too. Another value is a configuration error naming it. |
+| `OA_PAGE_CDN_ORIGINS` | https origins, comma-separated, a `page` artifact may load scripts, stylesheets and fonts from (a CDN); never fetch from. Unset by default. A path, a wildcard or plain http is a configuration error naming it. |
 | `OA_TYPES_PUBLISH` | Who may publish a type to the site: `admins` (default), `members` or `off`, as on Node; always `off` with `OA_CONTENT_SAME_SITE`. Another value is a configuration error naming it. See [Published types](#published-types). |
 | `OA_SAMPLE` | `viewer-key` (default): a page's `sample` and an editor's model features use each viewer's own key, kept in their browser, which calls the endpoint itself; `off`: not offered (a page's call rejects `tools_unavailable`). Another value is a configuration error naming it. See `docs/hosting.md`, "Pages and editors that ask a model". |
 | `OA_SAMPLE_ENDPOINTS` | Comma-separated https origins a viewer may use as a model endpoint; the app origin's `connect-src` allows exactly these. Unset: any https endpoint. |
 | `OA_OWNER_KEY` | Required while the owner-key sign-in is on (the default). A Worker cannot print a key it made up. |
-| `OA_DEBUG_STATS` | Local only: `1` adds `x-open-artifact-d1: queries=…;read=…;written=…` to every answer and answers `/__open-artifact/stats`. Honoured only while `OA_APP_ORIGIN` is a localhost origin. |
+| `OA_DEBUG_STATS` | Local only: `1` adds `x-open-artifacts-d1: queries=…;read=…;written=…` to every answer and answers `/__open-artifacts/stats`. Honoured only while `OA_APP_ORIGIN` is a localhost origin. |
 
 ### 4. Domains and routes
 
@@ -212,7 +213,7 @@ Custom Domain and `*.example.com/*` as the route, with `"OA_CONTENT_SAME_SITE": 
 matches `app.example.com`, and a route takes precedence over a Custom Domain on the same host name ("Routes", read
 2026-11-22); it is the same Worker, so the answer is the same, and the Custom Domain still makes the DNS record and the
 certificate. Every other host of the zone reaches the Worker too, which in this mode answers 421 for any host that is
-neither the app's nor an artifact's (the health check and the static `/_open-artifact/` files answer on any host).
+neither the app's nor an artifact's (the health check and the static `/_open-artifacts/` files answer on any host).
 Under `wrangler dev` with `app.oa.localhost` and `{id}.oa.localhost`: the app on its host, an artifact host, 421 for
 `www.oa.localhost`, and a duplicated `oa_session` refused with its copies deleted.
 
@@ -249,31 +250,31 @@ before the dry run and the deploy.
 
 The catalog's schema is created and migrated by the Worker on the first request; there is no separate migration step.
 Then open `https://artifacts.example.com/auth/sign-in`, sign in with the owner key, and check
-`https://artifacts.example.com/__open-artifact/health` answers `{"openArtifact":1,"version":"0.16.1"}`.
+`https://artifacts.example.com/__open-artifacts/health` answers `{"openArtifacts":1,"version":"0.16.1"}`.
 
 ### 6. Link computers
 
-On each computer: `open-artifact remote add work https://artifacts.example.com`, then approve the computer in the
+On each computer: `open-artifacts remote add work https://artifacts.example.com`, then approve the computer in the
 browser page that opens (`/link/device` on the app's host). The daemon keeps one event stream open to the site hub; a
 comment sent to an agent while the computer is off is kept in the D1 outbox and delivered when it is back.
 
 To set a computer up without a browser (a CI runner, a managed laptop), mint a Link token for a person **from the
 admin API**, signed in as a site administrator (whoever signed in with the owner key is one). On Node this is the
-`open-artifact-host link-token` command; a Worker has no shell next to its catalog:
+`open-artifacts-host link-token` command; a Worker has no shell next to its catalog:
 
 ```js
 // In the browser console on https://artifacts.example.com, signed in as an administrator:
-await (await fetch('/api/open-artifact.admin.link-tokens', {
+await (await fetch('/api/open-artifacts.admin.link-tokens', {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ user: 'ada@example.com', label: 'Ada laptop' }),
 })).json();
 // → { id, user, remote, token }: the token is shown once.
 ```
 
-Give the computer `OPEN_ARTIFACT_REMOTE=<remote>` and `OPEN_ARTIFACT_REMOTE_TOKEN=<token>` (and
-`OPEN_ARTIFACT_PUBLISH=auto` to publish new artifacts by themselves), as on Node. The person is made when missing,
+Give the computer `OPEN_ARTIFACTS_REMOTE=<remote>` and `OPEN_ARTIFACTS_REMOTE_TOKEN=<token>` (and
+`OPEN_ARTIFACTS_PUBLISH=auto` to publish new artifacts by themselves), as on Node. The person is made when missing,
 with that email counted as verified. The token is a refresh token: it is used once and rotates. Revoke one with
-`POST /api/open-artifact.admin.link-tokens.revoke` `{ "id": "<id>" }`. Both calls refuse a Bearer token, another
+`POST /api/open-artifacts.admin.link-tokens.revoke` `{ "id": "<id>" }`. Both calls refuse a Bearer token, another
 site's page, and anyone but an administrator, and are written to the audit log without the token.
 
 ### 7. Remote MCP
@@ -312,11 +313,11 @@ their own credentials and are called by programs that cannot pass an Access logi
 
 | Path on the app's host | Access | Why |
 | --- | --- | --- |
-| `/api/open-artifact.link.*` | **Bypass** | The daemon's Link API: it signs in with its own Bearer tokens. |
+| `/api/open-artifacts.link.*` | **Bypass** | The daemon's Link API: it signs in with its own Bearer tokens. |
 | `/mcp`, `/.well-known/oauth-*`, `/.well-known/openid-configuration`, `/oauth/token`, `/oauth/register`, `/oauth/revoke` | **Bypass** | MCP clients: discovery and tokens are fetched by programs. |
 | `/oauth/authorize`, `/link/device` | Allow (sign-in) | A person approves a client or a computer here: Access signs them in first. |
-| `/__open-artifact/health` | Bypass (optional) | For uptime checks. |
-| Everything else (`/`, `/a/*`, `/api/*`, `/_open-artifact/*`, `/auth/*`) | Allow, or see below | The app. |
+| `/__open-artifacts/health` | Bypass (optional) | For uptime checks. |
+| Everything else (`/`, `/a/*`, `/api/*`, `/_open-artifacts/*`, `/auth/*`) | Allow, or see below | The app. |
 | Every host of the content origin | **No Access application** (or Bypass) | Pages carry their own signed page token; the frame's requests are cross-site and never carry Access's cookie. If "Block traffic to all domains in this account" is on, add a Bypass application for `*.example-content.com`. |
 
 Two layouts:
@@ -334,7 +335,7 @@ Neither layout was run against a real Access application; the JWT check is cover
 
 ## Published types
 
-The site keeps the types people publish (`open-artifact types publish`) and runs their artifacts as the Node host does
+The site keeps the types people publish (`open-artifacts types publish`) and runs their artifacts as the Node host does
 (`docs/hosting-cloudflare.md`, "Published types", has the whole account). What a deployment needs to know:
 
 - **Nothing to add**: no binding, bucket or migration step. The package goes into D1 (`type_packages` and
@@ -369,7 +370,7 @@ The site keeps the types people publish (`open-artifact types publish`) and runs
   migration deletes every object of that class with its storage. Migrations are atomic and cannot be gradually
   deployed. Cloudflare now also offers a declarative `exports` field for this; `migrations` and Durable Object
   `exports` cannot be mixed in one Worker. Source: "Durable Object class migrations (legacy)", last updated Sep 28,
-  2026; changelog "Declare Durable Object class lifecycle with exports", Jul 4, 2026. Open Artifact 0.12.3 keeps the
+  2026; changelog "Declare Durable Object class lifecycle with exports", Jul 4, 2026. Open Artifacts 0.12.3 keeps the
   `v1` migration and needs no other.
 - A Durable Object lifecycle change cannot be rolled back to a version from before it (same pages). A code-only
   upgrade can be rolled back with `wrangler rollback` **(not run)**.
@@ -378,7 +379,7 @@ The site keeps the types people publish (`open-artifact types publish`) and runs
 
 - **D1** (the catalog): Time Travel restores the database to any minute in the last 30 days (Workers Paid) or 7 days
   (Free), always on, at no extra cost ("Time Travel and backups", last updated Nov 6, 2026). For a copy you keep:
-  `wrangler d1 export open-artifact --remote --output=catalog.sql` **(not run)** ("Import and export data").
+  `wrangler d1 export open-artifacts --remote --output=catalog.sql` **(not run)** ("Import and export data").
 - **Artifacts** (the Durable Objects): there is no account-level export of Durable Object storage. Each artifact's
   owner can download it from the Shell ("Whole folder (.zip)" in its Export tab) or through a linked computer (the working copy is a full
   copy, kept in sync). Restoring is importing that zip again (`artifacts.import`, or the Link). SQLite-backed
@@ -389,7 +390,7 @@ The site keeps the types people publish (`open-artifact types publish`) and runs
 ## Deleting: the trash and purge
 
 - Deleting an artifact moves it to the trash (as on Node). Its owner can restore it from there.
-- `POST /api/open-artifact.artifacts.purge` `{ "id": "art_…" }` deletes one from the trash for good: only its owner,
+- `POST /api/open-artifacts.artifacts.purge` `{ "id": "art_…" }` deletes one from the trash for good: only its owner,
   only from the trash. The artifact's object storage is deleted first, then its catalog rows (the artifact, its grants
   and links); if the storage cannot be deleted, the catalog keeps the record so it can be tried again.
   It is written to the audit log.
@@ -401,20 +402,20 @@ The site keeps the types people publish (`open-artifact types publish`) and runs
 
 | Path | Served by |
 | --- | --- |
-| `/_open-artifact/**` (the editors, the Shell's and home page's files, `support.js`) | The platform, from static assets, before the Worker runs. `dist/assets/_headers` adds `nosniff`, and a year's cache for the hashed Shell and home files. |
-| `/_open-artifact/shell/index.html` | The Worker (`run_worker_first`), which answers 404. It is a template: the Shell is served with its boot at `/a/<id>`. |
-| `/_open-artifact/**` files that do not exist | The Worker, which answers 404. |
-| `/api/open-artifact.link.*`, `/link/device` | The Worker: the Link API (the core's routes over the artifact objects) and the computer-approval page. The Link's event stream is forwarded to the site hub. |
+| `/_open-artifacts/**` (the editors, the Shell's and home page's files, `support.js`) | The platform, from static assets, before the Worker runs. `dist/assets/_headers` adds `nosniff`, and a year's cache for the hashed Shell and home files. |
+| `/_open-artifacts/shell/index.html` | The Worker (`run_worker_first`), which answers 404. It is a template: the Shell is served with its boot at `/a/<id>`. |
+| `/_open-artifacts/**` files that do not exist | The Worker, which answers 404. |
+| `/api/open-artifacts.link.*`, `/link/device` | The Worker: the Link API (the core's routes over the artifact objects) and the computer-approval page. The Link's event stream is forwarded to the site hub. |
 | `/mcp`, `/oauth/*`, `/.well-known/oauth-*` | The Worker: remote MCP and its OAuth server. |
-| `/api/open-artifact.admin.link-tokens[.revoke]` | The Worker: the Cloudflare stand-in for `link-token` (above). |
-| Everything else on the app's host (`/`, `/a/<id>`, `/s/<link>`, `/auth/**`, `/api/**`, `/__open-artifact/health`) | The Worker: the host core's app routes, with the catalog in D1. |
+| `/api/open-artifacts.admin.link-tokens[.revoke]` | The Worker: the Cloudflare stand-in for `link-token` (above). |
+| Everything else on the app's host (`/`, `/a/<id>`, `/s/<link>`, `/auth/**`, `/api/**`, `/__open-artifacts/health`) | The Worker: the host core's app routes, with the catalog in D1. |
 | Every path on a content host | The Worker forwards it to that artifact's Durable Object, which checks the page token and runs the type server. For a `page` artifact, `/page/<page token>/…` there is the inner shell (the frame core in the object). |
 | Every path on a page host (`art-<id>--<opaque>.…`) | The Worker forwards it with no cookie to that artifact's Durable Object, which checks the opaque part against the person's access now and serves the page's files, read only. Where pages do not run (one zone for both), 421. |
-| `/_open-artifact/frame/<hash>/*` | The frame's client files as static assets (a new `<hash>` each build, a year's cache if fetched there). Pages do not load them from here: the object reads them through `ASSETS` once per isolate and serves them itself, `no-store`, as the Node site does. |
+| `/_open-artifacts/frame/<hash>/*` | The frame's client files as static assets (a new `<hash>` each build, a year's cache if fetched there). Pages do not load them from here: the object reads them through `ASSETS` once per isolate and serves them itself, `no-store`, as the Node site does. |
 
 ## Limits
 
-Open Artifact's own limits on this host:
+Open Artifacts' own limits on this host:
 
 | What | Here | Node host |
 | --- | --- | --- |
@@ -543,7 +544,7 @@ work was not done.
   published to the running site ([Published types](#published-types)).
 - Type pages, the Types tab and published types in the site's MCP with one zone for both (`OA_CONTENT_SAME_SITE`),
   where the site keeps no published types.
-- `open-artifact-host` commands (`link-token`, backup, restore): the admin API above stands in for `link-token`;
+- `open-artifacts-host` commands (`link-token`, backup, restore): the admin API above stands in for `link-token`;
   backup is D1's and each artifact's export.
 - The device sign-in's rate limit across isolates (above).
 - The rooms test Worker must never be deployed (below).
@@ -570,16 +571,16 @@ record on a zone, and two secrets that must be chosen by the person deploying. T
 - `node:fs` and `node:fs/promises` are replaced with the SQLite file system in `packages/host-cloudflare/src/fs`.
 - `node:zlib` is replaced with `packages/host-cloudflare/src/zlib.ts`. workerd's `inflateRaw` checks `maxOutputLength`
   against the buffer it grows rather than the bytes unpacked, so it refused a 52 KB file at its exact size.
-- `@open-artifact/wasm-sheets/node` is replaced with `packages/host-cloudflare/src/wasm/sheets.ts`. workerd does not
+- `@openartifactsai/wasm-sheets/node` is replaced with `packages/host-cloudflare/src/wasm/sheets.ts`. workerd does not
   compile WebAssembly from bytes at run time. So the engine's `.wasm` is left as an import (`dist/site/sheets.wasm`), and
   workerd compiles it when the Worker is loaded.
 - `import.meta.url` is defined as a fixed `file:` URL, because workerd's value is no usable base.
-- `open-artifact:build` is a module made at build time. It holds the version, the installed types (from
+- `open-artifacts:build` is a module made at build time. It holds the version, the installed types (from
   `artifact-types/`, with each manifest and skill, which remote MCP lists) and the Shell and home page templates.
-- `dist/server/{editors,shell,support.js}` and the home page's files are copied into `dist/assets/_open-artifact/`.
-- Frame types (the built-in `page`, a type whose `artifact-type.json` says `openArtifact.style: "page"`) go into
-  `open-artifact:build` with their manifest, skill and a fingerprint of their files. The frame's client
-  (`dist/daemon/frame-host/client/`) is copied to `dist/assets/_open-artifact/frame/<hash>/`, `<hash>` the first 16
+- `dist/server/{editors,shell,support.js}` and the home page's files are copied into `dist/assets/_open-artifacts/`.
+- Frame types (the built-in `page`, a type whose `artifact-type.json` says `openArtifacts.style: "page"`) go into
+  `open-artifacts:build` with their manifest, skill and a fingerprint of their files. The frame's client
+  (`dist/daemon/frame-host/client/`) is copied to `dist/assets/_open-artifacts/frame/<hash>/`, `<hash>` the first 16
   hex characters of a SHA-256 over its files, and `_headers` gives that path `Cache-Control: public, max-age=31536000,
   immutable`.
 
@@ -596,7 +597,7 @@ Start it with `npm run dev -- -c wrangler.rooms.jsonc`. Its addresses (on `:8787
 
 | Address | What it is |
 | --- | --- |
-| `http://<id>.localhost:8787/<type>/<token>/…` | An artifact's pages, on its own origin. A client that cannot resolve `*.localhost` sends the request to `localhost` with an `x-open-artifact-artifact: <id>` header. |
+| `http://<id>.localhost:8787/<type>/<token>/…` | An artifact's pages, on its own origin. A client that cannot resolve `*.localhost` sends the request to `localhost` with an `x-open-artifacts-artifact: <id>` header. |
 | `http://localhost:8787/_dev/shell/<id>/<type>/<token>` | A bare frame around the page. It stands in for the Shell and brokers no capabilities. |
 | `http://localhost:8787/_dev/<id>/<call>` | The room's calls: `POST seed` (JSON `{path: base64}`), `POST import` (zip bytes), `GET archive`, `GET manifest`, `GET file?path=`, `POST files` (`{writes, author}`), `POST action/<name>` (JSON args), `GET connected`, `POST disconnect` (`{keep}`), `GET stats`, `POST destroy`, `GET wakes`. |
 

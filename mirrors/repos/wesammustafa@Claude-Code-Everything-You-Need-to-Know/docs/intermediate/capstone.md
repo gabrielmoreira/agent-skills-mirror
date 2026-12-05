@@ -2,6 +2,8 @@
 
 <sub>**Intermediate** · Capstone · 30 to 60 minutes · Needs: the eight [Intermediate lessons](README.md), or their skills · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course's Intermediate capstone is [Hand the back office to Sam](../../courses/real-world/docs/intermediate/capstone.md). The page stays only because Claude Code Quest's tests are built from it.
+
 A teammate starts Monday with only what's in git: commit a setup that works like the team's. This capstone has no worked example: the brief says what goes wrong today, and you choose the mechanism for each need. The [Intermediate Exit](README.md#by-the-end-of-this-level-you-can) is the list of what you can do by the end of this level. The check reads what you commit, and you tick the rest of the Exit yourself under [What the check can't see](#what-the-check-cant-see).
 
 ## You need

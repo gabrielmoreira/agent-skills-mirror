@@ -2,12 +2,12 @@
 
 [中文](connecting-agents.zh-CN.md)
 
-**At the end** your computer's Open Artifact is connected to a site, artifacts you publish have a web address that
+**At the end** your computer's Open Artifacts is connected to a site, artifacts you publish have a web address that
 works when your computer is off, and (if you want) every new artifact is published by itself. Agents that cannot run
-Open Artifact locally can use the site over remote MCP.
+Open Artifacts locally can use the site over remote MCP.
 
 **Before you start** you need a running site ([hosting.md](hosting.md)), an account on it (the owner key, or a sign-in
-someone set up for you), and Open Artifact installed in your agent app (see the main [README](../README.md)).
+someone set up for you), and Open Artifacts installed in your agent app (see the main [README](../README.md)).
 
 > **If you are an agent doing this for someone**
 >
@@ -21,49 +21,49 @@ someone set up for you), and Open Artifact installed in your agent app (see the 
 
 **The words.** "Connect a site" is `remote add` in the CLI: a **remote** is a site this computer is connected to, by a
 short name you choose (`work`, `home`). The connection is called the **Link** in the code and logs. Your computer's
-Open Artifact is the **daemon**.
+Open Artifacts is the **daemon**.
 
-**The command.** `open-artifact` below is the CLI that comes with every plugin and the skill. How to run it depends
+**The command.** `open-artifacts` below is the CLI that comes with every plugin and the skill. How to run it depends
 on where you are:
 
 | Where | Run | Checked |
 | --- | --- | --- |
-| A computer with an agent app that has the Open Artifact plugin or skill | `node <skill folder>/scripts/open-artifact.mjs`, where `<skill folder>` is the installed `open-artifact` skill (for example `codex/skills/open-artifact` in the plugin bundle) | Run (from a checkout, below) |
-| A clone of this repository | `node skills/open-artifact/scripts/open-artifact.mjs`. It runs `skills/open-artifact/vendor/`; `npm run build` does **not** rebuild that folder, so run `node scripts/build-skill.mjs` after pulling (without `vendor/` it runs the daemon from source) | Run |
-| Anywhere with Node 22.18 or later | `npm install -g @open-artifact/cli`, then `open-artifact` | Not run (the package is on npm: `npm view @open-artifact/cli bin` answers `{ 'open-artifact': 'scripts/open-artifact.mjs' }`) |
+| A computer with an agent app that has the Open Artifacts plugin or skill | `node <skill folder>/scripts/open-artifacts.mjs`, where `<skill folder>` is the installed `open-artifacts` skill (for example `codex/skills/open-artifacts` in the plugin bundle) | Run (from a checkout, below) |
+| A clone of this repository | `node skills/open-artifacts/scripts/open-artifacts.mjs`. It runs `skills/open-artifacts/vendor/`; `npm run build` does **not** rebuild that folder, so run `node scripts/build-skill.mjs` after pulling (without `vendor/` it runs the daemon from source) | Run |
+| Anywhere with Node 22.18 or later | `npm install -g @openartifactsai/cli`, then `open-artifacts` | Not run (the package is on npm: `npm view @openartifactsai/cli bin` answers `{ 'open-artifacts': 'scripts/open-artifacts.mjs' }`) |
 
-An alias saves typing: `alias open-artifact='node /path/to/skills/open-artifact/scripts/open-artifact.mjs'`.
+An alias saves typing: `alias open-artifacts='node /path/to/skills/open-artifacts/scripts/open-artifacts.mjs'`.
 
-**A computer's Open Artifact lives in one folder**, `OPEN_ARTIFACT_HOME` (default `~/.agents/open-artifact`): its
-settings, sites, artifacts it knows and its log, `<OPEN_ARTIFACT_HOME>/logs/daemon.log`. Any `open-artifact` command
+**A computer's Open Artifacts lives in one folder**, `OPEN_ARTIFACTS_HOME` (default `~/.agents/open-artifacts`): its
+settings, sites, artifacts it knows and its log, `<OPEN_ARTIFACTS_HOME>/logs/daemon.log`. Any `open-artifacts` command
 starts the daemon when none runs for that folder, on the port in its `settings.json` (`serverPort`, default 4800, the
 next free one when taken). The log has `daemon <version> listening at …` when the daemon starts and
-`daemon <version> stopped (<why>)` when it stops by itself: `SIGTERM` (which `open-artifact daemon stop` sends),
+`daemon <version> stopped (<why>)` when it stops by itself: `SIGTERM` (which `open-artifacts daemon stop` sends),
 `SIGINT`, `SIGHUP`, `idle`, or `leaving for runtime <version>`. A log that ends without that line belongs to a daemon
-that was killed. To try a site **without touching your own Open Artifact**, give the trial a folder and a
+that was killed. To try a site **without touching your own Open Artifacts**, give the trial a folder and a
 port of its own, before the first command:
 
 ```bash
-export OPEN_ARTIFACT_HOME=/tmp/oa-try
-mkdir -p $OPEN_ARTIFACT_HOME
-echo '{"serverPort": 4978}' > $OPEN_ARTIFACT_HOME/settings.json
+export OPEN_ARTIFACTS_HOME=/tmp/oa-try
+mkdir -p $OPEN_ARTIFACTS_HOME
+echo '{"serverPort": 4978}' > $OPEN_ARTIFACTS_HOME/settings.json
 ```
 
-(`OPEN_ARTIFACT_PORT=4978` does the same for one shell.) Or start the daemon yourself and leave it running in its own
+(`OPEN_ARTIFACTS_PORT=4978` does the same for one shell.) Or start the daemon yourself and leave it running in its own
 terminal:
 
 ```bash
-open-artifact daemon run --port 4978
+open-artifacts daemon run --port 4978
 ```
 
-**Expect:** `open-artifact daemon at http://127.0.0.1:4978`
+**Expect:** `open-artifacts daemon at http://127.0.0.1:4978`
 
-> **Warning.** With a new `OPEN_ARTIFACT_HOME` and no port of its own, the first command starts a second daemon on
+> **Warning.** With a new `OPEN_ARTIFACTS_HOME` and no port of its own, the first command starts a second daemon on
 > 4800, the port your own daemon uses: if yours is stopped at that moment, the trial takes the port and your agent
 > apps' next daemon starts on 4801, so the page addresses they gave out before stop working.
 
 **What was run.** Every CLI step below was run while writing this guide against a site on the same computer
-(`http://127.0.0.1:4977`, artifacts on `127-0-0-1.nip.io`), with a separate `OPEN_ARTIFACT_HOME` and port 4978 as
+(`http://127.0.0.1:4977`, artifacts on `127-0-0-1.nip.io`), with a separate `OPEN_ARTIFACTS_HOME` and port 4978 as
 above; the **Expect:** lines are copied from that run, with the site's address written as
 `https://artifacts.example.com`. Per-app notes come from `plugins/README.md`, which says for each app how it was
 checked. Remote MCP was run with curl standing in for a client.
@@ -73,7 +73,7 @@ checked. Remote MCP was run with curl standing in for a client.
 ### 1. Add the site
 
 ```bash
-open-artifact remote add work https://artifacts.example.com
+open-artifacts remote add work https://artifacts.example.com
 ```
 
 **Expect** (the browser opens on the approval page):
@@ -87,7 +87,7 @@ The command waits until the code is approved, denied or expires (a few minutes).
 server, a session over SSH), or to approve on another device, add `--no-browser`:
 
 ```bash
-open-artifact remote add work https://artifacts.example.com --no-browser
+open-artifacts remote add work https://artifacts.example.com --no-browser
 ```
 
 **Expect:**
@@ -103,7 +103,7 @@ The same line is printed when the browser could not be opened.
 
 The page says, with your own code:
 
-> **Link a computer** — Open Artifact daemon asks to be linked to your account. It says it is open-artifact 0.16.1.
+> **Link a computer** — Open Artifacts daemon asks to be linked to your account. It says it is open-artifacts 0.16.1.
 > Code: HRHX-MHGN. You are signed in as Owner. Once linked, it can publish artifacts to this site and read and change
 > the artifacts you own here, and it hears comments and requests sent to your agent. Only approve a code you started
 > yourself.
@@ -128,7 +128,7 @@ curl -s -b jar -H 'Origin: https://artifacts.example.com' \
   --data 'user_code=GXKR-DLVC&decision=approve' https://artifacts.example.com/link/device
 ```
 
-The second answers 200 with a page saying "Open Artifact daemon is linked."; the waiting `remote add` then prints
+The second answers 200 with a page saying "Open Artifacts daemon is linked."; the waiting `remote add` then prints
 `Linked work (…) as Owner.` (`decision=deny` refuses the code.) The `Origin` header may be left out (a client without a
 browser's `Sec-Fetch-Site` is judged by it); one naming another origin is refused with 403 `Cross-site requests may
 not change anything here.`
@@ -136,7 +136,7 @@ not change anything here.`
 **Check:**
 
 ```bash
-open-artifact remote status
+open-artifacts remote status
 ```
 
 **Expect:**
@@ -155,18 +155,18 @@ work (https://artifacts.example.com): signed in as Owner, connected
 
 The same can be done in the Share panel of any artifact: **Publish to the web > Connect a site…**.
 
-The sign-in is kept in `<OPEN_ARTIFACT_HOME>/remotes.json` (mode 600). The daemon writes what it does with sites to
-`<OPEN_ARTIFACT_HOME>/logs/daemon.log`; after the steps above it has:
+The sign-in is kept in `<OPEN_ARTIFACTS_HOME>/remotes.json` (mode 600). The daemon writes what it does with sites to
+`<OPEN_ARTIFACTS_HOME>/logs/daemon.log`; after the steps above it has:
 
 ```
-audit: connecting the site work (https://artifacts.example.com), asked by the open-artifact command line, route remotes.add
+audit: connecting the site work (https://artifacts.example.com), asked by the open-artifacts command line, route remotes.add
 link: signed in to work (https://artifacts.example.com) as Owner
 ```
 
 **Remove a site:**
 
 ```bash
-open-artifact remote remove work
+open-artifacts remote remove work
 ```
 
 **Expect:** `Removed the site work: this computer no longer publishes or syncs there.` (`--json` prints the same as
@@ -174,18 +174,18 @@ JSON.) If that site was where new artifacts were published by themselves, the ne
 now off:
 
 ```
-Automatic publishing went to that site, so it is now off: new artifacts stay on this computer until you publish them. After connecting a site, turn it back on with open-artifact remote auto on.
+Automatic publishing went to that site, so it is now off: new artifacts stay on this computer until you publish them. After connecting a site, turn it back on with open-artifacts remote auto on.
 ```
 
 A site that still has published artifacts is refused, with status 1:
 
 ```
-open-artifact: 1 artifact is published to work: art_0mwrwt1jtf8c269e185698c2e.
-  Unpublish it first (open-artifact unpublish <id>), or pass --force to keep it local only.
+open-artifacts: 1 artifact is published to work: art_0mwrwt1jtf8c269e185698c2e.
+  Unpublish it first (open-artifacts unpublish <id>), or pass --force to keep it local only.
 ```
 
 A computer signed in to a site also installs the types published there by their page's address:
-`open-artifact types install https://artifacts.example.com/t/<id>` fetches the package through that remote, as you, and
+`open-artifacts types install https://artifacts.example.com/t/<id>` fetches the package through that remote, as you, and
 `types update <id>` reads it from there again. Without a remote of that exact address it is fetched from the site's
 public address, which only a `link` type on a site with public access answers
 ([A type's page on a site](custom-types.md#a-types-page-on-a-site)).
@@ -199,13 +199,13 @@ whiteboard's `db/board/meta.json`), whether this computer knows it yet or not. A
 published, and the CLI says so on an extra line:
 
 ```bash
-open-artifact publish ./team-board
+open-artifacts publish ./team-board
 ```
 
 **Expect:**
 
 ```
-Added /path/to/team-board as open-artifact://artifact/art_0mwrwt1jtf8c269e185698c2e (whiteboard, "Whiteboard element test").
+Added /path/to/team-board as open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e (whiteboard, "Whiteboard element test").
 Published to work: https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
 ```
 
@@ -213,12 +213,12 @@ The title is the one the content declares (a document's or board's name), else t
 it in step with the content. A folder whose type cannot be told is refused with `No artifact in <folder>.` and a fix
 that names the `adopt` call with a `type_url`.
 
-An artifact this computer already has is published by its id: `open-artifact publish art_0mwrnigw79b6e26beae1fac85`
+An artifact this computer already has is published by its id: `open-artifacts publish art_0mwrnigw79b6e26beae1fac85`
 answers `Published to work: https://artifacts.example.com/a/art_0mwrnigw79b6e26beae1fac85`. `--remote <name>` picks a
 site other than the default. In the Share panel: **Publish to the web > Publish**. An agent cannot publish by itself
 unless the person allowed it for that site (below).
 
-**Check:** `open-artifact remote status` lists it:
+**Check:** `open-artifacts remote status` lists it:
 
 ```
 work (https://artifacts.example.com): signed in as Owner, connected
@@ -234,7 +234,7 @@ Change a file in the folder (here the board's title in `db/board/meta.json`, fro
 board"), wait a few seconds, then:
 
 ```bash
-open-artifact remote status
+open-artifacts remote status
 ```
 
 **Expect:** the new title and a later sync time:
@@ -246,7 +246,7 @@ work (https://artifacts.example.com): signed in as Owner, connected
 ```
 
 The title in `remote status` is the site's; the time is when the site last took a change. In the run for this guide
-the site had the new title within 4 seconds (its Library API, `GET /api/open-artifact.artifact?id=…` with the person's
+the site had the new title within 4 seconds (its Library API, `GET /api/open-artifacts.artifact?id=…` with the person's
 session, answered `"title": "Team board"`). Opening the web address shows the change too. A line `1 change waiting` or
 `sync failed (…): …` instead of `in sync` says what is stuck; `daemon.log` has the details.
 
@@ -264,10 +264,10 @@ session, answered `"title": "Team board"`). Opening the web address shows the ch
 ### Unpublish
 
 ```bash
-open-artifact unpublish art_0mwrwt1jtf8c269e185698c2e
+open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 ```
 
-**Expect:** `Unpublished open-artifact://artifact/art_0mwrwt1jtf8c269e185698c2e; it opens at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e again.`
+**Expect:** `Unpublished open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e; it opens at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e again.`
 The site's copy goes to the site's trash and its web address stops working. The folder stays, with the latest changes
 from the site. Publishing again works.
 
@@ -283,31 +283,31 @@ when one is set. The full list (`packages/daemon/src/agent-session.ts`):
 | `CODEX_THREAD_ID` | Codex |
 | `ANTIGRAVITY_AGENT`, `ANTIGRAVITY_CONVERSATION_ID` | Antigravity |
 | `GROK_AGENT`, `GROK_SESSION_ID` | Grok Build |
-| the `sessionEnv` of each agent app profile | the profiles in `<OPEN_ARTIFACT_HOME>/harnesses/*.json` and the ones shipped with Open Artifact (the shipped ones add none beyond the above) |
+| the `sessionEnv` of each agent app profile | the profiles in `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` and the ones shipped with Open Artifacts (the shipped ones add none beyond the above) |
 
 `remote status`, `remote list`, `daemon …` and the agent's own tools are not refused. Run here with only
 `CLAUDE_CODE_SESSION_ID` set:
 
 ```
-open-artifact: Turning automatic publishing on or off is the person's decision, and this command runs inside an agent session (claude-code: CLAUDE_CODE_SESSION_ID is set), so it was not done.
-Ask the person to switch it in an artifact’s Share panel, or to run `open-artifact remote auto on` in their own terminal.
+open-artifacts: Turning automatic publishing on or off is the person's decision, and this command runs inside an agent session (claude-code: CLAUDE_CODE_SESSION_ID is set), so it was not done.
+Ask the person to switch it in an artifact’s Share panel, or to run `open-artifacts remote auto on` in their own terminal.
 ```
 
 and with `CODEX_THREAD_ID`:
 
 ```
-open-artifact: Taking an artifact off its site is the person's decision, and this command runs inside an agent session (codex: CODEX_THREAD_ID is set), so it was not done.
-Ask the person to unpublish it from the artifact’s Share panel, or to run `open-artifact unpublish art_0mwrwt1jtf8c269e185698c2e` in their own terminal.
+open-artifacts: Taking an artifact off its site is the person's decision, and this command runs inside an agent session (codex: CODEX_THREAD_ID is set), so it was not done.
+Ask the person to unpublish it from the artifact’s Share panel, or to run `open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e` in their own terminal.
 ```
 
 The command ends with status 1. **What the agent does then:** pass the second line on to the person as it is (the
 Share panel, or the exact command for their own terminal), and wait. Do not unset the variable, edit `settings.json`
-or call the daemon's routes to get round it. Once the person says it is done, check with `open-artifact remote status`
+or call the daemon's routes to get round it. Once the person says it is done, check with `open-artifacts remote status`
 (allowed in an agent session).
 
 `agentMayPublish` (below) lets `publish` and `unpublish` through for that one site; nothing lets the others through.
 This is a guard rail, not a lock: the agent runs as the person's own user. The daemon logs every publish, unpublish,
-data confirmation and site change with who asked (`asked by the open-artifact command line, route …`).
+data confirmation and site change with who asked (`asked by the open-artifacts command line, route …`).
 
 **Without a terminal, a dashboard goes up without its rows.** For a dashboard with live queries, `publish` asks at
 the terminal "This publishes the rows from your connectors to everyone the dashboard is shared with. Publish the data
@@ -315,7 +315,7 @@ too? [y/N]". With no terminal to ask at (a script, CI, output piped), and always
 the page and leaves the rows out, saying:
 
 ```
-Its live data was not published: the page there shows no figures until the person publishes the data, from the dashboard's Share panel ("Publish its data") or with `open-artifact publish art_…` in their own terminal, which asks.
+Its live data was not published: the page there shows no figures until the person publishes the data, from the dashboard's Share panel ("Publish its data") or with `open-artifacts publish art_…` in their own terminal, which asks.
 ```
 
 Inside an agent session (when `agentMayPublish` let the publish through) the line ends "An agent session never
@@ -328,7 +328,7 @@ dashboard with a live connector was published while writing this guide).
   default; with one site, it is always that one.
 
   ```bash
-  open-artifact remote default work
+  open-artifacts remote default work
   ```
 
   **Expect:** `The default remote is work.` (`remote default --clear` forgets the choice; with a single site that site
@@ -340,7 +340,7 @@ dashboard with a live connector was published while writing this guide).
   unpublished, are left alone.
 
   ```bash
-  open-artifact remote auto on
+  open-artifacts remote auto on
   ```
 
   **Expect:** `New artifacts are now published to work by themselves (artifacts made before are left as they are).`
@@ -351,7 +351,7 @@ dashboard with a live connector was published while writing this guide).
 
 - **Letting an agent publish.** By default `Artifact {action: "share", url, cloud: "<site>"}` is refused with
   "Only the person publishes an artifact to the cloud". The person can allow it for one site in
-  `<OPEN_ARTIFACT_HOME>/settings.json`: `{"remotes": {"work": {"agentMayPublish": true}}}`. Not run here.
+  `<OPEN_ARTIFACTS_HOME>/settings.json`: `{"remotes": {"work": {"agentMayPublish": true}}}`. Not run here.
 
 ## Set computers up in advance
 
@@ -360,29 +360,29 @@ when it starts:
 
 | Variable (also a `preset.json` key) | Meaning |
 | --- | --- |
-| `OPEN_ARTIFACT_REMOTE` | The site's address. Added once, as the default. |
-| `OPEN_ARTIFACT_REMOTE_NAME` | Its short name. Default: the first word of the host name (`oa.example.com` gives `oa`). |
-| `OPEN_ARTIFACT_REMOTE_TOKEN` | A Link token: signs in once with no browser approval. Without it, the daemon starts an approval and shows its link in `remote status`, the Share panel and the agent's next tool result. |
-| `OPEN_ARTIFACT_PUBLISH` | `auto` (publish new artifacts by themselves) or `manual`. |
-| `OPEN_ARTIFACT_REMOTE_INSECURE_HTTP` | `1`: allow plain http for this address even if it is not private. |
-| `OPEN_ARTIFACT_PLUGIN_REMOTE` | Set by a plugin's own setting (Claude Code, Cursor); used only when `OPEN_ARTIFACT_REMOTE` is unset. |
+| `OPEN_ARTIFACTS_REMOTE` | The site's address. Added once, as the default. |
+| `OPEN_ARTIFACTS_REMOTE_NAME` | Its short name. Default: the first word of the host name (`oa.example.com` gives `oa`). |
+| `OPEN_ARTIFACTS_REMOTE_TOKEN` | A Link token: signs in once with no browser approval. Without it, the daemon starts an approval and shows its link in `remote status`, the Share panel and the agent's next tool result. |
+| `OPEN_ARTIFACTS_PUBLISH` | `auto` (publish new artifacts by themselves) or `manual`. |
+| `OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP` | `1`: allow plain http for this address even if it is not private. |
+| `OPEN_ARTIFACTS_PLUGIN_REMOTE` | Set by a plugin's own setting (Claude Code, Cursor); used only when `OPEN_ARTIFACTS_REMOTE` is unset. |
 
-`<OPEN_ARTIFACT_HOME>/preset.json` takes the same keys, for apps that do not pass the environment on:
+`<OPEN_ARTIFACTS_HOME>/preset.json` takes the same keys, for apps that do not pass the environment on:
 
 ```json
 {
-  "OPEN_ARTIFACT_REMOTE": "https://artifacts.example.com",
-  "OPEN_ARTIFACT_REMOTE_NAME": "work",
-  "OPEN_ARTIFACT_REMOTE_TOKEN": "oa_rt_…",
-  "OPEN_ARTIFACT_PUBLISH": "auto"
+  "OPEN_ARTIFACTS_REMOTE": "https://artifacts.example.com",
+  "OPEN_ARTIFACTS_REMOTE_NAME": "work",
+  "OPEN_ARTIFACTS_REMOTE_TOKEN": "oa_rt_…",
+  "OPEN_ARTIFACTS_PUBLISH": "auto"
 }
 ```
 
-Where: `~/.agents/open-artifact/preset.json` on macOS and Linux, `%USERPROFILE%\.agents\open-artifact\preset.json` on
+Where: `~/.agents/open-artifacts/preset.json` on macOS and Linux, `%USERPROFILE%\.agents\open-artifacts\preset.json` on
 Windows. With a token in it, make it readable only by you:
 
 ```bash
-chmod 600 ~/.agents/open-artifact/preset.json
+chmod 600 ~/.agents/open-artifacts/preset.json
 ```
 
 (A `preset.json` holding a token that others can read is still used, with a warning in `daemon.log`.)
@@ -392,7 +392,7 @@ the environment, then `preset.json`, then the defaults. A preset adds its site o
 added back, and a used token is never sent again. An address, its name and its token travel together: a token in
 `preset.json` is not paired with an address from the environment. A value still written as `${…}` (an app that did not
 fill it in) counts as unset. A daemon that is already running keeps what it started with:
-`open-artifact daemon stop`, and the next tool call starts it again (or `open-artifact daemon restart` in your own
+`open-artifacts daemon stop`, and the next tool call starts it again (or `open-artifacts daemon restart` in your own
 terminal).
 
 A preset is about the site only. Where artifacts are kept on the computer, and the settings file a project may carry,
@@ -410,9 +410,9 @@ node packages/host/src/node/main.ts link-token --user ada@example.com --label "A
 
 ```
 A Link token for ada@example.com (agt_WYqw6wWyaEWampMsO1X_xg) on the site at https://artifacts.example.com. It is shown this once; set it on the computer as
-  OPEN_ARTIFACT_REMOTE=https://artifacts.example.com
-  OPEN_ARTIFACT_REMOTE_TOKEN=oa_rt_…
-It is good for one sign-in within 90 days. Revoke it: open-artifact-host link-token --revoke agt_WYqw6wWyaEWampMsO1X_xg
+  OPEN_ARTIFACTS_REMOTE=https://artifacts.example.com
+  OPEN_ARTIFACTS_REMOTE_TOKEN=oa_rt_…
+It is good for one sign-in within 90 days. Revoke it: open-artifacts-host link-token --revoke agt_WYqw6wWyaEWampMsO1X_xg
 ```
 
 With Docker: `docker compose exec host node packages/host/src/node/main.ts link-token --user …` (not run here). Run
@@ -425,15 +425,15 @@ On a **Cloudflare site**, use the admin API ([hosting-cloudflare.md](hosting-clo
 
 ### Check a preset
 
-Run here with the environment form, in a fresh `OPEN_ARTIFACT_HOME` whose `settings.json` gives it its own port, with
+Run here with the environment form, in a fresh `OPEN_ARTIFACTS_HOME` whose `settings.json` gives it its own port, with
 the token `link-token` printed (above). The first command starts the daemon with these variables:
 
 ```bash
-OPEN_ARTIFACT_REMOTE=https://artifacts.example.com \
-OPEN_ARTIFACT_REMOTE_NAME=work \
-OPEN_ARTIFACT_REMOTE_TOKEN=oa_rt_… \
-OPEN_ARTIFACT_PUBLISH=auto \
-open-artifact remote status
+OPEN_ARTIFACTS_REMOTE=https://artifacts.example.com \
+OPEN_ARTIFACTS_REMOTE_NAME=work \
+OPEN_ARTIFACTS_REMOTE_TOKEN=oa_rt_… \
+OPEN_ARTIFACTS_PUBLISH=auto \
+open-artifacts remote status
 ```
 
 **Expect:**
@@ -445,7 +445,7 @@ work (https://artifacts.example.com): signed in as ada@example.com, connected
 New artifacts are published automatically to work.
 ```
 
-`<OPEN_ARTIFACT_HOME>/logs/daemon.log` shows:
+`<OPEN_ARTIFACTS_HOME>/logs/daemon.log` shows:
 
 ```
 link: added the preset remote work (https://artifacts.example.com)
@@ -459,7 +459,7 @@ link: published art_0mwrwucojb833c54804e959cb to work (https://artifacts.example
 link: published art_0mwrwucojb833c54804e959cb to work by itself
 ```
 
-If the daemon was already running when you set the variables, it did not read them: `open-artifact daemon stop`,
+If the daemon was already running when you set the variables, it did not read them: `open-artifacts daemon stop`,
 then run the command again. `preset.json` with the same keys is read the same way (`packages/daemon/src/preset.ts`);
 that form was not run for this version of the guide.
 
@@ -470,22 +470,22 @@ differ in what they pass on (from `plugins/README.md`, which records how each wa
 
 | App | Point it at a site | Publish by itself | Checked |
 | --- | --- | --- | --- |
-| Claude Code | The plugin's **Open Artifact server** setting (asked when the plugin is enabled); or `OPEN_ARTIFACT_REMOTE` in the environment `claude` starts in; or `preset.json` | `OPEN_ARTIFACT_PUBLISH=auto` there or in `preset.json`; or `remote auto on`, or the Share panel | Run with a probe server |
-| Codex | **`preset.json` only.** Codex starts MCP servers with a fixed short list of variables, so your shell's variables never arrive | `"OPEN_ARTIFACT_PUBLISH": "auto"` in `preset.json`; or the CLI or Share panel | Read from Codex's source; not run |
-| Cursor | A team admin sets **Open Artifact server** (`OPEN_ARTIFACT_SERVER`) in the Cursor dashboard; or `OPEN_ARTIFACT_REMOTE` in the environment Cursor starts in; or `preset.json` | As Claude Code | cursor-agent with a probe; the dashboard setting and the Cursor app not tried |
-| GitHub Copilot CLI | `OPEN_ARTIFACT_REMOTE` in the environment `copilot` starts in, or `preset.json` | As Claude Code | Run with a probe; VS Code agent mode not tried |
+| Claude Code | The plugin's **Open Artifacts server** setting (asked when the plugin is enabled); or `OPEN_ARTIFACTS_REMOTE` in the environment `claude` starts in; or `preset.json` | `OPEN_ARTIFACTS_PUBLISH=auto` there or in `preset.json`; or `remote auto on`, or the Share panel | Run with a probe server |
+| Codex | **`preset.json` only.** Codex starts MCP servers with a fixed short list of variables, so your shell's variables never arrive | `"OPEN_ARTIFACTS_PUBLISH": "auto"` in `preset.json`; or the CLI or Share panel | Read from Codex's source; not run |
+| Cursor | A team admin sets **Open Artifacts server** (`OPEN_ARTIFACTS_SERVER`) in the Cursor dashboard; or `OPEN_ARTIFACTS_REMOTE` in the environment Cursor starts in; or `preset.json` | As Claude Code | cursor-agent with a probe; the dashboard setting and the Cursor app not tried |
+| GitHub Copilot CLI | `OPEN_ARTIFACTS_REMOTE` in the environment `copilot` starts in, or `preset.json` | As Claude Code | Run with a probe; VS Code agent mode not tried |
 | Antigravity | `preset.json` | `preset.json`, the CLI or the Share panel | Docs read; not run |
-| Grok Build | `OPEN_ARTIFACT_REMOTE` in the environment `grok` starts in, or `preset.json` | As Claude Code | Run with a probe |
+| Grok Build | `OPEN_ARTIFACTS_REMOTE` in the environment `grok` starts in, or `preset.json` | As Claude Code | Run with a probe |
 | DeepSeek Harness | The environment it runs in, or `preset.json` | As Claude Code | Read from the plugin's code; not run |
-| ChatGPT on the web | The environment of `open-artifact chatgpt`, or `preset.json` | As Claude Code | Read from the code; not run |
-| Any agent with the skill | The environment the agent runs `open-artifact` in, or `preset.json` | As Claude Code | Read from the code; not run |
+| ChatGPT on the web | The environment of `open-artifacts chatgpt`, or `preset.json` | As Claude Code | Read from the code; not run |
+| Any agent with the skill | The environment the agent runs `open-artifacts` in, or `preset.json` | As Claude Code | Read from the code; not run |
 
 An app opened from the Dock or the Start menu does not see variables from your shell profile: use `preset.json`.
 When in doubt, `preset.json` works for every app.
 
 ## Remote MCP
 
-An agent that cannot run Open Artifact on its computer (a hosted agent, a phone app) can use the site directly at
+An agent that cannot run Open Artifacts on its computer (a hosted agent, a phone app) can use the site directly at
 `<app origin>/mcp` (MCP over streamable HTTP). It acts as the person who approves it, with that person's roles.
 
 1. Add the server to the MCP client with the address `https://artifacts.example.com/mcp`. The client finds the rest
@@ -502,7 +502,7 @@ An agent that cannot run Open Artifact on its computer (a hosted agent, a phone 
    port may differ, since such clients open a new port at each sign-in; the host, path and query must still match.
 2. The person signs in to the site if needed and sees the consent page:
 
-   > **Connect an app** — Test MCP client asks to use Open Artifact on this site as you. It runs at 127.0.0.1:9, and
+   > **Connect an app** — Test MCP client asks to use Open Artifacts on this site as you. It runs at 127.0.0.1:9, and
    > you will be sent back there. This app registered itself: its name is not verified. It will be able to: see the
    > artifacts you can open here and read their files; make new artifacts and change the ones you may edit; read and
    > answer comments, and get the comments and requests sent to your agent; see how your artifacts are shared.
@@ -514,7 +514,7 @@ An agent that cannot run Open Artifact on its computer (a hosted agent, a phone 
 
 **Check:** ask the agent to list your artifacts (`Artifact {action: "list"}`); it shows them with your role.
 
-Run here with curl as the client: registration, consent, token, `initialize` (server `open-artifact 0.16.1`), the tool
+Run here with curl as the client: registration, consent, token, `initialize` (server `open-artifacts 0.16.1`), the tool
 list, `list` and `snapshot`. Not run with a real agent app; how to add an MCP server with OAuth differs per app (for
 example a "custom connector" or `mcp add --transport http`), see the app's documentation.
 
@@ -536,7 +536,7 @@ A Data dashboard's live queries run through **connectors**, which exist only on 
 runs them. So, for a published dashboard, the owner's computer runs the queries and puts the answers on the site, and
 the page there shows them with **Data as of <time>, from <owner>'s computer**.
 
-- **Who decides.** Publishing a dashboard yourself in the Share panel publishes its data too; `open-artifact publish`
+- **Who decides.** Publishing a dashboard yourself in the Share panel publishes its data too; `open-artifacts publish`
   in your own terminal asks first ([above](#publish-an-artifact)), and without a terminal leaves the rows out. The
   Share panel says so before you press Publish: "Publishing this dashboard publishes its data too: this computer runs
   its live queries and puts the rows on the site, where everyone who can open it sees them." A dashboard published by
@@ -547,7 +547,7 @@ the page there shows them with **Data as of <time>, from <owner>'s computer**.
   default. A refresh asked for while your computer is off waits until it is back.
 - **Why only every 6 hours.** Each refresh runs every live query of every published dashboard against your data
   source, and most warehouses bill per query; your computer may also be asleep. Press Refresh when you need newer
-  figures. To change the timer, set minutes in `<OPEN_ARTIFACT_HOME>/settings.json`, for example
+  figures. To change the timer, set minutes in `<OPEN_ARTIFACTS_HOME>/settings.json`, for example
   `{"cloud": {"dataRefresh": 60}}`; `0` turns the timer off (publish and Refresh still work).
 - **Keeping a query private.** A dataset with `"snapshot": false` next to its `source` never leaves your computer;
   readers of the site see "Live data isn't available in this view." for it.

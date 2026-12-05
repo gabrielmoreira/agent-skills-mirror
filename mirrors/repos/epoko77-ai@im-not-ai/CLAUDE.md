@@ -2,7 +2,7 @@
 
 ## 프로젝트 개요
 
-AI(ChatGPT·Claude·Gemini 등)가 쓴 한글 텍스트를 "사람이 쓴 글처럼" 윤문해주는 3경로 하네스. 번역투·영어 인용 과다·기계적 병렬·관용구·피동태 남용·접속사 남발·리듬 균일성·이모지/불릿 과다 등 10대 카테고리 85개 AI 티 패턴(A-17 hold 1건 포함)을 탐지·분류해 **내용은 한 글자도 건드리지 않고** 문체·리듬·표현만 재작성한다.
+AI(ChatGPT·Claude·Gemini 등)가 쓴 한글 텍스트를 "사람이 쓴 글처럼" 윤문해주는 3경로 하네스. 번역투·영어 인용 과다·기계적 병렬·관용구·피동태 남용·접속사 남발·리듬 균일성·이모지/불릿 과다 등 10대 카테고리 86개 AI 티 패턴(A-17 hold 1건 포함)을 탐지·분류해 **내용은 한 글자도 건드리지 않고** 문체·리듬·표현만 재작성한다.
 
 v2.2부터 shim이 정량 점수로 산출하는 **`route_hint`(light | standard | heavy)** 가 디폴트 경로를 정한다(사용자 명시가 오버라이드). 글의 상태가 콜 수를 정하는 구조로, 구 "fast 1콜 / 정밀 3콜" 이분법을 대체한다.
 
@@ -67,12 +67,12 @@ im-not-ai/
 ├── tests/                         # pytest — metrics 단위 + 청킹 + 빌드 sync + golden 픽스처
 │   ├── test_metrics.py · test_metrics_v2.py · test_chunking.py · test_quick_rules_build.py · test_sanitize.py
 │   └── golden/                    # 윤문 품질 회귀 픽스처 + 결정적 채점기(checks.py)
-├── agents/                        # 서브에이전트 9종 (플러그인 컨벤션 — 루트 agents/에 둬야 로드됨)
+├── agents/                        # 서브에이전트 4종 (플러그인 컨벤션 — 루트 agents/*.md 가 전부 세션에 로드됨)
 │   ├── humanize-monolith.md       # 전 경로 공용 윤문 콜
 │   ├── humanize-diagnostician.md  # standard·heavy P1 진단 (지배 패턴 3~6개)
 │   ├── humanize-finalizer.md      # heavy P3 마무리 (의미 15항 + 자연성)
-│   ├── korean-ai-tell-taxonomist.md  # 유지보수 (SSOT 갱신)
-│   └── … 개발용 지원 5종 (scholar·distiller·gap-analyzer·metric-engineer·integrator)
+│   └── korean-ai-tell-taxonomist.md  # 유지보수 (SSOT 갱신)
+├── dev/agents/                    # 개발용 지원 5종 (scholar·distiller·gap-analyzer·metric-engineer·integrator) — 로더 범위 밖, --all-agents 전용
 ├── skills/                # 스킬 4종 (humanize-korean 오케스트레이터 + humanize·humanize-scan(정찰)·humanize-redo 진입)
 │   └── humanize-korean/
 │       ├── SKILL.md               # 오케스트레이터 (route_hint 3경로 분기·shim 배선, quick_rules_path: ${CLAUDE_SKILL_DIR}/...)
@@ -80,7 +80,7 @@ im-not-ai/
 │           ├── quick-rules.md          # monolith 슬림 룰북 (build_quick_rules.py가 taxonomy에서 생성)
 │           ├── lexicon.json            # v2.4 어휘 사전 — 블라인드 평가 1·2점 111개 + 메인테이너 추가·재판정 = 115개 (힌트용 넓은 정규식 + 복원용 좁은 정규식 + 바꿀 때/둘 때/방식)
 │           ├── quick-rules.header.md · quick-rules.footer.md  # 빌드 고정 템플릿
-│           ├── ai-tell-taxonomy.md     # SSOT — 10대분류 × 85 패턴(활성 84 + A-17 hold) (+ _quick 빌드 메타)
+│           ├── ai-tell-taxonomy.md     # SSOT — 10대분류 × 86 패턴(활성 85 + A-17 hold) (+ _quick 빌드 메타)
 │           ├── rewriting-playbook.md   # 카테고리별 치환 레시피
 │           ├── metrics.py · metrics_v2.py     # v1.6 8종 + v2.0 post-editese 14종
 │           ├── baseline.json · baseline_v2.json   # v1.6 baseline · v2.0(placeholder — calibration 대기)
@@ -129,7 +129,7 @@ im-not-ai/
 - light·standard 결과가 등급 C/D면 heavy 재실행을 사용자에게 권고한다(자동 전환 아님 — opt-in).
 - finalize의 `verdict=hold_and_report`면 사람 검토 권고. 수렴 판정은 LLM 재탐지가 아니라 `verify_gates.py`(결정적, exit code)가 내린다. `verify_change_rate.py`는 기존 연동을 위해 보존한다.
 
-## 에이전트 구성 (9개 — 역할 구분 필수)
+## 에이전트 구성 (루트 agents/ 4개 + dev/agents/ 5개 — 역할 구분 필수)
 
 **런타임 3종** (스킬 실행 중 호출):
 
@@ -141,7 +141,7 @@ im-not-ai/
 
 4. **korean-ai-tell-taxonomist** — 분류 체계 SSOT 관리. 신규 패턴 심사·승격.
 
-**개발용 1회성 5종** (v2.0 학술 흡수 회차 전용 — 윤문 런타임에 로드되지 않음):
+**개발용 1회성 5종** (v2.0 학술 흡수 회차 전용 — `dev/agents/`에 두어 플러그인 로더·기본 설치 범위 밖. `install.sh --all-agents`만 연결):
 
 5. **translationese-research-distiller** — 번역투 학술 보고서 구조화 증류.
 6. **korean-translation-scholar** — 학술 인용 계보를 taxonomy + scholarship.md 양면 안착.

@@ -84,20 +84,20 @@ Directories come first, in alphabetical order, then the individual files worth t
 
 - **Purpose**: Stores sample/mock data used in tests.
 - **Usage**: Helps in creating consistent test cases with predefined inputs.
-- **Syntax fixtures**: `fixtures/<css|html|xml|javascript>/<name>/index.<ext>` is one input to `unitCases/<lang>/invariants.unittest.js`, which snapshots its tokens, parse, errors and prints, and holds it to the relations in `helpers/syntaxInvariants/`: `spans`, `slices` and `purity` for the parser, each cut short inside a construct held to `spans` and `slices` as well (reported as `cut spans` and `cut slices`); idempotence (cuts included), respellings, `notices` and `meaning` for the printer; `behavior` for JavaScript, with a compressing preset's output held to a second pass (`idempotence` under mangling, and `residue`), as `yarn test:invariants:js` holds the corpus; and `scaling` for a fixture built at a size. `notices` asks that the comments a minifier must keep survive (CSS and JavaScript legal notices, HTML conditional comments, server-side includes and `<?…?>`); `meaning` that the output reparses to what its source says (HTML and XML under every preset, CSS under `beautify`, JavaScript under the presets printing alone). XML's notices are the comments its minifier keeps (conditional comments, server-side includes, `<![` and legal notices: a comment opening with `!` or annotated `@license` or `@preserve`), and a compressing JavaScript preset owes only the banner's. Each CSS fixture is also held to `agreement` with css-tree. Which relation holds where, and why: [COMPARE_TOOLS.md](./tooling/COMPARE_TOOLS.md). JavaScript's per-fixture tests live in `helpers/javascriptInvariants.js` and run split across `unitCases/javascript/invariants-shard-<n>.unittest.js` by fixture name, so Jest runs them on parallel workers; `purity` and `scaling` stay in `invariants.unittest.js`, as they read every fixture together. Every runner labels each snapshot entry by what it holds ([Snapshot entries](#snapshot-entries)) and writes the tokens as one line in one format, read as [Token lines](#token-lines) says. Beside it, read by `helpers/fixture.js`:
+- **Syntax fixtures**: `fixtures/<css|html|xml|javascript>/<name>/index.<ext>` is one input to `unitCases/<lang>/invariants.unittest.js`, which snapshots its tokens, parse, errors and prints, and holds it to the relations in `helpers/syntaxInvariants/`: `spans`, `slices` and `purity` for the parser, each cut short inside a construct held to `spans` and `slices` as well (reported as `cut spans` and `cut slices`); idempotence (cuts included), respellings, `notices` and `meaning` for the printer; `behavior` for JavaScript, with a compressing preset's output held to a second pass (`idempotence` under mangling, and `residue`), as `yarn test:invariants:js` holds the corpus; and `scaling` for a fixture built at a size. `notices` asks that the comments a minifier must keep survive (CSS and JavaScript legal notices, HTML conditional comments, server-side includes and `<?…?>`); `meaning` that the output reparses to what its source says (HTML and XML under every preset, CSS under `beautify`, JavaScript under the presets printing alone). XML's notices are the comments its minifier keeps (conditional comments, server-side includes, `<![` and legal notices: a comment opening with `!` or annotated `@license` or `@preserve`), and a compressing JavaScript preset owes only the banner's. Each CSS fixture is also held to `agreement` with css-tree. Which relation holds where, and why: [COMPARE_TOOLS.md](./tooling/COMPARE_TOOLS.md). JavaScript's per-fixture tests live in `helpers/javascriptInvariants.js` and run split across `unitCases/javascript/invariants-shard-<n>.unittest.js` by fixture name, so Jest runs them on parallel workers; `purity` and `scaling` stay in `invariants.unittest.js`, as they read every fixture together. Every runner labels each snapshot entry by what it holds and keeps it in the fixture's `snapshot.md` ([Snapshot entries](#snapshot-entries)), and writes the tokens as one line in one format, read as [Token lines](#token-lines) says. Beside it, read by `helpers/fixture.js`:
   - `options.json` — print option sets. In JavaScript, `"behavior": true` on a set also runs its print against the source, which must print and throw the same (every script is run that way already under the presets printing alone). In HTML it renders the print and the source in the pinned Chrome (`helpers/syntaxInvariants/behavior.js`), at each width of `RENDER_WIDTHS`, and every element's boxes, its `style` attribute and the text a reader sees must match. In CSS it builds the elements either sheet's selectors reach and holds each one's computed style alike at every breakpoint a query names (`compareStyles`, at the default media; the print emulation stays the `syntax-equivalence` suite's). In XML it draws an SVG document and its print as images onto one canvas and holds them alike pixel for pixel, a channel moving past `SVG_CHANNEL_TOLERANCE` counting; pixels rather than elements, as a print may merge, convert or drop elements and draw the same, and a document whose root is no `<svg>` answers nothing, so marking one fails. Each marks only a `SourceProcessor` set, and its `expected.json` entries answer for the marked sets alone. `"renderEmbeddedSource": "<name>"` (or `{ "name", "options"?, "async"? }`, `async` answering through a Promise) picks a renderer from `helpers/embeddedRenderers.js`, and `{ "regexp": "<source>", "flags"?: "<flags>" }` stands for a RegExp anywhere in a set. Three keys send a set through `readPrint`:
     - `"print": "<name>"` picks the printer: `process` (the default), `processAsync` or the language's minimizer (`cssMinify`, `htmlMinify`, `xmlMinify`, `jsMinify`).
     - `"visit"` takes a visit spec (below) and fires its visitors during a `process` or `processAsync` print.
     - `"minimizer": { "extractComments"?, "sourceMap"?, "buffer"?, "asset"? }` sets the minimizer's other arguments: its `extractComments` argument, an input source map read from a file in the fixture's directory, a `Buffer` asset, and the asset's name (`index.<ext>` by default).
-    - The snapshot holds the code (or `throws: …`) as `code`, then what the minimizer returned beside it: with `minimizer` set, everything, as JSON, as `minimizer`, so an absent list differs from an empty one; otherwise only the non-empty warnings, errors and extracted comments, as `reports`. The `visit` log (`visits`) and a recording renderer's offers (`offers`) come last.
-  - `parse.json` — extra calls, each `{ "entry"?, "options"?, "visit"?, "pos"?, "fields"? }`. Each runner's `ENTRIES` lists the entry names; an unknown name or key, or a key the entry does not take, throws.
+    - The snapshot holds the code (or `throws: …`) as `code`, followed by each non-empty value the print returned beside it under a `── <key>` line: with `print` naming the minimizer, every key (a source map among them); otherwise the warnings, errors and extracted comments. The `visit` log (`visits`) and a recording renderer's offers (`offers`) come last.
+  - `parse.json` — extra calls, each `{ "entry"?, "options"?, "visit"?, "pos"?, "check"? }`. Each runner's `ENTRIES` lists the entry names; an unknown name or key, or a key the entry does not take, throws.
     - `entry` is the public entry point by name; the document parse where absent.
     - `options` are its JSON options. A CSS `skip.types` lists `NodeType` names, which `buildSkipSet` turns into the skip set.
     - `pos` is the offset to start reading at.
     - `"visit": true` logs the entry's callbacks as one more snapshot entry, `callbacks`.
-    - `fields` logs reads made through `A` on every node the entry returns, as one more entry, `fields`.
     - On `SourceProcessor`, `"visit"` takes a visit spec instead: `{ "types"?, "fields"?, "exit"?, "at"? }`. It names the `NodeType`s to visit, the reads to log on each enter, and whether exits are logged. `at` lists actions, each `{ "type", "on"?, "name"?, "source"? (a prefix), "index"?, "do", "with"? }`, where `do` is `skipChildren`, `stop`, `remove` or `replace` (`with` is the text).
     - A read is `name`, `value`, `source`, `range`, `loc` or `childCount`; on a path also `index` or `parent`; or `flag:<Flag>`, `fieldCount:<Field>`, or `rangeOf`, `startOf`, `endOf`, `textOf` or `sourceOf` followed by `:<Part>`.
+  - `snapshot.md` — the fixture's snapshot entries, which the runner writes ([Snapshot entries](#snapshot-entries)); never edit it by hand, run with `-u`.
   - `expected.json` — known differences the invariants may report, each `{ "relation", "contains", "presets"?, "why" }`: a finding of that relation whose repro holds `contains`, under one of `presets` (every preset where absent). An entry no finding needs fails as stale. A known bug's `why` opens with `known bug:`. In JavaScript, a `behavior` entry without `presets` answers for the sets `options.json` marks; one naming `format` or `beautify` for the invariants' own run.
   - `fixed.css` — an equivalent CSS input whose minified output must match the fixture's, with empty rules retained.
   - `fixture.js` — what JSON cannot hold, as CommonJS in Node 10 syntax ([example](./test/fixtures/css/invariants-runner-fixture-code/)):
@@ -114,25 +114,51 @@ Directories come first, in alphabetical order, then the individual files worth t
 
 #### Snapshot entries
 
-Every value an invariants runner snapshots is labeled, so its key reads `<test>: <label> 1` (`parses: errors 1`, `prints {"mode":"minify"}: code 1`) whatever else the test writes. An empty value is not written: a missing entry reads as empty, and a value that becomes non-empty fails `--ci` as a new snapshot. One label means the same thing in every language:
+Every value an invariants runner snapshots goes in the fixture's own `snapshot.md`, one section per entry: a `## <test>: <label>` heading (`## parses: errors`, `## prints {"mode":"minify"}: code`) and the value as written, in a code fence longer than any backtick run in it. `snapshotEntries` in `helpers/fixture.js` reads and writes the file and counts into Jest's summary, so `-u` and `--ci` behave as for any snapshot:
 
-| Label       | Written by                                    | Holds                                                                                                  |
-| :---------- | :-------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| `tokens`    | `tokenizes`, a tokenizer run                  | the [token line](#token-lines)                                                                         |
-| `tree`      | `parses`, a parse run                         | the tree: CSS in css-parsing-tests' JSON, HTML as html5lib's outline, XML as JSON, JavaScript's ESTree |
-| `errors`    | `parses`, a parse run                         | the parse errors, `severity[start,end]:code` each                                                      |
-| `script`    | `parses` (JavaScript modules)                 | the tree read as a script, or `as the module` where only `sourceType` differs                          |
-| `fields`    | a run with `fields`                           | each returned node's reads, one per line, indented by depth                                            |
-| `answer`    | an HTML attribute-value run                   | what the value parser returns, as JSON                                                                 |
-| `visits`    | a `SourceProcessor` run, a print with `visit` | the visit log                                                                                          |
-| `callbacks` | a run with `"visit": true`                    | the callbacks the entry made                                                                           |
-| `code`      | `prints`                                      | the printed code                                                                                       |
-| `minimizer` | a print with `minimizer`                      | everything the minimizer returned beside the code, as JSON                                             |
-| `reports`   | a minimizer print without `minimizer`         | its non-empty warnings, errors and extracted comments                                                  |
-| `check`     | a run or print with `check`                   | what the `check` export returns, as JSON                                                               |
-| `offers`    | a print with a recording renderer             | what the renderer was offered                                                                          |
+- `-u` writes changed and new entries and removes those no test writes any more; under `-t` it keeps the entries of the tests it skipped.
+- `--ci` fails on a changed, new or stale entry; a run without either writes new entries only.
+- The file is Markdown, not Jest's `.snap`, as `-u` deletes a `.snap` file no test file maps to. Prettier and cspell leave it out, and git keeps its line endings.
+
+An empty value is not written: a missing entry reads as empty, and a value that becomes non-empty fails `--ci` as a new snapshot. A `parse.json` run's `tree` or `errors` equal to the default parse's is not written either. Each tree line also checks that the reads it leaves out (`range`, `loc`, `source`, `childCount`, and `startOf`/`endOf` of each part) agree with the ones it shows. One label means the same thing in every language:
+
+| Label       | Written by                                    | Holds                                                    |
+| :---------- | :-------------------------------------------- | :------------------------------------------------------- |
+| `tokens`    | `tokenizes`, a tokenizer run                  | the [token line](#token-lines)                           |
+| `tree`      | `parses`, a parse run                         | the [tree lines](#tree-lines)                            |
+| `errors`    | `parses`, a parse run                         | the parse errors, `severity[start,end]:code` each        |
+| `estree`    | a JavaScript `parse` run                      | the ESTree object `parse` returns                        |
+| `answer`    | an HTML attribute-value run                   | what the value parser returns, as JSON                   |
+| `visits`    | a `SourceProcessor` run, a print with `visit` | the visit log                                            |
+| `callbacks` | a run with `"visit": true`                    | the callbacks the entry made                             |
+| `code`      | `prints`                                      | the printed code, then what the print returned beside it |
+| `check`     | a run or print with `check`                   | what the `check` export returns, as JSON                 |
+| `offers`    | a print with a recording renderer             | what the renderer was offered                            |
 
 A value whose code threw holds `throws: <message>` under the label it would have had.
+
+#### Tree lines
+
+Each `tree` entry writes one node per line, in every language (`writeSyntaxTree` in `helpers/fixture.js`), reading it through the language's `A` for every member of its enums:
+
+```text
+Stylesheet[0,47]
+  rules[0]: QualifiedRule[0,29] block[1,29]
+    prelude: Ident[0,1] value="a"
+    declarations: Declaration[2,21] name="color" important name[2,7] value[8,11]
+      value: Ident[8,11] value="red"
+Program[0,10] sourceType="module"
+  body: VariableDeclaration[0,10] kind="let"
+    declarations: VariableDeclarator[4,10]
+      id: Identifier[4,5] name="a"
+      init: Literal[6,10] raw="/r/g"
+```
+
+- `field[i]: ` (or `field: ` for a field holding one node) says which field of the parent holds the node; the fields go in the order their first nodes start, each keeping its own order (an HTML tree's is the DOM's). Children no field holds follow, unlabeled. `null` is a hole, such as an array pattern's.
+- `Type[start,end]`: the `NodeType` name and its range, UTF-16 offsets, end exclusive.
+- `name=` and `value=`: what `A.name` and `A.value` answer, as JSON and a bigint with `n`; absent where empty, and for a RegExp, which `raw` spells, as its value depends on what the running Node.js can build.
+- A bare word is a set `Flag`.
+- `part[start,end]` is a `Part`'s range; `part="text"` a `Part` with text but no range, such as JavaScript's `kind`, `operator` or `sourceType`.
 
 #### Token lines
 

@@ -51,7 +51,7 @@ calls `adopt`, it writes the artifact through the tools, the person picks it in 
 and can nudge, or
 the person has an app start a new session for it there: `artifacts.start`, [below](#starting-a-new-session)),
 that artifact's wakes move to the session's inbox and go the ways above, once. Each gets a first line, starting
-`[Open Artifact] `, that says why the session has it: the person made the artifact, the person picked this session, or
+`[Open Artifacts] `, that says why the session has it: the person made the artifact, the person picked this session, or
 the session that made it is no longer its owner; the first two tell it to call `adopt` for the type's instructions
 unless it just did. The same line says when the message was sent (`It was sent at 2026-11-24 11:40 UTC.`, with how long
 ago once that is an hour or more), or that this is not known, so the session checks that an old request still stands.
@@ -70,7 +70,7 @@ in its own inbox.
 ## Where each request stands
 
 The daemon keeps one record of every request and comment thread a page sent, by its id (`source.requests[].id`,
-`source.threads[].id`): the request ledger, a file per artifact under `requests/` in the Open Artifact home. Nothing
+`source.threads[].id`): the request ledger, a file per artifact under `requests/` in the Open Artifacts home. Nothing
 else works the state out. The inbox and the wake router tell the ledger each time a message comes to wait or a session
 takes it, and the daemon tells it when a session's turn ends.
 
@@ -94,7 +94,7 @@ is done when that turn ends, also when the adapter kept it for the turn after.
 
 Who reads it:
 
-- The event stream (`GET /api/open-artifact.events`) sends `request/state` with `artifactId`, `id`, `kind` (`request`
+- The event stream (`GET /api/open-artifacts.events`) sends `request/state` with `artifactId`, `id`, `kind` (`request`
   or `thread`) and `state` at every change. `wake/state` is still sent; it says how the last message of an artifact
   went, not which one.
 - `artifacts.ask` answers with the request's `id`.
@@ -106,7 +106,7 @@ Who reads it:
   `queued` (still given, for pages that read it) or from the order of events. A board's claim says more than the daemon
   knows (the agent is at work on this request, here): the whiteboard shows `Working…` while it has one.
 - The Shell's Ask pane keeps the id `artifacts.ask` answered with each message it sent, and reads `request/state` and
-  the artifact's `requests` (`GET /api/open-artifact.artifact?id=`), so a reload or a reconnect misses nothing.
+  the artifact's `requests` (`GET /api/open-artifacts.artifact?id=`), so a reload or a reconnect misses nothing.
 
 The ledger is on disk: after a restart, what a session took is still `taken`, and an entry that says `waiting` while no
 inbox holds its message is `failed`.
@@ -139,7 +139,7 @@ site is not told when an MCP caller's turn ends, so what an MCP call took stays 
 `drafted` one not heard of for two hours, is no longer listed. `done`, `stopped` and `failed` are said for ten minutes.
 
 A page on the site reads the rows as `requests` in its agent status, as it does locally. The site's
-`artifacts.ask` answers with the request's `id`, its `GET /api/open-artifact.artifact?id=` lists `requests` for those
+`artifacts.ask` answers with the request's `id`, its `GET /api/open-artifacts.artifact?id=` lists `requests` for those
 who may ask the agent, and its event stream sends `request/state` when the owner's computer reports a change. A staged
 request (`deliver: "stage"`) travels as staged (`stage` on the `wake` event), and waits on the owner's computer the way
 one staged there does.
@@ -151,15 +151,15 @@ one staged there does.
 | Field | What |
 | --- | --- |
 | `session`, `workspace` | the target session |
-| `artifact`, `artifactId` | `open-artifact://artifact/<id>` and the id |
+| `artifact`, `artifactId` | `open-artifacts://artifact/<id>` and the id |
 | `text` | the whole message, written for the agent |
-| `source` | the same message as data: `kind` (`open-artifact.event`), `artifactId`, `url`, `title`, `root`, `viewUrl`, `threads` (`id`, `where`, `text`), `requests` (`id`, `label`, `text`, and with `wake.request.parts` `userText` and `selectionSnapshot`), `task` (`id`, `action`, `ok`), `summary` (one line, at most 120 characters), `reason`, `from` |
+| `source` | the same message as data: `kind` (`open-artifacts.event`; `open-artifact.event` to an adapter that speaks only the names from before the rename, see [names from before the rename](../spec/harness-api.md#names-from-before-the-rename)), `artifactId`, `url`, `title`, `root`, `viewUrl`, `threads` (`id`, `where`, `text`), `requests` (`id`, `label`, `text`, and with `wake.request.parts` `userText` and `selectionSnapshot`), `task` (`id`, `action`, `ok`), `summary` (one line, at most 120 characters), `reason`, `from` |
 
 The text has this shape for one comment:
 
 ```text
 [Artifact comment sent to agent]
-Artifact: open-artifact://artifact/<id>
+Artifact: open-artifacts://artifact/<id>
 Element path: <anchor>;thread=<thread id>
 
 <the person's comment>
@@ -319,14 +319,24 @@ artifact:
 | `false`, or a throw | tells the person the app did not start a session; nothing changes |
 
 Attach the new session (`harness.attach`) as you do any other, so its wakes reach it live. The call only ever comes
-because the person picked your app in the page: the route behind it (`POST /api/open-artifact.artifacts.start`) is
+because the person picked your app in the page: the route behind it (`POST /api/open-artifacts.artifacts.start`) is
 refused inside an agent's session and from another origin. Without the kit, declare `caps: { sessions: { start: true } }`
 in `hello` and answer `session.start` ([Harness API](../spec/harness-api.md#sessionstart)). A polling adapter is never
-asked. `open-artifact doctor --harness <name> --session <id>` lists the cap as `sessions start (starts new sessions)`
+asked. `open-artifacts doctor --harness <name> --session <id>` lists the cap as `sessions start (starts new sessions)`
 and warns when the daemon does not list the feature; it never sends the call itself.
 
 An app with no adapter can be offered as "New session" too, when its profile has a `start` command
 ([below](#hooks-and-nudges-mcp-harnesses)).
+
+So can each agent of an app that hosts several, Paseo and Orca, through that app's own command line: "New session in
+Paseo · Claude", "New session in Orca · Cursor". The daemon asks the app for the agents it can start (Paseo: the
+providers its running daemon has enabled and available; Orca: `orca agent installed` while Orca runs) and for each
+agent's models with their efforts (`paseo provider models`, `orca agent models`), then starts the one picked, in the
+project the artifact was made for or else the artifact's folder (`paseo run --no-wait`; `orca agent launch`, which adds
+a folder no Orca workspace contains as a folder workspace first). The new session takes the artifact over itself, as
+its first message says. Nothing to declare: the daemon finds `paseo` and `orca` on `PATH` or where the apps install
+them; `OPEN_ARTIFACTS_PASEO` and `OPEN_ARTIFACTS_ORCA` name another path, or `off`
+([Harness API](../spec/harness-api.md#other-http-routes-an-adapter-uses)).
 
 ### Letting the person pick the model
 
@@ -364,13 +374,13 @@ declared, doctor lists it as `sessions start models (starts new sessions, lists 
 
 ## Hooks and nudges (MCP harnesses)
 
-A harness without an adapter gets wakes through its hooks: `open-artifact hook <event> --harness <name>`, with the
+A harness without an adapter gets wakes through its hooks: `open-artifacts hook <event> --harness <name>`, with the
 events `SessionStart`, `UserPromptSubmit` and `Stop` mapped by the profile's `hookDialect`. `Stop` keeps the turn going
 when messages arrived while it ran.
 
 When the harness cannot run a hook in an idle session, the profile may give a `nudge`: a program and its arguments, with
 `${session}` and `${text}` filled in, run without a shell. The daemon reads `nudge` only from a profile file that ships
-with Open Artifact or that the person added, never from what an adapter reports. On Windows a nudge runs only an `.exe`:
+with Open Artifacts or that the person added, never from what an adapter reports. On Windows a nudge runs only an `.exe`:
 a `.cmd` or `.bat` is skipped and logged, because Node runs those only through a shell ([limits](limits.md)).
 A profile with `"wakesIdle": false` says nothing can start a turn in an idle session: messages wait for the person's next
 turn.
@@ -378,17 +388,18 @@ turn.
 A harness without an adapter cannot answer `session.start`, but its profile may give a `start`: the app's own command
 line that starts a session with a first message. The daemon runs it when the person picks the app as "New session" for
 an artifact no session owns ([above](#starting-a-new-session)), with that first message as one argument by itself. A
-`models` list in it gives the person a model to pick (no reasoning effort), and a `session` path reads the new
+`models` list in it gives the person a model to pick (no reasoning effort), or `modelsFrom` says where the running app
+lists its own models (a call to its local server), and a `session` path reads the new
 session's id from the JSON the command prints, so that session owns the artifact at once; without one the session
 adopts the artifact as its first message says. Like `nudge`, `start` is read only from a profile file that ships with
-Open Artifact or that the person added, runs without a shell, and on Windows runs only an `.exe`. The app is offered
+Open Artifacts or that the person added, runs without a shell, and on Windows runs only an `.exe`. The app is offered
 only while its program is found and, when the command needs a file the running app writes, while the app is running.
 Antigravity's profile ships one ([profile reference](../spec/profile.md#start)).
 
 ## Polling adapters
 
-An adapter that cannot hold a WebSocket can long-poll over HTTP: `POST /api/open-artifact.session.attach`, then
-`session.wait` in a loop, with `Authorization: Bearer <token>` and `X-Open-Artifact-Harness: <name>`. A poll is held up
+An adapter that cannot hold a WebSocket can long-poll over HTTP: `POST /api/open-artifacts.session.attach`, then
+`session.wait` in a loop, with `Authorization: Bearer <token>` and `X-Open-Artifacts-Harness: <name>`. A poll is held up
 to 60 seconds (25 by default, `timeoutMs`). A polling adapter that has not come back for 20 seconds counts as disconnected. Polling adapters get no
 events ([Harness API](../spec/harness-api.md#http-polling)).
 
@@ -399,5 +410,5 @@ events ([Harness API](../spec/harness-api.md#http-polling)).
   `{ status }` or `{ status, session }` ([testing](testing.md)); `await fake.startSession({ text: 'Make a deck' })`
   returns what your `startSession` answered, as `{ started, session? }`, and `await fake.sessionModels()` what your
   `sessionModels` answered.
-- `GET /api/open-artifact.harnesses` (with the token) lists adapters and sessions; `open-artifact doctor --harness <name>`
+- `GET /api/open-artifacts.harnesses` (with the token) lists adapters and sessions; `open-artifacts doctor --harness <name>`
   says whether your adapter is connected.

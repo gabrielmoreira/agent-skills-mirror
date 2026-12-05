@@ -1,11 +1,11 @@
-# @open-artifact/library-page
+# @openartifactsai/library-page
 
-The Open Artifact library page as a React component: the list of artifacts (grid or list, search, filters by type,
+The Open Artifacts library page as a React component: the list of artifacts (grid or list, search, filters by type,
 project and date), new artifacts from the type tiles, rename, pin, copy link, delete with undo, thumbnails, an update panel,
 "What's new" and the changelog. Three hosts mount it: the DSH plugin (`plugins/dsh`) in DSH's sidebar, bundled into
-its `lib/client.js`; Open Artifact Desktop (`apps/desktop`) as its home tab, bundled into the window's page; and the
+its `lib/client.js`; Open Artifacts Desktop (`apps/desktop`) as its home tab, bundled into the window's page; and the
 daemon's library page (`packages/shell/src/home/library/`, built into `dist/daemon/home/library/` and served at
-`/_open-artifact/home/library/`), which an agent app's MCP Apps view (Antigravity's sidebar) frames. The
+`/_open-artifacts/home/library/`), which an agent app's MCP Apps view (Antigravity's sidebar) frames. The
 package is private: hosts in this repository bundle it.
 
 The page knows nothing of the app around it. A host gives it its routes, its app and its words through the interfaces
@@ -15,10 +15,10 @@ below, maps the page's `--oa-page-*` tokens onto its own design tokens, and sets
 
 | Import | What it has | DOM / React |
 | --- | --- | --- |
-| `@open-artifact/library-page` | `ArtifactsPage` (and its `TileGroup`), `TypeIcon`, `EnvProvider`, `StoreProvider`, `createPageStore`, the update panel, the changelog views, the words, the CSS, and everything below | React (a peer dependency, `>=19`) |
-| `@open-artifact/library-page/library` | What a host's server needs too: the route answers' shapes (`PageArtifact`, `ArtifactList`, `OpenAnswer`, `DeleteAnswer`, `TypeTile`), the Library API answers in those shapes (`pageView`, `artifactList`, `openAnswer`, `deleteAnswer`, `typeTiles`, `thumbnailStamp`), `isNewer`, `latestOf`, the changelog parser (`parseChangelog`, `releasesBetween`, …), `fetchReleaseNotes` and `repositoryChangelogSources` (a release's CHANGELOG.md from the web) and `captureRecipe` | neither |
-| `@open-artifact/library-page/styles` | `PAGE_CSS`, `UPDATE_CSS`, `injectStyles` | DOM only |
-| `@open-artifact/library-page/words` | The page's words in Chinese and English (`zh`, `en`), `translator`, `fill`, `isKey` | neither |
+| `@openartifactsai/library-page` | `ArtifactsPage` (and its `TileGroup`), `TypeIcon`, `EnvProvider`, `StoreProvider`, `createPageStore`, the update panel, the changelog views, the words, the CSS, and everything below | React (a peer dependency, `>=19`) |
+| `@openartifactsai/library-page/library` | What a host's server needs too: the route answers' shapes (`PageArtifact`, `ArtifactList`, `OpenAnswer`, `DeleteAnswer`, `TypeTile`), the Library API answers in those shapes (`pageView`, `artifactList`, `openAnswer`, `deleteAnswer`, `typeTiles`, `thumbnailStamp`), `isNewer`, `latestOf`, the changelog parser (`parseChangelog`, `releasesBetween`, …), `fetchReleaseNotes` and `repositoryChangelogSources` (a release's CHANGELOG.md from the web) and `captureRecipe` | neither |
+| `@openartifactsai/library-page/styles` | `PAGE_CSS`, `UPDATE_CSS`, `injectStyles` | DOM only |
+| `@openartifactsai/library-page/words` | The page's words in Chinese and English (`zh`, `en`), `translator`, `fill`, `isKey` | neither |
 
 The package ships TypeScript source (`src/`); a host bundles it. React and `react/jsx-runtime` are imported, not
 bundled in: the host's bundler decides where they come from.
@@ -26,7 +26,7 @@ bundled in: the host's bundler decides where they come from.
 ## Mounting it
 
 ```tsx
-import { ArtifactsPage, createPageStore, EnvProvider, StoreProvider, translator, PAGE_CSS, UPDATE_CSS, injectStyles } from '@open-artifact/library-page';
+import { ArtifactsPage, createPageStore, EnvProvider, StoreProvider, translator, PAGE_CSS, UPDATE_CSS, injectStyles } from '@openartifactsai/library-page';
 
 injectStyles('my-app/page.css', MY_TOKEN_CSS + PAGE_CSS + UPDATE_CSS);
 const t = translator(myLocaleLookup); // undefined: the page's own Chinese/English words
@@ -104,7 +104,7 @@ page reads.
 | `data-platform="darwin"` | `platform` | Adds `--oa-page-top-clearance` above the heading, for a macOS window's title bar. |
 
 Every class starts with `oa-` (the page) or `oau-` (the update panel), so the CSS reaches nothing around the page.
-The layout choice is kept under the `open-artifact.view` key of `PageHost.storage`.
+The layout choice is kept under the `open-artifacts.view` key of `PageHost.storage`.
 
 ## Test
 

@@ -56,7 +56,7 @@ A full environment would add:
 4. **A virtual clock** that fires a schedule at "next Monday 08:00". This needs a product hook: schedules run on real time today.
 5. **World graders** that read the emulators' state: who got which email, what is still a draft, what reached which channel.
 
-The block inside it is emulator fidelity: an agent tuned on a fake Gmail learns the fake. Generate each emulator's tool surface from the real catalog schemas (Composio, Pipedream), and keep a small real-app smoke run to catch drift.
+The block inside it is emulator fidelity: an agent tuned on a fake Gmail learns the fake. Generate each emulator's tool surface from the real catalog schemas (Composio), and keep a small real-app smoke run to catch drift.
 
 ## Risks to settle first
 

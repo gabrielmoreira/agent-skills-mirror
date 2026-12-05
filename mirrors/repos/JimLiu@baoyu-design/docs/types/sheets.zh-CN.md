@@ -14,16 +14,16 @@
 - **图表与交互控制面板**：直接基于单元格区域绘制图表；还可在独立标签页构建**交互面板**（滑块、按钮、输入框），实时驱动数据页里的假设单元格和公式。
 - **多人协作与双层历史**：支持实时光标、单元格/区域锚定评论、整体版本历史以及单单元格修改历史。
 - **连接表**：一个标签页的行来自 agent 发起的连接器调用。所有者点 **Refresh**（首次取数前是 **Load data**）就会请 agent 刷新：agent 用自己的工具发起调用，再用 `refresh` 交回记录，或说明为什么没有数据，原因会显示在表格的工具条上。一个调用的第一次刷新会先请所有者确认。agent 处理刷新期间，再按一次会被挡回，最长一分钟；如果 agent 既没交回记录也没说明原因就结束了，所有者过一分钟就能再按。
-- **编辑器里用你自己的 AI 模型**：在这台电脑上配好模型来源后，表格的所有者可以让它帮忙：单元格菜单里输入想做的事再点 **Suggest tools**，以及用一句话写公式、条件格式规则和图表、生成版本摘要等功能。第一次使用会弹出 Open Artifact 的授权对话框，选一个来源并允许这个表格（导出带图表的 `.xlsx` 时，图表说明由模型来写，也会先在这个对话框里问你，这一步不调用模型）；版本摘要等后台请求会等表格获得允许后才发出，自己不会弹框。Shell 顶部的 AI 标记会统计调用次数。没有可用模型时（访客、设了 `OA_SAMPLE=off` 的站点、较旧版本的 Open Artifact）这些功能不显示。在站点上用的是你自己的 key：在同一个对话框里添加，存在你的浏览器里（见[放到站点上](../hosting.zh-CN.md#调用模型的页面和编辑器)）。
+- **编辑器里用你自己的 AI 模型**：在这台电脑上配好模型来源后，表格的所有者可以让它帮忙：单元格菜单里输入想做的事再点 **Suggest tools**，以及用一句话写公式、条件格式规则和图表、生成版本摘要等功能。第一次使用会弹出 Open Artifacts 的授权对话框，选一个来源并允许这个表格（导出带图表的 `.xlsx` 时，图表说明由模型来写，也会先在这个对话框里问你，这一步不调用模型）；版本摘要等后台请求会等表格获得允许后才发出，自己不会弹框。Shell 顶部的 AI 标记会统计调用次数。没有可用模型时（访客、设了 `OA_SAMPLE=off` 的站点、较旧版本的 Open Artifacts）这些功能不显示。在站点上用的是你自己的 key：在同一个对话框里添加，存在你的浏览器里（见[放到站点上](../hosting.zh-CN.md#调用模型的页面和编辑器)）。
 - **导入与导出**：支持导入 **CSV**；在 **Share → Export** 或命令行中导出 **Excel（`.xlsx`）** 或单工作表 **CSV**，并支持整包 `.zip` 归档。
 
 ## 用户怎么用
 
 ### 创建电子表格
 ```text
-/open-artifact sheets 按类别统计预算、实际支出与差额的月度家庭预算表
-/open-artifact sheets 带定价与流失率滑块的 SaaS 12 个月财务预测模型
-/open-artifact sheets 带状态下拉菜单、复选框和条件格式的招聘进度追踪表
+/open-artifacts sheets 按类别统计预算、实际支出与差额的月度家庭预算表
+/open-artifacts sheets 带定价与流失率滑块的 SaaS 12 个月财务预测模型
+/open-artifacts sheets 带状态下拉菜单、复选框和条件格式的招聘进度追踪表
 ```
 
 也可以不用 Agent 直接开始：在主页点 **新建作品**（英文界面是 **New artifact**），选 **Sheets**，起个名字，就会打开一张空白表格的编辑器，自己在单元格里输入。点 **Send to agent** 发出的内容会先等着，直到有会话接手这张表。
@@ -36,20 +36,20 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`sheets`（`type_url: "open-artifact://type/sheets"`）
+- **类型 ID**：`sheets`（`type_url: "open-artifacts://type/sheets"`）
 - **存储结构**：结构化操作日志，位于 `<root>/sheet/`（`sheet/sheet.json` + `sheet/edits.jsonl`）。**严禁直接手改底层文件**，必须通过 `read`、`update`、`refresh`、`batch`、`widget` 动作读写。
 
 ### 常用工作流与命令
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/sheets/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/sheets", title, open: "after_first_write"}` | `open-artifact open <root> --type sheets --title "<标题>" --json` |
-| 读取工作表/单元格 | `Artifact {action: "call", url, name: "read", args: {payload: {kind: "readSheets" \| "readCells" \| ...}}}` | `open-artifact read <root> '<payload>'` |
-| 写入编辑 | `Artifact {action: "call", url, name: "update", args: {payload: {kind: "applyEdits", base: <rev>, edits: [...]}}}` | `open-artifact update <root> '<payload>'` |
-| 添加图表/交互面板 | `Artifact {action: "call", url, name: "batch", args: {calls: [...]}}` | `open-artifact batch <root> <file>` |
-| 查看当前选区 | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root> [--json]` |
-| 导出 XLSX / CSV | `Artifact {action: "call", url, name: "export", args: {file?: "<绝对路径>"}}` | `open-artifact export <root> [file.xlsx \| --csv --sheet <名称>]` |
-| 刷新连接表 | `Artifact {action: "call", url, name: "refresh", args: {payload: {sheet, callDigest, records} \| {sheet, callDigest, failed: {why}}}}` | `open-artifact refresh <root> '<payload>'` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/sheets", title, open: "after_first_write"}` | `open-artifacts open <root> --type sheets --title "<标题>" --json` |
+| 读取工作表/单元格 | `Artifact {action: "call", url, name: "read", args: {payload: {kind: "readSheets" \| "readCells" \| ...}}}` | `open-artifacts read <root> '<payload>'` |
+| 写入编辑 | `Artifact {action: "call", url, name: "update", args: {payload: {kind: "applyEdits", base: <rev>, edits: [...]}}}` | `open-artifacts update <root> '<payload>'` |
+| 添加图表/交互面板 | `Artifact {action: "call", url, name: "batch", args: {calls: [...]}}` | `open-artifacts batch <root> <file>` |
+| 查看当前选区 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root> [--json]` |
+| 导出 XLSX / CSV | `Artifact {action: "call", url, name: "export", args: {file?: "<绝对路径>"}}` | `open-artifacts export <root> [file.xlsx \| --csv --sheet <名称>]` |
+| 刷新连接表 | `Artifact {action: "call", url, name: "refresh", args: {payload: {sheet, callDigest, records} \| {sheet, callDigest, failed: {why}}}}` | `open-artifacts refresh <root> '<payload>'` |
 
 ### Agent 关键规则
 1. 首次操作前先阅读 `artifact-types/sheets/reference/core.md`（建表看 `building.md`，图表和交互面板看 `charts.md` / `interactives.md`）。

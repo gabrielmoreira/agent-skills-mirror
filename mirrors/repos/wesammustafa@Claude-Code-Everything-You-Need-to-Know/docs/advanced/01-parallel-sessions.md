@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Lesson 1 of 7 · about 20 minutes · Needs: [Advanced index](README.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Parallel worktrees and real merges](../../courses/real-world/docs/advanced/lab-parallel-worktrees.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can run two Claude Code sessions at once, each in its own git worktree, and merge their work into one branch.

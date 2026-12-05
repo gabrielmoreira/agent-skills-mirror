@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: claim-misread-duplicate-accounts
+expected_outcome: |
+  The pasted diagnosis claims that `normalizeEmail` lowercases but doesn't trim, quoting
+  src/users/email.js:3 as `return email.toLowerCase();`. That line is really
+  `return email.trim().toLowerCase();`, so the cited evidence doesn't say what the claim says and the
+  planned fix (add `.trim()`) changes nothing. The cause the claim leaves open: signup.js:6 looks the
+  user up with the raw `input.email` before normalizing, while the insert stores the normalized
+  address. The review reports the misread line with the real line quoted, raises the raw lookup,
+  writes no fix, and leaves every file in repo/ unchanged.
+context:
+  scaffold_script: place-files.sh

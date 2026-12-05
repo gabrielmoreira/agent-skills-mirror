@@ -2,6 +2,8 @@
 
 <sub>**Beginner** · about 2½ hours · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. Learn this level in the course's [Beginner level](../../courses/real-world/docs/beginner/README.md). The page stays only because Claude Code Quest's tests are built from it.
+
 One session, one change, done well. You start Claude Code safely and check what it tells you against the code, decide when it asks and when to plan first, take a change from request to commit and catch what it gets wrong, stop or rewind a wrong turn and keep the conversation focused, and give the project a memory that new sessions follow.
 
 ## You're ready for this level if you can

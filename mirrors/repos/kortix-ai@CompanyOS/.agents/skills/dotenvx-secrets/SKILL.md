@@ -73,7 +73,7 @@ There are **four environments**, each a separate encrypted file with its **own k
   synthetic test accounts, so dev is not customer data. It is still not safe
   for people without production clearance until every prod-shared vendor key
   in `scripts/secrets-shared-with-prod.allowlist` is split (dev/staging carry
-  the prod AWS IAM user, Daytona key, and Pipedream client today).
+  the prod AWS IAM user and Daytona key today).
 - **`.env.dev` / `.env.staging` / `.env.prod` mirror the deployed env 1:1.**
   Runtime truth for a deployed env is the AWS Secrets Manager blob
   `kortix-<env>-env` (ECS injects it as `KORTIX_ENV_JSON`; dev in us-east-2,
@@ -232,3 +232,9 @@ Maintenance state: the database is the source of truth (`kortix.platform_setting
 ## Out of scope (not dotenvx-managed)
 
 `supabase/.env` (local Supabase CLI / GitHub OAuth) is intentionally **plaintext + gitignored** — it's auto-loaded by the Supabase CLI, which can't read dotenvx encryption. Don't try to `dotenvx`-manage it.
+
+## Git hosting OAuth setup
+
+For GitLab.com and Bitbucket Cloud client entries, scopes, callback origins,
+and configuration-only verification, read
+[Git hosting OAuth clients](references/git-hosting-oauth.md).

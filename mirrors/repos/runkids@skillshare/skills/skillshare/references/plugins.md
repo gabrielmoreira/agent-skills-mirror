@@ -112,6 +112,7 @@ skillshare plugin enable demo --target codex --no-tui -g
 
 Enable/disable only select targets for synchronization. Deselecting a managed
 binding removes its installation on the next sync, but keeps the definition.
+A target the package has no binding for fails; add it with `plugin add SOURCE --name NAME --target TARGET`.
 This is not native enable/disable. `sync --all` does not include plugins.
 
 ## Update and remove
@@ -202,7 +203,11 @@ OMP and OpenCode, never falling back to global scope. An update reports failed t
   same adapter and install the reviewed commit under a fresh cache identity. The commit is
   downloaded and checked before the removal, so an unreadable source leaves the old install
   and fails the update; an install that fails after the removal stays `pending: install` until
-  the next `update` finishes it. An update whose
+  the next `update` finishes it. Old identities pile up until `skillshare plugin prune
+  --target omp [--dry-run] [--json]` removes the marketplaces, cache folders and snapshots
+  this config created that nothing uses: not named by its plugin state, not installed, and
+  not registered or linked by the user registry, OMP's `project_registries.json` index or a
+  project any Skillshare config installed into. An unreadable registry removes nothing. An update whose
   removal cannot be verified is blocked (`update --all` reports a failed outcome and continues other targets); imported code is not
   upgraded without a reviewed source. Native `.omp-plugin/marketplace.json` catalogs take precedence; Claude catalogs
   are a fallback only when no OMP catalog exists, not when an entry is missing or invalid.
@@ -255,6 +260,10 @@ OMP and OpenCode, never falling back to global scope. An update reports failed t
   `%LOCALAPPDATA%\OpenAI\Codex\bin\<version>`). The machine-local env var
   `SKILLSHARE_CODEX_CLI` overrides the search; prefer it over a path in a shared config.
   The missing-CLI error lists every place searched.
+- OpenCode without `cli:`: `opencode` on PATH, then the `opencode-cli` that OpenCode Desktop
+  bundles (stable, then Beta and Dev; macOS app `Contents/Resources`, Windows
+  `%LOCALAPPDATA%\Programs\ai.opencode.desktop*\resources`, Linux `/opt/OpenCode*/resources`, plus
+  earlier Electron/Tauri folders). `SKILLSHARE_OPENCODE_CLI` overrides the search; hooks use the same one.
 - Local directory plugins cannot import unowned folders or marketplace installs.
   Pi 0.99.2 or later can import supported filtered entries without changing
   native settings. Preview shows retained keys; raw entries stay in private state
@@ -344,6 +353,7 @@ When a shared source-managed target changes source, `plugin sync NAME` (or
 `plugin update NAME`) reviews cleanup and replacement together. For OMP, a runtime
 link is treated as about to be freed only when the same plan verifies its old
 installation owns that exact link. Cleanup runs before the replacement installs;
-shared cache and plugin settings are retained. Foreign links, real directories,
+for OMP, the new source is downloaded and checked first, so when it can't be read
+the old installation stays as it was. Shared cache and plugin settings are retained. Foreign links, real directories,
 and competing owners still block replacement. If cleanup or installation fails,
 run sync again to retry the remaining local work.

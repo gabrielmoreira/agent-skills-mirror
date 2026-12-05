@@ -1,12 +1,12 @@
-# @open-artifact/host-plugin
+# @openartifactsai/host-plugin
 
-The plugin API of the Open Artifact host: types, `definePlugin`, a few helpers, and a test kit. It comes with the
-Open Artifact source and is not published on npm. A plugin that imports it runs from any folder without installing
+The plugin API of the Open Artifacts host: types, `definePlugin`, a few helpers, and a test kit. It comes with the
+Open Artifacts source and is not published on npm. A plugin that imports it runs from any folder without installing
 it: the host hands every plugin its own copy (on Node when the plugin loads, on Cloudflare when the Worker is built).
 A test that uses the test kit runs from inside the source folder. The operator's and author's guide,
 with worked examples, is [docs/plugins.md](../../docs/plugins.md).
 
-A **host plugin** adds to a self-hosted Open Artifact site what only your organisation knows: how people sign in, who
+A **host plugin** adds to a self-hosted Open Artifacts site what only your organisation knows: how people sign in, who
 may open what, what must be refused, and where to tell other systems what happened. It is a plain object exported by an
 ES module, listed by the operator in `OA_PLUGINS` (or `plugins.json` in the Node host's data directory). It runs inside
 the host, on Node and on Cloudflare Workers alike, so it uses only web APIs (`fetch`, `crypto.subtle`), never `node:`.
@@ -112,8 +112,8 @@ host checks every setting and runs `validate` when it starts; a problem stops it
 When a plugin fails: sign-in, roles and guards fail closed (no sign-in, no access, refused with "This could not be
 checked just now (<plugin name>). Try again in a moment."); events and `wake.deliver` fail open (logged; the request
 goes on). Every failure of a closed hook is in the audit log as `plugin.failed` `{plugin, hook, reason, error}`. A site
-admin sees the running plugins, their hooks and setting names at `GET /api/open-artifact.admin.plugins`, and the audit
-log at `GET /api/open-artifact.admin.audit` (filters `artifact`, `actor`, `action`, `before`, `limit`).
+admin sees the running plugins, their hooks and setting names at `GET /api/open-artifacts.admin.plugins`, and the audit
+log at `GET /api/open-artifacts.admin.audit` (filters `artifact`, `actor`, `action`, `before`, `limit`).
 
 ## Running plugins on Node
 
@@ -122,16 +122,16 @@ Relative paths in the file start at the file's folder; in `OA_PLUGINS`, at the w
 in `<data dir>/plugins/node_modules` (install it with `npm install --prefix <data dir>/plugins <package>`), then where
 the host itself can import it.
 
-From the source folder, `open-artifact-host` is `node packages/host/src/node/main.ts`:
+From the source folder, `open-artifacts-host` is `node packages/host/src/node/main.ts`:
 
 ```
-open-artifact-host plugin list            the plugins, their hooks and setting names, and what is wrong
-open-artifact-host plugin check           the same; exits 1 when the host would not start
-open-artifact-host plugin add <package or path> [--config <json>] [--optional] [--disabled] [--timeout-ms <n>] [--cache-seconds <n>]
-open-artifact-host plugin remove|enable|disable <id or use>
-open-artifact-host plugin set <id or use> [<setting>=<value>…] [--secret <setting>=<ENV_NAME>…] [--timeout-ms <n>] [--cache-seconds <n>] [--optional | --required]
-open-artifact-host plugin unset <id or use> <setting>…
-open-artifact-host audit [--artifact <id>] [--actor <id>] [--action <prefix>] [--before <time>] [--limit <n>] [--json]
+open-artifacts-host plugin list            the plugins, their hooks and setting names, and what is wrong
+open-artifacts-host plugin check           the same; exits 1 when the host would not start
+open-artifacts-host plugin add <package or path> [--config <json>] [--optional] [--disabled] [--timeout-ms <n>] [--cache-seconds <n>]
+open-artifacts-host plugin remove|enable|disable <id or use>
+open-artifacts-host plugin set <id or use> [<setting>=<value>…] [--secret <setting>=<ENV_NAME>…] [--timeout-ms <n>] [--cache-seconds <n>] [--optional | --required]
+open-artifacts-host plugin unset <id or use> <setting>…
+open-artifacts-host audit [--artifact <id>] [--actor <id>] [--action <prefix>] [--before <time>] [--limit <n>] [--json]
 ```
 
 `add`, `remove`, `enable`, `disable`, `set` and `unset` change the list file (written with mode 0600) and say "The
@@ -177,7 +177,7 @@ an adapter for at least one major release.
 ## Testing
 
 ```js
-import { createPluginHarness } from '@open-artifact/host-plugin/testing';
+import { createPluginHarness } from '@openartifactsai/host-plugin/testing';
 import plugin from './my-plugin.mjs';
 
 const h = createPluginHarness(plugin, { config: { url: 'https://perms.example.com' }, fetch: async () => Response.json({ role: 'editor' }) });

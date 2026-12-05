@@ -33,7 +33,7 @@ Follow the technical-writing skill for the language of every title, body, and co
 With a repo template: keep its headings, order, and checkboxes, follow then delete its HTML comments, write `n/a` under empty headings, and put each piece below under the heading it fits, else in a short section after the template's. Without one: the default template below, with the sections that have content.
 
 - **Issue line**, first: `Closes #<n>` per GitHub issue when the base is the default branch, `Refs #<n>` otherwise. Another tracker's ticket: `Ticket: [PAY-118](<url>)`, or `Ticket: PAY-118` without a URL, since closing keywords act only on GitHub issues.
-- **Why and What**: short everyday sentences for a reviewer who hasn't seen the conversation, in the project's own names. Every behavior claim comes from the diff, a test, or a command you ran. The why comes from the issue, the user, or the commits; when none gives one, write what the diff shows and say in the reply that you inferred it. Add the smallest view that makes the point, one or two at most:
+- **Why and What**: short everyday sentences for a reviewer who hasn't seen the conversation, in the project's own names. Every behavior claim comes from the diff, a test, or a command you ran. When the conversation or the branch's commits hold an agreed goal (a brief from the clarify skill), the Why opens with it. Otherwise the why comes from the issue, the user, or the commits; when none gives one, write what the diff shows and say in the reply that you inferred it. Add the smallest view that makes the point, one or two at most:
   - mermaid when parts relate (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`), with only the nodes the change touches;
   - a `diff` block for a before and after of an existing shape: the few lines that carry the change, or a sketched tree or rule;
   - a table for items that share attributes.
@@ -93,7 +93,7 @@ Read back with `gh pr view --json title,body,url`: the title as written, every p
 
 The link and the title, then a line each for what the reviewer should know and what's left to the user, dropping empty lines:
 
-**fix(checkout): [#42] reject expired coupons** — https://github.com/readwell-dev/shop/pull/57 (draft)
+**fix(checkout): [#42] reject expired coupons**, https://github.com/readwell-dev/shop/pull/57 (draft)
 
 - Previews: checkout before and after, attached.
 - Left to you: the two manual checks, and marking it ready.

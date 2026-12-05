@@ -2,6 +2,8 @@
 
 <sub>**Intermediate** · Lesson 3 of 8 · about 20 minutes · Needs: [Turn a repeated workflow into a skill](01-first-skill.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Model and effort, one variable at a time](../../courses/real-world/docs/intermediate/lab-model-and-effort.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can diagnose a weak result before changing models, choose model and effort settings for a real task, and give a routine skill its own settings.

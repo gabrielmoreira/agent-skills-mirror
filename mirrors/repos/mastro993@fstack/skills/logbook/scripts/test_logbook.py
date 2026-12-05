@@ -70,6 +70,18 @@ class RecordTest(unittest.TestCase):
         self.assertRegex(timeline, r"\n- \d\d:\d\d shop ")
         self.assertEqual(self.record("check").returncode, 0)
 
+    def test_phase_is_kept_and_shown(self):
+        paused = self.record("decide", "--phase", "pause", "--what", "paused: outbox worker", "--why", "end of day",
+                             "--evidence", "commit:HEAD").stdout.strip()
+        self.record("run", "--phase", "verify", "--what", "suite", "--", "true")
+        self.record("decide", "--what", "no phase", "--why", "w")
+        timeline = self.record("show").stdout.split("### Timeline")[1]
+        self.assertIn(f"`{paused}` [pause] **decision** paused: outbox worker", timeline)
+        self.assertIn("[verify] **check** `true`", timeline)
+        self.assertRegex(timeline, r"` \*\*decision\*\* no phase")
+        self.assertEqual([e.get("phase") for e in json.loads(self.record("show", "--json").stdout)["entries"]],
+                         ["pause", "verify", None])
+
     def test_entries_from_several_days_carry_their_date(self):
         self.record("decide", "--what", "a", "--why", "w")
         tree = sh("git", "mktree", cwd=self.repo)

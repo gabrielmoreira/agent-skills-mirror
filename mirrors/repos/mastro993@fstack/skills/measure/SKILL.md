@@ -27,13 +27,23 @@ A number answers a question only together with its **spread**, how much it moves
 
    A question the evidence can't answer stays open. Done when every question has an answer citing its evidence or is marked open.
 
-5. **Verdict**: faster, slower, no difference, or inconclusive; for a single-number question, the number. Judge the gap between the medians against each side's middle half, since the full range only widens as runs are added: a gap inside the middle half is no difference, also after 30 runs per side. An open question that could explain the gap makes the verdict inconclusive. When the number judges a change you wrote in this session, the verdict comes from a fresh subagent that didn't write the change, given only the claim sentence and the script: it reruns the script, answers step 4, and states the verdict. Without subagents, give it yourself and say the verdict isn't independent. Done when the verdict is stated against the claim sentence, and a verdict on a change you wrote came from the fresh subagent or is marked not independent.
+5. **Verdict**: faster, slower, no difference, or inconclusive; for a single-number question, the number. Judge the gap between the medians against each side's middle half, since the full range only widens as runs are added: a gap inside the middle half is no difference, also after 30 runs per side. An open question that could explain the gap makes the verdict inconclusive. When the number judges a single change you wrote in this session, the verdict comes from a fresh subagent that didn't write the change, given only the claim sentence and the script: it reruns the script, answers step 4, and states the verdict. Without subagents, give it yourself and say the verdict isn't independent. Repeated attempts against one script take their verdicts as Climbs below sets out. Done when the verdict is stated against the claim sentence, and a verdict on a change you wrote came from the fresh subagent, is marked not independent, or is an attempt judged as Climbs sets out.
 
 6. **Report.** Lead with the verdict, then the number with its run count, median and range, and limiter. For example:
 
    **Faster.** Thumbnail generation p50 dropped from 812 ms to 571 ms (−30%) on the 2,000-image upload set, 7 runs each, ranges 798–830 ms and 560–592 ms. Image decoding limits both sides.
 
    That one number goes in the PR or reply. The run details (environment, load, raw runs, and the seven answers) go in a file next to the script, linked from the PR or reply. Done when the reply carries the verdict and the number and says where the script and the details file are.
+
+## Climbs
+
+A **climb** chases one claim through many **attempts**, each one change measured by the same script and then kept or reverted. The caller drives the climb and keeps its log.
+
+1. **Freeze** the script once steps 2 to 4 have built and vetted it. Run it on the slow case and on easy cases (inputs where the slow path barely matters) and show it separates them, the slow case's gap well outside the noise floor. Record the baseline and its noise floor, then commit the script. The **frozen** script runs unchanged for the whole climb; a script that must change ends the frozen period: rebuild it, freeze it again, and record a new baseline before the next attempt. Done when the committed script separates the slow case from the easy cases and the baseline and noise floor are recorded.
+
+2. **Attempt.** Rerun the frozen script with the **current kept state** as side A (the code as frozen, until an attempt is kept) and the attempt as side B, and judge it yourself, as step 5 judges: every run passed its output check, and the gap between the medians is judged against the middle half. Keep a faster attempt and revert any other. Hand the caller the number, run count, medians, middle halves, verdict, and kept or reverted. Done when the attempt is kept or reverted and its record is handed over.
+
+3. **Fresh verdict.** Two results get a fresh subagent's verdict as step 5 gives it, with the frozen script as the script: any attempt claiming a **large win**, before it is kept, and the whole climb's kept diff against the code the climb started from, measured with the latest frozen script, once at the end, reported as step 6 says. A large win alone reaches the climb's target or alone moves the number by a quarter or more against the current kept state. Big jumps are where skipped work, a stale cache, or a broken output check hide, and a wrongly kept jump steers every attempt built on it; they are rare, so the check stays cheap. Done when every large win and the final kept diff carry a fresh verdict or are marked not independent.
 
 ## Eval scores
 

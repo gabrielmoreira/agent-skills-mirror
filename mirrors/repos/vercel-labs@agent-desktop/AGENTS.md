@@ -48,8 +48,9 @@ bash scripts/perf-baseline-compare.sh                          # macOS perf A/B 
 of your real `~/.agent-desktop`. The pre-commit hook uses it.
 
 Enable the hook once per clone with `git config core.hooksPath .githooks`. For staged Rust or TOML changes it runs the
-source-rule scripts (`check-rust-file-size.sh`, `check-no-phase-references.sh`, `check-no-app-names.sh`, `check-stale-ref-constructor-misuse.sh`),
-fmt, clippy and library tests over the host set. FFI changes add the C ABI passthrough test and the cbindgen header
+source-rule scripts (`check-rust-file-size.sh`, `check-policy-separation.sh`, `check-no-app-names.sh`,
+`check-stale-ref-constructor-misuse.sh`), fmt, clippy and library tests over the host set. FFI changes add the C ABI
+passthrough test and the cbindgen header
 check. Bypass it only in an emergency: `git commit --no-verify` or `SKIP_PRECOMMIT=1 git commit ...`.
 
 ## Where the truth lives
@@ -58,28 +59,24 @@ check. Bypass it only in an emergency: `git commit --no-verify` or `SKIP_PRECOMM
 - **Agent usage** is the skills under `skills/`. They compile into the binary: `agent-desktop skills get desktop` and
   `agent-desktop skills get platform`.
 - **Vocabulary** is `CONCEPTS.md`. **The JSON contract** is `docs/json-output.md`. **Past lessons** are in
-  `docs/solutions/`, with YAML frontmatter (`module`, `tags`, `problem_type`); search it before you work in a
-  documented area.
+  `docs/solutions/`, with YAML frontmatter (`module`, `tags`, `problem_type`); read the matching lesson before
+  changing a documented area, and cite a `probes/**/FINDINGS.md` row id or the source line when measured behavior
+  matters.
 - **User docs** live in `apps/docs` and are served at agent-browser.dev/desktop. Use the `technical-writer` skill
   (`.agents/skills/technical-writer/SKILL.md`) when you write or edit prose: docs pages, READMEs, skills, changelog
   entries, commit messages, PR descriptions, and issues. The docs serve developers and the agents that call
   agent-desktop, so keep them complete, short, and checked against the code.
-- **Planning documents** (the phase roadmap `phases.md`, sub-phase plans, brainstorms) live in `.compound-engineering/`
-  at the repo root. That folder is untracked on purpose. Read it when you plan. Never link to it or cite it from a
-  committed file, because it does not exist in any other checkout.
-- When a plan contradicts the code, the code says what shipped. Correct the plan in place, with no "previously said"
-  note, and cite what disproved it: a `probes/**/FINDINGS.md` row id or the source line.
 
 ### Build it; do not defer it
 
-- The implementer makes the work land. "Harder than expected", "the PR is already large" and "a later phase touches
+- The implementer makes the work land. "Harder than expected", "the PR is already large" and "a later change touches
   this" are not reasons to defer.
 - Defer only when the work is blocked: impossible on the platform, dependent on infrastructure that does not exist,
   or possible only by breaking a stated invariant or safety property. Name which one.
 - Measure before you defer. Settle an unknown with a probe; a deferral that rests on an assumption is a guess.
 - Reducing scope is the owner's call. If the work cannot land, say so and stop. Never narrow it quietly.
-- Write each deferral into the receiving phase of the local roadmap before the PR opens, with the evidence that
-  forced it, and name it in the PR description. If it changes what the current phase delivers, correct that phase too.
+- Write each deferral into the PR description with the evidence that forced it and name what it blocks. If it changes
+  what the change delivers, say so there too.
 
 ## Branches and commits
 
@@ -88,9 +85,11 @@ check. Bypass it only in an emergency: `git commit --no-verify` or `SKIP_PRECOMM
 - Never add `Co-Authored-By` lines, AI attribution or "Generated with" footers.
 - Use Conventional Commits: `feat:`, `fix:`, `feat!:` or a `BREAKING CHANGE:` footer, `docs:`, `style:`, `refactor:`,
   `perf:`, `chore:`, `ci:`, `test:`. Write `type: imperative summary` in lowercase after the colon, and say why.
-- Versions follow semver from 1.0.0. A release is one PR that bumps the workspace version in `Cargo.toml`,
-  `Cargo.lock`, `npm/package.json` and `CHANGELOG.md`. Merging it starts `.github/workflows/release.yml`, which
-  publishes npm and the GitHub release; `docs/releasing.md` has the steps.
+- Versions follow semver from 1.0.0. A release PR updates `Cargo.toml`, `Cargo.lock`, `npm/package.json`, and
+  `CHANGELOG.md`; the versioned changelog section supplies the GitHub release notes. It also adds an entry at the
+  top of `apps/docs/content/docs/changelog.mdx`, and CI and the pre-commit hook check that page only when the
+  version changes. Follow [the release guide](docs/releasing.md) for note format, human contributor credits,
+  validation, and publication.
 
 ## Architecture
 
@@ -164,11 +163,18 @@ from the MCP tool list with no MCP change. `mcp` itself is attached to the root 
 
 **Grounding rule.** `scripts/check-architecture.sh` (rules in `scripts/check_architecture.py`) runs in the pre-commit
 hook and in CI next to the source rules. Before it scans, it plants a violation of every rule, so a rule that stops
-detecting fails the gate. It fails when core depends on a platform or OS crate, a platform crate reaches another,
-core gains OS-conditional code outside its allow-list, a crate's top-level layout drifts, a capability is implemented
-in the wrong layer, core domains reach `commands/`, or a test file is not declared beside its code. Its lists (core
+detecting fails the gate. It fails when core depends on a platform or OS crate, a platform crate reaches another, core
+gains OS-conditional code outside its allow-list, a crate's top-level layout drifts, a capability is implemented in the
+wrong layer, core domains reach `commands/`, or a test file is not declared beside its code. Its lists (core
 dependencies, core domains, binary folders, OS allow-list) change only in review. The CI `cargo tree` isolation steps
 remain the transitive check.
+
+`scripts/check-policy-separation.sh` (rules in `scripts/check_policy_separation.py`) adds the policy-lane rule: every
+macOS input-synthesis function is classified as headed, background, branch, chain or exempt. A headed function carries
+a headed gate and calls no background helper, a background function is PID-targeted and carries no focus token, and a
+physical chain rung declares the effect it can take. It plants one violation per rule before scanning. Its
+`--strict-headless` mode also fails every background synthesis lane; that is the switch for the strict rule that
+headless commands never synthesize CoreGraphics input.
 
 ## Coding standards
 
@@ -181,9 +187,6 @@ remain the transitive check.
   `/* */` blocks are all rejected. The allowed forms are `///` on public items, only when the name is not enough, and
   `//!` module docs. `scripts/check-rust-file-size.sh` enforces this together with the size cap, through
   `scripts/check_rust_comments.py`.
-- **No delivery-plan references in `crates/**` or `src/**`**: no phase, sub-phase, plan decision id (`KTD<n>`) or plan
-  unit id (`U<n>`). Write what is true about the code and why. Probe ledger row ids such as `A15-7` are allowed and
-  encouraged. `scripts/check-no-phase-references.sh` enforces this.
 - **One domain struct or enum per file** (`node.rs` holds `AccessibilityNode`). **One command per file**, named after
   the command.
 - **At most 7 fields per struct and 5 parameters per function.** Use a config struct or a builder.
@@ -294,9 +297,9 @@ must be intended and explained, never found by users.
   real app is `complete: true` or cleanly truncated; FFI threads, descriptors and memory stay flat across repeated
   calls; the glibc floor stays at 2.35 or lower (`scripts/check-elf-glibc-floor.sh`).
 
-**Dogfood.** Every platform sub-phase drives its own surface against real software and keeps a judged report.
-- Run it as a stranger. The operator gets the shipped skill and the built binary, and nothing else: no source, no plan.
-  A subagent that does it is told so and denied the repo.
+**Dogfood.** Every platform surface drives its own behavior against real software and keeps a judged report.
+- Run it as a stranger. The operator gets the shipped skill and the built binary, and nothing else: no source and no
+  notes. A subagent that does it is told so and denied the repo.
 - Run every example in the shipped docs verbatim in the platform's default shell. An example that cannot run as
   written is a defect of the same weight as a broken command.
 - Reaching for a flag, variable or ordering the skill does not document ends the run as a finding.
@@ -304,7 +307,7 @@ must be intended and explained, never found by users.
 - Read every step's `ok`. Wait with the tool's own wait primitives; a fixed sleep and then a check is a race.
   Confirm a failure twice before you report it. Measure a behavioral claim in both directions before you write it down.
 - Give every finding exactly one disposition: fixed here, with a named test that you invert-verify (break the fix,
-  watch the test fail, restore); owned elsewhere, written into the receiving phase of the local roadmap; or accepted,
-  with a reason. "Recorded" is not a disposition.
+  watch the test fail, restore); owned elsewhere, written into the PR description or an issue; or accepted, with a
+  reason. "Recorded" is not a disposition.
 - Reports and their evidence stay out of version control.
-- Every requirement in a plan maps to at least one test that fails when the requirement is violated.
+- Every requirement maps to at least one test that fails when the requirement is violated.

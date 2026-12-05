@@ -2,6 +2,8 @@
 
 <sub>**Beginner** · Lesson 4 of 5 · about 25 minutes · Needs: [Your first change, from request to commit](03-first-change.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Steer, undo and start fresh](../../courses/real-world/docs/beginner/04-steer-undo-and-start-fresh.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can keep a session on track: stop or rewind a change that went the wrong way, keep the context to what matters, and pick the right conversation up again later.

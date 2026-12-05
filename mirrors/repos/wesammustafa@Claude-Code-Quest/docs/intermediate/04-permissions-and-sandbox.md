@@ -2,6 +2,8 @@
 
 <sub>**Intermediate** · Lesson 4 of 8 · about 20 minutes · Needs: [Organize project memory and see what loaded](02-organize-memory.md) · Verified against Claude Code v2.1.311 (stable) on 2026-11-09</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Decide what each part may touch](../../courses/real-world/docs/intermediate/03-decide-what-each-part-may-touch.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can choose a narrow permission rule, put it in the right settings scope, and verify the sandbox's boundary.

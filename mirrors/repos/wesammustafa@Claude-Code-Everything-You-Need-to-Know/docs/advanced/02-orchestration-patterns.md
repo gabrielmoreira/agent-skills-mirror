@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Lesson 2 of 7 · about 20 minutes · Needs: [Parallel sessions with worktrees](01-parallel-sessions.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Choose how to split the work](../../courses/real-world/docs/advanced/01-split-the-work.md). The page stays only because Claude Code Quest's tests are built from it.
+
 ## Goal
 
 By the end of this lesson you can choose between the main conversation, subagents, a dynamic workflow, `/batch` and an agent team by what a job needs and what it costs, and run a job as parallel subagents.

@@ -13,7 +13,7 @@ npm run test-artifacts                    # serves the home page at http://127.0
 npm run test-artifacts -- --port 4800     # on another port
 ```
 
-It runs a daemon of its own, with its home folder in `test-artifacts/.home/` (out of git), so your real Open Artifact
+It runs a daemon of its own, with its home folder in `test-artifacts/.home/` (out of git), so your real Open Artifacts
 library is left alone. Every artifact in this folder is in its library: the home page lists them, and a click opens
 one in the Shell, where you can edit it, comment and share as usual. Rename, pin and delete on the home page change
 only that library; deleting never deletes the folder, and the next start adds it back. A new artifact made in this

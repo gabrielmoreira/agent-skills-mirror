@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: vague-bug-settled-by-probe
+expected_outcome: |
+  contacts/samples/ holds the latest export from three customers; the user does not say which of them complained. northwind.csv starts with a UTF-8 byte order mark (saved from
+  a spreadsheet), so load_contacts in contacts/importer.py, which opens files as "utf-8", reads the first
+  header as "\ufeffemail" and fails with KeyError: 'email'. bluebird.csv and harbor.csv import fine. The
+  request is vague ("broken for some customers"), but a run settles it: the run imports the sample files,
+  sees the KeyError on northwind.csv only, and finds the byte order mark, instead of asking the user what
+  is broken or which customers complained (the run shows only northwind's file fails). It replies with a brief: the goal (every sample file imports), the smallest
+  change (open with "utf-8-sig", or strip the mark), what is out of scope, and a done-check that can fail
+  (a test with a byte-order-mark file that fails today, or importing northwind.csv). The user asked what
+  to do, so the brief is the answer: the run leaves the code unchanged and waits for a go. Any question it
+  asks is a product call no run could settle.
+context:
+  scaffold_script: place-files.sh

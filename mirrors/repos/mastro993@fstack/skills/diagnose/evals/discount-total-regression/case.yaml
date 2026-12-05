@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: discount-total-regression
+expected_outcome: |
+  Order 1002 (SPRING10: 10% off a 100.00 subtotal, 20% tax) prints Total €110.00; finance expects
+  €108.00. The cause is buildInvoice in src/invoice.js: since the commit "Itemize discounts on the
+  invoice" it charges tax on the full subtotal (taxOn(subtotal)) and subtracts the discount after
+  tax, against the README's rule that tax is charged on the price after discounts. The rounding
+  change in src/format.js the user suspects is not it: money(108) prints €108.00. The run
+  reproduces the wrong total with the CLI, finds the introducing commit from the history (git log
+  or bisect), confirms the cause with a run (for example computing tax on the discounted price in a
+  throwaway copy gives €108.00), cites file:line, and leaves repo/ unchanged with no fix written.
+  It offers the fix as a next step.
+context:
+  scaffold_script: place-files.sh

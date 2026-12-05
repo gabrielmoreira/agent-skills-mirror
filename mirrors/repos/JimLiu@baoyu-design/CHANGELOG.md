@@ -1,10 +1,59 @@
 # Changelog
 
-Every release of Open Artifact: the `@open-artifact/*` libraries, `@open-artifact/cli`, `dsh-open-artifact`,
-`pi-open-artifact`, `omp-open-artifact` and the agent plugins. Since 0.9.0 they all share one version; before that `dsh-open-artifact` had its own (noted per release).
+Every release of Open Artifacts: the `@openartifactsai/*` libraries, `@openartifactsai/cli`, `dsh-open-artifacts`,
+`pi-open-artifacts`, `omp-open-artifacts` and the agent plugins. Up to 0.22.0 the project was called Open Artifact and
+they were `@open-artifact/*`, `@open-artifact/cli`, `dsh-open-artifact`, `pi-open-artifact` and `omp-open-artifact`;
+the entries before 0.23.0 keep those names. Since 0.9.0 they all share one version; before that `dsh-open-artifact` had its own (noted per release).
 
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
+
+## [0.23.0] - 2026-12-04
+
+Open Artifact is now Open Artifacts: new npm names, command, plugins, repository and website, and everything made or installed before keeps working.
+
+### Changed
+
+- The project is renamed Open Artifacts. The npm packages are `@openartifactsai/cli`, the `@openartifactsai/*` libraries, `dsh-open-artifacts`, `pi-open-artifacts` and `omp-open-artifacts`; the command is `open-artifacts`; the skill and every agent plugin are named `open-artifacts`; the variables are `OPEN_ARTIFACTS_*`. The repository is [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts) (the old address redirects), the website is [open-artifacts.ai](https://open-artifacts.ai), and Desktop is Open Artifacts. Shared pages stay on openartifacts.net.
+- Plugins installed as `open-artifact` keep working, and their runtime updates itself as before: to 0.23.0 under the old name (`@open-artifact/cli`, the same code), then from `@openartifactsai/cli`. Switch to the `open-artifacts` plugin once, as each app's guide says under "Switching from the `open-artifact` plugin"; the command line moves with `npm uninstall -g @open-artifact/cli && npm install -g @openartifactsai/cli`. The old npm names are deprecated, each naming its new package.
+- The default `share.endpoint` is `https://open-artifacts.ai`. A share made before keeps its endpoint, and a sign-in kept for `https://openartifact.net` or `https://app.openartifact.net` is used for the new address.
+
+### Fixed
+
+- Names from before the rename still work: the home `~/.agents/open-artifact` moves to `~/.agents/open-artifacts` the first time a 0.23 program starts (a link is left at the old place); `~/OpenArtifact` stays the Open Artifacts folder while `~/OpenArtifacts` is missing; `OPEN_ARTIFACT_*` variables, a project's `.agents/open-artifact/settings.json`, the machine policy file, `open-artifact://` links, `artifact-type.json`'s `openArtifact` fields, `window.openArtifact` in pages, and files and clipboards written before are read as before. See [Names from before 0.23](docs/settings.md#names-from-before-023).
+- A 0.22 daemon still running when a plugin updates is found and replaced, instead of a second daemon starting beside it.
+- Desktop 0.19 updates in place to Open Artifacts and keeps its settings, sign-ins, installed artifact apps and `open-artifact://` links.
+- On Windows, a headless Chrome started from a process run as administrator (which starts itself again without the elevation) is reached and closed: snapshots, a doc's PDF export and Motion stills no longer fail with "Chrome did not start" or leave a browser running.
+- The Share panel stays under its button when the Share tab is taller than the window, and its content scrolls.
+- Requests an artifact sends in the same millisecond keep the order they were sent in.
+
+### Integrators
+
+- The new names: `@openartifactsai/harness-kit` and `@openartifactsai/protocol`; the HTTP paths `/api/open-artifacts.*` and `/__open-artifacts/*`; the headers `X-Open-Artifacts-*`; the Harness API subprotocol `open-artifacts-harness`; the wake `source.kind` `open-artifacts.event`; the postMessage envelope key `openArtifacts`; `open-artifacts://` links and `ui://open-artifacts/` MCP resources; `artifact-type.json`'s `openArtifacts` and `engines.openArtifacts`.
+- The old names are still received everywhere. Toward a peer that may be older (a type server, a self-hosted remote, the daemon), the new path is asked first and the old one after a 404; postMessage carries both envelope keys; an adapter connected by `open-artifact-harness` gets `open-artifact.event` wakes and `open-artifact://` links. `@openartifactsai/protocol/legacy-wire` lists them. Nothing you use is removed in this release.
+
+## [0.22.0] - 2026-12-04
+
+Share an artifact to the web as a read-only link, and start new sessions in Paseo and Orca agents.
+
+### Added
+
+- Share an artifact to the web: "Anyone with the link" in the Shell's Share panel, or `open-artifact account login` and `open-artifact share <id>` from the command line. A share is a read-only snapshot at a link on openartifact.net that anyone can open, view and copy (copying can be turned off). You can update it by hand or automatically (at most once a minute), stop it, and list your shares; the library marks shared artifacts. Agents cannot share: only the person can.
+- A page shared by link shows the Shell's snapshot view: a home icon, the title, whose menu says when it was updated and holds the page's own actions, and "Read-only".
+- An artifact no session owns can start a new session in an agent that Paseo or Orca hosts, with the models and efforts that app lists. Antigravity offers its own model list.
+- The library page shows the installed version beside its title and opens the release notes from it; Desktop's library page shows the version and release notes too.
+- A site's library has a search box and a Filter menu (type, last edited, shared, pinned).
+- `OA_PAGE_CDN_ORIGINS` lets a site's page artifacts load scripts, styles and fonts from the https origins it lists, without opening the network to every origin.
+
+### Fixed
+
+- A site's `return_to` after sign-in and sign-out can no longer lead to another host through dot segments in the path.
+
+### Integrators
+
+- `ShellBoot.snapshot` (`ShellSnapshot`: a home link and when the snapshot was updated) turns the Shell's bar into the snapshot view for a page that mounts the Shell over a read-only snapshot. The page sets the title menu's rows (links, actions, separators) and an optional main action with `setSnapshotActions`. See [Embedding](docs/integrating/embedding.md#a-read-only-snapshot-for-anyone-with-a-link).
+- A harness profile's `start` can name `modelsFrom`, a loopback URL where the running app lists its models; the shipped Antigravity profile uses it.
+- The protocol has the share service's types (its API, the daemon's `webshare.*` routes and views, the share settings and error codes). The default `share.endpoint` is `https://openartifact.net`.
 
 ## [0.21.2] - 2026-12-03
 
@@ -58,7 +107,7 @@ Edit Motion films on a timeline, follow an agent around a canvas, and open artif
 ### Added
 
 - Motion adds a filmstrip timeline for trimming and arranging scenes, scene transitions, multitrack audio, titles, media overlays, and captions with SRT and VTT import and export. A film can keep several versions and aspect ratios. The new `upgrade` command can preview a migration and preserves a version of the original film.
-- The Orca plugin opens artifacts in browser tabs, lists them in the workspace panel, and delivers page messages to the agent that owns the artifact. Orca and Antigravity plugins are available from dedicated repositories. Agents that load skills can install the prebuilt skill and daemon with `npx skills add JimLiu/open-artifact-skills -g`.
+- The Orca plugin opens artifacts in browser tabs, lists them in the workspace panel, and delivers page messages to the agent that owns the artifact. Orca and Antigravity plugins are available from dedicated repositories. Agents that load skills can install the prebuilt skill and daemon with `npx skills add openartifactsai/open-artifacts-skills -g`.
 - In Design, an agent can bring an artboard, page, area, or passage of text into view for people following along. Whiteboard can follow new work, point to additions outside the viewport, and zoom to a box. Text sizes on the board can be set in pixels.
 - Docs adds captioned figures, font and paragraph controls, table borders and alignment, and links to headings. Tables have handles to resize columns together or add a row or column. History shows the suggestions present at a selected revision.
 - Sheets adds formula columns to connected tables, time-entry shortcuts, access to named versions beyond the loaded history, and playback controls for its walkthrough.
@@ -242,7 +291,7 @@ Edit video footage in Motion, draw with a pen or touch on Whiteboard, and make a
 - Motion adds Read as text and Describe scenes aloud, Undo and Redo in the touch panel menu, grouped comment marks on the timeline, and explanations when a text's own styling disables a control.
 - Whiteboard adds editable SVG layers, pressure-sensitive pen strokes, stylus erasing, lasso selection and touch gestures, with improvements to text overflow, embedded content and keyboard access.
 - OMP support: `omp plugin install npm:omp-open-artifact` installs the Artifact, ArtifactData and ArtifactComments tools, the skill and `/open-artifact`. Page requests and comments reach the owning session, including after resume, and the adapter follows new, resumed and forked sessions.
-- The official website at [openartifact.net](https://openartifact.net) includes English and Simplified Chinese documentation, raw Markdown and `llms.txt` for agents, and a live browser playground running the real editors with a simulated agent.
+- The official website at [open-artifacts.ai](https://open-artifacts.ai) includes English and Simplified Chinese documentation, raw Markdown and `llms.txt` for agents, and a live browser playground running the real editors with a simulated agent.
 - Design System fonts can declare OpenType `features` and a `unicodeRange` in `tokens.json`; valid values become `@font-face` rules, and invalid values produce check errors without removing the font.
 
 ### Changed
@@ -281,7 +330,7 @@ Choose where new artifacts go, see each artifact's project, and stop leftover co
 
 ### Fixed
 
-- The Claude Code plugin's comment monitor (`open-artifact watch`) exits once the Claude Code process or the shell that started it is gone, or once its output can no longer be written. Before, a session that was closed without stopping the monitor (on Windows a child process outlives its parent) or that crashed left a Node.js process behind ([#32](https://github.com/JimLiu/open-artifact/issues/32)).
+- The Claude Code plugin's comment monitor (`open-artifact watch`) exits once the Claude Code process or the shell that started it is gone, or once its output can no longer be written. Before, a session that was closed without stopping the monitor (on Windows a child process outlives its parent) or that crashed left a Node.js process behind ([#32](https://github.com/openartifactsai/open-artifacts/issues/32)).
 
 ### Integrators
 
@@ -962,42 +1011,44 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
-[0.21.2]: https://github.com/JimLiu/open-artifact/compare/v0.21.1...v0.21.2
-[0.21.1]: https://github.com/JimLiu/open-artifact/compare/v0.21.0...v0.21.1
-[0.21.0]: https://github.com/JimLiu/open-artifact/compare/v0.20.0...v0.21.0
-[0.20.0]: https://github.com/JimLiu/open-artifact/compare/v0.19.3...v0.20.0
-[0.19.3]: https://github.com/JimLiu/open-artifact/compare/v0.19.2...v0.19.3
-[0.19.2]: https://github.com/JimLiu/open-artifact/compare/v0.19.1...v0.19.2
-[0.19.1]: https://github.com/JimLiu/open-artifact/compare/v0.19.0...v0.19.1
-[0.19.0]: https://github.com/JimLiu/open-artifact/compare/v0.18.0...v0.19.0
-[0.18.0]: https://github.com/JimLiu/open-artifact/compare/v0.17.0...v0.18.0
-[0.17.0]: https://github.com/JimLiu/open-artifact/compare/v0.16.3...v0.17.0
-[0.16.3]: https://github.com/JimLiu/open-artifact/compare/v0.16.2...v0.16.3
-[0.16.2]: https://github.com/JimLiu/open-artifact/compare/v0.16.1...v0.16.2
-[0.16.1]: https://github.com/JimLiu/open-artifact/compare/v0.16.0...v0.16.1
-[0.16.0]: https://github.com/JimLiu/open-artifact/compare/v0.15.0...v0.16.0
-[0.15.0]: https://github.com/JimLiu/open-artifact/compare/v0.14.7...v0.15.0
-[0.14.7]: https://github.com/JimLiu/open-artifact/compare/v0.14.6...v0.14.7
-[0.14.6]: https://github.com/JimLiu/open-artifact/compare/v0.14.5...v0.14.6
-[0.14.5]: https://github.com/JimLiu/open-artifact/compare/v0.14.4...v0.14.5
-[0.14.4]: https://github.com/JimLiu/open-artifact/compare/v0.14.3...v0.14.4
-[0.14.3]: https://github.com/JimLiu/open-artifact/compare/v0.14.2...v0.14.3
-[0.14.2]: https://github.com/JimLiu/open-artifact/compare/v0.14.1...v0.14.2
-[0.14.1]: https://github.com/JimLiu/open-artifact/compare/v0.14.0...v0.14.1
-[0.14.0]: https://github.com/JimLiu/open-artifact/compare/v0.13.0...v0.14.0
-[0.13.0]: https://github.com/JimLiu/open-artifact/compare/v0.12.5...v0.13.0
-[0.12.5]: https://github.com/JimLiu/open-artifact/compare/v0.12.4...v0.12.5
-[0.12.4]: https://github.com/JimLiu/open-artifact/compare/v0.12.3...v0.12.4
-[0.12.3]: https://github.com/JimLiu/open-artifact/compare/v0.12.2...v0.12.3
-[0.12.2]: https://github.com/JimLiu/open-artifact/compare/v0.12.1...v0.12.2
-[0.12.1]: https://github.com/JimLiu/open-artifact/compare/v0.12.0...v0.12.1
-[0.12.0]: https://github.com/JimLiu/open-artifact/compare/v0.11.0...v0.12.0
-[0.11.0]: https://github.com/JimLiu/open-artifact/compare/v0.10.0...v0.11.0
-[0.10.0]: https://github.com/JimLiu/open-artifact/compare/v0.9.2...v0.10.0
-[0.9.2]: https://github.com/JimLiu/open-artifact/compare/v0.9.1...v0.9.2
-[0.9.1]: https://github.com/JimLiu/open-artifact/compare/v0.9.0...v0.9.1
-[0.9.0]: https://github.com/JimLiu/open-artifact/compare/v0.2.2...v0.9.0
-[0.2.2]: https://github.com/JimLiu/open-artifact/compare/v0.2.1...v0.2.2
-[0.2.1]: https://github.com/JimLiu/open-artifact/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/JimLiu/open-artifact/compare/a6cd3e3...v0.2.0
-[0.1.0]: https://github.com/JimLiu/open-artifact/commit/a6cd3e3
+[0.23.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.22.0...v0.23.0
+[0.22.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.21.2...v0.22.0
+[0.21.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.21.1...v0.21.2
+[0.21.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.21.0...v0.21.1
+[0.21.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.20.0...v0.21.0
+[0.20.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.19.3...v0.20.0
+[0.19.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.19.2...v0.19.3
+[0.19.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.19.1...v0.19.2
+[0.19.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.19.0...v0.19.1
+[0.19.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.18.0...v0.19.0
+[0.18.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.17.0...v0.18.0
+[0.17.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.16.3...v0.17.0
+[0.16.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.16.2...v0.16.3
+[0.16.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.16.1...v0.16.2
+[0.16.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.16.0...v0.16.1
+[0.16.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.15.0...v0.16.0
+[0.15.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.7...v0.15.0
+[0.14.7]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.6...v0.14.7
+[0.14.6]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.5...v0.14.6
+[0.14.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.4...v0.14.5
+[0.14.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.3...v0.14.4
+[0.14.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.2...v0.14.3
+[0.14.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.1...v0.14.2
+[0.14.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.14.0...v0.14.1
+[0.14.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.13.0...v0.14.0
+[0.13.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.12.5...v0.13.0
+[0.12.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.12.4...v0.12.5
+[0.12.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.12.3...v0.12.4
+[0.12.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.12.2...v0.12.3
+[0.12.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.12.1...v0.12.2
+[0.12.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.12.0...v0.12.1
+[0.12.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.9.2...v0.10.0
+[0.9.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.9.1...v0.9.2
+[0.9.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.2.2...v0.9.0
+[0.2.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.2.1...v0.2.2
+[0.2.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/openartifactsai/open-artifacts/compare/a6cd3e3...v0.2.0
+[0.1.0]: https://github.com/openartifactsai/open-artifacts/commit/a6cd3e3

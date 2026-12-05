@@ -7,7 +7,7 @@ compatibility: Needs git. Works best with the gh CLI or the issue tracker's CLI,
 
 # Why
 
-Code shows what; the **record** shows why: the commits, pull requests, review threads, and issues that introduced a behavior and later changed it. Read the code to find the target, and answer from the record.
+Code shows what; the **record** shows why: the commits, pull requests, review threads, and issues that introduced a behavior and later changed it. Read the code to find the target, and answer from the record. When another skill calls this one, its rules win for scope and the reply.
 
 ## Steps
 

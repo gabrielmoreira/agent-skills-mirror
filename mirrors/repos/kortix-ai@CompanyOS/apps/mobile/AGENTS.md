@@ -106,10 +106,10 @@ Kortix-specific: 39 files, built on top of `components/ui/`. **There is no
 | `dictation-waveform.tsx` | `DictationWaveform` — the composer's listening indicator: one bar per microphone metering sample, newest on the right. Runs on the UI thread from a shared value. See `design.md` → Dictation. |
 | `pinned-bar.tsx` | `PinnedBar` + `usePinnedBarInset`. Inside a bottom sheet, wrap the body in `SheetFill` (`sheet.tsx`) first: gorhom's content box is taller than the visible sheet, so `bottom: 0` alone lands off-screen (in the iOS native sheet the content view is the visible sheet and `SheetFill` is a plain `flex: 1` view). Inside `SheetFill` the bar follows the visible edge by `translateY` (`PinnedBarShiftContext`) while the sheet moves. The bar holds controls pinned to the bottom of a scrolling region, floating over a fade of the surface (clear → 85% at 45% → solid), 16pt above the safe area; the content scrolls under it and pads its end by the inset. The project drawer's bottom bar as a component (Jay, 2026-09-22); used by the session file preview sheet (Download · Add to chat). Never a solid footer under a separate fade strip. **A new control added to any header or chrome row prefers this gradient-fade backdrop over a flat one** (Jay, 2026-09-22) — see design.md's "New header controls" row. |
 | `animated-toggle-icon.tsx` | Cross-fade + rotate between an icon and its "X" close state, used by `PageHeader`. |
-| `kortix-loader.tsx` | Lottie brand loading spinner. |
+| `kortix-loader.tsx` | `KortixLoader`, the app's loading spinner (the native `ActivityIndicator`), and `KortixBrandLoader`, the animated Kortix mark (Lottie) for the start-route screens only. See **Loading**. |
 | `status-chip.tsx` | `StatusChip` — an informational status pill, web's `StatusBadge`: `tone` `neutral` (`bg-secondary`), `success` / `warning` / `destructive` (`bg-kortix-green/15` / `-orange/15` / `-red/15`), label in ink (`small`). Generative-UI `Badge` renders it (`components/genui/`). A status is a fact, not an error: never a solid destructive fill. `components/ui/badge.tsx` stays for filled labels such as Compare's Pick. |
 | `accordion.tsx` | `AccordionItem({ title, defaultOpen? })` — one collapsible section: a title row (default `Text`, caret `CaretDownIcon` in `text-muted-foreground`) and its content below while open. Items open independently. The caret turns 180° in 200 ms on a strong ease-out (`Easing.bezier(0.23, 1, 0.32, 1)`); Reduce Motion snaps it. The content appears without a height animation. The trigger is a `button` with `accessibilityState.expanded`. Stack items in a `rounded-2xl bg-card` surface with a `Separator` between them. Generative-UI `Accordion` renders it (`components/genui/`). |
-| `text-shimmer.tsx` | `TextShimmer` — the "AI is working" status line. A gradient band sweeps across the glyphs on iOS and Android (`MaskedView`, a port of web's `text-shimmer.tsx`). Reduce Motion: base colour, no motion. `ToolMotionContext` (default `true`) turns motion off: a tool row provides `false` when its call still reads running or pending after its turn ended (Stop, an interrupt, a crash; `RowAmbient` in `tool-part-renderer.tsx`), and `TextShimmer` then draws still text in the base colour. `RunningLoader` is the Lottie twin for tool rows: `KortixLoader` while motion is on, an empty box of the same size while it is off. |
+| `text-shimmer.tsx` | `TextShimmer` — the "AI is working" status line. A gradient band sweeps across the glyphs on iOS and Android (`MaskedView`, a port of web's `text-shimmer.tsx`). Reduce Motion: base colour, no motion. `ToolMotionContext` (default `true`) turns motion off: a tool row provides `false` when its call still reads running or pending after its turn ended (Stop, an interrupt, a crash; `RowAmbient` in `tool-part-renderer.tsx`), and `TextShimmer` then draws still text in the base colour. `RunningLoader` is its twin for tool rows: `KortixLoader` while motion is on, an empty box of the same size while it is off. |
 | `StopIcon.tsx` | Stop-square SVG icon used on the composer's stop button. |
 | `PixelDeadFlower.tsx` | 16×16 pixel-art wilted flower, one `color` prop at 6 opacities (one `Path` per tone, no seams). One petal falls in a loop: whole-cell steps on the UI thread (Reanimated), off under Reduce Motion and while `animate={false}`. The empty session list in the project drawer (`DrawerEmptyFlower` runs the loop only while the drawer is open) and on the Sessions page (loop only while focused; errors and empty filter results keep their text) (Jay, 2026-09-24). The wrapper carries the "No sessions yet" `accessibilityLabel`. |
 | `OfflineBanner.tsx` | Global connectivity banner (slides in on disconnect / brief "Back online" flash). |
@@ -308,6 +308,10 @@ a binary built without it: that binary keeps gorhom. Android keeps gorhom.
   list's last row end at the visible edge once the sheet rests (the end eases
   there in 200 ms after a drag to a new detent; during the drag it stays where
   it was). `SheetFill` is a `flex: 1` view and a `PinnedBar` needs no shift.
+  The box is the full detent's height (`maxHeight` + the bottom inset) from
+  its first layout: before UIKit sizes the host it has no height, and an
+  unbounded box grew to its content, so a long model list did not scroll and
+  the Agent · Model tabs sat below the screen (KRTX-4980).
   The title
   row sits where gorhom drew it (10pt under the top: the native grabber); an
   untitled sheet starts 24pt down, gorhom's default handle height.
@@ -446,18 +450,28 @@ is not a color bug — but it is a second name for one concept. Use
 ## Loading
 
 Loading state is always `@/components/ui/skeleton`'s `<Skeleton>` (a
-`bg-accent animate-pulse` box) or the Kortix Lottie spinner
-(`@/components/kortix/kortix-loader`). Never an icon spun with `animate-spin`,
-never React Native's `ActivityIndicator`.
+`bg-accent animate-pulse` box) or `KortixLoader`
+(`@/components/kortix/kortix-loader`): the platform's own spinner
+(`ActivityIndicator`) in `mutedForeground`. Never an icon spun with
+`animate-spin`, never a bare `ActivityIndicator` outside `KortixLoader`.
 
-Size (KRTX-559): `<KortixLoader />` defaults to `small` (20 pt), and that is
-the loader for every list, page, sheet, file preview, web view, and button.
-Only two surfaces pass a bigger preset, because there the loader is the whole
-screen's content: the boot screens (`app/index.tsx`, `app/welcome.tsx`,
-`app/+not-found.tsx`) use `large` (80 pt, the width of the native splash
-mark), and `SessionConnecting` uses `medium` (40 pt). There is no `xlarge`.
-`components/kortix/kortix-loader-size.test.ts` fails on any other preset.
-`customSize` stays for inline status glyphs in rows and tool cards.
+Branded loader (KRTX-5412): the animated Kortix mark (`KortixBrandLoader`,
+Lottie, 80 pt, the width of the native splash mark) is drawn ONLY by the
+start-route screens right after the native splash (`app/index.tsx`,
+`app/welcome.tsx`), while the landing resolves. Every other loading state,
+whatever its size (buttons, rows, sheets, pages, the session-wake screen,
+`app/+not-found.tsx`), is `KortixLoader`.
+
+Size (KRTX-559): `<KortixLoader />` defaults to `small` (the 20 pt native
+spinner), and that is the loader for every list, page, sheet, file preview,
+web view, and button. Only two surfaces pass a bigger preset (the large native
+spinner), because there the loader is the whole screen's content:
+`app/+not-found.tsx` uses `large` and `SessionConnecting` uses `medium`.
+`customSize` stays for inline status glyphs in rows and tool cards: the small
+spinner scaled into a box of that size.
+`components/kortix/kortix-loader-size.test.ts` fails on any other preset, on
+`KortixBrandLoader` outside the two start-route screens, and on a Lottie import
+outside `kortix-loader.tsx`.
 
 One loader per surface, one visible at a time (KRTX-244):
 

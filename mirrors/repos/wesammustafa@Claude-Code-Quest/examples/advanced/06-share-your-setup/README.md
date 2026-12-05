@@ -64,6 +64,6 @@ To turn the plugin off for yourself alone, set `"team-kit@team-tools": false` in
 
 Smoke test, without Claude: `bash test.sh`, from this folder or from your copy. It checks the files as shipped: once you add or move in your own components, or add a hook, MCP server or `bin/` folder, it may fail on purpose.
 
-Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-09
+Not yet tested in a session at this edition's version
 
 Sources: [Manage Claude Code plugins for your organization](https://code.claude.com/docs/en/plugins/org), [Create a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace), [Plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference), [All settings](https://code.claude.com/docs/en/settings-reference), [Plugin loading reference](https://code.claude.com/docs/en/plugins/loading), [Add components to a plugin](https://code.claude.com/docs/en/plugins/components), [Create custom subagents](https://code.claude.com/docs/en/sub-agents), [Plugin security and trust](https://code.claude.com/docs/en/plugins/security), [Create a Claude Code plugin](https://code.claude.com/docs/en/plugins/create)

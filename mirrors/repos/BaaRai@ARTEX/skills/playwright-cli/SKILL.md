@@ -351,7 +351,7 @@ npx --no-install playwright --version
 When local version is available, use `npx playwright cli` in all commands. Otherwise, install `playwright-cli` as a global command at the version ARTEX ships (upgrade deliberately, after reviewing the release):
 
 ```bash
-npm install -g @playwright/cli@0.1.22
+npm install -g @playwright/cli@0.1.25
 ```
 
 ## Example: Form submission

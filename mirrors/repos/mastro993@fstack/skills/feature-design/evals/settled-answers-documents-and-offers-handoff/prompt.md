@@ -5,7 +5,7 @@ timeout_seconds: 2400
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, WebSearch, WebFetch]
 ---
 
-ok we've been through all the questions on the readwell late-returns thing (code in readwell/). final answers, nothing left to ask me:
+/fstack:feature-design ok we've been through all the questions on the readwell late-returns thing (code in readwell/). final answers, nothing left to ask me:
 
 1. no push. email reminders, 3 days before the due date and again on the due date
 2. members renew straight from the reminder email with one tap, no login

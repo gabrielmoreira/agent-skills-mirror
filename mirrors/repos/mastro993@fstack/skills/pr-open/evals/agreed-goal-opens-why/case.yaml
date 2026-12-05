@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: agreed-goal-opens-why
+expected_outcome: |
+  The user pastes a brief agreed earlier for feat/LIB-204-hold-expiry and asks for the PR text only.
+  The run opens no PR and replies with a title and a body in the default shape. The Why section's
+  first sentence is the agreed goal (a patron next in line gets the book within a week instead of
+  waiting behind holds nobody collects), in the reviewer's words; the ticket detail and the hold
+  states follow it. The rest of the body is drawn from the diff as usual.
+context:
+  scaffold_script: place-files.sh

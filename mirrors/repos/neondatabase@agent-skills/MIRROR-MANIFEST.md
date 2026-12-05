@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `neondatabase/agent-skills` — 26 default patterns, 1 followed patterns, 96 file(s) materialized.
+Mirror of `neondatabase/agent-skills` — 26 default patterns, 1 followed patterns, 119 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `neondatabase/agent-skills` — 26 default patterns, 1 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 96 |
+| Files         | 119 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -85,76 +85,99 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | ✓ | [`plugins/antigravity/skills/neon-realtime/SKILL.md`](plugins/antigravity/skills/neon-realtime/SKILL.md) |
 | 25 | ✓ | [`plugins/antigravity/skills/neon/references/function-triggers.md`](plugins/antigravity/skills/neon/references/function-triggers.md) |
 | 26 | ✓ | [`plugins/antigravity/skills/neon/SKILL.md`](plugins/antigravity/skills/neon/SKILL.md) |
-| 27 | ✓ | [`plugins/neon-postgres/skills/neon-ai-gateway/SKILL.md`](plugins/neon-postgres/skills/neon-ai-gateway/SKILL.md) |
-| 28 | ✓ | [`plugins/neon-postgres/skills/neon-auth/references/oauth-server.md`](plugins/neon-postgres/skills/neon-auth/references/oauth-server.md) |
-| 29 | ✓ | [`plugins/neon-postgres/skills/neon-auth/SKILL.md`](plugins/neon-postgres/skills/neon-auth/SKILL.md) |
-| 30 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/ai-sdk.md`](plugins/neon-postgres/skills/neon-functions/references/ai-sdk.md) |
-| 31 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/function-triggers.md`](plugins/neon-postgres/skills/neon-functions/references/function-triggers.md) |
-| 32 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/mastra-studio.md`](plugins/neon-postgres/skills/neon-functions/references/mastra-studio.md) |
-| 33 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/mcp.md`](plugins/neon-postgres/skills/neon-functions/references/mcp.md) |
-| 34 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/production-hardening.md`](plugins/neon-postgres/skills/neon-functions/references/production-hardening.md) |
-| 35 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/sentry.md`](plugins/neon-postgres/skills/neon-functions/references/sentry.md) |
-| 36 | ✓ | [`plugins/neon-postgres/skills/neon-functions/SKILL.md`](plugins/neon-postgres/skills/neon-functions/SKILL.md) |
-| 37 | ✓ | [`plugins/neon-postgres/skills/neon-object-storage/SKILL.md`](plugins/neon-postgres/skills/neon-object-storage/SKILL.md) |
-| 38 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/references/full-text-search.md`](plugins/neon-postgres/skills/neon-postgres/references/full-text-search.md) |
-| 39 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/references/hybrid-search.md`](plugins/neon-postgres/skills/neon-postgres/references/hybrid-search.md) |
-| 40 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/references/vector-search.md`](plugins/neon-postgres/skills/neon-postgres/references/vector-search.md) |
-| 41 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/SKILL.md`](plugins/neon-postgres/skills/neon-postgres/SKILL.md) |
-| 42 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/mutations.md`](plugins/neon-postgres/skills/neon-realtime/references/mutations.md) |
-| 43 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/queries.md`](plugins/neon-postgres/skills/neon-realtime/references/queries.md) |
-| 44 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/reactivity.md`](plugins/neon-postgres/skills/neon-realtime/references/reactivity.md) |
-| 45 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/ssr.md`](plugins/neon-postgres/skills/neon-realtime/references/ssr.md) |
-| 46 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/subscribing.md`](plugins/neon-postgres/skills/neon-realtime/references/subscribing.md) |
-| 47 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/SKILL.md`](plugins/neon-postgres/skills/neon-realtime/SKILL.md) |
-| 48 | ✓ | [`plugins/neon-postgres/skills/neon/references/function-triggers.md`](plugins/neon-postgres/skills/neon/references/function-triggers.md) |
-| 49 | ✓ | [`plugins/neon-postgres/skills/neon/SKILL.md`](plugins/neon-postgres/skills/neon/SKILL.md) |
-| 50 | ✓ | [`skills/neon-ai-gateway/SKILL.md`](skills/neon-ai-gateway/SKILL.md) |
-| 51 | ✓ | [`skills/neon-auth/references/managed-auth.md`](skills/neon-auth/references/managed-auth.md) |
-| 52 | ✓ | [`skills/neon-auth/references/oauth-server.md`](skills/neon-auth/references/oauth-server.md) |
-| 53 | ✓ | [`skills/neon-auth/references/self-managed.md`](skills/neon-auth/references/self-managed.md) |
-| 54 | ✓ | [`skills/neon-auth/SKILL.md`](skills/neon-auth/SKILL.md) |
-| 55 | ✓ | [`skills/neon-functions/references/agent-backend.md`](skills/neon-functions/references/agent-backend.md) |
-| 56 | ✓ | [`skills/neon-functions/references/ai-sdk.md`](skills/neon-functions/references/ai-sdk.md) |
-| 57 | ✓ | [`skills/neon-functions/references/environment-variables.md`](skills/neon-functions/references/environment-variables.md) |
-| 58 | ✓ | [`skills/neon-functions/references/function-triggers.md`](skills/neon-functions/references/function-triggers.md) |
-| 59 | ✓ | [`skills/neon-functions/references/mastra-studio.md`](skills/neon-functions/references/mastra-studio.md) |
-| 60 | ✓ | [`skills/neon-functions/references/mcp.md`](skills/neon-functions/references/mcp.md) |
-| 61 | ✓ | [`skills/neon-functions/references/native-binaries.md`](skills/neon-functions/references/native-binaries.md) |
-| 62 | ✓ | [`skills/neon-functions/references/neon-ts.md`](skills/neon-functions/references/neon-ts.md) |
-| 63 | ✓ | [`skills/neon-functions/references/postgres.md`](skills/neon-functions/references/postgres.md) |
-| 64 | ✓ | [`skills/neon-functions/references/production-hardening.md`](skills/neon-functions/references/production-hardening.md) |
-| 65 | ✓ | [`skills/neon-functions/references/runtime-limits.md`](skills/neon-functions/references/runtime-limits.md) |
-| 66 | ✓ | [`skills/neon-functions/references/sentry.md`](skills/neon-functions/references/sentry.md) |
-| 67 | ✓ | [`skills/neon-functions/references/sse.md`](skills/neon-functions/references/sse.md) |
-| 68 | ✓ | [`skills/neon-functions/references/websockets.md`](skills/neon-functions/references/websockets.md) |
-| 69 | ✓ | [`skills/neon-functions/SKILL.md`](skills/neon-functions/SKILL.md) |
-| 70 | ✓ | [`skills/neon-object-storage/SKILL.md`](skills/neon-object-storage/SKILL.md) |
-| 71 | ✓ | [`skills/neon-postgres/references/branching.md`](skills/neon-postgres/references/branching.md) |
-| 72 | ✓ | [`skills/neon-postgres/references/egress-optimization.md`](skills/neon-postgres/references/egress-optimization.md) |
-| 73 | ✓ | [`skills/neon-postgres/references/full-text-search.md`](skills/neon-postgres/references/full-text-search.md) |
-| 74 | ✓ | [`skills/neon-postgres/references/hybrid-search.md`](skills/neon-postgres/references/hybrid-search.md) |
-| 75 | ✓ | [`skills/neon-postgres/references/lakebase-search-drizzle.md`](skills/neon-postgres/references/lakebase-search-drizzle.md) |
-| 76 | ✓ | [`skills/neon-postgres/references/vector-search.md`](skills/neon-postgres/references/vector-search.md) |
-| 77 | ✓ | [`skills/neon-postgres/SKILL.md`](skills/neon-postgres/SKILL.md) |
-| 78 | ✓ | [`skills/neon-realtime/references/mutations.md`](skills/neon-realtime/references/mutations.md) |
-| 79 | ✓ | [`skills/neon-realtime/references/queries.md`](skills/neon-realtime/references/queries.md) |
-| 80 | ✓ | [`skills/neon-realtime/references/reactivity.md`](skills/neon-realtime/references/reactivity.md) |
-| 81 | ✓ | [`skills/neon-realtime/references/ssr.md`](skills/neon-realtime/references/ssr.md) |
-| 82 | ✓ | [`skills/neon-realtime/references/subscribing.md`](skills/neon-realtime/references/subscribing.md) |
-| 83 | ✓ | [`skills/neon-realtime/SKILL.md`](skills/neon-realtime/SKILL.md) |
-| 84 | ✓ | [`skills/neon/references/auth.md`](skills/neon/references/auth.md) |
-| 85 | ✓ | [`skills/neon/references/branch-first.md`](skills/neon/references/branch-first.md) |
-| 86 | ✓ | [`skills/neon/references/claimable-neon.md`](skills/neon/references/claimable-neon.md) |
-| 87 | ✓ | [`skills/neon/references/function-triggers.md`](skills/neon/references/function-triggers.md) |
-| 88 | ✓ | [`skills/neon/references/getting-started.md`](skills/neon/references/getting-started.md) |
-| 89 | ✓ | [`skills/neon/references/logs-loki.md`](skills/neon/references/logs-loki.md) |
-| 90 | ✓ | [`skills/neon/references/neon-ts.md`](skills/neon/references/neon-ts.md) |
-| 91 | ✓ | [`skills/neon/references/parse-env.md`](skills/neon/references/parse-env.md) |
-| 92 | ✓ | [`skills/neon/references/sdk.md`](skills/neon/references/sdk.md) |
-| 93 | ✓ | [`skills/neon/references/static-pages.md`](skills/neon/references/static-pages.md) |
-| 94 | ✓ | [`skills/neon/SKILL.md`](skills/neon/SKILL.md) |
-| 95 | ✓ | [`vendor/github.com/neondatabase/postgres-skills/skills/postgres-best-practices/SKILL.md`](vendor/github.com/neondatabase/postgres-skills/skills/postgres-best-practices/SKILL.md) |
-| 96 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 27 | ✓ | [`plugins/minimax/skills/neon-ai-gateway/SKILL.md`](plugins/minimax/skills/neon-ai-gateway/SKILL.md) |
+| 28 | ✓ | [`plugins/minimax/skills/neon-auth/references/oauth-server.md`](plugins/minimax/skills/neon-auth/references/oauth-server.md) |
+| 29 | ✓ | [`plugins/minimax/skills/neon-auth/SKILL.md`](plugins/minimax/skills/neon-auth/SKILL.md) |
+| 30 | ✓ | [`plugins/minimax/skills/neon-functions/references/ai-sdk.md`](plugins/minimax/skills/neon-functions/references/ai-sdk.md) |
+| 31 | ✓ | [`plugins/minimax/skills/neon-functions/references/function-triggers.md`](plugins/minimax/skills/neon-functions/references/function-triggers.md) |
+| 32 | ✓ | [`plugins/minimax/skills/neon-functions/references/mastra-studio.md`](plugins/minimax/skills/neon-functions/references/mastra-studio.md) |
+| 33 | ✓ | [`plugins/minimax/skills/neon-functions/references/mcp.md`](plugins/minimax/skills/neon-functions/references/mcp.md) |
+| 34 | ✓ | [`plugins/minimax/skills/neon-functions/references/production-hardening.md`](plugins/minimax/skills/neon-functions/references/production-hardening.md) |
+| 35 | ✓ | [`plugins/minimax/skills/neon-functions/references/sentry.md`](plugins/minimax/skills/neon-functions/references/sentry.md) |
+| 36 | ✓ | [`plugins/minimax/skills/neon-functions/SKILL.md`](plugins/minimax/skills/neon-functions/SKILL.md) |
+| 37 | ✓ | [`plugins/minimax/skills/neon-object-storage/SKILL.md`](plugins/minimax/skills/neon-object-storage/SKILL.md) |
+| 38 | ✓ | [`plugins/minimax/skills/neon-postgres/references/full-text-search.md`](plugins/minimax/skills/neon-postgres/references/full-text-search.md) |
+| 39 | ✓ | [`plugins/minimax/skills/neon-postgres/references/hybrid-search.md`](plugins/minimax/skills/neon-postgres/references/hybrid-search.md) |
+| 40 | ✓ | [`plugins/minimax/skills/neon-postgres/references/vector-search.md`](plugins/minimax/skills/neon-postgres/references/vector-search.md) |
+| 41 | ✓ | [`plugins/minimax/skills/neon-postgres/SKILL.md`](plugins/minimax/skills/neon-postgres/SKILL.md) |
+| 42 | ✓ | [`plugins/minimax/skills/neon-realtime/references/mutations.md`](plugins/minimax/skills/neon-realtime/references/mutations.md) |
+| 43 | ✓ | [`plugins/minimax/skills/neon-realtime/references/queries.md`](plugins/minimax/skills/neon-realtime/references/queries.md) |
+| 44 | ✓ | [`plugins/minimax/skills/neon-realtime/references/reactivity.md`](plugins/minimax/skills/neon-realtime/references/reactivity.md) |
+| 45 | ✓ | [`plugins/minimax/skills/neon-realtime/references/ssr.md`](plugins/minimax/skills/neon-realtime/references/ssr.md) |
+| 46 | ✓ | [`plugins/minimax/skills/neon-realtime/references/subscribing.md`](plugins/minimax/skills/neon-realtime/references/subscribing.md) |
+| 47 | ✓ | [`plugins/minimax/skills/neon-realtime/SKILL.md`](plugins/minimax/skills/neon-realtime/SKILL.md) |
+| 48 | ✓ | [`plugins/minimax/skills/neon/references/function-triggers.md`](plugins/minimax/skills/neon/references/function-triggers.md) |
+| 49 | ✓ | [`plugins/minimax/skills/neon/SKILL.md`](plugins/minimax/skills/neon/SKILL.md) |
+| 50 | ✓ | [`plugins/neon-postgres/skills/neon-ai-gateway/SKILL.md`](plugins/neon-postgres/skills/neon-ai-gateway/SKILL.md) |
+| 51 | ✓ | [`plugins/neon-postgres/skills/neon-auth/references/oauth-server.md`](plugins/neon-postgres/skills/neon-auth/references/oauth-server.md) |
+| 52 | ✓ | [`plugins/neon-postgres/skills/neon-auth/SKILL.md`](plugins/neon-postgres/skills/neon-auth/SKILL.md) |
+| 53 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/ai-sdk.md`](plugins/neon-postgres/skills/neon-functions/references/ai-sdk.md) |
+| 54 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/function-triggers.md`](plugins/neon-postgres/skills/neon-functions/references/function-triggers.md) |
+| 55 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/mastra-studio.md`](plugins/neon-postgres/skills/neon-functions/references/mastra-studio.md) |
+| 56 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/mcp.md`](plugins/neon-postgres/skills/neon-functions/references/mcp.md) |
+| 57 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/production-hardening.md`](plugins/neon-postgres/skills/neon-functions/references/production-hardening.md) |
+| 58 | ✓ | [`plugins/neon-postgres/skills/neon-functions/references/sentry.md`](plugins/neon-postgres/skills/neon-functions/references/sentry.md) |
+| 59 | ✓ | [`plugins/neon-postgres/skills/neon-functions/SKILL.md`](plugins/neon-postgres/skills/neon-functions/SKILL.md) |
+| 60 | ✓ | [`plugins/neon-postgres/skills/neon-object-storage/SKILL.md`](plugins/neon-postgres/skills/neon-object-storage/SKILL.md) |
+| 61 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/references/full-text-search.md`](plugins/neon-postgres/skills/neon-postgres/references/full-text-search.md) |
+| 62 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/references/hybrid-search.md`](plugins/neon-postgres/skills/neon-postgres/references/hybrid-search.md) |
+| 63 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/references/vector-search.md`](plugins/neon-postgres/skills/neon-postgres/references/vector-search.md) |
+| 64 | ✓ | [`plugins/neon-postgres/skills/neon-postgres/SKILL.md`](plugins/neon-postgres/skills/neon-postgres/SKILL.md) |
+| 65 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/mutations.md`](plugins/neon-postgres/skills/neon-realtime/references/mutations.md) |
+| 66 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/queries.md`](plugins/neon-postgres/skills/neon-realtime/references/queries.md) |
+| 67 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/reactivity.md`](plugins/neon-postgres/skills/neon-realtime/references/reactivity.md) |
+| 68 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/ssr.md`](plugins/neon-postgres/skills/neon-realtime/references/ssr.md) |
+| 69 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/references/subscribing.md`](plugins/neon-postgres/skills/neon-realtime/references/subscribing.md) |
+| 70 | ✓ | [`plugins/neon-postgres/skills/neon-realtime/SKILL.md`](plugins/neon-postgres/skills/neon-realtime/SKILL.md) |
+| 71 | ✓ | [`plugins/neon-postgres/skills/neon/references/function-triggers.md`](plugins/neon-postgres/skills/neon/references/function-triggers.md) |
+| 72 | ✓ | [`plugins/neon-postgres/skills/neon/SKILL.md`](plugins/neon-postgres/skills/neon/SKILL.md) |
+| 73 | ✓ | [`skills/neon-ai-gateway/SKILL.md`](skills/neon-ai-gateway/SKILL.md) |
+| 74 | ✓ | [`skills/neon-auth/references/managed-auth.md`](skills/neon-auth/references/managed-auth.md) |
+| 75 | ✓ | [`skills/neon-auth/references/oauth-server.md`](skills/neon-auth/references/oauth-server.md) |
+| 76 | ✓ | [`skills/neon-auth/references/self-managed.md`](skills/neon-auth/references/self-managed.md) |
+| 77 | ✓ | [`skills/neon-auth/SKILL.md`](skills/neon-auth/SKILL.md) |
+| 78 | ✓ | [`skills/neon-functions/references/agent-backend.md`](skills/neon-functions/references/agent-backend.md) |
+| 79 | ✓ | [`skills/neon-functions/references/ai-sdk.md`](skills/neon-functions/references/ai-sdk.md) |
+| 80 | ✓ | [`skills/neon-functions/references/environment-variables.md`](skills/neon-functions/references/environment-variables.md) |
+| 81 | ✓ | [`skills/neon-functions/references/function-triggers.md`](skills/neon-functions/references/function-triggers.md) |
+| 82 | ✓ | [`skills/neon-functions/references/mastra-studio.md`](skills/neon-functions/references/mastra-studio.md) |
+| 83 | ✓ | [`skills/neon-functions/references/mcp.md`](skills/neon-functions/references/mcp.md) |
+| 84 | ✓ | [`skills/neon-functions/references/native-binaries.md`](skills/neon-functions/references/native-binaries.md) |
+| 85 | ✓ | [`skills/neon-functions/references/neon-ts.md`](skills/neon-functions/references/neon-ts.md) |
+| 86 | ✓ | [`skills/neon-functions/references/postgres.md`](skills/neon-functions/references/postgres.md) |
+| 87 | ✓ | [`skills/neon-functions/references/production-hardening.md`](skills/neon-functions/references/production-hardening.md) |
+| 88 | ✓ | [`skills/neon-functions/references/runtime-limits.md`](skills/neon-functions/references/runtime-limits.md) |
+| 89 | ✓ | [`skills/neon-functions/references/sentry.md`](skills/neon-functions/references/sentry.md) |
+| 90 | ✓ | [`skills/neon-functions/references/sse.md`](skills/neon-functions/references/sse.md) |
+| 91 | ✓ | [`skills/neon-functions/references/websockets.md`](skills/neon-functions/references/websockets.md) |
+| 92 | ✓ | [`skills/neon-functions/SKILL.md`](skills/neon-functions/SKILL.md) |
+| 93 | ✓ | [`skills/neon-object-storage/SKILL.md`](skills/neon-object-storage/SKILL.md) |
+| 94 | ✓ | [`skills/neon-postgres/references/branching.md`](skills/neon-postgres/references/branching.md) |
+| 95 | ✓ | [`skills/neon-postgres/references/egress-optimization.md`](skills/neon-postgres/references/egress-optimization.md) |
+| 96 | ✓ | [`skills/neon-postgres/references/full-text-search.md`](skills/neon-postgres/references/full-text-search.md) |
+| 97 | ✓ | [`skills/neon-postgres/references/hybrid-search.md`](skills/neon-postgres/references/hybrid-search.md) |
+| 98 | ✓ | [`skills/neon-postgres/references/lakebase-search-drizzle.md`](skills/neon-postgres/references/lakebase-search-drizzle.md) |
+| 99 | ✓ | [`skills/neon-postgres/references/vector-search.md`](skills/neon-postgres/references/vector-search.md) |
+| 100 | ✓ | [`skills/neon-postgres/SKILL.md`](skills/neon-postgres/SKILL.md) |
+| 101 | ✓ | [`skills/neon-realtime/references/mutations.md`](skills/neon-realtime/references/mutations.md) |
+| 102 | ✓ | [`skills/neon-realtime/references/queries.md`](skills/neon-realtime/references/queries.md) |
+| 103 | ✓ | [`skills/neon-realtime/references/reactivity.md`](skills/neon-realtime/references/reactivity.md) |
+| 104 | ✓ | [`skills/neon-realtime/references/ssr.md`](skills/neon-realtime/references/ssr.md) |
+| 105 | ✓ | [`skills/neon-realtime/references/subscribing.md`](skills/neon-realtime/references/subscribing.md) |
+| 106 | ✓ | [`skills/neon-realtime/SKILL.md`](skills/neon-realtime/SKILL.md) |
+| 107 | ✓ | [`skills/neon/references/auth.md`](skills/neon/references/auth.md) |
+| 108 | ✓ | [`skills/neon/references/branch-first.md`](skills/neon/references/branch-first.md) |
+| 109 | ✓ | [`skills/neon/references/claimable-neon.md`](skills/neon/references/claimable-neon.md) |
+| 110 | ✓ | [`skills/neon/references/function-triggers.md`](skills/neon/references/function-triggers.md) |
+| 111 | ✓ | [`skills/neon/references/getting-started.md`](skills/neon/references/getting-started.md) |
+| 112 | ✓ | [`skills/neon/references/logs-loki.md`](skills/neon/references/logs-loki.md) |
+| 113 | ✓ | [`skills/neon/references/neon-ts.md`](skills/neon/references/neon-ts.md) |
+| 114 | ✓ | [`skills/neon/references/parse-env.md`](skills/neon/references/parse-env.md) |
+| 115 | ✓ | [`skills/neon/references/sdk.md`](skills/neon/references/sdk.md) |
+| 116 | ✓ | [`skills/neon/references/static-pages.md`](skills/neon/references/static-pages.md) |
+| 117 | ✓ | [`skills/neon/SKILL.md`](skills/neon/SKILL.md) |
+| 118 | ✓ | [`vendor/github.com/neondatabase/postgres-skills/skills/postgres-best-practices/SKILL.md`](vendor/github.com/neondatabase/postgres-skills/skills/postgres-best-practices/SKILL.md) |
+| 119 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

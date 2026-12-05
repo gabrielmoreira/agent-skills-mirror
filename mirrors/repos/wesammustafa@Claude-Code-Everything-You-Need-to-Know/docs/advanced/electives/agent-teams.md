@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Elective · about 20 minutes, plus run time · Needs: [Choose an orchestration pattern](../02-orchestration-patterns.md) · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course teaches this in [Choose how to split the work](../../../courses/real-world/docs/advanced/01-split-the-work.md). The page stays only because Claude Code Quest's tests are built from it.
+
 > [!NOTE]
 > "Agent teams are experimental and disabled by default." ([Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams))
 

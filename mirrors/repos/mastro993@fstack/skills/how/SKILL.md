@@ -7,7 +7,7 @@ compatibility: Hands "why is it like this" questions to the why skill. Uses a re
 
 # How
 
-Answer from the code as it is today with a **map**: a short explanation that gives a senior engineer new to the area a mental model good enough to start working there with confidence, each claim pointing at `file:line`. The question is either how something works, or where something belongs: where new code should live, which module owns a concern, whether a layer is the right one. This skill reads the code and leaves it as it is.
+Answer from the code as it is today with a **map**: a short explanation that gives a senior engineer new to the area a mental model good enough to start working there with confidence, each claim pointing at `file:line`. The question is either how something works, or where something belongs: where new code should live, which module owns a concern, whether a layer is the right one. This skill reads the code and leaves it as it is. When another skill calls this one, its rules win for scope and the reply.
 
 ## Steps
 

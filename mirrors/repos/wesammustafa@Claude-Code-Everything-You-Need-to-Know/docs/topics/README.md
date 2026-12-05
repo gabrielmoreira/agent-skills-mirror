@@ -1,8 +1,8 @@
 # Topics
 
-<sub>Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
-Each topic page lists its lessons in level order, its Electives, its reference page and the official docs. Topic pages link; they don't teach.
+Each topic page lists the course's lessons and labs that teach it, in level order, and the official docs. Topic pages link; they don't teach.
 
 - [Memory and context](memory-and-context.md): what Claude Code knows at the start of a session and what fills its context as you work.
 - [Permissions and safety](permissions-and-safety.md): what Claude Code may do without asking, and how to keep it away from what it shouldn't touch.

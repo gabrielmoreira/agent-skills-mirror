@@ -49,7 +49,9 @@ else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in 
   hold`, and `diff` shows the case as a mismatch where the original returned. To carry such
   strings, leave the parameter unhinted or make it `serde_json::Value` in `port.rs` and run
   `refresh`: the string arrives as `{"$utf16": [code units]}`, and returning that marker hands
-  Python back the same string.
+  Python back the same string. A string where a high surrogate code point comes right before a
+  low one (`chr(0xD800) + chr(0xDC00)`, not `"\U00010000"`) would read back from its units as
+  another string, so it arrives as `{"$codepoints": [...]}` instead, in recordings too.
 - **Letters**: `str.isalpha` takes letters only, where Rust's `char::is_alphanumeric` also takes
   digits and more. Match the original's rule by general category.
 - **numpy**: `record` cannot generate `np.ndarray` arguments. Record the app instead, or port the

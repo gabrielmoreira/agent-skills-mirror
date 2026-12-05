@@ -4,7 +4,7 @@
 # Side effects: none intended. It tells Claude to investigate and change no files; each tool call still follows your permission settings.
 # Requires: Claude Code. Platforms: any.
 # Remove: delete .claude/skills/five-whys/.
-# Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-06
+# Not yet tested in a session at this edition's version
 name: five-whys
 description: Finds the root cause of a bug, failure or recurring problem by asking "why" until the answer is a cause you can fix. Use when the user asks why something keeps happening, or wants the root cause rather than a quick fix.
 argument-hint: "[problem]"

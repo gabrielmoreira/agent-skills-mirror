@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The only path that writes to the pull request. Goes through the plan's items once:
 #   reject, clarify  reply on each thread, review, or comment source; leave it open
-#   accept           only once fixed_in is on the PR head: reply ({sha} filled in), resolve its threads
+#   accept           only once fixed_in is on the PR head: reply ({sha} filled in); resolve the threads a
+#                    bot opened, and leave a person's open: resolving is how they say they're satisfied
 #   needs-human      nothing
 # Safe to rerun: a thread already holding your reply gets no second one. A thread with comments from
 # others after the plan's checked_at is skipped: judge it again. Review bodies and conversation
@@ -68,11 +69,13 @@ while IFS= read -r item <&3; do
         gh api "repos/$repo/pulls/$pr/comments/$(jq -r .reply_to <<<"$open")/replies" \
           -f body="$body" --jq .html_url >/dev/null
         echo "$id: replied on $sid"
-        if [ "$verdict" = accept ]; then
+        if [ "$verdict" = accept ] && jq -e '.comments[0].bot' <<<"$open" >/dev/null; then
           resolve "$sid"
           echo "$id: resolved $sid"
+        elif [ "$verdict" = accept ]; then
+          echo "$id: left $sid open for its reviewer to resolve"
         fi
-      elif [ -n "$mine" ] && [ "$verdict" = accept ] && jq -e --arg since "$checked_at" '.since > $since' <<<"$mine" >/dev/null; then
+      elif [ -n "$mine" ] && [ "$verdict" = accept ] && jq -e --arg since "$checked_at" '.bot and .since > $since' <<<"$mine" >/dev/null; then
         resolve "$sid"
         echo "$id: $sid already had your reply; resolved it"
       elif [ -n "$mine" ]; then

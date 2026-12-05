@@ -2,6 +2,7 @@
 """Watch a GitHub pull request's CI and review activity through the gh CLI.
 
   pr_watch.py snapshot [PR]   Print the PR's current state and mark everything shown as seen.
+  pr_watch.py peek [PR]       Print the same state and mark nothing seen, so a running wait still reports it.
   pr_watch.py wait [PR]       Poll until something new needs attention, print it, and exit.
                               A newer wait on the same PR takes over from an older one.
 
@@ -240,6 +241,10 @@ def cmd_snapshot(pr_arg):
         print("\nNew since last look:\n" + "\n".join(events))
 
 
+def cmd_peek(pr_arg):
+    print(summary(fetch(pr_arg)))
+
+
 def cmd_wait(pr_arg, interval, timeout):
     deadline, failures = time.monotonic() + timeout, 0
     me, claimed = str(os.getpid()), False
@@ -279,7 +284,7 @@ def cmd_wait(pr_arg, interval, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["snapshot", "wait"])
+    parser.add_argument("command", choices=["snapshot", "peek", "wait"])
     parser.add_argument("pr", nargs="?", help="PR number, URL, or branch (default: current branch)")
     parser.add_argument("--interval", type=int, default=int(os.environ.get("PR_WATCH_INTERVAL", 15)),
                         help="seconds between polls (default 15)")
@@ -289,6 +294,9 @@ def main():
     try:
         if args.command == "snapshot":
             cmd_snapshot(pr_arg)
+            return 0
+        if args.command == "peek":
+            cmd_peek(pr_arg)
             return 0
         return cmd_wait(pr_arg, args.interval, args.timeout)
     except GhError as err:

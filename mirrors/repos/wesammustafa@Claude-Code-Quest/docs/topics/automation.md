@@ -1,14 +1,15 @@
 # Automation
 
-<sub>Topic · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
+<sub>Topic · Verified against Claude Code v2.1.311 (stable) on 2026-12-04</sub>
 
 Running Claude Code without a person at the keyboard: scripts, CI and schedules.
 
 ## Lessons
 
-- Advanced: [Script Claude Code with `claude -p`](../advanced/04-headless.md)
-- Advanced: [GitHub Actions](../advanced/05-github-actions.md)
-- Advanced Elective: [`/loop` and cloud scheduled tasks](../advanced/electives/goal-loop-routines.md)
+- Advanced: [Bound an unattended run](../../courses/real-world/docs/advanced/03-bound-an-unattended-run.md)
+- Advanced: [Recover from a partial failure](../../courses/real-world/docs/advanced/04-recover-from-a-partial-failure.md)
+- Advanced lab: [Script Claude Code with `claude -p`](../../courses/real-world/docs/advanced/lab-script-claude-code.md)
+- Advanced lab: [Claude review on a pull request](../../courses/real-world/docs/advanced/lab-release-review.md)
 
 ## Official docs
 

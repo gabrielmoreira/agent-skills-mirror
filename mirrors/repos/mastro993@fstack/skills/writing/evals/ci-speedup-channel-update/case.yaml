@@ -6,7 +6,7 @@ expected_outcome: |
   numbers in place of "significantly faster" and "way quicker", and names ci/pipeline.yaml and
   scripts/restore-cache.sh in place of "the config file" and "the cache script". The warning that
   `make cache-reset` deletes the out/ folder comes before the instruction to run it. The rewrite drops the
-  "not just faster, but also" line, the "The fix: caching." reveal, the stacked hedges, the extra em dashes and
+  "not just faster, but also" line, the "The fix: caching." reveal, the stacked hedges, the em dashes and
   the hype closer, and adds no facts that bench.txt and the draft don't give.
 context:
   scaffold_script: place-files.sh

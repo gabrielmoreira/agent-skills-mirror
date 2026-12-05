@@ -4,7 +4,7 @@
 # Side effects: none intended. It tells Claude to read files only and change none; it pre-approves no tools, so each tool call follows your permission settings.
 # Requires: Claude Code. Platforms: any.
 # Remove: delete this skill's folder, skills/onboard/, from the team-kit plugin, or turn the plugin off.
-# Tested in Claude Code v2.1.285 (stable) on macOS, 2026-10-09
+# Not yet tested in a session at this edition's version
 name: onboard
 description: Explains this repository's shared Claude Code setup to a new teammate, covering what is committed and shared, what stays personal, and what the team-kit plugin adds. Use when someone asks how the team's Claude Code setup works or what they get by cloning the repository.
 ---

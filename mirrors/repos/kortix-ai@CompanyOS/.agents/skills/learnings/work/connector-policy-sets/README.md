@@ -12,7 +12,7 @@ updated: 2026-10-24
 A connector profile (one `connectors:` entry in `kortix.yaml`) carries one set of
 tool rules (`policies:`). Two agents that need different rules on the same app
 and the same way of connecting therefore need two profiles, and every profile
-needs its own accounts and its own sign-in: Composio, Pipedream and MCP OAuth
+needs its own accounts and its own sign-in: Composio and MCP OAuth
 credentials are keyed by the account row, which belongs to one profile.
 
 Verified in code (branch `connectors-catalog`):

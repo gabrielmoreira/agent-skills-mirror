@@ -18,9 +18,9 @@
 
 ### Create a whiteboard
 ```text
-/open-artifact whiteboard a sprint retro board with What Went Well, Friction, and Action Items
-/open-artifact whiteboard an architecture diagram of our event-driven payment pipeline
-/open-artifact whiteboard a mind map of Q4 growth experiments
+/open-artifacts whiteboard a sprint retro board with What Went Well, Friction, and Action Items
+/open-artifacts whiteboard an architecture diagram of our event-driven payment pipeline
+/open-artifacts whiteboard a mind map of Q4 growth experiments
 ```
 
 Or start with no agent: on the home page, click **New artifact**, pick **Whiteboard**, and name it. A blank board opens in its editor and you add notes yourself (right-click the board, **Add a note here**). A board made empty some other way opens on its empty state; its **Start blank** opens the same editor. What you **Send to agent** waits until a session takes the board.
@@ -36,7 +36,7 @@ Or start with no agent: on the home page, click **New artifact**, pick **Whitebo
 
 ## How to use (for agents)
 
-- **Type ID**: `whiteboard` (`type_url: "open-artifact://type/whiteboard"`)
+- **Type ID**: `whiteboard` (`type_url: "open-artifacts://type/whiteboard"`)
 - **Storage model**: Live JSON document store under `<root>/db/`:
   - `db/board/meta.json` — board title and element stacking order.
   - `db/elements/<id>.json` — one JSON document per board element (sticky, shape, section, text, arrow, ink, image, table, sticker, timer, link card, embed).
@@ -45,12 +45,12 @@ Or start with no agent: on the home page, click **New artifact**, pick **Whitebo
 
 | Task | Under daemon (MCP tools) | Standalone CLI (`artifact-types/whiteboard/scripts/cli.mjs`) |
 | --- | --- | --- |
-| Create | `Artifact {action: "publish", type_url: "open-artifact://type/whiteboard", title, open: "after_first_write"}` | `open-artifact open <root> --type whiteboard --title "<title>" --json` |
-| Read board | `ArtifactData {action: "list", url, collection: "elements"}` / `get` `board/meta` | `open-artifact read-db <root> [elements \| board/meta]` |
-| Write / batch | `ArtifactData {action: "batch", url, writes: [...]}` (`set`/`update`/`delete`; a `set` over an existing document, and a `delete`, take `if_match`) | `open-artifact write-db <root> '<writes>'` (supports `{"$file":"..."}`) |
-| Upload images | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` (returns the `/_blob/<id>` url for an image's `src`) | `open-artifact upload <root> <file>...` |
-| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| Inspect view/selection | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| Create | `Artifact {action: "publish", type_url: "open-artifacts://type/whiteboard", title, open: "after_first_write"}` | `open-artifacts open <root> --type whiteboard --title "<title>" --json` |
+| Read board | `ArtifactData {action: "list", url, collection: "elements"}` / `get` `board/meta` | `open-artifacts read-db <root> [elements \| board/meta]` |
+| Write / batch | `ArtifactData {action: "batch", url, writes: [...]}` (`set`/`update`/`delete`; a `set` over an existing document, and a `delete`, take `if_match`) | `open-artifacts write-db <root> '<writes>'` (supports `{"$file":"..."}`) |
+| Upload images | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` (returns the `/_blob/<id>` url for an image's `src`) | `open-artifacts upload <root> <file>...` |
+| Validate | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| Inspect view/selection | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Key rules for agents
 1. Match the spatial form to the idea (loop for cycles, lanes for handoffs, tree for breakdowns, matrix for comparisons)—avoid generic grids of identical boxes.

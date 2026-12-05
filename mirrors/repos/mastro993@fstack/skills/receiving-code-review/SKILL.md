@@ -91,7 +91,7 @@ Done when the plan validates.
 
 1. Post the reject and clarify replies: `scripts/post_replies.sh resolution-plan.json`. It holds accepted items back until their fix is published and never posts on needs-human items.
 2. Hand the plan to a fresh subagent with this brief, naming the fixing skill the user named in place of the implement skill; without subagents, follow the implement skill yourself under the brief's rules, working from the plan alone:
-   > Follow the implement skill to fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order share one fix commit, which its red test commit may precede. These rules win over the skill's. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Skip the skill's review step: each fix is checked against its brief after you report, and the PR's reviewers check it too. Commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch>. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
+   > Follow the implement skill to fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order share one fix commit, which its red test commit may precede. These rules win over the skill's. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Skip the skill's review step: each fix is checked against its brief after you report, and the PR's reviewers check it too. Commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch> on top of its history: others share the branch. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
 3. The fixer doesn't judge. A brief it can't meet comes back to you, and you decide that item again.
 
 Done when each ordered accept item has a pushed commit or a reason.
@@ -101,13 +101,13 @@ Done when each ordered accept item has a pushed commit or a reason.
 A reply that promises an unpublished fix misleads the reviewer, so only a fix on the PR's head gets a "fixed" reply.
 
 1. For each accept item, find its fix: the fixer's report, or `git log <head_sha>..origin/<branch>` and each commit's diff. Check that it changed what the brief said and that the brief's check passes. Set the item's `fixed_in` to the full SHA; if the change differs from the brief, rewrite its reply_draft to say what really changed. Run `scripts/validate_plan.sh` again.
-2. Run `scripts/post_replies.sh resolution-plan.json`. It posts each reply once with `{sha}` filled in, resolves an accept item's threads only when `fixed_in` is on the PR head, leaves reject and clarify threads open and needs-human threads alone, and skips threads with comments newer than `checked_at`: those need a fresh report run.
+2. Run `scripts/post_replies.sh resolution-plan.json`. It posts each reply once with `{sha}` filled in. Once an accept item's `fixed_in` is on the PR head, it resolves the item's threads a bot opened (a bot never resolves its own) and leaves a person's thread open for them to resolve, since resolving is how they say they're satisfied. It leaves reject and clarify threads open and needs-human threads alone, and skips threads with comments newer than `checked_at`: those need a fresh report run.
 
 Resume runs only this step and judges nothing again: the plan's verdicts stand.
 
 **Bot polling** (pipeline, only when the user asks to wait for the bots): after the push, rerun `scripts/fetch_threads.sh` every few minutes until no new bot comment has arrived for ten minutes, then take what's new through steps 1–5 as a new round. Stop after two rounds and report what's still being raised.
 
-Done when every published accept item's threads are answered and resolved, every reject and clarify thread is answered, and the rest is listed as pending.
+Done when every published accept item's threads are answered and the bot-opened ones resolved, every reject and clarify thread is answered, and the rest is listed as pending.
 
 ## Reply
 
@@ -128,4 +128,4 @@ The report file holds the detail, so the reply carries only what the user acts o
 1. A cart with only empty lines is still charged shipping: `shippingFor` skips empty lines, with a test.
 2. `parseQuantity` accepts "-1": it rejects negatives, with a test.
 
-**Replies:** 4 posted and left open (reject and clarify); 2 threads resolved with "Fixed in 3f2a9c1"; 1 drafted, waiting for its fix; none on the needs-human thread, which is yours to answer.
+**Replies:** 4 posted and left open (reject and clarify); 2 answered with "Fixed in 3f2a9c1" (the bot's thread resolved, the reviewer's left for them to resolve); 1 drafted, waiting for its fix; none on the needs-human thread, which is yours to answer.

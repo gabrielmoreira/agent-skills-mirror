@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 21 file(s) materialized.
+Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 21
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 21 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,23 +65,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`.cursor/rules/autoclip.mdc`](.cursor/rules/autoclip.mdc) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 5 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md`](docs/artifacts/game-ads/run-20260921/runner-variants/AGENTS.md) |
-| 6 | ✓ | [`docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md`](docs/artifacts/game-ads/run-20260921/runner-variants/CLAUDE.md) |
-| 7 | ✓ | [`docs/MULTI_AGENT_GUARDRAILS.md`](docs/MULTI_AGENT_GUARDRAILS.md) |
-| 8 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
-| 9 | ✓ | [`docs/RELEASE_1_5_1.md`](docs/RELEASE_1_5_1.md) |
-| 10 | ✓ | [`docs/RELEASE_1_5_2.md`](docs/RELEASE_1_5_2.md) |
-| 11 | ✓ | [`docs/RELEASE_1_5_3.md`](docs/RELEASE_1_5_3.md) |
-| 12 | ✓ | [`docs/SUCCESS_RATE_CONTRACT.md`](docs/SUCCESS_RATE_CONTRACT.md) |
-| 13 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
-| 14 | ✓ | [`skills/autoclip/references/recipes.md`](skills/autoclip/references/recipes.md) |
-| 15 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
-| 16 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
-| 17 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
-| 18 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
-| 19 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
-| 20 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
-| 21 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
+| 5 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
+| 6 | ✓ | [`docs/SUCCESS_RATE_CONTRACT.md`](docs/SUCCESS_RATE_CONTRACT.md) |
+| 7 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
+| 8 | ✓ | [`skills/autoclip/references/recipes.md`](skills/autoclip/references/recipes.md) |
+| 9 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
+| 10 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
+| 11 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
+| 12 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
+| 13 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| 14 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
+| 15 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
 
 ---
 

@@ -99,8 +99,8 @@ with a comment stating the arithmetic.
 | In-flow panel, row, card | none: `border border-border` | |
 | Raised segmented chip, slider thumb, glass panel | `shadow-xs` | `--shadow-xs` |
 | Sticky bar | `shadow-sm` | `--shadow-sm` |
-| Dropdown, select, popover, hover card | `shadow-md` + `border` | `--shadow-md` |
-| Modal, sheet, toast | `shadow-lg` + `border` | `--shadow-lg` |
+| Dropdown, select, popover, hover card, command popover | `shadow-xs` + `border`, drawn by the primitive (`menu-recipe.ts`). Never write it | `--shadow-xs` |
+| Modal, sheet | `shadow-md`, drawn by the primitive. Never write it | `--shadow-md` |
 | Command palette, floating window | `shadow-xl` | `--shadow-xl` |
 
 Never `dark:shadow-*`, never `shadow-[…]` when a step fits.

@@ -79,10 +79,10 @@ Mirror of `brycewang-stanford/Awesome-Agent-Skills-for-Empirical-Research` — 2
 - `README-ja.md`
 - `README-ko.md`
 - `docs/TRUST.md`
+- `docs/SKILL_AUDIT.md`
 - `INSTALL.md`
 - `README-zh-CN.md`
 - `docs/INSTALL.md`
-- `docs/SKILL_AUDIT.md`
 - `docs/CHOOSING_A_SKILL.md`
 - `docs/GETTING_STARTED.md`
 - `docs/GOLDEN_WORKFLOWS.md`

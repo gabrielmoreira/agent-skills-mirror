@@ -102,7 +102,7 @@
         "ramp": "hairline",
         "utility": "border-border",
         "mobile": true,
-        "use": "The border token. Two borders read it: border-border (global, every element by default) is this value mixed 17.5% toward --background at 0.8px; border-strong is this value at 1px, for emphasis (a selectable row, a linked card; never the chat composer). Both are defined in packages/ui/src/styles/theme.css."
+        "use": "The border token. One border reads it: border-border (global, every element by default), this value mixed 17.5% toward --background at 0.8px. There is no emphasis border. Defined in packages/ui/src/styles/theme.css."
       },
       "input": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-input", "mobile": true, "use": "Legacy. Add no new use: fields use bg-popover." },
       "ring": {

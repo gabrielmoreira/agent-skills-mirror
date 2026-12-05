@@ -153,10 +153,11 @@ test -f playwright.config.ts || test -f playwright.config.js
 npx --no-install playwright --version
 ```
 
-If there is no Playwright install, bootstrap one and let the user pick the defaults:
+If there is no Playwright install, add the test runner at the version ARTEX ships (its Chromium is already installed in the image), then write a minimal `playwright.config.ts` with `testDir: './tests'`:
 
 ```bash
-npm init playwright@latest
+npm init -y
+npm install --save-dev --save-exact @playwright/test@1.65.1
 ```
 
 ### 1.2 Prerequisite: seed test

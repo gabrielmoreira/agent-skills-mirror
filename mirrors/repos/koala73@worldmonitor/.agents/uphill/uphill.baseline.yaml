@@ -1,0 +1,64 @@
+# Each measurement's `baseline`, the size, count, or check `uphill --update` accepted, and its
+# `target`. Edit a target here, and each run reports what changed since the baseline.
+
+footprint:
+  initial-js: { baseline: 155069B, target: 140kB }
+  initial-js-gzip: { baseline: 55628B, target: 45kB }
+  app-js: { baseline: 1449049B, target: 530kB }
+  app-js-gzip: { baseline: 423413B, target: 160kB }
+  initial-chunk:
+    agent-ref: { baseline: 1729B }
+    dashboard-tab-sync: { baseline: 260B }
+    debugbear-rum: { baseline: 4720B }
+    dom-fallbacks: { baseline: 2987B }
+    dom-utils: { baseline: 3046B }
+    font-settings: { baseline: 574B }
+    globe-marker-probe: { baseline: 541B }
+    landing-utm: { baseline: 5164B }
+    main: { baseline: 102382B }
+    safe-storage: { baseline: 1275B }
+    sensitive-url-params: { baseline: 3401B }
+    sentry-defer: { baseline: 9034B }
+    sentry-plan-tags: { baseline: 452B }
+    theme-colors: { baseline: 17888B }
+    theme-manager: { baseline: 1616B }
+  pro-js: { baseline: 2115348B }
+  embed-js: { baseline: 2974B }
+
+field:
+  lcp: { target: 1s }
+  inp: { target: 100ms }
+  cls: { target: 0.01 }
+  ttfb: { target: 200ms }
+
+synthetic:
+  lcp:
+    "*": { target: 2.5s }
+    desktop:
+      "/ us-east": { target: 1.2s }
+      "/blog/glossary/hotspot/ us-east": { target: 1.2s }
+      "/chokepoints/ us-east": { target: 1.2s }
+      "/chokepoints/strait-of-hormuz/ us-east": { target: 1.2s }
+      "/countries/ us-east": { target: 1.2s }
+      "/countries/uk/ us-east": { target: 1.2s }
+      "/dashboard france": { target: 1.2s }
+      "/dashboard uk": { target: 1.2s }
+      "/dashboard us-east": { target: 1.2s }
+      "/pro us-east": { target: 1.2s }
+      "/reference/changelog/page/8/ us-east": { target: 1.2s }
+  tbt:
+    "*": { target: 200ms }
+    desktop:
+      "/ us-east": { target: 100ms }
+      "/blog/glossary/hotspot/ us-east": { target: 100ms }
+      "/chokepoints/ us-east": { target: 100ms }
+      "/chokepoints/strait-of-hormuz/ us-east": { target: 100ms }
+      "/countries/ us-east": { target: 100ms }
+      "/countries/uk/ us-east": { target: 100ms }
+      "/dashboard france": { target: 100ms }
+      "/dashboard uk": { target: 100ms }
+      "/dashboard us-east": { target: 100ms }
+      "/pro us-east": { target: 100ms }
+      "/reference/changelog/page/8/ us-east": { target: 100ms }
+  cls: { target: 0.01 }
+  script-bytes: { target: 700kB }

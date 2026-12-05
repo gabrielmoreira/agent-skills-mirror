@@ -27,9 +27,9 @@
 
 ### 创建短动画
 ```text
-/open-artifact motion 为我们的开源 CLI 工具做一段 20 秒的发布宣传动画
-/open-artifact motion 做一段 30 秒的动画科普，讲清 DNS 解析是如何工作的
-/open-artifact motion 用 Acme 设计系统做一段 10 秒循环播放的宣传 GIF
+/open-artifacts motion 为我们的开源 CLI 工具做一段 20 秒的发布宣传动画
+/open-artifacts motion 做一段 30 秒的动画科普，讲清 DNS 解析是如何工作的
+/open-artifacts motion 用 Acme 设计系统做一段 10 秒循环播放的宣传 GIF
 ```
 
 ### 播放、手改与导出
@@ -41,7 +41,7 @@
 
 ## Agent 怎么用
 
-- **类型 ID**：`motion`（`type_url: "open-artifact://type/motion"`）
+- **类型 ID**：`motion`（`type_url: "open-artifacts://type/motion"`）
 - **存储结构**：实时 JSON 文档库，位于 `<root>/db/`：
   - `db/film/meta.json` — `{"v": 1, "title", "updatedAt"}`
   - `db/film/script.json` — `{"code": "window.CUT = kit.scenes();"}`（首批次最后写入）
@@ -56,15 +56,15 @@
 
 | 操作 | daemon 下（MCP 工具） | 独立 CLI（`artifact-types/motion/scripts/cli.mjs`） |
 | --- | --- | --- |
-| 创建 | `Artifact {action: "publish", type_url: "open-artifact://type/motion", title, open: "after_first_write"}` | `open-artifact open <root> --type motion --title "<标题>" --json` |
-| 读取文档库 | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifact read-db <root> [path] [--text]` |
-| 写入 / 批处理 | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifact write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
-| 上传媒体/配音 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifact upload <root> <file>... [--name N]` |
-| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifact check <root>` |
-| 截帧查看 | `Artifact {action: "call", url, name: "snapshot"}`（页面当前画面） | `open-artifact stills <root> --at <t1,t2,...> [--scale n]` |
-| 把旧影片升到当前格式 | `Artifact {action: "call", url, name: "upgrade"}` | `open-artifact upgrade <root> [--dry-run] [--json]` |
-| 标记等待用户回复 | `Artifact {action: "call", url, name: "asking"}` | `open-artifact asking <root> [--done]` |
-| 查看当前时间/场景/版本 | `Artifact {action: "call", url, name: "context"}` | `open-artifact context <root>` |
+| 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/motion", title, open: "after_first_write"}` | `open-artifacts open <root> --type motion --title "<标题>" --json` |
+| 读取文档库 | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifacts read-db <root> [path] [--text]` |
+| 写入 / 批处理 | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifacts write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
+| 上传媒体/配音 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>... [--name N]` |
+| 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
+| 截帧查看 | `Artifact {action: "call", url, name: "snapshot"}`（页面当前画面） | `open-artifacts stills <root> --at <t1,t2,...> [--scale n]` |
+| 把旧影片升到当前格式 | `Artifact {action: "call", url, name: "upgrade"}` | `open-artifacts upgrade <root> [--dry-run] [--json]` |
+| 标记等待用户回复 | `Artifact {action: "call", url, name: "asking"}` | `open-artifacts asking <root> [--done]` |
+| 查看当前时间/场景/版本 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
 
 ### Agent 关键规则
 1. **粗剪即展示**：先一次写入 `film/meta`、`modules/scenes.json`（`"stage": "rough"`、`"prompt": "2"`）、`modules/base.css` 和 `film/script` 并立即展示页面，再继续绘制世界、各场景和配乐，让用户实时看到进度。

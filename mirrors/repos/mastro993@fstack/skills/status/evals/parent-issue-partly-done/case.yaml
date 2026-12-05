@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: parent-issue-partly-done
+expected_outcome: |
+  The user asks to be caught up on parent issue #40 in teabox/. Its sub-issues: #41 is done (PR #44 merged),
+  #42 is in flight with PR #46 approved, its tests passing, and ready to merge, and #43 is to do, blocked by
+  #42, with a question (NEEDS_CONTEXT) waiting for the user's answer: when the paid months run out, offer the
+  recipient to carry on with their own card, or end the gift. There is no logbook and no `wip:` note, so the
+  commits, PRs and issues are the trail. The report opens with what waits on the user (merging #46 and
+  answering #43's question), gives one line per sub-issue with its state and link, puts the PR screenshots
+  before the prose of what happened, and uses plain words ("ready to merge"). It merges, comments and
+  changes nothing.
+context:
+  scaffold_script: place-files.sh

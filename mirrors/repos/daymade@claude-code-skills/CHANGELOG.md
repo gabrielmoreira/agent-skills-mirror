@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **lark-cli-router** (`lark-cli-router` v1.0.16 → v1.0.17). Check current Minute edit access, document the same-account native request when the CLI app lacks the scope, and verify effective access after submission.
+- **feishu-doc-scraper** (`feishu-doc-scraper` v1.14.1 → v1.14.2). Document same-profile `2091005` recovery via `minutes +detail --transcript` in an isolated staging directory (`>=180s` timeout for 3h+ meetings), `lark-cli 1.0.96+` `--node-token` and flat `.data.obj_token` parsing, and revision-safe paginated `/blocks` capture for visual editing markup.
+- **tunnel-doctor** (`tunnel-doctor` v1.18.6 → v1.18.7). Distinguish runner management SSH from the checkout consumer's route and verify recovery through the failed step.
+- **transcript-fixer** (`daymade-audio` v1.65.22 → v1.65.23). Verify action-changing uncertainties against the same source occurrence before handoff, re-anchor pending siblings after same-line edits, and recover missing cold-review results.
+- **prior-work-retrieval** (`daymade-claude-code` v5.3.39 → v5.3.40). Record verified manual source use when the index has no candidate and validate the receipt before dependent work.
+
+- **claude-switch-models-setup** (`daymade-claude-code` v5.3.38 → v5.3.39). Route pinned launcher upgrades to the pin-update procedure and bind candidate previews to the deployed source repositories.
+
+- **claude-switch-models-setup** (`daymade-claude-code` v5.3.37 → v5.3.38). Preview source synchronization with the candidate helper before switching the active pin, then verify that the normal profile launcher reaches Claude Code.
+
+- **transcript-fixer** (`daymade-audio` v1.65.21 → v1.65.22). Correct the over-strong finalize claims that the promote guard reliably preserves manual edits: the guard is an mtime comparison, not a content check, and the confirming Stage 1 rerun now requires the snapshot/readback protocol from the native sequence step 9.
+
+- **transcript-fixer** (`daymade-audio` v1.65.20 → v1.65.21). Warn that rerunning plain Stage 1 after manual/native edits with an old sidecar present can auto-promote the stale intermediate over the canonical and silently revert those edits; require a snapshot plus unchanged-input/SHA-matched readback for the finalization verification rerun.
+
+- **claude-switch-models-setup** (`daymade-claude-code` v5.3.36 → v5.3.37). Isolate foreign or worktree symlink and real-path refusals per Skill in `sync-local-skill-sources.py` so healthy Skills still sync and verify across roots. Report every refused path and exit nonzero when any path is refused.
+- **skill-governance**, **skill-creator** (`daymade-skill` v1.84.21 → v1.84.22). Document how to triage source-sync refusals, describe optional private companions by capability, and validate Skills and marketplace manifests in sparse worktrees.
+- **ghostty-use** (v1.20.2 → v1.20.3). Restore selected sessions and recorded shell tabs into a new window, batch Ghostty layout reads, and use indexed Antigravity presence handles to recover console session IDs. Document how to choose the recovery archive after a crash or reboot.
 - **skill-creator** (`daymade-skill` v1.84.20 → v1.84.21). Add an optional local-adapter pointer for explicitly authorized recurring stratified backtests and dual-blind release-gate loops while keeping built-in paired evaluation as the default fallback.
 - **skill-evolver** (`skill-evolver` v1.0.4 → v1.0.5). Align verification routing with the same optional local release-gate trainer adapter pointer without adding a default requirement.
 - **audio-router** (`daymade-audio` v1.65.20). Screen a source-bound Mandarin take for rushed openings before a phrase has been identified.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langgenius/dify` — 26 default patterns, 4 followed patterns, 44 file(s) materialized.
+Mirror of `langgenius/dify` — 26 default patterns, 4 followed patterns, 45 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langgenius/dify` — 26 default patterns, 4 followed patterns, 44 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 44 |
+| Files         | 45 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -85,27 +85,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`e2e/AGENTS.md`](e2e/AGENTS.md) |
 | 22 | ✓ | [`e2e/features/agent-v2/AGENTS.md`](e2e/features/agent-v2/AGENTS.md) |
 | 23 | ✓ | [`e2e/fixtures/test-materials/e2e-summary-skill/SKILL.md`](e2e/fixtures/test-materials/e2e-summary-skill/SKILL.md) |
-| 24 | ✓ | [`packages/dify-ui/AGENTS.md`](packages/dify-ui/AGENTS.md) |
-| 25 | ✓ | [`skills/difyctl/references/build-workflow.md`](skills/difyctl/references/build-workflow.md) |
-| 26 | ✓ | [`skills/difyctl/references/build-workflow/build.md`](skills/difyctl/references/build-workflow/build.md) |
-| 27 | ✓ | [`skills/difyctl/references/build-workflow/change.md`](skills/difyctl/references/build-workflow/change.md) |
-| 28 | ✓ | [`skills/difyctl/references/build-workflow/dsl.md`](skills/difyctl/references/build-workflow/dsl.md) |
-| 29 | ✓ | [`skills/difyctl/references/build-workflow/handover.md`](skills/difyctl/references/build-workflow/handover.md) |
-| 30 | ✓ | [`skills/difyctl/references/build-workflow/plan.md`](skills/difyctl/references/build-workflow/plan.md) |
-| 31 | ✓ | [`skills/difyctl/references/build-workflow/spec.md`](skills/difyctl/references/build-workflow/spec.md) |
-| 32 | ✓ | [`skills/difyctl/references/mcp.md`](skills/difyctl/references/mcp.md) |
-| 33 | ✓ | [`skills/difyctl/references/operations.md`](skills/difyctl/references/operations.md) |
-| 34 | ✓ | [`skills/difyctl/references/plugins.md`](skills/difyctl/references/plugins.md) |
-| 35 | ✓ | [`skills/difyctl/references/setup.md`](skills/difyctl/references/setup.md) |
-| 36 | ✓ | [`skills/difyctl/references/workspace-skills.md`](skills/difyctl/references/workspace-skills.md) |
-| 37 | ✓ | [`skills/difyctl/SKILL.md`](skills/difyctl/SKILL.md) |
-| 38 | ✓ | [`skills/README.md`](skills/README.md) |
-| 39 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 40 | ✓ | [`web/features/agent-v2/AGENTS.md`](web/features/agent-v2/AGENTS.md) |
-| 41 | → | [`docs/BACKEND_ARCHITECTURE.md`](docs/BACKEND_ARCHITECTURE.md) |
-| 42 | → | [`docs/BACKEND_DATABASE_SCHEMA.md`](docs/BACKEND_DATABASE_SCHEMA.md) |
-| 43 | → | [`docs/BACKEND_REPOSITORIES.md`](docs/BACKEND_REPOSITORIES.md) |
-| 44 | → | [`docs/BACKEND_SQLALCHEMY.md`](docs/BACKEND_SQLALCHEMY.md) |
+| 24 | ✓ | [`packages/dify-ui-docs/AGENTS.md`](packages/dify-ui-docs/AGENTS.md) |
+| 25 | ✓ | [`packages/dify-ui/AGENTS.md`](packages/dify-ui/AGENTS.md) |
+| 26 | ✓ | [`skills/difyctl/references/build-workflow.md`](skills/difyctl/references/build-workflow.md) |
+| 27 | ✓ | [`skills/difyctl/references/build-workflow/build.md`](skills/difyctl/references/build-workflow/build.md) |
+| 28 | ✓ | [`skills/difyctl/references/build-workflow/change.md`](skills/difyctl/references/build-workflow/change.md) |
+| 29 | ✓ | [`skills/difyctl/references/build-workflow/dsl.md`](skills/difyctl/references/build-workflow/dsl.md) |
+| 30 | ✓ | [`skills/difyctl/references/build-workflow/handover.md`](skills/difyctl/references/build-workflow/handover.md) |
+| 31 | ✓ | [`skills/difyctl/references/build-workflow/plan.md`](skills/difyctl/references/build-workflow/plan.md) |
+| 32 | ✓ | [`skills/difyctl/references/build-workflow/spec.md`](skills/difyctl/references/build-workflow/spec.md) |
+| 33 | ✓ | [`skills/difyctl/references/mcp.md`](skills/difyctl/references/mcp.md) |
+| 34 | ✓ | [`skills/difyctl/references/operations.md`](skills/difyctl/references/operations.md) |
+| 35 | ✓ | [`skills/difyctl/references/plugins.md`](skills/difyctl/references/plugins.md) |
+| 36 | ✓ | [`skills/difyctl/references/setup.md`](skills/difyctl/references/setup.md) |
+| 37 | ✓ | [`skills/difyctl/references/workspace-skills.md`](skills/difyctl/references/workspace-skills.md) |
+| 38 | ✓ | [`skills/difyctl/SKILL.md`](skills/difyctl/SKILL.md) |
+| 39 | ✓ | [`skills/README.md`](skills/README.md) |
+| 40 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 41 | ✓ | [`web/features/agent-v2/AGENTS.md`](web/features/agent-v2/AGENTS.md) |
+| 42 | → | [`docs/BACKEND_ARCHITECTURE.md`](docs/BACKEND_ARCHITECTURE.md) |
+| 43 | → | [`docs/BACKEND_DATABASE_SCHEMA.md`](docs/BACKEND_DATABASE_SCHEMA.md) |
+| 44 | → | [`docs/BACKEND_REPOSITORIES.md`](docs/BACKEND_REPOSITORIES.md) |
+| 45 | → | [`docs/BACKEND_SQLALCHEMY.md`](docs/BACKEND_SQLALCHEMY.md) |
 
 ---
 

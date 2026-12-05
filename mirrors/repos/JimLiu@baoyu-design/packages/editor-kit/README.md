@@ -1,8 +1,8 @@
-# @open-artifact/editor-kit
+# @openartifactsai/editor-kit
 
 What the artifact editors (`design-editor`, `slides-editor`,
 `whiteboard-editor`, `design-system-editor`) share beyond the UI primitives of
-`@open-artifact/ui`. It is private and is not built on its own: each editor's
+`@openartifactsai/ui`. It is private and is not built on its own: each editor's
 Vite build compiles the sources it imports.
 
 The kit holds behavior and views. Each editor keeps its document model and
@@ -13,11 +13,11 @@ callbacks the kit calls. The kit never imports an editor.
 
 | Import | What | Rules |
 |---|---|---|
-| `@open-artifact/editor-kit` | Pure modules: stores, controllers, helpers (`src/index.ts`) | `.ts` only. No React views, no `@open-artifact/ui`, lucide or Base UI. Loads in `node --test`. |
-| `@open-artifact/editor-kit/react` | The shared views (`src/react.ts`) | May import `@open-artifact/ui`, React, lucide. |
-| `@open-artifact/editor-kit/video-shrink` | Shrinking videos over the 20 MB limit before they are stored (`src/video-shrink/`): the plan for each try, the queue (`queueShrink`, `cancelShrink`, `useVideoShrink`), the messages, and the worker it starts (mediabunny) | `.ts` only. Kept out of the pure entry so editors without videos do not bundle the worker. |
-| `@open-artifact/editor-kit/video-shrink/notice` | `VideoShrinkNotice`: the toast that shows the queue's progress and Cancel | Mount it once in an editor that queues shrinks. |
-| `@open-artifact/editor-kit/styles.css` | `@source "./"`, so Tailwind scans the kit for class names | Import it after the UI kit's sheet. |
+| `@openartifactsai/editor-kit` | Pure modules: stores, controllers, helpers (`src/index.ts`) | `.ts` only. No React views, no `@openartifactsai/ui`, lucide or Base UI. Loads in `node --test`. |
+| `@openartifactsai/editor-kit/react` | The shared views (`src/react.ts`) | May import `@openartifactsai/ui`, React, lucide. |
+| `@openartifactsai/editor-kit/video-shrink` | Shrinking videos over the 20 MB limit before they are stored (`src/video-shrink/`): the plan for each try, the queue (`queueShrink`, `cancelShrink`, `useVideoShrink`), the messages, and the worker it starts (mediabunny) | `.ts` only. Kept out of the pure entry so editors without videos do not bundle the worker. |
+| `@openartifactsai/editor-kit/video-shrink/notice` | `VideoShrinkNotice`: the toast that shows the queue's progress and Cancel | Mount it once in an editor that queues shrinks. |
+| `@openartifactsai/editor-kit/styles.css` | `@source "./"`, so Tailwind scans the kit for class names | Import it after the UI kit's sheet. |
 
 `test/isolation.test.ts` enforces these rules: it checks every import in
 `src/`, keeps the pure modules free of views, and loads the pure entry in
@@ -55,16 +55,16 @@ boxes), `Announcer`, `chrome.tsx` (`ChromeButton`, `ChromeMenu*`, `Card`,
 `Tip`, `POPUP`…) and `FindBar`.
 
 Token helpers for installed design systems (`styleDeclarations`, `styleTag`,
-`installedKey`, `lengthPx`) live in `@open-artifact/design-system-core`
+`installedKey`, `lengthPx`) live in `@openartifactsai/design-system-core`
 (`installed.ts`) because they describe the token format, not an editor.
 
 ## Adopting a module
 
-1. Add `"@open-artifact/editor-kit": "0.1.0"` to the editor's `dependencies`
+1. Add `"@openartifactsai/editor-kit": "0.1.0"` to the editor's `dependencies`
    and run `npm install` (the workspace symlink resolves it; no Vite alias is
    needed).
-2. In the editor's `styles.css`, after `@import "@open-artifact/ui/styles.css";`,
-   add `@import "@open-artifact/editor-kit/styles.css";`. Define the chrome
+2. In the editor's `styles.css`, after `@import "@openartifactsai/ui/styles.css";`,
+   add `@import "@openartifactsai/editor-kit/styles.css";`. Define the chrome
    tokens the shared views use in the editor's `@theme`: the colors
    `--color-chrome`, `-fg`, `-muted`, `-accent`, `-hover`, `-line`,
    `-pressed`, `-pressed-fg` and `-focus` (the focus outline), and the

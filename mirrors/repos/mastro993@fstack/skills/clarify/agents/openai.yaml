@@ -1,0 +1,5 @@
+interface:
+  display_name: "Clarify"
+  short_description: "Turn a rough request into an agreed goal and done-check before work starts"
+policy:
+  allow_implicit_invocation: false

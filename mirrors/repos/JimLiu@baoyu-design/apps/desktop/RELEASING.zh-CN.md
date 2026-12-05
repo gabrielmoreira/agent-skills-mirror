@@ -2,7 +2,7 @@
 
 [English](RELEASING.md)
 
-Open Artifact Desktop 的 macOS Apple Silicon 正式包使用 Developer ID 签名、Hardened Runtime、Apple 公证和
+Open Artifacts Desktop 的 macOS Apple Silicon 正式包使用 Developer ID 签名、Hardened Runtime、Apple 公证和
 staple 票据，交付 ZIP 与同样签名、公证、staple 的 DMG。固定 Bundle ID 为 `dev.openartifact.desktop`。
 桌面应用、lockfile 与包内 runtime 共用版本号。正式签名版从 GitHub 检查桌面更新，runtime 的更新另行处理。
 用户在自己 Mac 上创建的作品应用仍使用本地临时签名。
@@ -13,9 +13,11 @@ staple 票据，交付 ZIP 与同样签名、公证、staple 的 DMG。固定 Bu
 Apple Developer 网站下载的 `.cer` 只有公共证书，不能单独签名。加密 `.p12` 与私钥备份放在仓库外，密码单独
 保存在钥匙串或密码管理器中。把备份导入临时钥匙串并实际签署可执行文件，验证它确实可恢复。
 
-本机配置将加密材料保存在 `~/.open-artifact-release/signing/`，清单记录证书、Team ID 及密码在钥匙串中的
+本机配置将加密材料保存在 `~/.open-artifacts-release/signing/`，清单记录证书、Team ID 及密码在钥匙串中的
 service/account。还需另存一份安全备份，才能在另一台 Mac 恢复。私钥、`.p12`、`.p8`、密码、钥匙串数据库
-不能提交到 git，也不能作为发布附件或 Actions artifacts 上传。
+不能提交到 git，也不能作为发布附件或 Actions artifacts 上传。改名为 Open Artifacts 之前做的配置可以继续用
+`~/.open-artifact-release/` 目录和 `open-artifact-notary` profile：没有代码按名字读这个目录，profile 名由
+`OA_NOTARY_PROFILE` 指定。
 
 查看公开的签名身份：
 
@@ -27,9 +29,9 @@ security find-identity -v -p codesigning
 Apple 账户的日常登录密码不能用于公证。以交互方式配置本机 profile：
 
 ```bash
-xcrun notarytool store-credentials open-artifact-notary \
+xcrun notarytool store-credentials open-artifacts-notary \
   --apple-id '<Apple 账户>' --team-id '<TEAM_ID>'
-xcrun notarytool history --keychain-profile open-artifact-notary
+xcrun notarytool history --keychain-profile open-artifacts-notary
 ```
 
 团队 API key 则改用 `--key /安全路径/AuthKey_<KEY_ID>.p8 --key-id <KEY_ID> --issuer <ISSUER_ID>`。
@@ -50,7 +52,7 @@ xcrun notarytool history --keychain-profile open-artifact-notary
 
 也可以用 `OA_NOTARY_API_KEY_BASE64`、`OA_NOTARY_KEY_ID`、`OA_NOTARY_ISSUER_ID`（团队 API key）替代两个
 Apple 账户 Secret。只配置一种公证方式。Secrets 仅传入凭据准备步骤：证书导入临时钥匙串，实际签名并运行探针，
-核对完整指纹与 Apple 访问权限，然后建立临时 `open-artifact-notary` profile。钥匙串密码每次随机生成。
+核对完整指纹与 Apple 访问权限，然后建立临时 `open-artifacts-notary` profile。钥匙串密码每次随机生成。
 独立的 `always()` 步骤在成功或失败时恢复搜索列表，清理临时凭据。
 
 先在 `main` 上手动运行 **Desktop macOS** 工作流的 `mode=validate`，只验证凭据，不打包或发布。
@@ -63,8 +65,9 @@ gh workflow run desktop-macos.yml --ref main -f mode=package
 
 所有模式都先校验 tag 输入，检出后确认提交在 `origin/main` 上，再执行仓库代码、访问签名凭据。
 `package` 构建并测试 runtime 与桌面应用，签名、公证 App 和 DMG，只上传 ZIP、DMG、两份 `.sha256` 与
-`release.json`、`desktop-updates-darwin-arm64.json` 到 `open-artifact-desktop-macos-arm64` Actions artifact，
-保留 14 天，不创建 GitHub Release。
+`release.json`、`open-artifacts-updates-darwin-arm64.json`，以及给 Open Artifact 0.19.x 用的更新文件
+（`Open-Artifact-<VERSION>-darwin-arm64.zip` 和 `desktop-updates-darwin-arm64.json`，见[下文](#从-open-artifact-019x-升级)）
+到 `open-artifacts-desktop-macos-arm64` Actions artifact，保留 14 天，不创建 GitHub Release。
 使用原生 arm64 `macos-15` runner；生成的 WASM 已提交，不需要重编 Rust/WASM。
 
 ## 发布
@@ -81,7 +84,8 @@ gh workflow run desktop-macos.yml --ref main -f mode=publish -f tag=desktop-v<VE
 
 两种入口都从 tag 构建、执行桌面检查，先给 App 公证并 staple 再归档；解开 ZIP 复验签名、证书指纹、票据与
 Gatekeeper；单独给 DMG 签名、公证、staple；测试正式签名的桌面包和作品应用。
-URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启用。
+URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启用；启用后声明 `open-artifacts`，
+以及给改名前写下的链接用的 `open-artifact`。
 
 独立 publisher 不接触 Apple Secrets。它核对源码、签名身份和文件摘要，创建草稿、上传并下载对比每个附件，
 公开发布后再次匿名下载校验。桌面 tag / Release 与 npm 的 `v*` 工作流独立，不改变 GitHub 既有 Latest。
@@ -93,11 +97,11 @@ URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启
 ## 桌面应用自动更新
 
 正式打包在签名包的元数据中写入 `desktopUpdates: true`，并从最终公证 ZIP 生成
-`desktop-updates-darwin-arm64.json`。这份静态 Squirrel JSON 清单包含稳定版本、GitHub ZIP 地址、字节数和
+`open-artifacts-updates-darwin-arm64.json`。这份静态 Squirrel JSON 清单包含稳定版本、GitHub ZIP 地址、字节数和
 SHA-256。publisher 核对清单与 ZIP 一致，并将其纳入全部上传和公开下载校验。不需要维护分支上的可变清单、
 搭建更新服务器或修改 GitHub Latest。
 
-应用启动 15 秒后检查公开的 `JimLiu/open-artifact` GitHub Releases API，此后每 6 小时检查一次，选择比当前
+应用启动 15 秒后检查公开的 `openartifactsai/open-artifacts` GitHub Releases API，此后每 6 小时检查一次，选择比当前
 版本更高、同时具备已上传 arm64 ZIP 和清单的最高稳定 `desktop-v*` 版本。跳过草稿、预发布、npm tag 和没有
 更新清单的旧 Release。API 或清单出错会显示可重试的错误。设置 → 桌面应用更新，以及应用菜单中的“检查应用更新”
 提供手动检查。有更新时，侧边栏左下角“设置”右边出现“更新”按钮；没有更新时不显示。点击即开始下载，并打开更新窗，
@@ -115,6 +119,42 @@ Electron 原生 macOS 更新器，再次校验完整性和代码签名，通过�
 验证了匿名 GitHub 下载、实际字节进度、取消与半截文件清理、错误 SHA-256 和损坏代码签名的拒绝、未保存内容确认时
 取消安装、恢复待保存内容、原生重启安装以及文档保留。安装后的字节、签名、staple 票据与 Gatekeeper 校验均匹配
 已公证目标。演练使用独立仓库、Bundle ID 和配置目录，版本仅供测试，与正式发布分开；测试模式仍不能检查或安装更新。
+
+### 从 Open Artifact 0.19.x 升级
+
+改名前发布的桌面应用（Open Artifact 0.19.x）到 `JimLiu/open-artifact` 的 Release 里找
+`desktop-updates-darwin-arm64.json` 和 `Open-Artifact-<VERSION>-darwin-arm64.zip`，而且只认 ZIP 地址为
+`https://github.com/JimLiu/open-artifact/releases/download/desktop-v<VERSION>/Open-Artifact-<VERSION>-darwin-arm64.zip`
+的清单。为了让它们继续能更新：
+
+- 每个 Release 另带一份同一个签名 ZIP 的旧名副本，以及指向上述地址的旧清单（`writeUpdateFeed` 生成；
+  `validateCandidate` 和 publisher 都对照签名 ZIP 核对）。新版应用只读 `open-artifacts-updates-darwin-arm64.json`，
+  两份清单互不干扰。
+- 仓库转到 `openartifactsai/open-artifacts` 之后，GitHub 会把旧仓库的 API 和下载地址转到新仓库。**不要再建名为
+  `JimLiu/open-artifact` 的仓库**（也不要 fork 成这个名字）：转发会因此失效，所有 0.19.x 应用都找不到更新了。
+- ZIP 里是同一个签名应用（Bundle ID `dev.openartifact.desktop`、同一 Team ID），原生更新器把它当作已装应用的更新。
+
+0.19.x 的用户会经历：
+
+1. 应用像以前一样发现新版本（启动后、每 6 小时，或“检查应用更新”），带进度下载，在“重启并更新”或退出时安装。
+   新版替换旧版所在的位置：包的文件名仍是 `/Applications/Open Artifact.app`，里面已是 Open Artifacts。
+   手动改包名没有问题。如果改用新 DMG 安装，`Open Artifacts.app` 会放在旧包旁边，旧包之后可以删掉。
+2. 新版第一次启动时，在任何东西打开它之前，把 `~/Library/Application Support/Open Artifact` 改名为
+   `Open Artifacts`，并在旧路径留一个链接，给旧副本和 0.19.x 构建的作品应用用：窗口、设置（`settings.json`，
+   含更新偏好）和登录状态都保留。如果还有旧副本在用那个目录，这次启动会像第二次启动那样把参数交给它，
+   改名留到它不在时再做；改名失败就继续用旧目录，下次启动再试。
+3. 登录状态和站点数据照样能读：改名前的会话目录继续用钥匙串项“Open Artifact Safe Storage”（记在它的
+   `safe-storage.json` 里），各分区目录换成新名字。
+4. 装成应用的作品留在 `~/Applications/Open Artifact Apps`，照常能用，也在那里重建和卸载。新装的放进
+   `~/Applications/Open Artifacts Apps`，旧目录空了以后删掉。
+5. 以前写下的 `open-artifact://artifact/<id>` 链接照样打开对应作品。
+
+兼容代码在 `src/legacy.ts`。以后关掉这座桥（`LEGACY_UPDATE_BRIDGE`），0.19.x 应用就要分两步：先更新到最后一个
+还带旧文件的 Release，再从那里往后更新。
+
+用新名字发第一个版本之前，照上面的演练做一次：签名的 0.19.x 应用经转移后的仓库更新到候选版本，重启后检查
+登录状态、设置和一个装成应用的作品。单元测试拿 0.19.2 自己的清单校验代码检查发布文件，但覆盖不到原生更新器、
+钥匙串和 GitHub 的转发。
 
 ## 本机打包与检查
 

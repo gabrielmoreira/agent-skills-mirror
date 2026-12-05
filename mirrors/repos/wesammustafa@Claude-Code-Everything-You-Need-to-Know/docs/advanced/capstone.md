@@ -2,6 +2,8 @@
 
 <sub>**Advanced** · Capstone · 60 to 90 minutes, plus run time · Needs: the seven [Advanced lessons](README.md), or their skills · Verified against Claude Code v2.1.309 (stable) on 2026-11-02</sub>
 
+**Retired.** This page belongs to the guide's earlier course, whose practice project is no longer published, so its steps don't work in a practice copy made now. The course's Advanced capstone is [Launch day for online ordering](../../courses/real-world/docs/advanced/capstone.md). The page stays only because Claude Code Quest's tests are built from it.
+
 This task puts the whole Advanced level together, in a new copy of the practice template that you tear down at the end. It has no worked example: the brief says what the team needs, and you choose how to build it. The check reads what you commit and three files you save under `.practice/`, and you tick the rest of the [Advanced Exit](README.md#by-the-end-of-this-level-you-can) yourself under [What the check can't see](#what-the-check-cant-see).
 
 ## You need

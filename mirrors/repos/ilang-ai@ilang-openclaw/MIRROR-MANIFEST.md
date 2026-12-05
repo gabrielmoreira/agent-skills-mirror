@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ilang-ai/ilang-openclaw` — 26 default patterns, 0 followed patterns, 25 file(s) materialized.
+Mirror of `ilang-ai/ilang-openclaw` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ilang-ai/ilang-openclaw` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 25 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,31 +59,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`skills/DeAI/prompt.md`](skills/DeAI/prompt.md) |
-| 2 | ✓ | [`skills/DeAI/SKILL.md`](skills/DeAI/SKILL.md) |
-| 3 | ✓ | [`skills/everything-is-ok/prompt.md`](skills/everything-is-ok/prompt.md) |
-| 4 | ✓ | [`skills/everything-is-ok/SKILL.md`](skills/everything-is-ok/SKILL.md) |
-| 5 | ✓ | [`skills/freemoney/prompt.md`](skills/freemoney/prompt.md) |
-| 6 | ✓ | [`skills/freemoney/SKILL.md`](skills/freemoney/SKILL.md) |
-| 7 | ✓ | [`skills/ilang-compress/examples/example1.json`](skills/ilang-compress/examples/example1.json) |
-| 8 | ✓ | [`skills/ilang-compress/examples/example2.json`](skills/ilang-compress/examples/example2.json) |
-| 9 | ✓ | [`skills/ilang-compress/examples/example3.json`](skills/ilang-compress/examples/example3.json) |
-| 10 | ✓ | [`skills/ilang-compress/prompt.md`](skills/ilang-compress/prompt.md) |
-| 11 | ✓ | [`skills/ilang-compress/skill.json`](skills/ilang-compress/skill.json) |
-| 12 | ✓ | [`skills/ilang-compress/SKILL.md`](skills/ilang-compress/SKILL.md) |
-| 13 | ✓ | [`skills/lazarus/lazarus.config.yaml`](skills/lazarus/lazarus.config.yaml) |
-| 14 | ✓ | [`skills/lazarus/prompt.md`](skills/lazarus/prompt.md) |
-| 15 | ✓ | [`skills/lazarus/SKILL.md`](skills/lazarus/SKILL.md) |
-| 16 | ✓ | [`skills/less-token/prompt.md`](skills/less-token/prompt.md) |
-| 17 | ✓ | [`skills/less-token/SKILL.md`](skills/less-token/SKILL.md) |
-| 18 | ✓ | [`skills/Niche-Awesome/prompt.md`](skills/Niche-Awesome/prompt.md) |
-| 19 | ✓ | [`skills/Niche-Awesome/SKILL.md`](skills/Niche-Awesome/SKILL.md) |
-| 20 | ✓ | [`skills/no-prompt/prompt.md`](skills/no-prompt/prompt.md) |
-| 21 | ✓ | [`skills/no-prompt/SKILL.md`](skills/no-prompt/SKILL.md) |
-| 22 | ✓ | [`skills/SEO-Awesome/prompt.md`](skills/SEO-Awesome/prompt.md) |
-| 23 | ✓ | [`skills/SEO-Awesome/SKILL.md`](skills/SEO-Awesome/SKILL.md) |
-| 24 | ✓ | [`skills/WeChat-Awesome/prompt.md`](skills/WeChat-Awesome/prompt.md) |
-| 25 | ✓ | [`skills/WeChat-Awesome/SKILL.md`](skills/WeChat-Awesome/SKILL.md) |
+| 1 | ✓ | [`skills/DeAI/prompt.iml.md`](skills/DeAI/prompt.iml.md) |
+| 2 | ✓ | [`skills/DeAI/prompt.md`](skills/DeAI/prompt.md) |
+| 3 | ✓ | [`skills/DeAI/SKILL.md`](skills/DeAI/SKILL.md) |
+| 4 | ✓ | [`skills/everything-is-ok/prompt.md`](skills/everything-is-ok/prompt.md) |
+| 5 | ✓ | [`skills/everything-is-ok/SKILL.md`](skills/everything-is-ok/SKILL.md) |
+| 6 | ✓ | [`skills/freemoney/prompt.md`](skills/freemoney/prompt.md) |
+| 7 | ✓ | [`skills/freemoney/SKILL.md`](skills/freemoney/SKILL.md) |
+| 8 | ✓ | [`skills/ilang-compress/examples/example1.json`](skills/ilang-compress/examples/example1.json) |
+| 9 | ✓ | [`skills/ilang-compress/examples/example2.json`](skills/ilang-compress/examples/example2.json) |
+| 10 | ✓ | [`skills/ilang-compress/examples/example3.json`](skills/ilang-compress/examples/example3.json) |
+| 11 | ✓ | [`skills/ilang-compress/prompt.md`](skills/ilang-compress/prompt.md) |
+| 12 | ✓ | [`skills/ilang-compress/skill.json`](skills/ilang-compress/skill.json) |
+| 13 | ✓ | [`skills/ilang-compress/SKILL.md`](skills/ilang-compress/SKILL.md) |
+| 14 | ✓ | [`skills/lazarus/lazarus.config.yaml`](skills/lazarus/lazarus.config.yaml) |
+| 15 | ✓ | [`skills/lazarus/prompt.md`](skills/lazarus/prompt.md) |
+| 16 | ✓ | [`skills/lazarus/SKILL.md`](skills/lazarus/SKILL.md) |
+| 17 | ✓ | [`skills/less-token/prompt.md`](skills/less-token/prompt.md) |
+| 18 | ✓ | [`skills/less-token/SKILL.md`](skills/less-token/SKILL.md) |
+| 19 | ✓ | [`skills/Niche-Awesome/prompt.md`](skills/Niche-Awesome/prompt.md) |
+| 20 | ✓ | [`skills/Niche-Awesome/SKILL.md`](skills/Niche-Awesome/SKILL.md) |
+| 21 | ✓ | [`skills/no-prompt/prompt.md`](skills/no-prompt/prompt.md) |
+| 22 | ✓ | [`skills/no-prompt/SKILL.md`](skills/no-prompt/SKILL.md) |
+| 23 | ✓ | [`skills/SEO-Awesome/prompt.md`](skills/SEO-Awesome/prompt.md) |
+| 24 | ✓ | [`skills/SEO-Awesome/SKILL.md`](skills/SEO-Awesome/SKILL.md) |
+| 25 | ✓ | [`skills/WeChat-Awesome/prompt.md`](skills/WeChat-Awesome/prompt.md) |
+| 26 | ✓ | [`skills/WeChat-Awesome/SKILL.md`](skills/WeChat-Awesome/SKILL.md) |
 
 ---
 

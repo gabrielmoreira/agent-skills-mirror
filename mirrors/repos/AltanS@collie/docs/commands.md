@@ -81,6 +81,10 @@ the same time.
 **Ink or plain text.** The `start`, `status`, `doctor`, `crew add`, and `crew status` commands
 render an interactive terminal UI when stdout is a TTY. Passing `--plain`, or redirecting output to
 a pipe, file, systemd journal, or CI runner, falls back to raw line output.
+`--plain` works in any position, with one exception. In a command that carries a message
+(`walky send`, `walky reply`, `walky ask`, `walky cancel --because`, `api message send` and
+`api ask post`), it is the output switch only before the words of the message. Among or after those words, after `--`, or as the value of a
+flag such as `--subject`, it is a word of the message and is sent as typed.
 
 **`collie doctor` says which state it read.** Its first line names the instance (`collie` for
 the first one, `collie-<name>` for another) and the state directory it reads. If you run two lanes on one machine,
@@ -154,6 +158,47 @@ group the members under that machine's name, one line per instance.
 `unreachable`, `incompatible`, `unenrolled`, or `not-probed` under `--no-probe`. The list of what
 `tailscale serve` publishes left `collie status` in 1.25.0. Run `collie serve status` for it, or
 `collie status --verbose`.
+
+## `collie console` (experimental)
+
+One screen in the terminal that shows an instance, its doctor's findings and every verb, and changes
+nothing.
+
+```sh
+collie console
+collie console --instance collie-<name>
+```
+
+The screen has three views:
+
+- **Overview** says whether the service runs, with the version, the port, the local and phone
+  addresses, the service manager and the mux. It shows a restart that waits, and the counts of agent
+  sessions, paired devices and crew members.
+- **Doctor** runs the same checks as `collie doctor`, problems first, each with its fix and the exact
+  command to type.
+- **Commands** lists every verb with its one-line summary. Verbs with sub-verbs get a group each.
+  Enter shows the usage that `collie <verb> --help` prints.
+
+| Key | What it does |
+| --- | --- |
+| `1` `2` `3`, Tab | Switch the view |
+| Arrows, `j` `k` | Move, or scroll |
+| Enter | Show a verb's usage |
+| Esc | Go back |
+| `r` | Read again |
+| `q`, Ctrl-C | Leave |
+
+The console is read only. It runs no command, starts and stops nothing, and shows no code, token or
+key: where a fix needs a command, it shows the command and you type it in a shell. It reads when it
+opens and on `r`, and the header shows the time of the last read. With the service stopped, the header
+says STOPPED and the Overview names `collie start`.
+
+With more than one instance on the machine and no `--instance`, the console first lists the instances
+to pick from. Esc goes back to that list.
+
+It opens only in a terminal, outside CI, without `--plain`, with a `TERM` other than `dumb`, and not in
+a pane where an agent works. In any other case it prints one sentence and exits 4. An agent or a script
+reads the same facts with `collie status`, `collie doctor` and `collie help`.
 
 ## The local API (experimental)
 

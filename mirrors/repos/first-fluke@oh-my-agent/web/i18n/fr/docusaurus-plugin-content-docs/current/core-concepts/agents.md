@@ -48,6 +48,7 @@ Ce tableau est la liste de référence des compétences installées. Il est gén
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
 | [`oma-translation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-translation/SKILL.md) | Translate or revise localized UI strings and prose while preserving meaning, terminology, placeholders, and structure. |
+| [`oma-unslop`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-unslop/SKILL.md) | Review or tighten copy for product screens, landing pages, and prose. Check page hierarchy, repetitive phrasing, and defensive copy against the audience and next action. |
 | [`oma-video`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-video/SKILL.md) | Create videos through the OMA video CLI, or analyze and edit existing clips with media tools. Use for frame extraction, visual analysis, silence cuts, dubbing assembly, sound effects, scripts, and composition; audio-only work uses oma-voice. |
 | [`oma-voice`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-voice/SKILL.md) | Generate or transcribe speech with Voicebox or VoiceStudio, or process existing audio locally. Use for narration, transcripts, timed speech, and loudness conversion; video editing uses oma-video. |
 <!-- oma:generated skill-catalog:end -->
@@ -235,7 +236,7 @@ Ces résumés présentent le domaine et les règles clés de chaque compétence.
 - shadcn/ui en priorité, extension via cva, ne jamais modifier directement `components/ui/*` ;
 - mapping 1:1 des design tokens, sans couleurs codées en dur ;
 - proxy des requêtes : conserver une convention `proxy.ts` Next.js 16+ existante ; vérifier la version installée et le routage avant de proposer un renommage en `middleware.ts` ;
-- pas de prop drilling au-delà de 3 niveaux : utiliser la bibliothèque d’état client du projet (atoms Jotai ou store Zustand) ;
+- Suivre le parcours complet de la valeur entre fichiers, du composant qui la possède à celui qui la lit : franchir 3 frontières de composants ou plus via des intermédiaires qui ne font que transmettre la valeur constitue du prop drilling. Choisir la première stratégie applicable : (1) lire l’état serveur depuis TanStack Query ou l’état URL depuis nuqs directement là où il est consommé ; (2) utiliser les atomes Jotai ou Zustand du projet uniquement pour un état client réellement partagé ; (3) composer les composants avec `children` ou des slots. Ne pas déplacer l’état serveur/URL dans un store client ni exiger les trois stratégies.
 - imports absolus `@/` obligatoires ;
 - objectif FCP < 1 s ;
 - breakpoints responsifs : 320 px, 768 px, 1024 px, 1440 px.

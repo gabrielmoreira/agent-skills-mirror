@@ -1,6 +1,6 @@
-# Open Artifact host on AWS (EC2)
+# Open Artifacts host on AWS (EC2)
 
-`open-artifact-host.yaml` is a CloudFormation template that sets up the Docker and Caddy deployment from
+`open-artifacts-host.yaml` is a CloudFormation template that sets up the Docker and Caddy deployment from
 `deploy/docker` on a single EC2 instance. For what the host is and how to configure it, see
 [packages/host/README.md](../../packages/host/README.md).
 
@@ -28,7 +28,7 @@ On first boot, the user-data script does the following:
 6. It sets up a systemd timer that runs `deploy/backup.sh` every day at about 03:30, writing to `/srv/backups` and,
    if you gave a bucket, to `s3://<BackupBucket>/open-artifact/`.
 
-Its log is `/var/log/open-artifact-setup.log`.
+Its log is `/var/log/open-artifacts-setup.log`.
 
 ## Deploy
 
@@ -38,8 +38,8 @@ Its log is `/var/log/open-artifact-setup.log`.
 
    ```sh
    aws cloudformation deploy \
-     --stack-name open-artifact \
-     --template-file deploy/aws/open-artifact-host.yaml \
+     --stack-name open-artifacts \
+     --template-file deploy/aws/open-artifacts-host.yaml \
      --capabilities CAPABILITY_IAM \
      --parameter-overrides \
        AppHost=artifacts.example.com \
@@ -108,18 +108,18 @@ Each day the timer writes an archive to `/srv/backups` and keeps the newest seve
 uploads the archive to `s3://<BackupBucket>/open-artifact/`. In S3, the bucket's lifecycle rules decide how long
 archives are kept; set them on the bucket.
 
-To run a backup now: `sudo systemctl start open-artifact-backup.service`. Check the result with
-`journalctl -u open-artifact-backup`.
+To run a backup now: `sudo systemctl start open-artifacts-backup.service`. Check the result with
+`journalctl -u open-artifacts-backup`.
 
 To restore on the same instance or on a new one (**not run here**):
 
 ```sh
 sudo -i
 cd /srv/open-artifact/deploy/docker
-aws s3 cp s3://my-backup-bucket/open-artifact/open-artifact-20261122T033000Z.tar.gz /srv/backups/
+aws s3 cp s3://my-backup-bucket/open-artifact/open-artifacts-20261122T033000Z.tar.gz /srv/backups/
 docker compose down
 docker run --rm -v open-artifact_oa-data:/data -v /srv/backups:/b alpine \
-  sh -c 'rm -rf /data/* /data/.backup-host.db; tar -xzf /b/open-artifact-20261122T033000Z.tar.gz -C /data && mv /data/.backup-host.db /data/host.db && chown -R 1000:1000 /data'
+  sh -c 'rm -rf /data/* /data/.backup-host.db; tar -xzf /b/open-artifacts-20261122T033000Z.tar.gz -C /data && mv /data/.backup-host.db /data/host.db && chown -R 1000:1000 /data'
 docker compose up -d
 ```
 
