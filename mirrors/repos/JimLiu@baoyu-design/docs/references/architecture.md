@@ -23,15 +23,15 @@ packages/daemon (local open-artifacts daemon, one per machine)
 
 | Package | Responsibility |
 | --- | --- |
-| `packages/protocol` | Shared TypeScript types, tool schemas (`Artifact`, `ArtifactData`, `ArtifactComments`), error codes, and Shell/page/daemon contracts. |
+| `packages/protocol` | Shared TypeScript types, tool schemas (`Artifact`, `ArtifactData`, `ArtifactComments`), error codes, and Shell/page/daemon contracts; `claude-link.ts` reads the links an artifact is copied from (`parseClaudeArtifactLink`, and `importLinkKind`: a share's copy link or a claude.ai link), for the daemon and the home page alike. |
 | `packages/daemon` | Local daemon: type registry, artifact library, tool handlers (`src/tools.ts`), MCP server (`src/mcp.ts`), MCP Apps (`src/mcp-app.ts`), Harness API, wake/nudge routing, remote link client. |
-| `packages/shell` | Global frame around every artifact (title bar, Share/Export panels, comments/history triggers, "Send to agent") and the local home library page. |
+| `packages/shell` | Global frame around every artifact (title bar, Share/Export panels, comments/history triggers, "Send to agent"), the library page the daemon serves at `/` (`src/home/library/`), and the older home bundle (`src/home/`), which only sites serve now. |
 | `packages/runtime` | `window.openartifacts` capability API exposed to editor pages (files, uploads, user session, agent channel, presence, downloads, history). |
 | `packages/type-server` | Local per-type HTTP/WebSocket server and `cli.mjs` entrypoint copied into `artifact-types/<type>/scripts/`. |
 | `packages/server-sdk` | Shared server primitives and frame-host support used by `type-server` and hosts; `./zip` (`src/zip.ts`) is the one zip reader and writer (archives, type packages, imports: `checkZip`, `unpackZip`, `zipBytes`, `archiveEntries`), which the daemon uses too; `./chrome` (`src/chrome.ts`) reaches and ends a headless Chrome (the snapshot camera, doc PDFs, Motion stills). |
 | `packages/live-store` | Real-time JSON document sync store shared by `whiteboard`, `data`, and `motion`. |
 | `packages/harness-kit` | The SDK an agent app builds its adapter on: `createHarness` (connect, start the newest compatible runtime, reconnect, sessions, tools, wakes, pages, `runtime.status()`/`runtime.update()`), `./embed` (Shell embedding in a renderer, no Node), `./testing` (a fake daemon that lists the real daemon's features). See `packages/harness-kit/README.md`. |
-| `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing). Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off and `tileGroups` for the blank and agent groups), and into the daemon's library page (`packages/shell/src/home/library/`, served at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
+| `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
 | `packages/model-gateway` | The model gateway behind the page capability `sample` and the editor runtime's `sample`: the key-source providers (`models.json`), the command-line sources (`cliSources()`, a profile's `generate`), the round loop with page tools (sent as tools, or described in text), the framing around the page's prompt, the limits and the answer cache. The daemon runs it; on a site the Shell runs its browser-safe pieces with the viewer's key. Private; `./testing` holds fake providers. |
 
 ### Artifact type packages
@@ -72,10 +72,18 @@ packages/daemon (local open-artifacts daemon, one per machine)
 | `plugins/` | Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. See `examples/README.md`. |
 
+On Cloudflare, a room's event WebSockets use the Durable Object Hibernation API (`host-cloudflare/src/sockets.ts`): each
+socket's attachment holds its page, session ref, role, accept time and presence; after a wake, `ArtifactRoom.enter()`
+resumes every socket through the same `resolve`/`placeShell` check (expiry judged at the accept time), restores
+presence, and re-reads the artifact's access when 30 s (`REVALIDATE_MS`) have passed. Event streams, sheet clocks and
+published-type checks still hold an object in memory. Access changes for many artifacts (`AppServices.refreshAccessMany`)
+go to the site hub (`hub.ts`), which queues only rooms that reported a page open (`oa_live_rooms`) in
+`oa_refresh_queue` and refreshes them from its alarm, 40 per alarm, retried with backoff for about a minute.
+
 ### Desktop app
 
 `apps/desktop/` is Open Artifacts Desktop, an Electron app with no agent: a sidebar, a tab bar, the library page as
-its home tab, one view per artifact tab, a service panel, runtime updates, a settings dialog and a servers switcher.
+its home tab (its settings view too), one view per artifact tab, a service panel, runtime updates and a servers switcher.
 It is a Harness API host like the examples, built on `@openartifactsai/harness-kit`:
 
 - **Source development**: root `npm run desktop` (`scripts/dev-desktop.mjs`) builds the local runtime/skill and app
@@ -142,8 +150,10 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   `out/renderer/`, with `PAGE_CSS` and `UPDATE_CSS` written to `page.css`, and the Tailwind utilities of the
   `packages/ui` components it uses, the tab bar's `TabStrip` and its menus, compiled with no reset from
   `renderer/src/ui.css` into `ui.css`) that draws the sidebar, the tab bar, the
-  new dialog, the service panel, the settings dialog and the
-  shared `ArtifactsPage` of `packages/library-page`. It talks to the main process only through the preload bridge
+  new dialog, the service panel and the
+  shared `ArtifactsPage` of `packages/library-page`, whose settings view is Desktop's Settings (the sidebar's Settings
+  opens it in the home tab; the app's own sections, General, Artifacts, Service & updates and Advanced, go around the
+  shared ones through `settingsSections`, and its `PageEnv.settings` calls go over IPC as `library:settings`). It talks to the main process only through the preload bridge
   (`window.desktop`); every `ipcMain` handler checks the sender is the window's own page. The page's `PageApi` calls
   go to the main process, which calls the Library API with the daemon's token (`apps/desktop/src/library.ts`, which
   checks ids, the fields of an update, and type ids) and forwards the kit's library events. A new artifact of a
@@ -159,7 +169,8 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   `navigator.language` (which the Shell and the editors read) is that language; a changed one takes effect when the
   app is opened again (`restartNeeded`). Sheets' own View-menu theme still comes before the app's look.
 - **Menu bar** (`apps/desktop/src/menu.ts`): the macOS application menu, built from a template of named commands
-  (New by type, Open Folder… as `artifacts.add`, Import… as `artifacts.import`, Show in Finder, Move To…, Close Tab,
+  (New by type, Open Folder… as `artifacts.add`, Import… as `artifacts.import`, Import from Link… (the home tab's
+  import dialog, which sends `{ url }` to `artifacts.import` over IPC as `library:import-link`), Show in Finder, Move To…, Close Tab,
   the Edit items sent to the view in front, Reload, the sidebar, zoom, full screen, previous and next tab, the logs,
   doctor) and built again when the language, the types or the tab in front change. The card's More menu
   (`cardActions` of the library page) and a sidebar row's right-click menu reach the same Show in Finder and Move To…
@@ -268,10 +279,14 @@ at a file that exists in this repository.
 ## Agent tools & wake loop
 
 - **Tools** (defined in `packages/protocol/src/tools.ts`, implemented in `packages/daemon/src/tools.ts`):
-  - `Artifact`: `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `delete`, `share`.
+  - `Artifact`: `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share`. `import`
+    (kind `write`, needs `create`) makes a local copy of an artifact shared to the web from its copy link
+    (`packages/daemon/src/share-copy.ts`), or of a design canvas shared on claude.ai from its link
+    (`packages/daemon/src/claude-artifact.ts`); `packages/daemon/src/import-link.ts` tells the two apart (see
+    [Sharing to the web](#sharing-to-the-web-webshare)). The hosted MCP (`packages/host`) answers it `unsupported`.
   - `ArtifactData`: `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`.
   - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID.
-  - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifacts**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifacts/home/library/`, `LIBRARY_PATH`; the home page `/` when a build has none), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@openartifactsai/library-page` over the daemon's same-origin Library API, speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id, frames that artifact's Shell, and shows a **Library** button back. The page can also go elsewhere by itself (the Shell's Switch artifact, All artifacts or close button set `location.href`), so the view follows what its frame says without loading it again: a `shell_hello` from the daemon's origin for another artifact (`art_…` id) puts that artifact in the bar, Open in browser and Send comments, and a `home_hello` while an artifact shows takes the view back to its library (for a card in the conversation, which had none, the home page it reached becomes its library). The view keeps the address its frame is at, not the iframe's `src`, so reopening an artifact after such a move loads it. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
+  - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifacts**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifacts/home/library/`, `LIBRARY_PATH`, the same page `/` serves), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@openartifactsai/library-page` over the daemon's same-origin Library API (including `runtime.changelog`, backed by `packages/daemon/src/changelog.ts` and `vendor/CHANGELOG.md`, for the version badge beside the title, "What's new" and the changelog), speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id, frames that artifact's Shell, and shows a **Library** button back. The page can also go elsewhere by itself (the Shell's Switch artifact, All artifacts or close button set `location.href`), so the view follows what its frame says without loading it again: a `shell_hello` from the daemon's origin for another artifact (`art_…` id) puts that artifact in the bar, Open in browser and Send comments, and a `home_hello` while an artifact shows takes the view back to its library (for a card in the conversation, which had none, the home page it reached becomes its library). The view keeps the address its frame is at, not the iframe's `src`, so reopening an artifact after such a move loads it. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
 - **CLI parity**: `skills/open-artifacts/scripts/open-artifacts.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifacts --version` / `-v` prints the runtime's version.
 - **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
 - **Request ledger** (`packages/daemon/src/requests.ts`): where each request and comment thread a page sent stands, by its id (`waiting`, `taken`, `drafted`, `done`, `stopped`, `failed`), a file per artifact under `requests/`. It is the one place that state is kept: `Inbox`'s `queued`/`taken`/`returned` options, the router's live delivery and the hub's `turnEnded`/`pollTook` tell it, and nothing else works the state out. Pages read it by id (`TypeApiPresence.requests` → `AgentStatus.requests`; `request/state` on the event stream and `ArtifactView.requests` for the Shell). What waits for an artifact follows its owner (`WakeRouter.follow`: a message that comes to wait in an inbox whose session no longer owns the artifact moves on). `packages/daemon/test/request-ledger.model.test.ts` plays seeded random sequences of sends, attaches, polls, hooks, give-backs and owner changes against a real daemon and checks after every step that each request is in exactly one place and that the ledger agrees with the inboxes. On a site the catalog's `request_states` table is the same record (`Catalog.requestsOf`), written with the outbox row; the owner's daemon reports changes over `link.requests` (`LinkHub.requestState`), and both hosts give it in `typeApi.presence`. See [wake.md](../integrating/wake.md#where-each-request-stands).
@@ -377,6 +392,131 @@ at a file that exists in this repository.
   (`sampleConnectSrc`); a page host's CSP is unchanged. Sign-out (`signOut` in `components/Account.tsx`) removes the
   account's keys. `OA_SAMPLE=off`: no `cloud.sample`, and a page's `sample` is stubbed `tools_unavailable`. A type's
   server-side `sample` stays refused on a host.
+- **The home page and its settings** (`homePage` and `UI_PATHS` in `packages/daemon/src/daemon.ts`,
+  `packages/shell/src/home/library/`): the daemon's `/` (and `/index.html`) serves the library page, the same build as
+  `/_open-artifacts/home/library/` (`LIBRARY_PATH`), and `/_open-artifacts/home/` redirects to `/`; the older home
+  bundle (`dist/daemon/home/index.html`, `packages/shell/src/home/main.tsx`) is now only a site's home page: the same
+  library page on the site's API (below), or a site type's page. The
+  page's settings view (`packages/library-page/src/settings/`) calls only the Library API routes in `SETTINGS_ROUTES`
+  (`packages/library-page/src/library/settings-routes.ts`: `models.*`, `grants.*`, `usage.summary`, `runtime.status`,
+  `runtime.check`, `runtime.update`, `types` and `types.*`, each with its method), through the host's
+  `PageEnv.settings` (`SettingsApi.call(route, { query?, body? })`): the daemon's page fetches them same-origin
+  (`daemonSettings` in `packages/shell/src/home/library/page.ts`); the DSH plugin through its
+  `/api/open-artifacts.artifacts.settings` proxy (`plugins/dsh/src/server/routes.ts`, which refuses `runtime.update`:
+  the runtime is updated with the plugin); Desktop over IPC (`library:settings`, `apps/desktop/src/library.ts`, which
+  refuses `runtime.update` from the page too: the app updates the runtime it carries). A host forwards a name only
+  when `settingsRouteOf` knows it, with the table's method. On the daemon's page the address follows the view
+  (`#settings/<section>`; `#models` opens Models), so the browser's Back button returns to the library. A site's page
+  does the same; `siteSettingsHash` (`packages/shell/src/home/site-library.ts`) turns its older `#types` and `#trash`
+  into `#settings/types` and `#settings/trash`.
+- **Library folders** (`packages/protocol/src/folders.ts`, `packages/daemon/src/folders.ts`): how the person organizes
+  the library, apart from where an artifact's files are (`ArtifactRecord.root`, which filing never touches; "folder"
+  alone is the artifact's folder on disk, hence `folderId` and `folders.*`). `FolderStore` keeps every folder as a
+  `FolderRecord` in `<home>/folders.json` (`{ version: 1, folders }`, written whole by `writeJson`, reread when the
+  file's mtime or size changes; a file that cannot be read means no folders and is renamed to
+  `folders.json.broken-<time>` before the next write), and an artifact names its folder with `ArtifactRecord.folderId`
+  (`ArtifactView.folderId`, which reads `null` for a folder that is gone, as does an artifact in a deleted folder).
+  Every call reads, checks and writes before it returns, so two requests cannot interleave. The rules (`folderName`,
+  `moveRefusal`, `FOLDER_LIMITS`: 8 levels, 1,000 folders, 1,000 folders in one, 200 code points) are the protocol's,
+  shared with the pages, and every walk of the tree stands bad data (a `parentId` naming no folder is the top level, a
+  cycle is walked once). The Library API routes `folders` (GET: `FoldersResponse`), `folders.create`,
+  `folders.update` (rename, pin, `etag`), `folders.delete` (`contents: 'up'` moves what it holds to the parent first;
+  no artifact is deleted) and `folders.move` (an artifact or a folder; `from` is checked) answer refusals with
+  `FOLDER_ERRORS` (400 `folder_name_invalid`, 404 `not_found`, 409 for the rest; `statusOf` in `daemon.ts`), and a
+  write of `folders.json` emits `folders/changed` on the Library event stream and, as a `HarnessEvent`, to subscribed
+  adapters. `artifacts.create` takes `folderId` (checked before anything is made) and a duplicate keeps the original's. An agent's create takes the `Artifact` tool's `library_folder` (`ArtifactArgs.library_folder`, a `fld_` id; `libraryFolderOf` in `packages/daemon/src/tools.ts` checks it against the library before anything is made and refuses a missing one with `not_found`; other calls ignore it; the tool's own text says to pass it only when the person or the prompt gave the id, and that it is not `folder`). Only this computer's library knows it (a site's MCP tool ignores it). The DeepSeek Harness plugin sends it in the prompt it gives the agent when New is used on a folder's page of a session-less library (`promptFor` in `plugins/dsh/src/client/page-host.ts`, the `prompt.folder` words); the daemon's page and Desktop call `artifacts.create` with `folderId` themselves.
+  `FolderView.can`, `shared`, `role` and `owner` are there for a site's library; this computer's allows everything but
+  `share`. The library page gets them through the optional host interface `PageApi.folders` (`FolderApi`:
+  `list`, `create`, `update`, `remove`, `move`; without it the page lists every artifact flat and shows no folder), and
+  `PageHost.create(type, into)` / `folderLink` for New in a folder and Copy link. The daemon's page wires them to the
+  routes and keeps the folder in the address (`#folder/<id>`, `hashOfFolder` in
+  `packages/shell/src/home/library/page.ts`). The user guide is `docs/library.md`; `e2e/library-folders.test.mjs` drives it.
+- **Folders shared from this computer** (`packages/protocol/src/folder-shares.ts`, `packages/daemon/src/folder-shares.ts`,
+  `cli-folders.ts`): a `FolderRecord` also keeps `description`, `home`, `source` (a project or a session), `follow`
+  (`suggest`, `auto`, `off`), `dismissed`, `shares` (by site: `FolderShare`) and `ended`. `FolderStore.view` adds the
+  rule-derived fields (`shared`, `sharedBy`, `home` through `folderHomeOf`), and `FolderShares.extendView` (wired as
+  `FolderStore.extend`) the share state (`shares` with `behind`, `behindBy`, `unsent`, `suggested`, `can` `share`). A
+  share covers the folder's tree minus `excluded` (`folderShareContent`). To a share service (`snapshot.folders`) it
+  uploads each artifact not there as a share with `visibility: 'folder'` (through `WebShareHub`, so the artifact's
+  `share` is that share) and sends the tree with `WebShareClient.createFolder | patchFolder | putFolderItems |
+  deleteFolder`, forgetting the shares the service answers `revoked`; to a live site (`hello.features.folders`, the
+  `share` scope) it publishes the artifacts not live there (`LinkHub.publish`) and sends `LinkFolderPut` through
+  `LinkHub.foldersClient` (`putFolder`, `stopFolder`, `folderShareView`, `changeFolderShare`). Each send records
+  `members` and `sent` (`folderSentOf`), so `folderSentBehind` says when a share is behind. The routes `folders.share*`
+  go through the same origin check as `shares.*` and refuse writes to `X-Open-Artifacts-Agent`, each an `audit:` line;
+  progress is `folders/progress` on the Library event stream. `folders.move` previews (`movePreview`, a sha256
+  `digest`) a person's move that joins or leaves a share (`folderMoveShares`), answering 409 `move_preview_required`
+  with the preview; confirmed, `moved` pushes the lost shares at once and, with `publish`, the gained ones. A person's
+  change to a folder with `auto` on schedules a send after `OPEN_ARTIFACTS_SHARE_AUTO_MS` (30 s); an agent's is never
+  sent. The store's removal pushes every share holding the artifact (`trashed`), `artifacts.restore` pushes it back
+  (`restored`); `Tools.created` lets a `follow: 'auto'` folder file a new artifact. `Shares` asks it for
+  `ShareTarget.folders` and the address inside a folder (`memberOf`, `foldersOf`), and an artifact's stop leaves it out
+  of the folders (`excludeEverywhere`, `WebShareHub.shareEnded`). `Artifact list` rows carry `library_folder`
+  (`FolderStore.pathOf`). The test share service with folders is `packages/daemon/test/fake-share-folders.ts`.
+- **Library folders on a site** (migration 14; `packages/host/src/core/catalog/folders.ts`, `authz/folders.ts`,
+  `app/folders.ts`, `app/folder-share.ts`): the same route names and shapes, answered per signed-in person (`folderAsker`).
+  `folders` holds each person's tree (one owner a tree: a folder an editor makes in someone else's is the tree owner's,
+  `created_by` says who), `artifacts.folder_id` the artifact's place, and `folder_grants`, `folder_links`,
+  `folder_guests` and `folder_pins` the sharing, shaped as the artifact's `grants`, `links` and link members so no
+  query over those by `artifact_id` changes. `folderRoles` (`authz/folders.ts`) gives a person's role on a folder: the
+  tree's owner and site admins are `owner`; anyone else the highest of the folder's and every ancestor's shares
+  (`grantMatches`, as an artifact's, skipping a share of a kind `OA_SHARE_PEOPLE` has turned off: `peopleKindOn`) and
+  the folder links they opened while the link is on and the folder's general access is `link` (capped at
+  `linkMaxRole`); a guest of the folder's link (below) has that link's role on the folder's subtree on the same
+  conditions, and while `OA_GUESTS` is on; link guests of an artifact and anonymous visitors have none. `folder.share` refuses a kind that is off
+  as `artifact.share` does (`peopleKindOff`), and its view carries `people` as the Shell's boot does (`sitePeople`). `explainedRole`
+  (`authz/roles.ts`) takes the role on the folder an artifact is in with the artifact's own (the higher; the tree's
+  owner is an `editor` of what others put in). Invalidation: every write that changes who may open what raises
+  `grants_version` of each artifact in the subtree with one statement (`bumpSubtree`, a `WITH RECURSIVE` over ids, so the
+  parameters do not grow with the tree) in the same batch and hands the ids back; the routes then `ctx.access.invalidate`,
+  re-check the open pages of the subtree, whatever its size, with `refreshArtifacts` (one `refreshAccessMany` call: the
+  Cloudflare hub's queue, or Node's `rooms.refreshMany`, which reads nothing for an artifact nobody has open) and emit
+  `access-changed`, and `folders-changed`
+  (`folders/changed` on the signed-in people's library streams). The query count stays fixed
+  (`app-library-cost.test.ts`, `app-folders-cost.test.ts`): neither the artifact list nor the folder list
+  asks more queries as folders are added. `folders.move` asks `movePreview` (people and open links gained and lost through the two chains, a `digest` of
+  them; only a real difference asks) and answers `move_preview_required` / `move_preview_stale` with the preview until
+  `confirm` is its digest, then asks the guard `folder.move`; `folder.share` (`GET` and `POST`) is the artifact share
+  route's shape without settings (its view lists the link's guests to the owner, and `guests` only removes them),
+  checked whole (`changeFolderShare`, which every caller hands its guard call), asking the guard `folder.share` with
+  `via`; the audit actions are `folder.create`, `folder.rename`, `folder.update`, `folder.delete`, `folder.share`,
+  `folder.join` and `folder.move`, and no `share.changed` or `share.invited` event is sent. Migration 15 adds
+  `folders.home_artifact` (`folders.update`'s `home`: an artifact directly in the folder; cleared, with an etag bump,
+  when it is moved out, trashed or deleted) and `folders.link_key` (unique per owner). **Pages** (`app/folder-page.ts`):
+  `/f/:id` serves the home artifact's reading view, or with no home or `?list` the home page with
+  `HomeBoot.folderPage` (a folder guest, who has no library, gets a server-written listing); `/f/:id/:item` is the
+  reading view, the Shell booted as `/a/` boots it with a server-written rail (`withRail`: the folder's name, All
+  contents, a `<details>` tree of what the person can open, a `popover` drawer below `NARROW_PX`, no script); an item
+  outside the subtree or not openable is a `302` to `/f/<id>`; no Open Graph tags, a generic title. **Guests**
+  (`OA_GUESTS` on): `/s/<token>` of a folder link joins an anonymous visitor by name (`folderGuestVisit`) as a `guests`
+  row whose `artifact_id` is the folder id, with a cookie per folder (`oa_fguest_<folder id>`, `__Host-` on https; at
+  most `MAX_FOLDER_GUEST_COOKIES` read, `core/auth/session.ts`); `authenticate` takes the page's `folderId`, and with an
+  artifact guest cookie too the link that gives more now wins (`guestStanding`). Such a principal is a `GuestPrincipal`
+  with `folder`; `sharedRole` gives it the folder role, sessions, page tokens and streams treat it as an artifact's
+  guest (the stream's known set is the subtree). Deleting the folder or resetting its link removes its guests. A
+  signed-in person joins with a `folder_guests` row (`folderLinkVisit`). **Discovery** says `live.folders` (`max` from
+  `FOLDER_LIMITS.folders`, `sign_in: true` when guests are off; a plugin's `capabilities.live.folders` is capped the same
+  way). **The Link** (`core/link/folders.ts`, `LINK_FOLDER_ROUTES`, `share` scope, `hello.features.folders`):
+  `link.folders` puts a computer's folder whole, found by owner and `link_key` (guard `folder.publish` first; `access`
+  only when it makes the folder, through `changeFolderShare` with `via: 'link'`; subfolders by key within the root's
+  subtree, a key used elsewhere 409; subfolders no longer sent deleted with `contents: 'up'`; items filed with no
+  preview to confirm, the guard `folder.move` and an audit entry when access changes; `remove` names artifacts the
+  computer took out, each moved to the top level by the same path while it is the caller's own and in the subtree
+  (trashed or not; any other id skipped silently); 201 when made);
+  `link.folders.stop` makes it restricted, removes its shares, turns its links off and forgets the keys of its subtree;
+  `link.folder.share` is the Share route for the caller's own folders. Both routers register all of it
+  (`app/routes.ts`, `packages/host-cloudflare/src/site.ts`, `AGENT_ROUTES` in `host-cloudflare/src/agents.ts`). The site's home page is
+  the library page: `SiteHome` (`packages/shell/src/home/components/SiteHome.tsx`) mounts the whole `ArtifactsPage` on
+  `siteApi` (the page's routes over the Library API, `site-library.ts`) and `siteHost` (opening, `folderLink`, `shareFolder`),
+  with the site's name as the title (`siteWords`), Upload (button and drop) and the account (or Sign in) in
+  `headingTools`, and the site's links (`siteLinks(…, 'home')`) at the foot of the window. Its Settings
+  (`siteSections`, `siteSettings`) are the site's own sections in `settingsSections` (Types and Trash,
+  `components/SiteSettings.tsx`) and, when the site lets viewers use their own key, the shared Models, Access & limits
+  and Usage sections on the browser-kept model routes (`SettingsApi.browserKeys`); someone not signed in gets no
+  Settings and no folders. It keeps `/f/<id>` and the page in step (`folder-address.ts`), and `FolderShareDialog` draws the Share dialog with the
+  Share panel's own parts (`packages/shell/src/components/CloudShare.tsx`, which `SharePanel` uses too).
+  Not built: public folders and folders in the site's MCP tools. The user guide is `docs/library.md`; `e2e/site-folders.test.mjs` drives
+  it.
 - **Starting without an agent** (`libraryCall` in `packages/daemon/src/daemon.ts`): `artifacts.create` makes an
   artifact as `open-artifacts-home`, then clears `owner` and `createdBy`; it writes only `.artifact.json`, so `bootOf`
   says `empty` (no `detect` file) and `shellBoot` returns before opening the page, and the Shell shows `EmptyArtifact`
@@ -391,10 +531,11 @@ at a file that exists in this repository.
   (a refused one leaves no record, and no folder that holds only its marker), and so does `artifacts.blank { id }`, the
   Shell's **Start blank** on an empty artifact (its owner stays as it was). `artifacts.open`, `artifacts.preview` and
   `Artifact open` open the page without looking at `empty`, so they write the starting files too. `BUILTIN_START`
-  (`packages/protocol/src/library.ts`) is the one list of which built-ins the home page's **New** starts blank
+  (`packages/protocol/src/library.ts`) is the one list of which built-ins a home page's New starts blank
   (`docs`, `sheets`, `whiteboard`, `slides`, `design-system`) and which it makes as before for an agent (`design`, `data`,
-  `motion`, `page`; a Page is never empty); the home page (`createGroupOf` in `packages/shell/src/home/model.ts`) and the Shell's
-  `EmptyArtifact` read it, and types people make keep their own group. `artifacts.add { folder }` adds an artifact
+  `motion`, `page`; a Page is never empty); the library page's type tiles (`libraryHost` in
+  `packages/shell/src/home/library/page.ts`, Desktop's `tileGroups`), and the Shell's `EmptyArtifact` read it, and types people make are made empty,
+  for an agent. `artifacts.add { folder }` adds an artifact
   folder on this computer through `adoptFolder` (its `.artifact.json`, else a type's marker files; owned by nobody),
   answers a folder the library has already as it is (its owner kept), and refuses with `conflict` a moved folder whose
   `.artifact.json` id is a record whose folder is gone (that one is relocated instead); it does not go through
@@ -557,10 +698,10 @@ at a file that exists in this repository.
   record keeps `project` (`ArtifactRecord.project`, never in `.artifact.json`), and "this project's artifacts" in
   `list`, `quickstart`'s `existing` and `related` are the records of the caller's project or under its workspace.
   The Library API hands the project on as `ArtifactView.project`. Both lists show and filter by it with the protocol's
-  `projectChoices` and `projectName`: the daemon's home page (`packages/shell/src/home`: a chip on each card, a row of
-  projects above the grid, and `forHost` counting an artifact made for the host workspace's project as the workspace's)
-  and the library page (`packages/library-page`: `PageArtifact.project`, `Filters.projects`, the filter menu's Project
-  submenu, the search), which Desktop and the DSH plugin mount.
+  `projectChoices` and `projectName`: the library page (`packages/library-page`: `PageArtifact.project`,
+  `Filters.projects`, the filter menu's Project submenu, the search), which the daemon serves at `/` and Desktop and
+  the DSH plugin mount, and the older home bundle (`packages/shell/src/home`: a chip on each card, a row of projects
+  above the grid, and `forHost` counting an artifact made for the host workspace's project as the workspace's).
   When the location came from the harness default and the daemon makes `<workspace>/<artifactsDir>/` in a Git checkout,
   it writes a `.gitignore` (`*`) there. A `root` outside the caller's workspace adds a note to the create result (the
   agent may send files with `publish`'s `files`). `open-artifacts config [list] | get | set | unset [--project | --local]`
@@ -624,7 +765,7 @@ at a file that exists in this repository.
   there (`personOnly`, `type-enable`/`type-disable`/`type-trust`/`type-untrust`). Each change is logged as an
   `audit:` line, reloads the settings and broadcasts `types/changed`. The `types` route's `projects` lists the types of
   known project folders (session workspaces, trusted projects, the home workspace, projects a type was made in) for
-  the home page's Types tab. `type.icon` is a Library read: `api()` sends every other `type.*` name to the Type API.
+  the library page's Settings → Types (`packages/library-page/src/settings/TypesSection.tsx`). `type.icon` is a Library read: `api()` sends every other `type.*` name to the Type API.
   `types.from` takes `{artifact}` (a page artifact) or, with the token only, `{path}` (an absolute path to a page saved
   from claude.ai, `typeFromSaved`: `stripFrameRuntime`, `withInferredCapabilities` from `capabilitiesUsed`,
   `metadata.json` read as untrusted one-line text, `SKILL.md` from the `notes-for-claude` block via `pageNotes`).
@@ -688,6 +829,52 @@ at a file that exists in this repository.
   `OA_CONTENT_SAME_SITE` the engine is off. The site MCP's `publish` takes `capabilities` for a page (owner only);
   `link.import` and library uploads take a page by its `.artifact.json` (`importArchive`'s `markerTypes`).
 
+- **Site discovery** (`packages/host/src/core/app/discovery.ts`): `GET /.well-known/open-artifacts` on the app origin of both hosts (answered in `createAppHandler`, ahead of the cookie guard, never on a content host), built with `buildSiteDiscovery` from `OA_APP_ORIGIN`, `OA_SITE_NAME`, `OA_SITE_ICON`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE` and `OA_SHARE_PEOPLE` (`live.people`); `link.hello` gives the same name as `site: {name}` (`siteNameOf`); the per-account `capabilities` of `link.hello` come from the plugins' `capabilities` hook (`accountCapsOf`, checked like a client reads it, fails open). Reference: `docs/spec/site-discovery.md`.
+- **Sharing from the linked computer** (`link.share`, `packages/host/src/core/link/routes.ts`): `GET ?id=` answers the
+  `ShareView` the site's own Share panel reads, `POST` a `ShareRequest` changes it, for the token user's own artifacts
+  only. Both run the panel's code in `core/app/share.ts` (`shareViewOf`, `changeShare`: the same checks, `OA_LINK_MAX_ROLE`
+  and `OA_PUBLIC_ACCESS`, the `share.change` guard with the token's agent principal and `via: 'link'`, the `share.change`
+  audit entry with `actorKind: 'agent'` and the device's label, the `share.changed` event). They need the token's
+  `share` scope (`LINK_SHARE_SCOPE`) beside `link`, else 403 `scope_missing`: device approvals from this version grant
+  it and the approval page says so; older tokens and preset ones (`link-token`, the admin API) do not, and a refresh
+  keeps a token's scopes (stored as JSON in `agent_tokens.scopes`, so no migration). `hello` says `scopes` and
+  `features.share` (registered only with `LinkServices.share`, which the Node host gives from `rooms.connected` and the
+  Worker from `ctx.connected`; the hub, which serves only the event stream, has none). MCP tokens never carry `link`, so
+  the site's MCP still cannot change sharing.
+- **Guests switch** (`OA_GUESTS`, default on): off, `/s/<token>` (an artifact's link) answers 303 to sign
+  in with `return_to` the same link, for GET and the name form's POST, writing no guest and no cookie; `authenticate`,
+  the Library stream and `sharedRole`'s guest line ignore guests (`guestsOn` in `core/auth/session.ts`); a role for a
+  guest without an account is refused 400 `unsupported` while such guests stay listed (inactive) and removable.
+  Discovery says `live.guests: false` and forces it on a plugin's `capabilities.live`.
+- **People switch** (`OA_SHARE_PEOPLE`, default `email,domain,group`; empty or `none`: none; `HostConfig.sharePeople`):
+  `checkChange` (`core/app/share.ts`, behind `artifact.share` and `link.share`) refuses a grant or role change of a kind that is off, 403 `not_granted` with a sentence,
+  before anything is written (a `user` subject counts as `email`, `peopleKindOf`); removing one is allowed.
+  `sharedRole` skips grants of a kind that is off (`peopleKindOn`), so they stay listed but give nothing. Discovery
+  lists only the kinds that are on (none: no `people`), and `accountCapsOf` drops the others from a plugin's
+  `capabilities.live.people`.
+- **Sign-in through plugins only** (`OA_AUTH=[]`, `core/config.ts`): no built-in provider, so no owner key
+  (`POST /auth/owner-key` is a 404) and no `OA_OWNER_KEY`. `signInMethodsProblem` needs a running plugin with
+  `auth.signIn` or `auth.authenticate` (`Plugins.hasSignIn`, `.hasAuthenticate`): `startHost` throws a `ConfigError`
+  without one, `plugin check` reports it, and `createAppHandler` answers every request 500 with the sentence (a
+  Worker's report). `soleRedirect` (`core/auth/routes.ts`): with exactly one redirecting method (one OAuth/OIDC
+  provider or one plugin `auth.signIn`), `GET /auth/sign-in` answers 303 to its start with `return_to`, unless
+  `choose=1` or signed in; callbacks answer the sign-in page themselves (reason, "Try again with …"), so a failing
+  provider cannot loop. A plugin with `auth.signIn.state: true` gets a `randomToken` state sealed in the flow cookie
+  (`sealFlow`, provider `plugin:<id>`) at start; the callback opens it with the `state` query parameter (`openFlow`),
+  then records the state once (`useOnce` in `core/plugins/kv.ts`: an `INSERT … ON CONFLICT DO NOTHING` into
+  `plugin_kv` under `plugin_id` `host:once`, expiring with the flow, purged by `purgeExpiredPluginKv` in the upkeep of
+  both hosts; a second use is `bad_state`) before calling `finish`, clears the cookie, and falls back to the flow's
+  `return_to`. The built-in OAuth/OIDC callbacks record nothing: the provider's code is single use. `start` and
+  `finish` get `language` (`en`/`zh-CN`, from `pageLanguage`, feature `auth.signIn.language`). `finish` may answer
+  `{reject}` (`SignInError` `plugin_refused` with the plugin's sentence).
+- **Account linking** (`OA_ACCOUNT_LINKING`, `core/auth/accounts.ts`): `email` (default) links a new identity to the
+  user holding its verified email; `off` finds users only by `(provider, subject)` and moves a verified address to the
+  user who signs in proving it (`claimEmail`: the old holder's `email` emptied, audited `user.email_moved`), since
+  `users.email` is unique and grants by email, invitations and `OA_OWNERS` follow the address.
+- **Plugin host calls** (`core/plugins/site.ts`, `registry.ts`): `ctx.host.users.bySubject` (`findIdentity`),
+  `ctx.host.users.endSessions` (`Catalog.endUserSessions`: revokes agent tokens, deletes sessions; audited
+  `user.sessions_ended` as the plugin) and `ctx.host.usage` (`countOwnedArtifacts`, outside the trash; `bytes: null`,
+  sizes are not in the catalog).
 - **Site types** (`packages/host/src/core/catalog/site-types.ts`, `core/link/types-routes.ts`,
   `packages/host/src/node/site-types.ts`): migration 10 adds the `types` table (uid primary key, id unique, version,
   publisher, visibility, sha256, capabilities, network, `unpublished`). `SiteTypes` holds the rules, pure over a
@@ -722,7 +909,8 @@ at a file that exists in this repository.
   `published_by`, `third_party_notice`), creates them (`scaffold` writes `.artifact.json` with `typeUid` and
   `typeSource`; instructions = notice + SKILL.md) and refuses a delisted one (`not_granted` to managers,
   `type_missing` otherwise); its initialize prompt names built-in types only. The Shell home (`lib/site-types.ts`,
-  `home/components/SiteTypes.tsx`) draws the Types tab (`cloud.siteTypes`) and the type page as text. The daemon
+  `home/components/SiteSettings.tsx`, `home/components/TypePage.tsx`) draws Settings → Types (`cloud.siteTypes`) and
+  the type page, in the library page's look, as text. The daemon
   installs from `https://<site>/t/<id>` (`siteTypePageOf`): `LinkHub.siteTypePackage` uses the remote of that exact
   origin (`LinkClient.typesArchive`), else the public `types.package` address without credentials
   (`fetchTypePackageAnswer`); 401/403/404 become `unauthorized` / `not_granted` / `not_found` with the fix, the
@@ -737,9 +925,9 @@ at a file that exists in this repository.
   `published-here` (a non-installed local with that uid), `installed` (an install with that uid and the listed
   sha256), `update` (an install with that uid, other bytes), `clash` (a different uid holds the id), else `new`. Agents
   may read it as they may `types.preview` (`typesRefusal`: origin and cross-site checks); the answer always carries
-  `THIRD_PARTY_NOTICE`. The Shell home (`lib/connected-site-types.ts`, `home/components/ConnectedSiteTypes.tsx`)
-  reads it when the Types tab mounts and installs through `InstallTypeDialog` (`types.preview {url}`, then
-  `types.install`).
+  `THIRD_PARTY_NOTICE`. The library page's Settings → Types (`packages/library-page/src/settings/SiteTypes.tsx`, its
+  logic in `settings/logic/connected-site-types.ts`) reads it when the section mounts and installs through its install
+  dialog (`settings/TypeDialogs.tsx`: `types.preview {url}`, then `types.install`).
   The Cloudflare host keeps the catalog too (`packages/host-cloudflare/src/site-types.ts`): `SiteTypeServices` over D1
   (`type_packages`, `type_package_chunks`: 768 KiB chunks, 16 MiB a package, a version served only once `complete`),
   made on first use; an artifact's object copies its type's served files into its own SQLite (`catalogFrameTypes`,
@@ -860,12 +1048,13 @@ conflict merged and retried, and each `files` change event read and merged in pl
 
 ## Sharing to the web (`webshare`)
 
-One artifact gets a read-only link at the official share service (`share.endpoint`, default
-`https://open-artifacts.ai`). The person decides it: the command line (`open-artifacts account`, `open-artifacts share`,
+One artifact gets a read-only link at a share service: the official one (`https://open-artifacts.ai`) or another site
+the person added ([Sites](#sites-and-an-artifacts-shares-on-them) says how sites are kept; `share.endpoint` is the older
+key for the address). The person decides it: the command line (`open-artifacts account`, `open-artifacts share`,
 `packages/daemon/src/cli-share.ts`) and the Shell's Share panel ("Anyone with the link",
 `packages/shell/src/lib/web-share.ts` for its states and sentences, `SharePanel.tsx` for the section) drive the daemon's
 `webshare.*` routes; no MCP tool reaches
-them, and a request with `X-Open-Artifacts-Agent` or from another origin is refused. Contract and shapes:
+them (`Artifact import` only reads a share, below), and a request with `X-Open-Artifacts-Agent` or from another origin is refused. Contract and shapes:
 `packages/protocol/src/share.ts` and [docs/spec/share-service.md](../spec/share-service.md).
 
 | Module (`packages/daemon/src/`) | Responsibility |
@@ -875,12 +1064,128 @@ them, and a request with `X-Open-Artifacts-Agent` or from another origin is refu
 | `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts; a removed share the service restored gets the next share's revision, so its link stays); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
 
 The record keeps `share` (`ArtifactWebShare`, with the listing digest of the last revision sent, so a restart tells
-what changed while the daemon was off); `ArtifactView.webShare` shows it (the Share button, the home page and the
-library page mark it). `ShellBoot.webShare` says the daemon offers sharing. With `share.enabled` false, stop, refresh,
+what changed while the daemon was off); `ArtifactView.webShare` shows it (the Share button and the library page mark
+it). `ShellBoot.webShare` says the daemon offers sharing. With sharing off (`sharing.enabled` false, or the older `share.enabled`), stop, refresh,
 list, status and the account still answer; share, update, facts, sign-in and settings are refused. Deleting a shared
 artifact keeps its share (the record goes to the trash and can come back): the delete answer carries
 `webShare {url, manage}` (the agent's, `web_share`). Tests use the fake service in `e2e/lib/fake-share-server.mjs` on
 `127.0.0.1` (`packages/daemon/test/web-share*.test.ts`, `e2e/shell-web-share.test.mjs`).
+
+### Sites and an artifact's shares on them
+
+Sharing is one model: an artifact is shared **to a site**, in a **sync mode** (`snapshot`: the folder here is the
+original, the share service's protocol above; `live`: the site's copy is the original, the Link, `link.ts`), with some
+**access**. `packages/protocol/src/sites.ts` holds it: the site names (`LOCAL_SITE` = `local`, `OFFICIAL_SITE` =
+`official`, added sites by `SITE_NAME`), `SyncMode`, the discovery document and its checks (`readSiteDiscovery`,
+`buildSiteDiscovery`, `SiteCaps`, `SiteAccountCaps`, the fallbacks for servers without one), the settings' reading of the
+older keys (`SharingSettings`, `sharingOf`), what a client keeps of a site (`SiteView`, `SitesView`), an artifact's share
+on a site (`ShareTarget`, `SharesView`) and the two route families. The discovery document's reference is
+[docs/spec/site-discovery.md](../spec/site-discovery.md).
+
+| Module (`packages/daemon/src/`) | Responsibility |
+| --- | --- |
+| `sites.ts` | `SiteRegistry`: the one list of sites, always `local`, `official`, then the added ones in the order added. It is read each time from three places and none is moved into another: the settings through `sharingOf` (the `sharing` keys, and the older `share`, `cloud` and `remotes` keys), `remotes.json` (the sites connected through Link, with address and tokens, presets among them) and `share-accounts.json` (sign-ins to share services); a site's address (its origin) ties them together. `readSiteOffer` reads what a site offers (its discovery document, else `GET /api/v1/meta` for a share service and `/__open-artifacts/health` for a Link site, never following a redirect, with size and time limits) and keeps it a day, in memory and in `site-offers.json`; `capabilities` in `GET /api/v1/me` and `link.hello` change it for the account. The default site (`defaultId`), the site a first snapshot goes to when none is named (`defaultSnapshotEndpoint`), `add`, `signIn`, `signOut`, `remove`, `setDefault`, `setSite`. |
+| `shares.ts` | `Shares`: an artifact's shares on the sites, over three drivers that it wraps and adds nothing to: `local` (the type server's `/__open-artifacts/share`, kept in `.sharing.json`), `snapshot` (`WebShareHub`, the record's `share`) and `live` (`LinkHub`, the record's `remote`). At most one snapshot and one live share on the web per artifact; a second on another site is refused naming the first. `view`, `facts`, `start`, `update`, `settings`, `stop`, `refresh`, `stopAll`, `list`; what a site offers decides which `access`, `role` and `sync` are accepted (`unsupported`). `ArtifactView.shares` summarizes them. |
+| `cli-share.ts` | The `site` and `share --site` commands and their text. `share` without a site-only option is the older path through `webshare.*`. |
+
+Two route families, after `/api/open-artifacts.`, served by `Daemon.sitesCall` and `Daemon.sharesCall` and gated like
+`webshare.*`: from the command line (the daemon token) or this daemon's own Shell and home page, never from an artifact's
+page or another origin, and every route that changes something is refused to a caller that says it runs inside an agent's
+session (`X-Open-Artifacts-Agent`). Each change is an `audit:` line in `daemon.log`; no answer carries a token.
+
+| Routes | |
+| --- | --- |
+| `sites` (GET, `fresh=1` reads each site again), `sites.probe`, `sites.add`, `sites.add.wait`, `sites.add.cancel`, `sites.signin`, `sites.signout`, `sites.remove`, `sites.default`, `sites.settings` | The list (`SitesView`), what a site at an address offers before it is added, adding and signing in (a device approval, waited for in a loop), forgetting a sign-in, removing a site, the default site, and a site's switches (`enabled`, `stopShares`, `agentMayPublish`) or sharing as a whole (`enabled`, `autoShare`). |
+| `shares` (GET `id`), `shares.facts`, `shares.start`, `shares.update`, `shares.settings`, `shares.stop`, `shares.refresh`, `shares.list` | An artifact's shares on every site that is on, plus the ones that linger on sites turned off (`SharesView`); what the first-share question says; start, update (a new revision, or sync now), settings (`auto`, `allow_copy`, a dashboard's `data`, and for `local` the general access and links), stop, read again, and every artifact of this computer shared anywhere or on one site. |
+
+A site turned off (`sharing.sites.<name>.enabled: false`) answers 403 `site_disabled` to everything but `shares`,
+`shares.stop` and `shares.refresh`, so what was shared before can always be seen and stopped; an unknown site is 404
+`site_unknown`. `sharing.enabled` false refuses a first share on any site on the web (`share_disabled`) and stops automatic
+updates and automatic sharing; `local` is not affected. The library list takes `sharing=shared|private` (shared on any
+site, or on none).
+
+**Settings** (`packages/protocol/src/settings.ts`, `SharingSettings`; `packages/daemon/src/settings.ts`, `config.ts`): the
+person's own file only (`projectSettingsOf` ignores `sharing`). `sharing.enabled`, `sharing.defaultSite` (an empty string
+is "none chosen": the older keys and the install preset are not read for it), `sharing.autoShare` (`manual`|`auto`) and
+`sharing.sites.<name>` (`url`, `enabled`, `agentMayPublish`, `addedAt`). `sharingOf` reads the older keys where the new
+ones are unset (`share.enabled`, `share.endpoint`, `cloud.default`, `cloud.publish`, `remotes.<name>.agentMayPublish`);
+the daemon writes only the new keys (`saveSharingSettings`) and leaves the older ones. `config set` takes
+`sharing.enabled`, `sharing.defaultSite` and `sharing.autoShare`, and still takes `share.enabled` and `share.endpoint`,
+which it writes as the new keys. Install presets add `OPEN_ARTIFACTS_DEFAULT_SITE` and `OPEN_ARTIFACTS_OFFICIAL_SITE`
+(`preset.ts`). `LinkHub` keeps `remote add | list | status | remove | default | auto` and `publish | unpublish` working on
+the same data: its default and automatic-publishing writes go to `sharing.defaultSite` and `sharing.autoShare`.
+
+The person's commands are refused inside an agent's session by `agent-session.ts`, which also tells the person's own
+`agentMayPublish` for a site: with it set, a live share to that site and its `--stop` go through for the agent (never
+`--with-type` or `--data`). Tests: `packages/daemon/test/sites.test.ts` against the fake services in `e2e/lib/`.
+
+**A site with both ways on two origins.** The official site takes snapshots on its own origin and live artifacts where
+its discovery's `live.api` says (`SiteRegistry.liveOriginOf`, `SiteView.liveUrl`); it is one site, and
+`siteIdOfRemote` maps the remote of its live origin back to it, so `Shares` and the summaries show one card. Its two
+sign-ins are kept apart (`SiteView.accounts.snapshot | live`). Capabilities come from the share service's `me` first,
+then the Link's `hello`, which wins. `syncStanding(caps, 'live') === 'upgrade'` refuses a live share with 403
+`upgrade_required` (`current.url`: the upgrade page); a live share the account may no longer change is
+`ShareTarget.locked`; a site whose live links admit only signed-in people sets `ShareTarget.guests: false`.
+
+**Turning a share into the other way** (`Shares.start` with the other `sync` on the same site, `toLive` / `toSnapshot`;
+`ShareFacts.convert` says what would happen). Snapshot to live: publish, then `WebShareHub.setLiveUrl(id, url)` PATCHes
+the share's `live_url` so its page redirects; a service without the field answers 400, which becomes a
+`SharesView.warnings` line and leaves the live share in place. Live to snapshot, in this order, stopping at the first
+failure with what was done: sync from the site, send the snapshot (update, or a new share), `setLiveUrl(null)`, then
+unpublish. A failure partway keeps its own code and carries `current: ShareConvertFailure` (`{ step, done }`); a
+warning also comes as `SharesView.warningDetails` with a `ShareWarningCode`. A converted share (`record.share.live_url`
+and `record.remote` on the same site) shows as the live share with `ShareTarget.redirectedFrom`; stopping it stops the
+snapshot first. Each conversion is an `audit:` line. An artifact waiting for automatic sharing (`LinkHub.autoState`)
+shows as `ShareSiteView.autoShare` on the card of the site it goes to; a failed try tells the panel
+(`LinkHubOptions.autoChanged` → `artifacts/changed`).
+
+**A copy from a copy link** (`packages/daemon/src/share-copy.ts`; the link's parser `parseWebShareCopyLink` and the
+shapes in `packages/protocol/src/share.ts`). Anyone may make one, an agent included: it reads a share, it shares
+nothing. `fetchSharedCopy` reads `https://<host>/a/<id>/copy.json` (no redirect, no token, no cookie, a time limit per
+answer and per file), then the manifest on the content origin it names, then every file from that origin, six at a
+time, with `sec-fetch-dest: empty`, checking each size and sha256; the first failure stops the rest and nothing is
+written. The files and a marker (`{type, release: type_release}`) become an archive in memory (`ArchiveEntry.data`),
+and `Daemon.importArchive` takes it the way it takes a zip (`readArtifactArchive`, `unpackArtifactArchive` into a dot
+folder, a new id; `type_missing` when no type of this computer opens it), then adds it, writing an `audit: imported
+<copy link> (a copy of <share page>)` line. Two ways in: `Artifact {action: "import", source}` (`tools.ts`
+`importShared`; the session owns the copy and it opens in the session's app) and `artifacts.import` with JSON
+`{url, folder?}` (`open-artifacts import <copy link>`). Limits (`SHARE_COPY_LIMITS`, within the import's): 65,534 files,
+256 MiB a file, 1,472 MiB in all. Tests: `packages/daemon/test/share-copy.test.ts` (a copy-link service of its own on `127.0.0.1`) and
+`e2e/share-copy.test.mjs` (the fake, a deck shared by the CLI and copied by the CLI and over `/mcp`).
+
+**A copy of a design canvas shared on claude.ai** (`packages/daemon/src/claude-artifact.ts`). Claude's design canvases
+keep the files of the `design` type (`project/canvas.json` and `.dc.html` artboards), so the same two ways in take
+their link, and so does the home page's Import from link: `packages/daemon/src/import-link.ts` tells a copy link from a
+claude.ai link (`importLinkOf`, on the protocol's `importLinkKind`, else `invalid_argument`) and hands back either copy
+in one shape (`fetchLinkedCopy`: the archive, title, audit label, `copied_from`, `files`, `bytes`, `notes`), which
+`Daemon.importArchive` takes as above. `parseClaudeArtifactLink` (`packages/protocol/src/claude-link.ts`, which the
+library page reads links with too) takes `https://claude.ai/artifact/<id>` or `…/code/artifact/<id>` (query and fragment dropped; that page is
+`copied_from`) or the content origin `https://<uuid>.frame.claudeusercontent.com/…`. `fetchClaudeCopy` reads the page
+without cookies; its `<html>` names the content origin (`data-frame-uuid`, `data-frame-uchost`), which must be exactly
+`https://<that uuid>.frame.claudeusercontent.com` (else `download_failed`, nothing read from it). On it, `/_f/current/`
+redirects (302) to `/_f/<ver>/`, the one redirect taken and only to the same origin; 403, 404 or 410 there or on the
+page mean the artifact is not shared publicly (`not_found`, with a fix: ask the owner to share it with anyone who has
+the link), and a Cloudflare challenge (`cf-mitigated: challenge`) is `download_failed`. `/_f/<ver>/_files.json` lists
+the version's files, as a list of paths or an object of `{size, sha256}` per path (then checked,
+`checksum_mismatch`). Without `project/canvas.json` the artifact is refused with `unsupported`, saying what its files
+make it (a slide deck, a design system, an artifact of another type, or a page). For an artifact of another type, its
+`SKILL.md` (at most 256 KiB) is read: named `pages`, it is the Claude Docs viewer, and the refusal says the artifact
+is a Claude doc whose text stays in Claude Docs, its fix to export each tab as Word or Markdown and import the files
+into a doc (a `SKILL.md` that cannot be read leaves the plainer refusal). Only `project/` files
+are read (`/_f/<ver>/<path>`, each path checked by `webSharePathProblem`), not Claude's editor (`artifact-type/`,
+`SKILL.md`, the top `index.html`); then every upload their text names as `/_blob/<id>`, from the origin's
+`/_blob/<id>`, six at a time, stored as `_blobs/<id>.<ext>` (the extension from its media type). An id that is not 32
+hex digits gets the first 32 hex digits of its bytes' sha256 and every reference is rewritten; an upload the origin no
+longer has (403, 404, 410) is left out and named in `notes`, which the tool result and the route's answer carry. The
+archive's folder is named from the canvas's title (`claude-design` without one), with a marker `{type: "design"}`.
+Same limits and time limits as a copy link (`SHARE_COPY_LIMITS`, 30 s an answer, two minutes a file); no token, no
+cookie, `https` only (plain `http` only on loopback, where a page may name a loopback content origin, for tests); any
+failure writes nothing. Comments and the artifact's stored data (shown only to signed-in viewers) are not copied. The
+audit line reads `audit: imported <claude.ai page> (version <ver>)`. Tests:
+`packages/daemon/test/claude-artifact.test.ts` (claude.ai and its content origins faked on `127.0.0.1`) and
+`e2e/claude-import.test.mjs` (`e2e/lib/fake-claude-server.mjs`: a canvas copied by the CLI and over `/mcp`, opened in
+the Shell with its artboards and uploads; a canvas not shared and a slide deck refused); the home page's import of one,
+its notes and its refusals in `e2e/library-import-link.test.mjs`.
 
 ## Harness API & agent-product integration
 
@@ -935,7 +1240,13 @@ link sets `ShellBoot.snapshot` (the home link, when it was updated) and calls `s
 the main action, whose state machine is `nextRunState`, and the rows of the menu the title opens, cleaned by
 `menuRows`; the bar's title is `'snapshot-menu'` when there is an updated time or a row). The store keeps such a boot as a viewer's
 with no daemon behind it (`bootAsKept`: `typeServer: { role: 'viewer' }`), and `App` leaves out the Ask pane and the
-usage notice. See [embedding](../integrating/embedding.md#a-read-only-snapshot-for-anyone-with-a-link).
+usage notice. See [embedding](../integrating/embedding.md#a-read-only-snapshot-for-anyone-with-a-link). A page that mounts it for a type server's
+boot may keep the artifact's title and thumbnail itself (`setDetailsHost`, `shell/details-host.ts`): `detailsRights`
+then gives Edit details what that page keeps, and `saveDetails` saves through it instead of the Library. A doc keeps
+its title in its own data, so `saveDetails` renames it through the page (`renameInPage` in `bridge.ts`): a
+`chrome_cmd rename` with a `request`, answered by `chrome_rename` (`done`, `refused` or `failed`; the page then shows
+no toast of its own). A page that does not answer within `RENAME_TIMEOUT_MS` (15 s) has saved it when the title it
+reports by then is the new one.
 
 Between the Shell and its framed page, `bridge.ts` speaks the chrome messages of the same file (`chrome_hello`,
 `chrome_report`, `chrome_cmd`). The Shell covers the frame while its document loads and lifts the cover on the page's

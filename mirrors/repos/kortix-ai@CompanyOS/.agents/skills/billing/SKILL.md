@@ -23,13 +23,19 @@ Change the code and the spec together.
 - **Prices live in code once.** Credits: `billing/services/tiers.ts`. Compute:
   `platform/providers/compute-rates.ts`, mirrored by
   `packages/ui/src/internal/billing/compute-pricing.ts`. Model fee:
-  `LLM_PLATFORM_FEE_PERCENT`. Residential proxy: Platinum's charge, passed
-  through (`billing/services/residential-proxy-charges.ts`). Dictation:
+  `LLM_PLATFORM_FEE_PERCENT`. Residential proxy and browser CAPTCHA solves:
+  Platinum's charge, passed through (`billing/services/residential-proxy-charges.ts`). Dictation:
   `DICTATION_CREDITS_PER_MINUTE` in `tiers.ts` (1 credit a minute, every plan).
   Storage:
   `STORAGE_RATES_USD_PER_GIB_HOUR` in `compute-rates.ts`, Platinum's volume
   and box disk prices × `PLATINUM_MARKUP` (`billing/services/storage-charges.ts`,
   `box-disk-charges.ts`).
+  Managed email (`<name>@kortixmail.com`): `EMAIL_INBOX_MONTHLY_PRICE_USD` and
+  `EMAIL_MESSAGE_PRICE_USD` in `tiers.ts`, Resend's own price with no markup,
+  charged per 30 days, per received email and per recipient of a sent email
+  (Resend's own count), from the webhooks and a 15-minute reconcile against
+  Resend (`channels/email/billing.ts`, `worker/jobs/email-billing.ts`). An inbox on
+  the workspace's own Resend key is free.
 - **Customers always see their state.** A new plan state needs an
   account-state field and a visible label.
 

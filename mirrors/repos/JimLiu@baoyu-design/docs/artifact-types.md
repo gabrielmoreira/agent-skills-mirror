@@ -9,7 +9,7 @@ Open Artifacts ships with **9 built-in artifact types**. Each type combines a pl
 | Type ID | Guide | Best for | Storage & folder marker | Imports | Exports | Uses Design System |
 | --- | --- | --- | --- | --- | --- | --- |
 | `slides` | [Slides](types/slides.md) | Presentations, pitch decks, talks, review decks | Project files (`project/deck.json`) | Images, video, fonts | PDF, PPTX, HTML, PNG from **Download** | Yes |
-| `design` | [Design](types/design.md) | UI screens, landing pages, app mockups, clickable prototypes, posters, print pieces | Project files (`project/canvas.json`) | Images, video, fonts, CSS/JS | PNG, JPEG, PDF, HTML (+ Figma capture, Entire project (.zip), split into numbered zips when large) | Yes |
+| `design` | [Design](types/design.md) | UI screens, landing pages, app mockups, clickable prototypes, posters, print pieces | Project files (`project/canvas.json`) | Images, video, fonts, CSS/JS; a design canvas shared on claude.ai, from its link | PNG, JPEG, PDF, HTML (+ Figma capture, Entire project (.zip), split into numbered zips when large) | Yes |
 | `design-system` | [Design System](types/design-system.md) | Brand books, design tokens, typography, live component previews, asset libraries | Project files (`project/design-system.json`) | Codebases, design files, brand assets | Installed by other types (auto-generates `tokens.css`, `manifest.json`, `api/`) | — (is the source) |
 | `whiteboard` | [Whiteboard](types/whiteboard.md) | Brainstorms, retros, flowcharts, architecture diagrams, mind maps, workshops | Live doc store (`db/board/meta.json`) | Images, SVGs, embeds | PNG, animated GIF and MP4 video of flowing arrows (+ `.zip` archive) | No |
 | `sheets` | [Sheets](types/sheets.md) | Budgets, trackers, schedules, record tables, financial models with live formulas | Workbook edit log (`sheet/sheet.json`) | CSV | XLSX, CSV (+ `.zip` archive) | No |
@@ -22,10 +22,11 @@ Design supports area comments that follow the reviewed part of a layout and tell
 
 ### Making one without an agent
 
-The home page's **New artifact** offers every built-in type, in two groups. **Start right away** (Docs, Sheets, Whiteboard,
-Slides, Design System) makes the artifact with its type's starting files and opens it in its editor, so you can write
-it yourself; on a Design System's welcome page, **Start by hand** goes to its sections to add colors, type and
-spacing. **Make with an agent** (Design, Data, Motion, Page) makes the artifact for an agent to build, because
+The home page's type tiles, under **Make something new**, offer every type you can make (Open Artifacts Desktop's
+home tab groups the built-in ones by how they start). A tile makes an untitled artifact of its type and opens it.
+Docs, Sheets, Whiteboard, Slides and Design System start right away: the artifact gets its type's starting files and
+opens in its editor, so you can write it yourself; on a Design System's welcome page, **Start by hand** goes to its
+sections to add colors, type and spacing. Design, Data, Motion and Page are made for an agent to build, because
 building these by hand is not there yet: Design, Data and Motion open empty, on a page that hands them to an agent.
 Write what it should be in **What should it be?** (its subject, content, audience, brand), then pick who builds it
 under **Hand it to an agent** and click **Hand over**: a session that is online now in one of your agent apps, or a
@@ -42,9 +43,9 @@ what you send: it starts on the artifact's current session, and you can pick ano
 which moves the artifact there (useful when the session that had it is gone). With no session online, start one
 in an agent app and paste the prompt under the picker into it (**Copy**): what you wrote goes before it. With nothing
 written and nothing in the title, the agent asks you what it should be first.
-An empty artifact of a "start right away" type also shows **Start blank** in the Shell, which keeps the artifact's
-owner. Types made on this computer are listed after these, as before. Whatever you make on the home page belongs to
-no agent session until one takes it over.
+An empty artifact of a type that starts right away also shows **Start blank** in the Shell, which keeps the
+artifact's owner. Types made on this computer have tiles too, and open empty for an agent like Design. Whatever you
+make on the home page belongs to no agent session until one takes it over.
 
 ## Which type should I choose?
 
@@ -124,7 +125,7 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 ## Cross-type workflows
 
 - **Design System → Design / Slides / Data / Motion**: Create a brand kit once (`design-system`), then tell your agent *"use our Acme design system"* when making a UI mockup, pitch deck, dashboard, or launch animation. The agent installs the system's tokens, fonts, and (for Design) live component bundles so the editor's color/type pickers reflect your brand.
-- **Your own types**: Because each type is a self-contained folder with `artifact-type.json`, you can make your own: `open-artifacts types new <id>` (or **New type** in the home page's Types tab) writes one that works as is, `open-artifacts types from <page artifact | saved page>` turns a page (or one saved from claude.ai) into one, and `open-artifacts types check` says what is wrong. A project's types are limited (like an installed type's) until you trust the project; you can turn any type off. `open-artifacts types publish <id>` puts a type of your own on a Node site, so artifacts of it publish there. See [Making your own artifact types](custom-types.md). Agents discover everything available via `Artifact {action: "list", scope: "types"}`.
+- **Your own types**: Because each type is a self-contained folder with `artifact-type.json`, you can make your own: `open-artifacts types new <id>` (or **New type** in the home page's **Settings → Types**) writes one that works as is, `open-artifacts types from <page artifact | saved page>` turns a page (or one saved from claude.ai) into one, and `open-artifacts types check` says what is wrong. A project's types are limited (like an installed type's) until you trust the project; you can turn any type off. `open-artifacts types publish <id>` puts a type of your own on a Node site, so artifacts of it publish there. See [Making your own artifact types](custom-types.md). Agents discover everything available via `Artifact {action: "list", scope: "types"}`.
 
 ## Detailed guides by type
 

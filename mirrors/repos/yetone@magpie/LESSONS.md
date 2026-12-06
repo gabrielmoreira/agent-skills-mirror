@@ -287,7 +287,13 @@ switch. No shell is not the same as safe.**
   and renames it over the old one.
 - Write through temp-and-rename, and keep the last good read when a parse
   fails.
-- Seen 1× (2026-10-14).
+- 12-05: a748f5c8af's followSavedAddr woke on os.WriteFile's truncate,
+  read settings.json empty, took settings.json.bak (an older port) in its
+  place and moved the gateway there; ubuntu CI saw it stuck on
+  127.0.0.1:3425 (#9094, 7a88508ef1). A last good generation is right for
+  a crash, not for a file being written now: a reader that acts on the
+  file (moves, deletes, sends) waits for it whole.
+- Seen 2× (2026-10-14, 2026-12-05).
 
 **A pinned hash or a new download source is checked against the vendor,
 and trusted only as far as who can write it.**
@@ -569,7 +575,14 @@ throws the file away and reads every call shard again.
 - Before editing a file in either embed list, ask whether the change has
   to be there. If it does, say in the body that the cache rebuilds, and
   what that costs on a long history. A tidy-up there is never free.
-- Seen 1× (2026-11-27).
+- 12-06: a610e77382 paced the Routing trace (in internal/gateway) and,
+  beside it, threaded the shared settings through ledger.go's pricers
+  for a smaller saving. Its body didn't name the rebuild. It shipped in
+  v0.1.5765 to v0.1.5767 before 6d8e0e7189 put ledger.go back, so who
+  took one of them rebuilds twice. `git diff <last tag> --` the embed list
+  before pushing; a guard test that fails when the list's hash moves
+  without a line in the body would hold it.
+- Seen 2× (2026-11-27, 2026-12-06).
 
 **A full run gives the slow packages room.** `go test ./...` at the default
 10m timeout times out in internal/gateway (#2108), and under load in
@@ -1121,15 +1134,33 @@ every route and field, not only its own tests.**
   or field; `grep -n` the parity map for the route before pushing.
 - Seen 2× (2026-11-11, 2026-11-12).
 
-**A test that bounds a process-wide counter takes the least of several
-rounds.** runtime.MemStats' TotalAlloc and Mallocs count every
-goroutine, another test's still at work included.
-- #8886 (12-02): kept model counts went red on ubuntu CI at 238800
-  bytes from os.Environ() sized by earlier tests' Setenv.
-- #7032 (12-04): one poll's 4.16 MB against a 3.55 MB bound on macOS
-  CI, red on main. 8c00b130f5 grows the session before each of five
-  polls and bounds the least; broken by hand, the least is 7.66 MB.
-- Seen 2× (2026-12-02, 2026-12-04).
+**When the whole suite can't run, the run picked instead covers every
+test of the path the change reaches, not the change's own words.**
+- 1dda50ce2a (12-06) asked the last try left again when slow to start
+  (`lastCut` in the gateway's walk). Every suite queue was full, so it
+  ran -race of "the FirstToken, slow-rest and group-budget tests" and
+  shipped. TestGroupSlowMemberAsksTheMemberLeftOut, in the same package,
+  walks the same group with a member resting a moment; the new cut
+  counted the slow member as the last one and asked it twice. Red on
+  all three CI jobs (#9166), and under v0.1.5768 to v0.1.5770.
+- A filter named after the new feature finds the new tests. Name the
+  tests that reach the function you changed instead (`grep -ln` its
+  callers' names in the package's tests), or run the one package
+  whole; a slow package is still cheaper than a red release.
+- Seen 1× (2026-12-06).
+
+**A fix that adds an exception to a rule tests the rule still holds
+where the exception doesn't apply, and updates the doc that states it.**
+- fc8eb2d23c (12-06, this loop's own) fixed #9166: a slow last try now
+  asks a member left out as resting a moment before it is asked again.
+  Its run covered the red test only. Nothing showed that a group's real
+  last one is still asked again on a new connection, and
+  docs/subsystems/gateway-routing.md still said the last one always is.
+  989463a953 added both, with each side broken by hand.
+- The same fix was written twice: #9166's claimant had one ready but
+  unpushed and hadn't answered the issue. A claim with work in progress
+  says so on the issue; a taker asks once more before writing its own.
+- Seen 1× (2026-12-06).
 
 **What saves a file writes where it read it, not where a path names
 it at the end.**
@@ -1316,6 +1347,21 @@ cause:
     subtest of the same test. 27 issues titled "under load" were opened
     on 10-16 and 10-17. Fix the class (wait on state, room on both sides) instead
     of filing one a test.
+  - 12-05: #8781 was filed on 12-03 as a red under load that "passed 3
+    of 3 alone" and went red on macOS CI two days later. It was a real
+    race: moejs's memory limit and the helper's heap watcher guard one
+    cap, and the watcher ended the process while the script's own
+    "memory" reply was still being written, so the agent was told "its
+    runner quit" (5c94454417). When two guards share one limit, the one
+    that loses the race still has to say why.
+  - 12-05: the same class, filtered one test at a time. WebKit's
+    "ResizeObserver loop completed with undelivered notifications" page
+    error got an inline filter in 38 commits since 11-01 (the latest
+    41400f32d8), 61 files carry it in five spellings, ~1900 don't, and
+    about ten open issues name one test each. A window error listener
+    in the page doesn't hide it from Playwright, so the fix is one
+    shared filter or the app not causing it (#9155). Before adding a
+    filter to one test, grep how many already have it.
   - 10-28: the same on a third day. JoeyWu-tech posted a patch for
     #3568 (TestHandedOverGatewayFinishesItsStream, a real handover drop)
     on 10-25, with a reproduction and red-on-old tests. Nobody ported it
@@ -1708,6 +1754,12 @@ standards since 10-18, widened to a worktree and its logs. See
 
 ## Moved to the code standards
 
+- **A bound on process-wide bytes measures the call alone** (12-02,
+  12-04, 12-06). On 12-06 #7032 came back on macOS CI at 34d882f53d
+  after 8c00b130f5 took the least of five polls: the extra bytes were
+  in every round, from os.Environ() copying ~25,000 slots earlier tests
+  left. A profile of the full package run against a lone run found it;
+  00bf1c0852 compacts the environment first.
 - **A path or rule that differs by OS is tested on each OS** (10-11,
   12-04, 12-05). On 12-05 32a6edd7ae's TestCindyOffReadsNoneOfItsAgyOrCodex
   placed Cindy's files under CindyDirs() and then set XDG_CONFIG_HOME.
@@ -1779,6 +1831,9 @@ standards since 10-18, widened to a worktree and its logs. See
 - **A red's issue is read to its last comment, and a patch on it is
   taken first** (10-12, 10-17, 10-27, 10-28). On 10-28 JoeyWu-tech's
   #3568 patch sat three days until CI went red on it again (11c427eaa).
+  On 12-05 #7605 (settings-search, both engines) got "Seen again …, not
+  taking it" at c7e0c7fa84, after 12-04's f67b6f6e7b had named it red
+  and taken none; nobody owns it.
 - **A mover's min is npm's version when the change lands** (10-16,
   10-18, 10-24). On 10-16 19e9fc47f raised Cursor's min a version behind
   npm, and 53009f81a left Factory one behind (#2557). On 10-18 zed 0.1.9
@@ -1817,6 +1872,12 @@ each one.
 - **A test that fails on main is a bug to fix now** (10-05, 10-06, 10-07).
   On 10-07 dcbae2ef, 76d82528, b2345078, 07e246e5 and e95852e3 each shipped
   past "fails the same on origin/main".
+  On 12-05 #7605, red since 11-24 and passed by as "the same on main"
+  for 11 days, was two real bugs: e5c2eb9415's /api/page count went
+  through the write path and dropped every held list on each Plugins
+  opening (a602dee47f), and the search's "near" fallback found "up"
+  and "on" inside other words (dadd8531a4). The test was right both
+  times; each took under an hour once someone owned it.
 - **Merge only the reviewed head, and write what was run before the merge**
   (10-05, 10-06, 10-07). On 10-07 #1037 merged with no record.
 - **Real use before building on it, or telling users it works** (10-05,
@@ -1826,6 +1887,13 @@ each one.
 - **GUI tests in both engines, at narrow widths, in every language**
   (10-05, 10-06, 10-08). Acceptance criterion 4. On 10-08 aff4f9f2's zh-TW
   missed later strings, and usage-ledger was red ~7h after 586f2bce.
+  On 12-05 01189746be put the risk mark inside the Claude editor's row
+  name and ran ~60 GUI files "that touch the Claude editor", but not
+  settings-groups, which reads those names: red in en and zh on both
+  engines for 12 hours, unfiled, until #9107 (20ac676105). Its body
+  left the whole GUI suite to a run "after this push", whose result is
+  nowhere. Grep the tests for the selector a change writes into, not
+  only for the page's name.
 - **Whatever a test starts ends when the test does** (10-06, 10-08,
   10-11). On 10-11 a CLI-identity ask outliving its test wrote into the
   next test's folder (#1524). 4ee3a76b fixed it in the gateway's TestMain
@@ -1833,6 +1901,13 @@ each one.
   the gateway isolates itself without testenv and never set the marker, so
   #1524 came back on CI (a349de82). A guard test now fails if the gateway's
   TestMain doesn't set it.
+  On 12-05 three hooks in internal/library started `go Sync()` with
+  nothing waiting, and TestHubFollowsAgentsMovedInWSL went red on macOS
+  CI when one still wrote while its folder was removed (#9117). Steps
+  that ran after the test ended ran under TestMain's HOME, and their
+  read of runOn raced the restore. bd9c3a06d3 sends all three through
+  one counted resync that the sandbox waits out. A goroutine a hook
+  starts is counted where it starts, so a test can wait it out.
 - **A timing test leaves room on both sides** (10-08, 10-09, 10-11). On
   10-10 8424a004 assumed two concurrent handlers let go in order
   (3a1ade97). On 10-11 TestMaxRPM and the queued-stream tests (above).
@@ -1841,6 +1916,13 @@ each one.
   settings.json couldn't be read (7d9382db2). On 10-13 #2017's patch read an
   unreadable codex-autoreset.json as "no reset spent" (e297a8ab2). When a
   shared reader is wrong, fix it, not a strict copy beside it.
+  - 12-05: keeping the last reading is right, but saying a new one came
+    back isn't. ReadUsageNow answered ok after a failed read, and the
+    near-cap gate counted the turns out on the account as in the kept
+    reading, so they had spent nothing; a turn also claimed the reading
+    before its reply told it. Turns went past a 90% cap to 92-96% on
+    ubuntu CI's race job (#9137). A caller that acts on "read again"
+    asks whether the read failed.
 - **Nothing that can block runs under a lock its reader needs** (10-06,
   10-08, 10-11, 10-13). 7cba316b9's timer went red under -race
   (a2afc1828); a fake Codex appended from two goroutines (a75de4c21).

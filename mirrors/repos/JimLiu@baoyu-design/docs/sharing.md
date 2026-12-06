@@ -6,28 +6,297 @@ Sharing gives one artifact a link that **anyone with the link** can open in a br
 Open Artifacts of their own and no account. The artifact stays on your computer; the share service keeps a copy of its
 files and serves them at the link until you stop sharing.
 
-This is not the same as [putting artifacts on a site](hosting.md): a site is a server you run, where people sign in,
-comment and edit together. A share is one read-only copy at the official share service.
+An artifact can be shared to more than one kind of place. The official share service keeps a read-only copy of the
+version you sent (a snapshot). A site you run yourself ([hosting](hosting.md)) keeps the artifact live: people sign in,
+comment and edit together. Both are **sites** to Open Artifacts, and one list and one command, `open-artifacts share`,
+cover them: see [Sites](#sites).
+
+This page is about one artifact. A whole library folder of your computer can be shared too, as one link with everything
+in it (`open-artifacts folder share`): see [Share a folder from your computer](library.md#share-a-folder-from-your-computer).
+On a site you can also share a folder with people who sign in, with a role each, from the folder's Share dialog on the
+site's home page: see [Folders on a site](library.md#folders-on-a-site).
 
 You share from the **Share** button of the artifact's page (and of Desktop), or from the command line. Both use the
 same daemon routes, so what you set in one shows in the other.
 
 ## From the Share panel
 
-The panel's **Anyone with the link** section, on your own computer's daemon:
+On your own computer's daemon, the panel has one card per site, in the order of the [site list](#sites): this network,
+the official site, then the sites you added. A card that has the artifact shared is open; with nothing shared, only this
+network and the default site are open, and the others are one row each, with the site's state and **Share**. You open
+and close cards yourself; the panel keeps that while it is open. Each time it opens it reads every site again (its name,
+what it offers your account).
 
-1. **Sign in.** The section shows a code and opens the share service in your browser; approve this computer there and
-   the panel signs in by itself. Cancel stops waiting; a refused or expired code says so, with Try again.
-2. **Share.** The confirmation says how many files and how much will be sent, what is left out, whether viewers may copy
-   it (the box), and the service's terms and privacy policy. When the service cannot take it (too large, a type it does
-   not show yet, out of quota) it says why and offers no Share button.
-3. **Shared.** The link with Copy and Open, when it was last updated, **Update now** when the artifact changed since,
-   the **Automatic updates** and **Allow copies** switches, and **Stop sharing** (it asks first). The account row
-   names who is signed in, with Sign out and **Manage all shares** (the service's page for them, `<endpoint>/account`).
+1. **Sign in.** A card whose site needs this computer signed in shows **Sign in**: a code, and the site's approval page in
+   your browser. Approve this computer there and the card goes on by itself. On a site with both ways, live is a second
+   approval, at the site's live address, and the card says so.
+2. **Choose the way.** A site with both ways shows **The version I update** (you send a version, people see that
+   version) and **Live** (people comment and edit together; the site's copy is the original). A way your plan does not
+   have is greyed, with why and **Upgrade**; one the site has not opened yet says **Coming soon**. A card not shared
+   yet has one sentence, **Share…**, and one line for what it cannot have (for example **Edit: paid feature · Upgrade**).
+3. **Share.** The confirmation says what goes (for a snapshot: how many files, how much, what is left out, whether
+   viewers may copy it; for live: that the site keeps the original, and when only people signed in can open its links),
+   with the site's terms and privacy policy. When the site cannot take it (too large, a type it does not show yet, out of
+   quota) it says why and offers no Share button.
+4. **Shared.** The people, the general access and the links the site has for that way, the link with Copy and Open,
+   and for a snapshot **Update now**, **Automatic updates** and **Allow copies**; then **Stop sharing** (it asks first).
+   The account row names who is signed in (for each way, when they differ), with Sign out and **Manage all shares**.
+
+This network's card, for a type that cannot be shared on the network yet, stays one row that says so ("Can't be shared
+on the network yet: Page stays on this computer"), with no Share. The people field takes only the kinds of people the
+site shares with: on a site that shares by email address only, it says so under the field and refuses a whole domain
+before anything is sent. Someone the artifact was shared with whose kind the site no longer allows (a whole domain, a
+group) is greyed, says they no longer have access, and offers only Remove. The site's own Share panel (a site you run,
+`OA_SHARE_PEOPLE`) does the same.
+
+On a shared card, picking the other way turns the share into it, after one confirmation that says what happens
+([below](#turning-a-share-into-the-other-way)). A snapshot turned live keeps one card: the live artifact, with the
+earlier link and **Copy** (it leads to the live one). What was done but not finished is said under the card; a step that
+failed says which step it stopped at and which were done before it.
+
+When the site keeps a live share read-only because your plan changed, the card says so, with **Turn back into a
+snapshot** and **Upgrade**. Sharing live on a plan without it says that it needs another plan, with **Upgrade**. When
+this computer was approved before the site let it change sharing, the card says **Sign in again to manage access from
+here**, with a button that does it.
 
 A failure is said in words, with what to do (sign in again, try again in a few minutes, remove big files). A share the
-service took down, or that you stopped from another computer, says so in the panel. The Share button, the home page
-and the library page mark an artifact that is shared to the web.
+service took down, or that you stopped from another computer, says so on its card. The Share button and the home page
+(the library page) mark an artifact that is shared.
+
+## Sites
+
+Sharing is one model: an artifact is shared **to a site**, in **a way its content is kept in step** with the folder on
+your computer, with some **access**. A site is a place an artifact can be shared to. This computer keeps one list of
+them, always in this order:
+
+| Site | `site` name | What it is |
+| --- | --- | --- |
+| This network | `local` | This computer, for the people on its network. It has no address and no account, is always on, and cannot be removed or turned off. |
+| The built-in site | `official` | The official share service, `https://open-artifacts.ai`. It can be turned off, never removed. |
+| Sites you added | the name you gave | Any other site, by its address: a [site you run](hosting.md), or another share service. In the order you added them. |
+
+```bash
+open-artifacts site list          # one line per site; --json for the details, --fresh to read each site again
+open-artifacts site status [<site>]   # what a site offers, who you are there, how many artifacts are shared there
+```
+
+A `site list` line has, separated by tabs: the site's name, its own name, its address, its state, the ways it shares
+(`live`, `snapshot`), who this computer is signed in as, how many of this computer's artifacts are shared there, and
+`default` for the default site. The state is `ready`, `signed out` (sign this computer in first), `offline` (it could not
+be reached; what it offers is as last known), `unsupported` (it answers but offers nothing Open Artifacts can share to) or
+`off` (you turned it off, [below](#turning-a-site-off)).
+
+### Two ways content is kept in step
+
+| | Snapshot | Live |
+| --- | --- | --- |
+| The original | The folder on your computer. | The site's copy; the folder is a working copy that is kept in step. |
+| What people see | The version you last sent, until you send another (**Update now**, `--update`, or [automatic updates](#share)). | The artifact as it is now. |
+| What people can do | What the site gives a link: with the official site, read it, and make a copy when you allow it. | What the site's access and roles allow: comment, edit together, be named one by one. |
+| Which sites | The official site and other share services. | A site you run (the Link: [Connecting your computers and agents](connecting-agents.md)), and the official site where your account has live artifacts. This network is live too: it serves the original from your computer. |
+
+A site says which of the two it offers. When it offers both, a first share is live; `--sync snapshot` asks for the other.
+An artifact has at most one snapshot and one live share on the web at a time (and one on this network): sharing it on a
+second site of the same kind is refused, naming the site it is on. A snapshot on one site and a live share on another
+are two shares, each with its own link.
+
+### A site with both ways
+
+A site can offer both, each at its own address: the official site takes snapshots at its own address and keeps live
+artifacts where its discovery document's `live.api` says (another origin of the same site). It is still **one site**:
+one line in `site list`, one card in the Share panel. Signing in for live is a second approval, on the live address:
+`site login official --sync live` after `site login official`. `site status official` says who you are for each way and
+where live artifacts are.
+
+What a site offers can depend on your account. When your plan there has no live artifacts but the site says another plan
+does, live sharing is shown as a **paid feature** with an **Upgrade** link (the site's own page; Open Artifacts shows no
+price and takes no payment). Asking for it anyway is refused with `upgrade_required`: the command prints one sentence and
+the address to upgrade at, and nothing is sent. Once this computer is connected for live, what the site's Link says for
+your account wins over the share service's word.
+
+A live share's link opens for whoever the site lets in. Some sites let only people signed in to them join through a link:
+the Share panel and `share --status` then say **anyone signed in with the link** instead of anyone with the link, and the
+question before a live share says so.
+
+### What a site offers
+
+Before anyone signs in, the computer asks the site what it offers: the ways it shares, which levels of general access
+(`restricted`, `link`, `public`), which roles a link can give (`viewer`, `commenter`, `editor`), whether people can be
+named, whether a snapshot may be copied. The answer is the site's **discovery document**, `GET
+<site>/.well-known/open-artifacts`; [Site discovery](spec/site-discovery.md) is the reference, for people who run a site
+with their own sign-in and permissions. A site that has no document is asked at each protocol's own address instead
+(`/api/v1/meta` for a share service, `/__open-artifacts/health` for a site you run), which is how the official site is
+read today. After you sign in the site may say more or less for your account. What was read is kept for a day (in
+`site-offers.json` in the Open Artifacts home), so a restart or an offline start still knows it, and `site status` or
+`site list --fresh` read it again.
+
+A choice the site does not offer is refused (`unsupported`), saying what the site does not offer or offers only for the
+other way of sharing.
+
+### Add a site, sign in
+
+```bash
+open-artifacts site add https://artifacts.example.com --name work
+open-artifacts site add https://artifacts.example.com --no-browser   # print the address and code instead
+open-artifacts site login official [--sync snapshot|live] [--no-browser]
+open-artifacts site logout <site>
+```
+
+`site add` reads what the site offers, adds it and signs this computer in over the protocol it offers (live first when
+it offers both): it shows a code, opens the site's approval page in your browser (`--no-browser` prints the address
+instead) and waits until you approve. A name is letters, digits, `-` and `_` (at most 32); `local` and `official` are
+taken; without `--name` it is made from the address (`artifacts.example.com` gives `artifacts`). An address is `https`;
+plain `http` only for this computer or a private network, and for another host with `--insecure-http` (`site status` then
+says it is plain http). A site that only takes snapshots is kept as `sharing.sites.<name>.url`; one connected through the
+Link keeps its address and sign-in in `remotes.json`. `site login` signs in to a site that is already in the list (`site
+login official` is how you sign in to the share service, as `account login` does); `--sync` picks the protocol when
+a site has both, and a site with both may ask once for each. `site logout` forgets the sign-in here.
+
+### Share to a site
+
+```bash
+open-artifacts share <id|url> --site <site> [--sync snapshot|live] [--access link|restricted|public]
+                    [--role viewer|commenter|editor] [--no-copy] [--with-type] [--data] [--yes]
+open-artifacts share <id|url> --update [--site <site>]     # a new revision now (snapshot), or sync now (live)
+open-artifacts share <id|url> --status [--site <site>]     # every site this artifact is, or can be, shared on (or that one)
+open-artifacts share <id|url> --refresh [--site <site>]    # read it again from the site
+open-artifacts share <id|url> --site <site> --auto on|off | --copy | --no-copy   # a snapshot's settings
+open-artifacts share <id|url> --stop [--site <site>]
+open-artifacts share list --site <site> [--json]           # what this computer shared on that site
+```
+
+`--site` names the site; without it the [default site](#the-default-site) is used. The first time the command says what
+will be sent (for a snapshot, what goes and what is left out, [as below](#share); for a live share, that the site keeps a copy that follows
+this computer's, and whether its type has to go with it) and asks `Share it? [y/N]`; `--yes` answers for you, and with no terminal
+to ask at it shares nothing without `--yes`. Left out, `--sync` is the first way the site offers (live first), `--access`
+is `link` on a snapshot and this network, and the site's own default on a live share, and `--role` is `viewer`.
+
+| Option | Means |
+| --- | --- |
+| `--sync snapshot` / `--sync live` | How the content is kept in step ([above](#two-ways-content-is-kept-in-step)). |
+| `--access`, `--role` | The general access, and the widest role a link gives. The site decides which it offers. |
+| `--no-copy` / `--copy` | Snapshot: whether viewers may copy it. On a snapshot already shared there, only this changes. |
+| `--auto on` / `--auto off` | Snapshot: [automatic updates](#share). On a snapshot already shared there, only this changes. |
+| `--with-type` | Live: send the artifact's type with it when the site does not have it (a type that is not built in). |
+| `--data` | Live, a dashboard with live queries: its data goes too, to everyone who can open it. Your word only. |
+
+`--site local` shares on this network, with no question. `--update`, `--stop`, `--status` and `--refresh` take none of
+`--sync`, `--access`, `--role`, `--no-copy`, `--copy`, `--auto`, `--with-type` and `--data`. `share <id> --status` lists the
+artifact on each site that is on, in the fixed order, with the way, the link, the access and the state (`shared`,
+`working` or `failed` with why), and the sites where it is not shared with what it could be (or why it cannot); with
+`--site` it lists that site only. A `--stop` ends the share there: a snapshot's link stops working at once, and a live
+share becomes local only again.
+
+### Turning a share into the other way
+
+On a site that offers both, a share can change its way and keep its link. This computer does the work, after your word:
+run the share command with the other `--sync`. It says what will happen and asks `Turn it? [y/N]` (`--yes` answers).
+
+```bash
+open-artifacts share <id> --site official --sync live       # a snapshot becomes a live artifact
+open-artifacts share <id> --site official --sync snapshot   # and back
+```
+
+- **Snapshot to live.** The artifact is published to the site: the site's copy becomes the original, and the folder a
+  working copy. Then the share service is told that the snapshot's link now leads to the live artifact (`live_url`):
+  people who open the old link reach the live one. The snapshot's automatic updates stop. The site shows one share, the
+  live one, noting that the snapshot link redirects to it. A share service from before this cannot redirect: the live
+  share stands, the snapshot link keeps showing the snapshot, and the command says so (stop the snapshot when you no
+  longer want it).
+- **Live to snapshot.** In this order: the latest is brought from the site, it is sent as a new revision of the snapshot
+  (or shared as a new snapshot when there was none), the snapshot link stops redirecting, and the live artifact is taken
+  off the site, with its comments there and the people it was shared with. The first step that fails stops it: the
+  command says what was done, the live artifact stays, and the snapshot link never points at an artifact that is gone.
+  Run the same command again once the problem is fixed.
+- Stopping a share that was turned live stops both: the snapshot link first, then the live artifact.
+- When the site no longer lets your account share live (your plan changed), nothing changes by itself. The site keeps the
+  artifact read-only; `share --status` and the Share panel say so and offer turning it back into a snapshot (the command
+  above) or upgrading.
+
+### Who may open a live share, from this computer
+
+Who may open a live artifact is the site's: its general access, its links, the people it is shared with. Where the site
+lets this computer change it (it offers it, and you allowed it when you approved this computer), the Share panel shows
+and changes it here, and `share <id> --site <site> --access … --role …` sets it with the first share. A computer you
+connected before the site offered this has to be connected again: the panel says **Reconnect**, and the command line is
+
+```bash
+open-artifacts site login <site>
+```
+
+which asks you to approve this computer again (a `scope_missing` answer means the same). Until you do, what you
+published stays linked and keeps syncing; change who may open it on the site.
+
+### The older commands still work
+
+The commands from before sites still work and do what they did. Each has a newer spelling:
+
+| Older | Newer |
+| --- | --- |
+| `open-artifacts account login` / `logout` / `status` | `site login official` / `site logout official` / `site status official` |
+| `open-artifacts share <id>` (no `--site`) | `share <id> --site <site> --sync snapshot`. The older form always makes a snapshot, at the default site when that takes snapshots, else the official site. |
+| `open-artifacts share <id> --update` / `--stop` / `--status` / `--refresh` | The same with `--site <site>` |
+| `open-artifacts share <id> --auto on\|off`, `--copy` / `--no-copy` | The same with `--site <site>` |
+| `share list [--all]` | No newer spelling yet: use the older form. |
+| `open-artifacts remote add <name> <url>` | `site add <url> --name <name>` |
+| `open-artifacts remote list` / `status` / `remove <name>` | `site list` / `site status` / `site remove <site>` |
+| `open-artifacts remote default <name>` | `site default <site>` |
+| `open-artifacts remote auto on` / `off` | `config set sharing.autoShare auto` / `manual` |
+| `open-artifacts publish <id>` | `share <id> --site <site> --sync live` |
+| `open-artifacts unpublish <id>` | `share <id> --stop --site <site>` |
+
+The older commands and the newer ones are one thing: a site added with `remote add` is in `site list`, and a share made
+with `publish` is in `share <id> --status`. [Settings](#settings) has the same for the older keys.
+
+### The default site
+
+The **default site** is the one used when none is named: `open-artifacts share <id>`, and [automatic
+sharing](#automatic-sharing). `site default <site>` chooses it, `site default --clear` says you want **none** (`local`
+cannot be it): every share then names its site. While you have not chosen, the default is the site an install preset
+names (`OPEN_ARTIFACTS_DEFAULT_SITE`), else the official site while it is on, else the only added site that is on. If
+there is none, `share` says `No site to share to: name one` (`--site <site>`).
+
+### Turning a site off
+
+```bash
+open-artifacts site disable <site> [--stop-shares]
+open-artifacts site enable <site>
+```
+
+A site that is turned off (`sharing.sites.<name>.enabled: false`) is for the time being not used: nothing new is shared
+there and every command that would share there is refused (`site_disabled`). What was shared there before **stays shared**
+and is never hidden: it is still in `share <id> --status` and `share list --site <site>`, and `share <id> --stop --site
+<site>` still stops it. `--stop-shares` stops every share of this computer there first, then turns the site off; a
+share that could not be stopped is named, and the site is turned off all the same. Turning off the default site forgets
+your choice, so the default is chosen as when you have not chosen one. A site an install preset set up without the official site (`OPEN_ARTIFACTS_OFFICIAL_SITE=0`) cannot be
+turned on here.
+
+### Removing a site
+
+`open-artifacts site remove <site>` takes a site you added off the list, signs this computer out of it and forgets what it
+offers. The built-in sites are refused (turn `official` off instead). A site where this computer has snapshots is refused,
+naming the artifacts: stop them first. A site connected through the Link that still has published artifacts is refused too,
+unless `--force`, which leaves them local only (as `remote remove --force` does). Removing the default site while
+[automatic sharing](#automatic-sharing) is on turns automatic sharing off, and the command says so: the site that is the
+default now does not start receiving every new artifact without you deciding it. Settings → Sharing on the home page
+says the same before you remove it, and after.
+
+On the home page, Settings → Sharing lists the sites with what each offers and who this computer is signed in as: on a
+site with both ways, one line per way when they are different accounts. Signed in for one way only, the row offers
+**Sign in for live** (or for the version you update), which is its own approval, at the site's live address for live.
+
+### Automatic sharing
+
+With `sharing.autoShare` set to `auto`, every artifact created from then on is shared to the default site by itself, in
+the background, when that site shares live; artifacts made before are left as they are. `manual` (the default) shares only
+what you share. It is the older "publish new artifacts by themselves" (`remote auto on`):
+
+```bash
+open-artifacts config set sharing.autoShare auto
+```
+
+Until it is there, the default site's card on the artifact's Share panel says it is being shared automatically, or that
+the last try failed and why; it is tried again by itself.
 
 ## Before the first share: sign in
 
@@ -41,6 +310,9 @@ open-artifacts account logout           # forget the sign-in here and revoke it 
 Signing in is per computer. The token the service gives is kept in `~/.agents/open-artifacts/share-accounts.json`
 (mode `0600`); it is never printed, logged or answered by any route. When the service says it is no longer valid
 (you revoked the computer in your account), it is forgotten and `account login` asks again.
+
+`account login`, `logout` and `status` are the older spellings of `site login official`, `site logout official` and
+`site status official`; for any other site it is `site login <site>` ([Sites](#add-a-site-sign-in)).
 
 ## Share
 
@@ -64,24 +336,27 @@ and the command ends with the link.
 
 | Option | Means |
 | --- | --- |
-| `--no-copy` / `--copy` | Whether viewers may copy it into their own Open Artifacts. |
-| `--auto on` / `--auto off` | Update the share by itself 30 seconds after you stop changing the artifact, at most once a minute. Off by default. |
+| `--no-copy` / `--copy` | Whether viewers may copy it into their own Open Artifacts ([Make a copy](#making-a-copy-of-a-shared-artifact) on its page). |
+| `--auto on` / `--auto off` | Update the share by itself 30 seconds after you stop changing the artifact or its title, at most once a minute. Off by default. |
 | `--update` | Send a new revision now. Only files that changed are uploaded; the service keeps the rest. |
 | `--status` | Show the link, when it was last updated, and its settings. For a share the service took down, it asks the service again and says why, and whether it was restored. |
 | `--refresh` | Read the share again from the service. |
 | `--stop` | Stop sharing: the link stops working at once, and the copy at the service is deleted. |
 | `list [--all] [--json]` | Your shares at the service, newest first (`--all` also those you stopped). |
 
-Every update sends the artifact's current title. If a file changes while it is being sent, the update starts again
-once; a second change ends it with `conflict`, and you run it again.
+Every update sends the artifact's current title. Renaming the artifact (Edit details) counts as a change: the Share
+panel offers Update now, and with automatic updates on the new title goes up by itself, without a new revision when no
+file changed. If a file changes while it is being sent, the update starts again once; a second change ends it with
+`conflict`, and you run it again.
 
-With `--auto on`, the daemon watches the folder and sends one update at a time. It skips an update when nothing that
-is shared changed, starts at most one update a minute for each artifact however often it changes, waits longer after
-each failure (up to 30 minutes), and stops trying on a failure that waiting will not fix (signed out, the share stopped
-at the service, too large, out of quota): `share <id> --status` says why. When the service says there were too many
-updates (`rate_limited`), the next try waits at least as long as its `retry-after`; this shows in `--status` and the
-Share panel, with when the next try is, only when it happens several times in a row (a manual Update now shows it at
-once). When the daemon starts again, a share whose files changed while it was off is updated.
+With `--auto on`, the daemon watches the folder and the artifact's title and sends one update at a time. It skips an
+update when nothing that is shared changed, starts at most one update a minute for each artifact however often it
+changes, waits longer after each failure (up to 30 minutes), and stops trying on a failure that waiting will not fix
+(signed out, the share stopped at the service, too large, out of quota): `share <id> --status` says why. When the
+service says there were too many updates (`rate_limited`), the next try waits at least as long as its `retry-after`;
+this shows in `--status` and the Share panel, with when the next try is, only when it happens several times in a row
+(a manual Update now shows it at once). When the daemon starts again, a share whose files or title changed while it
+was off is updated.
 
 ### When the share service takes a share down
 
@@ -91,17 +366,120 @@ again. If the service later restores the share, sharing the artifact again (`ope
 the panel) sends its files to the same share, and the same link works again. Otherwise sharing it again makes a new
 link. A share stopped elsewhere (at the service's site or from another computer) always gets a new link.
 
+### An artifact in a shared folder
+
+An artifact that is in a library folder shared to a site is shared there with the folder. Its Share panel and
+`share <id> --status --site <site>` name the folders. Uploaded with its folder, it has **no page of its own**: its
+address is the one inside the first shared folder, and its own link answers 404.
+
+On that site's card in the Share panel:
+
+- A line under its address says **In the folder "…"** (and **and N more** when more than one shared folder there takes
+  it). On the home page in a browser it opens that folder in the library; in an app with its own way between artifacts
+  it is words only.
+- A snapshot has the switch **Its own link**: on, it has a link of its own besides its place in its folders; off, it is
+  reached only through its folders. A live artifact has no such switch.
+- **Stop sharing** asks first. With a link of its own it offers **Stop everywhere** (its link stops and it leaves its
+  folders' shares there) or **Keep it in its folders** (only its own link stops). One reached only through its folders,
+  and a live one, offer **Stop everywhere** only, and say that it leaves its folders there too.
+
+Putting it in a folder, or taking it out, is the library's **Move to**: the Share panel has no folder picker.
+
+```bash
+open-artifacts share <id> --own-link on [--site <site>]        # give it a link of its own as well
+open-artifacts share <id> --own-link off [--site <site>]       # back to: only inside its folders
+open-artifacts share <id> --stop --keep-in-folders [--site <site>]   # stop its own link, stay in the folders
+open-artifacts share <id> --stop [--site <site>]               # stop it altogether: the folders leave it out from then on
+```
+
+Updating it, its automatic updates and copying work as for any share.
+
+## Making a copy of a shared artifact
+
+While a share allows copies, its page offers **Make a copy**. It gives the person a short prompt to paste into an agent
+app that has Open Artifacts; the prompt carries the share's copy link, `https://openartifacts.net/a/<id>/copy`. The
+agent makes the copy from it (`Artifact {action: "import", source: "<copy link>"}`) and it opens for the person. Make a
+copy also offers the files as a `.zip` to download, for someone without Open Artifacts.
+
+Without an agent, make the copy on the home page (`open-artifacts open`, the library page Open Artifacts Desktop shows
+as its home tab too). **Import from link…** (in the **+** menu at the top of the library; in Desktop in the **+** menu
+of the tab bar, and **File > Import from Link…**) asks for the link, either the copy link or the share page's own address, and **Make a copy** makes the
+copy in your Open Artifacts folder and opens it. It takes the link of a design canvas shared on claude.ai too
+([Bring a design over from claude.ai](types/design.md#bring-a-design-over-from-claudeai)). A link pasted on the page
+outside any field, or dragged onto it, opens the same dialog with the link in it; nothing is copied until you choose
+Make a copy. A copy that cannot be made says why in the dialog, or in a notice when the dialog was closed meanwhile.
+When a copy leaves something out (an upload claude.ai no longer has), the dialog says what before the copy opens, and
+**Open** opens it.
+
+From the command line:
+
+```bash
+open-artifacts import https://openartifacts.net/a/<id>/copy               # into your Open Artifacts folder
+open-artifacts import https://openartifacts.net/a/<id> --folder ./deck    # the share page's own link works too
+```
+
+- The copy is a new artifact of this computer, with an id of its own. Nothing of the share comes along (no link back,
+  no history, no comments), and the copy is not shared: changing it changes nothing on the web.
+- It is made from the share's current files, as the share service serves them. Each file's size and sha256 are checked
+  against the share's list, and any failure (a file that does not match, a link that stopped answering, a copy over
+  the size limits) writes nothing.
+- A type of this computer must open it: the copy of a type you do not have is refused (`type_missing`).
+- It is refused when the owner turned copies off (`copy_not_allowed`), sharing stopped (`not_found`) or the share
+  service took the share down (`removed`).
+- Making a copy needs no account and no sign-in. Only the requests themselves go to the service: no token, no cookie.
+  Any `https` share service works; plain `http` only on this computer (`localhost`, `127.0.0.1`).
+
+`open-artifacts import` and the home page's Import from link also take the link of a design canvas shared on
+claude.ai, which does not go through a share service: see
+[Bring a design over from claude.ai](types/design.md#bring-a-design-over-from-claudeai).
+
 ## Settings
+
+Where artifacts are shared to is in `sharing` in your own settings file (`~/.agents/open-artifacts/settings.json`). A
+project's settings file cannot set it (`config list` names it as ignored): a repository does not get to add a site or turn
+sharing on.
 
 | Key | Default | Means |
 | --- | --- | --- |
-| `share.endpoint` | `https://open-artifacts.ai` | The share service. An `https` address; plain `http` only for this computer (`localhost`, `127.0.0.1`). |
-| `share.enabled` | `true` | `false` turns sharing to the web off on this computer: nothing new is shared or updated, the Share panel no longer offers it, and links already shared keep working. You can still stop them (`share <id> --stop`, or Stop in the panel), see them (`share list`) and read them again (`--refresh`). |
+| `sharing.enabled` | `true` | `false` turns sharing to the web off on this computer: nothing new is shared or updated on any site, automatic sharing stops, the Share panel no longer offers it, and what is already shared keeps working. You can still stop it (`share <id> --stop`, or Stop in the panel), see it (`share list`) and read it again (`--refresh`). Sharing on this network is not affected. |
+| `sharing.defaultSite` | unset | The site used when none is named: a site's name, or `official`. Unset: [as above](#the-default-site). `""`: none, every share names its site (`site default --clear`). |
+| `sharing.autoShare` | `manual` | `auto`: every artifact created from then on is shared to the default site by itself ([above](#automatic-sharing)). `manual`: only what you share. |
+| `sharing.sites.<name>.url` | | The address of a site that only takes snapshots, or of a Link site whose own address differs from its Link endpoint. (A site connected through the Link has its Link address in `remotes.json`; `official` has none.) |
+| `sharing.sites.<name>.enabled` | `true` | `false` turns the site off ([above](#turning-a-site-off)). |
+| `sharing.sites.<name>.agentMayPublish` | `false` | `true` lets an agent publish to this site: its `Artifact {action: "share", url, cloud: "<name>"}` and the commands in [Only you share](#only-you-share). Off by default: only you share. Set with `open-artifacts site <name> --agent-may-publish on\|off`. |
+| `sharing.sites.<name>.addedAt` | | When you added it (ISO), for the fixed order of the sites. |
 
 ```bash
-open-artifacts config set share.enabled false
-open-artifacts config set share.endpoint https://share.example.com
+open-artifacts config set sharing.enabled false
+open-artifacts config set sharing.defaultSite work
+open-artifacts config set sharing.autoShare auto
+open-artifacts config unset sharing.defaultSite
 ```
+
+`config set` takes `sharing.enabled`, `sharing.defaultSite` and `sharing.autoShare`; sites themselves are added and changed
+with `open-artifacts site …`, `agentMayPublish` with `open-artifacts site <name> --agent-may-publish on|off` (shown in
+`site list` as `agents may share` and in `site status`). `config list` shows the three keys, with where each value comes
+from.
+
+### The older keys
+
+The keys from before sites are still read, and an install, an older app or your own file keeps working. A new key wins
+over the older one it replaces; nothing is rewritten: when you change something, the daemon writes the new key and leaves
+the older one as it is.
+
+| Older key | Now | How it is read |
+| --- | --- | --- |
+| `share.enabled` | `sharing.enabled` | Read while `sharing.enabled` is unset. `config set share.enabled` writes `sharing.enabled`. |
+| `share.endpoint` | `sharing.defaultSite` and a site | The share service. An address other than the official one is read as a site named after its host, and as the default site while none is chosen. `config set share.endpoint <url>` makes that address the default site: the official site for its own address, else the site you already have at that address, else a new one. `config get share.endpoint` gives the address of the site a snapshot goes to when none is named. |
+| `cloud.default` | `sharing.defaultSite` | Read while it is unset. `remote default` writes `sharing.defaultSite`. |
+| `cloud.publish` | `sharing.autoShare` | Read while it is unset. `remote auto on\|off` writes `sharing.autoShare`. |
+| `remotes.<name>.agentMayPublish` | `sharing.sites.<name>.agentMayPublish` | Read while the new one is unset. |
+
+`config unset sharing.enabled` and `sharing.autoShare` also remove `share.enabled` and `cloud.publish`, so that older value
+does not come back. An install can preset the default site and turn the official site off for everyone on a computer
+(`OPEN_ARTIFACTS_DEFAULT_SITE`, `OPEN_ARTIFACTS_OFFICIAL_SITE=0`, in the environment or `preset.json`; see [Connecting your
+computers and agents](connecting-agents.md#set-computers-up-in-advance)); what you choose in the settings wins over a
+preset.
 
 ## Deleting a shared artifact
 
@@ -111,16 +489,32 @@ later at the share service's site (Manage all shares). Restoring the artifact pi
 
 ## Only you share
 
-Sharing to the web publishes the artifact, so only you decide it. Inside an agent's session, `account login` and
-`share` (to share, update, stop, or change a setting) are refused; `share --status`, `--refresh` and `share list`
-work. The agent tools have no way to share. The daemon refuses the same routes from an agent and from another web
-page, and writes each share, update, stop, settings change, sign-in and sign-out to its log.
+Sharing to the web publishes the artifact, so only you decide it. Inside an agent's session these are refused:
+`account login`, `site add`, `site login`, `site logout`, `site remove`, `site default`, `site enable`, `site disable`,
+`site <name> --agent-may-publish`, `share` (to share, update, stop, turn into the other way or change a setting, with or
+without `--site`), and `config set` of the `sharing` keys.
+These work: `site list`, `site status`, `share <id> --status`, `share <id> --refresh` and `share list`. The one exception is publishing a live share to a site you set `agentMayPublish` for: for
+that site only, `share <id> --site <site>` and `--stop` go through for the agent; its type (`--with-type`) and a
+dashboard's data (`--data`) never do. The agent tools have no other way to share. The daemon refuses the same routes
+(`sites.*`, `shares.*`) from an agent and from another web page, and writes each share, update, stop, settings change,
+sign-in, sign-out and change of a site to its log as an `audit:` line, with who asked.
 
 ## For agents
 
-- You cannot share an artifact to the web, and must not try (no tool does it; the CLI refuses in your session).
+- You cannot share an artifact to the web, and must not try (no tool does it; the CLI refuses in your session). This holds
+  for the newer spellings too: `open-artifacts site add | login | remove | default | enable | disable`,
+  `open-artifacts share <id> --site <site>`, and changing the `sharing` settings are the person's. So are the older
+  `publish`, `unpublish`, `remote` and `account login`.
 - When the person wants a web link, tell them to use **Share → Anyone with the link** on the artifact's page, or to run
-  `open-artifacts share <id>` in their own terminal (`open-artifacts account login` first if they have not signed in).
+  `open-artifacts share <id>` in their own terminal (`open-artifacts site login official` first if they have not signed
+  in; `account login` is the older spelling).
 - Deleting a shared artifact does not take its link down: the delete answer says so (`web_share`). Tell the person; only
   they can stop it.
-- You may read the state: `open-artifacts share <id> --status --json`.
+- A share answer of `scope_missing` means this computer has to be connected to the site again: the person runs
+  `open-artifacts site login <site>`. An answer of `upgrade_required` means the person's plan there does not have it:
+  tell them and give them the address it carries (`current.url`); do not try another way.
+- You may read the state: `open-artifacts share <id> --status --json` (the sharing on every site), `open-artifacts site
+  list --json` (the sites and what each offers), `open-artifacts share list --site <site> --json`.
+- A copy link (`https://…/a/<id>/copy`, or a share page's link `https://…/a/<id>`) the person gives you is an artifact
+  someone shared: `Artifact {action: "import", source: "<the link>"}` makes a local copy of it and opens it for them.
+  Making a copy shares nothing.

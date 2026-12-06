@@ -185,9 +185,12 @@ Then change these parts of `wrangler.local.jsonc` and leave the rest as it is:
 
 You may not know `<your-subdomain>` yet: it is shown after the first deploy (step 6). Leave the placeholder for now.
 
-The other settings (`OA_SIGNUP`, `OA_OWNERS`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE`, `OA_TRASH_DAYS`, …) go in
+The other settings (`OA_SIGNUP`, `OA_OWNERS`, `OA_ACCOUNT_LINKING`, `OA_PUBLIC_ACCESS`, `OA_GUESTS`, `OA_SHARE_PEOPLE`, `OA_LINK_MAX_ROLE`, `OA_TRASH_DAYS`, …) go in
 `vars` with the same meanings as on Node ([hosting-server.md](hosting-server.md#decide)). `OA_AUTH` holds client
-secrets: set it as a secret (step 7), not in `vars`. `OA_ALLOW_HTTP` is refused on Cloudflare.
+secrets: set it as a secret (step 7), not in `vars`. `OA_AUTH=[]` (sign-in through plugins only) needs no
+`OA_OWNER_KEY`, but a plugin in `OA_PLUGINS` that offers `auth.signIn` or `auth.authenticate`: without one, every
+request answers `Open Artifacts is not configured: OA_AUTH: …` ([hosting.md](hosting.md#roles-and-sharing)).
+`OA_ALLOW_HTTP` is refused on Cloudflare.
 
 **Check:**
 
@@ -526,12 +529,49 @@ Not measured on a bill. From Cloudflare's pricing pages as read on 2026-11-22 (U
   Workers Free allows 10 ms of CPU per request, which opening and importing artifacts will often pass.
 - **Durable Objects:** an object is billed for time in memory. An artifact's object leaves memory about a minute after
   its last page closes (`OA_ROOM_IDLE_CLOSE_MS`, default 60000). **What keeps a room awake:** an open tab of that
-  artifact, and nothing else. The one poll: while an artifact of a published type has pages open, its object reads
+  artifact, and nothing else; and most tabs not even that: a page's WebSocket is hibernatable, so an object whose pages
+  are all idle leaves memory after about 10 seconds and is not billed for duration while they stay connected
+  ([Open pages and access changes](#open-pages-and-access-changes)). The one poll: while an artifact of a published type has pages open, its object reads
   that type's catalog row from D1 every 30 seconds ([Published types](#published-types)), one D1 query each time. **What keeps the site hub awake:** any open Shell tab, and every
   connected computer (it holds the computer's event stream). A computer left on and connected keeps the hub in memory
   all the time.
 - **D1:** rows read and written. Local counts: the home page 3 queries, the artifact list 10 queries whatever its
   length.
+
+## Open pages and access changes
+
+**Pages stay connected while the object sleeps.** A page's event connection is a WebSocket the object accepts with
+Cloudflare's WebSocket Hibernation API. When nothing happens for about 10 seconds, the platform may take the object
+out of memory and keep the sockets open; the next write, request or access change starts it again. Each socket carries
+a small attachment (which page, whose session, its role, its presence), so the object picks every socket up again, with
+the same identity, and checks it against the catalog before it sends anything. What a page sees after that: the
+messages a new connection starts with (the agent's status, who is here, and for a database a `resync`), then the
+changes as usual. Presence larger than 8 KiB is not kept across a sleep (the page sends it again on its next change).
+A doc page also takes a new writing session on its next write after a sleep, and a decision accepted or rejected before
+the sleep can no longer be taken back on the server. A page's address longer than 4 KiB cannot open its connection
+(414).
+
+These keep an object in memory, as before: an open event stream (the fallback when a WebSocket cannot be used), an open
+spreadsheet (its clock ticks every minute), and an artifact of a published type (it checks its type every 30 seconds).
+
+**Access changes reach open pages within seconds.** When a share, a link or a grant changes (an artifact's, or a
+library folder's, which reaches everything in it however many artifacts that is; a folder moved or deleted and an
+artifact moved to another folder count too), the Worker makes one call to the site hub and answers. The hub keeps a list of the rooms that have pages open and a queue in its
+own storage; its alarm refreshes those rooms 40 at a time, at most 8 at once. A refresh closes every connection whose access or
+role changed; a page that still has access connects again with its new role. A room that does not answer is tried again after 1, 2, 4, 8 and then
+15 seconds, for about a minute, then given up and logged; a room that takes over 10 seconds to answer counts as not
+answering. If the hub itself cannot be reached, the
+Worker tries once more a second later, then logs a warning with the number of artifacts.
+
+Two checks hold whatever happens to the queue: every write a page makes is checked again against the catalog (an
+answer is cached for 2 seconds at most), so a person whose access was removed cannot write after that; and a room
+whose object is running reads its artifact's access again when it has not done so for 30 seconds, before it handles
+the next request, and closes connections that lost access. That second check runs only when a request reaches the
+room, and it sees only a change of the artifact's sharing or its move to the trash: a role that a plugin's
+`authz.role` takes away is noticed only by a refresh, as before.
+
+Nothing to configure: no binding, cron trigger or migration is added. The hub's tables are created in its own storage
+on first use.
 
 ## Limits
 
@@ -607,10 +647,10 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
 - **16 MiB per package** (the `.oatype` file). A larger one is refused with `too_large` (413), naming the limit and
   that a Node site takes more, before the body is read whole. Inside it the limits are the Node site's: at most 2000
   files, 16 MiB per file, 64 MiB unpacked.
-- **Type pages, the Types tab and the site's MCP**, while the site runs pages (never with `OA_CONTENT_SAME_SITE=true`,
+- **Type pages, Settings → Types and the site's MCP**, while the site runs pages (never with `OA_CONTENT_SAME_SITE=true`,
   where it keeps no published types): as on a Node site ([A type's page on a site](custom-types.md#a-types-page-on-a-site)),
   each type has its page at `/t/<id>` (its publisher, its SKILL.md drawn as text, the install command, and who sees it
-  for its publisher or a site admin to change), the home page has a Types tab, and the app's API has the site type
+  for its publisher or a site admin to change), the home page's Settings has a Types section, and the app's API has the site type
   routes (`/api/open-artifacts.types`, `.type`, `.types.package`, `.types.update`, `.types.unpublish`). Who sees a type
   is the Node site's rule: `private` answers someone else as an unknown id does, `site` lists it to every member, `link`
   shows it to anyone with the address (signed out too, where the site allows public access, without naming a publisher
@@ -667,7 +707,7 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
 `e2e/fixtures/site-type/team-poll`): a type published from a computer, an artifact of it published and opened by the
 owner and by a person who joined by the viewer link, version 1.1.0 reaching both open pages and the old version's rows
 leaving D1, and unpublishing it while the artifact uses it; then a second type's page for its publisher, for a second
-account per visibility and signed out, the Types tab, its 4 MiB package streamed with its length (`HEAD` and `GET`),
+account per visibility and signed out, Settings → Types (opened at `/#types`), its 4 MiB package streamed with its length (`HEAD` and `GET`),
 the site's MCP listing it with the notice, making an artifact of it that opens and refusing the delisted one, and
 `types install <site>/t/<id>` from a second home with no remote. Not deployed.
 
@@ -693,7 +733,8 @@ git pull && npm ci && npm run build && cd deploy/cloudflare && npm ci && npm run
 ./node_modules/.bin/wrangler deploy -c wrangler.local.jsonc
 ```
 
-The catalog migrates on the first request after the deploy. A code-only change can be undone with
+The catalog migrates on the first request after the deploy. A deploy restarts every object, so open pages reconnect
+once, as they do on any deploy. A code-only change can be undone with
 `wrangler rollback`. Neither an upgrade nor a rollback was run, here or on the 2026-11-22 deployment.
 
 ## Export and backup

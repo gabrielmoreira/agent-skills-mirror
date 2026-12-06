@@ -31,19 +31,27 @@ Every hook is `(input, ctx)` and optional.
 
 - `auth.authenticate`: who a request comes from by itself (a proxy header, your JWT); fails closed. `auth.recheck`
   (default true) asks it again on every request of the session it made.
-- `auth.signIn` `{label, start, finish}`: a sign-in button and its round trip; fails closed.
+- `auth.signIn` `{label, state?, start, finish}`: a sign-in button and its round trip; fails closed. With
+  `state: true` the host gives `start` a `state` bound to the browser and calls `finish` only for a callback that
+  brings it back (`?state=`), once: a state already used is refused (without `state: true`, make what the callback
+  carries single use yourself). Both get `language` (`en` or `zh-CN`), the language of the host's sign-in page, where
+  `ctx.host.supports('auth.signIn.language')`. `finish` answers `{identity, returnTo?}`, or `{reject: sentence}` to refuse the person
+  in your own words (shown on the sign-in page, at most 500 characters); anything it throws shows the host's general
+  sign-in error.
 - `auth.identity`: after any sign-in, add groups, rename, or `{reject}`; fails closed.
 - `auth.signOutUrl`: where to send someone after signing out.
 - `authz.role`: a person's role on an artifact, after the host's own shares; `authz.cacheSeconds` how long it may be reused (default 30); fails closed (no access).
 - `authz.artifacts`: more artifact ids to list on someone's home page.
-- `guard`: `{deny: sentence}` before an action (create, import, delete, export, share, link, type publish, MCP, agent ask); fails closed.
+- `guard`: `{deny: sentence}` before an action (create, import, delete, export, share, link, type publish, MCP, agent ask, sharing a library folder, a move that changes who can open something, a linked computer putting a library folder on the site); fails closed. A guest principal of a library folder's link has `folder`.
+- `capabilities`: what the signed-in account has of live sharing (`{live: null, upgrade: {…}}` for a plan without it), sent to a linked computer's Share panel in `link.hello`; informs only, so enforce the same rule in `guard`; fails open.
 - `on[event]`: after the fact, in the background (`user.created`, `artifact.created`, `share.invited`, `audit`, …); fails open.
 - `wake.deliver`: deliver a request for the owner's agent elsewhere; fails open (it goes to the outbox).
 - `routes`: HTTP routes at `/plugins/<id>/<path>`; `public: true` for webhooks from other servers.
 - `ui`: links in the account menu or on the home page, and the site's brand.
 
 `ctx` has `config`, `log`, `fetch` (stopped at the time limit), `kv` (a small private store), `now`, `signal`, and
-`host` (`users`, `artifacts.get`/`.list`, `access.invalidate`, `audit`, `supports(name)`). Each call has 5 seconds (the operator's
+`host` (`users.get`/`.findByEmail`/`.bySubject`/`.endSessions`, `usage`, `artifacts.get`/`.list`, `access.invalidate`,
+`audit`, `supports(name)`). Each call has 5 seconds (the operator's
 `timeoutMs`). A hook that throws, runs out of time or answers the wrong shape is logged; the policy above decides
 what happens next.
 
@@ -62,6 +70,12 @@ What each hook sees and when:
   made in the page, not by the host, so `artifact.export` sees only the archive (`.zip`) downloads.
 - `wake.deliver` is offered a wake that carries requests only (the Ask pane); one with comment threads goes to the
   outbox always, because the agent answers in those threads from the owner's computer.
+- `ctx.host.users.endSessions(userId)` ends every session and agent token of a user (audited as
+  `user.sessions_ended`) and answers `{sessions, tokens}`; the account stays, so refuse the person in `auth.identity`
+  to keep them out. Pages already open stay open: to take their role away too, answer no role in `authz.role` and call
+  `ctx.host.access.invalidate()`. `ctx.host.users.bySubject(provider, subject)` finds the user a sign-in method's account is bound to.
+  `ctx.host.usage(userId)` answers `{artifacts, bytes}`: artifacts owned outside the trash, and `bytes: null` (sizes
+  are not recorded).
 - `ctx.host.artifacts.list({owner?, after?, limit?})` pages the site's artifacts outside the trash by id (50 a page,
   at most 200). It is for small sites; keep what you build from it in `ctx.kv`.
 - Routes: the principal is the signed-in person (a request with `Authorization: Bearer` is anonymous), bodies are at
@@ -187,6 +201,11 @@ const { role } = await h.role({ principal: h.userPrincipal(h.addUser({ email: 'a
 
 The harness checks the plugin and its settings with the host's rules, and calls each hook as the host does (time
 limit, failure policy, answer checks). It records `logs`, `audits`, `fetches`, `failures` and `invalidated`, and has an
-in-memory `kv`. `h.request('POST', '/invalidate', {body})` calls a route. See `examples/host-plugins/` in the
-repository for six plugins; their tests are `examples/host-plugins/company-jwt.test.mjs` and
+in-memory `kv`. `h.request('POST', '/invalidate', {body})` calls a route. With `auth.signIn.state: true`,
+`h.signInStart()` hands out a state (`h.signInState`) and `h.signInFinish(request)` throws, as the host refuses the
+callback, unless the request brings it back, and again for a state already used. Both pass `language` as the host
+picks it from the request's `accept-language` (or `{language}` to choose it; none when `features` leaves out
+`auth.signIn.language`). `h.bindSubject(provider, subject, user)` feeds `ctx.host.users.bySubject`;
+`h.endedSessions` lists the users `endSessions` was called for. See `examples/host-plugins/` in the repository for
+eight plugins; their tests are `examples/host-plugins/company-jwt.test.mjs`, `hosted-login.test.mjs` and
 `packages/host-plugin/test/examples.test.ts`.

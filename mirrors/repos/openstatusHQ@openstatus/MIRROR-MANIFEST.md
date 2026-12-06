@@ -59,27 +59,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/skills/codebase-design/DEEPENING.md`](.agents/skills/codebase-design/DEEPENING.md) |
-| 2 | ✓ | [`.agents/skills/codebase-design/DESIGN-IT-TWICE.md`](.agents/skills/codebase-design/DESIGN-IT-TWICE.md) |
-| 3 | ✓ | [`.agents/skills/codebase-design/SKILL.md`](.agents/skills/codebase-design/SKILL.md) |
-| 4 | ✓ | [`.agents/skills/grill-me/SKILL.md`](.agents/skills/grill-me/SKILL.md) |
-| 5 | ✓ | [`.agents/skills/README.md`](.agents/skills/README.md) |
-| 6 | ✓ | [`.agents/skills/retro/SKILL.md`](.agents/skills/retro/SKILL.md) |
-| 7 | ✓ | [`.agents/skills/screenshot/SKILL.md`](.agents/skills/screenshot/SKILL.md) |
-| 8 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 9 | ✓ | [`apps/checker/AGENTS.md`](apps/checker/AGENTS.md) |
-| 10 | ✓ | [`apps/dashboard/AGENTS.md`](apps/dashboard/AGENTS.md) |
-| 11 | ✓ | [`apps/external-status/AGENTS.md`](apps/external-status/AGENTS.md) |
-| 12 | ✓ | [`apps/server/AGENTS.md`](apps/server/AGENTS.md) |
-| 13 | ✓ | [`apps/status-page/AGENTS.md`](apps/status-page/AGENTS.md) |
-| 14 | ✓ | [`apps/status-page/src/app/(status-page)/[domain]/[locale]/(public)/llms.txt/route.ts`](apps/status-page/src/app/(status-page)/[domain]/[locale]/(public)/llms.txt/route.ts) |
-| 15 | ✓ | [`apps/web/AGENTS.md`](apps/web/AGENTS.md) |
-| 16 | ✓ | [`apps/web/public/.well-known/agent-skills/openstatus-api/SKILL.md`](apps/web/public/.well-known/agent-skills/openstatus-api/SKILL.md) |
-| 17 | ✓ | [`apps/web/public/.well-known/agent-skills/openstatus-mcp/SKILL.md`](apps/web/public/.well-known/agent-skills/openstatus-mcp/SKILL.md) |
-| 18 | ✓ | [`apps/web/src/app/(ai)/llms.txt/route.ts`](apps/web/src/app/(ai)/llms.txt/route.ts) |
-| 19 | ✓ | [`apps/workflows/AGENTS.md`](apps/workflows/AGENTS.md) |
-| 20 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 21 | ✓ | [`packages/services/AGENTS.md`](packages/services/AGENTS.md) |
+| 1 | ✓ | [`.agents/skills/agent-eval/SKILL.md`](.agents/skills/agent-eval/SKILL.md) |
+| 2 | ✓ | [`.agents/skills/codebase-design/DEEPENING.md`](.agents/skills/codebase-design/DEEPENING.md) |
+| 3 | ✓ | [`.agents/skills/codebase-design/DESIGN-IT-TWICE.md`](.agents/skills/codebase-design/DESIGN-IT-TWICE.md) |
+| 4 | ✓ | [`.agents/skills/codebase-design/SKILL.md`](.agents/skills/codebase-design/SKILL.md) |
+| 5 | ✓ | [`.agents/skills/grill-me/SKILL.md`](.agents/skills/grill-me/SKILL.md) |
+| 6 | ✓ | [`.agents/skills/README.md`](.agents/skills/README.md) |
+| 7 | ✓ | [`.agents/skills/retro/SKILL.md`](.agents/skills/retro/SKILL.md) |
+| 8 | ✓ | [`.agents/skills/screenshot/SKILL.md`](.agents/skills/screenshot/SKILL.md) |
+| 9 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 10 | ✓ | [`apps/checker/AGENTS.md`](apps/checker/AGENTS.md) |
+| 11 | ✓ | [`apps/dashboard/AGENTS.md`](apps/dashboard/AGENTS.md) |
+| 12 | ✓ | [`apps/external-status/AGENTS.md`](apps/external-status/AGENTS.md) |
+| 13 | ✓ | [`apps/server/AGENTS.md`](apps/server/AGENTS.md) |
+| 14 | ✓ | [`apps/status-page/AGENTS.md`](apps/status-page/AGENTS.md) |
+| 15 | ✓ | [`apps/status-page/src/app/(status-page)/[domain]/[locale]/(public)/llms.txt/route.ts`](apps/status-page/src/app/(status-page)/[domain]/[locale]/(public)/llms.txt/route.ts) |
+| 16 | ✓ | [`apps/web/AGENTS.md`](apps/web/AGENTS.md) |
+| 17 | ✓ | [`apps/web/public/.well-known/agent-skills/openstatus-api/SKILL.md`](apps/web/public/.well-known/agent-skills/openstatus-api/SKILL.md) |
+| 18 | ✓ | [`apps/web/public/.well-known/agent-skills/openstatus-mcp/SKILL.md`](apps/web/public/.well-known/agent-skills/openstatus-mcp/SKILL.md) |
+| 19 | ✓ | [`apps/web/src/app/(ai)/llms.txt/route.ts`](apps/web/src/app/(ai)/llms.txt/route.ts) |
+| 20 | ✓ | [`apps/workflows/AGENTS.md`](apps/workflows/AGENTS.md) |
+| 21 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 22 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
 
 ---

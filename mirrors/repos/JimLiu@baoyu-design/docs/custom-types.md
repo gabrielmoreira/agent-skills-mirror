@@ -27,8 +27,9 @@ that folder up to the top of the Git checkout. See [Settings](settings.md).
 A type of the same id in a nearer folder overrides the others: a project's over yours, yours over an extra one, an
 extra one over an installed one. An installed type never takes a built-in id.
 `open-artifacts types list` shows every type with its `scope`, `source` (`builtin`, `local` or `installed`, with
-`installedFrom` for an installed one), `version`, `uid`, folder and problems. The home page's **Types** tab shows the
-same, with what each type's page may use (its capabilities) and the sites it may reach.
+`installedFrom` for an installed one), `version`, `uid`, folder and problems. **Settings → Types** on the home page (its
+Settings tab; see [Settings](settings.md#settings-on-the-home-page)) shows the same, with what each
+type's page may use (its capabilities) and, for an installed one, the sites it may reach.
 
 ## Make one
 
@@ -40,8 +41,8 @@ open-artifacts types new reading-log --template data          # the content is r
 open-artifacts types new board --scope project                # in this project's .agents/artifact-types/
 ```
 
-Or press **New type** in the home page's Types tab: give an id, a name, a template and where it goes. The dialog
-then shows the type's folder and a prompt to give your agent, which builds the type out from there.
+Or press **New type** in the home page's **Settings → Types**: give an id, a name, a template and where it goes. The
+dialog then shows the type's folder and a prompt to give your agent, which builds the type out from there.
 
 - The id is lower case letters, digits and dashes. It cannot be a built-in id or `new-type`, and the folder must not
   exist yet.
@@ -114,7 +115,7 @@ files, 16 MiB a file and 64 MiB in all.
 ## Try it
 
 1. `open-artifacts types list` shows it with `"runnable": true`.
-2. Make an artifact of it: ask your agent, or press **New <type>** on its card in the Types tab.
+2. Make an artifact of it: ask your agent, or press **New <type>** on its row in **Settings → Types**.
 3. Use the page, then ask your agent to fill it the way the type's `SKILL.md` says.
 
 Your agent can look at an artifact of the type too: every page-kind type has the `snapshot` action, a PNG of the page at a width, height and colour scheme it chooses (see [Page](types/page.md#a-picture-of-the-page-snapshot)). The snapshot only reads, so it is safe on any artifact.
@@ -126,7 +127,7 @@ open-artifacts types disable trip-planner
 open-artifacts types enable trip-planner
 ```
 
-Or use the switch on the type's card in the Types tab. While a type is off, no agent can make an artifact of it. This
+Or use the switch on the type's row in **Settings → Types**. While a type is off, no agent can make an artifact of it. This
 is yours to decide: the command refuses to run from inside an agent's session, and the daemon refuses it from other
 web pages and from a call that says it comes from an agent's session. These are guard rails, not a boundary: a program
 on your computer that does not say where it runs from can still make the call.
@@ -146,7 +147,7 @@ cd ~/code/my-app && open-artifacts types trust
 open-artifacts types untrust ~/code/my-app
 ```
 
-Or press **Trust this project** under the project in the Types tab. Like turning a type on or off, trusting is
+Or press **Trust this project** beside the project in **Settings → Types**. Like turning a type on or off, trusting is
 yours to do, and refused from inside an agent's session in the same way. `OPEN_ARTIFACTS_TRUST_PROJECTS=1` trusts every project (for tests and CI).
 
 ## Share a type
@@ -177,7 +178,7 @@ open-artifacts types update trip-planner                                  # read
 open-artifacts types uninstall trip-planner
 ```
 
-Or press **Install type** in the Types tab and choose the file or give its address. Before anything is installed you
+Or press **Install type** in **Settings → Types** and choose the file or give its address. Before anything is installed you
 see what the package is: its id, version, where it came from, its sha256, the capabilities its page asks for, the
 sites it may reach, and its `SKILL.md` in full (what agents will be told when they make one). The command line asks
 `[y/N]`; `--yes` skips the question once you have read it. Installing, updating and uninstalling are yours to do:
@@ -261,8 +262,10 @@ site with one domain for both, `OA_CONTENT_SAME_SITE=true`, which runs no pages)
 ## A type's page on a site
 
 Every type on a site (a Node site, or a Cloudflare site that runs pages) has a page,
-`https://<site>/t/<id>`, and the site's home page has a **Types** tab listing the
-ones you may see (the `site` ones, your own, and every one for a site admin), each a link to its page. The page shows
+`https://<site>/t/<id>`, and the site's home page has a **Types** section in its **Settings** (`/#settings/types`; the
+older `/#types` opens it too) listing the ones you may see (the `site` ones, your own, and every one for a site admin),
+each a link to its page. The page is drawn like the home page, under the site's name (a link home), with your account
+or **Sign in** beside it and, when you are signed in, a link back to Settings → Types. It shows
 its name, version, who published it, when it changed, what its page may use and which sites it may reach (the words
 the install shows), its `SKILL.md` as plain text, the command that installs it, and a download of its package.
 
@@ -290,15 +293,15 @@ the install shows), its `SKILL.md` as plain text, the command that installs it, 
   `types update` reads it from there. A site that asks you to sign in says so and names the `remote add` command; a
   type the site does not have, or does not share with you, is one answer ("no such type, or it is not shared with
   you"). As any installed type, it runs with the limits above.
-- **The types on your sites, at home.** Under your own types, the local home page's Types tab has a section for each
-  site this computer is connected to (`open-artifacts remote add`), read each time the tab opens: the types that site
+- **The types on your sites, at home.** Under your own types, **Settings → Types** on the local home page has a section
+  for each site this computer is connected to (`open-artifacts remote add`), read each time the section opens: the types that site
   lists for you, each with who published it, its version and a link to its page there, and how it stands here.
   **Install** opens the same Install dialog on its page address (nothing is installed until you confirm it there);
   **Update to <version>** is shown when your installed copy of it differs; **Install under another id** when a
   different type already has its id here; **Installed** and **Published from this computer** need nothing. Each site
   answers on its own: one that cannot be reached, is too slow, is signed out or does not support types yet says so on
   its own line with **Retry**, and the others still show. Delisted types are not listed. With no site connected, the
-  tab says where to connect one (**Publish to the web**, then **Connect a site…**, on an artifact).
+  section says where to connect one (**Publish to the web**, then **Connect a site…**, on an artifact).
 - **Agents on the site.** An agent connected to the site's MCP sees the published types it may list beside the
   built-in ones (marked `source: "site"`, with `published_by` and a `third_party_notice`) and makes artifacts of them;
   their `SKILL.md` comes after a notice that it is the publisher's text. A delisted type takes no new artifacts. No

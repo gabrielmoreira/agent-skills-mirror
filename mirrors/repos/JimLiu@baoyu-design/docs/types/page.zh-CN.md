@@ -85,7 +85,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 
 ### 页面截图（`snapshot`）
 
-`Artifact {action: "call", url, name: "snapshot", args?}` 在本机用无头 Chrome 把页面画出来，返回 `{image, width, height, scheme, bytes, note}`；`image` 是 `<root>/_agent/snapshots/` 下一张 PNG 的路径（保留最近 20 张）。所有页面型类型的作品都有这个动作，包括你自己做的类型。
+`Artifact {action: "call", url, name: "snapshot", args?}` 在本机用无头 Chrome 把页面画出来，返回 `{image, width, height, scheme, bytes, outline, problems, note}`；`image` 是 `<root>/_agent/snapshots/` 下一张 PNG 的路径（保留最近 20 张）。`outline` 列出这个视口里页面的主要部分（页眉、区块、标题、表格、表单、图片、按钮），每项带位置、大小、字体样式和文字；`problems` 列出人会看到的毛病：脚本错误、页面能横向滚动、文字被所在的框截掉。页面外壳没有回答时两项都不给。所有页面型类型的作品都有这个动作，包括你自己做的类型。
 
 | 参数 | 取值 | 默认 |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 
 ### 发送评论给智能体
 
-页面可调用 `comments.onSendToAgent(fn)` 注册监听器，按注册顺序执行。返回 `{ handled: true, reply }` 会在页面内完成这次发送。返回 `{ reply, handoffNote }` 会让评论按通常流程提交，并附上页面提供的上下文。所有监听器都未处理时，保留首个有效回复（最多 500 个 UTF-8 字节）和首条有效说明（最多 2,000 个字节），空白字符串会跳过。智能体收到的说明单独引用为页面数据，保存的讨论串保留用户原话。
+页面可调用 `comments.onSendToAgent(fn)` 注册监听器，按注册顺序执行。返回 `{ handled: true, reply }` 会在页面内完成这次发送。返回 `{ reply }` 会让评论按通常流程交给智能体。所有监听器都未处理时，保留首个有效回复（最多 500 个 UTF-8 字节），空白字符串会跳过。智能体收到的和讨论串里保存的都只是用户原话，页面不能附加内容。
 
 ### 在 ES 模块中导入能力
 

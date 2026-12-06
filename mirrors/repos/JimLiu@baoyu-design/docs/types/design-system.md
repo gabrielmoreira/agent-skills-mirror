@@ -24,7 +24,7 @@
 /open-artifacts design-system create a brand book for Acme from these logo files and guidelines
 ```
 
-Without an agent: **New** on the home page starts a Design System blank and opens it. On its welcome page, **Start by
+Without an agent: the **Design system** tile on the home page starts one blank and opens it. On its welcome page, **Start by
 hand** goes to its sections, where you add colors, type, spacing and assets yourself.
 
 ### Browse, edit & apply across artifacts

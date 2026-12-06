@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `open-multi-agent/open-multi-agent` — 26 default patterns, 8 followed patterns, 58 file(s) materialized.
+Mirror of `open-multi-agent/open-multi-agent` — 26 default patterns, 2 followed patterns, 49 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `open-multi-agent/open-multi-agent` — 26 default patterns, 8 followe
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 58 |
+| Followed pats | 2 |
+| Files         | 49 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,14 +51,8 @@ Mirror of `open-multi-agent/open-multi-agent` — 26 default patterns, 8 followe
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `packages/core/README.md`
-- `bench/README.md`
 - `docs/README.md`
-- `packages/core/README_zh.md`
-- `CONTRIBUTORS.md`
-- `.github/CONTRIBUTING.md`
 - `.github/RELEASING.md`
-- `docs/observability.md`
 
 ## File Index
 
@@ -66,7 +60,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 1 | ✓ | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 4 | ✓ | [`docs/adaptive-recovery.md`](docs/adaptive-recovery.md) |
@@ -91,39 +85,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`docs/mcp.md`](docs/mcp.md) |
 | 24 | ✓ | [`docs/model-routing.md`](docs/model-routing.md) |
 | 25 | ✓ | [`docs/observability-migration.md`](docs/observability-migration.md) |
-| 26 | ✓ | [`docs/plan-replay.md`](docs/plan-replay.md) |
-| 27 | ✓ | [`docs/production-checklist.md`](docs/production-checklist.md) |
-| 28 | ✓ | [`docs/providers-astraflow_zh.md`](docs/providers-astraflow_zh.md) |
-| 29 | ✓ | [`docs/providers-astraflow.md`](docs/providers-astraflow.md) |
-| 30 | ✓ | [`docs/providers-atlascloud_zh.md`](docs/providers-atlascloud_zh.md) |
-| 31 | ✓ | [`docs/providers-atlascloud.md`](docs/providers-atlascloud.md) |
-| 32 | ✓ | [`docs/providers.md`](docs/providers.md) |
-| 33 | ✓ | [`docs/run-journal.md`](docs/run-journal.md) |
-| 34 | ✓ | [`docs/run-store.md`](docs/run-store.md) |
-| 35 | ✓ | [`docs/run-viewer.md`](docs/run-viewer.md) |
-| 36 | ✓ | [`docs/sandbox-and-shell.md`](docs/sandbox-and-shell.md) |
-| 37 | ✓ | [`docs/self-hosting.md`](docs/self-hosting.md) |
-| 38 | ✓ | [`docs/shared-memory.md`](docs/shared-memory.md) |
-| 39 | ✓ | [`docs/streaming.md`](docs/streaming.md) |
-| 40 | ✓ | [`docs/structured-input.md`](docs/structured-input.md) |
-| 41 | ✓ | [`docs/task-scheduling.md`](docs/task-scheduling.md) |
-| 42 | ✓ | [`docs/tool-configuration.md`](docs/tool-configuration.md) |
-| 43 | ✓ | [`packages/core/AGENTS.md`](packages/core/AGENTS.md) |
-| 44 | ✓ | [`packages/core/CLAUDE.md`](packages/core/CLAUDE.md) |
-| 45 | ✓ | [`packages/create-oma-app/AGENTS.md`](packages/create-oma-app/AGENTS.md) |
-| 46 | ✓ | [`packages/create-oma-app/CLAUDE.md`](packages/create-oma-app/CLAUDE.md) |
-| 47 | ✓ | [`packages/otel/AGENTS.md`](packages/otel/AGENTS.md) |
-| 48 | ✓ | [`packages/otel/CLAUDE.md`](packages/otel/CLAUDE.md) |
-| 49 | ✓ | [`packages/release-bot/AGENTS.md`](packages/release-bot/AGENTS.md) |
-| 50 | ✓ | [`packages/release-bot/CLAUDE.md`](packages/release-bot/CLAUDE.md) |
-| 51 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
-| 52 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
-| 53 | → | [`bench/README.md`](bench/README.md) |
-| 54 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
-| 55 | → | [`docs/observability.md`](docs/observability.md) |
-| 56 | → | [`docs/README.md`](docs/README.md) |
-| 57 | → | [`packages/core/README_zh.md`](packages/core/README_zh.md) |
-| 58 | → | [`packages/core/README.md`](packages/core/README.md) |
+| 26 | ✓ | [`docs/observability.md`](docs/observability.md) |
+| 27 | ✓ | [`docs/plan-replay.md`](docs/plan-replay.md) |
+| 28 | ✓ | [`docs/production-checklist.md`](docs/production-checklist.md) |
+| 29 | ✓ | [`docs/providers-astraflow_zh.md`](docs/providers-astraflow_zh.md) |
+| 30 | ✓ | [`docs/providers-astraflow.md`](docs/providers-astraflow.md) |
+| 31 | ✓ | [`docs/providers-atlascloud_zh.md`](docs/providers-atlascloud_zh.md) |
+| 32 | ✓ | [`docs/providers-atlascloud.md`](docs/providers-atlascloud.md) |
+| 33 | ✓ | [`docs/providers.md`](docs/providers.md) |
+| 34 | ✓ | [`docs/run-journal.md`](docs/run-journal.md) |
+| 35 | ✓ | [`docs/run-store.md`](docs/run-store.md) |
+| 36 | ✓ | [`docs/run-viewer.md`](docs/run-viewer.md) |
+| 37 | ✓ | [`docs/sandbox-and-shell.md`](docs/sandbox-and-shell.md) |
+| 38 | ✓ | [`docs/self-hosting.md`](docs/self-hosting.md) |
+| 39 | ✓ | [`docs/shared-memory.md`](docs/shared-memory.md) |
+| 40 | ✓ | [`docs/streaming.md`](docs/streaming.md) |
+| 41 | ✓ | [`docs/structured-input.md`](docs/structured-input.md) |
+| 42 | ✓ | [`docs/task-scheduling.md`](docs/task-scheduling.md) |
+| 43 | ✓ | [`docs/tool-configuration.md`](docs/tool-configuration.md) |
+| 44 | ✓ | [`packages/core/AGENTS.md`](packages/core/AGENTS.md) |
+| 45 | ✓ | [`packages/core/CLAUDE.md`](packages/core/CLAUDE.md) |
+| 46 | ✓ | [`packages/create-oma-app/AGENTS.md`](packages/create-oma-app/AGENTS.md) |
+| 47 | ✓ | [`packages/create-oma-app/CLAUDE.md`](packages/create-oma-app/CLAUDE.md) |
+| 48 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
+| 49 | → | [`docs/README.md`](docs/README.md) |
 
 ---
 

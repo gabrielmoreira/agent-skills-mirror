@@ -49,6 +49,7 @@ restore script, and every host command and message quoted. Steps that use Docker
 | Site admins | `OA_OWNERS` | none (the owner-key user; and the first account, while this is empty) |
 | The highest role a share link gives | `OA_LINK_MAX_ROLE` | `editor` |
 | May an artifact be public | `OA_PUBLIC_ACCESS` | `true` |
+| The name clients show for the site, and its picture | `OA_SITE_NAME`, `OA_SITE_ICON` | the app's host name, none |
 
 ## Steps (Docker Compose and Caddy)
 

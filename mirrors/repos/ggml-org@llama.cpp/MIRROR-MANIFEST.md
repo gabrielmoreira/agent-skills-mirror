@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 94 file(s) materialized.
+Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 95 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 94
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 23 |
-| Files         | 94 |
+| Files         | 95 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -150,31 +150,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 67 | ✓ | [`ui/lib/harness/README.md`](ui/lib/harness/README.md) |
 | 68 | ✓ | [`ui/lib/huggingface/README.md`](ui/lib/huggingface/README.md) |
 | 69 | ✓ | [`ui/lib/ui/README.md`](ui/lib/ui/README.md) |
-| 70 | ✓ | [`ui/lib/voice/README.md`](ui/lib/voice/README.md) |
-| 71 | ✓ | [`ui/README.md`](ui/README.md) |
-| 72 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 73 | → | [`ci/README.md`](ci/README.md) |
-| 74 | → | [`common/jinja/README.md`](common/jinja/README.md) |
-| 75 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 76 | → | [`docs/android.md`](docs/android.md) |
-| 77 | → | [`docs/autoparser.md`](docs/autoparser.md) |
-| 78 | → | [`docs/build.md`](docs/build.md) |
-| 79 | → | [`docs/completions.md`](docs/completions.md) |
-| 80 | → | [`docs/development/HOWTO-add-model.md`](docs/development/HOWTO-add-model.md) |
-| 81 | → | [`docs/development/parsing.md`](docs/development/parsing.md) |
-| 82 | → | [`docs/development/token_generation_performance_tips.md`](docs/development/token_generation_performance_tips.md) |
-| 83 | → | [`docs/docker.md`](docs/docker.md) |
-| 84 | → | [`docs/models.md`](docs/models.md) |
-| 85 | → | [`docs/multi-gpu.md`](docs/multi-gpu.md) |
-| 86 | → | [`docs/multimodal/tts.md`](docs/multimodal/tts.md) |
-| 87 | → | [`docs/release.md`](docs/release.md) |
-| 88 | → | [`docs/xcframework.md`](docs/xcframework.md) |
-| 89 | → | [`grammars/README.md`](grammars/README.md) |
-| 90 | → | [`README.md`](README.md) |
-| 91 | → | [`tools/cli/README.md`](tools/cli/README.md) |
-| 92 | → | [`tools/completion/README.md`](tools/completion/README.md) |
-| 93 | → | [`tools/server/README-dev.md`](tools/server/README-dev.md) |
-| 94 | → | [`tools/server/README.md`](tools/server/README.md) |
+| 70 | ✓ | [`ui/lib/voice/AGENTS.md`](ui/lib/voice/AGENTS.md) |
+| 71 | ✓ | [`ui/lib/voice/README.md`](ui/lib/voice/README.md) |
+| 72 | ✓ | [`ui/README.md`](ui/README.md) |
+| 73 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 74 | → | [`ci/README.md`](ci/README.md) |
+| 75 | → | [`common/jinja/README.md`](common/jinja/README.md) |
+| 76 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 77 | → | [`docs/android.md`](docs/android.md) |
+| 78 | → | [`docs/autoparser.md`](docs/autoparser.md) |
+| 79 | → | [`docs/build.md`](docs/build.md) |
+| 80 | → | [`docs/completions.md`](docs/completions.md) |
+| 81 | → | [`docs/development/HOWTO-add-model.md`](docs/development/HOWTO-add-model.md) |
+| 82 | → | [`docs/development/parsing.md`](docs/development/parsing.md) |
+| 83 | → | [`docs/development/token_generation_performance_tips.md`](docs/development/token_generation_performance_tips.md) |
+| 84 | → | [`docs/docker.md`](docs/docker.md) |
+| 85 | → | [`docs/models.md`](docs/models.md) |
+| 86 | → | [`docs/multi-gpu.md`](docs/multi-gpu.md) |
+| 87 | → | [`docs/multimodal/tts.md`](docs/multimodal/tts.md) |
+| 88 | → | [`docs/release.md`](docs/release.md) |
+| 89 | → | [`docs/xcframework.md`](docs/xcframework.md) |
+| 90 | → | [`grammars/README.md`](grammars/README.md) |
+| 91 | → | [`README.md`](README.md) |
+| 92 | → | [`tools/cli/README.md`](tools/cli/README.md) |
+| 93 | → | [`tools/completion/README.md`](tools/completion/README.md) |
+| 94 | → | [`tools/server/README-dev.md`](tools/server/README-dev.md) |
+| 95 | → | [`tools/server/README.md`](tools/server/README.md) |
 
 ---
 

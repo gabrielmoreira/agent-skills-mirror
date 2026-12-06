@@ -1,0 +1,4 @@
+interface:
+  display_name: "Radix Accessible Primitives"
+  short_description: "Implement Radix parts, focus and keyboard behavior"
+  default_prompt: "Use $radix-accessible-primitives to implement Radix parts, focus and keyboard behavior, matching the requested scope and existing project."

@@ -22,6 +22,7 @@ One controls row: tabs left, search/filter right, vertically centered. Phone: ta
 - Small soft radii: controls ~8px, panels ~12px. One sans family; title ~24px bold, body 14–16px, muted 13px. Hierarchy through weight/gray, not many sizes.
 - Group with proximity and whitespace before lines. Helpful icons only: one thin-stroke set, gray, 16–20px. No colored icon circles, emoji, gradients, glows, blobs, patterns, decorative badges or AI sparkles. Fix empty content, not decoration.
 - Sentence case, short labels, action verbs. No lorem ipsum, invented numbers or logos.
+- Every App has one favicon: a flat SVG glyph or one or two letters that say what it does, legible at 16px on light and dark. It is the App's only mark (`kortix-apps` references/web-static.md, "Icon").
 
 ## Components
 

@@ -29,34 +29,22 @@ symlink resolves to the file macOS records the grant against). Automation may re
 
 ## Platform behavior
 
-- Native AX element tokens identify individual controls, including twins, and name the process that owns the element, so
-  a hosted control such as a permission password field works while its owner runs. A stale token never falls back to a
-  look-alike search; refs from older binaries keep the host check. Elements without a token follow the core skill's
-  uniqueness rule.
+- Native AX element tokens identify individual controls, including twins, and name the process that owns the element, so a hosted control such as a permission password field works while its owner runs. A stale token never falls back to a look-alike search; refs from older binaries keep the host check. Elements without a token follow the core skill's uniqueness rule.
 - A snapshot of an `AXTable` or `AXOutline` keeps only the rows on screen, reports the total in `children_count` and sets `data.complete` false. `snapshot --root <ref>`, `find` and `wait` read every row.
 - `launch` takes a display name, the name in the Mac's own language (`Calculadora`) or a bundle ID. On a running app, `--env` and a non-path `--arg` refuse with `not_delivered`.
-- `list-windows` also lists a floating or panel window an app raises above the normal level, as accessory apps do with
-  settings and panels, while it is on screen.
-- `list-windows` also lists a window on another Space or in full screen. `snapshot` and ref actions reach it without
-  switching Spaces; `screenshot` returns `ACTION_FAILED` until its Space is active.
-- `move-window` and `resize-window` report a window the system holds short of the request as `delivered_unverified` with
-  `details.position_held` or `details.size_held`.
-- `menu` and `menubar` observations are application-owned and can omit `data.window`. An app without an ordinary window
-  may still expose process-owned surfaces. Inspect `supported_surfaces` rather than assuming every surface exists.
+- `list-windows` also lists a floating or panel window an app raises above the normal level, as accessory apps do with settings and panels, while it is on screen.
+- `list-windows` also lists a window on another Space or in full screen. `snapshot` and ref actions reach it without switching Spaces; `screenshot` returns `ACTION_FAILED` until its Space is active.
+- `move-window` and `resize-window` report a window the system holds short of the request as `delivered_unverified` with `details.position_held` or `details.size_held`.
+- `menu` and `menubar` observations are application-owned and can omit `data.window`. An app without an ordinary window may still expose process-owned surfaces. Inspect `supported_surfaces` rather than assuming every surface exists.
+- `supported_surfaces` lists 10 macOS kinds: `window`, `focused`, `menu`, `menubar`, `sheet`, `popover`, `alert`, `dock`, `menu-bar-extras`, and `notification-center`. `open-system-surface` opens only `notification-center` on macOS: a closed center opens through the Clock status item and needs `--headed`, returning `delivered_verified` with `data.window` carrying the panel's `w-<id>`, while an open center succeeds headless with `not_delivered` and the same `data.window`. `dock` and `menu-bar-extras` are always visible and return `INVALID_ARGS`; read them with `snapshot --surface`.
 - A web popup of `menuitem` nodes with no menu container is a `context_menu` surface, unless a landmark holds it. `click` stops at the first delivered action; only `select` goes on to `AXShowMenu` and `AXOpen`, and it closes a menu a failed try left open.
-- `click` never runs `AXOpen` on a member of a selectable collection: an element that reports `AXSelected`, or one below
-  an element that reports `AXSelectedChildren`, `AXSelectedRows` or `AXSelectedCells`, such as a file icon. It selects
-  the member. Use `double-click` to open it.
-- `press --app` headless: `return` and `escape` run as accessibility actions on the focused element. Any other key needs
-  a focused element in the app (`ACTION_FAILED`, `details.check: process_focus`, `not_delivered` otherwise). A modifier
-  shortcut never runs a menu item: `click` the item.
-- `agent-desktop press escape --app <app>` closes an open menu or popover with its cancel action when no focused element
-  takes Escape, and reads that it closed; with `--window-id <id>` it closes the surface that window or the app shows. A
-  popover can appear a moment after the click that opens it: read it with `snapshot --app <app> --surface popover`.
-- `list-surfaces` lists the sheets, alerts and popovers of every window, not only the focused one. A modal dialog and a
-  system service panel, such as AirDrop from a share, are `alert` surfaces; there is no `dialog` kind.
+- `click` never runs `AXOpen` on a member of a selectable collection: an element that reports `AXSelected`, or one below an element that reports `AXSelectedChildren`, `AXSelectedRows` or `AXSelectedCells`, such as a file icon. It selects the member. Use `double-click` to open it.
+- `press --app` headless: `return` and `escape` run as accessibility actions on the focused element. Any other key needs a focused element in the app (`ACTION_FAILED`, `details.check: process_focus`, `not_delivered` otherwise). A modifier shortcut never runs a menu item: `click` the item.
+- `agent-desktop press escape --app <app>` closes an open menu or popover with its cancel action when no focused element takes Escape, and reads that it closed; with `--window-id <id>` it closes the surface that window or the app shows. A popover can appear a moment after the click that opens it: read it with `snapshot --app <app> --surface popover`.
+- `list-surfaces` lists the open menus and overlay or panel surfaces of the selected application instance: window-owned sheets, alerts, and popovers, status-bar menus under `AXExtrasMenuBar` (direct or grouped), and system panels such as Control Center and Notification Center (classified as `alert`). Ordinary windows are listed by `list-windows`. `list-surfaces`, `wait --surface`, `snapshot --surface`, and saved-ref resolution share one classifier, and every `w-<id>` surface it reports is readable with `snapshot --surface <type> --app <app>` or `--window-id <id>`, `snapshot --surface window --window-id <id>`, `list-surfaces --window-id <id>`, `find --surface <type> --app <app>`, and `wait --surface <type> --app <app>`.
+- Clicking a status-bar extra verifies the menu or system panel it opens and reports it in `data.surfaces`. Open status-bar menus under `AXExtrasMenuBar` are found by `snapshot --surface menu --app <app>`, `wait --surface menu --app <app>`, `wait --menu --app <app>`, and `press escape --app <app>`. Control Center dismisses the whole panel on Escape, even from inside a module view.
 - `mouse-click --window-id <id> --window-xy X,Y` is headless: live window frame, presses the element under the point, else posts a click to the app (the posted click is refused unsent if another window covers the point); a click that would show a menu or open a dialog (a right click, a Ctrl-click, a popup button, a menu button, a combo box, a label ending in an ellipsis, an element or ancestor that cannot be read) is refused with `POLICY_DENIED` without `--headed`; never raises the window or moves the pointer. Prefer `click` on a ref. In a native file panel, click a sidebar cell, `select <list ref> <file name>`, then click Open.
-- Notifications read Notification Center. `list-notifications` refuses with `POLICY_DENIED` while Notification Center is closed because opening it takes focus, and works headless once the panel is open. On layouts with a grouped menu bar clock, a headed open requires the clock to be visible and unobstructed. `dismiss-notification`, `dismiss-all-notifications` and `notification-action` always require `--headed`; use `--headed` only when the user asks.
+- Notifications read Notification Center. `list-notifications` refuses with `POLICY_DENIED` while Notification Center is closed because opening it takes focus, and works headless once the panel is open. Use `snapshot --surface notification-center` to read the open panel; a closed center returns `WINDOW_NOT_FOUND` with an open suggestion. Detection checks the panel's `AXSystemDialog` window and ignores desktop widgets. On layouts with a grouped menu bar clock, a headed open requires the clock to be visible and unobstructed. `dismiss-notification`, `dismiss-all-notifications` and `notification-action` always require `--headed`; use `--headed` only when the user asks.
 - Headless menu-opening and dialog-opening actions can refuse before delivery. A label ending in an ellipsis predicts a
   dialog; it does not prove one exists. A click on a button inside a popover refuses with `kind: popover_command`: a
   share item starts a service whose window takes the front. Stop on a headed-only refusal rather than changing mode.

@@ -11,8 +11,9 @@ Guides written for both **people** (fast overview, concrete workflows, examples)
 | [What is Open Artifacts?](overview.md) | You want to understand what Open Artifacts is, its core advantages, how the daemon/Shell/agent loop works, and how to get started. |
 | [Artifact types overview](artifact-types.md) | You want to compare all 9 built-in artifact types, decide which type fits a task, or understand the storage models. |
 | [How agents use Open Artifacts](agent-guide.md) | You are an AI agent (or setting up one) and need the exact MCP tools, CLI fallback, creation lifecycle, comment handling, and safety rules. |
-| [Settings, and where artifacts are kept](settings.md) | You want to know where a new artifact's folder goes (your Open Artifacts folder or the project), choose it for everything, one project or one artifact, or read and set Open Artifacts' settings (`open-artifacts config`), including the model sources, permissions and usage files pages' model and connector calls use. |
-| [Sharing an artifact to the web](sharing.md) | You want a read-only link anyone can open for one artifact: sign in to the share service, share, update, stop (`open-artifacts account`, `open-artifacts share`). |
+| [Settings, and where artifacts are kept](settings.md) | You want to know where a new artifact's folder goes (your Open Artifacts folder or the project), choose it for everything, one project or one artifact, or read and set Open Artifacts' settings (`open-artifacts config`, or Settings on the home page), including the model sources, permissions and usage files pages' model and connector calls use. |
+| [The library page and its folders](library.md) | You want to sort a long list of artifacts into folders on the library page: make, open, rename, pin, move and delete folders, file artifacts in them, and what search shows; and, on a site, sharing a folder with people, the folders shared with you, and the move that asks before it changes who can open something. A library folder is not a folder on disk. |
+| [Sharing an artifact to the web](sharing.md) | You want a read-only link anyone can open for one artifact, or to share to a site: the sites (this network, the built-in one, the ones you add), sign in, share, update, stop, the default site (`open-artifacts site`, `open-artifacts share`, the older `open-artifacts account`). |
 | [Making your own artifact types](custom-types.md) | You want a kind of page you make again and again as a type of its own: make, check and try one, turn a page into a type, turn types off, trust a project's types. |
 
 ## Artifact type guides
@@ -64,6 +65,7 @@ its agent to make artifacts, show their pages in the app, and get people's comme
 | [Lending your app's connectors to pages](integrating/connectors.md) | Pages calling your app's MCP servers as `host:<name>`: `mcp.listTools` and `mcp.callTool` (feature `mcp.proxy`). |
 | [Security](integrating/security.md), [Testing](integrating/testing.md), [Known limits](integrating/limits.md) | Trust boundaries, the fake daemon and `doctor`, what does not work yet. |
 | [Harness API](spec/harness-api.md), [Embed](spec/embed.md), [Profile](spec/profile.md) references | Every method, message and field. |
+| [Site discovery](spec/site-discovery.md) | What a site tells the computers that link to it (`/.well-known/open-artifacts`): its name, live or snapshot sharing, access levels, roles, and what an account has or can upgrade to. |
 | [Sharing to the web: routes and service](spec/share-service.md) | The daemon's `webshare.*` routes and events a Shell drives, and the share service's API the daemon calls. |
 
 Runnable code: [examples/](../examples/README.md).

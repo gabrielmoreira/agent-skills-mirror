@@ -10,7 +10,9 @@ Every open issue or outside PR ends in one of three buckets: duplicate, needs in
 
 ## 1. List what needs attention
 
-Read the open issues and outside PRs, oldest first, and group them into three short lists:
+Take the number of open issues from the tracker's own total, not from a list command, which stops at its limit (on GitHub, `gh api 'search/issues?q=repo:OWNER/REPO+is:issue+is:open' --jq .total_count`, then `gh issue list --state open --limit <that total>`). Count the outside PRs the same way you read them: open PRs from non-maintainers. Read every item, oldest first. If you stop before the end, say how many you did not read.
+
+Group them into three short lists:
 
 - New issues with no reply or review yet.
 - Stale issues waiting on a next step or a new reporter reply.

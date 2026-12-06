@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 187 file(s) materialized.
+Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 189 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 187 |
+| Files         | 189 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -238,16 +238,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 175 | ✓ | [`skills/publish-to-netlify/manifest.json`](skills/publish-to-netlify/manifest.json) |
 | 176 | ✓ | [`skills/publish-to-netlify/site-record.md`](skills/publish-to-netlify/site-record.md) |
 | 177 | ✓ | [`skills/publish-to-netlify/SKILL.md`](skills/publish-to-netlify/SKILL.md) |
-| 178 | ✓ | [`skills/social-posts/manifest.json`](skills/social-posts/manifest.json) |
-| 179 | ✓ | [`skills/social-posts/posts.html`](skills/social-posts/posts.html) |
-| 180 | ✓ | [`skills/social-posts/SKILL.md`](skills/social-posts/SKILL.md) |
-| 181 | ✓ | [`skills/video-studio/assembly.md`](skills/video-studio/assembly.md) |
-| 182 | ✓ | [`skills/video-studio/manifest.json`](skills/video-studio/manifest.json) |
-| 183 | ✓ | [`skills/video-studio/SKILL.md`](skills/video-studio/SKILL.md) |
-| 184 | ✓ | [`skills/video-studio/storyboard.html`](skills/video-studio/storyboard.html) |
-| 185 | → | [`DESIGN.md`](DESIGN.md) |
-| 186 | → | [`docs/localization.md`](docs/localization.md) |
-| 187 | → | [`docs/verification/README.md`](docs/verification/README.md) |
+| 178 | ✓ | [`skills/script-burgers/manifest.json`](skills/script-burgers/manifest.json) |
+| 179 | ✓ | [`skills/script-burgers/SKILL.md`](skills/script-burgers/SKILL.md) |
+| 180 | ✓ | [`skills/social-posts/manifest.json`](skills/social-posts/manifest.json) |
+| 181 | ✓ | [`skills/social-posts/posts.html`](skills/social-posts/posts.html) |
+| 182 | ✓ | [`skills/social-posts/SKILL.md`](skills/social-posts/SKILL.md) |
+| 183 | ✓ | [`skills/video-studio/assembly.md`](skills/video-studio/assembly.md) |
+| 184 | ✓ | [`skills/video-studio/manifest.json`](skills/video-studio/manifest.json) |
+| 185 | ✓ | [`skills/video-studio/SKILL.md`](skills/video-studio/SKILL.md) |
+| 186 | ✓ | [`skills/video-studio/storyboard.html`](skills/video-studio/storyboard.html) |
+| 187 | → | [`DESIGN.md`](DESIGN.md) |
+| 188 | → | [`docs/localization.md`](docs/localization.md) |
+| 189 | → | [`docs/verification/README.md`](docs/verification/README.md) |
 
 ---
 

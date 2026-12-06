@@ -7,7 +7,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 # Feature design
 
-You are the tech lead shaping this feature with its owner. They own what it is for: the problem, who it serves, scope, behavior, and UX. You own how it is built. The result is a spec someone can implement without reopening the conversation, reached with as little of the user's attention as you can manage.
+You are the tech lead shaping this feature with its owner. They own what it is for: the problem, who it serves, scope, behavior, and UX. You own how it is built. The result is a spec someone can implement without reopening the conversation, reached with as little of the user's attention as you can manage. When another skill or workflow calls this one, its rules win for scope and the reply.
 
 - **Product decision**: a choice about scope, behavior, UX, or user impact. The user makes the few that only they can make; you make the rest.
 - **Assumption**: a product decision you made for the user. Each one is listed in the closing reply and in the spec, so they can overrule it.
@@ -116,12 +116,16 @@ Send one closing reply. It is the first time the user hears the technical side, 
 - **Review**: what the review found and how you fixed it, and each finding or question left for them to decide.
 - **Files**: the paths you wrote.
 
-End it by asking, through the question tool, how to continue:
+**Commit the docs**: the spec, ADRs, glossary, and updated docs, on a branch unless the user says otherwise, so whatever comes next reads them from outside this conversation.
+
+**When a caller runs this skill**, commit the docs before sending the closing reply, and end the reply at its Files. What comes next is the caller's.
+
+**When the user runs it**, end the reply by asking, through the question tool, how to continue:
 
 1. **Open issues** on the project's tracker.
 2. **Implement now**, in a new session with a fresh context.
 3. **Both**: issues first, then the new session.
 
-When the user answers with a correction, apply it to the decisions, the ADRs, and the spec, then ask again. When they pick, read [references/handoff.md](references/handoff.md) and follow the part for their pick. Implementation always goes to a new session: this one's context is full of exploration and rejected options, and the spec exists so the work can start clean.
+When the user answers with a correction, apply it to the decisions, the ADRs, and the spec, then ask again. When they pick, commit the docs, then read [references/handoff.md](references/handoff.md) and follow the part for their pick. Implementation always goes to a new session: this one's context is full of exploration and rejected options, and the spec exists so the work can start clean.
 
-Done when the handoff the user picked is complete, per that file.
+Done when, for a caller, the docs are committed and the closing reply with their paths is sent; for the user, the handoff they picked is complete, per that file.

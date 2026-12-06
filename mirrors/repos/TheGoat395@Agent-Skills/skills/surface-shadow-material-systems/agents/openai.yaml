@@ -1,0 +1,4 @@
+interface:
+  display_name: "Surface Shadow Material Systems"
+  short_description: "Design component surfaces and elevation states."
+  default_prompt: "Use $surface-shadow-material-systems to express material hierarchy with accessible states within the requested scope."

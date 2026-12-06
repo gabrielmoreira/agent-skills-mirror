@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openai/codex` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `openai/codex` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openai/codex` — 26 default patterns, 0 followed patterns, 12 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 13 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,13 +64,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`codex-rs/rollout-trace/AGENTS.md`](codex-rs/rollout-trace/AGENTS.md) |
 | 4 | ✓ | [`codex-rs/skills/src/assets/samples/create-statusline/SKILL.md`](codex-rs/skills/src/assets/samples/create-statusline/SKILL.md) |
 | 5 | ✓ | [`codex-rs/skills/src/assets/samples/imagegen/SKILL.md`](codex-rs/skills/src/assets/samples/imagegen/SKILL.md) |
-| 6 | ✓ | [`codex-rs/skills/src/assets/samples/openai-docs/SKILL.md`](codex-rs/skills/src/assets/samples/openai-docs/SKILL.md) |
-| 7 | ✓ | [`codex-rs/skills/src/assets/samples/review-agent/SKILL.md`](codex-rs/skills/src/assets/samples/review-agent/SKILL.md) |
-| 8 | ✓ | [`codex-rs/skills/src/assets/samples/skill-creator/SKILL.md`](codex-rs/skills/src/assets/samples/skill-creator/SKILL.md) |
-| 9 | ✓ | [`codex-rs/skills/src/assets/samples/skill-installer/SKILL.md`](codex-rs/skills/src/assets/samples/skill-installer/SKILL.md) |
-| 10 | ✓ | [`codex-rs/tui/src/bottom_pane/AGENTS.md`](codex-rs/tui/src/bottom_pane/AGENTS.md) |
-| 11 | ✓ | [`codex-rs/tui/src/ui_tree/AGENTS.md`](codex-rs/tui/src/ui_tree/AGENTS.md) |
-| 12 | ✓ | [`docs/skills.md`](docs/skills.md) |
+| 6 | ✓ | [`codex-rs/skills/src/assets/samples/match-settings-to-the-task/SKILL.md`](codex-rs/skills/src/assets/samples/match-settings-to-the-task/SKILL.md) |
+| 7 | ✓ | [`codex-rs/skills/src/assets/samples/openai-docs/SKILL.md`](codex-rs/skills/src/assets/samples/openai-docs/SKILL.md) |
+| 8 | ✓ | [`codex-rs/skills/src/assets/samples/review-agent/SKILL.md`](codex-rs/skills/src/assets/samples/review-agent/SKILL.md) |
+| 9 | ✓ | [`codex-rs/skills/src/assets/samples/skill-creator/SKILL.md`](codex-rs/skills/src/assets/samples/skill-creator/SKILL.md) |
+| 10 | ✓ | [`codex-rs/skills/src/assets/samples/skill-installer/SKILL.md`](codex-rs/skills/src/assets/samples/skill-installer/SKILL.md) |
+| 11 | ✓ | [`codex-rs/tui/src/bottom_pane/AGENTS.md`](codex-rs/tui/src/bottom_pane/AGENTS.md) |
+| 12 | ✓ | [`codex-rs/tui/src/ui_tree/AGENTS.md`](codex-rs/tui/src/ui_tree/AGENTS.md) |
+| 13 | ✓ | [`docs/skills.md`](docs/skills.md) |
 
 ---
 

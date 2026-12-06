@@ -25,7 +25,7 @@ import math
 import re
 import shutil
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -176,6 +176,24 @@ ACTIONS: dict[str, ActionTemplate] = {template.name: template for template in (
          (4.0, 6.0, "only the empty flat background remains")),
         "no starbursts or cross flares, text or rune letters, rectangular haze, global flash or pulsing"),
 )}
+
+# Pixel art (--pixel-art): a video model redraws whatever moves, so a pixel idle asks for the figure as it is and
+# only loose ends swaying. With the idle's own words (breathing clearly visible, cloth and hair following) clips of
+# pixel sprites differed from the sprite on 35-57 percent of its cells in their moving part; with "stays exactly as in
+# the first frame, only loose ends sway by one big pixel" a creature's fell to 10-13 (seen on runs, 2026-12).
+PIXEL_IDLE_MOTION = (
+    "A very subtle standing idle in place. The figure stays exactly as in the first frame for the whole clip: the "
+    "same design, clothes, patterns, colours, outline, size and position; nothing is redrawn, nothing grows or "
+    "shrinks. Only what already hangs loose on the figure in the first frame (its own hair or tail, the ends of its "
+    "own clothes) sways by one big pixel and comes back, slowly; nothing is added, and a figure with nothing loose "
+    "stays still; the clothes keep their shape. The body, the face, the hands and anything held stay still. The feet "
+    "stay planted on the same ground line.")
+PIXEL_ACTIONS: dict[str, ActionTemplate] = {
+    "idle": replace(ACTIONS["idle"], motion=PIXEL_IDLE_MOTION, timeline=(
+        _REST,
+        (0.4, 5.6, "two slow sways of the loose ends, about one every 2.6 seconds"),
+        (5.6, 6.0, "settle back into exactly the starting pose, position and scale"))),
+}
 
 _FACING_WORDS = {"left": "screen left", "right": "screen right", "front": "the viewer", "back": "away from the viewer"}
 
@@ -520,9 +538,11 @@ def _find(text: str, phrases: Sequence[str]) -> list[tuple[str, int]]:
     return sorted(hits, key=lambda hit: hit[1])
 
 
-def lint_prompt(text: str, key: str | None = None) -> list[dict[str, str]]:
+def lint_prompt(text: str, key: str | None = None, quiet: bool = False) -> list[dict[str, str]]:
     """Warnings for wording that weakens or breaks an image-to-video take (hd2d MOTION-v2: 'very fine',
-    'tiny' and 'extremely slow' made the generated motion invisible at game size)."""
+    'tiny' and 'extremely slow' made the generated motion invisible at game size). ``quiet``: a take that is
+    meant to stay nearly still (the pixel idle: its body motion is the sprite's own breath, added later) is not
+    warned for weak amplitude."""
     findings: list[dict[str, str]] = []
 
     def add(rule: str, message: str, match: str | None = None) -> None:
@@ -531,7 +551,7 @@ def lint_prompt(text: str, key: str | None = None) -> list[dict[str, str]]:
             finding["match"] = match
         findings.append(finding)
 
-    for phrase, start in _find(text, WEAK_AMPLITUDE):
+    for phrase, start in ([] if quiet else _find(text, WEAK_AMPLITUDE)):
         if not _negated(text, start):
             add("weak-amplitude", f"'{phrase}' shrinks the generated motion until it is invisible at game size; "
                 "ask for clearly visible motion with a cycle length instead", phrase)
@@ -585,7 +605,7 @@ def _ascii(text: Any) -> str:
 
 def cmd_prepare(args: argparse.Namespace) -> dict[str, Any]:
     """Build the job in a stage, run its placement QC, then publish the folder."""
-    template = ACTIONS[args.action]
+    template = (PIXEL_ACTIONS.get(args.action) if args.pixel_art else None) or ACTIONS[args.action]
     master_path = Path(args.master)
     master_image, info = forge_core.load_rgba(master_path)
     sheet = np.asarray(master_image)
@@ -679,7 +699,7 @@ def cmd_prepare(args: argparse.Namespace) -> dict[str, Any]:
         prompt = build_prompt(template, subject=args.subject, facing=args.facing, key=key, region=region,
                               canvas=canvas, root=actual_root, duration=args.duration, rows=rows,
                               pixel_art=args.pixel_art, extra=args.extra)
-    findings = lint_prompt(prompt, key)
+    findings = lint_prompt(prompt, key, quiet=template is PIXEL_ACTIONS.get(args.action))
     if findings and args.strict_lint:
         raise ValueError("Prompt lint failed (--strict-lint): " + "; ".join(
             f"{item['rule']}: {item['message']}" for item in findings))

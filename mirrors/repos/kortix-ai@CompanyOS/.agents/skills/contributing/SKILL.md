@@ -201,10 +201,13 @@ gh pr view <pr> --json body --jq .body | grep -cE '\]\(\./output/'              
 - A PR that adds a file under `packages/db/migrations/`: run
   `sh scripts/check-migration-order.sh --pr <pr>` right before `gh pr merge`. It fetches
   `origin/dev` and the PR head, and exits 1 when a new migration sorts at or before dev's
-  newest. The pre-push hook checked against `dev` as it was at your last push; `dev` can
-  have a newer migration by merge time, and `gh pr merge` runs no hook. On exit 1, rename
-  the file to a fresh timestamp, push, and check again. The "Migrations are sequential"
-  job on the push to `dev` is the backstop after the merge, and a missed one stops every
+  newest, or is dated more than 5 minutes ahead of UTC. The pre-push hook checked against
+  `dev` as it was at your last push; `dev` can have a newer migration by merge time, and
+  `gh pr merge` runs no hook. On exit 1, re-date the file from `date -u +%Y%m%d%H%M%S000`,
+  push, and check again. When the message says dev's newest migration is dated ahead of
+  UTC, wait until that time first: never date yours after it. The "Migrations are
+  sequential" job on the push to `dev` is the backstop after the merge: it fails while any
+  migration on `dev` is dated more than 5 minutes ahead, and a missed order stops every
   `migrate-db` on dev.
 - A push to `dev` does not deploy dev and does not run `Tests`. Deploy deliberately:
   `gh workflow run deploy-dev.yml -f surface=changed` (`changed` diffs each surface against

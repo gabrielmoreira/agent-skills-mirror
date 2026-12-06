@@ -44,16 +44,25 @@ the same way as **Send to agent**. Docs follow-ups submitted with that box check
 ([Making your own artifact types](../docs/custom-types.md)); `types from` takes a page artifact or a page saved from
 claude.ai (a folder or `.html`). `types enable`, `types disable`, `types trust`,
 `types untrust`, `types install`, `types update`, `types uninstall`, `types publish`, `types unpublish` and
-`publish --with-type` are the person's: like `cloud` and `remote`, they refuse to run inside an agent's session
+`publish --with-type` are the person's: like `cloud`, `remote` and `site`, they refuse to run inside an agent's session
 (`types publish` puts a type of this computer in a site's catalog, so artifacts of it publish there; `types install
 https://<site>/t/<id>` installs one from its page on a site, through that site's remote when there is one). An agent
 on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one. `open-artifacts import <zip>` brings an artifact's archive in from
-another computer.
-Sharing an artifact to the web (`open-artifacts account login`, `open-artifacts share`; [Sharing an artifact to the
-web](../docs/sharing.md)) is the person's too: no tool does it, and both commands refuse inside an agent's session
-(`share <id> --status`, `--refresh` and `share list` still answer). The person shares from the Share panel's "Anyone
+another computer, and `open-artifacts import <copy link>` (or `Artifact {action: "import", source: "<copy link>"}`,
+an action of kind `write` that needs `create`) makes a local copy of an artifact shared to the web from its copy link
+(`https://openartifacts.net/a/<id>/copy`), or of a design canvas shared publicly on claude.ai from its link
+(`https://claude.ai/artifact/<id>`), as a design artifact; a site's MCP does not make copies.
+Sharing an artifact to a site (`open-artifacts account login`, `open-artifacts site add | login | remove | default | enable | disable`,
+`open-artifacts share`, with or without `--site`; [Sharing an artifact to the web](../docs/sharing.md)) is the person's
+too: no tool does it, and these commands refuse inside an agent's session (`site list`, `site status`, `share <id> --status`,
+`--refresh` and `share list` still answer). The person shares from the Share panel's "Anyone
 with the link" section or from their own terminal. Deleting a shared artifact keeps its link live, and the agent's
-delete answer says so (`web_share`).
+delete answer says so (`web_share`). `site <name> --agent-may-publish on|off` is the person's as well. A share that answers `scope_missing` needs the person to run `open-artifacts site
+login <site>`; one that answers `upgrade_required` carries the site's address, which the agent gives the person. So is
+sharing a library folder (`open-artifacts folder share`, but `--status`) and letting a folder file its source's new
+artifacts by itself (`folder follow <id> auto`); `folder list | show | create | rename | describe | home | move |
+delete` are an agent's when the person asks, and what it files in a shared folder waits for the person
+([the library page and its folders](../docs/library.md)).
 
 A page that asks a model (`use("sample")`) can be answered by an agent app with its own model and plan, once the
 person picks that app in the consent dialog. The daemon reaches each app by the best way it has
@@ -198,7 +207,8 @@ already running keeps what it started with (`open-artifacts daemon stop`, and th
 
 An app opened from the Dock or the Start menu does not see variables from your shell profile: use `preset.json` there.
 Turning publishing by itself off again, and choosing the default server, are left to the person (`open-artifacts remote
-auto off`, `open-artifacts remote default <name>`, or the Share panel). No agent tool changes them.
+auto off`, `open-artifacts remote default <name>`, or their newer spellings `config set sharing.autoShare manual` and
+`open-artifacts site default <name>`, or the Share panel). No agent tool changes them.
 
 ### Rolling a preset out to a team
 
@@ -211,6 +221,9 @@ auto off`, `open-artifacts remote default <name>`, or the Share panel). No agent
   removed is not added again, and a token that was used is never sent again. An address, its name and its token
   travel together: a token in `preset.json` is not paired with an address from the environment, nor is
   `OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP`.
+- **Which sites:** `OPEN_ARTIFACTS_DEFAULT_SITE` (the default site's name, `official` or a site's) sets `sharing.defaultSite` while the
+  person has chosen none. `OPEN_ARTIFACTS_OFFICIAL_SITE=0` (also `false`, `no`, `off`) turns the official site off for
+  this computer and the person cannot turn it on; either source of the preset is enough.
 - **Signing in:** without a token, the daemon starts a device sign-in that the person approves in the browser (the
   link is in `open-artifacts remote status`, the Share panel and the agent's next tool result). This is the safest
   route. A token (`open-artifacts-host link-token --user <email>`) signs the computer in with no approval; put it in

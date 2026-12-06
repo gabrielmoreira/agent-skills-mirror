@@ -231,6 +231,13 @@ git log "$PREV..origin/dev" --no-merges --pretty='- %s (%h)'
   Follow **kortix-voice**: plain language, no hype, "open source" never a
   license name. Every notable commit in the log maps to a line in the notes;
   nothing invented, nothing dropped — the notes are the public `/changelog`.
+  Use the headings `### New`, `### Improved`, `### Fixed`, most important
+  item first in each. Open every bullet with a sentence that stands alone:
+  the #releases Slack post shows only the first sentence of the first 5 New
+  and 3 Improved and 3 Fixed bullets, and puts the full notes in its thread
+  (`scripts/ci/slack-release-announce.mjs`). Preview both payloads before the
+  dispatch: `TAG=v<next> TITLE="<title>" NOTES="$(cat notes.md)" node
+  scripts/ci/slack-release-announce.mjs --dry-run`.
 
 Then run:
 

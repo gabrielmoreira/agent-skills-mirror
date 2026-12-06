@@ -173,9 +173,11 @@ cp wrangler.jsonc wrangler.local.jsonc
 
 你现在可能还不知道 `<your-subdomain>`：第一次部署后才会显示（第 6 步）。先留着占位符。
 
-其他设置（`OA_SIGNUP`、`OA_OWNERS`、`OA_PUBLIC_ACCESS`、`OA_LINK_MAX_ROLE`、`OA_TRASH_DAYS`……）放在 `vars` 里，含义和
+其他设置（`OA_SIGNUP`、`OA_OWNERS`、`OA_ACCOUNT_LINKING`、`OA_PUBLIC_ACCESS`、`OA_GUESTS`、`OA_SHARE_PEOPLE`、`OA_LINK_MAX_ROLE`、`OA_TRASH_DAYS`……）放在 `vars` 里，含义和
 Node 版相同（[hosting-server.zh-CN.md](hosting-server.zh-CN.md#先决定)）。`OA_AUTH` 里有客户端密钥：把它设成 secret
-（第 7 步），不要放在 `vars` 里。Cloudflare 上不接受 `OA_ALLOW_HTTP`。
+（第 7 步），不要放在 `vars` 里。`OA_AUTH=[]`（只通过插件登录）不需要 `OA_OWNER_KEY`，但 `OA_PLUGINS` 里要有一个提供
+`auth.signIn` 或 `auth.authenticate` 的插件：没有的话，每个请求都回答 `Open Artifacts is not configured: OA_AUTH: …`
+（[hosting.zh-CN.md](hosting.zh-CN.md#角色和分享)）。Cloudflare 上不接受 `OA_ALLOW_HTTP`。
 
 **检查：**
 
@@ -494,11 +496,39 @@ await (await fetch('/api/open-artifacts.admin.link-tokens.revoke', { method: 'PO
 - **Workers Paid，每月最低 5 美元**，是实际可用的套餐：包含 1000 万次请求和 3000 万 CPU 毫秒。Workers Free 每个请求只允许
   10 毫秒 CPU，打开和导入作品经常会超过。
 - **Durable Objects：** 按对象在内存里的时间计费。一个作品的对象在它最后一个页面关闭大约一分钟后离开内存
-  （`OA_ROOM_IDLE_CLOSE_MS`，默认 60000）。**什么会让 room 保持唤醒：** 只有打开着这个作品的标签页，没有别的。唯一的轮询：发布的类型的作品有页面打开时，它的对象每 30 秒从 D1
+  （`OA_ROOM_IDLE_CLOSE_MS`，默认 60000）。**什么会让 room 保持唤醒：** 只有打开着这个作品的标签页，没有别的；而且大多数标签页连这也做不到：页面的 WebSocket
+  可以休眠，所有页面都空闲时，对象大约 10 秒后就离开内存，页面保持连接期间不按时长计费（见[打开的页面和权限变化](#打开的页面和权限变化)）。唯一的轮询：发布的类型的作品有页面打开时，它的对象每 30 秒从 D1
   读一次这个类型的目录行（见[发布的类型](#发布的类型)），每次一个 D1 查询。
   **什么会让站点中枢保持唤醒：** 任何打开着的 Shell 标签页，以及每台连接着的电脑（中枢为它保持事件流）。一台一直开着并
   连接着的电脑，会让中枢一直留在内存里。
 - **D1：** 按读写的行数计费。本地计数：首页 3 次查询，作品列表 10 次查询，和列表长短无关。
+
+## 打开的页面和权限变化
+
+**对象休眠时页面保持连接。** 页面的事件连接是一个 WebSocket，对象用 Cloudflare 的 WebSocket Hibernation API 接受它。
+大约 10 秒没有动静，平台可以把对象移出内存，同时保持这些 socket 打开；下一次写入、请求或权限变化会把它重新启动。每个
+socket 带一个小附件（哪个页面、谁的会话、什么角色、在线状态），所以对象能用同样的身份重新接管每个 socket，并在发出任何
+内容之前先对照目录库核对。之后页面看到的是：新连接开始时的那几条消息（agent 的状态、谁在这里，数据库还会有一条
+`resync`），然后照常收到变化。超过 8 KiB 的在线状态不会跨休眠保留（页面下一次变化时会重新发送）。
+休眠之后，文档页面的下一次写入会先换一个新的写入会话；休眠之前接受或拒绝的修改，在服务器上不能再撤回。地址超过 4 KiB
+的页面打不开它的连接（414）。
+
+下面这些仍会像以前一样让对象留在内存里：打开着的事件流（WebSocket 用不了时的后备方式）、打开着的电子表格（它的时钟每
+分钟走一次），以及发布的类型的作品（它每 30 秒检查一次自己的类型）。
+
+**权限变化几秒内到达打开的页面。** 分享、链接或授权变化时（作品的，或作品库文件夹的；文件夹的变化会波及其中所有东西，不管有多少作品；
+移动或删除文件夹、把作品移到别的文件夹也算），Worker 只调用一次站点中枢就返回。中枢记着哪些 room
+有页面打开，在自己的存储里放一个队列；它的 alarm 每次刷新 40 个 room，同时最多 8 个。刷新会关闭每个权限或角色变了的
+连接；仍有权限的页面会用新角色重新连接。没有回应的 room 会在 1、2、4、8 秒之后再试，之后每 15 秒一次，大约一分钟后放弃并记日志；
+超过 10 秒没有回应的 room 按没有回应算。如果连中枢本身都调不通，Worker 会在一秒后再试一次，
+然后记一条警告，写明涉及多少个作品。
+
+不管队列怎样，有两道检查始终成立：页面的每次写入都会对照目录库重新检查（结果最多缓存 2 秒），所以被移除权限的人在那之后
+无法写入；运行中的 room 如果 30 秒内没有重新读过作品的权限，会在处理下一个请求之前读一次，并关闭失去权限的连接。第二道
+检查只在有请求到达 room 时才运行，而且只看得到作品分享设置的变化或它被移进废纸篓：插件的 `authz.role` 收回的角色，只有
+刷新才会发现，和以前一样。
+
+不需要配置：不增加绑定、cron 触发器或迁移。中枢的表在第一次用到时在它自己的存储里建好。
 
 ## 限制
 
@@ -561,9 +591,9 @@ await (await fetch('/api/open-artifacts.admin.link-tokens.revoke', { method: 'PO
   部分。D1 Time Travel 和目录库的其余部分一起恢复它们。
 - **每个包 16 MiB**（`.oatype` 文件）。更大的包会以 `too_large`（413）被拒绝，消息写明这个上限，并说明 Node 站点能收更大的，
   而且在整个请求体读进来之前就拒绝。包里面的上限和 Node 站点一样：最多 2000 个文件，单个文件 16 MiB，解开后共 64 MiB。
-- **类型的页面、类型标签页和站点 MCP**，在站点运行页面时才有（`OA_CONTENT_SAME_SITE=true` 时从来没有，那时站点不保存发布的
+- **类型的页面、设置 → 类型和站点 MCP**，在站点运行页面时才有（`OA_CONTENT_SAME_SITE=true` 时从来没有，那时站点不保存发布的
   类型）：和 Node 站点一样（见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)），每个类型在 `/t/<id>` 有自己的页面（发布者、
-  当作文字显示的 SKILL.md、安装命令，以及谁能看到它，发布者或站点管理员可以在这里改），主页有类型标签页，应用 API 有站点类型的
+  当作文字显示的 SKILL.md、安装命令，以及谁能看到它，发布者或站点管理员可以在这里改），首页的设置里有类型，应用 API 有站点类型的
   路由（`/api/open-artifacts.types`、`.type`、`.types.package`、`.types.update`、`.types.unpublish`）。谁能看到一个类型，规则和
   Node 站点相同：`private` 对别人的回答和不存在的 id 一样，`site` 列给每个成员，`link` 给任何有地址的人看（站点允许公开访问时，
   未登录也可以，但名字是邮箱地址的发布者不显示名字）；未登录时，其余情况都会被送去登录。站点 MCP 列出这个人可以列出的发布的
@@ -604,7 +634,7 @@ await (await fetch('/api/open-artifacts.admin.link-tokens.revoke', { method: 'PO
 
 **这里只在 `wrangler dev` 下运行过**（`e2e/cloudflare-types.test.mjs`，用合成的类型 `e2e/fixtures/site-type/team-poll`）：从电脑
 发布一个类型，发布它的一个作品，由所有者和一个用 viewer 链接加入的人打开；1.1.0 版到达两个打开着的页面，旧版本的行离开 D1；
-在作品还在用时取消发布它；然后是第二个类型的页面，分别给它的发布者、按每种可见范围给第二个账号、给未登录的人看；类型标签页；
+在作品还在用时取消发布它；然后是第二个类型的页面，分别给它的发布者、按每种可见范围给第二个账号、给未登录的人看；设置 → 类型（从 `/#types` 打开）；
 它 4 MiB 的包带着长度以流的方式发出（`HEAD` 和 `GET`）；站点 MCP 列出它并附上提示，用它做出能打开的作品，拒绝已下架的类型；
 以及从没有远端的第二个主目录 `types install <站点>/t/<id>`。没有部署过。
 
@@ -627,7 +657,7 @@ git pull && npm ci && npm run build && cd deploy/cloudflare && npm ci && npm run
 ./node_modules/.bin/wrangler deploy -c wrangler.local.jsonc
 ```
 
-目录库在部署后的第一个请求时迁移。只改了代码的部署可以用 `wrangler rollback` 撤回。升级和回滚都没有运行过，在这里和 2026-11-22 的部署上都没有。
+目录库在部署后的第一个请求时迁移。部署会重启每个对象，所以打开的页面会重连一次，和每次部署一样。只改了代码的部署可以用 `wrangler rollback` 撤回。升级和回滚都没有运行过，在这里和 2026-11-22 的部署上都没有。
 
 ## 导出和备份
 

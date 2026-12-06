@@ -139,6 +139,7 @@ Labels are drawn by the tool in a 5x7 pixel font, one to three characters per pl
 | lshift, rshift | hollow up arrow | lctrl, rctrl | CT |
 | lalt, capslock | AL, CL | up, down, left, right | arrows |
 | mouse_l, mouse_r, mouse_m | M1, M2, M3 | mouse_x1, mouse_x2 | M4, M5 |
+| wheel_up, wheel_down | WU, WD | | |
 | f2 to f7, f9, f12 | F2 to F7, F9, F12 | num0 to num9 | N0 to N9 |
 | num_add, num_sub, num_mul, num_div, num_decimal | N+, N-, N*, N/, N. | insert, delete, home, end | IN, DL, HM, ED |
 | pageup, pagedown | PU, PD | minus, equals, brackets, semicolon, apostrophe, comma, period, slash, backslash, grave | - = [ ] ; ' , . / \ ` |
@@ -182,7 +183,7 @@ Under *Controls*, open *Controller* to remap controller buttons or *Mouse & Keyb
 The tab writes `dkb.ini` lines, one per Switch button or stick direction: `bind_<button> = <entry>, <entry>, ...`. The button is `A B X Y L R ZL ZR PLUS MINUS LEFT UP RIGHT DOWN LCLICK RCLICK`, or a stick direction `LSTICK_LEFT LSTICK_UP LSTICK_RIGHT LSTICK_DOWN` (movement, W A S D by default) and `RSTICK_...` (camera, the arrow keys). An entry is `pad:<name>` or `key:<name>`:
 
 - pad names: `south east west north l r zl zr start back lstick rstick dpad_left dpad_up dpad_right dpad_down lpaddle1 rpaddle1 lpaddle2 rpaddle2 touchpad` (`zl`, `zr` are the triggers; the paddles are the back buttons of an Xbox Elite, DualSense Edge or Steam Controller, upper pair 1, lower pair 2; `touchpad` is the DualSense and DualShock 4 touchpad click; no Switch button has the paddles or the touchpad by default)
-- key names: `a` to `z`, `0` to `9`, `f2` to `f7`, `f9`, `f12`, `num0` to `num9`, `space tab enter backspace lshift rshift lctrl rctrl lalt capslock insert delete home end pageup pagedown up down left right`, `num_add num_sub num_mul num_div num_decimal`, `minus equals lbracket rbracket semicolon apostrophe comma period slash backslash grave`, `mouse_l mouse_r mouse_m mouse_x1 mouse_x2`
+- key names: `a` to `z`, `0` to `9`, `f2` to `f7`, `f9`, `f12`, `num0` to `num9`, `space tab enter backspace lshift rshift lctrl rctrl lalt capslock insert delete home end pageup pagedown up down left right`, `num_add num_sub num_mul num_div num_decimal`, `minus equals lbracket rbracket semicolon apostrophe comma period slash backslash grave`, `mouse_l mouse_r mouse_m mouse_x1 mouse_x2`, `wheel_up wheel_down` (one wheel notch reads as the key held for 80 ms from the last notch, so the game sees a press; like the mouse buttons it counts only while the cursor is captured, and the horizontal wheel is ignored)
 - `key:default` and `pad:default` keep that part's defaults (`pad:default` is each layout's own button).
 - `none` leaves the button unbound.
 
@@ -196,6 +197,33 @@ bind_B = pad:east, key:lshift
 bind_X = pad:west, key:space
 bind_Y = pad:north, key:mouse_l
 ```
+
+### Bindings for the map screen
+
+`bind_map_<button>` lines take the same entries as `bind_<button>` and apply only while the 3D map screen is open (`DKB_BIND_MAP_<button>` in the environment). A button with no `bind_map_` line keeps its normal binding there, so a line is only needed for what should differ. A line replaces every normal key and pad button of its button, as `bind_` does, and a key or pad button it gives to a map line is taken from the other buttons on that screen (`bind_map_A = key:mouse_l` makes the left mouse button A and no longer Y). Outside the map nothing changes. Pad entries work too and apply to every connected pad.
+
+The lines can be set in F1 > Controls, on both the Controller and the Mouse & Keyboard page: the first row under **Buttons**, *Bindings for*, switches the page between **Play** (the normal bindings) and **Map**. A map row without a line shows the normal binding with the note *Same as play*; capturing a key or pad button on it writes its `bind_map_<button>` line (the mouse wheel can be captured too, as `wheel_up` and `wheel_down`). Delete, Backspace or X on a map row removes its line, so the row follows the play binding again. *Reset all bindings* clears both sets.
+
+"Map open" is the game's own map state, from the moment its enter handler runs until its exit handler runs (`recomp/patches-dkb458752.txt` and `patches-dkb100.txt`, patch set `mapstate`, on by default; `DKB_MAP_STATE=0` turns the detection off). The log has one `input: map opened` or `input: map closed` line per change. The pause menu is not the map. Opening any `StageData/*.alsarc*` file (a stage loading) also counts as closed, so a missed exit cannot leave the map bindings on. Teleporting from the map's Places list closes it through the exit handler, like B.
+
+The inputs the binding syntax has: every key above, the five mouse buttons (`mouse_l mouse_r mouse_m mouse_x1 mouse_x2`) and the wheel (`wheel_up wheel_down`). It has no Esc (Esc stays the menu key, see Remapping). So of the map wishes A = left mouse, B = Esc, X = middle mouse, Y = C, ZL = wheel down, ZR = wheel up, D-pad = arrow keys, Minus = Tab, everything but B = Esc can be written now:
+
+```
+bind_map_A = key:mouse_l, pad:default
+bind_map_X = key:mouse_m, pad:default
+bind_map_Y = key:c, pad:default
+bind_map_ZL = key:wheel_down, pad:default
+bind_map_ZR = key:wheel_up, pad:default
+bind_map_LEFT = key:left, pad:default
+bind_map_UP = key:up, pad:default
+bind_map_RIGHT = key:right, pad:default
+bind_map_DOWN = key:down, pad:default
+bind_map_MINUS = key:tab, pad:default
+```
+
+`pad:default` keeps the controller's own button on the map: a line without it replaces the pad buttons too, so a controller would lose them while the map is open. The keyboard button prompts on the map still show the normal keys.
+
+Outside the map the arrow keys are the camera stick (`bind_RSTICK_...`) and C is the right stick click; on the map the D-pad and Y take them, as above. Tab is Plus outside the map and Minus on it, and the left mouse button is Y outside it and A on it.
 
 ## Mouse camera
 
@@ -265,7 +293,7 @@ Bridges that output a ViGEm DualShock 4 (ProCon2Windows, connectyourpro as teste
 
 ## Detailed haptics (RenHDrum, Windows)
 
-On Windows the setup downloads [RenHDrum](https://github.com/trzz1214/RenHDrum)'s `renhdrum.dll` (v0.7.0, pinned by
+On Windows the setup downloads [RenHDrum](https://github.com/trzz1214/RenHDrum)'s `renhdrum.dll` (v0.7.2, pinned by
 SHA-256, MIT OR Apache-2.0, with its license files) next to `dkb.exe`. With it the game's HD vibration plays on a
 DualSense (USB or Bluetooth), a Switch Pro Controller and an Xbox pad instead of the two-motor rumble. It is off by
 default, since it also drives third-party Switch Pro pads, some of which drop with HD packets: `renhdrum = auto`
@@ -327,6 +355,7 @@ This follows TotK Recomp's Steam Input motion support (patch by St5sz2Jk, upstre
 @<ms> <button> [hold_ms]                  # timed on the world clock
 @<ms> LSTICK|RSTICK <x> <y> [hold_ms]
 [@<ms>|<frame>] wait world|file <name> [timeout_ms]   # hold the lines after it until the game gets there
+[@<ms>|<frame>] MARK <label>              # logs "input: mark <label> at frame N"; starts a DKB_FNPROF window (docs/dkb-testing.md)
 ```
 
 `<frame>` counts 60 Hz ticks of game time since the first frame (presented frames at 60 fps), so the title menus get the presses at the same game time at any frame limit. `@<ms>` counts milliseconds of the world clock: game time stepped since the end of the first save load (TotK: the player leaves the title screen's origin; Bananza: the first frame), so a timed event lands at the same game time at any frame rate and load length. Both clocks add the game time each frame stepped (the real-time step, or whole vsyncs of the game's present interval without it), never the display time, so a load or a shader-compile stall does not move the events that follow. A later load, such as fast travel, still shifts what follows when the game presents a different number of frames during it. In a script with timed lines the untimed ones stop when the world clock starts, as the load ends at another tick in each run. Each event logs once with the time it asked for (`input: script frame N tick T (asked A): X`, `input: script frame N at T ms (asked A): X`), so two replays compare line by line; once no event can land any more a summary follows (`input: script done at frame N: L of M events landed, latest K ticks and D ms after the time asked`): fewer events than M, or a large lateness, mark a run whose input did not land as written. If the run ends first (the game quits, `--seconds` runs out), the exit path logs `input: script ended at frame N: L of M events landed, P pending` instead, so an early end shows how much of the script never ran. `tools/input/load_save.txt` loads the first save from the title screen.

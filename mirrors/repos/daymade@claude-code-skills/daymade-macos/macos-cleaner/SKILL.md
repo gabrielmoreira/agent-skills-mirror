@@ -2,7 +2,7 @@
 name: macos-cleaner
 description: >-
   Diagnoses and safely reclaims macOS disk space: caches, logs, app remnants, large/duplicate files,
-  Docker/OrbStack, Chromium code-sign clones, developer caches. Use when a Mac is low on storage,
+  Docker/OrbStack, Chromium code-sign clones, developer caches, and an interactive disk usage tree. Use when a Mac is low on storage,
   shows “Caching needs more space”, when consolidating old task evidence, or before deleting anything to avoid data loss. Not for
   Windows/Linux or permission issues (use macos-permissions).
 ---
@@ -20,6 +20,7 @@ Choose the narrowest path that can answer the request:
 | Old task directories need useful work retained and intermediate state retired | Use [task evidence closeout](references/task-evidence-closeout.md); separate implementation, originals, rebuildable output and active/unknown inputs before copying or deleting |
 | A directory was already copied to an external disk; compare, sync recent work, or retire the internal copy | Start at [lightweight copied-directory verification](references/external-cold-archives.md#verify-an-already-copied-directory-lightly); reuse the copy and existing evidence, then use `scripts/relocate_directory.py` for journaled cutover and retirement |
 | The internal disk is filling now, or a background job may be refilling it | [Trace the active writer](references/growth_attribution.md#6-disk-full-emergencies-still-enter-through-here) first |
+| The user asks for a whole-disk overview, a size-sorted directory tree, or drill-down by folder | Export the [offline disk usage tree](references/storage-diagnosis.md#interactive-disk-tree) within the approved scan scope |
 | Move selected cold data to an SD card or external disk while retaining its original entry | Read [external cold archives](references/external-cold-archives.md) before copying; bind volume identity, pilot metadata fidelity, verify the retained copy and test original-path consumption before retiring the internal payload |
 | Identical inactive local files must retain every path and offline availability | Read `references/apfs-shared-blocks.md`; use only authorized explicit pairs, native APFS checks and the bundled guarded executor |
 | Apple Content Caching, `AssetCacheManagerUtil`, `CacheUsed`, `ActualCacheUsed`, iCloud cache, or “Caching needs more space” | Read `references/apple_content_caching.md` completely before probing or proposing commands |
@@ -284,6 +285,7 @@ Verification must cover all clauses of the approved plan:
 - Re-query the cleaned subsystem's activation, configuration, and physical usage.
 - Re-resolve each protected service's PID, listeners, launch mechanism, and health probe. A healthy disk does not prove the service survived. Report a failed invariant and stop the affected action; disk cleanup does not authorize restarting services, terminating other sessions, or repairing an unrelated application.
 - Observe at bounded intervals when APFS accounting can lag or the source may refill. Record each timestamp and value.
+- When internal disk pressure came from large downloads or desktop cloud-drive clients (such as BaiduNetdisk or QuarkCloudDrive), verify each client's active download and cache destination settings (or run the host's configured download-client placement preflight check, if available) so the next download does not immediately refill the internal volume.
 - If the free-space target is missed, stop all deletion. Begin a second read-only analysis and rank remaining sources by measured physical allocation.
 
 Never report “fixed” when only the command exit code is known. A successful cleanup requires both the intended state and the protected invariants. Use the [Phase-4 result fields and representative cases](references/report_templates.md#phase-4-result) to distinguish emergency recovery from an unfinished capacity investigation and to close already-explained work without extra scans.

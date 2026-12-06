@@ -3,7 +3,7 @@
 [English](settings.md)
 
 一个作品就是磁盘上的一个文件夹。这一页讲新作品放在哪、怎么选，以及 Open Artifacts 的设置存在哪：一份你自己的文件，
-加上项目里可选的一份。
+加上项目里可选的一份。首页上的设置页见[下文](#首页上的设置)。
 
 ## 新作品放在哪
 
@@ -52,11 +52,10 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 “这个项目的作品”（`Artifact {action: "list"}` 给会话看的，以及 `quickstart` 建议复用的）指为这个项目做的作品，不管
 文件夹在哪，再加上文件夹位于会话文件夹之内的作品。
 
-你自己也能按项目看。在首页（`open-artifacts open`），每张卡片会写出作品所属的项目（鼠标停上去显示完整的文件夹），
-作品属于不止一个项目时，列表上方多出一行用来筛选：**全部**、每个项目和它的作品数，以及**不属于项目**（在首页
-创建的，或者在记录项目之前创建的）。两个同名的项目用各自所在的文件夹区分（`app (work)`、`app (play)`）。在
-Open Artifacts Desktop 里，作品库在每个标题下写出项目，筛选菜单多了**项目**子菜单，搜索能按项目路径找，鼠标停在
-侧边栏的某一行上也会显示项目。
+你自己也能按项目看。在首页（`open-artifacts open`，也就是 Open Artifacts Desktop 首页标签里的那个作品库页面），
+每张卡片在标题下写出作品所属的项目（鼠标停上去显示文件夹），筛选菜单有**项目**子菜单，其中**不属于项目**是在首页
+创建的、或者在记录项目之前创建的作品，搜索也能按项目路径找。两个同名的项目用各自所在的文件夹区分（`app (work)`、
+`app (play)`）。在 Desktop 里，鼠标停在侧边栏的某一行上也会显示项目。
 
 ### 怎么选
 
@@ -105,8 +104,8 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 | `projects` | 不设 | 你对单个项目的设置，按项目文件夹：`{"~/code/shop": {"artifactsLocation": "home"}}`。由 `config set --local` 写入。这里的 `artifactsDir` 相对于项目的文件夹。 |
 
 其余的键（类型、信任的项目、站点、端口、运行时）各有自己的命令，见[自己做作品类型](custom-types.zh-CN.md)、
-[连接你的电脑和 Agent](connecting-agents.zh-CN.md) 和[运行时与更新](integrating/runtime.zh-CN.md)；`share`（分享服务，以及是否允许分享到网上）见
-[把作品分享到网上](sharing.zh-CN.md#设置)。安装预设
+[连接你的电脑和 Agent](connecting-agents.zh-CN.md) 和[运行时与更新](integrating/runtime.zh-CN.md)；`sharing`（作品分享到哪些站点、默认站点、是否允许分享到网上、自动分享）见
+[把作品分享到网上](sharing.zh-CN.md#设置)；它取代的旧键 `share`、`cloud` 和 `remotes` 仍然会被读取。安装预设
 （`preset.json`）是另一回事：它在安装时给电脑指定站点，不设置这一页里的任何东西。
 
 ### 项目的文件
@@ -156,7 +155,7 @@ open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`share.endpoint`、`share.enabled`。`--project` 和 `--local` 只接受前两个。`share.*` 两个键见[把作品分享到网上](sharing.zh-CN.md#设置)。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，以及旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，只有你自己的文件里才有。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
@@ -181,6 +180,35 @@ open-artifacts config unset artifactsLocation [--local | --project]
 | 自托管站点的数据 `~/.open-artifact-host` | `~/.open-artifacts-host` | 没设 `OA_DATA_DIR`、只有旧目录时用它（[自托管](hosting.zh-CN.md)）。 |
 | Motion 配音用的包 `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/tts` | 原地使用；新装的放到新目录。 |
 
+## 首页上的设置
+
+首页（`open-artifacts open`，或者 daemon 的地址 `http://127.0.0.1:<port>/`）就是作品库页面，和 Open Artifacts Desktop
+的首页标签、DeepSeek Harness 侧边栏里的 Open Artifacts 页面、Antigravity 里的 Open Artifacts 视图是同一个页面。标题
+下面有两个标签页：**作品**（作品库，搜索、筛选、布局和新建按钮在这一行的右端）和**设置**。点**设置**，设置就显示在
+同一个位置，标题和标签页都还在；各个分区列在左边（页面窄的时候，比如在侧边面板里，变成上方的一排标签）。点**作品**，
+或者用浏览器的后退，回到作品库。
+
+| 分区 | 在这里做什么 |
+| --- | --- |
+| **分享** | 作品分享到的站点（本网络、官方站点、你添加的站点）：添加站点、登录、默认站点、自动分享、关闭站点、移除站点（见[站点](sharing.zh-CN.md#站点)）。 |
+| **模型** | 你的模型来源：添加、编辑、测试、设为默认、删除；以及每个 Agent 应用的命令行用哪个模型、多大推理强度（见[下文](#模型允许和连接器)）。 |
+| **权限与限额** | **以后都允许**和它用的来源、你按类型允许过的类型（每一项都能撤销）、每个作品每小时的调用次数、每次回答最多输出的 token。 |
+| **用量** | 每个作品今天、本月和累计的模型调用次数与 token；**导出 JSON** 或 **导出 CSV**。 |
+| **类型** | 类型从哪些文件夹找、**安装类型**、**新建类型**、启用或停用类型、更新或卸载安装的类型、信任项目里的类型，以及你连接的网站上的类型（见[自己做类型](custom-types.zh-CN.md)）。 |
+| **关于** | 正在运行的版本、**检查更新**、有新版本时的更新提示，以及更新日志。 |
+
+在 daemon 的页面上，地址跟着分区走，形如 `#settings/<分区>`：`http://127.0.0.1:<port>/#settings/types` 打开类型，浏览器
+的后退按钮回到作品库。以前的地址 `#models` 仍然打开模型。首页的旧地址 `/_open-artifacts/home/` 会跳到 `/`。
+
+在 Open Artifacts Desktop 里，点侧边栏的**设置**会在首页标签里打开同一个设置页，前后加上 Desktop 自己的分区：通用、
+作品、模型、权限与限额、用量、类型、服务与更新、高级。在 DeepSeek Harness 里，运行时随插件一起更新，所以「关于」显示
+的是插件的更新，不能在那里单独更新运行时。
+
+[站点](hosting.zh-CN.md)的首页也是这个页面，标题是站点的名字。它的设置里是站点自己的分区，只在用得上时出现：**类型**（发布到站点、
+你能看到的类型，每一项链接到它的页面），**模型**、**权限与限额**和**用量**（站点允许看的人用自己的 key 时，你存在这个浏览器里的模型
+key），以及**回收站**（恢复；所有者还能永久删除）。没登录的人没有设置。站点以前的地址 `/#types`、`/#models` 和 `/#trash` 会打开
+对应的分区。
+
 ## 模型、允许和连接器
 
 页面可以请模型写一段文字（`use("sample")`），内置编辑器（Sheets）也可以。由哪个**模型来源**回答由你决定：你自己的
@@ -191,12 +219,12 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 | 文件（在 `~/.agents/open-artifacts/` 里，或 `$OPEN_ARTIFACTS_HOME`） | 存的是 | 在哪里改 |
 | --- | --- | --- |
 | `models.json`（`$OPEN_ARTIFACTS_MODELS` 可指定别的路径） | 你的密钥来源（含各自的推理强度）、默认来源、限额，以及你为每个 Agent 应用的命令行选的模型和推理强度（`harness`）。写入时权限是 `0600`；密钥可以写成 `${ENV_VAR}`，从环境变量里读。没有哪个接口会返回密钥：列表里只显示最后四个字符。 | 首页的**设置 → 模型**；授权对话框里的**添加模型来源…** |
-| `grants.json` | 你允许过什么：一个作品、某个类型的所有作品，或所有作品（**以后都允许**）；用**这个页面不允许**拒绝的页面；以及每个作品的连接器许可。作品删除后，它的条目一起删掉。 | 页面第一次调用时弹出的对话框；页面的 **AI 模型**面板；**设置 → 模型 → 允许** |
-| `usage/models.jsonl` | 每次模型调用一行：时间、哪个作品、来源、模型、token（精确、估算或未报告）、耗时、结果。从不记提示词和回答，也从不记密钥。你拒绝的调用也会记下，显示为「未允许」，不计入任何合计；同一个作品在同一分钟里同一错误码的拒绝合成一行，带一个次数（面板里显示 ×N）。超过 400 天的记录合成每个作品一条合计；超过 50,000 行时，最早的几天合成每天一条合计。文件不会越来越大，合计也不变。 | 不用改：只是记录 |
+| `grants.json` | 你允许过什么：一个作品、某个类型的所有作品，或所有作品（**以后都允许**）；用**这个页面不允许**拒绝的页面；以及每个作品的连接器许可。作品删除后，它的条目一起删掉。 | 页面第一次调用时弹出的对话框；页面的 **AI 模型**面板；**设置 → 权限与限额** |
+| `usage/models.jsonl` | 每次模型调用一行：时间、哪个作品、来源、模型、token（精确、估算或未报告）、耗时、结果。从不记提示词和回答，也从不记密钥。你拒绝的调用也会记下，显示为「未允许」，不计入任何合计；同一个作品在同一分钟里同一错误码的拒绝合成一行，带一个次数（面板里显示 ×N）。超过 400 天的记录合成每个作品一条合计；超过 50,000 行时，最早的几天合成每天一条合计。文件不会越来越大，合计也不变。 | 不用改：只是记录（在**设置 → 用量**里查看） |
 | `connectors.json`（`$OPEN_ARTIFACTS_CONNECTORS` 可指定别的路径） | 你的连接器：页面和 Data 看板可以调用的 MCP 服务器。 | 手动编辑（[Data](types/data.zh-CN.md)） |
 | `connector-usage.json` | 每个作品对每个连接器、每个工具的调用：次数、失败次数、最后一次调用。从不记参数和结果。 | 不用改：只是记录 |
 
-`models.json` 里的限额，都在**设置 → 模型 → 限额**里：
+`models.json` 里的限额，都在**设置 → 权限与限额**里：
 
 | 键 | 默认 | 含义 |
 | --- | --- | --- |

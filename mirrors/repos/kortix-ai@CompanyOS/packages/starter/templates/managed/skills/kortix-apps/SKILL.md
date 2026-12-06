@@ -14,7 +14,7 @@ Kortix chooses/operates its provider; never select another host.
 | Machine | Server process-group instance; id survives releases, box does not. Static Apps have none: Kortix serves files. |
 | Volume | Mounted persistent disk; outlives releases/machines, daily snapshots. |
 
-Branch only on `app.capabilities`: `deployments`, `rollback`, `preview`, `member_tokens`;
+Branch only on `app.capabilities`: `deployments`, `rollback`, `preview`, `member_tokens`, `custom_domains`;
 `static` or server `sleep`, `machines`, `scale`, `exec`; `volumes`, `snapshots` when mounted.
 
 ## Preflight
@@ -46,6 +46,13 @@ in every delegated builder's brief before UI work starts. Load it before the
 first className or user-facing string. It owns the token plan, the states,
 the motion and the screenshot check before deploy. Preserve user-requested
 styling; when using `@kortix/ui`, also load `kortix-ui` and use its tokens.
+
+Every person-facing App ships its own icon: one simple SVG that says what the
+App does, linked from `index.html` with `<link rel="icon">`. Kortix shows it in
+the App's browser tab, the sidebar, the Apps page, the App header and the
+phone app; an App with none shows a generic glyph. Replace a scaffold's icon
+(`vite.svg`, the Next.js `favicon.ico`): a template logo is not this App's
+icon. How: references/web-static.md, "Icon".
 
 ## Where the code lives
 
@@ -240,6 +247,42 @@ kortix apps access-link <app> --json      # a 5-minute signed browser link
 - An unchanged access write does not sign anyone out; a changed one revokes
   App browser sessions.
 
+## Custom domains
+
+An App answers on a domain the user owns (`app.acme.com`), up to 5 per App
+and 20 per account.
+External Apps have none. Connect one only when the user asks for it.
+
+```bash
+kortix apps domains ls <app> --json                      # domains, credits_per_month, max_domains, cname_target
+kortix apps domains add <app> app.acme.com --json        # pending; dns_records = the TXT and CNAME to add
+kortix apps domains verify <app> app.acme.com --wait     # exits 0 only when active (default 600 s)
+kortix apps domains remove <app> app.acme.com --yes      # stops serving and stops the charge
+```
+
+1. Before `add`, tell the user the price from `credits_per_month` (credits per
+   30 days, charged from the moment the domain is active). Never quote a
+   number you did not read. An account with no credits cannot connect a
+   domain, and a renewal it cannot pay disconnects the domain.
+2. Write both records of `dns_records` at the domain's DNS provider through the
+   user's connector for it (`kortix connectors catalog cloudflare`, then
+   `kortix connectors show <slug>.<action>` before each call). No connector:
+   give the user the two records as a table and stop.
+3. On Cloudflare DNS the CNAME record is DNS only (not proxied): a proxied
+   record hides the CNAME, and the check never passes.
+4. A root domain (`acme.com`) takes ALIAS, ANAME or a flattened CNAME, never a
+   plain CNAME.
+5. Run `verify --wait`. Report `active` with the `https://` URL, or the
+   `message` of a domain that is still `connecting` or `failed`.
+
+Buying a domain: only on the user's request, through their registrar's
+connector, after the user approves the domain and the total price. Kortix
+sells no domains. Then connect it as above.
+
+A `members` App on a custom domain sends visitors to Kortix to sign in. Tell
+the user before you connect one; `public` and `password` Apps work on the
+domain itself.
+
 ## Acting as the viewer
 
 Interactive App API calls act as the viewer, never a shared key.
@@ -333,7 +376,8 @@ Create `.gitignore` before `npm install`; every session downloads the repository
    for every entity with confirmation before destructive actions; loading,
    empty and error states; the signed-in name visible; realtime by default;
    a `<label>` for every input and an `aria-label` for every icon button;
-   every drag-and-drop action also has a click path; responsive at 1280 px.
+   every drag-and-drop action also has a click path; responsive at 1280 px;
+   its own icon (references/web-static.md, "Icon").
 8. **Build, deploy and link the UI.**
    ```sh
    (cd apps/crm && npm run build)
@@ -365,7 +409,7 @@ Report nothing as done until each check passed. Paste the evidence.
 1. **Every App:** `kortix apps show <slug> --json`; fetch `app.url`
    (references/web-static.md, Verify). A server App also runs
    references/web-server.md, Verify: `kortix apps machines <slug>` shows every
-   machine `started`.
+   machine `started`. A person-facing static App has `app.icon_url` set.
 2. **A backend App:** an anonymous call fails; the same call with an identity
    succeeds; a call with `kortix apps token` answers `"status":"success"`
    (references/convex.md, step 5).

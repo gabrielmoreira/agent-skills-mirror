@@ -80,15 +80,15 @@ Coming from jest-worker: `numWorkers` and `threads.max` are its `numWorkers`. Th
 
 `options.computeWorkerKey(method, ...args)`, as in jest-worker, keeps state a module holds between calls warm (a TypeScript program, a lint cache): calls that return the same key run on the thread that ran the first of them, waiting for it when it is busy, and a thread holding a key is not replaced for another module's calls. The binding ends when the thread exits; the next call with the key binds to whichever thread takes it. A call returning `null` or `undefined` goes to any thread. A facade made with `computeWorkerKey` is not shared with other callers of the module.
 
-The rest of jest-worker's options have no counterpart, on purpose:
+The remaining jest-worker options either have a counterpart here or are deliberately unsupported:
 
-| jest-worker                                    | Here                                                                                                                             |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `setupArgs`                                    | A module is loaded once per thread and stays cached: keep setup in module scope, keyed by the options it needs.                  |
-| `maxRetries`                                   | Pool and per-call option (default 3), then the main thread. Not a webpack option.                                                |
-| `idleMemoryLimit`                              | Not needed: over 10 watch rebuilds a warm thread stayed at 112–231 MB without growing; idle threads are released between builds. |
-| `enableWorkerThreads: false` (child processes) | Threads only. Code that can crash natively belongs on the main thread.                                                           |
-| `resourceLimits`, `forkOptions`                | Node's own flags.                                                                                                                |
+| jest-worker                                    | Here                                                                                                                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setupArgs`                                    | A module is loaded once per thread and stays cached: keep setup in module scope, keyed by the options it needs.                                                                              |
+| `maxRetries`                                   | Pool and per-call option (default 3), then the main thread for non-OOM exits; OOM exits reject. Not a webpack option.                                                                        |
+| `idleMemoryLimit`                              | Available as `experiments.threads.idleMemoryLimit`; off by default. `0` retires after each call, values up to `1` are a per-thread share of total system memory and larger values are bytes. |
+| `enableWorkerThreads: false` (child processes) | Threads only. Code that can crash natively belongs on the main thread.                                                                                                                       |
+| `resourceLimits`                               | Available as `experiments.threads.resourceLimits`; passed to each `Worker`. `forkOptions` has no counterpart.                                                                                |
 
 New `options` fields reuse the `jest-worker` or `thread-loader` name for the same purpose; pool-wide settings stay in `experiments.threads`.
 
@@ -96,7 +96,7 @@ New `options` fields reuse the `jest-worker` or `thread-loader` name for the sam
 
 - the farm is created once per `compiler.root`: when `experiments.threads` is on, or on the first `compiler.worker` call. It taps `compile`, `done`, `failed` and `watchClose` itself, so threads asked for with `numWorkers` follow the same lifecycle;
 - child compilers return the root's facade;
-- every threaded compiler of the process, `numWorkers` facades included, the compilers of a `MultiCompiler` included, shares one pool: cores are a process-wide budget, so a `MultiCompiler` that builds its configs at once still runs on at most `max` threads. The pool's `max` is the largest any of them asks for; it stays alive while any of them builds or watches, and ends when the last of them closes;
+- every threaded compiler of the process, `numWorkers` facades included, the compilers of a `MultiCompiler` included, shares one pool: cores are a process-wide budget, so a `MultiCompiler` that builds its configs at once still runs on at most `max` threads. The pool's `max` is the largest any of them asks for; it stays alive while any of them builds or watches, and ends when the last of them closes. Every compiler using the pool must request the same `resourceLimits` and `idleMemoryLimit`; a different value throws from `compiler.worker()`. A compiler with no memory options (`threads: true` or a `numWorkers` facade) requests no limits, so it cannot join a pool created with them;
 - a compiler with `max: 0`, threads off without `numWorkers`, or no `worker_threads` keeps its own inline pool;
 - `compiler.close()` sets a closed flag immediately and, if it is the pool's last compiler, ends the pool before `shutdown`; an existing facade can still run calls until the pool ends;
 - the farm is created on first use, so a plugin calls `compiler.worker` the same way whether threads are on or off, as it calls `getCache` whether caching is on or off;
@@ -190,6 +190,8 @@ Messages are arrays; the first element is a numeric tag, following jest-worker's
 | `1` | thread → main | error        | `[1, id, ...error]`                       |
 | `2` | thread → main | `preloaded`  | `[2, id, ok, ...error?]`                  |
 | `3` | thread → main | `rpc`        | `[3, jobId, callId, method, args]`        |
+| `4` | thread → main | `rpc-sync`   | `[4, jobId, buffer, method, args]`        |
+| `5` | thread → main | `mem-usage`  | `[5, usedMemory]`                         |
 
 `callId` is `0` for a fire-and-forget RPC. `error` is `[constructorName, message, stack, fields?]`.
 
@@ -198,23 +200,26 @@ Tags `1`/`2` and `0`/`1` are the same numbers as jest-worker's call/end and succ
 Ordering rules:
 
 - The port delivers in order, so a `preload` posted before a `job` is seen first.
+- When `idleMemoryLimit` is on, the child posts `mem-usage` before the response so the pool can recycle the thread after settling the call.
 - The child requires modules on first use; a `job` does not wait for `preloaded`.
 - A job whose response cannot be posted falls back to an error response carrying the clone failure.
 - A loader job (`rpc: true`) may send `rpc` messages; the main thread answers with `rpc-result` with tag `4`.
+- A loader job may also call `context.callMainSync(method, args)`, for APIs a caller reads synchronously. The thread sends `rpc-sync` with a `SharedArrayBuffer` and blocks in `Atomics.wait`, because its event loop cannot receive a message while it waits. The main thread runs the handler, writes the `v8.serialize`d `[ok, ...valueOrError]` after the buffer's 8-byte header (state, byte length) and calls `Atomics.notify`. An answer larger than the buffer (64 KiB at first) sets the state to "too large" with its size; the thread then sends `rpc-sync` with a buffer of that size and a `null` method, and the main thread writes the answer it kept. Every path writes an answer, so the thread never waits forever. A synchronous handler must not wait on another job of the pool, and does not count the call as blocked: the thread cannot run anything while it waits. Inline, `callMainSync` calls the handler directly and rejects one that answers with a promise.
 
 ## Scheduling
 
 - A shared FIFO queue and one FIFO queue per thread with waiting bound calls. `_dispatch` runs after every enqueue, settle, preload completion and exit. A bound call waits in its thread's queue without blocking other threads.
 - Calls receive increasing enqueue numbers. Dispatch compares the shared head with eligible thread-bound heads and takes the oldest. Binding is checked again at dispatch, so calls queued before their key first runs still use the same thread.
 - A thread runs at most one plain call and up to the pool's `loaderParallelJobs` (20) loader jobs at once; blocked jobs do not count against either limit.
-- Among idle threads, the pool takes the last from its idle list (LIFO) whose last call ran the same module, or that ran none. Next comes one whose run of another module's calls is under 8. If none can take the call and fewer than `max` threads live, it spawns one.
+- Among idle threads, the pool takes the last from its idle list (LIFO) whose last call ran the same module, or that ran none. Next comes one whose run of another module's calls is under 8. If none can take the call and fewer than `max` threads live, it spawns one; a loader job spawns one only when that pays (next item).
+- Loader jobs grow the pool only as far as they pay for it. The pool times every thread's first loader job, which includes starting the thread and loading the loaders (`warmup`), and smooths the later ones (`job`): each as the time since the later of its start and the thread's previous loader job settling, so a job queued behind others on a busy thread counts what it ran, not what it waited. Until 8 later jobs were timed (the first ones run before V8 optimized the loaders, several times slower), a thread is added when more than 55 loader jobs wait, and one more per 15 more: the entry module goes through the loaders first, so the rest arrive at once when it finishes, and a 50-module Babel build stays on one thread while 300 and more modules (webpack starts at most `parallelism`, 100, at once) get three. After that, with `n` live threads and `remaining = (waiting loader jobs) * job`, another thread spawns only when `remaining > warmup * n * (n + 2)`: when finishing the jobs sooner saves at least the `warmup` the thread burns. Twice the `warmup` kept a deep import tree, found a level at a time, on one thread for most of the build. `remaining` is at least the time the loader jobs have kept the threads busy, times the threads: webpack starts at most `parallelism` (100) modules at once, so a build that has been busy that long is expected to need about as much again, which adds a third thread late in a large build. A loader job queues behind a thread that is still running `warmup()` preloads instead of spawning another.
 - At `max`, when only idle threads that ran 8 or more calls of another module remain, the pool terminates one, once any preload it is running has finished, and a fresh thread takes the call once it exits; loader jobs never pack into such a thread. V8 sizes a thread's heap limit from the work it has done, so a thread one module grew lets the next module's garbage pile up: Stylelint then terser on three shared threads peaked 26% above jest-worker's separate pools, and replacing the threads brought the peak back to jest-worker's. The count of 8 bounds how many threads start when two modules' calls interleave.
 - When every call on a thread waits on the main thread, that thread takes the next queued job of any type before a new one spawns: it cannot make progress itself. A plain call taken this way avoids a deadlock when an RPC handler calls back into the pool, and runs beside the loader jobs once they resume.
 - That rule assumes a thread whose jobs are not all waiting makes progress. So a loader job must not await work owned by another job on the same thread, and an RPC handler that calls `run()` must not depend on another loader job in flight: the pool cannot see such a wait, and every job on the thread would stall.
 - At `max`, a loader job goes to the thread with the fewest running loader jobs, up to its `parallelJobs`. It cannot pass an older bound call waiting for that thread.
 - A queued unbound plain call keeps the shared queue's head: when every thread is busy, later loader jobs wait even if a thread still has loader capacity. This head-of-line blocking preserves shared call order; only thread-bound waits allow unrelated work to pass.
 - When a call settles, its thread goes idle and dispatch continues.
-- On exit, the thread is removed and the next queued call spawns a replacement. A thread that exits (out of memory, `process.exit`) must not fail the build, so its in-flight calls go back to the end of the queue, up to `maxRetries` times each (default 3). The policy travels with each call (`runJob` options, else the pool's), so a plugin can ask for its own count. It is not a webpack option: the default suits a build, and a plugin knows better than a config what its calls can afford. After that the call runs inline on the main thread, and the call's `onFallback` receives `Worker <id> exited with code <code> during <method>`; the compiler that made the call logs it as an infrastructure error. A main-thread call that settles after its thread exited leaves the retried call's `blocked` count alone. While the pool ends, the call rejects with that error instead. A call that throws is not retried: it settled. A native crash (a segfault) is a signal to the whole process, so no thread contains it; code that can crash that way belongs on the main thread.
+- On exit, the thread is removed and the next queued call spawns a replacement. A thread that exits (out of memory, `process.exit`) must not crash the process, so its in-flight calls go back to the end of the queue, up to `maxRetries` times each (default 3). The policy travels with each call (`runJob` options, else the pool's), so a plugin can ask for its own count. It is not a webpack option: the default suits a build, and a plugin knows better than a config what its calls can afford. After the retries, an out-of-memory exit rejects the call; any other exit runs it inline on the main thread, and the call's `onFallback` receives `Worker <id> exited with code <code> during <method>`; the compiler that made the call logs it as an infrastructure error. A main-thread call that settles after its thread exited leaves the retried call's `blocked` count alone. While the pool ends, the call rejects with that error instead. A call that throws is not retried: it settled. A native crash (a segfault) is a signal to the whole process, so no thread contains it; code that can crash that way belongs on the main thread.
 - A synchronous `postMessage` failure rejects that call; the thread stays usable.
 
 ### Queue differences from jest-worker
@@ -237,6 +242,9 @@ For example, with two threads, a running `A1` and queued `A2` sharing key `a` do
 ## Lifecycle
 
 - Spawn lazily from dispatch or `warmup`.
+- With `experiments.threads` and a rule that sets `threads: true`, `LoaderThreadsPlugin` warms one thread when the compilation's first module builds (the entry, on a cold build) and none lives: it preloads `loader.worker.js`, then each loader the rules name (up to 8, rules with `threads: false` skipped) once webpack's loader resolver (`resolveLoader`) finds it, so the thread starts while the main thread works through the entries. A build whose modules all come from the persistent cache builds none and starts no thread (600 JSX + 400 SCSS, warm: 350 ms less CPU and 40 MB less memory than warming at `compile`).
+- Threads start with an 8MB young generation (`resourceLimits.maxYoungGenerationSizeMb`) instead of the main thread's 32MB, unless `--max-semi-space-size` is set in `execArgv` or `NODE_OPTIONS`: the young generation was half of what a thread running Babel held, and 1000 Babel modules on three threads peaked at 410MB instead of 480MB, with neither them nor ESLint, Stylelint and Terser on the shared threads running slower.
+- A thread turns on Node's on-disk compile cache (`module.enableCompileCache()`, Node 22.1+) unless `NODE_COMPILE_CACHE` or `NODE_DISABLE_COMPILE_CACHE` is set, and flushes it after its first preload and its first job, so later threads and builds skip compiling the loaders' code again. It trades memory for speed.
 - While `setKeepAlive(true)` is on, idle threads start no idle timer; `setKeepAlive(false)` starts the timers again. `WorkerPlugin` turns it on at `compile`, off at `done` and `failed` outside watch mode, and off at `watchClose`.
 - `markUnused()` starts a round; `releaseUnused()` retires idle threads that ran no call in it, unless none ran one. `WorkerPlugin` calls `releaseUnused()` then `markUnused()` when the last build of a round ends: with a shared pool, an earlier compiler's build end would retire threads a sibling used before it.
 - An idle thread is released with `unref()` at once, so an idle pool never keeps the process alive, and starts an `idleTimeout` timer (itself released with `unref()`). A pending preload keeps the thread referenced and delays that timer.
@@ -270,11 +278,15 @@ module.exports = {
 };
 ```
 
-| Value             | Effect                                                  |
-| ----------------- | ------------------------------------------------------- |
-| `false` (default) | Every call runs directly on the main thread.            |
-| `true`            | `{ max: cores - 1 }`.                                   |
-| `max: n`          | `min(floor(n), cores - 1)`; `0` runs every call inline. |
+| Value             | Effect                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `false` (default) | Every call runs directly on the main thread.                                             |
+| `true`            | `{ max: cores - 1 }`.                                                                    |
+| `max: n`          | `min(floor(n), cores - 1)`; `0` runs every call inline.                                  |
+| `resourceLimits`  | V8 resource limits passed to each worker; unset keeps the 8 MB young-generation default. |
+| `idleMemoryLimit` | After a call, retire a worker whose heap exceeds this limit; default off.                |
+
+`resourceLimits` maps to Node's `Worker` option; it limits each worker's V8 heap but not native or external memory. It needs Node.js 12.16+ (13.7+ on Node 13); older runtimes ignore it and warn. Setting it replaces the 8 MB young generation described under [Lifecycle](#lifecycle); unset, threads keep that default unless `--max-semi-space-size` is set. A parent-process V8 heap flag such as `--max-old-space-size` can override `maxOldGenerationSizeMb` for every worker thread; start the build without it when the limit must hold. `idleMemoryLimit` is checked after a call from the heap bytes the child reports, so it cannot prevent a single allocation from exceeding the process budget; combine it with `resourceLimits` when that matters. A worker killed by `resourceLimits` is retried as usual, then rejects instead of running inline. `idleMemoryLimit` values up to `1` are a per-thread share of total system memory and larger values are bytes. `0` retires after each call once no other call is in flight on that thread. Retiring a keyed worker clears its key bindings, so the next call with that key binds to whichever idle thread takes it and loses the module state. Both options are ignored by the inline path, including `max: 0`.
 
 `cores` is `os.availableParallelism()` when available (Node 18.14+), else `os.cpus().length`, and `1` when `os.cpus()` returns nothing; the result is clamped to at least 0. This is how minimizer-webpack-plugin counts its `parallel` workers, so `max` never exceeds the cores either. Plain calls keep an idle thread for 30 seconds; RPC jobs use the pool's `loaderPoolTimeout` (500 ms). When `worker_threads` is unavailable, the compiler emits a warning on each compilation and `compiler.worker()` calls run directly on the main thread.
 

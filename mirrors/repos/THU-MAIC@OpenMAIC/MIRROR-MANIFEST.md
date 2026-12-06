@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 63 file(s) materialized.
+Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 72 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 63 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 63 |
+| Files         | 72 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -120,12 +120,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 55 | ✓ | [`skills/openmaic/references/provider-keys.md`](skills/openmaic/references/provider-keys.md) |
 | 56 | ✓ | [`skills/openmaic/references/startup-modes.md`](skills/openmaic/references/startup-modes.md) |
 | 57 | ✓ | [`skills/openmaic/SKILL.md`](skills/openmaic/SKILL.md) |
-| 58 | ✓ | [`skills/pbl/pbl-explanation/SKILL.md`](skills/pbl/pbl-explanation/SKILL.md) |
-| 59 | → | [`.github/labels.md`](.github/labels.md) |
-| 60 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 61 | → | [`.github/triage/README.md`](.github/triage/README.md) |
-| 62 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 63 | → | [`MAINTAINING.md`](MAINTAINING.md) |
+| 58 | ✓ | [`skills/pbl/pbl-check/SKILL.md`](skills/pbl/pbl-check/SKILL.md) |
+| 59 | ✓ | [`skills/pbl/pbl-code/SKILL.md`](skills/pbl/pbl-code/SKILL.md) |
+| 60 | ✓ | [`skills/pbl/pbl-decide/SKILL.md`](skills/pbl/pbl-decide/SKILL.md) |
+| 61 | ✓ | [`skills/pbl/pbl-explanation/SKILL.md`](skills/pbl/pbl-explanation/SKILL.md) |
+| 62 | ✓ | [`skills/pbl/pbl-plan/SKILL.md`](skills/pbl/pbl-plan/SKILL.md) |
+| 63 | ✓ | [`skills/pbl/pbl-project-opening/SKILL.md`](skills/pbl/pbl-project-opening/SKILL.md) |
+| 64 | ✓ | [`skills/pbl/pbl-recap/SKILL.md`](skills/pbl/pbl-recap/SKILL.md) |
+| 65 | ✓ | [`skills/pbl/pbl-repair/SKILL.md`](skills/pbl/pbl-repair/SKILL.md) |
+| 66 | ✓ | [`skills/pbl/pbl-teach/SKILL.md`](skills/pbl/pbl-teach/SKILL.md) |
+| 67 | ✓ | [`skills/pbl/pbl-tutor/SKILL.md`](skills/pbl/pbl-tutor/SKILL.md) |
+| 68 | → | [`.github/labels.md`](.github/labels.md) |
+| 69 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 70 | → | [`.github/triage/README.md`](.github/triage/README.md) |
+| 71 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 72 | → | [`MAINTAINING.md`](MAINTAINING.md) |
 
 ---
 

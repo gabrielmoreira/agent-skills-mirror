@@ -239,6 +239,9 @@ Keep API paths and environment assumptions explicit so local verification works 
 **On Kortix (when `kortix apps ls` exits `0`):** deploy with the `kortix-apps`
 system skill (`kortix system-skills get kortix-apps`), only after the user asks
 to publish.
+Give the app its own icon first: draw `client/public/favicon.svg` and change
+the template's `/favicon.png` link in `client/index.html` to it (`kortix-apps`
+references/web-static.md, "Icon"). Kortix shows it beside the App's name.
 
 - Static-only app: `npm run build` in `apps/<name>`, then
   `kortix apps deploy apps/<name>/dist/public --type static --spa`. No machine, no

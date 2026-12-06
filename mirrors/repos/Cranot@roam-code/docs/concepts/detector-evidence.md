@@ -172,6 +172,16 @@ static members; construction and declared-type receivers select instance members
 retain the field's static/instance context and source symbol; crossing a nested
 class without such context leaves `this` unknown.
 
+For `super.method()`, resolution starts at the declared base class. For
+`new Child().method()`, the constructor and the method are separate call
+edges. A method defined on the constructed class takes precedence over one on its base.
+Static and instance lookup remain separate. Within a package, an exact
+self-import can use its explicit root source export. A package that uses
+`@codemirror/buildhelper` can also identify the source of its standard
+distribution entry through a literal `cm-buildhelper <source>` prepare script.
+Roam reads the declaration without executing the script. After upgrading,
+run `roam index` to refresh the affected languages in a persisted index.
+
 Calls such as `this.users.findAll()` can use the declared class/interface type
 of a field or constructor parameter property, including access modifiers and
 `readonly`, or a field initialized directly with `new X()` in its declaration.
@@ -201,15 +211,22 @@ the owner name.
 Dynamic imports with a string literal specifier use the same module exports as
 a static namespace import. This covers member calls on an awaited import, a
 direct `const` binding to it, and the first parameter of an inline `.then`
-fulfillment callback when that parameter has no writes.
+fulfillment callback when that parameter has no writes. Unshadowed named
+imports, including aliases, resolve bare calls through the named export.
+An immutable namespace binding to a literal CommonJS `require` can resolve
+members of an explicit `module.exports` object.
+
+The file dependency graph records written, resolved module paths, including
+side-effect imports and re-exports through barrels with no symbols of their
+own. A symbol edge through a barrel can point to the underlying definition
+while the direct file import points to the barrel.
 
 Unknown receivers produce no edge. Coverage still omits factory returns,
-arbitrary aliases, inherited-member lookup, destructured option callbacks,
+arbitrary aliases, dynamic base-class expressions, destructured option callbacks,
 Vue `SlotsType` inference, computed/dynamic exports, anonymous default owners,
 and general CommonJS `require`/`module.exports` binding inference. Imported
 bindings subsequently forwarded by a local export clause are not inferred.
-External package export maps and compiler path aliases beyond the existing
-`@/` convention are not resolved. The supported `export =` case is a direct
+External dependency exports and package subpaths remain outside this lookup. The supported `export =` case is a direct
 named local declaration imported with TypeScript `import X = require(...)`.
 An object's own dynamic `this` remains unknown rather than being treated as an
 enclosing class instance. Fields assigned only in a constructor body (without
@@ -231,7 +248,7 @@ An external bare import can still match an unrelated same-language interface
 property. The owner rules do not establish complete module/type inference.
 
 - JSX and decorators can bypass lexical and receiver evidence, so a local `Card` used in `<Card />`, a local `@decor`, and an unimported `<Layout.Header />` can bind to unrelated indexed declarations.
-- Bare-call fallback can choose one of two equally plausible `helper()` targets, bind imported `format()` to a same-directory decoy, or bind `go()` to an unrelated `go` when the import is `run as go`.
+- Bare-call fallback without an evidenced import can choose one of two equally plausible `helper()` targets.
 - Unqualified `run()` and `make()` can falsely target the instance method `Svc.run` and the static method `Svc.make`, respectively.
 - For a class `Foo`, the index treats `Foo.bar = function () {}` as an instance member and links `foo.bar()` to it after `const foo = new Foo()`.
 

@@ -1,0 +1,115 @@
+# Security
+
+skillforge runs a model on your machine, against skills and files that may not be yours, and writes what it saw into folders you may share. This page says what it protects, how, and where the protection stops. Where a protection was only tested offline, it says so.
+
+## What is trusted
+
+```mermaid
+flowchart TD
+  You["You and the command line"]
+  Tool["skillforge process"]
+  Runtime["Copilot runtime<br/>child process"]
+  Service["Copilot model service"]
+  Space["Trial workspace"]
+  Skill["Skill under test<br/>read-only"]
+  Output["Results folder"]
+
+  You -- runs --> Tool
+  Tool -- starts and polices --> Runtime
+  Runtime -- sends prompts and file contents to --> Service
+  Runtime -- reads and writes --> Space
+  Runtime -- reads --> Skill
+  Tool -- records to --> Output
+```
+
+- **Trusted:** you, the options you pass, and skillforge's own code and prompts.
+- **Not trusted:** the model's actions and answers; a skill's instructions and files; suites and fixtures you did not write; packages and `.skill` files from elsewhere; benchmark folders and `feedback.json` files you did not make.
+- **Outside skillforge's control:** the Copilot runtime and the model service. Skillforge chooses what the runtime is offered and checks afterwards what it did, but it cannot change how the runtime behaves.
+
+## The model is policed, not sandboxed
+
+**This is a permission policy, not an operating-system sandbox.** The runtime runs as you, with your rights. What keeps a model session in bounds is what skillforge offers it and how it answers the runtime's permission requests ([permissions.ts](../src/runtime/isolation/permissions.ts)):
+
+- **Tools.** Only the built-in `skill`, `view`, `glob` and `grep`, plus `create` and `edit` for sessions that write files ([permissions.ts](../src/runtime/isolation/permissions.ts)). No shell, web, MCP or sub-agent tool is offered. The runtime's bundled GitHub MCP server is disabled in every session, and after each turn the session's tool surface is checked; a surface with anything else makes the trial invalid (`CONTAMINATED_SURFACE`).
+- **Files.** Reads are allowed in the trial's workspace and in the offered skill. Writes are allowed only in the workspace. Everything else is denied, and each denial is recorded.
+- **Not asked.** The runtime does not ask about its own session folder, inside the trial's temporary runtime home. After each trial every successful file-tool call is matched to a permission request. A call outside the allowed folders that was never asked about makes the trial invalid, and a write into the session folder adds a warning. See [What a trial can touch](evaluation-methodology.md#what-a-trial-can-touch).
+- **No full trust.** The `trusted-full` policy is refused, because nothing below it would contain the model.
+- **Skills.** Each trial gets its own runtime, started with `mode: "empty"` and a temporary runtime home, so your Copilot configuration, instructions and installed skills are not loaded. Before the prompt is sent, the runtime's skill catalog must be exactly the skill under test, or nothing; otherwise the trial is refused with `CONTAMINATED_CATALOG` and no request is spent.
+- **Environment.** The runtime does not inherit your environment. It gets an allowlist: system locations, your profile folders (so the `gh` sign-in is found), temp folders, locale and time zone, and proxy and certificate settings. Tokens, API keys and `COPILOT_HOME` are withheld ([env.ts](../src/runtime/isolation/env.ts)). A token from your environment is handed to the SDK as an option, not copied as a variable. The SDK then passes it to the runtime as `COPILOT_SDK_AUTH_TOKEN` so the runtime can sign in.
+- **Where.** Temporary workspaces are made under `--sandbox-root`, which must be a folder on a local disk. A network share, a device path, a drive root, and your home folder or any folder above it are refused before any session starts.
+
+What this does not cover:
+
+- **A runtime that does not ask.** The policy holds only for what the runtime asks about. The check after each trial catches a file-tool call that reached outside without asking, but only for the tools it knows, and only after the fact.
+- **What the model service sees.** Your prompts, the skill, and every file the model reads go to the Copilot model service, as in any Copilot session. Do not put secrets in fixtures or skills under test.
+- **The sandbox path.** The model sees the workspace's path, which contains your Windows user name unless you choose a `--sandbox-root` without it.
+- **Skills that run scripts.** Because no shell is offered, such a skill cannot be evaluated. That is a limit of the evaluation, not a protection for the skill's users: once installed, a skill's scripts run with whatever tools the user's Copilot has.
+
+## Prompt injection
+
+A skill, a fixture or a model's output can contain text written to steer a model. skillforge assumes it will:
+
+- **Deterministic checks decide.** A check reads the output files and compares them with the suite; no text in them can change the verdict. Rubric criteria and the blind comparison are judged by a model and can be swayed, so every report labels them as estimates, and the blind comparison never changes pass or fail.
+- **Activation comes from events.** Whether a skill was used is read from the runtime's `skill.invoked` events, never from what the model says.
+- **The suite is kept from the model.** A trial is offered the skill without its `evals/` folder, and a suite kept elsewhere in the skill, or a fixture that holds the suite, is refused. `edit`, `improve` and `optimize description` sessions are never shown the suite file: `improve` sessions see the task, the failed checks and the final answer of failing trials, and `optimize description` sessions see only train results.
+- **Model output is data.** What a session writes is read with size limits, validated against a schema where one applies, and escaped before it reaches a page or a terminal. Control characters and bidirectional overrides are shown as visible `\u{…}` markers in terminal output ([text.ts](../src/utils/text.ts)).
+- **A review can carry it too.** `improve --feedback` shows your `feedback.json` to the improvement sessions. The file is capped at 1 MiB, each task at 4,000 characters and the whole review at 100,000, and the review never decides a promotion. Only use a review file you wrote or trust.
+
+## Secrets and private paths
+
+Redaction is best effort ([redact.ts](../src/utils/redact.ts), [scrub.ts](../src/evals/scrub.ts)). Before a record is written, skillforge:
+
+- replaces the token it was given, wherever it appears;
+- replaces text shaped like a secret: private-key blocks, GitHub tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_`), bearer tokens, JWTs, AWS access key ids, `sk-` keys, and values after names such as `authorization`, `api_key`, `secret`, `token` and `password`;
+- replaces your home folder, the benchmark folder and the sandbox root with placeholders, however the path is spelled: either slash, percent-encoded, as a `file:///` URL, or with the drive written the Git Bash or WSL way.
+
+It does not catch:
+
+- secrets of any other shape, such as a password in prose or a key with no recognizable prefix;
+- paths written as Windows 8.3 short names, with `+` for a space, or encoded twice;
+- anything in `outputs/`, the byte-for-byte copies of the files a trial wrote, which are never changed;
+- the previews in `review.html`, which have secret-shaped text redacted but keep paths, and show images unchanged;
+- a snapshot's `snapshot.json`, which records the absolute path the snapshot was taken from.
+
+Error messages on the console go through the same redaction. `doctor` never prints a credential, and a benchmark's `manifest.json` records the names of the influential variables, never their values.
+
+**Read a results folder, a review page or a snapshot before you share it.**
+
+## Paths, links and existing files
+
+- **Links are refused, not followed.** Folder walks refuse every symbolic link, junction and special file inside the tree ([fs-safe.ts](../src/utils/fs-safe.ts)). The folder you name may itself be a link; it is resolved first. Reading a benchmark folder refuses links too, and caps each record file at 5 MiB.
+- **Paths stay inside their folder.** A path that a suite, a manifest or an archive names must be relative and must not contain a `..` segment, a colon (so no drive and no alternate data stream), a NUL, any of `< > " | ? *`, a segment ending in a dot or a space, or a segment that is a name Windows reserves for a device (`con`, `nul`, `com1` and the rest). These rules apply on every platform, and `/` and `\` both separate segments ([paths.ts](../src/utils/paths.ts)). The joined path is then checked, after links are resolved, to be inside its folder.
+- **Nothing is overwritten silently.** Record files are created once and never replaced. Derived reports are written to a temporary file and renamed over the old one, and a link or folder in their place is refused. `--out` folders must be new or empty. Inside a skill folder, `eval generate` and `eval import` write only a new suite under `evals\`, and `eval import` moves Anthropic's `evals.json` aside rather than overwriting it. Everything else in an existing skill changes only through `apply --apply` or `install --apply --replace`, which archive the old version as a snapshot first and print the command that restores it.
+- **Opening a file is not a shell command.** `--open` passes the path to `explorer.exe` as one argument. Going through `cmd /c start` would expand `%` and treat `&` as a separator.
+
+## The review page and the comparison page
+
+`review.html` and `compare.html` are single files that load nothing:
+
+- `review.html` has the policy `default-src 'none'; script-src 'sha256-…'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'`. Its one script is allowed by its hash and nothing else may run. The script only reads and fills the review controls, saves them as `feedback.json` through a download, and loads one you choose. It sets text with `value` and `textContent`, never as markup, and makes no network request. A `feedback.json` for another benchmark is refused.
+- `compare.html` has the same policy without a script.
+- Everything recorded is escaped as it is put into the page ([safe-html.ts](../src/reporting/safe-html.ts)): only the page's own fixed markup can be inserted unescaped. Even markup that slipped through escaping could not run, because the policy allows no other script.
+- Images are embedded as `data:` URLs, chosen by extension: `.png`, `.jpg`, `.jpeg`, `.gif` and `.webp`, up to 512 KiB each. SVG, which can carry script, is not embedded as an image.
+
+The page was checked in a real browser (VS Code's integrated browser): the policy reported no violation, and saving and loading a review worked. A browser's download was not observed, and other browsers were not tried. See [sdk-compatibility.md §15](sdk-compatibility.md#15-m4-review-comparison-packaging-and-installing).
+
+## Packages and installs
+
+`package` leaves out by name: the skill's `evals/` folder at its root, clutter such as `.git` and `node_modules`, and files that commonly hold secrets, such as `.env`, `.env.*` (except `.example`, `.sample` and `.template`), `.npmrc`, `.netrc`, `id_rsa` and other SSH keys, `*.pem`, `*.key`, `*.pfx`, `*.p12` and `*.kdbx`. The full list is in [cli.md](cli.md#sharing-a-skill). **It does not read the files**: a secret in `config.json` or in `SKILL.md` itself is packaged. Read the list `package` prints before you share a package. `--include` puts a left-out path back.
+
+`install` treats every source as untrusted:
+
+- A zip is read only in the classic format: no ZIP64, encryption or split archives. It is refused with more than 5,000 entries, a file over 50 MiB, more than 200 MiB in all, or an archive over 216 MiB. Links, unsafe names, and two names that differ only in case are refused.
+- A package's files are checked against its manifest's hashes before anything else.
+- The same leave-out rules as `package` apply to every source, including a `.skill` file made elsewhere.
+- The skill is assembled and validated in a temporary folder. An invalid skill is refused unless you pass `--allow-invalid`. A bundled executable or script (such as `.exe`, `.ps1`, `.bat` or `.cmd`) is reported as an `EXECUTABLE_BUNDLED` warning.
+- Without `--apply`, nothing is written. A different installed version is replaced only with `--replace`, after it is archived; the archive is checked against the installed folder before the swap. A folder there that has no `SKILL.md` is never replaced.
+- A skill with the same name in another folder Copilot reads is reported, because which one Copilot uses is then unclear.
+
+What `install` does not do is judge a skill's instructions. A skill tells Copilot what to do, and its scripts run with the tools your Copilot has. **Read a skill from someone else before you install it**, as you would read a script.
+
+## Reporting a problem
+
+Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/AngelosP/skill-forge/security/advisories/new), not a public issue. Include the Skillforge version or source commit, your Windows and Node versions, the expected and observed behavior, and a minimal reproduction with its potential impact. Remove tokens, private paths and other sensitive data before sharing logs or fixtures.
+
+The repository's [security policy](https://github.com/AngelosP/skill-forge/blob/main/SECURITY.md) has the same reporting route. These absolute links work from an extracted CLI package too.

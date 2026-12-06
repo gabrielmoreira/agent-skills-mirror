@@ -64,6 +64,11 @@
 | [`20261024`](./sessions/20261024-concurrency-np-kv-unified-report.md) | 并发 np 阶梯、`--kv-unified`、np×MTP 耦合绿屏、客户端 `contextWindow` 对齐 | **np>1 与 MTP 在 16 GiB 卡上是耦合的**；`--kv-unified` 让并发不花上下文；首请求因 GPU 低温只有 1/3 速度 | 开并发、算显存预算、看到 `HYPERVISOR_ERROR` |
 | [`20261104`](./sessions/20261104-glmocr-pdf-100mib-webui-report.md) | WebUI 上传整本 PDF 到视觉 OCR 模型 | **请求体硬上限 100 MiB（413 空 body、提前断连）+ 每页 ≈1.3K tokens**；"Unable to connect" 其实是传输层失败 | 用 WebUI 传 PDF、遇 413 / 上下文超限、给 agent 接 OCR |
 | [`20261115`](./sessions/20261115-v1-upgrade-moe-cache-report.md) | v1.0.0 升级实测、MoE 专家缓存边界、「驱动 2.2 倍」辨析（专题报告体） | **2.2× 要求显存能空出十几 GiB 缓存**；16GB 卡真实富余只剩 204 MiB ⇒ 缓存必关；版本收益 0–6.5%；`parallel` 被 CLI 覆盖 | 换 build / 换驱动、想加 `--moe-cache-mib`、怀疑"升级没变快" |
+| [`20261129`](./sessions/20261129-v110-governance-report.md) | v1.1.0(b12774) 速度倒挂归因：n-cpu-moe/线程定档 `-t 20`、moe-cache 实测负收益、启动器收敛与文档治理 | **64K 变体 n27+t20+MTP4 = 88 t/s**（262K 主档 66.7）；绑核 −9.5%；moe-cache 在本机 −26~−38%；models-dir 参数不继承但无速度影响 | 升级后"preset 比 legacy 慢"、线程/绑核定值、加 64K 快速通道 |
+| [`20261130`](./sessions/20261130-qwen36-q8-mtp-vision-report.md) | **Qwen3.6-35B-A3B UD-Q8_K_XL** 262K + 内置 MTP + 视觉（专题报告体） | **`--spec-draft-n-ubatch 64` = 免费显存（−556 MiB，不掉速）**；MoE 上 n-max 取 2 最快；`n-cpu-moe` 墙 = 34；**图片 token = (边长/32)²，2048² 直接 CUDA OOM**；sleep-idle 卸载实测 | 给视觉模型配图片上限、给内置 MTP 调参、同卡要 262K+视觉、内存吃紧 |
+| [`20261201`](./sessions/20261201-launcher-tuning-ui-report.md) | **给「参数调优中心」加旋钮**（图片 token / Router 级参数）+ 9 个真 bug | **参数先分清「preset / Router / 客户端」三层生效范围**；Router 级参数写 ini 静默无效；改 .bat 要按字节（EOL/续行符/单次出现/注释标记全断言）；「写文件 ≠ 改了状态」 | 给界面加新参数、写启动器生成器、参数生效位置搞不清 |
+| [`20261204`](./sessions/20261204-longctx-oom-commit-report.md) | **长会话 OOM 归因：主机提交（commit）不是显存**（专题报告体） | **`ggml_cuda_copy_tensor_n` + `-1073740791` ⇒ 查提交**；默认 `--cache-ram 8192` + `--ctx-checkpoints 32×68 ≈ 10.1 GiB` 远超实际余量（2.2 GiB）；`1024/8 = 1.55 GiB` 够用且不掉速；`--cache-ram 0` 会丢前缀缓存 | 长会话跑几小时就崩、显存还有却 OOM、要给视觉/长上下文模型定 `cache-ram` |
+| [`20261205`](./sessions/20261205-qwen4-35b-a3b-tuning-report.md) | **Qwen4-35B-A3B（qwen4exp）落地 + 新架构接入流程**（专题报告体） | **shard 2 是 engram（`per_layer_token_embd`），不是第二个模型**；CLI `--load-mode` 压过所有段；`[*] n-gpu-layers` 杀死 `--fit`；邻居 profile 是新架构所有怪现象的起点；262K/ncmoe34/MTP2 = **60.2 t/s / 13.2 GB / 提交 33 GiB** | 接新架构模型、Qwen4 参数、生成器改参数 |
 
 > 原始数据（Q6 批次）：[`_q6_results.json`](./sessions/_q6_results.json)（18 条实测记录）
 > ＋[`_q6_metadata.json`](./sessions/_q6_metadata.json)（GGUF 元数据基线；入库时脱敏的**快照**）—— 由
@@ -79,6 +84,7 @@
 | [`mtp-head-grafting.md`](./guides/mtp-head-grafting.md) | 给**没有 MTP head 的微调模型**嫁接官方 head | 实测 **+34.6% 解码**（64.28 → 86.51 t/s，acceptance 0.736）；四个陷阱；**显存代价 = 权重字节 × 3** |
 | [`20260913-moe-offload-community-research.md`](./guides/20260913-moe-offload-community-research.md) | MoE 卸载的**社区现状**调研 | 社区**无最优共识、无可用自动脚本**；但有两个可直接抄的杠杆（`-ub 2048`、`--load-mode none`） |
 | [`qwen38-gsqrco-27b-tuning.md`](./guides/qwen38-gsqrco-27b-tuning.md) | **GSQ-RCO 非均匀量化 + 内置 MTP** 的 16GB 实机调优档案（Qwen3.8-27B） | **CPU 参与断崖**：dense+MTP 下卸 3 层 CPU = -48%（与 MoE 完全相反）；MTP@45K +31.5%/代价 1,536 MiB；GSQ-RCO IQ3_S 任务无损 |
+| [`qwen4-35b-a3b-tuning.md`](./guides/qwen4-35b-a3b-tuning.md) | **Qwen4-35B-A3B（qwen4exp）** 16GB 实机档案：engram、内嵌 MTP、262K | **engram 是 shard 2（10.73 GiB），必须 mmap+lazy+`-ot per_layer_token_embd=CPU`**；262K/ncmoe34/MTP2 = 60.2 t/s、686 prefill、13.2 GB、提交 33 GiB；**n-max≥2 必须 parallel 1（#33673）** |
 | [`version-upgrade-and-vram-budget.md`](./guides/version-upgrade-and-vram-budget.md) | **换 build / 换驱动 / 想开专家缓存**时的判定与验收 | **先量余量再谈参数**：`will leave X >= 2129 MiB` 里 `X−2129` 就是真实富余；<200 MiB = 红线，什么都别加；升级只换二进制、一次只动一个变量 |
 
 ---
@@ -103,7 +109,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| [`model-profiles.json`](./assets/model-profiles.json) | **参考参数集** —— **18 个 profile**，其中 **3 个含结构化 `moe` 块**（`gemma4-26b-a4b-qat` / `gemma4-26b-a4b` / `qwen36-35b-a3b`）。字段含 `expert_bytes_per_layer_mib` / `per_layer_spread_pct` / `vram_budget_16gb` |
+| [`model-profiles.json`](./assets/model-profiles.json) | **参考参数集** —— **19 个 profile**，其中 **4 个含结构化 `moe` 块**（`gemma4-26b-a4b-qat` / `gemma4-26b-a4b` / `qwen36-35b-a3b` / `qwen4-moe`）。字段含 `expert_bytes_per_layer_mib` / `per_layer_spread_pct` / `vram_budget_16gb`；带 `arch` 的条目会被生成器当**硬门**校验 |
 | [`preset-templates.json`](./assets/preset-templates.json) | 7 种部署场景的 preset 模板 |
 
 > **这不是任何东西的「快照」，也没有「权威版本」在别处。**
@@ -136,6 +142,14 @@
 | [`scripts/np_probe.py`](../scripts/np_probe.py) | **并发探针**（`n_parallel` / `--kv-unified`）：np 阶梯、每流与聚合吞吐、`n_ctx_slot`、显存余量、质量一致性；内置 `--prior-headroom` / `--min-headroom` **两道显存安全闸** |
 | [`scripts/moe_bench.ps1`](../scripts/moe_bench.ps1) | **MoE 隔离测速/冒烟台**（PowerShell，纯 ASCII）：短请求 / 12K 长上下文（prefill + 前缀缓存复用 + 答案校验 + 图片）/ 工具调用三模式；输出 t/s、`draft acceptance`、显存/内存/提交低谷、**fit 判决行**；内置四道资源闸，只停自己起的 PID |
 | [`scripts/router_args_probe.ps1`](../scripts/router_args_probe.ps1) | **反查 Router 实际生效参数**：向运行中的 Router 要 `/models` 的渲染结果（CLI 会覆盖 preset），自动脱敏 api key；只读，不触发 reload |
+| [`scripts/vision_probe.py`](../scripts/vision_probe.py) | **视觉尺寸探针**（纯 stdlib）：噪点 PNG 逐档升分辨率 → 图片 token / 墙钟 / 显存 / 服务是否被打死；`--extra-args "--image-max-tokens 1024"` 对比设上限前后；Qwen3.6 类视觉塔 `图片 token=(边长/32)²` 就是它量的 |
+| [`scripts/router_knobs.py`](../scripts/router_knobs.py) | **Router 级参数编辑器**（纯 stdlib）：`--list` / `--plan` / `--set` 单个启动 bat 上的 `--sleep-idle-seconds` / `--load-mode` / `-t` / `-np` / `--models-max` 等；ASCII 严格、保留原 EOL 与 ` ^`、写后断言单次出现、值未变不写盘、备份加后缀、同步 `[router-knobs]` 注释标记 |
+| [`scripts/commit_probe.py`](../scripts/commit_probe.py) | **主机提交（commit）探针**（纯 stdlib、只读）：打印提交账本（物理 / 页面文件 / 上限 / 已用 / 余量）+ 各 `llama-server` 私有提交（psapi `PrivateUsage`）；`--budget --cache-ram N --ctx-checkpoints N` 直接判配置能不能活；`--sample SECONDS` 抓长会话期间的提交峰值；`--json` 给面板。**长会话 OOM 的第一件工具** |
+| [`scripts/qwen4-tuning/moecache_ab.py`](../scripts/qwen4-tuning/moecache_ab.py) | **`--moe-cache-mib` A/B 探针**（纯 stdlib）：同一 prompt、只改缓存大小，逐轮记录 decode / prefill / 显存峰值；`--configs c0:0,c3000:3000` 可自定义站点，**逆序再跑一遍**以剥离顺序效应。Qwen4 16GB 实测 −14%~−30% decode 就是它出的 |
+| [`scripts/qwen4-tuning/moecache-ab-2026-12-05.json`](../scripts/qwen4-tuning/moecache-ab-2026-12-05.json) | 上面那次的原始数据（两轮逆序、6 个点，路径已占位符化） |
+| [`scripts/tests/test_scan_shards.py`](../scripts/tests/test_scan_shards.py) | **分片识别 + profile 解析闸门**：`-00002-of-00002.gguf` 必须只算 shard、不能变成第二个模型；`arch` 硬门必须挡掉同族不同架构的 profile；bundle 里的 profile 在没有本地副本时也必须可读 |
+| [`scripts/auth_diag_proxy.py`](../scripts/auth_diag_proxy.py) | **401 来源定位**（纯 stdlib）：`--scan` 回放日志里的 unauthorized 时间线；`--port` 起反向代理，401 打印来源 IP / 归属（本机 / 局域网 / 外网）/ UA / key 指纹对比，退出时按来源汇总。路径全可覆盖：`--root` / `--key-file` / `--log-file` |
+| [`scripts/rotate_api_key.py`](../scripts/rotate_api_key.py) | **API key 轮换 / 体检**：`--show` 看来源、`--check` 只扫描（有 live 字面量返回 1，并报「继承 ACL 未收紧」「env 与文件不一致」）、`--harden` 只修权限、`--scope all` 连 history 副本一起清；写盘后用 `icacls` 去继承到「本人 + SYSTEM」（Windows 上 `chmod 0600` 是空操作）；`--launcher-dir` / `--root` / `--key-file` / `--no-regen` 全部可覆盖 |
 | [`scripts/launcher_gen/update_launchers.py`](../scripts/launcher_gen/update_launchers.py) | **启动器生成器**：扫描 → 渲染 3 个菜单 `.bat` + `models-config.ini`；读 `LAUNCHER_DIR` / `CHAT_DIR` |
 | [`scripts/launcher_gen/update-launchers.bat`](../scripts/launcher_gen/update-launchers.bat) | 生成器的 Windows 入口（纯 ASCII） |
 | [`scripts/launcher_gen/llama_hub.py`](../scripts/launcher_gen/llama_hub.py) | 交互式门面：菜单 / `--guide` / `--diagnose` / `--write-docs` |

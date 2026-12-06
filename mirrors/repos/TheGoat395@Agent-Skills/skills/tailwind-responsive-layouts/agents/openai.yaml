@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tailwind Responsive Layouts"
+  short_description: "Implement responsive Tailwind layouts and media crops"
+  default_prompt: "Use $tailwind-responsive-layouts to implement responsive Tailwind layouts and media crops, matching the requested scope and existing project."

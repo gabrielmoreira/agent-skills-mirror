@@ -7,7 +7,7 @@ user-invocable: true
 
 # llama.cpp Windows 多模型部署与优化集成技能
 
-> **版本**: v3.11.0 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b12359 | **更新**: 2026-11-15（版本升级与 MoE 专家缓存专项：v1.0.0/b12359 可平滑替换但收益仅 0–6.5%；「驱动 2.2 倍」前提是显存能空出十几 GiB 缓存，16GB 卡不成立；新增 `scripts/moe_bench.ps1` + `scripts/router_args_probe.ps1`，并修正 §5.1 的 `--fit` 结论）
+> **版本**: v3.17.2 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b12977 | **更新**: 2026-12-05 复核纠错（engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载；`-b/-ub` 的 clamp 归因不成立；Qwen3.6 的 944 t/s 属"262K + 无 MTP"档；跨量化阶梯标注为估算；`--moe-cache-mib` 在 64K 复测仍为 −14%~−30% decode）。前序：Qwen4 落地 + 便携生成器补齐新架构接入（`--arch-probe` / `--add-model` / 分片识别）
 >
 > 📚 **references 导航**：先看 [`./references/INDEX.md`](./references/INDEX.md) —— 目录结构、每份文档的用途，以及**权威代码路径表**（历史文档中的旧路径一律以该表为准）。
 
@@ -36,6 +36,14 @@ user-invocable: true
 | GSQ-RCO 非均匀量化 | "GSQ-RCO", "GSQ", "非均匀量化", "IQ3_S", "全层 GPU", "CPU 卸载断崖" |
 | VS Code 模型接入 | "VS Code", "customendpoint", "chat-completions", "ECONNREFUSED", "8084" |
 | 视觉 OCR / 整本 PDF | "PDF", "OCR", "GLM-OCR", "扫描件", "图片识别", "413", "100 MiB", "Unable to connect to server", "上下文超限" → [`references/sessions/20261104-glmocr-pdf-100mib-webui-report.md`](./references/sessions/20261104-glmocr-pdf-100mib-webui-report.md) |
+| 图片尺寸 / 视觉 OOM | "能发多大的图", "image-max-tokens", "image-min-tokens", "图片 token", "发图就崩", "cuMemSetAccess", "2048", "手机照片", "分辨率" → §3I ｜ [`vision_probe.py`](./scripts/vision_probe.py) |
+| 内置 MTP 调参（n-max / 草稿批） | "spec-draft-n-ubatch", "draft-n-ubatch", "草稿批", "n-max 取几", "MTP 不加速", "免费显存", "接受率低" → §3I ｜ §六 |
+| 纯文本 / 无视觉变体 | "不要视觉", "省显存", "no_mmproj", "文本版", "同一份权重两档", "RAM 太紧" → §3I ｜ [`references/sessions/20261130-qwen36-q8-mtp-vision-report.md`](./references/sessions/20261130-qwen36-q8-mtp-vision-report.md) |
+| 空闲卸载 / 内存吃紧 | "sleep-idle-seconds", "内存占满", "空闲卸载", "唤醒慢", "工作集", "提交内存" → §3I ｜ §6C |
+| 长会话 OOM / 提交 | "长会话崩了", "跑几小时就崩", "ggml_cuda_copy_tensor_n", "显存还有却 out of memory", "-1073740791", "0xC0000409", "cache-ram", "ctx-checkpoints", "swa-checkpoints", "上下文检查点", "提交上限", "commit", "cudaStreamSynchronize" → §5.8 ｜ [`scripts/commit_probe.py`](./scripts/commit_probe.py) ｜ [`references/sessions/20261204-longctx-oom-commit-report.md`](./references/sessions/20261204-longctx-oom-commit-report.md) |
+| 参数界面 / 改 bat | "调优中心", "参数不生效", "改 ini 没用", "Router 级参数", "models-max", "-t 不生效", "改 .bat 乱了", "备份覆盖" → §6C ｜ [`references/sessions/20261201-launcher-tuning-ui-report.md`](./references/sessions/20261201-launcher-tuning-ui-report.md) ｜ [`scripts/router_knobs.py`](./scripts/router_knobs.py) |
+| 401 / 鉴权失败 | "401", "unauthorized", "Invalid API Key", "谁在连我", "不知道哪个程序", "鉴权失败", "来源 IP" → §四 Step 4 ｜ [`scripts/auth_diag_proxy.py`](./scripts/auth_diag_proxy.py) |
+| API key 轮换 | "换 key", "rotate api key", "api-key.txt", "密钥泄漏", "key 不一致", "旧 key" → §四 Step 4 ｜ [`scripts/rotate_api_key.py`](./scripts/rotate_api_key.py) |
 | 版本升级 / 驱动提速 | "1.0.0", "b12xxx", "升级后没变快", "2.2 倍", "moe-cache", "moe-cache-mib", "专家缓存", "余量体检" → [`references/guides/version-upgrade-and-vram-budget.md`](./references/guides/version-upgrade-and-vram-budget.md) ｜ 实测 [`references/sessions/20261115-v1-upgrade-moe-cache-report.md`](./references/sessions/20261115-v1-upgrade-moe-cache-report.md) |
 
 ## 二、Prerequisites（前置条件）
@@ -233,7 +241,61 @@ pause
 **Qwen3.6-35B-A3B-MTP 脚本要点**：
 - **删除** `--model-draft`、`--gpu-layers-draft`
 - `--spec-draft-n-max 3`（5060Ti 16GB 推荐，可试 4）
-- context 上限 32K（拉 64K 需降 KV 到 q4_0）
+- context 上限取决于量化档：Q4_K 档按 32K 起步稳妥；**UD-Q8_K_XL 在 16GB 上用 `n-cpu-moe 34` + q8_0 KV 实测可开到 262K**（见 §3I），不要把 32K 当成这一族的天花板
+
+**Qwen4-35B-A3B（qwen4exp，2026-12-05 实测，完整档案见
+[`qwen4-35b-a3b-tuning.md`](./references/guides/qwen4-35b-a3b-tuning.md)）**：
+
+- **engram 不是普通分片**：`-00002-of-00002.gguf` 只有 `per_layer_token_embd.weight`
+  （10.73 GiB IQ4_NL）。只传 shard 1，并加
+  `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`。
+  **换 engram 精度用 `--ple`**（= `--shard`）：把 `engram-<quant>.gguf_file` 放在模型目录**之外**，
+  给**每一个**引用同一主模型的 preset 条目都加 `ple = <路径>`。
+  ⚠️ **不要先删 `-00002-of-00002.gguf`** —— Qwen4 的 Auto 档与 Tuned 档共用主模型，
+  只有 Tuned 档配了 `-ot`；先删分片会让没写 `ple` 的 Auto 档拿不到 engram。顺序是
+  **保留分片 → 各条目补 `ple` → 逐条验证 → 再决定清理**。
+  校验：`per_layer_token_embd ... lazy read enabled` + `/health` 200。
+  **已验证的是通路**（现有 IQ4 分片作外部 `--ple`、Router 渲染成 `--shard`）；
+  Q5_1/Q8_0 的 `engram-*.gguf_file` **未在本机端到端跑过**，换表后要自己测短问答 + 长检索。
+  精度性价比：Q8_0（21.76 GB，mean KLD −6%）> Q5_1（15.36 GB，−4.5%）；BF16 相对 Q8_0 无收益。
+- **`-b`/`-ub` 要一起理解**：`n_ubatch` 超出 `n_batch` 会被**静默压回**（规则成立，只调 `-ub` 无效）。
+  但本条 A/B 是 `1024/512` → `1024/1024`，**没有触发 clamp**；收益来自 ubatch 变大后
+  每个 ubatch 摊销的 CPU 专家搬运更少：262K/n34/MTP2 上 prefill 672 → **967 t/s**、
+  decode 68.1 → 72.6（+540 MiB 显存）；2048/2048 反而 decode −11% 且显存只剩 1.1 GB。
+  **这是本模型最大的免费 prefill 杠杆。**
+- **再想提 prefill 只能切 `--load-mode none`/`dio`**：967 → **1525/1550 t/s**（+58%），
+  但提交 33 → **49.8 GiB**。47 GiB 物理内存的机器默认仍用 `mmap`，整机专用时再切。
+- **MTP 内嵌**：`blk.40.nextn.*`，`--spec-type draft-mtp`，**没有** `-md` 草稿文件。
+- **`parallel 1` 是硬约束**：`draft-mtp` n-max≥2 + `parallel≥2` 会 CUDA illegal memory access
+  （上游 #33673）；n-max 2 在本机比 1 快 16%，n-max 3 与 2 打平（接受率掉到 0.42）。
+- **n-cpu-moe 用 34**：262K 下 n32=14,040 MiB 只剩 2.3GB，视觉请求会撞墙；n34=12,916 MiB（余 3.4GB）。
+  `-ngl 99` 仍要写（与 n-cpu-moe 并存），但 Auto 档不能写 ngl，否则 `--fit` 不跑。
+- **Auto 档不能带 `-ot`**：`-ot per_layer_token_embd=CPU` 与 `--fit` 互斥（FND-066），
+  实测会把 23GB 权重全塞进 16GB 卡（VRAM 16,016 / 余 295 / **5.3 t/s**）；去掉后
+  VRAM 14,202 / 余 2.1GB / **46.7 t/s**。`-ot` 只用于已经测过 n-cpu-moe 的 Tuned 档。
+  另外：带 `-ot`/`n-cpu-moe` 时 fit 只做投影。投影越线会打印
+  `failed to fit params ... tensor_buft_overrides already set by user, abort`，
+  但**这个 abort 只表示 fit 放弃调整，不等于服务起不来**（实测同一日志里 abort 之后模型照样
+  `model loaded` 并完成推理）。它最终能不能跑取决于**你写的显式参数**放不放得下，
+  所以安全性来自 n-cpu-moe 阶梯预算，`--fit-ctx` 只是"fit 允许缩到的最小 ctx"，不是显存保险。
+- **采样**：thinking `1.0/0.95/20/min_p 0`；non-thinking `0.7/0.80/20/presence 1.5`；
+  `--reasoning-format deepseek --reasoning-effort high`。
+- **视觉**：`--image-min-tokens 1024 --image-max-tokens 1024`；升级后先跑一张图
+  （旧 build 有 #30307：qwen4exp + MTP + mmproj 图像 abort）。
+- 实测（16.5K prompt，b1024/ub1024）：262K / ncmoe34 / MTP2 → **decode 72.6 t/s、
+  prefill 967 t/s、VRAM 13.7 GB、提交 33 GiB**。
+- **decode 在本机这个工作点上就是 ~72 t/s**：专家卸载 34→26 层只从 72.6 到 84.6，20 层时显存打满
+  反而 77.9；`-t 8` 更慢。瓶颈是 CPU 侧专家的内存带宽。同 build 的 **RTX 5090 32GB** 在 44K prompt
+  也只有 decode 62.8。**但不要据此断言"16GB 不可能 100+"**：`--moe-cache-mib` 在 64K 上重测仍是
+  −14%~−30%（见指南 §3.6），Unsloth 给的"16GB ≈ 127 t/s"本机未复现、条件未公开；网上 130–160 t/s 的
+  截图来自 **Strata + 另一规模的模型**（专家集约 72 GiB、需 32GB 卡），**不能当 Qwen4-35B 的对照**。
+  结论只能写到"本工作点实测值"，换工况必须重测。
+- **换量化（Q4→Q5/Q6/Q8）先算三条硬约束**：本机只有 C:/D: 是 NVMe（E:/F: 机械盘，engram 不能放）；
+  内存要装得下"权重 + engram 缓存"；MTP 头随量化长大（0.59→0.71→0.92→1.72 GB）且常驻显存。
+  用 `n-cpu-moe` 阶梯推：每层 **562 MiB**、吞吐 ≈ `1/(CPU层数×每层专家字节)`。
+  ⚠️ **除 Q4 外的速度/质量数字都是外推估算，本机只实测过 Q4**（"误差 4%"只是同量化内部 34→40 的校验）。
+  就上游基准表而言，Q5_K_S 是性价比最好的一步（+3% 专家字节）；Q6/Q8 先被内存和盘挡住；
+  想快应往下换 Q3_K_XL。**换任何量化都必须在新档上重扫 `n-cpu-moe` 并实测**，不要把估算当承诺。
 
 #### 3C：Phi-4-mini CPU 推理（9GB 内存受限场景）
 
@@ -395,6 +457,58 @@ KV q4_0 约 **21.8 KiB/token**（16K→0.36 GB，64K→1.4 GB，131K→2.8 GB）
 
 📎 完整证据链（前端反查 / 体积测算 / 复现命令）→ [`references/sessions/20261104-glmocr-pdf-100mib-webui-report.md`](./references/sessions/20261104-glmocr-pdf-100mib-webui-report.md)
 
+#### 3I：Qwen3.6-35B-A3B **UD-Q8_K_XL** 专项（262K + 内置 MTP + 视觉）⭐ 2026-11-30 实测
+
+**适用**：同族 MoE（`qwen35moe`）、**带 nextn 头**、要「长上下文 + 视觉 + 投机解码」同时成立。
+
+**模型事实（GGUF 直读）**：41 层（40 主层 + `blk.40` MTP）、256 选 8、2 KV head × 256、
+`full_attention_interval=4`（KV ≈ **13.24 KiB/token @q8_0**）、非专家权重是 **BF16**（比 Q6 肥）。
+**每层专家字节非均匀**：37 层 816 MiB、`blk.34/38` 各 1,056、**`blk.39` 1,536**、MTP 头 816（`--n-cpu-moe` 不覆盖它）。
+⇒ 估算必须用**尾部累积曲线**，用「层数 × 均值」会错 1 GiB 以上。
+
+**显存方程（三点标定，误差 ≈0）**：
+
+```
+VRAM_MiB ≈ 6689 + 13.24×(ctx/1024)×kv_scale + (40−n)×816
+            固定项含 视觉塔 860 + MTP 头 856 + 草稿 KV 272 + 计算/图 1090
+            纯文本变体（不加载 mmproj）：固定项 −1,108（塔 + 图缓存）
+```
+
+**定稿参数（16GB，RTX 5060 Ti）**：
+
+| 参数 | 值 | 依据 |
+|---|---|---|
+| `-c` | 262144 | 模型训练上限 |
+| `--n-cpu-moe` | **34** | 实测 14,974 MiB（余 1,337）；**33 只剩 521 ⇒ 一张图就 OOM**；`≤27` 需 11.9 GiB 专家显存，数学上不可能 |
+| `-ctk/-ctv` | q8_0 / q8_0 | 262K 长文质量优先；换 q4_0 只省 0.9 GiB |
+| `-b/-ub` | 1024 / 1024 | **551 → 944 t/s 不是单变量对照**：551 来自「64K ctx + 512/512 + 无 MTP」，944 来自「262K + 1024/1024 + **无 MTP**」；同 262K 下加 MTP2 是 897。**别上 2048**（`ub×ctx` 撞第三方 5.4e8 崩溃边界） |
+| `--spec-type` | `draft-mtp` | 内置头；**不传 `--model-draft`** |
+| `--spec-draft-n-max` | **2** | 曲线 1→53.1 / **2→57.4** / 3→56.1 / 4→55.4。**MoE 带宽受限时 n-max 2 最优**（每多验一个草稿 token 就多一次 CPU 专家前向） |
+| **`--spec-draft-n-ubatch`** | **64** | **本卡唯一「免费显存」**：默认(=主 ubatch 1024) 15,532 → 64 时 **14,976（−556 MiB）**，decode/接受率一字不差；32 只再省 18 |
+| `--image-max-tokens` / `-min-tokens` | 1024 / 1024 | 见下；不设 = 2048² 直接 OOM |
+| `--reasoning-budget` | 1024 + `deepseek` | 本 build 思考很长，**客户端 `max_tokens` 必须 ≥ 预算**，否则只出推理链、正文为空 |
+| **`--cache-ram` / `--ctx-checkpoints`** | **1024 / 8** | **吃主机提交、不吃显存**。默认 8192/32 ≈ **10.1 GiB**，比这类机器的实际余量还大 ⇒ 长会话选槽时在 `ggml_cuda_copy_tensor_n` 里 OOM。详见 **§5.8** |
+| Router 级 | `--sleep-idle-seconds 900` | 常驻 29.5 GiB 工作集 / 45.8 GiB 提交（47.4 GiB 机器只剩 5.8）；空闲卸载后 0.86 GiB，唤醒 ≈24 s |
+
+**视觉图片 token（先算再试）**：mmproj `clip` / image_size 768 / patch 16 / merge 2 ⇒
+`image_tokens = (W/32)×(H/32)`，实测逐档吻合（1024²=1015、1536²=2295、1920²=3591）。
+**1920² 是不设上限的天花板；2048² 直接 `CUDA OOM`（`cuMemSetAccess` failed，子实例退出）**。
+设 `--image-max-tokens 1024` 后**任意分辨率都安全**（实测 6000×6000 = 36 MP 通过，1,015 token/图），
+而且 1024 正是 Qwen-VL 自己的告警阈值（`require at minimum 1024 image tokens`）。
+下限只影响质量（低于 1024 接地/小字会糊），**显存只由上限决定**；每 +1,024 token ≈ −150 MiB。
+量法：[`./scripts/vision_probe.py`](./scripts/vision_probe.py)（纯 stdlib，逐档记录 token/显存/是否打死服务）。
+
+**纯文本变体（同一份权重两档）**：生成器里给变体加 `no_mmproj: true`（ini 不写 `mmproj =`）+ `drop: [image-*-tokens]`，
+显存方程按 `mmproj_mib` 扣掉塔。实测 **n=33 → 14,682 MiB（余 1,629）、RAM 28.7 GiB、55–58 t/s**，
+比视觉版少 0.8 GiB 内存 —— 这是 16GB 卡上「既要 262K 又要省内存」的最优折中。
+
+**DSpark / DFlash / Eagle3 都需要 sidecar 草稿模型**：`--spec-type` 13 种里只有 `draft-mtp` 用模型自带预测头；
+`draft-dspark/dflash/dflash2/lilicorr/eagle3` 全部需要配套草稿模型（二进制里 `DFlash requires ctx_tgt and ctx_dft`）。
+**判断依据是「本地有没有配套草稿文件」，不是「build 支持 draft-dspark」。**
+免草稿的 `ngram-*` 实测只对「大段复读原文」有效（自由文本 45.1 ≈ 不开 46.1）。
+
+📎 完整报告（阶梯数据 / 失败证据 / 工程经验）→ [`references/sessions/20261130-qwen36-q8-mtp-vision-report.md`](./references/sessions/20261130-qwen36-q8-mtp-vision-report.md)
+
 ### Step 4：安全配置（WSL2 + Agent 对接）
 
 ```bat
@@ -424,6 +538,27 @@ llm = ChatOpenAI(
 - 宿主机 IP 获取：WSL 内 `cat /etc/resolv.conf | grep nameserver` 或 `ip route | grep default`
 - 配置要点：`maxInputTokens` 必须 ≤ 服务端 `-c`（64K→约 60000，128K→128000）；`settings` 键名须与模型 `id`/`name` 一致；`supportsReasoningEffort` 勿含 llama-server 不支持的 `"none"`（建议 low/medium/high）；`apiKey` 与启动器 `--api-key` 一致
 - 服务端须 `--host 0.0.0.0` + `--api-key`（见上表）
+
+**401 排查与 key 轮换（可移植脚本，2026-12-05 新增）**：
+- 服务端日志对拒绝的 key 只有一行 `W srv operator(): unauthorized: Invalid API Key`，**没有 IP / UA / 路径**（`-lv` 也不补）。用 [`scripts/auth_diag_proxy.py`](./scripts/auth_diag_proxy.py)：`--scan <log>` 回放已有日志的 unauthorized 时间线；要抓现行就 `--port 8092` 起个 stdlib 反向代理，401 会打印来源 IP、归属（本机 / 局域网 / 外网）、User-Agent、携带 key 与当前有效 key 的指纹对比。所有路径可覆盖：`--root` / `--key-file` / `--log-file`，对应环境变量 `LLAMA_ROOT` / `LLAMA_KEY_FILE` / `LLAMA_LOG_FILE`。
+- 换 key 用 [`scripts/rotate_api_key.py`](./scripts/rotate_api_key.py)：`--launcher-dir` / `--key-file` / `--no-regen`；`--show` 看当前 key 来源，`--check` 只扫描、返回 1 表示旧 key 还以字面量留在 live 文件里，`--scope all` 连 `plan/`、`logs/`、`backup/` 副本一起清。重新生成用**当前解释器**并只找 `update_launchers.py` / `update-launchers.bat`，找不到就跳过 —— 不再硬依赖 `.venv`。
+
+**key 的存储形态：文件优先 + 不上命令行（2026-12-05 实测）**：
+- **别指望换文件格式**（JSON / YAML / 加密）能提升安全性：`llama-server` 启动时终究要拿到明文，真正决定暴露面的是**明文最终去了哪**。
+- **头号漏洞是命令行**：Router 会把自己收到的 CLI 参数 merge 进每个子实例，所以 `--api-key "<值>"` 会把密钥写进**每个 llama-server 进程的命令行**，本用户下任何程序都能用 `Get-CimInstance Win32_Process` 读到。改成 `--api-key-file "<绝对路径>"`（本 build 支持，env `LLAMA_ARG_API_KEY_FILE`）即可，值只留在文件里：
+  ```bat
+  set "KEY_FILE=%~dp0api-key.txt"
+  set "AUTH_ARG="
+  if exist "%KEY_FILE%" (
+      llama-server.exe --help 2>&1 | findstr /c:"--api-key-file" >nul
+      if not errorlevel 1 set AUTH_ARG=--api-key-file "%KEY_FILE%"
+  )
+  if not defined AUTH_ARG if defined LLAMA_API_KEY set AUTH_ARG=--api-key "%LLAMA_API_KEY%"
+  ```
+  先探一次 `--help` 再决定，老 build 自动退回 `--api-key`，不会启动失败。
+- **二号漏洞是文件权限**：`os.chmod(0o600)` 在 Windows 上**是空操作**（只翻只读位），新建的 `api-key.txt` 会继承父目录 ACL —— 实测带 `BUILTIN\Users:(I)(RX)`，**本机所有登录用户可读**。用 `icacls "<file>" /inheritance:r /grant:r "*<你的SID>:(F)" "*S-1-5-18:(F)"` 收紧，`rotate_api_key.py --harden` 已内置。
+- **环境变量不比文件安全**（`setx` 把明文写进注册表 `HKCU\Environment`，同用户进程可读），它的价值只是"项目目录里不多一份副本"。两处并存时容易互相遮蔽：脚本现在**文件优先**，`--check` 会报"env 与文件不一致"。
+- 判定口径：`icacls` 输出里**没有 `(I)` 标记**且只剩 2 条 ACE（你自己 + SYSTEM）才算收好；不要用组名匹配，组名是本地化的。
 
 ### Step 5：Tool Calling 工具调用（内置，无需安装）⭐ 2026-08-03 实测
 
@@ -465,6 +600,10 @@ if "%AGENT_TOOLS%"=="all" ( set "TOOLS_ARG=--tools all" ) else ( set "TOOLS_ARG=
 - **怎么跑**：在**你自己的**部署目录里设两个环境变量 —— `LAUNCHER_DIR`（缺省=脚本所在目录）与 `CHAT_DIR`（模型目录；未设时回退到注册表里记的 `chat_dir`，全新机器缺失即报错退出 2）；冷启动见 `scripts/launcher_gen/README.md`
 - **运行时数据**（写在 `LAUNCHER_DIR` 下）：`launcher-models.json` 注册表（UTF-8）、`preset-overrides.json` 参数源、`backup/` 自动备份
 - **作用**：扫描 `<models-dir>`，自动同步 4 个工件——`start-CPU-Toolcall-Launcher.bat` / `start-Gemma4-Launcher.bat` / `start-Qwen-Launcher.bat` / `models-config.ini`（Router preset）
+- **新架构接入（2026-12-05 起随本技能发布）**：
+  `--arch-probe <dir>` 只读打印 arch / 层数 / 专家 / 分片 / engram / 内嵌 MTP / 命中 profile 的 required 参数；
+  `--add-model <dir> [--minimal] [--yes]` 按探针写一条 **AUTO 布局**条目（不写 `n-cpu-moe` / `n-gpu-layers` / `-ot`）。
+  两者都**不需要注册表**，所以新机器接第一个模型时就能用。分片 checkpoint 只认 `-00001-of-NNNNN` 为模型入口。
   - 模型目录被删 → 自动移除对应变量/菜单/启动块并重编号菜单；ini 僵尸段同步清除
   - 新模型目录出现 → 按家族自动生成默认参数条目（菜单标 [NEW]）：gemma→Gemma4 启动器（自动配对 gemma4_mtp draft 生成 +MTP 条目）/ qwen→Qwen / lfm→CPU / 其他→Qwen
   - 每次写入前自动备份 `backup\<名>.bak-YYYYMMDD-HHMMSS`
@@ -507,8 +646,47 @@ if "%AGENT_TOOLS%"=="all" ( set "TOOLS_ARG=--tools all" ) else ( set "TOOLS_ARG=
 | `--load-mode` | `none`（GPU 常用） | Windows | ⚠️ **不得再写 `--no-mmap`**（已废弃）。且 **mmap + `--n-cpu-moe` 会掉 60% prefill**，见 §5.4 |
 | `--batch-size` + `--ubatch-size` | 成对 1024 或 2048 | 全场景提 prefill | ⚠️ **必须成对提升**，只改 `-ub` 无效，见 §5.3 |
 | `--host 0.0.0.0` | 必设 | 服务部署 | WSL2 + 局域网访问 |
+| `--sleep-idle-seconds` | `900`（或 `-1`） | Router 级 | 空闲卸载：常驻 RAM 29.5 GiB → 卸载后 0.86 GiB，唤醒 ≈24 s；`-1` = 永不卸载。见 §6C |
 
-## 五、MoE 显存预算与卸载 ⭐ 2026-09-13 新增
+#### 6C：参数调优中心的四条不变量（2026-12-01 实战沉淀）
+
+> 给"能点几下就改参数"的界面加新旋钮时，以下四条踩过的坑必须一次过：
+> 复现步骤与证据见 [`./references/sessions/20261201-launcher-tuning-ui-report.md`](./references/sessions/20261201-launcher-tuning-ui-report.md)，
+> 单独改 bat 里某个 Router 级参数的实现见 [`./scripts/router_knobs.py`](./scripts/router_knobs.py)。
+
+| # | 不变量 | 为什么（踩过） |
+|---|---|---|
+| 1 | **写入后必须重载内存态** | 「更新清单/同步启动器」只写文件；不 `reload` 的话，紧接着进的指南/诊断/调优中心看到的还是旧模型 —— 用户会以为同步失败 |
+| 2 | **估算入口必须用「合并后的有效参数」** | 变体/继承条目只带自己的 3–4 个键，拿它算显存会把 `ctx` 退回默认值（实测把一个 14,682 MiB 的工作点算成 12,140） |
+| 3 | **读数必须走统一访问器** | 实测点从 `tuning.measured` 迁到 `tuning.measured_realctx` 后，仍读旧键的表格把 9 个实测点显示成「无记录」 |
+| 4 | **数字只做项号，别当快捷键** | 参数涨到 12 项后，原本的 `7/8/9`（重建/清除/采样）与项号冲突，按 `7` 会进错分支 |
+
+配套两条经验：
+
+- **Router 级参数（`--sleep-idle-seconds` / `-t` / `-np` / `--models-max`）改 ini 一律无效** ——
+  Router 会把 CLI 参数 merge 到每个 preset 之上（`preset.merge(base_preset)`）。它们只能改启动 bat，
+  改完**必须重启 Router**，并用 `router_args_probe.ps1` 核实真实生效值。
+- ⚠️ **`load-mode` 不在这张名单里**（2026-12-05 更正）：它是**模型级键**，正确位置是 ini 的 `[*]` 默认值，
+  再由个别模型段覆盖（Qwen4 覆盖成 `mmap`）。**绝对不要写进 Router 的 CLI** —— CLI 会压过所有段，
+  那样 per-model 的 `mmap` 就废了（10.73 GiB engram 会进私有提交）。
+- **改 bat 要按字节来**：[`scripts/router_knobs.py`](./scripts/router_knobs.py) 的做法是标准答案 ——
+  ASCII 严格解码、保留原 EOL（CRLF 不被改成 LF）、只改一行且保留行尾 ` ^`、写后断言该 flag 恰好出现 1 次、
+  值未变就不写盘、同一秒多次备份自动加后缀、并同步 bat 注释里的 `[router-knobs] k=v` 标记。
+  手工「字符串 replace 注入参数」在这个仓库里静默失败过，必须断言。
+
+#### 6D：主题提交与索引（2026-12-05 沉淀）
+
+> 一次会话常同时改「代码 × 配置 × 文档」。全塞进一个 commit，事后既查不到、也回滚不了。
+> 规则只有一句：**一个 commit = 一个可复述、可验证的主题**。
+
+- **先分主题，再 `git add`**：按「修了什么行为」分组（例：鉴权来源分类 / 预算读数 / 预览副作用），不要按文件类型分组。
+- **提交前看暂存集**：`git status --short` + `git diff --cached --stat`。密钥文件（`api-key.txt`、`.llama-server-keys.json`）、日志、`backup/preview/` 永不入库。
+- **提交信息写三段**：现象 → 根因 → 修复；正文逐条列改动，便于 `git log --grep` 检索。
+- **提交后打印证据**：`git log --oneline -1` + `git show --stat HEAD`，确认只含预期文件；工作区只剩本来就未跟踪的本地产物。
+- **维护主题索引（可选但强烈推荐）**：单独一份 Markdown 按主题列「主题 → 文件 → 你要看的东西」。锚点用**文件名**，不用本机提交号 —— 提交号只对当前仓库有意义，复制到技能或别的机器上就是噪声。
+- **索引只写方法，不写实例**：把「怎么分组、怎么验证」写进技能；「这次分了哪几组、哈希是多少」留在项目仓库。
+
+## 五、MoE 显存预算与卸载 ⭐ 2026-09-13 新增（主机提交见 §5.8）
 
 > 面向 16GB 卡跑 20GB+ MoE 模型（Qwen3.6-35B-A3B / Gemma4-26B-A4B 等）。
 > 详细实测数据与推导见 [`./references/guides/20260913-moe-offload-community-research.md`](./references/guides/20260913-moe-offload-community-research.md)。
@@ -573,6 +751,12 @@ N = ceil( (W_non + KV + mmproj + draft + compute_buf − (VRAM − margin)) / E_
 社区实测：**mmap + `--n-cpu-moe` 会掉 60% prefill**（同一二进制 22.7K 上下文 **1,293 → 2,145 t/s**）。
 ⇒ `--no-mmap` → `--load-mode none` 是**性能修复**，不是废弃改名。
 
+⚠️ **但它不能写在 Router 的 CLI 上**（2026-12-05）：CLI 参数优先级是
+`CLI > 模型段 > [*]`，一条 `--load-mode none` 会压过**所有**模型段。
+Qwen4 的 engram（10.73 GiB `per_layer_token_embd`）必须 `mmap + lazy-mode on` 从 SSD 流式读，
+否则 10.7 GiB 进 RAM/提交。正确做法：把 `load-mode = none` 放进 preset 的 `[*]`
+（`preset-overrides.json -> global`），需要覆盖的模型在自己的 `params` 里写 `load-mode = mmap`。
+
 ### 5.5 `n-cpu-moe` 实测参考
 
 ⚠️ **任何「最优 n-cpu-moe」结论都必须同时标注**模型**和**测量 ctx** ——
@@ -612,7 +796,7 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 
 ⇒ ini 写 `parallel = 3`、启动器写 `-np 1` ⇒ **生效的是 1 槽**（`parallel` 是死参数）。
 ⇒ 反过来也别以为"ini 写了就安全"：真把 `-np` 调到 3，同一份 34 层配置只剩 **2189 MiB**（越线）。
-⇒ **判断参数是否生效不要读文件**，用 [`scripts/router_args_probe.ps1`](../scripts/router_args_probe.ps1) 向运行中的 Router 要渲染结果。
+⇒ **判断参数是否生效不要读文件**，用 [`scripts/router_args_probe.ps1`](./scripts/router_args_probe.ps1) 向运行中的 Router 要渲染结果。
 
 ### 5.7 `--moe-cache-mib`：默认关；这类卡上开了大概率更慢（2026-11-15 实测）
 
@@ -633,6 +817,70 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 262K 上下文**放不下**（真实富余仅 204 MiB）：这是"不做该实验"的原因，不是"没测出来"。
 ⇒ **本类配置保持 `--moe-cache-mib 0`**；上游 2.2× 的前提是 93.7 GiB 模型 + 18.6 GiB 缓存 + RTX 5090，与本机无关。
 详见 [`references/sessions/20261115-v1-upgrade-moe-cache-report.md`](./references/sessions/20261115-v1-upgrade-moe-cache-report.md)。
+
+### 5.8 ★★★ 主机提交（commit）：`--cache-ram` / `--ctx-checkpoints` ⭐ 2026-12-04 实测
+
+> **一句话判据**：`CUDA error: out of memory` 出现在 `ggml_cuda_copy_tensor_n`（或
+> `cudaStreamSynchronize`）里、且退出码是 **`-1073740791`（0xC0000409）** ⇒
+> **去查「提交」，不要去降 `n-cpu-moe`。**
+
+**显存和提交是两条独立的线，必须分开算。** 提交 = 物理内存 + 页面文件，全机共享；
+llama.cpp 保存 slot 状态（prompt cache / 上下文检查点）用的是**钉住的主机页**，
+走的正是提交。而 `--n-cpu-moe` 卸载出来的专家必须留在私有内存里
+（`--load-mode none`）⇒ **卸载越多，显存越松、提交越紧**，两堵墙在互相逼近。
+
+| llama.cpp 参数 | 默认 | 吃什么 | 折算 |
+|---|---|---|---|
+| `--cache-ram`（prompt cache 上限） | **8192 MiB** | 主机提交 | 8.0 GiB |
+| `--ctx-checkpoints`（别名 `--swa-checkpoints`，每 slot） | **32** | 主机提交 | 32 × ~68 MiB = **2.12 GiB** |
+| 合计默认预算 | | | **≈ 10.1 GiB** |
+
+**实测尺度**（Qwen3.6-35B-A3B Q8_K_XL，262K ctx + MTP + 视觉 + `--n-cpu-moe 34`）：
+
+| 项 | 实测 |
+|---|---|
+| 一条 64K 会话的 prompt cache 状态 | **861.6 MiB**（其中 MTP 草稿 126.8 MiB） |
+| 一个上下文检查点 | **67.8 MiB** |
+| 子实例私有提交（模型常驻） | **44.77 GiB** |
+| 机器提交上限（47.4 GiB 物理 + 20 GiB 页面文件） | **67.37 GiB** |
+| 崩溃时的提交余量 | **≈ 2.2 GiB** ← 10.1 GiB 的默认预算 vs 2.2 GiB 的余量 |
+
+⇒ 短会话只有几十 MiB 状态，**几天都不炸**；一旦「长会话 + 多轮 + 浏览器常开」同时在场就必炸。
+这就是「日常聊天一周没事，某天长文档会话直接死」的完整解释。
+
+**修法与实测 A/B**（只改两个主机侧参数，速度几乎不变）：
+
+| 配置 | decode | 提交峰值 | 余量 | 前缀缓存 |
+|---|---|---|---|---|
+| 默认 `8192 / 32` | 57.58 t/s | **66.43 GiB** | 0.94 GiB | 4 步走完（已贴边） |
+| `cache-ram 0 + 检查点 0` | 57.84 t/s | 65.46 GiB | 1.91 GiB | ❌ **丢缓存**：整段重算 64,088 token |
+| **定稿 `1024 / 8`** | **57.65 t/s** | **65.79 GiB** | **1.58 GiB** | ✅ `prompt_n = 11` |
+
+⇒ **`1024 / 8 = 1.55 GiB` 就够**；不要用 `--cache-ram 0` 换安全（省下的提交远不如丢掉的前缀缓存值钱）。
+
+**四条不变量**
+
+| # | 不变量 | 为什么（踩过） |
+|---|---|---|
+| 1 | **显存与提交分开算**，两条线各立判据 | 「显存还有 1 GiB 富余」与「提交只剩 2.2 GiB」可以同时成立；只看 `nvidia-smi` 永远看不到这个坑 |
+| 2 | **`n-cpu-moe` 调大 = 显存松 + 提交紧** | 卸载是**在两堵墙之间移动**，不是单向优化；缺内存时先降 `cache-ram`/检查点，别急着加卸载 |
+| 3 | **默认值要按「别人的机器」审** | `8192 + 32×68 ≈ 10.1 GiB` 对 32 GiB 内存的小模型机器合理，对「45 GiB 模型 + 浏览器常开」的机器致命 |
+| 4 | **失败特征比错误文案可靠** | `ggml_cuda_copy_tensor_n` + `cudaStreamSynchronize` + `-1073740791` / `0xC0000409`（fail-fast abort，Router 不会自动重拉） |
+
+**量法**：[`./scripts/commit_probe.py`](./scripts/commit_probe.py)（纯 stdlib、只读）——
+打印物理/页面文件/提交上限/已用/余量 + 各 `llama-server` 的私有提交，
+并用 `--budget --cache-ram N --ctx-checkpoints N` 直接判某个配置能不能活，
+`--sample SECONDS` 可在跑长会话时抓提交峰值。
+
+```powershell
+python scripts\commit_probe.py                                    # 现在这台机器的账本
+python scripts\commit_probe.py --budget --cache-ram 8192 --ctx-checkpoints 32   # 越线
+python scripts\commit_probe.py --budget --cache-ram 1024 --ctx-checkpoints 8    # OK
+python scripts\commit_probe.py --sample 120 --interval 0.5         # 跑长会话时抓峰值
+```
+
+📎 完整证据链（日志时间轴 / 排除项 / 预算推导 / 残余风险）→
+[`references/sessions/20261204-longctx-oom-commit-report.md`](./references/sessions/20261204-longctx-oom-commit-report.md)
 
 ## 六、MTP Health Diagnostics（健康诊断）
 
@@ -658,6 +906,9 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 | 启动参数 | ✅ `--spec-type draft-mtp --spec-draft-n-max 2`；❌ **不要传 `--model-draft`** |
 | 输出形态 | 不是**独立的** draft 模型；head 是权重的**第 41 层** |
 | 显存代价 | **≈头权重字节 × 3**（实测 0.49 GiB 权重 → 1,652 MiB）；原因是 `blk.40` 专家**不被 `--n-cpu-moe` 覆盖** + draft 自己的 KV / compute / graph |
+| **显存可调** | ⭐ **`--spec-draft-n-ubatch 64`**：草稿上下文的物理批默认 = 主 ubatch，但 MTP 每步只要 `n-max+1` 个 token ⇒ 调小直接省显存。实测 Q8_K_XL：默认(1024) 15,532 → **64 时 14,976（−556 MiB）**，decode/接受率不变；32 只再省 18（地板）。**这是 16GB 卡上唯一「免费」的显存来源** |
+| **n-max 不是越大越好** | MoE 带宽受限时曲线是 **1→53.1 / 2→57.4 / 3→56.1 / 4→55.4**：每多验一个草稿 token 就多一次 CPU 专家前向。**MoE 取 2；dense（qwen35 27B 等）才取 3–4** |
+| **Qwen4 内嵌 MTP（qwen4exp）** | `blk.40` 是**一整块** MoE（0.55 GiB），不是普通 nextn 小头；64K 下 MTP1 比无 MTP 只多 **332 MiB**，不适用「×3」估算。实测 262K（ub1024）：n-max 1→2 是 **+16%**，n-max 2→3 打平（接受率 0.52→0.42），所以取 2。⚠️ **n-max≥2 时 `--parallel` 必须 1**（#33673：双槽 + 深度≥2 → CUDA illegal memory access） |
 | 社区微调版无 head？” | ✅ **可以嫁接** → [`./references/guides/mtp-head-grafting.md`](./references/guides/mtp-head-grafting.md)（含两个 bug、四个陷阱、验证协议） |
 
 > ⚠️ **“模型能加载” ≠ “投机在跑”** —— 缺少 `nextn_predict_layers` 时模型照样加载成功，
@@ -674,10 +925,12 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 | `--model-draft` | ✅ 必写 | 外挂时才写 | ❌ 删除 |
 | `--gpu-layers-draft` | ✅ 写（控显存） | 外挂时才写 | ❌ 删除 |
 | `--spec-type` | `draft-mtp` | `draft` | `draft-mtp` |
+| `--spec-draft-n-ubatch` | 可选（草稿独立上下文，省显存） | 可选 | ⭐ **必调**（默认跟主 ubatch，实测省 556 MiB） |
 | 采样参数 | temp=0.7 / top_p=0.9 | temp=0.7 / top_p=0.8 / top_k=20 | temp=0.7 / top_p=0.8 / top_k=20 |
 | `--chat-template-kwargs` | 不需要 | `{"enable_thinking":false}` | `{"enable_thinking":false}` |
 | KV Cache | q8_0/q8_0（QAT 敏感） | q8_0/q8_0 | q8_0/q8_0（拉 64K 可降 q4_0） |
-| ctx 上限 (16GB) | 12B=64K / 26B-A4B=32K | 48K–64K | 32K |
+| ctx 上限 (16GB) | 12B=64K / 26B-A4B=32K | 48K–64K | **262K 可行（Q8_K_XL：n-cpu-moe 34 + MTP + 视觉实测 14,974 MiB）** |
+| 视觉 | 不需要 | 不需要 | 有 mmproj 时**必须设 `--image-max-tokens`**（否则 2048² OOM） |
 | MTP 诊断解读 | 读外挂 draft 的 A/L/R | 读外挂 draft 的 A/L/R | 读内置 heads 产出（R 含义不同） |
 
 </details>
@@ -737,10 +990,28 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 | 请求返回 **HTTP 413 且 body 为空** | llama-server 请求体硬上限 **100 MiB**（编译期常量，无参数可调；router 与子实例同） | 拆分请求：按页/按图分批，单条 body ≤ 90 MiB（留余量）。脚本已内置切分 |
 | `400 exceed_context_size_error` | 多图请求的 prompt tokens 超 `-c`；**每页 ≈1.3K tokens**（832×1200 扫描页） | 按 `ctx ÷ (每页 tokens + 每页输出)` 限批；16K ≈ 12 页；或抬高该模型 `ctx-size` 后**重启 router** |
 | 改了 Router 的 ini，模型参数没变 | preset 只在 router **启动时**读取 | 重新生成配置 + 重启 router；同时同步模型 ID 里的 `16K/64K` 标记 |
+| **Router 级参数**（`sleep-idle-seconds` / `-t` / `-np` / `models-max`）写进 ini 完全无效 | 它们是 **Router 自己的 CLI**，Router 会把自己的参数 merge 到每个 preset 之上（`preset.merge(base_preset)`）⇒ CLI > 段 > `[*]` | 只能改启动 `.bat`；用 [`scripts/router_knobs.py`](./scripts/router_knobs.py) 改（保 EOL/续行符/单次出现），改完**重启 Router**，再用 `router_args_probe.ps1` 核实 |
+| `load-mode` 写进 Router CLI 后某个模型的 `mmap` 失效 | **`load-mode` 不是 Router 级参数**，而是模型级键：CLI 会压过所有段 | 默认值放 ini `[*]`，个别模型在自己段里覆盖（Qwen4 → `mmap`）；Router CLI 上不要写 |
+| 手改 `.bat` 后启动行为变了 / 参数"消失了" | 编辑器把 CRLF 改成 LF、吃掉行尾 ` ^` 续行符、或把中文注释写成 UTF-8（cmd 按 GBK 解析） | 用 `router_knobs.py` 或生成器改；`.bat` 必须 ASCII + 原 EOL；改完 `git diff --stat` 看行数是否符合预期 |
+| 点完「更新清单/同步启动器」，指南/诊断里还是旧模型 | 同步只写文件，**内存态没重载** | 同步后必须 reload 注册表；把「调优中心依赖的数据段」（sweep/source）一并补齐再汇报 |
+| 界面里参数项变多后，数字键跳错页 | 数字既做项号又做快捷操作 | 数字只做项号，字母做快捷操作 |
+| 界面给出的"最优档"建议一改就 OOM | 只按 t/s 排序，没看显存余量 | 双门槛：**快 ≥3 t/s 且余量 ≥1 GiB** 才建议；否则只显示"在噪声内" |
 | ini 里 `parallel` / `-np` 改了不生效 | **Router 的 CLI 覆盖 preset**（`preset.merge(base_preset)`） | 改启动器的 `-np`；用 `scripts/router_args_probe.ps1` 核实渲染结果 |
 | 开了 `--moe-cache-mib` 反而慢 | 命中率/传输开销，且 16GB 卡上余量本就不够 | 回 `0`；先按 §5.7 三条前提判断，别再盲试 |
+| 发图后服务直接消失，日志 `CUDA error: out of memory ... cuMemSetAccess` | 视觉模型没设 `--image-max-tokens`：图片 token = (宽/32)×(高/32)，一张 12MP 手机照片 ≈ 11,700 token | 设 `--image-max-tokens 1024 --image-min-tokens 1024`（Qwen-VL 最低要求就是 1024），任意分辨率都安全。量法见 [`scripts/vision_probe.py`](./scripts/vision_probe.py) / §3I |
+| 视觉请求后显存余量突然少 ~250 MiB 且不释放 | 视觉图的 CUDA graph 缓存 | 预算按「视觉塔 1,108 MiB（权重 860 + 图缓存 248）」留，别按权重算 |
+| `--spec-draft-n-ubatch` 调小没再省显存 | 已到地板（实测 64 → 14,976、32 → 14,958，差 18 MiB） | 停在 64；剩下只能减 ctx / 降 KV / 加 `n-cpu-moe` |
+| MTP 开了但 decode 不快，甚至不如 n-max 小 | MoE 带宽受限时每多验一个草稿 token 就多一次 CPU 专家前向 | **MoE 取 `n-max 2`**（实测 1→53.1 / 2→57.4 / 3→56.1 / 4→55.4）；dense 才 3–4 |
+| 配了 `--spec-type draft-dspark` 报缺草稿 / 完全不生效 | DSpark / DFlash / DFlash2 / Eagle3 / LiliCorr **都要配套 sidecar 草稿模型**；只有 `draft-mtp` 用模型自带预测头 | 查本地有没有配套草稿文件；没有就用 `draft-mtp`（§3I） |
+| 空闲一段时间后第一个请求要等 20 多秒 | `--sleep-idle-seconds N` 到点卸载了子实例 | 正常（重载 ≈24 s）；不想等就调大 N 或设 `-1`，代价是常驻 RAM |
+| 换 `--load-mode mmap` 后首字延迟暴涨 | mmap + `-ot`(n-cpu-moe) 会掉 **-73% prefill**（实测 897 → 242 t/s） | 只在极度缺内存时用；否则 `--load-mode none` + sleep-idle |
 | 升级后同样请求给不出可见答案 | 新 build **思考更长**，384/512 输出上限被思考段吃光 | 客户端 `max_tokens ≥ 2048`；这是行为差异不是模型坏了 |
 | 换新 build / 新驱动后「没变快」 | 2.2× 的前提是"显存能空出十几 GiB 专家缓存"，16GB 卡不成立；版本差实测 0–6.5% | 先做 §5.1 余量体检；别用加缓存/加并发去凑 |
+| 长会话跑一段时间后**子实例直接消失**，日志 `CUDA error: out of memory` + `in function ggml_cuda_copy_tensor_n ... cudaStreamSynchronize`，Router 报 `exited with status -1073740791` | **不是显存不够，是主机提交（commit）越线**。llama.cpp 保存 slot 状态用钉住的主机页，走的是提交；默认预算 `--cache-ram 8192` + `--ctx-checkpoints 32×68 MiB ≈ 10.1 GiB`，远大于实际余量。`-1073740791`(0xC0000409) = fail-fast abort，**Router 不会自动重拉** | 先跑 [`scripts/commit_probe.py`](./scripts/commit_probe.py) 看提交余量；把 `--cache-ram 1024` + `--ctx-checkpoints 8`（预算降到 1.55 GiB）。**别去降 `n-cpu-moe`**（卸载专家反而更吃提交）。见 §5.8 |
+| 显存明明还剩 1 GiB 多，服务却 OOM | 同上：OOM 的错误位置决定了它是不是显存问题 —— `ggml_cuda_copy_tensor_n` / `cudaStreamSynchronize` 是主机提交，`cuMemSetAccess` / `failed to allocate` 才是显存 | 按错误函数分流排查（§5.8 四条不变量第 4 条） |
+| `--cache-ram` 设成 0 后提交确实降了，但每轮都要等很久 | 0 = 关闭 prompt cache，同前缀下一步**整段重算**（实测 64,088 token × 76 s） | 回到 1024；长会话一条状态 ≈ 862 MiB，1024 刚好装得下 |
+| `--ctx-checkpoints` 和 `--swa-checkpoints` 到底哪个生效 | **同一个选项的别名**（`-ctxcp, --ctx-checkpoints, --swa-checkpoints N`），Router 渲染时会选最后一个别名 | 两个都能写；ini 里看到哪个都等价，不用两处都改 |
+| 有一堆小模型也报「主机侧预算偏大」 | 它们没设 `cache-ram`/检查点，吃的是**默认 8192/32 = 10.1 GiB** | 逐个设 1024/8（小模型一条会话状态只有几十 MiB，1024 绰绰有余）；用 `commit_probe.py --budget` 复核 |
 
 **参考脚本编码现状说明（2026-08-05 修订）**：`references/assets/gemma4-menu-scripts.bat`、`qwen-scripts.bat`、`start-CPU-Toolcall-Launcher.bat` 已统一为 **UTF-8 + 全英文（纯 ASCII）+ 无 chcp**，任意 Windows cmd 可直接运行无乱码（方案 B）。实测教训：UTF-8 中文注释 + `chcp 65001` 的混合脚本在中文 Windows cmd 下会被 GBK 误解析导致命令错乱（如 `llama-server.exe` 被截断成 `erver.exe` 报错），因此参考脚本不再使用中文。用户自建脚本若需中文界面，请用方案 A（GBK 编码 + 删 chcp + 去 emoji）。
 
@@ -782,7 +1053,7 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 
 ## 九、Verification Checklist（验证清单）
 
-部署完成后，Agent 自动校验以下八项：
+部署完成后，Agent 自动校验以下各项：
 
 - [ ] **ctx 数值验证**：日志 `n_ctx_slot = <目标值>`（128K→`131072` / 64K→`65536` / 32K→`32768`）
 - [ ] **推理速度**：`tg ≥ 60 t/s`（12B 标准）/ `tg ≥ 85 t/s`（12B QAT 128K）/ `tg ≥ 1500 t/s prompt`（26B）
@@ -793,7 +1064,21 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 - [ ] **脚本可启动**：双击 .bat 不闪退（中文 Windows 注意编码，见 Troubleshooting）
 - [ ] **CPU 模式**：`-ngl 0` 时 `nvidia-smi` 无 llama 进程（确认不占 GPU）
 - [ ] **显存富余**（MoE 大 ctx 必备）：启动日志 `will leave X >= Y MiB`，且 `X − Y ≥ 800 MiB`
+- [ ] **视觉图片上限**（有 mmproj 时必查）：子实例 argv 里有 `--image-max-tokens`；发一张 **2048×2048** 能正常返回（不设上限时这一档会 `CUDA OOM` 打死服务）
+- [ ] **投机解码的草稿批**：`--spec-type draft-mtp` 时同时有 `--spec-draft-n-ubatch`（默认跟主 ubatch，实测省 556 MiB）
+- [ ] **Router 级参数只出现在 bat 里**：`.bat` 有 `--sleep-idle-seconds` / `--models-max` 等，而 ini **没有**同名键；
+      反过来 **`load-mode` 必须在 `[*]`、且绝不出现在 Router CLI**（两处都写 = 至少一处是死参数）
+- [ ] **改 bat 后重启并核实**：`router_args_probe.ps1` 显示的子实例包含新值（不是"文件里有"就算）
 - [ ] **前缀缓存**：同一上下文第二轮 `cached_tokens ≈ prompt_tokens`，`prompt eval time` 显著下降
+- [ ] **主机提交余量**（MoE 大 ctx + 长会话必备）：`commit_probe.py` 报余量 **≥ 2.5 GiB**，
+      且该条目的 `cache-ram / ctx-checkpoints` 合计 ≤ 2.5 GiB（默认 8192/32 = 10.1 GiB 属越线）
+- [ ] **错误分流口径已对齐**：`ggml_cuda_copy_tensor_n` / `cudaStreamSynchronize` ⇒ 查提交；
+      `cuMemSetAccess` / `failed to allocate` ⇒ 查显存（见 §5.8）
+- [ ] **401 来源可定位**：`auth_diag_proxy.py --scan <log>` 能列出 unauthorized 时间线；
+      需要 IP 时用 `--port 8092` 起代理复现，按来源汇总里没有「外网」误报
+- [ ] **key 无字面副本**：`rotate_api_key.py --check` 返回 0（live 文件 0 处旧 key 字面量）
+- [ ] **key 不在命令行上**：子实例用 `--api-key-file`，`Get-CimInstance Win32_Process` 里看不到 `sk-...`
+- [ ] **key 文件只对本人 + SYSTEM 可读**：`icacls` 输出无 `(I)` 继承标记；否则 `rotate_api_key.py --harden`
 
 ## 十、技能版本维护 SOP（2026-08-29 新增）
 
@@ -804,7 +1089,7 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 - [ ] 3. 同步 `.agents` 部署副本 —— **只同步技能载荷**：`SKILL.md`、`CHANGELOG.md`、`README.md`、
        `LICENSE`、`references/`、`scripts/`（见 `references/INDEX.md` §7「发布边界」）
 - [ ] 4. **确认没有维护者本地材料混进公开仓库** —— 开发过程材料、一次性维护脚本与
-  内部 provenance 记录均**既不同步也不提交**；提交前看清暂存集
+  内部 provenance 记录均**既不同步也不提交**；提交前看清暂存集，并按 §6D 拆主题提交
 - [ ] 5. 记录 one-line reason（可选写入 repo memory）
 - [ ] 6. **验证副本逐字节一致**（载荷范围）；若新文档引入了本机绝对路径，先改占位符再同步
 
@@ -814,4 +1099,4 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 ---
 
 **Skill End**
-Agent 执行完成后应输出《部署验证报告》，包含以上八项指标及模型加载状态。
+Agent 执行完成后应输出《部署验证报告》，包含以上各项指标及模型加载状态。

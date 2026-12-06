@@ -16,7 +16,7 @@ First matching layer wins: workspace `policies:` (unoverrideable) → agent's pr
 profile base `policies:` → `sensitive: true` approval → `policy.default_mode`.
 Gateway holds credentials, enforces, executes and audits; sandbox holds only `KORTIX_TOKEN`.
 
-A connected app's events (a new email, an issue) are workspace events, `connector.<app>.<type>`, once a connector event trigger subscribes to them (`kortix triggers events --connector <slug>`, flag `event_triggers`). Hook them: `kortix-events`.
+Every connector declares the events it emits, next to its actions: `kortix events catalog` lists them all, by source (Kortix, each channel, each App connector). A connected app's events (a new email, an issue) are workspace events, `connector.<app>.<type>`, once a connector event trigger subscribes to them (`kortix triggers events --connector <slug>`, flag `event_triggers`). An App connector's events land as `connector.<slug>.<type>` when it posts them. Hook any of them: `kortix-events`.
 </model>
 
 <fast-path>
@@ -199,9 +199,43 @@ Connector-specific OAuth setup:
   --token-url <url> --client-id <id> --client-secret-from - [--scope "<a b>"]`,
   secret on stdin. Kortix fetches and refreshes the tokens.
 
-If the catalog and the web have nothing, stop, explain the gap, and ask the
-human.
+If the catalog and the web have nothing, build the connector yourself as an
+App (`<build-your-own>` below).
 </adding-connectors>
+
+<build-your-own>
+A workspace App can be a connector: Kortix treats it like any other. Use it
+when no connector exists for a system, or one lacks the events or actions you
+need.
+
+1. `kortix apps launch --template connector --name <slug>` writes
+   `apps/<slug>/`: `server.js` (the contract; do not edit) and `connector.js`
+   (edit: `events`, `actions`, optional `poll`).
+2. `events`: `{ type: 'deal.won', title, description, subject: 'deal:<id>',
+   data: { amount: { type: 'number', description } } }`. Each lands in the log
+   as `connector.<slug>.<type>`. `actions`: `{ '<name>': { title, description,
+   risk: 'read' | 'write' | 'destructive', input_schema, run(input, account) } }`.
+   `account.credential` is the connector account's credential, for that one
+   call: never store it.
+3. `kortix apps deploy apps/<slug>`, then declare it in kortix.yaml and ship:
+   `connectors: - slug: <slug>, provider: app, app: <slug>` (add `auth:` when
+   accounts carry a credential). Kortix reads `GET /kortix/connector` on every
+   deploy of the App.
+4. Push events from the App: `POST ${KORTIX_APP_EVENTS_URL%/events}/connector-events`
+   with `Authorization: Bearer $KORTIX_APP_TOKEN`, body `{ events: [{ type, id,
+   subject, data }] }` (at most 50; `id` deduplicates for 30 days; only declared
+   types). Or poll: a trigger `--every 5m --target-app <slug> --target-path /tick`
+   runs `poll({ listened, account })`; `account.credential` is the connector's
+   default shared account, for that poll only (`GET …/connector-account`). The
+   server posts only the types some trigger listens to (`GET …/connector-subscriptions`).
+5. React: `kortix triggers add <name> --type log --event "connector.<slug>.deal.won"
+   --prompt "…{{ event.data.amount }}…" --apply`. Call: `kortix connectors call
+   <slug> <action> '{…}'`, under the same grants, policies and approvals as any
+   connector.
+
+The events read under the App's access policy: a private App's events reach
+only its owner's triggers.
+</build-your-own>
 
 <policy-sets>
 A rule set is a named rule list on one profile (`connectors[].policy_sets`).

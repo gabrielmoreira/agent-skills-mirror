@@ -10,7 +10,7 @@ daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义；
 
 | 工具 | 操作 | 用途 |
 | --- | --- | --- |
-| `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`delete`、`share` | 创建、查找、写入、显示和删除作品 |
+| `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`import`、`delete`、`share` | 创建、查找、写入、显示和删除作品，以及复制一份分享到网上的作品或 claude.ai 上分享的设计画布（`import`） |
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 带数据存储的类型（白板、看板、短片）里的文档 |
 | `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程 |
 
@@ -46,7 +46,7 @@ MCP 客户端声明支持 MCP Apps（`io.modelcontextprotocol/ui`）时，还会
 | 类别 | 含义 | 操作 |
 | --- | --- | --- |
 | `read` | 只读 | `Artifact` 的 `quickstart`、`list`、`read`；`ArtifactData` 的 `get`、`list`、`query`；`ArtifactComments` 的 `read`、`wait` |
-| `write` | 写作品自己的目录或存储 | `Artifact` 的 `publish`、`call`；`ArtifactData` 的其余操作，包括 `delete`（它删除一个文档）；`ArtifactComments` 的 `reply`、`resolve`、`reopen` |
+| `write` | 写作品自己的目录或存储 | `Artifact` 的 `publish`、`call`、`import`（从复制链接或 claude.ai 链接复制出的新作品）；`ArtifactData` 的其余操作，包括 `delete`（它删除一个文档）；`ArtifactComments` 的 `reply`、`resolve`、`reopen` |
 | `ui` | 改变人看到的内容 | `Artifact` 的 `open` |
 | `remove` | 删除作品，或从别的会话手里拿走作品 | `Artifact` 的 `delete`、`adopt` |
 | `person` | 只是报告人做的事 | `Artifact` 的 `share` |
@@ -65,7 +65,7 @@ MCP 客户端声明支持 MCP Apps（`io.modelcontextprotocol/ui`）时，还会
 | `ArtifactData` | 全部操作 |
 | `ArtifactComments` | 除 `wait` 外的全部操作 |
 
-本机上的类型什么也不会发出电脑。只有装了启用状态的远程类型时，工具注解 `openWorldHint` 才是 `true`。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
+本机上的类型什么也不会发出电脑。只有装了启用状态的远程类型时，工具注解 `openWorldHint` 才是 `true`。`Artifact` 的 `import` 会从网上读取，但不发出这台电脑的任何东西：它向复制链接所指的分享服务读取这个分享的文件（不带令牌、不带 cookie、不跟随重定向），对 claude.ai 链接则向 claude.ai 和这个作品的内容源读取设计画布的文件（不带令牌、不带 cookie，只跟随同一个源上指向画布当前版本的那一次重定向），链接就写在调用里，运行前人就能看到；站点的托管 MCP 不提供它（`unsupported`）。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
 
 ## 类型从哪里来
 
@@ -92,7 +92,7 @@ await oa.attach({ session: 'sub-7', workspace, role: 'subagent', may: { create: 
 
 | 字段 | 拒绝的操作 |
 | --- | --- |
-| `create` | 带 `type_url` 的 `Artifact` `publish`；对一个目录的 `adopt` |
+| `create` | 带 `type_url` 的 `Artifact` `publish`；对一个目录的 `adopt`；`import` |
 | `modify` | 带 `url` 的 `Artifact` `publish`；效果为 `write` 的 `call`；对无主作品或自己作品的 `adopt`；`ArtifactData` 里类别为 `write` 的每个动作（`set`、`update`、`delete`、`str_replace`、`batch`） |
 | `remove` | `Artifact` `delete`；对别的会话作品的 `adopt` |
 | `reply` | `ArtifactComments` 的 `reply`、`resolve`、`reopen` |

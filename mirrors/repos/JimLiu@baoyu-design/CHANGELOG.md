@@ -8,6 +8,33 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.24.0] - 2026-12-05
+
+Import shared artifacts from a link, edit their cover images, and translate or print HTML pages.
+
+### Added
+
+- Import an Open Artifacts share that allows copying, or a public Claude design canvas, from the library's **Import from link** dialog, `open-artifacts import`, or the `Artifact` tool. Paste or drop a link onto the library to fill the dialog. If the Claude copy is missing an upload, the import lists what it left out. Claude document links show how to export and import the document's tabs.
+- **Edit details** in the Share panel lets you rename an artifact and choose its thumbnail. Upload or paste a PNG or JPEG, capture the current view, or restore the original thumbnail. The chosen image appears in the library and share previews.
+- HTML pages can offer **Translate** in the toolbar when the browser supports translation into the viewer's language. **Export > PDF** prints pages that declare no export of their own.
+
+### Changed
+
+- The daemon, Desktop, DeepSeek Harness, and Antigravity use the same library and settings page. The **Artifacts** and **Settings** tabs sit below the title. The daemon's **New** menu lists the artifact types it can create.
+- The library shows release notes for the installed runtime and available updates.
+- The HTML page snapshot action can report the page's outline and flag script errors, horizontal overflow, or clipped text. Comments sent to the agent contain the person's words.
+
+### Fixed
+
+- Reloading an HTML page after a file change restores scroll positions, focus, and text selection, and replays typing that happened during the reload. The frame also reports links, forms, and files it cannot open, and supports **Alt+C** for comment mode while the page has focus.
+- Long comment author names wrap. If resolving or reopening a thread fails, the notice identifies which action failed.
+
+### Integrators
+
+- `Artifact` with `action: "import"` and the daemon's `artifacts.import` route accept share links and public Claude design canvases. The library page exposes `PageApi.importLink` for hosts that support importing.
+- Standalone Shell hosts can use `setDetailsHost` to provide rename, thumbnail storage, and current-view capture. Pages that own their title can receive the `rename` chrome command. The daemon exposes `artifacts.thumbnail.pick` and `artifacts.thumbnail.view` for library-backed Shells.
+- The Shell and HTML page frame exchange translation requests and status over the embed protocol. `WakeThread.pageContext` and the HTML page review hook's `handoffNote` have been removed.
+
 ## [0.23.0] - 2026-12-04
 
 Open Artifact is now Open Artifacts: new npm names, command, plugins, repository and website, and everything made or installed before keeps working.
@@ -1011,6 +1038,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.24.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.21.2...v0.22.0
 [0.21.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.21.1...v0.21.2

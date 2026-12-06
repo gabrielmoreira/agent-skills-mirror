@@ -1,4 +1,4 @@
-# ub-mode: the Clean Code author's agent rules
+# Clean Code agent rules: unclebob/ub-mode
 
 Your agent's code hides bugs and its tests fool you: a skill it follows on every change, with crapper, dryer and mutator checks.
 

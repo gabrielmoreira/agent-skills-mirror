@@ -48,7 +48,9 @@ or folders.
 
    The answer's `image` is the path of a PNG. `width` (320 to 3840, default 1440), `height` (240 to 2160, default
    900) and `scheme` (`light`, the default, or `dark`) are all optional: one narrow picture and one in the other
-   scheme catch most of what goes wrong (clipped text, a sideways scroll, a colour that vanishes). The snapshot only
+   scheme catch most of what goes wrong (clipped text, a sideways scroll, a colour that vanishes). With the picture
+   come `outline`, the page's landmarks in that view (place, size, type style, words), and `problems`, what a person
+   would see is wrong: script errors, sideways scrolling, text cut off by its box. Fix every problem it lists. The snapshot only
    reads: a page that writes when it loads shows that write refused in the picture, and nothing is stored. A page
    that has not drawn within 8 seconds is pictured with its "did not start" card. It needs Chrome, Chromium or Edge
    on this computer (`unsupported` otherwise: then ask the person to look).

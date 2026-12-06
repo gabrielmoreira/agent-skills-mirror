@@ -1,6 +1,6 @@
 # Mods
 
-DKB Recomp reads mods from the `mods` folder next to `dkb.exe` (`DKB_ROMFS_MODS`, or `romfs_mods` in `dkb.ini`, names
+DKB Recomp reads mods from the `mods` folder next to `dkb.exe`, which the game creates at its first start and RecompLauncher's Open Mods Folder button opens (`DKB_ROMFS_MODS`, or `romfs_mods` in `dkb.ini`, names
 another folder; `DKB_ROMFS_MODS=0` turns mods off). A mod replaces files of the game's RomFS or adds new ones. Nothing
 from a mod goes in the repository: mods are yours, the game is yours, and the repository holds neither.
 

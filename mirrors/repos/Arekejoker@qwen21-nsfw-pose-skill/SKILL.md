@@ -26,6 +26,39 @@ vars — see `install/setup.md` and §2. The default host for ComfyUI is
 This file is self-contained: setup, recipe, pose selection, and a first-run
 author case are all inside.
 
+## CLI — stable entry point (`qpose`)
+
+Prefer the unified CLI over calling individual scripts: it is the stable,
+agent-friendly contract. Every command supports `--json` and returns
+`{"ok": true, "command": "...", "data": ...}`; errors return
+`{"ok": false, "command": "...", "error": {"message": "..."}}`. Start with
+`capabilities` to discover the full surface.
+
+```bash
+python3 qpose.py capabilities --json       # command manifest for agents
+python3 qpose.py doctor --json             # environment self-check
+
+python3 qpose.py pose list --query crawl   # 55 bundled VNCCS 3D poses
+python3 qpose.py pose show Crawling --json
+python3 qpose.py pose view Crawling        # 3D viewer deep link (needs `qpose serve`)
+
+python3 qpose.py gallery list --query 跪 --json
+python3 qpose.py gallery fetch --id full_sexy_P001_front --json
+
+python3 qpose.py ref collections --json
+python3 qpose.py ref list --collection costume --query 连衣裙 --json
+python3 qpose.py ref fetch --collection scene --id E001 --variant thumb --json
+
+python3 qpose.py card --viewer-base http://127.0.0.1:8787 --json   # 2D side-panel HTML
+python3 qpose.py generate t2i --name test --prompt "..." --out outputs/test.png --json
+python3 qpose.py generate transfer --char references/src_standing.png \
+  --gallery-pose full_sexy_P001_front --out outputs/pose.png --json
+```
+
+The CLI delegates to `scripts/`; both interfaces stay valid. `qpose serve`
+(or any static server at the repository root) enables the 3D viewer and the
+12-library picker.
+
 ## 0. First run — follow the author's case (recommended)
 
 The fastest way to trust the pipeline is re-running the author's own sample
@@ -218,11 +251,12 @@ was changed next to the delivered image. Evidence to cite:
   (node id 99) between `UNETLoader` and `KSampler`. Civitai showcase workflows
   often stack 3–5 LoRAs; to reproduce those, chain extra `LoraLoaderModelOnly`
   nodes in `build_workflow()`.
-- **No refine pass / no EasyCache.** Authors add a 2× lanczos upscale + a 25-step
+- **No EasyCache; optional refine.** Authors add a 2× lanczos upscale + a 25-step
   `denoise 0.35` pass and `EasyCache`; `QwenImage21Cache` is broken on the
   original host (`aimdo memory compile error`) and the route ④ runner removes it.
-  A/B runs matched the authors' look without the refine pass — add it only when
-  a job needs extra sharpness.
+  Without a refine pass A/B runs matched the authors' look; when a job needs
+  extra sharpness, `qwen_pose_test.py --refine` adds the same 2× lanczos +
+  low-denoise pass (`--refine-scale`, `--refine-denoise`, `--refine-steps`).
 
 ## 4. Pose selection (the "boldness scale") — match the user's request
 
@@ -328,6 +362,10 @@ python3 scripts/reference_library.py fetch --collection scene --id E001 --varian
   extra references with a model/workflow that accepts multiple images.
 - Cache: `reference_library/cache/<collection>/`; pose/depth reuse
   `pose_library/gallery_poses/`. Nothing is committed.
+- Local picker (optional): `python3 -m http.server 8787` at the repo root,
+  then open `http://localhost:8787/reference_library/web/`. It reads the same
+  catalogs, shows angles/prompts, copies fetch/route commands and builds a
+  recipe tray; no build step, no backend.
 - Licensing differs per collection — poses/outfits © ギア (non-commercial),
   portraits CC0, hair CharaDB, expressions WaveSpeed / ICT, scenes etc. CC0.
   See `reference_library/README.md`.

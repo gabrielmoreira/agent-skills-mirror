@@ -146,9 +146,13 @@ Cancellation stops the installer's child process tree, leaves completed steps re
 source files, saves or other user settings. Partial files are not recorded as completed steps.
 
 Resume with the same command, or `python -m installer --game bananza --dest "<install folder>"`. Recorded source and
-tool paths are reused, input contents are fingerprinted again, and intact completed steps are skipped. If the recorded
-`.nup` or dump folders have moved or been removed, leave the source fields empty to reuse and verify the installed
-ExeFS and packed RomFS. A loose in-place RomFS still needs its original folder. `--verify` also hashes kept output.
+tool paths are reused, and intact completed steps are skipped. With no source reselection, an ordinary rerun or update
+can reuse the installed packed RomFS checkpoint while its image size and mtime, index SHA-256, format fingerprint and
+file-count checks remain current. The original dump is not re-read at its recorded path, so replacing that dump in
+place (even a 1.0.0 dump with 3.2.0) does not update the installed snapshot. For an in-place RomFS, setup reads the
+saved index and checks every indexed source path is still a regular file with its recorded size; it does not hash file
+contents, so same-size edits are not detected. Use `--verify` to hash the kept output, or select the source folders
+again to force a full source inventory and content hash. A loose in-place RomFS still needs its original folder.
 Changed input, generator, required patch table, runtime, dependencies or translator identity invalidates the
 corresponding steps. `--temp` selects a workspace base, separate from the destination and sources. Re-running setup
 preserves `profile/`.

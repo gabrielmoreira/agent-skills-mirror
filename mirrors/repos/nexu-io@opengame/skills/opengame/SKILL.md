@@ -25,9 +25,11 @@ Read the selected installed Skill, or its full MCP resource through `resources/r
 
 | User intent | Kernel v2 MCP resource (`opendesign_*`) | Legacy v1 Skill & URI (`openmotion_game_*`) |
 | --- | --- | --- |
+| Light and shade a 3D scene for Blender or an interactive Three.js page | `opendesign://workflow/game/rendering` | `openmotion://workflow/game/rendering` |
 | Find or extract a model from an installed game or find 2D sprites, tiles, UI art and 3D models in the public catalog | `opendesign://workflow/game/sourcing` | `openmotion-game` / `openmotion://workflow/game/sourcing` |
 | Show an existing game asset or link several files for the user to inspect in a Studio conversation | `opendesign://workflow/game/start` | `openmotion-game` / `openmotion://workflow/game/start` |
-| Build, remix, re-style, validate, simulate, playtest, capture cover, export a playable ad or WeChat Mini Game, or publish a playable browser game | `opendesign://workflow/game/start` | `openmotion-game` / `openmotion://workflow/game/start` |
+| Build, remix, re-style, validate, simulate, playtest, capture cover, export a playable ad, Playgama package, or WeChat Mini Game, or publish a playable browser game | `opendesign://workflow/game/start` | `openmotion-game` / `openmotion://workflow/game/start` |
+| Integrate `window.OpenDesignGameSDK` (in-game ads, cross-platform saves, lifecycle hooks, haptics/safe-area, share, UI, or score hooks) in a regular game | `opendesign://workflow/game/sdk` | `openmotion-game` / `openmotion://workflow/game/sdk` |
 | Rebuild a built-in template or reference genre from scratch for commercial release, store submission, software copyright preparation, or clean-room original remake | `opendesign://workflow/game/remake` | `openmotion-game` / `openmotion://workflow/game/remake` |
 | Generate standalone game art, textures, sprites, 3D assets, BGM, SFX, or voice via configured BYOK providers or an OpenDesign account | `opendesign://workflow/media/start` | `openmotion-media` / `openmotion://workflow/media/start` |
 

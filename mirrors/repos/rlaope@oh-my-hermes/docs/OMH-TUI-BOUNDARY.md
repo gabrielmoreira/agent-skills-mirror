@@ -112,6 +112,9 @@ sessions (`client.capabilities`, `session.create`, `session.resume`,
 `session.history` again when Hermes refuses a rewind; in the `/sessions`
 picker, only on the person's keys, `session.list` (Ctrl+G loads older authorized
 conversations through the shared-gateway child when a continuation is offered),
+`session.active_list` (a read-only snapshot on `/sessions` open, including up to
+16 other profiles with rows on shared gateways with a profile-scoped listing;
+only confirmed `waiting` rows get `needs you` and move first),
 `session.title` (the highlighted session's new title, after Ctrl+R and Enter),
 `session.delete` (after a second Ctrl+D; never the session it is in) and
 `session.transcript` (after Enter on a row Hermes lists as not resumable, a read
@@ -220,6 +223,13 @@ match, or for a local row from a different profile, Enter opens the newest
 user and assistant messages in a read-only pager. That local read uses an
 in-memory handle and rechecks the registered profile, store identity and row
 eligibility; it writes no transcript and cannot resume or change the session.
+For previously opened local sessions with a verified receipt in
+`<omh_home>/tui/session_seen.db`, `/sessions` also checks the newest active
+user and assistant rows in `state.db` against that receipt and adds a `New`
+badge to the title without changing row order or activity labels. Receipts
+record only opaque IDs, `message_uid`, and `display_identity` (no message
+text), advance monotonically on a background worker only after foreground
+paint, and fail closed for remote gateways or unverified layouts.
 Bare `/resume` and Ctrl+X use this table; the launcher's resume picker keeps
 its gateway-only scope. Exact-title lookups still go through the gateway.
 
@@ -338,6 +348,14 @@ a run pins its owner segment and run ID. If the record is missing or unreadable,
 the pager does not substitute another run. Saved graphs remain browsable after
 the live HUD entry expires; missing child telemetry is labeled separately.
 
+On main-session resume, switch, or rewind, a bounded background reader
+(`src/tui/dag_resume_reader.py`) checks the same local DAG records and Hermes
+`state.db` conversation lineage for structured run-changing `omh_dag` calls in
+the replayed history and inserts non-live `Saved DAG snapshot` blocks inline
+under their latest tool group, with no gateway RPC. Missing, cross-session,
+ambiguous, or unreadable records fail closed and render no block; insertion
+defers while a turn is running or a pager or subagent view is open.
+
 `e` opens the highlighted node’s attempt-scoped evidence and returns to the graph;
 `r` refreshes the current view, and while the evidence view remains open on an
 authorized, valid node in the same session, it rereads local run files on a
@@ -374,7 +392,10 @@ beyond the call's `✗` row, and the model gets the reason back. Because
 `omh_ui` is a plugin tool outside Hermes's `_TOOL_LIFECYCLE_UI_TOOLS`, Hermes
 suppresses its `tool.start` and successful `tool.complete` events when
 `display.tool_progress` is `"off"`, so rendering the panel requires tool
-progress to be enabled (not `"off"`).
+progress to be enabled (not `"off"`) for live rendering. On resume, OMH pairs
+projected calls with their saved tool results and redraws accepted panels.
+Without an unambiguous success result, history shows the tool name, not the
+raw arguments.
 
 Chart is an OMH extension, not an A2UI Basic Catalog component.
 The tool accepts a standalone `Chart` with `id: "root"`, a `title`, and 1–30
@@ -388,7 +409,8 @@ are available only in zoom. If a new chart arrives while zoomed, the previous
 chart keeps its selected range in a snapshot and the pager closes. Esc in the
 dock, sending a prompt, or a `clarify` request also leaves one static snapshot
 of the selected range (showing up to seven bars). Filtering never contacts
-Hermes. Charts are not restored from saved history.
+Hermes. Resumed charts are static previews of the last seven points (or all
+points if fewer); the live dock and selected range are not restored.
 
 Two keys in the agent list, and in the tree on the highlighted node's
 child, act on that agent, and only on the person's keypress: `x` interrupts it
@@ -592,7 +614,11 @@ and model-chain picker already write under the OMH home (the HUD fan-out cache
 and its lock, and the chains `/omh-model` saves); the models the person last
 switched to, `<omh_home>/tui/recent-models.json` (the model and provider of
 each switch Hermes confirmed, at most five, nothing else, written atomically;
-bare `/model` lists them first, and without an OMH home nothing is kept); the open dag-ulw run's record, only on
+bare `/model` lists them first, and without an OMH home nothing is kept); local
+`/sessions` read receipts in `<omh_home>/tui/session_seen.db` (`src/tui/session_seen_store.py`:
+scoped by OS user, Hermes root, profile, store identity, and conversation
+lineage, holding only opaque row/message IDs and `display_identity` hashes,
+never message text); the open dag-ulw run's record, only on
 the person's pause, single-child stop or resume key on its tree ([Agent views](#agent-views): the pause and the
 children asked to stop, under the record's own lock, and with no OMH home or stored session nothing is read or
 written); and a fallback marker at the

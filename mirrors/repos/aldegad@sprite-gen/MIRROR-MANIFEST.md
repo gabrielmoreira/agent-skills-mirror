@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `aldegad/sprite-gen` — 26 default patterns, 34 followed patterns, 46 file(s) materialized.
+Mirror of `aldegad/sprite-gen` — 26 default patterns, 35 followed patterns, 47 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `aldegad/sprite-gen` — 26 default patterns, 34 followed patterns, 46
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 34 |
-| Files         | 46 |
+| Followed pats | 35 |
+| Files         | 47 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `aldegad/sprite-gen` — 26 default patterns, 34 followed patterns, 46
 
 - `docs/video.md`
 - `docs/user-workflow.md`
+- `docs/cloud.md`
 - `docs/atlas-workflow.md`
 - `docs/video-pipeline.md`
 - `docs/face-parts.md`
@@ -111,33 +112,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | → | [`docs/breathing.md`](docs/breathing.md) |
 | 18 | → | [`docs/capabilities.md`](docs/capabilities.md) |
 | 19 | → | [`docs/chroma-alpha.md`](docs/chroma-alpha.md) |
-| 20 | → | [`docs/curation.md`](docs/curation.md) |
-| 21 | → | [`docs/directional-anchor-workflow.md`](docs/directional-anchor-workflow.md) |
-| 22 | → | [`docs/engine-export.md`](docs/engine-export.md) |
-| 23 | → | [`docs/face-parts.md`](docs/face-parts.md) |
-| 24 | → | [`docs/gen.md`](docs/gen.md) |
-| 25 | → | [`docs/interpreter.md`](docs/interpreter.md) |
-| 26 | → | [`docs/logo.md`](docs/logo.md) |
-| 27 | → | [`docs/loop-comparison.md`](docs/loop-comparison.md) |
-| 28 | → | [`docs/loop-repair.md`](docs/loop-repair.md) |
-| 29 | → | [`docs/loop-review.md`](docs/loop-review.md) |
-| 30 | → | [`docs/pixel-draw.md`](docs/pixel-draw.md) |
-| 31 | → | [`docs/pixel-unfake.md`](docs/pixel-unfake.md) |
-| 32 | → | [`docs/prompt-assembly.md`](docs/prompt-assembly.md) |
-| 33 | → | [`docs/README.md`](docs/README.md) |
-| 34 | → | [`docs/recolor.md`](docs/recolor.md) |
-| 35 | → | [`docs/run-contract.md`](docs/run-contract.md) |
-| 36 | → | [`docs/scene.md`](docs/scene.md) |
-| 37 | → | [`docs/sheet-slicing.md`](docs/sheet-slicing.md) |
-| 38 | → | [`docs/user-workflow.md`](docs/user-workflow.md) |
-| 39 | → | [`docs/video-pipeline.md`](docs/video-pipeline.md) |
-| 40 | → | [`docs/video.md`](docs/video.md) |
-| 41 | → | [`README.es.md`](README.es.md) |
-| 42 | → | [`README.fr.md`](README.fr.md) |
-| 43 | → | [`README.ja.md`](README.ja.md) |
-| 44 | → | [`README.ko.md`](README.ko.md) |
-| 45 | → | [`README.md`](README.md) |
-| 46 | → | [`README.zh-Hans.md`](README.zh-Hans.md) |
+| 20 | → | [`docs/cloud.md`](docs/cloud.md) |
+| 21 | → | [`docs/curation.md`](docs/curation.md) |
+| 22 | → | [`docs/directional-anchor-workflow.md`](docs/directional-anchor-workflow.md) |
+| 23 | → | [`docs/engine-export.md`](docs/engine-export.md) |
+| 24 | → | [`docs/face-parts.md`](docs/face-parts.md) |
+| 25 | → | [`docs/gen.md`](docs/gen.md) |
+| 26 | → | [`docs/interpreter.md`](docs/interpreter.md) |
+| 27 | → | [`docs/logo.md`](docs/logo.md) |
+| 28 | → | [`docs/loop-comparison.md`](docs/loop-comparison.md) |
+| 29 | → | [`docs/loop-repair.md`](docs/loop-repair.md) |
+| 30 | → | [`docs/loop-review.md`](docs/loop-review.md) |
+| 31 | → | [`docs/pixel-draw.md`](docs/pixel-draw.md) |
+| 32 | → | [`docs/pixel-unfake.md`](docs/pixel-unfake.md) |
+| 33 | → | [`docs/prompt-assembly.md`](docs/prompt-assembly.md) |
+| 34 | → | [`docs/README.md`](docs/README.md) |
+| 35 | → | [`docs/recolor.md`](docs/recolor.md) |
+| 36 | → | [`docs/run-contract.md`](docs/run-contract.md) |
+| 37 | → | [`docs/scene.md`](docs/scene.md) |
+| 38 | → | [`docs/sheet-slicing.md`](docs/sheet-slicing.md) |
+| 39 | → | [`docs/user-workflow.md`](docs/user-workflow.md) |
+| 40 | → | [`docs/video-pipeline.md`](docs/video-pipeline.md) |
+| 41 | → | [`docs/video.md`](docs/video.md) |
+| 42 | → | [`README.es.md`](README.es.md) |
+| 43 | → | [`README.fr.md`](README.fr.md) |
+| 44 | → | [`README.ja.md`](README.ja.md) |
+| 45 | → | [`README.ko.md`](README.ko.md) |
+| 46 | → | [`README.md`](README.md) |
+| 47 | → | [`README.zh-Hans.md`](README.zh-Hans.md) |
 
 ---
 

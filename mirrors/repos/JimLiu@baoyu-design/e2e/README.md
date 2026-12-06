@@ -50,8 +50,23 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`, 
 
 `lib/fake-share-server.mjs` is a fake of the share service behind `open-artifacts share` and the Share panel's
 "Anyone with the link" (on `127.0.0.1`, with `approve` for a sign-in, `failNext` to make one request fail, `holdUploads` to keep an upload
-under way, `takeDown` for a share the service removes and `restore` for one it brings back). The daemon's unit tests and `shell-web-share.test.mjs` use it. Nothing calls the real
-service.
+under way, `takeDown` for a share the service removes and `restore` for one it brings back). It serves the copy links too
+(`/a/<id>/copy`, `/a/<id>/copy.json`), each live revision's files from a content origin of its own on `127.0.0.1`, and
+lists the requests made there (`contentRequests`). The daemon's unit tests, `shell-web-share.test.mjs`,
+`share-copy.test.mjs` and `library-import-link.test.mjs` use it. Nothing calls the real service.
+A test can give it a discovery document to serve (`discovery`, as a site that says what it offers) and the
+`capabilities` its `/api/v1/me` sends (`setCapabilities` changes them later: a plan that changed); by default it has
+neither, as the share service today. It keeps where a snapshot's page redirects (`live_url`, set with a `PATCH` when a
+snapshot is turned into a live artifact); `liveUrl: false` makes it a service from before that field (a `PATCH` with it
+is 400 `invalid_request`).
+
+`lib/fake-claude-server.mjs` is a fake of claude.ai's shared artifacts, what `open-artifacts import` reads to copy a
+design canvas shared there (on `127.0.0.1`). `add` serves an artifact: its page (`/artifact/<id>`) names a content
+origin of its own on `127.0.0.1`, whose `/_f/current/` redirects to the live version (or answers `current`'s status:
+403 for one not shared publicly), whose `/_f/<ver>/_files.json` lists Claude's editor files beside the `project/` ones,
+and which serves each file and each upload (`/_blob/<id>`, 404 for one it does not have). It lists every request, and
+whether it carried a token or a cookie (`requests`). `claude-import.test.mjs` and `library-import-link.test.mjs` use
+it. Nothing calls claude.ai.
 
 ## What is covered
 
@@ -355,11 +370,13 @@ service.
 
 **The cloud home page** (`host-home.test.mjs`, Chrome only)
 
-- The owner signs in on the real host and uploads a whiteboard zip through the page's file input: the page uploads it and opens the new artifact. A zip that is no artifact is refused in plain words.
-- The card's menu moves it to the trash; the Trash tab lists it with its type, Restore brings it back, and "Delete forever" asks first (the Node host answers 501: the action then goes, and the artifact stays in the trash).
-- Opening the Trash tab, the Artifacts panel it leaves takes no room while it goes: a MutationObserver measures every tab panel marked `data-ending-style`, and each is 0 px high. Before, the panel stayed in the page above the Trash panel for a frame or two (longer under load), so the Trash panel showed lower and then moved up: a press on "Delete forever" aimed while it was low hit the empty page (the full e2e run's "no confirmation").
-- The Trash tab opened while a move to the trash is still on its way: the page's own requests are held so the list the tab reads before the move answers after the list read once the move is done. The artifact stays listed in the trash, both with the trash not yet loaded on the page and with it loaded, and "Delete forever" on it asks first. Before, the older list answered last and took it out of the view.
-- Search and filters: two more uploads, renamed and one pinned through the page's API. Typing in the search box keeps the card whose title has the words, whatever their case, and says "1 of N"; Escape clears it. The filter menu's "Pinned only" keeps the pinned one and the button counts the filter. A search that leaves nothing says so, and "Clear search and filters" brings every card back with nothing picked.
+- The owner signs in on the real host and uploads a whiteboard zip with **Upload** (the chooser is intercepted and the file goes in through the page's own input): the page uploads it and opens the new artifact. A zip that is no artifact is refused in plain words.
+- The page is the library page (`@openartifactsai/library-page`, as on the daemon's home page), on the whole window: one title ("Open Artifacts", the site having no brand), the **Artifacts** and **Settings** tabs, Upload first among the heading's tools and the account button beside it; no second header and no old tab row. Pictures in light, dark and a window 420 px wide, which the page does not overflow. `/#trash`, where a trashed artifact's page links, opens Settings → Trash and the address becomes `/#settings/trash`.
+- A `.zip` dropped on the library (a `DataTransfer` in `dragenter`, `dragover` and `drop` events) shows the outline while it is over the page, then uploads and opens the new artifact.
+- The card's More menu (shown while the mouse is over the card) has **Move to trash**, which asks first; the notice says where it went and has Undo. Settings → Trash lists it with its type (Upload is not shown over the settings), Restore brings it back with a line that says so, and "Delete forever" asks first (the Node host answers 501: the action then goes, and the artifact stays in the trash).
+- Settings → Trash opened while a move to the trash is still on its way: the page's own requests are held so the list the section reads before the move answers after the list read once the move is done. The artifact stays listed in the trash, both with the trash not yet loaded on the page and with it loaded, and "Delete forever" on it asks first. Before, the older list answered last and took it out of the view.
+- Search and filters: two more uploads, renamed and one pinned through the page's API. The search button opens the box with the keyboard in it; typing keeps the card whose title has the words, whatever their case; Escape clears and closes it. **Pinned** in Sort and filter keeps the pinned one and the button shows a filter is on (`data-active`). A search that leaves nothing says "No artifacts match", and Clear filters and Clear search bring every card back with nothing picked.
+- In Chinese (a browser started with `--lang=zh-CN`, the session's cookies copied over): the tabs say 作品 | 设置, Upload says 上传, and Settings → Trash says 回收站, with pictures.
 
 **`return_to` stays on a cloud host** (`host-return-to.test.mjs`; the HTTP case needs no browser)
 
@@ -407,7 +424,8 @@ service.
 **Making an artifact without an agent** (`home-new.test.mjs`, Chrome only)
 
 - A real daemon, started in the test's own process from source in a temporary home, and no agent session.
-- The home page's **New** lists Docs under "Start right away" and Design under "Make with an agent"; choosing Docs, a title and Create opens the Shell on the doc's editor, not the empty state, and the doc has `doc/doc.json` and no owner.
+- The home page (the library page, at `/`): its **Docs** tile makes an untitled doc and opens the Shell on the doc's editor, not the empty state, and the doc has `doc/doc.json` and no owner; its **Design** tile makes an untitled design, owned by nobody, that opens on the empty state.
+- Its **New** button (+), at the end of the tab row, lists **Folder** and a rule, then the types, the same as the tiles (no **New session**: this page starts none), then a rule and **Import from link…**; **Sheets** from it makes an untitled sheet, owned by nobody, and opens its editor.
 - An empty whiteboard opens on the empty state with its hand-over prompt; **Start blank** opens its editor. An empty design shows no **Start blank**; its hand-over prompt tells the agent to ask the person what it should be when nothing says, and what the person types in **What should it be?** goes before that prompt. The prompt ends telling an agent on another home not to adopt the folder; the command line on a home of its own (its own daemon) adopting the url the prompt names is told the artifact is another home's (`not_found`, "Do not adopt the artifact's folder"), makes nothing there, and leaves the folder's `.artifact.json` and the artifact's owner as they were.
 - A Design System made blank opens on its welcome page; **Start by hand** brings its Colors section into view.
 - A blank doc no session owns: with no session online, its Ask pane offers the take-over prompt; a message sent from it waits in the unowned inbox, and a session that adopts the doc later gets it in that call's result, once.
@@ -423,6 +441,30 @@ service.
 - Once a session owns the artifact, the pane's picker sits beside **Send** and starts on its current session: Send goes to that session; another session online picked, **Hand over** moves the artifact and what is in the box goes to that one only; a new session picked with nothing written starts on a written artifact's take-over prompt and owns it. After each the picker is back on the owner.
 - The Ask pane opens by itself beside an empty design no session owns, without taking the focus; closed by the person (**Hide**) it stays closed after a reload; opened again from the bar it takes the focus and opens by itself again after a reload; `?ask=0` keeps it closed. Beside a written doc (its editor) it does not open by itself.
 - A blank dashboard no session owns opens on its format cards: a real click on Scrollyteller picks it; a CSV picked with **Import a file** is listed under its name, then as stored (CSV). A real click on **Build** sends one request, which waits in the unowned inbox (the format and the file's `/_blob/` url), and the page says **Waiting for an agent** with the format and the file's name and points to **Ask Agent**, where a toast used to say "Request prepared" and go. A session that adopts the dashboard gets the request in that call's result.
+
+**The daemon's home page and its settings** (`home-settings.test.mjs`, Chrome only)
+
+- A real daemon, started in the test's own process from source in a temporary home, with two artifacts made as two apps' agents make them (two harnesses).
+- `/` (and `/index.html`) is the library page, listing both, under its title and two tabs: Artifacts (on screen, the library's tools at the tabs' end) and Settings; there is no gear. The Settings tab opens Settings on the first section (Sharing), the title and tabs staying and the library's tools gone, and the address becomes `/#settings/sharing` in a new history entry; another section takes that entry's place (`#settings/types`).
+- `/#models` opens on Settings → Models, the address then `/#settings/models`; `/#settings/types` opens on Types. Opened that way, the Artifacts tab shows the library in the same entry (the address `/`, the history no longer).
+- From the library: the Artifacts tab returns there and drops the hash; the browser's Back (the tab's history, from another section) returns there too, and Forward opens the section again.
+- Settings → Access: new limits and **Save limits** write `limits` into `models.json` (`perArtifactPerHour`, `maxOutputTokens`), and a reload shows them.
+- Settings → Types: a built-in type's switch turns it off (`settings.json`'s `disabledTypes`) and on again.
+- The old home page's address: `/_open-artifacts/home/?from=bookmark#settings/types` lands on `/?from=bookmark#settings/types` (the daemon's redirect keeps the query, the browser the fragment) and shows Types; `/_open-artifacts/home/index.html` lands on `/`.
+- An app that frames `/` with harness-kit's `embedLibrary` (bundled from source with esbuild, in a page on another origin; `harness`, `onOpenSession`, `onOpenArtifact`, `onReady`): `onReady` runs once (`home_ready`), the page lists only the artifact of the app's harness (its hello's `library`), and a click on that card calls `onOpenSession` with the owner session and the harness, then `onOpenArtifact` with the artifact.
+
+**Settings → Sharing on the home page** (`home-sharing.test.mjs`, Chrome only)
+
+- A real daemon, started in the test's own process from source in a temporary home, whose official site is a fake share service (`OPEN_ARTIFACTS_OFFICIAL_SITE_URL`; its discovery document offers read-only snapshots, with comments and edits to come), a second fake share service (Team Share), and a fake Link host (a live site).
+- `/#settings/sharing` is the first section; it lists this network (no switch, no menu) and the official site (the default, signed out), each with what it offers in words (`Read-only snapshots · Coming soon: comment, edit`), the official site's **Manage my shares** link, and below the list the default site, automatic sharing (off and disabled: the default site takes snapshots only) and sharing to the web.
+- **Add a site**: the fake's address, then its name, what it offers, its terms and privacy links and the upload sentence from its discovery document; a name of the person's own; the code to approve, the same one the fake holds; a change in the library while it waits (the list read again, the sign-in still under way); once the fake approves it the dialog closes and the site is listed third, signed in, and kept in `settings.json` (`sharing.sites.team.url`); "team was added." stays, with no error and no second wait on the finished sign-in.
+- The official site's **Sign in** shows the code in its row and, approved at the fake, the account; **Sign out** and **Sign in** from the `…` menu do the same.
+- **Make default** in the menu, and the Default site select (the sites one can share to), move the Default mark and write `sharing.defaultSite`.
+- An artifact shared only on the official site (`shares.start`): the library's Sharing filter offers **On Open Artifacts** with its count; **Shared** lists that artifact only, and the list view's mark says `Shared on Open Artifacts`.
+- Turning the official site off while it is the default and has a share asks first: the next default (Team Share) and **Only hide it** leave the share at the site; on again with nothing asked; off again with **Also stop this share** stops the share at the site and the count goes to nothing.
+- With a live site added (the fake Link host), automatic sharing stays disabled for the snapshot-only default (Team Share, with the reason) and can be turned on once the live site is the default (`sharing.autoShare`); **Allow sharing to the web** off shows the note and writes `sharing.enabled: false`, then on again.
+- Automatic sharing on again, **Remove** on the live default site: the dialog says removing it turns automatic sharing off; removed, the page says it is off (`sites.remove` answers `autoShareOff`), and `sharing.autoShare` is no longer `auto`.
+- Screenshots of each step go to the folder `OA_E2E_SHOTS` names, when it is set.
 
 **The MCP App view in a host on a public address** (`mcp-app.test.mjs`, Chrome only)
 
@@ -511,7 +553,7 @@ service.
 - (f) A linked worktree is the same project: both make their artifacts in the same folder under the Open Artifacts folder, a new session in the worktree lists both, and a session in another checkout lists none.
 - (g) Two checkouts with the same folder name get two folders (`app`, `app-<4 hex digits>`), each stable for its project, and neither session lists the other's artifacts.
 - (h) `open-artifacts doctor --json --harness claude-code` in a checkout: `artifacts-location` says the workspace and that it is the app's default; after `config set artifactsLocation home --local` it is a warning that names `claude --add-dir <the Open Artifacts folder>`, which goes away once `~/.claude/settings.json` lists the folder under `permissions.additionalDirectories`; `--harness pi` needs nothing. A project file with `trustedProjects` makes `project-settings` a warning naming the key, and nothing fails.
-- (i) In Chrome (skipped without it or without the built home page), the daemon's home page: every card of a session's artifact names its project by the folder's name; the row of projects above the list tells two projects of one name apart by the folder each is in and says how many artifacts each has; picking one shows that project's artifacts only (kept in the Open Artifacts folder, outside the checkout), and **All** brings the rest back.
+- (i) In Chrome (skipped without it or without the built home page), the daemon's home page (the library page): every card of a session's artifact names its project by the folder's name; **Sort and filter** → **Project** tells two projects of one name apart by the folder each is in and says how many artifacts each has, none picked; picking one shows that project's artifacts only (kept in the Open Artifacts folder, outside the checkout), and picking it again brings the rest back.
 
 **Names from before 0.23** (`legacy-home.test.mjs`, no browser)
 
@@ -558,19 +600,147 @@ service.
 - From a browser whose user agent names another system, the same row is the browser's own download, and nothing lands in the computer's folder.
 - A second daemon started with `OPEN_ARTIFACTS_DOWNLOADS=browser`: the browser downloads on the daemon's own system too.
 
-**Sharing to the web from the Share panel** (`shell-web-share.test.mjs`, Chrome only)
+**Sharing from the Share panel's site cards** (`shell-web-share.test.mjs`, Chrome only)
 
-- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its `share.endpoint` the fake share service (`lib/fake-share-server.mjs`) and its automatic updates a moment after an edit (`OPEN_ARTIFACTS_SHARE_AUTO_MS`); a host connects with `createHarness` and makes two decks, one with a file over the fake's per-file limit.
-- `webshare.start` with the agent header is refused (`not_granted`), and nothing reaches the service.
-- Signing in from the panel: the device code shows, the test approves it at the fake, and the panel shows who is signed in. No token is in the page.
-- The confirmation shows the daemon's facts (the file count, the terms and privacy links, the allow-copy box). Sharing with the box unticked: while the upload is held at the fake, the panel says how many bytes of the whole have gone ("Sending 1.2 KB of 9.8 KB…", not files); then the link shows, the fake holds exactly the files the facts counted (no history, no agent files) with copies off, and the link answers 200.
-- An edit: the panel says the share is behind; Update now sends the changed slide alone.
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its official site the fake share service (`lib/fake-share-server.mjs`, through `OPEN_ARTIFACTS_OFFICIAL_SITE_URL`; its discovery document names commenting as `upcoming`, and its `GET /api/v1/me` names editing as an `upgrade` with a plans page), a second fake as a site to add, and automatic updates a moment after an edit (`OPEN_ARTIFACTS_SHARE_AUTO_MS`); a host connects with `createHarness` and makes three decks, one with a file over the fake's per-file limit.
+- `webshare.start` and `shares.start` with the agent header are refused (`not_granted`), and nothing reaches the service.
+- The cards: this network first, then the official site marked Default; with nothing shared both are open, and the official card offers Sign in.
+- This network from the first card: general access "Anyone on your network" (real mouse), the viewer link has its address, the Share button counts one place and its tooltip names it, the plain-HTTP note shows; Stop sharing, confirmed, takes it back and the count goes.
+- Signing in on the official card: the device code shows, the test approves it at the fake, and the card shows who is signed in and the site's page of every share. No token is in the page. Before it is shared the card is calm: one sentence, Share…, and one locked line ("Edit: paid feature · Upgrade · Comment: coming soon", Upgrade to the plans page), no access block and no link rows; once shared, its links: viewer available, commenter "Coming soon", editor "Paid feature" with Upgrade.
+- Share…: the confirmation shows the daemon's facts (the file count, the terms and privacy links, the allow-copy box). Sharing with the box unticked: while the upload is held at the fake, the card says how many bytes of the whole have gone ("Sending 1.2 KB of 9.8 KB…", not files); then the link shows, the fake holds exactly the files the facts counted (no history, no agent files) with copies off, the link answers 200, and the Share button counts it.
+- An edit: the card says the share is behind; Update now sends the changed slide alone.
 - Both kinds of upload written into the folder (a bare `_blobs/<id>` with its record `<id>.json`, and `_blobs/<id>.mp4`): after Update now the fake holds each at `_blob/<id>` with its folder path as `source` and its media type (`image/png`, `video/mp4`), and the record at its own path. The fake refuses a manifest whose `_blob/<id>` has no `content_type`.
-- The automatic-update switch: a later edit reaches the fake by itself. The allow-copy switch changes the share at the fake.
+- Update automatically: a later edit reaches the fake by itself. Allow copies changes the share at the fake.
 - Delete from the title menu (real mouse): the confirmation says, in a paragraph of its own, that the link stays live; cancelled.
-- Stop, confirmed in the panel: the link answers 404, and the Share button's mark goes.
+- Stop sharing, confirmed: the link answers 404, and the Share button's count goes.
 - The deck with the large file: the confirmation says it is too large, with no Share button, and nothing is shared.
-- `open-artifacts config set share.enabled false`: an artifact that is not shared shows no offer; the shared one keeps its link and Stop (no switches), and Stop still takes the link down.
+- Add a site…: the second fake's address, Check: its name, what it offers, the sentence that artifacts go to its host and are kept by whoever runs it, and its terms; Add and sign in, the code approved at that fake: its card comes third.
+- A deck shared on the added site, then the site turned off through `sites.settings`: its card goes, a "Still shared on Team Share" line stays (Copy link, Stop sharing) and the Share button still counts it; Stop sharing on the line takes the link down.
+- `open-artifacts config set share.enabled false`: an artifact that is not shared has no Share… and no Sign in; the shared one keeps its link and Stop (no switches), and Stop still takes the link down.
+- With `OA_E2E_SHOTS=<folder>`, screenshots of the panel at each step go there.
+
+**The Share panel and a site with both ways of sharing** (`shell-share-live.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` on a free port. Its official site is the fake share service, whose discovery document names the fake Link host of the daemon's unit tests (`packages/daemon/test/fake-host.ts`, on another origin, with `share` and `pages` on and `guests: false`) as its live API; a second fake service is added as `team` and signed in through the API.
+- Three sites, nothing shared: the default site's card is open; this network (a page cannot be shared on it) is one row that says why ("Can’t be shared on the network yet: Page stays on this computer"), with no Share; the third is one row with Share; a card opened by the person stays open across the panel's polls.
+- Every page of this suite opens menus with the mouse; one opened while the Shell's tab is behind the sign-in page (`scope_missing`) used to open nothing (see `shell-share-menus.test.mjs`).
+- The two-way card: "The version I update" and "Live", a line each. Signed in for snapshots from the card; picking Live says signing in for live is a second approval at the live origin, whose address the code box names; approved at the Link host, the account row names both people. The home page's Settings → Sharing then shows one account line per way ("The version I update: signed in as Pat", "Live: signed in as Kim").
+- Sharing live: the confirmation says only people signed in can open it with the link; general access "Anyone signed in with the link" (picked from the menu) reaches the host, and the links say people must sign in.
+- `scope_missing` (the host takes the `share` scope away while the access menu is open): "Sign in again to manage access from here", nothing changed on the site; its button signs in again (approved at the host) and access changes from here again.
+- A snapshot turned live: the confirmation's three lines from `ShareFacts.convert` (the original, the earlier link leading to the live artifact, signing in); then one live card with "The earlier link leads here" and the snapshot's address, which the fake service redirects. Back: the confirmation's three lines; then a snapshot again at the same link, nothing left on the host.
+- The service refuses `live_url` once: the live share stands, said under the card as "Done, with one thing left:" in the page's own words for the warning's code (`warningDetails`), not as an error. With the host offline, turning back stops before anything changed and says where, from the refusal's `current` ("It stopped at reading the latest from the site: …"); once it answers, it goes through.
+- `upgrade_required` (the host's plan for the account changes while the confirmation is open): "Sharing live on Open Artifacts needs another plan." with Upgrade to the site's page; nothing is published, and Live is greyed with Upgrade.
+- The plan ended on a live share: the card says the site keeps it read-only, with the daemon's words, Upgrade and "Turn back into a snapshot", whose confirmation says it is shared at a new link; confirmed, it is a snapshot and gone from the host.
+- In Chinese (`--lang=zh-CN`): 我更新的版本 / 实时, and the conversion's 改为实时？.
+- With `OA_E2E_SHOTS=<folder>`, pictures of the panel at each step go there.
+
+**The Share panel's menus, and people by email only** (`shell-share-menus.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary home, the built-in site off; the fake Link host (`share`, `pages`) added as `lab`, whose live sharing takes people by email address only (`capabilities.live.people: ['email']`). A page shared live there with `ann@example.com`, and a whole domain added to it at the host (a kind the site no longer shares with).
+- The general access menu, a member's role menu and the role of the people added: each opened with the mouse 20 times (pressed and let go at once, after 8, 16, 40 and 120 ms, and as `page.click` sends it; at the middle, the edges and the corners), open and still open 350 ms later, closed with Escape. Then the access menu once more with the Shell's tab behind another one (a tab that draws no frames): the press opens it. Before the fix that press opened nothing: the menu library opens on the press inside an animation frame, which a hidden tab never runs.
+- The people field: placeholder "Email address", "This site shares with people by email address only." under it; `@example.com` refused in the panel with nothing asked of the host; `bob@example.com` added, and the host has him.
+- In Chinese: 邮箱地址, the line under it and the refusal, and the domain member's line.
+- The domain member: greyed, "No longer has access: this site does not share with whole domains now", no role menu, only Remove; Remove (asked) takes them off at the host.
+- With `OA_E2E_SHOTS=<folder>`, pictures of the panel go there.
+
+**The Share panel of an artifact in shared library folders** (`shell-share-folders.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary home whose official site is the fake share service with folders (`lib/fake-share-server.mjs`, `folders: true`; its discovery says `snapshot.folders`), signed in as the command line does. "Harbour guide" holds the Lighthouse and the folder "Coast walk", which holds the Tide chart; both folders are shared as snapshots. The Tide chart was shared on its own first (the service has it as `link`); the Lighthouse went up with its folder (`folder`).
+- The Tide chart's card: "In the folder “Coast walk” and 1 more" (the nearest folder first), a link to `/#folder/<id>` that opens the library on that folder, and the switch "Its own link", on.
+- Stop sharing asks "Stop everywhere" or "Keep it in its folders"; kept, the service has it as `folder`, the card is still shared and the switch is off ("Reached only through its folders."); the switch on gives it its own link again (`link`).
+- The Lighthouse: "In the folder “Harbour guide”", its address inside the folder, the switch off; Stop has one choice, Stop everywhere, and says it leaves its folders too; Cancel changes nothing.
+- In Chinese: 在文件夹「Coast walk」里（还有 1 个） and 独立链接.
+- With `OA_E2E_SHOTS=<folder>`, `panel-folder-line.png`, `panel-stop-question.png` and `panel-folder-line-zh.png` go there.
+
+**Sharing library folders from the library page** (`home-folder-sharing.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary home whose official site takes folders both ways: as snapshots on the fake share service (`lib/fake-share-server.mjs`, `folders: true`) and live on a fake Link host (`packages/daemon/test/fake-host.ts`, `folders` and `pages` on) named by the discovery document's `live.api`. Signed in for each way as the command line does. "Harbour guide" holds the Lighthouse and the folder "Coast walk" (the Tide chart); "Night ferries" holds the Lantern list and the folder "Stars"; two artifacts are made in a second workspace, the project "garden".
+- **Share** on the folder's page opens its sharing: the site's card, not shared; **Share** asks first. The confirmation offers Live and Snapshots, says the subfolder goes with it, and (snapshots picked) shares; while the service holds the uploads the card shows the upload as the daemon's `folders/progress` events say; then the card is shared, its link `<service>/f/<id>`, which the service serves; the service has the folder, its subfolder and both artifacts. The folder's card on the library has the Shared mark.
+- Moving an artifact into the shared folder asks with Cancel, **Move only** and **Move and share**: Move and share files it and sends it; Move only files it and leaves it out (`unsent: 1`), and the folder's page says "One artifact here is not shared on Open Artifacts yet." with **Send now**, which sends it.
+- **Do not share with the folder** in an artifact's menu: the card has the Not shared mark and the share's `excluded` has it; its menu then puts it back, and so does the sharing dialog's list of what is left out.
+- **Edit description…** in the folder's menu and **Set as folder home page** in an artifact's: the description is under the name, the artifact has the Home page mark; the card says the shared copy is behind, and **Send now** sends both (the service's folder has the description and the home page's share).
+- **Delete** of the shared folder says it is shared and opens its sharing instead.
+- The filter menu with one project chosen offers **File this project’s artifacts in a folder**: the folder "garden" takes the project's two artifacts, follows it (`follow: suggest`) and its menu has the follow choice; an artifact made in the project later is suggested on its page, and **Add** files it.
+- Live: the confirmation's Live says who can open it; the card is shared live; the Link host has the folder with its subfolder, and the daemon's share has the artifact.
+- In Chinese, the sharing dialog of the shared folder (分享“Harbour guide”, 停止分享).
+- **Stop sharing** (asked first), both ways: the card is not shared again, the service's folder is revoked and the Link host's is no longer the computer's.
+- `OA_E2E_SHOTS=<folder>` saves `folder-confirm.png`, `folder-sharing-progress.png`, `folder-sharing.png`, `folder-card-shared.png`, `folder-move-dialog.png`, `folder-strip-unsent.png`, `folder-home-page.png`, `folder-strip-suggested.png`, `folder-confirm-live.png` and `folder-sharing-zh.png`.
+
+**The cloud host's Share panel with people by email only** (`host-share-people.test.mjs`, Chrome only)
+
+- The real Node host with `OA_SHARE_PEOPLE=email` and one imported doc; the owner signs in with the printed address. The Shell's boot says `cloud.people: ['email']`.
+- The Share panel's field says it takes email addresses only; `@example.com` is refused with no request but GETs sent; `bob@example.com` is added.
+- A library folder made through the Library API: `folder.share` answers `people: ['email']`; on the folder's page (`/f/<id>`) its Share dialog's field says the same, refuses `@example.com` with no request but GETs, and adds `cat@example.com`.
+- With `OA_E2E_SHOTS=<folder>`, a screenshot goes there.
+
+**Making a copy from a copy link** (`share-copy.test.mjs`; the last case in Chrome)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its `share.endpoint` the fake share service; a host connects with `createHarness` (an app that shows pages itself) and makes a deck with a picture whose name has a space and an upload in `_blobs/`. The person shares it (`open-artifacts account login`, `open-artifacts share <id> --yes`), so the copy is made from what the daemon uploaded.
+- The sites see it too: `open-artifacts site list --json` has `local` and `official` first, then the fake's address as a site of its own (from the older `share.endpoint`), the default one, signed in for snapshots, one artifact shared there; `share <id> --status --site <it>` shows the snapshot and its link; `artifacts?sharing=shared` lists the deck with that one share in `shares`.
+- `open-artifacts import <copy link>`: a new artifact with every file of the share, byte for byte (the upload back at `_blobs/<id>.png`), a marker with a new id and nothing else. Every file was asked for with `sec-fetch-dest: empty`, with no token and no cookie, and the daemon log has the audit line naming the link. Its page answers.
+- `open-artifacts import <share page link>/ --folder <dir>`: the copy is made in that folder; a second time the folder exists and the command fails.
+- `Artifact {action: "import", source}` over `/mcp` in the host's session: the result has `open: "now"`, the host is asked to show the copy at its `view_url`, and the session lists it.
+- In Chrome, the copy's page shows its slide.
+- Copies turned off (`share <id> --no-copy`): `copy_not_allowed` with a fix, no file read and nothing written. Sharing stopped (`share <id> --stop`): the command says nothing is shared at the link and exits 1.
+
+**Importing from a link on the home page** (`library-import-link.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its `share.endpoint` the fake share service, beside the fake claude.ai (`lib/fake-claude-server.mjs`); a host connects with `createHarness` and makes a page, and the person shares it (`open-artifacts account login`, `open-artifacts share <id> --yes`). No agent makes the copies: the person does, on the daemon's `/`.
+- **Import from link…** is the last item of the heading's **New** menu (+), after a rule (**Folder** comes first, then a rule, then the types), and the heading has no button of its own for it. It opens a dialog whose input has the keyboard. **Make a copy** is off with no link; `hello` shows the hint ("This is not the link of an artifact shared to the web, or of a design canvas on claude.ai.") and keeps it off; the copy link turns it on, and Enter makes the copy: a new artifact with the page's file, byte for byte, and a marker with a new id, which opens in the page's place (`/a/<id>`). The daemon log has the audit line naming the link.
+- Copies turned off (`share <id> --no-copy`): the dialog says "Its owner does not allow copies of it." as an alert, the input has the keyboard again with the link in it, no file is read, nothing is added and the page stays on `/`. Escape closes the dialog, and the keyboard is back on the **New** button.
+- A paste on the page with nothing focused: other text does nothing; the share page link (with spaces around it) opens the dialog with the link in it, Make a copy on. A click on the scrim closes it. The copy link dropped as `text/uri-list` (past a `#` comment line) opens it too, the page taking the drag and the drop; Cancel closes it.
+- With the built Design type (skipped without it), a canvas on claude.ai whose artboard names an upload the fake does not have: its link (with the `#page-…` fragment) turns Make a copy on with no hint, and the copy is made, but the dialog stays: a `role=status` paragraph says "Made a copy of “Spring Menu Poster”, but not everything came over:" and the daemon's note naming `/_blob/gone_1`, the input is off with the link in it, Open has the keyboard in Make a copy's place and Close in Cancel's, and the page is still on `/`. The import's answer (`copied_from` the page without its fragment, the note), the list (one new design, owned by nobody, in the person's Open Artifacts folder, with `project/canvas.json`; its card on the page) and the daemon log's audit line say what was copied. Enter on Open opens the copy (`/a/<id>`).
+- A slide deck on claude.ai: the dialog says "Only design canvases can be copied from claude.ai, and this is another kind of artifact. A Claude doc comes over another way: on claude.ai, export its tabs as Word or Markdown from its Export menu, then import the files into a doc here." as an alert and gives the input back; a canvas whose content origin answers 403: "Nothing is shared publicly at this claude.ai link: its owner shares it only with people they chose, it is gone, or the link is wrong." Nothing is added to the list or to the Open Artifacts folder.
+- A claude.ai link pasted on the page opens the dialog with it, Make a copy on; Escape closes it and nothing was read from the fake claude.ai.
+
+**Library folders on the home page, and on a site's library** (`library-folders.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port; a host connects with `createHarness` and makes three pages. The person files them with the mouse and keyboard on the daemon's `/`, and every step is read back from the daemon (`folders`, `artifact`).
+- **Folder**, the first item of the **New** menu (+), opens a dialog whose input has the keyboard; Enter makes the folder, and its card is on the home page. The card opens the folder's page (`#folder/<id>`, the name as the heading, "empty" said); there **New folder** comes after the types (before Import from link) and makes a folder inside it.
+- An artifact's **Move to** submenu lists No folder (ticked) and the folders as a tree; one moves it: off the home page, onto the folder's, and said in a `role=status` line. A folder's **Move to…** dialog has the folder itself, a folder inside it and the top level off (a click on one says why, as an alert); another folder takes it.
+- Chrome's own drag and drop (`page.dragDrop`): an artifact dropped on the heading stays where it was, and the link import dialog does not open; dragged onto a folder's card, the card shows it takes the drop (`data-drop=over`, the dragged card faded, no card's hover buttons showing) and the artifact is filed there. On a folder's page, an artifact dragged onto **Artifacts** in the path leaves the folder.
+- **Rename** from the path's menu changes the heading and the daemon's name; **Pin** from the card's menu pins it and the card shows it. A search is flat: folders and artifacts from inside folders, each saying the folder it is in.
+- `#folder/<id>` opened directly shows that folder with its path (`Artifacts / … / name`); a folder card, then Back, returns to it; Artifacts in the path is the home page, and Back the folder again. **Delete** of a folder that holds things says where they go and moves its folder and artifact up to its parent; the page shows the parent.
+- A folder's card and the artifact's card beside it are as tall as each other, in the light theme and the dark.
+- `OA_E2E_SHOTS=<folder>` saves the home page, a folder's page, the Move to submenu, a drag and the dark theme.
+- **As a site's library hands it to a person** (no daemon): `fixtures/library-site/main.tsx`, bundled with esbuild and served on a free port, mounts the real page and store over routes kept in memory and shaped as a site answers (roles, folders shared with the person, a shared folder that answers a move with `move_preview_required` until it carries the preview's digest, a host with `shareFolder` and `folderLink`); `window.site` keeps what the page asked.
+  - A viewer's artifact has Pin, Copy link and Share… only (the owner's has Rename, Move to and Delete too); a viewer's and an editor's folder have Pin, Share… and Copy link only (the owner's: Rename, Edit description…, Move to…, Delete too). Neither the viewer's artifact nor folder can be dragged; the person's own artifact dragged onto the viewer's folder makes it `data-drop=shut` and asks nothing.
+  - Someone else's folders say "Shared with you" on the home page; the person's shared folder has the Shared icon, the private one "Only you" for a screen reader. Move to lists Mine (Only you), Team (Shared), a rule, the "Shared with you" heading, then each shared folder with "By {name}", the viewer's one off.
+  - Move to into the shared folder: "Change who can open My notes?" with what it gains, Cancel focused; Cancel moves nothing (one move asked, no `confirm`). A drag onto it asks again; **Move artifact** sends the move with the digest and the artifact is on the folder's page.
+  - **Share…** in a folder's menu and **Share** on its page call the host; its page has "Only you" or "Shared" beside the title. The viewer's folder's page has no New button and an empty page that says only that it is empty.
+  - `OA_E2E_SHOTS=<folder>` also saves `shared-home.png`, `shared-move-to.png` and `shared-confirm.png`.
+
+**Library folders on a site's home page** (`site-folders.test.mjs`, Chrome only)
+
+- The real Node host from source behind the test sign-in proxy (`lib/proxy.mjs`, the `header-auth` example), a temporary data folder and free ports. Three people, each in a Chrome of their own: Ann (the owner of everything), Bob (a folder is shared with him) and Cat (she only gets a link), and a fourth Chrome signed in to nothing. Ann's three whiteboards are uploaded through the import route. Every step is read back from the site's Library API as the person concerned.
+- Ann's home page: the library page's **New** menu holds **New folder** only (a site makes no artifact there; Upload does); Enter in its dialog makes the folder, and its card is on the home page. An artifact's **Move to** files it there. The folder's menu says **Delete** (what is in it moves up), an artifact's **Move to trash**. The folder's card opens its page at `/f/<id>`; Back goes to `/`, Forward to `/f/<id>` again, and the address loaded afresh opens on the folder.
+- On the folder's page, **Share** opens the folder's Share dialog (the Shell's Share panel parts): Ann adds Bob as a viewer, the site has him, the dialog lists him, Escape closes it. Bob's home page shows the folder as "Shared with you"; on its page his artifact's menu has Copy link but no Rename, Move to or Move to trash, his Share dialog only says who has access, and the artifact opens in its Shell (200, role viewer).
+- Moving another artifact into the shared folder asks first ("Change who can open …?"); Cancel moves nothing and Bob does not get it; confirming files it and Bob lists it. Moving it out asks again; then the site answers Bob 403 at its address and his browser shows "No access". The site's first answer to such a move is a 409 with its preview, which the page sends again confirmed.
+- In the dialog, general access set to **Anyone with the link** shows the role links (the viewer link turned on if it was off). Cat opens the viewer link (`/s/<token>`) and lands on `/f/<id>` with the folder's artifact (through the page that asks first when the browser's visit is not a plain one). Ann turns that link off in its menu; the site then answers Cat 403 at `/f/<id>` and at the artifact, and her list has it no more.
+- A folder made inside the shared one (New folder on the folder's page): its Share dialog lists Bob under "From folders above", through the folder above by name, read only.
+- The Chrome signed in to nothing at `/f/<id>` goes to `/auth/sign-in` with `return_to=/f/<id>`.
+- Ann gives the folder a description from its menu (**Edit description…**) and makes an artifact its home page from the artifact's menu (**Set as folder home page**): the description is under the folder's name, the artifact has the Home page mark, and the site keeps both (`folders`). Her menus have no entry about sharing from a computer (no left-out entry), and the page has no strips. Bob, a viewer, at `/f/<id>?list` (with a home page, `/f/<id>` opens it to read) sees the description and the mark, and has neither entry in the artifact's menu nor Edit description in the folder's.
+- `OA_E2E_SHOTS=<folder>` saves `site-home-folders.png`, `site-folder-page.png`, `site-share-owner.png`, `site-member-home.png`, `site-move-confirm.png`, `site-share-inherited.png` and `site-folder-home-page.png`.
+
+**A library folder's own pages on a site** (`site-folder-pages.test.mjs`, Chrome only)
+
+- The real Node host from source behind the test sign-in proxy (`lib/proxy.mjs`, the `header-auth` example), twice: a site that lets guests in and one with `OA_GUESTS=false`. Ann's four whiteboards come through the import route; through the Library API she makes "Team" (with a description) holding Alpha and Beta, "Drafts" inside it holding Gamma, leaves Delta outside, and turns on the folder's viewer link.
+- The reading view, `/f/<id>/<artifact>` (Chrome 1280 wide): the served page's title is "Folder" with no Open Graph tags; the rail has the folder's name (a link to `/f/<id>`), its description, All contents (`/f/<id>?list`), the way to Ann's library, and the tree: Drafts first, then the artifacts by title, the one shown marked and Drafts closed. The Shell starts beside the rail, not under it. Opening Drafts and clicking Gamma goes to it with Drafts open on the way; Alpha back again. Delta (not in the folder) goes back to `/f/<id>`, which for Ann is the library page in the folder, as `?list` is.
+- In a window 420 wide: no rail; a bar with the folder's name and "2 / 3"; it opens the drawer (a popover) with the artifact shown marked; its close button closes it; Next goes to Beta ("3 / 3"), and Next is off there.
+- A Chrome signed in to nothing opens the folder's link, gives the name "Kim" and lands on `/f/<id>`: the listing the site writes (the name, the description, every artifact of the tree as a link, no way to a library); an artifact in it opens in the reading view. The site lists Kim as a viewer guest.
+- Ann's Share dialog for the folder (also in Chinese): Kim under "People who joined", the role as words with no role menu, general access "Anyone with the link"; Remove asks first, the site and the dialog drop Kim, the dialog stays open, and Kim's next visit to `/f/<id>` goes to sign in.
+- A home page set with the site's `folders.update` (as its library page sends it): `/f/<id>` opens it in the reading view, first at the top level of the rail; `/f/<id>?list` is still the library page.
+- On the site with `OA_GUESTS=false`: the folder's dialog says "Anyone signed in with the link" (its share view says `signIn: true`); the folder's link answers someone not signed in with a redirect to sign in that comes back to the link, in the browser too.
+- `OA_E2E_SHOTS=<folder>` saves `site-reading-wide.png`, `site-reading-narrow-drawer.png`, `site-guest-listing.png`, `site-folder-dialog-guest.png`, `site-folder-dialog-guest-zh.png` and `site-folder-dialog-signed-in-only.png`.
+
+**Copying a design canvas shared on claude.ai** (`claude-import.test.mjs`; the third case in Chrome)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, with the built Design type and an Open Artifacts folder of its own (`OPEN_ARTIFACTS_HOME_WORKSPACE`); a host connects with `createHarness` (an app that shows pages itself). The fake claude.ai (`lib/fake-claude-server.mjs`) serves a canvas with Claude's editor files beside its `project/`: two artboards (one in `flows/`), an image note, and three uploads named in its files, one under claude.ai's id (`upl_Photo-1`), one under an id of 32 hex digits, and one the content origin no longer has.
+- `open-artifacts import <link with a #page-… fragment>`: a design artifact named from the canvas's title, with `copied_from` the page without its fragment, five files and one note naming the missing upload. Its folder holds the three `project/` files, `_blobs/<id>.svg` under its own id and `_blobs/<sha256's first 32>.png` for the other, byte for byte, and a marker; no `artifact-type/`, `SKILL.md` or `index.html`. The renamed upload's references (in the artboard and in `canvas.json`'s note) point at its new id; the others are kept. The page was read once, then `/_f/current/`, `_files.json`, the `project/` files and the uploads, all GETs with no token and no cookie, and nothing of Claude's editor. The daemon log has the audit line, and the copy's page answers.
+- `Artifact {action: "import", source}` over `/mcp` in the host's session: a design (`type_url` `open-artifacts://type/design`) in a folder of its own, with `open: "now"`, the note in `notes`, the host asked to show it at its `view_url`, and the session listing it. An artifact whose content origin answers 403 at `/_f/current/` (not shared publicly): `not_found` with a fix, nothing read past `/_f/current/`, and no folder written.
+- In Chrome, the copy's page in the Shell: the design editor shows both artboards with the titles `canvas.json` gives them, each drawn in its frame from the copy's files; the upload renamed loads at its new `/_blob/<id>` (48 px wide), the other at its own (24 px), and the missing one does not; nothing is asked for under claude.ai's id or from the fake, and the page has no other problem.
+- A slide deck on claude.ai (`project/deck.json`, no `canvas.json`): `unsupported` from the tool ("a slide deck on claude.ai, not a design canvas", with a fix), only the page, `/_f/current/` and `_files.json` read; the command line says the same and exits 1; nothing is written.
+- A Claude doc (the share holds only the Claude Docs viewer: `SKILL.md` named `pages`, `index.html`, `artifact-type/`): `unsupported` from the tool ("is a Claude doc: its text stays in Claude Docs"), its fix saying to export each tab from the Export menu as Word (.docx) or Markdown (.md) and import each file into a doc; only the page, `/_f/current/`, `_files.json` and `SKILL.md` read; the command line says the same and exits 1; nothing is written.
 
 **Saving while a person edits** (`shell-save.test.mjs`, Chrome only)
 
@@ -669,7 +839,9 @@ suite becomes a source and the first dialog has none.
   page artifacts made the way an agent makes one from `fixtures/page-sample-usage/index.html` (Caption, Caption a
   picture, Permission state, Ask permission, Manage; each call recorded in `window.runs`, each permissions answer in
   `window.perms`). One OpenAI-compatible source is saved with `models.set` from the home page before the cases run.
-- "Always allow" switched on in Settings → Models: a new artifact's first call opens no dialog, and the notice under
+- The home page at `/#models` (where the AI models panel's link goes) opens on Settings → Models, the address then
+  `#settings/models`; "Always allow" is in Settings → Access, reached from the list of sections (`#settings/access`).
+- "Always allow" switched on in Settings → Access: a new artifact's first call opens no dialog, and the notice under
   the bar ("This page started using an AI model…") and the AI mark, naming the source, show; the notice takes no focus.
   "Not this page" on the notice confirms in place, the next call is `not_granted` without a question, `grants.list`
   says `denied`, and the AI models panel says not allowed and offers to ask again. Two refused calls in one minute are
@@ -719,7 +891,7 @@ suite becomes a source and the first dialog has none.
 - Choosing its model and effort: on the home page's Settings → Models, the person presses Change on "Fake Safe CLI",
   opens the default model's picker (the count says its 3 models), types "large think" and presses Enter (the closest
   match, `fake-large-thinking`, not the words typed), types `fake-next` for the quick model (no match: "Use
-  “fake-next”"), picks Extra high, and saves. The row says `Model fake-large-thinking · Effort Extra high`,
+  “fake-next”"), picks Extra high in the effort list (a native select), and saves. The row says `Model fake-large-thinking · Effort Extra high`,
   `models.json` has the `harness` choice, and a new Page artifact's call runs the command line with `--model
   fake-large-thinking --effort xhigh`; its helper ends with it again.
 - Choosing them in the consent dialog: the Page tier is taken back and a new Page artifact asks. Under the sources, the
@@ -805,9 +977,9 @@ suite becomes a source and the first dialog has none.
 - A reload keeps the permission and the key: another call opens no dialog, and the AI models panel's Today goes from 1 to 2.
 - Sheets on the same site: Suggest tools runs through the same key (the dialog has the saved source picked; the fake names Bold, the menu offers it; the request came from the browser).
 - The owner's dialog offers the wider tiers ("More ways to allow"); the page made public, a second browser (anonymous) has no key: its dialog lists no source and offers "this page" only, as on any artifact the viewer does not own. The owner signs out from the home page: `oa.models.v1:<account>` is gone; the permissions and usage stay.
-- `OA_SAMPLE_ENDPOINTS=https://api.example.com` (a second host): the home page has a Models tab with no agent apps; saving the fake's endpoint is refused, naming the allowed one, and the app's `connect-src` is the list.
+- `OA_SAMPLE_ENDPOINTS=https://api.example.com` (a second host): `/#models` opens the home page's Settings → Models (the address then `/#settings/models`), which says the keys stay in this browser, lists no agent apps, and offers **This tab only** in its form; saving the fake's endpoint is refused, naming the allowed one, and the app's `connect-src` is the list.
 - A page declaring `mcp` (the `notes` connector) on the same site: `use("mcp")` gives the whole namespace, and `callTool`, `server("notes").list_notes()`, `listTools`, `describeTool` and `openArtifacts.mcp.callTool` reject `server_not_connected`, a `watchTool` handler hears that error, `invalidate` does nothing, and `permissions.state("mcp:notes")` is `unavailable`. No connector dialog opens, and the Shell asks the site nothing about grants, connectors or usage.
-- `OA_SAMPLE=off` (a third host): no Models tab, no dialog, no AI mark; the page's call and `limits()` reject `tools_unavailable`, nothing reaches the fake, and `connect-src` has no `https:`.
+- `OA_SAMPLE=off` (a third host): the home page's Settings has no Models, Access & limits or Usage section (`/#models` opens its first section), Trash still there, no dialog, no AI mark; the page's call and `limits()` reject `tools_unavailable`, nothing reaches the fake, and `connect-src` has no `https:`.
 - The Cloudflare host runs the same Shell and hand-off with the same settings; a Worker is not run here, so its unit tests cover it (`packages/host-cloudflare/test/config.test.ts`, `page-room.test.ts`).
 - `OA_E2E_SHOTS=<folder>` saves `en-01-consent-empty.png` … `en-09-off.png` (English, light theme) and `zh-01-add-source.png`, `zh-02-settings.png` (Simplified Chinese, dark theme), 1280×800.
 
@@ -818,9 +990,22 @@ suite becomes a source and the first dialog has none.
 - The artifact runs on a page host with no page token in its address, which answers no API; viewer, commenter and editor by share links can do what the type's db rules let them.
 - A new version reaches the open page and the old version's files go; `types unpublish` delists it (the artifact still opens, a new one is refused); `publish --with-type` sends a fresh type first.
 - `OA_TYPES_PUBLISH`, the host restarted each time: `admins` refuses the member, `members` lets them publish, `off` refuses the admin while what is published keeps opening.
+- The type's page (`/t/<id>`) in the library page's look: one title, the site's name, a link to `/`; the account among its tools; a link back to Settings → Types; the tab's title is the type's name. Signed out (a second browser, the type `link`), the page shows **Sign in** and no Manage or link back. `/#types` opens the home page's Settings → Types (the address then `/#settings/types`), which lists the type with a link to its page; its publisher changes who sees it there, and the member's computer installs it from the page's address. Pictures of each.
 
 **A connected site's types on the local home page** (`host-site-types.test.mjs`, Chrome only)
 
 - Three daemons on a Node host that holds the synthetic `team-poll`: its publisher's, a member's, and a third whose own type has the same id.
-- The member's Types tab shows the site's section with the type, its publisher and a link to its page; Install opens the consent dialog on the page's address, nothing is installed before the confirm, and the row then says installed.
+- The member's Settings → Types (the home page at `/#settings/types`) shows the site's section with the type, its publisher and a link to its page; Install opens the consent dialog on the page's address, nothing is installed before the confirm, and the row then says installed.
 - After the publisher publishes 1.1.0 the member's row offers the update; the third home's row is a clash and installs under another id; the publisher's own home shows the type as published from this computer.
+
+**Cloudflare: an artifact's object goes quiet** (`cloudflare-idle.test.mjs`, no browser; `wrangler dev` with `OA_DEBUG_STATS=1`)
+
+- One page left alone for 60 s: over an event stream the object stays the same instance, runs no SQL and only the two keep-alive timers. Over a WebSocket it must hibernate: the room's stats after the 60 s come from a new instance (`instance.id`) that took the socket over (`instance.resumedSockets` 1) and wrote no row, and no timer runs.
+- After the last page leaves, the artifact closes within `OA_ROOM_IDLE_CLOSE_MS` and stops every timer; a request opens it again with the write made before. A page is closed in a `finally`, so one failed case does not leave a connection that the next case counts.
+
+**Cloudflare: pages connected while the object hibernates** (`cloudflare-hibernation.test.mjs`, no browser; `wrangler dev` with `OA_DEBUG_STATS=1`)
+
+- (i) A whiteboard shared by name; the owner's and the editor's WebSockets open; the object hibernates and a new instance takes both over. Removing the editor closes their socket (1000) at once, from that same instance; their write is refused; the owner's socket stays open and hears a write.
+- (ii) Someone in only through a whiteboard's viewer link; the whiteboard is set to restricted while the object sleeps. The site hub's refresh queue and alarm wake the room, and that person's socket is closed (1000) within seconds; the owner's stays, and is the only one the new instance took over.
+- (iii) Two pages say where they are; the object hibernates; a third page joins and hears both states as they were said.
+- A case whose object did not hibernate in its tries skips and says so. When the room closes a hibernatable socket, the Close frame comes at once but `wrangler dev` ends the connection under it 10–13 s later, so the cases wait for the client to leave OPEN (the room acted), then for the close event's code.

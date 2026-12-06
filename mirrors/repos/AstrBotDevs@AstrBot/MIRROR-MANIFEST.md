@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 1 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 0 followed patterns, 17
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 17 |
+| Followed pats | 1 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 0 followed patterns, 17
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
 
 ## File Index
 
@@ -76,6 +76,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`docs/zh/use/mcp.md`](docs/zh/use/mcp.md) |
 | 16 | ✓ | [`docs/zh/use/plugin.md`](docs/zh/use/plugin.md) |
 | 17 | ✓ | [`docs/zh/use/skills.md`](docs/zh/use/skills.md) |
+| 18 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

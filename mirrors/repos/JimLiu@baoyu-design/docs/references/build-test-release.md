@@ -26,7 +26,7 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
   - `support` — bundles `dist/server/support.js` (`.dc.html` runtime)
   - `editors` — runs Vite builds for all 8 editors in `packages/*-editor` (each in its own process)
   - `types` — copies `dist/server/` into every `artifact-types/<type>/scripts/`
-  - `shell` — builds `dist/daemon/shell/` and `dist/daemon/home/` (the home page and, in `home/library/`, the library page MCP Apps views frame)
+  - `shell` — builds `dist/daemon/shell/` and `dist/daemon/home/` (a site's home page and, in `home/library/`, the library page the daemon serves at `/` and MCP Apps views frame)
   - `frame` — builds `dist/daemon/frame-host/`; its `client/` holds `runtime.js`, `shell.js` and `imports.js`, plus `sample.js`, `mcp.js` and `mcp-shell.js`, which a page loads only on its first `use("sample")` or `use("mcp")`
   - `dsh` — builds `plugins/dsh/` (`lib/`, the vendored daemon in `vendor/`, and the launcher `scripts/open-artifacts.mjs` that makes the folder a runtime folder); `lib/client.js` bundles the library page from `packages/library-page`, with React left to DSH's loader
   - `sea` — the single executable `dist/sea/open-artifacts-<platform>-<arch>` for this platform (`scripts/build-sea.mjs`; `--node <file>` or `OPEN_ARTIFACTS_SEA_NODE` picks the Node to embed, an official build of Node 25.5+). Never part of the full build; needs `npm run build` and `node scripts/build-skill.mjs` first.
@@ -61,8 +61,20 @@ run an agent app can put in its own CI (`docs/integrating/testing.md`).
 Sharing to the web is tested against a fake share service, `e2e/lib/fake-share-server.mjs` (types in
 `fake-share-server.d.mts`): it runs on `127.0.0.1`, speaks the service's `/api/v1`, and can approve, deny or expire a
 sign-in, fail the next matching request (`failNext`), revoke every token, and take a share down (`takeDown`); it also
-serves the share pages (`/a/<id>`: 200 live, 410 removed, 404 otherwise) and `/device`. `packages/daemon/test/web-share*.test.ts`
-and the Chrome suite `e2e/shell-web-share.test.mjs` (the Share panel end to end) use it; no test calls the real service.
+serves the share pages (`/a/<id>`: 200 live, 410 removed, 404 otherwise), their copy links (`/a/<id>/copy`,
+`/a/<id>/copy.json`, each live revision's files on a content origin of its own on `127.0.0.1`) and `/device`.
+`packages/daemon/test/web-share*.test.ts`, the Chrome suite `e2e/shell-web-share.test.mjs` (the Share panel end to end)
+and `e2e/share-copy.test.mjs` (a copy made from a copy link, by `open-artifacts import` and `Artifact import`) use it.
+`packages/daemon/test/share-copy.test.ts` serves copy links from a small service of its own, for the refusals and
+broken answers the fake does not make. No test calls the real service.
+
+A copy of a design canvas shared on claude.ai (`open-artifacts import <link>`, `claude-artifact.ts`) is tested against
+a fake claude.ai, `e2e/lib/fake-claude-server.mjs` (types in `fake-claude-server.d.mts`): on `127.0.0.1`, an artifact
+page per artifact naming a content origin of its own, which serves `/_f/current/` (a redirect, or 403 for one not shared
+publicly), `/_f/<ver>/_files.json`, the version's files and its uploads (`/_blob/<id>`), and lists every request. The
+suite `e2e/claude-import.test.mjs` (the command line, `Artifact import` over `/mcp`, the copy in the Shell in Chrome)
+uses it; `packages/daemon/test/claude-artifact.test.ts` has a fake of its own for the refusals and broken answers. No
+test calls claude.ai.
 
 `npm test` preloads `scripts/test-env.mjs` (`node --import`), which points `OPEN_ARTIFACTS_HOME_WORKSPACE` at a temporary
 folder, and `e2e/run.mjs` does the same for the suites: a test that makes an artifact without naming a folder never
@@ -77,9 +89,9 @@ machine (its hub file is looked for under `~/.gemini`). A command a profile name
 (Codex's `nudge`) is not looked for under it. `helpers.ts` does not set this one, so pass the preload when running a
 daemon test file by hand.
 
-Both also set `OPEN_ARTIFACTS_PASEO` and `OPEN_ARTIFACTS_ORCA` to `off` unless they are set, and `helpers.ts` always: a
+Both also set `OPEN_ARTIFACTS_PASEO`, `OPEN_ARTIFACTS_ORCA` and `OPEN_ARTIFACTS_RELEASE_NOTES` to `off` unless they are set (`helpers.ts` always sets Paseo and Orca): a
 daemon under test does not look for the command lines of Paseo and Orca, apps that host several agents, so it never
-offers or starts a session in one running on the machine (`hostProgram` in `packages/daemon/src/host-starters.ts`). A
+offers or starts a session in one running on the machine (`hostProgram` in `packages/daemon/src/host-starters.ts`), nor does it fetch release notes from the web. A
 test that needs one gives the daemon a stand-in (`DaemonOptions.hostStarters`, or the variable pointed at a script).
 
 The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the

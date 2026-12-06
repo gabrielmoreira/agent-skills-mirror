@@ -143,6 +143,7 @@ Vega 7 of a Ryzen 5 4600G at about 34 fps). Long play sessions and the Steam Dec
 Requirements:
 
 - Linux 6.7 or later: the write watch uses userfaultfd write protection with `PAGEMAP_SCAN`. SteamOS 3.8 qualifies.
+  On 6.10 or later its queries take the kernel's cheaper path (`DKB_WW_FAST`, [dkb-testing.md](dkb-testing.md)).
 - A Vulkan 1.3 driver with `VK_EXT_external_memory_host` (RADV, NVIDIA).
 - A newer Mesa than the system's can run the game alone: set `vulkan_driver` in `dkb.ini` to its ICD file (for example
   `vulkan_driver = ~/.local/mesa/share/vulkan/icd.d/radeon_icd.x86_64.json`) in place of a wrapper script

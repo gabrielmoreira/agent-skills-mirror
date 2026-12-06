@@ -227,12 +227,13 @@ For named Peer Relay trials or network speed claims, use
 [business-path acceptance](tunnel-doctor/references/tailscale_peer_relay_acceptance.md).
 For content-encoding-dependent HTTP failures, use its
 [same-byte compression comparison](debugging-network-issues/references/compressed-request-comparison.md).
-Proxy-selection and disruptive VPN changes follow tunnel-doctor's
-[proxy-conflict procedure](tunnel-doctor/references/proxy_conflict_reference.md) and
-[network-change recovery](tunnel-doctor/references/network_change_recovery.md). For Shadowrocket rapid toggle loops or Network Extension startup assertions, read its
+For macOS system proxy exceptions, start with the
+[read-only settings comparison](tunnel-doctor/references/proxy_conflict_reference.md#check-a-macos-proxy-exception-without-changing-settings).
+Shadowrocket module activation and saved rule order follow the
+[proxy-conflict procedure](tunnel-doctor/references/proxy_conflict_reference.md).
+Before a disruptive VPN change, read [network-change recovery](tunnel-doctor/references/network_change_recovery.md).
+For Shadowrocket rapid toggle loops or Network Extension startup assertions, read its
 [Network Extension recovery section](tunnel-doctor/references/network_change_recovery.md#network-extension-state-and-stale-listener-recovery).
-For Shadowrocket module activation or database rule-order claims, use the same
-proxy-conflict reference; keep its dated build observations separate from current write acceptance.
 When a watchdog is suspected, a scheduled job stops completing, or a running
 LaunchAgent misses initial HTTP readiness or times out, use
 [macos-watchdog troubleshooting](daymade-macos/macos-watchdog/SKILL.md#troubleshooting-quick-map).
@@ -320,8 +321,8 @@ when verifying an existing baseline; consult
 [source snapshot archives](daymade-skill/skill-creator/references/source-snapshot-archives.md)
 before archiving or restoring it.
 
-Before remote bulk SSH copies, enter
-[tunnel-doctor's transfer preflight](tunnel-doctor/references/transfer-path-preflight.md).
+For remote bulk SSH copies or questions about the transfer gate's scope,
+use [tunnel-doctor's transfer preflight](tunnel-doctor/references/transfer-path-preflight.md).
 
 For hook creation, consolidation, Skill-entry enforcement, registration or recovery, load
 [`daymade-claude-code:claude-code-hooks`](daymade-claude-code/claude-code-hooks/SKILL.md)

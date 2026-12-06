@@ -226,7 +226,7 @@ Open Artifacts として最初のリリースである 0.23.0 は、古い名前
 | `plugins/` | エージェントアプリごとにパッケージした skill。フックと MCP の設定付き（[README](plugins/README.md)）。 |
 | **プラットフォーム** | |
 | `packages/daemon` | `open-artifacts` デーモン: タイプのレジストリ、Artifact のライブラリ、エージェントのツール、MCP、wake のルーティング、Harness API。 |
-| `packages/shell` | デーモンのページ: すべての Artifact を囲む Shell フレームと、ホームページ。 |
+| `packages/shell` | デーモンのページ: すべての Artifact を囲む Shell フレーム、`/` のライブラリページ（`packages/library-page`、設定ビュー付き）、サイトのホームページ。 |
 | `packages/protocol` | デーモン、ハーネスのアダプター、タイプサーバー、Shell、ページが共有する型付きの契約。 |
 | `packages/harness-kit` | エージェントアプリがデーモンに接続し、ページを表示し、wake を受け取るための SDK（[README](packages/harness-kit/README.md)）。 |
 | `packages/runtime` | `window.openartifacts`。ページが使う機能の API（ファイル、アップロード、ユーザー、エージェント、プレゼンス、ダウンロード）。 |

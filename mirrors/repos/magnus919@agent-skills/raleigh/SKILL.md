@@ -5,8 +5,8 @@ description: >-
   of Raleigh. Use for live ArcGIS Hub catalog discovery, ArcGIS FeatureServer
   and MapServer queries, ImageServer imagery exports, official Raleigh
   geocoding, GoRaleigh transit feeds, guest-public development records, public
-  RaleighNC.gov content, eSCRIBE public meetings, Raleigh fire reports and
-  inspections, and the Raleigh-Wake ECC active incident feed. Do not use for
+  RaleighNC.gov content, eSCRIBE public meetings, Raleigh fire incident summaries
+  and published statistics, and the Raleigh-Wake ECC active incident feed. Do not use for
   private data, authenticated operations, payments, submissions, bulk crawling,
   or non-public portals.
 license: MIT
@@ -28,7 +28,7 @@ All operations are read-only and use fixed endpoint contracts over HTTPS. No API
 # List live datasets
 scripts/raleigh catalog
 
-# Search the catalog
+# Search for Wake County food inspections published in Raleigh’s catalog
 scripts/raleigh search "food inspection"
 
 # Show a dataset's live metadata
@@ -54,6 +54,11 @@ scripts/raleigh download "Raleigh Dog Parks" -f csv -o dog_parks.csv
 | `download` | Export to CSV, GeoJSON, or JSON | `scripts/raleigh download "Parcels" -f geojson -o parcels.geojson` |
 | `categories` | List categories from the catalog | `scripts/raleigh categories` |
 | `catalog-check` | Validate cached endpoints | `scripts/raleigh catalog-check --sample 10` |
+| `gis services` | List City GIS folders and services | `scripts/raleigh gis services --folder Parks` |
+| `gis layers` | List City GIS layer and table IDs | `scripts/raleigh gis layers Parks/Greenway/MapServer` |
+
+Pass `--city-service --layer ID` to `info`, `query`, or `download` to
+select an exact layer or table. See `references/dataset-catalog.md`.
 
 ### Imagery
 
@@ -106,6 +111,9 @@ one of those names, the added result column receives a `geocode_` prefix.
 | `development inspections` | Inspections for a record | `scripts/raleigh development inspections --record BP-2024-001` |
 | `development code-cases` | Code cases | `scripts/raleigh development code-cases --query "nuisance"` |
 | `development licenses` | Licenses | `scripts/raleigh development licenses --query "coffee"` |
+Use `--limit` and `--page` for bounded guest searches. For archive cases and
+certificate documents, use City sources in `references/development-reference.md`.
+
 
 ### Civic content
 
@@ -119,6 +127,8 @@ one of those names, the added result column receives a `geocode_` prefix.
 | `directory` | Directory entries | `scripts/raleigh directory --search "parks"` |
 | `alerts` | Public alerts | `scripts/raleigh alerts` |
 | `rss` | RSS feed | `scripts/raleigh rss --limit 10` |
+| `civic` | Public alert updates, status notices, event series, City units, and grouped services | `scripts/raleigh civic status-alerts --limit 5` |
+
 
 ### Police incidents
 
@@ -140,7 +150,7 @@ one of those names, the added result column receives a `geocode_` prefix.
 | `fire protection` | Wake County MAR fire-protection proximity lookup | `scripts/raleigh fire protection --address "222 W Hargett St"` |
 | `fire stats` | Official published incident totals and sprinkler-save statistics | `scripts/raleigh fire stats --year 2026` |
 | `fire reports` | Published aggregate-report links or exact incident-report lookup | `scripts/raleigh fire reports --year 2025 --quarter 1` |
-| `fire reports --date` | Exact incident-report summary from the ArcGIS rolling feed | `scripts/raleigh fire reports --date 2026-07-24` |
+| `fire reports --date` | Exact incident-report summary from the ArcGIS rolling feed | `scripts/raleigh fire reports --date YYYY-MM-DD` |
 
 ### Active incidents (RWECC)
 
@@ -174,6 +184,7 @@ one of those names, the added result column receives a `geocode_` prefix.
 | Reference | Load when | File |
 |-----------|-----------|------|
 | API contracts and endpoints | Building custom queries | `references/api-reference.md` |
+| Public source guide | Address-specific services, official publications, partner data, and records requests | `references/public-sources.md` |
 | Imagery and ImageServer details | Working with aerial photography or raster services | `references/imagery-reference.md` |
 | GTFS and GTFS-Realtime | Transit commands | `references/transit-reference.md` |
 | Guest development portal | Permit and development records | `references/development-reference.md` |

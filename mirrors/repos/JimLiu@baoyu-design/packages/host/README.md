@@ -112,6 +112,13 @@ app's own host name (421 for any other).
 In the content host name, `{id}` is the artifact id with `_` turned into `-`. For example `art_0mwr…` is served at
 `art-0mwr….oa-content.example.net`.
 
+The app origin also answers `GET /.well-known/open-artifacts`, the site's discovery document: its name (`OA_SITE_NAME`,
+`OA_SITE_ICON`), live sharing and where the Link API is, the access levels (`OA_PUBLIC_ACCESS`), the roles
+(`OA_LINK_MAX_ROLE`) and the kinds of people an artifact may be shared with by name (`OA_SHARE_PEOPLE`; none: `people`
+is left out). It is public, sets no cookie, is readable from any origin, and is never answered on a content host.
+`link.hello` gives the same name as `site.name`, so a linked computer can show it before it reads the document. A
+plugin's `capabilities` hook adds what one account has, in `link.hello` (never a kind of people the site has off). See [Site discovery](../../docs/spec/site-discovery.md).
+
 DNS needs two records, both pointing at your server:
 
 ```
@@ -264,6 +271,8 @@ naming the variable and what is wrong with it.
 | `OA_SIGNING_KEYS` | required, except on localhost or a private network, where `<OA_DATA_DIR>/keys.json` is made | Comma-separated secrets of at least 32 characters each. The first one signs and encrypts; all of them verify. |
 | `OA_OWNER_KEY` | none: the host makes one and prints it once | The owner-key sign-in secret, at least 24 characters. When it is set, `owner-key` refuses to run; change the variable instead. |
 | `OA_OWNER_NAME` | `Owner` | The name the owner-key user starts with. |
+| `OA_SITE_NAME` | the app origin's host | What a client calls this site in its list of sites and on its Share panel (its [discovery document](../../docs/spec/site-discovery.md)); at most 80 characters, one line. |
+| `OA_SITE_ICON` | none | An `https` address of a picture for it, in the same document. |
 
 To make a signing key:
 
@@ -280,11 +289,14 @@ made with it is still needed.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `OA_AUTH` | `[{"kind":"owner-key"}]` | A JSON array of sign-in methods; see [Sign-in](#sign-in). |
+| `OA_AUTH` | `[{"kind":"owner-key"}]` | A JSON array of sign-in methods; `[]` for none, so people sign in only through plugins; see [Sign-in](#sign-in). |
+| `OA_ACCOUNT_LINKING` | `email` | `email`: a first sign-in whose verified email an existing account has signs in as that account. `off`: only the same provider and subject find an account; see [Accounts and sharing](#accounts-and-sharing). |
 | `OA_OWNERS` | none | Site admins, as comma-separated emails. They can open and manage every artifact. |
 | `OA_SIGNUP` | `invite` | Who can create an account: `owners-only`, `invite`, `domain:<name>` or `open`. |
 | `OA_LINK_MAX_ROLE` | `editor` | The highest role a share link can give: `editor`, `commenter` or `viewer`. |
 | `OA_PUBLIC_ACCESS` | `true` | Whether an artifact can be made public, meaning anyone with the address can view it. |
+| `OA_GUESTS` | `true` | Whether someone who is not signed in can join through a share link by giving a name (a guest). `false`: a link works only for people who are signed in; see [Sign-in, sign-up and sharing](#sign-in-sign-up-and-sharing). |
+| `OA_SHARE_PEOPLE` | `email,domain,group` | The kinds of people an artifact can be shared with by name: a comma list of `email`, `domain` and `group`; empty or `none` for nobody. Any other word is a configuration error. See [Accounts and sharing](#accounts-and-sharing). |
 
 ### The Node process
 
@@ -303,7 +315,7 @@ made with it is still needed.
 | `OA_PAGE_NETWORK` | `self` | What a `page` artifact may fetch: `self` (its own origin only) or `https` (any https origin too). |
 | `OA_PAGE_CDN_ORIGINS` | none | https origins, comma-separated, a `page` artifact may load scripts, stylesheets and fonts from (a CDN), without being able to fetch from them. |
 | `OA_TYPES_PUBLISH` | `admins` | Who may publish a type to the site: `admins`, `members` or `off`. Always `off` with `OA_CONTENT_SAME_SITE=true`. Published types live in `<OA_DATA_DIR>/types/<uid>/<version>/`; their pages fetch only what their manifest's `openArtifacts.network` lists. |
-| `OA_SAMPLE` | `viewer-key` | Whether a page's `sample` and an editor's model features work on the site: `viewer-key` (each viewer adds their own key, kept in their browser; the browser calls the endpoint, never this server) or `off` (no Models tab, no dialog; a page's call rejects `tools_unavailable`). The start-up line `models:` says which. |
+| `OA_SAMPLE` | `viewer-key` | Whether a page's `sample` and an editor's model features work on the site: `viewer-key` (each viewer adds their own key, kept in their browser; the browser calls the endpoint, never this server) or `off` (no Models section in the home page's Settings, no dialog; a page's call rejects `tools_unavailable`). The start-up line `models:` says which. |
 | `OA_SAMPLE_ENDPOINTS` | any https | Comma-separated origins a viewer may use as a model endpoint (`https://api.openai.com,https://gateway.example.com`); the app origin's `connect-src` allows exactly these. Unset: any https endpoint (`connect-src https:`). |
 
 ### Remote MCP
@@ -351,6 +363,27 @@ GitHub and the owner key together:
 OA_AUTH='[{"kind":"owner-key"},{"kind":"github","clientId":"Iv1.…","clientSecret":"…"}]'
 ```
 
+**Only plugins** (`OA_AUTH=[]`). No built-in method at all: people sign in through a plugin's `auth.signIn` button,
+or a plugin's `auth.authenticate` recognises them (see [Plugins](../../docs/plugins.md)). `OA_OWNER_KEY` is not
+needed, `POST /auth/owner-key` answers 404 like any unknown route, and the sign-in page shows only the plugins'
+buttons. At least one running plugin must offer `auth.signIn` or `auth.authenticate`: otherwise the host refuses to
+start (`OA_AUTH: is [] (no built-in sign-in), but no plugin that runs offers …`), `plugin check` says the same, and a
+Worker answers that sentence to every request. Make someone an admin with `OA_OWNERS`, and let people in with
+`OA_SIGNUP`, as for any other method.
+
+**Straight to the provider.** When the site has exactly one sign-in method and it is a redirect (one OIDC or GitHub
+provider, or one plugin's `auth.signIn`), `GET /auth/sign-in?return_to=…` answers 303 to that method's start, with
+`return_to` kept, for someone who is not signed in. `GET /auth/sign-in?choose=1` shows the page anyway. A failed or
+refused sign-in does not go round again: the callback answers the sign-in page with the reason and a "Try again with …"
+button. The owner key and Cloudflare Access are never redirected to.
+
+**A plugin's sign-in is used once.** With `auth.signIn.state: true` the host seals a random state in the flow cookie
+(10 minutes) and calls `finish` only for a callback that brings it back from the same browser. The first such callback
+records the state in the catalog (a row of `plugin_kv` under the host's own `host:once`, deleted by the upkeep once
+the 10 minutes are over), so the same cookie and callback sent again, or two sent at once, reach `finish` once. The
+built-in OIDC and GitHub sign-ins record nothing: their provider's authorization code is single use. `start` and
+`finish` get the sign-in page's language (`language`: `en` or `zh-CN`) for a `{reject}` sentence in it.
+
 ## Accounts and sharing
 
 `OA_SIGNUP` decides who gets an account the first time they sign in:
@@ -363,16 +396,109 @@ OA_AUTH='[{"kind":"owner-key"},{"kind":"github","clientId":"Iv1.…","clientSecr
 The site admins are the `OA_OWNERS` emails, plus the owner-key user. If `OA_OWNERS` is empty, the first user ever
 created is also an admin.
 
+**Linking by email** (`OA_ACCOUNT_LINKING`). By default (`email`), a sign-in the site has not seen before (a new
+provider and subject) whose verified email an existing account has is linked to that account: one person, several
+ways in. Turn it off (`off`) when your identity provider can give an address to someone else over time (an address
+freed by a deleted account and taken by a new person): then only the same provider and subject find an account, and
+a new identity always makes a new account, even when its address is in use. Addresses stay unique among accounts, so
+the address moves to whoever last signed in proving it: the account that had it keeps everything else, its email is
+emptied, and the move is audited (`user.email_moved`). What follows an address follows the person who proves it now:
+email shares and invitations that are still addressed to the email, and admin by `OA_OWNERS` (an account made admin
+earlier stays admin until an admin changes it). A share made to an address after someone signed in with it went to
+that account and stays with it. The cost: one person who signs in two ways (or two providers) gets two accounts, and
+the address goes back and forth between them as they sign in.
+
 Sharing works like this:
 
 1. Each artifact has one owner. The owner and site admins manage its sharing in the Shell's Share panel.
 2. People get a role: `editor`, `commenter` or `viewer`. You can give it to an email, a whole email domain, or an OIDC
-   group.
+   group, as far as `OA_SHARE_PEOPLE` allows.
 3. General access is `restricted`, `link` (a role link), or `public` (anyone can view, if `OA_PUBLIC_ACCESS` allows
    it).
 4. A role link gives at most `OA_LINK_MAX_ROLE`. Signed-in people join through it as themselves; anyone else joins
-   as a named guest.
+   as a named guest, unless `OA_GUESTS=false`.
 5. Access is checked again on every request, so removing someone or changing their role applies at once.
+
+With `OA_GUESTS=false`, a link (`/s/<token>`) sends someone without a session to sign
+in, with `return_to` set to the same link; no guest is made and no cookie is set, and a posted name is refused the same
+way. Guest cookies are ignored everywhere (`authenticate`, the event stream, the guest line of `sharedRole`), so
+guests who joined before give nobody anything. They are still listed in the Share panel, marked inactive, and can be
+removed; giving one of them a role is refused (400 `unsupported`). The discovery document says `live.guests: false`,
+and a plugin's `capabilities.live` gets it too. Public access stays `OA_PUBLIC_ACCESS`'s: with both off, a request
+without a session gets no role, content, page token, event or title.
+
+`OA_SHARE_PEOPLE` names the kinds of people sharing may name: `email` (an address, or a person with an account here: a
+`user` grant counts as `email`), `domain` and `group`. A site whose accounts come from public sign-in providers sets
+`email`, so nobody shares with a whole public mail domain. Every path that adds or changes a grant (the site's
+`artifact.share`, the Link API's `link.share`, and a library folder's `folder.share`, whose sentence says "folders")
+refuses a kind that is off with 403 `not_granted` and a sentence ("This site does not let artifacts be shared with everyone at an
+email domain."), before anything of the change is written; removing such a grant is allowed. Grants of that kind made
+before stay in the catalog and in the Share panel, but `sharedRole` (and `folderRoles`, for a folder's) skips them
+while the kind is off, so they give no role, on a folder or on anything in it; turning the kind back on makes them count again. The discovery document and `link.hello`'s `capabilities` list only the kinds that are
+on.
+
+## Library folders
+
+A person sorts their library into folders on the home page (the library page), and shares a folder like an artifact
+([guide](../../docs/library.md#folders-on-a-site)). Catalog migration 14 makes the tables: `folders` (one tree an owner;
+`artifacts.folder_id` is an artifact's place in it), `folder_grants`, `folder_links` and `folder_guests` (shaped as an
+artifact's `grants`, `links` and link members, so no query over those changes), and `folder_pins` (per person).
+Migration 15 adds `folders.home_artifact` (the folder's home page) and `folders.link_key` (the id a linked computer
+knows the folder by, unique per owner).
+
+The Library API's routes are the daemon's own names, answered per signed-in person (a session cookie, not the daemon's
+token; every write from the app origin only):
+
+| Route | Does | Who |
+| --- | --- | --- |
+| `GET folders` | `{ folders, limits }`: their own folders, the folders shared with them (or whose link they opened), and the folders inside those. A `FolderView` has `role`, `owner` (when it is someone else's), `shared`, `can`, `home` (the home page's artifact id, or `null`) and `description` (when set). | signed in |
+| `POST folders.create` `{ name, parentId? }` | 201 `{ folder }`. In someone else's folder, the folder is made in the owner's tree. | the owner; an editor of the parent |
+| `POST folders.update` `{ id, name?, pinned?, description?, home?, etag? }` | Rename; pin is each person's own; `description` (plain text, at most 2,000 code points, empty clears it; 400 `folder_description_invalid`); `home` (an artifact directly in the folder, outside the trash, that the asker can open, or `null`; 400 `folder_home_invalid`). The home is cleared when its artifact is moved out, trashed or deleted. | rename, description, home: the owner; pin: anyone with a role |
+| `POST folders.delete` `{ id, etag?, contents? }` | `contents: 'up'` moves what it holds up a level (an artifact someone else put in goes back to its owner's top level when the folder was at the top); the folder's shares and links go with it. | the owner |
+| `POST folders.move` `{ kind, id, to, from?, confirm? }` | An artifact (its owner moves it, into a folder that takes artifacts from them) or a folder (its owner, inside their own tree). A move that changes who can open something is answered 409 `move_preview_required` with the `preview` until `confirm` is that preview's `digest`, and 409 `move_preview_stale` with the new preview when it no longer is. | see left |
+| `GET folder.share?id=` | `FolderShareView`: links by role (all of them for the owner; others see only a link that works and gives no more than their own role), the share (`cloud`), and the shared folders above (`inherited`, the nearest first, only those the asker has a role on), `people`, the kinds `OA_SHARE_PEOPLE` allows when it leaves one out (as `ShellCloud.people`), and `guests`: for the owner, the guests of its links and the signed-in people who came in by one (as an artifact's Share view lists them, `online` always `false`; a signed-in person's id is `<link id>.<user id>`), for anyone else `[]`. The owner's first look makes the three role links. | any role |
+| `POST folder.share` `{ id, access?, members?, links?, reset?, guests? }` | Changes it, checked whole before any of it is applied (`access` is `restricted` or `link`; `guests` is `{<id>: null}` and only removes, a role is 400 and an unknown id 404; no `settings` or `lan`). Answers the new `FolderShareView`. | the owner, or a site admin, signed in as a person (an agent's session is refused) |
+
+A person with no role on a folder gets 404 `not_found` on every folder route, as for a folder that is not there. Every
+write sends `folders/changed` on the signed-in people's event streams, and `access-changed` for each artifact whose
+access it changed; the open pages of all of them, however many, are re-checked with one `refreshAccessMany` call
+(Node's rooms re-check only artifacts with a page open; Cloudflare's hub queues the live rooms). `artifacts`' `ArtifactView.folderId` is the artifact's folder only when the asker
+has a role on that folder, else `null`.
+
+- **Who has what.** The tree's owner and site admins are `owner` of every folder in it. Anyone else gets the highest role
+  that the folder and each folder above it give them: a share that names them (an email, a domain or a group, as an
+  artifact's, and only while `OA_SHARE_PEOPLE` allows its kind), or a link of the folder they opened, while that link is on and the folder's general
+  access is `link` (capped at `OA_LINK_MAX_ROLE`). What is in a folder inherits it, taken with the artifact's own roles
+  (the higher wins); the tree's owner is an `editor` of the artifacts others put in their folders.
+- **Folder pages** (`core/app/folder-page.ts`). `/f/<id>` is the reading view of the folder's home page when it has
+  one the person can open; without one, or with `?list`, the home page opened in that folder (`HomeBoot.folderPage`),
+  or for a guest of the folder (who has no library) a list the server writes. `/f/<id>/<artifact id>` is the reading
+  view: the artifact's Shell booted as `/a/<id>` boots it (same role, page token and CSP), with a rail the server writes
+  into the page (the folder's name, All contents, the tree of what the person can open as `<details>`, a `popover`
+  drawer below 720 px, no script). An artifact not in the folder's subtree, or not openable, is a 302 to `/f/<id>`
+  (`no-store`). Signed out with no guest standing goes to the sign-in page and back; no role (or no such folder) is one
+  403 page. The title is the generic "Folder" and there are no Open Graph tags.
+- **Folder links and guests.** A folder's link is `/s/<token>`: signed in, it joins (the audit log's `folder.join`) and
+  goes to `/f/<id>`. Signed out, with `OA_GUESTS` on, it asks a name and makes a guest of the folder: a `guests` row
+  whose `artifact_id` is the folder id, a cookie per folder (`oa_fguest_<folder id>`, `__Host-` on https; at most 16 are
+  read), and the link's role, capped, on the folder's subtree while the link is on and the access is `link`. The guest
+  is a `GuestPrincipal` with `folder`; sessions, page tokens and streams treat them as an artifact's guest. Removing
+  them, resetting the link or deleting the folder ends it. With `OA_GUESTS=false` a signed-out visitor signs in first.
+- **Discovery.** `live.folders` is `{ max: 1000 }` (the folder limit), with `sign_in: true` when `OA_GUESTS=false`.
+- **From a linked computer** (`core/link/folders.ts`, the `share` scope; `link.hello` says `features.folders`):
+  `link.folders` makes or updates, whole, the folder the computer knows by `key` (its subfolders by their keys, name,
+  description, home page, and where the person's own artifacts in it are; 201 when it made it), changing only what it
+  put there; `access` applies only when it makes the folder; a subfolder no longer sent is deleted with
+  `contents: 'up'`; a move needs no preview and is audited; `remove` names artifacts the computer took out, and each
+  that is still the caller's own and in the folder's subtree (trashed or not) goes to the top level (any other id is
+  skipped without an error). `link.folders.stop` makes the folder restricted (no shares,
+  links off) and forgets the keys of it and its subfolders. `link.folder.share` reads and changes the sharing of the
+  caller's own folders as `folder.share` does.
+- **Plugins.** The guards `folder.share` and `folder.move` (with `via`: `site` or `link`) and `folder.publish` (a linked
+  computer's `link.folders`) ([Plugins](../../docs/plugins.md#guarded-actions)). A folder's sharing sends no
+  `share.changed` or `share.invited` event; the audit log has `folder.create`, `folder.rename`, `folder.update`,
+  `folder.delete`, `folder.share`, `folder.join`, `folder.move`, `link.folders` and `link.folders.stop`.
+- Cloudflare registers the same routes (`packages/host-cloudflare`).
 
 ## Getting artifacts onto the host
 
@@ -460,6 +586,11 @@ use; for a minute it still gives the same new tokens (a retry after a lost answe
 again. Without a token, the daemon still adds the remote and shows an approval link in
 `open-artifacts remote status`, in the Share panel and once to the agent. `link-token --revoke <id>` signs that
 computer out.
+
+A token made this way publishes and syncs, but it does not let the computer change the sharing of the person's
+artifacts (`link.share`, the `share` scope): only a computer the person approved on the site's approval page may, as
+that page tells them. The same holds for a computer approved before the site offered it: it is connected again to get
+it.
 
 ## Remote MCP
 

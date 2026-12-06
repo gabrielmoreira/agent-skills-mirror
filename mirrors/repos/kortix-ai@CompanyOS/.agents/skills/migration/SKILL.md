@@ -22,6 +22,13 @@ current `package.json` scripts.
   `kortix` schema.
 - **Migration files:** immutable SQL files in `packages/db/migrations/`, named
   with a 17-digit UTC timestamp (`YYYYMMDDHHMMSSmmm_slug.sql`).
+- **Stamp:** take the timestamp from `date -u +%Y%m%d%H%M%S000` or
+  `pnpm migrate:create`, never from local time or a round hour. While `dev`'s
+  newest migration is dated ahead of UTC, wait until that time, then take a
+  fresh stamp. Never date yours after it: that stamp is in the future too. The
+  pre-commit and pre-push hooks and the `sequence` CI job refuse a stamp more
+  than 5 min ahead (`packages/db/MIGRATIONS.md`; learnings entry
+  `2026-12-05T153942Z`).
 - **Applied-state table:** `kortix_migrations.pgmigrations` (node-pg-migrate
   tracks migration names; it does not checksum file contents).
 - **Deploy:** `deploy-dev.yml` and `deploy-prod.yml` run `pnpm --filter
@@ -79,6 +86,11 @@ current `package.json` scripts.
 4. Run `pnpm --filter @kortix/db lint` and the relevant package tests/checks.
 5. Apply to a local/throwaway DB before dev/prod when the change is non-trivial.
 6. Commit both the migration SQL and any generated Drizzle snapshot changes.
+7. A snapshot and its `_journal.json` tag keep the stamp of their migration
+   file. When you re-date a migration, rename its snapshot and tag to the same
+   stamp. `migrate:generate` diffs against the snapshot whose file name sorts
+   last, so a snapshot dated ahead hides every newer one. `lint-migrations`
+   rejects that (learnings 2026-12-05).
 
 See `packages/db/MIGRATIONS.md` for the full baseline, preview/prod behavior,
 self-hosting command, and failure drill.

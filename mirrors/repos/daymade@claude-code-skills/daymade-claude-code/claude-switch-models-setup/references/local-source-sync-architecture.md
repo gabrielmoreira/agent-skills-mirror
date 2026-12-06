@@ -40,7 +40,7 @@ global prompt. The sync scripts exist for topology repair, not day-to-day editin
 | Remove or rename a skill entry | Marketplace manifest changes; the watcher prunes stale managed links from `.agents/skills` but only reports legacy `.codex/skills` links for reviewed cleanup |
 | Bump `plugins[].version` | Marketplace manifest changes; LaunchAgent watcher creates/updates the version symlink and installed metadata |
 | Change the Codex global user set | Edit `active_skills` for individual names or `active_marketplaces` for whole managed marketplaces; the watcher links the expanded set into `~/.agents/skills` |
-| Include/exclude skills without enumerating the full set | Schema v2: `include_skills` adds names on top of the other selectors, `exclude_skills` removes names even if another selector activated them. The two must not overlap (load-time abort). Final selection resolves in the order `active_skills` → `active_marketplaces` → `include_skills` → `legacy_codex_compat_skills`, then `exclude_skills` subtracts |
+| Include/exclude skills without enumerating the full set | Schema v2: `include_skills` adds names on top of the other selectors, `exclude_skills` removes names even if another selector activated them. The two must not overlap (load-time abort). Final selection resolves in the order `active_skills` → `active_marketplaces` → `include_skills` → `legacy_codex_compat_skills`, then `exclude_skills` subtracts. Use `exclude_skills` only for deliberate host-level deactivation — **never** to silence foreign/worktree symlink or real-directory refusals, which silently freezes those skills on stale paths instead of resolving link ownership |
 | Change Claude personal source links | Edit `claude_active_marketplaces`; the watcher reconciles allowed direct entries under `~/.claude/skills` without installing or bypassing plugin state |
 | A long-lived hook/process still holds `~/.codex/skills/<name>` | Add that already-active name to `legacy_codex_compat_skills`; the watcher keeps a same-source legacy link without reactivating the full source inventory |
 | Add a new Claude profile | `claude-profiles-init` runs source sync and plugin profile sync |
@@ -51,7 +51,7 @@ Both Python sync scripts take the same cross-process lock — a lock directory k
 
 The updated helpers serialize lock recovery with a persistent private `.daymade-skill-sync.lock.guard` kernel lock. They reclaim a directory marker only when its recorded PID is confirmed dead; live, missing, malformed or unreadable ownership times out without deleting the marker. Deploy both helpers together; an older helper does not participate in the kernel guard.
 
-Malformed required marketplace/settings JSON is preserved and makes plugin sync return nonzero. Profile initialization and launch propagate required synchronization failure before invoking the native CLI, independently of the caller's shell `errexit` setting. An absent marketplace registry remains a successful no-op for a host without marketplaces.
+Malformed required marketplace/settings/installed-plugins JSON is preserved and makes plugin sync return nonzero. Profile initialization and launch propagate required synchronization failure before invoking the native CLI, independently of the caller's shell `errexit` setting. An absent marketplace registry remains a successful no-op for a host without marketplaces.
 
 Profile state uses `.claude.json` inside each `CLAUDE_CONFIG_DIR`. Older `claude.json` files may still exist as harmless legacy files, but modern Claude Code will not use them as the profile state file.
 

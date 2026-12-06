@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Responsive QA"
+  short_description: "Audit mobile layouts, crops, menus, tap targets, and overflow"
+  default_prompt: "Use $mobile-responsive-qa to test touch-sized flows and mobile composition within the requested scope."

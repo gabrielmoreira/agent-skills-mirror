@@ -14,8 +14,8 @@ written back until the user says so.
 doctor → plan → start → status/show → apply (plus cancel/resume, diagnose,
 list/describe/algorithm_spec).
 Do not reach for audit_*, release, platform, experience, or other satellites
-unless the user asked and the server was started with `--advanced` /
-`AGENTDESCENT_MCP_ADVANCED=1`. See docs/mcp-path-a.md.
+unless the user asked and `AGENTDESCENT_MCP_ADVANCED=1` is set on the server.
+See docs/mcp-path-a.md.
 
 ## Zero-key try first
 
@@ -73,15 +73,13 @@ after `doctor`. Do not invent a keyless path for those cards.
      one) before naming one; filter by kind so ineligible cards are not offered.
      Same-name `examples/<algo>/` research ports are source-only and may differ
      in fidelity — `plan` echoes `fidelity` / `research_port` / `fidelity_note`;
-     never claim the paper port ran when only the card did. **Hard contract (#384):** Path A names **cards only**; MethodPolicy / full ports stay `python -m examples…` until a scoped card issue lands. The same data is in
-     `agentdescent algorithms list` / `show`. To build the spec for one,
+     never claim the paper port ran when only the card did. **Hard contract (#384):** Path A names **cards only**; MethodPolicy / full ports stay `python -m examples…` until a scoped card issue lands. To build the spec for one,
      call `algorithm_spec` (name, absolute `path`, absolute `cases`, optional
      `params` object, `rounds`/`workers` 1/1 for a quick trial): it writes the
      starter spec under `$AGENTDESCENT_HOME` (`agentdescent.<name>.spec.json`,
      inside the operator's write allowlist; pass `out` for another allowed root,
      never inside a directory target), plans it, and returns `spec` to pass to
-     `start` after the user's yes -- the MCP form of `agentdescent algorithms
-     run`. Hosts that expose slash
+     `start` after the user's yes. Hosts that expose slash
      commands also ship `/algorithms` (Claude `/agentdescent:algorithms`,
      OpenCode `/agentdescent/algorithms`, Codex `/prompts:algorithms`) for
      list / show / run. To compare methods on the user's
@@ -95,12 +93,14 @@ after `doctor`. Do not invent a keyless path for those cards.
      `algorithm: {name, params}`; explicit `policies` / `evolve` fields in the
      same spec still override the algorithm's defaults. `plan` echoes what was
      resolved and what it costs.
-     For a quick first look at a named method, `agentdescent algorithms run
-     NAME PATH [cases.jsonl] --model <model> [--base-url <url>] --rounds 1
-     --workers 1` (same flags on `init`; add `--key-env` when several keys are
-     set — never guess a model) writes a one-round, one-worker spec and plans
-     it, so the call estimate is small; quote that estimate, then scale the
-     flags up once it works.
+     For a quick first look at a named method, call `algorithm_spec` with
+     `rounds`/`workers` 1/1 and the user's `model` / `base_url` (and `key_env`
+     when several keys are set — never guess a model): it writes a one-round,
+     one-worker spec and plans it, so the call estimate is small; quote that
+     estimate, then scale the rounds and workers up once it works. Without MCP:
+     `agentdescent algorithms run NAME PATH [cases.jsonl] --model <model>
+     [--base-url <url>] --rounds 1 --workers 1` (same flags on `init`; add
+     `--key-env` when several keys are set).
    - No data? Offer to draft 12 to 20 cases into `eval/cases.jsonl`
      (`{"prompt": ..., "gold": ...}` per line) and have the user check them.
      Fewer than 12 leaves under 4 held-out cases at the default `held_out_frac`

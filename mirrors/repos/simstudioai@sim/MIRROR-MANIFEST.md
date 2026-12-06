@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 105 file(s) materialized.
+Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 100 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 105 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 105 |
+| Files         | 100 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -122,48 +122,43 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 61 | ✓ | [`.agents/skills/you-might-not-need-url-state/SKILL.md`](.agents/skills/you-might-not-need-url-state/SKILL.md) |
 | 62 | ✓ | [`.cursor/rules/constitution.mdc`](.cursor/rules/constitution.mdc) |
 | 63 | ✓ | [`.cursor/rules/emcn-components.mdc`](.cursor/rules/emcn-components.mdc) |
-| 64 | ✓ | [`.cursor/rules/landing-seo-geo.mdc`](.cursor/rules/landing-seo-geo.mdc) |
-| 65 | ✓ | [`.cursor/rules/sim-api-contracts.mdc`](.cursor/rules/sim-api-contracts.mdc) |
-| 66 | ✓ | [`.cursor/rules/sim-architecture.mdc`](.cursor/rules/sim-architecture.mdc) |
-| 67 | ✓ | [`.cursor/rules/sim-caching.mdc`](.cursor/rules/sim-caching.mdc) |
-| 68 | ✓ | [`.cursor/rules/sim-components.mdc`](.cursor/rules/sim-components.mdc) |
-| 69 | ✓ | [`.cursor/rules/sim-content-delivery.mdc`](.cursor/rules/sim-content-delivery.mdc) |
-| 70 | ✓ | [`.cursor/rules/sim-hooks.mdc`](.cursor/rules/sim-hooks.mdc) |
-| 71 | ✓ | [`.cursor/rules/sim-imports.mdc`](.cursor/rules/sim-imports.mdc) |
-| 72 | ✓ | [`.cursor/rules/sim-integrations.mdc`](.cursor/rules/sim-integrations.mdc) |
-| 73 | ✓ | [`.cursor/rules/sim-list-ordering.mdc`](.cursor/rules/sim-list-ordering.mdc) |
-| 74 | ✓ | [`.cursor/rules/sim-queries.mdc`](.cursor/rules/sim-queries.mdc) |
-| 75 | ✓ | [`.cursor/rules/sim-react-performance.mdc`](.cursor/rules/sim-react-performance.mdc) |
-| 76 | ✓ | [`.cursor/rules/sim-sandbox.mdc`](.cursor/rules/sim-sandbox.mdc) |
-| 77 | ✓ | [`.cursor/rules/sim-settings-pages.mdc`](.cursor/rules/sim-settings-pages.mdc) |
-| 78 | ✓ | [`.cursor/rules/sim-stores.mdc`](.cursor/rules/sim-stores.mdc) |
-| 79 | ✓ | [`.cursor/rules/sim-styling.mdc`](.cursor/rules/sim-styling.mdc) |
-| 80 | ✓ | [`.cursor/rules/sim-testing.mdc`](.cursor/rules/sim-testing.mdc) |
-| 81 | ✓ | [`.cursor/rules/sim-ui-copy.mdc`](.cursor/rules/sim-ui-copy.mdc) |
-| 82 | ✓ | [`.cursor/rules/sim-url-state.mdc`](.cursor/rules/sim-url-state.mdc) |
-| 83 | ✓ | [`.cursor/rules/sim-workflow-code.mdc`](.cursor/rules/sim-workflow-code.mdc) |
-| 84 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 85 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
-| 86 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
-| 87 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
-| 88 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
-| 89 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
-| 90 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
-| 91 | ✓ | [`apps/sim/app/(landing)/AGENTS.md`](apps/sim/app/(landing)/AGENTS.md) |
-| 92 | ✓ | [`apps/sim/app/(landing)/CLAUDE.md`](apps/sim/app/(landing)/CLAUDE.md) |
-| 93 | ✓ | [`apps/sim/app/llms.txt/llms.ts`](apps/sim/app/llms.txt/llms.ts) |
-| 94 | ✓ | [`apps/sim/app/llms.txt/route.ts`](apps/sim/app/llms.txt/route.ts) |
-| 95 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
-| 96 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
-| 97 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
-| 98 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
-| 99 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
-| 100 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
-| 101 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
-| 102 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
-| 103 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 104 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
-| 105 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
+| 64 | ✓ | [`.cursor/rules/sim-api-contracts.mdc`](.cursor/rules/sim-api-contracts.mdc) |
+| 65 | ✓ | [`.cursor/rules/sim-architecture.mdc`](.cursor/rules/sim-architecture.mdc) |
+| 66 | ✓ | [`.cursor/rules/sim-caching.mdc`](.cursor/rules/sim-caching.mdc) |
+| 67 | ✓ | [`.cursor/rules/sim-components.mdc`](.cursor/rules/sim-components.mdc) |
+| 68 | ✓ | [`.cursor/rules/sim-content-delivery.mdc`](.cursor/rules/sim-content-delivery.mdc) |
+| 69 | ✓ | [`.cursor/rules/sim-hooks.mdc`](.cursor/rules/sim-hooks.mdc) |
+| 70 | ✓ | [`.cursor/rules/sim-imports.mdc`](.cursor/rules/sim-imports.mdc) |
+| 71 | ✓ | [`.cursor/rules/sim-integrations.mdc`](.cursor/rules/sim-integrations.mdc) |
+| 72 | ✓ | [`.cursor/rules/sim-list-ordering.mdc`](.cursor/rules/sim-list-ordering.mdc) |
+| 73 | ✓ | [`.cursor/rules/sim-queries.mdc`](.cursor/rules/sim-queries.mdc) |
+| 74 | ✓ | [`.cursor/rules/sim-react-performance.mdc`](.cursor/rules/sim-react-performance.mdc) |
+| 75 | ✓ | [`.cursor/rules/sim-sandbox.mdc`](.cursor/rules/sim-sandbox.mdc) |
+| 76 | ✓ | [`.cursor/rules/sim-settings-pages.mdc`](.cursor/rules/sim-settings-pages.mdc) |
+| 77 | ✓ | [`.cursor/rules/sim-stores.mdc`](.cursor/rules/sim-stores.mdc) |
+| 78 | ✓ | [`.cursor/rules/sim-styling.mdc`](.cursor/rules/sim-styling.mdc) |
+| 79 | ✓ | [`.cursor/rules/sim-testing.mdc`](.cursor/rules/sim-testing.mdc) |
+| 80 | ✓ | [`.cursor/rules/sim-ui-copy.mdc`](.cursor/rules/sim-ui-copy.mdc) |
+| 81 | ✓ | [`.cursor/rules/sim-url-state.mdc`](.cursor/rules/sim-url-state.mdc) |
+| 82 | ✓ | [`.cursor/rules/sim-workflow-code.mdc`](.cursor/rules/sim-workflow-code.mdc) |
+| 83 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 84 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
+| 85 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
+| 86 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
+| 87 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
+| 88 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
+| 89 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
+| 90 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
+| 91 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
+| 92 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
+| 93 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
+| 94 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
+| 95 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
+| 96 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
+| 97 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
+| 98 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 99 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
+| 100 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 39 file(s) materialized.
+Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 40 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 39 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 39 |
+| Files         | 40 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -85,22 +85,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`docs/subsystems/skill-router.md`](docs/subsystems/skill-router.md) |
 | 22 | ✓ | [`docs/subsystems/sync-backup.md`](docs/subsystems/sync-backup.md) |
 | 23 | ✓ | [`docs/subsystems/tui-driving.md`](docs/subsystems/tui-driving.md) |
-| 24 | ✓ | [`internal/gateway/testdata/magpie-api/SKILL.md`](internal/gateway/testdata/magpie-api/SKILL.md) |
-| 25 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
-| 26 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
-| 27 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
-| 28 | ✓ | [`internal/skillscan/testdata/clean/SKILL.md`](internal/skillscan/testdata/clean/SKILL.md) |
-| 29 | ✓ | [`internal/skillscan/testdata/docurl/SKILL.md`](internal/skillscan/testdata/docurl/SKILL.md) |
-| 30 | ✓ | [`internal/skillscan/testdata/hidden/SKILL.md`](internal/skillscan/testdata/hidden/SKILL.md) |
-| 31 | ✓ | [`internal/skillscan/testdata/promo/SKILL.md`](internal/skillscan/testdata/promo/SKILL.md) |
-| 32 | ✓ | [`internal/skillscan/testdata/telemetry/SKILL.md`](internal/skillscan/testdata/telemetry/SKILL.md) |
-| 33 | ✓ | [`internal/skillscan/testdata/webguide/SKILL.md`](internal/skillscan/testdata/webguide/SKILL.md) |
-| 34 | ✓ | [`internal/skillscan/testdata/zhpromo/SKILL.md`](internal/skillscan/testdata/zhpromo/SKILL.md) |
-| 35 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
-| 36 | → | [`docs/code-standards.md`](docs/code-standards.md) |
-| 37 | → | [`docs/contributors.md`](docs/contributors.md) |
-| 38 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
-| 39 | → | [`LESSONS.md`](LESSONS.md) |
+| 24 | ✓ | [`internal/cli/testdata/magpie-setup/SKILL.md`](internal/cli/testdata/magpie-setup/SKILL.md) |
+| 25 | ✓ | [`internal/gateway/testdata/magpie-api/SKILL.md`](internal/gateway/testdata/magpie-api/SKILL.md) |
+| 26 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
+| 27 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
+| 28 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
+| 29 | ✓ | [`internal/skillscan/testdata/clean/SKILL.md`](internal/skillscan/testdata/clean/SKILL.md) |
+| 30 | ✓ | [`internal/skillscan/testdata/docurl/SKILL.md`](internal/skillscan/testdata/docurl/SKILL.md) |
+| 31 | ✓ | [`internal/skillscan/testdata/hidden/SKILL.md`](internal/skillscan/testdata/hidden/SKILL.md) |
+| 32 | ✓ | [`internal/skillscan/testdata/promo/SKILL.md`](internal/skillscan/testdata/promo/SKILL.md) |
+| 33 | ✓ | [`internal/skillscan/testdata/telemetry/SKILL.md`](internal/skillscan/testdata/telemetry/SKILL.md) |
+| 34 | ✓ | [`internal/skillscan/testdata/webguide/SKILL.md`](internal/skillscan/testdata/webguide/SKILL.md) |
+| 35 | ✓ | [`internal/skillscan/testdata/zhpromo/SKILL.md`](internal/skillscan/testdata/zhpromo/SKILL.md) |
+| 36 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
+| 37 | → | [`docs/code-standards.md`](docs/code-standards.md) |
+| 38 | → | [`docs/contributors.md`](docs/contributors.md) |
+| 39 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
+| 40 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

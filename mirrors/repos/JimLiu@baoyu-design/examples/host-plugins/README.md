@@ -1,6 +1,6 @@
 # Example host plugins
 
-Six plugins for an Open Artifacts host (Node or Cloudflare), each one file. The guide that walks through them, with
+Eight plugins for an Open Artifacts host (Node or Cloudflare), each one file. The guide that walks through them, with
 real output, is [docs/plugins.md](../../docs/plugins.md). A plugin is listed in the operator's plugin list
 (`OA_PLUGINS`, or `plugins.json` in the data directory on Node):
 
@@ -10,12 +10,12 @@ real output, is [docs/plugins.md](../../docs/plugins.md). A plugin is listed in 
 
 `{"env": "NAME"}` reads a setting from an environment variable (a Worker secret on Cloudflare).
 
-Copy any of them anywhere (the data directory too). `header-auth`, `http-authz` and `company-jwt` import
+Copy any of them anywhere (the data directory too). `header-auth`, `http-authz`, `company-jwt` and `hosted-login` import
 `@openartifactsai/host-plugin`, which is not on npm and need not be installed: the host hands every plugin its own copy
 (on Node when the plugin loads, on Cloudflare when the Worker is built).
 
-Tests: `company-jwt.test.mjs` here (`node --test examples/host-plugins/company-jwt.test.mjs`); the other five in
-`packages/host-plugin/test/examples.test.ts`. Both use the test kit (`@openartifactsai/host-plugin/testing`). The five
+Tests: `company-jwt.test.mjs` and `hosted-login.test.mjs` here (`node --test examples/host-plugins/company-jwt.test.mjs`); the other six in
+`packages/host-plugin/test/examples.test.ts`. Both use the test kit (`@openartifactsai/host-plugin/testing`). Five of them
 also run together in a real Node host in `packages/host/test/plugins-node.test.ts`.
 
 **On Node**, from the Open Artifacts folder (`open-artifacts-host` in the messages is
@@ -59,6 +59,15 @@ A complete example with several hooks: signs people in from your company's JWT c
 its role on every artifact without lowering the site's own (`authz.role`), refuses public links (`guard`), and adds
 "My department" to the account menu (`ui`, `routes`). The session, once made, outlives the cookie: see the guide.
 
+## hosted-login.mjs
+
+A "Sign in with your company account" button (`auth.signIn`) that sends people to your own login page (`loginUrl`)
+and back. It sets `state: true`, so the site binds the round trip to the browser: `start` passes the site's `state` to
+the login page, which sends it back on the callback with an HS256 JWT (`key`, `issuer`) that carries the same `state`;
+the site calls `finish` only when the callback's `state` is this browser's. A token with `status: "closed"` is refused
+with the plugin's own sentence (`{reject}`), shown on the sign-in page. With `OA_AUTH=[]` it is the only way in, and
+the sign-in page goes straight to it.
+
 ## header-auth.mjs
 
 Signs people in from headers an authenticating proxy sets (`x-forwarded-email`, `x-forwarded-user`, optional groups).
@@ -100,3 +109,12 @@ Imports nothing.
 
 E-mails people an artifact is shared with, through any HTTP mail API (`apiUrl`, `apiKey`), from a template with the
 title, role and link. Imports nothing.
+
+## plan-limits.mjs
+
+Live sharing for the accounts in `paid` (e-mail addresses and `@domains`), and what everyone else's Share panel says: the
+`capabilities` hook tells a linked computer "no live sharing on this account; upgrade at `/upgrade`" (`upgradePath`,
+a page on your site that you serve), and `guard` refuses the publish (`link.publish`) with the same sentence, so a
+script that ignores the panel is stopped too. `freeArtifacts` (default 0, no limit) caps the artifacts such an account
+keeps outside the trash: `guard` refuses `artifact.create` and `artifact.import` beyond it, counted with
+`ctx.host.usage`. Only verified addresses count. Imports nothing.

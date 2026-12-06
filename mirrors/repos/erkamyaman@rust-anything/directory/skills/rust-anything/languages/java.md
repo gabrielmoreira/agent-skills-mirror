@@ -5,7 +5,9 @@ The bridge is typed JNI with a generated binary wire, in wrapper classes that ke
 interfaces, streams, generic and variadic methods stay in Java, and so does a method that reads app
 state: a singleton (`LocaleManager.instance()`, `getInstance()`), a static field that is not
 `final`, the clock or the default locale, directly or through the unit's other methods. Port its
-pure part with that state as parameters. When the unit imports classes from
+pure part with that state as parameters. `BigDecimal` and `BigInteger` stay in Java but hold no
+state: a `public static` seam with its own name that takes and returns their `toString()` text is
+bridged, and so are its callers. When the unit imports classes from
 outside it, set `CLASSPATH` to the jars and class folders the project builds against before
 `record`, `diff` and `bench`.
 
@@ -35,12 +37,21 @@ outside it, set `CLASSPATH` to the jars and class folders the project builds aga
 - **Printing doubles**: `Double.toString` prints the shortest decimal but never fewer than two
   digits (`4.9E-324`, where Rust's shortest form is `5e-324`), switches to exponent form from 1e7
   and below 1e-3 (`1.0E7`, `1.0E-4`), and keeps `.0` (`100.0`).
-- **Digits and letters**: `Integer.parseInt` accepts any Unicode decimal digit (`١٢` is 12).
+- **Digits and letters**: `Integer.parseInt`, `Long.parseLong`, `Character.digit` and
+  `new BigDecimal(String)` accept any Unicode decimal digit up to U+FFFF (`١٢` is 12, `１２`
+  too); the parsers read UTF-16 units, so they refuse a digit beyond it such as `𝟙`, which
+  `Character.digit(int, int)` on the code point takes.
   `Character.isLetterOrDigit` takes letters and decimal digits per UTF-16 unit, so nothing beyond
   U+FFFF; Rust's `char::is_alphanumeric` also takes `²`, `Ⅰ`, `½` and vowel signs. Match the
   original's rule by general category.
 - **Whitespace and regex**: `\s` is ASCII-only, where Rust's `split_whitespace` also splits at
-  U+00A0; `\w` is ASCII-only too, so write `[A-Za-z0-9_]` or `unicode(false)`.
+  U+00A0; `\w` is ASCII-only too, so write `[A-Za-z0-9_]` or `unicode(false)`. `String.trim()`
+  drops chars up to U+0020 only, and `Character.isWhitespace` leaves out U+00A0.
+- **Splitting**: `split(regex)` drops trailing empty strings, so `"12.".split("\\.")` is `["12"]`
+  and `".".split("\\.")` is empty, but `"".split("\\.")` is `[""]`; with a negative limit they
+  stay (`"12.".split("\\.", -1)` is `["12", ""]`).
+- **Absolute values**: `Math.abs(Integer.MIN_VALUE)` stays negative, so `Math.abs(s.hashCode()) % n`
+  can be negative: `wrapping_abs`, and `wrapping_rem` for `MIN_VALUE % -1`.
 - **Locale**: `toLowerCase()` and `toUpperCase()` without a `Locale` follow the default locale
   (Turkish turns `I` into `ı`); record on the locale the app runs with.
 - **Speed**: after the JIT a leaf method takes nanoseconds and a JNI call with strings costs more:
@@ -48,5 +59,7 @@ outside it, set `CLASSPATH` to the jars and class folders the project builds aga
 
 ## Recording
 
+- `gate` skips its held-out step for Java ports: the recorded cases are the only inputs checked,
+  so record real inputs (`--inputs`) for every shape, boundary and error path.
 - On a busy machine a JVM can print `[warning][perf,memops] Cannot use file` to stdout and fail a
   case: run the recorded app (`app record`) with `java -XX:-UsePerfData`.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `garrytan/gstack` — 26 default patterns, 8 followed patterns, 110 file(s) materialized.
+Mirror of `garrytan/gstack` — 26 default patterns, 8 followed patterns, 111 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `garrytan/gstack` — 26 default patterns, 8 followed patterns, 110 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 110 |
+| Files         | 111 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -146,36 +146,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 78 | ✓ | [`plan-devex-review/SKILL.md`](plan-devex-review/SKILL.md) |
 | 79 | ✓ | [`plan-eng-review/SKILL.md`](plan-eng-review/SKILL.md) |
 | 80 | ✓ | [`plan-tune/SKILL.md`](plan-tune/SKILL.md) |
-| 81 | ✓ | [`qa-only/SKILL.md`](qa-only/SKILL.md) |
-| 82 | ✓ | [`qa/SKILL.md`](qa/SKILL.md) |
-| 83 | ✓ | [`qm/sandbox/skills/gstack-plan/SKILL.md`](qm/sandbox/skills/gstack-plan/SKILL.md) |
-| 84 | ✓ | [`qm/sandbox/skills/gstack-review/SKILL.md`](qm/sandbox/skills/gstack-review/SKILL.md) |
-| 85 | ✓ | [`retro/SKILL.md`](retro/SKILL.md) |
-| 86 | ✓ | [`review/SKILL.md`](review/SKILL.md) |
-| 87 | ✓ | [`runaway-stopper/SKILL.md`](runaway-stopper/SKILL.md) |
-| 88 | ✓ | [`scrape/SKILL.md`](scrape/SKILL.md) |
-| 89 | ✓ | [`setup-browser-cookies/SKILL.md`](setup-browser-cookies/SKILL.md) |
-| 90 | ✓ | [`setup-deploy/SKILL.md`](setup-deploy/SKILL.md) |
-| 91 | ✓ | [`setup-gbrain/SKILL.md`](setup-gbrain/SKILL.md) |
-| 92 | ✓ | [`ship/SKILL.md`](ship/SKILL.md) |
-| 93 | ✓ | [`SKILL.md`](SKILL.md) |
-| 94 | ✓ | [`skillify/SKILL.md`](skillify/SKILL.md) |
-| 95 | ✓ | [`spec/SKILL.md`](spec/SKILL.md) |
-| 96 | ✓ | [`sync-gbrain/SKILL.md`](sync-gbrain/SKILL.md) |
-| 97 | ✓ | [`test-audit/SKILL.md`](test-audit/SKILL.md) |
-| 98 | ✓ | [`test/fixtures/context-bill/tree-a/alpha/SKILL.md`](test/fixtures/context-bill/tree-a/alpha/SKILL.md) |
-| 99 | ✓ | [`test/fixtures/context-bill/tree-a/beta/SKILL.md`](test/fixtures/context-bill/tree-a/beta/SKILL.md) |
-| 100 | ✓ | [`ubicloud/SKILL.md`](ubicloud/SKILL.md) |
-| 101 | ✓ | [`unfreeze/SKILL.md`](unfreeze/SKILL.md) |
-| 102 | ✓ | [`write-skill/SKILL.md`](write-skill/SKILL.md) |
-| 103 | → | [`docs/BROWSER_INTERNALS.md`](docs/BROWSER_INTERNALS.md) |
-| 104 | → | [`docs/CHANGELOG_STYLE.md`](docs/CHANGELOG_STYLE.md) |
-| 105 | → | [`docs/howto-ios-testing-with-gstack.md`](docs/howto-ios-testing-with-gstack.md) |
-| 106 | → | [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) |
-| 107 | → | [`docs/SLOP_SCAN.md`](docs/SLOP_SCAN.md) |
-| 108 | → | [`docs/support-tiers.md`](docs/support-tiers.md) |
-| 109 | → | [`docs/test-value-bar.md`](docs/test-value-bar.md) |
-| 110 | → | [`docs/TESTING_INTERNALS.md`](docs/TESTING_INTERNALS.md) |
+| 81 | ✓ | [`port/SKILL.md`](port/SKILL.md) |
+| 82 | ✓ | [`qa-only/SKILL.md`](qa-only/SKILL.md) |
+| 83 | ✓ | [`qa/SKILL.md`](qa/SKILL.md) |
+| 84 | ✓ | [`qm/sandbox/skills/gstack-plan/SKILL.md`](qm/sandbox/skills/gstack-plan/SKILL.md) |
+| 85 | ✓ | [`qm/sandbox/skills/gstack-review/SKILL.md`](qm/sandbox/skills/gstack-review/SKILL.md) |
+| 86 | ✓ | [`retro/SKILL.md`](retro/SKILL.md) |
+| 87 | ✓ | [`review/SKILL.md`](review/SKILL.md) |
+| 88 | ✓ | [`runaway-stopper/SKILL.md`](runaway-stopper/SKILL.md) |
+| 89 | ✓ | [`scrape/SKILL.md`](scrape/SKILL.md) |
+| 90 | ✓ | [`setup-browser-cookies/SKILL.md`](setup-browser-cookies/SKILL.md) |
+| 91 | ✓ | [`setup-deploy/SKILL.md`](setup-deploy/SKILL.md) |
+| 92 | ✓ | [`setup-gbrain/SKILL.md`](setup-gbrain/SKILL.md) |
+| 93 | ✓ | [`ship/SKILL.md`](ship/SKILL.md) |
+| 94 | ✓ | [`SKILL.md`](SKILL.md) |
+| 95 | ✓ | [`skillify/SKILL.md`](skillify/SKILL.md) |
+| 96 | ✓ | [`spec/SKILL.md`](spec/SKILL.md) |
+| 97 | ✓ | [`sync-gbrain/SKILL.md`](sync-gbrain/SKILL.md) |
+| 98 | ✓ | [`test-audit/SKILL.md`](test-audit/SKILL.md) |
+| 99 | ✓ | [`test/fixtures/context-bill/tree-a/alpha/SKILL.md`](test/fixtures/context-bill/tree-a/alpha/SKILL.md) |
+| 100 | ✓ | [`test/fixtures/context-bill/tree-a/beta/SKILL.md`](test/fixtures/context-bill/tree-a/beta/SKILL.md) |
+| 101 | ✓ | [`ubicloud/SKILL.md`](ubicloud/SKILL.md) |
+| 102 | ✓ | [`unfreeze/SKILL.md`](unfreeze/SKILL.md) |
+| 103 | ✓ | [`write-skill/SKILL.md`](write-skill/SKILL.md) |
+| 104 | → | [`docs/BROWSER_INTERNALS.md`](docs/BROWSER_INTERNALS.md) |
+| 105 | → | [`docs/CHANGELOG_STYLE.md`](docs/CHANGELOG_STYLE.md) |
+| 106 | → | [`docs/howto-ios-testing-with-gstack.md`](docs/howto-ios-testing-with-gstack.md) |
+| 107 | → | [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) |
+| 108 | → | [`docs/SLOP_SCAN.md`](docs/SLOP_SCAN.md) |
+| 109 | → | [`docs/support-tiers.md`](docs/support-tiers.md) |
+| 110 | → | [`docs/test-value-bar.md`](docs/test-value-bar.md) |
+| 111 | → | [`docs/TESTING_INTERNALS.md`](docs/TESTING_INTERNALS.md) |
 
 ---
 

@@ -25,6 +25,14 @@ Node.js `24+` (`package.json` `engines`). Use `npm`. The database is MySQL 8 thr
 - Sealed env files live in `config/secrets/`. Secrets are Tencent Cloud SSM references (`ssm:AUTH_SECRET`, …). SSM secret names: `innoscale-docker-local`, `innoscale-docker-online`. Publish/materialize with `scripts/ssm-env.ps1` / `scripts/ssm-env.sh`. Never commit `.env.docker.local` / `.env.docker.online` or plaintext cloud API keys.
 - CLI plugin path is `plugins/innoscale-cli` (bin `innoscale`). Auth cookies are `INNOSCALE_session*`.
 
+## Keycloak Daily And Prod
+
+Daily and prod are separate Keycloak realms. `docker-up-local` / `docker-up-online` only probe OIDC discovery, then start the app and gateway. They do not copy authentication flows or the login theme. A login/register mismatch is realm drift. Fix that realm. Do not start by changing application redirects.
+
+Daily is the reference for realm `innoscale`: `browserFlow=browser-idf`, `loginTheme=innoscale`, `registrationFlow=innoscale-registration`. Inside `browser-idf forms`, `auth-username-form` is REQUIRED and ordered before REQUIRED `auth-password-form`; `auth-username-password-form` stays DISABLED. Discovery HTTP 200 does not prove this. An unauthenticated `/api/auth/oidc/start` that returns 400 `login-error` with 「邮箱或密码不正确」 means the password form ran before any username was collected. The theme then treats that copy as an unknown account and opens registration. Procedure, including why `raise-priority` is a no-op when both priorities are 0: `docs/开发说明.md` §7.1.
+
+Do not delete users or copy identities across environments. Theme auto-redirect lives in `deploy/keycloak/themes/innoscale/login/resources/js/innoscale-auth.js`; repair the flow before editing that script. The registration-resume provider is `deploy/keycloak/providers/registration-resume`.
+
 ## Where Code Belongs
 
 Product code and the runbook:
@@ -117,6 +125,17 @@ Preferred branch prefixes: `feature/`, `fix/`, `docs/`, `chore/`.
 ```
 
 Examples: `feat(agent): add runtime capability probe`, `fix(workspace): guard invalid root path`.
+
+### WorkBuddy Collaboration Markers
+
+A WorkBuddy session may continue work that Codex left uncommitted in the same tree. Keep the two sides separable:
+
+- Start the subject with `[workbuddy]`, e.g. `[workbuddy] fix(research-ideation): retry empty model output`.
+- Add trailers `WorkBuddy-Session: <session id>` and `WorkBuddy-Base: <HEAD sha when the session started>`.
+- Tag every WorkBuddy commit with an annotated tag `workbuddy/YYYYMMDD-HHmm-<slug>`.
+- Never amend, rebase, or force-push Codex commits; append new commits on top.
+- Inspect or restore: `git tag -l 'workbuddy/*'`, `git show <tag>`, `git revert <tag>`.
+- Stage only WorkBuddy files. Leave Codex's uncommitted changes in the working tree unless asked to checkpoint them.
 
 ## Handoff
 

@@ -23,6 +23,14 @@ someone set up for you), and Open Artifacts installed in your agent app (see the
 short name you choose (`work`, `home`). The connection is called the **Link** in the code and logs. Your computer's
 Open Artifacts is the **daemon**.
 
+**Sites.** A site you connect is one of the **sites** an artifact can be shared to ([Sharing](sharing.md#sites)): the
+same list holds this network, the official share service and the sites you add. The newer spellings of what this guide
+runs are `open-artifacts site add <url> --name <name>` for `remote add <name> <url>`, `site list | status | remove |
+default` for `remote list | status | remove | default`, `share <id> --site <name> --sync live` for `publish <id>`,
+`share <id> --stop --site <name>` for `unpublish <id>`, and `config set sharing.autoShare auto|manual` for `remote auto
+on|off`. Both spellings work and do the same; a site added with either is in `remote list` and in `site list`. The steps
+below use the older ones, whose output was run.
+
 **The command.** `open-artifacts` below is the CLI that comes with every plugin and the skill. How to run it depends
 on where you are:
 
@@ -106,7 +114,8 @@ The page says, with your own code:
 > **Link a computer** — Open Artifacts daemon asks to be linked to your account. It says it is open-artifacts 0.16.1.
 > Code: HRHX-MHGN. You are signed in as Owner. Once linked, it can publish artifacts to this site and read and change
 > the artifacts you own here, and it hears comments and requests sent to your agent. Only approve a code you started
-> yourself.
+> yourself. It can also change who may open the artifacts you own here: share them with people, turn their links on or
+> off, and make them public where this site allows it.
 
 Check the code matches, then **Approve**. The terminal then prints:
 
@@ -115,6 +124,16 @@ Linked work (https://artifacts.example.com) as Owner.
 ```
 
 (`Owner` is the owner-key account's name; other accounts show their name or email.)
+
+**What the computer may do once linked.** It publishes, syncs and unpublishes the artifacts you own on the site, and
+hears your agent's comments and requests. It may also read and change the sharing of those artifacts (who they are
+shared with, the general access, the role links and their guests, the export and ask-the-agent settings), so the Share
+panel on your computer manages a published artifact without opening the site. That goes through the site's own rules:
+its limits (`OA_LINK_MAX_ROLE`, `OA_PUBLIC_ACCESS`), its plugins' `share.change` guard, and its audit log, which names
+the computer. It never manages an artifact someone else owns, even one shared with you. A computer linked before a site
+offered this keeps working for everything else, but it may not change sharing until it is connected to the site again
+and you approve it once more (the site answers it `scope_missing`). A token made in advance (`link-token`, below) does
+not carry it either.
 
 **Without a browser at all (tests only).** The approval is an ordinary form post, so a script that holds a session
 cookie of the person can approve the code. This is how the run for this guide approved it, with the owner key the
@@ -275,7 +294,8 @@ from the site. Publishing again works.
 
 An agent with a shell could run this command line too, so the CLI looks for the variables agent apps set in their
 agents' commands and refuses `publish`, `unpublish`, `remote add`, `remote remove`, `remote default` and `remote auto`
-when one is set. The full list (`packages/daemon/src/agent-session.ts`):
+(and their newer spellings: `site add | login | logout | remove | default | enable | disable`, and `share` with
+`--site`) when one is set. The full list (`packages/daemon/src/agent-session.ts`):
 
 | Variable | Set by |
 | --- | --- |
@@ -305,7 +325,8 @@ Share panel, or the exact command for their own terminal), and wait. Do not unse
 or call the daemon's routes to get round it. Once the person says it is done, check with `open-artifacts remote status`
 (allowed in an agent session).
 
-`agentMayPublish` (below) lets `publish` and `unpublish` through for that one site; nothing lets the others through.
+`agentMayPublish` (below) lets `publish` and `unpublish` (and `share <id> --site <site>` and its `--stop` for a live
+share) through for that one site; nothing lets the others through.
 This is a guard rail, not a lock: the agent runs as the person's own user. The daemon logs every publish, unpublish,
 data confirmation and site change with who asked (`asked by the open-artifacts command line, route …`).
 
@@ -325,7 +346,9 @@ dashboard with a live connector was published while writing this guide).
 ## The default site and publishing by itself
 
 - The **default site** is the one `publish` and the Share panel use when none is named. The first site you add is the
-  default; with one site, it is always that one.
+  default while you have chosen none; with one site, it is always that one. It is `sharing.defaultSite` in your settings
+  (the older `cloud.default` is still read); `site default <site>` is the newer spelling of the command below, and
+  `site default --clear` says you want none chosen.
 
   ```bash
   open-artifacts remote default work
@@ -347,11 +370,15 @@ dashboard with a live connector was published while writing this guide).
   `remote auto off` answers `New artifacts are published only when you publish them.`
 
   The Share panel has the same switch, **Publish new artifacts automatically**, and with more than one site a
-  **Default site** picker. No agent tool can change either.
+  **Default site** picker. No agent tool can change either. The switch is `sharing.autoShare` (`auto` or `manual`) in
+  your settings; the older `cloud.publish` is still read, and `config set sharing.autoShare auto` does the same as
+  `remote auto on`.
 
 - **Letting an agent publish.** By default `Artifact {action: "share", url, cloud: "<site>"}` is refused with
-  "Only the person publishes an artifact to the cloud". The person can allow it for one site in
-  `<OPEN_ARTIFACTS_HOME>/settings.json`: `{"remotes": {"work": {"agentMayPublish": true}}}`. Not run here.
+  "Only the person publishes an artifact to the cloud". The person can allow it for one site with
+  `open-artifacts site <site> --agent-may-publish on` in their own terminal, which writes it to
+  `<OPEN_ARTIFACTS_HOME>/settings.json`: `{"sharing": {"sites": {"work": {"agentMayPublish": true}}}}`; the older
+  `{"remotes": {"work": {"agentMayPublish": true}}}` is still read. Not run here.
 
 ## Set computers up in advance
 
@@ -365,6 +392,8 @@ when it starts:
 | `OPEN_ARTIFACTS_REMOTE_TOKEN` | A Link token: signs in once with no browser approval. Without it, the daemon starts an approval and shows its link in `remote status`, the Share panel and the agent's next tool result. |
 | `OPEN_ARTIFACTS_PUBLISH` | `auto` (publish new artifacts by themselves) or `manual`. |
 | `OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP` | `1`: allow plain http for this address even if it is not private. |
+| `OPEN_ARTIFACTS_DEFAULT_SITE` | The default site's name (`official`, or a site's name): `sharing.defaultSite` while you have chosen none. |
+| `OPEN_ARTIFACTS_OFFICIAL_SITE` | `0`, `false`, `no` or `off`: this computer does not offer the official site at all. It is turned off and cannot be turned on, for a team whose artifacts may only go to its own site. |
 | `OPEN_ARTIFACTS_PLUGIN_REMOTE` | Set by a plugin's own setting (Claude Code, Cursor); used only when `OPEN_ARTIFACTS_REMOTE` is unset. |
 
 `<OPEN_ARTIFACTS_HOME>/preset.json` takes the same keys, for apps that do not pass the environment on:

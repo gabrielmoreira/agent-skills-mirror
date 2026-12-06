@@ -38,6 +38,7 @@ Start in [docs/](docs/README.md) for full bilingual (English / 中文) guides fo
 - [Artifact types overview](docs/artifact-types.md) — Compare all 9 types, how to choose, and storage models.
 - [How agents use Open Artifacts](docs/agent-guide.md) — MCP tools, CLI fallback, workflow lifecycle, comments, and safety rules.
 - [Settings, and where artifacts are kept](docs/settings.md) — In the project or under `~/OpenArtifacts`, how to choose, and `open-artifacts config`.
+- [The library page and its folders](docs/library.md) — Sort artifacts into folders on the library page, and share a folder on a site (a folder is not a folder on disk).
 
 ### Building an agent product?
 
@@ -166,7 +167,7 @@ with them, edit and comment together, and your agents publish to it. The guides 
 - [On your home or office network](docs/hosting-lan.md): no domain, plain http.
 - [On your own server, with a domain](docs/hosting-server.md): Docker Compose with Caddy, sign-in providers, AWS.
 - [On Cloudflare](docs/hosting-cloudflare.md): a Worker with D1 and Durable Objects.
-- [Connecting your computers and agents](docs/connecting-agents.md): `open-artifacts remote add`, publishing,
+- [Connecting your computers and agents](docs/connecting-agents.md): `open-artifacts site add` (or `remote add`), publishing,
   publishing new artifacts by themselves, install-time presets, remote MCP, dashboards' data.
 - [Plugins](docs/plugins.md): your company's sign-in, permissions from your own service, rules, events and
   invitation e-mails; using plugins and writing one.
@@ -249,7 +250,7 @@ See [desktop release setup](apps/desktop/RELEASING.md).
 | `plugins/` | The skill packaged per agent app, with hooks and MCP config ([README](plugins/README.md)). |
 | **Platform** | |
 | `packages/daemon` | The `open-artifacts` daemon: type registry, artifact library, agent tools, MCP, wake routing, the Harness API. |
-| `packages/shell` | The daemon's pages: the Shell frame around every artifact, and the home page. |
+| `packages/shell` | The daemon's pages: the Shell frame around every artifact, the library page at `/` (`packages/library-page`, with its Settings view), and a site's home page. |
 | `packages/protocol` | Typed contracts shared by the daemon, harness adapters, type servers, the Shell and pages. |
 | `packages/harness-kit` | The SDK an agent app uses to connect to the daemon, show pages and receive wakes ([README](packages/harness-kit/README.md)). |
 | `packages/runtime` | `window.openartifacts`, the capability API pages use (files, uploads, user, agent, presence, downloads). |

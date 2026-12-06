@@ -110,7 +110,7 @@ in all upload and public download checks. No mutable branch feed, update server 
 The app checks the public `openartifactsai/open-artifacts` GitHub Releases API 15 seconds after launch and every 6 hours,
 selecting the highest newer stable `desktop-v*` release with an uploaded arm64 ZIP and feed. Drafts, prereleases,
 npm tags and releases without update metadata are skipped. API or metadata failures show a retryable error.
-Settings → Desktop application updates and the app menu's Check for App Updates offer manual checks. A newer version
+Settings → Service & updates and the app menu's Check for App Updates offer manual checks. A newer version
 adds an Update button at the bottom of the sidebar, to the right of Settings; with no update, the button is absent.
 Clicking it starts the download and opens a window with actual byte progress, percentage and transferred/total MB.
 Cancel Download stops the remote transfer; closing the window lets it continue in the background. Automatic

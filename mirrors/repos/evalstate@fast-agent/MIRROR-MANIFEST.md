@@ -60,7 +60,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`design/fast-agent-system/SKILL.md`](design/fast-agent-system/SKILL.md) |
+| 2 | ✓ | [`docs/design/fast-agent-system/SKILL.md`](docs/design/fast-agent-system/SKILL.md) |
 | 3 | ✓ | [`docs/docs/guides/skills.md`](docs/docs/guides/skills.md) |
 | 4 | ✓ | [`examples/hf-toad-cards/skills/pr-writing-review/SKILL.md`](examples/hf-toad-cards/skills/pr-writing-review/SKILL.md) |
 | 5 | ✓ | [`examples/hf-toad-cards/skills/session-investigator/SKILL.md`](examples/hf-toad-cards/skills/session-investigator/SKILL.md) |

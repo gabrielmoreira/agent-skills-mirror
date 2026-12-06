@@ -88,8 +88,8 @@ Mirror of `morluto/rea` — 26 default patterns, 49 followed patterns, 184 file(
 - `docs/readme/README_hi.md`
 - `docs/readme/README_nl.md`
 - `docs/readme/README_bn.md`
-- `docs/reference/supported-targets.md`
 - `docs/getting-started/installation.md`
+- `docs/reference/supported-targets.md`
 - `docs/getting-started/cli.md`
 - `docs/reference/mcp-contracts.md`
 - `docs/getting-started/mcp-prompts.md`

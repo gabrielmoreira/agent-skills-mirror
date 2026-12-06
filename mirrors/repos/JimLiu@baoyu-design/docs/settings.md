@@ -3,7 +3,8 @@
 [中文](settings.zh-CN.md)
 
 An artifact is a folder on your disk. This page says where a new one goes, how you choose, and where Open Artifacts
-keeps its settings: one file of your own, and an optional file in a project.
+keeps its settings: one file of your own, and an optional file in a project. The home page's Settings view is
+[below](#settings-on-the-home-page).
 
 ## Where a new artifact goes
 
@@ -55,13 +56,11 @@ Artifacts you make on the home page (no session) go to `~/OpenArtifacts/artifact
 "This project's artifacts" (what `Artifact {action: "list"}` shows a session, and what `quickstart` offers to reuse) are
 the ones made for the project, wherever their folders are, plus any whose folder is inside the session's folder.
 
-You see the projects too. On the home page (`open-artifacts open`) each card names the project its artifact was made
-for (the full folder shows when you point at it), and when your artifacts are of more than one project a row above the
-list narrows it to one: **All**, each project with how many artifacts it has, and **No project** for the ones made on
-the home page or before projects were kept. Two projects of one name are told apart by the folder each is in
-(`app (work)`, `app (play)`). In Open Artifacts Desktop the library says the project under each title, its filter menu
-has a **Project** submenu, the search finds a project by its path, and a row in the sidebar shows the project when you
-point at it.
+You see the projects too. On the home page (`open-artifacts open`, the library page Open Artifacts Desktop shows as its
+home tab too) each card says the project its artifact was made for under its title (the folder shows when you point at
+it), the filter menu has a **Project** submenu with **No project** for the ones made on the home page or before
+projects were kept, and the search finds a project by its path. Two projects of one name are told apart by the folder
+each is in (`app (work)`, `app (play)`). In Desktop a row in the sidebar shows the project when you point at it too.
 
 ### Choosing
 
@@ -115,8 +114,8 @@ every app and project on this computer. Only what you changed is in it. The keys
 
 Its other keys (types, trusted projects, sites, the port, the runtime) have commands of their own: see
 [Making your own artifact types](custom-types.md), [Connecting your computers and agents](connecting-agents.md) and
-[Runtime and updates](integrating/runtime.md); `share` (the share service and whether sharing to the web is on) is in
-[Sharing an artifact to the web](sharing.md#settings). An install preset (`preset.json`) is a different thing: it gives a
+[Runtime and updates](integrating/runtime.md); `sharing` (the sites artifacts are shared to, the default site, whether sharing to the web is on, automatic sharing) is in
+[Sharing an artifact to the web](sharing.md#settings); the older `share`, `cloud` and `remotes` keys it replaces are still read. An install preset (`preset.json`) is a different thing: it gives a
 computer its site at install time and sets nothing on this page.
 
 ### The project's file
@@ -169,9 +168,10 @@ open-artifacts config set artifactsDir docs/artifacts --project   # in this proj
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `share.endpoint`, `share.enabled`.
-  `--project` and `--local` take the first two. The `share.*` keys are about
-  [sharing an artifact to the web](sharing.md#settings).
+- **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `sharing.enabled`,
+  `sharing.defaultSite`, `sharing.autoShare`, and the older `share.endpoint` and `share.enabled` (written as the
+  `sharing` keys that replaced them). `--project` and `--local` take the first two. The `sharing` keys are about
+  [sharing an artifact to the web](sharing.md#settings), and only your own file has them.
 - **Which project:** the one the current folder is in; `--workspace <dir>` names another. `--harness <name>` makes
   `list` and `get` answer for that app's sessions (`--harness claude-code`).
 - `list` gives each value a `source`: `local` (you, for this project), `project` (its file), `user` (you),
@@ -198,6 +198,39 @@ an install, an older app or plugin and your own files carry on as they were. New
 | A self-hosted site's data `~/.open-artifact-host` | `~/.open-artifacts-host` | Used while `OA_DATA_DIR` is not set and only the old folder is there ([Self-hosting](hosting.md)). |
 | The Motion voice-over package in `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/tts` | Used where it is; a new install goes into the new folder. |
 
+## Settings on the home page
+
+The home page (`open-artifacts open`, or the daemon's address, `http://127.0.0.1:<port>/`) is the library page, the
+same one as Open Artifacts Desktop's home tab, the Open Artifacts page in DeepSeek Harness's sidebar and Antigravity's
+Open Artifacts view. Under its title are two tabs: **Artifacts** (the library, with search, filters, the layout and New
+at the end of the row) and **Settings**. The Settings tab shows the settings in the same place, under the same title and
+tabs; the sections are listed on the left (a row of pills when the page is narrow, as in a side panel). The Artifacts
+tab, or the browser's Back, returns to the library.
+
+| Section | What you do there |
+| --- | --- |
+| **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). |
+| **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). |
+| **Access & limits** | **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
+| **Usage** | Each artifact's model calls and tokens today, this month and in all; **Export JSON** or **Export CSV**. |
+| **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types, and the types on the sites you connected ([Your own types](custom-types.md)). |
+| **About** | The version running, **Check for updates**, an update when one is offered, and the changelog. |
+
+On the daemon's page the address follows the section, `#settings/<section>`: `http://127.0.0.1:<port>/#settings/types`
+opens Types, and the browser's Back button returns to the library. `#models`, the address from before, opens Models.
+The old address of the home page, `/_open-artifacts/home/`, takes you to `/`.
+
+In Open Artifacts Desktop, **Settings** in the sidebar opens the same view in the home tab, with the app's own
+sections around these: General, Artifacts, Models, Access & limits, Usage, Types, Service & updates, Advanced. In
+DeepSeek Harness the runtime comes with the plugin, so About shows the plugin's update; the runtime is not updated
+from there on its own.
+
+On a [site](hosting.md) the home page is the same page, titled with the site's name. Its Settings has the site's own
+sections, each only where it applies: **Types** (the types published to the site that you may see, each a link to its
+page), **Models**, **Access & limits** and **Usage** (your model keys kept in this browser, when the site lets viewers
+use their own key), and **Trash** (Restore, and Delete forever for the owner). Someone not signed in has no Settings.
+`/#types`, `/#models` and `/#trash`, the site's addresses from before, open those sections.
+
 ## Models, permissions and connectors
 
 A page can ask a model to write (`use("sample")`), and so can a built-in editor (Sheets). You choose which **model
@@ -208,13 +241,13 @@ in an artifact's folder, so an export or a copy carries none of it.
 
 | File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds | Changed in |
 | --- | --- | --- |
-| `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, and the model and effort you chose for each agent app's command line (`harness`). Written with mode `0600`; a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | The home page's **Settings → Models**; the consent dialog's **Add a model source…** |
-| `grants.json` | What you allowed: one artifact, every artifact of a type, or every artifact (**Always allow**); a page refused with **Not this page**; and each artifact's connector permissions. A deleted artifact's entries go with it. | The dialog a page's first call opens; the page's **AI models** panel; **Settings → Models → Permissions** |
-| `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), duration, result. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record |
+| `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, and the model and effort you chose for each agent app's command line (`harness`). Written with mode `0600`; a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | **Settings → Models** on the home page; the consent dialog's **Add a model source…** |
+| `grants.json` | What you allowed: one artifact, every artifact of a type, or every artifact (**Always allow**); a page refused with **Not this page**; and each artifact's connector permissions. A deleted artifact's entries go with it. | The dialog a page's first call opens; the page's **AI models** panel; **Settings → Access & limits** |
+| `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), duration, result. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record (shown in **Settings → Usage**) |
 | `connectors.json` (`$OPEN_ARTIFACTS_CONNECTORS` names another path) | Your connectors: the MCP servers pages and Data dashboards may call. | By hand ([Data](types/data.md)) |
 | `connector-usage.json` | Each artifact's calls per connector and tool: counts, failures, the last call. Never arguments or results. | Nothing: a record |
 
-The limits in `models.json`, both in **Settings → Models → Limits**:
+The limits in `models.json`, both in **Settings → Access & limits**:
 
 | Key | Default | Means |
 | --- | --- | --- |

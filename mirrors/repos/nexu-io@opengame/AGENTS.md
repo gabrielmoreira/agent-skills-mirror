@@ -52,6 +52,7 @@ When applying or migrating an existing shared control in Studio, follow the [ODU
 For Open Design UI work, choose the repository-local Skill by intent. Use [odui-dev](.agents/skills/odui-dev/SKILL.md) for the local catalogue and live preview, [odui-build](.agents/skills/odui-build/SKILL.md) to create or evolve a component, [odui-apply](.agents/skills/odui-apply/SKILL.md) to adopt an existing component in Studio, and [odui-check](.agents/skills/odui-check/SKILL.md) before review. The component registry and component guide remain the shared source of truth.
 For restrained frontend page, modal, motion, and bundle performance reviews or before/after optimization benchmarks, use [web-perf-review](.agents/skills/web-perf-review/SKILL.md).
 When creating, upgrading, or auditing Game Studio template covers (for either `templates/games/<id>/cover.webp` or standalone CMS/CDN uploads), follow [opengame-template-cover](.agents/skills/opengame-template-cover/SKILL.md).
+When creating, compiling, validating, or contributing built-in 3D white-box prop kits under `templates/game-kits/props/` with Forma, follow [opengame-prop-kit](.agents/skills/opengame-prop-kit/SKILL.md).
 
 ## Shared design system — required for every Agent
 

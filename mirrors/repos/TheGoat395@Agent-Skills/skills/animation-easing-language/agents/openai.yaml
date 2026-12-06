@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animation Easing Language"
+  short_description: "Define coherent motion timing and easing"
+  default_prompt: "Use $animation-easing-language to define coherent motion timing and easing, matching the requested scope and existing project."

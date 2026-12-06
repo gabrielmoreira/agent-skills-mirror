@@ -12,7 +12,7 @@ carries when no daemon answers. Run them with `call(name, args, caller)` (`tools
 
 | Tool | Actions | For |
 | --- | --- | --- |
-| `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `delete`, `share` | making, finding, writing, showing and removing artifacts |
+| `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share` | making, finding, writing, showing and removing artifacts, and copying one shared to the web or a design canvas shared on claude.ai (`import`) |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | the documents of types that keep a store (boards, dashboards, films) |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page |
 
@@ -62,7 +62,7 @@ cannot set it: the daemon removes one a type server sends.
 | Kind | Meaning | Actions |
 | --- | --- | --- |
 | `read` | reads only | `Artifact` `quickstart`, `list`, `read`; `ArtifactData` `get`, `list`, `query`; `ArtifactComments` `read`, `wait` |
-| `write` | writes the artifact's own folder or store | `Artifact` `publish`, `call`; every other `ArtifactData` action, `delete` included (it removes one document); `ArtifactComments` `reply`, `resolve`, `reopen` |
+| `write` | writes the artifact's own folder or store | `Artifact` `publish`, `call`, `import` (a new artifact, copied from a copy link or a claude.ai link); every other `ArtifactData` action, `delete` included (it removes one document); `ArtifactComments` `reply`, `resolve`, `reopen` |
 | `ui` | changes what the person sees | `Artifact` `open` |
 | `remove` | removes an artifact or takes it from another session | `Artifact` `delete`, `adopt` |
 | `person` | only reports what a person does | `Artifact` `share` |
@@ -85,7 +85,11 @@ another computer.
 | `ArtifactComments` | every action but `wait` |
 
 For a type on this computer nothing leaves it. The tool annotation `openWorldHint` is `true` only while an enabled remote
-type is installed. Types say `remote` (and `origin`) wherever they are listed, so your agent and your UI can tell before
+type is installed. `Artifact` `import` reads from the web but sends nothing of this computer's: it asks the share
+service its copy link names for that share's files (no token, no cookie, no redirect followed), or, for a claude.ai
+link, claude.ai and that artifact's content origin for a design canvas's files (no token, no cookie, no redirect
+followed but the one to the canvas's current version on that same origin), and the person can see the link in the
+call before it runs; the hosted MCP of a site does not offer it (`unsupported`). Types say `remote` (and `origin`) wherever they are listed, so your agent and your UI can tell before
 the call. A path on this computer is never sent to a remote type: such a call is refused with `unsupported`.
 [Remote types](remote-types.md) has the details.
 
@@ -118,7 +122,7 @@ await oa.attach({ session: 'sub-7', workspace, role: 'subagent', may: { create: 
 
 | Field | Refuses |
 | --- | --- |
-| `create` | `Artifact` `publish` with `type_url`; `adopt` of a folder |
+| `create` | `Artifact` `publish` with `type_url`; `adopt` of a folder; `import` |
 | `modify` | `Artifact` `publish` with `url`; `call` of an action whose effect is `write`; `adopt` of an artifact without an owner or of its own; every `ArtifactData` action of kind `write` (`set`, `update`, `delete`, `str_replace`, `batch`) |
 | `remove` | `Artifact` `delete`; `adopt` of another session's artifact |
 | `reply` | `ArtifactComments` `reply`, `resolve`, `reopen` |

@@ -36,7 +36,8 @@ Private, not published.
 - **Goal Keeper** (`onGoalCommand(io, key, sessionId, args)`): `/goal
   <condition>` starts an `active` goal (the same condition while it is
   `active` or `paused` keeps the running record; another condition replaces
-  it with a fresh one), `/goal clear` marks it `cleared` (a `met` or
+  it with a fresh one), `/goal clear` (or an alias the native `/goal` takes for it, in any case:
+  `CLEAR_WORDS`) marks it `cleared` (a `met` or
   `cleared` goal is left as is), a bare `/goal` changes nothing.
 - **Restore after /clear** (`carryGoalAcrossClear(io, fromKey, to, native)`):
   `native` is what the old session's transcript last said about its goal
@@ -59,7 +60,49 @@ Private, not published.
   refused re-arm can be retried. `settleGoal` marks an `active`/`paused` goal
   `met`/`cleared` when the transcript says so (`nativeEnding`,
   whitespace-insensitive condition match).
-- **Status** (`statusReport(goal, usage?)`, `statusLine(goal, usage)`,
+- **Rotation settings** (`rotationConfig(options)` → `{ config }` or
+  `{ error }`, never throws; `rotationThreshold(config, window)`,
+  `rotationDue(config, usage)`, `rotationSummary(settings, window)`):
+  `rotate` (default true), `rotateAtPercent` (whole 0–95, default 60, 0 =
+  off), `rotateAtTokens` (whole ≥ 0, default 0 = off); both 0 with `rotate`
+  on is an error. The threshold is the lower of the two in this window; a
+  rotation is never due while context is unknown (right after a compaction).
+- **Clean boundary** (`boundarySkip(turn, agents)`): why a main-thread
+  turn end is not a place to rotate (`aborted`, `turn-<reason>` for any
+  reason but `answer`, `subagents-running (<n>)` while an agent is
+  `pending`/`running`/`waiting`), or undefined.
+- **Handoff** (vision §4.3): `handoffPrompt(condition)` asks a fork for
+  sections 2–7 under fixed headings; `parseHandoff` reads them back by number;
+  `renderHandoff(goal, key, at, git, note)` writes all seven
+  (`HANDOFF_SECTIONS`; 1. Goal is the record's condition, verbatim), a reason
+  in any section the fork left out or could not write, then the repository
+  state (`gitStatusSection`: `git status` output, or why it failed). Goal and
+  git output are indented blocks, so no file name can break the markdown;
+  control characters in model text become `?`. `saveHandoff(io, text)` writes
+  `HANDOFF_FILE` (`.ralph/handoff.md`, first line `<!-- ralph-handoff n -->`)
+  by compare-and-swap after moving the previous one to
+  `HANDOFF_DIR/<n mod 20>.md` (`HANDOFF_ARCHIVE_MAX` = 20; the slot is written by compare-and-swap and never replaced by an older handoff), and resolves to `n`.
+- **Rotator** (ADR 0003, H1): `rotationPacket(handoff, rotation)` is what
+  the compacted conversation becomes (what to do first: re-show the evidence
+  for the goal's evaluator, continue from in-flight and next steps, never
+  retry a dead end; then the handoff); `recordRotation(io, key, condition,
+  extra)` adds one to the goal's `rotations` by compare-and-swap (only while
+  the record still has that condition) and logs `rotated`;
+  `versionAtLeast(base, MIN_CLAUDE_CODE)` gates rotation on Claude Code
+  2.1.332 or newer; `resumePrompt(verdict)` is the prompt that resumes a
+  `/goal` run after a rotation at the goal's check.
+- **Loop guards** (#418; the Classic circuit breaker's job, mapped in
+  [docs/migration-notes.md](../../docs/migration-notes.md)): settings
+  `minTurns` / `maxRotations` (userConfig `minTurnsBetweenRotations`, default
+  3; `maxRotations`, default 20; 0 = none); `guardSkip(config, goal, turns)`
+  → `min-turns (k of n)`, `max-rotations (n)` or undefined;
+  `progressFingerprint({ head, status, diff })` (HEAD + an FNV-1a hash);
+  `recordRotation(…, progress)` keeps it as `progress` and counts unchanged
+  rotations in a row as `stale`; `stalled(goal, fingerprint)` is true at the
+  `NO_PROGRESS_ROTATIONS`-th (2) such rotation; `pauseGoal(io, key, reason)`
+  records `pausedFor` (shown as `paused (no progress)`), `resumeGoal` clears
+  it and the count.
+- **Status** (`statusReport(goal, usage?, rotation?)`, `statusLine(goal, usage)`,
   `formatTokens`): `/ralph status` text and the status line
   `goal active · ctx 212K/1M · rotation 3`, which Claude Code shows as
   `ralph: goal active · …` (undefined without a goal).
@@ -83,9 +126,11 @@ Private, not published.
 - **API** (`src/index.ts`): `GOAL_FILE`, `sessionKey`, `parseGoals`,
   `readGoals`, `goalFor`, `updateGoals`, `MAX_ENDED_GOALS`, `MAX_RUNNING_GOALS`, `onGoalCommand`, `updateFile`,
   `EVENTS_FILE`, `EVENTS_ARCHIVE`, `EVENTS_MAX_CHARS`, `appendEvent`,
-  `readEvents`, `carryGoalAcrossClear`, `nativeGoalFromTranscript`,
+  `readEvents`, `CLEAR_WORDS`, `carryGoalAcrossClear`, `nativeGoalFromTranscript`,
   `scanNativeGoal`, `nativeEnding`, `pauseGoal`, `resumeGoal`, `claimRearm`, `releaseRearm`, `settleGoal`,
-  `statusReport`, `statusLine`, `formatTokens`, `display`.
+  `statusReport`, `statusLine`, `formatTokens`, `display`, `DEFAULT_ROTATION`,
+  `MAX_PERCENT`, `rotationConfig`, `rotationThreshold`, `rotationDue`, `rotationSummary`, `boundarySkip`, `HANDOFF_FILE`, `HANDOFF_DIR`, `HANDOFF_ARCHIVE_MAX`,
+  `HANDOFF_SECTIONS`, `handoffPrompt`, `parseHandoff`, `renderHandoff`, `gitStatusSection`, `saveHandoff`.
 
 ## Tests
 

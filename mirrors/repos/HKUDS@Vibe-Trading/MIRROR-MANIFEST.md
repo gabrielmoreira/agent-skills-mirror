@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `HKUDS/Vibe-Trading` — 26 default patterns, 0 followed patterns, 95 file(s) materialized.
+Mirror of `HKUDS/Vibe-Trading` — 26 default patterns, 0 followed patterns, 94 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `HKUDS/Vibe-Trading` — 26 default patterns, 0 followed patterns, 95 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 95 |
+| Files         | 94 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -110,50 +110,49 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 49 | ✓ | [`agent/src/skills/market-microstructure/SKILL.md`](agent/src/skills/market-microstructure/SKILL.md) |
 | 50 | ✓ | [`agent/src/skills/minute-analysis/SKILL.md`](agent/src/skills/minute-analysis/SKILL.md) |
 | 51 | ✓ | [`agent/src/skills/ml-strategy/SKILL.md`](agent/src/skills/ml-strategy/SKILL.md) |
-| 52 | ✓ | [`agent/src/skills/mootdx/SKILL.md`](agent/src/skills/mootdx/SKILL.md) |
-| 53 | ✓ | [`agent/src/skills/multi-factor/SKILL.md`](agent/src/skills/multi-factor/SKILL.md) |
-| 54 | ✓ | [`agent/src/skills/okx-market/SKILL.md`](agent/src/skills/okx-market/SKILL.md) |
-| 55 | ✓ | [`agent/src/skills/onchain-analysis/SKILL.md`](agent/src/skills/onchain-analysis/SKILL.md) |
-| 56 | ✓ | [`agent/src/skills/options-advanced/SKILL.md`](agent/src/skills/options-advanced/SKILL.md) |
-| 57 | ✓ | [`agent/src/skills/options-payoff/SKILL.md`](agent/src/skills/options-payoff/SKILL.md) |
-| 58 | ✓ | [`agent/src/skills/options-strategy/SKILL.md`](agent/src/skills/options-strategy/SKILL.md) |
-| 59 | ✓ | [`agent/src/skills/pair-trading/SKILL.md`](agent/src/skills/pair-trading/SKILL.md) |
-| 60 | ✓ | [`agent/src/skills/performance-attribution/SKILL.md`](agent/src/skills/performance-attribution/SKILL.md) |
-| 61 | ✓ | [`agent/src/skills/perp-funding-basis/SKILL.md`](agent/src/skills/perp-funding-basis/SKILL.md) |
-| 62 | ✓ | [`agent/src/skills/pine-script/SKILL.md`](agent/src/skills/pine-script/SKILL.md) |
-| 63 | ✓ | [`agent/src/skills/private-company-research/SKILL.md`](agent/src/skills/private-company-research/SKILL.md) |
-| 64 | ✓ | [`agent/src/skills/quant-statistics/SKILL.md`](agent/src/skills/quant-statistics/SKILL.md) |
-| 65 | ✓ | [`agent/src/skills/quantlib-index/SKILL.md`](agent/src/skills/quantlib-index/SKILL.md) |
-| 66 | ✓ | [`agent/src/skills/regulatory-knowledge/SKILL.md`](agent/src/skills/regulatory-knowledge/SKILL.md) |
-| 67 | ✓ | [`agent/src/skills/report-generate/SKILL.md`](agent/src/skills/report-generate/SKILL.md) |
-| 68 | ✓ | [`agent/src/skills/research-discipline/SKILL.md`](agent/src/skills/research-discipline/SKILL.md) |
-| 69 | ✓ | [`agent/src/skills/research-goal/SKILL.md`](agent/src/skills/research-goal/SKILL.md) |
-| 70 | ✓ | [`agent/src/skills/risk-analysis/SKILL.md`](agent/src/skills/risk-analysis/SKILL.md) |
-| 71 | ✓ | [`agent/src/skills/seasonal/SKILL.md`](agent/src/skills/seasonal/SKILL.md) |
-| 72 | ✓ | [`agent/src/skills/sec-edgar/SKILL.md`](agent/src/skills/sec-edgar/SKILL.md) |
-| 73 | ✓ | [`agent/src/skills/sector-rotation/SKILL.md`](agent/src/skills/sector-rotation/SKILL.md) |
-| 74 | ✓ | [`agent/src/skills/sentiment-analysis/SKILL.md`](agent/src/skills/sentiment-analysis/SKILL.md) |
-| 75 | ✓ | [`agent/src/skills/shadow-account/SKILL.md`](agent/src/skills/shadow-account/SKILL.md) |
-| 76 | ✓ | [`agent/src/skills/smc/SKILL.md`](agent/src/skills/smc/SKILL.md) |
-| 77 | ✓ | [`agent/src/skills/social-media-intelligence/SKILL.md`](agent/src/skills/social-media-intelligence/SKILL.md) |
-| 78 | ✓ | [`agent/src/skills/stablecoin-flow/SKILL.md`](agent/src/skills/stablecoin-flow/SKILL.md) |
-| 79 | ✓ | [`agent/src/skills/strategy-dev-manager/examples.md`](agent/src/skills/strategy-dev-manager/examples.md) |
-| 80 | ✓ | [`agent/src/skills/strategy-dev-manager/SKILL.md`](agent/src/skills/strategy-dev-manager/SKILL.md) |
-| 81 | ✓ | [`agent/src/skills/strategy-discovery/SKILL.md`](agent/src/skills/strategy-discovery/SKILL.md) |
-| 82 | ✓ | [`agent/src/skills/strategy-generate/examples.md`](agent/src/skills/strategy-generate/examples.md) |
-| 83 | ✓ | [`agent/src/skills/strategy-generate/SKILL.md`](agent/src/skills/strategy-generate/SKILL.md) |
-| 84 | ✓ | [`agent/src/skills/technical-basic/SKILL.md`](agent/src/skills/technical-basic/SKILL.md) |
-| 85 | ✓ | [`agent/src/skills/thesis-tracker/SKILL.md`](agent/src/skills/thesis-tracker/SKILL.md) |
-| 86 | ✓ | [`agent/src/skills/token-unlock-treasury/SKILL.md`](agent/src/skills/token-unlock-treasury/SKILL.md) |
-| 87 | ✓ | [`agent/src/skills/trade-journal/SKILL.md`](agent/src/skills/trade-journal/SKILL.md) |
-| 88 | ✓ | [`agent/src/skills/trading-plan/SKILL.md`](agent/src/skills/trading-plan/SKILL.md) |
-| 89 | ✓ | [`agent/src/skills/tushare/SKILL.md`](agent/src/skills/tushare/SKILL.md) |
-| 90 | ✓ | [`agent/src/skills/us-etf-flow/SKILL.md`](agent/src/skills/us-etf-flow/SKILL.md) |
-| 91 | ✓ | [`agent/src/skills/valuation-model/SKILL.md`](agent/src/skills/valuation-model/SKILL.md) |
-| 92 | ✓ | [`agent/src/skills/vnpy-export/SKILL.md`](agent/src/skills/vnpy-export/SKILL.md) |
-| 93 | ✓ | [`agent/src/skills/volatility/SKILL.md`](agent/src/skills/volatility/SKILL.md) |
-| 94 | ✓ | [`agent/src/skills/web-reader/SKILL.md`](agent/src/skills/web-reader/SKILL.md) |
-| 95 | ✓ | [`agent/src/skills/yfinance/SKILL.md`](agent/src/skills/yfinance/SKILL.md) |
+| 52 | ✓ | [`agent/src/skills/multi-factor/SKILL.md`](agent/src/skills/multi-factor/SKILL.md) |
+| 53 | ✓ | [`agent/src/skills/okx-market/SKILL.md`](agent/src/skills/okx-market/SKILL.md) |
+| 54 | ✓ | [`agent/src/skills/onchain-analysis/SKILL.md`](agent/src/skills/onchain-analysis/SKILL.md) |
+| 55 | ✓ | [`agent/src/skills/options-advanced/SKILL.md`](agent/src/skills/options-advanced/SKILL.md) |
+| 56 | ✓ | [`agent/src/skills/options-payoff/SKILL.md`](agent/src/skills/options-payoff/SKILL.md) |
+| 57 | ✓ | [`agent/src/skills/options-strategy/SKILL.md`](agent/src/skills/options-strategy/SKILL.md) |
+| 58 | ✓ | [`agent/src/skills/pair-trading/SKILL.md`](agent/src/skills/pair-trading/SKILL.md) |
+| 59 | ✓ | [`agent/src/skills/performance-attribution/SKILL.md`](agent/src/skills/performance-attribution/SKILL.md) |
+| 60 | ✓ | [`agent/src/skills/perp-funding-basis/SKILL.md`](agent/src/skills/perp-funding-basis/SKILL.md) |
+| 61 | ✓ | [`agent/src/skills/pine-script/SKILL.md`](agent/src/skills/pine-script/SKILL.md) |
+| 62 | ✓ | [`agent/src/skills/private-company-research/SKILL.md`](agent/src/skills/private-company-research/SKILL.md) |
+| 63 | ✓ | [`agent/src/skills/quant-statistics/SKILL.md`](agent/src/skills/quant-statistics/SKILL.md) |
+| 64 | ✓ | [`agent/src/skills/quantlib-index/SKILL.md`](agent/src/skills/quantlib-index/SKILL.md) |
+| 65 | ✓ | [`agent/src/skills/regulatory-knowledge/SKILL.md`](agent/src/skills/regulatory-knowledge/SKILL.md) |
+| 66 | ✓ | [`agent/src/skills/report-generate/SKILL.md`](agent/src/skills/report-generate/SKILL.md) |
+| 67 | ✓ | [`agent/src/skills/research-discipline/SKILL.md`](agent/src/skills/research-discipline/SKILL.md) |
+| 68 | ✓ | [`agent/src/skills/research-goal/SKILL.md`](agent/src/skills/research-goal/SKILL.md) |
+| 69 | ✓ | [`agent/src/skills/risk-analysis/SKILL.md`](agent/src/skills/risk-analysis/SKILL.md) |
+| 70 | ✓ | [`agent/src/skills/seasonal/SKILL.md`](agent/src/skills/seasonal/SKILL.md) |
+| 71 | ✓ | [`agent/src/skills/sec-edgar/SKILL.md`](agent/src/skills/sec-edgar/SKILL.md) |
+| 72 | ✓ | [`agent/src/skills/sector-rotation/SKILL.md`](agent/src/skills/sector-rotation/SKILL.md) |
+| 73 | ✓ | [`agent/src/skills/sentiment-analysis/SKILL.md`](agent/src/skills/sentiment-analysis/SKILL.md) |
+| 74 | ✓ | [`agent/src/skills/shadow-account/SKILL.md`](agent/src/skills/shadow-account/SKILL.md) |
+| 75 | ✓ | [`agent/src/skills/smc/SKILL.md`](agent/src/skills/smc/SKILL.md) |
+| 76 | ✓ | [`agent/src/skills/social-media-intelligence/SKILL.md`](agent/src/skills/social-media-intelligence/SKILL.md) |
+| 77 | ✓ | [`agent/src/skills/stablecoin-flow/SKILL.md`](agent/src/skills/stablecoin-flow/SKILL.md) |
+| 78 | ✓ | [`agent/src/skills/strategy-dev-manager/examples.md`](agent/src/skills/strategy-dev-manager/examples.md) |
+| 79 | ✓ | [`agent/src/skills/strategy-dev-manager/SKILL.md`](agent/src/skills/strategy-dev-manager/SKILL.md) |
+| 80 | ✓ | [`agent/src/skills/strategy-discovery/SKILL.md`](agent/src/skills/strategy-discovery/SKILL.md) |
+| 81 | ✓ | [`agent/src/skills/strategy-generate/examples.md`](agent/src/skills/strategy-generate/examples.md) |
+| 82 | ✓ | [`agent/src/skills/strategy-generate/SKILL.md`](agent/src/skills/strategy-generate/SKILL.md) |
+| 83 | ✓ | [`agent/src/skills/technical-basic/SKILL.md`](agent/src/skills/technical-basic/SKILL.md) |
+| 84 | ✓ | [`agent/src/skills/thesis-tracker/SKILL.md`](agent/src/skills/thesis-tracker/SKILL.md) |
+| 85 | ✓ | [`agent/src/skills/token-unlock-treasury/SKILL.md`](agent/src/skills/token-unlock-treasury/SKILL.md) |
+| 86 | ✓ | [`agent/src/skills/trade-journal/SKILL.md`](agent/src/skills/trade-journal/SKILL.md) |
+| 87 | ✓ | [`agent/src/skills/trading-plan/SKILL.md`](agent/src/skills/trading-plan/SKILL.md) |
+| 88 | ✓ | [`agent/src/skills/tushare/SKILL.md`](agent/src/skills/tushare/SKILL.md) |
+| 89 | ✓ | [`agent/src/skills/us-etf-flow/SKILL.md`](agent/src/skills/us-etf-flow/SKILL.md) |
+| 90 | ✓ | [`agent/src/skills/valuation-model/SKILL.md`](agent/src/skills/valuation-model/SKILL.md) |
+| 91 | ✓ | [`agent/src/skills/vnpy-export/SKILL.md`](agent/src/skills/vnpy-export/SKILL.md) |
+| 92 | ✓ | [`agent/src/skills/volatility/SKILL.md`](agent/src/skills/volatility/SKILL.md) |
+| 93 | ✓ | [`agent/src/skills/web-reader/SKILL.md`](agent/src/skills/web-reader/SKILL.md) |
+| 94 | ✓ | [`agent/src/skills/yfinance/SKILL.md`](agent/src/skills/yfinance/SKILL.md) |
 
 ---
 

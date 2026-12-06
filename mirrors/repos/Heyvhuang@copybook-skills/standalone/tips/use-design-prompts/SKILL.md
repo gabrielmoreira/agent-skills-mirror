@@ -28,6 +28,13 @@ Follow the steps above within the task the user requested.
 Before you design anything, find 10 real websites in my niche that look great. Screenshot them and tell me what makes each one work: layout, type, colors and spacing. Save it as DESIGN.md so every page follows it.
 ```
 
+Copybook’s notes for the agent:
+Before any optional polish or animation, measure the text contrast on every page you changed, in light and dark if the site has both, and fix text under 4.5:1 (3:1 for large text).
+Tell me contrast passes only where you measured it, with the ratio; name the pages and states you did not check.
+In this first step only collect the references and write DESIGN.md; leave the page alone. Build the page once, from the mockup I choose.
+Give the reference hunt about three minutes: screenshot the sites in one pass, skip any that will not load, and write DESIGN.md from what you have, even if that is fewer than 10.
+Build with this project's own stack and components. shadcn/ui and Magic UI are React libraries: use them only on a React project, and elsewhere get the same details from what the project already uses.
+
 ## Prompt: The Three Mockups
 
 ```text

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nextjs App Router Routing"
+  short_description: "Implement Next.js App Router navigation and route files"
+  default_prompt: "Use $nextjs-app-router-routing to implement Next.js App Router navigation and route files, matching the requested scope and existing project."

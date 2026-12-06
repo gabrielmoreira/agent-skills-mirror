@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `aipoch/open-science` — 26 default patterns, 16 followed patterns, 112 file(s) materialized.
+Mirror of `aipoch/open-science` — 26 default patterns, 17 followed patterns, 113 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `aipoch/open-science` — 26 default patterns, 16 followed patterns, 1
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 16 |
-| Files         | 112 |
+| Followed pats | 17 |
+| Files         | 113 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `aipoch/open-science` — 26 default patterns, 16 followed patterns, 1
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/testing.md`
+- `docs/components.md`
 - `docs/design.md`
 - `docs/error-surfaces.md`
 - `docs/i18n-glossary.md`
@@ -173,19 +174,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 97 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 98 | → | [`docs/ci.md`](docs/ci.md) |
 | 99 | → | [`docs/compatibility.md`](docs/compatibility.md) |
-| 100 | → | [`docs/design.md`](docs/design.md) |
-| 101 | → | [`docs/development-quick-reference.md`](docs/development-quick-reference.md) |
-| 102 | → | [`docs/error-surfaces.md`](docs/error-surfaces.md) |
-| 103 | → | [`docs/i18n-glossary.md`](docs/i18n-glossary.md) |
-| 104 | → | [`docs/native-components.md`](docs/native-components.md) |
-| 105 | → | [`docs/package-workflows.md`](docs/package-workflows.md) |
-| 106 | → | [`docs/reproducibility-cases/README.md`](docs/reproducibility-cases/README.md) |
-| 107 | → | [`docs/standalone-runtime.md`](docs/standalone-runtime.md) |
-| 108 | → | [`docs/testing.md`](docs/testing.md) |
-| 109 | → | [`packages/open-science/CLI.md`](packages/open-science/CLI.md) |
-| 110 | → | [`packages/open-science/README.md`](packages/open-science/README.md) |
-| 111 | → | [`README.md`](README.md) |
-| 112 | → | [`scripts/windows-reset/README.md`](scripts/windows-reset/README.md) |
+| 100 | → | [`docs/components.md`](docs/components.md) |
+| 101 | → | [`docs/design.md`](docs/design.md) |
+| 102 | → | [`docs/development-quick-reference.md`](docs/development-quick-reference.md) |
+| 103 | → | [`docs/error-surfaces.md`](docs/error-surfaces.md) |
+| 104 | → | [`docs/i18n-glossary.md`](docs/i18n-glossary.md) |
+| 105 | → | [`docs/native-components.md`](docs/native-components.md) |
+| 106 | → | [`docs/package-workflows.md`](docs/package-workflows.md) |
+| 107 | → | [`docs/reproducibility-cases/README.md`](docs/reproducibility-cases/README.md) |
+| 108 | → | [`docs/standalone-runtime.md`](docs/standalone-runtime.md) |
+| 109 | → | [`docs/testing.md`](docs/testing.md) |
+| 110 | → | [`packages/open-science/CLI.md`](packages/open-science/CLI.md) |
+| 111 | → | [`packages/open-science/README.md`](packages/open-science/README.md) |
+| 112 | → | [`README.md`](README.md) |
+| 113 | → | [`scripts/windows-reset/README.md`](scripts/windows-reset/README.md) |
 
 ---
 

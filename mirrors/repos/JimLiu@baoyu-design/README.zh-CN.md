@@ -36,6 +36,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 - [Artifact 类型总览](docs/artifact-types.zh-CN.md) — 对比全部 9 种类型、选型建议与存储模型。
 - [Agent 使用指南](docs/agent-guide.zh-CN.md) — MCP 工具、CLI 回退、生命周期、评论处理与安全边界。
 - [设置，以及作品存在哪里](docs/settings.zh-CN.md) — 放在项目里还是 `~/OpenArtifacts` 下、怎么选，以及 `open-artifacts config`。
+- [作品库页面和文件夹](docs/library.zh-CN.md) — 在作品库页面里把作品分到文件夹，在站点上还能共享文件夹（库文件夹不是磁盘上的文件夹）。
 
 ### 在做 Agent 产品？
 
@@ -151,7 +152,7 @@ CLI 可以看到完整列表。
 - [家里或办公室内网的站点](docs/hosting-lan.zh-CN.md)：不要域名，走 http。
 - [带域名的自有服务器站点](docs/hosting-server.zh-CN.md)：Docker Compose 加 Caddy、登录方式、AWS。
 - [Cloudflare 上的站点](docs/hosting-cloudflare.zh-CN.md)：一个 Worker，加 D1 和 Durable Objects。
-- [连接你的电脑和 Agent](docs/connecting-agents.zh-CN.md)：`open-artifacts remote add`、发布、自动发布新建的作品、安装时的
+- [连接你的电脑和 Agent](docs/connecting-agents.zh-CN.md)：`open-artifacts site add`（或 `remote add`）、发布、自动发布新建的作品、安装时的
   预设、远程 MCP、仪表盘的数据。
 - [插件](docs/plugins.zh-CN.md)：接入公司账号登录、来自你自己服务的权限、操作规则、事件通知和邀请邮件；怎么用插件，怎么写插件。
 
@@ -225,7 +226,7 @@ Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装
 | `plugins/` | 为各个 Agent 应用打包的 skill，带 hooks 和 MCP 配置（[README](plugins/README.md)）。 |
 | **平台** | |
 | `packages/daemon` | `open-artifacts` daemon：类型注册、artifact 库、Agent 工具、MCP、唤醒路由、Harness API。 |
-| `packages/shell` | daemon 的页面：包住每个 artifact 的 Shell 框架，以及首页。 |
+| `packages/shell` | daemon 的页面：包住每个 artifact 的 Shell 框架、`/` 上的作品库页面（`packages/library-page`，带设置页），以及站点的首页。 |
 | `packages/protocol` | daemon、harness 适配器、类型服务、Shell 和页面之间共享的类型化协议。 |
 | `packages/harness-kit` | Agent 应用用来连接 daemon、显示页面和接收唤醒的 SDK（[README](packages/harness-kit/README.md)）。 |
 | `packages/runtime` | `window.openartifacts`，页面使用的能力 API（文件、上传、用户、Agent、在线状态、下载）。 |

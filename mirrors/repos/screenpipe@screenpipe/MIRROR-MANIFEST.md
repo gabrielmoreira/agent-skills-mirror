@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `screenpipe/screenpipe` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
+Mirror of `screenpipe/screenpipe` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `screenpipe/screenpipe` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 36 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -94,7 +94,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 33 | ✓ | [`crates/screenpipe-core/assets/skills/screenpipe-workflow-maintenance/SKILL.md`](crates/screenpipe-core/assets/skills/screenpipe-workflow-maintenance/SKILL.md) |
 | 34 | ✓ | [`crates/screenpipe-core/assets/skills/screenpipe-worklog/SKILL.md`](crates/screenpipe-core/assets/skills/screenpipe-worklog/SKILL.md) |
 | 35 | ✓ | [`crates/screenpipe-core/assets/skills/screenpipe-writing-context/SKILL.md`](crates/screenpipe-core/assets/skills/screenpipe-writing-context/SKILL.md) |
-| 36 | ✓ | [`packages/workflows-ui/skills/video-sop/SKILL.md`](packages/workflows-ui/skills/video-sop/SKILL.md) |
+| 36 | ✓ | [`crates/screenpipe-redact/AGENTS.md`](crates/screenpipe-redact/AGENTS.md) |
+| 37 | ✓ | [`packages/workflows-ui/skills/video-sop/SKILL.md`](packages/workflows-ui/skills/video-sop/SKILL.md) |
 
 ---
 

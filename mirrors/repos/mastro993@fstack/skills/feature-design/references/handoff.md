@@ -2,10 +2,6 @@
 
 Follow this once the user has picked how to continue. For **Both**, do Issues, then New session.
 
-## First, for every pick: commit the docs
-
-Both handoffs read the docs from outside this conversation. Commit the spec, ADRs, glossary, and updated docs, on a branch unless the user says otherwise.
-
 ## Issues
 
 Follow the create-issues skill to open issues for the spec. The contract is the spec, with its ADRs, glossary, and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Done when the issues are filed, or their plan waits on the user's yes.

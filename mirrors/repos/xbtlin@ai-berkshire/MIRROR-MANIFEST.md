@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xbtlin/ai-berkshire` — 26 default patterns, 0 followed patterns, 46 file(s) materialized.
+Mirror of `xbtlin/ai-berkshire` — 26 default patterns, 0 followed patterns, 48 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `xbtlin/ai-berkshire` — 26 default patterns, 0 followed patterns, 46
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 46 |
+| Files         | 48 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,44 +67,46 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`codex-skills/earnings-review/SKILL.md`](codex-skills/earnings-review/SKILL.md) |
 | 7 | ✓ | [`codex-skills/earnings-team/SKILL.md`](codex-skills/earnings-team/SKILL.md) |
 | 8 | ✓ | [`codex-skills/era-alpha/SKILL.md`](codex-skills/era-alpha/SKILL.md) |
-| 9 | ✓ | [`codex-skills/financial-data/SKILL.md`](codex-skills/financial-data/SKILL.md) |
-| 10 | ✓ | [`codex-skills/income-investment/SKILL.md`](codex-skills/income-investment/SKILL.md) |
-| 11 | ✓ | [`codex-skills/industry-funnel/SKILL.md`](codex-skills/industry-funnel/SKILL.md) |
-| 12 | ✓ | [`codex-skills/industry-research/SKILL.md`](codex-skills/industry-research/SKILL.md) |
-| 13 | ✓ | [`codex-skills/investment-checklist/SKILL.md`](codex-skills/investment-checklist/SKILL.md) |
-| 14 | ✓ | [`codex-skills/investment-memo-craft/SKILL.md`](codex-skills/investment-memo-craft/SKILL.md) |
-| 15 | ✓ | [`codex-skills/investment-research/SKILL.md`](codex-skills/investment-research/SKILL.md) |
-| 16 | ✓ | [`codex-skills/investment-team/SKILL.md`](codex-skills/investment-team/SKILL.md) |
-| 17 | ✓ | [`codex-skills/management-deep-dive/SKILL.md`](codex-skills/management-deep-dive/SKILL.md) |
-| 18 | ✓ | [`codex-skills/news-pulse/SKILL.md`](codex-skills/news-pulse/SKILL.md) |
-| 19 | ✓ | [`codex-skills/portfolio-review/SKILL.md`](codex-skills/portfolio-review/SKILL.md) |
-| 20 | ✓ | [`codex-skills/private-company-research/SKILL.md`](codex-skills/private-company-research/SKILL.md) |
-| 21 | ✓ | [`codex-skills/quality-screen/SKILL.md`](codex-skills/quality-screen/SKILL.md) |
-| 22 | ✓ | [`codex-skills/thesis-drift/SKILL.md`](codex-skills/thesis-drift/SKILL.md) |
-| 23 | ✓ | [`codex-skills/thesis-tracker/SKILL.md`](codex-skills/thesis-tracker/SKILL.md) |
-| 24 | ✓ | [`codex-skills/wechat-article/SKILL.md`](codex-skills/wechat-article/SKILL.md) |
-| 25 | ✓ | [`skills/bottleneck-hunter.md`](skills/bottleneck-hunter.md) |
-| 26 | ✓ | [`skills/deep-company-series.md`](skills/deep-company-series.md) |
-| 27 | ✓ | [`skills/dyp-ask.md`](skills/dyp-ask.md) |
-| 28 | ✓ | [`skills/earnings-review.md`](skills/earnings-review.md) |
-| 29 | ✓ | [`skills/earnings-team.md`](skills/earnings-team.md) |
-| 30 | ✓ | [`skills/era-alpha.md`](skills/era-alpha.md) |
-| 31 | ✓ | [`skills/financial-data.md`](skills/financial-data.md) |
-| 32 | ✓ | [`skills/income-investment.md`](skills/income-investment.md) |
-| 33 | ✓ | [`skills/industry-funnel.md`](skills/industry-funnel.md) |
-| 34 | ✓ | [`skills/industry-research.md`](skills/industry-research.md) |
-| 35 | ✓ | [`skills/investment-checklist.md`](skills/investment-checklist.md) |
-| 36 | ✓ | [`skills/investment-research-lite.md`](skills/investment-research-lite.md) |
-| 37 | ✓ | [`skills/investment-research.md`](skills/investment-research.md) |
-| 38 | ✓ | [`skills/investment-team.md`](skills/investment-team.md) |
-| 39 | ✓ | [`skills/management-deep-dive.md`](skills/management-deep-dive.md) |
-| 40 | ✓ | [`skills/news-pulse.md`](skills/news-pulse.md) |
-| 41 | ✓ | [`skills/portfolio-review.md`](skills/portfolio-review.md) |
-| 42 | ✓ | [`skills/private-company-research.md`](skills/private-company-research.md) |
-| 43 | ✓ | [`skills/quality-screen.md`](skills/quality-screen.md) |
-| 44 | ✓ | [`skills/thesis-drift.md`](skills/thesis-drift.md) |
-| 45 | ✓ | [`skills/thesis-tracker.md`](skills/thesis-tracker.md) |
-| 46 | ✓ | [`skills/wechat-article.md`](skills/wechat-article.md) |
+| 9 | ✓ | [`codex-skills/eval-bench/SKILL.md`](codex-skills/eval-bench/SKILL.md) |
+| 10 | ✓ | [`codex-skills/financial-data/SKILL.md`](codex-skills/financial-data/SKILL.md) |
+| 11 | ✓ | [`codex-skills/income-investment/SKILL.md`](codex-skills/income-investment/SKILL.md) |
+| 12 | ✓ | [`codex-skills/industry-funnel/SKILL.md`](codex-skills/industry-funnel/SKILL.md) |
+| 13 | ✓ | [`codex-skills/industry-research/SKILL.md`](codex-skills/industry-research/SKILL.md) |
+| 14 | ✓ | [`codex-skills/investment-checklist/SKILL.md`](codex-skills/investment-checklist/SKILL.md) |
+| 15 | ✓ | [`codex-skills/investment-memo-craft/SKILL.md`](codex-skills/investment-memo-craft/SKILL.md) |
+| 16 | ✓ | [`codex-skills/investment-research/SKILL.md`](codex-skills/investment-research/SKILL.md) |
+| 17 | ✓ | [`codex-skills/investment-team/SKILL.md`](codex-skills/investment-team/SKILL.md) |
+| 18 | ✓ | [`codex-skills/management-deep-dive/SKILL.md`](codex-skills/management-deep-dive/SKILL.md) |
+| 19 | ✓ | [`codex-skills/news-pulse/SKILL.md`](codex-skills/news-pulse/SKILL.md) |
+| 20 | ✓ | [`codex-skills/portfolio-review/SKILL.md`](codex-skills/portfolio-review/SKILL.md) |
+| 21 | ✓ | [`codex-skills/private-company-research/SKILL.md`](codex-skills/private-company-research/SKILL.md) |
+| 22 | ✓ | [`codex-skills/quality-screen/SKILL.md`](codex-skills/quality-screen/SKILL.md) |
+| 23 | ✓ | [`codex-skills/thesis-drift/SKILL.md`](codex-skills/thesis-drift/SKILL.md) |
+| 24 | ✓ | [`codex-skills/thesis-tracker/SKILL.md`](codex-skills/thesis-tracker/SKILL.md) |
+| 25 | ✓ | [`codex-skills/wechat-article/SKILL.md`](codex-skills/wechat-article/SKILL.md) |
+| 26 | ✓ | [`skills/bottleneck-hunter.md`](skills/bottleneck-hunter.md) |
+| 27 | ✓ | [`skills/deep-company-series.md`](skills/deep-company-series.md) |
+| 28 | ✓ | [`skills/dyp-ask.md`](skills/dyp-ask.md) |
+| 29 | ✓ | [`skills/earnings-review.md`](skills/earnings-review.md) |
+| 30 | ✓ | [`skills/earnings-team.md`](skills/earnings-team.md) |
+| 31 | ✓ | [`skills/era-alpha.md`](skills/era-alpha.md) |
+| 32 | ✓ | [`skills/eval-bench.md`](skills/eval-bench.md) |
+| 33 | ✓ | [`skills/financial-data.md`](skills/financial-data.md) |
+| 34 | ✓ | [`skills/income-investment.md`](skills/income-investment.md) |
+| 35 | ✓ | [`skills/industry-funnel.md`](skills/industry-funnel.md) |
+| 36 | ✓ | [`skills/industry-research.md`](skills/industry-research.md) |
+| 37 | ✓ | [`skills/investment-checklist.md`](skills/investment-checklist.md) |
+| 38 | ✓ | [`skills/investment-research-lite.md`](skills/investment-research-lite.md) |
+| 39 | ✓ | [`skills/investment-research.md`](skills/investment-research.md) |
+| 40 | ✓ | [`skills/investment-team.md`](skills/investment-team.md) |
+| 41 | ✓ | [`skills/management-deep-dive.md`](skills/management-deep-dive.md) |
+| 42 | ✓ | [`skills/news-pulse.md`](skills/news-pulse.md) |
+| 43 | ✓ | [`skills/portfolio-review.md`](skills/portfolio-review.md) |
+| 44 | ✓ | [`skills/private-company-research.md`](skills/private-company-research.md) |
+| 45 | ✓ | [`skills/quality-screen.md`](skills/quality-screen.md) |
+| 46 | ✓ | [`skills/thesis-drift.md`](skills/thesis-drift.md) |
+| 47 | ✓ | [`skills/thesis-tracker.md`](skills/thesis-tracker.md) |
+| 48 | ✓ | [`skills/wechat-article.md`](skills/wechat-article.md) |
 
 ---
 

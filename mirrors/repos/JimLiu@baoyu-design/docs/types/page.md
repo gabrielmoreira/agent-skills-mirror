@@ -90,7 +90,7 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 
 ### A picture of the page (`snapshot`)
 
-`Artifact {action: "call", url, name: "snapshot", args?}` draws the page in headless Chrome on this computer and answers `{image, width, height, scheme, bytes, note}`; `image` is the path of a PNG under `<root>/_agent/snapshots/` (the last 20 are kept). Every artifact of a page-kind type has it, your own types included.
+`Artifact {action: "call", url, name: "snapshot", args?}` draws the page in headless Chrome on this computer and answers `{image, width, height, scheme, bytes, outline, problems, note}`; `image` is the path of a PNG under `<root>/_agent/snapshots/` (the last 20 are kept). `outline` lists the page's landmarks in that view (headers, sections, headings, tables, forms, images, buttons), each with its place, size, type style and words; `problems` lists what a person would see is wrong: script errors, sideways scrolling and text cut off by the box it is in. A page whose shell did not answer gives neither. Every artifact of a page-kind type has it, your own types included.
 
 | Argument | Values | Default |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ You can ask for any of it by name ("make it less generic", "add a diagram of the
 
 ### Comments sent to the agent
 
-A page can register a listener with `comments.onSendToAgent(fn)`. Listeners run in registration order. Return `{ handled: true, reply }` to finish a send on the page, or `{ reply, handoffNote }` to let the normal comment reach the agent with page context. The first nonblank reply (up to 500 UTF-8 bytes) and note (up to 2,000 bytes) are kept when no listener handles the send. The agent receives the note as quoted page data. The saved thread contains the person's own comment.
+A page can register a listener with `comments.onSendToAgent(fn)`. Listeners run in registration order. Return `{ handled: true, reply }` to finish a send on the page, or `{ reply }` to let the comment go on to the agent. When no listener handles the send, the first nonblank reply (up to 500 UTF-8 bytes) is kept. The agent and the saved thread get the person's own comment, nothing the page adds.
 
 ### Importing capabilities from an ES module
 

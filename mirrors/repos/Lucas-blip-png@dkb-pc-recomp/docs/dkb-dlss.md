@@ -104,9 +104,9 @@ the game's own upscaler runs for the rest of the run.
 
 The motion vectors are the camera's only, so what moves on its own (Donkey Kong and the other characters, the talking
 rock creature's body, a turning prop, a moving platform) gets the vector of a still surface, and the upscaler smears
-it: a character's face doubles under FSR 3.1. `objmv = 2` (`DKB_OBJMV`, `0|1|2|3|4|ab`, read at start, `0` by default)
+it: a character's face doubles under FSR 3.1. `objmv = 2` (`DKB_OBJMV`, `0|1|2|3|4|ab`, read at start, the default since 0.6.0; `0` turns it off)
 gives the rigid meshes, terrain chunks and skinned characters that moved their own vectors, for DLSS, FSR 3.1 and FSR 4
-alike: all three read the same motion vector image, and only its content changes. The replay keeps the transform of
+alike: all three read the same motion vector image, and only its content changes. It became the default after these runs (Ryzen 7 5700X, RTX 5060 Ti, Windows, `upscaler = fsr3`): the release suite passed with it on as with it off, and in two alternating pairs of 70 s runs in 3.2.0's open world (#411's save) the pass took 0.2 ms a frame on the replay thread and 0.03 ms of GPU time, the mean stayed at 59.0 fps and the 1% low went from 54.1 to 53.3 fps. The suite's 1.0.0 scenes run no temporal upscaler, so there it only shows that nothing else changes. The vector view (`objmv = 3`) with the camera still showed Donkey Kong, swaying plants and moving props in colour and the still scene black. The replay keeps the transform of
 each scene draw for one frame (`runtime/vk_objmv.c`, from the copy of the uniform blocks taken at the submit call):
 rows 0-2 of a rigid or terrain draw's 256-byte object block in c4 to c7, and the whole palette of a skinned draw (its
 bones' 3x4 world matrices in c4). With the setting on, that copy also keeps the regions holding these blocks and the

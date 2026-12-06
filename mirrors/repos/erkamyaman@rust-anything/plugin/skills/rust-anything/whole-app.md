@@ -135,6 +135,11 @@ saved in `rust/app-cases/rust-anything.json`; see
 [Saved settings](https://github.com/erkamyaman/rust-anything/blob/main/docs/whole-apps.md#saved-settings-rustapp-casesrust-anythingjson)
 for which settings stick, merge, or clear on re-record.
 
+When later HTTP requests need an ID returned by an earlier one, use the opt-in
+[response bindings](https://github.com/erkamyaman/rust-anything/blob/main/docs/whole-apps.md#requests-that-depend-on-a-previous-response)
+in the inputs file: capture the ID, bind later path segments, and check response references.
+Keep business fields in the comparison; do not normalize an entire response to hide the ID.
+
 Then list what the original offers and what no case exercises yet:
 `rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
 candidate input: write the entries (lines for `--inputs`) and record again. A family listed as

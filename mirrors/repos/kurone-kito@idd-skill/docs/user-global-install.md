@@ -214,7 +214,10 @@ report `source` whose report is verified, prepared, and compatible, with a
 dispatcher checks that the prepared manifest names the selected commit and
 matches the reported component digests, verifies the selected skill's
 `SKILL.md` and each reference against the manifest hashes, then reads that
-skill from the same prepared set.
+skill from the same prepared set. The one exception is an opted-in checkout:
+its `ready` response without `selection.report` names a verified repository
+copy in `selection.repositorySkillsRoot`, and the dispatcher reads the skill
+from that root under the rules of the opt-in paragraph below.
 
 The recorded `components.helper.invocation` names the set's entry helper; for
 a set that `idd-onboard --distribution prepare` creates, it is the activation
@@ -265,7 +268,8 @@ installed build, then rerun activation. Preparation reads
 `schemas/distribution-manifest.schema.json` from the source commit, so a commit
 without that file cannot be prepared. That covers every release through
 v0.17.0. The global dispatcher has no set to load for such a build and stops;
-a repository-local skill copy still takes precedence over it.
+on a host that gives project skills precedence over personal ones, a
+repository-local skill copy still takes precedence over it.
 
 An upgrade replaces each receipt-owned global `SKILL.md` with the dispatcher
 and prunes unchanged receipt-owned files from the former full skill copies.
@@ -534,20 +538,48 @@ call. The value and the instruction-file tree come from that commit, and the
 working tree is compared with it, never trusted as is. A default branch that has
 not been fetched is seen as it was at the last fetch. Any unresolved read means
 no opt-in; this fail-closed rule is a precaution (preventive; no observed
-incident yet). An opted-in checkout whose instruction files match the default-branch
-tree by Git object ID, and whose session ID is non-empty, reports `ready` with
-`instructionsRoot` set to the checkout root and `selection.reason` set to
-`repository-instructions-opt-in`. It needs no bind and no prepare. Such a
-checkout skips distribution selection, including repository pins and session
-bindings. A receipt whose status is `conflict`, and a policy diagnostic, still
-return today's output. Every other case keeps today's output, and the stop rule
-in the paragraph above applies to its non-ready states.
+incident yet).
+An opted-in checkout whose instruction files match the default-branch tree by
+Git object ID, or the tree of its branch point, and whose session ID is
+non-empty, reports `ready` with `instructionsRoot` set to the checkout root and
+`selection.reason` set to `repository-instructions-opt-in`. It needs no bind and
+no prepare. Such a checkout skips distribution selection, including repository
+pins and session bindings. The branch point is the only merge base of `HEAD` and
+the default-branch commit, when that merge base lies on the default-branch
+commit's first-parent history and its own `.github/idd/config.json` opts in. A
+commit reached only through a second parent of a default-branch merge, or one
+that predates the opt-in, is never a branch point (preventive; no observed
+incident yet). A checkout that matches neither tree, whose receipt is verified
+or absent with no policy diagnostic, and whose routing would return
+`migration-required` with recovery `migrate`, reports `not-ready` with
+`selection.reason` `repository-instructions-mismatch` and `selection.recovery`
+`use-matching-checkout`. That mismatch was observed on 2026-12-04 in a checkout
+that had edited an instruction file (issue `#5494`). Its remedy depends on the
+cause. A checkout with locally edited instruction files should be replaced by a
+checkout whose instruction files match an accepted tree, because a fast-forward
+does not remove local edits. A checkout that is behind the default branch, and
+whose instruction files match after the update, can instead be fast-forwarded.
+Then rerun `idd-activation --cwd <checkout> --session-id <id>`, with the session
+ID of the original run. Every other routing outcome, including a `ready` or
+`binding-required` one, is returned unchanged. A receipt whose status is
+`conflict` or `unsupported-legacy`, and a policy diagnostic, still return
+today's output. Every other case keeps today's output, and the stop rule in the
+paragraph above applies to its non-ready states.
 
 An opted-in `ready` response has no `selection.report`, because the opt-in
-skips distribution selection. The installed skill dispatcher therefore loads no
-skill contract from `instructionsRoot` and stops the skill dispatch. A skill
-runs in that checkout only from a repository-local copy. The IDD instruction
-route in `user-global/entry.md` still applies.
+skips distribution selection. When it carries `selection.repositorySkillsRoot`,
+the installed skill dispatcher reads the skill contract from
+`<repositorySkillsRoot>/<name>/SKILL.md`, provided that file is a regular file
+and not a symbolic link, and it reads a referenced file only when that file
+resolves inside `<name>/`, is a regular file, and is not a symbolic link. A
+reference that fails these checks is skipped. Without the field, the dispatcher
+loads no skill contract from `instructionsRoot` and stops the skill dispatch.
+The IDD instruction route in `user-global/entry.md` still applies. Claude Code
+gives a personal skill precedence over a project skill of the same name
+([Claude Code skills](https://code.claude.com/docs/en/skills), "Resolve skills
+that share a name"; observed 2026-12-04, issue `#5494`), so the host never
+selects a repository copy through step 1 there; the opt-in route reaches it
+instead.
 
 The gate is only half the check. A session-aware run that is `active` but has
 no session ID reports `selection.status` as not ready and `instructionsRoot` as

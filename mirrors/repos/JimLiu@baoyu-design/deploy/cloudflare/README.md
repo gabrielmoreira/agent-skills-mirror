@@ -154,7 +154,7 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | Setting | Notes on Cloudflare |
 | --- | --- |
 | `OA_AUTH` | Sign-in providers, a JSON array. Holds client secrets: set it as a secret. Adds `cloudflare-access` ([Cloudflare Access](#cloudflare-access)). |
-| `OA_OWNERS`, `OA_OWNER_NAME`, `OA_SIGNUP`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE` | As on Node. |
+| `OA_OWNERS`, `OA_OWNER_NAME`, `OA_SIGNUP`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE`, `OA_SITE_NAME`, `OA_SITE_ICON` | As on Node. |
 | `OA_OAUTH_CLIENTS`, `OA_MCP_ORIGINS` | Remote MCP's pre-registered clients and browser origins, as on Node. |
 | `OA_TRASH_DAYS` | Days an artifact stays in the trash before the hourly upkeep deletes it for good (default 30, `0` never). |
 | `OA_ROOM_IDLE_CLOSE_MS` | How long an artifact's object keeps the artifact open with no page and no request, in ms (default 60000, `0` never). After that the stores are flushed and every timer stops; the next request opens it again. |
@@ -456,8 +456,9 @@ last updated Oct 30, 2026; read 2026-11-22). Prices are USD and change; check th
   included. Workers Free allows 10 ms of CPU per request, which the type server's page and archive work will often
   exceed (not measured on Cloudflare).
 - **Durable Objects:** 1 million requests a month included, then $0.15 a million; 400,000 GB-s of duration included,
-  then $12.50 a million GB-s. An object costs duration only while it is in memory and cannot hibernate; an open event
-  stream (a Shell tab, a linked daemon) keeps the site hub in memory. SQLite storage: 5 GB-month included, then
+  then $12.50 a million GB-s. An object costs duration only while it is in memory; a hibernated object with WebSockets
+  open costs none ([Hibernation](#hibernation)). An open event stream (a Shell tab, a linked daemon) keeps the site
+  hub in memory. SQLite storage: 5 GB-month included, then
   $0.20 per GB-month; rows read and written priced as D1.
 - **D1:** 25 billion rows read and 50 million rows written a month included, then $0.001 a million read and $1.00 a
   million written; 5 GB stored included, then $0.75 per GB-month.
@@ -494,8 +495,8 @@ An artifact's object should cost nothing while nobody changes it. What it does n
   `OA_ROOM_IDLE_CLOSE_MS` (default 60000): no timers stay, and the object can be evicted. The next request opens the
   artifact again from its SQLite storage, with nothing lost.
 - **A `page` artifact** runs its frame core in the same object, opened on its first request and closed by the same
-  rule (no page, no socket, no request for `OA_ROOM_IDLE_CLOSE_MS`). Its WebSockets are taken with `accept()`, not
-  the hibernation API, so an object with an open page stays in memory, as it does for any open tab. Its index of page
+  rule (no page, no socket, no request for `OA_ROOM_IDLE_CLOSE_MS`). Its WebSockets are hibernatable too ([Hibernation](#hibernation)),
+  but a published type's 30-second check keeps its object in memory while pages are open. Its index of page
   hosts (which person each opaque part was made for, guests too) is a table in the object's SQLite storage, kept across
   evictions and dropped with the artifact.
 - **Agent presence.** When an artifact's object asks the hub whether its owner's agent is connected, the hub remembers
@@ -512,7 +513,8 @@ object's own SQLite statements and its live timers):
 | SQLite statements / rows read | 1671 / 2277 | 0 / 0 |
 | Live timers | a 10 s storage check, the 25 s keep-alive, a 3 s status poll, the 1 s heartbeat | the 25 s keep-alive, the 1 s heartbeat |
 
-Over a WebSocket, the same 60 s of idle cost no statements and left no timers. With `OA_ROOM_IDLE_CLOSE_MS=3000`, the
+Over a WebSocket, the object hibernates during those 60 s (the suite asserts it): the stats read after them come from a
+new instance (`instance.id` in the stats) that took the socket over and wrote no row ([Hibernation](#hibernation)). With `OA_ROOM_IDLE_CLOSE_MS=3000`, the
 artifact closed about 3.1 s after the last page left. Nothing was open, no timers were left, and no statements ran in
 the next 5 s. A later request opened it again with its files intact.
 
@@ -522,20 +524,84 @@ noticed only about 25 s later, at the type server's keep-alive write. That is wh
 default). Before you raise it or set it to `0`, check on your deployment whether a closed tab aborts the request
 (`enable_request_signal`). If it does not, every page that leaves keeps the artifact open until the next write.
 
-**Hibernation is not used.** Durable Objects can sleep with WebSockets open (the WebSocket Hibernation API:
-`state.acceptWebSocket` and the `webSocketMessage`/`webSocketClose` handlers). This host does not use it, because:
+### Hibernation
 
-- The type server keeps each page's state in memory: its role, its subscriptions, the open artifact. Hibernation would
-  drop that state, and it has no way to restore it.
-- The type server's sockets take listeners in memory (`HostedSocket.onMessage`/`onClose`). Hibernation delivers
-  messages to class handlers instead.
-- Event streams (SSE), which pages use when they have no WebSocket, cannot hibernate at all. The site hub's streams
-  to Shell tabs and linked computers cannot either.
+A page's WebSocket (the type server's `_api/events` and a page artifact's `api/frame/events`) is accepted with the
+Durable Object WebSocket Hibernation API (`state.acceptWebSocket`, the object's `webSocketMessage`/`webSocketClose`/
+`webSocketError`; `packages/host-cloudflare/src/sockets.ts`). When nothing runs for about 10 seconds the platform may
+take the object out of memory with the sockets still open, and bills no duration meanwhile.
 
-So an object with an open page stays in memory and bills duration, even with no timers and no statements. It leaves
-memory only after its pages have gone and the artifact has closed. Making it hibernate would mean keeping each
-connection's state in the socket's attachment, and rebuilding the type server's view from that after a wake. That
-work was not done.
+Each socket's attachment (at most 16 KiB; Cloudflare's limit) holds what is needed to take it up again: the request's
+URL (at most 4 KiB: a handshake with a longer one is refused with 414), the few headers the check reads (host, origin,
+`sec-fetch-site`, user agent, 512 bytes each), the page's client id, the session ref and role it was accepted with
+(and, for a page artifact, the viewer id the frame core names in `peers`), the accept time, and the page's presence
+(when it fits in 8 KiB and the whole attachment stays under the limit; else it is left out). After a wake the object
+takes every socket up again before it handles anything, as one step: a request, a room call (a refresh too), a socket
+message or close that arrives meanwhile waits until every socket is placed again, so none is handled for a socket not
+yet checked and a refresh never counts a room as empty while it resumes: it runs the same access check as a new
+connection, judging a page token's expiry at the accept time (a token that ran out while its socket was open is not
+cut, as before), closes a socket whose person or role changed (1000 for the type server, 4001 for a page artifact),
+connects the rest to the type server or the frame core, and restores their presence (every page gets one `peers` list
+after all of it, not one per restore). A write made before the sleep is
+already in SQLite (the stores write through), so nothing waits in memory to be lost.
+
+What is in memory, and what happens to it across a sleep:
+
+| State | After a wake |
+| --- | --- |
+| The type server's clients and their subscriptions | rebuilt from the attachments (the page gets the start-of-connection messages again; a database gets a `resync`) |
+| Presence (who is here, cursors) | restored from the attachments; over 8 KiB, dropped until the page's next change |
+| The type server's `shells` (session → role) and the 2 s access cache | rebuilt by the check above |
+| A page artifact's frame cores and `brokerGen` | cores reopened from storage; `brokerGen` kept in the object's SQLite, so pages do not reload |
+| The agent's status | asked of the site hub again |
+| The last access check (`REVALIDATE_MS`, 30 s) | reset: the first request after a wake reads the artifact's access |
+| A doc's writing sessions (`DocHost.sessions`) | lost: a page's next write is answered `not_your_session`, it takes a new session and sends again (no prompt; the page re-reads the tab first) |
+| A doc's replay table (`DocHost.replays`: the first answer of a call, by `opId`) | lost: a call whose answer was lost and that is sent again after a sleep is not answered from it; it gets `not_your_session` first (no session is held), and the page then re-reads the tab and sends its queued ops under a new `opId`. Ops that had landed and are not refused on the re-read tab could land twice; see Risks below |
+| A doc's decision journal (`DecisionJournal`: decisions a page may still take back) | lost: undoing an accept or reject made before the sleep restores nothing on the server; the page's own undo list still shows it |
+| The type server's `usedAt` (which of the owner's pages was used last) | lost: a walkthrough the agent starts goes to whichever of the owner's pages reconnects or speaks first |
+
+What still keeps an object in memory (no hibernation while it runs): an open event stream (SSE heartbeats), an open
+spreadsheet (its 60 s clock), an artifact of a published type with pages open (its 30 s type check), the type server's
+idle-close timer for `OA_ROOM_IDLE_CLOSE_MS` after the last page leaves, a snapshot viewer's expiry `setTimeout`, the
+events-mode status deadline (`scheduleStatusDeadline`: the next agent status change that comes with time), the stores'
+and pages' debounce timers while they run, and the room's calls to the site hub that are not awaited (`hub.live`,
+`hub.forget`) until they answer. All but the first three end on their own; the object hibernates after them.
+
+Seen under `wrangler dev` (local workerd; `e2e/cloudflare-idle.test.mjs` and `e2e/cloudflare-hibernation.test.mjs`
+assert it): with only WebSockets open and nothing happening for 20–60 s, a new instance of the object took the sockets
+over (`instance` in the debug stats) and wrote no row doing so; a write after that woke the object and reached the
+sockets; a person removed by name while the object slept had their socket
+closed (1000) within a second; and a page joining after a sleep heard everyone's presence as it was. One difference
+from `accept()`: when the object closes a hibernatable socket, the Close frame reaches the page at once, but under
+`wrangler dev` the connection under it ends only some 10–13 s later (measured with a raw client; with `accept()` both
+within 25 ms). Browsers act on the Close frame; whether the deployed runtime keeps the connection that long was not
+checked.
+
+Risks: a doc page whose write landed, whose answer was lost, and whose retry comes after a sleep could have ops land
+twice (the replay table is in memory in the type server; keeping it in the object's storage is a change to
+`packages/type-server`). A page reconnecting after a wake gets a database `resync` even when nothing changed (the
+database's epoch is in memory in the type server: keeping it is the same kind of change).
+
+### Access changes
+
+A change to who can open an artifact must reach its open pages. The Worker hands the artifacts to the site hub in one
+call (`refreshAccessMany`), then answers. The hub keeps, in its own SQLite, the rooms that said they have a page open
+(`oa_live_rooms`; a room says so on its first event connection, and again on the next one after a refresh left it
+with none or it went idle) and a queue (`oa_refresh_queue`). Its alarm takes up to 40 due rooms, refreshes 8 at a time
+(each call has 10 s to answer, else it counts as failed), and sets itself again; a failed room is tried again after 1,
+2, 4, 8, 15, 15 and 15 s, then given up and logged. A room that answers with no connection left is dropped from the
+live list. When the call to the hub fails, the Worker tries it once more a second after it answered (`waitUntil`), then
+logs a warning that names how many artifacts were not refreshed. However many artifacts a change reaches, it is one hub
+call in the request and, from the alarm, one room call per room with a page open.
+
+Behind the queue: each write a page makes is checked against the catalog (cached 2 s at most), and a running room reads
+its artifact's access again before the next request when 30 s have passed since it last did, and closes connections
+that lost it. That check runs only when a request (or a room call) reaches the room, and it notices only a change of the
+artifact's `grants_version` or trash state: a role a plugin's `authz.role` takes away is noticed only by a refresh (as
+before this version).
+
+No binding, cron trigger or migration is needed: the hub was already a SQLite-backed class, and its tables are made on
+first use.
 
 ## What is not supported here
 

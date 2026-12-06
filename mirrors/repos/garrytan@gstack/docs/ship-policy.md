@@ -1730,8 +1730,12 @@ correctly excluded data file are coverage the owner gives up by policy.
 bytes=<b> kept=<k> content=<kind>:<n>,… source=<ref>@<sha12> digest=<sha256>`
 (`content=` counts the excluded files by kind: `binary`, `data`, `docs`, `log`), then up to 20
 `REVIEW_EXCLUDE_KEPT: <reason> <path>` lines (`--json` lists every one). A
-repository with no key anywhere prints none of these lines, and its plan, briefs
-and diff commands are byte for byte what they were.
+repository with no key anywhere prints none of these lines.
+
+In `gstack-review-plan --json`, `paths`, `per_path` and `deleted` omit excluded
+files but retain files kept in review. Use `path_counts` for exact totals,
+including excluded files and deletions, rather than counting the array entries.
+Use `--json-out <file>` to write the same JSON directly to a file instead of stdout.
 
 **The receipt, carry and the queue.** Each rendered brief records the digest it
 names in the review ledger, and `gstack-review-dispatch verify` prints
@@ -1912,8 +1916,10 @@ On any stopped review row, the final review and the native reader included,
 `gstack-review-read` names the findings that still need one: its UNVERIFIED reason
 ends `N finding(s) still need an owner ruling at this head: <fingerprint>
 (<severity>, <action>); …`, ten names at most. A `noted` or `deferred` CRITICAL is on
-that list, because neither action closes a CRITICAL, and a gate finding is listed
-with the `gate_id` its gate disposition needs, since a ruling never closes one
+that list, because neither action closes a CRITICAL—except a `deferred` CRITICAL
+placed outside the diff on an untouched base file (`locus: "outside"`, not a gate
+finding, verified against the git diff by `gstack-review-read`)—and a gate finding
+is listed with the `gate_id` its gate disposition needs, since a ruling never closes one
 (harness-evals#498, GST-3267). Nothing ruled is hidden:
 `gstack-approvals rulings` prints one `Ruled note: …` line per ruling for the
 Pre-Landing Review and the PR body, `gstack-ship-receipt write` records them as
@@ -2033,8 +2039,8 @@ skips the reader and `gstack-ship-receipt write` accepts that record, printing
 **Security findings stay private (GST-3076).** A PR body keeps every earlier
 version in its edit history, and a ruled, dispositioned, deferred or noted
 security finding is often a live exposure outside the PR's change. So every line
-gstack renders for a finding whose category is `security`, `auth`, `secret` or
-`red-team` (by its category, its reviewer or its `path:line:category`
+gstack renders for a finding whose category is `security`, `auth`, `secret`,
+`red-team` or `cross-cutting` (by its category, its reviewer or its `path:line:category`
 fingerprint) names no location and no reason: a ruling prints
 `Ruled note: redacted at <head12> ruled by <who> at <time>: security finding,
 details recorded privately (approval <id>)`, a gate disposition drops its owner
@@ -2049,9 +2055,9 @@ visibility lookup that can fail or change, and a private repository can go
 public with its PR history. As a backstop, `gstack-ship-receipt write` refuses a
 `--body` and `gstack-post` refuses any text that names a raw security
 fingerprint such as `src/x.ts:12:security`. Other findings print as before.
-The red-team reviewer tags every finding `red-team`, a statistics or scoring
+The cross-cutting (red-team) reviewer tags findings `red-team` or `cross-cutting`, a statistics or scoring
 fix included, so the owner can rule one not security class with `gstack-approvals
-rule --not-security` (only on a `path:line:red-team` fingerprint; a `security`,
+rule --not-security` (only on a `path:line:red-team` or `path:line:cross-cutting` fingerprint; a `security`,
 `auth` or `secret` finding stays security class, and the flag is refused while a
 /gstack-ship run is open on the checkout, so a run never lifts its own finding's redaction).
 That ruling's lines show its reason and its location as `<path>:<line> (red-team, ruled not security class)`.
@@ -3664,4 +3670,3 @@ current `<class>@<digest12>` token (or the class name plus every affected path),
 so approvals for earlier revisions or unrelated work do not carry over.
 See [troubleshooting.md](../crew/docs/troubleshooting.md#approval-classes-invalid) for
 error codes and remediation.
-
