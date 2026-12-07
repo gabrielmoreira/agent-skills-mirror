@@ -73,6 +73,8 @@ Bad example:
 - **Incident (진단)** - A recall complaint ("my saved preference was not used") is a diagnosis, never an apology or automatic write. Anchor one expected claim and run `omh memory recall-incident --record-id <id> | --claim-digest <sha256> --session-id <session>` (agent reference; JSON only). Explain its `memory_recall_incident/v1` stage, evidence surfaces, and remediation: stored, eligible, selected, rendered, delivered, and used are separate claims; diagnosis today stops at `selected`; a missing receipt is `unavailable`, never non-delivery. Mutation waits for this interview's approvals. Contract: `docs/MEMORY-RECALL-INCIDENT.md`.
 - **Source recovery (출처 회수)** - A whole wrong source is not a record-by-record review. Enumerate it with `omh memory sources --source <label>` (a read; it quarantines nothing), then follow `references/source-recovery.md`.
 - **Review (검토)** - Prioritize stale, conflicting, duplicate, and overgeneralized claims. Offer keep, revise, or archive; never call an archive a removal.
+- **Reflect & deduplicate (정리/중복 병합)** - When the user asks in natural language to tidy memory or merge duplicates ("내 기억 정리해줘 / 중복 기억 합쳐줘"), run `omh memory reflect` to preview duplicate and contradiction clusters and `omh memory reflect --apply` to refresh the entity graph and reflection report, then apply user-confirmed updates via `omh_memory` (`correct` or `retire`) without making the user memorize CLI commands.
+- **Wiki export (위키/Obsidian 내보내기)** - When the user asks to export memory to Obsidian or a Markdown wiki ("내 기억 Obsidian/마크다운 위키로 내보내줘"), run `omh memory export-wiki` for them and report the exported directory and counts.
 - **Attention (주의)** - For a reviewed OMH-local record, keep/archive is an attention tier: `active` leads the working context, `reference` stays recallable behind it, `archive` leaves default recall. Preview with `omh memory attention <record-id> --tier <tier>`, name which records stay in or leave the working context, then add `--apply` only after the user agrees. The preview writes nothing.
 - **Diff (차이)** - Prepare one concise native write diff with before/after claims and counts. Caps: use each file's `cap` and `cap_source` from the inventory; Hermes reads them from `memory.memory_char_limit` and `memory.user_char_limit` and falls back to 2,200 characters for MEMORY.md and 1,375 characters for USER.md.
 - **Move to OMH** - A durable entry the user agrees belongs in OMH, you capture yourself with `omh_memory` and `action="capture"` (one bounded summary per fact; never hand the user a CLI step), and the diff shrinks its Hermes entry to a short pointer line. The capture result is OMH-local evidence only; the Hermes side changes only through the native write below. Hermes' `write_approval` gates only Hermes' own memory and skill writes, never this capture: OMH's own policy approves a safe capture at once (`approved_auto_safe`), and a capture waits for review only when its result names a `review_reason`.
@@ -125,9 +127,7 @@ Reasoning demand: `light`
 
 Quality bar:
 
-- Name the user-facing workflow objective, required context, next action, and stop condition.
-- Separate prepared guidance from observed platform, runtime, connector, file, memory, or delivery evidence.
-- Expose missing tools, credentials, targets, or observations as user-visible gaps.
+- Hold the operator-surface family quality bar: `skill_view(name='omh-routing', file_path='references/skill-rail-operator-surface.md')`.
 - State that Hermes-native and external provider/vector context is not_omh_reviewed, can nominate a candidate only, and may receive rendered OMH prefetch content through a configured Hermes runtime model request.
 - Send memory-provider lifecycle questions -- enabling, switching, pausing, retention, deletion, export, or failed synchronization -- to `omh-external-connector-readiness`, which owns the provider posture this review cannot establish.
 
@@ -176,5 +176,3 @@ Preserve workflow intent and stop conditions; verify before claiming completion.
 Reply in the user's own words and the host's own voice: its SOUL.md persona owns reply language, tone, speech level, and sentence endings, progress updates included (where it sets no language, use the one the user wrote in), and OMH shapes structure and content only. When the requested output is delivered, put any open points inside the result and end with no question or offer; only when the person asked to choose or decide and that choice is still theirs, end with one specific question about it, not a list, a generic offer, or a footer; the shared rail's Reply Language And Host Voice and Turn Ending sections hold the full rule.
 
 Use Hermes-native subagent/delegation features when available: native subagents -> Hermes delegation when available, otherwise sequential lanes.
-
-Shared product, compatibility, topology, memory, harness, and execution rules: `skill_view(name='omh-routing', file_path='references/skill-common-rail.md')`. Load it when applicable; otherwise name an unavailable capability.

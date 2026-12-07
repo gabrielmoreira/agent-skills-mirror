@@ -339,7 +339,7 @@ and the command ends with the link.
 | `--no-copy` / `--copy` | Whether viewers may copy it into their own Open Artifacts ([Make a copy](#making-a-copy-of-a-shared-artifact) on its page). |
 | `--auto on` / `--auto off` | Update the share by itself 30 seconds after you stop changing the artifact or its title, at most once a minute. Off by default. |
 | `--update` | Send a new revision now. Only files that changed are uploaded; the service keeps the rest. |
-| `--status` | Show the link, when it was last updated, and its settings. For a share the service took down, it asks the service again and says why, and whether it was restored. |
+| `--status` | Show the link, when it was last updated, and its settings. For a share the service took down, it asks the service again and says why, and whether it was restored: one restored live is shared again at its link. |
 | `--refresh` | Read the share again from the service. |
 | `--stop` | Stop sharing: the link stops working at once, and the copy at the service is deleted. |
 | `list [--all] [--json]` | Your shares at the service, newest first (`--all` also those you stopped). |
@@ -361,10 +361,26 @@ was off is updated.
 ### When the share service takes a share down
 
 The share service can take a link down (for example after a report). The Share panel and `share <id> --status` say
-so, with the reason the service gives, and this computer remembers it across restarts until you share the artifact
-again. If the service later restores the share, sharing the artifact again (`open-artifacts share <id>`, or Share in
-the panel) sends its files to the same share, and the same link works again. Otherwise sharing it again makes a new
-link. A share stopped elsewhere (at the service's site or from another computer) always gets a new link.
+so, with the reason the service gives, and this computer remembers it across restarts until the artifact is shared
+again. The service keeps the shared files for a while (90 days on the official service), so it can restore the share:
+
+- **Restored with its files:** the same link works again at once, on the same revision. The next time this computer
+  asks the service (`share <id> --status`, `share <id> --refresh --site <site>`, or sharing the artifact again), it
+  takes the share back: the artifact is shared at its old link again, automatic updates come back on if they were on,
+  and updates go to that share. Sharing it again sends a new revision of that share, at the same link. If the live
+  revision is not the one this computer last sent (another computer updated it), the artifact shows as changed since.
+- **Restored after its files were gone:** the link stays off until you share the artifact again
+  (`open-artifacts share <id>`, or Share in the panel). That sends its files to the same share, and the same link works
+  again. `share <id> --status` says when this is the case.
+
+If the service has not restored it, sharing it again makes a new link. A share stopped elsewhere (at the service's site
+or from another computer) always gets a new link.
+
+An artifact in a snapshot folder shared to that service is left out of the folder's share there once it is found taken
+down (the folder's card lists it as **Not shared with the folder**). Taken back after a restore with its files, it is
+in those folders again, and they are sent with it at once, at the same share. A send of such a folder first asks the
+service about what it left out this way, so a share restored meanwhile goes with the folder: one with no page of its
+own would end at the service if the folder were sent without it.
 
 ### An artifact in a shared folder
 

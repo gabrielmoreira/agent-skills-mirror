@@ -118,6 +118,22 @@ Its other keys (types, trusted projects, sites, the port, the runtime) have comm
 [Sharing an artifact to the web](sharing.md#settings); the older `share`, `cloud` and `remotes` keys it replaces are still read. An install preset (`preset.json`) is a different thing: it gives a
 computer its site at install time and sets nothing on this page.
 
+`orca` is about agents in Orca's terminals on this computer when no Orca plugin speaks for them, as on a Remote Orca
+Server (see [Remote Orca servers](../plugins/orca/README.md#remote-orca-servers-ssh-and-wsl)). When page messages wait
+for such an agent and it is idle, the daemon types one fixed line into its terminal, so its turn starts:
+
+| Key | Default | Means |
+| --- | --- | --- |
+| `orca.wakeIdleAgents` | `auto` | `auto`: only where this computer has no screen. `on`: everywhere. `off`: never. |
+| `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | The line typed for agents whose Open Artifacts hooks hand them the messages. One line of printable text, at most 200 characters, not starting with `-`. |
+
+The home folder also holds `agent-plugins/`, which is not a setting: the plugin folders `open-artifacts agents install`
+assembles for the agent apps (laid out as a marketplace, the apps' own commands install from it; for Hermes and Devin,
+the folder the app is given, which `agents install` makes and `agents update` replaces; for ZCode, the folder
+`agents prepare` makes), and `agent-plugins/installs.json`, which records only what that command installed or prepared,
+under a lock (`installs.json.lock`) while one action writes it. Leave them to the command: see
+[Install and upgrade](../plugins/README.md#install-and-upgrade).
+
 ### The project's file
 
 `<project>/.agents/open-artifacts/settings.json`, beside the project's types (`.agents/artifact-types/`). Commit it, and
@@ -169,9 +185,10 @@ open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
 - **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `sharing.enabled`,
-  `sharing.defaultSite`, `sharing.autoShare`, and the older `share.endpoint` and `share.enabled` (written as the
-  `sharing` keys that replaced them). `--project` and `--local` take the first two. The `sharing` keys are about
-  [sharing an artifact to the web](sharing.md#settings), and only your own file has them.
+  `sharing.defaultSite`, `sharing.autoShare`, the older `share.endpoint` and `share.enabled` (written as the
+  `sharing` keys that replaced them), `orca.wakeIdleAgents` and `orca.wakeLine`. `--project` and `--local` take the
+  first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
+  [waking agents in Orca's terminals](#your-file); only your own file has them.
 - **Which project:** the one the current folder is in; `--workspace <dir>` names another. `--harness <name>` makes
   `list` and `get` answer for that app's sessions (`--harness claude-code`).
 - `list` gives each value a `source`: `local` (you, for this project), `project` (its file), `user` (you),
@@ -220,10 +237,26 @@ On the daemon's page the address follows the section, `#settings/<section>`: `ht
 opens Types, and the browser's Back button returns to the library. `#models`, the address from before, opens Models.
 The old address of the home page, `/_open-artifacts/home/`, takes you to `/`.
 
-In Open Artifacts Desktop, **Settings** in the sidebar opens the same view in the home tab, with the app's own
+In Open Artifacts Desktop, **Settings** in the sidebar (or **Settings…**, `⌘,` in the app menu on macOS, `Ctrl+,` in the
+**File** menu on Windows) opens the same view in the home tab, with the app's own
 sections around these: General, Artifacts, Models, Access & limits, Usage, Types, Service & updates, Advanced. In
 DeepSeek Harness the runtime comes with the plugin, so About shows the plugin's update; the runtime is not updated
 from there on its own.
+
+**Agent plugins** is not a section of Settings but a page of its own, opened from its row in the sidebar (under Library,
+with a dot while something there can be updated) or **Agent Plugins…** (in the app menu on macOS, the **File** menu on
+Windows). It lists the agent apps found
+on this computer with the version of the Open Artifacts plugin in each, and installs, updates or removes it with one
+click, through each app's own command line where it has one; ZCode, which installs plugins only in its own store, gets
+the steps instead ([the same as `open-artifacts agents`](../plugins/README.md#install-and-upgrade)). When Orca asks you
+to approve what the plugin may do, the page asks with what it may do and **Approve** goes on. Under **Skill for other agents** it
+lists every global skills folder (installed or not) and every project with a copy of the skill, each with its version
+and Install, Update or Uninstall; **Add Projects…** puts a whole copy into several projects at once (in `.agents/skills`
+by default, with a link to it from `.claude/skills` and any other folder you check or add), and **Update All** brings
+every older copy to this version. **MCP server** gives the entry to paste into an MCP client, in its format. Each row's
+state is a badge (Not installed, Up to date, Update available…); while an action runs the row says so ("Installing…"),
+and how it went, done or the error with the step that failed, shows under that row. Each row runs on its own: while one
+installs, you can install or update the others.
 
 On a [site](hosting.md) the home page is the same page, titled with the site's name. Its Settings has the site's own
 sections, each only where it applies: **Types** (the types published to the site that you may see, each a link to its

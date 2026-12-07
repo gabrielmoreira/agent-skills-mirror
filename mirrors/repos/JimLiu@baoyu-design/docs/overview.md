@@ -41,7 +41,7 @@ by the agent app and your choice: see [Settings, and where artifacts are kept](s
 
 ## Quick start for users
 
-1. **Install the plugin** for your agent app (requires **Node.js 22.18+**). Download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) and follow the install table in the [README](../README.md#1-as-a-plugin-in-your-agent-app-recommended) (DeepSeek Harness installs `dsh-open-artifacts` directly from npm).
+1. **Install the plugin** for your agent app (requires **Node.js 22.18+**). Follow the install table in the [README](../README.md#1-as-a-plugin-in-your-agent-app-recommended): each app installs from its own prebuilt repository or npm package, and `open-artifacts-plugins.zip` on [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) has the same plugins for a computer that cannot reach GitHub's repositories.
 2. **Ask your agent using `/open-artifacts <type> <what to make>`**:
    ```text
    /open-artifacts slides a 6-slide pitch for this repo

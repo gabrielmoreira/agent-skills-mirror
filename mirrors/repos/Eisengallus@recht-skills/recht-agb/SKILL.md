@@ -1,6 +1,6 @@
 ---
 name: recht-agb
-version: 0.0.3
+version: 0.0.5
 description: Gleicht vorgelegte AGB-Klauseln gegen ein Register entschiedener Klauseln ab (überwiegend für unwirksam erklärt, dazu gebilligte Gegenbeispiele) und benennt die Fundstelle. Vergleicht — wertet nicht.
 ---
 

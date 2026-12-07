@@ -1,6 +1,6 @@
 ---
 name: recht-logik
-version: 0.0.1
+version: 0.0.2
 description: >
   Die Folgerichtigkeit juristischer Argumentation im deutschen Recht prüfen — Schriftsätze,
   Gutachten, Vermerke, Bescheide, Vertragsklauseln und Normen. Gesucht wird, ob ein Ergebnis aus
@@ -360,7 +360,15 @@ Anlass“): Grenzen; (3) ein Schluss vom Fehlen auf das Fehlen, dessen Schließu
 ausdrücklich als Prämisse ausspricht — ihre Haltbarkeit `[→ recht-methodik]`. **Befund bleiben:**
 Zirkel, petitio principii und Sollen aus Sein (DE-3, abschließend in `deontik.md`); der Schluss von
 einer erfüllten Voraussetzung auf die Folge, während der Text weitere nennt oder verlangt (SF-3);
-der Schluss vom Fehlen des Tatbestands auf das Fehlen der Folge ohne Schließungsregel (SF-1); und
+der Schluss vom Fehlen des Tatbestands auf das Fehlen der Folge ohne Schließungsregel (SF-1; kein
+SF-1 ist der Schluss auf die Folge einer Regel, die der Text nennt, deren Tatbestand er bejaht und
+deren sämtliche von ihm genannten Ausnahmen er verneint, auch wenn eine Ausnahme als Bedingung steht,
+etwa „entfällt, wenn …“: Nach „Kein Befund ist außerdem“ Nr. (2) braucht er dafür weder ein „nur“
+noch eine Schließungsregel. Weist der Text eine genannte Ausnahme selbst als Beispiel weiterer Fälle
+aus („zu den Fällen gehört“, „insbesondere“, „beispielsweise“, „unter anderem“), entlasten weder
+diese Klammer noch Nr. (2) noch das Merkmal Ausnahme mit Kriterium noch „Regel und Ausnahme“ in
+`syllogismus.md`: Der Schluss auf die Folge der Regel ist SF-1. Ein Normzitat mit Nummer ist kein
+solcher Ausweis.); und
 **die unbelegte Regel als Obersatz** (SU-6, bedingt, `[prüfen: Norm]`) unter den drei Bedingungen in
 `syllogismus.md` — zur dritten: eine notwendige Bedingung, aus deren Fehlen der Text schließt,
 erfüllt diese Bedingung nie. Fehlt eine Bedingung, ist sie kein SU-6; ob sie Brücke ist, sagt Nr.

@@ -2,7 +2,7 @@
 name: lazarus
 description: "Lazarus v2 — Bring dead websites back to life. Keyword-in: hunt candidate dead domains with evidence. Domain-in: recover only pages with heuristic indexing evidence, pass a hard review gate, ship a machine-readable Recovery Bundle. 捡尸复活死站：热词挖坟、启发式收录分层、强制审查闸门、标准化产物包。默认改写素材不复制表达。"
 version: 2.0.2
-author: ilang-ai
+author: iLang Inc.
 homepage: https://ilang.ai
 tags:
   - content-recovery
@@ -131,4 +131,4 @@ Gate fails, deploy stops. Verdict uncertain, you get asked. Every claim carries 
 
 MIT — Free to use, share, and build on.
 
-© 2026 iLang Research, iLang Inc., Canada.
+© 2026 iLang Inc., Canada.

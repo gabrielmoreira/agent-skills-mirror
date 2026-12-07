@@ -1,5 +1,5 @@
 interface:
-  display_name: "launch-tips"
+  display_name: "Launch tips"
   short_description: "Launch · 12 tips: pre-launch, speed, and legal checks, SEO tool pages, VPS lockdown."
 policy:
   allow_implicit_invocation: false

@@ -1,0 +1,93 @@
+# Prompt 库与编辑工作台（Prompt Library）
+
+本子系统负责多模态 Prompt（文本 / 图像 / 视频）的核心存储、列表投影、全文与标签检索、变量填充复制、版本历史、AI 快速添加分析及关系映射。
+
+---
+
+## 1. 职责与边界
+
+- **结构化数据权威**：Prompt 主记录、版本链（`prompt_versions`）、全文索引（`prompts_fts`）、文件夹、关系映射、输出格式项与测试历史以 SQLite（`data/prompthub.db`）为唯一权威。
+- **列表投影与详情按需加载**：Desktop 列表仅加载轻量 `PromptSummary` 投影（`prompt:getAllMeta`），双击编辑或进入详情再按 ID 读取完整正文并写入 `promptDetailCache`，避免大库首屏拉取全部正文。
+- **多端边界**：Desktop 与 CLI 共享 `@prompthub/db` 与 `@prompthub/core`；自托管 Web、Cloudflare Worker 与 Mobile 共享 `@prompthub/shared` 类型与校验工具，各自实现持久化适配（详见 [web-mobile.md](web-mobile.md)）。
+
+---
+
+## 2. 核心源码路径与关键符号
+
+| 层级 | 源码路径 | 关键职责与符号 |
+| --- | --- | --- |
+| 共享契约 | `packages/shared/types/prompt.ts` | `Prompt`、`PromptSummary`、`PromptVersion`、`CreatePromptDTO`、`UpdatePromptDTO`、`SearchQuery` |
+| 共享工具 | `packages/shared/utils/prompt-summary.ts` | `promptToSummary` 轻量投影转换 |
+| 共享工具 | `packages/shared/utils/prompt-content.ts` | `assertPromptContent` 正文非空与字段合法性校验 |
+| 共享工具 | `packages/shared/utils/prompt-update-condition.ts` | 乐观并发条件判断，防止迟到 AI 分析结果覆盖更新后的手工编辑 |
+| SQLite 数据层 | `packages/db/src/prompt.ts` | `PromptDB`（`create` 单事务建主记录与初始版本、`getAllMeta`、`search`、`buildFtsPhraseQuery`、`rollback`、`incrementUsage`） |
+| FTS5 索引 | `packages/db/src/prompt-search-index.ts` | `PROMPT_SEARCH_TABLE`、`promptSearchIndexNeedsRecovery`、`recoverPromptSearchIndex` |
+| 关联与版本 | `packages/db/src/prompt-relation.ts`、`packages/db/src/prompt-output-format.ts`、`packages/db/src/prompt-version-consistency.ts` | Prompt 关系映射、输出格式绑定与版本链自愈 |
+| Desktop IPC | `apps/desktop/src/main/ipc/prompt.ipc.ts`、`apps/desktop/src/preload/api/prompt.ts` | 桌面主进程 Prompt CRUD、条件更新、搜索、版本与媒体引用桥接 |
+| 零后端 Prompt 商店 | `packages/shared/types/market.ts`、`packages/shared/utils/market-security.ts`、`packages/core/src/market/prompt-store-seeds.ts`、`packages/core/src/market/prompt-store-service.ts`、`apps/desktop/src/main/ipc/prompt-store.ipc.ts`、`apps/desktop/src/preload/api/prompt-store.ts` | 默认空态 L0 兜底 + 社区静态索引驱动（10m SWR + 5s 镜像竞速）、相对媒体路径安全解析为受控 `https://` 预览 URL、SHA-256 媒体校验落盘、`prompthub-store:<id>@<version>` 幂等收藏及 `window.api.promptStore` / `window.api.market` Preload 契约 |
+| Desktop 状态 | `apps/desktop/src/renderer/stores/prompt.store.ts` | `usePromptStore`（列表 `prompts`、`promptDetailCache`、`fetchPrompts`、`getPromptDetail`） |
+| 详情与复制流 | `apps/desktop/src/renderer/components/layout/PromptDetailActionBar.tsx`、`apps/desktop/src/renderer/components/layout/PromptWorkspaceDetailRoute.tsx`、`apps/desktop/src/renderer/components/layout/usePromptWorkspaceCopyFlow.ts` | 主按钮「填充并复制」（`Fill & Copy`）/「复制」（`Copy`）状态派生、变量填值弹窗与一次剪贴板写入 |
+| 快速添加与分析 | `apps/desktop/src/renderer/components/prompt/QuickAddModal.tsx`、`apps/desktop/src/renderer/components/prompt/PromptDetailModal.tsx`、`apps/desktop/src/renderer/components/prompt/useAnalysisFeedback.ts`、`apps/desktop/src/renderer/components/prompt/quick-add-utils.ts` | 快速保存、AI 标题/标签分析失败分类与重试、含花括号前言 JSON 提取 |
+
+---
+
+## 3. 状态流转与核心契约
+
+### 3.1 列表刷新与详情缓存失效
+
+- 调用 `usePromptStore.getState().fetchPrompts()` 刷新列表时，必须使已缓存的 `promptDetailCache` 失效，确保 CLI 或备份恢复改写后的正文在下次 `getPromptDetail(id)` 时读回最新内容，不展示过期缓存。
+- 从列表双击打开编辑器时，先拉取完整正文再开放编辑；正文读取失败时保持编辑器关闭，防止空白表单覆盖原文。
+
+### 3.2 详情页主按钮「填充并复制」（Fill & Copy）
+
+- 依据当前显示语言、输出映射计划与用户变量解析结果派生主按钮标签：任一实际输出目标需要填写用户变量时显示「填充并复制」（`Fill & Copy`），否则显示「复制」（`Copy`）。
+- 映射目标的正文尚未进入详情缓存时，先默认显示「复制」，且渲染阶段不触发额外后台读库；缓存就绪后自动重算。
+- 可见文本、`title` 与无障碍名称在默认、需填值与已复制三态保持一致；取消变量弹窗零剪贴板写入、零使用计数变更，确认后整段仅写一次。
+
+### 3.3 快速添加与防陈旧写覆盖
+
+- 快速添加先落盘 Prompt 正文，再异步触发 AI 分析生成标题与标签；分析失败区分网络/协议错误、解析失败与本地保存失败，并支持基于已保存 Prompt 原地重试。
+- 异步 AI 写回携带前置更新时间条件（`prompt-update-condition.ts`）：若用户在分析期间手工修改了标题或标签，陈旧分析结果不得覆盖新编辑。
+
+### 3.4 FTS5 全文搜索与中文标题前缀
+
+- `buildFtsPhraseQuery(keyword, matchHanTitlePrefix)` 对普通检索保留字面短语语义；当开启中文标题前缀匹配（如 CLI 检索）时，支持汉字标题前缀命中并与标签筛选组合。
+- `packages/db/src/init.ts` 启动初始化检测到旧库缺失、空表或部分填充的 `prompts_fts` 时，自动调用 `recoverPromptSearchIndex` 补建全文索引。
+
+### 3.5 零后端多模态 Prompt 商店（Prompt Store）
+
+- 生产环境 L0 内置快照默认留空（`[]`，绝不预制编造模板或程序画色块图），全部商店条目由官方社区静态索引或用户配置的市场源驱动，断网且无缓存时诚实展示空态。
+- 远端索引采用 10 分钟磁盘 SWR 缓存、进程内 Single-Flight 去重与 5 秒官方宽限镜像竞速（`packages/core/src/market/market-engine.ts`）；发往可信镜像的请求强制剥离认证/Cookie 头，并拒绝不可信第三方代理域名。
+- 相对媒体路径（如 `prompts/<slug>/media/cover.png`）在 `list()` 与 `getDetail()` 返回前经 `assertSafeRelativeMediaPath` 校验并基于受控媒体基址解析为完整 `https://` URL；无受控基址或路径非法时安全置空而不抛未捕获异常。
+- 一键收藏前执行实时安全预检与媒体字节上限 + SHA-256 校验，先验证再原子落盘至 `images` / `videos` 运行目录，写入 SQLite `source = prompthub-store:<id>@<version>`；重复收藏幂等返回已有 Prompt，校验或落盘失败自动回滚已写媒体文件。
+
+---
+
+## 4. 重要约束与故障语义
+
+- **建表与初始版本单事务原子性**：`PromptDB.create` 在同一 SQLite 事务内插入 `prompts` 与 `prompt_versions`（v1）；若初始版本写入失败，主记录同步回滚，不留无版本孤儿行。
+- **批量标签容错**：`QuickTagModal` 批量写入标签发生部分失败时，保留失败条目选择与输入，允许只重试失败项，并在单条结果中同时报告成功与失败计数。
+- **详情弹窗交互隔离**：打开 `PromptDetailModal` 时锁定底层背景交互（`Modal.tsx`），Toast 反馈层级高于详情底部操作栏，避免遮挡操作或误点穿透。
+- **Markdown 外链协议白名单**：Prompt 预览与来源字段仅允许 `http:`、`https:`、`mailto:`、`tel:` 与片段链接，危险协议降级为不可点击文本，外链统一 `rel="noopener noreferrer"`。
+
+---
+
+## 5. 定向验证命令
+
+```bash
+# DB 与 CLI 中文前缀检索 / Prompt Store
+pnpm typecheck:cli
+pnpm --dir apps/cli exec vitest run tests/prompt.test.ts tests/prompt-store.test.ts
+pnpm --dir packages/core exec vitest run tests/prompt-store-service.test.ts tests/market-engine.test.ts tests/market-edge-worker.test.ts
+
+# Desktop Prompt 列表、复制计划、快速添加、Prompt Store IPC 与历史恢复单测
+pnpm typecheck && pnpm typecheck:tests
+pnpm --dir apps/desktop exec vitest run \
+  tests/unit/components/prompt-copy-plan.test.ts \
+  tests/unit/components/prompt-copy-action-parity.test.tsx \
+  tests/unit/components/main-content-inline-edit.test.tsx \
+  tests/unit/components/quick-add-analysis.test.tsx \
+  tests/unit/components/quick-tag-modal.test.tsx \
+  tests/unit/main/prompt-store-ipc.test.ts \
+  tests/unit/main/database-historical-fixtures.test.ts
+```

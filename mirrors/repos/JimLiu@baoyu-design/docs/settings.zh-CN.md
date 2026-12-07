@@ -108,6 +108,21 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 [把作品分享到网上](sharing.zh-CN.md#设置)；它取代的旧键 `share`、`cloud` 和 `remotes` 仍然会被读取。安装预设
 （`preset.json`）是另一回事：它在安装时给电脑指定站点，不设置这一页里的任何东西。
 
+`orca` 管的是这台电脑上 Orca 终端里、没有 Orca 插件负责的 agent，比如远程 Orca 服务器上的（见
+[远程 Orca 服务器](../plugins/orca/README.zh-CN.md#远程-orca-服务器ssh-和-wsl)）。页面消息在等这样的 agent、而它空闲时，
+daemon 往它的终端输入固定的一行，它的这一轮就开始了：
+
+| 键 | 默认 | 含义 |
+| --- | --- | --- |
+| `orca.wakeIdleAgents` | `auto` | `auto`：只在这台电脑没有屏幕时开。`on`：哪里都开。`off`：不开。 |
+| `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | 给有 Open Artifacts hook 的 agent 输入的那一行（hook 会把消息交给它）。一行可打印文字，最多 200 个字符，不能以 `-` 开头。 |
+
+主目录里还有 `agent-plugins/`，它不是设置：`open-artifacts agents install` 为各个 agent 应用组装的插件文件夹（按 marketplace
+的样子摆放，应用自己的命令从这里安装；Hermes 和 Devin 是交给应用的文件夹，由 `agents install` 生成、`agents update`
+替换；ZCode 是 `agents prepare` 准备的文件夹），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
+某个操作写它时会加锁（`installs.json.lock`）。别手动改，交给这条命令：见
+[安装与升级](../plugins/README.md#install-and-upgrade)。
+
 ### 项目的文件
 
 `<项目>/.agents/open-artifacts/settings.json`，和项目的类型（`.agents/artifact-types/`）在一起。把它提交进仓库，在这个
@@ -155,7 +170,7 @@ open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，以及旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，只有你自己的文件里才有。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），以及 `orca.wakeIdleAgents` 和 `orca.wakeLine`。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
@@ -200,9 +215,21 @@ open-artifacts config unset artifactsLocation [--local | --project]
 在 daemon 的页面上，地址跟着分区走，形如 `#settings/<分区>`：`http://127.0.0.1:<port>/#settings/types` 打开类型，浏览器
 的后退按钮回到作品库。以前的地址 `#models` 仍然打开模型。首页的旧地址 `/_open-artifacts/home/` 会跳到 `/`。
 
-在 Open Artifacts Desktop 里，点侧边栏的**设置**会在首页标签里打开同一个设置页，前后加上 Desktop 自己的分区：通用、
+在 Open Artifacts Desktop 里，点侧边栏的**设置**（或者菜单里的**设置…**：macOS 在应用菜单里，`⌘,`；Windows 在
+**文件**菜单里，`Ctrl+,`）会在首页标签里打开同一个设置页，前后加上 Desktop 自己的分区：通用、
 作品、模型、权限与限额、用量、类型、服务与更新、高级。在 DeepSeek Harness 里，运行时随插件一起更新，所以「关于」显示
 的是插件的更新，不能在那里单独更新运行时。
+
+**Agent 插件**不是设置里的分区，而是单独的一页：点侧边栏作品库下面的那一行（有可更新的内容时带一个圆点），或者菜单里的
+**Agent 插件…**（macOS 在应用菜单里，Windows 在**文件**菜单里）就能打开。它列出这台电脑上找到的 agent 应用，以及每个应用里 Open Artifacts 插件的版本，点一下就能安装、
+更新或移除（应用有自己的命令行时用它的命令行）；ZCode 只能在它自己的插件市场里装插件，所以给的是手动步骤
+（与 [`open-artifacts agents`](../plugins/README.md#install-and-upgrade) 相同）。Orca 请你批准插件可以做的事时，页面会列出
+这些事来问你，点**批准**才继续。**给其他 Agent 的 Skill** 下面列出每个全局
+Skill 文件夹（装没装都列）和每个装了 Skill 的项目，各自显示版本，可以安装、升级或卸载；**添加项目…** 一次给多个项目各装一份完整的 Skill
+（默认装在 `.agents/skills`，再从 `.claude/skills` 以及你勾选或添加的其他文件夹放一个指向它的链接），**全部升级** 把所有
+旧版本的副本升到这里的版本。**MCP 服务器** 给出粘贴到 MCP 客户端的配置，按客户端的格式。每一行的状态是一个标签（未安装、
+已是最新、可升级……）；操作进行中这一行会显示（「正在安装…」），结果（完成，或出错和出错的那一步）就显示在这一行下面。
+每一行各自运行：一行在安装时，其他行照样可以安装或升级。
 
 [站点](hosting.zh-CN.md)的首页也是这个页面，标题是站点的名字。它的设置里是站点自己的分区，只在用得上时出现：**类型**（发布到站点、
 你能看到的类型，每一项链接到它的页面），**模型**、**权限与限额**和**用量**（站点允许看的人用自己的 key 时，你存在这个浏览器里的模型

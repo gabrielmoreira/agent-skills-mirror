@@ -2,7 +2,7 @@
 name: status
 description: 'Catch up on work in two minutes: what waits on you, what changed, and what is blocked, with links to the evidence.'
 disable-model-invocation: true
-compatibility: Needs git, python3, and gh or the project's tracker CLI. Reads the logbook, handoff, pr-babysit, implement-issue, workspace, and writing skills from the same plugin, and offers the verify skill for claims nobody checked.
+compatibility: Needs git, python3, and gh or the project's tracker CLI. Reads the logbook, handoff, pr-babysit, workspace, and writing skills from the same plugin, and offers the verify skill for claims nobody checked.
 ---
 
 # Status
@@ -18,7 +18,7 @@ Record `git status` before the first read; the tree ends the same. It reads the 
 - `git log`, `git show`, `git diff`, `git status`, and `git fetch`, which moves only remote-tracking refs.
 - `python3 ../logbook/scripts/logbook.py` with `list`, `show`, and `check`.
 - `python3 ../pr-babysit/scripts/pr_watch.py peek <PR>`, since `snapshot` and `wait` mark events seen and would hide them from a pr-babysit watch.
-- The Read, Blocked by, Parent or children, and Existing PR commands for the project's tracker in `../implement-issue/references/trackers.md`.
+- The Read, Blocked by, Parent or children, and Existing PR commands for the project's tracker in `references/trackers.md`.
 - `python3 ../workspace/scripts/worktrees.py list`.
 
 A `wip:` note is read at the branch tip and left in place; unpacking it is the Resume of `../handoff/SKILL.md`. Screenshots come from the trail, since taking one means launching the app. Code, commits, branches, pull requests, comments, CI runs, jobs, and servers stay as the report found them.
@@ -38,7 +38,7 @@ A **unit** is one branch of work with what hangs off it: its pull request, its l
 1. **Scope.** Run `git fetch`, then expand the scope the user named, or the default, into units. Done when every unit is listed with its branch, pull request, logbook, `wip:` note, and issue, each one found or marked "none".
 
 2. **Read** each unit's trail:
-   - The issue's State and Blockers, recorded as step 1 (Collect) of `../implement-issue/references/batches.md` says.
+   - The issue's State and Blockers, recorded as the Record an issue section of `references/trackers.md` defines them.
    - `git log <default>..<branch>` with the commit bodies, and the tip `wip:` note's sections, laid out under Resume note in `../handoff/SKILL.md`.
    - The pull request's `peek`: its state, review, whether it can merge, failing checks with their run links, and threads awaiting reply.
    - The logbook's `show` (entries, verdicts, and "not run" labels) and `check` (rewritten history, evidence that moved).

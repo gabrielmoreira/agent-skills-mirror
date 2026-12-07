@@ -8,6 +8,82 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.25.2] - 2026-12-06
+
+Open artifacts and wake agents on remote Orca servers, and see runtime updates as soon as the library finds them.
+
+### Added
+
+- Agents running on a remote Orca server open artifact pages in tabs on the paired Orca desktop. The Orca panel identifies remote workspaces and links to setup instructions. See [the Orca guide](plugins/orca/README.md#remote-orca-servers-ssh-and-wsl).
+- When an artifact sends a message to an idle agent on a remote Orca server, the daemon can wake the agent in its terminal. The `orca.wakeIdleAgents` and `orca.wakeLine` settings control when it does so and what it types. See [Settings](docs/settings.md#your-file).
+
+### Changed
+
+- Desktop uses orange for **Update** and **Migrate** on the Agent plugins page, matching the badges beside those actions.
+
+### Fixed
+
+- **Settings → About → Check for updates** refreshes the library's update offer immediately. The library also checks when its last check is more than a day old and refreshes its status when the tab comes back into view.
+
+## [0.25.1] - 2026-12-06
+
+Install and update the plugin in every agent app from one place, and run Open Artifacts Desktop on Windows.
+
+### Added
+
+- `open-artifacts agents` finds the agent apps on this computer, shows which Open Artifacts plugin version each has, and installs, updates, repairs, or removes the plugin in Claude Code, Codex, Copilot CLI, Grok Build, Cursor, Antigravity, and DeepSeek Harness. For Hermes, Devin, Pi, OMP, Orca, and ZCode it prepares the plugin and gives the steps. `agents skill` installs the skill for any other agent, globally or in a project. See [Install and upgrade](plugins/README.md#install-and-upgrade).
+- Desktop has an **Agent plugins** page in the sidebar that does the same with one click per app. Each row shows its state, progress, and result, and the page offers updates when a new version arrives. See [Settings](docs/settings.md).
+- Open Artifacts Desktop for Windows (x64): an installer that adds Start menu and desktop shortcuts, and a portable ZIP. Both come from each Desktop release and are not code signed yet, so SmartScreen asks before the first start. On Windows the menus have access keys and the usual shortcuts, and About is in the **Help** menu.
+- `artifact`, `data`, and `comments` on the command line take their JSON from `--file <path>` or `-` (stdin), for shells that drop the quotes of an argument (Windows PowerShell 5.1, cmd). See [the agent guide](docs/agent-guide.md#b-cli-fallback-any-agent-without-mcp-tools).
+
+### Changed
+
+- Each agent plugin is published to a repository of its own on release, and the install guides install from those repositories.
+- Library folders' cards and rows are the same size as an artifact's.
+
+### Fixed
+
+- A share that the share service took down and later restored is live again at its old link. Sharing it again sends a new revision of that share instead of making a new link.
+- Links on Desktop's library page that open a new window (a folder share's **Open**, a site's sign-in and account pages, release notes) open in the system browser.
+- On Windows, a Desktop tab opened while the window was minimized or covered no longer stays blank. The agents command finds npm's `.cmd` commands and reads environment variables in any case.
+
+### Integrators
+
+- On Windows, `stopDaemon` in `harness-kit` (and so a daemon restart or replacement) waits until the old daemon's port is free, so the new daemon listens on the same port.
+
+## [0.25.0] - 2026-12-05
+
+Organize artifacts in library folders, share a whole folder with one link, and edit documents with a redesigned toolbar and history panel.
+
+### Added
+
+- Create nested library folders, move artifacts by dragging or using **Move to**, and start new artifacts inside a folder. Desktop can pin folders to the sidebar. A folder can follow a project and suggest or file its new artifacts. See [The library page and its folders](docs/library.md).
+- Share a library folder to a site that supports folders. Give it a description and a home page, send snapshots or publish to a live site, and share one link to the folder's contents. The confirmation shows what will be sent and who can open it. The library shows progress and unsent changes, and lets you leave individual artifacts out of the share.
+- **Settings → Sharing** lists this network, the official site, and sites you add. Choose a default site, sign in, and filter shared artifacts by site. The Share panel groups each site's snapshot and live options in one card and can switch between them where the site supports both. The CLI adds `site`, `share --site`, and `folder` commands. See [Sharing](docs/sharing.md).
+
+### Changed
+
+- Docs puts editing controls and **Ask Agent** in a bottom toolbar and keeps tabs, mode, and zoom above the page. The title menu holds document actions, and the Shell shows who has the doc open. The **Comments** button opens the comment list. **History** groups versions by author and day, and **Files** shows images used in the doc.
+- Self-hosted sites use the same library and settings page as the local runtime. A shared live folder can open its home page with the folder tree alongside it, and site owners can require sign-in for links or limit which kinds of people can be added to a share.
+- **Import from link** is in the library's **New** menu and Desktop's tab bar **+** menu. Desktop also offers **New** at the top level of the library.
+
+### Fixed
+
+- Snapshot auto-updates send title changes even when the artifact's files stay the same. **Edit details** waits for a document to save its title and keeps the typed name available if saving fails.
+- Shared folders send membership changes after an upload already in progress, so an artifact moved to the trash is removed from the shared folder.
+- Library and settings dialogs keep keyboard focus and give it back when closed. Search and editing controls leave Enter and Escape to the input method while it is composing text.
+- HTML pages restore scroll and focus on reload when the URL fragment contains a literal percent sign. Pages from untrusted sources have restricted external link handling.
+
+### Removed
+
+- The HTML page toolbar's **Translate** action is temporarily hidden.
+
+### Integrators
+
+- Daemon clients can use `sites.*`, `shares.*`, and `folders.*`, listen for folder progress events, and pass `library_folder` when creating an artifact. Sharing settings now live under `sharing.*`, with legacy keys still read. See the [Harness API](docs/spec/harness-api.md).
+- Sites can advertise capabilities at `/.well-known/open-artifacts`. Linked computers use the new `share` approval scope to manage their owner's shares and publish folders. Older device approvals can reconnect to gain that scope. See [Site discovery](docs/spec/site-discovery.md) and the [link guide](docs/connecting-agents.md).
+- Pages can acknowledge a Shell `rename` request with `chrome_rename` and set `comments.listOnly` to make the Shell button toggle the list directly. See the [embed protocol](docs/spec/embed.md).
+
 ## [0.24.0] - 2026-12-05
 
 Import shared artifacts from a link, edit their cover images, and translate or print HTML pages.
@@ -1038,6 +1114,9 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.25.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.25.1...v0.25.2
+[0.25.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.25.0...v0.25.1
+[0.25.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.21.2...v0.22.0

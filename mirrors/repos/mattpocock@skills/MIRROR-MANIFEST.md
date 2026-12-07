@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mattpocock/skills` — 26 default patterns, 9 followed patterns, 139 file(s) materialized.
+Mirror of `mattpocock/skills` — 26 default patterns, 9 followed patterns, 138 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mattpocock/skills` — 26 default patterns, 9 followed patterns, 139 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 139 |
+| Files         | 138 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -185,27 +185,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 116 | ✓ | [`skills/productivity/handoff/SKILL.md`](skills/productivity/handoff/SKILL.md) |
 | 117 | ✓ | [`skills/productivity/README.md`](skills/productivity/README.md) |
 | 118 | ✓ | [`skills/productivity/teach/agents/openai.yaml`](skills/productivity/teach/agents/openai.yaml) |
-| 119 | ✓ | [`skills/productivity/teach/GLOSSARY-FORMAT.md`](skills/productivity/teach/GLOSSARY-FORMAT.md) |
-| 120 | ✓ | [`skills/productivity/teach/LEARNING-RECORD-FORMAT.md`](skills/productivity/teach/LEARNING-RECORD-FORMAT.md) |
-| 121 | ✓ | [`skills/productivity/teach/MISSION-FORMAT.md`](skills/productivity/teach/MISSION-FORMAT.md) |
-| 122 | ✓ | [`skills/productivity/teach/RESOURCES-FORMAT.md`](skills/productivity/teach/RESOURCES-FORMAT.md) |
-| 123 | ✓ | [`skills/productivity/teach/SKILL.md`](skills/productivity/teach/SKILL.md) |
-| 124 | ✓ | [`skills/productivity/to-questionnaire/agents/openai.yaml`](skills/productivity/to-questionnaire/agents/openai.yaml) |
-| 125 | ✓ | [`skills/productivity/to-questionnaire/SKILL.md`](skills/productivity/to-questionnaire/SKILL.md) |
-| 126 | ✓ | [`skills/productivity/wait-what/agents/openai.yaml`](skills/productivity/wait-what/agents/openai.yaml) |
-| 127 | ✓ | [`skills/productivity/wait-what/SKILL.md`](skills/productivity/wait-what/SKILL.md) |
-| 128 | ✓ | [`skills/productivity/writing-for-agents/agents/openai.yaml`](skills/productivity/writing-for-agents/agents/openai.yaml) |
-| 129 | ✓ | [`skills/productivity/writing-for-agents/SKILL-MECHANICS.md`](skills/productivity/writing-for-agents/SKILL-MECHANICS.md) |
-| 130 | ✓ | [`skills/productivity/writing-for-agents/SKILL.md`](skills/productivity/writing-for-agents/SKILL.md) |
-| 131 | → | [`.out-of-scope/frozen-misc-skills.md`](.out-of-scope/frozen-misc-skills.md) |
-| 132 | → | [`.out-of-scope/harness-name-collisions.md`](.out-of-scope/harness-name-collisions.md) |
-| 133 | → | [`.out-of-scope/mainstream-issue-trackers-only.md`](.out-of-scope/mainstream-issue-trackers-only.md) |
-| 134 | → | [`.out-of-scope/native-question-tool.md`](.out-of-scope/native-question-tool.md) |
-| 135 | → | [`.out-of-scope/new-skills.md`](.out-of-scope/new-skills.md) |
-| 136 | → | [`.out-of-scope/question-limits.md`](.out-of-scope/question-limits.md) |
-| 137 | → | [`.out-of-scope/setup-skill-verify-mode.md`](.out-of-scope/setup-skill-verify-mode.md) |
-| 138 | → | [`.out-of-scope/subagent-recursion.md`](.out-of-scope/subagent-recursion.md) |
-| 139 | → | [`SCOPE.md`](SCOPE.md) |
+| 119 | ✓ | [`skills/productivity/teach/LEARNING-RECORD-FORMAT.md`](skills/productivity/teach/LEARNING-RECORD-FORMAT.md) |
+| 120 | ✓ | [`skills/productivity/teach/MISSION-FORMAT.md`](skills/productivity/teach/MISSION-FORMAT.md) |
+| 121 | ✓ | [`skills/productivity/teach/RESOURCES-FORMAT.md`](skills/productivity/teach/RESOURCES-FORMAT.md) |
+| 122 | ✓ | [`skills/productivity/teach/SKILL.md`](skills/productivity/teach/SKILL.md) |
+| 123 | ✓ | [`skills/productivity/to-questionnaire/agents/openai.yaml`](skills/productivity/to-questionnaire/agents/openai.yaml) |
+| 124 | ✓ | [`skills/productivity/to-questionnaire/SKILL.md`](skills/productivity/to-questionnaire/SKILL.md) |
+| 125 | ✓ | [`skills/productivity/wait-what/agents/openai.yaml`](skills/productivity/wait-what/agents/openai.yaml) |
+| 126 | ✓ | [`skills/productivity/wait-what/SKILL.md`](skills/productivity/wait-what/SKILL.md) |
+| 127 | ✓ | [`skills/productivity/writing-for-agents/agents/openai.yaml`](skills/productivity/writing-for-agents/agents/openai.yaml) |
+| 128 | ✓ | [`skills/productivity/writing-for-agents/SKILL-MECHANICS.md`](skills/productivity/writing-for-agents/SKILL-MECHANICS.md) |
+| 129 | ✓ | [`skills/productivity/writing-for-agents/SKILL.md`](skills/productivity/writing-for-agents/SKILL.md) |
+| 130 | → | [`.out-of-scope/frozen-misc-skills.md`](.out-of-scope/frozen-misc-skills.md) |
+| 131 | → | [`.out-of-scope/harness-name-collisions.md`](.out-of-scope/harness-name-collisions.md) |
+| 132 | → | [`.out-of-scope/mainstream-issue-trackers-only.md`](.out-of-scope/mainstream-issue-trackers-only.md) |
+| 133 | → | [`.out-of-scope/native-question-tool.md`](.out-of-scope/native-question-tool.md) |
+| 134 | → | [`.out-of-scope/new-skills.md`](.out-of-scope/new-skills.md) |
+| 135 | → | [`.out-of-scope/question-limits.md`](.out-of-scope/question-limits.md) |
+| 136 | → | [`.out-of-scope/setup-skill-verify-mode.md`](.out-of-scope/setup-skill-verify-mode.md) |
+| 137 | → | [`.out-of-scope/subagent-recursion.md`](.out-of-scope/subagent-recursion.md) |
+| 138 | → | [`SCOPE.md`](SCOPE.md) |
 
 ---
 

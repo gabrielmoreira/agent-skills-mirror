@@ -58,9 +58,17 @@ Set each fact with `100x run`, never by editing the file.
 1. Stop every dev server you started.
 2. `100x finish --check`. Fix what it names. It also reads the pitch, the moment, the reason for the verdict, the steps and the next asks with the writing tool and names stock phrases in them. Say those plainly with the `100x run set` command it prints. The check says ready either way, because a phrase is a warning and not a refusal.
 3. Commit, then tag `100x/finish`, so the tag marks the commit that passed the check. A change after that is committed and the tag moved with `git tag -f 100x/finish`.
-4. `100x finish`. It copies the hero, writes the report as a page (`.100x/REPORT.html`) and as text (`.100x/REPORT.md`), adds the run to the registry behind the report page, writes `.100x/finished.json`, and prints the summary.
+4. `100x finish`. It copies the hero, writes the report as a page (`.100x/REPORT.html`) and as text (`.100x/REPORT.md`), adds the run to the registry behind the report page, writes `.100x/finished.json` last, and prints the summary. A finish that stops partway leaves the run open, and `100x status` says when the report page already lists it: run `100x finish` again.
 5. Disarm the watchdog if you armed one. See `references/watchdog.md`.
 6. `100x log done "<verdict> and <n> decisions" "run closed" "<finish output line>" done`. The last row of the log is a `done` row.
 7. Send the finish output as the final message. Anything of your own, such as the UNREVIEWED reason, goes above it. If it has a `Look first.` line, keep it where it is, right after the verdict: a failed check, a broken screen size, no judge, or a judge who said not ready to ship. The last line of the output is the closing line, `<mode>: <how staffed>; <lineup>. <light>`, for a self-judged solo run `100x-solo: single agent enforced; <lineup>. green light, self-judged`. Send it as it is and add nothing after it. Stop. Do not ask what to do next.
 
 `100x report` rebuilds both reports from the run facts if you edit them later.
+
+## 4. After the run is closed
+
+The final message goes out once, and a run is closed when `100x status` says FINISHED. Some of what reaches you after that is not from the owner: your app asking you to continue after a reply it counted as cut off, or a job you started that ends late and wakes you with its result. Do not open the run again for those, and do not send the final message again, except in the first case below. `100x ref apps` says what Cursor sends and why. A message the owner writes is different: answer their question, such as how to run the project, and treat a new ask as new work.
+
+- **The app says your reply was interrupted and you cannot tell whether the owner saw it.** Run `100x finish --show`. It builds the message again from the run as it is saved now and writes nothing, so send that once. A fact set with `100x run set` after the finish, such as a new title, shows in it, and the warnings are the ones the check finds now. Never run `100x finish` a second time for this, because it checks and writes the whole run again, and never rebuild the message from the tool's own code.
+- **Any other message from the app or a late job, and every app ask after the one resend.** One plain line: what arrived, that it changes nothing, and the commit the run closed at. No closing line, no list, no new work, and no look into the app's logs or settings. A late result that contradicts the run, such as a check you started that now fails, is the one exception. Say so in one line, name the check and point to `100x-continue`.
+- **The app keeps asking.** Give the same one line each time. Say once that the app asks again after a closed run, and leave its settings to the owner.

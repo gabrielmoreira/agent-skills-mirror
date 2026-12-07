@@ -1,16 +1,17 @@
 ---
 name: codebase-tips
-description: "Codebase · 31 tips: repo index and map, coding principles, AGENTS.md, scope rules."
+description: "Codebase · 32 tips: repo index and map, coding principles, AGENTS.md, scope rules."
 disable-model-invocation: true
+user-invocable: false
 ---
 
-# Codebase · 31 tips
+# Codebase · 32 tips
 
-Copybook's 31 tips on codebase, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 131 tips.
+- If none fits, say so and suggest copybook, which looks through all 135 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -42,6 +43,7 @@ Copybook's 31 tips on codebase, most saved first. Each tip's text, where it goes
 | [Clean Code agent rules: unclebob/ub-mode](references/ub-mode-clean-code-agent-rules.md) `ub-mode-clean-code-agent-rules` | Your agent's code hides bugs and its tests fool you: a skill it follows on every change, with crapper, dryer and mutator checks. |
 | [Outdated CLAUDE.md and AGENTS.md review](references/outdated-claude-md-review.md) `outdated-claude-md-review` | Agents follow an outdated CLAUDE.md over your code: its old instructions identified, and a rule that puts code first. |
 | [Repeat mistakes as helpers and lint rules](references/repeat-mistakes-as-lint-rules.md) `repeat-mistakes-as-lint-rules` | The agent keeps making one mistake: the right way in a helper, the old way banned by lint, an error that names the helper to use. |
+| [Claude Code settings that block .env and key reads](references/settings-that-block-env-reads.md) `settings-that-block-env-reads` | Claude Code opened in your home folder can read every key: .env, ~/.ssh and ~/.aws reads denied, bypass mode off, sandbox on. |
 | [Situation routing rules for skills](references/situation-routing-for-skills.md) `situation-routing-for-skills` | Your agent often forgets to use what you install, so you call each by name: the best fit per task, with one line on which and why. |
 | [Claude Code attribution off: commits and PRs](references/claude-code-attribution-off.md) `claude-code-attribution-off` | Claude Code adds Co-Authored-By to its commits and a Generated line to its PRs: one setting hides both, in one repo or all. |
 | [IMPOSSIBLE.md rules for failed agent tasks](references/impossible-md-for-failed-tasks.md) `impossible-md-for-failed-tasks` | Failed agent tasks vanish with the session: an IMPOSSIBLE.md entry each, with prompt and failed check, to rerun on new models. |

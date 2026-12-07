@@ -15,7 +15,7 @@ every type, with each type's own editor and comments inside. `/open-artifacts sl
 | [`grok/`](grok/README.md) | Grok Build (`grok` CLI and terminal UI) | MCP tools, skill, hooks | after each tool call, and at the end of a turn (the turn goes on); an idle session gets them on its next turn |
 | [`zcode/`](zcode/README.md) | ZCode | MCP tools, skill, hooks, extension | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (the extension starts a turn the moment they are sent) |
 | [`devin/`](devin/README.md) | Devin (the `devin` CLI, Devin Desktop's local agent) | MCP tools, skill, hooks | at session start, with the person's next message, at the end of a turn (the turn goes on) |
-| [`orca/`](orca/README.md) | Orca (the agents in its terminals) | pages as tabs in Orca's browser, a sidebar panel, a status bar item; for agents with no plugin of their own, an MCP server you add in Orca's settings | through each agent's own plugin; when the agent is done (idle), the plugin also types one fixed line into its terminal so the turn starts (a worker on `harness-kit` that answers `held`) |
+| [`orca/`](orca/README.md) | Orca (the agents in its terminals, on the computer its desktop runs on; a paired Orca server uses the Open Artifacts installed there, see [Remote Orca servers](orca/README.md#remote-orca-servers-ssh-and-wsl)) | pages as tabs in Orca's browser, a sidebar panel, a status bar item; for agents with no plugin of their own, an MCP server you add in Orca's settings | through each agent's own plugin; when the agent is done (idle), the plugin also types one fixed line into its terminal so the turn starts (a worker on `harness-kit` that answers `held`) |
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifacts sidebar page, comment cards, `/open-artifacts`, a new session started from an artifact's page with the model and reasoning effort you pick | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
 | [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifacts` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`omp/`](omp/README.md) | OMP (`omp` CLI) | native tools, skill, system prompt, `/open-artifacts` | right away: the owner's words as a user message (a new turn when OMP is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
@@ -96,7 +96,17 @@ Pages open where the person already is: in the app itself when its adapter can s
 in the agent app's built-in browser (Codex, Cursor, Claude, Antigravity, VS Code), which the agent opens with the page's
 `view_url`. The daemon opens the computer's browser only when the agent asks it to (`Artifact {action: "open"}`), which
 it does when it has no browser of its own. When the person has turned on "Open agents' artifacts in this app" in Open
-Artifact Desktop (off by default), that browser step goes to the app instead (`opened_in: "desktop"`).
+Artifact Desktop (off by default), that browser step goes to the app instead (`opened_in: "desktop"`). Where the
+daemon cannot open a browser (no screen, as on a Remote Orca Server) and Orca's command line is there, the page becomes
+a tab in the Orca workspace that holds the agent's folder, on the Orca desktop paired with it (`opened_in: "orca"`).
+`OPEN_ARTIFACTS_BROWSER=orca` asks for that even with a screen, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic
+opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
+
+Comments for an idle agent in an Orca terminal where no Orca plugin runs (a Remote Orca Server) start its turn the same
+way the Orca plugin does: the daemon types one fixed line into the agent's terminal once Orca says it is done (`orca
+worktree ps`, then `orca terminal send`), instead of the profile's nudge. The agent's hooks name its terminal
+(`ORCA_PANE_KEY`); Claude Code is left to its monitor. `orca.wakeIdleAgents` (`auto`: only on a computer without a
+screen; `on`; `off`) and `orca.wakeLine` are the person's settings ([Settings](../docs/settings.md#your-file)).
 
 On a Gemini model (Antigravity), design work pairs well with Google's `gemini-frontend-design` skill. No plugin
 here ships it: [the Antigravity guide](antigravity/README.md#recommended-with-gemini-models-gemini-frontend-design)
@@ -108,24 +118,209 @@ comments into your sessions, on `@openartifactsai/harness-kit` or over `open-art
 
 ## Install and upgrade
 
-Follow your app's guide above. GitHub Releases includes `open-artifacts-plugins.zip` with the prebuilt plugin
-folders, the ChatGPT web connector and the local marketplace catalogs. For an agent with no plugin, the prebuilt skill
-installs with `npx skills add openartifactsai/open-artifacts-skills -g` and upgrades with `npx skills update`: each release's
-Publish to npm run commits `skills/open-artifacts/` (under `skills/`, with `skills/README.md` as the repository's README)
-to `openartifactsai/open-artifacts-skills` and tags it, with `scripts/publish-skills-repo.mjs`. The
-[quick start](../README.md#1-as-a-plugin-in-your-agent-app-recommended) covers installation from npm for DeepSeek Harness,
-Pi and OMP.
+Follow your app's guide above. An app gets the plugin in one of three ways:
+
+- **From Open Artifacts** (Desktop's **Agent plugins** in the sidebar, or `open-artifacts agents install <app>`), for
+someone who already has Open Artifacts Desktop or the command line. The plugin is the one that Open Artifacts carries,
+  so it works offline, its version always matches that Open Artifacts, and it is updated with `agents update` (Desktop:
+  **Update**) after Open Artifacts is.
+- **From the plugin's own repository, with the app's own commands**, for someone starting from the agent app. Each
+  release updates the repository, and the plugin updates through the app's own plugin update.
+- **From the ZIP** (`open-artifacts-plugins.zip` on GitHub Releases), the offline fallback: each guide has the steps.
+
+Keep to one way per computer. If the plugin was installed from a repository, the ZIP or a checkout and you then use
+**Install** or **Update** in Desktop or `agents install | update`, Open Artifacts says the plugin came from elsewhere
+and replaces it only after you agree: Desktop asks, and the command line needs `--replace`.
+
+### From Open Artifacts
+
+Open Artifacts can put its plugin into the agent apps it finds on the computer, show which version each has, and
+update or remove it. In Open Artifacts Desktop that is **Agent plugins** in the sidebar, where each app runs on its
+own (one installing does not hold up the others) and Orca's approval is a question with the fingerprint; in a
+terminal:
+
+```bash
+open-artifacts agents list                  # each app found, its plugin's state and version, and what can be done
+open-artifacts agents install claude-code   # install: also codex, copilot, grok, cursor, antigravity, hermes,
+                                            # devin, pi, omp, dsh, orca
+open-artifacts agents update --all          # update every app whose plugin is older than this one
+open-artifacts agents install orca --approve <fingerprint>   # Orca asks once what the plugin may do
+open-artifacts agents guide zcode           # the steps to do it by hand (for ZCode, the only way)
+open-artifacts agents prepare zcode         # the plugin folder those steps use (Hermes, Devin and ZCode only)
+```
+
+The plugin installed is the one this Open Artifacts carries (the same version as the command line or Desktop; nothing
+is downloaded), so updating Open Artifacts first is how a newer plugin gets here. Nothing updates by itself: "needs an
+update" means the installed plugin is older than the one carried, `list` shows it as `outdated` (Desktop: **Update**),
+and you run `update`.
+
+| App | How it is installed | What you still do |
+|---|---|---|
+| Claude Code, Codex (also the `codex` inside the ChatGPT desktop app), GitHub Copilot CLI, Grok Build | Through the app's own command line (`claude plugin …`, `codex plugin …`, `copilot plugin …`, `grok plugin …`), from a marketplace folder Open Artifacts keeps in `<home>/agent-plugins/` | Claude Code: `/reload-plugins` or a new session. Codex: restart it, and approve the plugin's hooks in `/hooks` after every update. Copilot CLI: a new session or `/restart`. Grok Build: a new session |
+| Cursor, Antigravity | The plugin folder is copied into the app's own plugin folder (`~/.cursor/plugins/local/open-artifacts`, `~/.gemini/config/plugins/open-artifacts`) | Cursor: **Developer: Reload Window**. Antigravity: restart it; its first Open Artifacts tool call asks for permission once |
+| Hermes Agent | `~/.hermes/plugins/open-artifacts` becomes a link (a junction on Windows) to `<home>/agent-plugins/hermes`; the skill is rendered into `~/.hermes/skills/open-artifacts` by the runtime the plugin carries (`node …/open-artifacts.mjs skill install --harness hermes`); then `hermes plugins enable open-artifacts` and `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. An update replaces the folder the link leads to and renders the skill again | Restart Hermes (`hermes gateway restart` for the gateway) or start a new session. To let pages ask for a model by name, run `hermes plugins enable open-artifacts` in a terminal and grant `llm.model_override` |
+| Devin | `devin plugins install --local -y <home>/agent-plugins/devin` (Devin reads the folder, so an update replaces it). Signed out, it stops with `sign_in_first`: run `devin auth login` first | A new session |
+| Pi | `pi install npm:pi-open-artifacts@<this version>` (Pi fetches it from npm; pinned, so Pi's own `pi update` leaves it) | `/reload` or a new session |
+| OMP | `omp plugin install omp-open-artifacts@<this version>` (from npm) | A new session |
+| DeepSeek Harness | `dsh plugin --profile <profile> add dsh-open-artifacts@<this version>` (from npm). The app's own command line first (`DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`, macOS, or a `dsh` on PATH linked to it): the `desktop` profile, the app open or not. Else npm's `dsh` on PATH, any system: the `web` profile, `pnpm` needed on PATH, never the `desktop` profile (`dsh_desktop_profile`) | If the app (or `dsh web`) is running, start it again |
+| Orca (macOS) | The app's own command line, `Orca.app/Contents/Resources/bin/orca plugin install openartifactsai/open-artifacts-orca@v<this version>`. Only while Orca runs: else `app_not_running`. The first install stops with `needs_approval`, which names what the plugin may do and a fingerprint: run it again with `--approve <fingerprint>` (Desktop asks you). An update that asks for nothing new keeps the approval | Nothing |
+| ZCode | Only the steps by hand: `agents guide zcode`, and `agents prepare zcode` assembles the folder they add as a marketplace in `<home>/agent-plugins/zcode/`. ZCode has no command line for plugins, and where it keeps them is not known | Install it in ZCode's plugin store |
+
+ChatGPT on the web and GitHub Copilot in VS Code are not covered: use their guides.
+
+For Devin and ZCode the installed plugin cannot be read from their files. Devin's is shown as `agents` installed it (its
+record in `installs.json`, with a note that says so); otherwise, and for ZCode always, the list shows no plugin version
+and no installed state, only whether the app is found, with a note to check in the app. Orca's plugins are read from
+`~/Library/Application Support/orca/plugins/plugins.lock.json` (macOS only). OMP is found by its configuration folder
+(`~/.omp`) and its plugin package file; that detection, and OMP's install commands, have not been confirmed against a
+real OMP install. Orca is set up only on macOS, through the command line inside its `.app`; DeepSeek Harness through the
+one inside its `.app` (macOS), else npm's `dsh` on PATH (its `web` profile, on any system).
+
+An app is found by its command line, its `.app` (macOS) or its configuration folder. Command lines are looked for in
+the PATH of the program that runs `agents`, then in the PATH of your login shell (an app started from the Finder has
+no terminal PATH), then in the usual places (`/opt/homebrew/bin`, `/usr/local/bin`, `~/.local/bin`, `~/.bun/bin`,
+`~/.npm-global/bin`) and inside the app's own bundle. `OPEN_ARTIFACTS_<PROGRAM>_BIN` names one explicitly
+(`OPEN_ARTIFACTS_CLAUDE_BIN`, `OPEN_ARTIFACTS_CODEX_BIN`, …). On Windows each folder is looked in for `<program>.exe`,
+then `<program>.cmd`, and the usual places are `~\.local\bin` (Claude Code's installer), `%APPDATA%\npm`
+(`npm install -g`), `%PNPM_HOME%` (else `%LOCALAPPDATA%\pnpm`), `~\.bun\bin`, `%LOCALAPPDATA%\Microsoft\WinGet\Links`,
+Scoop's `shims`, `%NVM_SYMLINK%` and `%ProgramFiles%\nodejs`. A `.cmd` is npm's (or pnpm's, Yarn's) command shim:
+`agents` reads it and runs the Node.js script (or `.exe`) it wraps, with no shell. Any other `.cmd` is not run; name
+the program itself with `OPEN_ARTIFACTS_<PROGRAM>_BIN`. `agents list` also prints the `node` it found: the plugins
+themselves need Node.js 22.18+.
+
+States in the list:
+
+| State | Means | Offered (every app but ZCode) |
+|---|---|---|
+| `absent` | No plugin in the app | `install` |
+| `current` | The same version as the one carried here | `uninstall`, `repair` |
+| `outdated` | Older than the one carried here | `update`, `uninstall`, `repair` |
+| `newer` | Newer than this Open Artifacts: update Open Artifacts first | `uninstall` |
+| `legacy` | Only the plugin under the name before 0.23 (`open-artifact`) | `migrate`, `remove-legacy` |
+| `broken` | Registered, but its folder or manifest is gone or unreadable, or its marketplace is not registered | `repair`, `uninstall` |
+| `dev` | A link to a folder elsewhere (a checkout's `dist/plugins`, a `link:` install): never changed here, update it where it points | none |
+
+`remove-legacy` is also offered in every state but `legacy` and `dev` while the old name is installed beside the new
+one. Nothing is offered for an app that is not found, whose command line is not found, or whose folder holds a plugin
+that is not Open Artifacts. Hermes, Devin, Pi, OMP, DeepSeek Harness and Orca also offer `guide` (Desktop: **Steps**)
+after these, even when nothing else can be done (their command line not found), and their guide starts with the
+command that does it for you when there is one. ZCode offers only `guide`. `prepare` (Desktop: **Prepare the Folder**)
+is offered for Hermes, Devin and ZCode when the app is found, the plugin is not installed, and the prepared folder is
+missing, older than the plugin carried here, or broken.
+
+Things to know:
+
+- Changing commands (`install`, `update`, `uninstall`, `migrate`, `repair`, `remove-legacy`, `prepare`,
+  `update --all`, and `skill install | update | remove`) are yours to run: they are refused inside an agent's
+  session. `list`, `guide` and `skill list` only read.
+- `--replace`: the plugin there came from somewhere else (a plugin repository's marketplace, a checkout, an unpacked ZIP, a copy by hand); without it the
+  command stops with `needs_replace` and changes nothing.
+- `--restart-daemon`: the Open Artifacts daemon runs from a folder the action replaces or removes; without it the
+  command stops with `daemon_in_use`. With it the daemon is stopped, the change made and the daemon started again;
+  connected apps reconnect. `update --all` takes `--restart-daemon` but not `--replace` or `--approve`: it never
+  replaces a plugin that came from elsewhere, and it skips ZCode.
+- `--approve <fingerprint>`: what you approve for an app that asks (Orca); the first install stops with
+  `needs_approval`, which says what the plugin may do and the fingerprint, and changes nothing.
+- An app that has to be signed in (`sign_in_first`, Devin) or running (`app_not_running`, Orca) stops the command
+  before anything changes; do that and run it again.
+- Each app's own files are changed only through its command line; only Cursor's and Antigravity's plugin folders,
+  Hermes's link in `~/.hermes/plugins` (and the skill its runtime renders in `~/.hermes/skills`), and our own folder
+  inside a skills folder are written directly. Open Artifacts never changes another app's permission settings (Hermes's
+  `llm.model_override` stays yours to grant). `<home>/agent-plugins/installs.json` records only what this command
+  installed or prepared. A link to a folder elsewhere is never changed.
+- `--json` prints the same as data, which is what Desktop shows. `open-artifacts doctor --harness <name>` has an
+  `harness-plugin` check that says the same for one app and names the command that fixes it.
+
+### From the plugin's repository
+
+Each of these plugins has a repository of its own that holds the prebuilt plugin, so an app installs it with its own
+command and upgrades it the same way, with nothing downloaded by hand:
+
+| App | Repository | Install | Upgrade |
+|---|---|---|---|
+| Claude Code | [`open-artifacts-claude-code`](https://github.com/openartifactsai/open-artifacts-claude-code) | `claude plugin marketplace add openartifactsai/open-artifacts-claude-code`, `claude plugin install open-artifacts@open-artifacts` | `claude plugin marketplace update open-artifacts`, `claude plugin update open-artifacts@open-artifacts` |
+| Codex, ChatGPT desktop | [`open-artifacts-codex`](https://github.com/openartifactsai/open-artifacts-codex) | `codex plugin marketplace add openartifactsai/open-artifacts-codex`, then install it in Plugins | `codex plugin marketplace upgrade open-artifacts` |
+| GitHub Copilot CLI | [`open-artifacts-copilot`](https://github.com/openartifactsai/open-artifacts-copilot) | `copilot plugin marketplace add openartifactsai/open-artifacts-copilot`, `copilot plugin install open-artifacts@open-artifacts` | `copilot plugin update open-artifacts@open-artifacts` |
+| Cursor | [`open-artifacts-cursor`](https://github.com/openartifactsai/open-artifacts-cursor) | `git clone` into `~/.cursor/plugins/local/open-artifacts` | `git pull` there |
+| Devin | [`open-artifacts-devin`](https://github.com/openartifactsai/open-artifacts-devin) | `devin plugins install openartifactsai/open-artifacts-devin` | `devin plugins update open-artifacts` |
+| ZCode | [`open-artifacts-zcode`](https://github.com/openartifactsai/open-artifacts-zcode) | `git clone`, then add the folder as a plugin marketplace | `git pull` there, then update in the plugin store |
+| Hermes Agent | [`open-artifacts-hermes`](https://github.com/openartifactsai/open-artifacts-hermes) | `git clone` as `~/.hermes/plugins/open-artifacts` | `git pull` there |
+| Antigravity | [`open-artifacts-agy`](https://github.com/openartifactsai/open-artifacts-agy) | `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` | the same command |
+| Grok Build | [`open-artifacts-grok`](https://github.com/openartifactsai/open-artifacts-grok) | `grok plugin install openartifactsai/open-artifacts-grok --trust` | `grok plugin update open-artifacts` |
+| Orca | [`open-artifacts-orca`](https://github.com/openartifactsai/open-artifacts-orca) | `orca plugin install https://github.com/openartifactsai/open-artifacts-orca` | the same command |
+
+Each release's Publish to npm run commits the build to every one of them and tags it `vX.Y.Z`
+([Build from source](#build-from-source) says how). Checked with the apps' own command lines against copies of these
+repositories: Claude Code 2.1.337, Codex CLI 0.171 and Copilot CLI 1.0.121 install and upgrade as above; Hermes Agent 0.23.4
+refuses `hermes plugins install` for this plugin (its scan reads the minified runtime as obfuscated code), which is
+why its guide clones. Devin's commands are as its help describes them, and were not run.
+
+Each release's Publish to npm run commits the build to every one of them and tags it `vX.Y.Z`
+([Build from source](#build-from-source) says how). Checked with the apps' own command lines against copies of these
+repositories: Claude Code 2.1.337, Codex CLI 0.171 and Copilot CLI 1.0.121 install and upgrade as above; Hermes Agent 0.23.4
+refuses `hermes plugins install` for this plugin (its scan reads the minified runtime as obfuscated code), which is
+why its guide clones. Devin's commands are as its help describes them, and were not run.
+
+GitHub Releases also includes `open-artifacts-plugins.zip` with the same prebuilt plugin folders, the ChatGPT web
+connector and the local marketplace catalogs, for a computer that cannot reach those repositories; each guide has the
+ZIP steps. The [quick start](../README.md#1-as-a-plugin-in-your-agent-app-recommended) covers installation from npm for
+DeepSeek Harness, Pi and OMP.
+
+### For any other agent: the skill
+
+An agent with no plugin gets the skill:
+
+```bash
+open-artifacts agents skill install --global               # a whole copy (about 73 MB) in ~/.agents/skills
+open-artifacts agents skill install --global --dir <dir>   # in another agent's skills folder; `agents list` names them
+open-artifacts agents skill install --project <folder>     # a whole copy in <folder>/.agents/skills/open-artifacts/
+open-artifacts agents skill install --project <folder> --light  # only a SKILL.md there that runs the global copy
+open-artifacts agents skill install --project <folder> --link .claude/skills   # and a link to it from .claude/skills
+open-artifacts agents skill list | update <path> | remove <path>
+```
+
+A project's copy is a whole one by default, about 70 MB with its runtime: it runs on its own, so keep it out of git
+(add the folder to `.gitignore`). `--full`, which asked for it before, is still taken. With `--light` it is a few KB
+of `SKILL.md` whose commands run the global copy through a `~` path, so it is safe to commit; the global copy is
+installed first when there is none. (`--subdir <dir>` puts it in another folder under the project.) Each `--link
+<dir>` (give it more than once for more folders) makes `<folder>/<dir>/open-artifacts` a link to that copy, so an agent
+that reads another skills folder (Claude Code's `.claude/skills`) reads the same copy, and there is one copy to update.
+The link is relative, so it holds when the repository is moved or cloned (on Windows it is a junction). A copy of the
+skill already in that folder is replaced by the link; anything else there, or a link to elsewhere, stops the install and
+leaves the project as it was. `skill update` leaves the links as they are, `skill remove` takes them away with the copy,
+and both take a link's path for its copy. For an MCP client, `agents list` prints a server entry once the global copy
+exists. `npx skills add openartifactsai/open-artifacts-skills -g` works as before and upgrades with `npx skills update`:
+each release's Publish to npm run commits `skills/open-artifacts/` (under `skills/`, with `skills/README.md` as the
+repository's README) to `openartifactsai/open-artifacts-skills` and tags it, with `scripts/publish-skills-repo.mjs`. The
+skills folders `agents` offers are `~/.agents/skills` and the `skillsDir` of each harness profile, a profile you added
+yourself included; `agents skill list` shows each of them with the copy in it or "not installed", then the projects with
+a copy (and the folders linked to it), and how many copies can be updated. `skill update` of a copy under the old name
+(`open-artifact`) writes it under the new name beside it and removes the old one.
+
+In Open Artifacts Desktop, **Agent plugins** in the sidebar shows the same under **Skill for other
+agents**: each global folder and each project with a badge for its state (Not installed, Up to date, Update available…)
+and Install, Update or Uninstall, **Add Folder…**, **Add Projects…** and **Update All**. A row says "Installing…" (or
+"Updating…") while its command runs, and how it went shows under that row; the other rows can be installed or updated
+meanwhile, except while **Add Projects…** or **Update All** runs its queue. **Add Projects…** puts a whole copy in
+each project (as the command line does): it asks for the folder the copy goes in (`.agents/skills` by default, or another listed one)
+and the project's other skills folders to link to it (`.claude/skills` is checked; add any other, such as
+`.cursor/skills`), remembers the choice, then takes several projects at once. Below, **MCP server** gives the entry for the global copy in the form each client takes: JSON
+(`mcpServers`, for Claude Desktop, Cursor and others), VS Code (`servers`), Codex (TOML for `~/.codex/config.toml`) or a
+command line, with Copy; its switch writes Node's full path in place of `node`, for an app that does not see your
+shell's PATH. While there is no global copy it says so, with Install.
 
 ### Switching from the `open-artifact` plugin
 
 Up to 0.22 this project was called Open Artifact, and its plugins were named `open-artifact` (on npm
 `dsh-open-artifact`, `pi-open-artifact` and `omp-open-artifact`; the command line was `@open-artifact/cli`). From 0.23
-the plugins are named `open-artifacts`, and the catalogs in `open-artifacts-plugins.zip` list only those, so an
+the plugins are named `open-artifacts`, and the catalogs in the plugin repositories and in `open-artifacts-plugins.zip` list only those, so an
 upgrade in place does not reach them: switch once. Until you do, the old plugin keeps working. Its runtime updates
 itself as before, to the last release under the old name (0.23.0, the same code as `@openartifactsai/cli` 0.23.0) and
 from there to each new release of `@openartifactsai/cli`. Your artifacts and settings stay where they are.
 
-To switch, uninstall the old plugin, then install `open-artifacts` the way your app's guide says: each guide's
+`open-artifacts agents list` shows an old install as `legacy`, and `open-artifacts agents migrate <app>` (Desktop:
+**Migrate**) removes the old plugin (best effort: it says what stays and the command to remove it) and installs the
+new one. By hand, uninstall the old plugin, then install `open-artifacts` the way your app's guide says: each guide's
 "Switching from …" section has the commands. Keep only one of the two, since both give the agent the same tools and
 the old `/open-artifact` skill would stay beside `/open-artifacts`. The command line moves the same way:
 `npm uninstall -g @open-artifact/cli && npm install -g @openartifactsai/cli`, and the command is `open-artifacts`.
@@ -164,10 +359,14 @@ and the icon, and adds no skill. Orca installs it from a repository whose root i
 build there and tags it, with `scripts/publish-orca-repo.mjs`. The worker sends the current agent status after attaching a session if the status changed while the daemon was confirming it.
 Its panel tests run under Orca's own runner (`orca plugin test plugins/orca`), and `npm test` runs the worker tests.
 
-`grok/` is copied like the other folders. Grok installs a plugin from a GitHub repository whose root is the plugin,
-`openartifactsai/open-artifacts-grok` (`grok plugin install openartifactsai/open-artifacts-grok --trust`): each release's Publish to npm run
-commits `dist/plugins/grok` there and tags it, with `scripts/publish-grok-repo.mjs`. That repository is also what is
-submitted to the Grok plugin marketplace.
+Every agent plugin but the npm ones also goes to a repository of its own, whose root is the plugin folder
+(`openartifactsai/open-artifacts-claude-code`, `-codex`, `-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy` for
+Antigravity and `-grok`): each release's Publish to npm run commits `dist/plugins/<name>` there and tags it, with
+`node scripts/publish-plugin-repo.mjs --all` (the table of repositories is in that script;
+`node scripts/publish-plugin-repo.mjs <name> --dry-run` shows what one would change). For Claude Code, Codex and the
+Copilot CLI, which install from a marketplace, the script also writes that app's catalog from `plugins/_marketplace/`
+at the root with the plugin's source set to `./`, so the repository is a marketplace of its one plugin. The Grok
+repository is also what is submitted to the Grok plugin marketplace.
 
 `hermes/` is a Hermes Agent plugin in Python (standard library only) that runs `open-artifacts harness --stdio`.
 Hermes loads it from `~/.hermes/plugins/open-artifacts` as it is: there is nothing to build, and it is copied into

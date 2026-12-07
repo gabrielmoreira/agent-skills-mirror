@@ -1,9 +1,10 @@
-# macOS 签名与发布
+# 桌面应用发布：macOS 签名与 Windows
 
 [English](RELEASING.md)
 
 Open Artifacts Desktop 的 macOS Apple Silicon 正式包使用 Developer ID 签名、Hardened Runtime、Apple 公证和
-staple 票据，交付 ZIP 与同样签名、公证、staple 的 DMG。固定 Bundle ID 为 `dev.openartifact.desktop`。
+staple 票据，交付 ZIP 与同样签名、公证、staple 的 DMG；Windows x64 版交付安装程序和免安装 ZIP，暂未做代码签名
+（见 [Windows](#windows)）。固定 Bundle ID 为 `dev.openartifact.desktop`。
 桌面应用、lockfile 与包内 runtime 共用版本号。正式签名版从 GitHub 检查桌面更新，runtime 的更新另行处理。
 用户在自己 Mac 上创建的作品应用仍使用本地临时签名。
 
@@ -55,20 +56,21 @@ Apple 账户 Secret。只配置一种公证方式。Secrets 仅传入凭据准�
 核对完整指纹与 Apple 访问权限，然后建立临时 `open-artifacts-notary` profile。钥匙串密码每次随机生成。
 独立的 `always()` 步骤在成功或失败时恢复搜索列表，清理临时凭据。
 
-先在 `main` 上手动运行 **Desktop macOS** 工作流的 `mode=validate`，只验证凭据，不打包或发布。
+先在 `main` 上手动运行 **Desktop release** 工作流的 `mode=validate`，只验证凭据，不打包或发布。
 工作流进入 `main` 后可运行：
 
 ```bash
-gh workflow run desktop-macos.yml --ref main -f mode=validate
-gh workflow run desktop-macos.yml --ref main -f mode=package
+gh workflow run desktop-release.yml --ref main -f mode=validate
+gh workflow run desktop-release.yml --ref main -f mode=package
 ```
 
 所有模式都先校验 tag 输入，检出后确认提交在 `origin/main` 上，再执行仓库代码、访问签名凭据。
 `package` 构建并测试 runtime 与桌面应用，签名、公证 App 和 DMG，只上传 ZIP、DMG、两份 `.sha256` 与
 `release.json`、`open-artifacts-updates-darwin-arm64.json`，以及给 Open Artifact 0.19.x 用的更新文件
 （`Open-Artifact-<VERSION>-darwin-arm64.zip` 和 `desktop-updates-darwin-arm64.json`，见[下文](#从-open-artifact-019x-升级)）
-到 `open-artifacts-desktop-macos-arm64` Actions artifact，保留 14 天，不创建 GitHub Release。
-使用原生 arm64 `macos-15` runner；生成的 WASM 已提交，不需要重编 Rust/WASM。
+到 `open-artifacts-desktop-macos-arm64` Actions artifact，保留 14 天；同时 Windows job 构建并测试 Windows 候选包，
+上传为 `open-artifacts-desktop-windows-x64`（见 [Windows](#windows)）。不创建 GitHub Release。
+使用原生 arm64 `macos-15` runner 和 `windows-latest` runner；生成的 WASM 已提交，不需要重编 Rust/WASM。
 
 ## 发布
 
@@ -76,10 +78,10 @@ gh workflow run desktop-macos.yml --ref main -f mode=package
    条目，运行 `node scripts/changelog.mjs --check <版本>`。
 2. 将已验证的源码提交并推送到 `main`，给该提交打 `desktop-v<MAJOR>.<MINOR>.<PATCH>` tag 并推送。
    只接受不带前导零的稳定版本。tag 版本必须匹配应用、lockfile 与 runtime，提交必须在 `origin/main` 上。
-3. tag 自动触发 **Desktop macOS** 的 `publish` 模式。也可手动发布一个已有的桌面 tag：
+3. tag 自动触发 **Desktop release** 的 `publish` 模式。也可手动发布一个已有的桌面 tag：
 
 ```bash
-gh workflow run desktop-macos.yml --ref main -f mode=publish -f tag=desktop-v<VERSION>
+gh workflow run desktop-release.yml --ref main -f mode=publish -f tag=desktop-v<VERSION>
 ```
 
 两种入口都从 tag 构建、执行桌面检查，先给 App 公证并 staple 再归档；解开 ZIP 复验签名、证书指纹、票据与
@@ -87,12 +89,36 @@ Gatekeeper；单独给 DMG 签名、公证、staple；测试正式签名的桌�
 URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启用；启用后声明 `open-artifacts`，
 以及给改名前写下的链接用的 `open-artifact`。
 
-独立 publisher 不接触 Apple Secrets。它核对源码、签名身份和文件摘要，创建草稿、上传并下载对比每个附件，
-公开发布后再次匿名下载校验。桌面 tag / Release 与 npm 的 `v*` 工作流独立，不改变 GitHub 既有 Latest。
+独立 publisher 不接触 Apple Secrets。它等两个构建都完成，核对 macOS 候选包的源码、签名身份和文件摘要，以及
+Windows 候选包的源码和文件摘要，创建草稿、上传并下载对比两边的每个附件，公开发布后再次匿名下载校验。
+已公开的 Release 不能再加附件，所以 Windows 构建失败也会拦住 macOS 的发布：修好后重新发布这个 tag（或用新版本）。
+桌面 tag / Release 与 npm 的 `v*` 工作流独立，不改变 GitHub 既有 Latest。
 
 既有附件不可变：失败后只重跑 **publish job**，复用同一次构建的 artifact。同名文件字节不一致会拒绝继续，
 部分上传的草稿也一样。需要重新构建不同内容时，使用新的版本/tag。
-`release.json` 记录源码提交、签名身份、Apple submission ID 与 SHA-256。
+`release.json` 记录源码提交、签名身份、Apple submission ID 与 SHA-256；`release-win32-x64.json` 记录 Windows
+包的源码提交与 SHA-256。
+
+## Windows
+
+Windows job（`build-windows`，运行在 `windows-latest`，不需要任何 Secret）先把 runner 的屏幕设为 1920x1080（应用
+1280x820 的窗口放不进 runner 1024x768 的屏幕，而桌面测试需要窗口保持原尺寸），再构建 runtime、运行桌面 `check`，
+然后执行 `npm run package:release` 和 `npm run test:packaged`。`scripts/package.ts` 在 Windows 上打 x64 包，图标是
+`scripts/placeholder-icon.ts` 画的 `.ico`；加 `--release` 时由 `scripts/windows-distribution.ts` 生成：
+
+| 文件 | 说明 |
+| --- | --- |
+| `Open-Artifacts-<VERSION>-win32-x64-setup.exe` | Squirrel.Windows 安装程序（`electron-winstaller`）：为当前用户安装，不需要管理员权限，装到 `%LOCALAPPDATA%\OpenArtifacts\app-<VERSION>\`，创建开始菜单和桌面快捷方式，装完启动应用，并出现在“已安装的应用”里，可从那里卸载。 |
+| `Open-Artifacts-<VERSION>-win32-x64.zip` | 同一个应用的免安装版：解开是一个 `Open Artifacts` 文件夹，运行其中的 `Open Artifacts.exe`。用 Windows 自带的 `tar.exe` 打包，在 Squirrel 往打包目录里放 `Squirrel.exe` 之前完成。 |
+| `*.sha256`、`release-win32-x64.json` | 校验和，以及版本、源码提交、`signed: false` 和两个文件 SHA-256 的记录。 |
+
+Setup.exe 会用 `--squirrel-install`、`--squirrel-updated`、`--squirrel-uninstall` 或 `--squirrel-obsolete` 启动一次应用；
+`src/squirrel.ts` 在其他一切开始之前处理（让 Squirrel 的 `Update.exe` 创建或删除快捷方式），然后退出。
+在已安装的旧版本上运行新版本的安装程序，会原地更新。
+
+两个文件暂未做代码签名，所以第一次启动前 SmartScreen 会询问（点 **更多信息**，再点 **仍要运行**），Release 说明里也会写明。
+Windows 版不检查更新（`app-update.ts` 只用于 macOS），把作品装成应用也只支持 macOS。在 Windows 电脑上，
+`npm run package` 只生成文件夹，`npm run package:release`（源码已提交、工作区干净）生成安装程序和 ZIP，不需要任何凭据。
 
 ## 桌面应用自动更新
 
@@ -165,7 +191,7 @@ npm run build
 node scripts/build-skill.mjs
 cd apps/desktop
 npm run setup
-npm run package                  # 本地临时签名 .app；无需公证凭据
+npm run package                  # 本地临时签名 .app（Windows 上为 x64 文件夹）；无需公证凭据
 npm run test:release             # 发布验证单测，不访问 Apple
 ```
 

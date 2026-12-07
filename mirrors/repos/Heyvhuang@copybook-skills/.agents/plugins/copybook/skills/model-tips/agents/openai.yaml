@@ -1,5 +1,5 @@
 interface:
-  display_name: "model-tips"
+  display_name: "Model tips"
   short_description: "Models and cost · 16 tips: model pairings, effort, cache timing, leftover quota."
 policy:
   allow_implicit_invocation: false

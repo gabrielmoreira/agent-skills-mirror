@@ -83,7 +83,7 @@ open-artifacts harness add my-agent.json
 open-artifacts harness list
 ```
 
-- **人看到什么：** 一个链接；如果 Agent 在应用内置浏览器里打开 `view_url`，就是那个浏览器。profile 里写了 `"open": "browser"` 时，Agent 要显示页面，daemon 会打开电脑的浏览器（人打开了“agent 做的作品在这个 App 里打开”时，则交给 Open Artifacts Desktop：`opened_in: "desktop"`）。
+- **人看到什么：** 一个链接；如果 Agent 在应用内置浏览器里打开 `view_url`，就是那个浏览器。profile 里写了 `"open": "browser"` 时，Agent 要显示页面，daemon 会打开电脑的浏览器（人打开了“agent 做的作品在这个 App 里打开”时，则交给 Open Artifacts Desktop：`opened_in: "desktop"`）。浏览器打不开（没有屏幕，比如在服务器上，或者设了 `OPEN_ARTIFACTS_BROWSER=orca`）而这里有 Orca 的命令行时，页面会成为包含会话文件夹的 Orca 工作区里的一个标签页：`opened_in: "orca"`。
 - **检查：** `open-artifacts doctor --harness my-agent` 报告 profile；应用运行起来后，也会报告它的连接。
 
 ## 第 2 层：kit —— 原生工具、会话、唤醒

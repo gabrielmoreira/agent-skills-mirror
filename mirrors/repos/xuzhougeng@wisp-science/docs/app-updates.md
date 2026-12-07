@@ -1,6 +1,6 @@
 # App updates
 
-The WebView desktop supports optional, signed in-app updates on macOS. Windows and Linux keep
+Wisp supports optional, signed in-app updates on macOS. Windows and Linux keep
 the update check and **Open Releases** path until their installers are enabled
 in a later change.
 
@@ -72,17 +72,6 @@ The workflows are two steps so platform builds cannot overwrite the notes.
    attaches `wisp-science_<version>_android.apk` the same way once
    `ANDROID_RELEASE_ENABLED` is set (see `apps/android/README.md`); the APK has
    no in-app updater, and users install new versions over the old one.
-   **GPUI Release** attaches the GPUI desktop preview the same way, named like
-   the WebView installers with `gpui` added to the product name:
-   `wisp-science-gpui_<version>_aarch64.app.zip` and `_x64.app.zip` (macOS),
-   `_x64.zip` and `_x64_en-US.msi` (Windows) and `_amd64.tar.gz` (Linux). These are not WebView update targets:
-   `latest.json` is written by the macOS WebView build from its own
-   `.app.tar.gz` files, and the website's download manifest selects files by
-   their exact `wisp-science_<version>_<suffix>` names, so neither can pick a
-   preview archive. After packaging, GPUI Release also generates and signs
-   `gpui-latest.json` with the final macOS ZIP sizes and SHA-256 digests, and
-   attaches its detached signature `gpui-latest.json.sig`. This independent
-   native feed never changes `latest.json`.
 
 Manual reruns of a platform workflow require the release from step 1 to
 already exist.
@@ -111,47 +100,14 @@ The first updater-capable release must still be installed manually by users of
 an older build whose release feed has no updater manifest. Updates between later
 updater-capable releases use the in-app flow.
 
-## GPUI native update migration
-
-GPUI's macOS release check now opens a native update dialog. The shared Rust
-service authenticates its independent feed, selects the running macOS
-architecture, and supports bounded, cancellable downloads with progress,
-digest verification and explicit retries. The full JSON is signed so version,
-architecture and asset metadata cannot be changed independently of the package
-digest. CI uses the same updater key secrets listed above and verifies the
-signature against `contracts/gpui-updates/update.pub` before uploading it.
-The signing CLI runs only in CI; no Tauri/WebView runtime is introduced.
-
-The dialog displays release notes and download progress, offers cancellation and
-retry, and asks separately before installing and restarting. All windows share
-one download. File edits, unsent drafts/references and pending sends in any
-window block installation; work views are held during replacement. The shared
-macOS installer validates and replaces writable bundles with rollback, and the
-host blocks active work and records a detached relaunch at the original app
-path. Relaunch uses normal host shutdown; failure offers retry or manual reopen.
-Permission-denied staging or replacement now offers macOS administrator
-authorization, without collecting a password or installing a privileged daemon.
-The authorized copy is verified again inside a protected staging directory;
-canceling or failure leaves the download ready to retry. Privileged installation
-requires root-owned ancestors writable only by root/admin (normally Applications);
-other locations must use a writable user folder or be moved to Applications.
-The root-owned staging directory in system temporary storage must share the
-app's filesystem so replacement uses atomic rename rather than a recursive move.
-Native window acceptance and real macOS authorization/installation acceptance
-remain open. Windows/Linux retain the manual installer path.
-See the [native update contract](../contracts/gpui-updates/README.md)
-for limits, state ownership and offline test fixtures. The CI signing/publishing
-path still needs a release dry run; local validation never uses production keys.
-
 ## Desktop frontend migration
 
-SwiftUI and WinUI desktop builds have been retired. Their source, packaging
-scripts and release jobs are removed. Existing published assets remain in
+SwiftUI, WinUI and GPUI desktop builds have been retired. Their source,
+packaging scripts and release jobs are removed. Existing published assets
+(including the GPUI preview archives attached to v1.26.0 and v1.27.0) remain in
 GitHub Releases; immutable download URLs remain readable for past installations.
 New manifests and the download picker offer the supported WebView installers
-and Android APK. GPUI preview packages are available on the release page.
-On Windows the per-user MSI supports upgrades by running a newer MSI.
-See [GPUI desktop](gpui-desktop.md#preview-downloads).
+and Android APK.
 iOS and Android clients continue to use the existing remote-access contracts.
 
 ## Windows code signing

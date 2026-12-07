@@ -16,6 +16,26 @@ The same applies to rebased branches: rebasing rewrites shas, so the pre-rebase 
 
 The only trustworthy question is: **is the branch's content already contained in the base?**
 
+## Squash containment after the branch ref is deleted
+
+The trial-merge recipe needs the branch ref. Once `--delete-branch` removed it, two
+surviving SHAs still prove containment: the PR head SHA (PR page, `gh pr view --json headRefOid`,
+or the reflog) and the squash commit on main. GitHub builds the squash commit from the PR
+head's tree, so when the base tip at merge time equals the head's parent, the two trees are
+identical:
+
+```bash
+git rev-parse <pr-head-sha>^{tree} <squash-sha>^{tree}   # equal trees ⇒ content identical
+```
+
+Equal tree hashes are a stronger equality than file-by-file comparison: one hash covers the
+whole tree including modes and deletions. If the trees differ, the base moved between review
+and merge (or a UI conflict resolution edited content): compare the trial-merge result tree
+against the **squash commit's** tree — equal ⇒ contained; never against the base tip, which
+lacks the branch content by construction. `scripts/git_verify_branch_merged.sh
+--merge-commit <squash-sha>` implements exactly this rung, and `git merge-tree` accepts
+raw SHAs without refs.
+
 ## The sound content check (a trial merge, not a heuristic)
 
 `scripts/git_verify_branch_merged.sh <branch> [base]` answers that question with Git's own merge
@@ -803,6 +823,14 @@ check that covers work created after the first audit.
 Delete only refs whose current SHA still equals the verified snapshot. For remote branch deletion,
 query the exact hosted ref one last time; then delete it through the normal push/API route and prune
 stale local remote-tracking refs.
+
+Before pruning, compare the authorized local tracking refs with a fresh hosted
+branch list. For each ref whose hosted branch is absent, check whether its tip
+or reflog reaches commits that the surviving refs will no longer reach. Pin
+those commits under recovery refs before pruning. Recheck the hosted absence
+and frozen local ref/OID pairs immediately before removal. Reclassify a
+reappeared branch or changed tip, then verify that the pruned refs are gone and
+the preserved commits are still reachable.
 
 ### 5. Prove the user-visible terminal state
 

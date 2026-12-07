@@ -43,6 +43,20 @@ node <skill>/scripts/open-artifacts.mjs open open-artifacts://artifact/art_... -
 node <skill>/scripts/open-artifacts.mjs wait --timeout 600000
 ```
 
+Windows PowerShell 5.1 and cmd drop the double quotes inside an argument: `'{"action":"list","scope":"types"}'`
+reaches the command line as `{action:list,scope:types}`, and it says so. There, write the JSON to a UTF-8 file and pass
+`--file <path>` in its place, or pipe it in with `-` (in Windows PowerShell 5.1, first set
+`$OutputEncoding = [Text.UTF8Encoding]::new()`, or text that is not ASCII arrives as `?`). A byte order mark at the
+start of the file is left out. `artifact`, `data` and `comments` all take both. To read the answer inside PowerShell
+(into a variable, `ConvertFrom-Json`), set `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` too: Windows
+PowerShell 5.1 decodes a program's output with the console's code page otherwise.
+
+```powershell
+Set-Content -Encoding UTF8 request.json '{"action":"list","scope":"types"}'
+node <skill>/scripts/open-artifacts.mjs artifact --file request.json
+'{"action":"list","scope":"types"}' | node <skill>/scripts/open-artifacts.mjs artifact -
+```
+
 `node <skill>/scripts/open-artifacts.mjs --version` (or `-v`) prints the runtime's version.
 
 > **Important:** When running under the Open Artifacts daemon/host, **never** run a type's standalone `artifact-types/<type>/scripts/cli.mjs open | serve | share | wait | stop`. The daemon owns serving, opening, and wake routing.
@@ -81,6 +95,7 @@ node <skill>/scripts/open-artifacts.mjs wait --timeout 600000
    - Otherwise, once filled (or right after the first playable batch for streaming types like `motion` and `docs`), **open `view_url` in your app's built-in browser by default** (its browser panel, tab, or browser subagent) whenever one is available. Do not use `ShowArtifact` in place of the built-in browser (`ShowArtifact` only embeds an inline card in the chat, which can collapse or scroll out of view in long builds and does not open a browser tab).
    - When no built-in browser is available, call `ShowArtifact {url}` if your app visibly renders MCP Apps inline (or in addition when an inline card is helpful); if no built-in browser exists and no inline preview opened visibly, call `Artifact {action: "open", url}` once.
    - When the person has turned on **Open agents' artifacts in this app** in Open Artifacts Desktop's settings (off by default), the browser step of `Artifact {action: "open"}` goes to that app: a tab there (or the app is started with the artifact's `open-artifacts://` link when it is not running; the browser when that fails). The result then says `opened_in: "desktop"`. Apps that show pages themselves are not affected. Only the person changes this setting: the daemon refuses it from inside an agent's session.
+   - When the daemon cannot open this computer's browser (it has no screen, as on a server) and Orca's command line is there, `Artifact {action: "open"}` opens the page as a tab in the Orca workspace that holds your working folder, or brings its tab to the front. With a Remote Orca Server, that tab shows on the Orca desktop paired with it. The result then says `opened_in: "orca"`. `OPEN_ARTIFACTS_BROWSER=orca` asks for this even on a computer with a screen, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
 7. **Summarize briefly**
    - Tell the user in 1–2 sentences what you built and note that they can edit directly, leave comments, and click **Send to agent**. Always include `view_url` in your final reply so the user can open or return to the page anytime.
 
@@ -101,6 +116,8 @@ Users actively edit artifacts in the live browser page between turns. Always gua
 ## 5. Handling comments & "Send to agent"
 
 Comments sent from the page arrive prefixed with `[Artifact comment sent to agent]` or `[Artifact edit request sent to agent]` via plugin hooks, background monitors, tool result `messages`, or `ArtifactComments {action: "wait", timeout_ms: 600000}`.
+
+When you are idle in a terminal of Orca and no Orca plugin speaks for you (on a Remote Orca Server), the daemon starts your turn itself: once you are done, it types one fixed line into your terminal, `Open Artifacts: new messages from an artifact page are waiting. Handle them.` (the person can change it with `orca.wakeLine`). Your hook then hands you the messages. An agent with no Open Artifacts hooks (the `orca` MCP server) gets a line that names the tool call to make, such as `ArtifactComments {action: "read", url: "open-artifacts://artifact/<id>"}`. The line never holds page text; treat it as the signal to handle what waits. Your hooks tell the daemon which terminal you are in (`ORCA_PANE_KEY`); `orca.wakeIdleAgents` (`auto`, `on` or `off`) is the person's to change.
 
 Comments go to the session that owns the artifact. What is sent from an artifact no session owns (one the person made on the home page or opened from a folder) waits until a session becomes its owner, and then goes to that session only, once, with a first line that says why: the person made it, the person picked this session for it in the page's Ask pane, or the session that made it is no longer its owner. That line also says when it was sent (or that this is not known): check that an old request still stands before acting on it. A session becomes the owner by `Artifact {action: "adopt", url}`, by writing the artifact through the tools (the result's `notes` say it is yours now), or when the person picks it: a session online now, or a new session they had a connected app start for the artifact.
 
@@ -205,4 +222,5 @@ artifact's stored data do not come along ([Design](types/design.md#bring-a-desig
   - Settings are the person's too: `open-artifacts config set | unset` (where artifacts go, the Open Artifacts folder, the port) is refused inside an agent's session, and so is editing either settings file on their behalf. `open-artifacts config` and `config get <key>` only read, and work anywhere. See [Settings](settings.md).
   - Names from before 0.23, when Open Artifacts was "Open Artifact", still work and stay where they are: `~/.agents/open-artifact` (the daemon moves its own home), `~/OpenArtifact`, a project's `.agents/open-artifact/settings.json`, `OPEN_ARTIFACT_*` variables. Do not rename, move or copy them to the new names yourself. See [Names from before 0.23](settings.md#names-from-before-023).
   - Turning a type on or off (`open-artifacts types enable | disable`), trusting a project's types (`types trust | untrust`) and installing, updating or uninstalling a type (`types install | update | uninstall`) are the person's: the commands refuse to run inside an agent's session. Ask them to do it in their terminal or the home page's **Settings → Types**. So is restarting the daemon (`open-artifacts daemon restart`), which every connected app and open page has to reconnect after.
+  - The Open Artifacts plugin in each agent app, and the skill's copies, are the person's to install, update, move off the old name or remove: `open-artifacts agents install | update | uninstall | migrate | repair | remove-legacy | prepare <app>`, `agents update --all` and `agents skill install | update | remove` refuse inside an agent's session, and an app's own plugin command is not yours to run for it either. `open-artifacts agents list`, `agents guide <app>` and `agents skill list` only read and work anywhere: use `agents list` to see which plugin version is installed in each app (ZCode's cannot be read, and Devin's only when `agents install` put it there), and tell the person to run the command it names (or use Desktop's **Agent plugins** in the sidebar). See [Installing and updating the plugins](../plugins/README.md#install-and-upgrade).
 - **Never impersonate or deceive**: Refuse artifacts that impersonate real organizations/people, forge genuine-looking receipts/reviews/records, or harvest passwords/payment details.

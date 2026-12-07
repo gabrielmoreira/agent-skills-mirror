@@ -10,21 +10,21 @@ Take a code change from request to a reviewed commit on its branch: ground, buil
 
 When another skill called this one, its rules win wherever the two differ: scope, tests, commits, review, stop rules, and the reply.
 
-A request can come with an agreed **brief** (from the clarify skill or the user): a goal and a **done-check**, the condition that proves the work done.
+A request can come with an agreed **brief** (from the clarify skill or the user): a goal and a **done-check**, the condition that proves the work done. It can also come with a **spec file**, the written spec the work must meet (from the feature-design skill or a calling skill).
 
 ## 1. Ground
 
 Read the code the change touches and its callers.
 
-On the default branch with a clean tree, create a branch in place, named the way the repo names them or as a calling skill names it. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, follow the workspace skill instead, handing it the branch name a calling skill gave.
+On the default branch with a clean tree, create a branch in place, named the way the repo names them or as a calling skill names it. In a checkout holding work unrelated to this change, or with other agents working in the same repository at once, follow the workspace skill instead, handing it the branch name a calling skill gave. When a calling skill already set up the branch and worktree for this run, build on that branch in that worktree.
 
-The **baseline** records every check already failing. Take the workspace skill's when it ran, or a calling skill's when the caller recorded one; otherwise run it as the workspace skill's Baseline step says.
+The **baseline** records every check already failing. Take the workspace skill's when it ran, or a calling skill's when the caller recorded one; otherwise run it in the tree you build in, as the workspace skill's Baseline step says.
 
 When the change would break something outside the repo relies on (a public API, a CLI, a schema or file format another program reads), ask before building: the options, the cost of each, your recommendation first. With no one to answer, keep outside callers working and say so.
 
-Note the SHA of HEAD: the **base** the review starts from.
+The **base** the review starts from is the branch a calling skill names as the one it started yours from; otherwise note the SHA of HEAD.
 
-Done when you know every caller of what changes, the baseline and base are recorded, and you are on a working branch.
+Done when you know every caller of what changes, the baseline and base are recorded, and you are on a working branch: your own, or the one a calling skill set up.
 
 ## 2. Build
 
@@ -46,7 +46,7 @@ Done when every check matches or beats the baseline, `git status` shows none of 
 
 ## 4. Review
 
-Start a fresh subagent that didn't write the code. Its brief opens with the agreed goal when there is one, then asks it to follow the code-review skill on `<base>..HEAD`, with the user's request quoted as the requirements. Give it SHAs and paths only; this conversation and your reasoning stay with you, so the reviewer doesn't share your blind spots. Without subagents, follow the code-review skill yourself and say in the reply that the review wasn't independent.
+Start a fresh subagent that didn't write the code. Its brief opens with the agreed goal when there is one, then asks it to follow the code-review skill on `<base>...HEAD` (three dots, so newer base commits merged in stay out of the review), with the spec file as its spec file when there is one, else the user's request quoted as the requirements. Give it refs and paths only; this conversation and your reasoning stay with you, so the reviewer doesn't share your blind spots. Without subagents, follow the code-review skill yourself and say in the reply that the review wasn't independent.
 
 Act on each finding:
 

@@ -4,7 +4,8 @@
 
 **做完以后**，你会有一个运行在 Cloudflare 上的 Open Artifacts 站点：应用在
 `https://open-artifacts.<your-subdomain>.workers.dev`，每个作品在 `https://art-….example.com`，不需要自己维护服务器。
-你的 Agent 发布到这里；别人登录后打开分享给自己的作品。
+你的 Agent 发布到这里；别人登录后打开分享给自己的作品。想用 GitHub Actions 而不是在自己的电脑上部署，见
+[用 GitHub Actions 部署](#用-github-actions-部署)。
 
 **开始之前**你需要：
 
@@ -37,6 +38,28 @@ Shell）是 Worker 的 assets。
 `<database-id>`）。在那次部署上和别的地方都没有试过的：`wrangler rollback`、`d1 export`、升级（在站点上部署更新的
 版本）、Cloudflare Access、Workers Free、费用、删除，以及应用用 Custom Domain 的单 zone 布局（[只有一个域名](#只有一个域名)，
 只在 `wrangler dev` 下运行过）。
+
+## 用 GitHub Actions 部署
+
+这个项目把下面的步骤自动化了：
+[open-artifacts-cloudflare-deploy](https://github.com/openartifactsai/open-artifacts-cloudflare-deploy)，一个模板仓库，
+它的 workflow 调用 [deploy kit](https://github.com/openartifactsai/open-artifacts-deploy-kit)。你的仓库里放一个
+`deployment.yaml`（版本 tag、域名、设置）；它的 Deploy workflow 构建这个版本，并用 Pulumi 创建同样的布局：D1 数据库、
+Worker、通配 DNS 记录和路由、cron 触发器。
+
+1. 创建一个 [Pulumi Cloud](https://app.pulumi.com/signup) 账号，用来保存部署状态，免费套餐就够了。
+2. 在模板仓库上点 **Use this template**，创建你的仓库。可以选私有（private）仓库。
+3. 在 `deployment.yaml` 里把 `domains.content` 设成你那个没有别的用途的 zone。应用默认留在 `workers.dev`；也可以把
+   `domains.app` 设成同一账号另一个 zone 上的主机名，它会成为一个 Custom Domain。
+4. 添加仓库的 Variables（Cloudflare 账号 ID、Pulumi stack 名）和 Secrets（一个 Cloudflare API 令牌、一个 Pulumi
+   Cloud 令牌、`OA_SIGNING_KEYS`、`OA_OWNER_KEY`，以及可选的 `OA_AUTH`）。
+5. 运行 *Actions > Deploy*，勾选 **initialize_stack**。
+
+细节和令牌需要的权限见模板的 README。和手工步骤的区别：
+
+- 改动之前，计划检查会拒绝一切删除或替换；数据库和 Worker 受保护。每次部署后跑一次冒烟测试。
+- 它只创建：apex 下面已经有记录的 zone、同名的 Worker 或数据库都会被拒绝，所以它不会接管按本指南手工部署的站点。
+- 不支持[只有一个域名](#只有一个域名)。
 
 ## 布局
 

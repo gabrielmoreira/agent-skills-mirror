@@ -50,10 +50,11 @@ The real mouse (`page.click`, `clickTimes`, `rightClick`, `hover`, `dragMouse`, 
 
 `lib/fake-share-server.mjs` is a fake of the share service behind `open-artifacts share` and the Share panel's
 "Anyone with the link" (on `127.0.0.1`, with `approve` for a sign-in, `failNext` to make one request fail, `holdUploads` to keep an upload
-under way, `takeDown` for a share the service removes and `restore` for one it brings back). It serves the copy links too
+under way, `takeDown` for a share the service removes, keeping its live revision's files aside, and `restore` for one it
+brings back: `pending` without its files, or with `{ kept: true }` `live` again on the same revision). It serves the copy links too
 (`/a/<id>/copy`, `/a/<id>/copy.json`), each live revision's files from a content origin of its own on `127.0.0.1`, and
 lists the requests made there (`contentRequests`). The daemon's unit tests, `shell-web-share.test.mjs`,
-`share-copy.test.mjs` and `library-import-link.test.mjs` use it. Nothing calls the real service.
+`share-copy.test.mjs`, `share-restore.test.mjs` and `library-import-link.test.mjs` use it. Nothing calls the real service.
 A test can give it a discovery document to serve (`discovery`, as a site that says what it offers) and the
 `capabilities` its `/api/v1/me` sends (`setCapabilities` changes them later: a plan that changed); by default it has
 neither, as the share service today. It keeps where a snapshot's page redirects (`live_url`, set with a `PATCH` when a
@@ -67,6 +68,16 @@ origin of its own on `127.0.0.1`, whose `/_f/current/` redirects to the live ver
 and which serves each file and each upload (`/_blob/<id>`, 404 for one it does not have). It lists every request, and
 whether it carried a token or a cookie (`requests`). `claude-import.test.mjs` and `library-import-link.test.mjs` use
 it. Nothing calls claude.ai.
+
+`lib/fake-agent-apps.mjs` stands in for the plugin commands of Claude Code, Codex, GitHub Copilot CLI, Grok Build,
+Hermes Agent, Pi, OMP, Devin, Orca and DeepSeek Harness (the app's `dsh`, and npm's as `dsh-cli`: it refuses the desktop
+profile and needs a `pnpm` on PATH), and for `node` rendering a skill and `ps`, for the unit tests:
+each writes its registry under the home folder it is given, in the shapes and with the exit codes the real ones have
+(`packages/daemon/test/fixtures/agent-apps/`; OMP's from its source, Devin's sign-in refusal as measured, Orca's
+`--json` answers and its approval as its command line has them). `lib/fake-agent-bin.mjs` runs it as a program and
+appends its argv to `$FAKE_AGENT_LOG`. `agents.test.mjs` puts a `claude`, `codex`, `copilot` and `grok` script running
+it on PATH (and `hermes`, `pi`, `omp`, `devin`, and on macOS fake `Orca.app` and `DeepSeek Harness.app`, in (i)); the
+engine's unit tests (`packages/daemon/test/agent-apps-*.test.ts`) run it in process.
 
 ## What is covered
 
@@ -532,6 +543,20 @@ it. Nothing calls claude.ai.
 - (e) The built skill folder, registered in `runtimes.json` as an adapter of this release registers its runtime, is a candidate for the 0.22 kit by its old entry and `vendor/runtime.json`.
 - The pieces (the shims, the bridge packages, the deprecations, a 0.22 runtime beside a new one, an update of the bridge, the old `.npmrc` scope, the profiles of 0.22) have unit tests in `scripts/legacy-runtime.test.mjs`, `packages/daemon/test/runtime-legacy.test.ts` and `packages/daemon/test/harness-profiles-legacy.test.ts`.
 
+**Agent apps and their plugin** (`agents.test.mjs`, no browser; skipped, and says why, on Windows or before `npm run build` and `node scripts/build-skill.mjs`)
+
+- The built command line (`skills/open-artifacts/scripts/open-artifacts.mjs agents …`) on a throwaway HOME and `OPEN_ARTIFACTS_HOME`, with only the suite's environment: no agent session, no login shell (`OPEN_ARTIFACTS_AGENTS_LOGIN_SHELL=off`), no `.app` folders (`OPEN_ARTIFACTS_AGENTS_APP_DIRS=`), and fake `claude`, `codex`, `copilot` and `grok` on PATH (`lib/fake-agent-bin.mjs`). No real agent app runs and no daemon starts.
+- (a) `agents list --json`: every app absent, the four command lines found, `node` new enough; no app command runs and the Open Artifacts home is not made.
+- (b) `agents install` into the four apps from an older runtime (`OPEN_ARTIFACTS_AGENTS_RUNTIME`), each app's exact commands (Claude Code: `marketplace add`, `install`; Codex: `marketplace add`, `plugin add`; Copilot: `marketplace add`, `install`; Grok: `install <folder> --trust`); `installs.json` lists them. The list says `outdated`; `agents update --all` brings each to the built runtime (Claude Code `plugin update`, Codex `plugin add` again, Copilot nothing, Grok uninstall and install), and the plugin the app runs carries the built skill.
+- (c) Cursor and Antigravity: `agents install` copies the plugin into their plugin folder with `.open-artifacts-install.json`.
+- (d) `agents uninstall` of all six: the apps' registries are empty again (Copilot's key stays `false`), and `<home>/agent-plugins/` holds only `installs.json`.
+- (e) `agents migrate codex` (the old name from a checkout: removed, then the new one installed), `agents remove-legacy claude-code` (a leftover old marketplace), `agents migrate cursor` (a folder copied by hand).
+- (f) `agents skill install --global` (a whole copy in `~/.agents/skills/open-artifacts`), `--project <dir> --link .claude/skills --light` (a light SKILL.md whose commands run the global copy by a `~` path, with no home folder path in it, and `.claude/skills/open-artifacts` a relative link to it), `skill list --json` (both, the MCP entry, every global folder with the copy in it or none, the project copy's project and links, the count to update), `skill list` (each global folder installed or not, then the projects with their links), `skill remove` (the copy and its link); then `--project <dir>` with no `--light`: a whole copy with `vendor/runtime.json`, listed as `full`, and removed.
+- (g) With `CLAUDECODE=1`, install, uninstall, `update --all` and `skill install` exit 1 with the person-only refusal and the command to run, and nothing runs or changes; `list` and `guide` still answer.
+- (h) `agents prepare hermes` (Hermes found by its `~/.hermes` folder): the guide's first step is `guide-prepare` with the folder, `list` offers `guide, prepare`, and `prepare` is refused with `CLAUDECODE=1`; then it assembles `<home>/agent-plugins/hermes` (the built `plugin.yaml` and `__init__.py`, the skill's `runtime.json` at the built version, recorded in `installs.json`, no command run), a second `prepare` is `not_available`, the guide no longer says to prepare, a link `~/.hermes/plugins/open-artifacts` to the folder makes the plugin `current` and `managed`, and `doctor --harness hermes` reports it `ok`.
+- (i) The apps that can also be set up by hand, from their files: Pi (`~/.pi/agent/settings.json` and its `npm/node_modules` folder: `current`, `npm`), OMP (inferred layout: `outdated`), Devin and ZCode (found by their folders, the plugin never reported: `detection-unknown`; Devin, without its command line, offers only `guide, prepare`), Orca (its `plugins.lock.json`, only on macOS: the old name, `legacy`, and the guide's command to remove it; elsewhere Orca is not found); without their command lines `update --all` runs nothing. Then with fake `hermes`, `pi`, `omp` and `devin` on PATH and, on macOS, fake `Orca.app` and `DeepSeek Harness.app` (`OPEN_ARTIFACTS_AGENTS_APP_DIRS`) with their command lines inside: the list's first actions are the engine's (OMP `update`, Devin `install`; ZCode stays `guide`); `update --all` updates OMP (`omp plugin install omp-open-artifacts@<built version>`); Hermes (linked in (h)) is uninstalled (`hermes plugins disable`, the link and the managed folder gone) and installed again (assembled, linked, its skill rendered into `~/.hermes/skills/open-artifacts` by the real `node` from the linked plugin, `plugins enable`, `config set`); Pi is removed and installed pinned (`pi install npm:pi-open-artifacts@<built version>`); Devin signed out is `sign_in_first` and leaves no folder, signed in it runs `devin plugins install --local -y <folder>` and shows `current` from `installs.json`; Orca not running is `app_not_running`, then `migrate` is `needs_approval` with the fingerprint and changes nothing, and `migrate --approve <fingerprint>` installs the pinned release and removes the old name; DeepSeek Harness runs `dsh plugin --profile desktop add dsh-open-artifacts@<built version>`, without checking that the app is quit, and its next step is `dsh-restart`. Then, without the app (on any system), npm's `dsh` on PATH (with a `pnpm` beside it) runs `dsh plugin --profile web add dsh-open-artifacts@<built version>` in its own `DSH_HOME`, and the next step is `dsh-profile-restart` for `web`.
+- Each driver's detection against the fixtures (the apps set up by hand beyond DeepSeek Harness are in `agent-apps-guides.test.ts`, with `prepare`), what the engine runs for Hermes, Devin, Pi, OMP, DeepSeek Harness and Orca (`agent-apps-installs.test.ts`: install, update, uninstall, the old name, a step that fails put back, `sign_in_first`, `app_not_running`, DeepSeek Harness acting while it runs, npm's `dsh` (the web profile, pnpm needed, `dsh_desktop_profile`) and a `dsh` on PATH linked to the app's, `needs_approval` and `--approve`, `--replace`, dev installs never changed), the states, actions and notes, the apps' quirks, the refusals (another source, the daemon in use, a link, another plugin's folder), the folder swap and its rollback, finding programs, the skill copies and the assembly being `dist/plugins/<name>/` byte for byte are unit tests in `packages/daemon/test/agent-apps-*.test.ts`.
+
 **Type servers in worker threads** (`node-threads.test.mjs`, no browser)
 
 - A real daemon (`open-artifacts daemon run` from source, in a temporary `OPEN_ARTIFACTS_HOME` on a free port) with `OPEN_ARTIFACTS_NODE_CHILDREN=threads`, the mode an Electron app with its `RunAsNode` fuse off ends up in. Its built-in types are copies of `slides` and `docs`; a host connects with `createHarness`.
@@ -592,6 +617,20 @@ it. Nothing calls claude.ai.
 - (a) While the app and its shell run, watch keeps running.
 - (b) The shell is killed outright: watch exits.
 - (c) The app is killed and its shell stays (as a monitor does on Windows): watch exits, and the shell ends after it.
+
+**An agent's page in Orca** (`orca-open.test.mjs`, no browser; skipped on Windows)
+
+- A real daemon (`open-artifacts daemon run` from source, in a temporary `OPEN_ARTIFACTS_HOME` on a free port) with `OPEN_ARTIFACTS_BROWSER=orca`, so the browser step does not open the page, as on a Remote Orca Server with no screen. `OPEN_ARTIFACTS_ORCA` names a stand-in for Orca's command line (a `#!` script) that keeps its arguments, its folder and the `ORCA_*` variables it got, and answers with Orca's `--json` envelopes. The daemon is started with a stale `ORCA_WORKTREE_ID`, `ORCA_CLI_CWD` and `ORCA_PANE_KEY`, and an `ORCA_USER_DATA_PATH`. The agent is the `open-artifacts` command line run in its folder as a Claude Code session (`artifact '{…}' --harness claude-code`); `note` is a static user type, so nothing has to be built.
+- (a) `Artifact {action: "open"}`: `tab list --worktree active --json` lists only another daemon's artifact, so `tab create --url <view_url> --worktree active --json --focus` runs, and the result says `opened_in: "orca"`. Both runs are in the agent's folder, and the only `ORCA_*` variable they got is `ORCA_USER_DATA_PATH`.
+- (b) The same artifact again: its tab is listed, so `tab switch --page <its id> --worktree active --json --focus` runs and no second tab is made.
+- (c) A second daemon with `OPEN_ARTIFACTS_BROWSER=none`: `Artifact open` answers `opened: false` with the link, and the stand-in is never run.
+
+**An idle agent in an Orca terminal, woken by the daemon** (`orca-wake.test.mjs`, no browser; skipped on Windows)
+
+- A real daemon (`open-artifacts daemon run` from source, in a temporary `OPEN_ARTIFACTS_HOME` on a free port), started with a stale `ORCA_PANE_KEY`, `ORCA_WORKTREE_ID` and `ORCA_CLI_CWD` and an `ORCA_USER_DATA_PATH`. `OPEN_ARTIFACTS_ORCA` names a stand-in for Orca's command line (a `#!` script) that keeps its arguments, its folder and the `ORCA_*` variables it got, answers `worktree ps --json` with one agent row for the hook's pane (address `term_e2e`) whose state it reads from a file the test writes, and accepts `terminal send`. The agent is a Cursor session: its hooks are `open-artifacts hook <event> --harness cursor` run in its folder with `ORCA_PANE_KEY` set, and it owns a `note` artifact (a static user type). Requests are sent as the Shell's Ask sends them (`artifacts.ask`).
+- (a) `open-artifacts config set orca.wakeIdleAgents on` (macOS has a screen, so `auto` would not type); `config get` reads `on` back, and `orca.wakeLine` is the default line.
+- (b) After `hook sessionStart`, a request lands in the session's inbox. While the agent is `working`, `worktree ps --json --agent-wait --limit 10000` runs and nothing is typed. Once it is `done` (for 5 s, by `stateStartedAt`), `terminal send --terminal term_e2e --text <the default line> --enter --json` runs once, and the log says `orca wake: typed the wake line for cursor:cursor-e2e`. Every run is in the agent's folder, and the only `ORCA_*` variable it got is `ORCA_USER_DATA_PATH`. Eight seconds later Orca is still read and nothing more is typed.
+- (c) `hook postToolUse` hands the agent the request; the daemon logs that the session took its messages, Orca is not read for the next eight seconds, and there is still one line typed.
 
 **Where the owner's export goes** (`shell-away-export.test.mjs`, Chrome only)
 
@@ -683,6 +722,18 @@ it. Nothing calls claude.ai.
 - In Chrome, the copy's page shows its slide.
 - Copies turned off (`share <id> --no-copy`): `copy_not_allowed` with a fix, no file read and nothing written. Sharing stopped (`share <id> --stop`): the command says nothing is shared at the link and exits 1.
 
+**A snapshot the share service took down and restored** (`share-restore.test.mjs`, no browser)
+
+- A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its `share.endpoint` the fake share service; a host connects with `createHarness` and makes a page, and the person shares it (`open-artifacts account login`, `open-artifacts share <id> --yes`). The fake takes it down (`takeDown`) and restores it, with its files kept (`restore` with `kept`: live again on the same revision) or without (`pending`).
+- Taken down: the link answers 410, `share <id> --status` says "Its link … was taken down by the share service: <reason>.", and the Share panel's view (`shares`) has no snapshot on the fake's card and the ending (`removed`, the link) under its site.
+- Restored with its files: the link answers 200. `share <id> --status --json` has the share back (the same id, link and revision, `behind` false, `ended` null, `remote.status` `live`); the text says "<id> is shared: <link>" and nothing about a takedown; the panel's view shows the snapshot at that link and no ending; the daemon log says it was shared again. `share <id> --update` sends a new revision to the same share.
+- Taken down and restored with its files again, then shared again with nothing asked first (`share <id> --yes`): the same share and link, a new revision, still one share at the fake, the panel's card at that link.
+- The sites' way: `share <id> --refresh --site <it>` shows "ended (removed)" after a takedown, and the snapshot shared at its link once restored with its files.
+- Restored without its files: `--status` says to share it again to make the same link live, the link answers 404, and `share <id> --yes` makes it live again (200) with no second share.
+- Then an artifact of a shared library folder, on a second daemon whose official site is the fake with folders (`folders`, a discovery document): two pages in a folder shared as a snapshot (`folder create <name> <ids…>`, `folder share <id> --yes`), each with no page of its own (`visibility` `folder` at the fake). Taken down and read again (`share <id> --status`): `folder share <id> --status` says "left out: <id>", and the folder at the fake answers only the other page.
+- Restored with its files and read again (`share <id> --status --json`: the same share, `ended` null): the folder is sent again by itself, its tree at the fake holds the page again (still `visibility` `folder`, live, no second share), `folder share <id> --status` leaves nothing out, and the daemon log says the folder takes it again.
+- Taken down, read again, and the folder sent (`folder share <id> --update --yes`, after a change to the other page): the fake's tree no longer holds it. Restored with its files, then the folder sent again before anything here asked: the share is still `live` (the fake revokes a `folder` share that a tree drops), the tree holds it, and `share <id> --status --json` has it back.
+
 **Importing from a link on the home page** (`library-import-link.test.mjs`, Chrome only)
 
 - A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its `share.endpoint` the fake share service, beside the fake claude.ai (`lib/fake-claude-server.mjs`); a host connects with `createHarness` and makes a page, and the person shares it (`open-artifacts account login`, `open-artifacts share <id> --yes`). No agent makes the copies: the person does, on the daemon's `/`.
@@ -701,8 +752,8 @@ it. Nothing calls claude.ai.
 - Chrome's own drag and drop (`page.dragDrop`): an artifact dropped on the heading stays where it was, and the link import dialog does not open; dragged onto a folder's card, the card shows it takes the drop (`data-drop=over`, the dragged card faded, no card's hover buttons showing) and the artifact is filed there. On a folder's page, an artifact dragged onto **Artifacts** in the path leaves the folder.
 - **Rename** from the path's menu changes the heading and the daemon's name; **Pin** from the card's menu pins it and the card shows it. A search is flat: folders and artifacts from inside folders, each saying the folder it is in.
 - `#folder/<id>` opened directly shows that folder with its path (`Artifacts / … / name`); a folder card, then Back, returns to it; Artifacts in the path is the home page, and Back the folder again. **Delete** of a folder that holds things says where they go and moves its folder and artifact up to its parent; the page shows the parent.
-- A folder's card and the artifact's card beside it are as tall as each other, in the light theme and the dark.
-- `OA_E2E_SHOTS=<folder>` saves the home page, a folder's page, the Move to submenu, a drag and the dark theme.
+- Each page gets a thumbnail (a 1200×630 JPEG, posted to `artifacts.thumbnail`) before the cases run. A folder's card that shows one is as tall as an artifact's card, picture and all (the cards themselves, not their grid cells, which the grid stretches to the row), in the light theme and the dark; in the list view a folder's row is as tall as an artifact's. In both, the folder's mark (the drawing itself, not only its box) is as big as an artifact's glyph.
+- `OA_E2E_SHOTS=<folder>` saves the home page, a folder's page, the Move to submenu, a drag, the list view and the dark theme.
 - **As a site's library hands it to a person** (no daemon): `fixtures/library-site/main.tsx`, bundled with esbuild and served on a free port, mounts the real page and store over routes kept in memory and shaped as a site answers (roles, folders shared with the person, a shared folder that answers a move with `move_preview_required` until it carries the preview's digest, a host with `shareFolder` and `folderLink`); `window.site` keeps what the page asked.
   - A viewer's artifact has Pin, Copy link and Share… only (the owner's has Rename, Move to and Delete too); a viewer's and an editor's folder have Pin, Share… and Copy link only (the owner's: Rename, Edit description…, Move to…, Delete too). Neither the viewer's artifact nor folder can be dragged; the person's own artifact dragged onto the viewer's folder makes it `data-drop=shut` and asks nothing.
   - Someone else's folders say "Shared with you" on the home page; the person's shared folder has the Shared icon, the private one "Only you" for a screen reader. Move to lists Mine (Only you), Team (Shared), a rule, the "Shared with you" heading, then each shared folder with "By {name}", the viewer's one off.
@@ -991,6 +1042,12 @@ suite becomes a source and the first dialog has none.
 - A new version reaches the open page and the old version's files go; `types unpublish` delists it (the artifact still opens, a new one is refused); `publish --with-type` sends a fresh type first.
 - `OA_TYPES_PUBLISH`, the host restarted each time: `admins` refuses the member, `members` lets them publish, `off` refuses the admin while what is published keeps opening.
 - The type's page (`/t/<id>`) in the library page's look: one title, the site's name, a link to `/`; the account among its tools; a link back to Settings → Types; the tab's title is the type's name. Signed out (a second browser, the type `link`), the page shows **Sign in** and no Manage or link back. `/#types` opens the home page's Settings → Types (the address then `/#settings/types`), which lists the type with a link to its page; its publisher changes who sees it there, and the member's computer installs it from the page's address. Pictures of each.
+
+**Type packages between two computers, and what an installed type's page reaches** (`type-packages.test.mjs`, Chrome only)
+
+- Two daemons from source, each with its own home. A makes a type (`types new`), checks it for sharing and packs it; B installs the package, an artifact of it renders and saves, B's home page installs it again from its address under another id after showing its `SKILL.md`, B's artifact imported into A opens with A's own type of the same `uid`, and after the uninstall the archive is refused (`type_missing`).
+- A third daemon with a frame type and a static type, each as a type of this computer and installed from its package, and a server on another origin that records what reaches it. Nine attempts, each in a page of its own with a click's activation: setting `location`, a meta refresh, `window.open`, a `_blank` link, `top.location`, a download link, a form post, `fetch`, an image. From an installed type's page none arrives, for either kind. That includes the links the page hands to the frame around it (the frame opens them for a type of the person's own): for an installed type the frame opens nothing and shows "This link can't be opened here."
+- An installed frame type still uses `artifact`, `db`, `assets` and a download in its sandbox, with the clipboard and fullscreen as for a local type. The same types of this computer have no sandbox and no policy: their `fetch` arrives and their `_blank` link opens.
 
 **A connected site's types on the local home page** (`host-site-types.test.mjs`, Chrome only)
 

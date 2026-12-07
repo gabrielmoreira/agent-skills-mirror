@@ -26,7 +26,7 @@ A dependency-free deck of horizontal bands, published at the layout's `url`. The
 ## Agent navigation and maintenance (mandatory)
 
 - Find slides in `slides.md` by Id; link them as `#<id>` (stable; never `#N`, the layout is two-dimensional). Read the Summary before opening `deck.js`.
-- When you add, remove, move, rename a slide or change its message, update its `slides.md` section (Summary, Keywords and Captions) in the same change. Summaries are public, durable takeaways without aging counts or dates; band headers start `Band header (<band>):`. Keywords are required, comma-separated, accurate search terms (synonyms, acronyms, option and pattern names); JSON-LD publishes them and the deck's `/` search matches them.
+- When you add, remove, move, rename a slide or change its message, update its `slides.md` section (Summary, Keywords, Captions and any Visualization) in the same change. Summaries are public, durable takeaways without aging counts or dates; band headers start `Band header (<band>):`. Keywords are required, comma-separated, accurate search terms (synonyms, acronyms, option and pattern names); JSON-LD publishes them and the deck's `/` search matches them.
 - Adding a slide or changing its Captions requires its recorded voice in the same change (test-enforced): follow `voice.md` "When slides or captions change" (`voice.mjs build --python "${VOICE_VENV:?set VOICE_VENV to the existing trusted venv}/bin/python" --slides <id>`; see [venv setup](voice.md#setup-once-per-machine); `check` must print "voice track in sync") and commit `voice/<id>.webm` with `voice/index.js`. Removing or renaming a slide removes or renames its clip. Only if the build is blocked, say so in the PR.
 - Never copy slide lists, numbers or summaries elsewhere (`index.html` included): the docs build and dev server inject every row into JSON-LD `hasPart` and the head `AGENT GUIDE` slide index (`@slide-index-begin`/`-end`); an invalid row fails the build.
 - For speaker notes, load `speaker-notes.md` (concise, research-informed What/Why/When cues for technical newcomers; keep evidence caveats).
@@ -36,12 +36,12 @@ A dependency-free deck of horizontal bands, published at the layout's `url`. The
 
 gh-aw's layout shown; substitute your `deck` and `slides`.
 
-- `docs/public/cracktro/index.html`: loads `ops-visuals.js`, `runtime.js`, `deck.js` (classic scripts; `file://` works); holds SEO/Open Graph/Twitter meta (absolute published-deck URLs) and an `AGENT GUIDE` head comment (grid, `#<id>`, DOM, keys, generated slide index; never the literal JSON-LD script tag): update it when navigation changes.
+- `docs/public/cracktro/index.html`: loads `ops-visuals.js`, `runtime.js`, `deck.js` (classic `defer` scripts; `file://` works); paints the inline loader `#cracktro-loader` before scripts run (HTML/CSS only; `--ld-*` per `theme.md`; `create({ loader })`; matches `scaffold.mjs`, test-enforced); holds SEO/Open Graph/Twitter meta (absolute published-deck URLs) and an `AGENT GUIDE` head comment (grid, `#<id>`, DOM, keys, generated slide index; never the literal JSON-LD script tag): update it when navigation changes.
 - `docs/public/cracktro/og-image.png`: 1200x630 title-slide social card, UI hidden; keep it outside `assets/` (avatars only).
 - `docs/public/cracktro/runtime.js`: talk-agnostic `window.CracktroDeck` runtime (stage, chrome, band headers, navigation, search, map, background), vendored from `engine/`; edit both identically (test-enforced). Keep talk content out.
 - `docs/public/cracktro/deck.js`: about 950 KB: deck CSS, slides, prompts, themes, bands, synth. **Never read it whole.** `grep -n` `// ---------- <section> ----------` and `// <Slide title>` markers, then `view_range`.
 - `docs/public/cracktro/assets/avatars/{mona,ducky}.jpg` and `mona-full.png` (full-body Mona): the only assets a test allows. Diagrams are inline SVG in `deck.js`.
-- `.github/skills/cracktro/slides.md`: ordered slides: Heading, Notes (`illustrative` or empty), Summary, Keywords, Captions; band headers included.
+- `.github/skills/cracktro/slides.md`: ordered slides: Heading, Notes (`illustrative` or empty), Summary, Keywords, Captions, optional agent-only Visualization; band headers included.
 
 Optional tail: `## More files` (fonts, tests, parser, README), `## Layout` (`deck.js` markers, helpers, `create` options), `## Slide object` (fields, hooks; test-enforced `experimental` labels).
 
@@ -59,9 +59,12 @@ Optional tail: `## More files` (fonts, tests, parser, README), `## Layout` (`dec
 | `refresh/evidence.md` | Adding (encouraged), checking or re-pinning a Show evidence excerpt; regenerate with `refresh/evidence.mjs`. |
 | `brand.md` | Any colour, gradient, glow, title or font change; brand/Primer palette, semantic hues, regularization pass. |
 | `concept-style.md` | Adding or restyling a concept slide like The factory mindset or Trust the process (`aw.concept`, `aw.conceptTheme`, `aw.tiles`, `aw.race`: light header-less row, problem/answer statements, one live metaphor, horizontal split motion). |
+| `brand-grid.md` | Showing customer or product logos (`CracktroBrandGrid`): logos only on pure white, one brand per customer, scale-adaptive layout and choreography; brand rules via the `brand-guidelines-research` skill. |
 | `guide-style.md` | Adding or restyling a guide slide like the `/agentic-workflows` router, authoring loop or persona optimization (column under Turn Intent to Workflows, title block, one looping board, blue accent). |
 | `slide-patterns.md` | Designing a new slide or reworking a weak one: generic layout archetypes, step engines and visual techniques, each illustrated by a slide in the gh-aw reference deck (https://github.github.com/gh-aw/cracktro/). |
 | `data-stories.md` | Designing or reviewing a slide that carries numbers (chart, heat map, funnel, dashboard): research-backed rules for story arc, encoding, attention, animation, honesty, colour and accessibility, data story recipes and a review checklist. |
+| `visual-language.md` | Choosing or reviewing a data slide's visualization: analytical intents, visual narrative patterns, techniques, composition, animation, the layout `visualization` preference, the `#### Visualization` slide field and the visualization inventory (`story/check.mjs --visuals`). |
+| `story-rank.md` | Ranking every slide by storytelling quality (`story/rank-extract.js`, `story/rank.mjs`, weighted rubric) to pick the weakest for a remake, one child session per slide (at most two at a time); band arc pass to make one band a coherent story. |
 | `asset-generator.md` | Setting up or using the `asset-generator` MCP (og/social cards, wallpapers, charts, `create_slide_deck`); where outputs may live. |
 | `voice.md` | Adding, removing or renaming a slide, changing Captions or voices (mandatory); rebuild the voice track. |
 | `theme.md` | Adding or changing a skin (T looks) or fonts (`TYPE`). |
@@ -123,6 +126,7 @@ A PR that adds or changes a slide must show it: upload a 16:9 `.stage` capture (
   - `build/`: `layout.js` reads the layout; `slides.js` parses `slides.md` and renders JSON-LD, captions and the agent-guide slide index; `integration.js` (Astro) applies them; `voiceFingerprint.js` stamps the voice track. gh-aw's `docs/astro.config.mjs` and `talk.spec.ts` import them from here.
   - `tts/`: voice generator; `perf/`: slide performance guard (`perf.md`); `refresh/`: data and evidence helpers; `story/`: story dossier checker and examples (`storytelling.md`); `starter/`: starter talk.
 - `docs/README.md` "Interactive talk": user-facing description (keys, public-content rules).
+- `linkedin/`: `editorial.mjs` helper (concept selection, conceptual deduplication against a `tools.ledger` table, deterministic view deep links) behind `.github/workflows/linkedin-editorial-agent.md`, which proposes LinkedIn carousel posts for human review; `README.md` holds its editorial policy and publishing evidence.
 
 ## Preview tips
 
@@ -157,7 +161,7 @@ Talk content to write yourself (never copy gh-aw's): `deck.js` slides, `ops-visu
 | `---------- styles ----------` | Deck CSS string. Slide classes use prefixes (`atk-`, `mra-`, `eph-`, `bh-` band headers, ...); check a new prefix is unused. |
 | `---------- helpers ----------` | From the runtime: `h(tag, attrs, ...kids)` DOM; `letters(text, cls)` per-letter headings (`l-grad`, `l-out`); `resetIndex()`; `font(role)` resolved `sans`/`display`/`mono` family for canvas text; `aw` (below). gh-aw aliases `pickAgent = aw.pickEngine()` (layout `engines: random`), `agDisc`/`agFg`/`agBrand`/`agAvatar` and `OCTI = aw.icons`, plus the shared `kpi(value, name, what, cls)` stat tile. |
 | `---------- slides ----------` | One `{ ... slides.push({...}) }` block per slide after a `// Title: summary` comment. |
-| runtime.js `agentic workflows` | `CracktroDeck.aw` (types `AW` in runtime.d.ts), for drawing workflows in every deck: `engines`/`brand`/`disc`/`fg`/`mark`/`name`, `pickEngine()` (a picker called with the workflow's declared engine: layout `engines: workflow`, the default, returns it; `engines: random` draws a seeded engine; mirrored by `scaffold.mjs` into `<meta name="cracktro-engines">`, read by `enginesMode()`); Octicons and engine marks (`icons`, `icon(name,x,y,size,fill)`; `fill` `null` inherits, `iconSvg`); SVG builders `agent`, `badge` (engine disc plus mark or icon), `developer`/`maintainer`/`contributor` (mascots only; throws otherwise), `avatarClip`, `box`, `pill`, `chip`, `wire`, `arrow(id,fill,size)` (one marker), `arrows` (blue/purple pair), `svg`; `ease`, `esc`; `people()` mode, `who(p,i)` person or engine label and face, seeded `rand`; HTML builders `history` (stepped scrolling timeline: `next`/`prev`/`play`/`key`/`reset`/`tick`), `activity` (GitHub Insights-style contribution grid filled up to a date: `show`) and `crew` (grouped bubble clusters of people and engines); base `fm-*` CSS in `runtimeCss`. Use them instead of hand-drawn discs, markers, clipPaths or local `ease`/`esc` copies; slides alias them (`const ico = aw.icon`) or wrap them as local `agent`/`dev`/`box`. |
+| runtime.js `agentic workflows` | `CracktroDeck.aw` (types `AW` in runtime.d.ts), for drawing workflows in every deck: `engines`/`brand`/`disc`/`fg`/`mark`/`name`, `pickEngine()` (a picker called with the workflow's declared engine: layout `engines: workflow`, the default, returns it; `engines: random` draws a seeded engine; mirrored by `scaffold.mjs` into `<meta name="cracktro-engines">`, read by `enginesMode()`); Octicons and engine marks (`icons`, `icon(name,x,y,size,fill)`; `fill` `null` inherits, `iconSvg`); SVG builders `agent`, `badge` (engine disc plus mark or icon), `developer`/`maintainer`/`contributor` (mascots only; throws otherwise), `avatarClip`, `box`, `pill`, `chip`, `wire`, `arrow(id,fill,size)` (one marker), `arrows` (blue/purple pair), `svg`; `ease`, `esc`; `people()` mode, `who(p,i)` person or engine label and face, seeded `rand`; HTML builders `history` (stepped scrolling timeline: `next`/`prev`/`play`/`key`/`reset`/`tick`), `activity` (GitHub Insights-style contribution grid filled up to a date: `show`) and `crew` (teams: grouped or row bubble clusters of people and engines with hosts, ring legend and pop-in); base `fm-*` CSS in `runtimeCss`. Use them instead of hand-drawn discs, markers, clipPaths or local `ease`/`esc` copies; slides alias them (`const ico = aw.icon`) or wrap them as local `agent`/`dev`/`box`. |
 | `---------- sound:` | `CracktroDeck.synth({ music, sounds, … })` builds `sfx`: band `music` and named in-slide `sounds` as voice-event lists, or kit functions (`mechanics.md` Sound); `slide(dir, music, shift)` transposes `shift` semitones. |
 | `---------- band themes ----------` | `THEME` per band (see `mechanics.md`). |
 | `---------- start ----------` | `CracktroDeck.create({ width, height, css, slides, themes, bands, solo, prototypes, last, sound, tours, type, tokens, skins, skin })`; `TOURS` above it holds the hard-coded tours (`mechanics.md`), then `TYPE` (typography) and `SKINS` (`theme.md`); `slides` may be a factory of `{ h, letters, resetIndex, sound, current }`. |
@@ -178,11 +182,12 @@ slides.push({
   experimental: "lsp",    // optional .xbadge; label only from the feature's `cracktro` entry in pkg/workflow/data/experimental_features.json (test-enforced)
   key: "improvers",      // optional; pattern slide heading a column of examples
   under: "improvers",    // optional; hangs below the same-group slide with that key (mechanics.md)
-  techno: 1,              // optional techno layer level
+  techno: 1,              // optional built-in techno bed level 0..1 (synth `techno`; rolls on until a slide without it)
   el: h("section", { class: "slide" }, ...),
   enter(dir) {},          // reset per-slide state; dir = 1 forward, -1 back
   tick(t) {},             // called every frame, ONLY for the current slide; t (like CracktroDeck.now(), never performance.now()) is the slide clock, stopped while a tour jump parks it
   onNext() {}, onPrev() {}, onKey(e) {}, // return true to consume (in-slide steps; ←/→/Space/Enter/Backspace, never ⌘/Alt+←/→)
+  steps() {},             // required with onNext: [done, total] presses; done < total exactly when onNext() would consume →; drives the toolbar step pips
   still() {},             // optional; a looping or tick-built slide draws its finished frame for the PDF export (tick then pauses)
 });
 ```

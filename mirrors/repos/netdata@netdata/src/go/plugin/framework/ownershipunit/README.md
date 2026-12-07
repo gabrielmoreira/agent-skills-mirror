@@ -24,6 +24,12 @@ vnode definition, with one grammar everywhere (`Option`, `ParseOption`).
   of its jobs, so jobs that write one node are one unit however they are marked.
 - A module default reaches the jobs of its own file that set no `ha` and reference no vnode. Jobs created through
   DynCfg and jobs from service discovery do not inherit it (`confgroup.Default.HA`).
+- Jobs from service discovery are shared by an `ha` that the pipeline's configuration template renders into each job.
+  A pipeline has no `ha` of its own and runs on every member, so every member that discovers a target has its job:
+  the job collects on the member that collects its unit and waits in `standby` on the others. A takeover starts the
+  job that already exists and does not wait for a scan. The unit resolves from each member's rendered configuration,
+  so the template MUST render the same identifying values on every member, such as the job name for a job that
+  falls back to rule 4.
 
 A job with a unit collects only while this Agent's member of the group collects the unit; otherwise it waits in
 `standby`. The job manager's [ownership gate](../../agent/jobmgr/ARCHITECTURE.md#the-ownership-gate) owns that
@@ -46,6 +52,14 @@ behavior: collectors do nothing for it.
   no address, endpoint, credential or secret reference into either in clear: they hold names as written (plugin,
   module, job, a manual unit name), a node GUID (a configured vnode's, or the one a collector declares) or a target
   hash. A name is the operator's choice, so a job or unit named after a host shows that host.
+- The unit carries `Node`, the canonical GUID of the node the job writes when configuration names it: its configured
+  vnode's GUID, or the node its collector declares. A job without a vnode whose own `ha` sets a `name` still asks the
+  collector, only to name the node: a declaration error then leaves the node unknown and does not fail the job. The
+  job manager's
+  [node rule](../../agent/jobmgr/ARCHITECTURE.md#the-node-rule) checks it, and the gate reports it to the provider as
+  the unit's `NodeID`.
+- A node a job learns only when it collects (a node its collector creates without declaring it, or a host scope) is
+  not on the unit: the node rule does not check it and the provider is not told it.
 - The unit is fixed when the job is constructed (`joboutput.ConstructedJob.OwnershipUnit`). Resolution errors fail
   construction as invalid configuration with a public message.
 
@@ -66,7 +80,8 @@ creator, which holds only the collector's defaults, and passes a decoder (`Confi
 - The configuration goes through YAML text once. A job file and the same job submitted as JSON through DynCfg decode
   alike, and a number is compared by value: a port written `161`, `0xA1`, `161.0` or JSON `161` is `161`. A quoted
   `'161'` is `161` too, although the collector itself rejects a quoted port.
-- A decoder error, or a collector error without a public message, fails construction with a value-free message.
+- A decoder error, or a collector error without a public message, fails construction with a value-free message,
+  except for a job with a manual name, whose declaration only names the node (see [Resolution](#resolution)).
 - The method MUST NOT do I/O, read files or use credentials. Its result MUST depend only on configuration.
 - The input identifies the monitored target only: an address, a port, an endpoint. Credentials, protocol options,
   timing and display settings MUST NOT be part of it, so changing them keeps the unit.

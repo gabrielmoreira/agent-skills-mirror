@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tangency-labs/solidcraft` — 26 default patterns, 33 followed patterns, 279 file(s) materialized.
+Mirror of `tangency-labs/solidcraft` — 26 default patterns, 34 followed patterns, 280 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `tangency-labs/solidcraft` — 26 default patterns, 33 followed patter
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 33 |
-| Files         | 279 |
+| Followed pats | 34 |
+| Files         | 280 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -83,6 +83,7 @@ Mirror of `tangency-labs/solidcraft` — 26 default patterns, 33 followed patter
 - `docs/book/src/dev/testing.md`
 - `docs/action-matrix.md`
 - `docs/releasing.md`
+- `tests/kernel-cases/README.md`
 - `docs/book/src/guide/updates.md`
 
 ## File Index
@@ -156,122 +157,122 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 63 | ✓ | [`crates/script/README.md`](crates/script/README.md) |
 | 64 | ✓ | [`crates/space-mouse/README.md`](crates/space-mouse/README.md) |
 | 65 | ✓ | [`crates/theme/README.md`](crates/theme/README.md) |
-| 66 | ✓ | [`crates/ui-kit/README.md`](crates/ui-kit/README.md) |
-| 67 | ✓ | [`crates/ui-registry/README.md`](crates/ui-registry/README.md) |
-| 68 | ✓ | [`crates/ui-text/README.md`](crates/ui-text/README.md) |
-| 69 | ✓ | [`crates/viewport-egui/README.md`](crates/viewport-egui/README.md) |
-| 70 | ✓ | [`crates/viewport-gpu/README.md`](crates/viewport-gpu/README.md) |
-| 71 | ✓ | [`crates/viewport/README.md`](crates/viewport/README.md) |
-| 72 | ✓ | [`crates/views/README.md`](crates/views/README.md) |
-| 73 | ✓ | [`crates/window-gpu/README.md`](crates/window-gpu/README.md) |
-| 74 | ✓ | [`docs/agent-chat.md`](docs/agent-chat.md) |
-| 75 | ✓ | [`docs/ambient-occlusion.md`](docs/ambient-occlusion.md) |
-| 76 | ✓ | [`docs/blur-behind.md`](docs/blur-behind.md) |
-| 77 | ✓ | [`docs/book/src/dev/architecture.md`](docs/book/src/dev/architecture.md) |
-| 78 | ✓ | [`docs/book/src/dev/control-protocol.md`](docs/book/src/dev/control-protocol.md) |
-| 79 | ✓ | [`docs/book/src/dev/features.md`](docs/book/src/dev/features.md) |
-| 80 | ✓ | [`docs/book/src/dev/oracle.md`](docs/book/src/dev/oracle.md) |
-| 81 | ✓ | [`docs/book/src/dev/step-import.md`](docs/book/src/dev/step-import.md) |
-| 82 | ✓ | [`docs/book/src/guide/agent-chat.md`](docs/book/src/guide/agent-chat.md) |
-| 83 | ✓ | [`docs/book/src/guide/features.md`](docs/book/src/guide/features.md) |
-| 84 | ✓ | [`docs/book/src/guide/managed-deployment.md`](docs/book/src/guide/managed-deployment.md) |
-| 85 | ✓ | [`docs/book/src/guide/mcp.md`](docs/book/src/guide/mcp.md) |
-| 86 | ✓ | [`docs/configurations.md`](docs/configurations.md) |
-| 87 | ✓ | [`docs/contact-sets.md`](docs/contact-sets.md) |
-| 88 | ✓ | [`docs/crash-reports.md`](docs/crash-reports.md) |
-| 89 | ✓ | [`docs/design-container.md`](docs/design-container.md) |
-| 90 | ✓ | [`docs/design/drawing-ui/README.md`](docs/design/drawing-ui/README.md) |
-| 91 | ✓ | [`docs/design/preferences/figures/README.md`](docs/design/preferences/figures/README.md) |
-| 92 | ✓ | [`docs/design/preferences/README.md`](docs/design/preferences/README.md) |
-| 93 | ✓ | [`docs/design/ux-redesign/README.md`](docs/design/ux-redesign/README.md) |
-| 94 | ✓ | [`docs/drawing-foundations.md`](docs/drawing-foundations.md) |
-| 95 | ✓ | [`docs/drawing-workspace-ui.md`](docs/drawing-workspace-ui.md) |
-| 96 | ✓ | [`docs/face-attachments.md`](docs/face-attachments.md) |
-| 97 | ✓ | [`docs/fonts.md`](docs/fonts.md) |
-| 98 | ✓ | [`docs/kernel-cases.md`](docs/kernel-cases.md) |
-| 99 | ✓ | [`docs/localization.md`](docs/localization.md) |
-| 100 | ✓ | [`docs/occurrence-workflows.md`](docs/occurrence-workflows.md) |
-| 101 | ✓ | [`docs/panel-foundation.md`](docs/panel-foundation.md) |
-| 102 | ✓ | [`docs/perf.md`](docs/perf.md) |
-| 103 | ✓ | [`docs/physical-material-cards.md`](docs/physical-material-cards.md) |
-| 104 | ✓ | [`docs/plugin-panels.md`](docs/plugin-panels.md) |
-| 105 | ✓ | [`docs/plugin-shaders.md`](docs/plugin-shaders.md) |
-| 106 | ✓ | [`docs/plugin-themes.md`](docs/plugin-themes.md) |
-| 107 | ✓ | [`docs/point-clouds.md`](docs/point-clouds.md) |
-| 108 | ✓ | [`docs/python-api.md`](docs/python-api.md) |
-| 109 | ✓ | [`docs/render-backends.md`](docs/render-backends.md) |
-| 110 | ✓ | [`docs/render-film.md`](docs/render-film.md) |
-| 111 | ✓ | [`docs/render-hdr-input.md`](docs/render-hdr-input.md) |
-| 112 | ✓ | [`docs/render-integration.md`](docs/render-integration.md) |
-| 113 | ✓ | [`docs/render-jobs.md`](docs/render-jobs.md) |
-| 114 | ✓ | [`docs/render-materials/README.md`](docs/render-materials/README.md) |
-| 115 | ✓ | [`docs/render-opaque-pbr.md`](docs/render-opaque-pbr.md) |
-| 116 | ✓ | [`docs/render-portable-surfaces-and-stages.md`](docs/render-portable-surfaces-and-stages.md) |
-| 117 | ✓ | [`docs/render-settings.md`](docs/render-settings.md) |
-| 118 | ✓ | [`docs/render-starter-appearances.md`](docs/render-starter-appearances.md) |
-| 119 | ✓ | [`docs/render-surface.md`](docs/render-surface.md) |
-| 120 | ✓ | [`docs/render-texture-input.md`](docs/render-texture-input.md) |
-| 121 | ✓ | [`docs/render-texture-normalization.md`](docs/render-texture-normalization.md) |
-| 122 | ✓ | [`docs/render-visual-mapping.md`](docs/render-visual-mapping.md) |
-| 123 | ✓ | [`docs/render-workspace.md`](docs/render-workspace.md) |
-| 124 | ✓ | [`docs/rfcs/0001-craft-bridge.md`](docs/rfcs/0001-craft-bridge.md) |
-| 125 | ✓ | [`docs/rfcs/0015-plugin-ui-workspaces.md`](docs/rfcs/0015-plugin-ui-workspaces.md) |
-| 126 | ✓ | [`docs/rfcs/README.md`](docs/rfcs/README.md) |
-| 127 | ✓ | [`docs/ribbon-layout.md`](docs/ribbon-layout.md) |
-| 128 | ✓ | [`docs/scx-hybrid/README.md`](docs/scx-hybrid/README.md) |
-| 129 | ✓ | [`docs/step-import.md`](docs/step-import.md) |
-| 130 | ✓ | [`docs/urdf.md`](docs/urdf.md) |
-| 131 | ✓ | [`docs/view-dxf.md`](docs/view-dxf.md) |
-| 132 | ✓ | [`docs/wip-reconciliation.md`](docs/wip-reconciliation.md) |
-| 133 | ✓ | [`examples/studio/README.md`](examples/studio/README.md) |
-| 134 | ✓ | [`examples/studio/textures/ATTRIBUTION.md`](examples/studio/textures/ATTRIBUTION.md) |
-| 135 | ✓ | [`python/bench/README.md`](python/bench/README.md) |
-| 136 | ✓ | [`python/README.md`](python/README.md) |
-| 137 | ✓ | [`skills/README.md`](skills/README.md) |
-| 138 | ✓ | [`skills/solidcraft-checking/reference/porting.md`](skills/solidcraft-checking/reference/porting.md) |
-| 139 | ✓ | [`skills/solidcraft-checking/scripts/compare_step.py`](skills/solidcraft-checking/scripts/compare_step.py) |
-| 140 | ✓ | [`skills/solidcraft-checking/scripts/run.py`](skills/solidcraft-checking/scripts/run.py) |
-| 141 | ✓ | [`skills/solidcraft-checking/scripts/scb.py`](skills/solidcraft-checking/scripts/scb.py) |
-| 142 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_compare_step.py`](skills/solidcraft-checking/scripts/tests/test_compare_step.py) |
-| 143 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_facts.py`](skills/solidcraft-checking/scripts/tests/test_facts.py) |
-| 144 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_run.py`](skills/solidcraft-checking/scripts/tests/test_run.py) |
-| 145 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_scb.py`](skills/solidcraft-checking/scripts/tests/test_scb.py) |
-| 146 | ✓ | [`skills/solidcraft-checking/SKILL.md`](skills/solidcraft-checking/SKILL.md) |
-| 147 | ✓ | [`skills/solidcraft-checking/templates/test_design.py`](skills/solidcraft-checking/templates/test_design.py) |
-| 148 | ✓ | [`skills/solidcraft-editing/SKILL.md`](skills/solidcraft-editing/SKILL.md) |
-| 149 | ✓ | [`skills/solidcraft-mechanisms/reference.md`](skills/solidcraft-mechanisms/reference.md) |
-| 150 | ✓ | [`skills/solidcraft-mechanisms/SKILL.md`](skills/solidcraft-mechanisms/SKILL.md) |
-| 151 | ✓ | [`skills/solidcraft-modeling/reference.md`](skills/solidcraft-modeling/reference.md) |
-| 152 | ✓ | [`skills/solidcraft-modeling/SKILL.md`](skills/solidcraft-modeling/SKILL.md) |
-| 153 | ✓ | [`skills/solidcraft-plugins/SKILL.md`](skills/solidcraft-plugins/SKILL.md) |
-| 154 | ✓ | [`skills/solidcraft-reporting/reference/report-template.md`](skills/solidcraft-reporting/reference/report-template.md) |
-| 155 | ✓ | [`skills/solidcraft-reporting/SKILL.md`](skills/solidcraft-reporting/SKILL.md) |
-| 156 | ✓ | [`skills/solidcraft-sheetmetal/reference.md`](skills/solidcraft-sheetmetal/reference.md) |
-| 157 | ✓ | [`skills/solidcraft-sheetmetal/SKILL.md`](skills/solidcraft-sheetmetal/SKILL.md) |
-| 158 | ✓ | [`solidcore/AGENTS.md`](solidcore/AGENTS.md) |
-| 159 | ✓ | [`solidcore/assets/README.md`](solidcore/assets/README.md) |
-| 160 | ✓ | [`solidcore/ATTRIBUTION.md`](solidcore/ATTRIBUTION.md) |
-| 161 | ✓ | [`solidcore/CONTRIBUTING.md`](solidcore/CONTRIBUTING.md) |
-| 162 | ✓ | [`solidcore/crates/goldens/README.md`](solidcore/crates/goldens/README.md) |
-| 163 | ✓ | [`solidcore/crates/solidcore-ssi/README.md`](solidcore/crates/solidcore-ssi/README.md) |
-| 164 | ✓ | [`solidcore/crates/solidcore-ssi/src/patches/README.md`](solidcore/crates/solidcore-ssi/src/patches/README.md) |
-| 165 | ✓ | [`solidcore/crates/solidcore-step/bench/README.md`](solidcore/crates/solidcore-step/bench/README.md) |
-| 166 | ✓ | [`solidcore/crates/solidcore/ATTRIBUTION.md`](solidcore/crates/solidcore/ATTRIBUTION.md) |
-| 167 | ✓ | [`solidcore/crates/solidcore/README.md`](solidcore/crates/solidcore/README.md) |
-| 168 | ✓ | [`solidcore/crates/solidcore/tests/data/reader-regressions/README.md`](solidcore/crates/solidcore/tests/data/reader-regressions/README.md) |
-| 169 | ✓ | [`solidcore/crates/solidcore/tests/kernel_cases/README.md`](solidcore/crates/solidcore/tests/kernel_cases/README.md) |
-| 170 | ✓ | [`solidcore/docs/generic-blend.md`](solidcore/docs/generic-blend.md) |
-| 171 | ✓ | [`solidcore/docs/procedural-sweep.md`](solidcore/docs/procedural-sweep.md) |
-| 172 | ✓ | [`solidcore/docs/ssi.md`](solidcore/docs/ssi.md) |
-| 173 | ✓ | [`solidcore/fixtures/boolean.merge_p4/README.md`](solidcore/fixtures/boolean.merge_p4/README.md) |
-| 174 | ✓ | [`solidcore/fixtures/primitive.primitive_creation_p1/README.md`](solidcore/fixtures/primitive.primitive_creation_p1/README.md) |
-| 175 | ✓ | [`solidcore/fixtures/primitive.primitive_creation_p2/README.md`](solidcore/fixtures/primitive.primitive_creation_p2/README.md) |
-| 176 | ✓ | [`solidcore/fixtures/primitive.primitive_creation_p3/README.md`](solidcore/fixtures/primitive.primitive_creation_p3/README.md) |
-| 177 | ✓ | [`solidcore/fixtures/topology.brep_p6/README.md`](solidcore/fixtures/topology.brep_p6/README.md) |
-| 178 | ✓ | [`solidcore/README.md`](solidcore/README.md) |
-| 179 | ✓ | [`tests/fixtures/w23-assembly-sheet/README.md`](tests/fixtures/w23-assembly-sheet/README.md) |
-| 180 | ✓ | [`tests/fixtures/w23a-drawing-updates/README.md`](tests/fixtures/w23a-drawing-updates/README.md) |
-| 181 | ✓ | [`tests/kernel-cases/README.md`](tests/kernel-cases/README.md) |
+| 66 | ✓ | [`crates/ui-intent/README.md`](crates/ui-intent/README.md) |
+| 67 | ✓ | [`crates/ui-kit/README.md`](crates/ui-kit/README.md) |
+| 68 | ✓ | [`crates/ui-registry/README.md`](crates/ui-registry/README.md) |
+| 69 | ✓ | [`crates/ui-text/README.md`](crates/ui-text/README.md) |
+| 70 | ✓ | [`crates/viewport-egui/README.md`](crates/viewport-egui/README.md) |
+| 71 | ✓ | [`crates/viewport-gpu/README.md`](crates/viewport-gpu/README.md) |
+| 72 | ✓ | [`crates/viewport/README.md`](crates/viewport/README.md) |
+| 73 | ✓ | [`crates/views/README.md`](crates/views/README.md) |
+| 74 | ✓ | [`crates/window-gpu/README.md`](crates/window-gpu/README.md) |
+| 75 | ✓ | [`docs/agent-chat.md`](docs/agent-chat.md) |
+| 76 | ✓ | [`docs/ambient-occlusion.md`](docs/ambient-occlusion.md) |
+| 77 | ✓ | [`docs/blur-behind.md`](docs/blur-behind.md) |
+| 78 | ✓ | [`docs/book/src/dev/architecture.md`](docs/book/src/dev/architecture.md) |
+| 79 | ✓ | [`docs/book/src/dev/control-protocol.md`](docs/book/src/dev/control-protocol.md) |
+| 80 | ✓ | [`docs/book/src/dev/features.md`](docs/book/src/dev/features.md) |
+| 81 | ✓ | [`docs/book/src/dev/oracle.md`](docs/book/src/dev/oracle.md) |
+| 82 | ✓ | [`docs/book/src/dev/step-import.md`](docs/book/src/dev/step-import.md) |
+| 83 | ✓ | [`docs/book/src/guide/agent-chat.md`](docs/book/src/guide/agent-chat.md) |
+| 84 | ✓ | [`docs/book/src/guide/features.md`](docs/book/src/guide/features.md) |
+| 85 | ✓ | [`docs/book/src/guide/managed-deployment.md`](docs/book/src/guide/managed-deployment.md) |
+| 86 | ✓ | [`docs/book/src/guide/mcp.md`](docs/book/src/guide/mcp.md) |
+| 87 | ✓ | [`docs/configurations.md`](docs/configurations.md) |
+| 88 | ✓ | [`docs/contact-sets.md`](docs/contact-sets.md) |
+| 89 | ✓ | [`docs/crash-reports.md`](docs/crash-reports.md) |
+| 90 | ✓ | [`docs/design-container.md`](docs/design-container.md) |
+| 91 | ✓ | [`docs/design/drawing-ui/README.md`](docs/design/drawing-ui/README.md) |
+| 92 | ✓ | [`docs/design/preferences/figures/README.md`](docs/design/preferences/figures/README.md) |
+| 93 | ✓ | [`docs/design/preferences/README.md`](docs/design/preferences/README.md) |
+| 94 | ✓ | [`docs/design/ux-redesign/README.md`](docs/design/ux-redesign/README.md) |
+| 95 | ✓ | [`docs/drawing-foundations.md`](docs/drawing-foundations.md) |
+| 96 | ✓ | [`docs/drawing-workspace-ui.md`](docs/drawing-workspace-ui.md) |
+| 97 | ✓ | [`docs/face-attachments.md`](docs/face-attachments.md) |
+| 98 | ✓ | [`docs/fonts.md`](docs/fonts.md) |
+| 99 | ✓ | [`docs/kernel-cases.md`](docs/kernel-cases.md) |
+| 100 | ✓ | [`docs/localization.md`](docs/localization.md) |
+| 101 | ✓ | [`docs/occurrence-workflows.md`](docs/occurrence-workflows.md) |
+| 102 | ✓ | [`docs/panel-foundation.md`](docs/panel-foundation.md) |
+| 103 | ✓ | [`docs/perf.md`](docs/perf.md) |
+| 104 | ✓ | [`docs/physical-material-cards.md`](docs/physical-material-cards.md) |
+| 105 | ✓ | [`docs/plugin-panels.md`](docs/plugin-panels.md) |
+| 106 | ✓ | [`docs/plugin-shaders.md`](docs/plugin-shaders.md) |
+| 107 | ✓ | [`docs/plugin-themes.md`](docs/plugin-themes.md) |
+| 108 | ✓ | [`docs/point-clouds.md`](docs/point-clouds.md) |
+| 109 | ✓ | [`docs/python-api.md`](docs/python-api.md) |
+| 110 | ✓ | [`docs/render-backends.md`](docs/render-backends.md) |
+| 111 | ✓ | [`docs/render-film.md`](docs/render-film.md) |
+| 112 | ✓ | [`docs/render-hdr-input.md`](docs/render-hdr-input.md) |
+| 113 | ✓ | [`docs/render-integration.md`](docs/render-integration.md) |
+| 114 | ✓ | [`docs/render-jobs.md`](docs/render-jobs.md) |
+| 115 | ✓ | [`docs/render-materials/README.md`](docs/render-materials/README.md) |
+| 116 | ✓ | [`docs/render-opaque-pbr.md`](docs/render-opaque-pbr.md) |
+| 117 | ✓ | [`docs/render-portable-surfaces-and-stages.md`](docs/render-portable-surfaces-and-stages.md) |
+| 118 | ✓ | [`docs/render-settings.md`](docs/render-settings.md) |
+| 119 | ✓ | [`docs/render-starter-appearances.md`](docs/render-starter-appearances.md) |
+| 120 | ✓ | [`docs/render-surface.md`](docs/render-surface.md) |
+| 121 | ✓ | [`docs/render-texture-input.md`](docs/render-texture-input.md) |
+| 122 | ✓ | [`docs/render-texture-normalization.md`](docs/render-texture-normalization.md) |
+| 123 | ✓ | [`docs/render-visual-mapping.md`](docs/render-visual-mapping.md) |
+| 124 | ✓ | [`docs/render-workspace.md`](docs/render-workspace.md) |
+| 125 | ✓ | [`docs/rfcs/0001-craft-bridge.md`](docs/rfcs/0001-craft-bridge.md) |
+| 126 | ✓ | [`docs/rfcs/0015-plugin-ui-workspaces.md`](docs/rfcs/0015-plugin-ui-workspaces.md) |
+| 127 | ✓ | [`docs/rfcs/README.md`](docs/rfcs/README.md) |
+| 128 | ✓ | [`docs/ribbon-layout.md`](docs/ribbon-layout.md) |
+| 129 | ✓ | [`docs/scx-hybrid/README.md`](docs/scx-hybrid/README.md) |
+| 130 | ✓ | [`docs/step-import.md`](docs/step-import.md) |
+| 131 | ✓ | [`docs/urdf.md`](docs/urdf.md) |
+| 132 | ✓ | [`docs/view-dxf.md`](docs/view-dxf.md) |
+| 133 | ✓ | [`docs/wip-reconciliation.md`](docs/wip-reconciliation.md) |
+| 134 | ✓ | [`examples/studio/README.md`](examples/studio/README.md) |
+| 135 | ✓ | [`examples/studio/textures/ATTRIBUTION.md`](examples/studio/textures/ATTRIBUTION.md) |
+| 136 | ✓ | [`python/bench/README.md`](python/bench/README.md) |
+| 137 | ✓ | [`python/README.md`](python/README.md) |
+| 138 | ✓ | [`skills/README.md`](skills/README.md) |
+| 139 | ✓ | [`skills/solidcraft-checking/reference/porting.md`](skills/solidcraft-checking/reference/porting.md) |
+| 140 | ✓ | [`skills/solidcraft-checking/scripts/compare_step.py`](skills/solidcraft-checking/scripts/compare_step.py) |
+| 141 | ✓ | [`skills/solidcraft-checking/scripts/run.py`](skills/solidcraft-checking/scripts/run.py) |
+| 142 | ✓ | [`skills/solidcraft-checking/scripts/scb.py`](skills/solidcraft-checking/scripts/scb.py) |
+| 143 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_compare_step.py`](skills/solidcraft-checking/scripts/tests/test_compare_step.py) |
+| 144 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_facts.py`](skills/solidcraft-checking/scripts/tests/test_facts.py) |
+| 145 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_run.py`](skills/solidcraft-checking/scripts/tests/test_run.py) |
+| 146 | ✓ | [`skills/solidcraft-checking/scripts/tests/test_scb.py`](skills/solidcraft-checking/scripts/tests/test_scb.py) |
+| 147 | ✓ | [`skills/solidcraft-checking/SKILL.md`](skills/solidcraft-checking/SKILL.md) |
+| 148 | ✓ | [`skills/solidcraft-checking/templates/test_design.py`](skills/solidcraft-checking/templates/test_design.py) |
+| 149 | ✓ | [`skills/solidcraft-editing/SKILL.md`](skills/solidcraft-editing/SKILL.md) |
+| 150 | ✓ | [`skills/solidcraft-mechanisms/reference.md`](skills/solidcraft-mechanisms/reference.md) |
+| 151 | ✓ | [`skills/solidcraft-mechanisms/SKILL.md`](skills/solidcraft-mechanisms/SKILL.md) |
+| 152 | ✓ | [`skills/solidcraft-modeling/reference.md`](skills/solidcraft-modeling/reference.md) |
+| 153 | ✓ | [`skills/solidcraft-modeling/SKILL.md`](skills/solidcraft-modeling/SKILL.md) |
+| 154 | ✓ | [`skills/solidcraft-plugins/SKILL.md`](skills/solidcraft-plugins/SKILL.md) |
+| 155 | ✓ | [`skills/solidcraft-reporting/reference/report-template.md`](skills/solidcraft-reporting/reference/report-template.md) |
+| 156 | ✓ | [`skills/solidcraft-reporting/SKILL.md`](skills/solidcraft-reporting/SKILL.md) |
+| 157 | ✓ | [`skills/solidcraft-sheetmetal/reference.md`](skills/solidcraft-sheetmetal/reference.md) |
+| 158 | ✓ | [`skills/solidcraft-sheetmetal/SKILL.md`](skills/solidcraft-sheetmetal/SKILL.md) |
+| 159 | ✓ | [`solidcore/AGENTS.md`](solidcore/AGENTS.md) |
+| 160 | ✓ | [`solidcore/assets/README.md`](solidcore/assets/README.md) |
+| 161 | ✓ | [`solidcore/ATTRIBUTION.md`](solidcore/ATTRIBUTION.md) |
+| 162 | ✓ | [`solidcore/CONTRIBUTING.md`](solidcore/CONTRIBUTING.md) |
+| 163 | ✓ | [`solidcore/crates/goldens/README.md`](solidcore/crates/goldens/README.md) |
+| 164 | ✓ | [`solidcore/crates/solidcore-ssi/README.md`](solidcore/crates/solidcore-ssi/README.md) |
+| 165 | ✓ | [`solidcore/crates/solidcore-ssi/src/patches/README.md`](solidcore/crates/solidcore-ssi/src/patches/README.md) |
+| 166 | ✓ | [`solidcore/crates/solidcore-step/bench/README.md`](solidcore/crates/solidcore-step/bench/README.md) |
+| 167 | ✓ | [`solidcore/crates/solidcore/ATTRIBUTION.md`](solidcore/crates/solidcore/ATTRIBUTION.md) |
+| 168 | ✓ | [`solidcore/crates/solidcore/README.md`](solidcore/crates/solidcore/README.md) |
+| 169 | ✓ | [`solidcore/crates/solidcore/tests/data/reader-regressions/README.md`](solidcore/crates/solidcore/tests/data/reader-regressions/README.md) |
+| 170 | ✓ | [`solidcore/crates/solidcore/tests/kernel_cases/README.md`](solidcore/crates/solidcore/tests/kernel_cases/README.md) |
+| 171 | ✓ | [`solidcore/docs/generic-blend.md`](solidcore/docs/generic-blend.md) |
+| 172 | ✓ | [`solidcore/docs/procedural-sweep.md`](solidcore/docs/procedural-sweep.md) |
+| 173 | ✓ | [`solidcore/docs/ssi.md`](solidcore/docs/ssi.md) |
+| 174 | ✓ | [`solidcore/fixtures/boolean.merge_p4/README.md`](solidcore/fixtures/boolean.merge_p4/README.md) |
+| 175 | ✓ | [`solidcore/fixtures/primitive.primitive_creation_p1/README.md`](solidcore/fixtures/primitive.primitive_creation_p1/README.md) |
+| 176 | ✓ | [`solidcore/fixtures/primitive.primitive_creation_p2/README.md`](solidcore/fixtures/primitive.primitive_creation_p2/README.md) |
+| 177 | ✓ | [`solidcore/fixtures/primitive.primitive_creation_p3/README.md`](solidcore/fixtures/primitive.primitive_creation_p3/README.md) |
+| 178 | ✓ | [`solidcore/fixtures/topology.brep_p6/README.md`](solidcore/fixtures/topology.brep_p6/README.md) |
+| 179 | ✓ | [`solidcore/README.md`](solidcore/README.md) |
+| 180 | ✓ | [`tests/fixtures/w23-assembly-sheet/README.md`](tests/fixtures/w23-assembly-sheet/README.md) |
+| 181 | ✓ | [`tests/fixtures/w23a-drawing-updates/README.md`](tests/fixtures/w23a-drawing-updates/README.md) |
 | 182 | ✓ | [`tests/oracle/README.md`](tests/oracle/README.md) |
 | 183 | ✓ | [`tests/ssi-corpus/README.md`](tests/ssi-corpus/README.md) |
 | 184 | ✓ | [`tests/step-conformance/README.md`](tests/step-conformance/README.md) |
@@ -370,6 +371,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 277 | → | [`ROADMAP.md`](ROADMAP.md) |
 | 278 | → | [`solidcore/docs/definitions-and-certificates.md`](solidcore/docs/definitions-and-certificates.md) |
 | 279 | → | [`solidcore/docs/layers.md`](solidcore/docs/layers.md) |
+| 280 | → | [`tests/kernel-cases/README.md`](tests/kernel-cases/README.md) |
 
 ---
 

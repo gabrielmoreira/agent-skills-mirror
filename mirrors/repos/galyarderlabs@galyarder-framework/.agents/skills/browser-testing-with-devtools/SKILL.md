@@ -1,6 +1,6 @@
 ---
 name: browser-testing-with-devtools
-description: Use when the work must be verified in a real browser: DOM and accessibility state, console errors, network requests, storage, or a performance trace. Drives a Chrome DevTools protocol server against the running app and reports what the browser actually did, with the artifact behind every claim.
+description: "Use when the work must be verified in a real browser: DOM and accessibility state, console errors, network requests, storage, or a performance trace. Drives a Chrome DevTools protocol server against the running app and reports what the browser actually did, with the artifact behind every claim."
 ---
 ## Forge Anything operating protocols
 

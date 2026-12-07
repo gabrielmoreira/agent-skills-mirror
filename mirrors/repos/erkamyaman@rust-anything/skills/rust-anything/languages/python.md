@@ -1,8 +1,12 @@
 # Python ports
 
 The bridge is PyO3, and `enable` can switch the unit on in place. Types come from the hints; an
-unhinted parameter takes its default's type, else `f64` when the body does arithmetic with it,
-else `serde_json::Value`. `*args`, `**kwargs` and generators keep a function in Python.
+unhinted parameter takes its default's type, else `f64` when the body uses it as a number, else
+`serde_json::Value`. These count: `-`, `/`, `//` and `**` with it; a comparison with a number literal
+(`x < 1`); `min`, `max`, `abs`, `round`, `divmod` and `math.*` calls; `*` next to a float literal
+(`x * 0.5`); `+` next to a number literal; `%` after one. `x * 2` does not, since `"ab" * 2` repeats
+a string. Only a plain parameter name as an operand or call argument counts: `(x) - 1`, `-x` and
+`abs(f(x))` do not. `*args`, `**kwargs` and generators keep a function in Python.
 
 ## Constructs
 

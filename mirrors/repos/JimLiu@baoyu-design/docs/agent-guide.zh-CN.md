@@ -42,6 +42,19 @@ node <skill>/scripts/open-artifacts.mjs open open-artifacts://artifact/art_... -
 node <skill>/scripts/open-artifacts.mjs wait --timeout 600000
 ```
 
+Windows PowerShell 5.1 和 cmd 会去掉参数里的双引号：`'{"action":"list","scope":"types"}'` 传到命令行时变成
+`{action:list,scope:types}`，命令行会说明这一点。在这两种 shell 里，把 JSON 写进一个 UTF-8 文件，用 `--file <路径>` 代替它，
+或者用 `-` 从 stdin 传入（在 Windows PowerShell 5.1 里要先设置 `$OutputEncoding = [Text.UTF8Encoding]::new()`，否则非 ASCII
+字符会变成 `?`）。文件开头的字节顺序标记（BOM）会被忽略。`artifact`、`data` 和 `comments` 都支持这两种方式。如果要在
+PowerShell 里读取结果（存进变量、交给 `ConvertFrom-Json`），还要设置 `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()`：
+否则 Windows PowerShell 5.1 会按控制台代码页解码程序的输出。
+
+```powershell
+Set-Content -Encoding UTF8 request.json '{"action":"list","scope":"types"}'
+node <skill>/scripts/open-artifacts.mjs artifact --file request.json
+'{"action":"list","scope":"types"}' | node <skill>/scripts/open-artifacts.mjs artifact -
+```
+
 `node <skill>/scripts/open-artifacts.mjs --version`（或 `-v`）打印运行时的版本。
 
 > **重要：** 在 Open Artifacts daemon/宿主管理下运行时，**切勿**直接调用单个类型目录里的 `artifact-types/<type>/scripts/cli.mjs open | serve | share | wait | stop`。页面服务、打开方式与唤醒路由均由 daemon 统一接管。
@@ -80,6 +93,7 @@ node <skill>/scripts/open-artifacts.mjs wait --timeout 600000
    - 否则，在内容就绪后（对于 `motion` 粗剪或 `docs` 骨架等支持实时观看进度的类型，在第一批可播放/可预览内容写入后立即展示），只要应用提供内置浏览器（浏览器面板、标签页或 `browser` 子代理），**默认在内置浏览器中打开 `view_url`**。不要用 `ShowArtifact` 替代内置浏览器（`ShowArtifact` 只会在对话中渲染一张内联卡片，不会打开浏览器标签页，且长任务中容易折叠或被后续步骤淹没）。
    - 仅当没有内置浏览器时：如果当前应用支持可见内联渲染 MCP Apps，可调用 `ShowArtifact {url}`；如果没有内置浏览器且无法确认内联预览已可见展示，则调用一次 `Artifact {action: "open", url}` 打开系统浏览器。
    - 人在 Open Artifacts Desktop 的设置里打开了 **agent 做的作品在这个 App 里打开**（默认关）时，`Artifact {action: "open"}` 原本打开浏览器的那一步改交给这个 App：在 App 里开一个标签页（App 没在运行时，用作品的 `open-artifacts://` 链接启动它；启动失败就回到浏览器）。这时结果里是 `opened_in: "desktop"`。自己显示页面的应用不受影响。这个设置只有人能改：在 agent 的会话里，daemon 会拒绝。
+   - daemon 打不开这台电脑的浏览器（没有屏幕，比如在服务器上），而这里有 Orca 的命令行时，`Artifact {action: "open"}` 会在包含你工作文件夹的 Orca 工作区里把页面开成一个标签页，已经开着就切到前面。用 Remote Orca Server 时，这个标签页显示在和它配对的 Orca 桌面端上。这时结果里是 `opened_in: "orca"`。`OPEN_ARTIFACTS_BROWSER=orca` 让有屏幕的电脑也这样做，`OPEN_ARTIFACTS_BROWSER=none` 关掉所有自动打开，`OPEN_ARTIFACTS_ORCA` 指定 Orca 的命令行（或写 `off`）。
 7. **简短汇报**
    - 用一两句话说明做了什么，并提醒用户可以直接在页面编辑、留评论并点 **Send to agent**。无论页面是否已自动打开，最终回复中都应附上 `view_url` 链接，方便用户随时打开或回到页面。
 
@@ -100,6 +114,8 @@ node <skill>/scripts/open-artifacts.mjs wait --timeout 600000
 ## 5. 处理评论与 “Send to agent”
 
 用户在页面点击 **Send to agent** 后，消息会以 `[Artifact comment sent to agent]` 或 `[Artifact edit request sent to agent]` 开头送达 Agent（通过插件 hooks、后台 monitor、工具返回中的 `messages` 字段，或 `ArtifactComments {action: "wait", timeout_ms: 600000}`）。
+
+你在 Orca 的终端里空闲、又没有 Orca 插件负责你时（比如在远程 Orca 服务器上），daemon 会自己让你开始这一轮：你完成之后，它往你的终端输入固定的一行 `Open Artifacts: new messages from an artifact page are waiting. Handle them.`（用户可以用 `orca.wakeLine` 改），接着你的 hook 把消息交给你。没有 Open Artifacts hook 的 agent（通过 `orca` MCP 服务器接入的）收到的那一行会写明该调用哪个工具，比如 `ArtifactComments {action: "read", url: "open-artifacts://artifact/<id>"}`。这一行里从来没有页面上的文字，把它当作去处理等着的消息的信号。你的 hook 会告诉 daemon 你在哪个终端里（`ORCA_PANE_KEY`）；`orca.wakeIdleAgents`（`auto`、`on` 或 `off`）只由用户来改。
 
 评论发给拥有这份作品的会话。没有会话拥有的作品（用户在主页新建或从文件夹打开的）发出的消息会一直等着，直到有会话成为它的归属，然后只交给这个会话、只交一次，开头有一句说明原因：这是用户新建的作品、用户在页面的 Ask 面板里选了这个会话，或者做它的那个会话已经不是归属了。这句还会写明消息是什么时候发的（不知道时也会直说）：旧请求先确认仍然有效再动手。会话成为归属的方式有三种：调 `Artifact {action: "adopt", url}`；通过工具写这份作品（结果的 `notes` 会说它现在归你）；用户选中它，可以是此刻在线的会话，也可以是用户让某个已连接的应用为这份作品新开的会话。
 
@@ -193,4 +209,5 @@ claude.ai 上分享的设计画布的链接（`https://claude.ai/artifact/<id>`�
   - 设置同样由用户决定：`open-artifacts config set | unset`（作品放哪、Open Artifacts 文件夹、端口）在 agent 会话里会被拒绝，也不要替用户去编辑任何一份设置文件。`open-artifacts config` 和 `config get <key>` 只读取，在哪都能用。见[设置](settings.zh-CN.md)。
   - 0.23 之前（Open Artifacts 还叫「Open Artifact」时）的名字仍然有效，原样留着：`~/.agents/open-artifact`（daemon 会自己搬它的 home）、`~/OpenArtifact`、项目里的 `.agents/open-artifact/settings.json`、`OPEN_ARTIFACT_*` 环境变量。不要自己把它们改名、搬走或复制成新名字。见 [0.23 之前的名字](settings.zh-CN.md#023-之前的名字)。
   - 停用或启用类型（`open-artifacts types enable | disable`）、信任项目里的类型（`types trust | untrust`），以及安装、更新、卸载类型（`types install | update | uninstall`）由用户决定：在 agent 会话里运行这些命令会被拒绝。请用户在自己的终端或首页的**设置 → 类型**里操作。重启 daemon（`open-artifacts daemon restart`）也一样，重启后每个已连接的应用和打开的页面都要重新连接。
+  - 各个 agent 应用里的 Open Artifacts 插件，以及 skill 的副本，由用户来安装、更新、从旧名字迁移或移除：`open-artifacts agents install | update | uninstall | migrate | repair | remove-legacy | prepare <应用>`、`agents update --all` 和 `agents skill install | update | remove` 在 agent 会话里会被拒绝，应用自己的插件命令你也不要替用户去跑。`open-artifacts agents list`、`agents guide <应用>` 和 `agents skill list` 只读，随处可用：用 `agents list` 看每个应用里装的是哪个版本的插件（ZCode 读不到已装的插件；Devin 的只有经 `agents install` 装的才显示），再请用户运行它给出的命令（或用 Desktop 侧边栏的 **Agent 插件**）。见[安装与升级插件](../plugins/README.md#install-and-upgrade)。
 - **拒绝冒充与欺诈**：不得制作冒充真实个人或机构的页面、伪造真实收据/评论/记录，或伪装收集密码与支付信息的表单。

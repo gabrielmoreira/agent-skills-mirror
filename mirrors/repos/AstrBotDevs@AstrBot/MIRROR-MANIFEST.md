@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 1 followed patterns, 18 file(s) materialized.
+Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 1 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `AstrBotDevs/AstrBot` — 26 default patterns, 1 followed patterns, 18
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 18 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,17 +66,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`astrbot/builtin_stars/astrbot/skills/skill-creator/SKILL.md`](astrbot/builtin_stars/astrbot/skills/skill-creator/SKILL.md) |
 | 6 | ✓ | [`astrbot/builtin_stars/astrbot/skills/spreadsheets/SKILL.md`](astrbot/builtin_stars/astrbot/skills/spreadsheets/SKILL.md) |
 | 7 | ✓ | [`docs/en/dev/plugin.md`](docs/en/dev/plugin.md) |
-| 8 | ✓ | [`docs/en/use/astrbot-agent-sandbox.md`](docs/en/use/astrbot-agent-sandbox.md) |
-| 9 | ✓ | [`docs/en/use/mcp.md`](docs/en/use/mcp.md) |
-| 10 | ✓ | [`docs/en/use/plugin.md`](docs/en/use/plugin.md) |
-| 11 | ✓ | [`docs/en/use/skills.md`](docs/en/use/skills.md) |
-| 12 | ✓ | [`docs/zh/dev/plugin.md`](docs/zh/dev/plugin.md) |
-| 13 | ✓ | [`docs/zh/dev/star/plugin.md`](docs/zh/dev/star/plugin.md) |
-| 14 | ✓ | [`docs/zh/use/astrbot-agent-sandbox.md`](docs/zh/use/astrbot-agent-sandbox.md) |
-| 15 | ✓ | [`docs/zh/use/mcp.md`](docs/zh/use/mcp.md) |
-| 16 | ✓ | [`docs/zh/use/plugin.md`](docs/zh/use/plugin.md) |
-| 17 | ✓ | [`docs/zh/use/skills.md`](docs/zh/use/skills.md) |
-| 18 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 8 | ✓ | [`docs/en/dev/star/plugin.md`](docs/en/dev/star/plugin.md) |
+| 9 | ✓ | [`docs/en/use/astrbot-agent-sandbox.md`](docs/en/use/astrbot-agent-sandbox.md) |
+| 10 | ✓ | [`docs/en/use/mcp.md`](docs/en/use/mcp.md) |
+| 11 | ✓ | [`docs/en/use/plugin.md`](docs/en/use/plugin.md) |
+| 12 | ✓ | [`docs/en/use/skills.md`](docs/en/use/skills.md) |
+| 13 | ✓ | [`docs/zh/dev/plugin.md`](docs/zh/dev/plugin.md) |
+| 14 | ✓ | [`docs/zh/dev/star/plugin.md`](docs/zh/dev/star/plugin.md) |
+| 15 | ✓ | [`docs/zh/use/astrbot-agent-sandbox.md`](docs/zh/use/astrbot-agent-sandbox.md) |
+| 16 | ✓ | [`docs/zh/use/mcp.md`](docs/zh/use/mcp.md) |
+| 17 | ✓ | [`docs/zh/use/plugin.md`](docs/zh/use/plugin.md) |
+| 18 | ✓ | [`docs/zh/use/skills.md`](docs/zh/use/skills.md) |
+| 19 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

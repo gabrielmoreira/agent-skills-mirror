@@ -23,6 +23,7 @@ which question the page answers, so you can pick one without opening five.
 | [Sandbox and shell execution](sandbox-and-shell.md) | Where can a filesystem tool reach, and where does a granted `bash` command actually run? |
 | [MCP tools](mcp.md) | What does `connectMCPTools()` do, and which OMA controls extend into the MCP child process? |
 | [Image generation and editing](image-generation.md) | How do I generate or edit an image across a fallback chain of image models, and what does each attempt record? |
+| [Structured output](structured-output.md) | How does `outputSchema` enforce a typed answer, and when does `outputSchemaMode: 'auto'` ask the provider to constrain the reply? |
 | [Structured agent input](structured-input.md) | How do I pass caller-owned conversation history, images, or files instead of a single prompt string? |
 | [External agents](external-agents.md) | How do process and ACP backends put coding CLIs on the same task DAG, and what stops applying to them? |
 
@@ -36,6 +37,7 @@ which question the page answers, so you can pick one without opening five.
 | [Model routing](model-routing.md) | How do I send planning and leaf work to different models without changing the team? |
 | [Consensus](consensus.md) | How do judge agents verify an answer, and what does a quorum cost against the budget? |
 | [Plan preview and replay](plan-replay.md) | How do I freeze a coordinator plan as reviewable data and replay it without planning again? |
+| [Project templates](project-templates.md) | How do I write an OMA Projects template, and how does it become a workline plan? |
 | [Adaptive recovery](adaptive-recovery.md) | When may a run revise the not-yet-executed part of its own graph? |
 | [Durable approval gates](durable-approvals.md) | How does a run suspend at an approval boundary and resume from the same reviewed content after a restart? |
 | [Hooks and callbacks](hooks-and-callbacks.md) | Which function-typed field fires when, in which run mode, and what can its return value change? |

@@ -280,6 +280,17 @@ switch. No shell is not the same as safe.**
   Refuse it, or put it after "--" when the program honours that.
 - Seen 1× (2026-12-03).
 
+**A stand-in for a failed read never overwrites a newer value.**
+- A failed /wham read handed back the last good reading kept on disk
+  (keepLast), which looked like a fresh one. readAllowances wrote its
+  80% over the 84% a reply's headers had told since, the cap check took
+  the drop for a renewed window, and an account went to 92% of a 90%
+  cap (#9237, e4f8532fcc).
+- A fallback that stands in for a failed read keeps what is known
+  already when that is newer. Test it with a newer value written
+  between the good read and the failed one.
+- Seen 1× (2026-12-06).
+
 **A file another process rewrites is read as possibly half-written.**
 - #1928's host.js `mdev()` read models.json while catalog.Sync rewrote it
   in place, and could drop the catalog on a half-written read (194b2fd3c).
@@ -559,7 +570,11 @@ and its failure message counts against what it compared.**
   test was right; the code did the extra work (fixed in 39e4b9934).
 - Run such a test with `-count=10 -cpu 1,4` before calling its bound
   measured.
-- Seen 1× (2026-11-16).
+- 12-06: #9137's cap fix passed many-core runs, but
+  TestCapOverrunAfterAFailedRead/3 was still red 17 of 60 at -cpu 1 on
+  mote (#9237). One P put the failed read between two turns, where a
+  stale reading went over a reply's newer usage (e4f8532fcc).
+- Seen 2× (2026-11-16, 2026-12-06).
 
 **An edit to a file a cache is keyed by costs every user a rebuild.**
 internal/usage's requests-v1.bin is named by a hash of rowSource's
@@ -1147,6 +1162,16 @@ test of the path the change reaches, not the change's own words.**
   tests that reach the function you changed instead (`grep -ln` its
   callers' names in the package's tests), or run the one package
   whole; a slow package is still cheaper than a red release.
+- Later on 12-06, twice more, both through guard tests outside the
+  packages run. c0d2299e13 ran `go test` of desktopiso, agent and cli,
+  and its new pgrep/pkill call failed internal/proc's
+  TestProcessToolsGoThroughAsk on every CI job until abfa11bda8.
+  313cb0281d made the Routing groups toolbar sticky in --card and said
+  "No Go files changed", so it ran only GUI files. internal/gui's
+  TestWallOverlaysStayOpaque reads every stylesheet, and it was red on
+  ubuntu and macOS until 75e3fe1132.
+- A CSS, JS or fixture change still runs `go test ./internal/gui`: its
+  Go tests read the assets. A new process call runs internal/proc.
 - Seen 1× (2026-12-06).
 
 **A fix that adds an exception to a rule tests the rule still holds
@@ -1362,6 +1387,14 @@ cause:
     in the page doesn't hide it from Playwright, so the fix is one
     shared filter or the app not causing it (#9155). Before adding a
     filter to one test, grep how many already have it.
+  - 12-06: the same in Go. internal/gateway's "TempDir RemoveAll
+    cleanup: directory not empty" red has five open issues, one per
+    test, each "passes alone": #4989 (11-03), #7603, #9243, #9255 and
+    #9282 (macOS CI at 184df3bad6). One was fixed for its own test
+    (#4989's held report); the writer behind the others is still
+    unnamed. A cleanup red of this kind is fixed by naming the writer:
+    have the test's folder dump what is left and every goroutine's
+    stack when it can't be removed, then fix the writer.
   - 10-28: the same on a third day. JoeyWu-tech posted a patch for
     #3568 (TestHandedOverGatewayFinishesItsStream, a real handover drop)
     on 10-25, with a reproduction and red-on-old tests. Nobody ported it
@@ -1501,6 +1534,20 @@ names every file and owns none.
   tick it off there.
 - Seen 1× (2026-12-01).
 
+**An issue number or a URL a command prints is read back before
+anything cites it.**
+- 12-06, this loop's own: `gh issue create … -q .url` failed (`issue
+  create` has no `-q`), and the fallback `gh issue list -L 1` printed the
+  newest issue, LoneFireBlossom's #9211 about Kimi K3.1. 75e3fe1132's
+  subject cites it, two comments about a wallpaper fix went on it, and
+  it was closed for 9 seconds before the title gave it away. The
+  comments were deleted and the issue reopened, but the commit still
+  references it.
+- Never fall back to "the newest" item. Take the number from the
+  create's own output, then `gh issue view N --json author,title` before
+  a commit, a comment or a close names it.
+- Seen 1× (2026-12-06).
+
 **A run left for after the push is a run nobody reads** is part of "A
 record is written once its run has ended" in the code standards since
 12-05: seen 12-02, 12-04 and 12-05, under a rule already moved on 11-18.
@@ -1630,6 +1677,21 @@ failure behind it.**
   them from `dist`. That's by design (publish.yml's header), but it means
   the run's colour says nothing about them at all.
 - Seen 2× (2026-10-17, 2026-12-03).
+
+**A release is out when the package managers have it too, not when its
+assets and the Latest mark are.**
+- #8486 (12-01): two release runs minutes apart both push
+  magpie-releases' tap, and the later one is refused ("fetch first"). 4
+  of 40 runs went red that way and sat with no owner for five days. On
+  12-06 v0.1.5817 was Latest with its 17 assets while Homebrew, Scoop,
+  winget and Nix stayed on 0.1.5816, and this loop's own release check,
+  which counts assets and reads Latest, called it fine.
+- Fixed in magpie-releases 1c6a742e: each try starts from main as it is
+  now, and an older release never moves the tap back.
+- Check `Formula/magpie.rb` on magpie-releases' main names the Latest
+  version, and read a red release run's failed step even when the
+  release itself is published.
+- Seen 1× (2026-12-06).
 
 **A GUI suite with hundreds of known reds is not a baseline.** "The same
 files fail at base" passes any change while main carries that many.

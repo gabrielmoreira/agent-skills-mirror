@@ -36,8 +36,10 @@ real model and a key):
 Then continue with The procedure for a real run on the user's files. If
 `demo` refuses a card (unknown name, or a kind with no offline fixture),
 surface that error — the same words the CLI prints — and offer
-`algorithm_spec` with the user's `model` / `base_url` (or `agentdescent algorithms run NAME <path> <cases.jsonl> --model <model> [--base-url <url>]`)
-after `doctor`. Do not invent a keyless path for those cards.
+`algorithm_spec` with the user's `model` / `base_url` after `doctor`.
+Without MCP: `agentdescent algorithms run NAME <path> <cases.jsonl>
+--model <model> [--base-url <url>]` after `doctor`. Do not invent a
+keyless path for those cards.
 
 ## The procedure
 
@@ -143,20 +145,20 @@ after `doctor`. Do not invent a keyless path for those cards.
    (cost is rounds x n_workers x tasks). Starting a run whose size the user has
    not seen is the one thing this procedure exists to prevent.
    The first time a spec names a model or endpoint, run the plan **with the
-   probe on**: `agentdescent plan <spec> --probe`, or the MCP
-   `plan(spec, probe=true)`. It sends one minimal call per model-backed agent
-   and answers "will start work" before a run exists. If it refuses, give the
-   user its `next` (renew the plan, fix the model name or key) and do **not**
-   call `start` -- a refused probe is the run failing in round one, found one
-   step earlier. A refusal prints `ok: false` and `ready: false` on both
-   surfaces, so the same check reads the same answer whichever one you drive.
-   Give the first real run a **per-call cap** too: `max_calls` (and `max_usd`
-   with `usd_per_call` when a price is known) on the MCP `plan` / `start` call,
-   or `--max-calls N` (`--max-usd` beside `--usd-per-call`) on the CLI. The call
-   that would cross the cap is never made, so one round cannot outspend it;
-   start at the plan's `agent_calls_upper_bound`, smaller for a trial.
-   `--budget` is the older dollar bound: it is checked between rounds and can
-   overshoot by a whole round.
+   probe on**: `plan(spec, probe=true)`. It sends one minimal call per
+   model-backed agent and answers "will start work" before a run exists. If
+   it refuses, give the user its `next` (renew the plan, fix the model name
+   or key) and do **not** call `start` -- a refused probe is the run failing
+   in round one, found one step earlier. A refusal prints `ok: false` and
+   `ready: false`. Give the first real run a **per-call cap** too: `max_calls`
+   (and `max_usd` with `usd_per_call` when a price is known) on the `plan` /
+   `start` call. The call that would cross the cap is never made, so one
+   round cannot outspend it; start at the plan's `agent_calls_upper_bound`,
+   smaller for a trial. Without MCP: `agentdescent plan <spec> --probe`,
+   then after a yes `agentdescent evolve <spec> --max-calls N` (`--max-usd`
+   beside `--usd-per-call` when a price is known). `--budget` is the older
+   dollar bound: it is checked between rounds and can overshoot by a whole
+   round.
    To keep improving across sessions, offer `agentdescent campaign <spec>
    --sessions N`; it works on a copy, reports the workspace/final target and
    never touches the live target. Run its `--dry-run` first. A campaign has no
@@ -189,8 +191,9 @@ after `doctor`. Do not invent a keyless path for those cards.
    call `rsi` (it reads the consolidation archive, not a run store) rather than
    extrapolating from one run.
 6. **Ask before `apply`.** It overwrites the target (`show` names it); it backs
-   up first. Tell the user the backup path afterwards. If the result has
-   `noop: true` (also visible in `show`'s `apply_plan` and `--dry-run`), the target
+   up first. Preview with `apply(..., dry_run=true)`. Tell the user the backup
+   path afterwards. If the result has `noop: true` (also visible in `show`'s
+   `apply_plan` and an `apply` call with `dry_run=true`), the target
    already matches the run: nothing was written and there is no backup, so say
    "nothing changed", not "applied".
    An evolved prompt or skill is *instruction-shaped by construction* -- that is

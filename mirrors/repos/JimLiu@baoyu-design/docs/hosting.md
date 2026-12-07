@@ -306,7 +306,8 @@ A **Node** site that runs pages also keeps the types people publish to it (`open
   anything is kept (one folder, plain files, no `..` or links, the size limits, a literal declaration), and only a type
   whose page is served as it is goes in: no `entry`, not a page type. Its page runs on the artifact's page host in a
   sandboxed frame, under a Content-Security-Policy made from its manifest's `openArtifacts.network` list
-  (`OA_PAGE_NETWORK` does not widen it). An agent on the site is told that the type's text is its publisher's.
+  (`OA_PAGE_NETWORK` does not widen it). The site opens no link to another site for it, as it does for a page
+  artifact: the visitor sees "This link can't be opened here." An agent on the site is told that the type's text is its publisher's.
 - **What admins should know**: an admin may publish a new version of anyone's type and unpublish it. Unpublishing a
   type that artifacts use only delists it (they keep opening); with none left it is deleted. A published id belongs to
   the first `uid` that took it; a built-in id is never taken. Every publish and unpublish is in the audit log

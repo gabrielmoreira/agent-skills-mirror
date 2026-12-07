@@ -6,6 +6,19 @@ folders of files that open in one local page where you view, edit and comment: `
 
 ## Install
 
+One command, or Open Artifacts Desktop's **Agent plugins** in the sidebar (**Install**), installs the plugin that
+Open Artifacts carries (the same version as your command line or Desktop; nothing is downloaded):
+
+```bash
+open-artifacts agents install antigravity
+```
+
+It copies the plugin folder to `~/.gemini/config/plugins/open-artifacts` itself (no `agy` command is run). Then
+restart Antigravity; its first Open Artifacts tool call asks for permission once. `open-artifacts agents list` shows
+the installed version and whether it needs an update. Node.js 22.18+ must be installed.
+
+By hand:
+
 Install directly from the [prebuilt Antigravity plugin repository](https://github.com/openartifactsai/open-artifacts-agy) with `agy`:
 
 ```bash
@@ -22,7 +35,12 @@ to always allow it.
 
 ## Upgrade
 
-Re-run the same `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` command. For a manual install, replace
+`open-artifacts agents update antigravity` (or **Update** in Desktop's **Agent plugins** in the sidebar;
+`agents update --all` updates every app whose plugin is older), then restart Antigravity. `agents uninstall antigravity`
+removes the folder. A folder put there by `agy plugin install` or by hand is replaced only with `--replace`.
+
+By hand: re-run the same `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` command. For a
+manual install, replace
 the entire `~/.gemini/config/plugins/open-artifacts/` folder with the new `antigravity/` folder from the release ZIP,
 retaining the installed folder name `open-artifacts`. Restart Antigravity and start a new conversation.
 
@@ -30,7 +48,9 @@ retaining the installed folder name `open-artifacts`. Restart Antigravity and st
 
 Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
 itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)).
-To switch, remove the old plugin (a copied install is the folder `~/.gemini/config/plugins/open-artifact/`), then
+To switch, run `open-artifacts agents migrate antigravity` (Desktop: **Migrate**), which installs the new folder and
+removes the old one, then restart Antigravity. By hand, remove the old plugin (a copied install is the folder
+`~/.gemini/config/plugins/open-artifact/`), then
 install `open-artifacts` as in [Install](#install) and restart Antigravity.
 
 ## Where artifacts go

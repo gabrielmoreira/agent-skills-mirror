@@ -62,6 +62,17 @@ Other reads: `kortix connectors discover "<intent>"` searches actions;
 and which layer decided.
 </fast-path>
 
+<kortix-built>
+Kortix serves its own connectors with no sign-in: **Kortix Toolbox** (paid
+data and generation tools billed to credits: search, scraping, people and
+company data, SEO, social, market data, image and video generation) and, where
+the workspace turned it on, **Kortix Vault** (each agent's logins, passwords and 2FA codes). A paid tool the workspace has no account for: Toolbox first, before
+asking a person for an API key. Kortix and Kortix Toolbox are in every
+workspace and every agent holds them, whatever its `connectors:` list: their
+rules decide (Allow, Ask, Block). Actions, steps and the sign-in flow:
+`references/kortix-built.md`.
+</kortix-built>
+
 <accounts>
 List uninspected profiles with `kortix connectors accounts <slug>` (default first).
 Never infer account count from `get_profile`/`whoami`: those describe only the selected account.

@@ -2,7 +2,7 @@
 name: feature-design
 description: Shape a rough feature idea with its owner into a spec someone can build from.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the how, design, domain-driven-design, ux-brainstorm, spec-review, create-issues, implement, and implement-issue skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the how, design, domain-driven-design, ux-brainstorm, spec-review, create-issues, and implement skills from the same plugin, and to chef for issues.
 ---
 
 # Feature design

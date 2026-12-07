@@ -20,11 +20,23 @@ The remaining triggers live only here:
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
 - A feature idea to shape or spec → **feature-design**. A technical design question (which approach, how to shape the code) → **design**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it, or a claim with its evidence before anyone acts on it → **spec-review**. Agreed work → **create-issues**.
 - A clean branch or worktree to work in, or old worktrees to clean up → **workspace**. Pausing work for someone else to pick up, or resuming paused work → **handoff**. A long or unattended run whose decisions the user wants on record and checked → **logbook**. Where the work stands ("where are we", "catch me up") or a status update → **status**.
-- A bug or failing check whose cause is unknown → **diagnose**, before any fix. Code → **implement**. An issue or a parent issue → **implement-issue**. The user asks for test-first → **tdd**.
+- The cause of a bug, slowdown, or leak, with no fix asked → **diagnose**. Code no recipe covers → **implement**.
 - Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app, unless the report already quotes verify's verdict for it. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
 - Prose, the plain talk in your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
+
+## Recipes
+
+A recipe is the workflow for one kind of task, kept in `recipes/`: it calls skills by name, in order, and ends at its result. Match the task to a recipe, read it, and copy its steps into the todo list before starting. When a recipe's result is work another recipe takes, such as issues a recipe filed, match that result against the table again. A task no recipe fits follows the triggers above.
+
+| Recipe | When the task |
+| --- | --- |
+| [bug-fix.md](recipes/bug-fix.md) | fixes a bug, crash, or failing check |
+| [feature.md](recipes/feature.md) | adds a feature or a new capability |
+| [refactoring.md](recipes/refactoring.md) | changes structure while behavior holds |
+| [performance.md](recipes/performance.md) | makes something faster, smaller, or leaner toward a target |
+| [implement-issues.md](recipes/implement-issues.md) | builds one issue or several: a parent issue, a plan file, or issues a recipe just filed |
 
 ## Principles
 

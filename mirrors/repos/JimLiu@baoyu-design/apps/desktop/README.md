@@ -17,7 +17,8 @@ switcher for the Open Artifacts sites (servers) the daemon knows.
   go to the system browser (only http(s), without a user name or password; the log keeps the origin and the path);
   new windows are denied; another artifact's Shell address opens a tab of its own; the
   daemon's home page goes to the first tab; the Shell's `close` closes the tab (asked first when its work is not
-  saved, as the bar's close is).
+  saved, as the bar's close is). The window's own page (the library) takes the same exit for its links that ask for a
+  new window (a folder share's Open, a site's sign-in page, the release notes).
 - One app per profile: Electron's single-instance lock, on the userData folder (`<home>/desktop/user-data` in a
   development or test run, so two homes run side by side). A second start in the same home hands its arguments to the
   app running (`--open <id>` and `open-artifacts://` links open there; the window comes to the front, only logged in
@@ -54,8 +55,12 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   change their order (`desktop.move`; the main process keeps it, so ⌘⇧[ / ⌘⇧] follow it); ⌘⇧← / ⌘⇧→ (Ctrl+Shift
   elsewhere) moves the focused tab. A middle click, Delete or Backspace closes a tab. Tabs that do not fit go into the
   list behind ▾ (each with its type, a click brings it into the row next to the last tab shown, × or Delete closes it).
-  A tab's right-click menu has Install as App…, Close Tab, Close Other Tabs, Close Tabs to the Right and Close All Tabs
+  A tab's right-click menu has Install as App… (macOS only), Close Tab, Close Other Tabs, Close Tabs to the Right and Close All Tabs
   (each close asks about unsaved work as ⌘W does). The view of the tab in front is hidden while a menu is open.
+  When the window comes back (focus, restore, show), the tab in front is asked whether its page is hidden (in an
+  isolated world) and, only then, laid out again (`Tabs.wake`): on Windows a view made or shown while the window was
+  minimized or covered (an artifact an agent opened here, `--open`, a link) stayed hidden, a white tab, until the person
+  switched tabs.
 - **Unsaved work** (built on what each tab's Shell says of its saving: `saved` and `unsaved`): closing a tab (its ×,
   ⌘W, File ▸ Close Tab, the Shell's own `close`) with work not saved waits up to 3 s for the save, the tab saying
   "saving…"; saved, it closes; not saved, the window's page asks "<title> has changes that are not saved" with Close
@@ -71,8 +76,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   found", the folder the library had, Relocate… (the system's folder dialog, then `artifacts.relocate`; the tab opens
   from the new place, and a folder that is not the artifact's shows the daemon's answer as it is) and Remove from
   Library (the library's delete: the record goes, with Undo; no file is touched).
-- **Home**: the shared `ArtifactsPage` of `@openartifactsai/library-page`, with the page's own search and New buttons
-  hidden at the library's top level (the sidebar has them) and its type tiles in two groups: types that start blank and open in their editor
+- **Home**: the shared `ArtifactsPage` of `@openartifactsai/library-page`, with the page's own search button hidden
+  (the sidebar has Search), its New button in the heading (a menu of the types, New folder and Import from link; what
+  it makes goes where the library is, a folder's page or the top level) and its type tiles in two groups: types that start blank and open in their editor
   (`BUILTIN_START.blank`), and types an agent builds (`BUILTIN_START.agent`, made empty, the Shell shows the hand-over
   prompt). Thumbnails are taken by the main process in a hidden offscreen window of their own partition and shown
   through the `oa-thumbnail:` scheme; they are taken only while the window is on screen (or with `--thumbnails` in
@@ -172,6 +178,17 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   Help (the logs folder, Run doctor in the service panel). Its labels follow the app's language. The items for an
   artifact are greyed out while the Library tab is in front, the ones that need the service while it is not
   connected. Every item is a named command of the main process.
+- **On Windows** (and Linux) the window keeps the system's title bar and menu bar, with the app's icon. The menu
+  bar has no app menu: its titles have access keys (`&File`, `文件(&F)`: Alt+F opens File); File holds Settings…
+  `Ctrl+,` and Agent Plugins… above Close Tab `Ctrl+W` and Exit (`E&xit`, `退出(&X)`); Help ends with About Open
+  Artifacts (Electron's about panel, given the name, version and icon); Window has Minimize and Previous and Next Tab
+  `Ctrl+Shift+Tab` `Ctrl+Tab`. Redo is `Ctrl+Y` (`Ctrl+Shift+Z` on Linux), paste as plain text `Ctrl+Shift+V`, full
+  screen `F11`, the sidebar `Ctrl+Shift+S`. Not there: Install as App… (anywhere: menu bar, card, row and tab menus)
+  and Check for App Updates (app updates are macOS-only; Settings → Service & updates says so and leaves out the
+  automatic check and download switches). The words follow the system (`PLATFORM_WORDS` in `renderer/src/words.ts`):
+  Show in File Explorer / 在文件资源管理器中显示 where macOS says the Finder, This PC where it says This Mac, and the
+  Windows menus' own Chinese words (复制, 查看, 粘贴为纯文本). Scroll bars are thin and in the look's colours, and the
+  Chinese UI font is Microsoft YaHei UI.
 - **Show in Finder and Move Files To…**: also in a card's More menu (`cardActions` of the library page) and in a
   sidebar row's right-click menu, where it reads Move files to… (named apart from the library page's own Move to, which
   files the artifact in a library folder and moves no file). Move Files To… asks for a folder on disk, closes the artifact's tab once its work is saved, moves the
@@ -218,6 +235,81 @@ message to the Shell for it:
   own words follow the language Chromium runs with (`app.getLocale()`), so they always match the Shell's.
 
 The Sheets editor's own View menu choice of a look (kept in that page's storage) still comes before the app's.
+
+## Agent plugins
+
+**Agent plugins**, a row of the sidebar under Library, is a page of its own: the Open Artifacts plugin in each agent app
+on this computer, and the skill for any other agent. The row opens it on the home tab, in place of the library and the
+settings view, at the library's width, with its own title and the service chip (it is not a section of Settings). The
+row is the one in front while the page is on screen; Library, Settings, a pinned folder, Search, an artifact's tab and
+back or forward leave it. The app menu's **Agent Plugins…** opens it too (with the sidebar collapsed, it and the notice
+below are the ways in). The row has a dot while an app's plugin or a copy of the skill can be updated. Everything the
+page shows and does is the carried command line's `open-artifacts agents … --json` (`src/agent-apps.ts`, run like
+`runtime status` with this app's executable as Node); the app knows no agent app's files itself.
+
+- **Detected**: each app found (or with something of its plugin's here), with its state as a badge (Not installed, Up
+  to date, Update available, Old name, Newer, Broken, Development link) and its version in words (x → y for an
+  update), the engine's notes, one main button
+  (the first action offered: Install, Update, Migrate, Repair, Steps…; never one that removes; Update and Migrate in
+  the orange of their badge, so they are told from Install's blue) and a ⋯ menu with the
+  rest and Show in Finder. Hermes, Devin, Pi, OMP, DeepSeek Harness and Orca install with one click like the others;
+  their ⋯ menu also has Steps… (the main button only when their command line is not found), and ZCode, which installs
+  its plugin only in its own store, has Steps… alone: a dialog with the numbered steps, their commands to copy and
+  folders to show; for Hermes, Devin and ZCode it also has Prepare the Folder, which puts the plugin folder in Open
+  Artifacts' managed folder (the result and its next step show in the dialog, and the steps are read again). When Orca
+  asks to approve what the plugin may do, the page asks you with what it may do and the fingerprint, and Approve runs
+  it again with `--approve`; an app that must be signed in or running first says so under its row. The apps not found are folded under "Not detected",
+  each with a link to its setup page. Re-detect reads the list again; so does opening the page, the window coming
+  back to the front (at most every 30 seconds, once the page was opened) and every action.
+- **Skill for other agents**: a list of places, each with its state and buttons. **Global folders**: every known
+  skills folder (`~/.agents/skills` first, then each agent app's, named with its app), with the copy in it or none
+  (the engine's `skillTargets[].skill`): Install where there is none, Update where it is older (the main button),
+  Uninstall and Show in Finder in its ⋯ menu; a newer copy, a link (never changed) or one not installed here is said
+  in words. A whole copy elsewhere the engine knows is a row too; **Add Folder…** puts one in any folder picked.
+  **Projects**: each project with a copy (skills folder, the folders linked to it, version, state; a light copy, made
+  by the command line's `--light`, says so), with the same buttons; **Add Projects…** puts a whole copy in each project
+  (as `--full`, the command line's default too; about 70 MB, which it says): it asks for the folder the copy goes in (`.agents/skills` by default, or another listed or added one) and the project's other skills folders
+  that get a link to it (checkboxes: `.claude/skills` checked, `.github/skills`, and any folder added by its path inside
+  the project, checked once added; `--link`), kept in the page's `localStorage` for next time, then for several folders
+  at once, and installs into each in turn (a project with a copy already is brought to this version). **Update All**
+  shows when more than one copy can be updated.
+- **MCP server**: the entry for the global copy in the form each client takes (JSON `mcpServers`, VS Code `servers`,
+  Codex's TOML, a command line; the main process writes it from the engine's command and arguments, `mcpText` in
+  `src/agent-contract.ts`), with where it goes and Copy (which says Copied). A switch, when Node was found, writes its
+  full path in place of `node`. With no global copy it says so, with Install (into `~/.agents/skills`).
+- **Side by side**: each app and each folder of the skill runs its own action, so while one row installs the others can
+  be clicked (`busy` lists what is under way; another action on the same app or folder is refused meanwhile). The
+  engine writes its ledger (`installs.json`) under a lock, so actions running at once lose nothing of each other's;
+  after each, the list is read again (once more when a read was already under way).
+- **Queues**: several projects, and Update All, run in the main process one command line at a time (their entry in
+  `busy` names the folder under way, `queue` how far it is), alone among the skill's actions (the apps' still run); a failure does not stop the rest, the list is read again at the end, and
+  the result shows each folder. A copy the service runs from comes back asking for the restart: asked once for all of
+  them, then those run again. Closing the app stops the queue.
+- **Questions**: Uninstall, Migrate, Remove old version and uninstalling a copy of the skill are asked first, as is replacing an
+  install that came from elsewhere (`--replace`) and changing the plugin the service runs from (`--restart-daemon`);
+  an action that comes back `needs_replace` or `daemon_in_use` is asked about and run again. The main process decides
+  them from the list and answers the page with a question and a ticket; only that ticket's yes runs it.
+- **What the page sends** (`window.desktop.agents`: `get(refresh)`, `do(request)`, `onChange`): an app by id, an action
+  from that app's actions, a skills folder by id, an installed copy by its place in the list shown (with the list's
+  `generation`), a result's step by the result's id. It never names a path or a command; every argument is checked
+  against the last list. An action runs for 5 minutes at most.
+- **Progress and results**: while a command runs, its row's badge says what it does (Installing…, Updating…, …) over
+  a moving bar, and its button too; a project or folder being installed that has no row yet shows as one. The result
+  names its row (`row`: `app:<id>`, `target:<id>` or `copy:<path>`) and its part of the page (`section`): it shows under
+  that row (brought into view; × puts it away), or under the part's heading when the row is gone (an uninstalled copy).
+  Each row keeps its own: the results since the page was opened (and the newest one from before) stay until put away.
+  Done says what the person still does (restart the app, …); an error says the failing step, with its command to copy
+  and the end of its output. A queue's results show together under its heading (one project: under its row). A request
+  the main process refuses shows under the row it was asked from.
+- **Words**: every code of the engine's has this app's words in both languages; a code it has none for yet is shown in
+  the engine's English.
+- **A new version of this app**: its first run reads the list and, when an app has a plugin to update or move to the
+  new name here, says so once in the notice, whose button (Open Agent Plugins) opens the page (`agentsNoticeVersion` in
+  `settings.json` remembers the version). Nothing is installed by itself.
+
+Test mode logs Copy, Show in Finder and links instead of doing them, and the engine looks at no Applications folder,
+command-line folder or login shell of the computer's: a test passes its own (`OPEN_ARTIFACTS_AGENTS_APP_DIRS`,
+`OPEN_ARTIFACTS_AGENTS_BIN_DIRS`, `OPEN_ARTIFACTS_AGENTS_LOGIN_SHELL=off`) over its throwaway HOME.
 
 ## Desktop application updates
 
@@ -315,7 +407,8 @@ the app makes past this computer (the window's, the views', the thumbnails'), lo
 
 An artifact can be installed as a macOS app of its own (`src/installed-apps.ts`, `src/installed-apps-macos.ts`).
 **Install as App…** is in a card's More menu (through the library page's `cardActions`), a sidebar row's right-click
-menu, a tab's right-click menu and the File menu (for the tab in front). Each opens one dialog
+menu, a tab's right-click menu and the File menu (for the tab in front), on macOS only (elsewhere none of these is
+there). Each opens one dialog
 (`renderer/src/InstallAppDialog.tsx`), which asks `desktop.apps.state(id)` when it opens and shows:
 
 - **unavailable**: why (a development run, an artifact of a site, the artifact or its folder missing). A development
@@ -401,9 +494,16 @@ The bridge: `desktop.apps.state(id)`, `install(id, { confirmedName, allowCopy })
 
 ```bash
 npm run package        # npm run build, then scripts/package.ts
-npm run package:release # Developer ID signed, notarized ZIP / DMG; requires signing credentials
+npm run package:release # Developer ID signed, notarized ZIP / DMG; requires signing credentials (Windows: installer + ZIP)
 npm run test:packaged  # the packaged app's checks (test/packaged/); package first
 ```
+
+On Windows, `scripts/package.ts` makes `dist/Open Artifacts-win32-x64/` (x64, `Open Artifacts.exe` with the app's
+`.ico`, `out/` in `resources/app.asar`, the runtime in `resources/runtime`), unsigned. `npm run package:release` there
+also writes the Squirrel.Windows installer (`Open-Artifacts-<version>-win32-x64-setup.exe`), a portable ZIP,
+their SHA-256 files and `release-win32-x64.json` to `dist/release/` (`scripts/windows-distribution.ts`); the app
+answers the installer's `--squirrel-*` starts in `src/squirrel.ts`. `npm run test:packaged` runs the packaged app's
+checks there too; the install-as-app suites are macOS only. See [RELEASING.md](RELEASING.md#windows).
 
 `scripts/package.ts` makes `dist/Open Artifacts-darwin-arm64/Open Artifacts.app` (`dist/` is ignored by git): macOS
 arm64, a folder signed ad hoc on this computer
@@ -486,6 +586,27 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   a changed language with Reopen (only logged), the folder for new artifacts and the names made in it, Show in Finder
   (only logged), the versions; the defaults with no switches and no settings file; `--locale` and `--theme` making
   those controls read-only.
+- `agent-apps.test.ts`: Agent plugins in the main process with the command line replaced: the list picked field by
+  field (the global folders with their copies, the copies to update), one action per app or folder at a time (others
+  side by side, a queue alone among the skill's, a read after an action), every request checked
+  against the last list, the questions (and the flags their yes adds), `needs_replace` and `daemon_in_use` asked about
+  and run again, results and the row each names, several projects and Update All as a queue (one failing, the restart
+  asked once, closing stops it), a project's skills folder and links checked (`projectDirOf`), the MCP entry in each
+  format (`mcpText`), the notice's count, the test-mode environment; every code of the engine's has words in both
+  languages, with its arguments.
+- `agents.test.ts`: Agent plugins against the carried command line over a throwaway HOME and a fake Applications
+  folder: the sidebar's row opens the section (the page in front, Settings not), the badges, Install (Installing… seen
+  while it runs, the result under Cursor's row, put away with ×) and Uninstall (asked first) on Cursor, the old name's
+  folder moved with Migrate (the dot meanwhile), DeepSeek Harness's Steps, Hermes's Prepare the Folder, Pi installed
+  with one click and Orca's approval asked and given (fake command lines from `e2e/lib/fake-agent-bin.mjs`; Orca on
+  macOS only), the skill's
+  global folders listed not installed (the MCP entry says to install one), Install in `~/.agents/skills`, the MCP entry
+  in each format and Copy, an older copy in `~/.claude/skills` (the dot) updated, a whole copy into two projects at once
+  (`desktop.test.pickNext` twice: the folder dialog picks every path given) each linked from `.claude/skills`, one
+  uninstalled (asked first) with its link, a third with its copy in `.claude/skills` and a link from a folder added in
+  the dialog (a bad one refused; the choice kept), a failed action with its step under its row, a folder's Install
+  clicked while Antigravity installs (both done, each result under its row); then a new version's notice, once, in
+  Chinese, whose button opens the section.
 - `stale-tab.test.ts`: a tab with unsaved work (its folder read-only) is kept as it was across a service restart
   (whose question names it) and shows Reload; Reload asks first: Cancel keeps the tab, Reload lets the work go and
   brings it back.
@@ -580,7 +701,8 @@ whitelisted environment (`OPEN_ARTIFACTS_BROWSER=none`, `OPEN_ARTIFACTS_DESKTOP_
 unless a test brings its fake registry; never the computer's policy file), and stops the daemons it started by the
 pid in their `daemon.json`. In test mode, opening a folder, Show in Finder, the folder and file dialogs, Reopen,
 About and full screen are only logged (a test gives Open Folder…, Import… and Move Files To… their path, and
-`desktop.test.pickNext(path)` the next pick of a page's button such as Relocate…). Test mode only, in the bridge:
+`desktop.test.pickNext(path)` the next pick of a page's button such as Relocate…; a dialog of several folders, such as
+Add Projects…, picks every path given). Test mode only, in the bridge:
 `desktop.test.saved(id, saved)` sets what a tab's Shell said of its saving, `openUrl(url)` is macOS's `open-url`,
 `quit(force)` is ⌘Q (`force`: without asking, for a test's cleanup) and `closeWindow()` the window's close button. Set `OA_DESKTOP_KEEP=1`
 to keep the profiles, `OA_DESKTOP_VERBOSE=1` to see the app's log.

@@ -359,7 +359,7 @@ against failing and healthy cases. These supplement the existing necessity check
 not a style score.
 
 For multi-round visual polish, use the [double-blind critique and convergence stop gate](references/history-derived-checklist.md#double-blind-visual-critique-and-convergence-stop-gate)
-and the four [visual and responsive craft checks](references/history-derived-checklist.md#visual-and-responsive-craft-checks).
+and the [visual and responsive craft checks](references/history-derived-checklist.md#visual-and-responsive-craft-checks).
 
 Some defects produce no diagnostic anywhere: a global reset outranking a
 component's own styles, a library renaming its internal DOM classes so whole
@@ -569,6 +569,11 @@ Also verify, when applicable:
 - share -> copied/opened URL -> refreshed recipient state;
 - file picker/dialog -> visible open/cancel/select path -> recovered app state;
 - print/PDF -> real Chrome preview -> nonblank pages;
+- sandboxed iframe assets & `target="_blank"` popups -> verified against
+  production-equivalent HTTP security headers (CSP / CORP / COOP, not a
+  header-stripped dev server) -> embedded media loads without `NotSameOrigin`
+  errors and opened tabs render real content instead of
+  `chrome-error://chromewebdata/`;
 - Electron/native -> canonical app process/window -> native controls and shell.
 
 For a media library, evidence/review viewer or a video-download complaint, load
@@ -583,7 +588,8 @@ Load
 when the audit includes state transitions, authorization, modes,
 summary-to-detail disclosure, provider/model/runtime truth, routes, transient states, overlays, browser
 outputs, native shells, landing/deck/browser tool/game artifacts, dashboards,
-design-system artifacts, GIS/maps, or review tools.
+design-system artifacts, GIS/maps, or review tools. For same-page map scope
+changes, use [Same-Page Scope Switches](references/journey-and-page-contracts.md#same-page-scope-switches).
 
 For citation markers that promise original evidence, run that reference's
 **Cited Source Inspection** against the actual text, image or PDF and its return path.
@@ -759,8 +765,10 @@ check the available agent tools can perform.
 - references/markdown-reader-handoff.md — complete-figure comparison in the actual
   Markdown reader, dependency diagnosis and authorized readable-image repair.
 - references/auth-session-and-environment-traps.md — authenticated-SPA login and
-  post-login navigation driving traps plus environment hijack diagnostics
-  (proxy, CSP entry point, server-log triangulation).
+  post-login navigation driving traps, environment hijack diagnostics
+  (proxy, CSP entry point, server-log triangulation), and headless SSR/dev-server
+  capture-harness traps (file-watcher stalls, virtual HTML preambles, visible
+  image decode/readiness waits).
 - references/data_viz_tier_and_token_audit.md — conditional data-viz,
   reference-tier, token, and palette audit.
 - references/interaction-complexity-and-motion.md — UX complexity-elimination

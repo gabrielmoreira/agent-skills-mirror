@@ -602,6 +602,7 @@ delete runs gets 503, an id that is not a number 400, and an id the graph does n
 | `max_tokens`, `max_completion_tokens` | Explicit reply limit; rejected if prompt plus reply exceeds the window | Both |
 | `temperature`, `top_p`, `top_k`, `min_p` | Sampling overrides; zero temperature is greedy | Both |
 | `presence_penalty`, `frequency_penalty` | OpenAI's, from -2 to 2: before each draw, greedy or sampled, a token the reply already holds loses `presence_penalty` from its logit and `frequency_penalty` once for each time it holds it; the prompt's tokens do not count. Drafted replies equal undrafted ones with them. Applied by Qwen3.8-27B and Qwen3.5-MoE on CUDA, and Qwen3.8-27B and Qwen3.8-Flash-Next on Metal; other engines refuse nonzero values with 400; zero, null and omitted values keep working | Native |
+| `logit_bias` | A non-empty object of token-id to bias values is refused with 400; `{}`, null and omitted values keep working | Both |
 | `seed` | Explicit sampling key; native fallback uses configured defaults, then a fresh key (see below) | Both |
 | `stream` | Server-sent events; the last event carries usage | Both |
 | `stream_options.include_usage` | Usage in its own final event with `"choices": []`, not on the finish event | Both |
@@ -1767,6 +1768,23 @@ others refuse them at startup. Without either flag nothing changes, and the rout
 `TENSORFOLD_ROWS_SYNC=1` selects the previous synchronous writer for comparisons; its block and state files have the
 same bytes. That comparison writer retains blocking I/O; the bounded disk wait uses the threaded writer.
 `TF_IMPRINT_VERIFY=1` reads threaded writes back against their owned staging before publication.
+
+Opt-in write cadence (`TF_IMPRINT_MIN_TOKENS`, `TF_IMPRINT_MIN_NEW_TOKENS`, `TF_IMPRINT_MIN_TURNS`, each a strict `u32`
+defaulting to `0`) reduces intermediate SSD writes across multi-turn conversations. When all three are unset or `0`,
+cadence is bypassed completely and queue behavior, counters, spills, and on-disk `.st`/`.blk` files remain
+byte-identical. With `TF_IMPRINT_MIN_TOKENS` set, kept states whose position `at` is below the floor stay RAM-only (no
+disk write, no `skipped` count, and not flushed on drain or spill). With `TF_IMPRINT_MIN_NEW_TOKENS` or
+`TF_IMPRINT_MIN_TURNS` set, a conversation with no persisted, queued, or in-flight prefix (including any persisted
+shared system-prompt cut) queues a seed write immediately once `at >= TF_IMPRINT_MIN_TOKENS` (written behind under
+`--learn-conversations`, or at eviction or shutdown under `--spill-gib` alone); subsequent turns stay deferred in
+RAM until either threshold is reached (multiple marks from one request pass and its post-reply warm pass count as one
+turn, tracked independently across up to 4,096 active or forking chains; evicting an older inactive fork resets its turn count on the next keep). Without `--spill-gib`, deferred entries evicted from RAM are dropped unwritten;
+with `--spill-gib`, uncovered deferred entries above the floor spill on eviction. On a clean shutdown (`drain`),
+eligible maximal deferred tips over the prefix partial order (preserving equal-length sibling forks) are flushed
+through the existing admission, budget, staging, and stop-deadline paths; on transient-row families (`GLM-5.3-Flash`),
+deferred entries whose rows were overwritten before drain are skipped without suppressing valid shorter tips. Enabling
+cadence trades intermediate durability for lower write amplification: a crash, failed write, failed drain, or stop
+deadline may resume an older persisted prefix after restart, while every state that does restore remains bit-identical.
 
 On CUDA, Nemotron, the Qwen3.5 hybrids, Flash Next, Gemma 4, Dory and Spark2.5 take `--spill-gib` and
 `--checkpoint-slots` with the same store and cap as a Mac. At an eviction the engine thread stages a copy of the state

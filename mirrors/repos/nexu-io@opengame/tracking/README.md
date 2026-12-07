@@ -800,7 +800,7 @@ so `account_sign_in_result` joins 1:1 with the triggering click. URLs and titles
 
 The game publish wizard (platform tiles beside the game preview) reports `ui_click` (`page_name=creative_studio`,
 `area=game_publish`, `studio_id=game`) with `publish_platform` (`wechat`, `douyin-minigame`, `qq`, `taptap`,
-`xiaohongshu`, `douyin`, `playgama`, `itch`, `telegram`, `playable-ad`): `element=choose_platform` when a platform tile is picked,
+`xiaohongshu`, `douyin`, `playgama`, `itch`, `telegram`, `openpaas`, `playable-ad`): `element=choose_platform` when a platform tile is picked,
 `download_package` when a built package or store art is downloaded, and `open_platform_link` when a console or documentation
 link in the publish step controls is opened (links inside Agent replies are not counted). Platform results (review passed, live) stay in the platform consoles and are never reported.
 

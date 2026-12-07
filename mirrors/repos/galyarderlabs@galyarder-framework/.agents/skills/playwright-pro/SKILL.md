@@ -110,12 +110,14 @@ npx playwright test tests/auth/login.spec.ts --headed
 - **9 skills** with detailed step-by-step instructions
 - **3 specialized agents**: test-architect, test-debugger, migration-planner
 - **55 test templates**: auth, CRUD, checkout, search, forms, dashboard, settings, onboarding, notifications, API, accessibility
-- **2 MCP servers** (TypeScript): TestRail and BrowserStack integrations
+- **2 MCP servers** (TypeScript, opt-in — Forge does not start them): TestRail and BrowserStack integrations
 - **Smart hooks**: auto-validate test quality, auto-detect Playwright projects
 - **6 reference docs**: golden rules, locators, assertions, fixtures, pitfalls, flaky tests
 - **Migration guides**: Cypress and Selenium mapping tables
 
 ## Integration Setup
+
+Forge does not start these servers. To use one, register it in your own MCP config — the server source is in `integrations/` — with the variables below set.
 
 ### TestRail (Optional)
 ```bash

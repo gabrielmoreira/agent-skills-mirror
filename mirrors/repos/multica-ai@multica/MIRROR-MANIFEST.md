@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 44 file(s) materialized.
+Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 45 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 44
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 15 |
-| Files         | 44 |
+| Files         | 45 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -97,26 +97,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 22 | ✓ | [`server/cmd/rekey_secrets/README.md`](server/cmd/rekey_secrets/README.md) |
 | 23 | ✓ | [`server/ee/README.md`](server/ee/README.md) |
 | 24 | ✓ | [`server/internal/entitlement/README.md`](server/internal/entitlement/README.md) |
-| 25 | ✓ | [`server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md`](server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md) |
-| 26 | ✓ | [`server/internal/service/builtin_skills/multica-onboarding/SKILL.md`](server/internal/service/builtin_skills/multica-onboarding/SKILL.md) |
-| 27 | ✓ | [`server/internal/service/builtin_skills/multica-platform/SKILL.md`](server/internal/service/builtin_skills/multica-platform/SKILL.md) |
-| 28 | ✓ | [`server/pkg/composio/README.md`](server/pkg/composio/README.md) |
-| 29 | ✓ | [`server/pkg/publicapi/v1/README.md`](server/pkg/publicapi/v1/README.md) |
-| 30 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 31 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
-| 32 | → | [`apps/mobile/README.md`](apps/mobile/README.md) |
-| 33 | → | [`CLI_AND_DAEMON.md`](CLI_AND_DAEMON.md) |
-| 34 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 35 | → | [`docs/agent-secret-encryption.md`](docs/agent-secret-encryption.md) |
-| 36 | → | [`README.ja.md`](README.ja.md) |
-| 37 | → | [`README.md`](README.md) |
-| 38 | → | [`README.pt-BR.md`](README.pt-BR.md) |
-| 39 | → | [`README.zh.md`](README.zh.md) |
-| 40 | → | [`SECURITY.md`](SECURITY.md) |
-| 41 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
-| 42 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
-| 43 | → | [`VISION.md`](VISION.md) |
-| 44 | → | [`VISION.zh.md`](VISION.zh.md) |
+| 25 | ✓ | [`server/internal/integrations/dingtalk/testdata/captures/README.md`](server/internal/integrations/dingtalk/testdata/captures/README.md) |
+| 26 | ✓ | [`server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md`](server/internal/service/builtin_skills_legacy/multica-working-on-issues/SKILL.md) |
+| 27 | ✓ | [`server/internal/service/builtin_skills/multica-onboarding/SKILL.md`](server/internal/service/builtin_skills/multica-onboarding/SKILL.md) |
+| 28 | ✓ | [`server/internal/service/builtin_skills/multica-platform/SKILL.md`](server/internal/service/builtin_skills/multica-platform/SKILL.md) |
+| 29 | ✓ | [`server/pkg/composio/README.md`](server/pkg/composio/README.md) |
+| 30 | ✓ | [`server/pkg/publicapi/v1/README.md`](server/pkg/publicapi/v1/README.md) |
+| 31 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 32 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
+| 33 | → | [`apps/mobile/README.md`](apps/mobile/README.md) |
+| 34 | → | [`CLI_AND_DAEMON.md`](CLI_AND_DAEMON.md) |
+| 35 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 36 | → | [`docs/agent-secret-encryption.md`](docs/agent-secret-encryption.md) |
+| 37 | → | [`README.ja.md`](README.ja.md) |
+| 38 | → | [`README.md`](README.md) |
+| 39 | → | [`README.pt-BR.md`](README.pt-BR.md) |
+| 40 | → | [`README.zh.md`](README.zh.md) |
+| 41 | → | [`SECURITY.md`](SECURITY.md) |
+| 42 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
+| 43 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
+| 44 | → | [`VISION.md`](VISION.md) |
+| 45 | → | [`VISION.zh.md`](VISION.zh.md) |
 
 ---
 

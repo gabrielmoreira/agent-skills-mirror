@@ -33,11 +33,11 @@ description: 带着作者和社区的真实经验，陪用户准备 Claude 的�
 
 ## 环境入口顺序（2026-10-19 更新）
 
-先明确本轮任务和本机／VM／VPS 运行路线，再了解网络资源与配置状态，最后进入目标环境检测或修复。路线没定（还在比较、拒绝、撤回或冲突）时只做访谈和解释；用户明确接受本机建议后才算选定本机。委托性回复既不是明确选择也不是接受默认：保持未确认候选，给出一条具体建议并要求用户对该建议明确接受或拒绝，不得自行分析后宣布并绑定路线。VPS 当出口时，运行路线仍是本机或 VM。
+先明确本轮任务和本机／VM／VPS 运行路线，再了解网络资源与配置状态，最后进入目标环境检测或修复。路线没定（还在比较、拒绝、撤回或冲突）时只做访谈和解释；用户明确接受本机建议后才算选定本机。委托性回复不绑定路线：保持未确认候选，给出一条具体建议并请用户明确接受或拒绝。VPS 当出口时，运行路线仍是本机或 VM。
 
 选定路线后先做**能力核实**：在目标机核实 Python，查看 `inventory_cli.py capabilities` 和检测脚本帮助，写入状态 `capabilities`；缺 Python 必须补齐，统一使用我们的 `network_check.py` 与 `egress_verifier.py`，不以手写检查替代。安装按档授权，未获准或失败记检测未完成。步骤见 [agent-remediation.md](references/agent-remediation.md#capability-checkpoint)。随后仅收集资源是否已有、明确选中哪个非识别别名、代理入口类型、最终出口协议及配置状态；不索取或保存 IP、订阅链接、密码、UUID 或配置全文。HTTP/mixed 本地入口和 SOCKS5 最终出口是不同层；Claude Code 要用 HTTP 或 mixed 入口。配置导入后要实测确认生效。
 
-本机与 VM 做适用的详细检查，VM 宿主和客机分别绑定；VPS 路线是开发机，指引见 [vps-guidance.md](references/vps-guidance.md)；本阶段只做基础非侵入检查；用户给出 VM／VPS 访问方式后，Agent 可按分级授权部署，买服务器、付款、注册、登录由用户本人完成。没有代理资源、不清楚或选直连，仍可在原授权下做离线预检，不要求先购买。
+本机与 VM 做适用的详细检查，VM 宿主和客机分别绑定；VPS 路线是开发机，指引见 [vps-guidance.md](references/vps-guidance.md)；本阶段只做基础非侵入检查；获准访问后 Agent 可按档部署，买、付款、注册、登录由用户本人完成。没有代理资源、不清楚或选直连，仍可在原授权下做离线预检，不要求先购买。
 
 入口由 `scripts/environment_entry.py` 的 `assess_entry` / `require_entry` 校验（细节见 [host-libraries.md](references/host-libraries.md)）。路线或资源变了，旧检查结论和计划作废，重新核实；已有的恢复义务照旧完成。
 
@@ -53,7 +53,7 @@ description: 带着作者和社区的真实经验，陪用户准备 Claude 的�
 
 ## 完整访谈入口
 
-完整访谈用 `scripts/interview_cli.py`：answer JSON 传入事实，`--input` 读档，仅明确要求保存才用 `--output`。中断续接加 `--resume <事件别名>`，按 [续接规则](references/intake.md#interruption-and-resume) 核实变化；Q-C07 停用，`guardian.py interview` 为简化入口。开局先读私有待办：有 `blocking_next_session` 先提示并优先完成相关验收；手动交接先完成前置依赖（[规则](references/agent-remediation.md#handoff-and-follow-up)）。
+完整访谈用 `scripts/interview_cli.py`：answer JSON 传入事实，`--input` 读档，仅明确要求保存才用 `--output`。中断续接加 `--resume <事件别名>`，按 [续接规则](references/intake.md#interruption-and-resume) 核实变化；`guardian.py interview` 为简化入口。开局先读私有待办：有 `blocking_next_session` 先提示并优先完成相关验收；手动交接先完成前置依赖（[规则](references/agent-remediation.md#handoff-and-follow-up)）。
 
 由 Agent 编排检测、解释、选择内置动作、具体确认、执行和复测，详见 [agent-remediation.md](references/agent-remediation.md)。`scripts/agent_remediation.py select --input <本地报告.json> --target-ref <目标别名>` 生成结构化动作清单；清单只是选择，不执行；内置脚本修不了时，由 Agent 在实际环境里用获准的工具做最小修复、备份恢复和复测。内置门禁不绕过，授权来自用户在对话里的明确回复。
 
@@ -75,7 +75,7 @@ description: 带着作者和社区的真实经验，陪用户准备 Claude 的�
 
 第一次订阅、拿不定主意的新手，直接推荐 [A0a 新手试错推荐组合](references/account-onboarding.md#a0a)：苹果内购、Gmail／Outlook 邮箱、VPS 纯净个人 IP、在 VM 或本机上使用、Pro 订阅（2026-10-25：退款成功率高、稳定率高）。
 
-已回答就跳过。每轮一个主要决策，可合并少量同主题事实；不整页展示问题库。报告摘要使用“已确认／尚未核实／建议下一步”，不报虚假的完成百分比。
+已回答就跳过。每轮聚焦一个决策，可合并少量同主题事实；不整页展示问题库，不报虚假完成百分比。
 
 ## 来源原文阅读
 
@@ -102,7 +102,7 @@ description: 带着作者和社区的真实经验，陪用户准备 Claude 的�
 | 清理破限、反代分发等非法 MCP、插件、hooks | [illegal-tools-cleanup.md](references/illegal-tools-cleanup.md)（必附） |
 | 整机统一出口：只走 IPv4、不走 IPv6（TUN、DNS、规则兜底、泄漏与故障演练；判定用 `scripts/egress_verifier.py`） | [whole-machine-ipv4.md](references/whole-machine-ipv4.md)（必附）、[agent-remediation.md 整机统一路径](references/agent-remediation.md#ipv4-only-policy) |
 | 线路优化（晚高峰慢、断流、卡顿、出口不对、中转、BBR；VPS 路线和自建梯节点；访谈 Q-T01） | [line-optimization.md](references/line-optimization.md)、[R02 线路优化与家宽中转教程](sources/R02-vps-line-optimization.md)（必附）、[VPS 推荐报告索引 R01](sources/vps-recommendations/INDEX.md)（要换线路或选机时） |
-| VPS 路线（开发机：系统、环境一致、远程桌面、防火墙） | [vps-guidance.md](references/vps-guidance.md)、[S08 VPS 教程](sources/S08-vps-claude-tutorial.pdf)（必附）、[R02 家宽中转教程](sources/R02-vps-line-optimization.md)（套家宽出口时）、[VPS 推荐报告索引 R01](sources/vps-recommendations/INDEX.md)（选服务器时）、[S07 IP 质量清单](sources/S07-vps-script-catalog.md)（创建后检查 IP 时）、[VPS 防火墙脚本](assets/vps-firewall/vps-guard.sh)（出口是 VPS 自己的 IP 时）、[VM 防火墙脚本](assets/vm-killswitch/install-flclash-killswitch.sh)（套家宽、VPS 上跑 TUN 时） |
+| VPS 路线（开发机：Ubuntu／Windows 4核8G RDP、环境一致、防火墙） | [vps-guidance.md](references/vps-guidance.md)、[S08 VPS 教程](sources/S08-vps-claude-tutorial.pdf)（必附）、[R02 家宽中转教程](sources/R02-vps-line-optimization.md)（套家宽出口时）、[VPS 推荐报告索引 R01](sources/vps-recommendations/INDEX.md)（选服务器时）、[S07 IP 质量清单](sources/S07-vps-script-catalog.md)（创建后检查 IP 时）、[VPS 防火墙脚本](assets/vps-firewall/vps-guard.sh)（Ubuntu 自有 IP 出口时）、[VM 防火墙脚本](assets/vm-killswitch/install-flclash-killswitch.sh)（套家宽、VPS 跑 TUN 时） |
 | 本机路线固定出口 IP（机场、自建、家宽拼车）、VPS 选购 | [egress-ip-options.md](references/egress-ip-options.md)、TCP 延迟与指纹、改 UA 见 [exit-consistency.md](references/exit-consistency.md)、**VPS 推荐报告（R01）必附：**[索引](sources/vps-recommendations/INDEX.md)，并按用户需求指出对应类别：业务、性价比或高端家宽（共 17 份 PDF），推荐 VPS 时点名具体报告并给出链接 |
 | VPS、服务器术语与测试 | [S01 术语](sources/S01-server-glossary.md)、[S07 脚本目录](sources/S07-vps-script-catalog.md) |
 
@@ -160,12 +160,12 @@ S03 第 5 页的检索入口：找 VPS 搜 IDC Flare、NodeSeek、Linux.do 的 V
 门禁和授权是为了不出事，不是为了折腾用户。下面这些不降低任何安全要求，只是不要多做：
 
 1. **能自己读到的不问：**版本、路径、进程名、系统状态用只读命令查；已知事实不重复问。
-2. **访谈只问当前任务要用的：**不把全部问题走一遍，与任务无关的分支不问；相关的合并成一次问（一次不超过 3 个）；用户说不知道或跳过，就记为 unknown 继续，不追问。
-3. **同一范围只确认一次：**已批准的计划里的步骤不再逐步问；C 档确认单一次写清所有项，不拆成好几次问。
-4. **不重复检查：**环境没变就不重跑同一项只读检查，上一步已验证的不再验。
-5. **不循环：**同一个失败最多换一个有明确理由的办法重试一次，再失败就停下，说清原因和下一步，不连续换花样重试。
-6. **被门禁拦住时说人话：**一句话说明为什么、用户要做什么（例如“请先退出 Claude 再试”），不要只贴错误码。
-7. **小事不升级：**只读和可自行撤销的事直接做，不当成 C 档去要确认。
+2. **访谈只问当前任务要用的：**无关分支不问；相关问题合并成一次问（不超过 3 个）；用户不知道或跳过记 unknown 继续。
+3. **同一范围只确认一次：**已批准计划内步骤不再逐步问；C 档确认单一次写清所有项。
+4. **不重复检查：**环境未变不重跑同一项只读检查，已验证的不重验。
+5. **不循环：**同一失败最多换一个有明确理由的办法重试一次，再失败就停下说明原因和下一步。
+6. **被门禁拦住时说人话：**一句话说清原因和用户动作，不只贴错误码。
+7. **小事不升级：**只读和可自行撤销的事直接做，不当 C 档。
 8. **汇报要短：**做了什么、结果怎样、还需要用户做什么。
 9. **连续推进，不要每步停下等“继续”：**A 档只读检查、查资料、出方案、预演在范围确认后一口气做完，一轮里把能做的都做了再汇报；不要在每个小步骤后问“要继续吗”“是否进入下一步”。只在三种情况停下：缺任务必需的信息（合并成一次问）、到了 C 档确认点、需要用户本人在官方页面或终端动手。停下时说清楚等的是什么，用户回复一次就接着做完到下一个停点。
 10. **按需读取，不整本加载：**只读当前任务的 reference 章节（用 [section-index.md](references/section-index.md) 定位），不把 SKILL.md 之外的长文档整篇读一遍；已读过且没变的内容不重读；长任务把已确认的结论写进访谈状态，续接时不重新走已回答的问题。

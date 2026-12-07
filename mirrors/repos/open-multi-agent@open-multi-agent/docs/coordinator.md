@@ -40,6 +40,8 @@ A full `systemPrompt` is never exposed. The prompt says so explicitly, so the mo
 
 Decomposition uses the agent's structured-output path: `buildCoordinatorTaskSpecsSchema()` builds a Zod schema from the live roster and passes it as `outputSchema`, so an invalid plan gets the Agent's single corrective retry before anything else runs. The schema is `.strict()` and rejects unknown keys, unknown assignees (when `strictAssignees` is on), and `dependsOn` references that do not resolve to exactly one task title. It also caps the plan at 200 tasks, `dependsOn` at 200 entries, and `requires.requiredTools` and `requires.requiredCapabilities` at 64 entries each.
 
+With `coordinator: { outputSchemaMode: 'auto' }` the decomposition call also asks the provider to constrain the reply to this schema, when the coordinator model qualifies (today: the `openai` provider on OpenAI's own endpoint with a supported model, and a coordinator without tools). The provider sees the task array wrapped as `{ "value": [...] }` with every optional task field written as nullable, and the plan is unwrapped and validated against the same Zod schema afterwards. The default, `'prompt'`, sends nothing extra. See [structured output](structured-output.md).
+
 After parsing, three more checks run in order, and each failure ends the run rather than degrading to a different topology:
 
 - **Assignee check.** `strictAssignees` defaults to `true`: a plan naming an agent outside the roster fails validation with `INVALID_ASSIGNEE`. Set it to `false` for the legacy behavior of emitting a warning, clearing that assignment, and letting the scheduler choose.
@@ -78,14 +80,15 @@ const result = await orchestrator.runTeam(team, goal, {
 | `shellExecutor` | `OrchestratorConfig.defaultShellExecutor` |
 | `cwd` | `OrchestratorConfig.defaultCwd`; pass `null` to disable the sandbox for the coordinator only |
 | `loopDetection`, `timeoutMs`, `callTimeoutMs` | unset |
+| `outputSchemaMode` | `'prompt'`; see [structured output](structured-output.md) |
 
 Two prompt-override modes, and they do not compose. `systemPrompt` **replaces** the preamble and decomposition guidance; the roster, output-format, and synthesis sections are still appended afterwards, so a full override cannot break the JSON contract or hide the roster. `instructions` instead appends an `## Additional Instructions` section to the default prompt, and is ignored entirely when `systemPrompt` is set.
 
 Three things are not configurable per coordinator. `egressPolicy` is inherited from the effective orchestrator policy. `outputSchema` is owned by the framework for the decomposition pass. And the fields absent from `CoordinatorConfig` (`maxTokenBudget`, `contextStrategy`, `thinking`, `customTools`, `credentials`, `beforeRun`, `afterRun`) are not forwarded at all; the run-level budget still applies to coordinator usage through the orchestrator's own accounting.
 
-The same base config is reused for synthesis, with one difference: `modelRouting` is matched again with `phase: 'synthesis'` instead of `phase: 'coordinator'`, so the two passes can run on different models. See [model routing](model-routing.md#match-dimensions).
+The same base config is reused for synthesis, with two differences. Its system prompt leaves out the output-format and dependency-guidance sections, so the model does not open the final answer by restating the JSON task array; the preamble or `systemPrompt` override, `instructions`, the roster, and the synthesis guidance stay. And `modelRouting` is matched again with `phase: 'synthesis'` instead of `phase: 'coordinator'`, so the two passes can run on different models. See [model routing](model-routing.md#match-dimensions).
 
-Coordinator usage lands in `TeamRunResult.agentResults` under two keys: `coordinator:decompose` and `coordinator`. Neither counts toward the run's completed-task count.
+Coordinator usage lands in `TeamRunResult.agentResults` under two keys: `coordinator:decompose` holds the decomposition call and `coordinator` holds only the synthesized answer. When synthesis does not run (`planOnly`, a rejected plan, or an exhausted budget), the decomposition call is reported under `coordinator` instead. Neither key counts toward the run's completed-task count.
 
 ## `revealCoordinator`: what workers know about the plan
 

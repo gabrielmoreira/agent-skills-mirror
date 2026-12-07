@@ -1,25 +1,25 @@
 # VPS 路线：开发机（环境一致）
 
-适用：用户已经选择 **VPS 路线**（见 [R-VPS](routes-and-platforms.md)）。VPS 路线是**开发机**：Claude Code 跑在 VPS 上，本机只用 VS Code Remote-SSH 连过去。VPS 当代理中转（自建梯）不属于本路线，那是**本机路线选 IP 出口**时的选项，见[固定出口 IP 的来源](egress-ip-options.md)，不要混为一谈。
+适用：用户已经选择 **VPS 路线**（见 [R-VPS](routes-and-platforms.md)）。VPS 路线是**开发机**：Claude Code（以及 Windows VPS 上的浏览器／桌面客户端）跑在 VPS 上，本机只做连接与显示端（Ubuntu 用 SSH／VS Code Remote-SSH／临时远程桌面，Windows 用 Windows 官方 RDP 远程桌面）。VPS 当代理中转（自建梯）不属于本路线，那是**本机路线选 IP 出口**时的选项，见[固定出口 IP 的来源](egress-ip-options.md)，不要混为一谈。
 
-用户买好服务器并给出 SSH 登录方式后，**Agent 可以部署**（由宿主 Agent 通过 shell／SSH 执行本文的命令和脚本；Skill 没有内置自动部署程序，脚本还没在真实服务器上实测）：装系统包、建用户、配 SSH 密钥登录、装 Xvfb + noVNC + Chrome、tmux、swap、`vps-guard`、BBR 和线路优化等，按[分级授权](authorization-tiers.md)执行（B 档整个计划批准一次，锁死风险项当场确认）。**Agent 操作服务器前，先按服务器配置做[服务器保活](#vps-liveness)**，不能因为爆内存让 Agent 和用户连不上 VPS。买服务器、付款、注册、登录 Claude 和 OAuth 由用户本人完成。详细命令见 [S08：VPS Claude 教程（11 页）](../sources/S08-vps-claude-tutorial.pdf)，回答 VPS 路线问题时必附。
+用户买好服务器并给出访问方式（Ubuntu 为 SSH，Windows 为官方 RDP 或获准的远端入口）后，**Agent 可以部署**（由宿主 Agent 通过 shell／SSH 或目标机会话执行本文的命令和脚本；Skill 没有内置自动部署程序，脚本还没在真实服务器上实测）：Ubuntu 上装系统包、建用户、配 SSH 密钥登录、装 Xvfb + noVNC + Chrome、tmux、swap、`vps-guard`、BBR 和线路优化等；Windows 上核对 4 核 8G 资源、时区、RDP 来源限制与浏览器验收等，均按[分级授权](authorization-tiers.md)执行（B 档整个计划批准一次，锁死风险项当场确认）。**Agent 操作服务器前，先按服务器配置做[服务器保活](#vps-liveness)**，不能因为爆内存让 Agent 和用户连不上 VPS。买服务器、付款、注册、登录 Claude 和 OAuth 由用户本人完成。Ubuntu 详细命令见 [S08：VPS Claude 教程（11 页）](../sources/S08-vps-claude-tutorial.pdf)，回答 VPS 路线问题时必附。
 
 ## 核心：环境一致
 
 VPS 路线的目的是让**注册、登录、养号、订阅、OAuth、日常使用全部发生在同一个环境**：同一个 IP、同一套系统、语言、时区、地区。所以：
 
 - Claude 的注册、登录、订阅和 OAuth 都在 **VPS 上的远程桌面浏览器**里完成，那个浏览器的互联网出口就是 VPS。
-- **不要把本机浏览器和 VPS 混用。**本机只是 SSH、VS Code 和远程桌面的显示端，不在本机浏览器里登录 Claude。
+- **不要把本机浏览器和 VPS 混用。**本机只是 SSH、VS Code 和远程桌面（Ubuntu 的 noVNC，或 Windows 官方 RDP 远程桌面）的显示端，不在本机浏览器里登录 Claude。
 - 好处（S08）：使用环境稳定，不用担心 IP 乱跳，也不用管系统、语言、时区、地区的差异，KYC 跳出的概率低。
 
 ## 服务器怎么选
 
 | 项目 | 建议 |
 | --- | --- |
-| 系统 | **首选 Ubuntu 24.04**（系统完整度高，新手友好，有图形化界面，生态友好） |
-| 架构 | 首选 x86_64（VS Code 兼容性最好） |
-| 规格 | 2C 到 4C；内存 2G 是 VS Code 最低，4G 用着舒服，大型项目 8G 到 16G；公网 IPv4 |
-| 线路 | DMIT（美西 premium）、搬瓦工、AWS、Vultr 等；CN2 GIA 带三网优化的线路（后期走图形化界面更稳定） |
+| 系统 | **推荐 Ubuntu 24.04 或 Windows**。Ubuntu 24.04 完整度高、生态友好、资源占用低；需要原生图形桌面或 Windows 工具链时选 Windows，使用 **Windows 官方 RDP 远程桌面**连接 |
+| 架构 | 首选 x86_64（VS Code、Windows 镜像及常用工具兼容性最好） |
+| 规格 | **Ubuntu**：2C 到 4C，内存 2G 是 VS Code 最低、4G 用着舒服、大型项目 8G 到 16G；**Windows**：推荐 **4 核 8G**（保证系统、官方 RDP 远程桌面、浏览器与开发工具流畅）；均需公网 IPv4 |
+| 线路 | DMIT（美西 premium）、搬瓦工、AWS、Vultr 等；CN2 GIA 带三网优化的线路（后期走图形化界面／RDP 远程桌面更稳定） |
 | 区域 | 选你正常使用、且 Anthropic 支持的地区 |
 
 选型参考[VPS 推荐报告索引](../sources/vps-recommendations/INDEX.md)（业务、性价比、高端家宽三类），回答时点名具体报告并附链接。创建后用 `bash <(curl -sL IP.Check.Place)` 检查 IP（见 [S07 清单](../sources/S07-vps-script-catalog.md)）；如果随机到的 IP 不好，能找客服换就换。好的机房 IP 不用担心，最后都可以套静态 ISP 出口。
@@ -39,8 +39,8 @@ S08 的结论是：像示例里这样的机房 IP 算好的，直接用没问题
 
 ## 出口：两种情况
 
-1. **VPS 自己的 IP 就是出口。**最简单，浏览器、Claude Code 都从 VPS 出去。
-2. **套一层家宽出口。**两台机器分工：A 是优化线路 VPS（连接稳定、跑浏览器和开发），B 是家宽出口 VPS（网站看到的 IP）。**浏览器运行在哪台机器，就在哪台机器上给浏览器配出站代理**（例如在 A 上用 SSH 动态转发建 SOCKS5 入口指向 B，再在 A 的浏览器里设置）；只转发桌面入口不等于改了浏览器的出口。详细做法见 [VPS 线路优化与家宽中转教程（R02）](../sources/R02-vps-line-optimization.md)，家宽 VPS 选型见推荐报告里的“高端家宽”类。
+1. **VPS 自己的 IP 就是出口。**最简单，浏览器、Claude Code 都从 VPS 出去。Windows VPS 直接用自身 IP 出口时，浏览器与 TCP 栈同为 Windows，天然满足[出口与本机环境一致](exit-consistency.md)。
+2. **套一层家宽出口。**两台机器分工：A 是优化线路 VPS（连接稳定、跑浏览器和开发），B 是家宽出口 VPS（网站看到的 IP）。**浏览器运行在哪台机器，就在哪台机器上给浏览器配出站代理**（例如在 A 上用 SSH 动态转发建 SOCKS5 入口指向 B，再在 A 的浏览器里设置）；只转发桌面入口不等于改了浏览器的出口。详细做法见 [VPS 线路优化与家宽中转教程（R02）](../sources/R02-vps-line-optimization.md)，家宽 VPS 选型见推荐报告里的“高端家宽”类。Windows VPS 若再经 Linux 节点或家宽转发，仍存在跨系统 TCP 指纹差异（见 [exit-consistency.md](exit-consistency.md)）。
 
 不管哪种，登录后都要在远程桌面浏览器里确认出口 IP 是预期的那个（WebRTC 不泄漏真实 IP 可用包内的[本地探测页](../assets/webrtc-probe.html)），再由用户在远程桌面浏览器里打开 https://ip.net.coffee/claude/ 做浏览器环境验收，除语言外必须全绿（时区要和出口一致）（[做法](whole-machine-ipv4.md#browser-acceptance)），然后再继续注册和订阅。
 
@@ -50,9 +50,18 @@ S08 的结论是：像示例里这样的机房 IP 算好的，直接用没问题
 
 ## 创建与连接
 
+### Ubuntu 24.04（SSH）
+
 1. **SSH 密钥：**创建服务器时添加自己的 SSH 公钥，或下载服务商生成的密钥；本机私钥不离开本机。
 2. **SSH 安全（S08 的几种方案）：**公网加 SSH key（最简单）；Tailscale 加 SSH key（适合个人用户，注意备用出口）；改掉 22 端口；跳板机（门槛最高，适合商业化）。选哪种由用户决定，改动前先确认有云控制台的独立救援入口。
 3. **日常开发用户：**不用 root，新建 `dev` 用户并加入 sudo，把授权密钥复制过去，再用 `dev` 重新连接；有条件写 `~/.ssh/config`。
+
+### Windows（官方 RDP 远程桌面，推荐 4 核 8G）
+
+1. **官方 RDP 客户端：**使用 **Windows 官方 RDP 远程桌面**连接——Windows 本机用系统自带“远程桌面连接”（`mstsc`），macOS 用微软官方 **Windows App**（原 Microsoft Remote Desktop），不装来历不明或无密码的第三方远程桌面工具。
+2. **强密码与 NLA：**创建后尽快改掉默认弱口令，确认开启 **NLA（网络级别身份验证）**；本机密码不写入仓库或聊天。
+3. **收窄 RDP 来源：**TCP 3389 **不要直接对全公网 `0.0.0.0/0` 放开**（易遭暴力破解），优先在云厂商安全组和 Windows Defender 防火墙入站规则中只放行管理来源 IP（固定公网 IP `/32` 或 Tailscale 网段）。改防火墙或 RDP 端口前，先在云控制台确认独立 VNC／带外救援入口并打快照（属于 C 档确认）。
+4. **时区与基线：**将系统时区设为出口 IP 所在地区并关闭“自动设置时区”（见[浏览器验收第 4 条](whole-machine-ipv4.md#browser-acceptance)），确认 4 核 8G 规格与磁盘空间正常。
 
 <a id="vps-liveness"></a>
 ## 服务器保活：按配置定内存预算，防 OOM 失联（Agent 操作前必做）
@@ -68,11 +77,12 @@ Agent 通过 SSH 操作 VPS 时，第一优先级是保住控制通道。Agent �
 7. **失联恢复预案：**动手前在计划里写好服务商控制台的带外入口（VNC 或串口控制台）和实例重启方法。真失联了就从控制台登录或重启，恢复后用 `journalctl -k -b -1 | grep -iE "out of memory|oom-kill"` 查上次开机被杀的进程，调小预算再继续，不原样重试。
 8. **复验：**`swapon --show`、`systemctl is-active earlyoom`、`free -h` 读回；改完的配置写进回执，回滚是 `swapoff` 并删 fstab 那一行、`systemctl disable --now earlyoom`。
 
-分档：第 1 步只读是 A 档；建 swap、改 sysctl、装 earlyoom 是 B 档，和部署计划一起批准一次。
+分档：第 1 步只读是 A 档；建 swap、改 sysctl、装 earlyoom 是 B 档，和部署计划一起批准一次。上述 swap／earlyoom／cgroup 步骤针对 Ubuntu（Linux）VPS；Windows VPS 推荐 4 核 8G 起步，部署前先确认内存、页面文件与磁盘空间充足，并同样备好云控制台带外 VNC 救援入口。
 
 ## 开发环境与 Claude Code
 
-装 Node、npm、git；习惯终端的可以装 nvim、mosh、tmux。用官方安装方式装 Claude Code（`curl -fsSL https://claude.ai/install.sh | bash`），`claude --version` 验证。本机装 VS Code 和 Remote-SSH 扩展，在 `~/.ssh/config` 里配 Host，之后项目直接放在服务器的 `~/workspace`。
+- **Ubuntu 24.04：**装 Node、npm、git；习惯终端的可以装 nvim、mosh、tmux。用官方安装方式装 Claude Code（`curl -fsSL https://claude.ai/install.sh | bash`），`claude --version` 验证。本机装 VS Code 和 Remote-SSH 扩展，在 `~/.ssh/config` 里配 Host，之后项目直接放在服务器的 `~/workspace`。
+- **Windows（推荐 4 核 8G）：**通过 Windows 官方 RDP 远程桌面连入后，直接在 VPS 桌面按官方方式安装 Git、Node.js、VS Code、Google Chrome 与 Claude Code，项目与终端都在 VPS 内运行。
 
 ## 临时远程浏览器（远程桌面）
 
@@ -82,6 +92,7 @@ Agent 通过 SSH 操作 VPS 时，第一优先级是保住控制通道。Agent �
 - 浏览器用 Google Chrome，独立的用户数据目录。内存不够先建 swap，实在不行再升级配置；正常只有 Claude 单个标签页，约 500MB 上下。
 - **5900 和 6080 绝不直接开放到公网。**x11vnc 只监听本地，从本机用 SSH 本地转发（`ssh -L 6080:127.0.0.1:6080 …`）后，在本机浏览器打开 `http://127.0.0.1:6080/vnc.html`。看到的 Chrome 实际运行在 VPS 上，所以出口是 VPS。不用公网无密码 VNC。
 - **用完就关**：OAuth 完成后停掉 Chrome、noVNC、x11vnc、Xvfb，日常不占约 0.6 到 1.2GB 内存；需要重新登录时再启动。关闭命令精确匹配进程，不用宽泛的结束进程命令。
+- **Windows VPS：**系统自带图形桌面，通过 **Windows 官方 RDP 远程桌面**直接打开 VPS 上的 Google Chrome 完成注册、登录、养号、订阅与 OAuth，无需额外搭建 `Xvfb + noVNC`；同样不和本机浏览器混用，且不向全公网裸露 3389 端口。
 
 ## 注册、养号、订阅、OAuth（与本机路线一致，但全在 VPS 浏览器里）
 
@@ -91,7 +102,8 @@ Agent 通过 SSH 操作 VPS 时，第一优先级是保住控制通道。Agent �
 
 ## 防火墙
 
-- **VPS 自己的 IP 是出口：**用 [vps-guard.sh](../assets/vps-firewall/vps-guard.sh)，参考 VM 的脚本结构：nftables，入站默认丢弃，只放行回环、已建立连接、来自管理来源（`ADMIN_NET`）的 SSH 和 ping、云 DHCP、IPv6 邻居发现；出站不限制。应用后有 **180 秒保险丝**，没有 `confirm` 就自动回滚。
+- **VPS 自己的 IP 是出口（Ubuntu）：**用 [vps-guard.sh](../assets/vps-firewall/vps-guard.sh)，参考 VM 的脚本结构：nftables，入站默认丢弃，只放行回环、已建立连接、来自管理来源（`ADMIN_NET`）的 SSH 和 ping、云 DHCP、IPv6 邻居发现；出站不限制。应用后有 **180 秒保险丝**，没有 `confirm` 就自动回滚。
+- **VPS 自己的 IP 是出口（Windows）：**不使用 Linux 的 `vps-guard.sh`，用**云厂商安全组 + Windows Defender 防火墙**限制入站，只对管理来源（固定公网 IP `/32` 或 Tailscale 网段）放行 RDP（TCP 3389），不向 `0.0.0.0/0` 开放 3389；如需在 Windows VPS 上套一层家宽出口（跑代理 TUN），另按[Windows 本机防火墙指引](local-firewall-prompts.md#windows)配置，把 RDP 管理来源明确列为白名单例外并提前核实云控制台带外救援入口（启用阻断规则属 C 档）。
 - **套家宽、VPS 上也跑 FlClash TUN：**直接用 [VM 的 install-flclash-killswitch.sh](../assets/vm-killswitch/install-flclash-killswitch.sh)，把 `LAN_NET` 设成你的管理来源网段，`NIC` 设成 VPS 的网卡，出站只走 TUN 或节点真实 IP 和端口，fail-closed。
 - 授权档位（见[分级授权](authorization-tiers.md)）：`render` 预演是 A 档；**启用防火墙是 C 档**（入站丢弃，可能锁死 SSH），用户当场确认，并在 180 秒保险丝内在另一个会话 `confirm`。
 - **用 mosh 要加 `MOSH=1`：**mosh 握手走 SSH，会话走 UDP 60000–61000；`vps-guard` 默认不放行这段 UDP，启用后 mosh 能握手但会话建不起来。安装时加 `MOSH=1`（例如 `sudo ADMIN_NET=203.0.113.7/32 MOSH=1 vps-guard.sh install`），只对 `ADMIN_NET` 放行这段 UDP；端口段可用 `MOSH_PORTS=60000-61000` 改，只接受 1024–65535。放行范围只到 `ADMIN_NET`，所以 mosh 漫游到管理来源以外的 IP 会断，管理来源用 Tailscale 网段就不受影响。规则是 install 时写进去的，之后改开关要重新 install 并 confirm。
@@ -112,7 +124,8 @@ VPS 同时当出口节点和反向隧道落点时，按这个顺序初始化 ssh
 
 ## 日常
 
-打开 VS Code → Remote-SSH 到工作区 → 打开 `~/workspace/项目` → 终端里 `tmux new -A -s claude` → `claude`。SSH 断开后任务继续，重连后 `tmux attach -t claude`。只有 Claude 登录失效、订阅管理或重新 OAuth 时才启动远程浏览器。定期看 `free -h`、`df -h`；swap、内存预算和 OOM 守护按[服务器保活](#vps-liveness)。
+- **Ubuntu 24.04：**打开 VS Code → Remote-SSH 到工作区 → 打开 `~/workspace/项目` → 终端里 `tmux new -A -s claude` → `claude`。SSH 断开后任务继续，重连后 `tmux attach -t claude`。只有 Claude 登录失效、订阅管理或重新 OAuth 时才启动远程浏览器。定期看 `free -h`、`df -h`；swap、内存预算和 OOM 守护按[服务器保活](#vps-liveness)。
+- **Windows（4 核 8G）：**本机打开 Windows 官方 RDP 远程桌面（Windows 自带“远程桌面连接”／macOS 微软官方 Windows App）连入 VPS，在 VPS 桌面内继续开发与使用；临时离开时直接断开 RDP 会话（不要点注销），后台任务会继续运行，重连即恢复现场。定期核查内存与磁盘剩余空间。
 
 ## 边界
 

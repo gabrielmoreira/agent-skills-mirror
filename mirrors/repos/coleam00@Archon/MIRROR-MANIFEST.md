@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 47 file(s) materialized.
+Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 45 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 47 fi
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 11 |
-| Files         | 47 |
+| Files         | 45 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -95,27 +95,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 25 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 26 | ✓ | [`examples/workflows/README.md`](examples/workflows/README.md) |
-| 27 | ✓ | [`packages/adapters/src/community/chat/README.md`](packages/adapters/src/community/chat/README.md) |
-| 28 | ✓ | [`packages/adapters/src/community/forge/README.md`](packages/adapters/src/community/forge/README.md) |
-| 29 | ✓ | [`packages/chat-contract/README.md`](packages/chat-contract/README.md) |
-| 30 | ✓ | [`packages/docs-web/public/brand/README.md`](packages/docs-web/public/brand/README.md) |
-| 31 | ✓ | [`packages/docs-web/src/content/docs/guides/skills.md`](packages/docs-web/src/content/docs/guides/skills.md) |
-| 32 | ✓ | [`packages/forge/README.md`](packages/forge/README.md) |
-| 33 | ✓ | [`packages/provider-contract/README.md`](packages/provider-contract/README.md) |
-| 34 | ✓ | [`packages/providers/src/codex/protocol/README.md`](packages/providers/src/codex/protocol/README.md) |
-| 35 | ✓ | [`packages/web/src/experiments/console/builder/README.md`](packages/web/src/experiments/console/builder/README.md) |
-| 36 | ✓ | [`packages/web/src/experiments/console/README.md`](packages/web/src/experiments/console/README.md) |
-| 37 | → | [`.archon/architecture.md`](.archon/architecture.md) |
-| 38 | → | [`.archon/direction.md`](.archon/direction.md) |
-| 39 | → | [`.archon/engineering.md`](.archon/engineering.md) |
-| 40 | → | [`.archon/workflow-language-constitution.md`](.archon/workflow-language-constitution.md) |
-| 41 | → | [`.archon/workflows/sdlc/CONSTITUTION.md`](.archon/workflows/sdlc/CONSTITUTION.md) |
-| 42 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 43 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 44 | → | [`packages/docs-web/src/content/docs/reference/cli.md`](packages/docs-web/src/content/docs/reference/cli.md) |
-| 45 | → | [`packages/docs-web/src/content/docs/reference/database.md`](packages/docs-web/src/content/docs/reference/database.md) |
-| 46 | → | [`packages/docs-web/src/content/docs/reference/workflow-language.md`](packages/docs-web/src/content/docs/reference/workflow-language.md) |
-| 47 | → | [`README.md`](README.md) |
+| 27 | ✓ | [`packages/chat-contract/README.md`](packages/chat-contract/README.md) |
+| 28 | ✓ | [`packages/docs-web/public/brand/README.md`](packages/docs-web/public/brand/README.md) |
+| 29 | ✓ | [`packages/docs-web/src/content/docs/guides/skills.md`](packages/docs-web/src/content/docs/guides/skills.md) |
+| 30 | ✓ | [`packages/forge/README.md`](packages/forge/README.md) |
+| 31 | ✓ | [`packages/provider-contract/README.md`](packages/provider-contract/README.md) |
+| 32 | ✓ | [`packages/providers/src/codex/protocol/README.md`](packages/providers/src/codex/protocol/README.md) |
+| 33 | ✓ | [`packages/web/src/experiments/console/builder/README.md`](packages/web/src/experiments/console/builder/README.md) |
+| 34 | ✓ | [`packages/web/src/experiments/console/README.md`](packages/web/src/experiments/console/README.md) |
+| 35 | → | [`.archon/architecture.md`](.archon/architecture.md) |
+| 36 | → | [`.archon/direction.md`](.archon/direction.md) |
+| 37 | → | [`.archon/engineering.md`](.archon/engineering.md) |
+| 38 | → | [`.archon/workflow-language-constitution.md`](.archon/workflow-language-constitution.md) |
+| 39 | → | [`.archon/workflows/sdlc/CONSTITUTION.md`](.archon/workflows/sdlc/CONSTITUTION.md) |
+| 40 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 41 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 42 | → | [`packages/docs-web/src/content/docs/reference/cli.md`](packages/docs-web/src/content/docs/reference/cli.md) |
+| 43 | → | [`packages/docs-web/src/content/docs/reference/database.md`](packages/docs-web/src/content/docs/reference/database.md) |
+| 44 | → | [`packages/docs-web/src/content/docs/reference/workflow-language.md`](packages/docs-web/src/content/docs/reference/workflow-language.md) |
+| 45 | → | [`README.md`](README.md) |
 
 ---
 

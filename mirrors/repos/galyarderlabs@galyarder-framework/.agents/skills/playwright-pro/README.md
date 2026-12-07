@@ -90,7 +90,7 @@ export TESTRAIL_USER="your@email.com"
 export TESTRAIL_API_KEY="your-api-key"
 ```
 
-Then use `/pw:testrail` to sync test cases and push results.
+The server is not started by Forge: register it in your own MCP config (server source in `integrations/testrail-mcp/`) with the variables above set, then use `/pw:testrail` to sync test cases and push results.
 
 ### BrowserStack (Optional)
 
@@ -99,7 +99,7 @@ export BROWSERSTACK_USERNAME="your-username"
 export BROWSERSTACK_ACCESS_KEY="your-access-key"
 ```
 
-Then use `/pw:browserstack` to run tests across browsers.
+The server is not started by Forge: register it in your own MCP config (server source in `integrations/browserstack-mcp/`) with the variables above set, then use `/pw:browserstack` to run tests across browsers.
 
 ## Works With
 

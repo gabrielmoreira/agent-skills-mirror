@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `deanpeters/Product-Manager-Skills` — 26 default patterns, 0 followed patterns, 577 file(s) materialized.
+Mirror of `deanpeters/Product-Manager-Skills` — 26 default patterns, 0 followed patterns, 585 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `deanpeters/Product-Manager-Skills` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 577 |
+| Files         | 585 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -636,6 +636,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 575 | ✓ | [`skills/vp-cpo-readiness-advisor/SKILL.md`](skills/vp-cpo-readiness-advisor/SKILL.md) |
 | 576 | ✓ | [`skills/workshop-facilitation/examples/inline-input-flow.md`](skills/workshop-facilitation/examples/inline-input-flow.md) |
 | 577 | ✓ | [`skills/workshop-facilitation/SKILL.md`](skills/workshop-facilitation/SKILL.md) |
+| 578 | ✓ | [`testbed/_template/AGENTS.md`](testbed/_template/AGENTS.md) |
+| 579 | ✓ | [`testbed/_template/CLAUDE.md`](testbed/_template/CLAUDE.md) |
+| 580 | ✓ | [`testbed/AGENTS.md`](testbed/AGENTS.md) |
+| 581 | ✓ | [`testbed/CLAUDE.md`](testbed/CLAUDE.md) |
+| 582 | ✓ | [`testbed/harness/AGENTS.md`](testbed/harness/AGENTS.md) |
+| 583 | ✓ | [`testbed/harness/CLAUDE.md`](testbed/harness/CLAUDE.md) |
+| 584 | ✓ | [`testbed/user-story-mapping/AGENTS.md`](testbed/user-story-mapping/AGENTS.md) |
+| 585 | ✓ | [`testbed/user-story-mapping/CLAUDE.md`](testbed/user-story-mapping/CLAUDE.md) |
 
 ---
 

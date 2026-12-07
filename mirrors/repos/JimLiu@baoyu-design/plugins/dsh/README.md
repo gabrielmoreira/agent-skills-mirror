@@ -47,17 +47,39 @@ reads or records it, and DSH runs none of its own tools for it (a page's tools r
 
 ## Install
 
-In DSH's Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI:
+`open-artifacts agents list` shows whether DeepSeek Harness has the plugin and which version (Desktop: **Agent plugins**
+in the sidebar). `open-artifacts agents install dsh` (Desktop: **Install**) runs `dsh plugin --profile <profile> add
+dsh-open-artifacts@<version>`, pinned to the version of that Open Artifacts (DSH fetches it from npm, checks it and rolls
+back a failed add). After Open Artifacts is updated, `agents update dsh` (Desktop: **Update**) adds the newer version the
+same way; `agents uninstall dsh` runs `… plugin --profile <profile> remove dsh-open-artifacts`. The profile is the one
+the package is in; else it depends on which `dsh` runs it:
+
+- The app's own command line, `DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh` on macOS (also a `dsh` on
+  PATH that links to it, as `/usr/local/bin/dsh` does when the app put it there), is used first. It adds to the
+  `desktop` profile, which the app makes the first time it opens, with the pnpm the app carries. The app can stay open:
+  the command line waits for the profile's lock, which the app's own Plugins page takes too. Then, if the app is open,
+  quit it and open it again.
+- Without the app, the `dsh` of npm's `@deepseek-ai/dsh` on PATH (any system) adds to the `web` profile, which it makes
+  the first time. It needs `pnpm` on PATH, and it never changes the `desktop` profile: with the package there, the
+  action stops (`dsh_desktop_profile`); use the app's Plugins. Then, if `dsh web` is running, stop it and start it again.
+
+`open-artifacts agents guide dsh` prints the steps below.
+
+In DSH's Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. With dsh on the command line
+(its web profile), or without it installed (pnpm is needed):
 
 ```bash
 dsh plugin --profile web add dsh-open-artifacts
+npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts
 ```
 
 ## Switching from `dsh-open-artifact`
 
 Up to 0.22 the plugin was `dsh-open-artifact`. It keeps working until you switch, and its Open Artifact page offers it
 one last update, 0.23.0, after which it offers none (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). To
-switch, remove `dsh-open-artifact` in Plugins, then add `dsh-open-artifacts` as above. Keep only one of the two.
+switch, remove `dsh-open-artifact` in Plugins, then add `dsh-open-artifacts` as above, or run `open-artifacts agents
+migrate dsh` (Desktop: **Migrate**): it adds the new one, then removes the old one. Keep only one of
+the two.
 
 A plugin added from a folder of this repository (a `link:` to `plugins/dsh`, as in development) is not updated by DSH
 and has no bridge: once the checkout has the rename, its `cordis.patch.yml` names `dsh-open-artifacts`, and DSH, which

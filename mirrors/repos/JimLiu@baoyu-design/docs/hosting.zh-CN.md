@@ -256,7 +256,8 @@ open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORI
 - **类型在站点上能做什么**：服务器上什么都不运行。保存任何东西之前，包会按 `types install` 的方式检查（一个文件夹、普通文件、
   没有 `..` 和链接、大小限制、字面量声明），而且只收页面能原样提供的类型：没有 `entry`、不是页面类型。它的页面在作品的
   页面主机上、在沙盒框架里运行，Content-Security-Policy 由清单的 `openArtifacts.network` 列表生成（`OA_PAGE_NETWORK` 不会
-  放宽它）。站点上的 agent 会被告知：类型里的文字出自它的发布者。
+  放宽它）。站点不会像对页面作品那样替它打开指向别的网站的链接，访客会看到 “This link can't be opened here.”。站点上的
+  agent 会被告知：类型里的文字出自它的发布者。
 - **管理员需要知道的**：管理员可以为任何人的类型发布新版本，也可以取消发布。还有作品在用的类型取消发布时只会下架（作品照常
   打开）；没有作品再用时才会删除。一个 id 归第一个占用它的 `uid`；内置类型的 id 永远不会被占用。每次发布和取消发布都记入审计
   日志（`type.publish`、`type.unpublish`），改变谁能看到也会记入（`type.visibility`）；插件可以用 `type.publish` 守卫

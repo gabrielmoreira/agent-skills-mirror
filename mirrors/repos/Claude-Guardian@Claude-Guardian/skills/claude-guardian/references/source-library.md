@@ -98,7 +98,7 @@
 
 [打开原始 11 页 PDF](../sources/S08-vps-claude-tutorial.pdf) · [搜索文字层辅助版](../sources/S08-extracted-text.md)
 
-VPS 路线（开发机）的主要依据：购买 VPS → SSH → 开发环境 → VS Code Remote-SSH → 临时远程浏览器 → 订阅 → OAuth → tmux → 日常流程。流程整理在 [vps-guidance.md](vps-guidance.md)，回答 VPS 路线问题时必附本 PDF。第 3、4、5 页有截图，文字版未包含，需阅读 PDF。教程里的命令，Agent 可在用户授权的 SSH 会话里按分级授权执行。
+VPS 路线（Ubuntu 24.04 开发机）的主要依据：购买 VPS → SSH → 开发环境 → VS Code Remote-SSH → 临时远程浏览器 → 订阅 → OAuth → tmux → 日常流程；VPS 路线亦支持 Windows（推荐 4 核 8G，使用 Windows 官方 RDP 远程桌面连接）。完整流程整理在 [vps-guidance.md](vps-guidance.md)，回答 VPS 路线问题时必附本 PDF。第 3、4、5 页有截图，文字版未包含，需阅读 PDF。教程里的命令，Agent 可在用户授权的 SSH 会话里按分级授权执行。
 
 
 ### S10：Windows 本机路线、Killswitch 与自建 VPS 部署经验（完整脱敏版）

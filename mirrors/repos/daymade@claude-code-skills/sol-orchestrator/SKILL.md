@@ -1,10 +1,10 @@
 ---
 name: sol-orchestrator
 description: >-
-  Coordinates parallel local Codex CLI workers from an orchestrator such as
-  Antigravity or Claude Code. Use for delegated implementation, disjoint
-  workspaces, independent Git review, warm Codex resume, or an Antigravity
-  /swarm bridge. Supports stdio MCP and a standalone CLI.
+  Coordinates local Codex CLI workers from WorkBuddy, Claude Code, or Antigravity CLI.
+  Use for parallel implementation, independent Git review, resuming workers with
+  feedback, or the Antigravity /swarm bridge. If asked to install or use this
+  Skill inside Codex itself, explain the host choice and skip setup.
 ---
 
 # Sol Orchestrator
@@ -12,13 +12,30 @@ description: >-
 Keep planning, task assignment, integration, and acceptance in the orchestrator.
 Use local Codex CLI workers for scoped edits, tests, and independent reviews.
 
+## Check the host first
+
+Use the intended installation or execution host. If the user just asks to
+install or run this Skill, the target is the current host.
+
+- **Codex.** Tell the user this Skill adds little inside Codex because Codex can
+  already do the work directly. Its purpose is to let WorkBuddy, Claude Code, or
+  Antigravity CLI delegate to Codex CLI workers. Point the user to this Skill in
+  one of those apps and stop before installing files, registering MCP, or
+  launching a worker.
+- **WorkBuddy, Claude Code, or Antigravity CLI.** Continue with the setup for the
+  target host. Codex CLI is the worker on the same machine.
+
 ## Quick Setup
 
 Install Git, Python 3.10 or later, and [Codex CLI](https://developers.openai.com/codex/cli)
-on macOS or Linux. Run `codex login` and choose ChatGPT login. Use `CODEX_BIN` to
-select a particular executable and `CODEX_HOME` to select an existing Codex
-configuration. Worker subprocesses remove `OPENAI_API_KEY` and `CODEX_API_KEY`
-from their environment and keep the configured login.
+on macOS or Linux. Use `CODEX_BIN` to select an executable and `CODEX_HOME` to
+select an existing Codex configuration. Check `codex login status` with that same
+executable and configuration, and reuse the configured ChatGPT login. If there
+is no configured login, run `codex login` through that same executable and
+`CODEX_HOME`, and choose ChatGPT login. For a rejected existing login, use
+[the recovery steps](#recover-a-failed-turn).
+Worker subprocesses remove `OPENAI_API_KEY` and `CODEX_API_KEY` from their
+environment and keep the configured login.
 
 **Claude Code marketplace.** Run these inside Claude Code, then reload plugins.
 
@@ -27,13 +44,16 @@ from their environment and keep the configured login.
 /plugin install sol-orchestrator@daymade-skills
 ```
 
-**Antigravity CLI or standalone.** Copy the full
+**WorkBuddy and Antigravity CLI.** Get the full
 [`sol-orchestrator/` directory](https://github.com/daymade/claude-code-skills/tree/main/sol-orchestrator)
-from a checkout of the public marketplace. Use `~/.gemini/antigravity-cli/skills/`
-for Antigravity CLI user-wide discovery, or `.agents/skills/` in the target
-workspace. A copy at `~/.agents/skills/sol-orchestrator` also works as a standalone
-CLI/MCP installation and can be used by hosts that discover that directory.
-Keep the `scripts/` and `references/` subdirectories with `SKILL.md`.
+from the public marketplace checkout. Keep `scripts/` and `references/` with
+`SKILL.md`.
+
+- In the **WorkBuddy desktop app**, open a local workspace and use **Skills →
+  Add Skill → Upload Skill** to import the local bundle. Keep a copy at a stable
+  local path for MCP registration. [WorkBuddy Skill installation](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+- For **Antigravity CLI**, copy the directory to `~/.gemini/antigravity-cli/skills/`
+  for user-wide discovery or `.agents/skills/` in the target workspace.
 [Antigravity discovery paths](https://antigravity.google/docs/customization-discovery?tab=cli)
 
 Set `SOL_SKILL_DIR` to the absolute directory containing the **active** `SKILL.md`.
@@ -47,8 +67,9 @@ python3 "$SOL_SKILL_DIR/scripts/sol_ctl.py" quota-policy show
 ```
 
 Look for `login_present: true`, `auth_mode: "chatgpt"`, and an empty `errors` list.
-Health reads local login status without running a model turn. A null `default_model`
-means that Sol leaves model selection to Codex.
+Health reads local login status. Use the first worker below to confirm that the
+selected login can complete a model turn. A null `default_model` means that Sol
+leaves model selection to Codex.
 
 **Optional MCP registration.** Register the stdio server in the host you use.
 Resolve the interpreter and Skill to absolute paths first. Restart or reload
@@ -62,14 +83,43 @@ agy mcp add --type stdio sol-orchestrator \
   "$SOL_PYTHON" "$SOL_SKILL_DIR/scripts/mcp_server.py"
 ```
 
-Call `sol_health` in the host to confirm the connection. For Antigravity CLI
-workspace-only registration, add an entry with `command` and `args` under
-`mcpServers` in `.agents/mcp_config.json`. [Antigravity MCP configuration](https://antigravity.google/docs/mcp/)
+For WorkBuddy, add this entry under `mcpServers` in the local workspace's
+`.workbuddy/mcp.json`. Replace both example paths with absolute paths on that
+machine, using the stable bundle copy for the server.
+
+```json
+{
+  "mcpServers": {
+    "sol-orchestrator": {
+      "command": "/absolute/path/to/python3",
+      "args": ["/absolute/path/to/sol-orchestrator/scripts/mcp_server.py"]
+    }
+  }
+}
+```
+
+[WorkBuddy MCP configuration](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide)
+
+For Antigravity CLI workspace-only registration, add the same entry under
+`mcpServers` in `.agents/mcp_config.json`.
+[Antigravity MCP configuration](https://antigravity.google/docs/mcp/)
+
+Call `sol_health` in the host to confirm the connection.
 
 ### First worker
 
-From a repository you may read, use the configured Codex model to run a small
-read-only task. This consumes one Codex model turn.
+Open a clean Git checkout you may read in WorkBuddy, Claude Code, or Antigravity
+CLI. Ask that host to run its first worker:
+
+```text
+Use Sol Orchestrator to have one read-only Codex worker summarize this repository's
+top-level README in two bullets. Wait for the worker, return its result, and
+verify that it changed no files.
+```
+
+With MCP, call `sol_spawn`, `sol_wait`, then `sol_diff`. If using the host's
+terminal instead, run the equivalent commands below. This consumes one Codex
+model turn.
 
 ```bash
 python3 "$SOL_SKILL_DIR/scripts/sol_ctl.py" spawn \
@@ -157,7 +207,7 @@ Read `error_class` and `latest_turn.stderr_file` in `sol_status` before retrying
 
 | Signal | Action |
 |---|---|
-| `auth_error` | Check `codex login status` and restore ChatGPT login with `codex login`. |
+| `auth_error` | Resolve the executable, `CODEX_HOME`, and credential store the worker actually used. Select its intended existing ChatGPT login and retry one read-only worker. If that login is unavailable, follow [Codex OAuth recovery](https://github.com/daymade/claude-code-skills/blob/main/daymade-codex/local-codex/references/oauth-guide.md#remote-account-switch-and-expired-login-recovery). |
 | `quota_limit` | Preserve the session and use [Quota Priority](references/quota-policy.md#quota-recovery). |
 | `sandbox_error` | Inspect Seatbelt startup errors and the required sandbox privileges before relaunching. |
 | `network_error` | Check local DNS, proxy, TLS, and service status before retrying. |
@@ -173,11 +223,10 @@ past the recent 50-run cap. Cross-check live OS processes for unrecorded workers
 
 ## Commands and resources
 
-The [stdio server](scripts/mcp_server.py) exposes `sol_health`, `sol_quota_policy`,
-`sol_spawn`, `sol_wait`, `sol_status`, `sol_diff`, `sol_resume`, `sol_cancel`,
-and `sol_list_runs`. The [CLI](scripts/sol_ctl.py) exposes the same operations
-(`runs` lists runs), plus `review-manifest`, `summary`, and `prune`. Run any
-subcommand with `--help` for its flags. Use `summary --markdown` for a scorecard.
+Discover the [stdio server](scripts/mcp_server.py) tools in the connected MCP
+client. For the [CLI](scripts/sol_ctl.py), run `sol_ctl.py --help` to list
+subcommands and pass `--help` to a subcommand for its flags. Use
+`summary --markdown` for a scorecard.
 Use `prune --older-than 14` to preview pruning terminal runs and orphan run
 directories with no `run.json`. It skips active runs and symlinks. Pass
 `--apply` to remove eligible runs after reviewing the dry run.

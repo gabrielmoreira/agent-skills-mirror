@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `NVIDIA/NemoClaw` — 26 default patterns, 10 followed patterns, 310 file(s) materialized.
+Mirror of `NVIDIA/NemoClaw` — 26 default patterns, 10 followed patterns, 309 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `NVIDIA/NemoClaw` — 26 default patterns, 10 followed patterns, 310 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 10 |
-| Files         | 310 |
+| Files         | 309 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -365,19 +365,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 295 | ✓ | [`skills/nemoclaw-user-guide/SKILL.md`](skills/nemoclaw-user-guide/SKILL.md) |
 | 296 | ✓ | [`skills/README.md`](skills/README.md) |
 | 297 | ✓ | [`src/lib/messaging/AGENTS.md`](src/lib/messaging/AGENTS.md) |
-| 298 | ✓ | [`test/e2e/docs/jetson-dispatch.md`](test/e2e/docs/jetson-dispatch.md) |
-| 299 | ✓ | [`test/e2e/docs/RETIREMENT.md`](test/e2e/docs/RETIREMENT.md) |
-| 300 | ✓ | [`test/e2e/fixtures/hermes-skill-runtime/SKILL.md`](test/e2e/fixtures/hermes-skill-runtime/SKILL.md) |
-| 301 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 302 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 303 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 304 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
-| 305 | → | [`scripts/vendor/openshell-sdk/README.md`](scripts/vendor/openshell-sdk/README.md) |
-| 306 | → | [`SECURITY.md`](SECURITY.md) |
-| 307 | → | [`test/e2e/docs/README.md`](test/e2e/docs/README.md) |
-| 308 | → | [`test/e2e/README.md`](test/e2e/README.md) |
-| 309 | → | [`test/README.md`](test/README.md) |
-| 310 | → | [`WRITING.md`](WRITING.md) |
+| 298 | ✓ | [`test/e2e/docs/RETIREMENT.md`](test/e2e/docs/RETIREMENT.md) |
+| 299 | ✓ | [`test/e2e/fixtures/hermes-skill-runtime/SKILL.md`](test/e2e/fixtures/hermes-skill-runtime/SKILL.md) |
+| 300 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 301 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 302 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 303 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| 304 | → | [`scripts/vendor/openshell-sdk/README.md`](scripts/vendor/openshell-sdk/README.md) |
+| 305 | → | [`SECURITY.md`](SECURITY.md) |
+| 306 | → | [`test/e2e/docs/README.md`](test/e2e/docs/README.md) |
+| 307 | → | [`test/e2e/README.md`](test/e2e/README.md) |
+| 308 | → | [`test/README.md`](test/README.md) |
+| 309 | → | [`WRITING.md`](WRITING.md) |
 
 ---
 

@@ -24,7 +24,7 @@ Ask whether to start building now. On yes, start a new session with the harness'
 
 The prompt names the plan or the issues, `DESIGN.md`, and the first slice, and says:
 
-- follow the implement-issue skill for the issues, or the implement skill for the plan's slices, one slice at a time in order, keeping the app working after each;
+- build the issues with chef (`/chef implement #<n>`, or every issue at once), or follow the implement skill for the plan's slices, one slice at a time in order, keeping the app working after each;
 - write the module README from the plan's outline in the first slice, and add each component to its catalog as it lands;
 - ask before adding any dependency, or before changing a spec file beyond what the plan approved.
 

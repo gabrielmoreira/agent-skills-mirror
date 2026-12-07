@@ -41,7 +41,7 @@
 
 ## 用户快速上手
 
-1. **为你的 Agent 应用安装插件**（需要 **Node.js 22.18+**）：从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-plugins.zip`，按 [README.zh-CN.md](../README.zh-CN.md#1-作为-agent-应用的插件推荐) 中的安装表配置（DeepSeek Harness 直接从 npm 安装 `dsh-open-artifacts`）。
+1. **为你的 Agent 应用安装插件**（需要 **Node.js 22.18+**）：按 [README.zh-CN.md](../README.zh-CN.md#1-作为-agent-应用的插件推荐) 中的安装表配置：每个应用从自己的预构建仓库或 npm 包安装；[GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 上的 `open-artifacts-plugins.zip` 是同一批插件，给克隆不了 GitHub 仓库的电脑用。
 2. **在对话中使用 `/open-artifacts <type> <要做什么>`**：
    ```text
    /open-artifacts slides 为这个仓库做一个 6 页推介 PPT

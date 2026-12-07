@@ -8,6 +8,8 @@
 
 ## 安装
 
+`open-artifacts agents list` 会显示 Pi 里有没有这个插件、是哪个版本（Desktop：侧边栏的 **Agent 插件**）。`open-artifacts agents install pi`（Desktop：**安装**）运行 `pi install npm:pi-open-artifacts@<版本>`，版本固定为这个 Open Artifacts 的版本（Pi 自己从 npm 下载）；Open Artifacts 更新后，`agents update pi`（Desktop：**升级**）用新版本再运行一次；`agents uninstall pi` 运行 `pi remove npm:pi-open-artifacts`。之后在 Pi 里运行 `/reload` 或开一个新会话。`open-artifacts agents guide pi` 会打印同样的步骤。
+
 需要 Pi（已用 1.6.1 测试）和 Pi 要求的 Node.js 22.19 及以上。
 
 ```bash
@@ -20,11 +22,11 @@ pi install npm:pi-open-artifacts
 pi install ./plugins/pi
 ```
 
-只想试一次、不安装，用 `pi -e ./plugins/pi`。升级用 `pi update --extensions`。
+只想试一次、不安装，用 `pi -e ./plugins/pi`。升级用 `pi update --extensions`；`agents install` 装的、固定了版本的包，改用 `open-artifacts agents update pi` 升级。
 
 ## 从 `pi-open-artifact` 换过来
 
-0.22 及以前这个包叫 `pi-open-artifact`，命令是 `/open-artifact`。换之前它照常能用，`pi update --extensions` 还会给它最后一次更新，0.23.0（见[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)）。换装后开一个新的 Pi 会话：
+0.22 及以前这个包叫 `pi-open-artifact`，命令是 `/open-artifact`。换之前它照常能用，`pi update --extensions` 还会给它最后一次更新，0.23.0（见[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)）。`open-artifacts agents migrate pi`（Desktop：**迁移**）会先装上新的，再删掉旧的。手动换装，之后开一个新的 Pi 会话：
 
 ```bash
 pi remove npm:pi-open-artifact

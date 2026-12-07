@@ -19,6 +19,8 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
 
 `scripts/build.mjs` keeps existing editor outputs in place while rebuilding each editor (cleaning only unknown folders under `dist/server/editors/`) and verifies every server-backed type in `dist/server/` at the end of a full build. `scripts/vendor-types.mjs`, `scripts/build-skill.mjs`, `scripts/build-plugins.mjs`, `scripts/build-npm.mjs`, `scripts/build-sea.mjs`, `plugins/dsh/scripts/build.mjs`, and `apps/desktop/scripts/build-runtime.ts` all fail fast if any built-in editor (`editors/<type>/index.html`) or required runtime file is missing, so partial or concurrent builds cannot produce broken skills, plugins, npm packages, or desktop runtimes.
 
+`scripts/plugin-wrappers.mjs` is shared by `build-skill.mjs` and `build-plugins.mjs`. `build-plugins.mjs` writes `dist/plugins/<name>/` (a plugin's own files, bundled where needed, plus the skill); `build-skill.mjs` also writes the same plugin files without the skill to `skills/open-artifacts/vendor/agent-plugins/<name>/`, with the marketplace files in `vendor/agent-plugins/marketplace/`. The `open-artifacts agents` command installs from that folder, so the skill, the npm package `@openartifactsai/cli`, Desktop's runtime (`apps/desktop/scripts/build-runtime.ts`) and every plugin's copy of the skill carry it, and `scripts/vendor-types.mjs` checks it is there. A unit test (`packages/daemon/test/agent-apps-files.test.ts`) asserts a plugin the engine assembles from the skill is identical to `dist/plugins/<name>/`; it skips itself until `npm run build`, `node scripts/build-skill.mjs` and `node scripts/build-plugins.mjs` have run. After changing a plugin's files, run both skill and plugin builds.
+
 ### Partial builds
 
 - `node scripts/build.mjs --only <part>` where `<part>` is one of:
@@ -44,6 +46,7 @@ npm run e2e -- --only slides,docs     # Run selected E2E suites
 npm run e2e -- --no-browser           # Skip Chrome DevTools checks (E2E_BROWSER=0)
 npm run e2e -- --keep                 # Keep temp artifact directories and print their paths
 npm run e2e -- --concurrency 4        # Suites at once (default: half the cores, 2 to 8; longest suites start first)
+npm run e2e -- --only agents          # `open-artifacts agents`: fake claude/codex/copilot/grok/hermes/pi/omp/devin on PATH and fake Orca and DeepSeek Harness apps, throwaway HOME, no real app (needs the built skill)
 npm run e2e -- --only harness-compat  # Agent-app hosts built from examples/harness-node against a real daemon
 npm run e2e -- --only type-packages   # Two daemons in two temporary homes: pack on one, install and open on the other, import back
 npm run e2e -- --only legacy-runtime  # The harness-kit and daemon of v0.22.0 (from git) update onto the bridge package and start it
@@ -118,6 +121,16 @@ The unit tests pass on Windows, and a new test has to as well. What usually brea
   the rest of the test running and leave out only that assertion (`if (process.platform !== 'win32') …`), or skip the
   one test with its reason (`{ skip: process.platform === 'win32' ? 'why' : false }`).
 - **Programs on the PATH.** A bare name finds only an `.exe`; npm's commands are `.cmd` files.
+- **Processes.** Windows shows no other process's environment, gives an orphan no new parent, ends a process without
+  its children, and gives an ended process its exit code before it lets go of its files and its port. The desktop
+  suite (`apps/desktop/test/lib/env.ts`) lists processes with PowerShell (`Win32_Process`), finds a test's daemon by
+  the pid in its `daemon.json` and the processes under it, stops it with `taskkill /T /F`, and waits until it is gone
+  from the list; the kit's `stopDaemon` waits for the daemon's port there. Windows reuses pids, so a process counts as
+  another's child only when it started after it (an old browser or `winlogon.exe` may name a pid a test's daemon has
+  now).
+- **The screen (desktop suite).** The app's window is 1280x820. On a smaller screen Windows makes it smaller, and a
+  narrow editor hides parts the tests look at (the Slides rail under 1024 px); the Desktop release's Windows job sets
+  the runner's screen to 1920x1080 (`Set-DisplayResolution`). The desktop suite is not part of Check (Windows).
 - **The room in Node.** The room's SQLite file system uses POSIX paths, as in workerd. The product room host suite
   loads hosted code with POSIX path handling on every platform. The standalone room suite is skipped on Windows.
 
@@ -134,7 +147,9 @@ daemon and copy the runtime before restarting, so same-version source changes ta
 take-over prompt copied from this run does not reach them (the agent is told so); use `--shared-home` to try that. `--shared-home` runs on the default home and the
 daemon the person's agents use instead (`profile.sharedHome`): no runtime handed to the kit (that daemon is never
 replaced, and the checkout's runtime is never registered there), no `stopDaemon`, no `runtime.pin`, runtime
-updates left on, and runtime changes after the first build rebuild Desktop only (`sharedRuntimeChange`). A per-profile launcher lock prevents two watchers
+updates left on, and runtime changes after the first build rebuild Desktop only (`sharedRuntimeChange`), except a change under
+`packages/daemon/` (`desktopRunsChange`), which rebuilds the runtime Desktop carries, since Desktop runs its command
+line itself (Agent plugins, `runtime status`). A per-profile launcher lock prevents two watchers
 from restarting each other's daemon. Build errors retry on the next edit; restarts respect the unsaved-work guard.
 Quit or Ctrl+C cleans up Vite, build processes and the development daemon. Dependency/config/launcher changes need a
 new launch; Rust changes need the WASM build. Build subprocesses set `NODE_ENV=production` independently of Vite's
@@ -204,14 +219,20 @@ CommonJS sandbox preloads and browser JavaScript into `out/`. See the bilingual
 `apps/desktop/DEVELOPMENT.md` / `DEVELOPMENT.zh-CN.md` for the shared bridge and IPC contracts.
 
 Desktop `package.json` and its lockfile now share the runtime version. The separate `desktop-v<version>` tag triggers
-`.github/workflows/desktop-macos.yml` on native arm64 `macos-15`, with a `macos-release` Environment restricted to
-`main` and desktop tags. Manual modes are `validate` (default, private-key signing probe and Apple access), `package`
-(signed/notarized candidate only), and `publish` (existing tag required, checked against package/lock/runtime and
+`.github/workflows/desktop-release.yml`: a macOS job on native arm64 `macos-15`, with a `macos-release` Environment
+restricted to `main` and desktop tags, and a Windows job on `windows-latest` that needs no secrets. Manual modes are
+`validate` (default, private-key signing probe and Apple access), `package` (signed/notarized macOS candidate and the
+Windows candidate only), and `publish` (existing tag required, checked against package/lock/runtime and
 `origin/main`). Only the credential step receives Apple secrets; it uses an ephemeral keychain cleaned with `always()`.
-The build runs desktop `check` and signed `test:packaged`; the publisher receives only the six public files
-(ZIP, DMG, two checksums, release report, update feed), validates the feed against the signed ZIP,
-verifies hashes before and after upload and anonymous public download, refuses changed existing assets, and leaves
-GitHub Latest and npm releases alone. Retry only the failed publisher to reuse its original candidate. Details and
+Each build runs desktop `check` and `test:packaged` on its own system; the Windows job first sets the runner's screen
+to 1920x1080, since the app's 1280x820 window does not fit its 1024x768 one. The Windows job runs `package:release`
+there (`scripts/windows-distribution.ts`): the packaged x64 folder as a portable ZIP (Windows' own `tar.exe`) and a
+Squirrel.Windows installer (`electron-winstaller`), unsigned, with checksums and `release-win32-x64.json`. The
+publisher receives only the public files (macOS: ZIP, DMG, two checksums, release report, update feed; Windows:
+installer, ZIP, two checksums, report), validates the feed against the signed ZIP and the Windows report against the
+tag's commit, verifies hashes before and after upload and anonymous public download, refuses changed existing assets,
+and leaves GitHub Latest and npm releases alone. Both candidates are in the draft before it is made public, since a
+published release takes no new asset. Retry only the failed publisher to reuse its original candidates. Details and
 secret names: `apps/desktop/RELEASING.md` / `RELEASING.zh-CN.md`.
 
 `test/app-update.test.ts` covers release filtering/pagination, metadata validation, automatic-check timing and
@@ -251,7 +272,7 @@ The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which 
    `[x.y.z]: https://github.com/openartifactsai/open-artifacts/compare/v<prev>...vx.y.z`
    From 0.14.0, when a file in `INTEGRATOR_PATHS` (`scripts/changelog.mjs`: `packages/protocol/src/{harness,wake,shell}.ts`, `packages/harness-kit/src/`, `packages/daemon/harnesses/`, `packages/daemon/src/stdio-bridge.ts`) changed since the previous tag, the entry also needs `### Integrators` saying what changed for apps built on the Harness API or the kit (or that nothing they use did).
 4. **Verify changelog**: `node scripts/changelog.mjs --check x.y.z` (it fails a release that needs `### Integrators` and lacks it, naming the files; in a shallow clone it skips that rule with a warning). The Publish to npm workflow checks out with `fetch-depth: 0`, so there the rule is always checked.
-5. **Commit, tag, and push**: tag `vx.y.z` and push the tag. `.github/workflows/publish-npm.yml` validates the changelog entry, publishes new versions to npm via trusted publishing, attaches `open-artifacts-plugins.zip` to the GitHub Release, uses the changelog entry as release notes, and—when the `ANTIGRAVITY_DEPLOY_KEY` (or `ANTIGRAVITY_REPO_TOKEN`) secret is configured—syncs `dist/plugins/antigravity/` to `openartifactsai/open-artifacts-agy` via `scripts/publish-antigravity-repo.mjs` (for `agy plugin install https://github.com/openartifactsai/open-artifacts-agy`), and—when the `GROK_PLUGIN_DEPLOY_KEY` (or `GROK_PLUGIN_REPO_TOKEN`) secret is configured—syncs `dist/plugins/grok/` to `openartifactsai/open-artifacts-grok` via `scripts/publish-grok-repo.mjs` (for `grok plugin install openartifactsai/open-artifacts-grok --trust`; that repository is what the Grok plugin marketplace lists), and—when the `ORCA_PLUGIN_DEPLOY_KEY` (or `ORCA_PLUGIN_REPO_TOKEN`) secret is configured—commits `dist/plugins/orca/` to `openartifactsai/open-artifacts-orca` and tags it `vx.y.z` via `scripts/publish-orca-repo.mjs` (Orca installs the newest `vX.Y.Z` tag there, for `orca plugin install openartifactsai/open-artifacts-orca`; the script refuses a tag whose version is not `plugins/orca/orca-plugin.json`'s), and—when the `SKILLS_DEPLOY_KEY` (or `SKILLS_REPO_TOKEN`) secret is configured—commits the built `skills/open-artifacts/` to `openartifactsai/open-artifacts-skills` (at `skills/open-artifacts/`, not the root: the Skills CLI's snapshot install keeps only `SKILL.md` of a root skill; `skills/README.md` becomes the repository's README) and tags it `vx.y.z` via `scripts/publish-skills-repo.mjs` (for `npx skills add openartifactsai/open-artifacts-skills`; the script refuses a tag whose version is not the skill's `vendor/runtime.json`).
+5. **Commit, tag, and push**: tag `vx.y.z` and push the tag. `.github/workflows/publish-npm.yml` validates the changelog entry, publishes new versions to npm via trusted publishing, attaches `open-artifacts-plugins.zip` to the GitHub Release, uses the changelog entry as release notes, and commits each agent plugin's build (`dist/plugins/<name>/`) to that plugin's own repository and tags it `vx.y.z` via `node scripts/publish-plugin-repo.mjs --all --skip-unauthenticated` (the table `PLUGIN_REPOS` in that script: `antigravity` → `openartifactsai/open-artifacts-agy`, `grok` → `-grok`, which is what the Grok plugin marketplace lists, `claude-code` → `-claude-code`, `codex` → `-codex`, `copilot` → `-copilot`, `cursor` → `-cursor`, `devin` → `-devin`, `zcode` → `-zcode`, `hermes` → `-hermes`; a repository is synced when its `<APP>_DEPLOY_KEY` or `<APP>_REPO_TOKEN` secret, or the shared `PLUGIN_REPOS_TOKEN`, is configured, and skipped with a notice otherwise; `<APP>` is `ANTIGRAVITY`, `GROK_PLUGIN`, `CLAUDE_CODE_PLUGIN`, `CODEX_PLUGIN`, `COPILOT_PLUGIN`, `CURSOR_PLUGIN`, `DEVIN_PLUGIN`, `ZCODE_PLUGIN`, `HERMES_PLUGIN`; one repository that fails does not stop the others, and the step fails at the end; the script refuses a tag whose version is not the plugin's `skills/open-artifacts/vendor/runtime.json` and JSON manifest; for Claude Code, Codex and the Copilot CLI it also writes the app's marketplace catalog at the root with the plugin's source set to `./`), and—when the `ORCA_PLUGIN_DEPLOY_KEY` (or `ORCA_PLUGIN_REPO_TOKEN`) secret is configured—commits `dist/plugins/orca/` to `openartifactsai/open-artifacts-orca` and tags it `vx.y.z` via `scripts/publish-orca-repo.mjs` (Orca installs the newest `vX.Y.Z` tag there, for `orca plugin install openartifactsai/open-artifacts-orca`; the script refuses a tag whose version is not `plugins/orca/orca-plugin.json`'s), and—when the `SKILLS_DEPLOY_KEY` (or `SKILLS_REPO_TOKEN`) secret is configured—commits the built `skills/open-artifacts/` to `openartifactsai/open-artifacts-skills` (at `skills/open-artifacts/`, not the root: the Skills CLI's snapshot install keeps only `SKILL.md` of a root skill; `skills/README.md` becomes the repository's README) and tags it `vx.y.z` via `scripts/publish-skills-repo.mjs` (for `npx skills add openartifactsai/open-artifacts-skills`; the script refuses a tag whose version is not the skill's `vendor/runtime.json`).
 6. **The website is not part of the release**: it is maintained outside this repository and is deployed separately after a release, so the release is done when the Publish to npm workflow has passed.
 7. **0.23.0 only, the old names**: once the workflow has published the 0.23.0 packages under the new names (each new name claimed first with `--claim`, below), run from a computer, signed in to npm as a maintainer of the old packages: `node scripts/build-npm.mjs --legacy`, `node scripts/publish-npm.mjs --legacy --dry-run`, then `node scripts/publish-npm.mjs --legacy`, then `node scripts/publish-npm.mjs --deprecate-legacy --dry-run` and `node scripts/publish-npm.mjs --deprecate-legacy`. The workflow does neither: npm trusts it for the new names only (the old ones trusted the old repository's workflow), and `npm deprecate` needs a signed-in maintainer. `--legacy` refuses a version other than 0.23.0 and a bridge whose new dependencies npm does not have yet (the dry run lists both). `--deprecate-legacy` marks every old name, the `@open-artifact/*` libraries included, deprecated with a message naming its new package; `@open-artifact/cli` only below 0.23.0, because a 0.22 daemon never installs a deprecated version as an update and the bridge is how it reaches the new name. Later releases publish the new names only.
 
@@ -262,7 +283,6 @@ Local/first-time helpers:
 - `node scripts/build-npm.mjs --legacy [--out <dir>]` — stage the bridge packages under the old names in `dist/npm-legacy/` (step 7).
 - `node scripts/publish-npm.mjs --legacy [--dry-run]` — publish the staged bridge packages from this computer (step 7; refused on CI).
 - `node scripts/publish-npm.mjs --deprecate-legacy [--dry-run]` — deprecate the old names, each pointing at its new package (step 7; `--dry-run` prints the `npm deprecate` calls).
-- `node scripts/publish-antigravity-repo.mjs [--build] [--dry-run]` — sync `dist/plugins/antigravity/` to `openartifactsai/open-artifacts-agy` and push the `v<version>` tag locally.
-- `node scripts/publish-grok-repo.mjs [--build] [--dry-run]` — sync `dist/plugins/grok/` to `openartifactsai/open-artifacts-grok` and push the `v<version>` tag from this computer (`--dry-run` lists the changes and pushes nothing).
+- `node scripts/publish-plugin-repo.mjs <name> [--build] [--dry-run]` — commit `dist/plugins/<name>/` to that plugin's own repository (`claude-code`, `codex`, `copilot`, `cursor`, `devin`, `zcode`, `hermes`, `antigravity`, `grok`) and push the `v<version>` tag from this computer (`--dry-run` says how many paths would change and pushes nothing); `--all` does every one. A new plugin repository is a row in the script's `PLUGIN_REPOS`, an empty public repository, a write-enabled deploy key on it, and that key as the `<APP>_DEPLOY_KEY` secret here (plus the two `env` lines in `publish-npm.yml`). Tested by `scripts/publish-plugin-repo.test.mjs` against local bare repositories.
 - `node scripts/publish-orca-repo.mjs [--build] [--dry-run]` — commit `dist/plugins/orca/` to `openartifactsai/open-artifacts-orca` and push the `v<version>` tag from this computer (`--dry-run` lists the changes and pushes nothing).
 - `node scripts/publish-skills-repo.mjs [--build] [--dry-run]` — commit the built `skills/open-artifacts/` to `openartifactsai/open-artifacts-skills` and push the `v<version>` tag from this computer (`--dry-run` lists the changes and pushes nothing).

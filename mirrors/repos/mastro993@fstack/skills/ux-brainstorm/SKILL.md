@@ -1,7 +1,7 @@
 ---
 name: ux-brainstorm
 description: Use when the user wants to brainstorm, explore, mock up, or prototype a UI or UX before building it, such as a new screen, flow, or component, a redesign, or "what should this look like?".
-compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, create-issues, implement, and implement-issue skills from the same plugin.
+compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, create-issues, and implement skills from the same plugin, and to chef for issues.
 ---
 
 # UX brainstorm
@@ -97,4 +97,4 @@ Use the project's own format when it has one: decision records that keep the alt
 
 When the handoff has issues, follow the create-issues skill to open them. The contract is the decision records, the glossary, and the approved variants; the slices are a proposed split; each issue that builds an area carries that area's screenshot. A handoff that lives only in `OUT` has nothing to land or link.
 
-Done when an engineer could build from the handoff alone: each decision is implemented by exactly one issue or spec section (decision records and the glossary may cite it), and every element and string appears in the component map and copy. Reply with the paths or links and a three-line summary, then ask whether to implement it now. On yes, follow the implement skill to build from the component map, or the implement-issue skill when the handoff filed issues. Ask first before creating any new component or icon, when a match is unclear, and, with no codebase, about the stack and where the project lives.
+Done when an engineer could build from the handoff alone: each decision is implemented by exactly one issue or spec section (decision records and the glossary may cite it), and every element and string appears in the component map and copy. Reply with the paths or links and a three-line summary, then ask whether to implement it now. On yes, follow the implement skill to build from the component map; when the handoff filed issues, tell the user to build them with chef (`/chef implement #<n>`, or every issue at once). Ask first before creating any new component or icon, when a match is unclear, and, with no codebase, about the stack and where the project lives.

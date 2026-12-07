@@ -513,6 +513,10 @@ def scan_transcript(path, proc_start, tail_bytes=None):
                             extend_until = max(extend_until or 0, (ts or time.time())
                                                + min(float(m.group(2)), CFG["MAX_EXTEND_H"]) * 3600)
                             stop_seen = False
+            if r.get("isApiErrorMessage"):
+                # the newest dispatch was answered, with an error (usage limit, overload): nothing is in flight
+                last_ref = last_dispatch_id
+                continue
             u = msg.get("usage")
             if not u or msg.get("model") in (None, "<synthetic>"):
                 continue
@@ -573,6 +577,9 @@ def turn_ended(path, tail_bytes=2_000_000):
                 last = "open"
                 continue
             msg = r.get("message") or {}
+            if r.get("isApiErrorMessage"):
+                last = "ended"   # the turn stopped on an API error (usage limit, overload...): Claude is at its prompt
+                continue
             if msg.get("model") == "<synthetic>":
                 continue
             last = "ended" if msg.get("stop_reason") in ("end_turn", "stop_sequence", "max_tokens") else "open"
@@ -659,6 +666,10 @@ def evaluate(r, holds, holders=1, full=False):
     if not path:
         return "skip", f"{label}: no transcript", None, None, "no transcript"
     hold = holds.get(sid)
+    if status == "busy" and turn_ended(path):
+        # "False busy": Claude keeps status busy while subagents/background work run, but the main turn has
+        # ended and the prompt is idle; nothing keeps the cache warm, so treat it like a background shell.
+        status = "shell"
     blocked = None
     if status not in ("idle", "shell"):
         blocked = f"status {status}"

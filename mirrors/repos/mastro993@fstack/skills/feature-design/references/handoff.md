@@ -8,7 +8,7 @@ Follow the create-issues skill to open issues for the spec. The contract is the 
 
 ## New session
 
-Start a new session with the harness's own means (a new thread, session, or background agent). Without one, give the user a prompt to paste. The prompt names the spec, the ADRs, and the first slice or issue, and says to follow the implement skill (the implement-issue skill when it names an issue) to build from them as decided.
+Start a new session with the harness's own means (a new thread, session, or background agent). Without one, give the user a prompt to paste. The prompt names the spec, the ADRs, and the first slice or issue, and says to follow the implement skill to build from them as decided, or, when it names issues, to build them with chef (`/chef implement #<n>`).
 
 A new session sees only what is on disk in its checkout: start it in this checkout, or in one that has the commit.
 

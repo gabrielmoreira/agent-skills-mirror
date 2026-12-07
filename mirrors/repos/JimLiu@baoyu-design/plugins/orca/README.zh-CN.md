@@ -14,6 +14,8 @@ Open Artifacts 在 Orca 里接起来：agent 做的幻灯片、设计稿、白�
 
 ## 安装
 
+`open-artifacts agents list` 会显示 Orca 里有没有这个插件、是哪个版本（Desktop：侧边栏的 **Agent 插件**）。插件是从 Orca 的 `~/Library/Application Support/orca/plugins/plugins.lock.json` 读的，所以只在 macOS 上有效。`open-artifacts agents install orca`（Desktop：**安装**）在 Orca 运行时调用应用里自带的命令行 `Orca.app/Contents/Resources/bin/orca plugin install openartifactsai/open-artifacts-orca@v<版本>`，固定装这个 Open Artifacts 版本对应的发布（Orca 没开时会停下，提示你打开 Orca）。第一次安装会在写入任何东西之前停下，列出插件要的权限（见下表）和一个 fingerprint：用 `open-artifacts agents install orca --approve <fingerprint>` 批准（Desktop 会问你）。Open Artifacts 更新后，`agents update orca`（Desktop：**升级**）用同样的方式装上新的发布，没有新增权限时沿用你的批准；`agents uninstall orca` 运行 `orca plugin uninstall`。别的仓库装的同名插件，只有加 `--replace` 才会被替换，而且要等新的装好之后才删。`open-artifacts agents guide orca` 会打印下面的步骤。
+
 在 Orca 里打开 设置 → 插件，添加 `openartifactsai/open-artifacts-orca` 并批准；或者运行
 `orca plugin install openartifactsai/open-artifacts-orca`，再带上它打印的 `--approve <fingerprint>` 运行一次。它是**完全访问插件**（`trusted-worker`）：它的 worker 在独立的
 Node.js 进程里以你的用户权限运行，这样才能连上本机的 Open Artifacts daemon。批准前 Orca 会列出它要的权限：
@@ -21,7 +23,7 @@ Node.js 进程里以你的用户权限运行，这样才能连上本机的 Open 
 | 权限 | 用途 |
 |---|---|
 | `agent:read` | 哪个终端里跑的是哪个 agent，它在工作、在等你，还是已完成 |
-| `workspace:read` | 本机的工作区，用来告诉 daemon 每个 agent 在哪里工作 |
+| `workspace:read` | Orca 的工作区，以及每个工作区在哪台电脑上，用来告诉 daemon 每个 agent 在哪里工作 |
 | `terminal:send` | 往空闲 agent 的终端里输入一行固定的话（见[agent 空闲时的评论](#agent-空闲时的评论)） |
 | `notifications:show` | 页面消息等了五分钟时提醒一次 |
 | `settings:own` | 下面的插件设置 |
@@ -31,7 +33,7 @@ Node.js 进程里以你的用户权限运行，这样才能连上本机的 Open 
 
 ## 从 `open-artifact` 换过来
 
-0.22 及以前这个插件叫 **Open Artifact**（`open-artifact`）。换之前它照常能用。换装：在 设置 → 插件 里移除它，再按上面的步骤安装 `openartifactsai/open-artifacts-orca`。如果你给[其他 agent](#其他-agent) 加过命令为 `open-artifact` 的 MCP server，装上 `@openartifactsai/cli` 后把这个 server 的名字和命令改成 `open-artifacts`（只要 `@open-artifact/cli` 还装着，旧命令就还能用）。
+0.22 及以前这个插件叫 **Open Artifact**（`open-artifact`）。换之前它照常能用。`open-artifacts agents migrate orca`（Desktop：**迁移**）会先装上新的（第一次要带 `--approve <fingerprint>`），再删掉旧的。手动换装：在 设置 → 插件 里移除它，再按上面的步骤安装 `openartifactsai/open-artifacts-orca`。如果你给[其他 agent](#其他-agent) 加过命令为 `open-artifact` 的 MCP server，装上 `@openartifactsai/cli` 后把这个 server 的名字和命令改成 `open-artifacts`（只要 `@open-artifact/cli` 还装着，旧命令就还能用）。
 
 ## 它做什么
 
@@ -43,13 +45,38 @@ Node.js 进程里以你的用户权限运行，这样才能连上本机的 Open 
   让这一轮马上开始。输入的是 **Wake line** 设置里的那一行，绝不是页面上的文字；agent 在工作、提问或等待时一律不输入。
   Claude Code 交给它自己的插件处理：那边的 monitor 已经会开始这一轮。
 - **侧边栏面板。** 当前工作区的 artifact，按更新时间排列，有消息在等的会标出来。可以在 Orca 或系统浏览器里打开，
-  也可以让它空闲的 agent 去读消息。daemon 没在运行时，面板可以启动它。
+  也可以让它空闲的 agent 去读消息。daemon 没在运行时，面板可以启动它。工作区在另一台电脑上时，面板改为说明这一点（见
+  [远程 Orca 服务器、SSH 和 WSL](#远程-orca-服务器ssh-和-wsl)）。
 - **状态栏。** 铃铛显示有多少 artifact 的消息在等一个忙着、在等你、或五分钟还没取走的 agent；点它打开面板。
   命令 **Open Artifacts: Ask idle agents to read their waiting messages** 会给每个空闲的 agent 输入那一行。
 
-只有本地工作区参与：SSH 主机或 WSL 里的 agent 连不到本机的 daemon。
-
 在 Orca 里新开会话不需要这个插件。Orca 运行时，artifact 页面会把 Orca 装好的每个 agent 都列成一个选项：**New session in Orca · Claude**、**Orca · Cursor** 等，模型和推理强度来自 `orca agent models`。daemon 用 `orca agent launch` 启动你选的那个，放在包含 artifact 所属项目的 Orca 工作区里；文件夹还不在任何工作区里时，先把它加为文件夹工作区。新会话会自己接手 artifact。见 [Harness API](https://github.com/openartifactsai/open-artifacts/blob/main/docs/spec/harness-api.zh-CN.md#适配器用到的其他-http-路由)。
+
+## 远程 Orca 服务器、SSH 和 WSL
+
+插件管的是 Orca 桌面版所在这台电脑上的工作区。配对的 Orca 服务器（`orca-ide serve`）、SSH 主机或 WSL 里的 agent，
+用的是它所在那台机器上装的 Open Artifacts，不是本机的。对这样的工作区，面板会说明这一点，插件不显示列表和铃铛，
+也不往那里输入唤醒的那一行：Orca 只显示桌面版自己的插件，它的服务器不运行插件。
+
+配对的 Orca 服务器，要像在本机一样在服务器上装好 Open Artifacts：你在那里用的每个 agent 各自的 Open Artifacts 插件，
+它带来运行时；没有插件的 agent 用 `npm i -g @openartifactsai/cli`。之后：
+
+- **页面。** 没有屏幕的服务器上没有浏览器可开，那里的 daemon 就改用 Orca 的命令行打开 agent 的页面（Orca 终端里的
+  `orca` 或 `~/.local/bin/orca`，或者 `orca-ide`；`OPEN_ARTIFACTS_ORCA` 可以指定别的路径，或设为 `off`）。页面会作为
+  标签页出现在本机 Orca 的浏览器里，落在包含 agent 文件夹的那个工作区。Orca 把这个标签页访问 `127.0.0.1` 的流量转到
+  服务器，所以页面来自服务器上的 daemon。agent 的工具结果里写着 `opened_in: "orca"`；没有配对的桌面版显示浏览器页面时，
+  agent 会把链接给你。在服务器上 daemon 的环境里，`OPEN_ARTIFACTS_BROWSER=none` 关掉自动打开，
+  `OPEN_ARTIFACTS_BROWSER=orca` 让有屏幕的服务器也用 Orca 打开。本插件的设置管不到那里。
+- **评论。** Claude Code 自己的插件会让空闲的会话自己开始这一轮。其他 agent 由服务器上的 daemon 做本插件在这里做的事：
+  页面消息在等 Orca 终端里的某个 agent、而这个 agent 已经**完成**（done）时，daemon 用 Orca 的命令行往它的终端输入
+  固定的一行（`orca worktree ps` 看 agent 的状态，`orca terminal send` 输入），这一轮就马上开始。agent 在工作、提问或
+  等待时不输入，输入的也从来不是页面上的文字。agent 的 Open Artifacts hook 会告诉 daemon 它在哪个终端里
+  （`ORCA_PANE_KEY`）；通过下面的 MCP 服务器接入的 agent 收到的那一行会写明该调用哪个工具。会话在 Orca 终端里时，
+  这一行代替 profile 自己的 nudge（Codex 的 `codex queue`）。在服务器上，`open-artifacts config set orca.wakeIdleAgents off`
+  关掉它（默认 `auto`：只在没有屏幕的电脑上开；`on`：哪里都开），`orca.wakeLine` 设定输入的那一行。
+- **作品库。** 在 Orca 浏览器里、服务器上的某个工作区中打开 daemon 的地址：`http://127.0.0.1:4800/`，4800 被占用时
+  是下一个空闲端口。在服务器上运行 `open-artifacts daemon status` 会打印它（`url`）。
+  `open-artifacts config set serverPort <端口>` 换一个端口，daemon 下次启动时生效。
 
 ## 设置
 

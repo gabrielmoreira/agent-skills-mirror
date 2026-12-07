@@ -7,6 +7,19 @@ where you view, edit and comment: `/open-artifacts slides …`, `design …`, `w
 
 ## Install
 
+One command, or Open Artifacts Desktop's **Agent plugins** in the sidebar (**Install**), installs the plugin that
+Open Artifacts carries (the same version as your command line or Desktop; nothing is downloaded):
+
+```bash
+open-artifacts agents install grok
+```
+
+It runs `grok plugin install … --trust` for you on a folder it keeps in `<home>/agent-plugins/`. Then start a new
+`grok` session. `open-artifacts agents list` shows the installed version and whether it needs an update. Node.js
+22.18+ must be installed.
+
+By hand:
+
 Install it from the [prebuilt Grok plugin repository](https://github.com/openartifactsai/open-artifacts-grok):
 
 ```bash
@@ -29,6 +42,12 @@ them.
 
 ## Upgrade
 
+`open-artifacts agents update grok` (or **Update** in Desktop's **Agent plugins** in the sidebar; `agents update --all`
+updates every app whose plugin is older), then a new session. `agents uninstall grok` removes it. If the plugin came
+from another source (the repository above, a folder), the command asks for `--replace`.
+
+By hand:
+
 ```bash
 grok plugin update open-artifacts
 ```
@@ -39,7 +58,8 @@ or run the install command again. Start a new session afterwards.
 
 Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
 itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)).
-To switch, remove the old plugin, then install `open-artifacts` as in [Install](#install):
+To switch, run `open-artifacts agents migrate grok` (Desktop: **Migrate**), which removes the old plugin and installs
+the new one. By hand, remove the old plugin, then install `open-artifacts` as in [Install](#install):
 
 ```bash
 grok plugin uninstall open-artifact

@@ -1,6 +1,6 @@
 ---
 name: api-and-interface-design
-description: Use when designing a REST or GraphQL endpoint, a shared type contract, a module boundary, or any surface another team or program calls. Fixes the contract before the code: shapes, errors, versioning, idempotency, and what the caller is allowed to assume.
+description: "Use when designing a REST or GraphQL endpoint, a shared type contract, a module boundary, or any surface another team or program calls. Fixes the contract before the code: shapes, errors, versioning, idempotency, and what the caller is allowed to assume."
 ---
 ## Forge Anything operating protocols
 

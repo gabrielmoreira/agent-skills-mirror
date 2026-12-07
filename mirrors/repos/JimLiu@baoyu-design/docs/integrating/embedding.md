@@ -23,7 +23,10 @@ daemon calls `host.open` on an adapter of the owner's harness that declared `cap
 Return `false` when you did not show it. The daemon then falls back: the computer's browser when the profile says
 `"open": "browser"`, else the agent gives the person the link. When the person has turned on "Open agents' artifacts
 in this app" in Open Artifacts Desktop (`settings.json`'s `openInDesktop`, off by default), that browser step goes to the
-app instead, and the tool result says `opened_in: "desktop"`. A host that shows the page itself is never passed over.
+app instead, and the tool result says `opened_in: "desktop"`. When the browser does not open (no screen, as on a
+server, or `OPEN_ARTIFACTS_BROWSER=orca`) and Orca's command line is there, the page becomes a tab in the Orca workspace
+that holds the session's folder, and the result says `opened_in: "orca"`. A host that shows the page itself is never
+passed over.
 
 When the person opens an artifact from your app (a recent list, a pasted link) and no agent asked, call
 `oa.view(url)` (feature `view.open`). It answers the same fields, `session` `null`, and shows nothing: put the page in

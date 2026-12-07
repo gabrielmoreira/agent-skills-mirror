@@ -191,7 +191,9 @@ What an installed type may do is less than a type of your own:
 - Its page runs in the browser with a Content-Security-Policy, in a sandboxed frame: its requests, images, embedded
   pages and forms reach its own address and the `https://` sites its manifest lists, nothing else. It cannot open
   popups or new tabs, move the Shell page, or send its own frame to another address (a link, a meta refresh or a
-  script that changes the location), and a download link to another site fetches nothing. This was measured in Chrome,
+  script that changes the location), and a download link to another site fetches nothing. Open Artifacts does not open
+  a link for it either, as it does for a page of your own: a link to another site, or an email or phone link, shows
+  "This link can't be opened here." This was measured in Chrome,
   where its own files, data, uploads and downloads still work. The page's address opened on its own in a tab has the policy but not the frame's sandbox, and
   the page can still put text in front of your agent (a comment sent to it, or a title it suggests), which agents
   are told to read as data.

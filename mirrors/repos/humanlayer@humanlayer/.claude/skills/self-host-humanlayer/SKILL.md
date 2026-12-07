@@ -68,6 +68,7 @@ grep -rn "PLACEHOLDER_" .claude/skills/self-host-humanlayer/references
 - **rust-durable-streams image.** Deploy `rust-durable-streams-registry` first. Then build the image and push it to that ECR repository at the tag in `rust-durable-streams:imageTag` (`0.3.0-r1`). Only after that, deploy `rust-durable-streams`. The `publish-rust-durable-streams-image` job in `references/workflows/main.yml` shows how.
 - **Docker Hub and GHCR credentials** (`core`). core sets up ECR pull-through caches. Electric's image comes from Docker Hub through the cache.
 - **Updater signing keys.** Generate a minisign key pair (`bunx @tauri-apps/cli signer generate`). Put it in `updater-signing-keys`, and use the same private key as `TAURI_SIGNING_PRIVATE_KEY_*` in the build. The public key and update endpoint are also baked into `apps/riptide-native/tauri.<channel>.conf.json` (`plugins.updater.pubkey` and `endpoints`), which currently point at HumanLayer's servers. Change both.
+- **DMG download link.** updater-server's `/download/darwin-arm64` redirects to the DMG on HumanLayer's GitHub releases (`humanlayer/homebrew-humanlayer`), and it rejects a manifest whose artifact URL is anywhere else. To host the DMG yourself, set `RELEASE_DOWNLOAD_BASE` on the Lambda (for example `https://update.<suffix>/releases`) and upload each DMG to `<base>/<version>/<DMG_FILENAME>`. The redirect then uses the manifest's `version`.
 - **daemon-token-keys** generates its own key pair. Nothing to provide.
 
 ### 5. Register your own third-party apps
@@ -94,7 +95,7 @@ The workflows are verbatim copies from a repo that differs from yours:
   - `admin-dashboard-api`, `bastion` and `production-debugging-access` (private, not included).
   - `docs` (prod) and the `beta` jobs in `main.yml`.
   - `deploy-live-pulumi`, `publish-linear-cli` and `publish-rpi-cli` in `main.yml`, whose workflows aren't included.
-- **Publishing targets.** The desktop release publishes to the `humanlayer/homebrew-humanlayer` tap, and the CLI publishes to npm as `@humanlayer/cli`. Point these at your own tap and npm scope, or remove them.
+- **Publishing targets.** The desktop release publishes to the `humanlayer/homebrew-humanlayer` tap, and the CLI publishes to npm as `@humanlayer/cli`. Point these at your own tap and npm scope, or remove them. For the CLI's package name settings, see `references/build-config.md`.
 
 ### 7. Turn billing off (or set up Stripe)
 

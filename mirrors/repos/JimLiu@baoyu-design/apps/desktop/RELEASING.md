@@ -1,9 +1,10 @@
-# macOS signing and releases
+# Desktop releases: macOS signing, and Windows
 
 [简体中文](RELEASING.zh-CN.md)
 
 Open Artifacts Desktop ships for macOS Apple Silicon as a Developer ID signed, hardened, notarized and stapled app
-inside a ZIP and a signed, notarized, stapled DMG. Its stable bundle ID is `dev.openartifact.desktop`. Desktop,
+inside a ZIP and a signed, notarized, stapled DMG, and for Windows x64 as an installer and a portable ZIP, not code
+signed yet ([Windows](#windows)). Its stable bundle ID is `dev.openartifact.desktop`. Desktop,
 its lockfile and the bundled runtime use the same version. Signed releases check GitHub for desktop updates;
 the runtime's own updates are separate. Artifact apps created on the user's Mac still receive local ad hoc signatures.
 
@@ -58,21 +59,22 @@ step. It imports the certificate into a temporary keychain, signs/runs a probe, 
 Apple access, and stores a temporary `open-artifacts-notary` profile. The keychain password is generated for each run.
 An `always()` cleanup step restores the keychain search list and deletes the temporary material on success or failure.
 
-Start with the **Desktop macOS** workflow, `mode=validate`, on `main`. This checks credentials without building or
+Start with the **Desktop release** workflow, `mode=validate`, on `main`. This checks credentials without building or
 publishing an app. After the workflow is on `main`:
 
 ```bash
-gh workflow run desktop-macos.yml --ref main -f mode=validate
-gh workflow run desktop-macos.yml --ref main -f mode=package
+gh workflow run desktop-release.yml --ref main -f mode=validate
+gh workflow run desktop-release.yml --ref main -f mode=package
 ```
 
 All modes validate the tag input before checkout and require its commit to be on `origin/main` before executing
 repository code or accessing signing credentials. `package` builds and tests the runtime and desktop app, signs and notarizes the app and DMG, and uploads only the ZIP,
 DMG, two `.sha256` files, `release.json` and `open-artifacts-updates-darwin-arm64.json`, plus the update files of
 Open Artifact 0.19.x apps (`Open-Artifact-<VERSION>-darwin-arm64.zip` and `desktop-updates-darwin-arm64.json`, see
-[below](#from-open-artifact-019x)), as the `open-artifacts-desktop-macos-arm64` Actions artifact (14 days).
-It creates no GitHub Release. The workflow uses a native arm64 `macos-15` runner; no Rust/WASM rebuild is needed because
-the generated WASM is committed.
+[below](#from-open-artifact-019x)), as the `open-artifacts-desktop-macos-arm64` Actions artifact (14 days). Beside
+it, the Windows job builds and tests the Windows candidate and uploads it as `open-artifacts-desktop-windows-x64`
+([Windows](#windows)). It creates no GitHub Release. The workflow uses a native arm64 `macos-15` runner and a
+`windows-latest` runner; no Rust/WASM rebuild is needed because the generated WASM is committed.
 
 ## Publish
 
@@ -81,10 +83,10 @@ the generated WASM is committed.
 2. Commit the tested sources and push to `main`. Tag that commit as `desktop-v<MAJOR>.<MINOR>.<PATCH>` and push the tag.
    Only stable versions without leading zeros are accepted. The tag must match the app, lockfile and runtime, and its
    commit must be on `origin/main`.
-3. The tag automatically runs **Desktop macOS** in `publish` mode. To publish an existing desktop tag manually:
+3. The tag automatically runs **Desktop release** in `publish` mode. To publish an existing desktop tag manually:
 
 ```bash
-gh workflow run desktop-macos.yml --ref main -f mode=publish -f tag=desktop-v<VERSION>
+gh workflow run desktop-release.yml --ref main -f mode=publish -f tag=desktop-v<VERSION>
 ```
 
 Both paths build from the tag, run desktop checks, notarize/staple the app before archiving, verify the extracted ZIP's
@@ -92,13 +94,39 @@ signature, fingerprint, ticket and Gatekeeper assessment, separately sign/notari
 packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option;
 it declares `open-artifacts` and, for links written before the rename, `open-artifact`.
 
-The separate publisher receives no Apple secrets. It checks the source, signer and file hashes, creates a draft,
-uploads and downloads every asset for comparison, publishes, then checks anonymous public downloads. Desktop tags
-and releases are independent of npm's `v*` workflow and leave GitHub's existing Latest release unchanged.
+The separate publisher receives no Apple secrets. It waits for both builds, checks the source, signer and file hashes
+of the macOS candidate and the source and hashes of the Windows one, creates a draft, uploads and downloads every
+asset of both for comparison, publishes, then checks anonymous public downloads. A published release takes no new
+asset, so a failed Windows build stops the macOS release too: fix it and publish the tag again (or a new version).
+Desktop tags and releases are independent of npm's `v*` workflow and leave GitHub's existing Latest release unchanged.
 
-Existing assets are immutable: retry the failed **publish job** to reuse the same build artifact. Different bytes
+Existing assets are immutable: retry the failed **publish job** to reuse the same build artifacts. Different bytes
 for an existing filename are refused, including a partially uploaded draft. A rebuild that differs needs a new
-version/tag. The source commit, signer, Apple submission IDs and SHA-256 hashes are recorded in `release.json`.
+version/tag. The source commit, signer, Apple submission IDs and SHA-256 hashes are recorded in `release.json`, and
+the Windows source commit and hashes in `release-win32-x64.json`.
+
+## Windows
+
+The Windows job (`build-windows`, on `windows-latest`, no secrets) sets the runner's screen to 1920x1080 (the app's
+1280x820 window does not fit its 1024x768 one, and the desktop tests need the window at its size), builds the runtime,
+runs the desktop `check`, then `npm run package:release` and `npm run test:packaged`. `scripts/package.ts` on Windows
+packages x64 with the app's
+`.ico` (drawn by `scripts/placeholder-icon.ts`) and, with `--release`, `scripts/windows-distribution.ts` makes:
+
+| File | What it is |
+| --- | --- |
+| `Open-Artifacts-<VERSION>-win32-x64-setup.exe` | Squirrel.Windows installer (`electron-winstaller`): installs for the person, without administrator rights, into `%LOCALAPPDATA%\OpenArtifacts\app-<VERSION>\`, adds Start menu and desktop shortcuts, starts the app, and is listed in Installed apps for removal. |
+| `Open-Artifacts-<VERSION>-win32-x64.zip` | The same app, portable: one `Open Artifacts` folder; run `Open Artifacts.exe` in it. Made with Windows' own `tar.exe` before Squirrel adds its `Squirrel.exe` to the packaged folder. |
+| `*.sha256`, `release-win32-x64.json` | Checksums, and the record of version, source commit, `signed: false` and the two files' SHA-256. |
+
+Setup.exe starts the app once with `--squirrel-install`, `--squirrel-updated`, `--squirrel-uninstall` or
+`--squirrel-obsolete`; `src/squirrel.ts` answers each before anything else starts (Squirrel's `Update.exe` makes or
+removes the shortcuts) and quits. Running the installer of a newer version over an installed one updates it in place.
+
+Neither file is code signed yet, so SmartScreen asks before the first start (**More info**, then **Run anyway**), and
+the release notes say so. The Windows app does not check for updates (`app-update.ts` is macOS only), and installing
+an artifact as an app is macOS only. On a Windows computer, `npm run package` makes the folder alone and
+`npm run package:release` (clean, committed sources) the installer and the ZIP; no credentials are needed.
 
 ## Desktop automatic updates
 
@@ -183,7 +211,7 @@ npm run build
 node scripts/build-skill.mjs
 cd apps/desktop
 npm run setup
-npm run package                  # local ad hoc .app; no notarization credentials required
+npm run package                  # local ad hoc .app (on Windows: the x64 folder); no notarization credentials required
 npm run test:release             # release validation unit tests, without contacting Apple
 ```
 

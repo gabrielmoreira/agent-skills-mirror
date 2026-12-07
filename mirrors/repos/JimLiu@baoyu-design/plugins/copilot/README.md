@@ -6,49 +6,81 @@ folders of files that open in one local page where you view, edit and comment: `
 
 ## Install
 
-With Node.js 22.18+ installed, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases)
-and extract it to a permanent location.
-
-For Copilot CLI, register the extracted folder as a marketplace and install the plugin.
+Install the plugin that Open Artifacts carries, with one command or with Open Artifacts Desktop's
+**Agent plugins** in the sidebar (**Install**). It is the same version as your command line or Desktop, and nothing is
+downloaded:
 
 ```bash
-copilot plugin marketplace add "/path/to/open-artifacts-plugins"
+open-artifacts agents install copilot
+```
+
+This is for GitHub Copilot CLI; it uses `copilot plugin marketplace add` and `copilot plugin install` for you, from a
+folder it keeps in `<home>/agent-plugins/`. Then start a new session or run `/restart`. `open-artifacts agents list`
+shows the installed version and whether it needs an update. Copilot in VS Code is not covered: install it from the
+repository as below. Node.js 22.18+ must be installed.
+
+Or install it from the plugin's repository with Copilot CLI's own commands. With Node.js 22.18+ installed, add the
+[prebuilt plugin repository](https://github.com/openartifactsai/open-artifacts-copilot)
+as a marketplace in Copilot CLI and install the plugin from it. Nothing is downloaded by hand:
+
+```bash
+copilot plugin marketplace add openartifactsai/open-artifacts-copilot
 copilot plugin install open-artifacts@open-artifacts
 ```
 
-To try it in one CLI session, run `copilot --plugin-dir "/path/to/open-artifacts-plugins/copilot"`.
+In VS Code, clone the repository (`git clone --depth 1 https://github.com/openartifactsai/open-artifacts-copilot`), run
+**Chat: Install Plugin from Source** and select the cloned folder.
 
-In VS Code, run **Chat: Install Plugin from Source** and select the extracted `copilot/` folder.
+Without network access to GitHub, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases)
+and extract it to a permanent location. Add that folder as the marketplace instead
+(`copilot plugin marketplace add "/path/to/open-artifacts-plugins"`), or select its `copilot/` folder in VS Code. To
+try the plugin in one CLI session, run `copilot --plugin-dir "/path/to/open-artifacts-plugins/copilot"`.
 
 ## Upgrade
 
-Replace the extracted folder at the same path with the one from the new ZIP. Copilot CLI loads local marketplace
-plugins from the folder, so start a new session or run `/restart` to load the new files.
+From Open Artifacts (Copilot CLI): `open-artifacts agents update copilot` (or **Update** in Desktop's
+**Agent plugins** in the sidebar; `agents update --all` updates every app whose plugin is older), after you have updated
+Open Artifacts, then a new session or `/restart`. `agents uninstall copilot` removes it. If the plugin was installed
+from the repository, the ZIP or a checkout, Open Artifacts replaces it only after you agree: Desktop asks, and the
+command needs `--replace`.
 
-If you originally registered a checkout's `dist/plugins` directory, remove the old registration, then follow the
-installation steps to switch sources.
+From the repository, with Copilot CLI's own command:
+
+```bash
+copilot plugin update open-artifacts@open-artifacts
+```
+
+Start a new session or run `/restart` to load it. Copilot CLI also updates installed plugins when a session starts,
+unless `COPILOT_AUTO_UPDATE` is `false`.
+
+If you registered the extracted ZIP or a checkout's `dist/plugins` directory, remove that registration, then follow
+[Install](#install) to switch to the repository:
 
 ```bash
 copilot plugin uninstall open-artifacts@open-artifacts
 copilot plugin marketplace remove open-artifacts
 ```
 
-In VS Code, rerun **Chat: Install Plugin from Source** with the updated `copilot/` folder and start a new chat.
-If the installed plugin still points to a different folder, uninstall it in **Chat: Open Customizations** before
-installing from the new path.
+To stay on the ZIP, replace the extracted folder at the same path with the one from the new ZIP: Copilot CLI loads a
+local marketplace's plugins from the folder.
+
+In VS Code, run `git pull` in the cloned folder (or replace the extracted `copilot/` folder), rerun
+**Chat: Install Plugin from Source** with it and start a new chat. If the installed plugin still points to a
+different folder, uninstall it in **Chat: Open Customizations** before installing from the new path.
 
 ## Switching from `open-artifact`
 
 Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
 itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)).
-To switch in Copilot CLI, remove the old plugin and its catalog, then follow [Install](#install) with the new ZIP:
+To switch in Copilot CLI, run `open-artifacts agents migrate copilot` (Desktop: **Migrate**), which removes the old
+plugin and installs the new one. By hand, remove the old plugin and its catalog, then follow [Install](#install):
 
 ```bash
 copilot plugin uninstall open-artifact@open-artifact
 copilot plugin marketplace remove open-artifact
 ```
 
-In VS Code, uninstall **Open Artifact** in **Chat: Open Customizations**, then install the new `copilot/` folder.
+In VS Code, uninstall **Open Artifact** in **Chat: Open Customizations**, then install the new plugin as in [Install](#install).
 
 ## Where artifacts go
 

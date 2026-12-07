@@ -159,7 +159,7 @@
 
 ### P1a 系统、环境一致、出口与防火墙（VPS，PC0 指引）
 
-选定 VPS 路线后，按 [vps-guidance.md](vps-guidance.md)：服务器系统首选 Ubuntu 24.04、x86_64；核心是环境一致，注册、登录、养号、订阅和 OAuth 都在 VPS 的远程桌面浏览器里完成，不和本机浏览器混用；出口是 VPS 自己的 IP，或在其上套一层家宽出口（见 R02）；防火墙用[vps-guard.sh](../assets/vps-firewall/vps-guard.sh)，套家宽时用 VM 的 killswitch 脚本。详细流程见 [S08](../sources/S08-vps-claude-tutorial.pdf)。用户买好服务器并给出 SSH 后，Agent 可按分级授权部署；买服务器和付款由用户本人完成；本机和 VM 路线不触发。
+选定 VPS 路线后，按 [vps-guidance.md](vps-guidance.md)：服务器系统推荐 Ubuntu 24.04（x86_64，SSH／Remote-SSH + 临时远程浏览器）或 Windows（推荐配置 4 核 8G，使用 Windows 官方 RDP 远程桌面连接）；核心是环境一致，注册、登录、养号、订阅和 OAuth 都在 VPS 的远程桌面浏览器里完成，不和本机浏览器混用；出口是 VPS 自己的 IP，或在其上套一层家宽出口（见 R02）；防火墙方面，Ubuntu 用[vps-guard.sh](../assets/vps-firewall/vps-guard.sh)（套家宽时用 VM 的 killswitch 脚本），Windows 用云安全组与 Windows Defender 防火墙仅对管理来源放行 RDP。Ubuntu 详细流程见 [S08](../sources/S08-vps-claude-tutorial.pdf)。用户买好服务器并给出访问方式后，Agent 可按分级授权部署；买服务器和付款由用户本人完成；本机和 VM 路线不触发。
 
 ### P2 SSH、开发用户与救援（本机与服务器分别标注，PC0）
 

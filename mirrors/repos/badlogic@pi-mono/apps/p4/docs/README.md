@@ -3,7 +3,9 @@
 p4 is one Pi per person: a server on the person's machine, one worker process per session, and everything else as
 plugins, built on Chord (`packages/chord`: objects, admission, tables, lists, reload) and Durable (`packages/durable`:
 the agent's runtime). A plugin runs as facets on three hosts: the server (`server.ts`), a session's worker
-(`worker.ts`) and the page (`web.tsx`), and imports p4 only through its API (`plugins.md` §1). The things layer
+(`worker.ts`) and the page (`web.tsx`), and imports p4 only through its API (`plugins.md` §1). A plugin is a folder of
+a repository, named by its one `plugin("<name>")` call (the built-ins `p4.<plugin>`); a repository is one plugin or the
+folders its `package.json` lists in `chord.plugins` (`plugins.md` §1, "Layouts"). The things layer
 (`plugins/things`) is the shared model: workspaces hold things of kinds; a grant gives a party a tick on a thing; the
 World answers who may do what and serves the lists. Pages are React on Elanor, for desktop and phone.
 
@@ -30,7 +32,7 @@ source's line ranges, its "Don't copy" what not to copy; header history (issue k
   want to say who may make one, and what a make hands over", "I want to test my kind's server side"; a setting, one
   thing in Pi, events or a later change only when you need them. Its tests: `testing.md` "A kind's tests".
 - **target-api:** §3, §4, §24; §14 for lists. Changing stored data: the next task.
-- **Source:** notes, the model kind: `plugins/notes/contract.ts:68-105`, `store.ts:37-151`, `server.ts:32-64`, a paged
+- **Source:** notes, the model kind: `plugins/notes/contract.ts:68-105`, `store.ts:36-150`, `server.ts:32-64`, a paged
   list per caller `server.ts:88-109`, a page read now `server.ts:115-143`; tested in `test/server.test.ts`, its plans
   in `plugins/things/test/plans.test.ts:130-132`. The smallest kind with data: `plugins/sessions/defaults.ts`. A kind
   with tools and no view: `plugins/tools/`.
@@ -169,7 +171,7 @@ The task's path above, `process.md` "Review", the issue, the diff; the area doc'
 | --- | --- |
 | `src/` | the base (a restart changes it): `bin.ts` (the command), `server.ts`, `worker.ts`, `app.ts`, `web/` |
 | `src/api/v1/` | the API plugins import |
-| `plugins/` | the built-in plugins, one line each in `../README.md`; `notes` is the model kind |
+| `plugins/` | the built-in plugins, one repository (`plugins/package.json`: `"chord": { "plugins": ["*"] }`, no `package.json` per plugin), one line each in `../README.md`; `notes` is the model kind |
 | `test/`, `bench/` | the base's tests, its harness, benches; a plugin's tests are in its `test/` |
 
 ### Chord: what to read for which question
@@ -187,6 +189,7 @@ The task's path above, `process.md` "Review", the issue, the diff; the area doc'
 | documents and migrations | design §9; `src/documents/README.md` |
 | derives, natives, routines, jobs | design §12–15 |
 | registries, the facet | design §16–17 |
+| plugin layout: repositories, Chord's names of plugins, dependencies, what a plugin may import | design §21 "Loading plugins and the reload loop", "The plugin model"; authoring "Layout", "What a plugin may import" |
 | reload | design §21; authoring "Reloads" |
 | HTTP, workers | design §23; `docs/http-workers/book.md` |
 | messages | authoring "Messages" |

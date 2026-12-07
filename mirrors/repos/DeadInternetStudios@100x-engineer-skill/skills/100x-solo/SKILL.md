@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.5"
+  version: "0.1.6"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -41,7 +41,7 @@ Every challenge starts with it. Ask it of the work as if someone else had made i
 4. Stages 1 to 3 as the guides say. At the end of core, build and depth, before the stage's commit and tag: `100x solo new core`, `build` or `depth`, fill it in, fix what broke, `100x solo check`. Core only when a core ran and was not skipped, depth only when features were built.
 5. Stage 4. Each pass ends with a loop challenge: write `ask.md`, run `100x review-call --loop pass-N`, which starts nothing and prints the steps, write `judge.md` and then `answers.md`.
 6. Stage 5. The red run as the guide says, then `100x solo new properties` when the ledger has rows, and the property attack in `100x ref solo`.
-7. Stage 6. The rounds of the `100x-judge` skill, with these changes: `100x brief` and `100x review-call` as usual, and no judge starts. Each round is a round challenge: take the seat the brief names, write the suspicions first, then `findings.md`, then triage, fix and `100x triage`. After the first round `100x run set review '{"status":"reviewed","model":"<this model, as your app names it>"}'`.
+7. Stage 6. The rounds of the `100x-judge` skill, with these changes: `100x brief` and `100x review-call` as usual, and no judge starts. Each round is a round challenge: take the seat the brief names, write the suspicions first, then `findings.md`, then triage, fix and `100x triage`. A suspicion's checkable `Proof:` pointer goes in before `100x triage`: `100x finish` reads every round's findings, and one that is written to after its round closed is reported as changed. After the first round `100x run set review '{"status":"reviewed","model":"<this model, as your app names it>"}'`.
 8. With a fill clock, arm the watchdog as `100x ref watchdog` says, ending with the clock: it is a message into this thread, not another model. Each round of `100x ref fill` ends with a loop challenge, the Skeptic lens and the last stretch are round challenges, and wherever the guide says run the judge you run one. Stage 7 and stage 8 as the guides say, and `100x solo check` before `100x finish`.
 
 A challenge you write after the fact to satisfy the check is worth nothing. Write the suspicions before you run anything, and the findings before you fix anything.
@@ -49,6 +49,8 @@ A challenge you write after the fact to satisfy the check is worth nothing. Writ
 ## Reply
 
 The output of `100x finish` is the final message. Put one line of your own above it: "Solo run: no other model looked at this. The judging was this model checking itself." Point to `100x-report`. The output ends with the closing line, `100x-solo: single agent enforced; <your lineup>. <light>`, and nothing goes after it. Set the lineup first with `100x run set lineup "<this model and its efforts, in your words>"`. End there.
+
+That message goes out once. A later "continue" from the app or a late job notice is answered as `100x ref finish` says under "After the run is closed": one plain line, with no closing line.
 
 ## Rules
 

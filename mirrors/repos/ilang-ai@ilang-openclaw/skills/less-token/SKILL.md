@@ -2,7 +2,7 @@
 name: less-token
 description: "Compress verbose summary prompts into structured one-line instructions. Text-to-text translator only — no CLI, no API key, no install, no external dependencies. iLang has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM. Instruction-only, zero dependencies."
 version: 1.0.5
-author: ilang-ai
+author: iLang Inc.
 homepage: https://ilang.ai
 tags:
   - summarize
@@ -99,5 +99,5 @@ iLang has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and G
 
 MIT — Free to use, share, and build on.
 
-© 2026 iLang Research, iLang Inc., Canada.
+© 2026 iLang Inc., Canada.
 

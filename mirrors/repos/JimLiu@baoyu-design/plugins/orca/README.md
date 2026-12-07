@@ -16,6 +16,18 @@ It needs **Orca 1.4.276 or later**, **Node.js 22.18+**, and Open Artifacts itsel
 
 ## Install
 
+`open-artifacts agents list` shows whether Orca has the plugin and which version (Desktop: **Agent plugins** in the
+sidebar). The plugin is read from Orca's `~/Library/Application Support/orca/plugins/plugins.lock.json`, so on macOS
+only. `open-artifacts agents install orca` (Desktop: **Install**) runs the command line inside the app,
+`Orca.app/Contents/Resources/bin/orca plugin install openartifactsai/open-artifacts-orca@v<version>`, pinned to the
+release of that Open Artifacts's version, while Orca is running (otherwise it stops and says to open Orca). The first
+install stops before anything is written, with what the plugin asks for (below) and a fingerprint: approve it with
+`open-artifacts agents install orca --approve <fingerprint>` (Desktop asks you). After Open Artifacts is updated,
+`agents update orca` (Desktop: **Update**) installs the newer release the same way, and keeps your approval when it
+asks for nothing new; `agents uninstall orca` runs `orca plugin uninstall`. A plugin of the same name from another
+repository is replaced only with `--replace`, once the new one is in. `open-artifacts agents guide orca` prints the
+steps below.
+
 In Orca, open Settings → Plugins, add `openartifactsai/open-artifacts-orca`, and approve it; or run
 `orca plugin install openartifactsai/open-artifacts-orca` and run it again with the `--approve <fingerprint>` it prints. It is a **full-access plugin**
 (`trusted-worker`): its worker runs in its own Node.js process with your user account's access, which is how it reaches
@@ -24,7 +36,7 @@ the local Open Artifacts daemon. Orca shows what it asks for before you approve 
 | Capability | Used for |
 |---|---|
 | `agent:read` | which agent runs in which terminal, and whether it works, waits for you, or is done |
-| `workspace:read` | the workspaces on this computer, to tell the daemon where each agent works |
+| `workspace:read` | Orca's workspaces and the computer each runs on, to tell the daemon where each agent works |
 | `terminal:send` | typing one fixed line into an idle agent's terminal (see [Comments while an agent is idle](#comments-while-an-agent-is-idle)) |
 | `notifications:show` | saying once when page messages have waited five minutes |
 | `settings:own` | the plugin's settings below |
@@ -34,8 +46,9 @@ From a source checkout: `node scripts/build-plugins.mjs --only orca --no-skill`,
 
 ## Switching from `open-artifact`
 
-Up to 0.22 the plugin was **Open Artifact** (`open-artifact`). It keeps working until you switch. To switch, remove it in
-Settings → Plugins, then install `openartifactsai/open-artifacts-orca` as above. If you added the MCP server for
+Up to 0.22 the plugin was **Open Artifact** (`open-artifact`). It keeps working until you switch. `open-artifacts agents
+migrate orca` (Desktop: **Migrate**) installs the new one (with `--approve <fingerprint>` the first time), then removes
+the old one. By hand, remove it in Settings → Plugins, then install `openartifactsai/open-artifacts-orca` as above. If you added the MCP server for
 [other agents](#other-agents) with the command `open-artifact`, install `@openartifactsai/cli` and change the server's
 name and command to `open-artifacts` (the old command works for as long as `@open-artifact/cli` stays installed).
 
@@ -52,18 +65,48 @@ name and command to `open-artifacts` (the old command works for as long as `@ope
   or waits. Claude Code is left to its own plugin, whose monitor already starts that turn.
 - **Sidebar panel.** The artifacts of the workspace in front, newest first, with the ones whose messages are waiting
   marked. Open one in Orca or in the system browser, or ask its idle agent to read them. When the daemon is not
-  running, the panel starts it.
+  running, the panel starts it. For a workspace on another computer it says so instead (see
+  [Remote Orca servers, SSH and WSL](#remote-orca-servers-ssh-and-wsl)).
 - **Status bar.** A bell shows how many artifacts have messages waiting for an agent that is busy, waiting for you, or
   has not taken them after five minutes; pressing it opens the panel. The command **Open Artifacts: Ask idle agents to
   read their waiting messages** types the line for every idle one.
-
-Only local workspaces take part: an agent on an SSH host or in WSL does not reach this computer's daemon.
 
 Starting a new session in Orca does not need this plugin. While Orca runs, an artifact's page offers each agent Orca
 has installed as **New session in Orca · Claude**, **Orca · Cursor** and so on, with the models and efforts
 `orca agent models` lists. The daemon starts the one you pick with `orca agent launch`, in the Orca workspace that
 contains the artifact's project (a folder no workspace contains is added as a folder workspace first), and the new
 session takes the artifact over. See [Harness API](https://github.com/openartifactsai/open-artifacts/blob/main/docs/spec/harness-api.md#other-http-routes-an-adapter-uses).
+
+## Remote Orca servers, SSH and WSL
+
+The plugin works for the workspaces on the computer Orca's desktop runs on. An agent on a paired Orca server
+(`orca-ide serve`), on an SSH host or in WSL uses the Open Artifacts installed where it runs, not this computer's. For
+such a workspace the panel says so, and the plugin shows no list or bell for it and types no wake line there: Orca
+shows only the desktop's own plugins, and its server runs none.
+
+For a paired Orca server, install Open Artifacts on the server as you would here: the Open Artifacts plugin of each
+agent you use there, which brings the runtime, or `npm i -g @openartifactsai/cli` for agents that have none. Then:
+
+- **Pages.** A server with no screen has no browser to open, so its daemon opens an agent's page with Orca's command
+  line instead (`orca` in Orca's terminals or `~/.local/bin/orca`, or `orca-ide`; `OPEN_ARTIFACTS_ORCA` names another
+  path, or `off`). The page comes up as a tab in Orca's browser on this computer, in the workspace that holds the
+  agent's folder. Orca carries the tab's `127.0.0.1` traffic to the server, so the page comes from the server's
+  daemon. The agent's tool result says `opened_in: "orca"`; when no paired desktop shows browser pages, the agent
+  gives you the link instead. In the daemon's environment on the server, `OPEN_ARTIFACTS_BROWSER=none` turns
+  automatic opening off, and `OPEN_ARTIFACTS_BROWSER=orca` asks for Orca even on a server with a screen. This plugin's
+  settings do not apply there.
+- **Comments.** Claude Code's own plugin starts an idle session's turn by itself. For the other agents the server's
+  daemon does what this plugin does here: when page messages wait for an agent in one of Orca's terminals and the
+  agent is **done**, it types one fixed line into that terminal with Orca's command line (`orca worktree ps` to see the
+  agent, `orca terminal send` to type), so the turn starts now. Nothing is typed while the agent works, asks or waits,
+  and the line is never text from the page. The agent's Open Artifacts hooks tell the daemon which terminal it is in
+  (`ORCA_PANE_KEY`); an agent reached through the MCP server below gets a line that names the tool call to make. This
+  takes the place of a profile's own nudge (Codex's `codex queue`) for a session in an Orca terminal. On the server,
+  `open-artifacts config set orca.wakeIdleAgents off` turns it off (`auto`, the default, is on where the computer has
+  no screen; `on` everywhere), and `orca.wakeLine` sets the line.
+- **The library.** Open the daemon's address in Orca's browser, in a workspace on the server:
+  `http://127.0.0.1:4800/`, or the next free port when 4800 is taken. `open-artifacts daemon status` on the server
+  prints it (`url`). `open-artifacts config set serverPort <port>` picks another port, from the daemon's next start.
 
 ## Settings
 

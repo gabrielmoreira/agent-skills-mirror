@@ -113,8 +113,8 @@ id map.
 
 ## 4. Stay compliant
 
-- Never configure Daytona (the legacy fallback) or any other sandbox provider
-  for a white-label instance. Platinum is the only one.
+- Never configure a sandbox provider other than Platinum for a white-label
+  instance. Platinum is the only one.
 - When Kortix gives notice of a new Platinum service that the instance uses, move
   that work to Platinum within 90 days.
 - Keep every copyright and license notice in the source code. The UI does not

@@ -5,27 +5,59 @@ and comment. Type `/open-artifacts slides …`, `design …`, `whiteboard …`, 
 
 ## Install
 
-With Node.js 22.18+ installed, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases)
-and extract it. For a first install, copy the `cursor/` folder into Cursor's local plugins.
+Install the plugin that Open Artifacts carries, with one command or with Open Artifacts Desktop's
+**Agent plugins** in the sidebar (**Install**). It is the same version as your command line or Desktop, and nothing is
+downloaded:
+
+```bash
+open-artifacts agents install cursor
+```
+
+It copies the plugin folder to `~/.cursor/plugins/local/open-artifacts` itself (no Cursor command is run). Then run
+**Developer: Reload Window**. `open-artifacts agents list` shows the installed version and whether it needs an update.
+Node.js 22.18+ must be installed.
+
+Or clone the plugin's repository into Cursor's local plugins. With Node.js 22.18+ and Git installed, clone the
+[prebuilt plugin repository](https://github.com/openartifactsai/open-artifacts-cursor) there. Nothing is downloaded by
+hand:
 
 ```bash
 mkdir -p ~/.cursor/plugins/local
-cp -R "/path/to/open-artifacts-plugins/cursor" ~/.cursor/plugins/local/open-artifacts
+git clone --depth 1 https://github.com/openartifactsai/open-artifacts-cursor ~/.cursor/plugins/local/open-artifacts
 ```
 
-Run **Developer: Reload Window**. The extracted bundle also includes the Cursor team marketplace catalog at
-`.cursor-plugin/marketplace.json`.
+Run **Developer: Reload Window**. The repository's root is the plugin (`.cursor-plugin/plugin.json`); Cursor's own
+import of a Git repository (a team marketplace, for one) was not checked with it.
+
+Without Git, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+extract it and copy its `cursor/` folder to `~/.cursor/plugins/local/open-artifacts`. The extracted bundle also
+includes the Cursor team marketplace catalog at `.cursor-plugin/marketplace.json`.
 
 ## Upgrade
 
-Replace the entire `~/.cursor/plugins/local/open-artifacts` folder with the `cursor/` folder from the new ZIP, retaining
-the installed folder name `open-artifacts`. Run **Developer: Reload Window**.
+From Open Artifacts: `open-artifacts agents update cursor` (or **Update** in Desktop's **Agent plugins** in the sidebar;
+`agents update --all` updates every app whose plugin is older), after you have updated Open Artifacts, then
+**Developer: Reload Window**. `agents uninstall cursor` removes the folder. A folder that came from the repository, the
+ZIP or a copy by hand is replaced only after you agree: Desktop asks, and the command needs `--replace`. A link is never
+changed.
+
+From the repository, with Git:
+
+```bash
+git -C ~/.cursor/plugins/local/open-artifacts pull
+```
+
+Run **Developer: Reload Window**. A folder copied from the ZIP is not a clone: replace the entire
+`~/.cursor/plugins/local/open-artifacts` folder with the `cursor/` folder from the new ZIP, or with a clone as in
+[Install](#install), retaining the installed folder name `open-artifacts`.
 
 ## Switching from `open-artifact`
 
 Up to 0.22 the plugin was named `open-artifact`. It keeps working until you switch: its runtime keeps updating
 itself, to the newest `@openartifactsai/cli` (see [Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)).
-To switch, delete the old folder, then copy the new one as in [Install](#install) and run **Developer: Reload Window**:
+To switch, run `open-artifacts agents migrate cursor` (Desktop: **Migrate**), which installs the new folder and
+removes the old one. By hand, delete the old folder, then clone the new one as in [Install](#install) and run
+**Developer: Reload Window**:
 
 ```bash
 rm -rf ~/.cursor/plugins/local/open-artifact

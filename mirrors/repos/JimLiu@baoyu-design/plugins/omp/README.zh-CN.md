@@ -8,6 +8,8 @@
 
 ## 安装
 
+`open-artifacts agents list` 会显示 OMP 里有没有这个插件、是哪个版本（Desktop：侧边栏的 **Agent 插件**）。`open-artifacts agents install omp`（Desktop：**安装**）运行 `omp plugin install omp-open-artifacts@<版本>`，版本固定为这个 Open Artifacts 的版本（OMP 自己从 npm 下载）；Open Artifacts 更新后，`agents update omp`（Desktop：**升级**）用新版本再运行一次；`agents uninstall omp` 运行 `omp plugin uninstall omp-open-artifacts`。之后开一个新的 OMP 会话。`open-artifacts agents guide omp` 会打印同样的步骤。OMP 是按 `~/.omp` 文件夹找到的，插件按那里的包文件识别；这些识别方式和上面的命令都没有在真实的 OMP 上验证过（是从 OMP 的源码读出来的）。
+
 需要 OMP（已用 19.2.1 测试）和 OMP 要求的 Bun 1.4.4 及以上。
 
 ```bash
@@ -26,7 +28,7 @@ omp plugin install ./plugins/omp
 
 ## 从 `omp-open-artifact` 换过来
 
-0.22 及以前这个包叫 `omp-open-artifact`，命令是 `/open-artifact`。换之前它照常能用，`omp plugin upgrade` 还会给它最后一次更新，0.23.0（见[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)）。换装后开一个新的 OMP 会话：
+0.22 及以前这个包叫 `omp-open-artifact`，命令是 `/open-artifact`。换之前它照常能用，`omp plugin upgrade` 还会给它最后一次更新，0.23.0（见[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)）。`open-artifacts agents migrate omp`（Desktop：**迁移**）会先装上新的，再删掉旧的。手动换装，之后开一个新的 OMP 会话：
 
 ```bash
 omp plugin uninstall omp-open-artifact

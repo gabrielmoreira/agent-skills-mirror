@@ -35,6 +35,15 @@ A judge or a child takes 10 to 60 minutes, and what you do meanwhile depends on 
 
 Either way the log holds the start and the task id, so a resumed thread knows one is running and never starts a second judge for the same loop.
 
+## When the app asks again after the run is closed
+
+Cursor adds turns of its own after a run has finished, and a reply to each one is a new message in the chat. Two kinds, both measured on the owner's Mac in the Starkin chat, where 205 of the first kind came after the closed runs.
+
+- "Your previous response was interrupted. Continue from where you left off." The agent host adds it when it retries a turn whose last message is already the agent's own, which is what a stream dropped before its end looks like. The replies it followed were whole in the transcript, so each one was answered with the same closing message again. The host's log for those hours holds `Stream ended without turnEnded`, `Premature close`, `NGHTTP2_INTERNAL_ERROR` and `socket_reset`, and at one point "Agent turn stopped after repeated resume attempts". Cloudflare WARP was installed on that Mac. Neither text is in 100x, so no setting of the skill or the tool makes it.
+- "Briefly inform the user about the task result and perform any follow-up actions." A background job ends and wakes the thread. It came for jobs of earlier days as well.
+
+Answer them as `finish.md` says under "After the run is closed": one line each, and `100x finish --show` for the one resend. What may stop the first kind is the owner's to try: Cursor's HTTP Compatibility Mode (the setting `cursor.general.disableHttp2`), and Cloudflare WARP or a VPN off for a while. Unproven: nobody has reported that either one helped.
+
 ## Where the models come from
 
 - Cursor. `100x helper models`. The effort and the context window are parameters of the model, set with `--effort` and `--context`.

@@ -209,12 +209,7 @@ codex plugin add daymade-codex@daymade-skills
 
 These skills are bundle-only under `daymade-codex`.
 
-**Sol Orchestrator** (parallel local Codex CLI workers):
-```bash
-claude plugin install sol-orchestrator@daymade-skills
-```
-
-For Antigravity CLI or standalone use, follow the [Sol Orchestrator quick setup](./sol-orchestrator/SKILL.md#quick-setup).
+[Sol Orchestrator setup](./sol-orchestrator/SKILL.md#check-the-host-first)
 
 **Claude Code Operations Suite** (shared namespace for Claude Code power-user workflows):
 ```bash
@@ -3453,6 +3448,20 @@ ChatGPT 什么时候重置额度
 banked reset 到了吗
 ```
 
+### **varun-reset-antigravity** - Google Antigravity Quota Reset Tracker
+
+> **Install**: `claude plugin install varun-reset-antigravity@daymade-skills`
+
+Track Google Antigravity quota reset announcements and advance teasers from Varun Mohan (`@_mohansolo`), `@antigravity`, and `@kevinhou22`; inspect live Gemini vs 3P (Claude/GPT) buckets via `agy -p /usage --output-format json`; enforce mechanical attribution claim gates; and record falsifiable forecasts before use-or-lose resets.
+
+[Instructions](varun-reset-antigravity/SKILL.md)
+
+```text
+Who resets Antigravity quota, and did Varun announce a reset today?
+Antigravity 昨天剩 10% 今天怎么满了，只重置了 Gemini 还是 3P 也重置了
+现在有 Antigravity 重置预告吗，要不要赶紧把剩余额度用完
+```
+
 ### **prior-work-retrieval** - Retrieve Proven Work Before Producing
 
 > **Install**: `claude plugin install daymade-claude-code@daymade-skills`
@@ -3832,19 +3841,12 @@ Use ai-quota-calibrator to calibrate my current Antigravity Gemini and Claude qu
 
 ### **sol-orchestrator** - Parallel Local Codex CLI Workers
 
-> **Install**: `claude plugin install sol-orchestrator@daymade-skills`
-
-Coordinate local Codex CLI workers from Claude Code or Antigravity through stdio
-MCP or a standalone CLI.
-
 **When to use:**
 - Split implementation and testing across workers with disjoint write scopes.
 - Verify Git changes independently and send review feedback into an existing Codex session.
 - Use local Codex workers from the Antigravity Swarm board.
 
-**Requirements**: Git, Python 3.10+, and Codex CLI with ChatGPT login on macOS or Linux.
-
-📚 **Documentation**: [Quick setup, MCP registration, and first worker](./sol-orchestrator/SKILL.md#quick-setup).
+[Sol Orchestrator setup](./sol-orchestrator/SKILL.md#check-the-host-first)
 
 ---
 

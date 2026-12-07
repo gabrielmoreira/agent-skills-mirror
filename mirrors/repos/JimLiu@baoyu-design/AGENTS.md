@@ -27,7 +27,7 @@ plain folders on disk.
 npm run build                  # Build CLI, support.js, all 8 editors, Shell, frame-host, DSH plugin
 npm run desktop                # Fresh local Desktop + Vite React/CSS hot updates; rebuild/restart main and runtime on edits (--shared-home: your real library)
 npm run build -- --only cli    # Partial build: cli|support|editors|types|shell|frame|dsh (sea: single executable, only when asked)
-node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/
+node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ (the skill also carries vendor/agent-plugins/)
 npm run typecheck              # TypeScript check across the workspace
 npm test                       # Unit tests (node --test)
 npm run check                  # typecheck + unit tests
@@ -60,6 +60,7 @@ documentation in the same change—both English (`*.md`) and Simplified Chinese 
 | MCP tools, CLI commands, hooks, or comment/wake behavior | `skills/open-artifacts/SKILL.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, and `docs/references/architecture.md`. |
 | The Harness API, `harness-kit`, the Shell embed protocol, harness profiles, or `examples/harness-*` | `docs/integrating*.md` and `docs/integrating/` (EN & zh-CN), `docs/spec/` (EN & zh-CN), `packages/harness-kit/README.md`, the example's README. |
 | Agent app plugins or install steps | `plugins/<app>/README.md`, `plugins/README.md`, `README.md` & `README.zh-CN.md`. |
+| The `open-artifacts agents` command (its subcommands, states, drivers, messages, variables) or Desktop's Agent plugins page | `plugins/README.md` (Install and upgrade), the app's `plugins/<app>/README.md`, `docs/agent-guide.md` & `.zh-CN.md`, `docs/settings.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `docs/references/architecture.md`, `docs/references/build-test-release.md`, `e2e/README.md`. |
 | Where new artifacts go, a settings key, `open-artifacts config`, or a shipped profile's `policy.artifacts` | `docs/settings.md` & `.zh-CN.md`, `plugins/README.md` and the app's `plugins/<app>/README.md`, `docs/spec/profile.md` & `.zh-CN.md`, `docs/references/architecture.md`. |
 | Self-hosting, remotes, or host plugins | `docs/hosting*.md`, `docs/connecting-agents*.md`, `docs/plugins*.md` (both EN & zh-CN), `packages/host/README.md`. |
 | Build scripts, workspace packages, or release workflow | `AGENTS.md`, `docs/references/build-test-release.md`, `docs/references/architecture.md` (and `CONTRIBUTING.md` when local setup or issue guidelines change). |
@@ -69,7 +70,10 @@ See [docs/references/docs-maintenance.md](docs/references/docs-maintenance.md) f
 ## Releasing
 
 Every release gets a `CHANGELOG.md` entry written from commit history; the Publish to npm workflow refuses a tag
-without one and uses the entry as the GitHub release notes. A release is done when that workflow has passed. The
+without one and uses the entry as the GitHub release notes. The same run commits each agent plugin's build to the
+repository its app installs it from (`scripts/publish-plugin-repo.mjs --all`: `open-artifacts-claude-code`, `-codex`,
+`-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy`, `-grok`), the Orca plugin to `open-artifacts-orca` and the
+skill to `open-artifacts-skills`. A release is done when that workflow has passed. The
 website (open-artifacts.ai) is maintained outside this repository and is deployed separately after a release.
 
 1. Raise the version everywhere it is kept (`@openartifactsai/*` packages, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes`, every plugin
@@ -89,10 +93,12 @@ website (open-artifacts.ai) is maintained outside this repository and is deploye
    `docs/references/build-test-release.md` (Releasing, step 7).
 
 Desktop's package and lockfile share the runtime version. Its separate `desktop-vx.y.z` tag triggers
-`.github/workflows/desktop-macos.yml` (Developer ID signing, notarization, native checks, immutable GitHub assets).
-Release packaging also generates `open-artifacts-updates-darwin-arm64.json` from the signed ZIP for the desktop updater,
-plus the files Open Artifact 0.19.x apps update from (`desktop-updates-darwin-arm64.json`, the ZIP under its old name).
-Use `mode=validate` before the first release; secrets live in `macos-release`. See `apps/desktop/RELEASING.md` (EN / zh-CN).
+`.github/workflows/desktop-release.yml`: the macOS build (Developer ID signing, notarization, native checks) and the
+Windows x64 build (Squirrel installer and portable ZIP, unsigned, native checks), published together as immutable
+GitHub assets. Release packaging also generates `open-artifacts-updates-darwin-arm64.json` from the signed ZIP for the
+desktop updater, plus the files Open Artifact 0.19.x apps update from (`desktop-updates-darwin-arm64.json`, the ZIP
+under its old name). Use `mode=validate` before the first release; secrets live in `macos-release`. See
+`apps/desktop/RELEASING.md` (EN / zh-CN).
 
 ## Progressive-loading references
 

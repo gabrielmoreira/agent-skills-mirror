@@ -12,6 +12,13 @@ This is a Pi package (`pi-open-artifacts`) with one extension. It is a full adap
 
 ## Install
 
+`open-artifacts agents list` shows whether Pi has the plugin and which version (Desktop: **Agent plugins** in the
+sidebar). `open-artifacts agents install pi` (Desktop: **Install**) runs `pi install npm:pi-open-artifacts@<version>`,
+pinned to the version of that Open Artifacts (Pi fetches it from npm), and after Open Artifacts is updated, `agents
+update pi` (Desktop: **Update**) runs it again with the newer version; `agents uninstall pi` runs `pi remove
+npm:pi-open-artifacts`. Then run `/reload` in Pi or start a new session. `open-artifacts agents guide pi` prints the
+same steps.
+
 Pi (tested with 1.6.1) on Node.js 22.19 or later, as Pi needs.
 
 ```bash
@@ -25,13 +32,15 @@ runtime the extension starts):
 pi install ./plugins/pi
 ```
 
-To try it for one run without installing it, use `pi -e ./plugins/pi`. Upgrade with `pi update --extensions`.
+To try it for one run without installing it, use `pi -e ./plugins/pi`. Upgrade with `pi update --extensions`; a
+package `agents install` pinned to a version is upgraded with `open-artifacts agents update pi` instead.
 
 ## Switching from `pi-open-artifact`
 
 Up to 0.22 this package was `pi-open-artifact`, with the `/open-artifact` command. It keeps working until you switch,
 and `pi update --extensions` brings it one last update, 0.23.0 (see
-[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). To switch, then start a new Pi session:
+[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). `open-artifacts agents migrate pi`
+(Desktop: **Migrate**) installs the new one, then removes the old one. By hand, then start a new Pi session:
 
 ```bash
 pi remove npm:pi-open-artifact

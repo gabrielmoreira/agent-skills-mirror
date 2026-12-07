@@ -33,7 +33,8 @@ Use these words. Do not invent others.
 | One sandbox per session | One isolated sandbox per session. Each session has its own isolated machine and branch. | `security-page/content.ts` (UNIQUE constraint) | gate cited 2026-07-31 |
 | Agents edit themselves | An agent can edit its own configuration on its session branch and propose the change. A person approves it. | `concepts.md` section 2, beat 5. The code path was not re-read for this row. Re-verify before a launch. | carried over, 2026-10-01 |
 | Parallel work | Thousands of agents in parallel on one config, each on its own cloud computer. | founder-approved proof point, carried over from the pre-kit copy | carried over |
-| Path to `main` | Session work reaches `main` through a change request. Merge is default-deny for agents. | `apps/api/src/projects/routes/change-request-actions.ts:61-101` | 2026-10-01 |
+| Path to `main` | Session work reaches `main` through a change request. Merge is default-deny for agents. Short form, for a story or a headline: "You decide what lands." | `apps/api/src/projects/routes/change-request-actions.ts:61-101`; short form 2026-12-07 (`/stories`) | 2026-10-01 |
+| Multiplayer | Multiplayer AI. One AI for the whole team. Everyone works with the same agents, skills, memory and connectors. Share a session, write in it together, and approve what the agent does. Each message shows who sent it. Anyone with access can pick up where the last person stopped. | `apps/web/src/features/marketing/multiplayer/model.ts` (hero and "together" tab, each checked against guide.mdx "Teams" 2026-10-28); `packages/ui/src/session/participants/session-participants.tsx` (`MessageSenderAbove`) | 2026-12-07 |
 | Permissions | Per-resource permissions for people and agents. Roles, groups, and an audit trail. | `apps/web/content/docs/accounts/index.mdx` | 2026-10-01 |
 | SSO | SAML 2.0 single sign-on and SCIM 2.0. | `security-page/content.ts` gate item 7; `accounts.mdx:92` | 2026-10-01 |
 | Approval gates | Approval gates you set. Off until you set them. | `apps/web/content/docs/project/manifest.mdx:123` (`policy.default_mode` defaults to `allow_all`) | 2026-10-01 |
@@ -75,9 +76,9 @@ Each rule below is a correction the code forced. The *Why* cites the source.
 
 ### Isolation and network
 
-**Rule.** Do not write blanket "microVM isolation". Write "its own isolated machine", and name the provider when the boundary matters. — *Why:* Platinum, the reference provider (`ALLOWED_SANDBOX_PROVIDERS` defaults to `platinum`, `apps/api/src/config.ts:760`), is a Cloud Hypervisor microVM. Legacy Daytona sessions still exist, and Daytona is not. The always-on monitor box is a persistent microVM (`apps/web/content/docs/connect/triggers.mdx:104`). — *Where:* marketing | deck | sales | docs. — *When silent:* "sandbox" or "cloud computer".
+**Rule.** Do not write blanket "microVM isolation". Write "its own isolated machine", and name the provider when the boundary matters. — *Why:* Platinum, the only provider (`ALLOWED_SANDBOX_PROVIDERS` in `apps/api/src/config.ts`), is a Cloud Hypervisor microVM. Sessions from before 2026-12-06 may have run on Daytona, which was not a microVM. Widening this rule now that Platinum is the only provider is a brand decision nobody has taken. — *Where:* marketing | deck | sales | docs. — *When silent:* "sandbox" or "cloud computer".
 
-**Rule.** Name Platinum as the compute provider. Do not list Daytona or E2B as supported compute. — *Why:* Platinum is the reference provider and every new session lands there. Daytona is a legacy fallback with its removal scheduled and no support guarantee. E2B support is discontinued. — *Where:* every surface. — *When silent:* "sandbox" or "cloud computer".
+**Rule.** Name Platinum as the compute provider. Do not list Daytona or E2B as supported compute. — *Why:* Platinum is the only provider. Daytona was removed on 2026-12-06. E2B support is discontinued. — *Where:* every surface. — *When silent:* "sandbox" or "cloud computer".
 
 **Rule.** Do not write "container" in external copy. — *Why:* The sanctioned nouns are "cloud computer" and "sandbox". "Container" reads as shared-kernel and invites the isolation question. — *Where:* marketing | deck | store listing. — *When silent:* "sandbox".
 

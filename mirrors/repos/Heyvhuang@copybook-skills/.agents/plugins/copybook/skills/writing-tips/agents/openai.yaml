@@ -1,5 +1,5 @@
 interface:
-  display_name: "writing-tips"
+  display_name: "Writing tips"
   short_description: "Writing · 4 tips: Orwell's rules, one-line de-AI prompt, README rewrites, task briefs."
 policy:
   allow_implicit_invocation: false

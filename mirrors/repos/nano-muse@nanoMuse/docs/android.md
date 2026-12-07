@@ -2,6 +2,20 @@
 
 Bundled skills in Settings → Skills can be read, exported and switched off. Their name, content and files are managed by the app, so Edit, Update and Delete are unavailable. To customize one, export it and import a copy with a different name. The bundled `skill-creator` guide uses provider-neutral instructions.
 
+Open **Settings → Permissions → Safety level** to choose Cautious, Balanced or
+Unattended. Fresh installations start in Unattended. An update keeps your
+previous safety level, and Reset All selects Balanced. In Unattended, tasks
+you start here can use tools and operate apps for the first time without routine
+approval cards. System permissions and protections still apply. If you enabled
+the original Unattended mode in an earlier build, select it again to
+allow first-use actions. The agent can still ask for missing details. You can
+leave a reason when you decline a chat approval, saved on this phone for matching
+requests.
+
+Screen tasks started in your chat use its safety level when Hands reaches a
+button such as Send. Background screen selects where Hands operates. The task
+reports what completed and which step needs separate permission, if any.
+
 The model sees every skill enabled for the current conversation, including its name, up to 1024 Unicode characters of its description and its actual `SKILL.md` path. Full instructions stay on disk until needed. Importing or updating a skill preserves its complete source, including license, allowed tools and nested metadata. Quoted and multiline descriptions are parsed as text; nested fields cannot replace top-level names or descriptions. File viewing shows the actual source, and editing a skill keeps its existing directory ID. Names without ASCII letters also receive a stable directory ID.
 
 Fields already discarded by an older import need the original file or URL to restore them. Updating from that source keeps the existing skill's enablement and conversation overrides.
@@ -262,6 +276,12 @@ original canvas. Message bubbles, text, accent colors and other screens keep the
 colors. Background images, gradients and theme imports are not included.
 
 Under **Settings → Appearance**, the font-size labels for **Chat Input**, **Message Text** and **App Base** follow the app's language.
+
+## Announcements
+
+Official service announcements appear in a separate card below the main chat header. Tap a card to read it or close its prompt. Settings → Announcements shows all current notices, including ones you dismissed. Dismissal is saved for the selected relay, account and announcement revision. An updated notice can appear again.
+
+The app checks the selected relay on launch and when returning to the foreground, at most once every 15 minutes. Refresh in Settings checks immediately. A failed refresh keeps cached, unexpired notices and does not interrupt a conversation. Notices are plain text, never conversation messages or model instructions; a link opens only when tapped. The app lock also protects this screen.
 
 ## Public sources on this phone
 

@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 511 file(s) materialized.
+Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 512 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 511 fi
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 511 |
+| Files         | 512 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -568,11 +568,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 504 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
 | 505 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
 | 506 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
-| 507 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
-| 508 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
-| 509 | → | [`DESIGN.md`](DESIGN.md) |
-| 510 | → | [`README.md`](README.md) |
-| 511 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 507 | ✓ | [`scripts/a2ui-inline-eval/README.md`](scripts/a2ui-inline-eval/README.md) |
+| 508 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
+| 509 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
+| 510 | → | [`DESIGN.md`](DESIGN.md) |
+| 511 | → | [`README.md`](README.md) |
+| 512 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

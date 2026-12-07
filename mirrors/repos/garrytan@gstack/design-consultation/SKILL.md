@@ -428,7 +428,17 @@ Then Read the `SAVED=` file.
 
 If Aside is not `READY` but `$B` resolved, run `$B goto <url>`, `$B snapshot -i`, `$B screenshot <path>`; confirm URLs with AskUserQuestion first.
 
-Assess fonts, palette, layout, density and aesthetic from site screenshots and snapshots.
+For quantitative type, color, hover, and spacing measurements on any confirmed URL, bind the driver chosen above (`--engine aside` when Aside is `READY` and confirmed, or `--engine browse --browse-bin "$B"` when running headless; or `image <file> <out>` for a reference screenshot):
+
+```bash
+bun --no-env-file --config=/dev/null run ~/.claude/skills/gstack/bin/gstack-design-measure.ts site "https://example-site.com" "$(mktemp -d "${TMPDIR:-/tmp}/design-measure-XXXXXX")" --engine aside
+```
+
+When running headless (`$B`), replace `--engine aside` with `--engine browse --browse-bin "$B"`.
+
+**Reference URL or screenshot taste extraction:** When the user gives a reference URL or screenshot to match or extract taste from (or invokes `/design-taste`), measure it with `gstack-design-measure.ts site|image`, build an interactive specimen canvas with `~/.claude/skills/gstack/design/assets/taste-canvas.js`, and verify fidelity with `gstack-design-measure.ts check <artifact> --digest <digest.json|palette.json>`.
+
+Assess fonts, palette, layout, density and aesthetic from site screenshots, snapshots, and measured digests.
 
 If a site shows a sign-in wall or a bot check, skip it and note why — never ask the user to sign in to a competitor's site for research.
 

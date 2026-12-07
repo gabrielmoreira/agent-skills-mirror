@@ -352,6 +352,12 @@ Use the same fields as `crew-log`, with `type: crew-lessons` and the file's crea
 Each row holds ID, date, author, recipient, kind, status, text, and evidence.
 Status starts `open`. Only a human keep or drop decision changes it to `kept` or `dropped`.
 
+### `type: crew-lessons-archive`
+
+Use the same fields and row layout as `crew-lessons`, with `type: crew-lessons-archive` and the file's creation date.
+`lessons-archive.md` holds only `kept` and `dropped` rows, moved there by a human-run `archive`.
+New lesson IDs count this file too, so an archived ID is never issued again.
+
 Crew files are append-oriented operational records. They do not create entity stubs or trigger daily-note, index, and operation-log propagation.
 The folder can live outside a vault, and jobs already provide their own dated audit trail.
 Existing prototype files retain their original frontmatter and preambles.
@@ -489,6 +495,36 @@ tags: [recurring-task]
 ai-first: true
 ```
 
+### `type: workflow`
+Written by `/obsidian-workflow`. How the owner does one repeated job, in their words: Trigger and input, numbered Steps (each marked `Kind: click` or `Kind: decision`, with judgment calls and checks), Output, Human checks, Where it trips (dated lines), Open questions. A human check is a hard stop for an agent running the job. Lives in the workflows folder (per `references/folder-map.md`).
+```yaml
+date: YYYY-MM-DD
+updated: YYYY-MM-DD
+type: workflow
+status: draft                # draft (has TBDs) | tested (a fresh run worked end to end) | retired
+owner: "[[People/...]]"
+cadence: ""                  # e.g. "weekly Fri", "per new client", "TBD"
+trigger: ""                  # what starts the job
+inputs: []
+outputs: []
+tools: []
+related: []                  # wikilinks to projects and people
+last-tested: YYYY-MM-DD      # or TBD
+tags: [workflow]
+ai-first: true
+```
+
+### `type: corrections-log`
+Written by `scripts/corrections.py` for `/obsidian-correct`. One note per vault, `Corrections Log.md` in the concepts folder (per `references/folder-map.md`). Every answer an agent got wrong from the vault, one `### YYYY-MM-DD - Title` entry each, with `- question:`, `- wrong:`, `- right:`, `- cause:` (`note-wrong` | `search-miss` | `misread` | `missing`), `- fixed-in:` (wikilink) and `- gold:` (vault-relative path) lines. Keep that line shape: the script parses it, and `corrections.py cases` turns each entry into a retrieval test case.
+```yaml
+date: YYYY-MM-DD             # first entry
+updated: YYYY-MM-DD          # newest entry
+type: corrections-log
+entries: 0                   # kept current by the script
+tags: [corrections-log, meta]
+ai-first: true
+```
+
 ### `type: architecture-overview`
 Written by `/obsidian-architect`. The top-level map of a codebase: stack, modules, one diagram, personas. Lives under `Projects/<name>/Architecture/`.
 ```yaml
@@ -497,6 +533,7 @@ type: architecture-overview
 project: "[[Projects/...]]"
 stack: []                    # languages / frameworks detected
 scanned-commit: ""           # the git short-commit the docs reflect (recency anchor)
+codebase-path: ""            # absolute path of the scanned repo; architect_staleness.py runs git there
 tags: [architecture]
 ai-first: true
 ```
@@ -509,6 +546,17 @@ type: architecture-module
 project: "[[Projects/...]]"
 module: ""                   # module name
 path: ""                     # path within the codebase
+scanned-commit: ""
+tags: [architecture]
+ai-first: true
+```
+
+### `type: architecture-tour`
+Written by `/obsidian-architect`: one numbered reading order for a newcomer, built from the scan's `reading_order`. Entry points first, then core modules by how many modules use them, then support.
+```yaml
+date: YYYY-MM-DD
+type: architecture-tour
+project: "[[Projects/...]]"
 scanned-commit: ""
 tags: [architecture]
 ai-first: true

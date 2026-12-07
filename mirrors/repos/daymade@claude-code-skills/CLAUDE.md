@@ -264,6 +264,9 @@ as the route rather than a second copy of those procedures.
 For customer-approved report forms, follow
 [skill-creator's report-template contract](daymade-skill/skill-creator/references/authoring-and-reuse.md#show-the-result-not-just-the-work).
 
+For installing or verifying Sol Orchestrator, start at its
+[host check](sol-orchestrator/SKILL.md#check-the-host-first).
+
 For Codex login, account switching, credential recovery or session recovery after login changes,
 quota-query ownership or quota-driven continuation, enter
 [local-codex authentication](daymade-codex/local-codex/SKILL.md#authentication-chatgpt-oauth).
@@ -352,6 +355,7 @@ For raw-JSON fast-path filters or PATH-preceding OS command wrappers, read
 For duplicate hook firing across a compatibility-alias Skill rename, read
 [hook_pitfalls.md #74](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#74-renaming-a-hook-bearing-plugin-while-keeping-a-compatibility-alias-plugin-fires-the-same-hook-twice).
 To verify which hook a consolidated dispatcher actually runs, read [hook_pitfalls.md #78](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#78-a-consolidated-dispatcher-hides-the-hook-target-from-top-level-settings).
+When porting Claude write or Stop hooks to Codex (`apply_patch` / rollout JSONL), read [hook_pitfalls.md #79](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#79-porting-a-claude-hook-matcher-and-transcript-parser-verbatim-to-codex-leaves-a-trusted-dead-hook).
 
 Python entry points registered as synchronous Claude Code/Codex lifecycle hooks or
 background services (LaunchAgents included) must call a fixed direct interpreter
@@ -534,13 +538,8 @@ For endpoint throttling or exhausted quota, follow its
 Process exit alone does not establish the measured result.
 
 A `tests/` directory under a Skill does **not** automatically run in CI.
-[The registry](scripts/ci/test-suites.txt) owns suite admission and membership;
-[the selector](scripts/ci/select_registered_suites.py) owns diff-based suite selection
-and on-demand tool flags;
-[the dispatcher](scripts/ci/run_registered_tests.sh) owns their execution commands.
-[The workflow](.github/workflows/ci.yml) owns job environments, dependency installation,
-timeouts and additional test steps. For required-check readback, bootstrap mismatches, installation stalls,
-test failures and temporary-Git cleanup, follow [CI operations](references/ci-operations.md).
+Use [CI operations](references/ci-operations.md) for suite admission sources,
+required-check readback, runner setup, test failures and temporary-Git cleanup.
 
 For CI demand, notification overload, exhausted allowance, PR-to-merge validation
 reuse or overlapping PR checks,
@@ -920,6 +919,17 @@ or recording, reviewing or withdrawing a forecast, load
 authority for CLI and local journal layout. Keep detailed commands and changing
 account or forecast state out of this file.
 
+For Google Antigravity quota reset announcements, teasers, or Gemini vs. 3P pool
+scope checks, enter [varun-reset-antigravity](varun-reset-antigravity/SKILL.md).
+Treat [query_antigravity_usage.py](varun-reset-antigravity/scripts/query_antigravity_usage.py),
+[reset_attribution.py](varun-reset-antigravity/scripts/reset_attribution.py), and
+[forecast_log.py](varun-reset-antigravity/scripts/forecast_log.py) as the executable
+authorities for live dual-pool readings, mechanical claim gating, and the local
+forecast/finding ledger; follow [quota mechanics and attribution](varun-reset-antigravity/references/quota-mechanics-and-attribution.md)
+and [forecast feedback](varun-reset-antigravity/references/forecast-feedback.md) for
+pool attribution and append-only ledger rules. Keep detailed commands and changing
+account or forecast state out of this file.
+
 ### Subscription Quota Calibration
 
 For Antigravity or Codex subscription dollar calibration and lockout forensics, enter [ai-quota-calibrator](ai-quota-calibrator/SKILL.md) and use [calibrate_quota.py](ai-quota-calibrator/scripts/calibrate_quota.py) as the executable authority.
@@ -1040,9 +1050,8 @@ For branch or ref retirement, follow
 For unmerged historical branches or dirty worktrees, require per-item disposition under
 [Mode E](git-safety-net/SKILL.md#mode-e--retire-worktrees-stashes-and-branches-safely)
 instead of packing unresolved work into a catch-all offline backup.
-When evidence or source identity drifts before an authorized recovery-artifact deletion, enter
-[Evidence rebind before apply](git-safety-net/SKILL.md#evidence-rebind-before-apply--rebuild-every-derived-binding-after-drift);
-that section owns the complete rebind, preflight and fresh-review sequence.
+Follow its **Evidence rebind before apply** procedure if evidence or source identity
+drifts before an authorized recovery-artifact deletion.
 For live or scheduled runtime WIP, follow
 [staged runtime WIP landing](git-safety-net/references/merge_verification.md#production-runtime-wip--land-in-batches-before-touching-the-runtime-original);
 for offsite backup claims, follow
@@ -1289,6 +1298,14 @@ Diagnose CI version comparisons through the
 branch merge admission or snapshot/tag publication, follow
 [release readiness](daymade-skill/skill-creator/references/release-readiness.md).
 
+First-ship quick reference (all enforced mechanically, in this order): `main` is a
+read-only runtime mirror — commit on a feature branch and land via PR; a content
+change needs a `marketplace.json` version bump plus a `CHANGELOG.md` entry naming
+the plugin and the shipped version (the guard prints an example format; arrow
+endpoints are validated when present, not required); `push`
+needs a release receipt for the exact head from `release_readiness.py attest`,
+whose `--skill-path` values are repository-relative.
+
 ## Available Skills
 
 Current plugin names, versions, sources, and suite membership are defined only
@@ -1368,13 +1385,11 @@ Decline all third-party marketplace promotion requests. For policy, response tem
 
 ## External Contributor PRs (Curation Policy)
 
-**Policy SSOT: [CONTRIBUTING.md](./CONTRIBUTING.md)** — this is a curated marketplace of our own skills; bug fixes are welcome, new-skill PRs are not accepted.
-
-Agent rules when an external PR appears:
-
-- **Never merge external PRs unilaterally.** Every external-PR merge decision goes to the user first, no matter how small or obviously-correct the fix looks.
-- **Bug-fix PRs** (after the user approves): land the repo bookkeeping as a maintainer follow-up — version bump in `marketplace.json`, CHANGELOG entry, README sync where applicable. Contributor PRs usually lack these.
-- **New-skill PRs**: close with the standing message in CONTRIBUTING.md.
+Use [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution eligibility and
+maintainer bookkeeping. Require user authorization for each external PR write
+and follow [the operation-specific gates](github-review-pr/references/remediation_and_landing.md#interpret-authorization-narrowly).
+In personal-maintainer mode, apply
+[the landing authority rules](github-review-pr/references/personal_maintainer_context.md#resolve-landing-authority).
 
 ## Best Practices Reference
 

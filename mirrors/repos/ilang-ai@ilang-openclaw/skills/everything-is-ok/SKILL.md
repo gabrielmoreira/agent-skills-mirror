@@ -2,7 +2,7 @@
 name: everything-is-ok
 description: "无所不能 — Universal prompt compression protocol. Translate natural language into compressed iLang syntax. Text-to-text translator only — does not access files, URLs, or external resources. iLang has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM. Instruction-only, no code, no credentials."
 version: 1.0.5
-author: ilang-ai
+author: iLang Inc.
 homepage: https://ilang.ai
 tags:
   - prompt
@@ -83,5 +83,5 @@ iLang has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and G
 
 MIT — Free to use, share, and build on.
 
-© 2026 iLang Research, iLang Inc., Canada.
+© 2026 iLang Inc., Canada.
 

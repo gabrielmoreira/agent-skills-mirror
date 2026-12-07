@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `legeling/PromptHub` — 26 default patterns, 6 followed patterns, 30 file(s) materialized.
+Mirror of `legeling/PromptHub` — 26 default patterns, 7 followed patterns, 43 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `legeling/PromptHub` — 26 default patterns, 6 followed patterns, 30 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 30 |
+| Followed pats | 7 |
+| Files         | 43 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,11 +52,12 @@ Mirror of `legeling/PromptHub` — 26 default patterns, 6 followed patterns, 30 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/README.md`
-- `spec/rules/document-routing-rules.md`
-- `spec/rules/testing-standards.md`
-- `spec/README.md`
-- `spec/rules/issue-management-rules.md`
-- `spec/workflow/04-verification/README.md`
+- `docs/subsystems/README.md`
+- `docs/code-standards.md`
+- `docs/testing-standards.md`
+- `docs/adr/README.md`
+- `LESSONS.md`
+- `docs/testing-playwright-agents.md`
 
 ## File Index
 
@@ -83,17 +84,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`.agents/skills/spec-init/scripts/spec-init.sh`](.agents/skills/spec-init/scripts/spec-init.sh) |
 | 18 | ✓ | [`.agents/skills/spec-init/SKILL.md`](.agents/skills/spec-init/SKILL.md) |
 | 19 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 20 | ✓ | [`docs/cloudflare-workers.md`](docs/cloudflare-workers.md) |
-| 21 | ✓ | [`docs/web-self-hosted.md`](docs/web-self-hosted.md) |
-| 22 | ✓ | [`spec/knowledge/behavior/skills.md`](spec/knowledge/behavior/skills.md) |
-| 23 | ✓ | [`spec/rules/storage-evolution-rules.md`](spec/rules/storage-evolution-rules.md) |
-| 24 | ✓ | [`spec/rules/submission-traceability-rules.md`](spec/rules/submission-traceability-rules.md) |
-| 25 | → | [`docs/README.md`](docs/README.md) |
-| 26 | → | [`spec/README.md`](spec/README.md) |
-| 27 | → | [`spec/rules/document-routing-rules.md`](spec/rules/document-routing-rules.md) |
-| 28 | → | [`spec/rules/issue-management-rules.md`](spec/rules/issue-management-rules.md) |
-| 29 | → | [`spec/rules/testing-standards.md`](spec/rules/testing-standards.md) |
-| 30 | → | [`spec/workflow/04-verification/README.md`](spec/workflow/04-verification/README.md) |
+| 20 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 21 | ✓ | [`docs/adr/ADR-20260801-001-web-agent-server-host-inventory.md`](docs/adr/ADR-20260801-001-web-agent-server-host-inventory.md) |
+| 22 | ✓ | [`docs/adr/ADR-20260802-001-web-agent-service-parity.md`](docs/adr/ADR-20260802-001-web-agent-service-parity.md) |
+| 23 | ✓ | [`docs/adr/ADR-20260811-001-storage-authority-and-evolution.md`](docs/adr/ADR-20260811-001-storage-authority-and-evolution.md) |
+| 24 | ✓ | [`docs/adr/ADR-20260820-001-desktop-settings-authority.md`](docs/adr/ADR-20260820-001-desktop-settings-authority.md) |
+| 25 | ✓ | [`docs/cloudflare-workers.md`](docs/cloudflare-workers.md) |
+| 26 | ✓ | [`docs/contributing.md`](docs/contributing.md) |
+| 27 | ✓ | [`docs/subsystems/cli.md`](docs/subsystems/cli.md) |
+| 28 | ✓ | [`docs/subsystems/desktop-shell.md`](docs/subsystems/desktop-shell.md) |
+| 29 | ✓ | [`docs/subsystems/media-workbench.md`](docs/subsystems/media-workbench.md) |
+| 30 | ✓ | [`docs/subsystems/prompt-library.md`](docs/subsystems/prompt-library.md) |
+| 31 | ✓ | [`docs/subsystems/release-ci.md`](docs/subsystems/release-ci.md) |
+| 32 | ✓ | [`docs/subsystems/rules-mcp.md`](docs/subsystems/rules-mcp.md) |
+| 33 | ✓ | [`docs/subsystems/skills-plugins.md`](docs/subsystems/skills-plugins.md) |
+| 34 | ✓ | [`docs/subsystems/storage-sync.md`](docs/subsystems/storage-sync.md) |
+| 35 | ✓ | [`docs/subsystems/web-mobile.md`](docs/subsystems/web-mobile.md) |
+| 36 | ✓ | [`docs/web-self-hosted.md`](docs/web-self-hosted.md) |
+| 37 | → | [`docs/adr/README.md`](docs/adr/README.md) |
+| 38 | → | [`docs/code-standards.md`](docs/code-standards.md) |
+| 39 | → | [`docs/README.md`](docs/README.md) |
+| 40 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
+| 41 | → | [`docs/testing-playwright-agents.md`](docs/testing-playwright-agents.md) |
+| 42 | → | [`docs/testing-standards.md`](docs/testing-standards.md) |
+| 43 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

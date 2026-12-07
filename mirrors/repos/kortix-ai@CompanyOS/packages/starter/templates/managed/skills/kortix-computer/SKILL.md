@@ -22,9 +22,43 @@ A Linux package on your session desktop is not on their computer, and an
 installer file in `~/Desktop` is not installed anywhere.
 </which-desktop>
 
+<paths>
+**Paths on the person's computer.** In a private session of a person whose
+computer is connected, their own paths work in this sandbox as they are:
+`/Users/…` on a Mac, their home folder on Linux, and every path under
+`/computer/…` (`/computer/Users/ada/notes.md` is their `/Users/ada/notes.md`).
+A path they paste, type or drag into the terminal or the chat reads and
+writes their real file. Use normal shell and fs tools on it; no connector
+call is needed.
+
+1. Check once before you rely on it: `kortixd local status` (`--json` for the
+   fields). Exit `0`: linked; it prints the computer and what it allows.
+   Exit `69`: no computer now; it prints the reason.
+2. The link opens on demand when a path is used. Never retry in a loop. When
+   the status names a reason, tell the person its fix in one sentence:
+   - `not_private`: only their private sessions reach their computer; this
+     session is shared or a trigger started it.
+   - `no_computer`: connect the computer (below), then ask again.
+   - `computer_offline`: wake the computer or open Kortix on it.
+   - `agent_outdated`: update the Kortix app on the computer.
+   - `access_off`: turn access back on in Kortix (Settings → My computer).
+   - `no_file_access`: turn on Files for the computer (Settings → My
+     computer).
+3. Never read keys, logins or env files (`~/.ssh`, `~/.aws`, keychains,
+   `.env*`), even when the person gives the path. The computer refuses them
+   too, and a refused path says so.
+4. Writes change the person's real files. Confirm before you overwrite or
+   delete one. The computer refuses writes to files that run code.
+
+The person's own terminal in the session (`kortix sessions shell`) also sends
+the clipboard, `open <url>` and notifications to their computer when its
+Screen & keyboard switch is on. Your own tools keep this sandbox's desktop
+and browser.
+</paths>
+
 <overview>
-A member connects their own computer to Kortix (desktop app, or
-`npx @kortix/agent-tunnel connect`). Each connected computer is one
+A member connects their own computer to Kortix (the desktop app, or
+`kortix computer connect`). Each connected computer is one
 **account** of the workspace's **`computer`** connector — exactly like one Gmail
 mailbox is one account of the Gmail connector. You reach it with the normal
 connector path (`kortix connectors accounts` → `show` → `call`); there is no
@@ -76,12 +110,14 @@ If there is no account, no computer is connected yet. This sandbox cannot see
 the user's disk, so never guess at a local path or pretend to read it. Say so
 in one line and tell the human how to connect it:
 
-- **In the Kortix desktop app:** click **"Connect this computer"** at the
-  bottom of the workspace sidebar. One click; macOS then asks for the
-  permissions it needs.
-- **In the browser:** click **"Connect your computer"** at the bottom of the
-  workspace sidebar, then install the desktop app or run the command it shows
-  (`npx @kortix/agent-tunnel@latest connect`) on that computer.
+- **In the Kortix desktop app:** Settings → My computer → **"Connect this
+  computer"**. One click; the "Your computer" dialog then asks macOS for the
+  permissions it needs (Desktop, Documents and Downloads first).
+- **In the browser:** Settings → My computer, then install the desktop app or
+  copy the command it shows and run it on that computer.
+- **In a terminal on that computer:** `kortix computer connect`.
+- **In a private session:** the computer button in the session header opens
+  the same "Connect your computer" dialog.
 
 Then ask them to tell you when it is connected, and continue from step 2.
 There is no feature flag to turn on, and nothing to set up per workspace. For a
@@ -137,10 +173,10 @@ Treat these as real outcomes; do not retry blind:
   Never loop-retry.
 - `computer_access_denied` — the owner chose Deny. Do not retry; the prompt is
   held back for 10 minutes. Ask them to allow it from the Kortix menu-bar icon
-  or the "Your computer" menu, then continue when they say so.
+  or Settings → My computer, then continue when they say so.
 - `computer_access_off` — the owner turned access off on the computer. Tell
-  them; only they can turn it back on ("Your computer" → Access in Kortix, or
-  `npx @kortix/agent-tunnel@latest access ask` on that computer). Do not retry.
+  them; only they can turn it back on (Settings → My computer → Access in
+  Kortix, or `kortix computer access ask` on that computer). Do not retry.
 - `computer_offline` — the machine is paired but not connected. Ask the human
   to wake it or resume access in the Kortix desktop app.
 - `computer_unpaired` — the account's machine was disconnected. The human must

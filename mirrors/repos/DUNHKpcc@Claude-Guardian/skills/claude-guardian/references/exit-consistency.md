@@ -22,7 +22,8 @@
 
 - **Android：**内核就是 Linux，天生不用担心。
 - **Mac 和 iOS：**和 Linux 的 TTL 差异不大。
-- **Windows：**UA 说是 Windows，网站预期的 TTL 在 128 左右（Windows 默认值），经 Linux 出口看到的是 64 左右（Linux、macOS、iOS、Android 的默认值），差得最远。Windows 用户在 Linux 客机里使用，按 [VM 路线](vm-guidance.md)装 Omarchy 客机；或者走 [VPS 路线](vps-guidance.md)，直接在 Linux 开发机上用。
+- **Windows：**UA 说是 Windows，网站预期的 TTL 在 128 左右（Windows 默认值），经 Linux 出口看到的是 64 左右（Linux、macOS、iOS、Android 的默认值），差得最远。Windows 用户在 Linux 客机里使用，按 [VM 路线](vm-guidance.md)装 Omarchy 客机；或者走 [VPS 路线](vps-guidance.md)，直接在 Ubuntu 开发机上用，或选 Windows VPS（推荐 4 核 8G，使用 Windows 官方 RDP 远程桌面连接）并直接以该 Windows VPS 自身 IP 作为出口（浏览器与出口同为 Windows，TTL 与 UA 一致；若再经 Linux 节点转发仍存在跨系统差异）。
+- **自建梯落地机也用 Windows：**最终落地机为 Windows 时，TCP 指纹能和本机 Windows 对齐（再经 Linux 家宽／节点转发则最后一跳仍是 Linux），但成本高于 Linux、缺少 BBR 生态、3x-ui 等面板与脚本以 Linux 为主，且同一节点给手机（iOS／Android，TTL 64）用会反过来不匹配，代理两段延迟差仍在。愿意买 Windows VPS 时，直接走 [VPS 路线](vps-guidance.md)（4 核 8G + 官方 RDP）更省事；坚持走自建梯，仍以 Linux 落地机为主。
 
 自建出口的系统在服务器上用 `cat /etc/os-release` 查。
 

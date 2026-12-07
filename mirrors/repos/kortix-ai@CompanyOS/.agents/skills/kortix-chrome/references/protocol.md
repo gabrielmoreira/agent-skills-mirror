@@ -153,10 +153,17 @@ the browser again.
 
 ## 5. Bridge (extension ↔ kortixd)
 
-The extension opens `wss://<api><bridgePath>&token=<kortix_oat_>`. The API
-preview proxy authenticates the token, checks access to the sandbox, and
-forwards to kortixd port 8000 with a signed `X-Kortix-User-Context`. kortixd
-accepts the upgrade only with a valid user context and the current `ticket`.
+The extension never puts its `kortix_oat_` token in the bridge URL (CASA ADA
+2.1.1). Before each dial it sends `POST <api>/v1/p/ws-ticket` with
+`Authorization: Bearer <kortix_oat_>` and `{"sandbox_id", "port"}` from the
+`bridgePath`, then opens `wss://<api><bridgePath>&ws_ticket=<ticket>`. The
+ticket lives 60 s, names that sandbox and port, and opens one socket
+(`apps/chrome-extension/src/background/bridge-url.ts`). An API without the
+route answers 404, and the extension falls back to the deprecated `&token=`.
+The API preview proxy redeems the ticket, checks access to the sandbox, strips
+`ws_ticket` and `token`, and forwards to kortixd port 8000 with a signed
+`X-Kortix-User-Context`. kortixd accepts the upgrade only with a valid user
+context and the current `ticket`.
 One bridge per sandbox. A new valid dial replaces the old one.
 
 Frames are JSON text. `c` is a kortixd-assigned CDP client id (string).

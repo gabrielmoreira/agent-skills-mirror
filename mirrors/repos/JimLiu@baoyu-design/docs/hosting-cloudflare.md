@@ -4,7 +4,8 @@
 
 **At the end** you will have an Open Artifacts site running on Cloudflare: the app at
 `https://open-artifacts.<your-subdomain>.workers.dev`, each artifact at `https://art-….example.com`, with no server of
-your own to look after. Your agents publish to it; people sign in and open what is shared with them.
+your own to look after. Your agents publish to it; people sign in and open what is shared with them. To deploy from
+GitHub Actions instead of your computer, see [Deploy from GitHub Actions](#deploy-from-github-actions).
 
 **Before you start** you need:
 
@@ -41,6 +42,32 @@ this guide, so their exact output is not quoted; the names in it are placeholder
 an upgrade (deploying a newer version over the site), Cloudflare Access, Workers Free, costs, a removal, and the
 one-zone layout with the app on a Custom Domain ([One domain for both](#one-domain-for-both), run only under
 `wrangler dev`).
+
+## Deploy from GitHub Actions
+
+This project automates the steps below:
+[open-artifacts-cloudflare-deploy](https://github.com/openartifactsai/open-artifacts-cloudflare-deploy), a template
+repository whose workflows call the [deploy kit](https://github.com/openartifactsai/open-artifacts-deploy-kit). Your
+repository holds a `deployment.yaml` (the release tag, the domains, the settings); its Deploy workflow builds that
+release and creates the same layout with Pulumi: the D1 database, the Worker, the wildcard DNS record and route, the
+cron trigger.
+
+1. Create a [Pulumi Cloud](https://app.pulumi.com/signup) account, which keeps the deployment state. The free plan is
+   enough.
+2. On the template, click **Use this template** to create your repository. It can be private.
+3. In `deployment.yaml`, set `domains.content` to your unused zone. The app stays on `workers.dev`, or set
+   `domains.app` to a host name on another zone of the same account, which becomes a Custom Domain.
+4. Add the repository Variables (the Cloudflare account ID, the Pulumi stack name) and Secrets (a Cloudflare API
+   token, a Pulumi Cloud token, `OA_SIGNING_KEYS`, `OA_OWNER_KEY`, and optionally `OA_AUTH`).
+5. Run *Actions > Deploy* with **initialize_stack** checked.
+
+The template's README has the details and the token's permissions. What differs from the manual steps:
+
+- Before anything changes, a plan check refuses every delete or replacement; the database and the Worker are
+  protected. A smoke test runs after each deploy.
+- It only creates: it refuses a zone that already has records under its apex, or an existing Worker or database of the
+  same name, so it does not take over a site deployed by hand from this guide.
+- [One domain for both](#one-domain-for-both) is not supported.
 
 ## The layout
 

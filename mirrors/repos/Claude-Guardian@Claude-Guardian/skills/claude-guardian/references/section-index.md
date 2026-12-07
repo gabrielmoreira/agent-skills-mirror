@@ -440,7 +440,7 @@ VM 路线：客机系统、网卡、出口与防火墙（8 节）
 
 ## vps-guidance.md
 
-VPS 路线：开发机（环境一致）（14 节）
+VPS 路线：开发机（环境一致）（16 节）
 
 - [核心：环境一致](vps-guidance.md#核心环境一致)
 - [服务器怎么选](vps-guidance.md#服务器怎么选)
@@ -448,6 +448,8 @@ VPS 路线：开发机（环境一致）（14 节）
 - [出口：两种情况](vps-guidance.md#出口两种情况)
 - [线路优化](vps-guidance.md#线路优化)
 - [创建与连接](vps-guidance.md#创建与连接)
+  - [Ubuntu 24.04（SSH）](vps-guidance.md#ubuntu-2404ssh)
+  - [Windows（官方 RDP 远程桌面，推荐 4 核 8G）](vps-guidance.md#windows官方-rdp-远程桌面推荐-4-核-8g)
 - [服务器保活：按配置定内存预算，防 OOM 失联（Agent 操作前必做）](vps-guidance.md#服务器保活按配置定内存预算防-oom-失联agent-操作前必做)
 - [开发环境与 Claude Code](vps-guidance.md#开发环境与-claude-code)
 - [临时远程浏览器（远程桌面）](vps-guidance.md#临时远程浏览器远程桌面)

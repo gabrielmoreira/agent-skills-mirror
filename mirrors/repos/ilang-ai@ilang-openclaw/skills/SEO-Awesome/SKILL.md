@@ -4,7 +4,7 @@ name: SEO-Awesome
 displayName: SEO-Awesome
 version: 1.2.6
 summary: First-party Google API data-driven pSEO automation framework. From keyword research to bulk page generation to auto-review.
-author: ilang-ai
+author: iLang Inc.
 license: MIT
 tags: [seo, pseo, monetization, google-api, automation]
 homepage: https://ilang.ai

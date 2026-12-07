@@ -1,0 +1,85 @@
+# Skill 与 Plugin 生态（Skills & Plugins）
+
+本子系统负责 Skill 与 Plugin 的本地托管库、多文件目录包校验、远端商店/Git 导入、安全扫描，以及向各类 AI Agent 原生目录的分发、卸载与更新同步。
+
+---
+
+## 1. 职责与边界
+
+- **SQLite 元数据 + 目录包文件**：Skill 与 Plugin 的元数据、标签、收藏、来源信息与版本历史由 SQLite 管理；完整目录包文件（含 `SKILL.md`、嵌套文本与二进制资源、原生 manifest）落盘在受管存储目录中，保持整包无损读写与导出。
+- **所有权区分**：严格区分「PromptHub 托管包/受管副本」与「用户外部原目录/外部软链」。删除或卸载托管记录前明确提示所有权范围，避免误删用户外部仓库。
+- **平台分发策略**：按 `packages/shared/constants/skill-distribution-targets.ts` 与平台能力矩阵决定复制（copy-only，如 Cherry Studio）或受管软链分发；所有路径写入受目录穿越与软链逃逸保护。
+
+---
+
+## 2. 核心源码路径与关键符号
+
+| 层级 | 源码路径 | 关键职责与符号 |
+| --- | --- | --- |
+| 共享常量与校验 | `packages/shared/constants/skill-package.ts`、`packages/shared/constants/skill-distribution-targets.ts`、`packages/shared/utils/skill-file-snapshot.ts` | Skill 包结构限制、分发目标配置、`SKILL_SNAPSHOT_SYNC_VERSION` 与无损编码快照校验 |
+| SQLite 数据层 | `packages/db/src/skill.ts`、`packages/db/src/skill-metadata.ts`、`packages/db/src/plugin.ts` | `SkillDB`、`PluginDB`、版本历史、标签与指纹算法字段 |
+| Core Skill/Plugin 库 | `packages/core/src/skills/git-exclude.ts`、`packages/core/src/skills/distribution-self-heal.ts`、`packages/core/src/skills/platform-service.ts`、`packages/core/src/canonical-plugin-library.ts`、`packages/core/src/git-package-directory.ts`、`packages/core/src/plugin-library/service.ts`、`packages/core/src/plugin-library/package-materialization.ts`、`packages/core/src/plugin-library/distribution.ts`、`packages/core/src/plugin-library/marketplace.ts` | 项目级 `.git/info/exclude` 零污染管理、外部同名 Skill 双向裁决、删源 Dangling 断链自愈、Plugin 托管库、Git/归档包物化、校验、分发与商店索引整合 |
+| Desktop Skill 主进程 | `apps/desktop/src/main/services/skill-installer.ts`、`apps/desktop/src/main/services/skill-installer-remote-package.ts`、`apps/desktop/src/main/services/skill-package-download.ts`、`apps/desktop/src/main/services/skill-safety-scan.ts`、`apps/desktop/src/main/services/skill-platform-symlink-reconciliation.ts`、`apps/desktop/src/main/services/skill-repo-sync.ts` | 远程 Git / HTTPS 归档回退下载、压缩包解压防护、静态预检安全扫描、历史软链协调与仓库同步 |
+| Desktop Plugin 主进程 | `apps/desktop/src/main/services/desktop-plugin-distribution.ts`、`apps/desktop/src/main/services/plugin-native-installation.ts`、`apps/desktop/src/main/services/codex-plugin-service.ts`、`apps/desktop/src/main/ipc/plugin.ipc.ts`、`apps/desktop/src/main/ipc/plugin-codex.ipc.ts` | 多原生 manifest 识别、Desktop/Codex 原生分发与隔离导入缓存 |
+| Desktop 渲染层 | `apps/desktop/src/renderer/stores/skill.store.ts`、`apps/desktop/src/renderer/stores/plugin.store.ts`、`apps/desktop/src/renderer/components/plugin/PluginManager.tsx`、`apps/desktop/src/renderer/services/github-skill-store.ts`、`apps/desktop/src/renderer/services/clawhub-store.ts` | Skill/Plugin 视图状态、商店浏览、批量标签与源更新工作流 |
+| 四合一静态市场底座 | `packages/core/src/market/market-engine.ts`、`packages/core/src/market/market-fetcher.ts`、`services/market-edge/src/worker.ts`、`scripts/build-market-registry.mjs` | 跨 Prompt / Skill / MCP / Plugin 复用的零后端静态分发引擎（L0 + 10m SWR + 5s 镜像竞速）、0 成本 Cloudflare Edge Worker/KV 匿名热度服务与社区上游聚合构建器 |
+
+---
+
+## 3. 状态流转与核心契约
+
+### 3.1 Skill 远程安装与无 Git 回退
+
+- 从公开 GitHub / GitLab 仓库导入 Skill 时，优先使用受控传输拉取完整目录包；在 Desktop 端宿主缺少 `git` 可执行文件时，自动回退至有界 HTTPS 归档下载与安全解压（`skill-package-download.ts`、`skill-archive-extractor.ts`）。
+- 导入前经 `skill-validator.ts` 与 `skill-safety-scan.ts` 校验入口文件、嵌套路径与预检安全报告（`safetyReport.scanMethod` 保留来源元数据）；导入失败或中断时保留原托管库完好，不残留半成品目录。
+
+### 3.2 Plugin 多原生 Manifest 与隔离导入
+
+- Plugin 导入先进入隔离缓存目录校验（避免与 canonical 命名空间冲突），识别受支持平台的原生 manifest 结构，并按相对路径排序生成确定性多文件快照。
+- 本地 Plugin 来源位置通过设备投影持久化并校验；批量修改 Plugin 标签若出现部分失败，保留失败项选择与输入，允许仅重试失败条目。
+
+### 3.3 启动迁移、历史软链修复与分发自愈
+
+- 应用升级启动时，遇到无法识别的旧 Skill 目录会完整保留原文件并继续启动，不阻断主流程；受管历史软链由 `skill-platform-symlink-startup.ts` 与 `skill-platform-symlink-reconciliation.ts` 协调修复。
+- **项目级 `.git/info/exclude` 零 Git 污染**：`packages/core/src/skills/git-exclude.ts` 在项目级分发（兼容标准 `.git` 与 Git worktree `.git` 指针/`commondir`）时通过独立受管标记块维护 `.git/info/exclude`，不触碰项目 `.gitignore`，卸载时自动清理受管块并保留用户手工规则。
+- **外部同名 Skill 双向裁决**：`getSkillMdInstallStatusDetailsForSkill` 在检测到外部非托管同名目录时附带 `sameNameConflict`（含双侧路径、更新时间、文件数与摘要）；用户经 `skill:resolveSameNameConflict` 可选择 `keep_agent`（保留原件跳过）或 `use_library`（先完整备份 Agent 原件至 `backups/skill-conflicts/` 再替换为库版）。
+- **外部删源 Dangling 断链阻断与清理**：当本地源目录被外部删除或目标软链失效时，状态标为 `dangling` 并以 `source-dangling` 错误码阻止继续分发；用户可通过 `skill:cleanupDangling` 清理失效软链、激活记录与孤立源绑定。
+
+### 3.4 四合一零后端市场底座与上游聚合
+
+- `packages/core/src/market/*` 为 Prompt / Skill / MCP / Plugin 提供统一的静态索引拉取引擎、可信镜像 5 秒宽限竞速、安全头剥离与匿名热度统计（60 分钟缓存）。
+- `scripts/build-market-registry.mjs` 负责社区 PR 静态索引构建与上游适配（Official MCP Registry、Skills.sh、`marketplace.json`、GitHub Topic 且默认过滤 archived/fork 仓库），全部条目强制标记 `curated` / `upstream` / `unreviewed` 三级信任标签。
+- `services/market-edge/src/worker.ts` 为独立部署的 0 成本 Cloudflare Worker 模板，提供 R2 主读 + GitHub `dist` Raw 降级与 KV 匿名安装计数（严格白名单与每分钟限流，不接收任何用户隐私字段）。
+
+---
+
+## 4. 重要约束与故障语义
+
+- **路径与解压安全**：严禁解压或写入指向托管根目录之外的路径穿越条目、绝对路径与软链接逃逸；拒绝隐藏保留路径与超限文件体积。
+- **URL 协议白名单**：Skill 的 `source_url`、`content_url` 仅允许 `http:` / `https:`；`icon_url` 仅允许 `http:` / `https:`、相对应用资源或受支持的 `data:image/*;base64`；Markdown 相对链接解析拒绝 `javascript:` / `file:`。
+- **无损快照能力协商**：含完整多文件 Skill 包的同步快照携带 `SKILL_SNAPSHOT_CAPABILITY` 能力标识，防止旧版或不具备无损读写能力的客户端静默丢弃嵌套文件。
+- **请求归属竞态保护**：切换 Skill 查看平台安装状态时，异步读取结果按请求序号与当前 Skill ID 校对，过期响应与旧错误不得覆盖当前视图。
+
+---
+
+## 5. 定向验证命令
+
+```bash
+pnpm typecheck && pnpm typecheck:tests
+
+# Core Plugin / Skill / 市场底座契约测试
+pnpm --dir packages/core exec vitest run \
+  tests/canonical-plugin-library.test.ts \
+  tests/canonical-skill-sources.test.ts \
+  tests/plugin-metadata-migration.test.ts \
+  tests/market-engine.test.ts \
+  tests/market-edge-worker.test.ts \
+  tests/prompt-store-service.test.ts \
+  tests/skill-distribution-self-heal.test.ts
+node --test scripts/build-market-registry.test.mjs
+
+# Desktop Skill / Plugin 集成与单元回归
+pnpm --dir apps/desktop exec vitest run \
+  tests/unit/components/plugin-manager-library.test.tsx \
+  tests/unit/main/skill-installer-utils.test.ts
+```

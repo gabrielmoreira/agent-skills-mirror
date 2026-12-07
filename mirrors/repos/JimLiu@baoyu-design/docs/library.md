@@ -189,6 +189,9 @@ open-artifacts folder share <id> --stop --site <site>
   stopping, or `open-artifacts share <id> --stop --keep-in-folders`). Stopping its share altogether (**Stop
   everywhere**) leaves it out of the folders' shares on that site from then on. See [An artifact in a shared
   folder](sharing.md#an-artifact-in-a-shared-folder).
+- **Taken down by the share service**, an artifact is left out of the folder's snapshot share there; restored with its
+  files, it is in the folder again and goes with it. See [When the share service takes a share
+  down](sharing.md#when-the-share-service-takes-a-share-down).
 - **Stopping** a snapshot folder takes its link down; its artifacts with no page of their own end with it, those with
   a link of their own stay. On a live site the folder becomes yours alone again and stays in your library there.
 
@@ -228,7 +231,8 @@ open-artifacts folder move <artifact|folder> <folder> --yes --publish # moved an
 - What joins one waits, not sent, unless you say `--publish`; it goes with the next send.
 - A move that joins or leaves no shared folder just happens. A move asked from an agent's session is never asked and
   never sent: it only moves, and what joins waits for you.
-- An artifact in the **trash** leaves every shared copy at once; restored, it goes back to each.
+- An artifact in the **trash** leaves every shared copy. Restoring it adds it back. If a folder is already sending when
+  you move or restore an artifact, the change goes in a follow-up send.
 - A folder that is shared, or holds a shared folder, cannot be deleted (`folder_shared`): stop its share first
   (`open-artifacts folder share <id> --stop --site <site>`).
 

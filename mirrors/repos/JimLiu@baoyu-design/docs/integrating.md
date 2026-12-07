@@ -111,6 +111,8 @@ open-artifacts harness list
 - **What the person sees:** a link, or your app's built-in browser if the agent opens the `view_url` there. A profile with
   `"open": "browser"` has the daemon open the computer's browser when the agent asks it to show a page (or, when the
   person turned on "Open agents' artifacts in this app", hand it to Open Artifacts Desktop: `opened_in: "desktop"`).
+  Where that browser does not open (no screen, as on a server, or `OPEN_ARTIFACTS_BROWSER=orca`) and Orca's command
+  line is there, the page becomes a tab in the Orca workspace that holds the session's folder: `opened_in: "orca"`.
 - **Check:** `open-artifacts doctor --harness my-agent` reports the profile, and once your app runs, its connection.
 
 ## Level 2: the kit — native tools, sessions, wake

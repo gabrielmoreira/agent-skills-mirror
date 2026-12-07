@@ -232,7 +232,10 @@ The steps are the Windows ones with POSIX paths; `tools/build_xlate.py` builds `
 `@executable_path` first on the rpath, so a release can carry its own `libMoltenVK.dylib`.
 
 Memory: macOS has no write watch (nothing like `GetWriteWatch` or userfaultfd's write protection), so the CPU's writes
-to imported guest memory are not tracked and texture uploads run in full; the startup log says so once. The runtime
+to imported guest memory are not tracked and textures are checked by a content hash instead (`DKB_TEX_HASH`, on by
+default); the startup log says so once. A texture whose hash matched its last upload's has its 2 MiB regions made
+read-only (`vk_memory.c` `vk_mem_freeze_hint`), and while they stay frozen its checks skip the hash; the first CPU write
+faults and thaws the region, which then waits longer each time before it is frozen again. The runtime
 therefore uses import mode (uniform memory, which Apple silicon has) with the shadow copies off, `DKB_SHADOW=1`
 overrides that.
 
@@ -243,16 +246,22 @@ block goes first and the alias region takes the largest hole left, 10 to 16 GiB,
 the full 16. When even 10 GiB does not fit, the process re-executes itself and tries a fresh layout (the log says how
 often it did). `DKB_MEM_HOLES=1` makes the platform print the window's holes every time a reservation does not fit.
 
-Geometry stages: MoltenVK reports no `geometryShader`, so the device is accepted anyway and the pipelines that need the
-stage are skipped once with a log line, instead of failing the boot. The destructible terrain draws with a lowered
-native passthrough geometry stage (`DKB_NATIVE_GS=1`), so it stays invisible for now; a vertex-stage replacement is
-separate work.
+Geometry stages: MoltenVK reports no `geometryShader`, so the device is accepted anyway. A draw whose pipeline needs
+the stage runs as three passes instead (`vk_exec_draw.c` `gs_fallback`, `spirv_gs_fallback.c`): the vertex stage runs
+once per vertex as points with rasterization off and writes its outputs to a host storage buffer; the geometry stage,
+rewritten to a compute stage of one invocation per triangle, reads them, makes its storage writes and stores the
+positions it emits; then those triangles are drawn into the depth target with the draw's own depth state. A run of
+such draws shares one end of the render pass (`gs_flush`, `DKB_GS_BATCH`): its vertex passes are made in the open
+pass, then every dispatch, then every depth pass in the pass opened again. That is what draws the destructible terrain
+on Metal; see docs/maxwell.md "No geometry stage". `DKB_GS_FALLBACK=0` skips those
+draws once with a log line, as before.
 
 Upscaler: the game's own compute upscaler (the dispatch that scales the graded frame to the output size; one variant
 for the fixed resolution of the intro, one for the dynamic resolution of play) gives wrong results on Metal, a dark red
 and blue picture with blocks, for a reason not found yet. As a workaround, on MoltenVK only, those dispatches are
-replaced by a linear blit of their input (`vk_exec_draw.c` `mvk_upscale_blit`): the picture is right, without the game's
-reconstruction and sharpening. `DKB_MVK_UPSCALE_BLIT=0`runs the shaders instead.
+replaced by a linear blit of their input (`vk_exec_draw.c` `mvk_upscale_blit`; matched by SPIR-V hash, NVN 2 origin or, for
+variants neither list knows such as 3.2.0's dynamic-resolution one, by the dispatch's shape, `game_upscaler`): the picture is right, without the game's
+reconstruction and sharpening. `DKB_MVK_UPSCALE_BLIT=0` runs the shaders instead.
 
 Metal back end (in progress, issue 151): `DKB_GPU=metal` selects a native Metal 4 back end (`runtime/mtl_*.m`,
 Objective-C with ARC, built on macOS only and linked with Metal, QuartzCore and Foundation). It needs macOS 26 or later

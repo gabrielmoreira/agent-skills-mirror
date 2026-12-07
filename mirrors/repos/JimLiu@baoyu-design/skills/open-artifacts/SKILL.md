@@ -28,6 +28,8 @@ you for every tweak, and export the result; a plain file gives them none of that
 
   `artifact` is the Artifact tool, `comments` ArtifactComments, `data` ArtifactData. Below, `Artifact {…}` means
   either form. The first call may take a few seconds while the daemon starts.
+  Where the shell drops the double quotes inside an argument (Windows PowerShell, cmd), write the JSON to a UTF-8
+  file and pass `--file <path>` in its place (`-` reads it from stdin).
 
 ## Where the output goes
 
@@ -211,6 +213,11 @@ beyond it (running commands, sending things, opening links).
 - A share call that answers `scope_missing` needs this computer connected again: the person runs
   `open-artifacts site login <site>`. One that answers `upgrade_required`: tell the person and give them its
   address (`current.url`); do not try another way.
+- Installing, updating, removing or moving off the old name the Open Artifacts plugin in an agent app
+  (`open-artifacts agents install | update | uninstall | migrate | repair | remove-legacy | prepare`,
+  `agents update --all`, `agents skill install | update | remove`) is the person's, in their terminal or Desktop's
+  Agent plugins page: these refuse inside your session, so ask them. `open-artifacts agents list` only reads: it shows which plugin
+  version each app has and whether it needs an update.
 - **A copy link** (`https://…/a/<id>/copy`) is an artifact someone shared to the web:
   `Artifact {action: "import", source: "<the link>"}` (or `open-artifacts import <the link>`) makes a local copy
   of it, a new artifact of this computer that opens for the person. The share page's own link (`…/a/<id>`) works too,

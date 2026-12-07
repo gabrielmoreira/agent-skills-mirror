@@ -2,7 +2,7 @@
 name: no-prompt
 description: "Stop learning prompt engineering. Tell AI what you want in plain language — AI writes a structured instruction for you in iLang. Copy it to other AIs as a well-structured starting point. Zero prompt skills needed. Generates text instructions only, no code, no install, no credentials. Results may vary by model."
 version: 1.0.3
-author: ilang-ai
+author: iLang Inc.
 homepage: https://ilang.ai
 tags:
   - prompt-engineering
@@ -120,5 +120,5 @@ iLang has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and G
 
 MIT — Free to use, share, and build on.
 
-© 2026 iLang Research, iLang Inc., Canada.
+© 2026 iLang Inc., Canada.
 

@@ -37,9 +37,21 @@
       ]
     },
     {
+      "name": "copybook-skills",
+      "source": "./plugins/copybook-skills",
+      "description": "Popular open-source skills for coding agents, rewritten by Copybook. Each loads by itself when the task fits.",
+      "category": "development",
+      "keywords": [
+        "claude-code",
+        "codex",
+        "skills",
+        "coding-agents"
+      ]
+    },
+    {
       "name": "skills",
       "source": "./plugins/skills",
-      "description": "Popular open-source skills for coding agents, rewritten by Copybook. Each loads by itself when the task fits.",
+      "description": "Renamed to copybook-skills, with the same 27 skills under the same names. Install copybook-skills@copybook and remove skills@copybook.",
       "category": "development",
       "keywords": [
         "claude-code",

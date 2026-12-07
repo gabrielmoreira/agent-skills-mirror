@@ -74,6 +74,13 @@ Default engine. Long-running subprocess with streaming JSON I/O. Tested with Cla
 - `restricted` → `--restricted`: removes the command- and code-running tools and `WebFetch` from
   the session, and ignores user/project/local settings files (including CLAUDE.md). It is separate
   from `sandboxMode: 'read-only'`, which maps to plan mode
+- A plan-mode turn's plan is part of its reply. In plan mode (a read-only session, a session started
+  in `plan`, or a `plan` send) the model writes its answer to the CLI's plan file with `Write` or
+  `Edit` and ends with a short summary; headless, it has no `ExitPlanMode` to hand the plan over
+  (measured on 2.1.337). When the turn wrote that file, clawo reads it with the `get_plan` control
+  request and puts it ahead of the reply, so a fan-out agent's or a council seat's output holds the
+  whole answer. A plan an earlier turn left, or one the turn did not write, is not added; a plan over
+  200,000 characters is cut, and the reply says where
 - `dangerouslySkipPermissions` → `--dangerously-skip-permissions`, never beside plan mode: Claude Code
   resolves the flag to `bypassPermissions` ahead of `--permission-mode`, so a read-only or `plan`
   session would run with every permission bypassed
@@ -140,7 +147,7 @@ turn and without restarting the process.
 | Commands the CLI answers itself      | `/usage`, `/context`, `/model`, a bare `/goal`, `/mcp` and the like end in a result with `local_command` set and no model turn. Such a result keeps the context size the last turn left, does not count in `turnsSucceeded` or `turns`, has no ledger row, and is not recorded for a handoff (`localCommand: true` on the send result). A forked skill such as `/code-review` is reported the same way by the CLI but runs a model: it is counted as a turn, with its spend, and leaves the context size alone. |
 | Effort                               | Per send and `POST /session/effort` set `apply_flag_settings {effortLevel}` (`ultra` → `max`; `auto` clears it, since the CLI ignores `auto` there). A per-send effort is put back after its turn. The `ultrathink` keyword is not sent: on 2.1.332 it raises nothing (`ultrathink_available: false`).                                                                                                                                                                                                          |
 | Model                                | `session_switch_model` uses `set_model` in place (`live: true`), with no restart and no MCP or plugin reload. `model` on `session_send` runs that turn on another Claude model and switches back after it; a refused model fails the send. A model of another provider (the proxy) still restarts the session.                                                                                                                                                                                                  |
-| Plan per send                        | `plan: true` runs the turn under `set_permission_mode plan` and returns to the session's mode after it, with the planning instruction ahead of the message. The CLI writes the plan to its plans directory; `session_command run get-plan` reads it back.                                                                                                                                                                                                                                                       |
+| Plan per send                        | `plan: true` runs the turn under `set_permission_mode plan` and returns to the session's mode after it, with the planning instruction ahead of the message. The CLI writes the plan to its plans directory; the reply carries it ahead of the turn's own text, and `session_command run get-plan` reads it back.                                                                                                                                                                                                  |
 | Compaction                           | `session_compact` sends `/compact` and returns `{ok, preTokens, postTokens, trigger}` from `system/compact_boundary`; `ok: false` with the CLI's reply when nothing was compacted. The context size becomes the size after compaction, including after a compaction the CLI runs itself inside a turn (`stats.compactions` counts both).                                                                                                                                                                        |
 | Side question                        | `session_aside` uses `side_question`: answered from the conversation's context, nothing added to it, possible while a turn runs. Its spend shows in the next result's running cost.                                                                                                                                                                                                                                                                                                                             |
 | Rewind                               | `session_rewind` uses `rewind_conversation` to the message that started the first dropped turn (`turns`, counting this session's model turns, or `messageId`); with `files`, `rewind_files` restores the files changed since. File checkpoints are on (`CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=1` unless the environment sets it); a files rewind is checked with a dry run before anything changes.                                                                                                         |
@@ -433,7 +440,7 @@ await manager.codexGoal('codex-goal-task', { action: 'set', objective: 'build a 
 
 Wraps Google's **Antigravity CLI** (`agy`) — the successor to Gemini CLI (consumer
 Gemini CLI tiers stopped serving 2026-06-18). Each `send()` spawns a new process
-in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.17**.
+in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.25**.
 
 - One-shot execution per message (no persistent subprocess)
 - **Structured output and real usage** — `--output-format stream-json` emits an
@@ -468,7 +475,7 @@ in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.17
   the agent's own and that of every agent it started, a `/boost` or `/teamwork`
   worker's included (measured on agy 1.5.19). clawo continues such a turn in the
   same conversation, naming the refused tool and telling the agent to go on without
-  it (in a read-only session, with the file tools that read) and to tell the agents
+  it (in a read-only session, with `read_file` and the commands it allows) and to tell the agents
   it hands work to the same, at most twice within the send's timeout. The reply is
   the text of every part, in order; the refused tool names are exposed as
   `SendResult.permissionDenials`. Without a conversation id, or with less than 30
@@ -511,11 +518,22 @@ in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.17
     edits them when the file is inside a version-controlled repository or the change
     only adds content;
   - `sandboxMode: 'read-only'` → `--mode plan` (takes precedence). Plan mode refuses shell commands and edits, and
-    a headless agy turn whose tool is refused ends with no reply (measured on 1.5.16). So every read-only turn tells
-    the agent to read with its file tools, and a turn a refused tool ended is continued as described under
-    **Refused tools** above. Allowing commands instead is not
-    read-only: an allow rule such as `command(*)` also approves a command's request to run outside agy's terminal
-    sandbox, which then wrote to the workspace, the home directory and git (measured).
+    a headless agy turn whose tool is refused ends with no reply (measured on 1.5.16). The only file tool the model is
+    given in plan mode is `read_file`, which reads one file by its exact path and cannot list a directory or search
+    (measured on 1.5.25: the `init` event's list of 60 names `view_file`, `grep_search`, `list_dir` and
+    `find_by_name`, which the model cannot call, and a custom agent that lists them does not get them either). So a
+    read-only session allows five commands that find and read files and write nothing — `grep`, `ls`,
+    `git ls-files`, `git cat-file`, `wc` — as `command(<name>)` rules merged into its `--settings` beside the
+    caller's own rules (kept as they are; settings that cannot be read fail the turn). Measured on 1.5.25: each runs
+    plainly, while `ls > f`, `grep … | tee f`, `ls ; touch f`, `find … -fprint f` and `… | xargs -0 touch` are not
+    run (redirection, a pipe into a command not allowed, chaining, and `find`/`touch`/`xargs` are refused) and no
+    file appears. Every read-only turn tells the agent this: `read_file` for reading, those commands for listing and
+    searching, and to ask in its answer for paths it still lacks. A caller may allow more commands in `settings`,
+    and the note names them too; such a rule is the caller's choice and not a read-only boundary, since it covers
+    every option of its command (`command(git diff)` lets `git diff --output=f` write), and `command(*)` also
+    approves a command's request to run outside agy's terminal sandbox, which then wrote to the workspace, the home
+    directory and git (measured). A turn a refused tool ended is continued as described under **Refused tools**
+    above.
 
   Since agy reads only the last `--settings` it is given, the Default mode is merged
   into the session's own `settings`, which must then be a JSON object, inline or in a
@@ -766,7 +784,7 @@ await manager.startSession({
 Wraps xAI's **Grok Build** CLI. Each `send()` spawns `grok -p --output-format streaming-json` with
 the message on stdin, which prints one JSON object per line and exits: the reply as `text` pieces, a
 `usage` event per request, tool calls, and an `end` event with the rest. Tested with `grok`
-**1.0.100**. Since 2026-11-30 Grok Build is also the name of the former Cursor desktop app, and this CLI is
+**1.0.104**. Since 2026-11-30 Grok Build is also the name of the former Cursor desktop app, and this CLI is
 its terminal product.
 
 - **The message is never an argument.** `-p` with no value reads the prompt from stdin, so a
@@ -969,7 +987,7 @@ await manager.startSession({
 
 Wraps the [Cursor Agent](https://cursor.com/cli) CLI in print mode. Each `send()` spawns
 `cursor-agent -p … --trust --output-format stream-json --stream-partial-output --model <id>`.
-Tested with `cursor-agent` **2026.12.02**.
+Tested with `cursor-agent` **2026.12.04**.
 
 - **Cursor is now Grok Build** (2026-11-30): the desktop app was renamed, and the CLI is still
   `cursor-agent`, installed from `cursor.com/install`. The Cursor CLI can switch its commands to the unified

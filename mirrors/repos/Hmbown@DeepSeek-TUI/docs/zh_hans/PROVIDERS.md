@@ -70,6 +70,12 @@ OpenCode Zen 和 OpenCode Go 是一等提供商路由，配置方式与下文其
 - `config.example.toml` 和 `docs/CONFIGURATION.md` —— 面向用户的配置示例和环境变量参考。
 - `scripts/check-provider-registry.py` —— 对规范提供商 ID、实时 TUI 提供商 ID、TOML 表名、静态注册表行和文档化默认值的漂移检查。
 
+### 从终端模型选择器连接提供商
+
+在 `/model` 中选择锁定的模型，会打开该提供商的设置。退出设置可返回模型列表。检查密钥后，如果端点提供所选模型，设置会高亮该模型。如果端点返回完整但为空的模型列表，可按 Esc 返回密钥输入，检查账号或端点后重试。
+
+内置 OAuth 登录完成后，选择器会列出已连接提供商的模型。首次设置时，选好模型后会继续执行所需的工作区信任确认。账号列表刷新后，需要从当前账号重新选择模型。
+
 ## 已捕获的提供商身份
 
 名称、标签、别名及旧线协议标签来自 `provider_descriptors.json`。`ProviderKind`
@@ -419,6 +425,29 @@ codewhale --provider sglang --model <model>
 ```
 
 SGLang 的默认端口 30000 与 Codewhale 的 `SGLANG_BASE_URL` 匹配。
+
+### Rapid-MLX（Apple Silicon）
+
+Rapid-MLX 是面向搭载 Apple 芯片的 Mac 的 OpenAI 兼容 MLX 服务器。
+
+```bash
+pip install rapid-mlx
+rapid-mlx serve mlx-community/Qwen3.5-4B-MLX-4bit --port 8000
+```
+
+Codewhale 未内置 Rapid-MLX 提供商条目，可参照英文文档中的 Tinker 示例，在 `config.toml` 中将其固定为命名的 OpenAI 兼容路由。
+
+```toml
+provider = "rapid-mlx"
+
+[providers.rapid-mlx]
+kind = "openai-compatible"
+base_url = "http://127.0.0.1:8000/v1"
+model = "mlx-community/Qwen3.5-4B-MLX-4bit"
+auth_mode = "none"
+```
+
+使用 `127.0.0.1` 连接本地服务器。8000 也是 vLLM 的默认端口。如果两者同时运行，为 Rapid-MLX 指定另一个 `--port`，并更新 `base_url` 中的端口。`model` 必须与服务器通过 `GET /v1/models` 返回的模型 ID 一致。如果启动 Rapid-MLX 时使用了 `--api-key`，删除 `auth_mode = "none"`，并将 `api_key_env` 设为保存该密钥的环境变量名。
 
 ### 在配置中固定本地路由
 

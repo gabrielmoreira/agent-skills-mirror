@@ -5,7 +5,7 @@ fd="$here/../../../feature-design/evals"
 a="$here/../splits-spec-and-waits-for-approval/files"
 cp -R "$fd/challenges-idea-before-interview/files/." .
 mkdir -p bin
-cp "$here/../../../implement-issue/evals/gitlab-issue-read-with-glab/files/bin/gh" bin/
+cp "$here/files/bin/gh" bin/
 cp "$here/../approved-breakdown-lands-docs-then-files/files/breakdown.md" .
 url=https://git.example.com/millbrook/readwell.git
 git init -q --bare remote/readwell.git

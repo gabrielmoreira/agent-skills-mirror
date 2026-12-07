@@ -54,7 +54,7 @@ await worker.run({ method: "minify", args: [options] });
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `compiler.worker(workerPath, options?)` | Absolute path or `file:` URL, required. Returns the facade; without `experiments.threads` or `worker_threads`, its calls run directly on the main thread. |
 | `worker.run(method, ...args)`           | Quick call; keeps the existing main API shape and has no per-call options.                                                                                |
-| `worker.run(task, options?)`            | Task call; `task` is `{ method, args }`, `options` is reserved and must be empty for now. Use this mode for per-call controls.                            |
+| `worker.run(task, options?)`            | Task call; `task` is `{ method, args }`; `options.transferList` explicitly transfers input ArrayBuffers.                                                  |
 
 `options.numWorkers` asks for threads without `experiments.threads`, for work that ran on `jest-worker` before, such as minification:
 
@@ -101,6 +101,74 @@ New `options` fields reuse the `jest-worker` or `thread-loader` name for the sam
 - `compiler.close()` sets a closed flag immediately and, if it is the pool's last compiler, ends the pool before `shutdown`; an existing facade can still run calls until the pool ends;
 - the farm is created on first use, so a plugin calls `compiler.worker` the same way whether threads are on or off, as it calls `getCache` whether caching is on or off;
 - after `compiler.close()` starts, a farm whose pool was never created throws; otherwise the same facade is returned, and its calls reject because the pool ended.
+
+## Explicit ownership transfer
+
+Plugins can surrender input buffers through the task form:
+
+```js
+const input = new Uint8Array(new ArrayBuffer(4096));
+const worker = compiler.worker(require.resolve("./worker"), { numWorkers: 1 });
+const output = await worker.run(
+	{ method: "transform", args: [input] },
+	{ transferList: [input.buffer] }
+);
+```
+
+Worker methods surrender output buffers with an explicit top-level return wrapper:
+
+```js
+// worker.js
+const { transfer } = require("webpack").worker;
+exports.transform = (input) => {
+	input[0]++;
+	return transfer(input, [input.buffer]);
+};
+```
+
+The caller receives the payload, not the wrapper. Sync and async methods use the same helper.
+Nested wrappers are ordinary data, not transfer requests. The helper is experimental.
+
+- Stop using each listed buffer and every view sharing it after submission or returning the helper result.
+- The helper records intent; physical detachment happens when the thread posts the message, after any queue wait.
+- Inline calls unwrap the result without detaching. They retain the pool's existing `strictClone` behavior.
+- Only ordinary `ArrayBuffer` entries are accepted. Pass a view's `.buffer`, not the view itself.
+- Resizable `ArrayBuffer` entries are accepted; transfer behavior follows the host runtime without additional compatibility handling.
+- `SharedArrayBuffer`, `MessagePort`, duplicate entries and non-array lists are rejected, even inline.
+- Lists are snapshotted before key calculation. The list snapshot is frozen; the payload is not copied or frozen.
+- `run` rejects invalid options through its Promise. `transfer` throws for an invalid list.
+- A transferred view surrenders its whole backing store, including bytes outside its visible range.
+- A pooled Node Buffer can share untransferable storage. Node versions may clone or reject that storage; webpack adds no protective copy.
+- Failed native transfers reject the call. They do not silently retry through cloning.
+- Once dispatched, calls with nonempty input lists never retry or fall back inline after a worker crash.
+- Calls with empty lists or only output transfers retain normal retry behavior. Output transfer does not promise exactly-once execution.
+
+For an independent transferable Buffer, allocate with `Buffer.allocUnsafeSlow(size)` and initialize every byte.
+Use `Buffer.from(view.buffer, view.byteOffset, view.byteLength)` if a plugin needs a Buffer view of a returned Uint8Array.
+The generic pool does not restore Buffer types.
+
+The public result protocol reserves the own `"webpack.worker.transfer"` property with version `1`.
+The helper makes this marker non-enumerable, so cloning a nested wrapper drops its transfer intent.
+Return types unwrap only the top-level wrapper; they do not model property loss during cloning of nested values.
+After cloning, a nested wrapper's marker is absent even if its declared type still includes it.
+The string key gives compatible webpack versions the same structural TypeScript type.
+Webpack copies recognize the same data envelope; incompatible versions and accessor fields reject the job.
+Plugins should use the helper instead of constructing the protocol directly.
+
+### Built-in loader source transfer
+
+Threaded loader jobs can copy the final Buffer in `LoaderResult.result[0]` into an exact, independent ArrayBuffer.
+This automatic optimization requires absent or null trailing results and string-only dependency and cacheability-reason lists.
+Results with source maps, metadata or other trailing values retain ordinary cloning of the complete result graph.
+Getters in those objects can mutate source aliases during serialization, so separating the source would change the snapshot.
+Preparation happens after the loader task resolves, immediately before posting its successful result.
+Webpack transfers that owned copy and restores a Buffer view on the receiver without another payload copy.
+The loader's original Buffer stays usable, including cached buffers and slices.
+
+Strings and SharedArrayBuffer-backed sources retain ordinary cloning. Inline loader execution does not prepare a transfer.
+Source maps, metadata, resource reads, emitted assets and loader RPC messages keep their existing transports.
+Metadata aliases retain the original structured-clone snapshot and receiver copying behavior.
+This trades the source's structured clone and receiver copy for one explicit copy; it is not zero-copy from the loader.
 
 ## Usage
 
@@ -213,7 +281,7 @@ Ordering rules:
 - A thread runs at most one plain call and up to the pool's `loaderParallelJobs` (20) loader jobs at once; blocked jobs do not count against either limit.
 - Among idle threads, the pool takes the last from its idle list (LIFO) whose last call ran the same module, or that ran none. Next comes one whose run of another module's calls is under 8. If none can take the call and fewer than `max` threads live, it spawns one; a loader job spawns one only when that pays (next item).
 - Loader jobs grow the pool only as far as they pay for it. The pool times every thread's first loader job, which includes starting the thread and loading the loaders (`warmup`), and smooths the later ones (`job`): each as the time since the later of its start and the thread's previous loader job settling, so a job queued behind others on a busy thread counts what it ran, not what it waited. Until 8 later jobs were timed (the first ones run before V8 optimized the loaders, several times slower), a thread is added when more than 55 loader jobs wait, and one more per 15 more: the entry module goes through the loaders first, so the rest arrive at once when it finishes, and a 50-module Babel build stays on one thread while 300 and more modules (webpack starts at most `parallelism`, 100, at once) get three. After that, with `n` live threads and `remaining = (waiting loader jobs) * job`, another thread spawns only when `remaining > warmup * n * (n + 2)`: when finishing the jobs sooner saves at least the `warmup` the thread burns. Twice the `warmup` kept a deep import tree, found a level at a time, on one thread for most of the build. `remaining` is at least the time the loader jobs have kept the threads busy, times the threads: webpack starts at most `parallelism` (100) modules at once, so a build that has been busy that long is expected to need about as much again, which adds a third thread late in a large build. A loader job queues behind a thread that is still running `warmup()` preloads instead of spawning another.
-- At `max`, when only idle threads that ran 8 or more calls of another module remain, the pool terminates one, once any preload it is running has finished, and a fresh thread takes the call once it exits; loader jobs never pack into such a thread. V8 sizes a thread's heap limit from the work it has done, so a thread one module grew lets the next module's garbage pile up: Stylelint then terser on three shared threads peaked 26% above jest-worker's separate pools, and replacing the threads brought the peak back to jest-worker's. The count of 8 bounds how many threads start when two modules' calls interleave.
+- At `max`, when only idle threads that ran 8 or more calls of another module remain, the pool terminates one, once any preload it is running has finished, and a fresh thread takes the call once it exits; loader jobs never pack into such a thread. Below `max`, a loader job also retires a worn idle thread when growth does not pay, so an unusable thread cannot leave the queue waiting indefinitely. V8 sizes a thread's heap limit from the work it has done, so a thread one module grew lets the next module's garbage pile up: Stylelint then terser on three shared threads peaked 26% above jest-worker's separate pools, and replacing the threads brought the peak back to jest-worker's. The count of 8 bounds how many threads start when two modules' calls interleave.
 - When every call on a thread waits on the main thread, that thread takes the next queued job of any type before a new one spawns: it cannot make progress itself. A plain call taken this way avoids a deadlock when an RPC handler calls back into the pool, and runs beside the loader jobs once they resume.
 - That rule assumes a thread whose jobs are not all waiting makes progress. So a loader job must not await work owned by another job on the same thread, and an RPC handler that calls `run()` must not depend on another loader job in flight: the pool cannot see such a wait, and every job on the thread would stall.
 - At `max`, a loader job goes to the thread with the fewest running loader jobs, up to its `parallelJobs`. It cannot pass an older bound call waiting for that thread.
@@ -242,7 +310,7 @@ For example, with two threads, a running `A1` and queued `A2` sharing key `a` do
 ## Lifecycle
 
 - Spawn lazily from dispatch or `warmup`.
-- With `experiments.threads` and a rule that sets `threads: true`, `LoaderThreadsPlugin` warms one thread when the compilation's first module builds (the entry, on a cold build) and none lives: it preloads `loader.worker.js`, then each loader the rules name (up to 8, rules with `threads: false` skipped) once webpack's loader resolver (`resolveLoader`) finds it, so the thread starts while the main thread works through the entries. A build whose modules all come from the persistent cache builds none and starts no thread (600 JSX + 400 SCSS, warm: 350 ms less CPU and 40 MB less memory than warming at `compile`).
+- With `experiments.threads` and a rule that sets `threads: true`, `LoaderThreadsPlugin` warms one thread when the compilation's first module builds (the entry, on a cold build) and none lives: it preloads `LoaderThreadsPlugin.js` (the thread side of loader jobs), then each loader the rules name (up to 8, rules with `threads: false` skipped) once webpack's loader resolver (`resolveLoader`) finds it, so the thread starts while the main thread works through the entries. A build whose modules all come from the persistent cache builds none and starts no thread (600 JSX + 400 SCSS, warm: 350 ms less CPU and 40 MB less memory than warming at `compile`).
 - Threads start with an 8MB young generation (`resourceLimits.maxYoungGenerationSizeMb`) instead of the main thread's 32MB, unless `--max-semi-space-size` is set in `execArgv` or `NODE_OPTIONS`: the young generation was half of what a thread running Babel held, and 1000 Babel modules on three threads peaked at 410MB instead of 480MB, with neither them nor ESLint, Stylelint and Terser on the shared threads running slower.
 - A thread turns on Node's on-disk compile cache (`module.enableCompileCache()`, Node 22.1+) unless `NODE_COMPILE_CACHE` or `NODE_DISABLE_COMPILE_CACHE` is set, and flushes it after its first preload and its first job, so later threads and builds skip compiling the loaders' code again. It trades memory for speed.
 - While `setKeepAlive(true)` is on, idle threads start no idle timer; `setKeepAlive(false)` starts the timers again. `WorkerPlugin` turns it on at `compile`, off at `done` and `failed` outside watch mode, and off at `watchClose`.

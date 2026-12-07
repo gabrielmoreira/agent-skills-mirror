@@ -100,6 +100,15 @@ When anything is missing or fails (no NVIDIA GPU, no NGX core, no `nvngx_dlss.dl
 creation fails, an input larger than the output), `dkb.log` gets one line starting with `dlss:` that says why, and
 the game's own upscaler runs for the rest of the run.
 
+### Pre-tonemap linear HDR DLSS (`dlss_pre_tonemap`, `dlss_pre_tonemap_dof`)
+
+By default (`dlss_pre_tonemap = 0` / `DKB_DLSS_PRE_TONEMAP=0`), DLSS replaces the game's post-tonemap compute upscaler near the end of post-processing (`runtime/vk_exec_draw.c`). Setting `dlss_pre_tonemap = 1` (live setting, active only when `upscaler = dlss`) moves DLSS to a pre-tonemap linear HDR injection point (`NVSDK_NGX_DLSS_Feature_Flags_IsHDR`) in `runtime/vk_dlss.c`, `runtime/vk_exec.c`, and `runtime/vk_sidecar.c`:
+
+- **Pre-tonemap dispatch (`VK_UPSCALE_STAGE_PRE` -> `VK_UPSCALE_STAGE_POST`):** After the final linear `R11G11B10F` scene render pass and before bloom/tonemapping, `vk_dlss_record_pre_tonemap` upscales the HDR scene buffer into an output-resolution `VK_FORMAT_R16G16B16A16_SFLOAT` sidecar (`pInOutput`).
+- **Output-resolution post-processing:** Subsequent bloom pyramid, tonemapping/color grading, and SMAA passes substitute output-resolution Vulkan sidecar targets (`vk_sidecar.c`), scale viewports/scissors/render areas proportionally, scale bloom blur (`vp_c3[7].xy`) and blit (`c17`) constants dynamically, and zero sampler mip LOD bias (`sampler_book.h`) upon leaving `VK_UPSCALE_STAGE_PRE`. At the legacy upscaler dispatch, the finished image copies directly into the game's spatial-upscale output image ahead of HUD/UI (`VK_UPSCALE_STAGE_UI`) so `vk_fsr3fi_note_picture` and frame generation receive the complete HUD-less frame.
+- **DoF timing (`dlss_pre_tonemap_dof = pre|post`, default `pre`):** With `pre`, depth of field executes before DLSS at render resolution. With `post`, the fullscreen DoF2 downsample and CoC blend (`0x561ff6c3dd48ba51` / `0xdca1b893e55463ef`) are deferred until after pre-tonemap DLSS, reading `pInOutput` (`vp_c3[8].xw` scaled to output texel size) and nearest-blitted output-resolution scene depth.
+- **Upscaler isolation:** `dlss_pre_tonemap = 0` or any other `upscaler` (`fsr3`, `fsr4`, `fsr`) bypasses sidecar allocation, shadow UBO scaling, and stage-scoped sampler bias changes completely. Details of pass hashes and layout offsets live in [dlss-pre-tonemap-spec.md](dlss-pre-tonemap-spec.md).
+
 ### Object motion vectors (`objmv`, issue #580)
 
 The motion vectors are the camera's only, so what moves on its own (Donkey Kong and the other characters, the talking

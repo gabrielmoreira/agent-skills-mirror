@@ -187,7 +187,34 @@ at least one, so `expected` is 1 or more and the summarizer is shown to find it.
 
 A `frozen: YYYY-MM-DD` line before 2026-11-15 keeps the rules it was frozen under
 (`result_checks=exempt`); one before 2026-11-21 skips item 3 (`loop_checks=exempt`)
-and keeps the models it named.
+and keeps the models it named; one before 2026-12-09 keeps the gate-integrity
+checks below warning-only.
+
+**Gate integrity preflight (`selftest`, `aa-noise`, and opt-in `verify-grader`).**
+Before paid spend on a counted run (500 dollars or more paid, enforced from 2026-12-09 onward;
+plans frozen earlier warn only), prove the grader distinguishes controls and the
+harness noise sits below MDD, then cite both receipts in `## Stage 0` (`selftest:`
+and `aa-noise:`):
+
+```bash
+~/.claude/skills/gstack/bin/gstack-eval-plan selftest --grader "bash grader.sh {fixture}" --cwd . --pass fixtures/gold --broken fixtures/broken --out selftest.json
+~/.claude/skills/gstack/bin/gstack-eval-plan aa-noise --mode sessions --input aa.json --mdd 0.10 --out aa-noise.json
+~/.claude/skills/gstack/bin/gstack-eval-plan verify-grader --materialize --root grader --files "grader.sh,lib/**" --out grader-ro --lock grader.lock.json
+~/.claude/skills/gstack/bin/gstack-eval-plan verify-grader --lock grader.lock.json
+```
+
+- `selftest` runs keyless on isolated temp copies with process-group timeout cleanup
+  (exit 0 pass, 1 `EVAL_SELFTEST_FAILED`, 3 `EVAL_SELFTEST_INCONCLUSIVE` on crash,
+  timeout or partial output — a crash never counts as catching a broken fixture).
+- `aa-noise` separates `--mode microbenchmark` (interleaved latency pairs) from
+  `--mode sessions` (independent repeated same-arm session scores vs MDD; refuses
+  fixed-output reshuffling or duplicate session IDs as exit 3 `EVAL_AA_INCONCLUSIVE`;
+  false win or `noise_floor >= mdd` exits 1 `EVAL_AA_FAILED`).
+- `verify-grader --materialize` is opt-in for autonomous hill-climbing loops: it
+  locks grader files by SHA-256 into a read-only (`0444`/`0555`) snapshot and verifies
+  it before scoring without reading the mutable workspace (`EVAL_GRADER_TAMPERED` /
+  `EVAL_GRADER_LOCK_INVALID`). Pass `--lock grader.lock.json` to `selftest` and cite
+  `grader-lock: grader.lock.json` in `## Stage 0` to bind the selftest receipt to that lock.
 
 ### Step 1b: Arms and their price
 
@@ -204,10 +231,10 @@ page or drop the arm. Copy the priced arms into the Arms section. An arm identit
 `<model>#<loadout>` (for example `claude-opus-5-5#no-gstack`) is priced by its model and
 gets its own pilot attempts; naming one identity twice is `EVAL_ARM_DUPLICATE`.
 
-Models under test are frontier models (`claude-opus-5-5`, `gpt-6.2-sol`, at most one named
-low-cost primary); a Haiku or Sonnet arm only with a stated tier question
+Models under test are frontier models (`claude-opus-5-5`, `gemini-4-neon`, at most one named
+low-cost primary; historical frozen plans on `gpt-6.2-sol` or prior Sol pins keep their models); a Haiku or Sonnet arm only with a stated tier question
 (docs/TESTING_INTERNALS.md#frontier-models-under-test). Judges: `gpt-6.2-astra`
-for Claude arms, `claude-opus-5-5` for GPT arms. No arm, judge, reader or
+for Claude and Gemini arms, `claude-opus-5-5` for Gemini-only or GPT arms (when `gemini-4-neon` is an arm, use another third family such as `xai/grok-4.7` or a blind 3+-family panel for `labels-by:`). No arm, judge, reader or
 simulator may be gpt-4o, a model `lib/pricing.ts` marks `superseded_by`, or an unpriced
 older generation of a priced family such as `claude-opus-4-5` (R116): `prereg
 --check` prints `MODEL_GENERATION: refused <model> role=<role> replacement=<model>` and

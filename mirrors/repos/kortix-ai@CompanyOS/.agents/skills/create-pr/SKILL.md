@@ -59,7 +59,7 @@ are public forever").
   communicate** rules in `AGENTS.md` apply.
 - Say what is **not** affected when a reviewer would plausibly worry: migrations, IAM,
   billing, old OpenCode transcripts, self-host, mobile, desktop, prod data.
-- Separate what you proved from what you believe. "Tested on Platinum" and "Daytona takes
+- Separate what you proved from what you believe. "Tested on web" and "desktop takes
   the same path, not tested" are two different claims.
 - Explain a design choice only when the reviewer would otherwise ask "why not the obvious
   way?". One or two sentences.

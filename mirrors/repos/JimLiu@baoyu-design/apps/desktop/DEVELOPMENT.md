@@ -34,7 +34,9 @@ the checkout's version, and runtime downloads are disabled for this run.
   uses that daemon as it runs (it never replaces it with this checkout's runtime, never stops it, and never writes
   `runtime.pin`); when none runs, it starts one the way your agents' apps would, from the runtimes they registered.
   This checkout's runtime is built once for the app but never registered in that home; later runtime changes rebuild
-  and restart only Desktop, since they would not reach the shared daemon: try them without `--shared-home`. Electron's folders go to
+  and restart only Desktop, since they would not reach the shared daemon: try them without `--shared-home`. A change
+  under `packages/daemon/` still rebuilds that runtime, because Desktop runs its command line itself (Agent plugins,
+  the runtime's status). Electron's folders go to
   `~/.agents/open-artifacts/desktop/`. `--home` (other than the default home) and test mode are refused with it.
 - Build failures leave the running app available and retry on the next save. Restarts use the normal unsaved-work
   quit guard; cancelling keeps the app running. Save and edit again to retry. Closing Desktop or pressing Ctrl+C
@@ -59,9 +61,32 @@ npm run check
   standalone notice/status pages, build and packaging scripts, test helpers, development tests and packaged tests.
 - `npm test` rebuilds the app and runs development tests sequentially. Each test uses an isolated profile and port.
 - `npm run check` runs the strict typecheck followed by `npm test`.
-- `npm run package` builds and signs the local macOS app; run `npm run test:packaged` after packaging finishes.
-- `npm run package:release` creates Developer ID signed, notarized ZIP / DMG files; `npm run test:release` checks
+- `npm run package` builds and signs the local macOS app (on Windows: the unsigned x64 folder); run
+  `npm run test:packaged` after packaging finishes.
+- `npm run package:release` creates Developer ID signed, notarized ZIP / DMG files (on Windows: the installer and a
+  portable ZIP, unsigned); `npm run test:release` checks
   release validation without Apple credentials. See [signing and GitHub Actions releases](RELEASING.md).
+
+On Windows the app builds and runs (`npm run desktop`, or `electron .` after `npm run build`), and `npm run typecheck`
+and `npm test` pass. Windows shows no other process's environment and ends a process without its children, so there
+the harness (`test/lib/env.ts`) lists processes with PowerShell (`Win32_Process`, with their command lines), takes as a
+test's what names its profile on the command line plus the daemon its `daemon.json` names and every process under it,
+and stops that daemon with `taskkill /T /F`, then waits until it is gone from the list (Windows gives an ended process
+its exit code before it lets go of its files and its port). The processes a test starts get the profile's folders as
+`USERPROFILE`, `TEMP` and `TMP` too. Some tests do a thing the Windows way: the window's room is its page's width (the
+system frame takes part of the 1280), the agent apps are found by their folders in HOME (there is no `.app`), and a
+start with a link passes its arguments after `--` (Electron there refuses a start where anything follows a link).
+What Windows cannot do is left out, each with its reason: installing an artifact as an app (macOS's `plutil` and
+`xattr`, a package renamed onto an empty folder) and its menu items, the proxy variables in the daemon's environment, a
+folder made unwritable with `chmod`, a page's own way out of full screen in a window that is never shown, and the
+launcher's test (`dev-runner`): the daemon the first app starts inherits that app's DevTools socket there, so the app
+restarted after a main-process change cannot listen on the same `--devtools-port`. Packaging
+(`npm run package`, `package:release`) and `npm run test:packaged` run on Windows too, x64; the packaged suites of
+installing an artifact as an app are left out there. Node.js older than 22.18 cannot run the `.ts` scripts. A daemon that runs from
+`apps/desktop/resources/runtime` keeps its files open, and Windows does not delete a folder with open files: started by
+an `electron .` run of your own (it outlives the app), it makes `npm run build` and `npm test` fail with `EPERM` after
+they removed part of that folder. Stop it first with `open-artifacts daemon stop` (`OPEN_ARTIFACTS_HOME` set to its
+home). `npm run desktop` stops its own development daemon before it rebuilds.
 
 `tsconfig.json` includes `vite.config.ts`, inherits strict workspace settings and enables `erasableSyntaxOnly`. Node runs `.ts` scripts and tests
 directly. Source imports use `.ts` / `.tsx`. Esbuild emits the main entry as `out/main.mjs`, sandbox preloads as

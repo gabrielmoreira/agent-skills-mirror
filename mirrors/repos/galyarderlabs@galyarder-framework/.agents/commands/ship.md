@@ -1,5 +1,5 @@
 ---
-description: Ship the current version end to end: verify the gates, run the release, push the tag, and confirm the release went out.
+description: "Ship the current version end to end: verify the gates, run the release, push the tag, and confirm the release went out."
 ---
 ## Forge Anything operating protocols
 

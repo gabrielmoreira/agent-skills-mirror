@@ -2,7 +2,7 @@
 name: Niche-Awesome
 version: 1.0.6
 description: "Niche-Awesome — Solve the #1 problem for beginners building AI products: not knowing what to build. A complete 6-step BRD (Business Requirements Document) research process for niche product selection and market validation. You do the searching, AI does the analysis. Paste and go, no coding required."
-author: ilang-ai
+author: iLang Inc.
 homepage: https://ilang.ai
 tags:
   - niche

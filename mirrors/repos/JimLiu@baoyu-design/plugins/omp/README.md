@@ -12,6 +12,14 @@ on `@openartifactsai/harness-kit`, and it carries the Open Artifacts runtime (`@
 
 ## Install
 
+`open-artifacts agents list` shows whether OMP has the plugin and which version (Desktop: **Agent plugins** in the
+sidebar). `open-artifacts agents install omp` (Desktop: **Install**) runs `omp plugin install
+omp-open-artifacts@<version>`, pinned to the version of that Open Artifacts (OMP fetches it from npm), and after Open
+Artifacts is updated, `agents update omp` (Desktop: **Update**) runs it again with the newer version; `agents uninstall
+omp` runs `omp plugin uninstall omp-open-artifacts`. Then start a new OMP session. `open-artifacts agents guide omp`
+prints the same steps. OMP is found by its `~/.omp` folder and the plugin by its package file there; that, and these
+commands, have not been checked against a real OMP install (they are read from OMP's source).
+
 OMP (tested with 19.2.1) on Bun 1.4.4 or later, as OMP needs.
 
 ```bash
@@ -33,7 +41,8 @@ To try it for one run without installing it, use `omp -e ./plugins/omp`. Upgrade
 
 Up to 0.22 this package was `omp-open-artifact`, with the `/open-artifact` command. It keeps working until you switch,
 and `omp plugin upgrade` brings it one last update, 0.23.0 (see
-[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). To switch, then start a new OMP session:
+[Switching from the `open-artifact` plugin](../README.md#switching-from-the-open-artifact-plugin)). `open-artifacts agents migrate omp`
+(Desktop: **Migrate**) installs the new one, then removes the old one. To switch by hand, then start a new OMP session:
 
 ```bash
 omp plugin uninstall omp-open-artifact
