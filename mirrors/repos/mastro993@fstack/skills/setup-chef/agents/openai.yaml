@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Chef"
+  short_description: "Choose the model and effort for each kind of subagent and save them to ~/.fstack/map.json"
+policy:
+  allow_implicit_invocation: false

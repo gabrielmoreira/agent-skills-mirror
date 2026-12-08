@@ -204,9 +204,9 @@ bind_Y = pad:north, key:mouse_l
 
 ### Bindings for the map screen
 
-`bind_map_<button>` lines take the same entries as `bind_<button>` and apply only while the 3D map screen is open (`DKB_BIND_MAP_<button>` in the environment). A button with no `bind_map_` line keeps its normal binding there, so a line is only needed for what should differ. A line replaces every normal key and pad button of its button, as `bind_` does, and a key or pad button it gives to a map line is taken from the other buttons on that screen (`bind_map_A = key:mouse_l` makes the left mouse button A and no longer Y). Outside the map nothing changes. Pad entries work too and apply to every connected pad.
+`bind_map_<button>` lines take the same entries as `bind_<button>` and apply only while the 3D map screen is open (`DKB_BIND_MAP_<button>` in the environment). A button with no `bind_map_` line keeps its normal binding there, so a line is only needed for what should differ. Four buttons also get a built-in map key on top of the normal binding (keyboard, pad and any `bind_` line stay): A adds the left mouse button (it places markers; Y gives the key up on the map), ZL the wheel down, ZR the wheel up (zoom) and X the middle mouse button. A `bind_map_` line for one of them, even one equal to the normal binding, replaces the built-in key, and a key another button's `bind_map_` line takes is not added (`bind_map_ZL = key:mouse_m` leaves X without the middle mouse button). The D-pad has no built-in key: the arrow keys are the camera in play; the lines below can still give them to the D-pad. The log has one `input: map screen defaults:` line listing what was applied. A line replaces every normal key and pad button of its button, as `bind_` does, and a key or pad button it gives to a map line is taken from the other buttons on that screen (`bind_map_A = key:mouse_l` makes the left mouse button A and no longer Y). Outside the map nothing changes. Pad entries work too and apply to every connected pad.
 
-The lines can be set in F1 > Controls, on both the Controller and the Mouse & Keyboard page: the first row under **Buttons**, *Bindings for*, switches the page between **Play** (the normal bindings) and **Map**. A map row without a line shows the normal binding with the note *Same as play*; capturing a key or pad button on it writes its `bind_map_<button>` line (the mouse wheel can be captured too, as `wheel_up` and `wheel_down`). Delete, Backspace or X on a map row removes its line, so the row follows the play binding again. *Reset all bindings* clears both sets.
+The lines can be set in F1 > Controls, on both the Controller and the Mouse & Keyboard page: the first row under **Buttons**, *Bindings for*, switches the page between **Play** (the normal bindings) and **Map**. A map row without a line shows the normal binding with the note *Same as play* (the rows with a built-in map key show the binding with that key added, without the note); capturing a key or pad button on it writes its `bind_map_<button>` line (the mouse wheel can be captured too, as `wheel_up` and `wheel_down`). Delete, Backspace or X on a map row removes its line, so the row follows the play binding again. *Reset all bindings* clears both sets.
 
 "Map open" is the game's own map state, from the moment its enter handler runs until its exit handler runs (`recomp/patches-dkb458752.txt` and `patches-dkb100.txt`, patch set `mapstate`, on by default; `DKB_MAP_STATE=0` turns the detection off). The log has one `input: map opened` or `input: map closed` line per change. The pause menu is not the map. Opening any `StageData/*.alsarc*` file (a stage loading) also counts as closed, so a missed exit cannot leave the map bindings on. Teleporting from the map's Places list closes it through the exit handler, like B.
 
@@ -286,8 +286,8 @@ Windows only when a Switch 2 controller or Nintendo GameCube adapter is already 
 controller in before starting the game, or set `pad_libusb = on` to keep libusb enabled for hot-plugging (`off` never
 loads `libusb-1.0.dll`; changes apply at the next start). With libusb on, such an XInput controller connected at the
 same time can still hang the start or the controller scan, so plug only one of them in when that happens. The Switch 1 HD packet setting (`rumble_hd`) does
-not apply to these controllers. On Windows, RenHDrum can take over rumble for a physical USB Switch 2 Pro Controller
-if the SDL driver accepts its experimental HD Rumble 2 report. Otherwise the game uses two-motor rumble.
+not apply to these controllers. RenHDrum can take over rumble for a physical USB Switch 2 Pro Controller
+if the SDL driver accepts its experimental HD Rumble 2 report (tested on Windows only). Otherwise the game uses two-motor rumble.
 
 ### Through a bridge program
 
@@ -295,15 +295,22 @@ Without the above, Windows does not present the Switch 2 Pro Controller as a gam
 
 Bridges that output a ViGEm DualShock 4 (ProCon2Windows, connectyourpro as tested) give buttons and rumble but no motion: their virtual DualShock 4 reports a gyro and an accelerometer that never change, so motion aiming and Ultrahand rotation do nothing. Run one bridge at a time; Steam Input can also claim the controller, so close Steam if the bridge does not find it.
 
-## Detailed haptics (RenHDrum, Windows)
+## Detailed haptics (RenHDrum, Windows and Linux)
 
-On Windows the setup downloads [RenHDrum](https://github.com/trzz1214/RenHDrum)'s `renhdrum.dll` (v0.7.2, pinned by
-SHA-256, MIT OR Apache-2.0, with its license files) next to `dkb.exe`. With it the game's HD vibration plays on a
-DualSense (USB or Bluetooth), a Switch Pro Controller and an Xbox pad instead of the two-motor rumble. It is off by
+The setup downloads [RenHDrum](https://github.com/trzz1214/RenHDrum)'s library (v0.7.2, pinned by SHA-256, MIT OR
+Apache-2.0, with its license files) next to the game: `renhdrum.dll` on Windows, `librenhdrum.so` on Linux. With it the
+game's HD vibration plays on a DualSense (USB or Bluetooth), a Switch Pro Controller and an Xbox pad instead of the
+two-motor rumble. It is off by
 default, since it also drives third-party Switch Pro pads, some of which drop with HD packets: `renhdrum = auto`
 (F1 > Controls > Detailed haptics, `DKB_RENHDRUM`) uses it, `off` (the default) never loads it; either change applies at
 the next start. A failed download is only a warning in the setup, and the game then keeps the normal rumble. Details and the
-log lines are in [dkb-testing.md](dkb-testing.md#detailed-haptics-with-renhdrum-optional-windows).
+log lines are in [dkb-testing.md](dkb-testing.md#detailed-haptics-with-renhdrum-optional).
+
+On Linux a DualSense or Switch Pro Controller must be readable as a `/dev/hidraw*` device: install your
+distribution's `steam-devices` package (Steam's udev rules) and reconnect the pad; without it the log says
+`renhdrum: pad ... not opened through hidraw`. Over USB a DualSense plays the haptics through its own sound card, so
+set that card's output (for example "DualSense wireless controller (PS5) Direct" in the sound settings, or
+`wpctl set-volume <id> 100%`) to 100%: PipeWire may start it lower, which makes the haptics faint.
 
 ## Gyro drift and calibration
 

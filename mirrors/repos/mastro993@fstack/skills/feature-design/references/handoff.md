@@ -2,6 +2,8 @@
 
 Follow this once the user has picked how to continue. For **Both**, do Issues, then New session.
 
+Other fstack skills this file names live at `../../<name>/SKILL.md` from this file; load them from there.
+
 ## Issues
 
 Follow the create-issues skill to open issues for the spec. The contract is the spec, with its ADRs, glossary, and prototypes; its slices are a proposed split, and its numbered decisions and acceptance checks are the requirements. Done when the issues are filed, or their plan waits on the user's yes.

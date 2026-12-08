@@ -206,6 +206,8 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   that one is unset (call it first thing in a process's entry; `ensureDaemon` and `createHarness` also read both).
   `resolveHome()` finds the home: a named home as is; else `~/.agents/open-artifacts`, after renaming
   `~/.agents/open-artifact` to it and leaving a link at the old path when only the old one exists; the old one when
-  both are folders (nothing is moved, and `open-artifacts doctor` says so). `resolveHomeDetail()` also says which
-  case it was. `withLegacyEnv(env)` gives a child process both spellings, and `defaultHomeWorkspace()` is
+  both are folders (nothing is moved, and `open-artifacts doctor` says so). A POSIX symlink at the old path is copied
+  to the new path. Concurrent starts briefly retry on filesystem contention to find the moved home.
+  `resolveHomeDetail()` also says which case it was. `withLegacyEnv(env)` gives a
+  child process both spellings, and `defaultHomeWorkspace()` is
   `~/OpenArtifacts`, or `~/OpenArtifact` when only that one exists.

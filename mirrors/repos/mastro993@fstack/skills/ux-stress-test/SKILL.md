@@ -28,7 +28,7 @@ Done when every field of the persona brief (step 2) has a value and the app resp
 
 ## 2. Round 1: five blind personas
 
-Spawn all five in one message, as general-purpose subagents. Give each exactly this brief, filled in, and nothing about the codebase or your guesses:
+Spawn all five in one message, as general-purpose subagents started as the `check` role in [roles.md](../chef/roles.md). Give each exactly this brief, filled in, and nothing about the codebase or your guesses:
 
 ```text
 You are the <persona> persona in a UX stress test of a web app. Read and follow, in order:

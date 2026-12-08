@@ -1,12 +1,15 @@
 ---
 name: pr-open
-description: 'Use when the user asks to open a pull request, or to write or rewrite a PR title or description, such as "make a draft PR for this branch", "PR this for #42", or "write the PR description", or when another skill hands off a PR to open.'
+description: Open a pull request, or write its title and description, so a reviewer understands it in a minute.
+disable-model-invocation: true
 compatibility: Needs git and the gh CLI (authenticated, new enough for `gh pr create --attach`). Captures previews with the harness's browser or preview tool, or an installed headless browser (playwright-cli, browser-use, Chrome). Writes the title, body, and commit messages with the technical-writing skill from the same plugin.
 ---
 
 # PR open
 
 Turn the branch into a PR a reviewer understands in a minute. The job ends when the PR is open, or, when the user asked only for the text, when the title and body are in the reply.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 Follow the technical-writing skill for the language of every title, body, and commit message you write. This skill sets their shape.
 

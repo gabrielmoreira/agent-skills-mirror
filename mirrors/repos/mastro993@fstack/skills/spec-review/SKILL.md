@@ -1,12 +1,15 @@
 ---
 name: spec-review
-description: 'Use when a spec, plan, or design doc should get an independent review before anyone builds from it, or a claim with its evidence before anyone acts on it, such as "review this spec", "poke holes in this plan", "is this design doc ready to build?", "check my root-cause diagnosis", "is X really safe to delete?", or a finished spec or diagnosis another skill hands over. Not for reviewing a code change.'
+description: Get an independent review of a spec, plan, or claim before anyone builds from it or acts on it.
+disable-model-invocation: true
 compatibility: Uses fresh read-only subagents as reviewer and verifier when the harness has them, else reviews as one agent and says so.
 ---
 
 # Spec review
 
 Give a spec, plan, design doc, or **claim** **fresh eyes** before anyone builds from it or acts on it, and hand back the **correctness gaps** worth its author's time: places where building the doc as written gives the wrong result or can't be done, or where the claim's evidence doesn't prove it. A claim is an assertion with its evidence: a root-cause diagnosis, "X is safe to delete", "this regression came from commit Y". Every finding carries **proof**: the doc's own words quoted with `path:line`, or a command and the output line that shows the gap.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 The work splits three ways. The **reviewer**, a fresh subagent, reads for recall and reports every gap it can quote. The **verifier**, another fresh subagent, owns precision: it tries to **disprove** each candidate, and only **survivors** reach the author. You orchestrate: pin, brief, report. You may be the doc's author (the feature-design skill may have just written it, or you made the diagnosis), and a reviewer that shares the author's context shares its blind spots, so subagents get file paths and the user's quoted words, never this conversation or your view of the doc.
 
@@ -30,7 +33,7 @@ List the criteria paths: every file the doc links or cites, the repo's ADR folde
 
 ## 2. Review
 
-Spawn one reviewer, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. When the harness lets you pick model and effort, take the reviewer and verifier from another model family than the one that wrote the doc, since a judge favours its own family. When only Claude models are on offer, take `claude-sonnet-5-5` with effort set to high, and `claude-opus-5-5` at high when the doc touches security, concurrency, or stored data. Brief it with exactly this, filled in:
+Spawn one reviewer, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. Start the reviewer and verifier as the `judge` role in [roles.md](../chef/roles.md), from another model family than the one that wrote the doc, since a judge favours its own family. Brief it with exactly this, filled in:
 
 ```text
 You are the reviewer of a spec review. Read and follow <skill-dir>/references/reviewer.md.

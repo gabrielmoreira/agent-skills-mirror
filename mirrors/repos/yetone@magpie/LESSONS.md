@@ -502,18 +502,8 @@ next start does with it.
   midnight to see the red before fixing it.
 - Seen 2× (2026-10-15, 2026-12-03).
 
-**A test never swaps time.Local: the code it tests takes its zone from a
-variable of its own.**
-- 4028687b8 (11-12) set time.Local to +08:00 in
-  TestMemorySearchDatesInLocalTime. Every time.Now reads time.Local, so
-  the swap raced an http conn goroutine an earlier test had left
-  finishing, and main's Test run at 727e23637 went red on macOS -race.
-  af212c945 gave memoryStamp a memoryZone variable and moved the
-  saved-zone check into memory, where the clock is already a variable.
-- #2949 (TestHeldClock) and #4360 (testenv.Zone's cleanup) are the same
-  race and still open. testenv.Zone waits for its own stand-ins only, not
-  for whatever another test left running.
-- Seen 1× (2026-11-12).
+**A test never swaps time.Local** is in the code standards since 12-08.
+See [Moved to the code standards](#moved-to-the-code-standards).
 
 **Work added to a path every request or poll takes is costed at that
 rate and at its largest input** is in the code standards since 12-02. See
@@ -576,28 +566,9 @@ and its failure message counts against what it compared.**
   stale reading went over a reply's newer usage (e4f8532fcc).
 - Seen 2× (2026-11-16, 2026-12-06).
 
-**An edit to a file a cache is keyed by costs every user a rebuild.**
-internal/usage's requests-v1.bin is named by a hash of rowSource's
-files (the `//go:embed` list in request_disk.go), and log-v1.bin by
-logSource's. Change one byte in one of them and every user's next start
-throws the file away and reads every call shard again.
-- e8e3a3eb2 (11-27, v0.1.4970) reused one Record in usage.go's Load and
-  last-request reader, two readers off the pages' path. usage.go is in
-  rowSource, so on a long history the first start took ~14 s of CPU and
-  ~2.6 GB of allocations. 3b7a657e7 (v0.1.4971) put usage.go back byte
-  for byte and kept the half in log_index.go, which only the cheap
-  log-v1.bin key covers.
-- Before editing a file in either embed list, ask whether the change has
-  to be there. If it does, say in the body that the cache rebuilds, and
-  what that costs on a long history. A tidy-up there is never free.
-- 12-06: a610e77382 paced the Routing trace (in internal/gateway) and,
-  beside it, threaded the shared settings through ledger.go's pricers
-  for a smaller saving. Its body didn't name the rebuild. It shipped in
-  v0.1.5765 to v0.1.5767 before 6d8e0e7189 put ledger.go back, so who
-  took one of them rebuilds twice. `git diff <last tag> --` the embed list
-  before pushing; a guard test that fails when the list's hash moves
-  without a line in the body would hold it.
-- Seen 2× (2026-11-27, 2026-12-06).
+**An edit to a file a cache is keyed by costs every user a rebuild** is
+in the code standards since 12-08. See
+[Moved to the code standards](#moved-to-the-code-standards).
 
 **A full run gives the slow packages room.** `go test ./...` at the default
 10m timeout times out in internal/gateway (#2108), and under load in
@@ -687,8 +658,14 @@ fail on before it lands.**
   322s and nothing else; three runs after it with the log kept were
   ok, so a red in that package has no name. A verification script
   writes each run to its own log file before it greps anything.
-- Seen 4× (2026-10-17, 2026-10-28, 2026-11-18, 2026-12-02); moved to
-  the code standards.
+- 12-07: the review again. Checking 830df8b205's diagnostic on mote, a
+  focused internal/gateway run went through `| tail -3`, said FAIL at
+  72s and nothing else. Six runs after it with whole logs were ok, so
+  the commit body says one red is unnamed. The rule was known and the
+  pipe was typed anyway: a run that verifies a change writes its log
+  with `>|` to a file first, every time, not only for the full suite.
+- Seen 5× (2026-10-17, 2026-10-28, 2026-11-18, 2026-12-02,
+  2026-12-07); moved to the code standards.
 
 **A red only CI's OS shows is probed on CI's runners, with the
 suspect switched on and off, not rerun.** Start from what changed in
@@ -911,6 +888,44 @@ too.**
 
 ## Concurrency and tests
 
+**Randomness added to a timing decision is a variable a test can set, and
+the tests run each order it can pick.**
+- 1e01bcfa52 (12-07) spread each overload rest ±20% at random, so two
+  rested members could come back in either order. Its record ran the
+  related tests -count=3. TestGroupWaitsOutEveryMemberOverloaded was red
+  about 18% of the time, so three greens in a row came about half the
+  time. CI went red at cd85c27616 (#9367).
+- The less common order was a real gap: b came back first and was asked
+  again. a was then the last one left with its rest not over, and the
+  agent got 529 while a was back a moment later, inside the group's 60s
+  patience. 83254cd945 asks such a member in a round of its own, and
+  `overloadJitter` lets TestGroupAsksAMemberBackAfterTheRound run both
+  orders. The b-first case is red 10 of 10 on the old code.
+- When a change adds rand to a path, list the orders or values it can
+  produce, and test each one with the randomness set by the test.
+  -count=N on a random path only shows that a common outcome passed.
+- Seen 1× (2026-12-07).
+
+**A wait for work a test leaves running reaches every package that
+starts that work.**
+- b684308c61 (#3174) counted the allowance and usage reads a call leaves
+  running (readsOut), so a test waits for them at its end. The count was
+  unexported, so only internal/provider's tests could wait. The gateway
+  starts the same reads (restingOf -> KeyAllowance). On 12-07 a read that
+  TestRenewalAsksAVendorTimedRestOnce left running raced
+  TestAntigravityModelTest's swap of http.DefaultClient. -race CI went red
+  at 21de60f8b9 and b28dce87a0 (#9373, 4ab972cc26).
+- When a test hook guards background work, grep for every caller of the
+  function that starts the work, outside the package too. Export the wait,
+  and call it from each package's shared test setup.
+- The same day, a diagnostic: 830df8b205 (#9282) made a test folder that
+  can't be removed list what is left and who writes it, but only setup's
+  folders used it. The next red, at b71be2eb56, came from
+  claudeMadeFirst's plain t.TempDir and said nothing (ce541c9ddc). A
+  helper that catches a class goes into every shared setup the class
+  reaches: here fresh, with about 1800 callers.
+- Seen 1× (2026-12-07).
+
 **A check and what it counts are one step, and a reading counts what it
 had when it was taken, not when it is looked at.**
 - #6958: TestCapHoldsUnderParallelSessions went red on ubuntu CI at 93%
@@ -1060,6 +1075,18 @@ that counts the page's requests, before it lands.**
   (`posts.push`, `'write'`, `startsWith("/api/settings/")`) and run them
   all. A route the page calls on every draw also costs a request per
   draw; ask it only while what it fills can show (#6781).
+
+**A new row in a list the page draws runs every GUI file that names
+the row it goes beside.**
+- e5017451cb (12-07) put context-mode in the Library sidebar after
+  billion-context, and ran library-groups, library-sections,
+  library-ctxmode and six more in both engines. library-loading lists
+  the strip and stopped at billion-context; icon-text-align measures
+  every glyph beside words, and the new mark sat 0.25px low. Both were
+  red in both engines for about five hours, until 7f4147a6e1.
+- `grep -ln billion-context internal/gui/tests` finds library-loading.
+  A new glyph beside words also runs icon-text-align.
+- Seen 1× (2026-12-07).
 - When a cause is suspected for many reds, measure its share (the same
   files with and without it) before saying so on the issue. The
   page-away beacon was first named on #6709 as the likely cause; with
@@ -1172,7 +1199,12 @@ test of the path the change reaches, not the change's own words.**
   ubuntu and macOS until 75e3fe1132.
 - A CSS, JS or fixture change still runs `go test ./internal/gui`: its
   Go tests read the assets. A new process call runs internal/proc.
-- Seen 1× (2026-12-06).
+- 12-07: the same test the next day. 3c91ae8a74 made Bring in sticky at
+  a menu's foot in --card, ran its new GUI file in both engines and
+  five languages, and broke TestWallOverlaysStayOpaque on ubuntu and
+  macOS 2/3 at ede028ae3c (fixed in 4c8d27218a). A page of GUI runs is
+  not `go test ./internal/gui`, which took 206s on mote.
+- Seen 2× (2026-12-06, 2026-12-07).
 
 **A fix that adds an exception to a rule tests the rule still holds
 where the exception doesn't apply, and updates the doc that states it.**
@@ -1395,6 +1427,30 @@ cause:
     unnamed. A cleanup red of this kind is fixed by naming the writer:
     have the test's folder dump what is left and every goroutine's
     stack when it can't be removed, then fix the writer.
+  - 12-07: a sixth test, TestStandaloneChatOrdering, on ubuntu CI at
+    08a0c64c4a, a day after #9282 named the next step and was let go.
+    830df8b205 takes it: setup's folders come from `leftDir`, which on a
+    failed removal lists what is left with its age and the stacks in
+    magpie code. The next red of this class is read for the writer, not
+    filed as a seventh issue.
+  - 12-07, an hour later: the same red outside internal/gateway, in a
+    test added that day. 14f92b070f's
+    TestPluggedStartupMagpiePickKeepsWhatUserHad/sync went red on macOS
+    CI at e4ccb3367d, and its own run record had internal/agent pass
+    once. The helper sat in one package's _test.go, so the new test
+    couldn't use it. d92e411644 moved it to `testenv.TempDir`; #9318
+    holds the red until it names its writer. A test that gives a fake
+    HOME to code that syncs or writes in the background takes its
+    folder from `testenv.TempDir`, not `t.TempDir`.
+  - 12-07, its first catch, at ffc2714e45 on ubuntu CI
+    (TestPluggedStartupMagpiePickNoneHad): `.config/magpie/plugin-icons.json
+    written 154µs before`, with `provider.pluginOwnIcon`'s goroutine in
+    an http2 round trip. The Yi Agent fixture, copied from the real
+    plugin, gives an https icon, and loading it fetched that icon
+    through usemagpie.ai's icon proxy in the background: a test reaching
+    the network, and writing after it ended. Taken on #9318. A fixture
+    copied from a real plugin carries its real URLs; a test package that
+    loads plugins stubs the fetches loading them starts.
   - 10-28: the same on a third day. JoeyWu-tech posted a patch for
     #3568 (TestHandedOverGatewayFinishesItsStream, a real handover drop)
     on 10-25, with a reproduction and red-on-old tests. Nobody ported it
@@ -1816,6 +1872,25 @@ standards since 10-18, widened to a worktree and its logs. See
 
 ## Moved to the code standards
 
+- **A test never swaps time.Local** (11-12, 12-07, 12-08). On 12-07
+  5216611303 made TestHistoryDaysInTheZoneSet wait for a leftover
+  narrowWhenRead, and said the history code still reads time.Local, so
+  the next leftover reader would race it again. At 570cf7fa7c the next
+  one did: a gateway's idle-release timer, due up to 30s after an
+  earlier test (#5261), read time.Local through time.Unix on ubuntu CI
+  -race. A timer can't be waited on, so a29156e483 times the rest on
+  the monotonic clock instead, red 4 DATA RACE with the swap injected
+  on the old code and green on the new. The test itself still swaps
+  time.Local.
+- **An edit to a file a cache is keyed by costs every user a rebuild**
+  (11-27, 12-06, 12-08). On 12-08 570cf7fa7c, a 9,187-line perf commit,
+  unrolled rowChunk's 38 string slots in request_page.go, a rowSource
+  file. The body lists its benchmarks and runs but not the rebuild, and
+  it shipped in v0.1.5915, so every upgrader read every call shard again.
+  Putting it back now would cost them a second rebuild, so it stays.
+  TestRowSourceKeyMovesOnPurpose now pins requestDiskBinary's key: an
+  edit to a rowSource file is red until the key is set again, and its
+  message asks for the line in the body.
 - **A bound on process-wide bytes measures the call alone** (12-02,
   12-04, 12-06). On 12-06 #7032 came back on macOS CI at 34d882f53d
   after 8c00b130f5 took the least of five polls: the extra bytes were

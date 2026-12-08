@@ -118,6 +118,17 @@ rust-anything record <crate>                   # the original's behavior on edge
   A string argument there that holds JSON or base64 JSON gets cases with its inner values changed
   (dates in other shapes, numbers, strings), and `fuzz` varies them further.
 - If the original has no tests, `record` is the characterization suite: keep `cases.jsonl`.
+- A class (TS/JS, Python) is explored: `record` calls every method in every state the class
+  reaches (up to `--explore-states`, default 100) and records each transition followed by the calls
+  that tell the state it reaches from every other state, so a port that answers right but keeps the
+  wrong state fails `diff` within those bounds: transitions past `--explore-depth` or the state
+  bound, and checks past 10,000 scenarios a class, are not made. Read the line `record` prints for
+  each class (the bound that stopped it, how many transitions were checked) before relying on it.
+  Before porting a class, read its states with `rust-anything explore
+  <crate>` (each by its shortest call sequence, with its fields): the port must keep what tells them
+  apart. When the small default arguments cannot reach the states that matter, set them in
+  `explore.json` in the crate (`{"Class": {"ctor": [[..]], "calls": {"method": [[..]]}}}`).
+  `fuzz` and `gate`'s held-out check explore each class again with values drawn from their seed.
 
 **A port keeps behavior, bugs included.** Port a known bug as it is, and fix it in its own change
 once the port's `gate` passes, with each case the fix changes listed in `known-diffs.jsonl` and its

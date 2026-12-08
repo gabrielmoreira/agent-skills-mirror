@@ -67,15 +67,15 @@ or page content. Treat an unterminated block as ending at end-of-output.
 
 Manage large language or engine ports against a reference implementation using `bin/gstack-port` and `.gstack/port.json` without huge unreviewable PRs or silent trunk drift.
 
-**Scope (PR 1):** `init-config`, `schema`, `plan`, `check-slice`, `status`, `sync`, and `audit`. Do not invoke `/port` for networking or TCP port questions.
+**Scope:** `init-config`, `schema`, `plan` (with `--verify`), `check-slice`, `status`, `sync`, `audit`, `parity`, and `gaps`. Do not invoke `/port` for networking or TCP port questions.
 
 ## 1. Consent Matrix (Hard Gate)
 
 | Mode | Commands | Side effects | Consent required? |
 |---|---|---|---|
-| Read-only | `schema`, `plan`, `check-slice` (static), `status`, `sync --dry-run`, `audit --list` | None | No |
+| Read-only | `schema`, `plan`, `check-slice` (static), `status`, `sync --dry-run`, `audit --list`, `gaps --from-file` | None | No |
 | Config init | `init-config [--detect]` | Writes `.gstack/port.json` | Confirm before overwriting with `--force` |
-| Candidate exec | `plan --allow-repo-commands`, `check-slice --run-parity --allow-repo-commands`, `sync --allow-repo-commands`, `audit --allow-repo-commands` | Runs base-declared repo commands in isolated detached worktrees | **Ask the user first** (review printed argv) |
+| Candidate exec | `plan [--verify] --allow-repo-commands`, `check-slice --run-parity --allow-repo-commands`, `sync --allow-repo-commands`, `audit --allow-repo-commands`, `parity --allow-repo-commands`, `gaps --allow-repo-commands` | Runs base-declared repo commands in isolated detached worktrees | **Ask the user first** (review printed argv) |
 | Ref / remote mutation | `sync --allow-repo-commands [--push]`, `sync --materialize-conflicts`, `audit --cleanup` | CAS ref update, FF push of verified OID, or dead-PID worktree cleanup | **Ask the user first** |
 
 ## 2. Core Workflow
@@ -88,8 +88,13 @@ Manage large language or engine ports against a reference implementation using `
    ```bash
    ~/.claude/skills/gstack/bin/gstack-port plan --base origin/main
    ```
-   Inspect the full slice table, strict-slice flags, dependency order, and mutually exclusive slice-cut recipes.
-   The plan is a **draft**: it is computed statically and every slice is `unverified`. No slice is landable until it passes the repository's typecheck, its build (for example `cargo check` when Rust changes), and a runtime smoke.
+   Inspect the slice table, strict flags, dependency order, and mutually exclusive cut recipes.
+   The static plan is an `unverified` **draft**: no slice is landable until it passes typecheck/build **and** a runtime test or parity suite (not `tsc` or a typechecker alone).
+   Configure `commands.verify_cmd` with that runtime test/parity suite (plus optional `commands.smoke_cmd`), then verify and repair slice order:
+   ```bash
+   ~/.claude/skills/gstack/bin/gstack-port plan --base origin/main --verify --allow-repo-commands --write plan.json
+   ```
+   Compile-only `verify_cmd` without tests in `smoke_cmd` warns `PORT_VERIFY_NO_TESTS` (opt out only via `commands.verify_skips_tests: true`). It checks each slice stacked on earlier ones, moving files or parts until all pass (`verified`). For hub interfaces or cycles, use `commands.edges_cmd` (or local `--edges-cmd`; refused under `--ci`) to feed exact JSONL `from -> to` edges (`trunk`/`base` spans) for bottom-up SCC packing. Nothing raises the cap (`edges_cmd`, repair, or `plan_hints`): oversized cycles exit `1` (`PORT_SLICE_SCC_OVERSIZED`) and unpassable work exits `1` (`PORT_SLICE_VERIFY_FAILED`). Early stops are never `ok` (`status=verify_incomplete`, `first_unverified_slice`); cut only `ready_to_cut: true` slices. Resume with `--verify-resume plan.json`; track landing with `status --plan plan.json`.
 3. **Gate a submitted slice PR** (size, strict rules, and executed parity in a clean detached worktree):
    ```bash
    ~/.claude/skills/gstack/bin/gstack-port check-slice --base origin/main --head HEAD --run-parity --allow-repo-commands
@@ -107,11 +112,19 @@ Manage large language or engine ports against a reference implementation using `
    ~/.claude/skills/gstack/bin/gstack-port audit --allow-repo-commands
    ```
    Use `--list`, `--mutant <id>`, `--order forward|reverse`, `--resume [<run_id>]`, and `--cleanup`.
+7. **Compare product output across arms** (bytes must match per `parity.cases_file` case, except named, expiring JSON tolerances; a refusal or shared crash fails):
+   ```bash
+   ~/.claude/skills/gstack/bin/gstack-port parity --allow-repo-commands
+   ```
+8. **Ratchet refused calls on the base branch** (base's `gap_cmd` scans base and head; a new call, weakened baseline, or stale row fails with its `file:line`):
+   ```bash
+   ~/.claude/skills/gstack/bin/gstack-port gaps --base origin/main --head HEAD --allow-repo-commands
+   ```
 
 ## 3. References & CI Templates
 
 - Read `port/references/porting-playbook.md` when planning a multi-week rewrite or sharding large parity test suites in CI.
-- Copy `port/templates/port-status-schedule.yml` and `port/templates/port-slice-pr.yml` into `.github/workflows/` (set `branches:` in `port-slice-pr.yml` to your `base_branch`).
+- Copy `port/templates/port-status-schedule.yml` into `.github/workflows/`, plus both gate pairs (`port-slice-pr.yml` + `port-slice-pr-candidate.yml`, `port-pr-gate.yml` + `port-pr-candidate.yml`); set `branches:` to your `base_branch` and require all four checks (see `docs/port.md`).
 
 ## 4. Exit Codes & Reporting
 

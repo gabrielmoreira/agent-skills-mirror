@@ -1,6 +1,6 @@
 {
   "name": "copybook",
-  "version": "1.0.64",
+  "version": "1.0.65",
   "description": "Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
   "author": {
     "name": "Copybook",

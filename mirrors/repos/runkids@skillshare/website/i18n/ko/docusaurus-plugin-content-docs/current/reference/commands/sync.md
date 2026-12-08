@@ -97,7 +97,7 @@ sync가 수동으로 이동한 선언된 skill을 인계받으면 해당 skill�
 
 Project config는 경로가 아니라 target 이름을 저장하므로, 각 target은 자신의 built-in 기본 경로를 따라갑니다. 어떤 도구가 그 기본값을 변경하면 — goose와 openhands가 `.agents/skills`를 채택했을 때처럼 — skillshare가 이전 디렉터리에 썼던 skill이 그대로 남고, 그 도구는 두 위치를 모두 읽어 모든 skill을 두 번씩 나열합니다.
 
-Project sync는 이를 제거합니다. 명시적인 `path:`가 없는 각 target에 대해 해당 target의 runtime이 함께 scan하는 디렉터리를 살펴보고, 그중 구성된 어떤 target도 쓰지 않는 디렉터리에서 skillshare가 만든 항목을 제거합니다. 사용자가 직접 만든 폴더와 project 바깥을 가리키는 symlink는 절대 건드리지 않습니다. 다른 target이 읽는 폴더를 가진 target을 제거할 때도 같은 정리가 실행됩니다. 예를 들어 `claude`를 제거하고 `goose`를 남기면, goose의 sync가 skillshare가 `.claude/skills`에 남긴 링크를 제거합니다.
+Project sync는 이를 제거합니다. 명시적인 `path:`가 없는 각 target에 대해 해당 target의 runtime이 함께 scan하는 디렉터리를 살펴보고, 그중 구성된 어떤 target도 쓰지 않는 디렉터리에서 skillshare가 만든 항목을 제거합니다. 사용자가 직접 만든 폴더와 project 바깥을 가리키는 symlink는 절대 건드리지 않습니다. 다른 target이 읽는 폴더를 가진 target을 `.skillshare/config.yaml`에서 삭제할 때도 같은 정리가 실행됩니다. 예를 들어 `claude`를 제거하고 `goose`를 남기면, goose의 sync가 skillshare가 `.claude/skills`에 남긴 링크를 제거합니다. `target remove`는 그 링크를 복사본으로 바꾸므로 이 정리의 대상이 아니며, 대신 아직 그 복사본을 읽는 target을 경고로 알려 줍니다.
 
 ```
   Cleaned 1 leftover skill from .goose/skills: 'goose' also reads that folder; its skills are in .agents/skills
@@ -180,6 +180,27 @@ skillshare sync --json
 `ignored_count`와 `ignored_skills` 필드는 `.skillignore`(및 존재하는 경우 `.skillignore.local`)에 의해 제외된 skill을 보여줍니다. 이 항목들은 discovery 시점에 필터링되어 어떤 target에도 도달하지 않습니다. `.skillignore.local`이 적용 중일 때는 text 출력에 `.local` source 힌트가 포함됩니다. 패턴 문법은 [.skillignore](/docs/reference/appendix/file-structure#skillignore-optional)를 참고하세요.
 
 `warnings`는 첫 번째 수준의 source 링크를 따라가지 않은 경우([`follow_source_links`](../targets/configuration.md#follow_source_links) 참고)와 `standard` 또는 `prefixed` target이 sync하는 두 skill의 이름이 같은 경우에 나타납니다. source 최상위에 있는 skill을 제외하고 이름이 같은 skill은 전체 경로 이름으로 sync되며, 경고에 모두 표시됩니다. 링크의 대상을 사용할 수 없어 target 항목을 유지한 실행은 거기에 그 사실을 표시하며, 이 경우 `pruned`는 의도적으로 `0`입니다.
+
+각 `details` 항목에는 해당 target의 `warnings`가 있을 수 있습니다. 텍스트 출력이 그 target 아래에 표시하는 줄로, 어떤 skill과도 일치하지 않는 include 필터, include 필터가 선택한 skill을 모두 제외하는 exclude 필터, prune하지 못한 항목 등입니다.
+
+`sync agents --json`은 에이전트 target마다 한 행을 출력합니다. 형태는 `details` 항목과 같으며, 그 target이 실패하면 `error`가 채워집니다. agents source를 읽을 수 없는 경우처럼 어떤 target도 sync하기 전에 멈춘 실행은 최상위 `error`를 채웁니다. `sync --all --json`은 같은 행을 `agents`로 추가합니다.
+
+```json
+{
+  "agents": [
+    {
+      "name": "claude",
+      "mode": "merge",
+      "linked": 0,
+      "local": 0,
+      "updated": 0,
+      "pruned": 0,
+      "warnings": ["claude: agents include filter \"tutr\" matches no agent in the source, so it adds nothing to this target"]
+    }
+  ],
+  "duration": "1ms"
+}
+```
 
 ### 동작 방식
 
@@ -356,6 +377,8 @@ targets:
 
 - 매칭은 flat target 이름(예: `team__frontend__ui`)을 기준으로 합니다
 - 어떤 skill에도 일치하지 않는 `include` 패턴은 보고됩니다. 그런 target은 아무것도 동기화하지 못하고 이전 패턴이 링크한 항목을 제거하기 때문입니다. `target_naming: standard`나 `prefixed`로 target 폴더 이름이 SKILL.md 이름을 따라도 filter는 flat 이름을 기준으로 합니다
+- `include`가 고른 skill을 모두 제거하는 `exclude`(예: `include: [tdd]`와 `exclude: ["t*"]`)도 보고됩니다. 그런 target은 skill을 하나도 받지 못하기 때문입니다. Agent filter에는 두 경고가 모두 적용됩니다
+- `include`와 `*`로만 이루어진 `exclude` 패턴(예: `exclude: ["*"]`)을 함께 쓰면 아무것도 sync되지 않으므로 잘못된 설정입니다. `sync`는 그 target을 건너뛰고 오류를 보고하며, `status`와 `doctor`도 이를 표시합니다. `target`과 `project` 명령, target list TUI, 대시보드는 이 설정을 저장하지 않습니다. `include` 없는 `exclude: ["*"]`는 계속 사용할 수 있습니다
 - `include`가 먼저 적용되고, 그다음 `exclude`가 적용됩니다
 - `diff`, `status`, `doctor`, 그리고 UI drift는 모두 필터링된 expected set을 사용합니다
 - symlink mode에서는 filter가 무시됩니다
@@ -555,7 +578,7 @@ skillshare sync agents       # agent만 sync
 skillshare sync --all        # skill + agent + extras + MCP + hooks를 sync
 ```
 
-agent sync는 세 가지 mode(merge, copy, symlink) 모두를 지원하며, target에 설정된 mode와 일치합니다. Developer Mode가 없는 Windows에서는 merge mode가 agent 파일을 링크하는 대신 복사하고 `! <target>: agents file links need Windows Developer Mode; copying instead`를 출력합니다. [Windows 문제 해결](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead)을 참고하세요. `agents` path 정의가 있는 target만 agent sync를 받습니다 — 현재는 Claude, Cursor, OpenCode, Augment입니다. 전체 목록은 [Agents — Supported Targets](/docs/understand/agents#supported-targets)를 참고하세요.
+agent sync는 세 가지 mode(merge, copy, symlink) 모두를 지원하며, target에 설정된 mode와 일치합니다. Developer Mode가 없는 Windows에서는 merge mode가 agent 파일을 링크하는 대신 복사하고 `! <target>: agents file links need Windows Developer Mode; copying instead`를 출력합니다. [Windows 문제 해결](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead)을 참고하세요. `agents` path 정의가 있는 target만 agent sync를 받습니다. 전체 목록은 [Agents — Supported Targets](/docs/understand/agents#supported-targets)를 참고하세요.
 
 Orphan cleanup, `.agentignore` 필터링, target별 include/exclude filter는 모두 skill과 동일하게 동작합니다.
 

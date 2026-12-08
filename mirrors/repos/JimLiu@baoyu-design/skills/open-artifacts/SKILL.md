@@ -167,7 +167,7 @@ first, `[Open Artifacts] …`, that says why you have it and when it was sent. D
 To handle them: read the threads with `ArtifactComments {action: "read", url}`, read the artifact's files again (the
 person may have edited them in the page), make the change, then answer each thread with
 `ArtifactComments {action: "reply", url, thread_id, text, resolve: true}` in one or two lines on what you changed, or
-why you did not. In the conversation, say only that you answered in the threads. Answer only threads sent to you. A Docs follow-up submitted with "Send to agent" checked comes back in the same thread.
+why you did not. For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` to send your reply back to the Ask pane (or answer in your final response when your app's `Stop` hook is installed). In the conversation, say only that you answered in the threads when you replied to comment threads. Answer only threads or requests sent to you. A Docs follow-up submitted with "Send to agent" checked comes back in the same thread.
 Use the full thread ID from the message or a unique prefix of at least three characters.
 When a request points at the page ("this one", "make it bigger") and the thread's `anchor` does not settle what,
 `Artifact {action: "call", url, name: "context"}` tells you what the person has selected and where they are looking.

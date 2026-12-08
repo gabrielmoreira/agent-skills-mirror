@@ -5,7 +5,7 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-review my branch before I open the PR. repo's in invoicer/
+/fstack:code-review review my branch before I open the PR. repo's in invoicer/
 
 (Nobody can answer questions during this run.)
 

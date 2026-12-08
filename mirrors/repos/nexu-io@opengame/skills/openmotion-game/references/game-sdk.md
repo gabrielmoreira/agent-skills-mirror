@@ -13,7 +13,7 @@ Integrate channel-agnostic lifecycle hooks, in-game ads (rewarded video, interst
 
 ## 2. Two-Tier Integration & Runtime Availability
 
-Separate **authoring** (semantic `window.OpenDesignGameSDK` calls in source) from **distribution** (channel bridge injection or bundling at export time). Currently, automatic runtime injection is implemented **only** for **Studio local preview** and **Playgama export (`format: "playgama"`)**.
+Separate **authoring** (semantic `window.OpenDesignGameSDK` calls in source) from **distribution** (channel bridge injection or bundling at export time). Automatic runtime injection is currently implemented for **Studio local preview**, **Playgama export (`format: "playgama"`)**, **SUD OpenPaaS export (`format: "openpaas"`)**, and **OpenDesign Online Share (`web_publish`, silent Web Fallback SDK)**.
 
 | Tier | When to wire | Modules & calls |
 |---|---|---|
@@ -22,9 +22,11 @@ Separate **authoring** (semantic `window.OpenDesignGameSDK` calls in source) fro
 
 **Environment availability (why optional chaining + fallbacks matter):**
 
-- **Studio local preview (auto-injected)**: `injectGameAdsMockHtml` injects `ads` (locked offline to `MockAdapter`), `storage` (`og_preview:` namespaced `localStorage` + in-memory fallback), and `lifecycle` (`firstFrameReady`, `ready`, `gameplayStart`, `gameplayStop`).
-- **Playgama export (`format: "playgama"`, auto-injected)**: `injectPlaygamaBridgeHtml` injects Playgama Bridge CDN, `./playgama-opengame-bridge.js`, and `./playgama-bridge-config.json` providing `init()`, `lifecycle`, `ads`, `storage`, and `platform`.
-- **Custom / bundled `@opengame/sdk` builds (not auto-injected yet)**: `packages/opengame-sdk` defines additional modules (`device`, `share`, `ui`, `engagement`) and `MiniGameAdapter` (`wx` / `tt`), but `douyin_minigame` export and WeChat porting do **not** currently inject `window.OpenDesignGameSDK` automatically. Unless the packaging step explicitly bundles and installs `@opengame/sdk`, `window.OpenDesignGameSDK` is `undefined` in those exports (ads, SDK storage, and SDK lifecycle become no-ops unless backed by optional-chaining fallbacks). Always guard optional modules with `?.` and lightweight web fallbacks (`localStorage`, `window.innerWidth`/`innerHeight`, `navigator.vibrate`, `navigator.share`/clipboard, or in-game toast UI).
+- **Studio local preview (auto-injected)**: `injectGameAdsMockHtml` injects `init()`, `ads` (locked offline to `MockAdapter`), `storage` (`og_preview:<gameId>:` namespaced `localStorage` + in-memory fallback), `lifecycle` (`firstFrameReady`, `setLoadingProgress`, `isReadySent`, `ready`, `gameplayStart`, `gameplayStop`, `level*`), `platform` (`onAudioChange`, `onPauseChange`, `id`, `language`, `isAudioEnabled`, `isPaused`), and standard web modules (`device`, `share`, `ui`, `engagement`).
+- **Playgama export (`format: "playgama"`, auto-injected)**: `injectPlaygamaBridgeHtml` injects Playgama Bridge CDN, `./playgama-opengame-bridge.js`, and `./playgama-bridge-config.json` (passing through the minimum declared interstitial `minIntervalSec`, defaulting to `60`, and stripping external `og:image`/`twitter:image` meta tags). Provides `init()`, `lifecycle`, `ads`, `storage` (with automatic local/journal fallback if host storage rejects), `platform`, detached `new Audio()` muting via shared `AudioGuard`, and standard `device`/`share`/`ui`/`engagement` modules.
+- **SUD OpenPaaS export (`format: "openpaas"`, auto-injected)**: `injectOpenPaaSBridgeHtml` / `openpaas-ads-bridge.js` emits an ES5 Runtime 3 bridge exposing `init()`, `platform`, `ads`, `lifecycle`, `storage`, `device`, `share`, `ui`, and `engagement` backed by `sud.*`.
+- **OpenDesign Online Share (`web_publish`, auto-injected silent Web Fallback)**: For non-`playableAd` game bundles, `buildPublishBundle({ injectWebSdk: true })` injects `<script data-om-game-sdk-fallback="1">` (`injectWebFallbackSdkHtml`) providing default web implementations for `init()`, `platform` (wired to `visibilitychange` + `AudioGuard`), `lifecycle`, `storage` (`og:<gameId>:` prefix), `device`, `share`, `ui`, and `engagement`, while silently disabling monetization (`ads.isAvailable() === false`, `showRewarded` / `showInterstitial` / `showBanner` resolve `{ ok: false, rewarded: false, status: 'unavailable', provider: 'web', code: 'AD_PLATFORM_UNSUPPORTED' }` with zero UI modals or network calls). Sandboxed snapshot iframes without `allow-same-origin` (such as `amr-api.open-design.ai` share snapshots) automatically degrade `storage` to in-memory without throwing. It never overwrites an existing host bridge (`playgama`, preview `mock`, `openpaas`, or any non-`'web'` `ads` provider).
+- **WeChat / Douyin Mini Game & custom `@opengame/sdk` builds (not auto-injected yet)**: `packages/opengame-sdk` defines `MiniGameAdapter` (`wx` / `tt`), but `douyin_minigame` export and WeChat porting do **not** currently inject `window.OpenDesignGameSDK` automatically. Unless the packaging step explicitly bundles and installs `@opengame/sdk`, `window.OpenDesignGameSDK` is `undefined` in those exports (ads, SDK storage, and SDK lifecycle become no-ops unless backed by optional-chaining fallbacks). Always guard optional modules with `?.` and lightweight web fallbacks (`localStorage`, `window.innerWidth`/`innerHeight`, `navigator.vibrate`, `navigator.share`/clipboard, or in-game toast UI).
 
 ## 3. Declare Ad Placements in `game.json` First
 
@@ -155,12 +157,13 @@ async function requestRevive() {
 
 Usage guidelines:
 
-- **Opt-in rewarded CTAs**: Clearly tell the player an ad will play. Call `ads?.trackButtonShown?.('revive')` when showing the button, hide or disable optional ad CTAs when `ads?.isAvailable?.('revive') === false`, and **never** block normal replay or progression when ads are unavailable.
+- **Opt-in rewarded CTAs (portal moderation rule)**: Clearly tell the player an ad will play. Call `ads?.trackButtonShown?.('revive')` when showing the button, hide or disable optional ad CTAs when `ads?.isAvailable?.('revive') === false`, and **never** gate basic free restart/replay or normal progression behind rewarded ads — keep rewarded ads strictly optional enhancements (e.g. extra-life revive, bonus coins, hints) so Playgama and web-portal moderation always accept the build and players never hit a dead end when ads are unavailable.
+- **Async storage hydration & persistence**: Render the first frame immediately using default in-memory state — never block boot awaiting `storage.get` / `getJson`. Guard async hydration so a late read never clobbers progress already earned during boot (for example `state.best = Math.max(state.best, savedBest)` or tracking a `dirty`/`hydrated` flag before writing back). Persist on explicit state transitions (round end, level clear, purchase, setting change) rather than relying on `beforeunload`, which mobile webviews and sandboxed iframes frequently skip.
 - **Interstitials**: Call `await ads?.showInterstitial?.('level_clear')` strictly at natural breaks (level clear, before Play Again), never mid-action. Let `minIntervalSec` govern cooldown (`status: 'cooldown'`).
 - **Banners**: Place semantic placement first and options second — `await ads?.showBanner?.('bottom_bar', { position: 'bottom' })` — only in non-interactive menu/HUD margins, and dismiss with `ads?.hideBanner?.('bottom_bar')` before active play if it encroaches on controls.
 - **Haptics, share & UI**: Guard optional calls (`sdk?.device?.vibrate?.('light')`, `await sdk?.share?.share?.({ title, text })`, `await sdk?.ui?.showToast?.({ title, icon: 'none', durationMs: 2000 })`, `await sdk?.ui?.showModal?.({ title, content, showCancel: true })`, `await sdk?.engagement?.submitScore?.(bestScore)`).
 
-## 5. Validate & Self-Heal (`AD001–AD004`)
+## 5. Validate & Self-Heal (`AD001–AD004`, `SDK001–SDK002`)
 
 Run `opendesign_verify(studio="game", projectId, verifier="validate")` immediately after wiring SDK/ad calls and resolve every diagnostic before marking the game ready:
 
@@ -170,6 +173,8 @@ Run `opendesign_verify(studio="game", projectId, verifier="validate")` immediate
 | `AD002` | `error` | `showRewarded()` result does not guard a branch with `.rewarded` -> await the result and grant rewards strictly inside `if (res.rewarded === true)`. |
 | `AD003` | `error` | Placement ID is empty, missing from `game.json` `ads.placements`, invalid, or its declared `kind` mismatches the called method -> update `params: { ads: { placements } }` via `opendesign_project_write(action="update_meta", studio="game", ...)`. |
 | `AD004` | `warning` (`error` for `portal` target) | Missing paired `OpenDesignGameSDK.lifecycle.gameplayStart()` / `gameplayStop()` (plus `ready()` on portal validation) -> call `ready()` once after boot and pair `gameplayStart()` / `gameplayStop()` around active rounds. |
+| `SDK001` | `warning` | Direct `localStorage` usage (`getItem`/`setItem`/`removeItem`/`clear`) in a regular game without `OpenDesignGameSDK.storage` as primary -> migrate to async `window.OpenDesignGameSDK?.storage?.getJson` / `setJson` (keeping `try/catch` `localStorage` strictly as a fallback alongside SDK storage). |
+| `SDK002` | `warning` | Game calls `OpenDesignGameSDK.ads` without subscribing to `platform.onAudioChange` or `platform.onPauseChange` -> subscribe to both hooks so host mute/pause events silence loops and audio (including detached `new Audio()` instances). |
 
 ## 6. Mandatory 3-Branch Self-Test in Local Preview
 
@@ -178,7 +183,7 @@ Studio local preview locks `OpenDesignGameSDK.ads` to `MockAdapter` with zero ex
 - **Human preview**: Opens an opaque 3-second simulated ad modal (`Claim Reward & Continue`, `Close Early`, `Simulate No Fill`).
 - **Automated browsers (`navigator.webdriver === true`)**: Without an explicit `?adsMock=` query parameter, defaults to `rewarded` with `0ms` delay so headless playtests do not stall on a modal.
 - **URL overrides**: `?adsMock=interactive|rewarded|dismissed|unavailable|error&adsMockDelay=<0..10000>`.
-- **Programmatic test controller (`window.__OM_ADS_TEST__`)**: `setMode(mode)`, `getMode()`, `setDelayMs(ms)`, `setNextResult({ status, rewarded?, ok?, code? }, placement?)`, `clearNextResults()`, `getHistory()`, `getLifecycle()`, `reset()`.
+- **Programmatic test controller (`window.__OM_ADS_TEST__`)**: `setMode(mode)`, `getMode()`, `setDelayMs(ms)`, `setNextResult({ status, rewarded?, ok?, code? }, placement?)`, `clearNextResults()`, `setAudioEnabled(enabled)`, `setPaused(paused)`, `getHistory()`, `getLifecycle()`, `reset()`.
 
 When a game wires rewarded ads, cover all three branches inside `window.__omGame.runSelfTests()` (or scripted `opendesign_verify(studio="game", projectId, verifier="playtest")`):
 
@@ -216,11 +221,13 @@ async function testRewardedBranches(triggerRevive, getLives) {
 
 ## 7. Current Runtime Injection Support
 
-Automatic `window.OpenDesignGameSDK` injection is currently available **only** in Studio local preview and Playgama export:
+Automatic `window.OpenDesignGameSDK` injection varies by distribution target:
 
 | Target | Auto-injected today? | Runtime behavior & packaging note |
 |---|---|---|
-| **Studio local preview** | **Yes** (`injectGameAdsMockHtml`) | Locks `ads` to offline `MockAdapter`, plus `storage` and `lifecycle`; supports modal QA, `?adsMock=`, and `window.__OM_ADS_TEST__` |
-| **Playgama (`format: "playgama"`)** | **Yes** (`injectPlaygamaBridgeHtml`) | Injects Playgama Bridge v2 CDN + `playgama-opengame-bridge.js` + `playgama-bridge-config.json` (`init`, `lifecycle`, `ads`, `storage`, `platform`); follow the Playgama publishing workflow |
+| **Studio local preview** | **Yes** (`injectGameAdsMockHtml`) | Locks `ads` to offline `MockAdapter`, plus `init`, `platform`, `storage` (`og_preview:<gameId>:`), `lifecycle` (incl. `level*` & `setLoadingProgress`), `device`, `share`, `ui`, `engagement`; supports modal QA, `?adsMock=`, and `window.__OM_ADS_TEST__` (`setAudioEnabled`/`setPaused`) |
+| **Playgama (`format: "playgama"`)** | **Yes** (`injectPlaygamaBridgeHtml`) | Injects Playgama Bridge v2 CDN + `playgama-opengame-bridge.js` + `playgama-bridge-config.json` (`init`, `lifecycle`, `ads`, `storage` with rejection fallback, `platform`, `device`, `share`, `ui`, `engagement`, shared `AudioGuard` covering detached `new Audio()`, interstitial `minIntervalSec` passthrough, and external `og:image`/`twitter:image` stripping) |
+| **SUD OpenPaaS (`format: "openpaas"`)** | **Yes** (`injectOpenPaaSBridgeHtml`) | Bundles ES5 Runtime 3 `openpaas-ads-bridge.js` + `publish/ads-config.json` (`init`, `platform`, `ads`, `lifecycle`, `storage`, `device`, `share`, `ui`, `engagement` backed by `sud.*`) |
+| **OpenDesign Online Share (`web_publish`)** | **Yes** (`injectWebFallbackSdkHtml`, non-`playableAd`) | Silent Web Fallback SDK (`init`, `platform` visibility/mute hooks, `lifecycle`, `og:<gameId>:` `storage`, `device`, `share`, `ui`, `engagement`); `ads` silently resolves `unavailable` (`AD_PLATFORM_UNSUPPORTED`) with zero modal/network calls. Sandboxed snapshots lacking `allow-same-origin` degrade `storage` to in-memory without throwing |
 | **WeChat / Douyin Mini Game** | **No** (not auto-injected yet) | `douyin_minigame` only zips staged files and WeChat porting does not install `@opengame/sdk` yet. `window.OpenDesignGameSDK` is absent unless a host/packaging step explicitly bundles `@opengame/sdk` (`MiniGameAdapter` + modules); disclose this clearly rather than claiming live mini-game ad injection |
-| **Standalone / Cloud Web** | **No** | Relies on optional chaining (`?.`) and browser fallbacks so the game still plays cleanly without an injected SDK host |
+| **Standalone ZIP / other hosts** | **No** (`exportZip` stays clean) | Relies on optional chaining (`?.`) and browser fallbacks so exports stay unpolluted across third-party portals |

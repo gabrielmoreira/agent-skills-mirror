@@ -60,14 +60,127 @@ Default/template layout: `apps/<slug>/`, matching the manifest key.
 Static UI builds to `apps/storefront/dist`; server `apps/api/` holds a Dockerfile;
 `apps/backend/` holds `package.json` + `convex/`. `path` is free-form:
 team/topic nesting such as `apps/sales/crm` or `apps/ops/fieldops-backend` is allowed.
+It names one App's folder inside the repository: `source`, `stage` and
+`deploy` refuse `.` (the whole repository), `apps` (the folder of every App)
+and `memory`, in any case. They refuse a path through `.git`, `.kortix`,
+`node_modules` or a `.env` name, an absolute path, and a `..` segment. They
+refuse a folder that a link leads out of the checkout or the project folder,
+or to one of the folders above, also a link that appears while they read the
+folder. A block with no `path` and no
+`image` names no source: `kortix apps deploy --manifest-app <slug>` refuses
+it, and the deploy of every App skips it. To deploy a folder for it, name the
+folder: `kortix apps deploy <folder>`.
+
+`apps/<slug>` is the App's place in the workspace: the `path` in `kortix.yaml`,
+which never changes. The folder that holds its files depends on the workspace.
+**Ask the CLI; never guess:**
+
+```bash
+SRC=$(kortix apps source storefront)     # edit the source here
+BUILD=$(kortix apps stage storefront)    # install and build here
+```
+
+Each prints one absolute path and nothing else. Run both from the checkout
+(`/workspace`): the folder that holds the workspace's `kortix.yaml`. The
+project folder and the stage folder hold no `kortix.yaml`, so they fail
+there. When `/workspace` holds no `kortix.yaml`, make the checkout with
+`kortix config pull /workspace`: on a config volume it writes the config, in
+git it clones. Never `git clone` the repository yourself for it: with the
+config on a config volume, the repository is a one-way export and refuses a
+config push. When you or `launch` change `kortix.yaml`, save it with
+`kortix config push /workspace -m "<why>"` before the deploy: the deploy reads
+the App's block from that file and commits the settings the block owns (see
+Deploy) to the workspace's config, and only a push keeps the rest of the
+block (`path`, `type`) for the next session. Enter `$BUILD`
+in a subshell, `(cd "$BUILD" && …)`, so the shell stays in the checkout. From
+inside `$BUILD`, stage again with
+`BUILD=$(cd /workspace && kortix apps stage storefront)`.
+
+| The workspace | `source` prints | `stage` prints |
+| --- | --- | --- |
+| flag `config_volume` off, or on before the project folder import ran | `<checkout>/apps/storefront` | the same folder |
+| project folder live (flag on, folder imported), mounted at `/drives/project` | `/drives/project/Apps/storefront` (Files: Project → Apps → storefront) | a copy in a stage folder outside the checkout, `~/.cache/kortix/build/storefront` |
+| project folder live, not mounted in this session | an error: the reason and the fix | the same error |
+
+- **Edit in `$SRC`. Install and build in `$BUILD`.** Never run `npm install` or
+  a build in the project folder: `node_modules` and build output would fill a
+  folder that every session of the workspace mounts and that has a size cap.
+  A folder past the cap is not mounted in the next session. `stage` copies the
+  source without `node_modules`, replaces its copy on every run (build output
+  too) and keeps the `node_modules` it installed before. Run it after each
+  edit, before the build: never between a build and its deploy. It works when
+  the project folder is read-only; only the edit needs write access.
+- `stage` writes a `.kortix-stage` file in its folder and never empties a
+  folder without one: `--to` a folder that is not empty and that `stage` did
+  not make is refused, and so is a folder in a git work tree that does not
+  ignore it, and a folder inside the project folder.
+- `stage`, and a deploy with no path, copy the project folder's source as it
+  is, file by file, with no snapshot: an edit that another session makes
+  during the copy can land half in it. A folder that another session replaces
+  between the path check and the end of the copy stops the command: run it
+  again. When another session edits
+  the same App, run `stage` again before the build. The copy leaves out a link
+  that leads out of the App folder, also through other links, and the command
+  names each one.
+- **Only a deploy with no path records the Drive source.**
+  `kortix apps deploy --manifest-app <slug>` takes the App's folder from
+  `kortix.yaml`, uploads `$SRC` without `node_modules` and, with the project
+  folder live, records `source_ref: drive:/Project/Apps/<slug>`. When
+  `Apps/<slug>` is a link to another folder of the project folder, `stage` and
+  the deploy use that folder, the deploy records it, and both say so. Use it for an
+  App the platform builds (`type: dockerfile` or `bundle`) and for a static
+  folder you do not build. A deploy of a path (`$BUILD/dist`, the stage
+  folder, any folder, `$SRC` itself) records no Drive source: the CLI never
+  reads where a deploy came from out of a file. Name the block on a path
+  deploy so its settings apply:
+  `kortix apps deploy "$BUILD/dist" --manifest-app storefront`. A deploy of the
+  checkout copy of a project-folder App is refused without `--force`.
+- The project folder holds what the import copied: no symlinks, no git
+  submodules, no file over the Drive's size cap. A path under a config folder
+  (`agents/`, `skills/`, `tools/`, `workflows/` …) is config: it stays in the
+  checkout, and `source` says so.
+- A file that config needs (a file `kortix.yaml` names, such as
+  `environment.dockerfile`, a file a skill links to, or a file a tool
+  imports) stays on the config volume, not in the project folder. In an App
+  folder outside `apps/` (for example `path: web`), the project folder's copy
+  lacks it, and a deploy from there misses it. Keep App folders under `apps/`.
+- Every path below that starts with `apps/<slug>` is `$SRC` for an edit and
+  `$BUILD` for a command that builds.
+- **When `source` or `stage` fails, stop and report its message.** Never read
+  or deploy `apps/<slug>` in the checkout instead: with the project folder
+  live it holds only the copy from the import commit, which is older than the
+  project folder. Never write `kortix apps source … || echo apps/<slug>`.
+- `kortix apps deploy` with no path and `kortix apps launch` use the same
+  rule; `kortix.yaml` keeps `path: apps/<slug>` in both cases. Run `launch`
+  from the checkout: it writes `kortix.yaml` in the folder it runs in, and it
+  is refused inside the project folder. `launch` writes the template's files
+  before `kortix.yaml`, and only in the folder that it checked. A folder that
+  another session replaces after the check stops `launch` before it makes a
+  folder or a file where the link leads, and before `kortix.yaml` changes: run
+  it again. A file that `launch` fails to write in full (a full disk) is
+  removed, so the next run writes it. With the project folder live, the steps
+  `launch` prints install and build in `$BUILD`, never in `$SRC`. Every
+  step starts in the checkout and sets what it needs (the convex steps set
+  `CONVEX_SELF_HOSTED_URL` and `CONVEX_SELF_HOSTED_ADMIN_KEY` before each
+  `npx convex`), so run them in order in one shell or each in a new shell.
+- Files in the project folder are live: there is nothing to commit or push.
+  Files keeps versions of the whole Drive, and a workspace admin can restore
+  one, which also reverts every other file. Before a risky edit, copy the
+  source folder without `node_modules` (`cp -r` then delete `node_modules`).
+  The repository still holds the copy from the import commit, which is not
+  current.
 
 ## Deploy
 
 ```bash
 kortix apps launch --template convex           # a ready-made backend App, deployed
-kortix apps deploy apps/storefront/dist --slug storefront --name Storefront --type static --spa --listed
-kortix apps deploy apps/api --slug api --type dockerfile --on-demand \
-  --command '["node","server.js"]' --port 3000 --readiness-path /health
+BUILD=$(kortix apps stage storefront) && (cd "$BUILD" && npm ci && npm run build)
+kortix apps deploy "$BUILD/dist" --slug storefront --name Storefront --type static --spa --listed
+kortix apps deploy "$(kortix apps stage api)" --slug api --type dockerfile --on-demand \
+  --command '["node","server.js"]' --port 3000 --readiness-path /health   # no local build: stage inline
+# Later, with the blocks in kortix.yaml (they set the rest):
+kortix apps deploy "$BUILD/dist" --manifest-app storefront   # a build: a path, no source recorded
+kortix apps deploy --manifest-app api                         # no path: $SRC, and its source is recorded
 ```
 
 Deploy waits up to 1200 s for `ready`. Updates reuse `--app <slug>` or its manifest block, never a new slug.
@@ -75,9 +188,10 @@ Deploy waits up to 1200 s for `ready`. Updates reuse `--app <slug>` or its manif
 Declare Apps in `kortix.yaml` `apps.<slug>` (`kortix schema` prints every
 key). The file owns `resources`,
 `idle_timeout_seconds`, `always_on`, `labels`, `display` and `uses`: a write
-from the web, CLI, SDK or API commits to `apps.<slug>` first, and a push
-applies them on sync without a deploy. Deleting an App removes its block. The
-release config (`env`, `processes`, `mounts`, …) applies at deploy.
+from the web, CLI, SDK or API commits to `apps.<slug>` first, and a
+`kortix config push` that lands applies them on sync without a deploy.
+Deleting an App removes its block. The release config (`env`, `processes`,
+`mounts`, …) applies at deploy.
 `kortix apps deploy` with no arguments deploys every block that has a `path`
 or `image`, used Apps first, and skips the rest; `kortix apps deploy <path>`
 uses the block whose `path` it is. The keys:
@@ -123,7 +237,7 @@ URL), (2) a connector event, (3) a watcher App when the source sends nothing
 a change, so "tell me whenever it changes" is a watcher App, not a loop. A
 scheduled agent run fits only when a model must judge each check. Start it with
 `kortix apps launch --template watcher --name <slug>` and edit
-`apps/<slug>/watch.js`: `check()` returns what is true now. The whole recipe:
+`watch.js` in `$(kortix apps source <slug>)`: `check()` returns what is true now. The whole recipe:
 `kortix-system` → `references/scheduling.md` → Watch 24/7.
 
 1. Post one event `{name, data?, id?}` or `{events: [...]}` (at most 50):
@@ -327,7 +441,7 @@ Kortix signs members into a static UI (`crm`, access `project`). Its
 `/_kortix/apps/backend` carries HTTP/WebSocket to the volume-backed Convex backend.
 Every function checks `requireKortixMember`.
 
-### Layout (workspace repo)
+### Layout (in each App's source folder: `kortix apps source <slug>`)
 
 ```text
 apps/backend/                  # Convex functions for App "backend" (references/convex.md)
@@ -342,17 +456,21 @@ apps/backend/                  # Convex functions for App "backend" (references/
 apps/crm/                      # static App "crm"
   package.json                 # vite, react, convex, @kortix/sdk
   src/convex.ts                # kortixBinding("backend") + ConvexReactClient
-memory/crm.md                  # what you built, URLs, how to redeploy
+memory/crm.md                  # what you built, URLs, how to redeploy (workspace memory: kortix-memory <where>)
 kortix.yaml                    # apps.backend and apps.backend-dashboard (the template), apps.crm (uses: [backend])
 .gitignore                     # **/node_modules and apps/*/dist: never commit them
 ```
 
 Create `.gitignore` before `npm install`; every session downloads the repository.
+With the project folder mounted, install in the stage folder (`kortix apps
+stage`), never in the source folder: nothing in the Drive ignores `node_modules`.
 
 ### Build it, in this order
 
 1. **Model the domain.** Tables, fields, relations, and the 5–10 actions
-   people take. Write it down in `memory/<app>.md` first.
+   people take. Write it down first, as `<app>.md` in workspace memory
+   (the `kortix-memory` skill's `<where>`: `/drives/project/Memory/` with a
+   project folder, else the repository's `memory/`).
 2. **Backend App.** `kortix apps launch --template convex`, then
    connect, discover and push as references/convex.md shows (`launch` writes
    the admin key to the workspace secret `BACKEND_ADMIN_KEY` and the dashboard's
@@ -380,10 +498,11 @@ Create `.gitignore` before `npm install`; every session downloads the repository
    its own icon (references/web-static.md, "Icon").
 8. **Build, deploy and link the UI.**
    ```sh
-   (cd apps/crm && npm run build)
-   kortix apps deploy ./apps/crm/dist --slug crm --name "CRM" --type static --spa --access project
+   BUILD=$(kortix apps stage crm) && (cd "$BUILD" && npm ci && npm run build)
+   kortix apps deploy "$BUILD/dist" --slug crm --name "CRM" --type static --spa --access project
    kortix apps link crm --uses backend
    ```
+   Once `kortix.yaml` has `apps.crm`, redeploy with `--manifest-app crm`.
    Never `public` for internal data: a public App has no signed-in member.
 9. **Integrations** only through Kortix connectors (references/connectors.md).
 10. **Ship** once Verify passed: load `kortix-system` → `<change-requests>`
@@ -399,7 +518,7 @@ with the live UI: add before you remove.
 | --- | --- |
 | The UI | `kortix apps rollback crm <vN>` (a new release from vN) |
 | The backend's image or config | `kortix apps rollback backend <vN>`: the volume keeps its data |
-| Convex code | `git checkout <good-sha> -- apps/backend/convex`, push it again (references/convex.md), commit |
+| Convex code | Flag off: `git checkout <good-sha> -- apps/backend/convex`, stage and push it again (references/convex.md), commit. Flag on: copy the folder back from the copy you made first, stage and push it again |
 | Data | `kortix apps volumes restore backend data <snapshot>`, only with the user's consent: it drops every later change |
 
 ## Verify before you report (mandatory)
@@ -419,8 +538,9 @@ Report nothing as done until each check passed. Paste the evidence.
    the visible result after each step and that the signed-in name appears.
 4. **Realtime:** a second `agent-browser` session on a fresh access link sees
    a change from the first without a reload.
-5. **Report** the App URLs, the CR link, the flows you ran, and anything you
-   could not verify.
+5. **Report** the App URLs, what your `kortix config push` printed (the
+   version it made, or the change request it waits in), the flows you ran,
+   and anything you could not verify.
 
 ## Cost
 

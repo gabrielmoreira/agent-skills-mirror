@@ -1,8 +1,8 @@
 # Run
 
-Last verified: 2026-12-05
+Last verified: 2026-12-07
 
-Start here to download Skillforge v1.0.0, set it up on Windows, and create your first Copilot skill. A skill is a reusable set of instructions in a folder with a `SKILL.md` file. Skillforge can draft that folder and help you test it before you install it for Copilot to use.
+Start here to download Skillforge v1.2.0, set it up on Windows, and create your first Copilot skill. A skill is a reusable set of instructions in a folder with a `SKILL.md` file. Skillforge can draft that folder and help you test it before you install it for Copilot to use.
 
 The [website](https://angelosp.github.io/skill-forge/) introduces the tool and its measured results. Upgrades, rollback and release packaging are in [DEPLOY.md](DEPLOY.md).
 
@@ -21,12 +21,12 @@ Open a new terminal after installing prerequisites so it picks up changes to `PA
 
 ### 1. Download and extract the source
 
-Download the [v1.0.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip) from the [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0). Use **Extract All**, choose a location you will keep, and open PowerShell in the extracted root, usually `skill-forge-1.0.0`. You should see `README.md`, `install.ps1` and a `tools` folder there.
+Download the [v1.2.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.2.0.zip) from the [v1.2.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0). Use **Extract All**, choose a location you will keep, and open PowerShell in the extracted root, usually `skill-forge-1.2.0`. You should see `README.md`, `install.ps1` and a `tools` folder there.
 
 If you prefer Git, this gets the same tagged source instead:
 
 ```powershell
-git clone --branch v1.0.0 --depth 1 https://github.com/AngelosP/skill-forge.git
+git clone --branch v1.2.0 --depth 1 https://github.com/AngelosP/skill-forge.git
 Set-Location .\skill-forge
 ```
 
@@ -74,10 +74,10 @@ In your target project's Copilot chat, paste:
 ```text
 Use copilot-skill-creator to create a skill named meeting-actions in .skillforge\drafts\meeting-actions in this project. Turn meeting notes into action-items.md: one checklist item per action, with its owner and due date. Include only actions supported by the notes. Mark missing owners or dates as Not specified; do not invent information.
 
-Use claude-sonnet-5.5 to author the skill. Preview every paid command, show its maximum session count, and wait for my approval of that command. Show me the draft and its assumptions, then help me review and test it. Ask again before installing it in this project.
+Use claude-sonnet-5.5 to author the skill.
 ```
 
-Copilot should load the `copilot-skill-creator` helper. It checks the setup, previews the creation command for free, and asks before running it. Each approval covers one paid command, not all later testing or improvement. The helper's ask-first rule is an instruction to Copilot, not a code-enforced spending lock.
+Copilot should load the `copilot-skill-creator` helper and check the setup. The helper tells Copilot to show a free preview of each command that spends premium requests, state the most sessions it can start, and wait for your yes to that command. It tells Copilot to show you the draft and its assumptions, help you review and test it, and ask again, naming the exact folder, before installing. You don't need to ask for those steps. This is an instruction to Copilot, not a code-enforced spending lock.
 
 The prompt deliberately selects `claude-sonnet-5.5`, the author model in the [latest study](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md). The tool's cheaper default remains `claude-haiku-4.5`. The study used `claude-haiku-5.5` to test both creators' skills. This example is not a rerun of that study, and choosing a model does not promise the same result or price.
 
@@ -95,10 +95,11 @@ In chat the draft is under your target project; in this CLI example it is under 
 
 ## Review, test, then install
 
-1. **Read the draft and its assumptions.** Make sure `SKILL.md` asks for the output you want and does not invent owners, dates or actions.
-2. **Review the tests before trusting a score.** Ask Copilot to generate tests, preview that command and approve it separately. Include notes with missing owners or dates, and a look-alike request that wants only a meeting summary. The tests are model-written too.
-3. **Check two things separately.** Does Copilot choose the skill for the right requests? Does it produce the right file? Preview and approve each test command. Open the resulting `review.html`, inspect the outputs, and revise or retest if needed. A syntax-valid draft is not proof that it works.
-4. **Choose where it belongs.** Ask for an installation preview into your actual project, or explicitly choose a personal install. Approve the copy only after reviewing it, then start a new chat session.
+1. **Read the draft and its assumptions.** Make sure `SKILL.md` asks for the output you want and does not invent owners, dates or actions. Copilot is told to show every assumption unchanged, but it can still shorten the list. The model's own list is saved as `assumptions.md` in the `attempts` folder of the run's record, under `.skillforge\authoring\`; use the attempt that was kept.
+2. **Validate the draft for free.** Fix errors before testing. A draft that passes validation is not proof that the skill works.
+3. **Review the tests before trusting a score.** Test generation is its own paid step. After approving that preview, review the model-written cases. Include notes with missing owners or dates, and a look-alike request that wants only a meeting summary.
+4. **Check two things separately.** Does Copilot choose the skill for the right requests? Does it produce the right file? Review and approve each test preview on its own. Try one repeat for a cheap first look. Open the resulting `review.html`, inspect the outputs, and revise or retest if needed.
+5. **Choose where it belongs.** When you want to install, choose your actual project or a personal install. Check the exact folder in the preview before approving the copy, then start a new chat session.
 
 For a CLI-created draft, replace `C:\Projects\my-project` below with the full path to your target project. From the same tool folder, this **only previews** a project install:
 
@@ -117,6 +118,29 @@ The project destination is `<your-project>\.github\skills\meeting-actions`; the 
 **Do not rely on the default project location.** Without `--project`, installation chooses the nearest `.git` folder, or the current folder if none is found. From a clone that can be the Skillforge repository; from a ZIP it can be `tools\copilot-skill-creator`. Neither is necessarily your target project.
 
 Outside this repository, `.skillforge\` is not automatically git-ignored. Add `.skillforge/` to your project's `.gitignore`; its records can contain prompts, outputs and local paths. Review records before sharing them. More: [cost and safety](../tools/copilot-skill-creator/README.md#cost-and-safety).
+
+## Optional: judge style with your own examples
+
+**Available in v1.1.0 and later.** Skills without examples work exactly as before.
+
+Some skills are about taste, such as writing the way you like. Ordinary checks can't measure that, so you can give a skill labelled examples of your own and have its outputs judged against them:
+
+1. **Collect examples.** Each one is a task, an output, your verdict (*liked* or *not me*) and, optionally, a note on why. A liked and a disliked answer to the same task teach the most. Copilot can help you put them in a file, but it must not invent or label any: they come only from you.
+2. **Give them to the skill.** Create a new skill with them, or add them to an existing one. They are saved in the skill's `evals\` folder, which the AI under test never sees. When creating or editing, the skill is told to learn your style, not copy it; a copy warning is a hint, so still read the skill.
+3. **Add a taste check** to a test case, then **choose the judge for each run**:
+   - **You.** On the run's review page, approve or reject each output and download your decisions. Copilot loads them into the run, then runs the `report` command that loading prints, because loading does not rebuild the report itself. Undecided outputs stay pending; nothing falls back to an AI judge.
+   - **An AI judge, measured first.** A certainty check hides some of your examples from the judge and reports how often it agrees with you, with a 95% range. AI results count only if that check is current and meets the bar: by default, at least 20 hidden examples and a lower end of at least 80%. Otherwise they are marked *judge unverified*. A small set is weak evidence, and no score guarantees future agreement.
+4. **Read and compare results.** The report names the judge and its certainty state, and counts approved, rejected, pending, unverified, invalid and missing outputs. Only approved and rejected outputs count; the others are never passes or failures. With an AI judge it shows the trials' cost, the judge's cost and the total separately. Comparing two runs flags a lower share of approved outputs as a taste regression, but only if both runs used the same judge (for an AI judge, also the same model and guidance). The comparison is unknown if any output is pending, unverified, invalid or missing.
+5. **Grow the set.** Outputs you approve or reject on a review page can be saved as new examples.
+6. **Improve with the same judge.** Improving a skill with taste checks holds some test cases aside, unseen by the improver, and keeps a new version only if it loses no output you liked and does no worse on those cases. With you as the judge, it pauses for your review and then continues where it stopped, without rerunning finished sessions. With an AI judge, it stops unless the certainty check is current and meets the bar.
+
+The session count in a preview and the `--max-runs` cap include judge sessions. In chat you could start with:
+
+```text
+Use copilot-skill-creator to set up taste checks for my plain-english skill. My examples are in C:\Notes\style-examples.md. Put them in the examples format, show me every entry before saving, and don't invent or change any. Then help me choose a judge for each run.
+```
+
+**Privacy.** Packages and installs leave `evals\` out by default and warn if you include it. That does not keep your examples private: they, your style note and your review notes are sent to the Copilot service whenever a step needs them, and run records under `.skillforge\` can keep them in full. Snapshots and `apply` archives keep `evals\`. Commands and limits: [taste checks](../tools/copilot-skill-creator/docs/cli.md#taste-checks) and the [examples file](../tools/copilot-skill-creator/docs/suite-format.md#examples-file).
 
 ## Run the CLI
 

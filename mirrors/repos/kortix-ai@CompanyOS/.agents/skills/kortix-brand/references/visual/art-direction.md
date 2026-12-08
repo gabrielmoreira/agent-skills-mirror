@@ -59,6 +59,14 @@ How a Kortix image, cover, share card or screenshot is directed. The goal is one
 
 **Rule.** Declare the real size in the tags. — *Why:* the careers share image is 295 x 171 while its tags claim 380 x 253. — *Where:* marketing. — *When silent:* measure the file.
 
+### Scroll-story share cards
+
+**Rule.** A scroll story's share card is a still from the story, not the template above (D46). Mount the story's own scene at one story time on a 1200 x 630 card (`apps/web/src/app/[locale]/presentations/card/cards.tsx`). Set the brandmark top left at the story bar's mark, the story's first two lines in `text-6xl font-medium tracking-tight` (the first in `--foreground`, the second in `--muted-foreground`), and the story title in `text-2xl` `--muted-foreground` under them. — *Why:* the template card rendered as a near-empty white tile on X, and the story's own picture and opening lines are the reason to click (D46). — *Where:* image (OG), `/stories/*` only. — *When silent:* a frame that shows the story's first line, and the words on the left.
+
+**Rule.** Keep the art out from under the words: widen the stage to move the art right, `zoom` below 1 to draw it smaller, and a shade of the stage's own background behind the words where the art fills the frame. Keep the words above the bottom 130 px, where X lays the page title over the card. — *Why:* a line over a busy picture does not read at 600 x 315, and X's label covered the title of the template card (D46). — *Where:* image (OG), `/stories/*`. — *When silent:* render the card, look at it at 600 x 315, and move the art before you shrink the words.
+
+**Rule.** Render a card with `bun apps/web/scripts/film/card.ts [slug]` against a running web app, and commit the PNG it writes. A story change that moves its first frame needs a new render. — *Why:* the card is the page's own scene, so a scene change changes the card (D46). — *Where:* image (OG). — *When silent:* render every card.
+
 **Rule.** Keep the brand name out of the page title when the template adds it. — *Why:* titles read "Kortix pricing | Kortix" because the template and the page both add it. — *Where:* marketing. — *When silent:* write "Pricing". The template adds "| Kortix".
 
 ## Tools and workflow

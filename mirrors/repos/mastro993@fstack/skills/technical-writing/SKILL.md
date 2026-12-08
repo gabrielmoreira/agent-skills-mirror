@@ -1,12 +1,15 @@
 ---
 name: technical-writing
-description: 'Use when writing or reviewing technical text: docs, READMEs, runbooks, RFCs or specs, PR descriptions, or commit messages.'
+description: Write or review technical text such as docs, READMEs, runbooks, specs, and commit messages.
+disable-model-invocation: true
 compatibility: Builds on the writing skill from the same plugin for base language.
 ---
 
 # Technical writing
 
 Technical text is read to do something: run a command, look up a value, or judge a design. Write it so a busy reader, maybe reading in a second language, gets it right the first time.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 Rules here come in two strengths:
 

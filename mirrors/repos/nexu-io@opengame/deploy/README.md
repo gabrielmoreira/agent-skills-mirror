@@ -72,7 +72,7 @@ enter the right container. When running the image without Compose, set
 | --- | --- | --- |
 | `OPENMOTION_PORT` | `4173` | Port on the host's `127.0.0.1` and inside the container. Both sides use the same value so returned URLs open on the host. |
 | `OPENMOTION_MEM_LIMIT` | `4g` | Container memory limit. Rendering runs Chromium and FFmpeg. |
-| `OPENDESIGN_ALLOW_UNSANDBOXED_EXPORT` | `1` | Lets Design Studio visual export (`pdf`, `png`, `pptx`) launch headless Chromium without its renderer sandbox. The unprivileged container cannot create that sandbox, so this deployment relies on the container itself as the isolation boundary (`no-new-privileges`, loopback-only port, one project per volume). Set it to empty to fail closed; visual export then returns `503 UNSUPPORTED`. Windows and macOS hosts always keep the sandbox. |
+| `OPENDESIGN_ALLOW_UNSANDBOXED_EXPORT` | `0` | Keep the Chromium sandbox enabled for Design Studio visual export. Only a local Linux deployment honors an explicit `1` and logs a warning at startup. Cloud and hybrid deployments ignore this opt-out and keep serving requests. |
 | `DO_NOT_TRACK` | empty | Set to `1` to disable analytics. |
 
 ## How access is restricted
@@ -92,19 +92,37 @@ and the Studio has no sign-in.
 interface address is rejected, because the readiness probe and the URLs returned
 to Agents use `127.0.0.1`.
 
+## Chromium sandbox
+
+Both Compose files run the server as the image's non-root user, drop all Linux
+capabilities, and set `no-new-privileges`. They load the adjacent
+[`chromium-seccomp.json`](chromium-seccomp.json) to let Chromium create user,
+PID and network namespaces and restrict the zygote's root directory. Keep the
+profile beside the Compose files when moving a deployment.
+
+The profile uses the [Docker Engine 29.8.2 default profile](https://github.com/moby/moby/blob/docker-v29.8.2/vendor/github.com/moby/profiles/seccomp/default.json)
+under the [Apache 2.0 license](chromium-seccomp.LICENSE). The added rules cover
+the namespace combinations used by Chromium's `clone`, the user namespace
+probe via `unshare`, and `chroot`, which still requires a kernel capability
+check. When updating the base profile, keep the namespace allowances scoped
+and run the Compose sandbox smoke test against the replacement.
+
+Design Studio visual export (PDF, PNG, PPTX), comment previews, and game
+playtests verify the browser's Linux sandbox before opening project content. The host kernel and
+its security policies must allow unprivileged user namespaces. If the browser
+cannot launch or the sandbox check fails, visual export returns `503 UNSUPPORTED`
+and playtest returns `GAME_BROWSER_LAUNCH_FAILED` with a diagnostic. Other
+server requests and non-visual design exports remain available. Check the
+profile and use a Docker host whose security policy supports the sandbox.
+
+- The legacy opt-out applies only to local Linux visual exports. With the
+  opt-out enabled, a browser compromise can reach the same persistent
+  `/data` volume and container resources as the server. Use only trusted
+  projects. Replace any `1` copied from an older example environment with
+  `0` to restore the sandbox requirement.
+
 ## Known limits
 
-- The web browser tab inside the Studio starts Chromium with its sandbox, which
-  is not available to an unprivileged container. Video preview and export are
-  not affected.
-- Design Studio visual export (`pdf`, `png`, `pptx`) runs headless Chromium
-  without its renderer sandbox because this container cannot create one. The
-  container is the isolation boundary instead: keep the loopback-only port,
-  `no-new-privileges`, and the one-project-per-volume layout. Export still
-  renders offline - external network resources are blocked - and the response
-  reports them as `blockedExternalResources`/`warnings`. Set
-  `OPENDESIGN_ALLOW_UNSANDBOXED_EXPORT=` empty to fail closed and accept `503`
-  from visual export.
 - Linux is not a pinned native runtime target; the image uses Debian's Chromium
   and FFmpeg instead of the versions in `scripts/runtime-lock.json`.
 

@@ -5,7 +5,7 @@ timeout_seconds: 2400
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-ok we're done with questions for shiftly's settings (app in demo-app/). these are final:
+/fstack:ux-brainstorm ok we're done with questions for shiftly's settings (app in demo-app/). these are final:
 
 1. settings split into sections: General, Locations, Scheduling, Time clock, Notifications, Billing
 2. owners see everything, managers everything except Billing, staff only their own Notifications

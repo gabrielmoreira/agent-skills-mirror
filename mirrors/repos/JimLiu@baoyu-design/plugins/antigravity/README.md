@@ -115,8 +115,11 @@ in the middle of a turn), or, when they arrive as it finishes, by keeping it goi
 While the conversation is idle, the daemon starts a turn in it with the app's own command line
 (`agentapi send-message <conversation> <text>`, found at `~/.gemini/antigravity/bin/agentapi`, or set
 `OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI`), pointed at the running app by its hub file in
-`~/.gemini/antigravity/daemon/`; that turn's hooks then hand over the comments. When the app is not running, the
-comments wait for the conversation's next turn.
+`~/.gemini/antigravity/daemon/`; that turn's hooks then hand over the comments. While the Antigravity app is running,
+the artifact's Ask pane shows the session as idle (ready to wake), switches to working while the turn touches the
+artifact, and shows Antigravity's final reply in the Ask pane when `Stop` ends the turn (or when the agent calls
+`ArtifactComments {action: "reply", url, thread_id: "ask_…", text}`). When the app is not running, the comments wait for
+the conversation's next turn.
 
 ## New session from an artifact's page
 

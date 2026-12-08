@@ -124,7 +124,7 @@ for such an agent and it is idle, the daemon types one fixed line into its termi
 
 | Key | Default | Means |
 | --- | --- | --- |
-| `orca.wakeIdleAgents` | `auto` | `auto`: only where this computer has no screen. `on`: everywhere. `off`: never. |
+| `orca.wakeIdleAgents` | `auto` | `auto`: where the agent's Orca is a server (`orca serve`, seen from a paired desktop) or this computer has no screen. `on`: everywhere. `off`: never. |
 | `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | The line typed for agents whose Open Artifacts hooks hand them the messages. One line of printable text, at most 200 characters, not starting with `-`. |
 
 The home folder also holds `agent-plugins/`, which is not a setting: the plugin folders `open-artifacts agents install`
@@ -206,7 +206,7 @@ an install, an older app or plugin and your own files carry on as they were. New
 
 | Before 0.23 | Now | What happens |
 | --- | --- | --- |
-| The home `~/.agents/open-artifact` | `~/.agents/open-artifacts` | The first program of 0.23 or later that starts (the daemon, the command line, Desktop, an app's adapter) moves it to the new place and leaves a link at the old one (a junction on Windows), so an older version still finds your library. When the move fails (on Windows, while a program of the old version keeps a file in it open), the old folder is used and the next start tries again. When both folders are there, the old one is used and nothing is moved: `open-artifacts doctor` warns and says how to keep one. A home named with `OPEN_ARTIFACTS_HOME` or `--home` is used as it is, unless it names one of these two places. |
+| The home `~/.agents/open-artifact` | `~/.agents/open-artifacts` | The first program of 0.23 or later that starts (the daemon, the command line, Desktop, an app's adapter) moves it to the new place and leaves a link at the old one (a junction on Windows), so an older version still finds your library. If another program is moving the folder, startup can briefly retry and pick up the new path. If the move still fails, for example because an older program keeps a file open on Windows, startup uses the old folder and tries again next time. When both folders are there, startup uses the old one and `open-artifacts doctor` explains how to keep one. A home named with `OPEN_ARTIFACTS_HOME` or `--home` is used as it is, unless it names one of these two places. |
 | Your Open Artifacts folder `~/OpenArtifact` | `~/OpenArtifacts` | Used while your settings name no `homeWorkspace`, `~/OpenArtifacts` is not there and `~/OpenArtifact` is. Nothing is moved. |
 | A project's `.agents/open-artifact/settings.json` | `.agents/open-artifacts/settings.json` | Read when the new file is not there; `config set --project` writes to it. Rename the folder yourself once everyone who works in the repository has 0.23 or later. |
 | `.open-artifact-project.json` in a project's folder under the Open Artifacts folder | `.open-artifacts-project.json` | Still says which project the folder holds. A new folder gets the new name. |
@@ -214,6 +214,9 @@ an install, an older app or plugin and your own files carry on as they were. New
 | The machine policy file `/Library/Application Support/Open Artifact/policy.json`, `/etc/open-artifact/policy.json`, `%ProgramData%\Open Artifact\policy.json` | `Open Artifacts`, `open-artifacts` | Read when the new file is not there ([Runtime and updates](integrating/runtime.md)). |
 | A self-hosted site's data `~/.open-artifact-host` | `~/.open-artifacts-host` | Used while `OA_DATA_DIR` is not set and only the old folder is there ([Self-hosting](hosting.md)). |
 | The Motion voice-over package in `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/tts` | Used where it is; a new install goes into the new folder. |
+
+On macOS and Linux, if you set up the old home as a symbolic link, migration creates a link to the same library at
+the new path and keeps your original link.
 
 ## Settings on the home page
 

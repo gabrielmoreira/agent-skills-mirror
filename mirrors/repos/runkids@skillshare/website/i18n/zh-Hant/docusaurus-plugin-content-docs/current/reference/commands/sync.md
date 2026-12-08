@@ -96,7 +96,7 @@ skillshare sync -p       # 明確指定 project mode
 
 Project config 儲存的是 target 名稱而不是路徑，因此每個 target 都會沿用它的內建預設路徑。當某個工具改變了這個預設路徑——例如 goose 與 openhands 改用 `.agents/skills`——skillshare 先前寫進舊目錄的 skills 會留在原地，該工具就會同時讀取兩個位置，把每個 skill 都列出兩次。
 
-Project sync 會把它們清掉。對於每個沒有明確指定 `path:` 的 target，它會檢查該 target 的 runtime 同樣會掃描的目錄，並在其中沒有任何已設定 target 會寫入的目錄裡，移除由 skillshare 建立的條目。你自己建立的資料夾，以及指向專案外部的 symlinks，都不會被動到。移除某個 target，而另一個 target 也會讀它的資料夾時，同樣會執行這項清理：拿掉 `claude`、保留 `goose`，goose 的 sync 就會移除 skillshare 留在 `.claude/skills` 裡的連結。
+Project sync 會把它們清掉。對於每個沒有明確指定 `path:` 的 target，它會檢查該 target 的 runtime 同樣會掃描的目錄，並在其中沒有任何已設定 target 會寫入的目錄裡，移除由 skillshare 建立的條目。你自己建立的資料夾，以及指向專案外部的 symlinks，都不會被動到。從 `.skillshare/config.yaml` 刪掉某個 target，而另一個 target 也會讀它的資料夾時，同樣會執行這項清理：拿掉 `claude`、保留 `goose`，goose 的 sync 就會移除 skillshare 留在 `.claude/skills` 裡的連結。`target remove` 則會把這些連結換成副本，這項清理不會動副本；它會警告哪些 target 仍會讀取它們。
 
 ```
   Cleaned 1 leftover skill from .goose/skills: 'goose' also reads that folder; its skills are in .agents/skills
@@ -179,6 +179,27 @@ skillshare sync --json
 `ignored_count` 與 `ignored_skills` 欄位顯示被 `.skillignore`（若存在 `.skillignore.local` 也包含在內）排除的 skills。這些是在 discovery 階段就被篩掉的，永遠不會到達任何 target。當 `.skillignore.local` 生效時，文字輸出會包含 `.local` 來源提示。pattern 語法見 [.skillignore](/docs/reference/appendix/file-structure#skillignore-optional)。
 
 `warnings` 會在第一層的 source 連結未被跟進時出現（見 [`follow_source_links`](../targets/configuration.md#follow_source_links)），或在 `standard` 或 `prefixed` target 同步的兩個 skill 同名時出現：除了位於 source 最上層的 skill，它們都會改用完整路徑名稱同步，警告會列出它們。若某次執行因連結目標無法使用而保留了 target 項目，會在這裡說明；這種情況下 `pruned` 刻意保持為 `0`。
+
+每個 `details` 項目都可以帶有自己的 `warnings`：也就是文字輸出在該 target 下方印出的行，例如不符合任何 skill 的 include 篩選、把 include 篩選選中的 skill 全部排除的 exclude 篩選，或無法 prune 的項目。
+
+`sync agents --json` 會為每個代理 target 輸出一列，形狀與 `details` 項目相同；該 target 失敗時會填入 `error`。若執行在同步任何 target 之前就停止（例如無法讀取 agents source），會填入最上層的 `error`。`sync --all --json` 會把同樣的列加為 `agents`：
+
+```json
+{
+  "agents": [
+    {
+      "name": "claude",
+      "mode": "merge",
+      "linked": 0,
+      "local": 0,
+      "updated": 0,
+      "pruned": 0,
+      "warnings": ["claude: agents include filter \"tutr\" matches no agent in the source, so it adds nothing to this target"]
+    }
+  ],
+  "duration": "1ms"
+}
+```
 
 ### 發生了什麼
 
@@ -355,6 +376,8 @@ targets:
 
 - 比對的對象是扁平化的 target 名稱（例如 `team__frontend__ui`）
 - 比對不到任何 skill 的 `include` 模式會被回報，因為這樣的 target 不會同步任何東西，還會移除先前由正確模式連結的條目。即使 `target_naming: standard` 或 `prefixed` 讓 target 目錄依 SKILL.md 的名稱命名，filters 用的仍是扁平化名稱
+- 把 `include` 選中的 skill 全部排除的 `exclude`（例如 `include: [tdd]` 搭配 `exclude: ["t*"]`）也會被回報，因為該 target 得不到任何 skill。agent filters 會同時得到這兩種警告
+- `include` 清單搭配只由 `*` 組成的 `exclude` 模式（例如 `exclude: ["*"]`）是無效設定，因為永遠不會同步任何內容：`sync` 會跳過該 target 並回報錯誤，`status` 與 `doctor` 也會顯示它，`target` 與 `project` 指令、target list TUI 和儀表板都會拒絕儲存。沒有 `include` 的 `exclude: ["*"]` 仍然可以使用
 - `include` 先套用，然後才套用 `exclude`
 - `diff`、`status`、`doctor` 與 UI drift 都使用篩選後的預期集合
 - 在 symlink mode 中，filters 會被忽略
@@ -554,7 +577,7 @@ skillshare sync agents       # 只同步 agents
 skillshare sync --all        # 同步 skills + agents + extras + MCP + hooks
 ```
 
-Agent sync 支援全部三種 modes（merge、copy、symlink），會依照 target 已設定的 mode 進行。在沒有開啟開發人員模式的 Windows 上，merge mode 會複製 agent 檔案而不是連結它們，並印出 `! <target>: agents file links need Windows Developer Mode; copying instead`；請參閱 [Windows 疑難排解](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead)。只有定義了 `agents` 路徑的 targets 才會收到 agent 同步 — 目前是 Claude、Cursor、OpenCode 與 Augment。完整清單見 [Agents — Supported Targets](/docs/understand/agents#supported-targets)。
+Agent sync 支援全部三種 modes（merge、copy、symlink），會依照 target 已設定的 mode 進行。在沒有開啟開發人員模式的 Windows 上，merge mode 會複製 agent 檔案而不是連結它們，並印出 `! <target>: agents file links need Windows Developer Mode; copying instead`；請參閱 [Windows 疑難排解](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead)。只有定義了 `agents` 路徑的 targets 才會收到 agent 同步。完整清單見 [Agents — Supported Targets](/docs/understand/agents#supported-targets)。
 
 孤兒清理、`.agentignore` 篩選，以及 per-target include/exclude filters，運作方式都與 skills 相同。
 

@@ -9,7 +9,9 @@ compatibility: Needs git and a way to drive the app's surface. Follows the how, 
 
 Find the **cause** of a bug, failing check, crash, slowdown, or leak: the first wrong decision in the code, pinned to file, symbol, and line, which is often far from where the symptom surfaced. The diagnosis ends with the cause, a **reproduction** (one command or short recipe that fires the bug on demand), and the **runtime evidence** that proves it: observations from the running program, since reading code only proposes causes. The fix belongs to another skill. When another skill calls this one, its rules win for scope and the reply.
 
-When the harness lets you pick model and effort for a subagent that runs this skill or a narrowing step, take a top-tier model at high effort (on Claude, `claude-opus-5-5`), xhigh for a hunt likely to run past 30 minutes: a wrong cause spreads to every fix built on it.
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
+
+Start a subagent that runs this skill or a narrowing step as the `deep` role in [roles.md](../chef/roles.md): a wrong cause spreads to every fix built on it.
 
 ## Read-only
 
@@ -33,7 +35,7 @@ Capture a CPU profile, heap snapshot, or trace from the process, reduce it to th
 
 ## Existing capture
 
-When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only subagent that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
+When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only subagent, started as the `scout` role in [roles.md](../chef/roles.md), that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
 
 ## Reply
 

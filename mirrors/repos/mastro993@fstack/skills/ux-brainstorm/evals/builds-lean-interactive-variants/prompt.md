@@ -5,7 +5,7 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-brief and direction are locked in, build me the variants to choose from.
+/fstack:ux-brainstorm brief and direction are locked in, build me the variants to choose from.
 
 Ticket inbox for Helpdeck (web support tool)
 - who: support agents, all day, 40-120 tickets per shift, keyboard-heavy

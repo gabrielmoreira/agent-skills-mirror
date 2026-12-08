@@ -66,6 +66,19 @@ the client name its `initialize` gave, as Magpie Memory's does
 (`withFolder`). It is listed among the gateway's own servers (`ownMCP`),
 so the MCP router offers it too.
 
+Behind the router, the bridge is run once for every agent, in magpie's
+own folder, so the folder and client name it sends are magpie's.
+`publish_artifact` is a Roots tool of the router's
+([MCP router](mcp-router.md), `wantsCaller`): each call is made with
+`_meta` `magpie/client` (the agent's User-Agent, else the agent the
+router's address is for) and `magpie/roots` (the roots it answers, none
+when it answers none), which the server takes before the bridge's
+headers (`newArtifactCaller`, `artifactCaller.dir`). A version Pi
+publishes through the router is kept as Pi's with no folder, not as
+nobody's in magpie's folder, so a comment goes to Pi's session
+(`TestArtifactPublishedThroughTheRouterGoesBackToItsAgent`, czr on
+Discord).
+
 An agent on another computer reaches it only through the router, with a
 gateway key (#7890: magpie in Docker, the agent in another container).
 The router runs `magpie mcp artifacts` in magpie's own folder and calls
@@ -530,6 +543,13 @@ Sending to the agent:
   resume` (workspace-write), `opencode run --session`, `pi -p
   --session`. None found: a new session, in the publisher's folder or
   one of the artifact's own under `.runs`.
+- The run signs in on its own. Claude Desktop marks the whole tree it
+  starts as signed in by the host (`CLAUDE_CODE_HOST_AUTH_ENV_VAR`,
+  `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`) and hands the credential only
+  to its own child; magpie takes those marks out of its environment as
+  it starts ([hostauth.go](../../internal/proc/hostauth.go),
+  `LeaveHostAuth`), so neither this run nor anything else it starts
+  inherits them, and nothing is put in their place.
 - The prompt (`sendPrompt`) names no product. The thread's spot, label
   and quote come from the page, so they are quoted as data; the comments
   are the viewer's. One run at a time per artifact, a later send waiting
@@ -1075,7 +1095,7 @@ usemagpie.ai, so its visitors use it together
 
 ```sh
 go test -tags nogui ./internal/artifact
-go test -tags nogui ./internal/gateway -run 'TestArtifact|TestAssets|TestSample|TestSendAgentOf|TestHubTellsArtifacts'   # TestArtifactPage* hold the page runtime's API, TestArtifactComment* comments, TestArtifactLive* the room, TestArtifactApp installing
+go test -tags nogui ./internal/gateway -run 'TestArtifact|TestAssets|TestSample|TestSendAgentOf|TestHubTellsArtifacts|TestHubNamelessClient'   # TestArtifactPage* hold the page runtime's API, TestArtifactComment* comments, TestArtifactLive* the room, TestArtifactApp installing
 go test -tags nogui ./internal/library -run 'TestArtifacts|TestHubTellsMagpieArtifacts'
 go test -tags nogui ./internal/gui -run 'TestArtifactsAPI|TestArtifactsShareAPI|TestBuiltin|TestBootArtifactWebBase'
 go test -tags nogui ./internal/cli -run 'TestArtifacts|TestEveryRouteHasACommandOrIsNamed'

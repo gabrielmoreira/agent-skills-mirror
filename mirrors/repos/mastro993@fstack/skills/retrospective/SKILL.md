@@ -23,7 +23,7 @@ Findings come in six **kinds**: **wins** (what went well, worth keeping or codif
 
    Done when every source is read or listed as unreadable with its reason.
 
-3. **Read** in batches: whole digests up to about 60 KB per batch, plus one batch per pull request file, the commits going with the first. With subagents, spawn one reader per batch in one message, briefed with exactly this:
+3. **Read** in batches: whole digests up to about 60 KB per batch, plus one batch per pull request file, the commits going with the first. With subagents, spawn one reader per batch in one message, as the `scout` role in [roles.md](../chef/roles.md), briefed with exactly this:
 
    ```text
    You are a reader for a retrospective. Read and follow <skill-dir>/references/reading.md.

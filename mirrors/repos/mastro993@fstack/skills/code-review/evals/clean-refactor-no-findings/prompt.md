@@ -5,7 +5,7 @@ timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-quick review of my refactor branch in units/ before I merge it?
+/fstack:code-review quick review of my refactor branch in units/ before I merge it?
 
 (Nobody can answer questions during this run.)
 

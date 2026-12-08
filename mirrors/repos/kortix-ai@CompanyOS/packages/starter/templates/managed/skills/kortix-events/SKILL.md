@@ -85,7 +85,7 @@ kortix triggers ls; kortix triggers info <id>; kortix triggers rm <id>
 ```
 
 ```yaml
-# kortix.yaml: workspace-wide, reviewed, lands through a change request.
+# kortix.yaml: workspace-wide, saved with kortix config push (kortix-system).
 triggers:
   - slug: inbound-sales
     on: { event: slack.message.received }
@@ -101,9 +101,8 @@ triggers:
 
 `kortix triggers add <slug> --type log --event "<glob>" --prompt "…" --apply`
 writes the same entry from the CLI. Fields, caps and session modes:
-`kortix-system` → `references/kortix/kortix-yaml.md`. My Kortix uses its
-`kortix_schedules` tool: `wake_on` with `on: "event"` (wake this chat), and
-`automate` with `on: "event"` (start a colleague per event).
+`kortix-system` → `references/kortix/kortix-yaml.md`. To wake this chat on an
+event instead: `kortix triggers add "<text>" --on event`.
 
 The payload a prompt reads with `{{ … }}`:
 

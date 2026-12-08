@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Issues"
+  short_description: "Turn agreed work into issues on the project's tracker"
+policy:
+  allow_implicit_invocation: false

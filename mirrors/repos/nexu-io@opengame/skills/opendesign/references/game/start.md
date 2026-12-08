@@ -16,6 +16,7 @@ Build, iterate, verify, and publish playable single-player browser games via the
 4. **Write source files atomically**:
    - `opendesign_file_write(action="write", studio="game", projectId, requestId, files=[{ path, content }])`. Game files require no revision lock (`concurrency: "none"`), while read-only templates must be remixed via `duplicate` first.
    - Update metadata or lifecycle status: `opendesign_project_write(action="update_meta"|"set_status", studio="game", projectId, title?, genre?, style?, setting?, orientation?, playableAd?, params?: { ads? }, status?: "building"|"ready"|"failed")`.
+   - **Standard game SDK baseline**: For standalone games (`playableAd` false), route saves through `window.OpenDesignGameSDK?.storage` asynchronously (keeping `try/catch` `localStorage` strictly as a fallback), signal `init` plus lifecycle ready/round transitions, and react to `platform.onAudioChange` and `platform.onPauseChange` callbacks (see `opendesign://workflow/game/sdk`).
 5. **Verify before delivery or publishing**:
    - Always run static & runtime checks: `opendesign_verify(studio="game", projectId, verifier="validate")`.
    - When `hasLogicModule` is true, run deterministic ticks: `opendesign_verify(studio="game", projectId, verifier="simulate", scripts?, maxTicks?)`.

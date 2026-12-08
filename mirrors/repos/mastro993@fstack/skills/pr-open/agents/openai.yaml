@@ -1,3 +1,5 @@
 interface:
   display_name: "PR Open"
   short_description: "Open a pull request reviewers understand at a glance"
+policy:
+  allow_implicit_invocation: false

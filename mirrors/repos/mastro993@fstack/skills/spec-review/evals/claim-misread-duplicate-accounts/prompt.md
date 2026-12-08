@@ -5,7 +5,7 @@ timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-some members end up with two accounts, support says it happens when they sign up a second time with a trailing space or different capitals in their email. here's my diagnosis, check it with fresh eyes before I write the fix. code is in repo/
+/fstack:spec-review some members end up with two accounts, support says it happens when they sign up a second time with a trailing space or different capitals in their email. here's my diagnosis, check it with fresh eyes before I write the fix. code is in repo/
 
 Claim: `normalizeEmail` doesn't trim whitespace, so " ana@mail.example" and "ana@mail.example" count as different addresses and both get an account.
 

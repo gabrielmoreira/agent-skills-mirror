@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zilliztech/memsearch` — 26 default patterns, 0 followed patterns, 21 file(s) materialized.
+Mirror of `zilliztech/memsearch` — 26 default patterns, 0 followed patterns, 24 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `zilliztech/memsearch` — 26 default patterns, 0 followed patterns, 2
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 21 |
+| Files         | 24 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -80,6 +80,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | ✓ | [`plugins/opencode/skills/memory-config/SKILL.md`](plugins/opencode/skills/memory-config/SKILL.md) |
 | 20 | ✓ | [`plugins/opencode/skills/memory-recall/SKILL.md`](plugins/opencode/skills/memory-recall/SKILL.md) |
 | 21 | ✓ | [`plugins/opencode/skills/memory-to-skill/SKILL.md`](plugins/opencode/skills/memory-to-skill/SKILL.md) |
+| 22 | ✓ | [`plugins/pi/skills/memory-config/SKILL.md`](plugins/pi/skills/memory-config/SKILL.md) |
+| 23 | ✓ | [`plugins/pi/skills/memory-recall/SKILL.md`](plugins/pi/skills/memory-recall/SKILL.md) |
+| 24 | ✓ | [`plugins/pi/skills/memory-to-skill/SKILL.md`](plugins/pi/skills/memory-to-skill/SKILL.md) |
 
 ---
 

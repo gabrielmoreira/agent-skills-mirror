@@ -1,6 +1,7 @@
 ---
 name: pr-ship
-description: Use when the user asks to ship, land, or merge a change or pull request ("ship it", "get this into main", "merge #42"). Opens the PR or marks a draft ready, babysits CI, keeps automated reviewers (CodeRabbit, Pullfrog, Claude, Copilot, ...) reviewing until a round comes back clean, then merges.
+description: 'Get a change merged: open or ready the pull request, handle CI and automated reviews, then merge.'
+disable-model-invocation: true
 compatibility: Needs the gh CLI (authenticated), git, python3, and the pr-open and pr-babysit skills from the same plugin.
 allowed-tools: Bash(gh pr merge *)
 ---
@@ -8,6 +9,8 @@ allowed-tools: Bash(gh pr merge *)
 # PR ship
 
 The user asked for the change to land: get it merged through every gate the repo has, once the automated reviewers have nothing new to say.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 ## 1. Get a PR that's ready for review
 

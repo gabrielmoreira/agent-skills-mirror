@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `lidge-jun/opencodex` — 26 default patterns, 5 followed patterns, 100 file(s) materialized.
+Mirror of `lidge-jun/opencodex` — 26 default patterns, 5 followed patterns, 101 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lidge-jun/opencodex` — 26 default patterns, 5 followed patterns, 10
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 100 |
+| Files         | 101 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -153,16 +153,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 88 | ✓ | [`structure/remote-link.md`](structure/remote-link.md) |
 | 89 | ✓ | [`structure/remote-messaging.md`](structure/remote-messaging.md) |
 | 90 | ✓ | [`structure/remote-workspace.md`](structure/remote-workspace.md) |
-| 91 | ✓ | [`structure/runtime.md`](structure/runtime.md) |
-| 92 | ✓ | [`structure/subagent-capacity.md`](structure/subagent-capacity.md) |
-| 93 | ✓ | [`structure/subagents.md`](structure/subagents.md) |
-| 94 | ✓ | [`structure/telemetry.md`](structure/telemetry.md) |
-| 95 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
-| 96 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
-| 97 | → | [`CREDITS.md`](CREDITS.md) |
-| 98 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
-| 99 | → | [`SECURITY.md`](SECURITY.md) |
-| 100 | → | [`structure/INDEX.md`](structure/INDEX.md) |
+| 91 | ✓ | [`structure/routing-policy.md`](structure/routing-policy.md) |
+| 92 | ✓ | [`structure/runtime.md`](structure/runtime.md) |
+| 93 | ✓ | [`structure/subagent-capacity.md`](structure/subagent-capacity.md) |
+| 94 | ✓ | [`structure/subagents.md`](structure/subagents.md) |
+| 95 | ✓ | [`structure/telemetry.md`](structure/telemetry.md) |
+| 96 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
+| 97 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
+| 98 | → | [`CREDITS.md`](CREDITS.md) |
+| 99 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 100 | → | [`SECURITY.md`](SECURITY.md) |
+| 101 | → | [`structure/INDEX.md`](structure/INDEX.md) |
 
 ---
 

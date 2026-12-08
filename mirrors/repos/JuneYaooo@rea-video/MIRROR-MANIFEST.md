@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JuneYaooo/rea-video` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `JuneYaooo/rea-video` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `JuneYaooo/rea-video` — 26 default patterns, 0 followed patterns, 16
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 16 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,15 +66,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/rea-video/references/chatcut.md`](skills/rea-video/references/chatcut.md) |
 | 6 | ✓ | [`skills/rea-video/references/code-render.md`](skills/rea-video/references/code-render.md) |
 | 7 | ✓ | [`skills/rea-video/references/diy.md`](skills/rea-video/references/diy.md) |
-| 8 | ✓ | [`skills/rea-video/references/materials.md`](skills/rea-video/references/materials.md) |
-| 9 | ✓ | [`skills/rea-video/references/memory.md`](skills/rea-video/references/memory.md) |
-| 10 | ✓ | [`skills/rea-video/references/output-template.md`](skills/rea-video/references/output-template.md) |
-| 11 | ✓ | [`skills/rea-video/references/remake-tools.md`](skills/rea-video/references/remake-tools.md) |
-| 12 | ✓ | [`skills/rea-video/references/remake.md`](skills/rea-video/references/remake.md) |
-| 13 | ✓ | [`skills/rea-video/references/review.md`](skills/rea-video/references/review.md) |
-| 14 | ✓ | [`skills/rea-video/references/setup.md`](skills/rea-video/references/setup.md) |
-| 15 | ✓ | [`skills/rea-video/references/taxonomy.md`](skills/rea-video/references/taxonomy.md) |
-| 16 | ✓ | [`skills/rea-video/SKILL.md`](skills/rea-video/SKILL.md) |
+| 8 | ✓ | [`skills/rea-video/references/doubao.md`](skills/rea-video/references/doubao.md) |
+| 9 | ✓ | [`skills/rea-video/references/materials.md`](skills/rea-video/references/materials.md) |
+| 10 | ✓ | [`skills/rea-video/references/memory.md`](skills/rea-video/references/memory.md) |
+| 11 | ✓ | [`skills/rea-video/references/output-template.md`](skills/rea-video/references/output-template.md) |
+| 12 | ✓ | [`skills/rea-video/references/remake-tools.md`](skills/rea-video/references/remake-tools.md) |
+| 13 | ✓ | [`skills/rea-video/references/remake.md`](skills/rea-video/references/remake.md) |
+| 14 | ✓ | [`skills/rea-video/references/review.md`](skills/rea-video/references/review.md) |
+| 15 | ✓ | [`skills/rea-video/references/setup.md`](skills/rea-video/references/setup.md) |
+| 16 | ✓ | [`skills/rea-video/references/taxonomy.md`](skills/rea-video/references/taxonomy.md) |
+| 17 | ✓ | [`skills/rea-video/SKILL.md`](skills/rea-video/SKILL.md) |
 
 ---
 

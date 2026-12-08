@@ -1,6 +1,6 @@
 ---
 name: kortix-browser-accounts
-description: "The Agent browser, which the person watches live. A page needs no read of this skill: `agent-browser open <url>`, then `agent-browser snapshot -i` to act (`click @eN`, `fill @eN \"<text>\"`) or `agent-browser get text <css>` to read, chained with `&&` (each command costs a turn), ending with `&& kortix connectors call kortix-browser close`. When the person says open, visit, click, fill, submit, buy, book, sign in or screenshot, use it even for a text answer; any other read of a public page is scrape_webpage. A sign-in code, a captcha (unless `kortix connectors call kortix-browser status` shows captcha auto: the browser solves it) or a payment confirmation needs no read either: `kortix connectors call kortix-browser request_human '{\"reason\":\"<one line>\"}'`, then end your turn. Load it only to add a Browser account for a site that needs the person's own sign-in (create_account), for a site that still blocks the browser, a page on this computer (localhost), or `Auto-launch failed: Plugin 'kortix'`."
+description: "The Agent browser, which the person watches live. A page needs no read of this skill: `agent-browser open <url>`, then `agent-browser snapshot -i` to act (`click @eN`, `fill @eN \"<text>\"`) or `agent-browser get text <css>` to read, chained with `&&` (each command costs a turn), ending with `&& kortix connectors call kortix-browser close`. When the person says open, visit, click, fill, submit, buy, book, sign in or screenshot, use it even for a text answer; any other read of a public page is scrape_webpage. A sign-in code, a captcha (unless `kortix connectors call kortix-browser status` shows captcha auto: the browser solves it; run `kortix connectors call kortix-browser wait_captcha` before the submit) or a payment confirmation needs no read either: `kortix connectors call kortix-browser request_human '{\"reason\":\"<one line>\"}'`, then end your turn. Load it only to add a Browser account for a site that needs the person's own sign-in (create_account), for a site that still blocks the browser, a page on this computer (localhost), or `Auto-launch failed: Plugin 'kortix'`."
 metadata:
   kortix-feature-flag: platinum_browser
 ---
@@ -105,10 +105,13 @@ when status shows captcha auto the browser solves it; otherwise call
 request_human at once and tell the person, in one line: "Captcha solving
 isn't on for this workspace yet, so it's over to you: tick the box on the card
 and press Done." With `captcha: auto` the browser solves it (billed per
-solve): never click the captcha, its box or its tiles, and carry on with the
-task (submit the form, press its button), even if the box still looks
-unticked. Status says pending (wait 15 s, then try again), solved, or failed
-(request_human). Never read or download its images, or script its frame.
+solve): never click the captcha, its box or its tiles. Before you submit the
+form or press the button it guards, run
+`kortix connectors call kortix-browser wait_captcha`: it answers once the
+browser has solved it (`captcha_state: solved`: submit now, even if the box
+still looks unticked), `failed` (request_human) or, after 45 s, `solving` (run
+it once more). A submit while it is solving is refused by the site and costs a
+second solve. Never read or download its images, or script its frame.
 `captcha_last` names the latest challenge and how it ended.
 
 - Cloudflare's "checking your browser" page: wait, reload once, then a fresh

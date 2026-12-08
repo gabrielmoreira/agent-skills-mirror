@@ -8,7 +8,7 @@ tags: environment, uv, python, r, node, npm, pixi, scimaster, mirror, china, ins
 # Local runtime setup
 
 Wisp starts and runs native biological tools without Python, R, uv, or Node.
-The local environment panel (first-run setup, Settings → General → Local
+The local environment panel (first-run setup, Settings → Environments → Local
 environment, Capabilities) shows a background path check. **Cmd/Ctrl+P → Quick
 setup (快速配置)** reopens setup and refreshes the check. Detection never runs
 installers or creates a virtualenv. Detected executable paths are saved in the
@@ -283,10 +283,6 @@ sci usage
 ```
 
 API Key: SciMaster settings → API Key. Do **not** proceed with bear-* skills if `sci --version` fails.
-
-In the wisp-science desktop app, you can also save the SciMaster key in
-Settings -> Credentials -> SCIMaster. Wisp will sync that key into
-`~/.scimaster/config.json` for `scimaster-cli`.
 
 ## Layer 3 — Bioinformatics: pixi
 

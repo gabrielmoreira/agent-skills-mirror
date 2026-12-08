@@ -42,8 +42,9 @@ profile supplies no value. Registry metadata comes directly from the table. Regi
 Coverage includes:
 
 - Qwen3.5 dense/MoE on CUDA: `TF_QWEN_KV_PAGES`, `TF_QWEN_KV_PAGES_ALL`, `TF_QWEN_KV_SHARE`.
-- GLM on CUDA: `TF_KV_PAGES`, `TF_GLM_KV_HOST`, `TF_GLM_KV_HOST_SHARED`, `TF_GLM_PROMPT_TAIL`, and the exact 0/1
-  switches `TF_GLM_HOST_CACHE`, `TF_GLM_VISION_HOST`, `TF_GLM_PAIR_EXPERTS` (off unless `1`) and `TF_GLM_PDL`,
+- GLM on CUDA: `TF_KV_PAGES`, `TF_GLM_KV_HOST`, `TF_GLM_KV_HOST_SHARED`, `TF_GLM_KV_SPLIT` (`1` or `on`),
+  `TF_GLM_PROMPT_TAIL`, and the exact 0/1 switches `TF_GLM_HOST_CACHE`, `TF_GLM_VISION_HOST`,
+  `TF_GLM_PAIR_EXPERTS` (off unless `1`) and `TF_GLM_PDL`,
   `TF_GLM_PROMPT_STEPS`, `TF_GLM_SHARED` (on unless `0`).
 - Nemotron and Nemotron Omni on CUDA: `TF_KV_PAGES`, with their existing default-on parser.
 - Gemma 4, Kolibri-1, Spark2.5, Dory and GLM on the core CUDA page adapter: `TF_KV_SHARE`, where the adapter is served.
@@ -55,6 +56,11 @@ Coverage includes:
   Inkling 2 Mini):
   `TENSORFOLD_PROMPT_CACHE_KEEP_OTHERS`, exact `1` only.
 - Flash Next on CUDA: `TF_FLASHNEXT_KV_PAGES`, `TF_FLASHNEXT_KV_PAGES_ALL`.
+- Flash Next on CUDA: `TF_FLASHNEXT_PENALTIES`, presence and frequency penalties served by default, where exact `0`
+  refuses a nonzero penalty as before; zero penalties launch nothing.
+- Flash Next on CUDA with `--loop-adapter` at two passes or more: `TF_FLASHNEXT_LOOP_GRAPHS`, verify, shared-window
+  and rollback CUDA graphs, and `TF_FLASHNEXT_LOOP_LATE`, a pending-row log per extra DeltaNet slot; both on by
+  default, where exact `0` runs the windows eagerly or replays a partial keep.
 - Dory on CUDA: `TENSORFOLD_DORY_KV_PAGES`, full-attention caches in pool pages unless it is exactly `0`; unset,
   every stream's caches are contiguous and made at open.
 - Gemma 4 on CUDA: `TENSORFOLD_GEMMA4_KV_PAGES`, global caches in pool pages by default, where `0` keeps them linear.

@@ -10,6 +10,16 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 
 ---
 
+## 2026-12-07
+
+### D46 A scroll story's share card is a still from the story
+- **Date:** 2026-12-07
+- **Decision:** The share card (Open Graph image, 1200 x 630) of each scroll story is a still from the story's own scene, with the brandmark top left, the story's first two lines (the first in `--foreground`, the second in `--muted-foreground`, `text-6xl`), and the story title under them. The stories index card sets its heading the same way beside the index's grid of story stills. The words stay clear of the bottom-left band, where X lays the page title over the card. Each card is a page at `/presentations/card/<slug>` that mounts the scene the story and its film mount, and `apps/web/scripts/film/card.ts` renders it to the file the page's metadata names.
+- **Why:** team request, 2026-12-07: the share cards should be "high quality custom made og images ... aligned with styles and content on those pages". The symbol-plus-title template rendered as a near-empty white card on X, and X's own title label covered the title.
+- **Where:** [art-direction.md](visual/art-direction.md) ("Scroll-story share cards"), [graphic-elements.md](visual/graphic-elements.md) ("Scroll-story scenes"), `apps/web/src/app/[locale]/presentations/card/`, `kortix-presentation` `references/films.md` ("Share cards").
+- **Supersedes:** for `/stories/*` only, the symbol-plus-title template of the OG rule in `art-direction.md` and the "share card follows the OG template" line of the scroll-story scenes in `graphic-elements.md`. Every other page keeps the template.
+- **Source:** the `stories` branch.
+
 ## 2026-11-24
 
 ### D45 Every agent writes direct, concise, warm and professional answers

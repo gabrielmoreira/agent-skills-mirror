@@ -1,6 +1,7 @@
 ---
 name: deslop
-description: Use when the user wants the code an agent wrote on their branch cleaned up to match the rest of the codebase before review, such as "deslop", "remove the AI slop from my branch", "clean up what the agent wrote before review", or "make this diff look like we wrote it". Not for a pass over comments alone.
+description: Clean up the code an agent wrote on your branch so it matches the rest of the codebase before review.
+disable-model-invocation: true
 compatibility: Needs git, and the project's own test, typecheck, lint, and build tooling.
 ---
 

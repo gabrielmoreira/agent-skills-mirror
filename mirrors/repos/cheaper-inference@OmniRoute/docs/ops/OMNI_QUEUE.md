@@ -1282,6 +1282,10 @@ never in between:
    segment and a single segment waits behind it, there is nothing to merge: that segment is
    composed as it is, with no `mergedAfter`.
 
+An applied [root hint](#root-hint-parallelroothint) keeps the named PRs in separate segments
+after a withdrawal when `parallel.rootHint` is `true` on that tick. With the hint off or in
+shadow, the ordinary merge of the leftover segments applies.
+
 The `batch-started` event of such a candidate ends with `; merged leftover: #<n> withdrawn` and
 carries `mergedAfter`, the numbers of the PRs whose withdrawal caused it (see [Structured
 fields](#structured-fields)).
@@ -1413,20 +1417,26 @@ deterministic failure.
   `i18n Glossary (zh-CN, ko)`, `Docs Gates (fast-path)` and `Candidate Pre-flight (static)`.
   (`No new ESLint warnings` left with its job in C7: its ESLint verdict is a step of `Lint`.) The
   last one (`ci.yml` → `candidate-preflight`) also runs on pre-admission refs
-  (`omni-queue/<base>/pf<N>-<sha12>`). It runs six static gates of `Lint` after `npm ci`.
+  (`omni-queue/<base>/pf<N>-<sha12>`). It runs seven static gates of `Lint` after `npm ci`.
   The three cross-file gates are `typecheck:core`, `check:migration-numbering` and
   `check:known-symbols`. The three whole-tree gates are `check:boundary:ratchet`,
-  `check:cycles:ratchet` and `check:feature-flags-index`. For each failed gate, the job emits
-  an error annotation that names the gate and the first file that exists in the checkout among
-  the first 50 path-like matches in the gate's output, if any. The job finishes the loop before
-  returning `failure`.
+  `check:cycles:ratchet` and `check:feature-flags-index`. The last gate,
+  `check:generated-artifacts`, checks only artifacts the candidate edits. For each failed gate,
+  the job emits an error annotation that names the gate and the first file that exists in the
+  checkout among the first 50 path-like matches in the gate's output, if any. For
+  `check:generated-artifacts` that annotation names no file: the gate itself annotates each stale
+  artifact (at most 10), and specs that already lacked a timing on the pinned base are not counted
+  against the candidate. The job finishes the loop before returning `failure`.
   `Prepare the candidate base commit` fetches a valid base SHA missing from the checkout with
   `--depth=1` and a 60 s limit per attempt. If all three attempts fail, the step emits a warning
   and succeeds.
-  The boundary gate is skipped before invocation with a notice when the base SHA is empty, or
-  with a warning when the SHA is invalid or its commit is unavailable. With the commit present,
-  the gate runs with `--base-ref`. If it fails and reports that the base could not be measured
-  and it fell back to the absolute ceiling, the job warns and counts the gate as skipped.
+  The boundary and generated-artifact gates are skipped with a notice when the base SHA is
+  empty, or with a warning when the SHA is invalid or its commit is unavailable. With the commit
+  present, the boundary gate runs with `--base-ref`. If it fails and reports that it fell back to
+  the absolute ceiling because the base could not be measured, the job warns and skips its verdict.
+  The generated-artifact gate runs with `--mode=pr --pinned-base=<sha>`, which compares the two
+  trees directly. If it cannot read the base or exits with an error before printing a failure
+  verdict, the job warns and skips its verdict. In release mode, `Lint` checks every artifact.
   Only gates that read the working tree and the pinned base commit belong there.
   `check:agent-skills-sync` finds its diff base by merge-base, which its depth-1 checkout cannot
   resolve (it would always skip), so it runs in `Lint` only.
@@ -1475,8 +1485,9 @@ batch) has its log read too, and a `confirmed` verdict dequeues the PR at once: 
 candidate and on a round prefix (see [Culprit by elimination](#culprit-by-elimination-parallelelimination)).
 Example (2026-12-02): b169 (#21825, #21463) was red on `Unit Tests (7/16)`, confirmed; #21825 alone
 landed green (b170), and #21463 still ran alone (b171), red, re-ran its failed jobs (~17.5 min) and
-was red again with the same verdict. With both options on, #21463 is blamed by elimination as soon as
-b170 lands. The cost: both runs of the verdict shared one runner, so a fault of that runner (a port
+was red again with the same verdict. With the option on, the red qualifies for elimination of
+#21463 after b170 lands if the order and tip checks hold. Both runs of the verdict shared one
+runner, so a fault of that runner (a port
 held by an orphan process, a full disk) that fails the same tests twice blames an innocent PR
 without the run on a new runner that would have cleared it. Any other verdict, no result line, a
 check not listed in `confirmedRetryChecks` or the option off (or left out): the paths above, with no
@@ -1716,12 +1727,15 @@ it is needed:
 | `abandoned`                               | candidates taken out of the state whose runs the next tick cancels (`batchId`, `candidateRef`, `candidateSha`, `at`, `why`)                                                                                                   | [Parallel bisection rounds](#parallel-bisection-rounds-parallelprefixes) |
 | `inFlight.bisect.knownRed`                | the PR numbers of a set known red on the current tip (a round narrows it instead of composing it again)                                                                                                                       | [Parallel bisection rounds](#parallel-bisection-rounds-parallelprefixes) |
 | `inFlight.bisect.secondRed`               | the PR numbers of the range a round's second signal marked: known red once it comes up whole, spent by a culprit, a merge of the pending segments or a segment holding part of it                                             | [Second culprit signal](#second-culprit-signal-parallelsecondsignal)     |
-| `inFlight.bisect.redProof`                | the last deterministic red (its PRs, base, SHA and checks), later green landings of those PRs and the tip they left. With `parallel.elimination: true`, the proof can dequeue a PR left alone on that tip without its own run | [Culprit by elimination](#culprit-by-elimination-parallelelimination)    |
+| `inFlight.bisect.redProof`                | the last deterministic red of the bisection (ordered PRs, base, SHA and checks), its green landings and the tip they leave. Elimination requires the landings followed by the remaining PR to match the red candidate's order | [Culprit by elimination](#culprit-by-elimination-parallelelimination)    |
+| `inFlight.pendingRed.rootHintEvidence`    | Deterministic check names and their annotation paths, saved in an enabled mode so a green base check can resume attribution.                                                                                                  | [Root hint](#root-hint-parallelroothint)                                 |
+| `inFlight.bisect.rootHint`                | The root attribution holds `named`, `checks` and `applied` in both enabled modes. It follows the bisection into `round.bisect`.                                                                                               | [Root hint](#root-hint-parallelroothint)                                 |
 | `inFlight.bisect.rootRedChecks`           | the `confirmedRetryChecks` jobs (full names) the bisection's root batch failed after the re-run of its failed jobs, or with a `confirmed` retry: a round prefix red on one of them is not re-run                              | [Parallel bisection rounds](#parallel-bisection-rounds-parallelprefixes) |
 | `stack`                                   | the links of the chain above the candidate in flight, each composed on the one below (`baseSha`), with the tip their trailers name (`compareSha`), the PRs below them (`chainPrs`) and their verdict (`status`)               | [Stacked batches](#stacked-batches-parallelstacked)                      |
 | `inFlight.stackBase`, `inFlight.chainPrs` | a link that became the candidate in flight: the tip its trailers name and the PRs of the links below it, checked again at its landing                                                                                         | [Stacked batches](#stacked-batches-parallelstacked)                      |
 | `preflight`                               | the pre-admission of each labeled PR head: PR number → `head`, `since`, `status`, `attempt` and, once a run exists, its id, ref, commit, base tip and times (at most 200; only while `preflight` is on or in shadow)          | [Preflight](#preflight-preflight)                                        |
 | `preflightStats`                          | the counters of the pre-admission since `since`: `started`, `green`, `red`, `infra`, `expired`, `abandoned`, `falseRed`, `caught`, `missed`; they stay when it is turned off                                                  | [Preflight](#preflight-preflight)                                        |
+| `rootHintStats`                           | Counters from the first deterministic root red in the current mode. They count `reds`, `hinted`, `culpritNamed`, `culpritUnnamed` and `namedLanded`.                                                                          | [Root hint](#root-hint-parallelroothint)                                 |
 
 Three fields belong to the land status (see [Who lands](#who-lands-landingactor)):
 
@@ -1898,7 +1912,8 @@ the body changed (the `Last change` footer line aside). From top to bottom:
   time from approval to landing (to `would-land` in shadow mode). With the pre-admission on or in
   shadow, and once it counted something, one line from `preflightStats`:
   `Preflight (shadow) since <date>: <n> run · <n> green · <n> red · <n> infra · <n> false red · <n> caught · <n> missed`
-  (without `(shadow)` when it is on; "run" is the counter `started`).
+  (without `(shadow)` when it is on; "run" is the counter `started`). With the root hint on
+  or in shadow, it also shows the attribution counters from `rootHintStats`.
 
 A tick that fails creates the dashboard issue only when none is open and it has a stalled alert to
 post or its state stores land-status withdrawals (so the next scheduled tick finds the base); that
@@ -2027,6 +2042,7 @@ when this table and `EVENT_TYPES` differ.
 | `composition-mismatch` | The stored candidate failed the composition check. The first consecutive mismatch triggers a fresh composition and the second pauses the base.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Inspect the mismatch detail and candidate.                                                                                                                                                                                                        |
 | `land-rejected`        | The batch was not landed: the base moved (`base moved…; recomposing`: the same PRs are recomposed on the tip), the batch changed before landing (`batch changed before landing: …`: the PRs left are recomposed), a PR's merge commit changes protected paths without `protected-approved` on the tested head (`protected surface at landing: …; the other PRs are recomposed`, with `landingProtectedCheck`: that PR is parked), or a release-freeze holds it (`base-frozen: …; <batch> waits for the freeze to lift`, once per batch: it stays in flight, not recomposed, and lands after the freeze).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Nothing for an occasional one; frequent ones mean something else merges into the base (see [Recomposition when the base moves](#recomposition-when-the-base-moves)).                                                                              |
 | `bisect-split`         | A red batch (or a red segment of a bisection) is split; the detail names the segment tested next, and the PRs withdrawn before the first split (`#<n> withdrawn, testing … first`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Nothing.                                                                                                                                                                                                                                          |
+| `root-hint`            | One deterministic red root batch had one to three PRs named by check-run annotations. Records `batchId`, `prs`, `named`, `checks`, up to ten `paths` and a `detail`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `culprit-found`        | Bisection or a batch of one isolated the PR that fails. Live: label removed, comment. Shadow, or a head that moved: label kept.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | The author fixes the PR and an approver labels it again.                                                                                                                                                                                          |
 | `base-check-started`   | A red batch on a base with no verdict: the bare base is pushed as a `basecheck-<sha12>` candidate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Nothing.                                                                                                                                                                                                                                          |
 | `base-red-paused`      | The base check is red with the same failures as the batch: the base is paused with reason `base-red`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Fix the base (see [Base-red](#base-red)). The pause lifts when the tip moves.                                                                                                                                                                     |
@@ -2249,70 +2265,173 @@ would be green. From enablement on 2026-11-30 through the switch off, the stored
 holds 4 culprits, each found by its own red run and none by elimination, so it saved no runs.
 Turning it on again requires a list of checks that judge the tree alone.
 
-The bisection blames a PR only after its own red run, so a range narrowed down to one PR costs one
-more run. Example (b127, 2026-11-30): the round (2, 3, 5) over six PRs said "no prefix green; the
-culprit is within #20885, #21696"; #20885 alone went green and landed (b136), and the queue still
-spent b137 (~12 min of CI) on #21696 alone to confirm what the two runs had already proved.
+Without elimination, a range narrowed down to one PR needs its own red run before the queue
+blames it. In b127 (2026-11-30), the round (2, 3, 5) over six PRs narrowed the red to #20885 and
+#21696. After #20885 ran green and landed (b136), the queue ran #21696 alone in b137 (~12 min
+of CI).
 
-That rule guards against a flaky red blaming an innocent PR. With `parallel.elimination: true` it
-is waived only when the proof cannot be a flake and the tree is the one that was red:
+With `parallel.elimination: true`, the queue can skip that run. **The proof is sound only where
+every check that can prove a red judges the candidate's tree alone.** The shipped
+`deterministicChecks` include gates that use the candidate's base. In `ci.yml`, **Lint** runs
+`check:boundary:ratchet` with `--base-ref`, `check:ai-attribution` over the candidate's commit
+range, and `check:test-masking` against the candidate base. In PR mode, **Lint** also runs
+`check:agent-skills-sync` and `check:generated-artifacts`, which use the diff against the
+resolved base to choose which generated skill text and generated artifacts to check.
+**Candidate Pre-flight (static)** runs `check:boundary:ratchet` with `--base-ref` when it has
+the candidate base commit. In PR mode, **i18n UI Coverage** also checks changed UI and CLI
+catalogs against the merge base when it resolves.
+
+On a base with 770 `open-sse → src` dependencies and a ceiling of 774, A adds one and passes,
+then B lowers the ceiling to 770 and `[A, B]` fails with 771 > `max(770, 770)`.
+After A lands, B alone has the same tree with 771 dependencies and passes against `max(770, 771)`.
+
+The engine checks the red verdict, landing mode, tip and landing order.
 
 - **The red is deterministic.** A check of `deterministicChecks` that failed in a step of its own
-  (a lint, a ratchet: a re-run cannot change it), read on the candidate and on a round prefix the
-  same way. A test that failed twice in its job (`confirmedRetryChecks`, M11) is **not** a proof:
-  both runs shared one runner, and a fault of that runner (a port held by an orphan process, a
-  full disk) fails them both. M11 skips the re-run only because the bisection still runs each PR
-  on a new runner; elimination would skip exactly that run, so a red confirmed by M11 alone keeps
-  the PR's own run. Only `"confirmedRetryProof": true` (off by default, see [A confirmed retry as
-  proof](#a-confirmed-retry-as-proof-confirmedretryproof)) accepts that verdict as a proof,
-  with the same base and tip rules. A red that timed out, failed on infrastructure or only on
-  other checks is no proof either.
-- **Nothing else reached the tip.** The proof (`inFlight.bisect.redProof`) starts at the tip the
-  red set was composed on. Each green landing of PRs of that set, composed on the tip the proof
-  expects, moves it on; any other landing, a tip that moved for another reason, a newer red or a
-  culprit drops it.
-- **Every other PR of the set landed green on that chain.** The PR left alone on that tip then
-  rebuilds the red set exactly (or was the red set alone: a round prefix of one PR is its own run).
+  can prove a red on a batch candidate or on a round prefix. A rerun with the same inputs
+  yields the same verdict. A test that failed twice in its job
+  (`confirmedRetryChecks`, M11) can do so only with `"confirmedRetryProof": true` (off by default),
+  because the two runs shared one runner and can fail due to the same runner fault.
+  Timeouts, infrastructure failures and failures only on other checks leave the PR on the
+  ordinary path. See [A confirmed retry as proof](#a-confirmed-retry-as-proof-confirmedretryproof).
+- **Landing mode is `merge-ff`.** Config validation refuses elimination with any other landing
+  mode. Fast-forward landings keep the landed heads in the base ancestry. A `squash-api` landing
+  can change the merge base for the PR left alone, so composing in the same order can yield a
+  different tree.
+- **The tip matches the proof.** The proof (`inFlight.bisect.redProof`) starts at the tip the
+  red set was composed on. Each green landing of PRs from that set extends the proof if it was
+  composed on the expected tip. A landing outside the set breaks the chain, and a newer red or
+  a culprit replaces or clears the proof. A tip that moved outside the queue fails the tip check
+  once the move is observed.
+- **Every other PR of the set landed green on that chain, in the original composition order.**
+  The landed PRs, in landing order, followed by the PR left alone must match the red candidate's
+  PR list exactly. A red round prefix of one PR has already run on its own.
 
 The PR is then dequeued without a candidate: its `culprit-found` event and its comment name the
 red candidate, its deterministic checks and the green landings ("by elimination: b7 (#20885,
 #21696) red on …, deterministic (Module Boundaries); every other PR landed green on that chain:
-b10 (#20885); #21696 on … rebuilds that set, no run of its own"). Anything else (no proof, a
-proof whose chain broke, a PR of the set not landed) composes the PR alone as before.
+b10 (#20885); #21696 on … rebuilds that set, no run of its own"). Before removing the label in
+live mode, the queue makes one request that returns the base tip and the pull request's head,
+state and base ref together (`repository { ref { target { oid } } pullRequest { headRefOid state
+baseRefName } }` on `POST /graphql`). Shadow mode and a dry-run do not make that request. If the
+pull request's base ref changed, the queue keeps its label, drops the proof and advances the
+bisection past that PR in the same tick, as it does for a head move. The log names both bases.
+The PR stays out of selection, composition and publication on the old base for the rest of that tick.
+If the request fails or the tip is missing, the queue drops the proof, keeps the label and
+continues on the ordinary bisection path, and the log says the base tip could not be read.
+If the tip moved, the log names both SHAs, the proof is dropped and the same path runs.
+If the head moved, the queue keeps the label for the new head. A pull request that is not open is
+dequeued as it is for any other culprit. If the tip read that checks the chain, before that
+request, already sees another base, the proof is dropped there too, so the candidate composed
+next does not carry it.
 
-M6 left this run in on purpose: a prefix verdict was read as a hint. The proof checks for two ways
-it could blame an innocent PR: a flaky red or a faulty runner (the red must come from
-`deterministicChecks`) and a different tree (the tip must hold exactly the
-rest of the red set). The queue never lands anything else while a bisection runs (a stacked link
-or a hotfix waits for it), so a landing from outside the set is a merge by another path: the tip
-no longer matches and the proof is dropped.
+An HTTP 200 or 403 can carry a GraphQL rate-limit error. A rate-limited read takes the
+ordinary path without the proof and activates the client's shared rate-limit pause. New GraphQL
+and REST requests on that client wait until the later usable deadline from `Retry-After` or a
+future primary reset plus one second when `x-ratelimit-remaining` is `0`.
+The pause is one minute when the response gives no usable delay.
+A request whose wait exceeds the client's retry budget fails before it is sent.
+[GitHub GraphQL rate limits](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api#exceeding-the-rate-limit)
+
+What that one request leaves uncovered is the instant between the answer and the label removal.
+GitHub does not document a GraphQL query as a transaction over the ref and the pull request.
+With `voice: "owner"`, a label removal GitHub refuses for the owner is retried as the App
+without another read.
+
+The ordinary path also applies if the proof is absent, the tip chain broke, another PR is still
+unlanded, or the composition order differs. For an order mismatch, a changed tip or an unreadable
+tip on that read, the log records why the queue skipped elimination and says it will continue
+on the ordinary bisection path. That path attempts to compose the remaining PR under the usual
+checks. A head that moves before the fetch can leave the attempt without a candidate.
 
 ## Suspect-first order (`parallel.suspectFirst`)
 
 With `parallel.suspectFirst: true` (and `parallel.prefixes` above 1), a known-red range of 2 or 3
 PRs whose suspects (M14, the `suspects` of the newest `checks-red` event of the bisection that
 held the whole range) name exactly one PR of the range tests the other PRs first, as one
-candidate, and the suspect alone after them. When they are green they land, and the shipped
-configuration gives the suspect its own run. With `parallel.elimination: true`, a valid proof can
-dequeue the suspect in the same tick. Two PRs with the suspect second is the usual split.
-No suspect, two named suspects, or `dependsOn` keeps the batch order. A suspect is a hint.
-If the other PRs are red, the queue bisects that segment as usual.
-
-The reordered set composes the same PRs on the same tip in another order. When they merge cleanly
-in both orders (the composition excludes a PR that conflicts), the tree is the same one.
+candidate. If that candidate is green it lands. The shipped configuration gives the
+suspect its own run. With `parallel.elimination: true`, the queue may skip that run if the
+suspect was already last in the proof's order and the other conditions for elimination hold. Moving a suspect to the end can change the tree even when both
+orders merge cleanly. A suspect moved out of the proof's order takes the ordinary bisection path,
+which attempts to compose it alone on the new tip.
+With two PRs and the suspect second, the ordinary split already tests it last. With zero or more
+than one named suspect, or with `dependsOn` enabled, the queue keeps the batch order. A red
+candidate of the other PRs is bisected as any red segment.
 
 Measured on the fake GitHub (`tests/unit/merge-queue/tick-round-elimination.test.mjs`): the b127
 batch in its live order (#21610 on `Lint`, #21696 and #21700 on the boundary gate, #20885
-innocent before #21696) lands every innocent PR in 12 CI cycles and 17 runs with both options off,
-10 and 15 with only `elimination` on, 9 and 14 with both options on. An unstable red (the boundary
-gate left out of `deterministicChecks`) or a base that moved while #20885 was in flight runs #21696
-alone, as today.
+innocent before #21696) lands every innocent PR in 12 CI cycles and 17 runs with both options
+off, and in 10 cycles and 15 runs with `elimination` alone or both options enabled. With
+`suspectFirst`, #20885 runs before #21610, which is then tested alone. In the replay, #21696
+runs alone if the boundary gate is left out of `deterministicChecks` or the base move while
+#20885 was in flight breaks the proof.
 
 Rollback: `"elimination": false` and `"suspectFirst": false` on the default branch (no code
-rollback; a stored `redProof` is then ignored: only the option reads it). An engine
+rollback). A green landing can still update a stored `redProof`. With elimination off, the last
+PR gets its own run. An engine
 without the options refuses the unknown keys, so rolling the code back removes them from
 `config/merge-queue/config.json` in the same revert; it ignores a stored `redProof` and its round
 probes' `deterministic`.
+
+## Root hint (`parallel.rootHint`)
+
+The shipped value is `false`. Omitting the key also leaves the hint off. Both enabled values
+require `parallel.prefixes` above 1. With `"shadow"`, the queue records the hint and its
+outcome counters and uses the ordinary bisection order. With `true`, it tests the unnamed
+PRs together first, then the named PRs individually in batch order.
+
+At the first split of a red batch of two or more PRs, the queue matches the paths from already
+read annotations to the PR file lists from the batch re-read. Only annotations of check runs
+classified as deterministic failures can name a PR. The hint needs one to three named PRs.
+A withdrawal at the re-read, a hang, or `dependsOn` keeps the ordinary order. If the queue can
+decide immediately, it compares every annotation's full path. If the root red waits for a base
+check, either enabled mode saves the deterministic check names and up to 50 check/path pairs,
+with full paths. More than 50 pairs or any path longer than 1,024 characters leaves only an
+overflow marker. When the queue resumes with a PR-red verdict, that marker counts the root red
+in `reds` and leaves the ordinary order. Complete parked evidence is used for attribution on
+resume. Preflight refs use their own verdict path.
+
+If the unnamed segment is red, the queue bisects it with the existing prefix rounds or halves.
+After a withdrawal with `parallel.rootHint: true`, any unnamed PRs left to test are grouped.
+The remaining named PRs still follow in their own segments, in batch order. A candidate records a
+merge only when PRs from separate segments were joined. That candidate carries `mergedAfter` and the `merged leftover`
+wording, and `history --bisections` counts it as a merge. A named PR that passes its run can land. A
+culprit needs its own red run or the [elimination proof](#culprit-by-elimination-parallelelimination).
+That proof requires the green landings followed by the remaining PR to match the order of the red set.
+
+The b127 replay uses 17 candidates with the hint off or in shadow and 5 with it on. The b198
+replay uses 5 off or in shadow and 3 with it on. In b198, the root goes red, the other nine
+PRs run together, and #20739 runs alone because it was sixth in the root batch.
+
+The `root-hint` event records the root batch, the named PRs, the checks and up to ten matched
+paths. For example, shadow writes `shadow, order unchanged: #21696, #21700 named by Candidate Pre-flight (static)`.
+In flight shows the PRs named by the applied hint in the active bisection. The root's
+`bisect-split` detail can read
+`batch of 10 red: #21610, #21696, #21700 named; testing the other 7 first`.
+
+Metrics reports the deterministic root reds and how many had a hint. A culprit counts when
+its failing checks include a check that supplied the hint. A named PR landing in the bisection
+counts separately. Both counts come from the hint stored with the bisection. The queue uses its
+stored state to decide the metrics period. Changing between `true` and `"shadow"` resets the
+counters. Re-enabling the same mode starts a new period only if the queue saved state while the
+hint was off. An idle queue saves at the hourly heartbeat (60 minutes). An idle off interval
+without a save keeps the period and its counters. The next deterministic root red starts a new
+period after a reset, and outcomes from bisections started in earlier periods are excluded.
+Shadow uses the annotations the queue already reads to classify the failure and keeps the same
+queue actions as off. The dashboard updates its body to show or remove the Metrics line when
+the setting changes and to reflect changed counters.
+For example:
+
+```text
+Root hint (shadow) since 2026-12-10: 4 red · 3 hinted · 4 culprits named · 0 not named · 1 named landed
+```
+
+Set `"rootHint": false` in the `parallel` block on the default branch or omit the key. Turning
+it off does not itself write the state. An in-flight candidate can finish in the order already
+built. The queue leaves parked evidence and stored hints unread until the pending red is resolved
+or the bisection ends, respectively. `rootHintStats` is removed at the next state save for another
+reason, including the heartbeat. For a code rollback, follow
+[Cut-over and rollback](#cut-over-and-rollback) for the key and the event history.
 
 ## Stacked batches (`parallel.stacked`)
 
@@ -2758,8 +2877,9 @@ differ.
 | `parallel.prefixes`           | integer, 1 to 4                                                       | `1` (serial halves); shipped `3`                                           | How many cumulative prefixes of a known-red set one bisection round tests at the same time (see [Parallel bisection rounds](#parallel-bisection-rounds-parallelprefixes)). `1` is the serial bisection in halves.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `parallel.stacked`            | integer, 1 to 4                                                       | `1` (one candidate in flight); shipped `2`                                 | How many candidates may be in flight as one chain, each composed on the one below, in live merge-ff mode (see [Stacked batches](#stacked-batches-parallelstacked)). `1` is one candidate at a time.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `parallel.secondSignal`       | boolean                                                               | `false`; shipped `true`                                                    | With rounds (`parallel.prefixes` above 1): a decided round also reads its larger red prefixes, and a check one of them failed that the first red prefix passed marks the range between them as a second culprit's (see [Second culprit signal](#second-culprit-signal-parallelsecondsignal)). `false` reads only the first red prefix.                                                                                                                                                                                                                                                                                                                                        |
-| `parallel.elimination`        | boolean                                                               | `false`; shipped `false`                                                   | With `true`, a PR left alone in a deterministically red set whose other PRs all landed green since, each on the tip the one before left, can be dequeued without a run of its own (see [Culprit by elimination](#culprit-by-elimination-parallelelimination)). `false` runs it alone first.                                                                                                                                                                                                                                                                                                                                                                                   |
+| `parallel.elimination`        | boolean                                                               | `false`; shipped `false`                                                   | Requires `landing.mode: "merge-ff"`. The queue can skip the remaining PR's run when the proof's checks, landing order and tip match, with one read of the base tip and the pull request before the live label removal. See [Culprit by elimination](#culprit-by-elimination-parallelelimination).                                                                                                                                                                                                                                                                                                                                                                             |
 | `parallel.suspectFirst`       | boolean                                                               | `false`; shipped `true`                                                    | With rounds (`parallel.prefixes` above 1): a known-red range of 2 or 3 PRs with one PR named by the suspects tests the other PRs first, the suspect last (see [Suspect-first order](#suspect-first-order-parallelsuspectfirst)). `false` keeps the order of the batch.                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `parallel.rootHint`           | `false`, `shadow` or `true`                                           | `false`, also when omitted. Shipped `false`.                               | With `parallel.prefixes` above 1, shadow records attribution and true tests named PRs last. See [Root hint](#root-hint-parallelroothint).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `parallel.stackReadMinutes`   | integer, at least 1                                                   | none (no periodic full read); shipped `5`                                  | With `parallel.stacked` above 1 and `inFlightSnapshot` `batch`: a tick whose chain can take one more link reads every labeled PR once this many minutes have passed since the last full read, so a PR labeled during the flight is stacked without waiting for a promotion or a landing (see [A PR labeled during the flight](#a-pr-labeled-during-the-flight-parallelstackreadminutes)). A tick that met a rate limit stays lean. Left out: the chain grows only on the tick that opens the root batch or on a promotion.                                                                                                                                                    |
 | `preflight.enabled`           | `false`, `shadow` or `true`                                           | none (required with `preflight`); no `preflight` = off; shipped `false`    | The pre-admission (see [Preflight](#preflight-preflight)): one PR composed alone on the base tip and tested by the jobs of `preflight.checks` before it may enter a batch. `false` is off: no run, no request, no state field. `shadow` runs and records, and changes no eligibility. `true` holds a PR in no lane until its verdict and removes the queue label of a red one. `shadow` and `true` are refused while `dependsOn` is `true`: a preflight tests a PR alone, without the PRs it depends on.                                                                                                                                                                      |
 | `preflight.checks`            | distinct check names, at least one, each one of `deterministicChecks` | `Lint`, `Candidate Pre-flight (static)`; shipped the same                  | The jobs whose verdict a preflight reads. Only a deterministic failure of one of them is a red. The rule holds with `enabled: false` too: a config whose `deterministicChecks` loses one of these names is refused.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -2915,9 +3035,9 @@ The owner approves many PRs with one OK on a list pinned to their head SHAs
    of `prChecksRequired` green on the head, `mergeable` true (a mergeability GitHub has not
    computed yet is `mergeable-unknown`), not held, not parked, no open release-freeze for the
    base and no open `base-red` issue titled for it. The chain must also be clean: the head merges
-   onto the base tip, then onto the tip plus each labeled PR whose files cross its own, in number
-   order (`git merge-tree --write-tree`, then `git commit-tree`, in the checkout the command runs
-   in). Only the missing objects are fetched (`git fetch origin refs/heads/<base>
+   onto the base tip, then onto the tip plus each labeled PR whose files cross its own, oldest
+   first by creation date (`git merge-tree --write-tree`, then `git commit-tree`, in the checkout
+   the command runs in). Only the missing objects are fetched (`git fetch origin refs/heads/<base>
 refs/pull/<N>/head`, no destination, `--no-write-fetch-head`), and a head counts only when the
    very SHA GitHub reported is then present: no ref is written, and the refs an earlier version
    left under `refs/omni-queue-ready/` are removed. An exit 1 with a tree written is a conflict
@@ -2933,8 +3053,13 @@ refs/pull/<N>/head`, no destination, `--no-write-fetch-head`), and a head counts
    `review-older-head: review at <sha>, head is <sha>`: the reviewed head is the first of
    `fixed_head`, `head` and `head_sha` whose value is a commit sha (7 to 40 hex digits, so a
    branch name there is skipped), and an abbreviated sha is current while the PR's head starts
-   with it. A plan that records no such sha keeps the PR in the list, with `head not recorded`
-   on its line.
+   with it. If the chosen plan records no SHA and every SHA recorded by tied plans prefixes the PR's current head, an otherwise eligible PR appears with `head not recorded`.
+   When a PR has several plans, only the date of `analyzed_at` counts: the latest date decides,
+   the time is ignored, and a plan without a readable date is older than any dated plan. In a
+   tie, a real verdict other than `merge-ready` wins over `unanalyzed` or a missing verdict,
+   and `unanalyzed` or a missing verdict wins over `merge-ready`.
+   A tied plan makes the review older if it records a SHA that does not prefix the PR's current head.
+   A PR with a plan file that cannot be read is left out, with a warning naming the file.
    No plan, a plan without a `verdict` field and a plan marked `unanalyzed` are no review: those
    PRs are left out and counted on one line. Without `--external` the plans are not read.
 3. Held. A PR with a label of `blockLabels`, or with a line `#<N> <reason>` in the holds file
@@ -2985,30 +3110,258 @@ session`): a new alert lands as an open alert on the release and counts in the C
    not be read is not kept), and the workflow runs when a gate is ambiguous. It reads `/rate_limit` first and refuses to
    run with fewer than 2,000 requests left (core or GraphQL), checks again every 10 PRs it reads
    over REST, stops there when the quota fell (the list is marked `Incomplete`), and prints
-   `API spent: <n> REST requests, <n> GraphQL requests (<n> points)`. `approve` labels nothing
-   when it cannot read every page.
+   `API spent: <n> REST requests, <n> GraphQL requests (<n> points)`.
 6. After the owner's OK on the screen, the same session runs
-   `npm run queue -- approve --list <file.json>`, or `--only 1,3,5` for some items. For each
-   item, in order, it reads the PR again over REST and labels it only when the head is still the
-   listed SHA and every rule of step 1 still holds, with the PRs labeled earlier in the same run
-   counted in the chain. With `protectedSurfaceFromBase` it reads the landing diff again too (one
-   request per item, never from `cache.json`); without the option it judges the PR's own file
-   list, as `ready` does. It applies `protected-approved` first when the PR needs it now, then the
-   queue label: a PR whose judged files touch no protected path gets the queue label only, whatever
-   the list said. It refuses an item that needs `protected-approved` now when the list did not say
-   so (a landing diff it cannot read counts as needing it, and the refusal says so), or a PR
-   retargeted to another base. It reads the head again just before the first label and
-   after the last one: a head that moved gets the labels this run applied removed again (the
-   `approval` job binds the approval to the head of the label event). It stops at the first
-   problem and prints the PRs it labeled, the labels left on a PR when a label failed
-   (`left on #<N>: …`), and the ones it did not try. `--dry-run` prints what it would label. It refuses an item whose CodeQL is red now (as above),
+   `npm run queue -- approve --list <file.json>`, or `--only 1,3,5` for some items. Before the
+   per-item REST reads, GraphQL returns the base tip and the open PRs on that base that already
+   carry the queue label. Each PR contributes its number, head SHA and first 100 file paths to
+   the chain check, in creation order, oldest first. The read starts with pages of 100 PRs and
+   follows the cursor while another page is available. On a 502, a 504, a transport timeout or a
+   response without a readable page, it retries the same cursor up to twice. Each retry drops
+   the page size from 100 to 50 or from 50 to 25 and keeps the smaller size for later pages. At 25,
+   any remaining retry asks for 25 again. An HTTP 200 response with GraphQL `errors` fails on the
+   first attempt, even if the error reports a timeout. An incomplete initial labeled read exits with
+   status 1 before applying any labels. The read relies on the connection's `labels` filter.
+   The tick revalidates the members of a candidate before landing it.
+
+   On 2026-12-06, the full scan took about 5 minutes across 30 serial requests for 731 open PRs.
+   The filtered read returned the 5 labeled PRs in one request, taking 1.2 seconds and 2 GraphQL
+   points.
+
+   **Behavior changes since the full scan**
+
+   - A PR with overlapping files can enter the chain even if its queue label is beyond its first
+     20 labels.
+   - A failed page of only unlabeled PRs no longer blocks approval because `approve` skips that read.
+   - In both `ready` and `approve`, a labeled PR that touches the same files and whose head could
+     not be fetched causes `chain-error` for the item. If several such heads are unavailable, the
+     error names the lowest PR number.
+   - `approve` still checks the REST and GraphQL quotas at startup. A page that reports fewer than
+     2,000 GraphQL points remaining stops the read on quota if another page with a valid cursor is
+     needed. A single-page read can finish below that threshold and proceed to labeling.
+   - The initial read keeps the first base tip available across its pages. When its sole page
+     returns `ref: null`, an otherwise eligible item stops with
+     `chain-error: the base tip could not be fetched`. A longer scan could have obtained the tip
+     from a later page.
+   - Both commands keep the first occurrence of each PR number, in the order read. When
+     `pullRequests.nodes` is an array, a repeated integer takes precedence over unreadable page
+     metadata (`totalCount` and `pageInfo.hasNextPage`) and over field validation in the labeled
+     read. The transport rejects an HTTP 200 response with a non-empty `errors` array before the
+     paginator sees the nodes. After a page passes validation, `ready` maps its new nodes before
+     reporting a repetition. If that mapping throws, `ready` prints the error, exits with status 1
+     and writes no list. When the read stops for a repetition, `GraphQL page <N> repeated #<M>`
+     names the lowest repeated integer on that page, and the page is not retried. Fewer distinct
+     PRs than the first accepted page's `totalCount` also makes the read incomplete.
+     If another page is indicated and the next cursor is missing or has already been requested,
+     the read stops. `approve` also stops if that cursor is unreadable. `ready` writes an
+     incomplete list from the PRs it read, prints `stopped early` and exits with status 0.
+     With no PRs read, it prints `nothing read`, writes no list and exits with status 1.
+     `approve` reports the incomplete read and API usage, then exits with status 1 before labeling
+     the affected item.
+   - In the labeled read, a PR without a readable number, head SHA or array of file paths makes
+     the page unreadable. `approve` retries it as a missing page. If the response stays unreadable,
+     the reason is `GraphQL page <N> failed: the answer holds an unreadable pull request`.
+     An unreadable rate limit or base tip field also makes the labeled page retryable. If the
+     paginator receives data with an unreadable or missing GraphQL cost, the footer shows the
+     sum of the points that were reported.
+   - `approve` requires the list's `items` to be an array of valid items. A malformed array or
+     item yields a usage error and status 2. The list file is validated before any read of the
+     queue or of a pull request. Without `--repo` the client first asks `gh` for the repository.
+     An empty array prints `nothing to approve` and exits with status 0.
+   - Once `approve` starts processing the items, an error stops the batch with the item number,
+     a reason, the PRs already labeled, the items it did not attempt and the API usage. If a label
+     POST call throws, `approve` keeps the `labeling failed` reason and makes one PR read for
+     presence reporting. An attempted label is one whose POST call `approve` made, including the
+     call that threw. On this path, `approve` makes no head comparison and no removal call. After
+     successful POSTs, it uses the final confirmation for this report if the head matches the
+     list, or the read after the removal attempts otherwise.
+     It prints `left on #<N>: …` only for attempted labels it observes in a readable array with a
+     string `name` in every entry. An array entry with an empty string as its `name` passes the
+     readable-array check and is discarded when the client normalizes the label names.
+     If the read throws or the labels are unreadable, it reports all attempted labels under
+     `may be on #<N>: …`.
+     After successful POSTs, if the confirmation matches the listed head but has unreadable
+     labels, `approve` stops with `the labels of #<N> could not be read after labeling`. `applied` requires
+     the listed head and every requested label in the confirmation. Label names are compared
+     literally, as in the approval job.
+   - With the listed head intact and a readable label array, `label <name> is not on the pull
+request after labeling` means the read found the label absent. This covers a POST that had
+     no effect and a label removed between the POST and the read. Both stop the batch and leave
+     later items in `not attempted`.
+
+   For each item, in order, it reads the PR again over REST and checks the listed SHA and the
+   rules of step 1. PRs labeled earlier in the same run count in the chain. Eligibility before
+   the POST uses `labels` and `state` as normalized by the REST client, which treats an omitted
+   field as no labels or an open PR, respectively. With `protectedSurfaceFromBase` it reads the
+   landing diff for each assessment without using `cache.json`. With the option off it judges
+   the PR's own file list, as `ready` does.
+
+   `approve` labels an item only when that assessment, the first, passes. Its chain counts one
+   set of labeled PRs: those of the initial labeled read, in the order read, followed by each PR
+   this run labeled, in the order it labeled them and with the file list REST gave for it.
+
+   For an item that reaches the first assessment with the same inputs and the same ordered chain,
+   that assessment uses the algorithm of a run without rereads. With the same common inputs,
+   chain results and client outcomes, an item that reaches the same labeling path makes the same
+   label calls to the REST client in the same order as a run without rereads. The rereads and the
+   second assessment can stop the item before the pin. The pin read refuses an item whose base is
+   unreadable or differs from the list whether or not a reread came before it. The rereads add
+   GraphQL POST requests, and their timing can change label POST and DELETE retries.
+
+   Later reads can therefore see a check that has finished or a label someone has removed. For a
+   403 or 429 with `x-ratelimit-remaining: 0` and a valid absolute `x-ratelimit-reset`, the REST
+   client computes the wait from the clock unless a valid `Retry-After` takes precedence. With
+   retries available, it gives up if the computed wait exceeds 120 seconds. For the same response
+   and reset, a later arrival can shorten the wait enough to retry a label POST or DELETE.
+   Different responses or clock changes can lead to different retry decisions. If a label POST
+   succeeds on retry, every label POST call returns successfully, and the next read fails to
+   confirm the listed head, `approve` makes one removal call per attempted label. That can remove a
+   `protected-approved` already present at the pin read that `approve` would have left in place if
+   the POST had thrown. In live mode, the removal event can record a withdrawal on its own head SHA
+   if the label is still absent.
+
+   Entries of the initial read and of the labels this run confirmed stay recorded even if their
+   PRs leave the queue, and nothing changes the head, the file paths or the place of a recorded
+   entry. A newcomer of an earlier reread (R4 below) stays recorded for the second assessment in
+   the same way. The chain probe considers the recorded entries whose file paths overlap the
+   paths REST gives for the item, and it skips a step that conflicts with the chain already
+   built.
+
+   After an item passes assessment and before the pin read, `approve` reads the labeled set
+   again with the same pagination, retries and quota floor. It applies these rules in order:
+
+   - **R1.** If the reread is incomplete, it stops at the item with status 1 and
+     `could not read every labeled open PR of <base> again before labeling #<N> (<stop reason>)`.
+   - **R2.** If the reread lists the item itself, it stops with status 1 and
+     `already-labeled: label <queue label> is applied`.
+   - **R3.** If the reread lists a known PR at another head, it stops with status 1 and
+     `#<M> changed head while #<N> was checked: run approve again`. A known PR is one of the
+     initial read, one this run labeled, or a newcomer an earlier reread listed.
+   - **R4.** A labeled PR absent from the initial read, from the earlier rereads and from the
+     labels this run confirmed is a newcomer. `approve` keeps the newcomers in the order it first
+     saw them, each with the head and the file paths of the reread that first listed it, which
+     carries at most 100 paths per PR.
+   - **R5.** A known PR that the reread leaves out keeps counting. A reread does not trigger a
+     separate REST lookup to verify that a known PR was omitted.
+   - **R6.** Other file paths for a known PR at the same head change nothing. A known entry is
+     never updated.
+
+   Once a newcomer has been seen, by this reread or for an earlier item, an item gets a second
+   assessment only after it passes its first assessment and its first reread: `approve` repeats
+   the item's full assessment over the first set followed by the newcomers. A refusal there
+   stops the batch, and so does a disagreement on protection (next paragraph). The second reread
+   comes only after the second assessment passes and agrees with the first on protection. It
+   applies R1, R2, R3, R5 and R6. A PR that this second reread lists for the first time stops it
+   with status 1 and
+   `the labeled pull requests of <base> changed twice while #<N> was checked: run approve again`.
+   If this run later labels a newcomer, the entry REST gave for it joins the first set and its
+   original entry stays among the newcomers, so the second chain holds both. The first
+   assessment of the next item counts the first set alone, without the newcomers.
+
+   The first assessment decides the labels sent: `protected-approved` first when it judges the
+   item protected, then the queue label. If either assessment judges the item protected and the
+   list does not, the item stops. If the two assessments disagree on protection, the item stops
+   with status 1 and
+   `#<N> needs protected-approved in one assessment and not in the other: run approve again`.
+
+   These stops precede any label POST for the affected item. Outside `--dry-run`, the first
+   reread starts after the first assessment passes its refusal checks. Once a newcomer has been
+   seen, an item that also passes its first reread gets a second chain preparation and
+   assessment. That can incur more Git fetches, chain probes and REST reads, including another
+   landing-diff read when enabled. A second reread follows only if the second assessment passes
+   and agrees on protection. Each reread can use multiple GraphQL pages, retries and points. The
+   REST quota floor is checked at entry. The dry run uses the initial labeled read only and makes
+   no second assessment.
+
+   A PR gets only the queue label when the first assessment finds its judged file list complete
+   and free of protected paths, whatever the list said. An incomplete judged file list is treated
+   as protected. `approve` refuses an item that needs `protected-approved` now when the list did
+   not say so (a landing diff it cannot read counts as needing it, and the refusal says so), or a
+   PR retargeted to another base. Immediately before labeling, `approve` checks that the head and
+   base are readable and match the list.
+
+   After a label POST call throws, `approve` makes no removal call. It reports attempted labels
+   it observes under `left on`, or all attempted labels under `may be on` if the read fails or
+   its label array is unreadable. If a readable array shows none of the attempted labels, neither
+   line prints. A stale array can hide a present label.
+
+   The cleanup path starts only after every label POST call succeeds and the read after them
+   fails to confirm the listed head: a different or unreadable head, or a failed read. If that
+   read shows the exact SHA from the list, `approve` makes no removal call. On the cleanup path,
+   `approve` makes one client removal call per attempted label, in reverse order. A call
+   tolerates failure and can send more than one HTTP DELETE. The pin read cannot tell whether a
+   POST recreated a label removed in the meantime. The `approval` job binds approval to the head
+   of the label event, so keeping that label could leave an approval for an unconfirmed head. A
+   different readable head yields
+   `head moved to <sha> while labeling (listed <sha>)` with both SHAs shortened.
+   `removal attempted on #<N>: …` lists the labels in the order of the removal calls.
+   `on #<N> before the POSTs: …` lists, in the same order, labels observed at the pin read that
+   were included in cleanup. It prints only when the pin read had a readable label array that
+   showed any of them.
+   There is one pass of removal calls and one read after it. The final read reports what GitHub
+   returned and can be stale or unreadable: it is not proof of removal. `approve` reports the
+   attempted labels that read shows under `left on`, or all of them under `may be on` when the
+   read fails or its label array is unreadable, and exits with status 1. When it shows none of
+   the attempted labels, neither presence line prints. A label mentioned under `may be on` may
+   already be gone.
+   Before removing a label by hand, check the PR timeline and current head. Remove it only if you
+   can establish that its current application came from this run on an unconfirmed head.
+   Preserve an authorized later application. If the origin is unclear, verify it before removing
+   anything. The same check applies to a label reported under `left on` or `may be on` after a
+   POST that throws.
+   Reapplying a removed label follows the same rule as applying it the first time: the owner's
+   approval for that PR at its current head. The operator does not put a removed
+   `protected-approved` back on their own. It returns only when the owner's approval of that label
+   covers the current head. A different head needs a new approval.
+   `--dry-run` prints what it would label. It refuses an item whose CodeQL is red now (as above),
    unless `--allow-codeql-red` is given: that is the owner's decision, per run.
+
 7. Agent surfaces stay out of the block: without `--only` they are skipped, and naming one with
    `--only` needs `--include-agent-surface`, after the owner's explicit OK for that PR.
 
-The labels go out with the caller's `gh` token, so the `approval` job records the approval for
-that login, as for a label applied by hand. A push after the list changes the head: `approve`
-then refuses that item, and a new `ready` lists the new head.
+The POSTs use the caller's `gh` token. If a POST adds a label and the approval job handles its
+event, the job can record `success` on the event SHA when the actor is an approver and the label
+is still present when checked. The pin read refuses a head different from the listed
+SHA before sending any labels. The REST assessment and the pin read both require the base from the
+list. After every label POST call succeeds, the confirmation checks the listed head SHA.
+
+The labeled-set rereads and the second assessments all run before the pin read. A PR labeled
+or a push made after the last labeled-set response and before the POST falls outside that
+reread. The pin read is the last read before the first POST on every path, so rereads and second
+assessments add no step between the two. They delay the POST, and a later arrival of the same
+rate-limited response can make the client retry a call it would otherwise give up on, as
+described above.
+If the head changes after the pin and a POST adds the label, the label event can be created for
+the new head. The approval job can record `success` for that event when the actor is an approver
+and the label is still present when the job checks.
+Cleanup starts after the label POST calls and the confirmation read. If a label POST generated
+a label event, the job may already have recorded approval on the event's head SHA when cleanup
+starts. A DELETE can fail, and cleanup can remove a label another approver applied after the pin
+read.
+An item already confirmed earlier in the run can subsequently move with its label still
+attached. The approval status remains tied to the event SHA.
+A PR that leaves the queue during the run (its label removed, or the PR closed, merged or
+retargeted) keeps counting in the chains until the next run. An item that conflicts only with
+that PR is refused. If that PR is still out of the queue, the next run reads the queue without
+it. A newcomer carries at most the
+100 file paths of the labeled read, so the second assessment does not see a crossing on a later
+path, and it counts after every entry of the first assessment's set, not at its place in the
+live queue.
+A labeled read that lags and still lists the item stops the batch with `already-labeled` even if
+the label is already gone: run `approve` again.
+
+Apart from the time of the later requests, described above, the rereads do not change these
+limits of `approve`:
+
+- The base tip is fixed at the start of the run, for every assessment.
+- The chain probe follows the order of the recorded entries, not the queue's effective order.
+  The initial read lists PRs by creation time, while the live queue can start a lane PR first,
+  can prefer PRs with green PR checks and otherwise orders by approval time.
+- A label POST carries no head SHA condition.
+- After a POST that throws, an attempted label can stay on a head that moved.
+- A readable but stale or empty label array can hide a label that is on.
+- A head that goes from one SHA to another and back between two reads is not seen.
+- A retarget after the pin read that keeps the same head is not seen.
 
 ## Shadow mode and live mode
 
@@ -4548,6 +4901,12 @@ the pre-admission off the first tick deletes `preflight`; with it on, it drops t
 closed PRs and changed heads and reads the others like any stored entry (the wait of a `testing`
 one is bounded by `preflight.maxPendingMinutes`).
 
+Set `"rootHint": false` to turn off the [root hint](#root-hint-parallelroothint) with the current
+engine. For a code rollback, remove `parallel.rootHint` from the config in the same revert.
+Wait for `root-hint` events to leave each base's 200-event history or remove them as described
+below before starting the older engine. It carries the optional hint, parked evidence and counters
+along unread.
+
 The state needs work only where the older code refuses it or would lose a blessing. Its
 `validateState` refuses a state document whose history holds an event type it does not know
 (`EVENT_TYPES` in `scripts/merge-queue/contracts.mjs`): its ticks, and `npm run queue -- status`,
@@ -4699,6 +5058,9 @@ the state, and what the code before them does with each:
 | stored withdrawals as work                                             | does not visit a base whose only work is a stored withdrawal, nor does its watchdog judge it      | nothing more than step 1, which empties both lists                                                                                                                                                                                                     | nothing                                                                                                                                                                       |
 | `preflight-red` and `preflight-infra` events                           | refuses the document                                                                              | remove them                                                                                                                                                                                                                                            | nothing                                                                                                                                                                       |
 | `preflight`, `preflightStats`                                          | carries them along unread; its ref cleanup deletes the preflight refs                             | nothing                                                                                                                                                                                                                                                | nothing: the first tick prunes or deletes the entries; remove `preflightStats` to count from zero                                                                             |
+| `root-hint` events                                                     | refuses the document                                                                              | wait until they leave the history window or remove them                                                                                                                                                                                                | nothing                                                                                                                                                                       |
+| `inFlight.bisect.rootHint`, `rootHintStats`                            | carries them along unread                                                                         | nothing                                                                                                                                                                                                                                                | nothing                                                                                                                                                                       |
+| `inFlight.pendingRed.rootHintEvidence`                                 | carries it along unread                                                                           | nothing                                                                                                                                                                                                                                                | nothing                                                                                                                                                                       |
 
 `pr-checks-not-green` is never stored, so it needs nothing; nor are `preflight-pending` and
 `preflight-red` (the reasons: the `preflight-red` event is the row above).

@@ -24,7 +24,7 @@ every type, with each type's own editor and comments inside. `/open-artifacts sl
 | [`../skills/open-artifacts/`](../skills/open-artifacts/SKILL.md) | any other agent that reads skills (`npx skills add openartifactsai/open-artifacts-skills -g`) | the command line | in the result of any call, or by `wait` |
 
 Whatever the app, comments also come back in the `messages` of any Open Artifacts tool result, and an agent can
-wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters.
+wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters; for an Ask-pane request (`Request: ask_…`), `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}` (or the turn's final response, in apps with a `Stop` hook) sends the agent's reply back to the Ask pane.
 
 Comments go to the session that owns the artifact. One the person made on the home page or opened from a folder has
 no owner session: what is sent from it waits, and goes once to the session that becomes its owner, by `adopt`, by
@@ -99,14 +99,15 @@ it does when it has no browser of its own. When the person has turned on "Open a
 Artifact Desktop (off by default), that browser step goes to the app instead (`opened_in: "desktop"`). Where the
 daemon cannot open a browser (no screen, as on a Remote Orca Server) and Orca's command line is there, the page becomes
 a tab in the Orca workspace that holds the agent's folder, on the Orca desktop paired with it (`opened_in: "orca"`).
-`OPEN_ARTIFACTS_BROWSER=orca` asks for that even with a screen, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic
+So does a page of an agent in a terminal of an Orca server that has a screen (`orca status` says which Orca it is).
+`OPEN_ARTIFACTS_BROWSER=orca` asks for that for every agent, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic
 opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
 
 Comments for an idle agent in an Orca terminal where no Orca plugin runs (a Remote Orca Server) start its turn the same
 way the Orca plugin does: the daemon types one fixed line into the agent's terminal once Orca says it is done (`orca
 worktree ps`, then `orca terminal send`), instead of the profile's nudge. The agent's hooks name its terminal
-(`ORCA_PANE_KEY`); Claude Code is left to its monitor. `orca.wakeIdleAgents` (`auto`: only on a computer without a
-screen; `on`; `off`) and `orca.wakeLine` are the person's settings ([Settings](../docs/settings.md#your-file)).
+(`ORCA_PANE_KEY`); Claude Code is left to its monitor. `orca.wakeIdleAgents` (`auto`: where Orca is a server or the
+computer has no screen; `on`; `off`) and `orca.wakeLine` are the person's settings ([Settings](../docs/settings.md#your-file)).
 
 On a Gemini model (Antigravity), design work pairs well with Google's `gemini-frontend-design` skill. No plugin
 here ships it: [the Antigravity guide](antigravity/README.md#recommended-with-gemini-models-gemini-frontend-design)

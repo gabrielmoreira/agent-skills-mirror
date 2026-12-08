@@ -20,6 +20,8 @@ An enabled job reports a startup error if it cannot use kernel BTF. The shipped
 | `mem.cachestat_misses` | `miss` | `misses/s` |
 | `filesystem.dc_hit_ratio` | `ratio` | `%` |
 | `filesystem.dc_reference` | `reference`, `slow`, `miss` | `files` |
+| `ebpf.dcstat_pid_ring_drops` (when the PID ring is active) | `dropped` | `events/s` |
+| `ebpf.scope_capture_failures` (process and SHM with `collect_pids: true`) | `activity`, `app_identity`, per job | `events/s` |
 | `filesystem.file_descriptor` | `open`, `close` | `calls/s` |
 | `filesystem.file_error` (when `report_errors: true`) | `open`, `close` | `calls/s` |
 | `filesystem.read_latency`, `filesystem.write_latency`, `filesystem.open_latency` | Inclusive latency bounds in microseconds, one heatmap per filesystem type | `calls/s` |
@@ -43,10 +45,7 @@ An enabled job reports a startup error if it cannot use kernel BTF. The shipped
 | `cgroup.swap_read`, `cgroup.swap_write` | `read` and `write` respectively, per cgroup | `calls/s` |
 | `systemd.service.swap_read`, `systemd.service.swap_write` | `calls`, per service | `calls/s` |
 | `app.ebpf_task_error`, `cgroup.task_error`, `systemd.service.task_error` (when `report_errors: true`) | `calls`, per workload | `calls/s` |
-| `mem.file_sync` | `fsync`, `fdatasync` | `calls/s` |
-| `mem.memory_map` | `msync` | `calls/s` |
-| `mem.sync` | `sync`, `syncfs` | `calls/s` |
-| `mem.file_segment` | `sync_file_range` | `calls/s` |
+| `system.sync_calls` | `calls`, per `syscall` | `calls/s` |
 | `system.softirq_time` | `HI`, `TIMER`, `NET_TX`, `NET_RX`, `BLOCK`, `IRQ_POLL`, `TASKLET`, `SCHED`, `HRTIMER`, `RCU` | `milliseconds/s` |
 | `system.hardirq_time` | `time`, one chart per IRQ source | `milliseconds/s` |
 
@@ -227,11 +226,48 @@ dimensions in the grouped charts above.
 Set `collect_pids: true` to publish the same measurements for verified apps,
 unified v2 cgroups and services. A blocked read appears when it returns. If the
 worker moved to another cgroup while waiting, that cgroup receives the call
-and its bytes. Host counters include every observed completion. Scoped counts
-can fall short if the event ring fills or classification is unavailable. A VFS
-completion also uses one of the 131,072 pending observations available for app
-classification. Exceeding that limit discards the incomplete app scan. The
-host and cgroup counters continue collecting.
+and its bytes. Host counters include every observed completion.
+
+With scopes enabled, the prototype accumulates calls, errors and returned
+bytes in two kernel maps. One holds up to 4,096 cgroup IDs. The other holds
+up to 16,384 process images, identified by PID, original leader birth time and
+exec generation. The ring carries identity observations from the classifier's
+proc reads. Each observation includes a counter snapshot, so a change of app
+can close the previous app's interval. A previously classified process that
+exits between polls can contribute its final counters if the reader can verify
+the end of its activity. App accounting starts at the opening verified proc
+read for each process image. Earlier I/O can still appear in host and cgroup
+totals.
+
+The VFS reader queues up to four complete app classifications and applies
+them in order. If a fifth arrives before the reader takes the queue, the
+oldest pending scan is evicted. A gap can hide an ownership change. The
+reader logs how many scans it missed and resumes app accounting at the
+opening observation of the first retained complete scan. Earlier I/O can
+still appear in the cgroup and host totals.
+
+The collector releases a process image's counter slot after exec replaces
+the image or the kernel frees the thread group's last signal reference.
+A thread that continues after its leader exits can still contribute I/O.
+When the running kernel's BTF supports the cgroup lifetime callback, the
+collector waits until Linux frees the deleted cgroup after an RCU grace period.
+This lets a concurrent migration finish accounting. Without that callback,
+cgroup counts remain available and their counter slots stay occupied until
+the collector detaches.
+
+The reader settles the final counters before reusing a slot. An enrolled
+app reader waits for a complete classification scan covering the end of the
+image. Kernel references, a delayed scan or more simultaneous writers than
+slots can delay admission. Established keys keep accumulating while a map is
+full. A live process whose first counter insertion failed keeps its lifetime
+slot so it can retry on later I/O. If all 16,384 lifetime slots are occupied,
+a new process image can be refused even when the counter map has room.
+
+The collector logs failed insertions and skipped lifetime probe invocations.
+On preemptible kernels, a skipped release can leave an image slot occupied
+until reuse of its signal address supplies another lifetime observation or
+the collector detaches. The kernel reports how many callbacks it skipped
+without identifying the affected images. [Debian churn measurements](validation-findings.md#reclaiming-final-vfs-counters)
 
 ## System V shared-memory calls
 
@@ -249,7 +285,8 @@ service attaches it, their `get` and `at` counts go to their respective charts.
 Application attribution requires a verified apps.plugin assignment. Cgroup and
 service attribution uses the task's unified v2 cgroup at entry. Host totals
 include unclassified calls. Scoped rates can undercount when the ring fills
-or classification is unavailable.
+or classification is unavailable. The [scope capture failures chart](#scope-capture-failures)
+reports failed SHM activity and app identity captures.
 
 Scoped collection needs BPF ring buffers and the kernel helper
 `bpf_get_current_task_btf`. If either is unavailable, use host-only collection.
@@ -341,13 +378,15 @@ mode-0700 `ebpf-process` subdirectory. One development plugin instance owns
 that directory and recovers its sockets after an unclean stop. Its scoped jobs
 share the sockets. Command lines stay in apps.plugin.
 
-If a burst fills the event ring, scoped rates can undercount. The kernel counts
-lost records. The job logs the loss, keeps verified events and discards incomplete
+If a burst fills the event ring, scoped rates can undercount. The job reports
+kernel losses on the [scope capture failures chart](#scope-capture-failures).
+It logs the loss, keeps verified events and discards incomplete
 app assignments before accepting another scan. When apps.plugin disconnects, the job can finish
 the last scan it witnessed. Events after that scan need a new verified assignment
 to contribute to app totals. The job also logs skipped classifier updates. If a
 cgroup appears and disappears entirely within skipped updates, its events can be
 absent from scoped rates. Host counters continue to advance in the kernel.
+
 The job keeps a verified exit assignment across the loss of other event types.
 If a release itself was lost, outstanding exit assignments can become uncertain.
 A subsequent release can still count toward its kernel cgroup in that case.
@@ -360,6 +399,28 @@ the app limit can have no app rates even when host collection is healthy.
 Use `scope_target` to query a named service across cgroup recreations. Its
 `cgroup_id` label distinguishes directory lifetimes within a boot.
 
+### Scope capture failures
+
+With `collect_pids: true`, each of the `process` and `shm` jobs publishes
+`ebpf.scope_capture_failures`. It reports two rates.
+
+- `activity` counts failures to capture scoped lifecycle events or SHM calls.
+  For `process`, it includes failed identity or cgroup reads, failures to save
+  the exit identity for a later release, and failed ring writes, including
+  deferred releases. Several failures can occur on one event, and a partial
+  event can still reach the ring. For `shm`, this dimension counts failed
+  writes of syscall events to the ring.
+- `app_identity` counts failures to capture the observations used to verify
+  apps.plugin classifications. One such failure can affect attribution for
+  multiple events. The counter can stay at zero if the optional witness hook
+  is inactive or if children exit between classification scans.
+
+Both dimensions are cumulative kernel counters since probe attachment. The
+chart shows their rates in events/s. For the totals, query the Agent's
+Prometheus export with `source=as-collected`. Each job reads its counters
+independently of ring progress. If CPU throttling delays collection, the next
+successful sample includes losses accumulated during the gap.
+
 ## Mount and synchronization calls
 
 The `mount` job counts calls to the native `mount` and `umount2` syscalls and
@@ -369,20 +430,15 @@ If either hook is unavailable, the mount job reports a startup error. The charts
 use the dimension names `mount` and `umount`.
 The newer mount API, including `fsopen` and `move_mount`, uses different syscalls.
 
-The `sync` job counts entries to `sync`, `syncfs`, `msync`, `fsync`, `fdatasync`
-and `sync_file_range`. To collect a subset, set the job's `syscalls` list, for example
-`syscalls: [sync, fsync]`. Each available selection has its own dimension, so the
-stock `sync_freq` alarm can use `mem.sync` even with `syncfs` disabled. An absent
-selected kernel target is omitted and logged. Startup requires at least one selected
-sync target. Both jobs attach to the native syscall wrappers on Linux amd64 and arm64.
+Enabling the `sync` job counts calls to all six native synchronization syscalls on
+Linux amd64 and arm64: `sync`, `syncfs`, `msync`, `fsync`, `fdatasync` and
+`sync_file_range`. Each supported syscall has one `system.sync_calls` chart,
+identified by the `syscall` label. Its `calls` dimension measures entries per second.
+A missing syscall is logged and has no chart. If none can attach, the job reports a
+startup error. The job runs independently of the mount probes.
 
-The sync job uses entry hooks and runs independently of mount fexit support. When
-a live configuration update removes a syscall, its samples stop immediately. If
-another selection keeps the same chart active, the Agent can still list the removed
-dimension with empty values. Enabling the syscall again resumes sampling on that chart.
-
-`sync_freq` evaluates each chart with the `mem.sync` context. For a comparison run
-with both producers enabled, the Agent creates an alert for each producer's chart.
+The developer installation includes the `system_sync_frequency` alert. It warns
+when the `syscall=sync` instance records more than six calls in a minute.
 
 ## Interrupt handler time
 
@@ -479,7 +535,7 @@ On Linux amd64 and arm64, the `dns` job supplies the installed network viewer’
 network namespace. The table shows the domain, query type, transport, IP family,
 server address, latency and result. An idle job publishes an empty table.
 
-The job reads packets continuously. Its only setting, `update_every`, controls how
+The job reads packets continuously. Its `update_every` setting controls how
 often it publishes the most recent 20 seconds of completed queries. The default is
 10 seconds and the supported range is 1–20 seconds. If more than 20 seconds
 pass between publications, a query can expire before it appears. At the maximum
@@ -491,11 +547,30 @@ slots are occupied. An unanswered tracked query times out after five seconds.
 Each snapshot holds up to 1,000 completed queries. Latency uses the time the job
 reads each packet, so receive queue delays can affect it.
 
-The job tracks standard, single-question Internet-class DNS queries. It handles
-complete length-prefixed TCP messages beginning at a packet boundary, including
-multiple messages in one packet. Messages split across
-packets and messages following a split frame can be missed. IP fragments and
-IPv6 extension header chains are outside the current capture scope.
+The job tracks standard, single-question Internet-class DNS queries. On TCP it
+reassembles length-prefixed messages in each direction, including multiple messages
+in one segment and messages split across segments. It records a query or reply
+when the complete message is available. When the job observes a reconnect, a
+repeated DNS ID and question are timed from the new request. An unanswered
+request on the previous connection keeps its original five-second deadline.
+A TCP reset clears the current connection when its sequence information matches
+that connection. If capture gives too little information to identify the reset,
+the job retains the pending questions until a reply or their normal timeout.
+If capture starts midstream, decoding assumes the first observed payload begins
+at a DNS message boundary.
+
+The collector tracks up to 1,024 TCP directions and shares 2 MiB of payload
+storage across partial messages and out-of-order data. Each direction can queue
+up to 64 ranges within one maximum-sized DNS frame. Segments with overlapping
+bytes share a range and the collector stores the shared bytes once.
+After five seconds without forward progress, the collector drops the state and
+treats the next payload as a new framing boundary. Closed directions give up their
+slots first. When all directions are active, the reader can still decode complete
+DNS messages that fit in a packet. It remembers the handshake for up to 512 such
+connections for five seconds after their last matched reply. A capture gap or
+exhausted buffer can cause a query to be missed or
+a reply to appear as a timeout. IP fragments and IPv6 extension header chains
+remain outside the capture scope.
 
 Run one DNS producer per shared `/dev/shm` mount. On a clean development VM,
 leave `dns = no` under `[ebpf programs]` in the shipped `ebpf.d.conf`. If stock
@@ -508,6 +583,8 @@ or private `/dev/shm` mount.
 If the Agent kills the plugin, Linux closes its packet socket and releases its
 filter. The last shared snapshot can remain visible for twice the job interval
 plus five seconds. A new native writer can reclaim a verified dead generation.
+If the shared memory is locked at startup, the job tries again automatically.
+The default `autodetection_retry` interval is five seconds for retryable startup failures.
 
 ## Arena drop charts
 
@@ -523,13 +600,12 @@ plugin uses maps and ring buffers, so these optional contexts are absent.
 | fd | `ebpf.filedescriptor_arena_drops` |
 | socket | `ebpf.socket_arena_drops` |
 
-Before production, compare arena and native PID collection on the same hooks
-under a representative workload. Set acceptable limits for PID event loss and
-collector CPU usage first. Check per-process counts against an independent
-reference during bursts and sustained activity. Measure idle collector CPU
-usage and CPU time per million reference events under load, including the CPU
-cost of the probes on the workload. Use those results and the need for loss
-reporting to decide whether to support arena for each job.
+The development plugin keeps continuously drained rings for fd and dcstat on
+kernels with ring-buffer support and keeps the native process maps for cachestat
+and socket on amd64 and arm64. The [validation findings](validation-findings.md) record the
+workloads, delivery and CPU measurements, and the reasons for skipping the
+optional arena backends. They also cover writer recovery, DNS framing and
+earlier kernel checks.
 
 ## Install and enable on a development Agent
 
@@ -620,13 +696,19 @@ and systemd services. Switching it off retires those charts when the readers see
 the new mode. Call charts continue collecting. Re-enabling error reporting
 resumes the same charts with their retained history.
 
-For dcstat and fd, a full ring can silently drop events from any process. Both jobs
-also skip new processes once they are tracking 32,768. Their hash-map
+For dcstat and fd, a failed ring reservation drops one PID event. The dcstat
+job counts these failures on each CPU and publishes their sum as the
+`dropped` dimension of `ebpf.dcstat_pid_ring_drops`. The chart shows events
+per second across all processes. A slow lookup that misses counts as one
+event. The counter starts at zero each time the probes attach.
+
+Both jobs also skip new processes once they are tracking 32,768. Their hash-map
 fallback keeps counting processes already in the map. Missing PID activity
 can lower scoped counts and skew page-cache or directory-cache hit ratios
 in either direction. Host activity continues during PID event loss.
-On a development VM you can [measure dcstat PID ring loss](dcstat-ring-loss.md)
-before and after a controlled workload.
+To check the dcstat counter independently, compare the kernel’s attempted and
+accepted reservations at drained boundaries around a controlled workload.
+[Diagnostic procedure](dcstat-ring-loss.md)
 
 The first successful PID sample creates the shared v6 segment. It holds up to
 32,768 distinct processes across all four jobs. If a combined snapshot exceeds
@@ -655,18 +737,35 @@ readers look up rows by numeric PID. A job checks each process in procfs before
 publishing. If cachestat cannot verify a process, it omits that row and keeps
 reporting verified processes. On amd64 and arm64, the next
 sample for the same verified process includes activity since its last
-successful publication. Apps and cgroups derive the
-cache hit ratio from the cumulative counters of current members, so the ratio
-can be inaccurate when a row disappears or reappears.
+successful publication. Apps and cgroups calculate the page-cache hit ratio
+from the hits and misses they count in that interval. An established chart
+reports 100% when it counts no accesses. If a process exits before a reader
+sees its row, that process's hits and misses can be missing from the app or
+cgroup counts and the corresponding ratio. Host charts count activity independently.
+
+For page-cache counts, the first monitored cgroup that sees a PID interval
+gets all of its hits, misses and dirties. Moving that PID after collection
+does not transfer or repeat the interval. The next interval goes to the
+cgroup where the reader first sees it. The timestamp and the previous and
+current per-PID counters identify the interval, even with a writer that
+keeps the timestamp fixed.
 
 If the PID is reused after the identity check, a reader can attribute the
 old row to the replacement. Jobs verify identities at their own intervals. When
 one observes an exit, another job's last sample can still be visible until its
 next scan or expiry. The per-thread cachestat backend can lose activity from workers
 that exit between scans. Dcstat and fd attribute worker activity to the process while its
-verified identity remains live. The current cgroups reader can also count a
-published delta again if the process leaves its cgroup and returns before the
-next publication.
+verified identity remains live.
+
+For dcstat, the first monitored cgroup that sees a PID interval gets its
+references, slow lookups and misses. The reader remembers the interval's
+timestamp per PID across moves. The destination can count the next interval
+it sees for that PID.
+
+For fd, cgroups and services spread a PID's calls and errors over its collection
+interval. If the PID moves while that rate is still being reported, the
+destination gets the remaining polls. If two membership lists include the PID
+on the same poll, the first group the reader visits gets that poll's rate.
 
 If the writer is killed before cleanup, readers stop using its last snapshot
 when it expires. A restarted writer can replace a complete generation owned

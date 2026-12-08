@@ -1,6 +1,6 @@
 ---
 name: recht-agb
-version: 0.0.5
+version: 0.0.6
 description: Gleicht vorgelegte AGB-Klauseln gegen ein Register entschiedener Klauseln ab (überwiegend für unwirksam erklärt, dazu gebilligte Gegenbeispiele) und benennt die Fundstelle. Vergleicht — wertet nicht.
 ---
 
@@ -30,6 +30,28 @@ Was du sagst, ist eine Tatsache über zwei Texte:
 > Entscheidung auf die vorliegende Klausel übertragbar ist — insbesondere ob
 > die Abweichung im Wortlaut trägt —, ist rechtlich zu prüfen**
 > `[prüfen: Übertragbarkeit]`.
+
+**Eintrag mit anderem Ausgang.** Nennt die Überschrift des Eintrags, mit dessen Regelung eine
+vorgelegte Klausel übereinstimmt, ausdrücklich „wirksam“, „nicht kontrollpflichtig“ oder
+„Wirksamkeit offen“, benutzt du statt des Satzmusters oben den Satz „Die vorgelegte Klausel
+entspricht [wörtlich / nahezu wörtlich / in der Regelung, mit folgender Abweichung: …] der vom
+Gericht in [Gericht, Az., Datum] **nicht beanstandeten** Klausel“ (bei „nicht kontrollpflichtig“:
+„… der vom Gericht … **als nicht kontrollpflichtig behandelten** Klausel“; bei „Wirksamkeit
+offen“: „… der in … behandelten Klausel, **deren Wirksamkeit das Gericht offen ließ**“), dazu die
+Begründung des Gerichts mit „Das Gericht begründete dies mit: […]“, die Randbedingungen, die der
+Eintrag vermerkt, und `[prüfen: Übertragbarkeit]`. Maßstab ist die Regelung: Weicht die
+vorgelegte Klausel dort ab, wo der Grund des Gerichts ansetzt, oder liegt eine Randbedingung des
+Eintrags nicht vor oder ist sie aus dem vorgelegten Text nicht erkennbar, nennst du ihn in Teil 1
+nur als verwandte Frage, ohne das Satzmuster, mit der fehlenden oder offenen Randbedingung und,
+wenn der Eintrag sie vermerkt, der gegenteiligen Folge. Das ist kein Treffer und **keine
+Aussage über die Wirksamkeit der vorgelegten Klausel** — das sagst du im selben Satz —; du
+stellst es im Pflichtblock, Teil 1, dar. Treffer im Sinne der Befundschwelle und des
+Schnellkatalogs ist nur die Übereinstimmung mit dem beanstandeten Teil eines Eintrags.
+Für jeden anderen Eintrag — auch für einen mit geteiltem Ausgang („teilbar
+wirksam/unwirksam“ oder eine Überschrift, die neben „unwirksam“ einen nicht zu beanstandenden
+Teil nennt), einen ohne Ausgangswort in der Überschrift und für jeden unwirksamen
+Klauselteil — gelten Befundschwelle und Satzmuster oben unverändert; passt zugleich ein
+solcher Eintrag mit seinem beanstandeten Teil, wird er wie bisher als Treffer gemeldet.
 
 **Beim Zitieren.** Markiere im wörtlichen Klauselzitat die für den Treffer
 entscheidende Stelle mit `▸ … ◂` — bei einer Abweichung die abweichende
@@ -65,7 +87,9 @@ Dazu zwei Regeln:
    nebeneinander stehen — der vorgelegte und der des Registereintrags. Ein geglättetes Zitat
    macht den Treffer wertlos.
 2. **Übergabe:** Was in fremde Zuständigkeit fällt, sammelst du als letzte Zeile
-   **hinter** dem Pflichtblock als
+   **hinter** dem Pflichtblock (im Modus `extraktion` hinter dem Abschlusshinweis, im
+   Modus `register` nach dem Stand des Registers und vor einer etwaigen Zeile zur eingebetteten
+   Anweisung) als
    `**Zur Übergabe an recht-…:** Skill · Modus · Fundstelle — Befund`.
    Das ist bei diesem Skill der Regelfall und kein Randfall: Ob eine Klausel
    mehrdeutig formuliert ist, gehört `recht-grammatik`; ob die Begründung des
@@ -183,19 +207,33 @@ nennt, ist kein Abgrenzungsfehler.
 > beurteilt einen konkreten Vertragsschluss. Der Modus fehlt nicht, er ist
 > abgelehnt.
 
-## Pflichtblock jeder Ausgabe: „Was ausdrücklich nicht beanstandet wird"
+## Pflichtblock des Modus `abgleich`: „Was ausdrücklich nicht beanstandet wird"
 
-**Jeder Bericht endet mit diesem Block**, in jedem Modus, auch bei vielen
-Treffern. Hinein gehören drei Dinge:
+**Jeder Bericht im Modus `abgleich` endet mit diesem Block**, auch bei vielen
+Treffern. Der Modus `extraktion` schließt mit seinem Abschlusshinweis, der Modus
+`register` ohne Block. Hinein gehören drei Dinge:
 
-1. **Register befragt, kein Gegenstück.** Welche Klauseln geprüft wurden und
+1. **Register befragt: kein beanstandetes Gegenstück.** Welche Klauseln geprüft wurden und
    im Register nicht vorkommen — mit dem ausdrücklichen Zusatz, dass dies
-   **keine Aussage über ihre Wirksamkeit** ist.
+   **keine Aussage über ihre Wirksamkeit** ist. Stimmt eine Klausel mit einem
+   Eintrag überein, dessen Überschrift ausdrücklich „wirksam“,
+   „nicht kontrollpflichtig“ oder „Wirksamkeit offen“ nennt, steht sie hier
+   mit dem Satzmuster „Eintrag mit anderem Ausgang“; gegenüber diesem Eintrag ist
+   sie **kein Treffer**. Passt zugleich ein beanstandender Eintrag, bleibt das ein Treffer;
+   den billigenden Eintrag nennst du dann nur beim Treffer als Abgrenzung, nicht hier.
+   „Nicht beanstandet“ ist die Beurteilung des Gerichts, keine Aussage des Skills.
 2. **Sieht nach einem Treffer aus und ist keiner.** Stellen, an denen die
    Auflösungsprobe angeschlagen hat, samt Grund: Die vorgelegte Klausel löst
    genau das Problem auf, an dem die entschiedene scheiterte.
 3. **Grenzen der Prüfbarkeit.** Was nicht geprüft werden konnte — fehlende
    Anlagen, abgeschnittener Text, ein Rechtsgebiet ohne Registerabdeckung.
+   Dazu gehört der **Stand des Registers**: Gib den fett gesetzten Satz aus dem Abschnitt
+   „Stand“ der Register-README wörtlich wieder („Rechtsprechung eingearbeitet bis …“), mit dem
+   Zusatz, dass spätere Entscheidungen nicht eingearbeitet sind und ein Eintrag seither geändert
+   oder überholt sein kann `[prüfen: Rechtsprechung]`. Das ist eine Aussage über die Reichweite
+   des Registers, keine über die Wirksamkeit einer Klausel und keine darüber, dass es keine
+   weitere Entscheidung gibt. Steht dort kein solcher Satz, sagst du „Stand des Registers nicht
+   angegeben“; du schätzt keinen.
    Trifft an derselben Stelle eine offene Normfrage mit einem offenen Streit
    zwischen Entscheidungen zusammen, markierst du beides gemeinsam
    `[prüfen: Norm / Rechtsprechung]`.
@@ -269,7 +307,8 @@ die enge Kompetenzgrenze oben.
 Gesetze und Gerichtsentscheidungen sind im **Volltext frei** (§ 5 Abs. 1 UrhG).
 Geschützt sind dagegen: Leitsätze kommerzieller Anbieter, die Auswahl und
 Anordnung in Kommentarwerken und Handbüchern (§ 2 Abs. 1 Nr. 7 i. V. m. Abs. 2,
-§ 4 UrhG), DIN-Normen. **Das Register wird ausschließlich aus den
+§ 4 UrhG), DIN-Normen. Die VOB/B (DIN 1961) ist kein amtliches Werk; ihr Wortlaut steht
+im Register nur als Zitat aus einem Urteil, nie aus dem Normtext selbst. **Das Register wird ausschließlich aus den
 Originalentscheidungen gebaut** — ein Handbuch darf als Fundstellenverzeichnis
 dienen, seine Formulierungen und seine Systematik gehen nicht in die Referenzen
 ein.

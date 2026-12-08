@@ -25,8 +25,8 @@ Every workspace destination has a canonical semantic pathname. Do not add new `/
 
 | Surface | Canonical URL | Notes |
 | --- | --- | --- |
-| Super Agent | `/agent` (optional `?mode=game`) | Default workspace landing (`superAgentMode: 'game'`); bare `/` redirects here via `LegacyQueryRedirect`. |
-| Explore | `/explore` (filters in `?community=...&medium=...`) | Discovery & featured showcase; `/explore/:community` is also accepted on direct load. |
+| Super Agent | `/agent` (optional `?mode=game`) | Opens in game mode (`superAgentMode: 'game'`); retired `?page=api` links redirect here. |
+| Explore | `/explore` (filters in `?community=...&medium=...`) | Default workspace landing: bare `/` redirects here via `LegacyQueryRedirect`. Discovery & featured showcase; `/explore/:community` is also accepted on direct load. |
 | Motion Studio | `/motion` | Motion Studio landing & template catalog. |
 | Focused media generator | `/create/:scene` (optional `?model=...&skill=...&cinemaTemplate=...`) | Unified image/video landing generator (`text-to-image`, `image-edit`, `text-to-video`, `image-to-video`, etc.). |
 | Cinema Studio | `/cinema` · `/cinema/:scene` | Cinema Studio landing and scene generator. |

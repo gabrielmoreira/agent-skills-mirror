@@ -403,6 +403,8 @@ For a layout jump or lost selection during a view switch, use the
 [pending-response transition check](frontend-visual-qa/references/browser-driving-and-observation-traps.md#check-layout-and-selection-during-a-pending-response).
 For continuous zoom and level-of-detail changes on the same map, use its
 [continuous-map recipe](frontend-visual-qa/references/journey-and-page-contracts.md#continuous-zoomable-maps).
+For same-page map scope switches, use its
+[scope-switch journey](frontend-visual-qa/references/journey-and-page-contracts.md#same-page-scope-switches).
 For collection readiness, exact report reading or retained drafts and return state, use its
 [collection and context checks](frontend-visual-qa/references/journey-and-page-contracts.md#collection-readiness-and-retained-context).
 For save or confirmation controls replaced by a result, follow its
@@ -470,6 +472,8 @@ For a background protected-data read failure, start at
 [macos-permissions' reproduction step](daymade-macos/macos-permissions/SKILL.md#reproduce-the-reported-denial-first).
 Before interpreting preflight logs or grant rows, read its
 [correlation procedure](daymade-macos/macos-permissions/references/tcc-mechanics.md#correlate-preflight-and-grant-evidence).
+For a non-interactive `launchd` daemon hanging silently on an external-volume path or symlink, follow
+[non-interactive launchd removable-volume hang](daymade-macos/macos-permissions/references/tcc-mechanics.md#non-interactive-launchd-removable-volume-hang).
 For an established Full Disk Access repair, use its
 [automated repair SOP](daymade-macos/macos-permissions/references/automated-full-disk-access.md).
 After a permission grant or reset, follow `macos-permissions`'s

@@ -5,7 +5,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-add a quickstart section to README.md from quickstart-notes.txt
+/fstack:technical-writing add a quickstart section to README.md from quickstart-notes.txt
 
 (Nobody can answer questions during this run.)
 

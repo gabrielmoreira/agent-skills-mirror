@@ -108,9 +108,11 @@ Project sync removes them. For each target without an explicit `path:`, it looks
 at the directories that target's runtime also scans, and in any of them that no
 configured target writes to, it removes the entries skillshare created. Folders
 you made yourself and symlinks pointing outside the project are never touched.
-The same cleanup runs when you remove a target whose folder another target
-reads: drop `claude` and keep `goose`, and goose's sync removes the links
-skillshare left in `.claude/skills`.
+The same cleanup runs when you delete a target from `.skillshare/config.yaml`
+whose folder another target reads: drop `claude` and keep `goose`, and goose's
+sync removes the links skillshare left in `.claude/skills`. `target remove`
+turns those links into copies instead, which this cleanup leaves alone; it
+warns which targets still read them.
 
 ```
   Cleaned 1 leftover skill from .goose/skills: 'goose' also reads that folder; its skills are in .agents/skills
@@ -195,6 +197,27 @@ skillshare sync --json
 The `ignored_count` and `ignored_skills` fields show skills excluded by `.skillignore` (and `.skillignore.local` if present). These are filtered at discovery time and never reach any target. When `.skillignore.local` is active, the text output includes a `.local` source hint. See [.skillignore](/docs/reference/appendix/file-structure#skillignore-optional) for pattern syntax.
 
 `warnings` appears when a first-level source link was not followed (see [`follow_source_links`](../targets/configuration.md#follow_source_links)), or when two skills a `standard` or `prefixed` target syncs share a name: all but a skill at the top of the source sync under their full path names, and the warning names them. A run that kept target entries because the link's target was unavailable says so there; `pruned` is `0` in that case by design.
+
+Each `details` entry can have its own `warnings`: the lines the text output prints under that target, such as an include filter that matches no skill, an exclude filter that removes every skill the include filter selects, or an entry that could not be pruned.
+
+`sync agents --json` prints one row per agent target, in the same shape as a `details` entry, with `error` set when that target failed. A run that stops before syncing any target, for example because the agents source cannot be read, sets the top-level `error`. `sync --all --json` adds the same rows as `agents`:
+
+```json
+{
+  "agents": [
+    {
+      "name": "claude",
+      "mode": "merge",
+      "linked": 0,
+      "local": 0,
+      "updated": 0,
+      "pruned": 0,
+      "warnings": ["claude: agents include filter \"tutr\" matches no agent in the source, so it adds nothing to this target"]
+    }
+  ],
+  "duration": "1ms"
+}
+```
 
 ### What Happens
 
@@ -371,6 +394,8 @@ targets:
 
 - Matching is against flat target names (for example `team__frontend__ui`)
 - An `include` pattern that matches no skill is reported, because such a target syncs nothing and drops what a previous pattern linked. Filters keep using flat names even when `target_naming: standard` or `prefixed` names the target entry after `SKILL.md`
+- An `exclude` that removes every skill the `include` selects, such as `include: [tdd]` with `exclude: ["t*"]`, is reported too, because the target gets no skills. Agent filters get both warnings
+- An `include` list with an `exclude` pattern made only of `*`, such as `exclude: ["*"]`, is invalid config, because nothing can ever sync: `sync` skips that target and reports the error, `status` and `doctor` show it, and the `target` and `project` commands, the target list TUI and the dashboard refuse to save it. `exclude: ["*"]` without `include` is still allowed
 - `include` is applied first, then `exclude`
 - `diff`, `status`, `doctor`, and UI drift all use the filtered expected set
 - In symlink mode, filters are ignored
@@ -571,7 +596,7 @@ skillshare sync agents       # Sync agents only
 skillshare sync --all        # Sync skills + agents + extras + MCP + hooks
 ```
 
-Agent sync supports all three modes (merge, copy, symlink), matching the target's configured mode. On Windows without Developer Mode, merge mode copies agent files instead of linking them and prints `! <target>: agents file links need Windows Developer Mode; copying instead`; see [Windows troubleshooting](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead). Only targets with an `agents` path definition receive agent syncs — currently Claude, Cursor, OpenCode, and Augment. See [Agents — Supported Targets](/docs/understand/agents#supported-targets) for the full list.
+Agent sync supports all three modes (merge, copy, symlink), matching the target's configured mode. On Windows without Developer Mode, merge mode copies agent files instead of linking them and prints `! <target>: agents file links need Windows Developer Mode; copying instead`; see [Windows troubleshooting](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead). Only targets with an `agents` path definition receive agent syncs. See [Agents — Supported Targets](/docs/understand/agents#supported-targets) for the full list.
 
 Orphan cleanup, `.agentignore` filtering, and per-target include/exclude filters all work the same way as for skills. In merge mode, orphan cleanup removes only broken links and links that point into the agents source; live links to agent files elsewhere and local files are preserved.
 

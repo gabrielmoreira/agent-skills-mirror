@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dyad-sh/dyad` — 26 default patterns, 33 followed patterns, 64 file(s) materialized.
+Mirror of `dyad-sh/dyad` — 26 default patterns, 34 followed patterns, 65 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `dyad-sh/dyad` — 26 default patterns, 33 followed patterns, 64 file(
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 33 |
-| Files         | 64 |
+| Followed pats | 34 |
+| Files         | 65 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -84,6 +84,7 @@ Mirror of `dyad-sh/dyad` — 26 default patterns, 33 followed patterns, 64 file(
 - `rules/model-effort-and-catalog.md`
 - `rules/claude-code-backend.md`
 - `rules/user-app-test-isolation.md`
+- `rules/worktree-isolation.md`
 
 ## File Index
 
@@ -155,6 +156,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 62 | → | [`rules/ui-styling.md`](rules/ui-styling.md) |
 | 63 | → | [`rules/user-app-test-isolation.md`](rules/user-app-test-isolation.md) |
 | 64 | → | [`rules/windows-spawn.md`](rules/windows-spawn.md) |
+| 65 | → | [`rules/worktree-isolation.md`](rules/worktree-isolation.md) |
 
 ---
 

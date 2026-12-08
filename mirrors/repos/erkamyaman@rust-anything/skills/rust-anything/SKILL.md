@@ -31,11 +31,14 @@ Rust, and the traps that made recorded cases differ.
 [swift.md](languages/swift.md).
 
 Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
-`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
+`profile`, `analyze`, `bridge`, `refresh`, `record`, `explore`, `build`, `diff`, `bench`, `shadow`, `gate`,
 `enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
 `obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
 none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
-[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`.
+[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`. `analyze`, `obligations`
+and `obligations_check` answer with a summary and `delivery` facts when the whole answer is over
+the delivery budget (32,768 bytes); `result` reads the rest of such an answer by JSON pointer,
+`match` and pages, and `detail: "complete"` asks for all of it at once.
 If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
 to install it (`cargo install rust-anything`) and run
 `rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
@@ -123,6 +126,17 @@ rust-anything record <crate>                   # the original's behavior on edge
   A string argument there that holds JSON or base64 JSON gets cases with its inner values changed
   (dates in other shapes, numbers, strings), and `fuzz` varies them further.
 - If the original has no tests, `record` is the characterization suite: keep `cases.jsonl`.
+- A class (TS/JS, Python) is explored: `record` calls every method in every state the class
+  reaches (up to `--explore-states`, default 100) and records each transition followed by the calls
+  that tell the state it reaches from every other state, so a port that answers right but keeps the
+  wrong state fails `diff` within those bounds: transitions past `--explore-depth` or the state
+  bound, and checks past 10,000 scenarios a class, are not made. Read the line `record` prints for
+  each class (the bound that stopped it, how many transitions were checked) before relying on it.
+  Before porting a class, read its states with `rust-anything explore
+  <crate>` (each by its shortest call sequence, with its fields): the port must keep what tells them
+  apart. When the small default arguments cannot reach the states that matter, set them in
+  `explore.json` in the crate (`{"Class": {"ctor": [[..]], "calls": {"method": [[..]]}}}`).
+  `fuzz` and `gate`'s held-out check explore each class again with values drawn from their seed.
 
 **A port keeps behavior, bugs included.** Port a known bug as it is, and fix it in its own change
 once the port's `gate` passes, with each case the fix changes listed in `known-diffs.jsonl` and its

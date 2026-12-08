@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AmadeusITGroup/ai-primitives-hub` — 26 default patterns, 29 followed patterns, 92 file(s) materialized.
+Mirror of `AmadeusITGroup/ai-primitives-hub` — 26 default patterns, 29 followed patterns, 93 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `AmadeusITGroup/ai-primitives-hub` — 26 default patterns, 29 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 29 |
-| Files         | 92 |
+| Files         | 93 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -127,58 +127,59 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`docs/contributor-guide/architecture/adr/0006-shared-semantic-cache-and-client-owned-state.md`](docs/contributor-guide/architecture/adr/0006-shared-semantic-cache-and-client-owned-state.md) |
 | 39 | ✓ | [`docs/contributor-guide/architecture/adr/0007-source-aware-github-app-authentication.md`](docs/contributor-guide/architecture/adr/0007-source-aware-github-app-authentication.md) |
 | 40 | ✓ | [`docs/contributor-guide/architecture/adr/0008-artifactory-hub-tree-distribution-channel.md`](docs/contributor-guide/architecture/adr/0008-artifactory-hub-tree-distribution-channel.md) |
-| 41 | ✓ | [`docs/contributor-guide/architecture/adr/0010-native-ports-and-adapters-security-scanning.md`](docs/contributor-guide/architecture/adr/0010-native-ports-and-adapters-security-scanning.md) |
-| 42 | ✓ | [`docs/contributor-guide/architecture/adr/0011-ai-primitives-hub-install-records.md`](docs/contributor-guide/architecture/adr/0011-ai-primitives-hub-install-records.md) |
-| 43 | ✓ | [`docs/contributor-guide/architecture/adr/0012-install-record-file-layout.md`](docs/contributor-guide/architecture/adr/0012-install-record-file-layout.md) |
-| 44 | ✓ | [`docs/contributor-guide/architecture/library-centric-architecture/component.md`](docs/contributor-guide/architecture/library-centric-architecture/component.md) |
-| 45 | ✓ | [`docs/contributor-guide/architecture/library-centric-architecture/container.md`](docs/contributor-guide/architecture/library-centric-architecture/container.md) |
-| 46 | ✓ | [`docs/contributor-guide/architecture/security-scanner.md`](docs/contributor-guide/architecture/security-scanner.md) |
-| 47 | ✓ | [`docs/contributor-guide/architecture/validation.md`](docs/contributor-guide/architecture/validation.md) |
-| 48 | ✓ | [`docs/contributor-guide/security-scanner-maintenance.md`](docs/contributor-guide/security-scanner-maintenance.md) |
-| 49 | ✓ | [`docs/contributor-guide/validation.md`](docs/contributor-guide/validation.md) |
-| 50 | ✓ | [`docs/reference/security-scanner.md`](docs/reference/security-scanner.md) |
-| 51 | ✓ | [`docs/reference/settings.md`](docs/reference/settings.md) |
-| 52 | ✓ | [`github-actions/security-scan/README.md`](github-actions/security-scan/README.md) |
-| 53 | ✓ | [`lib/README.md`](lib/README.md) |
-| 54 | ✓ | [`packages/AGENTS.md`](packages/AGENTS.md) |
-| 55 | ✓ | [`packages/app/README.md`](packages/app/README.md) |
-| 56 | ✓ | [`packages/CLAUDE.md`](packages/CLAUDE.md) |
-| 57 | ✓ | [`packages/cli/README.md`](packages/cli/README.md) |
-| 58 | ✓ | [`packages/cli/src/commands/AGENTS.md`](packages/cli/src/commands/AGENTS.md) |
-| 59 | ✓ | [`packages/core/README.md`](packages/core/README.md) |
-| 60 | ✓ | [`packages/core/test/fixtures/security/README.md`](packages/core/test/fixtures/security/README.md) |
-| 61 | ✓ | [`packages/infra/README.md`](packages/infra/README.md) |
-| 62 | ✓ | [`packages/infra/src/scaffolding/templates/README.md`](packages/infra/src/scaffolding/templates/README.md) |
-| 63 | ✓ | [`packages/README.md`](packages/README.md) |
-| 64 | → | [`apps/vscode-extension/README.md`](apps/vscode-extension/README.md) |
-| 65 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 66 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 67 | → | [`docs/author-guide/adding-profile-source-to-hub.md`](docs/author-guide/adding-profile-source-to-hub.md) |
-| 68 | → | [`docs/author-guide/creating-a-hub.md`](docs/author-guide/creating-a-hub.md) |
-| 69 | → | [`docs/author-guide/creating-source-bundle.md`](docs/author-guide/creating-source-bundle.md) |
-| 70 | → | [`docs/author-guide/publishing.md`](docs/author-guide/publishing.md) |
-| 71 | → | [`docs/contributor-guide/architecture.md`](docs/contributor-guide/architecture.md) |
-| 72 | → | [`docs/contributor-guide/architecture/adr/0001-ports-and-adapters-for-cli-and-extension.md`](docs/contributor-guide/architecture/adr/0001-ports-and-adapters-for-cli-and-extension.md) |
-| 73 | → | [`docs/contributor-guide/architecture/adr/adr-index.md`](docs/contributor-guide/architecture/adr/adr-index.md) |
-| 74 | → | [`docs/contributor-guide/architecture/library-centric-architecture/clean-architecture.md`](docs/contributor-guide/architecture/library-centric-architecture/clean-architecture.md) |
-| 75 | → | [`docs/contributor-guide/architecture/library-centric-architecture/codemap.md`](docs/contributor-guide/architecture/library-centric-architecture/codemap.md) |
-| 76 | → | [`docs/contributor-guide/architecture/library-centric-architecture/system-context.md`](docs/contributor-guide/architecture/library-centric-architecture/system-context.md) |
-| 77 | → | [`docs/contributor-guide/coding-standards.md`](docs/contributor-guide/coding-standards.md) |
-| 78 | → | [`docs/contributor-guide/core-flows.md`](docs/contributor-guide/core-flows.md) |
-| 79 | → | [`docs/contributor-guide/development-setup.md`](docs/contributor-guide/development-setup.md) |
-| 80 | → | [`docs/contributor-guide/testing.md`](docs/contributor-guide/testing.md) |
-| 81 | → | [`docs/README.md`](docs/README.md) |
-| 82 | → | [`docs/reference/commands.md`](docs/reference/commands.md) |
-| 83 | → | [`docs/reference/hub-replication.md`](docs/reference/hub-replication.md) |
-| 84 | → | [`docs/user-guide/configuration.md`](docs/user-guide/configuration.md) |
-| 85 | → | [`docs/user-guide/getting-started.md`](docs/user-guide/getting-started.md) |
-| 86 | → | [`docs/user-guide/marketplace.md`](docs/user-guide/marketplace.md) |
-| 87 | → | [`docs/user-guide/profiles-and-hubs.md`](docs/user-guide/profiles-and-hubs.md) |
-| 88 | → | [`docs/user-guide/security-scanning.md`](docs/user-guide/security-scanning.md) |
-| 89 | → | [`docs/user-guide/sources.md`](docs/user-guide/sources.md) |
-| 90 | → | [`docs/user-guide/troubleshooting.md`](docs/user-guide/troubleshooting.md) |
-| 91 | → | [`README.md`](README.md) |
-| 92 | → | [`SECURITY.md`](SECURITY.md) |
+| 41 | ✓ | [`docs/contributor-guide/architecture/adr/0009-primitive-install-categories.md`](docs/contributor-guide/architecture/adr/0009-primitive-install-categories.md) |
+| 42 | ✓ | [`docs/contributor-guide/architecture/adr/0010-native-ports-and-adapters-security-scanning.md`](docs/contributor-guide/architecture/adr/0010-native-ports-and-adapters-security-scanning.md) |
+| 43 | ✓ | [`docs/contributor-guide/architecture/adr/0011-ai-primitives-hub-install-records.md`](docs/contributor-guide/architecture/adr/0011-ai-primitives-hub-install-records.md) |
+| 44 | ✓ | [`docs/contributor-guide/architecture/adr/0012-install-record-file-layout.md`](docs/contributor-guide/architecture/adr/0012-install-record-file-layout.md) |
+| 45 | ✓ | [`docs/contributor-guide/architecture/library-centric-architecture/component.md`](docs/contributor-guide/architecture/library-centric-architecture/component.md) |
+| 46 | ✓ | [`docs/contributor-guide/architecture/library-centric-architecture/container.md`](docs/contributor-guide/architecture/library-centric-architecture/container.md) |
+| 47 | ✓ | [`docs/contributor-guide/architecture/security-scanner.md`](docs/contributor-guide/architecture/security-scanner.md) |
+| 48 | ✓ | [`docs/contributor-guide/architecture/validation.md`](docs/contributor-guide/architecture/validation.md) |
+| 49 | ✓ | [`docs/contributor-guide/security-scanner-maintenance.md`](docs/contributor-guide/security-scanner-maintenance.md) |
+| 50 | ✓ | [`docs/contributor-guide/validation.md`](docs/contributor-guide/validation.md) |
+| 51 | ✓ | [`docs/reference/security-scanner.md`](docs/reference/security-scanner.md) |
+| 52 | ✓ | [`docs/reference/settings.md`](docs/reference/settings.md) |
+| 53 | ✓ | [`github-actions/security-scan/README.md`](github-actions/security-scan/README.md) |
+| 54 | ✓ | [`lib/README.md`](lib/README.md) |
+| 55 | ✓ | [`packages/AGENTS.md`](packages/AGENTS.md) |
+| 56 | ✓ | [`packages/app/README.md`](packages/app/README.md) |
+| 57 | ✓ | [`packages/CLAUDE.md`](packages/CLAUDE.md) |
+| 58 | ✓ | [`packages/cli/README.md`](packages/cli/README.md) |
+| 59 | ✓ | [`packages/cli/src/commands/AGENTS.md`](packages/cli/src/commands/AGENTS.md) |
+| 60 | ✓ | [`packages/core/README.md`](packages/core/README.md) |
+| 61 | ✓ | [`packages/core/test/fixtures/security/README.md`](packages/core/test/fixtures/security/README.md) |
+| 62 | ✓ | [`packages/infra/README.md`](packages/infra/README.md) |
+| 63 | ✓ | [`packages/infra/src/scaffolding/templates/README.md`](packages/infra/src/scaffolding/templates/README.md) |
+| 64 | ✓ | [`packages/README.md`](packages/README.md) |
+| 65 | → | [`apps/vscode-extension/README.md`](apps/vscode-extension/README.md) |
+| 66 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 67 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 68 | → | [`docs/author-guide/adding-profile-source-to-hub.md`](docs/author-guide/adding-profile-source-to-hub.md) |
+| 69 | → | [`docs/author-guide/creating-a-hub.md`](docs/author-guide/creating-a-hub.md) |
+| 70 | → | [`docs/author-guide/creating-source-bundle.md`](docs/author-guide/creating-source-bundle.md) |
+| 71 | → | [`docs/author-guide/publishing.md`](docs/author-guide/publishing.md) |
+| 72 | → | [`docs/contributor-guide/architecture.md`](docs/contributor-guide/architecture.md) |
+| 73 | → | [`docs/contributor-guide/architecture/adr/0001-ports-and-adapters-for-cli-and-extension.md`](docs/contributor-guide/architecture/adr/0001-ports-and-adapters-for-cli-and-extension.md) |
+| 74 | → | [`docs/contributor-guide/architecture/adr/adr-index.md`](docs/contributor-guide/architecture/adr/adr-index.md) |
+| 75 | → | [`docs/contributor-guide/architecture/library-centric-architecture/clean-architecture.md`](docs/contributor-guide/architecture/library-centric-architecture/clean-architecture.md) |
+| 76 | → | [`docs/contributor-guide/architecture/library-centric-architecture/codemap.md`](docs/contributor-guide/architecture/library-centric-architecture/codemap.md) |
+| 77 | → | [`docs/contributor-guide/architecture/library-centric-architecture/system-context.md`](docs/contributor-guide/architecture/library-centric-architecture/system-context.md) |
+| 78 | → | [`docs/contributor-guide/coding-standards.md`](docs/contributor-guide/coding-standards.md) |
+| 79 | → | [`docs/contributor-guide/core-flows.md`](docs/contributor-guide/core-flows.md) |
+| 80 | → | [`docs/contributor-guide/development-setup.md`](docs/contributor-guide/development-setup.md) |
+| 81 | → | [`docs/contributor-guide/testing.md`](docs/contributor-guide/testing.md) |
+| 82 | → | [`docs/README.md`](docs/README.md) |
+| 83 | → | [`docs/reference/commands.md`](docs/reference/commands.md) |
+| 84 | → | [`docs/reference/hub-replication.md`](docs/reference/hub-replication.md) |
+| 85 | → | [`docs/user-guide/configuration.md`](docs/user-guide/configuration.md) |
+| 86 | → | [`docs/user-guide/getting-started.md`](docs/user-guide/getting-started.md) |
+| 87 | → | [`docs/user-guide/marketplace.md`](docs/user-guide/marketplace.md) |
+| 88 | → | [`docs/user-guide/profiles-and-hubs.md`](docs/user-guide/profiles-and-hubs.md) |
+| 89 | → | [`docs/user-guide/security-scanning.md`](docs/user-guide/security-scanning.md) |
+| 90 | → | [`docs/user-guide/sources.md`](docs/user-guide/sources.md) |
+| 91 | → | [`docs/user-guide/troubleshooting.md`](docs/user-guide/troubleshooting.md) |
+| 92 | → | [`README.md`](README.md) |
+| 93 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

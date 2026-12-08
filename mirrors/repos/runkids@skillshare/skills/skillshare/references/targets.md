@@ -68,6 +68,12 @@ Duo must enable experimental global discovery with
 `glab duo cli --enable-global-skills true` or `GITLAB_ENABLE_GLOBAL_SKILLS=true`.
 Both tools also read the default shared `~/.agents/skills` directory.
 
+## CUGA Agent
+
+`cuga` is a project target only: `.cuga/skills`. CUGA reads it only with
+`[skills] enabled = true` in its `settings.toml` and while `[skills] root` keeps
+its default `cuga`.
+
 ## Skills Off
 
 For a tool that already reads another target's folder (Pi and OMP also read `~/.agents/skills`
@@ -91,6 +97,8 @@ When `sync` warns that two targets "sync skills to <folder> with different setti
 sync undoes the other", run the `skillshare target <name> --skills=false` it prints. For a
 project target (`<project>@<tool>`) it prints `skillshare project edit <root> --target <other tools>`,
 which drops only that tool, or `--no-skills` when it is the project's only target.
+When the kept target "syncs no skills" (a project that declares none), it only prunes the
+folder; stop the other targets with the printed command.
 
 ## Skill Listing Limit
 
@@ -158,6 +166,7 @@ projects:
 
 - Shows up in `sync`/`status`/`diff` as `<name>@<target>` (e.g. `shop-web@claude`). Tools sharing a folder (`.agents/skills`) are one target.
 - A missing folder is skipped with a warning, never recreated.
+- With agents on, a tool with no project agents folder (e.g. `codex`) gets none; when no tool of the project has one, `project add`/`edit`/`sync` warn `No agents folder: <tools>`.
 - `skillshare target` and `collect` ignore these; use `skillshare project` or the dashboard's Projects page.
 - MCP for the same folders lives under `mcp.projects` (see [mcp.md](mcp.md)).
 
@@ -263,7 +272,7 @@ targets:
 
 **Pattern syntax:** `filepath.Match` globs — `*` matches any non-separator chars, `?` matches single char.
 
-**Precedence:** Include filters apply first (whitelist), then exclude filters remove from that set. No filters = all matching resources. Agent filters require a target with an agents path, and they are ignored in `symlink` mode.
+**Precedence:** Include filters apply first (whitelist), then exclude filters remove from that set. No filters = all matching resources. Agent filters require a target with an agents path, and they are ignored in `symlink` mode. `sync` and `doctor` warn when an include pattern matches nothing, or when exclude removes everything include selected (for example `include: [tdd]` with `exclude: ["t*"]`), since that target then receives nothing. An include list with an exclude pattern made only of `*` (such as `exclude: ["*"]`) is invalid config: sync skips the target, and the `target` and `project` commands and the dashboard refuse to save it.
 
 ## Skill-Level Targets
 

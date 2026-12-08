@@ -34,7 +34,7 @@ OpenGame 是**首个开源全栈 Super Game Agent**——把 **DeepSeek（DSH）
 
 - 🚀 **用你的 Agent 打造 3A 级大作。** 直接用 **DeepSeek（DSH）**、**Claude**、**Codex**、**Gemini** 驱动代码、3D 场景、美术、配乐与配音全栈生产——从一句话想法到可玩的 3D 动作、竞速与大世界体验。
 - 🎮 **一键复刻 & 风格化任何游戏。** 内置 **25 款可玩游戏模板**（3D、体素、像素、动漫及 9:16 爆款小游戏 / 试玩广告），源码与设计文档全开放；保留成熟核心玩法，几分钟完成换皮与画风重构。
-- 💰 **做出你的第一款 10 万美金游戏：制作 → 验证 → 上架变现。** 自动完成规则校验、数值仿真、无头试玩、封面截图与实机预告片；一键对接 **8 大游戏平台**（含 **TapTap 官方 CLI Agent 自动上架**、**微信 / 抖音 / QQ 小游戏**、**小红书**、**Telegram**、**itch.io**）以及 **9 大试玩广告网络**（AppLovin、Google Ads、Unity、Meta、TikTok / Pangle、Mintegral、Moloco、Liftoff、MRAID）。
+- 💰 **做出你的第一款 10 万美金游戏：制作 → 验证 → 上架变现。** 自动完成规则校验、数值仿真、无头试玩、封面截图与实机预告片；一键对接 **9 大游戏平台**（含 **TapTap 官方 CLI Agent 自动上架**、**CrazyGames Basic & SDK v3 Full Launch**、**微信 / 抖音 / QQ 小游戏**、**小红书**、**Telegram**、**itch.io**）以及 **9 大试玩广告网络**（AppLovin、Google Ads、Unity、Meta、TikTok / Pangle、Mintegral、Moloco、Liftoff、MRAID）。
 - 🔓 **全栈开源（BYOA + BYOK）。** 代码、美术、视频、音乐、配音与 Three.js 3D 全部开源，支持接入你常用的 [本地 Agent](#agent-wall) 与自有 API Key，也可一键连接 [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_zh)（黑五期间享最低折扣，**DeepSeek V4.1 Flash**、**Seedream** 等模型免费用）。
 
 <a id="quick-start"></a> <a id="快速开始"></a>
@@ -319,7 +319,7 @@ OpenGame 在 [`templates/games/`](templates/games/) 中内置了 **25 款开箱�
 
 ## 🚀 端到端分发与变现路径
 
-让做出来的游戏不止停留在本地，而是跑通真实变现——无论是 **TapTap**、**微信 / 抖音 / QQ 小游戏**、**小红书**、**Telegram**、**itch.io**，还是买量投放用的 **9 大移动端试玩广告网络**，OpenGame 旨在帮个人开发者从一句话跑通第一款 **10 万美金级游戏**。
+让做出来的游戏不止停留在本地，而是跑通真实变现——无论是 **TapTap**、**CrazyGames**、**微信 / 抖音 / QQ 小游戏**、**小红书**、**Telegram**、**itch.io**，还是买量投放用的 **9 大移动端试玩广告网络**，OpenGame 旨在帮个人开发者从一句话跑通第一款 **10 万美金级游戏**。
 
 | 环节 | 当前已支持 | 路线图（推进中） |
 | --- | --- | --- |
@@ -327,7 +327,7 @@ OpenGame 在 [`templates/games/`](templates/games/) 中内置了 **25 款开箱�
 | **一键公网分享链接** | 登录后通过 OpenDesign Cloud（`opendesign_publish target="cloud_web"`）自动重写本地素材路径、压缩资源并生成可分享的在线游玩 URL | 自定义域名与可嵌入试玩卡片 |
 | **移动端试玩广告（9 大网络）** | 内置 **9:16 Playable Ad 模式**（`playableAd: true`），上架面板直接铺开 **9 个试玩广告网络卡片**（**MRAID**、**AppLovin**、**Google Ads**、**Unity**、**Meta**、**TikTok / Pangle**、**Mintegral**、**Moloco**、**Liftoff**）：点选网络并填商店链接即可导出合规单文件 HTML / Zip 包，自动匹配各网络 CTA 钩子与包体校验，并附 8 家主流广告网络后台直达链接（MRAID 通用规范可直接用于对应网络后台） | 多网络一键批量导出与自动素材 A/B 变体 |
 | **TapTap（官方 CLI Agent 上架）** | 在上架面板点 **TapTap** 卡片，由 Agent 接手调用官方 **`@taptap/cli`**（[指南](skills/openmotion-game/references/taptap-h5-publish.md)）：缺 CLI 自动安装 → 发登录链接由用户本人授权 → 创建游戏 → 自动打 H5 包并预检（超过 64 MiB 自动暂停提醒压缩素材）→ 上传并绑定主包 → 自动生成并写入 512×512 图标、1920×1080 宣传图与商店资料 → 由 Agent 用一次无头试玩按游戏方向自动截取 3 张实机截图（横屏 `1280×720` / 竖屏 `720×1280`），并提议用用户自己的 Agent 或 OpenDesign 生图做成带卖点文案的商店截图和 16:9 宣传图。签协议、填资质与最终提审仍由用户本人确认 | 更完整的提审预检 |
-| **游戏平台与小游戏（8 大平台）** | 统一上架面板覆盖 **8 个游戏平台**——**微信小游戏**（3 步上架向导，支持扫码预览与上传）、**TapTap**（H5 自动打包 + 官方 CLI Agent 上架）、**小红书**、**抖音互动空间**与 **itch.io** 支持面板自动打包与预检；**抖音小游戏**与 **QQ 小游戏** 提供分步 DevTools / 后台手动上传引导；**Telegram** 通过发布 OpenDesign 在线链接并在 BotFather 绑定机器人接入；同时配套自动录制的实机 MP4 预告片 | 补齐抖音小游戏、QQ 小游戏等平台的自动打包与更深度 Agent 上架，以及 Poki / CrazyGames 等海外 Web 门户 |
+| **游戏平台与小游戏（9 大平台）** | 统一上架面板覆盖 **9 个游戏平台**——**微信小游戏**（3 步上架向导，支持扫码预览与上传）、**TapTap**（H5 自动打包 + 官方 CLI Agent 上架）、**CrazyGames**（Basic Launch 与 SDK v3 Full Launch 自动打包预检 + Agent 驱动开发者后台上架；[指南](skills/openmotion-game/references/crazygames-publish.md)）、**小红书**、**抖音互动空间**与 **itch.io** 支持面板自动打包与预检；**抖音小游戏**与 **QQ 小游戏** 提供分步 DevTools / 后台手动上传引导；**Telegram** 通过发布 OpenDesign 在线链接并在 BotFather 绑定机器人接入；同时配套自动录制的实机 MP4 预告片 | 补齐抖音小游戏、QQ 小游戏等平台的自动打包与更深度 Agent 上架，以及 Poki 等更多海外 Web 门户 |
 | **AI 模型游乐场** | 本地单人试玩与已有联机房间的自动入房测试 | **多模型实时游戏对战（AI Arena）**——让多个大模型在游戏里同场实时博弈 |
 
 <a id="technical-guide"></a>

@@ -105,9 +105,10 @@ Project sync 会清理它们。对于每个没有显式设置 `path:` 的 Target
 该 Target 的运行时同样会扫描的目录；在其中任何没有已配置 Target 写入的目录里，
 移除 skillshare 创建的条目。你自己建立的文件夹，以及指向 project 之外的 symlink，
 一律不会改动。
-移除某个 Target，而它的目录另一个 Target 也会读取时，同样会执行这项清理：
-去掉 `claude`、保留 `goose`，goose 的 sync 就会移除 skillshare 留在
-`.claude/skills` 里的链接。
+从 `.skillshare/config.yaml` 删掉某个 Target，而它的目录另一个 Target 也会读取时，
+同样会执行这项清理：去掉 `claude`、保留 `goose`，goose 的 sync 就会移除
+skillshare 留在 `.claude/skills` 里的链接。`target remove` 则会把这些链接换成副本，
+这项清理不会动副本；它会警告哪些 Target 仍会读取它们。
 
 ```
   Cleaned 1 leftover skill from .goose/skills: 'goose' also reads that folder; its skills are in .agents/skills
@@ -194,6 +195,27 @@ skillshare sync --json
 来源提示。模式语法参见 [.skillignore](/docs/reference/appendix/file-structure#skillignore-optional)。
 
 `warnings` 会在某个第一层 Source 链接未被跟随时出现（参见 [`follow_source_links`](../targets/configuration.md#follow_source_links)），或在 `standard` 或 `prefixed` Target 同步的两个 skill 同名时出现：除了位于 Source 最上层的 skill，它们都会改用完整路径名称同步，警告会列出它们。如果某次运行因为链接的目标不可用而保留了 Target 条目，会在这里说明；这种情况下 `pruned` 按设计为 `0`。
+
+每个 `details` 条目可以带有自己的 `warnings`：即文本输出在该 Target 下方打印的行，例如不匹配任何 skill 的 include 过滤器、把 include 过滤器选中的 skill 全部排除的 exclude 过滤器，或无法 prune 的条目。
+
+`sync agents --json` 会为每个代理 Target 输出一行，形状与 `details` 条目相同；该 Target 失败时会填入 `error`。如果运行在同步任何 Target 之前就停止（例如无法读取 agents Source），会填入顶层的 `error`。`sync --all --json` 会把同样的行加为 `agents`：
+
+```json
+{
+  "agents": [
+    {
+      "name": "claude",
+      "mode": "merge",
+      "linked": 0,
+      "local": 0,
+      "updated": 0,
+      "pruned": 0,
+      "warnings": ["claude: agents include filter \"tutr\" matches no agent in the source, so it adds nothing to this target"]
+    }
+  ],
+  "duration": "1ms"
+}
+```
 
 ### 执行流程
 
@@ -381,6 +403,8 @@ targets:
 
 - 匹配的是扁平化的 target 名称（例如 `team__frontend__ui`）
 - 匹配不到任何 skill 的 `include` 模式会被报告出来，因为这样的 target 什么都不会同步，还会删掉之前由正确模式链接的条目。即使 `target_naming: standard` 或 `prefixed` 让 target 目录按 SKILL.md 的名称命名，filters 用的仍是扁平化名称
+- 把 `include` 选中的 skill 全部排除的 `exclude`（例如 `include: [tdd]` 搭配 `exclude: ["t*"]`）也会被报告，因为该 target 得不到任何 skill。agent filters 会同时得到这两种警告
+- `include` 列表搭配只由 `*` 组成的 `exclude` 模式（例如 `exclude: ["*"]`）是无效配置，因为永远不会同步任何内容：`sync` 会跳过该 target 并报告错误，`status` 与 `doctor` 也会显示它，`target` 与 `project` 命令、target list TUI 和仪表板都会拒绝保存。没有 `include` 的 `exclude: ["*"]` 仍然可以使用
 - `include` 先应用，然后是 `exclude`
 - `diff`、`status`、`doctor` 以及 UI drift 检测都使用过滤后的预期集合
 - 在 symlink 模式下，filters 会被忽略
@@ -591,8 +615,7 @@ Agent sync 支持全部三种模式（merge、copy、symlink），与 target 的
 在未开启 Developer Mode 的 Windows 上，merge 模式会复制 agent 文件而不是链接它们，并打印
 `! <target>: agents file links need Windows Developer Mode; copying instead`；参见
 [Windows 疑难解答](/docs/troubleshooting/windows#file-links-need-windows-developer-mode-copying-instead)。
-只有定义了 `agents` path 的 target 才会收到 agent 同步——目前是 Claude、Cursor、
-OpenCode 和 Augment。完整列表参见
+只有定义了 `agents` path 的 target 才会收到 agent 同步。完整列表参见
 [Agents — Supported Targets](/docs/understand/agents#supported-targets)。
 
 Orphan 清理、`.agentignore` 过滤，以及 per-target include/exclude filters

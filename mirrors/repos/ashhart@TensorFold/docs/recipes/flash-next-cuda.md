@@ -75,7 +75,8 @@ and copy duplicate BF16 rows after the readers join. Hash history and FP32 row s
 On Linux these rows use positional reads by default; `TF_FLASHNEXT_PLE_IO=mmap` retains the mapped reader,
 and `pread` selects positional reads explicitly. MLX tables retain the mapped path.
 `TF_FLASHNEXT_WARM_AHEAD=1` enables next-chunk file hints; unset or `0` leaves them off. Hints derive IDs from the future token
-prefix without changing a sequence history, issue on the caller and leave no borrowed worker after return.
+prefix without changing a sequence history, issue on the caller by default (or on a scoped helper thread joined before return
+when `TF_FLASHNEXT_WARM_ASYNC=1`), and leave no borrowed worker after return.
 These I/O choices need cold-storage and served-token A/B gates before a performance claim.
 
 Raw completion prompts of at least 16 tokens gain a kept end mark after they have been served once, when the
@@ -97,6 +98,8 @@ its path.
   layer reads 512 blocks of 4 keys a row, chosen by the model's block indexer, as the Python engine does.
 - `--parallel N` admits N streams. Each stream's caches are its own: about 110 MiB of DeltaNet state and the n-gram
   tail, plus 28 KiB a token of keys, values and indexer keys, and with drafts its MTP head's cache.
+- `TF_CUDA_CARVEOUT=1` (experimental, GB10, one rank) keeps one stream's first attention planes in the display
+  carveout, and the memory budget counts them out of device memory; see [CUDA](cuda.md).
 - `--no-drafts` serves without the MTP head; `"draft": false` on a request does the same for that request.
 - `TF_FLASHNEXT_READOUT_ROWS` (default 64, `0` never) is the rows from which the hyper-connection read-out takes the prompt
   tiles. Same bits either way; `128` keeps 16-stream decode rounds on the row kernels, up to 7% quicker on a GB10.

@@ -30,7 +30,7 @@ A game is a local HTML/ESM project under workspace `games/<id>/`. HTTP and MCP o
 - **`openmotion_game_validate`**: checks entry dependencies, CSP/host allowlists, and recursively inspects local relative ESM `import` graphs from `index.html`.
   - When a game uses `logic.js` (or is multiplayer), `validate` runs the deterministic 50-tick `GameRuntime` smoke check (`ctx.random()`, `ctx.now`, `ctx.tick`; no `import`/`require`/`Math.random`/`Date.now`).
   - Solo games authored with custom modular ESM entries that do not import `logic.js` validate cleanly via their ESM graph without false `logic.js` errors.
-- **`openmotion_game_simulate`** (for games using `logic.js`): runs seeded deterministic ticks (`players` 1–4, `maxTicks` 1–10000, up to 100,000 scripted inputs, 32 KiB summary via optional `summarize(state)`). Verify `reference` terminal win, explicit weak route struggling/losing, and `idle` terminal loss (`over: true, winners: []`). Never build a fake stub `logic.js` for open sandbox/3D worlds just to call `simulate`; verify those through `openmotion_game_playtest` and `window.__omGame.runSelfTests()`.
+- **`openmotion_game_simulate`** (for games using `logic.js`): runs seeded deterministic ticks (`players` 1–4, `maxTicks` 1–10000, up to 100,000 scripted inputs, 32 KiB summary via optional `summarize(state)`). Verify the reference score, phase changes and terminal outcome. For full rules engines, verify that the weak route struggles or loses and that idle play reaches a terminal loss (`over: true, winners: []`). Never build a fake stub `logic.js` for open sandbox/3D worlds just to call `simulate`; verify those through `openmotion_game_playtest` and `window.__omGame.runSelfTests()`.
 
 ## 3. Server-Owned Playtest & Cover Capture
 
@@ -43,14 +43,14 @@ window.__omGame = {
   getState() { /* cloned snapshot: { selfId, players: { [id]: { connected: true, x, z } }, phase, result } */ },
   getStats() { /* { fps, drawCalls, triangles, entities, tick, kinematics? } */ },
   sendAction(action) { /* optional validated input helper */ },
-  runSelfTests() { /* optional deterministic invariants: { [checkName]: { pass: true, detail: '...' } } */ },
+  runSelfTests() { /* required for new and edited games: { [checkName]: { pass: true, detail: '...' } } */ },
 };
 ```
 
 - `phase` should be `'loading' | 'ready' | 'playing' | 'explore' | 'sandbox' | 'win' | 'loss'`.
 - When `phase === 'loading'` (or `#start` is disabled during async GLB/media loading), `playtest` and `capture_cover` wait up to `waitForReadyMs` (0–30000 ms, default 10000 ms) before clicking `#start`.
 - **`openmotion_game_playtest` scripts** support `key`, `mouse`, `wait`, `action`, **`{ "type": "screenshot", "label": "midgame" }`**, and **`{ "type": "burst", "count": 4, "intervalMs": 100, "label": "strike" }`** (up to 8 total captures per client under `assets/playtests/`, automatically tiled into `contactSheetPath`). Always pass explicit `scripts` matching real bindings (pass `movementThreshold: 0` for non-moving puzzle/card games).
-- If `window.__omGame.runSelfTests()` or `getStats().kinematics` exists, `playtest` automatically runs/checks them and merges assertions alongside `playerCount`, `phase`, `scriptedMovement`, `mobileHorizontalOverflow` (`390×844`), and multiplayer `autoJoin`.
+- For a new or edited game, set `requireSelfTests: true` and fix any `GAME_SELF_TEST_FAILED` diagnostic before marking the game ready. The persistent ready gate applies to source written by Studio authoring tools. Local HTTP MCP requires write scope for strict playtests. Strict playtests on other workspace games still return failures for missing or failing suites. If `window.__omGame.runSelfTests()` or `getStats().kinematics` exists, `playtest` automatically runs/checks them and merges assertions alongside `playerCount`, `phase`, `scriptedMovement`, `mobileHorizontalOverflow` (`390×844`), and multiplayer `autoJoin`.
 - **`openmotion_game_capture_cover`** captures the visible game surface (`#game`, largest visible canvas, or DOM/SVG game stage) at 1280×720 (landscape) or 720×1280 (portrait) to `assets/cover.png` and sets metadata. `openmotion_game_update_meta` enforces ≥ 960×540 (16:9 ±5%) covers for landscape games and ≥ 540×960 (9:16 ±5%) or ≥ 960×540 (16:9 ±5%) covers for portrait games, plus concise `title`, `description`, `controls`, and `zh-CN` `i18n`.
 
 ## 4. Local Publish, Cloud Share (`web_publish`) & Offline ZIP (`exportZip`)

@@ -47,7 +47,7 @@ every engine passes through, not only through Claude Code's `--max-budget-usd`.
 | `error`                                   | Failure text, truncated to 500 chars. Absent when the turn resolved but the engine did not count it as succeeded (an interrupted or non-SUCCESS turn), so a failed row does not always carry one                                                                                                                                                                                                                                                                                                                                                                                            |
 | `refusalFallback`                         | `{ from, to, category? }` when the model refused and the engine re-ran the turn on another model (Claude Code’s refusal fallback, for example Opus 5.5 to an older Opus on a `cyber` refusal). Absent otherwise                                                                                                                                                                                                                                                                                                                                                                             |
 | `origin`                                  | `engine` on a turn the engine started itself (a `/loop` tick, a scheduled wakeup, a background workflow reporting back), not a send; absent on sends. Such a turn is its own row, never part of the row of a send that was waiting. A reply the engine gave without running a model (`localCommand`) has no row. Cursor reports a process's usage only as it exits, so a Cursor `/loop`'s whole usage lands on its last tick's row when the loop ends, on its own or by `session_interrupt`; `session_stop` ends it without that report, and the loop's usage is not recorded               |
-| `limited`                                 | `usage` or `rate` on a turn the engine refused on a usage or rate limit, after which the session moved to its next engine (`fallbackEngines`); the turn sent again there is the session's next row, under that engine's `engine` and `model`. Absent otherwise                                                                                                                                                                                                                                                                                                                              |
+| `limited`                                 | `usage` or `rate` on a turn the engine refused on a usage or rate limit, after which the session moved to its next engine (`fallbackEngines`); the turn sent again there is the session's next row, under that engine's `engine` and `model`. `budget` on a turn stopped while it ran because its session tree passed a `maxBudgetUsd` ([A turn in flight](#a-turn-in-flight)), a command's turn included, and one whose engine failed after the interrupt. Absent otherwise                                                                                                                |
 | `parent`                                  | The run id — workflow, council, fan-out, ultraplan, ultrareview or autoloop — when the turn belongs to one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `delegatedBy`                             | The session whose agent delegated the work, on a turn of an agent it started (`delegation`). Absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `nodeKind`                                | The kind of work the row was, when it is not a plain send: the caller's (`fanout`, `council`, …), or `compaction` (the summary turn of a compaction on an engine that cannot compact) or `aside` (a side question answered on a throwaway session of its own)                                                                                                                                                                                                                                                                                                                               |
@@ -83,11 +83,12 @@ clawo runs                                   # last 24h, table
 clawo runs --since 7d --engine codex         # one engine, one week
 clawo runs --session my-session --json       # raw rows + summary
 clawo runs --parent fanout-mh3k2x1a-b5f7c886 # every agent turn of one fan-out
+clawo runs --limited budget                  # turns stopped at a spend cap
 ```
 
 Over HTTP (GET query string or POST JSON body; the body wins). It takes `since`,
-`session`, `engine`, `parent`, `verified=true|false` and `limit` (default 200, the
-newest rows):
+`session`, `engine`, `parent`, `verified=true|false`, `limited=usage|rate|budget` (any other value answers 400)
+and `limit` (default 200, the newest rows):
 
 ```bash
 curl "http://127.0.0.1:18796/runs?since=24h&limit=200" -H "Authorization: Bearer $TOKEN"
@@ -98,7 +99,14 @@ Returns `{ ok, rows, summary }`, where `summary` carries `rows`, `costUsd`,
 `unverifiedRows` and a per-engine breakdown `byEngine`. The dashboard
 header shows the 24-hour figure from the same endpoint.
 
-Programmatically: `manager.getRunLedger({ since, session, engine, parent, verified, limit })`.
+Programmatically: `manager.getRunLedger({ since, session, engine, parent, verified, limited, limit })`. The table's
+STATUS column reads `stopped at spend cap` for a `budget` row and `<kind> limit, moved to the next engine` for a
+`usage` or `rate` one.
+
+A turn the engine started itself to report background work (an `origin: 'engine'` row) keeps its own row when a
+send waited for it (`awaitBackground`); the send's `usage` adds its spend, but the send's row does not. Its whole
+text is written to `~/.claw-orchestrator/runs/engine-turns/<session>/` (readable by its owner only), named on the
+session's `engineTurns` as `textPath`.
 
 `since` takes a relative window (`30m`, `24h`, `7d`, `2w`), an ISO timestamp or
 epoch milliseconds; one it cannot parse widens the query rather than emptying it.
@@ -111,7 +119,7 @@ workflow run (`solve`, `goal`, `fanout`, council, a custom spec) ends, the kerne
 writes one **run row** to `~/.claw-orchestrator/runs/outcomes/<day>.jsonl`: `runId`,
 `workflow`, `state`, `outcome` (`verified` / `refuted` / `unverified`), `costUsd`,
 `durationMs`, `cwd`, `contractId`, `evidenceId`, `error`, the `branch` an isolated run
-saved to, `clawoVersion`, and `agents` — the run's spend by engine, model and engine
+saved to, `parentSession` (the session a mode or a delegated job ran the run for), `clawoVersion`, and `agents` — the run's spend by engine, model and engine
 version (`engineVersion`), from its turns under the run's id and from its goal nodes,
 whose turns run inside their session and are not turn rows (a goal's `engineVersion`
 is the one the process read for its engine). A goal that moved engines on usage limits
@@ -145,16 +153,23 @@ Raise maxBudgetUsd or start a new session to continue.
 ```
 
 The refusal is a typed `BudgetExceededError` carrying `session`, `engine`,
-`spentUsd` and `capUsd`, and it happens **before** the engine is spawned.
+`spentUsd` and `capUsd`, and it happens **before** the engine is spawned. A turn that
+passes the cap while it runs is stopped within about 15 seconds ([A turn in flight](#a-turn-in-flight)).
 
 Notes:
 
 - The check is "has the cap been reached", not "would this turn exceed it" — a
-  turn's cost is unknown until it finishes, so the last allowed turn can overshoot.
-  Size the cap accordingly.
+  turn's cost is unknown until it finishes, so the last allowed turn can overshoot,
+  by up to what it spends between two readings, or all of it on an engine that reports
+  nothing mid-turn. Size the cap accordingly.
 - A cap of `0` or a negative number means _unset_, not _refuse everything_.
 - Claude Code still receives `--max-budget-usd` as well: an in-CLI stop happens
-  earlier and therefore costs less than an after-the-fact refusal.
+  earlier and therefore costs less than an after-the-fact refusal. The CLI's cap counts
+  a workflow's background agents too; when it stops them it says so on stderr with its
+  running total (`Budget limit reached ($2.15 of $2); stopping background agents.`, 2.1.337),
+  which the session takes as its spend, and the stopped work no longer counts as pending.
+  A delegated agent or a mode's child on Claude Code gets what is left under the caps over
+  the session as its own cap, so the CLI stops there too ([Modes, delegates and runs](#modes-delegates-and-runs)).
 - `session_list` / `GET /session/list` expose `costUsd`, and `budgetUsd` and
   `budgetExhausted` when a cap is set, so a stalled session shows _why_ it stopped
   taking turns.
@@ -170,6 +185,81 @@ Notes:
   the goal's own limits. A workflow run's own `maxBudgetUsd` does stop a goal node
   while it runs, once the engine has reported the spend
   ([`workflow.md`](./workflow.md#native-goal-loops)).
+
+### A turn in flight
+
+A cap checked only between turns would let one turn run past it for as long as it runs (an agy `/teamwork` runs
+for hours). So a turn that runs under a cap — its own session's, or that of a session it works for: a planner's
+for its executor, a delegating session's for its agents, a swarm's coordinator for its workers, the session a mode
+or a run was started for — is also measured while it runs. Every 15 seconds clawo adds up the session tree's spend,
+counting each running turn with what its engine reports so far (`ISession.liveSpend`). Past the cap it interrupts
+the turn the engine's own way, kills the engine's process tree if the turn has not ended 10 seconds later, and
+kills it again with `SIGKILL` 10 seconds after that. The send then ends with:
+
+```
+Budget exceeded for session "lead" (claude): spent $5.1200 of $5.0000 cap. The turn in flight on session "lead-d1" was stopped. …
+```
+
+The partial reply stays in `output`, the result has `budgetLimited: true` (as does a `session_command` result), and
+the turn's ledger row has `ok: false`, the same error and `limited: 'budget'`. A send whose engine fails the
+stopped turn instead of answering throws a `BudgetExceededError` with `stoppedTurnOf` set to the session whose turn
+was stopped. A cap passed between a send's turns — moving to another engine or account, or waiting for the
+workspace — sends no further turn, and the error has no "turn in flight was stopped" sentence.
+
+Background work is held to the cap the same way. A send waiting for it (`awaitBackground`) has it measured from the
+session's spend when the wait starts, the base moving to the landed spend after each turn that reports part of it;
+past the cap the work is stopped by stopping the engine process, so the session takes no further turn, the result
+has `budgetLimited: true` and the error says `The background work in flight was stopped.` A turn the cap stopped has
+the background work it launched stopped with it, and nothing waits for that work: the error ends with `the
+background work its turn launched was stopped with the engine process (N not reported back)`. Work the engine
+stopped at its own cap (Claude Code's `--max-budget-usd`, above) sends no report: a wait for it ends there, with
+`budgetLimited: true` and the cap's message. Work that stopped counting without reporting back (a grok run past
+its time) ends a wait with `error` saying it may still be running, rather than as work that reported back.
+
+What each engine reports mid-turn:
+
+| Engine      | Read while the turn runs                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `claude`    | Each request's usage on the stream, sub-agents included, priced from the registry; pending background sub-agents' requests between turns too                                                                                                                                                                                                                                                                                              |
+| `agy`       | The turn's own steps, and its members' transcripts as they grow (`/boost`, `/teamwork`, `/swarm` agents)                                                                                                                                                                                                                                                                                                                                  |
+| `acp`       | The agent's `usage_update` cost, or its extension's turn reports, sub-agent sessions included; between prompts, while a background run counts (`acp:grok`), the turns its workers report, which stay out of the session's totals. grok 2.0.13's workers report zeros on the stream: their spend is read from grok's record of the session (`grok usage`) and added to the session's when the run reports back, so a cap sees it only then |
+| `codex`     | The thread's rollout and its sub-agents', read as they grow; while a review runs on a short-lived app-server, its reviewer's rollout                                                                                                                                                                                                                                                                                                      |
+| `codex-app` | The thread's live usage, and a reviewer's rollout                                                                                                                                                                                                                                                                                                                                                                                         |
+
+`grok` in print mode, `cursor`, `opencode`, custom engines and A2A agents report nothing until the turn ends, so
+they are capped by what their totals show between turns. Where the engine prices only at the end of a turn the
+reading is an estimate, which is why `budgetExhausted` follows the turn's final spend.
+
+### Modes, delegates and runs
+
+What a session's work starts spends under the session's caps, and counts in its tree as it spends:
+
+- A delegated agent, and a mode's child on another engine, is a session working for the session: its spend is in
+  the session's tree, live, and stays there after it stops. It starts with what is left under the caps over the
+  session as its own `maxBudgetUsd`, so an engine that enforces a cap of its own stops there too, on spend clawo
+  cannot read while it runs (Claude Code counts a workflow's agents against `--max-budget-usd`); the tree's caps
+  hold it from what clawo reads as well.
+- `auto` takes no native mode whose agents' spend is seen only when it reports back (`spendAtEnd`: grok's ACP
+  `/deep-research` and `/workflow`) for a session with a spend cap over it, natively or in a child: it runs clawo's
+  version, which the cap holds as it spends. A route the caller or the defaults file names still takes it.
+- A workflow run started for the session (a mode on clawo's route, a delegated mode job, a workflow its agent wrote)
+  counts through its link to the session (`RunRecord.parentSession`), live while it runs and after; the run's outcome
+  row names `parentSession`. Its cap is the least of the spec's own `maxBudgetUsd` and what is left under the caps
+  over the session, and a mode is refused before a run starts when nothing is left. A run under a session's cap
+  holds its own caps under that.
+- A mode's result says what it cost: `mode.costUsd`, and `mode.members` with each agent's engine, model, role, tokens
+  and cost (a clawo run's from the run ledger's rows for it). The run's spend is counted once, through the link, not
+  charged to the session again. A native route reports the larger of what its turns reported and what the session
+  spent while the mode ran: background work the turn left, and spend the engine reported with no turn (Claude Code's
+  running total when its own cap stopped a workflow), are only in the second. A Codex review run as a command (an
+  RPC) has its spend in the send's `usage`. A mode's text past 20,000 characters is written to
+  `~/.claw-orchestrator/runs/modes/`, a delegated reply to `runs/delegates/<session>/`, both readable by their owner
+  only.
+- Inside a run: each map item's session is capped by the node's `maxBudgetUsd` held to its share of what is left of
+  the run's; a fan-out's agents and goal agents each get an even share of what is left; a swarm node's cost is its
+  coordinator's and its workers'; a goal's judges' spend is the node's (`data.judging.costUsd`, their turns ledger
+  rows under the run), and they and best-of-n's selection judges share what is left of the run's budget evenly, none
+  running once it is spent (the selection's reason says so).
 
 ### Zeroing a model's pricing
 
@@ -215,17 +305,17 @@ Where the engine reports usage, those counts are the engine's own. Where it does
 not, the wrapper falls back to `estimateTokens()` (characters ÷ 4) and the row is
 flagged `tokensEstimated: true`; the CLI marks those costs with a trailing `~`.
 
-| Engine      | Token counts                                                                                                                                                                                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `claude`    | Engine-reported, including the **cost** (see below)                                                                                                                                                                                                                  |
-| `codex`     | Engine-reported                                                                                                                                                                                                                                                      |
-| `codex-app` | Engine-reported                                                                                                                                                                                                                                                      |
-| `grok`      | Engine-reported — and so is the **cost**: this engine reports `total_cost_usd`, which the wrapper passes through instead of pricing tokens from the registry, so registry drift cannot affect a grok row                                                             |
-| `acp`       | Agent-reported when the prompt response carries `usage`. Cost is the agent's own `usage_update` figure when it sends one in USD, else priced from the preset's `pricing`, else 0. Never estimated — see [`multi-engine.md`](./multi-engine.md#acp-agents-engine-acp) |
-| `cursor`    | Engine-reported (`usage`: input without cache reads, which are added on top), else estimated; priced as the model Cursor reports                                                                                                                                     |
-| `opencode`  | Engine-reported when the run JSON carries `tokens`, else estimated. The **cost** is opencode's own per-step `cost` when it reports one, else priced from the registry                                                                                                |
-| `agy`       | Engine-reported when the result event carries usage, else estimated                                                                                                                                                                                                  |
-| `custom`    | Depends on the CLI; estimated when it emits no usage                                                                                                                                                                                                                 |
+| Engine      | Token counts                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `claude`    | Engine-reported, including the **cost** (see below)                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `codex`     | Engine-reported. A thread taken up with `resumeSessionId` or a fork is billed from the totals its rollout already holds, its earlier sub-agents' included, so only the session's own turns count. A turn that ends with no `turn.completed` (interrupted, stopped at a cap, timed out, failed) is billed from the newest totals its rollout recorded, a lower bound the next completed turn brings up to date                                           |
+| `codex-app` | Engine-reported                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `grok`      | Engine-reported — and so is the **cost**: this engine reports `total_cost_usd`, which the wrapper passes through instead of pricing tokens from the registry, so registry drift cannot affect a grok row                                                                                                                                                                                                                                                |
+| `acp`       | Agent-reported when the prompt response carries `usage`. Cost is the agent's own `usage_update` figure when it sends one in USD, else priced from the preset's `pricing`, else 0. Never estimated. When a background run reports back, an extension that reads the agent's own record of the session (`grok`: `grok usage <id>`) adds what it counts beyond what the stream reported — see [`multi-engine.md`](./multi-engine.md#acp-agents-engine-acp) |
+| `cursor`    | Engine-reported (`usage`: input without cache reads, which are added on top), else estimated; priced as the model Cursor reports                                                                                                                                                                                                                                                                                                                        |
+| `opencode`  | Engine-reported when the run JSON carries `tokens`, else estimated. The **cost** is opencode's own per-step `cost` when it reports one, else priced from the registry                                                                                                                                                                                                                                                                                   |
+| `agy`       | Engine-reported when the result event carries usage, else estimated                                                                                                                                                                                                                                                                                                                                                                                     |
+| `custom`    | Depends on the CLI; estimated when it emits no usage                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 How a `claude` row's cost is taken:
 

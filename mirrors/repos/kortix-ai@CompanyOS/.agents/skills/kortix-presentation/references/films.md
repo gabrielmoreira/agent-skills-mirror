@@ -37,8 +37,14 @@ apps/web/src/app/[locale]/presentations/film/
   engine/time.ts         FPS, bar grid, easings, interp, spring, stagger
   engine/film.tsx        Stage, Seq, useFrame, Player, render hook
   films/launch/*         the launch film: scenes, beats, cues
+  films/stories/*        one 4:5 film per scroll story (see Story films)
+apps/web/src/app/[locale]/presentations/card/
+  registry.ts            CARDS: one share card per story and the index, and the PNG each writes
+  cards.tsx              the cards: a story still plus its first two lines; the index grid
+  [card]/*               the route the card script renders (noindex)
 apps/web/scripts/film/
   render.ts              frames → MP4 (Playwright + Chrome + ffmpeg)
+  card.ts                share cards → 1200 × 630 PNGs in apps/web/public
   soundtrack.py          synthesized score + SFX at cue frames → audio.wav
   sfx/                   ElevenLabs sound effects, fetched once
 ```
@@ -92,6 +98,89 @@ kit (`positioning.md`, `concepts.md`, `claims.md`). No invented metric. `Northwi
 | 9 | 23–24 | 46–50 s | "Triggers fire at night. It improves itself." cron → session → change request on its own skill | clock chip, second green payoff | chime |
 | 10 | 25–28 | 50–58 s | "Open source. Yours down to the metal." `kortix init` · `kortix ship` · Kortix Cloud / your servers / on-prem · 20,000+ GitHub stars | terminal type, chips rise | breakdown, filter sweep, lift |
 | 11 | 29–31 | 58–64 s | Brandmark, tagline, `kortix.com` | hold still, fade to black | final chord, tail |
+
+## Story films — one per scroll story
+
+A story film is a 4:5 cut of one scroll story (`/stories/<slug>`) for the
+LinkedIn and X feeds. It plays the story's problem and its turn, stops before
+the ending, and its last frame sends the viewer to the story. Route:
+`/presentations/film/story-<slug>`.
+
+```
+films/stories/
+  story-scene.tsx   StoryScene: mounts the story's scene and draws it at a story time; Caption; EndCard
+  story-art.tsx     each story's stage children (canvases, props), as its page renders them
+  scenes.tsx        STORY_SCENES: each story's scene factory, art and stage class (films and share cards)
+  story-film.tsx    storyFilm(plan) → FilmDef: shots, camera, captions, cues, score
+  index.tsx         the six plans
+```
+
+- **The scene is the story's own.** A scroll story draws its whole picture
+  from story time `t` alone (`features/marketing/stories/engine/scroll-story.ts`).
+  `StoryScene` calls the same scene factory the page calls and draws it at the
+  `t` the plan gives for each film frame. A film frame is the page at that
+  scroll position.
+- **Stage 540 × 675, rendered at `--scale 2` → 1080 × 1350.** At that width
+  the story draws its phone layout, and the props take their phone classes.
+  The live player on a desktop browser applies the desktop classes to the
+  props: check stills in render mode (`?render=1`), not in the player.
+- **A plan is shots in beats** (0.5 s), each with a story-time range, `ease`
+  or `run` (a time-lapse), and an optional caption. `turn` names the shot the
+  score turns on: the riser lands there and the groove starts. Shots before
+  the turn add up to whole bars.
+- **Words.** Every caption is the story's own `content.ts` line, so the film
+  says only what the page says. The accent marks the agent words only
+  ("Agents", "cloud computer"), as the art draws agents in the same blue. The
+  story's kicker is left out: it is too small to read over the art in a feed.
+  The last frame is the story's title, one `tease` line written for the film,
+  and the story's address, over the story's own last frame and its backdrop.
+- **Captions sit 84 px above the bottom edge**, clear of a feed player's
+  controls. When a caption crosses busy art, move the shot's story-time range
+  or give it a `delay`, not a scrim.
+- **Render.** The score needs numpy and scipy (`python3 -m venv <dir> &&
+  <dir>/bin/pip install numpy scipy`, then put `<dir>/bin` first on `PATH`).
+  Render from a production build: a dev server draws its own toolbar on the
+  stage.
+
+  ```bash
+  PATH=<venv>/bin:$PATH bun apps/web/scripts/film/render.ts story-go-home --url http://localhost:<web> --scale 2
+  ```
+
+- **Posting.** The link goes in the reply (X) or the first comment
+  (LinkedIn), tagged `?utm_source=x|linkedin&utm_medium=social&utm_campaign=story_video_<slug_with_underscores>`.
+  The "Kortix · Stories" dashboard splits story visitors by `utm_campaign`, so
+  each film's visits show on their own row.
+
+## Share cards — one per scroll story
+
+Each scroll story's Open Graph image is a still from its own scene, with its
+first two lines (brand decision D46, `kortix-brand` `art-direction.md`,
+"Scroll-story share cards"). The stories index has one too: its heading
+beside the index's grid of story stills.
+
+- **A card is a page.** `/presentations/card/<slug>` draws the card at
+  1200 × 630, top left. A story card mounts `StoryScene` with the story's
+  entry in `STORY_SCENES`, so the card is the page's picture at one story
+  time. `STORY_CARDS` in `cards.tsx` holds, per story: `t`, the theme of the
+  words, the stage (`width` wider than the card moves the art right; `zoom`
+  below 1 draws it smaller) and `shade` (the stage's background behind the
+  words).
+- **Tune in the browser.** `?t=`, `?w=` and `?zoom=` override the card's
+  values, so a new still needs no rebuild: open
+  `/presentations/card/<slug>?t=2.5`, then copy the values into `cards.tsx`.
+- **Render.** `bun apps/web/scripts/film/card.ts [slug ...] --url http://localhost:<web>`
+  captures each card at 2× and scales it to 1200 × 630 (lanczos) into
+  `apps/web/public/marketing/stories/<slug>-share.png` (the index:
+  `stories-share.png`). No slug renders all seven. A dev server works: the
+  script hides its toolbars. Commit the PNGs.
+- **Check** each card at 600 × 315 (the size a feed shows): every line reads,
+  and nothing but the title line sits in the bottom 130 px, where X lays the
+  page title over the card.
+- **New file name, new card.** X, LinkedIn and the CDN keep an image by its
+  URL for up to 7 days. To replace a card that was already shared, give it a
+  new file name in `storyShareImage` (`features/marketing/stories/registry.ts`).
+  LinkedIn's Post Inspector refetches a page on request; X refetches on its
+  own schedule.
 
 ## Sound
 
@@ -152,3 +241,16 @@ A film is verified when all of these hold:
   404s. `films/<slug>/index.tsx` has no directive.
 - **Autoplay respects reduced motion.** `FilmPlayer` derives `playing` from the
   reader's choice, else `autoPlay && !prefers-reduced-motion`.
+- **`captureBeyondViewport: true` on every capture.** Without it, a busy
+  machine (two renders at once, or a browser test beside a render) left one
+  worker's whole chunk with an unpainted band of pure white at the bottom:
+  174 of 1350 device px, over the captions. The page and its viewport were
+  correct; the capture surface was not fully painted. 3 of 10 renders had
+  the band on 2026-12-07, 0 of 4 under the same load after the change. A
+  check that finds it: crop the bottom 60 rows of each frame and look for
+  flat 255.
+- **A module that the film registry imports and that calls `createContext` at
+  import time must be `'use client'`.** The registry runs in the server graph:
+  the story props import `@phosphor-icons/react`, and the route 500'd with
+  "createContext is not a function" until the art moved into
+  `films/stories/story-art.tsx`.

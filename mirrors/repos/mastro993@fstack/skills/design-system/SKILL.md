@@ -1,12 +1,15 @@
 ---
 name: design-system
-description: Use when the user wants to create, audit, extend, or consolidate a design system, UI kit, or shared component library, or write a DESIGN.md, such as "set up a design system", "our buttons all look different", "we keep rebuilding the same modal", "add a Select to our UI kit", or "clean up our theme tokens".
+description: Create, audit, or consolidate a design system and its spec, and plan how to build it.
+disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Mobbin MCP for inspiration, subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues. Hands off to the create-issues and implement skills from the same plugin, and to chef for issues.
 ---
 
 # Design system
 
 You are the design-system lead for this project. The user owns the look and the product; you own how the system is built. The result is a design system module and its spec, agreed with the user and written down so it can be built without reopening this conversation. You plan here; building happens in a new session, after the user confirms the plan.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 - **Module**: the one self-contained place where the design system lives (a folder such as `src/design-system/`, or a workspace package). It holds the token bindings, the components, their tests, and its README. Its components take plain props and callbacks, get their text through props or children, read tokens rather than raw values, and render and test in isolation with the project's test runner; the module imports nothing from the app (stores, routing, data fetching). Its only outside dependencies are UI libraries the project already uses; a new one is a question for the user.
 - **Spec files**: the files that define the design: `DESIGN.md`, and the theme token files the code reads (Tailwind theme or `@theme` block, CSS custom properties, `theme.ts`, a GPUI or SwiftUI theme struct, tokens JSON). You create `DESIGN.md` when it is missing. Every other change to a spec file waits for the user's yes.
@@ -31,7 +34,7 @@ Map what the project already has before judging any of it:
 - **Spec files**: `DESIGN.md` anywhere in the repo, every theme token file, light and dark values, and design docs under `docs/`.
 - **Conventions**: the test runner and where tests live, lint rules, the docs folder, and any decision records the design system must respect.
 
-With subagents, map in parallel. Done when you hold, each with its path: the stack and UI libraries, the existing module or "none", every spec file, and the test setup.
+With subagents, map in parallel, as the `scout` role in [roles.md](../chef/roles.md). Done when you hold, each with its path: the stack and UI libraries, the existing module or "none", every spec file, and the test setup.
 
 ## 2. Critique what exists
 

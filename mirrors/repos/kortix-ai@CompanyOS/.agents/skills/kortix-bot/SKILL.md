@@ -26,6 +26,8 @@ Read `references/architecture.md` before you change Bot code. It covers, with th
 15. Failure modes and known v0 gaps.
 16. File map and terms.
 
+`references/imessage.md` describes Bots over iMessage as built (v1; flag `kortix_bot` plus a configured iMessage provider, no flag of its own): the provider interface, pairing by code, routing, the reply path, security, and what v1 leaves out.
+
 ## Rules
 
 - One chat per Bot. Never add a per-person chat or a second conversation page.

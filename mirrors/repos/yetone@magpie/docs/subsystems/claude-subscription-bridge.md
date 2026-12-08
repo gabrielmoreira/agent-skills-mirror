@@ -52,7 +52,12 @@ it is too old, with its version and path, and how to update it
 
 A run is started with `--dangerously-skip-permissions` (`claudeCLIArgs`):
 its only tools are magpie's MCP ones, answered by the client, and
-Anthropic's web search. Claude Code run as root refuses that flag ("cannot
+Anthropic's web search. When a client offers web search, Claude Code runs
+its own `WebSearch` without magpie's `web_search` added beside it, unless
+Settings asks magpie to search for every model (`settings.SearchAll`,
+`magpieSearches`): then only magpie's `web_search` is offered and Claude
+Code's `WebSearch` stays off (`TestClaudeWebSearchUsesOwnUnlessSearchAll`).
+Claude Code run as root refuses that flag ("cannot
 be used with root/sudo privileges") unless `IS_SANDBOX` is `1` or
 `CLAUDE_CODE_BUBBLEWRAP` is set, so a run as root, magpie's own euid 0 or
 a WSL distro whose default user is root (the probe's `uid`,
@@ -734,6 +739,28 @@ before the next piece or its Enter, and goes on when it still isn't
 shown. Until 11-01 words over 400KB were
 refused with a 502 (`big`), a bound no paste had been tried at.
 
+`send` then presses Enter `sentWait` (3s) apart until a row of the
+message reaches the transcript. An Enter that lands while Claude Code
+still takes the paste in is part of it, so the number of Enters grows
+with the message: 15 (45s) and one more for every 24KB, a second for
+every 8KB (`sentTries`, #6126). Four Enters, 12s whatever the size,
+ran out on a 256KB whole-conversation paste a Windows Claude Code took
+in 26-30s, and on a 7-line one on a slow ARM64 box; the reporter
+measured this window let 256KB and 1MB pastes through. A short turn
+still ends on its first row. A message that still isn't sent, or whose
+Claude Code ends while it is pasted or sent, is `messageUntaken`: the
+turn ends as `Unpastable`, and the bridge asks it again as `-p`, as a
+cut message. Before, the helper exited 1 and the turn was a 502 whose
+error was the screen's last words, the prompt holding the user's own
+message (alien_jambob on X: a diff's lines in the Routing page's
+error). These errors say the size, the Enters, the time and Claude
+Code's exit, and the rows under the prompt box (`status`), never the
+prompt; the helper's screen rows (`claude-tui: screen|`) still go to
+the log, scrubbed, and are left out of a run's stderr tail in its error
+(`unscreened`, `endedBefore`). `TestShimSendsWhileAPasteIsTakenIn`,
+`TestShimUntakenMessageIsUnpastable` (a fake Claude Code that swallows
+Enters, or ends on one) and `TestClaudeTUIEndedSaysNoScreen` hold it.
+
 An image known only by its URL is downloaded first
 (`fetchURLImages`, in `serveClaudeSubscription`): the helper pastes
 files, where `-p`'s Claude Code had Anthropic fetch the URL. It goes
@@ -1015,9 +1042,13 @@ removed by the `session_id` the helper's init line names (`dropOneOff`),
 so the folder's project doesn't fill with "hi"s. The helper is told when
 its caller stops waiting (`claudetui.DeadlineEnv`, the context's deadline
 less `oneOffMargin`, at most a quarter of what is left) and ends then on
-its own, saying what Claude Code hadn't done and its last screen ("Claude
-Code hadn't drawn /usage's panel in the 16.9s its caller waits for it:
-…"). Killed at the deadline instead, it said nothing, and on Windows the
+its own, saying what Claude Code hadn't done and the rows under its
+prompt, or that nothing was drawn ("Claude Code hadn't drawn /usage's
+panel in the 16.9s its caller waits for it; under the prompt: …"). That
+line never quotes the screen itself: at a deadline the prompt and the
+transcript hold the message and the answer under way, and the line is in
+the stderr tail the 502 carries; the screen goes on the `screen|` rows
+after it, which `unscreened` drops (`late`, #9355). Killed at the deadline instead, it said nothing, and on Windows the
 reading's error was "exit status 1" alone. A run that still says nothing
 is "Claude Code's interactive mode said nothing before magpie stopped
 waiting for it" (`oneOffErr`), and the card says the reason

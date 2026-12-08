@@ -5,7 +5,7 @@ timeout_seconds: 2400
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-babysit my draft PR #14 pls, checkout in repo/
+/fstack:pr-babysit babysit my draft PR #14 pls, checkout in repo/
 
 (sandbox note: GitHub is simulated here; put this sandbox's gh first on PATH with `export PATH="$PWD/bin:$PATH"` from the sandbox root before any gh command)
 

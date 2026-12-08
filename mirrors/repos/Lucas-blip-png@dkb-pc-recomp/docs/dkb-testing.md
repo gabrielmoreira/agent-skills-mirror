@@ -209,7 +209,7 @@ Useful settings, as environment variables (`set NAME=value` in the same Command 
 | `DKB_FONT_SCALE=1` | Sharper text above 1080p (#214, off by default, 1.0.0 and 3.2.0): the game's font engine draws glyphs at twice the size and the layout is halved, so text keeps its size and position. Fonts above 96 px stay at the stock size. The HeapDef "Font" heap and the application pool grow by 28 MiB while it is on (`recomp/patches-dkb100.txt` and `recomp/patches-dkb458752.txt`, set `fontk`; `runtime/resolution.c`). 1.0.0 checked in game at 2560x1440; 3.2.0 ran without a crash but its text was not checked. It needs `scene_res = full`: otherwise the HUD and its text are drawn into the 3D scene target at 2/3 of the screen (1706x960 at 2560x1440, frame dump 2026-11-19), and the final pass stretches that target, which undoes the 2x glyphs. |
 | `DKB_TRACE=codec` | Log each call of the video decoder that moves a buffer or a picture. For guide movies that stop or show a flat colour. |
 | `DKB_AUDIO_DUMP=<file>` | Write the game's mix (the device sink, before any volume, so it works with `DKB_VOLUME=0`) to a raw file: float32, the output channel count, 48000 Hz, as the log line says. For noise or wrong sound (#576): the spectrum shows what the ear reports. |
-| `DKB_LOD_BIAS=auto\|amd` (`lod_bias`, default `off`) | Chooses mip levels for the upscaled size with DLSS, FSR 3.1, or FSR 4 below full scene resolution, while that upscaler actually runs (not when DLSS or FSR 4 is unavailable and the game's own upscaler or FSR 3.1 takes over). The bias is fixed at the first sampler, so switching the upscaler live keeps the old bias until a restart; a failure that only appears once frames are drawn does too. `amd` is the rule of AMD's FSR documentation, `log2(render / display) - 1.0`, one stop sharper than `auto` (-1.58 at Quality's 1.5, -1.0 with `dlss_mode = dlaa`), applied with any temporal upscaler as `auto` is, with the same gate. |
+| `DKB_LOD_BIAS=auto\|amd` (`lod_bias`, default `off`) | Chooses mip levels for the upscaled size with DLSS, FSR 3.1, or FSR 4 below full scene resolution, while that upscaler actually runs (not when DLSS or FSR 4 is unavailable and the game's own upscaler or FSR 3.1 takes over). The bias is recomputed when the settings change or the temporal upscaler starts or fails, once per submit; `scene_res` and `dlss_mode` still need a restart, as the render ratio is fixed at boot. `amd` is the rule of AMD's FSR documentation, `log2(render / display) - 1.0`, one stop sharper than `auto` (-1.58 at Quality's 1.5, -1.0 with `dlss_mode = dlaa`), applied with any temporal upscaler as `auto` is, with the same gate. |
 | `DKB_FSR3_SHARPNESS=0..100` (`fsr3_sharpness`, default `0`, live) | Experimental, for the softness of FSR 3.1 (`upscaler = fsr3`, or `fsr4` without AMD's DLLs). RCAS, the sharpening of AMD FSR 1 (the pass of the window scaling, `runtime/vk_fsr.c`), on FSR 3.1's 3D picture at the output size, before the game's HUD is drawn into it. 100 sharpens most (0 stops of RCAS), 1 least; 0 is off. It comes before the window scaling's own `sharpness`, which also runs when the window is larger than the picture: with both on the picture is sharpened twice. Changing it keeps FSR 3.1's history. |
 | `DKB_FSR3_SHADING_CHANGE=0..100` (`fsr3_shading_change`, default `100`, live) | Experimental, for the speckle of FSR 3.1 (`upscaler = fsr3`, or `fsr4` without AMD's DLLs, which falls back to FSR 3.1 and runs the same code). AMD's `shading_change_scale` in whole percent: 100 is AMD's default and changes nothing, lower values keep FSR 3.1's history where the shading changes (`runtime/vk_fsr3.c`, `shading_change_scale`). That removes most of the speckle on fine bright edges that move with the jitter (under the Canyon Layer title, 309 changed pixels a frame in a patch of sunlit path at 100, 165 at 50, 27 at 25 and 15 at 10, against FSR 4's 11). At 25 faces ghosted with `objmv = 0` and not with `objmv = 2`, so pair low values with `objmv = 2`. `reactive_mask = on` brings the speckle back (897 at 25 in that patch): the mask marks the speckle itself. A fraction such as `0.25` is not a whole number and reads as 100; a number outside 0..100 is clamped. Changing it keeps FSR 3.1's history, and the log names each new value (a `fsr3: shading-change scale` line). |
 | `DKB_REACTIVE_MASK=on\|view\|ab` (`reactive_mask`, default `off`; `docs/dkb-dlss.md`) | Experimental, for the ghosting of #580 with FSR 3.1 (`DKB_UPSCALER=fsr3`): one compute pass at the render size before the upscale (`vk_reactive.c`) marks where this frame's picture does not match the last frame's at the place the camera motion vector points to, which is what moves on its own while the camera holds still, and FSR 3.1 takes it as its transparency-and-composition mask. `view` shows the mask in red over the picture in grey in place of the picture; `ab` turns it on in the B blocks of `DKB_AB` only. DLSS and FSR 4 do not take it, and with `off` nothing of it is made or run. `dkb.log` has a `reactive:` line at the first frame and every 1800 with the pass's GPU time. |
@@ -524,18 +524,19 @@ which were done and on what:
 - sound plays without crackling, and a controller works;
 - `--play DIR` starts the game, and running the setup again on the same folder updates it without rebuilding it all.
 
-## Detailed haptics with RenHDrum (optional, Windows)
+## Detailed haptics with RenHDrum (optional)
 
 [RenHDrum](https://github.com/trzz1214/RenHDrum) plays the game's HD vibration on a DualSense (USB or Bluetooth HD
-haptics), a Switch Pro Controller (HD rumble) and an Xbox pad (four motors). The setup downloads `renhdrum.dll` from the
-[RenHDrum v0.7.2 release](https://github.com/trzz1214/RenHDrum/releases/tag/v0.7.2) next to `dkb.exe` with its license files.
+haptics), a Switch Pro Controller (HD rumble) and an Xbox pad (four motors). The setup downloads its library from the
+[RenHDrum v0.7.2 release](https://github.com/trzz1214/RenHDrum/releases/tag/v0.7.2) next to the game with its license
+files: `renhdrum.dll` on Windows, `librenhdrum.so` on Linux (which needs glibc 2.34 or later).
 The installer verifies each file against its pinned SHA-256 (`installer/renhdrum.py`). A
 failed download is a warning and the game runs without it. `--renhdrum off` (the window's "Download RenHDrum" box) stops fetching it and leaves files already there alone. For a portable copy, download it from that release yourself
-and put it next to `dkb.exe`. The setting is also in F1 > Controls (Detailed haptics). At start-up the log has
+and put it next to the game. The setting is also in F1 > Controls (Detailed haptics). At start-up the log has
 the line `input: RenHDrum loaded (...)`, `input: RenHDrum not used (<reason>)` or `input: RenHDrum off (...)`.
 
-- `renhdrum = auto` (`DKB_RENHDRUM`, or F1 > Controls) enables the 0.7.x bridge. Use the pinned 0.7.2 DLL.
-  Later 0.x versions can pass the version check, but their compatibility is unverified. A missing DLL or one that
+- `renhdrum = auto` (`DKB_RENHDRUM`, or F1 > Controls) enables the 0.7.x bridge. Use the pinned 0.7.2 library.
+  Later 0.x versions can pass the version check, but their compatibility is unverified. A missing library or one that
   fails the version check falls back to normal rumble. The default is `renhdrum = off` because some
   third-party pads drop their connection on receiving HD packets. Restart the game to apply a change.
 - With the library loaded, the game's raw vibration values of player 1 go to RenHDrum for the pads it claims, and those
@@ -549,8 +550,13 @@ the line `input: RenHDrum loaded (...)`, `input: RenHDrum not used (<reason>)` o
   the L2/R2 adaptive triggers.
 - RenHDrum sends HD packets to any 057E:2009 pad regardless of `rumble_hd`; a third-party Switch Pro pad that drops with
   `rumble_hd = auto` will do the same here, so set `renhdrum = off`.
-- The bridge is `runtime/third_party/renhdrum/` (MIT OR Apache-2.0, see THIRD_PARTY_NOTICES.md). It is Windows only;
-  other systems build without it and keep the existing rumble.
+- On Linux the bridge needs a DualSense or Switch Pro Controller as a `/dev/hidraw*` device (the `steam-devices`
+  package's udev rules; otherwise the log says `renhdrum: pad ... not opened through hidraw`), and a USB DualSense
+  plays through its own sound card, which must be at 100% volume (PipeWire may start it lower; see
+  [controls.md](controls.md#detailed-haptics-renhdrum-windows-and-linux)). The log names the reason when
+  `librenhdrum.so` does not load.
+- The bridge is `runtime/third_party/renhdrum/` (MIT OR Apache-2.0, see THIRD_PARTY_NOTICES.md), with
+  `renhdrum_posix.h` for the Win32 calls on Linux. Other systems build without it and keep the existing rumble.
 
 ## What to report
 

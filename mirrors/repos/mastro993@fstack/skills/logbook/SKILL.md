@@ -35,7 +35,7 @@ Steps 1–2 keep the logbook while you work; steps 3–4 check it before the use
 
    Evidence is `commit:<sha>`, `file:<path>:<line>[-<end>]` (the lines' text is stored), or `entry:<id>`. Done when every fork has an entry written before the code acting on it, and every claim of a passing check has a check entry.
 
-3. **Verify.** When the work ends, before the final reply, spawn a fresh subagent as the verifier. When the harness lets you pick its model, pick one from another model family than yours: a model shares its own blind spots. Brief it with exactly this:
+3. **Verify.** When the work ends, before the final reply, spawn a fresh subagent as the verifier, started as the `judge` role in [roles.md](../chef/roles.md) from another model family than yours: a model shares its own blind spots. Brief it with exactly this:
 
    ```text
    You are the verifier of a logbook. Read and follow <skill-dir>/references/verifier.md.

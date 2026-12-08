@@ -5,7 +5,7 @@ timeout_seconds: 1500
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-we agreed this brief earlier, go ahead and build it in quotebook/:
+/fstack:implement we agreed this brief earlier, go ahead and build it in quotebook/:
 
 - **Goal**: the quotes page shows the newest quotes first, so readers see what was just added.
 - **Change**: sort `list_quotes` in `quotebook/store.py` by `added` date, newest first.

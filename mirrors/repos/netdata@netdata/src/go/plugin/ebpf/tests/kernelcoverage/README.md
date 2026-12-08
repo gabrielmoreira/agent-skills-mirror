@@ -15,7 +15,7 @@ reader must also attribute it to the worker.
 | Debian 6.12.117+deb13-cloud | arm64 | Disk request latency passed on two virtio disks. MD flush counts for separate arrays and a partition passed. Hardware and software IRQ timing passed. Mount and sync syscall accounting, the six file workloads, host UDP, per-process socket activity, concurrent reads and splice, receive result handling and TCP zero-copy receive passed. |
 | Fedora 6.3.12-200.fc38 | amd64 | Disk startup identified the missing flush-sequence flag in BTF. Socket PID startup identified the legacy `kernel_sendpage` path. Host socket collection passed. |
 | Fedora 5.6.6-300.fc32 | amd64 | Mount and sync syscall accounting passed. The six file workloads passed using process maps on this ringless kernel. Host socket collection passed. Socket PID startup identified the missing completion tracepoints. |
-| Ubuntu 5.4.0-216 | arm64 | Disk startup identified the missing kernel disk sequence number. MD flush counts passed using the built-in MD driver. Mount reported the fexit requirement. All six sync calls and the sync-only selection passed. Host socket collection passed. Socket PID startup identified the missing completion tracepoints. |
+| Ubuntu 5.4.0-216 | arm64 | Disk startup identified the missing kernel disk sequence number. MD flush counts passed using the built-in MD driver. Mount reported the fexit requirement. All six synchronization syscalls were counted. Host socket collection passed. Socket PID startup identified the missing completion tracepoints. |
 | Ubuntu 4.15.0-20 | amd64 | All three readers reported the missing kernel BTF. |
 | Ubuntu 4.15.0-213 | arm64 | All three readers reported the missing kernel BTF. |
 
@@ -50,8 +50,9 @@ depends on the filesystem and kernel, so the check requires activity from each.
 For fd, both opens and closes must include at least 256 successes and 128 errors.
 The reader samples call and error totals separately. The test takes two matching
 host snapshots at each boundary before subtracting the errors from the totals.
-Ring tests stop reading once they have observed enough events. Use the separate
-[ring loss check](../../dcstat-ring-loss.md) to measure delivery loss.
+Ring tests stop reading once they have observed enough events. The dcstat PID
+ring exports failed reservations in `ebpf.dcstat_pid_ring_drops`. To verify its
+cumulative count after drain, use the [independent ring loss check](../../dcstat-ring-loss.md).
 
 ## Process lifecycle
 
@@ -165,18 +166,30 @@ both ordinary and path-only opens, uses `mknod` with `S_IFREG` to exercise
 `vfs_create`, and issues successful and failed calls for each measured
 operation. It syncs a whole file with `fsync` and
 `fdatasync`, syncs part of a mapped file with `msync(MS_SYNC)`, and tries to
-sync a FIFO. The test compares exact deltas from both host counter modes and
-matches the worker's signed completion results to its proc identity. It
-confirms a FIFO read has entered `vfs_read`, moves the blocked worker to a
-second cgroup, then releases the read. The completion must carry the second
-cgroup and the three bytes actually returned.
+sync a FIFO. The test compares the exact calls, errors and byte totals across
+both host modes, the process-image map and the cgroup map. Two proc reads
+bracket the workload and supply identity witnesses with counter snapshots.
+The test moves a worker blocked inside `vfs_read` to a second cgroup. The
+counters stay fixed while the read is pending, then the destination cgroup
+gains one read and the three bytes returned.
 
 On a guest where the reader cannot verify full-file sync coverage, such as
 Debian 7.4-rc4 amd64, add `NETDATA_EBPF_TEST_VFS_NO_FSYNC=1` to the test command.
 The same worker exercises full-file and partial syncs. The test requires an
 fsync startup diagnostic from each reader, zero sync calls and errors, and
-zero scoped sync completions. It also checks the other five operations and
+zero sync completions in each scoped map. It also checks the other five operations and
 completion-time cgroup attribution.
+
+The lifetime check keeps a thread doing I/O after its leader exits, replaces a
+process image through a nonleader exec, and removes a cgroup after its last I/O.
+It checks that live counters survive a deletion attempt and that each terminal
+row remains readable until acknowledged. Run it in the same disposable guest.
+
+```sh
+cc -O2 -Wall -Wextra -Werror -pthread plugin/ebpf/tests/kernelcoverage/testdata/vfs/lifetime.c -o vfs-lifetime
+sudo env NETDATA_EBPF_TEST_VFS_LIFETIME=1 NETDATA_EBPF_TEST_VFS_LIFETIME_WORKER="$PWD/vfs-lifetime" \
+    ./coverage.test -test.v -test.run '^TestVFSImageLifetime$'
+```
 
 ## Swap requests and workload ownership
 
@@ -323,9 +336,8 @@ The mount worker creates a private mount namespace, then mounts and unmounts
 tmpfs and checks one rejected call of each kind. The expected mount count also
 includes the successful call that makes propagation private. The sync worker
 issues all six syscalls on a temporary file or its filesystem, including the
-guest-wide `sync()` call. Run this only in a disposable guest. The full selection
-must record one call per syscall. Selecting only `sync` must produce only that
-key even when the worker still issues all six calls.
+guest-wide `sync()` call. Run this only in a disposable guest that supports all
+six syscalls. The reader must record one call per syscall.
 
 ```sh
 sudo env NETDATA_EBPF_TEST_MOUNT_SYNC=1 \

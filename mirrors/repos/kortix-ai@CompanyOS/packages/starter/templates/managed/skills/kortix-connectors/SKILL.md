@@ -195,8 +195,8 @@ kortix connectors add acme --provider mcp --url https://mcp.acme.com/mcp --trans
 kortix connectors add acme --provider openapi --spec https://acme.com/openapi.json --apply
 ```
 
-Without `--apply`, `add` edits the `kortix.yaml` of the clone you are in
-(`kortix workspaces clone`; `/workspace` has none at boot), landed through a change request. A
+Without `--apply`, `add` edits the `kortix.yaml` of the folder you are in
+(`kortix config pull <dir>`; `/workspace` has none at boot), saved with `kortix config push` (`kortix-system`). A
 server URL that neither the catalog publishes nor the workspace already has
 needs a one-time approval of that exact URL: the answer is
 `custom_connector_needs_human` with a `setup_url`. Hand the human the link;
@@ -343,9 +343,9 @@ for the viewer. Load `kortix-system` → `<credentials>` for secure intake.
 - Confirm irreversible work before a destructive call.
 - `rm --apply`, `add --apply`, `catalog install` and the `policy` and
   `policy-sets` commands change `kortix.yaml` on the default branch at once,
-  with no change request. Run them only for what the human asked. To change
-  it through a change request, edit `kortix.yaml` in your clone and open one
-  (act on its outcome line: `kortix-system`); merging one that changes
+  with no change request. Run them only for what the human asked. Otherwise
+  edit `kortix.yaml` in a `kortix config pull` folder and save it with
+  `kortix config push` (do what it prints: `kortix-system`); a change to
   `connectors`, `policies` or `policy` needs `workspace.connector.write`.
 - Never write a key, token or password into a file: code, `kortix.yaml`
   (`headers:` included) or `.env`. Store it with `kortix secrets set` or

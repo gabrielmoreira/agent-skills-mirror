@@ -1,3 +1,5 @@
 interface:
   display_name: "Technical Writing"
   short_description: "Write and review docs, READMEs, RFCs, PRs, and commits that readers act on correctly the first time"
+policy:
+  allow_implicit_invocation: false

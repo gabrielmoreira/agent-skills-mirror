@@ -1,6 +1,7 @@
 ---
 name: writing
-description: 'Use when writing or editing prose that people will read, such as emails, messages, announcements, reports, release notes, or posts, or when the user asks to make text clearer, plainer, shorter, or less AI-sounding ("this reads like a bot wrote it", "humanize this").'
+description: Write or edit text people will read, such as emails, reports, and release notes, in plain, human language.
+disable-model-invocation: true
 ---
 
 # Writing

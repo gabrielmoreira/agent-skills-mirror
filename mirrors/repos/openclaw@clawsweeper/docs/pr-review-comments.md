@@ -225,8 +225,9 @@ Its start event remains searchable for orphan recovery. Successful generation
 updates the receipt, not the lease or verdict. The receipt writer checks the pull
 request's live state even when generation produced a report. If the pull
 request closed during review, the receipt explains that no verdict was published.
-Failure to persist either terminal state leaves the workflow durably failed while queue completion
-still prevents a review loop. Scheduled PR claims recover the same trusted receipt and bind its
+Receipt edits use the shared bounded retry policy for transient GitHub failures.
+After retries are exhausted, failure to persist either terminal state leaves the
+workflow durably failed while queue completion still prevents a review loop. Scheduled PR claims recover the same trusted receipt and bind its
 ID to the active queue lease before editing it. Source-authority fallback waits for the acknowledgement
 lookup to resolve, with a bounded crash-recovery deadline, so it cannot normally
 enqueue a routed review before the receipt identity is durable. Webhook
@@ -383,7 +384,14 @@ path, low-value tests, missing end-to-end scenario). `worthIt: no` and
 `worthIt: needs_maintainer` add blocked Before-merge items. A PR judged not
 worth merging does not assign contributor proof or rank-up work, whether the
 review recommends keeping it open or closing it. Evidence, findings, maintainer
-decisions, and automation checks remain intact. Each
+decisions, and automation checks remain intact. A duplicate or superseded close
+recommendation likewise does not assign contributor proof, even while the PR
+remains open pending closure checks. It does not waive those checks. Rating
+guidance is only shown for keep-open reviews. While a maintainer decision is
+open, the public proof checklist and missing end-to-end scenario explain that
+the requested scenario applies if the current proposal is chosen; otherwise,
+proof must cover the selected approach. This presentation does not change the
+review prompt, stored assessments, ratings, findings, provenance, or proof gates. Each
 `overrides_without_reason` provenance entry adds a needs-changes item asking the
 author to explain or restore the original intent. Low-value tests never block.
 The rating is the reviewer's judgement: the rules rubric tells the model how
@@ -941,8 +949,8 @@ which leaves out bot and app comments and events: another bot posting or editing
 its comment while the review runs no longer skips every review label. Closes
 still compare the full source and timeline receipts.
 If a complete read proves this receipt changed, ordinary exact publication of
-a completed keep-open PR review requests a fresh review before publishing the
-verdict. This lets the retry publish readiness and retire intake labels together.
+a completed keep-open issue or PR review requests a fresh review before publishing
+the verdict. This lets the retry publish final labels and retire intake labels together.
 Captured activity before review completion can be reconciled; human activity in or after
 the completion timestamp's whole second blocks label updates. This preserves
 GitHub's timestamp precision even when `reviewed_at` includes milliseconds.

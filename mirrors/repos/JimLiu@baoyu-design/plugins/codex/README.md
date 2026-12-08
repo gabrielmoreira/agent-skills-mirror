@@ -28,7 +28,9 @@ codex plugin marketplace add openartifactsai/open-artifacts-codex
 
 Then install **Open Artifacts** from `/plugins` in the Codex CLI or the Plugins tab of the Codex or ChatGPT desktop app
 (or `codex plugin add open-artifacts@open-artifacts`), and start a new session. Codex runs plugin hooks only once you
-approve them in `/hooks` (again after each update); the tools work before that.
+approve them in `/hooks` (again after each update); the tools work before that. Codex CLI 0.174 and earlier skip the
+hooks of a plugin in this format (`/hooks` lists none to approve), and 0.176 runs them; until then comments reach an
+idle thread through `codex queue` (see [Send to agent](#send-to-agent)).
 
 Without network access to GitHub, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it to a permanent location and register that folder instead:

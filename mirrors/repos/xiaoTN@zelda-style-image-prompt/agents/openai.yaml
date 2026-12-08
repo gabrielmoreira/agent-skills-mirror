@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zelda-Style Image Prompt"
+  short_description: "Generate clean BOTW/TOTK live gameplay screenshots and composite pixel-accurate HUD overlays via code"
+  default_prompt: "Use $zelda-style-image-prompt to generate a clean Zelda-style gameplay screenshot and overlay pixel-accurate HUD via scripts/compose_hud.mjs."

@@ -1,6 +1,6 @@
 # Deploy
 
-Last verified: 2026-12-05
+Last verified: 2026-12-07
 
 Skillforge runs on your own Windows machine; it has no application server. The [public landing page](https://angelosp.github.io/skill-forge/) is a separate static GitHub Pages site.
 
@@ -10,13 +10,13 @@ Skillforge runs on your own Windows machine; it has no application server. The [
 | The CLI, `skillforge` (optional CLI-only setup) | Download the official release's `.tgz` | An npm installation, or an extracted package with the strict-lock installation below |
 | Landing page | The [Pages workflow](../.github/workflows/pages.yml) uploads only `site/` | `https://angelosp.github.io/skill-forge/` |
 
-**[v1.0.0](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) is the first official GitHub release.** Distribution is through [GitHub Releases](https://github.com/AngelosP/skill-forge/releases), not the npm registry. The npm package deliberately remains `private: true`; that flag does not control the repository's visibility.
+**[v1.2.0](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0) is the latest official GitHub release.** Distribution is through [GitHub Releases](https://github.com/AngelosP/skill-forge/releases), not the npm registry. The npm package deliberately remains `private: true`; that flag does not control the repository's visibility.
 
 The chat skill runs the CLI through its launcher, so a chat install still needs set-up source ([RUN.md](RUN.md#set-up)) or a `skillforge` command on `PATH`. The CLI tarball does not contain the chat skill or `install.ps1`.
 
 ## Install the chat skill
 
-1. Download **Source code (zip)** from the [official release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0), extract it into a folder you will keep, and set up the tool: [RUN.md](RUN.md#set-up). A Git checkout of that release is an alternative.
+1. Download **Source code (zip)** from the [official release](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0), extract it into a folder you will keep, and set up the tool: [RUN.md](RUN.md#set-up). A Git checkout of that release is an alternative.
 2. From `tools/copilot-skill-creator`, tell the launcher where the tool is:
 
    ```powershell

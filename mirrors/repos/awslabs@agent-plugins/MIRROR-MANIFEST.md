@@ -65,7 +65,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 5 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 6 | ✓ | [`plugins/amazon-location-service/skills/amazon-location-service/SKILL.md`](plugins/amazon-location-service/skills/amazon-location-service/SKILL.md) |
-| 7 | ✓ | [`plugins/aws-amplify/skills/amplify-workflow/SKILL.md`](plugins/aws-amplify/skills/amplify-workflow/SKILL.md) |
+| 7 | ✓ | [`plugins/aws-amplify/skills/aws-amplify/SKILL.md`](plugins/aws-amplify/skills/aws-amplify/SKILL.md) |
 | 8 | ✓ | [`plugins/aws-serverless/skills/api-gateway/SKILL.md`](plugins/aws-serverless/skills/api-gateway/SKILL.md) |
 | 9 | ✓ | [`plugins/aws-serverless/skills/aws-lambda-durable-functions/SKILL.md`](plugins/aws-serverless/skills/aws-lambda-durable-functions/SKILL.md) |
 | 10 | ✓ | [`plugins/aws-serverless/skills/aws-lambda-managed-instances/SKILL.md`](plugins/aws-serverless/skills/aws-lambda-managed-instances/SKILL.md) |

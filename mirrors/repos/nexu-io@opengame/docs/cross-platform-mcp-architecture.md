@@ -92,7 +92,7 @@ Both external transports support stateless MCP `2026-07-28`, including `server/d
 - **Streamable HTTP MCP (`POST / GET / DELETE /mcp`, `gateway/mcp-http.ts`)**:
   - Stateless requests use `POST /mcp` with the protocol version and method headers, plus the name header where applicable. See [the protocol details](mcp-phase1-tools.md#mcp-transports-and-versions).
   - Legacy sessions use `Mcp-Session-Id`, optional SSE framing on `POST`, server-push SSE on `GET /mcp`, and session termination on `DELETE /mcp`.
-  - Authenticated via SHA-256 hashed scoped Bearer tokens (`om_mcp_...`) managed in **Settings -> Local Agents -> Runtimes & Cloud Bridge** or `/motion-api/mcp/tokens` (`read` | `write` | `admin` scopes). In `cloud` mode or when `MOTION_MCP_REQUIRE_AUTH=1`, Bearer authentication is strictly mandatory.
+  - Uses SHA-256 hashed scoped Bearer tokens managed in **Settings → Local Agents → Runtimes & Cloud Bridge**. Direct loopback is the only token-free mode. Reverse proxy installations must enable `MOTION_MCP_REQUIRE_AUTH=1`. The [HTTP authorization contract](mcp-phase1-tools.md#local-gateway-http-authorization) describes discovery and the `read`, `write` and `admin` scopes.
 
 ### 3. Batch Content Optimization & Triggers
 

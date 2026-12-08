@@ -4,7 +4,7 @@
 
 Describe a repeatable task in plain English. Skillforge writes a reusable skill, then helps you test whether Copilot chooses it for the right requests and gets the work right. A skill is a folder of instructions, starting with `SKILL.md`, that Copilot can load when it needs them. You can work in Copilot chat or use the `skillforge` command line.
 
-[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) · [Full evidence](docs/BENCHMARKS.md)
+[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.2.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0) · [Full evidence](docs/BENCHMARKS.md)
 
 ## Fewer mistaken skill loads in Copilot
 
@@ -28,7 +28,7 @@ Read the unchanged [original results, interruptions and limits](tests/benchmarks
 
 Use **Windows, PowerShell, Node.js 26 (recommended), the GitHub CLI, and VS Code with Copilot chat**. Sign in with `gh auth login` using an account with Copilot access. Windows is the only platform tested live. Supported Node versions and prerequisite links: [setup guide](docs/RUN.md#prerequisites).
 
-Download the [**v1.0.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
+Download the [**v1.2.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.2.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
 
 ### 2. Set up the tool and chat helper
 
@@ -56,14 +56,16 @@ Restart VS Code and your terminal so they see the new environment variable. **Op
 ```text
 Use copilot-skill-creator to create a skill named meeting-actions in .skillforge\drafts\meeting-actions in this project. Turn meeting notes into action-items.md: one checklist item per action, with its owner and due date. Include only actions supported by the notes. Mark missing owners or dates as Not specified; do not invent information.
 
-Use claude-sonnet-5.5 to author the skill. Preview every paid command, show its maximum session count, and wait for my approval of that command. Show me the draft and its assumptions, then help me review and test it. Ask again before installing it in this project.
+Use claude-sonnet-5.5 to author the skill.
 ```
 
-Copilot should load the `copilot-skill-creator` helper, show a free preview, and wait. Creating and testing skills uses Copilot premium requests; each approval covers **one command**, not the whole workflow.
+The `copilot-skill-creator` helper tells Copilot to show a free preview of each command that spends premium requests, state the most sessions it can start, and wait for your yes to that command. It tells Copilot to show you the draft and its assumptions, help you review and test it, and ask again, naming the exact folder, before installing. You don't need to ask for those steps.
 
-**A draft is not an installed skill.** Review its instructions and assumptions, review the generated tests, and check both when it is chosen and whether its output is correct. Only then approve an install into your actual project with `--project <your-project-folder>`, or choose `--scope personal` for all projects. Without an explicit destination, installation uses the nearest `.git` folder or the current folder: from a clone that can be the Skillforge repository, and from a ZIP it can be the tool folder. Start a new chat after installing your skill.
+**A draft is not an installed skill.** After you review and test the draft, choose your project or a personal install for all projects. On the command line, use `--project <your-project-folder>` or `--scope personal`: otherwise installation uses the nearest `.git` folder or the current folder, which can be the Skillforge repository or tool folder. Start a new chat after installing your skill.
 
 For a copyable **free CLI creation preview**, explicit install destinations, and troubleshooting, follow [Create your first skill](docs/RUN.md#create-your-first-skill). No Claude installation or Anthropic account is needed. Skillforge is inspired by Anthropic's skill-creator, but is a separate tool built for Copilot.
+
+**New in v1.1.0:** a skill can optionally carry your own liked and disliked examples, so its outputs are judged by your taste, either by you or by an AI judge measured against you first. See [Judge style with your own examples](docs/RUN.md#optional-judge-style-with-your-own-examples).
 
 ## Is it safe to use?
 
@@ -72,7 +74,7 @@ Skillforge is careful with your money, your files and your secrets, and it says 
 **What it does to protect you:**
 
 - **It asks before it spends.** In Copilot chat, the skill tells Copilot to preview every command that starts AI sessions and tell you the most sessions it can start. Copilot then runs the command only after you say yes, and each yes covers one command. On the command line, `--dry-run` shows the plan for free. For tests and improvement loops, `--max-runs` refuses a plan that would start more sessions than you allow; the default is 60.
-- **It never overwrites your skills behind your back.** New and edited skills are written to a new folder. Generating tests writes only into a new or empty folder, and importing Anthropic's tests moves their file aside before writing the new one. For authored skills, only `apply --apply` and `install --apply --replace` replace an existing skill. They save the old version first and print the command that restores it. In chat, the helper tells Copilot to ask before either one. The helper's separate `install.ps1` setup copy overwrites matching files without an archive, as described above; preview it with `-WhatIf` first.
+- **It never overwrites your skills behind your back.** New and edited skills are written to a new folder. Generating tests writes only into a new or empty folder, and importing Anthropic's tests moves their file aside before writing the new one. For authored skills, only `apply --apply` and `install --apply --replace` replace an existing skill. They save the old version first and print the command that restores it. In chat, the helper tells Copilot to name the exact folder and ask again before it installs a skill or replaces one. The helper's separate `install.ps1` setup copy overwrites matching files without an archive, as described above; preview it with `-WhatIf` first.
 - **Tests run fenced in.** Each test session gets:
   - a fresh Copilot runtime that doesn't load your settings or installed skills;
   - a throwaway folder that is deleted afterwards;
@@ -100,7 +102,7 @@ The details, including what is only tested offline: [security.md](tools/copilot-
 | Doc | Covers | Read when |
 | --- | --- | --- |
 | [tools/copilot-skill-creator/README.md](tools/copilot-skill-creator/README.md) | The CLI: commands, examples, cost and safety, with links to its full docs | You want to use Skillforge |
-| [docs/RUN.md](docs/RUN.md) | Download, setup, first skill, settings, tests, troubleshooting | You are getting started or running the tests |
+| [docs/RUN.md](docs/RUN.md) | Download, setup, first skill, optional style judging with your own examples, settings, tests, troubleshooting | You are getting started or running the tests |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Installing the chat skill, rollback, CLI releases and GitHub Pages | You install, upgrade, release or publish the site |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Every study comparing Skillforge with Anthropic's skill-creator | You want evidence that it works, or plan a new study |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The parts of the repository and how they connect | You need the big picture before changing something |

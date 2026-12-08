@@ -23,9 +23,9 @@ Local AI app and inference engine for agents. Run open-weight LLMs locally — p
 
 <p align="left"><b>Desktop</b></p>
 <p align="left">
-  <a href="https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.0.0/Atomic.Chat_2.0.0_universal.dmg"><img src="https://img.shields.io/badge/macOS-Universal-000000?style=for-the-badge&logo=apple&logoColor=white" height="46" alt="Download for macOS" /></a>&nbsp;
-  <a href="https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.0.0/Atomic.Chat_2.0.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge&logo=windows11&logoColor=white" height="46" alt="Download for Windows" /></a>&nbsp;
-  <a href="https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.0.0/Atomic.Chat_2.0.0_amd64.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" height="46" alt="Download for Linux" /></a>
+  <a href="https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_universal.dmg"><img src="https://img.shields.io/badge/macOS-Universal-000000?style=for-the-badge&logo=apple&logoColor=white" height="46" alt="Download for macOS" /></a>&nbsp;
+  <a href="https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge&logo=windows11&logoColor=white" height="46" alt="Download for Windows" /></a>&nbsp;
+  <a href="https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_amd64.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" height="46" alt="Download for Linux" /></a>
 </p>
 
 <p align="left"><b>Linux packages</b> — from the Atomic Chat repository, updated by your package manager (<a href="#-running-on-linux">how to install</a>)</p>
@@ -123,6 +123,7 @@ Atomic Chat runs text, vision, image, video and audio models locally. Open **Set
 | Engine                                                                                         | What it runs                                                                                                                                                     | Where                                                           |
 | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | **Upstream [llama.cpp](https://github.com/ggml-org/llama.cpp)**                                | GGUF models; the official `ggml-org` build, with MTP. The default engine on Windows and Linux for the widest hardware coverage.                                  | macOS, Windows, Linux — CPU, Metal, CUDA, Vulkan                |
+| **[atomic-engine](https://github.com/AtomicBot-ai/atomic-engine)** | Fork of PolyStrata, optimised for low-mid devices and long agentic tasks | macOS, Windows, Linux — CPU, Metal, CUDA, Vulkan
 | **[atomic-llama-cpp-turboquant](https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant)** | GGUF models on our `llama.cpp` fork with TurboQuant KV cache (`turbo3` / `turbo4`) for faster, lower-memory quantized inference ("Atomic Llama.cpp Turboquant"). | macOS, Windows, Linux — CPU, Metal, CUDA, Vulkan                |
 | **[PrismML llama.cpp](https://github.com/PrismML-Eng/llama.cpp)**                              | PrismML's Bonsai models, whose 1- and 2-bit tensor types the other llama.cpp builds don't load.                                                                  | macOS, Windows x64, Linux x64 — CPU, Metal, CUDA, Vulkan, ROCm  |
 | **[MLX-VLM](https://github.com/Blaizzy/mlx-vlm)**                                              | MLX models, vision-language included, with DFlash, EAGLE-3 and MTP. Faster than llama.cpp on M-series chips for supported models.                                | macOS on Apple Silicon                                          |
@@ -159,6 +160,36 @@ FastFlowLM appears when core registers the provider, before its engine or driver
 The engines are driven by **[atomic-chat-core](https://github.com/AtomicBot-ai/atomic-chat-core)** — the core of Atomic Chat, in its own repository. It doesn't do inference itself; it manages the engines: downloads and launches backends, manages models, routes requests between local engines and cloud providers, and serves the OpenAI-compatible API on `:1337`. The desktop app ships a pinned core release; the core also runs on its own as a CLI (`atomic-chat-core serve …`) or as a library.
 
 ---
+
+## Benchmarks
+
+### Qwen4-35B-A3B on 7 NVIDIA GPUs · Atomic Engine vs llama.cpp vs Strata
+
+<img src="https://github.com/AtomicBot-ai/atomic-engine/blob/main/docs/bench-results/2026-12-05-qwen4-35b-7-nvidia/speed-chart.png" width="560" alt="Qwen4-35B-A3B decode speed on 7 NVIDIA GPUs: Atomic Engine, llama.cpp and Strata">
+
+On the same 31 GB AD-IQ3_S file, Atomic Engine writes **2.6 to 3.1 times faster than llama.cpp** on the 8 GB and 12 GB cards and about 2 times faster on the 24 GB and 32 GB cards. Strata can't load that file, so it ran Unsloth UD-IQ3_XXS (28.7 GB).
+
+**Test conditions:** engine revision [`d4e2ec90f`](https://github.com/AtomicBot-ai/atomic-engine/commit/d4e2ec90f87d777a64dcc22fd2f2c6f2330edfb8), llama.cpp v1.1.1 with default flags, the whole card for each engine, one warm request with 512 output tokens, temperature 0, thinking off. Decode is tokens per second after the first token, as each server reports it. See the [full report](docs/bench-results/2026-12-05-qwen4-35b-7-nvidia/README.md) for VRAM, llama.cpp with MTP and the exact commands. The [raw CSV](docs/bench-results/2026-12-05-qwen4-35b-7-nvidia/results.csv) has one row per card and engine with file hashes. The card folders next to it hold the raw logs with every streamed token.
+
+### Qwen4-35B-A3B · NVIDIA CUDA
+
+**62.8 tokens/s on an RTX 4070 Laptop with 8 GB VRAM and 16 GB system RAM** with IQ2_XS after a 2K-token prompt; 58.5 tokens/s after a 32K-token prompt. Higher-precision variants also ran on the same laptop.
+
+Each pair shows results for **2K / 32K input tokens**, with embedded MTP enabled and automatic expert placement. The two laptops were tested separately on Windows.
+
+| Hardware | AtomicChat quantization | Decode (tok/s) | TTFT (s) |
+| --- | --- | ---: | ---: |
+| RTX 4070 Laptop · 8 GB VRAM · 16 GB RAM | IQ2_XS | **62.8 / 58.5** | 2.54 / 31.85 |
+| RTX 4070 Laptop · 8 GB VRAM · 16 GB RAM | IQ3_S | 39.7 / 37.6 | 3.24 / 27.80 |
+| RTX 4070 Laptop · 8 GB VRAM · 16 GB RAM | Q4_K_M-Compact | 31.4 / 27.1 | 4.32 / 29.16 |
+| RTX 5090 Laptop · 24 GB VRAM · 32 GB RAM | IQ2_XS | 158.6 / 154.6 | 1.72 / 11.53 |
+| RTX 5090 Laptop · 24 GB VRAM · 32 GB RAM | IQ3_S | 151.6 / 156.5 | 1.37 / 9.29 |
+| RTX 5090 Laptop · 24 GB VRAM · 32 GB RAM | Q4_K_M-Compact | 142.8 / 121.5 | 1.64 / 10.54 |
+
+**Test conditions:** engine revision [`3ecf0da55`](https://github.com/AtomicBot-ai/atomic-engine/commit/3ecf0da554f430bd4014f8d2689ce8c9993c4f30), one native-worker observation per setting, 128 greedy output tokens, no prompt-prefix reuse. TTFT is time to first token, excluding model loading and tokenization. Decode measures the intervals after the first token. File-cache state, available memory, MTP acceptance and generated tokens can affect the measurements. These are not end-to-end agent benchmarks or equivalent-quality comparisons.
+
+Live VRAM-reserve changes were also tested: the worker shrank and restored expert slots without a process restart. See the [full CUDA report](docs/QWEN4_POLY.md#cuda-auto-measurements) and [raw CSV](docs/qwen4-cuda-auto.csv) for the comparison with the previous build, memory samples, output hashes and limitations.
+
 
 ### 🚀 Launch With
 

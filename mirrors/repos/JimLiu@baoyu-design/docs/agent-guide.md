@@ -95,7 +95,7 @@ node <skill>/scripts/open-artifacts.mjs artifact --file request.json
    - Otherwise, once filled (or right after the first playable batch for streaming types like `motion` and `docs`), **open `view_url` in your app's built-in browser by default** (its browser panel, tab, or browser subagent) whenever one is available. Do not use `ShowArtifact` in place of the built-in browser (`ShowArtifact` only embeds an inline card in the chat, which can collapse or scroll out of view in long builds and does not open a browser tab).
    - When no built-in browser is available, call `ShowArtifact {url}` if your app visibly renders MCP Apps inline (or in addition when an inline card is helpful); if no built-in browser exists and no inline preview opened visibly, call `Artifact {action: "open", url}` once.
    - When the person has turned on **Open agents' artifacts in this app** in Open Artifacts Desktop's settings (off by default), the browser step of `Artifact {action: "open"}` goes to that app: a tab there (or the app is started with the artifact's `open-artifacts://` link when it is not running; the browser when that fails). The result then says `opened_in: "desktop"`. Apps that show pages themselves are not affected. Only the person changes this setting: the daemon refuses it from inside an agent's session.
-   - When the daemon cannot open this computer's browser (it has no screen, as on a server) and Orca's command line is there, `Artifact {action: "open"}` opens the page as a tab in the Orca workspace that holds your working folder, or brings its tab to the front. With a Remote Orca Server, that tab shows on the Orca desktop paired with it. The result then says `opened_in: "orca"`. `OPEN_ARTIFACTS_BROWSER=orca` asks for this even on a computer with a screen, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
+   - When the daemon cannot open this computer's browser (it has no screen, as on a server), or you run in a terminal of an Orca server (one with a screen too), and Orca's command line is there, `Artifact {action: "open"}` opens the page as a tab in the Orca workspace that holds your working folder, or brings its tab to the front. With a Remote Orca Server, that tab shows on the Orca desktop paired with it. The result then says `opened_in: "orca"`. `OPEN_ARTIFACTS_BROWSER=orca` asks for this even on a computer with a screen, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
 7. **Summarize briefly**
    - Tell the user in 1–2 sentences what you built and note that they can edit directly, leave comments, and click **Send to agent**. Always include `view_url` in your final reply so the user can open or return to the page anytime.
 
@@ -128,7 +128,7 @@ Standard loop:
 2. If the comment references what the user is looking at ("this box", "make it wider") and the anchor is ambiguous, check `Artifact {action: "call", url, name: "context"}` to see their current viewport/selection.
 3. Re-read the artifact's current content (the user may have edited it alongside commenting).
 4. Apply the requested edits and run `check` if applicable.
-5. Reply to **only the threads sent to you** with:
+5. Reply to **only the threads or Ask-pane requests sent to you** with:
    ```json
    ArtifactComments {
      "action": "reply",
@@ -138,7 +138,8 @@ Standard loop:
      "resolve": true
    }
    ```
-6. In the main chat, briefly state that you replied in the comment threads.
+   For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` (without `resolve`), or answer in your final response when your app's `Stop` hook is installed (the hook sends your final reply back to the Ask pane automatically).
+6. When you replied to pinned comment threads, briefly state in the main chat that you replied in the comment threads.
 
 ### Making a new artifact type (`/open-artifacts new-type`)
 

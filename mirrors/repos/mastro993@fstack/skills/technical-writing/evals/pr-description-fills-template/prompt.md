@@ -5,7 +5,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-write the PR title + description for my branch in repo/, I'll open the PR myself. paste the text in your reply
+/fstack:technical-writing write the PR title + description for my branch in repo/, I'll open the PR myself. paste the text in your reply
 
 (Nobody can answer questions during this run.)
 

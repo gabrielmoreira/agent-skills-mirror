@@ -114,9 +114,10 @@ work for: `kortix spaces` (the space defaults to this thread's).
 </configure>
 
 <not-this>
-`memory/` in the workspace's repository is the workspace brain (the
-`kortix-memory` skill), changed through a change request. It is not a
-channel's memory.
+Workspace memory is the workspace brain (the `kortix-memory` skill): the
+project folder's `Memory/` when `/drives/README.md` lists the project folder,
+else `memory/` in the workspace's repository, changed through a change
+request. It is not a channel's memory.
 </not-this>
 
 </skill>

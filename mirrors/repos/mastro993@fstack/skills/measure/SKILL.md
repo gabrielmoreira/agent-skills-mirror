@@ -1,6 +1,7 @@
 ---
 name: measure
-description: Use when a question needs a number measured, such as speed, size, memory, or an eval score, or when a number someone else reported needs vetting, such as a benchmark claim in a pull request.
+description: Measure a number such as speed, size, or an eval score, or check a number someone else reported.
+disable-model-invocation: true
 ---
 
 # Measure
@@ -43,7 +44,7 @@ A **climb** chases one claim through many **attempts**, each one change measured
 
 2. **Attempt.** Rerun the frozen script with the **current kept state** as side A (what the caller has kept so far, the code as frozen until then) and the attempt as side B, and judge it yourself, as step 5 judges: every run passed its output check, and the gap between the medians is judged against the middle half. A large win's verdict is the fresh one step 3 gets. Hand the caller the record: number, run count, medians, middle halves, verdict. Done when the verdict is stated and the record handed over.
 
-3. **Fresh verdict.** Two results get a fresh subagent's verdict as step 5 gives it, with the frozen script as the script: any attempt claiming a **large win**, as that attempt's verdict, and, when the caller asks at the climb's end, the whole climb's kept diff against the code the climb started from, measured with the latest frozen script and reported as step 6 says. A large win alone reaches the climb's target or alone moves the number by a quarter or more against the current kept state. Big jumps are where skipped work, a stale cache, or a broken output check hide, and a wrongly kept jump steers every attempt built on it; they are rare, so the check stays cheap. Done when every large win, and the final kept diff once asked for, carries a fresh verdict or is marked not independent.
+3. **Fresh verdict.** Two results get a fresh subagent's verdict as step 5 gives it, the subagent started as the `check` role in [roles.md](../chef/roles.md), with the frozen script as the script: any attempt claiming a **large win**, as that attempt's verdict, and, when the caller asks at the climb's end, the whole climb's kept diff against the code the climb started from, measured with the latest frozen script and reported as step 6 says. A large win alone reaches the climb's target or alone moves the number by a quarter or more against the current kept state. Big jumps are where skipped work, a stale cache, or a broken output check hide, and a wrongly kept jump steers every attempt built on it; they are rare, so the check stays cheap. Done when every large win, and the final kept diff once asked for, carries a fresh verdict or is marked not independent.
 
 ## Eval scores
 

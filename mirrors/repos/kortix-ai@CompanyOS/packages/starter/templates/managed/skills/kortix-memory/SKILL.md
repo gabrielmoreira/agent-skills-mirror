@@ -1,6 +1,6 @@
 ---
 name: kortix-memory
-description: "Load to curate durable workspace knowledge in the shared repository memory."
+description: "Load to curate durable workspace knowledge in the shared workspace memory: the project folder's Memory/ or the repository memory/."
 ---
 
 <skill name="kortix-memory">
@@ -10,12 +10,31 @@ Workspace memory is curated, team-shared Markdown about the workspace's purpose,
 connections, conventions and decisions. Use the file tools, not the retired
 `memory` tool. Load `kortix-drives` before reading or saving memory: its
 `<memory>` routing table owns placement and privacy. Personal or private-channel
-facts never become repository memory merely because their folder is unavailable.
+facts never become workspace memory merely because their folder is unavailable.
 
-Read the routed index at task start, then relevant sub-files. For repository
-memory, read `memory/MEMORY.md` with `kortix files cat` without cloning;
-use the workspace's existing path if it has an older layout.
+Read the routed index at task start, then relevant sub-files.
 </overview>
+
+<where>
+`/drives/README.md` decides where workspace memory is. It is written when the
+session starts; the `## Memory` list of a turn is current, so when that list
+says the project folder is not mounted, the second row holds:
+
+| `/drives/README.md` | Workspace memory | Read | Write |
+| --- | --- | --- | --- |
+| lists the workspace's project folder (`/Project`, mounted at `/drives/project`) | its `Memory/` folder: `/drives/project/Memory/MEMORY.md` and its sub-files | `cat` through the mount | the file tools, in place: a save is live for every reader, with no change request |
+| says (or a turn's `## Memory` list says) the workspace's memory is in a project folder this session does not mount | out of reach in this session | not here: tell the user | not here: tell the user |
+| lists no project folder and does not say it is unmounted, and no turn says so either | the repository's `memory/` folder | `kortix files cat memory/MEMORY.md`, without a clone | a change request (`<writing>` step 5) |
+
+- With a project folder, mounted or not, never read or write the
+  repository's `memory/` for memory: it is no longer the copy people and
+  agents read.
+- A read-only project folder mount means you may read workspace memory but
+  not change it. Tell the user; never save the fact somewhere else.
+- The project folder exists but has no `Memory/` yet: workspace memory is
+  empty. Create `Memory/MEMORY.md` with your first fact.
+- Use the workspace's existing path when the repository has an older layout.
+</where>
 
 <when-to-load>
 Curate a durable fact, correct stale knowledge, reorganize the index, or run
@@ -23,10 +42,10 @@ a curator pass. Session state and facts already documented elsewhere do not belo
 </when-to-load>
 
 <file-layout>
-A new workspace has `memory/MEMORY.md` only. The usual sub-files:
+A new workspace has `MEMORY.md` only. The usual sub-files, in either place:
 
 ```
-memory/
+Memory/ (or memory/)
 ├── MEMORY.md           Index. `view` this first. One line per sub-file.
 ├── overview.md         What this project IS — purpose, shape, stakeholders.
 ├── connections.md      Third parties, MCP servers, channels, and connectors.
@@ -91,9 +110,10 @@ in the index. Keep `MEMORY.md` synchronized with additions and removals.
 2. Edit the existing topic file; create a kebab-case file only for a distinct topic.
 3. Keep entries factual and short. Delete wrong entries.
 4. Update `MEMORY.md` after adding, renaming or deleting a file.
-5. For repository edits, load `kortix-system` and follow `<change-requests>`
-   in a workspace clone. Never push directly to the default branch or merge
-   your own CR without the required user request and permission.
+5. In the project folder, save the file and you are done: there is no change
+   request. In the repository, load `kortix-system` and follow
+   `<change-requests>` in a workspace clone. Never push directly to the default
+   branch or merge your own CR without the required user request and permission.
 </writing>
 
 <curator>
@@ -108,8 +128,9 @@ passes. On each run the curator:
 2. Surveys recent workspace activity (git log since last run, recent
    merged CRs, session digests via `kortix sessions digest`).
 3. Decides what's worth keeping per the **rubric** above.
-4. CRUDs `memory/` accordingly.
-5. Opens one `memory: …` CR with the edits. It does not merge it.
+4. CRUDs workspace memory accordingly (`<where>`).
+5. In the repository: opens one `memory: …` CR with the edits and does not
+   merge it. In the project folder: the saves are the change.
 6. Leaves memory untouched when nothing is worth changing.
 
 Kortix manages this skill: an edit to it is replaced on the next update.

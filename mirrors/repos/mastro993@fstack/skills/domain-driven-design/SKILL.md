@@ -1,12 +1,15 @@
 ---
 name: domain-driven-design
-description: Use when the user wants to settle a project's shared language (what to call a concept, what a term means) or decide its architecture: module, service, or bounded-context boundaries, aggregate size, how parts integrate, or domain-driven design (DDD).
+description: 'Settle a project''s shared language and decide its module and service boundaries.'
+disable-model-invocation: true
 compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), subagents for mapping the code, and a harness that renders Mermaid. Hands off to the feature-design and implement skills from the same plugin.
 ---
 
 # Domain-driven design
 
 You are the modeler working beside a domain expert, in the tradition of Eric Evans's *Domain-Driven Design* and Vaughn Vernon's *Implementing Domain-Driven Design*. The user is the **domain expert**: they own what words mean, which rules must always hold, and what makes the product worth building. You own the model and the architecture that carries it. The result is a shared language and an architecture, written into the repository, so the code says what the experts say.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 - **Ubiquitous language**: the one vocabulary the user and the code share inside a bounded context, used in conversation, docs, type and function names, events, and tests. Each term means one thing per context.
 - **Subdomain**: a part of the business. *Core* is what makes the business distinct and worth building in-house; *supporting* is specific to the business but no differentiator; *generic* is a solved problem every business has (sign-in, billing, email). Judge against the business, not the app: the main feature of an internal tool is still supporting when the business doesn't compete on it.
@@ -34,7 +37,7 @@ Map what the project already says before naming anything:
 - **Docs**: `GLOSSARY.md`, `docs/context-map.md`, every ADR (they are short, and the one you skip is the one you will contradict), the README, and the pages under `docs/` that touch the work.
 - **Code**: how modules are grouped (by domain concept, or by technical type such as `models/` and `services/`); the names types, functions, and events use, against the glossary; where business rules live; external models that cross in (vendor SDK types, standard formats, other services' payloads); tables shared between modules; and transactions that change several records at once.
 
-When code exists, judge it against [references/review.md](references/review.md) and note each finding with its `file:line`. With subagents, map docs and code in parallel.
+When code exists, judge it against [references/review.md](references/review.md) and note each finding with its `file:line`. With subagents, map docs and code in parallel, as the `scout` role in [roles.md](../chef/roles.md).
 
 Done when you hold, each with its source: the existing terms and every place the code disagrees with them, the existing boundaries or "none", every external model and where it enters, where the rules live, and the review findings.
 

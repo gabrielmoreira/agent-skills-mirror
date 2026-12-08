@@ -479,6 +479,19 @@ win:
   put into words: no error text, and an account with no windows, no
   model tokens and no history is left out (`usageVendors`).
   `UsageFixtures` is the test and shot data (`UsageShots`).
+- **Settings › Billing** (`ui/connection/AgentBilling.kt`, `agent/Payments.kt`,
+  `agent/PaymentsSource.kt`) is desktop's Payments
+  (HappyAgentPaymentsSettings) over happy-cluster's `/v0/payments`, **read
+  only** (the user's call, for Play's Payments policy): the balance with
+  what is available and held, pending top-ups, a read-only cap line with its
+  meter, and the ledger with Show older (`GET /v0/payments/ledger`). No
+  buying credit, no card, no Stripe portal, no cap editing, no Custom Tab,
+  and no words pointing anywhere to buy: the phone sends only GETs. The row
+  is the Server group's last, shown only while `GET /v0/payments` answers
+  (`AgentSession.billingAvailable`, kept per connection, asked each time
+  Settings shows, never on connect; any refusal, 403 included, hides it
+  silently). The page reads again on `payments.updated`, `hello` and each
+  resume after the first.
 - **Settings › System monitor** (`ui/monitor/SystemMonitorSettings.kt`;
   desktop ce24ec454) is the machine the agent runs on, live, in Server after
   Members (`SystemMonitorTags.ROW`), listed where health says
@@ -1102,6 +1115,12 @@ Lean in `proofs/` (see its README for the theorems). Change the model with the c
   when lower (after the cluster's cutover a quiet tenant's head is `00000000-0000-7000-8000-…`);
   an empty snapshot cursor keeps the stream's; within the stream events only move it forward.
   The Feed's unread cursor forgets itself on such a hello too.
+- **Archiving** (API.md, "Archiving"): a task archives in two phases, its agent's cleanup run
+  first. Meanwhile the task is `status: "archiving"` and its agent (or a subtask being archived)
+  has `archivingAt`. Both read as archived (`JsonObject.isArchived()`, `WireAgent.archived`,
+  `WireTask.archived`, `AgentInfo.archived`). They leave every list, the subtask tree, search and
+  references at once, and stay out while the cleanup runs. An archive settles on the answer,
+  whether it says `archiving` or `archived` (`ArchivingTest`).
 - **A snapshot read mid-stream** (`withBootstrap(bootstrap, since)`) replays the events applied
   while it was read whose cursor is past its own, so it never undoes a newer change.
 - `lake exe vectors` (in `proofs/`) writes `app/src/test/resources/sync/*.json`;
@@ -1609,21 +1628,27 @@ change its wire behaviour on Android alone.
   (first)'s place (`createFirstServer`, `CloudCreateRoute(first = true)`,
   `CloudReserve`), the waitlist page (`CloudWaitlistScreen`, a
   `CloudFrame` `spread`: the ticket right under the bar, the title close
-  under it, the room left shared between the rest): the ticket stub,
-  Kirill's two-line note (the beta; then reserve and he emails the
+  under it, the rest stacked from the top): the ticket stub,
+  Kirill's note in one paragraph (the beta; then reserve and he emails the
   address, in bold, when it is their turn, or holds the handle till then),
-  his sign-off with X and Discord, and the handle's field with its name
-  check. Reserve and join waitlist is Create: `POST /v1/servers` with
+  his sign-off 8 under it ("[picture] Kirill, Happy co-founder", nothing
+  else), and 20 under that the handle's field with its name check 8 under
+  it. Its bar has no back and no ⋮: one ✕ at the end does what back did
+  (signs out on the way in, closes when opened over home). Reserve and join waitlist is Create: `POST /v1/servers` with
   the handle, then the server sign-in as Create's, but run on the page
   itself (`CloudReserveSignIn`, no new screen): it spins, and when it
   lands `ServerSignInState.Restricted(..., Waitlisted)` the page turns
-  joined in place, as iOS's and desktop's: "You’re on the waitlist!", the
-  same note, the field read-only with a green check at its end and
-  "@name is secured" under it in the secondary text, and in the button's
-  very place Set up Happy on my machine (`InstallDesktopRoute`, the start
-  screen's Pair my computer, over the page; its back returns here, still
-  signed in) with "Cloud is great, but why wait? …" straight over it
-  (`CloudFrame` `lead`). It is asked again
+  joined in place, as iOS's and desktop's, nothing moving: "You’re on the
+  waitlist!", the same note, the field read-only, its handle and `@` faded
+  (55%), "Secured" and a green check at its end, nothing under it; then, in
+  room kept empty while asking (`CloudFrame` `after`), "Don’t want to wait
+  your turn? Just message me :D" 28 under the status's room and 10 under it
+  one centred glass row: Email me (a `mailto:` `ACTION_SENDTO` to
+  `CloudWaitlistSpec.EMAIL`, its subject "Let me in: @name" and opening
+  line prefilled in the URI, `cloudWaitlistMailto`), X and Discord, 44 tall, kept 24 over the
+  button on a short screen. In the button's very place, Set up Happy on my
+  machine (`InstallDesktopRoute`, the start screen's Pair my computer, over
+  the page; its back returns here, still signed in). It is asked again
   every 15 s while shown (`PollWhileShown`, `ServerSignInFlow.recheck`),
   and at once on coming back; let in, the server opens into onboarding.
   A name to give, a ban or a failure hands the sign-in to
@@ -1652,8 +1677,8 @@ change its wire behaviour on Android alone.
   `CloudWaitlistRoute(closes = true)`). The page asks again at once, every
   15 s while shown and on coming back (`AgentConnections.recheckAccess`);
   let in, it closes and the server opens, through its onboarding. With a
-  usable connection already on the phone it offers no setup (no "Cloud is
-  great…", no Set up Happy on my machine). The page's words are
+  usable connection already on the phone it offers no setup (no Set up
+  Happy on my machine; the message row stays where it is). The page's words are
   `cloud_account_waitlist_*` (a server's own waitlist screen keeps
   `cloud_waitlist_*`). Let in, Happy Cloud skips the welcome and shows "Your servers"
   (`GET /v1/servers`; Steve's layout, drawn as iOS's `CloudServersViewController`
@@ -3347,9 +3372,7 @@ the stack, always in the tree so the stack keeps its place). Its header is
 the open account's picture and name, which opens the account menu
 (`AccountMenuDropdown`: switch, Add, Happy Cloud); then Home, Activity
 (its unread count), Artifacts, Plugins and Pipelines where the connection
-has them, then Sessions while a project has a conversation (none on Happy Cloud or
-with desktop's Hide projects; `AgentDrawerItems.sessions`), and Settings
-at the foot. Every item and the
+has them (`AgentDrawerItems`), and Settings at the foot. Every item and the
 header's switcher is Material's 56 pill, fully round (`AgentDrawerSpec.itemShape`;
 a card's 26 on it left flat sides, Kirill: "squished"), full width, which
 the header lights as one when pressed. The item for the
@@ -3362,18 +3385,11 @@ should also have hamburger menu"), the account's avatar, which is the
 account menu and switches as the drawer's header does
 (`AccountMenuButton`; Steve wants the instance's picture kept), the
 name and search; home lists the shared
-bot, bots and tasks alone (`AgentFeed.withoutPlaces`), as iOS's does.
-Projects' chats are the drawer's **Sessions** (Kirill: some still use
-them) and search's: `AgentSessionsRoute` (`ui/connection/AgentSessions.kt`,
-`MainPanelKey.SESSIONS`, "Sessions" is the catalog's `tabs.sessions`) draws
-`AgentFeed.projectSessions()`, live from home's feed: one home card per
-project in its order, every row home's 48 conversation row
-(`ConversationRow(lane =)`), all pressable, no folder rows. The project's
-own conversations come first, the first wearing the project's mark; then
-each worktree's in orderKey order, the first wearing `Octicon.GitBranch`
-(the same static glyph for all); the rest leave the 30 lane empty, so every
-title lines up. No subtasks; a worktree or project with no conversation is
-left out, and the item shows only while one is listed. Every home of an agent connection
+bot, bots, tasks, then Projects (`AgentFeed.withoutPlaces`): the
+projects, their conversations, worktrees and theirs, as the tablet's
+sidebar and desktop's sidebar draw them, and none with desktop's Hide
+projects (the user: legacy, but consistent with desktop). The drawer has
+no Sessions place. Every home of an agent connection
 starts so (`AgentHomeLeading`), the signed-out one and a Happy Cloud
 server's waitlist or ban included (Steve: "no hamburger menu ... it should
 be there"); their drawer has Home, the accounts and Settings, no places
@@ -3617,6 +3633,177 @@ pages; words are `strings_pipelines.xml` in every locale.
   uninstalling or installing it (`plugins.changed` and `features.updated`;
   with `--ez pipelines.feature.quiet true` no event, so the next read is
   refused 403).
+
+### Happy Messaging: a channel's and a DM's page
+
+`ui/messaging/ChannelScreen` is the agent chat's page (`ConversationScreen`)
+with people in it. It has no bar, list or composer of its own: keep it that
+way.
+
+- **Bar**: `ConversationBar` (`ui/conversation/ConversationBar.kt`), the one
+  bar both pages call, on the same glass (`GlassBarLayout`). The title is
+  "# name" (a DM: its people's names) and it and the status line are one
+  button that opens the details (people, topic, settings); the one action, a
+  people glyph where the agent chat has compose, opens them too. The status
+  line is the channel's topic, else its member count; a group DM's member
+  count; a DM with one person their role, else "Direct message". No faces in
+  the bar, no divider.
+- **Page**: the transcript runs under the bar and the dock; the dock (the
+  agent composer, `ChannelComposerDock`) floats on glass and rides the
+  keyboard, and is there while the messages load, so nothing moves when they
+  come. Opened on unread messages, the unread pill is put a third of the way
+  down with `requestScrollToItem` during composition, once the messages are
+  read and before their rows are first laid out (`ChannelTranscript`); never
+  place it from an effect after a layout.
+- **The sound of a person's message** (`messaging/HumanSound.kt`):
+  `res/raw/human.wav`, rendered by `app/src/main/sounds/render_human.py`
+  from the recipe every platform shares (run it again rather than edit the
+  file; `HumanSoundTest.theFileIsTheRecipe` compares them). In the app
+  `HumanSoundWatch` decides (someone else's, where the reader is told of
+  it, not the conversation on the screen, not a replay, once in 2 s) and it
+  plays only in the foreground, in the normal ringer mode, with Appearance's
+  Message sound on (`MessageSoundSetting`, this phone's). In the background
+  the push is heard instead, on the `humans` notification channel, which
+  has this sound. The agent's completion chime is another thing and is not
+  touched.
+- **Bubbles between people** (`ui/chat/PeerBubble.kt`, `PeerSpec`): the
+  numbers are the desktop's and iOS's too, so change them on every platform
+  together. Telegram's groups without the tails.
+  - *Ink*: the words stand evenly in the bubble by their ink in the
+    pixels, not by their boxes; `BubbleInkTest` measures it (L, R, T, B)
+    and fails outside the spec. The first line's capitals are 11.6 under
+    the top and the last baseline 12 over the foot; the ink starts 11 to
+    12.3 in and the time's or the mark's ends 12 short of the end. A time
+    on the words' line stands on their baseline (`TrailingLine.baseline`,
+    `BubbleFoot`'s `foot`); on its own line its baseline is 16 under theirs
+    (`PeerSpec.timeLine`). A name's line is dropped 2 (`nameDrop`) so its
+    capitals are where the words' would be.
+  - *Colours*: a name is `PersonColors.of(authorUserId)` (FNV-1a over the
+    ID's UTF-8, mod 7; vectors in `aPersonsNameColourIsTheSameOnEveryPlatform`).
+    The reader's own bubble is `OwnPeerBubble` (#006EE6, white on it) in
+    channels, DMs and agent chats alike; the agent chat keeps its own
+    geometry and ignores the bubble colour setting.
+  - *Pictures and recordings never move anything*: a tile's box is what
+    the message says of it and nothing read later (`MediaFlow`, the agent
+    chat's own rule): its stated size (a recording's poster's or a photo's
+    preview's where it states none, `MessagingMediaAccess.ref`), else its
+    thumbhash's shape, else the fallback (4:3 for a photo, 380 by 214 for
+    a recording). The thumbhash is drawn at once and the picture or the
+    poster dissolves in over it; a recording's length is the message's own
+    (`MediaItem.seconds`). A message's files are uploaded before it is
+    sent, so what is being sent already has the server's metadata and its
+    box is the one the server's copy takes. A recording is never posted
+    without a poster (`MessagingAttachmentDraft`: a frame of it, upright,
+    or a plain one of its shape; the fallback box is 16:9, as the
+    server's API.md has it). A send the server still refuses for one
+    (`409 poster_required`, `MessagingRefusal.PosterRequired`) uploads the
+    poster for the recordings it named and sends once more
+    (`ChannelFeed.deliver`, `MessagingSource.mendPosters`); refused again,
+    the message stays, failed, and the page says why
+    (`PosterRequiredTest`). `MediaStabilityTest` holds the bytes
+    back and reads every row's and tile's bounds each frame until they
+    come: the most anything may move is 0.
+  - *Sides*: where names and faces show (a channel, a group DM) another
+    person's bubble starts 48 in, after the face's lane (12, the 28 face,
+    8); in a DM with one person (`Person.named` false) theirs starts 20 in
+    and nobody has a name or a face. The reader's own ends 12 in
+    (`PeerSpec.far`) in every conversation: every own bubble, picture and
+    file ends on that one line, and no face lane is kept at that side
+    (`theReadersOwnEndOnOneLineInEveryConversationWhateverTheyHold`
+    measures each, right to left too).
+  - *Width*: at most 76% of the row and never past 480, and no wider than
+    the longest line and the padding: a wrapped paragraph is laid out
+    again at its longest line's width (`Prose.tightened`, which keeps the
+    first layout if a word would move) and a list is as wide as it draws,
+    so a bubble never fills its share with the words short of its end.
+    The time takes no room from the words: they break as they would
+    alone, and `BubbleFoot` puts it on their last line where that line,
+    12 (`PeerSpec.timeGap`) and the time fit the widest bubble, else
+    on a line of its own under them. `ProseKind.Peer`
+    lays the words out for that; since a share of the column can't be
+    turned back into the column to the pixel, the row itself reports the
+    column to the typesetter (`ProseKind.reportsColumn`).
+  - *Box*: desktop's (its main eaa46ad): 16 on a 24 line
+    (`PeerSpec.text`, not the agent chat's 25), 11 above and below
+    together (`peerPadding` splits it in whole pixels, the larger half on
+    top) and 11 at the sides, and none of a paragraph's own margins
+    (`BubbleFoot`'s `trimTop` and `trimBottom`): one line is 35 high, every
+    further line 24 more (two are 59), a time on its own line 16 more, a
+    name 20 more (55). `BubbleInkTest` holds 35 and 55.
+  - *Corners*: 16; inside a run the corners facing a neighbour of the run
+    are 6 on the author's side only (`PeerSpec.shape`). Alone, 16 all round.
+  - *Depth*: no outline; the shape again 1 lower in black at 8% (35% in
+    the dark) (`peerDepth`).
+  - *Gaps*: 2 inside a run, 8 between runs, 16 around a day's or the
+    unread pill. Every row has its gap above it and none under, so none is
+    counted twice. A run breaks on another author, five minutes, a new day
+    or the unread pill (`channelRows`).
+  - *Name and face*: another person's name is inside the first bubble of
+    their run (13/18 semibold in their own colour, `PersonColors`: FNV-1a
+    of the user ID's UTF-8 modulo seven, a light and a dark seven), never
+    above it; their face (28) is in the lane beside the run's last bubble,
+    foot to foot.
+  - *Time*: in every bubble, 11, at its bottom end, 11 in and 7 up; on the
+    last line where it fits, which keeps room for it (`BubbleFoot`), else
+    on a line of its own; "(edited)" before it. The reader's own bubbles
+    are filled (`OwnPeerBubble`: #006EE6 in both themes, words white, time
+    and mark white at 75%, drawn through `OnFillColors`); everyone else's
+    are white, #2C2C2E in the dark (`peerBubblePalette`). A deleted message
+    is one line.
+  - *Agent chats*: every person's bubble there is this one, through the
+    same code and not a copy of its numbers (`peopleRows` in
+    `ConversationScreen.kt` gives every `ConversationRow.User` its
+    `Person`, and `UserRow` draws it as a channel's): the reader's own
+    ends 12 in, filled, its time and mark inside it; another member's
+    starts 48 in with their name in their colour and their face in the
+    lane. Consecutive messages of one author are a run (2 between them, 8
+    before a run); an answer between ends it. Pictures sent with no words
+    are the bubble (`PeerMediaBubble`). Only the ground differs: the page
+    is plain (white in the light), so another member's bubble keeps the
+    gray preset's fill there, with the same shape and depth
+    (`ConversationRowActions.wallpaper`). `BubbleParityTest` shows the
+    same messages in a channel and in an agent chat and holds every
+    bubble's, time's, mark's, name's and face's bounds equal.
+- **Separators** (`ui/conversation/SeparatorPill.kt`, `SeparatorSpec`): a
+  day's pill where its messages begin ("Today", "Yesterday", the weekday
+  within a week, else the month and day, with the year when it isn't this
+  one; `DayLabels`), and the unread pill ("Unread messages" in #006EE6,
+  #6CB4FF in the dark, no line). A pill is 24 high, fully rounded, 12/16
+  semibold, 10 at the sides, white at 80% (black at 40% in the dark); its
+  row is 48 (16 over it, 8 under). The day at the top sticks 8 under the
+  bar while its messages scroll (`StickyDay`, an overlay read from the
+  list's layout): it takes over from its own pill exactly where that one
+  reaches the line (which is then not drawn, `LocalStuckDay`), and the next
+  day's pill pushes it out. Never move it from an effect.
+- **Wallpaper** (`ChannelWallpaper.kt`): one tile,
+  `drawable/messaging_wallpaper_light` or `_dark` by the app's theme,
+  repeated over the whole page under the bar, the messages and the dock, and
+  fixed while they scroll; the bar's glass draws it as its backdrop, and the
+  glass tints with `ChannelWallpaperSpec.ground`, which must be the tile's
+  own ground colour. The tile is the one every platform uses (320dp,
+  seamless line doodles, vectors made from the design's SVG): ground
+  `#EEF0F3` and ink `#DCE0E8` in light, `#181818` and `#272727` in dark;
+  change it on every platform together. The agent chat has no wallpaper.
+- **Attachments are the agent chat's.** A channel has no tile, viewer,
+  player or file card of its own, and must not grow one.
+  `MessagingMediaAccess` is the boundary: it turns a message's files into
+  `MediaRef`s and reads their bytes on the authenticated file lane; from
+  there `ChannelTranscript` uses the conversation's own
+  `ConversationMediaStore`, `PictureViewerHost` (zoom, paging through the
+  channel's pictures and recordings, dismissal, Share), the viewer's video
+  page, and `MediaOpener` with `MediaPreview` (a file opens in the app
+  where it reads as text, else in whatever on the phone opens it; a
+  message's menu shares it). Tiles show the server's preview or poster;
+  the viewer reads the file itself. Files are rows inside the bubble over
+  its words. Pictures and recordings with words go under the bubble as the
+  agent chat's do. With no words they are the bubble (`PeerMediaBubble`):
+  edge to edge, clipped to the bubble's own run corners, tiles square and
+  unlined (`LocalMediaBare`), the time in a dark pill 6 in from the bottom
+  end, a recording's length at its top start, and on the first of another
+  person's run their name in a bar over the picture, square where they meet.
+- `MessagingLayoutTest` pins all of this, the bar against the agent chat's
+  included; `MessagingShots` (with `HAPPY_SHOTS_DIR`) writes the pages and
+  an agent chat to hold them against.
 
 ## Autocomplete
 

@@ -159,7 +159,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 98 | ✓ | [`skills/firebase-security-rules-auditor/SKILL.md`](skills/firebase-security-rules-auditor/SKILL.md) |
 | 99 | ✓ | [`skills/firebase-ssr/references/angular-ssr.md`](skills/firebase-ssr/references/angular-ssr.md) |
 | 100 | ✓ | [`skills/firebase-ssr/references/nextjs.md`](skills/firebase-ssr/references/nextjs.md) |
-| 101 | ✓ | [`skills/firebase-ssr/references/remix.md`](skills/firebase-ssr/references/remix.md) |
+| 101 | ✓ | [`skills/firebase-ssr/references/react-router.md`](skills/firebase-ssr/references/react-router.md) |
 | 102 | ✓ | [`skills/firebase-ssr/references/token-transport.md`](skills/firebase-ssr/references/token-transport.md) |
 | 103 | ✓ | [`skills/firebase-ssr/SKILL.md`](skills/firebase-ssr/SKILL.md) |
 | 104 | ✓ | [`skills/firestore-rules-creation/SKILL.md`](skills/firestore-rules-creation/SKILL.md) |

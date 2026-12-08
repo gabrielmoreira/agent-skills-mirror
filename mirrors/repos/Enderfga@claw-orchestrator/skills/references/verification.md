@@ -29,6 +29,16 @@ which no check is recognised is refused at start rather than dropped.
 
 Concretely: there is no shell string anywhere. A `command` check is argv.
 
+**Contracts an agent writes.** A session's agent can hand clawo a contract of its own: in a workflow it writes
+(`authoredBy: 'agent'`, the `workflow/start` route; [workflow.md](./workflow.md#workflows-an-agent-writes)), in a
+member's `mode` there, in a mode it delegates, or in a mode a session working for its workflow runs. Such a contract is
+the agent's assessment, not the caller's: its checks may hold only `file` and `diff_policy` checks — `command`,
+`metric`, `http` and `screenshot` run on the host, and are refused unless the session itself runs commands unsandboxed
+with permissions bypassed — and a pass of it is **self-assessed**. The run ends `unverified`, never `verified`, with
+`outcomeReason` saying why, `RunRecord.selfAssessed.passed`, and `verification.selfAssessed: true` on `workflow_status`;
+a mode's result reads `verdict: 'self-assessed'`. A contract the caller supplies alongside (`delegation.contract`, a
+`contract` sent with the spec by the caller) decides as any other.
+
 ## Check types
 
 | Type          | Fields                                                                                                         | What it does                                                                                                                                    | Passes when                                                                                                              |
@@ -183,8 +193,8 @@ When the agent was sandboxed — Codex and `codex-app` by default (`workspace-wr
 no variable named like a secret in its shell), an explicit `sandboxMode` of `read-only` or
 `workspace-write` on any engine, or a `launcher` — a check with the server's environment would be the
 way out for that code: run outside the sandbox with every key the server holds. So in a run where any
-agent, goal, or fan-out or council agent worked in a sandbox, command and `metric` checks run with a
-**minimal environment**:
+agent, goal, fan-out or council agent, map item or swarm coordinator worked in a sandbox, command and `metric`
+checks run with a **minimal environment**:
 
 - kept: `PATH`, `HOME`, `USER`, `SHELL`, `LANG`, `TERM`, `TMPDIR`, `TZ`, `CI`, CA bundle paths, and the
   toolchains' own variables (`LC_*`, `XDG_*`, `NODE_*`, `npm_config_*`, `PYTHON*`, `PIP_*`, `UV_*`,
@@ -199,8 +209,12 @@ credential, which no check ever gets). `checkEnv: "minimal"` or `"inherit"` on t
 decides it either way. The evidence bundle records the mode, why, and the `passEnv` names
 (`checkEnv`), never a value; `clawo verify` prints it when the environment was minimal. `verify_run` has
 no record of who did the work and inherits unless the contract says `minimal`; Autoloop's gate decides by
-the Coder's engine. The base-commit run of a `metric` check, and every fix-on-red re-run, use the same
-environment.
+the Coder's engine. The checks of a mode's contract on its native and source routes
+([sessions.md](./sessions.md#modes)) get theirs from the agent that did the work — the session, or the child that ran
+the mode — as a run's get theirs from its agents: minimal when it ran sandboxed, as an agent held to a session that
+does not bypass permissions does, and the server's environment when it bypassed permissions unsandboxed. The SDK's
+`verifyRun` takes that agent as `agent`, and the tests as the mode found them as `baseTests`. The base-commit run
+of a `metric` check, and every fix-on-red re-run, use the same environment.
 
 ## Fix-on-red
 
@@ -211,7 +225,8 @@ ignored; only the re-run decides. Set it to 0 (the default) to disable.
 Each round's fixer is a session in the checks' directory, given every failing required
 check and its output, framed as data, with a 20-minute turn. It runs as the verifier
 node's `fixer` says (engine, model, permissions, sandbox; `solve` gives it the
-implementer's), otherwise on the default engine with `bypassPermissions`. Its cost
+implementer's), otherwise on the default engine, written into the run's spec when the run starts, with
+`bypassPermissions` (held to the session a run is for, as every agent of it is). Its cost
 counts toward the run's: under the run's `maxBudgetUsd` each fixer session is capped at what is left
 of it, and no further round starts once it is spent (the verdict is then the last run of the checks).
 The verifier's node timeout includes the fix turns.
@@ -267,9 +282,17 @@ whether it passed or not and runs again before every fixer round.
   refuted, since it changes what they do.
 - **Not considered:** installed dependencies (`node_modules/`, `vendor/`,
   `site-packages/`, `.venv/`), which ship their own tests and configs.
-- **Opting out:** set `"protectTests": false` when changing existing tests is the task.
+- **Told to the agents:** in a mode that writes under a contract, on every route, the
+  agents are told what the contract checks and what this check protects: the tests and
+  configuration that exist when the work starts, and `protectPaths`, may not be changed or
+  deleted, while a new test file of their own is fine.
+- **Opting out:** set `"protectTests": false` when changing existing tests is the task. The
+  paths the contract names in `protectPaths` stay protected: the check then covers those only.
 - **Where it applies:** kernel runs in a git repository with a `command` check that
-  protects tests, including a subflow's verifier, which uses its parent run's record.
+  protects tests, including a subflow's verifier, which uses its parent run's record,
+  and a mode's contract on the native and source routes ([sessions.md](./sessions.md#modes)),
+  whose tests are recorded before the mode's send and compared when the contract is
+  checked; outside a git repository such a mode reports the check as not checked.
   The record is taken only for such runs and for runs with a `subflow` node. A record
   git could not take in a repository fails the check, rather than letting the run pass
   unchecked. A run with no record (created before this check existed) reports it as not
@@ -382,7 +405,15 @@ is not a failure and it is not a pass. `clawo runs` prints it as `—` and
 words, because collapsing it into either bucket would let an unchecked run read
 as a checked one. A verdict that expired (see below) also reads `unverified`, and
 so does a run that declared a contract and ended without running it — that run
-ends `failed`.
+ends `failed` — and a run whose only passing contract was an agent's own (above).
+
+**Picking a winner.** A verifier with `candidates` checks each of a fan-out's worktree agents against the contract
+in a worktree of its branch, without fix rounds, ranks those that pass by a `metric` check, breaks a tie with
+read-only judges, lands the winner, and then verifies the landed tree as usual
+([workflow.md](./workflow.md#worktree-agents-and-picking-a-winner)). The pick is on the node's `data.selection`.
+Each candidate's checks include [protected tests](#protected-tests) against the tests as the run found them: the
+candidate's worktree was made from a commit, so only the files it changed, committed or not, are compared, and one
+that changed the tests its checks run is out and never landed.
 
 ## What the guarantee is, precisely
 

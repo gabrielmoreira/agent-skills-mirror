@@ -1,3 +1,5 @@
 interface:
   display_name: "Design System"
   short_description: "Audit, spec, and plan a consistent design system"
+policy:
+  allow_implicit_invocation: false

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `PrefectHQ/fastmcp` — 26 default patterns, 0 followed patterns, 21 file(s) materialized.
+Mirror of `PrefectHQ/fastmcp` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `PrefectHQ/fastmcp` — 26 default patterns, 0 followed patterns, 21 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 21 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -79,7 +79,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 18 | ✓ | [`examples/skills/sample_skills/pdf-processing/reference.md`](examples/skills/sample_skills/pdf-processing/reference.md) |
 | 19 | ✓ | [`examples/skills/sample_skills/pdf-processing/SKILL.md`](examples/skills/sample_skills/pdf-processing/SKILL.md) |
 | 20 | ✓ | [`skills/fastmcp-client-cli/SKILL.md`](skills/fastmcp-client-cli/SKILL.md) |
-| 21 | ✓ | [`skills/fastmcp-server/SKILL.md`](skills/fastmcp-server/SKILL.md) |
+| 21 | ✓ | [`skills/fastmcp-server/references/python.md`](skills/fastmcp-server/references/python.md) |
+| 22 | ✓ | [`skills/fastmcp-server/references/typescript.md`](skills/fastmcp-server/references/typescript.md) |
+| 23 | ✓ | [`skills/fastmcp-server/SKILL.md`](skills/fastmcp-server/SKILL.md) |
 
 ---
 

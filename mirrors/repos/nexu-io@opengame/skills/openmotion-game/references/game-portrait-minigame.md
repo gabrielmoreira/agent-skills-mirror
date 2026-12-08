@@ -17,7 +17,7 @@ Design around instant mobile pickup and long-session replayability:
 
 - **0–3 s immediate hook:** Title/start overlay shows the live animated playfield behind a single prominent `#start` button (no dense text walls); first tap enters gameplay immediately with an unmistakable visual target.
 - **10–20 s first payoff:** Deliver an early combo, burst, or micro-upgrade within the first 15 seconds using crisp hit-stop, juicy popups, and ascending pitch feedback.
-- **30–60 s cycle -> persistent meta:** Each quick round awards soft currency or stage stars saved safely in `localStorage` (wrapped in `try/catch` for restricted webviews) to unlock skins, power-ups, or higher chapters.
+- **30–60 s cycle -> persistent meta:** Each quick round awards soft currency or stage stars saved via async `window.OpenDesignGameSDK?.storage?.getJson` / `setJson` (render defaults immediately, hydrate asynchronously without clobbering newer session state, and fall back to `try/catch` `localStorage` when SDK storage is absent) to unlock skins, power-ups, or higher chapters.
 - **Offline-safe rewarded-ad hooks (optional, never blocking):** When the brief mentions revive, 2× coins, or IAA monetization, wire one clean optional button calling a local `requestRewardedBonus(reason)` helper that checks `window.__omRewardedAd?.show?.(reason)` and falls back cleanly to an instant simulated countdown/grant in local preview — never call external ad SDK URLs or crash offline.
 - **Clean local feel benchmarks (inspiration only, never edit read-only templates):** Study pacing and thumb readability akin to compact portrait arcade loops (`drift-dash`, `merge-bakery`, `sort-stack`, `pin-rescue`, `sky-runner`) while building original mechanics and art for the user's brief.
 

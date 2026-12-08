@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `HermannBjorgvin/Clawdmeter` — 26 default patterns, 0 followed patterns, 41 file(s) materialized.
+Mirror of `HermannBjorgvin/Clawdmeter` — 26 default patterns, 0 followed patterns, 42 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `HermannBjorgvin/Clawdmeter` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 41 |
+| Files         | 42 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -97,9 +97,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 36 | ✓ | [`firmware/src/boards/waveshare_lcd_183/CLAUDE.md`](firmware/src/boards/waveshare_lcd_183/CLAUDE.md) |
 | 37 | ✓ | [`firmware/src/boards/waveshare_lcd_2/CLAUDE.md`](firmware/src/boards/waveshare_lcd_2/CLAUDE.md) |
 | 38 | ✓ | [`firmware/src/boards/waveshare_lcd_21/CLAUDE.md`](firmware/src/boards/waveshare_lcd_21/CLAUDE.md) |
-| 39 | ✓ | [`firmware/src/boards/waveshare_lcd_4/CLAUDE.md`](firmware/src/boards/waveshare_lcd_4/CLAUDE.md) |
-| 40 | ✓ | [`firmware/src/boards/xingzhi_cube_183/CLAUDE.md`](firmware/src/boards/xingzhi_cube_183/CLAUDE.md) |
-| 41 | ✓ | [`research/clawd-official/CLAUDE.md`](research/clawd-official/CLAUDE.md) |
+| 39 | ✓ | [`firmware/src/boards/waveshare_lcd_35_c/CLAUDE.md`](firmware/src/boards/waveshare_lcd_35_c/CLAUDE.md) |
+| 40 | ✓ | [`firmware/src/boards/waveshare_lcd_4/CLAUDE.md`](firmware/src/boards/waveshare_lcd_4/CLAUDE.md) |
+| 41 | ✓ | [`firmware/src/boards/xingzhi_cube_183/CLAUDE.md`](firmware/src/boards/xingzhi_cube_183/CLAUDE.md) |
+| 42 | ✓ | [`research/clawd-official/CLAUDE.md`](research/clawd-official/CLAUDE.md) |
 
 ---
 

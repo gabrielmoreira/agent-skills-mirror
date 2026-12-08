@@ -85,12 +85,14 @@ keyless path for those cards.
      commands also ship `/algorithms` (Claude `/agentdescent:algorithms`,
      OpenCode `/agentdescent/algorithms`, Codex `/prompts:algorithms`) for
      list / show / run. To compare methods on the user's
-     own spec, offer `agentdescent tournament <spec> --algorithm default
-     --algorithm NAME` (same budget per arm; the winner is the best mean over
-     seeds, and a tie is reported as a tie). Run its `--dry-run` first and quote
-     the total call estimate before starting. Offer one only when the user asks
-     for a specific method or the artifact clearly fits it; the default recipe
-     for the kind is otherwise the right answer. Never invent a name -- `plan`
+     own spec, tournament is CLI-only: suggest the command to the user
+     rather than looking for a tool (same budget per arm; the winner is the
+     best mean over seeds, and a tie is reported as a tie). Ask them to
+     dry-run first and quote the total call estimate before starting.
+     Without MCP: `agentdescent tournament <spec> --algorithm default
+     --algorithm NAME`; run its `--dry-run` first. Offer one only when the
+     user asks for a specific method or the artifact clearly fits it; the
+     default recipe for the kind is otherwise the right answer. Never invent a name -- `plan`
      rejects it. The spec can carry parameters under
      `algorithm: {name, params}`; explicit `policies` / `evolve` fields in the
      same spec still override the algorithm's defaults. `plan` echoes what was
@@ -159,12 +161,15 @@ keyless path for those cards.
    beside `--usd-per-call` when a price is known). `--budget` is the older
    dollar bound: it is checked between rounds and can overshoot by a whole
    round.
-   To keep improving across sessions, offer `agentdescent campaign <spec>
-   --sessions N`; it works on a copy, reports the workspace/final target and
-   never touches the live target. Run its `--dry-run` first. A campaign has no
-   run id: install its result with the MCP `apply` tool using `from`=<final_target>
-   and `to`=<target> (dry_run=true first, then after asking without), or the CLI
-   form `agentdescent apply --from <final_target> --to <target> --dry-run`.
+   To keep improving across sessions, campaign is CLI-only: suggest the command to the user
+   rather than looking for a tool; it works on a copy,
+   reports the workspace/final target and never touches the live target.
+   Ask them to dry-run first. A campaign has no run id: install its result
+   with the MCP `apply` tool using `from`=<final_target> and `to`=<target>
+   (dry_run=true first, then after asking without), or the CLI form
+   `agentdescent apply --from <final_target> --to <target> --dry-run`.
+   Without MCP: `agentdescent campaign <spec> --sessions N`; run its
+   `--dry-run` first.
 4. **`start`**. It replies with `host_model_route` when the spec uses
    `host_model` -- report the route it actually got (`sampling`, or a CLI name)
    rather than assuming; only the sampling route dies with this session.
@@ -436,5 +441,7 @@ agentdescent evolve spec.json --max-calls N --detach
 agentdescent status <run_id>
 agentdescent show   <run_id>
 agentdescent apply  <run_id> --dry-run
+agentdescent tournament <spec> --algorithm default --algorithm NAME --dry-run
+agentdescent campaign <spec> --sessions N --dry-run
 agentdescent safety --archive PATH        # also: portfolio, audit <run_id>, exam
 ```

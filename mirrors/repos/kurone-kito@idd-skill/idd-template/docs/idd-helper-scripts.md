@@ -501,6 +501,10 @@ Use `--source-commit <sha>` to require an exact full commit ID.
 `--helper-argv-json` accepts a JSON array of strings; the values are recorded as
 invocation data and are never evaluated by a shell.
 
+`--source` and `--target` must sit inside the working directory or a root named
+by `--allow-root <dir>`; repeat the flag for more than one root. A path
+elsewhere is refused.
+
 `--distribution bind` explicitly asks the selection helper to persist a verified
 repository/session binding. Only authorized `created` and `reused` results exit
 zero. A refusal, partial result, or failed operation exits one and retains its
@@ -3916,7 +3920,9 @@ Node.js helper path.
   assuming pnpm. `--package-spec` (or a configured
   `helperRuntime.packageSpec`, same as `ephemeral-npx` below) pins the
   emitted `devDependencies` entry and install command to a reviewed
-  tarball, mirror URL, or commit archive instead of the mutable default.
+  tarball, mirror URL, or commit archive instead of the mutable default; the
+  forms each consumer accepts are in
+  [Package spec forms by consumer](#package-spec-forms-by-consumer).
 - `vendored-node`: use the manifest's `managedFiles` list to copy the
   helper bundle into matching paths in the target repository, then run
   the emitted local `node scripts/...` commands. The profile output also
@@ -3933,7 +3939,10 @@ Node.js helper path.
   paragraph below) without copying helper files
   into the repository. The default helper package spec is an HTTPS
   archive URL, and `--package-spec` lets adopters pin a reviewed tarball
-  or mirror URL explicitly. Persist that same pin in
+  or mirror URL for the emitted helper commands; distribution selection
+  needs a commit instead (see
+  [Package spec forms by consumer](#package-spec-forms-by-consumer)).
+  Persist that same pin in
   `.github/idd/config.json` as the optional `helperRuntime.packageSpec`
   field so it is reflected consistently in every helper-emitted
   `ephemeral-npx` invocation string (including the manifest CLI's own
@@ -3966,6 +3975,8 @@ Node.js helper path.
   commit at or after the merge commit of kurone-kito/idd-skill#3829 on
   main, `bb9d7d7bca5cea2df863333102882491916a900a`, or the first release
   tag that contains it once one exists; no release tag contains it yet.
+  Distribution selection needs the commit rather than the tag (see
+  [Package spec forms by consumer](#package-spec-forms-by-consumer)).
   A ref that predates that commit still carries the `prepare` script, which
   pnpm can refuse for a git-hosted package. Before the fix, the commit-SHA
   form was refused by every pnpm version tried, and the `refs/heads/main`
@@ -4013,6 +4024,32 @@ Node.js helper path.
   `packageSpec` to the same reviewed build the operators install.
 - `instructions-only`: keep helper dependencies, helper files, and helper
   wrapper scripts out of the target repository entirely.
+
+### Package spec forms by consumer
+
+Four consumers read `helperRuntime.packageSpec`, and they accept different
+forms. Validation (the schema pattern, `inspectHelperRuntimeConfig`, and the
+`jq` check in the shipped CI workflows) accepts any shell-safe string. Emitted
+helper commands, and the shipped CI workflows under `ephemeral-npx` and
+`user-global`, pass the spec to the package manager unchanged, so they accept
+what that manager resolves; under `package-manager` the workflows run the
+installed helper and do not read the spec. Distribution selection accepts only
+a spec that ends in a full 40-character commit, in lowercase hexadecimal, after
+a `/` or `#`, such as
+`https://codeload.github.com/kurone-kito/idd-skill/tar.gz/<commit>`. For an
+unbound selection, where the session has no binding yet, it reports
+`not-verified-usable` with recovery `reselect` for any other form, whatever is
+prepared. A previously bound session on the repository-local instruction route
+compares the bound spec first, so a changed `packageSpec` returns
+`migration-required` with recovery `migrate` before the pin check. A checkout
+that opts into `instructionsSource: repository-local` skips distribution
+selection, so that rule does not stop it, but only while its instruction files
+match a committed instruction tree: the default branch's tree, or the tree at
+the checkout's branch point. An opted-in checkout with no committed instruction
+tree, or with files that match neither tree, still reaches distribution
+selection, where that rule applies. Observed in the adopter report dated
+2026-12-02 (issue `kurone-kito/idd-skill#5554`): a tag-form spec passed
+validation and failed selection.
 
 ### Reviewed cleanup helper pin
 
@@ -9049,14 +9086,41 @@ Compare the live base and default for D3.5 with
   `reason: pending-decision` and its own `hint` (keep the hold and wait for
   the maintainer, do not post `**Accepted**` early), in place of the
   stale-disposition hint above.
-  `advisory-convergence.mjs` lists the same threads in
-  `threads.pendingDecisionIds`, a subset of `threads.blockingIds`, and gives
-  them a `reasons[]` entry that names them. The `disposition-threads` next
+  `advisory-convergence.mjs` lists the Copilot-authored threads among them
+  that still block in `threads.pendingDecisionIds`, a subset of
+  `threads.blockingIds`, so it omits a pending thread that a trusted account
+  resolved; F2's `missingThreads[]` can still list that thread when no review
+  watermark exists. It gives the listed threads a `reasons[]` entry that names
+  them. The `disposition-threads` next
   action says to hold them, and the `disposition-posted-items` action names
   them to skip (the list is PR-wide, and the action stays whenever the latest
-  review has items). Clause 2 counts only unresolved threads, so resolving a
-  pending thread still settles it for this gate; leave it unresolved until
-  the decision.
+  review has items). Resolving a pending thread settles it for both gates only
+  when a trusted account resolved it (kurone-kito/idd-skill#5546; observed
+  2026-11-21 on kurone-kito/idd-skill#5302, where Copilot resolved an outdated
+  thread that held an open maintainer question). The trusted resolvers are a
+  login in the IDD-agent or trusted-marker set, and a collaborator whose role
+  is `admin` or `maintain` (or whose permission is `admin`), the same rule as
+  the `owners-and-maintainers-only` external-check waiver authority, read
+  through the collaborator-permission lookup. An advisory bot never counts,
+  even when it is also a trusted marker login, and a null or unknown resolver,
+  a failed lookup, or a Write-only collaborator keeps the thread blocking.
+  `isTrustedThreadResolver` is that rule. Readiness applies it where a
+  snapshot boundary (a review watermark) would otherwise drop a resolved
+  thread, so with a watermark F2's disposition evidence lists the thread with
+  `reason: pending-decision` and `isResolved: true` unless a trusted account
+  resolved it and no feedback is newer than the watermark; without a
+  watermark it lists the thread whoever resolved it.
+  `advisory-convergence.mjs` applies the rule to Clause 2 and to the
+  latest-review count. `threads.resolvedPendingDecisionIds` lists only the
+  resolved entries of `threads.pendingDecisionIds` whose resolver is not
+  confirmed as trusted (present only when non-empty); a thread that a trusted
+  account resolved appears in neither list. The `reasons[]` entry and the next
+  action say to reopen those listed entries. Reopen such a thread with
+  GitHub's `unresolveReviewThread` mutation and keep the hold. Reopen no
+  thread that a login with maintain or admin permission resolved and that is
+  still listed after one re-run (a lookup that keeps failing): keep the hold
+  and report the thread and its resolver to the maintainer instead.
+  Leave a pending thread unresolved until the decision.
   `resolve-review-thread --apply` refuses a `--body` that carries the marker
   before any network call. A thread target would resolve the thread, so post
   a pending reply by hand and leave the thread open; a body-item target
@@ -9628,13 +9692,19 @@ dispositioned.
   on the current PR HEAD: `converged` = (the latest primary-bot review's
   `commit_id` equals the current HEAD **and** that review carries zero
   actionable items) **and** (every current-HEAD primary-bot-authored review
-  thread is resolved **or** carries a valid disposition marker). The
+  thread is resolved **or** carries a valid disposition marker; a thread
+  that holds a pending decision counts as resolved only when a trusted
+  account resolved it). The
   low-risk no-review waiver (kurone-kito/idd-skill#5507) replaces the
   matching-head and item-count clauses for a pull request with no Copilot
   review at all, under the default Copilot bot, when the low-risk verdict is
-  `low-risk` and the copilot state is known and not pending. The
-  suppressed-threads, unrecognized-body, and copilot-decline clauses still
-  hold, and so do the scope condition and the thread condition.
+  `low-risk` and the copilot state is known and not pending. Before that
+  verdict counts, a second read of the changed files through the REST pair
+  refuses the tier (`review-required`) when that read is unknown, differs from
+  the first read, or lists a safety path (preventive; no observed incident
+  yet). The suppressed-threads,
+  unrecognized-body, and copilot-decline clauses still hold, and so do the
+  scope condition and the thread condition.
 - Command: `node scripts/advisory-convergence.mjs --pr <pr-number>
   [--claim-issue <issue-number>] [--owner <owner>] [--repo <repo>]
   [--trusted-marker-logins "<login1,login2>"]
@@ -9937,7 +10007,7 @@ gate pass on anything but the primary bot's own real signal.
 
 | Field               | Meaning                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `eligible`          | `matchesHead: true`, `itemCount` known AND (`itemCount > 0` OR `suppressedCount > 0`, #1880), every Copilot-authored thread resolved or validly dispositioned, AND no outstanding regular-comment disposition evidence (`dispositionEvidence.missingRegularCommentCount === 0`) -- the static count is the ONLY thing keeping `converged` false, with no other triage work still outstanding.             |
+| `eligible`          | `matchesHead: true`, `itemCount` known AND (`itemCount > 0` OR `suppressedCount > 0`, #1880), Clause 2 satisfied (`threads.satisfied`), AND no outstanding regular-comment disposition evidence (`dispositionEvidence.missingRegularCommentCount === 0`) -- the static count is the ONLY thing keeping `converged` false, with no other triage work still outstanding.                                    |
 | `ineligibleReasons` | `#1719`: one stable, machine-readable token per failing term of the `eligible` conjunction above (empty exactly when `eligible` is `true`), so a caller can self-diagnose a stuck reroll without re-deriving the rule by hand. See below for the token list and the report-mode example.                                                                                                                  |
 | `count`             | Trusted `advisory-reroll:` marker count matching the current HEAD (resets on a new push, since a new HEAD's markers start over). `advisory-reroll:` is a deliberate restrict-only exception to the edited-comment rejection elsewhere in this issue (kurone-kito/idd-skill#3249): an edited marker still counts, since ignoring an edit would lower the count and could wrongly lift an exhausted budget. |
 | `cap`               | Configured bounded budget, `advisoryWait.sameHeadRerollCap` (default 2, deliberately conservative but > 1: same-SHA re-review is not a guaranteed one-shot off-ramp).                                                                                                                                                                                                                                     |
@@ -9945,6 +10015,10 @@ gate pass on anything but the primary bot's own real signal.
 | `latestAt`          | GitHub `created_at` of the latest trusted same-HEAD reroll marker, or `''` -- **never** the marker's embedded, agent-supplied timestamp (same anchor rule AW2 already states for `advisory-wait:`).                                                                                                                                                                                                       |
 | `inFlight`          | `true` while a reroll marker exists, no primary-bot review has been submitted after it yet, **and** the configured `advisoryWait.pendingWindow` has not yet elapsed since it was posted. Recomputed fresh from GitHub state on every call (never in-session memory), so a crash mid-poll can never cause a duplicate reroll request.                                                                      |
 | `requestable`       | `eligible && !exhausted && !inFlight` -- the exact instant it is safe to request a fresh same-HEAD reroll.                                                                                                                                                                                                                                                                                                |
+
+In the `eligible` row, Clause 2 counts a thread that holds a pending decision
+as resolved only when a trusted account resolved it
+(kurone-kito/idd-skill#5546).
 
 **`ineligibleReasons` tokens (`#1719`)**: one entry per failing term, in
 the same order the `eligible` conjunction is written in
@@ -9957,7 +10031,7 @@ structurally unable to disagree.
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `scope-not-applicable`                    | `applicability.status` is `not_applicable` OR `indeterminate` (#1686) -- either `advisoryWait.convergenceScope: "idd-claimed"` and this PR has no verified linked claim/branch or has a broken/ambiguous claim linkage, or (#1906) `advisoryWait.exemptBotAuthoredPrs: true` under `"all-prs"` scope exempted a Bot-authored PR with no claim history. Offering a same-HEAD reroll is pointless in any of these cases. |
 | `review-pending`                          | The primary bot has not yet reviewed current HEAD (`pending: true`). Always co-occurs with `review-item-count-unknown` below, since an off-HEAD review reports no usable item count. |
-| `unresolved-copilot-threads`              | `threads.satisfied` is `false` -- at least one Copilot-authored thread is neither resolved nor validly dispositioned.                                   |
+| `unresolved-copilot-threads`              | `threads.satisfied` is `false` -- at least one Copilot-authored thread is neither resolved nor validly dispositioned (a thread that holds a pending decision counts as resolved only when a trusted account resolved it). |
 | `missing-regular-comment-disposition`     | `dispositionEvidence.missingRegularCommentCount` is non-zero -- an outstanding regular (non-thread) PR comment still lacks a fresh disposition marker.  |
 | `review-item-count-unknown`               | The latest review's comment count is unavailable -- either the review is off-HEAD (co-firing with `review-pending` above, since `resolveLatestCopilotReviewClause` reports `itemCount: null` for any non-matching-HEAD review), or it is on current HEAD but the count itself is unavailable (a GraphQL nullable-field edge case). |
 | `review-item-count-not-positive`          | The latest review's `itemCount` is a known `0` AND `suppressedCount` (#1880) is also `0` -- already fully converged, nothing (posted or suppressed) to reroll for.                        |
@@ -9971,11 +10045,13 @@ pointer to check the review body directly -- the shape of the reported
 adopter incident: a "Comments suppressed due to low confidence" item
 embedded in the review's own body text counts toward `itemCount` but never
 surfaces as a review thread, so no thread query can ever explain it. When
-this review's own threads exist, are all resolved/dispositioned, AND their
-count covers `itemCount` instead, Clause 1's `itemCount` half is satisfied
-directly via that review-scoped thread-disposition evidence -- the
-review-body pointer no longer applies to that case. An older review's
-already-resolved thread, or a count of review-scoped threads smaller than
+this review's own threads exist, are all resolved/dispositioned (a
+pending-decision thread counts as resolved only when a trusted account
+resolved it), AND their count covers `itemCount` instead, Clause 1's
+`itemCount` half is satisfied directly via that review-scoped
+thread-disposition evidence -- the review-body pointer no longer applies to
+that case. An older review's already-resolved thread, or a count of
+review-scoped threads smaller than
 `itemCount`, both still block (see the two dedicated regression tests
 added for each shape).
 
@@ -10098,7 +10174,9 @@ in place of the raw mechanical value:
 ```text
 matchesHead
   && (itemCount === 0 || (itemCount is known AND >= itemCount thread(s)
-      THIS review opened cover it AND all of them are resolved/dispositioned))
+      THIS review opened cover it AND all of them are resolved/dispositioned, with
+      a pending-decision thread counting as resolved only when a trusted account
+      resolved it))
   && (suppressedCount === 0
       || ((citationFreeCount === 0 || hasValidReviewAck)
           && every citation-bearing suppressed item has its own stamped

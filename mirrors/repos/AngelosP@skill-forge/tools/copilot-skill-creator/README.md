@@ -2,7 +2,7 @@
 
 Write a GitHub Copilot skill, then find out whether Copilot really picks it up and whether it helps.
 
-[Website](https://angelosp.github.io/skill-forge/) · [First-skill setup guide](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md) · [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) · [Source](https://github.com/AngelosP/skill-forge)
+[Website](https://angelosp.github.io/skill-forge/) · [First-skill setup guide](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md) · [v1.2.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0) · [Source](https://github.com/AngelosP/skill-forge)
 
 `skillforge` runs a skill in disposable Copilot sessions, reads whether the runtime **actually invoked it** from the runtime's own `skill.invoked` event, and grades the files each run produced with deterministic checks, plus optional rubric criteria that a separate model session judges. It is built on the official [`@github/copilot-sdk`](https://github.com/github/copilot-sdk) in TypeScript. It needs Copilot but no Claude or Anthropic service. It is inspired by Anthropic's [skill-creator](https://github.com/anthropics/claude-plugins-official/tree/a2e251d9b97b909bf728b3e84fc8d17e6aba0063/plugins/skill-creator) but is a separate implementation. One module adapts code from its benchmark aggregator, under the same Apache-2.0 license; [NOTICE.md](NOTICE.md) names it. No other code or assets from it are included.
 
@@ -29,7 +29,7 @@ A skill fails in one of two ways: the model never reaches for it, or it uses it 
 | `trigger test` | Does Copilot choose the skill on its own for the prompts it should handle, and leave it alone for near-misses? | The runtime's `skill.invoked` events |
 | `eval run` | When the skill is available, is the task done correctly, and better than without it or with the previous version? | Checks on each arm's output, including any optional model-graded rubric criteria. A blind comparison can also report a preference; it does not change the grades. |
 
-Activation never comes from a model's opinion. The only verdicts a model gives that count are on `rubric` criteria you choose to add; they count toward pass or fail, and every report labels them as estimates ([how they are graded](docs/evaluation-methodology.md#rubric-criteria-are-model-estimates)). With `eval run --blind-compare` a model also says which arm's output it prefers, which is reported as an estimate and never changes pass or fail ([how](docs/evaluation-methodology.md#blind-comparison-is-a-preference-not-a-grade)). A contaminated trial, or one whose run did not finish, is reported as invalid and left out of the rates; the one exception is explained in [the methodology](docs/evaluation-methodology.md#is-the-trial-valid), which also covers every other rule.
+Activation never comes from a model's opinion. Optional `rubric` criteria use model estimates ([how they are graded](docs/evaluation-methodology.md#rubric-criteria-are-model-estimates)). Optional [taste checks](docs/cli.md#taste-checks) judge final-answer style, with either saved human verdicts or an AI judge verified by a current certainty check; unknown taste stays ungraded. With `eval run --blind-compare` a model also reports a preference that never changes pass/fail ([how](docs/evaluation-methodology.md#blind-comparison-is-a-preference-not-a-grade)). A contaminated trial, or one whose run did not finish, is invalid and excluded from rates; the exception and remaining rules are in [the methodology](docs/evaluation-methodology.md#is-the-trial-valid).
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ No Docker, WSL, Python, Claude installation or Anthropic account is needed.
 
 ## Quick start
 
-Download the [v1.0.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip), extract it, and open PowerShell in its `tools\copilot-skill-creator` folder. There is no `package.json` at the repository root. Run these one at a time, stopping if any fails:
+Download the [v1.2.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.2.0.zip), extract it, and open PowerShell in its `tools\copilot-skill-creator` folder. There is no `package.json` at the repository root. Run these one at a time, stopping if any fails:
 
 ```powershell
 npm ci --ignore-scripts
@@ -98,7 +98,7 @@ To check an edit, give `trigger test` the edited skill and point `--baseline` at
 
 ## Use it from Copilot chat
 
-The [copilot-skill-creator helper](https://github.com/AngelosP/skill-forge/blob/main/skills/copilot-skill-creator/SKILL.md) lets Copilot drive skillforge for you: ask it to write, test, revise, package or install a skill. It runs every command through its [launcher](https://github.com/AngelosP/skill-forge/blob/main/skills/copilot-skill-creator/scripts/skillforge.ps1), previews it for free, and asks before each command that starts model sessions or writes into a skills folder. This is an instruction to Copilot, not a code-enforced spending lock.
+The [copilot-skill-creator helper](https://github.com/AngelosP/skill-forge/blob/main/skills/copilot-skill-creator/SKILL.md) lets Copilot drive skillforge for you: ask it to write, test, revise, package or install a skill. Copilot runs the tool through its [launcher](https://github.com/AngelosP/skill-forge/blob/main/skills/copilot-skill-creator/scripts/skillforge.ps1). The helper tells Copilot to put new drafts in `.skillforge\drafts` in your project, show you the draft and its assumptions, and help you review and test it. It tells Copilot to preview every command that starts AI sessions, show the most sessions it can start, and wait for your yes to that command. Before writing anything into a skills folder, Copilot is told to name the exact destination and ask again. This is an instruction to Copilot, not a code-enforced spending lock.
 
 Follow the [source setup and first-chat prompt](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md#set-up). The repository's [install.ps1](https://github.com/AngelosP/skill-forge/blob/main/install.ps1) copies the helper into your Copilot home. After `npm ci --ignore-scripts`, set this variable from the **source** `tools\copilot-skill-creator` folder:
 
@@ -133,7 +133,10 @@ The same skill then went through both M3 loops, at 1 repeat each. `optimize desc
 | [`validate <skilldir>`](docs/cli.md#skillforge-validate-skilldir) | No | Checks a skill folder and its evaluation suite. |
 | [`trigger test <skilldir>`](docs/cli.md#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) | Yes | Measures whether Copilot picks the skill on its own. With `--baseline`, reports activation separately for the new and previous versions. |
 | [`eval run <skilldir>`](docs/cli.md#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) | Yes | Compares the output with an agent that has no skill, or with [an earlier version](docs/cli.md#comparing-with-an-earlier-version) given by `--baseline`. |
+| [`eval certainty <skilldir>`](docs/cli.md#skillforge-eval-certainty-skilldir) | Yes | Checks AI taste judges against held-aside human examples, with repeat-conservative agreement and Wilson95 bounds. |
 | [`report <run-dir>`](docs/cli.md#skillforge-report-run-dir) | No | Rebuilds the reports of a finished or interrupted run; with `--anthropic <dir>`, also writes it for Anthropic's benchmark viewer. |
+| [`review load <run> --from <verdicts.json>`](docs/cli.md#skillforge-review-load-run) | No | Validates and saves per-output human decisions without changing automatic grades. |
+| [`examples add <skill>`](docs/cli.md#skillforge-examples-add-skill) | No | Merges a full examples file (`--from`) or explicitly selected saved review decisions (`--review`); supports `--dry-run`. |
 | [`eval import <skilldir>`](docs/cli.md#skillforge-eval-import-skilldir) | No | Turns the `evals.json` and trigger eval set of Anthropic's skill-creator into a suite. |
 | [`eval export <skilldir> --out <dir>`](docs/cli.md#skillforge-eval-export-skilldir---out-dir) | No | Writes a suite in Anthropic's formats. |
 | [`optimize description <skilldir> --out <folder>`](docs/cli.md#skillforge-optimize-description-skill-folder---out-folder) | Yes | Proposes better descriptions from train results, promotes one only when it beats the best on dev without more false positives, and checks the winner on held-out cases. |

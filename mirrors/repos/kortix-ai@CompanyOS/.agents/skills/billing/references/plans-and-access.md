@@ -142,6 +142,47 @@ the first workspace a person creates (Workspaces, 2026-11-05).
   `createOwnedAccount` (`accounts/core/create-account.ts`);
   `billing/services/free-grant.ts` (the claimed workspace).
 
+### Signup trial (KRTX-5516)
+
+A person's first workspace can start a card-backed trial of the smallest
+plan instead of staying on Free. Off until `KORTIX_SIGNUP_TRIAL_ENABLED` is
+true; off, nothing below runs and new workspaces stay on Free.
+
+- Who: the workspace that holds the caller's `free_credit_claims` row (so
+  once per person), on Free, with no Stripe subscription ever. A cancelled
+  trial keeps its subscription id, so a workspace never trials twice. Any
+  other workspace gets `POST /v1/billing/trial` → 200 `{status: "unavailable"}`.
+- What: hosted Checkout (`startSignupTrial`, billing.write) for the $50 plan
+  with `trial_period_days: 7` (`SIGNUP_TRIAL` in `tiers.ts`), the card
+  required, subscription metadata `signup_trial: "true"`, and the terms on
+  the pay button ("No charge today. After 7 days, $50 a month until you
+  cancel."). A retry from any page or locale reuses the account's open trial
+  Checkout (Stripe expires an open one after 24 h), so a second tab or a
+  retry after a cancel never opens a second subscription.
+- While it trials (`status: trialing`, the marker set): the plan is
+  `credits` (managed models), and the activation grant is the trial's own
+  500 credits, not the plan's (`allowanceForSubscription`). The grant is a
+  `wallet.reset` keyed `subscription_activation:<sub>`: the Free welcome
+  credits do not stack on it, and checkout, `customer.subscription.created`
+  and the $0 first invoice grant it once between them
+  (`grantSignupTrial`). The account default model becomes `ergo-1.0` when
+  Platinum serves it and the account set none.
+- Nothing is charged during the trial: self-serve Credits never buys a
+  top-up (`canPurchaseCredits: false`), so auto top-up cannot charge.
+- The trial's end is Stripe's first `subscription_cycle` invoice: the
+  renewal grants the plan's 5,000 credits (plus at most the trial's
+  leftover, the usual one-month rollover). A cancel during the trial ends
+  the subscription at its end and the account reverts to Free; a failed
+  first charge follows the usual past-due path.
+- The customer sees it: `subscription.status: "trialing"` and
+  `current_period_end` (the first charge); the Plan card reads "Free trial ·
+  first charge <date>".
+- The web: the chooser of a person with no workspace and no invite creates
+  the workspace with no click, then opens this Checkout when it is offered.
+  The return (`?signup_trial=<account>`) fires confetti, waits for the trial
+  on the server, then opens one onboarding chat (a session id derived from
+  the workspace, so a replay opens the same chat) with the kickoff sent.
+
 ### Paying (the rule every surface reads)
 
 `kortix.account_is_paying(account_id)`, TS `isPayingAccount`: a paid tier
@@ -425,7 +466,7 @@ managed id and alias. Learnings 2026-10-19.
 
 ## Removed
 
-- Trials: the trial columns are no longer read; `POST`/`DELETE
+- Operator trials (the signup trial above is a Stripe subscription, not one of these): the trial columns are no longer read; `POST`/`DELETE
   /v1/admin/api/accounts/{id}/trial` answer `410 ENDPOINT_RETIRED`; no trial
   banner, sidebar row or warning emails. Active Enterprise trials became Demo.
 - `tier='enterprise'`: licensed accounts moved to `credits` (live Stripe

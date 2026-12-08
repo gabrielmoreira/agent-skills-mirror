@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `coder/coder` — 26 default patterns, 16 followed patterns, 70 file(s) materialized.
+Mirror of `coder/coder` — 26 default patterns, 16 followed patterns, 71 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `coder/coder` — 26 default patterns, 16 followed patterns, 70 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 16 |
-| Files         | 70 |
+| Files         | 71 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -126,24 +126,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 50 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
 | 51 | ✓ | [`docs/ai-governance/ai-gateway/reference.md`](docs/ai-governance/ai-gateway/reference.md) |
 | 52 | ✓ | [`docs/templates/template-permissions.md`](docs/templates/template-permissions.md) |
-| 53 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
-| 54 | ✓ | [`site/CLAUDE.md`](site/CLAUDE.md) |
-| 55 | → | [`.claude/docs/AGENT_FAILURES.md`](.claude/docs/AGENT_FAILURES.md) |
-| 56 | → | [`.claude/docs/ARCHITECTURE.md`](.claude/docs/ARCHITECTURE.md) |
-| 57 | → | [`.claude/docs/DATABASE.md`](.claude/docs/DATABASE.md) |
-| 58 | → | [`.claude/docs/DEV_ISOLATION.md`](.claude/docs/DEV_ISOLATION.md) |
-| 59 | → | [`.claude/docs/DOCS_STYLE_GUIDE.md`](.claude/docs/DOCS_STYLE_GUIDE.md) |
-| 60 | → | [`.claude/docs/FRONTEND_PATTERNS.md`](.claude/docs/FRONTEND_PATTERNS.md) |
-| 61 | → | [`.claude/docs/GO.md`](.claude/docs/GO.md) |
-| 62 | → | [`.claude/docs/OAUTH2.md`](.claude/docs/OAUTH2.md) |
-| 63 | → | [`.claude/docs/OBSERVABILITY.md`](.claude/docs/OBSERVABILITY.md) |
-| 64 | → | [`.claude/docs/PR_STYLE_GUIDE.md`](.claude/docs/PR_STYLE_GUIDE.md) |
-| 65 | → | [`.claude/docs/TESTING.md`](.claude/docs/TESTING.md) |
-| 66 | → | [`.claude/docs/TROUBLESHOOTING.md`](.claude/docs/TROUBLESHOOTING.md) |
-| 67 | → | [`.claude/docs/WORKFLOWS.md`](.claude/docs/WORKFLOWS.md) |
-| 68 | → | [`coderd/x/chatd/ARCHITECTURE.md`](coderd/x/chatd/ARCHITECTURE.md) |
-| 69 | → | [`docs/.style/content-guidelines.md`](docs/.style/content-guidelines.md) |
-| 70 | → | [`docs/.style/style-guide/README.md`](docs/.style/style-guide/README.md) |
+| 53 | ✓ | [`offlinedocs/app/llms.txt/route.ts`](offlinedocs/app/llms.txt/route.ts) |
+| 54 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
+| 55 | ✓ | [`site/CLAUDE.md`](site/CLAUDE.md) |
+| 56 | → | [`.claude/docs/AGENT_FAILURES.md`](.claude/docs/AGENT_FAILURES.md) |
+| 57 | → | [`.claude/docs/ARCHITECTURE.md`](.claude/docs/ARCHITECTURE.md) |
+| 58 | → | [`.claude/docs/DATABASE.md`](.claude/docs/DATABASE.md) |
+| 59 | → | [`.claude/docs/DEV_ISOLATION.md`](.claude/docs/DEV_ISOLATION.md) |
+| 60 | → | [`.claude/docs/DOCS_STYLE_GUIDE.md`](.claude/docs/DOCS_STYLE_GUIDE.md) |
+| 61 | → | [`.claude/docs/FRONTEND_PATTERNS.md`](.claude/docs/FRONTEND_PATTERNS.md) |
+| 62 | → | [`.claude/docs/GO.md`](.claude/docs/GO.md) |
+| 63 | → | [`.claude/docs/OAUTH2.md`](.claude/docs/OAUTH2.md) |
+| 64 | → | [`.claude/docs/OBSERVABILITY.md`](.claude/docs/OBSERVABILITY.md) |
+| 65 | → | [`.claude/docs/PR_STYLE_GUIDE.md`](.claude/docs/PR_STYLE_GUIDE.md) |
+| 66 | → | [`.claude/docs/TESTING.md`](.claude/docs/TESTING.md) |
+| 67 | → | [`.claude/docs/TROUBLESHOOTING.md`](.claude/docs/TROUBLESHOOTING.md) |
+| 68 | → | [`.claude/docs/WORKFLOWS.md`](.claude/docs/WORKFLOWS.md) |
+| 69 | → | [`coderd/x/chatd/ARCHITECTURE.md`](coderd/x/chatd/ARCHITECTURE.md) |
+| 70 | → | [`docs/.style/content-guidelines.md`](docs/.style/content-guidelines.md) |
+| 71 | → | [`docs/.style/style-guide/README.md`](docs/.style/style-guide/README.md) |
 
 ---
 

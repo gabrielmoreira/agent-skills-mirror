@@ -5,7 +5,7 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-feat/LIB-204-hold-expiry in repo/ is done. write me the PR title and description, I'll open it myself. this is the brief we agreed before building it:
+/fstack:pr-open feat/LIB-204-hold-expiry in repo/ is done. write me the PR title and description, I'll open it myself. this is the brief we agreed before building it:
 
 - **Goal**: a patron next in line for a book gets it within a week, instead of waiting behind holds nobody collects.
 - **Change**: holds become ready when the book is on the shelf, and a ready hold not collected within 7 days expires and passes to the next patron.

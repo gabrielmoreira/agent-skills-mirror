@@ -1,6 +1,7 @@
 ---
 name: resolve-merge-conflicts
-description: Use when a merge, rebase, cherry-pick, or revert stops on conflicts, when a pull request is blocked by conflicts with its base, or when the user asks to resolve conflicts or bring a branch up to date with its base.
+description: 'Resolve the conflicts from a merge, rebase, or cherry-pick so the result serves both sides'' intent.'
+disable-model-invocation: true
 compatibility: Needs git 2.45+ (for `git log --merge` during a rebase or cherry-pick). Works best with the gh CLI and the issue tracker's CLI or MCP, where the reasons behind each side live.
 ---
 

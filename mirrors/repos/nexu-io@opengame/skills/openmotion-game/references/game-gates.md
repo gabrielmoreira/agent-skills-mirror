@@ -23,14 +23,14 @@ Avoid writing the entire presentation layer twice (graybox then full rewrite) un
 
 ## Verification Boundaries (Match Harness to Architecture)
 
-Keep authoritative state honest — **never build a fake parallel `logic.js` stub just to satisfy `simulate`**.
+Reuse the production rules in browser play, self-tests, and deterministic simulation. A template can replay the observations that reach its discrete rules when its renderer owns continuous physics. Verify that route’s score, phase transitions, and outcome. Use real player inputs for full-run and balance claims.
 
-- **Deterministic logic simulation (`openmotion_game_simulate`) — for games with `logic.js`:** Primary balance/solvability harness for discrete/turn/fixed-tick rule games and playable ads. Runs on one fixed seed (`'game-simulation'`), max 100,000 scripted inputs, 32 KiB summary:
+- **Deterministic logic simulation (`openmotion_game_simulate`) — for games with `logic.js`:** With a full rules engine, a balance/solvability harness for discrete/turn/fixed-tick rule games and playable ads. Runs on one fixed seed (`'game-simulation'`), max 100,000 scripted inputs, 32 KiB summary:
   1. **Skilled (`scripts: "reference"`):** Reaches terminal win (`{ over: true, winners: [...] }`). On endless score-chasers with `logic.js`, define a real player-facing win milestone in `config` (with optional post-win endless continue).
   2. **Weak (explicit degraded `GameSimulationStep[]` array):** Progresses partway and struggles or loses (never pass `"degraded"` as a string).
   3. **Idle (`scripts: "idle"`):** Reaches terminal loss (`over: true, winners: []`) within `< 2500` ticks (for untimed turn/puzzle games, use silent `config.idleLossTicks` / `config.idleAutoPassTicks` in `1200–2200` ticks).
 - **Browser playtest + Self-Tests (`openmotion_game_playtest`) — for ALL games, primary for `realtime-3d` & `sandbox-explore`:**
-  - Put your 3–5 highest-risk project invariants (collision self-consistency, finite coordinates/velocities, space/camera clearances, progression/state transitions, loading-overlay unmount & input handoff) into **`window.__omGame.runSelfTests()`** returning `{ [checkName]: { pass: boolean, detail?: string } }`. `openmotion_game_playtest` automatically runs it and reports each check as an assertion.
+  - Put your 3–5 highest-risk project invariants (including scoring, stage transitions, and win/loss where applicable) into **`window.__omGame.runSelfTests()`** returning `{ [checkName]: { pass: boolean, detail?: string } }`. Pass `requireSelfTests: true` for every new or edited game. `GAME_SELF_TEST_FAILED` identifies the missing or invalid suite, or names the failing checks and their details. Fix those rules and rerun the strict playtest before marking the game ready.
   - Consolidate checks into **1–2 focused playtest runs** using explicit per-client `scripts`, `waitForReadyMs` when loading async media/GLBs, `{ type: "action", action }` (dispatching `window.__omGame.sendAction` to reach key visual states directly), and `{ type: "screenshot", label }` (automatically composited into `contactSheetPath` when ≥2 captures exist).
 - **Anti-reward-hacking:** Never weaken thresholds to force a green run or let `pilot`/`referenceRoute` cheat hidden state. If headless Chrome/loopback is unavailable, run `validate` (and `simulate` if applicable) and report skipped browser checks honestly.
 

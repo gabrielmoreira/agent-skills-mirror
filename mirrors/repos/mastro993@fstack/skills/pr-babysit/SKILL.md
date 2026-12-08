@@ -1,12 +1,15 @@
 ---
 name: pr-babysit
-description: Use when the user asks to monitor, watch, babysit, or keep an eye on a pull request through CI, review, and merge, or to get a PR green or mergeable.
+description: Watch a pull request through CI, review, and merge, fixing what blocks it until it is ready.
+disable-model-invocation: true
 compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts and receiving-code-review skills from the same plugin.
 ---
 
 # PR babysit
 
 Stay with the PR until it is merged or closed, or the user says stop. Green CI and **ready** (open and not a draft, checks green, approved or no review required, no review request or requested changes outstanding, mergeable and up to date, no thread awaiting a reply) are milestones, not the end: a late review or another PR landing on the base can break a ready PR without anyone touching it. A request that names a milestone ("babysit it until it's green", "till it's mergeable") still means the whole watch: say when the PR gets there and keep going. If the user only asked to be told ("let me know when CI finishes"), report and change nothing.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 ## Watching
 

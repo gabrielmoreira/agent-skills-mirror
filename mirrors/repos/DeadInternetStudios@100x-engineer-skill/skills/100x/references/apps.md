@@ -12,10 +12,12 @@
 | Codex | `$100x` | `~/.codex/skills` or `~/.agents/skills` | folder from its docs, untested here |
 | opencode | name it in words | `~/.config/opencode/skills` | folder from its docs, untested here |
 | Pi | `/skill:100x` | `~/.agents/skills` or `~/.pi/agent/skills` | folder from its docs, untested here |
+| Grok | `/100x` | `~/.agents/skills` or `~/.grok/skills` | folder from its docs, untested here |
+| Antigravity CLI | `agy -p "…"` | `~/.gemini/config/skills` | `-p` ran here as a judge; the folder and the chat are untested, so load the skill by naming its `SKILL.md` in the task |
 
-The call is the skill's name, so the modes are called the same way: `/100x-status` in Cursor and Claude Code, `$100x-status` in Codex, `/skill:100x-status` in Pi. In opencode, name the skill in words.
+The call is the skill's name, so the modes are called the same way: `/100x-status` in Cursor, Claude Code and Grok, `$100x-status` in Codex, `/skill:100x-status` in Pi. In opencode, name the skill in words.
 
-`100x install --also claude,codex,opencode,pi,cursor` links the skills into the extra folders, and `--also-dir <folder>` into any other folder an app reads. A skill folder an app does not read is harmless. Cursor and Pi read `~/.agents/skills`, which every install writes, so their own folder is for an install that skips it; with both folders linked, Pi lists each skill twice.
+`100x install --also claude,codex,grok,opencode,pi,cursor` links the skills into the extra folders, and `--also-dir <folder>` into any other folder an app reads, the Antigravity CLI's `~/.gemini/config/skills` among them. A skill folder an app does not read is harmless. Cursor, Pi and Grok read `~/.agents/skills`, which every install writes, so their own folder is for an install that skips it; with both folders linked, Pi lists each skill twice.
 
 ## In Cursor every helper starts through the SDK
 
@@ -50,6 +52,7 @@ Answer them as `finish.md` says under "After the run is closed": one line each, 
 - Claude Code. No list command. `--model` takes an alias such as `opus`, `sonnet` or a full model name, and `--effort` takes `low`, `medium`, `high`, `xhigh` or `max`.
 - Pi. `pi --list-models` lists the ids as `provider/model`, which `--model` takes with an optional `:<level>` suffix, and `--thinking` takes `off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. An OpenCode Go subscription is the provider `opencode-go` here, so its ids read `opencode-go/kimi-k3.1-pro`. `--model` takes that id on most providers; a gateway such as `litellm` is refused it and takes `--provider <instance> --model <id>` instead.
 - opencode. `opencode models` lists the ids as `provider/model`, and `opencode run -m` takes one with an optional `#variant`. An OpenCode Go subscription is the provider `opencode-go`, added once with `/connect`, so its ids read `opencode-go/kimi-k3.1-pro`.
+- Antigravity CLI. `agy models` lists the ids with the reasoning level as a suffix, `gemini-4-hydrogen-high` and so on. Pass the suffix-less family id and set the level with `--effort`; a suffixed id and `--effort` in one run are refused. `agy usage` shows the account's weekly allowance, and a run that has none left exits 3 with "Individual quota reached".
 - Any other app. Use its own model menu or list command. With neither, ask the owner for the names.
 
 ## The judge as a command
@@ -99,6 +102,26 @@ gemini ${X100_MODEL:+-m "$X100_MODEL"} -p "$X100_TASK"
 ```
 
 Run this way it reads and answers, and stops at any tool that needs approval. Add the commands the judge needs to the app's own allow list, which `gemini --help` names, and never a mode that turns approvals off.
+
+### agy
+
+The Antigravity CLI. It is where Gemini is reachable on an account whose Gemini CLI sign-in is refused with "This client is no longer supported for Gemini Code Assist for individuals". Flags read from `agy --help` in 1.4.5 and run against that version on macOS. It answered `-p` and wrote a file in the project when `write_file(*)` was allowed.
+
+```sh
+agy -p "$X100_TASK" ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} --mode accept-edits --settings "{\"permissions\":{\"allow\":[\"write_file(*)\",\"command(git status)\",\"command(git diff)\",\"command(git log)\",\"command(npm test)\",\"command(npm run build)\",\"command(npm run lint)\",\"command(100x shots)\",\"command(100x text lint)\"]}}"
+```
+
+Set the model as its family id when you also set an effort: `100x config role review --model gemini-4-neon --option effort=high --global`. An id that carries the level, as `agy models` lists them, and `--effort` in the same run make the app refuse: `--model gemini-4-hydrogen-high conflicts with --effort=low`. The family id alone ran even where the list showed only the suffixed ids.
+
+Three things the runs showed, and none of them is a narrowing:
+
+- **No path-scoped write rule was honored.** `write_file(<absolute path>)`, the form the app documents for its own access grants, was refused for a file, a folder, a folder with a trailing slash and a `**` under it, and so were `.100x/**` and `**`. Only `write_file(*)` wrote, and that is every file the owner can write.
+- **The command rules did not narrow the shell.** With only `command(git diff)` allowed, the judge ran `git log`, `git status` and `ls /`. A `deny` rule does take effect: a denied file stayed unchanged while `write_file(*)` was allowed.
+- **`--mode plan` refuses writes**, so a judge that has to write its findings file cannot use it, and `--sandbox` did not stop the write in the runs checked.
+
+So a judge through `agy` runs with the owner's permissions and can run commands the allow list does not name. Use it on projects the owner wrote, as the rest of this section says, and do not read the list as a sandbox. **This paragraph is the part the owner has to read before saying yes**, and setup shows it with the template: `setup`'s line about a command judge running "under an allow rule that names the commands it may run" is true of `claude` and false here. Nobody has run a full review through it yet.
+
+The weekly allowance is one more reason a backup judge on the same account cannot save a run. When it is spent, `agy` exits 3 before reading the task, and `100x review-run --fallback` re-runs this same command with the backup model on that same account, so the backup fails the same way. A backup that has to survive a spent allowance is another app's command, set as `review.command` before the run rather than by this template.
 
 ### opencode
 

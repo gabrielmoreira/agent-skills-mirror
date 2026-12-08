@@ -1,30 +1,16 @@
-<!-- markdownlint-disable MD041 -->
-## Outcome
-<!-- State the result first. Describe the before-and-after behavior in 1–3 sentences. -->
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 
-## Reason
-<!-- Explain why this change is needed. -->
+<!-- One or two sentences: what changes, and for whom. The squash commit starts with this paragraph. -->
 
-### Related issues
-<!-- Name each issue relationship with the keyword that applies, such as Fixes, Closes, Resolves, Refs, Relates to, or Part of. Remove this subsection if no issue applies. -->
+## Problem
 
-## Changes
-<!-- List the concrete changes that produce the stated outcome. If this adds a mechanism, name its current requirement and consumer. Explain why a direct change is insufficient. Identify the test that protects the mechanism. -->
+<!-- What happens today, when, and who notices: an example or the exact error. For an improvement, the current limitation. Write "Resolves #N" only if this meets every acceptance criterion; otherwise "Part of #N" and what is left. -->
 
-## Verification
-<!-- List each completed command or manual check and its result. If no test applies, explain why. For a broad change, record the applicable broad gate and result. Do not claim a gate that you did not run. For documentation changes, record the docs build result and applicable style or new-page checks. Confirm that the diff contains no secrets, API keys, or credentials. -->
-- `command or check` — result
+## Change
 
-## Review notes
-<!-- Remove this section if no note applies.
-For a sensitive-path change, record the review context or maintainer-approved waiver.
-For an accepted non-success, skipped, or missing CI check, name the check, approval link, and follow-up issue.
-If scripts/prepare-dgx-station-host.sh changes, identify the tested commit, Station profile or scenario, result, and supporting link. Maintainers must review that evidence before merge. If repository governance permits an exception, document the reason. -->
+<!-- What is different, as a short list a reviewer can map to the diff. Why this approach, the alternatives you rejected, and what is deliberately left out. For a workaround of another component, the upstream issue and when the workaround can go. -->
 
-<!-- Post the opening authoring-session report as a collapsed PR comment.
-Use .github/SESSION_REPORT_TEMPLATE.md.
-See .agents/skills/nemoclaw-contributor-create-pr/SKILL.md#session-report for the evidence contract. -->
+## Beyond CI
 
----
-<!-- DCO sign-off is required in this PR description. Every commit must appear as Verified in GitHub. -->
-Signed-off-by: Your Name <your-email@example.com>
+<!-- Optional. Checks that CI doesn't run and what they showed, such as a live, hardware, or manual run, and what remains unverified, with why. Leave this section out when CI covers the change. -->

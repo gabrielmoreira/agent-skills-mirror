@@ -13,7 +13,7 @@ Answer from the code as it is today with a **map**: a short explanation that giv
 
 1. **Scope.** Restate the area or question in one sentence. When it reads more than one way, state the reading you picked and go on; the user can redirect. A question that asks why (the reason, motivation, or history behind the code) belongs to the why skill: read `../why/SKILL.md` from this file, follow it, and reply with its answer alone. Run the steps below as well only when the user also asks how something works or where something belongs. Done when the reading is written down and any why question is handed to why.
 
-2. **Explore.** Spawn one read-only subagent to explore and write the map in one pass. When the harness lets you pick model and effort, the map is read by a person: pick a mid-tier model at medium effort (on Claude, `claude-sonnet-5-5` with effort set to medium). A large input the user hands over (a long file, a log, a transcript) goes to its own subagent, and only its summary comes back to you; only you read that summary, so it takes a small model at medium effort (on Claude, `claude-haiku-5-5`). Fill the placeholders with paths and the user's words; the subagent reads the files itself. Brief it with exactly this:
+2. **Explore.** Spawn one read-only subagent to explore and write the map in one pass, as the `prose` role in [roles.md](../chef/roles.md), since a person reads the map. A large input the user hands over (a long file, a log, a transcript) goes to its own subagent, as the `scout` role, and only its summary comes back to you. Fill the placeholders with paths and the user's words; the subagent reads the files itself. Brief it with exactly this:
 
    ```text
    You are explaining part of a codebase. Read only; leave every file as it is.

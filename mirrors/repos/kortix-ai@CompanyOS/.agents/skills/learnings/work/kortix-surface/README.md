@@ -352,7 +352,10 @@ handlers did. Four rules came out of the CI lanes:
 - **A people-only route keeps its handler's answer.** `PEOPLE_ONLY_REFUSALS`
   in `middleware/agent-operation-gate.ts` holds each body
   (`session_bound_caller`, `use_files`, `person_only`, `ASK_REQUIRES_HUMAN`,
-  `APPROVAL_REQUIRES_HUMAN`, the turn-share text).
+  `APPROVAL_REQUIRES_HUMAN`, `session_browser_people_only`, the turn-share
+  text). A route whose handler refuses every agent is `human`, never `agent`:
+  as `agent` the gate holds the call for approval, and the approved call can
+  only answer 403 (`browser_defaults.set`, fixed in v0.18.2).
 - **Untrusted sessions ship behind the flag `untrusted_sessions`** (beta,
   off): `iam/enforced-session-trust.ts`. The flag and the project rules are
   read once per request (`requestMemo`); one connector call reads 22

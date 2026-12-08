@@ -9,7 +9,9 @@ compatibility: Needs git, python3, and gh or the project's tracker CLI. Reads th
 
 Turn the **trail** of some work (its commits, its `wip:` resume note, its logbook, its pull request, its issues) into a **status report** a person reads in two minutes: what waits on them, what changed, what is blocked, and what nobody checked, with a link to checkable evidence for every claim. When another skill calls this one, its rules win for scope and the reply.
 
-When the harness lets you pick model and effort for a subagent that runs this skill, take a mid-tier model at medium effort (on Claude, `claude-sonnet-5-5`), and high for a long report (a parent issue, many branches, everything open): the work is reading and sorting, with no code to judge.
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
+
+Start a subagent that runs this skill as the `prose` role in [roles.md](../chef/roles.md), stepped up for a long report (a parent issue, many branches, everything open): the work is reading and sorting, with no code to judge.
 
 ## Read-only
 

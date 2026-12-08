@@ -432,6 +432,11 @@ engine's unit tests (`packages/daemon/test/agent-apps-*.test.ts`) run it in proc
 - A real daemon from source in a temporary home, the built Whiteboard type in the Shell, and a session attached with `harness-kit` whose adapter holds what it is sent, so a request waits in the session's inbox.
 - **Ask** on a board with a note sends a request: its row says Queued. The session's turn starts and its next tool call hands the request over: the row says Sent. The turn ends with no claim written on the board: the row says Done.
 
+**The Ask pane with a session that runs on hooks** (`shell-ask-reply.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary home, the built Page type in the Shell, and an owner session with no adapter: its `UserPromptSubmit` and `Stop` hooks run through the command line (`open-artifacts hook --harness claude-code`), as its app runs them.
+- A message sent from the Shell's Ask pane shows once after the send answers (the daemon's `request/state` says the request waits before that answer, which comes after the wake merge window). The turn takes it, and its `Stop` hook hands over the agent's last message (`last_assistant_message`): the reply shows once, under the message, which says "handled". After a reload, still one message and one reply. Before, the message and the reply showed twice, also after a reload.
+
 **Making an artifact without an agent** (`home-new.test.mjs`, Chrome only)
 
 - A real daemon, started in the test's own process from source in a temporary home, and no agent session.

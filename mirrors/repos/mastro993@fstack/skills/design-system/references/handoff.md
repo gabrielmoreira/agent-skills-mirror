@@ -2,6 +2,8 @@
 
 Follow this once the user has confirmed the system and picked a delivery. For **Both**, do Plan, then Issues. Every pick ends with [Building in a new session](#building-in-a-new-session). Where the project already keeps plans or specs, its location and format win over the ones here.
 
+Other fstack skills this file names live at `../../<name>/SKILL.md` from this file; load them from there.
+
 ## First, for every pick: commit the spec
 
 Commit `DESIGN.md` and every approved spec change, on a branch unless the user says otherwise. Everything after this reads from the repository, not from this conversation.

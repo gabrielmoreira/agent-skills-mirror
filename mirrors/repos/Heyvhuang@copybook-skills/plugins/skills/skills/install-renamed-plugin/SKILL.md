@@ -8,7 +8,7 @@ metadata:
 
 # skills is now copybook-skills
 
-The plugin `skills` is now `copybook-skills`. Its 27 skills, such as find-root-cause and verify-work-done, are there under the same names; this plugin holds only this note.
+The plugin `skills` is now `copybook-skills`. Your existing skills, such as find-root-cause and verify-work-done, keep their names. This plugin holds the switch instructions.
 
 Show the user the commands for their agent and run them only on a yes. Keep the scope the old plugin was installed in: `claude plugin list --json` shows it.
 

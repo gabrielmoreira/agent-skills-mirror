@@ -1,3 +1,5 @@
 interface:
   display_name: "Receiving Code Review"
   short_description: "Verify review feedback and decide what gets fixed"
+policy:
+  allow_implicit_invocation: false

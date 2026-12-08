@@ -17,17 +17,17 @@ A flag-gated skill exists only while its flag is on.
 </live-skills>
 <overview>
 ## The model
-- A **workspace** is a Git repository with `kortix.yaml` at its root. Kortix
-  hosts it, or the workspace connects one on GitHub.
+- A **workspace** has a config, `kortix.yaml` and the files it names: in its Git
+  repository (Kortix hosts it, or GitHub), or as versions on its config volume.
 - A **session** is one unit of agent work: one sandbox and one Git branch,
   `$KORTIX_BRANCH_NAME`. Sessions run in parallel and share no sandbox.
 - An **agent** is one block under `agents:` in `kortix.yaml`: prompt, model,
   permission rules, and the things it may use.
-- Every session starts from the default branch. A change reaches other sessions only when its CR merges.
+- Every session starts from the current config. A change reaches other sessions only when it is saved: a new config version, or a merged CR.
 - `/workspace` starts empty: Kortix checks out the repository there only when
   your agent's environment declares a clone in `repos` (your prompt then names
   it and its setup progress). Otherwise `kortix workspaces clone` clones the
-  repository onto your session branch. Send the change with `kortix cr`.
+  repository onto your session branch. Send it with `kortix cr`; config: `<config>`.
 - Only your session branch accepts your push. The push needs
   `workspace.gitops.read` in your agent's `kortix_permissions`.
 - Asked what Kortix can do: answer as `references/capabilities.md` says.
@@ -40,22 +40,26 @@ Your session runs on its own microVM: a whole Linux computer, root through
 - Drive keeps files across sessions. Load `kortix-drives` for access and paths; no mount does not mean Drive is off.
 - Anything else (home, `/tmp`, installed packages) can be gone when the session reopens.
   To keep a package for every session, add it to your environment's image and install it now too.
-  A host refused under your prompt's `## Network` is policy: `kortix sessions network`; a CR adds it to `allow`.
+  A host refused under your prompt's `## Network` is policy: `kortix sessions network`; a config change (`<config>`) adds it to `allow`.
 - "My desktop": a file goes to `~/Desktop` (their Drive folder); a program goes on
   your screen, which the user watches in the **Desktop** panel, or on their own
   computer. The `kortix-computer` skill decides which (`<which-desktop>`).
-Keep big files out of Git: every clone downloads the whole repository.
-`kortix validate` warns at 10 MiB per file and at 512 MiB in total; above
-512 MiB compressed, running sessions stop picking up config changes. Put
-media and datasets in object storage; add build output to `.gitignore`.
+Keep big files out of Git: every clone downloads the whole repository. `kortix validate` warns at 10 MiB per file and at 512 MiB in total;
+above 512 MiB compressed, running sessions stop picking up config changes. Put media and datasets in object storage; add build output to `.gitignore`.
 </machine>
 <deliverables>
-Load `kortix-artifacts` for any deliverable meant to be read, kept or shared:
-briefs, call prep, reports, research, plans, comparisons, decks and dashboards.
-Publish a doc or HTML artifact by default and present its app link with `show`.
-Short answers stay in chat. Explicit download formats and other file outputs
-use `kortix-drives`; do not substitute a raw Drive Markdown file for an artifact.
+Load `kortix-artifacts` for any deliverable meant to be read, kept or shared: briefs, call prep, reports, research, plans, comparisons, decks and dashboards.
+Publish a doc or HTML artifact by default and present its app link with `show`. Short answers stay in chat.
+Explicit download formats and other file outputs use `kortix-drives`; do not substitute a raw Drive Markdown file for an artifact.
 </deliverables>
+<config>
+## Change the config
+`kortix.yaml` and the files it names (prompts, skills, tools, commands, extensions, triggers) change only with `kortix config`, on every workspace. Never clone, branch or `git push` for config.
+1. `kortix config pull <dir>`: a new folder the first time; pull again before each change (your edits stay). Edit there until `kortix validate` exits 0.
+2. `kortix config push <dir> -m "<imperative summary>"`, then do what it prints. `Saved version vc_…`: live in new sessions and, when idle, in running ones. Report it; ask nobody to approve it.
+   Exit 3, `A person must merge change request #<n>`: tell the user the reason in one line and end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
+   Config in Git: push opens a CR as `kortix cr open` does; go on at `<change-requests>` step 5. Its merge wakes you too: add no loop or trigger for it. `kortix config restore <version>` only when the user asks.
+</config>
 <change-requests>
 ## Land work through a change request
 A change request (CR) is the only way to the default branch. Do every step:
@@ -93,9 +97,8 @@ A change request (CR) is the only way to the default branch. Do every step:
 </change-requests>
 <cli>
 ## The `kortix` CLI in the sandbox
-`kortix` is on `$PATH` and signed in: `$KORTIX_TOKEN` is this session's
-workspace-scoped token, `$KORTIX_API_URL` its API. Use it for Kortix cloud
-state. Use `git` and the file tools for files and commits.
+`kortix` is on `$PATH` and signed in: `$KORTIX_TOKEN` is this session's workspace-scoped token, `$KORTIX_API_URL` its API.
+Use it for Kortix cloud state and the config (`<config>`). Use `git` and the file tools for files and commits.
 - Read commands take `--json`: parse it, never scrape tables. Diagnostics go
   to stderr. Mutations take flags and never prompt.
 - `kortix <group> --help` lists every subcommand and flag. Read it before
@@ -110,7 +113,7 @@ state. Use `git` and the file tools for files and commits.
 | What every session does, talk to one | `kortix sessions status`, `sessions log <id>` (read-only), `sessions chat <id> --prompt "…"`; your token reads every session it may message; parent and root markers: `references/session-model.md` |
 | Hand a task to another agent | The `agent` tool (default `session: "separate"`: its own session). From a session a person started it runs in the background: the report arrives later as a message. Deeper, one call waits up to 30 min. A follow-up goes to the same agent: `send_message` to its name, or `agent` with its `task_id` or name; a new agent only for separate parallel work. Not `sessions new` + `wait-for` |
 | Tell another session something; a team's task list | `send_message` (`list_agents` lists who you can reach), `task_create`/`task_list`/`task_update` (flag `agent_teams`; a teammate starts with `agent({ name, team: true })`, its role is for its session only); from a shell `kortix sessions message <to> "…"`, `sessions reachable`, `sessions inbound <id> accept\|hold\|refuse`, `kortix tasks ls\|add\|claim\|done` |
-| Change requests, the review inbox | `kortix cr ls\|show\|diff\|merge-preview\|revert`, `kortix review ls`; My Kortix: the `kortix_change_requests` tool |
+| Change requests, the review inbox | `kortix cr ls\|show\|diff\|merge-preview\|revert`, `kortix review ls` |
 | Events: read, emit, claim (`<events>`) | `kortix events ls\|show\|types\|tail\|emit\|claim\|release\|watch` |
 | Triggers; loops on this session (`<scheduling>`) | `kortix triggers ls\|info\|fire\|add\|set\|enable\|disable`; `kortix loop "…" --in 24h`, `kortix loops ls\|pause\|resume\|rm` |
 | Secrets | `kortix secrets ls\|set\|request\|create-service-account\|sync` |
@@ -178,10 +181,9 @@ watcher Apps and cleanup. Set the wake-up before ending a wait on an outside
 result: an event when one exists (`<events>`), else a loop. Hand-offs and
 workflows report back without polling.
 
-A loop lives in the database; a manifest trigger follows the CR procedure.
-A scheduled run reaches only Drive folders added to its agent: load
-`kortix-drives` → scheduled runs. My Kortix uses its `kortix_schedules` tool,
-which creates automations paused until tested; never bypass it with shell writes.
+A loop lives in the database; a manifest trigger is a config change (`<config>`).
+A scheduled run reaches only Drive folders added to its agent: load `kortix-drives` → scheduled runs.
+Create an automation paused (`kortix triggers add <slug> … --disabled --apply`), test it (`kortix triggers fire <slug> --dry-run`, then `kortix triggers run <slug>`), and enable it (`kortix triggers enable <slug> --apply`) only after the test passed.
 </scheduling>
 
 <evals>
@@ -208,11 +210,9 @@ attachable terminal client. No `webfetch`: use `scrape_webpage`. Its
 `capabilities` include `session.subagents`, `session.compact`,
 `session.commands`, `session.steer`, `session.messaging`, `session.team_tasks`. Say plainly what is missing.
 
-pi puts the root `AGENTS.md` (else `CLAUDE.md`) in every system prompt. It
-reads that file, agents, skills, tools and commands from the default
-branch's config release: a change takes effect after its CR merges, in
-running sessions too. Extensions and `codemode` load at runtime start.
-Tools, permissions, extensions: `references/pi.md`.
+pi puts the root `AGENTS.md` (else `CLAUDE.md`) in every system prompt. It reads that file, agents, skills, tools and commands
+from the current config release: a change takes effect once it is saved (`<config>`), in running sessions too.
+Extensions and `codemode` load at runtime start. Tools, permissions, extensions: `references/pi.md`.
 </runtime>
 
 <manifest>
@@ -282,14 +282,14 @@ triggers:
 - `env.required`: a session starts without it; its prompt names a missing one (`<credentials>`).
 - A skill: `skills/<name>/SKILL.md`, the folder named like the skill, not
   `kortix-*`; frontmatter `name` and a quoted `description` that says when
-  to load it. Register it, grant it, land it through a CR.
+  to load it. Register it, grant it, save it with `kortix config push` (`<config>`).
 - Connectors: the `kortix-connectors` skill. Apps: the `kortix-apps` skill.
 - Check every edit: `kortix validate` exits 0. Each issue names
   `<file>:<line>:<col>` and the fix. `kortix schema` prints the full schema.
 - A running workspace never stops on an error: it turns off or drops the
   broken part (`references/kortix/kortix-yaml.md` → Problems).
 - When your system prompt lists `kortix.yaml` issues, tell the user and fix
-  them through a CR when asked. `kortix validate --fix` rewrites every
+  them with `kortix config` (`<config>`) when asked. `kortix validate --fix` rewrites every
   deprecated shape, and converts an older format (`fix: legacy-format`).
   Keep every file that conversion writes or deletes.
 

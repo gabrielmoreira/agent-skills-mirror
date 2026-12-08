@@ -122,12 +122,13 @@ routes still require when keys are on. Without the flag no reply carries a CORS 
 | `GET /memory`, `GET /v1/memory` | Native read-only memory snapshot ([memory diagnostics](memory-diagnostics.md)) |
 | `GET /metrics`, `GET /v1/metrics` | Prometheus text: requests, KV occupancy, drafts and latency (both servers) |
 | `GET /v1/load` | The scheduler load ledger as one JSON object (native server); see [Scheduler load](#scheduler-load) |
+| `POST /v1/switch` | Swap the served checkpoint, `--allow-switch` only: the switch object, or 400/403/404/409/413/503; see [Model switch](#model-switch) |
 | `GET /dashboard` | Native live dashboard page when `--dashboard` is enabled |
 | `GET /stats` | Native JSON dashboard snapshot when `--dashboard` is enabled |
 | `POST /v1/chat/completions` | Text chat, optional image input, tools and reasoning; streamed or non-streamed |
 | `POST /v1/completions` | Raw text without a chat template, or token IDs |
 | `POST /v1/messages` | Anthropic Messages: text, supported images, function tools and thinking; JSON or SSE |
-| `POST /v1/messages/count_tokens` | Render the same model prompt without generating |
+| `POST /v1/messages/count_tokens` | Count the rendered text prompt; media placeholders are not expanded |
 | `POST /tokenize`, `POST /v1/tokenize` | vLLM's: a `prompt`'s token IDs, or the IDs a chat request's `messages` render to |
 | `POST /detokenize`, `POST /v1/detokenize` | vLLM's: the text of `tokens`, special tokens included |
 | `POST /apply-template`, `POST /v1/apply-template` | `{"prompt": TEXT}`: the text a `/tokenize` body's `messages` render to (tools, `reasoning_effort`, `chat_template_kwargs`, `add_generation_prompt`, media expanded), special tokens included; no engine work |
@@ -603,6 +604,7 @@ delete runs gets 503, an id that is not a number 400, and an id the graph does n
 | `temperature`, `top_p`, `top_k`, `min_p` | Sampling overrides; zero temperature is greedy | Both |
 | `presence_penalty`, `frequency_penalty` | OpenAI's, from -2 to 2: before each draw, greedy or sampled, a token the reply already holds loses `presence_penalty` from its logit and `frequency_penalty` once for each time it holds it; the prompt's tokens do not count. Drafted replies equal undrafted ones with them. Applied by Qwen3.8-27B and Qwen3.5-MoE on CUDA, and Qwen3.8-27B and Qwen3.8-Flash-Next on Metal; other engines refuse nonzero values with 400; zero, null and omitted values keep working | Native |
 | `logit_bias` | A non-empty object of token-id to bias values is refused with 400; `{}`, null and omitted values keep working | Both |
+| `repetition_penalty` | Request-only positive finite float32 factor; omitted or null is 1. GLM-5.3-Flash on CUDA transforms each distinct token present in the full prompt, committed reply and current verification ancestry once: negative BF16 logits are widened to float32 and multiplied by the factor, nonnegative logits are divided, before temperature and filtering. Unsupported engines refuse an effective nonidentity float32 factor with 400 | Native |
 | `seed` | Explicit sampling key; native fallback uses configured defaults, then a fresh key (see below) | Both |
 | `stream` | Server-sent events; the last event carries usage | Both |
 | `stream_options.include_usage` | Usage in its own final event with `"choices": []`, not on the finish event | Both |
@@ -1073,8 +1075,10 @@ Flash Next and Gemma 4 on CUDA have it too. Gemma 4 on CUDA picks a greedy row u
 allowed tokens of its logits read back; sampled rows are masked on the device before the draw.
 Qwen3.8-27B applies the grammar to its first draw, each verified row and each branch of its draft proposals.
 Structured requests use its shared lane core, including when the ordinary lone-request serial optimization is enabled.
-CUDA determines support from its loaded backend's mask hook. GLM Metal
-(`glm-zig`, `glm-dsa-zig`) lacks that hook and refuse required/named choices before generation with HTTP 400, for example:
+GLM-5.3-Flash on one Mac (`glm-zig`) has it too: the first token is drawn again from the prompt's last row among the
+grammar's tokens, each verified row is masked on the device before its draw, and MTP drafts stay on.
+CUDA determines support from its loaded backend's mask hook. A GLM-5.3-Flash speed-up pair of Macs (`glm-zig`) and
+GLM-5.3 EXLR8 on Metal (`glm-dsa-zig`) lack that hook and refuse required/named choices before generation with HTTP 400, for example:
 `backend 'glm-zig' cannot enforce tool_choice "required" or a named function: it has no token grammar support; send "auto" or "none"`.
 The server does not silently turn a required call into `auto`. Installing the grammar library does not add a missing
 backend mask hook. A missing library or grammar compilation error is also refused before generation with its reason.
@@ -1330,7 +1334,7 @@ The settings that decide each part:
 | `TENSORFOLD_MEMORY_RESERVE_GIB` | environment | the host: every CUDA native family, each rank at load | a tenth of RAM, at least 4 GiB (unified); a 32nd of the card, at least 1 GiB (discrete) | what the budget leaves free | `zig/src/native/cuda_family_memory.zig`, `cuda_memory.zig` |
 | `TENSORFOLD_CUDA_MEMORY_LIMIT_GB` | environment | the host: every CUDA native family, each rank at load | none | a cap on the budget, the weights included | `zig/src/native/cuda_family_memory.zig`, `cuda_memory.zig` |
 | `--context` | flag | the launch | the family's default, capped at the model's own window | a stream's window; `0` takes the model's own | `zig/src/server/cli.zig`, `zig/src/native/cuda_window.zig` |
-| `--parallel` | flag | the launch | `auto`: up to 8 | the streams | `zig/src/server/cli.zig` |
+| `--parallel` | flag | the launch | `auto`: up to 64 | the streams | `zig/src/server/cli.zig` |
 | `--prompt-cache-gib` | flag | the launch | after the whole windows, as above | the prompt cache's budget | `zig/src/server/cli.zig`; unset, `zig/src/native/cuda_kv_pool.zig` (`budgetOf`) and `cuda_memory.zig` |
 | `TF_KV_SHARE` | environment, in the profile registry | the launch, on the families of the core page adapter | off: copies | prompts kept as pool pages, with at most this many states past them | `zig/src/core/kv_prompts.zig` |
 | `TF_GLM_KV_HOST_GIB` | environment | GLM | one window and 16 pages | GLM's host KV pages with `TF_GLM_KV_HOST=1`, outside the device pool | `zig/src/families/glm/cuda_kv_host.zig` |
@@ -1435,6 +1439,12 @@ refusals, each an HTTP 400 `invalid_request_error`:
 An over-long input is named before the batch limit is checked, so a client learns that the input itself is too long,
 not that the batch is too full. `dimensions` crops each vector to that many leading values and renormalizes it; a
 model with Matryoshka (MRL) widths takes any width in its declared range (32 to 4,096 for Qwen3-Embedding-8B).
+
+Multimodal embedding families such as `mistral_contrastive` (`Mistral-Multimodal-Embed-1B`) also accept typed part
+objects inside `input` on both `POST /v1/embeddings` and `POST /api/embed`: `{"type": "text", "text": "..."}`,
+`{"type": "image_url", "image_url": {"url": "..."}}`, `{"type": "video_url", "video_url": {"url": "..."}}`, or
+`{"content": [...]}`, including mixed batches in one request. Top-level `images` on `POST /api/embed` and MRL
+`dimensions` on non-MRL families are refused with HTTP 400 `invalid_request_error`.
 
 ## Speech speed
 
@@ -1586,7 +1596,9 @@ In the requests group, `requests_running`, `requests_waiting` and their vLLM mir
 While the engine is parked, none of these engine values is shown: neither the groups nor `requests_running`,
 `requests_waiting` and `generation_tokens_running`. A missing group means unknown, never zero. While the idle
 unload closes the engine, the engine values are already gone and `engine_parked` is still 0, since a request then
-gets 503 with a retry; it turns 1 once a request can reload the engine.
+gets 503 with a retry; it turns 1 once a request can reload the engine. With `--allow-switch` the scrape also
+carries one bounded gauge, `tensorfold:model_switch_state{state="ready|draining|unloading|loading|verifying|switch_failed"} 1`,
+the step the switch is in ([Model switch](#model-switch)); without the flag it is absent.
 
 A queued request holds one wait reason, decided where the engine last tried to admit it and kept until it starts
 or leaves; reading the ledger never asks the engine again. Three reasons are client codes, the same strings as in
@@ -1604,7 +1616,8 @@ reason until the engine next tries to admit it.
 `GET /v1/load` returns the same ledger as one JSON object from one read: `instance`, `timestamp` (the read's wall
 time), `model`, `parked`, `lanes`, `http_active` by route group, `refusals` by code, and, when present, the request
 counts with `waiting_by_reason` (the same reasons, summing to `waiting`), `capacity` with its `pools`, `tokens` and
-`busy_us`. Keys of a group no host fills are left out. It follows the
+`busy_us`. Keys of a group no host fills are left out. With `--allow-switch` it also carries `switch`, the compact
+switch object ([Model switch](#model-switch)). It follows the
 `/metrics` access rule, and `--metrics-open` opens it too.
 
 ## Admission
@@ -1645,6 +1658,7 @@ A retryable refusal on an inference route answers 503 and names its wait in the 
 | `server_restarting` | The server is draining for a restart; the answer carries `Retry-After` |
 | `engine_loading` | A parked model is unloading or reloading; sending the request again drives it; `Retry-After` |
 | `engine_reload_failed` | A parked model's reload was attempted and failed; the next request tries again; `Retry-After` |
+| `engine_switching` | A model switch is under way (`--allow-switch`); no new inference until it ends; `Retry-After` |
 | `engine_busy` | The engine had no room for this request (a busy engine, a busy embedding engine, a full speech lane); send it again |
 | `engine_unavailable` | The engine is closed (for embeddings and rerank, also stale); retry after it reopens |
 | `memory_pressure` | The host is under critical memory pressure and takes no new request until it eases |
@@ -1658,6 +1672,107 @@ default a quarter of the limit; 0 turns it off). An IPv6 address counts by its /
 bridge gateway) are never counted. A refused connection gets 503 with `Retry-After: 1`. Only with every slot taken does
 a connection waiting for its next request give its slot up, after 5 seconds; a request in progress is never cut.
 
+## Model switch
+
+With `serve --allow-switch NAME_OR_DIR` a running server swaps the checkpoint it serves, one model at a time, from
+its own loopback or admin route. The flag is repeatable, one target per flag (a path, or a repo id already in the
+Hugging Face cache), and its presence alone publishes the route; the startup model is always allowed, so a switch
+away and back needs no extra flag. Without any `--allow-switch` there is no route, no state field, no gauge and no
+reply change: every byte is the plain server's. On a keyed server the route also needs an explicit `[switch]` or
+`[admin]` scope in the key file; a key with no scope list keeps every other route but cannot switch. With the flag
+off the path is unknown exactly as in main: an admin key gets `404`, while an inference or read key keeps main's
+`403 insufficient_scope`.
+
+`POST /v1/switch` takes `{"model": "NAME"}`, where `NAME` must be one of the targets the server was started with
+(or the startup model itself) and may be a path or a repo id already in the Hugging Face cache (nothing is
+downloaded); it answers the compact switch object:
+
+```json
+{"object": "model_switch", "state": "ready", "model": "NAME", "baseline_bytes": 0, "released_bytes": 0}
+```
+
+`state` is the last step the switch reached, one of `ready`, `draining`, `unloading`, `loading`, `verifying` or
+`switch_failed`; a failed step adds `problem`. The steps run on the connection that asked, in this order:
+`READY -> DRAINING -> UNLOADING -> LOADING -> VERIFYING -> READY`, or `SWITCH_FAILED`.
+
+| Status | When |
+| --- | --- |
+| 200 | The switch passed: `state` is `ready` and `model` names the new checkpoint |
+| 400 | The body is not `{"model": "NAME"}`; the target is not one the server was started with (`model_not_allowed`, one generic refusal, see below); the folder holds no weights or no `config.json`; this build serves no family for its `model_type`; or its tokenizer or chat template differs from the serving server's |
+| 403 | Keys are off and the caller is not a direct loopback peer; or the key lacks an explicit `[switch]` or `[admin]` scope |
+| 404 | `--allow-switch` is off: the path is unknown, as on any server without the flag |
+| 409 | A switch is already in progress (`concurrent_switch`) |
+| 413 | Admission: the candidate's plan needs more device or host room than the plan's own domains grant (`model_does_not_fit`). Nothing was torn down |
+| 429 | A failed drain's cooldown is still running (`switch_cooldown`); no state changed and the current model keeps serving |
+| 503 | The backend cannot establish the candidate's plan or release evidence (`model_plan_unavailable`); a reply outlasted the drain (`switch_drain_timeout`, the engine keeps serving and a cooldown starts); the close could not be proven (`model_memory_not_released`, `model_not_closed`); a step failed closed (`model_switch_load_failed`, `model_switch_verify_failed`); or the server is stopping |
+
+A target the operator did not name is refused before any probe: no `stat`, no `config.json` read, no tokenizer
+comparison, and no teardown. Every unlisted string — a path that does not exist, a directory that is no checkpoint, a
+readable checkpoint folder, a checkpoint whose tokenizer differs — gets the same 400, the same `model_not_allowed`
+code and the same words, so the route is never a filesystem or checkpoint oracle. Named targets keep their real
+checks and their real errors (`413`, `400` `tokenizer_mismatch`, and the rest of the table above).
+
+Admission runs before any teardown as the backend's own non-loading plan, the same one a cold start opens with: the
+family's validated weight plan (its tensor index, a rank's split share, and the vision tower the checkpoint itself
+declares in `config.json`), the effective window after the family's ceiling and the `--context` clamp, the effective
+placement after alias resolution, and the per-domain pool (free bytes, total, a configured limit and the backend's
+reserve) with the bytes this process already owns there. The plan charges the device and the host separately and is
+refused when either has no taken reading or no room; a plan the backend cannot establish before loading, a resolved
+multi-rank topology, a drafter the plan does not price, or a candidate with no release evidence refuses with 503
+`model_plan_unavailable` or 400 `unsupported_placement`. A too-large candidate answers 413 `model_does_not_fit`.
+Because the outgoing model is still resident when the plan is judged, a switch credits what its close will give back
+in each domain: the bytes this process owns there, less the pre-load baseline and the plan's documented persistent
+pools (`owned -| (baseline +| persistent)`), under the domain's capacity and limit. A non-zero baseline is therefore
+never counted as free, and a candidate that only a `owned - persistent` credit would have admitted is a 413 with
+nothing torn down. The CUDA backend plans the weights the cold path prices and leaves the per-stream KV and staging
+to the load, exactly as a cold start does; families that open outside its registration table, and the backends with
+no planner yet (Metal, XPU, HIP), answer 503 `model_plan_unavailable` instead of guessing. The host tests exercise
+the plan contract with a planner double.
+
+The release rule is stated: the backend's own ledger must come back to the per-domain baseline taken before the model
+loaded, with no percentage allowance. On CUDA that ledger is the process's live device and pinned-host bytes; a close
+that leaves any of them charged fails closed with `model_memory_not_released`, loads nothing, and keeps the switch
+`switch_failed`, and only the tracked pools a plan documents as persistent are allowed to remain, per domain: a
+device pool never relaxes the host's proof and a host pool never relaxes the device's. The ledger is read
+again on every attempt, so a retry after a failed candidate needs a fresh proof, and an idle park records its own
+proof: a park that keeps owned bytes refuses the next wake and the next switch (`engine_reload_failed` at the wake)
+until an operator restarts the server. A backend with no ledger, or a host and device with no taken baseline, is
+refused before teardown.
+
+While a switch runs, new inference on any route answers 503 with `code` `engine_switching` and `Retry-After`, the
+same place the server's drain refuses; so do the admin routes that borrow the engine outside inference (token and
+apply-template routes, folded-memory deletes, the prompt-cache flush), which are counted so a drain waits for them.
+A request refused there neither wakes a parked engine nor rearms its idle window. In-flight replies finish within
+`TENSORFOLD_SWITCH_DRAIN_TIMEOUT_S` seconds (default 120, from 1 to 600); a reply that outlasts the deadline is never
+halted: the switch answers 503 `switch_drain_timeout`, publishes `ready` again with no `problem`, and starts a
+cooldown of one drain window during which another `POST /v1/switch` answers 429 `switch_cooldown` while inference
+keeps serving. Only after every in-flight reply has finished does the switch close the outgoing engine, so a terminal
+halt and the engine's close always happen with no live request. The idle-unload close path frees the outgoing
+engine, so `--idle-unload` and `--allow-switch` compose: after a switch the new model is resident again, and a later
+idle park's wake reloads the checkpoint the switch published. The transition is serialized with the timer and with
+shutdown, and an engine swap publishes only when the specific engine this switch closed is gone and this switch's own
+candidate opened and verified: a stand-in allocation failure, a concurrent reload or a timer race leaves the old model
+serving rather than relabelling it.
+
+The detailed `/health` body gains `switch`, `/v1/load` gains the same `switch` object, `/metrics` gains one bounded
+gauge, `tensorfold:model_switch_state{state="…"} 1`, and `/v1/models` lists the served name only while the state is
+`ready` (an empty list during a switch, and a per-id lookup answers the same 503 wait). Each of these snapshots the
+state, the metadata and the counters under one lock and writes the reply after releasing it. A server with API keys
+keeps `/health` at the bare `{"status": "ok"}`, or `{"status": "unavailable"}` with 503, in every switch state and
+failure; only a keyless server's detailed body names the switch. A switch that fails keeps the server up: `/health`
+answers 503 with the state and problem, `/memory` answers with the switch object, and a later `POST /v1/switch` may
+retry.
+
+v1 swaps one model for one model, and keeps this server's text and family: no co-residency, no `--force`, no queue for
+the incoming model, and no cross-family or sampled-defaults re-plan. Both checkpoints must serve the same effective
+text, compared against what the live tokenizer and template actually are (pinned at startup, not re-read from the
+folder): the parsed tokenizer's identity (the folder's own `tokenizer.json` or its `tokenizer/` folder, with a
+fallback only on a missing file, never on a malformed one), the EOS ids the server stops on, and the effective
+template -- `chat_template.jinja`, `chat_template.json`, the one `tokenizer_config.json` embeds, or the built-in one
+its kind selects. A candidate that differs is refused with 400 `tokenizer_mismatch`; with `--chat-template` the
+template is that file for every model, so only the tokenizer and EOS have to match. The candidate's folder is held
+under the same lease a cold start takes, for as long as it serves. `/v1/models`/`/health` name only the new checkpoint
+after a successful switch; `--alias` names belong to the startup model.
 ## Prompt cache salts
 
 By default a kept prompt state is resumed by any request whose prompt starts with the same tokens, whoever sent it.
@@ -1679,6 +1794,13 @@ shared lane host with its prompt cache report `capabilities.cache_salt` and take
 host keeps states by tokens alone, a family's own paged cache under `TF_KV_SHARE`, or no prompt cache) returns HTTP 400
 for a salted request, naming its backend, rather than accept a salt it cannot keep apart, and does not start with
 `--cache-salt-per-key`. `TENSORFOLD_SEED_SALT` is unrelated: it only seeds sampling.
+
+Under `serve --confidential --confidential-keep-seconds N` the prompt cache runs memory-only, and a request opts in
+with `keep_seconds` (a whole number of seconds, at most `N`, on the same endpoints as `cache_salt`): its kept states
+live only in RAM, are salted per API key (a request's own `cache_salt` still counts within its key; a salt-free keep
+is keyed to its tenant too) and expire at a deadline stamped when kept, collected at the next lookup, release or
+clear (no timer runs; a state being restored goes after that restore) with its snapshot and token copies zeroed and
+no token ids kept for miss reasons. An ask past `N`, or at `N` = 0, gets HTTP 400; others keep and resume nothing.
 
 ## Conversations on disk
 
@@ -1705,7 +1827,8 @@ cap below needs their room. After a restart, a crash or an eviction from RAM, th
 instead of reading the conversation again from its first token. Qwen3.8-27B, Nemotron, Flash Next and GLM-5.3-Flash on
 one Mac, and Nemotron, the Qwen3.5 hybrids, Flash Next, GLM-5.3-Flash and full GLM-5.3 on CUDA keep them; other
 engines refuse the flag at startup. GLM-5.3-Flash and full GLM-5.3 on CUDA across ranks write every rank's part to
-rank 0's disk, so a state is read back on every rank or on none; neither takes `--spill-gib` nor `--checkpoint-slots`.
+rank 0's disk, so a state is read back on every rank or on none; they take `--checkpoint-slots`, which bounds the
+states kept in RAM beside the store, but not `--spill-gib`.
 
 The engine stages an owned copy between rounds, and an I/O thread writes and fsyncs it. Staging has a 1 GiB byte permit
 and at most eight jobs. Qwen3.8-27B widens the permit to one whole state at its `--context`, with none of its rows on
@@ -1746,9 +1869,9 @@ used. `--learn-min-free-gib` keeps free disk (4 GiB by default), and `--learn-da
 
 On a Mac, `--spill-gib N` writes a state to that store when the prompt cache evicts it from RAM or the engine closes,
 up to N GiB under `~/.cache/tensorfold/spilled` for every model together, and reads it back as above: a later request whose prefix
-matches resumes from it, token for token as a fresh prompt pass, after a restart too. An eviction stages a copy before
-releasing RAM, then the engine continues while the I/O thread writes it. A full staging permit skips that save;
-the request prefills if it returns before a saved state is available. This changes cache hits, never reply tokens.
+matches resumes from it, token for token as a fresh prompt pass, after a restart too. An eviction gathers bounded
+chunks before releasing RAM, then the engine continues while the I/O thread writes them. A full staging permit skips
+that save; the request prefills if it returns before a saved state is available. This changes cache hits, never reply tokens.
 GLM-5.3-Flash also stages each resident state when it is kept, with or without `--spill-gib`, because its slots and
 shared pool can reuse those rows before an eviction. A busy permit waits and retries; an oversized image streams
 in bounded pieces. The log names the staging reason; other admission or copy failures still skip that save.
@@ -1763,8 +1886,9 @@ deleted and its tokens are prefilled, and a write cut off midway leaves nothing 
 needs `--spill-gib` or `--learn-conversations`. With `--learn-conversations` too, every state is still written
 behind, a staged write survives eviction of its RAM entry, and the cap is the smaller of `--learn-gib` and
 `--spill-gib`. `--learn-min-free-gib` and `--learn-daily-gib` apply to spilled states as well. The same four Mac
-families take both flags, and so do Nemotron, the Qwen hybrids, Flash Next, Gemma 4, Dory and Spark2.5 on CUDA; the
-others refuse them at startup. Without either flag nothing changes, and the routes below stay off.
+families take both flags, and so do Nemotron, the Qwen hybrids, Flash Next, Gemma 4, Dory and Spark2.5 on CUDA;
+GLM-5.3-Flash and full GLM-5.3 on CUDA take `--checkpoint-slots` without `--spill-gib`, and the rest refuse them at
+startup. Without either flag nothing changes, and the routes below stay off.
 `TENSORFOLD_ROWS_SYNC=1` selects the previous synchronous writer for comparisons; its block and state files have the
 same bytes. That comparison writer retains blocking I/O; the bounded disk wait uses the threaded writer.
 `TF_IMPRINT_VERIFY=1` reads threaded writes back against their owned staging before publication.
@@ -1788,9 +1912,10 @@ deadline may resume an older persisted prefix after restart, while every state t
 
 On CUDA, Nemotron, the Qwen3.5 hybrids, Flash Next, Gemma 4, Dory and Spark2.5 take `--spill-gib` and
 `--checkpoint-slots` with the same store and cap as a Mac. At an eviction the engine thread stages a copy of the state
-into host memory, waiting for the GPU work that produced it, then releases its RAM entry and goes on; the I/O thread
-writes and fsyncs the copy while the engine decodes. Staging holds at most 1 GiB and eight jobs; for Gemma 4, Dory and
-Spark2.5 it holds one whole state at the served window, within the RAM cache's budget. A state whose new bytes (rows
+into bounded host-memory chunks, waiting for the GPU work that produced it, then releases its RAM entry and goes on;
+the I/O thread writes and fsyncs the chunks while the engine decodes. Staging holds at most 1 GiB and eight jobs; each
+eviction save keeps two fixed 4 MiB handoff slots plus metadata. Normal write-behind still gathers files separately,
+with the existing permit and single oversized-file allowance. A state whose new bytes (rows
 neither on disk nor being written) do not fit what is free is not saved, and a later request for it prefills. When the
 engine closes, at a planned stop (SIGTERM or SIGINT) or an idle unload, it saves the states still in RAM, newest first,
 within the same disk cap and 20-second stop budget. While other streams run, a queued request whose state is on disk has
@@ -1842,6 +1967,7 @@ configured the body is only `{"status": "ok"}`. An engine that reports unhealthy
 | `version` | string | The release this server was built from |
 | `backend` | string | The backend built in: `metal`, `cuda`, `hip` or `xpu`; absent from a build without one |
 | `device` | string | The GPU the server opened, by the driver's name; absent when it cannot read one |
+| `switch` | object | With `--allow-switch` only: the switch object ([Model switch](#model-switch)); absent otherwise, and from the keyed `{"status": "ok"}` body |
 
 `live.connections` counts running and waiting requests, and `live.waiting` the waiting ones.
 `decode_tokens_per_second` is the tokens decoded in the last 2 s, divided by 2. `prefill_tokens_per_second` is the
@@ -1891,9 +2017,10 @@ A known snapshot is `{"schema": 1, "state": "known", "witness", "content", "inst
 | `components.preparation` | The serve defaults a request starts from: sampling, `--instruct-sampling`, max tokens, thinking, loop guard, seed salt, drafts, and the loaded template and EOS ids |
 | `components.environment` | Every `TF_*` and `TENSORFOLD_*` variable the process started with, except names ending in `_API_KEY`, `_SECRET`, `_PASSWORD`, `_TOKEN`, `_SIGNING_KEY`, `_SECRET_FILE` or `_KEY_FILE` (such as `TENSORFOLD_API_KEY`, `TENSORFOLD_TOOL_ID_KEY_FILE`, `TF_RUNTIME_SIGNING_KEY` and `TF_STAGE_SECRET_FILE`); other names, such as `TF_SLIDE_POCKET_KEY`, are hashed |
 
-Under `serve --confidential` a known or unknown snapshot, and each reply's binding, also carries `"confidential": true`,
-and `components.preparation` binds it, so `content` and `witness` differ from the same server without the flag; without
-it the field is absent and every digest is as before.
+Under `serve --confidential` a known or unknown snapshot also carries `"confidential": true` when the
+`--confidential-keep-seconds` bound is 0 or unset, as before, and `{"keep_seconds": N}` for a positive bound; each
+reply's binding carries `{"keep_seconds": N}` (0 unset). `components.preparation` binds both, so `content` and
+`witness` differ from the same server without the flag; without it the field is absent and every digest is as before.
 A reply's binding under the flag leaves out `request`, so no stop string, tool text or other resolved value of the
 caller's is shown; `request_sha256` still binds it, for a caller that holds the request to recompute.
 
@@ -1902,16 +2029,16 @@ Otherwise the body is `{"schema": 1, "state": "unknown", "reason", "instance", "
 ones below), `feature_excluded` (with `feature` naming the flag: `--slide`, `--learn`, `--learn-conversations`,
 `--spill-gib`, `--compact-at`, `--compact-memory`, `--cortheon`, `--recall`, `--drafter`, `--mtp-drafts`, `--record`,
 `--glp`, `--vision`, `--speed-up`, `--kv-cache` other than bf16, `--prompt-precision` other than bf16,
-`--embedding-residency` when set or `--rope-yarn`), `parked` or `reloading` (an idle-unloaded engine), `files_changed` (a
+`--embedding-residency` when set, `--variant` when set or `--rope-yarn`), `parked` or `reloading` (an idle-unloaded engine), `files_changed` (a
 text file or the executable, or a checkpoint file the engine stamped, changed after it was opened or stamped) or
 `hash_failed` (a file could not be read; when the binary cannot be opened or the text files cannot be stamped at
 startup, a startup line says why). The engine's facts and the epoch are read under the lock every reload takes, so one
 snapshot never mixes two engines. The snapshot alone does not qualify a response cache.
 
 The supported paths so far are `qwen3_5-2b/cuda/tp1/mlx-q4g64/text`, `qwen3_5-2b/metal/tp1/mlx-q4g64/text`,
-`qwen3_5-9b/metal/tp1/mlx-q4g64/text`, `qwen3_5-27b/metal/tp1/mlx-q4g64/text` and
-`glm5_3-flash/cuda/tp{2,4,8}/exl3-4bpw/text`. An engine at more than one rank reads `unsupported_path` unless its path
-names its world. The first is native Qwen3.5-2B
+`qwen3_5-9b/metal/tp1/mlx-q4g64/text`, `qwen3_5-27b/metal/tp1/mlx-q4g64/text`,
+`qwen3_5-27b/metal/tp1/mlx-q4g64/text+dflash2` and `glm5_3-flash/cuda/tp{2,4,8}/exl3-4bpw/text`. An engine at more
+than one rank reads `unsupported_path` unless its path names its world. The first is native Qwen3.5-2B
 on a CUDA build at one rank,
 every module MLX affine 4-bit, text only, with none of the excluded flags. Any other checkpoint, format, backend or
 rank reads `unsupported_path`. Before the weights load, the engine stamps `config.json`, the index, every shard the
@@ -1945,7 +2072,15 @@ watched at the same time takes the engine off the path. A specialization
 built later on demand is made from source text in the binary (`components.binary`). It also binds the OS build, the
 chip, whether it has tensor units and the resolved profile values, then the context window, the stream count, a
 pass's prompt rows, the verify window, whether K/V is paged, the K/V growth step, whether lane copies are on and
-whether the lone path serves a single request.
+whether the lone path serves a single request, plus every compiled pipeline selection (`name` and indirect flag).
+
+The drafted `qwen3_5-27b/metal/tp1/mlx-q4g64/text+dflash2` path admits Qwen3.8-27B on Metal with an attached stock
+`DFlash2` `--drafter` (`--drafter-bits 0` BF16 or `--drafter-bits 4` Q4), while `--drafter` remains `feature_excluded`
+on every other path and engine. Before loading, the engine stamps and later hashes every file in both the target and
+drafter checkpoints (`config.json`, index and shards, rejecting unindexed extra drafter shards). `components.engine`
+additionally binds the resolved DFlash2 config, preparation mode and verification digest, prepared matrix count and
+layout, trimmed vocabulary head shape and spans, tree block size, `TF_Q27_DFLASH_ABSORB_BATCH`, `TF_Q27_DRAFT_SLOTS`,
+`TF_Q27_DFLASH_ADAPTIVE_BLOCK`, `TF_QWEN27_SLOT_RESUME`, `TF_Q27_COPY_ROWS` and suffix copy match policy.
 
 The GLM path is native GLM-5.3-Flash on a CUDA build at 2, 4 or 8 ranks, every rank a process on rank 0's host
 reading rank 0's checkpoint folder, the routed experts EXL3 at 4 whole bits (codebook `mcg`, no `avg_bits`) and the
@@ -1992,6 +2127,22 @@ value. `binding` hashes the field `tensorfold execution binding v1`, then `witne
 (and `feature`), `instance` and `epoch`, with the snapshot's reason. `reason` is `unbound` if that snapshot reads known;
 no route does that today, since each path that binds nothing runs only under a flag the witness excludes, so `unbound`
 would mean a reply path that skipped the binding by mistake. No response cache reads the binding yet.
+
+### Stall sentinel
+
+`--stall-seconds N` (off by default) watches the engine thread: when one round stays open for N seconds, the engine
+reports unhealthy. `/health` answers 503 `{"status": "unavailable"}`, new model requests are refused with
+`engine_unavailable`, the server logs one line naming the model type, and `/metrics` counts the episode in
+`tensorfold:engine_stalls_total`, which the scrape carries only while the flag is on. When the round ends, health and
+admission come back and the count stays. With `--stall-exit` (which needs `--stall-seconds`) the server then exits
+with status 70, so a service manager restarts it.
+
+A round is one pass of the engine loop: admissions, a burst of short prompts, at most one step of a long prompt and
+one decode round. Idle time is not counted. A family that fills a long prompt in one call holds one round for all of
+it, so N must exceed the slowest prompt call the server takes; 120 or more suits most deployments. An engine without
+the shared lane host refuses the flag by name. Open SSE streams keep their keepalives while a round is stalled:
+`: keepalive` comments on OpenAI streams and `ping` events on Messages, after `TF_SSE_KEEPALIVE_S` silent seconds
+(15 by default).
 
 ## Cancel a request
 
@@ -2110,9 +2261,12 @@ running is refused), and it is kept, evicted and lost on restart as every stored
 
 `POST /v1/responses/{id}/cancel` (or `/responses/{id}/cancel`) cancels a queued or running one. A running reply ends
 as [Cancel a request](#cancel-a-request) ends it, with the text it had; the route waits up to 2 s for that end and
-answers 200 with the response, `status: "cancelled"`. `POST /v1/requests/{id}/cancel` with the same `resp_` id does
-the same. A second cancel answers the cancelled response again, a background response that has already ended
-otherwise answers 400, as does a response not created with `background`, and an unknown id 404.
+answers 200 with the response, `status: "cancelled"`. A second cancel answers the cancelled response again; a
+background response that has already ended otherwise answers 400, as does a response not created with `background`,
+and an unknown id 404. The generic `POST /v1/requests/{id}/cancel` also accepts a queued or running `resp_` id owned
+by its caller, under the admin or direct-loopback rules in [Cancel a request](#cancel-a-request). It answers the
+`request.cancel` acknowledgment immediately, without waiting for a final response. Once the job has left the running
+set it answers 404, including for a stored cancelled response; use the Responses cancel route for its final response.
 `DELETE /v1/responses/{id}` on a running one stops it, and nothing of it is kept.
 
 `background: true` needs `store: true` (the default) and refuses `stream: true`: there is no event stream to start
@@ -2191,8 +2345,9 @@ requires a vision-capable model served with `--vision` (natively GLM-5.3-Flash a
 models answer image blocks with HTTP 400. Thinking is off unless enabled or adaptive. A request without `thinking`
 renders thinking off as before and is never refused for it. Only a `thinking: {"type": "disabled"}` the client sends
 is an explicit off, which returns HTTP 400 when the template cannot honor it (see [Reasoning](#reasoning));
-`/v1/messages/count_tokens` gives the same refusal for the same body, and otherwise counts the prompt
-`/v1/messages` submits.
+`/v1/messages/count_tokens` gives the same thinking refusal for the same body. For text-only input it counts the
+prompt `/v1/messages` submits, including output-format template fields. Image inputs currently count rendered
+placeholders without expanding them into the vision tokens generation uses; this is not the final media-token count.
 A request whose last message is the assistant's continues that message instead of opening a new turn, as Messages'
 prefill does. The reply's `content` holds only the continuation, and `usage.input_tokens` and `count_tokens` count
 the prefilled text as input. Without a `thinking` field, or with `{"type": "disabled"}`, the continuation runs with

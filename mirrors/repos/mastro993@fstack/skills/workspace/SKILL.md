@@ -1,6 +1,7 @@
 ---
 name: workspace
-description: Use when starting a code change that needs a clean branch or worktree off the default branch or another local branch with the checks run first, when giving each parallel agent its own worktree, or when cleaning up old worktrees or getting disk space back from them.
+description: 'Set up a clean branch or worktree for a task, with the project''s checks run first, or clean up old ones.'
+disable-model-invocation: true
 compatibility: Needs git 2.36 or newer and python3. Uses gh for pull request state when it's installed.
 ---
 

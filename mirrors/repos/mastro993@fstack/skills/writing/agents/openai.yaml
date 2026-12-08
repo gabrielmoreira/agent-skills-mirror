@@ -1,3 +1,5 @@
 interface:
   display_name: "Writing"
   short_description: "Write plain, specific text people can read once and act on"
+policy:
+  allow_implicit_invocation: false

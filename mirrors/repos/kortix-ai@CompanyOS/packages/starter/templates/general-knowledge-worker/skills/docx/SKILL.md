@@ -25,6 +25,13 @@ Under the hood, .docx is a ZIP container holding XML parts. Creation, reading, a
 
 System tools such as `anydoc`, `pandoc`, `soffice`, and `pdftoppm` are installed in the sandbox. Python packages such as `lxml`, `python-docx`, and `pdf2docx` are pre-installed — run scripts with `python3`. Use `uv run --with <package>` only for a package that is not pre-installed.
 
+## Delivering a document
+
+Publish a finished Word file to the Library so people open it in Kortix and
+download it with one click: `kortix artifacts publish report.docx --title "Q3 report"`.
+Put its PDF copy in the same folder to offer both formats. Load
+`kortix-artifacts` for sharing and naming.
+
 ## Editing professional documents
 
 Finance, legal, and other corporate documents carry conventions that are easy to break without noticing. Honor these whenever you create or edit one — violating them is what makes output read as obviously machine-generated:

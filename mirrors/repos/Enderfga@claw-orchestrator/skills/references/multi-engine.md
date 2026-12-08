@@ -141,21 +141,23 @@ Most of what a Claude session can do beyond a plain message goes through stream-
 requests, which the CLI answers in milliseconds, between turns or during one, without starting a
 turn and without restarting the process.
 
-| Feature                              | How clawo reaches it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Commands, skills, custom commands    | `session_command list` reads the `initialize` control request: every slash command, skill (`source: skill`), plugin skill (`plugin`) and `.claude/commands` command (`custom`), with its description and argument hint. `session_command run` sends `/name args` as a message. A name the CLI has no command for is refused, since the CLI would pass it to the model as a paid turn. Aliases (`review`, `cost`) run.                                                                                           |
-| Commands the CLI answers itself      | `/usage`, `/context`, `/model`, a bare `/goal`, `/mcp` and the like end in a result with `local_command` set and no model turn. Such a result keeps the context size the last turn left, does not count in `turnsSucceeded` or `turns`, has no ledger row, and is not recorded for a handoff (`localCommand: true` on the send result). A forked skill such as `/code-review` is reported the same way by the CLI but runs a model: it is counted as a turn, with its spend, and leaves the context size alone. |
-| Effort                               | Per send and `POST /session/effort` set `apply_flag_settings {effortLevel}` (`ultra` → `max`; `auto` clears it, since the CLI ignores `auto` there). A per-send effort is put back after its turn. The `ultrathink` keyword is not sent: on 2.1.332 it raises nothing (`ultrathink_available: false`).                                                                                                                                                                                                          |
-| Model                                | `session_switch_model` uses `set_model` in place (`live: true`), with no restart and no MCP or plugin reload. `model` on `session_send` runs that turn on another Claude model and switches back after it; a refused model fails the send. A model of another provider (the proxy) still restarts the session.                                                                                                                                                                                                  |
-| Plan per send                        | `plan: true` runs the turn under `set_permission_mode plan` and returns to the session's mode after it, with the planning instruction ahead of the message. The CLI writes the plan to its plans directory; the reply carries it ahead of the turn's own text, and `session_command run get-plan` reads it back.                                                                                                                                                                                                  |
-| Compaction                           | `session_compact` sends `/compact` and returns `{ok, preTokens, postTokens, trigger}` from `system/compact_boundary`; `ok: false` with the CLI's reply when nothing was compacted. The context size becomes the size after compaction, including after a compaction the CLI runs itself inside a turn (`stats.compactions` counts both).                                                                                                                                                                        |
-| Side question                        | `session_aside` uses `side_question`: answered from the conversation's context, nothing added to it, possible while a turn runs. Its spend shows in the next result's running cost.                                                                                                                                                                                                                                                                                                                             |
-| Rewind                               | `session_rewind` uses `rewind_conversation` to the message that started the first dropped turn (`turns`, counting this session's model turns, or `messageId`); with `files`, `rewind_files` restores the files changed since. File checkpoints are on (`CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=1` unless the environment sets it); a files rewind is checked with a dry run before anything changes.                                                                                                         |
-| Context breakdown                    | `coding_session_status.contextBreakdown` from `get_context_usage`: the categories in the context (system prompt, tools, memory files, skills, messages), read once per result.                                                                                                                                                                                                                                                                                                                                  |
-| Quota                                | `engine_quota` reads the windows of the session's last `rate_limit_event` (one comes with every turn), or `get_usage` before the first turn, which reports them only for a claude.ai login with the profile scope.                                                                                                                                                                                                                                                                                              |
-| Turns the CLI starts itself          | A `/loop` tick or scheduled wakeup is recognised from its `command_lifecycle` start (`wakeup_source`, or an id no message of the session has), a finished background workflow or task from its `origin`. Neither answers a waiting send nor counts as its success; each is an engine turn (`coding_session_status.engineTurns`, a ledger row with `origin: engine`). `/loop` runs until it is cancelled or the session stops.                                                                                   |
-| ultracode                            | `ultracode: true` adds `Workflow` to `--allowed-tools` (unless `disallowedTools` names it, or in plan mode), since the default spawn denies a tool nobody can approve. `session_command run ultracode on` (or `off`) toggles it in a live session, allowing `Workflow` when on.                                                                                                                                                                                                                                 |
-| `fastMode`, `advisor`, `outputStyle` | Session options: `fastMode` and `outputStyle` go in `--settings` (a headless session is refused fast mode without the opt-in; the account and model must allow it, `stats.fastModeState` says what the CLI made of it), `advisor` is `--advisor <model>`, which the CLI ignores when the advisor is less capable than the main model. None writes a settings file.                                                                                                                                              |
+| Feature                              | How clawo reaches it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Commands, skills, custom commands    | `session_command list` reads the `initialize` control request: every slash command, skill (`source: skill`), plugin skill (`plugin`) and `.claude/commands` command (`custom`), with its description and argument hint. `session_command run` sends `/name args` as a message. A name the CLI has no command for is refused, since the CLI would pass it to the model as a paid turn. Aliases (`review`, `cost`) run.                                                                                                                                                                                                       |
+| Commands the CLI answers itself      | `/usage`, `/context`, `/model`, a bare `/goal`, `/mcp` and the like end in a result with `local_command` set and no model turn. Such a result keeps the context size the last turn left, does not count in `turnsSucceeded` or `turns`, has no ledger row, and is not recorded for a handoff (`localCommand: true` on the send result). A forked skill such as `/code-review` is reported the same way by the CLI but runs a model: it is counted as a turn, with its spend, and leaves the context size alone.                                                                                                             |
+| Effort                               | Per send and `POST /session/effort` set `apply_flag_settings {effortLevel}` (`ultra` → `max`; `auto` clears it, since the CLI ignores `auto` there). A per-send effort is put back after its turn. The `ultrathink` keyword is not sent: on 2.1.332 it raises nothing (`ultrathink_available: false`).                                                                                                                                                                                                                                                                                                                      |
+| Model                                | `session_switch_model` uses `set_model` in place (`live: true`), with no restart and no MCP or plugin reload. `model` on `session_send` runs that turn on another Claude model and switches back after it; a refused model fails the send. A model of another provider (the proxy) still restarts the session.                                                                                                                                                                                                                                                                                                              |
+| Plan per send                        | `plan: true` runs the turn under `set_permission_mode plan` and returns to the session's mode after it, with the planning instruction ahead of the message. The CLI writes the plan to its plans directory; the reply carries it ahead of the turn's own text, and `session_command run get-plan` reads it back.                                                                                                                                                                                                                                                                                                            |
+| Compaction                           | `session_compact` sends `/compact` and returns `{ok, preTokens, postTokens, trigger}` from `system/compact_boundary`; `ok: false` with the CLI's reply when nothing was compacted. The context size becomes the size after compaction, including after a compaction the CLI runs itself inside a turn (`stats.compactions` counts both).                                                                                                                                                                                                                                                                                    |
+| Side question                        | `session_aside` uses `side_question`: answered from the conversation's context, nothing added to it, possible while a turn runs. Its spend shows in the next result's running cost.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Rewind                               | `session_rewind` uses `rewind_conversation` to the message that started the first dropped turn (`turns`, counting this session's model turns, or `messageId`); with `files`, `rewind_files` restores the files changed since. File checkpoints are on (`CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=1` unless the environment sets it); a files rewind is checked with a dry run before anything changes.                                                                                                                                                                                                                     |
+| Context breakdown                    | `coding_session_status.contextBreakdown` from `get_context_usage`: the categories in the context (system prompt, tools, memory files, skills, messages), read once per result.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Quota                                | `engine_quota` reads the windows of the session's last `rate_limit_event` (one comes with every turn), or `get_usage` before the first turn, which reports them only for a claude.ai login with the profile scope.                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Turns the CLI starts itself          | A `/loop` tick or scheduled wakeup is recognised from its `command_lifecycle` start (`wakeup_source`, or an id no message of the session has), a finished background workflow or task from its `origin`. Neither answers a waiting send nor counts as its success; each is an engine turn (`coding_session_status.engineTurns`, a ledger row with `origin: engine`). `/loop` runs until it is cancelled or the session stops.                                                                                                                                                                                               |
+| ultracode                            | `ultracode: true` adds `Workflow` to `--allowed-tools` (unless `disallowedTools` names it, or in plan mode), since the default spawn denies a tool nobody can approve. `session_command run ultracode on` (or `off`) toggles it in a live session, allowing `Workflow` when on.                                                                                                                                                                                                                                                                                                                                             |
+| Background work                      | A Workflow run or an Agent of the main conversation whose `tool_use_result` has `status: 'async_launched'` counts as background work (`pendingBackground`), tracked by the task ids of `system/task_started` and `system/background_tasks_changed`, until the turn the CLI starts for its `system/task_notification` has ended (measured on 2.1.337). Background shells and monitors do not count. The session stays busy and its workspace held meanwhile, and `awaitBackground` waits for it ([sessions.md](./sessions.md#background-work)). Its sub-agents' requests count toward a live spend cap between turns as well |
+| Modes                                | `workflow` runs natively as a turn of a session with `ultracode` (a child with it, when the session has none), `review` as `/code-review <level>` (`/review` is its alias), declared `deep-research` (its launch and a stop at the CLI's own spend cap measured on 2.1.337, a full run not) and `goal` entries are not verified ([sessions.md](./sessions.md#modes))                                                                                                                                                                                                                                                        |
+| `fastMode`, `advisor`, `outputStyle` | Session options: `fastMode` and `outputStyle` go in `--settings` (a headless session is refused fast mode without the opt-in; the account and model must allow it, `stats.fastModeState` says what the CLI made of it), `advisor` is `--advisor <model>`, which the CLI ignores when the advisor is less capable than the main model. None writes a settings file.                                                                                                                                                                                                                                                          |
 
 Control requests offered as commands (`source: rpc`, run beside a turn): `mcp-status` (servers,
 status, tool names; a server's config, which can hold credentials, is left out), `mcp-reconnect
@@ -232,13 +234,14 @@ Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested wi
 
 - Non-interactive execution via `codex exec --sandbox workspace-write --skip-git-repo-check --json`
 - No approval is ever asked: every `codex exec` run of clawo's (`exec`, `exec resume`, `exec fork`, `exec review`, `codex_resume`, `codex_review`) passes `-c approval_policy="never"`, and the sandbox mode is the boundary. Up to 0.172 `codex exec` forced that itself; from 0.174 it takes the user's configured approval policy and reviewer. Measured on 0.174.0: with `approval_policy = "on-request"` and `approvals_reviewer = "auto_review"` configured, a read-only run asked for escalation, was approved and wrote a file; with `never` it is refused in the sandbox and asks nothing
-- Real `usage` from the `turn.completed` JSON event (input, output, cached, reasoning tokens). **These are cumulative over the thread, not per turn**, so they replace the session totals rather than being added to them; subtracting consecutive values gives one turn's prompt
+- Real `usage` from the `turn.completed` JSON event (input, output, cached, reasoning tokens). **These are cumulative over the thread, not per turn**, so they replace the session totals rather than being added to them; subtracting consecutive values gives one turn's prompt. A turn that ends with no `turn.completed` (interrupted, stopped at a spend cap, timed out, failed) is billed as it ends from the newest totals the thread's rollout recorded, a lower bound that the next `turn.completed` brings up to date; an `--ephemeral` thread has no rollout to read
 - `contextPercent` is the per-turn prompt measured against **codex's own context limit** (`model_context_window`, read from the thread's rollout file), not the model's published window in the registry. Resuming a thread also seeds the token baseline from the rollout, so the first send does not count the whole thread history as one prompt. This is best-effort: an unreadable or `--ephemeral` thread falls back to the registry window
 - `item.completed` parsing distinguishes `reasoning` / `todo_list` (logged, not counted) from real tool items (`command_execution`, `file_change`, `mcp_tool_call`, `web_search`, which increment `toolCalls`; a non-zero `command_execution.exit_code` increments `toolErrors`)
 - Reasoning effort: the engine-agnostic `effort` maps to `-c model_reasoning_effort=<level>` for `low|medium|high|xhigh|max|ultra`; `auto` passes nothing. Only those levels are passed, because codex does not validate `-c` values at spawn: an unlisted one would fail at the API rather than at the command line. A send's own `effort` applies to that turn's process only
 - Per-send model (`perSendModel`): `session_send` `model` → `--model` for that turn's process only, billed at that model; the next turn goes back to the session's. `session_switch_model` and effort switches are live (`live: true`): each turn is a new process, so nothing restarts
 - Plan mode: `codex exec` has none, so `plan: true` on a send (or `turnCommand: "/plan"` on the session) puts the planning prefix the Claude and custom engines use in front of the message
-- Sub-agents (on by default; proactive at effort `ultra`) are threads of their own, and `turn.completed` reports the main thread's usage only. After each turn the session reads the sub-agents' ids from the thread's rollout (`SubAgentActivity.agent_thread_id`) and each sub-agent's total from its own rollout, and adds them to the session's usage, priced at the sub-agent's model. An `--ephemeral` thread writes no rollouts, so its sub-agents go uncounted
+- Sub-agents (on by default; proactive at effort `ultra`) are threads of their own, and `turn.completed` reports the main thread's usage only. After each turn the session reads the sub-agents' ids from the thread's rollout (`SubAgentActivity.agent_thread_id`) and each sub-agent's total from its own rollout, and adds them to the session's usage, priced at the sub-agent's model. An `--ephemeral` thread writes no rollouts, so its sub-agents go uncounted. A thread taken up with `resumeSessionId` or a fork is billed from the totals its rollout already holds when the session takes it up, the sub-agents it started before included, so the session's tokens and cost are its own turns'. While a turn runs, the rollouts are read as they grow (each sub-agent's path looked up once), which is what a live spend cap reads mid-turn
+- Modes: a `review` mode runs as the app-server's `review/start` (the `review` command, 30 minutes when the caller gives no timeout), the task going in as the reviewer's instructions; measured on 0.172.0. Before the session's first message it runs on a thread started for it (below), and an ephemeral session (`noSessionPersistence`) has no native review: `/review` is refused there, since its reviewer writes no rollout to bill, and `auto` runs the `review` mode elsewhere. A send's own `command` runs as that RPC with the message as its arguments ([sessions.md](./sessions.md#modes)). An agent of a Codex session delegates by its MCP tools; its shell reaches clawo only under `sandboxMode: 'danger-full-access'`, since the sandbox cuts the network
 - `appendSystemPrompt`: codex has no system-prompt flag, so it is placed at the top of the first message of each new conversation (a resumed thread already carries it)
 - `jsonSchema` → `--output-schema <file>` (written to a temp file, accepted by `exec` and `exec resume`)
 - The turn's result is the final message, which codex writes to the file named by `--output-last-message` (a temp file per turn, removed after it is read). The JSON stream carries every agent message of the turn, commentary included ("Running the command." before the answer, with no phase to tell them apart), and those still stream through `onText`; when codex writes no file, the result falls back to all of them
@@ -257,15 +260,24 @@ Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested wi
 - Requires `codex` CLI >= 0.119 (for `exec resume`): `npm install -g @openai/codex`
 - The prompt is sent on stdin (`codex exec … -`), never on the command line.
 - **Windows:** the npm `.cmd` shim launches through `src/engine-spawn.ts` (cross-spawn), which escapes the remaining arguments for `cmd.exe`. Because the prompt is on stdin it arrives unchanged, newlines and quotes included. A timed-out turn ends the whole process tree (`taskkill /T /F`), not only `cmd.exe`.
-- **Image generation**: ask for an image and Codex generates it with its built-in tool and saves it under
+- **Image generation**: ask for an image (or use its `$imagegen` skill) and Codex generates it with its built-in
+  tool (the `image_generation` feature, on by default) and saves it under
   `$CODEX_HOME/generated_images/<thread_id>/`. `codex exec --json` reports no event for it, so the
   adapter lists the files the turn added there and returns them as `images` on the send result
   (`codex-app` reads them from the `imageGeneration` item, with the revised prompt). It uses the
-  account's image-generation allowance.
+  account's image-generation allowance. An animated GIF needs Codex's `image_generation_animation` feature,
+  under development and off by default: `codexFeatures: { enable: ['image_generation_animation'] }` (both Codex
+  engines pass it as `--enable`).
 - **Through a short-lived app-server.** What `codex exec` cannot do runs on a `codex app-server` started for the
   job, with the session's `codexConfig`, `codexFeatures` and effort, that loads the thread (`thread/resume`) and
-  is stopped when the job ends; the next `codex exec resume` goes on from what it left in the rollout. Each
-  needs the thread (after the first send) and a persisted one (not `noSessionPersistence`):
+  is stopped when the job ends; the next `codex exec resume` goes on from what it left in the rollout. While a job
+  that works on the thread runs (a review, a compaction, a side question, a rewind, `inject`, `shell`), the session
+  is busy and its `pid` is that app-server's; `session_interrupt` and `session_stop` close the server, which ends
+  the job, and a spend cap can stop a review mid-way, its reviewer's rollout being read as it grows. Each job needs
+  the thread (after the first send) and a persisted one (not `noSessionPersistence`), except a review before the
+  first message, which runs on a thread started for it (`thread/start`): read-only, in the session's directory and
+  model, with `appendSystemPrompt` as its developer instructions. That review is not part of the session's
+  conversation, whose own thread starts with its first message:
   - `session_compact` and `autoCompactPercent`: `thread/compact/start`, waiting for the compaction's turn to end.
     Before the first send, or on an ephemeral thread, the outcome is `ok: false` with the reason, and no process starts
   - `session_aside`: `thread/sample` after the thread's latest turn (`experimentalApi`); the answer is not added
@@ -315,7 +327,7 @@ Wraps `codex app-server --listen stdio:// --enable goals` as a long-running JSON
 - `appendSystemPrompt` → `developerInstructions` and `systemPrompt` → `baseInstructions` on `thread/start` (`baseInstructions` replaces codex's own base prompt). Each reaches the model as a developer message of its own; a resumed or forked thread already carries the ones it was opened with, so they are not sent again
 - The turn's result is the agent message the server marks `phase: "final_answer"`, else a plan-mode turn's plan, else the turn's last agent message: the turn's commentary arrives as agent messages too. Every message still streams through `onText`
 - The turn's diff (`turn/diff/updated`, the last of the turn) is on its result event as `diff` and answers the `diff` command. Codex reports the edits its patch tool made; a file written by a shell command is not in it
-- `noSessionPersistence` → `ephemeral: true` on `thread/start` (an ephemeral thread cannot list its turns, so `codex_rollback` does not work on it); `jsonSchema` → `outputSchema` (the parsed schema) on every `turn/start`, refused at start if it is not JSON
+- `noSessionPersistence` → `ephemeral: true` on `thread/start` (an ephemeral thread cannot list its turns, so `codex_rollback` does not work on it, and its reviewer writes no rollout, so `/review` is refused and the session declares no native `review` or `goal` mode); `jsonSchema` → `outputSchema` (the parsed schema) on every `turn/start`, refused at start if it is not JSON
 - `images` on a send → `localImage` inputs before the text of `turn/start`
 - `addDir` (workspace-write only) → `sandboxPolicy` on every `turn/start`: the policy `thread/start` reported, with the directories added to its `writableRoots`, so the network access and roots the user's config gives are kept. It applies from the first send on; a goal loop started before any send runs without them
 - Project trust: `thread/start` with a writable sandbox in a git repository records the project as trusted in the
@@ -405,7 +417,7 @@ others wait for the send in flight.
 | `turn model=… effort=… summary=…` (codex-app)                             | `turn/settings/update` on the turn in flight (needs `codexFeatures` `step_model_switching`)                                             | no                   |
 | `diff` (codex-app)                                                        | the last turn's `turn/diff/updated`                                                                                                     | no                   |
 | `compact`                                                                 | `thread/compact/start`                                                                                                                  | not billed as a turn |
-| `review [uncommitted \| base <branch> \| commit <sha> \| <instructions>]` | `review/start` inline                                                                                                                   | yes                  |
+| `review [uncommitted \| base <branch> \| commit <sha> \| <instructions>]` | `review/start` inline; on `codex` before the first message, on a read-only thread started for it; refused on an ephemeral session       | yes                  |
 | `init`                                                                    | Codex's `/init` prompt as a turn                                                                                                        | yes                  |
 | `implement <plan \| plan file>` (codex-app)                               | `thread/prepareApprovedPlan`, then the turn it prepares                                                                                 | yes                  |
 | `inject <text>`                                                           | `thread/inject_items`: a user message in the history, no turn                                                                           | no                   |
@@ -581,7 +593,7 @@ in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.25
   `tool_result`, failed when it ended other than `DONE`; the call's id is
   `<conversation>#<step_index>`.
 - The engine always passes `--print-timeout`, set just inside the send timeout
-  (10% earlier, at most 10s). Since agy 1.2.9 a headless run whose agent started a
+  (10% earlier, at most 10s), so the default timeout of a long command (`/boost` 60 minutes, `/teamwork` 240) is also agy's own deadline. Since agy 1.2.9 a headless run whose agent started a
   background task (a dev server, a watcher) stays open until that deadline and
   delivers the reply when it exits, ending the task; the earlier deadline lets it
   do so before the send times out. A run that reaches the deadline while the agent
@@ -658,19 +670,23 @@ The session's `commandStyle` is `text`: a message `/name args` is a command.
   take no arguments (agy refuses `/skills list`), except `/plugin`, run as
   `/plugin list` since a bare `/plugin` is interactive.
 - **System commands** — `/goal`, `/compact`, `/plan`, `/boost`, `/teamwork`,
-  `/schedule`, `/browser`, `/learn`, `/grill-me` (agy's ACP server lists these; print
-  mode has no listing of them). They start a turn. A print-mode turn waits for the
+  `/swarm`, `/schedule`, `/browser`, `/learn`, `/grill-me` (agy's ACP server lists these, and
+  clawo adds `/swarm`, a skill agy ships that `/skills` leaves out since it is not
+  model-invocable; print mode has no listing of them). They start a turn. Those that start
+  agents of their own have a default send timeout: `/boost` 60 minutes, `/teamwork` and `/goal` 240,
+  `/swarm` 120, `/browser` 30 (`/run-workflow` 60). A print-mode turn waits for the
   agents a command starts (measured on agy 1.5.19: a `/boost` review went on for 12
   minutes after its coordinator handed the work to its workers); a tool refused to
   one of them ends the whole turn, and clawo continues it (see **Refused tools**). `/teamwork` gets
-  `[skip-interview]`, since print mode cannot answer its interview. `/grill-me` is
+  `[skip-interview]`, since print mode cannot answer its interview — through `session_command`, a
+  `turnCommand`, a send's `command`, and a plain message written as `/teamwork …`. `/grill-me` is
   listed as needing a person: print mode skips its questions and the agent answers
   them itself. `/schedule` timers fire within the turn, which waits for them up to
   the send timeout; a recurring schedule therefore ends the turn at its timeout, and
   durable schedules belong to a workflow. `/learn` may edit rule and skill files
   outside the workspace, including user-global ones.
 - **Skills** — every skill `/skills` lists for the session's directory (agy's own,
-  the user's, the workspace's `.agents/skills`, plugins' such as `/swarm` and
+  the user's, the workspace's `.agents/skills`, plugins', and agy's native skills such as
   `/run-workflow`), as commands that start a turn.
 - **Refused** — interactive-only commands (`/clear`, `/new`, `/resume`, `/fork`,
   `/rewind`, `/diff`, `/context`, `/btw`, `/add-dir`, …) are refused by agy at no
@@ -681,14 +697,15 @@ The session's `commandStyle` is `text`: a message `/name args` is a command.
   once per word. `init.expanded_commands` names what each turn ran, and is on the
   result event as `expanded_commands`.
 
-The list is read once (`/help` and `/skills`, both free) and again after ten minutes.
+The list is read once (`/help` and `/skills`, both free) and again after ten minutes; a send's own
+`command` that the list lacks has it read once more first, since `/skills` can come back partial.
 
 **`turnCommand`** puts every message of the session through one command:
 `"/boost"`, `"/teamwork"` (with `[skip-interview]`), `"/swarm"`, `"/run-workflow"`,
 `"/plan"`, or a skill. A message that is itself a command is sent as it is.
 
-agy's own `/swarm` runs its workers inside one agy conversation, on agy's models, and needs agy's
-plugin. clawo's `swarm` session field is another thing: any engine coordinates, workers run on any
+agy's own `/swarm` runs its workers inside one agy conversation, on agy's models (a native mode, measured
+on 1.5.25: print mode returns once every worker has finished). clawo's `swarm` session field is another thing: any engine coordinates, workers run on any
 engines, and clawo carries the board between them ([sessions.md](./sessions.md#swarm)).
 
 **`session_send plan: true`** sends `/plan <message>`: agy writes a plan into its own
@@ -784,8 +801,16 @@ await manager.startSession({
 Wraps xAI's **Grok Build** CLI. Each `send()` spawns `grok -p --output-format streaming-json` with
 the message on stdin, which prints one JSON object per line and exits: the reply as `text` pieces, a
 `usage` event per request, tool calls, and an `end` event with the rest. Tested with `grok`
-**1.0.104**. Since 2026-11-30 Grok Build is also the name of the former Cursor desktop app, and this CLI is
-its terminal product.
+**2.0.13** (the unified build) and **1.0.104** (the stock build). Since 2026-11-30 Grok Build is also the
+name of the former Cursor desktop app, and this CLI is its terminal product.
+
+- **Two builds, one wrapper.** The stock Grok CLI (`grok 1.0.x`) signs in with an xAI account. The unified
+  Grok CLI (`grok 2.0.x … [unified]` in `--version`) is the same CLI with Cursor's agent harness built in;
+  it signs in with a Cursor account (`grok login`, through cursor.com), bills through the Cursor plan, and
+  `model` takes Cursor's catalog (`grok models`: Grok, Composer, Claude, GPT, Gemini, …). The Cursor CLI
+  installs it on `cursor-agent update --channel grok` (and switches `agent`, `grok` and `cursor-agent` to
+  it); `https://x.ai/cli/unified/install.sh` installs it without the Cursor CLI. Both builds take the same
+  flags; what differs is below.
 
 - **The message is never an argument.** `-p` with no value reads the prompt from stdin, so a
   message that starts with `-` (`- item`, `-5 degrees`, `--- heading`) arrives as written, where
@@ -804,9 +829,12 @@ its terminal product.
 - **Cost comes from the engine, not from the price table.** The `end` event carries
   `total_cost_usd`, and the wrapper writes it straight into the session's spend, so the run ledger
   and the `maxBudgetUsd` gate both read what xAI charged. Other engines multiply tokens by a rate in
-  `models.ts`. `grok-4.7` (grok's default since 1.0.67) and `grok-4.6` are still registered, for
-  their context window and an indicative breakdown; with no `model` set, the session is labelled with
-  the model grok reports under `modelUsage`.
+  `models.ts`. `grok-4.7` (grok's default since 1.0.67), `grok-4.6` and `grok-4.5` are still registered,
+  for their context window and an indicative breakdown; with no `model` set, the session is labelled with
+  the model grok reports under `modelUsage`. The unified build on a Cursor account reports no cost at
+  all (no `total_cost_usd`, no `costUsdTicks` in `grok usage <id>`): its turns are priced from the tokens
+  each model in `modelUsage` used, as the cursor engine prices them (a third-party model at its API list
+  price, `auto` as Composer 2.5), so the ledger and `maxBudgetUsd` still see the spend.
 - **Real conversation continuity**: the `sessionId` from turn 1 is replayed as `--resume <id>`.
   `--continue` is not used — it means "the most recent session for this cwd", which collides
   between concurrent sessions.
@@ -863,7 +891,9 @@ its terminal product.
     kills the process on that warning, which grok prints at startup before any model call.
 
   Child-process network access is not blocked on macOS (grok enforces that part on Linux only). A
-  session keeps the profile it was created with; grok refuses a resume under a different one.
+  session keeps the profile it was created with; grok refuses a resume under a different one. A mode
+  on clawo's route moves a role that only reads off grok in the first two cases, to the next of its
+  engines that can read there ([sessions.md](./sessions.md#modes)).
 
 - **Images** (`session_send` `images`) go with the message as ACP content blocks in a private
   `.json` file passed as `--prompt-file`, removed when the turn ends. `--prompt-json` takes the same
@@ -948,27 +978,65 @@ How each of grok's headless features is reached, measured on 1.0.92.
   With `nativeGoal` (`clawo goal --native-goal`) grok's own `/goal` runs instead: one process plans,
   implements and has skeptic verifiers check the result, round after round, and the verdict is
   grok's goal state (`goal/state.json` in the session's folder, or `/goal status`), not the turn's
-  outcome — a goal refused at the usage limit ends `end_turn` like a finished one. `tokenBudget` is
+  outcome — a goal refused at the usage limit ends `end_turn` like a finished one. The unified build
+  keeps its sessions elsewhere (`~/.grok/agent-host/sessions/`, no `goal/state.json`), so its state is
+  read from `/goal status`, which it answers locally; its goal is a bundled skill that has the model
+  create the goal, and a first round in which the model did the work without creating it ends paused
+  ("the agent did not create the goal") and is resumed by the goal node (measured on 2.0.13: complete
+  on the second round). `tokenBudget` is
   grok's `--budget`. Trade-offs against the turn loop: grok's verifiers judge completion and grok
   enforces the budget; but steer text cannot reach a running grok process (`steer` answers
   `steered: false`), and spend is checked between processes, not between rounds.
 - **Spend beyond the `end` line.** grok's `end` leaves out what it could not cost (`cost_is_partial`,
   a cut-off subagent) and some of a native goal's verifier calls ($0.515 over 19 calls on `end`,
   $0.612 over 22 in grok's record). After a goal turn, or a turn whose `end` has no complete cost,
-  the session adds the difference from `grok usage <id>` (`costUsdTicks`, 1e10 per dollar).
-- **Quota** (`engine_quota`, `clawo quota grok`): the plan from ACP `_x.ai/billing` (no session, no
-  model call): tier, billing period, the on-demand cap and its use. No grok command reads the free
-  tier's remaining allowance; its rolling 24-hour token window appears only in a refusal, so the
-  window is reported from the last usage-limit refusal in grok's log (`~/.grok/logs/unified.jsonl`,
-  "tokens (actual/limit): 601197/600000") while no model call has succeeded since.
+  the session adds the difference from `grok usage <id>` (`costUsdTicks`, 1e10 per dollar; on the
+  unified build, which records tokens but no cost, the record's tokens priced as above).
+- **Quota** (`engine_quota`, `clawo quota grok`): `grok usage --json` first (no session, no model
+  call): the plan, its period (`monthly` on a Cursor plan), the share of the period's allowance used and
+  when it resets, and pay-as-you-go spend past it when it has a limit. When that has no answer, the plan
+  from ACP `_x.ai/billing` (a stock build on an xAI account): tier, billing period, the on-demand cap and
+  its use. The free tier's rolling 24-hour token window appears only in a refusal, so it is reported from
+  the last usage-limit refusal in grok's log (`~/.grok/logs/unified.jsonl`, "tokens (actual/limit):
+  601197/600000") while no model call has succeeded since.
+- **Images and videos**: grok's own tools generate them when the account has them (measured on the unified
+  build with a Cursor Team account): `image_gen` and `image_edit`, and video from text, from an image, or from
+  reference images (1–15 s MP4). Ask for one, or use the bundled skills (`/builtin:imagine`,
+  `/builtin:imagine-video` on the unified build; `/bundled:imagine` on the stock build). grok saves each file
+  under `~/.grok/agent-host/projects/<project>/assets/` and reports its path on the tool's result; the send
+  result returns them as `images` and `videos`, each with the prompt the tool was given (`revisedPrompt`).
+  Generation draws on the plan's allowance; the turn's cost counts only its model tokens.
 - **Long-lived route for background features**: the `grok` ACP preset (`engine: 'acp', acpAgent:
 'grok'`) runs `grok agent stdio` for the session's life. There `/deep-research <query>`,
   `/workflow <name>` and `/loop` keep running after their turn; a finished workflow run reports back,
   and a loop fires, as a turn grok starts itself, which reaches clawo as an engine turn
   (`coding_session_status.engineTurns`, a ledger row marked `origin: 'engine'`). Turn usage and cost
-  come from grok's `turn_completed` notifications (the prompt response carries no standard usage).
+  come from grok's `turn_completed` notifications (the prompt response carries no standard usage); on
+  the unified build, which sends no `costUsdTicks`, from each model's tokens in them. Its `/loop` is the
+  bundled skill `builtin:loop`, refused in the one-shot wrapper as `/loop` is.
   Measured: a deep-research run whose agents were refused at the usage limit reported back as a
-  failed engine turn with grok's reason.
+  failed engine turn with grok's reason. A `/deep-research` or `/workflow` run counts as background work
+  (`awaitBackground`, a busy session, its workspace held) once grok's reply says it started (`Started
+  /<name> in the background.` on 2.0.13, `Workflow '<name>' started in the background.` and `Deep research
+  '<name>' started in the background.` on 1.0.x). Runs are matched by grok's run id (`workflow_updated`'s
+  `run_id`, and the `turn_completed` `prompt_id` of the turn that reports it: `workflow-completed-<run>-<rev>`
+  on 1.0.92, `task-completed-execute-<run>-<n>#<uuid>` on 2.0.13), so another run's report releases nothing; a
+  run that never reports (one stopped with `/workflow stop`) stops counting after its command's timeout (deep
+  research 45 minutes, workflow 120), and never before a minute past the timeout of the send that launched it,
+  with a log line; a send waiting for it is told it may still be running. On 2.0.13 the reporting turn opens
+  with grok's notice of the finished run as the user's message, naming the file the whole report is in
+  (`output_path`, a JSON `{"report": …}`), and the agent's reply only points at it: the engine turn's text is
+  the report read from that file (an absolute path, at most 8 MB), else the report the notice carries, else the
+  agent's reply. Between prompts, while a run counts, the turns grok's other sessions (the run's workers) report
+  are what a spend cap reads, and that spend stays out of the session's totals; on 2.0.13 the workers report zeros
+  on the stream (`response_completed` and `workflow_updated` too), so a cap sees nothing of them while the run
+  works. When a run reports back the session reads grok's record of the session (`grok usage <session id>`,
+  which counts the workers in the turn that launched the run), waiting at most 20 seconds before the reporting
+  turn is delivered, and adds what the record counts since that turn began beyond what the stream reported,
+  with a log line. A command given with arguments (`turnCommand: '/workflow nightly-audit'`) is looked up by its
+  name. These two are grok's native `deep-research` and `workflow` modes on the `acp:grok` route:
+  `/deep-research` measured end to end on 2.0.13 (launch, report, the report's file, the record of its spend),
+  `/workflow` declared and not measured end to end; both marked `spendAtEnd` ([sessions.md](./sessions.md#modes)).
 - **Not reached, and why**: rewind (print mode has none; ACP `_x.ai/rewind/execute` exists but is
   not driven), the `/context` breakdown (TUI only; ACP `_x.ai/session/info` has it), mid-turn
   interjection (ACP `_x.ai/interject`), cross-session memory (`/memory`, `/flush`, `/dream`: TUI
@@ -991,10 +1059,14 @@ Tested with `cursor-agent` **2026.12.04**.
 
 - **Cursor is now Grok Build** (2026-11-30): the desktop app was renamed, and the CLI is still
   `cursor-agent`, installed from `cursor.com/install`. The Cursor CLI can switch its commands to the unified
-  Grok CLI, on request or in the background (not in headless runs, CI or behind a proxy): `agent`, `grok`, and
-  `cursor-agent` when it was installed beside them then start `grok` (measured on 2026.12.01). A turn that
-  fails then ends with that explanation instead of grok's refusal of the Cursor flags: run
-  `cursor-agent update --channel cursor` to switch back, or run the session on the `grok` engine.
+  Grok CLI (see the Grok Build section), on request (`cursor-agent update --channel grok`) or in the
+  background when a person runs it in a terminal (not in headless runs, CI or behind a proxy): `agent`,
+  `grok` and `cursor-agent` then run it. It answers to the Cursor CLI's flags and writes Cursor's
+  `stream-json` events, signed in with the Cursor account, so the session keeps running on it; clawo reads
+  which build `cursor-agent` runs from its `--version` (`[unified]`), again whenever the command's real
+  path changes, and adapts where the two differ — marked **unified** below (measured on 2.0.13).
+  `cursor-agent update --channel cursor` switches back. A stock Grok CLI (one without Cursor's harness)
+  under `cursor-agent` cannot run Cursor turns, and a send is refused with that explanation.
 
 - **Models.** `model` takes the ids `cursor-agent models` lists — Composer (`composer-2.5`),
   Claude (`claude-opus-5-5-high`), GPT (`gpt-5.6-sol-xhigh`), Grok, Gemini — or a bracketed id
@@ -1010,7 +1082,8 @@ Tested with `cursor-agent` **2026.12.04**.
   `about` run the same way. The directory is removed when the session stops. Cursor starts a
   per-workspace helper (`cursor-agent worker-server`) that outlives the process; it is Cursor's,
   not the session's.
-- **Effort** is written into the model id: `effort` (session or send) picks the listed id
+- **Effort** (unified: `--effort <level>`, as on the grok engine, `max` and `ultra` as `xhigh`; the model
+  id is passed as given) is written into the model id: `effort` (session or send) picks the listed id
   `<model>-<effort>` (`-fast` stays last), or the nearest lower effort the model is listed with;
   `ultra` is `max`. An id that already names an effort or parameters, and `auto`, are passed as
   given, and an effort no listed id carries is logged once and not applied. The listing is read
@@ -1033,24 +1106,40 @@ Tested with `cursor-agent` **2026.12.04**.
   `--resume <chatId>`; `--continue` (the latest chat) is not used, as it collides between
   concurrent sessions.
 - Text streams as Cursor writes it (`--stream-partial-output`): the deltas go to `onText`, and the
-  complete message Cursor sends after them is not counted twice.
+  complete message Cursor sends after them is not counted twice (unified: it carries a timestamp like a
+  delta, and is told by repeating the deltas word for word).
 - Permissions:
   - default (`bypassPermissions`): `--force`.
   - `permissionMode: 'auto'`: `--auto-review` instead — Cursor's server-side classifier runs safe
     tool calls and declines the rest; headless, a declined call is skipped, not waited on.
   - `sandboxMode: 'workspace-write'`: Cursor's OS sandbox (`--sandbox enabled`) and never `--force`,
     which runs commands outside it. Edits and commands inside the workspace run; a write outside
-    it and the network are refused (measured on 2026.11.22; `/tmp` stays writable).
+    it and the network are refused (measured on 2026.11.22; `/tmp` stays writable). Unified: grok's
+    `--sandbox workspace`, the same line.
   - `sandboxMode: 'read-only'`: Ask mode (`--mode ask`), which always answers in text, plus the
     actual boundary: a `.cursor/cli.json` that denies `Write(**)`, `Edit(**)` and `Shell(**)`,
     written to a temporary directory that is the process's cwd while `--workspace` names the
     project. Deny rules hold even under `--force` and against a permissive config in the
-    repository; the modes only steer the model.
-  - `permissionMode: 'plan'`, and `plan` on one send: Plan mode (`--mode plan`) behind the same deny
-    config. Cursor writes the plan with its CreatePlan tool and no text beside it; the plan (name,
-    overview, body, todos) is put into the reply as markdown.
+    repository; the modes only steer the model. Unified: the unified Grok CLI ignores
+    `.cursor/cli.json` (measured: with it as cwd and `--force`, a direct and a shell write went
+    through, in the project and outside it), so the boundary is grok's OS sandbox,
+    `--sandbox read-only`, and the process runs in the project; as on the grok engine, a project under
+    the temp directory (which that sandbox leaves writable) is refused, and so is a platform without
+    Seatbelt or Landlock, and a turn grok says it could not sandbox is stopped before it runs. A mode
+    on clawo's route moves a role that only reads off Cursor in those two cases, whichever build
+    `cursor-agent` runs, to the next of its engines that can read there ([sessions.md](./sessions.md#modes)).
+  - `permissionMode: 'plan'`, and `plan` on one send: Plan mode (`--mode plan`) behind the same
+    boundary. Cursor writes the plan with its CreatePlan tool and no text beside it; the plan (name,
+    overview, body, todos) is put into the reply as markdown. Unified: the CreatePlan call carries only
+    the name and overview, and the plan goes to the file its result names (`~/.cursor/plans/*.plan.md`),
+    which is read into the reply (up to 200,000 characters).
 - **Images**: `session_send` `images` are attached with `--image <path>`, one per image (a flag
   `--help` does not list).
+- **Generated images and videos**: Cursor's image and video tools, when the account has them: the Cursor CLI's
+  `GenerateImage` (measured on 2026.12.04: `generateImageToolCall`, the file under
+  `~/.cursor/projects/<project>/assets/`) and `GenerateVideo`, and on the unified Grok CLI grok's media tools
+  (see the Grok Build section). The send result returns the files as `images` and `videos`, with the prompt each
+  tool was given.
 - **Commands and skills**: a `/name args` message runs a Cursor command (`.cursor/commands`, user
   and team commands) or skill (Cursor's built-in ones, `.cursor/skills`, user skills — which include
   `~/.claude/skills`). `session_command list` returns what the session's directory offers, read
@@ -1071,7 +1160,10 @@ Tested with `cursor-agent` **2026.12.04**.
     token budget is checked after every turn.
   - `clawo goal --cursor --native-goal` (`nativeGoal`): Cursor's own loop (`CursorGoalSession`).
     clawo sends `/goal <objective>` once and reads the goal's state from Cursor's CreateGoal /
-    UpdateGoal tool calls; `GOAL_STATUS_COMPLETE` ends it. Because usage arrives only when a
+    UpdateGoal tool calls; `GOAL_STATUS_COMPLETE` ends it. Unified: its `/goal` reports no goal state
+    in the stream (the goal tools are called with no arguments and no status), so a native goal is
+    refused and ends `blocked`: run the native goal on the grok engine, the same CLI and account, or
+    without `nativeGoal`. Because usage arrives only when a
     process ends, `tokenBudget` and the run's spend cap are checked between processes, and a steer
     waits for the running process to end and opens the next one. A process that ends with the goal
     still armed is continued on the same chat (Cursor picks the goal back up), up to 30 times in a
@@ -1083,7 +1175,8 @@ Tested with `cursor-agent` **2026.12.04**.
   `session_interrupt` ends the loop between ticks, when Cursor writes its usage, which comes with the
   last tick (within a minute); `session_stop` ends it at once, without it.
 - **Quota**: `engine_quota` reports the subscription tier `cursor-agent about` prints, with no usage
-  windows: Cursor shows those only in its TUI (`/usage`).
+  windows: Cursor shows those only in its TUI (`/usage`). Unified: `cursor-agent usage --json`, the
+  plan's usage limit (the period's share used, its reset, pay-as-you-go), as on the grok engine.
 - `addDir` → `--add-dir` (repeated); `pluginDir` → `--plugin-dir` (Cursor plugin directories).
 - `mcpServers` → a plugin of the session's own, `--plugin-dir <tmp>/claw-cursor-mcp-<id>/clawo`,
   whose `mcp.json` (owner-only) holds the servers; it is removed when the session stops or the clawo
@@ -1214,15 +1307,16 @@ OpenCode 1 has no server API clawo drives: a command runs as `run --command <nam
 Drives any agent that serves the [Agent Client Protocol](https://agentclientprotocol.com) on stdio, with no per-agent code. Run through it so far: Kimi Code 2.3.1 (`kimi acp`), DeepSeek's dsh 0.2.1-rc.2 (`dsh --profile acp`), OpenCode 1.19.4 and 2.4.2 (`opencode acp`), Cursor Agent 2026.11.22 (`cursor-agent acp`), Antigravity 1.5.19 (`agy acp`) and Grok Build 1.0.92 (`grok agent stdio`). This is the client side of the protocol; [acp.md](./acp.md) is the other side, where the orchestrator is the agent.
 
 - `acpAgent` names the agent: a bundled preset id (`agy-acp`, `cursor`, `grok`, `kimi-code`, `dsh`; `clawo engines` lists them), or, from a local caller only, an inline `{ name, command, commandEnv?, args?, env?, contextWindow?, pricing?, extension? }`. Over HTTP, which includes the `clawo` CLI, only a preset id is accepted, as for `customEngine`.
-- `extension` names an agent's own protocol extensions the client reads (registered in code; `grok` and `cursor` today). An extension can report every turn's end and usage by a notification, including a turn the agent started itself — a background run reporting back, a scheduled prompt — which is delivered as an engine turn, with the text that arrived while no prompt was in flight (`grok`). It can read the agent's plan from the agent's own methods, read as requests or notifications and answered "method not found", so the agent goes on as with a client that does not implement them (`cursor`: `cursor/update_todos`, `cursor/create_plan`). And it can start the agent process with an environment of the session's own, removed once the process exits or the server does (`cursor`: a config directory, below). The `grok` preset is Grok Build's long-lived route; see [Grok headless features through clawo](#grok-headless-features-through-clawo).
+- `extension` names an agent's own protocol extensions the client reads (registered in code; `grok` and `cursor` today). An extension can also declare the modes the agent runs natively (`AcpExtension.nativeModes`: `grok`'s `/deep-research` and `/workflow`) and count the runs it launches as background work until they report back (`AcpExtension.background`), take a finished run's whole report from the notice the agent opens the reporting turn with (`background.notice`), and, when a run reports back, add what the agent's own record of the session counts beyond what its stream reported (`background.spent`; `grok`: `grok usage <session id>`). An extension can report every turn's end and usage by a notification, including a turn the agent started itself — a background run reporting back, a scheduled prompt — which is delivered as an engine turn, with the text that arrived while no prompt was in flight (`grok`). It can read the agent's plan from the agent's own methods, read as requests or notifications and answered "method not found", so the agent goes on as with a client that does not implement them (`cursor`: `cursor/update_todos`, `cursor/create_plan`). And it can start the agent process with an environment of the session's own, removed once the process exits or the server does (`cursor`: a config directory, below). The `grok` preset is Grok Build's long-lived route; see [Grok headless features through clawo](#grok-headless-features-through-clawo).
 - One agent process per session; each send is one `session/prompt` on one ACP session, so the conversation carries over between sends. `initialize` advertises no `fs` or `terminal` capability: the agent reads, writes and runs commands with its own tools.
 - A turn succeeds when the agent ends it with `stopReason: "end_turn"`; any other stop reason (`refusal`, `max_tokens`, `cancelled`, …) fails it. A turn that runs past its timeout is cancelled with `session/cancel`. An agent that exits mid-turn fails the turn and the session.
-- `session/request_permission` is answered at once from `permissionMode`: `bypassPermissions`, `acceptEdits`, `auto` and `dontAsk` pick an allow option, the others a reject option. Nothing waits on a person.
+- `session_interrupt`, and a spend cap a turn passes while it runs, send `session/cancel` for the prompt in flight: the agent ends the turn with stop reason `cancelled`, and the send fails with `stopped the turn: cancelled`. The agent process and its session are kept, and the next send goes on in the same conversation. A turn interrupted while clawo is still setting its model, effort or mode sends no prompt and is not a turn; a permission request the agent sends after the cancel is answered `cancelled`. A turn the agent started itself cannot be interrupted.
+- `session/request_permission` is answered at once from `permissionMode` and the tool call's kind (ACP `ToolKind`), as Claude Code's modes allow: `bypassPermissions` and `auto` pick an allow option for every call; `acceptEdits` for reads and file edits (kinds `read`, `search`, `think`, `edit`, `delete`, `move`), and a reject option for a command, a fetch or anything else (`execute`, `fetch`, `switch_mode`, `other`, or no kind); `dontAsk` for reads only; any other mode rejects every call. Under the default `acceptEdits` an agent that asks before running a command is refused, so give the session `bypassPermissions` or `auto` for work that runs commands. Nothing waits on a person.
 - Resume: the agent's session id is the resume id (`stats.acpSessionId`). A resumed session reattaches it with `session/resume`, or `session/load` when that is all the agent offers; an agent with neither fails the start rather than opening a new conversation.
 - Usage and cost are whatever the agent reports (`PromptResponse.usage`, `usage_update`, or its extension's turn reports). With `pricing` set and no reported cost, the cost is estimated from the reported tokens. Kimi Code 2.3.1 and dsh 0.2.1-rc.2 report neither, so their sessions show 0 tokens and $0. OpenCode reports tokens; grok, through its extension, tokens and cost.
 - `sandboxMode: 'read-only'` is refused at start. The agent's tools run inside the agent process and this client sees only the permission requests the agent chooses to send, so nothing here can stop a write. `permissionMode: 'plan'` rejects every permission request the agent does send.
 - What the agent advertises is what the session can do; nothing here is per agent. Measured shapes: agy and Cursor return session `modes` and a `mode` config option, OpenCode only the option, grok neither; all four a `model` config option, and agy, Cursor and grok the unstable `models` list too; a thought-level option on agy (`thought_level`) and grok (`reasoning_effort`), none on Cursor or OpenCode.
-  - **Commands** (`commandStyle: 'text'`): the agent's `available_commands_update` list is `session_command list` — name, description, the input hint as `args`, each one starting a turn — waited for up to 5 s once when it has not arrived (grok lists before `session/new` answers; that list is kept). `session_command run <name> [args]` sends the prompt `/name args` as a turn; a name the list lacks is refused, and an agent that lists nothing takes no commands. `turnCommand` works the same way and is refused at the first send when the list lacks it. The instructions of a new session (`systemPrompt`, `appendSystemPrompt`) go into the arguments of a first message that runs a listed command, so the command stays first.
+  - **Commands** (`commandStyle: 'text'`): the agent's `available_commands_update` list is `session_command list` — name, description, the input hint as `args`, each one starting a turn — waited for up to 5 s once when it has not arrived (grok lists before `session/new` answers; that list is kept). `session_command run <name> [args]` sends the prompt `/name args` as a turn; a name the list lacks is refused, and an agent that lists nothing takes no commands. `turnCommand` and a send's own `command` work the same way, looked up by their name when given with arguments (`/workflow nightly-audit`), and are refused at the first send when the list lacks them. The instructions of a new session (`systemPrompt`, `appendSystemPrompt`) go into the arguments of a first message that runs a listed command, so the command stays first.
   - **Modes**: `acpMode` sets the session's mode at start, by the id or name the agent lists (`session/set_mode`, or the `mode` config option on an agent without `modes`); a mode it does not list fails the start. A `plan` send switches to the agent's plan mode (id or name `plan`) for that turn and back after it, whatever its outcome; on an agent with no plan mode clawo puts the plan-only instruction in front of the message instead. clawo's own `mode` command (no turn) lists the modes with the current one marked, or switches: `session_command run mode accept-edits`; it is listed only when the agent offers modes and has no `mode` command of its own. The current mode is `stats.acpMode`, as the agent last reported it (`current_mode_update`, `config_option_update`), including a switch the agent makes itself.
   - **Model and effort**: the session's `model` and `effort` are set at start through the agent's `model` and thought-level config options, or `session/set_model` for an id only the `models` list has (agy's `gemini-3.8-flash-low`, which sets the thought level too). A model matches an option value exactly, else by value or name ignoring case, else by the value without its parameters or provider (`claude-opus-5-5` is Cursor's `claude-opus-5-5[context=300k,effort=medium,fast=false]`, `big-pickle` is OpenCode's `opencode/big-pickle`). The names are the agent's own: no registry alias is applied, so `opus` reaches an agent as `opus`. A model or effort the agent does not offer is refused, naming what it offers; `effort: 'auto'` sets nothing. `session_switch_model` and an effort switch change them in place (`live: true`); `model` and `effort` on `session_send` run one turn on them and put the previous values back after it (`perSendModel`). A switch made while such a turn runs is kept. `getCost().model`, and so the session's `reportedModel`, is the model the agent reports now.
   - **Plans**: the agent's `plan` update (and the unstable `plan_update` of items) is the latest plan, entries with `content`, `status` and `priority`: on the `result` event of the turn that reported it (`plan`) and in `stats.acpPlan`. A plan an extension reads as a document (Cursor's `cursor/create_plan`) is added to the reply of the turn that wrote it.
@@ -1319,6 +1413,83 @@ argument with a newline or an unbalanced double quote is refused before spawning
 so an engine that takes its prompt on the command line needs a launcher that is a
 real executable.
 
+## Modes on each engine
+
+A mode ([sessions.md](./sessions.md#modes)) runs natively where the session's engine has it, on a child on an
+engine that has it, or as clawo's own version on the workflow kernel. What each engine runs natively, and how:
+
+| Engine                       | Verb            | How it runs                                                                                                                                                                                                                                    | Verified     |
+| ---------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| Claude Code                  | `workflow`      | A setting, not a command: a turn of a session with `ultracode`; the Workflow tool's run reports back in a turn the CLI starts, which the send waits for                                                                                        | yes, 2.1.337 |
+| Claude Code                  | `review`        | `/code-review <level>` (`high` by default), a forked command whose agents only read; 30 minutes by default                                                                                                                                     | yes, 2.1.332 |
+| Claude Code                  | `deep-research` | `/deep-research`, a named workflow of parallel web agents, in the background. Its launch, and a stop at the CLI's own spend cap, measured on 2.1.337; a full run not                                                                           | no           |
+| Claude Code                  | `goal`          | `/goal` (`nativeGoal`)                                                                                                                                                                                                                         | no           |
+| Codex (`codex`, `codex-app`) | `review`        | An RPC: the app-server's `review/start`, a reviewer agent of Codex's own over the change, the task as its instructions; 30 minutes by default. Not on an ephemeral session (`noSessionPersistence`)                                            | yes, 0.172.0 |
+| `codex-app`                  | `goal`          | The thread's own goal (`thread/goal/set`); not on an ephemeral thread                                                                                                                                                                          | no           |
+| Antigravity                  | `boost`         | `/boost` as the turn's command; 60 minutes by default. A `/boost` review ran 12 minutes in a read-only session                                                                                                                                 | yes, 1.5.19  |
+| Antigravity                  | `teamwork`      | `/teamwork [skip-interview]`; 240 minutes by default. The team keeps state in agy's app data, outside clawo's sandbox                                                                                                                          | yes, 1.5.19  |
+| Antigravity                  | `swarm`         | `/swarm`; 120 minutes by default. Print mode returns once every worker has finished                                                                                                                                                            | yes, 1.5.25  |
+| Antigravity                  | `workflow`      | `/run-workflow <name>`; 60 minutes by default. Print mode returns once the workflow it starts in the background has ended                                                                                                                      | yes, 1.5.25  |
+| Antigravity                  | `goal`          | `/goal` (`nativeGoal`); 240 minutes by default                                                                                                                                                                                                 | no           |
+| Grok (print)                 | `goal`          | `/goal` (`nativeGoal`); 240 minutes by default                                                                                                                                                                                                 | yes, 2.0.13  |
+| Grok (`acp:grok`)            | `deep-research` | `/deep-research <query>`, a run that reports back in a turn grok starts (background); 45 minutes by default. Its workers' spend is seen when it reports back (`spendAtEnd`), so `auto` does not take it for a session with a spend cap over it | yes, 2.0.13  |
+| Grok (`acp:grok`)            | `workflow`      | `/workflow <name>`, the same way, also `spendAtEnd`; 120 minutes by default                                                                                                                                                                    | no           |
+| Cursor (its own build)       | `best-of-n`     | `/best-of-n`, in worktrees under `~/.cursor`, outside clawo's sandbox; 60 minutes by default                                                                                                                                                   | no           |
+| Cursor (its own build)       | `review`        | `/multi-model-review`                                                                                                                                                                                                                          | no           |
+| Cursor (its own build)       | `goal`          | `/goal`                                                                                                                                                                                                                                        | no           |
+| OpenCode 2                   | `review`        | `/review`, through the held server. Measured in a session that may write, and in one that only reads, where it runs under clawo's read-only agent (no shell: it reads the files)                                                               | yes, 2.4.5   |
+| OpenCode 2                   | `goal`          | `/goal` (`nativeGoal`)                                                                                                                                                                                                                         | no           |
+
+The modes are read from each wrapper (`nativeModes`), as `engine_capabilities` reports them. Cursor's entries hold
+only while `cursor-agent` runs the Cursor CLI's own build: on the unified Grok CLI it declares none. Grok's
+`/deep-research` and `/workflow` run in the background and finish only on the ACP route (`acp:grok`), so those two
+modes are that route's. `auto` calls `acp:grok` for deep research from a session whose engine has no verified deep
+research of its own, though not from one that only reads or has a spend cap over it ([sessions.md](./sessions.md#modes)).
+OpenCode 1, custom engines, A2A agents and the other ACP agents run no mode natively. A command a mode runs is checked
+against the session's listing first, so a build that lacks it is refused before anything runs. The weekly sweep
+checks each verified entry's command against the engine's listing (`npx tsx scripts/sweep.ts --no-live`).
+
+`ultracode` is Claude Code's: on another engine a session that asks for it is refused, pointing to the `workflow`
+mode, which reaches Claude Code's workflows from any session. Claude Code command aliases (`/review` for
+`/code-review`) are matched when a command is checked. Subagent definitions (`agents`) are taken by Claude Code and Grok
+(`--agents`) and Cursor (a plugin directory); any other engine refuses a session that is given them.
+
+**Delegation channels.** How an agent in a session delegates ([sessions.md](./sessions.md#delegation)), as
+`engine_capabilities` `delegationChannels` reports it for a writing session:
+
+| Engine                                    | Channels                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Claude Code                               | `mcp`, `shell`                                                                              |
+| `codex`, `codex-app`                      | `mcp`; `shell` too under `sandboxMode: 'danger-full-access'` (the sandbox cuts the network) |
+| Cursor, OpenCode                          | `mcp`, `shell`; read-only: `blocks` only                                                    |
+| ACP agents (the agy and grok presets too) | `mcp`, `shell`                                                                              |
+| agy, grok (print), custom engines         | `shell`, `blocks`                                                                           |
+| A2A agents                                | `blocks`                                                                                    |
+
+A session that only reads has no `shell` channel.
+
+**A session's limits on other engines.** The agents a session's work starts — a mode's child or run, a delegate, a
+goal's agent and its judges, a swarm's coordinator and through it its workers, a verifier's fixer, every agent of a
+run started for the session — are held to the session, on whatever engine they run, through each engine's own
+settings:
+
+- A session that bypasses permissions (`bypassPermissions` or `dangerouslySkipPermissions` unsandboxed, Codex with
+  `danger-full-access`) lets its agents bypass them too.
+- Any other session that writes holds its agents to its own permission mode at most, `acceptEdits` at most where the
+  session runs sandboxed to its workspace (a Codex session with no `sandboxMode` does), and runs them in
+  `workspace-write` on Codex, Grok and Cursor, whose OS sandbox holds a command to the workspace. On Claude Code and
+  Antigravity, which have no OS sandbox, `acceptEdits` is as far as they go. An A2A agent works on a machine of its
+  own and gets no sandbox. OpenCode has neither a permission mode nor an OS sandbox, and a custom engine's flags are
+  its own config's, so a writer on either only reads under such a session.
+- An agent that asks for `plan` counts as one that only reads where its engine has a plan mode; on Codex and
+  OpenCode, which have none, its sandbox decides, and is held as a writer's.
+- A session that only reads holds every agent to reading, in each engine's read-only mode.
+- Tool lists reach Claude Code and Grok, the engines that take them: the session's denied tools on every agent there,
+  a read-only session's included, its allowed tools on the writing ones. A session that denies tools refuses an
+  agent on any other engine: a delegate, a mode's child, a swarm worker, a goal's judge, and an agent whose
+  `fallbackEngines` names such an engine, which it would move to at a usage limit. A failover to Claude Code or Grok
+  keeps the session's tool lists.
+
 ## ISession Interface
 
 All engines implement `ISession`, making them interchangeable at the `SessionManager` level:
@@ -1367,6 +1538,19 @@ interface ISession {
 `SessionStats` requires `turnsSucceeded` as well as `turns`, so an engine that
 implements this interface has to say which of its turns succeeded — the exit code
 is not the answer on every engine. See [Stats & Monitoring](./sessions.md#stats--monitoring).
+
+Optional members a wrapper implements where its engine can:
+
+- `nativeModes` — the modes the engine runs itself, each `{ command? | setting? | rpc?, completes: 'turn' |
+'background', readOnlyOk, verified, spendAtEnd?, note? }` ([Modes on each engine](#modes-on-each-engine)). Declare an entry
+  `verified: false` until it has been run end to end; `auto` takes only verified ones, and the weekly sweep checks
+  each verified entry's command against the engine's listing. Mark it `spendAtEnd` when the spend of the agents it
+  starts is seen only when it reports back: `auto` does not take it for a session with a spend cap over it.
+- `pendingBackground()` — how many pieces of background work the session's turns launched have not reported
+  back. The session emits `SESSION_EVENT.BACKGROUND_DONE` when it falls to 0, and when the engine process ends with
+  work still counted. An ACP agent's extension does this through `AcpExtension.background`.
+- `liveSpend()` — what the turn in flight has spent so far, its sub-agents included, where the engine lets it be
+  read mid-turn; the live spend cap polls it ([observability.md](./observability.md#spend-caps)).
 
 ## Team Tools Across Engines
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `GanyuanRan/Aegis` — 26 default patterns, 0 followed patterns, 56 file(s) materialized.
+Mirror of `GanyuanRan/Aegis` — 26 default patterns, 0 followed patterns, 57 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `GanyuanRan/Aegis` — 26 default patterns, 0 followed patterns, 56 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 56 |
+| Files         | 57 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -109,12 +109,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 48 | ✓ | [`skills/using-aegis/SKILL.md`](skills/using-aegis/SKILL.md) |
 | 49 | ✓ | [`skills/using-git-worktrees/SKILL.md`](skills/using-git-worktrees/SKILL.md) |
 | 50 | ✓ | [`skills/verification-before-completion/expanded-closeout.md`](skills/verification-before-completion/expanded-closeout.md) |
-| 51 | ✓ | [`skills/verification-before-completion/SKILL.md`](skills/verification-before-completion/SKILL.md) |
-| 52 | ✓ | [`skills/writing-plans/expanded-planning-guidance.md`](skills/writing-plans/expanded-planning-guidance.md) |
-| 53 | ✓ | [`skills/writing-plans/plan-document-reviewer-prompt.md`](skills/writing-plans/plan-document-reviewer-prompt.md) |
-| 54 | ✓ | [`skills/writing-plans/SKILL.md`](skills/writing-plans/SKILL.md) |
-| 55 | ✓ | [`skills/writing-skills/SKILL.md`](skills/writing-skills/SKILL.md) |
-| 56 | ✓ | [`skills/writing-skills/testing-skills-with-subagents.md`](skills/writing-skills/testing-skills-with-subagents.md) |
+| 51 | ✓ | [`skills/verification-before-completion/receipt-detail.md`](skills/verification-before-completion/receipt-detail.md) |
+| 52 | ✓ | [`skills/verification-before-completion/SKILL.md`](skills/verification-before-completion/SKILL.md) |
+| 53 | ✓ | [`skills/writing-plans/expanded-planning-guidance.md`](skills/writing-plans/expanded-planning-guidance.md) |
+| 54 | ✓ | [`skills/writing-plans/plan-document-reviewer-prompt.md`](skills/writing-plans/plan-document-reviewer-prompt.md) |
+| 55 | ✓ | [`skills/writing-plans/SKILL.md`](skills/writing-plans/SKILL.md) |
+| 56 | ✓ | [`skills/writing-skills/SKILL.md`](skills/writing-skills/SKILL.md) |
+| 57 | ✓ | [`skills/writing-skills/testing-skills-with-subagents.md`](skills/writing-skills/testing-skills-with-subagents.md) |
 
 ---
 

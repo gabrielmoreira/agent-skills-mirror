@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `github/spec-kit` — 26 default patterns, 10 followed patterns, 41 file(s) materialized.
+Mirror of `github/spec-kit` — 26 default patterns, 11 followed patterns, 42 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `github/spec-kit` — 26 default patterns, 10 followed patterns, 41 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 10 |
-| Files         | 41 |
+| Followed pats | 11 |
+| Files         | 42 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -56,6 +56,7 @@ Mirror of `github/spec-kit` — 26 default patterns, 10 followed patterns, 41 fi
 - `design/mcp.md`
 - `design/integration.md`
 - `design/workflow-step.md`
+- `design/file-helper.md`
 - `CONTRIBUTING.md`
 - `CODE_OF_CONDUCT.md`
 - `docs/community/workflow-steps.md`
@@ -102,13 +103,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 32 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
 | 33 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 34 | → | [`design/cli.md`](design/cli.md) |
-| 35 | → | [`design/integration.md`](design/integration.md) |
-| 36 | → | [`design/mcp.md`](design/mcp.md) |
-| 37 | → | [`design/shared.md`](design/shared.md) |
-| 38 | → | [`design/workflow-step.md`](design/workflow-step.md) |
-| 39 | → | [`docs/community/workflow-steps.md`](docs/community/workflow-steps.md) |
-| 40 | → | [`docs/integrations/contributing.md`](docs/integrations/contributing.md) |
-| 41 | → | [`spec-driven.md`](spec-driven.md) |
+| 35 | → | [`design/file-helper.md`](design/file-helper.md) |
+| 36 | → | [`design/integration.md`](design/integration.md) |
+| 37 | → | [`design/mcp.md`](design/mcp.md) |
+| 38 | → | [`design/shared.md`](design/shared.md) |
+| 39 | → | [`design/workflow-step.md`](design/workflow-step.md) |
+| 40 | → | [`docs/community/workflow-steps.md`](docs/community/workflow-steps.md) |
+| 41 | → | [`docs/integrations/contributing.md`](docs/integrations/contributing.md) |
+| 42 | → | [`spec-driven.md`](spec-driven.md) |
 
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: code-review
-description: 'Use when the user asks to review a code change, such as "review this PR", "review #42", "review my branch", "review since v2.3", "look over my changes before I merge", or /review. Not for writing or fixing code, or for replying to review comments already on a PR.'
+description: Review a code change and report the few verified findings worth fixing, ranked and one line each.
+disable-model-invocation: true
 compatibility: Needs git, bash, and python3; gh to review or comment on GitHub pull requests. Uses finder and verifier subagents when the harness has them, else runs as one agent.
 ---
 
@@ -70,7 +71,7 @@ Done when the target passed the gate or you stopped.
 | `small` | **general**: one finder with the files of every listed pass but spec; plus **spec**, when listed |
 | `large` | one finder per listed pass; when `groups=` is above 1, one bugs and one security finder per group file |
 
-The spec pass always runs apart from the standards pass, so a clean change that isn't what was asked for still shows. Spawn the finders in one message, so they run in parallel, with read-only tools where the harness lets you choose, and brief each with exactly this, filled in:
+The spec pass always runs apart from the standards pass, so a clean change that isn't what was asked for still shows. Spawn the finders in one message, so they run in parallel, as the `judge` role in [roles.md](../chef/roles.md), with read-only tools where the harness lets you choose, and brief each with exactly this, filled in:
 
 ```text
 You are the <pass> finder of a code review. Read and follow <skill-dir>/references/<file(s)>.
@@ -88,7 +89,7 @@ Done when every finder replied.
 
 ## 4. Verify
 
-Every candidate goes to a **verifier**, a fresh subagent. Split the candidates by file from the finders' replies, each verifier taking whole files and up to about 6 candidates, so candidates from different finders about the same lines meet in one verifier, which merges those that share a root cause. Spawn all verifiers in one message:
+Every candidate goes to a **verifier**, a fresh subagent. Split the candidates by file from the finders' replies, each verifier taking whole files and up to about 6 candidates, so candidates from different finders about the same lines meet in one verifier, which merges those that share a root cause. Spawn all verifiers in one message, as the `judge` role:
 
 ```text
 You are a verifier of a code review. Read and follow <skill-dir>/references/verifier.md, <skill-dir>/references/exclusions.md, and the Severity table in <skill-dir>/references/output-format.md.

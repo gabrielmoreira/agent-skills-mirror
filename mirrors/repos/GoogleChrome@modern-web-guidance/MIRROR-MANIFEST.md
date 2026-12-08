@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `GoogleChrome/modern-web-guidance` — 26 default patterns, 0 followed patterns, 240 file(s) materialized.
+Mirror of `GoogleChrome/modern-web-guidance` — 26 default patterns, 0 followed patterns, 241 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `GoogleChrome/modern-web-guidance` — 26 default patterns, 0 followed
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 240 |
+| Files         | 241 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -224,81 +224,82 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 163 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/highlight-text-ranges.md`](skills/modern-web-guidance/guides/ui-behaviors/highlight-text-ranges.md) |
 | 164 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/interactive-content-reveal.md`](skills/modern-web-guidance/guides/ui-behaviors/interactive-content-reveal.md) |
 | 165 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-action-previews.md`](skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-action-previews.md) |
-| 166 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-tooltips.md`](skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-tooltips.md) |
-| 167 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/light-dismiss-a-dialog.md`](skills/modern-web-guidance/guides/ui-behaviors/light-dismiss-a-dialog.md) |
-| 168 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/motion.md`](skills/modern-web-guidance/guides/ui-behaviors/motion.md) |
-| 169 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/move-dom-element-without-losing-state.md`](skills/modern-web-guidance/guides/ui-behaviors/move-dom-element-without-losing-state.md) |
-| 170 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects.md`](skills/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects.md) |
-| 171 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/persistent-top-layer-ui.md`](skills/modern-web-guidance/guides/ui-behaviors/persistent-top-layer-ui.md) |
-| 172 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md`](skills/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md) |
-| 173 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/platform-controls-dismiss-dialog.md`](skills/modern-web-guidance/guides/ui-behaviors/platform-controls-dismiss-dialog.md) |
-| 174 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog.md`](skills/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog.md) |
-| 175 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md`](skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md) |
-| 176 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scoped-component-transitions.md`](skills/modern-web-guidance/guides/ui-behaviors/scoped-component-transitions.md) |
-| 177 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-completion-effects.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-completion-effects.md) |
-| 178 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects.md) |
-| 179 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-realtime-feedback.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-realtime-feedback.md) |
-| 180 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync.md) |
-| 181 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-target-on-load.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-target-on-load.md) |
-| 182 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md`](skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md) |
-| 183 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/search-hidden-content.md`](skills/modern-web-guidance/guides/ui-behaviors/search-hidden-content.md) |
-| 184 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/sortable-table.md`](skills/modern-web-guidance/guides/ui-behaviors/sortable-table.md) |
-| 185 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/spatial-navigation.md`](skills/modern-web-guidance/guides/ui-behaviors/spatial-navigation.md) |
-| 186 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md`](skills/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md) |
-| 187 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/swipe-to-reveal.md`](skills/modern-web-guidance/guides/ui-behaviors/swipe-to-reveal.md) |
-| 188 | ✓ | [`skills/modern-web-guidance/guides/ui-components/accordion.md`](skills/modern-web-guidance/guides/ui-components/accordion.md) |
-| 189 | ✓ | [`skills/modern-web-guidance/guides/ui-components/app-menus.md`](skills/modern-web-guidance/guides/ui-components/app-menus.md) |
-| 190 | ✓ | [`skills/modern-web-guidance/guides/ui-components/breadcrumbs.md`](skills/modern-web-guidance/guides/ui-components/breadcrumbs.md) |
-| 191 | ✓ | [`skills/modern-web-guidance/guides/ui-components/card.md`](skills/modern-web-guidance/guides/ui-components/card.md) |
-| 192 | ✓ | [`skills/modern-web-guidance/guides/ui-components/carousel.md`](skills/modern-web-guidance/guides/ui-components/carousel.md) |
-| 193 | ✓ | [`skills/modern-web-guidance/guides/ui-components/checkbox.md`](skills/modern-web-guidance/guides/ui-components/checkbox.md) |
-| 194 | ✓ | [`skills/modern-web-guidance/guides/ui-components/context-menu.md`](skills/modern-web-guidance/guides/ui-components/context-menu.md) |
-| 195 | ✓ | [`skills/modern-web-guidance/guides/ui-components/copy-button.md`](skills/modern-web-guidance/guides/ui-components/copy-button.md) |
-| 196 | ✓ | [`skills/modern-web-guidance/guides/ui-components/dark-mode-toggle.md`](skills/modern-web-guidance/guides/ui-components/dark-mode-toggle.md) |
-| 197 | ✓ | [`skills/modern-web-guidance/guides/ui-components/dialog.md`](skills/modern-web-guidance/guides/ui-components/dialog.md) |
-| 198 | ✓ | [`skills/modern-web-guidance/guides/ui-components/hovercard.md`](skills/modern-web-guidance/guides/ui-components/hovercard.md) |
-| 199 | ✓ | [`skills/modern-web-guidance/guides/ui-components/menu.md`](skills/modern-web-guidance/guides/ui-components/menu.md) |
-| 200 | ✓ | [`skills/modern-web-guidance/guides/ui-components/navbar.md`](skills/modern-web-guidance/guides/ui-components/navbar.md) |
-| 201 | ✓ | [`skills/modern-web-guidance/guides/ui-components/navigation-drawer.md`](skills/modern-web-guidance/guides/ui-components/navigation-drawer.md) |
-| 202 | ✓ | [`skills/modern-web-guidance/guides/ui-components/persistent-app-tours.md`](skills/modern-web-guidance/guides/ui-components/persistent-app-tours.md) |
-| 203 | ✓ | [`skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md`](skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md) |
-| 204 | ✓ | [`skills/modern-web-guidance/guides/ui-components/progress-ring.md`](skills/modern-web-guidance/guides/ui-components/progress-ring.md) |
-| 205 | ✓ | [`skills/modern-web-guidance/guides/ui-components/progress.md`](skills/modern-web-guidance/guides/ui-components/progress.md) |
-| 206 | ✓ | [`skills/modern-web-guidance/guides/ui-components/scrollspy.md`](skills/modern-web-guidance/guides/ui-components/scrollspy.md) |
+| 166 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/light-dismiss-a-dialog.md`](skills/modern-web-guidance/guides/ui-behaviors/light-dismiss-a-dialog.md) |
+| 167 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/motion.md`](skills/modern-web-guidance/guides/ui-behaviors/motion.md) |
+| 168 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/move-dom-element-without-losing-state.md`](skills/modern-web-guidance/guides/ui-behaviors/move-dom-element-without-losing-state.md) |
+| 169 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects.md`](skills/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects.md) |
+| 170 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/persistent-top-layer-ui.md`](skills/modern-web-guidance/guides/ui-behaviors/persistent-top-layer-ui.md) |
+| 171 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md`](skills/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md) |
+| 172 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/platform-controls-dismiss-dialog.md`](skills/modern-web-guidance/guides/ui-behaviors/platform-controls-dismiss-dialog.md) |
+| 173 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog.md`](skills/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog.md) |
+| 174 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md`](skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md) |
+| 175 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scoped-component-transitions.md`](skills/modern-web-guidance/guides/ui-behaviors/scoped-component-transitions.md) |
+| 176 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-completion-effects.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-completion-effects.md) |
+| 177 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects.md) |
+| 178 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-realtime-feedback.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-realtime-feedback.md) |
+| 179 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync.md) |
+| 180 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scroll-target-on-load.md`](skills/modern-web-guidance/guides/ui-behaviors/scroll-target-on-load.md) |
+| 181 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md`](skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md) |
+| 182 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/search-hidden-content.md`](skills/modern-web-guidance/guides/ui-behaviors/search-hidden-content.md) |
+| 183 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/sortable-table.md`](skills/modern-web-guidance/guides/ui-behaviors/sortable-table.md) |
+| 184 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/spatial-navigation.md`](skills/modern-web-guidance/guides/ui-behaviors/spatial-navigation.md) |
+| 185 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md`](skills/modern-web-guidance/guides/ui-behaviors/swipe-to-remove.md) |
+| 186 | ✓ | [`skills/modern-web-guidance/guides/ui-behaviors/swipe-to-reveal.md`](skills/modern-web-guidance/guides/ui-behaviors/swipe-to-reveal.md) |
+| 187 | ✓ | [`skills/modern-web-guidance/guides/ui-components/accordion.md`](skills/modern-web-guidance/guides/ui-components/accordion.md) |
+| 188 | ✓ | [`skills/modern-web-guidance/guides/ui-components/app-menus.md`](skills/modern-web-guidance/guides/ui-components/app-menus.md) |
+| 189 | ✓ | [`skills/modern-web-guidance/guides/ui-components/breadcrumbs.md`](skills/modern-web-guidance/guides/ui-components/breadcrumbs.md) |
+| 190 | ✓ | [`skills/modern-web-guidance/guides/ui-components/card.md`](skills/modern-web-guidance/guides/ui-components/card.md) |
+| 191 | ✓ | [`skills/modern-web-guidance/guides/ui-components/carousel.md`](skills/modern-web-guidance/guides/ui-components/carousel.md) |
+| 192 | ✓ | [`skills/modern-web-guidance/guides/ui-components/checkbox.md`](skills/modern-web-guidance/guides/ui-components/checkbox.md) |
+| 193 | ✓ | [`skills/modern-web-guidance/guides/ui-components/context-menu.md`](skills/modern-web-guidance/guides/ui-components/context-menu.md) |
+| 194 | ✓ | [`skills/modern-web-guidance/guides/ui-components/copy-button.md`](skills/modern-web-guidance/guides/ui-components/copy-button.md) |
+| 195 | ✓ | [`skills/modern-web-guidance/guides/ui-components/dark-mode-toggle.md`](skills/modern-web-guidance/guides/ui-components/dark-mode-toggle.md) |
+| 196 | ✓ | [`skills/modern-web-guidance/guides/ui-components/dialog.md`](skills/modern-web-guidance/guides/ui-components/dialog.md) |
+| 197 | ✓ | [`skills/modern-web-guidance/guides/ui-components/hovercard.md`](skills/modern-web-guidance/guides/ui-components/hovercard.md) |
+| 198 | ✓ | [`skills/modern-web-guidance/guides/ui-components/menu.md`](skills/modern-web-guidance/guides/ui-components/menu.md) |
+| 199 | ✓ | [`skills/modern-web-guidance/guides/ui-components/navbar.md`](skills/modern-web-guidance/guides/ui-components/navbar.md) |
+| 200 | ✓ | [`skills/modern-web-guidance/guides/ui-components/navigation-drawer.md`](skills/modern-web-guidance/guides/ui-components/navigation-drawer.md) |
+| 201 | ✓ | [`skills/modern-web-guidance/guides/ui-components/persistent-app-tours.md`](skills/modern-web-guidance/guides/ui-components/persistent-app-tours.md) |
+| 202 | ✓ | [`skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md`](skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md) |
+| 203 | ✓ | [`skills/modern-web-guidance/guides/ui-components/progress-ring.md`](skills/modern-web-guidance/guides/ui-components/progress-ring.md) |
+| 204 | ✓ | [`skills/modern-web-guidance/guides/ui-components/progress.md`](skills/modern-web-guidance/guides/ui-components/progress.md) |
+| 205 | ✓ | [`skills/modern-web-guidance/guides/ui-components/scrollspy.md`](skills/modern-web-guidance/guides/ui-components/scrollspy.md) |
+| 206 | ✓ | [`skills/modern-web-guidance/guides/ui-components/skeleton.md`](skills/modern-web-guidance/guides/ui-components/skeleton.md) |
 | 207 | ✓ | [`skills/modern-web-guidance/guides/ui-components/spinner.md`](skills/modern-web-guidance/guides/ui-components/spinner.md) |
 | 208 | ✓ | [`skills/modern-web-guidance/guides/ui-components/stack-drill-down.md`](skills/modern-web-guidance/guides/ui-components/stack-drill-down.md) |
 | 209 | ✓ | [`skills/modern-web-guidance/guides/ui-components/tabs.md`](skills/modern-web-guidance/guides/ui-components/tabs.md) |
 | 210 | ✓ | [`skills/modern-web-guidance/guides/ui-components/toolbar.md`](skills/modern-web-guidance/guides/ui-components/toolbar.md) |
-| 211 | ✓ | [`skills/modern-web-guidance/guides/user-experience/content-first-noise-reduction.md`](skills/modern-web-guidance/guides/user-experience/content-first-noise-reduction.md) |
-| 212 | ✓ | [`skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md`](skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md) |
-| 213 | ✓ | [`skills/modern-web-guidance/guides/user-experience/natural-interactions.md`](skills/modern-web-guidance/guides/user-experience/natural-interactions.md) |
-| 214 | ✓ | [`skills/modern-web-guidance/guides/visual-design/adapt-scrollbar-to-contrast-preferences.md`](skills/modern-web-guidance/guides/visual-design/adapt-scrollbar-to-contrast-preferences.md) |
-| 215 | ✓ | [`skills/modern-web-guidance/guides/visual-design/apply-webgl-shaders.md`](skills/modern-web-guidance/guides/visual-design/apply-webgl-shaders.md) |
-| 216 | ✓ | [`skills/modern-web-guidance/guides/visual-design/browser-ui-theming.md`](skills/modern-web-guidance/guides/visual-design/browser-ui-theming.md) |
-| 217 | ✓ | [`skills/modern-web-guidance/guides/visual-design/color.md`](skills/modern-web-guidance/guides/visual-design/color.md) |
-| 218 | ✓ | [`skills/modern-web-guidance/guides/visual-design/complex-shapes.md`](skills/modern-web-guidance/guides/visual-design/complex-shapes.md) |
-| 219 | ✓ | [`skills/modern-web-guidance/guides/visual-design/contrast-color.md`](skills/modern-web-guidance/guides/visual-design/contrast-color.md) |
-| 220 | ✓ | [`skills/modern-web-guidance/guides/visual-design/custom-text-decorations.md`](skills/modern-web-guidance/guides/visual-design/custom-text-decorations.md) |
-| 221 | ✓ | [`skills/modern-web-guidance/guides/visual-design/customize-scrollbar-color-and-thickness.md`](skills/modern-web-guidance/guides/visual-design/customize-scrollbar-color-and-thickness.md) |
-| 222 | ✓ | [`skills/modern-web-guidance/guides/visual-design/dark-mode.md`](skills/modern-web-guidance/guides/visual-design/dark-mode.md) |
-| 223 | ✓ | [`skills/modern-web-guidance/guides/visual-design/equal-width-text-lines.md`](skills/modern-web-guidance/guides/visual-design/equal-width-text-lines.md) |
-| 224 | ✓ | [`skills/modern-web-guidance/guides/visual-design/export-html-media-from-canvas.md`](skills/modern-web-guidance/guides/visual-design/export-html-media-from-canvas.md) |
-| 225 | ✓ | [`skills/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features.md`](skills/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features.md) |
-| 226 | ✓ | [`skills/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md`](skills/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md) |
-| 227 | ✓ | [`skills/modern-web-guidance/guides/visual-design/interactive-content-in-3d-scenes.md`](skills/modern-web-guidance/guides/visual-design/interactive-content-in-3d-scenes.md) |
-| 228 | ✓ | [`skills/modern-web-guidance/guides/visual-design/precise-text-alignment.md`](skills/modern-web-guidance/guides/visual-design/precise-text-alignment.md) |
-| 229 | ✓ | [`skills/modern-web-guidance/guides/visual-design/shaped-cutouts.md`](skills/modern-web-guidance/guides/visual-design/shaped-cutouts.md) |
-| 230 | ✓ | [`skills/modern-web-guidance/guides/visual-design/teaser.md`](skills/modern-web-guidance/guides/visual-design/teaser.md) |
-| 231 | ✓ | [`skills/modern-web-guidance/guides/visual-design/typography.md`](skills/modern-web-guidance/guides/visual-design/typography.md) |
-| 232 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visual-effects.md`](skills/modern-web-guidance/guides/visual-design/visual-effects.md) |
-| 233 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visually-stable-font-fallbacks.md`](skills/modern-web-guidance/guides/visual-design/visually-stable-font-fallbacks.md) |
-| 234 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts.md`](skills/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts.md) |
-| 235 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visually-texture-content.md`](skills/modern-web-guidance/guides/visual-design/visually-texture-content.md) |
-| 236 | ✓ | [`skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md`](skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md) |
-| 237 | ✓ | [`skills/modern-web-guidance/guides/webmcp/agentic-forms.md`](skills/modern-web-guidance/guides/webmcp/agentic-forms.md) |
-| 238 | ✓ | [`skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md`](skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md) |
-| 239 | ✓ | [`skills/modern-web-guidance/guides/webmcp/webmcp.md`](skills/modern-web-guidance/guides/webmcp/webmcp.md) |
-| 240 | ✓ | [`skills/modern-web-guidance/SKILL.md`](skills/modern-web-guidance/SKILL.md) |
+| 211 | ✓ | [`skills/modern-web-guidance/guides/ui-components/tooltip.md`](skills/modern-web-guidance/guides/ui-components/tooltip.md) |
+| 212 | ✓ | [`skills/modern-web-guidance/guides/user-experience/content-first-noise-reduction.md`](skills/modern-web-guidance/guides/user-experience/content-first-noise-reduction.md) |
+| 213 | ✓ | [`skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md`](skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md) |
+| 214 | ✓ | [`skills/modern-web-guidance/guides/user-experience/natural-interactions.md`](skills/modern-web-guidance/guides/user-experience/natural-interactions.md) |
+| 215 | ✓ | [`skills/modern-web-guidance/guides/visual-design/adapt-scrollbar-to-contrast-preferences.md`](skills/modern-web-guidance/guides/visual-design/adapt-scrollbar-to-contrast-preferences.md) |
+| 216 | ✓ | [`skills/modern-web-guidance/guides/visual-design/apply-webgl-shaders.md`](skills/modern-web-guidance/guides/visual-design/apply-webgl-shaders.md) |
+| 217 | ✓ | [`skills/modern-web-guidance/guides/visual-design/browser-ui-theming.md`](skills/modern-web-guidance/guides/visual-design/browser-ui-theming.md) |
+| 218 | ✓ | [`skills/modern-web-guidance/guides/visual-design/color.md`](skills/modern-web-guidance/guides/visual-design/color.md) |
+| 219 | ✓ | [`skills/modern-web-guidance/guides/visual-design/complex-shapes.md`](skills/modern-web-guidance/guides/visual-design/complex-shapes.md) |
+| 220 | ✓ | [`skills/modern-web-guidance/guides/visual-design/contrast-color.md`](skills/modern-web-guidance/guides/visual-design/contrast-color.md) |
+| 221 | ✓ | [`skills/modern-web-guidance/guides/visual-design/custom-text-decorations.md`](skills/modern-web-guidance/guides/visual-design/custom-text-decorations.md) |
+| 222 | ✓ | [`skills/modern-web-guidance/guides/visual-design/customize-scrollbar-color-and-thickness.md`](skills/modern-web-guidance/guides/visual-design/customize-scrollbar-color-and-thickness.md) |
+| 223 | ✓ | [`skills/modern-web-guidance/guides/visual-design/dark-mode.md`](skills/modern-web-guidance/guides/visual-design/dark-mode.md) |
+| 224 | ✓ | [`skills/modern-web-guidance/guides/visual-design/equal-width-text-lines.md`](skills/modern-web-guidance/guides/visual-design/equal-width-text-lines.md) |
+| 225 | ✓ | [`skills/modern-web-guidance/guides/visual-design/export-html-media-from-canvas.md`](skills/modern-web-guidance/guides/visual-design/export-html-media-from-canvas.md) |
+| 226 | ✓ | [`skills/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features.md`](skills/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features.md) |
+| 227 | ✓ | [`skills/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md`](skills/modern-web-guidance/guides/visual-design/improve-text-layout-and-legibility.md) |
+| 228 | ✓ | [`skills/modern-web-guidance/guides/visual-design/interactive-content-in-3d-scenes.md`](skills/modern-web-guidance/guides/visual-design/interactive-content-in-3d-scenes.md) |
+| 229 | ✓ | [`skills/modern-web-guidance/guides/visual-design/precise-text-alignment.md`](skills/modern-web-guidance/guides/visual-design/precise-text-alignment.md) |
+| 230 | ✓ | [`skills/modern-web-guidance/guides/visual-design/shaped-cutouts.md`](skills/modern-web-guidance/guides/visual-design/shaped-cutouts.md) |
+| 231 | ✓ | [`skills/modern-web-guidance/guides/visual-design/teaser.md`](skills/modern-web-guidance/guides/visual-design/teaser.md) |
+| 232 | ✓ | [`skills/modern-web-guidance/guides/visual-design/typography.md`](skills/modern-web-guidance/guides/visual-design/typography.md) |
+| 233 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visual-effects.md`](skills/modern-web-guidance/guides/visual-design/visual-effects.md) |
+| 234 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visually-stable-font-fallbacks.md`](skills/modern-web-guidance/guides/visual-design/visually-stable-font-fallbacks.md) |
+| 235 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts.md`](skills/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts.md) |
+| 236 | ✓ | [`skills/modern-web-guidance/guides/visual-design/visually-texture-content.md`](skills/modern-web-guidance/guides/visual-design/visually-texture-content.md) |
+| 237 | ✓ | [`skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md`](skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md) |
+| 238 | ✓ | [`skills/modern-web-guidance/guides/webmcp/agentic-forms.md`](skills/modern-web-guidance/guides/webmcp/agentic-forms.md) |
+| 239 | ✓ | [`skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md`](skills/modern-web-guidance/guides/webmcp/agentic-javascript-tools.md) |
+| 240 | ✓ | [`skills/modern-web-guidance/guides/webmcp/webmcp.md`](skills/modern-web-guidance/guides/webmcp/webmcp.md) |
+| 241 | ✓ | [`skills/modern-web-guidance/SKILL.md`](skills/modern-web-guidance/SKILL.md) |
 
 ---
 

@@ -69,9 +69,8 @@ URL scheme:
 - `http://localhost:3210/presentations/<name>/` — viewer for that deck
 - `http://localhost:3210/presentations/<name>/slide_01.html` — raw slide file
 
-The viewer does not include PDF or PPTX export controls. After you show the
-viewer, offer to create a portable PDF or PPTX copy for the user. Run
-`export_pdf` or `export_pptx` only when the user requests that export.
+The viewer is for your own check while you build. The deliverable is the
+deck in the Library: see **Deliver to the Library** below.
 
 After starting the server, show the URL to the user via `show`:
 ```
@@ -112,8 +111,29 @@ show(action="show", type="url", url="http://localhost:3210/presentations/<name>/
 ## Workflow (HTML deck path)
 
 ```
-create_slide × N → validate_slide → serve → show viewer URL → offer to create a PDF or PPTX export
+create_slide × N → validate_slide → export_pptx + export_pdf → publish both to the Library → show the Library link
 ```
+
+## Deliver to the Library
+
+Every finished deck goes to the Library as one artifact: the `.pptx` and its
+`.pdf` copy, together. People open it in Kortix, present it and download either
+format with one click. Never publish the slide HTML or the viewer as the deck.
+
+```bash
+bun run "$SCRIPT" export_pptx '{"presentation_name":"q3-board"}'
+bun run "$SCRIPT" export_pdf  '{"presentation_name":"q3-board"}'
+mkdir -p /tmp/deliver/q3-board
+cp presentations/q3-board/q3-board.pptx presentations/q3-board/q3-board.pdf /tmp/deliver/q3-board/
+kortix artifacts publish /tmp/deliver/q3-board --title "Q3 board deck"
+```
+
+The folder holds only the two files: the `.pptx` is the entry, the `.pdf` its
+download. To revise, export again and publish the same folder with
+`--id <artifact>`. A plain PowerPoint built with `pptxgenjs` (below) is
+delivered the same way: export a PDF copy with LibreOffice
+(`soffice --headless --convert-to pdf deck.pptx`) and publish both. Load
+`kortix-artifacts` for sharing and naming.
 
 ---
 

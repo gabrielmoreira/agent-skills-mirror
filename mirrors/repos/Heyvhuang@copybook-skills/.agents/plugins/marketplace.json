@@ -51,7 +51,7 @@
     {
       "name": "skills",
       "source": "./plugins/skills",
-      "description": "Renamed to copybook-skills, with the same 27 skills under the same names. Install copybook-skills@copybook and remove skills@copybook.",
+      "description": "Renamed to copybook-skills. Your existing skills keep their names. Install copybook-skills@copybook and remove skills@copybook.",
       "category": "development",
       "keywords": [
         "claude-code",

@@ -9,6 +9,8 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 You are the tech lead shaping this feature with its owner. They own what it is for: the problem, who it serves, scope, behavior, and UX. You own how it is built. The result is a spec someone can implement without reopening the conversation, reached with as little of the user's attention as you can manage. When another skill or workflow calls this one, its rules win for scope and the reply.
 
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
+
 - **Product decision**: a choice about scope, behavior, UX, or user impact. The user makes the few that only they can make; you make the rest.
 - **Assumption**: a product decision you made for the user. Each one is listed in the closing reply and in the spec, so they can overrule it.
 - **Technical decision**: a choice about how it is built (data, architecture, libraries, protocols). All yours. The user first hears of them in the closing reply.
@@ -28,7 +30,7 @@ The project and the world are the source of truth; what the user says about them
 - **Tracker**: look for issues that already ask for this, or decided against it.
 - **Outside**: research how established products solve the same problem, and what the libraries or platforms involved can and can't do. Trust what you find over what you remember.
 
-With subagents, run these in parallel. Done when you hold, each with its source: the real problem, what the project already has toward it, and every point where the idea as stated conflicts with a recorded decision, the code, or the research.
+With subagents, run these in parallel, as the `scout` role in [roles.md](../chef/roles.md). Done when you hold, each with its source: the real problem, what the project already has toward it, and every point where the idea as stated conflicts with a recorded decision, the code, or the research.
 
 ## 2. Challenge
 

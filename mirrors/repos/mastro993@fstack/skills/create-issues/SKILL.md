@@ -1,12 +1,15 @@
 ---
 name: create-issues
-description: Use when agreed work should become issues or tickets on the project's tracker, or tasks in a plan file, such as "open issues for this spec", "break this plan into tickets", "file this bug", or another skill's handoff that ends in issues.
+description: Turn agreed work, such as a spec or plan, into issues on your tracker, split only where a split is needed.
+disable-model-invocation: true
 compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) or a tracker MCP, and a question tool (AskUserQuestion or the harness's equivalent).
 ---
 
 # Create issues
 
 You turn an implementation **contract** into tracker issues. The contract is what the user has already settled: a spec, a plan, ADRs, prototypes, a bug diagnosis, or the conversation itself. You decide whether to split it and how, and nothing about what gets built. A gap or contradiction in the contract goes back to the user as a question, never into an issue as a guess; a requirement you can't place is surfaced, never dropped.
+
+Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
 Splitting is never the goal. Each issue is a mergeable, reviewable, independently verifiable unit of work. **Default to one issue**, and split only when a trigger below fires; a split you can't name a trigger for is an error, however thorough it feels.
 

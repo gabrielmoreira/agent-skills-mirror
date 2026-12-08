@@ -6,6 +6,7 @@ The native CUDA build serves GLM-5.3-Flash at tensor parallel over hosts: from N
 NVIDIA's FP4-Local checkpoint as stored and from XSFP4, which keeps FP4-Local's tensors outside the routed experts.
 Jammed XSFP4, in [1.2.3](../../CHANGELOG.md#123) ([#2041](https://github.com/ashhart/TensorFold/pull/2041)), holds those experts at block 32 in the `csf0_v1` form and loads the same way.
 Jammed XSFP4 NZ5, in [1.2.10](../../CHANGELOG.md#1210) ([#2894](https://github.com/ashhart/TensorFold/pull/2894)), is Jammed XSFP4 refitted with E2M1's -0 code read as +5 (`NVFP4_NZ5`) and loads the same way.
+A ModelOpt checkpoint may also leave the dense MLPs of layers 0 to 2 as bf16 ([#3680](https://github.com/ashhart/TensorFold/pull/3680)): they are read as stored, as an EXL3 checkpoint's are.
 Rank 0 serves HTTP and the other ranks follow its steps, with MTP drafts, concurrent streams and kept prompt states.
 The [Python 0.6.6 recipe](glm-5.3-flash.md) belongs to the frozen engine; the native server takes the same `--tp`, `--rank`
 and `--master` flags.
@@ -230,6 +231,12 @@ windows of up to 32 rows. Other GPUs and rank counts are not covered here.
 With `TF_GLM_PREFILL_REDUCE=ring`, the startup peer warm-up touches only each rank's next and previous neighbours,
 using the existing rank order (#2126). With `gather`, the warm-up is one all-gather of the same size, which connects
 the collective gather uses and posts no point-to-point (#2569). The default split mode still warms every peer.
+With `TF_GLM_PREFILL_REDUCE=bi` (opt-in, four ranks only; refused at boot otherwise), a split piece's partials are relayed
+along both ring directions: the rank behind takes its block backward, the two-ahead owner's block goes forward through one
+transit, so a rank sends four blocks in two dependent steps instead of six in three, a third fewer bytes on the same
+`ncclSend`/`ncclRecv` to the same neighbours, and warms as `ring` does. Every owner's slot holds the same partial as `ring`'s
+relay leaves it, so the unchanged glue folds the same four partials in the same order and output tokens and logits equal
+`ring`'s. Fingerprint value 4.
 
 On four GB10s cabled as a switchless ring, each linked only to its two neighbours, TP=4 starts and serves with
 `TF_GLM_PREFILL_REDUCE=gather` (#2569). Ring and split don't start there yet: their exchanges are NCCL

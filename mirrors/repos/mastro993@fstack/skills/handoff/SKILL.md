@@ -1,6 +1,7 @@
 ---
 name: handoff
-description: 'Use when pausing work or handing it off so another session, agent, or person can continue it, such as "pause here" or "hand this off", or when resuming paused work or a branch a previous session left, such as "pick up where the last session stopped" or "resume this branch".'
+description: Pause work so another session or person can continue it, or resume work a previous session left.
+disable-model-invocation: true
 compatibility: Needs git. Uses the workspace skill's Baseline step, the verify skill for claims about the running app, and the logbook skill when the work has a logbook.
 ---
 
