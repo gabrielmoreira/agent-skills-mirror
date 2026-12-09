@@ -432,7 +432,7 @@ class DelegationPolicy(AbstractCapability):
 
 A `SubAgentWorker` serves agents to delegating agents in other processes. The delegating side lists them as `RemoteSubAgent`s, by name, and reaches them through a `SubAgentTransport`:
 
-```python {test="skip"}
+```python {test="skip - fragment: transport stands for your own SubAgentTransport"}
 from pydantic_ai import Agent
 from pydantic_ai_harness.sub_agents import RemoteSubAgent, SubAgents, SubAgentWorker, TaskControl
 
@@ -493,7 +493,7 @@ Reports default to `priority='when_idle'`, so active parents finish their curren
 
 A task's question arrives the same way, as a `TaskQuestionPart` framed as `<task_question task_id="..." agent_name="...">`. Find reports and questions in history by these types, or with `is_task_report(part)`, which also recognizes the user text earlier versions delivered them as, for example to keep them out of a transcript of what the user typed. The Vercel AI and AG-UI message conversions leave capability parts out, so reports and questions stay in server-side history.
 
-```python {test="skip"}
+```python
 from pathlib import Path
 
 from pydantic_ai import Agent
@@ -575,7 +575,7 @@ With `include_self=True`, `delegate_task` runs outside a durable unit on every e
 
 Without `include_self`, `dynamic_agents`, or `task_control`, a delegation runs in a tool activity on Temporal and inline in the parent workflow on DBOS, so a delegate's own durability does nothing. To keep it, run the delegate tool as a child workflow ([Temporal](../durable_execution/temporal.md#child-workflows), [DBOS](../durable_execution/dbos.md#child-workflows)) with [`SetToolMetadata`][pydantic_ai.capabilities.SetToolMetadata]:
 
-```python {test="skip"}
+```python
 from pydantic_ai import Agent
 from pydantic_ai.capabilities import SetToolMetadata
 from pydantic_ai.durable_exec.temporal import TemporalDurability
@@ -599,7 +599,7 @@ On DBOS, use `DBOSDurability()` and `SetToolMetadata(tools=['delegate_task'], db
 - Every delegate must be durable on the parent's engine: the tool body runs as workflow code.
 - On Temporal, register each delegate with the worker too, for example with an [`AgentPlugin`][pydantic_ai.durable_exec.temporal.AgentPlugin].
 - `include_self`, `inherit_tools`, `models`, `shared_capabilities`, `event_stream_handler`, `dynamic_agents`, `task_control`, and a delegate's `max_calls` rely on parent-run state the child workflow doesn't receive, so a delegation with any of them raises a `UserError`.
-- The delegate's usage isn't reliably counted in the parent run's usage, and the parent's usage limits don't bound it.
+- With `forward_usage=True`, the default, the delegate's usage is added to the parent run's usage when the child workflow returns ([Temporal](../durable_execution/temporal.md#usage-and-usage-limits), [DBOS](../durable_execution/dbos.md#usage-and-usage-limits)). Inside the child, limits see the usage as of its start.
 - The delegation depth isn't carried into the child workflow, so if a delegate's own `SubAgents` also opts in, `max_depth` counts again from each child workflow and no longer bounds the tree.
 
 ## Loading sub-agents from disk

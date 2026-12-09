@@ -130,7 +130,7 @@ For translatable entities with Grid: read `references/entity-doctrine.md`
 - Do NOT create `MetadataListener` or Doctrine event listeners for table naming
 - Always sanitize raw DBAL SQL: cast IDs with `(int)`, use bound parameters
 - **No raw SQL (`Db::getInstance()`, `pSQL()`, `_DB_PREFIX_` string concatenation) outside Repository and Manager classes.** This applies everywhere: main module class, Installer, FixturesInstaller, hooks, widget methods. The only exception is `Installer` SQL schema queries (`CREATE TABLE`, `DROP TABLE`) which have no Repository equivalent.
-- **FixturesInstaller must use `Db::getInstance()` raw SQL** — `SymfonyContainer::getInstance()` returns `null` in the `pr:mo` Symfony console context (`global $kernel` is never set). All Doctrine ORM calls silently do nothing at install time. See `references/module-class-and-installer.md` → *FixturesInstaller* section.
+- **FixturesInstaller must use `Db::getInstance()` raw SQL** — `SymfonyContainer::getInstance()` returns `null` in the `prestashop:module` Symfony console context (`global $kernel` is never set). All Doctrine ORM calls silently do nothing at install time. See `references/module-class-and-installer.md` → *FixturesInstaller* section.
 - **`Db::getValue()` appends `LIMIT 1` internally** — never write `LIMIT 1` in the SQL string passed to it; causes a MariaDB syntax error.
 
 ### Services split & components architecture
@@ -263,7 +263,7 @@ Full pattern for building CRUD list pages with the PS Grid system:
 
 ## Verification
 
-- Module installs without PHP errors: `php bin/console pr:mo install mymodule`
+- Module installs without PHP errors: `php bin/console prestashop:module install mymodule`
 - Configuration saves correctly with proper validation
 - Front office features display and function properly
 - Translations work in all configured languages
@@ -283,7 +283,7 @@ Expected: `🎉 All commands completed successfully! Executed: 6/6`
 ### Step 2 — Install test (run from the PS root)
 
 ```bash
-php bin/console pr:mo install mymodule
+php bin/console prestashop:module install mymodule
 ```
 
 Expected: `L'action Install sur le module … a réussi.`

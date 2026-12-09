@@ -7,7 +7,7 @@
 | `Attempted to load class … Did you forget a use statement?` | Missing `require_once __DIR__ . '/vendor/autoload.php';` | Add it right after the `_PS_VERSION_` guard |
 | `Call to undefined method` | Wrong namespace / missing `use` | Check namespace in `composer.json` and class files |
 | DB error during install | Bad SQL in `Installer` or `ConfigurationInstaller` | Review `install()` SQL, ensure tables don't already exist |
-| Hook not triggered | Hook not registered in `Installer` | Add to `$hooks` array, run `pr:mo install` again |
+| Hook not triggered | Hook not registered in `Installer` | Add to `$hooks` array, run `prestashop:module install` again |
 
 ## Configuration page problems
 

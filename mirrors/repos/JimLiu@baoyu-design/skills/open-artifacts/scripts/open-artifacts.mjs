@@ -62,13 +62,17 @@ if (bin === vendoredBin) {
   folder('OPEN_ARTIFACTS_HARNESS_PROFILES', join(vendor, 'harnesses'));
 }
 
-// The plugin this skill came in (`<plugin>/skills/open-artifacts`): an agent app may start the plugin's MCP server and
-// hooks in that folder, which is never where the person works.
-const pluginDir = resolve(skillDir, '..', '..');
-const PLUGIN_FILES = ['plugin.json', '.claude-plugin', '.cursor-plugin', '.mcp.json', 'mcp.json', 'mcp_config.json'];
-if (!env.OPEN_ARTIFACTS_PLUGIN_DIR && basename(dirname(skillDir)) === 'skills' && PLUGIN_FILES.some((name) => existsSync(join(pluginDir, name)))) {
-  env.OPEN_ARTIFACTS_PLUGIN_DIR = pluginDir;
-}
+// The plugin this skill came in: `<plugin>/skills/open-artifacts`, or the plugin itself when the skill is at its root
+// (WorkBuddy's: the skill folder holds the plugin's files). An agent app may start the plugin's MCP server and hooks in
+// that folder, which is never where the person works. A skill folder on its own holds none of these files.
+const PLUGIN_FILES = ['plugin.json', '.claude-plugin', '.codebuddy-plugin', '.cursor-plugin', '.mcp.json', 'mcp.json', 'mcp_config.json'];
+const isPlugin = (dir) => PLUGIN_FILES.some((name) => existsSync(join(dir, name)));
+const pluginDir = isPlugin(skillDir)
+  ? skillDir
+  : basename(dirname(skillDir)) === 'skills' && isPlugin(resolve(skillDir, '..', '..'))
+    ? resolve(skillDir, '..', '..')
+    : null;
+if (!env.OPEN_ARTIFACTS_PLUGIN_DIR && pluginDir) env.OPEN_ARTIFACTS_PLUGIN_DIR = pluginDir;
 
 // ---------------------------------------------------------------- who is calling
 

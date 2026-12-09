@@ -171,7 +171,11 @@ page:
   the writes;
 - that the person edits the same content on the page, so the agent reads it again before changing it.
 
-Keep it short. Do not repeat what the Open Artifacts skill already says about calling the tools.
+Keep it short: an agent is given all of it with every artifact of the type it makes. Do not repeat what the Open
+Artifacts skill already says about calling the tools. What only some artifacts need (a rarely used field, a long
+table of options) goes in `reference/<topic>.md` beside it, with a line in `SKILL.md` saying when to read it; an
+agent reads one with its file tools, or with `Artifact {"action": "read", "type_url": "open-artifacts://type/<id>",
+"path": "reference/<topic>.md"}`.
 
 ### Design the type's page
 

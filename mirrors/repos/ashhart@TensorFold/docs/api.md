@@ -45,8 +45,8 @@ different scopes, or scopes a key the flags or environment already give, is refu
 
 | Scope | Routes |
 | --- | --- |
-| `inference` | POST `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages`, `/v1/messages/count_tokens`, `/v1/tokenize`, `/v1/detokenize`, `/v1/apply-template`, `/v1/audio/speech`, `/v1/images/generations`, `/v1/embeddings`, `/v1/decisions`, `/v1/systemone`, `/score`, `/v1/score`, `/v2/rerank`, `/v1/rerank` (also by PUT), `/v1/ocr`, `/ocr`, and the same paths without `/v1` where the server has them; GET `/v1/models`, `/models`, `/v1/models/{id}`, `/models/{id}`, `/v1/voices`; a WebSocket upgrade on GET `/v1/responses` or `/responses` |
-| `read` | GET `/metrics`, `/v1/metrics`, `/v1/load`, `/memory`, `/v1/memory`, `/stats`, `/dashboard`, `/v1/benchmark/manifest`, `/v1/execution/witness`, `/v1/models`, `/models`, `/v1/models/{id}`, `/models/{id}`, `/v1/voices` |
+| `inference` | POST `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/responses/input_tokens`, `/v1/messages`, `/v1/messages/count_tokens`, `/v1/tokenize`, `/v1/detokenize`, `/v1/apply-template`, `/v1/audio/speech`, `/v1/images/generations`, `/v1/images/jobs`, `/v1/images/jobs/{id}/cancel`, `/v1/embeddings`, `/v1/decisions`, `/v1/systemone`, `/score`, `/v1/score`, `/v2/rerank`, `/v1/rerank` (also by PUT), `/v1/ocr`, `/ocr`, and the same paths without `/v1` where the server has them; GET `/v1/models`, `/models`, `/v1/models/{id}`, `/models/{id}`, `/v1/voices`, `/v1/images/jobs/{id}`, `/v1/images/jobs/{id}/output`; a WebSocket upgrade on GET `/v1/responses` or `/responses` |
+| `read` | GET `/metrics`, `/v1/metrics`, `/v1/load`, `/memory`, `/v1/memory`, `/stats`, `/dashboard`, `/v1/benchmark/manifest`, `/v1/execution/witness`, `/v1/models`, `/models`, `/v1/models/{id}`, `/models/{id}`, `/v1/voices`, `/v1/images/jobs/{id}`, `/v1/images/jobs/{id}/output` |
 
 A scoped key reaches nothing else: not the stored Responses (GET or DELETE `/v1/responses/ID`), Recall, Sliding Weights,
 `/v1/imprint`, adding or deleting voices (`--manage-voices`), `/v1/prompt_cache/flush`, another method, or a suffix
@@ -55,8 +55,9 @@ is matched exactly after the query and trailing slashes are cut. A refused route
 `insufficient_scope` (Messages routes: an Anthropic `permission_error`) and closes the connection before the body is read
 or a parked model reloads. The public routes stay public.
 
-The stored Responses belong to the server, not to a key, so a scoped key's `POST /v1/responses` must send `"store": false`
-and no `previous_response_id`, with the whole conversation in `input`; anything else answers 403 naming the field. Over
+The stored Responses belong to the server, not to a key, so a scoped key's `POST /v1/responses` and its
+`/v1/responses/input_tokens` count must send `"store": false` and no `previous_response_id`, with the whole
+conversation in `input`; anything else answers 403 naming the field. Over
 a Responses socket, a `previous_response_id` that the socket's own cache holds is allowed. A request keeps the scopes
 it was accepted with if the file changes while it runs. Scopes are authorization only: every key shares one model,
 its prompt cache and the metrics.
@@ -133,6 +134,7 @@ routes still require when keys are on. Without the flag no reply carries a CORS 
 | `POST /detokenize`, `POST /v1/detokenize` | vLLM's: the text of `tokens`, special tokens included |
 | `POST /apply-template`, `POST /v1/apply-template` | `{"prompt": TEXT}`: the text a `/tokenize` body's `messages` render to (tools, `reasoning_effort`, `chat_template_kwargs`, `add_generation_prompt`, media expanded), special tokens included; no engine work |
 | `POST /v1/responses` | OpenAI's Responses API, run as the equivalent chat completion; streamed or non-streamed |
+| `POST /v1/responses/input_tokens` | The prompt tokens the same `/v1/responses` body would prefill; nothing is generated ([counts](#input-token-counts)) |
 | `GET /v1/responses` (WebSocket upgrade) | OpenAI's Responses [WebSocket mode](#websocket-mode): `response.create` events over one socket |
 | `GET /v1/responses/{id}`, `DELETE /v1/responses/{id}` | A stored response, or remove it |
 | `POST /v1/responses/{id}/cancel` | Cancel a [background response](#background-responses) that is queued or running |
@@ -157,6 +159,29 @@ usage chunk when `stream_options.include_usage` is set (otherwise the last finis
 eight prompts run at once, and one at a time under `--max-inflight` or `--max-inflight-per-key`, where the request
 holds one place. A one-string list, a list of token IDs, a list of token-ID lists and a mixed list keep their
 one-prompt meaning (lists inside are decoded and joined with a newline).
+
+### Workspace completion prefixes
+
+`tensorfold serve MODEL --workspace DIR --workspace-state DIR` enables source-bound raw completions. Both flags are
+required together. The workspace root must exist; the state directory is created mode 0700 when absent, and an existing
+state directory accessible to group or other users is refused. Startup binds the namespace to the full checkpoint and
+tokenizer bytes, the template source and stable cache geometry. The workspace root is the outermost file boundary;
+inference keys share it and the manifest, with no per-key file ACL.
+
+`POST /v1/completions` with `"workspace": {"op":"cold","sources":["src/main.zig","README.md"]}` creates a manifest;
+`op: "edit"` captures another revision, and `op: "warm"` uses the persisted IDs without tokenizing sources again. Cold
+and edit need one string `prompt` and 1–4096 unique relative source paths; warm takes neither `prompt` nor `sources`.
+The base prompt is encoded first, then each source independently with no added special tokens, in lexical path order
+with no invented labels or separators. Paths must stay beneath the root without traversal or symlinks; sources must be
+regular UTF-8 files. Reads bind token IDs to byte length and SHA-256, check file stability, and reverify before atomic
+publication. Workspace is not offered on chat, Responses, prompt lists or token-ID prompts.
+Workspace requests are refused when `--compact-at` is enabled; they never publish a partially compacted manifest.
+
+Base/file token boundaries become shared-prefix marks for the ordinary lane prompt cache. `tensorfold.workspace` in a
+finished reply carries `provenance`, `manifest_reused_tokens` and `changed_files`. `manifest_reused_tokens` is manifest
+bookkeeping only: `usage.prompt_tokens_details.cached_tokens` comes solely from the engine's resumed prompt event. A
+warm request after restart submits the same full IDs but reports zero cached tokens when the new engine has no kept or
+disk-backed state. Without prompt-cache support, workspace requests still compute the exact full prompt.
 
 `/tokenize` takes vLLM's fields: a `prompt` string (`add_special_tokens`, default true), or `messages` with the
 chat fields that shape the prompt (`tools`, `reasoning_effort`, `chat_template_kwargs`) and `add_generation_prompt`
@@ -705,6 +730,9 @@ generates nothing: `text` is the prompt alone, `finish_reason` is `length` and `
 `prompt_logprobs`; asked together, each lists its own number of alternatives. A non-boolean `echo`, a streamed
 request, a body with `messages` and other engines return HTTP 400 naming `echo`; chat routes ignore the field.
 
+Every native server reads MCDMA's `kv_transfer_params.mcdma_handoff` (`id`, 32 hex digits, and `export_from`, 0)
+on `/v1/completions` and `/v1/chat/completions`. A handoff refuses an explicit effective reply limit above 1 (`max_tokens` takes precedence over `max_completion_tokens`); an omitted limit uses the one-token export default. A server started with `--mcdma-produce` exports that prompt's state;
+any other server, a malformed object, or a nonzero `export_from` gets HTTP 400 naming the field.
 `ignore_eos: true` keeps user-supplied `stop` strings active, including when a stop string spans streamed chunks.
 Both backends reject a non-boolean `ignore_eos` or a malformed `stop` with HTTP 400 before a stream opens.
 Both backends reject malformed `temperature`, `top_p`, `top_k` and `seed` values with HTTP 400, whether or not
@@ -1391,6 +1419,34 @@ The reply is written once every picture has finished. A refusal, a failed genera
 and returns that error with no pictures. A client that disconnects cancels the current picture, and the later
 pictures are never submitted.
 
+## Durable image generation jobs
+
+`tensorfold serve MODEL --media-jobs-dir DIR` enables durable, asynchronous image generation on an image model. The
+directory holds checksummed JSON job receipts and committed PNG outputs; queued work survives a restart. A recovered
+running job is marked failed because its partial engine state is not replayed as complete, while queued work runs
+again. Startup refuses a non-image model, and the routes stay closed without the flag.
+
+| Operation | Meaning |
+| --- | --- |
+| `POST /v1/images/jobs` | Accept the same `model`, `prompt`, `n`, `seed`, `negative_prompt`, `size`, `steps`, `guidance` and `response_format` fields as image generation; return HTTP 202 with `id`, `status: "queued"` and `created` |
+| `GET /v1/images/jobs/{id}` | Return `id`, `status` (`queued`, `running`, `cancel_requested`, `succeeded`, `failed` or `cancelled`), `created`, and once known `finished`, `model`, `seed`, `n`, `outputs` and `error` |
+| `POST /v1/images/jobs/{id}/cancel` | Request cancellation; wait for terminal state before reading `outputs` or `error` |
+| `GET /v1/images/jobs/{id}/content/{index}` | Read one zero-based, immutable PNG output with content type `image/png` and its `Content-SHA256` digest |
+| `DELETE /v1/images/jobs/{id}` | Delete a terminal job and all its outputs; an active job must be cancelled first |
+
+Job input cannot use `stream` or `preview_interval`: final bytes are the same exact image call as synchronous
+generation, with no preview side channel. A successful result's `outputs` entries carry `index`, `seed` and
+`sha256`. Content indices are bounded by the accepted request, not the number of pictures completed before failure.
+
+Without scoped API keys, callers share the server's ordinary local trust boundary. With scoped keys, each key digest
+owns a separate job namespace: another key cannot inspect, cancel, read or delete its jobs. `inference` submits,
+cancels and inspects jobs; `read` inspects jobs and reads outputs; deletion requires `admin`.
+
+The default limits are 64 stored jobs, 16 per submitting key, 4 concurrent workers, 16 MiB a request (256 MiB total),
+128 PNG results and 1 GiB of outputs. Excess is refused or the oldest terminal jobs are reclaimed under output
+pressure; active work is never evicted. The store is an explicit serving artifact, not model training or prompt
+history.
+
 ## Image generation streams
 
 With `stream: true`, on an engine that reports its denoising steps, the route answers `text/event-stream`. After
@@ -1419,10 +1475,13 @@ and no later picture is submitted.
 `POST /v1/audio/speech` answers in `response_format` `wav` (the default: 16-bit mono at the model's rate), `pcm` (the
 same samples, little-endian, no header), `wav24` (24-bit), `wav32f` (IEEE float WAV carrying the model's samples bit for
 bit at its own rate, unclipped) or `flac` (16-bit FLAC that decodes to the `wav` reply's samples). `mp3`, `opus` and
-`aac` are refused by name. `sample_rate` resamples the take to 8000, 11025, 16000, 22050, 24000, 32000, 44100, 48000,
-88200, 96000, 176400 or 192000 Hz with the band-limited resampler the reference voices use. `channels: 2` writes each
-sample on both channels. Without these fields, or with them at the model's rate and 1, `wav` and `pcm` replies are the
-same bytes as before. A stream (`stream: true`) stays 16-bit mono PCM at the model's rate and refuses other values.
+`aac` are lossy and only sent when a request names them, through LAME, libopus or FDK AAC loaded on first use; where the
+library is missing they are refused with the line to act on ([speech-formats.md](speech-formats.md)). `sample_rate`
+resamples the take to 8000, 11025, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000, 176400 or 192000 Hz with the
+band-limited resampler the reference voices use. `channels: 2` writes each sample on both channels; `mp3`, `opus` and
+`aac` take neither and stay mono at the model's rate. A `pcm` reply names its rate in `X-Audio-Sample-Rate`. Without
+these fields, or with them at the model's rate and 1, `wav` and `pcm` replies are the same bytes as before. A stream
+(`stream: true`) stays 16-bit mono PCM at the model's rate and refuses other values.
 
 ## Embeddings
 
@@ -1500,10 +1559,21 @@ add `gpu_seconds` to the block: the GPU-busy time of the target model's forward 
 pass included. A round shared with other streams counts whole in each of their replies, and the drafter's passes
 are not included. Without `TF_Q27_PROFILE` the field is absent and replies are unchanged.
 
-Beside the block, native replies carry top-level `exact_mode`, always `"exact"`, and `stop_sequence`, the matched
-stop string, when a stop string ended the reply. A server started with `--cortheon` adds a top-level `cortheon`
-object summarizing the turn for requests Cortheon runs ([Cortheon](cortheon.md)). These ride on the whole reply and
-the streamed finish event alike.
+Beside the block, native replies carry top-level `exact_mode` and `stop_sequence`, the matched stop string, when a
+stop string ended the reply. `exact_mode` is `"exact"`, or `"remote_prefix"` when a server started with
+`--prefill-from` built any of the reply's prompt prefix on another host using the same backend. Serving refuses CUDA-to-Metal and Metal-to-CUDA prefixes,
+and manifests without a producer backend, before importing state. Same-backend handoffs remain available. Combining `--handover` with `--prefill-from` is refused at startup; scoped handovers and remote prefill are not supported together yet. Its block then adds `remote_prefix`, the restored prefix's length, `pulled_prefix` when it came over the link
+for this reply, and `kept_remote_cache_tokens` when it was a kept copy. A server started with `--cortheon` adds a
+top-level `cortheon` object summarizing the turn for requests Cortheon runs ([Cortheon](cortheon.md)). These ride on
+the whole reply and the streamed finish event alike.
+
+In a 3 December 2026 file-handoff check with Qwen3.8-27B-MLX-4bit (revision `70ae7fac`, 4608 prompt tokens,
+exported at token 4096), the Metal-to-Metal control gave bit-equal logits over 32 teacher-forced steps and the same
+128 free-running tokens. With the same model files on both machines, a GB10 CUDA producer and M5 Max Metal
+consumer were not exact: KL max 0.340, mean 0.0127 nats, with the free run diverging at step 65 (zero-based) of 128.
+The producer used `1cee28bcb` plus the exporter compile fix and `TF_QWEN35_CHUNK_SOLO=8192`; the control state
+was exported on `d1592a443` and imported on `1cee28bcb`. This covers one prompt, one export cut and one machine
+pair using file transport, not the RDMA link or a general exactness guarantee.
 
 The native server's finish log names the client reply ID. Completed requests report `prompt`, `cached`,
 `thinking`, `effort`, `tokens`, `sha`, `finish`, `rounds`, and draft acceptance; a refused request reports
@@ -1525,7 +1595,8 @@ prefixes, and compare each MLX concurrent request with its solo run.
 
 Native sampled requests use the request seed, then an injected configured default, then a fresh 63-bit OS key. No stock
 serve flag or generation config supplies a default seed. The done line appends `seed=<n>` after
-its request timing and tok/s fields, for given and drawn keys. Send that seed again to reproduce a draw. Greedy requests draw
+its request timing and tok/s fields, for given and drawn keys. For multiple choices, choice zero keeps the resolved seed
+and each additional choice derives its seed from the same key and its index. Send that seed again to reproduce a draw. Greedy requests draw
 no key. Native `serve --prompt-seed` keeps historical prompt keying, including `TENSORFOLD_SEED_SALT`; CLI runs and
 speech keep their existing prompt keying. Always give comparison requests the same explicit seed, including release
 cells, drafted/plain, cached/fresh and concurrent/solo checks. See [request seeds](request-seeds.md).
@@ -1608,7 +1679,8 @@ already running). The rest are internal reasons, never a client code: `kv_pool`,
 `prefill_concurrent` (a family round planner waits for KV pool pages, for the memory floor, or passes a long prompt
 over while others prefill; DeepSeek-V4.1 names them), `prefix_cut` (it waits for a cut another prompt is filling),
 `state_read` (it waits for its disk state's read ahead), `ledger_bytes` (its caches' bytes do not fit the KV ledger
-now) and `pool_room` (the family's pool has no room for it now). A request behind one that waits for the pool, the
+now), `pool_room` (the family's pool has no room for it now) and `remote_fill` (it waits for another machine's fill
+of its prefix). A request behind one that waits for the pool, the
 ledger or the planner holds that request's reason. `memory_floor` is never counted under `memory_pressure`. The
 reasons are as of the engine's last admission attempt: a request queued behind one just admitted keeps its earlier
 reason until the engine next tries to admit it.
@@ -2144,11 +2216,56 @@ the shared lane host refuses the flag by name. Open SSE streams keep their keepa
 `: keepalive` comments on OpenAI streams and `ping` events on Messages, after `TF_SSE_KEEPALIVE_S` silent seconds
 (15 by default).
 
+## Router
+
+[`tensorfold serve --router`](router.md) forwards each model request to the child its `model` field names and
+relays the child's reply unchanged, head and body, as it arrives. It answers these routes itself:
+
+- `GET /health` (and `GET /`), without a key. With keys configured the body is only `{"status": "ok"}`. Without keys
+  it has `status` (`"ok"`), `router` (`true`), `models` (how many it serves), `max_loaded`, `loaded` (an object for
+  each child that is `loading`, `ready` or `stopping`: its `id`, `state` and `requests_in_progress`) and `version`. While the
+  router stops it answers 503 `{"status": "draining", "requests_in_progress": N}` with `Retry-After`, as a server does.
+- `GET /v1/models` (and `/models`) lists every id and alias, loaded or not, each with a boolean `loaded` last. A ready
+  child's entries are its own `/v1/models` entries, with every field a server gives them; the others have `id`,
+  `object`, `created` and `owned_by` only, since the rest is known once the model loads.
+- `GET /api/tags` lists every id and alias, and `GET /api/ps` the ready children, each as `{"name": ID, "model": ID}`,
+  as a server lists its own names. `GET /api/version` gives the router's release.
+
+Its own refusals come in the route's error shape (OpenAI's error object, Anthropic's typed error, or Ollama's
+`{"error": "..."}`), with these codes:
+
+| Status | Code | When |
+| --- | --- | --- |
+| 400 | `model_required` | The body names no `model` |
+| 404 | `model_not_found` | No id or alias is that name |
+| 404 | `unsupported_route` | A route the router does not serve in this version, named in the message |
+| 502 | `model_server_failed` | The child exited, or closed the connection, before its reply |
+| 503 | `models_busy` | Every loaded child is busy and `--max-loaded` leaves no room, after 5 minutes; `Retry-After: 10` |
+| 503 | `model_too_large` | The model's memory floor is larger than the machine's memory |
+| 503 | `model_load_failed` | Its child exited while loading; the message has the child's last log line |
+| 503 | `model_load_timeout` | Its child was not ready in time |
+| 503 | `server_restarting` | The router is stopping; `Retry-After: 30` |
+
+A child's own replies, errors included, pass through as the child sent them.
+
+## Request IDs
+
+Every native reply carries an `X-Request-Id` header, a streamed reply in its SSE head. A request with one
+`X-Request-Id` header of 1 to 128 printable ASCII characters and no space gets that value back, and each
+`[tensorfold]` line the server writes while it handles the request, its access line included, ends with
+`request_id=` and the value. Any other value, an empty one, or the header sent twice is ignored, never refused, and
+the reply carries the server's own id: the one [`POST /v1/requests/{id}/cancel`](#cancel-a-request) takes. That is
+the `chatcmpl-`, `cmpl-` or `resp_` id a chat completion, completion or Responses body has; a `/v1/messages`
+request runs as a chat completion and carries that completion's `chatcmpl-` id, not its reply's `msg_` id. Any
+other request gets a new `req_` id of 32 hex digits. Response bodies are unchanged.
+
 ## Cancel a request
 
 `POST /v1/requests/{id}/cancel` (or `/requests/{id}/cancel`) cancels a running or queued request by the id its
-reply carries: a chat completion's `chatcmpl-`, a completion's `cmpl-`, or a Responses `resp_` id. The engine takes
-the same cancel a client disconnect sends, and every other stream's tokens are unchanged. The reply ends well formed
+reply carries: a chat completion's `chatcmpl-`, a completion's `cmpl-`, or a Responses `resp_` id. Unless the
+client sent its own, the reply's `X-Request-Id` header has the id before a stream's first event
+([Request IDs](#request-ids)). The engine takes the same cancel a client disconnect sends, and every other
+stream's tokens are unchanged. The reply ends well formed
 with the tokens it had (none when it was queued): `finish_reason: "cancelled"`, or a Responses `status: "cancelled"`
 in its `response.incomplete` event. A Cortheon turn runs no further rounds. The answer is 200
 `{"id": ..., "object": "request.cancel", "cancelled": true}`, or 404 with the code `request_not_found` when no
@@ -2193,21 +2310,43 @@ carries none of the proxy headers listed there; anyone else gets 403 `loopback_o
 
 ## The Responses API
 
+`tensorfold serve MODEL --responses-strict` enables the stricter Responses policy. It is off by default and applies to
+HTTP and WebSocket turns. With it off, flat `allowed_tools` keeps declared tool order, ignores unknown or nameless
+references, and treats a missing or falsy list as empty. Flat `defer_loading` is ignored, including non-boolean values;
+truthy non-string function-call arguments keep their historical pass-through behavior. Existing function calls keep
+`fc_` item IDs and `arguments` fields. Starting another streamed call immediately completes the preceding call, and
+failed foreground streams are not saved by `store`.
+
+With `--responses-strict`, allowed references set prompt order, deferred tools stay hidden until selected, invalid
+references/lists, non-boolean defer values and non-string function arguments are refused. Streamed calls complete at
+turn finish, failed foreground streams can be stored, and reasoning before a non-assistant item or at history end is
+preserved as an assistant reasoning message. Keep the same flag when replaying a history for exact prompt comparisons.
+Custom tools are selected per request with `type: "custom"`; their `ctc_` items, `input` fields and dedicated events
+are available in either mode. Opaque compaction input and background event replay also work in either mode. Namespace
+tool validation keeps its existing rules. Workspace identity v3 additionally hashes tokenizer configuration; it applies
+only with the opt-in workspace flags and rejects old identity-bound state. It needs no additional Responses flag.
+
 `POST /v1/responses` takes OpenAI's Responses request and runs it as the equivalent chat completion, through the
 same handler and engine path. A response has that chat completion's prompt and tokens (the `tensorfold` block's
 `token_sha` matches), drafts, and equals its `"draft": false` run and its solo run.
 
 - `input` is a string or a list of items: messages (`input_text`, `output_text`, `text` and `refusal` parts, whose
   text or refusal text becomes input text; `input_image` on a server started with `--vision` for a model that reads
-  images; `input_file` with inline PDFs on a server started with `--vision --vision-pdf`), `function_call`,
-  `function_call_output` (its `output` text, or `input_text`, `input_image` and `input_file` parts under the same
+  images; `input_file` with inline PDFs on a server started with `--vision --vision-pdf`), `function_call` and
+  `custom_tool_call` (`call_id`, `name`, and JSON `arguments` or exact string `input`), `function_call_output` and
+  `custom_tool_call_output` (their `output` text, or `input_text`, `input_image` and `input_file` parts under the same
   image and PDF rules), and `reasoning` items with their `content` text, which the template gets back as the next
-  assistant message's `reasoning_content`. `instructions` becomes the system message and is not carried to a later
-  turn.
-- `tools` takes function tools; `tool_choice` takes `none`, `auto`, `required`, a function or `allowed_tools`;
-  `parallel_tool_calls` works as in chat. `namespace` groups are accepted too, one level deep: their function children
-  reach the engine flattened as `<namespace>__<tool>`, and their `function_call` items carry the child's `name` plus
-  the group as `namespace`. A child's own name cannot start with its group's `<namespace>__` prefix.
+  assistant message's `reasoning_content`. Foreign opaque `compaction` items are dropped without dropping the supplied
+  remaining history. `instructions` becomes the system message and is not carried to a later turn.
+- `tools` takes function and client-executed custom tools; `tool_choice` takes `none`, `auto`, `required`, a named
+  function/custom tool or `allowed_tools`, with distinct function/custom namespaces. `parallel_tool_calls` works as
+  in chat. With `--responses-strict`, `defer_loading: true` keeps a tool out of the prompt until a named or allowed reference selects it; an
+  unknown reference gets HTTP 400. Custom `format` accepts `text` or a Lark `grammar` definition and validates its
+  shape; it is model-visible metadata, not the token-grammar enforcement described above.
+  `namespace` groups are accepted too, one level deep: their function children reach the engine flattened as
+  `<namespace>__<tool>`, and their `function_call` items carry the child's `name` plus the group as `namespace`. A
+  child's own name cannot start with its group's `<namespace>__` prefix. A request with a namespace group takes function
+  tools only and refuses `defer_loading`.
 - `max_output_tokens` counts reasoning tokens too. `temperature`, `top_p`, `top_k`, `min_p` and `seed` sample as in
   chat.
 - `reasoning.effort` follows the chat effort rule: unset is the template's default and `none` turns thinking off.
@@ -2219,17 +2358,19 @@ same handler and engine path. A response has that chat completion's prompt and t
   `grammar_budget` pass through.
 
 `output` holds a `reasoning` item (its text as `reasoning_text` content, with an empty `summary`), a `message` with
-`output_text`, and `function_call` items (`call_id`, `name` and JSON `arguments`). A reply cut by the token limit has
-`status: "incomplete"` and `incomplete_details.reason: "max_output_tokens"`. `usage` has `input_tokens` (with
-`input_tokens_details.cached_tokens`), `output_tokens` (with `output_tokens_details.reasoning_tokens`) and
-`total_tokens`.
+`output_text`, and `function_call` or `custom_tool_call` items (`call_id`, `name`, and JSON `arguments` or exact custom
+`input`). A reply cut by the token limit has `status: "incomplete"` and
+`incomplete_details.reason: "max_output_tokens"`. `usage` has `input_tokens` (with `input_tokens_details.cached_tokens`),
+`output_tokens` (with `output_tokens_details.reasoning_tokens`) and `total_tokens`.
 
-A stream sends typed events, each with a `sequence_number`: `response.created` and `response.in_progress`; for each
-output item `response.output_item.added`, `response.content_part.added`, its deltas
-(`response.reasoning_text.delta`, `response.output_text.delta` or `response.function_call_arguments.delta`), their
-`.done` events, `response.content_part.done` and `response.output_item.done`; and last `response.completed`,
-`response.incomplete` or `response.failed`. A `return_progress` request also gets `tensorfold.progress` events
-before the first output item ([Prompt progress](#prompt-progress)).
+A stream sends typed events, each with a `sequence_number`: `response.created` and `response.in_progress`; a background
+response waiting on prefill emits `response.prefill` before any output or terminal event; for each output item
+`response.output_item.added`, `response.content_part.added` where the item has content parts, its deltas
+(`response.reasoning_text.delta`, `response.output_text.delta`, `response.function_call_arguments.delta` or
+`response.custom_tool_call_input.delta`), their `.done` events, applicable `response.content_part.done` and
+`response.output_item.done`; and exactly one terminal `response.completed`, `response.incomplete` or `response.failed`.
+A `return_progress` request also gets `tensorfold.progress` events before the first output item
+([Prompt progress](#prompt-progress)).
 
 With `store` true, a finished response is kept in memory (the newest 1,024, up to 256 MiB) before its last event or
 body is sent. `GET /v1/responses/{id}` returns it, `DELETE /v1/responses/{id}` removes it, and
@@ -2269,17 +2410,33 @@ by its caller, under the admin or direct-loopback rules in [Cancel a request](#c
 set it answers 404, including for a stored cancelled response; use the Responses cancel route for its final response.
 `DELETE /v1/responses/{id}` on a running one stops it, and nothing of it is kept.
 
-`background: true` needs `store: true` (the default) and refuses `stream: true`: there is no event stream to start
-or resume (a GET of a background response with `stream=true`, as `starting_after` resumes one, answers 400), so poll
-instead. It is an HTTP request only; a Responses socket refuses it, and a true value that is not a boolean, such as
-`1`, is refused. At most 64 background responses are queued or running at once on a server, 16 for one API key,
-holding 256 MiB of copied requests in all; past those a create answers 429 `background_limit_exceeded` before any
-work starts. Each keeps its request's place under `--max-inflight` until it is stored, and a stop gives it the drain
-window any request in progress gets.
+`background: true` needs `store: true` (the default) and refuses `stream: true` on its POST. A later
+`GET /v1/responses/{id}?stream=true` replays its typed response events as SSE; `starting_after=N` takes the events after
+that sequence number. A queued response has `response.created` before any output event. Each prefill keepalive adds one
+contiguous `response.prefill` to the journal until output, cancellation, deletion or shutdown ends that phase. Replay is a
+snapshot of the journal, not a connection held open for future events. Each journal is capped at 1 MiB, and completed journals share a
+64-response / 64 MiB archive. A truncated journal or an evicted archive answers 410 rather than claiming a complete
+replay; a malformed, repeated or future cursor answers 400. The background POST remains HTTP-only: a Responses socket
+refuses it, and a true value that is not a boolean, such as `1`, is refused. At most 64 background responses are queued
+or running at once on a server, 16 for one API key, holding 256 MiB of copied requests in all; past those a create
+answers 429 `background_limit_exceeded` before any work starts. Each keeps its request's place under `--max-inflight`
+until it is stored, and a stop gives it the drain window any request in progress gets.
 
 Stored responses are the server's, so with API keys only a full or `[admin]` key may create, poll or cancel one; a
 scoped key gets 403 (see [Key scopes](#key-scopes)). A server without keys takes the response's id, 128 random bits,
 as the right to read, cancel or delete it, as it does for `GET` and `DELETE`.
+
+### Input token counts
+
+`POST /v1/responses/input_tokens` (or `/responses/input_tokens`) is OpenAI's input-token count on the native server.
+It takes the body `POST /v1/responses` takes, translates and renders it the same way, generates nothing, and answers
+`{"object": "response.input_tokens", "input_tokens": N}`: N is the prompt that request would prefill, with its
+`instructions`, tools, items, a `previous_response_id`'s stored conversation and image parts. `stream` changes
+nothing, and the body is not written to `TENSORFOLD_REQUEST_LOG`. A body `/v1/responses` refuses gets the same error
+and status, as a JSON reply even when the body asks for a stream, and API keys and [key scopes](#key-scopes) apply as
+they do there. A request whose prompt the run itself rewrites answers 400 naming the flag: one `--compact-at` would
+compact first, whose prompt holds a note the model has not written yet, and one [Cortheon](cortheon.md) would run as
+its turn under `--cortheon`, whose prompt adds Cortheon's program, tools and research.
 
 ### WebSocket mode
 
@@ -2429,16 +2586,18 @@ model's context window and then dropped; `think` becomes `chat_template_kwargs.e
 `images`, `tool_choice` without `tools`, and non-boolean `stream`/`think` are refused with HTTP 400 naming the field.
 The translated request is forced to carry `return_token_ids: true`.
 
-The reply is newline-delimited JSON (`application/x-ndjson`), not SSE: each chunk is one object. `/api/chat` puts
-text in `message: {"role":"assistant","content":...}`; `/api/generate` puts the same text in `response`. Every line
-carries `model` and an RFC 3339 `created_at`. With `stream: false` there is a single line with `done: true` holding
-the whole answer, `done_reason`, `prompt_eval_count`, `eval_count`, `prompt_eval_duration`, `eval_duration` and
-`token_ids`. With `stream: true` there are `done: false` delta lines followed by one final `done: true` line whose
-content is empty; a stream that fails after it opened ends in an `{"error":"..."}` line instead. Errors before the
-200 head go out in OpenAI's `{"error":{...}}` envelope. Compared with `POST /v1/chat/completions`, the model output
-is flattened from `choices[0].message.content` into `message.content` (or `response`), `created_at` replaces
-`created`, token IDs move from `tensorfold.token_ids` to a top-level `token_ids`, and the framing changes from
-SSE/JSON to NDJSON. Both routes occupy the chat-completions admission group and text kind.
+The reply uses newline-delimited JSON (`application/x-ndjson`). Each line carries `model` and an RFC 3339
+`created_at`. On `/api/chat`, the assistant's text goes in `message.content`, reasoning goes in `message.thinking`,
+and tool calls go in `message.tool_calls`. Each call carries its function name, index and a JSON object of arguments.
+On `/api/generate`, text and reasoning go in the top-level `response` and `thinking` fields.
+
+With `stream: false`, the single `done: true` line contains the whole answer. With `stream: true`, text and thinking
+arrive in `done: false` lines. Tool arguments arriving in fragments are assembled by call index and emitted together
+before the final `done: true` line. Calls with malformed or truncated arguments are omitted. The final line carries
+`done_reason` and any available `prompt_eval_count`, `eval_count`, `prompt_eval_duration`, `eval_duration` and
+`token_ids`. Its content is empty on a stream. A stream that fails after it opens ends in an `{"error":"..."}` line.
+Errors before the HTTP 200 head use OpenAI's `{"error":{...}}` envelope. Both routes occupy the chat-completions
+admission group and text kind.
 
 ```bash
 curl http://127.0.0.1:8080/api/chat -d '{"model":"local-model","messages":[{"role":"user","content":"H"}],"stream":false,"options":{"temperature":0,"num_predict":8,"seed":1234}}'

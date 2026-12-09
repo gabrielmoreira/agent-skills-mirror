@@ -1245,7 +1245,7 @@ shared one). It knows none of the app's types: the app calls the
 `Analytics` facade (`start` once in `AppGraph`, then `record`, `errorShown`,
 `failureShown`) with the typed events, and maps its own reasons to the
 catalog's sets in `app/…/analytics/` (`AnalyticsReasons`, `ChatAddress`,
-`AnalyticsAccounts`, `OnboardingWalks`, `ScreenViews`,
+`AnalyticsAccounts`, `OnboardingWalks`, `OnboardingSteps`, `ScreenViews`,
 `accountsOptedOut`). Deleting the module, that folder and the call sites
 removes analytics; `docs/product-analytics.md` lists every line.
 
@@ -1307,7 +1307,11 @@ navigation, picker change, stop, approval or todo is sent but the catalog's
 (`ScreenViewsEffect`, a back stack entry once; the invites sheet once as
 it shows, the account menu each time it opens), never on a re-render, a
 rotation or a return, and the same screen again within 5 s is dropped
-(`ScreenRepeats`; never the account menu); model and effort ride on
+(`ScreenRepeats`; never the account menu); and `onboarding_step_viewed`
+for the getting-in steps, once per arrival (`OnboardingStepShown` on each
+step's page, keyed by its entry and step, and the same listener's top
+page: `OnboardingSteps`; the scanner and link prompt from Start, Add and
+Pair my computer are `pair` as they open); model and effort ride on
 `message_sent`. Each event goes once its step worked (or failed, for the
 `*_failed`/`_error` ones). The "fires" rules are `AnalyticsRules.kt`:
 `error_shown`'s throttle, `chat_failure_shown`'s fresh-and-unseen check,
@@ -1622,18 +1626,25 @@ change its wire behaviour on Android alone.
   `GET /v1/me` and the way, Apple, Google, GitHub or email): the welcome
   marks that way's pill "Last used" and the email step starts with the
   email; the next sign-in replaces both (no Forget: Steve).
-  **The waitlist is per server, with no API of its own** (Kirill): signed
-  in, Happy Cloud shows Your servers at once (`GET /v1/me` only names the
-  email beside it). An account with no server gets, in Create your server
-  (first)'s place (`createFirstServer`, `CloudCreateRoute(first = true)`,
-  `CloudReserve`), the waitlist page (`CloudWaitlistScreen`, a
+  **The waitlist is per server** (Kirill): signed in, Happy Cloud shows
+  Your servers at once. `GET /v1/me` names the email beside it and says
+  whether a server the account creates now starts waitlisted
+  (`server_waitlist`, `CloudAccount.serverWaitlist`, read at sign-in and
+  each time the list opens; missing, false, unread or a read that failed
+  is not). Every Create picks its screen from that before it shows
+  (`CloudCreateRoute(waitlist)`), the same for an account with no server
+  (`createFirstServer`) and the list's +: both wait for the list's own
+  read, at most 3 s (`waitlistWithin`; slower is plain Create), and the
+  list never waits for it:
+  false is plain Create your server, which goes straight in, and never
+  waitlist words; true, in its place (`CloudReserve`), the waitlist page (`CloudWaitlistScreen`, a
   `CloudFrame` `spread`: the ticket right under the bar, the title close
   under it, the rest stacked from the top): the ticket stub,
   Kirill's note in one paragraph (the beta; then reserve and he emails the
   address, in bold, when it is their turn, or holds the handle till then),
   his sign-off 8 under it ("[picture] Kirill, Happy co-founder", nothing
   else), and 20 under that the handle's field with its name check 8 under
-  it. Its bar has no back and no ⋮: one ✕ at the end does what back did
+  it. Its bar has no back and no ⋮: one ✕ at the start does what back did
   (signs out on the way in, closes when opened over home). Reserve and join waitlist is Create: `POST /v1/servers` with
   the handle, then the server sign-in as Create's, but run on the page
   itself (`CloudReserveSignIn`, no new screen): it spins, and when it
@@ -1649,11 +1660,16 @@ change its wire behaviour on Android alone.
   button on a short screen. In the button's very place, Set up Happy on my
   machine (`InstallDesktopRoute`, the start screen's Pair my computer, over
   the page; its back returns here, still signed in). It is asked again
-  every 15 s while shown (`PollWhileShown`, `ServerSignInFlow.recheck`),
-  and at once on coming back; let in, the server opens into onboarding.
+  at once and every 5 s while resumed (`PollWhileShown`, `ServerSignInFlow.recheck`);
+  let in, the server opens into onboarding. Once kept, both the joined page
+  and background checks share the saved server grant so a refresh cannot
+  strand the other on a spent token.
   A name to give, a ban or a failure hands the sign-in to
   `ServerSignInRoute`, where a server kept in `CloudWaitlistReservations`
-  (tried again, or opened from Your servers) draws the same page. The
+  (tried again, or opened from Your servers) draws the same page, and so
+  does any Happy Cloud server that answers waitlisted there: plain
+  Create's, when the flag was stale, turns joined and is kept, never a
+  bare "You're on the waitlist" that drops the sign-in. The
   field is never focused for them. Banned is `CloudAccessScreen`; a failed
   sign-in, `CloudConnectingScreen`.
   A create refused because the account already has a server while the
@@ -1675,8 +1691,19 @@ change its wire behaviour on Android alone.
   `@name` over "Waitlist", never ticked (`AccountMenu.waitlisted`); its row
   opens the page over home with a ✕ (`LocalCloudWaitlist`,
   `CloudWaitlistRoute(closes = true)`). The page asks again at once, every
-  15 s while shown and on coming back (`AgentConnections.recheckAccess`);
-  let in, it closes and the server opens, through its onboarding. With a
+  5 s while resumed (`AgentConnections.recheckAccess`); let in, it closes
+  and the server opens, through its onboarding. Launch and each resume
+  quietly check every kept waitlisted server too, without opening it.
+  Admission leaves an inline notice only while Home is the current screen:
+  “@name Happy Cloud server is ready for you!” / “You're off the waitlist. Tap to finish setting it up.”
+  The three `cloud_waitlist_notice_*` events use Happy Cloud install attribution
+  with no event properties: shown once per visible card on each Home visit,
+  opened on tap, and dismissed only with ×.
+  The flat card matches Home's row fill and pushes the list down. The welcome's
+  liquid-metal cloud plays at twice a row mark's size. Dismissal with its plain
+  × (48 dp target) is remembered on this
+  device; opening onboarding clears it too. The handle was reserved, so
+  a new member continues at Profile, not the handle form. With a
   usable connection already on the phone it offers no setup (no Set up
   Happy on my machine; the message row stays where it is). The page's words are
   `cloud_account_waitlist_*` (a server's own waitlist screen keeps
@@ -1854,7 +1881,7 @@ change its wire behaviour on Android alone.
   `ServerSignInState.Restricted` (`CloudAccessScreen`: "You're on the
   waitlist" over the tickets scene, or "This server is unavailable" over
   the closed lock; Back to servers; Get help in the ⋮), the grant held and
-  nothing kept; a waitlist asks again every 15 s while shown and at once on each
+  nothing kept; a waitlist asks again every 5 s while shown and at once on each
   resume (`PollWhileShown`, `ServerSignInFlow.recheck`) and goes on by
   itself once active. Any other route of a kept server may refuse with
   `403 {"code":"server_waitlisted"|"server_banned"}` (websocket upgrades
@@ -2173,6 +2200,14 @@ What happy-app does with expo-notifications, without Expo:
   from notificationRouting.ts's rules (a `/session/<id>` url, else
   `sessionId`); `DeepLinks.offer` turns it into `DeepLink.Session`, which
   `DeepLinkEffect` hands to `onOpenSession` (the chat's).
+- **Happy Cloud link pushes** carry exactly `kind: "happy.cloud.link.v1"`,
+  `notificationId` and `url` in data, plus the visible title and body.
+  Only `https://happybases.com/servers/<name>` or
+  `happy://cloud/servers/<name>` opens, through `DeepLinks`: a kept server
+  opens (its waitlist checks immediately), otherwise Your servers opens.
+  The existing chat push formats are unchanged. A kept waitlisted server
+  registers if the device allows notifications, even without a profile id;
+  the server authorizes registration using the saved sign-in's bearer.
 - **Background sends** (sync.ts's watchdog notifications,
   `push/BackgroundSendNotifications.kt`): MessageSender's watchdog fails
   rows unsent 30 s into the background; this observer of the store's
@@ -2888,7 +2923,16 @@ prefilled public metadata it doesn't show (ports, methods) sent as it came.
 With `secret.id` it changes that secret: words and values only, its public
 metadata (where values go, their names) read-only, so a blank value is a
 kept `null` and `version` stands for `If-Match`. Same route, `grant: true`;
-a 400 or 403 shows the server's `error`.
+a 400 or 403 shows the server's `error`. Making one, Whose is one Team | Personal switch, always
+shown; an owner the role can't add (`secrets.own`, `secrets.manage`) is
+greyed out with a note saying why. When the version's
+`secret-request.json` says `"change": "owner"` (no file is the ordinary
+terms), a named secret opens owner-only: no field, Save says "Move to
+server" or "Make personal", and the body is `{version, owner}` alone.
+Settings › Secrets (`ui/connection/CloudMetadata`) offers the same move on
+a row where the role lets it (`CloudSecretMoves`), confirms, and `PATCH`es
+`/v0/cluster/secrets/:id` with `owner` and `If-Match`; a refusal shows the
+server's `error`.
 
 Action results are enabled by health's `capabilities.artifactActionResults`.
 The artifact version supplies no results. The card joins the origin agent's

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `makecindy/cindy` — 26 default patterns, 26 followed patterns, 144 file(s) materialized.
+Mirror of `makecindy/cindy` — 26 default patterns, 26 followed patterns, 146 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `makecindy/cindy` — 26 default patterns, 26 followed patterns, 144 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 26 |
-| Files         | 144 |
+| Files         | 146 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -149,85 +149,87 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 63 | ✓ | [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md) |
 | 64 | ✓ | [`apps/mobile/assets/message-menu/README.md`](apps/mobile/assets/message-menu/README.md) |
 | 65 | ✓ | [`apps/mobile/assets/navigation/README.md`](apps/mobile/assets/navigation/README.md) |
-| 66 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 67 | ✓ | [`config/README.md`](config/README.md) |
-| 68 | ✓ | [`dependency-patches/README.md`](dependency-patches/README.md) |
-| 69 | ✓ | [`deploy/linux-desktop/README.md`](deploy/linux-desktop/README.md) |
-| 70 | ✓ | [`deploy/linux-desktop/runtime-activity/README.md`](deploy/linux-desktop/runtime-activity/README.md) |
-| 71 | ✓ | [`deploy/linux-desktop/runtime-base/README.md`](deploy/linux-desktop/runtime-base/README.md) |
-| 72 | ✓ | [`deploy/linux-desktop/runtime-desktop-xfce/plank/README.md`](deploy/linux-desktop/runtime-desktop-xfce/plank/README.md) |
-| 73 | ✓ | [`deploy/linux-desktop/runtime-desktop-xfce/README.md`](deploy/linux-desktop/runtime-desktop-xfce/README.md) |
-| 74 | ✓ | [`deploy/linux-desktop/runtime-fonts/README.md`](deploy/linux-desktop/runtime-fonts/README.md) |
-| 75 | ✓ | [`deploy/linux-desktop/runtime-guidance/README.md`](deploy/linux-desktop/runtime-guidance/README.md) |
-| 76 | ✓ | [`deploy/linux-desktop/runtime-identity/README.md`](deploy/linux-desktop/runtime-identity/README.md) |
-| 77 | ✓ | [`deploy/linux-desktop/runtime-maintenance/README.md`](deploy/linux-desktop/runtime-maintenance/README.md) |
-| 78 | ✓ | [`deploy/linux-desktop/runtime-skills/cloud-instance-dev/SKILL.md`](deploy/linux-desktop/runtime-skills/cloud-instance-dev/SKILL.md) |
-| 79 | ✓ | [`deploy/linux-desktop/runtime-skills/README.md`](deploy/linux-desktop/runtime-skills/README.md) |
-| 80 | ✓ | [`deploy/linux-desktop/runtime-support/README.md`](deploy/linux-desktop/runtime-support/README.md) |
-| 81 | ✓ | [`deploy/linux-desktop/runtime-updates/README.md`](deploy/linux-desktop/runtime-updates/README.md) |
-| 82 | ✓ | [`deploy/linux-desktop/runtime-window-controls/README.md`](deploy/linux-desktop/runtime-window-controls/README.md) |
-| 83 | ✓ | [`docs/dev-rules/acp-plugin-harness.md`](docs/dev-rules/acp-plugin-harness.md) |
-| 84 | ✓ | [`docs/dev-rules/cindy-updater.md`](docs/dev-rules/cindy-updater.md) |
-| 85 | ✓ | [`docs/dev-rules/context-budget-and-capabilities.md`](docs/dev-rules/context-budget-and-capabilities.md) |
-| 86 | ✓ | [`docs/dev-rules/credentials-and-local-storage.md`](docs/dev-rules/credentials-and-local-storage.md) |
-| 87 | ✓ | [`docs/dev-rules/database-and-migrations.md`](docs/dev-rules/database-and-migrations.md) |
-| 88 | ✓ | [`docs/dev-rules/desktop-development.md`](docs/dev-rules/desktop-development.md) |
-| 89 | ✓ | [`docs/dev-rules/development-workflow.md`](docs/dev-rules/development-workflow.md) |
-| 90 | ✓ | [`docs/dev-rules/electron-security-and-process-boundaries.md`](docs/dev-rules/electron-security-and-process-boundaries.md) |
-| 91 | ✓ | [`docs/dev-rules/engineering-conventions.md`](docs/dev-rules/engineering-conventions.md) |
-| 92 | ✓ | [`docs/dev-rules/environment-setup.md`](docs/dev-rules/environment-setup.md) |
-| 93 | ✓ | [`docs/dev-rules/im-turn-flow.md`](docs/dev-rules/im-turn-flow.md) |
-| 94 | ✓ | [`docs/dev-rules/log-upload-and-redaction.md`](docs/dev-rules/log-upload-and-redaction.md) |
-| 95 | ✓ | [`docs/dev-rules/maker-core-and-agent-behavior.md`](docs/dev-rules/maker-core-and-agent-behavior.md) |
-| 96 | ✓ | [`docs/dev-rules/mobile-development.md`](docs/dev-rules/mobile-development.md) |
-| 97 | ✓ | [`docs/dev-rules/orca-collaboration.md`](docs/dev-rules/orca-collaboration.md) |
-| 98 | ✓ | [`docs/dev-rules/pi-harness.md`](docs/dev-rules/pi-harness.md) |
-| 99 | ✓ | [`docs/dev-rules/plugin-security-and-authoring.md`](docs/dev-rules/plugin-security-and-authoring.md) |
-| 100 | ✓ | [`docs/dev-rules/protocol-compatibility.md`](docs/dev-rules/protocol-compatibility.md) |
-| 101 | ✓ | [`docs/dev-rules/remote-and-mobile-adaptation.md`](docs/dev-rules/remote-and-mobile-adaptation.md) |
-| 102 | ✓ | [`docs/dev-rules/server-channel-review.md`](docs/dev-rules/server-channel-review.md) |
-| 103 | ✓ | [`docs/legal/notices/README.md`](docs/legal/notices/README.md) |
-| 104 | ✓ | [`docs/legal/README.md`](docs/legal/README.md) |
-| 105 | ✓ | [`docs/README.md`](docs/README.md) |
-| 106 | ✓ | [`packages/browser-control-runtime/README.md`](packages/browser-control-runtime/README.md) |
-| 107 | ✓ | [`packages/heartbeat-client/README.md`](packages/heartbeat-client/README.md) |
-| 108 | ✓ | [`packages/lizi-im/README.md`](packages/lizi-im/README.md) |
-| 109 | ✓ | [`packages/lizi-mcps/src/computer/README.md`](packages/lizi-mcps/src/computer/README.md) |
-| 110 | ✓ | [`packages/maker-core/AGENTS.md`](packages/maker-core/AGENTS.md) |
-| 111 | ✓ | [`packages/maker-shared/app-icons/README.md`](packages/maker-shared/app-icons/README.md) |
-| 112 | ✓ | [`packages/model-providers/AGENTS.md`](packages/model-providers/AGENTS.md) |
-| 113 | ✓ | [`packages/opencli-vendor/README.md`](packages/opencli-vendor/README.md) |
-| 114 | ✓ | [`packages/plugin-protocol/author/README.md`](packages/plugin-protocol/author/README.md) |
-| 115 | ✓ | [`packages/remote-credentials-native/README.md`](packages/remote-credentials-native/README.md) |
-| 116 | ✓ | [`packages/wechat-ilink/README.md`](packages/wechat-ilink/README.md) |
-| 117 | ✓ | [`scripts/examples/plugin-model-picker/README.md`](scripts/examples/plugin-model-picker/README.md) |
-| 118 | ✓ | [`tools/model-catalog/README.md`](tools/model-catalog/README.md) |
-| 119 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 120 | → | [`CODE_OF_CONDUCT.en.md`](CODE_OF_CONDUCT.en.md) |
-| 121 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 122 | → | [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) |
-| 123 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 124 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
-| 125 | → | [`docs/auth-realm-routing.md`](docs/auth-realm-routing.md) |
-| 126 | → | [`docs/design-rules/DESIGN.md`](docs/design-rules/DESIGN.md) |
-| 127 | → | [`docs/dev-rules/architecture-invariants.md`](docs/dev-rules/architecture-invariants.md) |
-| 128 | → | [`docs/dev-rules/repo-map.md`](docs/dev-rules/repo-map.md) |
-| 129 | → | [`docs/dev-rules/rule-index.md`](docs/dev-rules/rule-index.md) |
-| 130 | → | [`docs/faq.md`](docs/faq.md) |
-| 131 | → | [`docs/faq.zh-CN.md`](docs/faq.zh-CN.md) |
-| 132 | → | [`docs/linux.md`](docs/linux.md) |
-| 133 | → | [`docs/mcp-apps.md`](docs/mcp-apps.md) |
-| 134 | → | [`docs/offline-buddy-setup.md`](docs/offline-buddy-setup.md) |
-| 135 | → | [`docs/offline-buddy-setup.zh-CN.md`](docs/offline-buddy-setup.zh-CN.md) |
-| 136 | → | [`docs/privacy-and-telemetry.md`](docs/privacy-and-telemetry.md) |
-| 137 | → | [`docs/privacy-and-telemetry.zh-CN.md`](docs/privacy-and-telemetry.zh-CN.md) |
-| 138 | → | [`docs/product-rules/core-product-principles.md`](docs/product-rules/core-product-principles.md) |
-| 139 | → | [`README.md`](README.md) |
-| 140 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 141 | → | [`SECURITY.en.md`](SECURITY.en.md) |
-| 142 | → | [`SECURITY.md`](SECURITY.md) |
-| 143 | → | [`SUPPORT.en.md`](SUPPORT.en.md) |
-| 144 | → | [`SUPPORT.md`](SUPPORT.md) |
+| 66 | ✓ | [`apps/mobile/tests/native/reanimated-exit/README.md`](apps/mobile/tests/native/reanimated-exit/README.md) |
+| 67 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 68 | ✓ | [`config/README.md`](config/README.md) |
+| 69 | ✓ | [`dependency-patches/README.md`](dependency-patches/README.md) |
+| 70 | ✓ | [`deploy/linux-desktop/README.md`](deploy/linux-desktop/README.md) |
+| 71 | ✓ | [`deploy/linux-desktop/runtime-activity/README.md`](deploy/linux-desktop/runtime-activity/README.md) |
+| 72 | ✓ | [`deploy/linux-desktop/runtime-base/README.md`](deploy/linux-desktop/runtime-base/README.md) |
+| 73 | ✓ | [`deploy/linux-desktop/runtime-desktop-xfce/plank/README.md`](deploy/linux-desktop/runtime-desktop-xfce/plank/README.md) |
+| 74 | ✓ | [`deploy/linux-desktop/runtime-desktop-xfce/README.md`](deploy/linux-desktop/runtime-desktop-xfce/README.md) |
+| 75 | ✓ | [`deploy/linux-desktop/runtime-fonts/README.md`](deploy/linux-desktop/runtime-fonts/README.md) |
+| 76 | ✓ | [`deploy/linux-desktop/runtime-guidance/README.md`](deploy/linux-desktop/runtime-guidance/README.md) |
+| 77 | ✓ | [`deploy/linux-desktop/runtime-identity/README.md`](deploy/linux-desktop/runtime-identity/README.md) |
+| 78 | ✓ | [`deploy/linux-desktop/runtime-maintenance/README.md`](deploy/linux-desktop/runtime-maintenance/README.md) |
+| 79 | ✓ | [`deploy/linux-desktop/runtime-skills/cloud-instance-dev/SKILL.md`](deploy/linux-desktop/runtime-skills/cloud-instance-dev/SKILL.md) |
+| 80 | ✓ | [`deploy/linux-desktop/runtime-skills/README.md`](deploy/linux-desktop/runtime-skills/README.md) |
+| 81 | ✓ | [`deploy/linux-desktop/runtime-support/README.md`](deploy/linux-desktop/runtime-support/README.md) |
+| 82 | ✓ | [`deploy/linux-desktop/runtime-updates/README.md`](deploy/linux-desktop/runtime-updates/README.md) |
+| 83 | ✓ | [`deploy/linux-desktop/runtime-window-controls/README.md`](deploy/linux-desktop/runtime-window-controls/README.md) |
+| 84 | ✓ | [`docs/dev-rules/acp-plugin-harness.md`](docs/dev-rules/acp-plugin-harness.md) |
+| 85 | ✓ | [`docs/dev-rules/cindy-updater.md`](docs/dev-rules/cindy-updater.md) |
+| 86 | ✓ | [`docs/dev-rules/context-budget-and-capabilities.md`](docs/dev-rules/context-budget-and-capabilities.md) |
+| 87 | ✓ | [`docs/dev-rules/credentials-and-local-storage.md`](docs/dev-rules/credentials-and-local-storage.md) |
+| 88 | ✓ | [`docs/dev-rules/database-and-migrations.md`](docs/dev-rules/database-and-migrations.md) |
+| 89 | ✓ | [`docs/dev-rules/desktop-development.md`](docs/dev-rules/desktop-development.md) |
+| 90 | ✓ | [`docs/dev-rules/development-workflow.md`](docs/dev-rules/development-workflow.md) |
+| 91 | ✓ | [`docs/dev-rules/electron-security-and-process-boundaries.md`](docs/dev-rules/electron-security-and-process-boundaries.md) |
+| 92 | ✓ | [`docs/dev-rules/engineering-conventions.md`](docs/dev-rules/engineering-conventions.md) |
+| 93 | ✓ | [`docs/dev-rules/environment-setup.md`](docs/dev-rules/environment-setup.md) |
+| 94 | ✓ | [`docs/dev-rules/im-turn-flow.md`](docs/dev-rules/im-turn-flow.md) |
+| 95 | ✓ | [`docs/dev-rules/interactive-views.md`](docs/dev-rules/interactive-views.md) |
+| 96 | ✓ | [`docs/dev-rules/log-upload-and-redaction.md`](docs/dev-rules/log-upload-and-redaction.md) |
+| 97 | ✓ | [`docs/dev-rules/maker-core-and-agent-behavior.md`](docs/dev-rules/maker-core-and-agent-behavior.md) |
+| 98 | ✓ | [`docs/dev-rules/mobile-development.md`](docs/dev-rules/mobile-development.md) |
+| 99 | ✓ | [`docs/dev-rules/orca-collaboration.md`](docs/dev-rules/orca-collaboration.md) |
+| 100 | ✓ | [`docs/dev-rules/pi-harness.md`](docs/dev-rules/pi-harness.md) |
+| 101 | ✓ | [`docs/dev-rules/plugin-security-and-authoring.md`](docs/dev-rules/plugin-security-and-authoring.md) |
+| 102 | ✓ | [`docs/dev-rules/protocol-compatibility.md`](docs/dev-rules/protocol-compatibility.md) |
+| 103 | ✓ | [`docs/dev-rules/remote-and-mobile-adaptation.md`](docs/dev-rules/remote-and-mobile-adaptation.md) |
+| 104 | ✓ | [`docs/dev-rules/server-channel-review.md`](docs/dev-rules/server-channel-review.md) |
+| 105 | ✓ | [`docs/legal/notices/README.md`](docs/legal/notices/README.md) |
+| 106 | ✓ | [`docs/legal/README.md`](docs/legal/README.md) |
+| 107 | ✓ | [`docs/README.md`](docs/README.md) |
+| 108 | ✓ | [`packages/browser-control-runtime/README.md`](packages/browser-control-runtime/README.md) |
+| 109 | ✓ | [`packages/heartbeat-client/README.md`](packages/heartbeat-client/README.md) |
+| 110 | ✓ | [`packages/lizi-im/README.md`](packages/lizi-im/README.md) |
+| 111 | ✓ | [`packages/lizi-mcps/src/computer/README.md`](packages/lizi-mcps/src/computer/README.md) |
+| 112 | ✓ | [`packages/maker-core/AGENTS.md`](packages/maker-core/AGENTS.md) |
+| 113 | ✓ | [`packages/maker-shared/app-icons/README.md`](packages/maker-shared/app-icons/README.md) |
+| 114 | ✓ | [`packages/model-providers/AGENTS.md`](packages/model-providers/AGENTS.md) |
+| 115 | ✓ | [`packages/opencli-vendor/README.md`](packages/opencli-vendor/README.md) |
+| 116 | ✓ | [`packages/plugin-protocol/author/README.md`](packages/plugin-protocol/author/README.md) |
+| 117 | ✓ | [`packages/remote-credentials-native/README.md`](packages/remote-credentials-native/README.md) |
+| 118 | ✓ | [`packages/wechat-ilink/README.md`](packages/wechat-ilink/README.md) |
+| 119 | ✓ | [`scripts/examples/plugin-model-picker/README.md`](scripts/examples/plugin-model-picker/README.md) |
+| 120 | ✓ | [`tools/model-catalog/README.md`](tools/model-catalog/README.md) |
+| 121 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 122 | → | [`CODE_OF_CONDUCT.en.md`](CODE_OF_CONDUCT.en.md) |
+| 123 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 124 | → | [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) |
+| 125 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 126 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
+| 127 | → | [`docs/auth-realm-routing.md`](docs/auth-realm-routing.md) |
+| 128 | → | [`docs/design-rules/DESIGN.md`](docs/design-rules/DESIGN.md) |
+| 129 | → | [`docs/dev-rules/architecture-invariants.md`](docs/dev-rules/architecture-invariants.md) |
+| 130 | → | [`docs/dev-rules/repo-map.md`](docs/dev-rules/repo-map.md) |
+| 131 | → | [`docs/dev-rules/rule-index.md`](docs/dev-rules/rule-index.md) |
+| 132 | → | [`docs/faq.md`](docs/faq.md) |
+| 133 | → | [`docs/faq.zh-CN.md`](docs/faq.zh-CN.md) |
+| 134 | → | [`docs/linux.md`](docs/linux.md) |
+| 135 | → | [`docs/mcp-apps.md`](docs/mcp-apps.md) |
+| 136 | → | [`docs/offline-buddy-setup.md`](docs/offline-buddy-setup.md) |
+| 137 | → | [`docs/offline-buddy-setup.zh-CN.md`](docs/offline-buddy-setup.zh-CN.md) |
+| 138 | → | [`docs/privacy-and-telemetry.md`](docs/privacy-and-telemetry.md) |
+| 139 | → | [`docs/privacy-and-telemetry.zh-CN.md`](docs/privacy-and-telemetry.zh-CN.md) |
+| 140 | → | [`docs/product-rules/core-product-principles.md`](docs/product-rules/core-product-principles.md) |
+| 141 | → | [`README.md`](README.md) |
+| 142 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 143 | → | [`SECURITY.en.md`](SECURITY.en.md) |
+| 144 | → | [`SECURITY.md`](SECURITY.md) |
+| 145 | → | [`SUPPORT.en.md`](SUPPORT.en.md) |
+| 146 | → | [`SUPPORT.md`](SUPPORT.md) |
 
 ---
 

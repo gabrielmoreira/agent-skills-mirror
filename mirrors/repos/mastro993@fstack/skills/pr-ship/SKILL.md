@@ -56,6 +56,6 @@ Use squash when the repo allows it, otherwise the method it does allow (merge co
 gh pr merge <n> --squash --match-head-commit <full head sha> --subject "<PR title> (#<n>)" --body-file <dir>/squash.md
 ```
 
-Write `squash.md` for the release notes: the user-visible change, its issue refs (`Closes #42`), and a `Co-authored-by: Name <email>` line for each commit author other than you (`gh pr view <n> --json commits`). When the repo keeps a changelog, add the entry on the PR branch before the gate's last round, thanking the contributor's `@login` for user-visible work; a contributor's own PR leaves the changelog to you.
+Write `squash.md` for the release notes: the user-visible change, its issue refs (`Closes #42`), and a `Co-authored-by: Name <email>` line for each human commit author other than you (`gh pr view <n> --json commits`), and no line or signature crediting an AI tool, model, or bot. When the repo keeps a changelog, add the entry on the PR branch before the gate's last round, thanking the contributor's `@login` for user-visible work; a contributor's own PR leaves the changelog to you.
 
 If GitHub refuses, read why. For a merge queue or a pending requirement, add `--auto` and keep watching until it lands; auto-merge would also take a later push before its round ran, so `gh pr merge <n> --disable-auto` before pushing again and re-enable once the gate holds on the new head. For a required approval or check you can't satisfy, tell the user what's blocking and keep waiting. Merge through the repo's rules, never around them with `--admin`.

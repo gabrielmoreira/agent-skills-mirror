@@ -166,9 +166,11 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   - **Advanced**: the profile folder with Show in Finder, the versions.
 - **Menu bar** (`src/menu.ts`, built again when the language, the types or the tab in front change): the app menu
   (About, Settings… `⌘,`, Services, Hide, Quit); File (New ▸ each type in the new dialog's two groups, New… `⌘N`,
-  Open Folder… `⌘O` adds a folder that holds an artifact (`artifacts.add`), Import… `⇧⌘O` a `.zip` of one
-  (`artifacts.import`), Import from Link… opens the home tab's dialog for the link of an artifact shared to the web
-  or of a design canvas shared on claude.ai (the library page's Import from link, as the tab bar's + menu does; the
+  Open Folder… `⌘O` adds a folder that holds an artifact (`artifacts.add`), Import… `⇧⌘O` a `.zip` of one, or a
+  Motion film's source ZIP, which the daemon makes a motion artifact (`artifacts.import`; its notice names what was
+  imported, not the daemon's `notes` on files of the ZIP it left out), Import from Link… opens the home tab's dialog for
+  the link of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on
+  claude.ai (the library page's Import from link, as the tab bar's + menu does; the
   home tab comes to the front first, then the dialog opens with its input taking the keyboard; the page sends `{ url }` to
   `artifacts.import` over IPC as `library:import-link`, the copy goes where the daemon puts new ones, as Import…'s
   does, and the daemon's `notes` on what a copy left out come back with it, for the dialog to say), Show in Finder `⌥⌘R`,
@@ -252,11 +254,21 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   update), the engine's notes, one main button
   (the first action offered: Install, Update, Migrate, Repair, Steps…; never one that removes; Update and Migrate in
   the orange of their badge, so they are told from Install's blue) and a ⋯ menu with the
-  rest and Show in Finder. Hermes, Devin, Pi, OMP, DeepSeek Harness and Orca install with one click like the others;
-  their ⋯ menu also has Steps… (the main button only when their command line is not found), and ZCode, which installs
-  its plugin only in its own store, has Steps… alone: a dialog with the numbered steps, their commands to copy and
-  folders to show; for Hermes, Devin and ZCode it also has Prepare the Folder, which puts the plugin folder in Open
-  Artifacts' managed folder (the result and its next step show in the dialog, and the steps are read again). When Orca
+  rest and Show in Finder. **Update all**, in the group's heading, is a plain button (not a main one) with, beside it,
+  how many it updates and to which version (`3 to update → 0.26.0`; its tooltip says the same); it runs
+  `agents update --all`'s apps as a queue and is off, saying "All up to date, 0.26.0", when none is older. It leaves a
+  move to the new name (Migrate: asked on its own row), a guide app and a repair to the app's own buttons. Hermes, Devin, WorkBuddy, Pi, OMP, DeepSeek Harness, Orca and Doubao Work install with one
+  click like the others; their ⋯ menu also has Steps… (the main button only when their command line is not found), and
+  ZCode, which installs its plugin only in the app, has Steps… alone: a dialog with
+  the numbered steps, their commands to copy and folders to show; for Hermes, Devin, WorkBuddy and ZCode it also has
+  Prepare the Folder, which puts the plugin folder in Open Artifacts' managed
+  folder (the result and its next step show in the dialog, and the steps are read again). Doubao Work's Install and
+  Update upload the plugin with Doubao's `dbx`; the first time, the result under its row (and in Steps…) shows the code
+  to check, **Open the Sign-in Page** (only a `https://open.doubao.com` page is opened) and to press Install or Update
+  again once approved. Its Steps… has **Download the ZIP** (making it first when it is missing, older or broken, then
+  saving `open-artifacts-doubao-<version>.zip` in Downloads over one of that name and showing it in the Finder, with
+  "Saved to <path>" and Show in Finder) and **Copy the Prompt**, the message for a Doubao task in this app's language;
+  the prompt is in the list of steps too. When Orca
   asks to approve what the plugin may do, the page asks you with what it may do and the fingerprint, and Approve runs
   it again with `--approve`; an app that must be signed in or running first says so under its row. The apps not found are folded under "Not detected",
   each with a link to its setup page. Re-detect reads the list again; so does opening the page, the window coming
@@ -281,10 +293,14 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   be clicked (`busy` lists what is under way; another action on the same app or folder is refused meanwhile). The
   engine writes its ledger (`installs.json`) under a lock, so actions running at once lose nothing of each other's;
   after each, the list is read again (once more when a read was already under way).
-- **Queues**: several projects, and Update All, run in the main process one command line at a time (their entry in
-  `busy` names the folder under way, `queue` how far it is), alone among the skill's actions (the apps' still run); a failure does not stop the rest, the list is read again at the end, and
-  the result shows each folder. A copy the service runs from comes back asking for the restart: asked once for all of
-  them, then those run again. Closing the app stops the queue.
+- **Queues**: several projects, Update All of the skill's copies and Update all of the apps' plugins run in the main
+  process one command line at a time (their entry in `busy` names the folder or app under way, `queue` how far it is);
+  one queue runs at a time. The skill's queue is alone among the skill's actions (the apps' still run); the apps' queue
+  holds each app it updates (their buttons are off meanwhile; the other apps and the skill's actions still run). A
+  failure does not stop the rest, the list is read again at the end, and the result shows each folder or app. A copy the
+  service runs from, or a plugin that replaces an install from elsewhere, comes back asking: asked once for all of
+  them, then those run again; an app that asks for the person's approval (Orca) is left to its own row, as the
+  fingerprint is its own. Closing the app stops the queue.
 - **Questions**: Uninstall, Migrate, Remove old version and uninstalling a copy of the skill are asked first, as is replacing an
   install that came from elsewhere (`--replace`) and changing the plugin the service runs from (`--restart-daemon`);
   an action that comes back `needs_replace` or `daemon_in_use` is asked about and run again. The main process decides
@@ -590,10 +606,14 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   field (the global folders with their copies, the copies to update), one action per app or folder at a time (others
   side by side, a queue alone among the skill's, a read after an action), every request checked
   against the last list, the questions (and the flags their yes adds), `needs_replace` and `daemon_in_use` asked about
-  and run again, results and the row each names, several projects and Update All as a queue (one failing, the restart
-  asked once, closing stops it), a project's skills folder and links checked (`projectDirOf`), the MCP entry in each
-  format (`mcpText`), the notice's count, the test-mode environment; every code of the engine's has words in both
-  languages, with its arguments.
+  and run again, results and the row each names, several projects, Update All of the skill's copies and of the apps'
+  plugins as a queue (one failing, the restart or the replacement asked once, an approval left to its row, one queue at
+  a time, closing stops it), a project's skills folder and links checked (`projectDirOf`), the MCP entry in each
+  format (`mcpText`), the notice's count, the test-mode environment; Doubao Work's Download the ZIP (prepared first
+  when offered, saved by version into the test's downloads folder over one of that name, shown; a failed prepare saves
+  nothing), Copy the Prompt in Chinese and English (the English the engine's `DOUBAO_PROMPT`), and the sign-in page
+  opened from an install's result only when it is `https://open.doubao.com`; every code of the engine's has words in
+  both languages, with its arguments.
 - `agents.test.ts`: Agent plugins against the carried command line over a throwaway HOME and a fake Applications
   folder: the sidebar's row opens the section (the page in front, Settings not), the badges, Install (Installing… seen
   while it runs, the result under Cursor's row, put away with ×) and Uninstall (asked first) on Cursor, the old name's

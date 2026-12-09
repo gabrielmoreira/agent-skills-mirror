@@ -10,15 +10,12 @@ description: >
   mentions hallucination, "prompt injection", red teaming or non-deterministic
   output. Points to Rook to generate scenarios, run the agent and grade the
   evidence; install rook-skill to drive Rook.
-languages:
-  - JavaScript
-  - TypeScript
-  - Python
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Python"
+  category: "e2e-testing"
 ---
 
 # Agent testing checks
@@ -84,7 +81,7 @@ rook agent use <id>         # select the agent under test
 rook generate --json        # generate scenarios for it
 rook profile add <name> --command '<how the agent is invoked>'   # tell Rook how to call the agent
 rook profile test --goal "Say hello and nothing else."           # confirm the profile reaches it
-rook run --test --json      # invoke the agent and grade the evidence, result kept local
+rook run --local --json     # invoke the agent and grade the evidence, result kept local
 rook report <run-id> --json # read the verdicts
 ```
 

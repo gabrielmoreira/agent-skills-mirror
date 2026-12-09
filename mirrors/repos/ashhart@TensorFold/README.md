@@ -35,7 +35,7 @@ lists the archive's requirements.
 
 ```sh
 sh -c 'set -e
-V=1.4.0
+V=1.4.1
 case "$(uname -m)" in
   aarch64|arm64) PLATFORM=linux-aarch64 ;;
   x86_64) PLATFORM=linux-x86_64 ;;
@@ -81,6 +81,10 @@ tensorfold chat mlx-community/Qwen3.5-2B-MLX-4bit
 With the server above still running, `tensorfold chat --url http://127.0.0.1:8080` chats with it instead, and
 `echo "Say hello." | tensorfold chat --url http://127.0.0.1:8080` prints one reply for a script.
 See [the chat command](docs/chat.md) for its flags and the serve flags it passes on.
+
+`tensorfold mcp` lets an AI coding assistant such as Claude Code, Codex or Cursor describe this machine, list and
+download models, and start and stop local servers through Model Context Protocol tools. Add it to Claude Code with
+`claude mcp add tensorfold -- tensorfold mcp`. [The MCP guide](docs/mcp.md) covers the tools and other clients.
 
 ## Docs
 

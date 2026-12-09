@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `facebook/react-native` — 26 default patterns, 4 followed patterns, 8 file(s) materialized.
+Mirror of `facebook/react-native` — 26 default patterns, 5 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `facebook/react-native` — 26 default patterns, 4 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 8 |
+| Followed pats | 5 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `facebook/react-native` — 26 default patterns, 4 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `packages/react-native/src/private/__docs__/README.md`
 - `__docs__/README.md`
 - `private/react-native-fantom/__docs__/README.md`
 - `scripts/build/README.md`
@@ -67,9 +68,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`packages/react-native-compatibility-check/AGENTS.md`](packages/react-native-compatibility-check/AGENTS.md) |
 | 4 | ✓ | [`private/react-native-fantom/__docs__/rendering.md`](private/react-native-fantom/__docs__/rendering.md) |
 | 5 | → | [`__docs__/README.md`](__docs__/README.md) |
-| 6 | → | [`packages/rn-tester/README.md`](packages/rn-tester/README.md) |
-| 7 | → | [`private/react-native-fantom/__docs__/README.md`](private/react-native-fantom/__docs__/README.md) |
-| 8 | → | [`scripts/build/README.md`](scripts/build/README.md) |
+| 6 | → | [`packages/react-native/src/private/__docs__/README.md`](packages/react-native/src/private/__docs__/README.md) |
+| 7 | → | [`packages/rn-tester/README.md`](packages/rn-tester/README.md) |
+| 8 | → | [`private/react-native-fantom/__docs__/README.md`](private/react-native-fantom/__docs__/README.md) |
+| 9 | → | [`scripts/build/README.md`](scripts/build/README.md) |
 
 ---
 

@@ -25,7 +25,7 @@ vendor/websenso/prestashop-module-devtools/bin/lotr
 ## Step 2 — Module installation test (run from the PS root)
 
 ```bash
-cd /path/to/prestashop && php bin/console pr:mo install mymodule
+cd /path/to/prestashop && php bin/console prestashop:module install mymodule
 ```
 
 - **Working directory must be the PS root**, not the module directory.
@@ -44,6 +44,6 @@ cd /path/to/prestashop && php bin/console pr:mo install mymodule
 
 > **After any controller rename**: update both the PHP filename AND the service entry in `config/services.yml`. Both must match the new class name.
 
-If the module was already installed: `php bin/console pr:mo uninstall mymodule`, then re-install.
+If the module was already installed: `php bin/console prestashop:module uninstall mymodule`, then re-install.
 
 After a successful install, clear cache if routes are not resolving: `php bin/console cache:clear`.

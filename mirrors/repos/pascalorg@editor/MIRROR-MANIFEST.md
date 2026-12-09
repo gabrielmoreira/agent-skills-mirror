@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pascalorg/editor` — 26 default patterns, 0 followed patterns, 46 file(s) materialized.
+Mirror of `pascalorg/editor` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pascalorg/editor` — 26 default patterns, 0 followed patterns, 46 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 46 |
+| Files         | 33 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,30 +81,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`skills/architect/evals/evals.json`](skills/architect/evals/evals.json) |
 | 21 | ✓ | [`skills/architect/evals/trigger-evals.json`](skills/architect/evals/trigger-evals.json) |
 | 22 | ✓ | [`skills/architect/SKILL.md`](skills/architect/SKILL.md) |
-| 23 | ✓ | [`skills/furniture-fit/.clawhubignore`](skills/furniture-fit/.clawhubignore) |
-| 24 | ✓ | [`skills/furniture-fit/evals/evals.json`](skills/furniture-fit/evals/evals.json) |
-| 25 | ✓ | [`skills/furniture-fit/evals/trigger-evals.json`](skills/furniture-fit/evals/trigger-evals.json) |
-| 26 | ✓ | [`skills/furniture-fit/examples/all-tested-poses-fail.md`](skills/furniture-fit/examples/all-tested-poses-fail.md) |
-| 27 | ✓ | [`skills/furniture-fit/examples/clear-footprint.md`](skills/furniture-fit/examples/clear-footprint.md) |
-| 28 | ✓ | [`skills/furniture-fit/examples/insufficient-evidence.md`](skills/furniture-fit/examples/insufficient-evidence.md) |
-| 29 | ✓ | [`skills/furniture-fit/examples/no-sign-in-dimension-precheck.md`](skills/furniture-fit/examples/no-sign-in-dimension-precheck.md) |
-| 30 | ✓ | [`skills/furniture-fit/examples/rotated-footprint-fails.md`](skills/furniture-fit/examples/rotated-footprint-fails.md) |
-| 31 | ✓ | [`skills/furniture-fit/examples/unproven-height-metadata.md`](skills/furniture-fit/examples/unproven-height-metadata.md) |
-| 32 | ✓ | [`skills/furniture-fit/references/evidence-boundaries.md`](skills/furniture-fit/references/evidence-boundaries.md) |
-| 33 | ✓ | [`skills/furniture-fit/references/report-template.md`](skills/furniture-fit/references/report-template.md) |
-| 34 | ✓ | [`skills/furniture-fit/references/setup.md`](skills/furniture-fit/references/setup.md) |
-| 35 | ✓ | [`skills/furniture-fit/SKILL.md`](skills/furniture-fit/SKILL.md) |
-| 36 | ✓ | [`skills/pascal-3d/.clawhubignore`](skills/pascal-3d/.clawhubignore) |
-| 37 | ✓ | [`skills/pascal-3d/evals/evals.json`](skills/pascal-3d/evals/evals.json) |
-| 38 | ✓ | [`skills/pascal-3d/evals/trigger-evals.json`](skills/pascal-3d/evals/trigger-evals.json) |
-| 39 | ✓ | [`skills/pascal-3d/examples/autonomous-private-project.md`](skills/pascal-3d/examples/autonomous-private-project.md) |
-| 40 | ✓ | [`skills/pascal-3d/examples/hosted-existing-account.md`](skills/pascal-3d/examples/hosted-existing-account.md) |
-| 41 | ✓ | [`skills/pascal-3d/examples/local-project.md`](skills/pascal-3d/examples/local-project.md) |
-| 42 | ✓ | [`skills/pascal-3d/references/setup.md`](skills/pascal-3d/references/setup.md) |
-| 43 | ✓ | [`skills/pascal-3d/references/tool-workflows.md`](skills/pascal-3d/references/tool-workflows.md) |
-| 44 | ✓ | [`skills/pascal-3d/SKILL.md`](skills/pascal-3d/SKILL.md) |
-| 45 | ✓ | [`skills/README.md`](skills/README.md) |
-| 46 | ✓ | [`skills/VALIDATION.md`](skills/VALIDATION.md) |
+| 23 | ✓ | [`skills/pascal-3d/.clawhubignore`](skills/pascal-3d/.clawhubignore) |
+| 24 | ✓ | [`skills/pascal-3d/evals/evals.json`](skills/pascal-3d/evals/evals.json) |
+| 25 | ✓ | [`skills/pascal-3d/evals/trigger-evals.json`](skills/pascal-3d/evals/trigger-evals.json) |
+| 26 | ✓ | [`skills/pascal-3d/examples/autonomous-private-project.md`](skills/pascal-3d/examples/autonomous-private-project.md) |
+| 27 | ✓ | [`skills/pascal-3d/examples/hosted-existing-account.md`](skills/pascal-3d/examples/hosted-existing-account.md) |
+| 28 | ✓ | [`skills/pascal-3d/examples/local-project.md`](skills/pascal-3d/examples/local-project.md) |
+| 29 | ✓ | [`skills/pascal-3d/references/setup.md`](skills/pascal-3d/references/setup.md) |
+| 30 | ✓ | [`skills/pascal-3d/references/tool-workflows.md`](skills/pascal-3d/references/tool-workflows.md) |
+| 31 | ✓ | [`skills/pascal-3d/SKILL.md`](skills/pascal-3d/SKILL.md) |
+| 32 | ✓ | [`skills/README.md`](skills/README.md) |
+| 33 | ✓ | [`skills/VALIDATION.md`](skills/VALIDATION.md) |
 
 ---
 

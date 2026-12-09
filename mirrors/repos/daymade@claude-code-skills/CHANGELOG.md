@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **report-with-html** (`report-with-html` v1.7.10 → v1.7.11). Add the `Rule-Trace and Inline-Source Review Workbench` pattern in `references/visualization-patterns.md` (and route to it from `SKILL.md`) for auditing Skills, agent workflows, and rule systems: define the 3-layer reader structure (Concrete Case Causal Replay with an HTML grid + DOM-measured orthogonal wired flow, Paper-vs-Enforced Rule Activation Ledger, and Inline Source Explorer with a global slide-over clause drawer) plus headless verification checks for zero dead cross-references, drawer highlight/`Escape`/search behavior, and zero leaked personal or local paths.
+
+- **daymade-macos** (`daymade-macos` v1.35.10 → v1.36.0). Add `macos-troubleshooting` (symptom-driven macOS triage covering display recovery, audio, peripherals, stuck apps, and input/IME baselines with `CGEventSourceKeyState` stuck-key detection) and `macos-remote-ime-guard` (native Swift + Hammerspoon `kCGHIDEventTap` guard for NetEase UU Remote / ToDesk + DoubaoIme `vk=0` and `markedText` drops, with headless E2E self-test and unit tests) to the `daymade-macos` suite.
+
+- **github-repo-rescue** (`github-repo-rescue` v1.0.0). Add new Skill for rescuing deleted, wiped, DMCA-threatened, or archived GitHub repositories from verified forks into offline bare mirrors, verified `.bundle` archives, `manifest.json`, and independent private non-fork GitHub backups with Actions disabled and `--filter=blob:none` remote readback, backed by stdlib `scripts/rescue_helper.py` (`rank-forks`, `audit-submodules`, `verify-archive`) and unit tests.
+
+- **github-ops** (`github-ops` v1.20.24 → v1.20.25). Document checking `delete_repo` scope via `gh auth status` before CLI deletion (preferring least-privileged Settings Danger Zone handoff or explicit temporary `gh auth refresh` scope delta) in `references/repository_operations.md`, and add `git clone --filter=blob:none --no-checkout` large-repo remote readback plus distinguishing dynamic dependency-graph runs from repository `.github/workflows/` runs when Actions are disabled in `references/multi_account_repository_sync.md`.
+
+- **kimi-use** (`kimi-use` v1.8.10 → v1.8.11). Add macOS native AppKit/SwiftUI form and Mail-client automation recipes to `references/kimi-cu-desktop-automation.md` covering `NSSecureTextField` keyboard input and dot-count readback, `NSNumberFormatter`/`NSTableView` commit semantics and `AXConfirm` focus-toggle guards, SwiftUI modal-sheet native fallbacks, `user_intervened` yielding, and Mail Connection Doctor / `All Mail` / Compose `From:` verification.
+
+- **frontend-visual-qa** (`frontend-visual-qa` v1.22.26 → v1.22.27). Add a landing-page dual-track QA bullet in `references/journey-and-page-contracts.md` pairing self-hosted font and zero-external-font Track B checks with blind Track A screenshot critique against the project's design contract.
+
+- **agent-message** (`agent-message` v2.0.5 → v2.1.0). Add bidirectional local `dsh:<id>` durable inbox transport (`scripts/dsh_transport.py`), discovery (`list --provider dsh|all`), event-driven `wait`/`inbox`/`reply`/`verify` support with strict `0700`/`0600` private permissions and 1 MiB JSONL frame enforcement, plus unit test suite (`tests/test_dsh_endpoint.py`).
+
+- **macos-cleaner** (`daymade-macos` v1.35.9 → v1.35.10). Deduplicate the pnpm store retirement classification note in `references/cleanup_targets.md` by cross-referencing `#node_modules`, and include `*.sqlite3` alongside `*.db` and `*.sqlite` under Active Databases to match `references/safety_rules.md`.
+
+- **github-ops** (`github-ops` v1.20.23 → v1.20.24). Align the trigger condition of `Pre-merge local CI equivalence for zero-step budget blocks` in `references/workflow_operations.md`, the downstream pointer in `references/ci-demand-and-notifications.md` (removing duplicated step-3 reporting prose), and the routing lines in `CLAUDE.md` so repo-wide zero-job `startup_failure` and policy-permitted merges match `references/pr_operations.md`.
+
+- **qa-expert** (`qa-expert` v1.2.18 → v1.2.19). Link `Parallel Test Fixtures and Concurrency Safety` in `references/google_testing_standards.md` directly from `qa-expert/SKILL.md`.
+
+- **qa-expert** (`qa-expert` v1.2.17 → v1.2.18). Add `Parallel Test Fixtures and Concurrency Safety` to `references/google_testing_standards.md` covering kernel-managed stub log locks (`flock` / `lockf -k` vs. `mkdir` spinlock deadlocks on `SIGTERM`/`SIGKILL`), signal ready-marker vs. orphan-group supervision ordering, `@cache + shutil.copytree` fixture template guards (non-inheriting `setUp` reuse and instance monkeypatch fallbacks), reflection guards for split `TestCase` buckets, and production-compliant precomputed password hashes.
+
+- **github-ops** (`github-ops` v1.20.22 → v1.20.23). Add parent cgroup slice aggregate worker capping (`concurrent_shards × workers_per_job ≤ parent_slice_cpus`) and main-thread `os.killpg` sibling reaping to `references/workflow_operations.md`, and require reading real test code before acting on static-heuristic "brittle literal-grep test" flags in `references/ci-demand-and-notifications.md`.
+
+- **macos-cleaner** (`daymade-macos` v1.35.8 → v1.35.9). Document how to identify active pnpm stores, review unavailable Xcode simulator devices, and assess derived search indexes, idle sandbox VM images, and SQLite revision history. Prevent double-counting free space across a removable volume and its mounted sparsebundle.
+
+- **lark-cli-router** (`lark-cli-router` v1.0.18 → v1.0.19). Document private Drive delivery of an original file above the Feishu IM attachment limit, including audience checks, download hash verification and recipient-side DM readback.
+
+- **github-ops** (`github-ops` v1.20.21 → v1.20.22). Clarify in `references/workflow_operations.md` that `githubstatus.com` reporting `All Systems Operational` does not rule out a silent cross-repo Actions disruption and document `GIT_CONFIG_GLOBAL=/dev/null` subprocess isolation when local CI equivalence tests push to disposable bare repositories on hosts with global `core.hooksPath`; clarify in `references/pr_operations.md` that an empty same-SHA close/reopen during an active disruption should be retried once a probe run confirms triggers have resumed.
+
+- **github-ops** (`github-ops` v1.20.20 → v1.20.21). Align `references/pr_operations.md` § `Merging PRs` with `references/workflow_operations.md` so pre-merge local CI equivalence covers repo-wide zero-job `startup_failure` alongside zero-step spending-limit/budget blocks.
+
+- **github-ops** (`github-ops` v1.20.19 → v1.20.20). Distinguish transient zero-job `startup_failure` / queued scheduling lag (when recent runs in the same repository still succeeded minutes earlier) from account billing/budget blocks in `references/workflow_operations.md`.
+
 - **github-ops** (`github-ops` v1.20.18 → v1.20.19). Add CI pruning order avoiding 0%-failure survivor bias (gating dangling publish/deploy jobs on `workflow_dispatch`, eliminating framework/fixture overhead such as Playwright `captureGitInfo: false` stalls and content-hash fixture caches, verified human-doc directory allowlists, and verifying module retirement before deleting unwired tests) in `references/ci-demand-and-notifications.md`; add solo-runtime timeout-budget recalibration and Linux cgroup v2 `cpu.max` worker capping guidance in `references/workflow_operations.md`.
 
 - **qa-expert** (`qa-expert` v1.2.16 → v1.2.17). Add an `Atomic replace and inode reuse` acceptance row in `references/file-persistence-cli-acceptance.md` covering rapid `os.replace()` state transitions that reuse `(st_dev, st_ino)` on Linux ext4/tmpfs versus static same-inode corruption fail-closed controls.

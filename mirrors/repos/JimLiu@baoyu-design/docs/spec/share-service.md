@@ -39,7 +39,7 @@ Each is `/api/open-artifacts.<name>` on the daemon (`WEB_SHARE_ROUTES`). They ar
 | `webshare.update` | `{ id }` | `WebShareStatusView` once the new revision is committed. |
 | `webshare.stop` | `{ id }` | `WebShareStatusView` with `share: null`. |
 | `webshare.settings` | `{ id, auto?, allow_copy?, title? }` | `WebShareStatusView`. `auto` is kept here; `allow_copy` and `title` are sent to the service. |
-| `webshare.refresh` | `{ id }` | `WebShareStatusView` with `remote`: the share as the service has it. A share stopped or removed there is forgotten here, and `ended` says how it ended. For one taken down (`ended.status: "removed"`), it asks the service again: `remote.status` is `pending` once the service restored it without its files. Restored `live` with its files, it is taken back: `share` is kept again from the answer (its link, revision, title, copy setting, `visibility`, `live_url`; on the revision this computer last sent it keeps that revision's digest, else `behind` is true), `ended` is `null`, and automatic updates are armed again when they were on. |
+| `webshare.refresh` | `{ id }` | `WebShareStatusView` with `remote`: the share as the service has it. A share stopped or removed there is forgotten here, and `ended` says how it ended. For one taken down (`ended.status: "removed"`), it asks the service again: `remote.status` is `pending` once the service restored it without its files. A share kept here that the service answers `pending` (taken down and restored without its files while nothing here asked) ends here the same way: `share` is `null`, `ended.status` is `removed`, `remote.status` is `pending`, and `webshare.start` sends its files to that share. Restored `live` with its files, it is taken back: `share` is kept again from the answer (its link, revision, title, copy setting, `visibility`, `live_url`; on the revision this computer last sent it keeps that revision's digest, else `behind` is true), `ended` is `null`, and automatic updates are armed again when they were on. |
 | `webshare.list` | `GET [?all=1&endpoint=]` | `{ endpoint, shares }`: the person's shares, each with `artifact` (the artifact here, or `null`). |
 
 `id` is an artifact id or its URL. `start`, `update` and `stop` answer when the work is done; while they run, the
@@ -54,7 +54,9 @@ On the library event stream (the Shell and the home page; not adapters):
 | `{ type: "webshare/progress", id, progress }` | Each phase of an upload (`listing`, `uploading`, `committing`, `done`, `failed`) and as files are sent. |
 | `{ type: "webshare/account" }` | Signed in or out: read `webshare.account` again. |
 
-An artifact's view (`ArtifactView.webShare`) carries `{ url, updated_at, auto, allow_copy }` or `null`.
+An artifact's view (`ArtifactView.webShare`) carries `{ url, updated_at, auto, allow_copy }` or `null`. `url` is where a
+reader opens it: for a share with no page of its own (`visibility: "folder"`, whose own link answers 404), its address
+inside the first shared folder on this computer that takes it.
 
 ### What is kept
 
@@ -74,7 +76,7 @@ person's page for their shares, `<endpoint>/account` (**Manage all shares**).
 
 | Call | What |
 | --- | --- |
-| `GET /meta` | `protocol`, `viewers` (runtime versions), `types`, `limits` (`share_bytes`, `file_bytes`, `files`), `share_origin`, `terms_url`, `privacy_url`. |
+| `GET /meta` | `protocol`, `viewers` (runtime versions), `types`, `limits` (`share_bytes`, `file_bytes`, `files`), `share_origin`, `terms_url`, `privacy_url`. A revision is shown with the lowest viewer at least its runtime, else the newest; the client refuses only when `viewers` is empty, and the service answers `viewer_too_new` for a runtime it knows its viewers cannot show. |
 | `POST /device/start` | Device approval: `device_code`, `user_code`, `verification_uri(_complete)`, `expires_in`, `interval`. |
 | `POST /device/token` | Polled: `200` with the token, `428` pending, `410` expired, `403` denied. |
 | `GET /me`, `POST /device/revoke` | The account's limits and usage; sign this computer out. |
@@ -176,8 +178,12 @@ Two ways in:
 A site's hosted MCP answers `Artifact import` with `unsupported`: a copy is made on the computer of the person who
 wants it.
 
-Both ways in also take the link of a design canvas shared on claude.ai (`https://claude.ai/artifact/<id>`), which no
-share service is part of: [Design](../types/design.md#bring-a-design-over-from-claudeai) says what it copies, and the
+Both ways in also take the link of a design canvas, a slide deck, a design system or a page shared on claude.ai
+(`https://claude.ai/artifact/<id>`), which no share service is part of:
+[Design](../types/design.md#bring-a-design-over-from-claudeai),
+[Slides](../types/slides.md#bring-a-deck-over-from-claudeai),
+[Design System](../types/design-system.md#bring-a-design-system-over-from-claudeai) and
+[Page](../types/page.md#bring-a-page-over-from-claudeai) say what they copy, and the
 architecture reference (`docs/references/architecture.md`) how.
 
 Tests run against a fake service (`e2e/lib/fake-share-server.mjs`) on `127.0.0.1`; none calls the real one.

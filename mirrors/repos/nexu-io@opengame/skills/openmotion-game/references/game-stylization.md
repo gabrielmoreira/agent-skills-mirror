@@ -21,7 +21,7 @@ Write one compact English paragraph covering five roles (honoring any `[locked]`
 ## 2. Prompt Assembly, Batching & Inspection
 
 Combine `<asset role & clear silhouette> + <style direction> + <framing/background constraints>`:
-- **Transparent sprites/UI:** Prefer live native `parameters.background: "transparent"` or live `remove-background`; fall back to solid-color chroma-keying (key hue absent from subject, clearing enclosed holes) only when unavailable.
+- **Transparent sprites/UI:** Prefer live native transparency where the selected model's discovery parameters publish it (such as `parameters.background: "transparent"`) or the live `remove-background` capability; never post-process generated assets with ad-hoc local shell image/cutout scripts. Fall back to clean runtime chroma-keying (key hue absent from subject) only when neither is available.
 - **Seamless tiles & 3D textures:** Request flat, even, shadowless lighting with wrapping edges; finish tiling/PBR maps as needed.
 - **Isolated 3D concepts:** Generate clean uniform-background full-body concepts (front symmetric empty-handed A-pose for rigged humanoids) for P0/P1 meshes.
 - **Batch & inspect once:** Submit approved assets concurrently while coding core mechanics, then inspect up to 12 outputs together via batch contact-sheet `read` (max 2 retries/asset within approved spend). Right-size rasters to on-screen resolution (`web_publish`/`exportZip` auto-transcode large images and GLB textures to WebP).

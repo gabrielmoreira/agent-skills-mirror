@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langflow-ai/langflow` — 26 default patterns, 0 followed patterns, 42 file(s) materialized.
+Mirror of `langflow-ai/langflow` — 26 default patterns, 0 followed patterns, 43 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langflow-ai/langflow` — 26 default patterns, 0 followed patterns, 4
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 42 |
+| Files         | 43 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -101,6 +101,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 40 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 41 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 42 | ✓ | [`docs/static/llms.txt`](docs/static/llms.txt) |
+| 43 | ✓ | [`docs/static/llms/1.14.0/llms.txt`](docs/static/llms/1.14.0/llms.txt) |
 
 ---
 

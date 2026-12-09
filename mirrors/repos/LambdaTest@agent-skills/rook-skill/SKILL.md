@@ -1,6 +1,6 @@
 ---
 name: rook-skill
-license: Apache-2.0
+license: MIT
 compatibility: Live testing requires the Rook CLI, network access and a TestMu AI account; CI examples require bash and jq.
 description: Use rook to test, evaluate, red-team or regression-check an AI agent the user owns, or to interpret saved Rook results. Does not apply to ordinary unit tests, browser automation or web UI checks without an AI agent under test.
 ---
@@ -51,7 +51,7 @@ Use the next command needed by the current state:
 | Select an agent | `rook agent use <id>` |
 | Generate scenarios | `rook generate --json` |
 | Create/test a profile | `rook profile add <name> --from <file>` or `--command '<argv>'`; then `rook profile test --goal "<reply-only goal>"` |
-| Run | `rook sync --yes` before `rook run --json`, or `rook run --test --json` for a local result |
+| Run | `rook sync --yes` before `rook run --json`, or `rook run --local --json` for a local result |
 | Read results | `rook report <run-id> --json` |
 
 Choose the profile's transport and command from the target's source or the

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `livekit/agent-skills` — 26 default patterns, 3 followed patterns, 18 file(s) materialized.
+Mirror of `livekit/agent-skills` — 26 default patterns, 3 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `livekit/agent-skills` — 26 default patterns, 3 followed patterns, 1
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 18 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,17 +68,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/building-livekit-agents/references/state-and-effects.md`](skills/building-livekit-agents/references/state-and-effects.md) |
 | 6 | ✓ | [`skills/building-livekit-agents/SKILL.md`](skills/building-livekit-agents/SKILL.md) |
 | 7 | ✓ | [`skills/debugging-livekit-agents/SKILL.md`](skills/debugging-livekit-agents/SKILL.md) |
-| 8 | ✓ | [`skills/operating-livekit-agents/SKILL.md`](skills/operating-livekit-agents/SKILL.md) |
-| 9 | ✓ | [`skills/reading-livekit-docs/SKILL.md`](skills/reading-livekit-docs/SKILL.md) |
-| 10 | ✓ | [`skills/running-livekit-simulations/SKILL.md`](skills/running-livekit-simulations/SKILL.md) |
-| 11 | ✓ | [`skills/testing-livekit-agents/SKILL.md`](skills/testing-livekit-agents/SKILL.md) |
-| 12 | ✓ | [`skills/writing-livekit-scenarios/references/connecting-the-agent.md`](skills/writing-livekit-scenarios/references/connecting-the-agent.md) |
-| 13 | ✓ | [`skills/writing-livekit-scenarios/references/risk-coverage.md`](skills/writing-livekit-scenarios/references/risk-coverage.md) |
-| 14 | ✓ | [`skills/writing-livekit-scenarios/references/scenario-craft.md`](skills/writing-livekit-scenarios/references/scenario-craft.md) |
-| 15 | ✓ | [`skills/writing-livekit-scenarios/SKILL.md`](skills/writing-livekit-scenarios/SKILL.md) |
-| 16 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 17 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 18 | → | [`README.md`](README.md) |
+| 8 | ✓ | [`skills/improving-livekit-agents/SKILL.md`](skills/improving-livekit-agents/SKILL.md) |
+| 9 | ✓ | [`skills/operating-livekit-agents/SKILL.md`](skills/operating-livekit-agents/SKILL.md) |
+| 10 | ✓ | [`skills/reading-livekit-docs/SKILL.md`](skills/reading-livekit-docs/SKILL.md) |
+| 11 | ✓ | [`skills/reviewing-livekit-eval-results/SKILL.md`](skills/reviewing-livekit-eval-results/SKILL.md) |
+| 12 | ✓ | [`skills/running-livekit-simulations/SKILL.md`](skills/running-livekit-simulations/SKILL.md) |
+| 13 | ✓ | [`skills/testing-livekit-agents/SKILL.md`](skills/testing-livekit-agents/SKILL.md) |
+| 14 | ✓ | [`skills/writing-livekit-evals/references/first-evals.md`](skills/writing-livekit-evals/references/first-evals.md) |
+| 15 | ✓ | [`skills/writing-livekit-evals/references/labels.md`](skills/writing-livekit-evals/references/labels.md) |
+| 16 | ✓ | [`skills/writing-livekit-evals/SKILL.md`](skills/writing-livekit-evals/SKILL.md) |
+| 17 | ✓ | [`skills/writing-livekit-scenarios/references/connecting-the-agent.md`](skills/writing-livekit-scenarios/references/connecting-the-agent.md) |
+| 18 | ✓ | [`skills/writing-livekit-scenarios/references/risk-coverage.md`](skills/writing-livekit-scenarios/references/risk-coverage.md) |
+| 19 | ✓ | [`skills/writing-livekit-scenarios/references/scenario-craft.md`](skills/writing-livekit-scenarios/references/scenario-craft.md) |
+| 20 | ✓ | [`skills/writing-livekit-scenarios/SKILL.md`](skills/writing-livekit-scenarios/SKILL.md) |
+| 21 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 22 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 23 | → | [`README.md`](README.md) |
 
 ---
 

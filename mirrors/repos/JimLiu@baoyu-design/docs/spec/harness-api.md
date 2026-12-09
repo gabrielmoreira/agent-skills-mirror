@@ -343,7 +343,7 @@ Besides `event`, the notifications are `sample.delta` and `sample.cancel` ([abov
 | `folders/changed` | — | a library folder was made, renamed, pinned, moved or deleted: read `folders` again (an artifact filed in another folder comes as `artifacts/changed`) |
 | `types/changed` | — | types were installed, removed or changed |
 | `harness/changed` | — | adapters or sessions changed |
-| `wake/state` | `artifactId`, `via`, `status?` | how a wake went; `via: "taken"` when the owner session took its waiting wakes from the inbox |
+| `wake/state` | `artifactId`, `via`, `status?` | how a wake went; `via: "taken"` when the owner session took its waiting wakes from the inbox; `via: "events"` when an MCP client of the owner session had an event stream open and took it as it came ([MCP events](../integrating/mcp-events.md)) |
 | `view/context` | `id`, `at` (`url` too, from the Harness API) | the owner's selection on a page changed (best effort) |
 | `embed/origins` | `origins`, `entries` | the result of `embed.origins` changed |
 | `runtime/update` | `current`, `available`, `installed` | an update exists, or was installed |

@@ -114,7 +114,7 @@ Do not prune unit tests solely because recent CI history shows zero failures (su
 1. **Gate dangling publish/deploy jobs first.** When a repository deploys locally or through another channel and leaves registry/deploy secrets unset, unconditional publish/deploy jobs fail every default-branch push. Gate them on explicit `workflow_dispatch` (or explicit release tags) while keeping registry/secret validation gates intact.
 2. **Remove test-framework and fixture overhead without deleting assertions.** Inspect real step logs for silent stalls and repeated work — for example, Playwright's default `gitCommitInfo` plugin runs `git fetch` on `persist-credentials: false` checkouts and can stall for minutes per browser step unless `captureGitInfo: { commit: false, diff: false }` is set; synthetic media/archive fixtures regenerated per test can be cached in-process by content SHA-256; independent serial test files can be run in isolated parallel workers bounded by host/cgroup capacity.
 3. **Add fail-closed path scoping and `concurrency` cancellation** so unrelated edits skip heavy suites and superseded PR runs cancel automatically.
-4. **Retire unwired test files only after verifying module retirement.** Verify test discovery and live-module references before deleting unwired files; an unwired suite covering an active module is a wiring gap, not dead weight.
+4. **Retire unwired or "brittle" test files only after reading the real code.** Verify test discovery and live-module references before deleting unwired files; an unwired suite covering an active module is a wiring gap, not dead weight. Likewise, before rewriting or deleting tests flagged by static scans as brittle source/documentation literal-grep checks, read the actual test code to confirm whether file reads target repository source/docs or temporary fixture JSON/snapshot/compiled-harness files.
 
 For each expensive job, name the behavior it protects and the inputs that can
 change it. Use actual historical diffs for both directions: unrelated business
@@ -278,11 +278,11 @@ authorization boundary, not merely an unmatched label or another repository's ru
 For an agent-owned change, the executing agent reads the exact checks before
 declaring delivery. It resolves authorized defects or reports a concrete blocker
 with the next executor and recovery condition. Do not hand the user dozens of raw
-failure emails as the work queue. For a zero-step spending-limit or billing block
-before an authorized bypass merge, follow
-[pre-merge local CI equivalence](workflow_operations.md#pre-merge-local-ci-equivalence-for-zero-step-budget-blocks);
-preserve the distinction between local evidence and GitHub's observed status, and
-follow the repository's existing merge and reporting contract.
+failure emails as the work queue. For a zero-step spending-limit/billing block or
+repo-wide zero-job `startup_failure` before an authorized bypass or policy-permitted
+merge, follow
+[pre-merge local CI equivalence](workflow_operations.md#pre-merge-local-ci-equivalence-for-zero-step-budget-blocks)
+under the repository's existing merge and reporting contract.
 
 Before reducing notification delivery, verify how failure handling remains
 available: the active task's executor, an existing maintenance process or an

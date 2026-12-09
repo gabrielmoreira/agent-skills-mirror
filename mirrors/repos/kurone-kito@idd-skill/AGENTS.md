@@ -136,7 +136,7 @@ full.
 - **Orchestrator worker cap**: Cap each orchestrator session at 4 workers; remove both the config and enforcing dogfood rule to opt out. See [evidence](docs/repository-policy-evidence.md).
 - **Live status digest**: This repository does not use live status digests; leave existing digests untouched and use the helper only by explicit request. See [evidence](docs/repository-policy-evidence.md).
 - **Provisional decision opt-in**: `dangerouslyAutoDecide` acts only when each class's own switch and matching consumer are ready; only `worktreeRemnant` and `b1Leftover` may replace their stops after saving all data, with every other gate retained. See [evidence](docs/repository-policy-evidence.md).
-- **Repository instructions opt-in**: This repository sets `instructionsSource: repository-local`, so a session can run its own instruction files once the installed gate supports the opt-in; remove both the field and the `instructions-source-dogfood` rule to opt out. See [evidence](docs/repository-policy-evidence.md).
+- **Repository instructions opt-in**: This repository sets `instructionsSource: repository-local`, so an installed gate that supports the opt-in still routes a session here to its own instruction files if a harness reaches that gate; sessions here do not depend on it (see [User-global isolation](#user-global-isolation)). Remove both the field and the `instructions-source-dogfood` rule to opt out. See [evidence](docs/repository-policy-evidence.md).
 <!-- markdownlint-enable MD013 -->
 <!-- dprint-ignore-end -->
 
@@ -350,131 +350,51 @@ feat: add auth system and refactor database layer and update docs
 ## Local Linux CI with nektos/act
 
 `pnpm run ci:act` runs three of this repository's Linux pull-request CI
-jobs locally through [nektos/act](https://github.com/nektos/act), so a
-problem can be caught before a push. It is opt-in and repository-local:
-it is not part of `commands.pre-push-validate` or any other command set,
-and it is not distributed through `idd-template/`.
+jobs locally through [nektos/act](https://github.com/nektos/act). It is
+opt-in and repository-local: it is not part of
+`commands.pre-push-validate` and is not distributed through
+`idd-template/`. See [Local Linux CI with nektos/act](docs/local-linux-ci.md)
+for its prerequisites, the jobs it runs and skips, and known failures.
 
-```sh
-pnpm run ci:act
-```
+## User-global isolation
 
-Run it from a clone or from a linked worktree. The script tests the
-working tree as it stands: act copies the tree into the container, so
-uncommitted changes and untracked files that are not ignored are tested
-too, not only the commit.
+This repository is the IDD source, and its `main` branch is ahead of the
+latest release except at a release cut. A user-global IDD install is a
+released build, so in this repository it is almost always older than the
+checkout. Sessions here do not use the user-global IDD install:
 
-Prerequisites:
+- Do not run `idd-activation` or `idd-onboard --distribution` to decide how
+  a session here starts, and do not follow their stop, bind, or recovery
+  routing. Running this checkout's own helpers for an issue's work, such as
+  its tests, is unaffected.
+- A session that follows the IDD process or opens a skill this repository
+  ships first runs `node scripts/repository-instructions-check.mjs` at the
+  top level of the checkout it starts in and records that folder. It goes
+  on only when the helper's stdout is exactly one JSON object whose
+  `verdict` agrees with the exit code: `match` (exit 0) makes the files
+  under that folder, by absolute path, its process source; `mismatch`
+  (exit 1) makes `git show <defaultCommit>:<path>` its process source. Any
+  other result, a well-formed `unknown` (exit 2) included, stops the
+  session to ask the operator; a delegated worker reports `held`.
+- Before it opens a phase file or a skill, it reads
+  [the instruction source rules](docs/repository-instruction-source.md)
+  from its process source and follows them, re-checks included. It reads
+  the phase files, the paths [For IDD work](#for-idd-work) names, and the
+  skills this repository ships (`issue-authoring` and `idd-spec-audit`,
+  from `skills/<name>/SKILL.md` and the references it names) only from that
+  source, never from a copy outside it, even one the host loads on its own,
+  such as `~/.claude/skills/<name>/` or `~/.agents/skills/<name>/`
+  (observed 2026-12-04, roadmap `#5494`).
 
-- act (tested with act 0.2.89) and a running Docker daemon.
-- A clone whose git common directory is owned by uid and gid 1000:1000.
-  The script checks this and stops with a message otherwise. The jobs run
-  as the image's `node` user, which has a writable HOME. The script uses
-  GNU `stat -c`, so it needs Linux or WSL.
-- Network access when the image is absent locally, to pull it, and when
-  an action is not yet cached, to fetch it. The two `pnpm-boundary` jobs
-  install pnpm and Node at run time, so they need network on every run.
-- A warm pnpm store or network access for the config-dependency install
-  that the first `pnpm run` in a fresh clone or worktree performs.
-- A local `origin/main` ref. `node scripts/audit-docs.mjs` diffs against
-  it, because act's default event carries no base. Fetch it first with
-  `git fetch origin main`.
-
-Each job runs in the image `node:24.21.0-trixie`, selected by tag rather
-than by digest. `--pull=false` pulls only when the tag is absent locally;
-a local copy with the tag is used as it is. The full tag is used rather
-than the `-slim` variant, because the slim image has no `git`; a
-local 2026-10-27 check found `git` missing from the slim image and present
-in the full tag. The script runs these jobs in order and stops at the first
-failure:
-
-- `lint`: the bare-Node lane. It runs the static audits with no dependency
-  installed and no longer runs the test suite (issue `#5182`).
-- `pnpm-boundary`: the aggregate job (issue `#4993`). act runs the jobs it
-  needs first. In this repository they are the `pnpm-boundary-group`
-  shards: `lint` (Node 22 only), `typecheck`, three `test` parts, and
-  `distribution`. Each shard runs
-  `pnpm install --frozen-lockfile --prefer-offline` with `HUSKY=0`, then
-  its own `pnpm run check` groups (a test part runs its own list of test
-  files with `pnpm exec node --test`), and the `distribution` shard also
-  runs `node scripts/check-pnpm-boundary.mjs`. When act does not resolve the
-  repository as `kurone-kito/idd-skill`, the `pnpm-boundary-full` job runs
-  the whole suite instead. Before the first push of PR `#5018`, the shard
-  path (`pnpm-boundary.yml` with `-j pnpm-boundary`) was replayed locally
-  with act 0.2.94. That replay exposed lint and test content failures, both
-  fixed before the push. The `pnpm-boundary-full` fallback path has
-  not been replayed under act.
-- `pnpm-boundary-node22-floor`: the same reusable workflow on the Node
-  version that its `node-version-file: .node-version` input selects, which
-  is Node 22. Under act the `pnpm-boundary` job takes the `node-version`
-  fallback lane, Node 24.x, for its typecheck, test, and distribution shards
-  (an act 0.2.97 dry run of `-j pnpm-boundary` on 2026-11-17 listed no other
-  version for those shards), so the floor job is the only one of the three
-  jobs that runs those shards on Node 22. The lint shard of the
-  `pnpm-boundary` job always runs on Node 22 (issue `#5263`). On GitHub, the
-  `pull_request` matrix runs every shard but lint on Node 22, 24.x, and
-  26.x.
-
-Compared with `commands.pre-push-validate`, the script adds the
-bare-Node run with no installed dependency, the frozen-lockfile install
-with the pnpm boundary check, and the Node 22 floor run. The pre-push
-command set performs none of those.
-
-The test suite can fail when the host is under heavy load, because some
-tests use wall-clock limits: a 2000 ms limit in
-`tests/resume-route-selection.test.mts` and a 700 ms read budget in
-`tests/provider-outage-park-read-runtime.test.mts`. Local act runs of this
-change on 2026-10-27 hit this failure in the lint job's bare-Node test suite
-step, as recorded in pull request `#4773`. Issue `#5182` removed that step,
-and the same test files still run in the `test` parts of the
-`pnpm-boundary` job. Rerun the job on a quieter host before treating such a
-failure as a code defect.
-
-A linked worktree mounts the git common directory read-only at the same
-path, so the checkout inside the container can read the worktree's git
-metadata. The 2026-10-27 probe recorded in issue `#4756` found that the
-worktree's git directory path is absent in the container without the
-mount. A clone needs no extra mount. The job uid matches the owner of the
-common directory, so git accepts the mounted repository without a
-`safe.directory` setting. For a linked worktree, the common directory's
-path must contain no spaces or colons, because the mount is passed to act
-and docker inside an option string.
-
-The container runs with `--init`. Without an init process, the container
-that act starts keeps a killed child process as a zombie, so a liveness
-check still sees the process. On 2026-10-27, in local runs of this change
-recorded in pull request `#4773`, two tests in
-`tests/idd-critique-telemetry-hook.test.mts` failed in two runs without the
-flag: one waits for a hung hook to be killed, the other for a backgrounded
-descendant to be killed. They passed in a third run with the flag. A
-container whose PID 1 was a plain `tail -f` process reproduced the same two
-failures on the same day, and `--init` cleared them.
-
-The jobs the script does not run, and why:
-
-- `idd-doctor`: its checkout pins the commit under test. A 2026-10-27
-  probe showed act downloading that commit from GitHub, so the job checks
-  the pushed commit, not the local tree. `commands.pre-push-validate`
-  runs the same check on the local tree through `pnpm run doctor:github`.
-- `lint-windows`: act's Docker containers cannot provide a Windows
-  runner (preventive; no observed incident yet).
-- `analyze`: CodeQL uploads its results to code scanning with
-  `security-events: write` (preventive; no observed incident yet).
-- `idd-advisory-convergence` and the workflows that review, comment,
-  label, or merge: they read or write GitHub state, so
-  a local run would act on that state (preventive; no observed incident
-  yet).
-
-The image sets no user, so a container would run the jobs as root, and
-root ignores the POSIX permission bits that some tests rely on. The
-script therefore passes `--user 1000:1000`. In the 2026-10-27 probe, the
-grok test in `tests/token-cost-adapter-grok.test.mts`, which reads a file
-with mode `000`, failed as root in `node:24.21.0-trixie-slim` with
-`2 !== 1`, and passed as uid 1000. Other test files, such as
-`tests/idd-config.test.mts` and
-`tests/token-cost-event.test.mts`, depend on the same bits. Some of them
-skip rather than fail as root, so a root run would lose their coverage
-without any failure. The uid is part of the design, not a convenience.
+This rule covers only the user-global IDD install: its entry text, the
+activation gate, the installed skill dispatchers, and its distribution
+state. Other user-global guidance still applies where this file does not
+override it. Helpers still run from this checkout, and their policy
+resolution is unchanged. The rule depends on no installed build, so it
+holds whichever release a user-global install pins. A fix inside the gate
+or the dispatcher reaches this repository only after the install moves to
+a newer release: on 2026-12-08 the installed `v0.18.0` gate still stopped
+a session here (issue `#5580`).
 
 ## For IDD work
 
@@ -527,11 +447,12 @@ generated mirror and must never be edited directly.
 ## Codex issue-authoring route
 
 For Codex CLI, read the canonical issue-authoring bundle explicitly from
-`skills/issue-authoring/`, or install one selected copy under
-`.agents/skills/issue-authoring/` when the target runtime supports native
-skill discovery there. The existing `.claude/skills/issue-authoring/` copy is
-the dogfood route for Claude Code, OpenCode, Grok Build, and Cursor CLI
-compatibility; it is not the
+`skills/issue-authoring/` in the process source that
+[User-global isolation](#user-global-isolation) names. Do not follow a copy
+installed under `.agents/skills/issue-authoring/` (preventive; no observed
+incident yet). The existing
+`.claude/skills/issue-authoring/` copy is the dogfood route for Claude Code,
+OpenCode, Grok Build, and Cursor CLI compatibility; it is not the
 canonical source. Do not add checked-in `.agents/skills/`,
 `.cursor/skills/`, or `.opencode/skills/` mirrors by default
 (preventive; no observed incident yet),

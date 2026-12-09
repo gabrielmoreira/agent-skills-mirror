@@ -42,12 +42,12 @@ border and renders 2px taller):
 | Surface | Height | Write |
 | --- | --- | --- |
 | A row that holds a field or a select: a form, a filter bar, a field and its button, a settings row with a field, a `Modal` footer | 33px | **No size prop** on `Button`, `Input`, `SelectTrigger`, `TabsList`; search `size="sm"` |
-| Page, section and panel headers; a settings row with only a button; an empty-state call to action | 29px | `Button size="sm"`, `size="icon-base"`, `TabsList size="sm"`, search `size="xs"` |
+| Page, section and panel headers; a settings row with only a button; an empty-state call to action | 29px | `Button size="sm"`, icon buttons `size="icon-sm"` (26px), `TabsList size="sm"`, search `size="xs"` |
 | A dense toolbar (file viewer, browser chrome) | 26px | `size="xs"`, `size="icon-sm"` |
 | Hover actions on a list row | 22px | `size="icon-xs"` |
 | Auth, onboarding, marketing | 37px | `Button size="lg"`, `Input size="md"`, `SelectTrigger size="md"` |
 
-- **Names do not match across controls.** Button `sm` is 29px; Input `sm` is 33px. `sm` pairs with `icon-base`, not `icon-sm` (26px). `SelectTrigger` has no 29px size.
+- **Names do not match across controls.** Button `sm` is 29px; Input `sm` is 33px. Every icon-only Button is `icon-sm` (26px); the 29px `icon-base` was removed. `SelectTrigger` has no 29px size.
 - **Variants:** `default` (the one primary action per surface), `outline` (secondary action, empty-state call to action, search, sort, view), `secondary` (item actions, settings-row actions), `ghost` (icon buttons, toolbars, close, row actions), `destructive` (the `ConfirmDialog` confirm only), `link` (inline). Cancel is `outline-ghost`; a `Disclosure` trigger is `popover`. The other 24 variants are legacy.
 - **Never:** `h-*`, `py-*`, `px-*`, `size-*` or `rounded-*` on a control; a size class on an icon inside a control; a size name from memory (`md`, "`lg` is 32px").
 
@@ -156,7 +156,7 @@ Every primitive is in `packages/ui/src/primitives/<name>.tsx`. apps/web imports 
 | Count beside a label | `CountBadge` | Muted text or a `Badge` |
 | Status in a row | A bare `size-4` glyph in `STATUS_TEXT` | A tinted tile in a row |
 | Button size and variant | The step for the surface and the six variants (Controls, above) | `h-*`/`py-*`/`px-*` overrides, legacy variants, sizes from memory |
-| Two or more buttons in a row | `ButtonGroup`, one variant, one height (`sm` + `icon-base`, `xs` + `icon-sm`) | Loose buttons with `gap-1`, mixed steps |
+| Two or more buttons in a row | `ButtonGroup`, one variant, one height (`xs` + `icon-sm`) | Loose buttons with `gap-1`, mixed steps |
 | A settings row | `SettingsRowGroup` + `SettingsRow` (label left, control right) | A label stacked over a full-width field |
 | Form field | `Field`, `FieldLabel`, `FieldGroup` | A raw `<label>` |
 | Search field | `InputGroupSearch` + `InputGroupSearchInput size="sm"` (`xs` in a header); `ExpandableSearch size="sm"` in a page header | A hand-built search input; no `size` (it renders 37px) |

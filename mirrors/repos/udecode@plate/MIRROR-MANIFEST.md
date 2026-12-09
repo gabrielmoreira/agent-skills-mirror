@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `udecode/plate` — 26 default patterns, 0 followed patterns, 47 file(s) materialized.
+Mirror of `udecode/plate` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `udecode/plate` — 26 default patterns, 0 followed patterns, 47 file(
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 47 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -78,34 +78,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`templates/plate-playground-template/.agents/skills/react/SKILL.md`](templates/plate-playground-template/.agents/skills/react/SKILL.md) |
 | 18 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/cli.md`](templates/plate-playground-template/.agents/skills/shadcn/cli.md) |
 | 19 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/customization.md`](templates/plate-playground-template/.agents/skills/shadcn/customization.md) |
-| 20 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/registry.md`](templates/plate-playground-template/.agents/skills/shadcn/registry.md) |
-| 21 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/SKILL.md`](templates/plate-playground-template/.agents/skills/shadcn/SKILL.md) |
-| 22 | ✓ | [`templates/plate-playground-template/.agents/skills/testing/SKILL.md`](templates/plate-playground-template/.agents/skills/testing/SKILL.md) |
-| 23 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-composition-patterns/AGENTS.md`](templates/plate-playground-template/.agents/skills/vercel-composition-patterns/AGENTS.md) |
-| 24 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-composition-patterns/SKILL.md`](templates/plate-playground-template/.agents/skills/vercel-composition-patterns/SKILL.md) |
-| 25 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-react-best-practices/AGENTS.md`](templates/plate-playground-template/.agents/skills/vercel-react-best-practices/AGENTS.md) |
-| 26 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md`](templates/plate-playground-template/.agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md) |
-| 27 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-react-best-practices/rules/async-defer-await.md`](templates/plate-playground-template/.agents/skills/vercel-react-best-practices/rules/async-defer-await.md) |
-| 28 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md`](templates/plate-playground-template/.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md) |
-| 29 | ✓ | [`templates/plate-playground-template/.agents/skills/vercel-react-best-practices/SKILL.md`](templates/plate-playground-template/.agents/skills/vercel-react-best-practices/SKILL.md) |
-| 30 | ✓ | [`templates/plate-playground-template/AGENTS.md`](templates/plate-playground-template/AGENTS.md) |
-| 31 | ✓ | [`templates/plate-template/.agents/skills/browser-debug-setup/SKILL.md`](templates/plate-template/.agents/skills/browser-debug-setup/SKILL.md) |
-| 32 | ✓ | [`templates/plate-template/.agents/skills/components/SKILL.md`](templates/plate-template/.agents/skills/components/SKILL.md) |
-| 33 | ✓ | [`templates/plate-template/.agents/skills/react/SKILL.md`](templates/plate-template/.agents/skills/react/SKILL.md) |
-| 34 | ✓ | [`templates/plate-template/.agents/skills/shadcn/cli.md`](templates/plate-template/.agents/skills/shadcn/cli.md) |
-| 35 | ✓ | [`templates/plate-template/.agents/skills/shadcn/customization.md`](templates/plate-template/.agents/skills/shadcn/customization.md) |
-| 36 | ✓ | [`templates/plate-template/.agents/skills/shadcn/registry.md`](templates/plate-template/.agents/skills/shadcn/registry.md) |
-| 37 | ✓ | [`templates/plate-template/.agents/skills/shadcn/SKILL.md`](templates/plate-template/.agents/skills/shadcn/SKILL.md) |
-| 38 | ✓ | [`templates/plate-template/.agents/skills/testing/SKILL.md`](templates/plate-template/.agents/skills/testing/SKILL.md) |
-| 39 | ✓ | [`templates/plate-template/.agents/skills/vercel-composition-patterns/AGENTS.md`](templates/plate-template/.agents/skills/vercel-composition-patterns/AGENTS.md) |
-| 40 | ✓ | [`templates/plate-template/.agents/skills/vercel-composition-patterns/SKILL.md`](templates/plate-template/.agents/skills/vercel-composition-patterns/SKILL.md) |
-| 41 | ✓ | [`templates/plate-template/.agents/skills/vercel-react-best-practices/AGENTS.md`](templates/plate-template/.agents/skills/vercel-react-best-practices/AGENTS.md) |
-| 42 | ✓ | [`templates/plate-template/.agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md`](templates/plate-template/.agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md) |
-| 43 | ✓ | [`templates/plate-template/.agents/skills/vercel-react-best-practices/rules/async-defer-await.md`](templates/plate-template/.agents/skills/vercel-react-best-practices/rules/async-defer-await.md) |
-| 44 | ✓ | [`templates/plate-template/.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md`](templates/plate-template/.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md) |
-| 45 | ✓ | [`templates/plate-template/.agents/skills/vercel-react-best-practices/SKILL.md`](templates/plate-template/.agents/skills/vercel-react-best-practices/SKILL.md) |
-| 46 | ✓ | [`templates/plate-template/AGENTS.md`](templates/plate-template/AGENTS.md) |
-| 47 | ✓ | [`tooling/preset/AGENTS.md`](tooling/preset/AGENTS.md) |
+| 20 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/design-system-page.md`](templates/plate-playground-template/.agents/skills/shadcn/design-system-page.md) |
+| 21 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/design-system.md`](templates/plate-playground-template/.agents/skills/shadcn/design-system.md) |
+| 22 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/registry.md`](templates/plate-playground-template/.agents/skills/shadcn/registry.md) |
+| 23 | ✓ | [`templates/plate-playground-template/.agents/skills/shadcn/SKILL.md`](templates/plate-playground-template/.agents/skills/shadcn/SKILL.md) |
+| 24 | ✓ | [`templates/plate-playground-template/.agents/skills/testing/SKILL.md`](templates/plate-playground-template/.agents/skills/testing/SKILL.md) |
+| 25 | ✓ | [`templates/plate-playground-template/AGENTS.md`](templates/plate-playground-template/AGENTS.md) |
+| 26 | ✓ | [`templates/plate-template/.agents/skills/browser-debug-setup/SKILL.md`](templates/plate-template/.agents/skills/browser-debug-setup/SKILL.md) |
+| 27 | ✓ | [`templates/plate-template/.agents/skills/components/SKILL.md`](templates/plate-template/.agents/skills/components/SKILL.md) |
+| 28 | ✓ | [`templates/plate-template/.agents/skills/react/SKILL.md`](templates/plate-template/.agents/skills/react/SKILL.md) |
+| 29 | ✓ | [`templates/plate-template/.agents/skills/shadcn/cli.md`](templates/plate-template/.agents/skills/shadcn/cli.md) |
+| 30 | ✓ | [`templates/plate-template/.agents/skills/shadcn/customization.md`](templates/plate-template/.agents/skills/shadcn/customization.md) |
+| 31 | ✓ | [`templates/plate-template/.agents/skills/shadcn/design-system-page.md`](templates/plate-template/.agents/skills/shadcn/design-system-page.md) |
+| 32 | ✓ | [`templates/plate-template/.agents/skills/shadcn/design-system.md`](templates/plate-template/.agents/skills/shadcn/design-system.md) |
+| 33 | ✓ | [`templates/plate-template/.agents/skills/shadcn/registry.md`](templates/plate-template/.agents/skills/shadcn/registry.md) |
+| 34 | ✓ | [`templates/plate-template/.agents/skills/shadcn/SKILL.md`](templates/plate-template/.agents/skills/shadcn/SKILL.md) |
+| 35 | ✓ | [`templates/plate-template/.agents/skills/testing/SKILL.md`](templates/plate-template/.agents/skills/testing/SKILL.md) |
+| 36 | ✓ | [`templates/plate-template/AGENTS.md`](templates/plate-template/AGENTS.md) |
+| 37 | ✓ | [`tooling/preset/AGENTS.md`](tooling/preset/AGENTS.md) |
 
 ---
 

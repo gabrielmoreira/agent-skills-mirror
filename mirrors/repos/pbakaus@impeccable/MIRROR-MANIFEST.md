@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pbakaus/impeccable` — 26 default patterns, 0 followed patterns, 718 file(s) materialized.
+Mirror of `pbakaus/impeccable` — 26 default patterns, 0 followed patterns, 717 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pbakaus/impeccable` — 26 default patterns, 0 followed patterns, 718
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 718 |
+| Files         | 717 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -706,77 +706,76 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 645 | ✓ | [`skill/reference/doctor.md`](skill/reference/doctor.md) |
 | 646 | ✓ | [`skill/reference/document.md`](skill/reference/document.md) |
 | 647 | ✓ | [`skill/reference/extract.md`](skill/reference/extract.md) |
-| 648 | ✓ | [`skill/reference/foundations.md`](skill/reference/foundations.md) |
-| 649 | ✓ | [`skill/reference/generate.md`](skill/reference/generate.md) |
-| 650 | ✓ | [`skill/reference/harden.md`](skill/reference/harden.md) |
-| 651 | ✓ | [`skill/reference/hooks.md`](skill/reference/hooks.md) |
-| 652 | ✓ | [`skill/reference/init.md`](skill/reference/init.md) |
-| 653 | ✓ | [`skill/reference/ios.md`](skill/reference/ios.md) |
-| 654 | ✓ | [`skill/reference/layout.md`](skill/reference/layout.md) |
-| 655 | ✓ | [`skill/reference/live-setup.md`](skill/reference/live-setup.md) |
-| 656 | ✓ | [`skill/reference/live.md`](skill/reference/live.md) |
-| 657 | ✓ | [`skill/reference/mode-operate.md`](skill/reference/mode-operate.md) |
-| 658 | ✓ | [`skill/reference/mode-persuade.md`](skill/reference/mode-persuade.md) |
-| 659 | ✓ | [`skill/reference/mode-read.md`](skill/reference/mode-read.md) |
-| 660 | ✓ | [`skill/reference/new-work-comp.md`](skill/reference/new-work-comp.md) |
-| 661 | ✓ | [`skill/reference/new-work-world.md`](skill/reference/new-work-world.md) |
-| 662 | ✓ | [`skill/reference/new-work.md`](skill/reference/new-work.md) |
-| 663 | ✓ | [`skill/reference/onboard.md`](skill/reference/onboard.md) |
-| 664 | ✓ | [`skill/reference/operate.md`](skill/reference/operate.md) |
-| 665 | ✓ | [`skill/reference/optimize.md`](skill/reference/optimize.md) |
-| 666 | ✓ | [`skill/reference/overdrive.md`](skill/reference/overdrive.md) |
-| 667 | ✓ | [`skill/reference/polish.md`](skill/reference/polish.md) |
-| 668 | ✓ | [`skill/reference/quieter.md`](skill/reference/quieter.md) |
-| 669 | ✓ | [`skill/reference/region-map.md`](skill/reference/region-map.md) |
-| 670 | ✓ | [`skill/reference/routing.md`](skill/reference/routing.md) |
-| 671 | ✓ | [`skill/reference/shape.md`](skill/reference/shape.md) |
-| 672 | ✓ | [`skill/reference/typeset.md`](skill/reference/typeset.md) |
-| 673 | ✓ | [`skill/reference/visualize.md`](skill/reference/visualize.md) |
-| 674 | ✓ | [`skill/scripts/command-metadata.json`](skill/scripts/command-metadata.json) |
-| 675 | ✓ | [`skill/scripts/data/font-index-failures.json`](skill/scripts/data/font-index-failures.json) |
-| 676 | ✓ | [`skill/scripts/data/font-index.json`](skill/scripts/data/font-index.json) |
-| 677 | ✓ | [`skill/scripts/engine-checksums.txt`](skill/scripts/engine-checksums.txt) |
-| 678 | ✓ | [`skill/scripts/impeccable`](skill/scripts/impeccable) |
-| 679 | ✓ | [`skill/scripts/impeccable.cmd`](skill/scripts/impeccable.cmd) |
-| 680 | ✓ | [`skill/scripts/live-browser-dom.js`](skill/scripts/live-browser-dom.js) |
-| 681 | ✓ | [`skill/scripts/live-browser-ignores.js`](skill/scripts/live-browser-ignores.js) |
-| 682 | ✓ | [`skill/scripts/live-browser-session.js`](skill/scripts/live-browser-session.js) |
-| 683 | ✓ | [`skill/scripts/live-browser.js`](skill/scripts/live-browser.js) |
-| 684 | ✓ | [`skill/scripts/modern-screenshot.umd.js`](skill/scripts/modern-screenshot.umd.js) |
-| 685 | ✓ | [`skill/scripts/VERSION`](skill/scripts/VERSION) |
-| 686 | ✓ | [`skill/SKILL.src.md`](skill/SKILL.src.md) |
-| 687 | ✓ | [`tests/fixtures/mode-rules-skill-partial/reference/mode-operate.md`](tests/fixtures/mode-rules-skill-partial/reference/mode-operate.md) |
-| 688 | ✓ | [`tests/fixtures/mode-rules-skill/reference/mode-operate.md`](tests/fixtures/mode-rules-skill/reference/mode-operate.md) |
-| 689 | ✓ | [`tests/fixtures/mode-rules-skill/reference/mode-persuade.md`](tests/fixtures/mode-rules-skill/reference/mode-persuade.md) |
-| 690 | ✓ | [`tests/fixtures/mode-rules-skill/reference/mode-read.md`](tests/fixtures/mode-rules-skill/reference/mode-read.md) |
-| 691 | ✓ | [`tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable/SKILL.md) |
-| 692 | ✓ | [`tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md`](tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md) |
-| 693 | ✓ | [`tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md) |
-| 694 | ✓ | [`tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md) |
-| 695 | ✓ | [`workspace/custom-skills/impeccable/reference/adapt.native.md`](workspace/custom-skills/impeccable/reference/adapt.native.md) |
-| 696 | ✓ | [`workspace/custom-skills/impeccable/reference/android.md`](workspace/custom-skills/impeccable/reference/android.md) |
-| 697 | ✓ | [`workspace/custom-skills/impeccable/reference/animate.md`](workspace/custom-skills/impeccable/reference/animate.md) |
-| 698 | ✓ | [`workspace/custom-skills/impeccable/reference/audit.md`](workspace/custom-skills/impeccable/reference/audit.md) |
-| 699 | ✓ | [`workspace/custom-skills/impeccable/reference/audit.native.md`](workspace/custom-skills/impeccable/reference/audit.native.md) |
-| 700 | ✓ | [`workspace/custom-skills/impeccable/reference/component-review.md`](workspace/custom-skills/impeccable/reference/component-review.md) |
-| 701 | ✓ | [`workspace/custom-skills/impeccable/reference/craft-floor.md`](workspace/custom-skills/impeccable/reference/craft-floor.md) |
-| 702 | ✓ | [`workspace/custom-skills/impeccable/reference/critique-rubric.md`](workspace/custom-skills/impeccable/reference/critique-rubric.md) |
-| 703 | ✓ | [`workspace/custom-skills/impeccable/reference/critique.md`](workspace/custom-skills/impeccable/reference/critique.md) |
-| 704 | ✓ | [`workspace/custom-skills/impeccable/reference/document.md`](workspace/custom-skills/impeccable/reference/document.md) |
-| 705 | ✓ | [`workspace/custom-skills/impeccable/reference/init.md`](workspace/custom-skills/impeccable/reference/init.md) |
-| 706 | ✓ | [`workspace/custom-skills/impeccable/reference/ios.md`](workspace/custom-skills/impeccable/reference/ios.md) |
-| 707 | ✓ | [`workspace/custom-skills/impeccable/reference/live-setup.md`](workspace/custom-skills/impeccable/reference/live-setup.md) |
-| 708 | ✓ | [`workspace/custom-skills/impeccable/reference/live.md`](workspace/custom-skills/impeccable/reference/live.md) |
-| 709 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-operate.md`](workspace/custom-skills/impeccable/reference/mode-operate.md) |
-| 710 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-persuade.md`](workspace/custom-skills/impeccable/reference/mode-persuade.md) |
-| 711 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-read.md`](workspace/custom-skills/impeccable/reference/mode-read.md) |
-| 712 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work-comp.md`](workspace/custom-skills/impeccable/reference/new-work-comp.md) |
-| 713 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work-world.md`](workspace/custom-skills/impeccable/reference/new-work-world.md) |
-| 714 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work.md`](workspace/custom-skills/impeccable/reference/new-work.md) |
-| 715 | ✓ | [`workspace/custom-skills/impeccable/reference/region-map.md`](workspace/custom-skills/impeccable/reference/region-map.md) |
-| 716 | ✓ | [`workspace/custom-skills/impeccable/reference/shape.md`](workspace/custom-skills/impeccable/reference/shape.md) |
-| 717 | ✓ | [`workspace/custom-skills/impeccable/reference/visualize.md`](workspace/custom-skills/impeccable/reference/visualize.md) |
-| 718 | ✓ | [`workspace/custom-skills/impeccable/SKILL.md`](workspace/custom-skills/impeccable/SKILL.md) |
+| 648 | ✓ | [`skill/reference/generate.md`](skill/reference/generate.md) |
+| 649 | ✓ | [`skill/reference/harden.md`](skill/reference/harden.md) |
+| 650 | ✓ | [`skill/reference/hooks.md`](skill/reference/hooks.md) |
+| 651 | ✓ | [`skill/reference/init.md`](skill/reference/init.md) |
+| 652 | ✓ | [`skill/reference/ios.md`](skill/reference/ios.md) |
+| 653 | ✓ | [`skill/reference/layout.md`](skill/reference/layout.md) |
+| 654 | ✓ | [`skill/reference/live-setup.md`](skill/reference/live-setup.md) |
+| 655 | ✓ | [`skill/reference/live.md`](skill/reference/live.md) |
+| 656 | ✓ | [`skill/reference/mode-operate.md`](skill/reference/mode-operate.md) |
+| 657 | ✓ | [`skill/reference/mode-persuade.md`](skill/reference/mode-persuade.md) |
+| 658 | ✓ | [`skill/reference/mode-read.md`](skill/reference/mode-read.md) |
+| 659 | ✓ | [`skill/reference/new-work-comp.md`](skill/reference/new-work-comp.md) |
+| 660 | ✓ | [`skill/reference/new-work-world.md`](skill/reference/new-work-world.md) |
+| 661 | ✓ | [`skill/reference/new-work.md`](skill/reference/new-work.md) |
+| 662 | ✓ | [`skill/reference/onboard.md`](skill/reference/onboard.md) |
+| 663 | ✓ | [`skill/reference/operate.md`](skill/reference/operate.md) |
+| 664 | ✓ | [`skill/reference/optimize.md`](skill/reference/optimize.md) |
+| 665 | ✓ | [`skill/reference/overdrive.md`](skill/reference/overdrive.md) |
+| 666 | ✓ | [`skill/reference/polish.md`](skill/reference/polish.md) |
+| 667 | ✓ | [`skill/reference/quieter.md`](skill/reference/quieter.md) |
+| 668 | ✓ | [`skill/reference/region-map.md`](skill/reference/region-map.md) |
+| 669 | ✓ | [`skill/reference/routing.md`](skill/reference/routing.md) |
+| 670 | ✓ | [`skill/reference/shape.md`](skill/reference/shape.md) |
+| 671 | ✓ | [`skill/reference/typeset.md`](skill/reference/typeset.md) |
+| 672 | ✓ | [`skill/reference/visualize.md`](skill/reference/visualize.md) |
+| 673 | ✓ | [`skill/scripts/command-metadata.json`](skill/scripts/command-metadata.json) |
+| 674 | ✓ | [`skill/scripts/data/font-index-failures.json`](skill/scripts/data/font-index-failures.json) |
+| 675 | ✓ | [`skill/scripts/data/font-index.json`](skill/scripts/data/font-index.json) |
+| 676 | ✓ | [`skill/scripts/engine-checksums.txt`](skill/scripts/engine-checksums.txt) |
+| 677 | ✓ | [`skill/scripts/impeccable`](skill/scripts/impeccable) |
+| 678 | ✓ | [`skill/scripts/impeccable.cmd`](skill/scripts/impeccable.cmd) |
+| 679 | ✓ | [`skill/scripts/live-browser-dom.js`](skill/scripts/live-browser-dom.js) |
+| 680 | ✓ | [`skill/scripts/live-browser-ignores.js`](skill/scripts/live-browser-ignores.js) |
+| 681 | ✓ | [`skill/scripts/live-browser-session.js`](skill/scripts/live-browser-session.js) |
+| 682 | ✓ | [`skill/scripts/live-browser.js`](skill/scripts/live-browser.js) |
+| 683 | ✓ | [`skill/scripts/modern-screenshot.umd.js`](skill/scripts/modern-screenshot.umd.js) |
+| 684 | ✓ | [`skill/scripts/VERSION`](skill/scripts/VERSION) |
+| 685 | ✓ | [`skill/SKILL.src.md`](skill/SKILL.src.md) |
+| 686 | ✓ | [`tests/fixtures/mode-rules-skill-partial/reference/mode-operate.md`](tests/fixtures/mode-rules-skill-partial/reference/mode-operate.md) |
+| 687 | ✓ | [`tests/fixtures/mode-rules-skill/reference/mode-operate.md`](tests/fixtures/mode-rules-skill/reference/mode-operate.md) |
+| 688 | ✓ | [`tests/fixtures/mode-rules-skill/reference/mode-persuade.md`](tests/fixtures/mode-rules-skill/reference/mode-persuade.md) |
+| 689 | ✓ | [`tests/fixtures/mode-rules-skill/reference/mode-read.md`](tests/fixtures/mode-rules-skill/reference/mode-read.md) |
+| 690 | ✓ | [`tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable/SKILL.md) |
+| 691 | ✓ | [`tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md`](tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md) |
+| 692 | ✓ | [`tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md) |
+| 693 | ✓ | [`tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md`](tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md) |
+| 694 | ✓ | [`workspace/custom-skills/impeccable/reference/adapt.native.md`](workspace/custom-skills/impeccable/reference/adapt.native.md) |
+| 695 | ✓ | [`workspace/custom-skills/impeccable/reference/android.md`](workspace/custom-skills/impeccable/reference/android.md) |
+| 696 | ✓ | [`workspace/custom-skills/impeccable/reference/animate.md`](workspace/custom-skills/impeccable/reference/animate.md) |
+| 697 | ✓ | [`workspace/custom-skills/impeccable/reference/audit.md`](workspace/custom-skills/impeccable/reference/audit.md) |
+| 698 | ✓ | [`workspace/custom-skills/impeccable/reference/audit.native.md`](workspace/custom-skills/impeccable/reference/audit.native.md) |
+| 699 | ✓ | [`workspace/custom-skills/impeccable/reference/component-review.md`](workspace/custom-skills/impeccable/reference/component-review.md) |
+| 700 | ✓ | [`workspace/custom-skills/impeccable/reference/craft-floor.md`](workspace/custom-skills/impeccable/reference/craft-floor.md) |
+| 701 | ✓ | [`workspace/custom-skills/impeccable/reference/critique-rubric.md`](workspace/custom-skills/impeccable/reference/critique-rubric.md) |
+| 702 | ✓ | [`workspace/custom-skills/impeccable/reference/critique.md`](workspace/custom-skills/impeccable/reference/critique.md) |
+| 703 | ✓ | [`workspace/custom-skills/impeccable/reference/document.md`](workspace/custom-skills/impeccable/reference/document.md) |
+| 704 | ✓ | [`workspace/custom-skills/impeccable/reference/init.md`](workspace/custom-skills/impeccable/reference/init.md) |
+| 705 | ✓ | [`workspace/custom-skills/impeccable/reference/ios.md`](workspace/custom-skills/impeccable/reference/ios.md) |
+| 706 | ✓ | [`workspace/custom-skills/impeccable/reference/live-setup.md`](workspace/custom-skills/impeccable/reference/live-setup.md) |
+| 707 | ✓ | [`workspace/custom-skills/impeccable/reference/live.md`](workspace/custom-skills/impeccable/reference/live.md) |
+| 708 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-operate.md`](workspace/custom-skills/impeccable/reference/mode-operate.md) |
+| 709 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-persuade.md`](workspace/custom-skills/impeccable/reference/mode-persuade.md) |
+| 710 | ✓ | [`workspace/custom-skills/impeccable/reference/mode-read.md`](workspace/custom-skills/impeccable/reference/mode-read.md) |
+| 711 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work-comp.md`](workspace/custom-skills/impeccable/reference/new-work-comp.md) |
+| 712 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work-world.md`](workspace/custom-skills/impeccable/reference/new-work-world.md) |
+| 713 | ✓ | [`workspace/custom-skills/impeccable/reference/new-work.md`](workspace/custom-skills/impeccable/reference/new-work.md) |
+| 714 | ✓ | [`workspace/custom-skills/impeccable/reference/region-map.md`](workspace/custom-skills/impeccable/reference/region-map.md) |
+| 715 | ✓ | [`workspace/custom-skills/impeccable/reference/shape.md`](workspace/custom-skills/impeccable/reference/shape.md) |
+| 716 | ✓ | [`workspace/custom-skills/impeccable/reference/visualize.md`](workspace/custom-skills/impeccable/reference/visualize.md) |
+| 717 | ✓ | [`workspace/custom-skills/impeccable/SKILL.md`](workspace/custom-skills/impeccable/SKILL.md) |
 
 ---
 

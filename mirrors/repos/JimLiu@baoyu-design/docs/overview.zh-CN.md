@@ -26,7 +26,7 @@
 | --- | --- |
 | **直接编辑 + AI 评论闭环** | 改个标题、挪张便利贴、调个公式或文案，自己动手一秒搞定，不必每次微调都给 Agent 发提示词；需要大改时，在具体幻灯片、画板、单元格、文本或视频时间点上锚定评论，点 **Send to agent** 即可交回 Agent 处理。 |
 | **开放格式、本地优先** | 每个作品都是硬盘上的普通文件夹（`project/`、`db/`、`sheet/`、`doc/`）。无厂商锁定、无需账号、不强制上传云端，离线可用，天然方便备份和 Git 管理。 |
-| **不绑定任何 Agent 或模型** | 一套本地 daemon、一个 `/open-artifacts` skill、标准 MCP 工具（`Artifact`、`ArtifactData`、`ArtifactComments`、`ShowArtifact`）外加命令行回退。支持 Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、DeepSeek Harness、ChatGPT 以及任意支持命令行的 Agent，模型任选。 |
+| **不绑定任何 Agent 或模型** | 一套本地 daemon、一个 `/open-artifacts` skill、标准 MCP 工具（`Artifact`、`ArtifactData`、`ArtifactComments`、`ShowArtifact`）外加命令行回退。支持 Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、DeepSeek Harness、ChatGPT 以及任意支持命令行的 Agent，模型任选。 |
 | **专用编辑器 + 真正可用的导出** | 不是简陋的通用 HTML 预览框，而是针对每种场景打造的原生级体验：WebGL2 无限画布、Rust/WASM 电子表格公式引擎、全屏演讲者模式、直连 MCP 数据源的实时看板、带修订建议的文档、按时间渲染的动画引擎，支持导出 PPTX、PDF、XLSX、DOCX、PNG、MP4、GIF、HTML 等格式。 |
 | **可复用的设计系统** | 在 **Design System** 作品中一次沉淀品牌色、字体、间距、实时组件预览和素材，即可安装到 **Design**、**Slides**、**Data** 和 **Motion** 中复用，保证视觉与品牌一致。 |
 | **默认私密，按需自托管** | 默认仅在本机 `127.0.0.1` 运行。需要协作时可一键局域网分享，或发布到你自己的 Open Artifacts [站点](hosting.zh-CN.md)（内网服务器、自有服务器 Docker + Caddy，或 Cloudflare Workers + D1 + Durable Objects），即使关机也能多人实时协作。 |

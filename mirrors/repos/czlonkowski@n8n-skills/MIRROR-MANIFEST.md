@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `czlonkowski/n8n-skills` — 26 default patterns, 0 followed patterns, 87 file(s) materialized.
+Mirror of `czlonkowski/n8n-skills` — 26 default patterns, 0 followed patterns, 88 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `czlonkowski/n8n-skills` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 87 |
+| Files         | 88 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -128,24 +128,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 67 | ✓ | [`skills/n8n-self-hosting/SINGLE_MODE.md`](skills/n8n-self-hosting/SINGLE_MODE.md) |
 | 68 | ✓ | [`skills/n8n-self-hosting/SKILL.md`](skills/n8n-self-hosting/SKILL.md) |
 | 69 | ✓ | [`skills/n8n-self-hosting/TASK_RUNNERS.md`](skills/n8n-self-hosting/TASK_RUNNERS.md) |
-| 70 | ✓ | [`skills/n8n-subworkflows/NAMING_AND_DISCOVERY.md`](skills/n8n-subworkflows/NAMING_AND_DISCOVERY.md) |
-| 71 | ✓ | [`skills/n8n-subworkflows/README.md`](skills/n8n-subworkflows/README.md) |
-| 72 | ✓ | [`skills/n8n-subworkflows/SKILL.md`](skills/n8n-subworkflows/SKILL.md) |
-| 73 | ✓ | [`skills/n8n-subworkflows/SUBWORKFLOW_PATTERNS.md`](skills/n8n-subworkflows/SUBWORKFLOW_PATTERNS.md) |
-| 74 | ✓ | [`skills/n8n-validation-expert/ERROR_CATALOG.md`](skills/n8n-validation-expert/ERROR_CATALOG.md) |
-| 75 | ✓ | [`skills/n8n-validation-expert/FALSE_POSITIVES.md`](skills/n8n-validation-expert/FALSE_POSITIVES.md) |
-| 76 | ✓ | [`skills/n8n-validation-expert/README.md`](skills/n8n-validation-expert/README.md) |
-| 77 | ✓ | [`skills/n8n-validation-expert/REVIEW_CHECKLIST.md`](skills/n8n-validation-expert/REVIEW_CHECKLIST.md) |
-| 78 | ✓ | [`skills/n8n-validation-expert/SKILL.md`](skills/n8n-validation-expert/SKILL.md) |
-| 79 | ✓ | [`skills/n8n-workflow-patterns/ai_agent_workflow.md`](skills/n8n-workflow-patterns/ai_agent_workflow.md) |
-| 80 | ✓ | [`skills/n8n-workflow-patterns/database_operations.md`](skills/n8n-workflow-patterns/database_operations.md) |
-| 81 | ✓ | [`skills/n8n-workflow-patterns/http_api_integration.md`](skills/n8n-workflow-patterns/http_api_integration.md) |
-| 82 | ✓ | [`skills/n8n-workflow-patterns/README.md`](skills/n8n-workflow-patterns/README.md) |
-| 83 | ✓ | [`skills/n8n-workflow-patterns/scheduled_tasks.md`](skills/n8n-workflow-patterns/scheduled_tasks.md) |
-| 84 | ✓ | [`skills/n8n-workflow-patterns/SKILL.md`](skills/n8n-workflow-patterns/SKILL.md) |
-| 85 | ✓ | [`skills/n8n-workflow-patterns/webhook_processing.md`](skills/n8n-workflow-patterns/webhook_processing.md) |
-| 86 | ✓ | [`skills/using-n8n-mcp-skills/README.md`](skills/using-n8n-mcp-skills/README.md) |
-| 87 | ✓ | [`skills/using-n8n-mcp-skills/SKILL.md`](skills/using-n8n-mcp-skills/SKILL.md) |
+| 70 | ✓ | [`skills/n8n-self-hosting/UPGRADE.md`](skills/n8n-self-hosting/UPGRADE.md) |
+| 71 | ✓ | [`skills/n8n-subworkflows/NAMING_AND_DISCOVERY.md`](skills/n8n-subworkflows/NAMING_AND_DISCOVERY.md) |
+| 72 | ✓ | [`skills/n8n-subworkflows/README.md`](skills/n8n-subworkflows/README.md) |
+| 73 | ✓ | [`skills/n8n-subworkflows/SKILL.md`](skills/n8n-subworkflows/SKILL.md) |
+| 74 | ✓ | [`skills/n8n-subworkflows/SUBWORKFLOW_PATTERNS.md`](skills/n8n-subworkflows/SUBWORKFLOW_PATTERNS.md) |
+| 75 | ✓ | [`skills/n8n-validation-expert/ERROR_CATALOG.md`](skills/n8n-validation-expert/ERROR_CATALOG.md) |
+| 76 | ✓ | [`skills/n8n-validation-expert/FALSE_POSITIVES.md`](skills/n8n-validation-expert/FALSE_POSITIVES.md) |
+| 77 | ✓ | [`skills/n8n-validation-expert/README.md`](skills/n8n-validation-expert/README.md) |
+| 78 | ✓ | [`skills/n8n-validation-expert/REVIEW_CHECKLIST.md`](skills/n8n-validation-expert/REVIEW_CHECKLIST.md) |
+| 79 | ✓ | [`skills/n8n-validation-expert/SKILL.md`](skills/n8n-validation-expert/SKILL.md) |
+| 80 | ✓ | [`skills/n8n-workflow-patterns/ai_agent_workflow.md`](skills/n8n-workflow-patterns/ai_agent_workflow.md) |
+| 81 | ✓ | [`skills/n8n-workflow-patterns/database_operations.md`](skills/n8n-workflow-patterns/database_operations.md) |
+| 82 | ✓ | [`skills/n8n-workflow-patterns/http_api_integration.md`](skills/n8n-workflow-patterns/http_api_integration.md) |
+| 83 | ✓ | [`skills/n8n-workflow-patterns/README.md`](skills/n8n-workflow-patterns/README.md) |
+| 84 | ✓ | [`skills/n8n-workflow-patterns/scheduled_tasks.md`](skills/n8n-workflow-patterns/scheduled_tasks.md) |
+| 85 | ✓ | [`skills/n8n-workflow-patterns/SKILL.md`](skills/n8n-workflow-patterns/SKILL.md) |
+| 86 | ✓ | [`skills/n8n-workflow-patterns/webhook_processing.md`](skills/n8n-workflow-patterns/webhook_processing.md) |
+| 87 | ✓ | [`skills/using-n8n-mcp-skills/README.md`](skills/using-n8n-mcp-skills/README.md) |
+| 88 | ✓ | [`skills/using-n8n-mcp-skills/SKILL.md`](skills/using-n8n-mcp-skills/SKILL.md) |
 
 ---
 

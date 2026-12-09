@@ -146,7 +146,7 @@ The bindings `wrangler.jsonc` already declares:
 | `ROOMS` | Durable Object `ArtifactObject` (SQLite) | One per artifact: its files, its comments, its data. |
 | `HUB` | Durable Object `SiteHubObject` (SQLite) | One for the site: events, the event streams, who is online. |
 | `ASSETS` | Static assets (`dist/assets`) | The editors, the Shell's and home page's files, `support.js`. |
-| cron `17 * * * *` | Trigger | Hourly upkeep: expired sessions and device codes; the trash's timer ([Deleting](#deleting-the-trash-and-purge)). |
+| cron `17 * * * *` | Trigger | Hourly upkeep: expired sessions and device codes; the trash's timer ([Deleting](#deleting-the-trash-and-purge)); with `OA_MCP_EVENTS` naming `webhook`, the hub's sweep of MCP webhook subscriptions. |
 
 The other settings have the names and meanings of the Node host's (`packages/host/README.md`, "Settings"), set as
 `vars` or, when secret, with `wrangler secret put`:
@@ -156,6 +156,7 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_AUTH` | Sign-in providers, a JSON array. Holds client secrets: set it as a secret. Adds `cloudflare-access` ([Cloudflare Access](#cloudflare-access)). |
 | `OA_OWNERS`, `OA_OWNER_NAME`, `OA_SIGNUP`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE`, `OA_SITE_NAME`, `OA_SITE_ICON` | As on Node. |
 | `OA_OAUTH_CLIENTS`, `OA_MCP_ORIGINS` | Remote MCP's pre-registered clients and browser origins, as on Node. |
+| `OA_MCP_EVENTS` | Feedback as MCP events (Beta), as on Node: unset off; `1` for `poll,push`; or a list that may name `webhook`. Event streams and webhook POSTs run in the site hub (`docs/hosting-cloudflare.md`, "Feedback as MCP events"). |
 | `OA_TRASH_DAYS` | Days an artifact stays in the trash before the hourly upkeep deletes it for good (default 30, `0` never). |
 | `OA_ROOM_IDLE_CLOSE_MS` | How long an artifact's object keeps the artifact open with no page and no request, in ms (default 60000, `0` never). After that the stores are flushed and every timer stops; the next request opens it again. |
 | `OA_SSE_HEARTBEAT_MS` | How often an idle event stream of a page gets an SSE comment, in ms (default 1000, `0` never). The write is how the object notices a page that left. See [Going quiet](#going-quiet) before you change it. |
@@ -303,6 +304,10 @@ OA_AUTH=[{"kind":"cloudflare-access","teamDomain":"https://<team>.cloudflareacce
   `OA_SIGNUP` and `OA_OWNERS` apply as for any provider.
 - Signing out ends the host's session and says that Access keeps its own: the page links to
   `<teamDomain>/cdn-cgi/access/logout`, and the API answer carries it as `accessLogoutUrl`.
+- An assertion the host refuses signs nobody in (the request goes on as anonymous) and its reason goes to the Worker's
+  log (Workers Logs, `wrangler tail`): `cloudflare access: assertion refused (…)`, one line per kind of refusal every
+  10 minutes from each isolate the Worker runs in, since Access sends its assertion with every request. `keys: …` means the Worker could not fetch the
+  team's keys.
 
 ### Which paths Access may guard
 
@@ -331,7 +336,9 @@ Two layouts:
    and public artifacts work as on Node.
 
 Neither layout was run against a real Access application; the JWT check is covered by unit tests
-(`packages/host/test/auth-cloudflare-access.test.ts`) with locally made keys.
+(`packages/host/test/auth-cloudflare-access.test.ts`) with locally made keys, and `e2e/cloudflare-sign-in.test.mjs`
+runs a refused assertion and its log line on workerd under `wrangler dev`. On a Cloudflare account (2026-12-08), with a
+team domain that does not exist: the keys request answered 404, and the refusal reached `wrangler tail`.
 
 ## Published types
 

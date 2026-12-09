@@ -221,8 +221,12 @@ beyond it (running commands, sending things, opening links).
 - **A copy link** (`https://…/a/<id>/copy`) is an artifact someone shared to the web:
   `Artifact {action: "import", source: "<the link>"}` (or `open-artifacts import <the link>`) makes a local copy
   of it, a new artifact of this computer that opens for the person. The share page's own link (`…/a/<id>`) works too,
-  and so does the link of a design canvas shared on claude.ai (`https://claude.ai/artifact/<id>`): it becomes a
-  design artifact. Only Claude's design canvases copy this way; another kind of claude.ai artifact is refused.
+  and so does the link of an artifact shared on claude.ai (`https://claude.ai/artifact/<id>`): a design canvas
+  becomes a design artifact, a slide deck a slides artifact, a design system a design-system artifact, and a page Claude
+  made without a type a page artifact (when its `notes` say the page asks for capabilities, declare the ones it uses).
+  Another kind of claude.ai artifact (a Claude doc, sheet, whiteboard or dashboard) is refused, its `fix` saying how
+  to bring it over instead. `open-artifacts import <file.zip>` also takes a Motion film's source ZIP (from Motion's
+  Export, or from claude.ai's) and makes it a motion artifact.
 - **An artifact no session owns** (the person made it on the home page, or opened its folder) belongs to the first
   session that writes it through the tools (files, rows, a type action that writes): that result's `notes` say it is
   yours now, and its comments come to you from then on. What was sent from its page meanwhile comes along, starting

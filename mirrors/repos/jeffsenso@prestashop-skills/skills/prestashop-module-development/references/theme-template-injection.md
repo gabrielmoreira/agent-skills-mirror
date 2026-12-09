@@ -113,7 +113,7 @@ public function eject(string $templatePath): bool
 
 ### NEVER use `Theme::getThemes()`
 
-`Theme` is a legacy PS class. It is not autoloaded in the **Symfony console context** (`php bin/console pr:mo install mymodule`). Calling it throws `Class "Theme" not found`.
+`Theme` is a legacy PS class. It is not autoloaded in the **Symfony console context** (`php bin/console prestashop:module install mymodule`). Calling it throws `Class "Theme" not found`.
 
 ### ALWAYS use `scandir(_PS_ALL_THEMES_DIR_)`
 

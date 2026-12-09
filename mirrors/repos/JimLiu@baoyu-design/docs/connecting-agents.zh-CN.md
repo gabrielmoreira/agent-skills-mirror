@@ -272,7 +272,12 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 | `CODEX_THREAD_ID` | Codex |
 | `ANTIGRAVITY_AGENT`、`ANTIGRAVITY_CONVERSATION_ID` | Antigravity |
 | `GROK_AGENT`、`GROK_SESSION_ID` | Grok Build |
-| 每个 Agent 应用配置的 `sessionEnv` | `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` 里的配置，以及 Open Artifacts 自带的配置（自带的没有比上面更多的变量） |
+| `CODEBUDDY_SESSION_ID` | WorkBuddy |
+| `HERMES_AGENT`、`HERMES_SESSION_KEY` | Hermes Agent |
+| `PI_CODING_AGENT`、`PI_SESSION_ID` | Pi |
+| `OMP_BASH_SESSION` | OMP |
+| `DOUBAO_OFFICE_AGENT_NAME`、`MCP_VM_CONVERSATION_ID` | 豆包工作 |
+| 每个 Agent 应用配置的 `markers` 和 `sessionEnv` | `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` 里的配置，以及 Open Artifacts 自带的配置（自带的没有比上面更多的变量） |
 
 `remote status`、`remote list`、`daemon …` 和 Agent 自己的工具不受影响。在这里只设了 `CLAUDE_CODE_SESSION_ID` 时运行过：
 
@@ -454,6 +459,8 @@ link: published art_0mwrwucojb833c54804e959cb to work by itself
 | GitHub Copilot CLI | 启动 `copilot` 的环境里的 `OPEN_ARTIFACTS_REMOTE`，或者 `preset.json` | 同 Claude Code | 用探针运行过；VS Code 的 agent 模式没试 |
 | Antigravity | `preset.json` | `preset.json`、命令行或分享面板 | 读了文档；没有运行 |
 | Grok Build | 启动 `grok` 的环境里的 `OPEN_ARTIFACTS_REMOTE`，或者 `preset.json` | 同 Claude Code | 用探针运行过 |
+| WorkBuddy | 插件的 `remote` 设置项，WorkBuddy 里没有设置它的地方（在 `~/.workbuddy-ai/settings.json` 的 `pluginConfigs["open-artifacts@open-artifacts"].options.remote`）；或者 `preset.json` | `preset.json`、命令行或分享面板 | 从应用的文件里查到设置存放的位置；没有端到端运行过 |
+| 豆包工作 | **只能用 `preset.json`。** 插件没有设置项，它的 Agent 运行命令的环境你也设不了 | `preset.json`、命令行或分享面板 | 读了代码；没有运行 |
 | DeepSeek Harness | 它运行时的环境，或者 `preset.json` | 同 Claude Code | 读了插件代码；没有运行 |
 | 网页版 ChatGPT | `open-artifacts chatgpt` 的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |
 | 任何带 skill 的 Agent | Agent 运行 `open-artifacts` 时的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |
@@ -501,6 +508,11 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 就能做一个这种作品，指令是那段说明之后的 `SKILL.md`。已下架的类型会被拒绝（对发布者是 `not_granted`，对其他人就像不存在
 的类型）。没有工具能发布、修改或取消发布类型：这些由人在自己的电脑上或类型的页面上做
 （见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。
+
+发给 Agent 的评论和请求，会在远程 MCP 客户端下一次点名这个作品的工具调用里送到，或在 `ArtifactComments {action: "wait"}` 里。
+站点运营者设了 `OA_MCP_EVENTS`（Beta）时，用 MCP 修订版 `2026-07-28` 和 Events 扩展通信的客户端，可以改为让它们以
+`artifact.feedback` 事件推过来：通过 `events/poll`、`events/stream`，或者在站点提供 `webhook` 时，签名后 POST 到一个 URL。
+一个连接收到它读过或写过的作品上的反馈，只收一次。详见 [MCP 事件](integrating/mcp-events.zh-CN.md)。
 
 ## 仪表盘和它的数据
 

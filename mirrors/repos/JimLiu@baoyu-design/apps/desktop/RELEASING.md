@@ -78,6 +78,10 @@ it, the Windows job builds and tests the Windows candidate and uploads it as `op
 
 ## Publish
 
+Every release of Open Artifacts publishes Desktop at the same version: the `desktop-v<VERSION>` tag goes on the same
+commit as the runtime's `v<VERSION>`, and both are pushed together (`AGENTS.md`, Releasing). Nothing tags Desktop for
+you; a version without its tag leaves the updater and the website's download on the previous Desktop.
+
 1. Raise desktop `package.json` / `package-lock.json` with the runtime and other packages. Write the matching
    `CHANGELOG.md` entry and run `node scripts/changelog.mjs --check <version>`.
 2. Commit the tested sources and push to `main`. Tag that commit as `desktop-v<MAJOR>.<MINOR>.<PATCH>` and push the tag.

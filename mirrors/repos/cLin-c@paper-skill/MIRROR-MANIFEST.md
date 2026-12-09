@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `cLin-c/paper-skill` — 26 default patterns, 25 followed patterns, 28 file(s) materialized.
+Mirror of `cLin-c/paper-skill` — 26 default patterns, 26 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `cLin-c/paper-skill` — 26 default patterns, 25 followed patterns, 28
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 25 |
-| Files         | 28 |
+| Followed pats | 26 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,6 +68,7 @@ Mirror of `cLin-c/paper-skill` — 26 default patterns, 25 followed patterns, 28
 - `references/venues/ieee-tro.md`
 - `references/prompt-bank.md`
 - `references/personal-writing-style.md`
+- `references/page-budget.md`
 - `references/section-guides/paragraph-architecture.md`
 - `references/section-guides/abstract.md`
 - `references/section-guides/introduction.md`
@@ -92,25 +93,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | → | [`quality-gates.md`](quality-gates.md) |
 | 8 | → | [`references/figure-prompts.md`](references/figure-prompts.md) |
 | 9 | → | [`references/output-contracts.md`](references/output-contracts.md) |
-| 10 | → | [`references/paper-writing-prompts.md`](references/paper-writing-prompts.md) |
-| 11 | → | [`references/personal-writing-style.md`](references/personal-writing-style.md) |
-| 12 | → | [`references/prompt-bank.md`](references/prompt-bank.md) |
-| 13 | → | [`references/reporting-guidelines.md`](references/reporting-guidelines.md) |
-| 14 | → | [`references/section-guides/abstract.md`](references/section-guides/abstract.md) |
-| 15 | → | [`references/section-guides/discussion-conclusion.md`](references/section-guides/discussion-conclusion.md) |
-| 16 | → | [`references/section-guides/experiments.md`](references/section-guides/experiments.md) |
-| 17 | → | [`references/section-guides/introduction.md`](references/section-guides/introduction.md) |
-| 18 | → | [`references/section-guides/method.md`](references/section-guides/method.md) |
-| 19 | → | [`references/section-guides/paragraph-architecture.md`](references/section-guides/paragraph-architecture.md) |
-| 20 | → | [`references/section-guides/related-work.md`](references/section-guides/related-work.md) |
-| 21 | → | [`references/venues/ieee-tro.md`](references/venues/ieee-tro.md) |
-| 22 | → | [`references/verification-policy.md`](references/verification-policy.md) |
-| 23 | → | [`workflows/figure-audit.md`](workflows/figure-audit.md) |
-| 24 | → | [`workflows/full-verification.md`](workflows/full-verification.md) |
-| 25 | → | [`workflows/literature-review.md`](workflows/literature-review.md) |
-| 26 | → | [`workflows/paper-system-eight-steps.md`](workflows/paper-system-eight-steps.md) |
-| 27 | → | [`workflows/reference-tools.md`](workflows/reference-tools.md) |
-| 28 | → | [`workflows/submission-package.md`](workflows/submission-package.md) |
+| 10 | → | [`references/page-budget.md`](references/page-budget.md) |
+| 11 | → | [`references/paper-writing-prompts.md`](references/paper-writing-prompts.md) |
+| 12 | → | [`references/personal-writing-style.md`](references/personal-writing-style.md) |
+| 13 | → | [`references/prompt-bank.md`](references/prompt-bank.md) |
+| 14 | → | [`references/reporting-guidelines.md`](references/reporting-guidelines.md) |
+| 15 | → | [`references/section-guides/abstract.md`](references/section-guides/abstract.md) |
+| 16 | → | [`references/section-guides/discussion-conclusion.md`](references/section-guides/discussion-conclusion.md) |
+| 17 | → | [`references/section-guides/experiments.md`](references/section-guides/experiments.md) |
+| 18 | → | [`references/section-guides/introduction.md`](references/section-guides/introduction.md) |
+| 19 | → | [`references/section-guides/method.md`](references/section-guides/method.md) |
+| 20 | → | [`references/section-guides/paragraph-architecture.md`](references/section-guides/paragraph-architecture.md) |
+| 21 | → | [`references/section-guides/related-work.md`](references/section-guides/related-work.md) |
+| 22 | → | [`references/venues/ieee-tro.md`](references/venues/ieee-tro.md) |
+| 23 | → | [`references/verification-policy.md`](references/verification-policy.md) |
+| 24 | → | [`workflows/figure-audit.md`](workflows/figure-audit.md) |
+| 25 | → | [`workflows/full-verification.md`](workflows/full-verification.md) |
+| 26 | → | [`workflows/literature-review.md`](workflows/literature-review.md) |
+| 27 | → | [`workflows/paper-system-eight-steps.md`](workflows/paper-system-eight-steps.md) |
+| 28 | → | [`workflows/reference-tools.md`](workflows/reference-tools.md) |
+| 29 | → | [`workflows/submission-package.md`](workflows/submission-package.md) |
 
 ---
 

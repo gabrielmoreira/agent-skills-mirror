@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kurone-kito/idd-skill` — 26 default patterns, 5 followed patterns, 71 file(s) materialized.
+Mirror of `kurone-kito/idd-skill` — 26 default patterns, 7 followed patterns, 74 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `kurone-kito/idd-skill` — 26 default patterns, 5 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 71 |
+| Followed pats | 7 |
+| Files         | 74 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,6 +54,8 @@ Mirror of `kurone-kito/idd-skill` — 26 default patterns, 5 followed patterns, 
 - `docs/ai-strategy.md`
 - `docs/typescript-sources.md`
 - `docs/repository-policy-evidence.md`
+- `docs/local-linux-ci.md`
+- `docs/repository-instruction-source.md`
 - `docs/idd-workflow.md`
 - `docs/user-global-install.md`
 
@@ -121,19 +123,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 56 | ✓ | [`idd-template/docs/idd-helper-scripts.md`](idd-template/docs/idd-helper-scripts.md) |
 | 57 | ✓ | [`idd-template/docs/idd-resume-detail.md`](idd-template/docs/idd-resume-detail.md) |
 | 58 | ✓ | [`idd-template/docs/idd-review-policy-profiles.md`](idd-template/docs/idd-review-policy-profiles.md) |
-| 59 | ✓ | [`idd-template/docs/idd-worktree-setup.md`](idd-template/docs/idd-worktree-setup.md) |
-| 60 | ✓ | [`idd-template/docs/policy-constants.md`](idd-template/docs/policy-constants.md) |
-| 61 | ✓ | [`skills/idd-spec-audit/references/report-template.md`](skills/idd-spec-audit/references/report-template.md) |
-| 62 | ✓ | [`skills/idd-spec-audit/SKILL.md`](skills/idd-spec-audit/SKILL.md) |
-| 63 | ✓ | [`skills/issue-authoring/references/contract.md`](skills/issue-authoring/references/contract.md) |
-| 64 | ✓ | [`skills/issue-authoring/references/draft-patterns.md`](skills/issue-authoring/references/draft-patterns.md) |
-| 65 | ✓ | [`skills/issue-authoring/references/workflow-boundary.md`](skills/issue-authoring/references/workflow-boundary.md) |
-| 66 | ✓ | [`skills/issue-authoring/SKILL.md`](skills/issue-authoring/SKILL.md) |
-| 67 | → | [`docs/ai-strategy.md`](docs/ai-strategy.md) |
-| 68 | → | [`docs/idd-workflow.md`](docs/idd-workflow.md) |
-| 69 | → | [`docs/repository-policy-evidence.md`](docs/repository-policy-evidence.md) |
-| 70 | → | [`docs/typescript-sources.md`](docs/typescript-sources.md) |
-| 71 | → | [`docs/user-global-install.md`](docs/user-global-install.md) |
+| 59 | ✓ | [`idd-template/docs/idd-workflow.md`](idd-template/docs/idd-workflow.md) |
+| 60 | ✓ | [`idd-template/docs/idd-worktree-setup.md`](idd-template/docs/idd-worktree-setup.md) |
+| 61 | ✓ | [`idd-template/docs/policy-constants.md`](idd-template/docs/policy-constants.md) |
+| 62 | ✓ | [`skills/idd-spec-audit/references/report-template.md`](skills/idd-spec-audit/references/report-template.md) |
+| 63 | ✓ | [`skills/idd-spec-audit/SKILL.md`](skills/idd-spec-audit/SKILL.md) |
+| 64 | ✓ | [`skills/issue-authoring/references/contract.md`](skills/issue-authoring/references/contract.md) |
+| 65 | ✓ | [`skills/issue-authoring/references/draft-patterns.md`](skills/issue-authoring/references/draft-patterns.md) |
+| 66 | ✓ | [`skills/issue-authoring/references/workflow-boundary.md`](skills/issue-authoring/references/workflow-boundary.md) |
+| 67 | ✓ | [`skills/issue-authoring/SKILL.md`](skills/issue-authoring/SKILL.md) |
+| 68 | → | [`docs/ai-strategy.md`](docs/ai-strategy.md) |
+| 69 | → | [`docs/idd-workflow.md`](docs/idd-workflow.md) |
+| 70 | → | [`docs/local-linux-ci.md`](docs/local-linux-ci.md) |
+| 71 | → | [`docs/repository-instruction-source.md`](docs/repository-instruction-source.md) |
+| 72 | → | [`docs/repository-policy-evidence.md`](docs/repository-policy-evidence.md) |
+| 73 | → | [`docs/typescript-sources.md`](docs/typescript-sources.md) |
+| 74 | → | [`docs/user-global-install.md`](docs/user-global-install.md) |
 
 ---
 

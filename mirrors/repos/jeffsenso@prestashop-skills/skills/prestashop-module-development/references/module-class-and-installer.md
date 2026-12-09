@@ -323,9 +323,9 @@ class FixturesInstaller
 
 ## FixturesInstaller — MANDATORY: use `Db::getInstance()`, never Doctrine or SymfonyContainer
 
-**`SymfonyContainer::getInstance()` returns `null` during `pr:mo` (Symfony console install).**
+**`SymfonyContainer::getInstance()` returns `null` during `prestashop:module install` (Symfony console).**
 
-Root cause: `SymfonyContainer::getInstance()` reads `global $kernel`. In the Symfony console context used by `php bin/console pr:mo install mymodule`, `$kernel` is never set as a global, so the method always returns `null`. Any Doctrine ORM calls silently do nothing.
+Root cause: `SymfonyContainer::getInstance()` reads `global $kernel`. In the Symfony console context used by `php bin/console prestashop:module install mymodule`, `$kernel` is never set as a global, so the method always returns `null`. Any Doctrine ORM calls silently do nothing.
 
 **`Db::getInstance()` is always available** — in web requests, console commands, and install hooks.
 

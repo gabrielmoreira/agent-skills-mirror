@@ -23,7 +23,7 @@ allowed-tools:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/sync-gbrain/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/sync-gbrain/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/sync-gbrain/sections/preamble.md`
 
@@ -223,7 +223,7 @@ gets the actionable remediation message.
 
 ## Step 1.6: Transcript consent
 
-Claude Code and Codex session transcripts are ingested only when
+Claude Code, Codex, and Gemini CLI session transcripts are ingested only when
 `transcript_ingest_mode` is `recent` (last 90 days), `all` (all history) or
 `new@<UTC time>` (only sessions that start after it), optionally narrowed to
 the repos in `transcript_repos` (the value then ends in `+repos`).
@@ -259,7 +259,7 @@ bun --no-env-file --config=/dev/null run ~/.claude/skills/gstack/bin/gstack-memo
 
 If both report `Total files in window: 0`, ask yes/no: "Ingest coding-agent
 sessions as they appear?" Yes means `recent`, No stores `off`. Otherwise
-AskUserQuestion: name both sources (Claude Code and Codex sessions from every
+AskUserQuestion: name all three sources (Claude Code, Codex, and Gemini CLI sessions from every
 project on this machine that repo policy allows), the counts from the two
 probes, and the destination: the local brain (`gbrain_engine` from Step 1:
 PGLite or Supabase) or, in remote-http mode, the artifacts repo the remote

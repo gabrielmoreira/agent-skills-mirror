@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `can1357/oh-my-pi` — 26 default patterns, 0 followed patterns, 31 file(s) materialized.
+Mirror of `can1357/oh-my-pi` — 26 default patterns, 0 followed patterns, 32 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `can1357/oh-my-pi` — 26 default patterns, 0 followed patterns, 31 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 31 |
+| Files         | 32 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -90,6 +90,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 29 | ✓ | [`packages/coding-agent/test/fixtures/skills/valid-skill/SKILL.md`](packages/coding-agent/test/fixtures/skills/valid-skill/SKILL.md) |
 | 30 | ✓ | [`packages/coding-agent/test/marketplace/fixtures/valid-marketplace/plugins/hello-plugin/skills/greet/SKILL.md`](packages/coding-agent/test/marketplace/fixtures/valid-marketplace/plugins/hello-plugin/skills/greet/SKILL.md) |
 | 31 | ✓ | [`python/robomp/AGENTS.md`](python/robomp/AGENTS.md) |
+| 32 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
 
 ---
 

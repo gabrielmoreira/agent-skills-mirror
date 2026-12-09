@@ -64,9 +64,8 @@ artifact, Files, Calendar, Inbox, Memory) opens with `ProjectPageHeader`
    (Spaces) puts `ExpandableSearch` (`size="sm"`,
    `buttonVariant="outline"`) in the header, before sort
    ([`tabs-and-search.md`](tabs-and-search.md), Search).
-4. **Sizes.** Every action is 29px tall: `size="sm"` for a labelled button,
-   `size="icon-base"` for an icon button. No `xs`, no `icon-sm` in a page
-   header. An icon inside a button takes no size class: the Button sets
+4. **Sizes.** A labelled button is `size="sm"` (29px). An icon button is
+   `size="icon-sm"` (26px), as everywhere: the 29px `icon-base` was removed. An icon inside a button takes no size class: the Button sets
    `size-4`.
 5. **Variants.** The page's primary action ("New space", "New goal",
    "New doc") is the default variant, last, with `PlusIcon`. Item actions on
@@ -75,7 +74,7 @@ artifact, Files, Calendar, Inbox, Memory) opens with `ProjectPageHeader`
 6. **Spacing between actions.** The header's actions are separate buttons
    8px apart, not one `ButtonGroup`. The only group in a header is a
    segmented choice of one value (Apps' grid density): `ButtonGroup` of
-   `outline` `icon-base` buttons with `aria-pressed`; the chosen one adds
+   `outline` `icon-sm` buttons with `aria-pressed`; the chosen one adds
    `bg-secondary text-foreground`, the others are `text-muted-foreground`.
 7. **Sort.** `SortMenu` offers the page's orders as radio rows (Last
    activity, Name, Date created). `useStoredSort(key, orders, fallback)`

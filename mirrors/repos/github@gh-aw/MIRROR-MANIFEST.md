@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `github/gh-aw` — 26 default patterns, 2 followed patterns, 153 file(s) materialized.
+Mirror of `github/gh-aw` — 26 default patterns, 2 followed patterns, 154 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `github/gh-aw` — 26 default patterns, 2 followed patterns, 153 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 153 |
+| Files         | 154 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -90,7 +90,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 28 | ✓ | [`.github/skills/checkout-credential-review/SKILL.md`](.github/skills/checkout-credential-review/SKILL.md) |
 | 29 | ✓ | [`.github/skills/console-rendering/SKILL.md`](.github/skills/console-rendering/SKILL.md) |
 | 30 | ✓ | [`.github/skills/copilot-review/SKILL.md`](.github/skills/copilot-review/SKILL.md) |
-| 31 | ✓ | [`.github/skills/cracktro/SKILL.md`](.github/skills/cracktro/SKILL.md) |
+| 31 | ✓ | [`.github/skills/cracktro-setup/SKILL.md`](.github/skills/cracktro-setup/SKILL.md) |
 | 32 | ✓ | [`.github/skills/create-canvas/SKILL.md`](.github/skills/create-canvas/SKILL.md) |
 | 33 | ✓ | [`.github/skills/create-connector/SKILL.md`](.github/skills/create-connector/SKILL.md) |
 | 34 | ✓ | [`.github/skills/custom-agents/SKILL.md`](.github/skills/custom-agents/SKILL.md) |
@@ -135,84 +135,85 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 73 | ✓ | [`.github/skills/pr-finisher/SKILL.md`](.github/skills/pr-finisher/SKILL.md) |
 | 74 | ✓ | [`.github/skills/pr-to-go-linter/SKILL.md`](.github/skills/pr-to-go-linter/SKILL.md) |
 | 75 | ✓ | [`.github/skills/prompt-token-efficiency/SKILL.md`](.github/skills/prompt-token-efficiency/SKILL.md) |
-| 76 | ✓ | [`.github/skills/reporting/SKILL.md`](.github/skills/reporting/SKILL.md) |
-| 77 | ✓ | [`.github/skills/resolve-merge-conflicts/SKILL.md`](.github/skills/resolve-merge-conflicts/SKILL.md) |
-| 78 | ✓ | [`.github/skills/restricted-tool-triage/SKILL.md`](.github/skills/restricted-tool-triage/SKILL.md) |
-| 79 | ✓ | [`.github/skills/retrieve-public-aw-workflows/SKILL.md`](.github/skills/retrieve-public-aw-workflows/SKILL.md) |
-| 80 | ✓ | [`.github/skills/review-agentic-workflows/SKILL.md`](.github/skills/review-agentic-workflows/SKILL.md) |
-| 81 | ✓ | [`.github/skills/safe-output-target-deferral/SKILL.md`](.github/skills/safe-output-target-deferral/SKILL.md) |
-| 82 | ✓ | [`.github/skills/security-advisory-compat-enforcer/SKILL.md`](.github/skills/security-advisory-compat-enforcer/SKILL.md) |
-| 83 | ✓ | [`.github/skills/sergo-examples/SKILL.md`](.github/skills/sergo-examples/SKILL.md) |
-| 84 | ✓ | [`.github/skills/skillz-integration/SKILL.md`](.github/skills/skillz-integration/SKILL.md) |
-| 85 | ✓ | [`.github/skills/speech-audio-encoding/SKILL.md`](.github/skills/speech-audio-encoding/SKILL.md) |
-| 86 | ✓ | [`.github/skills/ssl/SKILL.md`](.github/skills/ssl/SKILL.md) |
-| 87 | ✓ | [`.github/skills/statistics-infographic/SKILL.md`](.github/skills/statistics-infographic/SKILL.md) |
-| 88 | ✓ | [`.github/skills/temporary-id-safe-output/SKILL.md`](.github/skills/temporary-id-safe-output/SKILL.md) |
-| 89 | ✓ | [`.github/skills/top-public-aw-repositories/SKILL.md`](.github/skills/top-public-aw-repositories/SKILL.md) |
-| 90 | ✓ | [`.github/skills/workflow-step-summaries/SKILL.md`](.github/skills/workflow-step-summaries/SKILL.md) |
-| 91 | ✓ | [`.github/workflows/go-fan.md`](.github/workflows/go-fan.md) |
-| 92 | ✓ | [`.squad/templates/copilot-instructions.md`](.squad/templates/copilot-instructions.md) |
-| 93 | ✓ | [`.squad/templates/skills/agent-collaboration/SKILL.md`](.squad/templates/skills/agent-collaboration/SKILL.md) |
-| 94 | ✓ | [`.squad/templates/skills/agent-conduct/SKILL.md`](.squad/templates/skills/agent-conduct/SKILL.md) |
-| 95 | ✓ | [`.squad/templates/skills/architectural-proposals/SKILL.md`](.squad/templates/skills/architectural-proposals/SKILL.md) |
-| 96 | ✓ | [`.squad/templates/skills/ci-validation-gates/SKILL.md`](.squad/templates/skills/ci-validation-gates/SKILL.md) |
-| 97 | ✓ | [`.squad/templates/skills/cli-wiring/SKILL.md`](.squad/templates/skills/cli-wiring/SKILL.md) |
-| 98 | ✓ | [`.squad/templates/skills/client-compatibility/SKILL.md`](.squad/templates/skills/client-compatibility/SKILL.md) |
-| 99 | ✓ | [`.squad/templates/skills/coordinator-init-mode/SKILL.md`](.squad/templates/skills/coordinator-init-mode/SKILL.md) |
-| 100 | ✓ | [`.squad/templates/skills/coordinator-response-mode/SKILL.md`](.squad/templates/skills/coordinator-response-mode/SKILL.md) |
-| 101 | ✓ | [`.squad/templates/skills/coordinator-source-of-truth/SKILL.md`](.squad/templates/skills/coordinator-source-of-truth/SKILL.md) |
-| 102 | ✓ | [`.squad/templates/skills/cross-machine-coordination/SKILL.md`](.squad/templates/skills/cross-machine-coordination/SKILL.md) |
-| 103 | ✓ | [`.squad/templates/skills/cross-squad-communication/SKILL.md`](.squad/templates/skills/cross-squad-communication/SKILL.md) |
-| 104 | ✓ | [`.squad/templates/skills/cross-squad/SKILL.md`](.squad/templates/skills/cross-squad/SKILL.md) |
-| 105 | ✓ | [`.squad/templates/skills/distributed-mesh/SKILL.md`](.squad/templates/skills/distributed-mesh/SKILL.md) |
-| 106 | ✓ | [`.squad/templates/skills/docs-standards/SKILL.md`](.squad/templates/skills/docs-standards/SKILL.md) |
-| 107 | ✓ | [`.squad/templates/skills/e2e-template-testing/SKILL.md`](.squad/templates/skills/e2e-template-testing/SKILL.md) |
-| 108 | ✓ | [`.squad/templates/skills/economy-mode/SKILL.md`](.squad/templates/skills/economy-mode/SKILL.md) |
-| 109 | ✓ | [`.squad/templates/skills/error-recovery/SKILL.md`](.squad/templates/skills/error-recovery/SKILL.md) |
-| 110 | ✓ | [`.squad/templates/skills/external-comms/SKILL.md`](.squad/templates/skills/external-comms/SKILL.md) |
-| 111 | ✓ | [`.squad/templates/skills/fact-checking/SKILL.md`](.squad/templates/skills/fact-checking/SKILL.md) |
-| 112 | ✓ | [`.squad/templates/skills/gh-auth-isolation/SKILL.md`](.squad/templates/skills/gh-auth-isolation/SKILL.md) |
-| 113 | ✓ | [`.squad/templates/skills/git-workflow/SKILL.md`](.squad/templates/skills/git-workflow/SKILL.md) |
-| 114 | ✓ | [`.squad/templates/skills/github-multi-account/SKILL.md`](.squad/templates/skills/github-multi-account/SKILL.md) |
-| 115 | ✓ | [`.squad/templates/skills/history-hygiene/SKILL.md`](.squad/templates/skills/history-hygiene/SKILL.md) |
-| 116 | ✓ | [`.squad/templates/skills/humanizer/SKILL.md`](.squad/templates/skills/humanizer/SKILL.md) |
-| 117 | ✓ | [`.squad/templates/skills/init-mode/SKILL.md`](.squad/templates/skills/init-mode/SKILL.md) |
-| 118 | ✓ | [`.squad/templates/skills/iterative-retrieval/SKILL.md`](.squad/templates/skills/iterative-retrieval/SKILL.md) |
-| 119 | ✓ | [`.squad/templates/skills/model-selection/SKILL.md`](.squad/templates/skills/model-selection/SKILL.md) |
-| 120 | ✓ | [`.squad/templates/skills/nap/SKILL.md`](.squad/templates/skills/nap/SKILL.md) |
-| 121 | ✓ | [`.squad/templates/skills/notification-routing/SKILL.md`](.squad/templates/skills/notification-routing/SKILL.md) |
-| 122 | ✓ | [`.squad/templates/skills/personal-squad/SKILL.md`](.squad/templates/skills/personal-squad/SKILL.md) |
-| 123 | ✓ | [`.squad/templates/skills/pr-review-response/SKILL.md`](.squad/templates/skills/pr-review-response/SKILL.md) |
-| 124 | ✓ | [`.squad/templates/skills/pr-screenshots/SKILL.md`](.squad/templates/skills/pr-screenshots/SKILL.md) |
-| 125 | ✓ | [`.squad/templates/skills/project-conventions/SKILL.md`](.squad/templates/skills/project-conventions/SKILL.md) |
-| 126 | ✓ | [`.squad/templates/skills/ralph-two-pass-scan/SKILL.md`](.squad/templates/skills/ralph-two-pass-scan/SKILL.md) |
-| 127 | ✓ | [`.squad/templates/skills/reflect/SKILL.md`](.squad/templates/skills/reflect/SKILL.md) |
-| 128 | ✓ | [`.squad/templates/skills/release-process/SKILL.md`](.squad/templates/skills/release-process/SKILL.md) |
-| 129 | ✓ | [`.squad/templates/skills/reskill/SKILL.md`](.squad/templates/skills/reskill/SKILL.md) |
-| 130 | ✓ | [`.squad/templates/skills/retro-enforcement/SKILL.md`](.squad/templates/skills/retro-enforcement/SKILL.md) |
-| 131 | ✓ | [`.squad/templates/skills/reviewer-protocol/SKILL.md`](.squad/templates/skills/reviewer-protocol/SKILL.md) |
-| 132 | ✓ | [`.squad/templates/skills/secret-handling/SKILL.md`](.squad/templates/skills/secret-handling/SKILL.md) |
-| 133 | ✓ | [`.squad/templates/skills/session-recovery/SKILL.md`](.squad/templates/skills/session-recovery/SKILL.md) |
-| 134 | ✓ | [`.squad/templates/skills/squad-commands/SKILL.md`](.squad/templates/skills/squad-commands/SKILL.md) |
-| 135 | ✓ | [`.squad/templates/skills/squad-conventions/SKILL.md`](.squad/templates/skills/squad-conventions/SKILL.md) |
-| 136 | ✓ | [`.squad/templates/skills/squad-help/SKILL.md`](.squad/templates/skills/squad-help/SKILL.md) |
-| 137 | ✓ | [`.squad/templates/skills/squad-version-check/SKILL.md`](.squad/templates/skills/squad-version-check/SKILL.md) |
-| 138 | ✓ | [`.squad/templates/skills/squad/SKILL.md`](.squad/templates/skills/squad/SKILL.md) |
-| 139 | ✓ | [`.squad/templates/skills/test-discipline/SKILL.md`](.squad/templates/skills/test-discipline/SKILL.md) |
-| 140 | ✓ | [`.squad/templates/skills/tiered-memory/SKILL.md`](.squad/templates/skills/tiered-memory/SKILL.md) |
-| 141 | ✓ | [`.squad/templates/skills/versioning-policy/SKILL.md`](.squad/templates/skills/versioning-policy/SKILL.md) |
-| 142 | ✓ | [`.squad/templates/skills/windows-compatibility/SKILL.md`](.squad/templates/skills/windows-compatibility/SKILL.md) |
-| 143 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 144 | ✓ | [`docs/src/content/docs/engines/claude.md`](docs/src/content/docs/engines/claude.md) |
-| 145 | ✓ | [`docs/src/content/docs/engines/gemini.md`](docs/src/content/docs/engines/gemini.md) |
-| 146 | ✓ | [`docs/src/content/docs/reference/engines/claude.md`](docs/src/content/docs/reference/engines/claude.md) |
-| 147 | ✓ | [`docs/src/content/docs/reference/engines/gemini.md`](docs/src/content/docs/reference/engines/gemini.md) |
-| 148 | ✓ | [`docs/src/content/docs/reference/experiments.md`](docs/src/content/docs/reference/experiments.md) |
-| 149 | ✓ | [`pkg/workflow/data/engines/claude.md`](pkg/workflow/data/engines/claude.md) |
-| 150 | ✓ | [`pkg/workflow/data/engines/gemini.md`](pkg/workflow/data/engines/gemini.md) |
-| 151 | ✓ | [`SKILL.md`](SKILL.md) |
-| 152 | → | [`.github/aw/debug-bootstrap.md`](.github/aw/debug-bootstrap.md) |
-| 153 | → | [`.github/aw/token-optimization.md`](.github/aw/token-optimization.md) |
+| 76 | ✓ | [`.github/skills/release-notes/SKILL.md`](.github/skills/release-notes/SKILL.md) |
+| 77 | ✓ | [`.github/skills/reporting/SKILL.md`](.github/skills/reporting/SKILL.md) |
+| 78 | ✓ | [`.github/skills/resolve-merge-conflicts/SKILL.md`](.github/skills/resolve-merge-conflicts/SKILL.md) |
+| 79 | ✓ | [`.github/skills/restricted-tool-triage/SKILL.md`](.github/skills/restricted-tool-triage/SKILL.md) |
+| 80 | ✓ | [`.github/skills/retrieve-public-aw-workflows/SKILL.md`](.github/skills/retrieve-public-aw-workflows/SKILL.md) |
+| 81 | ✓ | [`.github/skills/review-agentic-workflows/SKILL.md`](.github/skills/review-agentic-workflows/SKILL.md) |
+| 82 | ✓ | [`.github/skills/safe-output-target-deferral/SKILL.md`](.github/skills/safe-output-target-deferral/SKILL.md) |
+| 83 | ✓ | [`.github/skills/security-advisory-compat-enforcer/SKILL.md`](.github/skills/security-advisory-compat-enforcer/SKILL.md) |
+| 84 | ✓ | [`.github/skills/sergo-examples/SKILL.md`](.github/skills/sergo-examples/SKILL.md) |
+| 85 | ✓ | [`.github/skills/skillz-integration/SKILL.md`](.github/skills/skillz-integration/SKILL.md) |
+| 86 | ✓ | [`.github/skills/speech-audio-encoding/SKILL.md`](.github/skills/speech-audio-encoding/SKILL.md) |
+| 87 | ✓ | [`.github/skills/ssl/SKILL.md`](.github/skills/ssl/SKILL.md) |
+| 88 | ✓ | [`.github/skills/statistics-infographic/SKILL.md`](.github/skills/statistics-infographic/SKILL.md) |
+| 89 | ✓ | [`.github/skills/temporary-id-safe-output/SKILL.md`](.github/skills/temporary-id-safe-output/SKILL.md) |
+| 90 | ✓ | [`.github/skills/top-public-aw-repositories/SKILL.md`](.github/skills/top-public-aw-repositories/SKILL.md) |
+| 91 | ✓ | [`.github/skills/workflow-step-summaries/SKILL.md`](.github/skills/workflow-step-summaries/SKILL.md) |
+| 92 | ✓ | [`.github/workflows/go-fan.md`](.github/workflows/go-fan.md) |
+| 93 | ✓ | [`.squad/templates/copilot-instructions.md`](.squad/templates/copilot-instructions.md) |
+| 94 | ✓ | [`.squad/templates/skills/agent-collaboration/SKILL.md`](.squad/templates/skills/agent-collaboration/SKILL.md) |
+| 95 | ✓ | [`.squad/templates/skills/agent-conduct/SKILL.md`](.squad/templates/skills/agent-conduct/SKILL.md) |
+| 96 | ✓ | [`.squad/templates/skills/architectural-proposals/SKILL.md`](.squad/templates/skills/architectural-proposals/SKILL.md) |
+| 97 | ✓ | [`.squad/templates/skills/ci-validation-gates/SKILL.md`](.squad/templates/skills/ci-validation-gates/SKILL.md) |
+| 98 | ✓ | [`.squad/templates/skills/cli-wiring/SKILL.md`](.squad/templates/skills/cli-wiring/SKILL.md) |
+| 99 | ✓ | [`.squad/templates/skills/client-compatibility/SKILL.md`](.squad/templates/skills/client-compatibility/SKILL.md) |
+| 100 | ✓ | [`.squad/templates/skills/coordinator-init-mode/SKILL.md`](.squad/templates/skills/coordinator-init-mode/SKILL.md) |
+| 101 | ✓ | [`.squad/templates/skills/coordinator-response-mode/SKILL.md`](.squad/templates/skills/coordinator-response-mode/SKILL.md) |
+| 102 | ✓ | [`.squad/templates/skills/coordinator-source-of-truth/SKILL.md`](.squad/templates/skills/coordinator-source-of-truth/SKILL.md) |
+| 103 | ✓ | [`.squad/templates/skills/cross-machine-coordination/SKILL.md`](.squad/templates/skills/cross-machine-coordination/SKILL.md) |
+| 104 | ✓ | [`.squad/templates/skills/cross-squad-communication/SKILL.md`](.squad/templates/skills/cross-squad-communication/SKILL.md) |
+| 105 | ✓ | [`.squad/templates/skills/cross-squad/SKILL.md`](.squad/templates/skills/cross-squad/SKILL.md) |
+| 106 | ✓ | [`.squad/templates/skills/distributed-mesh/SKILL.md`](.squad/templates/skills/distributed-mesh/SKILL.md) |
+| 107 | ✓ | [`.squad/templates/skills/docs-standards/SKILL.md`](.squad/templates/skills/docs-standards/SKILL.md) |
+| 108 | ✓ | [`.squad/templates/skills/e2e-template-testing/SKILL.md`](.squad/templates/skills/e2e-template-testing/SKILL.md) |
+| 109 | ✓ | [`.squad/templates/skills/economy-mode/SKILL.md`](.squad/templates/skills/economy-mode/SKILL.md) |
+| 110 | ✓ | [`.squad/templates/skills/error-recovery/SKILL.md`](.squad/templates/skills/error-recovery/SKILL.md) |
+| 111 | ✓ | [`.squad/templates/skills/external-comms/SKILL.md`](.squad/templates/skills/external-comms/SKILL.md) |
+| 112 | ✓ | [`.squad/templates/skills/fact-checking/SKILL.md`](.squad/templates/skills/fact-checking/SKILL.md) |
+| 113 | ✓ | [`.squad/templates/skills/gh-auth-isolation/SKILL.md`](.squad/templates/skills/gh-auth-isolation/SKILL.md) |
+| 114 | ✓ | [`.squad/templates/skills/git-workflow/SKILL.md`](.squad/templates/skills/git-workflow/SKILL.md) |
+| 115 | ✓ | [`.squad/templates/skills/github-multi-account/SKILL.md`](.squad/templates/skills/github-multi-account/SKILL.md) |
+| 116 | ✓ | [`.squad/templates/skills/history-hygiene/SKILL.md`](.squad/templates/skills/history-hygiene/SKILL.md) |
+| 117 | ✓ | [`.squad/templates/skills/humanizer/SKILL.md`](.squad/templates/skills/humanizer/SKILL.md) |
+| 118 | ✓ | [`.squad/templates/skills/init-mode/SKILL.md`](.squad/templates/skills/init-mode/SKILL.md) |
+| 119 | ✓ | [`.squad/templates/skills/iterative-retrieval/SKILL.md`](.squad/templates/skills/iterative-retrieval/SKILL.md) |
+| 120 | ✓ | [`.squad/templates/skills/model-selection/SKILL.md`](.squad/templates/skills/model-selection/SKILL.md) |
+| 121 | ✓ | [`.squad/templates/skills/nap/SKILL.md`](.squad/templates/skills/nap/SKILL.md) |
+| 122 | ✓ | [`.squad/templates/skills/notification-routing/SKILL.md`](.squad/templates/skills/notification-routing/SKILL.md) |
+| 123 | ✓ | [`.squad/templates/skills/personal-squad/SKILL.md`](.squad/templates/skills/personal-squad/SKILL.md) |
+| 124 | ✓ | [`.squad/templates/skills/pr-review-response/SKILL.md`](.squad/templates/skills/pr-review-response/SKILL.md) |
+| 125 | ✓ | [`.squad/templates/skills/pr-screenshots/SKILL.md`](.squad/templates/skills/pr-screenshots/SKILL.md) |
+| 126 | ✓ | [`.squad/templates/skills/project-conventions/SKILL.md`](.squad/templates/skills/project-conventions/SKILL.md) |
+| 127 | ✓ | [`.squad/templates/skills/ralph-two-pass-scan/SKILL.md`](.squad/templates/skills/ralph-two-pass-scan/SKILL.md) |
+| 128 | ✓ | [`.squad/templates/skills/reflect/SKILL.md`](.squad/templates/skills/reflect/SKILL.md) |
+| 129 | ✓ | [`.squad/templates/skills/release-process/SKILL.md`](.squad/templates/skills/release-process/SKILL.md) |
+| 130 | ✓ | [`.squad/templates/skills/reskill/SKILL.md`](.squad/templates/skills/reskill/SKILL.md) |
+| 131 | ✓ | [`.squad/templates/skills/retro-enforcement/SKILL.md`](.squad/templates/skills/retro-enforcement/SKILL.md) |
+| 132 | ✓ | [`.squad/templates/skills/reviewer-protocol/SKILL.md`](.squad/templates/skills/reviewer-protocol/SKILL.md) |
+| 133 | ✓ | [`.squad/templates/skills/secret-handling/SKILL.md`](.squad/templates/skills/secret-handling/SKILL.md) |
+| 134 | ✓ | [`.squad/templates/skills/session-recovery/SKILL.md`](.squad/templates/skills/session-recovery/SKILL.md) |
+| 135 | ✓ | [`.squad/templates/skills/squad-commands/SKILL.md`](.squad/templates/skills/squad-commands/SKILL.md) |
+| 136 | ✓ | [`.squad/templates/skills/squad-conventions/SKILL.md`](.squad/templates/skills/squad-conventions/SKILL.md) |
+| 137 | ✓ | [`.squad/templates/skills/squad-help/SKILL.md`](.squad/templates/skills/squad-help/SKILL.md) |
+| 138 | ✓ | [`.squad/templates/skills/squad-version-check/SKILL.md`](.squad/templates/skills/squad-version-check/SKILL.md) |
+| 139 | ✓ | [`.squad/templates/skills/squad/SKILL.md`](.squad/templates/skills/squad/SKILL.md) |
+| 140 | ✓ | [`.squad/templates/skills/test-discipline/SKILL.md`](.squad/templates/skills/test-discipline/SKILL.md) |
+| 141 | ✓ | [`.squad/templates/skills/tiered-memory/SKILL.md`](.squad/templates/skills/tiered-memory/SKILL.md) |
+| 142 | ✓ | [`.squad/templates/skills/versioning-policy/SKILL.md`](.squad/templates/skills/versioning-policy/SKILL.md) |
+| 143 | ✓ | [`.squad/templates/skills/windows-compatibility/SKILL.md`](.squad/templates/skills/windows-compatibility/SKILL.md) |
+| 144 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 145 | ✓ | [`docs/src/content/docs/engines/claude.md`](docs/src/content/docs/engines/claude.md) |
+| 146 | ✓ | [`docs/src/content/docs/engines/gemini.md`](docs/src/content/docs/engines/gemini.md) |
+| 147 | ✓ | [`docs/src/content/docs/reference/engines/claude.md`](docs/src/content/docs/reference/engines/claude.md) |
+| 148 | ✓ | [`docs/src/content/docs/reference/engines/gemini.md`](docs/src/content/docs/reference/engines/gemini.md) |
+| 149 | ✓ | [`docs/src/content/docs/reference/experiments.md`](docs/src/content/docs/reference/experiments.md) |
+| 150 | ✓ | [`pkg/workflow/data/engines/claude.md`](pkg/workflow/data/engines/claude.md) |
+| 151 | ✓ | [`pkg/workflow/data/engines/gemini.md`](pkg/workflow/data/engines/gemini.md) |
+| 152 | ✓ | [`SKILL.md`](SKILL.md) |
+| 153 | → | [`.github/aw/debug-bootstrap.md`](.github/aw/debug-bootstrap.md) |
+| 154 | → | [`.github/aw/token-optimization.md`](.github/aw/token-optimization.md) |
 
 ---
 

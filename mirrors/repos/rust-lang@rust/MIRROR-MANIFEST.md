@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rust-lang/rust` — 26 default patterns, 1 followed patterns, 11 file(s) materialized.
+Mirror of `rust-lang/rust` — 26 default patterns, 1 followed patterns, 13 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rust-lang/rust` — 26 default patterns, 1 followed patterns, 11 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 11 |
+| Files         | 13 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,7 +69,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`src/tools/rust-analyzer/AGENTS.md`](src/tools/rust-analyzer/AGENTS.md) |
 | 9 | ✓ | [`src/tools/rust-analyzer/CLAUDE.md`](src/tools/rust-analyzer/CLAUDE.md) |
 | 10 | ✓ | [`src/tools/rust-analyzer/CONTRIBUTING.md`](src/tools/rust-analyzer/CONTRIBUTING.md) |
-| 11 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 11 | ✓ | [`src/tools/rustfmt/AGENTS.md`](src/tools/rustfmt/AGENTS.md) |
+| 12 | ✓ | [`src/tools/rustfmt/Contributing.md`](src/tools/rustfmt/Contributing.md) |
+| 13 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

@@ -503,14 +503,22 @@ await (await fetch('/api/open-artifacts.admin.link-tokens.revoke', { method: 'PO
 
 登录方式和 Node 版一样（[hosting-server.zh-CN.md](hosting-server.zh-CN.md#登录方式)），回调地址在应用源上：OIDC 服务填
 `https://open-artifacts.<your-subdomain>.workers.dev/auth/oidc:<id>/callback`，GitHub 填 `.../auth/github/callback`。`OA_AUTH` 里有客户端密钥，用
-`wrangler secret put OA_AUTH` 设置。
+`wrangler secret put OA_AUTH` 设置。在这里跑过：`wrangler dev` 下对 127.0.0.1 上的签发方完成一次 OIDC 登录
+（`e2e/cloudflare-sign-in.test.mjs`）。在一个 Cloudflare 账号上跑过（2026-12-08）：对一个测试签发方完成 OIDC 登录；
+Google 登录的第一步（读取 Google 的 discovery 文档）；GitHub 换 token 的请求（用的是编造的客户端，GitHub 拒绝了）。没有用
+真实的 Google 或 GitHub 应用跑过。签发方本身是同一账号 `workers.dev` 上的 Worker 时，站点连不上它（Cloudflare 回
+404），除非站点的 `compatibility_flags` 加上 `global_fetch_strictly_public`。
 
 **Cloudflare Access** 也可以负责登录：在 `OA_AUTH` 里写
 `{"kind":"cloudflare-access","teamDomain":"https://<team>.cloudflareaccess.com","aud":"<application AUD tag>"}`。站点在
 每个请求上检查 `Cf-Access-Jwt-Assertion`（签名、签发者、受众、过期时间）。程序用自己的令牌调用的路径必须**绕过** Access：
 `/api/open-artifacts.link.*`、`/mcp`、`/.well-known/oauth-*`、`/oauth/token`、`/oauth/register`、`/oauth/revoke`；内容
 主机名不需要 Access 应用。完整的表格和两种布局见 `deploy/cloudflare/README.md`（“Cloudflare Access” 一节，英文）。
-**没有运行过**，在这里和 2026-11-22 都没有：只跑过令牌校验的单元测试。
+站点拒绝的断言不会让任何人登录，原因写进 Worker 的日志（Workers Logs、`wrangler tail`）：
+`cloudflare access: assertion refused (…)`，同一类原因在 Worker 的每个 isolate 里 10 分钟内只写一行；`keys: …` 表示 Worker 拿不到团队的密钥。
+**没有对真实的 Access 应用运行过**，在这里和 2026-11-22 都没有：跑过令牌校验的单元测试，以及 `wrangler dev` 下一个被拒的
+断言和它的日志行（`e2e/cloudflare-sign-in.test.mjs`）；在一个 Cloudflare 账号上（2026-12-08）用一个不存在的团队域名跑过：
+取密钥的请求回 404，拒绝原因出现在 `wrangler tail` 里。
 
 ## 费用
 
@@ -552,6 +560,35 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
 刷新才会发现，和以前一样。
 
 不需要配置：不增加绑定、cron 触发器或迁移。中枢的表在第一次用到时在它自己的存储里建好。
+
+## 把反馈作为 MCP 事件送达
+
+远程 MCP 客户端可以让人发给 Agent 的评论和请求以 `artifact.feedback` 事件推给它（Beta），不用等下一次工具结果
+（[MCP 事件](integrating/mcp-events.zh-CN.md)）。默认关闭，在 `vars` 里打开：
+
+```jsonc
+"vars": {
+  // ...
+  "OA_MCP_EVENTS": "1"          // poll and push; or a list, e.g. "poll,push,webhook"
+}
+```
+
+`webhook` 只有点名才会开：开了以后，站点会往客户端给的 URL POST 事件。`poll`、`push`、`webhook` 以外的词是配置错误，错误里会
+说出是哪个词。
+
+各部分在哪里跑：
+
+- `events/poll` 和 `events/subscribe` 由 Worker 回答，数据来自 D1。
+- `events/stream` 由 Worker（按它的 `Mcp-Method` 请求头）交给站点中枢的 Durable Object；中枢听着 `outbox` 事件，有反馈来时才去
+  取这个连接的反馈，从不靠定时器。中枢被驱逐或重新部署会关掉这些流；客户端带着游标重新打开。
+- webhook 的 POST 由中枢发：新的唤醒或新的订阅会设好它的 alarm，一次 alarm 最多发 10 个 POST，剩下的和下一次重试再设 alarm。
+  每小时的 cron 删掉过期的订阅，并为所有人跑一次投递。投递的状态在 D1 里，中枢被驱逐也不会丢东西。
+
+**安全。** webhook URL 必须是 `https`，主机名是私有、回环或链路本地地址的会被拒绝。Worker 没法解析域名，所以一个解析到私有地址的
+公网域名在这里拦不住（Node 主机会查域名解析出的地址）。能接受这一点再打开 `webhook`。
+
+在这里跑过：`wrangler dev` 下、`OA_MCP_EVENTS=poll,push,webhook` 的 `e2e/cloudflare-mcp-events.test.mjs`（经过中枢的流、一次
+轮询，以及中枢 alarm 发出的一个签名 webhook POST）。没有在部署好的站点上跑过。
 
 ## 限制
 

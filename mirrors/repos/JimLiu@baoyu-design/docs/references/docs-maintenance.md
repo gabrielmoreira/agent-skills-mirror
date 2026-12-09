@@ -33,7 +33,7 @@ Load this reference whenever adding, modifying, or removing features, artifact t
   - `docs/plugins.md` / `.zh-CN.md`
 - **Integrating Open Artifacts into an agent product**
   - `docs/integrating.md` / `.zh-CN.md` — The integrator guide: levels 0–4, from the skill and the command line to the kit, embedded pages and the library.
-  - `docs/integrating/{tools,wake,embedding,remote-types,runtime,non-node,sampling,connectors,security,testing,limits}.md` / `.zh-CN.md` — One topic each.
+  - `docs/integrating/{tools,wake,mcp-events,embedding,remote-types,runtime,non-node,sampling,connectors,security,testing,limits}.md` / `.zh-CN.md` — One topic each.
   - `docs/spec/{harness-api,embed,profile}.md` / `.zh-CN.md` — References: every Harness API method, feature, event and error; the Shell embed messages and `harness-kit/embed`; harness profile fields.
 
 ### Authoritative runtime skills & package docs
@@ -42,7 +42,7 @@ Load this reference whenever adding, modifying, or removing features, artifact t
 - `skills/open-artifacts/reference/new-type.md` — The `/open-artifacts new-type` guide to making an artifact type (English only, like the skill).
 - `docs/custom-types.md` / `.zh-CN.md` — Making, checking, trying, turning off and trusting your own types.
 - `artifact-types/<type>/SKILL.md`, `artifact-types/<type>/reference/*`, `artifact-types/<type>/artifact-type.json` — Authoritative type instructions and metadata.
-- `plugins/README.md` and `plugins/<app>/README.md` — Per-agent-app plugin behavior, hooks, and install guides. `plugins/README.md`'s "Install and upgrade" is the reference for `open-artifacts agents` (states, flags, which apps install in one command, the skill installs); the README of an app Open Artifacts installs into (Claude Code, Codex, Copilot CLI, Grok Build, Cursor, Antigravity) leads with its `agents` command and keeps the manual steps as the fallback; the README of a guided app (Hermes, Devin, Pi, OMP, DeepSeek Harness, Orca, ZCode) says what `agents list` shows for it and which steps it prints.
+- `plugins/README.md` and `plugins/<app>/README.md` — Per-agent-app plugin behavior, hooks, and install guides. `plugins/README.md`'s "Install and upgrade" is the reference for `open-artifacts agents` (states, flags, which apps install in one command, the skill installs); the README of an app Open Artifacts installs into (Claude Code, Codex, Copilot CLI, Grok Build, WorkBuddy, Cursor, Antigravity) leads with its `agents` command and keeps the manual steps as the fallback; the README of a guided app (Hermes, Devin, Pi, OMP, DeepSeek Harness, Orca, ZCode, Doubao Work) says what `agents list` shows for it and which steps it prints. `plugins/hermes`, `pi`, `omp`, `orca`, `workbuddy` and `doubao` also have a `README.zh-CN.md`.
 - `packages/host/README.md`, `packages/host-plugin/README.md`, `packages/editor-kit/README.md`, `packages/harness-kit/README.md`, `packages/library-page/README.md`, `deploy/*/README.md`, `e2e/README.md`.
 - `examples/README.md` and `examples/*/README.md` (English only).
 

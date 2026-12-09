@@ -6,6 +6,12 @@ The full, per-file history of the skill is in
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-08
+
+### Changed
+
+- Console examples use the full `prestashop:module` command name instead of the `pr:mo` shortcut, which is ambiguous in PrestaShop 9.
+
 ## 2026-11-03
 
 ### Changed

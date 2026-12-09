@@ -38,7 +38,7 @@ apps/docs/       Geistdocs site served at agent-browser.dev/desktop
 ```
 
 Dependency inversion is the non-negotiable rule. Core defines `PlatformAdapter` and every shared type; platform
-crates implement it; only `src/` and `crates/ffi/` wire a platform to core. `scripts/check-architecture.sh` enforces
+crates implement it; only `src/` and `crates/ffi/` wire a platform to core. `scripts/check_architecture.py` enforces
 the boundaries, layout and capability placement. Core must run on every OS: a `#[cfg]` branch that no CI lane
 executes is a hypothesis, not shipped code, so add a lane or move it behind `PlatformAdapter`.
 

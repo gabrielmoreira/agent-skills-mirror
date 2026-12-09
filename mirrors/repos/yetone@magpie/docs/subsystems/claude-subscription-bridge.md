@@ -242,7 +242,10 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
   took the helper's own standard handles (the bridge's pipes) and drew
   into them rather than the console (tried on Windows 11 26200). An npm
   install's `claude.cmd` is run by cmd.exe with its arguments quoted as
-  the `-p` run's (`proc.Command`). Ending, the helper closes the console
+  the `-p` run's (`proc.Command`), and so is the `claude.cmd` beside a
+  `claude.ps1` that a PATHEXT listing .PS1 first has the lookup name
+  (#9190; a script with no such sibling runs under Windows PowerShell).
+  Ending, the helper closes the console
   (Claude Code is told as a closed window tells it) and kills it after
   3s. Its `-p` fallback runs Claude Code as a child, since Windows has no
   exec. A Claude Code in WSL is run the same way, through `wsl.exe` in
@@ -437,8 +440,37 @@ it), the call is a reply of its own: a message with that one `tool_use`
 calls too). The first message written after such a call is the one that
 made it. Its rows are left out (`lateID`), and its usage is billed with the
 next reply. A call in that message that wasn't made yet becomes its own
-reply when it is made (`written`). A reply told this way has no words or
-thinking: the model's text before its call is lost to the client.
+reply when it is made (`written`). Only the calls awaited as a left-out
+message began (`owed`) are given up on when another message comes
+without them; a call told by itself after that waits for the next
+message. Claude Code 2.1.339 writes every message only after its calls'
+results are in (0 of 12 calls within `callFirst`, #9441), so every call
+is told by itself and each message is left out in turn. Before `owed`,
+the message left out in the turn before was still `lateID`: the next late
+message looked like one written after calls it didn't have, those calls
+were given up on, and the message was told whole. Its call, told
+already, was skipped, and the client got a 200 with `stop_reason`
+`tool_use` and no `tool_use` block, which Codex ended its turn on in
+silence. A message that ends the turn (`end_turn` or `stop_sequence`)
+gives up every call still awaited: those stops come with no call, so no
+later message will have them, and left out, its words were lost and
+nothing ended the reply. Any other stop gives up nothing, since a
+refused message was seen holding its own call; a `max_tokens` or
+`refusal` message without its call still leaves the reply waiting. A
+reply told this way has no words or thinking: the model's text before
+its call is lost to the client.
+
+Whatever the path, a reply never stops on `tool_use` without a
+`tool_use` block. A message told whole that stops on `tool_use` but
+shows the client none of its calls (each told already by its own call,
+or Claude Code's own) goes on into the next message, as after Claude
+Code's own call (`end`); a turn whose result comes with no message after
+it ends the reply with `end_turn`. `reply` in the TUI call tests checks
+this for every reply they read. `TestClaudeTUIRealClaudeCode` runs a real
+Claude Code against a stand-in for Anthropic, with no account, when
+`MAGPIE_REAL_CLAUDE` and `MAGPIE_REAL_HELPER` name the binaries; with
+`MAGPIE_REAL_PACE=150ms` its stream comes as slowly as Anthropic's, and
+both 2.1.337 and 2.1.339 then write each message after its call's result.
 
 A reply that more than one message makes (a late message, Claude Code's
 own ToolSearch or WebSearch, a cut stream's retry) tells its client the
@@ -2312,6 +2344,17 @@ of the prompt, which would change it, and Anthropic's cache with it,
 whenever a file changes. The system prompt magpie sends is unchanged; only
 the folder Claude Code runs in is.
 
+Every run, a caller's turn and a one-off, is given
+`CLAUDE_CODE_DISABLE_ARTIFACT=1` (`cleanClaudeEnvTTL`), in place of any
+inherited value, and `claudeEnvVars` forwards it into WSL too. The run has
+no Artifact tool, but while that tool is eligible Claude Code's interactive
+mode names a scratchpad directory in its environment (2.1.334). The model
+can put the caller's files there through the caller's tools, and
+`removeSession` removes the directory with the session (#8651). This
+disables Artifact's scratchpad path, not the separate `tengu_scratch`
+feature flag. `TestClaudeRunsDisableArtifact` and
+`TestClaudeArtifactSettingReachesWSL` hold the environment contract.
+
 A run's sessions are saved in that folder's project
 (`<config>/projects/<the caller's folder>`), beside the user's own Claude
 Code sessions there when the run is on the user's own sign-in. Claude
@@ -2701,6 +2744,15 @@ again as the reply begins (`relay`'s `begin`), once the turn's own
 `rate_limit_event` is in. A run on Claude Code's own home that has moved to
 another account says nothing (`ClaudeCodeMovedOff`), as its event isn't
 kept either.
+
+The event is also what makes good the reading claim the request took with
+its lane (`lanes.began`, `readClaim`): a turn back by then is counted in
+the account's reading only once an event tells a window
+(`NoteClaudeLimitsWithOverage` says true), so one telling none, or
+overage alone, or no event at all leaves it outside, as a Codex reply
+without its headers does (#9148). The run holds the claim of the request
+it answers now (`runTold`, a tool result's continuation, a resumed run).
+`TestClaudeReadingClaim` and `TestClaudeReadingClaimWaitsForUsage`.
 Each window also gets its `anthropic-ratelimit-unified-<window>-status`
 (`allowed`, `allowed_warning` or `rejected`) when Claude Code told one
 for it (gakiclin1 on X): the window's own in the event's

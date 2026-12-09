@@ -32,6 +32,7 @@ Or start with no agent: on the home page, click the **Sheets** tile under **Make
 - **Direct cell editing**: Type values and formulas (`=SUM(...)`, `=IF(...)`, etc.), filter tables, add worksheets, or format cells right in the browser.
 - **Comment on specific cells**: Select a cell or range (e.g. `B4:C6`), leave a comment (e.g. *"add a YoY growth column and chart it"*), and click **Send to agent**.
 - **Audit changes**: Inspect version history or cell-level history to see how a number changed.
+- **Bring a Claude spreadsheet over**: A spreadsheet on claude.ai (Sheets) cannot be copied from its link: its cells stay on claude.ai, and its link shares only Claude's editor. Export it from its Export menu as Excel (`.xlsx`) or CSV. Here, **Import CSV** in the add-sheet menu (the list button at the bottom left), or a CSV dropped on the sheet, makes each CSV a sheet, its formulas coming over as their values; **Import from Excel** in the same menu takes the `.xlsx` and asks an agent to bring it in.
 - **Export**: Open **Share → Export** to download an Excel (`.xlsx`) workbook or a worksheet as CSV.
 
 ## How to use (for agents)

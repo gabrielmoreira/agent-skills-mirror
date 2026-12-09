@@ -69,6 +69,8 @@ The product and the code use different words for the same things. The guides use
   undone from the notice or from **Settings → Trash**. **New** has **New folder**: the page sorts artifacts into folders
   ([Folders on a site](library.md#folders-on-a-site)), and **Move to** files one in a folder.
 - An agent that cannot run Open Artifacts locally can use the site directly over **remote MCP** (`/mcp` on the site).
+  With `OA_MCP_EVENTS` set (Beta), such a client can also have the comments sent to it pushed as MCP events
+  ([MCP events](integrating/mcp-events.md)).
 
 ## Two web origins
 

@@ -16,22 +16,10 @@ The user chose this tip. The steps above are written for a person; do them for t
 - Fill each bracket or placeholder from what the user said, or ask.
 - Step 3 is what the user should end up with.
 
-## Command: other agents
+## Claude Code command
 
 ```bash
-npx skills@latest add Heyvhuang/copybook-skills --skill coordinator --skill parallel-goal-fleet
-```
-
-## Claude Code step 1: add the marketplace
-
-```text
-/plugin marketplace add Heyvhuang/copybook-skills
-```
-
-## Claude Code step 2: install the plugin
-
-```text
-/plugin install coordinator@copybook
+claude plugin install coordinator --marketplace Heyvhuang/copybook-skills
 ```
 
 ## Codex commands
@@ -39,6 +27,12 @@ npx skills@latest add Heyvhuang/copybook-skills --skill coordinator --skill para
 ```bash
 codex plugin marketplace add Heyvhuang/copybook-skills
 codex plugin add coordinator@copybook
+```
+
+## Command: other agents
+
+```bash
+npx skills@latest add Heyvhuang/copybook-skills --skill coordinator --skill parallel-goal-fleet
 ```
 
 ## Fleet prompt
@@ -61,11 +55,7 @@ Stop there and show me the briefs before any lane starts.
 
 ## Background
 
-For Claude Code or Codex, install the Coordinator plugin from the Copybook marketplace. If you already added the marketplace, run `/plugin marketplace update copybook` in Claude Code or `codex plugin marketplace upgrade copybook` in your terminal before installing. Then skip the marketplace add command.
-
-In Claude Code, send the two commands separately.
-
-In Codex, run these two in your terminal.
+Run your agent's commands in your terminal, and install one way per agent. The Claude Code command adds the Copybook marketplace when it is missing, then installs the Coordinator plugin. If you already added the marketplace, run `claude plugin marketplace update copybook` or `codex plugin marketplace upgrade copybook` first, and skip Codex's marketplace add line.
 
 The install adds two skills that turn one session into a coordinator for a fleet of Claude, Codex and Gemini workers, running by default in [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh) when the coordinator runs inside one of them and in [Herdr](https://herdr.dev) otherwise. The coordinator never writes code itself. It splits the work into lanes (one worker, one branch, one brief), picks a model and effort for each, checks what comes back, follows the project's gate and release process, and brings you only the decisions that are yours. For batch releases it tests the ready PRs together and pushes each batch once.
 

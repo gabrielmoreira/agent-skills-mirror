@@ -39,6 +39,25 @@
 - **Pin feedback in time & space**: Pause on any frame, pin a comment to that moment or a spot on screen (e.g. *"slow down the reveal here and make the headline punchier"*), and click **Send to agent**.
 - **Export**: Open **Share → Export** to render MP4, GIF, MOV, standalone HTML player, or source ZIP.
 
+### Import a film's source ZIP
+
+A film's source ZIP becomes a Motion film here: one saved with this type's own export (**Code** in **Share → Export**), or one Motion on claude.ai exported. Give the ZIP to your agent ("import this film: ~/Downloads/launch.zip"), or run:
+
+```bash
+open-artifacts import ~/Downloads/launch.zip                     # into your Open Artifacts folder
+open-artifacts import ~/Downloads/launch.zip --folder ./launch   # into a folder of your choice
+```
+
+In Open Artifacts Desktop, **File > Import…** takes it too.
+
+- The film is a new motion artifact of this computer, named from the film's title (`film.json`, or claude.ai's `film/meta.json`), in a folder named after the ZIP's folder.
+- What is kept: the cut (`cut.js`, or claude.ai's `film/script.js`), every module in `modules/` (one too large for a single document is split the way the film stores it), and the pictures, fonts, clips and sounds in `assets/`, which become the film's uploads.
+- Left out without a word, because an export makes them again: the readme, `index.html`, `score.mid` (the score is `modules/score.js`) and `fonts/` (the player has its own typefaces, and the page fetches the Google Fonts families the film names).
+- Any other file is left out too, and the answer's `notes` list it: `open-artifacts import` prints them, while Desktop's Import… does not show them.
+- An asset's size and note are not restored: only its file and its type come back.
+- A ZIP that cannot be stored as a film (for example, no title in its `film.json` or `film/meta.json`, a module or asset whose name ends in a way the film does not know, text that is not UTF-8, a module too large even in parts) is refused, naming the ZIP and the file; nothing is written. Nothing in the ZIP runs while it is imported.
+- The round trip: a film saved with **Code** and imported again plays as it did. The export writes words, colours and typefaces changed by hand into the film's code, and the cut, modules and assets come back as they were saved; the film's time is the export's.
+
 ## How to use (for agents)
 
 - **Type ID**: `motion` (`type_url: "open-artifacts://type/motion"`)
@@ -51,6 +70,7 @@
   - `db/assets/<name>.json` — uploaded images, fonts, video/audio clips (`/_blob/<id>`)
   - **Page-owned by-hand records (read-only for agents)**: `retyped.json`, `recolored.json`, `refaced.json`, `fetched-fonts.json`, `recut.json`, `retouched.json`, `laid.json`, `hand-titles.json`.
 - **Limits**: 1–24 scenes; up to 36,000 seconds (10 hours); 200 KiB per document (larger modules split into `<name>~1`…`~99`); up to 500 modules (16 MiB total) and 96 assets; batches up to 50 writes / 1 MB.
+- **From a source ZIP**: `open-artifacts import <file.zip> [--folder <dir>]` (Open Artifacts' own command, through the daemon) makes a film's source ZIP (this type's **Code** export, or Motion on claude.ai's) a new motion artifact; the answer's `notes` list files it left out ([Import a film's source ZIP](#import-a-films-source-zip)). `Artifact import` takes links only.
 
 ### Workflow & commands
 

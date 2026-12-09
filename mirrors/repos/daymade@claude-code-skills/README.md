@@ -181,6 +181,8 @@ claude plugin install daymade-macos@daymade-skills
 /daymade-macos:macos-cleaner
 /daymade-macos:macos-load-doctor
 /daymade-macos:macos-permissions
+/daymade-macos:macos-remote-ime-guard
+/daymade-macos:macos-troubleshooting
 /daymade-macos:macos-watchdog
 ```
 
@@ -273,6 +275,9 @@ claude plugin install skill-evolver@daymade-skills
 
 # GitHub operations
 claude plugin install github-ops@daymade-skills
+
+# Rescue wiped/takedown-threatened GitHub repos from verified forks
+claude plugin install github-repo-rescue@daymade-skills
 
 # Teams communication
 claude plugin install teams-channel-post-writer@daymade-skills
@@ -407,6 +412,23 @@ independent state verification.
 **🎬 Live Demo**
 
 ![GitHub Ops Demo](./demos/github-ops/create-pr.gif)
+
+---
+
+### **github-repo-rescue** - GitHub Repository Fork Rescue & Private Preservation
+
+Rescues deleted, wiped, DMCA-threatened, or archived GitHub repositories from verified forks into offline Git bundles and independent private non-fork backups.
+
+**When to use:**
+- An upstream open-source repo was wiped, archived without code, or faces takedown
+- Authenticating pristine upstream history across multiple forks (never trusting stars or `pushed_at` alone)
+- Auditing `.gitmodules` submodule gitlinks and Git LFS dependencies before upstream disappears
+- Replacing an existing public fork safely with an independent private non-fork backup while preserving custom commits
+
+**Key features:**
+- Bundled stdlib helper (`scripts/rescue_helper.py`): `rank-forks`, `audit-submodules`, and `verify-archive`
+- Offline bare mirror + `git fsck --full` + `git bundle verify` + isolated fresh-clone verification + `manifest.json`
+- Disables GitHub Actions before import and verifies remote recovery with `git ls-remote` + `git clone --filter=blob:none --no-checkout`
 
 ---
 
@@ -3360,6 +3382,36 @@ the machine is burning hot and I can't tell why
 hundreds of node processes — where are they coming from?
 ```
 
+### **macos-troubleshooting** - Symptom-Driven macOS Triage and Recovery
+
+> **Install**: `claude plugin install daymade-macos@daymade-skills` (suite-only — invoked as `daymade-macos:macos-troubleshooting`)
+
+Restore a usable Mac while preserving open applications, unsaved work, and running jobs. Starts from the observed symptom (black physical screen, missing audio, peripheral or input/IME failure, stuck app), routes specialist subsystems via public owners or installed host-catalog capability slots, and ships a read-only input-pipeline baseline probe (`macos_input_baseline.swift`).
+
+📚 **Documentation**: [macOS Troubleshooting](./daymade-macos/macos-troubleshooting/SKILL.md); for awake-Mac black-display recovery, read [display recovery](./daymade-macos/macos-troubleshooting/references/display-recovery.md).
+
+**Example usage:**
+```text
+my MacBook screen stayed black after unplugging the KVM, don't reboot
+remote typing or IME shortcuts stopped working on my Mac
+diagnose why this app is frozen without losing my open tabs
+```
+
+### **macos-remote-ime-guard** - Native HID Guard for Remote Desktop + CJK IME
+
+> **Install**: `claude plugin install daymade-macos@daymade-skills` (suite-only — invoked as `daymade-macos:macos-remote-ime-guard`)
+
+Keep DoubaoIme (or other CJK IMEs) active on both Mac and phone while ensuring mobile voice/IME text sent over NetEase UU Remote (`UURemoteServer`) and ToDesk lands reliably in Ghostty and other macOS apps—without manual input-source switching or copy-paste. Bundles a native Swift `kCGHIDEventTap` guard supervised by Hammerspoon, `manage_guard.py` lifecycle CLI (`diagnose` / `install` / `status` / `self-test` / `uninstall`), and a zero-leak headless E2E verifier.
+
+📚 **Documentation**: [macOS Remote IME Guard](./daymade-macos/macos-remote-ime-guard/SKILL.md); for `vk=0` and `markedText` internals, read [mechanism & diagnostics](./daymade-macos/macos-remote-ime-guard/references/mechanism-and-diagnostics.md).
+
+**Example usage:**
+```text
+install remote-ime-guard so UU Remote phone voice typing lands directly in Ghostty
+diagnose why DoubaoIme blocks remote typing or local voice shortcuts stopped working
+run the remote-ime-guard end-to-end self-test
+```
+
 ### **devils-advocate** - Pressure-Test an Investment Thesis
 
 > **Install**: `claude plugin install daymade-financial@daymade-skills`
@@ -3863,6 +3915,9 @@ verify the Git diff, and resume the same session when changes need rework.
 ### For GitHub Workflows
 Use **github-ops** for verified PR, issue, Actions, repository, organization-access, and API
 operations.
+Use **github-repo-rescue** when an upstream repository has been wiped, deleted, archived without
+code, or faces takedown and must be preserved from verified forks into offline Git bundles and
+independent private non-fork backups.
 Use **github-review-pr** when a maintainer needs a current-base code review, ownership
 decision, or review-gated repair/landing for one contributor PR or the complete open
 PR queue.
@@ -4104,7 +4159,7 @@ Each skill includes:
 
 - **Claude Code** 2.0.13 or higher
 - **Codex context setup**: Follow its [per-command prerequisites](daymade-codex/codex-1m-context-window-setup/SKILL.md#prerequisites).
-- **gh CLI** (for github-ops and github-review-pr)
+- **gh CLI** (for github-ops, github-repo-rescue, and github-review-pr)
 - **git with `merge-tree --write-tree` + jq** (for github-review-pr)
 - **markitdown** (for doc-to-markdown)
 - **mermaid-cli** (for mermaid-tools)

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Shubhamsaboo/awesome-llm-apps` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `Shubhamsaboo/awesome-llm-apps` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Shubhamsaboo/awesome-llm-apps` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -71,6 +71,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/SKILL.md) |
 | 11 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/SKILL.md) |
 | 12 | ✓ | [`generative_ui_agents/generative-ui-starter-project/CLAUDE.md`](generative_ui_agents/generative-ui-starter-project/CLAUDE.md) |
+| 13 | ✓ | [`plugins/open-capture/skills/capture-edit/SKILL.md`](plugins/open-capture/skills/capture-edit/SKILL.md) |
+| 14 | ✓ | [`plugins/open-capture/skills/capture-plan/SKILL.md`](plugins/open-capture/skills/capture-plan/SKILL.md) |
+| 15 | ✓ | [`plugins/open-capture/skills/capture-pr-offer/SKILL.md`](plugins/open-capture/skills/capture-pr-offer/SKILL.md) |
+| 16 | ✓ | [`plugins/open-capture/skills/capture-screenshot/SKILL.md`](plugins/open-capture/skills/capture-screenshot/SKILL.md) |
+| 17 | ✓ | [`plugins/open-capture/skills/capture-share/SKILL.md`](plugins/open-capture/skills/capture-share/SKILL.md) |
+| 18 | ✓ | [`plugins/open-capture/skills/capture-video/SKILL.md`](plugins/open-capture/skills/capture-video/SKILL.md) |
 
 ---
 

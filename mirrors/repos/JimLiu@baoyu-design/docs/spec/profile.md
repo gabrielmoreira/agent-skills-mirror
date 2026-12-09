@@ -30,8 +30,8 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `name` | string | no (it is `hello.harness`) | the harness name |
 | `title` | string | yes | shown to people: the Shell's Ask pane, open-session button and menu, and the home page's owner badge (left out, the harness name is shown as it is) |
 | `agentName` | string | yes | what the harness calls its agent |
-| `level` | `L1` \| `L2` \| `L3` | yes | a short name: MCP only, MCP and hooks, a full adapter |
-| `entry` | `harness-api` \| `mcp` \| `mod` | yes | how the harness reaches the daemon |
+| `level` | `L1` \| `L2` \| `L3` | yes | a short name: MCP only (or the command line only), MCP and hooks, a full adapter |
+| `entry` | `harness-api` \| `mcp` \| `mod` \| `cli` | yes | how the harness reaches the daemon: its adapter over the Harness API, an MCP server, a mod of the app, or the command line its agent runs (`cli`: a skill whose launcher runs `open-artifacts`, for an app whose plugins can carry only skills) |
 | `plugin` | string | yes | the package of the harness plugin |
 | `mcp` | `{ command, args }` | **no** | how to start the MCP bridge |
 | `sessionEnv` | string | yes | the environment variable that holds the session id in a tool's process |
@@ -236,7 +236,7 @@ What the person can choose for each in Settings → Models:
 
 | Name | Used by |
 | --- | --- |
-| `claude-code` | Claude Code, Codex, ZCode, Devin |
+| `claude-code` | Claude Code, Codex, ZCode, Devin, WorkBuddy |
 | `cursor` | Cursor |
 | `copilot` | GitHub Copilot |
 | `antigravity` | Antigravity |
@@ -278,17 +278,33 @@ mapping, `sessionWorkspace` a known name. A bad field is refused with a sentence
 | `copilot` | L2 | mcp | inbox (`wakesIdle: false`) | `copilot` | — | — |
 | `cursor` | L2 | mcp | inbox (`wakesIdle: false`) | `cursor` | — | — |
 | `devin` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
+| `doubao` | L1 | cli | inbox (`wakesIdle: false`) | — | — | `MCP_VM_CONVERSATION_ID` |
 | `dsh` | L3 | harness-api | live, inbox | — | — | — |
 | `grok` | L2 | mcp | inbox (`wakesIdle: false`) | `grok` | — | `GROK_SESSION_ID` |
 | `hermes` | L3 | harness-api | live, inbox | — | — | `HERMES_SESSION_KEY` |
 | `omp` | L3 | harness-api | live, inbox | — | — | `OMP_BASH_SESSION` |
 | `orca` | L1 | mcp | live, inbox | — | — | — (`--session-env ORCA_PANE_KEY`) |
 | `pi` | L3 | harness-api | live, inbox | — | — | `PI_SESSION_ID` |
+| `workbuddy` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
 
-Every shipped profile but `chatgpt` and `dsh` says `"open": "browser"`. Every shipped profile but `pi`, `omp` and `hermes` says
+Every shipped profile but `chatgpt`, `dsh` and `workbuddy` says `"open": "browser"`. Every shipped profile but `pi`, `omp` and `hermes` says
 `"policy": { "artifacts": "workspace" }`.
+
+`doubao` (Doubao Work, whose personal plugins carry only skills) has `entry: "cli"`: its agent runs the skill's
+launcher, `node "<skill>/scripts/open-artifacts.mjs" …`, which runs the runtime with `OPEN_ARTIFACTS_HARNESS=doubao`.
+Its `sessionEnv`, `MCP_VM_CONVERSATION_ID`, is one per Doubao task and stays the same across the task's turns, so an
+artifact belongs to the task that made it and its comments go back to that task. Its `markers` is
+`DOUBAO_OFFICE_AGENT_NAME`, which Doubao Work sets in its agent's commands; Doubao Work has no terminal for the person,
+so no command of theirs carries it. Nothing can start a turn there, so its `rules` have the agent say, whenever it gives
+a `view_url`, that the person comes back to the task and says 「看评论」 after sending from the page, and start no
+background `wait`.
 
 `orca` (the MCP server added in Orca's settings for agents that have no Open Artifacts plugin of their own; see the [Orca plugin](../../plugins/orca/README.md)) has no
 `sessionEnv`: Orca sets `ORCA_PANE_KEY` in every terminal, the person's own commands included, so as a `sessionEnv` it would mark them as
 an agent's. Its MCP command names it instead, with `open-artifacts mcp --session-env ORCA_PANE_KEY`.
+
+`workbuddy` has no `open`: WorkBuddy's agent shows the page from its link in WorkBuddy's own preview panel. WorkBuddy
+gives MCP servers no session variable, so its `CODEBUDDY_SESSION_ID` reaches the daemon through the hooks, and since
+every WorkBuddy task runs in the one app process, the bridge's calls go to the WorkBuddy session registered most
+recently ([the WorkBuddy plugin](../../plugins/workbuddy/README.md#send-to-agent)).

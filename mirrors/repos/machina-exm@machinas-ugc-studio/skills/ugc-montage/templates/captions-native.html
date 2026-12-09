@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Native TikTok Captions</title>
+<!--
+  Clean organic TikTok/Reels native caption layer: rounded bold white text with a crisp black
+  outline, centered inside the 880px safe area, plus full-color system emoji rendering.
+  Contract: window.setup(timeline) once, then window.render(t) per frame.
+-->
+<style>
+  :root {
+    --cap: "SF Pro Rounded", "SF Pro Display", -apple-system, system-ui, "Helvetica Neue", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+  body { position: relative; font-family: var(--cap); -webkit-font-smoothing: antialiased; }
+  .layer { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+
+  #cap { top: 1410px; min-height: 120px; justify-content: center; padding: 0 90px; }
+  #cap .line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; text-align: center; }
+  #cap .w {
+    padding: 0 7px; font-family: var(--cap); font-weight: 700;
+    font-size: 62px; line-height: 76px; letter-spacing: -0.3px; text-transform: none;
+    color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div id="cap" class="layer"><div class="line"></div></div>
+
+<script>
+(() => {
+  const $ = (s, root = document) => root.querySelector(s);
+  let TL = null;
+  let base = 62;
+  let capIdx = -1;
+  const cap = $('#cap');
+  const line = $('#cap .line');
+
+  function buildCaption(i) {
+    line.textContent = '';
+    const els = TL.captions[i].words.map(w => {
+      const el = document.createElement('span');
+      el.className = 'w';
+      el.textContent = w.text;
+      el.style.fontSize = base + 'px';
+      el.style.lineHeight = (base + 14) + 'px';
+      line.appendChild(el);
+      return el;
+    });
+    let size = base;
+    while (line.scrollWidth > 880 && size > base - 16) {
+      size -= 2;
+      els.forEach(el => { el.style.fontSize = size + 'px'; });
+    }
+    capIdx = i;
+  }
+
+  window.setup = timeline => {
+    TL = timeline;
+    capIdx = -1;
+    const style = TL.style || {};
+    base = Number(style.font_px) || 62;
+    cap.style.top = (Number(style.y_px) || 1410) + 'px';
+  };
+
+  window.render = t => {
+    const i = TL.captions.findIndex(c => t >= c.start && t < c.end);
+    if (i < 0) {
+      cap.style.opacity = '0';
+      return 'none';
+    }
+    if (i !== capIdx) buildCaption(i);
+    cap.style.opacity = '1';
+    return 'c:' + i;
+  };
+})();
+</script>
+</body>
+</html>

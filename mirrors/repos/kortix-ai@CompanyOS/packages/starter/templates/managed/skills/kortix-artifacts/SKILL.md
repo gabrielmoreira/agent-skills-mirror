@@ -103,6 +103,10 @@ slide HTML, scratch files or metadata).
 blocks, tables, ` ```mermaid ` diagrams, images and videos (files in `media/` next to
 `index.md`, referenced relatively), `---`. No HTML layout, CSS or scripts.
 Need charts or layout? Make an html artifact.
+A doc can have tabs: each starts with a line `<!-- kortix:tab "Name" -->`
+(a first line `<!-- kortix:tabs show -->` shows them on the page). Keep
+every marker line as it is when you edit; write the `# Title` in the first
+tab.
 
 **html**: a complete page, served exactly as written: write the `<!doctype>`,
 the viewport meta and the `<title>` yourself. It runs sandboxed (no cookies;
@@ -163,7 +167,15 @@ an explicit "everyone in the workspace".
 Verified content only; label synthetic examples. Every number has a unit and
 date; charts use an honest scale. Decks: one idea per slide, large type, the
 `.pptx` and its `.pdf` copy published together. Spreadsheets: one header row,
-typed cells (numbers as numbers, dates as dates), formulas where values derive. Credential and sharing boundaries are in `<publish>`.
+typed cells (numbers as numbers, dates as dates), formulas where values derive.
+Kortix opens a sheet in a light or a dark theme, so a data sheet stays plain: the
+table starts at A1; the header row is bold, frozen and filtered; gridlines stay
+on; each column fits its content. No fills, font colours, custom row heights or
+banded table styles (an Excel Table, when formulas need one, uses
+`TableStyleLight1` with row stripes off). Every number column has a number
+format (`$#,##0`, `0.0%`, `yyyy-mm-dd`), and each sheet is named for its
+content. These rules win over a project skill that asks for coloured headers or
+banded rows. Credential and sharing boundaries are in `<publish>`.
 </quality>
 
 <commands>

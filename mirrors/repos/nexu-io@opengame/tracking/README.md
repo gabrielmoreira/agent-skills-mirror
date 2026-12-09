@@ -841,7 +841,7 @@ All plugin login and upgrade touchpoints share the closed `entitlementHookIds` e
   & Sound composer gates (`studio_generate`, `studio_free_gate`), and Cloud Share / Game Publish
   (`game_publish_signin`, `game_publish_panel_signin`, `game_publish_failed_signin`, `game_publish_post_signin`,
   `game_publish_telegram_signin`, `game_publish_unlisted_upgrade`, `cloud_share_signin`). Supplementary navigation and
-  setup clicks (`open_account`, `open_subscription`, `get_api_key`, `connect_provider`, plus fallback
+  setup clicks (`open_account`, `open_subscription`, `open_upgrade` — the header account menu's Upgrade row for plans below Max —, `get_api_key`, `connect_provider`, plus fallback
   `open_browser_signin` and `open_account_settings` which carry `hook_id` without a checkout `entry_id`) record intent
   without joining to a specific checkout `entry_id`. Super Agent's inline sign-in / upgrade cards report under the same
   Media gate hooks (`studio_generate` / `studio_free_gate`, `page_name=creative_studio`, `studio_id=game`): the in-card

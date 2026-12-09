@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `citrolabs/ego-lite` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `citrolabs/ego-lite` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `citrolabs/ego-lite` — 26 default patterns, 0 followed patterns, 16 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 16 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,8 +73,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`skills/ego-browser/references/install-macos.md`](skills/ego-browser/references/install-macos.md) |
 | 13 | ✓ | [`skills/ego-browser/references/install-windows.md`](skills/ego-browser/references/install-windows.md) |
 | 14 | ✓ | [`skills/ego-browser/references/install.md`](skills/ego-browser/references/install.md) |
-| 15 | ✓ | [`skills/ego-browser/scripts/install.sh`](skills/ego-browser/scripts/install.sh) |
-| 16 | ✓ | [`skills/ego-browser/SKILL.md`](skills/ego-browser/SKILL.md) |
+| 15 | ✓ | [`skills/ego-browser/scripts/install.ps1`](skills/ego-browser/scripts/install.ps1) |
+| 16 | ✓ | [`skills/ego-browser/scripts/install.sh`](skills/ego-browser/scripts/install.sh) |
+| 17 | ✓ | [`skills/ego-browser/SKILL.md`](skills/ego-browser/SKILL.md) |
 
 ---
 

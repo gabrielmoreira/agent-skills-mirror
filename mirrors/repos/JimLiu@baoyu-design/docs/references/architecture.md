@@ -5,7 +5,7 @@ Load this reference when working across packages, daemon/Shell communication, MC
 ## High-level data flow
 
 ```text
-Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode, Devin, DSH, Pi, OMP, ChatGPT, or CLI; Orca's plugin for the agents in its terminals)
+Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, DSH, Pi, OMP, ChatGPT, or CLI; Orca's plugin for the agents in its terminals)
    │  MCP tools (Artifact, ArtifactData, ArtifactComments, ShowArtifact) or CLI
    ▼
 packages/daemon (local open-artifacts daemon, one per machine)
@@ -31,7 +31,7 @@ packages/daemon (local open-artifacts daemon, one per machine)
 | `packages/server-sdk` | Shared server primitives and frame-host support used by `type-server` and hosts; `./zip` (`src/zip.ts`) is the one zip reader and writer (archives, type packages, imports: `checkZip`, `unpackZip`, `zipBytes`, `archiveEntries`), which the daemon uses too; `./chrome` (`src/chrome.ts`) reaches and ends a headless Chrome (the snapshot camera, doc PDFs, Motion stills). |
 | `packages/live-store` | Real-time JSON document sync store shared by `whiteboard`, `data`, and `motion`. |
 | `packages/harness-kit` | The SDK an agent app builds its adapter on: `createHarness` (connect, start the newest compatible runtime, reconnect, sessions, tools, wakes, pages, `runtime.status()`/`runtime.update()`), `./embed` (Shell embedding in a renderer, no Node), `./testing` (a fake daemon that lists the real daemon's features). See `packages/harness-kit/README.md`. |
-| `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
+| `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
 | `packages/model-gateway` | The model gateway behind the page capability `sample` and the editor runtime's `sample`: the key-source providers (`models.json`), the command-line sources (`cliSources()`, a profile's `generate`), the round loop with page tools (sent as tools, or described in text), the framing around the page's prompt, the limits and the answer cache. The daemon runs it; on a site the Shell runs its browser-safe pieces with the viewer's key. Private; `./testing` holds fake providers. |
 
 ### Artifact type packages
@@ -45,7 +45,7 @@ packages/daemon (local open-artifacts daemon, one per machine)
 | Sheets | `packages/sheets-core`, `packages/sheets-editor` |
 | Data | `packages/data-core`, `packages/data-editor` |
 | Docs | `packages/docs-core`, `packages/docs-editor` |
-| Motion | `packages/motion-core`, `packages/motion-stage`, `packages/motion-audio`, `packages/motion-export`, `packages/motion-editor` |
+| Motion | `packages/motion-core`, `packages/motion-stage`, `packages/motion-audio`, `packages/motion-export`, `packages/motion-editor` (`motion-core`'s `./film-store` entry, the store's names, shapes, limits and split, is what the daemon reads a film's source ZIP with) |
 
 ### Shared UI, canvas, export & WASM
 
@@ -69,7 +69,7 @@ packages/daemon (local open-artifacts daemon, one per machine)
 | `packages/host` | Node.js self-hosted site server (`packages/host/README.md`). |
 | `packages/host-cloudflare` | Cloudflare Workers + D1 + Durable Objects site (`deploy/cloudflare/README.md`). |
 | `packages/host-plugin` | Plugin contract for custom auth, permissions, policy rules, webhooks, and invite emails (`packages/host-plugin/README.md`). |
-| `plugins/` | Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
+| `plugins/` | Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), `doubao/`, a light-skill plugin for Doubao Work (a SKILL.md and a launcher, `src/launch.ts`, that runs the runtime of the computer and downloads the plugin's version the first time; no hooks, MCP or runtime; built as `open-artifacts-doubao.zip`), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. See `examples/README.md`. |
 
 #### The `agents` command
@@ -90,32 +90,75 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   driver's steps (`StepIo`: the app's command line, another program, and the engine's own folder swaps, each a labelled
   step), finds the app again (that, not exit codes, decides `ok`; a `recorded` app, whose files do not say, is found
   through the ledger record the action writes), and rolls the folders (and that record) back when it did not work. A
-  step's own check turns what the app said into the engine's error (`sign_in_first`, `app_not_running`,
-  `needs_approval` with the fingerprint, which `--approve` passes back: `ActionOptions.approve`). Every changing
-  subcommand is the person's: it is refused inside an agent session (`PersonAct` `agent-plugin`, `agent-skill`;
-  `prepare` and `--approve` included); `list`, `guide` and `skill list` are allowed.
-- **Drivers** (`drivers/`): `cli` apps run the app's own command line. Claude Code, Codex, Copilot CLI and Grok Build run
-  their plugin commands against a marketplace-shaped folder, `<home>/agent-plugins/` (assembled by `files.ts`, recorded
+  step's own check turns what the app said into the engine's error (`sign_in_first`, `app_signed_out`, `app_not_running`,
+  `needs_approval` with the fingerprint, which `--approve` passes back: `ActionOptions.approve`; `doubao_sign_in`,
+  `doubao_refused`). A step's `RunOptions.redact` takes a secret out of its command and output before they are shown
+  or kept. Every changing subcommand is the person's: it is refused inside an agent session (`PersonAct` `agent-plugin`,
+  `agent-skill`; `prepare` and `--approve` included); `list`, `guide` and `skill list` are allowed. The one exception
+  (`agentMayChangePlugin` in `agent-session.ts`, the `PluginAct` the command passes to `personOnlyRefusal`): a session
+  of harness `doubao` may run a plain `agents install doubao` or `agents update doubao` (no `--replace`,
+  `--restart-daemon` or `--approve`; not `update --all`), which the guide's prompt asks Doubao's agent to run.
+- **Drivers** (`drivers/`): `cli` apps run the app's own command line. Claude Code, Codex, Copilot CLI, Grok Build and
+  WorkBuddy run their plugin commands against a marketplace-shaped folder, `<home>/agent-plugins/` (assembled by `files.ts`, recorded
   in `installs.json`, `ledger.ts`, which changes it only under `installs.json.lock`, an exclusive file that holds the
   writer's pid, waited for up to 10 s and taken over once its process is gone or it is 30 s old, so actions that run
-  side by side keep each other's records); Hermes gets a link `~/.hermes/plugins/open-artifacts` to `<home>/agent-plugins/hermes`
+  side by side keep each other's records); WorkBuddy's command line is the one inside its `.app`
+  (`Contents/Resources/app.asar.unpacked/cli/bin/codebuddy`, macOS only; elsewhere it is given steps), run with
+  `CODEBUDDY_FORCE_LITE_WB_BUNDLE=1` and `CODEBUDDY_CONFIG_DIR=~/.workbuddy-ai` (`plugin marketplace add`,
+  `plugin install … --scope user`, `plugin update`), and its plugin is read as Claude Code's is, from `~/.workbuddy-ai`
+  (`plugins/installed_plugins.json`, `plugins/known_marketplaces.json`, `settings.json`'s `enabledPlugins`); Hermes gets a link `~/.hermes/plugins/open-artifacts` to `<home>/agent-plugins/hermes`
   (`linkFolder`), its skill rendered by the runtime in that folder (`node … skill install --harness hermes`), then `hermes
   plugins enable` and `config set`; Devin runs `devin plugins install --local -y <home>/agent-plugins/devin` and is
   `recorded`; Pi (`pi install npm:…@<version>`), OMP (`omp plugin install …@<version>`), DeepSeek Harness (`dsh plugin
   --profile <p> add …@<version>`: the `dsh` inside its `.app`, which alone may change the `desktop` profile, the app open
   or not, else npm's `dsh` on PATH and its `web` profile; a driver's next step with arguments comes from `StepIo.next`) and Orca (the `orca` inside its `.app`,
-  `plugin install openartifactsai/open-artifacts-orca@v<version>`, only while it runs, approval by fingerprint) install from
+  `plugin install openartifactsai/open-artifacts-orca@v<version>`, which only the running app does: when `orca status
+  --json`, asked once per action and not a step, says it is not running, the step `step-app-open` runs `orca open
+  --json` (`open -g`, at most 15 s; its failure is tolerated and the install then says `app_not_running`); approval by
+  fingerprint) install from
   npm or the repository, pinned to the carried version (`AgentDriver.installs` is the source that counts as theirs). These
   also offer `guide` after their actions (`byHand`). `copy` apps (Cursor, Antigravity) get the plugin folder copied into
-  their own plugin folder with `.open-artifacts-install.json`. ZCode is the one `guide` app: detected, never reported, and
-  given steps only (it has no command line for plugins). Hermes, Devin and ZCode are also given `agents prepare <app>`,
-  which assembles the folder the steps by hand use in `<home>/agent-plugins/<app>/` (offered while the plugin is not
-  installed and the folder is missing, older or broken). A link to a folder elsewhere (`dev`) is never changed, and no
-  app's permission settings are.
+  their own plugin folder with `.open-artifacts-install.json`. ZCode is the `guide` app, given steps only (it has no
+  command line for plugins), detected and never reported. Doubao Work (`drivers/doubao.ts`, macOS only,
+  `detection-other-system` elsewhere) is a `cli` app whose command line is not the app's own: `AgentDriver.tool` (`dbx`,
+  Doubao's developer command line) is looked for only once the app is found, as `dbx` (`OPEN_ARTIFACTS_DBX_BIN`; one
+  named and missing turns npx off too), else the `npx` beside a `node` of 22.13.0 or later (`node --version`, once per
+  context; on Windows `node node_modules/npm/bin/npx-cli.js`, else `npx.cmd`) run as `npx -y @doubao-dev/cli@1`, the
+  prefix in `Inspection.cliArgs`. Its `install` and `update` are one flow (`installUpdates`: install is offered for a
+  broken plugin, and after an upload no task has loaded yet; there is no `uninstall`, `repair` or `remove-legacy`,
+  `CliSteps` leaving them out): `dbx auth status`; signed out, `dbx auth login --complete <device code>` with the code
+  an earlier run saved (`<home>/agent-plugins/.doubao-sign-in.json`, mode 0600, at most 600 s old, deleted whatever
+  happens), else `dbx auth login --begin`, the code saved and `doubao_sign_in {url, code}` thrown (the URL must be
+  `https://open.doubao.com/…`; the device code is redacted from every step and never printed); `dbx list --source
+  personal --type plugin --json`, keeping display name `Open Artifacts`; in a temporary folder
+  (`<home>/agent-plugins/.doubao-upload-*`, always removed) each one is pulled and its `plugin.json` must name
+  `open-artifacts`, then only `project.json`, `.dbx` and `.gitignore` are kept and the carried
+  `vendor/agent-plugins/doubao/` copied in (a new `project.json`, `PERSONAL` plugin, when none was found); `dbx upload`
+  (`资源 ID：<id>，版本：<version>`; a non-zero exit is `doubao_refused` with what dbx printed) and `dbx status --json`,
+  which must be bound, not dirty and at that version. `StepIo.record` gives the ledger record (`LedgerApp.resource
+  {id, version}`, the path the first profile's `.user_skills/open-artifacts`). The plugin is reported from the skill
+  Doubao Work copies out of it,
+  `~/Library/Application Support/DoubaoWork/<profile>/.doubaowork/agent_mode/workspace/.user_skills/open-artifacts/SKILL.md`
+  (`metadata.generated-by`), the only file read in its folders; a record newer than that skill counts as `current`
+  with `FoundPlugin.pending` and the note `doubao-upload-pending` until a task loads it. Its guide starts with
+  `guide-use-install` (when dbx is found) and `guide-doubao-prompt`, whose `command` is the message to paste into a
+  Doubao task and whose `args.command` the command in it (this runtime's `node "<runtime>/scripts/open-artifacts.mjs"
+  agents install doubao`), so Desktop can word it in its own language (`DOUBAO_PROMPT` is the English). Hermes, Devin,
+  ZCode, WorkBuddy and Doubao Work are also given `agents prepare <app>`, which assembles the folder the steps by hand
+  use in `<home>/agent-plugins/<app>/`; for Doubao Work (`prepare.zip`) that folder holds only the ZIP to upload,
+  `open-artifacts-doubao.zip`, written by `writeDoubaoZip` from the carried wrapper. It is offered while the app is
+  found, the plugin is not installed and what was prepared is missing, older or broken; for a ZIP app whatever the
+  plugin's state (`AgentAppStatus.prepared` says where it is and its state). A link to a folder elsewhere (`dev`) is
+  never changed, and no app's permission settings are.
 - **Plugin files**: the engine installs the plugin the runtime carries, with no download. The skill (and so the npm package
   `@openartifactsai/cli`, Desktop's runtime and every plugin's copy of the skill) carries `vendor/agent-plugins/<name>/`
   (each plugin's own files without the skill) and `vendor/agent-plugins/marketplace/`, written by `scripts/plugin-wrappers.mjs`,
-  which `build-plugins.mjs` uses too, so an assembled plugin is `dist/plugins/<name>/` byte for byte.
+  which `build-plugins.mjs` uses too, so an assembled plugin is `dist/plugins/<name>/` byte for byte. A plugin carries
+  the skill in `skills/open-artifacts/`, but WorkBuddy's at its root (`SKILL_AT` there, the driver's `skillAt`, which
+  `files.ts` assembles and reads the runtime version by; the launcher takes a skill folder holding plugin files for the
+  plugin): WorkBuddy loads every `SKILL.md` under a plugin's `skills/`, the type skills in `vendor/artifact-types/`
+  too, and at the root only `SKILL.md`. A `LIGHT_SKILL` plugin (`doubao`) is whole there: it carries its own light skill
+  instead of the skill.
 - **Programs** (`programs.ts`, `context.ts`): a command line is found through `OPEN_ARTIFACTS_<PROGRAM>_BIN`, this process's
   PATH, the login shell's PATH, the usual places and the app's own bundle (only there for Orca,
   `programInPlacesOnly`; there first for DeepSeek Harness, `programPlacesFirst`); on Windows `<program>.exe`, else
@@ -134,7 +177,8 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   as `SkillInstall.links`), `skill update` (a copy under the old name is written under the new one and the old folder
   removed; links stay), `skill remove` (the copy and its links; a link's path names its copy), and the MCP server entry
   `agents list` prints. Desktop installs a whole copy (`--full`, the default) into several projects, and updates every older copy
-  (Update All), as a queue of these commands, one at a time.
+  (Update All), and every app's older plugin (Update all, the apps `agents update --all` updates), as a queue of these
+  commands, one at a time.
 - **Doctor** (`doctor.ts`): `doctor --harness <name>` has a `harness-plugin` check that reads the same state and names the fix.
 
 On Cloudflare, a room's event WebSockets use the Durable Object Hibernation API (`host-cloudflare/src/sockets.ts`): each
@@ -223,7 +267,12 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   Agent plugins page is the app's own (`renderer/src/AgentApps.tsx`): the home tab shows it in place of that page, with
   the page's look, while the sidebar's Agent plugins row (or the app menu's Agent Plugins…) has it open; a result names
   the row it was asked from (`AgentResultView.row`, `section`), so the page shows it under that row, and `busy` names
-  the row under way. It talks to the main process only through the preload bridge
+  the row under way. For Doubao Work, a `doubao_sign_in` result shows the code and a button that opens the sign-in page
+  (`link` `to: 'sign-in'`: the main process reads the URL back from that result's error, `signInOf`, and opens only
+  `https://open.doubao.com`); the Steps dialog of a ZIP app has **Download the ZIP** (`zip`: `prepare` first when
+  offered, then the ZIP copied into the downloads folder as `<name>-<version>.zip`, replacing one of that name, and
+  shown; `AgentsView.zips`) and **Copy the Prompt** (the guide's prompt step in the app's own words,
+  `agents.prompt.<id>`, else the engine's English). It talks to the main process only through the preload bridge
   (`window.desktop`); every `ipcMain` handler checks the sender is the window's own page. The page's `PageApi` calls
   go to the main process, which calls the Library API with the daemon's token (`apps/desktop/src/library.ts`, which
   checks ids, the fields of an update, and type ids) and forwards the kit's library events. A new artifact of a
@@ -354,14 +403,39 @@ at a file that exists in this repository.
 - **Tools** (defined in `packages/protocol/src/tools.ts`, implemented in `packages/daemon/src/tools.ts`):
   - `Artifact`: `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share`. `import`
     (kind `write`, needs `create`) makes a local copy of an artifact shared to the web from its copy link
-    (`packages/daemon/src/share-copy.ts`), or of a design canvas shared on claude.ai from its link
-    (`packages/daemon/src/claude-artifact.ts`); `packages/daemon/src/import-link.ts` tells the two apart (see
+    (`packages/daemon/src/share-copy.ts`), or of a design canvas, a slide deck, a design system or a page shared on
+    claude.ai from its link (`packages/daemon/src/claude-artifact.ts`); `packages/daemon/src/import-link.ts` tells the two apart (see
     [Sharing to the web](#sharing-to-the-web-webshare)). The hosted MCP (`packages/host`) answers it `unsupported`.
+    `read {type_url}` returns a type's instructions (its `SKILL.md` body: the part every artifact needs), and
+    `read {type_url, path: "reference/<file>"}` one of the reference files those instructions name, on the daemon
+    and on the hosted MCP alike; only the type's `reference/` folder is read that way (see
+    [artifact-types.md](artifact-types.md), "What goes in `SKILL.md`").
   - `ArtifactData`: `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`.
   - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID.
   - `ShowArtifact` (`packages/daemon/src/mcp-app.ts`): exposed only to MCP clients declaring the `io.modelcontextprotocol/ui` extension. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifacts**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifacts/home/library/`, `LIBRARY_PATH`, the same page `/` serves), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@openartifactsai/library-page` over the daemon's same-origin Library API (including `runtime.changelog`, backed by `packages/daemon/src/changelog.ts` and `vendor/CHANGELOG.md`, for the version badge beside the title, "What's new" and the changelog), speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id, frames that artifact's Shell, and shows a **Library** button back. The page can also go elsewhere by itself (the Shell's Switch artifact, All artifacts or close button set `location.href`), so the view follows what its frame says without loading it again: a `shell_hello` from the daemon's origin for another artifact (`art_…` id) puts that artifact in the bar, Open in browser and Send comments, and a `home_hello` while an artifact shows takes the view back to its library (for a card in the conversation, which had none, the home page it reached becomes its library). The view keeps the address its frame is at, not the iframe's `src`, so reopening an artifact after such a move loads it. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. Codex keeps only https frame domains in a card's CSP, so it refuses the page; the view hears the refusal (`securitypolicyviolation`) and shows a notice with Open in browser and the address to copy at once. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
-- **CLI parity**: `skills/open-artifacts/scripts/open-artifacts.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifacts --version` / `-v` prints the runtime's version.
-- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **CLI parity**: `skills/open-artifacts/scripts/open-artifacts.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifacts --version` / `-v` prints the runtime's version. The caller's workspace is `--workspace`, else the current folder unless that is inside a plugin's or a skill's own folder (`OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT`, `CLAUDE_PLUGIN_ROOT`, `CURSOR_PLUGIN_ROOT`, `DEVIN_PLUGIN_ROOT`, `GROK_PLUGIN_ROOT`; `ownWorkspace` in `src/bin/open-artifacts.ts`): then there is none, and what is made goes to the home location. The MCP bridge and the hooks go by the same rule. A harness reached only through the command line (`entry: "cli"`, Doubao Work) runs it through its skill's launcher, `plugins/doubao/src/launch.ts`, which sets `OPEN_ARTIFACTS_HARNESS` and `OPEN_ARTIFACTS_PLUGIN_DIR` (the skill folder) and takes `DOUBAO_*` credential variables out of the runtime's environment.
+- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), channel notices from the stdio bridge (`mcp --channel`, optionally Claude Code's plugin: on `wake/state` with `via: "inbox"` for an artifact its session owns, a one-line `notifications/claude/channel` naming the artifact and no comment text, which takes nothing from the inbox), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **Feedback as MCP events** (Beta; [mcp-events.md](../integrating/mcp-events.md)): MCP revision `2026-07-28` and the
+  Events extension (`io.modelcontextprotocol/events`), one event type `artifact.feedback`. Protocol, no Node imports:
+  `packages/protocol/src/mcp-modern.ts` (per-request `_meta`, `server/discover`, the mirrored `MCP-Protocol-Version`/
+  `Mcp-Method`/`Mcp-Name` headers, `-32020`–`-32022`), `mcp-events.ts` (`events/*` params, errors `-32023`–`-32027`,
+  the stream's notifications, Standard Webhooks signing, control envelopes), `mcp-feedback.ts` (the event's `data` and
+  schema, shared by both servers), and `serveModern` in `mcp.ts` (an `McpEndpoint` with `modern`/`events`). Daemon:
+  `/mcp` always answers a request that names the revision (`Daemon.mcpModern`; `events/stream` as SSE in
+  `mcpEventStream`); `McpEventsHub` (`src/mcp-events.ts`) is one more taker of a session key's inbox
+  (`Inbox.listen`, consulted after an open wait, so `WakeRouter` reports `via: "events"`; `Inbox.takeMatching` for
+  polls and a stream's start), logging first to `EventLog` (`src/mcp-event-log.ts`, `<home>/mcp-events/<key>.jsonl`,
+  header `{epoch, floor}`, cursor `<epoch>:<seq>`, 500 entries / 14 days); `Tools.call(..., {feedback: false})` for a
+  client that declares the extension. The stdio bridge opts in with `--events` / `OPEN_ARTIFACTS_EVENTS=1` and relays
+  streams, reopening them with the last cursor. Host (`OA_MCP_EVENTS`, `core/mcp/config.ts`): `core/mcp/events.ts`
+  (`HostFeedbackEvents`: one agent token with `comments`, wakes on artifacts in its `mcp_seen`; a claim marks outbox
+  rows delivered and acked with `events_token`/`events_seq`, migration 16, and those rows are the replay log; cursor
+  `<seq>.<id>`, `eventId` `fb_<outbox id>`), `core/mcp/webhooks.ts` (`McpWebhooks`: subscriptions and deliveries in
+  `mcp_event_subscriptions`/`mcp_event_deliveries` and `outbox.events_pending`, migration 17; reserve, then a 2xx
+  confirms; retries 10 s/30 s/2 min/5 min, then suspended; run by `startMcpWebhooks` on Node), and `routes.ts`
+  (`serveModernPost`, `mcpEventStreamHandler`). On Cloudflare the Worker hands an `events/stream` (by its `Mcp-Method`
+  header) to the site hub, which serves it from the `outbox` events it hears; the hub also runs webhook delivery from
+  its alarm (`oa_webhook_users`, `oa_hub_due`, at most 10 POSTs an alarm) and the hourly cron's sweep.
 - **Request ledger** (`packages/daemon/src/requests.ts`): where each request and comment thread a page sent stands, by its id (`waiting`, `taken`, `drafted`, `done`, `stopped`, `failed`), a file per artifact under `requests/`. For Ask-pane messages (`ask_…`), it also keeps the person's `text` and the agent's `reply` / `repliedAt` (captured from the session's `Stop` hook via `hook-reply.ts`, or recorded explicitly with `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}`), so the Shell and Desktop render two-way Ask replies and restore them across reloads (`ArtifactView.requests` and `request/state`; stripped from untrusted `TypeApiPresence.requests`). It is the one place that state is kept: `Inbox`'s `queued`/`taken`/`returned` options, the router's live delivery and the hub's `turnEnded`/`pollTook` tell it, and nothing else works the state out. Pages read it by id (`TypeApiPresence.requests` → `AgentStatus.requests`; `request/state` on the event stream and `ArtifactView.requests` for the Shell). What waits for an artifact follows its owner (`WakeRouter.follow`: a message that comes to wait in an inbox whose session no longer owns the artifact moves on). `packages/daemon/test/request-ledger.model.test.ts` plays seeded random sequences of sends, attaches, polls, hooks, give-backs and owner changes against a real daemon and checks after every step that each request is in exactly one place and that the ledger agrees with the inboxes. On a site the catalog's `request_states` table is the same record (`Catalog.requestsOf`), written with the outbox row; the owner's daemon reports changes over `link.requests` (`LinkHub.requestState`), and both hosts give it in `typeApi.presence`. See [wake.md](../integrating/wake.md#where-each-request-stands).
 
 - **What the person typed and selected** (`wake.request.parts`; `normalizeUserText`, `normalizeSelectionSnapshot` and
@@ -1200,7 +1274,7 @@ them (`Artifact import` only reads a share, below), and a request with `X-Open-A
 | --- | --- |
 | `web-share-client.ts` | The service's HTTP API (`/api/v1`): meta, device approval, `/me`, shares, contents, uploads, commit. Never follows a redirect; turns `{error}` bodies into `OpenArtifactsError` with the extras in `current`. |
 | `web-share-files.ts` | What of a folder is shared (the export's files minus history, comments, `_agent/` and dot files; uploads at `_blob/<id>`), the names left out, sha256s cached by size and mtime, the listing digest. |
-| `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays; one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
+| `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays (a share kept on the record that the service answers `pending`, taken down and restored while nothing here asked, is ended as `removed` by `refresh` first); one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
 
 The record keeps `share` (`ArtifactWebShare`, with the listing digest of the last revision sent, so a restart tells
 what changed while the daemon was off); `ArtifactView.webShare` shows it (the Share button and the library page mark
@@ -1292,9 +1366,12 @@ folder, a new id; `type_missing` when no type of this computer opens it), then a
 256 MiB a file, 1,472 MiB in all. Tests: `packages/daemon/test/share-copy.test.ts` (a copy-link service of its own on `127.0.0.1`) and
 `e2e/share-copy.test.mjs` (the fake, a deck shared by the CLI and copied by the CLI and over `/mcp`).
 
-**A copy of a design canvas shared on claude.ai** (`packages/daemon/src/claude-artifact.ts`). Claude's design canvases
-keep the files of the `design` type (`project/canvas.json` and `.dc.html` artboards), so the same two ways in take
-their link, and so does the home page's Import from link: `packages/daemon/src/import-link.ts` tells a copy link from a
+**A copy of a design canvas, a slide deck, a design system or a page shared on claude.ai**
+(`packages/daemon/src/claude-artifact.ts`). Claude's design canvases keep the files of the `design` type
+(`project/canvas.json` and `.dc.html` artboards), its slide decks those of the `slides` type (`project/deck.json` and
+`project/slides/<id>.html`) and its design systems those of the `design-system` type (`project/design-system.json`,
+`tokens.json`, `README.md`, `components/`, `assets/`), and a page Claude made without a type is one HTML document, as a
+`page` artifact is, so the same two ways in take their link, and so does the home page's Import from link: `packages/daemon/src/import-link.ts` tells a copy link from a
 claude.ai link (`importLinkOf`, on the protocol's `importLinkKind`, else `invalid_argument`) and hands back either copy
 in one shape (`fetchLinkedCopy`: the archive, title, audit label, `copied_from`, `files`, `bytes`, `notes`), which
 `Daemon.importArchive` takes as above. `parseClaudeArtifactLink` (`packages/protocol/src/claude-link.ts`, which the
@@ -1306,25 +1383,73 @@ redirects (302) to `/_f/<ver>/`, the one redirect taken and only to the same ori
 page mean the artifact is not shared publicly (`not_found`, with a fix: ask the owner to share it with anyone who has
 the link), and a Cloudflare challenge (`cf-mitigated: challenge`) is `download_failed`. `/_f/<ver>/_files.json` lists
 the version's files, as a list of paths or an object of `{size, sha256}` per path (then checked,
-`checksum_mismatch`). Without `project/canvas.json` the artifact is refused with `unsupported`, saying what its files
-make it (a slide deck, a design system, an artifact of another type, or a page). For an artifact of another type, its
-`SKILL.md` (at most 256 KiB) is read: named `pages`, it is the Claude Docs viewer, and the refusal says the artifact
-is a Claude doc whose text stays in Claude Docs, its fix to export each tab as Word or Markdown and import the files
-into a doc (a `SKILL.md` that cannot be read leaves the plainer refusal). Only `project/` files
-are read (`/_f/<ver>/<path>`, each path checked by `webSharePathProblem`), not Claude's editor (`artifact-type/`,
-`SKILL.md`, the top `index.html`); then every upload their text names as `/_blob/<id>`, from the origin's
-`/_blob/<id>`, six at a time, stored as `_blobs/<id>.<ext>` (the extension from its media type). An id that is not 32
-hex digits gets the first 32 hex digits of its bytes' sha256 and every reference is rewritten; an upload the origin no
-longer has (403, 404, 410) is left out and named in `notes`, which the tool result and the route's answer carry. The
-archive's folder is named from the canvas's title (`claude-design` without one), with a marker `{type: "design"}`.
+`checksum_mismatch`). The table `CLAUDE_COPIES` says which index file makes which copy: `project/canvas.json` a canvas
+(type `design`, folder `claude-design`), `project/deck.json` a deck (type `slides`, folder `claude-deck`),
+`project/design-system.json` a design system (type `design-system`, folder `claude-design-system`); the first in the
+table that the listing has wins. Of these only `project/` files are read (`/_f/<ver>/<path>`, each path checked by
+`webSharePathProblem`), not Claude's editor (`artifact-type/`, `SKILL.md`, the top `index.html`).
+
+A page is `CLAUDE_PAGE` (type `page`, folder `claude-page`). Claude serves one as a single file: its `_files.json`
+answers 403 or 404 once `/_f/current/` has redirected, and `/_f/<ver>/` itself is the document (HTML only, else
+`download_failed`). `withoutClaudeRuntime` leaves out claude.ai's runtime, exactly the first block from
+`<!-- frame-runtime -->` to `<!-- /frame-runtime -->` when it starts inside `<head>`, and keeps the rest as served (a
+page written as a fragment keeps the head claude.ai wraps it in) as the copy's `index.html`. An untyped artifact whose
+listing can be read (an `index.html`, no `SKILL.md`, no `artifact-type/`) has its listed files copied at the copy's
+top. The copy is named from the page's `<title>` (`titleInHtml`) and declares no capabilities: they are declared on
+claude.ai apart from what the link serves, and its data stays there. When an HTML or JS file of it calls `use()` on
+`claude` or `openArtifacts`, `notes` carry `CLAUDE_PAGE_CAPABILITIES_NOTE`, which tells an agent to declare the ones
+the page needs with `Artifact {action: "publish", url, capabilities}`.
+
+Anything else is refused with `unsupported`, saying what its files make it (an artifact of a type Open Artifacts does
+not copy, or one with no `index.html`). For an artifact of another type, its `SKILL.md` (at most 256 KiB) is read, and
+`claudeKindOf` tells the kinds whose content stays on claude.ai, what their link shares being only Claude's editor:
+the front matter's `name` `pages` (the Claude Docs viewer, a doc), `sheets` (or, with no front matter, a `# Claude
+Sheets` heading), `whiteboard` or `dashboard`. `CLAUDE_HELD` holds each one's refusal and its fix: a doc's tabs
+exported as Word or Markdown and imported into a doc, a sheet exported as Excel or CSV and brought into a sheet, a
+whiteboard downloaded as a PNG or redrawn, a dashboard rebuilt as a data dashboard from its sources. A `SKILL.md` that
+cannot be read leaves the plainer refusal.
+
+Then every upload the copied files name, as `/_blob/<id>` in a text file or as a `"blob": "<id>"` field in a JSON file
+(the way a design system's `design-system.json` names its logos and fonts), is read from the origin's `/_blob/<id>`,
+six at a time, and stored as `_blobs/<id>.<ext>` (the extension from its media type); a page's as `_blobs/<id>` with
+`_blobs/<id>.json` (`{contentType, sizeBytes, createdAt}`), the way the page type keeps an upload. An id that is not 32
+hex digits gets the first 32 hex digits of its bytes' sha256 and every reference is rewritten (in a JSON file, a
+`"blob"` or `"id"` field naming it too); an upload the origin no longer has (403, 404, 410) is left out and named in
+`notes`, which the tool result and the route's answer carry. The archive's folder is named from the index's `title`
+(the kind's folder without one), with a marker `{type}` of the kind.
 Same limits and time limits as a copy link (`SHARE_COPY_LIMITS`, 30 s an answer, two minutes a file); no token, no
 cookie, `https` only (plain `http` only on loopback, where a page may name a loopback content origin, for tests); any
 failure writes nothing. Comments and the artifact's stored data (shown only to signed-in viewers) are not copied. The
 audit line reads `audit: imported <claude.ai page> (version <ver>)`. Tests:
 `packages/daemon/test/claude-artifact.test.ts` (claude.ai and its content origins faked on `127.0.0.1`) and
-`e2e/claude-import.test.mjs` (`e2e/lib/fake-claude-server.mjs`: a canvas copied by the CLI and over `/mcp`, opened in
-the Shell with its artboards and uploads; a canvas not shared and a slide deck refused); the home page's import of one,
-its notes and its refusals in `e2e/library-import-link.test.mjs`.
+`e2e/claude-import.test.mjs` (`e2e/lib/fake-claude-server.mjs`: a canvas, a deck, a design system and a page copied by
+the CLI or over `/mcp`, each opened in the Shell with its uploads; one not shared, a whiteboard, a spreadsheet and a
+Claude doc refused, only their `SKILL.md` read); the home page's import of one (a canvas, a deck, a page), its notes
+and its refusals in `e2e/library-import-link.test.mjs`.
+
+**A Motion film's source ZIP** (`packages/daemon/src/motion-source.ts`). `Daemon.importArchive` first hands every zip
+to `motionSourceArchive`, which answers `null` for anything else (an artifact's archive, a zip it cannot read: the
+archive import then says what it is). A source ZIP is one top folder holding `modules/scenes.json` and either
+`film/meta.json` (Motion on claude.ai: `film/script.js`, `modules/`, `README.md`) or `film.json` and `cut.js` (the
+Motion type's own **Code** export, `motion-export`'s `source/layout.ts`: also `assets/`, `fonts/`, `README.txt`,
+`index.html`, `score.mid`), and no `.artifact.json`; it is held to the import's limits (`ARTIFACT_IMPORT_LIMITS`,
+`checkZip`). Its files become the film's documents by `@openartifactsai/motion-core/film-store` (a dependency of the
+daemon): `db/film/meta.json` (`{v, title, updatedAt}`, from the meta's `title` and `updatedAt`, or `film.json`'s
+`created`), `db/film/script.json` (`{code}`), `db/modules/<name>.json` (`{kind, text}`, the kind from the name's
+ending by `moduleKindOfFile`; over 200 KiB split as `<name>~1`…`~99` by `splitModule`) and `db/assets/<name>.json`
+(`{ref, mime}`, the mime by `assetMimeOfFile`; the bytes an upload `_blobs/<first 32 hex of sha256>.<ext>`, an SVG a
+`data:` ref inside its document), each one line of JSON checked by `documentProblem`, plus a marker `{type: "motion"}`.
+What an export makes again is left out without a word (`MADE_AGAIN`: the readmes, `index.html`, `score.mid`, and
+`fonts/`), and a computer's own files (dot files, `Thumbs.db`, `desktop.ini`); anything else is left out and named in
+`notes` ("Left out N files of the source ZIP that a Motion film does not keep: …"). No title, a name whose ending
+names no kind, text that is not UTF-8 or a document the store refuses is `invalid_argument`, a module too large even
+in 99 parts `too_large`, a file that cannot be unpacked `bad_archive`, each naming the zip and the file; nothing is
+written. The film's own `check` is left to judge its scenes and code, as for any import. The archive then goes the
+usual way (`readArtifactArchive`, `unpackArtifactArchive`); the audit line adds `(a Motion film's source ZIP)`, and the
+route's answer carries `notes` (the CLI prints them; Desktop's Import… notice does not). Tests:
+`packages/daemon/test/motion-source-import.test.ts` and `e2e/motion-source-import.test.mjs` (a claude.ai-shaped ZIP
+imported by the CLI, a malformed one refused, the film played in Chrome, and the round trip through the page's Export
+(Code)).
 
 ## Harness API & agent-product integration
 
@@ -1343,6 +1468,8 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.context` for the owner session. |
 | `ownership.ts`, `release-guard.ts` | Which session owns an artifact (and when that moves); artifacts written by a newer type release are read-only. |
 | `runtime.ts`, `cli-runtime.ts`, `sea.ts` | Runtimes on this computer, update policy and checked updates, `open-artifacts runtime …`; the single executable's entry (`scripts/build-sea.mjs`). Updates always come from `@openartifactsai/cli`, also when the running runtime is the bridge `@open-artifact/cli` 0.23.0 (`REGISTRY_SCOPES`: an `.npmrc` registry for either scope, the new one first); a runtime registered by a 0.22 adapter is copied in as well. |
+| `runtime-download.ts` | Downloading and installing one runtime version, with nothing of the daemon (Node built-ins, the kit's runtime folders, the protocol's error), exported as `@openartifactsai/daemon/runtime-download`: the machine policy (`machineOff`), the registry of npm's configuration (`npmRegistryUrl`: `$npm_config_*`, the user `.npmrc`, then the global npmrc `$NPM_CONFIG_GLOBALCONFIG` names), https only but for loopback, `fetchPackument`, the sha512 check, the tarball reader (plain files and folders only), and `installVersion` (a staging folder renamed into `<home>/runtime/<version>/`; the second of two installs at once drops its own). `runtime.ts` and the Doubao plugin's launcher share it. |
+| `doubao-package.ts` | The Doubao Work plugin as the ZIP a person uploads: the light skill's SKILL.md (`doubaoSkillFile`: the body rendered for harness `doubao` with the command line `node "<skill>/scripts/open-artifacts.mjs"`, a section on the launcher, front matter of `name`, a `description` of at most 300 characters and `metadata` with `generated-by`), the checks of Doubao Work's rules (`doubaoZipProblems`) and the ZIP itself (`writeDoubaoZip`, the same bytes for the same folder). |
 | `doctor.ts`, `doctor-checks.ts`, `doctor-location.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifacts doctor`: setup checks (including `node-children`, how type servers run), where artifacts go (`home-workspace`, `artifacts-location`, `project-settings`, `settings-projects`, for `--workspace` or the current folder), remote-type probes, and with `--session` the conformance run of a running app. |
 | `servers.ts`, `node-children.ts` | Type servers: start, ready, restart on a type change, idle stop. A server whose command is `node` runs as a child process (the daemon's executable with `ELECTRON_RUN_AS_NODE=1`) or, when the daemon runs inside an Electron process (`process.type` set, as in a utility process, which an app with the `RunAsNode` fuse off uses), in a worker thread of the daemon; decided from how the daemon runs, nothing is started to find out. `OPEN_ARTIFACTS_NODE_CHILDREN=process\|threads` forces one; the choice is in `/__open-artifacts/health` as `nodeChildren`. |
 

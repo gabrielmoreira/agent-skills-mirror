@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 3 followed patterns, 870 file(s) materialized.
+Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 4 followed patterns, 871 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 3 followed patterns, 87
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 3 |
-| Files         | 870 |
+| Followed pats | 4 |
+| Files         | 871 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,6 +54,7 @@ Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 3 followed patterns, 87
 - `docs/AGENT-INVARIANTS.md`
 - `docs/OMH-TUI-BOUNDARY.md`
 - `docs/OMHER-BOUNDARY.md`
+- `apps/omher/DESIGN.md`
 
 ## File Index
 
@@ -928,9 +929,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 865 | ✓ | [`skills/ulw-work/references/tdd-red-green.md`](skills/ulw-work/references/tdd-red-green.md) |
 | 866 | ✓ | [`skills/ulw-work/references/team-lane.md`](skills/ulw-work/references/team-lane.md) |
 | 867 | ✓ | [`skills/ulw-work/SKILL.md`](skills/ulw-work/SKILL.md) |
-| 868 | → | [`docs/AGENT-INVARIANTS.md`](docs/AGENT-INVARIANTS.md) |
-| 869 | → | [`docs/OMH-TUI-BOUNDARY.md`](docs/OMH-TUI-BOUNDARY.md) |
-| 870 | → | [`docs/OMHER-BOUNDARY.md`](docs/OMHER-BOUNDARY.md) |
+| 868 | → | [`apps/omher/DESIGN.md`](apps/omher/DESIGN.md) |
+| 869 | → | [`docs/AGENT-INVARIANTS.md`](docs/AGENT-INVARIANTS.md) |
+| 870 | → | [`docs/OMH-TUI-BOUNDARY.md`](docs/OMH-TUI-BOUNDARY.md) |
+| 871 | → | [`docs/OMHER-BOUNDARY.md`](docs/OMHER-BOUNDARY.md) |
 
 ---
 

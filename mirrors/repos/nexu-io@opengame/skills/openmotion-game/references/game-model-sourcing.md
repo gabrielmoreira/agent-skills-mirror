@@ -62,7 +62,7 @@ For a shortlist, return a few actual items with source page, format, license and
 
 Use the selected result's `sourceUrl`, item ID and title. On Kenney and itch.io, find the original pack in the creator's download section. On OpenGameArt, use the attachments under **Files**. For a model marketplace, inspect the formats offered for that item. Choose GLB or a complete glTF bundle for 3D, or the original image and its sheet metadata for 2D. If the site asks for a login, purchase or license acceptance, send the user the item page and identify that step. Resume from the original file they provide. If the site offers no original download, report that outcome.
 
-Extract the selected files into a fresh folder inside the current workspace, preserving relative paths. Keep the license and attribution. Verify the decoded image or model and its companion files, then use `present_asset` with the real `conversationId` and workspace-relative `path`. Studio's **Ask Agent to download** action inserts the selected asset and source page into the current conversation's editable draft. The user sends the request when ready.
+Extract the selected files into a fresh folder inside the current workspace, preserving relative paths. Keep the license and attribution. Verify the decoded image or model and its companion files, then use `present_asset` with the real `conversationId` and workspace-relative `path`. Studio's **Use in chat** action inserts the selected asset and source page into the current conversation's editable draft. The user sends the request when ready.
 
 ## Verify and deliver
 

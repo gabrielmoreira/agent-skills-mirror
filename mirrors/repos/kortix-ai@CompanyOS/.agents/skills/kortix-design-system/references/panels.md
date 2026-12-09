@@ -335,7 +335,7 @@ A side panel opens on the right of the surface it describes, in the same `Resiza
 
 - **Settings open in the panel, never in a `Sheet` over the chat.** A gear in the header opens the details panel. The settings are tabs in that panel (`bot-settings-tabs.tsx`).
 - **Header row:** `kx-titlebar-row` with `border-b border-border`, a `h-12` title slot, the title in `text-sm font-medium`.
-- **Header actions:** one cluster at the right, `flex items-center gap-px`, every member `Button variant="ghost" size="icon-base"` in a `Hint side="bottom"`. The close `X` is last.
+- **Header actions:** one cluster at the right, `flex items-center gap-px`, every member `Button variant="ghost" size="icon-sm"` in a `Hint side="bottom"`. The close `X` is last.
 - **Body:** the identity block (tile, name, one line of description), then `TabsList type="underline" size="sm"` with `border-b border-border px-5 justify-start gap-4`. Each `TabsTrigger` takes `w-fit flex-none`.
 - **A long list of sections is not a panel body.** Group the sections into tabs (Members, Routines). Put rare settings behind the gear, not in a text button at the end of the list.
 - **No hint footer.** A panel does not end with a line that says what a person can ask in chat.

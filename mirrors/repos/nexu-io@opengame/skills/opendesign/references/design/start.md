@@ -40,4 +40,6 @@ Author, iterate, annotate, version, and export HTML design deliverables through 
 ## Hard invariants
 
 - **Never omit `expectedRevision`** on Design file writes, comment mutations, or version restores; re-read via `opendesign_project_read(action="get", studio="design", projectId)` if a revision conflict occurs.
+- **Preserve Design System tokens across turns**: When a project binds `designSystemId` or includes `tokens.css`, keep `tokens.css` linked from the entry HTML, retain its core `--*` custom properties (adding tokens or refining values is fine), and consume `var(--...)` variables across follow-up edits.
+- **Fix Design System diagnostics before presenting**: Run `opendesign_verify(studio="design", projectId, verifier="check"|"verify")` after edits and resolve any Design System hard errors (missing link or deleted/wiped `tokens.css`) before calling `opendesign_present`.
 - **L2 craft guides on demand**: Read `opendesign://workflow/design/<section>` (`scenarios`, `iterate`, `export`, `systems`) when specific deck protocol, annotation anchors, or export details are needed.

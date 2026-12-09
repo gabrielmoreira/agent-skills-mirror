@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `LC044/TrailSnap` — 26 default patterns, 10 followed patterns, 61 file(s) materialized.
+Mirror of `LC044/TrailSnap` — 26 default patterns, 10 followed patterns, 94 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `LC044/TrailSnap` — 26 default patterns, 10 followed patterns, 61 fi
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 10 |
-| Files         | 61 |
+| Files         | 94 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -114,21 +114,54 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 44 | ✓ | [`package/website/README.md`](package/website/README.md) |
 | 45 | ✓ | [`skills/trailsnap-agent/references/workflows.md`](skills/trailsnap-agent/references/workflows.md) |
 | 46 | ✓ | [`skills/trailsnap-agent/SKILL.md`](skills/trailsnap-agent/SKILL.md) |
-| 47 | ✓ | [`skills/trailsnap-cli/examples/simple.md`](skills/trailsnap-cli/examples/simple.md) |
-| 48 | ✓ | [`skills/trailsnap-cli/install.md`](skills/trailsnap-cli/install.md) |
-| 49 | ✓ | [`skills/trailsnap-cli/reference.md`](skills/trailsnap-cli/reference.md) |
-| 50 | ✓ | [`skills/trailsnap-cli/SKILL.md`](skills/trailsnap-cli/SKILL.md) |
-| 51 | ✓ | [`tests/performance/README.md`](tests/performance/README.md) |
-| 52 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 53 | → | [`doc/architecture_design.md`](doc/architecture_design.md) |
-| 54 | → | [`doc/backend_analysis.md`](doc/backend_analysis.md) |
-| 55 | → | [`doc/developer_guide.md`](doc/developer_guide.md) |
-| 56 | → | [`doc/frontend_analysis.md`](doc/frontend_analysis.md) |
-| 57 | → | [`doc/README_en.md`](doc/README_en.md) |
-| 58 | → | [`doc/user_guide.md`](doc/user_guide.md) |
-| 59 | → | [`package/server/README.md`](package/server/README.md) |
-| 60 | → | [`README.md`](README.md) |
-| 61 | → | [`tests/README.md`](tests/README.md) |
+| 47 | ✓ | [`skills/trailsnap-cli/examples/curated-life-anthology.md`](skills/trailsnap-cli/examples/curated-life-anthology.md) |
+| 48 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/alpine-lake-cabin.webp`](skills/trailsnap-cli/examples/demos/assets/alpine-lake-cabin.webp) |
+| 49 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/chengkan-firework.webp`](skills/trailsnap-cli/examples/demos/assets/chengkan-firework.webp) |
+| 50 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/chengkan-fish-lamp.webp`](skills/trailsnap-cli/examples/demos/assets/chengkan-fish-lamp.webp) |
+| 51 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/chengkan-lotus-lanterns.webp`](skills/trailsnap-cli/examples/demos/assets/chengkan-lotus-lanterns.webp) |
+| 52 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/china-dots.js`](skills/trailsnap-cli/examples/demos/assets/china-dots.js) |
+| 53 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/golden-alpenglow-peak.webp`](skills/trailsnap-cli/examples/demos/assets/golden-alpenglow-peak.webp) |
+| 54 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/guilin-lijiang.webp`](skills/trailsnap-cli/examples/demos/assets/guilin-lijiang.webp) |
+| 55 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/huizhou-aerial.webp`](skills/trailsnap-cli/examples/demos/assets/huizhou-aerial.webp) |
+| 56 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/hulunbuir-grassland.webp`](skills/trailsnap-cli/examples/demos/assets/hulunbuir-grassland.webp) |
+| 57 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/jingdezhen-ceramics.webp`](skills/trailsnap-cli/examples/demos/assets/jingdezhen-ceramics.webp) |
+| 58 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/jingdezhen-night-street.webp`](skills/trailsnap-cli/examples/demos/assets/jingdezhen-night-street.webp) |
+| 59 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/plateau-azure-lake.webp`](skills/trailsnap-cli/examples/demos/assets/plateau-azure-lake.webp) |
+| 60 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/seaside-companions.webp`](skills/trailsnap-cli/examples/demos/assets/seaside-companions.webp) |
+| 61 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/shanghai-night.webp`](skills/trailsnap-cli/examples/demos/assets/shanghai-night.webp) |
+| 62 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/sky-lanterns-fireworks.webp`](skills/trailsnap-cli/examples/demos/assets/sky-lanterns-fireworks.webp) |
+| 63 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/spring-mist-boat.webp`](skills/trailsnap-cli/examples/demos/assets/spring-mist-boat.webp) |
+| 64 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/suzhou-garden-mist.webp`](skills/trailsnap-cli/examples/demos/assets/suzhou-garden-mist.webp) |
+| 65 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/suzhou-lantern.webp`](skills/trailsnap-cli/examples/demos/assets/suzhou-lantern.webp) |
+| 66 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/suzhou-pingjianglu.webp`](skills/trailsnap-cli/examples/demos/assets/suzhou-pingjianglu.webp) |
+| 67 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/tropical-warm-beach.webp`](skills/trailsnap-cli/examples/demos/assets/tropical-warm-beach.webp) |
+| 68 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/western-sichuan-valley.webp`](skills/trailsnap-cli/examples/demos/assets/western-sichuan-valley.webp) |
+| 69 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/winter-snow-ridge.webp`](skills/trailsnap-cli/examples/demos/assets/winter-snow-ridge.webp) |
+| 70 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/zhangye-danxia.webp`](skills/trailsnap-cli/examples/demos/assets/zhangye-danxia.webp) |
+| 71 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/zhoushan-bridge-moon.webp`](skills/trailsnap-cli/examples/demos/assets/zhoushan-bridge-moon.webp) |
+| 72 | ✓ | [`skills/trailsnap-cli/examples/demos/assets/zhoushan-sunrise.webp`](skills/trailsnap-cli/examples/demos/assets/zhoushan-sunrise.webp) |
+| 73 | ✓ | [`skills/trailsnap-cli/examples/demos/curated-life-anthology.html`](skills/trailsnap-cli/examples/demos/curated-life-anthology.html) |
+| 74 | ✓ | [`skills/trailsnap-cli/examples/demos/four-seasons-journal.html`](skills/trailsnap-cli/examples/demos/four-seasons-journal.html) |
+| 75 | ✓ | [`skills/trailsnap-cli/examples/demos/mountains-and-seas-atlas.html`](skills/trailsnap-cli/examples/demos/mountains-and-seas-atlas.html) |
+| 76 | ✓ | [`skills/trailsnap-cli/examples/demos/years-and-companions-memoir.html`](skills/trailsnap-cli/examples/demos/years-and-companions-memoir.html) |
+| 77 | ✓ | [`skills/trailsnap-cli/examples/four-seasons-journal.md`](skills/trailsnap-cli/examples/four-seasons-journal.md) |
+| 78 | ✓ | [`skills/trailsnap-cli/examples/mountains-and-seas-atlas.md`](skills/trailsnap-cli/examples/mountains-and-seas-atlas.md) |
+| 79 | ✓ | [`skills/trailsnap-cli/examples/simple.md`](skills/trailsnap-cli/examples/simple.md) |
+| 80 | ✓ | [`skills/trailsnap-cli/examples/years-and-companions-memoir.md`](skills/trailsnap-cli/examples/years-and-companions-memoir.md) |
+| 81 | ✓ | [`skills/trailsnap-cli/install.md`](skills/trailsnap-cli/install.md) |
+| 82 | ✓ | [`skills/trailsnap-cli/reference.md`](skills/trailsnap-cli/reference.md) |
+| 83 | ✓ | [`skills/trailsnap-cli/SKILL.md`](skills/trailsnap-cli/SKILL.md) |
+| 84 | ✓ | [`tests/performance/README.md`](tests/performance/README.md) |
+| 85 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 86 | → | [`doc/architecture_design.md`](doc/architecture_design.md) |
+| 87 | → | [`doc/backend_analysis.md`](doc/backend_analysis.md) |
+| 88 | → | [`doc/developer_guide.md`](doc/developer_guide.md) |
+| 89 | → | [`doc/frontend_analysis.md`](doc/frontend_analysis.md) |
+| 90 | → | [`doc/README_en.md`](doc/README_en.md) |
+| 91 | → | [`doc/user_guide.md`](doc/user_guide.md) |
+| 92 | → | [`package/server/README.md`](package/server/README.md) |
+| 93 | → | [`README.md`](README.md) |
+| 94 | → | [`tests/README.md`](tests/README.md) |
 
 ---
 

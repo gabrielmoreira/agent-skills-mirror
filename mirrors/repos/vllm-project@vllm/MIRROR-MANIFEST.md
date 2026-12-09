@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 61 file(s) materialized.
+Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 61 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 61 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -109,21 +109,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 44 | ✓ | [`rust/src/bench/CLAUDE.md`](rust/src/bench/CLAUDE.md) |
 | 45 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
 | 46 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
-| 47 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
-| 48 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
-| 49 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
-| 50 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
-| 51 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
-| 52 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
-| 53 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
-| 54 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
-| 55 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
-| 56 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
-| 57 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
-| 58 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
-| 59 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
-| 60 | → | [`docs/usage/security.md`](docs/usage/security.md) |
-| 61 | → | [`SECURITY.md`](SECURITY.md) |
+| 47 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md) |
+| 48 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md) |
+| 49 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
+| 50 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
+| 51 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
+| 52 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
+| 53 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
+| 54 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
+| 55 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
+| 56 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
+| 57 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
+| 58 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
+| 59 | ✓ | [`vllm/v1/kv_offload/AGENTS.md`](vllm/v1/kv_offload/AGENTS.md) |
+| 60 | ✓ | [`vllm/v1/kv_offload/ARCHITECTURE.md`](vllm/v1/kv_offload/ARCHITECTURE.md) |
+| 61 | ✓ | [`vllm/v1/kv_offload/CLAUDE.md`](vllm/v1/kv_offload/CLAUDE.md) |
+| 62 | ✓ | [`vllm/v1/kv_offload/CODE_PRINCIPLES.md`](vllm/v1/kv_offload/CODE_PRINCIPLES.md) |
+| 63 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
+| 64 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
+| 65 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
+| 66 | → | [`docs/usage/security.md`](docs/usage/security.md) |
+| 67 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

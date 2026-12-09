@@ -162,7 +162,9 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
   uploads and comments): the real path of the nearest existing parent must lie inside the folder. Reserved names
   (`index.html`, `SKILL.md`, `artifact-type/`, `comments.json`, `db/`, `history/`, `*.lock`, `_blobs/`) are matched
   without case, and a name over 255 bytes is refused. A package installs as plain files, mode `0644`. An artifact
-  archive keeps its files' modes (at most `0755`, never setuid): nothing runs an artifact's files.
+  archive keeps its files' modes (at most `0755`, never setuid): nothing runs an artifact's files. A Motion film's
+  source ZIP (`open-artifacts import <file.zip>`, `artifacts.import`) is held to an archive's limits, nothing in it is
+  run, and the archive made from it goes through the same import checks.
 - **Fetching.** `types install <url>` takes `https://` (plain `http://` only to loopback), sends no cookies or
   credentials and refuses an address with a user or password, follows at most five redirects and only to the same
   scheme, stops at the size cap while reading and after a timeout. The sha256 of the bytes and their source are
@@ -170,13 +172,16 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
   (`Artifact import`, `open-artifacts import <copy link>`) takes the same schemes, follows no redirect at all, sends
   nothing but the requests (no token, no cookie), reads files only from the content origin the share service names,
   checks each file's size and sha256 against the share's manifest, and writes nothing unless every file arrived; the
-  copy then goes through an archive import's checks. A copy of a design canvas shared on claude.ai (the same two ways
-  in, with its link) reads the page `https://claude.ai/artifact/<id>` without cookies (unless the link is the content
+  copy then goes through an archive import's checks. A copy of a design canvas, a slide deck, a design system or a page
+  shared on claude.ai (the same two ways in, with its link) reads the page `https://claude.ai/artifact/<id>` without cookies (unless the link is the content
   origin itself) and takes the content origin its `<html>` names (`data-frame-uuid`, `data-frame-uchost`) only when it
   is exactly `https://<that uuid>.frame.claudeusercontent.com`: anything else is refused, and nothing is read from it.
   On that origin it follows one redirect, `/_f/current/` to `/_f/<ver>/` on the same origin, and no other; reads the
-  version's `_files.json`, its `project/` files and the uploads they name (`/_blob/<id>`) from that origin alone, six
-  at a time; and checks each file's size and sha256 when the listing gives them. It is `https` only (plain `http` only on
+  version's `_files.json`, its `project/` files (a page's listed files) and the uploads they name (`/_blob/<id>`, or a
+  JSON `"blob"` field) from that origin alone, six at a time; and checks each file's size and sha256 when the listing
+  gives them. When `_files.json` is refused, it reads `/_f/<ver>/` itself, and only an HTML page, as a page's one
+  document; it removes claude.ai's runtime block from that document and nothing else. To say why a Claude doc, sheet,
+  whiteboard or dashboard is refused it reads that artifact's `SKILL.md`, no more. It is `https` only (plain `http` only on
   loopback, for tests), sends no token or cookie, keeps to a copy link's limits and time limits (`too_large`,
   `timeout`), takes no browser check claude.ai asks for (`download_failed`), writes nothing on any failure, and goes
   through the same archive import checks.
@@ -184,7 +189,7 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
   `artifacts.import` are refused from any page origin (an artifact's, a type server's, another site's) and for a
   cross-site request, with the token or without; install, update and uninstall are refused inside an agent session too.
   An agent may make a copy from a copy link or a claude.ai link (`Artifact import`, which needs `create`): it reads
-  a share or a canvas shared publicly on claude.ai and shares nothing, and the daemon log has an `audit:` line naming
+  a share, or a canvas, deck, design system or page shared publicly on claude.ai, and shares nothing, and the daemon log has an `audit:` line naming
   the link and who asked.
   `types.sites` (the types on the connected sites, for the home page) is a read, always with the `third_party_notice`.
 - **The words.** An installed type's `SKILL.md`, title and description reach the agent with `source: "installed"` and

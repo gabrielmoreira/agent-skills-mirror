@@ -101,7 +101,7 @@ outage (e.g. via status page or an org admin surface) before retrying.
 <!-- dprint-ignore-start -->
 | Outcome | D4 | E14 | F2 | F3 |
 | --- | --- | --- | --- | --- |
-| `SATISFIED` | `lastCopilotCommit` matches HEAD: rerun `idd-advisory-convergence`; resume D4. Elapsed-window `SATISFIED`: exit CI-wait; proceed to E1 | proceed to E15 | continue to CI check | proceed with merge |
+| `SATISFIED` | `lastCopilotCommit` matches HEAD: rerun `idd-advisory-convergence`; resume D4. Elapsed-window `SATISFIED`: consult AW3-S first (see D4); `attempt` runs its cycle; then exit CI-wait; proceed to E1 | proceed to E15 | continue to CI check | proceed with merge |
 | `DISPOSITION_NEEDED` (#4070) | exit CI-wait; proceed to E1 | answer cited items (E6), or review-ack an unreadable review; rerun AW1 | return to E14 | do not merge |
 | `REQUEST_NEEDED` | `copilotPending` false: E14 guarded registration, then marker after evidence; resume D4. `copilotPending` true: exit CI-wait; proceed to E1 | request Copilot + marker + poll | return to E14 | return to E14 |
 | `RECOVERY_NEEDED` | exit CI-wait; proceed to E1 | post recovery marker + poll | post recovery marker + poll | post recovery marker; return to F2 |
@@ -129,13 +129,15 @@ Trigger condition and per-login procedure:
 ### F3-specific interpretation
 
 **Precedence**: when helper output is valid, **F3 uses `f3Outcome`
-exclusively** (the **F3** column reads from it); `Outcome` governs
-**E14**, **F2**, and shell-fallback rows only (no `f3Outcome` there).
+exclusively**, except the pair below; `Outcome` governs **E14**, **F2**,
+and shell-fallback rows. For that pair, the bullet overrides the SATISFIED row.
 
 - If `copilotPending` is `false`, F3 treats advisory wait as satisfied,
   except `DISPOSITION_NEEDED`: do not merge; return to E14.
 - If `copilotPending` is `true`, F3 must not merge on `WAIT`,
   `REQUEST_NEEDED`, or `RECOVERY_NEEDED`.
+- `f3Outcome` `WAIT` with `outcome` `SATISFIED` (GraphQL-only, at or past
+  the pending window): do not merge; stop with no marker of its own.
 
 ## 2. Fail-closed fallback trigger
 

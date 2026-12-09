@@ -1,0 +1,269 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Native Captions + Customizable UGC Cards</title>
+<!--
+  Organic TikTok captions plus five generic, slot-driven overlay cards (hook, compare, stat,
+  receipt, cta) triggered by timeline.overlays. Customize every label via `slots: { ... }`.
+-->
+<style>
+  :root {
+    --accent: #12C46E;
+    --accent-deep: #0A8F4F;
+    --coral: #FF4A4A;
+    --ink: #111311;
+    --muted: #6E7470;
+    --highlight: #FFE23F;
+    --card-shadow: 0 22px 50px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .14);
+    --ui: "SF Pro Display", -apple-system, system-ui, "Helvetica Neue", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    --cap: "SF Pro Rounded", "SF Pro Display", -apple-system, "Helvetica Neue", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+  body { position: relative; font-family: var(--ui); -webkit-font-smoothing: antialiased; }
+  .layer { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; opacity: 0; will-change: transform, opacity; }
+
+  #cap { top: 1410px; min-height: 100px; justify-content: center; padding: 0 90px; }
+  #cap .line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; text-align: center; }
+  #cap .w {
+    padding: 0 7px; font-family: var(--cap); font-weight: 700;
+    font-size: 62px; line-height: 76px; letter-spacing: -0.3px;
+    color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill; white-space: nowrap;
+  }
+
+  .pill { border-radius: 999px; padding: 18px 40px 20px; font-weight: 850; letter-spacing: -.5px; box-shadow: var(--card-shadow); white-space: nowrap; }
+  .card { background: #fff; border-radius: 36px; box-shadow: var(--card-shadow); color: var(--ink); }
+  .eyebrow { font-size: 26px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+
+  #hook { top: 236px; gap: 0; }
+  #hook .p1 { background: linear-gradient(180deg, #FF5A4E, #F2362F); color: #fff; font-size: 50px; }
+  #hook .p2 { background: #fff; color: var(--ink); font-size: 44px; margin-top: -8px; }
+
+  #compare { top: 560px; }
+  #compare .card { width: 860px; padding: 26px 32px 30px; }
+  #compare .head { display: flex; justify-content: center; margin-bottom: 18px; }
+  #compare .cols { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; gap: 10px; }
+  #compare .col { background: #F5F7F5; border-radius: 24px; padding: 28px 18px; text-align: center; }
+  #compare .col.good { background: #ECFBF2; }
+  #compare .col b { display: block; font-size: 38px; font-weight: 850; margin-bottom: 6px; }
+  #compare .col span { font-size: 28px; font-weight: 700; color: var(--muted); }
+  #compare .col.good span { color: var(--accent-deep); }
+  #compare .vs { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 22px; display: grid; place-items: center; margin: 0 auto; }
+
+  #stat { top: 290px; }
+  #stat .card { display: flex; align-items: baseline; gap: 18px; padding: 28px 46px; border-radius: 40px; }
+  #stat .big { font-size: 136px; font-weight: 900; letter-spacing: -5px; line-height: .92; color: var(--accent-deep); }
+  #stat .old { position: relative; font-size: 42px; font-weight: 800; color: #9AA09C; }
+  #stat .old i { position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; border-radius: 3px; background: var(--coral); transform-origin: left center; }
+  #stat .tag { margin-top: -16px; background: var(--ink); color: #fff; font-size: 44px; }
+
+  #receipt { top: 210px; }
+  #receipt .card { width: 860px; padding: 28px 40px 42px; border-radius: 32px; }
+  #receipt .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 3px dashed #D9DDD9; margin-bottom: 8px; }
+  #receipt .row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  #receipt .row + .row { border-top: 2px solid #EEF0EE; }
+  #receipt .name { font-size: 38px; font-weight: 750; }
+  #receipt .price { text-align: right; }
+  #receipt .price b { position: relative; display: inline-block; font-size: 48px; font-weight: 900; padding: 0 8px; }
+  #receipt .price small { display: block; font-size: 26px; font-weight: 700; color: var(--muted); }
+  #receipt .r1 .strike { position: absolute; left: 0; right: 0; top: 54%; height: 5px; border-radius: 3px; background: var(--coral); transform-origin: left center; }
+  #receipt .r2 b { color: var(--accent-deep); }
+  #receipt .hl { position: absolute; left: -4px; right: -4px; top: 14%; bottom: 6%; z-index: -1; background: var(--highlight); border-radius: 8px; transform-origin: left center; transform: skewX(-8deg) scaleX(0); }
+  #receipt .r2 b span { position: relative; z-index: 1; }
+  #receipt .save { margin-top: 16px; background: var(--accent); color: #fff; font-size: 34px; padding: 12px 30px 14px; border-radius: 999px; font-weight: 850; }
+  #receipt .foot { display: flex; justify-content: center; }
+
+  #cta { top: 250px; }
+  #cta .pill { display: flex; align-items: center; gap: 16px; background: var(--ink); color: #fff; font-size: 46px; }
+  #cta .arrow { display: inline-block; color: var(--highlight); font-weight: 900; }
+</style>
+</head>
+<body>
+  <div id="hook" class="layer">
+    <div class="pill p1" data-slot="line1">Stop making this mistake ✨</div>
+    <div class="pill p2" data-slot="line2">Simple 60-second fix</div>
+  </div>
+
+  <div id="compare" class="layer">
+    <div class="card">
+      <div class="head"><div class="eyebrow" data-slot="title">Side-by-side 👀</div></div>
+      <div class="cols">
+        <div class="col good"><b data-slot="good">✅ New way</b><span data-slot="good_sub">Clean & fast</span></div>
+        <div class="vs">VS</div>
+        <div class="col bad"><b data-slot="bad">❌ Old way</b><span data-slot="bad_sub">Slow & messy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stat" class="layer">
+    <div class="card">
+      <div class="big" data-slot="value">5 sec</div>
+      <div class="old"><span data-slot="old">5 min</span><i></i></div>
+    </div>
+    <div class="pill tag" data-slot="tag">Zero guesswork</div>
+  </div>
+
+  <div id="receipt" class="layer">
+    <div class="card">
+      <div class="top"><div class="eyebrow" data-slot="title">🧾 Price check</div><div class="eyebrow" data-slot="sub">Monthly total</div></div>
+      <div class="row r1">
+        <div class="name" data-slot="row1">Old option</div>
+        <div class="price"><b><span data-slot="price1">$8.00</span><span class="strike"></span></b><small data-slot="note1">$240/mo</small></div>
+      </div>
+      <div class="row r2">
+        <div class="name" data-slot="row2">At home</div>
+        <div class="price"><b><i class="hl"></i><span data-slot="price2">$1.20</span></b><small data-slot="note2">$36/mo</small></div>
+      </div>
+      <div class="foot"><div class="save" data-slot="save">Save $204 / month</div></div>
+    </div>
+  </div>
+
+  <div id="cta" class="layer">
+    <div class="pill"><span data-slot="label">Link below</span> <span class="arrow">↓</span></div>
+  </div>
+
+  <div id="cap" class="layer"><div class="line"></div></div>
+
+<script>
+(() => {
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const outBack = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
+  const outCubic = x => 1 - (1 - x) ** 3;
+  const inOutCubic = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const r3 = x => Math.round(x * 1000) / 1000;
+  const $ = (s, root = document) => root.querySelector(s);
+
+  let TL = null;
+  const state = {};
+
+  function env(t, s, e, inD = .26, outD = .18) {
+    if (t < s || t >= e) return null;
+    return { i: clamp((t - s) / inD), o: clamp((e - t) / outD), t: t - s };
+  }
+  function put(key, el, { op = 1, x = 0, y = 0, s = 1, rot = 0 } = {}) {
+    const v = [r3(op), r3(x), r3(y), r3(s), r3(rot)];
+    state[key] = v;
+    el.style.opacity = v[0];
+    el.style.transform = `translate(${v[1]}px, ${v[2]}px) scale(${v[3]}) rotate(${v[4]}deg)`;
+  }
+  function pop(e, { from = .65, rise = 24, rot = 0 } = {}) {
+    if (!e) return { op: 0 };
+    const pi = outBack(e.i), po = outCubic(e.o);
+    return { op: Math.min(clamp(e.i * 3), po), y: (1 - outCubic(e.i)) * rise - (1 - po) * 14, s: lerp(from, 1, pi) * lerp(.9, 1, po), rot };
+  }
+  const hide = (key, el) => put(key, el, { op: 0 });
+
+  const cap = $('#cap'), line = $('#cap .line');
+  let capIdx = -1, base = 62;
+
+  function buildCaption(i) {
+    line.textContent = '';
+    const els = TL.captions[i].words.map(w => {
+      const el = document.createElement('span');
+      el.className = 'w';
+      el.textContent = w.text;
+      el.style.fontSize = base + 'px';
+      el.style.lineHeight = (base + 14) + 'px';
+      line.appendChild(el);
+      return el;
+    });
+    let size = base;
+    while (line.scrollWidth > 880 && size > base - 16) {
+      size -= 2;
+      els.forEach(el => { el.style.fontSize = size + 'px'; });
+    }
+    capIdx = i;
+  }
+
+  function renderCaption(t) {
+    const i = TL.captions.findIndex(c => t >= c.start && t < c.end);
+    if (i < 0) { hide('cap', cap); state.capw = null; return; }
+    if (i !== capIdx) buildCaption(i);
+    state.capw = [i];
+    put('cap', cap, { op: 1 });
+  }
+
+  const R = {
+    hook(t, o) {
+      const L = $('#hook');
+      const e = env(t, o.start, o.end, .28, .18);
+      if (!e) return hide('hook', L);
+      if (o.top != null) L.style.top = o.top + 'px';
+      put('hook', L, { op: 1 });
+      put('hook1', $('#hook .p1'), pop(env(t, o.start + .04, o.end, .28, .18), { rot: -2 }));
+      put('hook2', $('#hook .p2'), pop(env(t, o.start + .18, o.end, .28, .18), { rot: 1.5 }));
+    },
+    compare(t, o) {
+      const L = $('#compare');
+      const e = env(t, o.start, o.end, .28, .18);
+      if (!e) return hide('compare', L);
+      if (o.top != null) L.style.top = o.top + 'px';
+      put('compare', L, pop(e, { from: .82, rise: 34 }));
+    },
+    stat(t, o) {
+      const L = $('#stat');
+      const e = env(t, o.start, o.end, .22, .18);
+      if (!e) return hide('stat', L);
+      if (o.top != null) L.style.top = o.top + 'px';
+      put('stat', L, pop(e, { from: 1.3, rot: -2 }));
+      put('statTag', $('#stat .tag'), pop(env(t, o.start + .25, o.end, .24, .18), { from: .5, rot: 1.5 }));
+      const sp = inOutCubic(clamp((e.t - .45) / .28));
+      $('#stat .old i').style.transform = `scaleX(${r3(sp)}) rotate(-8deg)`;
+      state.statx = r3(sp);
+    },
+    receipt(t, o) {
+      const L = $('#receipt');
+      const e = env(t, o.start, o.end, .30, .20);
+      if (!e) return hide('receipt', L);
+      if (o.top != null) L.style.top = o.top + 'px';
+      put('receipt', L, pop(e, { from: .84, rise: 36 }));
+      const sw = inOutCubic(clamp((e.t - .7) / .4));
+      $('#receipt .hl').style.transform = `skewX(-8deg) scaleX(${r3(sw)})`;
+      const st = inOutCubic(clamp((e.t - .95) / .28));
+      $('#receipt .r1 .strike').style.transform = `scaleX(${r3(st)}) rotate(-3deg)`;
+      put('rcSave', $('#receipt .save'), pop(env(t, o.start + 1.1, o.end + 1, .28, 1), { from: .5, rise: 10 }));
+      state.rcx = [r3(sw), r3(st)];
+    },
+    cta(t, o) {
+      const L = $('#cta');
+      const e = env(t, o.start, o.end + .01, .28, .001);
+      if (!e) return hide('cta', L);
+      if (o.top != null) L.style.top = o.top + 'px';
+      put('cta', L, pop(e, { from: .75, rise: 24 }));
+      const bob = Math.sin(e.t * 2 * Math.PI * 1.4) * 5;
+      $('#cta .arrow').style.transform = `translateY(${r3(bob)}px)`;
+      state.ctay = r3(bob);
+    },
+  };
+
+  window.setup = timeline => {
+    TL = timeline;
+    capIdx = -1;
+    const style = TL.style || {};
+    base = Number(style.font_px) || 62;
+    cap.style.top = (Number(style.y_px) || 1410) + 'px';
+    for (const o of TL.overlays || []) {
+      const root = $('#' + o.kind);
+      if (!root || !o.slots) continue;
+      for (const [k, v] of Object.entries(o.slots)) {
+        const el = root.querySelector(`[data-slot="${k}"]`);
+        if (el) el.textContent = String(v);
+      }
+    }
+  };
+
+  window.render = t => {
+    for (const k of Object.keys(state)) delete state[k];
+    for (const kind of Object.keys(R)) hide(kind, $('#' + kind));
+    for (const o of TL.overlays || []) {
+      if (R[o.kind]) R[o.kind](t, o);
+    }
+    renderCaption(t);
+    return JSON.stringify(state);
+  };
+})();
+</script>
+</body>
+</html>

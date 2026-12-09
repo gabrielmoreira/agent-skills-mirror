@@ -14,7 +14,7 @@ plain folders on disk.
 | `skills/open-artifacts/` | Unified `/open-artifacts <type>` skill + vendored daemon. |
 | `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
 | `crates/` | Rust crates compiled to WebAssembly (`packages/wasm-*/generated/` is committed). |
-| `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `dsh`, `pi`, `omp`, `hermes`, `chatgpt`) and the Orca app plugin (`orca`). |
+| `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `workbuddy`, `dsh`, `pi`, `omp`, `hermes`, `chatgpt`, and `doubao`, a light skill uploaded as a ZIP) and the Orca app plugin (`orca`). |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. |
 | `apps/desktop/` | Open Artifacts Desktop (Electron, strict TypeScript): sidebar, tabs of artifacts, the library page as home, bundled runtime, no agent. Own `package.json`; not a workspace, not in `npm test`. |
 | `docs/` | Bilingual user & agent guides (`*.md` and `*.zh-CN.md`), `docs/types/`, the integrator guide (`docs/integrating*`, `docs/spec/`), and contributor `docs/references/`. |
@@ -72,12 +72,17 @@ See [docs/references/docs-maintenance.md](docs/references/docs-maintenance.md) f
 Every release gets a `CHANGELOG.md` entry written from commit history; the Publish to npm workflow refuses a tag
 without one and uses the entry as the GitHub release notes. The same run commits each agent plugin's build to the
 repository its app installs it from (`scripts/publish-plugin-repo.mjs --all`: `open-artifacts-claude-code`, `-codex`,
-`-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy`, `-grok`), the Orca plugin to `open-artifacts-orca` and the
-skill to `open-artifacts-skills`. A release is done when that workflow has passed. The
-website (open-artifacts.ai) is maintained outside this repository and is deployed separately after a release.
+`-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy`, `-grok`, `-workbuddy`), the Orca plugin to `open-artifacts-orca` and the
+skill to `open-artifacts-skills`, and attaches the Doubao Work plugin, `open-artifacts-doubao.zip`, to the GitHub release
+(it has no repository). Every release also ships Open Artifacts Desktop at the same version, under its own
+`desktop-vx.y.z` tag (step 5): nothing tags it for you, and a release without it leaves the app's updater and the
+website's download on the previous Desktop. A release is done when both the Publish to npm and the Desktop release
+workflows have passed for `x.y.z`. The website (open-artifacts.ai) is maintained outside this repository and is deployed
+separately after a release.
 
 1. Raise the version everywhere it is kept (`@openartifactsai/*` packages, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes`, every plugin
-   manifest including `plugins/orca/orca-plugin.json`, and the marketplaces share one version).
+   manifest including `plugins/orca/orca-plugin.json` and `plugins/doubao/plugin.json`, the marketplaces, and `apps/desktop/package.json` with
+   `apps/desktop/package-lock.json` share one version).
 2. Run `node scripts/changelog.mjs` to list commits since the last `v*` tag (`node scripts/changelog.mjs <from> <to>`
    for another range).
 3. Add a `## [x.y.z] - YYYY-MM-DD` section at the top of `CHANGELOG.md` (one-line summary, then `### Added`,
@@ -85,14 +90,23 @@ website (open-artifacts.ai) is maintained outside this repository and is deploye
    release that changes what integrators see (the Harness API, Shell and wake messages, `harness-kit`, shipped harness
    profiles, the stdio bridge) also needs `### Integrators`; `--check` names the files.
 4. Check it with `node scripts/changelog.mjs --check x.y.z` (a shallow clone skips the Integrators rule with a
-   warning; the publish workflow fetches full history, so it checks it), commit, tag `vx.y.z`, and push the tag.
-5. 0.23.0 only (the rename): new npm names are claimed first with `node scripts/publish-npm.mjs --claim`. Once the
+   warning; the publish workflow fetches full history, so it checks it), commit, and push the commit to `main`.
+5. Tag that commit twice, `vx.y.z` and `desktop-vx.y.z`, and push both tags together:
+   `git tag vx.y.z && git tag desktop-vx.y.z && git push origin vx.y.z desktop-vx.y.z`. The first starts Publish to npm,
+   the second Desktop release (macOS and Windows; it refuses a commit that is not on `origin/main`, which is why the
+   commit is pushed first). Then confirm both, and do not call the release done before:
+   `gh run list --workflow publish-npm.yml -L 1` and `gh run list --workflow desktop-release.yml -L 1` show `success` for
+   the two tags, and `gh release view desktop-vx.y.z` lists the DMG and the `-win32-x64-setup.exe`. When Desktop release
+   fails, fix it and run its publish again (`apps/desktop/RELEASING.md`, Publish); a Desktop release skipped by mistake
+   is published later from its existing tag with `gh workflow run desktop-release.yml --ref main -f mode=publish -f
+   tag=desktop-vx.y.z`.
+6. 0.23.0 only (the rename): new npm names are claimed first with `node scripts/publish-npm.mjs --claim`. Once the
    workflow has passed, from a computer signed in to npm: `node scripts/build-npm.mjs --legacy`,
    `node scripts/publish-npm.mjs --legacy` (the bridge packages under the old names), then
    `node scripts/publish-npm.mjs --deprecate-legacy`; `--dry-run` first for each. See
-   `docs/references/build-test-release.md` (Releasing, step 7).
+   `docs/references/build-test-release.md` (Releasing, step 8).
 
-Desktop's package and lockfile share the runtime version. Its separate `desktop-vx.y.z` tag triggers
+Desktop's package and lockfile share the runtime version. Its `desktop-vx.y.z` tag (step 5) triggers
 `.github/workflows/desktop-release.yml`: the macOS build (Developer ID signing, notarization, native checks) and the
 Windows x64 build (Squirrel installer and portable ZIP, unsigned, native checks), published together as immutable
 GitHub assets. Release packaging also generates `open-artifacts-updates-darwin-arm64.json` from the signed ZIP for the

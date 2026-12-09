@@ -20,8 +20,9 @@ It needs **Orca 1.4.276 or later**, **Node.js 22.18+**, and Open Artifacts itsel
 sidebar). The plugin is read from Orca's `~/Library/Application Support/orca/plugins/plugins.lock.json`, so on macOS
 only. `open-artifacts agents install orca` (Desktop: **Install**) runs the command line inside the app,
 `Orca.app/Contents/Resources/bin/orca plugin install openartifactsai/open-artifacts-orca@v<version>`, pinned to the
-release of that Open Artifacts's version, while Orca is running (otherwise it stops and says to open Orca). The first
-install stops before anything is written, with what the plugin asks for (below) and a fingerprint: approve it with
+release of that Open Artifacts's version. That command line only hands the request to the running Orca, so a closed
+Orca is opened first, in the background (the app you are using stays in front); only if it cannot be opened does the
+action stop and say to open Orca. The first install stops before anything is written, with what the plugin asks for (below) and a fingerprint: approve it with
 `open-artifacts agents install orca --approve <fingerprint>` (Desktop asks you). After Open Artifacts is updated,
 `agents update orca` (Desktop: **Update**) installs the newer release the same way, and keeps your approval when it
 asks for nothing new; `agents uninstall orca` runs `orca plugin uninstall`. A plugin of the same name from another

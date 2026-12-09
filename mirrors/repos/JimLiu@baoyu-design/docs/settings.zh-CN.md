@@ -18,7 +18,7 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 
 | 会话所在的应用 | 默认 | 原因 |
 | --- | --- | --- |
-| Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifacts-文件夹)）；其余几个在实测之前保持一致。 |
+| Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifacts-文件夹)）；其余几个在实测之前保持一致。 |
 | 网页版 ChatGPT（`open-artifacts chatgpt`） | `workspace` | 这个连接器按路径区分自己的作品。 |
 | Pi、OMP、Hermes Agent、`open-artifacts` 命令行、没有 profile 的应用 | `home` | 没有东西拦着写。 |
 | 用 `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon 的应用 | 始终 `workspace` | 受限的 daemon 把所有文件夹都留在工作区里，任何设置和调用都改不了。 |
@@ -26,6 +26,8 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 如果是应用的默认值让作品落进了 Git 检出目录，而且 `artifacts/` 这个文件夹是 Open Artifacts 这次新建的，它会同时
 写一个 `artifacts/.gitignore`（只有一行 `*`），这样作品不会出现在 `git status` 里。想让 Git 跟踪它们，删掉这个文件
 就行。文件夹原本就在，或者位置是你、项目或这次调用选的，就不写 `.gitignore`：那种情况下作品本来就是要给 Git 看的。
+
+在豆包工作里，会话的文件夹就是任务自己的文件夹 `~/DoubaoWork/chats/<日期>/<slug>`。从插件或 skill 自己的文件夹（`OPEN_ARTIFACTS_PLUGIN_DIR`、`PLUGIN_ROOT`、`CLAUDE_PLUGIN_ROOT` 等变量指的文件夹）里运行的命令没有工作区：做出来的作品放到 `home`。
 
 你在主页上做的作品（没有会话）仍然放在 `~/OpenArtifacts/artifacts/<slug>`，和以前一样。
 
@@ -83,7 +85,7 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 | Cursor CLI | 没找到：`--add-dir` 不起作用。`--force` 放开所有写入。 | 2026.11.13 |
 | Pi | 不用设置。 | 1.6.1 |
 
-以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、DeepSeek Harness、OMP、各应用交互界面里的
+以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、DeepSeek Harness、OMP、各应用交互界面里的
 确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。Open Artifacts 不会替你改别的应用的权限设置。
 
 作品的文件夹在 agent 的工作文件夹之外时，新建的结果里会说明。写不进去的 agent 仍然可以填内容：
@@ -119,7 +121,8 @@ daemon 往它的终端输入固定的一行，它的这一轮就开始了：
 
 主目录里还有 `agent-plugins/`，它不是设置：`open-artifacts agents install` 为各个 agent 应用组装的插件文件夹（按 marketplace
 的样子摆放，应用自己的命令从这里安装；Hermes 和 Devin 是交给应用的文件夹，由 `agents install` 生成、`agents update`
-替换；ZCode 是 `agents prepare` 准备的文件夹），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
+替换；ZCode 是 `agents prepare` 准备的文件夹；豆包工作是它写出的 ZIP，`agent-plugins/doubao/open-artifacts-doubao.zip`，
+以及两次运行 `agents install doubao` 之间最多保留 10 分钟、只有你能读的 `agent-plugins/.doubao-sign-in.json`，用来完成豆包的登录），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
 某个操作写它时会加锁（`installs.json.lock`）。别手动改，交给这条命令：见
 [安装与升级](../plugins/README.md#install-and-upgrade)。
 
@@ -224,13 +227,17 @@ open-artifacts config unset artifactsLocation [--local | --project]
 
 **Agent 插件**不是设置里的分区，而是单独的一页：点侧边栏作品库下面的那一行（有可更新的内容时带一个圆点），或者菜单里的
 **Agent 插件…**（macOS 在应用菜单里，Windows 在**文件**菜单里）就能打开。它列出这台电脑上找到的 agent 应用，以及每个应用里 Open Artifacts 插件的版本，点一下就能安装、
-更新或移除（应用有自己的命令行时用它的命令行）；ZCode 只能在它自己的插件市场里装插件，所以给的是手动步骤
-（与 [`open-artifacts agents`](../plugins/README.md#install-and-upgrade) 相同）。Orca 请你批准插件可以做的事时，页面会列出
+更新或移除（应用有自己的命令行时用它的命令行）；ZCode 的插件只能在应用里面装，所以给的是手动步骤
+（与 [`open-artifacts agents`](../plugins/README.md#install-and-upgrade) 相同）。豆包工作的插件在找得到豆包的开发者命令行（`dbx`）时用它上传：
+第一次会在那一行显示验证码和 **打开登录页**，在那里同意授权后再点一次 **安装**（或 **升级**）。它的 **查看步骤**（那一行的按钮是 **安装** 或 **升级** 时，或者插件已是最新、那一行和别的应用一样没有按钮时，在那一行的 **⋯** 菜单里）里有 **下载 ZIP 包**，
+把插件 ZIP 存到「下载」文件夹，文件名是 `open-artifacts-doubao-<版本>.zip`，并显示出来；还有 **复制提示词**，按这个应用的语言给出一段话，
+贴进「本地电脑」任务，让豆包的 agent 自己安装。Orca 的插件由 Orca 自己装，所以它没开时，**安装**、**升级**和**卸载**会先在后台把它打开。Orca 请你批准插件可以做的事时，页面会列出
 这些事来问你，点**批准**才继续。**给其他 Agent 的 Skill** 下面列出每个全局
 Skill 文件夹（装没装都列）和每个装了 Skill 的项目，各自显示版本，可以安装、升级或卸载；**添加项目…** 一次给多个项目各装一份完整的 Skill
 （默认装在 `.agents/skills`，再从 `.claude/skills` 以及你勾选或添加的其他文件夹放一个指向它的链接），**全部升级** 把所有
 旧版本的副本升到这里的版本。**MCP 服务器** 给出粘贴到 MCP 客户端的配置，按客户端的格式。每一行的状态是一个标签（未安装、
-已是最新、可升级……）；操作进行中这一行会显示（「正在安装…」），结果（完成，或出错和出错的那一步）就显示在这一行下面。
+已是最新、可升级……）；列表顶部的 **全部更新** 一次把所有旧版本的插件更新到这里的版本（旁边写着有几个、更新到哪个版本；都已是最新时按钮不可点，
+迁到新名的那种留给那个应用自己的按钮）；操作进行中这一行会显示（「正在安装…」），结果（完成，或出错和出错的那一步）就显示在这一行下面。
 每一行各自运行：一行在安装时，其他行照样可以安装或升级。
 
 [站点](hosting.zh-CN.md)的首页也是这个页面，标题是站点的名字。它的设置里是站点自己的分区，只在用得上时出现：**类型**（发布到站点、

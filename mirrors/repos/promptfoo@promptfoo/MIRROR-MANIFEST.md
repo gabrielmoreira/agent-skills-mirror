@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `promptfoo/promptfoo` — 26 default patterns, 0 followed patterns, 51 file(s) materialized.
+Mirror of `promptfoo/promptfoo` — 26 default patterns, 0 followed patterns, 54 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `promptfoo/promptfoo` — 26 default patterns, 0 followed patterns, 51
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 51 |
+| Files         | 54 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -82,34 +82,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`examples/openai-codex-sdk/skill-comparison/fixtures/v2/.agents/skills/review-standards/SKILL.md`](examples/openai-codex-sdk/skill-comparison/fixtures/v2/.agents/skills/review-standards/SKILL.md) |
 | 22 | ✓ | [`examples/openai-codex-sdk/skills/sample-project/.agents/skills/token-skill/SKILL.md`](examples/openai-codex-sdk/skills/sample-project/.agents/skills/token-skill/SKILL.md) |
 | 23 | ✓ | [`plugins/AGENTS.md`](plugins/AGENTS.md) |
-| 24 | ✓ | [`plugins/promptfoo/skills/promptfoo-evals/SKILL.md`](plugins/promptfoo/skills/promptfoo-evals/SKILL.md) |
-| 25 | ✓ | [`plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md`](plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md) |
-| 26 | ✓ | [`plugins/promptfoo/skills/promptfoo-redteam-run/SKILL.md`](plugins/promptfoo/skills/promptfoo-redteam-run/SKILL.md) |
-| 27 | ✓ | [`plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md`](plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md) |
-| 28 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
-| 29 | ✓ | [`site/docs/red-team/AGENTS.md`](site/docs/red-team/AGENTS.md) |
-| 30 | ✓ | [`src/app/AGENTS.md`](src/app/AGENTS.md) |
-| 31 | ✓ | [`src/app/UI_GUIDELINES.md`](src/app/UI_GUIDELINES.md) |
-| 32 | ✓ | [`src/assertions/AGENTS.md`](src/assertions/AGENTS.md) |
-| 33 | ✓ | [`src/codeScan/AGENTS.md`](src/codeScan/AGENTS.md) |
-| 34 | ✓ | [`src/commands/AGENTS.md`](src/commands/AGENTS.md) |
-| 35 | ✓ | [`src/contracts/AGENTS.md`](src/contracts/AGENTS.md) |
-| 36 | ✓ | [`src/database/AGENTS.md`](src/database/AGENTS.md) |
-| 37 | ✓ | [`src/matchers/AGENTS.md`](src/matchers/AGENTS.md) |
-| 38 | ✓ | [`src/models/AGENTS.md`](src/models/AGENTS.md) |
-| 39 | ✓ | [`src/prompts/AGENTS.md`](src/prompts/AGENTS.md) |
-| 40 | ✓ | [`src/providers/AGENTS.md`](src/providers/AGENTS.md) |
-| 41 | ✓ | [`src/redteam/AGENTS.md`](src/redteam/AGENTS.md) |
-| 42 | ✓ | [`src/redteam/plugins/AGENTS.md`](src/redteam/plugins/AGENTS.md) |
-| 43 | ✓ | [`src/scheduler/AGENTS.md`](src/scheduler/AGENTS.md) |
-| 44 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
-| 45 | ✓ | [`src/tracing/AGENTS.md`](src/tracing/AGENTS.md) |
-| 46 | ✓ | [`src/types/AGENTS.md`](src/types/AGENTS.md) |
-| 47 | ✓ | [`src/util/AGENTS.md`](src/util/AGENTS.md) |
-| 48 | ✓ | [`src/validators/AGENTS.md`](src/validators/AGENTS.md) |
-| 49 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 50 | ✓ | [`test/agentSkills/AGENTS.md`](test/agentSkills/AGENTS.md) |
-| 51 | ✓ | [`test/fixtures/agent-skills/AGENTS.md`](test/fixtures/agent-skills/AGENTS.md) |
+| 24 | ✓ | [`plugins/promptfoo/skills/promptfoo-enterprise-scan-template/SKILL.md`](plugins/promptfoo/skills/promptfoo-enterprise-scan-template/SKILL.md) |
+| 25 | ✓ | [`plugins/promptfoo/skills/promptfoo-enterprise-setup/SKILL.md`](plugins/promptfoo/skills/promptfoo-enterprise-setup/SKILL.md) |
+| 26 | ✓ | [`plugins/promptfoo/skills/promptfoo-enterprise-target/SKILL.md`](plugins/promptfoo/skills/promptfoo-enterprise-target/SKILL.md) |
+| 27 | ✓ | [`plugins/promptfoo/skills/promptfoo-evals/SKILL.md`](plugins/promptfoo/skills/promptfoo-evals/SKILL.md) |
+| 28 | ✓ | [`plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md`](plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md) |
+| 29 | ✓ | [`plugins/promptfoo/skills/promptfoo-redteam-run/SKILL.md`](plugins/promptfoo/skills/promptfoo-redteam-run/SKILL.md) |
+| 30 | ✓ | [`plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md`](plugins/promptfoo/skills/promptfoo-redteam-setup/SKILL.md) |
+| 31 | ✓ | [`site/AGENTS.md`](site/AGENTS.md) |
+| 32 | ✓ | [`site/docs/red-team/AGENTS.md`](site/docs/red-team/AGENTS.md) |
+| 33 | ✓ | [`src/app/AGENTS.md`](src/app/AGENTS.md) |
+| 34 | ✓ | [`src/app/UI_GUIDELINES.md`](src/app/UI_GUIDELINES.md) |
+| 35 | ✓ | [`src/assertions/AGENTS.md`](src/assertions/AGENTS.md) |
+| 36 | ✓ | [`src/codeScan/AGENTS.md`](src/codeScan/AGENTS.md) |
+| 37 | ✓ | [`src/commands/AGENTS.md`](src/commands/AGENTS.md) |
+| 38 | ✓ | [`src/contracts/AGENTS.md`](src/contracts/AGENTS.md) |
+| 39 | ✓ | [`src/database/AGENTS.md`](src/database/AGENTS.md) |
+| 40 | ✓ | [`src/matchers/AGENTS.md`](src/matchers/AGENTS.md) |
+| 41 | ✓ | [`src/models/AGENTS.md`](src/models/AGENTS.md) |
+| 42 | ✓ | [`src/prompts/AGENTS.md`](src/prompts/AGENTS.md) |
+| 43 | ✓ | [`src/providers/AGENTS.md`](src/providers/AGENTS.md) |
+| 44 | ✓ | [`src/redteam/AGENTS.md`](src/redteam/AGENTS.md) |
+| 45 | ✓ | [`src/redteam/plugins/AGENTS.md`](src/redteam/plugins/AGENTS.md) |
+| 46 | ✓ | [`src/scheduler/AGENTS.md`](src/scheduler/AGENTS.md) |
+| 47 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
+| 48 | ✓ | [`src/tracing/AGENTS.md`](src/tracing/AGENTS.md) |
+| 49 | ✓ | [`src/types/AGENTS.md`](src/types/AGENTS.md) |
+| 50 | ✓ | [`src/util/AGENTS.md`](src/util/AGENTS.md) |
+| 51 | ✓ | [`src/validators/AGENTS.md`](src/validators/AGENTS.md) |
+| 52 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 53 | ✓ | [`test/agentSkills/AGENTS.md`](test/agentSkills/AGENTS.md) |
+| 54 | ✓ | [`test/fixtures/agent-skills/AGENTS.md`](test/fixtures/agent-skills/AGENTS.md) |
 
 ---
 

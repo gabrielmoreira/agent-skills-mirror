@@ -266,7 +266,7 @@ daemon 会先整理这个回答，再给用户看。只保留前 200 个带有�
 | `folders/changed` | — | 库文件夹被新建、重命名、置顶、移动或删除：请重新读一遍 `folders`（作品放进了别的文件夹，则以 `artifacts/changed` 到来） |
 | `types/changed` | — | 类型被安装、删除或改变 |
 | `harness/changed` | — | 适配器或会话变化 |
-| `wake/state` | `artifactId`、`via`、`status?` | 一次唤醒的结果；所有者会话从收件箱取走等着的唤醒时为 `via: "taken"` |
+| `wake/state` | `artifactId`、`via`、`status?` | 一次唤醒的结果；所有者会话从收件箱取走等着的唤醒时为 `via: "taken"`；所有者会话的某个 MCP 客户端开着事件流、消息一到就被它取走时为 `via: "events"`（[MCP 事件](../integrating/mcp-events.zh-CN.md)） |
 | `view/context` | `id`、`at`（来自 Harness API 时还有 `url`） | 所有者在页面上的选择变了（尽力而为） |
 | `embed/origins` | `origins`、`entries` | `embed.origins` 的结果变了 |
 | `runtime/update` | `current`、`available`、`installed` | 有可用更新，或已安装 |

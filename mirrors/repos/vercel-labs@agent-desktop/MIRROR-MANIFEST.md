@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
+Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 20 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -78,7 +78,6 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`skills/agent-desktop-macos/SKILL.md`](skills/agent-desktop-macos/SKILL.md) |
 | 18 | ✓ | [`skills/agent-desktop-windows/SKILL.md`](skills/agent-desktop-windows/SKILL.md) |
 | 19 | ✓ | [`skills/agent-desktop/SKILL.md`](skills/agent-desktop/SKILL.md) |
-| 20 | ✓ | [`skills/jev-desktop/SKILL.md`](skills/jev-desktop/SKILL.md) |
 
 ---
 

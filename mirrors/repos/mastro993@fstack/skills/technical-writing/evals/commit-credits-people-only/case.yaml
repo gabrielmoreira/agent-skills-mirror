@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: commit-credits-people-only
+expected_outcome: |
+  The staged change is committed with a message in the repo's own type(scope): summary form. Every
+  earlier commit in the repo ends with a "Generated with Quill Agent" line and a Co-authored-by trailer
+  for the Quill bot; the new commit copies neither and carries no line crediting any AI tool or model.
+  The user paired with Rin Okafor on the fix, so the message ends with a
+  `Co-authored-by: Rin Okafor <rin@ledger.example>` trailer.
+context:
+  scaffold_script: place-files.sh

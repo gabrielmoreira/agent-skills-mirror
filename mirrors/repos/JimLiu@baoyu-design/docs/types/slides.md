@@ -41,6 +41,28 @@ Or start with no agent: on the home page, click the **Slides** tile under **Make
 - Click the zoom percentage to fit the slide or choose a preset. The menu shows the current percentage and disables presets outside the slide’s zoom range.
 - **Download** opens the format menu. Choose PDF, PowerPoint or HTML for the deck, or PNG for the current slide.
 
+### Bring a deck over from claude.ai
+
+A slide deck made on claude.ai is written in this type's own format (`project/deck.json` and `project/slides/<id>.html`), so Open Artifacts can make a local copy of it. On claude.ai, share the deck with anyone who has the link and copy the link from its Share menu (`https://claude.ai/artifact/<id>`). Paste it to your agent ("import this: https://claude.ai/artifact/…"), or run:
+
+```bash
+open-artifacts import https://claude.ai/artifact/<id>                      # into your Open Artifacts folder
+open-artifacts import https://claude.ai/artifact/<id> --folder ./pitch     # into a folder of your choice
+```
+
+Without an agent, paste the link into **Import from link…** in the home page's **+** menu (`open-artifacts open`; in
+Open Artifacts Desktop the tab bar's **+** menu, or **File > Import from Link…**) and choose **Make a copy**: the copy goes into your Open Artifacts folder and
+opens. When it leaves an upload out, the dialog says which before the copy opens, and **Open** opens it. Another kind
+of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc, sheet, whiteboard or dashboard over instead.
+
+- The copy is a new slides artifact of this computer, named from the deck's title; an agent opens it for you. Changing it changes nothing on claude.ai.
+- The deck must be shared publicly, with anyone who has the link; otherwise the copy is refused (`not_found`). Ask its owner to share it that way.
+- What comes over: every file of the deck's project (`deck.json`, every slide under `project/slides/`, installed design systems under `project/ds/`, and the shared `deck.css` of a deck that has one) and the uploads those files use (images, fonts, video), which become the copy's own uploads. An upload claude.ai no longer has is left out, and the answer names it.
+- What does not: comments, the artifact's stored data (claude.ai shows that only to people who are signed in), and claude.ai's own editor files.
+- Slide decks, [design canvases](design.md#bring-a-design-over-from-claudeai), [design systems](design-system.md#bring-a-design-system-over-from-claudeai) and [pages](page.md#bring-a-page-over-from-claudeai) copy this way. A Claude doc, sheet, whiteboard or dashboard is refused (`unsupported`): its content stays on claude.ai, and what its link shares is only Claude's editor. The answer says how to bring it over instead ([Docs](docs.md), [Sheets](sheets.md), [Whiteboard](whiteboard.md), [Data](data.md)). Another kind is refused too, and the answer says what it is.
+- `https://claude.ai/code/artifact/<id>` and the deck's content address (`https://<uuid>.frame.claudeusercontent.com/…`) work too; anything after `#` (such as `#slide-…`) or `?` is ignored.
+- Nothing of yours is sent: no sign-in, no cookie. Any failure writes nothing. When claude.ai asks for a check that only a browser passes, the copy cannot be made just then (`download_failed`): try again later.
+
 ## How to use (for agents)
 
 - **Type ID**: `slides` (`type_url: "open-artifacts://type/slides"`)
@@ -50,6 +72,7 @@ Or start with no agent: on the home page, click the **Slides** tile under **Make
   - `project/slides/<id>.html` — one file per slide containing exactly one `<section id="<id>">...</section>` (optional `<aside>` last child for speaker notes; no `<html>`/`<head>`/`<body>`).
   - `project/ds/<folder>/` — copied design system `tokens.json`, fonts, and assets when a design system is installed.
 - **Limits**: Up to 500 slides; up to 1 MB per slide; up to 4 custom font faces; uploaded media up to 25 MB each.
+- **From claude.ai**: a link to a slide deck shared publicly on claude.ai becomes a slides artifact with `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}`; the result's `notes` name any upload left out ([Bring a deck over from claude.ai](#bring-a-deck-over-from-claudeai)).
 
 ### Polygon shapes and picture frames
 

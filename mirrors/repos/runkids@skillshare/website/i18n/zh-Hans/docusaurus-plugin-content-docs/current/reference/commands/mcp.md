@@ -60,6 +60,7 @@ skillshare sync --all
 | `--check` | 与 `serve` 一起使用：列出会被跳过的 skill 及原因、可编辑的数量，以及 Executor 索引会提供的内容，然后退出，不提供服务 |
 | `--no-tui` | 禁用交互式菜单；`tui: false`、`--json` 或非终端输入/输出也会禁用它 |
 | `--revision ID` | 要求 add/import/remove 或 `sync mcp` 匹配指定的 preview |
+| `--replace-entry TARGET:SERVER` | 与 `sync mcp` 一起使用：备份后，用 source 定义替换该 Agent 中该 server 的冲突条目，作用于每个存在冲突的 `mcp.projects` root。可重复。参见[下文](#take-over-an-entry-an-agent-already-has) |
 | `--global`, `-g` | 使用 global Skillshare 配置 |
 | `--project`, `-p` | 使用 project Skillshare 配置 |
 
@@ -75,7 +76,7 @@ skillshare sync --all
 现在使用它们会失败，并提示应改用什么。参见
 [从 0.22 升级 Pi](#pi-migration)。
 
-`sync mcp` 接受作用域标志、`--dry-run`、`--json`、`--no-tui` 和 `--revision`。
+`sync mcp` 接受作用域标志、`--dry-run`、`--json`、`--no-tui`、`--revision` 和 `--replace-entry`。
 `sync --all` 包含 skills、agents、extras 和 MCP + hooks；普通的 `sync` 保持其
 现有的资源行为。在 `--all` 更改其他资源之前会先检查 MCP 冲突。
 资源类型与原生文件是各自独立的操作，而非单一事务。
@@ -133,7 +134,7 @@ Skillshare 配置中。schema 是仓库中的 `schemas/mcp.schema.json`。
 
 Client ID 有 `claude`、`codex`、`cursor`、`vscode`、`opencode`、`kilocode`、
 `grok`、`antigravity`、`amp`、`claude-desktop`、`cline`、`copilot`、`factory`、`gemini`、
-`goose`、`hermes`、`junie`、`kiro`、`lmstudio`、`openclaw`、`warp`、`windsurf`、`pi` 和 `omp`。
+`goose`、`hermes`、`junie`、`kiro`、`lmstudio`、`muse`、`openclaw`、`warp`、`windsurf`、`pi` 和 `omp`。
 `--target` 和 `--from` 也接受 `agy` 和 `antigravity-cli`（其他命令对 Antigravity CLI 的称呼），
 并将它们视为 `antigravity`；source 中保存的是 `antigravity`。
 `grok` 指的是官方的 xAI Grok CLI。Server 名称使用字母、
@@ -236,6 +237,7 @@ skillshare mcp edit docs --target claude   # 把它加回来
 | [Junie](https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html) | `~/.junie/mcp/mcp.json` | `.junie/mcp/mcp.json` | `mcpServers` |
 | [Kiro](https://kiro.dev/docs/mcp/configuration/) | `~/.kiro/settings/mcp.json` | `.kiro/settings/mcp.json` | `mcpServers` |
 | [LM Studio](https://lmstudio.ai/docs/app/mcp) | `~/.lmstudio/mcp.json` | 仅限 Global | `mcpServers` |
+| [Muse Code](https://dev.meta.ai/docs/muse-code/extending) | `~/.config/muse/settings.json` | 仅限 Global | `mcp_servers` |
 | [OpenClaw](https://docs.openclaw.ai/tools/mcp) | `~/.openclaw/openclaw.json` | 仅限 Global | `mcp.servers` |
 | [Warp](https://docs.warp.dev/agents/capabilities/mcp/) | `~/.warp/.mcp.json` | `.warp/.mcp.json` | `mcpServers` |
 | [Windsurf (Cascade)](https://docs.devin.ai/desktop/cascade/mcp) | `~/.codeium/windsurf/mcp_config.json` | 仅限 Global | `mcpServers` |
@@ -331,11 +333,17 @@ client 还没写入文件时，打开最近一个已存在的文件夹。这样�
   Skillshare 管理的是默认 profile 的文件。
 
 环境引用对 Amp、Copilot CLI、
-Factory、Gemini CLI、Hermes Agent、Kiro 和 OpenClaw（仅限大写名称）导出为 `${VARIABLE}`，对 Cline 和 Windsurf 导出为
+Factory、Gemini CLI、Hermes Agent、Kiro、Muse Code 和 OpenClaw（仅限大写名称）导出为 `${VARIABLE}`，对 Cline 和 Windsurf 导出为
 `${env:VARIABLE}`。Claude Desktop、Goose、Junie、LM Studio 和 Warp 目前会拒绝
 `fromEnv` 和 `bearerToken` 的导出，因为它们的原生插值方式尚未得到验证。
 请使用不带自定义凭据的连接，或在受支持的情况下在接收方
 client 中进行认证。Skillshare 绝不会将引用解析为明文。
+
+Muse Code 将其 server 保存在 `settings.json` 中，与其他设置放在一起；
+设置了 `$XDG_CONFIG_HOME` 时，位于 `$XDG_CONFIG_HOME/muse` 下。Skillshare 会写入 `transport: stdio` 或
+`streamable_http`，在文件缺少 `schema_version: 1` 时补上，并且不会改动
+其他设置。使用默认 `mode: required` 的 server 启动失败时，Muse 会停止本次运行；
+设置 `options: {muse: {mode: optional}}` 可让它在缺少该 server 的情况下继续运行。
 
 Antigravity 使用当前的[官方 MCP 配置](https://antigravity.google/docs/mcp)，
 包括用于远程连接的 `serverUrl`。Skillshare 会自动转换可移植的 `url`。
@@ -903,7 +911,7 @@ server，反之亦然。若要重新管理某个条目，请 import 它。
 它的导入会读取该项目的文件，并把 server 保存到该项目。没有可连接对象的条目
 （例如 Goose 的内置扩展）不计入。
 
-### 接管 Agent 已有的条目
+### 接管 Agent 已有的条目 {#take-over-an-entry-an-agent-already-has}
 
 当你以某个 Agent 文件已在使用的名称添加 server 时，sync 不会覆写该条目。
 计划会报告冲突 `existing entry is not managed`，并且在你为该条目做出选择之前
@@ -913,7 +921,10 @@ server，反之亦然。若要重新管理某个条目，请 import 它。
   **Import from** 按钮，例如 **Import from Cursor**。与 source 相符的条目会按原样被接管。若 conflict 位于
   `mcp.projects` 下的文件夹，按钮会读取该文件夹的文件，并导入到那个 project。
 - 用 source 定义替换它：仪表盘中的 **Replace with source**，或在 import 时使用
-  `--replace`。仪表盘按钮会一次替换该 server 所有有冲突的 Agent 条目。
+  `--replace`。仪表盘按钮会一次替换该 server 所有有冲突的 Agent 条目。在终端中，
+  请指明要替换的 Agent 和 server：`skillshare sync mcp --replace-entry cursor:docs`。一个标志即可覆盖
+  该 server 在 Agent 的 global 文件中，以及每个存在冲突的 `mcp.projects` 文件夹中的条目。
+  要替换更多条目，请重复该标志；其他冲突仍会阻止 sync，`--dry-run` 可预览结果。
 
 若各 Agent 的 server 版本不同，先导入你要的那个。即使其他 Agent 仍有冲突，导入也会
 接管该 Agent 的条目；之后再替换其余的。

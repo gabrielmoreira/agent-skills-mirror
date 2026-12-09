@@ -380,7 +380,11 @@ effects, never CSSOM text: a stylesheet by the styles elements built from its
 selectors compute, and where each one's `1lh` lands on the 1/64px layout grid
 (a computed `line-height` serializes at six digits, which hides a rounded one),
 at the widths its queries switch on; a page by its DOM and
-its render, with the dark color scheme read through each frame's own. Media is
+its render, with the dark color scheme read through each frame's own. For XML
+fixtures, the default print must build the same browser DOM, ignoring comments, attribute
+order and the distinction between adjacent text and CDATA. The suite reports
+how many XML sources the browser cannot parse; those are not compared. SVG
+geometry rewrites are checked by the separate rendering relation. Media is
 emulated on Chromium only, the engine the filed defects were measured on, so only
 there is a stylesheet naming print also read under it. A defect only one
 engine has is filed against it with a reason opening `<engine> only:` rather
@@ -467,10 +471,10 @@ One upstream corpus is vendored rather than pinned as a submodule:
 
 ### Leak cases
 
-`LeakConfigCases.leaktest.js` builds every `configCases/` case twice and closes the compiler. A rebuild must free the build before it while the compiler is still open, and a closed compiler must free every `Compiler` and `Compilation`, which a `WeakRef` checks after up to ten collections. It runs only through `yarn test:leak` and the `leak` CI job, never with the integration suites.
+`LeakConfigCases.leaktest.js` builds every `configCases/` case twice and closes the compiler. A rebuild must free the build before it while the compiler is still open, and a closed compiler must free every `Compiler` and `Compilation`, which a `WeakRef` checks after up to ten collections. `LeakWatchCases.leaktest.js` watches every `watchCases/` case through all its steps: the watching must then free every build but each compiler's last, and closing must free everything. `LeakHotCases.leaktest.js` builds the `hotCases/` cases the node hot suite runs (not `universal/`) through all their updates with `HotModuleReplacementPlugin`, advancing the update index without running bundles: every build but the last must be freed, then everything once closed. All three run only through `yarn test:leak` and the `leak` CI job, never with the integration suites.
 
-- **A case that fails leaks.** Rerun it alone with `LEAK_CASES` (a regexp over `category/name`) and `LEAK_SNAPSHOTS=<dir>`, which keeps a heap snapshot of each leaking case (`<case>-rebuild` when a rebuild kept the build before it), then ask why it is alive: `node tooling/heap-retainers.js <dir>/<case>.heapsnapshot Compilation`. A case can leak only after another ran, so rerun its whole category when it passes alone.
-- **`KNOWN_LEAKS`** skips a case that leaks today, with what keeps it; remove the entry with the fix. **`SKIPPED`** names a case whose own assertions assume the config case runner, so it fails before the leak check runs.
+- **A case that fails leaks.** Rerun it alone with `LEAK_CASES` (a regexp over `category/name`) and `LEAK_SNAPSHOTS=<dir>`, which keeps a heap snapshot of each leaking case (`<case>-rebuild` when a rebuild kept the build before it), in a directory per suite, then ask why it is alive: `node tooling/heap-retainers.js <dir>/<suite>/<case>.heapsnapshot Compilation`. A case can leak only after another ran, so rerun its whole category when it passes alone. On CI, a failing `leak` job uploads its snapshots as the `leak-snapshots` artifact, kept 7 days, for a leak that never shows locally.
+- **`KNOWN_LEAKS`** skips a case that leaks today, with what keeps it; remove the entry with the fix. **`SKIPPED`** names a case whose own assertions assume its usual runner, so it fails before the leak check runs, or one that keeps a build on purpose.
 
 ### Running one integration case
 
@@ -495,10 +499,10 @@ Every command is a `package.json` script; `AGENTS.md` lists the few whose use is
 - `yarn validate:changeset` — Validate pending `.changeset/` files.
 - `yarn test:unit` — All `*.unittest.js`.
 - `yarn test:integration` — Integration suites (`basictest`/`longtest`/`test`).
-- `yarn test:leak` — Every config case built twice and closed, checking nothing outlives it ([details](#leak-cases)).
+- `yarn test:leak` — Every config case built twice, every watch case watched through its steps and every node hot case built through its updates, then closed, checking nothing outlives them ([details](#leak-cases)).
 - `yarn test:test262` / `test:html5lib` / `test:css-parsing` / `test:xmlconf` — Spec-conformance suites.
 - `yarn test:minify-corpora` — webpack's one-pass JS minifier vs the published one it replaces, run for run and size for size, over every JS corpus ([details](./docs/syntax.md#javascript)).
-- `yarn test:syntax-equivalence` — HTML/CSS printers vs a real browser's reading of their output (`configCases`, `wpt`).
+- `yarn test:syntax-equivalence` — HTML/CSS/XML prints vs browser DOM and styles (`configCases`, XML fixtures, `wpt`).
 - `yarn test:size` — Generated-code size over all `configCases/` (per asset, plus runtime modules per runtime).
 - `yarn cover:unit` — Unit-test coverage.
 - `yarn types:cover` — Share of `lib/` that is precisely typed.

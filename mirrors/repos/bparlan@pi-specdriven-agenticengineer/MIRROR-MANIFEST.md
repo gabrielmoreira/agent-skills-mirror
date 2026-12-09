@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bparlan/pi-specdriven-agenticengineer` — 26 default patterns, 6 followed patterns, 126 file(s) materialized.
+Mirror of `bparlan/pi-specdriven-agenticengineer` — 26 default patterns, 1 followed patterns, 121 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `bparlan/pi-specdriven-agenticengineer` — 26 default patterns, 6 fol
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 126 |
+| Followed pats | 1 |
+| Files         | 121 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,11 +52,6 @@ Mirror of `bparlan/pi-specdriven-agenticengineer` — 26 default patterns, 6 fol
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `README.md`
-- `docs/freellmapi-omp-integration.md`
-- `INDEX.md`
-- `docs/FRAMEWORK.md`
-- `docs/PLAYBOOK.md`
-- `docs/ARTIFACT_ARCHITECTURE.md`
 
 ## File Index
 
@@ -184,12 +179,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 118 | ✓ | [`tests/skills/test_skill_1/SKILL.md`](tests/skills/test_skill_1/SKILL.md) |
 | 119 | ✓ | [`tests/skills/test_skill_2/SKILL.md`](tests/skills/test_skill_2/SKILL.md) |
 | 120 | ✓ | [`tests/skills/test_skill/SKILL.md`](tests/skills/test_skill/SKILL.md) |
-| 121 | → | [`docs/ARTIFACT_ARCHITECTURE.md`](docs/ARTIFACT_ARCHITECTURE.md) |
-| 122 | → | [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md) |
-| 123 | → | [`docs/freellmapi-omp-integration.md`](docs/freellmapi-omp-integration.md) |
-| 124 | → | [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md) |
-| 125 | → | [`INDEX.md`](INDEX.md) |
-| 126 | → | [`README.md`](README.md) |
+| 121 | → | [`README.md`](README.md) |
 
 ---
 

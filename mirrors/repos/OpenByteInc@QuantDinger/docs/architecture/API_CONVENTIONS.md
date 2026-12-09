@@ -59,9 +59,13 @@ HTTP status is often `400`, `401`, `403`, or `500` depending on the route.
 
 ### AI usage receipts
 
-Admin model discovery (`POST /api/settings/ai-token-billing/discover`) is read-only
-and uses the saved channel connection. It returns `{items, truncated}` inside
-the success envelope. Unknown prices remain null. Empty credentials are omitted
+Admin model discovery (`POST /api/settings/ai-token-billing/discover`) is read-only.
+Pass a saved `channel_id` or include a `draft` with the provider, API address
+(`base_url`), and optional `api_key`. Draft discovery reuses a saved credential
+only for the same provider and API address. The response contains
+`{items, truncated}` and includes `draft: true` when discovery used the draft.
+The connection and its models are published together by the settings save.
+Unknown prices remain null. Empty credentials are omitted
 from request headers, allowing public catalogues without pretending all providers
 support anonymous discovery. Error `msg` values distinguish missing keys,
 401/403 authorization failures, 404/405 endpoints, 429 throttling, 5xx upstream
@@ -113,7 +117,11 @@ Human AI responses may include an additive `ai_usage` object at the envelope
 level and inside object-shaped `data`. It summarizes all model calls in that
 request: `total_tokens`, disjoint `input_tokens`, `output_tokens`,
 `cache_read_tokens`, `cache_write_tokens`, `calls`, and decimal-string
-`charged_credits`. Charges are settled debits, not reserved credits.
+`charged_credits`. New calls settle from actual usage up to the available
+wallet balance and remaining task budget. The platform absorbs any excess.
+An Agent task that exhausted its own wallet balance can make one final inference
+from the evidence it already collected, without a debit. This allowance is tied
+to the debit that brought the balance to zero and never starts another task.
 `usage_complete: false` means at least one provider did not return usable usage;
 `total_tokens` is then null and `known_tokens` contains only verified usage.
 `pending` identifies unresolved calls. Do not render unknown usage as zero.
@@ -129,6 +137,11 @@ an opaque `routing_ticket`. Both chat transports accept this ticket at the top
 level to reuse the server-authored route for the same user, session, message,
 attachments, model and language for five minutes. Invalid or expired tickets
 fall back to server classification; client-authored plans grant no authority.
+When classification returns an unusable plan or has a recoverable failure,
+both chat transports and the preflight use a server-authored read-only route.
+Plain chat can answer directly, and market questions can use available research
+data. This route cannot start platform workflows. Metering and terminal provider
+rejections still stop the request.
 The original classification receipt is included in the chat receipt. Background
 conversation tasks persist that receipt and return combined routing/worker usage,
 deduplicated by attempt ID. Task failures expose an allowlisted `failure` object
@@ -355,3 +368,41 @@ credential creation and deletion, billing order creation, and quick-trade order
 and close operations. Remaining read models and lower-risk mutations should be
 migrated incrementally without changing compatibility paths.
 
+
+## Billing products and custom credit top-ups
+
+`GET /api/billing/plans` returns `plans`, `billing`, `payment_methods` and `topup`.
+Plan `product_type` is `membership` (default for existing plans) or `credits`.
+Credit products add credits only; they do not mutate VIP dates, plan, lifetime
+status or strategy limits. Referenced membership plans cannot be converted in
+place; create a new credit product and disable the old offer instead.
+
+`topup` contains `enabled`, `code` (`credits_custom`), `credits_per_usd`,
+`min_usd`, `max_usd` and `stripe_enabled`. Administrators configure
+`CREDITS_TOPUP_ENABLED`, `CREDITS_TOPUP_PER_USD`, `CREDITS_TOPUP_MIN_USD` and
+`CREDITS_TOPUP_MAX_USD`. Defaults are enabled, 500 credits/USD, USD 10 minimum
+and USD 1,000 maximum. Custom top-ups are excluded from referral rewards.
+
+To create a custom top-up, POST `plan: "credits_custom"` and `amount_usd`
+(a positive whole-dollar amount, for example `"20"`) to `/api/billing/stripe/create`
+or `/api/billing/crypto/create`. The latter also accepts `currency` and `chain`.
+The legacy `/usdt/create` route supports the same amount. Fixed products accept
+only their plan code, not an overridden amount. The server computes credits,
+rounds down to two decimal places, and stores a purchase snapshot on the order.
+Payment retries use that snapshot even if catalogue prices or the conversion
+rate change. Credit and fulfillment ledger writes commit atomically.
+
+Custom top-up amounts and their configured minimum/maximum must be positive
+integers; fractional inputs are rejected rather than rounded. Stablecoin orders
+still add their unique fractional payment suffix. Customers must transfer that
+exact displayed amount; credits are calculated from the integer base amount.
+
+Stablecoin matching requires an exact smallest-unit amount. Scans exclude
+transfers already credited to other orders, and a PostgreSQL transaction-level
+advisory lock serializes claims of the same currency/chain/transaction. Only a
+persisted `paid` order may be fulfilled. The shared scheduler starts when either
+USDT or USDC payments are enabled; deploy the updated API and scheduler together.
+
+Apply the additive columns in `backend_api_python/migrations/init.sql` when
+upgrading the backend before publishing the updated clients. Existing records
+remain membership products; no historical entitlements or prices are rewritten.

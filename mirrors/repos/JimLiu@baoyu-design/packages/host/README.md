@@ -324,6 +324,7 @@ made with it is still needed.
 | --- | --- | --- |
 | `OA_MCP_ORIGINS` | none | Comma-separated browser origins, besides the app origin, that can call `/mcp`. |
 | `OA_OAUTH_CLIENTS` | none | Pre-registered OAuth clients: `[{"client_id":"…","client_name":"…","redirect_uris":["https://…"]}]`. |
+| `OA_MCP_EVENTS` | off | Feedback as MCP events (Beta): `/mcp` also serves MCP revision `2026-07-28` with the Events extension. `1` offers `poll` and `push`; a comma-separated list offers exactly those of `poll`, `push`, `webhook`. `webhook` (the host POSTs events to URLs clients subscribe) is on only when named. Another word stops the host with a configuration error. |
 
 ## Sign-in
 
@@ -614,6 +615,13 @@ streamable HTTP.
   token it replaced gives the same new tokens again, so two refreshes at once or a retry after a lost answer keep the
   client connected. Used later, it revokes the client's access, as a stolen refresh token would be.
 - A browser-based client must call from the app origin or from one listed in `OA_MCP_ORIGINS`.
+- **Feedback as events** (Beta, `OA_MCP_EVENTS`): a client that speaks MCP revision `2026-07-28` with the Events
+  extension gets the comments and requests sent to the agent as `artifact.feedback` events, by `events/poll`, on an
+  `events/stream` (a `text/event-stream` answer to the POST), or, with `webhook` on, as signed POSTs to a URL it
+  subscribes. A connection (one token with the `comments` scope) receives feedback on the artifacts it read or wrote,
+  and nothing else does once it took it. On Node the webhook deliveries run in the host process, woken by new feedback
+  and by their retry times; the hourly upkeep removes expired subscriptions. See
+  [docs/integrating/mcp-events.md](../../docs/integrating/mcp-events.md).
 
 Without a token, `/mcp` answers 401 with a pointer to the resource metadata. The OAuth flow and the tools were
 driven by a raw MCP client in the tests (`npm run e2e -- --only cloudflare-link`, `packages/host/test/mcp-oauth.test.ts`); a real agent app
@@ -733,6 +741,11 @@ backup stop working.
   internal ask listener is never published.
 - **Writes.** Writes on the app origin must come from the same origin, and the host checks `Sec-Fetch-Site` and
   `Origin`. Content pages get a CSP that lets only the app origin frame them.
+- **Outbound webhooks.** With `webhook` in `OA_MCP_EVENTS`, the host POSTs to URLs MCP clients give it. A URL must be
+  `https`, without a user name or password, and its host may not be or resolve to a private, loopback or link-local
+  address (checked when subscribing and before every POST, following no redirect, 5 s at most); an app origin that is
+  itself local allows `http` and local addresses, for development. The endpoint must first echo a verification
+  challenge. On Cloudflare a Worker cannot resolve names, so only the name itself is checked there.
 - **Audit log.** Sign-ins and sign-outs, share changes and joins, imports, trash and restore, owner-key changes, Link
   device approvals and tokens, and MCP consents and tokens are written to the catalog's `audit` table.
 

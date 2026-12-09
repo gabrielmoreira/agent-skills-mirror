@@ -64,14 +64,14 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./landing   # int
 Without an agent, paste the link into **Import from link…** in the home page's **+** menu (`open-artifacts open`; in
 Open Artifacts Desktop the tab bar's **+** menu, or **File > Import from Link…**) and choose **Make a copy**: the copy goes into your Open Artifacts folder and
 opens. When it leaves an upload out, the dialog says which before the copy opens, and **Open** opens it. Another kind
-of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc over instead (below).
+of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc, sheet, whiteboard or dashboard over instead (below).
 
 - The copy is a new design artifact of this computer, named from the canvas's title; an agent opens it for you. Changing it changes nothing on claude.ai.
 - The canvas must be shared publicly, with anyone who has the link; otherwise the copy is refused (`not_found`). Ask its owner to share it that way.
 - What comes over: every file of the canvas's project (its artboards, `canvas.json`, installed design systems under `project/ds/`) and the uploads those files use (images, fonts, video), which become the copy's own uploads. An upload claude.ai no longer has is left out, and the answer names it.
 - What does not: comments, the artifact's stored data (claude.ai shows that only to people who are signed in), and claude.ai's own editor files.
-- Only design canvases copy this way: a slide deck, a design system or another kind of claude.ai artifact is refused (`unsupported`), and the answer says what it is.
-- A Claude doc cannot be copied from its link either: its text stays in Claude Docs, and its link shares only the viewer. The answer says so and how to bring it over instead: on claude.ai, export each tab from the doc's Export menu as Word (.docx) or Markdown (.md), then import the files into a doc here ([Docs](docs.md)); each file becomes a tab.
+- Design canvases, slide decks, design systems and pages copy this way, each as an artifact of its own type: a deck as slides ([Bring a deck over from claude.ai](slides.md#bring-a-deck-over-from-claudeai)), a design system as a design system ([Design System](design-system.md#bring-a-design-system-over-from-claudeai)), a page Claude made without a type as a page ([Page](page.md#bring-a-page-over-from-claudeai)). Another kind of claude.ai artifact is refused (`unsupported`), and the answer says what it is.
+- A Claude doc, sheet, whiteboard or dashboard cannot be copied from its link: its content stays on claude.ai, and its link shares only Claude's editor. The answer says so and how to bring it over instead: a doc's tabs exported from its Export menu as Word (.docx) or Markdown (.md) and imported into a doc here, each file a tab ([Docs](docs.md)); a sheet exported as Excel (.xlsx) or CSV and brought into a sheet ([Sheets](sheets.md)); a whiteboard downloaded as a PNG and dropped on a whiteboard, or redrawn by an agent ([Whiteboard](whiteboard.md)); a dashboard rebuilt by an agent as a data dashboard from the same sources ([Data](data.md)).
 - `https://claude.ai/code/artifact/<id>` and the canvas's content address (`https://<uuid>.frame.claudeusercontent.com/…`) work too; anything after `#` (such as `#page-…`) or `?` is ignored.
 - Nothing of yours is sent: no sign-in, no cookie. Any failure writes nothing. When claude.ai asks for a check that only a browser passes, the copy cannot be made just then (`download_failed`): try again later.
 

@@ -24,7 +24,7 @@ triggers:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/design-review/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/design-review/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/design-review/sections/preamble.md`
 
@@ -993,6 +993,7 @@ DESIGN-FIX RISK:
 3. Compute final design score and AI slop score
 4. Recompute the detector count the same way Phase 0 scanned: DOM mode re-dumps the affected pages after reload into `$REPORT_DIR/dom/$RUN_ID/` and rescans; source mode rescans the files you touched. Then delete `$REPORT_DIR/dom/$RUN_ID/` unless the user passed `--keep-dom`.
 5. **If final scores are WORSE than baseline:** WARN prominently — something regressed
+6. **Pre-Handoff Visual & Taste Gate (first builds and major UI/UX milestones on `ios`, `android`, `web`, `macos`):** Before handoff to the owner, record `gstack-first-use visual-gate --run <dir>` with real target-form-factor screenshots, a reference benchmark against real top-grossing apps (Appllama MCP where available, or documented live references), independent cross-modal visual evaluation by >=2 distinct non-builder model families (`google/gemini-4-carbon` + `openai/gpt-6.2-astra` for Anthropic-authored UI; never same-family grading), and zero open P0/P1 visual, layout, truncation, or taste defects (`docs/first-use-check.md`).
 
 ---
 

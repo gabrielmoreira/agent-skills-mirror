@@ -24,11 +24,35 @@
 
 Ask in plain words too ("make me a widget", "做个小游戏"): with no type word, the agent's quickstart picks `page` when nothing else fits.
 
+### Bring a page over from claude.ai
+
+A page Claude made on claude.ai without a type (an HTML artifact) is one self-contained document, so Open Artifacts can make a local copy of it as a page. On claude.ai, share the page with anyone who has the link and copy the link from its Share menu (`https://claude.ai/artifact/<id>`). Paste it to your agent ("import this: https://claude.ai/artifact/…"), or run:
+
+```bash
+open-artifacts import https://claude.ai/artifact/<id>                      # into your Open Artifacts folder
+open-artifacts import https://claude.ai/artifact/<id> --folder ./quiz      # into a folder of your choice
+```
+
+Without an agent, paste the link into **Import from link…** in the home page's **+** menu (`open-artifacts open`; in
+Open Artifacts Desktop the tab bar's **+** menu, or **File > Import from Link…**) and choose **Make a copy**: the copy goes into your Open Artifacts folder and
+opens. When it leaves something out, the dialog says what before the copy opens, and **Open** opens it. Another kind
+of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc, sheet, whiteboard or dashboard over instead.
+
+- The copy is a new page artifact of this computer, named from the page's `<title>` (`claude-page` without one); an agent opens it for you. Changing it changes nothing on claude.ai.
+- The page must be shared publicly, with anyone who has the link; otherwise the copy is refused (`not_found`). Ask its owner to share it that way.
+- What comes over: the document claude.ai serves, as the copy's `index.html`, without the runtime claude.ai puts into it (the block from `<!-- frame-runtime -->` to `<!-- /frame-runtime -->` right after `<head>`). A page written without a `<head>` of its own keeps the one claude.ai wraps it in. Pictures and files it loads from claude.ai's uploads (`/_blob/<id>`) become the copy's own uploads; one claude.ai no longer has is left out, and the answer names it. Here the page runs on this computer's runtime: `window.claude` is the same object as `window.openArtifacts`.
+- What does not: the capabilities the page declared on claude.ai and the data it stored there, and comments. A page that calls `use()` gets `null` for every capability until capabilities are declared here: the answer says so in a note, and an agent declares the ones the page needs ([The `capabilities` argument](#the-capabilities-argument)).
+- Fonts claude.ai serves to the page through its runtime do not come over: text set in them shows in another font.
+- Pages, [design canvases](design.md#bring-a-design-over-from-claudeai), [slide decks](slides.md#bring-a-deck-over-from-claudeai) and [design systems](design-system.md#bring-a-design-system-over-from-claudeai) copy this way. A Claude doc, sheet, whiteboard or dashboard is refused (`unsupported`): its content stays on claude.ai, and what its link shares is only Claude's editor. The answer says how to bring it over instead ([Docs](docs.md), [Sheets](sheets.md), [Whiteboard](whiteboard.md), [Data](data.md)). Another kind is refused too, and the answer says what it is.
+- `https://claude.ai/code/artifact/<id>` and the page's content address (`https://<uuid>.frame.claudeusercontent.com/…`) work too; anything after `#` or `?` is ignored.
+- Nothing of yours is sent: no sign-in, no cookie. Any failure writes nothing. When claude.ai asks for a check that only a browser passes, the copy cannot be made just then (`download_failed`): try again later.
+
 ## How to use (for agents)
 
 - **Type ID**: `page` (`type_url: "open-artifacts://type/page"`)
 - **Storage model**: the folder itself. `<root>/index.html` is the page; other files beside it are served by relative URL. `<root>/db/` holds the database (one JSON file per document), `<root>/_blobs/` uploads, `<root>/comments.json` comments. The declared capabilities are kept in the artifact's record and in `<root>/.artifact.json`.
 - **Runtime**: served by `frame-host` in page mode, on the artifact's own origin (`<id>.frame.localhost`). The type folder has no `index.html`; its manifest says `openArtifacts.style: "page"`.
+- **From claude.ai**: a link to a page shared publicly on claude.ai becomes a page artifact with `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}`, with no capabilities declared. When the result's `notes` say the page asks for capabilities, declare the ones it uses (`Artifact {action: "publish", url, capabilities: {…}}`); the notes also name any upload left out ([Bring a page over from claude.ai](#bring-a-page-over-from-claudeai)).
 
 ### Workflow & commands
 

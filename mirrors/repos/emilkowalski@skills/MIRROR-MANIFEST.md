@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
+Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 34 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 33
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 33 |
+| Files         | 34 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -83,15 +83,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 22 | ✓ | [`skills/improve-animations/AUDIT.md`](skills/improve-animations/AUDIT.md) |
 | 23 | ✓ | [`skills/improve-animations/PLAN-TEMPLATE.md`](skills/improve-animations/PLAN-TEMPLATE.md) |
 | 24 | ✓ | [`skills/improve-animations/SKILL.md`](skills/improve-animations/SKILL.md) |
-| 25 | ✓ | [`skills/learn-taste/SKILL.md`](skills/learn-taste/SKILL.md) |
-| 26 | ✓ | [`skills/mobile-native/SKILL.md`](skills/mobile-native/SKILL.md) |
-| 27 | ✓ | [`skills/pick-ui-library/SKILL.md`](skills/pick-ui-library/SKILL.md) |
-| 28 | ✓ | [`skills/prototype/PICKER.md`](skills/prototype/PICKER.md) |
-| 29 | ✓ | [`skills/prototype/SKILL.md`](skills/prototype/SKILL.md) |
-| 30 | ✓ | [`skills/remove-animations/SKILL.md`](skills/remove-animations/SKILL.md) |
-| 31 | ✓ | [`skills/review-animations/SKILL.md`](skills/review-animations/SKILL.md) |
-| 32 | ✓ | [`skills/review-animations/STANDARDS.md`](skills/review-animations/STANDARDS.md) |
-| 33 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
+| 25 | ✓ | [`skills/interrupt-ui/SKILL.md`](skills/interrupt-ui/SKILL.md) |
+| 26 | ✓ | [`skills/learn-taste/SKILL.md`](skills/learn-taste/SKILL.md) |
+| 27 | ✓ | [`skills/mobile-native/SKILL.md`](skills/mobile-native/SKILL.md) |
+| 28 | ✓ | [`skills/pick-ui-library/SKILL.md`](skills/pick-ui-library/SKILL.md) |
+| 29 | ✓ | [`skills/prototype/PICKER.md`](skills/prototype/PICKER.md) |
+| 30 | ✓ | [`skills/prototype/SKILL.md`](skills/prototype/SKILL.md) |
+| 31 | ✓ | [`skills/remove-animations/SKILL.md`](skills/remove-animations/SKILL.md) |
+| 32 | ✓ | [`skills/review-animations/SKILL.md`](skills/review-animations/SKILL.md) |
+| 33 | ✓ | [`skills/review-animations/STANDARDS.md`](skills/review-animations/STANDARDS.md) |
+| 34 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
 
 ---
 

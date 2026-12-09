@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `nrwl/nx` — 26 default patterns, 0 followed patterns, 111 file(s) materialized.
+Mirror of `nrwl/nx` — 26 default patterns, 0 followed patterns, 112 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nrwl/nx` — 26 default patterns, 0 followed patterns, 111 file(s) ma
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 111 |
+| Files         | 112 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -169,7 +169,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 108 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 109 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 110 | ✓ | [`packages/devkit/CLAUDE.md`](packages/devkit/CLAUDE.md) |
-| 111 | ✓ | [`packages/nx/src/native/CLAUDE.md`](packages/nx/src/native/CLAUDE.md) |
+| 111 | ✓ | [`packages/nx/CLAUDE.md`](packages/nx/CLAUDE.md) |
+| 112 | ✓ | [`packages/nx/src/native/CLAUDE.md`](packages/nx/src/native/CLAUDE.md) |
 
 ---
 

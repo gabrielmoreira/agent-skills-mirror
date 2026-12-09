@@ -28,7 +28,7 @@ Every height is a whole number of spacing units (`--spacing`, 3.68px). A text bu
 | --- | --- | --- | --- | --- | --- | --- |
 | 22px | none | `icon-xs` | none | none | `xs` | none |
 | 26px | `xs` | `icon-sm` | none | none | none | none |
-| 29px | `sm` | `icon-base` | `xs` | **none** | `sm` | `sm` |
+| 29px | `sm` | · | `xs` | **none** | `sm` | `sm` |
 | **33px** | **no prop** | `icon-md` | **no prop** | **no prop** | **no prop** | **no prop** |
 | 37px | `lg` | `icon-lg` | `md` | `md` | `md`, `lg` | `lg` |
 | 40px | none | none | `lg` | `lg` | none | none |
@@ -43,7 +43,7 @@ Every height is a whole number of spacing units (`--spacing`, 3.68px). A text bu
 | `lg` | 37px | 40px | 40px | 37px | none |
 | `icon-sm` | 26px | none | none | none | 29px |
 
-So a `sm` Button sits beside an `xs` Input, a `sm` Button pairs with `icon-base` (not `icon-sm`), and a `sm` Input sits beside a Button with no size.
+So a `sm` Button sits beside an `xs` Input, every icon-only Button is `icon-sm` (26px; `icon-base` was removed), and a `sm` Input sits beside a Button with no size.
 
 - **No size prop is 33px** on `Button`, `Input`, `SelectTrigger`, `TabsList`, `Toggle` and `InputGroup`.
 - **The ladder is nominal for bordered text buttons: they are 2px taller.** A text Button's height is line plus padding, and `outline` and `outline-ghost` add a 1px border on top (`button.tsx`). Fields and icon buttons have a fixed height, so they do not grow. The ladder and `controls.mjs` give the borderless height. This is a primitive defect: report it, do not patch it with a className.
@@ -62,7 +62,7 @@ One row of controls has one height. Find the surface, then write exactly these p
 | Surface | Height | Write |
 | --- | --- | --- |
 | A form; a row with a field (`Input`, `SelectTrigger`, search); a field and its submit button; a filter bar; a settings row that holds a field or a select; a `Modal` footer | 33px | **no size prop** on `Button`, `Input`, `SelectTrigger`, `TabsList`, `Toggle`; `icon-md` for an icon button; search `size="sm"` |
-| Page header, section header, panel or title bar, sidebar rail, settings row that holds only a button, empty-state call to action | 29px | `Button size="sm"`, `size="icon-base"`, `TabsList size="sm"`, `Toggle size="sm"`, `ExpandableSearch size="sm"`, search `size="xs"`; `SortMenu` is already 29px |
+| Page header, section header, panel or title bar, sidebar rail, settings row that holds only a button, empty-state call to action | 29px | `Button size="sm"`, icon buttons `size="icon-sm"`, `TabsList size="sm"`, `Toggle size="sm"`, `ExpandableSearch size="sm"`, search `size="xs"`; `SortMenu` is 26px (`icon-sm`) |
 | Dense toolbar: file viewer, browser chrome, code block, editor bar | 26px | `Button size="xs"`, `size="icon-sm"` |
 | Hover actions on a list row or a chip; segmented filter tabs inside a panel | 22px | `size="icon-xs"`; `TabsList size="xs"` |
 | Auth, onboarding and marketing pages | 37px; hero 44px | `Button size="lg"`, `Input size="md"`, `SelectTrigger size="md"`; hero `Button size="xl"` |
@@ -103,7 +103,7 @@ The recipes below are the shipped shapes. Copy them; change only labels, handler
 </div>
 ```
 
-**Child page header item actions, 29px.** `<Button variant="secondary" size="sm">Share</Button>`, and `size="icon-base"` for an icon button.
+**Child page header item actions, 29px.** `<Button variant="secondary" size="sm">Share</Button>`, and `size="icon-sm"` for an icon button.
 
 **Section header action, 29px.** `<SettingsSubsectionHeader title="API keys" action={<Button variant="secondary" size="sm"><PlusIcon />Add key</Button>} />`
 
@@ -192,7 +192,7 @@ A destructive confirmation is `ConfirmDialog` with `confirmVariant="destructive"
 | Rule | Why |
 | --- | --- |
 | One variant for every member: all `ghost`, all `secondary` or all `outline`. | Mixed weights break the group into a primary plus strays. A real primary action stands outside the group. |
-| One height for every member: `sm` text with `icon-base`, `xs` text with `icon-sm`. | Read the ladder row. `sm` with `icon-sm` is 29px beside 26px. |
+| One height for every member: `xs` text with `icon-sm`. | Read the ladder row. `sm` with `icon-sm` is 29px beside 26px. |
 | The close `X` joins the group of the actions beside it. | It is part of the toolbar, not a separate control. |
 | Every member is a direct child: `Hint` (it renders `asChild`) wrapping a `Button` is fine, and so are `asChild` links. | The corner rounding targets direct children (`[&>*]`). A `<span>` or a `PopoverAnchor` wrapper between the group and the `Button` takes the rounding instead. |
 | No dividers, `gap-*`, `ml-*` or `mx-*` inside a group. | The group sets the rhythm; one override drifts every row. |

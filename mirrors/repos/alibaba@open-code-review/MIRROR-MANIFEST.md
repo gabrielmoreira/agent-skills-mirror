@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `alibaba/open-code-review` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `alibaba/open-code-review` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `alibaba/open-code-review` — 26 default patterns, 0 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 10 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,11 +62,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 4 | ✓ | [`plugins/open-code-review/skills/open-code-review-delegate/SKILL.md`](plugins/open-code-review/skills/open-code-review-delegate/SKILL.md) |
-| 5 | ✓ | [`plugins/open-code-review/skills/open-code-review/SKILL.md`](plugins/open-code-review/skills/open-code-review/SKILL.md) |
-| 6 | ✓ | [`skills/open-code-review-delegate/SKILL.md`](skills/open-code-review-delegate/SKILL.md) |
-| 7 | ✓ | [`skills/open-code-review/scripts/review_pr.py`](skills/open-code-review/scripts/review_pr.py) |
-| 8 | ✓ | [`skills/open-code-review/SKILL.md`](skills/open-code-review/SKILL.md) |
+| 4 | ✓ | [`plugins/open-code-review/codex/skills/open-code-review-delegate/SKILL.md`](plugins/open-code-review/codex/skills/open-code-review-delegate/SKILL.md) |
+| 5 | ✓ | [`plugins/open-code-review/codex/skills/open-code-review/SKILL.md`](plugins/open-code-review/codex/skills/open-code-review/SKILL.md) |
+| 6 | ✓ | [`plugins/open-code-review/skills/open-code-review-delegate/SKILL.md`](plugins/open-code-review/skills/open-code-review-delegate/SKILL.md) |
+| 7 | ✓ | [`plugins/open-code-review/skills/open-code-review/SKILL.md`](plugins/open-code-review/skills/open-code-review/SKILL.md) |
+| 8 | ✓ | [`skills/open-code-review-delegate/SKILL.md`](skills/open-code-review-delegate/SKILL.md) |
+| 9 | ✓ | [`skills/open-code-review/scripts/review_pr.py`](skills/open-code-review/scripts/review_pr.py) |
+| 10 | ✓ | [`skills/open-code-review/SKILL.md`](skills/open-code-review/SKILL.md) |
 
 ---
 

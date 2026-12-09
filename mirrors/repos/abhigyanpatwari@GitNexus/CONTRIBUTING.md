@@ -15,6 +15,15 @@ This project uses the [PolyForm Noncommercial License 1.0.0](https://polyformpro
 
 **Prerequisites:** Node.js — `gitnexus/` requires `^22.18.0 || >=24.11.0` and `gitnexus-web/` requires `^20.19.0 || >=22.12.0` (enforced via the `engines` field in each package). Use `nvm install` to match the local version.
 
+One unit test (`gitnexus/test/unit/publish-rc-guard.test.ts`) also spawns a
+real `bash` to exercise the release-subject regex under `nocasematch`
+semantics. On Linux and macOS the PATH `bash` is used as-is. On Windows the
+test probes Git for Windows' `bash.exe` (both the Program Files and the
+per-user install) before falling back to the PATH entry, because the PATH
+`bash` is frequently the WSL launcher. The suite skips with an explicit
+message when no suitable bash is found; point `GITNEXUS_TEST_BASH` at a
+specific executable to override discovery.
+
 1. Clone the repository.
 2. **CLI / MCP package:** `cd gitnexus && npm install && npm run build`
    `prepare` / `scripts/build.js` compiles `gitnexus-shared` with
@@ -162,7 +171,7 @@ The scanner authenticates without a stored token. `SonarSource/sonarqube-auth-ac
 | `sonarqube-fork.yml`     | `workflow_run` after the workflow above | Scans a fork's pull request from the default branch, where an OIDC token is available.         |
 | `sonarqube.yml`          | called by both                          | The scan job. It reads the analysed revision as data and installs, builds and runs none of it. |
 
-GitHub does not give a fork's `pull_request` run an OIDC token. A fork PR is therefore analysed after its **SonarQube** run completes, which for a first-time contributor is after a maintainer approves the run. `sonarqube-fork.yml` resolves the pull request from `workflow_run.head_repository`, `head_branch` and `head_sha`, skips a head that has moved, and takes `sonar-project.properties` from the default branch. The scan fails on a symbolic link that resolves outside the checkout, because the scanner uploads what it reads. A fork PR opened before these workflows reached `main` has no **SonarQube** run yet: it is analysed on its next push, branch update or reopen.
+GitHub does not give a fork's `pull_request` run an OIDC token. A fork PR is therefore analysed after its **SonarQube** run completes, which for a first-time contributor is after a maintainer approves the run. `sonarqube-fork.yml` resolves the pull request from `workflow_run.head_repository`, `head_branch` and `head_sha`, skips a head that has moved, and takes `sonar-project.properties` from the default branch. `actions/checkout` refuses fork pull request code in a `workflow_run` job by default; the scan job's checkout sets `allow-unsafe-pr-checkout` for that caller only, which is acceptable because the job never executes what it checks out. The scan fails on a symbolic link that resolves outside the checkout, because the scanner uploads what it reads. A fork PR opened before these workflows reached `main` has no **SonarQube** run yet: it is analysed on its next push, branch update or reopen.
 
 GitHub Actions enforces the selected packages' Vitest thresholds and an 80% changed-code coverage threshold across the instrumented CLI and web sources. PRs publish the available package-relative reports in the **lcov** artifact, including when a threshold fails. Releases publish their reports in **coverage-reports**. Sonar imports no coverage report, and the project's quality gate has no coverage condition.
 

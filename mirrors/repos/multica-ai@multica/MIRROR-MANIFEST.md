@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 45 file(s) materialized.
+Mirror of `multica-ai/multica` — 26 default patterns, 16 followed patterns, 46 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 45
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 15 |
-| Files         | 45 |
+| Followed pats | 16 |
+| Files         | 46 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,6 +64,7 @@ Mirror of `multica-ai/multica` — 26 default patterns, 15 followed patterns, 45
 - `CLI_AND_DAEMON.md`
 - `apps/mobile/README.md`
 - `VISION.zh.md`
+- `VISION.pt-BR.md`
 - `SELF_HOSTING_ADVANCED.md`
 - `docs/agent-secret-encryption.md`
 
@@ -117,7 +118,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 42 | → | [`SELF_HOSTING_ADVANCED.md`](SELF_HOSTING_ADVANCED.md) |
 | 43 | → | [`SELF_HOSTING.md`](SELF_HOSTING.md) |
 | 44 | → | [`VISION.md`](VISION.md) |
-| 45 | → | [`VISION.zh.md`](VISION.zh.md) |
+| 45 | → | [`VISION.pt-BR.md`](VISION.pt-BR.md) |
+| 46 | → | [`VISION.zh.md`](VISION.zh.md) |
 
 ---
 

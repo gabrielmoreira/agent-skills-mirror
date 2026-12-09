@@ -80,7 +80,7 @@ Invoke this skill when:
 
 All code must pass:
 1. **lotr** - Automated code quality checks (phpstan, phpcs, rector)
-2. **Install test** - `php bin/console pr:mo install mymodule`
+2. **Install test** - `php bin/console prestashop:module install mymodule`
 
 ## Support
 

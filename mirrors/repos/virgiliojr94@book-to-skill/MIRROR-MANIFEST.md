@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `virgiliojr94/book-to-skill` — 26 default patterns, 1 followed patterns, 4 file(s) materialized.
+Mirror of `virgiliojr94/book-to-skill` — 26 default patterns, 1 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `virgiliojr94/book-to-skill` — 26 default patterns, 1 followed patte
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 4 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,8 +61,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
-| 4 | → | [`GENERATION.md`](GENERATION.md) |
+| 3 | ✓ | [`docs/articles/fixtures/fidelity-gate/skill/SKILL.md`](docs/articles/fixtures/fidelity-gate/skill/SKILL.md) |
+| 4 | ✓ | [`SKILL.md`](SKILL.md) |
+| 5 | → | [`GENERATION.md`](GENERATION.md) |
 
 ---
 

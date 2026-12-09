@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `cathrynlavery/diagram-design` — 26 default patterns, 9 followed patterns, 354 file(s) materialized.
+Mirror of `cathrynlavery/diagram-design` — 26 default patterns, 9 followed patterns, 357 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `cathrynlavery/diagram-design` — 26 default patterns, 9 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 354 |
+| Files         | 357 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -338,89 +338,92 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 269 | ✓ | [`skills/diagram-design/references/layout-budget.md`](skills/diagram-design/references/layout-budget.md) |
 | 270 | ✓ | [`skills/diagram-design/references/onboarding.md`](skills/diagram-design/references/onboarding.md) |
 | 271 | ✓ | [`skills/diagram-design/references/output-spec.md`](skills/diagram-design/references/output-spec.md) |
-| 272 | ✓ | [`skills/diagram-design/references/primitive-annotation.md`](skills/diagram-design/references/primitive-annotation.md) |
-| 273 | ✓ | [`skills/diagram-design/references/primitive-icons.md`](skills/diagram-design/references/primitive-icons.md) |
-| 274 | ✓ | [`skills/diagram-design/references/primitive-sketchy.md`](skills/diagram-design/references/primitive-sketchy.md) |
-| 275 | ✓ | [`skills/diagram-design/references/primitive-terminal.md`](skills/diagram-design/references/primitive-terminal.md) |
-| 276 | ✓ | [`skills/diagram-design/references/primitives-core.md`](skills/diagram-design/references/primitives-core.md) |
-| 277 | ✓ | [`skills/diagram-design/references/profiles.md`](skills/diagram-design/references/profiles.md) |
-| 278 | ✓ | [`skills/diagram-design/references/semantic-patterns.md`](skills/diagram-design/references/semantic-patterns.md) |
-| 279 | ✓ | [`skills/diagram-design/references/style-guide.md`](skills/diagram-design/references/style-guide.md) |
-| 280 | ✓ | [`skills/diagram-design/references/type-architecture-delta.md`](skills/diagram-design/references/type-architecture-delta.md) |
-| 281 | ✓ | [`skills/diagram-design/references/type-architecture.md`](skills/diagram-design/references/type-architecture.md) |
-| 282 | ✓ | [`skills/diagram-design/references/type-axonometric-plan.md`](skills/diagram-design/references/type-axonometric-plan.md) |
-| 283 | ✓ | [`skills/diagram-design/references/type-bar.md`](skills/diagram-design/references/type-bar.md) |
-| 284 | ✓ | [`skills/diagram-design/references/type-data-flow.md`](skills/diagram-design/references/type-data-flow.md) |
-| 285 | ✓ | [`skills/diagram-design/references/type-db-schema.md`](skills/diagram-design/references/type-db-schema.md) |
-| 286 | ✓ | [`skills/diagram-design/references/type-dependency.md`](skills/diagram-design/references/type-dependency.md) |
-| 287 | ✓ | [`skills/diagram-design/references/type-deployment.md`](skills/diagram-design/references/type-deployment.md) |
-| 288 | ✓ | [`skills/diagram-design/references/type-dp-integration.md`](skills/diagram-design/references/type-dp-integration.md) |
-| 289 | ✓ | [`skills/diagram-design/references/type-dp-security-matrix.md`](skills/diagram-design/references/type-dp-security-matrix.md) |
-| 290 | ✓ | [`skills/diagram-design/references/type-er.md`](skills/diagram-design/references/type-er.md) |
-| 291 | ✓ | [`skills/diagram-design/references/type-event-modeling.md`](skills/diagram-design/references/type-event-modeling.md) |
-| 292 | ✓ | [`skills/diagram-design/references/type-exploded.md`](skills/diagram-design/references/type-exploded.md) |
-| 293 | ✓ | [`skills/diagram-design/references/type-fishbone.md`](skills/diagram-design/references/type-fishbone.md) |
-| 294 | ✓ | [`skills/diagram-design/references/type-flowchart.md`](skills/diagram-design/references/type-flowchart.md) |
-| 295 | ✓ | [`skills/diagram-design/references/type-gantt.md`](skills/diagram-design/references/type-gantt.md) |
-| 296 | ✓ | [`skills/diagram-design/references/type-git-graph.md`](skills/diagram-design/references/type-git-graph.md) |
-| 297 | ✓ | [`skills/diagram-design/references/type-heatmap.md`](skills/diagram-design/references/type-heatmap.md) |
-| 298 | ✓ | [`skills/diagram-design/references/type-high-level.md`](skills/diagram-design/references/type-high-level.md) |
-| 299 | ✓ | [`skills/diagram-design/references/type-it-state.md`](skills/diagram-design/references/type-it-state.md) |
-| 300 | ✓ | [`skills/diagram-design/references/type-journey.md`](skills/diagram-design/references/type-journey.md) |
-| 301 | ✓ | [`skills/diagram-design/references/type-kanban.md`](skills/diagram-design/references/type-kanban.md) |
-| 302 | ✓ | [`skills/diagram-design/references/type-layers.md`](skills/diagram-design/references/type-layers.md) |
-| 303 | ✓ | [`skills/diagram-design/references/type-line.md`](skills/diagram-design/references/type-line.md) |
-| 304 | ✓ | [`skills/diagram-design/references/type-loop.md`](skills/diagram-design/references/type-loop.md) |
-| 305 | ✓ | [`skills/diagram-design/references/type-medallion.md`](skills/diagram-design/references/type-medallion.md) |
-| 306 | ✓ | [`skills/diagram-design/references/type-nested.md`](skills/diagram-design/references/type-nested.md) |
-| 307 | ✓ | [`skills/diagram-design/references/type-org-chart.md`](skills/diagram-design/references/type-org-chart.md) |
-| 308 | ✓ | [`skills/diagram-design/references/type-packet-structure.md`](skills/diagram-design/references/type-packet-structure.md) |
-| 309 | ✓ | [`skills/diagram-design/references/type-polar.md`](skills/diagram-design/references/type-polar.md) |
-| 310 | ✓ | [`skills/diagram-design/references/type-procedure-chart.md`](skills/diagram-design/references/type-procedure-chart.md) |
-| 311 | ✓ | [`skills/diagram-design/references/type-process.md`](skills/diagram-design/references/type-process.md) |
-| 312 | ✓ | [`skills/diagram-design/references/type-pyramid.md`](skills/diagram-design/references/type-pyramid.md) |
-| 313 | ✓ | [`skills/diagram-design/references/type-quadrant.md`](skills/diagram-design/references/type-quadrant.md) |
-| 314 | ✓ | [`skills/diagram-design/references/type-radar.md`](skills/diagram-design/references/type-radar.md) |
-| 315 | ✓ | [`skills/diagram-design/references/type-requirement-traceability.md`](skills/diagram-design/references/type-requirement-traceability.md) |
-| 316 | ✓ | [`skills/diagram-design/references/type-sankey.md`](skills/diagram-design/references/type-sankey.md) |
-| 317 | ✓ | [`skills/diagram-design/references/type-sbgn.md`](skills/diagram-design/references/type-sbgn.md) |
-| 318 | ✓ | [`skills/diagram-design/references/type-scatter.md`](skills/diagram-design/references/type-scatter.md) |
-| 319 | ✓ | [`skills/diagram-design/references/type-schedule-network.md`](skills/diagram-design/references/type-schedule-network.md) |
-| 320 | ✓ | [`skills/diagram-design/references/type-sequence.md`](skills/diagram-design/references/type-sequence.md) |
-| 321 | ✓ | [`skills/diagram-design/references/type-service-blueprint.md`](skills/diagram-design/references/type-service-blueprint.md) |
-| 322 | ✓ | [`skills/diagram-design/references/type-state.md`](skills/diagram-design/references/type-state.md) |
-| 323 | ✓ | [`skills/diagram-design/references/type-steps.md`](skills/diagram-design/references/type-steps.md) |
-| 324 | ✓ | [`skills/diagram-design/references/type-story-map.md`](skills/diagram-design/references/type-story-map.md) |
-| 325 | ✓ | [`skills/diagram-design/references/type-swimlane.md`](skills/diagram-design/references/type-swimlane.md) |
-| 326 | ✓ | [`skills/diagram-design/references/type-timeline.md`](skills/diagram-design/references/type-timeline.md) |
-| 327 | ✓ | [`skills/diagram-design/references/type-tree.md`](skills/diagram-design/references/type-tree.md) |
-| 328 | ✓ | [`skills/diagram-design/references/type-treemap.md`](skills/diagram-design/references/type-treemap.md) |
-| 329 | ✓ | [`skills/diagram-design/references/type-uml-class.md`](skills/diagram-design/references/type-uml-class.md) |
-| 330 | ✓ | [`skills/diagram-design/references/type-unit-grid.md`](skills/diagram-design/references/type-unit-grid.md) |
-| 331 | ✓ | [`skills/diagram-design/references/type-venn.md`](skills/diagram-design/references/type-venn.md) |
-| 332 | ✓ | [`skills/diagram-design/references/type-wardley.md`](skills/diagram-design/references/type-wardley.md) |
-| 333 | ✓ | [`skills/diagram-design/references/type-waterfall.md`](skills/diagram-design/references/type-waterfall.md) |
-| 334 | ✓ | [`skills/diagram-design/scripts/drawio_extract.py`](skills/diagram-design/scripts/drawio_extract.py) |
-| 335 | ✓ | [`skills/diagram-design/scripts/excalidraw_extract.py`](skills/diagram-design/scripts/excalidraw_extract.py) |
-| 336 | ✓ | [`skills/diagram-design/scripts/export_pdf.py`](skills/diagram-design/scripts/export_pdf.py) |
-| 337 | ✓ | [`skills/diagram-design/scripts/export_png.py`](skills/diagram-design/scripts/export_png.py) |
-| 338 | ✓ | [`skills/diagram-design/scripts/export_svg.py`](skills/diagram-design/scripts/export_svg.py) |
-| 339 | ✓ | [`skills/diagram-design/scripts/mcp_server.py`](skills/diagram-design/scripts/mcp_server.py) |
-| 340 | ✓ | [`skills/diagram-design/scripts/mermaid_extract.py`](skills/diagram-design/scripts/mermaid_extract.py) |
-| 341 | ✓ | [`skills/diagram-design/scripts/plantuml_extract.py`](skills/diagram-design/scripts/plantuml_extract.py) |
-| 342 | ✓ | [`skills/diagram-design/scripts/report_issue.py`](skills/diagram-design/scripts/report_issue.py) |
-| 343 | ✓ | [`skills/diagram-design/scripts/self_check.py`](skills/diagram-design/scripts/self_check.py) |
-| 344 | ✓ | [`skills/diagram-design/scripts/verify_geometry.py`](skills/diagram-design/scripts/verify_geometry.py) |
-| 345 | ✓ | [`skills/diagram-design/SKILL.md`](skills/diagram-design/SKILL.md) |
-| 346 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 347 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 348 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 349 | → | [`docs/adr/0009-versions-are-bumped-on-main-after-merge.md`](docs/adr/0009-versions-are-bumped-on-main-after-merge.md) |
-| 350 | → | [`docs/cookbook.md`](docs/cookbook.md) |
-| 351 | → | [`docs/pr-previews/waterfall/plausible-wrong.md`](docs/pr-previews/waterfall/plausible-wrong.md) |
-| 352 | → | [`PRIVACY.md`](PRIVACY.md) |
-| 353 | → | [`README.md`](README.md) |
-| 354 | → | [`SECURITY.md`](SECURITY.md) |
+| 272 | ✓ | [`skills/diagram-design/references/presets/blueprint.md`](skills/diagram-design/references/presets/blueprint.md) |
+| 273 | ✓ | [`skills/diagram-design/references/presets/graphite.md`](skills/diagram-design/references/presets/graphite.md) |
+| 274 | ✓ | [`skills/diagram-design/references/presets/mono-print.md`](skills/diagram-design/references/presets/mono-print.md) |
+| 275 | ✓ | [`skills/diagram-design/references/primitive-annotation.md`](skills/diagram-design/references/primitive-annotation.md) |
+| 276 | ✓ | [`skills/diagram-design/references/primitive-icons.md`](skills/diagram-design/references/primitive-icons.md) |
+| 277 | ✓ | [`skills/diagram-design/references/primitive-sketchy.md`](skills/diagram-design/references/primitive-sketchy.md) |
+| 278 | ✓ | [`skills/diagram-design/references/primitive-terminal.md`](skills/diagram-design/references/primitive-terminal.md) |
+| 279 | ✓ | [`skills/diagram-design/references/primitives-core.md`](skills/diagram-design/references/primitives-core.md) |
+| 280 | ✓ | [`skills/diagram-design/references/profiles.md`](skills/diagram-design/references/profiles.md) |
+| 281 | ✓ | [`skills/diagram-design/references/semantic-patterns.md`](skills/diagram-design/references/semantic-patterns.md) |
+| 282 | ✓ | [`skills/diagram-design/references/style-guide.md`](skills/diagram-design/references/style-guide.md) |
+| 283 | ✓ | [`skills/diagram-design/references/type-architecture-delta.md`](skills/diagram-design/references/type-architecture-delta.md) |
+| 284 | ✓ | [`skills/diagram-design/references/type-architecture.md`](skills/diagram-design/references/type-architecture.md) |
+| 285 | ✓ | [`skills/diagram-design/references/type-axonometric-plan.md`](skills/diagram-design/references/type-axonometric-plan.md) |
+| 286 | ✓ | [`skills/diagram-design/references/type-bar.md`](skills/diagram-design/references/type-bar.md) |
+| 287 | ✓ | [`skills/diagram-design/references/type-data-flow.md`](skills/diagram-design/references/type-data-flow.md) |
+| 288 | ✓ | [`skills/diagram-design/references/type-db-schema.md`](skills/diagram-design/references/type-db-schema.md) |
+| 289 | ✓ | [`skills/diagram-design/references/type-dependency.md`](skills/diagram-design/references/type-dependency.md) |
+| 290 | ✓ | [`skills/diagram-design/references/type-deployment.md`](skills/diagram-design/references/type-deployment.md) |
+| 291 | ✓ | [`skills/diagram-design/references/type-dp-integration.md`](skills/diagram-design/references/type-dp-integration.md) |
+| 292 | ✓ | [`skills/diagram-design/references/type-dp-security-matrix.md`](skills/diagram-design/references/type-dp-security-matrix.md) |
+| 293 | ✓ | [`skills/diagram-design/references/type-er.md`](skills/diagram-design/references/type-er.md) |
+| 294 | ✓ | [`skills/diagram-design/references/type-event-modeling.md`](skills/diagram-design/references/type-event-modeling.md) |
+| 295 | ✓ | [`skills/diagram-design/references/type-exploded.md`](skills/diagram-design/references/type-exploded.md) |
+| 296 | ✓ | [`skills/diagram-design/references/type-fishbone.md`](skills/diagram-design/references/type-fishbone.md) |
+| 297 | ✓ | [`skills/diagram-design/references/type-flowchart.md`](skills/diagram-design/references/type-flowchart.md) |
+| 298 | ✓ | [`skills/diagram-design/references/type-gantt.md`](skills/diagram-design/references/type-gantt.md) |
+| 299 | ✓ | [`skills/diagram-design/references/type-git-graph.md`](skills/diagram-design/references/type-git-graph.md) |
+| 300 | ✓ | [`skills/diagram-design/references/type-heatmap.md`](skills/diagram-design/references/type-heatmap.md) |
+| 301 | ✓ | [`skills/diagram-design/references/type-high-level.md`](skills/diagram-design/references/type-high-level.md) |
+| 302 | ✓ | [`skills/diagram-design/references/type-it-state.md`](skills/diagram-design/references/type-it-state.md) |
+| 303 | ✓ | [`skills/diagram-design/references/type-journey.md`](skills/diagram-design/references/type-journey.md) |
+| 304 | ✓ | [`skills/diagram-design/references/type-kanban.md`](skills/diagram-design/references/type-kanban.md) |
+| 305 | ✓ | [`skills/diagram-design/references/type-layers.md`](skills/diagram-design/references/type-layers.md) |
+| 306 | ✓ | [`skills/diagram-design/references/type-line.md`](skills/diagram-design/references/type-line.md) |
+| 307 | ✓ | [`skills/diagram-design/references/type-loop.md`](skills/diagram-design/references/type-loop.md) |
+| 308 | ✓ | [`skills/diagram-design/references/type-medallion.md`](skills/diagram-design/references/type-medallion.md) |
+| 309 | ✓ | [`skills/diagram-design/references/type-nested.md`](skills/diagram-design/references/type-nested.md) |
+| 310 | ✓ | [`skills/diagram-design/references/type-org-chart.md`](skills/diagram-design/references/type-org-chart.md) |
+| 311 | ✓ | [`skills/diagram-design/references/type-packet-structure.md`](skills/diagram-design/references/type-packet-structure.md) |
+| 312 | ✓ | [`skills/diagram-design/references/type-polar.md`](skills/diagram-design/references/type-polar.md) |
+| 313 | ✓ | [`skills/diagram-design/references/type-procedure-chart.md`](skills/diagram-design/references/type-procedure-chart.md) |
+| 314 | ✓ | [`skills/diagram-design/references/type-process.md`](skills/diagram-design/references/type-process.md) |
+| 315 | ✓ | [`skills/diagram-design/references/type-pyramid.md`](skills/diagram-design/references/type-pyramid.md) |
+| 316 | ✓ | [`skills/diagram-design/references/type-quadrant.md`](skills/diagram-design/references/type-quadrant.md) |
+| 317 | ✓ | [`skills/diagram-design/references/type-radar.md`](skills/diagram-design/references/type-radar.md) |
+| 318 | ✓ | [`skills/diagram-design/references/type-requirement-traceability.md`](skills/diagram-design/references/type-requirement-traceability.md) |
+| 319 | ✓ | [`skills/diagram-design/references/type-sankey.md`](skills/diagram-design/references/type-sankey.md) |
+| 320 | ✓ | [`skills/diagram-design/references/type-sbgn.md`](skills/diagram-design/references/type-sbgn.md) |
+| 321 | ✓ | [`skills/diagram-design/references/type-scatter.md`](skills/diagram-design/references/type-scatter.md) |
+| 322 | ✓ | [`skills/diagram-design/references/type-schedule-network.md`](skills/diagram-design/references/type-schedule-network.md) |
+| 323 | ✓ | [`skills/diagram-design/references/type-sequence.md`](skills/diagram-design/references/type-sequence.md) |
+| 324 | ✓ | [`skills/diagram-design/references/type-service-blueprint.md`](skills/diagram-design/references/type-service-blueprint.md) |
+| 325 | ✓ | [`skills/diagram-design/references/type-state.md`](skills/diagram-design/references/type-state.md) |
+| 326 | ✓ | [`skills/diagram-design/references/type-steps.md`](skills/diagram-design/references/type-steps.md) |
+| 327 | ✓ | [`skills/diagram-design/references/type-story-map.md`](skills/diagram-design/references/type-story-map.md) |
+| 328 | ✓ | [`skills/diagram-design/references/type-swimlane.md`](skills/diagram-design/references/type-swimlane.md) |
+| 329 | ✓ | [`skills/diagram-design/references/type-timeline.md`](skills/diagram-design/references/type-timeline.md) |
+| 330 | ✓ | [`skills/diagram-design/references/type-tree.md`](skills/diagram-design/references/type-tree.md) |
+| 331 | ✓ | [`skills/diagram-design/references/type-treemap.md`](skills/diagram-design/references/type-treemap.md) |
+| 332 | ✓ | [`skills/diagram-design/references/type-uml-class.md`](skills/diagram-design/references/type-uml-class.md) |
+| 333 | ✓ | [`skills/diagram-design/references/type-unit-grid.md`](skills/diagram-design/references/type-unit-grid.md) |
+| 334 | ✓ | [`skills/diagram-design/references/type-venn.md`](skills/diagram-design/references/type-venn.md) |
+| 335 | ✓ | [`skills/diagram-design/references/type-wardley.md`](skills/diagram-design/references/type-wardley.md) |
+| 336 | ✓ | [`skills/diagram-design/references/type-waterfall.md`](skills/diagram-design/references/type-waterfall.md) |
+| 337 | ✓ | [`skills/diagram-design/scripts/drawio_extract.py`](skills/diagram-design/scripts/drawio_extract.py) |
+| 338 | ✓ | [`skills/diagram-design/scripts/excalidraw_extract.py`](skills/diagram-design/scripts/excalidraw_extract.py) |
+| 339 | ✓ | [`skills/diagram-design/scripts/export_pdf.py`](skills/diagram-design/scripts/export_pdf.py) |
+| 340 | ✓ | [`skills/diagram-design/scripts/export_png.py`](skills/diagram-design/scripts/export_png.py) |
+| 341 | ✓ | [`skills/diagram-design/scripts/export_svg.py`](skills/diagram-design/scripts/export_svg.py) |
+| 342 | ✓ | [`skills/diagram-design/scripts/mcp_server.py`](skills/diagram-design/scripts/mcp_server.py) |
+| 343 | ✓ | [`skills/diagram-design/scripts/mermaid_extract.py`](skills/diagram-design/scripts/mermaid_extract.py) |
+| 344 | ✓ | [`skills/diagram-design/scripts/plantuml_extract.py`](skills/diagram-design/scripts/plantuml_extract.py) |
+| 345 | ✓ | [`skills/diagram-design/scripts/report_issue.py`](skills/diagram-design/scripts/report_issue.py) |
+| 346 | ✓ | [`skills/diagram-design/scripts/self_check.py`](skills/diagram-design/scripts/self_check.py) |
+| 347 | ✓ | [`skills/diagram-design/scripts/verify_geometry.py`](skills/diagram-design/scripts/verify_geometry.py) |
+| 348 | ✓ | [`skills/diagram-design/SKILL.md`](skills/diagram-design/SKILL.md) |
+| 349 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 350 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 351 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 352 | → | [`docs/adr/0009-versions-are-bumped-on-main-after-merge.md`](docs/adr/0009-versions-are-bumped-on-main-after-merge.md) |
+| 353 | → | [`docs/cookbook.md`](docs/cookbook.md) |
+| 354 | → | [`docs/pr-previews/waterfall/plausible-wrong.md`](docs/pr-previews/waterfall/plausible-wrong.md) |
+| 355 | → | [`PRIVACY.md`](PRIVACY.md) |
+| 356 | → | [`README.md`](README.md) |
+| 357 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

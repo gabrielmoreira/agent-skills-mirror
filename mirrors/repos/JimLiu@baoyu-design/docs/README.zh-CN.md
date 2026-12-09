@@ -56,6 +56,7 @@
 | [接入 Open Artifacts](integrating.zh-CN.md) | 从这里开始：从一个 skill 文件到在你的界面里显示页面的各个层级，附示例代码和上线前检查清单。 |
 | [Agent 工具](integrating/tools.zh-CN.md) | 调用方、用于审批提示的操作类别、哪些数据会离开电脑、会话权限、归属。 |
 | [唤醒](integrating/wake.zh-CN.md) | 评论和页面请求怎么到达正确的会话；所有者与协作者的区别。 |
+| [MCP 事件](integrating/mcp-events.zh-CN.md) | 把反馈以 `artifact.feedback` 事件推给 MCP 客户端（Beta）：轮询、流，站点上还有 webhook。 |
 | [在你的界面里显示页面](integrating/embedding.zh-CN.md) | 框架与顶层视图、允许的源、Shell 的请求、缩略图。 |
 | [远程类型](integrating/remote-types.zh-CN.md) | 页面在另一台电脑上的类型。 |
 | [运行时与更新](integrating/runtime.zh-CN.md) | 随应用附带运行时、哪一份会启动、更新策略。 |

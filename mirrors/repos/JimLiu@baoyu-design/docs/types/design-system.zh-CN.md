@@ -32,6 +32,25 @@
 - **与代码同步**：若系统标记为代码同步模式（`"editing": "code"`），请修改源代码后让 Agent 重新同步。
 - **评论迭代**：在令牌、组件或规范段落上留评论并点击 **Send to agent**。
 
+### 把 claude.ai 上的设计系统搬过来
+
+在 claude.ai 上做的设计系统，用的就是这个类型自己的格式（`project/design-system.json`、`tokens.json`、`README.md`、`components/`、`assets/`），所以 Open Artifacts 能在本机复制一份。先在 claude.ai 上把设计系统分享给任何拿到链接的人，再从它的 Share 菜单复制链接（`https://claude.ai/artifact/<id>`）。然后把链接贴给你的 Agent（“导入这个：https://claude.ai/artifact/…”），或者运行：
+
+```bash
+open-artifacts import https://claude.ai/artifact/<id>                      # 放进你的 Open Artifacts 文件夹
+open-artifacts import https://claude.ai/artifact/<id> --folder ./brand     # 放进你指定的文件夹
+```
+
+不用 Agent 的话，把链接粘贴到首页 **+** 菜单里的**从链接导入…**（`open-artifacts open`；Open Artifacts Desktop 里在标签栏的 **+** 菜单里，或者用**文件 > 从链接导入…**），再点**复制一份**：副本放进你的 Open Artifacts 文件夹并打开。有素材没带过来时，对话框会在打开副本之前先说明是哪个，点**打开**再打开它。别的类型的 claude.ai 作品会在对话框里被拒绝，对话框也会说明 Claude 文档、表格、白板和数据看板该怎么搬过来。
+
+- 副本是这台电脑上的一个新 design-system 作品，按设计系统的标题命名（没有标题时叫 `claude-design-system`）；交给 Agent 做的话，它会为你打开。改它不会改动 claude.ai 上的任何东西。这里的其他作品可以像安装别的设计系统一样安装它。
+- 设计系统必须公开分享，也就是分享给任何拿到链接的人；否则副本会被拒绝（`not_found`）。请它的所有者这样分享一下。
+- 搬过来的：设计系统项目里的全部文件（`design-system.json`、`tokens.json`、README 和各规范章节、`components/`、`assets/` 等），以及这些文件里写到的上传素材（比如 `design-system.json` 以上传形式保存的 Logo 和字体），它们会变成副本自己的上传。claude.ai 上已经没有的素材会被略过，答复里会写明是哪个。
+- 不搬的：评论、作品存的数据（claude.ai 只给登录的人看）、claude.ai 编辑器自己的文件。
+- 能这样复制的有设计系统、[设计画布](design.zh-CN.md#把-claudeai-上的设计搬过来)、[幻灯片](slides.zh-CN.md#把-claudeai-上的幻灯片搬过来)和[网页](page.zh-CN.md#把-claudeai-上的网页搬过来)。Claude 文档、表格、白板和数据看板会被拒绝（`unsupported`）：它们的内容留在 claude.ai 上，链接分享出来的只是 Claude 的编辑器。答复会说明改用什么办法搬过来（见 [Docs](docs.zh-CN.md)、[Sheets](sheets.zh-CN.md)、[Whiteboard](whiteboard.zh-CN.md)、[Data](data.zh-CN.md)）。别的作品也会被拒绝，答复会说明它是什么。
+- `https://claude.ai/code/artifact/<id>` 和设计系统的内容地址（`https://<uuid>.frame.claudeusercontent.com/…`）也可以；`#` 后面和 `?` 后面的部分会被忽略。
+- 不会发出你的任何东西：不用登录，不带 cookie。任何一步失败都不会写下任何东西。claude.ai 要求做只有浏览器才能通过的验证时，这次就复制不了（`download_failed`），过一会儿再试。
+
 ## Agent 怎么用
 
 - **类型 ID**：`design-system`（`type_url: "open-artifacts://type/design-system"`）
@@ -42,6 +61,7 @@
   - `project/components/<Comp>/` — `preview.html`、`README.md`、`<Comp>.d.ts`，以及 `components/bundle.js`、`bundle.css`、`index.d.ts`、`lib/*.js` 和 `components/Cover/preview.html`。
   - `project/assets/<Group>/<file>` 与 `project/fonts/<file>` — 优先保存为真实文件而非上传项，便于其他作品安装时完整复制。
   - **自动生成文件（禁止手写）**：`tokens.css`、`manifest.json`、`api/*`。
+- **来自 claude.ai**：claude.ai 上公开分享的设计系统，用 `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}` 就能变成一个 design-system 作品；有素材没搬过来时，结果的 `notes` 会写明（见[把 claude.ai 上的设计系统搬过来](#把-claudeai-上的设计系统搬过来)）。
 
 ### 常用工作流与命令
 

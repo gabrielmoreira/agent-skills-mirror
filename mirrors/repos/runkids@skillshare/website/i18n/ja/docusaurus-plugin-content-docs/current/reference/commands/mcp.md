@@ -60,6 +60,7 @@ skillshare sync --all
 | `--check` | `serve` で使用。スキップされる Skill とその理由、編集可能な数と Executor インデックスが提供する内容を一覧表示し、提供せずに終了する |
 | `--no-tui` | インタラクティブメニューを無効化。`tui: false`、`--json`、または非ターミナルの入出力でも無効になる |
 | `--revision ID` | add/import/remove または `sync mcp` に一致するプレビューを要求する |
+| `--replace-entry TARGET:SERVER` | `sync mcp` で使用。その Agent の、そのサーバーで競合しているエントリを、バックアップ後に source の定義で置き換える。競合している `mcp.projects` のすべての root が対象。繰り返し指定可。[下記](#take-over-an-entry-an-agent-already-has)を参照 |
 | `--global`, `-g` | global の Skillshare 設定を使う |
 | `--project`, `-p` | project の Skillshare 設定を使う |
 
@@ -67,7 +68,7 @@ skillshare sync --all
 
 `--pi-extension`、`--pi-options-prune`、`--direct-tools` は 0.23.0 で削除され、現在は代わりに何を使うべきかを示すメッセージとともに失敗します。[0.22 からの Pi のアップグレード](#pi-migration)を参照してください。
 
-`sync mcp` は scope フラグ、`--dry-run`、`--json`、`--no-tui`、`--revision` を受け付けます。
+`sync mcp` は scope フラグ、`--dry-run`、`--json`、`--no-tui`、`--revision`、`--replace-entry` を受け付けます。
 `sync --all` には skills、agents、extras、MCP、hooks が含まれます。単なる `sync` は既存のリソースの動作を維持します。MCP の競合は、`--all` が他のリソースを変更する前にチェックされます。リソース種別とネイティブファイルは、単一のトランザクションではなく別々の操作です。
 
 ## インタラクティブ管理
@@ -104,7 +105,7 @@ Add、edit、remove、import では、**Save and sync** または **Save only** 
 
 クライアント ID は `claude`、`codex`、`cursor`、`vscode`、`opencode`、`kilocode`、
 `grok`、`antigravity`、`amp`、`claude-desktop`、`cline`、`copilot`、`factory`、`gemini`、
-`goose`、`hermes`、`junie`、`kiro`、`lmstudio`、`openclaw`、`warp`、`windsurf`、`pi`、`omp` です。
+`goose`、`hermes`、`junie`、`kiro`、`lmstudio`、`muse`、`openclaw`、`warp`、`windsurf`、`pi`、`omp` です。
 `--target` と `--from` は、他のコマンドが Antigravity CLI に使う名前 `agy` と `antigravity-cli` も
 `antigravity` として受け付けます。source には `antigravity` が保存されます。
 `grok` は公式の xAI Grok CLI を意味します。サーバー名には文字、
@@ -208,6 +209,7 @@ Grok の場合、名前は文字またはアンダースコアで始まり、文
 | [Junie](https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html) | `~/.junie/mcp/mcp.json` | `.junie/mcp/mcp.json` | `mcpServers` |
 | [Kiro](https://kiro.dev/docs/mcp/configuration/) | `~/.kiro/settings/mcp.json` | `.kiro/settings/mcp.json` | `mcpServers` |
 | [LM Studio](https://lmstudio.ai/docs/app/mcp) | `~/.lmstudio/mcp.json` | Global のみ | `mcpServers` |
+| [Muse Code](https://dev.meta.ai/docs/muse-code/extending) | `~/.config/muse/settings.json` | Global のみ | `mcp_servers` |
 | [OpenClaw](https://docs.openclaw.ai/tools/mcp) | `~/.openclaw/openclaw.json` | Global のみ | `mcp.servers` |
 | [Warp](https://docs.warp.dev/agents/capabilities/mcp/) | `~/.warp/.mcp.json` | `.warp/.mcp.json` | `mcpServers` |
 | [Windsurf (Cascade)](https://docs.devin.ai/desktop/cascade/mcp) | `~/.codeium/windsurf/mcp_config.json` | Global のみ | `mcpServers` |
@@ -252,9 +254,14 @@ JSON エントリは、そのファイル自体のインデントに合わせて
 - Kiro は、その「Mcp Approved Env Vars」設定に一覧されている名前についてのみ `${VARIABLE}` を展開し、localhost に限り `http://` URL を受け付けます。
 - VS Code は、デフォルト以外の各プロファイルについて `User/profiles/` 以下に別々の `mcp.json` を保持します。Skillshare はデフォルトプロファイルのファイルを管理します。
 
-環境変数参照は、Amp、Copilot CLI、Factory、Gemini CLI、Hermes Agent、Kiro、OpenClaw（大文字の名前のみ）については `${VARIABLE}` として、Cline と Windsurf については `${env:VARIABLE}` としてエクスポートされます。
+環境変数参照は、Amp、Copilot CLI、Factory、Gemini CLI、Hermes Agent、Kiro、Muse Code、OpenClaw（大文字の名前のみ）については `${VARIABLE}` として、Cline と Windsurf については `${env:VARIABLE}` としてエクスポートされます。
 Claude Desktop、Goose、Junie、LM Studio、Warp は、そのネイティブな変数展開が検証されていないため、現時点では `fromEnv` と
 `bearerToken` のエクスポートを拒否します。カスタム認証情報を使わない接続を利用するか、対応している受け取り側クライアントで認証してください。Skillshare は参照を平文に解決することは決してありません。
+
+Muse Code は、サーバーを他の設定と同じ `settings.json` に保持し、`$XDG_CONFIG_HOME` が設定されている場合は
+`$XDG_CONFIG_HOME/muse` の下に置きます。Skillshare は `transport: stdio` または `streamable_http` を書き込み、
+ファイルに `schema_version: 1` がなければ追加し、その他の設定には手を加えません。デフォルトの `mode: required` の
+サーバーが起動に失敗すると、Muse は実行を停止します。サーバーなしで続行させるには `options: {muse: {mode: optional}}` を設定してください。
 
 Antigravity は現在の[公式 MCP 設定](https://antigravity.google/docs/mcp)を使用し、
 リモート接続には `serverUrl` を含みます。Skillshare はポータブルな `url` を自動的に
@@ -810,7 +817,7 @@ Agent ファイルは変更されません。以降、それらのエントリ�
 ついて同じ表示が出ます。そのインポートは project のファイルを読み、サーバーをその project に保存します。
 Goose の組み込み拡張機能のように接続先を持たないエントリは数に含まれません。
 
-### Agent がすでに持っているエントリを引き継ぐ
+### Agent がすでに持っているエントリを引き継ぐ {#take-over-an-entry-an-agent-already-has}
 
 Agent ファイルがすでに使っている名前でサーバーを追加しても、sync はそのエントリを上書きしません。
 プランは競合 `existing entry is not managed` を報告し、そのエントリについて次のどちらかを選ぶまで
@@ -822,6 +829,10 @@ Agent ファイルがすでに使っている名前でサーバーを追加し�
   その project にインポートします。
 - source の定義で置き換える: ダッシュボードの **Replace with source**、またはインポート時の `--replace`。
   ダッシュボードのボタンは、そのサーバーで競合しているすべての Agent のエントリをまとめて置き換えます。
+  ターミナルからは、置き換える Agent とサーバーを指定します:
+  `skillshare sync mcp --replace-entry cursor:docs`。1 つのフラグで、そのサーバーの Agent の global ファイルと、
+  競合しているすべての `mcp.projects` フォルダーのエントリが対象になります。さらに置き換えるにはフラグを繰り返します。
+  それ以外の競合は引き続き sync をブロックし、`--dry-run` で結果をプレビューできます。
 
 Agent ごとにサーバーのバージョンが異なる場合は、まず使いたいものをインポートします。インポートは他の
 Agent がまだ競合していてもその Agent のエントリを採用します。残りはその後で置き換えます。

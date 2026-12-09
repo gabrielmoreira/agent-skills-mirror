@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 95 file(s) materialized.
+Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 97 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ggml-org/llama.cpp` — 26 default patterns, 23 followed patterns, 95
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 23 |
-| Files         | 95 |
+| Files         | 97 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -146,36 +146,38 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 63 | ✓ | [`ui/apps/chat/README.md`](ui/apps/chat/README.md) |
 | 64 | ✓ | [`ui/apps/chat/src/lib/components/app/content/MarkdownEditor/AGENTS.md`](ui/apps/chat/src/lib/components/app/content/MarkdownEditor/AGENTS.md) |
 | 65 | ✓ | [`ui/apps/chat/src/lib/components/app/SKILL.md`](ui/apps/chat/src/lib/components/app/SKILL.md) |
-| 66 | ✓ | [`ui/lib/demo/README.md`](ui/lib/demo/README.md) |
-| 67 | ✓ | [`ui/lib/harness/README.md`](ui/lib/harness/README.md) |
-| 68 | ✓ | [`ui/lib/huggingface/README.md`](ui/lib/huggingface/README.md) |
-| 69 | ✓ | [`ui/lib/ui/README.md`](ui/lib/ui/README.md) |
-| 70 | ✓ | [`ui/lib/voice/AGENTS.md`](ui/lib/voice/AGENTS.md) |
-| 71 | ✓ | [`ui/lib/voice/README.md`](ui/lib/voice/README.md) |
-| 72 | ✓ | [`ui/README.md`](ui/README.md) |
-| 73 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 74 | → | [`ci/README.md`](ci/README.md) |
-| 75 | → | [`common/jinja/README.md`](common/jinja/README.md) |
-| 76 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 77 | → | [`docs/android.md`](docs/android.md) |
-| 78 | → | [`docs/autoparser.md`](docs/autoparser.md) |
-| 79 | → | [`docs/build.md`](docs/build.md) |
-| 80 | → | [`docs/completions.md`](docs/completions.md) |
-| 81 | → | [`docs/development/HOWTO-add-model.md`](docs/development/HOWTO-add-model.md) |
-| 82 | → | [`docs/development/parsing.md`](docs/development/parsing.md) |
-| 83 | → | [`docs/development/token_generation_performance_tips.md`](docs/development/token_generation_performance_tips.md) |
-| 84 | → | [`docs/docker.md`](docs/docker.md) |
-| 85 | → | [`docs/models.md`](docs/models.md) |
-| 86 | → | [`docs/multi-gpu.md`](docs/multi-gpu.md) |
-| 87 | → | [`docs/multimodal/tts.md`](docs/multimodal/tts.md) |
-| 88 | → | [`docs/release.md`](docs/release.md) |
-| 89 | → | [`docs/xcframework.md`](docs/xcframework.md) |
-| 90 | → | [`grammars/README.md`](grammars/README.md) |
-| 91 | → | [`README.md`](README.md) |
-| 92 | → | [`tools/cli/README.md`](tools/cli/README.md) |
-| 93 | → | [`tools/completion/README.md`](tools/completion/README.md) |
-| 94 | → | [`tools/server/README-dev.md`](tools/server/README-dev.md) |
-| 95 | → | [`tools/server/README.md`](tools/server/README.md) |
+| 66 | ✓ | [`ui/apps/chat/src/lib/extensions/AGENTS.md`](ui/apps/chat/src/lib/extensions/AGENTS.md) |
+| 67 | ✓ | [`ui/lib/demo/README.md`](ui/lib/demo/README.md) |
+| 68 | ✓ | [`ui/lib/harness/README.md`](ui/lib/harness/README.md) |
+| 69 | ✓ | [`ui/lib/huggingface/README.md`](ui/lib/huggingface/README.md) |
+| 70 | ✓ | [`ui/lib/mcp/README.md`](ui/lib/mcp/README.md) |
+| 71 | ✓ | [`ui/lib/ui/README.md`](ui/lib/ui/README.md) |
+| 72 | ✓ | [`ui/lib/voice/AGENTS.md`](ui/lib/voice/AGENTS.md) |
+| 73 | ✓ | [`ui/lib/voice/README.md`](ui/lib/voice/README.md) |
+| 74 | ✓ | [`ui/README.md`](ui/README.md) |
+| 75 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 76 | → | [`ci/README.md`](ci/README.md) |
+| 77 | → | [`common/jinja/README.md`](common/jinja/README.md) |
+| 78 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 79 | → | [`docs/android.md`](docs/android.md) |
+| 80 | → | [`docs/autoparser.md`](docs/autoparser.md) |
+| 81 | → | [`docs/build.md`](docs/build.md) |
+| 82 | → | [`docs/completions.md`](docs/completions.md) |
+| 83 | → | [`docs/development/HOWTO-add-model.md`](docs/development/HOWTO-add-model.md) |
+| 84 | → | [`docs/development/parsing.md`](docs/development/parsing.md) |
+| 85 | → | [`docs/development/token_generation_performance_tips.md`](docs/development/token_generation_performance_tips.md) |
+| 86 | → | [`docs/docker.md`](docs/docker.md) |
+| 87 | → | [`docs/models.md`](docs/models.md) |
+| 88 | → | [`docs/multi-gpu.md`](docs/multi-gpu.md) |
+| 89 | → | [`docs/multimodal/tts.md`](docs/multimodal/tts.md) |
+| 90 | → | [`docs/release.md`](docs/release.md) |
+| 91 | → | [`docs/xcframework.md`](docs/xcframework.md) |
+| 92 | → | [`grammars/README.md`](grammars/README.md) |
+| 93 | → | [`README.md`](README.md) |
+| 94 | → | [`tools/cli/README.md`](tools/cli/README.md) |
+| 95 | → | [`tools/completion/README.md`](tools/completion/README.md) |
+| 96 | → | [`tools/server/README-dev.md`](tools/server/README-dev.md) |
+| 97 | → | [`tools/server/README.md`](tools/server/README.md) |
 
 ---
 

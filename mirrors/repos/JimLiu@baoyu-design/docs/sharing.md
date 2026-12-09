@@ -22,10 +22,10 @@ same daemon routes, so what you set in one shows in the other.
 ## From the Share panel
 
 On your own computer's daemon, the panel has one card per site, in the order of the [site list](#sites): this network,
-the official site, then the sites you added. A card that has the artifact shared is open; with nothing shared, only this
-network and the default site are open, and the others are one row each, with the site's state and **Share**. You open
-and close cards yourself; the panel keeps that while it is open. Each time it opens it reads every site again (its name,
-what it offers your account).
+the official site, then the sites you added. Every card starts closed, as one row: the site, where it stands (for
+example **3 links on**, **Not shared**, **Shared · live**) and, on one not shared yet, **Share**. Click a row to open its
+card; the panel keeps what you opened while it is open and forgets it when it closes. Each time it opens it reads every
+site again (its name, what it offers your account).
 
 1. **Sign in.** A card whose site needs this computer signed in shows **Sign in**: a code, and the site's approval page in
    your browser. Approve this computer there and the card goes on by itself. On a site with both ways, live is a second
@@ -33,8 +33,11 @@ what it offers your account).
 2. **Choose the way.** A site with both ways shows **The version I update** (you send a version, people see that
    version) and **Live** (people comment and edit together; the site's copy is the original). A way your plan does not
    have is greyed, with why and **Upgrade**; one the site has not opened yet says **Coming soon**. A card not shared
-   yet has one sentence, **Share…**, and one line for what it cannot have (for example **Edit: paid feature · Upgrade**).
-3. **Share.** The confirmation says what goes (for a snapshot: how many files, how much, what is left out, whether
+   yet has one line for what it cannot have (for example **Edit: paid feature · Upgrade**). Picking the other way
+   changes the confirmation below to that way's.
+3. **Share.** On a card not shared yet where this computer is signed in, opening the card (or **Share** on its row) goes
+   straight to the confirmation, and so does finishing the sign-in: there is no second **Share** to press first.
+   **Cancel** takes it away and leaves one sentence and **Share…** to bring it back. The confirmation says what goes (for a snapshot: how many files, how much, what is left out, whether
    viewers may copy it; for live: that the site keeps the original, and when only people signed in can open its links),
    with the site's terms and privacy policy. When the site cannot take it (too large, a type it does not show yet, out of
    quota) it says why and offers no Share button.
@@ -328,8 +331,8 @@ The first time, the command says what will be sent and what is left out, then as
 - **Left out:** the version history, the comments, the agent's channel (`_agent/`), every dot file (`.artifact.json`,
   `.gitignore`, …), and names the web cannot serve (a reserved folder such as `_share/`, two files that would have one
   address). The command counts and names them.
-- The size, against the service's limits; a type the service does not take, or a runtime newer than its viewers, is
-  refused before anything is sent.
+- The size, against the service's limits; a type the service does not take is refused before anything is sent. A
+  release newer than every viewer the service has is shown with its newest viewer, so a new release shares at once.
 
 `--yes` answers for you (the only way to share where there is no terminal to ask at). The upload shows its progress,
 and the command ends with the link.
@@ -371,7 +374,9 @@ again. The service keeps the shared files for a while (90 days on the official s
   revision is not the one this computer last sent (another computer updated it), the artifact shows as changed since.
 - **Restored after its files were gone:** the link stays off until you share the artifact again
   (`open-artifacts share <id>`, or Share in the panel). That sends its files to the same share, and the same link works
-  again. `share <id> --status` says when this is the case.
+  again. `share <id> --status` says when this is the case, also when this computer never saw the share taken down (it
+  was taken down and restored while nothing here asked): it then shows the artifact as no longer shared, taken down,
+  and restored.
 
 If the service has not restored it, sharing it again makes a new link. A share stopped elsewhere (at the service's site
 or from another computer) always gets a new link.
@@ -386,7 +391,9 @@ own would end at the service if the folder were sent without it.
 
 An artifact that is in a library folder shared to a site is shared there with the folder. Its Share panel and
 `share <id> --status --site <site>` name the folders. Uploaded with its folder, it has **no page of its own**: its
-address is the one inside the first shared folder, and its own link answers 404.
+address is the one inside the first shared folder, and its own link answers 404. The library (deleting it warns that
+this address keeps working) and an agent's `delete` answer give that address too; `share list` prints
+`(in shared folders only)` in place of a link.
 
 On that site's card in the Share panel:
 
@@ -420,8 +427,8 @@ copy also offers the files as a `.zip` to download, for someone without Open Art
 Without an agent, make the copy on the home page (`open-artifacts open`, the library page Open Artifacts Desktop shows
 as its home tab too). **Import from link…** (in the **+** menu at the top of the library; in Desktop in the **+** menu
 of the tab bar, and **File > Import from Link…**) asks for the link, either the copy link or the share page's own address, and **Make a copy** makes the
-copy in your Open Artifacts folder and opens it. It takes the link of a design canvas shared on claude.ai too
-([Bring a design over from claude.ai](types/design.md#bring-a-design-over-from-claudeai)). A link pasted on the page
+copy in your Open Artifacts folder and opens it. It takes the link of a design canvas, a slide deck, a design system or a page shared on claude.ai too
+([design](types/design.md#bring-a-design-over-from-claudeai), [slides](types/slides.md#bring-a-deck-over-from-claudeai), [design system](types/design-system.md#bring-a-design-system-over-from-claudeai), [page](types/page.md#bring-a-page-over-from-claudeai)). A link pasted on the page
 outside any field, or dragged onto it, opens the same dialog with the link in it; nothing is copied until you choose
 Make a copy. A copy that cannot be made says why in the dialog, or in a notice when the dialog was closed meanwhile.
 When a copy leaves something out (an upload claude.ai no longer has), the dialog says what before the copy opens, and
@@ -445,9 +452,12 @@ open-artifacts import https://openartifacts.net/a/<id> --folder ./deck    # the 
 - Making a copy needs no account and no sign-in. Only the requests themselves go to the service: no token, no cookie.
   Any `https` share service works; plain `http` only on this computer (`localhost`, `127.0.0.1`).
 
-`open-artifacts import` and the home page's Import from link also take the link of a design canvas shared on
-claude.ai, which does not go through a share service: see
-[Bring a design over from claude.ai](types/design.md#bring-a-design-over-from-claudeai).
+`open-artifacts import` and the home page's Import from link also take the link of a design canvas, a slide deck, a
+design system or a page shared on claude.ai, which does not go through a share service: see
+[Bring a design over from claude.ai](types/design.md#bring-a-design-over-from-claudeai),
+[Bring a deck over from claude.ai](types/slides.md#bring-a-deck-over-from-claudeai),
+[Bring a design system over from claude.ai](types/design-system.md#bring-a-design-system-over-from-claudeai) and
+[Bring a page over from claude.ai](types/page.md#bring-a-page-over-from-claudeai).
 
 ## Settings
 

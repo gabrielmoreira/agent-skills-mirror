@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/clawhub` — 26 default patterns, 0 followed patterns, 350 file(s) materialized.
+Mirror of `openclaw/clawhub` — 26 default patterns, 0 followed patterns, 359 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/clawhub` — 26 default patterns, 0 followed patterns, 350 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 350 |
+| Files         | 359 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -321,94 +321,103 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 260 | ✓ | [`.agents/skills/openclaw-design/SKILL.md`](.agents/skills/openclaw-design/SKILL.md) |
 | 261 | ✓ | [`.agents/skills/openclaw-marketing-pages/references/page-patterns.md`](.agents/skills/openclaw-marketing-pages/references/page-patterns.md) |
 | 262 | ✓ | [`.agents/skills/openclaw-marketing-pages/SKILL.md`](.agents/skills/openclaw-marketing-pages/SKILL.md) |
-| 263 | ✓ | [`.agents/skills/proof-video/SKILL.md`](.agents/skills/proof-video/SKILL.md) |
-| 264 | ✓ | [`.agents/skills/query-metrics/README.md`](.agents/skills/query-metrics/README.md) |
-| 265 | ✓ | [`.agents/skills/query-metrics/scripts/axiom-api`](.agents/skills/query-metrics/scripts/axiom-api) |
-| 266 | ✓ | [`.agents/skills/query-metrics/scripts/datasets`](.agents/skills/query-metrics/scripts/datasets) |
-| 267 | ✓ | [`.agents/skills/query-metrics/scripts/metrics-info`](.agents/skills/query-metrics/scripts/metrics-info) |
-| 268 | ✓ | [`.agents/skills/query-metrics/scripts/metrics-query`](.agents/skills/query-metrics/scripts/metrics-query) |
-| 269 | ✓ | [`.agents/skills/query-metrics/scripts/metrics-spec`](.agents/skills/query-metrics/scripts/metrics-spec) |
-| 270 | ✓ | [`.agents/skills/query-metrics/scripts/resolve-url`](.agents/skills/query-metrics/scripts/resolve-url) |
-| 271 | ✓ | [`.agents/skills/query-metrics/scripts/setup`](.agents/skills/query-metrics/scripts/setup) |
-| 272 | ✓ | [`.agents/skills/query-metrics/SKILL.md`](.agents/skills/query-metrics/SKILL.md) |
-| 273 | ✓ | [`.agents/skills/sentry-fix-issues/SKILL.md`](.agents/skills/sentry-fix-issues/SKILL.md) |
-| 274 | ✓ | [`.agents/skills/spl-to-apl/.meta/2026-01-28-schema-read-findings.md`](.agents/skills/spl-to-apl/.meta/2026-01-28-schema-read-findings.md) |
-| 275 | ✓ | [`.agents/skills/spl-to-apl/.meta/cases.ts`](.agents/skills/spl-to-apl/.meta/cases.ts) |
-| 276 | ✓ | [`.agents/skills/spl-to-apl/.meta/DESIGN-NOTES.md`](.agents/skills/spl-to-apl/.meta/DESIGN-NOTES.md) |
-| 277 | ✓ | [`.agents/skills/spl-to-apl/.meta/spl-to-apl.eval.ts`](.agents/skills/spl-to-apl/.meta/spl-to-apl.eval.ts) |
-| 278 | ✓ | [`.agents/skills/spl-to-apl/README.md`](.agents/skills/spl-to-apl/README.md) |
-| 279 | ✓ | [`.agents/skills/spl-to-apl/reference/command-mapping.md`](.agents/skills/spl-to-apl/reference/command-mapping.md) |
-| 280 | ✓ | [`.agents/skills/spl-to-apl/reference/dataset-schemas.md`](.agents/skills/spl-to-apl/reference/dataset-schemas.md) |
-| 281 | ✓ | [`.agents/skills/spl-to-apl/reference/examples.md`](.agents/skills/spl-to-apl/reference/examples.md) |
-| 282 | ✓ | [`.agents/skills/spl-to-apl/reference/function-mapping.md`](.agents/skills/spl-to-apl/reference/function-mapping.md) |
-| 283 | ✓ | [`.agents/skills/spl-to-apl/SKILL.md`](.agents/skills/spl-to-apl/SKILL.md) |
-| 284 | ✓ | [`.agents/skills/spl-to-apl/tests/test-queries.md`](.agents/skills/spl-to-apl/tests/test-queries.md) |
-| 285 | ✓ | [`.agents/skills/technical-documentation/agents/docs-framework-agent.md`](.agents/skills/technical-documentation/agents/docs-framework-agent.md) |
-| 286 | ✓ | [`.agents/skills/technical-documentation/agents/governance-agent.md`](.agents/skills/technical-documentation/agents/governance-agent.md) |
-| 287 | ✓ | [`.agents/skills/technical-documentation/agents/inventory-agent.md`](.agents/skills/technical-documentation/agents/inventory-agent.md) |
-| 288 | ✓ | [`.agents/skills/technical-documentation/agents/openai.yaml`](.agents/skills/technical-documentation/agents/openai.yaml) |
-| 289 | ✓ | [`.agents/skills/technical-documentation/agents/synthesis-agent.md`](.agents/skills/technical-documentation/agents/synthesis-agent.md) |
-| 290 | ✓ | [`.agents/skills/technical-documentation/assets/icon.jpg`](.agents/skills/technical-documentation/assets/icon.jpg) |
-| 291 | ✓ | [`.agents/skills/technical-documentation/references/agent-and-contributing.md`](.agents/skills/technical-documentation/references/agent-and-contributing.md) |
-| 292 | ✓ | [`.agents/skills/technical-documentation/references/build.md`](.agents/skills/technical-documentation/references/build.md) |
-| 293 | ✓ | [`.agents/skills/technical-documentation/references/openclaw.md`](.agents/skills/technical-documentation/references/openclaw.md) |
-| 294 | ✓ | [`.agents/skills/technical-documentation/references/principles.md`](.agents/skills/technical-documentation/references/principles.md) |
-| 295 | ✓ | [`.agents/skills/technical-documentation/references/review.md`](.agents/skills/technical-documentation/references/review.md) |
-| 296 | ✓ | [`.agents/skills/technical-documentation/references/tooling.md`](.agents/skills/technical-documentation/references/tooling.md) |
-| 297 | ✓ | [`.agents/skills/technical-documentation/SKILL.md`](.agents/skills/technical-documentation/SKILL.md) |
-| 298 | ✓ | [`.agents/skills/vercel-cli/command/vercel.md`](.agents/skills/vercel-cli/command/vercel.md) |
-| 299 | ✓ | [`.agents/skills/vercel-cli/references/advanced.md`](.agents/skills/vercel-cli/references/advanced.md) |
-| 300 | ✓ | [`.agents/skills/vercel-cli/references/agent-and-ai.md`](.agents/skills/vercel-cli/references/agent-and-ai.md) |
-| 301 | ✓ | [`.agents/skills/vercel-cli/references/bun.md`](.agents/skills/vercel-cli/references/bun.md) |
-| 302 | ✓ | [`.agents/skills/vercel-cli/references/ci-automation.md`](.agents/skills/vercel-cli/references/ci-automation.md) |
-| 303 | ✓ | [`.agents/skills/vercel-cli/references/comments.md`](.agents/skills/vercel-cli/references/comments.md) |
-| 304 | ✓ | [`.agents/skills/vercel-cli/references/connectors.md`](.agents/skills/vercel-cli/references/connectors.md) |
-| 305 | ✓ | [`.agents/skills/vercel-cli/references/container-registry.md`](.agents/skills/vercel-cli/references/container-registry.md) |
-| 306 | ✓ | [`.agents/skills/vercel-cli/references/deployment.md`](.agents/skills/vercel-cli/references/deployment.md) |
-| 307 | ✓ | [`.agents/skills/vercel-cli/references/domains-and-dns.md`](.agents/skills/vercel-cli/references/domains-and-dns.md) |
-| 308 | ✓ | [`.agents/skills/vercel-cli/references/environment-variables.md`](.agents/skills/vercel-cli/references/environment-variables.md) |
-| 309 | ✓ | [`.agents/skills/vercel-cli/references/firewall.md`](.agents/skills/vercel-cli/references/firewall.md) |
-| 310 | ✓ | [`.agents/skills/vercel-cli/references/flags.md`](.agents/skills/vercel-cli/references/flags.md) |
-| 311 | ✓ | [`.agents/skills/vercel-cli/references/getting-started.md`](.agents/skills/vercel-cli/references/getting-started.md) |
-| 312 | ✓ | [`.agents/skills/vercel-cli/references/global-options.md`](.agents/skills/vercel-cli/references/global-options.md) |
-| 313 | ✓ | [`.agents/skills/vercel-cli/references/integrations.md`](.agents/skills/vercel-cli/references/integrations.md) |
-| 314 | ✓ | [`.agents/skills/vercel-cli/references/local-development.md`](.agents/skills/vercel-cli/references/local-development.md) |
-| 315 | ✓ | [`.agents/skills/vercel-cli/references/microfrontends.md`](.agents/skills/vercel-cli/references/microfrontends.md) |
-| 316 | ✓ | [`.agents/skills/vercel-cli/references/monitoring-and-debugging.md`](.agents/skills/vercel-cli/references/monitoring-and-debugging.md) |
-| 317 | ✓ | [`.agents/skills/vercel-cli/references/monorepos.md`](.agents/skills/vercel-cli/references/monorepos.md) |
-| 318 | ✓ | [`.agents/skills/vercel-cli/references/node-backends.md`](.agents/skills/vercel-cli/references/node-backends.md) |
-| 319 | ✓ | [`.agents/skills/vercel-cli/references/platform-ops.md`](.agents/skills/vercel-cli/references/platform-ops.md) |
-| 320 | ✓ | [`.agents/skills/vercel-cli/references/project-infra.md`](.agents/skills/vercel-cli/references/project-infra.md) |
-| 321 | ✓ | [`.agents/skills/vercel-cli/references/projects-and-teams.md`](.agents/skills/vercel-cli/references/projects-and-teams.md) |
-| 322 | ✓ | [`.agents/skills/vercel-cli/references/routing.md`](.agents/skills/vercel-cli/references/routing.md) |
-| 323 | ✓ | [`.agents/skills/vercel-cli/references/sandbox.md`](.agents/skills/vercel-cli/references/sandbox.md) |
-| 324 | ✓ | [`.agents/skills/vercel-cli/references/storage.md`](.agents/skills/vercel-cli/references/storage.md) |
-| 325 | ✓ | [`.agents/skills/vercel-cli/SKILL.md`](.agents/skills/vercel-cli/SKILL.md) |
-| 326 | ✓ | [`.agents/skills/writing-evals/.meta/.gitkeep`](.agents/skills/writing-evals/.meta/.gitkeep) |
-| 327 | ✓ | [`.agents/skills/writing-evals/README.md`](.agents/skills/writing-evals/README.md) |
-| 328 | ✓ | [`.agents/skills/writing-evals/reference/api-reference.md`](.agents/skills/writing-evals/reference/api-reference.md) |
-| 329 | ✓ | [`.agents/skills/writing-evals/reference/flag-schema-guide.md`](.agents/skills/writing-evals/reference/flag-schema-guide.md) |
-| 330 | ✓ | [`.agents/skills/writing-evals/reference/scorer-patterns.md`](.agents/skills/writing-evals/reference/scorer-patterns.md) |
-| 331 | ✓ | [`.agents/skills/writing-evals/reference/templates/app-scope.ts`](.agents/skills/writing-evals/reference/templates/app-scope.ts) |
-| 332 | ✓ | [`.agents/skills/writing-evals/reference/templates/axiom.config.ts`](.agents/skills/writing-evals/reference/templates/axiom.config.ts) |
-| 333 | ✓ | [`.agents/skills/writing-evals/reference/templates/classification.eval.ts`](.agents/skills/writing-evals/reference/templates/classification.eval.ts) |
-| 334 | ✓ | [`.agents/skills/writing-evals/reference/templates/instrumentation.ts`](.agents/skills/writing-evals/reference/templates/instrumentation.ts) |
-| 335 | ✓ | [`.agents/skills/writing-evals/reference/templates/minimal.eval.ts`](.agents/skills/writing-evals/reference/templates/minimal.eval.ts) |
-| 336 | ✓ | [`.agents/skills/writing-evals/reference/templates/retrieval.eval.ts`](.agents/skills/writing-evals/reference/templates/retrieval.eval.ts) |
-| 337 | ✓ | [`.agents/skills/writing-evals/reference/templates/structured-output.eval.ts`](.agents/skills/writing-evals/reference/templates/structured-output.eval.ts) |
-| 338 | ✓ | [`.agents/skills/writing-evals/reference/templates/tool-use.eval.ts`](.agents/skills/writing-evals/reference/templates/tool-use.eval.ts) |
-| 339 | ✓ | [`.agents/skills/writing-evals/scripts/eval-add-cases`](.agents/skills/writing-evals/scripts/eval-add-cases) |
-| 340 | ✓ | [`.agents/skills/writing-evals/scripts/eval-init`](.agents/skills/writing-evals/scripts/eval-init) |
-| 341 | ✓ | [`.agents/skills/writing-evals/scripts/eval-list`](.agents/skills/writing-evals/scripts/eval-list) |
-| 342 | ✓ | [`.agents/skills/writing-evals/scripts/eval-results`](.agents/skills/writing-evals/scripts/eval-results) |
-| 343 | ✓ | [`.agents/skills/writing-evals/scripts/eval-run`](.agents/skills/writing-evals/scripts/eval-run) |
-| 344 | ✓ | [`.agents/skills/writing-evals/scripts/eval-scaffold`](.agents/skills/writing-evals/scripts/eval-scaffold) |
-| 345 | ✓ | [`.agents/skills/writing-evals/scripts/eval-validate`](.agents/skills/writing-evals/scripts/eval-validate) |
-| 346 | ✓ | [`.agents/skills/writing-evals/scripts/setup`](.agents/skills/writing-evals/scripts/setup) |
-| 347 | ✓ | [`.agents/skills/writing-evals/SKILL.md`](.agents/skills/writing-evals/SKILL.md) |
-| 348 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 349 | ✓ | [`fixtures/templates/hosted-e2e/package/skills/research/SKILL.md`](fixtures/templates/hosted-e2e/package/skills/research/SKILL.md) |
-| 350 | ✓ | [`scripts/security/fixtures/template-qualification/skills/notes/SKILL.md`](scripts/security/fixtures/template-qualification/skills/notes/SKILL.md) |
+| 263 | ✓ | [`.agents/skills/plugin-upstreaming/references/discovery.md`](.agents/skills/plugin-upstreaming/references/discovery.md) |
+| 264 | ✓ | [`.agents/skills/plugin-upstreaming/references/local-validation.md`](.agents/skills/plugin-upstreaming/references/local-validation.md) |
+| 265 | ✓ | [`.agents/skills/plugin-upstreaming/references/report.md`](.agents/skills/plugin-upstreaming/references/report.md) |
+| 266 | ✓ | [`.agents/skills/plugin-upstreaming/references/tool-loading.md`](.agents/skills/plugin-upstreaming/references/tool-loading.md) |
+| 267 | ✓ | [`.agents/skills/plugin-upstreaming/scripts/census.py`](.agents/skills/plugin-upstreaming/scripts/census.py) |
+| 268 | ✓ | [`.agents/skills/plugin-upstreaming/scripts/manifest_loading.py`](.agents/skills/plugin-upstreaming/scripts/manifest_loading.py) |
+| 269 | ✓ | [`.agents/skills/plugin-upstreaming/scripts/test_census.py`](.agents/skills/plugin-upstreaming/scripts/test_census.py) |
+| 270 | ✓ | [`.agents/skills/plugin-upstreaming/scripts/test_manifest_loading.py`](.agents/skills/plugin-upstreaming/scripts/test_manifest_loading.py) |
+| 271 | ✓ | [`.agents/skills/plugin-upstreaming/SKILL.md`](.agents/skills/plugin-upstreaming/SKILL.md) |
+| 272 | ✓ | [`.agents/skills/proof-video/SKILL.md`](.agents/skills/proof-video/SKILL.md) |
+| 273 | ✓ | [`.agents/skills/query-metrics/README.md`](.agents/skills/query-metrics/README.md) |
+| 274 | ✓ | [`.agents/skills/query-metrics/scripts/axiom-api`](.agents/skills/query-metrics/scripts/axiom-api) |
+| 275 | ✓ | [`.agents/skills/query-metrics/scripts/datasets`](.agents/skills/query-metrics/scripts/datasets) |
+| 276 | ✓ | [`.agents/skills/query-metrics/scripts/metrics-info`](.agents/skills/query-metrics/scripts/metrics-info) |
+| 277 | ✓ | [`.agents/skills/query-metrics/scripts/metrics-query`](.agents/skills/query-metrics/scripts/metrics-query) |
+| 278 | ✓ | [`.agents/skills/query-metrics/scripts/metrics-spec`](.agents/skills/query-metrics/scripts/metrics-spec) |
+| 279 | ✓ | [`.agents/skills/query-metrics/scripts/resolve-url`](.agents/skills/query-metrics/scripts/resolve-url) |
+| 280 | ✓ | [`.agents/skills/query-metrics/scripts/setup`](.agents/skills/query-metrics/scripts/setup) |
+| 281 | ✓ | [`.agents/skills/query-metrics/SKILL.md`](.agents/skills/query-metrics/SKILL.md) |
+| 282 | ✓ | [`.agents/skills/sentry-fix-issues/SKILL.md`](.agents/skills/sentry-fix-issues/SKILL.md) |
+| 283 | ✓ | [`.agents/skills/spl-to-apl/.meta/2026-01-28-schema-read-findings.md`](.agents/skills/spl-to-apl/.meta/2026-01-28-schema-read-findings.md) |
+| 284 | ✓ | [`.agents/skills/spl-to-apl/.meta/cases.ts`](.agents/skills/spl-to-apl/.meta/cases.ts) |
+| 285 | ✓ | [`.agents/skills/spl-to-apl/.meta/DESIGN-NOTES.md`](.agents/skills/spl-to-apl/.meta/DESIGN-NOTES.md) |
+| 286 | ✓ | [`.agents/skills/spl-to-apl/.meta/spl-to-apl.eval.ts`](.agents/skills/spl-to-apl/.meta/spl-to-apl.eval.ts) |
+| 287 | ✓ | [`.agents/skills/spl-to-apl/README.md`](.agents/skills/spl-to-apl/README.md) |
+| 288 | ✓ | [`.agents/skills/spl-to-apl/reference/command-mapping.md`](.agents/skills/spl-to-apl/reference/command-mapping.md) |
+| 289 | ✓ | [`.agents/skills/spl-to-apl/reference/dataset-schemas.md`](.agents/skills/spl-to-apl/reference/dataset-schemas.md) |
+| 290 | ✓ | [`.agents/skills/spl-to-apl/reference/examples.md`](.agents/skills/spl-to-apl/reference/examples.md) |
+| 291 | ✓ | [`.agents/skills/spl-to-apl/reference/function-mapping.md`](.agents/skills/spl-to-apl/reference/function-mapping.md) |
+| 292 | ✓ | [`.agents/skills/spl-to-apl/SKILL.md`](.agents/skills/spl-to-apl/SKILL.md) |
+| 293 | ✓ | [`.agents/skills/spl-to-apl/tests/test-queries.md`](.agents/skills/spl-to-apl/tests/test-queries.md) |
+| 294 | ✓ | [`.agents/skills/technical-documentation/agents/docs-framework-agent.md`](.agents/skills/technical-documentation/agents/docs-framework-agent.md) |
+| 295 | ✓ | [`.agents/skills/technical-documentation/agents/governance-agent.md`](.agents/skills/technical-documentation/agents/governance-agent.md) |
+| 296 | ✓ | [`.agents/skills/technical-documentation/agents/inventory-agent.md`](.agents/skills/technical-documentation/agents/inventory-agent.md) |
+| 297 | ✓ | [`.agents/skills/technical-documentation/agents/openai.yaml`](.agents/skills/technical-documentation/agents/openai.yaml) |
+| 298 | ✓ | [`.agents/skills/technical-documentation/agents/synthesis-agent.md`](.agents/skills/technical-documentation/agents/synthesis-agent.md) |
+| 299 | ✓ | [`.agents/skills/technical-documentation/assets/icon.jpg`](.agents/skills/technical-documentation/assets/icon.jpg) |
+| 300 | ✓ | [`.agents/skills/technical-documentation/references/agent-and-contributing.md`](.agents/skills/technical-documentation/references/agent-and-contributing.md) |
+| 301 | ✓ | [`.agents/skills/technical-documentation/references/build.md`](.agents/skills/technical-documentation/references/build.md) |
+| 302 | ✓ | [`.agents/skills/technical-documentation/references/openclaw.md`](.agents/skills/technical-documentation/references/openclaw.md) |
+| 303 | ✓ | [`.agents/skills/technical-documentation/references/principles.md`](.agents/skills/technical-documentation/references/principles.md) |
+| 304 | ✓ | [`.agents/skills/technical-documentation/references/review.md`](.agents/skills/technical-documentation/references/review.md) |
+| 305 | ✓ | [`.agents/skills/technical-documentation/references/tooling.md`](.agents/skills/technical-documentation/references/tooling.md) |
+| 306 | ✓ | [`.agents/skills/technical-documentation/SKILL.md`](.agents/skills/technical-documentation/SKILL.md) |
+| 307 | ✓ | [`.agents/skills/vercel-cli/command/vercel.md`](.agents/skills/vercel-cli/command/vercel.md) |
+| 308 | ✓ | [`.agents/skills/vercel-cli/references/advanced.md`](.agents/skills/vercel-cli/references/advanced.md) |
+| 309 | ✓ | [`.agents/skills/vercel-cli/references/agent-and-ai.md`](.agents/skills/vercel-cli/references/agent-and-ai.md) |
+| 310 | ✓ | [`.agents/skills/vercel-cli/references/bun.md`](.agents/skills/vercel-cli/references/bun.md) |
+| 311 | ✓ | [`.agents/skills/vercel-cli/references/ci-automation.md`](.agents/skills/vercel-cli/references/ci-automation.md) |
+| 312 | ✓ | [`.agents/skills/vercel-cli/references/comments.md`](.agents/skills/vercel-cli/references/comments.md) |
+| 313 | ✓ | [`.agents/skills/vercel-cli/references/connectors.md`](.agents/skills/vercel-cli/references/connectors.md) |
+| 314 | ✓ | [`.agents/skills/vercel-cli/references/container-registry.md`](.agents/skills/vercel-cli/references/container-registry.md) |
+| 315 | ✓ | [`.agents/skills/vercel-cli/references/deployment.md`](.agents/skills/vercel-cli/references/deployment.md) |
+| 316 | ✓ | [`.agents/skills/vercel-cli/references/domains-and-dns.md`](.agents/skills/vercel-cli/references/domains-and-dns.md) |
+| 317 | ✓ | [`.agents/skills/vercel-cli/references/environment-variables.md`](.agents/skills/vercel-cli/references/environment-variables.md) |
+| 318 | ✓ | [`.agents/skills/vercel-cli/references/firewall.md`](.agents/skills/vercel-cli/references/firewall.md) |
+| 319 | ✓ | [`.agents/skills/vercel-cli/references/flags.md`](.agents/skills/vercel-cli/references/flags.md) |
+| 320 | ✓ | [`.agents/skills/vercel-cli/references/getting-started.md`](.agents/skills/vercel-cli/references/getting-started.md) |
+| 321 | ✓ | [`.agents/skills/vercel-cli/references/global-options.md`](.agents/skills/vercel-cli/references/global-options.md) |
+| 322 | ✓ | [`.agents/skills/vercel-cli/references/integrations.md`](.agents/skills/vercel-cli/references/integrations.md) |
+| 323 | ✓ | [`.agents/skills/vercel-cli/references/local-development.md`](.agents/skills/vercel-cli/references/local-development.md) |
+| 324 | ✓ | [`.agents/skills/vercel-cli/references/microfrontends.md`](.agents/skills/vercel-cli/references/microfrontends.md) |
+| 325 | ✓ | [`.agents/skills/vercel-cli/references/monitoring-and-debugging.md`](.agents/skills/vercel-cli/references/monitoring-and-debugging.md) |
+| 326 | ✓ | [`.agents/skills/vercel-cli/references/monorepos.md`](.agents/skills/vercel-cli/references/monorepos.md) |
+| 327 | ✓ | [`.agents/skills/vercel-cli/references/node-backends.md`](.agents/skills/vercel-cli/references/node-backends.md) |
+| 328 | ✓ | [`.agents/skills/vercel-cli/references/platform-ops.md`](.agents/skills/vercel-cli/references/platform-ops.md) |
+| 329 | ✓ | [`.agents/skills/vercel-cli/references/project-infra.md`](.agents/skills/vercel-cli/references/project-infra.md) |
+| 330 | ✓ | [`.agents/skills/vercel-cli/references/projects-and-teams.md`](.agents/skills/vercel-cli/references/projects-and-teams.md) |
+| 331 | ✓ | [`.agents/skills/vercel-cli/references/routing.md`](.agents/skills/vercel-cli/references/routing.md) |
+| 332 | ✓ | [`.agents/skills/vercel-cli/references/sandbox.md`](.agents/skills/vercel-cli/references/sandbox.md) |
+| 333 | ✓ | [`.agents/skills/vercel-cli/references/storage.md`](.agents/skills/vercel-cli/references/storage.md) |
+| 334 | ✓ | [`.agents/skills/vercel-cli/SKILL.md`](.agents/skills/vercel-cli/SKILL.md) |
+| 335 | ✓ | [`.agents/skills/writing-evals/.meta/.gitkeep`](.agents/skills/writing-evals/.meta/.gitkeep) |
+| 336 | ✓ | [`.agents/skills/writing-evals/README.md`](.agents/skills/writing-evals/README.md) |
+| 337 | ✓ | [`.agents/skills/writing-evals/reference/api-reference.md`](.agents/skills/writing-evals/reference/api-reference.md) |
+| 338 | ✓ | [`.agents/skills/writing-evals/reference/flag-schema-guide.md`](.agents/skills/writing-evals/reference/flag-schema-guide.md) |
+| 339 | ✓ | [`.agents/skills/writing-evals/reference/scorer-patterns.md`](.agents/skills/writing-evals/reference/scorer-patterns.md) |
+| 340 | ✓ | [`.agents/skills/writing-evals/reference/templates/app-scope.ts`](.agents/skills/writing-evals/reference/templates/app-scope.ts) |
+| 341 | ✓ | [`.agents/skills/writing-evals/reference/templates/axiom.config.ts`](.agents/skills/writing-evals/reference/templates/axiom.config.ts) |
+| 342 | ✓ | [`.agents/skills/writing-evals/reference/templates/classification.eval.ts`](.agents/skills/writing-evals/reference/templates/classification.eval.ts) |
+| 343 | ✓ | [`.agents/skills/writing-evals/reference/templates/instrumentation.ts`](.agents/skills/writing-evals/reference/templates/instrumentation.ts) |
+| 344 | ✓ | [`.agents/skills/writing-evals/reference/templates/minimal.eval.ts`](.agents/skills/writing-evals/reference/templates/minimal.eval.ts) |
+| 345 | ✓ | [`.agents/skills/writing-evals/reference/templates/retrieval.eval.ts`](.agents/skills/writing-evals/reference/templates/retrieval.eval.ts) |
+| 346 | ✓ | [`.agents/skills/writing-evals/reference/templates/structured-output.eval.ts`](.agents/skills/writing-evals/reference/templates/structured-output.eval.ts) |
+| 347 | ✓ | [`.agents/skills/writing-evals/reference/templates/tool-use.eval.ts`](.agents/skills/writing-evals/reference/templates/tool-use.eval.ts) |
+| 348 | ✓ | [`.agents/skills/writing-evals/scripts/eval-add-cases`](.agents/skills/writing-evals/scripts/eval-add-cases) |
+| 349 | ✓ | [`.agents/skills/writing-evals/scripts/eval-init`](.agents/skills/writing-evals/scripts/eval-init) |
+| 350 | ✓ | [`.agents/skills/writing-evals/scripts/eval-list`](.agents/skills/writing-evals/scripts/eval-list) |
+| 351 | ✓ | [`.agents/skills/writing-evals/scripts/eval-results`](.agents/skills/writing-evals/scripts/eval-results) |
+| 352 | ✓ | [`.agents/skills/writing-evals/scripts/eval-run`](.agents/skills/writing-evals/scripts/eval-run) |
+| 353 | ✓ | [`.agents/skills/writing-evals/scripts/eval-scaffold`](.agents/skills/writing-evals/scripts/eval-scaffold) |
+| 354 | ✓ | [`.agents/skills/writing-evals/scripts/eval-validate`](.agents/skills/writing-evals/scripts/eval-validate) |
+| 355 | ✓ | [`.agents/skills/writing-evals/scripts/setup`](.agents/skills/writing-evals/scripts/setup) |
+| 356 | ✓ | [`.agents/skills/writing-evals/SKILL.md`](.agents/skills/writing-evals/SKILL.md) |
+| 357 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 358 | ✓ | [`fixtures/templates/hosted-e2e/package/skills/research/SKILL.md`](fixtures/templates/hosted-e2e/package/skills/research/SKILL.md) |
+| 359 | ✓ | [`scripts/security/fixtures/template-qualification/skills/notes/SKILL.md`](scripts/security/fixtures/template-qualification/skills/notes/SKILL.md) |
 
 ---
 

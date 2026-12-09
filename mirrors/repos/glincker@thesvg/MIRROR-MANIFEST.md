@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `glincker/thesvg` — 26 default patterns, 2 followed patterns, 5 file(s) materialized.
+Mirror of `glincker/thesvg` — 26 default patterns, 2 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `glincker/thesvg` — 26 default patterns, 2 followed patterns, 5 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 5 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,9 +62,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`public/llms.txt`](public/llms.txt) |
-| 3 | ✓ | [`skills/thesvg/SKILL.md`](skills/thesvg/SKILL.md) |
-| 4 | → | [`licenses/thesvg-site-license.md`](licenses/thesvg-site-license.md) |
-| 5 | → | [`licenses/thesvg-ui-icons-license.md`](licenses/thesvg-ui-icons-license.md) |
+| 3 | ✓ | [`skills/thesvg/examples/aws-architecture-diagram.md`](skills/thesvg/examples/aws-architecture-diagram.md) |
+| 4 | ✓ | [`skills/thesvg/examples/aws-architecture-diagram.svg`](skills/thesvg/examples/aws-architecture-diagram.svg) |
+| 5 | ✓ | [`skills/thesvg/SKILL.md`](skills/thesvg/SKILL.md) |
+| 6 | → | [`licenses/thesvg-site-license.md`](licenses/thesvg-site-license.md) |
+| 7 | → | [`licenses/thesvg-ui-icons-license.md`](licenses/thesvg-ui-icons-license.md) |
 
 ---
 

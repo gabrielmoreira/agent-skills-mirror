@@ -1,6 +1,6 @@
 ---
 name: check-skill-before-install
-description: "Use when asked to find a skill for a task, if there is a skill that helps, how to do something with an agent, which plugin to use, or to install a skill. Finds two or three candidate skills, reads each one for scripts, network calls, file writes, licence, and name clashes, and recommends one pick with a proposed install command. Not for getting a second opinion on a plan or trade-off (get-second-opinion)."
+description: "Use when asked to find a skill for a task, to check if a skill could help, to learn how to do something with an agent, to pick a plugin, or to install a skill. Finds two or three candidate skills, reads each one for scripts, network calls, file writes, licence, and name clashes, and recommends one pick with a proposed install command. Not for getting a second opinion on a plan or trade-off (get-second-opinion)."
 license: MIT (see LICENSE)
 ---
 

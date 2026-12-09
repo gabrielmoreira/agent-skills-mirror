@@ -63,6 +63,9 @@ architectural early exit. Selection and deadline differ, not review policy.
   Only the coordinator publishes artifacts.
 - No comments, reviews, labels, closes, upstream PRs or other writes to
   `microsoft/PowerToys` without separate explicit approval.
+- Auxiliary PR titles/bodies, comments and commit messages must pass
+  `scripts/Assert-NoUpstreamReferences.ps1` before writing or pushing.
+  Use plain PR/issue numbers; autolinks also violate the upstream-write boundary.
 - Canonical artifacts come only from actions `main`. Public `data/` contains
   dashboard-user results and neutral availability metadata, never operational
   blockers, local paths, request counts, credentials or private evidence.

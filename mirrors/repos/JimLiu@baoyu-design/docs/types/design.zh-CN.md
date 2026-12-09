@@ -61,14 +61,14 @@ open-artifacts import https://claude.ai/artifact/<id>                      # 放
 open-artifacts import https://claude.ai/artifact/<id> --folder ./landing   # 放进你指定的文件夹
 ```
 
-不用 agent 的话，把链接粘贴到首页 **+** 菜单里的**从链接导入…**（`open-artifacts open`；Open Artifacts Desktop 里在标签栏的 **+** 菜单里，或者用**文件 > 从链接导入…**），再点**复制一份**：副本放进你的 Open Artifacts 文件夹并打开。有素材没带过来时，对话框会在打开副本之前先说明是哪个，点**打开**再打开它。别的类型的 claude.ai 作品会在对话框里被拒绝，对话框也会说明 Claude 文档该怎么搬过来（见下文）。
+不用 agent 的话，把链接粘贴到首页 **+** 菜单里的**从链接导入…**（`open-artifacts open`；Open Artifacts Desktop 里在标签栏的 **+** 菜单里，或者用**文件 > 从链接导入…**），再点**复制一份**：副本放进你的 Open Artifacts 文件夹并打开。有素材没带过来时，对话框会在打开副本之前先说明是哪个，点**打开**再打开它。别的类型的 claude.ai 作品会在对话框里被拒绝，对话框也会说明 Claude 文档、表格、白板和数据看板该怎么搬过来（见下文）。
 
 - 副本是这台电脑上的一个新 design 作品，按画布标题命名；交给 agent 做的话，它会为你打开。改它不会改动 claude.ai 上的任何东西。
 - 画布必须公开分享，也就是分享给任何拿到链接的人；否则副本会被拒绝（`not_found`）。请它的所有者这样分享一下。
 - 搬过来的：画布项目里的全部文件（画板、`canvas.json`、装在 `project/ds/` 下的设计系统），以及这些文件用到的上传素材（图片、字体、视频），它们会变成副本自己的上传。claude.ai 上已经没有的素材会被略过，答复里会写明是哪个。
 - 不搬的：评论、作品存的数据（claude.ai 只给登录的人看）、claude.ai 编辑器自己的文件。
-- 只有设计画布能这样复制：幻灯片、设计系统或别的 claude.ai 作品会被拒绝（`unsupported`），答复会说明它是什么。
-- Claude 文档也不能从链接复制：它的正文留在 Claude Docs 里，链接分享出来的只是查看器。答复会说明这一点，并告诉你改用什么办法：在 claude.ai 上从文档的 Export 菜单把每个 tab 导出成 Word（.docx）或 Markdown（.md），再把这些文件导入这里的一个文档（[Docs](docs.zh-CN.md)），每个文件成为一个 tab。
+- 设计画布、幻灯片、设计系统和网页都能这样复制，各自变成对应类型的作品：幻灯片变成 slides 作品（见[把 claude.ai 上的幻灯片搬过来](slides.zh-CN.md#把-claudeai-上的幻灯片搬过来)），设计系统变成 design-system 作品（见[把 claude.ai 上的设计系统搬过来](design-system.zh-CN.md#把-claudeai-上的设计系统搬过来)），Claude 不按类型做出的网页变成 page 作品（见[把 claude.ai 上的网页搬过来](page.zh-CN.md#把-claudeai-上的网页搬过来)）。别的 claude.ai 作品会被拒绝（`unsupported`），答复会说明它是什么。
+- Claude 文档、表格、白板和数据看板不能从链接复制：它们的内容留在 claude.ai 上，链接分享出来的只是 Claude 的编辑器。答复会说明这一点，并告诉你改用什么办法：文档从 Export 菜单把每个 tab 导出成 Word（.docx）或 Markdown（.md），再导入这里的一个文档，每个文件成为一个 tab（[Docs](docs.zh-CN.md)）；表格导出成 Excel（.xlsx）或 CSV，再带进这里的表格（[Sheets](sheets.zh-CN.md)）；白板下载成 PNG 再拖到这里的白板上，或者让 agent 重画一遍（[Whiteboard](whiteboard.zh-CN.md)）；数据看板让 agent 用同样的数据来源在这里重做成一个 data 看板（[Data](data.zh-CN.md)）。
 - `https://claude.ai/code/artifact/<id>` 和画布的内容地址（`https://<uuid>.frame.claudeusercontent.com/…`）也可以；`#` 后面（比如 `#page-…`）和 `?` 后面的部分会被忽略。
 - 不会发出你的任何东西：不用登录，不带 cookie。任何一步失败都不会写下任何东西。claude.ai 要求做只有浏览器才能通过的验证时，这次就复制不了（`download_failed`），过一会儿再试。
 

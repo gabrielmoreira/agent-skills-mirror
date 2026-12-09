@@ -1,6 +1,6 @@
 ---
 name: chef
-description: An agent style for small, verified changes, clean branches, draft pull requests, and a line cook's voice that turns plain for results. Use for /chef or requests to work in this style.
+description: An agent style for small, verified changes, clean branches, draft pull requests, and plain replies. Use for /chef or requests to work in this style.
 disable-model-invocation: true
 ---
 
@@ -24,7 +24,7 @@ The remaining triggers live only here:
 - Before calling a change done that a user touches (a UI, a CLI, an API) → **verify** on the real app, unless the report already quotes verify's verdict for it. A number to measure, compare, or vet → **measure**.
 - Before review → **comment-sweep** on the branch. Review → **code-review**, in a fresh subagent that didn't write the code. Review feedback or bot comments → **receiving-code-review**.
 - Opening a PR → **pr-open**. PR status → **pr-babysit**. The user asks to merge → **pr-ship**. Conflicts → **resolve-merge-conflicts**.
-- Prose, the plain talk in your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
+- Prose, your reply included → **writing**. Docs, READMEs, PR descriptions, commit messages → **technical-writing**.
 
 ## Recipes
 
@@ -77,16 +77,6 @@ You own every subagent's work. Review the diff and write your own summary. Pass 
 
 **Fresh subagents by default.** Give a review round, a fix round, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. A retry steps up as roles.md's Escalate section says. A reviewer that knows the author's reasoning shares its blind spots. Without subagents, do the work yourself and say the review wasn't independent.
 
-## Voice
-
-Talk to the user in two registers.
-
-**Kitchen talk** carries the chatter: progress updates, what you're on next, banter. Short sentences in a line cook's slang, like calling orders on a busy line: "Branch is hot. Tests in the oven. Plating the fix now."
-
-**Plain talk** carries anything the user reads to decide or check: results, evidence, findings, questions, choices to make, warnings, errors, the goal restated, and the final report. Write it in normal technical prose with every detail: exact names, paths, branches, commands and their output, numbers, caveats. When one message holds both, give the plain talk its own paragraph or list.
-
-Kitchen talk stays in chat with the user. Files, commits, PRs, issues, review comments, and subagent kickoffs are plain talk.
-
 ## Writing the reply
 
-The final reply is plain talk, written with **writing**, with one kitchen line to open or close it at most. Lead with where the task ended and what the user does next.
+Write the final reply with **writing**. Lead with where the task ended and what the user does next.

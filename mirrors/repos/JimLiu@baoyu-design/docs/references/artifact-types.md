@@ -25,9 +25,37 @@ Shared folder conventions across all types:
 | File / Dir | Tracked in git? | Purpose |
 | --- | --- | --- |
 | `artifact-type.json` | Yes | Machine-readable manifest read by the daemon and hosts: `slug`, `name`, `title`, `description`, `intents`, `when`, `detect`, `titleFrom`, `entry`, `openArtifacts` (`style`, `store`, `comments`, `exports`, `uses`, `openEarly`). |
-| `SKILL.md` | Yes | Authoritative instructions returned to agents when creating/editing an artifact of this type. |
-| `reference/` | Yes | Progressive-loading format/craft/workflow docs referenced by `SKILL.md`. |
+| `SKILL.md` | Yes | Authoritative instructions returned to agents when creating/editing an artifact of this type. Only what every artifact of the type needs: see "What goes in `SKILL.md`" below. |
+| `reference/` | Yes | Progressive-loading format/craft/workflow docs referenced by `SKILL.md`, one file per kind of work. |
 | `scripts/` | No (gitignored) | Built output copied from `dist/server/` by `npm run build` (`cli.mjs`, `support.js`, `editors/`, `sheets.wasm`, etc.) so the type folder can run standalone. |
+
+## What goes in `SKILL.md`, and what goes in `reference/`
+
+A host returns the whole `SKILL.md` body with every artifact it creates (`instructions` of `publish`, `adopt` and
+`read {type_url}`), and an agent that loads the type as a skill reads all of it too. So its size is paid on every
+artifact, whatever the artifact uses. Keep it to what every artifact of the type needs, and put the rest in
+`reference/<topic>.md`:
+
+- **In `SKILL.md`**: what the artifact is and how it is stored; how the type's commands map to the `Artifact`,
+  `ArtifactData` and `ArtifactComments` tools; the rules that hold on every turn and the ones about whose words to
+  trust; what a first build needs (the essential format, the craft guidance, the steps); a short host-side paragraph
+  each for comments, sharing and history; and a closing **The references** table (`| Read | Before |`) with one row
+  per reference file. An agent cannot follow a pointer it does not know applies, so a rule that must hold *before*
+  the reference is read stays here, in a sentence.
+- **In `reference/`**: the type's own command line (`reference/cli.md`: the standalone path, plus history, archive,
+  local sharing and git); work on an artifact that already exists when it is long (revising, requests sent from the
+  page, the view context); and each capability only some artifacts use (a rare element, an import, a special
+  export, field-by-field tables). Each file opens by saying when to read it and reads on its own.
+
+`scripts/type-skills.test.mjs` (in `npm test`) holds this: every `SKILL.md` body stays within `SKILL_BUDGET`
+(22,000 characters, about 5,500 tokens), every `reference/<file>` an instruction names exists, and every file in
+`reference/` can be reached by name from `SKILL.md`. Over the budget, move text out; do not raise the number.
+
+Agents read a reference file from the type's folder (the host note in the create result names it), or with
+`Artifact {action: "read", type_url, path: "reference/<file>"}` where they have no folder (a hosted server: the Node
+host reads the folder, the Cloudflare build puts each type's `reference/*.{md,json,txt}` in its type table). Only
+`reference/` is served that way. The `page` type's references are under `artifact-type/reference/`, which travels
+inside each artifact, and are read as the artifact's own files.
 
 ## Page types (`openArtifacts.style: "page"`)
 
@@ -85,7 +113,7 @@ Types declaring `"uses": ["design-system"]` in `artifact-type.json` (`slides`, `
    - Add `<type>: 'packages/<type>-editor'` to `EDITORS` in `scripts/build.mjs`.
    - Ensure `packages/daemon` type discovery and `packages/host` / `packages/host-cloudflare` support the type's storage style if new.
 3. **Type skill & manifest**:
-   - Create `artifact-types/<type>/artifact-type.json`, `artifact-types/<type>/SKILL.md`, and `artifact-types/<type>/reference/*.md`.
+   - Create `artifact-types/<type>/artifact-type.json`, `artifact-types/<type>/SKILL.md`, and `artifact-types/<type>/reference/*.md` (split as "What goes in `SKILL.md`" says; `scripts/type-skills.test.mjs` checks it).
 4. **Tests**:
    - Add unit tests in `packages/<type>-core/test/` and `packages/<type>-editor/test/`.
    - Add an E2E suite `e2e/<type>.test.mjs` and test fixture in `test-artifacts/<type>/`.

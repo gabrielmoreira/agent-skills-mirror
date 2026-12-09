@@ -303,7 +303,12 @@ agents' commands and refuses `publish`, `unpublish`, `remote add`, `remote remov
 | `CODEX_THREAD_ID` | Codex |
 | `ANTIGRAVITY_AGENT`, `ANTIGRAVITY_CONVERSATION_ID` | Antigravity |
 | `GROK_AGENT`, `GROK_SESSION_ID` | Grok Build |
-| the `sessionEnv` of each agent app profile | the profiles in `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` and the ones shipped with Open Artifacts (the shipped ones add none beyond the above) |
+| `CODEBUDDY_SESSION_ID` | WorkBuddy |
+| `HERMES_AGENT`, `HERMES_SESSION_KEY` | Hermes Agent |
+| `PI_CODING_AGENT`, `PI_SESSION_ID` | Pi |
+| `OMP_BASH_SESSION` | OMP |
+| `DOUBAO_OFFICE_AGENT_NAME`, `MCP_VM_CONVERSATION_ID` | Doubao Work |
+| the `markers` and `sessionEnv` of each agent app profile | the profiles in `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` and the ones shipped with Open Artifacts (the shipped ones add none beyond the above) |
 
 `remote status`, `remote list`, `daemon …` and the agent's own tools are not refused. Run here with only
 `CLAUDE_CODE_SESSION_ID` set:
@@ -505,6 +510,8 @@ differ in what they pass on (from `plugins/README.md`, which records how each wa
 | GitHub Copilot CLI | `OPEN_ARTIFACTS_REMOTE` in the environment `copilot` starts in, or `preset.json` | As Claude Code | Run with a probe; VS Code agent mode not tried |
 | Antigravity | `preset.json` | `preset.json`, the CLI or the Share panel | Docs read; not run |
 | Grok Build | `OPEN_ARTIFACTS_REMOTE` in the environment `grok` starts in, or `preset.json` | As Claude Code | Run with a probe |
+| WorkBuddy | The plugin's `remote` setting, which WorkBuddy shows no place for (`pluginConfigs["open-artifacts@open-artifacts"].options.remote` in `~/.workbuddy-ai/settings.json`); or `preset.json` | `preset.json`, the CLI or the Share panel | The setting's place read from the app's files; not run end to end |
+| Doubao Work | **`preset.json` only.** The plugin has no settings, and you cannot set the environment its agent's commands run in | `preset.json`, the CLI or the Share panel | Read from the code; not run |
 | DeepSeek Harness | The environment it runs in, or `preset.json` | As Claude Code | Read from the plugin's code; not run |
 | ChatGPT on the web | The environment of `open-artifacts chatgpt`, or `preset.json` | As Claude Code | Read from the code; not run |
 | Any agent with the skill | The environment the agent runs `open-artifacts` in, or `preset.json` | As Claude Code | Read from the code; not run |
@@ -558,6 +565,12 @@ person may list beside the built-in types, each with `source: "site"`, `publishe
 that notice. A delisted type is refused (`not_granted` to its publisher, an unknown type to others). No tool publishes,
 changes or unpublishes a type: the person does that from their computer or the type's page
 ([A type's page on a site](custom-types.md#a-types-page-on-a-site)).
+
+Comments and requests sent to the agent reach a remote MCP client in the next tool call that names the artifact, or in
+`ArtifactComments {action: "wait"}`. When the site's operator sets `OA_MCP_EVENTS` (Beta), a client that speaks MCP
+revision `2026-07-28` with the Events extension can have them pushed as `artifact.feedback` events instead: by
+`events/poll`, an `events/stream`, or, when the site offers `webhook`, signed POSTs to a URL. A connection gets the
+feedback on artifacts it read or wrote, once. [MCP events](integrating/mcp-events.md) has the details.
 
 ## Dashboards and their data
 

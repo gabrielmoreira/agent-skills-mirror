@@ -2,6 +2,39 @@
 
 ---
 
+## v6.13.12 (2026-12-08)
+
+> Docs: [Placeholders](https://doc-claude.brewcode.app/mods/placeholders/) · [Plan Effort](https://doc-claude.brewcode.app/mods/plan-effort/)
+
+**What changed for you**
+
+- When the placeholders band cannot read its saved state, it now steps aside on its own and the prompt area draws as usual. Claude Code 2.1.327 and later no longer report this as a skipped hook.
+- Plan effort works as before. On Claude Code 2.1.327 and later, the band's row budget can no longer be changed by a mod, so the plan-mode row no longer gives up one row to the band beneath it.
+
+---
+
+## v6.13.11 (2026-12-08)
+
+> Docs: [Placeholders](https://doc-claude.brewcode.app/mods/placeholders/) · [Reminders](https://doc-claude.brewcode.app/mods/reminders/)
+
+**What changed for you**
+
+- The placeholders and reminders tools are less than half their old size when Claude loads them: each description is one or two sentences with its trigger words, and parameter hints are short.
+- The detailed rules now come back in the first tool result: the save and remove dialog rules after `list_placeholders`, the time-question rule when `add_reminder` is called without a time. Saving, removing and reminding work as before.
+
+---
+
+## v6.13.10 (2026-12-08)
+
+> Docs: [Placeholders](https://doc-claude.brewcode.app/mods/placeholders/) · [Reminders](https://doc-claude.brewcode.app/mods/reminders/)
+
+**What changed for you**
+
+- The placeholders and reminders mods no longer load their tool schemas into every session: their tools now wait behind tool search, like MCP tools, so their schemas take context only in sessions that use them.
+- Claude still finds them when you ask: the reminder tool names "remind me" and "напомни" up front, and the placeholder tools name the `++` prefix up front.
+
+---
+
 ## v6.13.9 (2026-11-23)
 
 > Docs: [MD to PDF](https://doc-claude.brewcode.app/brewdoc/skills/md-to-pdf/) · [Context Slim](https://doc-claude.brewcode.app/brewtools/skills/context-slim/) · [Provider Switch](https://doc-claude.brewcode.app/brewtools/skills/provider-switch/) · [semble-setup](https://doc-claude.brewcode.app/brewcode/skills/semble-setup/)

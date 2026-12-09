@@ -41,6 +41,11 @@ The daemon tries, in order:
    `inbox.return`, `wake/state` says `via: "inbox"`: it waits in the inbox again. An editor that sends from its own Ask
    field (the whiteboard's) reads where its request stands by the id the send answered (`AgentStatus.requests`,
    [below](#where-each-request-stands)).
+
+   An MCP client of the session that takes feedback through the MCP Events extension (Beta, [MCP events](mcp-events.md))
+   is handed comments and page requests from here too, as `artifact.feedback` events: an open `events/stream` takes a
+   message as it comes (after an open wait; `wake/state` then says `via: "events"`), and `events/poll` or a stream as
+   it opens takes what waits. What goes out as an event is not in a tool result afterwards, and no other way gets it.
 3. **Nudge.** When it went to the inbox and the harness's profile has a `nudge`, the daemon runs that command to start a
    turn in the idle session (Codex: `codex queue`; Antigravity: `agentapi send-message`). The turn's hook then hands over
    the messages.
@@ -77,7 +82,7 @@ takes it, and the daemon tells it when a session's turn ends.
 | State | Means |
 | --- | --- |
 | `waiting` | accepted, and no session has it yet: it is being merged with what follows, waits in an inbox, or waits in the daemon for a polling adapter's next poll |
-| `taken` | a session has it: it took it from its inbox (an attach, a tool call's `messages`, a hook, `inbox.take`, `inbox.wait`, `ArtifactComments wait`), or its adapter took it live |
+| `taken` | a session has it: it took it from its inbox (an attach, a tool call's `messages`, a hook, `inbox.take`, `inbox.wait`, `ArtifactComments wait`, an MCP event), or its adapter took it live |
 | `drafted` | it is in the session's input for the person to send there; the daemon hears no more of it |
 | `done` | the turn of the session that took it ended |
 | `stopped` | the session that took it was not heard of for two hours |
@@ -384,6 +389,11 @@ with Open Artifacts or that the person added, never from what an adapter reports
 a `.cmd` or `.bat` is skipped and logged, because Node runs those only through a shell ([limits](limits.md)).
 A profile with `"wakesIdle": false` says nothing can start a turn in an idle session: messages wait for the person's next
 turn.
+
+A harness whose MCP client starts a turn on a channel notice needs no `nudge`: its bridge, run with `--channel`, sends a
+one-line notice naming the artifact when a message for its session waits in the inbox, and the turn's agent reads it
+with `ArtifactComments` ([Level 1](../integrating.md#level-1-mcp)). The notice takes nothing from the
+inbox, so where the app drops it the hooks still hand the messages over.
 
 A harness without an adapter cannot answer `session.start`, but its profile may give a `start`: the app's own command
 line that starts a session with a first message. The daemon runs it when the person picks the app as "New session" for

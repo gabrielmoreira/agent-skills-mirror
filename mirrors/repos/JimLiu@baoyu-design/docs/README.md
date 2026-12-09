@@ -57,6 +57,7 @@ its agent to make artifacts, show their pages in the app, and get people's comme
 | [Integrating Open Artifacts](integrating.md) | Start here: the levels from a skill file to pages in your UI, with code from the examples and a checklist. |
 | [The agent tools](integrating/tools.md) | Callers, action kinds for approval prompts, what leaves the computer, session permissions, ownership. |
 | [Wake](integrating/wake.md) | Comments and page requests reaching the right session; owner versus collaborator. |
+| [MCP events](integrating/mcp-events.md) | Feedback pushed to an MCP client as `artifact.feedback` events (Beta): poll, stream, and webhooks on a site. |
 | [Showing pages in your UI](integrating/embedding.md) | Frames and top-level views, allowed origins, the Shell's requests, thumbnails. |
 | [Remote types](integrating/remote-types.md) | Types whose pages live on another computer. |
 | [Runtime and updates](integrating/runtime.md) | Shipping the runtime with your app, which copy starts, update policy. |

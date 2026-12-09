@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 3 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,6 +62,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`skills/deep-research/SKILL.md`](skills/deep-research/SKILL.md) |
 | 3 | ✓ | [`skills/gemini-frontend-design/SKILL.md`](skills/gemini-frontend-design/SKILL.md) |
+| 4 | ✓ | [`skills/nano-banana-parallax/references/prompt-recipes.md`](skills/nano-banana-parallax/references/prompt-recipes.md) |
+| 5 | ✓ | [`skills/nano-banana-parallax/scripts/layer_pipeline.mjs`](skills/nano-banana-parallax/scripts/layer_pipeline.mjs) |
+| 6 | ✓ | [`skills/nano-banana-parallax/scripts/package-lock.json`](skills/nano-banana-parallax/scripts/package-lock.json) |
+| 7 | ✓ | [`skills/nano-banana-parallax/scripts/package.json`](skills/nano-banana-parallax/scripts/package.json) |
+| 8 | ✓ | [`skills/nano-banana-parallax/scripts/qa_capture.mjs`](skills/nano-banana-parallax/scripts/qa_capture.mjs) |
+| 9 | ✓ | [`skills/nano-banana-parallax/SKILL.md`](skills/nano-banana-parallax/SKILL.md) |
 
 ---
 

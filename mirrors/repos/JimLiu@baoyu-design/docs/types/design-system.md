@@ -33,6 +33,28 @@ hand** goes to its sections, where you add colors, type, spacing and assets your
 - **Keep in sync**: If a system is synced from code (`"editing": "code"`), edit the source code and ask your agent to re-sync.
 - **Comment & revise**: Pin comments on tokens, components, or docs and click **Send to agent**.
 
+### Bring a design system over from claude.ai
+
+A design system made on claude.ai is written in this type's own format (`project/design-system.json`, `tokens.json`, `README.md`, `components/`, `assets/`), so Open Artifacts can make a local copy of it. On claude.ai, share the design system with anyone who has the link and copy the link from its Share menu (`https://claude.ai/artifact/<id>`). Paste it to your agent ("import this: https://claude.ai/artifact/…"), or run:
+
+```bash
+open-artifacts import https://claude.ai/artifact/<id>                      # into your Open Artifacts folder
+open-artifacts import https://claude.ai/artifact/<id> --folder ./brand     # into a folder of your choice
+```
+
+Without an agent, paste the link into **Import from link…** in the home page's **+** menu (`open-artifacts open`; in
+Open Artifacts Desktop the tab bar's **+** menu, or **File > Import from Link…**) and choose **Make a copy**: the copy goes into your Open Artifacts folder and
+opens. When it leaves an upload out, the dialog says which before the copy opens, and **Open** opens it. Another kind
+of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc, sheet, whiteboard or dashboard over instead.
+
+- The copy is a new design-system artifact of this computer, named from its title (`claude-design-system` without one); an agent opens it for you. Changing it changes nothing on claude.ai. Other artifacts here install it like any design system.
+- The design system must be shared publicly, with anyone who has the link; otherwise the copy is refused (`not_found`). Ask its owner to share it that way.
+- What comes over: every file of its project (`design-system.json`, `tokens.json`, the README and guideline sections, `components/`, `assets/`, …) and the uploads those files name, such as the logos and fonts `design-system.json` keeps as uploads, which become the copy's own uploads. An upload claude.ai no longer has is left out, and the answer names it.
+- What does not: comments, the artifact's stored data (claude.ai shows that only to people who are signed in), and claude.ai's own editor files.
+- Design systems, [design canvases](design.md#bring-a-design-over-from-claudeai), [slide decks](slides.md#bring-a-deck-over-from-claudeai) and [pages](page.md#bring-a-page-over-from-claudeai) copy this way. A Claude doc, sheet, whiteboard or dashboard is refused (`unsupported`): its content stays on claude.ai, and what its link shares is only Claude's editor. The answer says how to bring it over instead ([Docs](docs.md), [Sheets](sheets.md), [Whiteboard](whiteboard.md), [Data](data.md)). Another kind is refused too, and the answer says what it is.
+- `https://claude.ai/code/artifact/<id>` and the design system's content address (`https://<uuid>.frame.claudeusercontent.com/…`) work too; anything after `#` or `?` is ignored.
+- Nothing of yours is sent: no sign-in, no cookie. Any failure writes nothing. When claude.ai asks for a check that only a browser passes, the copy cannot be made just then (`download_failed`): try again later.
+
 ## How to use (for agents)
 
 - **Type ID**: `design-system` (`type_url: "open-artifacts://type/design-system"`)
@@ -43,6 +65,7 @@ hand** goes to its sections, where you add colors, type, spacing and assets your
   - `project/components/<Comp>/` — `preview.html`, `README.md`, `<Comp>.d.ts`, plus `components/bundle.js`, `bundle.css`, `index.d.ts`, `lib/*.js`, and `components/Cover/preview.html`.
   - `project/assets/<Group>/<file>` & `project/fonts/<file>` — prefer real files over uploads so they copy cleanly when installed into other artifacts.
   - **Generated (never hand-write)**: `tokens.css`, `manifest.json`, `api/*`.
+- **From claude.ai**: a link to a design system shared publicly on claude.ai becomes a design-system artifact with `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}`; the result's `notes` name any upload left out ([Bring a design system over from claude.ai](#bring-a-design-system-over-from-claudeai)).
 
 ### Workflow & commands
 

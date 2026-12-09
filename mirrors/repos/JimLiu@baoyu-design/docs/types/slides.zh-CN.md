@@ -41,6 +41,25 @@
 - 点击缩放百分比可选择适应窗口或预设比例。菜单显示当前比例，超出缩放范围的档位会置灰。
 - 点击 **Download** 打开格式菜单。整份文稿可下载为 PDF、PowerPoint 或 HTML，当前页可下载为 PNG。
 
+### 把 claude.ai 上的幻灯片搬过来
+
+在 claude.ai 上做的幻灯片，用的就是这个类型自己的格式（`project/deck.json` 加 `project/slides/<id>.html`），所以 Open Artifacts 能在本机复制一份。先在 claude.ai 上把幻灯片分享给任何拿到链接的人，再从它的 Share 菜单复制链接（`https://claude.ai/artifact/<id>`）。然后把链接贴给你的 agent（“导入这个：https://claude.ai/artifact/…”），或者运行：
+
+```bash
+open-artifacts import https://claude.ai/artifact/<id>                      # 放进你的 Open Artifacts 文件夹
+open-artifacts import https://claude.ai/artifact/<id> --folder ./pitch     # 放进你指定的文件夹
+```
+
+不用 agent 的话，把链接粘贴到首页 **+** 菜单里的**从链接导入…**（`open-artifacts open`；Open Artifacts Desktop 里在标签栏的 **+** 菜单里，或者用**文件 > 从链接导入…**），再点**复制一份**：副本放进你的 Open Artifacts 文件夹并打开。有素材没带过来时，对话框会在打开副本之前先说明是哪个，点**打开**再打开它。别的类型的 claude.ai 作品会在对话框里被拒绝，对话框也会说明 Claude 文档、表格、白板和数据看板该怎么搬过来。
+
+- 副本是这台电脑上的一个新 slides 作品，按幻灯片标题命名；交给 agent 做的话，它会为你打开。改它不会改动 claude.ai 上的任何东西。
+- 幻灯片必须公开分享，也就是分享给任何拿到链接的人；否则副本会被拒绝（`not_found`）。请它的所有者这样分享一下。
+- 搬过来的：幻灯片项目里的全部文件（`deck.json`、`project/slides/` 下的每一页、装在 `project/ds/` 下的设计系统，以及有共享样式表时的 `deck.css`），以及这些文件用到的上传素材（图片、字体、视频），它们会变成副本自己的上传。claude.ai 上已经没有的素材会被略过，答复里会写明是哪个。
+- 不搬的：评论、作品存的数据（claude.ai 只给登录的人看）、claude.ai 编辑器自己的文件。
+- 能这样复制的有幻灯片、[设计画布](design.zh-CN.md#把-claudeai-上的设计搬过来)、[设计系统](design-system.zh-CN.md#把-claudeai-上的设计系统搬过来)和[网页](page.zh-CN.md#把-claudeai-上的网页搬过来)。Claude 文档、表格、白板和数据看板会被拒绝（`unsupported`）：它们的内容留在 claude.ai 上，链接分享出来的只是 Claude 的编辑器。答复会说明改用什么办法搬过来（见 [Docs](docs.zh-CN.md)、[Sheets](sheets.zh-CN.md)、[Whiteboard](whiteboard.zh-CN.md)、[Data](data.zh-CN.md)）。别的作品也会被拒绝，答复会说明它是什么。
+- `https://claude.ai/code/artifact/<id>` 和幻灯片的内容地址（`https://<uuid>.frame.claudeusercontent.com/…`）也可以；`#` 后面（比如 `#slide-…`）和 `?` 后面的部分会被忽略。
+- 不会发出你的任何东西：不用登录，不带 cookie。任何一步失败都不会写下任何东西。claude.ai 要求做只有浏览器才能通过的验证时，这次就复制不了（`download_failed`），过一会儿再试。
+
 ## Agent 怎么用
 
 - **类型 ID**：`slides`（`type_url: "open-artifacts://type/slides"`）
@@ -50,6 +69,7 @@
   - `project/slides/<id>.html` — 每页一个文件，只包含单个 `<section id="<id>">...</section>`（演讲者备注作为最后一个 `<aside>` 子节点；不含 `<html>`/`<head>`/`<body>`）。
   - `project/ds/<folder>/` — 安装设计系统时复制过来的 `tokens.json`、字体和素材。
 - **限制**：最多 500 页；单页不超过 1 MB；最多 4 个自定义字体族；单个上传媒体不超过 25 MB。
+- **来自 claude.ai**：claude.ai 上公开分享的幻灯片，用 `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}` 就能变成一个 slides 作品；有素材没搬过来时，结果的 `notes` 会写明（见[把 claude.ai 上的幻灯片搬过来](#把-claudeai-上的幻灯片搬过来)）。
 
 ### 多边形形状与图片框
 

@@ -7,7 +7,7 @@ defaultProjectInstallOrder: 60
 
 # Requirements for Outputs
 
-**Design guidance:** For styled spreadsheets (dashboard reports, branded workbooks), see `skills/design-foundations/SKILL.md` for the default accent color and chart colors. Reserve color for emphasis — most cells should use default black text on white. Use the accent color sparingly (header rows, key totals). Financial model color conventions below are industry-standard overrides and take priority.
+**Design guidance:** For styled spreadsheets (dashboard reports, branded workbooks), see `skills/design-foundations/SKILL.md` for the default accent color and chart colors. Reserve color for emphasis — most cells use the automatic text colour with no fill. Kortix opens a workbook in a light or a dark theme: a data table keeps a bold header with no fill, no banded rows and no font colours, so it reads in both. Use the accent color sparingly on dashboards (a key total, a chart). Financial model color conventions below are industry-standard overrides and take priority.
 
 ## User-Facing Delivery
 
@@ -211,9 +211,21 @@ ws.auto_filter.ref = f"A{header_row}:{get_column_letter(last_col)}{last_row}"
 
 ### Excel Tables
 
-For any contiguous data range with one header row + data rows, always create a formal Excel Table object instead of manual formatting. Tables provide automatic row banding, filters, structured references (e.g., `=SUM(Table1[Revenue])`), and auto-updating styles when rows are added or deleted. This makes manual alternating-row fills, manual auto-filter setup, and manual header styling unnecessary. Each sheet can have its own Table (use unique `displayName` values).
+A plain data table needs no styling beyond a bold header row: freeze it, give it a filter, and keep the gridlines. When formulas need structured references (e.g., `=SUM(Table1[Revenue])`), wrap the range in a formal Excel Table with the plain `TableStyleLight1` style and row stripes off. Never a banded or coloured table style (`TableStyleMedium*`, `TableStyleDark*`) and never manual alternating-row fills: they glow in a dark theme. Each sheet can have its own Table (use unique `displayName` values).
 
-When the sheet is purely a data table, data should start at A1 — the B2 layout rule applies to dashboards/reports with titles, not raw data tables. Use `openpyxl.worksheet.table.Table` with `TableStyleInfo` to create the table.
+When the sheet is purely a data table, data should start at A1 — the B2 layout rule applies to dashboards/reports with titles, not raw data tables.
+
+```python
+from openpyxl.styles import Font
+from openpyxl.worksheet.table import Table, TableStyleInfo
+
+for cell in ws[1]:
+    cell.font = Font(bold=True)
+ws.freeze_panes = "A2"
+table = Table(displayName="PeopleData", ref=f"A1:{get_column_letter(last_col)}{last_row}")
+table.tableStyleInfo = TableStyleInfo(name="TableStyleLight1", showRowStripes=False)
+ws.add_table(table)  # the Table carries the filter; without one, set ws.auto_filter.ref
+```
 
 When editing an existing file, **check for Table objects** (`ws.tables`) before writing formulas. If tables exist, **use structured table references in all formulas** instead of raw cell ranges. For example, use `=AVERAGE(PeopleData[Salary])` instead of `=AVERAGE('Sheet1'!N2:N500)`. For VLOOKUP, use `TableName[#All]` as the lookup array: `=VLOOKUP(A2,PeopleData[#All],3,FALSE)`. Structured references auto-adjust when rows are added or removed.
 
@@ -278,20 +290,18 @@ Apply consistent formatting to entire columns (both values and formulas):
 
 ### Alignment
 
+Leave alignment unset in a data table: text reads left, numbers and dates right, as Excel draws them. A header takes its column's alignment, so a number column's header is right-aligned.
+
 | Content | Horizontal | Notes |
 |---------|------------|-------|
-| Headers | Center | |
-| Numbers | Right | |
-| Short text | Center | Single words, status values |
-| Long text | Left | Sentences, descriptions; use `indent=1` for padding |
-| Dates | Center | |
+| Headers | As the column | Right over numbers, left over text |
+| Numbers | Right (default) | |
+| Text | Left (default) | |
+| Dates | Right (default) | |
 
 ```python
-# Numbers right-aligned
-cell.alignment = Alignment(horizontal='right', vertical='center')
-
-# Text with padding
-cell.alignment = Alignment(horizontal='left', vertical='center', indent=1)
+# A number column's header sits over its numbers
+ws.cell(row=1, column=salary_col).alignment = Alignment(horizontal='right')
 ```
 
 ### Column Width
@@ -320,13 +330,11 @@ def set_column_width(ws, col, min_width=12, max_width=50, padding=2):
 
 ### Row Height
 
-Set row heights explicitly for consistency (openpyxl doesn't auto-adjust):
+Leave data rows and a data table's header at the default height (15). Set a height only for a dashboard's title row or a wrapped text row:
 
 ```python
-ws.row_dimensions[1].height = 30   # Title row
-ws.row_dimensions[2].height = 20   # Subtitle row
-ws.row_dimensions[3].height = 25   # Header row
-# Data rows: default 15-18 is usually fine
+ws.row_dimensions[1].height = 30   # Dashboard title row
+ws.row_dimensions[20].height = 30  # A wrapped note
 ```
 
 ### Data Visualization

@@ -6,6 +6,12 @@ The package-level `CHANGELOG.md` (repository root) only summarises each release 
 Format: date-based releases (`YYYY-MM-DD`). Each entry lists the change type (Added, Changed, Deprecated,
 Removed, Fixed, Security), the file or feature affected (**bold**), and what changed and why.
 
+## [2026-12-08] - Console command: full `prestashop:module` name
+
+### Changed
+- **SKILL.md**, **README.md**, **references/validation.md**, **references/debugging.md**, **references/module-class-and-installer.md**, **references/services-and-di.md**, **references/theme-template-injection.md** - Replaced the `pr:mo` shortcut with the full `prestashop:module` command name (`php bin/console prestashop:module install|uninstall mymodule`)
+  - `pr:mo` is ambiguous in PrestaShop 9: the abbreviation matches several console commands, so Symfony refuses it and the install / uninstall examples failed as written
+
 ## [2026-11-03] - Grid JS: generic core-based init script (PS 8.0+ / 9.x)
 
 ### Changed

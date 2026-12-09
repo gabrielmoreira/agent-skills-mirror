@@ -39,6 +39,25 @@
 - **按时间点/画面位置留评论**：暂停在任意帧，在时间点或具体元素上钉一条评论（如“这里入场放慢半秒，主标题字号再大一点”），点击 **Send to agent**。
 - **导出**：打开 **Share → Export** 渲染并下载 MP4、GIF、MOV、独立 HTML 播放器或源码 ZIP。
 
+### 导入影片的源码 ZIP
+
+影片的源码 ZIP 可以在这里变回一部 Motion 影片：可以是用这个类型自己的导出（**Share → Export** 里的 **Code**）存下的，也可以是 claude.ai 上的 Motion 导出的。把 ZIP 交给你的 Agent（“导入这部影片：~/Downloads/launch.zip”），或者运行：
+
+```bash
+open-artifacts import ~/Downloads/launch.zip                     # 放进你的 Open Artifacts 文件夹
+open-artifacts import ~/Downloads/launch.zip --folder ./launch   # 放进你指定的文件夹
+```
+
+在 Open Artifacts Desktop 里，**文件 > 导入…**也能导入它。
+
+- 影片是这台电脑上的一个新 motion 作品，按影片标题命名（`film.json` 里的，或 claude.ai 的 `film/meta.json` 里的），所在文件夹按 ZIP 里的文件夹命名。
+- 保留的：成片脚本（`cut.js`，或 claude.ai 的 `film/script.js`）、`modules/` 里的每个模块（一个文档放不下的大模块，按影片存储的方式拆开），以及 `assets/` 里的图片、字体、视频片段和声音，它们会变成影片的上传素材。
+- 不提示就略过的，因为导出时会重新生成：说明文件、`index.html`、`score.mid`（配乐就是 `modules/score.js`）和 `fonts/`（播放器有自己的字体，页面会重新获取影片用到的 Google Fonts 字体）。
+- 其他文件也会略过，并列在答复的 `notes` 里：`open-artifacts import` 会把它们打印出来，Desktop 的“导入…”不会显示。
+- 素材的尺寸和备注不会恢复，回来的只有文件本身和它的类型。
+- 不能存成影片的 ZIP 会被拒绝，并写明是哪个 ZIP、哪个文件，什么都不会写下。比如 `film.json` 或 `film/meta.json` 里没有标题、模块或素材的文件名结尾影片不认识、文本不是 UTF-8、模块拆开后还是太大。导入时 ZIP 里的任何东西都不会运行。
+- 来回一趟：用 **Code** 存下的影片再导入，播放起来和原来一样。导出时，手改过的文字、颜色和字体已经写进影片的代码；成片脚本、模块和素材按存下时的样子回来，影片的时间是导出的时间。
+
 ## Agent 怎么用
 
 - **类型 ID**：`motion`（`type_url: "open-artifacts://type/motion"`）
@@ -51,6 +70,7 @@
   - `db/assets/<name>.json` — 上传的图片、字体、视频/音频素材（`/_blob/<id>`）
   - **页面手改记录（Agent 只读，禁止写入）**：`retyped.json`、`recolored.json`、`refaced.json`、`fetched-fonts.json`、`recut.json`、`retouched.json`、`laid.json`、`hand-titles.json`。
 - **限制**：1–24 个场景；片长最多 36000 秒（10 小时）；单文档不超过 200 KiB（超大模块拆分为 `<name>~1`…`~99`）；最多 500 个模块（总计 16 MiB）、96 个素材；单批最多 50 条写入 / 1 MB。
+- **从源码 ZIP 导入**：`open-artifacts import <file.zip> [--folder <dir>]`（Open Artifacts 自己的命令，经过守护进程）把影片的源码 ZIP（这个类型用 **Code** 导出的，或 claude.ai 上的 Motion 导出的）变成一个新的 motion 作品；答复的 `notes` 列出略过的文件（见[导入影片的源码 ZIP](#导入影片的源码-zip)）。`Artifact import` 只接受链接。
 
 ### 常用工作流与命令
 
