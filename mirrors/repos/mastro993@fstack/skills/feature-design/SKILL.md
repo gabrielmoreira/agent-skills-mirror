@@ -124,10 +124,10 @@ Send one closing reply. It is the first time the user hears the technical side, 
 
 **When the user runs it**, end the reply by asking, through the question tool, how to continue:
 
-1. **Open issues** on the project's tracker.
-2. **Implement now**, in a new session with a fresh context.
-3. **Both**: issues first, then the new session.
+1. **Build here**, from this session: work starts now, with this conversation still in context and each slice built by a fresh subagent.
+2. **Build in a new session** (a new thread or session): work starts clean, from the spec alone.
+3. **Open issues** on GitHub or the project's tracker, to build from later.
 
-When the user answers with a correction, apply it to the decisions, the ADRs, and the spec, then ask again. When they pick, commit the docs, then read [references/handoff.md](references/handoff.md) and follow the part for their pick. Implementation always goes to a new session: this one's context is full of exploration and rejected options, and the spec exists so the work can start clean.
+A build, here or in a new session, works straight from the spec's slices; issues come only from the third pick. When the user answers with a correction, apply it to the decisions, the ADRs, and the spec, then ask again. When they pick, commit the docs, then read [references/handoff.md](references/handoff.md) and follow the part for their pick.
 
 Done when, for a caller, the docs are committed and the closing reply with their paths is sent; for the user, the handoff they picked is complete, per that file.

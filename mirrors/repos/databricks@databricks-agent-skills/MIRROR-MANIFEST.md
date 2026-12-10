@@ -67,8 +67,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 5 | ✓ | [`experimental/databricks-lakehouse-mcp/SKILL.md`](experimental/databricks-lakehouse-mcp/SKILL.md) |
-| 6 | ✓ | [`experimental/lakeflow-unstructured/assets/workflow/AGENTS.md`](experimental/lakeflow-unstructured/assets/workflow/AGENTS.md) |
-| 7 | ✓ | [`experimental/lakeflow-unstructured/SKILL.md`](experimental/lakeflow-unstructured/SKILL.md) |
+| 6 | ✓ | [`experimental/lakeflow-extract/assets/workflow/AGENTS.md`](experimental/lakeflow-extract/assets/workflow/AGENTS.md) |
+| 7 | ✓ | [`experimental/lakeflow-extract/SKILL.md`](experimental/lakeflow-extract/SKILL.md) |
 | 8 | ✓ | [`experimental/spark-python-data-source/SKILL.md`](experimental/spark-python-data-source/SKILL.md) |
 | 9 | ✓ | [`plugins/databricks/antigravity/skills/databricks-ai-functions/SKILL.md`](plugins/databricks/antigravity/skills/databricks-ai-functions/SKILL.md) |
 | 10 | ✓ | [`plugins/databricks/antigravity/skills/databricks-ai-runtime/docker-images.md`](plugins/databricks/antigravity/skills/databricks-ai-runtime/docker-images.md) |

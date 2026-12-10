@@ -394,6 +394,8 @@ python3 "$PEER_SKILL_ROOT/scripts/peer.py" send '<original-sender>' reply.txt \
 python3 "$PEER_SKILL_ROOT/scripts/peer.py" coord finish --message-id '<original-id>'
 ```
 
+若收到来自 Antigravity 子代理的请求且 `peer.py reply` 报 `is a subagent/nested conversation`（exit 3），不要重跑 `reply`：按 `conversation_summaries.db` 的 `parent_conversation_id` 或 `peer.py list --provider antigravity` 定位其顶层父会话，以 `peer.py send antigravity:<top-level-parent> reply.txt --kind notice --topic <topic>` 回传协调结论，再显式执行 `peer.py coord finish --message-id '<original-id>'` 结清原入站行。
+
 原生工具覆盖原发送者时，回复仍走 `coord prepare` → 原生发送 → `coord commit`，不改走脚本 `send`：
 
 ```bash
@@ -553,7 +555,7 @@ Claude 宿主显示的 `<cross-session-message from-name="…">` 不走 `inspect
 
 已知当前 Claude Session ID 与入站 coordination ID 时，从该会话的精确宿主事件取件。
 宿主既可能在 wrapper 第二行写入 `[peer-message-id: <id>]`，也可能直接让
-`[peer-coordination: {...}]` 成为第一正文行；两种形状都必须按原始 `content` 保存：
+`[peer-coordination: {...}]` 成为第一正文行；以下形状均须按原始 `content` 保存：
 
 ```bash
 (

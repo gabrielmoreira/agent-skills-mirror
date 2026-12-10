@@ -1,4 +1,4 @@
-# Humanize KR — AI 한글 티 제거 하네스 (v2.5.0)
+# Humanize KR — AI 한글 티 제거 하네스 (v2.5.4)
 
 ## 프로젝트 개요
 
@@ -62,6 +62,7 @@ im-not-ai/
 │   ├── lexical_layer.py           # v2.4 어휘 레이어 — hints([어휘 점검] 블록, shim이 자동 호출) · restore(주입 낱말 문장 복원)
 │   ├── verify_change_rate.py      # 하위 호환 문자 변경률 게이트
 │   ├── build_quick_rules.py       # taxonomy quick 메타 → quick-rules.md 빌드 (ID 드리프트 차단)
+│   ├── build_webapp_skill.py      # v2.5.4 웹앱(Claude·ChatGPT Skills) 업로드 ZIP 빌드 — 릴리스 워크플로가 자산으로 첨부
 │   ├── build_social_preview_v2.py
 │   └── make_thumbnail.py
 ├── tests/                         # pytest — metrics 단위 + 청킹 + 빌드 sync + golden 픽스처
@@ -70,7 +71,7 @@ im-not-ai/
 ├── agents/                        # 서브에이전트 4종 (플러그인 컨벤션 — 루트 agents/*.md 가 전부 세션에 로드됨)
 │   ├── humanize-monolith.md       # 전 경로 공용 윤문 콜
 │   ├── humanize-diagnostician.md  # standard·heavy P1 진단 (지배 패턴 3~6개)
-│   ├── humanize-finalizer.md      # heavy P3 마무리 (의미 15항 + 자연성)
+│   ├── humanize-finalizer.md      # heavy P3 마무리 (의미 16항 + 자연성)
 │   └── korean-ai-tell-taxonomist.md  # 유지보수 (SSOT 갱신)
 ├── dev/agents/                    # 개발용 지원 5종 (scholar·distiller·gap-analyzer·metric-engineer·integrator) — 로더 범위 밖, --all-agents 전용
 ├── skills/                # 스킬 4종 (humanize-korean 오케스트레이터 + humanize·humanize-scan(정찰)·humanize-redo 진입)
@@ -78,7 +79,7 @@ im-not-ai/
 │       ├── SKILL.md               # 오케스트레이터 (route_hint 3경로 분기·shim 배선, quick_rules_path: ${CLAUDE_SKILL_DIR}/...)
 │       └── references/
 │           ├── quick-rules.md          # monolith 슬림 룰북 (build_quick_rules.py가 taxonomy에서 생성)
-│           ├── lexicon.json            # v2.4 어휘 사전(1.4) — 블라인드 평가 1·2점 111개 + 메인테이너 추가·재판정 4개 + 웹 조사 v2 68개(WEB-) = 183개 (힌트용 넓은 정규식 + 복원용 좁은 정규식 + 바꿀 때/둘 때/방식)
+│           ├── lexicon.json            # v2.4 어휘 사전(1.5) — 블라인드 평가 1·2점 111개 + 메인테이너 추가·재판정 4개 + 웹 조사 v2 68개(WEB-) + 이슈 제보 14개(ISS-) = 197개 (힌트용 넓은 정규식 + 복원용 좁은 정규식 + 바꿀 때/둘 때/방식)
 │           ├── quick-rules.header.md · quick-rules.footer.md  # 빌드 고정 템플릿
 │           ├── ai-tell-taxonomy.md     # SSOT — 10대분류 × 86 패턴(활성 85 + A-17 hold) (+ _quick 빌드 메타)
 │           ├── rewriting-playbook.md   # 카테고리별 치환 레시피
@@ -87,6 +88,7 @@ im-not-ai/
 │           ├── scholarship.md          # v2.0 학술 인용 외부 SSOT
 │           ├── roles/                  # Codex 런타임 역할 계약 3종
 │           └── web-service-spec.md     # 웹 확장 스펙 (옵션)
+├── webapp/skills/humanize-korean/SKILL.md  # 웹앱판 단일 호출 SKILL.md (ZIP 전용 — 플러그인 로더 범위 밖)
 ├── codex/skills/humanize-korean/  # Codex 전체 경로 오케스트레이터
 │   ├── SKILL.md                   # light·standard·heavy + 협업 에이전트/순차 폴백
 │   ├── agents/openai.yaml         # Codex UI 메타데이터
@@ -119,7 +121,7 @@ im-not-ai/
                      ↓ [shim --diagnosis] (청킹 필요 시에만 --chunk)
                    [humanize-monolith — shim이 청크 2+개 만든 경우에만 청크 병렬]
                      ↓ [verify_gates.py] (P2.5)
-                   [humanize-finalizer — 의미 15항 + 자연성, 국소 보정]
+                   [humanize-finalizer — 의미 16항 + 자연성, 국소 보정]
                    final.md(보정) + 09_finalize.json
     ↓ [scripts/restore_modality.py → scripts/strip_injected_commas.py — 서법·C-11 쉼표 국소 복원, 게이트 직전] — 모든 경로 공통
     ↓ [scripts/verify_gates.py — 구조 수렴 게이트 (exit code)] — 모든 경로 공통
@@ -136,7 +138,7 @@ im-not-ai/
 
 1. **humanize-monolith** — 전 경로 공용 윤문 콜. 한 콜에서 탐지·윤문·자체검증. 도구 호출 기본 3회(백업할 `final.md`가 있으면 그만큼 늘린다).
 2. **humanize-diagnostician** — standard·heavy P1 진단. 글 전체의 지배 패턴 3~6개를 본진 ID로 진단 → `02_diagnosis.md`.
-3. **humanize-finalizer** — heavy P3 마무리. 원문 직접 대조로 의미 15항 + 자연성(잔존·과윤문 양방향) 판정, 문제 구간만 국소 보정 → `09_finalize.json`. 도구 호출 최대 6회.
+3. **humanize-finalizer** — heavy P3 마무리. 원문 직접 대조로 의미 16항 + 자연성(잔존·과윤문 양방향) 판정, 문제 구간만 국소 보정 → `09_finalize.json`. 도구 호출 최대 6회.
 
 **유지보수 1종** (별도 명령으로만):
 

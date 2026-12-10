@@ -4,7 +4,7 @@ description: 使用 Tiana 创建和管理 Go 后端服务，读取及保存 Git 
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.34"
+  version: "1.0.40"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-function
 ---
@@ -27,13 +27,16 @@ metadata:
 
 涉及数据库 Token、第三方 API Key 等敏感配置时，必须先按[参数配置与生效](references/commands.md#参数配置与生效)配置，再按 [Go 后端服务开发](references/go-backend.md)读取与使用。参数更新无需重新编译，但要核对保存回执的应用状态和实际请求结果。
 
-数据库 Endpoint 使用明文参数；Token 和第三方密钥先按[用户密钥库](references/secrets.md)写入密钥，再保存为后端服务的密钥引用参数，不写入 Git、前端源码、业务响应或日志。缺少实际凭据时说明待配置项，不使用占位值宣称联调成功。Web 的数据访问方式、资源绑定与模板制作由 Tiana Web 负责。
+数据库 Endpoint 使用明文参数；数据库 Token、第三方密钥、会话签名密钥及租户/Group Token 等后端私有凭据先按[用户密钥库](references/secrets.md)写入密钥，再保存为后端服务的密钥引用参数，严禁写入 Git、前端源码、业务响应或日志（唯一例外：公网托管「函数直连」模式下为该 Function 单独签发的单实例 Function Token，仅作为前端公开入口凭据、不含用户身份，允许按 `tiana-web` 指引写入前端配置）。缺少实际凭据时说明待配置项，不使用占位值宣称联调成功。Web 的数据访问方式、资源绑定与模板制作由 Tiana Web 负责。
 
 后端服务需要访问 SQLite 时，必须先完成 [SQLite 访问配置](references/sqlite-backend.md)：从实例取得 Endpoint、用 CLI 创建 Instance Token、写入密钥库并配置参数，再发布函数和验证真实查询。执行前通过 `tiana token create --help` 核对配套 CLI 能力。
 
-调用方身份通过 SDK 从请求上下文读取，业务需要区分用户数据时使用该身份，不能相信请求体中自报的用户 ID。完成接口核验后，将所需调用身份与数据范围一并交给 Web skill 验证。
+**调用方身份与访问方式按所属 Web 托管模式分流：**
+- **标准站内托管（`tiana_site`）**：前端通过 `backend-apps.md` 的 `context.functions.fetch` 调用，后端通过 `function.CallerFromRequest(r)`（或 `caller.IsAppOwner()`）读取可信调用者；不能相信请求体中自报的用户 ID。
+- **公网托管（`--mode cloudflare`）+ Built-In Tiana Login**：无论前端走默认边缘同源反代（`fetch('/api/...')` + Cookie `__Host-app_session`，边缘代理**不剥离 `/api` 前缀**）还是用户明确要求的「函数直连」（`Authorization: Bearer <单实例 Function Token>` + `X-App-Session` Header），Go 后端代码**完全一致**——禁止调用 `function.CallerFromRequest(r)` / `caller.IsAppOwner()`，必须通过 `function.ReadConfig()` 读取参数 `TIANA_WEB_ID`（短 `data.id`，不含 `web-` 前缀）并按 [公网 Web 内置登录鉴权](references/go-backend.md#公网-web-内置登录鉴权)使用 `github.com/tianacloud/sdk-go/tianaauth` 离线验签并以 `tianaauth.PrincipalID(r.Context())` 隔离用户数据（函数直连模式另须核对 Function CORS 放行且不留未鉴权内部路由）。完成接口核验后，将所需调用身份与数据范围一并交给 Web skill 验证。
+- **公网托管（`--mode cloudflare`）+ 不启用 Built-In Tiana Login（公开免登录或业务自建登录）**：无需配置 `TIANA_WEB_ID` 或接入 `tianaauth`，公开接口直接处理请求，自建登录则在 Go 业务层自行校验业务会话头；同样禁止调用 `function.CallerFromRequest(r)`。
 
-App 作者专属的初始化和权限管理接口，按 [App 作者与初始权限](references/go-backend.md#app-作者与初始权限)使用 `caller.IsAppOwner()` 校验；作者指本次来源 Web 的创建者，与租户角色分开。前端的 `is_app_owner` 展示由 Tiana Web 负责。
+（站内模式 `tiana_site` 的 App 作者专属初始化与权限管理，按 [App 作者与初始权限](references/go-backend.md#app-作者与初始权限)使用 `caller.IsAppOwner()` 校验；作者指本次来源 Web 的创建者，与租户角色分开。前端 `is_app_owner` 展示由 Tiana Web 负责。）
 
 ## 文件存储
 

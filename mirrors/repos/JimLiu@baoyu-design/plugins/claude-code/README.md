@@ -87,7 +87,7 @@ settings. Without that, Claude Code asks before each write outside the working f
 | MCP server `open-artifacts` | `.mcp.json` | the `Artifact`, `ArtifactData` and `ArtifactComments` tools, through the local daemon |
 | Skill `/open-artifacts` | `skills/open-artifacts/` | how to pick the type, create, fill, check and show an artifact; carries the daemon |
 | Hooks | `hooks/hooks.json` | SessionStart, UserPromptSubmit and Stop: comments sent from the page reach Claude at session start, with your next message, or keep its turn going when they arrive while it works |
-| Monitor | `monitors/monitors.json` | while the session is open, a notice whenever comments wait for it, so Claude reads them without you asking |
+| Monitor | `monitors/monitors.json` | once the session has used the `/open-artifacts` skill, a notice whenever comments wait for it, so Claude reads them without you asking; a session that never uses the skill has none |
 
 ## Pages that ask a model
 
@@ -109,9 +109,22 @@ This entry was checked against one captured run of `claude`.
 
 Press "Send to agent" (or "Ask Claude") on the page. The comments reach the session that made the artifact: right
 away if Claude is working (the Stop hook continues its turn), as a monitor notice if the session is idle, or with your
-next message. Monitors run in interactive sessions only. The monitor (`open-artifacts watch`) ends by itself once
-the session's Claude Code process or the shell it ran in is gone, so a session that was closed or killed (on Windows
-Claude Code does not always stop it) leaves no Node.js process behind.
+next message.
+
+The monitor (`open-artifacts watch`) starts the first time the session uses the `/open-artifacts` skill (you type
+`/open-artifacts`, or Claude loads the skill by its full name, `open-artifacts:open-artifacts`, as its skill list
+shows it) and runs until the session ends. A session that never uses the skill has
+no monitor. Neither has a session that made artifacts with the tools alone, or one you resumed, until it uses the
+skill: comments still reach it while Claude works and with your next message, but an idle session gets no notice.
+Monitors run in interactive sessions only. The monitor ends by itself once the session's Claude Code process or the
+shell it ran in is gone, so a session that was closed or killed (on Windows Claude Code does not always stop it)
+leaves no Node.js process behind.
+
+**`/goal` and apps that wait for a session to finish.** While the monitor runs, Claude Code counts it as background
+work: `/goal` keeps deferring its check, and an app that waits until no background task runs (an Orca automation, for
+one) does not see the session finish. Sessions that never use the skill are not affected. In a session that did, stop
+the monitor from Claude Code's task list (↓, Enter, then `x`): it stays off for the rest of that session, and comments
+still reach Claude while it works and with your next message.
 
 **Channels (optional).** Claude Code's channels push messages into a running session. To use one instead of the
 monitor, add `"--channel"` to the server's `args` in `.mcp.json` and start Claude Code with

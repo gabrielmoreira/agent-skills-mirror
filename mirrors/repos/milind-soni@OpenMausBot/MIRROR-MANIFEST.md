@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 192 file(s) materialized.
+Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 197 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 192 |
+| Files         | 197 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -250,9 +250,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 187 | ✓ | [`skills/video-studio/manifest.json`](skills/video-studio/manifest.json) |
 | 188 | ✓ | [`skills/video-studio/SKILL.md`](skills/video-studio/SKILL.md) |
 | 189 | ✓ | [`skills/video-studio/storyboard.html`](skills/video-studio/storyboard.html) |
-| 190 | → | [`DESIGN.md`](DESIGN.md) |
-| 191 | → | [`docs/localization.md`](docs/localization.md) |
-| 192 | → | [`docs/verification/README.md`](docs/verification/README.md) |
+| 190 | ✓ | [`skills/wrap-api/manifest.json`](skills/wrap-api/manifest.json) |
+| 191 | ✓ | [`skills/wrap-api/mcp-stdio.mjs`](skills/wrap-api/mcp-stdio.mjs) |
+| 192 | ✓ | [`skills/wrap-api/server.example.mjs`](skills/wrap-api/server.example.mjs) |
+| 193 | ✓ | [`skills/wrap-api/SKILL.md`](skills/wrap-api/SKILL.md) |
+| 194 | ✓ | [`skills/wrap-api/try.mjs`](skills/wrap-api/try.mjs) |
+| 195 | → | [`DESIGN.md`](DESIGN.md) |
+| 196 | → | [`docs/localization.md`](docs/localization.md) |
+| 197 | → | [`docs/verification/README.md`](docs/verification/README.md) |
 
 ---
 

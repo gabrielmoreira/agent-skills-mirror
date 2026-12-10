@@ -11,7 +11,7 @@ After installing oh-my-agent, your project gains two core directory trees: `.age
 
 ## Representative directory tree
 
-The tree below shows the shared resources and representative domain skills in detail. The current catalog has 32 skill directories; omitted skills follow the same `SKILL.md` plus optional `resources/`, `stack/`, or skill-specific directory pattern. Treat the live `.agents/` tree as authoritative when a generated or optional file is absent.
+The tree below shows the shared resources and representative domain skills in detail. Omitted skills follow the same `SKILL.md` plus optional `resources/`, `stack/`, or skill-specific directory pattern. Treat the live `.agents/` tree as authoritative when a generated or optional file is absent.
 
 ```text
 your-project/
@@ -171,7 +171,6 @@ your-project/
 │   │   │   │   └── memory-schema.md
 │   │   │   ├── scripts/
 │   │   │   │   ├── spawn-agent.sh
-│   │   │   │   ├── parallel-run.sh
 │   │   │   │   └── verify.sh
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
@@ -188,19 +187,17 @@ your-project/
 │   │           ├── merge-risk.md
 │   │           └── ...
 │   │
-│   ├── workflows/                    ← 20 process definitions
+│   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
-│   │   ├── orchestrate.md             ← Persistent: automated parallel execution
-│   │   ├── work.md                    ← Persistent: step-by-step coordination
+│   │   ├── work.md                    ← Persistent: plan, parallel dispatch, QA review
 │   │   ├── ultrawork.md               ← Persistent: 5-phase quality workflow
-│   │   ├── ralph.md                   ← Deprecated alias of oma-mode
 │   │   ├── plan.md / brainstorm.md / architecture.md
 │   │   ├── deepinit.md / review.md / security.md / debug.md / design.md
 │   │   ├── scm.md / stack-set.md / convert.md
 │   │   ├── docs.md / explain.md / recap.md / schedule.md / video.md
 │   │   └── ...                         ← Keep this list aligned with `.agents/workflows/`
 │   │
-│   ├── agents/                        ← 12 checked-in subagent definitions
+│   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
 │   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
 │   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
@@ -210,10 +207,8 @@ your-project/
 │   │
 │   ├── results/                       ← Plans, claims, reports, and generated artifacts
 │   ├── state/                         ← Active workflow state files
-│   │   ├── orchestrate-state-{sessionId}.json ← (exists only while the workflow is active)
-│   │   ├── work-state-{sessionId}.json
+│   │   ├── work-state-{sessionId}.json    ← (exists only while the workflow is active)
 │   │   ├── ultrawork-state-{sessionId}.json
-│   │   ├── ralph-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
 │   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
@@ -266,20 +261,19 @@ This is the core directory. Everything agents need lives here. It is the only di
 - `language`: Response language code (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
 - `date_format`: Timestamp format string (`ISO`, `US`, or `EU`; default `ISO`)
 - `timezone`: IANA timezone identifier; omitted values use the system timezone
-- `model_preset`: Active model preset key (`auto` by default, or a fixed/custom preset)
+- `model_preset`: Active model preset key (`auto` by default, or a fixed built-in preset)
 - `providers`: Capability providers for docs, web, code intelligence, and semantic memory
 - `auto_update_cli`: Background update check (default `true`, opt out with `false`)
 - `telemetry`: Vendor telemetry opt-in (default `false`)
 - `mcp.devtools_browsers`: Optional browser list; unset preserves existing entries
 - `agents`: Optional per-agent overrides (object-only `AgentSpec`)
 - `models`: Optional user-defined model slugs
-- `custom_presets`: Optional user-defined presets with optional `extends:`
 
 This list covers the most common keys. See the [configuration reference](../guide/configuration-reference.md) for the supported keys, their types, and defaults, and [oma-config semantics](../guide/oma-config-semantics.md) for how the `oma-config.yaml` and its local overlay files combine.
 
 ### skills/
 
-Where skill expertise lives. There are 32 skill directories plus `_shared` resources in the current catalog; the `all` preset derives from this live tree.
+Where skill expertise lives. It holds the skill directories plus `_shared` resources; the `all` preset derives from this live tree.
 
 **`_shared/`**: Resources used by all agents:
 - `core/`: Execution policy, code-intelligence rules, routing, context loading, prompt structure, clarification protocol, context budget, difficulty assessment, quality principles, test approach, vendor detection, session metrics, common checklist, lessons learned, API contract templates
@@ -293,19 +287,19 @@ Where skill expertise lives. There are 32 skill directories plus `_shared` resou
 
 ### workflows/
 
-20 Markdown files defining slash command behavior. Each file contains:
+Markdown files defining slash command behavior. Each file contains:
 - YAML frontmatter with `description`
 - Mandatory rules section (response language, step ordering, MCP tool requirements)
 - Vendor detection instructions
 - Step-by-step execution protocol
 - Gate definitions (for persistent workflows)
 
-Persistent workflows: `oma-mode.md`, `orchestrate.md`, `work.md`, `ultrawork.md`, and `ralph.md`.
+Persistent workflows: `oma-mode.md`, `work.md`, and `ultrawork.md`.
 Non-persistent workflows include `plan.md`, `brainstorm.md`, `architecture.md`, `deepinit.md`, `review.md`, `security.md`, `debug.md`, `design.md`, `scm.md`, `stack-set.md`, `convert.md`, `docs.md`, `explain.md`, `recap.md`, `schedule.md`, and `video.md`.
 
 ### agents/
 
-12 subagent definition files used when spawning agents via the Agent tool (Claude Code) or CLI, plus per-vendor settings in `variants/`. Each file defines:
+Subagent definition files used when spawning agents via the Agent tool (Claude Code) or CLI, plus per-vendor settings in `variants/`. Each file defines:
 - Frontmatter: `name`, `description`, `skills` (which skill to load)
 - Execution protocol reference (result contract and run-scoped result file)
 - Architecture summary
@@ -314,17 +308,17 @@ Non-persistent workflows include `plan.md`, `brainstorm.md`, `architecture.md`, 
 
 ### plan-\{sessionId\}.json
 
-Generated by the `/plan` workflow. Contains the structured task breakdown with agent assignments, priorities, dependencies, and acceptance criteria. Consumed by `/orchestrate` and `/work`. The companion human-readable tracker lives at `docs/plans/work/{NNN}-{name}.md` (lifecycle via the `Status` field). Retained approach proposals and decisions live under `docs/decisions/{NNN}-{name}.md`.
+Generated by the `/plan` workflow. Contains the structured task breakdown with agent assignments, priorities, dependencies, and acceptance criteria. Consumed by `/work`. The companion human-readable tracker lives at `docs/plans/work/{NNN}-{name}.md` (lifecycle via the `Status` field). Retained approach proposals and decisions live under `docs/decisions/{NNN}-{name}.md`.
 
 ### state/
 
 Active workflow state files for persistent workflows. These JSON files exist only while a persistent workflow is running. Deleting them (or saying "workflow done") deactivates the workflow.
 
-The `state/memories/` subdirectory is the canonical coordination memory store: orchestrator session state, task board, per-agent progress and result files, session metrics, and cost telemetry. It is the path the dashboards watch and the CLI resolves first (older projects fall back to the legacy `.serena/memories/` location). See [.agents/state/memories/: runtime state](#agentsstatememories-runtime-state) below.
+The `state/memories/` subdirectory is the canonical coordination memory store: orchestrator session state, task board, per-agent progress and result files, session metrics, and cost telemetry. It is the path the CLI resolves first (older projects fall back to the legacy `.serena/memories/` location). See [.agents/state/memories/: runtime state](#agentsstatememories-runtime-state) below.
 
 ### results/
 
-Agent result files. Created by completed agents with status (completed/failed), summary, files changed, and acceptance criteria checklist. Read by the orchestrator during collection and by dashboards for monitoring.
+Agent result files. Created by completed agents with status (completed/failed), summary, files changed, and acceptance criteria checklist. Read by the orchestrator during collection.
 
 ### mcp.json
 
@@ -447,7 +441,7 @@ You can run any handler chain against a real payload without triggering the live
 
 ```bash
 # Inspect what keyword-detector injects for a given prompt
-echo '{"prompt":"orchestrate the auth feature","cwd":"/path/to/project"}' \
+echo '{"prompt":"ultrawork the auth feature","cwd":"/path/to/project"}' \
   | oma hook run --vendor claude --event UserPromptSubmit
 
 # Test a pre_tool block (Bash tool)
@@ -477,7 +471,7 @@ Subagent definitions formatted for Claude Code's Agent tool, generated from `.ag
 
 ## .agents/state/memories/: runtime state
 
-Where agents write their progress during orchestration sessions. This is the canonical coordination memory store; the CLI resolves it first and falls back to the legacy `.serena/memories/` path for projects created before the move. Session and task-board files include the session ID; progress and result files include the agent, task, run, and session IDs. This directory is watched by dashboards for real-time updates.
+Where agents write their progress during orchestration sessions. This is the canonical coordination memory store; the CLI resolves it first and falls back to the legacy `.serena/memories/` path for projects created before the move. Session and task-board files include the session ID; progress and result files include the agent, task, run, and session IDs.
 
 | File | Owner | Purpose |
 |------|-------|---------|

@@ -50,6 +50,12 @@ logs `reviewed_pr_activity_cursor_drift` with the expected and two observed
 version/count/digest cursors, distinguishing stable drift from a change between
 reads. It never logs review bodies and still refuses publication on drift.
 
+When a restricted review records a security concern or asks for security attention,
+its public comment asks a maintainer to discuss the details privately. It includes
+the review version, but no findings, paths, evidence, history or other review
+prose. This changes only the comment, not the report, labels, review cadence or
+stale-close checks.
+
 Explicit manual reports carry `publication_policy: record_comment_only`. Their
 publisher permits the selected durable comment and canonical report/plan/packet
 tuple, plus owned coordination. It suppresses automation action markers and
@@ -223,8 +229,8 @@ the matching lease and retains its marker for publication. When the automatic
 receipt is available, a separate lease links to that receipt for current status.
 Its start event remains searchable for orphan recovery. Successful generation
 updates the receipt, not the lease or verdict. The receipt writer checks the pull
-request's live state even when generation produced a report. If the pull
-request closed during review, the receipt explains that no verdict was published.
+request's live state before announcing review start or completion. If the pull
+request has closed, the receipt explains that no verdict was published instead.
 Receipt edits use the shared bounded retry policy for transient GitHub failures.
 After retries are exhausted, failure to persist either terminal state leaves the
 workflow durably failed while queue completion still prevents a review loop. Scheduled PR claims recover the same trusted receipt and bind its

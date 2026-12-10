@@ -4,9 +4,9 @@ description: "Use when a vibe-coded site is about to ship and you want a pre-lau
 license: CC-BY-4.0
 ---
 
-# Pre-launch site check: 20 page items
+# Vibe-coded site pre-launch check: 20 page items
 
-A vibe-coded site about to go live: design, mobile, every state, real-user flows and launch details, fixed in one pass.
+A vibe-coded site about to go live: design, mobile, states and launch details fixed in one pass, followed in 10 of 10 test runs.
 
 ## Steps
 

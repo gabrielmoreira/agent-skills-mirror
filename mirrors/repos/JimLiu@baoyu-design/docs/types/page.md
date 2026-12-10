@@ -10,7 +10,10 @@
 
 - **Your own page, whole**: no template, framework or build step. The page's `<title>` is the artifact's title.
 - **Runtime capabilities you declare**: the page asks `window.openArtifacts.use("db")` (`window.claude` is the same object, for pages written for claude.ai) for a small shared database, uploads, a file to save, who is viewing, live messages between open views, comments, one of your model sources (`sample`) and tools of your connectors (`mcp`). Only what the agent declares is granted, and you allow models and connectors yourself.
-- **Live**: every open view reloads when `index.html` or the declaration changes; database writes show in every view at once.
+- **Live**: every open view reloads when `index.html` or the declaration changes, keeping its scroll, the focused field and what was typed in it; database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
+- **Views you can link to**: a page that shows its views by `#name` (`#q3-costs`) puts the name in the Shell's address as you move between them, so a reload or a copied link opens the same view.
+- **Found by what it does**: the library's search and the agent's `Artifact list` match a page's `<meta name="description">` as well as its title.
+- **A picture of its own**: a page can name its library and share thumbnail, with one for the dark scheme (`<link rel="artifact-thumbnail" href="thumb.png">`); one you pick in Edit details still wins.
 - **Comments**: with `comments` declared, threads are kept beside the page and answered by the agent.
 - **On a site too**: a page published to a site (self-hosted Node, or Cloudflare) runs there for everyone it is shared with, each person on a page host of their own; the database, comments and uploads sync both ways with this computer.
 
@@ -40,7 +43,7 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 
 - The copy is a new page artifact of this computer, named from the page's `<title>` (`claude-page` without one); an agent opens it for you. Changing it changes nothing on claude.ai.
 - The page must be shared publicly, with anyone who has the link; otherwise the copy is refused (`not_found`). Ask its owner to share it that way.
-- What comes over: the document claude.ai serves, as the copy's `index.html`, without the runtime claude.ai puts into it (the block from `<!-- frame-runtime -->` to `<!-- /frame-runtime -->` right after `<head>`). A page written without a `<head>` of its own keeps the one claude.ai wraps it in. Pictures and files it loads from claude.ai's uploads (`/_blob/<id>`) become the copy's own uploads; one claude.ai no longer has is left out, and the answer names it. Here the page runs on this computer's runtime: `window.claude` is the same object as `window.openArtifacts`.
+- What comes over: the document claude.ai serves, as the copy's `index.html`, without the runtime claude.ai puts into it (the block from `<!-- frame-runtime -->` to `<!-- /frame-runtime -->` right after `<head>`, or at the very start of a file written without one). A page Claude built with files beside its `index.html` (its script in `app.js`, say) comes over with each of them at the same path, every HTML file of it without that runtime too, and each checked against the size and sha256 claude.ai lists for it. A page written without a `<head>` of its own keeps the one claude.ai wraps it in. Pictures and files it loads from claude.ai's uploads (`/_blob/<id>`) become the copy's own uploads; one claude.ai no longer has is left out, and the answer names it. Here the page runs on this computer's runtime: `window.claude` is the same object as `window.openArtifacts`.
 - What does not: the capabilities the page declared on claude.ai and the data it stored there, and comments. A page that calls `use()` gets `null` for every capability until capabilities are declared here: the answer says so in a note, and an agent declares the ones the page needs ([The `capabilities` argument](#the-capabilities-argument)).
 - Fonts claude.ai serves to the page through its runtime do not come over: text set in them shows in another font.
 - Pages, [design canvases](design.md#bring-a-design-over-from-claudeai), [slide decks](slides.md#bring-a-deck-over-from-claudeai) and [design systems](design-system.md#bring-a-design-system-over-from-claudeai) copy this way. A Claude doc, sheet, whiteboard or dashboard is refused (`unsupported`): its content stays on claude.ai, and what its link shares is only Claude's editor. The answer says how to bring it over instead ([Docs](docs.md), [Sheets](sheets.md), [Whiteboard](whiteboard.md), [Data](data.md)). Another kind is refused too, and the answer says what it is.
@@ -104,13 +107,17 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 ### Key rules for agents
 
 1. Write one self-contained document: inline CSS and scripts or put them in files beside it; a CDN may not load.
-2. Give it a `<title>`.
+2. Give it a `<title>`, and right after it a `<meta name="description">` of two to four plain sentences (what the page is, what someone does on it, how it looks, other names for it). Keep the description true on every change, and name nobody in it.
 3. Ask for each capability with `await window.openArtifacts.use(name)` and handle `null`.
 4. Keep state that must last or be shared in `db`, not `localStorage`.
 5. Never write `.artifact.json`, `db/`, `history/`, `comments.json` or names starting with `.` or `_` yourself.
 6. `artifact.publish(html)` from the page replaces `index.html` only if nobody else changed it since that view loaded (else `conflict`); every view reloads. A page that sends its own `outerHTML` gets back the file it was written as: the runtime served in its `<head>` is not saved.
 7. Design it: nothing styles a page for you. Read the type's `artifact-type/reference/design.md` before writing the page (start from the subject and its real content, colour and type as tokens with a dark set, system fonts or font files beside the page, works from 360px wide, complete when loaded, designed loading and empty states), `diagrams.md` before a drawn figure and `charts.md` before a chart.
-8. Look at it once before handing over: `Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` returns the path of a PNG of the page (see below); also one read of what the page stored, and `name: "info"` for its files and declaration.
+8. Look at it once before handing over: `Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` returns the path of a PNG of the page (see below); also one read of what the page stored, and `name: "info"` for its files and declaration. One pass of fixes, no loop: for a chart page the look goes to the chart, and a calculator-like page may also run its calculation once as a pure function.
+9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`; `hot.accept(update => …)` lets it take a change in place ([`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)).
+10. When changing a page, what people saved must still load: keep `db` shapes, `localStorage` keys and ids, or convert them. Data over about 100 KB goes beside the page as `.csv` or `.json` and is fetched.
+11. Route on `#name` only for views worth linking to; `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` belong to the Shell.
+12. A thumbnail only when you ask for one: a PNG or JPEG next to the page, roughly 1200×630 and no bigger than 1 MB, named by `<link rel="artifact-thumbnail">` within the first 8 KB of the page's `index.html`, plus one with `media="(prefers-color-scheme: dark)"`.
 
 ### A picture of the page (`snapshot`)
 
@@ -133,8 +140,8 @@ The type ships three short guides in `artifact-type/reference/`, beside `capabil
 
 | File | Covers |
 | --- | --- |
-| `design.md` | How much design a request wants, starting from the subject, tokens and both themes, type without remote fonts, layout down to phone width, the first frame and its loading, empty and cannot-save states, pages people operate, motion, wording, the looks a generated page falls into, changing an existing page. |
-| `diagrams.md` | When a figure is worth drawing, what to draw (the mechanism, the difference between options, labelled arrows), and how to hand-write it as inline SVG that follows the theme. |
+| `design.md` | How much design a request wants (and checking the plan of a page with a point of view against generic looks), starting from the subject, tokens and both themes, type without remote fonts, layout down to phone width, the first frame and its loading, empty and cannot-save states, pages people operate (actions that need a click, `mailto:` and `tel:` links, forms, sideways carousels), motion, wording and the tics of generated prose, the looks a generated page falls into, library versions, changing an existing page. |
+| `diagrams.md` | When a figure is worth drawing, what to draw (the mechanism, the difference between options, labelled arrows), and how to hand-write it as inline SVG that follows the theme (Mermaid and DOT source is not rendered). |
 | `charts.md` | Whether it is a chart at all, the form for each job, one honest scale, marks, colour by job with a second signal beside colour, hover and accessibility, drawing without a remote library. |
 
 You can ask for any of it by name ("make it less generic", "add a diagram of the flow", "chart the votes by day").

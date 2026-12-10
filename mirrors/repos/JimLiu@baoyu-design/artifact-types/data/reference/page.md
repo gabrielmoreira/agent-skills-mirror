@@ -60,8 +60,9 @@ Scripts get `d3` v7 (all but d3-dsv, d3-fetch, d3-polygon and d3-random) and `da
 - `dash.calc(id, {inputs, fn, title, description})` declares a value worked out from datasets, such as a share or a
   total. It is read like a dataset. One that returns rows is marked as a dataset is, so several numbers can be one row
   of one calc. One that returns a single value is marked by its id alone, and a record's fields can't be marked. `fn`
-  gets each input's rows and returns plain data. A source that holds a value instead of rows (a JSON object, say)
-  gives that value, as another calc does, and a text file `[]`. It runs again when an input changes, and when a
+  gets each input's rows and returns plain data. List each source `fn` reads once in `inputs`; one that takes no
+  arguments and reads no source can leave `inputs` out or pass `[]`. A source that holds a value instead of rows (a
+  JSON object, say) gives that value, as another calc does, and a text file `[]`. It runs again when an input changes, and when a
   filter does if `fn` calls `dash.params()`. Anything else it
   uses goes stale in silence. Readers see `fn`'s text, so name its parameters, as in `(signups, targets) =>`. An
   input that didn't load stops it with status `"error"`, except that when every input that stopped it is `"connect"`

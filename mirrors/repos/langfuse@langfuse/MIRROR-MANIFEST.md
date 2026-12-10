@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langfuse/langfuse` — 26 default patterns, 4 followed patterns, 275 file(s) materialized.
+Mirror of `langfuse/langfuse` — 26 default patterns, 4 followed patterns, 276 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langfuse/langfuse` — 26 default patterns, 4 followed patterns, 275 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 275 |
+| Files         | 276 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -303,40 +303,41 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 239 | ✓ | [`web/src/features/experiments/components/filters/README.md`](web/src/features/experiments/components/filters/README.md) |
 | 240 | ✓ | [`web/src/features/feature-flags/README.md`](web/src/features/feature-flags/README.md) |
 | 241 | ✓ | [`web/src/features/global-time-range/README.md`](web/src/features/global-time-range/README.md) |
-| 242 | ✓ | [`web/src/features/in-app-agent/README.md`](web/src/features/in-app-agent/README.md) |
-| 243 | ✓ | [`web/src/features/mcp/README.md`](web/src/features/mcp/README.md) |
-| 244 | ✓ | [`web/src/features/prompts/README.md`](web/src/features/prompts/README.md) |
-| 245 | ✓ | [`web/src/features/prompts/server/actions/README.md`](web/src/features/prompts/server/actions/README.md) |
-| 246 | ✓ | [`web/src/features/public-api/README.md`](web/src/features/public-api/README.md) |
-| 247 | ✓ | [`web/src/features/README.md`](web/src/features/README.md) |
-| 248 | ✓ | [`web/src/features/score-analytics/README.md`](web/src/features/score-analytics/README.md) |
-| 249 | ✓ | [`web/src/features/scores/README.md`](web/src/features/scores/README.md) |
-| 250 | ✓ | [`web/src/features/search-bar/README.md`](web/src/features/search-bar/README.md) |
-| 251 | ✓ | [`web/src/features/skills/README.md`](web/src/features/skills/README.md) |
-| 252 | ✓ | [`web/src/features/slack/AGENTS.md`](web/src/features/slack/AGENTS.md) |
-| 253 | ✓ | [`web/src/features/slack/README.md`](web/src/features/slack/README.md) |
-| 254 | ✓ | [`web/src/features/telemetry/README.md`](web/src/features/telemetry/README.md) |
-| 255 | ✓ | [`web/src/features/topics/README.md`](web/src/features/topics/README.md) |
-| 256 | ✓ | [`web/src/features/trace-graph-view/README.md`](web/src/features/trace-graph-view/README.md) |
-| 257 | ✓ | [`web/src/features/traces/components/AdvancedJsonViewer/docs/README.md`](web/src/features/traces/components/AdvancedJsonViewer/docs/README.md) |
-| 258 | ✓ | [`web/src/features/traces/README.md`](web/src/features/traces/README.md) |
-| 259 | ✓ | [`web/src/features/tracing-tables/README.md`](web/src/features/tracing-tables/README.md) |
-| 260 | ✓ | [`web/src/pages/api/billing/README.md`](web/src/pages/api/billing/README.md) |
-| 261 | ✓ | [`web/src/pages/api/public/otel/otlp-proto/README.md`](web/src/pages/api/public/otel/otlp-proto/README.md) |
-| 262 | ✓ | [`web/src/utils/chatml/README.md`](web/src/utils/chatml/README.md) |
-| 263 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
-| 264 | ✓ | [`worker/src/__tests__/chatml/framework-traces/README.md`](worker/src/__tests__/chatml/framework-traces/README.md) |
-| 265 | ✓ | [`worker/src/backgroundMigrations/README.md`](worker/src/backgroundMigrations/README.md) |
-| 266 | ✓ | [`worker/src/features/otel-ingestion/README.md`](worker/src/features/otel-ingestion/README.md) |
-| 267 | ✓ | [`worker/src/features/topics/README.md`](worker/src/features/topics/README.md) |
-| 268 | ✓ | [`worker/src/features/traceDispatch/README.md`](worker/src/features/traceDispatch/README.md) |
-| 269 | ✓ | [`worker/src/scripts/refillQueueEvent/README.md`](worker/src/scripts/refillQueueEvent/README.md) |
-| 270 | ✓ | [`worker/src/scripts/replayIngestionEvents/README.md`](worker/src/scripts/replayIngestionEvents/README.md) |
-| 271 | ✓ | [`worker/src/scripts/replayIngestionEventsV2/README.md`](worker/src/scripts/replayIngestionEventsV2/README.md) |
-| 272 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 273 | → | [`ee/README.md`](ee/README.md) |
-| 274 | → | [`packages/native/README.md`](packages/native/README.md) |
-| 275 | → | [`README.md`](README.md) |
+| 242 | ✓ | [`web/src/features/in-app-agent/components/HaloAutomations/README.md`](web/src/features/in-app-agent/components/HaloAutomations/README.md) |
+| 243 | ✓ | [`web/src/features/in-app-agent/README.md`](web/src/features/in-app-agent/README.md) |
+| 244 | ✓ | [`web/src/features/mcp/README.md`](web/src/features/mcp/README.md) |
+| 245 | ✓ | [`web/src/features/prompts/README.md`](web/src/features/prompts/README.md) |
+| 246 | ✓ | [`web/src/features/prompts/server/actions/README.md`](web/src/features/prompts/server/actions/README.md) |
+| 247 | ✓ | [`web/src/features/public-api/README.md`](web/src/features/public-api/README.md) |
+| 248 | ✓ | [`web/src/features/README.md`](web/src/features/README.md) |
+| 249 | ✓ | [`web/src/features/score-analytics/README.md`](web/src/features/score-analytics/README.md) |
+| 250 | ✓ | [`web/src/features/scores/README.md`](web/src/features/scores/README.md) |
+| 251 | ✓ | [`web/src/features/search-bar/README.md`](web/src/features/search-bar/README.md) |
+| 252 | ✓ | [`web/src/features/skills/README.md`](web/src/features/skills/README.md) |
+| 253 | ✓ | [`web/src/features/slack/AGENTS.md`](web/src/features/slack/AGENTS.md) |
+| 254 | ✓ | [`web/src/features/slack/README.md`](web/src/features/slack/README.md) |
+| 255 | ✓ | [`web/src/features/telemetry/README.md`](web/src/features/telemetry/README.md) |
+| 256 | ✓ | [`web/src/features/topics/README.md`](web/src/features/topics/README.md) |
+| 257 | ✓ | [`web/src/features/trace-graph-view/README.md`](web/src/features/trace-graph-view/README.md) |
+| 258 | ✓ | [`web/src/features/traces/components/AdvancedJsonViewer/docs/README.md`](web/src/features/traces/components/AdvancedJsonViewer/docs/README.md) |
+| 259 | ✓ | [`web/src/features/traces/README.md`](web/src/features/traces/README.md) |
+| 260 | ✓ | [`web/src/features/tracing-tables/README.md`](web/src/features/tracing-tables/README.md) |
+| 261 | ✓ | [`web/src/pages/api/billing/README.md`](web/src/pages/api/billing/README.md) |
+| 262 | ✓ | [`web/src/pages/api/public/otel/otlp-proto/README.md`](web/src/pages/api/public/otel/otlp-proto/README.md) |
+| 263 | ✓ | [`web/src/utils/chatml/README.md`](web/src/utils/chatml/README.md) |
+| 264 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
+| 265 | ✓ | [`worker/src/__tests__/chatml/framework-traces/README.md`](worker/src/__tests__/chatml/framework-traces/README.md) |
+| 266 | ✓ | [`worker/src/backgroundMigrations/README.md`](worker/src/backgroundMigrations/README.md) |
+| 267 | ✓ | [`worker/src/features/otel-ingestion/README.md`](worker/src/features/otel-ingestion/README.md) |
+| 268 | ✓ | [`worker/src/features/topics/README.md`](worker/src/features/topics/README.md) |
+| 269 | ✓ | [`worker/src/features/traceDispatch/README.md`](worker/src/features/traceDispatch/README.md) |
+| 270 | ✓ | [`worker/src/scripts/refillQueueEvent/README.md`](worker/src/scripts/refillQueueEvent/README.md) |
+| 271 | ✓ | [`worker/src/scripts/replayIngestionEvents/README.md`](worker/src/scripts/replayIngestionEvents/README.md) |
+| 272 | ✓ | [`worker/src/scripts/replayIngestionEventsV2/README.md`](worker/src/scripts/replayIngestionEventsV2/README.md) |
+| 273 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 274 | → | [`ee/README.md`](ee/README.md) |
+| 275 | → | [`packages/native/README.md`](packages/native/README.md) |
+| 276 | → | [`README.md`](README.md) |
 
 ---
 

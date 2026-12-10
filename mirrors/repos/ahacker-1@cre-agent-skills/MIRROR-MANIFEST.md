@@ -175,20 +175,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`claude-code-plugins/cre-asset-management/SKILL.md`](claude-code-plugins/cre-asset-management/SKILL.md) |
-| 2 | ✓ | [`claude-code-plugins/cre-brokerage/SKILL.md`](claude-code-plugins/cre-brokerage/SKILL.md) |
-| 3 | ✓ | [`claude-code-plugins/cre-capital-markets/SKILL.md`](claude-code-plugins/cre-capital-markets/SKILL.md) |
-| 4 | ✓ | [`claude-code-plugins/cre-closing/SKILL.md`](claude-code-plugins/cre-closing/SKILL.md) |
-| 5 | ✓ | [`claude-code-plugins/cre-development/SKILL.md`](claude-code-plugins/cre-development/SKILL.md) |
-| 6 | ✓ | [`claude-code-plugins/cre-document-ingestion/SKILL.md`](claude-code-plugins/cre-document-ingestion/SKILL.md) |
-| 7 | ✓ | [`claude-code-plugins/cre-due-diligence/SKILL.md`](claude-code-plugins/cre-due-diligence/SKILL.md) |
-| 8 | ✓ | [`claude-code-plugins/cre-financing/SKILL.md`](claude-code-plugins/cre-financing/SKILL.md) |
-| 9 | ✓ | [`claude-code-plugins/cre-industrial/SKILL.md`](claude-code-plugins/cre-industrial/SKILL.md) |
-| 10 | ✓ | [`claude-code-plugins/cre-legal/SKILL.md`](claude-code-plugins/cre-legal/SKILL.md) |
-| 11 | ✓ | [`claude-code-plugins/cre-lender-credit/SKILL.md`](claude-code-plugins/cre-lender-credit/SKILL.md) |
-| 12 | ✓ | [`claude-code-plugins/cre-office/SKILL.md`](claude-code-plugins/cre-office/SKILL.md) |
-| 13 | ✓ | [`claude-code-plugins/cre-retail/SKILL.md`](claude-code-plugins/cre-retail/SKILL.md) |
-| 14 | ✓ | [`claude-code-plugins/cre-underwriting/SKILL.md`](claude-code-plugins/cre-underwriting/SKILL.md) |
+| 1 | ✓ | [`plugins/aicn-cre-acquisitions/skills/cre-document-ingestion/SKILL.md`](plugins/aicn-cre-acquisitions/skills/cre-document-ingestion/SKILL.md) |
+| 2 | ✓ | [`plugins/aicn-cre-acquisitions/skills/cre-due-diligence/SKILL.md`](plugins/aicn-cre-acquisitions/skills/cre-due-diligence/SKILL.md) |
+| 3 | ✓ | [`plugins/aicn-cre-acquisitions/skills/cre-underwriting/SKILL.md`](plugins/aicn-cre-acquisitions/skills/cre-underwriting/SKILL.md) |
+| 4 | ✓ | [`plugins/aicn-cre-asset-management/skills/cre-asset-management/SKILL.md`](plugins/aicn-cre-asset-management/skills/cre-asset-management/SKILL.md) |
+| 5 | ✓ | [`plugins/aicn-cre-capital-markets/skills/cre-brokerage/SKILL.md`](plugins/aicn-cre-capital-markets/skills/cre-brokerage/SKILL.md) |
+| 6 | ✓ | [`plugins/aicn-cre-capital-markets/skills/cre-capital-markets/SKILL.md`](plugins/aicn-cre-capital-markets/skills/cre-capital-markets/SKILL.md) |
+| 7 | ✓ | [`plugins/aicn-cre-development/skills/cre-development/SKILL.md`](plugins/aicn-cre-development/skills/cre-development/SKILL.md) |
+| 8 | ✓ | [`plugins/aicn-cre-financing-legal-closing/skills/cre-closing/SKILL.md`](plugins/aicn-cre-financing-legal-closing/skills/cre-closing/SKILL.md) |
+| 9 | ✓ | [`plugins/aicn-cre-financing-legal-closing/skills/cre-financing/SKILL.md`](plugins/aicn-cre-financing-legal-closing/skills/cre-financing/SKILL.md) |
+| 10 | ✓ | [`plugins/aicn-cre-financing-legal-closing/skills/cre-legal/SKILL.md`](plugins/aicn-cre-financing-legal-closing/skills/cre-legal/SKILL.md) |
+| 11 | ✓ | [`plugins/aicn-cre-lender-credit/skills/cre-lender-credit/SKILL.md`](plugins/aicn-cre-lender-credit/skills/cre-lender-credit/SKILL.md) |
+| 12 | ✓ | [`plugins/aicn-cre-office-industrial/skills/cre-industrial/SKILL.md`](plugins/aicn-cre-office-industrial/skills/cre-industrial/SKILL.md) |
+| 13 | ✓ | [`plugins/aicn-cre-office-industrial/skills/cre-office/SKILL.md`](plugins/aicn-cre-office-industrial/skills/cre-office/SKILL.md) |
+| 14 | ✓ | [`plugins/aicn-cre-retail/skills/cre-retail/SKILL.md`](plugins/aicn-cre-retail/skills/cre-retail/SKILL.md) |
 | 15 | ✓ | [`skills/asset-management/annual-operating-budget-builder.md`](skills/asset-management/annual-operating-budget-builder.md) |
 | 16 | ✓ | [`skills/asset-management/capex-value-add-execution-tracker.md`](skills/asset-management/capex-value-add-execution-tracker.md) |
 | 17 | ✓ | [`skills/asset-management/hold-sell-refi-analyst.md`](skills/asset-management/hold-sell-refi-analyst.md) |

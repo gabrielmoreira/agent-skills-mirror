@@ -445,6 +445,9 @@ mode Skillshare therefore refuses a Kilo Code server that uses `fromEnv` or
 OpenCode and Kilo Code use `local`/`remote` types and `{env:VARIABLE}` references; Grok uses
 `${VARIABLE}` references. Skillshare converts these automatically. Claude's
 `"type": "streamable-http"` imports as HTTP. Disabled connections block import.
+A `command` that holds its arguments, such as `npx -y foo`, imports as `npx` with the rest in
+`args`, with a warning: Agents start `command` as one executable, Pi on Windows too since 1.8.0.
+A command whose first word is a path, or that has quotes, stays whole.
 Other native options without a portable equivalent, such as Codex
 `startup_timeout_sec` or Claude Code `alwaysLoad`, are imported under that Agent's
 [`options`](#agent-options), so sync writes them back to it and to nothing else. A field
@@ -460,7 +463,8 @@ VS Code Stable's default user file is:
 
 Global Claude, Codex, Grok, Copilot and OpenCode paths respect `CLAUDE_CONFIG_DIR`, `CODEX_HOME`,
 `GROK_HOME`, `COPILOT_HOME` and `OPENCODE_CONFIG_DIR`. `OPENCODE_CONFIG` is not managed. Amp and Goose honor `XDG_CONFIG_HOME` on the
-platforms using their `.config` paths.
+platforms using their `.config` paths. An absolute `GOOSE_PATH_ROOT` moves Goose's file to
+`<GOOSE_PATH_ROOT>/config/config.yaml` on every platform.
 Project destinations are relative to the selected project root. Project trust,
 server approval and authentication remain the receiving Agent's responsibility.
 
@@ -1254,6 +1258,8 @@ Only existing files can change: an edit cannot create, delete, or rename a file.
 write is atomic, keeps the file's mode, and goes through the same link checks as other
 writes to the source. Each save is recorded in the operation log as `mcp serve`, with
 the file and its old and new revision, and each audit in the audit log (`skillshare log --audit`).
+The old content is kept in the [file history](/docs/reference/commands/backup#file-history),
+so `skillshare backup files restore` can bring it back.
 While the source still has a legacy `registry.yaml`, no skill is editable; any other
 command migrates it. Targets receive the change on the next `sync`.
 `skillshare mcp serve --check` reports how many served skills are editable.
@@ -1589,7 +1595,8 @@ until you replace the entry or remove the override in Pi.
 `piOptions` holds the other per-server fields of Pi's built-in MCP. Only Pi receives
 them.
 
-- `oauth.clientRegistration` accepts `dcr` (Pi default) or `cimd` (Pi 1.0.1+). With
+- `oauth.clientRegistration` accepts `auto` (Pi 1.5.0+, its default), `dcr` (the default
+  before 1.5.0) or `cimd` (Pi 1.0.1+). With
   `cimd`, omit `clientId` and `clientName`; a `callbackUrl` must use HTTP on
   `localhost` or `127.0.0.1` with path `/callback`. The authorization server must
   support CIMD for public clients.

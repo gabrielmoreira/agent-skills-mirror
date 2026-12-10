@@ -33,7 +33,6 @@ OMA разделяет [навыки](../getting-started/glossary.md#skill), р�
 | [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
-| [`oma-monid`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-monid/SKILL.md) | Use Monid's paid-per-call data and AI endpoints (web search/scraping, social media, enrichment, verification, maps, prices) through the OMA bunx wrapper. Use for social listening, people/company enrichment, or content monitoring when a dedicated endpoint fits better than general search. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
 | [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
@@ -58,11 +57,10 @@ OMA разделяет [навыки](../getting-started/glossary.md#skill), р�
 
 ## Роли dispatch {#dispatch-roles}
 
-Runtime выполняет dispatch по канонической роли. У каждой роли, кроме `orchestrator`, есть одно сохранённое в репозитории определение в `.agents/agents/`, чей frontmatter `skills:` перечисляет загружаемые навыки. Первый указанный навык владеет задачей.
+Runtime выполняет dispatch по канонической роли. У каждой роли есть одно сохранённое в репозитории определение в `.agents/agents/`, чей frontmatter `skills:` перечисляет загружаемые навыки. Первый указанный навык владеет задачей.
 
 | Роль | Файл определения | Также принимается | Навыки |
 |------|-----------------|---------------|--------|
-| `orchestrator` | нет (runtime-роль координации) | | |
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
@@ -590,7 +588,7 @@ flowchart TD
 
 **Когда использовать:** Суммирование дня или периода рабочей активности, понимание потока работы между несколькими AI-инструментами, анализ паттернов переключения инструментов между сессиями, подготовка ежедневных стендапов / еженедельных ретро / рабочих логов.
 
-**Когда НЕ использовать:** Ретроспектива изменений кода на основе Git-коммитов (используйте `oma retro`), мониторинг агентов в реальном времени (используйте `oma dashboard terminal`), метрики продуктивности (используйте `oma stats get`).
+**Когда НЕ использовать:** Ретроспектива изменений кода на основе Git-коммитов (используйте `oma retro`), мониторинг агентов в реальном времени (используйте `oma agent status`), метрики продуктивности (используйте `oma stats get`).
 
 **Процесс:**
 1. Разрешить дату или временной диапазон из ввода на естественном языке (today, yesterday, last Monday, явная дата)
@@ -961,7 +959,7 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 
 ## Поток оркестрации {#orchestration-flow}
 
-При запуске мультиагентного рабочего процесса (`/orchestrate` или `/work`):
+При запуске мультиагентного рабочего процесса (`/work`):
 
 1. **PM-агент** декомпозирует запрос в задачи с числовыми уровнями приоритета (`1` = без зависимостей; уровни с меньшим номером выполняются первыми), зависимостями и критериями приёмки. Действующий план используется повторно
 2. **Инициализация сессии**: генерируется ID сессии, для каждой задачи выбираются ссылки, а в настроенном хранилище памяти создаются `orchestrator-session-{sessionId}.md` и `task-board-{sessionId}.md`
@@ -1002,7 +1000,7 @@ flowchart TD
 
 ## Определения агентов {#agent-definitions}
 
-`.agents/agents/` содержит 12 сохранённых в репозитории определений субагентов, являющихся источником истины, — по одному на каждую роль из таблицы [Роли dispatch](#dispatch-roles). Каждый файл задаёт идентичность агента и `skills:`, раздел протокола выполнения, указывающий на общую политику выполнения и контракт результата, а также доменные правила; некоторые добавляют резюме архитектуры или процесса. Они используются при запуске субагентов через Task/Agent tool (Claude Code) или CLI, и OMA проецирует их в [нативные файлы агентов](#native-agent-files) для каждого runtime.
+`.agents/agents/` содержит сохранённые в репозитории определения субагентов, являющиеся источником истины, — по одному на каждую роль из таблицы [Роли dispatch](#dispatch-roles). Каждый файл задаёт идентичность агента и `skills:`, раздел протокола выполнения, указывающий на общую политику выполнения и контракт результата, а также доменные правила; некоторые добавляют резюме архитектуры или процесса. Они используются при запуске субагентов через Task/Agent tool (Claude Code) или CLI, и OMA проецирует их в [нативные файлы агентов](#native-agent-files) для каждого runtime.
 
 ---
 
@@ -1036,8 +1034,6 @@ flowchart TD
 }
 ```
 
-Дашборды (`oma dashboard terminal` и `oma dashboard web`) наблюдают за этими файлами памяти для мониторинга в реальном времени.
-
 ---
 
 ## Связанные материалы
@@ -1047,4 +1043,3 @@ flowchart TD
 - [Параллельное выполнение](./parallel-execution.md)
 - [Результаты агентов и возобновление](../guide/agent-results-and-resume.md): жизненный цикл `oma agent begin` → `oma agent verify` → `oma agent finish`
 - [Модели по агентам](../guide/per-agent-models.md)
-- [Мониторинг через дашборд](../guide/dashboard-monitoring.md)

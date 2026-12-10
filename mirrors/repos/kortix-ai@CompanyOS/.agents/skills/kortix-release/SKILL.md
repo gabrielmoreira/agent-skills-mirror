@@ -133,8 +133,9 @@ which can be minutes after the dispatch, and this path runs no `/health`
 proof (the learnings ledger, 2026-12-04).
 
 **A failed promote resumes.** When the run fails after the staging merge
-(build, deploy or the `/health` proof), fix the cause and re-run the run (or
-dispatch again with the same `ref`). The plan step finds the merged
+(build, deploy or the `/health` proof), fix the cause and re-run the run. A
+re-run promotes the `dev` commit of its dispatch, even when `dev` moved since. A
+new dispatch with `ref=dev` reads `dev` again and promotes its new HEAD. The plan step finds the merged
 `promote/dev-<sha10>` PR; while its merge is still the staging tip it skips the
 merge, skips the build when the three staging manifests already passed, and
 always repeats the 8-read `/health` proof. When staging moved on after that

@@ -53,4 +53,4 @@ Once it's drawn, give it this /goal to send out subagents and fix the red ones i
 
 ## Source
 
-From [Copybook](https://copybook.page/t/state-machine-check-for-wrong-transitions): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118780460545532415) on 6 Nov 2026, 143 saves as of 13 Nov 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/state-machine-check-for-wrong-transitions): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118780460545532415) on 6 Nov 2026, 142 saves as of 4 Dec 2026. For Claude Code and Codex.

@@ -1,5 +1,7 @@
 # 带后端服务的 Web 开发流程
 
+> **适用范围：仅适用于 `tiana_site` 站内托管**。公网托管请改读 [公网托管与内置 Tiana 登录](public-web-hosting.md)，不要使用本页的 `context.functions.fetch` 或 `tiana web serve`。
+
 仅在应用需要后端时使用。Web skill 负责以下编排与浏览器验收；后端实现交给 `tiana-function` 技能，具体命令、参数格式和 Go 示例由该 skill 维护。
 
 ## 1. 确定共仓资源

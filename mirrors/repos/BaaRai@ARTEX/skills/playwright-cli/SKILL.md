@@ -1,7 +1,6 @@
 ---
 name: playwright-cli
 description: Automate browser interactions, test web pages and work with Playwright tests.
-allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*)
 ---
 
 # Browser Automation with playwright-cli
@@ -348,11 +347,7 @@ If global `playwright-cli` command is not available, try a local version via `np
 npx --no-install playwright --version
 ```
 
-When local version is available, use `npx playwright cli` in all commands. Otherwise, install `playwright-cli` as a global command at the version ARTEX ships (upgrade deliberately, after reviewing the release):
-
-```bash
-npm install -g @playwright/cli@0.1.25
-```
+When a local project version is available, use `npx --no-install playwright cli`; otherwise use the preinstalled `playwright-cli` binary if present in the environment (`command -v playwright-cli`). Do not run `npm install -g` inside sandboxed worker containers (which do not ship Node/Playwright or allow global installs).
 
 ## Example: Form submission
 
@@ -396,15 +391,6 @@ playwright-cli click e4
 playwright-cli fill e7 "test"
 playwright-cli tracing-stop
 playwright-cli close
-```
-
-## Example: Interactive session
-
-Ask the user for UI review or design feedback. The user draws boxes on the live page and types comments; you receive the annotated screenshot, the snapshot of the marked region, and the user's notes. Use this whenever the user asks for "UI review", "design feedback", or to "ask the user what they think / want / mean":
-
-```bash
-playwright-cli open https://example.com
-playwright-cli show --annotate
 ```
 
 ## Specific tasks

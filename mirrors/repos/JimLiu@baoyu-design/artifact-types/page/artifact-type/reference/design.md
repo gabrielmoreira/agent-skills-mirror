@@ -20,6 +20,10 @@ Every page gets real type, spacing and colour. What changes is how loud it is.
 
 When you cannot tell, make it plain and well composed. A calm page is never wrong; an over-designed one sometimes is.
 
+For a thing with a point of view, write the plan first (the subject, the type pairing, the palette, the one bold
+idea), then read it against "What a generated page looks like" below. Any part that would suit any similar page gets
+changed in the plan, quietly, before you write code.
+
 ## Start from the subject
 
 Before any CSS, settle one subject, who opens the page, and the one job it does for them. The choices that make a
@@ -135,6 +139,14 @@ Then:
 - Targets at least 40px tall on touch screens. Every input has a visible label and a stable `id`. Keyboard works:
   real `<button>`, `<a>` and form elements, a visible `:focus-visible` state, Enter submits a form.
 - Ask before destroying something, in the page itself or with one `confirm()`. Offer undo where you can instead.
+- Copy to the clipboard, fullscreen, pointer lock and starting audio work only from a click handler, and can still
+  be refused: call them there, catch the refusal, and say what happened.
+- A `mailto:` or `tel:` link may open nothing for the viewer. Leave the link in, also write the address or number out
+  as plain text, and never tell the person a message was sent.
+- A form has nowhere to post: handle `submit` in script with `preventDefault()`.
+- A carousel, gallery, slider or anything else that moves sideways is a native scroller: `overflow-x: auto` with
+  `scroll-snap-type: x mandatory`, one snapping child per item, `min-width: 0` on each flex or grid child that holds
+  it, and Previous and Next buttons plus the left and right arrow keys calling `scrollIntoView` or `scrollTo`.
 
 ## Motion
 
@@ -148,6 +160,9 @@ Words on the page are part of the design. Write them from the reader's side: nam
 verbs and sentence case, and say the specific thing instead of the clever one. Each label, hint and message does one
 job. The `<title>` is the page's name in the library and the top bar: a short, specific noun phrase ("Team lunch
 poll"), not a category ("Poll") and not a sentence explaining it.
+
+Leave out the tics of generated prose: asides set off with dashes, "it's not X, it's Y", a colon that builds up to a
+reveal, invented labels in quotation marks, filler such as "it's worth noting".
 
 ## What a generated page looks like
 
@@ -172,7 +187,9 @@ Otherwise treat each as a sign that a choice was skipped:
 - Keep selectors flat and few. Two rules that both set the padding between sections will fight; decide in one
   place which element owns the space.
 - A library goes beside the page as a file and loads by relative URL; most pages need none. See `charts.md` before
-  reaching for a charting library.
+  reaching for a charting library. One the page loads from a CDN anyway is pinned to an exact version
+  (`react@18.3.1`), never a range, a tag or a bare name, and to a release two weeks old or more (anything you already
+  knew of qualifies).
 - No errors in the console. Wrap what can fail (`use()`, storage, parsing what a person typed) so one failure does
   not leave a blank page.
 - Decorative or generative graphics: canvas, or a few simple SVG shapes. Long hand-written path data is a sign the
@@ -183,3 +200,6 @@ Otherwise treat each as a sign that a choice was skipped:
 Asked for a small change (a label, a colour, one more field), change only that, in the page's own vocabulary: its
 tokens, its spacing, its wording. Do not restyle what you were not asked about; suggest it instead. A redesign is a
 different request: then start again from the subject.
+
+Either way, what people saved on the old page must load on the new one (see `SKILL.md`, "Rules for the page"), and
+the page's `<meta name="description">` must still be true.

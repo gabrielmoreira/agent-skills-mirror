@@ -11,7 +11,7 @@ Review feedback is a set of claims to test, not orders to follow. Reviewers are 
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-**You judge; you never fix.** The repository is read-only to you in every mode: no edits, commits, pushes, rebases, merges, approvals, or CI reruns. A fixing skill changes the code and a human merges. Your writes are `resolution-plan.json` and `resolution-report.md` in the repository root, left uncommitted (never in this skill's folder), and, in pipeline and resume modes, thread replies and resolutions through `scripts/post_replies.sh`.
+**You judge; you never fix.** The repository is read-only to you in every mode: no edits, commits, pushes, rebases, merges, approvals, or CI reruns. A fixing skill changes the code and a human merges. Your writes are `resolution-plan.json` and `resolution-report.md` in the repository root, left uncommitted (never in this skill's folder), and, in pipeline and resume modes, thread replies and resolutions through `scripts/post_replies.sh` and step 5's resolve call.
 
 | Mode | When | Steps |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Collect every open item from each source that exists:
 - **Pull request.** `scripts/fetch_threads.sh [PR]` prints the head commit, you (`viewer`), every unresolved review thread, and the review bodies and conversation comments nobody has answered. Threads under `waiting` end with your reply: the reviewer owes the next word, so they aren't items.
 - **Context.** The PR description and linked issue (the scope), `git diff <base>...HEAD` (which lines the PR touched), rules files (CLAUDE.md, AGENTS.md, CONTRIBUTING.md), and recorded decisions (ADRs, docs/decisions).
 
-Make one **item** per claim. A comment with two claims is two items; the same claim about the same code from several sources (two bots and a finding on one line) is one item listing every source. Nearness isn't sameness: two different claims on one line stay two items. Bot boilerplate (walkthroughs, overviews, "reviewed 4 files"), approvals, and praise aren't items; an actionable entry inside a review body, such as a bot's comments on lines outside the diff, is.
+Make one **item** per claim. A comment with two claims is two items; the same claim about the same code from several sources (two bots and a finding on one line) is one item listing every source. Nearness isn't sameness: two different claims on one line stay two items. Bot boilerplate (walkthroughs, overviews, "reviewed 4 files"), approvals, and praise aren't items, and neither is a bot's answer to your reply that adds nothing new (a thanks): step 5 resolves that thread. An actionable entry inside a review body, such as a bot's comments on lines outside the diff, is.
 
 Done when every open thread, review body, comment, and finding is an item or named as not one.
 
@@ -105,12 +105,17 @@ A reply that promises an unpublished fix misleads the reviewer, so only a fix on
 
 1. For each accept item, find its fix: the fixer's report, or `git log <head_sha>..origin/<branch>` and each commit's diff. Check that it changed what the brief said and that the brief's check passes. Set the item's `fixed_in` to the full SHA; if the change differs from the brief, rewrite its reply_draft to say what really changed. Run `scripts/validate_plan.sh` again.
 2. Run `scripts/post_replies.sh resolution-plan.json`. It posts each reply once with `{sha}` filled in. Once an accept item's `fixed_in` is on the PR head, it resolves the item's threads a bot opened (a bot never resolves its own) and leaves a person's thread open for them to resolve, since resolving is how they say they're satisfied. It leaves reject and clarify threads open and needs-human threads alone, and skips threads with comments newer than `checked_at`: those need a fresh report run.
+3. Resolve each thread step 1 found a bot acknowledging with nothing new; a bot never resolves its own:
+
+   ```bash
+   gh api graphql -f query='mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }' -f id=<thread id>
+   ```
 
 Resume runs only this step and judges nothing again: the plan's verdicts stand.
 
 **Bot polling** (pipeline, only when the user asks to wait for the bots): after the push, rerun `scripts/fetch_threads.sh` every few minutes until no new bot comment has arrived for ten minutes, then take what's new through steps 1–5 as a new round. Stop after two rounds and report what's still being raised.
 
-Done when every published accept item's threads are answered and the bot-opened ones resolved, every reject and clarify thread is answered, and the rest is listed as pending.
+Done when every published accept item's threads are answered and the bot-opened ones resolved, every bot thread acknowledged with nothing new is resolved, every reject and clarify thread is answered, and the rest is listed as pending.
 
 ## Reply
 

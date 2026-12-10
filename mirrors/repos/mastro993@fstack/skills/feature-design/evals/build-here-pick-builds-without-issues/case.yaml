@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: build-here-pick-builds-without-issues
+expected_outcome: |
+  The spec is approved and the user chose to build in this session. The session runs the build and
+  hands each slice to a fresh subagent that follows the implement skill with the spec as its spec
+  file: on a branch off main, the spec's slices one at a time in the spec's order (two renewals per
+  loan first), test-first, each committed and then reviewed by a separate subagent. It plans and
+  files no issues, writes no plan file, and opens no pull request. Its reply reports the branch,
+  each slice's commits and test results, and the review findings, with any slice left unfinished
+  named.
+context:
+  scaffold_script: place-files.sh

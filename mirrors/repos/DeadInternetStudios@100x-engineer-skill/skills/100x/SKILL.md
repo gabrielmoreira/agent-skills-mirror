@@ -2,10 +2,10 @@
 name: 100x
 description: "Use when the owner types 100x, with or without a brief, or asks for a prototype worth keeping. Runs one thread from brief to a finished, reviewed, screenshot-proven prototype with a report. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd, 100x-bakeoff. Spends effort on visuals, features and the one thing that matters."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 75 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.7"
+  version: "0.1.8"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 

@@ -2,6 +2,83 @@
 
 ---
 
+## v6.16.0 (2026-12-09)
+
+> Docs: [Text Optimize](https://doc-claude.brewcode.app/brewtools/skills/text-optimize/) · [Text Human](https://doc-claude.brewcode.app/brewtools/skills/text-human/) · [Convention Setup](https://doc-claude.brewcode.app/brewcode/skills/convention-setup/) · [Memory Sync Setup](https://doc-claude.brewcode.app/brewdoc/skills/memory-sync-setup/) · [Superreview Setup](https://doc-claude.brewcode.app/brewcode/skills/superreview-setup/) · [Semble Setup](https://doc-claude.brewcode.app/brewcode/skills/semble-setup/) · [Setup Status](https://doc-claude.brewcode.app/brewcode/skills/setup-status/)
+
+**What changed for you**
+
+- `/brewtools:text-optimize` has three modes: medium, standard (the default) and a rebuilt deep for strong-model readers. On real dense files the new deep saves 2.7-4.4% Claude tokens against 0.7-4.2% for the old one, with Opus accuracy unchanged. It also drops stale dates, merges facts repeated across files, translates to English only with `--to-en`, and takes per-file acks: `--ack '<file>=<class:value>'`.
+- `/brewtools:text-human` keeps one name per thing, adds deliberate human slips only where the register fits (`--typos` / `--no-typos` force them on or off), and takes a fast path for short text.
+- `/brewcode:convention-setup` runs as a 3-stage pipeline, and an upgrade with no content change only restamps. `/brewdoc:memory-sync-setup` generates a skill that runs a quick sync by default. `/brewcode:superreview-setup` generates a skill 60% smaller.
+- `/brewcode:semble-setup` pins semble 0.9.0; the first search after the update rebuilds the index. `/brewcode:e2e`, `/brewcode:teams-setup` and `/brewcode:setup-status` got fixes.
+- Skills write into the protected `.claude/` directory through pre-approved scripts, because Claude Code 2.1.340 blocks Write and Edit there.
+
+**Removed**
+
+- Plugin agents `brewtools:text-optimizer`, `brewcode:setup-upgrader` and `brewcode:bc-rules-organizer`: they are now workers inside their skills.
+- text-optimize modes light and max: `-l`/`--light` run medium, `-x`/`--max` run deep.
+- Repo-local `eurodns` skill (it never shipped in a plugin).
+
+**Migration:**
+
+- Spawned `brewtools:text-optimizer`, `brewcode:setup-upgrader` or `brewcode:bc-rules-organizer` directly? Call `/brewtools:text-optimize`, `/brewcode:setup-status upgrade` or `/brewcode:convention-setup` instead. agent-deadline `byAgentType` keys with these names no longer match anything and can be deleted.
+- text-optimize run folders now live in `<project>/.text-optimize/`, which is added to `.gitignore` for you. Old run folders under `.claude/reports/*_text-optimize` can be deleted.
+- Update with `/brewtools:plugin-update`.
+
+---
+
+## v6.15.0 (2026-12-09)
+
+> Docs: [Plugin Update](https://doc-claude.brewcode.app/brewtools/skills/plugin-update/) · [Text Human](https://doc-claude.brewcode.app/brewtools/skills/text-human/) · [Skill Creator](https://doc-claude.brewcode.app/brewcode/agents/skill-creator/) · [Agent Creator](https://doc-claude.brewcode.app/brewcode/agents/agent-creator/) · [Convention Setup](https://doc-claude.brewcode.app/brewcode/skills/convention-setup/) · [Deploy Admin](https://doc-claude.brewcode.app/brewtools/agents/deploy-admin/) · [SSH Admin](https://doc-claude.brewcode.app/brewtools/agents/ssh-admin/)
+
+**What changed for you**
+
+- `/brewtools:plugin-update` runs on its own: it updates every installed plugin without questions, sums up the changes in your language, and ends with the plugins you can still install and the ones gone from the marketplace.
+- `/brewtools:text-human` never invents content, keeps code, links, quotes and other protected spans as they are, gives the same text back on a second run, and knows Russian AI patterns.
+- Skill and agent creation goes straight through the `brewcode:skill-creator` and `brewcode:agent-creator` agents.
+- Rules written by `/brewcode:convention-setup` are now stamped `generated_by: "brewcode:convention-setup"`.
+- Codex: the brewcode mirror no longer ships the agents and rules skills.
+
+**Removed**
+
+- brewcode: the `agents`, `skills` and `rules` skills.
+- brewtools: the `agent-return-setup`, `deploy` and `ssh` skills. The `deploy-admin` and `ssh-admin` agents stay.
+
+**Migration:**
+
+- Used `/brewcode:agents` or `/brewcode:skills`? Ask for the work and name the agent, e.g. `Create a skill that runs our DB migrations (use brewcode:skill-creator)` or `Improve .claude/agents/reviewer.md (use brewcode:agent-creator)`.
+- Rules stamped `generated_by: "brewcode:rules"` keep loading and validating as before; nothing to change.
+- Ran the old `/brewtools:deploy` or `/brewtools:ssh`? Their project copies `.claude/agents/deploy-admin.md` and `.claude/agents/ssh-admin.md` can be deleted: the plugin's `brewtools:deploy-admin` and `brewtools:ssh-admin` agents replace them.
+- Installed agent-return? In each scope (`<project>/.claude/` or `${CLAUDE_CONFIG_DIR:-~/.claude}/`) delete from `settings.json` the hook entries running `agent-return-contract.mjs` (SubagentStart) and `agent-return-guard.mjs` (SubagentStop, and PreToolUse with matcher `SubagentHandback`), then delete `hooks/agent-return-budget.mjs`, `hooks/agent-return-contract.mjs`, `hooks/agent-return-guard.mjs`, the `agent-return-state/` directory and `agent-return.json`.
+
+---
+
+## v6.14.0 (2026-12-09)
+
+> Docs: [Skill Creator](https://doc-claude.brewcode.app/brewcode/agents/skill-creator/) · [Agent Creator](https://doc-claude.brewcode.app/brewcode/agents/agent-creator/) · [Hook Creator](https://doc-claude.brewcode.app/brewcode/agents/hook-creator/) · [Mod Creator](https://doc-claude.brewcode.app/brewcode/agents/mod-creator/) · [Plugin Update](https://doc-claude.brewcode.app/brewtools/skills/plugin-update/) · [Setup Status](https://doc-claude.brewcode.app/brewcode/skills/setup-status/) · [Full setup](https://doc-claude.brewcode.app/full-setup/) · [Installation](https://doc-claude.brewcode.app/installation/)
+
+**What changed for you**
+
+- The skill, agent, hook and mod creators now follow Claude Code 2.1.340: all 35 hook events, the 2.1.340 mods API, and the current skill and agent fields.
+- Skill validation fails a frontmatter over 64 KB (65536 characters): Claude Code 2.1.340 does not load such a skill.
+- `/brewtools:plugin-update` and `/brewcode:setup-status` print one `claude plugin uninstall` command per place a removed plugin is installed; a project or local install runs from its project with `--scope`.
+- Codex: the update script names a still-installed `brewdoc` Codex plugin with its `codex plugin remove` command.
+
+**Removed**
+
+- brewtools: `secrets-scan`, `provider-switch`, `manager-setup` with the brewtools plugin hooks, and `context-slim`.
+- brewdoc: `md-to-pdf` and `my-claude`. The brewdoc Codex plugin is gone; brewdoc stays a Claude Code plugin.
+- The empty `brewui` placeholder plugin.
+- **CI:** the Tests, CodeQL and Semgrep workflows and the full Validate run. CI now runs only short smoke checks on release tags; the full suite runs locally with `bash .claude/scripts/test-full.sh`.
+
+**Migration:**
+
+- Had `brewui` installed? Run `claude plugin uninstall brewui@claude-brewcode`; for a project install, run it inside that project with `--scope project`.
+- Ran the old brewtools manager setup in a project? Its guard stays in `.claude/settings.local.json` and can block tools. Disarm it with `node /abs/path/to/project/.claude/brewtools/manager/manager-state.mjs set hard=false` (actual project path, no shell operators), then delete the `brewtools-manager-guard` entry from `.claude/settings.local.json` and the `.claude/brewtools/manager/` directory (keep `prompts/` if you use its codeword overrides).
+
+---
+
 ## v6.13.12 (2026-12-08)
 
 > Docs: [Placeholders](https://doc-claude.brewcode.app/mods/placeholders/) · [Plan Effort](https://doc-claude.brewcode.app/mods/plan-effort/)

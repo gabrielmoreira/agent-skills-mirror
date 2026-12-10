@@ -13,6 +13,6 @@ It goes in the file this project's agents always read: AGENTS.md, CLAUDE.md, or 
 - If I correct the same mistake a second time, propose one line for this file so it does not happen again.
 - If Copybook is installed (skill or MCP), find the tip named here by its title and say `Copybook: using <tip>`:
   - A plan is written and no code has been changed yet, or a change across several files is finished and a commit, PR or merge comes next: "Blast radius, red team and 3 more prompts"
-  - A site is about to go live for the first time: "Pre-launch site check: 20 page items"
+  - A site is about to go live for the first time: "Vibe-coded site pre-launch check: 20 page items"
   - Work is being handed over or paused, or will not finish in this session: "HANDOFF.md for the next agent"
 ```

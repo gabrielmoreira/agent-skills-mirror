@@ -63,4 +63,4 @@ Paste the Stranger Judge into a brand new chat with a screenshot.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/five-design-prompts-from-references-to-polish): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125560137129890274) on 25 Nov 2026, 305 saves as of 26 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/five-design-prompts-from-references-to-polish): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125560137129890274) on 25 Nov 2026, 332 saves as of 2 Dec 2026. For Claude Code.

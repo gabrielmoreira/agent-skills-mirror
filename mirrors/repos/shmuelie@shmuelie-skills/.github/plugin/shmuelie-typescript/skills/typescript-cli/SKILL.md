@@ -62,6 +62,100 @@ process.on('SIGINT', async () => {
 - **Windows Explorer** reads XP* EXIF tags (XPTitle, XPAuthor, XPComment, XPKeywords, XPSubject).
 - **fs.renameSync on Windows** overwrites target instead of throwing EEXIST.
 - **MAX_PATH is 260 chars** — truncate generated filenames to ~200 to leave room for path prefix.
+- **MSIX App Execution Aliases (`IO_REPARSE_TAG_APPEXECLINK`) break `fs.existsSync` / `fs.statSync`:**
+  Executables under `%LOCALAPPDATA%\Microsoft\WindowsApps\<exe>.exe` are 0-byte
+  NTFS `IO_REPARSE_TAG_APPEXECLINK` reparse points. In Node.js/libuv,
+  `fs.existsSync()` and `fs.statSync()` fail on them with `EACCES` (or
+  `ENOTSUP`/`EINVAL`), causing `fs.existsSync()` to return `false` even though
+  `fs.accessSync(..., fs.constants.X_OK)` and `execFile` (`CreateProcessW`)
+  succeed. (Observed on Node.js v24.18.0 on `win32` for `wt.exe` and
+  `winget.exe`.)
+  - Probe `fs.statSync(filePath).isFile()` first.
+  - On `win32`, when `statSync` throws `EACCES`, `ENOTSUP`, or `EINVAL`:
+    1. Confirm `fs.lstatSync(filePath).isSymbolicLink()` (rejects directories).
+    2. Call `fs.readlinkSync(filePath)` **first** so a dead regular symlink early
+       in `PATH` does not shadow a valid executable later in `PATH`: if
+       `readlinkSync` succeeds, validate `fs.statSync(resolvedTarget).isFile()`.
+    3. Only when `readlinkSync` fails/cannot resolve an `AppExecLink` reparse
+       point, fall back to `fs.accessSync(filePath, fs.constants.X_OK)`.
+  - Track whether the executable resolved via the alias fallback branch (e.g.
+    `resolvedViaAlias: boolean`) rather than matching parent directories with a
+    regex, and avoid scanning or watching `WindowsApps` as a package or manifest
+    root.
+  - Restrict `PATH` entry quote/whitespace trimming to `win32` so POSIX paths
+    containing leading or trailing spaces remain intact.
+
+```typescript
+import fs from 'node:fs';
+import path from 'node:path';
+
+export interface ExecutableProbeResult {
+    exists: boolean;
+    resolvedViaAlias: boolean;
+}
+
+const WIN32_REPARSE_ERRORS = new Set(['EACCES', 'ENOTSUP', 'EINVAL']);
+
+export function splitPathEntries(
+    pathEnv: string,
+    platform: NodeJS.Platform = process.platform,
+): string[] {
+    const delimiter = platform === 'win32' ? ';' : ':';
+    return pathEnv
+        .split(delimiter)
+        .map((entry) =>
+            platform === 'win32' ? entry.trim().replace(/^"(.*)"$/, '$1') : entry,
+        )
+        .filter((entry) => entry.length > 0);
+}
+
+export function probeExecutable(
+    filePath: string,
+    platform: NodeJS.Platform = process.platform,
+): ExecutableProbeResult {
+    try {
+        return { exists: fs.statSync(filePath).isFile(), resolvedViaAlias: false };
+    } catch (err) {
+        const code = (err as NodeJS.ErrnoException | undefined)?.code;
+        if (platform !== 'win32' || !code || !WIN32_REPARSE_ERRORS.has(code)) {
+            return { exists: false, resolvedViaAlias: false };
+        }
+    }
+
+    try {
+        if (!fs.lstatSync(filePath).isSymbolicLink()) {
+            return { exists: false, resolvedViaAlias: false };
+        }
+    } catch {
+        return { exists: false, resolvedViaAlias: false };
+    }
+
+    // Check readlinkSync before accessSync so a dead regular symlink does not
+    // pass and shadow a valid executable later in PATH.
+    try {
+        const linkTarget = fs.readlinkSync(filePath);
+        const resolvedTarget = path.resolve(path.dirname(filePath), linkTarget);
+        return {
+            exists: fs.statSync(resolvedTarget).isFile(),
+            resolvedViaAlias: false,
+        };
+    } catch (err) {
+        const code = (err as NodeJS.ErrnoException | undefined)?.code;
+        // If readlinkSync succeeded and statSync failed (ENOENT/etc.), keep
+        // dead regular symlinks rejected rather than falling through.
+        if (code === 'ENOENT' || code === 'ENOTDIR') {
+            return { exists: false, resolvedViaAlias: false };
+        }
+    }
+
+    try {
+        fs.accessSync(filePath, fs.constants.X_OK);
+        return { exists: true, resolvedViaAlias: true };
+    } catch {
+        return { exists: false, resolvedViaAlias: false };
+    }
+}
+```
 
 ## Common Bug Patterns
 - **`??` vs `||` for empty string**: `"" ?? "default"` returns `""` (nullish coalescing

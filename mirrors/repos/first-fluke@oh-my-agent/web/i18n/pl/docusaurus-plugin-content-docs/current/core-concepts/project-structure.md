@@ -11,7 +11,7 @@ Po instalacji oh-my-agent projekt zyskuje dwa podstawowe drzewa katalogów: `.ag
 
 ## Przykładowe drzewo katalogów {#representative-directory-tree}
 
-Poniższe drzewo szczegółowo pokazuje współdzielone zasoby i przykładowe umiejętności domenowe. Bieżący katalog zawiera 32 katalogi umiejętności; pominięte umiejętności stosują ten sam wzorzec `SKILL.md` oraz opcjonalnych katalogów `resources/`, `stack/` lub katalogów właściwych dla danej umiejętności. Gdy wygenerowany albo opcjonalny plik jest nieobecny, za źródło prawdy uznawaj aktywne drzewo `.agents/`.
+Poniższe drzewo szczegółowo pokazuje współdzielone zasoby i przykładowe umiejętności domenowe. Pominięte umiejętności stosują ten sam wzorzec `SKILL.md` oraz opcjonalnych katalogów `resources/`, `stack/` lub katalogów właściwych dla danej umiejętności. Gdy wygenerowany albo opcjonalny plik jest nieobecny, za źródło prawdy uznawaj aktywne drzewo `.agents/`.
 
 ```text
 your-project/
@@ -171,7 +171,6 @@ your-project/
 │   │   │   │   └── memory-schema.md
 │   │   │   ├── scripts/
 │   │   │   │   ├── spawn-agent.sh
-│   │   │   │   ├── parallel-run.sh
 │   │   │   │   └── verify.sh
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
@@ -188,19 +187,17 @@ your-project/
 │   │           ├── merge-risk.md
 │   │           └── ...
 │   │
-│   ├── workflows/                    ← 20 process definitions
+│   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
-│   │   ├── orchestrate.md             ← Persistent: automated parallel execution
-│   │   ├── work.md                    ← Persistent: step-by-step coordination
+│   │   ├── work.md                    ← Persistent: plan, parallel dispatch, QA review
 │   │   ├── ultrawork.md               ← Persistent: 5-phase quality workflow
-│   │   ├── ralph.md                   ← Deprecated alias of oma-mode
 │   │   ├── plan.md / brainstorm.md / architecture.md
 │   │   ├── deepinit.md / review.md / security.md / debug.md / design.md
 │   │   ├── scm.md / stack-set.md / convert.md
 │   │   ├── docs.md / explain.md / recap.md / schedule.md / video.md
 │   │   └── ...                         ← Keep this list aligned with `.agents/workflows/`
 │   │
-│   ├── agents/                        ← 12 checked-in subagent definitions
+│   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
 │   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
 │   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
@@ -210,10 +207,8 @@ your-project/
 │   │
 │   ├── results/                       ← Plans, claims, reports, and generated artifacts
 │   ├── state/                         ← Active workflow state files
-│   │   ├── orchestrate-state-{sessionId}.json ← (exists only while the workflow is active)
-│   │   ├── work-state-{sessionId}.json
+│   │   ├── work-state-{sessionId}.json    ← (exists only while the workflow is active)
 │   │   ├── ultrawork-state-{sessionId}.json
-│   │   ├── ralph-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
 │   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
@@ -266,20 +261,19 @@ To główny katalog. Znajduje się tu wszystko, czego potrzebują agenci. Jest t
 - `language`: kod języka odpowiedzi (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
 - `date_format`: tekstowy format znacznika czasu (`ISO`, `US` lub `EU`; domyślnie `ISO`)
 - `timezone`: identyfikator strefy czasowej IANA; pominięte wartości używają strefy czasowej systemu
-- `model_preset`: aktywny klucz presetu modelu (`auto` domyślnie albo preset stały/niestandardowy)
+- `model_preset`: aktywny klucz presetu modelu (`auto` domyślnie albo stały preset wbudowany)
 - `providers`: dostawcy możliwości dla dokumentacji, sieci, inteligencji kodu i pamięci semantycznej
 - `auto_update_cli`: sprawdzanie aktualizacji w tle (domyślnie `true`, wyłącz przez `false`)
 - `telemetry`: zgoda na telemetrię dostawcy (domyślnie `false`)
 - `mcp.devtools_browsers`: opcjonalna lista przeglądarek; brak wartości zachowuje istniejące wpisy
 - `agents`: opcjonalne nadpisania per agent (tylko obiektowy `AgentSpec`)
 - `models`: opcjonalne slugi modeli zdefiniowane przez użytkownika
-- `custom_presets`: opcjonalne presety użytkownika z opcjonalnym `extends:`
 
 Ta lista obejmuje najczęściej używane klucze. Obsługiwane klucze, ich typy i wartości domyślne opisuje [referencja konfiguracji](../guide/configuration-reference.md), a sposób łączenia plików `.yaml` i lokalnych nakładek — [semantyka oma-config](../guide/oma-config-semantics.md).
 
 ### skills/ {#skills}
 
-Tu znajdują się specjalistyczne umiejętności. Bieżący katalog zawiera 32 katalogi umiejętności oraz zasoby `_shared`; preset `all` buduje się na podstawie tego aktywnego drzewa.
+Tu znajdują się specjalistyczne umiejętności. Zawiera katalogi umiejętności oraz zasoby `_shared`; preset `all` buduje się na podstawie tego aktywnego drzewa.
 
 **`_shared/`**: zasoby używane przez wszystkich agentów:
 - `core/`: polityka wykonywania, reguły inteligencji kodu, routing, ładowanie kontekstu, struktura promptów, protokół doprecyzowania, budżet kontekstu, ocena trudności, zasady jakości, podejście do testów, wykrywanie dostawcy, metryki sesji, wspólna checklista, wnioski i szablony kontraktów API
@@ -293,19 +287,19 @@ Tu znajdują się specjalistyczne umiejętności. Bieżący katalog zawiera 32 k
 
 ### workflows/ {#workflows}
 
-20 plików Markdown definiujących zachowanie poleceń slash. Każdy plik zawiera:
+Pliki Markdown definiujące zachowanie poleceń slash. Każdy plik zawiera:
 - frontmatter YAML z `description`
 - sekcję obowiązkowych reguł (język odpowiedzi, kolejność kroków, wymagane narzędzia MCP)
 - instrukcje wykrywania dostawcy
 - protokół wykonywania krok po kroku
 - definicje bramek (dla workflowów trwałych)
 
-Workflowy trwałe: `oma-mode.md`, `orchestrate.md`, `work.md`, `ultrawork.md` i `ralph.md`.
+Workflowy trwałe: `oma-mode.md`, `work.md` i `ultrawork.md`.
 Workflowy nietrwałe obejmują `plan.md`, `brainstorm.md`, `architecture.md`, `deepinit.md`, `review.md`, `security.md`, `debug.md`, `design.md`, `scm.md`, `stack-set.md`, `convert.md`, `docs.md`, `explain.md`, `recap.md`, `schedule.md` i `video.md`.
 
 ### agents/ {#agents}
 
-12 definicji subagentów używanych przy uruchamianiu agentów przez narzędzie Agent (Claude Code) lub CLI, a także ustawienia per dostawca w `variants/`. Każdy plik definiuje:
+Definicje subagentów używane przy uruchamianiu agentów przez narzędzie Agent (Claude Code) lub CLI, a także ustawienia per dostawca w `variants/`. Każdy plik definiuje:
 - frontmatter: `name`, `description`, `skills` (którą umiejętność załadować)
 - odwołanie do protokołu wykonywania (kontrakt wyniku i plik wyniku przypisany do uruchomienia)
 - podsumowanie architektury
@@ -314,17 +308,17 @@ Workflowy nietrwałe obejmują `plan.md`, `brainstorm.md`, `architecture.md`, `d
 
 ### plan-\{sessionId\}.json {#plan-sessionidjson}
 
-Generowany przez workflow `/plan`. Zawiera uporządkowany podział zadania z przypisaniami agentów, priorytetami, zależnościami i kryteriami akceptacji. Jest używany przez `/orchestrate` i `/work`. Towarzyszący, czytelny dla człowieka tracker znajduje się w `docs/plans/work/{NNN}-{name}.md` (cykl życia określa pole `Status`). Zachowane propozycje podejść i decyzje znajdują się w `docs/decisions/{NNN}-{name}.md`.
+Generowany przez workflow `/plan`. Zawiera uporządkowany podział zadania z przypisaniami agentów, priorytetami, zależnościami i kryteriami akceptacji. Jest używany przez `/work`. Towarzyszący, czytelny dla człowieka tracker znajduje się w `docs/plans/work/{NNN}-{name}.md` (cykl życia określa pole `Status`). Zachowane propozycje podejść i decyzje znajdują się w `docs/decisions/{NNN}-{name}.md`.
 
 ### state/ {#state}
 
 Aktywne pliki stanu workflowów trwałych. Te pliki JSON istnieją tylko, gdy trwa workflow. Ich usunięcie (albo powiedzenie „workflow done”) wyłącza workflow.
 
-Podkatalog `state/memories/` jest kanonicznym magazynem pamięci koordynacji: przechowuje stan sesji orkiestratora, tablicę zadań, pliki postępu i wyników poszczególnych agentów, metryki sesji oraz telemetrię kosztów. Dashboardy obserwują tę ścieżkę, a CLI rozstrzyga ją jako pierwszą (starsze projekty przechodzą do starszej lokalizacji `.serena/memories/`). Zobacz [`.agents/state/memories/: stan runtime'u](#agentsstatememories-runtime-state) poniżej.
+Podkatalog `state/memories/` jest kanonicznym magazynem pamięci koordynacji: przechowuje stan sesji orkiestratora, tablicę zadań, pliki postępu i wyników poszczególnych agentów, metryki sesji oraz telemetrię kosztów. CLI rozstrzyga tę ścieżkę jako pierwszą (starsze projekty przechodzą do starszej lokalizacji `.serena/memories/`). Zobacz [`.agents/state/memories/: stan runtime'u](#agentsstatememories-runtime-state) poniżej.
 
 ### results/ {#results}
 
-Pliki wyników agentów. Ukończeni agenci tworzą je ze statusem (completed/failed), podsumowaniem, listą zmienionych plików i checklistą kryteriów akceptacji. Orkiestrator odczytuje je podczas zbierania wyników, a dashboardy używają ich do monitorowania.
+Pliki wyników agentów. Ukończeni agenci tworzą je ze statusem (completed/failed), podsumowaniem, listą zmienionych plików i checklistą kryteriów akceptacji. Orkiestrator odczytuje je podczas zbierania wyników.
 
 ### mcp.json {#mcpjson}
 
@@ -447,7 +441,7 @@ Dowolny łańcuch handlerów możesz uruchomić z prawdziwym payloadem bez wywo�
 
 ```bash
 # Inspect what keyword-detector injects for a given prompt
-echo '{"prompt":"orchestrate the auth feature","cwd":"/path/to/project"}' \
+echo '{"prompt":"ultrawork the auth feature","cwd":"/path/to/project"}' \
   | oma hook run --vendor claude --event UserPromptSubmit
 
 # Test a pre_tool block (Bash tool)
@@ -477,7 +471,7 @@ Definicje subagentów sformatowane dla narzędzia Agent Claude Code, generowane 
 
 ## .agents/state/memories/: stan runtime'u {#agentsstatememories-runtime-state}
 
-Tu agenci zapisują postęp podczas sesji orkiestracji. To kanoniczny magazyn pamięci koordynacji; CLI rozstrzyga tę ścieżkę jako pierwszą i przechodzi do starszej lokalizacji `.serena/memories/` w projektach utworzonych przed zmianą. Pliki sesji i tablicy zadań zawierają identyfikator sesji; pliki postępu i wyników zawierają identyfikatory agenta, zadania, uruchomienia i sesji. Dashboardy obserwują ten katalog w czasie rzeczywistym.
+Tu agenci zapisują postęp podczas sesji orkiestracji. To kanoniczny magazyn pamięci koordynacji; CLI rozstrzyga tę ścieżkę jako pierwszą i przechodzi do starszej lokalizacji `.serena/memories/` w projektach utworzonych przed zmianą. Pliki sesji i tablicy zadań zawierają identyfikator sesji; pliki postępu i wyników zawierają identyfikatory agenta, zadania, uruchomienia i sesji.
 
 | Plik | Właściciel | Cel |
 |------|-------|---------|

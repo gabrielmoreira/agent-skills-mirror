@@ -1,0 +1,4 @@
+interface:
+  display_name: "Social Canvas"
+  short_description: "An immersive, image-led mobile journal with edge-to-edge"
+  default_prompt: "Use $social-canvas to design the requested output while preserving its real content and behavior."

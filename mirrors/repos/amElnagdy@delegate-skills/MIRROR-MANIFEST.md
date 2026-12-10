@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `amElnagdy/delegate-skills` — 26 default patterns, 0 followed patterns, 130 file(s) materialized.
+Mirror of `amElnagdy/delegate-skills` — 26 default patterns, 0 followed patterns, 136 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `amElnagdy/delegate-skills` — 26 default patterns, 0 followed patter
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 130 |
+| Files         | 136 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -171,24 +171,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 110 | ✓ | [`skills/qoder-delegate/references/writing-the-brief.md`](skills/qoder-delegate/references/writing-the-brief.md) |
 | 111 | ✓ | [`skills/qoder-delegate/scripts/relay.mjs`](skills/qoder-delegate/scripts/relay.mjs) |
 | 112 | ✓ | [`skills/qoder-delegate/SKILL.md`](skills/qoder-delegate/SKILL.md) |
-| 113 | ✓ | [`skills/vibe-delegate/references/dispatch-and-poll.md`](skills/vibe-delegate/references/dispatch-and-poll.md) |
-| 114 | ✓ | [`skills/vibe-delegate/references/multi-task-queues.md`](skills/vibe-delegate/references/multi-task-queues.md) |
-| 115 | ✓ | [`skills/vibe-delegate/references/review-and-land.md`](skills/vibe-delegate/references/review-and-land.md) |
-| 116 | ✓ | [`skills/vibe-delegate/references/writing-the-brief.md`](skills/vibe-delegate/references/writing-the-brief.md) |
-| 117 | ✓ | [`skills/vibe-delegate/scripts/relay.mjs`](skills/vibe-delegate/scripts/relay.mjs) |
-| 118 | ✓ | [`skills/vibe-delegate/SKILL.md`](skills/vibe-delegate/SKILL.md) |
-| 119 | ✓ | [`skills/warp-delegate/references/dispatch-and-poll.md`](skills/warp-delegate/references/dispatch-and-poll.md) |
-| 120 | ✓ | [`skills/warp-delegate/references/multi-task-queues.md`](skills/warp-delegate/references/multi-task-queues.md) |
-| 121 | ✓ | [`skills/warp-delegate/references/review-and-land.md`](skills/warp-delegate/references/review-and-land.md) |
-| 122 | ✓ | [`skills/warp-delegate/references/writing-the-brief.md`](skills/warp-delegate/references/writing-the-brief.md) |
-| 123 | ✓ | [`skills/warp-delegate/scripts/relay.mjs`](skills/warp-delegate/scripts/relay.mjs) |
-| 124 | ✓ | [`skills/warp-delegate/SKILL.md`](skills/warp-delegate/SKILL.md) |
-| 125 | ✓ | [`skills/zcode-delegate/references/dispatch-and-poll.md`](skills/zcode-delegate/references/dispatch-and-poll.md) |
-| 126 | ✓ | [`skills/zcode-delegate/references/multi-task-queues.md`](skills/zcode-delegate/references/multi-task-queues.md) |
-| 127 | ✓ | [`skills/zcode-delegate/references/review-and-land.md`](skills/zcode-delegate/references/review-and-land.md) |
-| 128 | ✓ | [`skills/zcode-delegate/references/writing-the-brief.md`](skills/zcode-delegate/references/writing-the-brief.md) |
-| 129 | ✓ | [`skills/zcode-delegate/scripts/relay.mjs`](skills/zcode-delegate/scripts/relay.mjs) |
-| 130 | ✓ | [`skills/zcode-delegate/SKILL.md`](skills/zcode-delegate/SKILL.md) |
+| 113 | ✓ | [`skills/trae-delegate/references/dispatch-and-poll.md`](skills/trae-delegate/references/dispatch-and-poll.md) |
+| 114 | ✓ | [`skills/trae-delegate/references/multi-task-queues.md`](skills/trae-delegate/references/multi-task-queues.md) |
+| 115 | ✓ | [`skills/trae-delegate/references/review-and-land.md`](skills/trae-delegate/references/review-and-land.md) |
+| 116 | ✓ | [`skills/trae-delegate/references/writing-the-brief.md`](skills/trae-delegate/references/writing-the-brief.md) |
+| 117 | ✓ | [`skills/trae-delegate/scripts/relay.mjs`](skills/trae-delegate/scripts/relay.mjs) |
+| 118 | ✓ | [`skills/trae-delegate/SKILL.md`](skills/trae-delegate/SKILL.md) |
+| 119 | ✓ | [`skills/vibe-delegate/references/dispatch-and-poll.md`](skills/vibe-delegate/references/dispatch-and-poll.md) |
+| 120 | ✓ | [`skills/vibe-delegate/references/multi-task-queues.md`](skills/vibe-delegate/references/multi-task-queues.md) |
+| 121 | ✓ | [`skills/vibe-delegate/references/review-and-land.md`](skills/vibe-delegate/references/review-and-land.md) |
+| 122 | ✓ | [`skills/vibe-delegate/references/writing-the-brief.md`](skills/vibe-delegate/references/writing-the-brief.md) |
+| 123 | ✓ | [`skills/vibe-delegate/scripts/relay.mjs`](skills/vibe-delegate/scripts/relay.mjs) |
+| 124 | ✓ | [`skills/vibe-delegate/SKILL.md`](skills/vibe-delegate/SKILL.md) |
+| 125 | ✓ | [`skills/warp-delegate/references/dispatch-and-poll.md`](skills/warp-delegate/references/dispatch-and-poll.md) |
+| 126 | ✓ | [`skills/warp-delegate/references/multi-task-queues.md`](skills/warp-delegate/references/multi-task-queues.md) |
+| 127 | ✓ | [`skills/warp-delegate/references/review-and-land.md`](skills/warp-delegate/references/review-and-land.md) |
+| 128 | ✓ | [`skills/warp-delegate/references/writing-the-brief.md`](skills/warp-delegate/references/writing-the-brief.md) |
+| 129 | ✓ | [`skills/warp-delegate/scripts/relay.mjs`](skills/warp-delegate/scripts/relay.mjs) |
+| 130 | ✓ | [`skills/warp-delegate/SKILL.md`](skills/warp-delegate/SKILL.md) |
+| 131 | ✓ | [`skills/zcode-delegate/references/dispatch-and-poll.md`](skills/zcode-delegate/references/dispatch-and-poll.md) |
+| 132 | ✓ | [`skills/zcode-delegate/references/multi-task-queues.md`](skills/zcode-delegate/references/multi-task-queues.md) |
+| 133 | ✓ | [`skills/zcode-delegate/references/review-and-land.md`](skills/zcode-delegate/references/review-and-land.md) |
+| 134 | ✓ | [`skills/zcode-delegate/references/writing-the-brief.md`](skills/zcode-delegate/references/writing-the-brief.md) |
+| 135 | ✓ | [`skills/zcode-delegate/scripts/relay.mjs`](skills/zcode-delegate/scripts/relay.mjs) |
+| 136 | ✓ | [`skills/zcode-delegate/SKILL.md`](skills/zcode-delegate/SKILL.md) |
 
 ---
 

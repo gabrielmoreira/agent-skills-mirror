@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 100 file(s) materialized.
+Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 93 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 100 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 100 |
+| Files         | 93 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -88,77 +88,70 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`.agents/skills/cleanup/SKILL.md`](.agents/skills/cleanup/SKILL.md) |
 | 28 | ✓ | [`.agents/skills/council/SKILL.md`](.agents/skills/council/SKILL.md) |
 | 29 | ✓ | [`.agents/skills/db-migrate/SKILL.md`](.agents/skills/db-migrate/SKILL.md) |
-| 30 | ✓ | [`.agents/skills/design-taste-frontend/SKILL.md`](.agents/skills/design-taste-frontend/SKILL.md) |
-| 31 | ✓ | [`.agents/skills/emcn-design-review/SKILL.md`](.agents/skills/emcn-design-review/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/emil-design-eng/SKILL.md`](.agents/skills/emil-design-eng/SKILL.md) |
-| 33 | ✓ | [`.agents/skills/make-interfaces-feel-better/animations.md`](.agents/skills/make-interfaces-feel-better/animations.md) |
-| 34 | ✓ | [`.agents/skills/make-interfaces-feel-better/performance.md`](.agents/skills/make-interfaces-feel-better/performance.md) |
-| 35 | ✓ | [`.agents/skills/make-interfaces-feel-better/SKILL.md`](.agents/skills/make-interfaces-feel-better/SKILL.md) |
-| 36 | ✓ | [`.agents/skills/make-interfaces-feel-better/surfaces.md`](.agents/skills/make-interfaces-feel-better/surfaces.md) |
-| 37 | ✓ | [`.agents/skills/make-interfaces-feel-better/typography.md`](.agents/skills/make-interfaces-feel-better/typography.md) |
-| 38 | ✓ | [`.agents/skills/memory-load-check/SKILL.md`](.agents/skills/memory-load-check/SKILL.md) |
-| 39 | ✓ | [`.agents/skills/migrate-application-operation/agents/openai.yaml`](.agents/skills/migrate-application-operation/agents/openai.yaml) |
-| 40 | ✓ | [`.agents/skills/migrate-application-operation/SKILL.md`](.agents/skills/migrate-application-operation/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/react-query-best-practices/SKILL.md`](.agents/skills/react-query-best-practices/SKILL.md) |
-| 42 | ✓ | [`.agents/skills/ship/SKILL.md`](.agents/skills/ship/SKILL.md) |
-| 43 | ✓ | [`.agents/skills/test-audit/SKILL.md`](.agents/skills/test-audit/SKILL.md) |
-| 44 | ✓ | [`.agents/skills/tool-registry-boundary/SKILL.md`](.agents/skills/tool-registry-boundary/SKILL.md) |
-| 45 | ✓ | [`.agents/skills/v2-api-conventions/SKILL.md`](.agents/skills/v2-api-conventions/SKILL.md) |
-| 46 | ✓ | [`.agents/skills/validate-connector/agents/openai.yaml`](.agents/skills/validate-connector/agents/openai.yaml) |
-| 47 | ✓ | [`.agents/skills/validate-connector/SKILL.md`](.agents/skills/validate-connector/SKILL.md) |
-| 48 | ✓ | [`.agents/skills/validate-integration/agents/openai.yaml`](.agents/skills/validate-integration/agents/openai.yaml) |
-| 49 | ✓ | [`.agents/skills/validate-integration/SKILL.md`](.agents/skills/validate-integration/SKILL.md) |
-| 50 | ✓ | [`.agents/skills/validate-model/agents/openai.yaml`](.agents/skills/validate-model/agents/openai.yaml) |
-| 51 | ✓ | [`.agents/skills/validate-model/SKILL.md`](.agents/skills/validate-model/SKILL.md) |
-| 52 | ✓ | [`.agents/skills/validate-permission-group-item/SKILL.md`](.agents/skills/validate-permission-group-item/SKILL.md) |
-| 53 | ✓ | [`.agents/skills/validate-selector/agents/openai.yaml`](.agents/skills/validate-selector/agents/openai.yaml) |
-| 54 | ✓ | [`.agents/skills/validate-selector/SKILL.md`](.agents/skills/validate-selector/SKILL.md) |
-| 55 | ✓ | [`.agents/skills/validate-trigger/SKILL.md`](.agents/skills/validate-trigger/SKILL.md) |
-| 56 | ✓ | [`.agents/skills/you-might-not-need-a-callback/SKILL.md`](.agents/skills/you-might-not-need-a-callback/SKILL.md) |
-| 57 | ✓ | [`.agents/skills/you-might-not-need-a-comment/SKILL.md`](.agents/skills/you-might-not-need-a-comment/SKILL.md) |
-| 58 | ✓ | [`.agents/skills/you-might-not-need-a-memo/SKILL.md`](.agents/skills/you-might-not-need-a-memo/SKILL.md) |
-| 59 | ✓ | [`.agents/skills/you-might-not-need-an-effect/SKILL.md`](.agents/skills/you-might-not-need-an-effect/SKILL.md) |
-| 60 | ✓ | [`.agents/skills/you-might-not-need-state/SKILL.md`](.agents/skills/you-might-not-need-state/SKILL.md) |
-| 61 | ✓ | [`.agents/skills/you-might-not-need-url-state/SKILL.md`](.agents/skills/you-might-not-need-url-state/SKILL.md) |
-| 62 | ✓ | [`.cursor/rules/constitution.mdc`](.cursor/rules/constitution.mdc) |
-| 63 | ✓ | [`.cursor/rules/emcn-components.mdc`](.cursor/rules/emcn-components.mdc) |
-| 64 | ✓ | [`.cursor/rules/sim-api-contracts.mdc`](.cursor/rules/sim-api-contracts.mdc) |
-| 65 | ✓ | [`.cursor/rules/sim-architecture.mdc`](.cursor/rules/sim-architecture.mdc) |
-| 66 | ✓ | [`.cursor/rules/sim-caching.mdc`](.cursor/rules/sim-caching.mdc) |
-| 67 | ✓ | [`.cursor/rules/sim-components.mdc`](.cursor/rules/sim-components.mdc) |
-| 68 | ✓ | [`.cursor/rules/sim-content-delivery.mdc`](.cursor/rules/sim-content-delivery.mdc) |
-| 69 | ✓ | [`.cursor/rules/sim-hooks.mdc`](.cursor/rules/sim-hooks.mdc) |
-| 70 | ✓ | [`.cursor/rules/sim-imports.mdc`](.cursor/rules/sim-imports.mdc) |
-| 71 | ✓ | [`.cursor/rules/sim-integrations.mdc`](.cursor/rules/sim-integrations.mdc) |
-| 72 | ✓ | [`.cursor/rules/sim-list-ordering.mdc`](.cursor/rules/sim-list-ordering.mdc) |
-| 73 | ✓ | [`.cursor/rules/sim-queries.mdc`](.cursor/rules/sim-queries.mdc) |
-| 74 | ✓ | [`.cursor/rules/sim-react-performance.mdc`](.cursor/rules/sim-react-performance.mdc) |
-| 75 | ✓ | [`.cursor/rules/sim-sandbox.mdc`](.cursor/rules/sim-sandbox.mdc) |
-| 76 | ✓ | [`.cursor/rules/sim-settings-pages.mdc`](.cursor/rules/sim-settings-pages.mdc) |
-| 77 | ✓ | [`.cursor/rules/sim-stores.mdc`](.cursor/rules/sim-stores.mdc) |
-| 78 | ✓ | [`.cursor/rules/sim-styling.mdc`](.cursor/rules/sim-styling.mdc) |
-| 79 | ✓ | [`.cursor/rules/sim-testing.mdc`](.cursor/rules/sim-testing.mdc) |
-| 80 | ✓ | [`.cursor/rules/sim-ui-copy.mdc`](.cursor/rules/sim-ui-copy.mdc) |
-| 81 | ✓ | [`.cursor/rules/sim-url-state.mdc`](.cursor/rules/sim-url-state.mdc) |
-| 82 | ✓ | [`.cursor/rules/sim-workflow-code.mdc`](.cursor/rules/sim-workflow-code.mdc) |
-| 83 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 84 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
-| 85 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
-| 86 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
-| 87 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
-| 88 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
-| 89 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
-| 90 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
-| 91 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
-| 92 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
-| 93 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
-| 94 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
-| 95 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
-| 96 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
-| 97 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
-| 98 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 99 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
-| 100 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
+| 30 | ✓ | [`.agents/skills/emcn-design-review/SKILL.md`](.agents/skills/emcn-design-review/SKILL.md) |
+| 31 | ✓ | [`.agents/skills/memory-load-check/SKILL.md`](.agents/skills/memory-load-check/SKILL.md) |
+| 32 | ✓ | [`.agents/skills/migrate-application-operation/agents/openai.yaml`](.agents/skills/migrate-application-operation/agents/openai.yaml) |
+| 33 | ✓ | [`.agents/skills/migrate-application-operation/SKILL.md`](.agents/skills/migrate-application-operation/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/react-query-best-practices/SKILL.md`](.agents/skills/react-query-best-practices/SKILL.md) |
+| 35 | ✓ | [`.agents/skills/ship/SKILL.md`](.agents/skills/ship/SKILL.md) |
+| 36 | ✓ | [`.agents/skills/test-audit/SKILL.md`](.agents/skills/test-audit/SKILL.md) |
+| 37 | ✓ | [`.agents/skills/tool-registry-boundary/SKILL.md`](.agents/skills/tool-registry-boundary/SKILL.md) |
+| 38 | ✓ | [`.agents/skills/v2-api-conventions/SKILL.md`](.agents/skills/v2-api-conventions/SKILL.md) |
+| 39 | ✓ | [`.agents/skills/validate-connector/agents/openai.yaml`](.agents/skills/validate-connector/agents/openai.yaml) |
+| 40 | ✓ | [`.agents/skills/validate-connector/SKILL.md`](.agents/skills/validate-connector/SKILL.md) |
+| 41 | ✓ | [`.agents/skills/validate-integration/agents/openai.yaml`](.agents/skills/validate-integration/agents/openai.yaml) |
+| 42 | ✓ | [`.agents/skills/validate-integration/SKILL.md`](.agents/skills/validate-integration/SKILL.md) |
+| 43 | ✓ | [`.agents/skills/validate-model/agents/openai.yaml`](.agents/skills/validate-model/agents/openai.yaml) |
+| 44 | ✓ | [`.agents/skills/validate-model/SKILL.md`](.agents/skills/validate-model/SKILL.md) |
+| 45 | ✓ | [`.agents/skills/validate-permission-group-item/SKILL.md`](.agents/skills/validate-permission-group-item/SKILL.md) |
+| 46 | ✓ | [`.agents/skills/validate-selector/agents/openai.yaml`](.agents/skills/validate-selector/agents/openai.yaml) |
+| 47 | ✓ | [`.agents/skills/validate-selector/SKILL.md`](.agents/skills/validate-selector/SKILL.md) |
+| 48 | ✓ | [`.agents/skills/validate-trigger/SKILL.md`](.agents/skills/validate-trigger/SKILL.md) |
+| 49 | ✓ | [`.agents/skills/you-might-not-need-a-callback/SKILL.md`](.agents/skills/you-might-not-need-a-callback/SKILL.md) |
+| 50 | ✓ | [`.agents/skills/you-might-not-need-a-comment/SKILL.md`](.agents/skills/you-might-not-need-a-comment/SKILL.md) |
+| 51 | ✓ | [`.agents/skills/you-might-not-need-a-memo/SKILL.md`](.agents/skills/you-might-not-need-a-memo/SKILL.md) |
+| 52 | ✓ | [`.agents/skills/you-might-not-need-an-effect/SKILL.md`](.agents/skills/you-might-not-need-an-effect/SKILL.md) |
+| 53 | ✓ | [`.agents/skills/you-might-not-need-state/SKILL.md`](.agents/skills/you-might-not-need-state/SKILL.md) |
+| 54 | ✓ | [`.agents/skills/you-might-not-need-url-state/SKILL.md`](.agents/skills/you-might-not-need-url-state/SKILL.md) |
+| 55 | ✓ | [`.cursor/rules/constitution.mdc`](.cursor/rules/constitution.mdc) |
+| 56 | ✓ | [`.cursor/rules/emcn-components.mdc`](.cursor/rules/emcn-components.mdc) |
+| 57 | ✓ | [`.cursor/rules/sim-api-contracts.mdc`](.cursor/rules/sim-api-contracts.mdc) |
+| 58 | ✓ | [`.cursor/rules/sim-architecture.mdc`](.cursor/rules/sim-architecture.mdc) |
+| 59 | ✓ | [`.cursor/rules/sim-caching.mdc`](.cursor/rules/sim-caching.mdc) |
+| 60 | ✓ | [`.cursor/rules/sim-components.mdc`](.cursor/rules/sim-components.mdc) |
+| 61 | ✓ | [`.cursor/rules/sim-content-delivery.mdc`](.cursor/rules/sim-content-delivery.mdc) |
+| 62 | ✓ | [`.cursor/rules/sim-hooks.mdc`](.cursor/rules/sim-hooks.mdc) |
+| 63 | ✓ | [`.cursor/rules/sim-imports.mdc`](.cursor/rules/sim-imports.mdc) |
+| 64 | ✓ | [`.cursor/rules/sim-integrations.mdc`](.cursor/rules/sim-integrations.mdc) |
+| 65 | ✓ | [`.cursor/rules/sim-list-ordering.mdc`](.cursor/rules/sim-list-ordering.mdc) |
+| 66 | ✓ | [`.cursor/rules/sim-queries.mdc`](.cursor/rules/sim-queries.mdc) |
+| 67 | ✓ | [`.cursor/rules/sim-react-performance.mdc`](.cursor/rules/sim-react-performance.mdc) |
+| 68 | ✓ | [`.cursor/rules/sim-sandbox.mdc`](.cursor/rules/sim-sandbox.mdc) |
+| 69 | ✓ | [`.cursor/rules/sim-settings-pages.mdc`](.cursor/rules/sim-settings-pages.mdc) |
+| 70 | ✓ | [`.cursor/rules/sim-stores.mdc`](.cursor/rules/sim-stores.mdc) |
+| 71 | ✓ | [`.cursor/rules/sim-styling.mdc`](.cursor/rules/sim-styling.mdc) |
+| 72 | ✓ | [`.cursor/rules/sim-testing.mdc`](.cursor/rules/sim-testing.mdc) |
+| 73 | ✓ | [`.cursor/rules/sim-ui-copy.mdc`](.cursor/rules/sim-ui-copy.mdc) |
+| 74 | ✓ | [`.cursor/rules/sim-url-state.mdc`](.cursor/rules/sim-url-state.mdc) |
+| 75 | ✓ | [`.cursor/rules/sim-workflow-code.mdc`](.cursor/rules/sim-workflow-code.mdc) |
+| 76 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 77 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
+| 78 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
+| 79 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
+| 80 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
+| 81 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
+| 82 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
+| 83 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
+| 84 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
+| 85 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
+| 86 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
+| 87 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
+| 88 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
+| 89 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
+| 90 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
+| 91 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 92 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
+| 93 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
 
 ---
 

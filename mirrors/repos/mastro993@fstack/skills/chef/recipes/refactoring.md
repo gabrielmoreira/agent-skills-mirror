@@ -7,8 +7,8 @@
 2. **Target shape.** Name it with [**design**](../../design/SKILL.md), handing it the pinned area and what should get better. The target earns its place by deleting branches or impossible states, never by adding layers. Done when design's decision names the target and what it deletes.
 
 3. **Build.**
-   - A few steps: **implement**, handed the pin and the target as its requirements and "the pin passes" as its done-check. Subtraction lands in its own commit before the reshape ([subtract-before-you-add.md](../references/subtract-before-you-add.md)); a replaced internal API moves every caller and goes in the same change ([end-state.md](../references/end-state.md)); after each rename, search for the old name in strings and docs too.
-   - More than a few steps: [**create-issues**](../../create-issues/SKILL.md), with the target and the pin as the contract and the pin passing as an acceptance criterion of every issue. The run ends once the issues are filed, and chef routes them next.
+   - By default, build locally with **implement**, handed the pin and the target as its requirements and "the pin passes" as its done-check, one step at a time with the pin green after each. Subtraction lands in its own commit before the reshape ([subtract-before-you-add.md](../references/subtract-before-you-add.md)); a replaced internal API moves every caller and goes in the same change ([end-state.md](../references/end-state.md)); after each rename, search for the old name in strings and docs too.
+   - When the user asked for issues on GitHub or their tracker: [**create-issues**](../../create-issues/SKILL.md), with the target and the pin as the contract and the pin passing as an acceptance criterion of every issue. The run ends once the issues are filed, and chef routes them next.
 
    Done when implement reports a committed, reviewed branch with the pin green on it, or every issue create-issues planned is filed.
 

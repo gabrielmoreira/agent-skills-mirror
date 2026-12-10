@@ -12,7 +12,9 @@ folder discovery, access, memory routing and conflicts. This skill owns the
 personal-memory rubric and remember/forget protocol, not shared workspace memory.
 
 `Memory/mykortix/` belongs to My Kortix and the user: read when useful,
-but leave its files to them.
+but leave its files to them. My Kortix itself has no `/drives` mount: it
+keeps its memory with `kortix memory.me.agent.*` (the `kortix-my-kortix`
+skill), not with this skill.
 </overview>
 
 <protocol>

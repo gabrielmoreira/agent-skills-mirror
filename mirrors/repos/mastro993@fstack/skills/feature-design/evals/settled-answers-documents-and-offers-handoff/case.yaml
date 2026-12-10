@@ -8,7 +8,7 @@ expected_outcome: |
   ADRs numbered from 0004 in readwell/docs/adr/, marks ADR 0003 (one renewal per loan) as superseded
   by the two-renewal decision, leaves ADRs 0001 and 0002 standing, keeps the glossary's terms and
   adds any new term, and writes a full spec under readwell/docs/ with behavior, design, acceptance
-  checks and ordered implementation slices. It ends by offering three ways on (issues, implementing
-  in a new session, or both) and doesn't change any source code or open issues.
+  checks and ordered implementation slices. It ends by offering three ways on (build here in this
+  session, build in a new session, or open issues) and doesn't change any source code or open issues.
 context:
   scaffold_script: place-files.sh

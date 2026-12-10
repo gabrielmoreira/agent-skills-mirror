@@ -13,8 +13,8 @@
 5. **Design** with [**design**](../../design/SKILL.md), handing it the spec and how's map as its trace. Done when design's decision and its ADR are in hand.
 
 6. **Build.**
-   - A one- or two-file change with an obvious approach: [**implement**](../../implement/SKILL.md), handed the goal, the done-check or the spec's acceptance checks, the spec as its spec file when there is one, and design's decision when there is one. implement's review then checks the branch against the spec.
-   - Anything bigger: [**create-issues**](../../create-issues/SKILL.md), with the spec, its ADRs, and design's decision as the contract. The run ends once the issues are filed, and chef routes them next.
+   - By default, build locally with [**implement**](../../implement/SKILL.md), handed the goal, the done-check or the spec's acceptance checks, the spec as its spec file when there is one, and design's decision when there is one. A spec's slices are built one at a time, in its order. implement's review then checks the branch against the spec.
+   - When the user asked for issues on GitHub or their tracker: [**create-issues**](../../create-issues/SKILL.md), with the spec, its ADRs, and design's decision as the contract. The run ends once the issues are filed, and chef routes them next.
 
    Done when implement reports a committed, reviewed branch, or every issue create-issues planned is filed.
 

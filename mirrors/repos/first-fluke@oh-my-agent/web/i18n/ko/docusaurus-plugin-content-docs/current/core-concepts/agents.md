@@ -33,7 +33,6 @@ OMA는 [스킬](../getting-started/glossary.md#skill), 디스패치 역할, [에
 | [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
-| [`oma-monid`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-monid/SKILL.md) | Use Monid's paid-per-call data and AI endpoints (web search/scraping, social media, enrichment, verification, maps, prices) through the OMA bunx wrapper. Use for social listening, people/company enrichment, or content monitoring when a dedicated endpoint fits better than general search. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
 | [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
@@ -58,11 +57,10 @@ OMA는 [스킬](../getting-started/glossary.md#skill), 디스패치 역할, [에
 
 ## 디스패치 역할 {#dispatch-roles}
 
-런타임은 표준 역할 단위로 디스패치합니다. `orchestrator`를 제외한 각 역할에는 `.agents/agents/` 아래에 체크인된 정의가 하나씩 있으며, 그 정의의 `skills:` 프론트매터가 로드할 스킬을 지정합니다. 처음 나열된 스킬이 태스크를 담당합니다.
+런타임은 표준 역할 단위로 디스패치합니다. 각 역할에는 `.agents/agents/` 아래에 체크인된 정의가 하나씩 있으며, 그 정의의 `skills:` 프론트매터가 로드할 스킬을 지정합니다. 처음 나열된 스킬이 태스크를 담당합니다.
 
 | 역할 | 정의 파일 | 함께 허용되는 이름 | 스킬 |
 |------|-----------------|---------------|--------|
-| `orchestrator` | 없음 (런타임 조율 역할) | | |
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
@@ -590,7 +588,7 @@ flowchart TD
 
 **사용 시기:** 하루 또는 기간의 작업 활동 요약, 여러 AI 도구에 걸친 작업 흐름 파악, 세션 간 도구 전환 패턴 분석, 데일리 스탠드업/주간 회고/작업 로그 준비.
 
-**사용하지 말아야 할 때:** Git 커밋 기반의 코드 변경 회고(`oma retro` 사용), 실시간 에이전트 모니터링(`oma dashboard terminal` 사용), 생산성 지표(`oma stats get` 사용).
+**사용하지 말아야 할 때:** Git 커밋 기반의 코드 변경 회고(`oma retro` 사용), 실시간 에이전트 모니터링(`oma agent status` 사용), 생산성 지표(`oma stats get` 사용).
 
 **프로세스:**
 1. 자연어 입력(today, yesterday, last Monday, 명시적 날짜)에서 날짜 또는 시간 범위 해석
@@ -961,7 +959,7 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 
 ## 오케스트레이션 흐름 {#orchestration-flow}
 
-멀티 에이전트 워크플로우(`/orchestrate` 또는 `/work`) 실행 시:
+멀티 에이전트 워크플로우(`/work`) 실행 시:
 
 1. **PM 에이전트**가 요청을 숫자 우선순위 티어(`1` = 의존성 없음, 낮은 티어가 먼저 실행), 의존성, 인수 기준이 있는 태스크로 분해. 유효한 기존 계획이 있으면 재사용
 2. **세션 초기화**: 세션 ID를 생성하고, 태스크별 레퍼런스를 선택한 뒤, 설정된 메모리 저장소에 `orchestrator-session-{sessionId}.md`와 `task-board-{sessionId}.md`를 생성
@@ -1002,7 +1000,7 @@ flowchart TD
 
 ## 에이전트 정의 {#agent-definitions}
 
-`.agents/agents/`에는 체크인된 원본 서브에이전트 정의 12개가 [디스패치 역할](#dispatch-roles) 표의 역할마다 하나씩 있습니다. 각 파일은 에이전트의 정체성과 `skills:`, 공유 실행 정책과 결과 컨트랙트를 가리키는 실행 프로토콜 섹션, 도메인 규칙을 정하며, 일부는 아키텍처나 프로세스 요약을 덧붙입니다. Task/Agent 도구(Claude Code)나 CLI로 서브에이전트를 스폰할 때 사용되며, OMA는 이를 런타임별 [네이티브 에이전트 파일](#native-agent-files)로 투사합니다.
+`.agents/agents/`에는 체크인된 원본 서브에이전트 정의가 [디스패치 역할](#dispatch-roles) 표의 역할마다 하나씩 있습니다. 각 파일은 에이전트의 정체성과 `skills:`, 공유 실행 정책과 결과 컨트랙트를 가리키는 실행 프로토콜 섹션, 도메인 규칙을 정하며, 일부는 아키텍처나 프로세스 요약을 덧붙입니다. Task/Agent 도구(Claude Code)나 CLI로 서브에이전트를 스폰할 때 사용되며, OMA는 이를 런타임별 [네이티브 에이전트 파일](#native-agent-files)로 투사합니다.
 
 ---
 
@@ -1036,8 +1034,6 @@ flowchart TD
 }
 ```
 
-대시보드(`oma dashboard terminal` 및 `oma dashboard web`)는 실시간 모니터링을 위해 이 메모리 파일을 감시합니다.
-
 ---
 
 ## 관련 문서 {#related}
@@ -1047,4 +1043,3 @@ flowchart TD
 - [병렬 실행](./parallel-execution.md)
 - [에이전트 결과 및 재개](../guide/agent-results-and-resume.md): `oma agent begin` → `oma agent verify` → `oma agent finish` 라이프사이클
 - [에이전트별 모델](../guide/per-agent-models.md)
-- [대시보드 모니터링](../guide/dashboard-monitoring.md)

@@ -525,15 +525,22 @@ exclusion reason but cannot be resolved or fresh-recovered by this background
 reconciliation path.
 Publication dead letters whose recorded pull-request head no longer matches the
 live head are never replayed or resolved from head drift alone. The reconciler
-may resolve them as superseded only when the existing HMAC-authenticated
+resolves them as superseded when the existing HMAC-authenticated
 canonical-record read for the same target contains a complete review at that
 live head, then rechecks the same open GitHub node and head immediately before
 the guarded resolution. Each cycle checks at most ten such targets and resolves at most 20
-rows per target; missing or mismatched evidence remains open as
-`head_mismatch_unproven`. `tuple_protocol_invalid` and `workflow_cancelled`
-rows are excluded from this path. Executed resolutions retain an audit note
+rows per target. The path applies whatever ended the old-head run,
+including `tuple_protocol_invalid` and `workflow_cancelled`: an older-head
+artifact never publishes once a newer-head review is canonical. Executed resolutions retain an audit note
 with the newer head and canonical endpoint and increment the publication
 completed and superseded totals; dry runs perform no mutation.
+Without that evidence, the older head can never review again, so the target
+takes the ordinary bounded fresh-recovery path at the live head the operator
+observed: one stale row becomes a fresh review there (as a queued command
+advances after a push), its other rows resolve as duplicates, and recovery stops
+if the head moves before the guarded mutation. Queue admission then decides the
+review like any other: it runs, is dropped as already reviewed, or parks behind
+a hold such as `maintainer_request_required`. A command keeps its obligation.
 This drains the existing queue state and does not add a dashboard health input
 or an OpenClaw Bay action: Bay remains observer-only.
 GitHub throttle deferrals use the same per-item jitter band when the queue turns
@@ -1032,7 +1039,53 @@ active status is paginated so fleets above 100 runs remain fully counted.
 
 The planner considers only open issues and PRs that pass `shouldPlanItem`.
 Protected labels and other non-reviewable items are skipped before Codex work is
-allocated. Scheduled scans also skip open-but-locked conversations; an
+allocated, with one hosted scheduled-feed exception on `openclaw/openclaw`:
+`impact:security`, `security-sensitive-changed`, and
+`merge-risk: 🚨 security-boundary` may enter scheduled review with restricted publication. The workflow opts
+into this exception with `plan --scheduled-read-only-advisory`; ordinary
+`plan`, standalone `review`, explicit requests, and other repositories retain
+their existing admission rules. The stale-close exception below changes only
+PR close evaluation; merge protection is unchanged.
+
+These candidates still pass the normal due calculation, rate limits, live
+ownership/lock checks, older-maintainer request gate, initial PR quiet window,
+and one automatic completed review per PR. The audit's 233/450 newly visible
+items are not a due-review count or a request to re-review them. Completed PRs
+still need a fresh explicit request. Issue cadence remains unchanged.
+
+Except for the stale-PR policy below, the scheduled enqueuer stamps
+`publicationPolicy=record_comment_only` on this cohort without changing its scheduled source action or making it an explicit
+request. It requires the Worker's signed
+`scheduled_feed.advisory_publication=record_comment_only_v1` capability before
+offering the batch; older Workers fail closed. Deploying the matching Worker
+and workflow is a separate operator action, not performed by this change.
+Existing report, owner, retry, direct/batch publication and background-consumer
+fences permit only the selected record and review comment, never labels,
+closure, repair, automerge, or actionable automation markers.
+
+A newly scheduled `openclaw/openclaw` PR with only the boundary label among
+these three instead gets `scheduled_stale_pr_only`. The Worker must advertise
+`scheduled_feed.stale_pr_publication=stale_pr_only_v1` before admission. The exact publisher can still only write the review;
+the ordinary background apply job can act on an unchanged, high-confidence
+`abandoned_pr` or `stalled_unproven_pr` proposal. It uses the ordinary stale
+checks and closeout comment, then closes the PR without maintainer sign-off.
+It cannot label, merge, or repair. Existing `record_comment_only` decisions
+and records never acquire this permission retroactively.
+
+Independent security labels, `P0`, `no-stale`, manual-only/human-review holds,
+generated-PR ownership, assignments, and locks still exclude this exception.
+The live workflow checks these holds before reservation or model work and
+refuses current-head trusted App security markers (including unresolved marker
+identity). The final comment writer rechecks live item holds and refuses to
+replace an existing matching security marker. Read failures are not permission.
+Scheduled advisory reports use direct publication only: the public Actions fallback
+must not upload the report, ledger or failure diagnostics. A restricted no-op can
+still recover from its file-free manifest. Ordinary recovery is unchanged; a
+restricted manual report must be complete, non-advisory and free of security
+concerns to use the public fallback. A failed direct handoff does not become a
+successful publication when the fallback is withheld.
+The review remains an ordinary read-only assessment, not a new security
+investigation or permission to resolve an existing security hold. Scheduled scans also skip open-but-locked conversations; an
 `unlocked` webhook event admits the item again.
 
 Review cadence:
@@ -1179,7 +1232,10 @@ existing quarter-hour comment-maintenance job reads a bounded page of pending
 PRs and checks their canonical reports, without querying a GitHub inventory.
 Cleanup can begin on the next scheduled pass, subject to queue and run budgets.
 Its first ordinary slot still advances. Multiple moved heads can share the
-remaining slots, including PRs already behind the cursor. Reading a page
+remaining slots, including PRs already behind the cursor. Within each bounded
+page, older verified push receipts take precedence over newer pushes, regardless
+of PR number. Default manual maintenance preserves that selected order;
+explicit item requests retain their numeric normalization. Reading a page
 or exhausting the writer's time budget does not consume unexamined pushes.
 After the checkpoint, only terminal results acknowledge their matching
 pending deliveries; a newer push survives an old acknowledgement. The

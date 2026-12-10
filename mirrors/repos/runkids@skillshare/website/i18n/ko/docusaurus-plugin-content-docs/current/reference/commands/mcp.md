@@ -380,7 +380,7 @@ Kilo Code는 프로젝트 구성을 신뢰할 수 없는 것으로 취급합니�
 OpenCode와 Kilo Code는 `local`/`remote` 유형과 `{env:VARIABLE}` 참조를 사용하며,
 Grok은 `${VARIABLE}` 참조를 사용합니다. Skillshare가 이를 자동으로 변환합니다.
 Claude의 `"type": "streamable-http"`는 HTTP로 import됩니다. 비활성화된 연결은
-import를 차단합니다. Codex의 `startup_timeout_sec`나 Claude Code의 `alwaysLoad`처럼 이식 가능한
+import를 차단합니다. `npx -y foo`처럼 인수를 포함한 `command`는 경고와 함께 `npx`로 import되고 나머지는 `args`에 들어갑니다. Agent는 `command`를 하나의 실행 파일로 시작하기 때문입니다(Windows의 Pi도 1.8.0부터 동일). 첫 단어가 경로이거나 따옴표가 있는 명령은 그대로 유지됩니다. Codex의 `startup_timeout_sec`나 Claude Code의 `alwaysLoad`처럼 이식 가능한
 대응 항목이 없는 다른 네이티브 옵션은 해당 Agent의 [`options`](#agent-options) 아래로 import되므로,
 sync가 이를 해당 Agent에만 다시 작성합니다. 일반 텍스트 자격 증명이나 `null`처럼 `options`가 담을 수 없는 필드는
 경고와 함께 import에서 제외되며, sync는 Agent의 기존 항목에 이를 유지합니다. Pi는 내장 MCP를 사용합니다.
@@ -395,7 +395,8 @@ VS Code Stable의 기본 사용자 파일은 다음과 같습니다.
 Global Claude, Codex, Grok, Copilot, OpenCode 경로는 `CLAUDE_CONFIG_DIR`, `CODEX_HOME`,
 `GROK_HOME`, `COPILOT_HOME`, `OPENCODE_CONFIG_DIR`을 존중합니다. `OPENCODE_CONFIG`는
 관리되지 않습니다. Amp와 Goose는 `.config` 경로를 사용하는
-플랫폼에서 `XDG_CONFIG_HOME`을 존중합니다.
+플랫폼에서 `XDG_CONFIG_HOME`을 존중합니다. 절대 경로인 `GOOSE_PATH_ROOT`를 설정하면
+Goose의 파일은 모든 플랫폼에서 `<GOOSE_PATH_ROOT>/config/config.yaml`로 이동합니다.
 Project 대상은 선택한 프로젝트 루트를 기준으로 합니다. 프로젝트 신뢰, 서버 승인,
 인증은 여전히 수신 Agent의 책임입니다.
 
@@ -1102,6 +1103,7 @@ mcp:
 기존 파일만 바꿀 수 있습니다. 편집으로 파일을 만들거나 삭제하거나 이름을 바꿀 수 없습니다.
 쓰기는 원자적이고, 파일의 mode를 유지하며, source에 대한 다른 쓰기와 같은 링크 검사를 거칩니다.
 저장할 때마다 파일과 그 이전 revision 및 새 revision이 operation log에 `mcp serve`로 기록되고, 각 audit은 audit log(`skillshare log --audit`)에 기록됩니다.
+이전 내용은 [파일 이력](/docs/reference/commands/backup#file-history)에 남으므로 `skillshare backup files restore`로 되돌릴 수 있습니다.
 source에 레거시 `registry.yaml`이 남아 있는 동안에는 어떤 skill도 편집할 수 없습니다. 다른 명령을 실행하면 마이그레이션됩니다.
 target은 다음 `sync`에서 변경 사항을 받습니다.
 `skillshare mcp serve --check`는 제공 중인 skill 중 편집 가능한 개수를 보고합니다.
@@ -1417,7 +1419,7 @@ Pi 1.0.4의 `--no-mcp`는 해당 실행에서 MCP를 비활성화합니다. `--t
 
 `piOptions`는 Pi 내장 MCP의 그 밖의 서버별 필드를 담습니다. Pi만 이를 받습니다.
 
-- `oauth.clientRegistration`은 `dcr`(Pi 기본값) 또는 `cimd`(Pi 1.0.1 이상)를 허용합니다. `cimd`에서는 `clientId`와 `clientName`을 지정할 수 없습니다. `callbackUrl`은 HTTP, 호스트는 `localhost` 또는 `127.0.0.1`, 경로는 `/callback`이어야 합니다. 인증 서버는 공개 클라이언트의 CIMD를 지원해야 합니다.
+- `oauth.clientRegistration`은 `auto`(Pi 1.5.0 이상의 기본값), `dcr`(1.5.0 이전 기본값) 또는 `cimd`(Pi 1.0.1 이상)를 허용합니다. `cimd`에서는 `clientId`와 `clientName`을 지정할 수 없습니다. `callbackUrl`은 HTTP, 호스트는 `localhost` 또는 `127.0.0.1`, 경로는 `/callback`이어야 합니다. 인증 서버는 공개 클라이언트의 CIMD를 지원해야 합니다.
 - `exposure`는 `codemode`(Pi 기본값), `codemode-deferred`(`codemode`의 이전 이름), `deferred`, `direct`,
   `hidden`을 받습니다. `toolExposure`는 도구 이름이나 와일드카드 패턴을 이 값 중 하나에
   대응시킵니다: 정확한 이름이 우선하고, 그다음 처음 일치하는 패턴이 적용됩니다.

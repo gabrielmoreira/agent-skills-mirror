@@ -254,6 +254,42 @@ When installation fails:
 - Remove stale cached copies only after recording the installed source.
 - Reinstall from a local path to distinguish packaging errors from network errors.
 
+### `SKILL_CHAR_BUDGET` prompt-budget warnings
+
+When multiple plugins or skills are active, Copilot CLI can emit a warning such
+as:
+
+```text
+N of M skills exceeded the 15,000-character skill prompt budget and were partially or completely redacted. Set SKILL_CHAR_BUDGET to adjust
+```
+
+Before increasing `SKILL_CHAR_BUDGET`, check and trim redundant sources so the
+baseline skill description footprint stays within budget:
+
+1. **Audit global always-loaded skills:** inspect `~/.agents/skills` and
+   `~/.agents/.skill-lock.json` for skills loaded globally outside project
+   plugins, and remove or disable stale entries (`copilot skill list` /
+   `copilot skill disable <name>`).
+2. **Audit overlapping plugins across marketplaces:** run `copilot plugin list`
+   and check for duplicate or overlapping plugin registrations (for example an
+   aggregate plugin installed alongside focused plugins from the same
+   marketplace). Disable duplicates without uninstalling via:
+   ```text
+   copilot plugin disable <plugin>@<marketplace>
+   ```
+3. **Enable dynamic skill retrieval:** turn on embeddings-based retrieval so
+   only relevant skills are pulled into context rather than loading every
+   description upfront:
+   ```text
+   copilot config dynamicRetrieval.skills on
+   ```
+   This persists `"dynamicRetrieval": { "skills": true }` in
+   `~/.copilot/settings.json` (also configurable via `--dynamic-retrieval
+   skills=on` or `/settings dynamicRetrieval.skills on`).
+4. **Trim unused or heavy plugin registrations:** remove or scope plugins that
+   are not needed globally so remaining skill descriptions fit comfortably under
+   the 15,000-character budget.
+
 ## MCP configuration
 
 Keep MCP server configuration declarative and source-controlled when possible.

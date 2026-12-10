@@ -1,0 +1,19 @@
+{
+  "slug": "gallery-focus",
+  "name": "Gallery Focus",
+  "category": "landing-pages",
+  "summary": "An image-dominant portfolio with a narrow editorial rail, large project imagery, and quiet navigation.",
+  "tags": [
+    "portfolio",
+    "gallery",
+    "images"
+  ],
+  "palette": [
+    "#171815",
+    "#f2f1e9",
+    "#d4dfb8",
+    "#4d4f48"
+  ],
+  "contributor": "vishprometa",
+  "version": "1.1.1"
+}

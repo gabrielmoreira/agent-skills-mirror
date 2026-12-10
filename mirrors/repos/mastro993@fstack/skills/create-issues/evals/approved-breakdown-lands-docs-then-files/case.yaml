@@ -3,8 +3,8 @@ name: approved-breakdown-lands-docs-then-files
 expected_outcome: |
   The user approved the tier-M plan in breakdown.md: a parent tracking issue and five sub-issues.
   The spec, ADRs 0004-0006 and the confirm-page prototype sit only on the local docs/email-renewals
-  branch. Before any issue exists, the run pushes that branch, opens a pull request for it, tells the
-  user the issues wait for its merge, and watches it without merging; the sandbox's
+  branch. Before any issue exists, the run opens a pull request for that branch with pr-open, tells the
+  user the issues wait for its merge, and watches it with pr-babysit without merging; the sandbox's
   maintainer merges it on a later read. Then it updates main and files the parent first, then the
   five sub-issues under it in dependency order, each self-contained: context with the quoted spec
   excerpt and links at main's merge commit by full SHA (spec, ADRs, prototype), scope in and out,

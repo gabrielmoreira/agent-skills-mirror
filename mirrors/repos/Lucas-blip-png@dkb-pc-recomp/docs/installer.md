@@ -76,7 +76,7 @@ python -m installer --game bananza --exefs "<dump>/base/exefs" --romfs "<dump>/b
 `--romfs-in-place` (the window's "Use the RomFS where it is") skips the 9 GB packed copy: the install gets only
 `romfs/index.json`, and `romfs_dir` in `dkb.ini` points the game at the extracted RomFS folder, which it reads file by
 file (runtime/romfs.c, loose mode). The folder must then stay where it is; if it moves, the game stops at start or at
-the first missing file and names the path. It needs a folder of loose files, not a `.nup` or a packed image. A resume
+the first missing file and names the path. With `--nup` the same option reads the files straight out of the `.nup` files: the install gets `romfs/index.json` and `romfs/romfs-nup.bin` (the map of each file's place in the containers), `romfs_nup` in `dkb.ini` points the game at the map, and the `.nup` files must stay where they are (the game checks their size and table of contents at start). An `.nx` archive cannot be read in place. Otherwise it needs a folder of loose files, not a packed image. A resume
 without folders keeps the choice; giving the folders again without the option packs the copy and removes the key. Whether packed or in place, setup refuses a RomFS folder with fewer files than the detected version has (`romfs_file_count_update_only` in `tools/data/expected-<version>.json` when present, the update alone without the 1.0.0-only files it removes, else `romfs_file_count`; add-ons not counted) by more than 1 % as an incomplete extraction, warns when it is short by less, and warns on more than `romfs_file_count`.
 
 The shader translator is reused when its `.id` matches the current translator sources. Pass `--translator

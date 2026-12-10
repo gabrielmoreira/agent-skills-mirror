@@ -64,6 +64,8 @@ WorkBuddy 的 `SessionStart` hook 输入里没有文件夹，所以 hook 从 `CO
 
 任务空闲时送不到：没有什么能在那里开始一轮（profile 写的是 `wakesIdle: false`），页面会说明任务下一轮才会收到。WorkBuddy 桌面端不会把插件的 MCP 服务器当作 channel，而且一轮结束 30 秒后就回收任务的运行环境，MCP 服务器也在内（`WORKBUDDY_TURN_END_RECLAIM_MS`）。所以插件的 MCP 服务器那时会停掉，下一轮再启动，`SessionStart` 也在每一轮开始时运行；daemon 一直在运行。这是正常的。
 
+作品页面靠这些 hook 知道任务在不在：任务的 hook 运行过之后显示「空闲」，一轮在做这件作品时显示「工作中」，两小时没有 hook 运行（期间没有新的一轮）才显示「离线」。任务的 hook 一次都还没运行过时，也显示「离线」。
+
 hook 按 Claude Code 的格式回答（`hookSpecificOutput.additionalContext`，`Stop` 上是 `decision: "block"`）：profile 的 hook 方言是 `claude-code`。
 
 hook 和 agent 自己运行的命令里有 `CODEBUDDY_SESSION_ID`，hook 会把会话和任务的文件夹一起登记。WorkBuddy 不给 MCP 服务器任何会话变量，所有任务又都跑在同一个应用进程里（MCP 服务器环境里的 `CODEBUDDY_PROJECT_DIR` 是 `~/WorkBuddy`，不是任务的文件夹），所以 daemon 把工具调用对应到最近登记的那个 WorkBuddy 会话。两个任务同时在干活时，作品可能记到另一个任务名下，评论也会送到那里。一次只让一个任务干活是可靠的。

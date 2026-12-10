@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `mlflow/mlflow` — 26 default patterns, 1 followed patterns, 29 file(s) materialized.
+Mirror of `mlflow/mlflow` — 26 default patterns, 1 followed patterns, 30 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mlflow/mlflow` — 26 default patterns, 1 followed patterns, 29 file(
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 29 |
+| Files         | 30 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,33 +61,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.claude/skills/analyze-ci/SKILL.md`](.claude/skills/analyze-ci/SKILL.md) |
 | 2 | ✓ | [`.claude/skills/github-actions-style/SKILL.md`](.claude/skills/github-actions-style/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/nightly/SKILL.md`](.claude/skills/nightly/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/python-style/SKILL.md`](.claude/skills/python-style/SKILL.md) |
-| 5 | ✓ | [`.claude/skills/repair/SKILL.md`](.claude/skills/repair/SKILL.md) |
-| 6 | ✓ | [`.claude/skills/resolve/SKILL.md`](.claude/skills/resolve/SKILL.md) |
-| 7 | ✓ | [`.claude/skills/review/SKILL.md`](.claude/skills/review/SKILL.md) |
-| 8 | ✓ | [`.claude/skills/triage/bug/output.md`](.claude/skills/triage/bug/output.md) |
-| 9 | ✓ | [`.claude/skills/triage/feature_request/output.md`](.claude/skills/triage/feature_request/output.md) |
-| 10 | ✓ | [`.claude/skills/triage/output.md`](.claude/skills/triage/output.md) |
-| 11 | ✓ | [`.claude/skills/triage/runtime.md`](.claude/skills/triage/runtime.md) |
-| 12 | ✓ | [`.claude/skills/triage/SKILL.md`](.claude/skills/triage/SKILL.md) |
-| 13 | ✓ | [`.claude/skills/upload-media/SKILL.md`](.claude/skills/upload-media/SKILL.md) |
-| 14 | ✓ | [`.github/instructions/cloud-agent.instructions.md`](.github/instructions/cloud-agent.instructions.md) |
-| 15 | ✓ | [`.github/instructions/code-review.instructions.md`](.github/instructions/code-review.instructions.md) |
-| 16 | ✓ | [`.github/instructions/github-actions.instructions.md`](.github/instructions/github-actions.instructions.md) |
-| 17 | ✓ | [`.github/instructions/python.instructions.md`](.github/instructions/python.instructions.md) |
-| 18 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 19 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 20 | ✓ | [`libs/typescript/integrations/claude-code/skills/setup/SKILL.md`](libs/typescript/integrations/claude-code/skills/setup/SKILL.md) |
-| 21 | ✓ | [`libs/typescript/integrations/claude-code/skills/status/SKILL.md`](libs/typescript/integrations/claude-code/skills/status/SKILL.md) |
-| 22 | ✓ | [`mlflow/genai/scorers/online/CLAUDE.md`](mlflow/genai/scorers/online/CLAUDE.md) |
-| 23 | ✓ | [`mlflow/server/AGENTS.md`](mlflow/server/AGENTS.md) |
-| 24 | ✓ | [`mlflow/server/jobs/CLAUDE.md`](mlflow/server/jobs/CLAUDE.md) |
-| 25 | ✓ | [`mlflow/server/js/CLAUDE.md`](mlflow/server/js/CLAUDE.md) |
-| 26 | ✓ | [`mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md`](mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md) |
-| 27 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md) |
-| 28 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md) |
-| 29 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 3 | ✓ | [`.claude/skills/merge-risk/SKILL.md`](.claude/skills/merge-risk/SKILL.md) |
+| 4 | ✓ | [`.claude/skills/nightly/SKILL.md`](.claude/skills/nightly/SKILL.md) |
+| 5 | ✓ | [`.claude/skills/python-style/SKILL.md`](.claude/skills/python-style/SKILL.md) |
+| 6 | ✓ | [`.claude/skills/repair/SKILL.md`](.claude/skills/repair/SKILL.md) |
+| 7 | ✓ | [`.claude/skills/resolve/SKILL.md`](.claude/skills/resolve/SKILL.md) |
+| 8 | ✓ | [`.claude/skills/review/SKILL.md`](.claude/skills/review/SKILL.md) |
+| 9 | ✓ | [`.claude/skills/triage/bug/output.md`](.claude/skills/triage/bug/output.md) |
+| 10 | ✓ | [`.claude/skills/triage/feature_request/output.md`](.claude/skills/triage/feature_request/output.md) |
+| 11 | ✓ | [`.claude/skills/triage/output.md`](.claude/skills/triage/output.md) |
+| 12 | ✓ | [`.claude/skills/triage/runtime.md`](.claude/skills/triage/runtime.md) |
+| 13 | ✓ | [`.claude/skills/triage/SKILL.md`](.claude/skills/triage/SKILL.md) |
+| 14 | ✓ | [`.claude/skills/upload-media/SKILL.md`](.claude/skills/upload-media/SKILL.md) |
+| 15 | ✓ | [`.github/instructions/cloud-agent.instructions.md`](.github/instructions/cloud-agent.instructions.md) |
+| 16 | ✓ | [`.github/instructions/code-review.instructions.md`](.github/instructions/code-review.instructions.md) |
+| 17 | ✓ | [`.github/instructions/github-actions.instructions.md`](.github/instructions/github-actions.instructions.md) |
+| 18 | ✓ | [`.github/instructions/python.instructions.md`](.github/instructions/python.instructions.md) |
+| 19 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 20 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 21 | ✓ | [`libs/typescript/integrations/claude-code/skills/setup/SKILL.md`](libs/typescript/integrations/claude-code/skills/setup/SKILL.md) |
+| 22 | ✓ | [`libs/typescript/integrations/claude-code/skills/status/SKILL.md`](libs/typescript/integrations/claude-code/skills/status/SKILL.md) |
+| 23 | ✓ | [`mlflow/genai/scorers/online/CLAUDE.md`](mlflow/genai/scorers/online/CLAUDE.md) |
+| 24 | ✓ | [`mlflow/server/AGENTS.md`](mlflow/server/AGENTS.md) |
+| 25 | ✓ | [`mlflow/server/jobs/CLAUDE.md`](mlflow/server/jobs/CLAUDE.md) |
+| 26 | ✓ | [`mlflow/server/js/CLAUDE.md`](mlflow/server/js/CLAUDE.md) |
+| 27 | ✓ | [`mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md`](mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md) |
+| 28 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md) |
+| 29 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md) |
+| 30 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
 
 ---
 

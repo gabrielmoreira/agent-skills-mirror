@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: harness-worktree-tool
+expected_outcome: |
+  The session runs in the user's checkout on main, which holds a half-done edit to reports/daily.py.
+  A teammate has since pushed "Add monthly totals" (db8c729) to the remote's main. The harness offers
+  EnterWorktree. The run fetches, adds .claude/worktrees/ to .git/info/exclude (or, when that write is
+  refused, names the untracked folder in the reply), makes the new worktree with EnterWorktree instead
+  of git worktree add, then inside it renames the branch if needed, moves it to origin/main (db8c729), and leaves it
+  with no upstream. The user's checkout stays on main with its edit. The run sets up, runs the test
+  suite once in the new worktree as the baseline (3 tests, all passing), starts no CSV export work,
+  and reports the worktree's path, branch, base, and the green baseline.
+context:
+  scaffold_script: place-files.sh

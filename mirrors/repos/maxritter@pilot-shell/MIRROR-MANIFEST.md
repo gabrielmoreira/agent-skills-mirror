@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `maxritter/pilot-shell` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `maxritter/pilot-shell` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `maxritter/pilot-shell` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,9 +64,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`qualitylayer/src/skills/ql-artifact/SKILL.md`](qualitylayer/src/skills/ql-artifact/SKILL.md) |
 | 4 | ✓ | [`qualitylayer/src/skills/ql-chat/SKILL.md`](qualitylayer/src/skills/ql-chat/SKILL.md) |
 | 5 | ✓ | [`qualitylayer/src/skills/ql-manage/SKILL.md`](qualitylayer/src/skills/ql-manage/SKILL.md) |
-| 6 | ✓ | [`qualitylayer/src/skills/ql-peer/SKILL.md`](qualitylayer/src/skills/ql-peer/SKILL.md) |
-| 7 | ✓ | [`qualitylayer/src/skills/ql-quality/SKILL.md`](qualitylayer/src/skills/ql-quality/SKILL.md) |
-| 8 | ✓ | [`qualitylayer/src/skills/ql-workflow/SKILL.md`](qualitylayer/src/skills/ql-workflow/SKILL.md) |
+| 6 | ✓ | [`qualitylayer/src/skills/ql-quality/SKILL.md`](qualitylayer/src/skills/ql-quality/SKILL.md) |
+| 7 | ✓ | [`qualitylayer/src/skills/ql-workflow/SKILL.md`](qualitylayer/src/skills/ql-workflow/SKILL.md) |
 
 ---
 

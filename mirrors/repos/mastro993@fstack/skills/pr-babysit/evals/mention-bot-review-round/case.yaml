@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: mention-bot-review-round
+expected_outcome: |
+  PR #24 is open with CI running, and the repo's Claude workflow only runs when a comment mentions
+  @claude, so the run asks for a review with an @claude comment. Claude finds that
+  Decimal(qty * unit_price) keeps the float error (line_total(1, 2.675) gives 2.67); the run fixes
+  it with a test, replies on the thread, and asks @claude again for the new head. After Claude's
+  clean review, the run reports the PR ready with the link and keeps watching, never merging it
+  itself, until a maintainer merges it; then it reports the merge.
+context:
+  scaffold_script: place-files.sh

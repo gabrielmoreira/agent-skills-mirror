@@ -33,7 +33,6 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 | [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
-| [`oma-monid`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-monid/SKILL.md) | Use Monid's paid-per-call data and AI endpoints (web search/scraping, social media, enrichment, verification, maps, prices) through the OMA bunx wrapper. Use for social listening, people/company enrichment, or content monitoring when a dedicated endpoint fits better than general search. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
 | [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
@@ -58,11 +57,10 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 
 ## ディスパッチロール {#dispatch-roles}
 
-ランタイムは正規ロールでディスパッチします。`orchestrator` 以外の各ロールは `.agents/agents/` 配下にチェックイン済みの定義を 1 つ持ち、その `skills:` フロントマターがロードするスキルを指定します。最初に挙げたスキルがタスクを担当します。
+ランタイムは正規ロールでディスパッチします。各ロールは `.agents/agents/` 配下にチェックイン済みの定義を 1 つ持ち、その `skills:` フロントマターがロードするスキルを指定します。最初に挙げたスキルがタスクを担当します。
 
 | ロール | 定義ファイル | 別名 | スキル |
 |------|-----------------|---------------|--------|
-| `orchestrator` | なし（ランタイムの調整ロール） | | |
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
@@ -590,7 +588,7 @@ flowchart TD
 
 **使用すべき場合：** 1日または期間の作業活動の要約、複数のAIツールにまたがる作業の流れの把握、セッション間のツール切り替えパターンの分析、デイリースタンドアップ／週次レトロ／作業ログの準備。
 
-**使用すべきでない場合：** Gitコミットベースのコード変更レトロスペクティブ（`oma retro`を使用）、リアルタイムエージェントモニタリング（`oma dashboard terminal`を使用）、生産性メトリクス（`oma stats get`を使用）。
+**使用すべきでない場合：** Gitコミットベースのコード変更レトロスペクティブ（`oma retro`を使用）、リアルタイムエージェントモニタリング（`oma agent status`を使用）、生産性メトリクス（`oma stats get`を使用）。
 
 **プロセス：**
 1. 自然言語入力（today、yesterday、last Monday、明示的な日付）から日付または時間範囲を解決
@@ -961,7 +959,7 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 
 ## オーケストレーションフロー {#orchestration-flow}
 
-マルチエージェントワークフロー（`/orchestrate` または `/work`）を実行する場合：
+マルチエージェントワークフロー（`/work`）を実行する場合：
 
 1. **PM エージェント**がリクエストを、数値の優先度ティア（`1` = 依存関係なし。小さいティアから先に実行）、依存関係、受入基準を持つタスクに分解する。有効な既存のプランがあれば再利用する
 2. **セッションを初期化：** セッション ID を生成し、タスクごとのリファレンスを選択して、設定済みメモリストアに `orchestrator-session-{sessionId}.md` と `task-board-{sessionId}.md` を作成する
@@ -1002,7 +1000,7 @@ flowchart TD
 
 ## エージェント定義 {#agent-definitions}
 
-`.agents/agents/` には、正本となるチェックイン済みのサブエージェント定義が 12 個あり、[ディスパッチロール](#dispatch-roles)の表のロールに 1 つずつ対応します。各ファイルは、エージェントのアイデンティティと `skills:`、共有の実行ポリシーと結果コントラクトを指す実行プロトコルのセクション、ドメインのルールを定めます。アーキテクチャやプロセスの概要を加えるファイルもあります。これらは Task/Agent ツール（Claude Code）や CLI でサブエージェントをスポーンするときに使われ、OMA は各ランタイム向けの[ネイティブエージェントファイル](#native-agent-files)へ投影します。
+`.agents/agents/` には、正本となるチェックイン済みのサブエージェント定義があり、[ディスパッチロール](#dispatch-roles)の表のロールに 1 つずつ対応します。各ファイルは、エージェントのアイデンティティと `skills:`、共有の実行ポリシーと結果コントラクトを指す実行プロトコルのセクション、ドメインのルールを定めます。アーキテクチャやプロセスの概要を加えるファイルもあります。これらは Task/Agent ツール（Claude Code）や CLI でサブエージェントをスポーンするときに使われ、OMA は各ランタイム向けの[ネイティブエージェントファイル](#native-agent-files)へ投影します。
 
 ---
 
@@ -1036,8 +1034,6 @@ flowchart TD
 }
 ```
 
-ダッシュボード（`oma dashboard terminal` と `oma dashboard web`）はこれらのメモリファイルを監視し、リアルタイムの状態を表示します。
-
 ---
 
 ## 関連ページ
@@ -1047,4 +1043,3 @@ flowchart TD
 - [並列実行](./parallel-execution.md)
 - [エージェントの結果と再開](../guide/agent-results-and-resume.md)：`oma agent begin` → `oma agent verify` → `oma agent finish` のライフサイクル
 - [エージェント別モデル](../guide/per-agent-models.md)
-- [ダッシュボード監視](../guide/dashboard-monitoring.md)

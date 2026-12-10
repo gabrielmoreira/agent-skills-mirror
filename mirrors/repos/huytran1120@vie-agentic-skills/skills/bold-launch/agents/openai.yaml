@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bold Launch"
+  short_description: "A saturated launch canvas with oversized condensed type and"
+  default_prompt: "Use $bold-launch to design the requested output while preserving its real content and behavior."

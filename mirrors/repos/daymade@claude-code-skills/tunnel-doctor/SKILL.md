@@ -99,6 +99,7 @@ Determine which scenario applies:
 - **Tailscale ping works, SSH/TCP times out** → Check route ownership (Step 2B); if the peer is online only via DERP and ordinary TCP 22 still times out, use Step 2B-1. A matching symptom alone does not prove a route conflict.
 - **Tailscale IPv4 SSH times out, or an alternate peer address triggers host-key verification** → Read [same-peer IPv4/IPv6 SSH recovery](references/tailscale_address_family_ssh.md) before declaring the host offline or changing trust/network state.
 - **Remote dev server auth redirects to `localhost` → browser can't follow** → SSH tunnel needed (Step 2D)
+- **A `launchd` `KeepAlive` SSH local-forward agent exits 0 immediately and respawns in a tight throttle loop while manual SSH works** → `ControlMaster` handoff conflict (Step 2D-1)
 - **`make status` / scripts curl to localhost fail with proxy** → localhost proxy interception (Step 2E)
 - **`git push/pull` fails with `FATAL: failed to begin relaying via HTTP`** → SSH double tunnel (Step 2F)
 - **`docker build` `RUN apk/apt` fails with `Connection refused` instantly** → OrbStack transparent proxy + TUN conflict (Step 2G-1, fix: `--network host`)
@@ -106,6 +107,7 @@ Determine which scenario applies:
 - **Container healthcheck `(unhealthy)` but app runs fine** → Lowercase proxy env var leak (Step 2G-4, fix: clear `http_proxy`+`HTTP_PROXY`)
 - **`docker build` can't fetch base images** → VM/container proxy propagation (Step 2G)
 - **`docker pull` works but `docker build` still dies fetching base-image tokens (TLS/i-o timeout) on a WSL2 + Docker Desktop host, or every runbook proxy port on a Windows+v2rayN host silently died after a v2rayN upgrade** → buildkit direct-dials past the DD proxy override / v2rayN ≥7.17 LAN-port split (references/windows_host_tun_wsl_cascade.md §2026-08-23)
+- **Every Windows proxy port times out at TLS ClientHello while direct WSL IPv4 and Tailscale SSH still work, OR container `HTTPS_PROXY` works while container `--noproxy "*"` / Node direct HTTPS hangs on Docker Desktop** → Windows IPv4 `Duplicate`/APIPA fallback (Event 4199) or stale/multi-IP `host.docker.internal` in Windows `hosts` under `VpnKitTransparentProxy` ([Windows IPv4 Duplicate/APIPA & hosts drift](references/windows_host_tun_wsl_cascade.md#windows-ipv4-duplicateapipa-fallback-and-docker-desktop-transparent-proxy-hosts-drift))
 - **Containers reach public IPs (`1.1.1.1`) while host `curl` reaches LAN/WSL targets (`192.168.0.x`, `172.28.x`), yet containers time out on those LAN/WSL targets and get `Connection refused` from the gateway IP (e.g. `192.168.0.1:80`)** → Docker bridge IPAM subnet collision hijacking LAN/WSL routes inside the Docker VM (Step 2G-5)
 - **`git clone` fails with `Connection closed by 198.18.x.x`** → two different mechanisms produce this; Step 2H separates them
 - **`gh api` / GitHub Actions reads fail with EOF or reset, or a proxy-generated 403 while ordinary HTTPS works** → first consult `~/.claude/references/site-access-matrix.md`; `gh` does not inherit the system proxy, so use its recorded explicit proxy and bounded retry. Treat remote Actions `pending/queued` as remote queue state, not proof of a local tunnel failure. A GitHub-origin `403`/`429` is separate: inspect rate-limit headers, error text, authentication and permissions before retrying or changing network path.
@@ -491,6 +493,25 @@ Now access `http://localhost:3010` in the browser. Auth redirects to `localhost:
 **Install autossh**: `brew install autossh` (macOS) or `apt install autossh` (Linux)
 
 **Kill background tunnel**: `pkill -f 'autossh.*<tailscale-ip>'`
+
+### Step 2D-1: launchd KeepAlive SSH Tunnel Loops Because of ControlMaster
+
+**Symptom**: A `launchd` `KeepAlive` agent running `ssh -N -L 127.0.0.1:<local_port>:127.0.0.1:<remote_port> <host>` exits immediately (often with exit code `0`) and respawns in a tight loop, even though interactive `ssh <host>` works and the target service is healthy.
+
+**Root cause**: `~/.ssh/config` enables `ControlMaster auto` (and/or `ControlPersist`). When a shared master connection is already alive for `<host>`, the foreground `ssh` command delegates or collides with the existing master socket and exits instead of staying resident. `launchd` interprets every immediate exit as a crashed daemon and restarts it continuously.
+
+**Fix** — isolate dedicated supervised tunnels from SSH multiplexing so `launchd` supervises the actual tunnel process lifetime:
+
+```bash
+exec /usr/bin/ssh -n -N -T \
+    -L "127.0.0.1:<local_port>:127.0.0.1:<remote_port>" \
+    -o BatchMode=yes -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes \
+    -o ConnectTimeout=8 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+    -o ControlPath=none -o ControlMaster=no -o ControlPersist=no \
+    "<host>"
+```
+
+If an existing shared `ControlMaster` already owns the `127.0.0.1:<local_port>` listener (so a new `-L` would fail with `Address already in use`), wrap the agent in a small foreground supervisor script: probe `ssh -o BatchMode=yes -o ConnectTimeout=8 -O check "<host>"` to read the master PID, confirm via `lsof -nP -a -p "<pid>" -iTCP@127.0.0.1:<local_port> -sTCP:LISTEN` that that exact master owns the listener, stay resident in a foreground loop while that holds, and `exec` the isolated `-o ControlMaster=no -o ControlPath=none -o ControlPersist=no` command once the master exits.
 
 ### Step 2E: Fix localhost Proxy Interception in Scripts
 

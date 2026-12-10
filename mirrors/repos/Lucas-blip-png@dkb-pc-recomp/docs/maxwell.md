@@ -147,6 +147,19 @@ Source shorthands:
 | BotW | albedo scattered squares | duplicate colour attachments | NXN |
 | BotW | HUD dark boxes, black stamina wheel | capture texture swizzle rebuild | NXN |
 
+Super Mario Odyssey shares Bananza's engine (EPD's `al`, `agl` and `sead`). Super Odyssey
+(https://github.com/Simon3Sarkis/super-odyssey-pc-recomp, MIT; `docs/ENGINEERING-NOTES.md`, `docs/OPTIMIZATIONS.md`)
+fixed these; checked against Bananza on 2026-12-09:
+
+| Game | Symptom | Cause | Fix / link | Ours |
+|---|---|---|---|---|
+| SMO | glow around the sun and clouds in hard-edged blocks | a pass writing mip N of a chain and sampling N+1 read the wrong level through its view | sampled view limited to the levels the pass reads (SO #102) | the feedback check takes the sampled view's base level and level count (`vk_exec_draw.c` `sub_of`, `attached_as`); no blocky glow reported |
+| SMO | glow in blocks at high resolution | the bright pass covered more than the Switch's bilinear taps at the host-scaled size | bright pass limited to the taps' footprint | Bananza sizes its targets itself from the virtual display; the host scales none |
+| SMO | lens flare through walls at high resolution | the flare's occlusion test samples depth in the vertex shader, which still had the unscaled depth | the scaled depth bound to the vertex stage too | as above: no host-scaled depth |
+| SMO | dark smears with a temporal upscaler on 16:10 | the game's half, quarter and 1/60 targets did not divide into whole pixels at the scaled input | upscaler input snapped to a width multiple of 16 and a height multiple of 60 | the input is the game's own scene size (`dlss_mode` ratios); not seen on 16:10 here |
+| SMO | picture broken by FSR 4 on an RX 6700 XT when the game changed resolution | AMD's runtime offered its FSR 4 provider below RDNA 4 | FSR 4 only on the RX 9000 series (SO #66) | the library's own list decides (`vk_fsr4.c`); Bananza's scene size does not change at run time (`dkb-testing.md`, `scene_res`) |
+| SMO | dynamic resolution reacting to the CPU, not the GPU | timestamps not measuring GPU busy time | GPU busy time from per-submission timestamps (SO #51) | Bananza's GPU stress checker reads 0 ms (TOP and END share the entry tick), but its dynamic-resolution step does not move the scene even fed 40 ms, so nothing changes |
+
 ## 7. Checks for our runtime
 
 Grep-level look on 2026-10-22, statuses updated 2026-10-26; "saw" is what the grep and short reads showed, not a test result.

@@ -29,7 +29,7 @@ Check available types silently with `Artifact {action: "list", scope: "types"}` 
 | `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share` | Discover types/artifacts, create/update project files, invoke type actions (`check`, `upload`, `context`, `snapshot`, `read`, `update`, `export`, `import`, `asking`, …), open pages/panels, make a local copy of an artifact shared to the web from its copy link, or of a design canvas, slide deck, design system or page shared on claude.ai from its link (`import`). |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | Read and atomically write JSON documents for `db`-backed types (`whiteboard`, `data`, `motion`). |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | Read comment threads, reply as the agent, resolve/reopen threads, or block waiting for user comments. |
-| `ShowArtifact` | `{url?}` | *Shown only in apps supporting MCP Apps (`io.modelcontextprotocol/ui`).* Embeds the live artifact page (or the Open Artifacts library when `url` is omitted, such as when opened from Antigravity's left sidebar or side-pane `+` menu: the library page DSH and Desktop show, whose cards open an artifact in the same view with a **Library** button back, and whose type tiles make a new one). When the app keeps the page out of the card (Codex shows only https pages in its cards, so it refuses the local page), the card says so at once and offers Open in browser and the page's address to copy. |
+| `ShowArtifact` | `{url?}` | *Shown only in apps supporting MCP Apps (`io.modelcontextprotocol/ui`).* Embeds the live artifact page (or the Open Artifacts library when `url` is omitted, such as when opened from Antigravity's left sidebar or side-pane `+` menu: the library page DSH and Desktop show, whose cards open an artifact in the same view, where the artifact's own bar starts with a home icon back to the library and its title menu has Open in browser, and whose type tiles make a new one). When the app keeps the page out of the card (Codex shows only https pages in its cards, so it refuses the local page), the card says so at once and offers Open in browser and the page's address to copy. |
 
 ### B. CLI fallback (any agent without MCP tools)
 
@@ -59,10 +59,12 @@ node <skill>/scripts/open-artifacts.mjs artifact --file request.json
 
 `node <skill>/scripts/open-artifacts.mjs --version` (or `-v`) prints the runtime's version.
 
-A light skill, such as the one in Doubao Work's plugin, carries no daemon: its `scripts/open-artifacts.mjs` is a small
-launcher that runs the newest Open Artifacts runtime on the computer at least as new as the skill, and downloads exactly
-that version the first time (about 26 MB to download, with its progress on stderr: let it finish). Its skill folder sits under
-`Application Support`, so quote the path: `node "<skill>/scripts/open-artifacts.mjs" …`.
+A light skill, such as the one in Doubao Work's plugin or MiniMax Code's, carries no daemon: its
+`scripts/open-artifacts.mjs` is a small launcher that runs the newest Open Artifacts runtime on the computer at least as
+new as the skill, and downloads exactly that version the first time (about 26 MB to download, with its progress on
+stderr: let it finish). In MiniMax Code the plugin's MCP server runs through the same launcher, so its first start may
+take that long. Doubao Work's skill folder sits under `Application Support`, so quote the path:
+`node "<skill>/scripts/open-artifacts.mjs" …`.
 `node "<skill>/scripts/open-artifacts.mjs" runtime-path` says which runtime would run, downloading nothing. When the
 download is refused or fails, give the person what the command printed: it says how to install a runtime by hand.
 

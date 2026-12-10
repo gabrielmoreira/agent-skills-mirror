@@ -40,4 +40,4 @@ If you write your own skills, don't install them one by one. Put them all into o
 
 ## Source
 
-From [Copybook](https://copybook.page/t/route-every-skill-by-situation): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2117995297007972484) on 4 Nov 2026, 116 saves as of 11 Nov 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/route-every-skill-by-situation): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2117995297007972484) on 4 Nov 2026, 116 saves as of 2 Dec 2026. For Claude Code and Codex.

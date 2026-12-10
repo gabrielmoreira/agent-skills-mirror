@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `spacering-net/codeg` — 26 default patterns, 0 followed patterns, 35 file(s) materialized.
+Mirror of `spacering-net/codeg` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `spacering-net/codeg` — 26 default patterns, 0 followed patterns, 35
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 35 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -80,20 +80,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | ✓ | [`src-tauri/experts/skills/verification-before-completion/SKILL.md`](src-tauri/experts/skills/verification-before-completion/SKILL.md) |
 | 20 | ✓ | [`src-tauri/experts/skills/writing-plans/SKILL.md`](src-tauri/experts/skills/writing-plans/SKILL.md) |
 | 21 | ✓ | [`src-tauri/experts/skills/writing-skills/SKILL.md`](src-tauri/experts/skills/writing-skills/SKILL.md) |
-| 22 | ✓ | [`src-tauri/genui/ui-render/SKILL.md`](src-tauri/genui/ui-render/SKILL.md) |
-| 23 | ✓ | [`src-tauri/science/skills/citation-management/SKILL.md`](src-tauri/science/skills/citation-management/SKILL.md) |
-| 24 | ✓ | [`src-tauri/science/skills/experimental-design/SKILL.md`](src-tauri/science/skills/experimental-design/SKILL.md) |
-| 25 | ✓ | [`src-tauri/science/skills/exploratory-data-analysis/SKILL.md`](src-tauri/science/skills/exploratory-data-analysis/SKILL.md) |
-| 26 | ✓ | [`src-tauri/science/skills/hypothesis-generation/SKILL.md`](src-tauri/science/skills/hypothesis-generation/SKILL.md) |
-| 27 | ✓ | [`src-tauri/science/skills/paper-lookup/SKILL.md`](src-tauri/science/skills/paper-lookup/SKILL.md) |
-| 28 | ✓ | [`src-tauri/science/skills/peer-review/SKILL.md`](src-tauri/science/skills/peer-review/SKILL.md) |
-| 29 | ✓ | [`src-tauri/science/skills/scholar-evaluation/SKILL.md`](src-tauri/science/skills/scholar-evaluation/SKILL.md) |
-| 30 | ✓ | [`src-tauri/science/skills/scientific-brainstorming/SKILL.md`](src-tauri/science/skills/scientific-brainstorming/SKILL.md) |
-| 31 | ✓ | [`src-tauri/science/skills/scientific-critical-thinking/SKILL.md`](src-tauri/science/skills/scientific-critical-thinking/SKILL.md) |
-| 32 | ✓ | [`src-tauri/science/skills/scientific-schematics/SKILL.md`](src-tauri/science/skills/scientific-schematics/SKILL.md) |
-| 33 | ✓ | [`src-tauri/science/skills/scientific-visualization/SKILL.md`](src-tauri/science/skills/scientific-visualization/SKILL.md) |
-| 34 | ✓ | [`src-tauri/science/skills/statistical-analysis/SKILL.md`](src-tauri/science/skills/statistical-analysis/SKILL.md) |
-| 35 | ✓ | [`src-tauri/science/skills/statistical-power/SKILL.md`](src-tauri/science/skills/statistical-power/SKILL.md) |
+| 22 | ✓ | [`src-tauri/genui/codeg-extension-authoring/SKILL.md`](src-tauri/genui/codeg-extension-authoring/SKILL.md) |
+| 23 | ✓ | [`src-tauri/genui/ui-render/SKILL.md`](src-tauri/genui/ui-render/SKILL.md) |
+| 24 | ✓ | [`src-tauri/science/skills/citation-management/SKILL.md`](src-tauri/science/skills/citation-management/SKILL.md) |
+| 25 | ✓ | [`src-tauri/science/skills/experimental-design/SKILL.md`](src-tauri/science/skills/experimental-design/SKILL.md) |
+| 26 | ✓ | [`src-tauri/science/skills/exploratory-data-analysis/SKILL.md`](src-tauri/science/skills/exploratory-data-analysis/SKILL.md) |
+| 27 | ✓ | [`src-tauri/science/skills/hypothesis-generation/SKILL.md`](src-tauri/science/skills/hypothesis-generation/SKILL.md) |
+| 28 | ✓ | [`src-tauri/science/skills/paper-lookup/SKILL.md`](src-tauri/science/skills/paper-lookup/SKILL.md) |
+| 29 | ✓ | [`src-tauri/science/skills/peer-review/SKILL.md`](src-tauri/science/skills/peer-review/SKILL.md) |
+| 30 | ✓ | [`src-tauri/science/skills/scholar-evaluation/SKILL.md`](src-tauri/science/skills/scholar-evaluation/SKILL.md) |
+| 31 | ✓ | [`src-tauri/science/skills/scientific-brainstorming/SKILL.md`](src-tauri/science/skills/scientific-brainstorming/SKILL.md) |
+| 32 | ✓ | [`src-tauri/science/skills/scientific-critical-thinking/SKILL.md`](src-tauri/science/skills/scientific-critical-thinking/SKILL.md) |
+| 33 | ✓ | [`src-tauri/science/skills/scientific-schematics/SKILL.md`](src-tauri/science/skills/scientific-schematics/SKILL.md) |
+| 34 | ✓ | [`src-tauri/science/skills/scientific-visualization/SKILL.md`](src-tauri/science/skills/scientific-visualization/SKILL.md) |
+| 35 | ✓ | [`src-tauri/science/skills/statistical-analysis/SKILL.md`](src-tauri/science/skills/statistical-analysis/SKILL.md) |
+| 36 | ✓ | [`src-tauri/science/skills/statistical-power/SKILL.md`](src-tauri/science/skills/statistical-power/SKILL.md) |
 
 ---
 

@@ -191,11 +191,12 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 
 | 名字 | 使用者 |
 | --- | --- |
-| `claude-code` | Claude Code、Codex、ZCode、Devin、WorkBuddy |
+| `claude-code` | Claude Code、Codex、ZCode、Devin、WorkBuddy、MiniMax Code |
 | `cursor` | Cursor |
 | `copilot` | GitHub Copilot |
 | `antigravity` | Antigravity |
 | `grok` | Grok Build（Claude Code 的格式；消息由 `PostToolUse` 带上，`SessionStart` 和会话关闭时发的 Stop 只登记会话） |
+| `kimi` | Kimi Work（Claude Code 的事件名和附加上下文的回答；`Stop` 回答 `hookSpecificOutput.permissionDecision: "deny"`，消息放在 `permissionDecisionReason` 里；输入里是 `stop_hook_active: true` 的 `Stop` 只登记会话，因为 Kimi Work 不理会它的回答） |
 
 或者一个映射：`{ events: { <their event>: "SessionStart" | "UserPromptSubmit" | "Stop" }, answer: { <their event>: { field, wrap? } }, session?: [<input field names>], workspace?: [<input field names>] }`。
 
@@ -234,13 +235,15 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `dsh` | L3 | harness-api | live、inbox | — | — | — |
 | `grok` | L2 | mcp | inbox（`wakesIdle: false`） | `grok` | — | `GROK_SESSION_ID` |
 | `hermes` | L3 | harness-api | live、inbox | — | — | `HERMES_SESSION_KEY` |
+| `kimi` | L2 | mcp | inbox（`wakesIdle: false`） | `kimi` | — | `KIMI_CODE_SESSION_ID` |
+| `minimax` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | —（`--no-workspace`） |
 | `omp` | L3 | harness-api | live、inbox | — | — | `OMP_BASH_SESSION` |
 | `orca` | L1 | mcp | live、inbox | — | — | —（`--session-env ORCA_PANE_KEY`） |
 | `pi` | L3 | harness-api | live、inbox | — | — | `PI_SESSION_ID` |
 | `workbuddy` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | — |
 
-除 `chatgpt`、`dsh` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp` 和 `hermes` 外，每个随附的 profile 都写了
+除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp` 和 `hermes` 外，每个随附的 profile 都写了
 `"policy": { "artifacts": "workspace" }`。
 
 `doubao`（豆包工作，它的个人插件只能带 skill）是 `entry: "cli"`：它的 Agent 运行 skill 里的启动器
@@ -249,6 +252,10 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 它的 `markers` 是 `DOUBAO_OFFICE_AGENT_NAME`，豆包工作会在 Agent 运行的命令里设置它；豆包工作没有给人用的终端，人自己的
 命令不会带上它。那里没有办法开启新的一轮，所以它的 `rules` 让 Agent 每次给出 `view_url` 时都说明：从页面发出之后，回到这个
 任务说「看评论」；也不在后台跑 `wait`。
+
+`kimi`（Kimi Work）没有 `open`：`Artifact {action: "open"}` 把页面链接交给 Kimi Work 的 agent，agent 可以在 Kimi Work 的内置浏览器里打开它。它的 `sessionEnv` 是 `KIMI_CODE_SESSION_ID`，设在 agent 自己运行的 shell 命令里。Kimi Work 不给 MCP 服务器会话变量，所以会话经 hook 传给 daemon（`session_id`，对话的文件夹在 `cwd` 里），桥的调用会对应到最近登记的那个 Kimi Work 会话（见 [Kimi Work 插件](../../plugins/kimi/README.zh-CN.md#发送给-agent)）。
+
+`minimax`（MiniMax Code）没有 `sessionEnv` 和 `markers`：MiniMax Code 既不给 MCP 服务器、也不给 agent 运行的 shell 命令任何会话变量。它给所有会话只启动一次插件的 MCP 服务器，在主目录里启动，所以服务器的命令运行的是 `open-artifacts mcp --harness minimax --no-workspace`：桥不报工作区，hook 登记每个会话（`session_id`，会话的文件夹在 `cwd` 里），桥的调用会对应到最近登记的那个 MiniMax Code 会话，作品放进它的文件夹（见 [MiniMax Code 插件](../../plugins/minimax/README.zh-CN.md#发送给-agent)）。
 
 `orca`（在 Orca 设置里添加的 MCP server，供没有自己 Open Artifacts 插件的 agent 使用；见 [Orca 插件](../../plugins/orca/README.zh-CN.md)）没有 `sessionEnv`：
 Orca 在每个终端里都设置 `ORCA_PANE_KEY`，包括人自己运行的命令，作为 `sessionEnv` 会把这些命令当成 agent 的。它改由 MCP 命令指明：

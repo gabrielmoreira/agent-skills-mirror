@@ -181,3 +181,49 @@ While an API instance waits for its first validated Prism publication, lists tha
 - **Pod Security `restricted`:** All pods run non-root (`runAsUser: 1000`), drop `ALL` Linux capabilities, enforce `seccompProfile: RuntimeDefault`, disable `automountServiceAccountToken`, and mount `readOnlyRootFilesystem: true` with bounded `emptyDir` scratch mounts (`/tmp`, plus memory-backed `/dev/shm` on `worker-render`).
 - **Least-Privilege Secret Projection:** `worker-render` NEVER receives `OPENDESIGN_*`, `OIDC_*`, `SESSION_SECRET`, or `DEV_PAT` environment variables, and strips all remaining infrastructure credentials (`DATABASE_URL`, `REDIS_URL`, `S3_*`) before spawning Chromium/FFmpeg.
 - **Strict Default-Deny `NetworkPolicy`:** `deploy/k8s/networkpolicy.yaml` denies all ingress and egress by default across `openmotion`. `worker-render` permits egress **only** to cluster DNS and PostgreSQL, Redis, and S3 endpoints — blocking all public internet egress, cloud metadata (`169.254.169.254/32`), and the Kubernetes API server.
+
+
+## Test-only render fixture isolation
+
+The additional container targets are `render-broker`, `render-scheduler`,
+`render-runner`, `render-expectation`, and `render-verifier`. They are
+published as additional immutable Test release artifacts; the existing
+`worker-render` image and default queue remain unchanged. No Production
+activation is part of this implementation.
+
+The Test fixture worker is configured with
+`RENDER_EXECUTION_MODE=isolated-fixtures` and `RENDER_FIXTURE_INPUTS`, a JSON
+allowlist of project workspace/revision pairs or catalog bake hashes. The
+same approved allowlist on the Test API routes only those frozen identities
+to the fixture queue. Do not add real user projects to the allowlist. An
+isolated failure never falls back to a legacy execution attempt.
+
+The broker alone holds existing backend access. The scheduler uses a dedicated
+service account restricted to lifecycle operations in the fixture namespace.
+It accepts only authenticated, typed allocations and schedules fixed image
+digests. Guest Jobs have no business credentials, service-account token,
+shared volume or host namespace. Single-attempt mutual TLS binds the input and
+output transfer to the allocated Pod. Chromium namespace/seccomp diagnostics
+and site isolation must pass or the browser operation is refused; there is no
+insecure browser fallback. Missing expectations and output verification run in
+independent credential-free Jobs. The scheduler enforces external deadlines and
+automatic Job cleanup.
+
+The guest namespace denies new ingress and egress by default; the only ingress
+exception is the authenticated broker transfer. In the current standard-mode
+Test CNI, trusted startup observes the configured connection-only checks before
+accepting project data, and the broker also validates this evidence. The gate
+is a bounded pre-delivery observation, not proof of durable deny-all egress.
+Only approved benign Test fixtures may be exercised. No shared CNI or node
+change is required for the functional evaluation.
+
+Activation requires the reviewed Test GitOps manifests, all pinned role image
+digests, approved fixture identities and gate endpoints, service-account/IAM
+and cleanup permissions, and dedicated broker/scheduler TLS material managed
+outside the repository. Keep the fixture route disabled when a prerequisite
+is absent. Actual cluster admission, network policy enforcement, sandbox and
+resource behavior, result consistency, cancellation and latency require
+target-machine evidence; local tests are not that evidence. Production
+activation requires a persistent outer network isolation boundary or
+equivalent validated protection, independent security review and separate
+deployment authorization.

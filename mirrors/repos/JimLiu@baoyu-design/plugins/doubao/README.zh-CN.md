@@ -84,6 +84,8 @@ node "<skill>/scripts/open-artifacts.mjs" artifact '{"action":"list","scope":"ty
 
 `open-artifacts runtime update` 在 agent 会话里会被拒绝。启动器只下载插件构建时对应的那个版本，这是你装插件时就选定了的；它从不改 pin。这台电脑关掉了运行时下载（`OPEN_ARTIFACTS_RUNTIME_UPDATE=off`，或机器策略文件里写了 `"runtimeUpdate": "off"`）时，或者你的 pin 把插件的版本和所有更新的版本都排除在外时，它不下载，命令停下并说明要你在自己的终端里做什么：装 Open Artifacts Desktop，或者运行 `npm install -g @openartifactsai/cli@<版本>`，再运行 `open-artifacts daemon restart`；pin 的问题用 `open-artifacts runtime pin --clear`。
 
+`hook` 命令从不下载：应用只给 hook 几秒钟（MiniMax Code 10 秒后就停掉它），所以电脑上没有运行时时，它立刻结束，什么也不说。豆包工作不运行个人插件的 hook；这条规则来自这个插件和 [MiniMax Code 的插件](../minimax/README.zh-CN.md)共用的启动器（`packages/daemon/src/light-launcher.ts`）。
+
 想看会用哪个运行时，又不下载、不启动任何东西：
 
 ```bash

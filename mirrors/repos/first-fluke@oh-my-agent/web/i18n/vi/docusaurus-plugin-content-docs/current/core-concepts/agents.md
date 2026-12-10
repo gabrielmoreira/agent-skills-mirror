@@ -33,7 +33,6 @@ Bảng này là danh sách chính thức các skill đã cài đặt. Bảng đ�
 | [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
-| [`oma-monid`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-monid/SKILL.md) | Use Monid's paid-per-call data and AI endpoints (web search/scraping, social media, enrichment, verification, maps, prices) through the OMA bunx wrapper. Use for social listening, people/company enrichment, or content monitoring when a dedicated endpoint fits better than general search. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
 | [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
@@ -58,11 +57,10 @@ Bảng này là danh sách chính thức các skill đã cài đặt. Bảng đ�
 
 ## Vai trò dispatch {#dispatch-roles}
 
-Runtime điều phối theo vai trò chuẩn. Mỗi vai trò, trừ `orchestrator`, có đúng một định nghĩa đã lưu trong `.agents/agents/`, với frontmatter `skills:` nêu tên các skill mà nó tải. Skill được liệt kê đầu tiên sở hữu task.
+Runtime điều phối theo vai trò chuẩn. Mỗi vai trò có đúng một định nghĩa đã lưu trong `.agents/agents/`, với frontmatter `skills:` nêu tên các skill mà nó tải. Skill được liệt kê đầu tiên sở hữu task.
 
 | Vai trò | File định nghĩa | Cũng chấp nhận | Skill |
 |------|-----------------|---------------|--------|
-| `orchestrator` | không có (vai trò điều phối runtime) | | |
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
@@ -590,7 +588,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Khi nào sử dụng:** Tóm tắt một ngày hoặc kỳ hoạt động làm việc, hiểu luồng công việc qua nhiều công cụ AI, phân tích mẫu chuyển đổi công cụ giữa các session, chuẩn bị standup hàng ngày / retro hàng tuần / nhật ký công việc.
 
-**Khi nào KHÔNG sử dụng:** Hồi tưởng thay đổi mã dựa trên commit Git (dùng `oma retro`), giám sát agent theo thời gian thực (dùng `oma dashboard terminal`), chỉ số năng suất (dùng `oma stats get`).
+**Khi nào KHÔNG sử dụng:** Hồi tưởng thay đổi mã dựa trên commit Git (dùng `oma retro`), giám sát agent theo thời gian thực (dùng `oma agent status`), chỉ số năng suất (dùng `oma stats get`).
 
 **Quy trình:**
 1. Phân giải ngày hoặc cửa sổ thời gian từ đầu vào ngôn ngữ tự nhiên (today, yesterday, last Monday, ngày cụ thể)
@@ -961,7 +959,7 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 
 ## Luồng điều phối {#orchestration-flow}
 
-Khi chạy workflow đa agent (`/orchestrate` hoặc `/work`):
+Khi chạy workflow đa agent (`/work`):
 
 1. **Agent PM** phân tách yêu cầu thành task với các tier ưu tiên dạng số (`1` = không phụ thuộc; tier thấp hơn chạy trước), phụ thuộc và tiêu chí chấp nhận. Plan hợp lệ hiện có sẽ được dùng lại
 2. **Session được khởi tạo**: session ID được tạo, tham chiếu theo từng task được chọn, và `orchestrator-session-{sessionId}.md` cùng `task-board-{sessionId}.md` được tạo trong memory store đã cấu hình
@@ -1002,7 +1000,7 @@ Tự kiểm tra chỉ mang tính cơ học. Chất lượng thiết kế và ti�
 
 ## Định nghĩa agent {#agent-definitions}
 
-`.agents/agents/` chứa 12 định nghĩa subagent đã lưu trong repository và là nguồn sự thật, mỗi file cho một vai trò trong bảng [Vai trò dispatch](#dispatch-roles). Mỗi file thiết lập danh tính và `skills:` của agent, một phần execution-protocol trỏ tới execution policy và result contract dùng chung, cùng các quy tắc lĩnh vực; một số file bổ sung tóm tắt kiến trúc hoặc quy trình. Chúng được dùng khi spawn subagent qua Task/Agent tool (Claude Code) hoặc CLI, và OMA chiếu chúng thành [file agent native](#native-agent-files) cho từng runtime.
+`.agents/agents/` chứa các định nghĩa subagent đã lưu trong repository và là nguồn sự thật, mỗi file cho một vai trò trong bảng [Vai trò dispatch](#dispatch-roles). Mỗi file thiết lập danh tính và `skills:` của agent, một phần execution-protocol trỏ tới execution policy và result contract dùng chung, cùng các quy tắc lĩnh vực; một số file bổ sung tóm tắt kiến trúc hoặc quy trình. Chúng được dùng khi spawn subagent qua Task/Agent tool (Claude Code) hoặc CLI, và OMA chiếu chúng thành [file agent native](#native-agent-files) cho từng runtime.
 
 ---
 
@@ -1036,8 +1034,6 @@ Công cụ bộ nhớ có thể cấu hình. Mặc định agent đọc và ghi 
 }
 ```
 
-Dashboard (`oma dashboard terminal` và `oma dashboard web`) theo dõi các file bộ nhớ này để giám sát thời gian thực.
-
 ---
 
 ## Liên quan {#related}
@@ -1047,4 +1043,3 @@ Dashboard (`oma dashboard terminal` và `oma dashboard web`) theo dõi các file
 - [Thực thi song song](./parallel-execution.md)
 - [Kết quả agent và resume](../guide/agent-results-and-resume.md): vòng đời `oma agent begin` → `oma agent verify` → `oma agent finish`
 - [Model theo agent](../guide/per-agent-models.md)
-- [Giám sát dashboard](../guide/dashboard-monitoring.md)

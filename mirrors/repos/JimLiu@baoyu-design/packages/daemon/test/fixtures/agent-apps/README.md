@@ -2,7 +2,9 @@
 
 The files agent apps keep about their plugins, in the shapes their own command lines wrote them (Claude Code, Codex,
 GitHub Copilot CLI and Grok Build, measured on macOS with throwaway homes; Hermes, Pi, Orca read from the files of a
-real install; WorkBuddy in the shapes its command line wrote, measured with WorkBuddy AI 5.12.3; OMP inferred), and
+real install; WorkBuddy in the shapes its command line wrote, measured with WorkBuddy AI 5.12.3; Kimi Work in the
+shapes its `kimi-daimon kimi-plugin` commands and its Personal market wrote in a throwaway share folder, Kimi.app 3.2.31;
+MiniMax Code's data folder and its desktop store as MiniMax Code.app 3.1.24 reads them; OMP inferred), and
 minimal plugin manifests (name and version). Each folder is a home folder: `test/agent-apps-helpers.ts` copies it into
 a temporary one, with `<HOME>` the temporary home folder, `<MARKET>` the managed marketplace folder (`<Open Artifacts
 home>/agent-plugins`) and `<OTHER>` another local folder (a checkout's `dist/plugins`).
@@ -24,6 +26,14 @@ home>/agent-plugins`) and `<OTHER>` another local folder (a checkout's `dist/plu
 | `workbuddy/installed` | `~/.workbuddy-ai`: `open-artifacts` installed from the managed marketplace (0.25.0) |
 | `workbuddy/disabled` | installed, `enabledPlugins` false |
 | `workbuddy/other-folder` | `open-artifacts` installed from a marketplace of the same name in `<OTHER>` (0.24.0) |
+| `kimi/registered` | Kimi Work's share folder (`~/Library/Application Support/kimi-desktop/daimon-share`): `<MARKET>/kimi` registered in the Personal market (0.25.0), not installed |
+| `kimi/installed` | registered, and installed from it (`installed.json` and Kimi's copy, 0.25.0) |
+| `kimi/disabled` | installed, `enabled` false |
+| `kimi/other-folder` | registered from `<OTHER>/kimi` (as plugin-builder registers its folder) and installed from it (0.24.0) |
+| `kimi/installed-elsewhere` | installed with no registration (`kimi-plugin install <OTHER>/kimi`, 0.24.0): Kimi refuses to register the name |
+| `minimax/installed` | `~/.minimax/plugins/open-artifacts`: installed here (its manifest, `.minimax-plugin/plugin.json`, and `.open-artifacts-install.json`, 0.25.0) |
+| `minimax/moved` | the data folder moved by MiniMax Code's settings: `localRuntimeDataParentDir` in its desktop store (`~/Library/Application Support/MiniMax Agent/minimax-agent-config.json`) names `<HOME>/Data`, and the plugin is installed in `<HOME>/Data/.minimax/plugins` (0.25.0) |
+| `minimax/namesake` | Claude Code's plugin copied by hand to `~/.minimax/plugins/claude-code` (`.claude-plugin/plugin.json`, which MiniMax Code reads too: `open-artifacts` 0.24.0) |
 | `dsh/link` | a profile depending on `dsh-open-artifacts` by `link:` |
 | `hermes/enabled`, `hermes/not-enabled`, `hermes/unreadable` | `~/.hermes/config.yaml` with `plugins.enabled` naming the plugin (a block list, with a comment), not naming it (a flow list), and one that cannot be read (a tab). The plugin's link is made by the test |
 | `pi/installed`, `pi/legacy`, `pi/no-packages` | `~/.pi/agent/settings.json` with `packages` and the package in `npm/node_modules/` (0.25.0), the old name (a pinned entry in object form, 0.21.0), and no `packages` |

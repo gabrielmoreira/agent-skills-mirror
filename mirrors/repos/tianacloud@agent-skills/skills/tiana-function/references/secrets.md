@@ -20,7 +20,7 @@ tiana secrets set production/database/password --file /private/input/secret.txt 
 tiana secrets remove production/database/password --force --json
 ```
 
-Set 的值从用户指定文件或 `--stdin` 输入，保留空字符串、空格和换行。不要把值放入命令参数、源码、对话或日志。使用运行时管道传递标准输入，避免包含值的 shell 字面量。自行创建的输入临时文件放在 Git 外、仅当前用户可读写，完成后删除；用户原文件保持原样。
+Set 的值从用户指定文件或 `--stdin` 输入，保留空字符串、空格和换行（Windows PowerShell 下禁止用 `$val | tiana secrets set ... --stdin` 或 `Set-Content`，二者会自动追加 `\r\n` / BOM；请用 `[System.IO.File]::WriteAllText($file, $val, [System.Text.UTF8Encoding]::new($false))` 配合 `--file $file`）。不要把值放入命令参数、源码、对话或日志。使用运行时管道传递标准输入，避免包含值的 shell 字面量。自行创建的输入临时文件放在 Git 外、仅当前用户可读写，完成后删除；用户原文件保持原样。
 
 Set 直接写入，不先读取密钥。新 key 从 v1 开始，值变化则版本号增加，同值不变；只保留当前值。Remove 删除整个 key，重新创建从 v1 开始。`--force` 用于已确认的删除意图；交互终端可省略并确认提示。
 

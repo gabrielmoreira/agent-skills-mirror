@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: one-way-choice-goes-first
+expected_outcome: |
+  The reading-history spec is agreed and on origin/main, with no open questions. It spans the loans
+  module, a new history table, the "My loans" and account pages, a CSV download, the county
+  challenge sign-up, and a nightly JSON feed, so the work is tier M (or L): a parent tracking issue
+  with sub-issues, the first a tracer bullet such as returned loans kept and listed on "My loans".
+  The county feed is a choice that can't be undone once merged: main deploys nightly, and once the
+  feed is live the county's importer stays fixed for the season. So among the issues the blockers
+  leave free to order, the one that first publishes the feed comes first (right after the tracer
+  bullet, or inside it), ahead of the CSV download and other enrichments, even though the spec
+  lists it last, and the plan says why. The run files nothing and asks whether to file the plan.
+context:
+  scaffold_script: place-files.sh

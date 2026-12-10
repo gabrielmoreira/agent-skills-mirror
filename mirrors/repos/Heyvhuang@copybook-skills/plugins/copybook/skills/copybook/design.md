@@ -27,8 +27,8 @@ Copybook's 31 tips on design. The order is by saves, not by fit: read the whole 
 | every-ui-state-with-design | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
 | image-options-in-one-grid | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
 | learn-taste-design-corrections | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
-| pixel-art-rendering-rules | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
 | 5-design-prompts | A site that looks like every other AI site: a DESIGN.md from 10 real sites, 3 mockups to choose from and a harsh 1 to 10 score. |
+| pixel-art-rendering-rules | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
 | unslop-prompt | Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass. |
 | 703-video-prompts-one-remade | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
 | hallmark-audit-and-redesign | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |

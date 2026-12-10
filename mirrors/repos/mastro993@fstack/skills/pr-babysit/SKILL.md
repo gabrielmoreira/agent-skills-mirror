@@ -34,6 +34,19 @@ Fix failures as you normally would, minding these:
 
 After each push, tell the user in a line what changed, then go back to waiting.
 
+## Review rounds
+
+Run rounds only when the user or the caller asks for the automated reviewers' sign-off: shipping asks for it, and so does "till the bots have nothing left to say". With no automated reviewer on the repo, there are no rounds.
+
+A **round** is one review of the current head from each automated reviewer on the repo. A round is **clean** when none of those reviews raises a new finding you change code for: a new thread, `CHANGES_REQUESTED`, or an actionable item in a review or summary body. A finding you answered without a code change, because the bot was wrong, keeps the round clean.
+
+1. **Find the reviewers**: bots that reviewed or commented on this PR or recent ones, and bots whose config or workflow is in the repo. [references/review-bots.md](references/review-bots.md) has, per common bot, its trigger, whether it re-reviews each push on its own, and what clean looks like; for an unlisted bot, its earlier comments show the trigger.
+2. **Get a review of the current head from each.** Bots that review on open or push need only a few minutes' wait; ask the others once per head with their trigger. A bot still silent 15 minutes after it should have answered gets asked once more; after that, leave it out of the round and tell the user.
+3. **Handle the findings** through the receiving-code-review skill, as Acting's review feedback bullet says.
+4. **Repeat** for each new head. Count the rounds whose findings you pushed fixes for. If the review after the third round of fixes still raises a new finding, stop: tell the user what is still being raised and that three rounds already ran, and ask whether to fix and continue or stop, or, when the user or the caller is merging, to merge as is. Reviewers can produce new nits forever; the user decides when it's enough.
+
+While rounds run, ready also needs the latest round on the head to be clean, with no bot review still pending on it. Say so in the ready line ("ready, with a clean round") so a caller can read it off.
+
 ## Finishing
 
 When the PR becomes ready, tell the user in a line, with the link, and keep waiting. Say it again only if it became ready again after something changed.

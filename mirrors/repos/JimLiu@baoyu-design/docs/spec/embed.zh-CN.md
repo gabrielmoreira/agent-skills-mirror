@@ -19,10 +19,10 @@
 
 | 消息 | 字段 | |
 | --- | --- | --- |
-| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`switcher?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化时再发一次（不带 `accent` 的主题会收回之前主题设的 accent） |
+| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化时再发一次（不带 `accent` 的主题会收回之前主题设的 accent） |
 | `goto` | `hash` | 显示这个位置；Shell 用 `place` 回答 |
 
-`caps.sessions`：你能新建和打开会话。`caps.toolbar`：你画自己的工具栏，所以 Shell 隐藏它的关闭按钮。`caps.switcher`：你的应用自己列出和切换作品，所以 Shell 的标题菜单里没有“Switch artifact”（连同“All artifacts”）。`caps.artifacts`（仅首页）：点击作品发送 `open_artifact`，而不是跳转。`library`（仅首页）：只列出该 harness 的作品（按所属会话的 harness），或该目录的作品：所属会话在这个目录里工作，作品的文件夹在它之下，或者作品是为包含这个目录、或位于这个目录之内的项目创建的（所以放在用户 Open Artifacts 文件夹里的作品，仍然列在它的项目下）。
+`caps.sessions`：你能新建和打开会话。`caps.toolbar`：你画自己的工具栏，所以 Shell 隐藏它的关闭按钮。`caps.switcher`：你的应用自己列出和切换作品，所以 Shell 的标题菜单里没有“Switch artifact”（连同“All artifacts”）。`caps.home`：你的应用有可以回去的首页（它的作品库），所以 Shell 顶栏的标题左边多一个首页按钮，右边不再有关闭按钮；首页按钮发送 `close`，和关闭按钮一样（离开会丢失工作时先问人）。有 `caps.toolbar` 时它被忽略。`caps.browser`：你在电脑的浏览器里打开页面，你的视图自己不开标签页，所以标题菜单用“在浏览器中打开”（Open in browser）代替“在新标签页打开”（Open in new tab），选它发送 `open_browser`。`caps.artifacts`（仅首页）：点击作品发送 `open_artifact`，而不是跳转。`library`（仅首页）：只列出该 harness 的作品（按所属会话的 harness），或该目录的作品：所属会话在这个目录里工作，作品的文件夹在它之下，或者作品是为包含这个目录、或位于这个目录之内的项目创建的（所以放在用户 Open Artifacts 文件夹里的作品，仍然列在它的项目下）。
 
 ## Shell → 宿主
 
@@ -36,12 +36,15 @@
 | `place` | `artifact`、`hash` | |
 | `comment_summon` | `text` | 对未声明宿主 `text` 为空 |
 | `open_external` | `url`（只限 `http(s)`） | 是 |
+| `open_browser` | `url`（只限 `http(s)`） | 否：设了 `caps.browser` 的宿主都会收到 |
 | `saved_file` | `path`（绝对路径） | 是 |
 | `saved` | `state`（`saved`、`saving`、`unsaved`、`reconnecting`、`readonly` 或 `null`）、`leaveLosesWork` | |
 | `model_use` | `artifact`、`source`、`running`、`calls`、`tokens`（或 `null`）、`approx` | 是 |
 | `model_notice` | `artifact`、`source`、`scope`（`type` 或 `all`） | 是 |
 
-`place` 在 `shell_ready` 之后、位置每次变化时、以及作为对 `goto` 的回答发送。`saved` 在 `host_hello` 之后、页面的保存状态或 `leaveLosesWork` 每次变化时发送；页面还没报告、或正在加载另一个页面时 `state` 是 `null`。`leaveLosesWork: true` 表示现在关闭会丢失工作：关闭视图前先问人。旧版 Shell 不发 `saved`。
+`place` 在 `shell_ready` 之后、位置每次变化时、以及作为对 `goto` 的回答发送。位置是各类型自己的片段：一页幻灯片（`#slide-…`）、文档里的一个标题、表格的一个工作表（`#page=…`）、白板上的一个元素（`#element=…`），页面则是它当前显示的视图的 `#名字`（字母、数字和 `._~-`；不能是 `#comment-…`，也不能是 Shell 自己用的 `#sidebar`、`#settings`、`#customize`、`#upgrade`、`#downloads`）。`saved` 在 `host_hello` 之后、页面的保存状态或 `leaveLosesWork` 每次变化时发送；页面还没报告、或正在加载另一个页面时 `state` 是 `null`。`leaveLosesWork: true` 表示现在关闭会丢失工作：关闭视图前先问人。旧版 Shell 不发 `saved`。
+
+`open_browser` 来自标题菜单里的“在浏览器中打开”（有 `caps.browser` 时才有）：在电脑的浏览器里打开 `url`。`url` 是 Shell 自己的地址，带上页面显示的位置（最后一次 `place`，没有就用地址自己的片段），去掉视图票据 `oa_view`。和 `open_external` 不同，未声明宿主也会收到它：它只带着你框入的地址，以及 `place` 本来就告诉你的位置。
 
 `model_use` 和 `model_notice` 只在 Shell 顶栏隐藏时发送（`?toolbar=0`、内嵌视图；只声明 `caps.toolbar` 不会隐藏它），这时顶栏上的 AI 标记和它的提示显示不出来。页面的一次模型调用开始和结束时各发一条 `model_use`：`source` 是模型来源的名字，`running` 是正在进行的调用数，`calls` 和 `tokens` 是这个作品今天的调用数和 token 数（来源没报告 token 时 `tokens` 是 `null`），其中有估算的 token 数时 `approx: true`。页面没问就开始用模型时发 `model_notice`，因为它的类型的许可（`scope: 'type'`）或「以后都允许」（`'all'`）放行了它；顶栏本会用「管理」和「这个页面不允许」提示这件事。用你自己的方式显示它，要更改时把人带到 Shell 页面（它的「AI 模型」面板）。顶栏隐藏又没有已声明宿主时，Shell 改为在页面顶部显示这条提示。
 
@@ -95,14 +98,15 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | 选项 | |
 | --- | --- |
 | `url` | `viewUrl`（框架）或 `embed_url`（视图）；与 iframe 当前的 `src` 不同时设为它 |
-| `agentName`、`harness`、`toolbar`、`switcher`、`theme`、`destinations` | `host_hello` 里说的内容 |
+| `agentName`、`harness`、`toolbar`、`switcher`、`home`、`theme`、`destinations` | `host_hello` 里说的内容 |
 | `onReady(info)` | `info`：`artifact`、`id`、`title`、`type`、`version`、`protocol` |
 | `onOpenSession({ session, harness, artifact })` | 设置 `caps.sessions` |
 | `onNewSession({ prompt, artifact })` | 设置 `caps.sessions` |
 | `onCommentSent({ text })` | |
 | `onPlace({ artifact, hash })` | |
-| `onClose()` | |
+| `onClose()` | `close` 消息（有 `home` 时首页按钮发送它） |
 | `onOpenExternal(url)` | 默认：`window.open` |
+| `onOpenBrowser(url)` | 设置 `caps.browser`；`open_browser` 消息 |
 | `onSavedFile(path)` | |
 | `onSaved({ state, leaveLosesWork })` | `saved` 消息 |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` 消息（顶栏隐藏、已声明宿主） |

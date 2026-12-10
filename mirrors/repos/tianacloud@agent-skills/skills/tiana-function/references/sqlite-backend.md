@@ -46,7 +46,14 @@ print('Parameter application:', result['data']['application'])
 PY
 ```
 
-`token create` 默认不过期，业务有到期要求时增加 `--expires-at UNIX_SECONDS`。退出码非零时停止后续步骤；保留 token ID、request ID 和错误，不因重跑整段脚本签发另一枚 Token。未交付明文或响应未知时先在 Console 查看原 Token，必要时撤销后明确创建替代凭据。密钥写入失败而原回执仍在时，从原回执恢复写入。
+`token create` 默认不过期，业务有到期要求时增加 `--expires-at UNIX_SECONDS`。
+
+> **Windows PowerShell 注意事项**：PowerShell 管道符 `$tok | tiana secrets set ... --stdin` 会自动在末尾追加 `\r\n`（`CRLF`），`Set-Content -Encoding utf8` 会写入 UTF-8 BOM 与换行，都会导致 `sdk-go` 的 `tiana.NewToken()` 因包含非法 HTTP header 字符而报“数据库凭据无效”。在 Windows PowerShell 中必须使用无 BOM、无换行的精确写入后再用 `--file` 提交：
+> `[System.IO.File]::WriteAllText($secretFile, $tok.Trim(), [System.Text.UTF8Encoding]::new($false))`
+> `tiana secrets set "functions/$FUNCTION_ID/sqlite-token" --file $secretFile --json`
+> 或用 Python `subprocess.run(['tiana', 'secrets', 'set', ...], input=tok.strip(), text=True)`。
+
+退出码非零时停止后续步骤；保留 token ID、request ID 和错误，不因重跑整段脚本签发另一枚 Token。未交付明文或响应未知时先在 Console 查看原 Token，必要时撤销后明确创建替代凭据。密钥写入失败而原回执仍在时，从原回执恢复写入。
 
 参数 set 替换整个对象，上例保留其余参数。`applied` 或 `next_start` 后执行真实函数请求；`pending` 先核对配置下发状态。保留受限临时目录用于未完成步骤的恢复；凭据写入、参数保存及验证成功后删除本次临时目录，源码和交付记录只保留资源身份、密钥 key 和结果。
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vercel/turborepo` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `vercel/turborepo` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vercel/turborepo` — 26 default patterns, 0 followed patterns, 10 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,13 +62,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
 | 3 | ✓ | [`apps/docs/app/[lang]/llms.txt/route.ts`](apps/docs/app/[lang]/llms.txt/route.ts) |
-| 4 | ✓ | [`apps/factory/AGENTS.md`](apps/factory/AGENTS.md) |
-| 5 | ✓ | [`apps/factory/CLAUDE.md`](apps/factory/CLAUDE.md) |
-| 6 | ✓ | [`examples/basic/AGENTS.md`](examples/basic/AGENTS.md) |
-| 7 | ✓ | [`examples/with-nextjs-elysia/apps/web/AGENTS.md`](examples/with-nextjs-elysia/apps/web/AGENTS.md) |
-| 8 | ✓ | [`examples/with-nextjs-elysia/apps/web/CLAUDE.md`](examples/with-nextjs-elysia/apps/web/CLAUDE.md) |
-| 9 | ✓ | [`skills/add/SKILL.md`](skills/add/SKILL.md) |
-| 10 | ✓ | [`skills/turborepo/SKILL.md`](skills/turborepo/SKILL.md) |
+| 4 | ✓ | [`examples/basic/AGENTS.md`](examples/basic/AGENTS.md) |
+| 5 | ✓ | [`examples/with-nextjs-elysia/apps/web/AGENTS.md`](examples/with-nextjs-elysia/apps/web/AGENTS.md) |
+| 6 | ✓ | [`examples/with-nextjs-elysia/apps/web/CLAUDE.md`](examples/with-nextjs-elysia/apps/web/CLAUDE.md) |
+| 7 | ✓ | [`skills/add/SKILL.md`](skills/add/SKILL.md) |
+| 8 | ✓ | [`skills/turborepo/SKILL.md`](skills/turborepo/SKILL.md) |
 
 ---
 

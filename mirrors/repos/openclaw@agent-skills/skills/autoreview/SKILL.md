@@ -210,6 +210,17 @@ fail closed. Binary deletions are reviewed as deletion metadata in every mode,
 without Pillow. Materialize partial-clone objects before review; isolated Git
 intentionally disables lazy network fetching.
 
+## Compressed SQL review
+
+Branch mode supports added or modified regular `.sql.gz` files through bounded,
+strict gzip decoding. Both committed sides become a text diff at the original
+path, with blob IDs, encoded/decoded hashes and sizes. No SQL executes. This
+reviews text changes and compression provenance, not generator reproducibility
+or database equivalence. It never grants a review exemption or an automatic
+clean verdict. Read [compressed SQL limits](references/compressed-sql.md).
+Other binary formats, local/commit compressed changes and explicit review batches
+retain their refusals.
+
 ## Runtime boundaries
 
 Keep helper-owned isolation, sanitized authentication, process cleanup, Git scope,
@@ -243,6 +254,10 @@ and publishing. Text is never truncated or capped by file count/size. Large inpu
 are partitioned; by default every change is reviewed against every evidence batch. Intact
 instructions and required context must fit per pass, or preparation fails.
 Each pass must finish its own assessment; a failed pass never yields partial clean.
+
+Capture still buffers complete inputs and prepared passes. See the development
+[memory contract and measurement](references/capture-memory.md) for the scoped
+streaming follow-up; prompt limits do not bound process memory.
 
 For a large committed branch with distinct owner contracts, opt in to
 `--review-batches <repo-relative-manifest.json>`. The versioned operator allocation

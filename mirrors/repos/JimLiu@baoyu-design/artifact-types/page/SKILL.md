@@ -35,10 +35,16 @@ or folders.
 
 2. **Write `index.html`** (and any files beside it) into `root`, with your own file tools, or with
    `Artifact {"action": "publish", "url": "<url>", "files": {"index.html": "<!doctype html>…"}}`. Open views reload
-   when the file changes.
+   when the file changes, and keep their place (see "When the files change").
 
-3. **Give it a `<title>`.** The page's title is the artifact's title, in the library and the page's top bar: a
-   short, specific name ("Team lunch poll"), not a category and not a sentence.
+3. **Give it a `<title>`, and a description after it.** The page's title is the artifact's title, in the library and
+   the page's top bar: a short, specific name ("Team lunch poll"), not a category and not a sentence. Right after it
+   put `<meta name="description" content="…">`: what the page is, what someone does on it, how it looks, and the
+   other names people would search for (its genre, a familiar thing it is like), in two to four plain sentences of
+   at most 600 characters. The library's search and `Artifact` `list`'s `query` match it, so a page is found by
+   what it does, not only by its title. Anyone who opens the page can read it: name nobody, and nothing the page
+   does not show itself, and never anyone's saved data. Whenever you change `index.html`, add it if it is missing
+   and fix what your change made untrue.
 
 4. **Look at it once, then hand it over.** When you can look at images, take a picture of the page as it draws:
 
@@ -57,8 +63,11 @@ or folders.
 
    A page that stores things: read back once what it wrote (`ArtifactData` `list`).
    `Artifact {"action": "call", "url": "<url>", "name": "info"}` lists the files the page has and what it declares.
-   Fix what is visibly broken, in one pass, not a loop. Then tell the person in a line what you tried and what you
-   could not.
+   Fix what is visibly broken, in one pass, not a loop. A page that charts real numbers: spend the look on the
+   chart. A page whose point is a calculation (dates, money, scores) may also run that calculation once, as a pure
+   function, on a case you can check by hand. Then stop: no second picture, no scripts that poke at the page, no
+   running again a check that passed. Tell the person in a line what you tried and what you could not; further
+   polish is theirs to ask for.
 
 ## Design it
 
@@ -133,9 +142,54 @@ What each capability does here, and what does not work on this computer, is in
   still works without them.
 - **Anything else** is unknown here: `use()` gives `null`.
 
+## When the files change
+
+Each write reloads the open views. They come back where they were: the page's scroll, the scroll of boxes that have
+an `id`, the focused field and what was being typed in it. What the page's scripts hold (a game in progress, a form
+filled halfway, a chosen tab) is lost unless the page hands it over itself through `window.openArtifacts.hot`:
+
+```html
+<script>
+  const hot = window.openArtifacts?.hot;
+  let state = { level: 1, score: 0 };
+  hot?.snapshot(() => state);                      // plain JSON, at most 256 KB
+  function start(saved) {
+    state = { ...state, ...saved };                // {} on a fresh load
+    render();
+  }
+  hot ? hot.ready(start) : start({});
+</script>
+```
+
+- `snapshot(fn)` runs just before the view is replaced; what it returns (or resolves to, within `timeoutMs`) is
+  given to the next view as `hot.data`. `ready(start)` runs `start(hot.data)` once; when `start` returns a promise,
+  the view is shown when it settles (at most 5 seconds later). `hot.from` says how the handover went (`handoff`: `ok`, `empty`,
+  `snapshot_timeout`, `oversize`, …), `hot.gen` counts the reloads, `hot.signal` aborts as the view is replaced.
+- A page that can take a change without reloading registers `hot.accept((update) => …)`: `update.changed` lists the
+  files, `update.adopt()` keeps this view (its relative URLs now load the new files), `update.defer()` waits until the
+  page calls `hot.restart()`, and `update.restart()`, or deciding nothing, reloads. `hot.restart({ required:
+  "hard-reload" })` starts fresh with nothing handed over.
+- `hot` is missing outside an Open Artifacts view (a file opened by hand): write it with `?.`, as above.
+
+## Views a link can open
+
+A plain `#name` on the page's address is the page's own: the Shell's address follows `location.hash`, and opening
+the artifact with `#name` gives the page that hash. Route on it only when the page has several views worth
+bookmarking or sending (a tab, a step, a region): name each with ASCII letters, digits, `.`, `_`, `~` and `-`
+(`#q3-costs`), and on load and on `hashchange` show the view `location.hash` names, or the first view when it names
+none. Everything else stays in the page. `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` are the Shell's;
+`#/path`, `#key=value`, `pushState` paths and query strings do not travel. The hash shows in history and in copied
+links: never put a key, a token or a private value in it.
+
 ## Where things go
 
 - `<root>/index.html`: the page. `<root>/<anything>`: files it loads by relative URL.
+- Data over about 100 KB is a file of its own next to `index.html` (CSV, or JSON: one array, one record per line)
+  that the page loads with `fetch()`: whoever changes the page next reads all of `index.html`.
+- A thumbnail, only when the person asks for one: a PNG or JPEG of about 1200×630 (at most 1 MB) beside the page,
+  named within the first 8 KB of the page's `index.html` by `<link rel="artifact-thumbnail" href="thumb.png">`, plus one with
+  `media="(prefers-color-scheme: dark)"` for the dark scheme. The library and share previews show it in place of a
+  picture of the page, until the person picks their own. Keep one the page already names.
 - `<root>/db/`: the page's database (`db`), one JSON file per document. Read and write it with `ArtifactData`, or
   from the page; do not edit it by hand while the page is open.
 - `<root>/_blobs/`: files people upload through `assets`.
@@ -155,6 +209,9 @@ What each capability does here, and what does not work on this computer, is in
 - Keep state that must last or be shared in `db`, not in `localStorage` (which stays in one browser, and can be
   empty or refuse). `localStorage` is for one reader's conveniences (a remembered tab, a draft): wrap it in
   `try`/`catch`, and let the page work without it.
+- When you change a page, whatever people saved with the old one has to open in the new one, attached to the same
+  things: keep the `db` collections, document shapes, `localStorage` keys and ids, or convert the old ones. A page stays open for hours: stamp a time
+  when the thing is saved (unless the person edited the time), never keep the time the page loaded.
 - Pages on this computer are private to the person until they share them. A page can go to a site (Node or Cloudflare) the person
   publishes it to (`open-artifacts publish`, the Share panel): there each viewer gets the level their role gives, and
   `db` rules decide who writes what. A site that does not run pages refuses it with `unsupported`: say so.

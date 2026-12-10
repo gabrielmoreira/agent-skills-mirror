@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Taste"
+  short_description: "A judgement framework for distinct composition, real content"
+  default_prompt: "Use $design-taste to improve this design around its real content, audience, and primary task."

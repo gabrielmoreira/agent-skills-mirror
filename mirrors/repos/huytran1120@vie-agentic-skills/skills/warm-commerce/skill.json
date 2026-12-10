@@ -1,0 +1,19 @@
+{
+  "slug": "warm-commerce",
+  "name": "Warm Commerce",
+  "category": "commerce",
+  "summary": "A tactile commerce system pairing warm product photography with a precise, uncomplicated purchase panel.",
+  "tags": [
+    "commerce",
+    "products",
+    "retail"
+  ],
+  "palette": [
+    "#f3ecdf",
+    "#352d21",
+    "#4e5b38",
+    "#d8ceb9"
+  ],
+  "contributor": "vishprometa",
+  "version": "1.1.1"
+}

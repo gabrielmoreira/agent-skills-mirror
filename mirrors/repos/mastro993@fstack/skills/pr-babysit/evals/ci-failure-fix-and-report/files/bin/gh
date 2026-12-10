@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stub gh CLI for pr-babysit and pr-ship evals.
+"""Stub gh CLI for pr-babysit evals.
 
 Simulates one GitHub pull request on top of a local bare repository (remote.git). CI for a head
 commit stays pending for scenario["ci_delay_seconds"] after the stub first sees it, then runs

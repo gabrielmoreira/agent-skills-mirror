@@ -47,7 +47,7 @@ and how to check it.
 | 4. The library | Cards or a list from artifact events | Cards under messages, or your own artifact list | As above |
 
 The shipped integrations sit at these levels: Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode,
-Devin and WorkBuddy are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`) and OMP (`plugins/omp`) are full adapters on the kit;
+Devin, WorkBuddy, Kimi Work and MiniMax Code are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`) and OMP (`plugins/omp`) are full adapters on the kit;
 Hermes Agent (`plugins/hermes`) is a full adapter in Python over `open-artifacts harness --stdio`; Doubao Work
 (`plugins/doubao`) is level 0, a skill whose launcher runs the command line.
 [`plugins/README.md`](../plugins/README.md) lists them.
@@ -103,10 +103,21 @@ The session id comes from your profile's `sessionEnv`. When your app's variable 
 person's own commands included (Orca's `ORCA_PANE_KEY`), it cannot be a `sessionEnv`, which marks a command as an
 agent's; name it on the command line instead: `mcp --harness my-agent --session-env MY_PANE_ID`.
 
+When your app starts one MCP server for all its sessions, in a folder that is none of theirs (MiniMax Code starts it in
+the home folder), run the bridge with `--no-workspace` (or `OPEN_ARTIFACTS_NO_WORKSPACE=1`): it names no workspace,
+and each call goes to the session your hooks registered (by process ancestry, else the session of your harness seen
+last) and into that session's folder. Named as the workspace, that folder would match no session, and artifacts would
+land in it.
+
+A plugin that cannot carry the runtime but does take an MCP server and hooks can run both through the light launcher
+of level 0, as MiniMax Code's does (`plugins/minimax`: the skill as it is, `scripts/open-artifacts.mjs` bundled from
+`packages/daemon/src/light-launcher.ts`). The launcher never downloads for a `hook`, since an app gives a hook only
+seconds: with no runtime on the computer the hook does nothing, and the MCP server's first start downloads it.
+
 Comments reach an MCP-only agent in the `messages` of its next tool result. If your app has hooks, run
 `open-artifacts hook <event> --harness my-agent` from them and comments arrive at session start, with the person's next
 message, and at the end of a turn. The hook reads your app's hook input on stdin and answers in your app's format; the
-profile's `hookDialect` says which (`claude-code`, `cursor`, `copilot`, `antigravity`, `grok`, or a mapping of your own,
+profile's `hookDialect` says which (`claude-code`, `cursor`, `copilot`, `antigravity`, `grok`, `kimi`, or a mapping of your own,
 [profile reference](spec/profile.md)).
 
 If your app's MCP client takes Claude Code's channel notices (`notifications/claude/channel`) and starts a turn on one,
@@ -320,8 +331,10 @@ Three rules decide whether this works safely:
 The page tells you where the person is (`onPlace`), what they selected (`context()`, feature `view.context`), and asks
 you to start or open sessions (`onNewSession`, `onOpenSession`). It also says its save state (`onSaved`), so your app
 can ask before closing a view that would lose work; `switcher: true` hides the Shell's own artifact switcher when your
-app has tabs. To show an artifact the person picked in your app, with no agent asking, call `oa.view(url)` (feature
-`view.open`). [Embedding](integrating/embedding.md) has the whole
+app has tabs. `home: true` puts a home button at the start of the Shell's bar, back to your library (it calls
+`onClose`), in place of its close button; with `onOpenBrowser`, the title menu's "Open in browser" hands you the address
+to open in the computer's browser, for a view that opens no tabs. To show an artifact the person picked in your app,
+with no agent asking, call `oa.view(url)` (feature `view.open`). [Embedding](integrating/embedding.md) has the whole
 list and a webview checklist; [embed reference](spec/embed.md) has every message.
 
 - **What the person sees:** the page opens beside the chat; **Ask** goes to your session; thumbnails appear in the

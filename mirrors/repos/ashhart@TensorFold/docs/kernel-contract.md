@@ -1178,7 +1178,9 @@ the norm's weight times the bf16 collapse, rounded to bf16 once. Each output is 
 GLM's float32-weight finish is: the normed rows, post and comb (`ernie5_5/mhc.zig`), from rows near unit RMS, offset
 by 8 and below 1e-6, where the mix RMS's eps outweighs sqrt(mean); gate 4 runs pre at 1/2 on one stream, where every
 fp32 sum is exact (`ernie5_5-mhc`; two controls: the plain mix RMS 1 / sqrt(mean + eps), and comb's softmax over a
-column).
+column). A verify window's few rows take pre split: `tf_ernie55_mhc_mix` sums each mix of each row in a block of its
+own, each thread's chain and the warps' order as pre's, and `tf_ernie55_mhc_pre_mixed` finishes from those mixes; the
+three outputs are held to the same bounds (one control: every row's mixes from row 0's streams).
 CUDA also checks GigaChat 4's GatedNorm (`gigachat4/gated_norm.cu`, `tf_gc4_gated_norm`), one row a block: the RMSNorm
 times its weight, rounded to bf16, then the row times 2 sigmoid(down(silu(up(row)))) through the 16-wide gate, with
 torch's bf16 roundings after the normed row, up, silu, down and the sigmoid, and the scaled row's. Each output must
@@ -1384,3 +1386,6 @@ dynamic per-128-block INT8 activation quantization with NaN propagation, `sdot4`
 per-block FP32 FMA order. `hip_records_tfq6.zig` records Gate 5 usage across all four RDNA chips (`gfx1030`, `gfx1100`,
 `gfx1151`, `gfx1201`), and two planted controls in `contract_controls.hip` (`tf_ctl_tfq6_moe_gu_omit_su`,
 `tf_ctl_tfq6_moe_down_omit_sv`) drop `S_u` or `S_v` calibration and must go red at `shapes`.
+
+`TF_GLM_INDEX_NAN=1` selects NaN-preserving GLM-Flash score kernels and removes that known
+nonfinite finding for the Flash score contract. Full GLM keeps its separate finding.

@@ -57,7 +57,7 @@ and `-`, starting with a letter or `_`, as for any session.
 
 | Env var                       | Default             | Meaning                                                                                         |
 | ----------------------------- | ------------------- | ----------------------------------------------------------------------------------------------- |
-| `CLAWO_ACP_MODEL`             | `claude-sonnet-4-6` | Model (and therefore engine) for a new session                                                  |
+| `CLAWO_ACP_MODEL`             | `claude-sonnet-5-5` | Model (and therefore engine) for a new session                                                  |
 | `CLAWO_ACP_PERMISSION`        | `acceptEdits`       | `plan` \| `acceptEdits` \| `bypassPermissions`; an unrecognised value is ignored with a warning |
 | `OPENCLAW_SERVE_MAX_SESSIONS` | `32`                | Maximum number of engine sessions running at once                                               |
 | `OPENCLAW_SERVE_TTL_MINUTES`  | `60`                | Idle minutes before an engine session is stopped                                                |
@@ -269,7 +269,7 @@ clawo session-start kimi -e acp --acp-agent kimi-code -d ./project
 clawo session-send kimi "Fix the failing test in tests/test_io.py"
 ```
 
-- `acpAgent` names the agent: a bundled preset id (`kimi-code`, `dsh`), or, from a
+- `acpAgent` names the agent: a bundled preset id (`kimi-code`, `qwen-code`, `qoder`, `codebuddy`, `traecli`, `minimax-code`, `dsh`), or, from a
   local caller only, an inline config (`name`, `command`, and optionally
   `commandEnv`, `args`, `env`, `contextWindow`, `pricing`).
 - One agent process per session; each send is one `session/prompt` on one ACP

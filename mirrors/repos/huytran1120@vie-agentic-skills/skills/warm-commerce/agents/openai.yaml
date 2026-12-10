@@ -1,0 +1,4 @@
+interface:
+  display_name: "Warm Commerce"
+  short_description: "A tactile commerce system pairing warm product photography"
+  default_prompt: "Use $warm-commerce to design the requested output while preserving its real content and behavior."

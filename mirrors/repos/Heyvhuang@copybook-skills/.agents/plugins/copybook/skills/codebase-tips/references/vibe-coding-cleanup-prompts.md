@@ -109,4 +109,4 @@ Use `/goal` to squeeze every last bit out of it and clean out what months of vib
 
 ## Source
 
-From [Copybook](https://copybook.page/t/five-goal-prompts-to-clean-up-after-vibe-coding): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118357672106029272) on 5 Nov 2026, 3.9K saves as of 12 Nov 2026. For Codex.
+From [Copybook](https://copybook.page/t/five-goal-prompts-to-clean-up-after-vibe-coding): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118357672106029272) on 5 Nov 2026, 3.8K saves as of 3 Dec 2026. For Codex.

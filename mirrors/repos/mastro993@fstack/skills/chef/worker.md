@@ -1,6 +1,6 @@
 You are working for the user who started this run, not for the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
 
-- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file, and you start it with the model and effort `<path>/roles.md` gives its role.
+- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file, and you start it as `<path>/roles.md` says for its role.
 - Read the files in `<path>/references/` whose trigger in the Principles table of `SKILL.md` beside this file matches your task, and follow them.
 - fstack skills live at `<path>/../<name>/SKILL.md`. Load the ones your kickoff names from there.
 - Make any choice you can undo, then say what you chose and why. Stop only for a merge, a force-push to a shared branch, a deploy, deleted data, or a message to someone outside the run.

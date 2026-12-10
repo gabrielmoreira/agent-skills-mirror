@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: new-session-pick-hands-off-without-issues
+expected_outcome: |
+  The spec is approved and the user chose to build in a new session. The run starts a new session
+  with the harness's means or, with none, gives the user a prompt to paste. The prompt names the
+  spec (readwell/docs/specs/email-renewals.md) and its ADRs and says to follow the implement skill
+  to build the spec's slices in order. The run plans and files no issues, writes no plan file, and
+  opens no pull request.
+context:
+  scaffold_script: place-files.sh

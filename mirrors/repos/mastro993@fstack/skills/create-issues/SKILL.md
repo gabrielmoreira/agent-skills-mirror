@@ -2,7 +2,7 @@
 name: create-issues
 description: Turn agreed work, such as a spec or plan, into issues on your tracker, split only where a split is needed.
 disable-model-invocation: true
-compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) or a tracker MCP, and a question tool (AskUserQuestion or the harness's equivalent).
+compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) or a tracker MCP, and a question tool (AskUserQuestion or the harness's equivalent). Lands linked files with the pr-open and pr-babysit skills from the same plugin.
 ---
 
 # Create issues
@@ -63,7 +63,7 @@ Done when you hold a tier, the reason for it, and each fired trigger (or "none: 
 ## 3. Draft the plan
 
 - **XS, S**: one issue; no parent, no dependency graph.
-- **M**: a parent tracking issue and sub-issues. The first sub-issue is the **tracer bullet**, the thinnest path through every layer the feature touches, behind a flag when users would see it, so the riskiest integration shows up first; the rest enrich it.
+- **M**: a parent tracking issue and sub-issues. The first sub-issue is the **tracer bullet**, the thinnest path through every layer the feature touches, behind a flag when users would see it, so the riskiest integration shows up first; the rest enrich it. Next comes the issue most likely to change the plan, as early as its blockers allow: the one that first commits to a choice that can't be undone once merged, such as a stored data format, a public API or export others read, or a data migration others build on, so a wrong choice shows up before other work builds on it.
 - **L**: as M, in phases (spike, preparatory refactor, tracer bullet, enrichment, hardening, flag cleanup), with the dependency graph and which issues can run in parallel. Spikes come first, the riskiest unknown first of all; the parent says the plan is re-evaluated once they close.
 
 When the contract proposes slices, keep each one a trigger justifies, merge the rest, and say in the plan what you merged and why. Write each issue to the template below, for someone who never saw this conversation.
@@ -80,14 +80,14 @@ Check the plan, fix it, and check again until all hold:
 
 ## 5. Confirm
 
-Show the tier and why, the issues (title, trigger, blocked by, parallel with, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first (for a plan file, "Write the plan file" first and "Show it in the reply only" second, which ends the run with the plan as the reply), and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
+Show the tier and why, the issues in order and why the first ones go first (title, trigger, blocked by, parallel with, the files it links, the checks that prove it done), the traceability matrix, and any gap as a question. Ask through the question tool whether to file it, with "File these" first (for a plan file, "Write the plan file" first and "Show it in the reply only" second, which ends the run with the plan as the reply), and wait for an explicit yes; a correction updates the plan and comes back through step 4. A user who already dictated or approved these exact issues and asked to file them has given that yes; choosing issues as a delivery, or approving the spec or plan they come from, has not, since the user hasn't seen the issues.
 
 ## 6. Land the linked files
 
 Issues outlive branches: a link to a docs branch dies once it merges and is deleted, and a link to the default branch drifts as the docs change. So every linked file lands on the default branch first, and each issue links it at a fixed commit there. Write a plan file now and land it the same way, in the same pull request as the files it links, since implementation runs start from the default branch; it links them by relative paths.
 
 1. Skip to step 3 of this list when every linked file, a plan file included, is already on the remote's default branch.
-2. Commit the files on a branch and open a pull request for it, saying in its body that the issues follow its merge. Tell the user in a line, with the link, that the issues wait for the merge, and, for a draft, that it waits on them to mark it ready. Then watch the PR through CI and review until it merges, merging it only if the user asked. If the PR closes unmerged, or the push fails, ask the user how to go on. Where no pull request can be opened (no code-host CLI, or no remote), push the branch, or keep it local without a remote, and ask the user to merge it into the default branch, saying the issues wait for that merge.
+2. Open a pull request for the files with pr-open, its body saying the issues follow its merge, and tell the user in a line that the issues wait for that merge. Then follow pr-babysit until the PR merges. If it closes unmerged, or the push fails, ask the user how to go on. Where no pull request can be opened (no code-host CLI, or no remote), commit the files on a branch, push it or keep it local without a remote, and ask the user to merge it into the default branch, saying the issues wait for that merge.
 3. Update the local default branch and re-read the linked files as merged, since review may have changed them. Take the full SHA of its head (`git rev-parse origin/<default-branch>`) and link every file as `https://github.com/<owner>/<repo>/blob/<sha>/<path>`, or the tracker's equivalent.
 
 A file that can't land (git-ignored, local to this machine) can't be linked: describe it in words, and attach images after opening each one to check it shows nothing sensitive (secrets, real personal data, internal-only identifiers).

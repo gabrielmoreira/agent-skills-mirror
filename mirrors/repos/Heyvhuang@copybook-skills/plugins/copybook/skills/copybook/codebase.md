@@ -34,5 +34,5 @@ Copybook's 32 tips on codebase. The order is by saves, not by fit: read the whol
 | repeat-mistakes-as-lint-rules | The agent keeps making one mistake: the right way in a helper, the old way banned by lint, an error that names the helper to use. |
 | settings-that-block-env-reads | Claude Code opened in your home folder can read every key: .env, ~/.ssh and ~/.aws reads denied, bypass mode off, sandbox on. |
 | situation-routing-for-skills | Your agent often forgets to use what you install, so you call each by name: the best fit per task, with one line on which and why. |
-| claude-code-attribution-off | Claude Code adds Co-Authored-By to its commits and a Generated line to its PRs: one setting hides both, in one repo or all. |
+| claude-code-attribution-off | Claude Code adds Co-Authored-By to commits and a Generated line to PRs: one setting hides both, tested on Claude Code 2.1.333. |
 | impossible-md-for-failed-tasks | Failed agent tasks vanish with the session: an IMPOSSIBLE.md entry each, with prompt and failed check, to rerun on new models. |

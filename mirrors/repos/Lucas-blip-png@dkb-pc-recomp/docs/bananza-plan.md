@@ -115,58 +115,75 @@ Issues: [#2] [#3] [#4] [#5] [#7] [#8] [#9]; the whole list is the
 
 ## F6 — Stability (in progress)
 
-- [ ] Guest crashes with a report: #642 (a call into the heap from main+0x85e0ac), #573 and #562 (exit code 71), #574
-  (a short cutscene), #497 (throwing objects), #411 (EmeraldRush), #126 (the Lagoon to Hilltop tunnel).
-- [ ] GPU memory write failure (#499) and stalls of about 5 s with the main thread held in a host function (#575).
-- [ ] Device loss and hangs on AMD, Intel and some NVIDIA cards (#3), each with its log.
+- [ ] Guest crashes with a report and no reproduction yet: #126 (the Lagoon to Hilltop tunnel), #642 and #573 (one
+  player, two spots in the same game update loop reading an object that was already freed).
+- [x] #411 (Emerald Rush record merge above 240 fps): the real-time step ceiling stops at 240 fps; the challenge plays
+  at a steady 240 fps here at 640x360 (2bd6ad43). Waiting for the reporters' confirmation.
+- [ ] GPU hangs on drivers nobody here has: AMD, Intel and other NVIDIA cards (#3), Adreno X1 on Windows on ARM (#691,
+  64-lane subgroups).
 - [x] Validation errors from a depth-compare sampler on an R32_SFLOAT view used by a draw: draws now sample a depth twin, as compute passes did (2201ec6). The first level runs with 0 validation errors.
 
 ## F7 — Performance (in progress)
 
-- [ ] Heavy scenes: drops while smashing (#582), the Hilltop Layer bound by the replay (#570, #141), NDC (#518).
-- [ ] Slow motion and a frame rate stuck at 30 when a frame runs over (#404, #315).
-- [ ] Weak PCs: a GTX 1050 Ti with an i5 4590 (#640, #606, #572) and Intel GPUs (#498).
+- [ ] CPUs with 4 to 6 threads (#141, #652, #657). The Hilltop Layer on a 5700X held to 4 logical processors runs at
+  55 fps, against 37 to 41 in November, and its slow windows are now the game's own CPU work, not the replay
+  ([docs/dkb-lowend.md](dkb-lowend.md)).
 - [x] `DKB_REPLAY_THREADS` default chosen by core count (4 from 8 logical processors).
 - [x] `DKB_HEAP_LAZY` on by default on Windows.
 
 ## F8 — Image (in progress)
 
-- [ ] Stray particles, sparks and orange droplets (#571, #524, #485).
-- [ ] Surfaces: missing soil in the Groove Layer (#533), the Forbidden Layer map (#558), a broken rock model (#448),
-  colour distortion (#450).
-- [ ] Temporal upscalers: an FSR 3.1 artifact (#580) and per-object motion vectors by default (#584, `objmv = 2`).
+- [ ] Stray particles, sparks and orange droplets on RADV (#524, #571): the particle compute shaders, clean on NVIDIA
+  and in an emulator on the same Steam Deck.
+- [ ] Surfaces: the Forbidden Layer map (#558), a broken rock model (#448).
+- [ ] Whole-screen cyan or orange haze for a moment on an RTX 3060 Laptop (#450); the reporter's 0.6.0 recording is
+  clean here, a `mirror_staged = 0` A/B is asked.
 
 ## F9 — Platforms (in progress)
 
-- [ ] Handhelds: device profiles beside the Steam Deck's (`runtime/cfg.c`) for the ROG Ally and Ally X, Legion Go and
-  Go S and MSI Claw, found from the firmware's product name on Windows and Linux, with defaults from testers' numbers.
-- [ ] Audio: a high-frequency buzz in some scenes (#576).
-- [ ] Apple silicon: a native Metal back end (#151, pull request #628).
-- [ ] Reading `.nup` files at run time without `romfs.bin` (#545).
+- [x] Handhelds: device profiles beside the Steam Deck's for the ROG Ally and Ally X, Legion Go and Go S and MSI Claw,
+  found from the firmware's product name (0.6.0).
+- [ ] Apple silicon: the native Metal back end (#151, `DKB_GPU=metal`, first steps in 0.6.0); MoltenVK stays the
+  default until it matches it.
+- [x] Reading the RomFS straight from the `.nup` files, with no `romfs.bin` (#545, `--romfs-in-place` with a `.nup`).
+- [x] Setup on Linux when the temporary folder's path has a space (#702).
+- [ ] More game languages in the settings menu (#677).
 
-## F10 — Mods and debugging (0.6.0)
+## F10 — Mods and debugging (done in 0.6.0)
 
-- [ ] A mod manager in F1: one folder per mod in `mods/`, enabled, disabled and ordered in the menu, conflicts shown;
-  loose files directly in `mods/` keep working.
-- [ ] Mods in the layout Switch emulators and Atmosphère use (`romfs/`, `exefs/`, zip).
-- [ ] Code patches (`.pchtxt`, IPS) applied to the ExeFS before the lifter runs, with a rebuild when they change.
-- [ ] A bug report zip from F1: logs, crash report, stall dump, `dkb.ini`, system details, the last input recording;
-  no game content and no user paths.
-- [ ] Recording a whole repro: the input with its `wait file` lines and the save it started from, as a scenario.
-- [ ] A debug page in F1 (`debug_menu = 1`): live counters and the debug switches that are environment variables now.
-- [ ] Batches of scenarios (`tools/scenario.py --suite`) with a report against the last baseline, run before a release.
+- [x] A mod manager in F1, Switch-layout mods, code patches (`.pchtxt`, IPS) applied before the lifter runs.
+- [x] A bug report zip from F1, repro recording as a scenario, a debug page in F1, scenario batches with a baseline.
 
-**0.6.0:** handheld profiles with testers' numbers on at least two devices, the mod manager with Switch-layout mods and
-working code patches, the bug report, repro recording and scenario batches, and no known crash left without a
-diagnosis.
+0.6.0 was released on 7 December 2026.
+
+## 0.7.0
+
+The open crashes reproduced from the recordings and scenarios 0.6.0 added (#126, #642, #573), the RADV particles (#524,
+#571), CPU-bound scenes on 4 to 6 thread CPUs (#141) and the next Metal steps (#151). Already on `bananza`: the RomFS
+read straight from the `.nup` (#545), the 240 fps real-time ceiling (#411), built-in mouse and wheel keys on the map
+(#637), the macOS translator fix (#695), RenHDrum haptics on Linux (#699), fewer MoltenVK terrain passes (#697), the
+pre-tonemap DLSS follow-ups (#693, #694) and a cheaper pre-tonemap scan (#703), the boss name card at its own width
+on ultrawide (#701), the Linux setup fix for paths with a space (#702), Quit game closing at once on Intel (#3) and
+DLSS on 3.2.0 at `dlss_mode = auto` and `ultra_performance`, which fell back to the game's upscaler in 0.6.0, the
+"Match monitor" frame rate limit and the vsync ticks held to 59.94 Hz monitors (both from Super Odyssey's notes).
 
 ## Later
 
-- NVN 2 calls the host accepts and does not record yet (`runtime/nvn_api_nvn2.c`, `NVN2_NOT_RECORDED`): mesh shaders,
-  variable-rate shading, ray tracing, device command buffers. Each one is logged on its first call (#6).
-- `upscaler = dlss` (docs/dkb-dlss.md) exists. The game does not use DLSS and has no velocity target, so the option
-  makes its own inputs. Still missing: per-object motion vectors (animated characters can smear), DLSS where the game
-  renders at the output size and skips its upscaler, and FSR 3.
+- NVN 2 calls the host accepts and does not record (`runtime/nvn_api_nvn2.c`, `NVN2_NOT_RECORDED`): mesh shaders,
+  variable-rate shading, ray tracing, device command buffers. None of 658 runs since 0.6.0 (every layer) called one;
+  each is still logged on its first call (#6, closed).
+- `upscaler = dlss` (docs/dkb-dlss.md) makes its own inputs, per-object motion vectors (`objmv`) and FSR 3.1 exist.
+  Still missing: DLSS where the game renders at the output size and skips its upscaler.
+- Draw distance and shadow quality: done. The decoration's `FarClipDistance` is RomFS data
+  (`ClusteredRendering/ModelSettings.alsarc.zs`, nxnative's finding), so `draw_distance` rebuilds that archive at start
+  (romfs.c draw_overlay); the clipping and model LOD parameters looked at before decide nothing. The sun's shadow map
+  is sized at 1.0.0 main+0x71cbc from a base of 2048 times the dynamic resolution's ratio; `shadow_high` doubles the base
+  (patch set shadowhi). The Env `.bgsdw` parameters are the cloud shadow's and the shadow pass costs 0.1 ms, so there is
+  no lower setting worth having. The reach is `shadow_far` (patch set shadowfar): the far end of each view's cascade
+  split list, filled from the settings' +0x1ae8 (350 m) in three functions, is doubled. Forcing that list's entries
+  showed it decides where shadows stop; the RomFS copies of the values (`gsys.bgmsconf`) and the Env `ShadowPrePass`
+  far fade do not. Still open: the far
+  LOD of the voxel terrain itself. XeSS is in (`upscaler = xess`).
 
 ## Alongside
 

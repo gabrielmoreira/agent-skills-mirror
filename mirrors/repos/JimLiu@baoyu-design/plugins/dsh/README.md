@@ -121,6 +121,17 @@ running one. The plugin declares its runtime with `update: "bundled"`: DSH's plu
 runtime with it ([runtime](../../docs/integrating/runtime.md)). `daemonBin` or `OPEN_ARTIFACTS_DAEMON_BIN` names one
 entry instead and skips the choice.
 
+The vendored runtime never runs from the plugin folder: the kit copies the folder to `<home>/runtime/<version>/` (the
+first time this version starts) and starts the copy, so the daemon and its type servers work there. DSH's plugin manager
+updates the plugin by renaming a new folder over the old one, which Windows refuses while a process works inside the
+old one: until 0.26.3 the daemon ran from the plugin folder, an in-app update failed with `ERR_PNPM_EPERM` and left only
+`vendor/` behind. When the copy cannot be made, the daemon starts from the plugin folder as before, and
+`<home>/logs/daemon.out` says why.
+
+Updating from 0.26.3 or earlier on Windows meets the lock once more, since the old version's daemon is the one running:
+turn off the plugin's `autoStart` setting (the plugin then does not start the daemon again), stop the daemon and the
+type servers it started (restarting Windows does it), update the plugin in Plugins, and turn `autoStart` back on.
+
 ## Remote type pages
 
 DSH declares `embed: { origins: [], mode: 'view', remote: 'allow' }` (`src/server/index.ts`): a remote type's page

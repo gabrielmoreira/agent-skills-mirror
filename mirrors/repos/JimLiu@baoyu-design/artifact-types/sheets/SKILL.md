@@ -41,7 +41,7 @@ Before your first call on a Sheet, read `reference/core.md`, and `reference/buil
 are to build a table. The first gives the calls, what a cell holds, what to do when an update is refused,
 and which other topics there are, each a file beside it: read one of those before you first use what it
 covers. The second says how to lay out what the person asked for, and its example is no reason to add what
-they did not ask for.
+they did not ask for. Topics stay the same for the whole conversation, so one you already read is still current.
 
 The topics write the commands short, as `read <root> '…'`, `update <root> '…'`, `batch <root> …` and
 `widget <root> …`: run them as `open-artifacts read <root> '…'`, or as the Artifact call above. The answer is
@@ -160,8 +160,9 @@ which cells, and `reference/requests.md` says what that means.
 ## Showing the person around a Sheet
 
 Asked where a figure lives, or how it is worked out, show it in the page: send a walkthrough, even of one
-stop. A link can take the person to cells. Before you send a walkthrough or make a link,
-read `reference/pointing.md`.
+stop. A link can take the person to cells, and a sheet's `linkFragment` (which starts with `#`) to its tab.
+`readTrace` finds what a number is worked out from and what is worked out from it, before you point at
+either. Before you trace a number, send a walkthrough or make a link, read `reference/pointing.md`.
 
 ## Version history
 
@@ -187,6 +188,10 @@ Which charts an Excel export keeps, and a CSV of one sheet's displayed values: `
 To bring a file's rows into the Sheet yourself,
 read the file and write them with `update`.
 
+No call imports an entire .xlsx or .csv file. A person brings in an Excel file with the page's Import from
+Excel, which reaches you as a request, and a CSV with the page's own import. Data you produce yourself is
+written as cells, split over several updates when there is a lot of it.
+
 When the person wants rows from another service that stay fetchable, such as a list one of your tools gives, make
 a connected table (`reference/connected-tables.md`): a sheet that keeps its call, whose rows you fetch again when
 the owner presses Refresh. For rows written once, write them with `update`.
@@ -201,23 +206,36 @@ where the others are, and can follow one another's view from the list of who is 
   panel for them. Never turn it on yourself.
 - **Standalone**: `reference/cli.md`, Sharing.
 
+## Not here
+
+A few things are not part of Sheets. When the person asks for one, say so:
+
+- Several options picked in one dropdown cell (`"allowsSeveral": true` is refused with `severalOptionsNotHere`):
+  offer a single-choice dropdown instead, or a text column that lists tags.
+- An image of a chart for you to inspect: if you have a built-in browser, view the chart on the Sheet's page
+  there.
+- Charts that follow the Sheet's locale by themselves: write the person's locale into the chart's code.
+- A default view shared by everyone who opens a table (`readSheets` has no such field): saved views and
+  filters are each person's own.
+
 ## The references
 
 | Read | Before |
 |---|---|
 | `reference/core.md` | your first call on a Sheet: the calls, what a cell holds, what to do when an update is refused |
 | `reference/building.md` | building a table; filling a blank sheet |
-| `reference/functions.md` | a formula with a function you have not used on a Sheet yet; the Sheet's time zone and locale |
-| `reference/formats.md` | fonts, fills, alignment, wrapping, number formats, borders, sizes, merged cells, checkboxes, gridlines |
-| `reference/dropdowns.md` | a dropdown |
+| `reference/functions.md` | a formula with a function you have not used on a Sheet yet; named ranges, array math and spilled lists; time zone and locale |
+| `reference/formats.md` | number formats, fonts, fills, borders, alignment and wrapping, column and row sizes, merges, checkboxes, gridlines, copying a block with its looks, `readCellFormats` |
+| `reference/dropdowns.md` | a dropdown and its options |
+| `reference/defaults.md` | a model's inputs: their defaults, minimums and maximums; cells changed from their defaults |
 | `reference/conditional-formats.md` | cells that look by what they hold; a request about a conditional formatting rule |
 | `reference/rows-and-columns.md` | inserting, moving, sorting, deleting, grouping or hiding rows and columns; adding a row to a table that is there |
-| `reference/whole-sheets.md` | renaming, deleting, bringing back or moving a sheet |
+| `reference/whole-sheets.md` | a sheet's name, visibility, position, deletion, protection and links; changing protected cells |
 | `reference/charts.md` | making or changing a chart; a request to insert one |
+| `reference/pivot-tables.md` | a pivot table: groups of a table's records with their totals |
 | `reference/interactives.md` | an interactive panel: a tab of controls that read cells and write some of them |
-| `reference/names-defaults-protection.md` | named ranges, default values and number limits, protected cells, hidden sheets |
 | `reference/connected-tables.md` | a connected table: a sheet whose rows a call to one of your tools fetches; its Refresh and its errors |
 | `reference/selection.md` | acting on the cells or the chart the person has selected; a question about a chart or an interactive panel |
 | `reference/requests.md` | answering a request sent from the page: an Ask button, Import from Excel, a connected table's Refresh |
-| `reference/pointing.md` | a link to cells; a walkthrough of where a figure lives or how it is worked out |
+| `reference/pointing.md` | what a number is worked out from and what is worked out from it (`readTrace`); a link to cells or to a tab; a walkthrough of where a figure lives or how it is worked out |
 | `reference/cli.md` | working standalone; waiting for comments and requests, which charts an Excel export keeps, the CSV export, the files in the folder, keeping a Sheet, sharing from the command line |

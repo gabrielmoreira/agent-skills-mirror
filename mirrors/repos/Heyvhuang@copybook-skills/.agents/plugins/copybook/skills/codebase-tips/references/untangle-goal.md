@@ -36,4 +36,4 @@ Completely untangle the spaghetti code months of vibe coding left behind.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/untangle-goal-for-spaghetti-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118810656241529199) on 6 Nov 2026, 1.7K saves as of 13 Nov 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/untangle-goal-for-spaghetti-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118810656241529199) on 6 Nov 2026, 1.7K saves as of 4 Dec 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Codex.

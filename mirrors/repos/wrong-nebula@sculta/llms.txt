@@ -1,0 +1,87 @@
+# Sculta
+
+> A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — Unix CLI, WASM library, and minimal-schema MCP server. Single static binary, zero GPU required, strict watertight solid verification, ~16.9 ms cold-start eval + export.
+
+## Repository Map
+
+- [Cross-engine goal planner](https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md): Request named products from one engine or combine compatible producers in any dependency order.
+- [SKILL.md](SKILL.md): Ready-to-use Agent Skill (`name: sculta`) with token-efficient workflow, full syntax cheat sheet, verified recipes, and troubleshooting
+- [docs/agent-setup.md](docs/agent-setup.md): Step-by-step agent-driven setup runbook (interactive install, MCP wiring, skill install, and verified smoke test)
+- [README.md](README.md): Overview, quickstart, npm/CLI/MCP usage, and full 12-model / 9-lab benchmarks
+- [AGENTS.md](AGENTS.md): Step-by-step integration guide for AI agents (MCP, CLI, constrained decoding, feedback loop)
+- [grammar/sculta_pipe.gbnf](grammar/sculta_pipe.gbnf): Formal GBNF grammar for zero-syntax-error constrained decoding (llama.cpp, vLLM, XGrammar)
+- [crates/sculta-core](crates/sculta-core): Pure-Rust double-precision polyhedral mesh kernel, BVH booleans, bevel, shell, subsurf, gear, loft, thread, sweep, text3d, spatial queries, pure-Rust PNG/SVG renderer, GLB/analytic B-Rep STEP/3MF/STL/OBJ exporters
+- [crates/sculta-lang](crates/sculta-lang): `Sculta-Pipe` declarative modeling language evaluator
+- [crates/sculta-cli](crates/sculta-cli): `sculta` CLI (`eval`, `render`, `draw`, `spec`)
+- [crates/sculta-mcp](crates/sculta-mcp): `sculta-mcp` stdio JSON-RPC 2.0 MCP server (4 tools, 721 o200k tokens)
+- [crates/sculta-server](crates/sculta-server): Zero-dependency multi-threaded HTTP/1.1 headless microservice (`/health`, `/spec`, `/v1/eval`, `/v1/process`) + `Dockerfile`
+- [crates/sculta-wasm](crates/sculta-wasm): Zero-dependency WebAssembly core (`wasm/sculta.wasm`, powers `sculta` on npm)
+- [lib/edge.mjs](lib/edge.mjs): Pure Web-standard WASM API with zero `node:*` imports and automatic trap-recovery eviction (browsers, Vercel/Netlify Edge, Deno Deploy, Supabase Edge Functions, Fastly Compute)
+- [lib/workerd.mjs](lib/workerd.mjs): Zero-boilerplate Cloudflare Workers entry (`workerd` condition, statically imports `../wasm/sculta.wasm`)
+- [sandbox/sculta.py](sandbox/sculta.py): Zero-dependency Python wrapper for air-gapped sandboxes (ChatGPT VM / Code Interpreter, AWS Lambda Python layers, Colab, Modal); auto-handles `noexec` mounts
+- [docs/README.md](docs/README.md): Diataxis onboarding hub ([tutorial](docs/tutorials/first-part.md), [how-to guides](docs/how-to/embed-wasm-js.md), [CLI/API/format references](docs/reference/apis.md), [why Sculta & architecture](docs/explanation/architecture.md))
+- [docs/VERIFICATION_REPORT.md](docs/VERIFICATION_REPORT.md): Independent geometric, slicer, Blender import, fuzz, and MCP verification
+- [docs/EXTENDED_BENCHMARK_REPORT.md](docs/EXTENDED_BENCHMARK_REPORT.md): Full 12-model / 9-lab cross-lab & reasoning-effort scaling study
+
+## Quick Commands
+
+```bash
+# Build release binaries (~1.7–1.8 MB stripped native)
+cargo build --release
+
+# Print the concise language spec (~485 o200k tokens) or formal GBNF grammar
+./target/release/sculta spec
+./target/release/sculta spec --gbnf
+
+# Evaluate a Sculta-Pipe script, verify watertightness, export .glb/.step/.3mf/.stl/.obj/.blend, render 4-view .png, draw .svg blueprint (add --scene for multi-part assemblies)
+./target/release/sculta eval --strict --out part.glb --render preview.png --draw blueprint.svg script.sculta
+
+# Run stdio MCP server (4 tools: eval, inspect, tx, export)
+./target/release/sculta-mcp
+```
+
+## Sculta-Pipe Language Reference (Z-up; numbers are in your model unit, default meters)
+
+- Units: `units("mm")` (`m|cm|mm|um|in|ft`, default `m`) declares the unit your numbers are in. `.3mf` (`unit=`) and `.step` (`SI_UNIT`/`CONVERSION_BASED_UNIT`) carry it; `.glb` is scaled to metres (glTF is metres); `.stl`/`.obj` have no unit field and keep model units. CLI: `sculta eval --unit mm`.
+- Assignment, macros & comprehensions: `name = expr | op | op` (multi-line `|` supported; scalars persist across MCP `eval` calls; `_tmp = ...` stays local and is excluded from `scene.parts` / `scene: true` exports; `del("name")` deletes a named part; `def f(p1, p2=default) = expr`; `[expr for i in range(n)]` with 1/2/3-arg `range`; math `+ - * / % sqrt sin cos tan asin acos atan atan2 abs pi floor ceil round min max clamp pow rand(i, seed=0)` (`%` floored as in Python; `rand` a seeded hash in `[0, 1)` of whole numbers: loop index and literal seed); last assigned part exports).
+- Common placement kwargs on primitives: `at=(x,y,z)` or `at=[(x,y,z),...]`, `z0=Z` (rests bottom at Z), `rot=(rx,ry,rz)`.
+- Primitives:
+  - `box(sx, sy, sz, at=, z0=)`
+  - `cyl(r, h, segs=32, axis=z, at=, z0=)` (`segs=6` places vertices at `k*60deg`)
+  - `cone(r0, r1, h, segs=32, axis=z)`
+  - `pipe(r_out, r_in, h, segs=32, axis=z)`
+  - `sphere(r, segs=32)` | `torus(R, r, segs=32)`
+  - `gear(teeth, module=1.0, h=1.0, pressure_angle=20, bore=0)` (tooth 0 on `+X`; mesh pair at center dist `m*(z1+z2)/2` with gear 2 rotated `180/z2` deg if `z2` is even, `0` deg if odd)
+  - `revolve([(r,z), ...], segs=32)` (around Z, auto-closes to `r=0`)
+  - `arc_tube(center=(x,y,z), rx=, rz=, start=-90, end=90, r=0.08)` (XZ elliptical arc)
+  - `tube([(x,y,z), ...], r=0.08, closed=false)`
+  - `extrude2d([(x,y), ...], z0=0, z1=1, holes=)`
+  - `loft([(z, [(x,y), ...]), ...], segs=24)` (`segs` 8..128)
+  - `thread(r_minor, r_major, pitch, turns, segs=28)` (`segs` 12..96)
+  - `sweep([(x,y), ...], [(x,y,z), ...], closed=false)`
+  - `text3d("TEXT", height=0.5, depth=0.1)` (`size=` alias supported)
+  - `load("path.glb|obj|stl", yup=)` (import mesh or uploaded asset key in `sculta-server`)
+- Pipeline Ops (`mesh | op(...)` or `op(mesh, ...)`):
+  - Booleans: `add(b, at=)`, `cut(b, at=)`, `intersect(b)` (batch-accelerated when `at=[...]`)
+  - Modeling: `bevel(edges, w, segs=1)` (`vertical|top_rim|bottom_rim|outer_rim|sharp|all`), `shell(t, open_top=true)`, `extrude(faces, d)`, `inset(faces, amt, depth=0)` (`top|bottom|sides|all`), `subsurf(levels=1, crease=false)`, `mirror(x|y|z)`, `pattern_linear(n, step)` / `array(n, step)`, `pattern_radial(n, r=, axis=z)` / `radial(n, r=, axis=z)`, `decimate(ratio=0.5, faces=)`, `remesh(voxel_size=0.0)`
+  - Placement: `move(x,y,z)`, `rot(rx,ry,rz)`, `scale(sx,sy,sz)`, `align(x|y|z, min|center|max, val)`, `on(base, gap=0)`, `align_z0(z)`
+  - Materials: `mat(name, color=(r,g,b), metallic=0.1, roughness=0.5, faces=)`, `color(r,g,b)`
+- Spatial Queries & State (emitted in compact observation output):
+  - `clearance(part_a, part_b)` — exact 3D minimum surface distance & collision check
+  - `section(part, z)` — exact 2D cross-section loop count, area, perimeter, XY bounds
+  - `features(part)` (alias `facts(part)`) — compile & cache compact CAD facts (planar mounting regions, cylindrical bores/bosses with axis/radius/center/height, XYZ symmetry, opposite-wall thickness); also available via MCP `inspect({ part })` and CLI `sculta inspect <file.(glb|obj|stl)>`
+  - `del("name")` — remove a named part from `scene.parts`
+
+## Supported Runtimes & Deployment Targets
+
+- **Edge & Browsers (zero `node:*` imports):** Cloudflare Workers (zero boilerplate — `workerd` condition auto-imports `sculta.wasm` via `lib/workerd.mjs`), Vercel Edge / Netlify Edge / Fastly (`import wasm from "sculta-3d/sculta.wasm"; await exportMesh(code, "glb", { wasm })`), Deno Deploy, Supabase Edge Functions, and browsers/Web Workers (`loadSculta(fetch("/sculta.wasm"))`).
+- **Cloud & Serverless:** AWS Lambda (`x86_64` & `aarch64` via `sculta` Node runtime, static `musl` binary, or Lambda Layer with `sandbox/sculta.py`), AWS ECS/Fargate/App Runner, Cloudflare Containers, Google Cloud Run, Fly.io, Azure Container Apps, Railway, Render (via `< 5 MB` `FROM scratch` `Dockerfile`).
+- **Agent VMs & Notebooks:** `boat.dev`, Modal, E2B, Daytona, Google Colab, Kaggle, Codespaces (`npx -y sculta-3d` or native binary).
+- **No-Network Sandboxes (ChatGPT VM / Custom GPTs, air-gapped containers):** Upload `sculta-sandbox-linux-x86_64.zip` from GitHub Releases (static `x86_64-unknown-linux-musl` `sculta` binary + `sandbox/sculta.py` + `SKILL.md`).
+
+## MCP Tools (`sculta-mcp`, 721 o200k tokens total)
+
+1. `eval({ code, strict? })` — Run transactional Sculta-Pipe code (auto-rollback on error; scalar variables persist across calls); returns compact ~100-token diff (`V`, `F`, `WT`, `NM`, `B`, `g` genus, `vol`, `bbox`, `size`, tags, query results).
+2. `inspect({ part?, topic? })` — Return current scene summary without mutating state, compiled CAD facts for `part` (planes, bores/bosses, symmetry, wall thickness), or an on-demand domain spec (`deform|curves|uv|remesh|scene`).
+3. `tx({ action: "checkpoint"|"rollback"|"undo"|"reset", tag? })` — Instant O(1) copy-on-write state control (snapshots both geometry and scalar variables).
+4. `export({ path, part?, scene?, size? })` — Export to `.glb` (PBR + UVs via `unwrap()`), `.step`, `.3mf`, `.stl`, `.obj`, `.svg` blueprint, `.blend` (via Blender bridge), or render a 4-view `.png` preview (`scene: true` exports/renders all named parts together for `.glb`, `.blend`, `.png`, and `.svg`).

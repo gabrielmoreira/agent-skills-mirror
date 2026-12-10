@@ -18,7 +18,7 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 
 | 会话所在的应用 | 默认 | 原因 |
 | --- | --- | --- |
-| Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifacts-文件夹)）；其余几个在实测之前保持一致。 |
+| Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、Kimi Work、MiniMax Code、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifacts-文件夹)）；其余几个在实测之前保持一致。 |
 | 网页版 ChatGPT（`open-artifacts chatgpt`） | `workspace` | 这个连接器按路径区分自己的作品。 |
 | Pi、OMP、Hermes Agent、`open-artifacts` 命令行、没有 profile 的应用 | `home` | 没有东西拦着写。 |
 | 用 `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon 的应用 | 始终 `workspace` | 受限的 daemon 把所有文件夹都留在工作区里，任何设置和调用都改不了。 |
@@ -27,7 +27,7 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 写一个 `artifacts/.gitignore`（只有一行 `*`），这样作品不会出现在 `git status` 里。想让 Git 跟踪它们，删掉这个文件
 就行。文件夹原本就在，或者位置是你、项目或这次调用选的，就不写 `.gitignore`：那种情况下作品本来就是要给 Git 看的。
 
-在豆包工作里，会话的文件夹就是任务自己的文件夹 `~/DoubaoWork/chats/<日期>/<slug>`。从插件或 skill 自己的文件夹（`OPEN_ARTIFACTS_PLUGIN_DIR`、`PLUGIN_ROOT`、`CLAUDE_PLUGIN_ROOT` 等变量指的文件夹）里运行的命令没有工作区：做出来的作品放到 `home`。
+在豆包工作里，会话的文件夹就是任务自己的文件夹 `~/DoubaoWork/chats/<日期>/<slug>`。MiniMax Code 给所有会话只启动一次插件的 MCP 服务器，在你的主目录里启动：它带着 `--no-workspace` 运行，不报自己的文件夹，每次调用都用 hook 登记的那个会话的文件夹。从插件或 skill 自己的文件夹（`OPEN_ARTIFACTS_PLUGIN_DIR`、`PLUGIN_ROOT`、`CLAUDE_PLUGIN_ROOT` 等变量指的文件夹）里运行的命令没有工作区：做出来的作品放到 `home`。
 
 你在主页上做的作品（没有会话）仍然放在 `~/OpenArtifacts/artifacts/<slug>`，和以前一样。
 
@@ -85,7 +85,7 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 | Cursor CLI | 没找到：`--add-dir` 不起作用。`--force` 放开所有写入。 | 2026.11.13 |
 | Pi | 不用设置。 | 1.6.1 |
 
-以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、DeepSeek Harness、OMP、各应用交互界面里的
+以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、Kimi Work、MiniMax Code、DeepSeek Harness、OMP、各应用交互界面里的
 确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。Open Artifacts 不会替你改别的应用的权限设置。
 
 作品的文件夹在 agent 的工作文件夹之外时，新建的结果里会说明。写不进去的 agent 仍然可以填内容：
@@ -122,7 +122,7 @@ daemon 往它的终端输入固定的一行，它的这一轮就开始了：
 主目录里还有 `agent-plugins/`，它不是设置：`open-artifacts agents install` 为各个 agent 应用组装的插件文件夹（按 marketplace
 的样子摆放，应用自己的命令从这里安装；Hermes 和 Devin 是交给应用的文件夹，由 `agents install` 生成、`agents update`
 替换；ZCode 是 `agents prepare` 准备的文件夹；豆包工作是它写出的 ZIP，`agent-plugins/doubao/open-artifacts-doubao.zip`，
-以及两次运行 `agents install doubao` 之间最多保留 10 分钟、只有你能读的 `agent-plugins/.doubao-sign-in.json`，用来完成豆包的登录），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
+以及两次运行 `agents install doubao` 之间最多保留 10 分钟、只有你能读的 `agent-plugins/.doubao-sign-in.json`，用来完成豆包的登录；Kimi Work 是登记到它个人插件里的文件夹 `agent-plugins/kimi`，`agents update` 会按新版本重新组装它），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
 某个操作写它时会加锁（`installs.json.lock`）。别手动改，交给这条命令：见
 [安装与升级](../plugins/README.md#install-and-upgrade)。
 
@@ -231,7 +231,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
 （与 [`open-artifacts agents`](../plugins/README.md#install-and-upgrade) 相同）。豆包工作的插件在找得到豆包的开发者命令行（`dbx`）时用它上传：
 第一次会在那一行显示验证码和 **打开登录页**，在那里同意授权后再点一次 **安装**（或 **升级**）。它的 **查看步骤**（那一行的按钮是 **安装** 或 **升级** 时，或者插件已是最新、那一行和别的应用一样没有按钮时，在那一行的 **⋯** 菜单里）里有 **下载 ZIP 包**，
 把插件 ZIP 存到「下载」文件夹，文件名是 `open-artifacts-doubao-<版本>.zip`，并显示出来；还有 **复制提示词**，按这个应用的语言给出一段话，
-贴进「本地电脑」任务，让豆包的 agent 自己安装。Orca 的插件由 Orca 自己装，所以它没开时，**安装**、**升级**和**卸载**会先在后台把它打开。Orca 请你批准插件可以做的事时，页面会列出
+贴进「本地电脑」任务，让豆包的 agent 自己安装。Kimi Work 的 **安装** 和 **升级** 用应用里自带的命令行把插件登记到 Kimi Work 的个人插件；之后那一行的提示会说明要在 Kimi Work 里点什么（「插件」→「个人」：安装，或者「更新」），直到 Kimi Work 用上这个版本；没有 **卸载**，要在 Kimi Work 里移除。MiniMax Code 的 **安装**、**升级** 和 **卸载** 和 Cursor 一样，把插件文件夹复制进它的插件文件夹，或者删掉；那里另有文件夹也装着 Open Artifacts 时，那一行的提示会说明，因为 MiniMax Code 不会同时加载两份。Orca 的插件由 Orca 自己装，所以它没开时，**安装**、**升级**和**卸载**会先在后台把它打开。Orca 请你批准插件可以做的事时，页面会列出
 这些事来问你，点**批准**才继续。**给其他 Agent 的 Skill** 下面列出每个全局
 Skill 文件夹（装没装都列）和每个装了 Skill 的项目，各自显示版本，可以安装、升级或卸载；**添加项目…** 一次给多个项目各装一份完整的 Skill
 （默认装在 `.agents/skills`，再从 `.claude/skills` 以及你勾选或添加的其他文件夹放一个指向它的链接），**全部升级** 把所有

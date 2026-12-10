@@ -11,7 +11,7 @@ oh-my-agent을 설치하면 프로젝트에 두 가지 핵심 디렉토리 트�
 
 ## 대표 디렉토리 트리
 
-아래 트리는 공용 리소스와 대표적인 도메인 스킬을 자세히 보여줍니다. 현재 카탈로그에는 32개 스킬 디렉토리가 있으며, 생략된 스킬도 동일한 `SKILL.md`와 선택적인 `resources/`, `stack/` 또는 스킬별 디렉토리 패턴을 따릅니다. 생성 파일이나 선택 파일이 없을 때는 실제 `.agents/` 트리를 기준으로 판단하세요.
+아래 트리는 공용 리소스와 대표적인 도메인 스킬을 자세히 보여줍니다. 생략된 스킬도 동일한 `SKILL.md`와 선택적인 `resources/`, `stack/` 또는 스킬별 디렉토리 패턴을 따릅니다. 생성 파일이나 선택 파일이 없을 때는 실제 `.agents/` 트리를 기준으로 판단하세요.
 
 ```text
 your-project/
@@ -171,7 +171,6 @@ your-project/
 │   │   │   │   └── memory-schema.md
 │   │   │   ├── scripts/
 │   │   │   │   ├── spawn-agent.sh
-│   │   │   │   ├── parallel-run.sh
 │   │   │   │   └── verify.sh
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
@@ -188,19 +187,17 @@ your-project/
 │   │           ├── merge-risk.md
 │   │           └── ...
 │   │
-│   ├── workflows/                    ← 20 process definitions
+│   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
-│   │   ├── orchestrate.md             ← Persistent: automated parallel execution
-│   │   ├── work.md                    ← Persistent: step-by-step coordination
+│   │   ├── work.md                    ← Persistent: plan, parallel dispatch, QA review
 │   │   ├── ultrawork.md               ← Persistent: 5-phase quality workflow
-│   │   ├── ralph.md                   ← Deprecated alias of oma-mode
 │   │   ├── plan.md / brainstorm.md / architecture.md
 │   │   ├── deepinit.md / review.md / security.md / debug.md / design.md
 │   │   ├── scm.md / stack-set.md / convert.md
 │   │   ├── docs.md / explain.md / recap.md / schedule.md / video.md
 │   │   └── ...                         ← Keep this list aligned with `.agents/workflows/`
 │   │
-│   ├── agents/                        ← 12 checked-in subagent definitions
+│   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
 │   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
 │   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
@@ -210,10 +207,8 @@ your-project/
 │   │
 │   ├── results/                       ← Plans, claims, reports, and generated artifacts
 │   ├── state/                         ← Active workflow state files
-│   │   ├── orchestrate-state-{sessionId}.json ← (exists only while the workflow is active)
-│   │   ├── work-state-{sessionId}.json
+│   │   ├── work-state-{sessionId}.json    ← (exists only while the workflow is active)
 │   │   ├── ultrawork-state-{sessionId}.json
-│   │   ├── ralph-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
 │   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
@@ -273,13 +268,12 @@ your-project/
 - `mcp.devtools_browsers`: 선택적인 브라우저 목록. 설정하지 않으면 기존 항목을 유지합니다.
 - `agents`: 에이전트별 오버라이드 (선택, object 전용 `AgentSpec`)
 - `models`: 사용자 정의 모델 슬러그 (선택)
-- `custom_presets`: 사용자 정의 프리셋 (선택, `extends:` 사용 가능)
 
 이 목록은 자주 쓰는 키만 다룹니다. 지원되는 키와 타입, 기본값은 [설정 레퍼런스](../guide/configuration-reference.md)를, `.yaml`, 로컬 오버레이 파일이 어떻게 합쳐지는지는 [oma-config 시맨틱](../guide/oma-config-semantics.md)을 참고하세요.
 
 ### skills/
 
-스킬 전문성이 담겨 있는 곳입니다. 현재 카탈로그에는 `_shared` 리소스 외에 32개 스킬 디렉토리가 있으며, `all` 프리셋은 이 실제 트리에서 확장됩니다.
+스킬 전문성이 담겨 있는 곳입니다. 스킬 디렉토리와 `_shared` 리소스가 들어 있으며, `all` 프리셋은 이 실제 트리에서 확장됩니다.
 
 **`_shared/`**: 모든 에이전트가 사용하는 리소스입니다.
 - `core/`: 실행 정책, 코드 인텔리전스 규칙, 라우팅, 컨텍스트 로딩, 프롬프트 구조, 명확화 프로토콜, 컨텍스트 예산, 난이도 평가, 품질 원칙, 테스트 접근법, 벤더 감지, 세션 메트릭, 공통 체크리스트, 학습된 교훈, API 컨트랙트 템플릿
@@ -293,19 +287,19 @@ your-project/
 
 ### workflows/
 
-슬래시 명령 동작을 정의하는 20개의 Markdown 파일. 각 파일에는 다음이 포함됩니다:
+슬래시 명령 동작을 정의하는 Markdown 파일. 각 파일에는 다음이 포함됩니다:
 - `description`이 포함된 YAML 프론트매터
 - 필수 규칙 섹션 (응답 언어, 단계 순서, MCP 도구 요구사항)
 - 벤더 감지 지시사항
 - 단계별 실행 프로토콜
 - 게이트 정의 (지속 워크플로우용)
 
-지속 워크플로우: `oma-mode.md`, `orchestrate.md`, `work.md`, `ultrawork.md`, `ralph.md`.
+지속 워크플로우: `oma-mode.md`, `work.md`, `ultrawork.md`.
 비지속 워크플로우에는 `plan.md`, `brainstorm.md`, `architecture.md`, `deepinit.md`, `review.md`, `security.md`, `debug.md`, `design.md`, `scm.md`, `stack-set.md`, `convert.md`, `docs.md`, `explain.md`, `recap.md`, `schedule.md`, `video.md`가 포함됩니다.
 
 ### agents/
 
-Agent 도구(Claude Code) 또는 CLI를 통해 에이전트를 스폰할 때 사용하는 12개 서브에이전트 정의 파일과, `variants/`에 있는 벤더별 설정입니다. 각 파일은 다음을 정의합니다:
+Agent 도구(Claude Code) 또는 CLI를 통해 에이전트를 스폰할 때 사용하는 서브에이전트 정의 파일과, `variants/`에 있는 벤더별 설정입니다. 각 파일은 다음을 정의합니다:
 - 프론트매터: `name`, `description`, `skills` (로드할 스킬)
 - 실행 프로토콜 참조 (결과 계약과 실행 범위 결과 파일)
 - 아키텍처 요약
@@ -314,17 +308,17 @@ Agent 도구(Claude Code) 또는 CLI를 통해 에이전트를 스폰할 때 사
 
 ### plan-\{sessionId\}.json
 
-`/plan` 워크플로우가 생성합니다. 에이전트 할당, 우선순위, 의존성, 인수 기준이 포함된 구조화된 태스크 분해를 포함합니다. `/orchestrate`와 `/work`에서 사용됩니다. 사람이 읽는 보조 트래커는 `docs/plans/work/{NNN}-{name}.md`에 있으며 라이프사이클은 `Status` 필드로 관리합니다. 보존하는 접근법 제안과 결정은 `docs/decisions/{NNN}-{name}.md`에 둡니다.
+`/plan` 워크플로우가 생성합니다. 에이전트 할당, 우선순위, 의존성, 인수 기준이 포함된 구조화된 태스크 분해를 포함합니다. `/work`에서 사용됩니다. 사람이 읽는 보조 트래커는 `docs/plans/work/{NNN}-{name}.md`에 있으며 라이프사이클은 `Status` 필드로 관리합니다. 보존하는 접근법 제안과 결정은 `docs/decisions/{NNN}-{name}.md`에 둡니다.
 
 ### state/
 
 지속 워크플로우의 활성 상태 파일입니다. 이 JSON 파일은 지속 워크플로우가 실행 중일 때만 존재합니다. 파일을 삭제하거나 "workflow done"이라고 말하면 워크플로우가 비활성화됩니다.
 
-`state/memories/` 하위 디렉토리가 표준 조율 메모리 저장소이며, 오케스트레이터 세션 상태, 태스크 보드, 에이전트별 진행·결과 파일, 세션 메트릭, 비용 텔레메트리를 담습니다. 대시보드가 이 경로를 감시하고 CLI가 먼저 해석합니다(오래된 프로젝트는 레거시 `.serena/memories/`로 폴백). 아래 [.agents/state/memories/: 런타임 상태](#agentsstatememories-runtime-state)를 참고하세요.
+`state/memories/` 하위 디렉토리가 표준 조율 메모리 저장소이며, 오케스트레이터 세션 상태, 태스크 보드, 에이전트별 진행·결과 파일, 세션 메트릭, 비용 텔레메트리를 담습니다. CLI가 이 경로를 먼저 해석합니다(오래된 프로젝트는 레거시 `.serena/memories/`로 폴백). 아래 [.agents/state/memories/: 런타임 상태](#agentsstatememories-runtime-state)를 참고하세요.
 
 ### results/
 
-에이전트 결과 파일. 완료된 에이전트가 상태(completed/failed), 요약, 변경된 파일, 인수 기준 체크리스트를 기록합니다. 오케스트레이터가 수집 시, 대시보드가 모니터링 시 읽습니다.
+에이전트 결과 파일. 완료된 에이전트가 상태(completed/failed), 요약, 변경된 파일, 인수 기준 체크리스트를 기록합니다. 오케스트레이터가 수집 시 읽습니다.
 
 ### mcp.json
 
@@ -447,7 +441,7 @@ hooks/
 
 ```bash
 # Inspect what keyword-detector injects for a given prompt
-echo '{"prompt":"orchestrate the auth feature","cwd":"/path/to/project"}' \
+echo '{"prompt":"ultrawork the auth feature","cwd":"/path/to/project"}' \
   | oma hook run --vendor claude --event UserPromptSubmit
 
 # Test a pre_tool block (Bash tool)
@@ -477,7 +471,7 @@ echo '{"cwd":"/path/to/project"}' \
 
 ## .agents/state/memories/: 런타임 상태 {#agentsstatememories-runtime-state}
 
-오케스트레이션 세션 중 에이전트가 진행 상황을 기록하는 곳입니다. 여기가 표준 조율 메모리 저장소이며, CLI가 이 경로를 먼저 해석하고, 경로가 옮겨지기 전에 만들어진 프로젝트에서는 레거시 `.serena/memories/` 경로로 폴백합니다. 세션과 태스크 보드 파일에는 세션 ID가 들어가며 진행 및 결과 파일에는 에이전트, 태스크, 실행, 세션 ID가 들어갑니다. 이 디렉토리는 실시간 업데이트를 위해 대시보드가 감시합니다.
+오케스트레이션 세션 중 에이전트가 진행 상황을 기록하는 곳입니다. 여기가 표준 조율 메모리 저장소이며, CLI가 이 경로를 먼저 해석하고, 경로가 옮겨지기 전에 만들어진 프로젝트에서는 레거시 `.serena/memories/` 경로로 폴백합니다. 세션과 태스크 보드 파일에는 세션 ID가 들어가며 진행 및 결과 파일에는 에이전트, 태스크, 실행, 세션 ID가 들어갑니다.
 
 | 파일 | 소유자 | 목적 |
 |------|--------|------|

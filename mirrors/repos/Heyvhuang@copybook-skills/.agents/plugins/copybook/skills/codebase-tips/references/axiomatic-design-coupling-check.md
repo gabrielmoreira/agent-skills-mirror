@@ -32,4 +32,4 @@ Then ask it for refactoring suggestions. Get to lower-triangular and fixing one 
 
 ## Source
 
-From [Copybook](https://copybook.page/t/check-coupling-with-an-axiomatic-design-matrix): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2126300017224974772) on 27 Nov 2026, 1.1K saves as of 28 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/check-coupling-with-an-axiomatic-design-matrix): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2126300017224974772) on 27 Nov 2026, 1.2K saves as of 4 Dec 2026. For Claude Code.

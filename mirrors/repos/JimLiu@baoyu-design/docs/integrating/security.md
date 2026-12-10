@@ -179,8 +179,9 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
   On that origin it follows one redirect, `/_f/current/` to `/_f/<ver>/` on the same origin, and no other; reads the
   version's `_files.json`, its `project/` files (a page's listed files) and the uploads they name (`/_blob/<id>`, or a
   JSON `"blob"` field) from that origin alone, six at a time; and checks each file's size and sha256 when the listing
-  gives them. When `_files.json` is refused, it reads `/_f/<ver>/` itself, and only an HTML page, as a page's one
-  document; it removes claude.ai's runtime block from that document and nothing else. To say why a Claude doc, sheet,
+  gives them. claude.ai serves every HTML file with its runtime block in it, which the listing does not count: that
+  block is removed from each HTML file before it is checked, and nothing else is. When `_files.json` is refused, it
+  reads `/_f/<ver>/` itself, and only an HTML page, as a page's one document. To say why a Claude doc, sheet,
   whiteboard or dashboard is refused it reads that artifact's `SKILL.md`, no more. It is `https` only (plain `http` only on
   loopback, for tests), sends no token or cookie, keeps to a copy link's limits and time limits (`too_large`,
   `timeout`), takes no browser check claude.ai asks for (`download_failed`), writes nothing on any failure, and goes

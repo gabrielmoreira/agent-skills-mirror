@@ -52,7 +52,7 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | [`/plan-eng-review`](#plan-eng-review) | untested | **Eng Manager** | Lock in architecture, data flow, diagrams, edge cases, and tests. Forces hidden assumptions into the open. |
 | [`/plan-design-review`](#plan-design-review) | untested | **Senior Designer** | Interactive plan-mode design review. Rates each dimension 0-10, explains what a 10 looks like, fixes the plan. Works in plan mode. |
 | [`/design-consultation`](#design-consultation) | untested | **Design Partner** | Build a complete design system from scratch. Knows the landscape, proposes creative risks, generates realistic product mockups. Design at the heart of all other phases. |
-| [`/review`](#review) | helps | **Staff Engineer** | Looks for the bugs that pass CI but blow up in production. Auto-fixes the obvious ones. Flags completeness gaps. Advisory simplification lens flags over-built code — never blocks, never auto-applies. Always runs the Codex second-model review when Codex is ready (or its check is inconclusive), and the Red Team on every diff over 200 lines. |
+| [`/review`](#review) | helps | **Staff Engineer** | Looks for the bugs that pass CI but blow up in production. Auto-fixes the obvious ones. Flags completeness gaps. Runs single-pass inline by default (0 native subagents) plus Codex second-model review when ready; pass `--army` for multi-agent specialists and Red Team. |
 | [`/build-check`](#build-check) | untested | **Build Loop** | Run the repo's checks and the tests `/gstack-ship`'s pre-gate would pick for your change, fix, repeat until green, then hand off to `/gstack-ship`. Never green on an unmapped change. |
 | [`/design-review`](#design-review) | untested | **Designer Who Codes** | Live-site visual audit + fix loop. 80-item audit, then fixes what it finds. Atomic commits, before/after screenshots. |
 | [`/design-shotgun`](#design-shotgun) | untested | **Design Explorer** | Generate multiple AI design variants, open a comparison board in your browser, and iterate until you approve a direction. Taste memory biases toward your preferences. |
@@ -83,7 +83,7 @@ The Evidence column says what gstack's own tests found for each skill: helps, no
 | [`/context-save`](../context-save/SKILL.md) | untested | **Save State** | Save working context (git state, decisions, remaining work) so any future session can resume. |
 | [`/context-restore`](../context-restore/SKILL.md) | untested | **Restore State** | Resume from a saved context, even across Conductor workspace handoffs. |
 | [`/health`](../health/SKILL.md) | untested | **Code Quality Dashboard** | Wraps type checker, linter, tests, dead code detection. Computes a weighted 0-10 score; tracks trends over time. |
-| [`/ci-audit`](../ci-audit/SKILL.md) | untested | **CI Cost & Hygiene Auditor** | Audit GitHub Actions workflows, live runner spend, provider billing CSVs, weekly CI-00 alarms, cache/reuse efficiency, concurrency cancellation, CI history scripts, and ephemeral VMs (static, diff, and run modes) via `bin/gstack-ci-audit`. |
+| [`/ci-audit`](../ci-audit/SKILL.md) | untested | **CI Speed, Cost & Hygiene Auditor** | Audit GitHub Actions workflows, PR wall-clock critical paths, live runner spend, provider billing CSVs, weekly CI-00 alarms, cache/reuse efficiency, concurrency cancellation, CI history scripts, and ephemeral VMs (static, diff, speed, and run modes) via `bin/gstack-ci-audit`. |
 | [`/deslop-shared-libs`](#deslop-shared-libs) | untested | **Shared Code Reviewer** | Find worthwhile shared-code extractions in recent work. Recommendations only. |
 | [`/write-skill`](#write-skill) | untested | **Skill Editor** | Write or improve an agent skill without bloat: edit ladder, size per level, skill-to-bin drift check, full diets with a before/after test. |
 | [`/test-audit`](#test-audit) | untested | **Test Auditor** | Sweep existing tests for low-value, implementation-coupled or duplicate tests. Report-only unless you approve a batch. |
@@ -671,9 +671,11 @@ This is a structural audit, not a style nitpick pass. I want the model to look f
 
 Findings get action, not just listed. Obvious mechanical fixes (dead code, stale comments, N+1 queries) are applied automatically — you see `[AUTO-FIXED] file:line Problem → what was done` for each one. Genuinely ambiguous issues (security, race conditions, design decisions) get surfaced for your call.
 
-### Second-model review and Red Team
+### Lean default, opt-in Review Army, and second-model review
 
-Standalone `/review` always runs a Codex second-model review when Codex is ready or its check is inconclusive, through `gstack-outside-voice`, and always runs the Red Team pass when the diff is over 200 lines (a smaller diff can still get one when a specialist finds something critical). The end-of-skill check refuses to finish without both. If Codex isn't installed or reviews are turned off, that is recorded as a skip and the review still finishes; a skip the model just claims in its own words does not count.
+Standalone `/review` runs single-pass inline by default (0 native subagents — core checklist plus inline `EDGE-CASE AUDIT (inline):`), and runs a Codex second-model review when Codex is ready or inconclusive (or skips cleanly when Codex is absent, disabled, or time-budgeted). Pass `--army` (alias of `--deep`), `--all-specialists`, or `--<specialist>` whenever you want the full multi-agent Review Army and Red Team / cross-cutting pass (`/gstack-ship` keeps its full multi-reviewer PR panel unchanged). The end-of-skill contract Stop hook is opt-in (`./setup --skill-contracts`); offline verification stays available via `gstack-skill-contract check`.
+
+*Scope note (2026-12-09):* The counted 30-PR held-out confirmation in [context-bill.md](context-bill.md) (`gstack-evals#535 @ fe84a7ba84aa`, measured on `gstack@679b8829`) ran under the previous multi-agent specialist default (now opt-in via `/review --army`). The 0-specialist lean default was validated against the 8-bug + 2-clean-decoy standalone no-loss replay (`test/fixtures/review-pins/replays/review-lean-standalone-noloss.json`: 8/8 recall on both Claude Opus 5.5 and GPT-6.2 Astra) and has not yet been re-run on the 30-PR held-out suite.
 
 ### Completeness gaps
 
@@ -681,7 +683,7 @@ Standalone `/review` always runs a Codex second-model review when Codex is ready
 
 One exception: a shortcut you took deliberately and logged. A `gstack-shortcut(dec-<id>)` marker whose decision id resolves in the decision ledger downgrades the finding to acknowledged debt. An orphan marker — one with no ledger entry behind it — doesn't suppress anything; the gap is reported normally and the marker itself gets flagged.
 
-**Design pass.** When a frontend diff has 100 or more non-test production lines (or 500 or more total lines), touches a high-risk path, or runs with `--deep`, the Design specialist reads `review/design-checklist.md`, which is generated from `lib/design-catalog.ts`, so `/review`, `/gstack-ship`, and `/design-review` flag the same patterns under the same rule ids. If you have [impeccable](https://impeccable.style) installed, its engine scans the changed frontend files first (Dart, Swift, Interface Builder, string-catalog and asset-catalog files get the checklist pass only): its rows bucket by tier (auto-fix, ask, possible), a detector hit and a checklist hit at the same file:line collapse into one row, and your repo's `.impeccable/config*.json` ignores are read as settled decisions. Without it, the checklist pass runs alone. Small low-risk diffs under 100 production lines (and under 500 total lines) run the single-pass inline review instead.
+**Design pass.** When `/gstack-ship` reviews a frontend diff, or standalone `/review` runs with `--army`/`--deep`/`--design`, the Design specialist reads `review/design-checklist.md`, which is generated from `lib/design-catalog.ts`, so `/review`, `/gstack-ship`, and `/design-review` flag the same patterns under the same rule ids. If you have [impeccable](https://impeccable.style) installed, its engine scans the changed frontend files first (Dart, Swift, Interface Builder, string-catalog and asset-catalog files get the checklist pass only): its rows bucket by tier (auto-fix, ask, possible), a detector hit and a checklist hit at the same file:line collapse into one row, and your repo's `.impeccable/config*.json` ignores are read as settled decisions. Without it, the checklist pass runs alone. Default standalone `/review` runs single-pass inline with 0 subagents.
 
 **PR type.** The checklist starts by naming the kind of PR from the changed paths: docs-only, CI/infra, scripts/tooling, application or mixed, and the review's first line says which (`PR type: <type>`). Application and mixed diffs run every category as before. A CI/infra, scripts/tooling or docs-only diff always gets Gate Integrity, Shell Injection, Completeness Gaps, Distribution & CI/CD Pipeline and Repo Conventions & Platform Fit; every other category with nothing to check is listed once, in one line, as not applicable, and never counts as passed. Repo Conventions & Platform Fit flags new files that don't match the languages and tools the repo already uses or the platforms its CI runs on, such as a `.bat` build script in a bash-and-Makefile repo.
 
@@ -1008,7 +1010,11 @@ retirement card (what it detects, non-test callers with the search command, the
 stronger remaining proof, history, what retiring it unlocks, and the validation
 command). Contract tests such as SKILL.md goldens and prompt-byte checks
 (machine-read tokens, not English sentences; see [the value bar](test-value-bar.md))
-are retained. The report and a JSON sidecar land in `~/.gstack/projects/<slug>/`.
+are retained. When a fast scoped test command is known, the optional zero-LLM
+`bin/gstack-test-knockout` helper stubs each top-level TS/JS/Python function in a
+throwaway copy (`--file <src>` or `--diff <ref>`, never touching the working tree)
+and flags functions whose tests still pass as `SURVIVED` weak-coverage leads.
+The report and a JSON sidecar land in `~/.gstack/projects/<slug>/`.
 Nothing is edited unless you approve a batch; spawned sessions stay report-only.
 Tests marked `gstack:test-value keep reason="..."` are skipped and listed in the
 report's appendix.

@@ -50,4 +50,4 @@ Then type `/permissions` in Claude Code, go through every rule you once set to "
 
 ## Source
 
-From [Copybook](https://copybook.page/t/claude-code-settings-that-block-env-and-key-reads): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2116998722106388796) on 1 Nov 2026, 133 saves as of 2 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/claude-code-settings-that-block-env-and-key-reads): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2116998722106388796) on 1 Nov 2026, 139 saves as of 29 Nov 2026. For Claude Code.

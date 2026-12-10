@@ -21,7 +21,7 @@
 - **Design System & real UI assets**: Install a [Design System](design-system.md) or upload your product's real logos, icons, fonts, screenshots, and clips.
 - **Flash-safety & visual verification**: Built-in Rust/WASM flash analysis enforces safe motion (no flashing/cutting > 3 times/sec), and agents can render headless Chromium `stills` at exact timestamps to inspect every scene visually.
 - **Moment & spot comments**: Pin comments to an exact timestamp or a specific point in the frame, then click **Send to agent**.
-- **Exports**: Export to **MP4**, **GIF**, **MOV** with transparency (for overlays), a **standalone HTML player**, or a **source ZIP** from **Share → Export**.
+- **Exports**: Export to **MP4**, **GIF**, **MOV** with transparency (for overlays), a **standalone HTML player**, or a **source ZIP** from **Share → Export**. Before an MP4, GIF or MOV starts, the dialog says how big the file will be and about how long it will take, timed on a few short runs of frames drawn the way the export draws them. While the frames render, the progress also says how many frames a second this computer is drawing (over the last two seconds), a quick read of how fast it makes this film. While a MOV is written, its frames wait on disk in the browser's own storage for the page (its origin private file system), not in memory, so a long one does not fill the computer's memory; they are removed once the file is saved and no longer needed (or, if the page closed first, the next time the editor opens). Where the browser has no such storage, or no room left in it, they wait in memory.
 
 ## How to use (for users)
 
@@ -37,7 +37,7 @@
 - **Tweak directly**: Click on-screen copy to retype it, swap colors or fonts, trim/extend scene durations, change a transition, add a title or a shape, or restyle single elements by hand.
 - **More versions & aspect ratios**: Use the strip above the player to ask for more versions, duplicate or rename one, or add another aspect ratio.
 - **Pin feedback in time & space**: Pause on any frame, pin a comment to that moment or a spot on screen (e.g. *"slow down the reveal here and make the headline punchier"*), and click **Send to agent**.
-- **Export**: Open **Share → Export** to render MP4, GIF, MOV, standalone HTML player, or source ZIP.
+- **Export**: Open **Share → Export** to render MP4, GIF, MOV, standalone HTML player, or source ZIP. An MP4 or MOV renders its sound while the frames are drawn; if the frames are done first, the dialog shows how far the sound has come. **Cancel** stops both.
 
 ### Import a film's source ZIP
 

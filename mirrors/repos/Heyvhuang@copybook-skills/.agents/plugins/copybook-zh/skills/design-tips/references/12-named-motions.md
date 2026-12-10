@@ -41,4 +41,4 @@ Name the motions instead and the same page gets a logo marquee, typewriter text,
 
 ## Source
 
-From [Copybook](https://copybook.page/t/name-12-motions-to-make-a-landing-page-move): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2127145576324055501) on 29 Nov 2026, 163 saves as of 30 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/name-12-motions-to-make-a-landing-page-move): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2127145576324055501) on 29 Nov 2026, 176 saves as of 6 Dec 2026. For Claude Code.

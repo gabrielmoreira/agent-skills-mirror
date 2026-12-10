@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 34 file(s) materialized.
+Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 32 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 34
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 34 |
+| Files         | 32 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,23 +76,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`skills/emil-design-eng/SKILL.md`](skills/emil-design-eng/SKILL.md) |
 | 16 | ✓ | [`skills/find-animation-opportunities/SKILL.md`](skills/find-animation-opportunities/SKILL.md) |
 | 17 | ✓ | [`skills/fix-layout-shift/CATALOG.md`](skills/fix-layout-shift/CATALOG.md) |
-| 18 | ✓ | [`skills/fix-layout-shift/scripts/shifts.cjs`](skills/fix-layout-shift/scripts/shifts.cjs) |
-| 19 | ✓ | [`skills/fix-layout-shift/SKILL.md`](skills/fix-layout-shift/SKILL.md) |
-| 20 | ✓ | [`skills/fix-layout-shift/Untitled`](skills/fix-layout-shift/Untitled) |
-| 21 | ✓ | [`skills/gestures/SKILL.md`](skills/gestures/SKILL.md) |
-| 22 | ✓ | [`skills/improve-animations/AUDIT.md`](skills/improve-animations/AUDIT.md) |
-| 23 | ✓ | [`skills/improve-animations/PLAN-TEMPLATE.md`](skills/improve-animations/PLAN-TEMPLATE.md) |
-| 24 | ✓ | [`skills/improve-animations/SKILL.md`](skills/improve-animations/SKILL.md) |
-| 25 | ✓ | [`skills/interrupt-ui/SKILL.md`](skills/interrupt-ui/SKILL.md) |
-| 26 | ✓ | [`skills/learn-taste/SKILL.md`](skills/learn-taste/SKILL.md) |
-| 27 | ✓ | [`skills/mobile-native/SKILL.md`](skills/mobile-native/SKILL.md) |
-| 28 | ✓ | [`skills/pick-ui-library/SKILL.md`](skills/pick-ui-library/SKILL.md) |
-| 29 | ✓ | [`skills/prototype/PICKER.md`](skills/prototype/PICKER.md) |
-| 30 | ✓ | [`skills/prototype/SKILL.md`](skills/prototype/SKILL.md) |
-| 31 | ✓ | [`skills/remove-animations/SKILL.md`](skills/remove-animations/SKILL.md) |
-| 32 | ✓ | [`skills/review-animations/SKILL.md`](skills/review-animations/SKILL.md) |
-| 33 | ✓ | [`skills/review-animations/STANDARDS.md`](skills/review-animations/STANDARDS.md) |
-| 34 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
+| 18 | ✓ | [`skills/fix-layout-shift/SKILL.md`](skills/fix-layout-shift/SKILL.md) |
+| 19 | ✓ | [`skills/gestures/SKILL.md`](skills/gestures/SKILL.md) |
+| 20 | ✓ | [`skills/improve-animations/AUDIT.md`](skills/improve-animations/AUDIT.md) |
+| 21 | ✓ | [`skills/improve-animations/PLAN-TEMPLATE.md`](skills/improve-animations/PLAN-TEMPLATE.md) |
+| 22 | ✓ | [`skills/improve-animations/SKILL.md`](skills/improve-animations/SKILL.md) |
+| 23 | ✓ | [`skills/interrupt-ui/SKILL.md`](skills/interrupt-ui/SKILL.md) |
+| 24 | ✓ | [`skills/learn-taste/SKILL.md`](skills/learn-taste/SKILL.md) |
+| 25 | ✓ | [`skills/mobile-native/SKILL.md`](skills/mobile-native/SKILL.md) |
+| 26 | ✓ | [`skills/pick-ui-library/SKILL.md`](skills/pick-ui-library/SKILL.md) |
+| 27 | ✓ | [`skills/prototype/PICKER.md`](skills/prototype/PICKER.md) |
+| 28 | ✓ | [`skills/prototype/SKILL.md`](skills/prototype/SKILL.md) |
+| 29 | ✓ | [`skills/remove-animations/SKILL.md`](skills/remove-animations/SKILL.md) |
+| 30 | ✓ | [`skills/review-animations/SKILL.md`](skills/review-animations/SKILL.md) |
+| 31 | ✓ | [`skills/review-animations/STANDARDS.md`](skills/review-animations/STANDARDS.md) |
+| 32 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
 
 ---
 

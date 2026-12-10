@@ -146,6 +146,18 @@ user, and remove both `GOOGLE_REVIEW_*` lines.
 Newest first. Add a line for every submission, Google email, CASA step and
 recertification.
 
+- 2026-12-09: CASA self-assessment submitted at TAC Security (application
+  "Kortix", asset type Web). All 48 requirements are answered "Yes", each
+  with evidence and a developer comment. The portal now says "Your evidence is
+  under tester review." The fixes made for the assessment are in prod since
+  v0.18.2 (2026-12-07): 2.1.1 #13874, 2.3.2 #13941, 3.2.2 #13873, 3.3.1
+  #13938 and #13948, 4.1.2 #13868. 4.1.3: the prod master key was rotated on
+  2026-12-06 (v0.18.1). 4.1.1: the prod database refuses connections without
+  TLS since 2026-12-07 06:07Z (learnings entry 2026-12-09T205343Z). 6.4.1:
+  unused DNS records were removed on 2026-12-06. Found during the prod checks:
+  a malformed `error_redirect_uri` answered 500 instead of 400 (#14086, prod
+  at the next release). Next: TAC's tester review and its Letter of
+  Validation; then send the letter to Google in the verification thread.
 - 2026-12-06: CASA ASVS 3.3.1 (administrative interfaces use MFA): every
   platform-admin action needs a browser session at `aal2` (TOTP verified in
   this sign-in); anything less gets 403 `admin_mfa_required` (#13938). The

@@ -142,8 +142,9 @@ all of this (`OriginAllowlist`: `follow(oa)`, `allows(url)`, `trust(origin)`).
 | `onOpenSession({ session, harness, artifact })` | `open_session` | show the session that owns the artifact (`session` is `null` when none does) |
 | `onCommentSent({ text })` | `comment_summon` | optionally show the session; the comment itself arrives as a wake |
 | `onPlace({ artifact, hash })` | `place` | keep the fragment; send it back with `goto(hash)` |
-| `onClose` | `close` | hide the pane |
+| `onClose` | `close` | hide the pane (with `home: true`, go back to your library) |
 | `onOpenExternal(url)` | `open_external` | open an `http(s)` link your way (default `window.open`) |
+| `onOpenBrowser(url)` | `open_browser` | open the Shell's address in the computer's browser; passing it sets `caps.browser` |
 | `onSavedFile(path)` | `saved_file` | an export was saved to this file (absolute path) |
 | `onSaved({ state, leaveLosesWork })` | `saved` | the page's save state (`saved`, `saving`, `unsaved`, `reconnecting`, `readonly`, or `null` while none is known); with `leaveLosesWork`, ask the person before you close the view |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` | with the bar hidden: show that a page uses a model (see below) |
@@ -177,6 +178,15 @@ the agent a page request that names the destination. Only a declared host's dest
 `switcher: true` says your app lists and switches artifacts itself (tabs, a sidebar); the Shell's title menu has no
 "Switch artifact" and no "All artifacts", which would navigate the view away from the artifact you opened. The last
 save state is also on the returned object as `saved`.
+
+`home: true` says your app has a home to go back to (its library): the Shell's bar starts with a home button left of
+the title, which calls `onClose` (asking first when leaving loses work), and has no close button at the right. It is
+ignored with `toolbar: true`.
+
+`onOpenBrowser(url)` says your app opens pages in the computer's browser and your view opens no tabs of its own: the
+title menu offers "Open in browser" in place of "Open in new tab", and choosing it hands you the Shell's address with
+the place it shows, without the view ticket. You get it declared or not: it carries only the address you framed and
+the place `onPlace` already tells you.
 
 ## Page context
 

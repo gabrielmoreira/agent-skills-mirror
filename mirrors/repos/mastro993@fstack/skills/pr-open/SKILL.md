@@ -88,7 +88,7 @@ Write the body to a scratch directory beside the preview files, `git push -u ori
 gh pr create --base <base> --title "<title>" --body-file <dir>/body.md --attach '<dir>/before-checkout.png#Checkout with an expired coupon, before' [--draft]
 ```
 
-`--attach`, once per file, uploads it and points the body's matching `![…](./…)` at the upload; `gh pr edit` takes the same flags. Draft or ready follows the user's and the repo's habit (their instructions, the calling skill, their recent PRs), else draft. Labels, reviewers, and assignees come from the user or the template.
+`--attach`, once per file, uploads it and points the body's matching `![…](./…)` at the upload; `gh pr edit` takes the same flags. Draft or ready follows the user's and the repo's habit (their instructions, the calling skill, their recent PRs), else draft. When the user or the caller wants the PR ready for review and it is an open draft, including one you just opened or rewrote, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
 
 Read back with `gh pr view --json title,body,url`: the title as written, every preview on an uploaded asset, mermaid and diff blocks intact.
 

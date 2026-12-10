@@ -30,9 +30,15 @@ Rust, and the traps that made recorded cases differ.
 [csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),
 [swift.md](languages/swift.md).
 
+Context is the scarcest resource of a long port. Before `cat`-ing a unit's source or reading
+rust-anything's own code, ask the CLI: `rust-anything brief <crate>` prints a bridged unit's
+exports, signatures, files, recording and last diff in one screen, and `rust-anything explain
+<topic>` answers from the docs in a few KB (`inputs`: what each type draws; `messages`; `values`:
+the recording's markers; `types <lang>`; `status <lang>`: what works for one language; `dev`).
+
 Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
 `profile`, `analyze`, `bridge`, `refresh`, `record`, `explore`, `build`, `diff`, `bench`, `shadow`, `gate`,
-`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
+`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `cases`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
 `obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
 none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
 [whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`. `analyze`, `obligations`
@@ -41,7 +47,10 @@ the delivery budget (32,768 bytes); `result` reads the rest of such an answer by
 `match` and pages, and `detail: "complete"` asks for all of it at once.
 If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
 to install it (`cargo install rust-anything`) and run
-`rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
+`rust-anything setup`, then restart the agent. In a cloud session (Claude Code on the web, Codex
+cloud) the MCP server starts only if `rust-anything` is on PATH when the session starts: put
+`npm install -g rust-anything` (a prebuilt binary) or `cargo install rust-anything` (in a clone of
+rust-anything, `cargo install --path .`) in the environment's setup script. When a step fails because a runtime, the agent
 setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
 and prints the command that fixes it.
 
@@ -116,6 +125,7 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 ```sh
 rust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   # crate in <repo>/rust/<name>; never overwrites
 rust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl
+rust-anything cases <crate>                    # what the recording holds: kinds per parameter, share that throws
 ```
 
 - If the original has tests, record their calls too: `record <crate> --from-tests -- npx jest`
@@ -126,6 +136,16 @@ rust-anything record <crate>                   # the original's behavior on edge
   A string argument there that holds JSON or base64 JSON gets cases with its inner values changed
   (dates in other shapes, numbers, strings), and `fuzz` varies them further.
 - If the original has no tests, `record` is the characterization suite: keep `cases.jsonl`.
+- Generated inputs, and `gate`'s held-out inputs, are drawn from each parameter's declared type
+  (`rust-anything explain inputs`). When the real domain is smaller (a `string` that reaches a
+  regex or a parser), declare it in the types (a string-literal union, a small adapter type)
+  instead of porting how the original treats every random string, and feed real data with
+  `--inputs` and `fuzz --generator <command>` (your program prints `--inputs` lines from
+  `RUST_ANYTHING_SEED`).
+- `record` prints each function's cases, throws and top errors, and warns when one threw on more than
+  a third of its cases: give it real inputs before porting. `rust-anything cases <crate> --stats`
+  shows argument kinds, array items and codec markers (no scripts over `cases.jsonl`), and
+  `record --again <crate>` repeats the last `record` with its flags (saved in `recorded-from.json`).
 - A class (TS/JS, Python) is explored: `record` calls every method in every state the class
   reaches (up to `--explore-states`, default 100) and records each transition followed by the calls
   that tell the state it reaches from every other state, so a port that answers right but keeps the
@@ -155,7 +175,13 @@ unit and the next agent keep it.
   language (the language file says how names resolve and what `diff` compares). A unit recorded
   with `record --messages` is held to the original's message as well as its type. Inside
   `port.rs`, a small error enum is clearer; turn it into that string only in the exported
-  function.
+  function. Never replace an error on its way out (a retry helper, a catch-all variant) unless
+  the original does.
+- **No silent defaults.** For each type, port its conversions (to integer, float, string),
+  truthiness, equality and ordering, and iteration from the original's definition, or make the
+  call fail with the original's error. No trait default body, `#[derive(PartialEq)]` or
+  `unwrap_or_default()` that returns a plausible value where the original does something else: a
+  conversion that quietly returns 0 passes every case until one happens to reach it.
 - Ordered maps and object keys: `indexmap` where order reaches output.
 - Regex lookaround or backreferences: `fancy-regex`, not `regex`. Either way, `\w`, `\b`, `\d`
   and case-insensitive matching treat non-ASCII text differently from the source language's
@@ -197,8 +223,10 @@ Close the batch when done in Go and Java (finalizers are only a fallback).
   pre-sized `String`, avoid intermediate copies. Keep `diff` passing.
 - Items and other arguments: numbers, booleans and strings (Ruby: any value); results: numbers,
   booleans or strings. Not for C, PHP, C#, PowerShell or Swift: `bridge --batch` refuses them.
-- Batch crates allocate with mimalloc, which is built from C. Pass `--allocator rusty_alloc` to
-  `bridge` if the target has no C compiler.
+- Crates allocate with mimalloc, batches or not (TS/JS, Python, Ruby, Go, Java, Kotlin), which is
+  built from C. Pass `--allocator rusty_alloc` to `bridge` if the target has no C compiler.
+- To drop a batch the port can no longer serve and keep the rest: `rust-anything refresh <crate>
+  --no-batch fn` (or `fn:param`).
 
 ## 3. Prove it
 
@@ -208,9 +236,30 @@ rust-anything diff <crate>                     # must be N/N
 rust-anything bench <crate>                    # original vs Rust, bridge included, with a verdict
 ```
 
+`bench` prints the port alone and the crossing next to the original, and the machine's load and
+Node version: rerun on a busy machine or the wrong Node. `bench --explain --counts` says which
+dominates per function (allocations per call, and the original's regex, Date, JSON and Intl calls);
+`--instructions` counts instructions with callgrind on Linux. `bench --baseline` times a TS/JS
+original before there is a port.
+
 `diff` groups the mismatches into distinct differences (fix the largest group first) and names
-where each first differs (`at`: the channel, the JSON path, the character). To hand a failing diff
-to someone else, `diff --redact` shows only shapes and hashes, no arguments or outputs.
+where each first differs (`at`: the channel, the JSON path, the character). `diff --group <id>
+--show 5` prints the mismatches of one difference, and `.rust-anything/last-diff.json` keeps a few
+of each. Port leaves first and check each as you go: `diff --fn <name>` compares only that
+function's cases and says how many it left out. A group named `engine limit` is a case where the
+original ran out of stack or memory; one named `marker not revived` points at the generated glue,
+not the port. To hand a failing diff to someone else, `diff --redact` shows only shapes and
+hashes, no arguments or outputs. A group can also name a likely cause (float rounding, int vs
+float, null vs undefined, whitespace, letter case, unicode, error class), and a mismatch whose case
+came from a test, an inputs file or a fuzz find says so on its `from` line: read that test or input
+before guessing. `diff --all` lists every mismatch, not only the first 20.
+
+To land a port a function at a time, the cases it does not match yet can be listed in
+`<crate>/known-failures.txt` (`diff --write-known-failures`). A listed case that fails counts as a
+known failure; one that starts passing fails `gate` until its line is deleted
+(`diff --prune-known-failures`), so the list only shrinks. Listing cases is the user's call: new
+entries fail `gate` until they pass `--accept-known-failures N`. `gate --history` shows passing,
+known-failing and failing cases over the last runs.
 
 A mismatch is a behavior difference: fix the port, never the recording. An intended difference
 (the bug fix that follows a passing `gate`, or a value Rust cannot hold, such as a lone surrogate)
@@ -235,9 +284,35 @@ larger value (absolute below 1), and `diff` and `gate` use it. Integers, strings
 value written differently (`3` and `3.0`) still must match exactly. Never widen a tolerance to make
 a mismatch go away: a difference beyond it is a bug in the port.
 
-Follow `bench`'s verdict: ship, keep the slower functions in the source language, or port a
-bigger unit (batch or include the callers). Do not ship a port that makes callers slower without
-saying so.
+Follow `bench`'s verdict: ship, keep the slower functions in the source language, speed up a
+port that is slower on its own, or port a bigger unit (batch or include the callers) where the
+crossing is the cost. Do not ship a port that makes callers slower without
+saying so. When the crate has budgets in `gate-settings.json`, run `bench` before `gate`: gate
+checks them against the last `bench` of the same port version and never runs it itself.
+
+Where the original calls a standard-library routine (`path.extname`, `File.basename`,
+`strings.TrimSpace`, `urllib.parse.quote`, `int(s, 16)`), use the Rust equivalent that behaves the
+same, not a hand-written split or loop. `gate` names each hand-written copy it finds with the
+inputs where such copies usually differ (`..png`, `.bashrc`): add those with `record --inputs`.
+
+## 3b. Find new cases: a separate lane
+
+Fixing and finding are two lanes. While fixing, work only on the mismatches `diff` lists; do not
+stop to hunt for new inputs. Finding is its own step, after `diff` passes or by another agent:
+
+```sh
+rust-anything fuzz <crate> --time 600 --keep   # inputs where the port differs go into cases.jsonl
+```
+
+Also `record --from-tests -- <test command>` (TS/JS, Python, and Ruby with
+`-- bundle exec rspec` or any runner), real inputs with `record --inputs`, and the mismatches
+`shadow` reports. In a running app (TS/JS, Python), limit the shadow with `--sample`, `--until` and
+`--side-effects`, and set `RUST_ANYTHING_SHADOW_JOURNAL=<file>`: `fuzz <crate> --journal <file>
+--keep` turns each journaled call the original answers the same twice and the port gets wrong into
+a case. Every new mismatch goes back to the fixing lane. Keep an input you add by hand only when
+the original answers it the same way twice and the port differs. Each case keeps where it came from
+(`cases` counts them by source). When a lane has added many, `cases --minimize` lists the ones that
+add nothing new; drop them with `--write` only with the user's yes.
 
 ## 4. Ship it safely
 
@@ -278,13 +353,28 @@ runs on an edited `cases.jsonl`: compute every result, and never weaken a test o
 
 **Never loosen a verdict to turn it green.** These flags make a pass weaker, and only the user
 decides to use them, after reading what they cover: `--accept-known-diffs`,
+`--accept-known-failures`, `--accept-missing-baseline`,
 `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
 (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
 `enable --force`. Do not
-write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
+write a `[[size]]` decision, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in
+`gate-settings.json`, delete `recorded-from.json`, `.rust-anything/tests.json` or a recorded case, or lower
 `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
 it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
 dropped inputs is a weaker pass: say so.
+
+**Review before done.** Before calling a set of cases done, get a review from a different
+model, or at least a fresh agent that has not seen your reasoning. Give it the original unit,
+`port.rs`, `rules` and the `gate` output, and ask what the port does differently from the
+original that no case checks: silent defaults, replaced errors, hand-written versions of routines
+the original took from its standard library, inputs no case covers. Turn each finding into a case
+(`record --inputs`) or a fix, never into a comment.
+
+**Several agents on one port.** Each agent claims its work before editing: the unit, the cases it
+means to close and the paths it will change, with the time (in `rust/MAP.md` for a whole app, see
+[whole-app.md](whole-app.md)). Read the other claims first and pick work whose paths do not
+overlap. A claim informs, it never locks: renew it at each checkpoint, and treat one not renewed
+for two hours as lapsed.
 
 Then report to the user, and **wait for their go-ahead before the next unit**:
 
@@ -292,3 +382,12 @@ Then report to the user, and **wait for their go-ahead before the next unit**:
 - gate output, diff counts and bench numbers,
 - behavior differences or risks left (e.g. error messages differ, a napi `String` refuses lone
   surrogates), and what is left in the plan.
+
+## When a port needs a change in rust-anything
+
+A port can expose a bug in rust-anything itself (generated glue, a check that counts the wrong
+thing). Fix it in rust-anything with a test that fails without the fix, keep that change apart
+from the port, and tell the user. Before relying on it, have it reviewed independently: a separate
+agent or person who reads the rust-anything diff without your reasoning. On the maskito port such a
+review found seven real bugs in the porting agent's fixes. A debug build of rust-anything is
+enough to run `record`, `diff` and `gate` again (`rust-anything explain dev`).

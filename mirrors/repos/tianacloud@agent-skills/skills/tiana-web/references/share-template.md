@@ -92,3 +92,25 @@
 - **关闭分享或下架市场**：使用 `tiana web set-template-distribution TEMPLATE_ID --request-id REQUEST_ID --expected-revision REVISION --share-enabled=false --json`（或 `--market-enabled=false`）。已有应用继续独立运行。
 - **永久删除模板**：使用 `tiana web delete-template TEMPLATE_ID --request-id REQUEST_ID --expected-revision REVISION --json`，删除后 `template_id` 不可复用，旧链接不得改指新作品。
 - **做同款**：用户提供 `/templates/{template_id}` 链接时执行 `tiana web init-share-template LINK --dir PROJECT_DIR --json`；直接按市场模板 ID 做同款时执行 `tiana web init-template TEMPLATE_ID --dir PROJECT_DIR --json`（或 `init-unified-template TEMPLATE_ID --channel share|market --dir PROJECT_DIR --json`）。读取回执中的 `prompt` 和工程 `metadata.json`，再按[模板初始化](template-init.md)及普通 Web 开发流程创建新应用。没有源码（`has_source=false` / `TEMPLATE_SOURCE_UNAVAILABLE`）的模板只支持安装，不能做同款。
+
+## 将公网托管应用发布为模板
+
+将已开启公网托管的应用发布为模板时，按以上流程准备副本并补充以下配置，使他人一键安装后直接拥有独立的公网站点：
+
+1. **`metadata.json` 声明 `cloudflare`**：
+   ```json
+   "cloudflare": {
+     "hosting_target": "cloudflare",
+     "tiana_login_enabled": true,
+     "proxy_routes": [
+       { "prefix": "/api", "function_key": "api" }
+     ]
+   }
+   ```
+   - 纯静态或直连 SQLite 的公网托管模板省略 `proxy_routes`；仅当包含 Go 后端服务（结合[后端服务模板](function-templates.md)声明 `functions`）时配置 `proxy_routes`，`function_key` 对应 `functions[].key`。
+2. **构建产物同时包含 `index.html` 与 `--entry` `.js`**：
+   - `site.tweb` 校验仍要求存在 `--entry` 指定的相对 `.js`/`.mjs`（如 `assets/app.js`），同时公网托管要求构建根目录包含 `index.html`；在 Vite 中配置 `build.rollupOptions.output.entryFileNames = 'assets/app.js'`（以及按需固定 `app.css`）即可让 `dist/` 同时满足两者。
+3. **直连 SQLite 应用的归属键**：
+   - 前端通过同源 `/_tiana/db/v3/pipeline` 访问安装者新建的 SQLite（服务端自动挂载 `TIANA_DB_ENDPOINT` / `TIANA_DB_TOKEN`），不要硬编码作者的 `web_id`；若表结构需要按 `app_id` 作用域过滤，使用 `site_variables`（`WEB_ID` 占位符）或从 `GET /__tiana_runtime.json` 读取 `web_id`（需兼容 `window.tiana?.appId`）。
+4. **安装侧前置说明**：
+   - 安装 `hosting_target: "cloudflare"` 的模板前，安装者当前 Tiana 空间须已连接公网托管账号（否则返回 `CF_NOT_CONNECTED`）；微信小程序侧不支持安装并会自动隐藏此类模板。

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `datadog-labs/agent-skills` — 26 default patterns, 0 followed patterns, 99 file(s) materialized.
+Mirror of `datadog-labs/agent-skills` — 26 default patterns, 0 followed patterns, 104 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `datadog-labs/agent-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 99 |
+| Files         | 104 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,83 +81,88 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`dd-android-sdk/upgrade-v3/SKILL.md`](dd-android-sdk/upgrade-v3/SKILL.md) |
 | 21 | ✓ | [`dd-anthropic-usage-and-costs-onboarding/SKILL.md`](dd-anthropic-usage-and-costs-onboarding/SKILL.md) |
 | 22 | ✓ | [`dd-apm/enable-dsm/SKILL.md`](dd-apm/enable-dsm/SKILL.md) |
-| 23 | ✓ | [`dd-apm/k8s-ssi/agent-install/SKILL.md`](dd-apm/k8s-ssi/agent-install/SKILL.md) |
-| 24 | ✓ | [`dd-apm/k8s-ssi/enable-ssi/SKILL.md`](dd-apm/k8s-ssi/enable-ssi/SKILL.md) |
-| 25 | ✓ | [`dd-apm/k8s-ssi/onboarding-summary/SKILL.md`](dd-apm/k8s-ssi/onboarding-summary/SKILL.md) |
-| 26 | ✓ | [`dd-apm/k8s-ssi/troubleshoot-ssi/SKILL.md`](dd-apm/k8s-ssi/troubleshoot-ssi/SKILL.md) |
-| 27 | ✓ | [`dd-apm/k8s-ssi/verify-ssi/SKILL.md`](dd-apm/k8s-ssi/verify-ssi/SKILL.md) |
-| 28 | ✓ | [`dd-apm/linux-ssi/agent-install/SKILL.md`](dd-apm/linux-ssi/agent-install/SKILL.md) |
-| 29 | ✓ | [`dd-apm/linux-ssi/enable-ssi/SKILL.md`](dd-apm/linux-ssi/enable-ssi/SKILL.md) |
-| 30 | ✓ | [`dd-apm/linux-ssi/onboarding-summary/SKILL.md`](dd-apm/linux-ssi/onboarding-summary/SKILL.md) |
-| 31 | ✓ | [`dd-apm/linux-ssi/troubleshoot-ssi/SKILL.md`](dd-apm/linux-ssi/troubleshoot-ssi/SKILL.md) |
-| 32 | ✓ | [`dd-apm/linux-ssi/verify-ssi/SKILL.md`](dd-apm/linux-ssi/verify-ssi/SKILL.md) |
-| 33 | ✓ | [`dd-apm/service-remapping/SKILL.md`](dd-apm/service-remapping/SKILL.md) |
-| 34 | ✓ | [`dd-apm/SKILL.md`](dd-apm/SKILL.md) |
-| 35 | ✓ | [`dd-apps/datadog-app/SKILL.md`](dd-apps/datadog-app/SKILL.md) |
-| 36 | ✓ | [`dd-audit/ai-activity-audit/SKILL.md`](dd-audit/ai-activity-audit/SKILL.md) |
-| 37 | ✓ | [`dd-audit/compliance-report/SKILL.md`](dd-audit/compliance-report/SKILL.md) |
-| 38 | ✓ | [`dd-audit/cost-spike-investigation/SKILL.md`](dd-audit/cost-spike-investigation/SKILL.md) |
-| 39 | ✓ | [`dd-audit/key-compromise/SKILL.md`](dd-audit/key-compromise/SKILL.md) |
-| 40 | ✓ | [`dd-audit/security-investigation/SKILL.md`](dd-audit/security-investigation/SKILL.md) |
-| 41 | ✓ | [`dd-audit/SKILL.md`](dd-audit/SKILL.md) |
-| 42 | ✓ | [`dd-aws-ccm/SKILL.md`](dd-aws-ccm/SKILL.md) |
-| 43 | ✓ | [`dd-aws-integration/SKILL.md`](dd-aws-integration/SKILL.md) |
-| 44 | ✓ | [`dd-aws-log-forwarding/SKILL.md`](dd-aws-log-forwarding/SKILL.md) |
-| 45 | ✓ | [`dd-aws-storage-management/SKILL.md`](dd-aws-storage-management/SKILL.md) |
-| 46 | ✓ | [`dd-azure-ccm/SKILL.md`](dd-azure-ccm/SKILL.md) |
-| 47 | ✓ | [`dd-azure-integration/SKILL.md`](dd-azure-integration/SKILL.md) |
-| 48 | ✓ | [`dd-azure-log-forwarding/SKILL.md`](dd-azure-log-forwarding/SKILL.md) |
-| 49 | ✓ | [`dd-browser-sdk/setup-sourcemaps/SKILL.md`](dd-browser-sdk/setup-sourcemaps/SKILL.md) |
-| 50 | ✓ | [`dd-browser-sdk/SKILL.md`](dd-browser-sdk/SKILL.md) |
-| 51 | ✓ | [`dd-browser-sdk/upgrade-v5/SKILL.md`](dd-browser-sdk/upgrade-v5/SKILL.md) |
-| 52 | ✓ | [`dd-browser-sdk/upgrade-v6/SKILL.md`](dd-browser-sdk/upgrade-v6/SKILL.md) |
-| 53 | ✓ | [`dd-browser-sdk/upgrade-v7/SKILL.md`](dd-browser-sdk/upgrade-v7/SKILL.md) |
-| 54 | ✓ | [`dd-coding-agent-mcp/SKILL.md`](dd-coding-agent-mcp/SKILL.md) |
-| 55 | ✓ | [`dd-confluent-cloud-integration/SKILL.md`](dd-confluent-cloud-integration/SKILL.md) |
-| 56 | ✓ | [`dd-coreweave-agent-fleet-installation-on-clusters/SKILL.md`](dd-coreweave-agent-fleet-installation-on-clusters/SKILL.md) |
-| 57 | ✓ | [`dd-coreweave-integration/SKILL.md`](dd-coreweave-integration/SKILL.md) |
-| 58 | ✓ | [`dd-dbm-rds-postgres/SKILL.md`](dd-dbm-rds-postgres/SKILL.md) |
-| 59 | ✓ | [`dd-docs/SKILL.md`](dd-docs/SKILL.md) |
-| 60 | ✓ | [`dd-gcp-ccm/SKILL.md`](dd-gcp-ccm/SKILL.md) |
-| 61 | ✓ | [`dd-gcp-integration/SKILL.md`](dd-gcp-integration/SKILL.md) |
-| 62 | ✓ | [`dd-gcp-log-forwarding/SKILL.md`](dd-gcp-log-forwarding/SKILL.md) |
-| 63 | ✓ | [`dd-git-tagging/SKILL.md`](dd-git-tagging/SKILL.md) |
-| 64 | ✓ | [`dd-github-copilot-onboarding/SKILL.md`](dd-github-copilot-onboarding/SKILL.md) |
-| 65 | ✓ | [`dd-github-costs-onboarding/SKILL.md`](dd-github-costs-onboarding/SKILL.md) |
-| 66 | ✓ | [`dd-github-onboarding/SKILL.md`](dd-github-onboarding/SKILL.md) |
-| 67 | ✓ | [`dd-instrument-aap/SKILL.md`](dd-instrument-aap/SKILL.md) |
-| 68 | ✓ | [`dd-instrument-azure-serverless/SKILL.md`](dd-instrument-azure-serverless/SKILL.md) |
-| 69 | ✓ | [`dd-instrument-cloud-run/SKILL.md`](dd-instrument-cloud-run/SKILL.md) |
-| 70 | ✓ | [`dd-instrument-code-coverage/SKILL.md`](dd-instrument-code-coverage/SKILL.md) |
-| 71 | ✓ | [`dd-instrument-error-tracking/SKILL.md`](dd-instrument-error-tracking/SKILL.md) |
-| 72 | ✓ | [`dd-instrument-lambda/SKILL.md`](dd-instrument-lambda/SKILL.md) |
-| 73 | ✓ | [`dd-instrument-llmo/SKILL.md`](dd-instrument-llmo/SKILL.md) |
-| 74 | ✓ | [`dd-instrument-product-analytics/SKILL.md`](dd-instrument-product-analytics/SKILL.md) |
-| 75 | ✓ | [`dd-instrument-rum/SKILL.md`](dd-instrument-rum/SKILL.md) |
-| 76 | ✓ | [`dd-instrument-shipdog/SKILL.md`](dd-instrument-shipdog/SKILL.md) |
-| 77 | ✓ | [`dd-instrument-sourcemaps/SKILL.md`](dd-instrument-sourcemaps/SKILL.md) |
-| 78 | ✓ | [`dd-instrument-test-optimization/SKILL.md`](dd-instrument-test-optimization/SKILL.md) |
-| 79 | ✓ | [`dd-integration-manage-check/SKILL.md`](dd-integration-manage-check/SKILL.md) |
-| 80 | ✓ | [`dd-ios-sdk/SKILL.md`](dd-ios-sdk/SKILL.md) |
-| 81 | ✓ | [`dd-ios-sdk/upgrade-v3/SKILL.md`](dd-ios-sdk/upgrade-v3/SKILL.md) |
-| 82 | ✓ | [`dd-logs/SKILL.md`](dd-logs/SKILL.md) |
-| 83 | ✓ | [`dd-monitors/SKILL.md`](dd-monitors/SKILL.md) |
-| 84 | ✓ | [`dd-nebius-agent-fleet-installation-on-clusters/SKILL.md`](dd-nebius-agent-fleet-installation-on-clusters/SKILL.md) |
-| 85 | ✓ | [`dd-nebius-ccm/SKILL.md`](dd-nebius-ccm/SKILL.md) |
-| 86 | ✓ | [`dd-nebius-integration/SKILL.md`](dd-nebius-integration/SKILL.md) |
-| 87 | ✓ | [`dd-oci-ccm/SKILL.md`](dd-oci-ccm/SKILL.md) |
-| 88 | ✓ | [`dd-oci-integration/SKILL.md`](dd-oci-integration/SKILL.md) |
-| 89 | ✓ | [`dd-openai-onboarding/SKILL.md`](dd-openai-onboarding/SKILL.md) |
-| 90 | ✓ | [`dd-optimization-recommendations/SKILL.md`](dd-optimization-recommendations/SKILL.md) |
-| 91 | ✓ | [`dd-orchestrator/SKILL.md`](dd-orchestrator/SKILL.md) |
-| 92 | ✓ | [`dd-pagerduty-onboarding/SKILL.md`](dd-pagerduty-onboarding/SKILL.md) |
-| 93 | ✓ | [`dd-product-recommender/SKILL.md`](dd-product-recommender/SKILL.md) |
-| 94 | ✓ | [`dd-profiler-setup/SKILL.md`](dd-profiler-setup/SKILL.md) |
-| 95 | ✓ | [`dd-pup/SKILL.md`](dd-pup/SKILL.md) |
-| 96 | ✓ | [`dd-security/csm/ownership-agent/SKILL.md`](dd-security/csm/ownership-agent/SKILL.md) |
-| 97 | ✓ | [`dd-slack-integration/SKILL.md`](dd-slack-integration/SKILL.md) |
-| 98 | ✓ | [`dd-software-delivery/triage-flaky-test/SKILL.md`](dd-software-delivery/triage-flaky-test/SKILL.md) |
-| 99 | ✓ | [`dd-software-delivery/unblock-pr/SKILL.md`](dd-software-delivery/unblock-pr/SKILL.md) |
+| 23 | ✓ | [`dd-apm/k8s-otel/adapt-otel/SKILL.md`](dd-apm/k8s-otel/adapt-otel/SKILL.md) |
+| 24 | ✓ | [`dd-apm/k8s-otel/install-otel/SKILL.md`](dd-apm/k8s-otel/install-otel/SKILL.md) |
+| 25 | ✓ | [`dd-apm/k8s-otel/onboarding-summary-otel/SKILL.md`](dd-apm/k8s-otel/onboarding-summary-otel/SKILL.md) |
+| 26 | ✓ | [`dd-apm/k8s-otel/troubleshoot-otel/SKILL.md`](dd-apm/k8s-otel/troubleshoot-otel/SKILL.md) |
+| 27 | ✓ | [`dd-apm/k8s-otel/verify-otel/SKILL.md`](dd-apm/k8s-otel/verify-otel/SKILL.md) |
+| 28 | ✓ | [`dd-apm/k8s-ssi/agent-install/SKILL.md`](dd-apm/k8s-ssi/agent-install/SKILL.md) |
+| 29 | ✓ | [`dd-apm/k8s-ssi/enable-ssi/SKILL.md`](dd-apm/k8s-ssi/enable-ssi/SKILL.md) |
+| 30 | ✓ | [`dd-apm/k8s-ssi/onboarding-summary/SKILL.md`](dd-apm/k8s-ssi/onboarding-summary/SKILL.md) |
+| 31 | ✓ | [`dd-apm/k8s-ssi/troubleshoot-ssi/SKILL.md`](dd-apm/k8s-ssi/troubleshoot-ssi/SKILL.md) |
+| 32 | ✓ | [`dd-apm/k8s-ssi/verify-ssi/SKILL.md`](dd-apm/k8s-ssi/verify-ssi/SKILL.md) |
+| 33 | ✓ | [`dd-apm/linux-ssi/agent-install/SKILL.md`](dd-apm/linux-ssi/agent-install/SKILL.md) |
+| 34 | ✓ | [`dd-apm/linux-ssi/enable-ssi/SKILL.md`](dd-apm/linux-ssi/enable-ssi/SKILL.md) |
+| 35 | ✓ | [`dd-apm/linux-ssi/onboarding-summary/SKILL.md`](dd-apm/linux-ssi/onboarding-summary/SKILL.md) |
+| 36 | ✓ | [`dd-apm/linux-ssi/troubleshoot-ssi/SKILL.md`](dd-apm/linux-ssi/troubleshoot-ssi/SKILL.md) |
+| 37 | ✓ | [`dd-apm/linux-ssi/verify-ssi/SKILL.md`](dd-apm/linux-ssi/verify-ssi/SKILL.md) |
+| 38 | ✓ | [`dd-apm/service-remapping/SKILL.md`](dd-apm/service-remapping/SKILL.md) |
+| 39 | ✓ | [`dd-apm/SKILL.md`](dd-apm/SKILL.md) |
+| 40 | ✓ | [`dd-apps/datadog-app/SKILL.md`](dd-apps/datadog-app/SKILL.md) |
+| 41 | ✓ | [`dd-audit/ai-activity-audit/SKILL.md`](dd-audit/ai-activity-audit/SKILL.md) |
+| 42 | ✓ | [`dd-audit/compliance-report/SKILL.md`](dd-audit/compliance-report/SKILL.md) |
+| 43 | ✓ | [`dd-audit/cost-spike-investigation/SKILL.md`](dd-audit/cost-spike-investigation/SKILL.md) |
+| 44 | ✓ | [`dd-audit/key-compromise/SKILL.md`](dd-audit/key-compromise/SKILL.md) |
+| 45 | ✓ | [`dd-audit/security-investigation/SKILL.md`](dd-audit/security-investigation/SKILL.md) |
+| 46 | ✓ | [`dd-audit/SKILL.md`](dd-audit/SKILL.md) |
+| 47 | ✓ | [`dd-aws-ccm/SKILL.md`](dd-aws-ccm/SKILL.md) |
+| 48 | ✓ | [`dd-aws-integration/SKILL.md`](dd-aws-integration/SKILL.md) |
+| 49 | ✓ | [`dd-aws-log-forwarding/SKILL.md`](dd-aws-log-forwarding/SKILL.md) |
+| 50 | ✓ | [`dd-aws-storage-management/SKILL.md`](dd-aws-storage-management/SKILL.md) |
+| 51 | ✓ | [`dd-azure-ccm/SKILL.md`](dd-azure-ccm/SKILL.md) |
+| 52 | ✓ | [`dd-azure-integration/SKILL.md`](dd-azure-integration/SKILL.md) |
+| 53 | ✓ | [`dd-azure-log-forwarding/SKILL.md`](dd-azure-log-forwarding/SKILL.md) |
+| 54 | ✓ | [`dd-browser-sdk/setup-sourcemaps/SKILL.md`](dd-browser-sdk/setup-sourcemaps/SKILL.md) |
+| 55 | ✓ | [`dd-browser-sdk/SKILL.md`](dd-browser-sdk/SKILL.md) |
+| 56 | ✓ | [`dd-browser-sdk/upgrade-v5/SKILL.md`](dd-browser-sdk/upgrade-v5/SKILL.md) |
+| 57 | ✓ | [`dd-browser-sdk/upgrade-v6/SKILL.md`](dd-browser-sdk/upgrade-v6/SKILL.md) |
+| 58 | ✓ | [`dd-browser-sdk/upgrade-v7/SKILL.md`](dd-browser-sdk/upgrade-v7/SKILL.md) |
+| 59 | ✓ | [`dd-coding-agent-mcp/SKILL.md`](dd-coding-agent-mcp/SKILL.md) |
+| 60 | ✓ | [`dd-confluent-cloud-integration/SKILL.md`](dd-confluent-cloud-integration/SKILL.md) |
+| 61 | ✓ | [`dd-coreweave-agent-fleet-installation-on-clusters/SKILL.md`](dd-coreweave-agent-fleet-installation-on-clusters/SKILL.md) |
+| 62 | ✓ | [`dd-coreweave-integration/SKILL.md`](dd-coreweave-integration/SKILL.md) |
+| 63 | ✓ | [`dd-dbm-rds-postgres/SKILL.md`](dd-dbm-rds-postgres/SKILL.md) |
+| 64 | ✓ | [`dd-docs/SKILL.md`](dd-docs/SKILL.md) |
+| 65 | ✓ | [`dd-gcp-ccm/SKILL.md`](dd-gcp-ccm/SKILL.md) |
+| 66 | ✓ | [`dd-gcp-integration/SKILL.md`](dd-gcp-integration/SKILL.md) |
+| 67 | ✓ | [`dd-gcp-log-forwarding/SKILL.md`](dd-gcp-log-forwarding/SKILL.md) |
+| 68 | ✓ | [`dd-git-tagging/SKILL.md`](dd-git-tagging/SKILL.md) |
+| 69 | ✓ | [`dd-github-copilot-onboarding/SKILL.md`](dd-github-copilot-onboarding/SKILL.md) |
+| 70 | ✓ | [`dd-github-costs-onboarding/SKILL.md`](dd-github-costs-onboarding/SKILL.md) |
+| 71 | ✓ | [`dd-github-onboarding/SKILL.md`](dd-github-onboarding/SKILL.md) |
+| 72 | ✓ | [`dd-instrument-aap/SKILL.md`](dd-instrument-aap/SKILL.md) |
+| 73 | ✓ | [`dd-instrument-azure-serverless/SKILL.md`](dd-instrument-azure-serverless/SKILL.md) |
+| 74 | ✓ | [`dd-instrument-cloud-run/SKILL.md`](dd-instrument-cloud-run/SKILL.md) |
+| 75 | ✓ | [`dd-instrument-code-coverage/SKILL.md`](dd-instrument-code-coverage/SKILL.md) |
+| 76 | ✓ | [`dd-instrument-error-tracking/SKILL.md`](dd-instrument-error-tracking/SKILL.md) |
+| 77 | ✓ | [`dd-instrument-lambda/SKILL.md`](dd-instrument-lambda/SKILL.md) |
+| 78 | ✓ | [`dd-instrument-llmo/SKILL.md`](dd-instrument-llmo/SKILL.md) |
+| 79 | ✓ | [`dd-instrument-product-analytics/SKILL.md`](dd-instrument-product-analytics/SKILL.md) |
+| 80 | ✓ | [`dd-instrument-rum/SKILL.md`](dd-instrument-rum/SKILL.md) |
+| 81 | ✓ | [`dd-instrument-shipdog/SKILL.md`](dd-instrument-shipdog/SKILL.md) |
+| 82 | ✓ | [`dd-instrument-sourcemaps/SKILL.md`](dd-instrument-sourcemaps/SKILL.md) |
+| 83 | ✓ | [`dd-instrument-test-optimization/SKILL.md`](dd-instrument-test-optimization/SKILL.md) |
+| 84 | ✓ | [`dd-integration-manage-check/SKILL.md`](dd-integration-manage-check/SKILL.md) |
+| 85 | ✓ | [`dd-ios-sdk/SKILL.md`](dd-ios-sdk/SKILL.md) |
+| 86 | ✓ | [`dd-ios-sdk/upgrade-v3/SKILL.md`](dd-ios-sdk/upgrade-v3/SKILL.md) |
+| 87 | ✓ | [`dd-logs/SKILL.md`](dd-logs/SKILL.md) |
+| 88 | ✓ | [`dd-monitors/SKILL.md`](dd-monitors/SKILL.md) |
+| 89 | ✓ | [`dd-nebius-agent-fleet-installation-on-clusters/SKILL.md`](dd-nebius-agent-fleet-installation-on-clusters/SKILL.md) |
+| 90 | ✓ | [`dd-nebius-ccm/SKILL.md`](dd-nebius-ccm/SKILL.md) |
+| 91 | ✓ | [`dd-nebius-integration/SKILL.md`](dd-nebius-integration/SKILL.md) |
+| 92 | ✓ | [`dd-oci-ccm/SKILL.md`](dd-oci-ccm/SKILL.md) |
+| 93 | ✓ | [`dd-oci-integration/SKILL.md`](dd-oci-integration/SKILL.md) |
+| 94 | ✓ | [`dd-openai-onboarding/SKILL.md`](dd-openai-onboarding/SKILL.md) |
+| 95 | ✓ | [`dd-optimization-recommendations/SKILL.md`](dd-optimization-recommendations/SKILL.md) |
+| 96 | ✓ | [`dd-orchestrator/SKILL.md`](dd-orchestrator/SKILL.md) |
+| 97 | ✓ | [`dd-pagerduty-onboarding/SKILL.md`](dd-pagerduty-onboarding/SKILL.md) |
+| 98 | ✓ | [`dd-product-recommender/SKILL.md`](dd-product-recommender/SKILL.md) |
+| 99 | ✓ | [`dd-profiler-setup/SKILL.md`](dd-profiler-setup/SKILL.md) |
+| 100 | ✓ | [`dd-pup/SKILL.md`](dd-pup/SKILL.md) |
+| 101 | ✓ | [`dd-security/csm/ownership-agent/SKILL.md`](dd-security/csm/ownership-agent/SKILL.md) |
+| 102 | ✓ | [`dd-slack-integration/SKILL.md`](dd-slack-integration/SKILL.md) |
+| 103 | ✓ | [`dd-software-delivery/triage-flaky-test/SKILL.md`](dd-software-delivery/triage-flaky-test/SKILL.md) |
+| 104 | ✓ | [`dd-software-delivery/unblock-pr/SKILL.md`](dd-software-delivery/unblock-pr/SKILL.md) |
 
 ---
 

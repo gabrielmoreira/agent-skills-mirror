@@ -80,7 +80,8 @@ If you already have Open Artifacts, let it do this instead, from the plugin it c
 works offline). With Open Artifacts Desktop (**Agent plugins** in the sidebar) or the command line
 (`npm install -g @openartifactsai/cli`), it finds your agent apps, shows the plugin version in each, and installs,
 updates or removes the plugin for Claude Code, Codex, GitHub Copilot CLI, Grok Build, Cursor, Antigravity, Hermes,
-Devin, Pi, OMP and DeepSeek Harness (its app on macOS, or npm's `dsh` on PATH), and on macOS Orca and WorkBuddy:
+Devin, Pi, OMP, MiniMax Code and DeepSeek Harness (its app on macOS, or npm's `dsh` on PATH), and on macOS Orca and
+WorkBuddy:
 
 ```bash
 open-artifacts agents list
@@ -92,7 +93,8 @@ Orca asks once what the plugin may do: Desktop asks you, and the command line sa
 prints the steps, and `open-artifacts agents prepare zcode` prepares the folder they use. For Doubao Work,
 `open-artifacts agents install doubao` uploads the plugin with Doubao's developer command line, signing in on Doubao's
 page the first time; `open-artifacts agents guide doubao` also gives a prompt to paste into a Doubao task, and the
-steps to upload the ZIP by hand. The table below is the other way, from each plugin's
+steps to upload the ZIP by hand. For Kimi Work (macOS), `open-artifacts agents install kimi` registers the plugin in
+Kimi Work's Personal plugins with the command line inside the app, and you install it there with one click. The table below is the other way, from each plugin's
 own repository with the app's own commands. Keep to one way per computer;
 [Install and upgrade](plugins/README.md#install-and-upgrade) has the details, including what happens when you switch.
 
@@ -109,6 +111,8 @@ own repository with the app's own commands. Keep to one way per computer;
 | [Devin](plugins/devin/README.md) (CLI, Devin Desktop) | Run `devin plugins install openartifactsai/open-artifacts-devin`, then start a new session. |
 | [WorkBuddy](plugins/workbuddy/README.md) (WorkBuddy AI desktop app) | In WorkBuddy, add `openartifactsai/open-artifacts-workbuddy` as a plugin marketplace (or the extracted `open-artifacts-plugins` folder), install **Open Artifacts** from it, then start a new task. |
 | [Doubao Work](plugins/doubao/README.md) (豆包工作, macOS) | Run `npx -y @openartifactsai/cli@latest agents install doubao` (or **Install** in Open Artifacts Desktop's **Agent plugins**; add `--registry=https://registry.npmjs.org` after `-y` when your npm mirror lags). The first time, open the sign-in link it prints, check the code and approve, then run it again. Then start a new 「本地电脑」 (Local computer) task and ask for it by name (「用 Open Artifacts 做……」) or pick it under 「技能」 (Skills); a plain request goes to Doubao's own skills. By hand: upload `open-artifacts-doubao.zip` from a release's **Assets** in 「插件 · 技能」 (Plugins · Skills), the 「插件」 tab, 「+ 添加」 (Add), 「上传插件」 (Upload plugin). The first use downloads the runtime (about 26 MB). |
+| [Kimi Work](plugins/kimi/README.md) (Moonshot AI's desktop app, macOS) | Run `npx -y @openartifactsai/cli@latest agents install kimi` (or **Install** in Open Artifacts Desktop's **Agent plugins**), then in Kimi Work open **Plugins**, the **Personal** tab, and install **Open Artifacts** (+). It has no repository of its own: by hand, extract `open-artifacts-plugins.zip` to a permanent location and register its `kimi/` folder with the command in the guide. |
+| [MiniMax Code](plugins/minimax/README.md) (MiniMax's desktop agent app) | Run `npx -y @openartifactsai/cli@latest agents install minimax` (or **Install** in Open Artifacts Desktop's **Agent plugins**), then start a new session in MiniMax Code. It has no repository of its own: by hand, copy the `minimax/` folder of `open-artifacts-plugins.zip` to `~/.minimax/plugins/open-artifacts`. The first use downloads the runtime when the computer has none. |
 | [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
 | [ChatGPT on the web](plugins/chatgpt/README.md) | Run the prebuilt connector from the extracted `chatgpt/` folder and connect it over HTTPS. |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | In Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifacts` for the web profile (without dsh installed, `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`; pnpm is needed). |
@@ -122,7 +126,9 @@ repositories. If you installed with `open-artifacts agents install`, run `open-a
 updating Open Artifacts instead. If you installed from the ZIP or a source checkout, the guide's Upgrade section says
 how to switch to the repository, or how to replace the extracted folder with the new ZIP's. For Doubao Work, run
 `open-artifacts agents update doubao` (or the install command again), or upload the new release's
-`open-artifacts-doubao.zip`.
+`open-artifacts-doubao.zip`. For Kimi Work, run `open-artifacts agents update kimi` after updating Open Artifacts,
+then click **Update** on **Open Artifacts** in Kimi Work's **Plugins**, the **Personal** tab. For MiniMax Code, run
+`open-artifacts agents update minimax` after updating Open Artifacts, then start a new session.
 
 Coming from Open Artifact (0.22 and earlier), whose plugins were named `open-artifact`: the old plugin keeps
 working, and its runtime keeps updating, until you switch. To switch, run `open-artifacts agents migrate <app>`, or

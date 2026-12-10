@@ -23,7 +23,13 @@ To list, prune, or clean up old worktrees, get disk space back from them, or rem
 
    Done when one case is chosen.
 
-2. **Create.** When reusing, only record the base. Otherwise, name the branch as a calling skill names it, else the way the repo names its branches, and start it from `<start>` with `--no-track`, so a later push can't land on the branch it started from: `git worktree add --no-track -b <branch> <path> <start>`, or `git switch --no-track -c <branch> <start>` in place. Put a worktree in the folder the repo or harness already uses for worktrees (where `git worktree list` shows them, or what the repo's docs say), otherwise in a sibling folder outside the repository; a folder inside the repository only when it's ignored. Record the **base**: the SHA of `<start>` the branch starts from. Done when the branch exists, `git status` is clean, and `git log <start>..HEAD` is empty.
+2. **Create.** When reusing, only record the base. Otherwise, name the branch as a calling skill names it, else the way the repo names its branches, and start it from `<start>` with no upstream, so a later push can't land on the branch it started from:
+
+   - **New worktree for this session**, when the harness has its own tool that makes a worktree and moves the session into it (such as `EnterWorktree`): use that tool, so the harness knows the worktree and can show and clean it up. Choosing a new worktree here is the explicit request for one that such a tool asks for. The tool's folder stands, inside the repository too. When that folder (`.claude/worktrees/` for `EnterWorktree`) isn't ignored, add it to `.git/info/exclude` before calling the tool, since the session may lose write access to the user's checkout once it moves; when that write is refused, call the tool anyway and name the untracked folder in the reply. The tool may also pick the branch name and start point, so inside the worktree it just made, rename the branch with `git branch -m <branch>` when its name differs, move it with `git reset --hard <start>` (it holds nothing yet), and when `git rev-parse --abbrev-ref @{upstream}` names an upstream, drop it with `git branch --unset-upstream`.
+   - **Any other new worktree**: `git worktree add --no-track -b <branch> <path> <start>`. Put it in the folder the repo or harness already uses for worktrees (where `git worktree list` shows them, or what the repo's docs say), otherwise in a sibling folder outside the repository; a folder inside the repository only when it's ignored.
+   - **New branch in place**: `git switch --no-track -c <branch> <start>`.
+
+   Record the **base**: the SHA of `<start>` the branch starts from. Done when the workspace's `git status` is clean, `HEAD` is at `<start>`, and a branch this step created has no upstream.
 
 3. **Set up.** Follow the repo's own setup: its README, contributing guide, agent instructions file, task runner, devcontainer, and the setup steps in CI. Install dependencies with the tool the lockfile names, in its locked mode (`npm ci`, `uv sync --locked`, `cargo fetch --locked`).
 
@@ -36,7 +42,7 @@ To list, prune, or clean up old worktrees, get disk space back from them, or rem
 
 ## Parallel agents
 
-Whoever starts parallel agents gives each one its own worktree through steps 2–4 (its own branch, ports, and data), and passes each agent the absolute path of its worktree. When the agents build on work not yet on the default branch, such as an integration branch, the caller names that branch as the base, and each worktree starts from its local tip in place of `origin/<default>`. Each agent works only inside its own path, one agent per worktree.
+Whoever starts parallel agents gives each one its own worktree through steps 2–4 (its own branch, ports, and data), made with `git worktree add` since a harness tool would move the caller's own session, and passes each agent the absolute path of its worktree. When the agents build on work not yet on the default branch, such as an integration branch, the caller names that branch as the base, and each worktree starts from its local tip in place of `origin/<default>`. Each agent works only inside its own path, one agent per worktree.
 
 ## Setting work aside
 

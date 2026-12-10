@@ -17,6 +17,7 @@ const harness = await createHarness({
   agentName: 'Assistant',
   commands: ['artifact'],
   runtime: { dir: '/path/to/@openartifactsai/cli', version: '0.16.1' }, // starts the daemon when none runs
+  // (update: 'bundled' when your package manager replaces that folder: the daemon then runs from a copy of it)
   // Give a message to a session: 'delivered' | 'resumed' | 'drafted' | 'queued' | 'held' (the daemon keeps it, you start
   // the turn) | 'failed' (the daemon keeps it),
   // or { status, session }. Only the owner's words (source.from.kind === 'owner') should become a user turn.
@@ -194,12 +195,14 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
 ## Entry points
 
 - `.`: `createHarness`, `HarnessClient`, `NO_REPLY`, `SAMPLE_REFUSAL_CODES`, `MCP_REFUSAL_CODES`, `ensureDaemon`, `readDaemon`, `daemonHealth`, `restartDaemon`, `stopDaemon`, `api`, `isOlderVersion`, `openArtifactsHome`,
-  the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …), `remoteGate`, `contextBlock`,
+  the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …) and copies (`keepRuntimeCopy`), `remoteGate`, `contextBlock`,
   `installSkill`, `renderSkill`, `commands`.
 - `./testing`: `startFakeDaemon` (with `sample()` and `sampleDeltas` for `sample.create`, `mcpCall()` for `mcp.callTool`, `startSession()` for `session.start`, and `sessionModels()` for `session.models`).
 - `./embed`: browser code with no Node imports, for the app's renderer: `embedArtifact` (a Shell page in an iframe or a
-  top-level view; `switcher` hides the Shell's artifact switcher, `onSaved` and `saved` give the page's save state,
-  `onModelUse` and `onModelNotice` what the hidden Shell bar's AI mark and notice would show) and
+  top-level view; `switcher` hides the Shell's artifact switcher, `home` puts a home button that calls `onClose` in
+  place of its close button, `onOpenBrowser` gets the title menu's "Open in browser" in place of "Open in new tab",
+  `onSaved` and `saved` give the page's save state, `onModelUse` and `onModelNotice` what the hidden Shell bar's AI
+  mark and notice would show) and
   `embedLibrary` (the home page). Reference: [docs/spec/embed.md](../../docs/spec/embed.md).
 - `./legacy` (also exported from `.`): the names from before 0.23, when Open Artifacts was "Open Artifact", that
   installs still use. `adoptLegacyEnv(env)` copies each `OPEN_ARTIFACT_*` variable to its `OPEN_ARTIFACTS_*` name when

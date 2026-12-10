@@ -1500,7 +1500,8 @@ change its wire behaviour on Android alone.
   credential and reads "This code doesn't match the server it points to."
 - **Happy Cloud, the one exception** (accounts split, contract v1;
   `connection/HappyCloud.kt`, `connection/CloudAccount.kt`,
-  `ui/connection/CloudConnect.kt`, `CloudScreens.kt`): the accounts service
+  `cloudflow/CloudFlow.kt`, `ui/connection/CloudConnect.kt`,
+  `CloudScreens.kt`): the accounts service
   is its own origin, `BuildConfig.HAPPY_CLOUD_ACCOUNTS`
   (`https://auth.happy.engineering`; `HAPPY_CLOUD_ACCOUNTS` or
   `-Phappy.cloudAccounts` points a build elsewhere), and only signs the
@@ -1626,18 +1627,32 @@ change its wire behaviour on Android alone.
   `GET /v1/me` and the way, Apple, Google, GitHub or email): the welcome
   marks that way's pill "Last used" and the email step starts with the
   email; the next sign-in replaces both (no Forget: Steve).
-  **The waitlist is per server** (Kirill): signed in, Happy Cloud shows
-  Your servers at once. `GET /v1/me` names the email beside it and says
-  whether a server the account creates now starts waitlisted
-  (`server_waitlist`, `CloudAccount.serverWaitlist`, read at sign-in and
-  each time the list opens; missing, false, unread or a read that failed
-  is not). Every Create picks its screen from that before it shows
-  (`CloudCreateRoute(waitlist)`), the same for an account with no server
-  (`createFirstServer`) and the list's +: both wait for the list's own
-  read, at most 3 s (`waitlistWithin`; slower is plain Create), and the
-  list never waits for it:
-  false is plain Create your server, which goes straight in, and never
-  waitlist words; true, in its place (`CloudReserve`), the waitlist page (`CloudWaitlistScreen`, a
+  **From signed in to a server opened is one state machine, the model
+  every client shares** (`packages/happy-cloud-flow`: its README, Lean
+  model and `vectors/cloud_flow.json`). `cloudflow/CloudFlow.kt` ports its
+  `step(flow, event) -> (flow, effects)` line for line, nothing of Android
+  in it; `CloudFlowVectorsTest` replays every vector (read from the
+  model's folder, a test resource dir in `app/build.gradle.kts`; never
+  copy it). **Never change `step` alone**: the model first, then every
+  client. On the phone the whole flow is one page, `CloudRoute`
+  (`CloudFlowPage`, in `CloudConnect.kt`): its back stack entry's
+  ViewModel, `CloudFlowDriver`, holds the flow (so it outlives a
+  rotation), gives `step` every tap, Back and answer, and runs its effects
+  through `CloudFlowNetwork` (`AppCloudFlowNetwork`; a fake in tests).
+  Each ticketed effect is answered once, within 30 s (a throw or a timeout
+  is `failed`; a new member's time on their profile isn't counted), and
+  `step` drops an answer no screen waits for, so a late one does nothing.
+  Nothing else routes the flow: no flags beside it, no navigation from a
+  network callback. Rare races (an answer around another account's
+  sign-in, a page over the flow's) are accepted, not guarded. The flow
+  never removes a saved connection, and signs the account out only where
+  `step` says. `CloudCreateRoute` is an earlier build's page, kept so a
+  saved back stack restores: it gives way to `CloudRoute`.
+  **The waitlist is per server** (Kirill): `GET /v1/servers`'s
+  `server_waitlist` (missing is false) picks the name form, Reserve
+  server handle or plain Create your server, with no app update. An
+  account with no server gets the name form in the list's place, and +
+  opens the same. Reserve's is the waitlist page (`CloudWaitlistScreen`, a
   `CloudFrame` `spread`: the ticket right under the bar, the title close
   under it, the rest stacked from the top): the ticket stub,
   Kirill's note in one paragraph (the beta; then reserve and he emails the
@@ -1646,9 +1661,8 @@ change its wire behaviour on Android alone.
   else), and 20 under that the handle's field with its name check 8 under
   it. Its bar has no back and no ⋮: one ✕ at the start does what back did
   (signs out on the way in, closes when opened over home). Reserve and join waitlist is Create: `POST /v1/servers` with
-  the handle, then the server sign-in as Create's, but run on the page
-  itself (`CloudReserveSignIn`, no new screen): it spins, and when it
-  lands `ServerSignInState.Restricted(..., Waitlisted)` the page turns
+  the handle, then the flow's `ask` on the page itself: it spins, and
+  once the server answers waitlisted and is kept (`keep`) the page turns
   joined in place, as iOS's and desktop's, nothing moving: "You’re on the
   waitlist!", the same note, the field read-only, its handle and `@` faded
   (55%), "Secured" and a green check at its end, nothing under it; then, in
@@ -1660,25 +1674,23 @@ change its wire behaviour on Android alone.
   button on a short screen. In the button's very place, Set up Happy on my
   machine (`InstallDesktopRoute`, the start screen's Pair my computer, over
   the page; its back returns here, still signed in). It is asked again
-  at once and every 5 s while resumed (`PollWhileShown`, `ServerSignInFlow.recheck`);
+  at once and every 5 s while resumed (`PollWhileShown`, the flow's `tick`);
   let in, the server opens into onboarding. Once kept, both the joined page
   and background checks share the saved server grant so a refresh cannot
   strand the other on a spent token.
-  A name to give, a ban or a failure hands the sign-in to
-  `ServerSignInRoute`, where a server kept in `CloudWaitlistReservations`
-  (tried again, or opened from Your servers) draws the same page, and so
-  does any Happy Cloud server that answers waitlisted there: plain
-  Create's, when the flag was stale, turns joined and is kept, never a
-  bare "You're on the waitlist" that drops the sign-in. The
-  field is never focused for them. Banned is `CloudAccessScreen`; a failed
-  sign-in, `CloudConnectingScreen`.
+  A name to give is Create your profile on the same page; a Happy Cloud
+  server signed in to outside the flow (an invite's, Sign in again:
+  `ServerSignInRoute`) that answers waitlisted draws the joined page too.
+  Banned is `CloudAccessScreen`; a failed connect, `CloudConnectingScreen`
+  with Try again (the flow's `retry`).
   A create refused because the account already has a server while the
   waitlist is on is `409 {"code":"limit","error":...}`
   (`CloudException.Reason.Limit`, `CloudException.error`): the service's
   sentence in the page's toast; any other failure says the join didn't go
   through. A server opened later from Your servers that is still
-  waitlisted is the same page, joined (`CloudWaitlistRoute`). **A
-  waitlisted server is kept, signed in** (`ServerSignInFlow.keepWaitlisted`,
+  waitlisted is the same page, joined. **A
+  waitlisted server is kept, signed in** (the flow's `keep`, or
+  `ServerSignInFlow.keepWaitlisted`; both
   `AgentConnections.keepServer(admission = Waitlisted)`, no `userId` yet;
   its `access` is saved with it, so it outlives a restart), so it is ready
   the moment it lets the member in: the sign-in that follows takes that
@@ -1692,7 +1704,8 @@ change its wire behaviour on Android alone.
   opens the page over home with a ✕ (`LocalCloudWaitlist`,
   `CloudWaitlistRoute(closes = true)`). The page asks again at once, every
   5 s while resumed (`AgentConnections.recheckAccess`); let in, it closes
-  and the server opens, through its onboarding. Launch and each resume
+  and the server opens, through its onboarding; its own sign-in ended, it
+  closes into that server's sign-in again, never signing the account out. Launch and each resume
   quietly check every kept waitlisted server too, without opening it.
   Admission leaves an inline notice only while Home is the current screen:
   “@name Happy Cloud server is ready for you!” / “You're off the waitlist. Tap to finish setting it up.”
@@ -1712,9 +1725,9 @@ change its wire behaviour on Android alone.
   to the point, `CloudServersSpec`): no art, the title 8 under the bar
   and "Open any server your account is on." 6 under it, nothing else in
   the header. The bar is back in a round glass control and, at the end,
-  one glass capsule of + (Create server, `CloudCreateRoute`) and the ⋮ at
+  one glass capsule of + (Create server, the flow's `createTapped`) and the ⋮ at
   the edge (iOS's order; Android's vertical ⋮ for iOS's ⋯):
-  "Signed in as <email>" (`GET /v1/me`) over Use another account (signing
+  "Signed in as <email>" (the sign-in's label) over Use another account (signing
   out, back to the welcome) and Get help. Then one list,
   those in this app first, no group names; each server titled by its
   `displayName` over `@name`,
@@ -1726,18 +1739,18 @@ change its wire behaviour on Android alone.
   this account (joining it when it isn't on the phone), its token, its
   access (the waitlist), then its home, a new join's through where the
   server lands it. Its
-  chevron spins while it runs, the other rows dimmed and waiting, back
-  gone and +, ⋮ and Scan QR code greyed until it ends; a name, a
-  waitlist or a failure goes to the sign-in screen. Scan QR code is held at
+  chevron spins while it runs, the other rows dimmed and waiting, and
+  +, ⋮ and Scan QR code greyed until it ends; back returns to the list;
+  a name, a waitlist, a ban or a failure is the server's own screen on
+  the same page. Scan QR code is held at
   the bottom (16 over the inset), the start screen's secondary pill across
   the column, the list scrolling alone between the line and it, fading
   at both (Steve; where "Scan or paste an invite" was): the app's
   one scanner, the Add flow's (`ScanRoute`), so an invite opens over the
   list and a computer's or a server's code goes to its own flow; its ⋮'s
   Enter link manually takes a pasted link. An account with no
-  servers never sees the list empty (Steve): Create your server (first)
-  comes in its place (`createFirstServer`), so its back goes where the
-  sign-in began, and creating opens the sign-in over that.
+  servers never sees the list empty (Steve): the name form comes in its
+  place, and its back signs the account out, to the welcome.
   There is no join with a code: an invite is a private link, in exactly two
   forms: `https://WEB/join#<token>` (`HAPPY_CLOUD_WEB`, happybases.com: the
   link people are sent) and `happy://cloud/join#<token>` (the web join
@@ -1855,13 +1868,12 @@ change its wire behaviour on Android alone.
   its one way out; another address's ("Use your invited email") keeps the
   app's sentence, which names the address, and offers "Sign in
   with another email", which signs the account out and signs in again.
-  Join a server also loads its list again each time the app comes
-  back to the foreground (`serversOnReturn`), and the first Bootstrap gives
-  way to the list, still signed in, once the account has a server.
-  Back on Join a server, or on that first Bootstrap, signs the account out,
-  so Continue can use another (desktop's); not while a join runs. Joining
+  Your servers loads its list again each time its page is back on top
+  (the flow's `tick`), so a server joined in the browser is there on
+  return. Back on Your servers, or on a first name form, signs the
+  account out, so the welcome can use another (desktop's). Joining
   or creating signs in with no browser: `POST /v1/servers/:id/token` under the account's session
-  (`CloudAccount.serverToken`, `ServerSignInFlow.startWith`) gives the server's
+  (`CloudAccount.serverToken`; the flow's `ask`, an invite's `ServerSignInFlow.startWith`) gives the server's
   access and refresh tokens, its `aud` checked as any; then as the sign-in
   below (checked with the server, a name if new, kept). That server token is
   the long-lived session: refreshed at the API's `/token` with the
@@ -3512,14 +3524,39 @@ words are `strings_plugins.xml` in every locale.
   reconnect, after every write and when a page resumes (back from a sign-in
   in the browser). Refusals are a typed `PluginRefusal`; refused setup fields
   show under their field in the server's words.
-- **Pages:** the list (Installed, then Available, then Features: feature
-  plugins not installed, apart so the permission note under Available isn't
-  read as theirs), a plugin (Install, Install
-  again where it may be installed more than once, its installations and
-  tools), an installation (Set up by OAuth in a Custom Tab or by fields,
-  Signed in with per-account Disconnect, Remove; each confirmed). Someone
-  without `mcp.manage` reads them. `NavHostController.openPlugin`
-  opens one plugin from anywhere (Gen UI's `plugin` action).
+- **The store** (Steve's Plugin Store; happy-cluster's Plugin Store
+  contract: `plugin.store`, `plugin.install`, default tools' `groups`).
+  Desktop leads; the phone is Google Play's shape, not desktop's layout.
+  `ui/plugins/StoreParts.kt` holds `StoreSpec`, the `Squircle` icon (a
+  superellipse, the plugin's own picture, no outline) and the pills.
+  **Listing** (`PluginsScreen`, on the flat surface): a 48 search pill,
+  Discover / Installed / Made by your team chips, featured cards where
+  `store.featured`, no Installed shelf: Discover (featured, shelves, search) lists only plugins not yet installed, a needs-setup one counting as installed, and says so when nothing is left; one shelf per
+  `category` in its `order`, rows by name, then plugins without a store
+  page. A row: 56 squircle, name over tagline (or its state once
+  installed), one pill: **Install** (installs at once for whoever may),
+  **Configure** (the attention tint; opens setup), **Open**. The button is
+  `PluginsSnapshot.installOf`: the server's `install`, else read from the
+  installations. **Page** (`PluginScreen`): 80 squircle beside name,
+  tagline and maker; the "One step left" banner while it needs setup; the
+  facts strip from typed data only (actions, pricing kind with its note,
+  setup, made by, then `facts[]`; never a price, no sign-in count); the
+  one 48 button and its note; phone previews only (`platform: phone`) in
+  one row 296 high, no switch; What agents can do (tool groups, each
+  opening onto its tools' human titles); About (Markdown); Information;
+  for a manager of a multi-instance plugin, its installations with
+  Install again. A plugin with `store: null` shows its description and
+  tools there instead. **Setup** (`PluginSetupScreen`, `PluginSetupRoute`,
+  a full-screen page with ✕ and Save/Done): (1) how it signs in, a card
+  per method with its `summary` and Recommended, only when there is a
+  choice; (2) Connect in a Custom Tab, or the fields; the method's
+  `setupGuide` under the form, its `![alt](name)` resolved to the guide's
+  assets (a video is its poster with play, opened in the phone's player
+  through the media FileProvider); no guide, no link; (3) a switch per
+  tool group from `default-tools`' `groups`, saved as `PUT {groups}`.
+  Open goes to setup for a manager, else to the installation's page
+  (`PluginInstallationScreen`: sign-ins, disconnect, remove).
+  Store words are `strings_plugins.xml`, every locale.
 - **Feature plugins** (happy-cluster API.md, "Feature plugins"): a catalog
   entry of `kind: "feature"` (`Plugin.feature`) is one of the app's own
   features, the person's own in every team. Anyone may install it (no
@@ -3530,8 +3567,10 @@ words are `strings_plugins.xml` in every locale.
   refused. Installing or uninstalling tells `FeaturesSource` at once
   (`noteFeature`); `features.updated` from the server follows.
 - **Fixture:** debug builds have `ui.plugins.PluginsFixturesActivity`: the
-  real pages over an in-memory server (`--ez plugins.member true` for a
-  member).
+  real pages over an in-memory server holding `StoreFixtures`' store (the
+  mockups' plugins, every picture drawn) (`--ez plugins.member true` for a
+  member). `StoreShots` writes the store's screenshots when
+  `HAPPY_SHOTS_DIR` is set.
 
 ### Bots on Happy Cloud
 

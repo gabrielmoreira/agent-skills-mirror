@@ -19,7 +19,7 @@ Which one applies, when nothing is set:
 
 | The session's app | Default | Why |
 | --- | --- | --- |
-| Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, DeepSeek Harness | `workspace` | In their usual modes the ones that were measured ask before, or refuse, a write outside the working folder ([below](#let-your-app-write-to-the-open-artifacts-folder)); the others are kept the same until they are measured. |
+| Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness | `workspace` | In their usual modes the ones that were measured ask before, or refuse, a write outside the working folder ([below](#let-your-app-write-to-the-open-artifacts-folder)); the others are kept the same until they are measured. |
 | ChatGPT on the web (`open-artifacts chatgpt`) | `workspace` | The connector tells its artifacts apart by their path. |
 | Pi, OMP, Hermes Agent, the `open-artifacts` command line, any app without a profile | `home` | Nothing stops the write. |
 | An app that starts the daemon with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` | `workspace`, always | A confined daemon keeps every folder in the workspace; no setting or call changes that. |
@@ -29,7 +29,9 @@ writes `artifacts/.gitignore` (one line, `*`), so the artifacts stay out of `git
 them. A folder that was already there, or one that you, the project or the call chose, gets no `.gitignore`: there the
 artifacts are meant to be seen by git.
 
-In Doubao Work the session's folder is the task's own folder, `~/DoubaoWork/chats/<date>/<slug>`. A command run from a
+In Doubao Work the session's folder is the task's own folder, `~/DoubaoWork/chats/<date>/<slug>`. MiniMax Code starts
+the plugin's MCP server once, in your home folder, for every session: run with `--no-workspace`, it names no folder of
+its own, and each call takes the folder of the session its hooks registered. A command run from a
 plugin's or a skill's own folder (the folder `OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT`, `CLAUDE_PLUGIN_ROOT` and the
 like name) has no workspace: what it makes goes to `home`.
 
@@ -94,7 +96,7 @@ write:
 | Cursor CLI | None found: `--add-dir` does not lift it. `--force` allows every write. | 2026.11.13 |
 | Pi | Nothing to set. | 1.6.1 |
 
-These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, DeepSeek Harness, OMP, the
+These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness, OMP, the
 apps' interactive prompts, the Cursor editor, the Claude desktop app, Windows and Linux. Open Artifacts never changes
 another app's permission settings for you.
 
@@ -136,7 +138,8 @@ assembles for the agent apps (laid out as a marketplace, the apps' own commands 
 the folder the app is given, which `agents install` makes and `agents update` replaces; for ZCode, the folder
 `agents prepare` makes; for Doubao Work, the ZIP it writes, `agent-plugins/doubao/open-artifacts-doubao.zip`, and,
 for at most 10 minutes between two runs of `agents install doubao`, `agent-plugins/.doubao-sign-in.json`, readable by
-you alone, which finishes signing in to Doubao), and `agent-plugins/installs.json`, which records only what that command installed or prepared,
+you alone, which finishes signing in to Doubao; for Kimi Work, the folder `agent-plugins/kimi` registered in its
+Personal plugins, which `agents update` assembles again at the new version), and `agent-plugins/installs.json`, which records only what that command installed or prepared,
 under a lock (`installs.json.lock`) while one action writes it. Leave them to the command: see
 [Install and upgrade](../plugins/README.md#install-and-upgrade).
 
@@ -263,7 +266,12 @@ sign-in code with **Open the Sign-in Page**, and once you approve there you pres
 Its **Steps** (in the row's **⋯** menu when **Install** or **Update** is the row's button, or once the plugin is up to
 date: the row then has no button, as for the other apps) have **Download the ZIP**, which saves the plugin ZIP to your Downloads folder as
 `open-artifacts-doubao-<version>.zip` and shows it, and **Copy the Prompt**, a message in this app's language to paste
-into a 「本地电脑」 task so Doubao's agent installs it itself. Orca installs its plugin itself, so when it is not
+into a 「本地电脑」 task so Doubao's agent installs it itself. Kimi Work's **Install** and **Update** register the plugin
+in Kimi Work's Personal plugins with the command line inside the app; the row's note then says what to click in Kimi
+Work (**Plugins**, the **Personal** tab: install it, or **Update**) until Kimi Work runs that version, and there is no
+**Uninstall**: remove it in Kimi Work. MiniMax Code's **Install**, **Update** and **Uninstall** copy the plugin
+folder into its plugins folder, or remove it, as for Cursor; the row's note says when another folder there holds Open
+Artifacts too, which MiniMax Code would not load beside it. Orca installs its plugin itself, so when it is not
 running, **Install**, **Update** and **Uninstall** open it in the background first. When Orca asks you
 to approve what the plugin may do, the page asks with what it may do and **Approve** goes on. Under **Skill for other agents** it
 lists every global skills folder (installed or not) and every project with a copy of the skill, each with its version

@@ -44,7 +44,7 @@ The `gemini` engine is legacy: still wired for existing callers, not documented 
 | `opencode`  | one `opencode run` per send         | `--session <id>`                                                        | opencode's own `step_finish` cost (registry estimate when none)        |
 | `acp`       | one long-running agent process      | one ACP session; `session/resume` or `session/load` on restart          | what the agent reports (estimated from `pricing` when it reports none) |
 | `a2a`       | none here: a remote agent over HTTP | the agent's A2A context (`contextId`), sent with every message          | what the agent reports; estimated from the text when it reports none   |
-| `custom`    | persistent, or one process per send | persistent: the live process (`args.resume` on restart); one-shot: none | registry price × reported tokens (see `pricing` below)                 |
+| `custom`    | persistent, or one process per send | persistent: the live process (`args.resume` on restart); one-shot: `args.resume` with the session id the CLI reported | the CLI's own cost when it reports one, else registry price × reported tokens (see `pricing` below) |
 
 ## Supported Engines
 
@@ -246,7 +246,7 @@ Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested wi
 - `jsonSchema` → `--output-schema <file>` (written to a temp file, accepted by `exec` and `exec resume`)
 - The turn's result is the final message, which codex writes to the file named by `--output-last-message` (a temp file per turn, removed after it is read). The JSON stream carries every agent message of the turn, commentary included ("Running the command." before the answer, with no phase to tell them apart), and those still stream through `onText`; when codex writes no file, the result falls back to all of them
 - `images` on a send → one `--image=<path>` per image, before the trailing `-` (accepted by `exec`, `exec resume` and `exec fork`). The `=` form matters: `-i <file>…` takes several values and would read the `-` as one more image
-- `codexConfig` → `-c key=value` on every turn (a string value quoted as TOML); `codexFeatures` → `--enable` / `--disable` on every turn; `ignoreRules` → `--ignore-rules`. A `codexConfig` key the wrapper sets itself (`sandbox_mode`, `approval_policy`, `approvals_reviewer`, `model_reasoning_effort`) fails the session at start
+- `codexConfig` → `-c key=value` on every turn (a string value quoted as TOML); `codexFeatures` → `--enable` / `--disable` on every turn; `ignoreRules` → `--ignore-rules`. A `codexConfig` key the wrapper sets itself (`sandbox_mode`, `approval_policy`, `approvals_reviewer`, `model_reasoning_effort`) fails the session at start. From 0.175.0 `-c` takes only the keys Codex already had (a frozen list) and fails the turn on any other (`unknown configuration field … for -c/--config`): set such a key in `config.toml` or a `codexProfile`, or use `codex-app`, whose thread `config` is not checked this way (measured on 0.175.0: the keys the wrapper passes itself, `mcp_servers.*` included, are accepted)
 - `mcpServers` → `-c mcp_servers.<name>.command` / `args` (stdio) or `url` / `env_http_headers` (streamable HTTP) on every turn, before the `codexConfig` overrides, so a caller's own `mcp_servers.*` key wins (a later `-c` does). No value of `env` or `headers` is an argument: a stdio server with an `env` is started as `node <launch.mjs> <spec>`, a launcher that reads the command, arguments and env from a spec file readable by its owner only and spawns the server without a shell; each header of a remote server is named in `env_http_headers` by a variable of the Codex process, `CLAWO_MCP_SECRET_<server>_<header>` (the places of the server and the header), which holds its value. The files are removed when the session stops or the clawo process exits. Each server also gets `default_tools_approval_mode="approve"`: under the `never` approval policy codex otherwise fails every MCP call ("MCP tool call requires approval"). A read-only session gets `"writes"`, which runs only the tools a server marks read-only and refuses the others. Codex has no SSE transport, so an SSE server fails the session at start. Codex sets these keys in a table of the same name its configuration already has, keeping that table's other fields (`bearer_token_env_var`, `env`, `enabled = false`, `enabled_tools`), one key at a time or as one inline table alike, so a server named like one `codex [--profile <codexProfile>] mcp list --json` shows in the session's directory (the user's config, the profile's file, a trusted project's `.codex/config.toml`) fails the session at start. The short-lived app-server the session's commands, side questions and compaction use gets the same overrides. Measured on 0.172.0
 - `noSessionPersistence` → `--ephemeral` (accepted by `exec` and `exec resume`); `ignoreUserConfig` → `--ignore-user-config`, which stops `$CODEX_HOME/config.toml` from choosing the model for an orchestrated run (auth still resolves from `CODEX_HOME`); `addDir` → `--add-dir` on the first turn only, since `exec resume` rejects it and the resumed thread keeps the roots it opened with
 - `codexProfile` → `--profile <name>` (named config profile from `~/.codex/config.toml`), first turn only
@@ -452,9 +452,13 @@ await manager.codexGoal('codex-goal-task', { action: 'set', objective: 'build a 
 
 Wraps Google's **Antigravity CLI** (`agy`) — the successor to Gemini CLI (consumer
 Gemini CLI tiers stopped serving 2026-06-18). Each `send()` spawns a new process
-in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.25**.
+in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.27**.
 
 - One-shot execution per message (no persistent subprocess)
+- **Images**: agy's `generate_image` tool (its `image-generator` subagent) saves each image in the
+  conversation's folder (`~/.gemini/antigravity-cli/brain/<conversation>/<name>_<ms>.jpg`, measured on 1.5.27)
+  and no event names the file, so the folder is compared before and after the turn; the send result returns the
+  new ones as `images`. agy has no video tool.
 - **Structured output and real usage** — `--output-format stream-json` emits an
   `init` event with the conversation id and the model the run is on, progress
   events, and a final `result` with the response. A turn's usage is the sum of its
@@ -596,7 +600,9 @@ in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.25
   (10% earlier, at most 10s), so the default timeout of a long command (`/boost` 60 minutes, `/teamwork` 240) is also agy's own deadline. Since agy 1.2.9 a headless run whose agent started a
   background task (a dev server, a watcher) stays open until that deadline and
   delivers the reply when it exits, ending the task; the earlier deadline lets it
-  do so before the send times out. A run that reaches the deadline while the agent
+  do so before the send times out. Such a turn therefore returns at the deadline, about
+  30 minutes in with the default send timeout, however soon its agent finished; pass a
+  shorter `timeout` to a send that may leave a server running. A run that reaches the deadline while the agent
   is still working fails as a timeout, partial reply or not. agy 1.4.11+ reports
   that as `finished_reason: print_timeout` on the result, which decides; for a
   result without the field, agy's stderr line and the elapsed time do. Any other
@@ -870,9 +876,10 @@ name of the former Cursor desktop app, and this CLI is its terminal product.
     `--disallowed-tools Bash` names no tool and changes nothing. `tools: 'default'` passes nothing.
 
 - **No wait for background work.** After a turn, grok would wait up to 600 s for background shells
-  and subagents it started, and answer each in a further turn — longer than the default 300 s send
-  timeout, so the send would time out without the reply, the cost or the session id. The session
-  passes `--no-wait-for-background`: grok exits when the turn ends and stops the work still running,
+  and subagents it started, and answer each in a further turn: a server left running in the
+  background would hold every such turn for the full 600 s, finished or not, and a send whose
+  timeout ended inside the wait would time out without the reply, the cost or the session id. The
+  session passes `--no-wait-for-background`: grok exits when the turn ends and stops the work still running,
   with the exit code and the `end` event unchanged (a turn that left `sleep 90` running returned in
   12 s). A model that needs a background result has to wait for it within its turn. The one
   exception is a `/goal` set or resumed (by `session_send`, `session_command` or `nativeGoal`): the
@@ -1304,16 +1311,16 @@ OpenCode 1 has no server API clawo drives: a command runs as `run --command <nam
 
 ### ACP agents (`engine: 'acp'`)
 
-Drives any agent that serves the [Agent Client Protocol](https://agentclientprotocol.com) on stdio, with no per-agent code. Run through it so far: Kimi Code 2.3.1 (`kimi acp`), DeepSeek's dsh 0.2.1-rc.2 (`dsh --profile acp`), OpenCode 1.19.4 and 2.4.2 (`opencode acp`), Cursor Agent 2026.11.22 (`cursor-agent acp`), Antigravity 1.5.19 (`agy acp`) and Grok Build 1.0.92 (`grok agent stdio`). This is the client side of the protocol; [acp.md](./acp.md) is the other side, where the orchestrator is the agent.
+Drives any agent that serves the [Agent Client Protocol](https://agentclientprotocol.com) on stdio, with no per-agent code. Run through it so far: Kimi Code 2.9.1 (`kimi acp`), Qwen Code 0.29.7 (`qwen --acp`), Qoder CLI 1.1.108 (`qodercli --acp`), CodeBuddy Code 2.190.0 (`codebuddy --acp`), TRAE CLI 0.221.0 (`traecli acp serve`), MiniMax Code 0.8.5 (`mcode acp`), DeepSeek's dsh 0.2.1-rc.2 (`dsh --profile acp`), OpenCode 1.19.4 and 2.4.2 (`opencode acp`), Cursor Agent 2026.11.22 (`cursor-agent acp`), Antigravity 1.5.19 (`agy acp`) and Grok Build 1.0.92 (`grok agent stdio`). This is the client side of the protocol; [acp.md](./acp.md) is the other side, where the orchestrator is the agent.
 
-- `acpAgent` names the agent: a bundled preset id (`agy-acp`, `cursor`, `grok`, `kimi-code`, `dsh`; `clawo engines` lists them), or, from a local caller only, an inline `{ name, command, commandEnv?, args?, env?, contextWindow?, pricing?, extension? }`. Over HTTP, which includes the `clawo` CLI, only a preset id is accepted, as for `customEngine`.
-- `extension` names an agent's own protocol extensions the client reads (registered in code; `grok` and `cursor` today). An extension can also declare the modes the agent runs natively (`AcpExtension.nativeModes`: `grok`'s `/deep-research` and `/workflow`) and count the runs it launches as background work until they report back (`AcpExtension.background`), take a finished run's whole report from the notice the agent opens the reporting turn with (`background.notice`), and, when a run reports back, add what the agent's own record of the session counts beyond what its stream reported (`background.spent`; `grok`: `grok usage <session id>`). An extension can report every turn's end and usage by a notification, including a turn the agent started itself — a background run reporting back, a scheduled prompt — which is delivered as an engine turn, with the text that arrived while no prompt was in flight (`grok`). It can read the agent's plan from the agent's own methods, read as requests or notifications and answered "method not found", so the agent goes on as with a client that does not implement them (`cursor`: `cursor/update_todos`, `cursor/create_plan`). And it can start the agent process with an environment of the session's own, removed once the process exits or the server does (`cursor`: a config directory, below). The `grok` preset is Grok Build's long-lived route; see [Grok headless features through clawo](#grok-headless-features-through-clawo).
+- `acpAgent` names the agent: a bundled preset id (`agy-acp`, `cursor`, `grok`, `kimi-code`, `minimax-code`, `qwen-code`, `qoder`, `codebuddy`, `traecli`, `dsh`; `clawo engines` lists them), or, from a local caller only, an inline `{ name, command, commandEnv?, args?, env?, contextWindow?, pricing?, extension? }`. Over HTTP, which includes the `clawo` CLI, only a preset id is accepted, as for `customEngine`.
+- `extension` names an agent's own protocol extensions the client reads (registered in code; `grok`, `cursor`, `qoder`, `codebuddy` and `traecli` today). An extension can also declare the modes the agent runs natively (`AcpExtension.nativeModes`: `grok`'s `/deep-research` and `/workflow`) and count the runs it launches as background work until they report back (`AcpExtension.background`) — in a turn the agent starts, or by a file the run writes, found from the finished tool call that launched it and read until it says the run is over (`background.fromTool`; `qoder`: a `Workflow` run's `output.json`) — take a finished run's whole report from the notice the agent opens the reporting turn with (`background.notice`), and, when a run reports back, add what the agent's own record of the session counts beyond what its stream reported (`background.spent`; `grok`: `grok usage <session id>`). An extension can report every turn's end and usage by a notification, including a turn the agent started itself — a background run reporting back, a scheduled prompt — which is delivered as an engine turn, with the text that arrived while no prompt was in flight (`grok`). It can read the agent's plan from the agent's own methods, read as requests or notifications and answered "method not found", so the agent goes on as with a client that does not implement them (`cursor`: `cursor/update_todos`, `cursor/create_plan`). And it can start the agent process with an environment of the session's own, removed once the process exits or the server does (`cursor`: a config directory, below). The `grok` preset is Grok Build's long-lived route; see [Grok headless features through clawo](#grok-headless-features-through-clawo).
 - One agent process per session; each send is one `session/prompt` on one ACP session, so the conversation carries over between sends. `initialize` advertises no `fs` or `terminal` capability: the agent reads, writes and runs commands with its own tools.
 - A turn succeeds when the agent ends it with `stopReason: "end_turn"`; any other stop reason (`refusal`, `max_tokens`, `cancelled`, …) fails it. A turn that runs past its timeout is cancelled with `session/cancel`. An agent that exits mid-turn fails the turn and the session.
-- `session_interrupt`, and a spend cap a turn passes while it runs, send `session/cancel` for the prompt in flight: the agent ends the turn with stop reason `cancelled`, and the send fails with `stopped the turn: cancelled`. The agent process and its session are kept, and the next send goes on in the same conversation. A turn interrupted while clawo is still setting its model, effort or mode sends no prompt and is not a turn; a permission request the agent sends after the cancel is answered `cancelled`. A turn the agent started itself cannot be interrupted.
+- `session_interrupt`, and a spend cap a turn passes while it runs, send `session/cancel` for the prompt in flight: the agent ends the turn with stop reason `cancelled`, and the send fails with `stopped the turn: cancelled`. The agent process and its session are kept, and the next send goes on in the same conversation. A turn interrupted while clawo is still setting its model, effort or mode sends no prompt and is not a turn; a permission request the agent sends after the cancel is answered `cancelled`. A turn the agent started itself cannot be interrupted. A prompt the agent ends `cancelled` at once, with no text, thought or tool call and no cancel from clawo, is an agent still settling from the last cancel, and is sent again after 0.5 s, 1.5 s and 3 s (measured: CodeBuddy Code 2.190.0 ends every prompt within about half a second of a cancel that way).
 - `session/request_permission` is answered at once from `permissionMode` and the tool call's kind (ACP `ToolKind`), as Claude Code's modes allow: `bypassPermissions` and `auto` pick an allow option for every call; `acceptEdits` for reads and file edits (kinds `read`, `search`, `think`, `edit`, `delete`, `move`), and a reject option for a command, a fetch or anything else (`execute`, `fetch`, `switch_mode`, `other`, or no kind); `dontAsk` for reads only; any other mode rejects every call. Under the default `acceptEdits` an agent that asks before running a command is refused, so give the session `bypassPermissions` or `auto` for work that runs commands. Nothing waits on a person.
 - Resume: the agent's session id is the resume id (`stats.acpSessionId`). A resumed session reattaches it with `session/resume`, or `session/load` when that is all the agent offers; an agent with neither fails the start rather than opening a new conversation.
-- Usage and cost are whatever the agent reports (`PromptResponse.usage`, `usage_update`, or its extension's turn reports). With `pricing` set and no reported cost, the cost is estimated from the reported tokens. Kimi Code 2.3.1 and dsh 0.2.1-rc.2 report neither, so their sessions show 0 tokens and $0. OpenCode reports tokens; grok, through its extension, tokens and cost.
+- Usage and cost are whatever the agent reports (`PromptResponse.usage`, `usage_update`, or its extension's turn reports). With `pricing` set and no reported cost, the cost is estimated from the reported tokens. Kimi Code 2.9.1, Qwen Code 0.29.7, Qoder CLI 1.1.108, CodeBuddy Code 2.190.0 and dsh 0.2.1-rc.2 report neither, so their sessions show 0 tokens and $0 (Kimi Code, Qwen Code and CodeBuddy report the context they use; Qoder and CodeBuddy bill in credits of their own). MiniMax Code 0.8.5 and TRAE CLI 0.221.0 report each turn's tokens and no cost (their presets set `usage: 'turn'`). OpenCode reports tokens; grok, through its extension, tokens and cost.
 - `sandboxMode: 'read-only'` is refused at start. The agent's tools run inside the agent process and this client sees only the permission requests the agent chooses to send, so nothing here can stop a write. `permissionMode: 'plan'` rejects every permission request the agent does send.
 - What the agent advertises is what the session can do; nothing here is per agent. Measured shapes: agy and Cursor return session `modes` and a `mode` config option, OpenCode only the option, grok neither; all four a `model` config option, and agy, Cursor and grok the unstable `models` list too; a thought-level option on agy (`thought_level`) and grok (`reasoning_effort`), none on Cursor or OpenCode.
   - **Commands** (`commandStyle: 'text'`): the agent's `available_commands_update` list is `session_command list` — name, description, the input hint as `args`, each one starting a turn — waited for up to 5 s once when it has not arrived (grok lists before `session/new` answers; that list is kept). `session_command run <name> [args]` sends the prompt `/name args` as a turn; a name the list lacks is refused, and an agent that lists nothing takes no commands. `turnCommand` and a send's own `command` work the same way, looked up by their name when given with arguments (`/workflow nightly-audit`), and are refused at the first send when the list lacks them. The instructions of a new session (`systemPrompt`, `appendSystemPrompt`) go into the arguments of a first message that runs a listed command, so the command stays first.
@@ -1321,7 +1328,12 @@ Drives any agent that serves the [Agent Client Protocol](https://agentclientprot
   - **Model and effort**: the session's `model` and `effort` are set at start through the agent's `model` and thought-level config options, or `session/set_model` for an id only the `models` list has (agy's `gemini-3.8-flash-low`, which sets the thought level too). A model matches an option value exactly, else by value or name ignoring case, else by the value without its parameters or provider (`claude-opus-5-5` is Cursor's `claude-opus-5-5[context=300k,effort=medium,fast=false]`, `big-pickle` is OpenCode's `opencode/big-pickle`). The names are the agent's own: no registry alias is applied, so `opus` reaches an agent as `opus`. A model or effort the agent does not offer is refused, naming what it offers; `effort: 'auto'` sets nothing. `session_switch_model` and an effort switch change them in place (`live: true`); `model` and `effort` on `session_send` run one turn on them and put the previous values back after it (`perSendModel`). A switch made while such a turn runs is kept. `getCost().model`, and so the session's `reportedModel`, is the model the agent reports now.
   - **Plans**: the agent's `plan` update (and the unstable `plan_update` of items) is the latest plan, entries with `content`, `status` and `priority`: on the `result` event of the turn that reported it (`plan`) and in `stats.acpPlan`. A plan an extension reads as a document (Cursor's `cursor/create_plan`) is added to the reply of the turn that wrote it.
 - The credentials are the agent's own configuration, set in its environment, and `compact` is left to the agent:
-  - Kimi Code: `KIMI_MODEL_NAME`, `KIMI_MODEL_API_KEY`, `KIMI_MODEL_BASE_URL`, `KIMI_MODEL_MAX_CONTEXT_SIZE`, `KIMI_MODEL_CAPABILITIES`, or a `kimi` login. `KIMI_BIN` overrides the command.
+  - Kimi Code: a `kimi login` (its Kimi Code models need a Kimi plan that includes Kimi Code), or `KIMI_MODEL_NAME`, `KIMI_MODEL_API_KEY`, `KIMI_MODEL_PROVIDER_TYPE` (`kimi` by default; `anthropic`, `openai_responses`, …), `KIMI_MODEL_BASE_URL`, `KIMI_MODEL_MAX_CONTEXT_SIZE`, `KIMI_MODEL_CAPABILITIES` (measured: `anthropic` on Kimi's coding endpoint, `https://api.kimi.com/coding`, model `k3.1-pro`). `KIMI_BIN` overrides the command.
+  - Qwen Code: an OpenAI-compatible key (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, with `security.auth.selectedType: "openai"` in `~/.qwen/settings.json`), or a Qwen subscription; the free Qwen OAuth tier is gone. Measured on Alibaba's endpoint (`https://maas.qianwenaiapi.com/compatible-mode/v1`, model `qwen4-35b-a3b`). `QWEN_BIN` overrides the command.
+  - Qoder: a `qodercli login`; turns spend the account's Qoder credits, which ACP does not report. `QODER_BIN` overrides the command.
+  - CodeBuddy: its own login (Google or GitHub, WeChat, Tencent iOA or an enterprise domain, from its TUI's `/login`). A `model` in its `settings.json` that the account cannot use fails every turn; give the session a `model` it lists (`default-model` is Auto). `CODEBUDDY_BIN` overrides the command.
+  - TRAE CLI (`traecli`): `traecli login` (TRAE App, Enterprise SSO or PAT) or a `model_providers` entry (`wire_api = "responses"`) in `~/.trae/traecli.toml` (measured on 0.221.0 with an OpenAI Responses-compatible endpoint). Its `/review` runs as a review thread whose tokens the turn's response leaves out; they are read from that thread's rollout under TRAE's home (`TRAECLI_HOME`, else `TRAE_HOME/cli`, else `~/.trae/cli`) as the turn ends. TRAE reports no cost, so its turns show $0. `TRAECLI_BIN` overrides the command.
+  - MiniMax Code: an `mcode login` with MiniMax credits or a Token Plan, or a MiniMax API key added as a provider (measured: `mcode provider add --api-format openai-completions --base-url https://api.minimaxi.com/v1 --model MiniMax-M3.1-Flash --api-key-env <VAR> --use`, which writes the key's value into `~/.minimax/config.yaml`). `MCODE_BIN` overrides the command.
   - dsh: `DEEPSEEK_API_KEY` (and `DEEPSEEK_BASE_URL`); its profile chooses the model. `DSH_BIN` overrides the command.
   - Cursor: a `cursor-agent login` (or `CURSOR_API_KEY`); without a `model` it runs Cursor's stored default, and it reports no usage, so its sessions show 0 tokens and $0. `CURSOR_BIN` overrides the command. `cursor-agent acp` writes the user's `cli-config.json` on `session/new` and stores a selected model there as the user's default and in `acp-config.json` (measured on 2026.11.22), so the `cursor` preset runs it with `CURSOR_CONFIG_DIR` on a directory of the session's own: links to the user's entries, copies of those two files; ACP sessions are written through their link, so a later session loads them. Its todo list (`cursor/update_todos`, merged by id when Cursor says `merge`) and plan-mode plans (`cursor/create_plan`) are the session's plan. A question Cursor would put to a person (`cursor/ask_question`, which the client does not implement) comes back as a permission request, answered from `permissionMode`.
   - Antigravity (`agy-acp`): its own login. Model, thought level and mode changes stay in the agy process (measured: agy's `settings.json` unchanged).
@@ -1364,7 +1376,7 @@ shipped, rather than retyped by every caller. A preset carries exactly one of an
 `engine` block (started with `engine: 'custom'`), an `acp` block (started with
 `engine: 'acp'`) or an `a2a` block (started with `engine: 'a2a'`); naming one with
 another engine fails with a message that says which to use. Bundled today:
-`zcode` (custom), `kimi-code`, `dsh`, `grok` and `cursor` (ACP). The format is in
+`zcode` and `step-code` (custom), `kimi-code`, `minimax-code`, `qwen-code`, `qoder`, `codebuddy`, `traecli`, `dsh`, `grok`, `cursor` and `agy-acp` (ACP). The format is in
 [configs/engines/README.md](../../configs/engines/README.md).
 
 Engines fall into three tiers, decided by how they are verified. Bundled presets
@@ -1383,8 +1395,24 @@ was verified against (`provenance.maintainer`, `provenance.verifiedAgainst`,
 
 A preset never carries protocol translation. A CLI speaking its own wire format
 needs an adapter binary in its author's package, with the preset pointing `bin`
-at it — as the `zcode` preset does with `zcode-claw-adapter`. An agent that serves
-ACP needs no adapter: its preset names the command.
+at it. An agent that serves ACP needs no adapter: its preset names the command.
+
+The `step-code` preset runs StepFun's Step Code on its own login (`step login`, a Step Plan), or on a StepFun
+open-platform key: `STEP_API_KEY` with `STEP_BASE_URL=https://api.stepfun.com`, since the default endpoint
+serves Step Plan subscriptions only (measured on 0.1.9 with `step-5-preview`). A cost Step reports itself is
+taken as reported; Step's catalog has no price for the platform models, so their turns are priced at the
+fallback rate (see `pricing` in the custom engine fields below). Each send resumes the conversation by the session id Step reports, and
+`effort: 'ultra'` runs as `--thinking max`. `STEP_BIN` overrides the command.
+
+The `zcode` preset runs Z.ai's ZCode CLI headless (`zcode --prompt … --output-format stream-json`), one process
+per send, resumed by the `sess_…` id its result line reports. Z.ai publishes ZCode as a desktop app; the CLI is
+its command-line release, built from the open-source repository (`pnpm build:zcode` in `zai-org/ZCode`) and
+installed by the `install.sh` that build writes (`~/.local/bin/zcode`). It signs in with `zcode login` (Z.AI or
+BigModel), or runs any provider in `~/.zcode/v2/provider_config.json` (`anthropic-messages`,
+`openai-chat-completions`, …); the model is the one that file selects, so the session's `model` is not passed.
+Its events (`model.streaming`, `tool.updated`, `session.updated`, `result`) give the reply, tool calls, each
+request's prompt for `contextPercent`, and the turn's usage; `permissionMode` maps to `--mode` (read-only is
+`plan`). Measured on 4.2.0 (CLI 0.18.4). `ZCODE_BIN` overrides the command.
 
 Over HTTP — which includes the `clawo` CLI — a custom engine or an ACP agent may be
 given **only** as a preset id. An inline config names a binary and its arguments and
@@ -1434,6 +1462,10 @@ engine that has it, or as clawo's own version on the workflow kernel. What each 
 | Grok (print)                 | `goal`          | `/goal` (`nativeGoal`); 240 minutes by default                                                                                                                                                                                                 | yes, 2.0.13  |
 | Grok (`acp:grok`)            | `deep-research` | `/deep-research <query>`, a run that reports back in a turn grok starts (background); 45 minutes by default. Its workers' spend is seen when it reports back (`spendAtEnd`), so `auto` does not take it for a session with a spend cap over it | yes, 2.0.13  |
 | Grok (`acp:grok`)            | `workflow`      | `/workflow <name>`, the same way, also `spendAtEnd`; 120 minutes by default                                                                                                                                                                    | no           |
+| Qoder (`acp:qoder`)          | `deep-research` | `/deep-research`, a workflow in the background, read from the `output.json` it writes when it is over (its end is not on the stream); the report is rendered from the result there. `spendAtEnd`: Qoder reports no spend over ACP              |
+| Qoder (`acp:qoder`)          | `swarm`         | `/batch`, workers in git worktrees of their own whose branches it merges, told to finish them inside the turn                                                                                                                                  |
+| CodeBuddy (`acp:codebuddy`)  | `review`        | `/code-review` over the working tree's changes, told to report only (given no instruction it applied its fix)                                                                                                                                  | yes, 2.190.0 |
+| TRAE CLI (`acp:traecli`)     | `review`        | `/review` over the working tree's changes, told to report only                                                                                                                                                                                 | yes, 0.221.0 |
 | Cursor (its own build)       | `best-of-n`     | `/best-of-n`, in worktrees under `~/.cursor`, outside clawo's sandbox; 60 minutes by default                                                                                                                                                   | no           |
 | Cursor (its own build)       | `review`        | `/multi-model-review`                                                                                                                                                                                                                          | no           |
 | Cursor (its own build)       | `goal`          | `/goal`                                                                                                                                                                                                                                        | no           |
@@ -1445,9 +1477,10 @@ only while `cursor-agent` runs the Cursor CLI's own build: on the unified Grok C
 `/deep-research` and `/workflow` run in the background and finish only on the ACP route (`acp:grok`), so those two
 modes are that route's. `auto` calls `acp:grok` for deep research from a session whose engine has no verified deep
 research of its own, though not from one that only reads or has a spend cap over it ([sessions.md](./sessions.md#modes)).
-OpenCode 1, custom engines, A2A agents and the other ACP agents run no mode natively. A command a mode runs is checked
+Qoder's and CodeBuddy's are read from their ACP presets' extensions (`qoder`, `codebuddy`). OpenCode 1, custom
+engines, A2A agents and the other ACP agents run no mode natively. A command a mode runs is checked
 against the session's listing first, so a build that lacks it is refused before anything runs. The weekly sweep
-checks each verified entry's command against the engine's listing (`npx tsx scripts/sweep.ts --no-live`).
+checks each core engine's verified entries against the engine's listing (`npx tsx scripts/sweep.ts --no-live`).
 
 `ultracode` is Claude Code's: on another engine a session that asks for it is refused, pointing to the `workflow`
 mode, which reaches Claude Code's workflows from any session. Claude Code command aliases (`/review` for
@@ -1646,7 +1679,7 @@ Two protocol modes:
 - **Persistent** (`persistent: true`) — long-running subprocess with stream-json I/O over stdin/stdout (like Claude Code). It keeps the conversation; `args.resume` passes `resumeSessionId` when a session is restarted
 - **One-shot** (`persistent: false`, default) — new process spawned per `send()`, with the message on the command line right after `args.print`. Nothing carries over between sends. On Windows, a CLI that runs through `cmd.exe` (an npm `.cmd` shim) cannot take a message containing a newline or an unbalanced double quote this way; use persistent mode
 
-`appendSystemPrompt` goes through `args.appendSystemPrompt` when the config maps it. Without that flag it is put at the top of the first message of a conversation: every message in one-shot mode, the first one in persistent mode unless the session resumed through `args.resume`.
+`appendSystemPrompt` goes through `args.appendSystemPrompt` when the config maps it. Without that flag it is put at the top of the first message of a conversation: in one-shot mode every message, or only the first when the config maps `args.resume` and the CLI reports its session id, so later sends resume that conversation; in persistent mode the first one unless the session resumed through `args.resume`.
 
 `sandboxMode: 'read-only'` needs both `args.permissionMode` and `permissionModes.plan`, the CLI's read-only or plan value. A read-only session runs that value whatever its `permissionMode`, and never gets `args.skipPermissions`. Without them the CLI is never run writable: a persistent session refuses to start, and a one-shot session refuses every send. With both, `permissionMode: 'plan'` makes a session read-only as well: its turns do not wait for the workspace, and an orchestrated session's planner on the engine is held to reading that way.
 
@@ -1662,6 +1695,7 @@ Two protocol modes:
 | `persistent`       | boolean  |          | `true` = persistent subprocess, `false` = one-shot (default) |
 | `args`             | object   | yes      | CLI flag mappings (see below)                                |
 | `permissionModes`  | object   |          | Maps OpenClaw mode names to CLI-specific values              |
+| `effortValues`     | object   |          | Maps effort levels to the CLI's values for `args.effort`; a level it leaves out is not passed |
 | `pricing`          | object   |          | `{ input, output, cached? }` per 1M tokens (see below)       |
 | `contextWindow`    | number   |          | Context window size (default: 200,000)                       |
 | `env`              | object   |          | Extra environment variables for the CLI process              |
@@ -1678,9 +1712,10 @@ command name that is not one word, fails at session start.
 
 Cost is the reported tokens priced at the registry rate for the session's `model`,
 or at its `pricingOverrides` entry when it has one. An unregistered model, or no
-model, is priced at `pricing`, and at the `claude-sonnet-4-6` rate when the engine
-sets none. With no model, a `pricingOverrides` entry for `claude-sonnet-4-6` still
-takes precedence over `pricing`.
+model, is priced at `pricing`, and at the `claude-sonnet-5-5` rate (its
+`pricingOverrides` entry included) when the engine sets none. A `pricingOverrides`
+entry for `claude-sonnet-5-5` does not replace `pricing` for a session with no model:
+it prices that model, not the CLI's own default.
 
 ### args field
 

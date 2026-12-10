@@ -3,6 +3,23 @@
 Milestones of DKB Recomp, newest first. The plan they follow is [bananza-plan.md](bananza-plan.md); open work is in
 the [roadmap issue](https://github.com/Lucas-blip-png/dkb-pc-recomp/issues/10).
 
+## 9 December 2026
+
+- **0.6.0 released (7 December)**, then toward 0.7.0: the plan and the roadmap list only open issues, with a 0.7.0
+  milestone (4fed069c).
+- **The RomFS read straight from the `.nup`** (#545, c52e72e8, c1aa789f): a `.nup` is not encrypted, so
+  `--romfs-in-place` with one writes a 2 MB map instead of the 9 GB `romfs.bin`, and the game reads raw files from
+  their extent and unpacks zstd files when it opens them. A `.nup` made of the whole 3.2.0 RomFS (77,383 files, 37,943
+  zstd) gave the same index and ran the cave at 59.7 fps.
+- **Setup fixes**: the Linux translator build with a space in the temporary folder's path (#702, 6d2cb4e0) and the
+  macOS translator link with Apple's tools (#695, c4b123f7).
+- **#411** at 640x360 reached the 240 fps ceiling in the Emerald Rush challenge for the first time here and played it
+  without a crash. **#6** closed: none of 658 runs since 0.6.0 called an NVN 2 entry point that is accepted and not
+  recorded. **#141**: the Hilltop Layer on 4 logical processors runs at 55 fps, the slow windows left being the game's
+  own code. **#450**: the reporter's recording replays clean here; the readback A/B is asked.
+- Release suite on `bananza`: the cave and the 20 layers all complete at 60 fps (the open-world run was cut short by
+  the machine's memory, not by the game).
+
 ## 3 December 2026
 
 - **Keyboard button prompts** (#637, #370): setup draws the first key bound to each button into a font overlay

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gallery Focus"
+  short_description: "An image-dominant portfolio with a narrow editorial rail,"
+  default_prompt: "Use $gallery-focus to design the requested output while preserving its real content and behavior."

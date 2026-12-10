@@ -376,6 +376,7 @@ mode 下，Skillshare 会拒绝使用了 `fromEnv` 或 `bearerToken` 的 Kilo Co
 OpenCode 和 Kilo Code 使用 `local`/`remote` 类型以及 `{env:VARIABLE}` 引用；Grok 使用
 `${VARIABLE}` 引用。Skillshare 会自动转换这些格式。Claude 的
 `"type": "streamable-http"` 会作为 HTTP 导入。已禁用的连接会阻止导入。
+像 `npx -y foo` 这样把参数写在 `command` 里的条目，会导入为 `npx`，其余部分放入 `args`，并附带警告：Agent 会把 `command` 当作单一可执行文件启动，Windows 上的 Pi 自 1.8.0 起也是如此。第一个词是路径、或含引号的命令保持原样。
 其他没有可移植等价形式的原生选项，例如 Codex 的
 `startup_timeout_sec` 或 Claude Code 的 `alwaysLoad`，会导入到该 Agent 的 [`options`](#agent-options) 下，
 因此 sync 会把它们写回该 Agent，而不会写入其他 Agent。`options` 无法容纳的字段，例如明文凭据或 `null`，
@@ -390,7 +391,8 @@ VS Code Stable 的默认用户文件是：
 
 Global 的 Claude、Codex、Grok、Copilot 和 OpenCode 路径会遵循 `CLAUDE_CONFIG_DIR`、`CODEX_HOME`、
 `GROK_HOME`、`COPILOT_HOME` 和 `OPENCODE_CONFIG_DIR`。`OPENCODE_CONFIG` 不受管理。Amp 和 Goose 在使用其
-`.config` 路径的平台上会遵循 `XDG_CONFIG_HOME`。
+`.config` 路径的平台上会遵循 `XDG_CONFIG_HOME`。设置绝对路径的 `GOOSE_PATH_ROOT` 时，
+Goose 的文件在所有平台上都会移到 `<GOOSE_PATH_ROOT>/config/config.yaml`。
 Project 目标位置是相对于所选项目根目录的。Project 信任、
 server 批准和身份验证仍是接收方 Agent 自身的责任。
 
@@ -1065,6 +1067,7 @@ mcp:
 只能修改现有文件：编辑不能创建、删除或重命名文件。写入是原子的，保留文件的权限模式，
 并与对 source 的其他写入经过相同的链接检查。每次保存都会记录到操作日志中，
 类型为 `mcp serve`，并附带该文件及其旧的和新的 revision，每次审计则记录在审计日志中（`skillshare log --audit`）。
+旧内容会保留在[文件历史](/docs/reference/commands/backup#file-history)中，可以用 `skillshare backup files restore` 找回。
 只要 source 中仍有旧版 `registry.yaml`，就没有任何 skill 可编辑；运行任何其他命令都会迁移它。target 会在下一次 `sync` 时收到更改。
 `skillshare mcp serve --check` 会报告所提供的 skill 中有多少可编辑。
 
@@ -1357,7 +1360,7 @@ Pi 1.0.1 起，Pi 的 `/mcp` 可以在项目中添加只有 `enabled`、`exposur
 
 `piOptions` 保存 Pi 内置 MCP 的其他单个 server 字段。只有 Pi 会收到它们。
 
-- `oauth.clientRegistration` 接受 `dcr`（Pi 默认）或 `cimd`（Pi 1.0.1+）。使用 `cimd` 时不可设置 `clientId` 或 `clientName`；`callbackUrl` 必须使用 HTTP、主机为 `localhost` 或 `127.0.0.1`，路径为 `/callback`。授权服务器必须支持公开客户端的 CIMD。
+- `oauth.clientRegistration` 接受 `auto`（Pi 1.5.0+ 的默认值）、`dcr`（1.5.0 之前的默认值）或 `cimd`（Pi 1.0.1+）。使用 `cimd` 时不可设置 `clientId` 或 `clientName`；`callbackUrl` 必须使用 HTTP、主机为 `localhost` 或 `127.0.0.1`，路径为 `/callback`。授权服务器必须支持公开客户端的 CIMD。
 - `exposure` 接受 `codemode`（Pi 默认）、`codemode-deferred`（`codemode` 的旧名称）、
   `deferred`、`direct` 或 `hidden`。`toolExposure` 把工具名称或通配符映射到上述某个值：精确名称优先，
   其次是第一个匹配的通配符。导入和 JSON/YAML 转换会保留通配符的顺序。`exposure` 也决定

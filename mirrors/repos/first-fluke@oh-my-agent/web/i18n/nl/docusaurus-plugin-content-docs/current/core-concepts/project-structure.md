@@ -11,7 +11,7 @@ Na de installatie van oh-my-agent krijgt je project twee kernbomen: `.agents/` (
 
 ## Representatieve directorystructuur
 
-De boom hieronder toont de gedeelde resources en representatieve domeinskills in detail. De huidige catalogus bevat 32 skilldirectories; weggelaten skills volgen hetzelfde patroon met `SKILL.md` plus optionele `resources/`, `stack/` of een skillspecifieke directory. Beschouw de live `.agents/`-boom als leidend wanneer een gegenereerd of optioneel bestand ontbreekt.
+De boom hieronder toont de gedeelde resources en representatieve domeinskills in detail. Weggelaten skills volgen hetzelfde patroon met `SKILL.md` plus optionele `resources/`, `stack/` of een skillspecifieke directory. Beschouw de live `.agents/`-boom als leidend wanneer een gegenereerd of optioneel bestand ontbreekt.
 
 ```text
 your-project/
@@ -171,7 +171,6 @@ your-project/
 │   │   │   │   └── memory-schema.md
 │   │   │   ├── scripts/
 │   │   │   │   ├── spawn-agent.sh
-│   │   │   │   ├── parallel-run.sh
 │   │   │   │   └── verify.sh
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
@@ -188,19 +187,17 @@ your-project/
 │   │           ├── merge-risk.md
 │   │           └── ...
 │   │
-│   ├── workflows/                    ← 20 process definitions
+│   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
-│   │   ├── orchestrate.md             ← Persistent: automated parallel execution
-│   │   ├── work.md                    ← Persistent: step-by-step coordination
+│   │   ├── work.md                    ← Persistent: plan, parallel dispatch, QA review
 │   │   ├── ultrawork.md               ← Persistent: 5-phase quality workflow
-│   │   ├── ralph.md                   ← Deprecated alias of oma-mode
 │   │   ├── plan.md / brainstorm.md / architecture.md
 │   │   ├── deepinit.md / review.md / security.md / debug.md / design.md
 │   │   ├── scm.md / stack-set.md / convert.md
 │   │   ├── docs.md / explain.md / recap.md / schedule.md / video.md
 │   │   └── ...                         ← Keep this list aligned with `.agents/workflows/`
 │   │
-│   ├── agents/                        ← 12 checked-in subagent definitions
+│   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
 │   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
 │   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
@@ -210,10 +207,8 @@ your-project/
 │   │
 │   ├── results/                       ← Plans, claims, reports, and generated artifacts
 │   ├── state/                         ← Active workflow state files
-│   │   ├── orchestrate-state-{sessionId}.json ← (exists only while the workflow is active)
-│   │   ├── work-state-{sessionId}.json
+│   │   ├── work-state-{sessionId}.json    ← (exists only while the workflow is active)
 │   │   ├── ultrawork-state-{sessionId}.json
-│   │   ├── ralph-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
 │   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
@@ -266,20 +261,19 @@ Dit is de kernmap. Alles wat agenten nodig hebben, staat hier. Het is de enige m
 - `language`: code voor de antwoordtaal (en, ko, ja, zh, es, fr, de, pt, ru, nl, pl)
 - `date_format`: tijdstempelformaat (`ISO`, `US` of `EU`; standaard `ISO`)
 - `timezone`: IANA-tijdzone-identificator; weggelaten waarden gebruiken de tijdzone van het systeem
-- `model_preset`: actieve sleutel voor de modelpreset (`auto` als standaard, of een vaste/aangepaste preset)
+- `model_preset`: actieve sleutel voor de modelpreset (`auto` als standaard, of een vaste ingebouwde preset)
 - `providers`: capability-providers voor docs, web, code-intelligence en semantic memory
 - `auto_update_cli`: CLI automatisch op de achtergrond bijwerken (standaard `true`, uitschakelen met `false`)
 - `telemetry`: opt-in voor telemetrie van vendors (standaard `false`)
 - `mcp.devtools_browsers`: optionele browserlijst; als de sleutel ontbreekt, blijven bestaande vermeldingen behouden
 - `agents`: gedeeltelijke overschrijvingen per agent (alleen objecten van het type `AgentSpec`)
 - `models`: door de gebruiker gedefinieerde modelslugs
-- `custom_presets`: optionele aangepaste presets met optionele `extends:`
 
 Deze lijst behandelt de meest gebruikte sleutels. Zie de [configuratiereferentie](../guide/configuration-reference.md) voor de ondersteunde sleutels, hun types en standaardwaarden, en [oma-config-semantiek](../guide/oma-config-semantics.md) voor hoe de bestanden `.yaml` en de lokale overlay worden gecombineerd.
 
 ### skills/
 
-Hier staat de skillkennis. De huidige catalogus bevat 32 skilldirectories plus gedeelde `_shared`-resources; de preset `all` wordt afgeleid van de live skillboom.
+Hier staat de skillkennis. Hier staan de skilldirectories plus gedeelde `_shared`-resources; de preset `all` wordt afgeleid van de live skillboom.
 
 **`_shared/`**: resources die alle agenten gebruiken:
 - `core/`: uitvoeringsbeleid, regels voor code-intelligence, routering, context loading, promptstructuur, clarification protocol, contextbudget, moeilijkheidsinschatting, kwaliteitsprincipes, testaanpak, vendordetectie, sessiemetrics, algemene checklist, lessons learned en API-contracttemplates
@@ -293,19 +287,19 @@ Hier staat de skillkennis. De huidige catalogus bevat 32 skilldirectories plus g
 
 ### workflows/
 
-20 Markdown-bestanden definiëren het gedrag van slashcommando's. Elk bestand bevat:
+Markdown-bestanden definiëren het gedrag van slashcommando's. Elk bestand bevat:
 - YAML-frontmatter met `description`
 - Een verplichte regelsectie (antwoordtaal, volgorde van stappen, vereiste MCP-tools)
 - Instructies voor vendordetectie
 - Een stapsgewijs uitvoeringsprotocol
 - Gate-definities (voor persistente workflows)
 
-Persistente workflows: `oma-mode.md`, `orchestrate.md`, `work.md`, `ultrawork.md` en `ralph.md`.
+Persistente workflows: `oma-mode.md`, `work.md` en `ultrawork.md`.
 Niet-persistente workflows zijn `plan.md`, `brainstorm.md`, `architecture.md`, `deepinit.md`, `review.md`, `security.md`, `debug.md`, `design.md`, `scm.md`, `stack-set.md`, `convert.md`, `docs.md`, `explain.md`, `recap.md`, `schedule.md` en `video.md`.
 
 ### agents/
 
-De 12 subagentdefinitiebestanden worden gebruikt bij het spawnen via de Agent-tool van Claude Code of via de CLI, plus instellingen per vendor in `variants/`. Elk bestand bevat:
+De subagentdefinitiebestanden worden gebruikt bij het spawnen via de Agent-tool van Claude Code of via de CLI, plus instellingen per vendor in `variants/`. Elk bestand bevat:
 - Frontmatter: `name`, `description`, `skills` (welke skill moet worden geladen)
 - Verwijzing naar het uitvoeringsprotocol (result contract en rungebonden resultaatbestand)
 - Architectuuroverzicht
@@ -314,17 +308,17 @@ De 12 subagentdefinitiebestanden worden gebruikt bij het spawnen via de Agent-to
 
 ### plan-\{sessionId\}.json
 
-Wordt gegenereerd door de workflow `/plan` en bevat het gestructureerde plan met taken, agenttoewijzingen, prioriteiten, afhankelijkheden en acceptatiecriteria. `/orchestrate` en `/work` gebruiken dit plan. Het bijbehorende leesbare overzicht staat in `docs/plans/work/{NNN}-{name}.md` (levenscyclus via het veld `Status`). Bewaarde voorstellen voor een aanpak en beslissingen staan in `docs/decisions/{NNN}-{name}.md`.
+Wordt gegenereerd door de workflow `/plan` en bevat het gestructureerde plan met taken, agenttoewijzingen, prioriteiten, afhankelijkheden en acceptatiecriteria. `/work` gebruikt dit plan. Het bijbehorende leesbare overzicht staat in `docs/plans/work/{NNN}-{name}.md` (levenscyclus via het veld `Status`). Bewaarde voorstellen voor een aanpak en beslissingen staan in `docs/decisions/{NNN}-{name}.md`.
 
 ### state/
 
 Actieve statusbestanden voor persistente workflows. Deze JSON-bestanden bestaan alleen zolang een persistente workflow draait. Als je ze verwijdert (of "workflow done" zegt), deactiveer je de workflow.
 
-De subdirectory `state/memories/` is de canonieke store voor coördinatiegeheugen: sessiestatus van de orchestrator, taakbord, voortgangs- en resultaatbestanden per agent, sessiemetrics en kostentelemetrie. Dashboards bewaken deze directory en de CLI zoekt hier eerst (oudere projecten vallen terug op de legacy-directory `.serena/memories/`). Zie [.agents/state/memories/: runtimestatus](#agentsstatememories-runtime-state) hieronder.
+De subdirectory `state/memories/` is de canonieke store voor coördinatiegeheugen: sessiestatus van de orchestrator, taakbord, voortgangs- en resultaatbestanden per agent, sessiemetrics en kostentelemetrie. De CLI zoekt hier eerst (oudere projecten vallen terug op de legacy-directory `.serena/memories/`). Zie [.agents/state/memories/: runtimestatus](#agentsstatememories-runtime-state) hieronder.
 
 ### results/
 
-Agentresultaatbestanden. Voltooide agenten maken ze aan met status (completed/failed), samenvatting, gewijzigde bestanden en een checklist met acceptatiecriteria. De orchestrator leest ze tijdens het verzamelen en dashboards gebruiken ze voor monitoring.
+Agentresultaatbestanden. Voltooide agenten maken ze aan met status (completed/failed), samenvatting, gewijzigde bestanden en een checklist met acceptatiecriteria. De orchestrator leest ze tijdens het verzamelen.
 
 ### mcp.json
 
@@ -447,7 +441,7 @@ Je kunt elke handlerketen met een echte payload uitvoeren zonder de live agentse
 
 ```bash
 # Inspect what keyword-detector injects for a given prompt
-echo '{"prompt":"orchestrate the auth feature","cwd":"/path/to/project"}' \
+echo '{"prompt":"ultrawork the auth feature","cwd":"/path/to/project"}' \
   | oma hook run --vendor claude --event UserPromptSubmit
 
 # Test a pre_tool block (Bash tool)
@@ -477,7 +471,7 @@ Subagentdefinities in het formaat voor de Agent-tool van Claude Code, gegenereer
 
 ## .agents/state/memories/: runtimestatus {#agentsstatememories-runtime-state}
 
-Hier schrijven agenten hun voortgang tijdens orchestratiesessies. Dit is de canonieke store voor coördinatiegeheugen; de CLI zoekt hier eerst en valt terug op de legacy-directory `.serena/memories/` voor projecten die vóór de verhuizing zijn gemaakt. Sessies en taakborden bevatten de sessie-ID; voortgangs- en resultaatbestanden bevatten agent, taak, run en sessie-ID. Dashboards volgen deze directory voor realtime-updates.
+Hier schrijven agenten hun voortgang tijdens orchestratiesessies. Dit is de canonieke store voor coördinatiegeheugen; de CLI zoekt hier eerst en valt terug op de legacy-directory `.serena/memories/` voor projecten die vóór de verhuizing zijn gemaakt. Sessies en taakborden bevatten de sessie-ID; voortgangs- en resultaatbestanden bevatten agent, taak, run en sessie-ID.
 
 | Bestand | Eigenaar | Doel |
 |------|-------|---------|

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `modelscope/ms-swift` — 26 default patterns, 4 followed patterns, 5 file(s) materialized.
+Mirror of `modelscope/ms-swift` — 26 default patterns, 4 followed patterns, 13 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `modelscope/ms-swift` — 26 default patterns, 4 followed patterns, 5 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 5 |
+| Files         | 13 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,10 +63,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 3 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 4 | → | [`CONTRIBUTING_CN.md`](CONTRIBUTING_CN.md) |
-| 5 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 2 | ✓ | [`skills/swift-usage/cli-reference.md`](skills/swift-usage/cli-reference.md) |
+| 3 | ✓ | [`skills/swift-usage/components.md`](skills/swift-usage/components.md) |
+| 4 | ✓ | [`skills/swift-usage/custom-data.md`](skills/swift-usage/custom-data.md) |
+| 5 | ✓ | [`skills/swift-usage/plugins.md`](skills/swift-usage/plugins.md) |
+| 6 | ✓ | [`skills/swift-usage/ray-infra.md`](skills/swift-usage/ray-infra.md) |
+| 7 | ✓ | [`skills/swift-usage/recipe-guide.md`](skills/swift-usage/recipe-guide.md) |
+| 8 | ✓ | [`skills/swift-usage/server-client.md`](skills/swift-usage/server-client.md) |
+| 9 | ✓ | [`skills/swift-usage/SKILL.md`](skills/swift-usage/SKILL.md) |
+| 10 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 11 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 12 | → | [`CONTRIBUTING_CN.md`](CONTRIBUTING_CN.md) |
+| 13 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

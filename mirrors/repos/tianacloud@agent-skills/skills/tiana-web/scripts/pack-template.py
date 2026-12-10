@@ -388,6 +388,36 @@ def preflight(snapshot, without_source):
                           "use the dedicated parameter that the function reads for third-party services.")
     variables(metadata.get("site_variables", []), "site_variables", None)
 
+    cf = metadata.get("cloudflare")
+    if "cloudflare" in metadata:
+        if type(cf) is not dict:
+            issue("cloudflare", "requires an object", "declare cloudflare settings in a JSON object or omit this optional field.")
+        else:
+            target = cf.get("hosting_target")
+            if target is not None and target not in ("tiana_site", "cloudflare"):
+                issue("cloudflare.hosting_target", "must be tiana_site or cloudflare", "use 'cloudflare' or 'tiana_site'.")
+            for bool_field in ("tiana_login_enabled", "auth_token_export"):
+                if bool_field in cf and type(cf[bool_field]) is not bool:
+                    issue(f"cloudflare.{bool_field}", "requires a JSON boolean", "use true or false without quotes.")
+            if "proxy_routes" in cf:
+                seen_prefixes = set()
+                for where, route in objects(cf["proxy_routes"], "cloudflare.proxy_routes"):
+                    prefix = string(route.get("prefix", missing), f"{where}.prefix")
+                    fn_key = string(route.get("function_key", missing), f"{where}.function_key")
+                    if prefix is not None:
+                        if not prefix.startswith("/") or any(c in prefix for c in " ?#\r\n\t\\"):
+                            issue(f"{where}.prefix", "requires a path prefix starting with / without spaces or query", "use a route prefix such as /api.")
+                        else:
+                            trimmed = "/" if prefix == "/" else (prefix.rstrip("/") or "/")
+                            if trimmed == "/_tiana" or trimmed.startswith("/_tiana/") or trimmed == "/__tiana_runtime.json":
+                                issue(f"{where}.prefix", "cannot override reserved path /_tiana or /__tiana_runtime.json", "choose a non-reserved route prefix such as /api.")
+                            elif trimmed in seen_prefixes:
+                                issue(f"{where}.prefix", "duplicate proxy route prefix", "keep each route prefix unique.")
+                            else:
+                                seen_prefixes.add(trimmed)
+                    if fn_key is not None and fn_key not in function_keys:
+                        issue(f"{where}.function_key", "references an undeclared function key", "declare this key under functions[].key.")
+
     names = ["showcase/preview.html", "showcase/cover.webp"]
     if not without_source:
         names.append("showcase/prompt.md")
@@ -467,6 +497,9 @@ def pack(source_zip, dist, entry, output, without_source=False):
         raise ValueError("Entry must be a safe relative .js or .mjs path (for example assets/app.js or app.js)")
     if "data/" + entry not in site:
         raise ValueError("Build is missing its fixed entry")
+    cf_meta = metadata.get("cloudflare")
+    if isinstance(cf_meta, dict) and cf_meta.get("hosting_target") == "cloudflare" and "data/index.html" not in site:
+        raise ValueError("Cloudflare templates require dist/index.html")
     validate_site_variables(metadata, site)
     compiled = archive(site)
     if len(compiled) > MAX_FILE:
@@ -484,7 +517,7 @@ def pack(source_zip, dist, entry, output, without_source=False):
         files["icon.png"] = site["data/icon.png"]
     files["site.tweb"] = compiled
     manifest = {"metadata": metadata, "entry": entry, "database_required": metadata["database_required"], "variables": variables}
-    for field in ("private_database", "web_repository", "repositories", "functions", "site_variables"):
+    for field in ("private_database", "web_repository", "repositories", "functions", "site_variables", "cloudflare"):
         if field in metadata:
             manifest[field] = metadata[field]
     files["install.json"], file_manifest_digest = encode_install_manifest(manifest, seeds)

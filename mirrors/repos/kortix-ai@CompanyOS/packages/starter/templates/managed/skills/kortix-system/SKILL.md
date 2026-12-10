@@ -200,7 +200,7 @@ the Kortix LLM gateway. pi has:
 - `bash`, `read`, `write`, `edit` on `/workspace`; `glob`, `grep`, `question`.
 - The Kortix tools `web_search`, `image_search`, `image_gen`, `scrape_webpage`,
   `show` (`memory` is retired: use the file tools); workspace tools; `codemode`.
-- Subagents through `agent` (the agents your `subagents` grant names; `name` one to message it, `task_stop` stops it); `send_message`, `list_agents`.
+- Subagents through `agent`: any agent of the workspace, in its own session with its own access (`name` one to message it, `task_stop` stops it); `send_message`, `list_agents`. The workspace's rules decide whom you may call: a refusal (`403 agent_boundary`) names the rule.
 - Compaction near the context limit and on demand (`kortix sessions compact <id>`); steering: a message sent during a turn is read at its next step.
 - Slash commands from `commands:` and granted skills; pi extensions and packages from `extensions:`.
 
@@ -240,7 +240,6 @@ agents:
     permission: { bash: { "git push --force *": ask, "*": allow } }
     tools: "*"                            # "*" is every name; `all` is the same
     skills: "*"                           # omitted = none, Kortix skills too
-    subagents: [researcher]
     commands: [standup]
     extensions: [audit]
     connectors: "*"
@@ -261,8 +260,9 @@ triggers:
 - An agent gets nothing it does not grant. Without `skills` it loads no
   skill, `kortix-system` included. `skills` and `extensions` also take
   `{ exclude: [names] }`: every one but those.
-- A grant is `all`, `none` or a list of registered names. `subagents` names
-  other declared, enabled agents.
+- A grant is `all`, `none` or a list of registered names.
+- What an agent may do to other agents is not in kortix.yaml: a person sets it per agent on its Kortix page.
+  Configure itself: default Allow. Configure other agents: default Block. Call other agents: default Allow; Block for a run with no person behind it, such as a trigger. The API, the CLI, the `kortix` connector, the `agent` tool and change-request merges read these rules; a refusal is `403 agent_boundary`.
 - An agent shows up front (the sidebar and the composer's agent list) only
   with `primary: true`. Add it only when people will talk to that agent
   directly; leave it out otherwise. Every agent can be started by people,

@@ -28,6 +28,7 @@ directed here rather than given a duplicated policy copy.
 - Workflow: `.github/workflows/sweep.yml`.
 - Vision and product boundaries: `VISION.md`.
 - Explainer: `README.md`; state/dashboard repo: `../clawsweeper-state`.
+- Crabbox proof policy and generated skill ownership: `docs/crabbox-proof.md`.
 - Changelog: one-bullet fragments in `changelog.d/`, stitched into
   `CHANGELOG.md` at release time; see
   [`changelog.d/README.md`](changelog.d/README.md).
@@ -100,7 +101,9 @@ not split reports into issue/PR subtrees.
   the maintainer-approved metadata-only `oversized_pull_request` policy:
   drafts, maintainer authorship, and the `maintainer` label do not exempt that
   reason. Its explicit PR exemption labels, `size: accepted-large`, other
-  protected labels, live freshness checks, and apply gates still apply.
+  protected labels, live freshness checks, and apply gates still apply. The separate
+  scoped stale-PR exception is documented in
+  `docs/stalled-pr-close-policies.md`.
 - Leave canonical OpenClaw Mantis locale PRs open; their generated-PR publisher
   owns freshness and auto-merge. See `docs/target-repositories.md` for identity scope.
 - Snapshot or `updated_at` drift blocks apply unless the only change is the

@@ -33,7 +33,6 @@ This table is the authoritative list of installed skills. It is generated from e
 | [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
-| [`oma-monid`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-monid/SKILL.md) | Use Monid's paid-per-call data and AI endpoints (web search/scraping, social media, enrichment, verification, maps, prices) through the OMA bunx wrapper. Use for social listening, people/company enrichment, or content monitoring when a dedicated endpoint fits better than general search. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
 | [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
@@ -58,11 +57,10 @@ This table is the authoritative list of installed skills. It is generated from e
 
 ## Dispatch roles
 
-The runtime dispatches by canonical role. Each role except `orchestrator` has one checked-in definition under `.agents/agents/`, whose `skills:` frontmatter names the skills it loads. The first listed skill owns the task.
+The runtime dispatches by canonical role. Each role has one checked-in definition under `.agents/agents/`, whose `skills:` frontmatter names the skills it loads. The first listed skill owns the task.
 
 | Role | Definition file | Also accepted | Skills |
 |------|-----------------|---------------|--------|
-| `orchestrator` | none (runtime coordination role) | | |
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `design` | `design-reviewer.md` | `design-reviewer` | oma-design |
@@ -591,7 +589,7 @@ These are workflow defaults; model, vendor, parallelism, and budget settings res
 
 **When to use:** Summarizing a day or period of work activity, understanding the flow of work across multiple AI tools, analyzing tool-switching patterns between sessions, preparing daily standups / weekly retros / work logs.
 
-**When NOT to use:** Git commit-based code change retrospective (use `oma retro`), real-time agent monitoring (use `oma dashboard terminal`), productivity metrics (use `oma stats get`).
+**When NOT to use:** Git commit-based code change retrospective (use `oma retro`), real-time agent monitoring (use `oma agent status`), productivity metrics (use `oma stats get`).
 
 **Process:**
 1. Resolve date or time window from natural-language input (today, yesterday, last Monday, explicit date)
@@ -962,7 +960,7 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 
 ## Orchestration flow
 
-When running a multi-agent workflow (`/orchestrate` or `/work`):
+When running a multi-agent workflow (`/work`):
 
 1. **PM agent** decomposes the request into tasks with numeric priority tiers (`1` = no dependencies; lower tiers run first), dependencies, and acceptance criteria. A valid existing plan is reused
 2. **Session initialized**: session ID generated, per-task references selected, and `orchestrator-session-{sessionId}.md` and `task-board-{sessionId}.md` created in the configured memory store
@@ -1003,7 +1001,7 @@ The self-check is mechanical only. Design quality and acceptance criteria are ju
 
 ## Agent definitions
 
-`.agents/agents/` contains 12 checked-in, source-of-truth subagent definitions, one per role in the [Dispatch roles](#dispatch-roles) table. Each file sets the agent's identity and `skills:`, an execution-protocol section that points to the shared execution policy and result contract, and domain rules; some add an architecture or process summary. They are used when spawning subagents through the Task/Agent tool (Claude Code) or the CLI, and OMA projects them into the [native agent files](#native-agent-files) for each runtime.
+`.agents/agents/` contains the checked-in, source-of-truth subagent definitions, one per role in the [Dispatch roles](#dispatch-roles) table. Each file sets the agent's identity and `skills:`, an execution-protocol section that points to the shared execution policy and result contract, and domain rules; some add an architecture or process summary. They are used when spawning subagents through the Task/Agent tool (Claude Code) or the CLI, and OMA projects them into the [native agent files](#native-agent-files) for each runtime.
 
 ---
 
@@ -1037,8 +1035,6 @@ Memory tools are configurable. By default agents read and write these coordinati
 }
 ```
 
-Dashboards (`oma dashboard terminal` and `oma dashboard web`) watch these memory files for real-time monitoring.
-
 ---
 
 ## Related
@@ -1048,4 +1044,3 @@ Dashboards (`oma dashboard terminal` and `oma dashboard web`) watch these memory
 - [Parallel execution](./parallel-execution.md)
 - [Agent results and resume](../guide/agent-results-and-resume.md): the `oma agent begin` → `oma agent verify` → `oma agent finish` lifecycle
 - [Per-agent models](../guide/per-agent-models.md)
-- [Dashboard monitoring](../guide/dashboard-monitoring.md)

@@ -1,0 +1,19 @@
+{
+  "slug": "social-canvas",
+  "name": "Social Canvas",
+  "category": "mobile-apps",
+  "summary": "An immersive, image-led mobile journal with edge-to-edge media and lightweight social controls.",
+  "tags": [
+    "mobile",
+    "community",
+    "content"
+  ],
+  "palette": [
+    "#f7e7e3",
+    "#4c2934",
+    "#a94968",
+    "#e6cbd0"
+  ],
+  "contributor": "vishprometa",
+  "version": "1.1.1"
+}

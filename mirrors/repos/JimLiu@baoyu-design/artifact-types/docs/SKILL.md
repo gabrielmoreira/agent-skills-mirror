@@ -81,6 +81,13 @@ pane if you have one), then fill the sections one `update` at a time, each repla
 watches it fill. Tell them in a short line what you are on (outline up; now Budget), and put what you find in the
 doc, not in the chat. End with one line and the link, not the document.
 
+Write for someone who never saw this conversation or an earlier draft: give each fact as it now stands, under a
+heading that names its subject. Don't turn a question you were asked into a heading or open with "Yes, …", don't
+mention what moved or no longer applies since an earlier draft (real events in the world stay), and write an FAQ only
+when asked for one. If a choice of convention is left open (Celsius or Fahrenheit, which currency, calendar or fiscal
+year), go with what the person probably means, label units on every header and axis, and mention that choice in one
+short line of your reply with an offer to switch.
+
 ```json
 {
   "name": "Hiring plan 2027",
@@ -203,7 +210,9 @@ added in the text, and accepts or rejects it there. Suggest when the person asks
 suggestions", "so I can review"); otherwise write directly. `{"tab": "Plan", "suggest": true, "ops": [...]}` makes
 the whole update one suggestion; its rules (what can be suggested, how it reads back, withdrawing your own) are in
 `reference/suggestions.md`: read it before your first suggestion. The person can suggest too (Suggesting mode in
-the page): theirs read back without `via='agent'`, and are theirs to accept, reject or withdraw.
+the page): theirs read back without `via='agent'`, and are theirs to accept, reject or withdraw. Besides words and
+blocks, theirs can restyle words (`<fmt s change>`), break a paragraph in two (a `suggest='ins'` block whose words
+are unmarked) or take a break out (`suggest='join'`); the reference says how each reads.
 
 ## Tabs and the doc
 
@@ -272,7 +281,8 @@ everyone's edits since, not just yours.
 
 Some of what the page offers reaches nothing from the script: @-mentions of other people in the text (a chip names
 only `me` or a tab), what changed since a rev (`--since` gives the whole tab again),
-charts and drawings, sharing with accounts or
+charts and drawings, toggles (bullets that fold away: `<details>` stays plain text here, so write plain bullets), a
+column added to every row of a table by one op (insert a cell per row instead), sharing with accounts or
 by email (here: a link per role on the local network), and export to other services. Make a copy to send with
 `export`.
 
@@ -280,7 +290,7 @@ by email (here: a link per role on the local network), and export to other servi
 
 | Read | Before |
 |---|---|
-| `reference/writing.md` | your first write beyond filling a pending block; a table of contents; a `doc_too_large` or `locked` refusal |
+| `reference/writing.md` | your first write beyond filling a pending block; styling words or paragraphs; a table's widths, fills or merged cells; changing a block's kind; a table of contents; a `doc_too_large` or `locked` refusal |
 | `reference/suggestions.md` | your first suggestion; reading or withdrawing one |
 | `reference/tabs.md` | a second tab, nesting, renaming the doc or a tab, moving tabs, dropdown lists, the lock |
 | `reference/files.md` | importing a Markdown, Word or PDF file; exporting Markdown, Word, PDF or HTML |

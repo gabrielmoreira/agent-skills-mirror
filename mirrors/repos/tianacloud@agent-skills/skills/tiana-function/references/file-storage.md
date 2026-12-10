@@ -20,7 +20,7 @@ SDK 至少需要 Go 1.25；平台 Go 1.26 工具链满足要求。服务端部�
 
 构造不发请求。`FilesByWebApp` 和 `FilesFromRequest` 返回 `(*files.Client, error)`；`Files` 直接返回客户端。平台已配置 OSS，函数代码无需账号密钥、bucket、endpoint 或租户根路径。
 
-客户端始终属于**函数资源所属租户**，与调用用户的租户无关。填写另一租户的 Web ID 只会选择本函数租户里的同名子目录。共享函数要访问特定 Web，使用 `FilesByWebApp`；使用可信来源 Web 时选 `FilesFromRequest`。同一租户内的 Web 子目录是目录选择，业务访问权限由 handler 根据 `CallerFromRequest` 判断。不要把请求体里的租户、用户或 Web ID 当作授权依据。
+客户端始终属于**函数资源所属租户**，与调用用户的租户无关。填写另一租户的 Web ID 只会选择本函数租户里的同名子目录。共享函数要访问特定 Web，使用 `FilesByWebApp`；使用可信来源 Web 时选 `FilesFromRequest`。同一租户内的 Web 子目录是目录选择，业务访问权限由 handler 根据 `CallerFromRequest` 判断（公网托管（`--mode cloudflare`）不注入站内来源 Web，应使用 `FilesByWebApp(webID)` 选择目录并依据 `tianaauth.PrincipalID(r.Context())` 判断业务访问权限）。不要把请求体里的租户、用户或 Web ID 当作授权依据。
 
 所有方法接收未进行 URL 编码的相对路径，例如 `reports/账单.csv`；列表、元数据和写入回执中的 Path 也相对当前客户端根。路径不能以 `/` 开头，目录段不能为 `.` 或 `..`。`List(ctx, "", ...)` 列当前根；列表分页用返回的 `NextCursor` 原样交回同一个客户端和目录，直到为空。
 

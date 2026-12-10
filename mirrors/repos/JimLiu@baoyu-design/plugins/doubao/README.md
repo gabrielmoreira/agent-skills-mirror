@@ -145,6 +145,10 @@ says what to do in your own terminal: install Open Artifacts Desktop, or run
 `npm install -g @openartifactsai/cli@<version>` and then `open-artifacts daemon restart`; for the pin,
 `open-artifacts runtime pin --clear`.
 
+A `hook` command never downloads: an app gives a hook seconds (MiniMax Code stops one after 10), so with no runtime
+here it ends at once, saying nothing. Doubao Work runs no hooks of a personal plugin; the rule comes from the launcher
+this plugin shares with [MiniMax Code's](../minimax/README.md) (`packages/daemon/src/light-launcher.ts`).
+
 To see which runtime runs, without downloading or starting anything:
 
 ```bash

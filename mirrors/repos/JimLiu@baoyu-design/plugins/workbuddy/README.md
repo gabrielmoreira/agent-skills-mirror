@@ -121,6 +121,10 @@ task's runtime, its MCP servers included, 30 seconds after a turn ends (`WORKBUD
 plugin's MCP server stops then and starts again with the next turn, and `SessionStart` runs at the start of every
 turn; the daemon keeps running. That is normal.
 
+The artifact's page knows the task is there by these hooks: once one of them ran it shows the task as idle, as working
+while a turn works on the artifact, and as offline only after two hours with no hook (no new turn), or before any hook
+of the task ran.
+
 The hooks answer in Claude Code's format (`hookSpecificOutput.additionalContext`, and `decision: "block"` on `Stop`):
 the profile's hook dialect is `claude-code`.
 

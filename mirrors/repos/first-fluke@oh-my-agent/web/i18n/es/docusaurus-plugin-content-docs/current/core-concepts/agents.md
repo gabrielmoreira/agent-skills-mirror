@@ -33,7 +33,6 @@ Esta tabla es la lista autorizada de habilidades instaladas. `cli/scripts/genera
 | [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
-| [`oma-monid`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-monid/SKILL.md) | Use Monid's paid-per-call data and AI endpoints (web search/scraping, social media, enrichment, verification, maps, prices) through the OMA bunx wrapper. Use for social listening, people/company enrichment, or content monitoring when a dedicated endpoint fits better than general search. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
 | [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
@@ -58,11 +57,10 @@ Esta tabla es la lista autorizada de habilidades instaladas. `cli/scripts/genera
 
 ## Roles de despacho {#dispatch-roles}
 
-El runtime despacha por rol canónico. Cada rol, salvo `orchestrator`, tiene una definición registrada en `.agents/agents/`, cuyo frontmatter `skills:` nombra las habilidades que carga. La primera habilidad de la lista es la responsable de la tarea.
+El runtime despacha por rol canónico. Cada rol tiene una definición registrada en `.agents/agents/`, cuyo frontmatter `skills:` nombra las habilidades que carga. La primera habilidad de la lista es la responsable de la tarea.
 
 | Rol | Archivo de definición | También se acepta | Habilidades |
 |-----|-----------------------|-------------------|-------------|
-| `orchestrator` | ninguno (rol de coordinación de runtime) | | |
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
@@ -590,7 +588,7 @@ Estos son valores predeterminados del flujo; la configuración de modelo, provee
 
 **Cuándo usar:** Resumir la actividad de trabajo de un día o período, entender el flujo de trabajo a través de múltiples herramientas de IA, analizar patrones de cambio de herramientas entre sesiones, preparar standups diarios / retros semanales / registros de trabajo.
 
-**Cuándo NO usar:** Retrospectiva de cambios de código basada en commits de Git (usar `oma retro`), monitoreo en tiempo real de agentes (usar `oma dashboard terminal`), métricas de productividad (usar `oma stats get`).
+**Cuándo NO usar:** Retrospectiva de cambios de código basada en commits de Git (usar `oma retro`), monitoreo en tiempo real de agentes (usar `oma agent status`), métricas de productividad (usar `oma stats get`).
 
 **Proceso:**
 1. Resolver fecha o ventana de tiempo desde entrada en lenguaje natural (today, yesterday, last Monday, fecha explícita)
@@ -961,7 +959,7 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 
 ## Flujo de orquestación {#orchestration-flow}
 
-Al ejecutar un flujo multiagente (`/orchestrate` o `/work`):
+Al ejecutar un flujo multiagente (`/work`):
 
 1. **Agente PM** descompone la solicitud en tareas con niveles de prioridad numéricos (`1` = sin dependencias; los niveles más bajos se ejecutan primero), dependencias y criterios de aceptación. Se reutiliza un plan existente válido
 2. **Sesión inicializada:** ID de sesión generado, referencias por tarea seleccionadas, y `orchestrator-session-{sessionId}.md` y `task-board-{sessionId}.md` creados en el almacén de memoria configurado
@@ -1002,7 +1000,7 @@ La autoverificación es solo mecánica. La calidad del diseño y los criterios d
 
 ## Definiciones de agentes {#agent-definitions}
 
-`.agents/agents/` contiene 12 definiciones de subagentes registradas que son la fuente de verdad, una por cada rol de la tabla [Roles de despacho](#dispatch-roles). Cada archivo establece la identidad del agente y `skills:`, una sección de protocolo de ejecución que apunta a la política de ejecución y al contrato de resultados compartidos, y reglas de dominio; algunos añaden un resumen de arquitectura o de proceso. Se usan al generar subagentes mediante la herramienta Task/Agent (Claude Code) o la CLI, y OMA los proyecta en los [archivos nativos de agentes](#native-agent-files) de cada runtime.
+`.agents/agents/` contiene las definiciones de subagentes registradas que son la fuente de verdad, una por cada rol de la tabla [Roles de despacho](#dispatch-roles). Cada archivo establece la identidad del agente y `skills:`, una sección de protocolo de ejecución que apunta a la política de ejecución y al contrato de resultados compartidos, y reglas de dominio; algunos añaden un resumen de arquitectura o de proceso. Se usan al generar subagentes mediante la herramienta Task/Agent (Claude Code) o la CLI, y OMA los proyecta en los [archivos nativos de agentes](#native-agent-files) de cada runtime.
 
 ---
 
@@ -1036,8 +1034,6 @@ Las herramientas de memoria son configurables. Por defecto los agentes leen y es
 }
 ```
 
-Los dashboards (`oma dashboard terminal` y `oma dashboard web`) observan estos archivos de memoria para monitoreo en tiempo real.
-
 ---
 
 ## Relacionado {#related}
@@ -1047,4 +1043,3 @@ Los dashboards (`oma dashboard terminal` y `oma dashboard web`) observan estos a
 - [Ejecución en paralelo](./parallel-execution.md)
 - [Resultados y reanudación de agentes](../guide/agent-results-and-resume.md): el ciclo de vida `oma agent begin` → `oma agent verify` → `oma agent finish`
 - [Modelos por agente](../guide/per-agent-models.md)
-- [Monitoreo del dashboard](../guide/dashboard-monitoring.md)

@@ -1,10 +1,10 @@
 ---
 name: tiana-web
-description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户要求制作账单、笔记、日历或其他 Web app 时使用；根据实时模板目录和需求决定采用模板或直接开发，并按业务选择直接连接 SQLite 或通过后端服务访问数据库。用户要求管理应用分享或自动批准、把已有 Web app 发布为模板、分享可安装应用链接，或查看、管理统一模板及从模板取得源码时也使用。
+description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户要求制作账单、笔记、日历或其他 Web app 时使用；根据实时模板目录和需求决定采用模板或直接开发，并按业务选择直接连接 SQLite 或通过后端服务访问数据库。用户要求“部署到公网”“让公网可访问”“对外发布”或为公网应用按需接入登录认证时也必须使用。用户要求管理应用分享或自动批准、把已有 Web app 发布为模板、分享可安装应用链接，或查看、管理统一模板及从模板取得源码时也使用。
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.34"
+  version: "1.0.40"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-web
 ---
@@ -40,15 +40,38 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 
 ## 允许他人使用当前应用
 
+> 注：仅适用于 `tiana_site` 站内托管；公网托管应用请直接分享返回的公网地址（`production_url`）。
+
 用户要求开启或关闭应用分享、自动批准，或取得申请使用链接时，阅读[应用访问分享](references/app-sharing.md)，通过 `web share get/set` 查询和修改。发布应用、分享设置和自动批准分别确认；按用户要求修改相应设置。
 
+## 发布到公网（边缘公网托管与内置登录）
+
+> **模式二选一分流（公网 vs 站内）**：凡涉及公网部署 / 边缘公网托管的任务，走本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md) 流程，**禁止混用标准 `tiana_site` 站内托管写法**——**不要**套用 `references/index.html`、`references/csr-apps.md` 的 Vite 库模式与 `export function mount()`、`./_tiana/session`、`window.tiana.*` 或 `references/backend-apps.md` 的 `context.functions.fetch`。公网应用统一使用标准浏览器静态 SPA（根目录 `index.html`）+ 内置登录 `/_tiana/auth/*`（或无 Function 时 `POST /_tiana/db/v3/pipeline`）；调用 Go Function 时**默认使用同源 `fetch('/api/...')` + `--proxy-route`**，仅当用户明确提出**「函数直连」「直连后端服务」「不走边缘代理」或「节省边缘代理额度」**时，才按 [公网托管与内置 Tiana 登录](references/public-web-hosting.md#4-函数直连模式不走边缘代理) 改为浏览器直连 Function Endpoint（同时覆盖支持与不支持内置 Tiana 登录两种分支）。**未明确要求公网发布时，默认走 `tiana_site` 站内托管（即使当前空间已绑定公网托管账号也不要擅自切到公网托管）。**
+
+当用户提出“部署到公网”“让公网可访问”“生成公网链接给外部访客用”“对外发布”等公网发布诉求时，**必须先阅读 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)**，并按其中的端到端工作流主动完成以下全套改造与部署（不要把配置细节推给用户手写）：
+
+1. **改造 WebApp 以适配公网托管**：
+   - 确认前端为独立构建的静态／SPA 目录（根目录包含 `index.html`，不强依赖 Tiana Site 专属运行时）；
+   - **纯静态/直连 SQLite 应用（无需强制改造 Function）**：若应用原本没有 Function、而是前端直连绑定的 SQLite，边缘入口已内置同源 SQLite 代理 `/_tiana/db`（`POST /_tiana/db/v3/pipeline`，凭据保存在边缘 Secret 中，严禁写入前端源码），前端将 `sqlFetch` 地址切为同源 `/_tiana/db/v3/pipeline` 即可（仅当需要按用户隔离数据、后端权限校验或私有服务端逻辑时，才改用 `tiana-function` + `/api/...`；若用户明确要求「函数直连 / 直连后端服务 / 不走边缘代理」，则不走 `/api` 代理而直连 Function Endpoint）；
+   - 根据业务场景**按需接入默认开启的 Built-In Tiana Login**：公开或免登录页面直接不跳转登录（如需网关禁用传 `--tiana-login=false`）；需要个人数据隔离、提交写操作鉴权或受限管理后台时，前端接入 `/_tiana/auth/me` 与 `/_tiana/auth/login`，配合 Go Function 引入 `github.com/tianacloud/sdk-go/tianaauth` 做离线验签（直连 Function 时额外开启 `--auth-token-export` 并通过 `/_tiana/auth/token` 取令牌放入 `X-App-Session`）。
+2. **主动引导完成空间级公网托管账号连接**：
+   - 先用 `tiana cf status --json` 或 `tiana web hosting set WEB_ID --mode cloudflare --json` 检查绑定状态；若未绑定，直接把 CLI 返回的 `handoff_url` 交接链接发给用户引导浏览器 OAuth 授权，确认 `bound` 后继续部署。
+3. **发布静态内容并安装公网边缘入口**：
+   - 通过 `tiana web publish`、`tiana web hosting set --mode cloudflare` 与 `tiana web cf install-entry` 完成上线：默认使用 `--proxy-route /api=FUNCTION_ID`；若用户要求「函数直连 / 直连后端服务」，则先签发单实例 Function Token 并写入前端，再不传 `--proxy-route`（或传 `--clear-proxy-routes`），按需传 `--auth-token-export`（启用 Tiana 登录）或 `--tiana-login=false`（不启用 Tiana 登录）。交付返回的公网地址（`production_url`），并说明公网托管模式（`--mode cloudflare`）不支持微信小程序展示。
+
+> **公网托管流程到此结束**：凡公网托管任务，按本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)（涉及 Go 后端时配合 `tiana-function`）即可完成全部改造、发布与验收。**不要**继续往下执行仅适用于 `tiana_site` 站内托管的模板查询、`backend-apps.md`、`csr-apps.md` 库模式、`context.files` 与小程序三入口交付。
+
 ## 开发与普通发布：查询当前模板目录
+
+> 仅适用于 `tiana_site` 站内托管（默认）；公网部署无需执行本节。
 
 **每次创建、修改或普通发布 Web 应用，都必须实际执行 `tiana web list-template --json`。同一会话之前查过、记得某个模板、用户未提模板，都不能代替这次调用。** 有 `data.next_cursor` 时，以 `--after CURSOR` 继续查询本次需求需要的目录页。检查命令实际成功；当前目录不可用时说明结果并按通用方式继续，不能从旧列表选包。
 
 用户只需描述应用。根据本次返回的 `template_id`、`display_name`、`description` 及 `current_version.has_source` 判断核心功能、数据模型、是否可获取源码与可定制范围：合适的模板可加速制作，局部差异在工程中修改；没有合适模板就直接开发。已有工程继续修改自己的工程。以需求为依据决定，不要求用户选择模板，也不硬编码模板名称或模板版本。
 
 ## 选择数据访问方式
+
+> 仅适用于 `tiana_site` 站内托管；公网托管应用的数据与后端选择见 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)。
 
 简单应用优先直接访问 SQLite。复杂业务、敏感数据或配置、需要限制用户可见数据时，采用后端服务，必须阅读[带后端服务的 Web 开发流程](references/backend-apps.md)。默认复用 Web 的 Git，后端私有数据库不绑定 Web。
 
@@ -60,11 +83,15 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 
 ## 展示当前用户
 
+> 注：本节仅适用于 `tiana_site` 站内托管；公网托管请按 [公网托管与内置 Tiana 登录](references/public-web-hosting.md) 读取 `/_tiana/auth/me` 与后端 `tianaauth.PrincipalID(r.Context())`。
+
 应用需要展示登录用户、昵称或区分用户与应用所属租户时，阅读[当前用户信息](references/csr-apps.md#当前用户信息)，使用同源会话接口取得实际字段。
 
 需要 App 作者专属界面或初始权限管理时，用会话的 `is_app_owner` 判断当前用户是否为该 Web 的创建者，具体见[App 作者判断](references/csr-apps.md#app-作者判断)。后端权限校验交由 Tiana Function 的 `caller.IsAppOwner()`，前端只控制展示。
 
 ## 创建、初始化和发布
+
+> 注：本节（包括 `references/index.html`、`csr-apps.md` 库模式/`mount()`、`context.functions.fetch` 与小程序三入口交付）仅适用于 `tiana_site` 站内托管；**公网托管任务禁止套用**，请按上方「发布到公网」与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md) 执行。
 
 1. 阅读 [Web 开发与发布](references/csr-apps.md)；前端直连模式转 `tiana-sqlite` 技能，按其“JavaScript 数据库连接”指引确认目标实例、分支、SDK 与连接方式，再回到本流程接入前端。新应用默认为本次需求创建所需的 SQLite 和 Git 实例，并等待就绪、保存实际 ID；仅在用户明确指定已有实例时核实后复用。修改已有工程时沿用其已确认绑定。实例名称按当前应用命名，模板变量使用 CLI 回执中的 ID。先确定最终入口路径；创建 Web 时用 `--entry` 固定入口，按所选访问方式配置数据库或后端服务绑定，并配置 Git 绑定，并等就绪。Web ID 取 `web create` 返回的 `data.id`。
 2. 采用模板时，先确认该项的 `current_version.has_source` 为 `true`，再使用目录返回的 `template_id` 执行 `tiana web init-template TEMPLATE_ID --dir PROJECT_DIR --json`（无源码模板仅支持平台安装，不支持源码做同款）。PROJECT_DIR 是用户项目的不存在目录，位于技能安装目录之外。CLI 下载并原样解压；按 [模板初始化](references/template-init.md)读取工程根部 `metadata.json`，由 Agent 完成全部变量替换及 SQLite 数据初始化。
@@ -74,5 +101,7 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 6. 按用户需求完成交互和定制。采用后端服务时，先完成[后端交接与接入验证](references/backend-apps.md)，再交付可用前端。安装依赖并从确定源码提交构建；转 `tiana-git` 技能完成源码同步，带回 Git 实例 ID、完整提交号和远端同步结果后，用 `web publish` 发布当前归档，再用 `web status --publish-id` 核对。除非用户仅要求本地开发，按[发布结果交付](references/csr-apps.md#发布结果交付)展示本次返回的浏览器、管理和小程序三个入口链接，并报告资源 ID 和对应源码提交；未验证的阶段如实说明。
 
 ## 素材、文件上传、预览与下载
+
+> 注：`context.files` 仅适用于 `tiana_site` 站内托管；公网托管应用的文件访问由 Go Function 按 `tiana-function` 的文件存储指引代理。
 
 应用有外置素材或用户文件时，阅读[WebApp 文件存储](references/files.md)，核对配套目标环境后使用平台提供的 `context.files`。先创建 WebApp 获得 ID 即可本地预览，无需先发布；文件路径相对于该 WebApp 的目录。没有上传 UI 的应用也须核对预置素材，不能依赖作者的文件链接。

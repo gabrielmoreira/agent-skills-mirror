@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mvschwarz/openrig` — 26 default patterns, 0 followed patterns, 136 file(s) materialized.
+Mirror of `mvschwarz/openrig` — 26 default patterns, 0 followed patterns, 138 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mvschwarz/openrig` — 26 default patterns, 0 followed patterns, 136 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 136 |
+| Files         | 138 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -121,80 +121,82 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 60 | ✓ | [`packages/daemon/specs/agents/shared/skills/process/systematic-debugging/SKILL.md`](packages/daemon/specs/agents/shared/skills/process/systematic-debugging/SKILL.md) |
 | 61 | ✓ | [`packages/daemon/specs/agents/shared/skills/process/test-driven-development/SKILL.md`](packages/daemon/specs/agents/shared/skills/process/test-driven-development/SKILL.md) |
 | 62 | ✓ | [`packages/daemon/specs/agents/shared/skills/process/verification-before-completion/SKILL.md`](packages/daemon/specs/agents/shared/skills/process/verification-before-completion/SKILL.md) |
-| 63 | ✓ | [`plugins/claude-directory/skills/working-with-an-openrig-team/SKILL.md`](plugins/claude-directory/skills/working-with-an-openrig-team/SKILL.md) |
-| 64 | ✓ | [`skills/_canonical/core/agent-starters/SKILL.md`](skills/_canonical/core/agent-starters/SKILL.md) |
-| 65 | ✓ | [`skills/_canonical/core/agent-startup-and-context-ingestion/SKILL.md`](skills/_canonical/core/agent-startup-and-context-ingestion/SKILL.md) |
-| 66 | ✓ | [`skills/_canonical/core/cross-host-rig-commands/SKILL.md`](skills/_canonical/core/cross-host-rig-commands/SKILL.md) |
-| 67 | ✓ | [`skills/_canonical/core/human-in-the-loop/SKILL.md`](skills/_canonical/core/human-in-the-loop/SKILL.md) |
-| 68 | ✓ | [`skills/_canonical/core/messaging-the-human/SKILL.md`](skills/_canonical/core/messaging-the-human/SKILL.md) |
-| 69 | ✓ | [`skills/_canonical/core/openrig-architect/SKILL.md`](skills/_canonical/core/openrig-architect/SKILL.md) |
-| 70 | ✓ | [`skills/_canonical/core/openrig-cmux/SKILL.md`](skills/_canonical/core/openrig-cmux/SKILL.md) |
-| 71 | ✓ | [`skills/_canonical/core/openrig-herdr/SKILL.md`](skills/_canonical/core/openrig-herdr/SKILL.md) |
-| 72 | ✓ | [`skills/_canonical/core/openrig-skills/SKILL.md`](skills/_canonical/core/openrig-skills/SKILL.md) |
-| 73 | ✓ | [`skills/_canonical/core/openrig-software-factory/references/worked-example.md`](skills/_canonical/core/openrig-software-factory/references/worked-example.md) |
-| 74 | ✓ | [`skills/_canonical/core/openrig-software-factory/SKILL.md`](skills/_canonical/core/openrig-software-factory/SKILL.md) |
-| 75 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/backup-sqlite.mjs`](skills/_canonical/core/openrig-upgrade/scripts/backup-sqlite.mjs) |
-| 76 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/inspect-upgrade.mjs`](skills/_canonical/core/openrig-upgrade/scripts/inspect-upgrade.mjs) |
-| 77 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/migrate-telemetry-state-0.5.9.mjs`](skills/_canonical/core/openrig-upgrade/scripts/migrate-telemetry-state-0.5.9.mjs) |
-| 78 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/refresh-managed-plugin.mjs`](skills/_canonical/core/openrig-upgrade/scripts/refresh-managed-plugin.mjs) |
-| 79 | ✓ | [`skills/_canonical/core/openrig-upgrade/SKILL.md`](skills/_canonical/core/openrig-upgrade/SKILL.md) |
-| 80 | ✓ | [`skills/_canonical/core/rig-bundles-and-shareable-artifacts/SKILL.md`](skills/_canonical/core/rig-bundles-and-shareable-artifacts/SKILL.md) |
-| 81 | ✓ | [`skills/_canonical/core/rig-lifecycle/SKILL.md`](skills/_canonical/core/rig-lifecycle/SKILL.md) |
-| 82 | ✓ | [`skills/_canonical/core/session-source-fork/SKILL.md`](skills/_canonical/core/session-source-fork/SKILL.md) |
-| 83 | ✓ | [`skills/_canonical/core/specification-system/SKILL.md`](skills/_canonical/core/specification-system/SKILL.md) |
-| 84 | ✓ | [`skills/_canonical/core/topology-mutation-and-seat-management/SKILL.md`](skills/_canonical/core/topology-mutation-and-seat-management/SKILL.md) |
-| 85 | ✓ | [`skills/_canonical/core/watchdog/SKILL.md`](skills/_canonical/core/watchdog/SKILL.md) |
-| 86 | ✓ | [`skills/_canonical/core/working-with-an-openrig-team/SKILL.md`](skills/_canonical/core/working-with-an-openrig-team/SKILL.md) |
-| 87 | ✓ | [`skills/_canonical/pm/backlog-capture/SKILL.md`](skills/_canonical/pm/backlog-capture/SKILL.md) |
-| 88 | ✓ | [`skills/_canonical/pm/context-builder/SKILL.md`](skills/_canonical/pm/context-builder/SKILL.md) |
-| 89 | ✓ | [`skills/_canonical/pm/exec-summary/SKILL.md`](skills/_canonical/pm/exec-summary/SKILL.md) |
-| 90 | ✓ | [`skills/_canonical/pm/office-hours/SKILL.md`](skills/_canonical/pm/office-hours/SKILL.md) |
-| 91 | ✓ | [`skills/_canonical/pm/plan-review/SKILL.md`](skills/_canonical/pm/plan-review/SKILL.md) |
-| 92 | ✓ | [`skills/_canonical/pm/requirements-writer/SKILL.md`](skills/_canonical/pm/requirements-writer/SKILL.md) |
-| 93 | ✓ | [`skills/_canonical/pm/ui-mockup/SKILL.md`](skills/_canonical/pm/ui-mockup/SKILL.md) |
-| 94 | ✓ | [`skills/_canonical/pods/development-team/references/refactoring.md`](skills/_canonical/pods/development-team/references/refactoring.md) |
-| 95 | ✓ | [`skills/_canonical/pods/development-team/SKILL.md`](skills/_canonical/pods/development-team/SKILL.md) |
-| 96 | ✓ | [`skills/_canonical/pods/orchestration-team/SKILL.md`](skills/_canonical/pods/orchestration-team/SKILL.md) |
-| 97 | ✓ | [`skills/_canonical/pods/oversight-team/SKILL.md`](skills/_canonical/pods/oversight-team/SKILL.md) |
-| 98 | ✓ | [`skills/_canonical/pods/review-team/SKILL.md`](skills/_canonical/pods/review-team/SKILL.md) |
-| 99 | ✓ | [`skills/_canonical/process/agent-browser/LICENSE.txt`](skills/_canonical/process/agent-browser/LICENSE.txt) |
-| 100 | ✓ | [`skills/_canonical/process/agent-browser/LOCAL-INSIGHTS.md`](skills/_canonical/process/agent-browser/LOCAL-INSIGHTS.md) |
-| 101 | ✓ | [`skills/_canonical/process/agent-browser/OPENRIG.md`](skills/_canonical/process/agent-browser/OPENRIG.md) |
-| 102 | ✓ | [`skills/_canonical/process/agent-browser/SKILL.md`](skills/_canonical/process/agent-browser/SKILL.md) |
-| 103 | ✓ | [`skills/_canonical/process/context-engineering/SKILL.md`](skills/_canonical/process/context-engineering/SKILL.md) |
-| 104 | ✓ | [`skills/_canonical/process/dogfood/LICENSE.txt`](skills/_canonical/process/dogfood/LICENSE.txt) |
-| 105 | ✓ | [`skills/_canonical/process/dogfood/references/issue-taxonomy.md`](skills/_canonical/process/dogfood/references/issue-taxonomy.md) |
-| 106 | ✓ | [`skills/_canonical/process/dogfood/SKILL.md`](skills/_canonical/process/dogfood/SKILL.md) |
-| 107 | ✓ | [`skills/_canonical/process/dogfood/templates/dogfood-report-template.md`](skills/_canonical/process/dogfood/templates/dogfood-report-template.md) |
-| 108 | ✓ | [`skills/_canonical/process/frontend-design/LICENSE.txt`](skills/_canonical/process/frontend-design/LICENSE.txt) |
-| 109 | ✓ | [`skills/_canonical/process/frontend-design/SKILL.md`](skills/_canonical/process/frontend-design/SKILL.md) |
-| 110 | ✓ | [`skills/_canonical/process/systematic-debugging/condition-based-waiting-example.ts`](skills/_canonical/process/systematic-debugging/condition-based-waiting-example.ts) |
-| 111 | ✓ | [`skills/_canonical/process/systematic-debugging/condition-based-waiting.md`](skills/_canonical/process/systematic-debugging/condition-based-waiting.md) |
-| 112 | ✓ | [`skills/_canonical/process/systematic-debugging/defense-in-depth.md`](skills/_canonical/process/systematic-debugging/defense-in-depth.md) |
-| 113 | ✓ | [`skills/_canonical/process/systematic-debugging/find-polluter.sh`](skills/_canonical/process/systematic-debugging/find-polluter.sh) |
-| 114 | ✓ | [`skills/_canonical/process/systematic-debugging/LICENSE.txt`](skills/_canonical/process/systematic-debugging/LICENSE.txt) |
-| 115 | ✓ | [`skills/_canonical/process/systematic-debugging/root-cause-tracing.md`](skills/_canonical/process/systematic-debugging/root-cause-tracing.md) |
-| 116 | ✓ | [`skills/_canonical/process/systematic-debugging/SKILL.md`](skills/_canonical/process/systematic-debugging/SKILL.md) |
-| 117 | ✓ | [`skills/_canonical/process/test-driven-development/LICENSE.txt`](skills/_canonical/process/test-driven-development/LICENSE.txt) |
-| 118 | ✓ | [`skills/_canonical/process/test-driven-development/SKILL.md`](skills/_canonical/process/test-driven-development/SKILL.md) |
-| 119 | ✓ | [`skills/_canonical/process/test-driven-development/testing-anti-patterns.md`](skills/_canonical/process/test-driven-development/testing-anti-patterns.md) |
-| 120 | ✓ | [`skills/_canonical/process/verification-before-completion/LICENSE.txt`](skills/_canonical/process/verification-before-completion/LICENSE.txt) |
-| 121 | ✓ | [`skills/_canonical/process/verification-before-completion/references/performance-claims.md`](skills/_canonical/process/verification-before-completion/references/performance-claims.md) |
-| 122 | ✓ | [`skills/_canonical/process/verification-before-completion/SKILL.md`](skills/_canonical/process/verification-before-completion/SKILL.md) |
-| 123 | ✓ | [`skills/CHANGELOG.md`](skills/CHANGELOG.md) |
-| 124 | ✓ | [`skills/LICENSE`](skills/LICENSE) |
-| 125 | ✓ | [`skills/README.md`](skills/README.md) |
-| 126 | ✓ | [`skills/rigs/references/codex-rules-offer.md`](skills/rigs/references/codex-rules-offer.md) |
-| 127 | ✓ | [`skills/rigs/references/following-the-work.md`](skills/rigs/references/following-the-work.md) |
-| 128 | ✓ | [`skills/rigs/references/install-and-plugin.md`](skills/rigs/references/install-and-plugin.md) |
-| 129 | ✓ | [`skills/rigs/references/installing-for-someone.md`](skills/rigs/references/installing-for-someone.md) |
-| 130 | ✓ | [`skills/rigs/references/joining-and-people.md`](skills/rigs/references/joining-and-people.md) |
-| 131 | ✓ | [`skills/rigs/references/opening-the-view.md`](skills/rigs/references/opening-the-view.md) |
-| 132 | ✓ | [`skills/rigs/references/seat-prompts.md`](skills/rigs/references/seat-prompts.md) |
-| 133 | ✓ | [`skills/rigs/references/staying-with-the-person.md`](skills/rigs/references/staying-with-the-person.md) |
-| 134 | ✓ | [`skills/rigs/references/troubleshooting.md`](skills/rigs/references/troubleshooting.md) |
-| 135 | ✓ | [`skills/rigs/references/writes-and-scope.md`](skills/rigs/references/writes-and-scope.md) |
-| 136 | ✓ | [`skills/rigs/SKILL.md`](skills/rigs/SKILL.md) |
+| 63 | ✓ | [`packages/daemon/test/fixtures/scenarios/agents/stock-worker/skills/base/SKILL.md`](packages/daemon/test/fixtures/scenarios/agents/stock-worker/skills/base/SKILL.md) |
+| 64 | ✓ | [`packages/daemon/test/fixtures/scenarios/agents/wrapped-worker/skills/extra/SKILL.md`](packages/daemon/test/fixtures/scenarios/agents/wrapped-worker/skills/extra/SKILL.md) |
+| 65 | ✓ | [`plugins/claude-directory/skills/working-with-an-openrig-team/SKILL.md`](plugins/claude-directory/skills/working-with-an-openrig-team/SKILL.md) |
+| 66 | ✓ | [`skills/_canonical/core/agent-starters/SKILL.md`](skills/_canonical/core/agent-starters/SKILL.md) |
+| 67 | ✓ | [`skills/_canonical/core/agent-startup-and-context-ingestion/SKILL.md`](skills/_canonical/core/agent-startup-and-context-ingestion/SKILL.md) |
+| 68 | ✓ | [`skills/_canonical/core/cross-host-rig-commands/SKILL.md`](skills/_canonical/core/cross-host-rig-commands/SKILL.md) |
+| 69 | ✓ | [`skills/_canonical/core/human-in-the-loop/SKILL.md`](skills/_canonical/core/human-in-the-loop/SKILL.md) |
+| 70 | ✓ | [`skills/_canonical/core/messaging-the-human/SKILL.md`](skills/_canonical/core/messaging-the-human/SKILL.md) |
+| 71 | ✓ | [`skills/_canonical/core/openrig-architect/SKILL.md`](skills/_canonical/core/openrig-architect/SKILL.md) |
+| 72 | ✓ | [`skills/_canonical/core/openrig-cmux/SKILL.md`](skills/_canonical/core/openrig-cmux/SKILL.md) |
+| 73 | ✓ | [`skills/_canonical/core/openrig-herdr/SKILL.md`](skills/_canonical/core/openrig-herdr/SKILL.md) |
+| 74 | ✓ | [`skills/_canonical/core/openrig-skills/SKILL.md`](skills/_canonical/core/openrig-skills/SKILL.md) |
+| 75 | ✓ | [`skills/_canonical/core/openrig-software-factory/references/worked-example.md`](skills/_canonical/core/openrig-software-factory/references/worked-example.md) |
+| 76 | ✓ | [`skills/_canonical/core/openrig-software-factory/SKILL.md`](skills/_canonical/core/openrig-software-factory/SKILL.md) |
+| 77 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/backup-sqlite.mjs`](skills/_canonical/core/openrig-upgrade/scripts/backup-sqlite.mjs) |
+| 78 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/inspect-upgrade.mjs`](skills/_canonical/core/openrig-upgrade/scripts/inspect-upgrade.mjs) |
+| 79 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/migrate-telemetry-state-0.5.9.mjs`](skills/_canonical/core/openrig-upgrade/scripts/migrate-telemetry-state-0.5.9.mjs) |
+| 80 | ✓ | [`skills/_canonical/core/openrig-upgrade/scripts/refresh-managed-plugin.mjs`](skills/_canonical/core/openrig-upgrade/scripts/refresh-managed-plugin.mjs) |
+| 81 | ✓ | [`skills/_canonical/core/openrig-upgrade/SKILL.md`](skills/_canonical/core/openrig-upgrade/SKILL.md) |
+| 82 | ✓ | [`skills/_canonical/core/rig-bundles-and-shareable-artifacts/SKILL.md`](skills/_canonical/core/rig-bundles-and-shareable-artifacts/SKILL.md) |
+| 83 | ✓ | [`skills/_canonical/core/rig-lifecycle/SKILL.md`](skills/_canonical/core/rig-lifecycle/SKILL.md) |
+| 84 | ✓ | [`skills/_canonical/core/session-source-fork/SKILL.md`](skills/_canonical/core/session-source-fork/SKILL.md) |
+| 85 | ✓ | [`skills/_canonical/core/specification-system/SKILL.md`](skills/_canonical/core/specification-system/SKILL.md) |
+| 86 | ✓ | [`skills/_canonical/core/topology-mutation-and-seat-management/SKILL.md`](skills/_canonical/core/topology-mutation-and-seat-management/SKILL.md) |
+| 87 | ✓ | [`skills/_canonical/core/watchdog/SKILL.md`](skills/_canonical/core/watchdog/SKILL.md) |
+| 88 | ✓ | [`skills/_canonical/core/working-with-an-openrig-team/SKILL.md`](skills/_canonical/core/working-with-an-openrig-team/SKILL.md) |
+| 89 | ✓ | [`skills/_canonical/pm/backlog-capture/SKILL.md`](skills/_canonical/pm/backlog-capture/SKILL.md) |
+| 90 | ✓ | [`skills/_canonical/pm/context-builder/SKILL.md`](skills/_canonical/pm/context-builder/SKILL.md) |
+| 91 | ✓ | [`skills/_canonical/pm/exec-summary/SKILL.md`](skills/_canonical/pm/exec-summary/SKILL.md) |
+| 92 | ✓ | [`skills/_canonical/pm/office-hours/SKILL.md`](skills/_canonical/pm/office-hours/SKILL.md) |
+| 93 | ✓ | [`skills/_canonical/pm/plan-review/SKILL.md`](skills/_canonical/pm/plan-review/SKILL.md) |
+| 94 | ✓ | [`skills/_canonical/pm/requirements-writer/SKILL.md`](skills/_canonical/pm/requirements-writer/SKILL.md) |
+| 95 | ✓ | [`skills/_canonical/pm/ui-mockup/SKILL.md`](skills/_canonical/pm/ui-mockup/SKILL.md) |
+| 96 | ✓ | [`skills/_canonical/pods/development-team/references/refactoring.md`](skills/_canonical/pods/development-team/references/refactoring.md) |
+| 97 | ✓ | [`skills/_canonical/pods/development-team/SKILL.md`](skills/_canonical/pods/development-team/SKILL.md) |
+| 98 | ✓ | [`skills/_canonical/pods/orchestration-team/SKILL.md`](skills/_canonical/pods/orchestration-team/SKILL.md) |
+| 99 | ✓ | [`skills/_canonical/pods/oversight-team/SKILL.md`](skills/_canonical/pods/oversight-team/SKILL.md) |
+| 100 | ✓ | [`skills/_canonical/pods/review-team/SKILL.md`](skills/_canonical/pods/review-team/SKILL.md) |
+| 101 | ✓ | [`skills/_canonical/process/agent-browser/LICENSE.txt`](skills/_canonical/process/agent-browser/LICENSE.txt) |
+| 102 | ✓ | [`skills/_canonical/process/agent-browser/LOCAL-INSIGHTS.md`](skills/_canonical/process/agent-browser/LOCAL-INSIGHTS.md) |
+| 103 | ✓ | [`skills/_canonical/process/agent-browser/OPENRIG.md`](skills/_canonical/process/agent-browser/OPENRIG.md) |
+| 104 | ✓ | [`skills/_canonical/process/agent-browser/SKILL.md`](skills/_canonical/process/agent-browser/SKILL.md) |
+| 105 | ✓ | [`skills/_canonical/process/context-engineering/SKILL.md`](skills/_canonical/process/context-engineering/SKILL.md) |
+| 106 | ✓ | [`skills/_canonical/process/dogfood/LICENSE.txt`](skills/_canonical/process/dogfood/LICENSE.txt) |
+| 107 | ✓ | [`skills/_canonical/process/dogfood/references/issue-taxonomy.md`](skills/_canonical/process/dogfood/references/issue-taxonomy.md) |
+| 108 | ✓ | [`skills/_canonical/process/dogfood/SKILL.md`](skills/_canonical/process/dogfood/SKILL.md) |
+| 109 | ✓ | [`skills/_canonical/process/dogfood/templates/dogfood-report-template.md`](skills/_canonical/process/dogfood/templates/dogfood-report-template.md) |
+| 110 | ✓ | [`skills/_canonical/process/frontend-design/LICENSE.txt`](skills/_canonical/process/frontend-design/LICENSE.txt) |
+| 111 | ✓ | [`skills/_canonical/process/frontend-design/SKILL.md`](skills/_canonical/process/frontend-design/SKILL.md) |
+| 112 | ✓ | [`skills/_canonical/process/systematic-debugging/condition-based-waiting-example.ts`](skills/_canonical/process/systematic-debugging/condition-based-waiting-example.ts) |
+| 113 | ✓ | [`skills/_canonical/process/systematic-debugging/condition-based-waiting.md`](skills/_canonical/process/systematic-debugging/condition-based-waiting.md) |
+| 114 | ✓ | [`skills/_canonical/process/systematic-debugging/defense-in-depth.md`](skills/_canonical/process/systematic-debugging/defense-in-depth.md) |
+| 115 | ✓ | [`skills/_canonical/process/systematic-debugging/find-polluter.sh`](skills/_canonical/process/systematic-debugging/find-polluter.sh) |
+| 116 | ✓ | [`skills/_canonical/process/systematic-debugging/LICENSE.txt`](skills/_canonical/process/systematic-debugging/LICENSE.txt) |
+| 117 | ✓ | [`skills/_canonical/process/systematic-debugging/root-cause-tracing.md`](skills/_canonical/process/systematic-debugging/root-cause-tracing.md) |
+| 118 | ✓ | [`skills/_canonical/process/systematic-debugging/SKILL.md`](skills/_canonical/process/systematic-debugging/SKILL.md) |
+| 119 | ✓ | [`skills/_canonical/process/test-driven-development/LICENSE.txt`](skills/_canonical/process/test-driven-development/LICENSE.txt) |
+| 120 | ✓ | [`skills/_canonical/process/test-driven-development/SKILL.md`](skills/_canonical/process/test-driven-development/SKILL.md) |
+| 121 | ✓ | [`skills/_canonical/process/test-driven-development/testing-anti-patterns.md`](skills/_canonical/process/test-driven-development/testing-anti-patterns.md) |
+| 122 | ✓ | [`skills/_canonical/process/verification-before-completion/LICENSE.txt`](skills/_canonical/process/verification-before-completion/LICENSE.txt) |
+| 123 | ✓ | [`skills/_canonical/process/verification-before-completion/references/performance-claims.md`](skills/_canonical/process/verification-before-completion/references/performance-claims.md) |
+| 124 | ✓ | [`skills/_canonical/process/verification-before-completion/SKILL.md`](skills/_canonical/process/verification-before-completion/SKILL.md) |
+| 125 | ✓ | [`skills/CHANGELOG.md`](skills/CHANGELOG.md) |
+| 126 | ✓ | [`skills/LICENSE`](skills/LICENSE) |
+| 127 | ✓ | [`skills/README.md`](skills/README.md) |
+| 128 | ✓ | [`skills/rigs/references/codex-rules-offer.md`](skills/rigs/references/codex-rules-offer.md) |
+| 129 | ✓ | [`skills/rigs/references/following-the-work.md`](skills/rigs/references/following-the-work.md) |
+| 130 | ✓ | [`skills/rigs/references/install-and-plugin.md`](skills/rigs/references/install-and-plugin.md) |
+| 131 | ✓ | [`skills/rigs/references/installing-for-someone.md`](skills/rigs/references/installing-for-someone.md) |
+| 132 | ✓ | [`skills/rigs/references/joining-and-people.md`](skills/rigs/references/joining-and-people.md) |
+| 133 | ✓ | [`skills/rigs/references/opening-the-view.md`](skills/rigs/references/opening-the-view.md) |
+| 134 | ✓ | [`skills/rigs/references/seat-prompts.md`](skills/rigs/references/seat-prompts.md) |
+| 135 | ✓ | [`skills/rigs/references/staying-with-the-person.md`](skills/rigs/references/staying-with-the-person.md) |
+| 136 | ✓ | [`skills/rigs/references/troubleshooting.md`](skills/rigs/references/troubleshooting.md) |
+| 137 | ✓ | [`skills/rigs/references/writes-and-scope.md`](skills/rigs/references/writes-and-scope.md) |
+| 138 | ✓ | [`skills/rigs/SKILL.md`](skills/rigs/SKILL.md) |
 
 ---
 

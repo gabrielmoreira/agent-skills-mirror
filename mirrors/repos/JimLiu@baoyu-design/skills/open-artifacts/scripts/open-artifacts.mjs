@@ -63,9 +63,10 @@ if (bin === vendoredBin) {
 }
 
 // The plugin this skill came in: `<plugin>/skills/open-artifacts`, or the plugin itself when the skill is at its root
-// (WorkBuddy's: the skill folder holds the plugin's files). An agent app may start the plugin's MCP server and hooks in
-// that folder, which is never where the person works. A skill folder on its own holds none of these files.
-const PLUGIN_FILES = ['plugin.json', '.claude-plugin', '.codebuddy-plugin', '.cursor-plugin', '.mcp.json', 'mcp.json', 'mcp_config.json'];
+// (WorkBuddy's and Kimi Work's: the skill folder holds the plugin's files). An agent app may start the plugin's MCP
+// server and hooks in that folder, which is never where the person works. A skill folder on its own holds none of these
+// files.
+const PLUGIN_FILES = ['plugin.json', '.claude-plugin', '.codebuddy-plugin', '.cursor-plugin', 'kimi.plugin.json', '.mcp.json', 'mcp.json', 'mcp_config.json'];
 const isPlugin = (dir) => PLUGIN_FILES.some((name) => existsSync(join(dir, name)));
 const pluginDir = isPlugin(skillDir)
   ? skillDir

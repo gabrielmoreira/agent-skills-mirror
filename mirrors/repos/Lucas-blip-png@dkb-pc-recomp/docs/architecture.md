@@ -52,6 +52,8 @@ MacNativeGames cannot run on x86-64 as is: its CPU path executes ARM64 code nati
 - Window, keyboard and mouse: Win32 (`gfx_window.c`, `input_win.c`). Gamepad and audio output: SDL3. Voice: libopus (BSD). Movies: the SDK's `movie::Decoder` is replaced by a host VP9 decoder over libvpx (BSD, static; `runtime/ov_movie.c`), because FFmpeg from MSYS2 is a GPL build.
 - zstd: most RomFS files of 1.4.3 are zstd frames. The patch set `zstd` sends the game's two decoder entry points to
   libzstd on the host (`ov_zstd.c`, `DKB_ZSTD_NATIVE`); the lifted decoder took almost three times as long.
+  Bananza decodes its `.zs` files through a buffer-less stream of its own; the same set (off there by default) sends
+  that stream's steps to libzstd, which is only about 10% faster than Bananza's lifted decoder.
 - Settings and menu: every key with its default is in one table (`cfg.c`), read from `dkb.ini` and `DKB_*`
   variables and written back when the in-game menu changes it. The menu and the performance overlay are Dear ImGui,
   drawn into the swapchain image (`runtime/ui/`); their text is in `ui_text.c` (English, Russian).
@@ -124,7 +126,7 @@ Every guest thread is a host thread. TotK assumes Horizon's scheduler: three app
   Lanczos 2). `shaders/win_scale.comp` filters over the picture's pixels one window pixel covers, so a smaller window
   is filtered too, then sharpens by `DKB_SHARPNESS` for the filters the player chose; with FSR 1 (the default) and the
   window the picture's size nothing runs and the picture is blitted. Then `vk_smaa.c` runs SMAA 1x on the finished
-  picture when `DKB_SMAA` asks for it, then `vk_crt.c` a CRT filter when `DKB_CRT_FILTER` asks for one (Hookshot's:
+  picture when `DKB_SMAA` asks for it (or, with `fxaa`, a one-pass FXAA of ours, `shaders/fxaa.comp`), then `vk_crt.c` a CRT filter when `DKB_CRT_FILTER` asks for one (Hookshot's:
   the picture reduced by area to a virtual raster of `DKB_CRT_LINES` lines, then drawn back at full size as
   scanlines and a mask by Lottes', Hyllian's or zfast's shader), before the overlay is drawn. SMAA and the CRT filter
   are SDR passes: the game's own HDR picture skips them, and with the lifted HDR output they run on the 8-bit
@@ -160,6 +162,11 @@ Every guest thread is a host thread. TotK assumes Horizon's scheduler: three app
   measurements: [hdr-native-plan.md](hdr-native-plan.md).
 - DLSS (`upscaler = dlss`, experimental, NVIDIA only, `vk_dlss.c`): the game's upscaler dispatch is replaced by NVIDIA
   NGX DLSS on the same images, spatial only for now. Setup and limits: [dkb-dlss.md](dkb-dlss.md).
+- Intel XeSS (`upscaler = xess`, Windows, `vk_xess.c`): Intel's `libxess.dll`, loaded at run time from the
+  executable's folder, over FSR 4's inputs; FSR 3.1 runs without it. [dkb-dlss.md](dkb-dlss.md).
+- Ambient occlusion (`ao`, `vk_gtao.c`, off by default): before the game's upscaler dispatch reads its input, a
+  horizon-based occlusion from the scene depth and the camera block noted for the temporal upscalers is multiplied
+  into that input, so the HUD is left alone and DLSS or FSR scale the occluded picture.
 - Occlusion queries never block the CPU; a result that is not ready counts as visible.
 - ASTC textures are uploaded as they are where the device reports `textureCompressionASTC_LDR`, and decoded by a compute shader everywhere else (`vk_astc.c`, `DKB_ASTC`). The CPU decoder (`tex_astc*.c`) is the fallback and the test oracle.
 - Draw state. A draw whose program, bound state and textures repeat reuses the previous draw's shaders and skips rebuilding its descriptor sets; descriptor sets are written through update templates (`vk_exec_draw.c`, `vk_pipeline.c`).

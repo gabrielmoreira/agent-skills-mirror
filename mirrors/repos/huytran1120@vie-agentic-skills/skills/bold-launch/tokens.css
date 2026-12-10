@@ -1,0 +1,9 @@
+@font-face{font-family:"Barlow Condensed";src:url(assets/barlowcondensed.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(assets/spacegrotesk.ttf);font-weight:100 900;font-display:swap}
+:root{
+ --ds-bg:#302cff; --ds-surface:#2420cf; --ds-ink:#ffffff; --ds-muted:#ffffff; --ds-accent:#e8ff63; --ds-action-ink:#17221c; --ds-line:#7775ff;
+ --ds-display:"Barlow Condensed",sans-serif; --ds-body:"Space Grotesk",sans-serif; --ds-radius:6px;
+ --ds-body-size:18px; --ds-body-leading:1.5; --ds-control-height:48px;
+ --ds-space-1:4px; --ds-space-2:8px; --ds-space-3:12px; --ds-space-4:16px;
+ --ds-space-6:24px; --ds-space-8:32px; --ds-space-12:48px; --ds-space-16:64px;
+}

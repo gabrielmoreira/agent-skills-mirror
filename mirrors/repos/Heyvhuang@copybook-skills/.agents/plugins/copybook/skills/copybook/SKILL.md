@@ -32,7 +32,7 @@ Signals plain in what the user just said or asked for. When one is there, start 
 | --- | --- |
 | A fix still fails after two tries, or fix and review keep undoing each other | [bug-fix-loop-rules](../codebase-tips/references/bug-fix-loop-rules.md) ("Bug-fix loop rules for CLAUDE.md or AGENTS.md") |
 | A plan is written and no code has been changed yet, or a change across several files is finished and a commit, PR or merge comes next | [blast-radius-and-4-more-prompts](../review-tips/references/blast-radius-and-4-more-prompts.md) ("Blast radius, red team and 3 more prompts") |
-| A site is about to go live for the first time | [pre-launch-site-check-20-items](../launch-tips/references/pre-launch-site-check-20-items.md) ("Pre-launch site check: 20 page items") |
+| A site is about to go live for the first time | [pre-launch-site-check-20-items](../launch-tips/references/pre-launch-site-check-20-items.md) ("Vibe-coded site pre-launch check: 20 page items") |
 | Work is being handed over or paused, or will not finish in this session | [handoff-md-for-the-next-agent](../long-run-tips/references/handoff-md-for-the-next-agent.md) ("HANDOFF.md for the next agent") |
 | The user says a usage limit was hit or quota is running out | [3-habits-burning-your-usage](../model-tips/references/3-habits-burning-your-usage.md) ("3 habits burning your Claude Code usage") |
 | The user corrects the same mistake a second time | [repeat-mistakes-as-lint-rules](../codebase-tips/references/repeat-mistakes-as-lint-rules.md) ("Repeat mistakes as helpers and lint rules") |

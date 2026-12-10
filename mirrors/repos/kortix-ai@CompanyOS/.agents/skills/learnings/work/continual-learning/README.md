@@ -30,7 +30,7 @@ trigger that no workspace has by default. It is not the answer.
 | A settle-time guard | yes | `harness/pi/extensions/follow-through.ts`: one hidden note on `agent_before_settle`, at most once per run |
 | Harness in git | yes | `agents/`, `skills/`, `tools/`, `memory/`, `kortix.yaml`; changes land through `kortix cr` |
 | Workspace evals | yes | Suites under `evals:` in `kortix.yaml`, Harbor tasks in the repo, `kortix evals run/compare/judge`, a fresh workspace per trial (`projects/evals/trial-workspace.ts`) |
-| Person memory | yes | `kortix_memory` platform tool (`services/tools/platform/kortix_memory.ts`), `/drives/me/Memory` |
+| Person memory | yes | `kortix memory.me.agent.*` in My Kortix's bash (API `memory/my-memory.ts`), `/drives/me/Memory` |
 | Product feedback | write only | `kortix feedback` → `POST /v1/feedback` → `kortix.feedback` (append-only; kinds bug, idea, friction; 4,000-char text; 8 context ids). Nothing reads the table: no admin page, no job |
 | Skill usage data | **no** | kortixd does not record which skill loaded or how the run ended |
 | Failure signals | **no** | Errors, retries, corrections and aborts are not recorded as data |

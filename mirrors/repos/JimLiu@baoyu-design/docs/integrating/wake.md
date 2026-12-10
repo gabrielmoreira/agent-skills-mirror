@@ -381,7 +381,11 @@ declared, doctor lists it as `sessions start models (starts new sessions, lists 
 
 A harness without an adapter gets wakes through its hooks: `open-artifacts hook <event> --harness <name>`, with the
 events `SessionStart`, `UserPromptSubmit` and `Stop` mapped by the profile's `hookDialect`. `Stop` keeps the turn going
-when messages arrived while it ran.
+when messages arrived while it ran. Kimi Work keeps a turn going once: it ignores what a `Stop` answers when its input
+says `stop_hook_active: true`, so in the `kimi` dialect that `Stop` takes nothing, and the messages wait for the
+person's next message (`UserPromptSubmit`). MiniMax Code reads the `claude-code` dialect and sends a `Stop`'s `reason`
+to the agent as a new message, at most 8 times in a turn, so its `Stop` with `stop_hook_active: true` hands over what
+waits the same way, and ends the turn when nothing does.
 
 When the harness cannot run a hook in an idle session, the profile may give a `nudge`: a program and its arguments, with
 `${session}` and `${text}` filled in, run without a shell. The daemon reads `nudge` only from a profile file that ships
@@ -389,6 +393,15 @@ with Open Artifacts or that the person added, never from what an adapter reports
 a `.cmd` or `.bat` is skipped and logged, because Node runs those only through a shell ([limits](limits.md)).
 A profile with `"wakesIdle": false` says nothing can start a turn in an idle session: messages wait for the person's next
 turn.
+
+With no adapter, the hooks are also how the daemon knows the session is there, and what the artifact's page shows of
+it (`ArtifactView.owner`, `TypeApiPresence.presence`). From `UserPromptSubmit` until `Stop` the session runs (for at
+most 15 minutes when `Stop` never comes), and the artifacts its turn works on show the agent at work. Between turns, a
+session of an app that has hooks and no `nudge` (WorkBuddy, Cursor, Claude Code…) is idle for as long as one of its
+hooks ran within the time after which another session may take its artifacts over (two hours,
+`OPEN_ARTIFACTS_OWNER_GONE_MS`), and offline after that or before any hook ran: hooks run only when turns start and
+end, so nothing tells the daemon when such an app is closed. For an app with a `nudge`, whether the nudge can run says
+it instead. A session an adapter attached is offline once that adapter goes away, whatever its hooks said.
 
 A harness whose MCP client starts a turn on a channel notice needs no `nudge`: its bridge, run with `--channel`, sends a
 one-line notice naming the artifact when a message for its session waits in the inbox, and the turn's agent reads it

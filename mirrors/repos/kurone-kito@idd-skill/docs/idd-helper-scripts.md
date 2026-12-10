@@ -8682,7 +8682,11 @@ to post it is the consuming track's job.
   rerun-eligible `pull_request_target` run is held. It is not added for a
   recovery-refresh candidate or in the `--refresh-latest` variant. The
   per-event workflow-definition rules live in the stale-definition
-  paragraph of `idd-ci.instructions.md` §Rerun mechanics, not here
+  paragraph of `idd-ci.instructions.md` §Rerun mechanics, not here. When
+  the notice holds a rerun-eligible instance whose spent `rerun-once`
+  budget leaves a stale rollup after later same-HEAD activity, the
+  maintainer decision it calls for is in
+  [Manual recovery: budget-held stale rollup](#manual-recovery-budget-held-stale-rollup)
 - Also reports a `recoveryRefreshPlan` when the rollup is stuck on a
   bot-gated instance alongside an already-passing non-bot
   pull_request-family instance — populated even alongside a non-empty
@@ -8693,7 +8697,9 @@ to post it is the consuming track's job.
   instance whose own
   `runAttempt` already exhausted the `"rerun-once"` budget, withholds the
   corresponding plan entries with an explanatory `rerunPolicyHoldNotice`
-  instead of silently omitting them
+  instead of silently omitting them; a stale rollup held for a spent
+  `rerun-once` budget has its maintainer recovery in
+  [Manual recovery: budget-held stale rollup](#manual-recovery-budget-held-stale-rollup)
 - Also reports a `liveCoverageRecoveryPlan` (kurone-kito/idd-skill#2549):
   a narrow, separately-bounded exception for an instance that is
   BOTH the live-coverage-recovery case above AND itself
@@ -8769,6 +8775,9 @@ to post it is the consuming track's job.
   The not-found message names whichever check-run name was actually
   searched, so a mismatch names its own cause instead of only its
   symptom
+- Companion refresh timing (batching dispositions, the E2 `review-baseline`
+  marker, and the residual triggers) is described in
+  [Companion refresh timing](#companion-refresh-timing).
 
 ### Manual recovery: budget-held instance after a waiver rebind
 
@@ -8782,10 +8791,13 @@ above (#2549) is a separate, much narrower automated exception (a
 live-coverage-recovered instance with an already-passing sibling
 proving the rollup is otherwise resolved) -- it does not apply to the
 waiver-rebind case below or any case without a qualifying newer
-same-HEAD passing sibling, which still requires this manual procedure.
-The `passedSiblingRecoveryPlan` exception above (#3539) is likewise
-bounded to its explicitly described newer-sibling evidence; it does not
-turn other budget-held cases into automatic reruns.
+same-HEAD passing sibling, which still needs a maintainer's manual
+decision. The `passedSiblingRecoveryPlan` exception above (#3539) is
+likewise bounded to its explicitly described newer-sibling evidence; it
+does not turn other budget-held cases into automatic reruns.
+This subsection is the procedure for the waiver-rebind case only; a
+stale rollup after later same-HEAD activity has its own procedure in
+[Manual recovery: budget-held stale rollup](#manual-recovery-budget-held-stale-rollup).
 A specific combination sits
 outside what the withholding alone can resolve: an
 `idd-advisory-convergence` instance already went `rerun-budget-held`
@@ -8817,6 +8829,102 @@ Only once all three hold, issue `gh run rerun <run-id>` on that
 specific instance directly -- a one-time, visible, auditable exception
 to the budget withholding, not a config flag exercisable as
 reflexively as any other CLI option.
+
+### Manual recovery: budget-held stale rollup
+
+`rerun-advisory-convergence.mjs --apply` withholds a `rerun-eligible`
+instance whose run already spent the `rerun-once` budget (see the
+rerun-budget-held cases above), and this section adds no flag that
+overrides that. One such case is a stale rollup: the required
+`idd-advisory-convergence` check stays red because the latest attempt of
+its run completed before later same-head activity (a review-thread reply
+or a disposition comment) that clears the reason the attempt failed, and
+the run's one rerun was already spent, for example by a companion refresh
+that finished before that activity. The diagnosis holds the instance, and
+its `rerunPolicyHoldNotice` says a maintainer must decide (see
+`idd-ci.instructions.md` §Rerun mechanics). This section is the procedure
+for that decision. It does not cover a `"hold"` policy or an instance
+whose `run_attempt` could not be confirmed.
+
+Observed 2026-12-08 on kurone-kito/idd-skill#5604 (head `675b19b23`): the
+required run
+(`https://github.com/kurone-kito/idd-skill/actions/runs/48137539753`)
+failed at attempt 1. A comment-refresh companion run reran it as attempt
+2, which started at 19:10:50Z and completed with `failure` at 19:11:46Z,
+before the last thread reply (19:14:31Z) and the Codex disposition comment
+(19:14:56Z). The companion run for that comment then logged
+`--apply: executed 0 rerun(s)`, because the run's `run_attempt` was
+already 2. A manual rerun from the repository owner's account (attempt 3,
+same head, reported as `gh run rerun`) cleared the check.
+
+This is a maintainer-authorized manual action, not a helper flag, and not
+something a worker performs unprompted: a worker that meets this hold
+holds and stops as `idd-ci.instructions.md` says, and can point the
+maintainer here. The maintainer is the actor, and the target is the
+existing PR-linked run, never a `workflow_dispatch` run (see
+`idd-ci.instructions.md` §Rerun mechanics). Confirm all three before
+running it:
+
+1. The run targets the PR's current head SHA, not an earlier, already
+   superseded push.
+2. `advisory-convergence.mjs --pr <pr-number>` now reports `ready: true`
+   for that head, so the reason the attempt failed no longer holds.
+3. The red attempt completed before the latest same-head reply or
+   disposition comment: compare the attempt's completion time
+   (`completedAt` on the latest non-pass diagnosis row for that run id)
+   with that comment's `created_at`. If the attempt completed after that
+   activity, it is not the stale-rollup case this section covers, so find
+   the cause instead of rerunning.
+
+Only once all three hold, run `gh run rerun <run-id>` on that run, taking
+the id from the failing check's `link` as `idd-ci.instructions.md`
+§Rerun mechanics describes, then read the rollup again after the new
+attempt finishes.
+
+**Budget accounting.** The helper's default plan and `--apply` count the
+earlier reruns of a run as its `run_attempt` minus 1
+(`resolveInstanceRerunDecision` in `rerun-advisory-convergence.mts`, in
+the canonical source repository; CI-wait derives the same number in
+`deriveRerunCountFromRunAttempt` in `ci-wait-policy.mts`). For that plan,
+only a count of 0 leaves budget, and a higher count is withheld apart from
+the bounded `liveCoverageRecoveryPlan` and `passedSiblingRecoveryPlan`
+promotions above. `run_attempt` rises by one on every rerun of the same
+run id, whatever triggers it: a manual UI rerun, a `gh run rerun`, or the
+helper's own plan (the `runAttempt` comment in
+`rerun-advisory-convergence.mts`). So the manual rerun is counted: it
+raises `run_attempt` by one, as attempt 2 became attempt 3 in the
+incident. It needs no budget, because the budget limits what the helper
+and CI-wait decide on their own and does not block `gh run rerun`, and it
+restores none. If the new attempt is red as well, the helper again reports
+its instance as `rerun-budget-held`, and that is again a maintainer
+decision.
+
+**Alternative for a replaced review refresh.** The header of
+`idd-advisory-convergence-comment.yml` documents that a queued companion
+run for a review submission can be replaced by a newer queued run (a queue
+depth of one per concurrency group), and names a manual
+`rerun-advisory-convergence.mjs --pr <pr-number> --refresh-latest --apply`
+as the recovery. Per that flag's `--help` text, it reruns every
+resolvable `pull_request`-family instance for the head, including one that
+already passes and one whose `rerun-once` budget is spent. It skips an
+instance whose run id could not be resolved, defers one that is still
+running instead of cancelling it, and returns nothing under a `"hold"`
+`ciWait.rerunPolicy`. The implementation also leaves out an instance whose
+conclusion is `action_required`, a gated bot run that
+`idd-ci.instructions.md` §Rerun mechanics says never to rerun itself; the
+`--help` text does not list that exclusion. A separate non-bot instance
+for the same head, if one exists, is still rerun. It raises `run_attempt`
+the same way. This section changes nobody's permission to run either
+route: `gh run rerun` stays the maintainer's decision, and
+`--refresh-latest --apply` stays as `idd-ci.instructions.md` §Rerun
+mechanics documents it.
+
+**Stale workflow definition.** Either route reuses the original event's
+commit and workflow definition, so a rerun cannot pick up a workflow-file
+change made on the development branch since. If the check fails the same
+way after the rerun and its workflow file changed, follow the "Stale
+workflow definition after a rerun" note in `idd-ci.instructions.md`
+§Rerun mechanics: a new event, not another rerun.
 
 ### Merge-gate evidence
 
@@ -9017,6 +9125,44 @@ reflexively as any other CLI option.
   has been read, and it names a stopped read that left a record behind.
   Omit it for the ordinary single-issue case, where the claimed issue alone
   is the deliberate set (the empty set for a bound source).
+
+#### Companion refresh timing
+
+- Batching dispositions. A comment-family run waits the 45-second quiet
+  window and skips its `--apply` when a newer IDD-originated comment was
+  posted or edited meanwhile (`advisory-comment-debounce.mjs`). To let
+  that collapse the runs, post all replies and disposition comments of
+  one review pass (E6 or E13) back to back, each within 45 seconds of the
+  previous one. If an ack is outstanding (see the `review-ack` rule
+  above), post it first. A manual `--apply` is normally unnecessary after
+  the batch. If the companion run's debounce step failed, its rerun step
+  is skipped, so use the recovery path in
+  [Rerun-plan diagnosis](#rerun-plan-diagnosis-stuck-advisory-convergence).
+- Residual triggers. The debounce does not cover every trigger. A
+  `pull_request_review` run skips the debounce step (its `if:` in
+  `idd-advisory-convergence-comment.yml`), and the rerun step still runs
+  with `--refresh-latest`. A queued run can also be replaced by a later
+  trigger in the same concurrency group, because the group has
+  `cancel-in-progress: false` and no `queue:` key. If a queued review run
+  is replaced by a comment-family run, its `--refresh-latest` is lost;
+  the replacement carries a plain, budget-gated `--apply`.
+- The E2 baseline marker. The `review-baseline` marker posted before
+  triage is an IDD-originated comment, so it can start a plain refresh
+  that spends the one-rerun budget while dispositions are still owed.
+  Under `ciWait.rerunPolicy: rerun-once`, later plain `--apply` runs for
+  that run are then withheld (`rerunBudgetHeld`), except the
+  `liveCoverageRecoveryPlan` and `passedSiblingRecoveryPlan` entries
+  described in
+  [Rerun-plan diagnosis](#rerun-plan-diagnosis-stuck-advisory-convergence).
+
+Observed 2026-12-08 on kurone-kito/idd-skill#5604 (head `675b19b23`,
+issue 5536). Run 48137539753 attempts 1 and 2 failed on the job
+`idd-advisory-convergence` because a Copilot review thread had no valid
+disposition. The `review-baseline` comment started companion
+run 48138760782, which executed one rerun (attempt 2). The Codex companion
+run 48139816488 then withheld 2 rerun-eligible instances under
+`rerun-once`. Attempt 3 passed. See the
+[design rationale](idd-design-rationale.md#cite-the-observed-incident).
 
 #### Readiness branch fixture (#4697)
 

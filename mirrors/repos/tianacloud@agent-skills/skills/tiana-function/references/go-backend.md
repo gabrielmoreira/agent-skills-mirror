@@ -3,7 +3,7 @@
 后端服务是监听 `PORT` 环境变量指定端口的 Go HTTP 程序。平台固定 Go 1.26 工具链。source_dir 包含 package main，所属 go.mod 可在该目录或仓库内上级目录，多个入口可共享模块；依赖由构建流程下载。本页的 Get(value, error) 与密钥引用示例使用下列配套 SDK；将解析后的 go.mod、go.sum 一起保存到源码仓库。
 
 ```sh
-go get github.com/tianacloud/sdk-go@v1.2.0
+go get github.com/tianacloud/sdk-go@v1.4.0
 ```
 
 最小程序返回 JSON：
@@ -104,7 +104,9 @@ defer db.Close()
 
 ## App 作者与初始权限
 
-在需要作者权限的 HTTP handler 内使用 Go SDK `v1.2.0`（包含参数 Get 错误语义和密钥引用），并将实际依赖固定到 go.mod：
+> 仅适用于 `tiana_site` 站内托管；公网托管禁止调用 `function.CallerFromRequest(r)`，见下方「公网 Web 内置登录鉴权」。
+
+在需要作者权限的 HTTP handler 内使用 Go SDK `v1.4.0`（包含参数 Get 错误语义和密钥引用），并将实际依赖固定到 go.mod：
 
 ```go
 caller, present := function.CallerFromRequest(r)
@@ -117,6 +119,49 @@ if !present || !caller.IsAppOwner() {
 
 导入 `github.com/tianacloud/sdk-go/function`。`caller.AppOwnerID` 是本次调用来源 Web 的创建者 ID；同一个后端被多个 Web 使用时按本次来源分别判断。普通机器 Token 和没有来源 Web 的 Console 直接调用返回 false。前端会话 `is_app_owner` 只用于界面展示，不能将前端提交的布尔值或用户 ID 作为后端授权依据。模板安装的新 Web 使用安装后新创建者，作者账号和另一账号都需验证；CLI Web 预览要使用配套的来源 Web 授权流程。
 
+### 公网 Web 内置登录鉴权
+
+> **二选一分流禁区**：公网托管（`--mode cloudflare`）与站内 `tiana_site` 鉴权完全独立。公网模式下，后端**不要**调用 `function.CallerFromRequest(r)` 或 `caller.IsAppOwner()`（二者仅适用于站内网关注入头）；启用内置 Tiana 登录时一律以 `tianaauth` 验签结果为准，不启用内置登录（公开或自建登录）则不接入 `tianaauth`。走边缘同源反代时，边缘代理**保留完整请求路径，不剥离 `/api` 前缀**（Go `http.ServeMux` 应直接注册 `/api/...`，不要只注册 `/...`）。
+
+当 Web 应用使用公网托管（`--mode cloudflare`）时，按前端接入方式与是否启用 Built-In Tiana Login 分情况处理：
+- **默认边缘同源反代（`--proxy-route /api=FUNCTION_ID`）+ Built-In Tiana Login**：浏览器携带的 `__Host-app_session` Cookie（由平台 Ed25519 签发）会原样送达 Function；
+- **函数直连（`--clear-proxy-routes --auth-token-export`）+ Built-In Tiana Login**：前端携带单实例 `Authorization: Bearer <Function Token>` 过 Gateway，并通过 `/_tiana/auth/token` 取回会话令牌经 `X-App-Session` 请求头传入 Function。**Go 后端代码无需改动**，与代理模式完全一致（`tianaauth` 自动兼容 Cookie 与 `X-App-Session`），只需核对 Function CORS 放行站点公网 Origin、`Authorization` 与 `X-App-Session`（新建 Function 默认 `*` 已放行），并确保所有非公开路由都已挂上 `tianaauth`（不留未鉴权的内部旁路路由）；
+- **函数直连 + 不启用 Built-In Tiana Login（`--clear-proxy-routes --tiana-login=false`，公开免登录或自建登录）**：无需配置 `TIANA_WEB_ID` 或接入 `tianaauth`，前端仅带单实例 `Authorization: Bearer <Function Token>`（及业务自建登录头）直连，后端直接处理公开请求或自行校验业务会话。
+
+启用 Built-In Tiana Login 时，后端服务使用 `github.com/tianacloud/sdk-go/tianaauth` 离线验签。先在 Function 参数中添加明文参数 `TIANA_WEB_ID`，值**必须是 `web create` 返回的短 `data.id`（例如 `g5o4ufp3iwde`，不含 `web-` 前缀；严禁填 `web-xxx` `instance_id`）**。注意平台参数通过 `FUNCTION_CONFIG_FILE`（`function.ReadConfig()`）注入而非同名环境变量；请在 HTTP handler / middleware **每次请求内**调用 `function.ReadConfig()` 读取 `TIANA_WEB_ID` 并构造/执行 `tianaauth` 鉴权（不要只在 `main()` 启动时读取一次并缓存，确保修改参数后无需重新编译即可在热实例生效）：
+
+```go
+mux := http.NewServeMux()
+apiMux := http.NewServeMux()
+apiMux.HandleFunc("/api/profile", func(w http.ResponseWriter, r *http.Request) {
+    userID := tianaauth.PrincipalID(r.Context()) // 或 identity, ok := tianaauth.FromContext(r.Context())
+    _ = userID
+    // 使用已验签的 identity.PrincipalID 作为业务数据归属键
+})
+mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
+    params, err := function.ReadConfig()
+    if err != nil {
+        http.Error(w, "读取配置失败", http.StatusInternalServerError)
+        return
+    }
+    webID, err := params.Get("TIANA_WEB_ID")
+    if err != nil || webID == "" {
+        http.Error(w, "TIANA_WEB_ID 未配置", http.StatusInternalServerError)
+        return
+    }
+    handler, err := tianaauth.RequireUser(webID, apiMux)
+    if err != nil {
+        http.Error(w, "鉴权初始化失败", http.StatusInternalServerError)
+        return
+    }
+    handler.ServeHTTP(w, r)
+})
+
+_ = http.ListenAndServe(":"+os.Getenv("PORT"), mux)
+```
+
+`tianaauth` 默认从沙箱只读路径 `/etc/tiana/cf-web-auth-keys.json` 读取平台公钥集合（本地开发可用 `TIANA_CF_WEB_AUTH_KEYS_FILE` 覆盖），自动验证 Ed25519 签名、发行者、`web_id` 与过期时间。**不要**跳过校验、**不要**信任前端自报的用户 ID。
+
 ## 异步任务与休眠
 
 在启动后台 goroutine 前调用 `job, err := function.StartJob(jobID)`，成功后才启动任务，任务结束调用 `job.Finish()` 并处理错误。不同任务使用不同 ID；活跃期间相同 ID 的重复 Start 幂等，Finish 可重试，Finish 后复用 ID 表示新任务。已登记 Job 会阻止自动休眠；重启会清空登记，强制休眠和故障仍可中断任务。需要恢复的进度写入持久存储。
@@ -124,6 +169,8 @@ if !present || !caller.IsAppOwner() {
 本地参数文件采用 `{"MESSAGE":{"kind":"plain","value":"欢迎使用订单服务"}}`，设置 `FUNCTION_CONFIG_FILE` 指向它即可使用 SDK，不需解密密钥。平台提供的加密参数由 SDK 解密，业务继续使用 Get；读取错误应返回业务错误，不泄露参数内容。
 
 ## WebSocket 实时连接
+
+> 本节的 `window.tiana.functions.websocket` 与 `function.CallerFromRequest(r)` 仅适用于 `tiana_site` 站内托管；公网托管请使用标准浏览器 `new WebSocket('/ws/...')` 配合 `--proxy-route /ws=FUNCTION_ID` 与 `tianaauth` 离线验签（函数直连模式下的登录态 WebSocket 边界见 `tiana-web` 的 `public-web-hosting.md`）。
 
 先在 Web 应用概览的「允许调用的后端服务」中添加并保存目标服务，再编写页面。托管 Web 和 CLI 本地预览都提供 `window.tiana.functions.websocket(instanceId, path, {protocols?, signal?})`，返回在连接打开后兑现的 `Promise<WebSocket>`；普通 HTTP 继续使用 `functions.fetch`。
 

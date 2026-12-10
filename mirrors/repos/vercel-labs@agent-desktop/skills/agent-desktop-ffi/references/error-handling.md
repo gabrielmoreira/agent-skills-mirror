@@ -102,6 +102,7 @@ release may add codes.
 | `AD_RESULT_ERR_APP_UNRESPONSIVE`      | -16   | Read-only liveness probe failed after an uncertain mutation |
 | `AD_RESULT_ERR_SANDBOX_NOT_FOUND`     | -17   | No sandbox has that name; run `agent-desktop sandbox list` |
 | `AD_RESULT_ERR_TREE_TOO_LARGE`        | -18   | One snapshot's ref map is above 1 MB; narrow the observation |
+| `AD_RESULT_ERR_TEXT_DROPPED`          | -19   | Typed text was still missing after one retry; resume after the confirmed prefix |
 
 ## Ref token validation
 

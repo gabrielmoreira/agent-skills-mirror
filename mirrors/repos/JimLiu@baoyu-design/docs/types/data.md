@@ -11,7 +11,7 @@
 - **Three transparent dataset kinds**:
   1. **Live MCP connector queries** (`kind: "call"`): Query databases, analytics, or SaaS tools configured in `~/.agents/open-artifacts/connectors.json`—keeping metrics fresh automatically with configurable staleness/refresh policies.
      The daemon runs these connectors once for the whole computer; a `page` artifact that declares `mcp` reaches the same ones, after the person allows it.
-  2. **Attached files** (`kind: "file"`): Upload CSV, TSV, JSON, or text files (Excel workbooks imported via the page are converted cleanly to CSV sheets by the agent).
+  2. **Attached files** (`kind: "file"`): Upload CSV, TSV, JSON, or text files; a CSV's separator (comma, semicolon or tab) is the one its first line uses most (Excel workbooks imported via the page are converted cleanly to CSV sheets by the agent).
   3. **Live calculations & loaders** (`dash.calc`, `dash.loader`): Transform, join, and compute derived metrics in the browser.
 - **Built-in Sources panel**: Shows every reader where every number came from, its query/script, and how fresh it is.
 - **Interactive filters & safe rules**: Bind page filters (`{{name}}`) directly into dataset parameters, validated by Rust/WASM filter rules (`open-artifacts-data-rules`).
@@ -63,7 +63,7 @@
 
 ### Key rules for agents
 1. **Read-only queries by default**: Only store read-only MCP connector calls unless the user explicitly approves a write call after seeing it. Never read `env`/`headers` from `connectors.json` and never modify `connectors.json`.
-2. **Preserve freshness & honesty**: Use live queries (`kind: "call"`) for changing data and attached files (`kind: "file"`) for static uploads; always set `updated: {at, by}` on file datasets. When attaching a file, inform the user that everyone who opens the dashboard can read the whole file.
+2. **Preserve freshness & honesty**: Use live queries (`kind: "call"`) for changing data and attached files (`kind: "file"`) for static uploads; always set `updated: {at, by}` on file datasets, with `at` the current time in ISO, including the hour and `Z` or an offset (`check` warns of a bare date). When attaching a file, inform the user that everyone who opens the dashboard can read the whole file.
 3. **Pass `if_match`** on `set`/`delete` of existing documents (or use `str_replace` for surgical edits to `files/index.html`).
 4. Always run `check`—it validates both document schemas and runtime errors reported by the open page.
 

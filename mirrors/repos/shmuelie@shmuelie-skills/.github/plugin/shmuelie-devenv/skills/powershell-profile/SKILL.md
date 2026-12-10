@@ -319,6 +319,41 @@ foreach ($bad in @(
 - **Superseded workarounds (why in-place deploy is painful) — kept for context:** deploying the flat DLL required a moment when *no* session held it (a **DSC apply** right after logon before terminals start, or a clean shell). `RunOnce` was tried and is **unreliable** for this — a value with no leading `!` is deleted by the shell *before* it runs; even the `!`-prefixed form (delete only after success) never fired because **RunOnce only runs at an actual interactive logon**, which a long-lived desktop session never hits. A pure `.cmd`-via-`cmd.exe` trigger (avoiding the flaky `pwsh` App Execution Alias) removed the PowerShell dependency but not the logon-timing problem. Versioned folders make all of that unnecessary.
 - Verify predictor changes against the freshly-built `bin\Release\<tfm>\*.dll` (import + `Get-PSSubsystem -Kind CommandPredictor`); a fresh `pwsh` importing the module resolves the new version folder even while the old one stays loaded/locked in other sessions.
 
+### Custom Module Directories and `Get-InstalledPSResource`
+- `Microsoft.PowerShell.PSResourceGet`'s `Get-InstalledPSResource` (and its
+  `Get-PSResource` alias) does **not** search `$env:PSModulePath` — even when a
+  custom module directory is configured in `powershell.config.json` and appears
+  first on `$env:PSModulePath`.
+- **Verified behavior (`Microsoft.PowerShell.PSResourceGet` 1.3.1):** when
+  `-Path` is omitted, `GetPathsFromEnvVarAndScope` / `GetStandardPlatformPaths`
+  only inspects:
+  - `$PSUserContentPath` (if set) or the default `CurrentUser`
+    `Documents\PowerShell\Modules` path
+  - `AllUsers` (`ProgramFiles\PowerShell\Modules`)
+  See [PowerShell/PSResourceGet#889](https://github.com/PowerShell/PSResourceGet/issues/889)
+  and [PowerShell/PSResourceGet#1816](https://github.com/PowerShell/PSResourceGet/issues/1816)
+  (closed as intended behavior).
+- **Contrast discovery vs. resource inventory:**
+  - `Get-Module -ListAvailable` searches `$env:PSModulePath` (including
+    `powershell.config.json` entries) to find importable modules.
+  - `Get-InstalledPSResource` without `-Path` misses modules placed in a
+    custom directory via `Save-PSResource -Path <dir>` and returns empty/partial
+    results. Pass `-Path <dir>` explicitly to inspect or update those installs.
+- **Example comparison** (custom directory on `$env:PSModulePath`):
+  ```powershell
+  $customModuleDir = 'C:\Tools\PowerShell\Modules'
+
+  # Searches $env:PSModulePath -> finds modules in $customModuleDir
+  Get-Module -Name Example.Module -ListAvailable
+
+  # Ignores $env:PSModulePath -> misses $customModuleDir unless -Path is passed
+  Get-InstalledPSResource -Name Example.Module -ErrorAction SilentlyContinue
+  Get-InstalledPSResource -Name Example.Module -Path $customModuleDir
+  ```
+- In updater or profile-bootstrap scripts targeting a custom module root, pass
+  `-Path $customModuleDir` explicitly to both `Get-InstalledPSResource` and
+  `Save-PSResource`; do not assume omitting `-Path` inventories `$env:PSModulePath`.
+
 ### Bypassing Aliases for CLI Subcommands
 - When the profile defines `Set-Alias copilot Start-Copilot`, calling `copilot plugin list` invokes `Start-Copilot` (session picker) instead of the CLI. Use `Get-Command copilot -CommandType Application` to resolve the real exe path and call it directly.
 

@@ -115,11 +115,12 @@ objects whose values are the cells, bare or under `rows`, `data` or `results`, a
 answer loads as it came, and only a `dash.loader` makes rows of it.
 
 **An attached file** — `source: {kind: "file", url, name, format}`. `url` is what `upload` gave (`/_blob/<id>`). No
-other URL is read. `format` is `"csv"`, `"tsv"`, `"json"` or `"text"`. CSV is split at commas only: one with
-semicolons loads as a single column, and only a `dash.loader`, which gets its text, makes rows of it. Without rows,
+other URL is read. `format` is `"csv"`, `"tsv"`, `"json"` or `"text"`. A CSV's separator is whichever of
+comma, semicolon and tab appears most in its first line (outside quotes); a decimal comma in the values is kept. Without rows,
 JSON still loads, as the value it is, and a text file as its text: a calc can read either. Everyone who
 can open the dashboard can read the whole file, however little the page shows. Tell the person when you attach one.
-`updated: {at, by}` goes on every file write, or readers see a warning. `fixed: true` marks a file that can't be
+`updated: {at, by}` goes on every file write, or readers see a warning: `at` is the current time, read from a clock,
+written in ISO with the hour and `Z` or an offset; a bare date looks hours old to readers, and `check` warns of it. `fixed: true` marks a file that can't be
 live or that they want kept. Write it when they say no to live data. Don't offer live data for such a file, now or
 later.
 
@@ -256,7 +257,7 @@ in git: `reference/cli.md`.
 | `reference/changing.md` | changing a dashboard that has a page; a request from the page; imported files |
 | `reference/remix.md` | a Remix request; a view context with `showing` or `writeTo`; the shared draft |
 | `reference/looks.md` | a ready-made look |
-| `reference/design-system.md` | a design system is named; the Design page's Change; colors, fonts, sizes or corners under a system's look |
+| `reference/design-system.md` | a design system is named; the page sends a request to swap the design system; colors, fonts, sizes or corners under a system's look |
 | `reference/read-aloud.md` | a page or reply that speaks of listening |
 | `reference/visual-short.md` | a Visual short |
 | `reference/visual-short-skeleton.md` | a Visual short's HTML and CSS |

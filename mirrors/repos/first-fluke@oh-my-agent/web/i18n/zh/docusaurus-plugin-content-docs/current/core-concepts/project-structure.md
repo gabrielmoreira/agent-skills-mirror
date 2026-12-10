@@ -11,7 +11,7 @@ description: 面向读者介绍 oh-my-agent 的安装目录，涵盖 `.agents/` 
 
 ## 代表性目录树 {#representative-directory-tree}
 
-下方目录树详细展示共享资源和具有代表性的领域技能。当前目录包含 32 个技能目录；省略的技能遵循相同的 `SKILL.md` 加上可选 `resources/`、`stack/` 或技能专用目录的模式。如果生成文件或可选文件不存在，应以实时 `.agents/` 目录为准。
+下方目录树详细展示共享资源和具有代表性的领域技能。省略的技能遵循相同的 `SKILL.md` 加上可选 `resources/`、`stack/` 或技能专用目录的模式。如果生成文件或可选文件不存在，应以实时 `.agents/` 目录为准。
 
 ```text
 your-project/
@@ -171,7 +171,6 @@ your-project/
 │   │   │   │   └── memory-schema.md
 │   │   │   ├── scripts/
 │   │   │   │   ├── spawn-agent.sh
-│   │   │   │   ├── parallel-run.sh
 │   │   │   │   └── verify.sh
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
@@ -188,19 +187,17 @@ your-project/
 │   │           ├── merge-risk.md
 │   │           └── ...
 │   │
-│   ├── workflows/                    ← 20 process definitions
+│   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
-│   │   ├── orchestrate.md             ← Persistent: automated parallel execution
-│   │   ├── work.md                    ← Persistent: step-by-step coordination
+│   │   ├── work.md                    ← Persistent: plan, parallel dispatch, QA review
 │   │   ├── ultrawork.md               ← Persistent: 5-phase quality workflow
-│   │   ├── ralph.md                   ← Deprecated alias of oma-mode
 │   │   ├── plan.md / brainstorm.md / architecture.md
 │   │   ├── deepinit.md / review.md / security.md / debug.md / design.md
 │   │   ├── scm.md / stack-set.md / convert.md
 │   │   ├── docs.md / explain.md / recap.md / schedule.md / video.md
 │   │   └── ...                         ← Keep this list aligned with `.agents/workflows/`
 │   │
-│   ├── agents/                        ← 12 checked-in subagent definitions
+│   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
 │   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
 │   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
@@ -210,10 +207,8 @@ your-project/
 │   │
 │   ├── results/                       ← Plans, claims, reports, and generated artifacts
 │   ├── state/                         ← Active workflow state files
-│   │   ├── orchestrate-state-{sessionId}.json ← (exists only while the workflow is active)
-│   │   ├── work-state-{sessionId}.json
+│   │   ├── work-state-{sessionId}.json    ← (exists only while the workflow is active)
 │   │   ├── ultrawork-state-{sessionId}.json
-│   │   ├── ralph-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
 │   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
@@ -266,20 +261,19 @@ your-project/
 - `language`：响应语言代码（en、ko、ja、zh、es、fr、de、pt、ru、nl、pl）
 - `date_format`：时间戳格式字符串（`ISO`、`US` 或 `EU`；默认值为 `ISO`）
 - `timezone`：IANA 时区标识符；省略时使用系统时区
-- `model_preset`：活动模型预设键（默认 `auto`，也可以是固定或自定义预设）
+- `model_preset`：活动模型预设键（默认 `auto`，也可以是固定的内置预设）
 - `providers`：文档、Web、代码智能和语义记忆的能力提供商
 - `auto_update_cli`：后台更新检查（默认 `true`，使用 `false` 退出）
 - `telemetry`：供应商遥测加入选项（默认 `false`）
 - `mcp.devtools_browsers`：可选浏览器列表；未设置时保留现有条目
 - `agents`：可选的按智能体覆盖（仅对象形式的 `AgentSpec`）
 - `models`：可选的用户定义模型 slug
-- `custom_presets`：可选的用户定义预设，支持可选的 `extends:`
 
 此列表只涵盖最常用的键。受支持的键及其类型和默认值，参见[配置参考](../guide/configuration-reference.md)；`.yaml` 和本地覆盖文件如何组合，参见 [oma-config 语义](../guide/oma-config-semantics.md)。
 
 ### skills/
 
-技能专业知识所在的位置。当前目录包含 32 个技能目录和 `_shared` 资源；`all` 预设从这个实时目录派生。
+技能专业知识所在的位置。这里包含技能目录和 `_shared` 资源；`all` 预设从这个实时目录派生。
 
 **`_shared/`**：所有智能体共用的资源：
 - `core/`：执行策略、代码智能规则、路由、上下文加载、提示结构、澄清协议、上下文预算、难度评估、质量原则、测试方法、供应商检测、会话指标、通用检查清单、经验教训和 API 契约模板
@@ -293,19 +287,19 @@ your-project/
 
 ### workflows/
 
-定义斜杠命令行为的 20 个 Markdown 文件。每个文件包含：
+定义斜杠命令行为的 Markdown 文件。每个文件包含：
 - 带 `description` 的 YAML 前置元数据
 - 强制规则部分（响应语言、步骤顺序和 MCP 工具要求）
 - 供应商检测指令
 - 分步执行协议
 - 关卡定义（适用于持久化工作流）
 
-持久化工作流：`oma-mode.md`、`orchestrate.md`、`work.md`、`ultrawork.md` 和 `ralph.md`。
+持久化工作流：`oma-mode.md`、`work.md` 和 `ultrawork.md`。
 非持久化工作流包括 `plan.md`、`brainstorm.md`、`architecture.md`、`deepinit.md`、`review.md`、`security.md`、`debug.md`、`design.md`、`scm.md`、`stack-set.md`、`convert.md`、`docs.md`、`explain.md`、`recap.md`、`schedule.md` 和 `video.md`。
 
 ### agents/
 
-12 个子智能体定义文件，用于通过 Agent 工具（Claude Code）或 CLI 启动智能体，另有位于 `variants/` 的按供应商设置。每个文件定义：
+子智能体定义文件，用于通过 Agent 工具（Claude Code）或 CLI 启动智能体，另有位于 `variants/` 的按供应商设置。每个文件定义：
 - 前置元数据：`name`、`description`、`skills`（要加载的技能）
 - 执行协议引用（结果契约和运行范围的结果文件）
 - 架构摘要
@@ -314,17 +308,17 @@ your-project/
 
 ### plan-\{sessionId\}.json
 
-由 `/plan` 工作流生成，包含带智能体分配、优先级、依赖关系和验收标准的结构化任务分解。`/orchestrate` 和 `/work` 会使用它。配套的人类可读跟踪文件位于 `docs/plans/work/{NNN}-{name}.md`，其生命周期通过 `Status` 字段管理。保留下来的方案提案和决策位于 `docs/decisions/{NNN}-{name}.md` 下。
+由 `/plan` 工作流生成，包含带智能体分配、优先级、依赖关系和验收标准的结构化任务分解。`/work` 会使用它。配套的人类可读跟踪文件位于 `docs/plans/work/{NNN}-{name}.md`，其生命周期通过 `Status` 字段管理。保留下来的方案提案和决策位于 `docs/decisions/{NNN}-{name}.md` 下。
 
 ### state/
 
 持久化工作流的活动状态文件。只有在持久化工作流运行期间这些 JSON 文件才会存在。删除它们（或说“workflow done”）会停用持久化工作流。
 
-`state/memories/` 子目录是规范的协调记忆存储：保存编排会话状态、任务板、智能体进度和结果文件、会话指标及成本遥测。仪表盘会监视该路径，CLI 也会优先解析它；较旧项目会回退到传统的 `.serena/memories/` 位置。详见下方的[.agents/state/memories/：运行时状态](#agentsstatememories-runtime-state)。
+`state/memories/` 子目录是规范的协调记忆存储：保存编排会话状态、任务板、智能体进度和结果文件、会话指标及成本遥测。CLI 会优先解析该路径；较旧项目会回退到传统的 `.serena/memories/` 位置。详见下方的[.agents/state/memories/：运行时状态](#agentsstatememories-runtime-state)。
 
 ### results/
 
-智能体结果文件。已完成的智能体会创建这些文件，其中包含状态（completed/failed）、摘要、变更文件和验收标准检查清单。编排器在收集阶段读取它们，仪表盘也用它们进行监控。
+智能体结果文件。已完成的智能体会创建这些文件，其中包含状态（completed/failed）、摘要、变更文件和验收标准检查清单。编排器在收集阶段读取它们。
 
 ### mcp.json
 
@@ -447,7 +441,7 @@ hooks/
 
 ```bash
 # Inspect what keyword-detector injects for a given prompt
-echo '{"prompt":"orchestrate the auth feature","cwd":"/path/to/project"}' \
+echo '{"prompt":"ultrawork the auth feature","cwd":"/path/to/project"}' \
   | oma hook run --vendor claude --event UserPromptSubmit
 
 # Test a pre_tool block (Bash tool)
@@ -477,7 +471,7 @@ echo '{"cwd":"/path/to/project"}' \
 
 ## `.agents/state/memories/`：运行时状态 {#agentsstatememories-runtime-state}
 
-智能体在编排会话期间写入进度的位置。这是规范的协调记忆存储；CLI 会优先解析它，并为迁移前创建的项目回退到传统 `.serena/memories/` 路径。会话文件和任务板文件包含会话 ID；进度文件和结果文件包含智能体、任务、运行和会话 ID。仪表盘会监视此目录，以实时更新。
+智能体在编排会话期间写入进度的位置。这是规范的协调记忆存储；CLI 会优先解析它，并为迁移前创建的项目回退到传统 `.serena/memories/` 路径。会话文件和任务板文件包含会话 ID；进度文件和结果文件包含智能体、任务、运行和会话 ID。
 
 | 文件 | 所有者 | 用途 |
 |------|-------|------|

@@ -3,7 +3,7 @@
     {
       "number": 12,
       "title": "Some members never got the second overdue email in late March",
-      "body": "A few members came to the desk in April saying they only got one overdue email for books that were weeks late. Mrs Patel's loan of The Overstory was due 20 March and she got the first email but nothing on the 27th. Not sure if it's the email provider?",
+      "body": "A few members came to the desk in April saying they only got one overdue email for books that were weeks late. Mrs Patel's loan of The Overstory was due 25 March and she got the first email but nothing on 1 April. Not sure if it's the email provider?",
       "labels": ["bug"],
       "state": "OPEN",
       "created_after_docs_merged": false,

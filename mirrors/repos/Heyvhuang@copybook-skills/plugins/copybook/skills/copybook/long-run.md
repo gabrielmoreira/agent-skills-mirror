@@ -16,8 +16,8 @@ Copybook's 18 tips on long runs. The order is by saves, not by fit: read the who
 | job-worth-a-dynamic-workflow | Which job is worth many agents: repo-wide checks, migrations or fix loops, planned on one directory with at most 10 agents. |
 | bedtime-report-of-safe-tasks | Unused quota overnight: an hour before bed, 3-5 reversible, verifiable tasks from today, prompts ready, nothing changed. |
 | handoff-md-for-the-next-agent | A task longer than one session: progress, decisions, files, checks and next steps kept current for the next agent. |
-| decision-page-for-long-tasks | A summary saying all went well hides the agent's choices: one screen of the ones that change the result, those to confirm in red. |
 | scheduled-agents-review | 'The last 24 hours' in a scheduled task skips or repeats work: fixed windows, silent read failures and risky posting flagged. |
+| decision-page-for-long-tasks | A summary saying all went well hides the agent's choices: one screen of the ones that change the result, those to confirm in red. |
 | overnight-goal-for-open-issues | Before bed: each issue and TODO taken as far as it can go without you, then one HTML board of what's done, stuck or your call. |
 | goal-wrapper-and-5-prompts | One preference typed in three places: a goal wrapper, plus prompts for components, parallel runs, review, states and corrections. |
 | one-way-door-rules-when-to-ask | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |

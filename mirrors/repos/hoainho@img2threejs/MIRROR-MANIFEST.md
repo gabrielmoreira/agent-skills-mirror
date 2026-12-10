@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `hoainho/img2threejs` — 26 default patterns, 2 followed patterns, 5 file(s) materialized.
+Mirror of `hoainho/img2threejs` — 26 default patterns, 4 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `hoainho/img2threejs` — 26 default patterns, 2 followed patterns, 5 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 5 |
+| Followed pats | 4 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,7 +52,9 @@ Mirror of `hoainho/img2threejs` — 26 default patterns, 2 followed patterns, 5 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/INSTALL.md`
-- `docs/PLUGINS.md`
+- `grimoire/intake/routing.md`
+- `docs/E2E.md`
+- `docs/TEXTURED.md`
 
 ## File Index
 
@@ -61,10 +63,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 2 | ✓ | [`SKILL.md`](SKILL.md) |
-| 3 | ✓ | [`skills/generic-extract-skill.md`](skills/generic-extract-skill.md) |
-| 4 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
-| 5 | → | [`docs/PLUGINS.md`](docs/PLUGINS.md) |
+| 2 | ✓ | [`docs/PLUGINS.md`](docs/PLUGINS.md) |
+| 3 | ✓ | [`SKILL.md`](SKILL.md) |
+| 4 | ✓ | [`skills/generic-extract-skill.md`](skills/generic-extract-skill.md) |
+| 5 | → | [`docs/E2E.md`](docs/E2E.md) |
+| 6 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
+| 7 | → | [`docs/TEXTURED.md`](docs/TEXTURED.md) |
+| 8 | → | [`grimoire/intake/routing.md`](grimoire/intake/routing.md) |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ql-manage
-description: 'Operate QualityLayer without starting a workflow: find or inspect tasks, saved lessons, settings, installation, updates, and diagnostics. Not for artifacts or peers.'
+description: 'Operate QualityLayer without starting a workflow: find or inspect tasks, saved lessons, settings, installation, updates, and diagnostics. Not for artifacts.'
 ---
 
 QualityLayer is commercial software. These workflow instructions are covered by the QualityLayer licence. Source inspection and contributions do not grant complete product build or standalone distribution rights.
@@ -24,7 +24,7 @@ person where to change them. Switch the selected
 task's answer destination with `qualitylayer task set answers=terminal` or
 `qualitylayer task set answers=app`. Follow validation errors and the returned
 task identity. Choosing Terminal mode does not start a planning/build workflow.
-Archive a named task with `qualitylayer task archive <task>`; restore it with
+Archive a named task only when the person explicitly asks, with `qualitylayer task archive <task> --asked "<their exact words>"` (from a human terminal, `--asked` is optional); restore it with
 `qualitylayer task restore <task>`. These operations preserve the task’s stage,
 approvals and evidence. Restoring it does not start an agent.
 
@@ -60,11 +60,9 @@ When asked to oversee a named task, run `qualitylayer status --json --task <task
 from its checkout at natural checkpoints. Use `waiting_on`, `last_decision` and
 `answer_mode`; unknown activity or provenance stays unknown. Report its recorded
 progress, checks, review and human needs; read its documents for evidence. Use your
-harness's helpers within authorized work and `ql-peer` to coordinate other
-sessions. Decide routine matters within the approved scope, preserving approvals
+harness's helpers within authorized work. Decide routine matters within the approved scope, preserving approvals
 and explicit stops. The person still chooses the build session and approves the
-Plan and the change; peer reports grant no new authority. Leave workflow `wait`
-calls to the working session.
+Plan and the change.
 
 For unattended work, use the agent's persistent-session and resume capabilities;
 a killed one-shot print process is not a retained worker. Preserve the saved
@@ -72,6 +70,6 @@ answer mode unless the person asks to change it; headless workers can wait for
 the person's answers in the App.
 
 Use `ql-workflow` when the person requests execution of a planning/build task,
-`ql-artifact` for artifact operations, and `ql-peer` for another agent session.
+and `ql-artifact` for artifact operations.
 Low-level hook/host commands are integration internals; use their returned
 instructions when a supported operation calls for them.

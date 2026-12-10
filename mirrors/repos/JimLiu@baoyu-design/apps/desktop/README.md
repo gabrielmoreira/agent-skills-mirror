@@ -257,10 +257,10 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   rest and Show in Finder. **Update all**, in the group's heading, is a plain button (not a main one) with, beside it,
   how many it updates and to which version (`3 to update → 0.26.0`; its tooltip says the same); it runs
   `agents update --all`'s apps as a queue and is off, saying "All up to date, 0.26.0", when none is older. It leaves a
-  move to the new name (Migrate: asked on its own row), a guide app and a repair to the app's own buttons. Hermes, Devin, WorkBuddy, Pi, OMP, DeepSeek Harness, Orca and Doubao Work install with one
+  move to the new name (Migrate: asked on its own row), a guide app and a repair to the app's own buttons. Hermes, Devin, WorkBuddy, Pi, OMP, DeepSeek Harness, Orca, Doubao Work and Kimi Work install with one
   click like the others; their ⋯ menu also has Steps… (the main button only when their command line is not found), and
   ZCode, which installs its plugin only in the app, has Steps… alone: a dialog with
-  the numbered steps, their commands to copy and folders to show; for Hermes, Devin, WorkBuddy and ZCode it also has
+  the numbered steps, their commands to copy and folders to show; for Hermes, Devin, WorkBuddy, ZCode and Kimi Work it also has
   Prepare the Folder, which puts the plugin folder in Open Artifacts' managed
   folder (the result and its next step show in the dialog, and the steps are read again). Doubao Work's Install and
   Update upload the plugin with Doubao's `dbx`; the first time, the result under its row (and in Steps…) shows the code
@@ -268,7 +268,12 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   again once approved. Its Steps… has **Download the ZIP** (making it first when it is missing, older or broken, then
   saving `open-artifacts-doubao-<version>.zip` in Downloads over one of that name and showing it in the Finder, with
   "Saved to <path>" and Show in Finder) and **Copy the Prompt**, the message for a Doubao task in this app's language;
-  the prompt is in the list of steps too. When Orca
+  the prompt is in the list of steps too. Kimi Work's Install and Update register the plugin in Kimi Work's Personal
+  plugins; its row's note then says what to click there (install it, or Update) until Kimi Work runs that version, and
+  it has no Uninstall (its Steps… say how to remove it in the app). MiniMax Code's Install, Update and Uninstall copy
+  the plugin folder into its plugins folder, or remove it, as for Cursor; its row's note says when another folder there
+  holds Open Artifacts too (`minimax-name-taken`) or when its folder is a link MiniMax Code never loads
+  (`minimax-link-skipped`), and the next step is a new MiniMax Code session. When Orca
   asks to approve what the plugin may do, the page asks you with what it may do and the fingerprint, and Approve runs
   it again with `--approve`; an app that must be signed in or running first says so under its row. The apps not found are folded under "Not detected",
   each with a link to its setup page. Re-detect reads the list again; so does opening the page, the window coming

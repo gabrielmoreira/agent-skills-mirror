@@ -1,0 +1,4 @@
+interface:
+  display_name: "Narrative Pitch"
+  short_description: "A bold narrative deck with poster-scale statements, a single"
+  default_prompt: "Use $narrative-pitch to design the requested output while preserving its real content and behavior."

@@ -1,6 +1,6 @@
 ---
 name: powershell-scripting
-description: Idiomatic PowerShell scripting — SupportsShouldProcess/-WhatIf/-Confirm, safe destructive operations, and preview-before-apply patterns
+description: Idiomatic PowerShell scripting — SupportsShouldProcess/-WhatIf/-Confirm, parameter-prefix compatibility, safe destructive operations, and preview-before-apply patterns
 ---
 
 When writing or reviewing PowerShell scripts (`.ps1`) — especially ones that perform
@@ -48,3 +48,100 @@ foreach ($item in $items) {
   throwaway target and confirm nothing changed (e.g., the resource is still in its
   original state and the script reports 0 mutations).
 - Then confirm a real apply on the same throwaway target succeeds before using it for real.
+
+## Parameter-Prefix Compatibility When Adding Parameters
+PowerShell resolves unambiguous parameter prefixes at bind time, **before** the
+function body executes. Adding an optional parameter (or a parameter in another
+parameter set) can silently break existing callers that rely on a previously
+unique prefix — including explicitly supported short forms.
+
+- **Metadata-only checks miss this regression:** inspecting
+  `(Get-Command Foo).Parameters.ContainsKey('ServerName')` still passes after
+  adding `-ServerMode`, even though `Foo -Server example` now throws
+  `ParameterBindingException` (`Parameter cannot be processed because the parameter name 'Server' is ambiguous`).
+- **Prefix collisions cross parameter sets:** PowerShell checks prefix
+  ambiguity across *all* parameters of a command, not just the active parameter
+  set. Adding `-ServerId` in a separate `ById` set still breaks `-Server`.
+- **Two safe fixes:**
+  1. Choose a **non-conflicting parameter name** (e.g. `-Mode` instead of
+     `-ServerMode`, `-Id` instead of `-ServerId`) when no new `Server*` prefix
+     is needed.
+  2. Add an explicit **`[Alias('Server')]`** on `$ServerName` when a `Server*`
+     parameter is required; an exact alias match wins over prefix ambiguity
+     without altering canonical parameter names.
+- **Scope compatibility promises intentionally:** explicitly document and test
+  supported short forms (for example `-Server` via `[Alias('Server')]`), rather
+  than promising to preserve every incidental truncation (`-Se`, `-Ser`,
+  `-Serv`). Use full parameter names (`-ServerName`, `-ServerMode`) in new
+  examples and scripts.
+
+### Before/after binder probe and real binding tests
+Use a probe that exercises real parameter binding across affected parameter sets
+and aliases without running production side effects (for example, a stub or
+test wrapper that records `$PSBoundParameters` and `$PSCmdlet.ParameterSetName`):
+
+```powershell
+$ErrorActionPreference = 'Stop'
+
+function Test-Before {
+    [CmdletBinding()]
+    param([string]$ServerName)
+    [pscustomobject]@{ Bound = @($PSBoundParameters.Keys); ServerName = $ServerName }
+}
+
+$afterBodyRan = $false
+function Test-After {
+    [CmdletBinding()]
+    param([string]$ServerName, [string]$ServerMode)
+    $script:afterBodyRan = $true
+    [pscustomobject]@{ ServerName = $ServerName; ServerMode = $ServerMode }
+}
+
+# Before: legacy short form -Server binds unambiguously
+$before = Test-Before -Server example
+if ($before.ServerName -ne 'example') { throw 'Expected -Server to bind.' }
+
+# After: adding -ServerMode breaks -Server at bind time before the body runs
+$threwAmbiguous = $false
+try {
+    Test-After -Server example | Out-Null
+} catch [System.Management.Automation.ParameterBindingException] {
+    $threwAmbiguous = $_.Exception.Message -match 'ambiguous'
+}
+if (-not $threwAmbiguous -or $afterBodyRan) {
+    throw 'Expected ParameterBindingException before body execution.'
+}
+
+# Fix: preserve legacy -Server with an explicit compatibility alias while
+# writing new call sites with full parameter names
+function Test-CompatAlias {
+    [CmdletBinding(DefaultParameterSetName = 'ByName')]
+    param(
+        [Parameter(ParameterSetName = 'ByName', Mandatory)]
+        [Alias('Server')]
+        [string]$ServerName,
+
+        [Parameter(ParameterSetName = 'ById', Mandatory)]
+        [int]$ServerId,
+
+        [string]$ServerMode = 'Default'
+    )
+    [pscustomobject]@{
+        Set        = $PSCmdlet.ParameterSetName
+        ServerName = $ServerName
+        ServerId   = $ServerId
+        ServerMode = $ServerMode
+    }
+}
+
+$legacy = Test-CompatAlias -Server example
+$full   = Test-CompatAlias -ServerName example -ServerMode Custom
+$byId   = Test-CompatAlias -ServerId 42 -ServerMode Custom
+if ($legacy.ServerName -ne 'example' -or
+    $full.Set -ne 'ByName' -or $full.ServerMode -ne 'Custom' -or
+    $byId.Set -ne 'ById' -or $byId.ServerId -ne 42) {
+    throw 'Compatibility binding check failed.'
+}
+```
+
+*Exercised on PowerShell 7.7.1 (`pwsh`) and Windows PowerShell 5.1.26735.1000 (`powershell.exe`).*

@@ -1,0 +1,19 @@
+{
+  "slug": "design-taste",
+  "name": "Design Taste",
+  "category": "foundation",
+  "summary": "A judgement framework for distinct composition, real content hierarchy, and useful interaction.",
+  "tags": [
+    "foundation",
+    "composition",
+    "critique"
+  ],
+  "palette": [
+    "#f6f1e9",
+    "#202524",
+    "#d6633c",
+    "#d5cdc0"
+  ],
+  "contributor": "vishprometa",
+  "version": "1.1.1"
+}

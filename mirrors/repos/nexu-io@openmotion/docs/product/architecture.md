@@ -67,6 +67,32 @@ flowchart LR
 | **`worker-render`** | BullMQ worker (`render-export`) | Hydrates a pinned project version from S3 CAS into ephemeral `/tmp` workspace, runs Hyperframes Chromium + FFmpeg rendering and technical verification, uploads MP4 back to S3 CAS, cleans up `/tmp`, and publishes liveness heartbeats (`ffmpeg`, `ffprobe`, `chromium`, active jobs) to Redis | CPU/memory intensive; isolated from API latency; Studio `/api/environment/ffmpeg` reads its live Redis heartbeat |
 | **`catalog-sync`** | Scheduled / one-shot worker (`catalog-sync`) | Synchronizes published template catalog metadata and source manifests into Postgres & S3 | Runs independently without blocking request serving |
 
+### Test-only isolated render fixtures
+
+The optional `RENDER_EXECUTION_MODE=isolated-fixtures` worker uses a separate
+`render-export-fixtures` queue. Only explicitly approved frozen project
+identities (workspace and revision) or catalog bake hashes are routed there.
+Other jobs continue to use the existing `render-export` queue; no failed
+isolated fixture is retried through the legacy path.
+
+The trusted `render-broker` owns the existing job claims, CAS hydration,
+progress, cancellation and result upload. A narrow `render-scheduler` creates
+one credential-free Kubernetes Job per runner, expectation and verifier
+attempt. The broker delivers the frozen manifest and bytes over single-attempt
+mutual TLS only after the guest reports a passing pre-delivery network check.
+The runner executes Hyperframes and thumbnail/filmstrip capture, with a
+mandatory Chromium sandbox and site-isolation preflight. Separate guest Jobs
+derive missing MP4 expectations and independently verify output. The broker
+does not decode output or execute project content in this path. Results use
+the same saved job and cache contracts.
+
+This path is limited to approved benign fixtures in Test. It is disabled by
+default and does not change Production operation or public API/MCP semantics.
+The pre-delivery checks observe a bounded set of endpoints; they do not prove
+durable deny-all egress or a separate host kernel. Production adoption requires
+independent, persistent outer network enforcement or an equivalent validated
+boundary and separate approval. See the [deployment guide](../../deploy/README.md#test-only-render-fixture-isolation).
+
 ---
 
 ## 3. Data, Storage & State Boundaries
@@ -122,7 +148,7 @@ OpenMotion supports two explicit runtime authentication modes controlled by `AUT
 
 1. **`AUTH_MODE=oidc` (Production Cloud Default)**:
    - Browser Studio authenticates via **OpenDesign OIDC** (Authorization Code + PKCE: `GET /auth/login?returnTo=...`, OIDC callback with RFC 9207 `iss` verification, `POST /auth/logout`, `GET /auth/me`, `GET /motion-api/account/summary`). `OidcService` supports both asymmetric JWKS IdPs (`RS256`/`ES256`/`EdDSA`) and HS256 client-secret ID tokens (OpenDesign / Vela Better Auth OAuth Provider with `disableJwtPlugin: true`) without allowing JWT algorithm-confusion downgrades; Bearer JWT verification on `/mcp` and API routes remains strictly limited to asymmetric JWKS, while `MCP_OAUTH_MODE=proxy` issues OpenMotion's first-party OAuth 2.1 tokens to external MCP clients.
-   - Browser sessions use host-only `HttpOnly` secure cookies on `APP_PUBLIC_ORIGIN` and support switching active workspace via `POST /motion-api/account/workspaces/switch`.
+   - Browser sessions use host-only `HttpOnly` secure cookies on `APP_PUBLIC_ORIGIN`. An optional [trusted browser host map](../browser-auth-hosts.md) selects explicit additional HTTPS OIDC clients, callbacks, logout destinations and One Tap origins without splitting identity or session storage. Each browser origin has its own cookies and OIDC transactions. MCP resource and issuer metadata remain canonical. Browser sessions support switching active workspace via `POST /motion-api/account/workspaces/switch`.
    - **Cookie-less Preview Subdomain Isolation (Implemented P1)**: Configuring `PREVIEW_PUBLIC_ORIGIN` (e.g. `https://preview.openmotion.example.com` via a dedicated Ingress host rule) isolates rendered project HTML/JS iframes onto a cookie-less origin so untrusted preview scripts can never execute credentialed same-origin `fetch()` calls against `/motion-api/*`, `/auth/*`, or `/mcp`. On the preview host, `api` ignores all session cookies, allows only read-only `GET`/`HEAD`/`OPTIONS` access to `/api/projects/:id/preview*`, `/api/runtime.js`, `/api/vendor/gsap/*`, `/api/vendor/browser-export.js`, `/api/fonts/*`, and `/api/health/live`, authenticates preview documents using short-lived project-scoped HS256 tokens minted on the main origin (`POST /api/projects/:id/preview-token`, TTL `PREVIEW_TOKEN_TTL_SEC=900`), applies `Content-Security-Policy: frame-ancestors 'self' <APP_PUBLIC_ORIGIN>;`, `Referrer-Policy: no-referrer`, and `X-Content-Type-Options: nosniff`, and rejects all other paths and methods with `403 PREVIEW_ORIGIN_ISOLATED`. Preview tokens are never accepted by `/motion-api/*`, `/auth/*`, `/oauth/*`, `/mcp`, or mutating endpoints. Studio requests an asset lease by sending `{"assetLease":true}` to the token endpoint. Relative URLs resolve through a project-scoped base on the preview origin. Sending `{"assetLease":"<lease>"}` refreshes its Redis TTL after checking the Studio session's project access, keeping already-loaded stylesheets, module imports and media usable in an open tab. Once the lease expires, Studio receives a new base and reconnects. Client-side Browser Export runs inside a dedicated hidden iframe on `PREVIEW_PUBLIC_ORIGIN` using the lazy-loaded `/api/vendor/browser-export.js` bundle and transfers only progress events and the validated MP4/WebM `ArrayBuffer` back to Studio over origin-checked `postMessage`. Ingress access logs should redact the `pt` query parameter and the credential segment after `/preview/~assets/`. Single-host local Docker Compose leaves `PREVIEW_PUBLIC_ORIGIN` unset for zero-friction development.
    - Workspace RBAC enforces `owner`, `admin`, `editor`, and `viewer` permissions across HTTP and MCP endpoints (for example, `PUT /motion-api/models/defaults` requires `admin` role + `workspace:admin` scope).
    - **External MCP `/mcp` Authentication**: Strictly accepts **OAuth 2.1 Bearer access tokens** (with RFC 9728 `/.well-known/oauth-protected-resource/mcp` discovery + PKCE + Dynamic Client Registration) or **Personal Access Tokens (`om_pat_*`)** managed in `Settings > Account`. **Browser session cookies are never accepted on `/mcp`.**
@@ -205,5 +231,6 @@ The following host-local features from the legacy desktop runtime have been remo
 Automated checks, containerized integration tests, live upstream billing, and human visual review remain distinct evidence tiers:
 
 - **Static & Unit Gates**: `npm run typecheck:studio`, `npm run build:studio`, `npm run design:check`, `npm run test:studio`, `tests/mcp-onboarding.test.ts`, and `tests/cloud/*` verify contracts, schemas, RBAC, isolation, and UI resilience deterministically (using `MODEL_GATEWAY_MODE=mock` and mocked/containerized Postgres, Redis, and S3-compatible storage such as RustFS).
+- **Versioned HTTP Contract**: The initial [OpenAPI snapshot](../openapi.md) covers 20 application-origin operations, with deterministic generation and HTTP fixtures. The PR compatibility comparison is advisory; it does not cover every Hono route or replace service behavior checks.
 - **Container Stack Verification**: `docker compose up` validates end-to-end `api` + `worker-media` + `worker-render` + Postgres + Redis + RustFS (S3) health, presigned uploads, Streamable HTTP `/mcp`, and MP4 exports.
 - **External Platform & Visual Acceptance**: Real OpenDesign OIDC sign-in, live paid OpenDesign Model Gateway execution, public HTTPS ChatGPT Cloud OAuth 2.1 handshakes, and human audiovisual review of rendered films require live environment credentials and human inspection.

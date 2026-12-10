@@ -1,0 +1,19 @@
+{
+  "slug": "narrative-pitch",
+  "name": "Narrative Pitch",
+  "category": "slide-decks",
+  "summary": "A bold narrative deck with poster-scale statements, a single argument per slide, and strong visual pacing.",
+  "tags": [
+    "slides",
+    "pitch",
+    "storytelling"
+  ],
+  "palette": [
+    "#e8fa73",
+    "#182321",
+    "#ffffff",
+    "#b7c553"
+  ],
+  "contributor": "vishprometa",
+  "version": "1.1.1"
+}

@@ -15,7 +15,7 @@ Copybook's 12 tips on launch, most saved first. Each tip's text, where it goes a
 
 | Tip | What it does |
 | --- | --- |
-| [Pre-launch site check: 20 page items](references/pre-launch-site-check-20-items.md) `pre-launch-site-check-20-items` | A vibe-coded site about to go live: design, mobile, every state, real-user flows and launch details, fixed in one pass. |
+| [Vibe-coded site pre-launch check: 20 page items](references/pre-launch-site-check-20-items.md) `pre-launch-site-check-20-items` | A vibe-coded site about to go live: design, mobile, states and launch details fixed in one pass, followed in 10 of 10 test runs. |
 | [Pre-launch check: 20 things that slow a site](references/pre-launch-check-site-speed.md) `pre-launch-check-site-speed` | A vibe-coded site that loads slowly: images, fonts, frontend, database, APIs and servers, fixed in one pass and re-measured. |
 | [Pre-launch check: 4 test subagents](references/pre-launch-4-test-subagents.md) `pre-launch-4-test-subagents` | Try to break it yourself first: 16 questions on security, data, flows and environment, issues ranked by severity, then fixed. |
 | [A free tool page for users from Google search](references/free-tool-page-for-google-search.md) `free-tool-page-for-google-search` | Users from Google search: 3 free tools people already search for, your pick built as an SEO page with one button to your app. |

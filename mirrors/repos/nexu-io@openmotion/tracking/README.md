@@ -134,10 +134,18 @@ A `connector_unavailable` failure adds `connector_problem`: `npm_missing` (no np
 was found to install the connector), `install_failed` (npm could not install it)
 or `start_failed` (the installed connector did not run). npm output stays local.
 These fields describe the local OM result; AMR handoff attribution is separate.
+Hosted Studio OIDC results use `entrypoint=api`, `client_type=cloud` and `connector_version=web-oidc` in
+PostHog (matching Tracert's API entrypoint). Historic cloud results used `entrypoint=mcp`; to keep the
+hosted series continuous, query both entrypoints for this cloud connector. Local connector results retain
+`entrypoint=mcp`. Automatic sign-in only forwards the browser tracking device ID when tracking is confirmed enabled
+(in hosted HTML or initialized runtime) and Do Not Track is off; authenticated successes keep their account distinct ID, while anonymous results with a device ID
+use it as their distinct ID. An unavailable device ID retains the existing anonymous fallback.
+
 Hosted Studio's background OpenDesign session sync (hidden-frame `prompt=none` sign-in on the first signed-out
 page load) reports `source_detail=silent_sync`: `success` when an existing OpenDesign session signed the user in
-(`duration_ms` is the sync time, `is_new_user` marks a first Studio account), `cancelled` when the browser had no
-usable OpenDesign session, and `failure` with `web_failed_stage` otherwise. Client-side 5-second timeouts are not
+(`duration_ms` is the sync time, `is_new_user` marks a first Studio account), `cancelled` with
+`cancel_source=silent_sync` when the browser had no usable OpenDesign session, and `failure` with
+`web_failed_stage` otherwise. Verified interactive cancellations use `cancel_source=browser`. Client-side 5-second timeouts are not
 reported by this server event.
 
 `entitlement_refresh_result` reports Studio's automatic `account/summary?refresh=true` sync when the user returns to the window after opening an external Pricing/Upgrade/Black Friday flow (`outcome`: `success` | `failure`, optional `hook_id`, `entry_id`, `plan_before`, `plan_after`, plus optional monetization attribution fields `model_id`, `model_provider`, `modality`, `studio_id`, `scene_id`, `gate_reason`, `user_plan`). Unavailable billing responses and placeholder plans (`cloud`/`unknown`) report `outcome=failure` without `plan_after`. Inline monetization gates (`FreePlanGenerationGate`, `InsufficientBalanceFailureGate`) also report `surface_view` (`area=entitlement_gate`, `element=banner`) with a fresh `entry_id` and the same attribution fields, joining the impression, click, modal (`area=entitlement_modal`), Pricing handoff, and checkout-return refresh; subsequent clicks rotate `entry_id` so each Pricing visit keeps a unique `od_entry_id`.
@@ -450,7 +458,7 @@ backend/data directory. Deterministic coverage lives in
   Motion, Design and Cinema Studio template landings and the Design image, Cinema and Sound forms (`page_name=creative_studio`, with `studio_id`,
   `scene_id` and `landing`) and a model overview (`model_overview`). Filter and tab
   changes inside Explore are clicks, not further views. Clicks use areas `creative_nav` (reported with the page
-  the navigation is shown on), `explore_tabs`, `explore_spotlight`, `explore_featured`, `explore_feed`,
+  the navigation is shown on, including `open_external` with `nav_target` in `['nano3', 'happywan']` and `in_overflow`), `explore_tabs`, `explore_spotlight`, `explore_featured`, `explore_feed`,
   `explore_collection`, `capability_index`, `studio_bar` and `model_overview`. Each `creative_nav` click and every
   creative `page_view` also carries `nav_layout` (`top` for the top tab bar, `sidebar` for the app sidebar), the
   primary navigation the build renders, so the two layouts can be compared. A generation submitted from a

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tianacloud/agent-skills` — 26 default patterns, 0 followed patterns, 42 file(s) materialized.
+Mirror of `tianacloud/agent-skills` — 26 default patterns, 0 followed patterns, 43 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tianacloud/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 42 |
+| Files         | 43 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -86,21 +86,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 25 | ✓ | [`skills/tiana-web/references/files.md`](skills/tiana-web/references/files.md) |
 | 26 | ✓ | [`skills/tiana-web/references/function-templates.md`](skills/tiana-web/references/function-templates.md) |
 | 27 | ✓ | [`skills/tiana-web/references/index.html`](skills/tiana-web/references/index.html) |
-| 28 | ✓ | [`skills/tiana-web/references/resource-bindings.md`](skills/tiana-web/references/resource-bindings.md) |
-| 29 | ✓ | [`skills/tiana-web/references/share-template.md`](skills/tiana-web/references/share-template.md) |
-| 30 | ✓ | [`skills/tiana-web/references/storage-and-assets.md`](skills/tiana-web/references/storage-and-assets.md) |
-| 31 | ✓ | [`skills/tiana-web/references/template-files.md`](skills/tiana-web/references/template-files.md) |
-| 32 | ✓ | [`skills/tiana-web/references/template-init.md`](skills/tiana-web/references/template-init.md) |
-| 33 | ✓ | [`skills/tiana-web/references/unified-templates.md`](skills/tiana-web/references/unified-templates.md) |
-| 34 | ✓ | [`skills/tiana-web/scripts/pack-template.py`](skills/tiana-web/scripts/pack-template.py) |
-| 35 | ✓ | [`skills/tiana-web/SKILL.md`](skills/tiana-web/SKILL.md) |
-| 36 | ✓ | [`skills/tiana/references/cloud-cli.md`](skills/tiana/references/cloud-cli.md) |
-| 37 | ✓ | [`skills/tiana/references/connector-updates.md`](skills/tiana/references/connector-updates.md) |
-| 38 | ✓ | [`skills/tiana/references/getting-started.md`](skills/tiana/references/getting-started.md) |
-| 39 | ✓ | [`skills/tiana/references/instances-and-tokens.md`](skills/tiana/references/instances-and-tokens.md) |
-| 40 | ✓ | [`skills/tiana/references/windows-git-helper.md`](skills/tiana/references/windows-git-helper.md) |
-| 41 | ✓ | [`skills/tiana/references/windows-install.md`](skills/tiana/references/windows-install.md) |
-| 42 | ✓ | [`skills/tiana/SKILL.md`](skills/tiana/SKILL.md) |
+| 28 | ✓ | [`skills/tiana-web/references/public-web-hosting.md`](skills/tiana-web/references/public-web-hosting.md) |
+| 29 | ✓ | [`skills/tiana-web/references/resource-bindings.md`](skills/tiana-web/references/resource-bindings.md) |
+| 30 | ✓ | [`skills/tiana-web/references/share-template.md`](skills/tiana-web/references/share-template.md) |
+| 31 | ✓ | [`skills/tiana-web/references/storage-and-assets.md`](skills/tiana-web/references/storage-and-assets.md) |
+| 32 | ✓ | [`skills/tiana-web/references/template-files.md`](skills/tiana-web/references/template-files.md) |
+| 33 | ✓ | [`skills/tiana-web/references/template-init.md`](skills/tiana-web/references/template-init.md) |
+| 34 | ✓ | [`skills/tiana-web/references/unified-templates.md`](skills/tiana-web/references/unified-templates.md) |
+| 35 | ✓ | [`skills/tiana-web/scripts/pack-template.py`](skills/tiana-web/scripts/pack-template.py) |
+| 36 | ✓ | [`skills/tiana-web/SKILL.md`](skills/tiana-web/SKILL.md) |
+| 37 | ✓ | [`skills/tiana/references/cloud-cli.md`](skills/tiana/references/cloud-cli.md) |
+| 38 | ✓ | [`skills/tiana/references/connector-updates.md`](skills/tiana/references/connector-updates.md) |
+| 39 | ✓ | [`skills/tiana/references/getting-started.md`](skills/tiana/references/getting-started.md) |
+| 40 | ✓ | [`skills/tiana/references/instances-and-tokens.md`](skills/tiana/references/instances-and-tokens.md) |
+| 41 | ✓ | [`skills/tiana/references/windows-git-helper.md`](skills/tiana/references/windows-git-helper.md) |
+| 42 | ✓ | [`skills/tiana/references/windows-install.md`](skills/tiana/references/windows-install.md) |
+| 43 | ✓ | [`skills/tiana/SKILL.md`](skills/tiana/SKILL.md) |
 
 ---
 

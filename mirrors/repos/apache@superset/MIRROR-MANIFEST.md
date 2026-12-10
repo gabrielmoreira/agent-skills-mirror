@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `apache/superset` — 26 default patterns, 2 followed patterns, 10 file(s) materialized.
+Mirror of `apache/superset` — 26 default patterns, 3 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `apache/superset` — 26 default patterns, 2 followed patterns, 10 fil
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 10 |
+| Followed pats | 3 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `apache/superset` — 26 default patterns, 2 followed patterns, 10 fil
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `SECURITY.md`
+- `docs/decisions/README.md`
 - `GPT.md`
 
 ## File Index
@@ -64,12 +65,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 5 | ✓ | [`docs/static/llms.txt`](docs/static/llms.txt) |
-| 6 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 7 | ✓ | [`superset/mcp_service/CLAUDE.md`](superset/mcp_service/CLAUDE.md) |
-| 8 | ✓ | [`superset/mcp_service/SECURITY.md`](superset/mcp_service/SECURITY.md) |
-| 9 | → | [`GPT.md`](GPT.md) |
-| 10 | → | [`SECURITY.md`](SECURITY.md) |
+| 5 | ✓ | [`docs/decisions/echarts-category-axis-ordering.md`](docs/decisions/echarts-category-axis-ordering.md) |
+| 6 | ✓ | [`docs/static/llms.txt`](docs/static/llms.txt) |
+| 7 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 8 | ✓ | [`superset/mcp_service/CLAUDE.md`](superset/mcp_service/CLAUDE.md) |
+| 9 | ✓ | [`superset/mcp_service/SECURITY.md`](superset/mcp_service/SECURITY.md) |
+| 10 | → | [`docs/decisions/README.md`](docs/decisions/README.md) |
+| 11 | → | [`GPT.md`](GPT.md) |
+| 12 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

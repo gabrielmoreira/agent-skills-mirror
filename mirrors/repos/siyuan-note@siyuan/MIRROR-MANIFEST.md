@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `siyuan-note/siyuan` — 26 default patterns, 2 followed patterns, 6 file(s) materialized.
+Mirror of `siyuan-note/siyuan` — 26 default patterns, 9 followed patterns, 41 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `siyuan-note/siyuan` — 26 default patterns, 2 followed patterns, 6 f
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 6 |
+| Followed pats | 9 |
+| Files         | 41 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,8 +51,15 @@ Mirror of `siyuan-note/siyuan` — 26 default patterns, 2 followed patterns, 6 f
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `docs/API-CONTRACTS.md`
 - `docs/RELEASE-VERIFICATION.zh-CN.md`
+- `.github/CONTRIBUTING.md`
+- `docs/API-CONTRACTS.md`
+- `docs/README.md`
+- `docs/SY-FORMAT.md`
+- `.github/SECURITY.md`
+- `README.zh-CN.md`
+- `docs/API.zh-CN.md`
+- `CHANGELOG.md`
 
 ## File Index
 
@@ -60,12 +67,47 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`docs/API-CONTRACTS.zh-CN.md`](docs/API-CONTRACTS.zh-CN.md) |
-| 3 | ✓ | [`docs/PLUGIN-PUBLISH.md`](docs/PLUGIN-PUBLISH.md) |
-| 4 | ✓ | [`kernel/util/builtin_skills/siyuan-plugin-development/SKILL.md`](kernel/util/builtin_skills/siyuan-plugin-development/SKILL.md) |
-| 5 | → | [`docs/API-CONTRACTS.md`](docs/API-CONTRACTS.md) |
-| 6 | → | [`docs/RELEASE-VERIFICATION.zh-CN.md`](docs/RELEASE-VERIFICATION.zh-CN.md) |
+| 1 | ✓ | [`.github/CONTRIBUTING.zh-CN.md`](.github/CONTRIBUTING.zh-CN.md) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`docs/API-CONTRACTS.zh-CN.md`](docs/API-CONTRACTS.zh-CN.md) |
+| 4 | ✓ | [`docs/API.ja.md`](docs/API.ja.md) |
+| 5 | ✓ | [`docs/API.md`](docs/API.md) |
+| 6 | ✓ | [`docs/APPEARANCE-SYNC.md`](docs/APPEARANCE-SYNC.md) |
+| 7 | ✓ | [`docs/APPEARANCE-SYNC.zh-CN.md`](docs/APPEARANCE-SYNC.zh-CN.md) |
+| 8 | ✓ | [`docs/ASSET-DOWNLOAD.md`](docs/ASSET-DOWNLOAD.md) |
+| 9 | ✓ | [`docs/ASSET-DOWNLOAD.zh-CN.md`](docs/ASSET-DOWNLOAD.zh-CN.md) |
+| 10 | ✓ | [`docs/DATABASE-SUBITEMS.md`](docs/DATABASE-SUBITEMS.md) |
+| 11 | ✓ | [`docs/DATABASE-SUBITEMS.zh-CN.md`](docs/DATABASE-SUBITEMS.zh-CN.md) |
+| 12 | ✓ | [`docs/DOCUMENT-ADDRESSING.md`](docs/DOCUMENT-ADDRESSING.md) |
+| 13 | ✓ | [`docs/DOCUMENT-ADDRESSING.zh-CN.md`](docs/DOCUMENT-ADDRESSING.zh-CN.md) |
+| 14 | ✓ | [`docs/ENCRYPTED-NOTEBOOK.md`](docs/ENCRYPTED-NOTEBOOK.md) |
+| 15 | ✓ | [`docs/ENCRYPTED-NOTEBOOK.zh-CN.md`](docs/ENCRYPTED-NOTEBOOK.zh-CN.md) |
+| 16 | ✓ | [`docs/LONG-TERM-MEMORY.md`](docs/LONG-TERM-MEMORY.md) |
+| 17 | ✓ | [`docs/LONG-TERM-MEMORY.zh-CN.md`](docs/LONG-TERM-MEMORY.zh-CN.md) |
+| 18 | ✓ | [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
+| 19 | ✓ | [`docs/PERFORMANCE.zh-CN.md`](docs/PERFORMANCE.zh-CN.md) |
+| 20 | ✓ | [`docs/PINNED-DOCUMENTS.md`](docs/PINNED-DOCUMENTS.md) |
+| 21 | ✓ | [`docs/PINNED-DOCUMENTS.zh-CN.md`](docs/PINNED-DOCUMENTS.zh-CN.md) |
+| 22 | ✓ | [`docs/PLUGIN-PUBLISH.md`](docs/PLUGIN-PUBLISH.md) |
+| 23 | ✓ | [`docs/PLUGIN-PUBLISH.zh-CN.md`](docs/PLUGIN-PUBLISH.zh-CN.md) |
+| 24 | ✓ | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
+| 25 | ✓ | [`docs/SY-FORMAT.zh-CN.md`](docs/SY-FORMAT.zh-CN.md) |
+| 26 | ✓ | [`docs/TAB-BLOCK.md`](docs/TAB-BLOCK.md) |
+| 27 | ✓ | [`docs/TAB-BLOCK.zh-CN.md`](docs/TAB-BLOCK.zh-CN.md) |
+| 28 | ✓ | [`docs/TEMPLATE-MANAGER.md`](docs/TEMPLATE-MANAGER.md) |
+| 29 | ✓ | [`docs/TEMPLATE-MANAGER.zh-CN.md`](docs/TEMPLATE-MANAGER.zh-CN.md) |
+| 30 | ✓ | [`docs/WORKSPACE.md`](docs/WORKSPACE.md) |
+| 31 | ✓ | [`docs/WORKSPACE.zh-CN.md`](docs/WORKSPACE.zh-CN.md) |
+| 32 | ✓ | [`kernel/util/builtin_skills/siyuan-plugin-development/SKILL.md`](kernel/util/builtin_skills/siyuan-plugin-development/SKILL.md) |
+| 33 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
+| 34 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 35 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 36 | → | [`docs/API-CONTRACTS.md`](docs/API-CONTRACTS.md) |
+| 37 | → | [`docs/API.zh-CN.md`](docs/API.zh-CN.md) |
+| 38 | → | [`docs/README.md`](docs/README.md) |
+| 39 | → | [`docs/RELEASE-VERIFICATION.zh-CN.md`](docs/RELEASE-VERIFICATION.zh-CN.md) |
+| 40 | → | [`docs/SY-FORMAT.md`](docs/SY-FORMAT.md) |
+| 41 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

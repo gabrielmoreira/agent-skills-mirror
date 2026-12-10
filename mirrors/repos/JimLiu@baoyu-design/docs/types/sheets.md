@@ -11,6 +11,8 @@
 - **Full Rust/WASM formula engine**: Formulas recalculate automatically as cells change across multiple worksheets, with locale-aware formatting.
 - **Formatting & layout**: Number/currency/percent/date formats, fonts, fills, borders, merged cells, auto-styled tables with column filter buttons, frozen panes, and grouped rows/columns.
 - **Data controls & rules**: Dropdown validation menus, checkboxes, and conditional formatting rules.
+- **Models and summaries**: Pivot tables that group a table's records and total them, named ranges for formulas, defaults and minimum/maximum limits on a model's inputs (the page marks inputs changed from their defaults and puts them back), and protected ranges that only chosen editors can change.
+- **Tracing and walkthroughs**: The agent traces what a number is worked out from and what depends on it, then shows you around in the page with a step-by-step walkthrough or links that light up cells.
 - **Charts & interactive panels**: Embed charts drawn directly from cell ranges, plus custom **interactive panels** (sliders, buttons, and inputs on their own tab wired to live assumption cells and formulas).
 - **Real-time collaboration & history**: Live cursors, cell/range-anchored comments, full version history, and per-cell edit history.
 - **Connected tables**: A tab whose rows come from a connector call the agent makes. The owner's **Refresh** (or **Load data** before the first rows) asks the agent, which makes the call with its own tool and hands the records back with `refresh`, or says why there are none; the table's bar shows that reason. The first refresh of a call asks the owner to confirm. While the agent works on a refresh, another press is turned away for up to a minute; if the agent ends without records or a reason, the owner can press again after that.
@@ -53,7 +55,7 @@ Or start with no agent: on the home page, click the **Sheets** tile under **Make
 | Refresh a connected table | `Artifact {action: "call", url, name: "refresh", args: {payload: {sheet, callDigest, records} \| {sheet, callDigest, failed: {why}}}}` | `open-artifacts refresh <root> '<payload>'` |
 
 ### Key rules for agents
-1. Read `artifact-types/sheets/reference/core.md` (and `building.md` for tables, `charts.md` / `interactives.md` for visuals) before your first write.
+1. Read `artifact-types/sheets/reference/core.md` (and `building.md` for tables, `charts.md` / `interactives.md` for visuals, `pivot-tables.md`, `defaults.md` and `pointing.md` for pivots, model inputs and tracing) before your first write.
 2. Always read current cells before calling `writeCells` (writes cannot be undone and replace every cell in the block) and always pass the latest `base` revision (`0` on a brand-new empty folder). On a revision refusal, call `readSheets` and re-read before retrying.
 3. Put the most important columns first (typical narrow panes show ~6 columns), place summary/input blocks above tables with an empty row between, and freeze rows down through the table header.
 4. For dashboards with interactive assumptions (sliders/buttons), build an interactive panel on its own tab driving formula cells on a data tab.

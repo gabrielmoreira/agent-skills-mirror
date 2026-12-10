@@ -16,12 +16,16 @@ https://github.com/erkamyaman/rust-anything/blob/main/docs/research/whole-app-po
 
 A whole-app port outlasts one session, so `rust/MAP.md` carries it between sessions: the goal,
 an index of the ADRs in `DECISIONS.md`, every unit of the plan with its state (`open`,
-`claimed by <session> <date>`, `done`), open questions, and what is out of scope. Write it after
-the grilling and keep it current; it points to the other files and never copies them.
+`claimed by <session> <date and time>`, `done`), open questions, and what is out of scope. Write
+it after the grilling and keep it current; it points to the other files and never copies them.
 
 A session **claims** one unit in the map before it starts, ports that unit, and marks it `done`
-with its gate and replay results. A claimed unit belongs to its session: pick another. A new
-session starts by reading `MAP.md`, then `HANDOFF.md` when there is one.
+with its gate and replay results. A claim names the cases it means to close and the paths it will
+change (`rust/<crate>/`, `rust/app/src/units/<unit>.rs`). Before editing, read the other claims
+and pick a unit whose paths do not overlap; a claimed unit belongs to its session. A claim informs
+and never locks: renew its time at each checkpoint, and a claim not renewed for two hours has
+lapsed, so another session may take the unit and says so in the map. A new session starts by
+reading `MAP.md`, then `HANDOFF.md` when there is one.
 
 `rust-anything map --write` generates `rust/PORT_MAP.md` from the crates themselves: functions in
 Rust and kept in the original, cases, last `diff`, glue that still falls back, units not ported,
@@ -208,7 +212,10 @@ for sharing.
 Units in one wave do not depend on each other, so a wave can go **in parallel**: you coordinate,
 and give each unit to its own subagent with the unit id, the `MAP.md` claim, and the files to read
 (`DECISIONS.md`, `GLOSSARY.md`, the unit's research). Each runs steps 1 to 5 of SKILL.md and
-returns its gate and diff results; you wire the units one at a time and replay after each. Turn
+returns its gate and diff results. Before wiring a unit, have a fresh agent (a different model
+when you can) review its port against the original, as step 5 of SKILL.md says; then wire the
+units one at a time and replay after each. Keep fixing and finding apart: the subagents close the
+failing cases, and a separate pass runs `fuzz --keep` and `app shadow --keep` for new ones. Turn
 every mistake a subagent made into a rule for the next: an ADR, a glossary entry, a test, or a
 port rule (`rules --add`), so the next unit cannot make it again.
 

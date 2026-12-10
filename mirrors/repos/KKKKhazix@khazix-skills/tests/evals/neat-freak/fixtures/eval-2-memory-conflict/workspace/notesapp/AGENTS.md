@@ -1,0 +1,1 @@
+cache/repos/github.com/KKKKhazix@khazix-skills/tests/evals/neat-freak/fixtures/eval-2-memory-conflict/workspace/notesapp/CLAUDE.md

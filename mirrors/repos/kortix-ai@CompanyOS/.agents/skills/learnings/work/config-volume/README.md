@@ -18,6 +18,7 @@ updated: 2026-12-02
 - Git becomes an optional one-way export.
 - An agent's change lands without a person when the workspace flag `change_request_automerge` is on and the agent holds the permission `project.config.automerge`. A change request exists only when a person must decide, and it closes after 7 days.
 - Everything ships behind the per-project flag `config_volume` (deployment switch `KORTIX_CONFIG_VOLUMES`). All three flags are operator-only.
+- Turning `config_volume` on (`PUT /v1/admin/api/projects/:id/features`) imports the default-branch tip first, in the same call, and imports again when git moved during the switch. A refused import answers its code, and the flag stays off. A volume head that git does not hold yet (the export did not deliver it before the flag went off) is kept, and the export delivers it.
 
 ## Phases
 

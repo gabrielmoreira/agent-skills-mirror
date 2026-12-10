@@ -46,4 +46,4 @@ Send this to Claude Code or Codex before bed.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/overnight-goal-for-open-issues-and-todos): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118689868016713934) on 6 Nov 2026, 315 saves as of 13 Nov 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/overnight-goal-for-open-issues-and-todos): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118689868016713934) on 6 Nov 2026, 314 saves as of 4 Dec 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.

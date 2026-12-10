@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `superradcompany/microsandbox` — 26 default patterns, 3 followed patterns, 5 file(s) materialized.
+Mirror of `superradcompany/microsandbox` — 26 default patterns, 4 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `superradcompany/microsandbox` — 26 default patterns, 3 followed pat
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 3 |
-| Files         | 5 |
+| Followed pats | 4 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `superradcompany/microsandbox` — 26 default patterns, 3 followed pat
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `COMPATIBILITY.md`
+- `GUIDELINES.md`
 - `crates/protocol/VERSIONING.md`
 - `crates/image/MATERIALIZATION.md`
 
@@ -66,6 +67,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | → | [`COMPATIBILITY.md`](COMPATIBILITY.md) |
 | 4 | → | [`crates/image/MATERIALIZATION.md`](crates/image/MATERIALIZATION.md) |
 | 5 | → | [`crates/protocol/VERSIONING.md`](crates/protocol/VERSIONING.md) |
+| 6 | → | [`GUIDELINES.md`](GUIDELINES.md) |
 
 ---
 

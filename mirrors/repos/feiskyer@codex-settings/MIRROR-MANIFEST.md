@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `feiskyer/codex-settings` — 26 default patterns, 0 followed patterns, 56 file(s) materialized.
+Mirror of `feiskyer/codex-settings` — 26 default patterns, 0 followed patterns, 57 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `feiskyer/codex-settings` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 56 |
+| Files         | 57 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -108,13 +108,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 47 | ✓ | [`skills/minimax-image-skill/tests/test_minimax_image.py`](skills/minimax-image-skill/tests/test_minimax_image.py) |
 | 48 | ✓ | [`skills/nanobanana-skill/agents/openai.yaml`](skills/nanobanana-skill/agents/openai.yaml) |
 | 49 | ✓ | [`skills/nanobanana-skill/nanobanana.py`](skills/nanobanana-skill/nanobanana.py) |
-| 50 | ✓ | [`skills/nanobanana-skill/requirements.txt`](skills/nanobanana-skill/requirements.txt) |
-| 51 | ✓ | [`skills/nanobanana-skill/SKILL.md`](skills/nanobanana-skill/SKILL.md) |
-| 52 | ✓ | [`skills/nanobanana-skill/tests/test_nanobanana.py`](skills/nanobanana-skill/tests/test_nanobanana.py) |
-| 53 | ✓ | [`skills/youtube-transcribe-skill/agents/openai.yaml`](skills/youtube-transcribe-skill/agents/openai.yaml) |
-| 54 | ✓ | [`skills/youtube-transcribe-skill/scripts/transcribe_youtube.py`](skills/youtube-transcribe-skill/scripts/transcribe_youtube.py) |
-| 55 | ✓ | [`skills/youtube-transcribe-skill/SKILL.md`](skills/youtube-transcribe-skill/SKILL.md) |
-| 56 | ✓ | [`skills/youtube-transcribe-skill/tests/test_transcribe_youtube.py`](skills/youtube-transcribe-skill/tests/test_transcribe_youtube.py) |
+| 50 | ✓ | [`skills/nanobanana-skill/references/nano-banana-3.md`](skills/nanobanana-skill/references/nano-banana-3.md) |
+| 51 | ✓ | [`skills/nanobanana-skill/requirements.txt`](skills/nanobanana-skill/requirements.txt) |
+| 52 | ✓ | [`skills/nanobanana-skill/SKILL.md`](skills/nanobanana-skill/SKILL.md) |
+| 53 | ✓ | [`skills/nanobanana-skill/tests/test_nanobanana.py`](skills/nanobanana-skill/tests/test_nanobanana.py) |
+| 54 | ✓ | [`skills/youtube-transcribe-skill/agents/openai.yaml`](skills/youtube-transcribe-skill/agents/openai.yaml) |
+| 55 | ✓ | [`skills/youtube-transcribe-skill/scripts/transcribe_youtube.py`](skills/youtube-transcribe-skill/scripts/transcribe_youtube.py) |
+| 56 | ✓ | [`skills/youtube-transcribe-skill/SKILL.md`](skills/youtube-transcribe-skill/SKILL.md) |
+| 57 | ✓ | [`skills/youtube-transcribe-skill/tests/test_transcribe_youtube.py`](skills/youtube-transcribe-skill/tests/test_transcribe_youtube.py) |
 
 ---
 

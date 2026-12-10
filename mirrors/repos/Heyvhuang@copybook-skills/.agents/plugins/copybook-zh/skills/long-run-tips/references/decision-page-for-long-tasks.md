@@ -32,4 +32,4 @@ Add this paragraph to your AGENTS.md or CLAUDE.md.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/list-every-decision-made-without-asking): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118025481769681120) on 4 Nov 2026, 383 saves as of 11 Nov 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/list-every-decision-made-without-asking): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2118025481769681120) on 4 Nov 2026, 377 saves as of 2 Dec 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.

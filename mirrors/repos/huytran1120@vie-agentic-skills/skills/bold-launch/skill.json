@@ -1,0 +1,19 @@
+{
+  "slug": "bold-launch",
+  "name": "Bold Launch",
+  "category": "landing-pages",
+  "summary": "A saturated launch canvas with oversized condensed type and one decisive product proposition.",
+  "tags": [
+    "launch",
+    "product",
+    "expressive"
+  ],
+  "palette": [
+    "#302cff",
+    "#ffffff",
+    "#e8ff63",
+    "#7775ff"
+  ],
+  "contributor": "vishprometa",
+  "version": "1.1.1"
+}

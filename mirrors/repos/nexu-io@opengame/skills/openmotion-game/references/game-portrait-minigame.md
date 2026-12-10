@@ -21,9 +21,9 @@ Design around instant mobile pickup and long-session replayability:
 - **Offline-safe rewarded-ad hooks (optional, never blocking):** When the brief mentions revive, 2× coins, or IAA monetization, wire one clean optional button calling a local `requestRewardedBonus(reason)` helper that checks `window.__omRewardedAd?.show?.(reason)` and falls back cleanly to an instant simulated countdown/grant in local preview — never call external ad SDK URLs or crash offline.
 - **Clean local feel benchmarks (inspiration only, never edit read-only templates):** Study pacing and thumb readability akin to compact portrait arcade loops (`drift-dash`, `merge-bakery`, `sort-stack`, `pin-rescue`, `sky-runner`) while building original mechanics and art for the user's brief.
 
-## 3. Never-Ask Execution & Multi-Turn Revision Freeze
+## 3. Dual-Track Execution & Multi-Turn Revision Freeze
 
-- **Self-decide defaults on Turn 1:** Never stall on upfront questionnaires for palette, default difficulty, BGM style, sound volume, or UI language — infer from the user's prompt language and ship a complete playable first build immediately.
+- **Conditional Turn 1 alignment:** Follow `start` dual-track routing: skip upfront questions in `direct` track (classic arcade/puzzle genres, references/URLs, remixes, follow-ups, non-interactive runs) by choosing palette, difficulty, BGM style, volume, and UI copy directly; only when `creative-align` + `supportsChoiceCard: true` receives an ambiguous 0→1 brief may you present one `opendesign-choice-card` before building.
 - **Baseline freeze on follow-up iterations:** Once the first playable build reaches `ready`, record a lightweight `design/contract.json` (`coreVerb`, `controls`, `preservedAssets`, `configKeys`, `winLossInvariant`) on complex multi-turn projects. On later revision turns, triage every finding strictly into **Must-Fix P0** (broken rules, errors, overflow, asset failures), **Safe Surgical Polish** (targeted feel/visual tweak preserving working mechanics), or **Suggest-Only** (scope expansions surfaced in the reply rather than silently rewriting working systems).
 
 ## 4. Single-Pass Verification & Channel Delivery

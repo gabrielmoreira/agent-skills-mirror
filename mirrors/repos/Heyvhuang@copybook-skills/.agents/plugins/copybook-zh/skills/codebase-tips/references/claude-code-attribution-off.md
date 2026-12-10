@@ -1,6 +1,6 @@
-# Claude Code attribution off: commits and PRs
+# Claude Code Co-Authored-By off: commits and PRs
 
-Claude Code adds Co-Authored-By to its commits and a Generated line to its PRs: one setting hides both, in one repo or all.
+Claude Code adds Co-Authored-By to commits and a Generated line to PRs: one setting hides both, tested on Claude Code 2.1.333.
 
 ## Steps
 

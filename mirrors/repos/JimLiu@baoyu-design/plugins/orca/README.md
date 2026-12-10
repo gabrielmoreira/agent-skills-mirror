@@ -63,7 +63,8 @@ name and command to `open-artifacts` (the old command works for as long as `@ope
   agent's own hooks hand them over on its next turn. When that agent is **done** (not working, not asking a question,
   not waiting for permission), the plugin types one fixed line into its terminal and presses Enter, so the turn starts
   now. The line is the **Wake line** setting, never text from the page; nothing is typed while the agent works, asks
-  or waits. Claude Code is left to its own plugin, whose monitor already starts that turn.
+  or waits. Claude Code is left to its own plugin, whose monitor starts that turn once the session has used the
+  `/open-artifacts` skill; a Claude Code session that never did gets the comments with its next turn.
 - **Sidebar panel.** The artifacts of the workspace in front (it follows when another comes to the front), newest first, with the ones whose messages are waiting
   marked. Open one in Orca or in the system browser, or ask its idle agent to read them. When the daemon is not
   running, the panel starts it. For a workspace on another computer it says so instead (see
