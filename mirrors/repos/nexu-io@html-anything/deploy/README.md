@@ -178,7 +178,7 @@ While an API instance waits for its first validated Prism publication, lists tha
 ### 4. Security Hardening Summary
 
 - **Cookie-less Preview Subdomain Isolation:** Setting `PREVIEW_PUBLIC_ORIGIN` (e.g. `https://preview.openmotion.example.com`) alongside the dedicated Ingress rule isolates rendered project HTML/JS previews onto a separate cookie-less origin. The `api` Preview Host Isolation middleware ignores all session cookies, authenticates preview documents via short-lived project-scoped HS256 preview tokens (`POST /api/projects/:id/preview-token`) and serves their assets through scoped URLs with the same TTL. Studio renews the asset lease through the main origin. Configure the Ingress access log to redact the `pt` query value and the credential after `/preview/~assets/`. The API applies `Content-Security-Policy: frame-ancestors 'self' <APP_PUBLIC_ORIGIN>;`, `Referrer-Policy: no-referrer`, and `X-Content-Type-Options: nosniff`, and immediately rejects `/motion-api/*`, `/auth/*`, `/oauth/*`, `/mcp`, and any mutating HTTP method with `403 PREVIEW_ORIGIN_ISOLATED`.
-- **Pod Security `restricted`:** All pods run non-root (`runAsUser: 1000`), drop `ALL` Linux capabilities, enforce `seccompProfile: RuntimeDefault`, disable `automountServiceAccountToken`, and mount `readOnlyRootFilesystem: true` with bounded `emptyDir` scratch mounts (`/tmp`, plus memory-backed `/dev/shm` on `worker-render`).
+- **Pod Security `restricted`:** All pods run non-root (`runAsUser: 1000`), drop `ALL` Linux capabilities, enforce `seccompProfile: RuntimeDefault` by default, disable `automountServiceAccountToken`, and mount `readOnlyRootFilesystem: true` with bounded `emptyDir` scratch mounts (`/tmp`, plus memory-backed `/dev/shm` on `worker-render`). The optional Test fixture runner-only Localhost profile is described below.
 - **Least-Privilege Secret Projection:** `worker-render` NEVER receives `OPENDESIGN_*`, `OIDC_*`, `SESSION_SECRET`, or `DEV_PAT` environment variables, and strips all remaining infrastructure credentials (`DATABASE_URL`, `REDIS_URL`, `S3_*`) before spawning Chromium/FFmpeg.
 - **Strict Default-Deny `NetworkPolicy`:** `deploy/k8s/networkpolicy.yaml` denies all ingress and egress by default across `openmotion`. `worker-render` permits egress **only** to cluster DNS and PostgreSQL, Redis, and S3 endpoints — blocking all public internet egress, cloud metadata (`169.254.169.254/32`), and the Kubernetes API server.
 
@@ -186,10 +186,15 @@ While an API instance waits for its first validated Prism publication, lists tha
 ## Test-only render fixture isolation
 
 The additional container targets are `render-broker`, `render-scheduler`,
-`render-runner`, `render-expectation`, and `render-verifier`. They are
-published as additional immutable Test release artifacts; the existing
-`worker-render` image and default queue remain unchanged. No Production
-activation is part of this implementation.
+`render-runner`, `render-expectation`, and `render-verifier`. The main
+workflow builds all nine immutable images, but publishes only the four
+registered fixed Test images to Orbit by default. To include the five fixture
+images in the Test release, set `ORBIT_OPENMOTION_RENDER_FIXTURES=true` in
+the `orbit-cloud-test` GitHub environment as part of the operator-approved
+nine-image Orbit mapping rollout. Do not set it while the fixed Test target
+still registers four repositories. This flag does not enable fixture execution;
+the existing `worker-render` image and default queue remain unchanged. No
+Production activation is part of this implementation.
 
 The Test fixture worker is configured with
 `RENDER_EXECUTION_MODE=isolated-fixtures` and `RENDER_FIXTURE_INPUTS`, a JSON
@@ -209,6 +214,24 @@ insecure browser fallback. Missing expectations and output verification run in
 independent credential-free Jobs. The scheduler enforces external deadlines and
 automatic Job cleanup.
 
+The scheduler defaults every guest role to `RuntimeDefault`. Only the fixture
+runner, including its health Job, can use the optional scheduler environment
+variable `R1_RUNNER_SECCOMP_LOCALHOST_PROFILE`: the relative path of a reviewed,
+versioned JSON profile already installed beneath the kubelet seccomp root.
+Set `R1_RUNNER_SECCOMP_NODE_VERSION` alongside it to the matching version label
+value (for example, `v1`); only runner Jobs then require the
+`od.powerformer.net/seccomp-chromium-userns` node label. Unset both to retain
+`RuntimeDefault`. Invalid or partial configurations are rejected; expectation
+and verifier Jobs always retain `RuntimeDefault` and their original node
+selector. The scheduler verifies the exact configured profile type, path and
+node selector in live Pod readback and rejects any container-level seccomp
+override. Profile distribution, node eligibility and
+admission enforcement require separate reviewed Test infrastructure; the
+application neither installs profiles nor activates them by default. The
+runner's Chromium 156 preflight requires the exact namespace, PID, network,
+Seccomp-BPF and TSYNC status labels, followed by the existing isolated iframe
+and renderer process checks.
+
 The guest namespace denies new ingress and egress by default; the only ingress
 exception is the authenticated broker transfer. In the current standard-mode
 Test CNI, trusted startup observes the configured connection-only checks before
@@ -227,3 +250,16 @@ target-machine evidence; local tests are not that evidence. Production
 activation requires a persistent outer network isolation boundary or
 equivalent validated protection, independent security review and separate
 deployment authorization.
+
+## Upgrade Cutover Notice & Write-Pause Switch
+
+To coordinate a maintenance cutover without split-brain writes, configure the optional `CUTOVER_*` environment variables on the API deployment (default `CUTOVER_PHASE=normal` is a no-op):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `CUTOVER_PHASE` | `normal` | `normal` (off), `announced` (top upgrade notice bar), `migrating` (blocking modal + HTTP 503 on mutating API & `/mcp` endpoints), or `completed` (auto-refresh modal) |
+| `CUTOVER_SCHEDULED_START_AT` | *(empty)* | Optional ISO-8601 timestamp displayed in the `announced` notice bar |
+| `CUTOVER_ESTIMATED_DURATION_MINUTES` | `15` | Estimated maintenance duration shown in UI and used for `Retry-After` |
+| `CUTOVER_MESSAGE` | *(empty)* | Optional operator override copy for banner/modal and `503` responses |
+| `CUTOVER_TARGET_URL` | `APP_PUBLIC_ORIGIN` | Destination URL used when `completed` triggers automatic reload/navigation |
+| `CUTOVER_RELOAD_JITTER_MAX_SEC` | `10` | Maximum random stagger (seconds) added to `completed` auto-refresh |

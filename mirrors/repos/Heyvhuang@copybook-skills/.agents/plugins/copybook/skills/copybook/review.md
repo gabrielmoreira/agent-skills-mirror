@@ -22,7 +22,7 @@ Copybook's 22 tips on review. The order is by saves, not by fit: read the whole 
 | 1-1-on-your-week-from-git-log | Moving this week or just busy: 7 days of git log and sessions, every judgment backed by a commit or conversation, 3 commitments. |
 | state-machine-check | Bugs between a feature's states: every state from UI to server on one HTML page, then a numbered list with file, line and why. |
 | skill-audit-name-only-unused | With many skills, the least-used show by name only and get picked less: budget raised, descriptions trigger-first, unused listed. |
-| ai-written-code-review-5-checks | An agent's diff can pass its tests and still break things: five checks a fresh session runs, then APPROVE or CHANGES. |
+| ai-written-code-review-5-checks | An agent's diff can pass its tests and still break things: 5 fresh-session checks, APPROVE or CHANGES; tested on a planted diff. |
 | divide-by-30-roadmap-rewrite | Agents build faster but the plan runs at human pace: estimates cut to a thirtieth, blockers sorted, tests with kill dates. |
 | parallel-cloud-pr-checks | PRs wait their turn for one machine's checks: each head runs your gate in its own cloud session and gets a PASS or FAIL comment. |
 | passing-check-rule | All checks pass and a bug still ships: each check's command, output and coverage, and for each pass one bug it would let through. |

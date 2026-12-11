@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/agent-skills` — 26 default patterns, 3 followed patterns, 90 file(s) materialized.
+Mirror of `openclaw/agent-skills` — 26 default patterns, 3 followed patterns, 91 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/agent-skills` — 26 default patterns, 3 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 90 |
+| Files         | 91 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -103,54 +103,55 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 40 | ✓ | [`skills/autoreview/tests/test_prompt_budget.py`](skills/autoreview/tests/test_prompt_budget.py) |
 | 41 | ✓ | [`skills/autoreview/tests/test_review_batches.py`](skills/autoreview/tests/test_review_batches.py) |
 | 42 | ✓ | [`skills/autoreview/tests/test_review_harness.py`](skills/autoreview/tests/test_review_harness.py) |
-| 43 | ✓ | [`skills/autoreview/tests/test_terminal_report_authority.py`](skills/autoreview/tests/test_terminal_report_authority.py) |
-| 44 | ✓ | [`skills/beam/package.json`](skills/beam/package.json) |
-| 45 | ✓ | [`skills/beam/README.md`](skills/beam/README.md) |
-| 46 | ✓ | [`skills/beam/references/claude-code-hooks.json`](skills/beam/references/claude-code-hooks.json) |
-| 47 | ✓ | [`skills/beam/references/codex-hooks.toml`](skills/beam/references/codex-hooks.toml) |
-| 48 | ✓ | [`skills/beam/scripts/beam`](skills/beam/scripts/beam) |
-| 49 | ✓ | [`skills/beam/scripts/beam-handoff.js`](skills/beam/scripts/beam-handoff.js) |
-| 50 | ✓ | [`skills/beam/scripts/beam-handoff.test.mjs`](skills/beam/scripts/beam-handoff.test.mjs) |
-| 51 | ✓ | [`skills/beam/scripts/beam-native.e2e.test.mjs`](skills/beam/scripts/beam-native.e2e.test.mjs) |
-| 52 | ✓ | [`skills/beam/scripts/beam-native.js`](skills/beam/scripts/beam-native.js) |
-| 53 | ✓ | [`skills/beam/scripts/beam-native.test.mjs`](skills/beam/scripts/beam-native.test.mjs) |
-| 54 | ✓ | [`skills/beam/scripts/beam-session.js`](skills/beam/scripts/beam-session.js) |
-| 55 | ✓ | [`skills/beam/scripts/beam.test.mjs`](skills/beam/scripts/beam.test.mjs) |
-| 56 | ✓ | [`skills/beam/SKILL.md`](skills/beam/SKILL.md) |
-| 57 | ✓ | [`skills/behavior-validator/agents/openai.yaml`](skills/behavior-validator/agents/openai.yaml) |
-| 58 | ✓ | [`skills/behavior-validator/references/contract-template.md`](skills/behavior-validator/references/contract-template.md) |
-| 59 | ✓ | [`skills/behavior-validator/references/report-schema.md`](skills/behavior-validator/references/report-schema.md) |
-| 60 | ✓ | [`skills/behavior-validator/SKILL.md`](skills/behavior-validator/SKILL.md) |
-| 61 | ✓ | [`skills/crabbox/LICENSE`](skills/crabbox/LICENSE) |
-| 62 | ✓ | [`skills/crabbox/references/blacksmith-downloads.md`](skills/crabbox/references/blacksmith-downloads.md) |
-| 63 | ✓ | [`skills/crabbox/references/diagnostics-and-e2e.md`](skills/crabbox/references/diagnostics-and-e2e.md) |
-| 64 | ✓ | [`skills/crabbox/references/lease-lifetime.md`](skills/crabbox/references/lease-lifetime.md) |
-| 65 | ✓ | [`skills/crabbox/references/providers-and-desktop.md`](skills/crabbox/references/providers-and-desktop.md) |
-| 66 | ✓ | [`skills/crabbox/references/untrusted-aws.md`](skills/crabbox/references/untrusted-aws.md) |
-| 67 | ✓ | [`skills/crabbox/SKILL.md`](skills/crabbox/SKILL.md) |
-| 68 | ✓ | [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md) |
-| 69 | ✓ | [`skills/readme-standard/SKILL.md`](skills/readme-standard/SKILL.md) |
-| 70 | ✓ | [`skills/session-viewer/agents/openai.yaml`](skills/session-viewer/agents/openai.yaml) |
-| 71 | ✓ | [`skills/session-viewer/package.json`](skills/session-viewer/package.json) |
-| 72 | ✓ | [`skills/session-viewer/scripts/core/detect.ts`](skills/session-viewer/scripts/core/detect.ts) |
-| 73 | ✓ | [`skills/session-viewer/scripts/core/jsonl.ts`](skills/session-viewer/scripts/core/jsonl.ts) |
-| 74 | ✓ | [`skills/session-viewer/scripts/core/types.ts`](skills/session-viewer/scripts/core/types.ts) |
-| 75 | ✓ | [`skills/session-viewer/scripts/html.ts`](skills/session-viewer/scripts/html.ts) |
-| 76 | ✓ | [`skills/session-viewer/scripts/importers/claude.ts`](skills/session-viewer/scripts/importers/claude.ts) |
-| 77 | ✓ | [`skills/session-viewer/scripts/importers/codex.ts`](skills/session-viewer/scripts/importers/codex.ts) |
-| 78 | ✓ | [`skills/session-viewer/scripts/importers/pi-openclaw.ts`](skills/session-viewer/scripts/importers/pi-openclaw.ts) |
-| 79 | ✓ | [`skills/session-viewer/scripts/open-browser.ts`](skills/session-viewer/scripts/open-browser.ts) |
-| 80 | ✓ | [`skills/session-viewer/scripts/read-session.ts`](skills/session-viewer/scripts/read-session.ts) |
-| 81 | ✓ | [`skills/session-viewer/scripts/session-viewer.test.ts`](skills/session-viewer/scripts/session-viewer.test.ts) |
-| 82 | ✓ | [`skills/session-viewer/scripts/session-viewer.ts`](skills/session-viewer/scripts/session-viewer.ts) |
-| 83 | ✓ | [`skills/session-viewer/scripts/styles.ts`](skills/session-viewer/scripts/styles.ts) |
-| 84 | ✓ | [`skills/session-viewer/SKILL.md`](skills/session-viewer/SKILL.md) |
-| 85 | ✓ | [`skills/session-viewer/tsconfig.json`](skills/session-viewer/tsconfig.json) |
-| 86 | ✓ | [`skills/team-handoff/scripts/team-handoff.sh`](skills/team-handoff/scripts/team-handoff.sh) |
-| 87 | ✓ | [`skills/team-handoff/SKILL.md`](skills/team-handoff/SKILL.md) |
-| 88 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
-| 89 | → | [`README.md`](README.md) |
-| 90 | → | [`VISION.md`](VISION.md) |
+| 43 | ✓ | [`skills/autoreview/tests/test_source_context_batch.py`](skills/autoreview/tests/test_source_context_batch.py) |
+| 44 | ✓ | [`skills/autoreview/tests/test_terminal_report_authority.py`](skills/autoreview/tests/test_terminal_report_authority.py) |
+| 45 | ✓ | [`skills/beam/package.json`](skills/beam/package.json) |
+| 46 | ✓ | [`skills/beam/README.md`](skills/beam/README.md) |
+| 47 | ✓ | [`skills/beam/references/claude-code-hooks.json`](skills/beam/references/claude-code-hooks.json) |
+| 48 | ✓ | [`skills/beam/references/codex-hooks.toml`](skills/beam/references/codex-hooks.toml) |
+| 49 | ✓ | [`skills/beam/scripts/beam`](skills/beam/scripts/beam) |
+| 50 | ✓ | [`skills/beam/scripts/beam-handoff.js`](skills/beam/scripts/beam-handoff.js) |
+| 51 | ✓ | [`skills/beam/scripts/beam-handoff.test.mjs`](skills/beam/scripts/beam-handoff.test.mjs) |
+| 52 | ✓ | [`skills/beam/scripts/beam-native.e2e.test.mjs`](skills/beam/scripts/beam-native.e2e.test.mjs) |
+| 53 | ✓ | [`skills/beam/scripts/beam-native.js`](skills/beam/scripts/beam-native.js) |
+| 54 | ✓ | [`skills/beam/scripts/beam-native.test.mjs`](skills/beam/scripts/beam-native.test.mjs) |
+| 55 | ✓ | [`skills/beam/scripts/beam-session.js`](skills/beam/scripts/beam-session.js) |
+| 56 | ✓ | [`skills/beam/scripts/beam.test.mjs`](skills/beam/scripts/beam.test.mjs) |
+| 57 | ✓ | [`skills/beam/SKILL.md`](skills/beam/SKILL.md) |
+| 58 | ✓ | [`skills/behavior-validator/agents/openai.yaml`](skills/behavior-validator/agents/openai.yaml) |
+| 59 | ✓ | [`skills/behavior-validator/references/contract-template.md`](skills/behavior-validator/references/contract-template.md) |
+| 60 | ✓ | [`skills/behavior-validator/references/report-schema.md`](skills/behavior-validator/references/report-schema.md) |
+| 61 | ✓ | [`skills/behavior-validator/SKILL.md`](skills/behavior-validator/SKILL.md) |
+| 62 | ✓ | [`skills/crabbox/LICENSE`](skills/crabbox/LICENSE) |
+| 63 | ✓ | [`skills/crabbox/references/blacksmith-downloads.md`](skills/crabbox/references/blacksmith-downloads.md) |
+| 64 | ✓ | [`skills/crabbox/references/diagnostics-and-e2e.md`](skills/crabbox/references/diagnostics-and-e2e.md) |
+| 65 | ✓ | [`skills/crabbox/references/lease-lifetime.md`](skills/crabbox/references/lease-lifetime.md) |
+| 66 | ✓ | [`skills/crabbox/references/providers-and-desktop.md`](skills/crabbox/references/providers-and-desktop.md) |
+| 67 | ✓ | [`skills/crabbox/references/untrusted-aws.md`](skills/crabbox/references/untrusted-aws.md) |
+| 68 | ✓ | [`skills/crabbox/SKILL.md`](skills/crabbox/SKILL.md) |
+| 69 | ✓ | [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md) |
+| 70 | ✓ | [`skills/readme-standard/SKILL.md`](skills/readme-standard/SKILL.md) |
+| 71 | ✓ | [`skills/session-viewer/agents/openai.yaml`](skills/session-viewer/agents/openai.yaml) |
+| 72 | ✓ | [`skills/session-viewer/package.json`](skills/session-viewer/package.json) |
+| 73 | ✓ | [`skills/session-viewer/scripts/core/detect.ts`](skills/session-viewer/scripts/core/detect.ts) |
+| 74 | ✓ | [`skills/session-viewer/scripts/core/jsonl.ts`](skills/session-viewer/scripts/core/jsonl.ts) |
+| 75 | ✓ | [`skills/session-viewer/scripts/core/types.ts`](skills/session-viewer/scripts/core/types.ts) |
+| 76 | ✓ | [`skills/session-viewer/scripts/html.ts`](skills/session-viewer/scripts/html.ts) |
+| 77 | ✓ | [`skills/session-viewer/scripts/importers/claude.ts`](skills/session-viewer/scripts/importers/claude.ts) |
+| 78 | ✓ | [`skills/session-viewer/scripts/importers/codex.ts`](skills/session-viewer/scripts/importers/codex.ts) |
+| 79 | ✓ | [`skills/session-viewer/scripts/importers/pi-openclaw.ts`](skills/session-viewer/scripts/importers/pi-openclaw.ts) |
+| 80 | ✓ | [`skills/session-viewer/scripts/open-browser.ts`](skills/session-viewer/scripts/open-browser.ts) |
+| 81 | ✓ | [`skills/session-viewer/scripts/read-session.ts`](skills/session-viewer/scripts/read-session.ts) |
+| 82 | ✓ | [`skills/session-viewer/scripts/session-viewer.test.ts`](skills/session-viewer/scripts/session-viewer.test.ts) |
+| 83 | ✓ | [`skills/session-viewer/scripts/session-viewer.ts`](skills/session-viewer/scripts/session-viewer.ts) |
+| 84 | ✓ | [`skills/session-viewer/scripts/styles.ts`](skills/session-viewer/scripts/styles.ts) |
+| 85 | ✓ | [`skills/session-viewer/SKILL.md`](skills/session-viewer/SKILL.md) |
+| 86 | ✓ | [`skills/session-viewer/tsconfig.json`](skills/session-viewer/tsconfig.json) |
+| 87 | ✓ | [`skills/team-handoff/scripts/team-handoff.sh`](skills/team-handoff/scripts/team-handoff.sh) |
+| 88 | ✓ | [`skills/team-handoff/SKILL.md`](skills/team-handoff/SKILL.md) |
+| 89 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
+| 90 | → | [`README.md`](README.md) |
+| 91 | → | [`VISION.md`](VISION.md) |
 
 ---
 

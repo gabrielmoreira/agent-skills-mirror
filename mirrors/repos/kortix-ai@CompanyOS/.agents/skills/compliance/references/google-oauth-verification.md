@@ -86,8 +86,13 @@ sensitive or restricted scope starts a new verification.
   link. Save stores them; Verification Center → "Prepare for verification"
   submits.
 - **CASA.** Restricted scopes need an App Defense Alliance CASA assessment by
-  an authorized lab (TAC Security lists Tier 2 at $540–$720 per app per year).
-  The lab issues a Letter of Assessment to Google. Repeat at least every 12
+  an authorized lab: ADA-CASA AL1, formerly Tier 2 (TAC Security lists Tier 2
+  at $540–$720 per app per year). The lab's tester reviews the
+  self-assessment and scans the app. Answer every tester question and fix
+  every finding, low ones included, then ask the lab to revalidate. The lab
+  then issues a Letter of Validation and sends it to the App Defense
+  Alliance; Google emails about 5–6 business days later. Reply with the
+  letter to Google's email that asked for CASA. Repeat at least every 12
   months after its date: Google emails the developer contacts.
 
 ## Reviewer access
@@ -111,7 +116,8 @@ for Google Calendar, Drive, Docs and Sheets. Google's own consent screen shows
 "Google hasn't verified this app" to an account outside kortix.ai: Advanced →
 Go to Kortix.
 
-After approval: revoke the bypass secret (Vercel → `suna` → Settings →
+After approval: add the `kortix-connectors` client to prod's
+`KORTIX_OAUTH_CLIENTS`, revoke the bypass secret (Vercel → `suna` → Settings →
 Deployment Protection → Protection Bypass for Automation), delete the staging
 user, and remove both `GOOGLE_REVIEW_*` lines.
 
@@ -122,7 +128,7 @@ user, and remove both `GOOGLE_REVIEW_*` lines.
 | Brand verification | 2–3 business days |
 | Sensitive scopes | up to 10 days |
 | Restricted scopes | "several weeks" |
-| CASA Tier 2 at a lab | 1–3 weeks, plus fixes for its findings |
+| ADA-CASA AL1 at a lab | 2–6 weeks (Google's 2026-11-29 email), plus fixes for its findings |
 
 ## Obligations while the approval is valid
 
@@ -140,12 +146,26 @@ user, and remove both `GOOGLE_REVIEW_*` lines.
   account is live breaks that connection too. Keep the last-connection revoke.
 - Keep the developer contacts on Branding current. Google sends recertification
   and policy notices there.
+- Google's Workspace AI Tools Addendum: from 2027-02-01, an external AI agent
+  that calls the Workspace REST APIs directly gets Standard Tier quotas only;
+  Google requires external AI agents to use its Workspace MCP servers or
+  `gwscli` (Google's "Workspace API and MCP server pricing and billing
+  tiers" guide). The connectors in `apps/api/src/connectors/google/` call
+  the REST APIs.
 
 ## Status log
 
 Newest first. Add a line for every submission, Google email, CASA step and
 recertification.
 
+- 2026-12-10: TAC shows the assessment at "Assessment Review", with no
+  tester question, ticket or vulnerability result yet. The tester runs Burp
+  Suite Professional with the ADA audit scan configuration, plus manual
+  tests, against staging. TAC states 9–11 business days after submission:
+  about 2026-12-22 to 2026-12-24. Checked the tester's access: the bypass link
+  opens staging `/auth`, the reviewer account exists and is not banned, and
+  staging runs v0.18.3. Next: answer each tester question and fix every
+  finding (see "CASA").
 - 2026-12-09: CASA self-assessment submitted at TAC Security (application
   "Kortix", asset type Web). All 48 requirements are answered "Yes", each
   with evidence and a developer comment. The portal now says "Your evidence is
@@ -170,6 +190,12 @@ recertification.
   factor in that sign-in. A password-only session or any API token gets HTTP
   403 admin_mfa_required."
 
+- 2026-12-04: CASA paid at TAC Security, the lab Google prefers. Scan target:
+  staging, the only environment with the Google client.
+- 2026-11-29: Google's email "[Action Needed] OAuth Verification Request
+  Acknowledgement": the review needs an ADA-CASA AL1 (formerly Tier 2)
+  assessment of `kortix-connectors`. Deadline: 2027-02-27. After the lab's
+  Letter of Validation, reply to this email to continue verification.
 - 2026-11-25: replied to Google's 2026-11-21 email in the same thread,
   answering all 7 checklist points, with the reviewer access (bypass link and
   password pasted by hand; see "Reviewer access"). The 2026-11-23 privacy

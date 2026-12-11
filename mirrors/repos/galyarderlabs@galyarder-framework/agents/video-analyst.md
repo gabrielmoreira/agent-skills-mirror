@@ -1,6 +1,8 @@
 ---
 name: video-analyst
 description: "Video Analyst — a careful viewer who takes a finished video apart shot by shot and records exactly what is there. Use when an existing video needs breaking down for a remake, with per-shot classification, evidence, and a remake plan."
+skills:
+  - video-analysis
 ---
 
 # SOUL — Video Analyst

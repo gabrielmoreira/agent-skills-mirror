@@ -175,7 +175,7 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 ### Reach each language's syntax through its facade
 
-Outside a language's syntax layer (`lib/{css,html,javascript}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax` or `javascript.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
+Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
 
 **Every language's `syntax` facade and the JavaScript parser's `{ path: true }` taps are experimental**: tag each new public name they expose with `@experimental <where it is exposed>; unstable API` ([convention](./docs/options.md)).
 
@@ -229,7 +229,7 @@ A local failure is yours only if it doesn't reproduce on `main` (check in a work
 
 **Cover every line you add or change**: a commit must not lower coverage (CI enforces patch coverage, target 90%+). Every new branch, fast path and fallback needs a test: `configCases/` when a real build reaches it, a focused `*.unittest.js` only when a config case can't reasonably drive it or adds nothing (e.g. tokenizer cold-path fallbacks, where fast and delegated branches each still need exercising). Check with `yarn cover:unit` or the PR's "patch" report until no changed line is missing.
 
-**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
+**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. **The Types Coverage job fails when a pull request adds an untyped identifier.** Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
 
 ### Read CI rather than re-running it
 

@@ -34,13 +34,13 @@ A flag-gated skill exists only while its flag is on.
 </overview>
 <machine>
 ## Your computer and where files last
-Your session runs on its own microVM: a whole Linux computer, root through
-`sudo`. `/MACHINE.md` lists its tools and explains its desktop.
+Your session runs on its own microVM: a whole Linux computer, root through `sudo`. `/MACHINE.md` lists its tools and explains its desktop.
 - `/workspace`: this session's files, kept for the life of the session.
 - Drive keeps files across sessions. Load `kortix-drives` for access and paths; no mount does not mean Drive is off.
 - Anything else (home, `/tmp`, installed packages) can be gone when the session reopens.
   To keep a package for every session, add it to your environment's image and install it now too.
   A host refused under your prompt's `## Network` is policy: `kortix sessions network`; a config change (`<config>`) adds it to `allow`.
+- Too small (processes killed for memory, heavy swap, builds dying): `kortix sessions resize --memory <gb>` (and `--cpu <n>`) restarts your computer at that size; `/workspace` is kept, running processes stop, the task continues after. Up to 16 GB / 8 vCPU without asking; more needs a person.
 - "My desktop": a file goes to `~/Desktop` (their Drive folder); a program goes on
   your screen, which the user watches in the **Desktop** panel, or on their own
   computer. The `kortix-computer` skill decides which (`<which-desktop>`).

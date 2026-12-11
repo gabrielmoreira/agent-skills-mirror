@@ -32,6 +32,25 @@ magpie downloaded none, when the machine has its own `claude`, or when
 download stayed at its first version across image updates). A failed look
 keeps the download as it is and is logged.
 
+Each build magpie downloads is asked whether it loads the helper's tap
+(`internal/claudecode/preload.go`): it is run with `--version` and
+`BUN_OPTIONS=--preload <script>`, the script printing a word of its own
+and exiting, so a build that loads it never starts. Claude Code 2.1.339
+to 2.1.341 ignore `BUN_OPTIONS` (#9445), so with them every reply was
+told whole once it ended (a remote user's first token went from 3.2s to
+7.7s at the median and 20.1s at p90, the whole reply at once) and the
+safeguards weren't set. A build that doesn't load it is listed in
+`<cache>/claude-code/no-preload`, and `lastLoading` (2.1.337, the newest
+that does) is downloaded in its place: by `KeepCurrent`, for a download
+already on such a build or a newer release that is one, and by `Install`
+(`magpie claude-code install`, the sign-in's offer). `Latest` names
+`lastLoading` while the latest release is listed, so a listed release is
+downloaded once, and `Downloaded` passes over a listed version while one
+that loads the tap is there. A later release that loads it again is
+taken as before. A probe that couldn't run, or took over 30s, changes
+nothing. The machine's own Claude Code is not held back: it updates
+itself, and one on 2.1.339 or later still tells replies whole (#9445).
+
 When the machine has more than one `claude` (`proc.FindTools`: every
 folder of PATH, then where installers put it), `claudecode.Own` runs the
 newest: an old npm install first on PATH and the one `claude update`
@@ -218,12 +237,28 @@ back as the model's call and its result (`adviceApart`). The run is
 offered `advisorToolDef` beside magpie's tools, and `adviseOn` gives the
 run, for this request, `adviceRound`. A call of it is answered in
 `mcpCall`, as web search is: the advisor model is asked with what the
-reply said before the call (`adviceSaid`), within 55 seconds, and three
-calls a reply (`max_uses_exceeded` after). `toolStart` keeps the call
-from the client, which is told `KAdvice`'s `server_tool_use` and
-`advisor_tool_result` as on a translation. Claude Desktop, and an
-advisor model magpie doesn't serve, go as before.
-`TestBridgeRequestKeepsTheAdvisor`, `TestClaudeTUIAdvisorAnsweredHere`.
+reply said before the call (`adviceSaid`), under `sideDeadline`
+(`bridgeAdvisorTimeout` 5m per try, `bridgeAdvisorWaitMost` 10m total, so
+reasoning and interactive Claude Code advisor models are not cut off at
+55s and a genuine timeout logs magpie's own deadline rather than "the
+agent canceled the request"), and three calls a reply
+(`max_uses_exceeded` after). `mcpCall`'s web search uses
+`bridgeSearchTimeout` (`searchWaitMost`, 5m) so it no longer cuts off
+`modelSearch`'s 2m/5m `sideDeadline` at 55s either. The advisor, the
+search and `web_fetch` also end as the turn they serve is taken back
+(`letGo`) or the run ends (`sideCalls`, `endSideCalls`): Claude Code's MCP
+helper keeps its call open through a rewind, and an advisor given minutes
+went on spending the client's key for a reply no one read. `web_fetch`
+stays at 55s, past `readPage`'s own 20s and 30s. `toolStart` keeps the
+call from the client, which is told `KAdvice`'s `server_tool_use` and
+`advisor_tool_result` as on a translation. Claude Desktop, and an advisor
+model magpie doesn't serve, go as before.
+`TestBridgeRequestKeepsTheAdvisor`, `TestClaudeTUIAdvisorAnsweredHere`,
+`TestClaudeTUIAdvisorBudgetExceedsOneMinute`,
+`TestClaudeTUIAdvisorTimeoutUsesSideDeadline`,
+`TestClaudeRunSearchBudgetExceedsOneMinute`,
+`TestClaudeAdvisorEndsWithATurnTakenBack`,
+`TestClaudeRunSearchEndsWithTheRun`.
 
 The advisor model is resolved with the original caller in `bridgeRequest`
 and `advisedInBridge`, including Desktop aliases and a Desktop Code tab's
@@ -522,8 +557,9 @@ reply told this way has no words or thinking: the model's text before
 its call is lost to the client.
 
 Such a reply is told before anything in the transcript says what its
-message cost, and with no tap (Claude Code 2.1.339 and later ignore
-`--preload`, #9445) nothing else did: it went out with no usage, so the
+message cost, and with no tap (Claude Code 2.1.339 to 2.1.341 ignore
+`--preload`, #9445; magpie's own download is held at 2.1.337 for it,
+see "Which Claude Code runs") nothing else did: it went out with no usage, so the
 Requests list showed no tokens, cache or cost, New-API counted the
 prompt itself, and the message's counts came a reply later as that
 reply's `Deferred` (ZoeCats on Discord). Claude Code's status line says
@@ -585,8 +621,10 @@ for billing only and never counts toward context window size, while the
 standard input and cache fields remain the last message's context size
 (#9584; omitted when there is no `Deferred`). Claude Code's own
 `WebSearch` results also increment `Usage.searches`, reported on
-Anthropic replies as `usage.server_tool_use.web_search_requests` (magpie's
-free `web_fetch` cards do not). The translated route's tries (the empty
+Anthropic replies as `usage.server_tool_use.web_search_requests` and on
+Chat replies as `usage.magpie_searches` (billing only, never context,
+omitted at zero; #9584), while magpie's free `web_fetch` cards count as
+none. The translated route's tries (the empty
 reply asked again, a loop's re-ask, a cut reply's continuation) and web
 search rounds tell their `Deferred` the same way (#5115, #9584). A later message's prompt counts
 replace the earlier's, a zero too (`Usage.restart`), so a field the later
@@ -732,8 +770,14 @@ reporter's conversation (#7556, lshen1120;
 `TestClaudeUnpastedPrintRunKeepsItsConversation`). A new conversation
 still starts in the interactive mode, and a `-p` run from before the
 interactive mode was turned on is still let go at its next turn. A
-branch or a retry of such a run's session still goes to the interactive
-mode (#7616). When the redo can't
+branch of such a run's session for tool results another request
+answered first (`branch`), and a turn sent again while the run is busy
+answering it (`retryBranch`), go on as `-p` too, in a copy of its
+session told only their own messages (`savedSession.unpasted`, marked
+`unpasted` in `startRun`). Before, each went to a new interactive run
+told the whole conversation, which pasted the message again (#7616;
+`TestClaudeUnpastedPrintRunsTurnSentAgainBranchesOffIt`,
+`TestClaudeForkBranchesOffTheLeadsSession/unpasted`). When the redo can't
 run (Off meanwhile, the client gone) the failure is a 400, not a 502
 (`bridgeFailed`), so neither the client nor the fallback asks it again.
 An account Anthropic turned off (its organization disabled, a 400 or
@@ -1075,7 +1119,15 @@ starts, right before the turn's own. `TestClaudeRunReadsItsFlags` holds it.
 
 A turn's run also waits on magpie's MCP calls for as long as the caller's
 tool takes (`claudeToolWaitVars`): `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0`
-and `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT=0`. The caller runs the tools and
+and `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT=0`, and `cleanClaudeEnvTTL` strips
+any inherited `MCP_TOOL_TIMEOUT` so a shell-level timeout meant for the
+user's own MCP servers does not cut off magpie's `--strict-mcp-config`
+bridge helper (verified on Claude Code 2.1.340: with `MCP_TOOL_TIMEOUT`
+unset and no per-server `"timeout"` in `--mcp-config`, a 65s stdio MCP call
+completes; `MCP_TOOL_TIMEOUT` or a per-server `"timeout"` in milliseconds
+imposes a hard wall-clock limit per call while `"toolTimeoutMs"` is
+ignored; `TestCleanClaudeEnvRemovesMCPToolTimeout`). The caller runs the
+tools and
 has its own timeouts. Interactive Claude Code 2.1.322 otherwise moves a call
 still running after 120s to the background ("is still running after 120s.
 It was moved to the background as task …") and its model goes on without
@@ -2576,7 +2628,9 @@ interactive for an interactive run, `-p` for a `-p` one while the
 interactive mode is off. With it on, a branch of a `-p` run's session (one
 made before it was turned on) is told the whole conversation in a new
 interactive Claude Code instead (`startRun`): its prompt isn't the
-interactive mode's, so the cache has nothing of it to read. Until 11-01
+interactive mode's, so the cache has nothing of it to read. A `-p` run
+started for a message the interactive mode didn't take (`keepsPrint`)
+is branched as `-p` (#7616). Until 11-01
 it was refused with a 502 (`branch` in `claudePrint`). Claude Code's own
 `--fork-session --resume-session-at` cut is not used, as the interactive
 mode ignores `--resume-session-at` and resumes the whole session, and a
@@ -2758,9 +2812,31 @@ Code request.
 
 Where the result ends is said by the message's parts alone. A tool whose
 output says "Do not use tools." has it told as its output, inside the
-result. The words of a message that holds images (pi-ai's "Attached
-image(s) from tool result:" over Chat, #1382) still go with the result
-before them, with the images.
+result.
+
+Images after the results are told apart by the words beside them
+(`toolsImages`). A message of images with no words, or with only pi-ai's
+"Attached image(s) from tool result:" heading (`piToolImages`, which pi-ai
+sends over Chat after the tool messages, #1382), holds a tool's images:
+`match` hands them over with the result before them, the heading added to
+its text. Gemini's inlineData beside its functionResponse and Codex's
+view_image message are of that shape too. A message with words of the
+user's and an image is the user's: `saidWithResults` takes the words,
+`imagesWithResults` the images, and `continueWith` writes both in one
+user message (`queue`), the images as image blocks after the words, which
+the interactive mode pastes as files. Before, any message with an image
+was read as the result's caption: iwinux on Discord stopped a bash call,
+then sent words and a screenshot, and the words were run into the
+aborted call's error text while the screenshot went with that error.
+`affinity.go`'s `turnBegun`, `withTaskNotices` and `withSkillBodies` read
+the same predicate.
+
+An MCP answer that is an error keeps only its text in Claude Code
+(2.1.316 throws it as `McpToolCallError`, its text items joined), so the
+images of a failed tool's result never reached the model. `mcpResult`
+answers such a result, when it has images, as no error, its text headed
+"[the tool call ended in an error]"; one of words alone is still an
+error.
 
 A request with words beside the results still takes the run waiting on
 the calls when it comes first (`claimResume`). An AgentSummary that does

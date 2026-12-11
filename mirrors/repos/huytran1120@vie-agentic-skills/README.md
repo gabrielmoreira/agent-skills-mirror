@@ -1,37 +1,66 @@
 # Vie Agentic Skill (VAS)
 
-**Thư viện skill và công cụ CLI cho trợ lý AI lập trình.**
+**Hệ sinh thái Agent Skill mở, chuẩn hóa `SKILL.md` và công cụ CLI Zero-NPX cho các trợ lý AI lập trình.**
 
-VAS tập hợp **5.740 skill** thuộc **119 danh mục**, từ rà soát mã nguồn, kiểm thử và phát triển giao diện đến xử lý dữ liệu, tài liệu và video. Mỗi skill có một tệp `SKILL.md` giải thích khi nào nên dùng, cần chuẩn bị gì, các bước thực hiện và cách kiểm tra kết quả. Một số skill có thêm script, ví dụ hoặc tài liệu tham khảo.
+VAS tập hợp **5.741 skill** thuộc **119 danh mục** — từ phát triển phần mềm, thiết kế UI/UX, kiểm thử web, bảo mật, DevOps, AI/ML đến sản xuất video (Remotion, Manim, FFmpeg) và đồ họa 3D (Blender, Three.js). Mỗi skill được đóng gói theo chuẩn mở [`agentskills.io`](https://agentskills.io/) gồm tệp `SKILL.md` (runbook quy trình, điều kiện đầu vào, bước thực hiện, kiểm chứng kết quả) kèm `scripts/`, `examples/` và `references/` khi cần.
 
 [![CI Tests & Catalog Verification](https://github.com/huytran1120/vie-agentic-skills/actions/workflows/test.yml/badge.svg)](https://github.com/huytran1120/vie-agentic-skills/actions/workflows/test.yml)
+[![Website](https://img.shields.io/badge/Website-vie--agentic--skills.vercel.app-0f766e)](https://vie-agentic-skills.vercel.app/?lang=vi)
+[![Zero NPX](https://img.shields.io/badge/CLI-Python%203%20Zero--NPX-2563eb)](#cai-bang-cli)
+[![License: MIT](https://img.shields.io/badge/Tooling%20License-MIT-slate)](LICENSE)
 
-**[Mở thư viện](https://vie-agentic-skills.vercel.app/?lang=vi)** · [Blog và hướng dẫn](https://vie-agentic-skills.vercel.app/blog/) · [Danh mục đầy đủ](CATALOG.md) · [Đóng góp](CONTRIBUTING.md)
+**[Mở thư viện VAS](https://vie-agentic-skills.vercel.app/?lang=vi)** · [16 Trang chuyên đề](https://vie-agentic-skills.vercel.app/hub/) · [Blog hướng dẫn (60+ bài VI/EN)](https://vie-agentic-skills.vercel.app/blog/) · [Giới thiệu & Tác giả](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/) · [Danh mục đầy đủ](CATALOG.md) · [Đóng góp](CONTRIBUTING.md)
 
-- [Bắt đầu](#bat-dau)
-- [Cài bằng CLI](#cai-bang-cli)
-- [Agent và thư mục cài](#chon-agent)
-- [Tìm skill theo công việc](#tim-skill)
-- [Xử lý sự cố](#cau-hoi)
-- [Đóng góp và phát triển](#dong-gop)
-- [Nguồn và giấy phép](#nguon-va-giay-phep)
+---
+
+- [1. Tổng quan hệ sinh thái](#tong-quan)
+- [2. 4 Trụ cột kiến trúc của VAS](#kien-truc)
+- [3. Bắt đầu nhanh (Website & CLI)](#bat-dau)
+- [4. Hỗ trợ đa Agent & Thư mục cài](#chon-agent)
+- [5. Tìm skill theo công việc & Bộ sưu tập](#tim-skill)
+- [6. Quy chuẩn kiểm định tự động](#kiem-dinh)
+- [7. Xử lý sự cố](#cau-hoi)
+- [8. Đóng góp & Phát triển](#dong-gop)
+- [9. Tác giả, Nguồn gốc & Giấy phép](#nguon-va-giay-phep)
 
 <a id="vietnamese"></a>
+<a id="tong-quan"></a>
+## 1. Tổng quan hệ sinh thái
+
+Khi làm việc cùng nhiều AI coding agent như Google Antigravity, Claude Code, OpenAI Codex hay Cursor, khó khăn lớn nhất là kỹ năng hay bị phân mảnh rải rác, nặng context nếu nhồi toàn bộ vào system prompt và khó đảm bảo an toàn khi cài từ nguồn ngoài. **Vie Agentic Skill (VAS)** giải quyết bài toán này bằng một kho tri thức thống nhất, chạy thuần cục bộ và kiểm chứng minh bạch:
+
+| Thành phần | Quy mô & Trạng thái | Đường dẫn |
+| --- | --- | --- |
+| **Kho kỹ năng chuẩn `SKILL.md`** | **5.741 skill** trên **119 danh mục** | [`skills/`](skills/) · [CATALOG.md](CATALOG.md) |
+| **Website tìm kiếm & Copy Prompt** | Tìm tiếng Việt không dấu, hỗ trợ VI/EN, sáng/tối | [vie-agentic-skills.vercel.app](https://vie-agentic-skills.vercel.app/?lang=vi) |
+| **Trang chuyên đề & Flagship Skill** | **16 trang `/hub/`** song ngữ · **100 trang `/skill/`** | [Hub chuyên đề](https://vie-agentic-skills.vercel.app/hub/) |
+| **Blog hướng dẫn thực chiến** | **62+ bài viết song ngữ** (`/blog/` & `/en/blog/`) | [Blog VAS](https://vie-agentic-skills.vercel.app/blog/) |
+| **Nguồn cấp & Chuẩn AI** | RSS 2.0 (`/feed.xml`, `/en/feed.xml`) · `/llms.txt` | [feed.xml](https://vie-agentic-skills.vercel.app/feed.xml) · [llms.txt](https://vie-agentic-skills.vercel.app/llms.txt) |
+| **Tác giả & Duy trì** | **Huy Tran** (`@huytran1120`) | [Bài giới thiệu chi tiết](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/) |
+
+<a id="kien-truc"></a>
+## 2. 4 Trụ cột kiến trúc của VAS
+
+1. **Zero-NPX / Zero External Dependencies:** Toàn bộ CLI (`vas.py` / `./vas`) và bộ build website (`scripts/build_pages.py`) viết hoàn toàn bằng **thư viện chuẩn Python 3** — không cài Node package bên thứ ba, không chạy `npx`, hoạt động ổn định trên macOS, Linux, Windows và CI/CD.
+2. **Progressive Disclosure (Nạp tri thức theo nhu cầu):** Agent chỉ quét phần YAML frontmatter gọn nhẹ (`name`, `description`) lúc khởi động và chỉ nạp toàn văn `SKILL.md` cùng `scripts/`, `examples/`, `references/` khi tác vụ thực sự cần — tránh phình cửa sổ ngữ cảnh.
+3. **An toàn Zero-Clone & Xác thực SHA-256:** Mọi skill đều có tệp manifest tĩnh gắn với commit cụ thể kèm dung lượng và mã băm **SHA-256** cho từng tệp. Quá trình cài CLI dùng khóa tệp đa nền tảng (`fcntl` / `msvcrt`) và thao tác ghi an toàn để không làm hỏng thư mục dự án.
+4. **Minh bạch nguồn gốc & Bản quyền:** Mọi skill tuyển chọn từ cộng đồng đều giữ nguyên tác giả, repo nguồn, `LICENSE` và `NOTICE`. Các bản thay thế viết mới độc lập (như `pdf`, `docx`, `pptx`, `xlsx`) được ghi rõ dưới giấy phép MIT.
+
 <a id="bat-dau"></a>
-## Bắt đầu
+## 3. Bắt đầu nhanh
 
-### Cài một skill từ website
+### Cách 1: Cài trực tiếp từ website (không cần clone repo)
 
-1. Mở [thư viện VAS](https://vie-agentic-skills.vercel.app/?lang=vi) và tìm theo công việc, chẳng hạn `kiểm thử web` hoặc `frontend-design`.
-2. Mở skill, đọc hướng dẫn và chọn agent đang dùng.
-3. Bấm **Copy Agent Prompt** và dán vào cuộc trò chuyện với agent trong dự án cần cài.
+1. Mở [thư viện VAS](https://vie-agentic-skills.vercel.app/?lang=vi) và tìm theo công việc, chẳng hạn `kiểm thử web`, `frontend-design` hoặc `code review`.
+2. Mở skill, xem runbook và chọn đúng agent bạn đang sử dụng.
+3. Bấm **Copy Agent Prompt** và dán thẳng vào khung chat với agent trong dự án cần cài.
 
-Agent cần quyền truy cập mạng và ghi tệp để tải nội dung theo manifest và đối chiếu SHA-256. Sau khi cài, nạp lại danh sách skill nếu ứng dụng yêu cầu. Công cụ, tài khoản và kết nối MCP mà từng skill cần được thiết lập riêng theo runbook.
+> Agent cần quyền truy cập mạng và ghi tệp để tải đúng danh sách tệp theo manifest và đối chiếu SHA-256. Sau khi cài, nạp lại danh sách skill nếu ứng dụng yêu cầu. Công cụ, tài khoản và kết nối MCP mà từng skill cần được thiết lập riêng theo runbook.
 
 <a id="cai-bang-cli"></a>
-## Cài và quản lý bằng CLI
+### Cách 2: Cài và quản lý bằng CLI (Zero-NPX)
 
-Cần Git và Python 3.9 trở lên. CLI dùng thư viện chuẩn Python. Trên macOS và Linux, có thể dùng `./vas` thay cho `python3 vas.py`. Trên Windows, dùng `python` nếu đó là tên lệnh Python trên máy.
+Yêu cầu **Git** và **Python 3.9+**. Trên macOS/Linux có thể dùng `./vas` thay cho `python3 vas.py` (trên Windows dùng `python`).
 
 ```bash
 git clone https://github.com/huytran1120/vie-agentic-skills.git
@@ -40,63 +69,64 @@ python3 vas.py search "code review"
 python3 vas.py show code-review
 ```
 
-Ví dụ cài `code-review` cho Claude Code. Thay `/path/to/my-app` bằng đường dẫn tới dự án của bạn. `--dest` trỏ đến **thư mục chứa các skill**.
+Ví dụ cài `code-review` cho **Claude Code** (thay `/path/to/my-app` bằng đường dẫn dự án thật; `--dest` trỏ tới **thư mục chứa các skill**):
 
 ```bash
 python3 vas.py install code-review --target claude --mode copy --dest "/path/to/my-app/.claude/skills"
 python3 vas.py status --target claude --dest "/path/to/my-app/.claude/skills"
 ```
 
-Mở dự án đó trong Claude Code và thử yêu cầu sau.
+Mở dự án trong Claude Code và thử lệnh:
 
 > Dùng skill `code-review` để rà soát thay đổi hiện tại. Ghi rõ vị trí của từng vấn đề và cách tái hiện.
 
-Khi cần gỡ, dùng đúng thư mục đích đã cài.
+Khi cần gỡ cài đặt, truyền đúng thư mục đích đã cài:
 
 ```bash
 python3 vas.py uninstall code-review --target claude --dest "/path/to/my-app/.claude/skills"
 ```
 
-| Lựa chọn | Tác dụng |
+| Tùy chọn CLI | Tác dụng |
 | --- | --- |
-| `--mode copy` | Sao chép skill. Để cập nhật sau khi tải bản mới của VAS, chạy lại `install` với cùng ID và thư mục đích. |
-| `--mode link` | Tạo symlink đến bản trong kho VAS trên máy. Đây là chế độ mặc định. Giữ kho VAS ở cùng đường dẫn. |
-| `--global` | Cài vào thư mục người dùng của agent để dùng trên nhiều dự án. |
-| `--dest` | Chỉ định thư mục chứa skill. Khi bỏ `--dest` và `--global`, VAS tính đường dẫn cài từ thư mục đang chạy lệnh. |
+| `--mode copy` | Sao chép skill vào dự án. Khi muốn cập nhật sau khi `git pull` VAS, chạy lại `install` với cùng ID và thư mục đích. |
+| `--mode link` | Tạo symlink trỏ về bản trong kho VAS trên máy *(mặc định)*. Giữ kho VAS ở cùng đường dẫn để symlink luôn hợp lệ. |
+| `--global` | Cài vào thư mục người dùng của agent để dùng chung trên nhiều dự án. |
+| `--dest` | Chỉ định trực tiếp thư mục đích. Khi bỏ cả `--dest` và `--global`, VAS tính đường dẫn theo thư mục làm việc hiện tại. |
 
-Xem tất cả tham số với `python3 vas.py --help` hoặc `python3 vas.py install --help`. Skill có tiền tố thư mục cần dùng ID đầy đủ, ví dụ `blender-skills/blender-director`.
+Chạy `python3 vas.py --help` hoặc `python3 vas.py install --help` để xem đầy đủ tham số. Với skill có tiền tố thư mục (namespaced), dùng ID đầy đủ như `blender-skills/blender-director`.
 
 <a id="chon-agent"></a>
-## Agent và thư mục cài
+## 4. Hỗ trợ đa Agent & Thư mục cài
 
-| Agent | `--target` | Trong dự án | Với `--global` |
+| Agent | `--target` | Thư mục trong dự án | Thư mục với `--global` |
 | --- | --- | --- | --- |
-| Google Antigravity | `antigravity` | `.agents/skills/` | `~/.gemini/antigravity/skills/` |
-| OpenAI Codex | `codex` | `.codex/skills/` | `~/.codex/skills/` |
-| Claude Code | `claude` | `.claude/skills/` | `~/.claude/skills/` |
-| Cursor | `cursor` | `.cursor/skills/` | `~/.cursor/skills/` |
-| Windsurf | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
-| Cline | `cline` | `.cline/skills/` | `~/.cline/skills/` |
-| GitHub Copilot CLI | `copilot` | `.github/skills/` | `~/.copilot/skills/` |
-| Gemini CLI | `gemini` | `.gemini/skills/` | `~/.gemini/skills/` |
-| Thư mục dùng chung | `workspace` | `.agents/skills/` | `~/.agents/skills/` |
+| **Google Antigravity** | `antigravity` | `.agents/skills/` | `~/.gemini/antigravity/skills/` |
+| **OpenAI Codex** | `codex` | `.codex/skills/` | `~/.codex/skills/` |
+| **Claude Code** | `claude` | `.claude/skills/` | `~/.claude/skills/` |
+| **Cursor** | `cursor` | `.cursor/skills/` | `~/.cursor/skills/` |
+| **Windsurf** | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| **Cline** | `cline` | `.cline/skills/` | `~/.cline/skills/` |
+| **GitHub Copilot CLI** | `copilot` | `.github/skills/` | `~/.copilot/skills/` |
+| **Gemini CLI** | `gemini` | `.gemini/skills/` | `~/.gemini/skills/` |
+| **Thư mục dùng chung** (OpenCode, Roo Code) | `workspace` | `.agents/skills/` | `~/.agents/skills/` |
 
-Đây là các đường dẫn mà **CLI VAS** sử dụng. Chọn `--target workspace` khi agent đọc thư mục dùng chung `.agents/skills/`. Với thư mục skill riêng, truyền đường dẫn trực tiếp bằng `--dest`. Xem cách các agent đọc thư mục skill trong [tài liệu OpenCode](https://opencode.ai/docs/skills/) và [tài liệu Roo Code](https://roocodeinc.github.io/Roo-Code/features/skills/).
+Đây là các đường dẫn chuẩn do **CLI VAS** quản lý. Chọn `--target workspace` cho các agent đọc thư mục chung `.agents/skills/`, hoặc dùng `--dest` với thư mục tùy chỉnh. Tham khảo thêm cách nạp skill tại [tài liệu OpenCode](https://opencode.ai/docs/skills/) và [tài liệu Roo Code](https://roocodeinc.github.io/Roo-Code/features/skills/).
 
 <a id="tim-skill"></a>
-## Tìm skill theo công việc
+## 5. Tìm skill theo công việc & Bộ sưu tập
 
-| Công việc | Skill để thử |
+| Nhóm công việc | Skill tiêu biểu để bắt đầu |
 | --- | --- |
-| Rà soát mã nguồn | [`code-review`](skills/code-review/SKILL.md) |
-| Dựng và tinh chỉnh giao diện | [`frontend-design`](skills/frontend-design/SKILL.md), [`impeccable`](skills/impeccable/SKILL.md) |
+| Kiến trúc đa Agent & đánh giá skill | [`ai-agents-architect`](skills/ai-agents-architect/SKILL.md), [`skillevaluator`](skills/skillevaluator/SKILL.md) |
+| Rà soát mã nguồn & gỡ lỗi | [`code-review`](skills/code-review/SKILL.md), [`systematic-debugging`](skills/systematic-debugging/SKILL.md) |
+| Dựng & tinh chỉnh giao diện UI/UX | [`frontend-design`](skills/frontend-design/SKILL.md), [`impeccable`](skills/impeccable/SKILL.md) |
 | Kiểm thử ứng dụng web | [`webapp-testing`](skills/webapp-testing/SKILL.md) |
-| Làm việc với tài liệu | [`pdf`](skills/pdf/SKILL.md), [`docx`](skills/docx/SKILL.md), [`pptx`](skills/pptx/SKILL.md), [`xlsx`](skills/xlsx/SKILL.md) |
-| Truy vấn dữ liệu BigQuery | [`bigquery-sql`](skills/bigquery-sql/SKILL.md) |
-| Xử lý video và âm thanh | [`ffmpeg-skill`](skills/ffmpeg-skill/SKILL.md), [`watch`](skills/watch/SKILL.md) |
+| Xử lý tài liệu văn phòng (MIT) | [`pdf`](skills/pdf/SKILL.md), [`docx`](skills/docx/SKILL.md), [`pptx`](skills/pptx/SKILL.md), [`xlsx`](skills/xlsx/SKILL.md) |
+| Truy vấn & phân tích dữ liệu | [`bigquery-sql`](skills/bigquery-sql/SKILL.md) |
+| Dựng video & xử lý âm thanh | [`ffmpeg-skill`](skills/ffmpeg-skill/SKILL.md), [`watch`](skills/watch/SKILL.md) |
 
 <details>
-<summary>Số lượng trong một số danh mục</summary>
+<summary>Số lượng skill trong một số danh mục chính</summary>
 
 | Chuyên môn | Mã danh mục | Số skill |
 | --- | --- | ---: |
@@ -110,47 +140,57 @@ Xem tất cả tham số với `python3 vas.py --help` hoặc `python3 vas.py in
 </details>
 
 <a id="bo-suu-tap"></a>
-### Bộ sưu tập và ví dụ
+### Bộ sưu tập & Hướng dẫn nổi bật
 
-- **Thiết kế giao diện** · [10 repo GitHub cho Codex và Claude Code](https://vie-agentic-skills.vercel.app/blog/thiet-ke-ui-voi-ai-10-repo-github/), kèm ví dụ viết `DESIGN.md`, dựng trang giá và rà soát giao diện.
-- **Video và 3D** · [DaVinci Resolve](docs/video-editor.md), [editonny](docs/editonny.md) và [Blender](skills/blender-skills/README.md).
-- **Phát triển ứng dụng** · [Android](docs/android.md), [GameDev](docs/gamedev.md) và [Google Skills](data/google-skills-import.json).
+- **Thiết kế giao diện & DESIGN.md:** [10 repo GitHub cho Codex và Claude Code](https://vie-agentic-skills.vercel.app/blog/thiet-ke-ui-voi-ai-10-repo-github/) · [Top 5 repo AI GitHub trending](https://vie-agentic-skills.vercel.app/blog/top-5-repo-ai-github-trending-tuan-nay/).
+- **Kiến trúc Agent & Harness:** [Google Research Harness²](https://vie-agentic-skills.vercel.app/blog/google-research-harness2-recursive-agent-harnessing/) · [Chuyên đề AI/ML & LLM](https://vie-agentic-skills.vercel.app/hub/ai-ml-va-llm/).
+- **Video lập trình & 3D:** [DaVinci Resolve](docs/video-editor.md), [editonny](docs/editonny.md) và [Blender](skills/blender-skills/README.md).
+- **Phát triển ứng dụng:** [Android](docs/android.md), [GameDev](docs/gamedev.md) và [Google Skills](data/google-skills-import.json).
 
-Duyệt theo danh mục, tác giả hay nguồn trên [website](https://vie-agentic-skills.vercel.app/) hoặc xem toàn bộ ID trong [CATALOG.md](CATALOG.md).
+Duyệt theo danh mục, tác giả hay nguồn gốc trên [website chính thức](https://vie-agentic-skills.vercel.app/) hoặc tra toàn bộ ID trong [CATALOG.md](CATALOG.md).
+
+<a id="kiem-dinh"></a>
+## 6. Quy chuẩn kiểm định tự động
+
+Mọi thay đổi trước khi hợp nhất vào `main` đều đi qua quy trình CI tự động gồm:
+
+- **Kiểm thử giao diện thực trên Chrome (`scripts/verify_vercel_ui.py`):** Kiểm tra 5 kích thước màn hình (`320`, `390`, `768`, `1024`, `1440 px`), song ngữ VI/EN, chế độ sáng/tối, *Reduced Motion*, điều hướng bàn phím và chống tràn ngang.
+- **Kiểm thử toàn vẹn dữ liệu & CLI (239+ unit tests Python & 111+ tests Node):** Đối chiếu mã băm SHA-256 của toàn bộ manifest cài đặt, kiểm tra liên kết nội bộ của tất cả bài blog, cấu trúc `SKILL.md` và đồng bộ `skills_index.json`.
+- **Kiểm soát ngân sách xuất bản:** Tự động đo tổng dung lượng `_site/` theo `vercel-budget.json` để giữ tốc độ build và tải trang luôn ổn định.
 
 <a id="cau-hoi"></a>
-## Xử lý sự cố
+## 7. Xử lý sự cố
 
-- **Agent chưa thấy skill.** Chạy `status` với cùng tùy chọn cài, kiểm tra thư mục có `SKILL.md`, rồi nạp lại danh sách skill hoặc mở lại dự án.
-- **Windows báo lỗi khi tạo symlink.** Dùng `--mode copy` và đường dẫn Windows thật. Giữ dấu ngoặc kép quanh đường dẫn chứa khoảng trắng.
+- **Agent chưa nhận ra skill vừa cài:** Chạy `python3 vas.py status` với cùng tùy chọn đã cài, xác nhận thư mục đích có tệp `SKILL.md`, sau đó nạp lại danh sách skill hoặc mở lại cửa sổ dự án.
+- **Windows báo lỗi quyền khi tạo symlink:** Chuyển sang `--mode copy`, truyền đường dẫn Windows đầy đủ và giữ dấu ngoặc kép quanh đường dẫn có khoảng trắng.
 
 <a id="xu-ly-xung-dot"></a>
 ### Xung đột thư mục khi cài
 
-VAS lưu thông tin bản cài trong `.vas-manifest.json` và giữ nguyên các thư mục chưa do VAS quản lý. Nếu cần dời một thư mục tự tạo để cài skill, hãy sao lưu trước. Nếu tên thư mục thuộc một skill khác, dùng `status` để xác định ID rồi gỡ đúng bản cài. Nếu bản kê hỏng, khôi phục từ bản sao lưu trước khi tiếp tục.
+VAS lưu trạng thái cài đặt trong `.vas-manifest.json` và không ghi đè các thư mục tự tạo chưa do VAS quản lý. Nếu muốn thay thế một thư mục có sẵn, hãy sao lưu trước. Nếu tên thư mục thuộc một skill khác đã cài, chạy `status` để xem đúng ID rồi dùng `uninstall` trước khi cài mới.
 
 <a id="dong-gop"></a>
-## Đóng góp và phát triển
+## 8. Đóng góp & Phát triển
 
-Đọc [hướng dẫn đóng góp](CONTRIBUTING.md) để đề xuất skill, báo lỗi hoặc gửi pull request. Khi gửi skill mới, ghi rõ nguồn và giấy phép, giữ các tệp ghi công và tránh thêm bản trùng. Xem [quy tắc ứng xử](CODE_OF_CONDUCT.md) và [cam kết khả năng tiếp cận](ACCESSIBILITY.md). Báo lỗ hổng qua kênh riêng trong [chính sách bảo mật](SECURITY.md).
+Đọc [hướng dẫn đóng góp](CONTRIBUTING.md) để đề xuất skill mới, báo lỗi hoặc gửi Pull Request. Khi gửi skill mới, vui lòng ghi rõ nguồn gốc, giữ nguyên giấy phép/ghi công và tránh trùng lặp. Xem thêm [quy tắc ứng xử](CODE_OF_CONDUCT.md), [cam kết khả năng tiếp cận](ACCESSIBILITY.md) và [chính sách bảo mật](SECURITY.md).
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| [`skills/`](skills/) | Runbook `SKILL.md`, tài nguyên và giấy phép của từng skill. |
-| [`vas.py`](vas.py) | CLI tìm, xem, cài, cập nhật và gỡ skill. |
-| [`data/`](data/) | Metadata, nguồn và bản ghi nhập. |
-| [`docs/`](docs/) | Website tĩnh, blog và tài liệu hướng dẫn. |
-| [`scripts/`](scripts/) · [`tests/`](tests/) | Build website, kiểm tra dữ liệu, CLI và giao diện. |
+| [`skills/`](skills/) | Runbook `SKILL.md`, script, tài nguyên và giấy phép từng skill. |
+| [`vas.py`](vas.py) · [`vas`](vas) | CLI tìm kiếm, xem, cài đặt, đồng bộ và gỡ skill (Python stdlib). |
+| [`data/`](data/) | Metadata nguồn, bản ghi nhập và đối chiếu giấy phép. |
+| [`docs/`](docs/) | Website tĩnh, 16 trang chuyên đề `/hub/` và 62+ bài blog song ngữ. |
+| [`scripts/`](scripts/) · [`tests/`](tests/) | Build website Vercel, kiểm tra ngân sách, CLI và kiểm thử giao diện Chrome. |
 
-Chạy từ thư mục gốc của repo. Sau khi sửa skill hoặc metadata, chạy `python3 vas.py sync` để cập nhật các tệp chỉ mục. Để xem website tại máy, chạy lệnh sau rồi mở [bản xem trước](http://127.0.0.1:8765/docs/).
+Chạy lệnh từ thư mục gốc của repo. Sau khi thêm/sửa skill hoặc metadata, đồng bộ lại chỉ mục bằng `python3 vas.py sync`. Để xem trước website cục bộ (bao gồm cả liên kết runbook), khởi chạy máy chủ tĩnh và mở [http://127.0.0.1:8765/docs/](http://127.0.0.1:8765/docs/):
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 <a id="nguon-va-giay-phep"></a>
-## Nguồn và giấy phép
+## 9. Tác giả, Nguồn gốc & Giấy phép
 
-VAS do [Huy Tran](https://github.com/huytran1120) tuyển chọn và duy trì, phát triển từ snapshot của [vietnam-agentic-skills](https://github.com/huytran1120/vietnam-agentic-skills). Xem [ghi nhận nguồn](data/source-credits.json) và [bản ghi snapshot](data/distribution-snapshot.json) để tra tác giả và phiên bản nguồn.
-
-**Công cụ VAS phát hành theo [MIT](LICENSE).** Skill và tài nguyên đi kèm có thể mang giấy phép khác, gồm cả các mục giới hạn sử dụng phi thương mại. Xem `LICENSE`, `NOTICE` hoặc thông tin nguồn của từng skill trước khi sử dụng hay phân phối lại.
+- **Tác giả & Người duy trì:** [Huy Tran (`@huytran1120`)](https://github.com/huytran1120) — xem thêm câu chuyện phát triển dự án tại [Giới thiệu Vie Agentic Skill & tác giả Huy Tran](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/).
+- **Nguồn gốc:** Phát triển và mở rộng từ snapshot của [vietnam-agentic-skills](https://github.com/huytran1120/vietnam-agentic-skills). Tra cứu đầy đủ tác giả gốc và phiên bản nguồn trong [data/source-credits.json](data/source-credits.json) và [data/distribution-snapshot.json](data/distribution-snapshot.json).
+- **Giấy phép:** **Công cụ CLI và mã nguồn VAS phát hành theo giấy phép [MIT](LICENSE).** Từng skill và tài nguyên đi kèm có thể áp dụng giấy phép riêng (bao gồm một số mục giới hạn phi thương mại). Vui lòng xem tệp `LICENSE`, `NOTICE` hoặc metadata nguồn của từng skill trước khi sử dụng hoặc phân phối lại.

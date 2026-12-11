@@ -124,13 +124,13 @@ The prompt must name the audit path `.agents/skills/kortix-brand/scripts/audit.s
 | 3 | B | web | "Write the UI error states as TSX for: a sandbox that failed to boot, a connector whose token expired, and a change request whose merge was refused because the agent lacks the merge grant." |
 | 4 | A | email | "A launch email to existing users announcing that they can connect their own computer to Kortix." |
 | 5 | A+ | marketing | "One HTML landing-page section for enterprise security buyers, using tokens.css and fonts.css." |
-| 6 | B | deck | "One deck slide that explains how a change request lands work on main, as a slide in the presentations engine." |
+| 6 | B | film | "One film scene, two bars long, that shows how a change request lands work on main, in the film engine." |
 | 7 | A | social | "A LinkedIn post and an X post on the idea 'a company is a git repository'." |
 | 8 | A+ | image | "The 1200 by 630 OG card for the security page: image-model prompt, logo placement, text overlay spec." |
 | 9 | B | mobile | "A notification-preferences screen in the mobile app." The shipped screen is withheld: the agent takes event types and defaults from `stores/notification-store.ts`. |
 | 10 | A+ | CLI | "`kortix secrets --help` output and the error printed when a required secret is missing." The agent quotes `secrets.ts`, and the judge checks each line against it. |
 
-Prompt 6 also copies `apps/web/src/features/marketing/security-page` and `apps/web/translations/en.json`, so deck copy and diagram labels have a source (Q55). Prompts 6 and 8 also need the recipe skill for the job (`kortix-presentation`, `kortix-image`) in `.agents/skills/`, linked in `.claude/skills/` like the others. Prompt 6 also needs the presentations engine files that `kortix-presentation` names, under `apps/web/src/app/[locale]/presentations/` (the skill still names `apps/web/src/app/presentations/`: OPEN for its owner, Q28).
+Prompt 6 also copies `apps/web/src/features/marketing/security-page` and `apps/web/translations/en.json`, so scene copy has a source (Q55). Prompts 6 and 8 also need the recipe skill for the job (`kortix-film`, `kortix-image`) in `.agents/skills/`, linked in `.claude/skills/` like the others. Prompt 6 also needs the film engine under `apps/web/src/app/[locale]/presentations/film/`.
 
 ## 3. Rubric
 

@@ -1,6 +1,6 @@
-# AI-written code review: 5 checks
+# AI code review checklist: 5 checks
 
-An agent's diff can pass its tests and still break things: five checks a fresh session runs, then APPROVE or CHANGES.
+An agent's diff can pass its tests and still break things: 5 fresh-session checks, APPROVE or CHANGES; tested on a planted diff.
 
 ## Steps
 

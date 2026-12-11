@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 67 file(s) materialized.
+Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 68 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 67 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 67 |
+| Files         | 68 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,72 +64,73 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/skills/add-cli-arg/SKILL.md`](.agents/skills/add-cli-arg/SKILL.md) |
-| 2 | ✓ | [`.agents/skills/check-api-compat/agents/openai.yaml`](.agents/skills/check-api-compat/agents/openai.yaml) |
-| 3 | ✓ | [`.agents/skills/check-api-compat/SKILL.md`](.agents/skills/check-api-compat/SKILL.md) |
-| 4 | ✓ | [`.agents/skills/ci-fails-buildkite/SKILL.md`](.agents/skills/ci-fails-buildkite/SKILL.md) |
-| 5 | ✓ | [`.agents/skills/debug-ima/agents/openai.yaml`](.agents/skills/debug-ima/agents/openai.yaml) |
-| 6 | ✓ | [`.agents/skills/debug-ima/SKILL.md`](.agents/skills/debug-ima/SKILL.md) |
-| 7 | ✓ | [`.agents/skills/kernel-microbenchmark/agents/openai.yaml`](.agents/skills/kernel-microbenchmark/agents/openai.yaml) |
-| 8 | ✓ | [`.agents/skills/kernel-microbenchmark/benchmarks/cupti_microbenchmark.py`](.agents/skills/kernel-microbenchmark/benchmarks/cupti_microbenchmark.py) |
-| 9 | ✓ | [`.agents/skills/kernel-microbenchmark/benchmarks/graph_replay_benchmark.py`](.agents/skills/kernel-microbenchmark/benchmarks/graph_replay_benchmark.py) |
-| 10 | ✓ | [`.agents/skills/kernel-microbenchmark/benchmarks/multi_gpu_gemm_rs.py`](.agents/skills/kernel-microbenchmark/benchmarks/multi_gpu_gemm_rs.py) |
-| 11 | ✓ | [`.agents/skills/kernel-microbenchmark/SKILL.md`](.agents/skills/kernel-microbenchmark/SKILL.md) |
-| 12 | ✓ | [`.agents/skills/model-microbenchmark/SKILL.md`](.agents/skills/model-microbenchmark/SKILL.md) |
-| 13 | ✓ | [`.agents/skills/model-recipes/agents/openai.yaml`](.agents/skills/model-recipes/agents/openai.yaml) |
-| 14 | ✓ | [`.agents/skills/model-recipes/scripts/read_recipe.sh`](.agents/skills/model-recipes/scripts/read_recipe.sh) |
-| 15 | ✓ | [`.agents/skills/model-recipes/SKILL.md`](.agents/skills/model-recipes/SKILL.md) |
-| 16 | ✓ | [`.agents/skills/pr-checklist/SKILL.md`](.agents/skills/pr-checklist/SKILL.md) |
-| 17 | ✓ | [`.agents/skills/review-vllm-security/references/checks-by-change.md`](.agents/skills/review-vllm-security/references/checks-by-change.md) |
-| 18 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/artifact-trust.md`](.agents/skills/review-vllm-security/references/failure-modes/artifact-trust.md) |
-| 19 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/authorization.md`](.agents/skills/review-vllm-security/references/failure-modes/authorization.md) |
-| 20 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/cache-and-request-ownership.md`](.agents/skills/review-vllm-security/references/failure-modes/cache-and-request-ownership.md) |
-| 21 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/fetch-and-decoder-policy.md`](.agents/skills/review-vllm-security/references/failure-modes/fetch-and-decoder-policy.md) |
-| 22 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/input-invariants.md`](.agents/skills/review-vllm-security/references/failure-modes/input-invariants.md) |
-| 23 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/parser-and-rendering.md`](.agents/skills/review-vllm-security/references/failure-modes/parser-and-rendering.md) |
-| 24 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/resource-budgets.md`](.agents/skills/review-vllm-security/references/failure-modes/resource-budgets.md) |
-| 25 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/sensitive-output.md`](.agents/skills/review-vllm-security/references/failure-modes/sensitive-output.md) |
-| 26 | ✓ | [`.agents/skills/review-vllm-security/SKILL.md`](.agents/skills/review-vllm-security/SKILL.md) |
-| 27 | ✓ | [`.agents/skills/transformers-upgrade/agents/openai.yaml`](.agents/skills/transformers-upgrade/agents/openai.yaml) |
-| 28 | ✓ | [`.agents/skills/transformers-upgrade/scripts/diff_dumps.py`](.agents/skills/transformers-upgrade/scripts/diff_dumps.py) |
-| 29 | ✓ | [`.agents/skills/transformers-upgrade/scripts/dump_configs.py`](.agents/skills/transformers-upgrade/scripts/dump_configs.py) |
-| 30 | ✓ | [`.agents/skills/transformers-upgrade/scripts/dump_model.py`](.agents/skills/transformers-upgrade/scripts/dump_model.py) |
-| 31 | ✓ | [`.agents/skills/transformers-upgrade/scripts/find_upstreamed.py`](.agents/skills/transformers-upgrade/scripts/find_upstreamed.py) |
-| 32 | ✓ | [`.agents/skills/transformers-upgrade/SKILL.md`](.agents/skills/transformers-upgrade/SKILL.md) |
-| 33 | ✓ | [`.agents/skills/triton-kernel-writing/agents/openai.yaml`](.agents/skills/triton-kernel-writing/agents/openai.yaml) |
-| 34 | ✓ | [`.agents/skills/triton-kernel-writing/SKILL.md`](.agents/skills/triton-kernel-writing/SKILL.md) |
-| 35 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 36 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 37 | ✓ | [`csrc/AGENTS.md`](csrc/AGENTS.md) |
-| 38 | ✓ | [`csrc/CLAUDE.md`](csrc/CLAUDE.md) |
-| 39 | ✓ | [`docs/contributing/incremental_build.md`](docs/contributing/incremental_build.md) |
-| 40 | ✓ | [`docs/contributing/model/registration.md`](docs/contributing/model/registration.md) |
-| 41 | ✓ | [`rust/AGENTS.md`](rust/AGENTS.md) |
-| 42 | ✓ | [`rust/CLAUDE.md`](rust/CLAUDE.md) |
-| 43 | ✓ | [`rust/src/bench/AGENTS.md`](rust/src/bench/AGENTS.md) |
-| 44 | ✓ | [`rust/src/bench/CLAUDE.md`](rust/src/bench/CLAUDE.md) |
-| 45 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 46 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
-| 47 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md) |
-| 48 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md) |
-| 49 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
-| 50 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
-| 51 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
-| 52 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
-| 53 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
-| 54 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
-| 55 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
-| 56 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
-| 57 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
-| 58 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
-| 59 | ✓ | [`vllm/v1/kv_offload/AGENTS.md`](vllm/v1/kv_offload/AGENTS.md) |
-| 60 | ✓ | [`vllm/v1/kv_offload/ARCHITECTURE.md`](vllm/v1/kv_offload/ARCHITECTURE.md) |
-| 61 | ✓ | [`vllm/v1/kv_offload/CLAUDE.md`](vllm/v1/kv_offload/CLAUDE.md) |
-| 62 | ✓ | [`vllm/v1/kv_offload/CODE_PRINCIPLES.md`](vllm/v1/kv_offload/CODE_PRINCIPLES.md) |
-| 63 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
-| 64 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
-| 65 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
-| 66 | → | [`docs/usage/security.md`](docs/usage/security.md) |
-| 67 | → | [`SECURITY.md`](SECURITY.md) |
+| 2 | ✓ | [`.agents/skills/add-config-field/SKILL.md`](.agents/skills/add-config-field/SKILL.md) |
+| 3 | ✓ | [`.agents/skills/check-api-compat/agents/openai.yaml`](.agents/skills/check-api-compat/agents/openai.yaml) |
+| 4 | ✓ | [`.agents/skills/check-api-compat/SKILL.md`](.agents/skills/check-api-compat/SKILL.md) |
+| 5 | ✓ | [`.agents/skills/ci-fails-buildkite/SKILL.md`](.agents/skills/ci-fails-buildkite/SKILL.md) |
+| 6 | ✓ | [`.agents/skills/debug-ima/agents/openai.yaml`](.agents/skills/debug-ima/agents/openai.yaml) |
+| 7 | ✓ | [`.agents/skills/debug-ima/SKILL.md`](.agents/skills/debug-ima/SKILL.md) |
+| 8 | ✓ | [`.agents/skills/kernel-microbenchmark/agents/openai.yaml`](.agents/skills/kernel-microbenchmark/agents/openai.yaml) |
+| 9 | ✓ | [`.agents/skills/kernel-microbenchmark/benchmarks/cupti_microbenchmark.py`](.agents/skills/kernel-microbenchmark/benchmarks/cupti_microbenchmark.py) |
+| 10 | ✓ | [`.agents/skills/kernel-microbenchmark/benchmarks/graph_replay_benchmark.py`](.agents/skills/kernel-microbenchmark/benchmarks/graph_replay_benchmark.py) |
+| 11 | ✓ | [`.agents/skills/kernel-microbenchmark/benchmarks/multi_gpu_gemm_rs.py`](.agents/skills/kernel-microbenchmark/benchmarks/multi_gpu_gemm_rs.py) |
+| 12 | ✓ | [`.agents/skills/kernel-microbenchmark/SKILL.md`](.agents/skills/kernel-microbenchmark/SKILL.md) |
+| 13 | ✓ | [`.agents/skills/model-microbenchmark/SKILL.md`](.agents/skills/model-microbenchmark/SKILL.md) |
+| 14 | ✓ | [`.agents/skills/model-recipes/agents/openai.yaml`](.agents/skills/model-recipes/agents/openai.yaml) |
+| 15 | ✓ | [`.agents/skills/model-recipes/scripts/read_recipe.sh`](.agents/skills/model-recipes/scripts/read_recipe.sh) |
+| 16 | ✓ | [`.agents/skills/model-recipes/SKILL.md`](.agents/skills/model-recipes/SKILL.md) |
+| 17 | ✓ | [`.agents/skills/pr-checklist/SKILL.md`](.agents/skills/pr-checklist/SKILL.md) |
+| 18 | ✓ | [`.agents/skills/review-vllm-security/references/checks-by-change.md`](.agents/skills/review-vllm-security/references/checks-by-change.md) |
+| 19 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/artifact-trust.md`](.agents/skills/review-vllm-security/references/failure-modes/artifact-trust.md) |
+| 20 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/authorization.md`](.agents/skills/review-vllm-security/references/failure-modes/authorization.md) |
+| 21 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/cache-and-request-ownership.md`](.agents/skills/review-vllm-security/references/failure-modes/cache-and-request-ownership.md) |
+| 22 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/fetch-and-decoder-policy.md`](.agents/skills/review-vllm-security/references/failure-modes/fetch-and-decoder-policy.md) |
+| 23 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/input-invariants.md`](.agents/skills/review-vllm-security/references/failure-modes/input-invariants.md) |
+| 24 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/parser-and-rendering.md`](.agents/skills/review-vllm-security/references/failure-modes/parser-and-rendering.md) |
+| 25 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/resource-budgets.md`](.agents/skills/review-vllm-security/references/failure-modes/resource-budgets.md) |
+| 26 | ✓ | [`.agents/skills/review-vllm-security/references/failure-modes/sensitive-output.md`](.agents/skills/review-vllm-security/references/failure-modes/sensitive-output.md) |
+| 27 | ✓ | [`.agents/skills/review-vllm-security/SKILL.md`](.agents/skills/review-vllm-security/SKILL.md) |
+| 28 | ✓ | [`.agents/skills/transformers-upgrade/agents/openai.yaml`](.agents/skills/transformers-upgrade/agents/openai.yaml) |
+| 29 | ✓ | [`.agents/skills/transformers-upgrade/scripts/diff_dumps.py`](.agents/skills/transformers-upgrade/scripts/diff_dumps.py) |
+| 30 | ✓ | [`.agents/skills/transformers-upgrade/scripts/dump_configs.py`](.agents/skills/transformers-upgrade/scripts/dump_configs.py) |
+| 31 | ✓ | [`.agents/skills/transformers-upgrade/scripts/dump_model.py`](.agents/skills/transformers-upgrade/scripts/dump_model.py) |
+| 32 | ✓ | [`.agents/skills/transformers-upgrade/scripts/find_upstreamed.py`](.agents/skills/transformers-upgrade/scripts/find_upstreamed.py) |
+| 33 | ✓ | [`.agents/skills/transformers-upgrade/SKILL.md`](.agents/skills/transformers-upgrade/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/triton-kernel-writing/agents/openai.yaml`](.agents/skills/triton-kernel-writing/agents/openai.yaml) |
+| 35 | ✓ | [`.agents/skills/triton-kernel-writing/SKILL.md`](.agents/skills/triton-kernel-writing/SKILL.md) |
+| 36 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 37 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 38 | ✓ | [`csrc/AGENTS.md`](csrc/AGENTS.md) |
+| 39 | ✓ | [`csrc/CLAUDE.md`](csrc/CLAUDE.md) |
+| 40 | ✓ | [`docs/contributing/incremental_build.md`](docs/contributing/incremental_build.md) |
+| 41 | ✓ | [`docs/contributing/model/registration.md`](docs/contributing/model/registration.md) |
+| 42 | ✓ | [`rust/AGENTS.md`](rust/AGENTS.md) |
+| 43 | ✓ | [`rust/CLAUDE.md`](rust/CLAUDE.md) |
+| 44 | ✓ | [`rust/src/bench/AGENTS.md`](rust/src/bench/AGENTS.md) |
+| 45 | ✓ | [`rust/src/bench/CLAUDE.md`](rust/src/bench/CLAUDE.md) |
+| 46 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 47 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
+| 48 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md) |
+| 49 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md) |
+| 50 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
+| 51 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
+| 52 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
+| 53 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
+| 54 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
+| 55 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
+| 56 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
+| 57 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
+| 58 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
+| 59 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
+| 60 | ✓ | [`vllm/v1/kv_offload/AGENTS.md`](vllm/v1/kv_offload/AGENTS.md) |
+| 61 | ✓ | [`vllm/v1/kv_offload/ARCHITECTURE.md`](vllm/v1/kv_offload/ARCHITECTURE.md) |
+| 62 | ✓ | [`vllm/v1/kv_offload/CLAUDE.md`](vllm/v1/kv_offload/CLAUDE.md) |
+| 63 | ✓ | [`vllm/v1/kv_offload/CODE_PRINCIPLES.md`](vllm/v1/kv_offload/CODE_PRINCIPLES.md) |
+| 64 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
+| 65 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
+| 66 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
+| 67 | → | [`docs/usage/security.md`](docs/usage/security.md) |
+| 68 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

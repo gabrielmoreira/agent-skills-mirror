@@ -6,11 +6,16 @@ helpers live in `src/js.rs`, and in `src/utf16.rs` when the unit works with stri
 
 ## Constructs
 
-- **Errors**: `throw` becomes `Err`. `Err("TypeError: message")` throws that class for the
-  built-ins (`TypeError`, `RangeError`, `SyntaxError`, `ReferenceError`, `URIError`,
-  `EvalError`); any other text throws a plain `Error` with that message. `diff` compares the class
-  (a class of the original's own as a plain `Error`), and the message too when the unit was
-  recorded with `record --messages`; match the message yourself where callers read it.
+- **Errors**: `throw` becomes `Err`, from constructors and methods as from functions. Return the
+  original's class as a prefix for the built-ins: `Err("RangeError: negative step")` throws a
+  `RangeError` with the message `negative step` (also `TypeError`, `SyntaxError`,
+  `ReferenceError`, `URIError`, `EvalError`, and `AggregateError`, thrown with no inner errors).
+  `Err("Error: text")` and plain `Err("text")` both throw a plain `Error` with the message `text`.
+  For a class of the original's own, return the plain text: the port throws a plain `Error`,
+  which `diff` accepts for it, and for a subclass of a built-in (`class ParseError extends
+  SyntaxError`) the built-in prefix works too (`Err("SyntaxError: text")`). Copy the message word
+  for word: `diff` labels a case whose only difference is the text `error wording only`, and a
+  unit recorded with `record --messages` fails on it.
 - **undefined and null**: `T | undefined`, `T | null` and every parameter with a default are
   `Option<T>`. Inside a `serde_json::Value`, `undefined` is the marker `{"$undefined": true}`:
   build it with `js::undefined()`, test it with `js::is_undefined`.

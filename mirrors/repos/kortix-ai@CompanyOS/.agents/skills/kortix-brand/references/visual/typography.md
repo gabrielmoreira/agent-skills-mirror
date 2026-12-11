@@ -101,8 +101,6 @@ Web redefines the small end. `text-xs` is 13px here, not 12px.
 | Body | 11 to 12pt, regular, leading 1.5 to 1.6, measure 45 to 75 characters |
 | Caption | 9 to 10pt, leading 1.4 |
 
-A route deck (`/presentations/<slug>`) uses the web rungs: titles `text-3xl` to `text-4xl font-medium tracking-tight`, body `text-base`. Use 3 to 4 text styles per slide: title, heading, body, caption.
-
 **Marketing px scale.** Hero `text-6xl` to `text-7xl` (56 to 72px). Display `text-4xl` to `text-5xl` (36 to 48px). Heading `text-2xl` to `text-3xl` (24 to 28px). Body `text-base` (16px). Caption `text-xs` to `text-sm` (13 to 14px). Hero tracking is `tracking-tight`. H1 sizes differ by page today (48, 60, 36 and 44px measured); pick the rung from this scale and use it for every page of the same type.
 
 **Rule (email).** Use `--font-sans-system`, weights 400, 500 and 600, and a sentence-case kicker. Show the wordmark as an image, not as bold text. Take the sizes from `--email-*` in `tokens.css`: title, body, kicker, small. — *Why:* clients cannot load Roobert reliably, and the old shell set the wordmark at weight 700 with 0.5px tracking and an uppercase kicker. `EMAIL_FONT_SANS` in `brand-tokens.generated.ts` is the same stack, built by the generator with Roobert removed (Q27, Q34). — *Where:* email. — *When silent:* `--font-sans-system`, no Roobert and no `@font-face`.

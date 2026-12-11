@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `coder/coder` — 26 default patterns, 16 followed patterns, 70 file(s) materialized.
+Mirror of `coder/coder` — 26 default patterns, 15 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `coder/coder` — 26 default patterns, 16 followed patterns, 70 file(s
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 16 |
-| Files         | 70 |
+| Followed pats | 15 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,7 +61,6 @@ Mirror of `coder/coder` — 26 default patterns, 16 followed patterns, 70 file(s
 - `.claude/docs/OBSERVABILITY.md`
 - `.claude/docs/DEV_ISOLATION.md`
 - `.claude/docs/AGENT_FAILURES.md`
-- `.claude/docs/PR_STYLE_GUIDE.md`
 - `docs/.style/style-guide/README.md`
 - `docs/.style/content-guidelines.md`
 - `.claude/docs/DOCS_STYLE_GUIDE.md`
@@ -137,13 +136,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 61 | → | [`.claude/docs/GO.md`](.claude/docs/GO.md) |
 | 62 | → | [`.claude/docs/OAUTH2.md`](.claude/docs/OAUTH2.md) |
 | 63 | → | [`.claude/docs/OBSERVABILITY.md`](.claude/docs/OBSERVABILITY.md) |
-| 64 | → | [`.claude/docs/PR_STYLE_GUIDE.md`](.claude/docs/PR_STYLE_GUIDE.md) |
-| 65 | → | [`.claude/docs/TESTING.md`](.claude/docs/TESTING.md) |
-| 66 | → | [`.claude/docs/TROUBLESHOOTING.md`](.claude/docs/TROUBLESHOOTING.md) |
-| 67 | → | [`.claude/docs/WORKFLOWS.md`](.claude/docs/WORKFLOWS.md) |
-| 68 | → | [`coderd/x/chatd/ARCHITECTURE.md`](coderd/x/chatd/ARCHITECTURE.md) |
-| 69 | → | [`docs/.style/content-guidelines.md`](docs/.style/content-guidelines.md) |
-| 70 | → | [`docs/.style/style-guide/README.md`](docs/.style/style-guide/README.md) |
+| 64 | → | [`.claude/docs/TESTING.md`](.claude/docs/TESTING.md) |
+| 65 | → | [`.claude/docs/TROUBLESHOOTING.md`](.claude/docs/TROUBLESHOOTING.md) |
+| 66 | → | [`.claude/docs/WORKFLOWS.md`](.claude/docs/WORKFLOWS.md) |
+| 67 | → | [`coderd/x/chatd/ARCHITECTURE.md`](coderd/x/chatd/ARCHITECTURE.md) |
+| 68 | → | [`docs/.style/content-guidelines.md`](docs/.style/content-guidelines.md) |
+| 69 | → | [`docs/.style/style-guide/README.md`](docs/.style/style-guide/README.md) |
 
 ---
 

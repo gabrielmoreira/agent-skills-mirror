@@ -1,6 +1,6 @@
 {
   "name": "copybook-zh",
-  "version": "1.0.70",
+  "version": "1.0.71",
   "description": "The Chinese edition of Copybook has ended, and this plugin now carries the same English skills as copybook: install copybook and remove copybook-zh. Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
   "author": {
     "name": "Copybook",

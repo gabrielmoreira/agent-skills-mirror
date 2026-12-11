@@ -26,6 +26,7 @@ For agent-assisted contributions, read the [TensorFold contributor skill](SKILL.
 | Ternary Bonsai 2 27B | [MLX](ternary-bonsai-2.md) |
 | GLM-5.3 (MLX 4-bit) | [Host admission only: config, weight map, named refusals](glm-5.3-mlx.md) |
 | GLM-5.3-Flash | [MLX on a 256 GB Mac, two-rank CUDA](glm-5.3-flash.md), [native CUDA](glm-5.3-flash-cuda.md) |
+| ERNIE 5.5 Flash Preview | [Native CUDA on two GB10s: the FP8/MXFP4 release and TFQ v6 routed experts](ernie-5.5-flash-cuda.md) |
 | Gemma 4 26B-A4B | [MLX, fused one-row decode](gemma-4.md) |
 | Gemma 4 31B | [Native Metal and CUDA, affine 4-bit](gemma-4-native.md) |
 | Gemma 4 12B | [Native Metal, affine 4-bit, MTP assistant](gemma-4-12b-native.md) |
@@ -55,7 +56,8 @@ For agent-assisted contributions, read the [TensorFold contributor skill](SKILL.
 tensorfold info --hexagon ./gemma-4-E4B_q4_0-it.gguf
 ```
 
-This host-only command checks the GGUF version, selected architecture and geometry metadata, and the names,
+You can also pass a directory containing the export under its original file name: `gemma-4-E4B_q4_0-it.gguf`.
+The loader opens the weights read-only. This host-only command checks the GGUF version, selected architecture and geometry metadata, and the names,
 shapes, kinds and file ranges of all 666 text tensors in
 [Google's Gemma 4 E4B IT Q4_0 export](https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf/blob/4b4a2c1d584be7264f87aac328a1bc739ce81b6c/gemma-4-E4B_q4_0-it.gguf).
 The expected kinds are Q4_0 for the block matrices, Q6_K for the embeddings, F16 for the per-layer input

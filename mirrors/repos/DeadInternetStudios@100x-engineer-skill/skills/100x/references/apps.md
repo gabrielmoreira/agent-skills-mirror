@@ -109,11 +109,9 @@ Run this way it reads and answers, and stops at any tool that needs approval. Ad
 
 ### agy
 
-The Antigravity CLI. It is where Gemini is reachable on an account whose Gemini CLI sign-in is refused with "This client is no longer supported for Gemini Code Assist for individuals". Flags read from `agy --help` in 1.4.5 and run against that version on macOS. It answered `-p` and wrote a file in the project when `write_file(*)` was allowed.
+The Antigravity CLI. It is where Gemini is reachable on an account whose Gemini CLI sign-in is refused with "This client is no longer supported for Gemini Code Assist for individuals". Flags read from `agy --help` in 1.4.5 and run against that version on macOS. It answered `-p` and wrote a file in the project when `write_file(*)` was allowed. It is the last choice among the judge commands on this page, and nothing in 100x picks it for the owner.
 
-```sh
-agy -p "$X100_TASK" ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} --mode accept-edits --settings "{\"permissions\":{\"allow\":[\"write_file(*)\",\"command(git status)\",\"command(git diff)\",\"command(git log)\",\"command(npm test)\",\"command(npm run build)\",\"command(npm run lint)\",\"command(100x shots)\",\"command(100x text lint)\"]}}"
-```
+**Treat it as no sandbox at all.** Run it on a project the owner wrote, in a checkout that can be thrown away, and in a container or on a machine that holds no credentials when somebody else wrote the project. The rules that wrote a file in 1.4.5 are written out in [docs/judge-agy.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/judge-agy.md), with the runs that measured them. They are not printed here and they are not shipped in the skill: the write rule that worked was `write_file(*)`, and a page an agent reads should not hand out a line that grants every file the account can write. `agy` is still the app that runs the skill in Antigravity. Only the judge command is kept out of the skill.
 
 Set the model as its family id when you also set an effort: `100x config role review --model gemini-4-neon --option effort=high --global`. An id that carries the level, as `agy models` lists them, and `--effort` in the same run make the app refuse: `--model gemini-4-hydrogen-high conflicts with --effort=low`. The family id alone ran even where the list showed only the suffixed ids.
 
@@ -123,9 +121,9 @@ Three things the runs showed, and none of them is a narrowing:
 - **The command rules did not narrow the shell.** With only `command(git diff)` allowed, the judge ran `git log`, `git status` and `ls /`. A `deny` rule does take effect: a denied file stayed unchanged while `write_file(*)` was allowed.
 - **`--mode plan` refuses writes**, so a judge that has to write its findings file cannot use it, and `--sandbox` did not stop the write in the runs checked.
 
-So a judge through `agy` runs with the owner's permissions and can run commands the allow list does not name. Use it on projects the owner wrote, as the rest of this section says, and do not read the list as a sandbox. **This paragraph is the part the owner has to read before saying yes**, and setup shows it with the template: `setup`'s line about a command judge running "under an allow rule that names the commands it may run" is true of `claude` and false here. Nobody has run a full review through it yet.
+So a judge through `agy` runs with the owner's permissions and can run commands the allow list does not name. Do not read the list as a sandbox, and use `claude`, `codex` or `gemini` as the judge when one of them can act on that account. **This paragraph is the part the owner has to read before saying yes**, and `setup` cannot write this command for the owner, because the rules it needs are kept out of the skill: `setup`'s line about a command judge running "under an allow rule that names the commands it may run" is true of `claude` and false here. Nobody has run a full review through it yet.
 
-The weekly allowance is one more reason a backup judge on the same account cannot save a run. When it is spent, `agy` exits 3 before reading the task, and `100x review-run --fallback` re-runs this same command with the backup model on that same account, so the backup fails the same way. A backup that has to survive a spent allowance is another app's command, set as `review.command` before the run rather than by this template.
+The weekly allowance is one more reason a backup judge on the same account cannot save a run. When it is spent, `agy` exits 3 before reading the task, and `100x review-run --fallback` re-runs this same command with the backup model on that same account, so the backup fails the same way. A backup that has to survive a spent allowance is another app's command, set as `review.command` before the run rather than by this command.
 
 ### opencode
 

@@ -10,6 +10,16 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 
 ---
 
+## 2026-12-10
+
+### D47 New signups start a card-backed trial; the "free" CTAs say "Sign up"
+- **Date:** 2026-12-10
+- **Decision:** A new person's first workspace starts a 7-day trial: 500 credits and managed models, a card required, no charge until day 7, then the $50 Credits plan until they cancel. Without the card it gets no credits. The public plan that leads /pricing is "Free trial", and every CTA that said "Start for free" or "Get started for free" says "Sign up". The header keeps "Get started" (D4h). Copy never says "No card" or "Free is $0" for a new signup. A workspace that is already on Free keeps its 500 monthly credits.
+- **Why:** team request, 2026-12-10: new accounts must be asked for a card, and "get started for free" must change to "Sign up". With the Free plan still open to new signups, closing the Checkout kept 500 free credits a month, so the trial added nothing and the "free" copy promised what new signups no longer get.
+- **Where:** [claims.md](verbal/claims.md) ("Price"), `apps/web/src/features/billing/pricing-plans.ts` (`trial`, `SIGNUP_TRIAL_TERMS`), `apps/web/translations/*.json` (`billing.pricing.plans.trial`, `billing.pricing.faq.free`), `apps/api/src/accounts/core/create-account.ts`, the `billing` skill `references/plans-and-access.md` ("Signup trial").
+- **Supersedes:** the "Free is $0 … on a person's first workspace" wording of the Price claim (2026-11-27) for new signups.
+- **Source:** the `signup-trial-on` branch.
+
 ## 2026-12-07
 
 ### D46 A scroll story's share card is a still from the story

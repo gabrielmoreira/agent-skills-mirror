@@ -2,8 +2,8 @@
 name: docx
 metadata:
   author: Z.AI
-  version: "1.1"
-description: "Complete DOCX document creation, editing, and analysis capabilities with support for revisions, comments, formatting preservation, and text extraction. Also handles Word format conversion: legacy .doc → .docx, DOCX → PDF, DOCX → images (PNG/JPG) for visual review or previews, and DOCX → Markdown/plain text extraction. Use for creating new documents, modifying content, handling revisions, adding comments, other professional Word document tasks, or when the user asks to convert, export, or render a Word document to another format (e.g. 'Word转PDF', 'doc转docx', 'export this docx as PDF/images')."
+  version: "1.0"
+description: "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When GLM needs to work with professional documents (.docx files) for: (1) Creating new documents, (2) Modifying or editing content, (3) Working with tracked changes, (4) Adding comments, or any other document tasks"
 license: Proprietary. LICENSE.txt has complete terms
 ---
 
@@ -15,20 +15,9 @@ license: Proprietary. LICENSE.txt has complete terms
 bash "$SKILL_DIR/setup.sh"    # Interactive environment check + install
 ```
 
-> **Local-font-first.** Inspect fonts available in the user's local environment and prefer a suitable  
-> installed font. Use bundled or downloaded fonts only as fallbacks; do not install fonts without the  
-> user's confirmation.
-
 ## Overview
 
 A .docx file is a ZIP archive containing XML files. This skill provides tools for creating, editing, reading, and reviewing Word documents.
-
-### Original File Preserved
-
-User-provided input files are read-only by default. Deliverables go to new files
-(`<stem>_updated.docx` next to the input); edit an original in place only when the user explicitly
-asks — and then copy it to `<stem>_backup.docx` next to it (never `/tmp`) first. See
-`routes/edit.md` for the full workflow.
 
 ## Quick Route — Read This First
 
@@ -173,11 +162,6 @@ For Chinese font size table and common margins, see `references/common-rules.md`
 - [ ] Title lines split at semantic boundaries (no mid-word breaks, no single-char orphan lines)
 - [ ] No text-character decorative lines (`───`, `━━━`) — use paragraph borders only
 
-#### Output Files
-- [ ] The user's original input file is untouched at its original path (unless the user explicitly asked for in-place editing); any backup you created stays next to it — these are NOT temp/retry artifacts
-- [ ] Deliverable is a new file (`<stem>_updated.docx`), not the input path overwritten
-- [ ] Working directories from unpack/pack are cleaned up; only expected deliverables remain
-
 ### Layer 2: Automated Post-Check Script
 
 ```bash
@@ -211,105 +195,7 @@ See `references/chart-templates.md`.
 
 - **pandoc**: Text extraction
 - **docx**: `bun add docx` or `npm install docx` (creating)
-- **LibreOffice**: PDF conversion, .doc support — install from the Tsinghua mirror
-  (`https://mirrors.tuna.tsinghua.edu.cn/libreoffice/libreoffice/stable/26.8.0/`, see below)
+- **LibreOffice**: PDF conversion, .doc support
 - **Poppler**: PDF to image (`pdftoppm`)
 - **defusedxml**: Secure XML parsing
 - **python-docx**: Simple comment operations
-
-### 🔴 HARD REQUIREMENT — LibreOffice is missing
-
-Any step that calls `libreoffice`/`soffice` (`.doc` → `.docx`, DOCX → PDF, visual verification)
-depends on LibreOffice.
-
-**If LibreOffice is not installed, you MUST install it. This is not a choice.**
-
-**FORBIDDEN — do not do any of these:**
-- ❌ Using Microsoft Word, WPS Office, Pages, or any other program already on the user's machine
-  *instead of* installing LibreOffice.
-- ❌ Deciding on the user's behalf that the download is "too large", "too slow", or "not worth it".  
-  **The package being large is NOT a reason to skip the install.** It is expected to be large.
-- ❌ Asking the user "should I use Word instead to save time?" — that is the same violation dressed
-  up as a question. Do not offer the substitution.
-- ❌ Silently degrading (skipping the PDF check, skipping visual verification) to avoid installing.
-
-**REQUIRED sequence — no steps skipped, in this order:**
-
-1. **Explain the necessity to the user.** LibreOffice is the conversion engine that preserves the
-   document's styles, layout, fonts, and page breaks faithfully — no other tool reproduces the same
-   output, so substituting it degrades fidelity.
-2. **Tell them the download is large** (roughly several hundred MB) and may take a while. This is
-   information for the user, **not** a decision point for you — state it and proceed to install.
-3. **Install it now.** **Preferred source — Tsinghua TUNA mirror** (fast in China, current build):
-   `https://mirrors.tuna.tsinghua.edu.cn/libreoffice/libreoffice/stable/26.8.0/` — pick the
-   subdirectory for the platform/arch (`deb/x86_64`, `deb/aarch64`, `rpm/x86_64`, `mac/aarch64`,
-   `mac/x86_64`, `win/x86_64`, `win/aarch64`) and download the main package from it. If 26.8.0 is no
-   longer there, list `https://mirrors.tuna.tsinghua.edu.cn/libreoffice/libreoffice/stable/` and take
-   the newest version. Full per-platform download-and-install commands: `env_setup/setup.md` →
-   *"LibreOffice — Recommended Download Source"*.
-   Package-manager fallback, only if the mirror is unreachable:
-   - macOS: `brew install --cask libreoffice`
-   - Linux (Debian/Ubuntu): `sudo apt install libreoffice-core`
-   - Windows: `winget install TheDocumentFoundation.LibreOffice`
-4. **Register the binary on `PATH`, then re-verify.** An install that leaves `soffice` off the
-   executable search path looks identical to "not installed" on the next probe — that is what causes
-   the same several-hundred-MB package to be downloaded twice. **The mechanism differs per OS**
-   (Linux/macOS: symlink into `/usr/local/bin`; Windows: append the program dir to the user `PATH`
-   with `setx`). Full per-OS commands: `env_setup/setup.md` → *"Register the binary on PATH"*.
-   Re-run `soffice --version` and only continue once it prints a version. Corollary: **probe before
-   installing** — if the binary already exists on disk but off-`PATH`, register it instead of
-   reinstalling.
-5. **Only after that install has actually been attempted AND failed** may you use software already
-   on the user's machine (Word, WPS, Pages). Report the install failure and what you switched to,
-   and warn that output fidelity may differ.
-
-> **The gate is simple: no install attempt = no substitute program.** If you have not run the  
-> install command and seen it fail, using Word/WPS/Pages/Keynote is a violation of this skill.
-
-## Final response citations
-
-Place `::zcode-file-citation{...}` inline in prose, not in a trailing list. Use `purpose="source"` for Q&A/no-op and `purpose="output"` for create/edit.
-
-- [HARD REQUIREMENT] Create/edit: cite each final file exactly once with a plain output citation. Summarize representative changes; do not cite every section/page or add a separate filename, path, or Markdown link. Example: `Created ::zcode-file-citation{path="/abs/path/launch-plan.docx" purpose="output"}, highlighting the rollout and owners.`
-- Q&A: do not edit/re-export.
-
-### Document
-
-For non-in-place edits, preserve the source and export a copy; if unchanged, cite the source plainly.
-
-For page-specific evidence, use a page number verified against the latest render/inspection.
-
-Locators support only `page_number`; otherwise use a plain citation. Do not guess or add object, label, paragraph, table, or cell IDs. Do not cite intermediates unless asked. Inspect complete relevant pages and preserve material headings, question/table labels, footnotes, sources, and sample sizes; cite each needed page once.
-
-```text
-::zcode-file-citation{path="/abs/path/file.docx" purpose="source" artifact_kind="document" page_number=4}
-```
-
-### PDF
-Citations currently support only plain file citations. Do not add `artifact_kind`, `page_number`, or other locators. Never cite rendered PNGs, scratch files, builders, or QA intermediates unless asked. Inspect the complete relevant pages, preserve material headings, table/figure labels, footnotes, sources, and sample sizes, and cite each source PDF once with a plain source citation.
-
-### Presentation
-
-inspect the complete relevant slide, including callouts, question wording, chart/table titles, totals/sample sizes, and source/methodology footers. Answer directly, group same-slide claims, and cite that slide once. For concrete chart/table/image/diagram/callout evidence, include exact inspected `slide_id`, `object_id`, and a useful label when available.
-
-For non-in-place edits, preserve the source and export a copy; if unchanged, cite the source plainly.
-
-Use only locators verified against the latest render/inspection:
-
-```text
-::zcode-file-citation{path="/abs/path/deck.pptx" purpose="source" artifact_kind="presentation" slide_number=3}
-::zcode-file-citation{path="/abs/path/deck.pptx" purpose="source" artifact_kind="presentation" slide_number=1 slide_id="sl/gs5z1kshq0xv" object_id="ch/pz9t1r3ka8vn" label="ARR by segment chart"}
-```
-
-If IDs are not exact, stop at `slide_number`; never guess or cite intermediates unless asked.
-
-### Spreadsheets
-
-- Cite whole-workbook claims plainly; otherwise use the narrowest reliable `sheet` + `range` (the exact cell for a discrete value). Cite discontiguous cells separately. For objects, use `sheet` + exact inspected `object_id`; add `object_kind`/`label` only when useful. Never cite a sheet alone or guess locators.
-- Calculations: cite only distinct inputs, drivers, formulas, or results the answer needs.
-
-```text
-::zcode-file-citation{path="/abs/path/book.xlsx" purpose="source" artifact_kind="workbook" sheet="Revenue Model" range="C27"}
-```
-
-Never cite intermediates unless asked.

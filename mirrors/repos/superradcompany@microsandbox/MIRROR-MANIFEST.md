@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `superradcompany/microsandbox` — 26 default patterns, 4 followed patterns, 6 file(s) materialized.
+Mirror of `superradcompany/microsandbox` — 26 default patterns, 4 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `superradcompany/microsandbox` — 26 default patterns, 4 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 6 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,11 +63,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/skills/microsandbox-docs/SKILL.md`](.agents/skills/microsandbox-docs/SKILL.md) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | → | [`COMPATIBILITY.md`](COMPATIBILITY.md) |
-| 4 | → | [`crates/image/MATERIALIZATION.md`](crates/image/MATERIALIZATION.md) |
-| 5 | → | [`crates/protocol/VERSIONING.md`](crates/protocol/VERSIONING.md) |
-| 6 | → | [`GUIDELINES.md`](GUIDELINES.md) |
+| 2 | ✓ | [`.agents/skills/protocol-review/SKILL.md`](.agents/skills/protocol-review/SKILL.md) |
+| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 4 | → | [`COMPATIBILITY.md`](COMPATIBILITY.md) |
+| 5 | → | [`crates/image/MATERIALIZATION.md`](crates/image/MATERIALIZATION.md) |
+| 6 | → | [`crates/protocol/VERSIONING.md`](crates/protocol/VERSIONING.md) |
+| 7 | → | [`GUIDELINES.md`](GUIDELINES.md) |
 
 ---
 

@@ -6,6 +6,33 @@ All notable changes to SkillEvaluator are documented in this file.
 
 ### Added
 
+- `skillevaluator watch [PATHS...]` reruns the offline quality, schema, and
+  script-lint checks when skill files change. It polls mtimes and sizes (no
+  extra dependency), skips the same excluded directories as the pre-commit
+  hook, and checks only the skill folders that changed. It also prunes
+  `site-packages` folders and virtualenvs (folders holding `pyvenv.cfg`). It
+  does not follow a symlink, junction, or reparse point inside a skill, but
+  adding, removing, or retargeting one reruns that skill. `--interval` (default 0.5 seconds, up to 3600) debounces a burst of saves
+  into one run, separately for each skill, so a skill that keeps changing does
+  not hold back a settled edit in another. A skill that loses its `SKILL.md`
+  or whose folder is renamed or removed prints one `gone` line. Ctrl-C exits 0.
+  A missing path, or a file outside every skill, is a usage error (exit 2).
+- `draft-hook-waivers REPORT.json --output DRAFT.yaml` creates an unapproved
+  waiver draft from the packaged plugin's JSON security report. It preserves
+  the artifact, manifest, and payload hashes, leaves review fields blank,
+  and rejects incomplete hook coverage or an existing output file. The command
+  reads larger reports within limits specific to report parsing.
+  [Command reference](docs/cli-reference.mdx#draft-hook-waivers)
+
+- `aimlapi` provider for AI/ML API: set `SKILL_EVAL_LLM_PROVIDER=aimlapi` and
+  `AIMLAPI_API_KEY` to run Tier 1 LLM checks, Tier 2 analysis and embeddings,
+  and model discovery against the fixed `https://api.aimlapi.com/v1` endpoint.
+  `tier3 validate-grader` and `--backend nemo-gym` use it for the judge at the
+  same endpoint; Tier 3 Harbor agents do not accept it, so use the
+  `openai-compatible` recipe for them. The provider is used only when selected
+  explicitly: `AIMLAPI_API_KEY` does not take part in auto-selection or turn on
+  Tier 1 LLM checks by default.
+
 - Add opt-in case/attempt interleaving for structured skill-interaction suites,
   with a reproducible rotated configuration schedule, retained step evidence,
   and cross-block checks of the actual retained outcome scorer. Stage only the
@@ -33,6 +60,31 @@ All notable changes to SkillEvaluator are documented in this file.
   Standalone JSON keys now identify source paths; group package rows by
   `plugin_root` instead of the former synthetic `<root> (plugin)` key.
 
+- Repositories that already run pytest can check skills as test items. Pass
+  `pytest --skillevaluator=skills/` or set `skillevaluator_paths` in pytest
+  configuration. Each skill is one item, `skill::<name>`, and runs the same
+  offline schema, quality, and script-lint checks as the pre-commit hooks.
+  `skillevaluator.testing.assert_skill` checks one skill from an explicit test
+  and fails on a path that does not exist instead of checking its enclosing skill.
+  Skill lookup is bounded by the project root (the pytest rootdir/working
+  directory, or the nearest `.git` ancestor outside it) so unrelated ancestor
+  manifests are ignored. A directory scan does not follow symlinks or enter
+  folders the hooks skip, and warns about each linked skill and each skill
+  under an `evals`, `results` or `versions` folder that it leaves out.
+  Dependency and VCS folders such as `.venv` and `node_modules` are skipped
+  without a warning.
+  An empty or missing path, or a path that yields no skills, is a usage error (exit 4).
+  `skillevaluator_paths` adds skill items only to a run that names no test
+  paths or node ids; a targeted run or CI shard needs `--skillevaluator`.
+  Pass skill paths as `--skillevaluator=PATH` to preserve pytest's rootdir and
+  configuration, including when a skill path has its own pytest configuration.
+  The plugin makes no network or model call, and it collects nothing until
+  enabled. Pytest is not a SkillEvaluator dependency. The checks need pytest
+  7.2 or newer; on an older pytest, ordinary runs are unchanged and enabling
+  the checks is a usage error.
+  Discovery scans each selected directory once and stops searching an artifact folder at its first skill.
+  See [Pytest](docs/repository-integration.mdx#pytest).
+
 - The Stable CI channel offers an opt-in GitHub workflow and GitLab include
   that pin verified Docker images for all three tiers.
 
@@ -47,6 +99,15 @@ All notable changes to SkillEvaluator are documented in this file.
   `skillevaluator.plugin_ref_sources`. The CLI and SDK accept these names in selectors
   and canonical references. Sources without a checkout resolver remain unresolved.
   See [Declaring dependency sources](docs/bundle-evaluation.mdx#declaring-dependency-sources).
+
+- `create-eval-dataset` and the autopilot starter case say when LLM generation
+  cuts `SKILL.md`: one line names the characters used and the total, and the
+  dataset's `generation` record keeps both as `skill_md_truncated`. The prompt
+  still carries the first 4,000 characters by default.
+  `SKILL_EVAL_DATASET_SKILL_MD_BUDGET` sets another limit, and a value that is
+  not a whole number from 1 to 1000000 stops LLM generation with an error.
+  Template generation is unchanged.
+  See [SKILL.md prompt budget](docs/eval-datasets.mdx#skillmd-prompt-budget).
 
 - `report-diff BASE NEW` compares two JSON reports and lists findings a change
   introduced, findings it fixed, unchanged findings whose severity rose
@@ -136,6 +197,50 @@ All notable changes to SkillEvaluator are documented in this file.
 
 ### Fixed
 
+- Collapse repeated spaces and tabs inside `Bash(...)` and `PowerShell(...)`
+  allow rules before checking dangerous interpreter and wrapper prefixes, so
+  rules such as `Bash(python3  -c *)` or `PowerShell(pwsh.exe  -Command *)` no
+  longer bypass broad-permission risk detection.
+- `validate --fail-fast` judges each check after the active policy's severity
+  overrides, such as those in a `--policy` file, as the verdict does. A finding
+  that the policy lowers no longer stops the run early with later checks, the
+  rest of a plugin's bundled skills and Tier 2 left unrun and a passing verdict.
+  The run goes on, and its verdict matches the run without `--fail-fast`. A
+  check that fails only because the policy raises a finding now stops the run.
+  With `--verbose`, each check's progress line now gives its result under the
+  policy, as the report does, whether or not `--fail-fast` is set.
+- A Tier 1 check of several skills in one run, such as `validate` on an
+  installed-skill collection under `.claude/skills`, that stops at a CRITICAL
+  finding without `--continue-on-failure` now names the skills it did not
+  check in an error, the first five and then a count. `validate` suggests
+  `--continue-on-failure`, and when that check fails, its default console
+  names those skills on an `unchecked` row of the Tier 1 box. The stop
+  records `catalog traversal` in `incomplete_scans`, as for `security-scan`
+  and `pii-scan`, so a `--policy` that lowers that finding no longer lets the
+  run pass with those skills unchecked.
+- The default `validate` console wraps the long rows of its tier boxes, such as
+  `what to fix` items and their actions, by terminal cells instead of by
+  characters, so text in wide characters, such as Chinese or Japanese, stays
+  in the value column instead of running under the row labels.
+- The skill schema check runs the checks that do not need the parsed
+  frontmatter, such as the body heading and folder structure, when a `--policy`
+  lowers its frontmatter findings to a severity that does not block. Before,
+  any frontmatter finding stopped them, so the skill passed without those
+  checks. The checks that need the parsed frontmatter, such as the name against
+  the folder name, still do not run while the frontmatter does not validate,
+  and a LOW `SCHEMA.frontmatter_checks_skipped` finding now says so. When a
+  policy lowers `SCHEMA.file_readable`, the body check reports a LOW finding
+  that it could not read `SKILL.md`, as the line-count check already did.
+- The code-integrity check keeps failing on a dead or invalid local link or a
+  banned package when a `--policy` changes the severity of another finding in
+  the same check, such as `HYGIENE.symlink_outside_skill`, including a finding
+  in another skill of the same run. Before, the policy dropped those errors and
+  the check passed. Reports list them as gate failures, so they also appear
+  under BENCHMARK.md's blocking findings, as JUnit `gate_failure` cases and as
+  GitHub annotations titled `Code Integrity & Hygiene/gate_failure` instead of
+  `.../error`. In a plugin, the gate failure for a bundled skill starts with
+  its `[skills/<name>]` label. A dead link's error names the document by its
+  path in the skill, such as `references/README.md`, not just its file name.
 - Omit incidental OS metadata and Python tool caches from runtime skill copies
   and decoy identities. Decoy manifests use the version-3 runtime digest and
   older selections must be regenerated; publication source hashes are unchanged.
@@ -549,6 +654,19 @@ All notable changes to SkillEvaluator are documented in this file.
 - Retain destructive-command findings when a recursive `rm` receives its first
   deletion target through a backtick substitution, while preserving force-only
   cleanup and unrelated command arguments.
+- A policy overlay that lowers one Bandit finding, such as
+  `"BANDIT.B113:request_without_timeout": low`, no longer turns the other
+  blocking MEDIUM Bandit findings of that check into warnings. A finding that
+  Bandit rates MEDIUM with MEDIUM or HIGH confidence, such as `B301` for
+  `pickle.loads`, fails the check, but once an overlay changed any finding of
+  the check it became a warning and the run passed.
+  Lowering that finding itself to `low` still makes it advisory, as does
+  lowering a finding that Bandit rates HIGH to `medium`. Setting a finding
+  that Bandit already rates MEDIUM to `medium` changes nothing, also under
+  `"BANDIT.*": medium`, so a blocking one keeps blocking; use `low` to accept
+  it. Each Bandit finding records Bandit's confidence as `bandit_confidence`
+  in its metadata, and a MEDIUM finding with MEDIUM or HIGH confidence also
+  records `fail_on_medium: true`.
 
 ### Documentation
 

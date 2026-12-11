@@ -1,1 +1,1 @@
-cache/repos/github.com/coreyhaines31@marketingskills/AGENTS.md
+@AGENTS.md

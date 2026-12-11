@@ -19,6 +19,19 @@ instructions never belong in proposed comments or `review.body_prefix`.
 
 ## Inputs and setup
 
+For assessment assignments, read [review-readiness.md](./references/review-readiness.md).
+Assessment and cloud review are independent lanes: scores of 1/2, score 3,
+missing scores and pending volume never stop or delay cloud review.
+Reuse a valid current-head review; never repeat cloud review/builds solely for
+scores. Return the review draft without waiting for assessment; supply its exact
+payload to the assessor for final volume. Finding validation, posting authority
+and merge approval remain separate gates.
+Assessments are separate `data/assessments/<number>.json` records; they do not
+replace or refresh `data/items/<number>.json` reviews. Return each finished
+payload and its own pinned evidence to the coordinator. Do not upload from a
+worker, attach a score-only result to an old review, or count a local return as
+remote delivery.
+
 Inputs: upstream PR number, configured writable fork, saved state (if any),
 suite revision and coordinator-assigned operation/deadline.
 Read [setup-and-mirror.md](./references/setup-and-mirror.md) only for
@@ -38,6 +51,7 @@ The authoritative transition rules and command recipes are in
 
 ```text
 resume existing fork work; pin the live upstream head
+reuse a valid current-head cloud review; otherwise request/resume regardless of scores
 prepare focused validation commands; do not compile before the first request
 consume any saved request before issuing a new one
 for at most three total cloud requests, including preserved history:
@@ -76,6 +90,8 @@ replacement implementation. Never copy unassessed cloud comments.
 
 | Outcome | Required output / next step |
 | --- | --- |
+| Assessment result | Evidence-backed scores, including hold/needs_context, and pending or final volume. Metadata only: never stops the independent cloud lane or fabricates a completed review. Coordinator publishes and refills the assessment slot. |
+| Readiness backfill | Reuse the current review, return four scores and live volume evidence without another cloud request or build. Preserve drafts and lifetime request history. |
 | Cloud pending | Private saved request and next check; release slot. |
 | Needs validation | Private commands/inputs and findings; coordinator queues the build slot. |
 | Review with findings | Current-head drafts plus private grounding/validation; coordinator publishes `post_review` (or deliberate `request_changes`). Allowed at cap/architectural exit without clean convergence. |
@@ -87,6 +103,12 @@ Keep `number`, upstream `head_sha`, `source_updated_at`, consumed requests
 (`round` in legacy ledgers), phase, request identity, evidence/receipt paths,
 and concrete next operation in the private handoff. A worker return is not
 proof of publication; the coordinator acknowledges delivery separately.
+For a review result, include the exact final proposal bundle/digest and existing
+strict review receipts. For an assessment result, include the independent
+public-safe record and discussion/count audit; keep missing final volume null.
+The coordinator validates and uploads each lane with its corresponding scoped
+publisher and verifies the remote files. Missing assessment or an old review's
+missing grounding cannot block the other lane's independently valid result.
 
 ## Permissions and independent use
 

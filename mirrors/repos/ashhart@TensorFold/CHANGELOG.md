@@ -4,6 +4,94 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- Qwen4 on CUDA: host-only groundwork for an opt-in concurrency-aware MTP drafting policy (policy snapshots, precedence and caps, with tests); nothing in serving uses it yet and default behaviour is unchanged.
+
+- Hexagon: opt-in standalone Gemma 4 E4B layer 0 value-normalization and KV-cache diagnostic for the CDSP runner; served paths unchanged (#7523). Thanks to @tgerighty.
+
+- Intel XPU Flash Next: opt-in `XPU_PLE_ASYNC=1` overlaps host PLE staging with GPU work through two double-buffered slabs (off by default) (#7482). Thanks to @tolewis.
+
+- Hexagon Gemma 4 E4B: layer 0 query and key RoPE are checked byte for byte against an ordered binary32 reference (#7474). Thanks to @tgerighty.
+
+- Intel XPU Flash Next: opt-in `XPU_TP_SP_HC=1` splits the HC sublayers across two cards by sequence for prompt chunks of 64 rows or more (off by default) (#7485). Thanks to @tolewis.
+
+- Windows pull treats a locally dropped keep-alive connection as a disconnect, and the tool-call parser test checks linear work by counting searched bytes instead of timing.
+
+- Intel XPU Flash Next: opt-in `XPU_GDN_CHUNK=1` runs GDN prefill as chunked WY with DPAS3 kernels for prompts of 64 rows or more (off by default; changes some tokens when on) (#7483). Thanks to @tolewis.
+
+- Intel XPU Flash Next: faster kernels for the opt-in fast-prefill path's HC upmix, router and MoE combine (`TF_XPU_FAST_PREFILL`, off by default) (#7484). Thanks to @tolewis.
+
+- Intel XPU Flash Next: the MoE head kernel waits for every work-item to finish reading an expert group count before any increments it (#7480). Thanks to @tolewis.
+
+- Tables whose length had to match their rows (environment settings, kernel-contract records) now take it from their rows, so two pull requests that each add a row no longer break the build together.
+
+- Release builds: fatbin checks validate each CUDA kernel against its plain or architecture-specific `sm_<n>a` profile, and the mixed Thor/release audit reports success correctly (#7494). Thanks to @mcclanahanaman.
+
+- DeepSeek-V4.1 on CUDA: the server advertises the prompt cache when the native session store is open (#7493). Thanks to @mcclanahanaman.
+
+- EXL3 on Metal: add default-off `TF_EXL3_ROW_SPLIT_K=2..32` for compensated split-K decode. Counts 0 and 1 keep the default path (#7461). Thanks to @EugeneClaw.
+
+- Tests: Windows host tests build and pass again (portable environment setters in the GLM and Q4 PDL tests, an XPU preflight test that no longer pulls in POSIX startup, a race-free image cancellation test) (#7491)
+
+- Inkling 2 on CUDA: DFlash2 prices shared drafting rounds from timed verify forwards and served acceptance rates, and a drafter no longer keeps shared heads the target refused (#7462)
+
+- macOS: digest-cache records for files on local APFS volumes are kept per volume, so a remount that changes the device number keeps verified files warm (#7476)
+
+- HIP: tree-speculative DFlash2 verification for Flash Next, with strict `TF_NO_TREES` and `TF_DRAFT_NODES` validation at startup (#7434)
+
+- HIP: unify the TFQ6 MoE gate+up decode loop and trim VGPR pressure (gfx1151 `gu_a16` 164→121, `down_a8` 174→115 VGPRs, 0 spills/scratch, bit-identical) (#7456)
+
+- HIP: TFQ6 MoE prefill fuses pre-quantized A8 activations with 2x8 WMMA wave tiling, with a monotonic scratch floor (#7454)
+
+- Profile: the startup line reports the four MTP draft switches (#7384)
+- Gemma 4: unify `gemma4/cuda_config.zig` into parameterized `gemma4/config.zig` (`WidthPolicy` / `WithWidths`) with identical validation and width rules (#6895).
+- Nemotron Metal: reserve prompt-cache and margin headroom when sizing `--parallel auto` streams (`cache_fit.automaticStreamRoom`), preventing 64-stream automatic admission from zeroing the default prompt cache on 48–64 GB Macs and breaking exact-repeat cache hits (#7470)
+
+- HIP: add bit-exact vectorized BF16 Flash Next `hc_norm` (256-thread, 2k/4k) and 2D-grid `hc_mix` fast paths with guarded scalar fallback (#7460)
+
+- CUDA EXL3: add mul1 4-bit prompt GEMMs, fused `rot_in` and fixed-K grouped tiles for EXL3 experts (RTX 5090 `+3.26%`, token-equal; 0 spills on sm_80..121) (#7366)
+
+- Qwen4: add the opt-in HC-Cascade v4.0 standalone adapter on host and Metal (`TF_HC_CASCADE_*`, Apple M5 Ultra 6/6 parity, picks unchanged) (#7451)
+
+- Hexagon: load the pinned Gemma 4 E4B IT Q4_0 GGUF from a file or a checkpoint directory through the shared Gemma loader (#7415)
+
+- Flash Next CUDA: keep DFlash2 draft rings alive under `TF_KV_SHARE` with LIFO pool drain/release (#7455)
+
+- Tests: remove 8 racing `Stager` threads in `rows_stage_test.zig` (`12/200` -> `0/300` contended stress failures, fixing `test-host-b` null deref & overflow flakes) (#7452)
+
+- Metal: deduplicate the identical Inkling 2 / Inkling 2 EXL3 DSpark tensor-unit Metal shader and add a source-equality host test (#7356)
+
+- Tests: avoid comparing two live-clock `strftime_now('%S')` renders in `prompt_memo_test.zig` to prevent second-boundary flakes (#7449)
+
+- HIP: share coalesced 32-key ring KV loads across GQA queries in `tf_draft_attn_partial` (`213 -> 111–123` VGPRs, `0` spills/scratch on `gfx1030..gfx1201`, non-finite mask safe) (#7446)
+
+- Sessions: batch disk ID chunk reads on one `io_uring` with fixed staging buffers and automatic sequential fallback (`TF_SESSIONS_DISK_URING`, 3.0x cold NVMe) (#7283)
+
+- ERNIE 5.5 CUDA: draw greedy verify windows on device and split the LM head across both TP=2 ranks (`TF_ERNIE55_HEAD_HALVES`, +5.22%–6.5% TP=2 decode, bit-exact) (#7430)
+
+- HIP: add 0-bit exact wave32 INT8 WMMA kernels for TFQ6 A8 MoE prefill (`rows >= 16`) on `gfx11`/`gfx12` (`0` spills/scratch, `+38–45%` prefill tok/s, respects `--policy matrix=off`) (#7439)
+
+- Fabric stage: serve Qwen CUDA lanes across a stage ring one round at a time with opt-in `TF_STAGE_*` routing and mutual rank auth (RFC #2005 v3 step 1) (#7423)
+
+- Core diffusion: add shared deterministic noise, FP32 `FlowMatchEulerDiscreteScheduler`, `UniPCMultistepScheduler`, and CFG primitives under `core/diffusion` (#7436)
+
+- HIP: add `R=8 CB=2` stream affine kernels, extend dense `dot2_dec4` to `m=5..16, n<=128`, and add TFQ6 MoE `BM=8` for `rows>=5` (0 spills/scratch on `gfx1030..gfx1201`, 0-bit exact) (#7433)
+
+- ERNIE 5.5 CUDA: launch decode `qmmf` linears with programmatic dependent launch (`TF_ERNIE55_PDL`, default on `sm_90+`, +4.19% TP=2 decode, bit-exact) (#7396)
+
+- XPU: tile LFM3 and Qwen3-ASR attention partials under a 32 MiB budget, size LFM3's startup timing stream to 16 KV slots, free the 64 MiB loader staging buffer after load, and share one scratch arena across Qwen3-ASR's tower and language model (LFM3 at 32768: 1985 -> 1399 MiB on Iris Xe; 5-minute ASR clips now fit a 1 GiB allocation limit) with identical bits (#7429). Thanks to @jschmied.
+
+- ERNIE 5.5 Flash Preview on CUDA: build HCA key lists (`tf_ernie55_hca_lists`) and MoE owner/weight picks (`tf_ernie55_moe_own`) directly on the GPU stream, removing two host waits per model call for +5–6% TP=2 decode speed with identical bits (#7428). Thanks to @Bizuayeu.
+
+- Tests: fix concurrent `Rows.step`/`drain` race in `rows_prefetch_test` that caused intermittent `rows_image.zig` integer-overflow panics under CI contention (#7426).
+
+- GLM on CUDA: a finished stream's kept prompt state stays in its slot until the slot is reused, so long multi-turn sessions keep their cache (`TF_GLM_KEPT_SLOT=0` restores copy-on-finish).
+
+- Qwen3.8-27B on Metal: the split Metal 4 verify queue from 1.3.8 is opt-in again (`TF_Q27_METAL4=1`, default `0`); its two-queue waits slowed drafted decode on M5 Ultra under overlap (#7420, refs #6537). Thanks to @joshuaswarren.
+
+- Docs: add Ubuntu + AMD ROCm/HIP getting started guide, build instructions, and troubleshooting table across README, RUNBOOK, and run-guide (#7421). Thanks to @jayleaton.
+
+- Docs: ERNIE 5.5 Flash Preview gets Pick a model rows (the FP8/MXFP4 release and TFQ v6 4-bit A8 routed experts) and a two-GB10 native CUDA recipe (#7417, refs #4926). Thanks to @Bizuayeu.
+
 - Flash Next XPU: add opt-in pipelined DFlash2 commit and propose submission (`XPU_DF2_ASYNC=1`, default off) behind one host synchronization using device-reset ping-pong events, composing with shortlist widening and TP top-16 merge (#7352). Thanks to @tolewis.
 
 - GLM-5.3-Flash on CUDA, TP=2: opt-in `TF_GLM_PREFILL_TRACE=PATH` writes a per-rank cold-prefill stage ledger (attention, experts, MTP, exchanges, host gaps); tokens are unchanged, and unset keeps the untraced launches.
@@ -285,6 +373,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - Inkling 2 on Metal: load and serve 4-bit MLX affine quantized (mlx-q4g64) checkpoints with exact dequant/pair-sum Metal kernels verified 0-ULP across 8 planted controls (@gilby, #5208).
 
 - Windows CI: guard POSIX mode/mmap/setenv helpers and path separators in host tests so `zig-windows` compiles and runs cleanly (#7185).
+
+- Diffusion host primitives: promote MOSS-Image's PyTorch CPU latents into `core/diffusion` and add the shared FP32 FlowMatchEuler and UniPC flow-sigma schedulers, standard and dual-expert CFG, and CFG rescale with Diffusers-parity fixtures (#6719).
 
 ## 1.4.1
 

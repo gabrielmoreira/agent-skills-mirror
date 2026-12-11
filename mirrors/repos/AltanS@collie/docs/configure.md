@@ -1662,6 +1662,12 @@ menu and tap **Terminal view**. The choice is one setting for the whole device, 
 browser, and a device that already chose the terminal keeps it. **Chat view** in the same menu
 switches back.
 
+A progress line Claude Code prints to you in the middle of a turn, `● … · summary` in the
+terminal, shows in Chat as a quiet line in grey behind a small dot, not behind the Thinking fold.
+The recap Claude Code prints when you come back to an idle session, `※ recap: …` in the terminal,
+shows in Chat too, in grey under the label **Recap**. To stop the recaps, turn them off in Claude
+Code's `/config`.
+
 When you queue a message while Claude Code works, Chat shows it on a **Waiting to send** card, and
 the card's **Send now** button sends the whole queue to the running turn at once. Only Claude Code
 offers it, because the button presses Ctrl+Enter, the key that agent defines for this. The button is

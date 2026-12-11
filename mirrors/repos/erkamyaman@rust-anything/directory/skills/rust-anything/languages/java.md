@@ -13,11 +13,19 @@ outside it, set `CLASSPATH` to the jars and class folders the project builds aga
 
 ## Constructs
 
-- **Errors**: `Err("NumberFormatException: message")` throws that class. A simple name is looked up
-  in `java.lang`, `java.util`, `java.io`, `java.time` and `java.util.concurrent`; any other class
-  takes its full name (`com.acme.ParseException`). `diff` compares the exception class, not the
-  message (both after `record --messages`). A Rust panic becomes a `RuntimeException` that never
-  matches.
+- **Errors**: `Err("NumberFormatException: message")` throws that class with exactly that
+  message: any `Throwable`, checked ones included (thrown without a `throws` clause). A simple
+  name is looked up in `java.lang`, `java.util`, `java.io`, `java.time`, `java.time.format`,
+  `java.util.regex`, `java.text`, `java.nio.file` and `java.util.concurrent`; any other class takes
+  its full name (`com.acme.ValidationException`). The class is built by its `(String)` or
+  `(String, Throwable)` constructor when that keeps the message, else without running its
+  constructors (fields they set keep their defaults), so a constructor that takes other arguments
+  or rewrites the message works; a JVM without `sun.reflect.ReflectionFactory` (Android) tries the
+  constructors only. A bare `Err("IllegalStateException")` throws that class with a `null` message,
+  as `new IllegalStateException()` does. Any other text is a `RuntimeException`.
+  `PatternSyntaxException` builds its message from fields the port cannot set, so it matches on
+  class only. `diff` compares the exception class, not the message (both after
+  `record --messages`). A Rust panic becomes a `RuntimeException` that never matches.
 - **null**: a boxed `Integer` is not optional; `Optional<T>` and `OptionalInt` are `Option`. A
   `null` `String` argument throws `NullPointerException` in the wrapper before Rust runs.
 - **Numbers**: `int`, `long`, `short` and `byte` are all `i64` in the port, but Java wraps at the

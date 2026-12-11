@@ -225,6 +225,21 @@ for each pair of entry kinds; never try one entry on the other's text.**
   not use. When containment can't be shown, refuse it.
 - Seen 1× (2026-11-11).
 
+**A parser of text anyone can submit is timed on hostile shapes before
+it ships: long runs, deep nesting and openers never closed.**
+- 690a9a0fe3 (12-10) drew shared rules and instructions with a new
+  site/md.js on every view of usemagpie.ai's /i/ and /r/ pages, and in
+  the app through pluginmd.js. Its tests were ordinary markdown. "# a"
+  then 30K spaces ran past 2 minutes in the heading's regex, 100K ">"
+  overflowed the stack, and 50K "![" took 3.8s, so one share could hold
+  the Worker's CPU on each view and freeze the app's window. a0ee1b3f45
+  bounded it 45 minutes later.
+- Before it lands, time each pattern and each recursion on its largest
+  input built to backtrack: a run of the character after a lazy group,
+  an opener repeated with no closer, nesting as deep as the size limit
+  allows. Keep a test that fails over a time bar.
+- Seen 1× (2026-12-10).
+
 **A security gap a doc names is an open bug, not a description.**
 - docs/subsystems/gateway-routing.md said "There is no `Host` check, so a
   page whose own name resolves to 127.0.0.1 (DNS rebinding) counts as
@@ -680,7 +695,14 @@ that system's code the day before the red first came.
   0 off. 0522bf84f dropped the flag.
 - A system flag that watches more than it needs is a cost: WatchRoot's
   one job (word of a root renamed) is an os.SameFile on the next Watch.
-- Seen 1× (2026-11-16).
+- 12-10: 3273233ae5's new TestWatchOpensOnlyWhatItFollows counted
+  descriptors with os.ReadDir("/dev/fd") and passed on mote (macOS 27).
+  CI runs macOS 26, where a kqueue's /dev/fd entry can't be lstat'd, so
+  it was red on the next two main runs. A 15-line probe on HQ (macOS
+  26.2) showed it at once; fc5470a032 counts names only. A test that
+  reads a system folder (/dev/fd, /proc, devfs) is tried on CI's OS
+  version before it lands, or names that version as not tried.
+- Seen 2× (2026-11-16, 2026-12-10).
 
 **A CI cache change is judged on the second run after it, by its
 post step, not on the first run's save.**
@@ -1072,7 +1094,15 @@ starts, not after the call that started it returns.**
 - For each field a goroutine reads, ask which goroutine writes it and
   whether the reader can run first. "Green 30 of 30 locally" is no
   answer; inject the delay.
-- Seen 1× (2026-11-17).
+- 12-11: b69d71ccb2's TestInstalledAppNamesItsCalls set the package's
+  appOfPid hook after processServer had started its server. The
+  request came from curl, another process, so nothing in Go ordered
+  the write before the handler's read. -race saw it only when the two
+  goroutines shared no lock in between: green on b69d71ccb2's own run,
+  red on the next one's (61933dfb62), 1 of 30 on mote. 83fbe2d7e5
+  hands the lookup to the helper, which sets it before Start. A server
+  or a process in another binary is a reader that has already started.
+- Seen 2× (2026-11-17, 2026-12-11).
 
 **A helper that gives a test a new HOME also stops what an earlier test
 started under the old one.**
@@ -1348,7 +1378,21 @@ promised for after the push is not a run.**
 - A budget whose number depends on a pool or cache holds with it empty,
   or warms it inside the test. Check it with the pool empty, not only
   in the order one `-run` happens to give.
-- Seen 1× (2026-12-09).
+- 12-10: 9430d7a180 added TestDrawersCopyTheListOnce, a TotalAlloc
+  budget of two lists, run on Windows and mote without -race. Under
+  -race Drawers took 138768 B against the plain run's 73232, past the
+  budget's 126400, 20 of 20 red on mote, and CI's Race step runs every
+  gateway test. 6ab44ac858 gates the budget on raceOn.
+- Done right on 12-11: TestRequestBodyChunksCopiedOnce went red again
+  in a loaded full gateway run (4.27 MB for a 2.1 MB body), because two
+  collections between fill and read emptied the pool. 9b5082f62f
+  counts the chunks the pool makes and subtracts them, so the budget
+  bounds the body's copies whatever the collector did. It also checks
+  pool reuse apart, with collections held. The red was reproduced by a
+  goroutine calling runtime.GC() in a loop, and three wrong copies were
+  put back by hand to show the new test goes red. Count what a budget
+  is about; don't raise it, and don't take the least of N.
+- Seen 2× (2026-12-09, 2026-12-10).
 
 **A deferred write keeps the destination it was armed for.**
 - redact's redact-sent save waits 5s on a timer and wrote wherever the
@@ -1855,7 +1899,14 @@ assets and the Latest mark are.**
 - Check `Formula/magpie.rb` on magpie-releases' main names the Latest
   version, and read a red release run's failed step even when the
   release itself is published.
-- Seen 1× (2026-12-06).
+- 12-10: #6156 (editor-hints, webkit, every language) was red from
+  cec267f902 (11-10) for a month, and was commented "still red" on
+  12-09. Taken, it took twenty minutes: macOS WebKit tabs past a
+  checkbox, and account-eye, panel-quota-refresh and six more files
+  already pressed Option+Tab there (1545d446ec). A new test that
+  presses Tab reuses the suite's own pattern for its engine, or it is
+  born red.
+- Seen 2× (2026-12-06, 2026-12-10).
 
 **A GUI suite with hundreds of known reds is not a baseline.** "The same
 files fail at base" passes any change while main carries that many.
@@ -1988,6 +2039,13 @@ standards since 10-18, widened to a worktree and its logs. See
   cfa7838ad6 and fe75e9dea1 (~1h) until decf35d977. The guards are the
   files in test.yml's "GUI guards that need no browser" step; they take
   under a second.
+  On 12-11, a fourth day: 618218c831 added panel-routing-hover.test.cjs
+  with a 5s default and no navigation timeout, ran it beside the Routing
+  files and `go test ./internal/gui`, and its record said "Whole GUI
+  suite not run". The cli job went red (run 48692416158) until
+  6b8f7e6c6b. The rule was in the code standards and still missed, so
+  the guard got a twin in the package that change did run:
+  internal/gui's TestGUITestPagesLoadWithAMinute.
 - **A test never swaps time.Local** (11-12, 12-07, 12-08). On 12-07
   5216611303 made TestHistoryDaysInTheZoneSet wait for a leftover
   narrowWhenRead, and said the history code still reads time.Local, so
@@ -2190,6 +2248,13 @@ each one.
     before its reply told it. Turns went past a 90% cap to 92-96% on
     ubuntu CI's race job (#9137). A caller that acts on "read again"
     asks whether the read failed.
+  - 12-10: 8eba3ccf41 moves one-computer sign-ins off in an export and
+    lists their tokens in plugin-auth.moved.json so nothing here spends
+    them. Both readers take a file that doesn't parse as an empty list.
+    host.js then lets the moved tokens through. readMoved has the next
+    move write the list over, so earlier moves are forgotten (#9744).
+    A guard list is read most strictly of all: on a parse failure, keep
+    the last good list, and fail the write.
 - **Nothing that can block runs under a lock its reader needs** (10-06,
   10-08, 10-11, 10-13). 7cba316b9's timer went red under -race
   (a2afc1828); a fake Codex appended from two goroutines (a75de4c21).

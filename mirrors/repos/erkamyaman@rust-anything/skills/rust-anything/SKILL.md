@@ -171,9 +171,11 @@ it right away with `rust-anything rules <repo> --add "<the rule, in one sentence
 unit and the next agent keep it.
 
 - Read each risk the plan lists for the unit, at its `file:line`, before writing code.
-- Errors: return `Err("TypeName: message")`; the bindings raise that type in the caller's
-  language (the language file says how names resolve and what `diff` compares). A unit recorded
-  with `record --messages` is held to the original's message as well as its type. Inside
+- Errors: return the original's error class and its exact message text, built the same way
+  (same words, quoting and numbers), as the language file says: `Err("TypeName: message")` in
+  most languages. Never reword an error. Go and Swift compare the text on every case, the other
+  languages under `record --messages` and in the shadow module; a case that fails only on the
+  text is labelled `error wording only`. Inside
   `port.rs`, a small error enum is clearer; turn it into that string only in the exported
   function. Never replace an error on its way out (a retry helper, a catch-all variant) unless
   the original does.
@@ -250,7 +252,8 @@ function's cases and says how many it left out. A group named `engine limit` is 
 original ran out of stack or memory; one named `marker not revived` points at the generated glue,
 not the port. To hand a failing diff to someone else, `diff --redact` shows only shapes and
 hashes, no arguments or outputs. A group can also name a likely cause (float rounding, int vs
-float, null vs undefined, whitespace, letter case, unicode, error class), and a mismatch whose case
+float, null vs undefined, -0 vs 0, key order, whitespace, letter case, unicode, error class,
+error wording only, sentinel error), and a mismatch whose case
 came from a test, an inputs file or a fuzz find says so on its `from` line: read that test or input
 before guessing. `diff --all` lists every mismatch, not only the first 20.
 
@@ -380,8 +383,8 @@ Then report to the user, and **wait for their go-ahead before the next unit**:
 
 - what changed (files, functions, bridge, batches),
 - gate output, diff counts and bench numbers,
-- behavior differences or risks left (e.g. error messages differ, a napi `String` refuses lone
-  surrogates), and what is left in the plan.
+- behavior differences or risks left (e.g. a napi `String` refuses lone surrogates), and what
+  is left in the plan.
 
 ## When a port needs a change in rust-anything
 

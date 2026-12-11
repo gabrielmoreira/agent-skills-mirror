@@ -20,7 +20,7 @@ You should see Claude name the skill it is using and start asking you questions.
 
 [![GitHub stars](https://img.shields.io/github/stars/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/stargazers) [![GitHub forks](https://img.shields.io/github/forks/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/forks) [![GitHub watchers](https://img.shields.io/github/watchers/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/watchers) [![Contributors](https://img.shields.io/github/contributors/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/graphs/contributors) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
-[![Version](https://img.shields.io/badge/version-v0.86-blue?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/releases/latest) ![Skills](https://img.shields.io/badge/skills-95-informational?style=flat-square) [![Last commit](https://img.shields.io/github/last-commit/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/commits/main) [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-5C4EE5?style=flat-square)](https://code.claude.com/docs/en/plugin-marketplaces)
+[![Version](https://img.shields.io/badge/version-v0.87-blue?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/releases/latest) ![Skills](https://img.shields.io/badge/skills-97-informational?style=flat-square) [![Last commit](https://img.shields.io/github/last-commit/deanpeters/Product-Manager-Skills?style=flat-square)](https://github.com/deanpeters/Product-Manager-Skills/commits/main) [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-5C4EE5?style=flat-square)](https://code.claude.com/docs/en/plugin-marketplaces)
 
 ```text
 ╔════════════════════════════════════════════════════════════════════╗
@@ -32,14 +32,14 @@ You should see Claude name the skill it is using and start asking you questions.
 ║   ██║     ██║ ╚═╝ ██║    ███████║██║  ██╗██║███████╗███████╗███████║
 ║   ╚═╝     ╚═╝     ╚═╝    ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
 ║                                                                    ║
-║   95 battle-tested skills + 6 command workflows                    ║
+║   97 battle-tested skills + 6 command workflows                    ║
 ║   Claude Code • Cursor • Codex  • n8n • OpenClaw • and more ...    ║
 ║                                                                    ║
-║   v0.86 • November 13, 2026 • CC BY-NC-SA 4.0                      ║
+║   v0.87 • December 10, 2026 • CC BY-NC-SA 4.0                      ║
 ╚════════════════════════════════════════════════════════════════════╝
 ```
 
-**95 battle-tested PM frameworks, ready for Claude, Codex, ChatGPT, and any agent that can read structured knowledge.**
+**97 battle-tested PM frameworks, ready for Claude, Codex, ChatGPT, and any agent that can read structured knowledge.**
 
 ---
 
@@ -106,6 +106,8 @@ Product work unfolds in an order: set the outcome before you investigate, invest
 | **Deliver** | How do we price it, take it to market, and retire it well? | [finance-based-pricing-advisor](skills/finance-based-pricing-advisor/SKILL.md), [lifecycle-play-advisor](skills/lifecycle-play-advisor/SKILL.md) | `/plugin install pm-deliver@pm-skills` |
 | **Drive** | How do I work with stakeholders and grow my career? | [stakeholder-mapping](skills/stakeholder-mapping/SKILL.md), [director-readiness-advisor](skills/director-readiness-advisor/SKILL.md) | `/plugin install pm-drive@pm-skills` |
 
+**Running a story mapping session?** Install the activity plugin instead: `/plugin install storymap@pm-skills`, then start with `/storymap:user-story-mapping-workshop`. It walks the whole activity (frame, empathize, open up, position, map and split, envision, surface assumptions, stories, roadmap) and offers each skill as a stop along the way.
+
 **Not sure which bundle?** Ask the [pm-skills-navigator](skills/pm-skills-navigator/SKILL.md): describe what's on your desk, and in about five minutes it tells you where the work really is and which skill to open first.
 
 Every bundle includes a few shared helper skills (the facilitation rulebook and the navigator among them), so each works installed alone. The full list, grouped by bundle and by the smaller "motions" inside each, is in [catalog/skills-by-bundle.md](catalog/skills-by-bundle.md).
@@ -123,11 +125,11 @@ Each pack is a ZIP of upload-ready skill ZIPs. Unzip it, then upload the skills 
 | Starter | [`pm-skills-starter-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-skills-starter-pack.zip) | Six core skills across the craft. The best first download |
 | Determine | [`pm-determine-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-determine-pack.zip) | Strategy, finance, market intelligence, customer context (24 skills) |
 | Discover | [`pm-discover-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-discover-pack.zip) | Interviews, surveys, usage data, synthesis, assumptions, problem framing, opportunity trees, journey maps (12 skills) |
-| Define | [`pm-define-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-define-pack.zip) | Hypotheses, probes, experiments, positioning (9 skills) |
-| Develop | [`pm-develop-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-develop-pack.zip) | PRDs, stories, prioritization, roadmaps, sprint and release rituals, AI agents (16 skills) |
+| Define | [`pm-define-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-define-pack.zip) | Hypotheses, probes, experiments, positioning (10 skills) |
+| Develop | [`pm-develop-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-develop-pack.zip) | PRDs, stories, prioritization, roadmaps, sprint and release rituals, AI agents (17 skills) |
 | Deliver | [`pm-deliver-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-deliver-pack.zip) | Launch plans, messaging, sales enablement, pricing, channels, post-launch metrics, activation and retention, and the end-of-life suite (18 skills) |
 | Drive | [`pm-drive-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/pm-drive-pack.zip) | Stakeholders, decision rights, influence, and career transitions (11 skills) |
-| All skills | [`99-all-skills-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/99-all-skills-pack.zip) | All 95 skills |
+| All skills | [`99-all-skills-pack.zip`](https://github.com/deanpeters/Product-Manager-Skills/releases/latest/download/99-all-skills-pack.zip) | All 97 skills |
 
 The older themed packs (`02-discovery` through `07-lifecycle-eol`) were retired in v0.86. Every skill in them lives in a lifecycle pack above.
 
@@ -227,7 +229,7 @@ Navigate by what you're actually trying to accomplish:
 
 ---
 
-## 95 Skills, 3 Types
+## 97 Skills, 3 Types
 
 Skills are organized in three tiers that build on each other:
 
@@ -245,7 +247,7 @@ Skills are organized in three tiers that build on each other:
 └────────────────────────────────────────────────────────┘
                        ↓ uses
 ┌────────────────────────────────────────────────────────┐
-│  COMPONENT SKILLS (36)                                 │
+│  COMPONENT SKILLS (38)                                 │
 │  Templates for specific PM deliverables (30-90 min)    │
 │  Example: write a user story with acceptance criteria  │
 └────────────────────────────────────────────────────────┘
@@ -253,7 +255,7 @@ Skills are organized in three tiers that build on each other:
 
 **Interactive skills use an Adaptive Decision Ladder.** Instead of dumping a framework at you, an interactive skill asks 3-5 targeted questions about your specific context, then offers numbered recommendations — each with a clear "use this when" rationale. You pick a path. The skill executes it and explains the *why* as it goes. If you want to just learn the framework without doing the work, you can ask that too — the skill coaches you either way. This is ABC — Always Be Coaching — in practice.
 
-**Full catalog:** [by type](catalog/skills-by-type.md) or [by lifecycle bundle](catalog/skills-by-bundle.md), all 95 skills with descriptions, or browse `skills/` directly.
+**Full catalog:** [by type](catalog/skills-by-type.md) or [by lifecycle bundle](catalog/skills-by-bundle.md), all 97 skills with descriptions, or browse `skills/` directly.
 
 ---
 
@@ -307,6 +309,13 @@ See [docs/Platform Guides for PMs.md](docs/Platform%20Guides%20for%20PMs.md) for
 ---
 
 ## What's New
+
+**v0.87 — December 10, 2026 · Story Mapping, Start to Finish**
+- **A new kind of plugin: `storymap`.** One activity, walked as a chain of 16 skills. Install with `/plugin install storymap@pm-skills`, start with `/storymap:user-story-mapping-workshop`; every skill still runs on its own
+- **Boulders, rocks, stones:** activities break into 1-4 steps (epics), steps into 1-4 tasks (user stories), using Richard Lawrence's splitting patterns as the hammer. Now / Next / Later lanes hold the user stories
+- **Two new skills:** [`competitive-matrix`](skills/competitive-matrix/SKILL.md) (benefit vs. true differentiation, against every real alternative, including the spreadsheet someone built in 2015) and [`now-next-later-roadmap`](skills/now-next-later-roadmap/SKILL.md) (business outcome → product outcomes → epics; leave 40-50% of capacity for walk-ins)
+- **Visuals you can open and print:** the story map, the opportunity solution tree, and the roadmap now come out as self-contained HTML pages, each with a worked example
+- Library at **97 skills** · full story in the [release note](docs/announcements/2026-12-10-v0-87-story-mapping-start-to-finish.md)
 
 **v0.86 — November 13, 2026 · The Everyday Work of Product, Now on the Map**
 - **12 new skills fill the map:** Discover gains *Dig* ([`survey-design-advisor`](skills/survey-design-advisor/SKILL.md), [`usage-data-investigation`](skills/usage-data-investigation/SKILL.md), [`discovery-habits-advisor`](skills/discovery-habits-advisor/SKILL.md)) and *Decode* ([`research-synthesis`](skills/research-synthesis/SKILL.md), [`assumption-mapping`](skills/assumption-mapping/SKILL.md)); Develop gains *Drumbeat* ([`backlog-refinement-advisor`](skills/backlog-refinement-advisor/SKILL.md), [`sprint-planning`](skills/sprint-planning/SKILL.md), [`release-readiness`](skills/release-readiness/SKILL.md)); Drive gains *Delineate* ([`decision-rights-matrix`](skills/decision-rights-matrix/SKILL.md), [`pm-role-charter`](skills/pm-role-charter/SKILL.md)); Deliver gains *Deepen* ([`activation-design`](skills/activation-design/SKILL.md), [`retention-diagnostic-advisor`](skills/retention-diagnostic-advisor/SKILL.md))

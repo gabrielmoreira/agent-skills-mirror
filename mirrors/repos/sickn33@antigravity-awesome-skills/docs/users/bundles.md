@@ -10,13 +10,7 @@
 
 ## Quick Start
 
-1. **Install the repository or bundle plugin:**
-
-   ```bash
-   npx aas_core@22.0.0
-   # or clone manually
-   git clone https://github.com/sickn33/agentic-awesome-skills.git .agent/skills
-   ```
+1. **Install selected skills or a bundle plugin** using the [GitHub installation guide](getting-started.md#install-and-update-without-npm).
 
 2. **Choose your bundle** from the list below based on your role or interests.
 
@@ -798,4 +792,4 @@ Found a skill that should be in a bundle? Or want to create a new bundle? [Open 
 
 ---
 
-_Last updated: June 2026 | Total Skills: 3,412+ | Total Bundles: 32_
+_Last updated: June 2026 | Total Skills: 3,434+ | Total Bundles: 32_

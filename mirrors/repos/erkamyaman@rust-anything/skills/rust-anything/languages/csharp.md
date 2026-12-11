@@ -9,10 +9,15 @@ delegates, `Task`, `decimal`, `ulong`, `char`, `object` and `dynamic` stay in C#
 
 ## Constructs
 
-- **Errors**: return the exception's full type name: `Err("System.ArgumentNullException: chars")`,
-  with `+` for a nested type. A name that resolves to no exception type throws
-  `InvalidOperationException`. `diff` compares the type, not the message (both after
-  `record --messages`).
+- **Errors**: return the exception's full type name and its `Message`:
+  `Err("System.InvalidOperationException: closed")`, with `+` for a nested type. The type is built
+  by its `(string)` constructor when that keeps the message, else without running its
+  constructors and with the message set, so a constructor that takes other arguments or rewrites
+  the message works, and so does `ObjectDisposedException`, whose one-string constructor takes a
+  name. For an `ArgumentException` type, the ` (Parameter 'name')` .NET appends sets `ParamName`:
+  `Err("System.ArgumentOutOfRangeException: must be positive (Parameter 'i')")`. A name that
+  resolves to no exception type throws `InvalidOperationException`. `diff` compares the type, not
+  the message (both after `record --messages`).
 - **null**: `int?` is `Option<i64>`. A `null` record or plain-class argument makes the original
   throw `NullReferenceException`, and the port must return that error instead of computing with
   missing fields. Where the original throws for a `null` string, type the parameter

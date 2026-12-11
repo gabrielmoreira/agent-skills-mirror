@@ -11,8 +11,13 @@ functions kept in PHP) moves to a file that stays required.
 
 ## Constructs
 
-- **Errors**: `Err("TypeError: message")` throws that class, and so does a namespaced class name
-  (`Err("App\\Errors\\ParseError: message")`) when the class exists; any other text throws a
+- **Errors**: `Err("TypeError: message")` throws that class with exactly that message, and so does
+  a namespaced class name (`Err("App\\Errors\\ParseError: message")`) when the class exists:
+  declared in a ported file (the wrapper keeps the classes, interfaces, traits and enums of the
+  files it replaces), elsewhere in the project, or through Composer's autoloader. The class is
+  built by `new Class($message)` when that keeps the message, else without its constructor and
+  with the message set (properties the constructor sets keep their defaults), so a constructor that
+  takes other arguments or rewrites the message works. Any other text throws a
   `RuntimeException`. `diff` compares the class, not the message (both after
   `record --messages`). The original's own parameter
   types run in the generated wrapper too, so a `TypeError` for a wrong argument happens before Rust.

@@ -15,7 +15,7 @@ Swift. Needs `swiftc` (Xcode or a Swift 5.9+ toolchain).
 - **Errors**: Swift throws values, and `record` keeps `String(describing: error)` and the error's
   type name: `ScoreError.outOfRange(150)` is recorded as `outOfRange(150)` of type `ScoreError`.
   Return the same text: `Err(format!("ScoreError: outOfRange({n})"))`. `diff` compares the type
-  and the text. The wrapper throws `<Crate>Error` with `typeName` and `message`, so code that
+  and the text (`record --no-messages` compares the type only). The wrapper throws `<Crate>Error` with `typeName` and `message`, so code that
   catches `ScoreError` itself must catch that instead.
 - **Traps**: Swift stops the program on `Int` overflow, `!` on `nil`, an index out of range,
   `Int(x)` of a `Double` out of range and division by zero; `record` keeps such a case as a trap

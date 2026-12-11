@@ -12,7 +12,7 @@ Want the whole library without picking skills one by one? Install the all-in-one
 /reload-plugins
 ```
 
-You get all 95 skills and the slash commands in one step.
+You get all 97 skills and the slash commands in one step.
 
 **Choose one path.** Install the all-in-one plugin, *or* lifecycle bundles, *or* individual skills. Mixing them can load the same skill twice.
 
@@ -36,6 +36,16 @@ The library follows the product lifecycle. Install the bundle for the phase you'
 ```
 
 Each bundle includes a few shared helper skills (the facilitation rulebook among them), so it works on its own. If you want several bundles, the all-in-one plugin is simpler: installing multiple bundles repeats those shared helpers once per bundle.
+
+## Install an Activity Plugin
+
+Some work is one activity from start to finish. An activity plugin packages it as a chain of skills, led by a workshop that offers each one when the session needs it.
+
+| Plugin | Install | Start with |
+|---|---|---|
+| Story mapping | `/plugin install storymap@pm-skills` | `/storymap:user-story-mapping-workshop` |
+
+The plugin's name is the namespace: every skill in it is called as `/storymap:<skill>`.
 
 ## Install Individual Skills
 

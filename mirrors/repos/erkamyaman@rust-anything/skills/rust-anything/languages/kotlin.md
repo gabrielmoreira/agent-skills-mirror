@@ -10,7 +10,9 @@ top-level functions and `@JvmStatic` members; `record` and `diff` need `kotlinc`
   (`NativeLib.kt` gives `NativeLibKt`); only `@JvmStatic` members of an `object` or
   `companion object` live on the enclosing class.
 - **Errors**: `require` throws `IllegalArgumentException`, `check` `IllegalStateException`, `!!`
-  `NullPointerException`: return `Err("IllegalArgumentException: message")` and so on, as in Java.
+  `NullPointerException`: return `Err("IllegalArgumentException: message")` and so on. The
+  classes and rules are Java's: any `Throwable`, with exactly the message, a bare class name with
+  none (see the Java notes).
 - **Null**: `T?` is `Option<T>`, and `List<Int?>` is `Vec<Option<i64>>`.
 - **Numbers**: `Int`, `Long`, `Short` and `Byte` are `i64` in the port while Kotlin wraps at the
   declared width (`Int.MAX_VALUE + 1` is `Int.MIN_VALUE`): use `wrapping_*` on `i32` where the

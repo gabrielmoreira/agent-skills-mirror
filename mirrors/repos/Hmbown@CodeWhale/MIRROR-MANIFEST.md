@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Hmbown/CodeWhale` — 26 default patterns, 13 followed patterns, 64 file(s) materialized.
+Mirror of `Hmbown/CodeWhale` — 26 default patterns, 14 followed patterns, 65 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Hmbown/CodeWhale` — 26 default patterns, 13 followed patterns, 64 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 13 |
-| Files         | 64 |
+| Followed pats | 14 |
+| Files         | 65 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -56,6 +56,7 @@ Mirror of `Hmbown/CodeWhale` — 26 default patterns, 13 followed patterns, 64 f
 - `.github/SECURITY.md`
 - `docs/CACHE.md`
 - `docs/ISSUE_TRIAGE.md`
+- `docs/zh_hans/GLOSSARY.md`
 - `docs/BUILD_PERFORMANCE.md`
 - `docs/ROADMAP.md`
 - `docs/LOCALIZATION.md`
@@ -135,6 +136,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 62 | → | [`docs/PROVIDERS.md`](docs/PROVIDERS.md) |
 | 63 | → | [`docs/RELEASE_RUNBOOK.md`](docs/RELEASE_RUNBOOK.md) |
 | 64 | → | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
+| 65 | → | [`docs/zh_hans/GLOSSARY.md`](docs/zh_hans/GLOSSARY.md) |
 
 ---
 

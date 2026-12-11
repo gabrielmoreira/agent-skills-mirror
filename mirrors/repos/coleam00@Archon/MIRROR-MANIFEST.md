@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 45 file(s) materialized.
+Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 44 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 45 fi
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 11 |
-| Files         | 45 |
+| Files         | 44 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -101,19 +101,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | ✓ | [`packages/forge/README.md`](packages/forge/README.md) |
 | 31 | ✓ | [`packages/provider-contract/README.md`](packages/provider-contract/README.md) |
 | 32 | ✓ | [`packages/providers/src/codex/protocol/README.md`](packages/providers/src/codex/protocol/README.md) |
-| 33 | ✓ | [`packages/web/src/experiments/console/builder/README.md`](packages/web/src/experiments/console/builder/README.md) |
-| 34 | ✓ | [`packages/web/src/experiments/console/README.md`](packages/web/src/experiments/console/README.md) |
-| 35 | → | [`.archon/architecture.md`](.archon/architecture.md) |
-| 36 | → | [`.archon/direction.md`](.archon/direction.md) |
-| 37 | → | [`.archon/engineering.md`](.archon/engineering.md) |
-| 38 | → | [`.archon/workflow-language-constitution.md`](.archon/workflow-language-constitution.md) |
-| 39 | → | [`.archon/workflows/sdlc/CONSTITUTION.md`](.archon/workflows/sdlc/CONSTITUTION.md) |
-| 40 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 41 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 42 | → | [`packages/docs-web/src/content/docs/reference/cli.md`](packages/docs-web/src/content/docs/reference/cli.md) |
-| 43 | → | [`packages/docs-web/src/content/docs/reference/database.md`](packages/docs-web/src/content/docs/reference/database.md) |
-| 44 | → | [`packages/docs-web/src/content/docs/reference/workflow-language.md`](packages/docs-web/src/content/docs/reference/workflow-language.md) |
-| 45 | → | [`README.md`](README.md) |
+| 33 | ✓ | [`packages/web/src/experiments/console/README.md`](packages/web/src/experiments/console/README.md) |
+| 34 | → | [`.archon/architecture.md`](.archon/architecture.md) |
+| 35 | → | [`.archon/direction.md`](.archon/direction.md) |
+| 36 | → | [`.archon/engineering.md`](.archon/engineering.md) |
+| 37 | → | [`.archon/workflow-language-constitution.md`](.archon/workflow-language-constitution.md) |
+| 38 | → | [`.archon/workflows/sdlc/CONSTITUTION.md`](.archon/workflows/sdlc/CONSTITUTION.md) |
+| 39 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 40 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 41 | → | [`packages/docs-web/src/content/docs/reference/cli.md`](packages/docs-web/src/content/docs/reference/cli.md) |
+| 42 | → | [`packages/docs-web/src/content/docs/reference/database.md`](packages/docs-web/src/content/docs/reference/database.md) |
+| 43 | → | [`packages/docs-web/src/content/docs/reference/workflow-language.md`](packages/docs-web/src/content/docs/reference/workflow-language.md) |
+| 44 | → | [`README.md`](README.md) |
 
 ---
 

@@ -56,7 +56,7 @@ Art is a sanctioned layer of the system. It is the only layer where raw color, g
 ### Kortix asterisk
 
 - **What:** a four-arm asterisk bullet (`packages/ui/src/primitives/kortix-asterisk.tsx`). `variant="gradient"` runs through the accents (`KORTIX_BULLET_GRADIENT`). `variant="solid"` is one color.
-- **Where:** marketing lists and deck bullets (`presentations/engine/parts.tsx`).
+- **Where:** marketing lists.
 - **Not:** in app chrome, and not as a loader. Do not spin it (D4f bans spinning icons). Use the `kortix-bullet-flow` animation when it must move. Existing `animate-spin` uses on marketing pages are debt.
 
 ### Hyper-logo dissolve

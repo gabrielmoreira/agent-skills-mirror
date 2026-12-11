@@ -1,6 +1,6 @@
-# Bug-fix loop rules for CLAUDE.md or AGENTS.md
+# Claude Code stuck in a bug-fix loop: 4 rules
 
-Agents that both fix and review can't stop going back and forth: stop after two failed fixes, review only this round's changes.
+Agents that fix and review go back and forth: stop after two failed fixes, review only this round's changes; 3 of 3 runs vs 0.
 
 ## Steps
 

@@ -4,7 +4,7 @@ description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户�
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.40"
+  version: "1.0.41"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-web
 ---
@@ -46,18 +46,18 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 
 ## 发布到公网（边缘公网托管与内置登录）
 
-> **模式二选一分流（公网 vs 站内）**：凡涉及公网部署 / 边缘公网托管的任务，走本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md) 流程，**禁止混用标准 `tiana_site` 站内托管写法**——**不要**套用 `references/index.html`、`references/csr-apps.md` 的 Vite 库模式与 `export function mount()`、`./_tiana/session`、`window.tiana.*` 或 `references/backend-apps.md` 的 `context.functions.fetch`。公网应用统一使用标准浏览器静态 SPA（根目录 `index.html`）+ 内置登录 `/_tiana/auth/*`（或无 Function 时 `POST /_tiana/db/v3/pipeline`）；调用 Go Function 时**默认使用同源 `fetch('/api/...')` + `--proxy-route`**，仅当用户明确提出**「函数直连」「直连后端服务」「不走边缘代理」或「节省边缘代理额度」**时，才按 [公网托管与内置 Tiana 登录](references/public-web-hosting.md#4-函数直连模式不走边缘代理) 改为浏览器直连 Function Endpoint（同时覆盖支持与不支持内置 Tiana 登录两种分支）。**未明确要求公网发布时，默认走 `tiana_site` 站内托管（即使当前空间已绑定公网托管账号也不要擅自切到公网托管）。**
+> **模式二选一分流（公网 vs 站内）**：凡涉及公网部署 / 边缘公网托管的任务，走本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md) 流程，**禁止混用标准 `tiana_site` 站内托管写法**——**不要**套用 `references/index.html`、`references/csr-apps.md` 的 Vite 库模式与 `export function mount()`、`./_tiana/session`、`window.tiana.*` 或 `references/backend-apps.md` 的 `context.functions.fetch`。公网应用统一使用标准浏览器静态 SPA（根目录 `index.html`）+ 内置登录 `/_tiana/auth/*`（或无 Function 时 `POST /_tiana/db/v3/pipeline`）；调用 Go Function 时**默认建议采用函数直连**，按 [公网托管与内置 Tiana 登录](references/public-web-hosting.md#4-函数直连模式不走边缘代理) 由浏览器直连 Function Endpoint（同时覆盖支持与不支持内置 Tiana 登录两种分支，不配置 `--proxy-route`）；仅当需要同源 Cookie 透传、带登录态 WebSocket 或用户明确要求走边缘代理时，才改用同源 `fetch('/api/...')` + `--proxy-route`。**未明确要求公网发布时，默认走 `tiana_site` 站内托管（即使当前空间已绑定公网托管账号也不要擅自切到公网托管）。**
 
 当用户提出“部署到公网”“让公网可访问”“生成公网链接给外部访客用”“对外发布”等公网发布诉求时，**必须先阅读 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)**，并按其中的端到端工作流主动完成以下全套改造与部署（不要把配置细节推给用户手写）：
 
 1. **改造 WebApp 以适配公网托管**：
    - 确认前端为独立构建的静态／SPA 目录（根目录包含 `index.html`，不强依赖 Tiana Site 专属运行时）；
-   - **纯静态/直连 SQLite 应用（无需强制改造 Function）**：若应用原本没有 Function、而是前端直连绑定的 SQLite，边缘入口已内置同源 SQLite 代理 `/_tiana/db`（`POST /_tiana/db/v3/pipeline`，凭据保存在边缘 Secret 中，严禁写入前端源码），前端将 `sqlFetch` 地址切为同源 `/_tiana/db/v3/pipeline` 即可（仅当需要按用户隔离数据、后端权限校验或私有服务端逻辑时，才改用 `tiana-function` + `/api/...`；若用户明确要求「函数直连 / 直连后端服务 / 不走边缘代理」，则不走 `/api` 代理而直连 Function Endpoint）；
-   - 根据业务场景**按需接入默认开启的 Built-In Tiana Login**：公开或免登录页面直接不跳转登录（如需网关禁用传 `--tiana-login=false`）；需要个人数据隔离、提交写操作鉴权或受限管理后台时，前端接入 `/_tiana/auth/me` 与 `/_tiana/auth/login`，配合 Go Function 引入 `github.com/tianacloud/sdk-go/tianaauth` 做离线验签（直连 Function 时额外开启 `--auth-token-export` 并通过 `/_tiana/auth/token` 取令牌放入 `X-App-Session`）。
+   - **纯静态/直连 SQLite 应用（无需强制改造 Function）**：若应用原本没有 Function、而是前端直连绑定的 SQLite，边缘入口已内置同源 SQLite 代理 `/_tiana/db`（`POST /_tiana/db/v3/pipeline`，凭据保存在边缘 Secret 中，严禁写入前端源码），前端将 `sqlFetch` 地址切为同源 `/_tiana/db/v3/pipeline` 即可（仅当需要按用户隔离数据、后端权限校验或私有服务端逻辑时，才改用 `tiana-function`：默认建议前端直连 Function Endpoint，不走 `/api` 边缘代理；仅按需或用户要求走边缘代理时再使用同源 `/api/...`）；
+   - 根据业务场景**按需接入默认开启的 Built-In Tiana Login**：公开或免登录页面直接不跳转登录（如需网关禁用传 `--tiana-login=false`）；需要个人数据隔离、提交写操作鉴权或受限管理后台时，前端接入 `/_tiana/auth/me` 与 `/_tiana/auth/login`，配合 Go Function 引入 `github.com/tianacloud/sdk-go/tianaauth` 做离线验签（默认函数直连时开启 `--auth-token-export` 并通过 `/_tiana/auth/token` 取令牌放入 `X-App-Session`；走边缘代理时同源 `/api/...` 自动携带 `__Host-app_session` Cookie）。
 2. **主动引导完成空间级公网托管账号连接**：
    - 先用 `tiana cf status --json` 或 `tiana web hosting set WEB_ID --mode cloudflare --json` 检查绑定状态；若未绑定，直接把 CLI 返回的 `handoff_url` 交接链接发给用户引导浏览器 OAuth 授权，确认 `bound` 后继续部署。
 3. **发布静态内容并安装公网边缘入口**：
-   - 通过 `tiana web publish`、`tiana web hosting set --mode cloudflare` 与 `tiana web cf install-entry` 完成上线：默认使用 `--proxy-route /api=FUNCTION_ID`；若用户要求「函数直连 / 直连后端服务」，则先签发单实例 Function Token 并写入前端，再不传 `--proxy-route`（或传 `--clear-proxy-routes`），按需传 `--auth-token-export`（启用 Tiana 登录）或 `--tiana-login=false`（不启用 Tiana 登录）。交付返回的公网地址（`production_url`），并说明公网托管模式（`--mode cloudflare`）不支持微信小程序展示。
+   - 通过 `tiana web publish`、`tiana web hosting set --mode cloudflare` 与 `tiana web cf install-entry` 完成上线：涉及 Go Function 时默认采用函数直连——先签发单实例 Function Token 并写入前端，安装入口时不传 `--proxy-route`（若此前配过反代则传 `--clear-proxy-routes`），按需传 `--auth-token-export`（启用 Tiana 登录）或 `--tiana-login=false`（不启用 Tiana 登录）；仅当按需或用户要求走边缘代理时，才配置 `--proxy-route /api=FUNCTION_ID`。交付返回的公网地址（`production_url`），并说明公网托管模式（`--mode cloudflare`）不支持微信小程序展示。
 
 > **公网托管流程到此结束**：凡公网托管任务，按本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)（涉及 Go 后端时配合 `tiana-function`）即可完成全部改造、发布与验收。**不要**继续往下执行仅适用于 `tiana_site` 站内托管的模板查询、`backend-apps.md`、`csr-apps.md` 库模式、`context.files` 与小程序三入口交付。
 

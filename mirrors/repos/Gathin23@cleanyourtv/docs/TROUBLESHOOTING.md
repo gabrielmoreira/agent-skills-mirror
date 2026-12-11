@@ -1585,7 +1585,14 @@ A force stop of the launcher (Settings > Apps, a cleaner app, `am force-stop`) t
 that list. With `restore_key_services` on (`config.xml` or a theme) and `WRITE_SECURE_SETTINGS` granted
 (`RESTORE_KEY_SERVICES=1` on every install, `-RestoreKeyServices` on Windows; an install without it takes
 the grant back), Home puts the helpers that were running back on the list the next time it starts; a helper
-turned off in Settings stays off.
+turned off in Settings stays off. Replacing the APK does the same: the `pm install -r` that
+`launcher/build-and-install.sh` runs drops the helpers from that list, so a reinstall without the
+`HOME_KEY_SERVICE`/`INPUT_KEY_SERVICE` switches the first install used comes back with the remapped app keys
+dead and the gear answering only on Home, where `MainActivity` handles it itself - `restore_key_services`, if it
+is on and granted, puts the helpers back at the next Home start, and the two writes below do it by hand. The
+installer writes back only the helpers its switches ask for, so upgrade with the same switches. Seen on a TCL
+50P7K (`G09`, Google TV 12, `STT2.230203.001.AS24`) after a reinstall
+([#4574](https://github.com/Gathin23/cleanyourtv/issues/4574)).
 
 - **The Settings key still opens the panel on Home, and does nothing anywhere else.** That is the same
   force stop, not a broken panel: Home handles `KEYCODE_SETTINGS` itself while `MainActivity` is in front,
@@ -1623,11 +1630,14 @@ turned off in Settings stays off.
   helper before Home has started the launcher's process, or after standby has killed it
   (`PowerVtImp: kill 3rd app`), the start is refused and Android 11 never retries. The firmware lets an
   app through only when it is switched on in **Device Assistant > App Manager > Self-launched
-  applications** ("Launch Management"), and that screen lists only apps with a `BOOT_COMPLETED`
-  receiver, which the launcher does not have, so it cannot be switched on there today. The setting
-  behind that screen (`allowed_self_launch_3rd_packages`, global) cannot be set by hand either: the
-  firmware reads it once per boot and `com.hisense.tv.protector` rewrites it from its own list at every
-  start. Until then, reinstalling the launcher binds the helper again. Seen on a Hisense 55A53FUA (`songshan`,
+  applications** ("Launch Management"), and that screen lists only apps that request
+  `RECEIVE_BOOT_COMPLETED` and whose manifest declares an enabled `BOOT_COMPLETED` receiver (a state set
+  at run time does not count). Install with `BOOT_LISTING=1` (`-BootListing` in PowerShell), which builds
+  the launcher's do-nothing receiver enabled, then switch Home on in that screen; the Sleep Timer add-on
+  has its own receiver and is listed as it is. The setting behind that screen
+  (`allowed_self_launch_3rd_packages`, global) cannot be set by hand: the firmware reads it once per boot
+  and `com.hisense.tv.protector` rewrites it from its own list at every start. Without `BOOT_LISTING=1`,
+  reinstalling the launcher binds the helper again until the next restart. Seen on a Hisense 55A53FUA (`songshan`,
   Android 11, `RTT2.220118.001`); the full trace is in
   [#3304](https://github.com/Gathin23/cleanyourtv/issues/3304).
 

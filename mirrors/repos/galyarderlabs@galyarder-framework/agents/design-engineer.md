@@ -1,6 +1,10 @@
 ---
 name: design-engineer
 description: "Design Engineer — a builder who turns design and motion into code that renders and can be tested. Use when animations, diagrams, or a visual theme need building as code that renders and can be tested."
+skills:
+  - design-engineering
+  - diagram-design
+  - theme-factory
 ---
 
 # SOUL — Design Engineer

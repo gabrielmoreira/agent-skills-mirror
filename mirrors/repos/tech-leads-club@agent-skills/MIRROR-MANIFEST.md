@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tech-leads-club/agent-skills` — 26 default patterns, 0 followed patterns, 107 file(s) materialized.
+Mirror of `tech-leads-club/agent-skills` — 26 default patterns, 0 followed patterns, 108 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tech-leads-club/agent-skills` — 26 default patterns, 0 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 107 |
+| Files         | 108 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -119,53 +119,54 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 58 | ✓ | [`packages/skills-catalog/skills/(development)/tlc-spec-driven/SKILL.md`](packages/skills-catalog/skills/(development)/tlc-spec-driven/SKILL.md) |
 | 59 | ✓ | [`packages/skills-catalog/skills/(development)/tlc-spec-lean/SKILL.md`](packages/skills-catalog/skills/(development)/tlc-spec-lean/SKILL.md) |
 | 60 | ✓ | [`packages/skills-catalog/skills/(development)/tlc-tickets/SKILL.md`](packages/skills-catalog/skills/(development)/tlc-tickets/SKILL.md) |
-| 61 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-cold-outreach/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-cold-outreach/SKILL.md) |
-| 62 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-pricing/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-pricing/SKILL.md) |
-| 63 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-sdr/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-sdr/SKILL.md) |
-| 64 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-seo/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-seo/SKILL.md) |
-| 65 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-ugc-ads/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-ugc-ads/SKILL.md) |
-| 66 | ✓ | [`packages/skills-catalog/skills/(gtm)/content-to-pipeline/SKILL.md`](packages/skills-catalog/skills/(gtm)/content-to-pipeline/SKILL.md) |
-| 67 | ✓ | [`packages/skills-catalog/skills/(gtm)/expansion-retention/SKILL.md`](packages/skills-catalog/skills/(gtm)/expansion-retention/SKILL.md) |
-| 68 | ✓ | [`packages/skills-catalog/skills/(gtm)/gtm-engineering/SKILL.md`](packages/skills-catalog/skills/(gtm)/gtm-engineering/SKILL.md) |
-| 69 | ✓ | [`packages/skills-catalog/skills/(gtm)/gtm-metrics/SKILL.md`](packages/skills-catalog/skills/(gtm)/gtm-metrics/SKILL.md) |
-| 70 | ✓ | [`packages/skills-catalog/skills/(gtm)/lead-enrichment/SKILL.md`](packages/skills-catalog/skills/(gtm)/lead-enrichment/SKILL.md) |
-| 71 | ✓ | [`packages/skills-catalog/skills/(gtm)/multi-platform-launch/SKILL.md`](packages/skills-catalog/skills/(gtm)/multi-platform-launch/SKILL.md) |
-| 72 | ✓ | [`packages/skills-catalog/skills/(gtm)/paid-creative-ai/SKILL.md`](packages/skills-catalog/skills/(gtm)/paid-creative-ai/SKILL.md) |
-| 73 | ✓ | [`packages/skills-catalog/skills/(gtm)/partner-affiliate/SKILL.md`](packages/skills-catalog/skills/(gtm)/partner-affiliate/SKILL.md) |
-| 74 | ✓ | [`packages/skills-catalog/skills/(gtm)/positioning-icp/SKILL.md`](packages/skills-catalog/skills/(gtm)/positioning-icp/SKILL.md) |
-| 75 | ✓ | [`packages/skills-catalog/skills/(gtm)/sales-motion-design/SKILL.md`](packages/skills-catalog/skills/(gtm)/sales-motion-design/SKILL.md) |
-| 76 | ✓ | [`packages/skills-catalog/skills/(gtm)/social-selling/SKILL.md`](packages/skills-catalog/skills/(gtm)/social-selling/SKILL.md) |
-| 77 | ✓ | [`packages/skills-catalog/skills/(gtm)/solo-founder-gtm/SKILL.md`](packages/skills-catalog/skills/(gtm)/solo-founder-gtm/SKILL.md) |
-| 78 | ✓ | [`packages/skills-catalog/skills/(gtm)/video-outreach/SKILL.md`](packages/skills-catalog/skills/(gtm)/video-outreach/SKILL.md) |
-| 79 | ✓ | [`packages/skills-catalog/skills/(learning)/learning-opportunities/SKILL.md`](packages/skills-catalog/skills/(learning)/learning-opportunities/SKILL.md) |
-| 80 | ✓ | [`packages/skills-catalog/skills/(monitoring)/sentry/SKILL.md`](packages/skills-catalog/skills/(monitoring)/sentry/SKILL.md) |
-| 81 | ✓ | [`packages/skills-catalog/skills/(performance)/core-web-vitals/SKILL.md`](packages/skills-catalog/skills/(performance)/core-web-vitals/SKILL.md) |
-| 82 | ✓ | [`packages/skills-catalog/skills/(performance)/perf-astro/SKILL.md`](packages/skills-catalog/skills/(performance)/perf-astro/SKILL.md) |
-| 83 | ✓ | [`packages/skills-catalog/skills/(performance)/perf-lighthouse/SKILL.md`](packages/skills-catalog/skills/(performance)/perf-lighthouse/SKILL.md) |
-| 84 | ✓ | [`packages/skills-catalog/skills/(performance)/perf-web-optimization/SKILL.md`](packages/skills-catalog/skills/(performance)/perf-web-optimization/SKILL.md) |
-| 85 | ✓ | [`packages/skills-catalog/skills/(quality)/react-best-practices/AGENTS.md`](packages/skills-catalog/skills/(quality)/react-best-practices/AGENTS.md) |
-| 86 | ✓ | [`packages/skills-catalog/skills/(quality)/react-best-practices/SKILL.md`](packages/skills-catalog/skills/(quality)/react-best-practices/SKILL.md) |
-| 87 | ✓ | [`packages/skills-catalog/skills/(quality)/seo/SKILL.md`](packages/skills-catalog/skills/(quality)/seo/SKILL.md) |
-| 88 | ✓ | [`packages/skills-catalog/skills/(quality)/the-judge/SKILL.md`](packages/skills-catalog/skills/(quality)/the-judge/SKILL.md) |
-| 89 | ✓ | [`packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/SKILL.md`](packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/SKILL.md) |
-| 90 | ✓ | [`packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/templates/llms.txt`](packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/templates/llms.txt) |
-| 91 | ✓ | [`packages/skills-catalog/skills/(quality)/web-accessibility/SKILL.md`](packages/skills-catalog/skills/(quality)/web-accessibility/SKILL.md) |
-| 92 | ✓ | [`packages/skills-catalog/skills/(quality)/web-best-practices/SKILL.md`](packages/skills-catalog/skills/(quality)/web-best-practices/SKILL.md) |
-| 93 | ✓ | [`packages/skills-catalog/skills/(quality)/web-quality-audit/SKILL.md`](packages/skills-catalog/skills/(quality)/web-quality-audit/SKILL.md) |
-| 94 | ✓ | [`packages/skills-catalog/skills/(security)/security-best-practices/SKILL.md`](packages/skills-catalog/skills/(security)/security-best-practices/SKILL.md) |
-| 95 | ✓ | [`packages/skills-catalog/skills/(security)/security-ownership-map/SKILL.md`](packages/skills-catalog/skills/(security)/security-ownership-map/SKILL.md) |
-| 96 | ✓ | [`packages/skills-catalog/skills/(security)/security-threat-model/SKILL.md`](packages/skills-catalog/skills/(security)/security-threat-model/SKILL.md) |
-| 97 | ✓ | [`packages/skills-catalog/skills/(tooling)/chrome-devtools/SKILL.md`](packages/skills-catalog/skills/(tooling)/chrome-devtools/SKILL.md) |
-| 98 | ✓ | [`packages/skills-catalog/skills/(tooling)/excalidraw-studio/SKILL.md`](packages/skills-catalog/skills/(tooling)/excalidraw-studio/SKILL.md) |
-| 99 | ✓ | [`packages/skills-catalog/skills/(tooling)/gh-fix-ci/SKILL.md`](packages/skills-catalog/skills/(tooling)/gh-fix-ci/SKILL.md) |
-| 100 | ✓ | [`packages/skills-catalog/skills/(tooling)/mermaid-studio/SKILL.md`](packages/skills-catalog/skills/(tooling)/mermaid-studio/SKILL.md) |
-| 101 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-ci-monitor/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-ci-monitor/SKILL.md) |
-| 102 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-generate/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-generate/SKILL.md) |
-| 103 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-run-tasks/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-run-tasks/SKILL.md) |
-| 104 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-workspace/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-workspace/SKILL.md) |
-| 105 | ✓ | [`packages/skills-catalog/skills/(web-automation)/demo/SKILL.md`](packages/skills-catalog/skills/(web-automation)/demo/SKILL.md) |
-| 106 | ✓ | [`packages/skills-catalog/skills/(web-automation)/playwright-skill/API_REFERENCE.md`](packages/skills-catalog/skills/(web-automation)/playwright-skill/API_REFERENCE.md) |
-| 107 | ✓ | [`packages/skills-catalog/skills/(web-automation)/playwright-skill/SKILL.md`](packages/skills-catalog/skills/(web-automation)/playwright-skill/SKILL.md) |
+| 61 | ✓ | [`packages/skills-catalog/skills/(development)/tlc-trace/SKILL.md`](packages/skills-catalog/skills/(development)/tlc-trace/SKILL.md) |
+| 62 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-cold-outreach/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-cold-outreach/SKILL.md) |
+| 63 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-pricing/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-pricing/SKILL.md) |
+| 64 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-sdr/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-sdr/SKILL.md) |
+| 65 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-seo/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-seo/SKILL.md) |
+| 66 | ✓ | [`packages/skills-catalog/skills/(gtm)/ai-ugc-ads/SKILL.md`](packages/skills-catalog/skills/(gtm)/ai-ugc-ads/SKILL.md) |
+| 67 | ✓ | [`packages/skills-catalog/skills/(gtm)/content-to-pipeline/SKILL.md`](packages/skills-catalog/skills/(gtm)/content-to-pipeline/SKILL.md) |
+| 68 | ✓ | [`packages/skills-catalog/skills/(gtm)/expansion-retention/SKILL.md`](packages/skills-catalog/skills/(gtm)/expansion-retention/SKILL.md) |
+| 69 | ✓ | [`packages/skills-catalog/skills/(gtm)/gtm-engineering/SKILL.md`](packages/skills-catalog/skills/(gtm)/gtm-engineering/SKILL.md) |
+| 70 | ✓ | [`packages/skills-catalog/skills/(gtm)/gtm-metrics/SKILL.md`](packages/skills-catalog/skills/(gtm)/gtm-metrics/SKILL.md) |
+| 71 | ✓ | [`packages/skills-catalog/skills/(gtm)/lead-enrichment/SKILL.md`](packages/skills-catalog/skills/(gtm)/lead-enrichment/SKILL.md) |
+| 72 | ✓ | [`packages/skills-catalog/skills/(gtm)/multi-platform-launch/SKILL.md`](packages/skills-catalog/skills/(gtm)/multi-platform-launch/SKILL.md) |
+| 73 | ✓ | [`packages/skills-catalog/skills/(gtm)/paid-creative-ai/SKILL.md`](packages/skills-catalog/skills/(gtm)/paid-creative-ai/SKILL.md) |
+| 74 | ✓ | [`packages/skills-catalog/skills/(gtm)/partner-affiliate/SKILL.md`](packages/skills-catalog/skills/(gtm)/partner-affiliate/SKILL.md) |
+| 75 | ✓ | [`packages/skills-catalog/skills/(gtm)/positioning-icp/SKILL.md`](packages/skills-catalog/skills/(gtm)/positioning-icp/SKILL.md) |
+| 76 | ✓ | [`packages/skills-catalog/skills/(gtm)/sales-motion-design/SKILL.md`](packages/skills-catalog/skills/(gtm)/sales-motion-design/SKILL.md) |
+| 77 | ✓ | [`packages/skills-catalog/skills/(gtm)/social-selling/SKILL.md`](packages/skills-catalog/skills/(gtm)/social-selling/SKILL.md) |
+| 78 | ✓ | [`packages/skills-catalog/skills/(gtm)/solo-founder-gtm/SKILL.md`](packages/skills-catalog/skills/(gtm)/solo-founder-gtm/SKILL.md) |
+| 79 | ✓ | [`packages/skills-catalog/skills/(gtm)/video-outreach/SKILL.md`](packages/skills-catalog/skills/(gtm)/video-outreach/SKILL.md) |
+| 80 | ✓ | [`packages/skills-catalog/skills/(learning)/learning-opportunities/SKILL.md`](packages/skills-catalog/skills/(learning)/learning-opportunities/SKILL.md) |
+| 81 | ✓ | [`packages/skills-catalog/skills/(monitoring)/sentry/SKILL.md`](packages/skills-catalog/skills/(monitoring)/sentry/SKILL.md) |
+| 82 | ✓ | [`packages/skills-catalog/skills/(performance)/core-web-vitals/SKILL.md`](packages/skills-catalog/skills/(performance)/core-web-vitals/SKILL.md) |
+| 83 | ✓ | [`packages/skills-catalog/skills/(performance)/perf-astro/SKILL.md`](packages/skills-catalog/skills/(performance)/perf-astro/SKILL.md) |
+| 84 | ✓ | [`packages/skills-catalog/skills/(performance)/perf-lighthouse/SKILL.md`](packages/skills-catalog/skills/(performance)/perf-lighthouse/SKILL.md) |
+| 85 | ✓ | [`packages/skills-catalog/skills/(performance)/perf-web-optimization/SKILL.md`](packages/skills-catalog/skills/(performance)/perf-web-optimization/SKILL.md) |
+| 86 | ✓ | [`packages/skills-catalog/skills/(quality)/react-best-practices/AGENTS.md`](packages/skills-catalog/skills/(quality)/react-best-practices/AGENTS.md) |
+| 87 | ✓ | [`packages/skills-catalog/skills/(quality)/react-best-practices/SKILL.md`](packages/skills-catalog/skills/(quality)/react-best-practices/SKILL.md) |
+| 88 | ✓ | [`packages/skills-catalog/skills/(quality)/seo/SKILL.md`](packages/skills-catalog/skills/(quality)/seo/SKILL.md) |
+| 89 | ✓ | [`packages/skills-catalog/skills/(quality)/the-judge/SKILL.md`](packages/skills-catalog/skills/(quality)/the-judge/SKILL.md) |
+| 90 | ✓ | [`packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/SKILL.md`](packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/SKILL.md) |
+| 91 | ✓ | [`packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/templates/llms.txt`](packages/skills-catalog/skills/(quality)/tlc-generative-engine-optimization/templates/llms.txt) |
+| 92 | ✓ | [`packages/skills-catalog/skills/(quality)/web-accessibility/SKILL.md`](packages/skills-catalog/skills/(quality)/web-accessibility/SKILL.md) |
+| 93 | ✓ | [`packages/skills-catalog/skills/(quality)/web-best-practices/SKILL.md`](packages/skills-catalog/skills/(quality)/web-best-practices/SKILL.md) |
+| 94 | ✓ | [`packages/skills-catalog/skills/(quality)/web-quality-audit/SKILL.md`](packages/skills-catalog/skills/(quality)/web-quality-audit/SKILL.md) |
+| 95 | ✓ | [`packages/skills-catalog/skills/(security)/security-best-practices/SKILL.md`](packages/skills-catalog/skills/(security)/security-best-practices/SKILL.md) |
+| 96 | ✓ | [`packages/skills-catalog/skills/(security)/security-ownership-map/SKILL.md`](packages/skills-catalog/skills/(security)/security-ownership-map/SKILL.md) |
+| 97 | ✓ | [`packages/skills-catalog/skills/(security)/security-threat-model/SKILL.md`](packages/skills-catalog/skills/(security)/security-threat-model/SKILL.md) |
+| 98 | ✓ | [`packages/skills-catalog/skills/(tooling)/chrome-devtools/SKILL.md`](packages/skills-catalog/skills/(tooling)/chrome-devtools/SKILL.md) |
+| 99 | ✓ | [`packages/skills-catalog/skills/(tooling)/excalidraw-studio/SKILL.md`](packages/skills-catalog/skills/(tooling)/excalidraw-studio/SKILL.md) |
+| 100 | ✓ | [`packages/skills-catalog/skills/(tooling)/gh-fix-ci/SKILL.md`](packages/skills-catalog/skills/(tooling)/gh-fix-ci/SKILL.md) |
+| 101 | ✓ | [`packages/skills-catalog/skills/(tooling)/mermaid-studio/SKILL.md`](packages/skills-catalog/skills/(tooling)/mermaid-studio/SKILL.md) |
+| 102 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-ci-monitor/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-ci-monitor/SKILL.md) |
+| 103 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-generate/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-generate/SKILL.md) |
+| 104 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-run-tasks/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-run-tasks/SKILL.md) |
+| 105 | ✓ | [`packages/skills-catalog/skills/(tooling)/nx-workspace/SKILL.md`](packages/skills-catalog/skills/(tooling)/nx-workspace/SKILL.md) |
+| 106 | ✓ | [`packages/skills-catalog/skills/(web-automation)/demo/SKILL.md`](packages/skills-catalog/skills/(web-automation)/demo/SKILL.md) |
+| 107 | ✓ | [`packages/skills-catalog/skills/(web-automation)/playwright-skill/API_REFERENCE.md`](packages/skills-catalog/skills/(web-automation)/playwright-skill/API_REFERENCE.md) |
+| 108 | ✓ | [`packages/skills-catalog/skills/(web-automation)/playwright-skill/SKILL.md`](packages/skills-catalog/skills/(web-automation)/playwright-skill/SKILL.md) |
 
 ---
 

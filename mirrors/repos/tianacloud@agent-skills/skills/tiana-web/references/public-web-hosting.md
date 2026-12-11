@@ -20,7 +20,7 @@
 | --- | --- | --- | --- |
 | 入口 HTML | `references/index.html` 宿主壳 | 标准浏览器根目录 `index.html`（含完整 `<head>` / `<div id="root">` / script） | 禁套用 `references/index.html` |
 | 前端打包模式 | `csr-apps.md` Vite 库模式 + `export function mount()` | 标准 Vite SPA / 静态站点打包（正常挂载 `#root`/`#app`） | 禁用 `build.lib` 库模式或依赖宿主调用 `mount()` |
-| 调用后端接口 | `backend-apps.md` 的 `context.functions.fetch` / `window.tiana.*` | 默认：同源 `fetch('/api/...')` + `--proxy-route /api=FN_ID`（**不剥离 `/api` 前缀**）<br>备选（用户明确要求「函数直连 / 直连后端服务 / 不走边缘代理」）：按第 4 节直连 `https://<fn-ep>` + 单实例 Token（带 Tiana 登录再开 `--auth-token-export` 传 `X-App-Session`） | 禁用 `context.functions.fetch`、`window.tiana.*` 或假设前缀被剥离；直连禁传 `credentials: 'include'` |
+| 调用后端接口 | `backend-apps.md` 的 `context.functions.fetch` / `window.tiana.*` | 默认（推荐）：按第 4 节直连 `https://<fn-ep>` + 单实例 Token（带 Tiana 登录开 `--auth-token-export` 传 `X-App-Session`，不带登录传 `--tiana-login=false`）<br>备选（需要同源 Cookie / 带登录态 WebSocket 或用户明确要求走边缘代理）：同源 `fetch('/api/...')` + `--proxy-route /api=FN_ID`（**不剥离 `/api` 前缀**） | 禁用 `context.functions.fetch`、`window.tiana.*` 或假设前缀被剥离；直连禁传 `credentials: 'include'` |
 | 前端登录与登出 | `./_tiana/session` / `window.tiana.*` | `GET /_tiana/auth/me`、`GET /_tiana/auth/login?next=...`、`POST /_tiana/auth/logout`（自动写入 `__Host-app_session` Cookie） | 禁用 `./_tiana/session` 或手写控制台登录跳转 |
 | 后端用户鉴权 | `function.CallerFromRequest(r)` / `caller.IsAppOwner()` | 启用内置 Tiana 登录时：请求内 `function.ReadConfig()` 读 `TIANA_WEB_ID`（**短 `data.id`，不含 `web-` 前缀**）+ `sdk-go/tianaauth` 离线验签；不启用内置登录时无需配置 | 禁用 `function.CallerFromRequest(r)`、`web-` 前缀 `instance_id` 或只在 `main()` 缓存配置 |
 | 直连 SQLite（无 Function） | `window.tiana.connection()` | 同源 `POST /_tiana/db/v3/pipeline`（边缘 Secret 注入 `TIANA_DB_TOKEN`） | 禁把 SQLite Token 写入前端源码或只依赖 `window.tiana.connection()` |
@@ -29,7 +29,7 @@
 
 ## 第一步：WebApp 公网适配与按需认证改造
 
-准备把已有（或新建）的 WebApp 部署到公网时，先核对以下四项改造（第 4 项仅在用户明确要求函数直连时启用），不要原封不动直接上公网：
+准备把已有（或新建）的 WebApp 部署到公网时，先核对以下四项改造（含后端 Function 时默认按第 4 项函数直连接入），不要原封不动直接上公网：
 
 ### 1. 静态 / SPA 入口改造
 - 确认构建产物是独立静态目录（根目录必须有真实 `index.html`），资源引用使用相对路径或标准绝对路径，路由推荐 Hash 路由或标准 History SPA 路由（边缘入口对无扩展名路径自动 fallback 到 `/index.html`）。
@@ -59,7 +59,7 @@
       ]
     }
     ```
-- **需要用户数据隔离、服务端写鉴权或私有业务逻辑的应用**：严禁依赖直连代理承担多租户隔离，应使用 `tiana-function` 创建并发布 Go 后端服务（在后端通过 `tianaauth` + `tiana-sqlite` 校验身份后读写 SQLite），将 Function 绑定到 WebApp；默认把前端请求改为同源 `/api/...` 并通过 `tiana web cf install-entry WEB_ID --proxy-route /api=FUNCTION_ID` 配置反代，若用户明确要求「函数直连 / 直连后端服务 / 不走边缘代理」，则按下方第 4 节改为浏览器直连，不配置 `--proxy-route`。
+- **需要用户数据隔离、服务端写鉴权或私有业务逻辑的应用**：严禁依赖直连代理承担多租户隔离，应使用 `tiana-function` 创建并发布 Go 后端服务（在后端通过 `tianaauth` + `tiana-sqlite` 校验身份后读写 SQLite）；**默认建议按下方第 4 节采用浏览器直连 Function Endpoint，不配置 `--proxy-route`**（`tiana web functions set` 可选绑定便于控制台关联展示）。仅当需要同源 Cookie 透传、带登录态 WebSocket 或用户明确要求走边缘代理时，才将 Function 绑定到 WebApp、把前端请求改为同源 `/api/...` 并通过 `tiana web cf install-entry WEB_ID --proxy-route /api=FUNCTION_ID` 配置反代。
 
 ### 3. 按需接入内置 Tiana 登录（Built-In Tiana Login）
 
@@ -73,7 +73,7 @@
 - `GET /_tiana/auth/me`：返回 `200 JSON`，未登录为 `{ "logged_in": false }`，已登录为 `{ "logged_in": true, "principal_id": "...", "exp": 173... }`。
 - `GET /_tiana/auth/login?next=<path>`：整页跳转发起 PKCE 登录确认（`/oauth/cf-web-consent`）；回调后在当前站点公网域名下种下 `HttpOnly; Secure; SameSite=Lax` 的 Host-Only Cookie `__Host-app_session`。
 - `POST /_tiana/auth/logout`：退出登录并清理会话 Cookie。
-- 调用同源 `/api/...` 时浏览器**自动携带 `__Host-app_session` Cookie**；只有在用户明确要求**「函数直连」「直连后端服务」「不走边缘代理」**时，才按下方「4. 函数直连模式（不走边缘代理）」开启 `--auth-token-export`，再通过 `GET /_tiana/auth/token` 取回 compact token 并放入 `Authorization` 之外的 `X-App-Session` 请求头。
+- **默认函数直连模式**下，按下方「4. 函数直连模式（不走边缘代理）」开启 `--auth-token-export`，通过 `GET /_tiana/auth/token` 取回 compact token 并放入 `Authorization` 之外的 `X-App-Session` 请求头；仅在改用边缘同源代理（`--proxy-route /api=FUNCTION_ID`）时，调用同源 `/api/...` 由浏览器**自动携带 `__Host-app_session` Cookie**。
 
 #### 后端 Go Function 验签（`github.com/tianacloud/sdk-go/tianaauth`）
 - 在 Function 参数配置中写入明文参数 `TIANA_WEB_ID`，值**必须是 `web create` 返回的短 `data.id`（例如 `g5o4ufp3iwde`，不含 `web-` 前缀）**；**严禁填写 `instance_id`（`web-xxx`）**，否则 `tianaauth` 会因 `web_id` 不匹配返回 `401`。
@@ -81,7 +81,7 @@
 
 ### 4. 函数直连模式（不走边缘代理）
 
-> **默认 vs 显式切换**：未特别说明时默认走边缘同源代理（`--proxy-route /api=FN_ID`）。仅当用户明确说**「函数直连」「直连后端服务」「Function 不走边缘代理」或「节省边缘代理请求额度」**时，才采用本节模式。
+> **默认推荐 vs 备选边缘代理**：公网应用调用 Go Function 时，**默认建议采用本节的函数直连模式**（不走边缘代理、不配置 `--proxy-route`）。仅当需要同源 Cookie 透传、带登录态 WebSocket，或用户明确要求**「走边缘代理」「同源反代」**时，才改用边缘同源代理（`--proxy-route /api=FN_ID`）。
 
 #### 共同前置要求（带登录与不带登录共用）
 1. **签发单实例 Function Token**（Gateway 入口准入）：
@@ -227,11 +227,32 @@
 
 按实际模式选择下面对应路径（避免先 `publish` 再返工）：
 
-### 路径 A：纯静态 / `/_tiana/db` / 边缘反代 Function（默认）
+### 路径 A：带后端 Function — 函数直连模式（默认推荐）
+
+```sh
+# 1. 创建（若尚未创建），签发单实例 Function Token，将 FUNCTION_BASE_URL 与该 Token 写入前端并构建 DIST_DIR
+tiana web create "我的站点" --json
+tiana token create FUNCTION_INSTANCE_ID --name "cf-direct-WEB_ID" --json
+
+# 2. 发布构建目录（tiana web functions set 为可选绑定，便于控制台关联展示）
+tiana web publish WEB_ID --dir DIST_DIR --json
+tiana web status WEB_ID --json   # 确认已运行且存在可服务的 index.html
+
+# 3. 启用 / 部署公网托管入口（未连托管账号时交互模式自动打开浏览器并等完成后续接，--json 模式按第二步返回 tx_id）
+tiana web hosting set WEB_ID --mode cloudflare --json
+
+# 4. 安装 / 更新边缘入口（不传 --proxy-route）
+# - 支持内置 Tiana 登录：
+tiana web cf install-entry WEB_ID --clear-proxy-routes --auth-token-export --json
+# - 不支持内置 Tiana 登录（公开免登录或业务自建登录）：
+tiana web cf install-entry WEB_ID --clear-proxy-routes --tiana-login=false --json
+```
+
+### 路径 B：纯静态 / `/_tiana/db`，或按需启用边缘反代 Function（备选）
 
 ```sh
 # 1. 创建（若尚未创建）并发布构建目录 DIST_DIR（确保包含 index.html）
-# - 纯静态 / 仅后端 Function（Web 不直连 SQLite）：
+# - 纯静态 / 仅边缘反代 Function（Web 不直连 SQLite）：
 tiana web create "我的站点" --json
 # - 新建直连 SQLite 的公网应用（传 --database-instance-id 时服务端要求同步指定 .js/.mjs --entry，
 #   并在 Vite/构建配置中保留 assets/app.js 产物与 index.html 共存）：
@@ -240,35 +261,15 @@ tiana web create "我的站点" --entry assets/app.js --database-instance-id SQL
 tiana web publish WEB_ID --dir DIST_DIR --json
 tiana web status WEB_ID --json   # 确认已运行且存在可服务的 index.html
 
-# 2. 若有后端 Function：必须先在 WebApp 上绑定 Function（tiana web functions get/set）
+# 2. 若选择边缘反代 Function：必须先在 WebApp 上绑定 Function（tiana web functions get/set）
 
-# 3. 启用 / 部署公网托管入口（未连托管账号时交互模式自动打开浏览器并等完成后续接，--json 模式按第二步返回 tx_id）
+# 3. 启用 / 部署公网托管入口
 tiana web hosting set WEB_ID --mode cloudflare --json
 
-# 4. 若有后端 Function：安装 / 更新边缘反代入口（内置登录默认开启，公开免登录可加 --tiana-login=false）
+# 4. 仅当按需或用户明确要求边缘反代 Function 时：安装 / 更新边缘反代入口（内置登录默认开启，公开免登录可加 --tiana-login=false）
 tiana web cf install-entry WEB_ID \
   --proxy-route /api=FUNCTION_INSTANCE_ID \
   --json
-```
-
-### 路径 B：函数直连模式（用户明确要求「函数直连 / 直连后端服务 / 不走边缘代理」）
-
-```sh
-# 1. 先签发单实例 Function Token，将 FUNCTION_BASE_URL 与该 Token 写入前端并构建 DIST_DIR
-tiana token create FUNCTION_INSTANCE_ID --name "cf-direct-WEB_ID" --json
-
-# 2. 创建（如尚未创建）并发布构建目录（tiana web functions set 为可选绑定，便于控制台关联展示）
-tiana web publish WEB_ID --dir DIST_DIR --json
-tiana web status WEB_ID --json
-
-# 3. 启用公网托管
-tiana web hosting set WEB_ID --mode cloudflare --json
-
-# 4. 安装 / 更新边缘入口（不传 --proxy-route）
-# - 支持内置 Tiana 登录：
-tiana web cf install-entry WEB_ID --clear-proxy-routes --auth-token-export --json
-# - 不支持内置 Tiana 登录（公开免登录或业务自建登录）：
-tiana web cf install-entry WEB_ID --clear-proxy-routes --tiana-login=false --json
 ```
 
 常用补充命令：
@@ -281,5 +282,5 @@ tiana web cf install-entry WEB_ID --clear-proxy-routes --json
 说明：
 - `--proxy-route PREFIX=FUNCTION_ID` 可重复传入（如同时传 `/api=fn_1`、`/api/ai=fn_2`，按路径段最长前缀匹配）；省略该参数时保留已有路由配置。
 - 安装或更新入口成功后，向用户交付返回的公网地址 `production_url`，并完成真实访问验收：
-  - **边缘反代模式**：静态首页返回 `200`、反代 API 正常响应、开启登录时匿名访问受保护 API 返回 `401` 而登录后正常；
-  - **函数直连模式**：检查 `/__tiana_runtime.json` 中 `auth_token_export` / `tiana_login_enabled` 与预期一致、`/api/...` 不再由边缘代理转发、Function 端 `OPTIONS` 预检返回 `204`（含 `Access-Control-Allow-Origin` 与 `authorization`/`x-app-session`），开启 Tiana 登录时直连无 `X-App-Session` 返回 `401`（带 CORS 头）。
+  - **函数直连模式（默认）**：检查 `/__tiana_runtime.json` 中 `auth_token_export` / `tiana_login_enabled` 与预期一致、`/api/...` 不再由边缘代理转发、Function 端 `OPTIONS` 预检返回 `204`（含 `Access-Control-Allow-Origin` 与 `authorization`/`x-app-session`），开启 Tiana 登录时直连无 `X-App-Session` 返回 `401`（带 CORS 头）；
+  - **边缘反代模式（备选）**：静态首页返回 `200`、反代 API 正常响应、开启登录时匿名访问受保护 API 返回 `401` 而登录后正常。

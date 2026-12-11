@@ -2916,6 +2916,20 @@ after its `_`s only in a column narrower than it (`IdentifierText`).
 Debug builds have "Gen UI fixtures", `GenUiGymActivity` (shots, `tools/genui/shoot.sh`) and
 `GenUiArtifactGymActivity` (a fixture through the real artifact screen).
 
+**Artifacts are never drawn in a chat** (Steve): a tool's artifact, of any
+type and whatever `display` its version asks for (`inline_expanded`,
+`inline_compact`, `side`), is only its card (`ConversationRow.Artifact`),
+which opens it on its own screen, alone: no call line over it, the
+create or update call a plain step of the turn's work that folds with
+the rest (Steve). The card is the Feed's shape (`ArtifactCard`): a 16:9
+picture across its top (`ArtifactSlot`), there from the first frame so
+the row never moves, holding the cover, own picture or still once
+`ReferenceReader` has read the artifact (`References.summaries`, read
+again on a new version), else the kind's glyph on its tile colour; the
+title and kind under it, no chevron. Only a `gen_ui` tool result
+(`ConversationRow.GenUi`, `GenUiMessageBlock`), which is not an artifact,
+draws in the chat.
+
 Actions (SPEC.md rule 7): `genui/GenUiActions.enabled` is the pure rule per
 host (origin agent, `/v0/health` `capabilities.artifactSecretActions` and
 `plugins`, missing = false), checked by `GenUiActionsTest` against
@@ -3210,9 +3224,8 @@ iOS's `docs/browser-proxy.md` is the contract; `browser/` ports it
 - **App mode** (`<meta name="happy-page-mode" content="app">`, the
   contract shared with desktop and iOS, as agents read it in
   happy-agent's docs/DESIGN.md §1.8). `artifacts/ArtifactPageMode` reads the entry's first
-  64 KB before any WebView is made (`ArtifactUi.Page.app`,
-  `InlinePages.readMode`), so nothing jumps. Inline, such a page is never
-  run: its card reads "App" and "Open". Opened, `ArtifactAppPage` is a
+  64 KB before any WebView is made (`ArtifactUi.Page.app`), so nothing
+  jumps. Opened, `ArtifactAppPage` is a
   `PageDialog` edge to edge into the cutout, the bars hidden with
   `BEHAVIOR_DEFAULT` (SHOW_TRANSIENT_BARS_BY_SWIPE turns the edge back
   gesture off while they are hidden) and shown again on close; back always

@@ -144,9 +144,22 @@ the first workspace a person creates (Workspaces, 2026-11-05).
 
 ### Signup trial (KRTX-5516)
 
-A person's first workspace can start a card-backed trial of the smallest
-plan instead of staying on Free. Off until `KORTIX_SIGNUP_TRIAL_ENABLED` is
-true; off, nothing below runs and new workspaces stay on Free.
+A person's first workspace starts a card-backed trial of the smallest
+plan. Off until `KORTIX_SIGNUP_TRIAL_ENABLED` is true; off, nothing below
+runs and new workspaces stay on Free.
+
+- Card required: with the flag on, `createOwnedAccount` still claims the
+  person's `free_credit_claims` row but initializes the workspace with
+  `freeCredits: false`. It gets no Free credits, no monthly grant and no
+  repair: the trial is the only way to credits without paying. A workspace
+  already on Free before the flag keeps its 500 a month.
+- `GET /v1/billing/account-state` reports the offer as `signup_trial:
+  {days, credits, monthly_usd}` (null when not eligible, or for a caller
+  without billing.write), and `credits.free_grant.here: true` on the
+  claim's own workspace. The web billing modal (`SignupTrialModal`) leads
+  with the trial while `signup_trial` is set; `FreeGrantNotice` stays hidden.
+- `subscription.current_period_end` of a trialing subscription is the trial
+  end (its billing-cycle anchor), the day of the first charge.
 
 - Who: the workspace that holds the caller's `free_credit_claims` row (so
   once per person), on Free, with no Stripe subscription ever. A cancelled

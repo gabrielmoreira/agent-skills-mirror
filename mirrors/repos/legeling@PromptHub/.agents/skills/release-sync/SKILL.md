@@ -36,7 +36,15 @@ Before editing, identify:
 2. Update `CHANGELOG.md` and, once a release is explicitly published (not merely
    prepared), update `release-channels.json`. Apply the Public Release Notes
    contract in `docs/subsystems/release-ci.md`; review the exact version section
-   against shipped behavior before synchronizing public copies.
+   against shipped behavior before synchronizing public copies:
+   - For **`0.6.5` and all subsequent releases**, use the **block-split bilingual
+     format** (no interleaved bilingual bullets):
+     - Upper half: pure English headings & entries (no Han characters).
+     - Separator: `---` followed by a standalone `<!-- lang:zh -->` marker line.
+     - Lower half: pure Chinese headings & entries matching the English half.
+   - Keep `0.6.4` (and older archived sections) in their existing legacy format;
+     the desktop updater falls back to legacy bilingual projection whenever
+     `<!-- lang:zh -->` is absent.
 3. Sync repository-facing documentation:
    - `README.md`
    - `docs/README.md`

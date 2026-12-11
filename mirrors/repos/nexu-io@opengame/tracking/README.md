@@ -138,9 +138,31 @@ by generation scene or settings section.
 the repository's `source_product` (`opengame` in OpenGame), `source_detail`
 (the triggering `hook_id`, or `<product>_editor_login` when unspecified), and an
 `entry_id` / `entry_occurred_at` pair created when the editor starts sign-in.
+For consented local OpenGame sign-ins, `account_sign_in_started` records each
+new attempt before local setup or connector preparation, with its own event
+timestamp and the same attempt and entry keys as its eventual result. An
+already pending attempt returns without another start, and pre-link retries
+within one attempt keep its ID. A replacement start carries
+`predecessor_attempt_id` and retains the original entry attribution.
+Both events use the existing sender's installation, device, and version
+context. The new start event is not an experiment assignment or proof of
+browser approval. It covers both commercial and functional hooks; join
+pricing entries separately rather than treating every start as eligible.
+Browser DNT or an opted-out tracker at login suppresses both attempt events,
+and the sender applies the existing telemetry preference at collection and
+flush time.
+
+Reconcile by `attempt_id` within the same product, environment and installation
+(or device for cohort aggregation), deduplicating each event type separately.
+Distinct attempts can share an entry. Report a start without a result as
+unobserved terminal (including process death, queue loss or consent changes),
+not authorization expiry; expiry requires the existing terminal error code.
+Legacy and non-local terminal-only events are not missing local starts. Neither
+browser approval nor a checkout return closes an attempt.
+
 Attempts replaced within that sign-in retain the entry pair while their
-`attempt_id` changes. A new explicit sign-in creates a new entry pair. Success
-is reported only after the connector completes credential acceptance and the
+`attempt_id` changes. A new explicit sign-in creates a new attempt, preserving
+a valid supplied entry ID or generating one when absent. Success is reported only after the connector completes credential acceptance and the
 local account setup finishes; browser opening or approval alone is not success.
 Successful completion also reports the confirmed account ID as `amr_user_id`,
 so account counts can deduplicate across installations and join AMR account facts.

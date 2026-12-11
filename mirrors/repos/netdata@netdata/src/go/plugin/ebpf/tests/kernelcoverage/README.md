@@ -1,12 +1,17 @@
 # Test development eBPF readers on Linux
 
-The development plugin requires kernel BTF at `/sys/kernel/btf/vmlinux`.
+The native probe tests require kernel BTF at `/sys/kernel/btf/vmlinux`.
+Linux `proc.plugin` provides the host protocol table independently of these probes.
 The file workload exercises cachestat, dcstat and fd with PID collection off and on. A worker
 writes and reads 128 files on ext4, looks up missing names, and issues invalid
 closes. Each reader must observe the expected activity on the host. A PID-enabled
 reader must also attribute it to the worker.
 
 ## Verified guests
+
+The host socket checks in this table exercised the earlier BPF probes. The
+[host protocol replay](../../validation-findings.md#host-tcp-and-udp-protocol-counters)
+covers the current procfs implementation.
 
 | Kernel | Architecture | Result |
 | --- | --- | --- |
@@ -367,18 +372,72 @@ attempting to attach probes.
 sudo env NETDATA_EBPF_TEST_NO_BTF=1 ./coverage.test -test.v -test.run '^TestNoKernelBTF$'
 ```
 
-## Check UDP socket accounting
+## Check outbound TCP outcomes
 
-Use a disposable amd64 or arm64 guest with kernel BTF and both loopback families
-enabled. The test compares exact host counts, so the guest must be free of other
-UDP traffic. A single datagram sent over IPv4, native IPv6 or an IPv4-mapped
-IPv6 destination must increment both the sent and received counters once.
-The IPv4 sendfile case checks the kernel’s direct UDP sendpage path on Fedora
-5.6 and its splice-to-socket path on Debian 6.12.
+Use a quiet Linux amd64 guest with BTF, IPv4 and IPv6 loopback and client
+TCP Fast Open enabled. Install `ip`, `nft` and `unshare` for the private namespace
+tests. Run with privileges for tracing, TCP repair and creating network namespaces.
+The observer sees all network namespaces. Use a local console and keep other
+TCP clients idle for exact comparisons.
+
+Allow 8,192 file descriptors in the test process. The capacity test needs
+4,098 sockets in addition to the reader's maps, programs and links. Set the
+limit inside the privileged shell so that `sudo` cannot reset it.
 
 ```sh
-sudo env NETDATA_EBPF_TEST_SOCKET_UDP=1 ./coverage.test -test.v -test.run '^TestSocketUDP$'
+sudo sh -c 'ulimit -n 8192 && exec env NETDATA_EBPF_TEST_TCP_OUTCOMES=1 \
+    ./coverage.test -test.v -test.run "^TestTCPOutcome"'
 ```
+
+The test attaches the reader directly. It needs no PID writer or change to
+the socket job configuration. It checks native and IPv4-mapped connections,
+refusals, a transport error before a SYN and a reset after establishment.
+Restoring a socket with `TCP_REPAIR` must leave starts and outcomes unchanged.
+
+The capacity test drops SYNs on its own listener and holds 4,096 connects
+open. One additional attempt must increment the unknown counter once. Cancel
+and retry on the same descriptor, then close and replace a socket without
+draining the others. On kernels with `IP_LOCAL_PORT_RANGE`, the test forces
+a local allocation failure on the retry before reading the old socket error.
+The simultaneous-open test closes one side in `SYN_RECV`. Both attempts
+must count as closed while pending.
+
+The Fast Open test closes a deferred connection without writing data. After
+shutdown and retry, an unread reset from the first attempt makes the second
+outcome unknown, including when the application reads it during the retry.
+A fresh socket and a retry that cleared the reset beforehand must both
+count as closed while pending. The first-write control retries after an
+unread refusal and sends a byte. Both refusals must count because the
+second attempt sent its own SYN.
+
+The inherited-error test uses a private network namespace. It cancels a
+connect after ICMP host unreachable and retries against a silent destination
+on the same socket. It checks both reading `SO_ERROR` while pending and
+waiting for TCP to give up first. On the Debian test kernel the old error
+survives in both cases. Each pair must produce one pending close and one
+unknown outcome. Assigning the old error to the new destination would
+misidentify the failing peer.
+
+The reader tests also verify that parallel refusals to the same endpoint
+aggregate into one row, repeated reads preserve counts, pending overflow is
+distinct from missing detail, and an invalid destination counts as omitted.
+Successful connections must never appear in the table. On kernels with time
+namespaces, the test repeats the parallel refusal case with a 3,700-second
+boot clock offset. Current keys must remain visible.
+
+For the installed-Agent replay, use the ordinary development build and
+[enable TCP outcomes](../../README.md#outbound-tcp-connection-outcomes)
+without PID collection. Compare client errors and completed attempts with
+the three charts and the sensitive `network-connection-failures` Function.
+Repeat at one and ten seconds. Check that `tcp_failure_coverage` reports
+`from <= scan_start <= scan_end == through < expires` in Unix microseconds.
+Record the time when the clients have finished and the kernel pending map
+is empty. Compare each row with the clients on the first successful scan
+whose `scan_start` follows that time. A scan that started earlier can show
+a count and completion times from different updates. Keep all attempts
+inside the retained window and reconcile row counts plus omissions with
+classified unsuccessful completions.
+See [the Debian results](../../validation-findings.md#outbound-tcp-connection-outcomes).
 
 ## Check per-process socket accounting
 
@@ -395,7 +454,7 @@ through sendfile and pipe-to-socket splice, then receives them through
 socket-to-pipe splice. UDP covers unconnected IPv4, native IPv6 and IPv4-mapped
 destinations, plus a connected sendfile case. Each UDP transfer must increment
 one call for the sender and one for the receiver, with TCP byte fields at zero.
-The test also checks the host counters, enumerates the real PID rows and
+The test enumerates the real PID rows and
 verifies that retired rows can be removed.
 
 ```sh
@@ -418,8 +477,7 @@ sudo env NETDATA_EBPF_TEST_SOCKET_COMPLETION=1 \
 ```
 
 On a BTF-enabled guest without the socket length tracepoints, run the following
-check instead. PID startup must name a missing hook, and host-only collection
-must still report TCP traffic.
+check instead. PID startup must name the missing hook.
 
 ```sh
 sudo env NETDATA_EBPF_TEST_SOCKET_NO_COMPLETION=1 \
@@ -478,8 +536,7 @@ drops packets on loopback in a new network namespace and waits for TCP_INFO to
 record a retransmission while a second process holds the connected descriptor.
 The test disables tail-loss probes in that namespace to exercise the kernel's
 retransmission timer directly.
-The host retransmission counter must increase and the only PID contribution
-must be the original send. The test restores packet delivery and verifies the
+The only PID contribution must be the original send. The test restores packet delivery and verifies the
 receiver gets the payload.
 
 ```sh

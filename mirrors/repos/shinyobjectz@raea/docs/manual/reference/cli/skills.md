@@ -2,7 +2,7 @@
 title: "raea skills"
 summary: "Install raea's agent skill where Claude Code, Codex, Kimi or Gemini read skills, with its MCP servers and hook."
 order: 128
-sources: ["engine/cli/src/skill.rs"]
+sources: ["apps/cli/src/skill.rs"]
 ---
 
 `raea skills install` copies the skill this raea ships into the folder an agent reads skills from, stamped with this

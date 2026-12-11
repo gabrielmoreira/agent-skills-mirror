@@ -478,9 +478,11 @@ empty run exited 1 with only "No stocks found matching all criteria", including 
 | `universe_fetch_failed` | the company-screener call returned `None` or a non-list body (HTTP/tier/network failure); a plan-restricted answer exits 1 with this code too | 1 |
 | `universe_empty` | the endpoint returned `[]`; a NASDAQ/NYSE universe above the market-cap floor is never genuinely empty | 1 |
 | `universe_missing_required_field:symbol` / `:price` / `:lastAnnualDividend` | rows exist but none carries a usable value for that field (non-blank text; finite number, `0` counts as present). Checked in that order | 1 |
-| `incomplete_evaluation` | the universe was usable, but at least one candidate never reached an explicit threshold decision: a symbol counts as evaluated only if a named criterion (P/E and P/B on usable values, income-statement depth, dividend CAGR on a well-shaped dividend response, yield, revenue, EPS or dividend stability) rejected it or it qualified. A failed, empty, error-object or wrongly shaped response, a rate-limit stop, a plan-restricted endpoint, or a `--use-finviz` symbol without a usable quote therefore all land here | 1 |
-| `all_candidates_rejected` | the universe was usable and every candidate was rejected by a named criterion on usable data; an ordinary quiet day. No output file is written, as before. Known limit: a decision is recorded when an analyzer returns its threshold result, so analyzers that fill a missing field inside a well-formed response with a default still count as evaluated (see #1000) | 0 |
+| `incomplete_evaluation` | the universe was usable, but at least one candidate never reached an explicit threshold decision: a symbol counts as evaluated only if a named criterion (P/E and P/B on usable values, income-statement depth, dividend CAGR on usable eligible dividend rows, yield, revenue, EPS or dividend stability) rejected it or it qualified. A failed, empty, error-object or wrongly shaped response, a rate-limit stop, a plan-restricted endpoint, or a `--use-finviz` symbol without a usable quote therefore all land here | 1 |
+| `all_candidates_rejected` | the universe was usable and every candidate was rejected by a named criterion on usable data; an ordinary quiet day. No output file is written, as before. | 0 |
 | *(fallback)* any other reason not in the table | none of the above matched | 1 |
+
+Missing/null/invalid eligible dividend amounts are unresolved rather than measured CAGR failures. In Gate 1, missing/invalid price or annual dividend marks the screen incomplete; reported zero remains measured. Revenue growth requires four finite numeric revenue observations before comparison. A valid empty dividend history remains a measured rejection. These checks cover the four paths in #1000; they are not an audit of every optional analyzer field.
 
 The `--use-finviz` pre-screen failure ("FINVIZ pre-screening failed or returned no
 results") is not a company-screener failure and keeps its existing ERROR and exit 1 with
@@ -501,9 +503,11 @@ screener fetch failure, so a provider outage looked like a quiet day. A row with
 | `universe_fetch_failed` | the company-screener call returned `None` or a non-list body; a plan-restricted answer exits 1 with this code too | 1 |
 | `universe_empty` | the endpoint returned `[]`; a universe above the $2B market-cap floor is never genuinely empty | 1 |
 | `universe_missing_required_field:symbol` / `:price` | rows exist but none carries a usable value (non-blank text; finite number) for that field. Checked in that order | 1 |
-| `incomplete_evaluation` | the universe was usable, but at least one candidate never reached an explicit threshold decision: a symbol counts as evaluated only if a named criterion (dividend CAGR or yield on a well-shaped dividend response, RSI, revenue or EPS growth, financial health on a non-empty balance sheet) rejected it or it qualified. A failed, error-object or wrongly shaped response, a missing price or price history, a rate-limit stop, a plan-restricted endpoint, or a `--use-finviz` symbol without a usable quote therefore all land here. A well-shaped `{"historical": []}` is a non-payer and a real rejection | 1 |
-| `all_candidates_rejected` | the universe was usable and every candidate was rejected by a named criterion on usable data; an ordinary quiet day. Known limit: a decision is recorded when an analyzer returns its threshold result, so analyzers that fill a missing field inside a well-formed response with a default still count as evaluated (see #1000) | 0 |
+| `incomplete_evaluation` | the universe was usable, but at least one candidate never reached an explicit threshold decision: a symbol counts as evaluated only if a named criterion (dividend CAGR or yield on usable eligible dividend rows, RSI, revenue or EPS growth, a measured financial-health failure) rejected it or it qualified. A failed, error-object or wrongly shaped response, a missing price or price history, a rate-limit stop, a plan-restricted endpoint, or a `--use-finviz` symbol without a usable quote therefore all land here. A well-shaped `{"historical": []}` is a non-payer and a real rejection | 1 |
+| `all_candidates_rejected` | the universe was usable and every candidate was rejected by a named criterion on usable data; an ordinary quiet day. | 0 |
 | *(fallback)* any other reason not in the table | none of the above matched | 1 |
+
+Missing/null/invalid eligible dividend amounts are unresolved. Missing debt/equity or unavailable current-ratio evidence alone keeps financial health unresolved, without adding to `health_excluded`. A measured non-positive equity, high D/E or low current ratio still rejects the candidate, even if another health measurement is unavailable (#1000).
 
 The `--use-finviz` "No stocks found in FINVIZ pre-screening" ERROR keeps its exit 1 with no
 reason line.
@@ -637,6 +641,30 @@ below.
 A run with at least one candidate emits no line and keeps exit 0 even if other symbols
 could not be evaluated; those are still listed in `data_quality`. Before this change an
 empty run always exited 0.
+
+**canslim-screener** (`screen_canslim.py`, `_ZERO_RESULT_REASONS`). The universe is a
+fixed list (`DEFAULT_UNIVERSE` or `--universe`), not the company screener. There is no
+threshold rejection: every symbol `analyze_stock` analyzes is ranked, and it returns
+`None` only on a data failure, recorded in `not_evaluated`. An empty ranking is
+therefore always a data failure, and canslim has no exit-0 zero-result code. The two
+market codes keep their existing `ERROR:` message and exit before any report is
+written. For an empty ranking the RS price gap early exit also writes no report; any
+other empty ranking writes both reports (with verdict `not_evaluable`), then prints the
+code and exits 1. A missing API key is a configuration error and carries no code.
+
+| Code | Condition | Exit |
+|---|---|---|
+| `market_quote_fetch_failed` | the `^GSPC` quote came back empty | 1 |
+| `market_quote_missing_required_field:price` | the quote came back but has no usable S&P 500 price | 1 |
+| `incomplete_evaluation` | no symbol could be evaluated (includes the RS price gap exit) | 1 |
+| *(fallback)* any other reason not in the table | none of the above matched | 1 |
+
+A run with at least one ranked symbol emits no line and exits 0 even when coverage is
+partial; the gap is reported in `evaluation_coverage`. Before this change an empty
+ranking exited 0.
+
+With canslim-screener covered, every consumer in the #969 inventory either emits these
+codes or is recorded as not affected.
 
 ## Ownership table (this slice)
 
@@ -1026,10 +1054,6 @@ by decision, not by omission.
 
 - Providers still without contracts: none of the providers listed in #966. Binance (offline-only, see "Binance funding contract"), Alpaca (offline-only, see "Alpaca contracts"), yfinance and FXMacroData (see "yfinance download contracts" and "FXMacroData calendar contract") are covered. CoinGecko coverage includes the three endpoints consumed by crypto-regime-analyzer: coins/markets, global and bitcoin market_chart. Other providers and cross-asset/operational acceptance remain separate.
 - Every `/stable` endpoint above marked ❌ in the "Covered in slice 1" column.
-- Zero-result reason codes for the `company-screener` consumers (slice 2b — the
-  inventory above is 2b's prerequisite and was delivered in 2a).
-- Zero-result reason codes for consumers other than earnings-trade-analyzer and
-  pead-screener (outside the slice-1 scope note below).
 - Fixing the `earnings-calendar` `time` gap (#352) — only documented here.
 - Promoting the canary to fail-closed.
 - `skills-index.yaml` schema changes.

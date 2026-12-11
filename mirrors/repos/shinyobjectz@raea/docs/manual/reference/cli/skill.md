@@ -2,7 +2,7 @@
 title: "raea skill"
 summary: "Print the agent skill this raea ships, matched to its version, or one of its references."
 order: 127
-sources: ["engine/cli/src/skill.rs"]
+sources: ["apps/cli/src/skill.rs"]
 ---
 
 `raea skill` prints the raea skill, the instructions agents read to work with raea, exactly as this version ships it.

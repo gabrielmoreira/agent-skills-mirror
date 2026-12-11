@@ -135,7 +135,7 @@ Waiting-screen rules (one channel, progress follows the backend) live in [layout
 
 **Mobile.** Every stack uses expo-router's native `Stack` with the platform push and pop. Write no custom screen animation. The root `index` redirect has `animation: 'none'`. Feedback is a toast (`useToast()`), never `Alert.alert`.
 
-**Deck.** Never mount or unmount on a build step. Every element is in the DOM from the first frame, ghosted, and a step raises its opacity (`transition-opacity duration-slower`, ghost at the low-opacity step). The ghost opacity is the engine's value. Never write a local opacity class for a ghost: import the engine helper, and if the engine does not export it, flag it under Guesses and do not copy the value (Q28). Connector rails never fully fade. Only ghosted nodes drop further. A travelling packet (`Link fire`) is the one element that mounts for its step. Caption carries the sentence that changes per step. About 20 seconds of narration per build step. Films run at 60fps on a 120 BPM bar grid, one bar = 120 frames, and every frame is a pure function of the frame number (`kortix-presentation/references/films.md`).
+**Films.** Films run at 60fps on a 120 BPM bar grid, one bar = 120 frames, and every frame is a pure function of the frame number (`kortix-film`).
 
 **Marketing.** An intro animation plays once per visit and must not replay on back-navigation. One hero moment per viewport.
 

@@ -2,7 +2,7 @@
 
 > **Recommended path:** let Codex or Claude inspect the project, search and read the complete AAS catalog, and choose the exact skills. AAS Core records and validates that agent-owned selection.
 
-> For GitHub installations, use the [GitHub installation and update guide](getting-started.md#install-and-update-without-npm). npm commands require a version already published to npm.
+> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
 
 ## Primary workflow: agent-first composition
 
@@ -39,9 +39,9 @@ If you came in through a **Claude Code** or **Codex** plugin instead of AAS Core
 
 ### What direct distribution provides
 
-When you ran `npx aas_core@22.0.0` or cloned the repository, you:
+When you installed skills from GitHub or cloned the repository, you:
 
-✅ **Downloaded 3,412+ skill files** to your computer (default: `~/.agents/skills/`; or a custom path like `~/.agent/skills/` if you used `--path`)
+✅ **Downloaded 3,434+ skill files** to your computer (default: `~/.agents/skills/`; or a custom path like `~/.agent/skills/` if you used `--path`)
 ✅ **Made them available** to your AI assistant
 ❌ **Did NOT enable them all automatically** (they're just sitting there, waiting)
 
@@ -233,7 +233,7 @@ Let's actually use a skill right now. Follow these steps:
 
 ## Direct-install Step 5: Pick Skills Manually
 
-Don't try to use all 3,412+ skills at once. Here's a sensible approach:
+Don't try to use all 3,434+ skills at once. Here's a sensible approach:
 
 If you want a tool-specific starting point before choosing skills, use:
 
@@ -360,11 +360,11 @@ Usually no, but if your AI doesn't recognize a skill:
 
 1. Try restarting your IDE/CLI
 2. Check the installation path matches your tool
-3. Try the explicit path: `npx aas_core@22.0.0 --claude` (or `--cursor`, `--gemini`, etc.)
+3. Try the explicit path: `node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --claude` (or `--cursor`, `--gemini`, etc.)
 
 ### "Can I load all skills into the model at once?"
 
-No. Even though you have 3,412+ skills installed locally, you should **not** concatenate every `SKILL.md` into a single system prompt or context block.
+No. Even though you have 3,434+ skills installed locally, you should **not** concatenate every `SKILL.md` into a single system prompt or context block.
 
 The intended pattern is:
 
@@ -415,9 +415,9 @@ Use @skill-creator to help me build a custom skill for [your task]
 
 ## Next Steps
 
-For the Core-first path:
+For the full-catalog workflow:
 
-1. Configure the local MCP with the [AAS Core guide](aas-core.md).
+1. Set up the local MCP from a [GitHub release checkout](getting-started.md#prepare-the-github-release-checkout), then verify the connection in [Codex](codex-cli-skills.md) or [Claude Code](claude-code-skills.md).
 2. Ask the agent to search the complete catalog, choose exact IDs, and explain its selection.
 3. Review `aas-stack.json`, validate it, and preview the plan.
 

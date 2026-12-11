@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `metalbear-co/mirrord` — 26 default patterns, 3 followed patterns, 95 file(s) materialized.
+Mirror of `metalbear-co/mirrord` — 26 default patterns, 2 followed patterns, 95 file(s) materialized.
 
 ## Metadata
 
@@ -17,7 +17,7 @@ Mirror of `metalbear-co/mirrord` — 26 default patterns, 3 followed patterns, 9
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 3 |
+| Followed pats | 2 |
 | Files         | 95 |
 
 ## Default Sparse Patterns  *(included from config)*
@@ -53,7 +53,6 @@ Mirror of `metalbear-co/mirrord` — 26 default patterns, 3 followed patterns, 9
 
 - `CONTRIBUTING.md`
 - `STYLE.md`
-- `xtask/README.md`
 
 ## File Index
 
@@ -90,72 +89,72 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`skills/assets/mirrord-icon.png`](skills/assets/mirrord-icon.png) |
 | 28 | ✓ | [`skills/assets/mirrord-logo-square.png`](skills/assets/mirrord-logo-square.png) |
 | 29 | ✓ | [`skills/assets/mirrord-logo-square.svg`](skills/assets/mirrord-logo-square.svg) |
-| 30 | ✓ | [`skills/CONTRIBUTING.md`](skills/CONTRIBUTING.md) |
-| 31 | ✓ | [`skills/install.sh`](skills/install.sh) |
-| 32 | ✓ | [`skills/LICENSE`](skills/LICENSE) |
-| 33 | ✓ | [`skills/ports/cline/.clinerules`](skills/ports/cline/.clinerules) |
-| 34 | ✓ | [`skills/ports/github-copilot/copilot-instructions.md`](skills/ports/github-copilot/copilot-instructions.md) |
-| 35 | ✓ | [`skills/ports/README.md`](skills/ports/README.md) |
-| 36 | ✓ | [`skills/README.md`](skills/README.md) |
-| 37 | ✓ | [`skills/skills/mirrord-beyond/README.md`](skills/skills/mirrord-beyond/README.md) |
-| 38 | ✓ | [`skills/skills/mirrord-beyond/references/ecs-setup.md`](skills/skills/mirrord-beyond/references/ecs-setup.md) |
-| 39 | ✓ | [`skills/skills/mirrord-beyond/references/troubleshooting.md`](skills/skills/mirrord-beyond/references/troubleshooting.md) |
-| 40 | ✓ | [`skills/skills/mirrord-beyond/SKILL.md`](skills/skills/mirrord-beyond/SKILL.md) |
-| 41 | ✓ | [`skills/skills/mirrord-chaos/README.md`](skills/skills/mirrord-chaos/README.md) |
-| 42 | ✓ | [`skills/skills/mirrord-chaos/SKILL.md`](skills/skills/mirrord-chaos/SKILL.md) |
-| 43 | ✓ | [`skills/skills/mirrord-ci/README.md`](skills/skills/mirrord-ci/README.md) |
-| 44 | ✓ | [`skills/skills/mirrord-ci/references/troubleshooting.md`](skills/skills/mirrord-ci/references/troubleshooting.md) |
-| 45 | ✓ | [`skills/skills/mirrord-ci/SKILL.md`](skills/skills/mirrord-ci/SKILL.md) |
-| 46 | ✓ | [`skills/skills/mirrord-config/README.md`](skills/skills/mirrord-config/README.md) |
-| 47 | ✓ | [`skills/skills/mirrord-config/references/configuration.md`](skills/skills/mirrord-config/references/configuration.md) |
-| 48 | ✓ | [`skills/skills/mirrord-config/references/fs-mode-internals.md`](skills/skills/mirrord-config/references/fs-mode-internals.md) |
-| 49 | ✓ | [`skills/skills/mirrord-config/references/schema.json`](skills/skills/mirrord-config/references/schema.json) |
-| 50 | ✓ | [`skills/skills/mirrord-config/SKILL.md`](skills/skills/mirrord-config/SKILL.md) |
-| 51 | ✓ | [`skills/skills/mirrord-db-branching/README.md`](skills/skills/mirrord-db-branching/README.md) |
-| 52 | ✓ | [`skills/skills/mirrord-db-branching/references/troubleshooting.md`](skills/skills/mirrord-db-branching/references/troubleshooting.md) |
-| 53 | ✓ | [`skills/skills/mirrord-db-branching/SKILL.md`](skills/skills/mirrord-db-branching/SKILL.md) |
-| 54 | ✓ | [`skills/skills/mirrord-header-propagation/README.md`](skills/skills/mirrord-header-propagation/README.md) |
-| 55 | ✓ | [`skills/skills/mirrord-header-propagation/references/libraries.md`](skills/skills/mirrord-header-propagation/references/libraries.md) |
-| 56 | ✓ | [`skills/skills/mirrord-header-propagation/references/propagation-layer.md`](skills/skills/mirrord-header-propagation/references/propagation-layer.md) |
-| 57 | ✓ | [`skills/skills/mirrord-header-propagation/references/storage-handoffs.md`](skills/skills/mirrord-header-propagation/references/storage-handoffs.md) |
-| 58 | ✓ | [`skills/skills/mirrord-header-propagation/SKILL.md`](skills/skills/mirrord-header-propagation/SKILL.md) |
-| 59 | ✓ | [`skills/skills/mirrord-kafka/references/kafka-client-config-crd.md`](skills/skills/mirrord-kafka/references/kafka-client-config-crd.md) |
-| 60 | ✓ | [`skills/skills/mirrord-kafka/references/kafka-topics-consumer-crd.md`](skills/skills/mirrord-kafka/references/kafka-topics-consumer-crd.md) |
-| 61 | ✓ | [`skills/skills/mirrord-kafka/references/known-issues.md`](skills/skills/mirrord-kafka/references/known-issues.md) |
-| 62 | ✓ | [`skills/skills/mirrord-kafka/references/mirrord-property-list-crd.md`](skills/skills/mirrord-kafka/references/mirrord-property-list-crd.md) |
-| 63 | ✓ | [`skills/skills/mirrord-kafka/references/mirrord-split-config-crd.md`](skills/skills/mirrord-kafka/references/mirrord-split-config-crd.md) |
-| 64 | ✓ | [`skills/skills/mirrord-kafka/SKILL.md`](skills/skills/mirrord-kafka/SKILL.md) |
-| 65 | ✓ | [`skills/skills/mirrord-operator/README.md`](skills/skills/mirrord-operator/README.md) |
-| 66 | ✓ | [`skills/skills/mirrord-operator/references/helm-values.md`](skills/skills/mirrord-operator/references/helm-values.md) |
-| 67 | ✓ | [`skills/skills/mirrord-operator/references/troubleshooting.md`](skills/skills/mirrord-operator/references/troubleshooting.md) |
-| 68 | ✓ | [`skills/skills/mirrord-operator/references/values.yaml`](skills/skills/mirrord-operator/references/values.yaml) |
-| 69 | ✓ | [`skills/skills/mirrord-operator/SKILL.md`](skills/skills/mirrord-operator/SKILL.md) |
-| 70 | ✓ | [`skills/skills/mirrord-prev-env/README.md`](skills/skills/mirrord-prev-env/README.md) |
-| 71 | ✓ | [`skills/skills/mirrord-prev-env/SKILL.md`](skills/skills/mirrord-prev-env/SKILL.md) |
-| 72 | ✓ | [`skills/skills/mirrord-propagation-discovery/README.md`](skills/skills/mirrord-propagation-discovery/README.md) |
-| 73 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/carriers.md`](skills/skills/mirrord-propagation-discovery/references/carriers.md) |
-| 74 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/filter-recipes.md`](skills/skills/mirrord-propagation-discovery/references/filter-recipes.md) |
-| 75 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/identifier-catalog.md`](skills/skills/mirrord-propagation-discovery/references/identifier-catalog.md) |
-| 76 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/reading-dumps.md`](skills/skills/mirrord-propagation-discovery/references/reading-dumps.md) |
-| 77 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/report-template.md`](skills/skills/mirrord-propagation-discovery/references/report-template.md) |
-| 78 | ✓ | [`skills/skills/mirrord-propagation-discovery/scripts/dump_stats.py`](skills/skills/mirrord-propagation-discovery/scripts/dump_stats.py) |
-| 79 | ✓ | [`skills/skills/mirrord-propagation-discovery/scripts/request_recorder.py`](skills/skills/mirrord-propagation-discovery/scripts/request_recorder.py) |
-| 80 | ✓ | [`skills/skills/mirrord-propagation-discovery/SKILL.md`](skills/skills/mirrord-propagation-discovery/SKILL.md) |
-| 81 | ✓ | [`skills/skills/mirrord-quickstart/README.md`](skills/skills/mirrord-quickstart/README.md) |
-| 82 | ✓ | [`skills/skills/mirrord-quickstart/SKILL.md`](skills/skills/mirrord-quickstart/SKILL.md) |
-| 83 | ✓ | [`skills/skills/mirrord-replay/README.md`](skills/skills/mirrord-replay/README.md) |
-| 84 | ✓ | [`skills/skills/mirrord-replay/SKILL.md`](skills/skills/mirrord-replay/SKILL.md) |
-| 85 | ✓ | [`skills/skills/mirrord-temporal/README.md`](skills/skills/mirrord-temporal/README.md) |
-| 86 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-property-list.md`](skills/skills/mirrord-temporal/references/temporal-property-list.md) |
-| 87 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-split-config.md`](skills/skills/mirrord-temporal/references/temporal-split-config.md) |
-| 88 | ✓ | [`skills/skills/mirrord-temporal/SKILL.md`](skills/skills/mirrord-temporal/SKILL.md) |
-| 89 | ✓ | [`skills/skills/mirrord-up/README.md`](skills/skills/mirrord-up/README.md) |
-| 90 | ✓ | [`skills/skills/mirrord-up/references/schema.json`](skills/skills/mirrord-up/references/schema.json) |
-| 91 | ✓ | [`skills/skills/mirrord-up/SKILL.md`](skills/skills/mirrord-up/SKILL.md) |
-| 92 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 93 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 94 | → | [`STYLE.md`](STYLE.md) |
-| 95 | → | [`xtask/README.md`](xtask/README.md) |
+| 30 | ✓ | [`skills/BUILD.bazel`](skills/BUILD.bazel) |
+| 31 | ✓ | [`skills/CONTRIBUTING.md`](skills/CONTRIBUTING.md) |
+| 32 | ✓ | [`skills/install.sh`](skills/install.sh) |
+| 33 | ✓ | [`skills/LICENSE`](skills/LICENSE) |
+| 34 | ✓ | [`skills/ports/cline/.clinerules`](skills/ports/cline/.clinerules) |
+| 35 | ✓ | [`skills/ports/github-copilot/copilot-instructions.md`](skills/ports/github-copilot/copilot-instructions.md) |
+| 36 | ✓ | [`skills/ports/README.md`](skills/ports/README.md) |
+| 37 | ✓ | [`skills/README.md`](skills/README.md) |
+| 38 | ✓ | [`skills/skills/mirrord-beyond/README.md`](skills/skills/mirrord-beyond/README.md) |
+| 39 | ✓ | [`skills/skills/mirrord-beyond/references/ecs-setup.md`](skills/skills/mirrord-beyond/references/ecs-setup.md) |
+| 40 | ✓ | [`skills/skills/mirrord-beyond/references/troubleshooting.md`](skills/skills/mirrord-beyond/references/troubleshooting.md) |
+| 41 | ✓ | [`skills/skills/mirrord-beyond/SKILL.md`](skills/skills/mirrord-beyond/SKILL.md) |
+| 42 | ✓ | [`skills/skills/mirrord-chaos/README.md`](skills/skills/mirrord-chaos/README.md) |
+| 43 | ✓ | [`skills/skills/mirrord-chaos/SKILL.md`](skills/skills/mirrord-chaos/SKILL.md) |
+| 44 | ✓ | [`skills/skills/mirrord-ci/README.md`](skills/skills/mirrord-ci/README.md) |
+| 45 | ✓ | [`skills/skills/mirrord-ci/references/troubleshooting.md`](skills/skills/mirrord-ci/references/troubleshooting.md) |
+| 46 | ✓ | [`skills/skills/mirrord-ci/SKILL.md`](skills/skills/mirrord-ci/SKILL.md) |
+| 47 | ✓ | [`skills/skills/mirrord-config/README.md`](skills/skills/mirrord-config/README.md) |
+| 48 | ✓ | [`skills/skills/mirrord-config/references/configuration.md`](skills/skills/mirrord-config/references/configuration.md) |
+| 49 | ✓ | [`skills/skills/mirrord-config/references/fs-mode-internals.md`](skills/skills/mirrord-config/references/fs-mode-internals.md) |
+| 50 | ✓ | [`skills/skills/mirrord-config/references/schema.json`](skills/skills/mirrord-config/references/schema.json) |
+| 51 | ✓ | [`skills/skills/mirrord-config/SKILL.md`](skills/skills/mirrord-config/SKILL.md) |
+| 52 | ✓ | [`skills/skills/mirrord-db-branching/README.md`](skills/skills/mirrord-db-branching/README.md) |
+| 53 | ✓ | [`skills/skills/mirrord-db-branching/references/troubleshooting.md`](skills/skills/mirrord-db-branching/references/troubleshooting.md) |
+| 54 | ✓ | [`skills/skills/mirrord-db-branching/SKILL.md`](skills/skills/mirrord-db-branching/SKILL.md) |
+| 55 | ✓ | [`skills/skills/mirrord-header-propagation/README.md`](skills/skills/mirrord-header-propagation/README.md) |
+| 56 | ✓ | [`skills/skills/mirrord-header-propagation/references/libraries.md`](skills/skills/mirrord-header-propagation/references/libraries.md) |
+| 57 | ✓ | [`skills/skills/mirrord-header-propagation/references/propagation-layer.md`](skills/skills/mirrord-header-propagation/references/propagation-layer.md) |
+| 58 | ✓ | [`skills/skills/mirrord-header-propagation/references/storage-handoffs.md`](skills/skills/mirrord-header-propagation/references/storage-handoffs.md) |
+| 59 | ✓ | [`skills/skills/mirrord-header-propagation/SKILL.md`](skills/skills/mirrord-header-propagation/SKILL.md) |
+| 60 | ✓ | [`skills/skills/mirrord-kafka/references/kafka-client-config-crd.md`](skills/skills/mirrord-kafka/references/kafka-client-config-crd.md) |
+| 61 | ✓ | [`skills/skills/mirrord-kafka/references/kafka-topics-consumer-crd.md`](skills/skills/mirrord-kafka/references/kafka-topics-consumer-crd.md) |
+| 62 | ✓ | [`skills/skills/mirrord-kafka/references/known-issues.md`](skills/skills/mirrord-kafka/references/known-issues.md) |
+| 63 | ✓ | [`skills/skills/mirrord-kafka/references/mirrord-property-list-crd.md`](skills/skills/mirrord-kafka/references/mirrord-property-list-crd.md) |
+| 64 | ✓ | [`skills/skills/mirrord-kafka/references/mirrord-split-config-crd.md`](skills/skills/mirrord-kafka/references/mirrord-split-config-crd.md) |
+| 65 | ✓ | [`skills/skills/mirrord-kafka/SKILL.md`](skills/skills/mirrord-kafka/SKILL.md) |
+| 66 | ✓ | [`skills/skills/mirrord-operator/README.md`](skills/skills/mirrord-operator/README.md) |
+| 67 | ✓ | [`skills/skills/mirrord-operator/references/helm-values.md`](skills/skills/mirrord-operator/references/helm-values.md) |
+| 68 | ✓ | [`skills/skills/mirrord-operator/references/troubleshooting.md`](skills/skills/mirrord-operator/references/troubleshooting.md) |
+| 69 | ✓ | [`skills/skills/mirrord-operator/references/values.yaml`](skills/skills/mirrord-operator/references/values.yaml) |
+| 70 | ✓ | [`skills/skills/mirrord-operator/SKILL.md`](skills/skills/mirrord-operator/SKILL.md) |
+| 71 | ✓ | [`skills/skills/mirrord-prev-env/README.md`](skills/skills/mirrord-prev-env/README.md) |
+| 72 | ✓ | [`skills/skills/mirrord-prev-env/SKILL.md`](skills/skills/mirrord-prev-env/SKILL.md) |
+| 73 | ✓ | [`skills/skills/mirrord-propagation-discovery/README.md`](skills/skills/mirrord-propagation-discovery/README.md) |
+| 74 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/carriers.md`](skills/skills/mirrord-propagation-discovery/references/carriers.md) |
+| 75 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/filter-recipes.md`](skills/skills/mirrord-propagation-discovery/references/filter-recipes.md) |
+| 76 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/identifier-catalog.md`](skills/skills/mirrord-propagation-discovery/references/identifier-catalog.md) |
+| 77 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/reading-dumps.md`](skills/skills/mirrord-propagation-discovery/references/reading-dumps.md) |
+| 78 | ✓ | [`skills/skills/mirrord-propagation-discovery/references/report-template.md`](skills/skills/mirrord-propagation-discovery/references/report-template.md) |
+| 79 | ✓ | [`skills/skills/mirrord-propagation-discovery/scripts/dump_stats.py`](skills/skills/mirrord-propagation-discovery/scripts/dump_stats.py) |
+| 80 | ✓ | [`skills/skills/mirrord-propagation-discovery/scripts/request_recorder.py`](skills/skills/mirrord-propagation-discovery/scripts/request_recorder.py) |
+| 81 | ✓ | [`skills/skills/mirrord-propagation-discovery/SKILL.md`](skills/skills/mirrord-propagation-discovery/SKILL.md) |
+| 82 | ✓ | [`skills/skills/mirrord-quickstart/README.md`](skills/skills/mirrord-quickstart/README.md) |
+| 83 | ✓ | [`skills/skills/mirrord-quickstart/SKILL.md`](skills/skills/mirrord-quickstart/SKILL.md) |
+| 84 | ✓ | [`skills/skills/mirrord-replay/README.md`](skills/skills/mirrord-replay/README.md) |
+| 85 | ✓ | [`skills/skills/mirrord-replay/SKILL.md`](skills/skills/mirrord-replay/SKILL.md) |
+| 86 | ✓ | [`skills/skills/mirrord-temporal/README.md`](skills/skills/mirrord-temporal/README.md) |
+| 87 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-property-list.md`](skills/skills/mirrord-temporal/references/temporal-property-list.md) |
+| 88 | ✓ | [`skills/skills/mirrord-temporal/references/temporal-split-config.md`](skills/skills/mirrord-temporal/references/temporal-split-config.md) |
+| 89 | ✓ | [`skills/skills/mirrord-temporal/SKILL.md`](skills/skills/mirrord-temporal/SKILL.md) |
+| 90 | ✓ | [`skills/skills/mirrord-up/README.md`](skills/skills/mirrord-up/README.md) |
+| 91 | ✓ | [`skills/skills/mirrord-up/references/schema.json`](skills/skills/mirrord-up/references/schema.json) |
+| 92 | ✓ | [`skills/skills/mirrord-up/SKILL.md`](skills/skills/mirrord-up/SKILL.md) |
+| 93 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 94 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 95 | → | [`STYLE.md`](STYLE.md) |
 
 ---
 

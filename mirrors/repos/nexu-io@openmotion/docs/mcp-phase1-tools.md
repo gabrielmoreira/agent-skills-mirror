@@ -7,6 +7,10 @@
 
 Skill 是指导文档，与公开 Tool 数量分开。本次后续命名与分发对齐后，一期装入 openmotion-production、openmotion-director、openmotion-template-to-video、openmotion-recreate、openmotion-video-to-template 五个创作入口及其参考，以及按需支撑多模态素材生成的 openmotion-media。模板使用与视频转模板保留已有实际流程；openmotion-recreate 包含实际复刻流程，规则与测量脚本随 Skill 分发，不新增自动创作算法或 Tool。原九个工程 Tool 保留，本次新增目录获取和模板详情入口；详见 [Skill 路由与能力边界](skills.md)。
 
+## Program client HTTP identification
+
+Use the maintained [cloud connection guide](install.md#program-client-identification) and `shared/program-user-agent.ts` when implementing an official HTTP transport. Keep the existing software/host marker alongside the `OpenDesign-MCP/<major.minor>`, `OpenDesign-CLI/<major.minor>`, or `OpenDesign-Skill/<major.minor>` declaration, without user, device, installation, or credential identifiers. Local stdio clients have no HTTP User-Agent; externally managed MCP hosts continue sending their own headers and standard initialize clientInfo. A Skill invoking MCP is an MCP request, not a separate Skill HTTP request. These declarations are not used for authorization.
+
 ## Shared template guide pages
 
 Every catalog `preview.html` URL uses the maintained guide interface. It preserves that entry's own authored sequence, declared parameters, timing, reference film, rules and frames. The authored examples are motion illustrations, not verified reconstructions of the reference films. Entries without the supported declaration retain their own source preview and Agent handoff; no substitute film or unsupported trial fields are inserted. `?raw=1` and `motion.md` preserve the original source bytes.

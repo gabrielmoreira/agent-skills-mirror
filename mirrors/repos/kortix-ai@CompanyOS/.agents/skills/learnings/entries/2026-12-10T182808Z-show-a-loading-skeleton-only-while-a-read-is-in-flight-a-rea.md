@@ -1,0 +1,13 @@
+---
+recorded: 2026-12-10T18:28:08Z
+incident_date: 2026-12-10
+---
+# Show a loading skeleton only while a read is in flight: a read that answered without the item the view needs is an error with Retry, and a row only an API process can make is made by the read that needs it
+
+**Rule:** Gate a skeleton on a read that is in flight (`isLoading`), never on "the item is not in the data yet". When every read the view waits on has answered (success, `403`, `404`, network error) and the item is still missing, render an error with **Retry**, or the "who sets this" text for a `403`. A row that only an API process can make (the `kortix` connector: its tool list is the route registry, which the worker never installs) is made by the read that needs it (`ensurePlatformConnectors`), never left to the worker's sweep. That read creates the row and changes nothing else (`materializeOnly`): a read never runs the sync's removals, triggers or policies.
+
+**Trigger surface:** Writing a UI condition such as `!a || !b || !ready ? <Skeleton/>`, or a view that finds one item (`find((c) => c.slug === …)`) in a list query's data. Adding a platform row that the worker's connector sweep skips (`sync.ts` `kortixNotReady && !ex`).
+
+**Incident:** 2026-12-10, prod v0.18.4. An agent's **Access › Agents** and **Access › Kortix API** views showed three skeleton rows forever. 4 of 6 prod workspaces checked had no `kortix` connector row: the worker's sweep cannot make it, and no web-side sync had run since the workspace was created. The access read answered `200` with no `kortix` cell, so `!kortixCell` held forever. Two more endless states in the same view: the role read never settled for an agent with no identity, and a viewer without `project.connector.write` got `403` and a skeleton. Fixed in #14135. The v0.18.6 release suite then failed 4 of 857 flows: the read ran a whole sync, which deleted connector rows that `kortix.yaml` did not declare. Fixed with `materializeOnly`.
+
+**Enforcement:** flow `CONN-AGENT-ACCESS` deletes the workspace's `kortix` row and expects the agent access read to list `kortix` and make the row again (red against the old code: `{"agent":"steward","connectors":[]}`). `apps/api/src/connectors/kortix-agent/ensure.test.ts` pins one shared sync, `materializeOnly` on the read path only, no sync without the route registry, and no throw. Flows `CONN-45`, `CONN-27` and `CONN-31` seed undeclared rows and list them (red without `materializeOnly`). The UI half has none yet: a lint rule that flags a `Skeleton` branch whose condition reads query data and no `isLoading`/`fetchStatus`.

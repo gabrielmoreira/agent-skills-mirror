@@ -76,3 +76,142 @@ suspend fun runHybridGeneration() {
     Log.d(TAG, "Source: ${response.inferenceSource} (onDevice=$usedOnDevice): ${response.text}")
 }
 ```
+
+## iOS (Swift)
+
+Official documentation:
+[Access Gemini models using Apple's Foundation Models framework](https://firebase.google.com/docs/ai-logic/apple-foundation-models-framework/get-started.md.txt)
+
+Apple platforms do not ship Gemini Nano; instead, local inference uses Apple's
+on-device `FoundationModels` framework on Apple Intelligence–enabled devices.
+
+In `firebase-ios-sdk` v13.0.0+ (iOS 27+ / macOS 27+), use
+`ai.geminiLanguageModel(name:)`, which conforms to Apple's
+`FoundationModels.LanguageModel` protocol so you can route between Apple's
+on-device `SystemLanguageModel.default` and a cloud Gemini model with the same
+`LanguageModelSession` API. **Requires Xcode 27** (the API is only compiled
+under `#if compiler(>=6.4) && canImport(FoundationModels)`) and is marked
+`@available(iOS 27.0, macOS 27.0, *)`, so apps with an earlier deployment target
+must wrap the call site in `if #available(...)`:
+
+```swift
+import FirebaseAILogic
+import FoundationModels
+
+let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+
+// [AGENT] Replace "<latest_supported_model>" with the latest model applicable for the use case from https://firebase.google.com/docs/ai-logic/models.md.txt (do not use deprecated models)
+if #available(iOS 27.0, macOS 27.0, *) {
+    let cloudModel = ai.geminiLanguageModel(name: "<latest_supported_model>")
+
+    // Route to Apple's on-device model when available, or fall back to cloud Gemini:
+    let session: LanguageModelSession
+    if SystemLanguageModel.default.isAvailable {
+        session = LanguageModelSession(model: SystemLanguageModel.default)
+    } else {
+        session = LanguageModelSession(model: cloudModel)
+    }
+    let response = try await session.respond(to: "Write a haiku about offline-first apps.")
+    print(response.content)
+} else {
+    // Earlier OS versions: use the standard cloud model directly.
+    let model = ai.generativeModel(modelName: "<latest_supported_model>")
+    let response = try await model.generateContent("Write a haiku about offline-first apps.")
+    print(response.text ?? "No text in response.")
+}
+```
+
+> [!WARNING] **`HybridModel` and `GenerativeModelSession` were removed in
+> `firebase-ios-sdk` v13.0.0.** Do **not** use `HybridModel`,
+> `GenerativeModelSession`, or `FirebaseAI.SystemLanguageModel`—ignore older
+> samples or docs (such as `hybrid/ios/get-started`) that still reference them,
+> and use `ai.geminiLanguageModel(name:)` above instead.
+
+## Flutter (Dart)
+
+Hybrid on-device inference is not available via Firebase AI Logic on Flutter
+(including Flutter web); the `firebase_ai` package always calls the cloud-hosted
+Gemini API. See https://firebase.google.com/docs/ai-logic/hybrid.md.txt.
+
+## Web (JavaScript)
+
+Official documentation:
+[Get started with hybrid inference on Web](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started.md.txt)
+
+On Web, on-device inference uses Chrome's built-in
+[Prompt API](https://developer.chrome.com/docs/ai/prompt-api) on Chrome on
+Desktop (see the official guide above for current Chrome version and hardware
+requirements). For local development, enable
+`chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` and restart
+Chrome.
+
+Create the hybrid model with `mode: InferenceMode.PREFER_ON_DEVICE`, call
+`initializeDeviceModel()` on or after an end-user interaction (and before the
+first request) to download and initialize Gemini Nano, then call
+`generateContent` and inspect `result.response.inferenceSource`. Downloading the
+on-device model can take several minutes; while a download is in progress,
+`PREFER_ON_DEVICE` requests fall back to the cloud-hosted model and
+`ONLY_ON_DEVICE` requests wait for the download to finish (if
+`initializeDeviceModel()` has not been called yet when a download is needed,
+`ONLY_ON_DEVICE` throws `AIError` with `DEVICE_MODEL_NOT_INITIALIZED`, and
+unsupported browsers or Node throw `API_NOT_ENABLED`):
+
+```javascript
+import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource } from "firebase/ai";
+
+// Initialize the Gemini Developer API backend service.
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+
+const hybridModel = getGenerativeModel(ai, {
+  mode: InferenceMode.PREFER_ON_DEVICE,
+});
+
+// Call initializeDeviceModel() on or after an end-user interaction (e.g. button click)
+document.querySelector("#generate").addEventListener("click", async () => {
+  await hybridModel.initializeDeviceModel((progress) => {
+    console.log(`On-device model download progress: ${Math.round(progress * 100)}%`);
+  });
+
+  const prompt = "Write a story about a magic backpack.";
+  const result = await hybridModel.generateContent(prompt);
+
+  // Compare with InferenceSource.ON_DEVICE ("on_device") or InferenceSource.IN_CLOUD ("in_cloud")
+  const usedOnDevice = result.response.inferenceSource === InferenceSource.ON_DEVICE;
+  console.log(`Source: ${result.response.inferenceSource} (onDevice=${usedOnDevice})`);
+  console.log(result.response.text());
+});
+```
+
+To override the SDK's default cloud-hosted fallback model or request structured
+output from both paths, configure `inCloudParams` and `onDeviceParams` together
+(when you pass `inCloudParams`, you must also set its `model`; otherwise the SDK
+throws a `NO_MODEL` error):
+
+```javascript
+import { getGenerativeModel, InferenceMode, Schema } from "firebase/ai";
+
+const jsonSchema = Schema.object({
+  properties: { name: Schema.string(), species: Schema.string() },
+});
+
+// [AGENT] Replace "<latest_supported_model>" with the latest model applicable for the use case from https://firebase.google.com/docs/ai-logic/models.md.txt (do not use deprecated models)
+const hybridModel = getGenerativeModel(ai, {
+  mode: InferenceMode.PREFER_ON_DEVICE,
+  // Cloud-hosted model settings (overrides the SDK's default cloud model)
+  inCloudParams: {
+    model: "<latest_supported_model>",
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseSchema: jsonSchema,
+    },
+  },
+  // On-device model settings (Chrome Prompt API options)
+  onDeviceParams: {
+    promptOptions: { responseConstraint: jsonSchema },
+  },
+});
+```
+
+For enum output use `Schema.enumString({ enum: [...] })` with
+`responseMimeType: "text/x.enum"` in `inCloudParams` and the same schema as the
+`responseConstraint`.

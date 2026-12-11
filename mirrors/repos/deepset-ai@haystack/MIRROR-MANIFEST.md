@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 18 file(s) materialized.
+Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 25 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 18
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 18 |
+| Files         | 25 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,14 +69,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`docs-website/versioned_docs/version-3.3/CLAUDE.md`](docs-website/versioned_docs/version-3.3/CLAUDE.md) |
 | 9 | ✓ | [`docs-website/versioned_docs/version-3.4/CLAUDE.md`](docs-website/versioned_docs/version-3.4/CLAUDE.md) |
 | 10 | ✓ | [`docs-website/versioned_docs/version-3.5/CLAUDE.md`](docs-website/versioned_docs/version-3.5/CLAUDE.md) |
-| 11 | ✓ | [`docs-website/versioned_docs/version-3.6-unstable/CLAUDE.md`](docs-website/versioned_docs/version-3.6-unstable/CLAUDE.md) |
+| 11 | ✓ | [`docs-website/versioned_docs/version-3.6/CLAUDE.md`](docs-website/versioned_docs/version-3.6/CLAUDE.md) |
 | 12 | ✓ | [`haystack/hooks/compaction/AGENTS.md`](haystack/hooks/compaction/AGENTS.md) |
 | 13 | ✓ | [`haystack/hooks/compaction/CLAUDE.md`](haystack/hooks/compaction/CLAUDE.md) |
 | 14 | ✓ | [`releasenotes/notes/AGENTS.md`](releasenotes/notes/AGENTS.md) |
 | 15 | ✓ | [`releasenotes/notes/CLAUDE.md`](releasenotes/notes/CLAUDE.md) |
-| 16 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 17 | ✓ | [`test/CLAUDE.md`](test/CLAUDE.md) |
-| 18 | → | [`.github/REJECTED_PULL_REQUESTS.md`](.github/REJECTED_PULL_REQUESTS.md) |
+| 16 | ✓ | [`skills/langchain-to-haystack/assets/spec-0.1.schema.json`](skills/langchain-to-haystack/assets/spec-0.1.schema.json) |
+| 17 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md`](skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md) |
+| 18 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md`](skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md) |
+| 19 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md`](skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md) |
+| 20 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md`](skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md) |
+| 21 | ✓ | [`skills/langchain-to-haystack/references/spec-format.md`](skills/langchain-to-haystack/references/spec-format.md) |
+| 22 | ✓ | [`skills/langchain-to-haystack/scripts/check_spec.py`](skills/langchain-to-haystack/scripts/check_spec.py) |
+| 23 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 24 | ✓ | [`test/CLAUDE.md`](test/CLAUDE.md) |
+| 25 | → | [`.github/REJECTED_PULL_REQUESTS.md`](.github/REJECTED_PULL_REQUESTS.md) |
 
 ---
 

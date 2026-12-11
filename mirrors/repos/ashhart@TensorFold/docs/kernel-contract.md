@@ -218,6 +218,17 @@ The V75 test runs one FP32 multiply per element. The input and scale are binary3
 
 `zig build test-hexagon-scale-host` runs the bit fixtures and planted controls without the SDK. On the board, the contract compares the grouped kernel with the scalar kernel on the same DSP. The shape cases cover Gemma’s 256- and 2,560-element embeddings, a two-row input and the four-element group boundaries. The controls drop a NaN, damage an output guard and change the last result by one bit. This scalar worker has no GPU launch grid or shared workgroup memory. [Device build and run instructions](../zig/tests/hexagon/sdk/README.md)
 
+### Hexagon Gemma 4 E4B query and key rotation
+
+The layer 0 fixture applies the ordered binary32 RMS baseline to each 256-value query or key head, then rotates
+split-half pairs using the selected position's FP32 sine and cosine coefficients. The two variants use the same
+multiply and addition order. The SDK-free gate checks all four one- and two-row shapes with 2 or 8 heads against
+an FP64 reference, with five grouped repeats and controls for rotation omission, adjacent pairing and position reuse.
+Each device invocation runs one fixture on the V75 scalar worker under FastRPC. The runner checks RPC success
+and output finiteness. Run all four shapes on the device, then compare the saved outputs across variants and
+against the FP64 reference.
+[Device build and run instructions](../zig/tests/hexagon/sdk/README.md#gemma-4-e4b-layer-0-query-and-key-normalization-and-rope)
+
 ## Adding a kernel
 
 1. Write its test type in `zig/tests/contract/` (Metal), `zig/tests/cuda/contract_*.zig` (CUDA),
@@ -1170,6 +1181,14 @@ below the window, from a decode row at the first position and deep in context, a
 to prompt chunks and the 1M context's last rows (`ernie5_5-index`; three controls: every row taking all k picks, the
 window's oldest position dropped, and the page table ignored). The lists on a pool's pages and ERNIE 5.5's DSpark tap and pick have [their own page](kernel-contract-ernie5_5.md).
 
+CUDA also checks ERNIE 5.5's HCA key lists (`ernie5_5/index.cu`, `tf_ernie55_hca_lists`): a call's rows at their
+positions, each its window's rows from max(0, p - 127) on the store's ring of window keys, then the compressed rows of
+every 128-token block it has finished, 0 past its count, and the count. The lists and counts must be the host's
+(`ernie5_5/state.zig`'s `Store.lists`) to the byte for calls at the store's first rows, at a random row and at its last
+rows, over the served context's prompt chunk, verify window and decode row (rings of a 256-row chunk) and the fixture's,
+rings of every position among them (`ernie5_5-hca-lists`; two controls: the window listed off the ring, and a block
+counted from the row after its last).
+
 CUDA also checks ERNIE 5.5's mHC pre side (`ernie5_5/mhc.cu`, `tf_ernie55_mhc_pre`): a row's 24 mixes of its 4 bf16
 streams with fn's float32 rows (a thread's 64 terms in one fma chain, then the warps' butterflies), times ERNIE's mix
 RMS 1 / (sqrt(mean) + eps); pre, post (2 sigmoid) and comb (each row's softmax plus hc_eps, then 20 rounds of
@@ -1275,6 +1294,13 @@ its expert's scale, as vLLM-ERNIE's routing forms them. The picks must rank as t
 only near-ties swapped and exact ties to the lower id, and the weights must be within 2^-20 of its float64 ones, at
 a decode row, a verify window and a prompt chunk (`ernie5_5-moe`; two controls: one sigmoid of the two logits
 summed, and weights from score + bias).
+
+CUDA also checks ERNIE 5.5's range slots (`ernie5_5/moe.cu`, `tf_ernie55_moe_own`): each pick's expert in a range of
+the 512 (a rank's half at two ranks, or each owner's half for the unsplit run's two partials) as its id from the range's
+first (else -1), and its weight's bits (else 0). The ids and weights must be the host's to the byte, the range's edges
+(first - 1, first, its last, first + count) and a negative id planted and NaN and both infinities among the weights,
+at a window's and a prompt chunk's picks for both halves (`ernie5_5-moe-own`; two controls: the range's end taken in,
+and the ids not moved to the range's start). It has no sums, so gate 4 has nothing to replay.
 
 CPU: Qwen3.5-2B's affine projection (4 bits, groups of 64, `cpu_kernels.zig`) at the widths the 2B calls it, one row
 to a 128-row prompt chunk, registered once for each chain count of its projection classes (16; 32 for the delta rule's

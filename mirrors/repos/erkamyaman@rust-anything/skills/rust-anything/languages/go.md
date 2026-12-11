@@ -7,10 +7,18 @@ crosses as `serde_json::Value` with its exported fields, named by `json` tag.
 ## Constructs
 
 - **Errors**: a trailing `error` result is dropped from the port type: return `Err` where Go
-  returns an error. `diff` compares the error text exactly. Exported sentinels
+  returns an error. `diff` compares the error text exactly: copy the original's message and build
+  it the same way. `%q` is `strconv.Quote`, not Rust's `{:?}`: Go keeps every printable character
+  (`é` written as `e` plus a combining accent, `\u{a0}`) and writes `\x00`, `\x7f` and `\ufeff`
+  where Rust writes `\0`, `\u{7f}` and `\u{feff}`; port `strconv.Quote` rather than reaching for
+  `{:?}`, and record inputs with control and non-ASCII characters. A failing case whose only
+  difference is the text is labelled `error wording only`; if no caller reads the text, ask the
+  user about `record --no-messages`, which checks only that the port fails where the original
+  does. Exported sentinels
   (`var ErrBadPattern = errors.New("syntax error in pattern")`) are redeclared in the wrapper: returning
   the sentinel's text or name gives back the sentinel itself (`==` holds), and `"<text>: detail"`
   or `"<name>: detail"` an error that wraps it (`errors.Is` holds).
+  A sentinel whose text is computed (`fmt.Errorf("%w: empty", ErrInvalid)`) is returned the same way, `Err("ErrEmpty".into())`, and matches the text the original printed.
 - **Panics**: in a function with no `error` result, `Err` comes out as a Go panic. A recorded panic
   matches any panic, since the messages differ; a Rust panic never matches.
 - **nil**: `encoding/json` writes a nil slice as `null` and an empty one as `[]`, so a recorded
