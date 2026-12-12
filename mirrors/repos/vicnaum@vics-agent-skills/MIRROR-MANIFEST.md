@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 119 file(s) materialized.
+Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 123 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 119 |
+| Files         | 123 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -178,6 +178,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 117 | ✓ | [`skills/tasx/scripts/board.html`](skills/tasx/scripts/board.html) |
 | 118 | ✓ | [`skills/tasx/scripts/tasx`](skills/tasx/scripts/tasx) |
 | 119 | ✓ | [`skills/tasx/SKILL.md`](skills/tasx/SKILL.md) |
+| 120 | ✓ | [`skills/thermalcam-heic/references/radiometric-heic.md`](skills/thermalcam-heic/references/radiometric-heic.md) |
+| 121 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
+| 122 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
+| 123 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
 
 ---
 

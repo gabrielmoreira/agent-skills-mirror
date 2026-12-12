@@ -110,7 +110,7 @@ git -C src/godot-demos sparse-checkout set 3d/platformer
 raea godot run godot/scene-glb.ts --project src/godot-demos/3d/platformer res://stage/stage.tscn media/stage.glb
 ```
 
-`godot/scene-glb.ts`, the project's step (type-checked as `sdk/godot/test/guide-scene-glb.ts`):
+`godot/scene-glb.ts`, the project's step (type-checked as `integrations/godot/sdk/test/guide-scene-glb.ts`):
 
 ```ts
 // godot/scene-glb.ts: one scene (or mesh resource) of a Godot project as one .glb

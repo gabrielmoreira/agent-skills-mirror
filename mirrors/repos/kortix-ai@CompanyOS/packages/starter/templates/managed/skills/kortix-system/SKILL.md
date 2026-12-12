@@ -57,7 +57,7 @@ Explicit download formats and other file outputs use `kortix-drives`; do not sub
 `kortix.yaml` and the files it names (prompts, skills, tools, commands, extensions, triggers) change only with `kortix config`, on every workspace. Never clone, branch or `git push` for config.
 1. `kortix config pull <dir>`: a new folder the first time; pull again before each change (your edits stay). Edit there until `kortix validate` exits 0.
 2. `kortix config push <dir> -m "<imperative summary>"`, then do what it prints. `Saved version vc_…`: live in new sessions and, when idle, in running ones. Report it; ask nobody to approve it.
-   Exit 3, `A person must merge change request #<n>`: tell the user the reason in one line and end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
+   Exit 3, `A person must merge change request #<n>`: nothing saved, the change waits as a suggestion. Where Drive-style access is on, write on a path saves and read suggests; the permission lines of an agent (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`, `skills`) need manage on its file (`/Agents/<name>.yaml`). A person with write accepts it (`kortix cr ls --suggestions`). Tell the user the reason in one line, and who may give you write (`kortix drive access <path>`), then end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
    Config in Git: push opens a CR as `kortix cr open` does; go on at `<change-requests>` step 5. Its merge wakes you too: add no loop or trigger for it. `kortix config restore <version>` only when the user asks.
 </config>
 <change-requests>
@@ -99,8 +99,7 @@ A change request (CR) is the only way to the default branch. Do every step:
 ## The `kortix` CLI in the sandbox
 `kortix` is on `$PATH` and signed in: `$KORTIX_TOKEN` is this session's workspace-scoped token, `$KORTIX_API_URL` its API.
 Use it for Kortix cloud state and the config (`<config>`). Use `git` and the file tools for files and commits.
-- Read commands take `--json`: parse it, never scrape tables. Diagnostics go
-  to stderr. Mutations take flags and never prompt.
+- Read commands take `--json`: parse it, never scrape tables. Diagnostics go to stderr. Mutations take flags and never prompt.
 - `kortix <group> --help` lists every subcommand and flag. Read it before
   you guess a flag.
 - The token cannot reach other workspaces or account routes (`kortix workspaces
@@ -111,12 +110,13 @@ Use it for Kortix cloud state and the config (`<config>`). Use `git` and the fil
 | Task | Command |
 | --- | --- |
 | What every session does, talk to one | `kortix sessions status`, `sessions log <id>` (read-only), `sessions chat <id> --prompt "…"`; your token reads every session it may message; parent and root markers: `references/session-model.md` |
+| Post to and read your chat with a person (flag `kortix_bot`) | `kortix board post "…" [--file <path>]`, `kortix board history [--search …]`: `references/agent-chat.md` |
 | Hand a task to another agent | The `agent` tool (default `session: "separate"`: its own session). From a session a person started it runs in the background: the report arrives later as a message. Deeper, one call waits up to 30 min. A follow-up goes to the same agent: `send_message` to its name, or `agent` with its `task_id` or name; a new agent only for separate parallel work. Not `sessions new` + `wait-for` |
 | Tell another session something; a team's task list | `send_message` (`list_agents` lists who you can reach), `task_create`/`task_list`/`task_update` (flag `agent_teams`; a teammate starts with `agent({ name, team: true })`, its role is for its session only); from a shell `kortix sessions message <to> "…"`, `sessions reachable`, `sessions inbound <id> accept\|hold\|refuse`, `kortix tasks ls\|add\|claim\|done` |
 | Change requests, the review inbox | `kortix cr ls\|show\|diff\|merge-preview\|revert`, `kortix review ls` |
 | Events: read, emit, claim (`<events>`) | `kortix events ls\|show\|types\|tail\|emit\|claim\|release\|watch` |
 | Triggers; loops on this session (`<scheduling>`) | `kortix triggers ls\|info\|fire\|add\|set\|enable\|disable`; `kortix loop "…" --in 24h`, `kortix loops ls\|pause\|resume\|rm` |
-| Secrets | `kortix secrets ls\|set\|request\|create-service-account\|sync` |
+| Secrets | `kortix secrets ls\|set\|request\|create-service-account\|sync`; create and store App service accounts directly after approval, without asking the person to paste a key |
 | Connectors and accounts | `kortix connectors …` (the `kortix-connectors` skill) |
 | Apps: sites, servers, backends | `kortix apps …` (the `kortix-apps` skill) |
 | Drive files and sharing | `kortix drive …` (the `kortix-drives` skill) |

@@ -4,6 +4,97 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- Qwen4 Metal: default to 128-bit wide-load weight-only projection kernels for aligned launches (`TF_QWEN4_METAL_PROJECTION=scalar` keeps the scalar fallback), delivering up to 1.76x faster chat decode and 1.14x–1.17x faster prefill on Apple M5 Ultra with bit-identical outputs (#6547).
+
+- accel: dual-ANE round-robin dispatch pool (#7458). Thanks to @joshuaswarren.
+
+
+
+- perf(hip): coalesce TFQ6 MoE A8 decode weights through LDS with overlapped prefetch (#7603). Thanks to @AbrahamCete.
+
+- Qwen4 on Metal: draft tap rows are gathered inside the existing draft frame, keeping the raw BF16 words and the target arithmetic unchanged (from #7508).
+
+- Nanbeige4.3-3B on CUDA: the BF16 checkpoint on the GB10 with prompt-cache resume (#7437 slice 1) (#7562). Thanks to @jschmied.
+
+- Qwen4 Metal: default-off `TF_QWEN4_TFP6_TIGHT_TILES=1` omits guaranteed-empty expert groups at 1–16 rows, keeping the existing kernels and arithmetic (the exact part of #7506).
+
+- Tools: `tools/quality_receipt` pinned prompt pack, CLI (`pin`/`collect`/`fill`/`compare`/`run`) and documentation for measuring output-changing opt-ins against a pinned reference (part 3 of 3, #N).
+
+- EXL3 on Metal: add default-off `TF_EXL3_ROW_SPLIT_K=2..32` for compensated split-K decode. Counts 0 and 1 keep the default path; see [split-K eligibility and qualification](docs/environment.md#exl3-split-k-on-metal) (#7461). Thanks to @EugeneClaw.
+- EXL3 on Metal: isolate optional split-K walk libraries from default loads, retain two-pass fallback, and check observed dispatches and exact bytes at 7, 16 and 24 slices (#7515, thanks @EugeneClaw)
+
+- dsv41: opt-in Engram gate staging layer by layer, batched io_uring reaps (TF_DSV41_ENGRAM_REAP_BATCH) and skipping clean table syncs (TF_DSV41_KV_SKIP_CLEAN_SYNC); all off by default (#7547). Thanks to @micachi.
+
+- qwen4: the replay-frames state is kept apart from served state, with tests that default construction is unchanged (first piece of the opt-in replay frames experiment).
+
+- tp ranks: every byte after the key proof crosses the bootstrap, fate and plan links in sealed records, and an incomplete gather reports its reason (#3101).
+
+
+
+- perf(hip): single-group K=64 gfx11 WMMA prefill fast path for MLX group=64 (#7566). Thanks to @AbrahamCete.
+
+- Tests: wait for video jobs to complete in `videos_auth_test` and raise `host_tests_test.py` timeout to 300s to eliminate two recurring CI flakes (#7624)
+
+- cuda: portable trailing-zero count so fitq_rot.cuh builds under an MSVC host (#7567). Thanks to @devopsfortunato.
+
+- docs: Aleph Alpha renamed Kolibri to Bienenelfe; the catalog, recipes and diagnostics use the new name (#7565, thanks @jschmied).
+
+- CUDA EXL3 Flash Next: expert-parallel TP=2 with the same tokens as TP=1, and MTP drafts (#1442). Thanks to @BlivionIaG.
+
+- qwen4: segmented MTP absorption, rollback and an independent oracle (inactive) (#7553).
+
+
+
+- tools/quality_receipt: collect an arm along the reference continuation (part 2 of 3): launches the server on a private socket, stops it on any interrupt, and records hashed model IDs.
+
+- server: the Ollama GET /api/show test looks for a 501 status line, not the digits anywhere in the reply, so a random id can no longer fail it.
+
+- tests: the lane host and row cadence tests wait up to 60 s for a reply, so a busy build host no longer fails them (test-only).
+
+- DeepSeek-V4.1: default-off `TF_DSV41_DRAFT_TEMP_ADAPT` scales DSpark proposal temperature by a per-stream confidence EMA; the target still verifies with the request's own sampling (#7467). Thanks to @micachi.
+
+- qwen27: two Macs serve one Qwen3.8-27B pair with a 128-row seam cap, named refusals for requests a pair cannot keep, and both ranks stopping when the link dies (#1434). Thanks to @akol1.
+
+- ernie5_5: a prompt chunk of 1,024 rows, the indexer's scores 256 rows a turn, HCA rings as wide as a stream's positions (#7538). Thanks to @Bizuayeu.
+
+- core/lanes: pipelined shared rounds behind an optional verify_issue / verify_complete backend pair; each round keeps its turn list and grammar masks in its own arena and drains before prompt, cancel or release. No serving backend supplies the pair yet, so served output is unchanged (#7531, RFC #2005 v3 step 2, thanks @jschmied).
+
+- contract: bf16 replacement rows get an order witness, so a changed summation order is caught even when random inputs round to the same bits (#7557, thanks @jschmied).
+
+- Tools: `tools/quality_receipt` compares a reference arm with an opt-in arm (KL, top-1 agreement, tool-call margins, long-context recall) for opt-ins that are not bit-exact (part 1 of 3).
+
+- DeepSeek-V4.1 EXL3 on Metal: use larger dense/shared prefill batches while keeping the vocabulary head and exact routed expert calls capped at 16 rows (#7561). Thanks to @EugeneClaw.
+
+- tools/boxq/ek_matrix.sh measures Qwen4 CUDA decode, prefill, time to first token, token gaps and memory across concurrency and context length, and checks that every configuration produces the same tokens.
+
+- DeepSeek-V4.1 EXL3 on Metal: expand planner capacity while preserving default prompt chunking and generic H=4 arithmetic, retain full-width expert IDs, and check exact routed outputs (#7558). Thanks to @EugeneClaw.
+
+- Docs: the PR guide now states CONTRIBUTING's opt-in rule for modes that change output tokens (default path token-equal; default-off opt-in with receipts).
+
+- flashnext: the XPU cache isolation test's fake GPU skips off Linux x86_64, so the Windows build compiles again.
+
+- docs: the optimization ledger marks 21 cells done or opt-in whose PRs have merged, with the missing PR links (#7564, thanks @jschmied).
+
+- Kernel contract: refreshed the stale sm_121 register records for DeepSeek x3ld and Qwen4 EXLR8 jobs to the values measured on GB10 (records only).
+
+- Serving: opt-in `TENSORFOLD_PREFILL_BETWEEN=N` feeds a long prompt in whole prefill steps of at most N rows between decode rounds, within the prefill budget, so live streams keep decoding; off by default, tokens unchanged.
+
+- Kernel contract: the Qwen4 DFlash2 Metal norm check compares NaNs by class like the other Metal contracts, so it passes on M5 Ultra; finite values still compared bit for bit.
+
+- Qwen4 (opt-in elastic KV, step 2): KV page runs claimed and released whole across slots; not yet wired to serving.
+
+- Qwen4: host-only groundwork for shared MTP drafting rounds (input ownership, slot generations, bounded absorption waves, with tests); nothing in serving uses it yet and default behaviour is unchanged.
+
+- Intel XPU Flash Next: opt-in `XPU_HOST_CACHE_FAST=1` copies the host cache with parallel double-buffered async DMA; the default layout and path are unchanged (#7481). Thanks to @tolewis.
+
+- DeepSeek-V4.1 Metal: split prompt command buffers before the Metal 4 constants limit, so long prompts no longer fail on that cap (#7486). Thanks to @EugeneClaw.
+
+- Build: fixed-count tables now take their length from their rows, and the lint flags the remaining literal-count forms, so two changes that each add a row no longer collide; values unchanged.
+
+- Qwen4: host-only MTP round evidence reducer for a future drafting policy (not yet called; served output unchanged).
+
+- Qwen4 on CUDA: host-only groundwork for an opt-in paged KV cache (page layout and paged plan, with tests); nothing in serving uses it yet and default behaviour is unchanged.
+
 - Qwen4 on CUDA: host-only groundwork for an opt-in concurrency-aware MTP drafting policy (policy snapshots, precedence and caps, with tests); nothing in serving uses it yet and default behaviour is unchanged.
 
 - Hexagon: opt-in standalone Gemma 4 E4B layer 0 value-normalization and KV-cache diagnostic for the CDSP runner; served paths unchanged (#7523). Thanks to @tgerighty.

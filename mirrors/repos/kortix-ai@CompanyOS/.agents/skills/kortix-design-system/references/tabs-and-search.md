@@ -28,11 +28,13 @@ Never use two looks for one job on a screen, and never one look for two jobs.
 | Sections of a page or a detail view (underline) | `type="underline"` | 33px |
 | Sections in a side panel, a sheet or a modal (underline) | `type="underline" size="sm"` | 29px |
 | A filter above a list (secondary) | `type="secondary" size="sm"` | 29px |
-| A filter in a row with a field or a select | `type="secondary"` | 33px row |
+| A filter in a row with a field or a select | `type="secondary" size="sm"` | 29px |
 | A view switch in a page header or a section header | `size="sm"` | 29px |
-| A view switch in a dense toolbar (viewer, title bar) | `size="xs"` | 22px |
-| A choice inside a form (existing / new) | `className="w-full"`, no size | 33px |
+| A view switch in a dense toolbar (viewer, title bar) | `size="sm"` | 29px |
+| A choice inside a form (existing / new) | `className="w-full" size="sm"` | 29px |
 
+- **A `sm` list makes a 29px row.** Every other control in that row is 29px:
+  `Button size="sm"`, `size="icon"`, `Input size="xs"`, search `size="xs"`.
 - `type="secondary" size="xs"` is broken: the triggers (26px) are taller than
   the list (22px). Use `sm`.
 - `md` and `lg` (37px) are for auth, onboarding and marketing only.
@@ -109,7 +111,7 @@ A cluster of icon actions is a `ButtonGroup`, not tabs ([`controls.md`](controls
 {/* A plain fold */}
 <Disclosure open={open} onOpenChange={setOpen}>
   <DisclosureTrigger>
-    <Button type="button" variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+    <Button type="button" variant="ghost" className="text-muted-foreground hover:text-foreground">
       Advanced
       <CaretDownIcon className={cn('duration-fast transition-transform', open && 'rotate-180')} />
     </Button>
@@ -133,9 +135,9 @@ A cluster of icon actions is a `ButtonGroup`, not tabs ([`controls.md`](controls
 | Where | Use | Size |
 | --- | --- | --- |
 | A page header, beside the page actions | `ExpandableSearch size="sm" buttonVariant="outline"` | 29px |
-| A filter row above a list, beside tabs or a select | `InputGroupSearch`, `sm:w-64` | `size="sm"` (33px) |
-| Alone above a list, full width | `InputGroupSearch` | `size="sm"` |
-| A sidebar rail, a popover, a menu | `InputGroupSearch` | `size="xs"` (29px) |
+| A filter row above a list, beside tabs or a select | `InputGroupSearch`, `sm:w-64` | no size (29px) |
+| Alone above a list, full width | `InputGroupSearch` | no size (29px) |
+| A row with `TabsList size="sm"`, a sidebar rail, a popover, a menu | `InputGroupSearch` | no size (29px) |
 
 ```tsx
 <InputGroupSearch className="sm:w-64">
@@ -165,5 +167,5 @@ hand-built expanding search.
 `InputGroup` itself is for a field with a control inside it: a reveal button
 on a secret (`InputGroupAddon align="inline-end"` +
 `InputGroupButton size="icon-xs"`), a submit button under a textarea
-(`align="block-end"`, `size="sm"`). `InputGroupButton`'s `icon-sm` is 29px,
-not `Button`'s 26px.
+(`align="block-end"`, `size="sm"`). `InputGroupButton`'s `icon` is 29px,
+the same as `Button`'s `icon`.

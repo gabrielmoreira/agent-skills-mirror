@@ -1,11 +1,12 @@
-# Design · 31 tips
+# Design · 32 tips
 
-Copybook's 31 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+Copybook's 32 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
 | two-agents-md-lines | Clean up decorative page copy such as a redundant tagline or eyebrow. Keep functional labels and instructions. |
 | huashu-art-motion-35-art-styles | You want Van Gogh, Monet or Bauhaus moving: drawn in code, and a delivery check rejects any film where almost nothing moves. |
+| nano-banana-3-page-redesign | Opus 5.5 hand-draws ugly SVGs: your page reimagined by Nano Banana 3, then built from real icons, logos and layered SVGs. |
 | 8-frontend-reference-sites | Stuck on style, components, motion, a demo video or polish: 8 sites sorted by that, saved so Claude Code knows which to use. |
 | 120-sample-motion-library | Motion effects you pick by clicking: 120 labelled samples in 5 packs; tick the ones you like and Claude Code builds them in. |
 | good-css-css-check | Hover stuck on phones, forms red before anyone types: 47 modern CSS techniques and a list of what your styles get wrong. |

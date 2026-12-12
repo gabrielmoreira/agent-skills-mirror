@@ -11,7 +11,7 @@ Copybook's 18 tips on long runs, most saved first. Each tip's text, where it goe
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 135 tips.
+- If none fits, say so and suggest copybook, which looks through all 136 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -20,8 +20,8 @@ Copybook's 18 tips on long runs, most saved first. Each tip's text, where it goe
 | [Later items from your last 20 Claude Code sessions](references/later-items-from-20-sessions.md) `later-items-from-20-sessions` | What you said you'd do later and forgot: past sessions searched, items ranked, each one a card that opens its own session. |
 | [Herdr app: Opus 5.5 coordinating workers](references/herdr-app-opus-5-5-coordinates.md) `herdr-app-opus-5-5-coordinates` | Running more agents without leaving Claude Code: Opus 5.5 coordinates up to 10 workers through Herdr, and a Codex worker reviews. |
 | [7 role prompts from idea to done](references/7-role-prompts-from-idea-to-done.md) `7-role-prompts-from-idea-to-done` | Still walking a senior AI through every step: tech lead, requirements, debugging, performance, frontend, backend, reviewer. |
-| [Progress dashboard subagent for long tasks](references/progress-dashboard-subagent.md) `progress-dashboard-subagent` | Where a long task stands while you wait: an HTML dashboard of progress, blockers and open questions, built by a side subagent. |
 | [Herdr: one task across Claude and Codex panes](references/herdr-claude-and-codex-panes.md) `herdr-claude-and-codex-panes` | Relaying conclusions between windows by hand: the task split, a worktree and outcome per agent, one executes, one reviews. |
+| [Progress dashboard subagent for long tasks](references/progress-dashboard-subagent.md) `progress-dashboard-subagent` | Where a long task stands while you wait: an HTML dashboard of progress, blockers and open questions, built by a side subagent. |
 | [To-dos first in long reports: an AGENTS.md rule](references/to-dos-first-in-long-reports.md) `to-dos-first-in-long-reports` | What it needs from you is buried mid-report: one AGENTS.md section puts the to-dos, numbered, at the top of every report. |
 | [Slow-computer audit when agents run](references/slow-computer-audit-for-agents.md) `slow-computer-audit-for-agents` | Many agents open and the Mac bogs down: a dry-run map of processes and startup items, cleaned only where you approve. |
 | [The job worth a dynamic workflow in Claude Code](references/job-worth-a-dynamic-workflow.md) `job-worth-a-dynamic-workflow` | Which job is worth many agents: repo-wide checks, migrations or fix loops, planned on one directory with at most 10 agents. |

@@ -80,8 +80,8 @@ const step = (s: Game, input: FrameInput, frame: number): Game => {
 ```
 
 Draw its entities with the elements the host draws (`<Mesh3d>` with a `<Cuboid>` or `<Sphere>`), not `<Entities>`,
-whose Manifold shapes need the engine. examples/playables/star-catch.tsx in raea's share folder is the whole
-pattern (/opt/raea/share/raea/examples/playables/ on a raea cloud box, beside brick-rush.tsx).
+whose Manifold shapes need the engine. integrations/playable/examples/star-catch.tsx in raea's share folder is the whole
+pattern (/opt/raea/share/raea/integrations/playable/examples/ on a raea cloud box, beside brick-rush.tsx).
 
 ## Sound
 
@@ -118,7 +118,7 @@ composition of the same shape (a scripted play-through beside the game): a phone
 the game. One composition a shape, portrait and landscape.
 
 Play the `preview` page yourself before handing it over: open it at a phone's size, drag, lose, and tap the card. In
-raea's own checkout, `bun sdk/playable/tools/check.ts PAGE.html OUT` plays it in WebKit, as an iPhone's ad view does,
+raea's own checkout, `bun integrations/playable/sdk/tools/check.ts PAGE.html OUT` plays it in WebKit, as an iPhone's ad view does,
 and fails on an error, a request, a card that opens nothing, or sound that doesn't play after the first touch.
 
 ## How it fails

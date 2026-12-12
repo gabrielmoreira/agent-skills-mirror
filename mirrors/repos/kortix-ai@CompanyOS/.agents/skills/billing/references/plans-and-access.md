@@ -41,6 +41,13 @@ return HTTP 429 with `Retry-After` before calling Stripe. Billing reads and
 signed webhooks are not charged to this budget. This bounds runaway callers;
 it is not a fleet-wide quota and does not retry failed money operations.
 
+For cancelling or reactivating a subscription, a workspace agent can request
+approval. It cannot change billing directly. The held call runs once in its
+own workspace after a person approves it; the person must still hold
+`billing.write` when it runs. The same account request budget applies. Other
+billing writes retain their existing caller requirements, and Stripe Checkout
+and customer portal links stay on person-facing routes.
+
 ## Billing plan
 
 | | Free | Credits |

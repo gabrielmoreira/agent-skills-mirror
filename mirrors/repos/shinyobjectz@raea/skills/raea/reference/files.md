@@ -53,15 +53,14 @@ that moves each (when there is one) and the files that name them.
 | `~/.raea/Library/Caches` |  | apps/app/host/acp/fence.ts |
 | `~/.raea/account.json` | `RAEA_ACCOUNT` | apps/app/host/auth.ts |
 | `~/.raea/actions.jsonl` |  | io/shell/src/fs/mod.rs |
-| `~/.raea/app-host.json` | `RAEA_HOST_FILE` | apps/app/host/ask.ts, apps/app/host/host-file.ts, apps/app/host/server.ts, engine/cli/src/app.ts, io/clef/src/route.rs |
+| `~/.raea/app-host.json` | `RAEA_HOST_FILE` | apps/app/host/ask.ts, apps/app/host/host-file.ts, apps/app/host/server.ts, engine/cli/src/app.ts |
 | `~/.raea/app-prefs.json` | `RAEA_APP_PREFS` | apps/app/host/app-prefs.ts |
-| `~/.raea/ask` | `RAEA_ASK_DIR` | io/clef/src/cache.rs |
 | `~/.raea/avatars` | `RAEA_AVATARS` | apps/app/host/avatars.ts |
 | `~/.raea/bin` |  | io/assets/src/lib.rs, runtime/bundle/lib/src/lib.rs |
 | `~/.raea/cache` | `RAEA_CLOUD_MEDIA` | apps/app/host/cloud-media.ts, apps/app/host/emoji3d.ts, apps/app/host/storage/usage.ts, apps/app/host/take.ts |
 | `~/.raea/cache/cloud-media` |  | apps/app/host/cloud-media.ts, apps/app/host/storage/usage.ts |
 | `~/.raea/cloud.json` | `RAEA_CLOUD_FILE` | apps/app/host/cloud.ts |
-| `~/.raea/env` | `RAEA_ENV_FILE` | apps/app/host/director.ts, apps/app/host/plugins.ts, engine/page/host/Cargo.toml, engine/page/host/src/main.rs, io/clef/src/route.rs, io/gen-core/src/fal.rs, io/gen-core/src/fish.rs, io/gen-core/src/made.rs, io/gen-core/src/modal.rs, io/gen-core/src/openrouter.rs, io/gen-core/src/replicate.rs, io/gen-core/src/tripo.rs, io/home/src/lib.rs |
+| `~/.raea/env` | `RAEA_ENV_FILE` | apps/app/host/director.ts, apps/app/host/plugins.ts, engine/page/host/Cargo.toml, engine/page/host/src/main.rs, io/gen-core/src/fal.rs, io/gen-core/src/fish.rs, io/gen-core/src/made.rs, io/gen-core/src/modal.rs, io/gen-core/src/openrouter.rs, io/gen-core/src/replicate.rs, io/gen-core/src/tripo.rs, io/home/src/lib.rs |
 | `~/.raea/evals/skills` |  | apps/app/host/evals/skills.ts |
 | `~/.raea/feed` |  | apps/app/host/feed-items.ts, apps/app/host/fingerprint.ts, apps/app/host/local-cloud/migrate.ts, apps/app/host/rules-asks.ts, apps/app/host/rules-train.ts, apps/app/host/storage/owners.ts |
 | `~/.raea/feed/i-taste-` |  | apps/app/host/rules-asks.ts |
@@ -107,7 +106,7 @@ that moves each (when there is one) and the files that name them.
 
 ## The spec files
 
-Each spec's fields, as raea/brief's types (sdk/raea/src/brief.gen.ts, generated from the schemas in core/brief that
+Each spec's fields, as raea/brief's types (sdk/raea/src/brief.gen.ts, generated from the schemas in engine/core/facts/src/brief that
 `raea spec` checks against): brief.ts is a Brief, NAME.script.ts a Script, taste.ts a Taste and NAME.parts.ts an object's Parts.
 A field marked ? may be left out.
 

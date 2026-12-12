@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rust-lang/rust` — 26 default patterns, 1 followed patterns, 13 file(s) materialized.
+Mirror of `rust-lang/rust` — 26 default patterns, 1 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rust-lang/rust` — 26 default patterns, 1 followed patterns, 13 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 13 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,14 +64,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`library/compiler-builtins/CONTRIBUTING.md`](library/compiler-builtins/CONTRIBUTING.md) |
 | 4 | ✓ | [`library/portable-simd/CONTRIBUTING.md`](library/portable-simd/CONTRIBUTING.md) |
 | 5 | ✓ | [`library/stdarch/CONTRIBUTING.md`](library/stdarch/CONTRIBUTING.md) |
-| 6 | ✓ | [`src/tools/clippy/CONTRIBUTING.md`](src/tools/clippy/CONTRIBUTING.md) |
-| 7 | ✓ | [`src/tools/miri/CONTRIBUTING.md`](src/tools/miri/CONTRIBUTING.md) |
-| 8 | ✓ | [`src/tools/rust-analyzer/AGENTS.md`](src/tools/rust-analyzer/AGENTS.md) |
-| 9 | ✓ | [`src/tools/rust-analyzer/CLAUDE.md`](src/tools/rust-analyzer/CLAUDE.md) |
-| 10 | ✓ | [`src/tools/rust-analyzer/CONTRIBUTING.md`](src/tools/rust-analyzer/CONTRIBUTING.md) |
-| 11 | ✓ | [`src/tools/rustfmt/AGENTS.md`](src/tools/rustfmt/AGENTS.md) |
-| 12 | ✓ | [`src/tools/rustfmt/Contributing.md`](src/tools/rustfmt/Contributing.md) |
-| 13 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 6 | ✓ | [`src/tools/clippy/AGENTS.md`](src/tools/clippy/AGENTS.md) |
+| 7 | ✓ | [`src/tools/clippy/CONTRIBUTING.md`](src/tools/clippy/CONTRIBUTING.md) |
+| 8 | ✓ | [`src/tools/miri/CONTRIBUTING.md`](src/tools/miri/CONTRIBUTING.md) |
+| 9 | ✓ | [`src/tools/rust-analyzer/AGENTS.md`](src/tools/rust-analyzer/AGENTS.md) |
+| 10 | ✓ | [`src/tools/rust-analyzer/CLAUDE.md`](src/tools/rust-analyzer/CLAUDE.md) |
+| 11 | ✓ | [`src/tools/rust-analyzer/CONTRIBUTING.md`](src/tools/rust-analyzer/CONTRIBUTING.md) |
+| 12 | ✓ | [`src/tools/rustfmt/AGENTS.md`](src/tools/rustfmt/AGENTS.md) |
+| 13 | ✓ | [`src/tools/rustfmt/Contributing.md`](src/tools/rustfmt/Contributing.md) |
+| 14 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ---
 

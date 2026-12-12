@@ -71,7 +71,7 @@ Kortix-specific: 39 files, built on top of `components/ui/`. **There is no
 | Skeleton loading state | `@/components/ui/skeleton` → `<Skeleton>` | ad-hoc `animate-pulse` boxes — see also **Loading** rule below |
 | Switch | `@/components/kortix/switch` → `<Switch checked onCheckedChange>`: native `UISwitch` on iOS, the registry `@/components/ui/switch` on Android (Jay, 2026-10-20) | importing `@/components/ui/switch` or RN `Switch` in a screen |
 | Tabs | `@/components/ui/tabs` → `<Tabs>` + `TabsList` / `TabsTrigger` / `TabsContent` | custom tab bars |
-| Select | `@/components/ui/select` → `<Select>` + parts | custom picker menus |
+| Select | `SheetSelectField` for sheet forms (iOS system menu; RNR `Select` elsewhere); `SettingsSelectRow` for pick-one settings | custom picker menus |
 | Popover | `@/components/ui/popover` → `<Popover>` + parts | custom anchored overlays |
 | Progress | `@/components/ui/progress` → `<Progress>` | custom progress bars |
 | Separator | `@/components/ui/separator` → `<Separator>` | ad-hoc `border-b` / hairline `View`s |
@@ -502,7 +502,7 @@ One library: Phosphor (`phosphor-react-native`), the same glyphs and weight as
   Metro tree shaking is off, so the package barrel ships 1,512 icons in 6
   weights.
 - Never pass `weight`. `DEFAULT_ICON_WEIGHT` in `lib/icons/icon-config.ts`
-  (`bold`) sets it for the whole app. The only override is `weight="fill"` for a
+  (`regular`) sets it for the whole app. The only override is `weight="fill"` for a
   solid glyph (a filled star, a checked box). There is no `strokeWidth`.
 - Pass an icon as a value with the `AppIcon` type (`icon: AppIcon`), never a
   string name.

@@ -97,7 +97,8 @@ for (const s of bSizes) {
   const square = s.cls.match(/(?:^|\s)size-(\d+(?:\.\d+)?)(?=\s|$)/);
   const py = s.cls.match(/(?:^|\s)py-(\d+(?:\.\d+)?)/);
   s.icon = Boolean(square);
-  s.units = square ? num(square[1]) : py ? lineUnits + 2 * num(py[1]) : null;
+  // A fixed `h-*` wins; an older ladder took the height from the line plus `py-*`.
+  s.units = hUnits(s.cls) ?? (py ? lineUnits + 2 * num(py[1]) : null);
 }
 
 // ── Input ────────────────────────────────────────────────────────────────────
@@ -122,9 +123,11 @@ const togDefault = (block(toggle, 'defaultVariants: {')?.text ?? '').match(/size
 
 // ── InputGroup ───────────────────────────────────────────────────────────────
 const ig = read('input-group.tsx');
-const igUnits = hUnits(need(ig.match(/data-slot="input-group"[\s\S]*?'(h-\d+[^']*)'/), 'InputGroup height')[1]);
+const igUnits = hUnits(need(ig.match(/data-slot="input-group"[\s\S]*?'[^']*?(?:^|\s)(h-\d+)(?=\s|')/), 'InputGroup height')[1]);
 const igbStart = ig.indexOf('inputGroupButtonVariants');
-const igbSizes = entries(need(block(ig, 'size: {', igbStart), 'InputGroupButton size block').text).map((e) => ({ ...e, units: hUnits(e.cls) }));
+const igbSizes = entries(need(block(ig, 'size: {', igbStart), 'InputGroupButton size block').text)
+  // An empty size class (`sm`) inherits the default Button's height.
+  .map((e) => ({ ...e, units: e.cls.trim() ? hUnits(e.cls) : bSizes.find((b) => b.key === bDefaultSize)?.units }));
 const igbDefault = ig.match(/function InputGroupButton[\s\S]*?size = '([\w-]+)'/)?.[1] ?? '?';
 const searchDefault = ig.match(/function InputGroupSearchInput[\s\S]*?size = '([\w-]+)'/)?.[1] ?? '?';
 
@@ -160,7 +163,7 @@ try {
 } catch {}
 
 console.log(`Kortix control ladder, read from packages/ui/src/primitives at ${sha || 'this checkout'}`);
-console.log('Heights are nominal: an outline or outline-ghost text Button adds a 1px border, so it renders 2px taller.');
+console.log('Button heights are fixed (`h-*` / `size-*`): a bordered variant is the same height as a filled one.');
 console.log(`--spacing ${spacingRem}rem: 1 unit = ${unitPx.toFixed(2)}px. Prop names do NOT match across components: read across a row.\n`);
 console.log(`| Height | ${cols.join(' | ')} |`);
 console.log(`| --- | ${cols.map(() => '---').join(' | ')} |`);

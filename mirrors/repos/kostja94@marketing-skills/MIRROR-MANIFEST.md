@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kostja94/marketing-skills` — 26 default patterns, 0 followed patterns, 185 file(s) materialized.
+Mirror of `kostja94/marketing-skills` — 26 default patterns, 0 followed patterns, 187 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `kostja94/marketing-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 185 |
+| Files         | 187 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -205,45 +205,47 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 144 | ✓ | [`skills/seo/on-page/url-structure/SKILL.md`](skills/seo/on-page/url-structure/SKILL.md) |
 | 145 | ✓ | [`skills/seo/on-page/video-optimization/SKILL.md`](skills/seo/on-page/video-optimization/SKILL.md) |
 | 146 | ✓ | [`skills/seo/parasite-seo/SKILL.md`](skills/seo/parasite-seo/SKILL.md) |
-| 147 | ✓ | [`skills/seo/programmatic-seo/SKILL.md`](skills/seo/programmatic-seo/SKILL.md) |
-| 148 | ✓ | [`skills/seo/technical/canonical/SKILL.md`](skills/seo/technical/canonical/SKILL.md) |
-| 149 | ✓ | [`skills/seo/technical/core-web-vitals/SKILL.md`](skills/seo/technical/core-web-vitals/SKILL.md) |
-| 150 | ✓ | [`skills/seo/technical/crawlability/SKILL.md`](skills/seo/technical/crawlability/SKILL.md) |
-| 151 | ✓ | [`skills/seo/technical/indexing/SKILL.md`](skills/seo/technical/indexing/SKILL.md) |
-| 152 | ✓ | [`skills/seo/technical/indexnow/SKILL.md`](skills/seo/technical/indexnow/SKILL.md) |
-| 153 | ✓ | [`skills/seo/technical/mobile-friendly/SKILL.md`](skills/seo/technical/mobile-friendly/SKILL.md) |
-| 154 | ✓ | [`skills/seo/technical/rendering-strategies/SKILL.md`](skills/seo/technical/rendering-strategies/SKILL.md) |
-| 155 | ✓ | [`skills/seo/technical/robots/references/directives-and-crawlers.md`](skills/seo/technical/robots/references/directives-and-crawlers.md) |
-| 156 | ✓ | [`skills/seo/technical/robots/SKILL.md`](skills/seo/technical/robots/SKILL.md) |
-| 157 | ✓ | [`skills/seo/technical/sitemap/references/implementation-and-diagnostics.md`](skills/seo/technical/sitemap/references/implementation-and-diagnostics.md) |
-| 158 | ✓ | [`skills/seo/technical/sitemap/SKILL.md`](skills/seo/technical/sitemap/SKILL.md) |
-| 159 | ✓ | [`skills/strategies/brand/brand-monitoring/SKILL.md`](skills/strategies/brand/brand-monitoring/SKILL.md) |
-| 160 | ✓ | [`skills/strategies/brand/brand-protection/SKILL.md`](skills/strategies/brand/brand-protection/SKILL.md) |
-| 161 | ✓ | [`skills/strategies/brand/branding/SKILL.md`](skills/strategies/brand/branding/SKILL.md) |
-| 162 | ✓ | [`skills/strategies/brand/content-marketing/SKILL.md`](skills/strategies/brand/content-marketing/SKILL.md) |
-| 163 | ✓ | [`skills/strategies/brand/integrated-marketing/SKILL.md`](skills/strategies/brand/integrated-marketing/SKILL.md) |
-| 164 | ✓ | [`skills/strategies/brand/rebranding/SKILL.md`](skills/strategies/brand/rebranding/SKILL.md) |
-| 165 | ✓ | [`skills/strategies/commercial/domain/domain-architecture/SKILL.md`](skills/strategies/commercial/domain/domain-architecture/SKILL.md) |
-| 166 | ✓ | [`skills/strategies/commercial/domain/domain-selection/SKILL.md`](skills/strategies/commercial/domain/domain-selection/SKILL.md) |
-| 167 | ✓ | [`skills/strategies/commercial/domain/multi-domain-brand-seo/SKILL.md`](skills/strategies/commercial/domain/multi-domain-brand-seo/SKILL.md) |
-| 168 | ✓ | [`skills/strategies/commercial/geo/SKILL.md`](skills/strategies/commercial/geo/SKILL.md) |
-| 169 | ✓ | [`skills/strategies/commercial/localization/SKILL.md`](skills/strategies/commercial/localization/SKILL.md) |
-| 170 | ✓ | [`skills/strategies/commercial/open-source/SKILL.md`](skills/strategies/commercial/open-source/SKILL.md) |
-| 171 | ✓ | [`skills/strategies/commercial/paid-ads/SKILL.md`](skills/strategies/commercial/paid-ads/SKILL.md) |
-| 172 | ✓ | [`skills/strategies/commercial/pricing/discount-marketing/SKILL.md`](skills/strategies/commercial/pricing/discount-marketing/SKILL.md) |
-| 173 | ✓ | [`skills/strategies/commercial/pricing/pricing-strategy/SKILL.md`](skills/strategies/commercial/pricing/pricing-strategy/SKILL.md) |
-| 174 | ✓ | [`skills/strategies/launch/cold-start/SKILL.md`](skills/strategies/launch/cold-start/SKILL.md) |
-| 175 | ✓ | [`skills/strategies/launch/conversion/SKILL.md`](skills/strategies/launch/conversion/SKILL.md) |
-| 176 | ✓ | [`skills/strategies/launch/growth-funnel/SKILL.md`](skills/strategies/launch/growth-funnel/SKILL.md) |
-| 177 | ✓ | [`skills/strategies/launch/gtm/SKILL.md`](skills/strategies/launch/gtm/SKILL.md) |
-| 178 | ✓ | [`skills/strategies/launch/indie-hacker/SKILL.md`](skills/strategies/launch/indie-hacker/SKILL.md) |
-| 179 | ✓ | [`skills/strategies/launch/pmf/SKILL.md`](skills/strategies/launch/pmf/SKILL.md) |
-| 180 | ✓ | [`skills/strategies/launch/product-launch/SKILL.md`](skills/strategies/launch/product-launch/SKILL.md) |
-| 181 | ✓ | [`skills/strategies/launch/research-sources/SKILL.md`](skills/strategies/launch/research-sources/SKILL.md) |
-| 182 | ✓ | [`skills/strategies/launch/retention/SKILL.md`](skills/strategies/launch/retention/SKILL.md) |
-| 183 | ✓ | [`skills/strategies/structure/seo-audit/SKILL.md`](skills/strategies/structure/seo-audit/SKILL.md) |
-| 184 | ✓ | [`skills/strategies/structure/seo/SKILL.md`](skills/strategies/structure/seo/SKILL.md) |
-| 185 | ✓ | [`skills/strategies/structure/website-structure/SKILL.md`](skills/strategies/structure/website-structure/SKILL.md) |
+| 147 | ✓ | [`skills/seo/programmatic-seo/references/data-tiers-and-patterns.md`](skills/seo/programmatic-seo/references/data-tiers-and-patterns.md) |
+| 148 | ✓ | [`skills/seo/programmatic-seo/references/homogenization-and-pruning.md`](skills/seo/programmatic-seo/references/homogenization-and-pruning.md) |
+| 149 | ✓ | [`skills/seo/programmatic-seo/SKILL.md`](skills/seo/programmatic-seo/SKILL.md) |
+| 150 | ✓ | [`skills/seo/technical/canonical/SKILL.md`](skills/seo/technical/canonical/SKILL.md) |
+| 151 | ✓ | [`skills/seo/technical/core-web-vitals/SKILL.md`](skills/seo/technical/core-web-vitals/SKILL.md) |
+| 152 | ✓ | [`skills/seo/technical/crawlability/SKILL.md`](skills/seo/technical/crawlability/SKILL.md) |
+| 153 | ✓ | [`skills/seo/technical/indexing/SKILL.md`](skills/seo/technical/indexing/SKILL.md) |
+| 154 | ✓ | [`skills/seo/technical/indexnow/SKILL.md`](skills/seo/technical/indexnow/SKILL.md) |
+| 155 | ✓ | [`skills/seo/technical/mobile-friendly/SKILL.md`](skills/seo/technical/mobile-friendly/SKILL.md) |
+| 156 | ✓ | [`skills/seo/technical/rendering-strategies/SKILL.md`](skills/seo/technical/rendering-strategies/SKILL.md) |
+| 157 | ✓ | [`skills/seo/technical/robots/references/directives-and-crawlers.md`](skills/seo/technical/robots/references/directives-and-crawlers.md) |
+| 158 | ✓ | [`skills/seo/technical/robots/SKILL.md`](skills/seo/technical/robots/SKILL.md) |
+| 159 | ✓ | [`skills/seo/technical/sitemap/references/implementation-and-diagnostics.md`](skills/seo/technical/sitemap/references/implementation-and-diagnostics.md) |
+| 160 | ✓ | [`skills/seo/technical/sitemap/SKILL.md`](skills/seo/technical/sitemap/SKILL.md) |
+| 161 | ✓ | [`skills/strategies/brand/brand-monitoring/SKILL.md`](skills/strategies/brand/brand-monitoring/SKILL.md) |
+| 162 | ✓ | [`skills/strategies/brand/brand-protection/SKILL.md`](skills/strategies/brand/brand-protection/SKILL.md) |
+| 163 | ✓ | [`skills/strategies/brand/branding/SKILL.md`](skills/strategies/brand/branding/SKILL.md) |
+| 164 | ✓ | [`skills/strategies/brand/content-marketing/SKILL.md`](skills/strategies/brand/content-marketing/SKILL.md) |
+| 165 | ✓ | [`skills/strategies/brand/integrated-marketing/SKILL.md`](skills/strategies/brand/integrated-marketing/SKILL.md) |
+| 166 | ✓ | [`skills/strategies/brand/rebranding/SKILL.md`](skills/strategies/brand/rebranding/SKILL.md) |
+| 167 | ✓ | [`skills/strategies/commercial/domain/domain-architecture/SKILL.md`](skills/strategies/commercial/domain/domain-architecture/SKILL.md) |
+| 168 | ✓ | [`skills/strategies/commercial/domain/domain-selection/SKILL.md`](skills/strategies/commercial/domain/domain-selection/SKILL.md) |
+| 169 | ✓ | [`skills/strategies/commercial/domain/multi-domain-brand-seo/SKILL.md`](skills/strategies/commercial/domain/multi-domain-brand-seo/SKILL.md) |
+| 170 | ✓ | [`skills/strategies/commercial/geo/SKILL.md`](skills/strategies/commercial/geo/SKILL.md) |
+| 171 | ✓ | [`skills/strategies/commercial/localization/SKILL.md`](skills/strategies/commercial/localization/SKILL.md) |
+| 172 | ✓ | [`skills/strategies/commercial/open-source/SKILL.md`](skills/strategies/commercial/open-source/SKILL.md) |
+| 173 | ✓ | [`skills/strategies/commercial/paid-ads/SKILL.md`](skills/strategies/commercial/paid-ads/SKILL.md) |
+| 174 | ✓ | [`skills/strategies/commercial/pricing/discount-marketing/SKILL.md`](skills/strategies/commercial/pricing/discount-marketing/SKILL.md) |
+| 175 | ✓ | [`skills/strategies/commercial/pricing/pricing-strategy/SKILL.md`](skills/strategies/commercial/pricing/pricing-strategy/SKILL.md) |
+| 176 | ✓ | [`skills/strategies/launch/cold-start/SKILL.md`](skills/strategies/launch/cold-start/SKILL.md) |
+| 177 | ✓ | [`skills/strategies/launch/conversion/SKILL.md`](skills/strategies/launch/conversion/SKILL.md) |
+| 178 | ✓ | [`skills/strategies/launch/growth-funnel/SKILL.md`](skills/strategies/launch/growth-funnel/SKILL.md) |
+| 179 | ✓ | [`skills/strategies/launch/gtm/SKILL.md`](skills/strategies/launch/gtm/SKILL.md) |
+| 180 | ✓ | [`skills/strategies/launch/indie-hacker/SKILL.md`](skills/strategies/launch/indie-hacker/SKILL.md) |
+| 181 | ✓ | [`skills/strategies/launch/pmf/SKILL.md`](skills/strategies/launch/pmf/SKILL.md) |
+| 182 | ✓ | [`skills/strategies/launch/product-launch/SKILL.md`](skills/strategies/launch/product-launch/SKILL.md) |
+| 183 | ✓ | [`skills/strategies/launch/research-sources/SKILL.md`](skills/strategies/launch/research-sources/SKILL.md) |
+| 184 | ✓ | [`skills/strategies/launch/retention/SKILL.md`](skills/strategies/launch/retention/SKILL.md) |
+| 185 | ✓ | [`skills/strategies/structure/seo-audit/SKILL.md`](skills/strategies/structure/seo-audit/SKILL.md) |
+| 186 | ✓ | [`skills/strategies/structure/seo/SKILL.md`](skills/strategies/structure/seo/SKILL.md) |
+| 187 | ✓ | [`skills/strategies/structure/website-structure/SKILL.md`](skills/strategies/structure/website-structure/SKILL.md) |
 
 ---
 

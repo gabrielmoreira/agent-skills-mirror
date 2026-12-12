@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xerj-org/xerj` — 26 default patterns, 49 followed patterns, 181 file(s) materialized.
+Mirror of `xerj-org/xerj` — 26 default patterns, 50 followed patterns, 182 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `xerj-org/xerj` — 26 default patterns, 49 followed patterns, 181 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 49 |
-| Files         | 181 |
+| Followed pats | 50 |
+| Files         | 182 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -72,6 +72,7 @@ Mirror of `xerj-org/xerj` — 26 default patterns, 49 followed patterns, 181 fil
 - `README.ko.md`
 - `README.fa.md`
 - `README.tr.md`
+- `docs/XERJ_QUERY_1_5.md`
 - `benchmarks/query-1-2026-11/README.md`
 - `docs/XERJ_QUERY_1.md`
 - `user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`
@@ -268,26 +269,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 159 | → | [`docs/SNAPSHOT_AND_RESTORE.md`](docs/SNAPSHOT_AND_RESTORE.md) |
 | 160 | → | [`docs/WATCHING_OBJECT_STORAGE.md`](docs/WATCHING_OBJECT_STORAGE.md) |
 | 161 | → | [`docs/WHY_XERJ.md`](docs/WHY_XERJ.md) |
-| 162 | → | [`docs/XERJ_QUERY_1.md`](docs/XERJ_QUERY_1.md) |
-| 163 | → | [`docs/XERJ_VS_LUCENE.md`](docs/XERJ_VS_LUCENE.md) |
-| 164 | → | [`docs/ZERO_TOKEN_DIRECTION.md`](docs/ZERO_TOKEN_DIRECTION.md) |
-| 165 | → | [`engine/fuzz/README.md`](engine/fuzz/README.md) |
-| 166 | → | [`README.ar.md`](README.ar.md) |
-| 167 | → | [`README.es.md`](README.es.md) |
-| 168 | → | [`README.fa.md`](README.fa.md) |
-| 169 | → | [`README.ja-JP.md`](README.ja-JP.md) |
-| 170 | → | [`README.ko.md`](README.ko.md) |
-| 171 | → | [`README.md`](README.md) |
-| 172 | → | [`README.tr.md`](README.tr.md) |
-| 173 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 174 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 175 | → | [`scripts/bench/README.md`](scripts/bench/README.md) |
-| 176 | → | [`scripts/seo/README.md`](scripts/seo/README.md) |
-| 177 | → | [`SECURITY.md`](SECURITY.md) |
-| 178 | → | [`tools/map-report/README.md`](tools/map-report/README.md) |
-| 179 | → | [`tools/session-import/README.md`](tools/session-import/README.md) |
-| 180 | → | [`user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`](user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md) |
-| 181 | → | [`user-feedback/16-agent-field-reports/README.md`](user-feedback/16-agent-field-reports/README.md) |
+| 162 | → | [`docs/XERJ_QUERY_1_5.md`](docs/XERJ_QUERY_1_5.md) |
+| 163 | → | [`docs/XERJ_QUERY_1.md`](docs/XERJ_QUERY_1.md) |
+| 164 | → | [`docs/XERJ_VS_LUCENE.md`](docs/XERJ_VS_LUCENE.md) |
+| 165 | → | [`docs/ZERO_TOKEN_DIRECTION.md`](docs/ZERO_TOKEN_DIRECTION.md) |
+| 166 | → | [`engine/fuzz/README.md`](engine/fuzz/README.md) |
+| 167 | → | [`README.ar.md`](README.ar.md) |
+| 168 | → | [`README.es.md`](README.es.md) |
+| 169 | → | [`README.fa.md`](README.fa.md) |
+| 170 | → | [`README.ja-JP.md`](README.ja-JP.md) |
+| 171 | → | [`README.ko.md`](README.ko.md) |
+| 172 | → | [`README.md`](README.md) |
+| 173 | → | [`README.tr.md`](README.tr.md) |
+| 174 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 175 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 176 | → | [`scripts/bench/README.md`](scripts/bench/README.md) |
+| 177 | → | [`scripts/seo/README.md`](scripts/seo/README.md) |
+| 178 | → | [`SECURITY.md`](SECURITY.md) |
+| 179 | → | [`tools/map-report/README.md`](tools/map-report/README.md) |
+| 180 | → | [`tools/session-import/README.md`](tools/session-import/README.md) |
+| 181 | → | [`user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`](user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md) |
+| 182 | → | [`user-feedback/16-agent-field-reports/README.md`](user-feedback/16-agent-field-reports/README.md) |
 
 ---
 

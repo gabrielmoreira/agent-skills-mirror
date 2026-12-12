@@ -74,7 +74,8 @@ guard verdicts, QA results, full-tip reviews, multi-item batches. Survives agent
 restarts. Tracked in the daemon SQLite schema. Surfaces in Project / queue views
 + in the destination seat's inbox. Tag with mission / slice / gate / checkpoint
 so future-you (and any peer) can find it. Give the row a `--summary` (its subject, wherever the row is listed)
-and the `project:`, `mission:` and `slice:` tags when it is project work.
+and the `project:`, `mission:` and `slice:` tags when it is project work. Title finished work by what it produced, in
+the person's words, never by its ids.
 
 Body discipline: substantive bodies go through **`--body-file <path>`** (or `-` for stdin) — the
 purpose-built, corruption-safe surface (it kills the backtick-shell-corruption class for multi-line
@@ -191,8 +192,11 @@ process does not require.
   flag-like tokens inline.
 - Putting backticks or `$(...)` in a double-quoted note, reason or message
   (`--note`, `--reason`, a `rig send` argument) → the shell runs them as
-  commands before `rig` starts. Use `--note-file`, `--reason-file` or
-  `--text-file` with a path (or `-` for stdin).
+  commands before `rig` starts. Use the file form with a path (or `-` for
+  stdin): `--note-file` for a queue note, `--reason-file` for the reason on
+  `rig queue unclaim` or `rig queue fallback`, and `--text-file` for a
+  `rig send` message. `rig send --reason` has no file form, so keep that
+  reason to plain words.
 
 ## Runtime-Gated Coordination Primitives
 

@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `nrwl/nx` — 26 default patterns, 0 followed patterns, 112 file(s) materialized.
+Mirror of `nrwl/nx` — 26 default patterns, 0 followed patterns, 113 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nrwl/nx` — 26 default patterns, 0 followed patterns, 112 file(s) ma
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 112 |
+| Files         | 113 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -154,23 +154,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 93 | ✓ | [`.claude/skills/review-pr/SKILL.md`](.claude/skills/review-pr/SKILL.md) |
 | 94 | ✓ | [`.claude/skills/run-nx-generator/SKILL.md`](.claude/skills/run-nx-generator/SKILL.md) |
 | 95 | ✓ | [`.claude/skills/setup-review-sandbox/SKILL.md`](.claude/skills/setup-review-sandbox/SKILL.md) |
-| 96 | ✓ | [`.claude/skills/triage-issues/SKILL.md`](.claude/skills/triage-issues/SKILL.md) |
-| 97 | ✓ | [`.claude/skills/triage-prs/SKILL.md`](.claude/skills/triage-prs/SKILL.md) |
-| 98 | ✓ | [`.claude/skills/triage-review-pane/SKILL.md`](.claude/skills/triage-review-pane/SKILL.md) |
-| 99 | ✓ | [`.claude/skills/update-cnw-templates/SKILL.md`](.claude/skills/update-cnw-templates/SKILL.md) |
-| 100 | ✓ | [`.claude/skills/vitest-migration/SKILL.md`](.claude/skills/vitest-migration/SKILL.md) |
-| 101 | ✓ | [`.cursor/agents/ci-watcher.md`](.cursor/agents/ci-watcher.md) |
-| 102 | ✓ | [`.cursor/commands/ci-monitor.md`](.cursor/commands/ci-monitor.md) |
-| 103 | ✓ | [`.cursor/skills/ci-monitor/SKILL.md`](.cursor/skills/ci-monitor/SKILL.md) |
-| 104 | ✓ | [`.cursor/skills/nx-generate/SKILL.md`](.cursor/skills/nx-generate/SKILL.md) |
-| 105 | ✓ | [`.cursor/skills/nx-plugins/SKILL.md`](.cursor/skills/nx-plugins/SKILL.md) |
-| 106 | ✓ | [`.cursor/skills/nx-run-tasks/SKILL.md`](.cursor/skills/nx-run-tasks/SKILL.md) |
-| 107 | ✓ | [`.cursor/skills/nx-workspace/SKILL.md`](.cursor/skills/nx-workspace/SKILL.md) |
-| 108 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 109 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 110 | ✓ | [`packages/devkit/CLAUDE.md`](packages/devkit/CLAUDE.md) |
-| 111 | ✓ | [`packages/nx/CLAUDE.md`](packages/nx/CLAUDE.md) |
-| 112 | ✓ | [`packages/nx/src/native/CLAUDE.md`](packages/nx/src/native/CLAUDE.md) |
+| 96 | ✓ | [`.claude/skills/test-unreleased-migration/SKILL.md`](.claude/skills/test-unreleased-migration/SKILL.md) |
+| 97 | ✓ | [`.claude/skills/triage-issues/SKILL.md`](.claude/skills/triage-issues/SKILL.md) |
+| 98 | ✓ | [`.claude/skills/triage-prs/SKILL.md`](.claude/skills/triage-prs/SKILL.md) |
+| 99 | ✓ | [`.claude/skills/triage-review-pane/SKILL.md`](.claude/skills/triage-review-pane/SKILL.md) |
+| 100 | ✓ | [`.claude/skills/update-cnw-templates/SKILL.md`](.claude/skills/update-cnw-templates/SKILL.md) |
+| 101 | ✓ | [`.claude/skills/vitest-migration/SKILL.md`](.claude/skills/vitest-migration/SKILL.md) |
+| 102 | ✓ | [`.cursor/agents/ci-watcher.md`](.cursor/agents/ci-watcher.md) |
+| 103 | ✓ | [`.cursor/commands/ci-monitor.md`](.cursor/commands/ci-monitor.md) |
+| 104 | ✓ | [`.cursor/skills/ci-monitor/SKILL.md`](.cursor/skills/ci-monitor/SKILL.md) |
+| 105 | ✓ | [`.cursor/skills/nx-generate/SKILL.md`](.cursor/skills/nx-generate/SKILL.md) |
+| 106 | ✓ | [`.cursor/skills/nx-plugins/SKILL.md`](.cursor/skills/nx-plugins/SKILL.md) |
+| 107 | ✓ | [`.cursor/skills/nx-run-tasks/SKILL.md`](.cursor/skills/nx-run-tasks/SKILL.md) |
+| 108 | ✓ | [`.cursor/skills/nx-workspace/SKILL.md`](.cursor/skills/nx-workspace/SKILL.md) |
+| 109 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 110 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 111 | ✓ | [`packages/devkit/CLAUDE.md`](packages/devkit/CLAUDE.md) |
+| 112 | ✓ | [`packages/nx/CLAUDE.md`](packages/nx/CLAUDE.md) |
+| 113 | ✓ | [`packages/nx/src/native/CLAUDE.md`](packages/nx/src/native/CLAUDE.md) |
 
 ---
 

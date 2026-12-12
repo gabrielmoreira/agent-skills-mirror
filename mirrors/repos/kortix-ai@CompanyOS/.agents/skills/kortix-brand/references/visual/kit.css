@@ -41,21 +41,21 @@ a { color: inherit; }
 .k-grid { display: grid; gap: calc(var(--spacing) * 4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 
 /* ── Card: an in-flow section on the page (effects.md: border, no shadow) ── */
-.k-card { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-xl); min-width: 0; }
+.k-card { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-2xl); min-width: 0; }
 .k-card-header { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4) 0; }
 .k-card-body { padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4); }
 .k-card-footer { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); border-top: 1px solid var(--border); }
 /* A tile that needs a fill: surface-2, one boundary (color.md tile rule). */
-.k-tile { background: var(--muted); border-radius: var(--radius-md); padding: calc(var(--spacing) * 3); }
+.k-tile { background: var(--muted); border-radius: var(--radius-lg); padding: calc(var(--spacing) * 3); }
 
 /* ── Popover: floats above the page (bg-popover border shadow-md) ── */
-.k-popover { background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5); font-size: var(--text-xs); line-height: var(--text-xs-line-height); }
+.k-popover { background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5); font-size: var(--text-xs); line-height: var(--text-xs-line-height); }
 
 /* ── Button (button.tsx: default, outline, ghost, secondary; sizes sm/default) ── */
 .k-button {
   display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 2);
   height: calc(var(--spacing) * 9); padding: 0 calc(var(--spacing) * 3.5);
-  border: 1px solid transparent; border-radius: var(--radius-md);
+  border: 1px solid transparent; border-radius: var(--radius-lg);
   font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none;
   background: var(--foreground); color: var(--background);
   transition: background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out);
@@ -67,13 +67,13 @@ a { color: inherit; }
 .k-button[data-variant="ghost"] { background: transparent; color: var(--foreground); }
 .k-button[data-variant="secondary"] { background: var(--secondary); color: var(--secondary-foreground); }
 .k-button[data-variant="secondary"]:hover { background: color-mix(in oklab, var(--secondary) 90%, transparent); }
-.k-button[data-size="sm"] { height: calc(var(--spacing) * 7.5); padding: 0 calc(var(--spacing) * 2.5); font-size: var(--text-xs); }
+.k-button[data-size="sm"] { height: calc(var(--spacing) * 8); padding: 0 calc(var(--spacing) * 3); }
 
-/* ── Field (input.tsx: bg-popover, hairline, rounded-md; focus = ring border + 3px /15 halo) ── */
+/* ── Field (input.tsx: bg-popover, hairline, rounded-lg; focus = ring border + 3px /15 halo) ── */
 .k-input {
   display: block; width: 100%; min-width: 0; height: calc(var(--spacing) * 10); padding: 0 calc(var(--spacing) * 3);
   font: inherit; font-size: var(--text-sm); font-weight: 500; color: var(--foreground);
-  background: var(--popover); border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--popover); border: 1px solid var(--border); border-radius: var(--radius-lg);
   transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 textarea.k-input { height: auto; min-height: calc(var(--spacing) * 20); padding-block: calc(var(--spacing) * 2); resize: vertical; line-height: var(--text-sm-line-height); }
@@ -87,10 +87,10 @@ textarea.k-input { height: auto; min-height: calc(var(--spacing) * 20); padding-
 .k-check > input { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); margin: 0; accent-color: var(--foreground); }
 
 /* ── Segmented control (tabs.tsx: muted track, raised chip) ── */
-.k-segmented { display: inline-flex; gap: 2px; padding: 2px; background: var(--muted); border-radius: var(--radius-md); }
+.k-segmented { display: inline-flex; gap: 2px; padding: 2px; background: var(--muted); border-radius: var(--radius-lg); }
 .k-segmented > button {
   font: inherit; font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground);
-  background: transparent; border: 0; border-radius: var(--radius-sm); padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2.5); cursor: pointer;
+  background: transparent; border: 0; border-radius: var(--radius-md); padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2.5); cursor: pointer;
 }
 .k-segmented > button:hover { color: var(--foreground); }
 .k-segmented > button[aria-pressed="true"], .k-segmented > button[aria-selected="true"] {
@@ -101,7 +101,7 @@ textarea.k-input { height: auto; min-height: calc(var(--spacing) * 20); padding-
 .k-badge {
   --k-tone: var(--foreground);
   display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1); flex-shrink: 0;
-  padding: 0.1rem calc(var(--spacing) * 1.5); border-radius: var(--radius-sm);
+  padding: 0.1rem calc(var(--spacing) * 1.5); border-radius: var(--radius-md);
   font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--text-xs-line-height); font-weight: 500;
   letter-spacing: var(--tracking-tight); text-transform: uppercase; white-space: nowrap;
   color: var(--foreground);
@@ -131,7 +131,7 @@ textarea.k-input { height: auto; min-height: calc(var(--spacing) * 20); padding-
 .k-banner {
   --k-tone: var(--foreground);
   display: flex; gap: calc(var(--spacing) * 2.5); align-items: flex-start;
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3.5); border-radius: var(--radius-lg);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3.5); border-radius: var(--radius-xl);
   border: 1px solid var(--border); background: var(--background);
 }
 .k-banner[data-tone] { border-color: transparent; background: color-mix(in oklab, var(--k-tone) 15%, transparent); }
@@ -176,7 +176,7 @@ textarea.k-input { height: auto; min-height: calc(var(--spacing) * 20); padding-
 .k-empty { padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4); text-align: center; color: var(--muted-foreground); }
 
 /* ── Skeleton: a muted block inside a mounted shell (layout.md States) ── */
-.k-skeleton { background: var(--muted); border-radius: var(--radius-md); }
+.k-skeleton { background: var(--muted); border-radius: var(--radius-lg); }
 
 /* ── Kbd ── */
-.k-kbd { font-family: var(--font-mono); font-size: var(--text-xs); padding: 0 calc(var(--spacing) * 1.25); border-radius: var(--radius-sm); background: var(--muted); color: var(--muted-foreground); }
+.k-kbd { font-family: var(--font-mono); font-size: var(--text-xs); padding: 0 calc(var(--spacing) * 1.25); border-radius: var(--radius-md); background: var(--muted); color: var(--muted-foreground); }

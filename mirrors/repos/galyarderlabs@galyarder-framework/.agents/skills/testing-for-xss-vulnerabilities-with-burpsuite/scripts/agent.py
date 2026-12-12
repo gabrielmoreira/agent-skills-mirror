@@ -140,7 +140,7 @@ def analyze_csp(base_url):
         if "'unsafe-inline'" in script_src:
             weaknesses.append("unsafe-inline allows inline scripts")
         if "'unsafe-eval'" in script_src:
-            weaknesses.append("unsafe-eval allows eval()")
+            weaknesses.append("unsafe-eval allows dynamic evaluation")
         if "data:" in script_src:
             weaknesses.append("data: URIs allowed in script-src")
         wildcard_domains = re.findall(r'\*\.\S+', script_src)

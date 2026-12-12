@@ -29,7 +29,7 @@ raw color allowed).
 
 | Primitive | Job | Anchor | Status |
 | --- | --- | --- | --- |
-| `input`, `textarea` | the one field surface: `bg-popover border rounded-md` | `#comp-input`, `#comp-textarea` | use |
+| `input`, `textarea` | the one field surface: `bg-popover border rounded-lg` | `#comp-input`, `#comp-textarea` | use |
 | `input-group` | a search field (`InputGroupSearch`) or a field with addons; the required search field | | use |
 | `field` | `Field`, `FieldLabel`, `FieldGroup`, `FieldDescription` in panels and modals | | use |
 | `label` | a panel or group heading at `text-sm font-medium` | `#comp-label` | use |
@@ -58,7 +58,7 @@ raw color allowed).
 | `sidebar`, `sidebar-panel`, `sidebar-context`, `sidebar-menu-primitives`, `sidebar-width`, `sidebar-peek` | the app sidebar | | use |
 | `settings-row`, `settings-section-header`, `settings-subsection-header` | settings screens | | use |
 | `stepper` | a numbered flow | | use |
-| `section-card` | a second panel system beside `Card` | `#pat-banned` | legacy: `Card` or `bg-popover rounded-md border px-4 py-5` |
+| `section-card` | a second panel system beside `Card` | `#pat-banned` | legacy: `Card` or `bg-popover rounded-lg border px-4 py-5` |
 | `list` | `List` / `ListRow`, a divider-separated list | `#pat-banned` | legacy: hairline rows ("Recipe: list rows with groups" in SKILL.md) |
 
 ## Overlays

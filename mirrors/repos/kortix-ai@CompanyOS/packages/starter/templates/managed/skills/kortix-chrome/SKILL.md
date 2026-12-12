@@ -82,6 +82,10 @@ asking*, *ask first* (your first `use` shows a prompt in Chrome and waits up to
   "Without asking" or "Ask first" in Kortix settings (Settings → Kortix in Chrome), then wait.
 - **Timeout** (`chrome_consent_timeout`): nobody answered the prompt in Chrome.
   Tell the user to look at Chrome, then run `kortix chrome use --ask` again.
+- **Update required** (`chrome_update_required`): the user's Kortix extension
+  is too old. Send ONE line: "Kortix in Chrome needs an update. Chrome updates
+  it within a few hours; to update now, open chrome://extensions, turn on
+  Developer mode and click Update. Tell me when it is done." Then wait.
 - **`chrome_dial_failed`**: Chrome did not connect. Ask the user to check that
   Chrome is open and the extension is signed in.
 - **agent-browser cannot reach `127.0.0.1:9333`** (`No browser attached`,

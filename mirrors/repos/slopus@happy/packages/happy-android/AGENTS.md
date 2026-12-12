@@ -2495,6 +2495,23 @@ pages across and is dragged away up or down. A recording plays in its page
 (`VideoPage`). The position reads "N of M" for TalkBack only, as iOS has it
 for VoiceOver (`message.mediaPosition` in happy-app's catalogs).
 
+Every file can be had as a file, from one action set on both platforms
+(`MediaExportAction.offered`, iOS's the same, in the same order: Share…,
+Save to Gallery, Save to Downloads, Copy Image for a picture, Copy Text for
+a text file by type or name). It is reached from one control,
+`MediaExportButton` (the share glyph, "Share and save"): the viewer's top
+left, `FileScreen`'s bar (a computer's file, a presented file shown in the
+app), a vault file's bar, and an artifact's bar for a document or a file
+the phone can't show; a file card in a chat or a channel has it at its end,
+and a hold on a card or a tile opens the same menu. Save to Gallery and Save
+to Downloads copy into shared storage under a Happy folder through
+MediaStore (before Android 10 the storage permission, asked on the first
+save, `WRITE_EXTERNAL_STORAGE` up to SDK 28); Copy Image puts a content URI
+of the file provider on the clipboard, Copy Text the words. Every one reads
+the whole file first (`FileExport.stage`: the computer's media and
+attachment routes, a channel's file, an artifact's or vault's file, a
+computer's file), never a preview.
+
 A picture opens out of its thumbnail and closes back into it, as
 Telegram's PhotoViewer does. A thumbnail that opens the viewer carries
 `Modifier.viewerOrigin(key, radius)`, keyed as the viewer keys the item
@@ -2978,6 +2995,20 @@ may update the pending row under that ID, but isn't mirrored elsewhere.
 Without that ID the row goes. A refusal removes the row and marks the
 element failed; `409 not_set_up` removes the row and leaves the plugin tap
 armed. An unreachable server or a 5xx is retried under the same IDs.
+
+A recorded inline card, a `request_secret` call's `gen_ui` presentation
+(`ConversationRow.GenUi.recorded`), is named by its call
+(`GenUiCard.ToolCall`): where health reports `inlineSecretActions`, its
+`cluster_secret` opens the same sheet and saves, as its `plugin` reports,
+through `POST /v0/agents/:agentId/tool-calls/:callId/actions`, and its
+results join on `toolCall` and element (`changeOwner: true` opens it
+owner-only). Any other inline card keeps that button disabled. A card's
+pictures are the presentation's `images` (`GenUiPicture`): `media/<n>` is
+read from `GET /v0/agents/:agentId/tool-calls/:callId/media/<n>`, its
+thumbhash and size the placeholder; a document naming a file the call
+didn't show falls back to its text. `open` and Markdown links open `https`
+outside and a Happy link (`GenUiMessage.happyLink`, `HappyUrls.parse`) in
+the app; anything else is no action.
 Successful buttons show a check (the plugin's default glyph is a link),
 failures an x; a done button still opens its action. Known outcomes in
 chat are rendered as a compact result line.

@@ -1,6 +1,6 @@
 ---
 name: contributing
-description: "The pull request loop for this repo: branch → commit → verify in your own box (local tests + local stack) → PR into dev → demo video recorded with agent-browser on the local stack → `gh --attach` → self-merge → verify on dev. A PR into dev runs no CI unless a person adds the `test` or `preview` label (one run each). Load when opening, updating, or finishing a pull request; when asking what CI runs where; when adding or explaining PR labels or the per-PR preview environment; or when attaching an image or video to a PR, issue, or comment. The PR title and body are the create-pr skill."
+description: "The pull request loop for this repo: branch → commit → verify in your own box (local tests + local stack) → PR into dev → demo video recorded with agent-browser on the local stack → `gh --attach` → self-merge → verify on dev. A PR into dev runs the isolated authorization fixture; other test or preview lanes require the `test` or `preview` label (one run each). Load when opening, updating, or finishing a pull request; when asking what CI runs where; when adding or explaining PR labels or the per-PR preview environment; or when attaching an image or video to a PR, issue, or comment. The PR title and body are the create-pr skill."
 ---
 
 # Contributing: the pull request loop
@@ -103,7 +103,7 @@ ab close
 ```
 
 `preview-sign-in.sh` creates `pr-demo-<epoch>@example.test` and requests the sign-in email.
-On a local origin it reads the link or code from local Supabase's Mailpit
+On a local origin it reads the sign-in link from local Supabase's Mailpit
 (`127.0.0.1:54324`), and it waits until the browser leaves `/auth`. Load
 `agent-browser skills get core` for the full command set.
 
@@ -225,15 +225,16 @@ gh pr view <pr> --json body --jq .body | grep -cE '\]\(\./output/'              
 
 | Event | Workflows | Blocks? |
 | --- | --- | --- |
-| PR into `dev` | none. Adding `test` runs the `Tests` lanes once (~20 min); adding `preview` deploys once (~7 min), with no tests. A push re-runs neither. | no |
+| PR into `dev` | isolated authorization HTTP fixture. Adding `test` runs the full `Tests` lanes once (~20 min); adding `preview` deploys once (~7 min), with no tests. A push re-runs neither labeled lane. | no |
 | Push to `dev` (the merge) | no `Tests` lane. `secret-scan`, `secrets-guard`, path-gated `DB Migrations`, `i18n-catalogs`, `deploy-api-router-dev`, `Terraform Apply Global`; requested mobile-input-gated `Mobile TestFlight` build (production API, TestFlight only). | no |
 | Dispatch / schedule on `dev` | `Deploy Dev` and `Desktop`: dispatch only. `Tests`: nightly (a red night comments on the commit). `drata`: daily. `CI`, `CodeQL`: weekly. | no |
 | PR into `staging` | none: Promote to Production opens and merges it | no |
 | PR into `prod` (release PR) | the release suite, once: `tests-release.yml` (contract lanes, deployed API smoke, browser journeys against staging) plus `CI`, `CodeQL`, `secret-scan`, `secrets-guard`, path-gated `DB Migrations`, `Terraform CI`, `Security Scan`, `i18n-catalogs`, `drata`. `full suite + quality gates` requires every one green and is the only required check in the repo. | **yes, the only gate** |
 
-`tests/unit/sandbox-workflow.test.ts` fails when a workflow other than the label-gated
-`tests.yml` and `deploy-preview.yml` triggers on a pull request into `dev`. Put a new check in the release suite on the PR into `prod`
-(one run per release tree), a schedule, or a dispatch. Never on PRs into `dev`, and never on the push to
+`tests/unit/sandbox-workflow.test.ts` allows only `tests.yml` and `deploy-preview.yml`
+on pull requests into `dev`, with the isolated authorization fixture as the only
+unlabeled lane. Put other checks in the release suite on the PR into `prod`
+(one run per release tree), a schedule, or a dispatch. Never on the push to
 `dev` unless it is a seconds-long guard. GitHub-hosted runners are
 free on this public repo; the limit is the organization's concurrent-job cap, so a
 new `push: dev` workflow must queue (`cancel-in-progress: false` per ref), never run

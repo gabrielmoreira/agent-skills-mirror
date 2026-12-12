@@ -5,6 +5,14 @@ Updated daily.
 
 ---
 
+## [v0.22.16] — 2026-12-12
+
+### 🚀 日更：新增 1 个 Skills，总计 3235
+
+来源：头部技能仓库（obra/superpowers、addyosmani/agent-skills、wshobson/agents 等），按质量规则筛选。详见 RELEASES.md。
+
+---
+
 ## [v0.22.15] — 2026-12-04
 
 ### 🚀 日更：新增 1 个 Skills，总计 3234

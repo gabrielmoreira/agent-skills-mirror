@@ -34,7 +34,7 @@ and `apps/web/src/features/workspace/settings/` (all inside this budget).
 | --- | --- | --- |
 | Primary buttons (`variant="default"` or no variant) | 1 per surface. 0 is normal. | The others become `outline` or `secondary`, or move into one `⋯` menu |
 | Visible actions in a page or panel header | 2 buttons and one `⋯` menu | Keep the action used on most visits. Fold the rest into the `⋯` `DropdownMenu`. A menu that would hold one item is a visible button instead |
-| Resting buttons on a list row | 0 | Hover actions at `size="icon-xs"`, or one `⋯` |
+| Resting buttons on a list row | 0 | Hover actions at `size="icon"`, or one `⋯` |
 | Footer buttons in a modal or a sheet | 2: Cancel and the action | A third action is a row in the body or a `⋯` in the header |
 | Close controls on an overlay | 1: the `×` the overlay draws itself | Delete the Close button. Cancel exists only when there is something to discard |
 | Outlines around any one word | 1 | Delete the inner box. A group on a page, never a card in a card |

@@ -408,7 +408,7 @@ release, at Promote to Production, and nowhere else. The rules:
 | Where | What runs | Blocks? |
 |---|---|---|
 | Your box | T0 for the packages you touched, the targeted test, and the real surface: the route with curl, the CLI process, the page with agent-browser | your judgment |
-| Pull request into `dev` | nothing, unless a person adds `test` or `preview` | no |
+| Pull request into `dev` | isolated authorization HTTP fixture; other test or preview lanes only when a person adds `test` or `preview` | no |
 | Push to `dev` | seconds-long guards: `secret-scan`, `secrets-guard`; path-gated `DB Migrations` / `i18n-catalogs` / `Terraform Apply Global` / `deploy-api-router-dev`; requested mobile-input-gated `Mobile TestFlight` build | no |
 | Nightly on `dev` | `Tests` `core` and `packages` lanes, no browser: a red night comments the failures on the commit, so they are ready to fix before a promote | no |
 | Pull request into `staging` | nothing: Promote to Production opens and merges it | no |
@@ -727,9 +727,10 @@ See `tests/e2e/helpers/session-auth.ts` for the exact calls.
   `tests-release-browser-shard-N` artifact. A failed release-suite run reruns
   its failed jobs once by itself (`rerun-failed-once.yml`): a job that passes
   on the rerun is a flake to fix or delete.
-- `tests/unit/sandbox-workflow.test.ts` fails when any workflow except the
-  label-gated `tests.yml` and `deploy-preview.yml` triggers on a pull request
-  into `dev`, and pins both label gates to the label-added event.
+- `tests/unit/sandbox-workflow.test.ts` allows only `tests.yml` and
+  `deploy-preview.yml` to trigger on pull requests into `dev`. It pins the
+  full test and preview lanes to their label-added events. The isolated
+  authorization HTTP fixture is the only check on normal PR updates.
 - The deployed half of the release suite (`--target-api-full`,
   `--target-browser-full`) waits up to 15 min for staging to serve
   `RELEASE_SOURCE_SHA`, then fails when any `deployed` flow is excluded or any

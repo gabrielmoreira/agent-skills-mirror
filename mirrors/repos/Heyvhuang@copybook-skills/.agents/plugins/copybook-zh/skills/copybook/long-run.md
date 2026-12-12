@@ -9,8 +9,8 @@ Copybook's 18 tips on long runs. The order is by saves, not by fit: read the who
 | later-items-from-20-sessions | What you said you'd do later and forgot: past sessions searched, items ranked, each one a card that opens its own session. |
 | herdr-app-opus-5-5-coordinates | Running more agents without leaving Claude Code: Opus 5.5 coordinates up to 10 workers through Herdr, and a Codex worker reviews. |
 | 7-role-prompts-from-idea-to-done | Still walking a senior AI through every step: tech lead, requirements, debugging, performance, frontend, backend, reviewer. |
-| progress-dashboard-subagent | Where a long task stands while you wait: an HTML dashboard of progress, blockers and open questions, built by a side subagent. |
 | herdr-claude-and-codex-panes | Relaying conclusions between windows by hand: the task split, a worktree and outcome per agent, one executes, one reviews. |
+| progress-dashboard-subagent | Where a long task stands while you wait: an HTML dashboard of progress, blockers and open questions, built by a side subagent. |
 | to-dos-first-in-long-reports | What it needs from you is buried mid-report: one AGENTS.md section puts the to-dos, numbered, at the top of every report. |
 | slow-computer-audit-for-agents | Many agents open and the Mac bogs down: a dry-run map of processes and startup items, cleaned only where you approve. |
 | job-worth-a-dynamic-workflow | Which job is worth many agents: repo-wide checks, migrations or fix loops, planned on one directory with at most 10 agents. |

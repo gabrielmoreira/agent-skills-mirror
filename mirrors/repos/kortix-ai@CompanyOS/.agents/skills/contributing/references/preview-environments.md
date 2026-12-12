@@ -58,8 +58,8 @@ also gives the test state:
 - `.agents/skills/contributing/scripts/preview-sign-in.sh <origin> <agent-browser-session>`
   signs a new synthetic user (`pr-demo-<epoch>@example.test`) in to that browser session.
 - It is built on `preview-auth-email.sh <origin> <email> <since-epoch>`, which reads the
-  newest auth email from Mailpit. It prints the verify link, or the 6-digit code when the
-  email has no link. Use that script alone for a non-browser flow.
+  newest auth email from Mailpit. It prints the email's sign-in link (auth emails carry no
+  code). Use that script alone for a non-browser flow.
 - Billing is on with Stripe test mode. A new account is free tier: `models: []` on
   `/model-picker`, no managed models, no usable turn. Run
   `preview-subscribe.sh <origin> <agent-browser-session>` right after `preview-sign-in.sh` to

@@ -5,10 +5,10 @@
 - **The render checks itself, once.** `raea render edit.tsx -o final.mp4 --manifest render.json` ends with `raea
   check` on the export and keeps what it found as final.check.json; publishing and a stop read that, and nothing runs
   it again (`raea check final.mp4` reads it back). It measures clipped text, text under a platform's buttons, text over the face, captions on too briefly to read,
-  caption contrast against the pixels behind them, frozen stretches, flashing past the limit, cues that miss their word, loudness, a sound that
-  stops dead or (with `--words`) fights the voice, and encoder blotching in the darks. Each finding is ranked P0 to P3
+  caption contrast against the pixels behind them, frozen stretches, flashing past the limit, loudness, a sound that
+  stops dead, and encoder blotching in the darks. Each finding is ranked P0 to P3
   with its fix; an ERROR is a fault in the export, a warning a note for the person. Fix every ERROR in one pass
-  before rendering again. `raea floor final.mp4 --words words.json` measures a file raea didn't render. A finding that ends `[also in …]` was in the earlier export too: what you changed
+  before rendering again. `raea check final.mp4` measures a file raea didn't render the same way. A finding that ends `[also in …]` was in the earlier export too: what you changed
   didn't move it, so don't repeat that change; try another, or say why it stands. A note is for the person, not a
   reason to render again. An
   exception in the composition (an unclamped value going NaN, keyframes out of order, a phrase `word()` can't find, a

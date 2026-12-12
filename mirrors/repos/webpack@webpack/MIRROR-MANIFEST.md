@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `webpack/webpack` — 26 default patterns, 8 followed patterns, 11 file(s) materialized.
+Mirror of `webpack/webpack` — 26 default patterns, 9 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `webpack/webpack` — 26 default patterns, 8 followed patterns, 11 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 11 |
+| Followed pats | 9 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -58,6 +58,7 @@ Mirror of `webpack/webpack` — 26 default patterns, 8 followed patterns, 11 fil
 - `docs/pull-requests.md`
 - `docs/runtime.md`
 - `docs/caching.md`
+- `docs/prettier-fixtures.md`
 - `tooling/COMPARE_TOOLS.md`
 
 ## File Index
@@ -73,10 +74,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | → | [`docs/caching.md`](docs/caching.md) |
 | 6 | → | [`docs/options.md`](docs/options.md) |
 | 7 | → | [`docs/performance.md`](docs/performance.md) |
-| 8 | → | [`docs/pull-requests.md`](docs/pull-requests.md) |
-| 9 | → | [`docs/runtime.md`](docs/runtime.md) |
-| 10 | → | [`TESTING_DOCS.md`](TESTING_DOCS.md) |
-| 11 | → | [`tooling/COMPARE_TOOLS.md`](tooling/COMPARE_TOOLS.md) |
+| 8 | → | [`docs/prettier-fixtures.md`](docs/prettier-fixtures.md) |
+| 9 | → | [`docs/pull-requests.md`](docs/pull-requests.md) |
+| 10 | → | [`docs/runtime.md`](docs/runtime.md) |
+| 11 | → | [`TESTING_DOCS.md`](TESTING_DOCS.md) |
+| 12 | → | [`tooling/COMPARE_TOOLS.md`](tooling/COMPARE_TOOLS.md) |
 
 ---
 

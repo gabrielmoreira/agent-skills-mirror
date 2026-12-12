@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `TencentCloudBase/CloudBase-AI-Toolkit` — 26 default patterns, 4 followed patterns, 649 file(s) materialized.
+Mirror of `TencentCloudBase/CloudBase-AI-Toolkit` — 26 default patterns, 4 followed patterns, 652 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `TencentCloudBase/CloudBase-AI-Toolkit` — 26 default patterns, 4 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 649 |
+| Files         | 652 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -668,49 +668,52 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 604 | ✓ | [`skills/docs-workflows/SKILL.md`](skills/docs-workflows/SKILL.md) |
 | 605 | ✓ | [`skills/git-workflows/references/command-catalog.md`](skills/git-workflows/references/command-catalog.md) |
 | 606 | ✓ | [`skills/git-workflows/references/source-commands.md`](skills/git-workflows/references/source-commands.md) |
-| 607 | ✓ | [`skills/git-workflows/SKILL.md`](skills/git-workflows/SKILL.md) |
-| 608 | ✓ | [`skills/manage-local-skills/references/cli-alignment.md`](skills/manage-local-skills/references/cli-alignment.md) |
-| 609 | ✓ | [`skills/manage-local-skills/references/install-workflow.md`](skills/manage-local-skills/references/install-workflow.md) |
-| 610 | ✓ | [`skills/manage-local-skills/references/mapping-extension.md`](skills/manage-local-skills/references/mapping-extension.md) |
-| 611 | ✓ | [`skills/manage-local-skills/references/migration-playbook.md`](skills/manage-local-skills/references/migration-playbook.md) |
-| 612 | ✓ | [`skills/manage-local-skills/references/source-classification.md`](skills/manage-local-skills/references/source-classification.md) |
-| 613 | ✓ | [`skills/manage-local-skills/scripts/inspect-source.mjs`](skills/manage-local-skills/scripts/inspect-source.mjs) |
-| 614 | ✓ | [`skills/manage-local-skills/scripts/install-skill.mjs`](skills/manage-local-skills/scripts/install-skill.mjs) |
-| 615 | ✓ | [`skills/manage-local-skills/scripts/lib/agent-mappings.mjs`](skills/manage-local-skills/scripts/lib/agent-mappings.mjs) |
-| 616 | ✓ | [`skills/manage-local-skills/scripts/lib/install-model.mjs`](skills/manage-local-skills/scripts/lib/install-model.mjs) |
-| 617 | ✓ | [`skills/manage-local-skills/scripts/lib/path-safety.mjs`](skills/manage-local-skills/scripts/lib/path-safety.mjs) |
-| 618 | ✓ | [`skills/manage-local-skills/scripts/validate-skill.mjs`](skills/manage-local-skills/scripts/validate-skill.mjs) |
-| 619 | ✓ | [`skills/manage-local-skills/SKILL.md`](skills/manage-local-skills/SKILL.md) |
-| 620 | ✓ | [`skills/mcp-attribution-worktree/references/evaluation-verification.md`](skills/mcp-attribution-worktree/references/evaluation-verification.md) |
-| 621 | ✓ | [`skills/mcp-attribution-worktree/references/iteration-loop.md`](skills/mcp-attribution-worktree/references/iteration-loop.md) |
-| 622 | ✓ | [`skills/mcp-attribution-worktree/references/report-api-workflow.md`](skills/mcp-attribution-worktree/references/report-api-workflow.md) |
-| 623 | ✓ | [`skills/mcp-attribution-worktree/references/subagent-orchestration.md`](skills/mcp-attribution-worktree/references/subagent-orchestration.md) |
-| 624 | ✓ | [`skills/mcp-attribution-worktree/references/value-triage.md`](skills/mcp-attribution-worktree/references/value-triage.md) |
-| 625 | ✓ | [`skills/mcp-attribution-worktree/references/worktree-repair.md`](skills/mcp-attribution-worktree/references/worktree-repair.md) |
-| 626 | ✓ | [`skills/mcp-attribution-worktree/SKILL.md`](skills/mcp-attribution-worktree/SKILL.md) |
-| 627 | ✓ | [`skills/planning-workflows/references/command-catalog.md`](skills/planning-workflows/references/command-catalog.md) |
-| 628 | ✓ | [`skills/planning-workflows/references/source-commands.md`](skills/planning-workflows/references/source-commands.md) |
-| 629 | ✓ | [`skills/planning-workflows/SKILL.md`](skills/planning-workflows/SKILL.md) |
-| 630 | ✓ | [`skills/pr-review-fix/references/ci-pipeline.md`](skills/pr-review-fix/references/ci-pipeline.md) |
-| 631 | ✓ | [`skills/pr-review-fix/references/discovery.md`](skills/pr-review-fix/references/discovery.md) |
-| 632 | ✓ | [`skills/pr-review-fix/references/fix-recipes.md`](skills/pr-review-fix/references/fix-recipes.md) |
-| 633 | ✓ | [`skills/pr-review-fix/references/fix-workflow.md`](skills/pr-review-fix/references/fix-workflow.md) |
-| 634 | ✓ | [`skills/pr-review-fix/references/triage.md`](skills/pr-review-fix/references/triage.md) |
-| 635 | ✓ | [`skills/pr-review-fix/SKILL.md`](skills/pr-review-fix/SKILL.md) |
-| 636 | ✓ | [`skills/review-automation-orchestrator/references/escalation-matrix.md`](skills/review-automation-orchestrator/references/escalation-matrix.md) |
-| 637 | ✓ | [`skills/review-automation-orchestrator/SKILL.md`](skills/review-automation-orchestrator/SKILL.md) |
-| 638 | ✓ | [`skills/skill-authoring/references/cloudbase-skill-review.md`](skills/skill-authoring/references/cloudbase-skill-review.md) |
-| 639 | ✓ | [`skills/skill-authoring/references/evaluation.md`](skills/skill-authoring/references/evaluation.md) |
-| 640 | ✓ | [`skills/skill-authoring/references/examples.md`](skills/skill-authoring/references/examples.md) |
-| 641 | ✓ | [`skills/skill-authoring/references/frontmatter-patterns.md`](skills/skill-authoring/references/frontmatter-patterns.md) |
-| 642 | ✓ | [`skills/skill-authoring/references/repo-skill-review.md`](skills/skill-authoring/references/repo-skill-review.md) |
-| 643 | ✓ | [`skills/skill-authoring/references/structure-patterns.md`](skills/skill-authoring/references/structure-patterns.md) |
-| 644 | ✓ | [`skills/skill-authoring/references/templates.md`](skills/skill-authoring/references/templates.md) |
-| 645 | ✓ | [`skills/skill-authoring/SKILL.md`](skills/skill-authoring/SKILL.md) |
-| 646 | → | [`doc/mcp-tools.md`](doc/mcp-tools.md) |
-| 647 | → | [`README.md`](README.md) |
-| 648 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 649 | → | [`tests/hosted-mcp-e2e/README.md`](tests/hosted-mcp-e2e/README.md) |
+| 607 | ✓ | [`skills/git-workflows/scripts/post-release-apikey-chain.py`](skills/git-workflows/scripts/post-release-apikey-chain.py) |
+| 608 | ✓ | [`skills/git-workflows/scripts/post-release-e2e-readonly.py`](skills/git-workflows/scripts/post-release-e2e-readonly.py) |
+| 609 | ✓ | [`skills/git-workflows/scripts/post-release-smoke.py`](skills/git-workflows/scripts/post-release-smoke.py) |
+| 610 | ✓ | [`skills/git-workflows/SKILL.md`](skills/git-workflows/SKILL.md) |
+| 611 | ✓ | [`skills/manage-local-skills/references/cli-alignment.md`](skills/manage-local-skills/references/cli-alignment.md) |
+| 612 | ✓ | [`skills/manage-local-skills/references/install-workflow.md`](skills/manage-local-skills/references/install-workflow.md) |
+| 613 | ✓ | [`skills/manage-local-skills/references/mapping-extension.md`](skills/manage-local-skills/references/mapping-extension.md) |
+| 614 | ✓ | [`skills/manage-local-skills/references/migration-playbook.md`](skills/manage-local-skills/references/migration-playbook.md) |
+| 615 | ✓ | [`skills/manage-local-skills/references/source-classification.md`](skills/manage-local-skills/references/source-classification.md) |
+| 616 | ✓ | [`skills/manage-local-skills/scripts/inspect-source.mjs`](skills/manage-local-skills/scripts/inspect-source.mjs) |
+| 617 | ✓ | [`skills/manage-local-skills/scripts/install-skill.mjs`](skills/manage-local-skills/scripts/install-skill.mjs) |
+| 618 | ✓ | [`skills/manage-local-skills/scripts/lib/agent-mappings.mjs`](skills/manage-local-skills/scripts/lib/agent-mappings.mjs) |
+| 619 | ✓ | [`skills/manage-local-skills/scripts/lib/install-model.mjs`](skills/manage-local-skills/scripts/lib/install-model.mjs) |
+| 620 | ✓ | [`skills/manage-local-skills/scripts/lib/path-safety.mjs`](skills/manage-local-skills/scripts/lib/path-safety.mjs) |
+| 621 | ✓ | [`skills/manage-local-skills/scripts/validate-skill.mjs`](skills/manage-local-skills/scripts/validate-skill.mjs) |
+| 622 | ✓ | [`skills/manage-local-skills/SKILL.md`](skills/manage-local-skills/SKILL.md) |
+| 623 | ✓ | [`skills/mcp-attribution-worktree/references/evaluation-verification.md`](skills/mcp-attribution-worktree/references/evaluation-verification.md) |
+| 624 | ✓ | [`skills/mcp-attribution-worktree/references/iteration-loop.md`](skills/mcp-attribution-worktree/references/iteration-loop.md) |
+| 625 | ✓ | [`skills/mcp-attribution-worktree/references/report-api-workflow.md`](skills/mcp-attribution-worktree/references/report-api-workflow.md) |
+| 626 | ✓ | [`skills/mcp-attribution-worktree/references/subagent-orchestration.md`](skills/mcp-attribution-worktree/references/subagent-orchestration.md) |
+| 627 | ✓ | [`skills/mcp-attribution-worktree/references/value-triage.md`](skills/mcp-attribution-worktree/references/value-triage.md) |
+| 628 | ✓ | [`skills/mcp-attribution-worktree/references/worktree-repair.md`](skills/mcp-attribution-worktree/references/worktree-repair.md) |
+| 629 | ✓ | [`skills/mcp-attribution-worktree/SKILL.md`](skills/mcp-attribution-worktree/SKILL.md) |
+| 630 | ✓ | [`skills/planning-workflows/references/command-catalog.md`](skills/planning-workflows/references/command-catalog.md) |
+| 631 | ✓ | [`skills/planning-workflows/references/source-commands.md`](skills/planning-workflows/references/source-commands.md) |
+| 632 | ✓ | [`skills/planning-workflows/SKILL.md`](skills/planning-workflows/SKILL.md) |
+| 633 | ✓ | [`skills/pr-review-fix/references/ci-pipeline.md`](skills/pr-review-fix/references/ci-pipeline.md) |
+| 634 | ✓ | [`skills/pr-review-fix/references/discovery.md`](skills/pr-review-fix/references/discovery.md) |
+| 635 | ✓ | [`skills/pr-review-fix/references/fix-recipes.md`](skills/pr-review-fix/references/fix-recipes.md) |
+| 636 | ✓ | [`skills/pr-review-fix/references/fix-workflow.md`](skills/pr-review-fix/references/fix-workflow.md) |
+| 637 | ✓ | [`skills/pr-review-fix/references/triage.md`](skills/pr-review-fix/references/triage.md) |
+| 638 | ✓ | [`skills/pr-review-fix/SKILL.md`](skills/pr-review-fix/SKILL.md) |
+| 639 | ✓ | [`skills/review-automation-orchestrator/references/escalation-matrix.md`](skills/review-automation-orchestrator/references/escalation-matrix.md) |
+| 640 | ✓ | [`skills/review-automation-orchestrator/SKILL.md`](skills/review-automation-orchestrator/SKILL.md) |
+| 641 | ✓ | [`skills/skill-authoring/references/cloudbase-skill-review.md`](skills/skill-authoring/references/cloudbase-skill-review.md) |
+| 642 | ✓ | [`skills/skill-authoring/references/evaluation.md`](skills/skill-authoring/references/evaluation.md) |
+| 643 | ✓ | [`skills/skill-authoring/references/examples.md`](skills/skill-authoring/references/examples.md) |
+| 644 | ✓ | [`skills/skill-authoring/references/frontmatter-patterns.md`](skills/skill-authoring/references/frontmatter-patterns.md) |
+| 645 | ✓ | [`skills/skill-authoring/references/repo-skill-review.md`](skills/skill-authoring/references/repo-skill-review.md) |
+| 646 | ✓ | [`skills/skill-authoring/references/structure-patterns.md`](skills/skill-authoring/references/structure-patterns.md) |
+| 647 | ✓ | [`skills/skill-authoring/references/templates.md`](skills/skill-authoring/references/templates.md) |
+| 648 | ✓ | [`skills/skill-authoring/SKILL.md`](skills/skill-authoring/SKILL.md) |
+| 649 | → | [`doc/mcp-tools.md`](doc/mcp-tools.md) |
+| 650 | → | [`README.md`](README.md) |
+| 651 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 652 | → | [`tests/hosted-mcp-e2e/README.md`](tests/hosted-mcp-e2e/README.md) |
 
 ---
 

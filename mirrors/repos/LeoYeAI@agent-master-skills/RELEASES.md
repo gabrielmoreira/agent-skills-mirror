@@ -3,6 +3,18 @@
 每次更新的详细发布说明。
 
 
+## v0.22.16 — 2026-12-12
+
+### 🚀 日更：新增 1 个 Skills，总计 3235
+
+来源：头部技能仓库（obra/superpowers、addyosmani/agent-skills、wshobson/agents 等），按质量规则筛选（SKILL.md 800B-30KB、完整 YAML 元数据、有效 description）。
+
+#### 部分新增亮点（前 30 个）
+- `ponytail-task-to-pr` — Turns a task into a GitHub PR, then reviews and fixes it until nothing is left: worktree, branch, code, tests, PR, and u
+
+---
+
+
 ## v0.22.15 — 2026-12-04
 
 ### 🚀 日更：新增 1 个 Skills，总计 3234

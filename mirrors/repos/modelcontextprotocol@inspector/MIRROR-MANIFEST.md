@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `modelcontextprotocol/inspector` — 26 default patterns, 4 followed patterns, 19 file(s) materialized.
+Mirror of `modelcontextprotocol/inspector` — 26 default patterns, 5 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `modelcontextprotocol/inspector` — 26 default patterns, 4 followed p
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 19 |
+| Followed pats | 5 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -55,6 +55,7 @@ Mirror of `modelcontextprotocol/inspector` — 26 default patterns, 4 followed p
 - `SECURITY.md`
 - `docs/skill-authoring.md`
 - `docs/quality-gate.md`
+- `docs/v1-to-v2-migration.md`
 
 ## File Index
 
@@ -75,12 +76,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`.claude/skills/testing/SKILL.md`](.claude/skills/testing/SKILL.md) |
 | 12 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 13 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 14 | ✓ | [`docs/publishing.md`](docs/publishing.md) |
-| 15 | ✓ | [`skills/mcpdo/SKILL.md`](skills/mcpdo/SKILL.md) |
-| 16 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 17 | → | [`docs/quality-gate.md`](docs/quality-gate.md) |
-| 18 | → | [`docs/skill-authoring.md`](docs/skill-authoring.md) |
-| 19 | → | [`SECURITY.md`](SECURITY.md) |
+| 14 | ✓ | [`docs/environment-variables.md`](docs/environment-variables.md) |
+| 15 | ✓ | [`docs/mcp-app-review.md`](docs/mcp-app-review.md) |
+| 16 | ✓ | [`docs/mcp-server-configuration.md`](docs/mcp-server-configuration.md) |
+| 17 | ✓ | [`docs/publishing.md`](docs/publishing.md) |
+| 18 | ✓ | [`skills/mcpdo/SKILL.md`](skills/mcpdo/SKILL.md) |
+| 19 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 20 | → | [`docs/quality-gate.md`](docs/quality-gate.md) |
+| 21 | → | [`docs/skill-authoring.md`](docs/skill-authoring.md) |
+| 22 | → | [`docs/v1-to-v2-migration.md`](docs/v1-to-v2-migration.md) |
+| 23 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

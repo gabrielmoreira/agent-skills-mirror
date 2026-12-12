@@ -14,8 +14,8 @@
 - Fit the length to where it goes: inside the platform's limits, and near the length its feed favours when the brief
   doesn't set one. A cutdown (6 s, 15 s, 30 s) is its own edit with its own hook, not the long one stopped early.
 - Keep text and faces out of the platform's UI zones for that shape (reference/platforms.md; `motion/placement` for
-  how), then check the export against the platform:
-  `raea check out/launch-9x16.mp4 --manifest out/render.json --shape 9:16 --platform tiktok`.
+  how), then check the export: `raea check out/launch-9x16.mp4 --manifest out/render.json` holds its text to the
+  strictest networks' zones for its shape.
 - Captions: burn them in for feeds that play without sound, unless the taste says captions off; then
   burn none, and leave the words file beside the export for the platform's own captions.
 - Sound to -14 LUFS integrated with true peak at or below -1 dBTP: raea's mix and master do it on every render
@@ -135,5 +135,5 @@ Then each one rendered, checked against where it goes and posted as a deliverabl
 
 ```sh
 raea render launch.tsx --composition launch-9x16-15s --quality master -o out/launch-9x16-15s.mp4 --manifest out/9x16.json
-raea check out/launch-9x16-15s.mp4 --manifest out/9x16.json --shape 9:16 --platform tiktok
+raea check out/launch-9x16-15s.mp4 --manifest out/9x16.json
 ```

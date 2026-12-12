@@ -656,7 +656,7 @@ def report(out_dir: Path, frames, fps, pngs_by_frame=None):
     if small:
         general.append(small)
     for x in man.get("findings") or []:
-        general.append(f"render {x.get('level')}: {x.get('says')}")
+        general.append(f"render {x.get('severity')}: {x.get('what')}")
     for x in man.get("not_applied") or []:
         general.append(f"not applied: {json.dumps(x)[:200]}")
     lp = out_dir / (man.get("layers") or "")

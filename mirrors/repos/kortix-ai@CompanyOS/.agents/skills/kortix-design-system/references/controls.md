@@ -10,7 +10,7 @@ node .agents/skills/kortix-design-system/scripts/controls.mjs
 
 The script reads `packages/ui/src/primitives/button.tsx`, `input.tsx`, `trigger-variants.ts`, `tabs.tsx`, `toggle.tsx` and `input-group.tsx`, and prints the height ladder below. When its output, this file and a memory rule disagree, the script wins. Exit `2` means the primitives on your branch use a different ladder: read them by hand, and do not use the tables in this file.
 
-**Memory describes another branch.** `mem rules` returns the control ladder of the `design-system-v2` branch, which is not merged: an `md` Button, 24/28/32/40px steps, "every control defaults to `lg` (32px)", `icon-xl`, `rounded-lg` controls, an ESLint rule for group sizes. On `dev` none of it exists: `<Button size="md">` does not typecheck, and `size="lg"` renders 37px, not 32px. Follow the primitives of the branch you are on. On `design-system-v2` the script exits `2` and that branch's own primitives and decisions apply.
+**Memory describes another branch.** `mem rules` returns the control ladder of the `design-system-v2` branch, which is not merged: 24/28/32/40px steps, "every control defaults to `lg` (32px)", an ESLint rule for group sizes. On `dev` none of it exists: Button `sm` is the 29px default, and `size="lg"` renders 37px, not 32px. Follow the primitives of the branch you are on. On `design-system-v2` the script exits `2` and that branch's own primitives and decisions apply.
 
 ## Choose a control in three steps
 
@@ -22,38 +22,26 @@ Then write no `className` that changes height, padding, radius or font size. A w
 
 ## Control sizes: one height ladder
 
-Every height is a whole number of spacing units (`--spacing`, 3.68px). A text button is its label line (`leading-5.5`) plus `py-*`; an icon button is a fixed square.
+Every height is a whole number of spacing units (`--spacing`, 3.68px). A Button has a fixed height (`h-8` for no prop, `size-8` for `icon`), so a bordered variant is the same height as a filled one. A Button is `rounded-xl` (10px); `xs`/`sm` and `icon-xs`/`icon-sm` take a smaller corner. Focus rings are Kortix prod's: a Button draws a 0.6px `ring-kortix-base` ring; Input, InputGroup and InputOTP draw a `ring` border plus a 3px `ring/15` halo.
 
 | Height | Button text | Button icon | Input | SelectTrigger | TabsList (horizontal) | Toggle |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22px | none | `icon-xs` | none | none | `xs` | none |
-| 26px | `xs` | `icon-sm` | none | none | none | none |
-| 29px | `sm` | · | `xs` | **none** | `sm` | `sm` |
-| **33px** | **no prop** | `icon-md` | **no prop** | **no prop** | **no prop** | **no prop** |
-| 37px | `lg` | `icon-lg` | `md` | `md` | `md`, `lg` | `lg` |
-| 40px | none | none | `lg` | `lg` | none | none |
-| 44px | `xl` | none | `xl` | none | none | none |
+| 22px | `xs` | `icon-xs` | none | none | `xs` | none |
+| 26px | `sm` | `icon-sm` | none | none | none | none |
+| **29px** | **no prop** | **`icon`** | **no prop** (`sm`) | **no prop** (`sm`) | `sm` | `sm` |
+| 33px | `lg` | `icon-lg` | `md` | `md` | **no prop** | **no prop** |
+| 37px | none | none | `lg` | `lg` | `md`, `lg` | `lg` |
+| 40px | none | none | `xl` | `xl` | none | none |
+| 44px | none | none | `2xl` | none | none | none |
 
-**The names do not line up.** One name means a different height on each control:
+With no size prop, `Button`, `Input` and `SelectTrigger` are all 29px. The field sizes keep their own names (`sm` 29px, `md` 33px, `lg` 37px): a 33px row is `Button size="lg"` beside `Input size="md"`. `TabsList` and `Toggle` keep a 33px default.
 
-| Name | Button | Input | SelectTrigger | TabsList | InputGroupButton |
-| --- | --- | --- | --- | --- | --- |
-| `xs` | 26px | 29px | none | 22px | 22px (default) |
-| `sm` | 29px | 33px (default) | 33px (default) | 29px | 29px |
-| `lg` | 37px | 40px | 40px | 37px | none |
-| `icon-sm` | 26px | none | none | none | 29px |
-
-So a `sm` Button sits beside an `xs` Input, every icon-only Button is `icon-sm` (26px; `icon-base` was removed), and a `sm` Input sits beside a Button with no size.
-
-- **No size prop is 33px** on `Button`, `Input`, `SelectTrigger`, `TabsList`, `Toggle` and `InputGroup`.
-- **The ladder is nominal for bordered text buttons: they are 2px taller.** A text Button's height is line plus padding, and `outline` and `outline-ghost` add a 1px border on top (`button.tsx`). Fields and icon buttons have a fixed height, so they do not grow. The ladder and `controls.mjs` give the borderless height. This is a primitive defect: report it, do not patch it with a className.
-- **Exception:** `InputGroupSearchInput` defaults to `md` (37px). A search field always passes `size`: `sm` in a 33px row, `xs` in a 29px row.
-- **`SelectTrigger` has no 29px size.** A row that holds a select is a 33px row.
+- **Button sizes:** no prop (`default`) 29px, `xs` 22px, `sm` 26px, `lg` 33px; icon-only `icon` 29px, `icon-xs` 22px, `icon-sm` 26px, `icon-lg` 33px. Write no prop for a text button and `size="icon"` for an icon-only one; take another step only when the whole row takes it. Never pin a Button with a `size-*` or `h-*` class. Typecheck rejects any other name.
+- **No size prop is 29px** on `Button`, `Input`, `SelectTrigger`, `InputGroup` and `InputGroupSearchInput`. `TabsList` and `Toggle` with no size prop are 33px: pass `size="sm"` in an app row.
 - **Field variants.** `Input` has one look: its `variant` prop is deprecated and ignored, so never pass it. `SelectTrigger` defaults to `secondary`, the field look (`outline` is the same look); write no variant in a form. `variant="transparent"` is only for a borderless select in a toolbar.
-- **A button inside a field** is an `InputGroupButton`: `xs` or `icon-xs` (22px, the default), `sm` or `icon-sm` (29px).
+- **A button inside a field** is an `InputGroupButton`: `xs` or `icon-xs` (22px, the default), `sm` or `icon-sm` (29px). Its corners are `rounded-md` (6px), concentric inside the field's `rounded-lg` (8px).
 - **Fields share one inset.** A bare `Input`, `Textarea` and `SelectTrigger` pad `px-3`, so their text starts on one x. A search field indents its text past the glyph (`pl-9`); an `InputGroup` with an add-on insets by its parts.
 - **Menus.** Rows are `px-2`, `gap-2`, with a `size-4` icon slot; the panel is `p-1`. The recipe is `packages/ui/src/primitives/menu-recipe.ts`: never restyle a row.
-- **Deprecated, never write:** Button `icon` (write `icon-sm`) and `base` (write `xs`). **Legacy, never add:** `magic-sm` and `toolbar`.
 
 ### Which step where
 
@@ -61,15 +49,16 @@ One row of controls has one height. Find the surface, then write exactly these p
 
 | Surface | Height | Write |
 | --- | --- | --- |
-| A form; a row with a field (`Input`, `SelectTrigger`, search); a field and its submit button; a filter bar; a settings row that holds a field or a select; a `Modal` footer | 33px | **no size prop** on `Button`, `Input`, `SelectTrigger`, `TabsList`, `Toggle`; `icon-md` for an icon button; search `size="sm"` |
-| Page header, section header, panel or title bar, sidebar rail, settings row that holds only a button, empty-state call to action | 29px | `Button size="sm"`, icon buttons `size="icon-sm"`, `TabsList size="sm"`, `Toggle size="sm"`, `ExpandableSearch size="sm"`, search `size="xs"`; `SortMenu` is 26px (`icon-sm`) |
-| Dense toolbar: file viewer, browser chrome, code block, editor bar | 26px | `Button size="xs"`, `size="icon-sm"` |
-| Hover actions on a list row or a chip; segmented filter tabs inside a panel | 22px | `size="icon-xs"`; `TabsList size="xs"` |
-| Auth, onboarding and marketing pages | 37px; hero 44px | `Button size="lg"`, `Input size="md"`, `SelectTrigger size="md"`; hero `Button size="xl"` |
+| Every app row: a page header (the title and its actions); a section header; a form; a row with a field (`Input`, `SelectTrigger`, search); a field and its submit button; a filter bar; a settings row; an empty-state call to action; an alert action; a `Modal` or sheet footer; a toolbar or title bar (file viewer, browser chrome, code block, editor bar, side panel header, sidebar rail) | 29px | **no size prop** on `Button`, `Input`, `SelectTrigger` and a `Button` that opens a menu or a popover; `size="icon"` for an icon-only button (it grows to 29px in the row); `ExpandableSearch size="sm"`; `SortMenu`; `TabsList size="sm"`; `Toggle size="sm"` |
+| Hover and ⋯ actions on a list row, a table row or a chip | 22px | `variant="ghost" size="icon-xs"` |
+| Segmented filter tabs alone in their row inside a panel | 22px | `TabsList size="xs"`. No Button is 22px: a row that also holds a button is a 29px row. |
+| Auth, onboarding and marketing pages | 37px | `Button size="lg"`, `Input size="md"`, `SelectTrigger size="md"` |
+
+**A text Button takes no size prop** unless its row is a 29px row above, or an auth or marketing page. An inline `variant="link"` button inside a sentence takes no size prop either.
 
 ## Button variants
 
-New code uses six variants, plus two fixed pairings: `outline-ghost` for Cancel and `popover` for a disclosure trigger. These eight cover 98% of the Buttons in `apps/web` and `packages/ui` today.
+Button has six variants plus Kortix's `brand` and `blue`. There are no others: the legacy names (`outline-ghost`, `popover`, `danger`, `muted`, …) were removed.
 
 | Variant | Role | Examples |
 | --- | --- | --- |
@@ -79,10 +68,12 @@ New code uses six variants, plus two fixed pairings: `outline-ghost` for Cancel 
 | `ghost` | Icon buttons, toolbars, close `X`, row hover actions, sidebar `+`, a docs link | ⋯, Copy, Download, Close |
 | `destructive` | The confirm button of a destructive `ConfirmDialog`, through `confirmVariant="destructive"`. Nowhere else. | Delete, Revoke |
 | `link` | An inline text link inside a sentence | Learn more |
-| `outline-ghost` | Cancel in a modal or dialog footer. `AlertDialogCancel` and `ConfirmDialog` already use it. | Cancel |
-| `popover` | The full-width trigger inside a `Disclosure`. Copy the recipe in `panels.md` (Config entity disclosure). | An agent, skill or command row that expands |
+| `brand` | The Kortix-blue call to action on marketing and onboarding surfaces. | Get started |
+| `blue` | A solid Kortix-blue action. | Upgrade |
 
-**A destructive opener is not red-filled.** The button that opens a delete confirmation is `variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10 hover:text-destructive"`. The weight belongs to the confirmation, not to the opener. This is the only color class a Button takes.
+Cancel in a modal or dialog footer is `outline`.
+
+**A destructive opener is not red-filled.** The button that opens a delete confirmation is `variant="ghost" className="text-destructive hover:bg-destructive/10 hover:text-destructive"`. The weight belongs to the confirmation, not to the opener. This is the only color class a Button takes.
 
 **Legacy variants. Do not write them in new code.** Leave existing call sites alone unless you rewrite that surface: `brand`, `blue`, `blue-ghost`, `blue-secondary`, `danger`, `secondary-outline`, `sidebar`, `background`, `input`, `accent`, `muted`, `foreground`, `outline-foreground`, `inverse`, `invert-outline-foreground`, `transparent`, `text`, `ghost-input`, `ghost-sidebar`, `outline-sidebar`, `success`, `error`, `info`, `warning`. The `/design-system` page still shows some of them: do not copy its Button spec.
 
@@ -96,35 +87,37 @@ The recipes below are the shipped shapes. Copy them; change only labels, handler
 <div className="flex items-center gap-2">
   <ExpandableSearch size="sm" buttonVariant="outline" label="Search goals" value={query} onValueChange={setQuery} />
   <SortMenu value={sort} onValueChange={setSort} options={SORT_OPTIONS} label={`Sort: ${sortLabel}`} />
-  <Button size="sm">
+  <Button>
     <PlusIcon />
     New goal
   </Button>
 </div>
 ```
 
-**Child page header item actions, 29px.** `<Button variant="secondary" size="sm">Share</Button>`, and `size="icon-sm"` for an icon button.
+`SortMenu` and the collapsed `ExpandableSearch` are `icon` buttons: beside the 29px New button they grow to 29px. Write no size class on them.
 
-**Section header action, 29px.** `<SettingsSubsectionHeader title="API keys" action={<Button variant="secondary" size="sm"><PlusIcon />Add key</Button>} />`
+**Child page header item actions, 29px.** `<Button variant="secondary">Share</Button>`, and `size="icon"` for an icon button.
 
-**Filter bar, 33px.** Tabs and search with no size on the tabs; the search passes `sm`. From `apps/web/src/features/workspace/goals/goals-page.tsx`:
+**Section header action, 29px.** `<SettingsSubsectionHeader title="API keys" action={<Button variant="secondary"><PlusIcon />Add key</Button>} />`
+
+**Filter bar, 29px.** `TabsList size="sm"` and a search with no size. From `apps/web/src/features/workspace/goals/goals-page.tsx`:
 
 ```tsx
 <div className="flex flex-wrap items-center justify-between gap-2">
   <Tabs value={tab} onValueChange={setTab}>
-    <TabsList aria-label="Filter">…</TabsList>
+    <TabsList size="sm" aria-label="Filter">…</TabsList>
   </Tabs>
   <InputGroupSearch className="min-w-0 flex-1 sm:w-64 sm:flex-none">
     <InputGroupSearchIcon>
       <MagnifyingGlassIcon />
     </InputGroupSearchIcon>
-    <InputGroupSearchInput size="sm" placeholder="Search" aria-label="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
+    <InputGroupSearchInput placeholder="Search" aria-label="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
     {query ? <InputGroupSearchClear aria-label="Clear" onClick={() => setQuery('')} /> : null}
   </InputGroupSearch>
 </div>
 ```
 
-**A field and its button, 33px.** No size on either.
+**A field and its button, 29px.** No size on either. An icon-only button beside the field is `size="icon"` and grows to the field's 29px.
 
 ```tsx
 <form onSubmit={save} className="flex items-center gap-2">
@@ -133,19 +126,19 @@ The recipes below are the shipped shapes. Copy them; change only labels, handler
 </form>
 ```
 
-**Settings rows.** The full recipe is [`recipes/settings-form.md`](recipes/settings-form.md). A row with a field or a select is 33px (no size props, width `w-48`); a row with only a button is 29px (`size="sm"`).
+**Settings rows.** The full recipe is [`recipes/settings-form.md`](recipes/settings-form.md). Every row is 29px: a row with a field or a select (no size props, width `w-48`) and a row with only a button (no size prop).
 
-**Toolbar icon group, 26px.**
+**Toolbar icon group, 29px.**
 
 ```tsx
 <ButtonGroup>
   <Hint label="Download">
-    <Button variant="ghost" size="icon-sm" aria-label="Download">
+    <Button variant="ghost" size="icon" aria-label="Download">
       <DownloadSimpleIcon />
     </Button>
   </Hint>
   <Hint label="Close">
-    <Button variant="ghost" size="icon-sm" aria-label="Close">
+    <Button variant="ghost" size="icon" aria-label="Close">
       <XIcon />
     </Button>
   </Hint>
@@ -154,11 +147,11 @@ The recipes below are the shipped shapes. Copy them; change only labels, handler
 
 **Row hover action, 22px.** `<Button variant="ghost" size="icon-xs" aria-label="More actions"><DotsThreeIcon /></Button>`. Reveal it as [`recipes/list-rows.md`](recipes/list-rows.md) says.
 
-**Modal footer, 33px step.** No size prop, the step of the fields in the modal body (`channels-view.tsx`). The `outline-ghost` Cancel renders 35px because of its border; that is the primitive, not your code. Not a `ButtonGroup`.
+**Modal footer, 29px.** No size prop, the step of the fields in the modal body (`channels-view.tsx`). Not a `ButtonGroup`.
 
 ```tsx
 <ModalFooter>
-  <Button type="button" variant="outline-ghost" onClick={() => setOpen(false)}>
+  <Button type="button" variant="outline" onClick={() => setOpen(false)}>
     Cancel
   </Button>
   <Button type="submit" disabled={pending}>
@@ -168,9 +161,9 @@ The recipes below are the shipped shapes. Copy them; change only labels, handler
 </ModalFooter>
 ```
 
-A destructive confirmation is `ConfirmDialog` with `confirmVariant="destructive"`. It and `AlertDialog` size their own buttons (29px): never rebuild them in a `Modal`.
+A destructive confirmation is `ConfirmDialog` with `confirmVariant="destructive"`. It and `AlertDialog` size their own buttons (the default size, 29px, as in a `Modal` footer): never rebuild them in a `Modal`.
 
-**Empty-state call to action, 29px.** `<Button variant="outline" size="sm"><PlusIcon />New goal</Button>`, only when the page header does not already show that action ([`recipes/four-states.md`](recipes/four-states.md)).
+**Empty-state call to action, 29px.** `<Button variant="outline"><PlusIcon />New goal</Button>`, only when the page header does not already show that action ([`recipes/four-states.md`](recipes/four-states.md)).
 
 **Pending state.** `<Loading />` from `@kortix/ui/loading` before the label, with no size class. Never `CircleNotchIcon` or `animate-spin`.
 
@@ -180,9 +173,10 @@ A destructive confirmation is `ConfirmDialog` with `confirmVariant="destructive"
 
 - `h-*`, `py-*`, `px-*`, `size-*`, `rounded-*` or a `text-{size}` class on a control. Pick a step on the ladder. The one exception is the full-width `Disclosure` trigger (`w-full justify-start rounded-none`), because it is a row, not a control.
 - A size class on an icon inside a `Button`, `InputGroupButton` or `InputGroupSearchIcon`. The control sizes its icon for its step; let it. Write `<PlusIcon />`, not `<PlusIcon className="size-4" />`.
-- Two heights in one row: `Button size="sm"` (29px) beside an `Input` with no size (33px), or `icon-sm` (26px) beside `sm` (29px).
-- A size, radius or variant name from memory or from another branch: `md` on a Button, `icon-xl`, "`lg` is 32px", `rounded-lg` on a control.
-- A deprecated size (`icon`, `base`) or a legacy variant.
+- Two heights in one row: `Button size="lg"` (33px) beside an `Input` with no size (29px), or a `size-*` class that pins a Button.
+- `size="sm"` on a Button, an Input or a SelectTrigger. It is the default: write no prop.
+- A size, radius or variant name from memory or from another branch: "`lg` is 32px", or any radius class on a control: every control is `rounded-lg` (8px) already.
+- A Button size that is not one of the four, or a legacy variant.
 - The `SettingsRow` JSDoc example `Input className="h-8 w-56"`. Write `className="w-48"` with no height.
 
 ## Button groups — the default for buttons in a row
@@ -192,7 +186,7 @@ A destructive confirmation is `ConfirmDialog` with `confirmVariant="destructive"
 | Rule | Why |
 | --- | --- |
 | One variant for every member: all `ghost`, all `secondary` or all `outline`. | Mixed weights break the group into a primary plus strays. A real primary action stands outside the group. |
-| One height for every member: `xs` text with `icon-sm`. | Read the ladder row. `sm` with `icon-sm` is 29px beside 26px. |
+| One height for every member: text Buttons with no size and `icon` Buttons. The `icon` members grow to 29px beside a 29px member. | A fixed-size member in an `items-stretch` group sits at the top of a taller row. |
 | The close `X` joins the group of the actions beside it. | It is part of the toolbar, not a separate control. |
 | Every member is a direct child: `Hint` (it renders `asChild`) wrapping a `Button` is fine, and so are `asChild` links. | The corner rounding targets direct children (`[&>*]`). A `<span>` or a `PopoverAnchor` wrapper between the group and the `Button` takes the rounding instead. |
 | No dividers, `gap-*`, `ml-*` or `mx-*` inside a group. | The group sets the rhythm; one override drifts every row. |

@@ -52,7 +52,7 @@ import { AnimatePresence, motion } from "motion/react";
   onClick={handleCopy}
   aria-label={copied ? "Copied" : "Copy"}
   className={cn(
-    "inline-flex size-7 items-center justify-center rounded-md",
+    "inline-flex size-7 items-center justify-center rounded-lg",
     "text-muted-foreground hover:text-foreground hover:bg-muted-foreground/10",
     "cursor-pointer transition-colors active:scale-[0.96]",
   )}

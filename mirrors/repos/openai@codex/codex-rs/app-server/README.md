@@ -54,6 +54,16 @@ path lookup, so an external rename can replace a real directory between
 operations. After a lost response, retrying can create a second directory.
 Clients may fall back when the host explicitly rejects the method as unknown.
 
+# Rejoining a running thread
+
+After a successful `thread/resume`, app-server sends the reconnecting client an
+`item/started` for each unfinished item in the current turn missing from the response.
+These notifications arrive before new live events and include streamed assistant text
+and the latest 20,000 characters of command output.
+
+Replay is best effort. If a command is still running after its turn ends, you may
+receive output or `item/completed` for it without seeing `item/started` first.
+
 # Thread memory summary (experimental)
 
 `thread/memory/read` takes `{threadId}` for a loaded thread and returns
@@ -218,9 +228,9 @@ Refresh the list after reconnecting to recover changes missed while disconnected
 
 # Deferred images (experimental)
 
-Clients with `experimentalApi` can set `deferImages: true` on
-`thread/items/list` or paginated `thread/turns/list` summaries. An `imageRef` can
-replace an inline `url` or `result`. Images stay inline on NFS.
+Clients with `experimentalApi` can set `deferImages: true` on `thread/items/list`,
+`thread/items/read`, or paginated `thread/turns/list` summaries. An `imageRef`
+can replace an inline `url` or `result`. Images stay inline on NFS.
 Omitting the flag or sending `false` keeps the usual inline response.
 File IDs, remote URLs and local paths stay unchanged.
 
@@ -1145,7 +1155,8 @@ pages with the returned opaque string `nextCursor`; response fields and
 `backwardsCursor` semantics are unchanged.
 
 Experimental clients can request `"deferOutput": {"commandExecution": true, "mcpToolCall": true}`
-with a `turnId`. Each option applies independently to items with a recorded
+on `thread/items/list` with a `turnId` or on `thread/items/read`. These options
+can be combined with `deferImages`. Each applies independently to items with a recorded
 completion time and defaults to false. The server ignores unknown options.
 
 - `commandExecution` returns `item.aggregatedOutput: null` for a successful command with
@@ -1158,9 +1169,10 @@ completion time and defaults to false. The server ignores unknown options.
   The built-in `codex_app` server also keeps its results inline because Desktop
   renders those calls as native tools, including terminal reads.
 
-Both forms set `outputDeferred: true`. Use `thread/items/read` with the turn
-and item ID to retrieve the saved output. For MCP results over the 64 KiB
-history limit, this returns the bounded preview saved at completion.
+Both forms set `outputDeferred: true`. To retrieve the saved output, call
+`thread/items/read` with the turn and item IDs and omit `deferOutput`.
+For MCP results over the 64 KiB history limit, this returns the bounded
+preview saved at completion.
 
 ## Saved accounts and workspace switching (experimental)
 

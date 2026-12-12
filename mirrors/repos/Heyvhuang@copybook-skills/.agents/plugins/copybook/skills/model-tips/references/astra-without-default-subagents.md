@@ -1,6 +1,6 @@
-# Codex: Astra without default subagents
+# Codex subagents burning quota: Astra rule
 
-Astra burns quota faster than Sol: default-subagent rules gone, one line so it does the task and the checks itself.
+Astra burns Codex quota on subagents: rules that spawn them gone, solo by default; 3 of 3 runs vs 0 on one bug fix.
 
 ## Steps
 

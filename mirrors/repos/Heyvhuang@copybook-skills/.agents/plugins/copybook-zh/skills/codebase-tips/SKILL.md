@@ -11,7 +11,7 @@ Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 135 tips.
+- If none fits, say so and suggest copybook, which looks through all 136 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -22,7 +22,7 @@ Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes
 | [Disk map of dev leftovers](references/disk-map-of-dev-leftovers.md) `disk-map-of-dev-leftovers` | Disk almost full: a read-only scan, a treemap of what development left behind, and a cleanup script only for what you tick. |
 | [One AGENTS.md for Claude Code and Codex](references/one-agents-md-for-both-agents.md) `one-agents-md-for-both-agents` | Two agents, one rules file: plan first, smallest change, subagent roles, own the bug, verify before done, Lessons per correction. |
 | [Untangle /goal for spaghetti code](references/untangle-goal.md) `untangle-goal` | Months of vibe coding left the code in knots: an HTML wiring diagram, the worst numbered in red, then fixes tested one by one. |
-| [Investigate-and-plan prompt for Codex](references/investigate-and-plan-prompt.md) `investigate-and-plan-prompt` | Before it implements on a guess: repo read, goal restated, assumptions and plan listed, then a stop for your approval. |
+| [Codex plan prompt: stop before implementing](references/investigate-and-plan-prompt.md) `investigate-and-plan-prompt` | Codex implements on a guess: repo read, goal restated, assumptions and plan listed, stop for approval; 3 of 3 runs vs 0. |
 | [Repeated PR comments as AGENTS.md rules](references/pr-comments-as-agents-md-rules.md) `pr-comments-as-agents-md-rules` | A reviewer keeps flagging the same things: 50 recent PRs scanned, issues ranked by count, your picks written into AGENTS.md. |
 | [Archify: system diagrams from code](references/archify-system-diagrams.md) `archify-system-diagrams` | A system you have to explain: an HTML diagram you can search, trace up and downstream, compare across versions, export as PNG. |
 | [REA: take apart another app's feature](references/rea-take-apart-a-feature.md) `rea-take-apart-a-feature` | A feature you like and can't see how it's built: taken down layer by layer, each finding with evidence, then a plan for your own. |

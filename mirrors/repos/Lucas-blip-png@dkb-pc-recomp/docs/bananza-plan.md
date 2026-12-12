@@ -167,6 +167,19 @@ on ultrawide (#701), the Linux setup fix for paths with a space (#702), Quit gam
 DLSS on 3.2.0 at `dlss_mode = auto` and `ultra_performance`, which fell back to the game's upscaler in 0.6.0, the
 "Match monitor" frame rate limit and the vsync ticks held to 59.94 Hz monitors (both from Super Odyssey's notes).
 
+Reported or asked for since 0.6.0, to do in 0.7.0:
+
+- RomFS reads on the game's thread that wait 100 to 600 ms for a few KiB when the system is short of memory or the
+  drive is slow (#706, and the `romfs: slow read` lines in #709's logs): read ahead off that thread, or keep the small
+  files the game reads again and again (guide movies, ambient streams) in memory.
+- A HUD that shows only when it matters, or a switch for it (#704, asked on the Discord too).
+- Contributor pull requests: FSR 4 frame generation from the user's own pack (#713, changes asked; AMD's licence
+  lists the DLL under MIT terms) and its setup step (#714, waits for #713).
+
+Done since then, each through a merged pull request: DLSS on Linux (#715), the Linux setup fix (#717, #712),
+the slow-read diagnostic (#718), NVIDIA Reflex (#720), music volume (#721), the regional and Thai game languages
+(#722, #723, #677). #411 and #558 are closed as fixed.
+
 ## Later
 
 - NVN 2 calls the host accepts and does not record (`runtime/nvn_api_nvn2.c`, `NVN2_NOT_RECORDED`): mesh shaders,
@@ -184,6 +197,12 @@ DLSS on 3.2.0 at `dlss_mode = auto` and `ultra_performance`, which fell back to 
   showed it decides where shadows stop; the RomFS copies of the values (`gsys.bgmsconf`) and the Env `ShadowPrePass`
   far fade do not. Still open: the far
   LOD of the voxel terrain itself. XeSS is in (`upscaler = xess`).
+- Read and adapt Longshot 4.0's Rust code (Team MagicBean, GPL-3.0, https://git.magicbean.dev/MagicBeanDev/Longshot,
+  released 6 December 2026). Its new builder, `longshot-builder`, lifts, compiles and packs the game files: a build after
+  a small change takes 5 to 10 s, fresh builds are 3.5x faster, and the output fell from 26 GB to 1.6 GB. Its game-side
+  core and mod API moved to Rust too, with TypeScript mods that reload while the game runs (experimental). Here,
+  regenerating one version's C takes about 100 s before the compile. First step: a `refs/` checkout and a reading of
+  how the builder makes rebuilds incremental; whether what we take stays Rust or becomes C and Python is decided after.
 
 ## Alongside
 

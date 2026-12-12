@@ -1,37 +1,20 @@
 ---
 name: kortix-bot
-description: "How the Kortix Bot (v0, flag `kortix_bot`) works end to end: the one shared chat per Bot, session rotation and the handoff brief, the sender stamp, sharing and access, the Bot's Drive folder and memory, background tasks (child runs) and their task cards, running-app previews in a task's own sandbox, the HTTP routes, the SDK hooks and the web UI. Load WHENEVER you change, debug, review or explain anything under apps/api/src/projects/lib/bots, apps/api/src/projects/routes/bots.ts, packages/api-contract/src/bots.ts, packages/ui/src/workspace/bots, the Bot hooks in packages/sdk/src/react/use-bots.ts, or the bots migration."
+description: "How Kortix Bots (v1, flag `kortix_bot`) work: a Bot is a primary agent of kortix.yaml (My Kortix built in), one 1:1 chat per person with rotation and a pointer note, child runs, per-agent Drive folder and capabilities, Needs you, the routes, SDK hooks and web UI; plus the retired v0 model and iMessage. Load WHENEVER you change, debug, review or explain anything under apps/api/src/projects/lib/agent-bots, apps/api/src/projects/lib/bots, apps/api/src/projects/routes/bots.ts or needs-you.ts, packages/api-contract/src/bots.ts, packages/ui/src/workspace/bots, the Bot hooks in packages/sdk/src/react/use-bots.ts, or the bots migrations."
 ---
 
-# Kortix Bot (v0)
+# Kortix Bot (v1: Bots are agents)
 
-A Bot is a teammate in a workspace. People talk to it in one shared chat. It does small work itself and hands larger work to background tasks (child sessions). It keeps its files and memory in the Drive folder `/Bots/<bot_id>`, mounted at `/drives/bot`.
+A Bot is a primary agent of `kortix.yaml` (`primary: true`). My Kortix is the built-in Bot, listed first. Each person has one 1:1 chat with each Bot (`agent_chats`, one row per project, agent and person). Larger work runs in child sessions (`agent_chat_runs`). Each Bot keeps its files in the Drive folder `/Agents/<slug>`, mounted at `/drives/agent`. Per-Bot capabilities are vault, payments and browser; a new Bot starts with none.
 
-Read `references/architecture.md` before you change Bot code. It covers, with the file behind each claim:
+Read `references/bots-as-agents.md` before you change Bot code: the decisions, data model, API (`/bots`, `/needs-you`, `/bot-runs`), runtime chat note, SDK, web UI, and the rules review added. `references/architecture.md` is the retired v0 model (v0 routes answer `410`). `references/imessage.md` describes Bots over iMessage, which still runs on v0 tables.
 
-1. The model and the five ideas everything follows from.
-2. The feature flag.
-3. The data model (`bots`, `bot_members`, `bot_runs`, `bot_inbox_items`, `bot_channels`) and limits.
-4. The HTTP API and the access rule (`use`, `configure`, `share`).
-5. Opening the chat: `ensureBotChat`, rotation, the compare-and-set, repair.
-6. The handoff brief and the conversation summary.
-7. Sending a message and the sender stamp.
-8. The Bot prompt.
-9. Sharing and members.
-10. Files and memory, and how the web app reads drive files.
-11. Background tasks, task cards and running-app previews.
-12. Connector limits.
-13. The web UI.
-14. The SDK.
-15. Failure modes and known v0 gaps.
-16. File map and terms.
-
-`references/imessage.md` describes Bots over iMessage as built (v1; flag `kortix_bot` plus a configured iMessage provider, no flag of its own): the provider interface, pairing by code, routing, the reply path, security, and what v1 leaves out.
+Code: `apps/api/src/projects/lib/agent-bots/`, `apps/api/src/projects/routes/bots.ts`, `routes/needs-you.ts`, `packages/api-contract/src/bots.ts`, `packages/ui/src/workspace/bots/`, `packages/sdk/src/react/use-bots.ts`, migration `packages/db/migrations/20261210094330822_agent_bots.sql`.
 
 ## Rules
 
-- One chat per Bot. Never add a per-person chat or a second conversation page.
-- Never send a person to a session page to see Bot work. Files open in the right panel; a task's app opens in the panel browser on the task's own sandbox.
-- Only a platform-recorded Bot session gets Bot powers (`lib/bots/recorded.ts`). Client metadata never counts.
-- A change to the Bot prompt that must reach existing chats raises `BOT_PROMPT_REVISION` in `lib/bots/prompt.ts`.
-- Update `references/architecture.md` in the same change as the behavior it describes.
+- One chat per Bot and person. Never send a person to a session page to see Bot work.
+- Flag off (`kortix_bot`) must equal today's product: every v1 surface and hide rule checks the flag.
+- A Bot's prompt is its agent's prompt. Never inject a second prompt; the runtime chat note (`kortix.agent.chat_note`) only adds chat context.
+- Never widen a Bot's capabilities on a failure path: create, rotation and slug choice all fail closed.
+- Update `references/bots-as-agents.md` in the same change as the behavior it describes.

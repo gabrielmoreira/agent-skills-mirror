@@ -158,6 +158,43 @@ user, and remove both `GOOGLE_REVIEW_*` lines.
 Newest first. Add a line for every submission, Google email, CASA step and
 recertification.
 
+- 2026-12-11: TAC failed ASVS 2.1.1 (no session token in a URL parameter).
+  Older desktop, CLI and extension builds still sent a token in the
+  WebSocket URL, and the #13874 ticket travelled in `?ws_ticket=`. Fix
+  #14186 (on dev at `9d8a5e6856`): browsers send the 60-second ticket in
+  `Sec-WebSocket-Protocol` (`kortix.v1`, `kortix.ws-ticket.<ticket>`), and
+  the server selects `kortix.v1` without echoing it. The CLI and the
+  computer agent send `Authorization` and `X-Kortix-Daemon-Ticket`; kortixd
+  reads the daemon ticket from the header only. An upgrade with `token`,
+  `ws_ticket`, `ticket`, `access_token` or `preview_ticket` in its URL gets
+  426 `client_update_required`, and the log line names the parameter only.
+  Old clients: the API refuses a CLI below 0.18.8 (capped at the server's
+  own release), marks Kortix in Chrome below 1.0.2 `chrome_update_required`,
+  and desktop builds auto-update. Still in URLs, for the developer comment if
+  TAC asks: the navigation codes `preview_ticket` (60 s, single use) and
+  `__kortix_access` (5 min), each exchanged for a cookie, and the telephony
+  provider's per-call `?token=` on `/v1/phone/media` (not a user session).
+  A ticket is single-use per API process, not across replicas. Before the
+  prod release: upload Kortix in Chrome 1.0.2 to the Web Store with deferred
+  publishing, and publish it when the release reaches prod (1.0.1 cannot
+  dial the new API, 1.0.2 cannot dial the old one). Next: prod at the next
+  release, then answer TAC with the comment, code links and screenshots
+  from #14186.
+- 2026-12-11: TAC failed ASVS 2.2.2 (end every other session after a
+  password change or reset, across federated login and relying parties).
+  Fix #14178: a trigger on `auth.users`
+  (`revoke_login_credentials_on_password_change`) runs in Supabase Auth's
+  own transaction on every password write. It revokes Kortix OAuth tokens
+  (MCP clients, Kortix in Chrome, App viewer tokens), CLI logins, paired
+  Capture devices and computer setup tokens. It records the time in
+  `kortix.password_changes`, which refuses older preview cookies, App
+  cookies and Chrome sockets. Personal, workspace and service account keys
+  are kept: they are API keys, not sessions. Federated sign-in (Google,
+  Apple, GitHub): Kortix is the relying party, so a change at the provider
+  does not reach Kortix; the guide section "Change or reset your password"
+  says so. No hosted Supabase setting changes. Next: dev deploy and check,
+  then prod at the next release; then answer TAC with the comment, code
+  links and screenshots from the PR.
 - 2026-12-10: TAC shows the assessment at "Assessment Review", with no
   tester question, ticket or vulnerability result yet. The tester runs Burp
   Suite Professional with the ADA audit scan configuration, plus manual

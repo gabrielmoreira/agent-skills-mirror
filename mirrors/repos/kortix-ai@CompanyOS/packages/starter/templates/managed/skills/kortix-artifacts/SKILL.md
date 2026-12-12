@@ -26,7 +26,8 @@ of structured content (headings, tables, steps).
 Answer in chat when the answer is a few sentences, a quick fact, or a short
 list. A deck is always a real `.pptx` with its `.pdf` copy, and a spreadsheet a
 real `.xlsx` (or `.csv`): build the file, then publish it as a `file` artifact
-(`<types>`). A requested PDF or DOCX is a `file` artifact too. Do not create a
+(`<types>`). When the `kortix-slides` skill is installed, follow it for
+decks. A requested PDF or DOCX is a `file` artifact too. Do not create a
 duplicate just for the gallery. A code change belongs in the repository, not in
 an artifact.
 

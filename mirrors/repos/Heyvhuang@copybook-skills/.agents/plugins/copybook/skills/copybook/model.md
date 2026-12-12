@@ -18,5 +18,5 @@ Copybook's 16 tips on models and cost. The order is by saves, not by fit: read t
 | fable-main-opus-subagents | Fable quota going fast: 3 settings send reading and lookups to half-price Opus subagents; Fable keeps the judgment. |
 | openais-5-cheap-harness-rules | Is your setup as cheap as OpenAI's harness: pass or fail on each of its 5 rules, with the file and the one thing to change. |
 | state-md-and-new-session-rules | Using up your Claude Code limit: a STATE.md per task, a summary to switch chats at each approved milestone or 200 thousand tokens. |
-| astra-without-default-subagents | Astra burns quota faster than Sol: default-subagent rules gone, one line so it does the task and the checks itself. |
+| astra-without-default-subagents | Astra burns Codex quota on subagents: rules that spawn them gone, solo by default; 3 of 3 runs vs 0 on one bug fix. |
 | claude-code-token-waste-audit | Where your setup wastes tokens each turn: measured, each instruction line marked Keep, Move or Cut, applied on your OK. |

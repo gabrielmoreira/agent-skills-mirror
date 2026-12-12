@@ -136,7 +136,7 @@ await page.getByLabel('Email').fill('admin@test.com');
 
 **Good:**
 ```typescript
-const TEST_USER = { email: 'admin@test.com', password: 'Test123!' };
+const TEST_USER = { email: 'admin@test.com', password: '<test-password>' };
 await page.getByLabel('Email').fill(TEST_USER.email);
 ```
 

@@ -42,8 +42,8 @@ media ─► columns (once, at ingest, cached by content hash)
            change:  frame-to-frame SigLIP distance          look: luminance histogram, saturation, contrast, sharpness
            sound:   CLAP audio, 2 s windows, 1 s hop          YAMNet, 0.48 s frames (event classes and timing)
            text:    EmbeddingGemma 2 for scripts, briefs and other text (a still gets the picture columns)
-           things:  a render's layers or EdgeTAM masks, depth from its AOV or Depth Anything 3, and the camera
-       ─► checks (no model): loudness, silence gaps, clipping, flash, freeze, sync to cut, floating, passing through
+           where:   a render's layers under a flag; a note's mark followed through its shot by EdgeTAM
+       ─► checks (no model): loudness, silence gaps, clipping, flash, freeze, sync to cut
        ─► axis heads: word head (zero-shot) → learned head (logistic / Bradley-Terry) → patch head (heatmap)
        ─► person's weighting over axis scores          ─► profile ranges from reference work
        ─► summary · JSON · sheet PNG · timeline · watch lane
@@ -52,17 +52,18 @@ media ─► columns (once, at ingest, cached by content hash)
 | part | model | size on disk | runs at score time | cost for a 90 s render |
 |---|---|---|---|---|
 | picture columns | SigLIP 2 base p16-224 (image tower) | 95 MB int8, 372 MB fp32 | yes | 17 s on ort's CPU path (47 ms a frame); MLX on the Mac once MX5 lands; never Core ML's GPU |
-| sound columns | CLAP htsat-unfused (audio tower) | 117 MB fp32 (34 MB q8 copy, off by default) | yes | about 3 s (33 ms a 2 s clip) |
+| sound columns | CLAP htsat-unfused (audio tower) | 117 MB fp32 | yes | about 3 s (33 ms a 2 s clip) |
 | sound events | YAMNet | 16 MB | yes | under 1 s |
 | change and look | none | none | yes | negligible |
 | words, scripts, briefs | EmbeddingGemma 2 | 841 MB q8, the Library's copy when it has one | only for text files; a still gets the picture columns | 2.3 s a window |
 | axis words → vectors | CLAP text tower (502 MB fp32), SigLIP 2 text tower | | **no**: only when an axis's words change; the vectors are stored in the fingerprint | |
 | heads, weighting, profile | ours | 7 KB a head | yes | milliseconds |
-| things | EdgeTAM, Depth Anything 3 Small | 37 MB, 51 MB (both already in perception) | only for thing-level axes and checks | about 86 ms a frame for EdgeTAM |
+| marks | EdgeTAM | 37 MB (already in perception) | **no**: only when a note's mark is followed through its shot | about 86 ms a frame |
 
 Only CLAP is a new download. Its fp32 audio and text towers come to 619 MB. The q8 copies (161 MB) match fp32 only to
-cosine 0.998, and differ between ONNX Runtime builds, so fp32 is the default (RAEA_CLAP_DTYPE=q8 picks the copies). Every encoder runs in Rust:
-- **ONNX Runtime** (ort, through raea-sys-ml) is the path on every platform and the reference. YAMNet already runs on
+cosine 0.998, and differ between ONNX Runtime builds, so only fp32 is read. Every encoder runs in Rust, in the index
+(engine/systems/index encode/), which keeps a file's columns as its rows (docs/index.feature IX15):
+- **ONNX Runtime** (ort, through raea-zoo's ml) is the path on every platform and the reference. YAMNet already runs on
   it, CLAP's audio and text towers join it, and CLAP's tokenizer is the `tokenizers` crate raea-sys-speech already
   uses.
 - **MLX** (raea-sys-mlx) is for SigLIP 2 on the Mac, the one heavy column. On this Mac, ort's CPU path costs 47 ms a
@@ -267,8 +268,9 @@ source. Each cell is AUC at k = 4 / 16 / 32 labelled windows a class:
 - **q8 copy.** It holds the numbers (words 0.99 / 0.67 / 0.97), with audio vectors at cosine 0.9975 to fp32.
 - **Cost.** 33 ms a clip on the CPU.
 
-**FP1a. The Rust columns match, measured 11-12.** raea-sys-columns runs every encoder on ONNX Runtime's CPU kernels
-(raea-sys-ml), and its tests check it against the spike (engine/systems/columns/src/tests.rs, run with --ignored):
+**FP1a. The Rust columns match, measured 11-12.** The index's encoders run on ONNX Runtime's CPU kernels
+(raea-zoo's ml), and their tests check them against the spike (engine/systems/index/src/encode/tests.rs, run with
+--ignored):
 - **SigLIP 2's image tower** against ONNX fp32 in Python on the same frames: cosine 1.000000.
 - **CLAP's audio tower**, fp32, its log-mel front end in Rust: mean and worst cosine 1.00000 over 260 clips. The q8
   copy came to a worst cosine of 0.9978, a difference between ONNX Runtime builds rather than the front end (fp32
@@ -331,7 +333,7 @@ frozen (VADB, arXiv 2510.25238). Rich Human Feedback (CVPR 2024) learns heatmaps
 | | FP7 | the person's weighting and the post-mortem | medium | FP0c works on made-up tastes; a real one needs FP5-6's labels |
 | 3, where | FP11 | markup in the review player: mark, box, lasso, arrow, strike, span, sound box | high to build, medium for uptake | FP0f: a pin isn't a mark |
 | | FP12 | patch heads and heatmaps from marks, grown by EdgeTAM | high for blur, holes, flat surfaces, noise; low for glow | FP0f |
-| | FP13 | things per shot (EdgeTAM, DA3); geometry checks; a note's nouns grounded near its pin | high, high, gated | both models are in perception; the grounder ships only if FP13b passes |
+| | FP13 | a note's nouns grounded near its pin | gated | the grounder ships only if FP13b passes |
 | 4, share and use | FP8 | teams: shared evidence, retrain, diff | medium-high | FP0c measured pooling; the transport is the project |
 | | FP9 | the agent scores before posting and can't game it | medium | needs FP5-7 and red-team sets |
 | measured | FP2f | realness axis for sound | not shipped | held out by generator, SAO foley scored 0.57 against a bar of 0.85 (TokenSynth 0.90, Fish 0.80) |
@@ -354,13 +356,10 @@ notes and is worth shipping without it: a person gets word scores, checks and bo
    of Rust on ort: the 48 kHz log-mel front end and the audio session (200), and the text tower with its tokenizer
    (100), run only when an axis's words change. Both are checked against the spike's vectors at cosine 0.999.
 6. **Pro and Studio include checks and content intelligence** (Shane, 11-20). Each month's pool (about 8,000 frames
-   checked on Pro, ten times that on Studio) stops when it's spent and is never billed past. It pays for two things:
-   - **clef-omni answering the fingerprint's questions** about a render's frames (`POST /v1/clef/ask`), so the agent
-     reads answers in words and opens only the frames they flag. Its verdicts are another eye's (FP6d), and it serves
-     the axes with no labels yet.
+   checked on Pro, ten times that on Studio) stops when it's spent and is never billed past. It pays for:
    - **content intelligence for references** (`GET /v1/intel/...`): public posts, videos, transcripts and ads, to find
      a videoform's references by what performs and keep them current (docs/videoform.md). A source's views and
-     engagement are another eye's evidence too, never the person's taste. A reference found this way is still read
+     engagement are another eye's evidence, never the person's taste. A reference found this way is still read
      once, as VF1 reads any link, and VF1's rights confirmation still applies.
 
-   Without a pool, everything here still works locally, and clef runs on the person's own Cloudflare account.
+   Without a pool, everything here still works locally.

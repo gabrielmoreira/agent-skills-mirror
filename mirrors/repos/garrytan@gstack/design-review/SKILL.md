@@ -2,7 +2,7 @@
 name: design-review
 preamble-tier: 4
 version: 2.0.0
-description: "Designer's eye QA: finds and fixes visual, spacing, hierarchy issues; --build checks UI while you build it. Use for: visual design audit, design qa. (gstack)"
+description: "Designer's eye QA: fixes live visual/spacing issues; --build checks UI while you build it (for plans, use /plan-design-review; not 1-line tweaks). (gstack)"
 allowed-tools:
   - Bash
   - Read
@@ -993,7 +993,7 @@ DESIGN-FIX RISK:
 3. Compute final design score and AI slop score
 4. Recompute the detector count the same way Phase 0 scanned: DOM mode re-dumps the affected pages after reload into `$REPORT_DIR/dom/$RUN_ID/` and rescans; source mode rescans the files you touched. Then delete `$REPORT_DIR/dom/$RUN_ID/` unless the user passed `--keep-dom`.
 5. **If final scores are WORSE than baseline:** WARN prominently — something regressed
-6. **Pre-Handoff Visual & Taste Gate (first builds and major UI/UX milestones on `ios`, `android`, `web`, `macos`):** Before handoff to the owner, record `gstack-first-use visual-gate --run <dir>` with real target-form-factor screenshots, a reference benchmark against real top-grossing apps (Appllama MCP where available, or documented live references), independent cross-modal visual evaluation by >=2 distinct non-builder model families (`google/gemini-4-carbon` + `openai/gpt-6.2-astra` for Anthropic-authored UI; never same-family grading), and zero open P0/P1 visual, layout, truncation, or taste defects (`docs/first-use-check.md`).
+6. **Pre-Handoff Visual & Taste Gate (first builds and major UI/UX milestones on `ios`, `android`, `web`, `macos`):** Before handoff to the owner, record `gstack-first-use visual-gate --run <dir>` with real target-form-factor screenshots, a reference benchmark against real top-grossing apps (Appllama MCP where available, or documented live references), independent cross-modal visual evaluation by >=2 distinct non-builder model families (`google/gemini-4-carbon` + `openai/gpt-6.3-astra` for Anthropic-authored UI; never same-family grading), and zero open P0/P1 visual, layout, truncation, or taste defects (`docs/first-use-check.md`).
 
 ---
 

@@ -319,11 +319,16 @@
   "radius": {
     "base": "0.625rem",
     "web": {
-      "sm": { "value": "calc(var(--radius) - 4px)", "px": 6, "use": "Status icon tiles, small chips, the segmented chip, menu rows" },
-      "md": { "value": "calc(var(--radius) - 2px)", "px": 8, "use": "Panels, rows, tables, cards, buttons: the default" },
-      "lg": { "value": "var(--radius)", "px": 10, "use": "Floating panels: menu, popover, select content" },
-      "xl": { "value": "calc(var(--radius) + 4px)", "px": 14, "use": "Rare: large media containers" },
-      "2xl": { "value": "1rem", "px": 16, "use": "Marketing surfaces only" }
+      "note": "The ladder copies the reference sheet exactly (D56): xs 2, sm 4, md 6, lg 8, xl 10, 2xl 12, 3xl 16, 4xl 20, 5xl 24, full = pill. Every step is an offset from --radius (10px, the xl step), so a host that sets --radius moves the whole ladder. lg is the default corner of every control and row.",
+      "xs": { "value": "calc(var(--radius) - 8px)", "px": 2, "use": "Hairline marks: progress ends, tiny swatches" },
+      "sm": { "value": "calc(var(--radius) - 6px)", "px": 4, "use": "Kbd, chips inside a control, small tags" },
+      "md": { "value": "calc(var(--radius) - 4px)", "px": 6, "use": "Rows inside a floating panel (menu, select, command items), status tiles, small buttons" },
+      "lg": { "value": "calc(var(--radius) - 2px)", "px": 8, "use": "The default: buttons, inputs, textareas, select triggers, tabs, toggles, sidebar rows, panels and tables in page flow" },
+      "xl": { "value": "var(--radius)", "px": 10, "use": "Floating panels: dropdown, popover, hover card, select and command content" },
+      "2xl": { "value": "calc(var(--radius) + 2px)", "px": 12, "use": "Cards, dialogs, the composer" },
+      "3xl": { "value": "calc(var(--radius) + 6px)", "px": 16, "use": "Large media and sheets: the app ceiling" },
+      "4xl": { "value": "calc(var(--radius) + 10px)", "px": 20, "use": "Marketing surfaces only" },
+      "5xl": { "value": "calc(var(--radius) + 14px)", "px": 24, "use": "Marketing surfaces only" }
     },
     "mobile": {
       "sm": 6,
@@ -331,7 +336,7 @@
       "lg": 10,
       "xl": 12,
       "2xl": 16,
-      "note": "Mobile xl/2xl are Tailwind 3 defaults (0.75rem, 1rem), not derived from --radius. rounded-xl is 14px on web and 12px on mobile. Decision J-5."
+      "note": "Mobile keeps its own steps (NativeWind, apps/mobile/tailwind.config.js); xl/2xl are Tailwind 3 defaults (0.75rem, 1rem). Web moved to the D56 ladder on 2026-12-11, so the same class name can differ by a step between web and mobile. Decision J-5."
     }
   },
   "elevation": {
@@ -394,8 +399,8 @@
     "card_padding": "40px",
     "mobile_frame_padding": "16px 8px",
     "mobile_card_padding": "32px 24px",
-    "card_radius": "md",
-    "button_radius": "md",
+    "card_radius": "lg",
+    "button_radius": "lg",
     "button_padding": "12px 20px",
     "logo_url": "https://kortix.com/brandkit/Logo/Brandmark/PNG/Brandmark%20Black.png",
     "logo_width_px": 20,
@@ -436,7 +441,7 @@
     "extra_declarations": { "border-width": "1.5px" },
     "documented_differences": [
       "text-xs is 12px on mobile and 13px on web (NativeWind uses the Tailwind 3 scale).",
-      "rounded-xl is 12px on mobile and 14px on web (Tailwind 3 default, not derived from --radius).",
+      "Mobile keeps its own radius steps (sm 6, md 8, lg 10, xl 12, 2xl 16): web follows the D56 ladder (sm 4, md 6, lg 8, xl 10, 2xl 12).",
       "ring utility is 20% alpha on mobile (apps/mobile/tailwind.config.js)."
     ],
     "generated": "Color declarations in apps/mobile/global.css come from the oklch values above. Layout, type and radius on mobile stay in tailwind.config.js and are not generated."

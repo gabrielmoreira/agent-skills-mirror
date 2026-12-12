@@ -103,11 +103,10 @@ everyone else. Two checks, both cheap:
   sound loops only between `startFrom` and `endAt`, and that loop is a hard jump. Tile it instead: copies of the take
   end to end, each in its own Sequence, crossfading over 1.5 s (`fadeIn`/`fadeOut`), or make the take as long as the
   span.
-- **Check the finished file.** Its render's check (`raea floor FILM.mp4 --words words.json` on a file raea didn't
-  render, with the voice's words on the film's clock) reports, by timecode, dead stops (a steady sound that ends in one 10 ms step: fade it out over 100 ms or more;
-  a voice ending its word isn't one), stretches with no voice louder than
-  the voice, music closer than 12 dB to the voice over it, and a true peak over -1 dBTP. Fix every line it prints, or
-  say why it stands.
+- **Check the finished file.** Its render's check (`raea check FILM.mp4` on a file raea didn't render) reports, by
+  timecode, dead stops (a steady sound that ends in one 10 ms step: fade it out over 100 ms or more; a voice ending its
+  word isn't one) and a true peak over -1 dBTP; a brief's `packs: { voice: true }` adds the dialogue on top of the mix
+  and every line as loud as the others. Fix every line it prints, or say why it stands.
 
 Set levels from measurements, not by ear on one pass. Measure each source's integrated loudness (`ffmpeg -i F -af
 ebur128 -f null -`) and set its gain against the narration's: music 15-20 LU under the voice; a film's own sound,

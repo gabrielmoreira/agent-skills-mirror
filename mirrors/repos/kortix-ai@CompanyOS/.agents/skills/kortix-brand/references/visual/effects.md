@@ -10,23 +10,29 @@ Radius, borders, elevation, glass, selection and the other surface effects. Valu
 
 `--radius` is the root (`radius.base`). The ladder derives from it.
 
-| Class | Key | Surface |
-| --- | --- | --- |
-| `rounded-sm` | `radius.web.sm` (6px) | Status icon tiles, small chips, the segmented chip, menu rows. |
-| `rounded-md` | `radius.web.md` (8px) | **Panels, rows, tables, cards, buttons, text fields. The default.** |
-| `rounded-lg` | `radius.web.lg` (10px) | Floating panels: menu, popover, select content. |
-| `rounded-xl` | `radius.web.xl` (14px) | Rare. Large media containers. The outlined `Card` ships here (OPEN: resolve against `rounded-md`, `decisions.md`). |
-| `rounded-2xl` | `radius.web.2xl` (16px) | **Marketing surfaces only.** Not in app chrome. |
-| `rounded-full` | none | Pills: badges, avatars, pill buttons. |
-| `rounded-none` | 0 | A flush seam inside a disclosure. |
+The ladder copies the reference sheet exactly (D56, 2026-12-11): every step is an offset from `--radius` (10px, the `xl` step), so a host that sets `--radius` moves the whole ladder.
 
-**Rule.** Default to `rounded-md`. If unsure, it is `rounded-md`. — *Why:* one default makes the product read as one hand. — *Where:* app, marketing. — *When silent:* `rounded-md`.
+| Class | Key | Px | Surface |
+| --- | --- | --- | --- |
+| `rounded-xs` | `radius.web.xs` | 2 | Hairline marks: progress ends, tiny swatches. |
+| `rounded-sm` | `radius.web.sm` | 4 | Kbd, chips inside a control, small tags. Bare `rounded` is the same 4px. |
+| `rounded-md` | `radius.web.md` | 6 | Rows inside a floating panel (menu, select, command items), status tiles, the segmented chip. |
+| `rounded-lg` | `radius.web.lg` | 8 | **The default: buttons, inputs, textareas, select triggers, tabs, toggles, sidebar rows, panels, rows and tables in page flow.** |
+| `rounded-xl` | `radius.web.xl` | 10 | Floating panels: dropdown, popover, hover card, select and command content. |
+| `rounded-2xl` | `radius.web.2xl` | 12 | Cards, dialogs, the composer. |
+| `rounded-3xl` | `radius.web.3xl` | 16 | Large media and sheets: the app ceiling. |
+| `rounded-4xl` | `radius.web.4xl` | 20 | Marketing surfaces only. |
+| `rounded-5xl` | `radius.web.5xl` | 24 | Marketing surfaces only. |
+| `rounded-full` | none | pill | Pills: badges, avatars, pill buttons. |
+| `rounded-none` | 0 | 0 | A flush seam inside a disclosure. |
 
-**Rule.** Nest rounding only when it is concentric: inner radius = outer radius minus the inset. Otherwise the child is flush (`rounded-none`) or the parent is not rounded. — *Why:* a track `rounded-md` with 2px padding gives a chip `rounded-sm`. A panel `rounded-lg` with `p-1` gives a menu row `rounded-sm` (`menu-recipe.ts`, `tabs.tsx`, D4b, #8286, #8419). A non-concentric nest shows a lopsided gap at the corners. — *Where:* app, mobile. — *When silent:* do the subtraction. If it gives a radius that is not on the ladder, make the child flush.
+**Rule.** Default to `rounded-lg`. If unsure, it is `rounded-lg`. — *Why:* one default makes the product read as one hand. — *Where:* app, marketing. — *When silent:* `rounded-lg`.
+
+**Rule.** Nest rounding only when it is concentric: inner radius = outer radius minus the inset. Otherwise the child is flush (`rounded-none`) or the parent is not rounded. — *Why:* a track `rounded-lg` with 2px padding gives a chip `rounded-md`. A panel `rounded-xl` with `p-1` gives a menu row `rounded-md` (`menu-recipe.ts`, `tabs.tsx`, D4b, #8286, #8419). A non-concentric nest shows a lopsided gap at the corners. — *Where:* app, mobile. — *When silent:* do the subtraction. If it gives a radius that is not on the ladder, make the child flush.
 
 **Rule.** Write no `rounded-[…]`. Two forms are legal: `rounded-[inherit]` and `rounded-[calc(var(--radius)-N)]` for a concentric inset that no step fits. — *Why:* bracket radii drift. Existing ones are debt; add none. — *Where:* app. — *When silent:* the nearest step.
 
-**Rule.** Treat bare `rounded` (4px) as legacy. Use `rounded-sm`. — *Why:* 4px is outside the ladder. — *Where:* app. — *When silent:* `rounded-sm`.
+**Rule.** Write `rounded-sm`, not bare `rounded`: both are 4px, and the named step reads as the ladder. — *Why:* one name per step. — *Where:* app. — *When silent:* `rounded-sm`.
 
 **Rule.** Round a WebGL art pane's own outer corners. — *Why:* the container clip does not reach a canvas (#8491). — *Where:* app. — *When silent:* see `graphic-elements.md`.
 
@@ -57,9 +63,9 @@ Web has three shadow steps: `shadow-xs`, `shadow-sm`, `shadow-md`. They are the 
 
 ## Tabs, fields and menus at a glance (D4j, D4a)
 
-- A field is `bg-popover` + `border` + `rounded-md` (`input.tsx`). `variant="popover"` is deprecated and ignored.
+- A field is `bg-popover` + `border` + `rounded-lg` (`input.tsx`). `variant="popover"` is deprecated and ignored.
 - The default horizontal `TabsList` is a segmented control: a `bg-muted` track with 2px padding and a raised chip.
-- A menu panel is `rounded-lg`, the rows are `rounded-sm`, the separator is `bg-border`. It opens and closes with no animation (`motion.md`).
+- A menu panel is `rounded-xl`, the rows are `rounded-md`, the separator is `bg-border`. It opens and closes with no animation (`motion.md`).
 - A count uses `Badge size="tabular"`: a neutral fill, `tabular-nums`, `min-w-5`.
 
 ## Glass, blur, gradient
@@ -83,7 +89,7 @@ Web has three shadow steps: `shadow-xs`, `shadow-sm`, `shadow-md`. They are the 
 
 | | app | marketing | mobile | deck | image | email | CLI |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Radius | `rounded-md` default | `rounded-2xl` allowed | 6 / 8 / 10; `xl` = 12, `2xl` = 16 | `rounded-sm`, thin border, `bg-card` panels | one corner family | buttons and chips as shipped; round chip is a pill | none |
+| Radius | `rounded-lg` (8px) default | up to `rounded-5xl` (24px) | own steps: 6 / 8 / 10; `xl` = 12, `2xl` = 16 | `rounded-md`, thin border, `bg-card` panels | one corner family | buttons and chips as shipped; round chip is a pill | none |
 | Elevation | overlays only | previews may use `shadow-2xl` | bottom sheets and dialogs on `bg-popover` | none | soft and subtle | none | none |
 | Border | 1px `border-border` | same | hairline only where a rule says so | 1px `border-border` | 1px | 1px `border` token hex | none |
 | Gradient | none | none decorative | none (art only) | none | none | none | none |
@@ -94,7 +100,7 @@ Web has three shadow steps: `shadow-xs`, `shadow-sm`, `shadow-md`. They are the 
 | Thought | Reality |
 | --- | --- |
 | "A subtle shadow makes the card pop" | In-flow surfaces are flat. "Pop" is not a requirement. |
-| "`rounded-2xl` looks more modern" | It looks like a different product. `rounded-md`. |
+| "`rounded-3xl` looks more modern" | It looks like a different product. `rounded-lg` for a control, `rounded-2xl` for a card. |
 | "The inner box needs a radius too" | Only if it is concentric. Else flush. |
 | "A gradient adds depth" | Kortix is flat. Depth is a surface step. |
 | "Backdrop blur will unify the panel" | A tinted blurred panel reads as a second layer. |

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DietrichGebert/ponytail` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
+Mirror of `DietrichGebert/ponytail` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DietrichGebert/ponytail` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 18 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,15 +68,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`.openclaw/skills/ponytail-gain/SKILL.md`](.openclaw/skills/ponytail-gain/SKILL.md) |
 | 8 | ✓ | [`.openclaw/skills/ponytail-help/SKILL.md`](.openclaw/skills/ponytail-help/SKILL.md) |
 | 9 | ✓ | [`.openclaw/skills/ponytail-review/SKILL.md`](.openclaw/skills/ponytail-review/SKILL.md) |
-| 10 | ✓ | [`.openclaw/skills/ponytail/SKILL.md`](.openclaw/skills/ponytail/SKILL.md) |
-| 11 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 12 | ✓ | [`skills/plugin.json`](skills/plugin.json) |
-| 13 | ✓ | [`skills/ponytail-audit/SKILL.md`](skills/ponytail-audit/SKILL.md) |
-| 14 | ✓ | [`skills/ponytail-debt/SKILL.md`](skills/ponytail-debt/SKILL.md) |
-| 15 | ✓ | [`skills/ponytail-gain/SKILL.md`](skills/ponytail-gain/SKILL.md) |
-| 16 | ✓ | [`skills/ponytail-help/SKILL.md`](skills/ponytail-help/SKILL.md) |
-| 17 | ✓ | [`skills/ponytail-review/SKILL.md`](skills/ponytail-review/SKILL.md) |
-| 18 | ✓ | [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md) |
+| 10 | ✓ | [`.openclaw/skills/ponytail-task-to-pr/SKILL.md`](.openclaw/skills/ponytail-task-to-pr/SKILL.md) |
+| 11 | ✓ | [`.openclaw/skills/ponytail/SKILL.md`](.openclaw/skills/ponytail/SKILL.md) |
+| 12 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 13 | ✓ | [`skills/plugin.json`](skills/plugin.json) |
+| 14 | ✓ | [`skills/ponytail-audit/SKILL.md`](skills/ponytail-audit/SKILL.md) |
+| 15 | ✓ | [`skills/ponytail-debt/SKILL.md`](skills/ponytail-debt/SKILL.md) |
+| 16 | ✓ | [`skills/ponytail-gain/SKILL.md`](skills/ponytail-gain/SKILL.md) |
+| 17 | ✓ | [`skills/ponytail-help/SKILL.md`](skills/ponytail-help/SKILL.md) |
+| 18 | ✓ | [`skills/ponytail-review/SKILL.md`](skills/ponytail-review/SKILL.md) |
+| 19 | ✓ | [`skills/ponytail-task-to-pr/SKILL.md`](skills/ponytail-task-to-pr/SKILL.md) |
+| 20 | ✓ | [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md) |
 
 ---
 

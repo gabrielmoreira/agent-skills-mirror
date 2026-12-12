@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zed-industries/zed` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
+Mirror of `zed-industries/zed` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `zed-industries/zed` — 26 default patterns, 0 followed patterns, 13 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 13 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,16 +62,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/skills/gpui-test/SKILL.md`](.agents/skills/gpui-test/SKILL.md) |
 | 2 | ✓ | [`.agents/skills/lint-creator/SKILL.md`](.agents/skills/lint-creator/SKILL.md) |
 | 3 | ✓ | [`.agents/skills/zed-cherry-pick/SKILL.md`](.agents/skills/zed-cherry-pick/SKILL.md) |
-| 4 | ✓ | [`.factory/skills/brand-writer/SKILL.md`](.factory/skills/brand-writer/SKILL.md) |
-| 5 | ✓ | [`.factory/skills/humanizer/SKILL.md`](.factory/skills/humanizer/SKILL.md) |
-| 6 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 7 | ✓ | [`crates/agent_skills/builtin/create-skill/SKILL.md`](crates/agent_skills/builtin/create-skill/SKILL.md) |
-| 8 | ✓ | [`docs/.conventions/brand-writer/SKILL.md`](docs/.conventions/brand-writer/SKILL.md) |
-| 9 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 10 | ✓ | [`docs/src/ai/agent-panel.md`](docs/src/ai/agent-panel.md) |
-| 11 | ✓ | [`docs/src/ai/external-agents.md`](docs/src/ai/external-agents.md) |
-| 12 | ✓ | [`docs/src/ai/skills.md`](docs/src/ai/skills.md) |
-| 13 | ✓ | [`docs/src/ai/tool-permissions.md`](docs/src/ai/tool-permissions.md) |
+| 4 | ✓ | [`.factory/skills/brand-writer/rubric.md`](.factory/skills/brand-writer/rubric.md) |
+| 5 | ✓ | [`.factory/skills/brand-writer/SKILL.md`](.factory/skills/brand-writer/SKILL.md) |
+| 6 | ✓ | [`.factory/skills/brand-writer/taboo-phrases.md`](.factory/skills/brand-writer/taboo-phrases.md) |
+| 7 | ✓ | [`.factory/skills/brand-writer/voice-examples.md`](.factory/skills/brand-writer/voice-examples.md) |
+| 8 | ✓ | [`.factory/skills/humanizer/SKILL.md`](.factory/skills/humanizer/SKILL.md) |
+| 9 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 10 | ✓ | [`crates/agent_skills/builtin/create-skill/SKILL.md`](crates/agent_skills/builtin/create-skill/SKILL.md) |
+| 11 | ✓ | [`docs/.conventions/brand-writer/rubric.md`](docs/.conventions/brand-writer/rubric.md) |
+| 12 | ✓ | [`docs/.conventions/brand-writer/SKILL.md`](docs/.conventions/brand-writer/SKILL.md) |
+| 13 | ✓ | [`docs/.conventions/brand-writer/taboo-phrases.md`](docs/.conventions/brand-writer/taboo-phrases.md) |
+| 14 | ✓ | [`docs/.conventions/brand-writer/voice-examples.md`](docs/.conventions/brand-writer/voice-examples.md) |
+| 15 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 16 | ✓ | [`docs/src/ai/agent-panel.md`](docs/src/ai/agent-panel.md) |
+| 17 | ✓ | [`docs/src/ai/external-agents.md`](docs/src/ai/external-agents.md) |
+| 18 | ✓ | [`docs/src/ai/skills.md`](docs/src/ai/skills.md) |
+| 19 | ✓ | [`docs/src/ai/tool-permissions.md`](docs/src/ai/tool-permissions.md) |
 
 ---
 

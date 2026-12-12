@@ -4,10 +4,10 @@ Part of [`kortix-design-system`](../SKILL.md). Moved verbatim from the old singl
 
 ## Card & panel patterns (no SectionCard)
 
-A panel inside another panel, a form panel in a settings section and a floating panel are `bg-popover rounded-md border` surfaces. A bordered list that sits directly on a page is `bg-background` plus `border-border`: the color rule wins over this recipe ([`color.md`](../../kortix-brand/references/visual/color.md), in-flow section, Q11). Two sanctioned ways to build a panel — never `SectionCard`:
+A panel inside another panel, a form panel in a settings section and a floating panel are `bg-popover rounded-lg border` surfaces. A bordered list that sits directly on a page is `bg-background` plus `border-border`: the color rule wins over this recipe ([`color.md`](../../kortix-brand/references/visual/color.md), in-flow section, Q11). Two sanctioned ways to build a panel — never `SectionCard`:
 
 - **`Card`** (`packages/ui/src/primitives/card.tsx`) — the codified panel. Use it when the surface has a title/description/action header, distinct content, or a footer. Slots carry the spacing (`px-4`, `pt-5`/`pb-5`, `gap-5` between slots — the panel `px-4 py-5` rhythm); the bordered element itself has **no padding**, so flush children (tables, lists, images) sit edge-to-edge.
-- **Hand-composed `div`** — for a one-off padded block inside a section, the one-div shorthand `bg-popover rounded-md border px-4 py-5` is fine (the `project-settings-page.tsx` pattern). The moment the panel needs a flush child or an internal seam, move the padding onto inner sections.
+- **Hand-composed `div`** — for a one-off padded block inside a section, the one-div shorthand `bg-popover rounded-lg border px-4 py-5` is fine (the `project-settings-page.tsx` pattern). The moment the panel needs a flush child or an internal seam, move the padding onto inner sections.
 
 Panels are **flat**: border, no shadow — elevation is for overlays (see _Elevation_ under Tokens).
 
@@ -19,7 +19,7 @@ Panels are **flat**: border, no shadow — elevation is for overlays (see _Eleva
     <CardTitle>Repository</CardTitle>
     <CardDescription>Where builds are pushed.</CardDescription>
     <CardAction>
-      <Button size="sm" variant="secondary">
+      <Button variant="secondary">
         Edit
       </Button>
     </CardAction>
@@ -44,7 +44,7 @@ a `Modal` or in a legacy `customize/sections/view/*` screen.
 ```tsx
 <section className="space-y-4">
   <Label>Repository</Label>
-  <div className="bg-popover space-y-5 rounded-md border px-4 py-5">
+  <div className="bg-popover space-y-5 rounded-lg border px-4 py-5">
     <FieldGroup className="grid gap-3 sm:grid-cols-2">
       {/* fields */}
     </FieldGroup>
@@ -63,7 +63,7 @@ these six rules. Each one is a number you can measure.
    modal, `px-4` in a page panel). Every row, field and group uses it. The
    text of every row starts on the same vertical line.
 2. **One control height.** A field and the button beside it have the same
-   height: no size prop on either, both 33px ([`controls.md`](controls.md)).
+   height: no size prop on either, both 29px ([`controls.md`](controls.md)).
    A copy field, a search field and an add field in one surface are the
    same height.
 3. **One leading slot.** Every row in a surface has the same leading box
@@ -75,9 +75,9 @@ these six rules. Each one is a number you can measure.
 5. **One trailing edge.** The last glyph of every trailing slot ends on the
    same vertical line: a role word, a `Role ▾` button, a caret. A text
    button there takes a negative end margin equal to its padding
-   (`-mr-2.5` for `size="sm"`), so its label ends on the edge, not its
-   padding. A control that changes a row sits in the trailing slot, never
-   in the title position.
+   (`-mr-3` for a default-size button with a trailing caret), so its label
+   ends on the edge, not its padding. A control that changes a row sits in
+   the trailing slot, never in the title position.
 6. **An inset button fills its field.** A button inside a field sits one
    inset from the top, the bottom and the end (`p-1`, `h-full`) and keeps
    the `Button`'s default radius: never a one-off radius. Never a small
@@ -91,11 +91,11 @@ keys") are **one bordered container with a hairline between rows**:
 ```tsx
 <section className="space-y-2">
   <h3 className="text-muted-foreground text-xs font-medium">People with access</h3>
-  <ul className="divide-border border-border divide-y rounded-md border">
+  <ul className="divide-border border-border divide-y rounded-lg border">
     <li className="flex min-h-14 items-center gap-3 px-3 py-2">
       {/* leading: size-8 avatar or tile */}
       {/* body: min-w-0 flex-1, name over meta, leading-tight */}
-      {/* trailing: role word, or Button variant="ghost" size="sm" className="-mr-2.5" */}
+      {/* trailing: role word, or Button variant="ghost" className="-mr-3" */}
     </li>
   </ul>
 </section>
@@ -123,10 +123,10 @@ older customize views; do not copy it into new work.
 
 ```tsx
 <ul className="space-y-2">
-  <li className="group bg-popover flex items-center gap-3 rounded-md border px-4 py-2 transition-colors">
+  <li className="group bg-popover flex items-center gap-3 rounded-lg border px-4 py-2 transition-colors">
     {/* leading: size-9 tinted icon tile */}
     {/* body: min-w-0 flex-1 */}
-    {/* trailing: Button size="sm" */}
+    {/* trailing: Button */}
   </li>
 </ul>
 ```
@@ -177,7 +177,7 @@ Paper "New menu · icon + title + description", V03 (Jay, 2026-10-13).
   {/* 280px */}
   <DropdownMenuItem className="items-start gap-2.5 py-1.5">
     {" "}
-    {/* px-2 rounded-sm from menuRow */}
+    {/* px-2 rounded-md from menuRow */}
     <ChatCircleIcon className="text-muted-foreground mt-0.5 size-4 shrink-0" />
     <span className="flex min-w-0 flex-1 flex-col">
       <span className="text-foreground text-sm font-[550]">Create in chat</span>
@@ -215,7 +215,6 @@ border, no solid red button on the page. From
     <SettingsRow label="Archive trigger" description="It stops firing.">
       <Button
         variant="ghost"
-        size="sm"
         className="text-destructive hover:bg-destructive/10 hover:text-destructive"
         onClick={openConfirm}
       >
@@ -244,7 +243,7 @@ from the rows and shifts the layout when the mode starts.
 
 - **Component:** `ActionBar` and `ActionBarDock` (`packages/ui/src/primitives/action-bar.tsx`,
   import `@kortix/ui/action-bar`; live demo `/design-system#comp-action-bar`).
-  Never hand-build a `bg-popover rounded-lg border shadow-md` bar. If a mode
+  Never hand-build a `bg-popover rounded-xl border shadow-md` bar. If a mode
   needs something the bar lacks, add a prop to `ActionBar`.
 - **Props:** `title` (the mode in a few words, announced with `aria-live`),
   `description` (one muted fact), `leading` (a glyph, such as the clipboard),
@@ -289,7 +288,7 @@ event is a meta-ink glyph with no tile.
 
 ```tsx
 <span className={cn(
-  'flex size-9 items-center justify-center rounded-sm',
+  'flex size-9 items-center justify-center rounded-md',
   merged && 'bg-kortix-green/15',
   failed && 'bg-kortix-red/15',
   open && 'bg-kortix-blue/15',
@@ -308,7 +307,7 @@ The recipe, the widths and the footer rule are in
 - `Modal` > `ModalContent` > `ModalHeader` (`ModalTitle`, optional
   `ModalDescription`) > `form` > `ModalBody` > `ModalFooter`. Never raw `Dialog`.
 - Width is `lg:max-w-*` on `ModalContent`. `sm:max-w-*` does nothing.
-- The footer is Cancel (`outline-ghost`) and the action, together at the
+- The footer is Cancel (`outline`) and the action, together at the
   right, with no `className`. Do not write `sm:justify-between` or `pb-*`.
 - `ModalContent` draws the `×`. Add no Close button.
 - A destructive confirm is a `ConfirmDialog`, not a red-styled `Modal`.
@@ -321,7 +320,7 @@ The four looks, the sizes and the recipes are in
 - **A view switch or a pick of a few values:** `TabsList` with no `type` (the segmented track). A vertical list (a settings rail) is never segmented.
 - **Sections of a page or a detail view:** `TabsList type="underline"` + `TabsTrigger className="w-fit flex-none"`.
 - **Sections in a side panel, a sheet or a modal:** `TabsList type="underline" size="sm"` with `w-full justify-start gap-4 px-5`, and `Tabs className="gap-0"` so the content meets the rule.
-- **A filter above a list:** `TabsList type="secondary" size="sm"`. Beside a search field the tabs take no size (33px, see `controls.md`, Filter bar).
+- **A filter above a list:** `TabsList type="secondary" size="sm"`. Beside a search field they keep `size="sm"`: the search is 29px too (see `controls.md`, Filter bar).
 - Write `type` on the list, never `variant`. Write nothing on a trigger.
 - A count in a tab is `<CountBadge count={n} />` inside the trigger.
 
@@ -335,7 +334,7 @@ A side panel opens on the right of the surface it describes, in the same `Resiza
 
 - **Settings open in the panel, never in a `Sheet` over the chat.** A gear in the header opens the details panel. The settings are tabs in that panel (`bot-settings-tabs.tsx`).
 - **Header row:** `kx-titlebar-row` with `border-b border-border`, a `h-12` title slot, the title in `text-sm font-medium`.
-- **Header actions:** one cluster at the right, `flex items-center gap-px`, every member `Button variant="ghost" size="icon-sm"` in a `Hint side="bottom"`. The close `X` is last.
+- **Header actions:** one cluster at the right, `flex items-center gap-px`, every member `Button variant="ghost" size="icon"` in a `Hint side="bottom"`. The close `X` is last.
 - **Body:** the identity block (tile, name, one line of description), then `TabsList type="underline" size="sm"` with `border-b border-border px-5 justify-start gap-4`. Each `TabsTrigger` takes `w-fit flex-none`.
 - **A long list of sections is not a panel body.** Group the sections into tabs (Members, Routines). Put rare settings behind the gear, not in a text button at the end of the list.
 - **No hint footer.** A panel does not end with a line that says what a person can ask in chat.
@@ -353,7 +352,7 @@ Never give one row its own `ml-*` or `pl-*` to line it up. Change the container.
 
 ### Parallel rows
 
-- **Same row, same step.** Every control in a row sits on one step of the ladder ("Control sizes"). A 22px button beside a 33px button is a defect.
+- **Same row, same step.** Every control in a row sits on one step of the ladder ("Control sizes"). A Button pinned with a `size-*` class is a defect: `size="icon"` is already 29px, the height of a default field.
 - **An avatar meets the top of the text beside it.** In `MessageRow` the avatar column takes `pt-0.5`: the time's 16px line box starts about 2px down the name's line. Measure the two top edges in DevTools. Do not estimate from font metrics.
 - **Name and time share a baseline:** `flex items-baseline gap-2`, the time in `text-xs text-muted-foreground tabular-nums`.
 - **A settings row:** `flex min-h-8 items-center justify-between gap-3`, the label in `text-muted-foreground` at the left, the control at the right. No second line of help under the label.

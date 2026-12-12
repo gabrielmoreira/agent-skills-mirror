@@ -18,7 +18,7 @@ One rule decides every conflict:
 | A value: color, spacing, type, radius, shadow, duration, copy, whether to animate | [`kortix-brand`](../kortix-brand/SKILL.md) (`references/visual/*.md`, `visual-system.json`) |
 | Which component, layout shell or structure | This skill |
 | Polish detail (concentric radius, optical alignment, hit areas) | [`make-interfaces-feel-better`](../../../apps/web/.agents/skills/make-interfaces-feel-better/SKILL.md), under the brand's motion ceiling |
-| A control size, radius or variant named by memory (`mem rules`), chat or another branch | The primitives on the branch you are on. Run `node .agents/skills/kortix-design-system/scripts/controls.mjs`. Memory's `md` Button, 24/28/32/40px ladder, "`lg` = 32px default", `icon-xl` and `rounded-lg` controls belong to the unmerged `design-system-v2` branch and do not exist on `dev`. |
+| A control size, radius or variant named by memory (`mem rules`), chat or another branch | The primitives on the branch you are on. Run `node .agents/skills/kortix-design-system/scripts/controls.mjs`. Memory's 24/28/32/40px ladder and "`lg` = 32px default" belong to the unmerged `design-system-v2` branch and do not exist on `dev`. Its radius ladder (D56) does: `rounded-lg` (8px) controls are current. |
 | The shipped code disagrees with any file | The code wins: `apps/web/src/app/globals.css`, `packages/ui/src/styles/theme.css`, `packages/ui/src/primitives/`. Report the drift. |
 
 ## Five facts that break stock-Tailwind habits
@@ -27,7 +27,7 @@ One rule decides every conflict:
 | --- | --- |
 | `--spacing: 0.23rem`, not `0.25rem` | Every spacing class is 8% smaller. One step is 3.68px. A 16px mockup padding is `p-4`, never `p-[16px]`. Measured: `h-8` 29px, `h-11` 40px, `w-36` 132px, `w-72` 265px. |
 | `text-xs` is 13px | It is the workhorse. There is no rung below it. About 7px per character. |
-| `--radius: 0.625rem`, so `rounded-md` is 8px | `rounded-md` is the default for panels, rows, tables, cards and buttons. |
+| `--radius: 0.625rem` is the `xl` step (10px) | The ladder (D56): `xs` 2, `sm` 4, `md` 6, `lg` 8, `xl` 10, `2xl` 12, `3xl` 16, `4xl` 20, `5xl` 24, `full` pill. `rounded-lg` (8px) is the default for buttons, fields, rows and in-flow panels; floating panels are `rounded-xl`; cards and dialogs `rounded-2xl`. |
 | Color is semantic tokens plus the `kortix-*` accents | No raw palette, no hex, no `dark:` for color. Tokens flip with the theme. |
 | In-flow surfaces are flat: a border, no shadow | A shadow means the surface floats above the page. |
 
@@ -36,20 +36,19 @@ One rule decides every conflict:
 Most ugly screens come from three control mistakes: two heights in one row, a
 height forced with a class, and a random variant. The full guide, with
 copy-paste recipes, is [`controls.md`](references/controls.md). The short form
-(heights are nominal: an `outline` or `outline-ghost` text button adds a 1px
-border and renders 2px taller):
+(heights are fixed: a bordered button is as tall as a filled one, and every
+text Button is `rounded-lg`, the radius of `Input` and `SelectTrigger`):
 
 | Surface | Height | Write |
 | --- | --- | --- |
-| A row that holds a field or a select: a form, a filter bar, a field and its button, a settings row with a field, a `Modal` footer | 33px | **No size prop** on `Button`, `Input`, `SelectTrigger`, `TabsList`; search `size="sm"` |
-| Page, section and panel headers; a settings row with only a button; an empty-state call to action | 29px | `Button size="sm"`, icon buttons `size="icon-sm"` (26px), `TabsList size="sm"`, search `size="xs"` |
-| A dense toolbar (file viewer, browser chrome) | 26px | `size="xs"`, `size="icon-sm"` |
-| Hover actions on a list row | 22px | `size="icon-xs"` |
-| Auth, onboarding, marketing | 37px | `Button size="lg"`, `Input size="md"`, `SelectTrigger size="md"` |
+| Every app surface: a page header row, a section header, a form, a filter bar, a field and its button, a settings row, a toolbar or title bar, an empty-state call to action, a `Modal` or sheet footer | 29px | **No size prop** on `Button`, `Input`, `SelectTrigger`; `TabsList size="sm"`; icon-only buttons `size="icon"`; `ExpandableSearch size="sm"` |
+| Hover and ⋯ actions on a list row, a table row or a chip | 22px | `variant="ghost" size="icon-xs"` |
+| Auth, onboarding, marketing | 33px | `Button size="lg"`, `Input size="md"`, `SelectTrigger size="md"` |
 
-- **Names do not match across controls.** Button `sm` is 29px; Input `sm` is 33px. Every icon-only Button is `icon-sm` (26px); the 29px `icon-base` was removed. `SelectTrigger` has no 29px size.
-- **Variants:** `default` (the one primary action per surface), `outline` (secondary action, empty-state call to action, search, sort, view), `secondary` (item actions, settings-row actions), `ghost` (icon buttons, toolbars, close, row actions), `destructive` (the `ConfirmDialog` confirm only), `link` (inline). Cancel is `outline-ghost`; a `Disclosure` trigger is `popover`. The other 24 variants are legacy.
-- **Never:** `h-*`, `py-*`, `px-*`, `size-*` or `rounded-*` on a control; a size class on an icon inside a control; a size name from memory (`md`, "`lg` is 32px").
+- **Button sizes:** no prop (`default`) 29px, `xs` 22px, `sm` 26px, `lg` 33px; icon-only `icon` 29px, `icon-xs` 22px, `icon-sm` 26px, `icon-lg` 33px. Write no prop for a text button and `size="icon"` for an icon-only one; take another step only when the whole row takes it. Never pin a Button with a `size-*` or `h-*` class. Typecheck rejects any other name.
+- **Fields.** `Input` and `SelectTrigger` are 29px with no prop (`sm`), then `md` 33px, `lg` 37px. Input text is `text-base md:text-sm`. `TabsList` and `Toggle` default to 33px: pass `size="sm"` in a 29px row.
+- **Variants:** `default` (the one primary action per surface), `outline` (secondary action, empty-state call to action, search, sort, view), `secondary` (item actions, settings-row actions), `ghost` (icon buttons, toolbars, close, row actions), `destructive` (the `ConfirmDialog` confirm only), `link` (inline). Kortix adds `brand` and `blue`. Cancel is `outline`. There are no other variants.
+- **Never:** `h-*`, `py-*`, `px-*`, `size-*` or `rounded-*` on a control; a size class on an icon inside a control; `size="sm"` (write no prop); a size name from memory ("`lg` is 32px").
 
 ## Clean, not crowded
 
@@ -156,12 +155,12 @@ Every primitive is in `packages/ui/src/primitives/<name>.tsx`. apps/web imports 
 | Count beside a label | `CountBadge` | Muted text or a `Badge` |
 | Status in a row | A bare `size-4` glyph in `STATUS_TEXT` | A tinted tile in a row |
 | Button size and variant | The step for the surface and the six variants (Controls, above) | `h-*`/`py-*`/`px-*` overrides, legacy variants, sizes from memory |
-| Two or more buttons in a row | `ButtonGroup`, one variant, one height (`xs` + `icon-sm`) | Loose buttons with `gap-1`, mixed steps |
+| Two or more buttons in a row | `ButtonGroup`, one variant, one height (`sm` + `icon`) | Loose buttons with `gap-1`, mixed steps |
 | A settings row | `SettingsRowGroup` + `SettingsRow` (label left, control right) | A label stacked over a full-width field |
 | Form field | `Field`, `FieldLabel`, `FieldGroup` | A raw `<label>` |
-| Search field | `InputGroupSearch` + `InputGroupSearchInput size="sm"` (`xs` in a header); `ExpandableSearch size="sm"` in a page header | A hand-built search input; no `size` (it renders 37px) |
-| Expandable config / optional fields | `Disclosure` + `Button variant="popover"` / a ghost `sm` trigger | A custom accordion, `Collapsible` |
-| A group of rows | `SettingsRowGroup` (or `SETTINGS_ROW_GROUP_CLASS`), `Table` | A hand-rolled `rounded-md border p-4` card, a box in a box, `SectionCard` |
+| Search field | `InputGroupSearch` + `InputGroupSearchInput size="sm"` (`xs` in a 29px row); `ExpandableSearch size="md"` in a page header | A hand-built search input; no `size` (it renders 37px) |
+| Expandable config / optional fields | `Disclosure` + `Button variant="popover"` / a ghost trigger | A custom accordion, `Collapsible` |
+| A group of rows | `SettingsRowGroup` (or `SETTINGS_ROW_GROUP_CLASS`), `Table` | A hand-rolled `rounded-lg border p-4` card, a box in a box, `SectionCard` |
 | A section | A small heading and space | A card around it, a `Separator` above it |
 | List on a page | Hairline rows (list-rows recipe) | `List` / `ListRow`, a card per row |
 | Bulk selection, unsaved edits | `SelectionBar` / `ActionBar` in an `ActionBarDock` | A sticky footer, a Save button in the header |
@@ -200,8 +199,7 @@ until the check passes.
 
 ## Self-check (measure, do not eyeball)
 
-`audit.sh` checks banned imports, control resizing, legacy Button sizes and
-variants, restyled floating panels, dead overlay widths, raw `z-[n]`, colors,
+`audit.sh` checks banned imports, control resizing, legacy Button variants, restyled floating panels, dead overlay widths, raw `z-[n]`, colors,
 spacing, radius, durations and easing. `clutter.mjs` counts the budget. Check
 the rest by hand:
 
@@ -218,8 +216,8 @@ the rest by hand:
 11. Every glyph on every tab maps to one meaning. Every acronym is uppercase. Every group is sorted by its time column.
 12. A feed row and its list row show the same state for the same moment. At 720px, no row truncates its name while its inline fact still shows.
 13. Replay each interaction ten times. If you still notice the animation, it is too much.
-14. In DevTools, read the `offsetHeight` of every control in each row. One row, one step: 33 (`Input` row), 29 (header) or 26 (toolbar). An `outline` or `outline-ghost` text button reads 2px more: that is the primitive's border, not your defect.
-15. Every `Button` variant is `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`, `outline-ghost` or `popover`, and each surface has at most one `default`.
+14. In DevTools, read the `offsetHeight` of every control in each row. One row, one step: 33 (a page header, a field row, a settings row) or 29 (a row with `TabsList size="sm"`, a toolbar, a list-row action). A bordered button reads the same as a filled one.
+15. Every `Button` variant is `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`, `brand` or `blue`, and each surface has at most one `default`.
 16. On each overlay: one `×` and no other close control; at most two footer buttons, together at the right; no heading that repeats the title; no box inside the one group; no `shadow-*`, `border-*`, `rounded-*` or `bg-*` on a floating `*Content`.
 17. On each menu: every row has a glyph or none has; at most two separators; no width class from `w-40` to `w-56`; `align` is set.
 18. Read every helper line aloud after its label. One that repeats the label is deleted. None is over 80 characters.
@@ -239,9 +237,9 @@ the rest by hand:
 | A reference file and `kortix-brand` disagree on a value | `kortix-brand` wins. Report the drift. |
 | A rule is marked OPEN in `kortix-brand` | Follow the current code and name the OPEN rule in the handoff. Do not pick a side. |
 | The component you need is missing from `@kortix/ui` | Add it in `packages/ui/src/primitives/`, tokens only, and add it to `/design-system`. Never build it locally in apps/web. |
-| Memory (`mem rules`) or chat says `md`, 32px, "`lg` is the default", `icon-xl` or `rounded-lg` controls | Those rules describe the unmerged `design-system-v2` ladder. Run `controls.mjs` and follow its output. If it exits `2`, your branch has a different ladder: read its primitives by hand. Name the conflict in the handoff. |
-| Typecheck rejects `size="md"` on a `Button` | `md` is not a Button size. Pick the step: `sm` 29px, no prop 33px, `lg` 37px. |
-| A row needs a 29px select | `SelectTrigger` has no 29px size. Make the row 33px: drop `size` from every control in it. |
+| Memory (`mem rules`) or chat says 32px steps or "`lg` is the default" size | Those rules describe the unmerged `design-system-v2` size ladder. Run `controls.mjs` and follow its output. If it exits `2`, your branch has a different ladder: read its primitives by hand. Name the conflict in the handoff. |
+| Typecheck rejects a `size` on a `Button` | Button sizes: no prop 29px, `xs`, `sm`, `lg`; icon-only `icon`, `icon-xs`, `icon-sm`, `icon-lg`. |
+| An icon button stands shorter than the controls beside it | Do not add `size-*`. Check that its row holds a 29px control as its parent or grandparent; the rule in `styles/components.css` grows it. |
 | `/design-system` or a JSDoc example shows a legacy variant, a sized icon or `h-8` on an `Input` | Those examples predate the ladder. Follow [`controls.md`](references/controls.md). |
 | `clutter.mjs` prints `OVER` | Read the listed lines. Cut, or fold the extra actions into one `⋯` menu. Two branches of one `if` can count twice: say so in the handoff. |
 | `clutter.mjs` exits `2` | It could not read the file. Check the path and that the file is `.tsx`. |

@@ -1703,9 +1703,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1636 | ✓ | [`skills/scenario-kinetic-music-video/scripts/fixmatte.py`](skills/scenario-kinetic-music-video/scripts/fixmatte.py) |
 | 1637 | ✓ | [`skills/scenario-kinetic-music-video/scripts/lipsync_check.py`](skills/scenario-kinetic-music-video/scripts/lipsync_check.py) |
 | 1638 | ✓ | [`skills/scenario-kinetic-music-video/scripts/lyrics_align.py`](skills/scenario-kinetic-music-video/scripts/lyrics_align.py) |
-| 1639 | ✓ | [`skills/scenario-kinetic-music-video/scripts/matte_fallback.py`](skills/scenario-kinetic-music-video/scripts/matte_fallback.py) |
-| 1640 | ✓ | [`skills/scenario-kinetic-music-video/scripts/matte_keyed.py`](skills/scenario-kinetic-music-video/scripts/matte_keyed.py) |
-| 1641 | ✓ | [`skills/scenario-kinetic-music-video/scripts/matte.swift`](skills/scenario-kinetic-music-video/scripts/matte.swift) |
+| 1639 | ✓ | [`skills/scenario-kinetic-music-video/scripts/matte_keyed.py`](skills/scenario-kinetic-music-video/scripts/matte_keyed.py) |
+| 1640 | ✓ | [`skills/scenario-kinetic-music-video/scripts/matte.swift`](skills/scenario-kinetic-music-video/scripts/matte.swift) |
+| 1641 | ✓ | [`skills/scenario-kinetic-music-video/scripts/mp_tasks.py`](skills/scenario-kinetic-music-video/scripts/mp_tasks.py) |
 | 1642 | ✓ | [`skills/scenario-kinetic-music-video/scripts/plot_lyrics.py`](skills/scenario-kinetic-music-video/scripts/plot_lyrics.py) |
 | 1643 | ✓ | [`skills/scenario-kinetic-music-video/scripts/prep_clip.sh`](skills/scenario-kinetic-music-video/scripts/prep_clip.sh) |
 | 1644 | ✓ | [`skills/scenario-kinetic-music-video/scripts/prep_video.py`](skills/scenario-kinetic-music-video/scripts/prep_video.py) |

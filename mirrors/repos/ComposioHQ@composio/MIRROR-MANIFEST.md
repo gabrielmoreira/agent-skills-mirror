@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 86 file(s) materialized.
+Mirror of `ComposioHQ/composio` — 26 default patterns, 13 followed patterns, 90 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 86
 | Ref Type      | `branch` |
 | Ref           | `next` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 86 |
+| Followed pats | 13 |
+| Files         | 90 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,11 +51,16 @@ Mirror of `ComposioHQ/composio` — 26 default patterns, 8 followed patterns, 86
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `scripts/README.md`
 - `GLOSSARY.md`
 - `CONTRIBUTING.md`
+- `ts/packages/cli/CONTRIBUTING.md`
+- `ts/packages/cli/src/commands/COMMANDS.md`
+- `ts/e2e-tests/cli/README.md`
 - `.github/SECURITY.md`
 - `tools/oxlint/effect/UPSTREAM.md`
 - `docs/CONTRIBUTING.md`
+- `.github/CI.md`
 - `ts/docs/internal/release.md`
 - `python/docs/release.md`
 - `.github/SUPPORT.md`
@@ -140,18 +145,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 72 | ✓ | [`ts/e2e-tests/AGENTS.md`](ts/e2e-tests/AGENTS.md) |
 | 73 | ✓ | [`ts/packages/cli/AGENTS.md`](ts/packages/cli/AGENTS.md) |
 | 74 | ✓ | [`ts/packages/cli/CLAUDE.md`](ts/packages/cli/CLAUDE.md) |
-| 75 | ✓ | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
-| 76 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
-| 77 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
-| 78 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
+| 75 | ✓ | [`ts/packages/cli/GLOSSARY.md`](ts/packages/cli/GLOSSARY.md) |
+| 76 | ✓ | [`ts/packages/core/AGENTS.md`](ts/packages/core/AGENTS.md) |
+| 77 | ✓ | [`ts/packages/providers/AGENTS.md`](ts/packages/providers/AGENTS.md) |
+| 78 | → | [`.github/CI.md`](.github/CI.md) |
 | 79 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
 | 80 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
 | 81 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 82 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
 | 83 | → | [`GLOSSARY.md`](GLOSSARY.md) |
 | 84 | → | [`python/docs/release.md`](python/docs/release.md) |
-| 85 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
-| 86 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
+| 85 | → | [`scripts/README.md`](scripts/README.md) |
+| 86 | → | [`tools/oxlint/effect/UPSTREAM.md`](tools/oxlint/effect/UPSTREAM.md) |
+| 87 | → | [`ts/docs/internal/release.md`](ts/docs/internal/release.md) |
+| 88 | → | [`ts/e2e-tests/cli/README.md`](ts/e2e-tests/cli/README.md) |
+| 89 | → | [`ts/packages/cli/CONTRIBUTING.md`](ts/packages/cli/CONTRIBUTING.md) |
+| 90 | → | [`ts/packages/cli/src/commands/COMMANDS.md`](ts/packages/cli/src/commands/COMMANDS.md) |
 
 ---
 

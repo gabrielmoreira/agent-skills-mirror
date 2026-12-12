@@ -1,22 +1,23 @@
 ---
 name: design-tips
-description: "Design · 31 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 32 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 31 tips
+# Design · 32 tips
 
-Copybook's 31 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 32 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 135 tips.
+- If none fits, say so and suggest copybook, which looks through all 136 tips.
 
 | Tip | What it does |
 | --- | --- |
 | [Two AGENTS.md lines: less text, UX/DX/AX](references/two-agents-md-lines.md) `two-agents-md-lines` | Clean up decorative page copy such as a redundant tagline or eyebrow. Keep functional labels and instructions. |
 | [huashu-art-motion: animation in 35 art styles](references/huashu-art-motion-35-art-styles.md) `huashu-art-motion-35-art-styles` | You want Van Gogh, Monet or Bauhaus moving: drawn in code, and a delivery check rejects any film where almost nothing moves. |
+| [Nano Banana 3 page redesign in Claude Code](references/nano-banana-3-page-redesign.md) `nano-banana-3-page-redesign` | Opus 5.5 hand-draws ugly SVGs: your page reimagined by Nano Banana 3, then built from real icons, logos and layered SVGs. |
 | [8 frontend reference sites for CLAUDE.md](references/8-frontend-reference-sites.md) `8-frontend-reference-sites` | Stuck on style, components, motion, a demo video or polish: 8 sites sorted by that, saved so Claude Code knows which to use. |
 | [Clickable library of 120 motion samples](references/120-sample-motion-library.md) `120-sample-motion-library` | Motion effects you pick by clicking: 120 labelled samples in 5 packs; tick the ones you like and Claude Code builds them in. |
 | [good-css: CSS check for a vibe-coded site](references/good-css-css-check.md) `good-css-css-check` | Hover stuck on phones, forms red before anyone types: 47 modern CSS techniques and a list of what your styles get wrong. |

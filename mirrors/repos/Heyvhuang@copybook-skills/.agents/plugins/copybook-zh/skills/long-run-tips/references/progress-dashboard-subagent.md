@@ -49,4 +49,4 @@ Send this prompt to Claude Code.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/build-a-progress-dashboard-before-a-long-task): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2120141188304965959) on 10 Nov 2026, 887 saves as of 17 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/build-a-progress-dashboard-before-a-long-task): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2120141188304965959) on 10 Nov 2026, 880 saves as of 8 Dec 2026. For Claude Code.

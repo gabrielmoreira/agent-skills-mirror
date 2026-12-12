@@ -122,7 +122,7 @@ Refs belong to their snapshot and session. `session start` does not activate lat
 a session-owned ref still requires the same `--session` or `AGENT_DESKTOP_SESSION`.
 Keep that scope from observation through verification.
 
-After a UI change, re-observe the affected region. A root drill keeps its snapshot
+After a UI change, re-observe the affected region (`snapshot --since <id>` returns only the changes). A root drill keeps its snapshot
 id and refs outside that subtree, including the root, but replaces descendant refs.
 Refs re-identify live elements; they are not coordinates or a promise that a widget
 instance survives. Without a native element token, identity must be unique in the

@@ -246,9 +246,9 @@ scan "Control resized with a className" \
   'pick the step on the ladder (node .agents/skills/kortix-design-system/scripts/controls.mjs), never h-*, py-*, px-* or size-* (kortix-design-system references/controls.md)' \
   app
 
-scan "Deprecated or legacy Button size or variant" \
-  '<Button[[:space:]][^>]*(size="(icon|base|magic-sm|toolbar)"|variant="(brand|blue|blue-ghost|blue-secondary|danger|secondary-outline|sidebar|background|input|accent|muted|foreground|outline-foreground|inverse|invert-outline-foreground|transparent|text|ghost-input|ghost-sidebar|outline-sidebar|success|error|info|warning)")' \
-  'sizes: icon-sm for icon, xs for base. Variants: default, outline, secondary, ghost, destructive, link; outline-ghost for Cancel (kortix-design-system references/controls.md, Button variants)' \
+scan "Legacy Button variant" \
+  '<Button[[:space:]][^>]*variant="(brand|blue|blue-ghost|blue-secondary|danger|secondary-outline|sidebar|background|input|accent|muted|foreground|outline-foreground|inverse|invert-outline-foreground|transparent|text|ghost-input|ghost-sidebar|outline-sidebar|success|error|info|warning)"' \
+  'variants: default, outline, secondary, ghost, destructive, link; outline-ghost for Cancel. Sizes: sm, lg, icon, icon-sm, or no prop (kortix-design-system references/controls.md, Button variants)' \
   app
 
 # The floating primitives draw their own surface, border, radius and shadow

@@ -25,7 +25,7 @@ Canonical pattern for a settings section (from `section-wrapper.tsx`):
             <p className="text-muted-foreground text-sm text-balance">
               {description}
             </p>
-            {/* optional docs link: Button asChild variant="ghost" size="sm" */}
+            {/* optional docs link: Button asChild variant="ghost" */}
           </span>
         </div>
         {action ? <div className="mt-2 shrink-0 sm:mt-0">{action}</div> : null}
@@ -61,12 +61,14 @@ artifact, Files, Calendar, Inbox, Memory) opens with `ProjectPageHeader`
    page: a page with a filter row under the header (Goals' All / Assigned to
    me, Artifacts' scope tabs) puts a plain `InputGroupSearch` (`sm:w-64`) at
    the end of that row, never in the header. A page with no filter row
-   (Spaces) puts `ExpandableSearch` (`size="sm"`,
+   (Spaces) puts `ExpandableSearch` (`size="md"`,
    `buttonVariant="outline"`) in the header, before sort
    ([`tabs-and-search.md`](tabs-and-search.md), Search).
-4. **Sizes.** A labelled button is `size="sm"` (29px). An icon button is
-   `size="icon-sm"` (26px), as everywhere: the 29px `icon-base` was removed. An icon inside a button takes no size class: the Button sets
-   `size-4`.
+4. **Sizes.** Every control in the header row is 29px. A labelled button,
+   a select and a `Button` that opens a menu take no size prop. An icon
+   button is `size="icon"`: the row rule grows it to 29px. An icon inside a button takes no size class: the
+   Button sets `size-4`. `SortMenu` is fixed at 29px: report it, do not
+   resize it.
 5. **Variants.** The page's primary action ("New space", "New goal",
    "New doc") is the default variant, last, with `PlusIcon`. Item actions on
    a child page ("Pause goal", "Share", ⋯) are `secondary`. Search, sort and
@@ -74,7 +76,7 @@ artifact, Files, Calendar, Inbox, Memory) opens with `ProjectPageHeader`
 6. **Spacing between actions.** The header's actions are separate buttons
    8px apart, not one `ButtonGroup`. The only group in a header is a
    segmented choice of one value (Apps' grid density): `ButtonGroup` of
-   `outline` `icon-sm` buttons with `aria-pressed`; the chosen one adds
+   `outline` `icon` buttons with `aria-pressed`; the chosen one adds
    `bg-secondary text-foreground`, the others are `text-muted-foreground`.
 7. **Sort.** `SortMenu` offers the page's orders as radio rows (Last
    activity, Name, Date created). `useStoredSort(key, orders, fallback)`
@@ -107,10 +109,10 @@ on one line.
    (`SessionParticipantStack`, the session header's avatar stack, never
    hand-drawn faces), access (`w-24`, a `size-3.5` icon and a word), time
    (`w-28`, `text-right`, `tabular-nums`, `whitespace-nowrap`), then the ⋯
-   slot (`w-7`). A column that runs out of room truncates; it never pushes
+   slot (`w-8`). A column that runs out of room truncates; it never pushes
    into the next one.
 4. **Row menu.** The ⋯ button is a sibling of the link, never inside it.
-   `ghost`, `icon-xs`, hidden until the row is hovered or focused
+   `ghost`, `icon`, hidden until the row is hovered or focused
    (`opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100`),
    always shown on touch (`pointer-coarse:opacity-100`) and while its menu is
    open (`data-[state=open]:opacity-100`). Only a viewer who may manage the
@@ -133,4 +135,4 @@ on one line.
 | No-match empty search      | `px-3 py-6 text-center text-xs`                                           |
 | `Card` slot rhythm         | `px-4` all slots; `pt-5` header / `pb-5` last slot; `gap-5` between slots |
 
-**Padding never sits on a bordered element that hosts flush children** (tables, lists, seams) — put it on the slots/inner sections. A single padded block may use the one-div shorthand `bg-popover rounded-md border px-4 py-5`.
+**Padding never sits on a bordered element that hosts flush children** (tables, lists, seams) — put it on the slots/inner sections. A single padded block may use the one-div shorthand `bg-popover rounded-lg border px-4 py-5`.

@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -21,7 +21,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **api-integration** | 45 skills | `./vas install --category api-integration --target codex` |
 | **app-builder** | 5 skills | `./vas install --category app-builder --target codex` |
 | **architecture** | 41 skills | `./vas install --category architecture --target codex` |
-| **automation** | 65 skills | `./vas install --category automation --target codex` |
+| **automation** | 67 skills | `./vas install --category automation --target codex` |
 | **backend** | 46 skills | `./vas install --category backend --target codex` |
 | **blender** | 94 skills | `./vas install --category blender --target codex` |
 | **blockchain** | 13 skills | `./vas install --category blockchain --target codex` |
@@ -45,14 +45,14 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **data-ai** | 14 skills | `./vas install --category data-ai --target codex` |
 | **data-engineering** | 15 skills | `./vas install --category data-engineering --target codex` |
 | **data-science** | 7 skills | `./vas install --category data-science --target codex` |
-| **database** | 25 skills | `./vas install --category database --target codex` |
+| **database** | 26 skills | `./vas install --category database --target codex` |
 | **database-processing** | 6 skills | `./vas install --category database-processing --target codex` |
 | **databases** | 3 skills | `./vas install --category databases --target codex` |
 | **debugging** | 4 skills | `./vas install --category debugging --target codex` |
-| **design** | 266 skills | `./vas install --category design --target codex` |
+| **design** | 276 skills | `./vas install --category design --target codex` |
 | **design-it** | 48 skills | `./vas install --category design-it --target codex` |
 | **developer-tools** | 15 skills | `./vas install --category developer-tools --target codex` |
-| **development** | 325 skills | `./vas install --category development --target codex` |
+| **development** | 326 skills | `./vas install --category development --target codex` |
 | **development-and-testing** | 6 skills | `./vas install --category development-and-testing --target codex` |
 | **devops** | 216 skills | `./vas install --category devops --target codex` |
 | **devtools** | 6 skills | `./vas install --category devtools --target codex` |
@@ -64,7 +64,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **finance** | 38 skills | `./vas install --category finance --target codex` |
 | **framework** | 13 skills | `./vas install --category framework --target codex` |
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
-| **frontend** | 48 skills | `./vas install --category frontend --target codex` |
+| **frontend** | 51 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
 | **general** | 110 skills | `./vas install --category general --target codex` |
@@ -76,7 +76,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **legal** | 9 skills | `./vas install --category legal --target codex` |
 | **leiloeiro** | 6 skills | `./vas install --category leiloeiro --target codex` |
 | **lifestyle** | 1 skills | `./vas install --category lifestyle --target codex` |
-| **marketing** | 428 skills | `./vas install --category marketing --target codex` |
+| **marketing** | 429 skills | `./vas install --category marketing --target codex` |
 | **mcp** | 8 skills | `./vas install --category mcp --target codex` |
 | **media** | 155 skills | `./vas install --category media --target codex` |
 | **media-processing** | 2 skills | `./vas install --category media-processing --target codex` |
@@ -92,7 +92,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **personal-development** | 2 skills | `./vas install --category personal-development --target codex` |
 | **planning** | 12 skills | `./vas install --category planning --target codex` |
 | **presentation-processing** | 4 skills | `./vas install --category presentation-processing --target codex` |
-| **product** | 11 skills | `./vas install --category product --target codex` |
+| **product** | 12 skills | `./vas install --category product --target codex` |
 | **product-management** | 1 skills | `./vas install --category product-management --target codex` |
 | **productivity** | 81 skills | `./vas install --category productivity --target codex` |
 | **project-management** | 42 skills | `./vas install --category project-management --target codex` |
@@ -110,12 +110,12 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **spreadsheet-processing** | 3 skills | `./vas install --category spreadsheet-processing --target codex` |
 | **super-code** | 17 skills | `./vas install --category super-code --target codex` |
 | **test-automation** | 9 skills | `./vas install --category test-automation --target codex` |
-| **testing** | 60 skills | `./vas install --category testing --target codex` |
+| **testing** | 61 skills | `./vas install --category testing --target codex` |
 | **tool-quality** | 1 skills | `./vas install --category tool-quality --target codex` |
 | **tools** | 1 skills | `./vas install --category tools --target codex` |
 | **travel** | 1 skills | `./vas install --category travel --target codex` |
 | **uncategorized** | 9 skills | `./vas install --category uncategorized --target codex` |
-| **video** | 2 skills | `./vas install --category video --target codex` |
+| **video** | 4 skills | `./vas install --category video --target codex` |
 | **voice-agents** | 7 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
@@ -833,10 +833,11 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `software-architecture` | `critical` | Guide for quality focused software architecture. This skill should be used wh... |
 | `stack-diagram` | `safe` | Create cloud-architecture-style diagrams of tech stacks, system architectures... |
 
-### AUTOMATION (65 skills)
+### AUTOMATION (67 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `agent-browser` | `safe` | Browser automation CLI for AI agents. Use when the user needs to interact wit... |
 | `airtable-automation` | `critical` | Automate Airtable tasks via Rube MCP (Composio): records, bases, tables, fiel... |
 | `apify-actor-development` | `critical` | Create, modify and validate Apify Actors with scoped inputs, storage schemas,... |
 | `apify-actorization` | `critical` | Actorization converts existing software into reusable serverless applications... |
@@ -868,6 +869,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `google-drive-automation` | `critical` | Lightweight Google Drive integration with standalone OAuth authentication. No... |
 | `google-no-code` | `critical` | Design Google Forms and wire Apps Script triggers (onFormSubmit) for email al... |
 | `helpdesk-automation` | `critical` | Automate HelpDesk tasks via Rube MCP (Composio): list tickets, manage views, ... |
+| `hermes-wag-summarizer` | `safe` | Plug & play skill untuk membuat cronjob summary grup WhatsApp secara otomatis... |
 | `hubspot-automation` | `critical` | Automate HubSpot CRM operations (contacts, companies, deals, tickets, propert... |
 | `intercom-automation` | `critical` | Automate Intercom tasks via Rube MCP (Composio): conversations, contacts, com... |
 | `make-automation` | `critical` | Automate Make (Integromat) tasks via Rube MCP (Composio): operations, enums, ... |
@@ -1871,7 +1873,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `data-structure-protocol` | `safe` | Give agents persistent structural memory of a codebase — navigate dependencie... |
 | `plotly` | `critical` | Interactive visualization library. Use when you need hover info, zoom, pan, o... |
 
-### DATABASE (25 skills)
+### DATABASE (26 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1880,6 +1882,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `claimable-postgres` | `critical` | Provision instant temporary Postgres databases via Claimable Postgres by Neon... |
 | `cloud-databases-onboarding` | `safe` | Guides users through discovering their database requirements, recommends a Go... |
 | `cloud-sql-basics` | `safe` | This file generates or explains Cloud SQL resources. Use this file when the u... |
+| `convex-best-practices` | `safe` | Guidelines for building production-ready Convex apps covering function organi... |
 | `database-cloud-optimization-cost-optimize` | `critical` | You are a cloud cost optimization expert specializing in reducing infrastruct... |
 | `database-migration` | `critical` | Master database schema and data migrations across ORMs (Sequelize, TypeORM, P... |
 | `database-migrations-migration-observability` | `critical` | Migration monitoring, CDC, and observability infrastructure |
@@ -1929,7 +1932,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `logic-locate` | `safe` | Locate the root cause of a CONFIRMED failure via backward-then-forward semi-f... |
 | `phase-gated-debugging` | `safe` | Use when debugging any bug. Enforces a 5-phase protocol where code edits are ... |
 
-### DESIGN (266 skills)
+### DESIGN (276 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -1974,13 +1977,17 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `break-ui` | `safe` | Try to break a piece of UI by feeding it worst-case data — long names, unbrea... |
 | `canva-automation` | `critical` | Automate Canva tasks via Rube MCP (Composio): designs, exports, folders, bran... |
 | `choreograph` | `safe` | Coordinate several elements that animate together — decide what moves, in wha... |
+| `collapsible-sidebar` | `safe` | Use this when building a sidebar that collapses to an icon rail, or any eleme... |
 | `color-system` | `safe` | Builds and audits a product's color system: notation and OKLCH, converting co... |
 | `design-artifact` | `safe` | Design principles and creative direction for building HTML artifacts — pages,... |
+| `design-engineer-router` | `safe` | Use at the start of EVERY design, UI/UX, frontend, motion, copy-on-screen, co... |
 | `design-md` | `safe` | Analyze Stitch projects and synthesize a semantic design system into DESIGN.m... |
 | `design-orchestration` | `none` | Orchestrates design workflows by routing work through brainstorming, multi-ag... |
 | `design-philosophy` | `none` | Visual philosophy and art-direction for frontend. Use when creating high-conc... |
+| `design-process` | `safe` | Run a 5-step first-principles design process before jumping into UI or code: ... |
 | `design-spatial` | `critical` | Design — spatial composition |
 | `design-spells` | `safe` | Curated micro-interactions and design details that add "magic" and personalit... |
+| `design-system-from-codebase` | `safe` | Use when the user wants a public design system site built from an existing ap... |
 | `design-taste` | `safe` | Choose and apply distinct visual directions for websites, business interfaces... |
 | `design-thinking` | `critical` | Direction and intent for frontend design. Use with design when defining purpo... |
 | `design-to-motion` | `safe` | Turns a static design (a Figma frame, dashboard, card set, app screen, or a U... |
@@ -1994,6 +2001,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `find-animation-opportunities` | `safe` | Search a codebase or UI for places that don't animate but should, and reject ... |
 | `finesse-ui` | `safe` | Build and refine high-craft web interfaces: brand sites, product dashboards a... |
 | `fix-layout-shift` | `safe` | Find and fix every layout shift in an app — content that jumps when fonts, im... |
+| `flat-isometric-motion` | `safe` | Draw playful looping flat-isometric SVG illustrations (hopping blocks, wallet... |
 | `free-design-resources` | `safe` | Design resource register: resource and provider, licence type, commercial-use... |
 | `frontend-accessibility-standard` | `safe` | Use this skill to verify semantic markup, keyboard behavior, focus states, la... |
 | `frontend-atlas` | `safe` | Verified 2026 implementation cookbook for Awwwards-grade front ends (474 reci... |
@@ -2145,6 +2153,8 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gas-design-type-scale` | `safe` | Use for /gas-design-type-scale. Use when defining a typographic scale (sizes,... |
 | `gas-design-visual-hierarchy` | `safe` | Use for /gas-design-visual-hierarchy. Use when a screen feels flat or busy an... |
 | `gestures` | `safe` | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay ... |
+| `gpt-tasteskill` | `safe` | Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true rand... |
+| `grainy-gradient` | `safe` | Use this when making soft, premium gradient backgrounds or covers (ElevenLabs... |
 | `html` | `safe` | Create or redesign self-contained single-file HTML artifacts with a visual di... |
 | `html-diagram` | `safe` | Direct-invocation specialist for self-contained HTML diagrams whose layout, n... |
 | `html-plan` | `safe` | Direct-invocation specialist for clear, self-contained HTML plans that preser... |
@@ -2160,6 +2170,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `loss-aversion-designer` | `safe` | Compare gain and loss framing and describe credible costs of inaction when an... |
 | `make-interfaces-feel-better` | `safe` | No description available |
 | `modern-css` | `safe` | Writes and reviews modern CSS and HTML with sourced guidance and browser supp... |
+| `morphing-avatar-menu` | `safe` | Build a morphing avatar-to-menu component in React + Motion where a circular ... |
 | `motion-prompt` | `safe` | Vocabulary of 192 named visual effects (#001-#192) across motion graphics, ca... |
 | `narrative-pitch` | `safe` | Apply the Narrative Pitch design system. A bold narrative deck with poster-sc... |
 | `one-pager` | `safe` | Make a one-pager: one HTML page that shares an idea with teammates early, or ... |
@@ -2171,6 +2182,8 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `rayden-use` | `safe` | Build and maintain Rayden UI components and screens in Figma via Figma MCP wi... |
 | `react-view-transitions` | `safe` | Guide for implementing smooth, native-feeling animations using React's View T... |
 | `remove-animations` | `safe` | Find the animations an interface doesn't need and remove them — motion on key... |
+| `sidebar-polish` | `safe` | Polish and align app sidebars using a parametric token system (5 base knobs, ... |
+| `skeleton-dither` | `safe` | Use when building a loading skeleton or a content/image reveal that should fe... |
 | `social-canvas` | `safe` | Apply the Social Canvas design system. An immersive, image-led mobile journal... |
 | `stitch-ui-design` | `safe` | Expert guidance for crafting effective prompts in Google Stitch, the AI-power... |
 | `store-screenshots` | `low` | Plans, writes and designs App Store and Google Play screenshots that explain ... |
@@ -2273,7 +2286,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `skill-porter` | `critical` | Preview conservative tool-name translations and copy complete local skill bun... |
 | `tokenwise` | `critical` | Measurement-driven model router for Claude Code. Routes Haiku/Sonnet/Opus per... |
 
-### DEVELOPMENT (325 skills)
+### DEVELOPMENT (326 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -2557,6 +2570,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `python-testing-patterns` | `safe` | Implement comprehensive testing strategies with pytest, fixtures, mocking, an... |
 | `rayden-code` | `safe` | Generate React code with Rayden UI components using correct props, tokens, an... |
 | `re-create` | `critical` | Completely delete and rewrite a file or module from scratch when structural r... |
+| `refactor-clean` | `safe` | Safely identify and remove dead code with test verification at every step. Us... |
 | `repo-foundation` | `critical` | Implement features, fixes, modules, contract migrations, and resumed work whi... |
 | `repo-native-refactor` | `critical` | Review diffs without editing, or perform evidence-based cleanup while preserv... |
 | `resolving-merge-conflicts` | `critical` | Use when you need to resolve an in-progress git merge/rebase conflict. |
@@ -3088,7 +3102,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ui-ux-pro-max` | `critical` | UI/UX design intelligence for web, mobile, and desktop. This skill should be ... |
 | `web-performance-optimization` | `critical` | Optimize website and web application performance including loading speed, Cor... |
 
-### FRONTEND (48 skills)
+### FRONTEND (51 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3097,6 +3111,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `astro` | `safe` | Build content-focused websites with Astro — zero JS by default, islands archi... |
 | `build-ui` | `safe` | Step-by-step workflow for UI work: read the project, follow the plan for the ... |
 | `chrome-extensions` | `safe` | Build and publish Chrome Extensions using Manifest V3 best practices. Use thi... |
+| `clone-website` | `safe` | Reverse-engineer and clone one or more websites in one shot — extracts assets... |
 | `design-it` | `safe` | Routes frontend design tasks to 48 specific UI styles. Triggers for websites,... |
 | `design-taste-frontend` | `safe` | Use when building high-agency frontend interfaces with strict design taste, c... |
 | `design-token-contrast` | `safe` | Checks WCAG 2.2 contrast between the color tokens of a project (light and dar... |
@@ -3105,6 +3120,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `frontend-data-contracts` | `critical` | A portable, framework-agnostic discipline for type safety at the network edge... |
 | `frontend-lighthouse` | `safe` | Add a portable Lighthouse CI gate for production frontend builds with Core We... |
 | `frontend-optimistic-mutations` | `critical` | A portable, framework-agnostic discipline for the write path of any React or ... |
+| `frontend-skill` | `safe` | Use when the task asks for a visually strong landing page, website, app, prot... |
 | `full-output-enforcement` | `safe` | Use when a task requires exhaustive unabridged output, complete files, or str... |
 | `gpt-taste` | `safe` | Use when generating elite GSAP-heavy frontend pages with strict AIDA structur... |
 | `high-end-visual-design` | `safe` | Use when designing expensive agency-grade interfaces with premium fonts, spat... |
@@ -3129,6 +3145,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `react-spring` | `safe` | Master physics-based spring animations in React, Three.js (@react-spring/thre... |
 | `redesign-existing-projects` | `safe` | Use when upgrading existing websites or apps by auditing generic UI patterns ... |
 | `review-animations` | `safe` | Use when reviewing animation and motion code against a strict craft, performa... |
+| `scrollbar-gutter` | `safe` | Prevent 12-15px horizontal layout shift when classic scrollbars appear or dis... |
 | `stageshow` | `safe` | Build faux product UI that looks like a real product, as a still illustration... |
 | `stitch-design-taste` | `safe` | Use when generating Google Stitch DESIGN.md systems for premium typography, c... |
 | `sveltekit` | `safe` | Build full-stack web applications with SvelteKit — file-based routing, SSR, S... |
@@ -4151,7 +4168,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `party-planning` | `safe` | Estimate party food and drink quantities, select games, and draft hosting tim... |
 
-### MARKETING (428 skills)
+### MARKETING (429 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -4404,6 +4421,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `klaviyo-automation` | `safe` | Automate Klaviyo tasks via Rube MCP (Composio): manage email/SMS campaigns, i... |
 | `kling` | `safe` | The generative-video producer for native 4K, multi-shot storyboarding, and mo... |
 | `landing-page-brief-global` | `safe` | Use when a NEW landing page, sales page, or single-product page has to be bui... |
+| `landing-page-copywriter` | `safe` | Write high-converting landing page copy using proven frameworks like PAS (Pro... |
 | `launch-playbook` | `safe` | Dùng khi da co huong launch va can QUY TRINH chay cho khong vo tran — timelin... |
 | `launch-playbook-global` | `safe` | Use when a launch needs a repeatable EXECUTION playbook — a T-30 to D+7 timel... |
 | `launch-strategy` | `critical` | You are an expert in SaaS product launches and feature announcements. Your go... |
@@ -4993,7 +5011,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `libreoffice/impress` | `safe` | Presentation creation, format conversion (ODP/PPTX/PDF), slide automation wit... |
 | `nanobanana-ppt-skills` | `critical` | AI-powered PPT generation with document analysis and styled images |
 
-### PRODUCT (11 skills)
+### PRODUCT (12 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5005,6 +5023,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agency-trend-researcher` | `safe` | Expert market intelligence analyst specializing in identifying emerging trend... |
 | `before-you-build` | `safe` | Review product risk before coding by checking demand, alternatives, channels,... |
 | `idea-autopsy` | `critical` | Autopsy a business idea before you build it: kill-list check, five hard filte... |
+| `prd` | `safe` | Generate high-quality Product Requirements Documents (PRDs) for software syst... |
 | `product-decision-agent` | `safe` | 中文产品决策 Agent。用于需求优先级、Roadmap、增长、留存、运营、数据异常、A/B Test、项目延期和跨团队协作；先判断事实、阶段、核心阻塞与... |
 | `product-design-harness` | `safe` | Use when a product direction, feature, workflow, experiment, launch, feedback... |
 | `shopify-review-triage` | `none` | Turn public 1-3-star Shopify App Store review rows into a P0-P3 triage brief:... |
@@ -5704,7 +5723,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `test-automator` | `critical` | Master AI-powered test automation with modern frameworks, self-healing tests,... |
 | `webapp-testing` | `critical` | Toolkit for interacting with and testing local web applications using Playwri... |
 
-### TESTING (60 skills)
+### TESTING (61 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5721,6 +5740,7 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `agent-qa-authoring` | `critical` | Create, edit, validate, and run Agent QA tests, suites, and hooks through MCP... |
 | `agent-qa-debug-fix` | `critical` | Debug, patch, and verify failed Agent QA runs from MCP evidence, artifacts, l... |
 | `agent-qa-result-triage` | `safe` | Triage failed Agent QA runs with MCP evidence, artifacts, logs, fixed failure... |
+| `agent-qa-testing` | `safe` | Run selected agent-qa web tests and interpret their recorded results. Use whe... |
 | `agentic-test-audit` | `safe` | Audit a pytest suite: surviving mutants and untested code, flaky, order-depen... |
 | `agentic-verify` | `safe` | Check that a Python change is caught by tests: run every mutant of the change... |
 | `android-ui-journey-testing` | `critical` | XML-specified Android UI journey testing, interactive step execution, asserti... |
@@ -5801,12 +5821,14 @@ Tổng hợp **5,741** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `sam-altman` | `safe` | Persona fictícia inspirada em temas públicos associados a Sam Altman; sem rep... |
 | `user-thoughts` | `critical` | Persist user decisions and project constraints to mdbase across sessions. Use... |
 
-### VIDEO (2 skills)
+### VIDEO (4 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
+| `faiz-editorial-film-edit` | `safe` | Edit a talking-head or presenter video into a soft archival editorial film (b... |
 | `opencut` | `safe` | Open-source programmatic video editing and timeline composition with OpenCut.... |
 | `youtube-notetaker` | `critical` | Turn YouTube talks into local study notes with slides, transcripts, editable ... |
+| `yt-tutor-video-edit` | `safe` | Faiz's YouTube tutorial workflow, from a raw screen recording to an upload-re... |
 
 ### VOICE-AGENTS (7 skills)
 

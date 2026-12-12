@@ -153,8 +153,8 @@ in `references/api-latency-baseline.md`.
 ## Where tests run: one tree, one run
 
 The philosophy is in `AGENTS.md` ("Testing philosophy"). A pull request into
-`dev` runs **no** GitHub Actions job by itself, and a push to `dev` runs no
-`Tests` lane. Before the merge you run T0 and the tests that cover your change,
+`dev` automatically runs only the isolated authorization HTTP fixture; a push
+to `dev` runs no `Tests` lane. Before the merge run T0 and the tests that cover your change,
 and you use the change for real. The contract lanes run nightly on `dev` (no
 browser); a red night comments the failing lanes and suspect commits once per
 new set of failing lanes. `CI` and `CodeQL` run weekly on `dev`. The pull
@@ -164,9 +164,9 @@ staging, CI, CodeQL, scanners — and it is the only gate. In the rare case
 you want CI before a `dev` merge, add a label: `test` runs the lanes once
 (~20 min), `preview` deploys once (~7 min) with no tests. A push re-runs
 neither. Never add them by default. `tests/unit/sandbox-workflow.test.ts` fails
-when a workflow other than the label-gated `tests.yml` and `deploy-preview.yml`
-triggers on a pull request into `dev`: put a new check on `push: dev` or on the
-release pull requests.
+when a workflow other than `tests.yml` and `deploy-preview.yml` triggers on a
+pull request into `dev`. The full suite and preview remain label-gated: put
+additional checks on `push: dev` or on the release pull requests.
 
 Before a `dev` merge, run the narrowest relevant command first. Add the local
 equivalent of every CI job your change touches:

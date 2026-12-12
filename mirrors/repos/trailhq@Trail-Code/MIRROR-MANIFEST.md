@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `trailhq/Trail-Code` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
+Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `trailhq/Trail-Code` — 26 default patterns, 0 followed patterns, 4 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 4 |
+| Followed pats | 3 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,9 @@ Mirror of `trailhq/Trail-Code` — 26 default patterns, 0 followed patterns, 4 f
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
+- `CREDITS.md`
+- `SECURITY.md`
 
 ## File Index
 
@@ -59,10 +61,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`test/fixtures/skills/graft/SKILL.md`](test/fixtures/skills/graft/SKILL.md) |
-| 2 | ✓ | [`test/fixtures/skills/rotate-pages/SKILL.md`](test/fixtures/skills/rotate-pages/SKILL.md) |
-| 3 | ✓ | [`test/fixtures/skills/ship-docs/SKILL.md`](test/fixtures/skills/ship-docs/SKILL.md) |
-| 4 | ✓ | [`test/fixtures/skills/trail/SKILL.md`](test/fixtures/skills/trail/SKILL.md) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 3 | ✓ | [`test/fixtures/skills/graft/SKILL.md`](test/fixtures/skills/graft/SKILL.md) |
+| 4 | ✓ | [`test/fixtures/skills/rotate-pages/SKILL.md`](test/fixtures/skills/rotate-pages/SKILL.md) |
+| 5 | ✓ | [`test/fixtures/skills/ship-docs/SKILL.md`](test/fixtures/skills/ship-docs/SKILL.md) |
+| 6 | ✓ | [`test/fixtures/skills/trail/SKILL.md`](test/fixtures/skills/trail/SKILL.md) |
+| 7 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 8 | → | [`CREDITS.md`](CREDITS.md) |
+| 9 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

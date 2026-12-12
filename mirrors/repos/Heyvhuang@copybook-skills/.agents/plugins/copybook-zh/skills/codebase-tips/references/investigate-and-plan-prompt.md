@@ -1,6 +1,6 @@
-# Investigate-and-plan prompt for Codex
+# Codex plan prompt: stop before implementing
 
-Before it implements on a guess: repo read, goal restated, assumptions and plan listed, then a stop for your approval.
+Codex implements on a guess: repo read, goal restated, assumptions and plan listed, stop for approval; 3 of 3 runs vs 0.
 
 ## Steps
 

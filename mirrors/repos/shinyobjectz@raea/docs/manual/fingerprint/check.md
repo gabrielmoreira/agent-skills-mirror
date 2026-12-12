@@ -2,7 +2,7 @@
 title: "Check a cut with it"
 summary: "Score a cut with your fingerprint before it's posted, check that a fix removed a flag instead of hiding it, judge scripts and stills, find things floating in a 3D shot, and compare a cut with work you admire."
 order: 2
-sources: ["docs/fingerprint.feature", "apps/fingerprint/src", "engine/systems/fingerprint-use/src", "engine/systems/fingerprint-things/src"]
+sources: ["docs/fingerprint.feature", "apps/fingerprint/src", "engine/systems/fingerprint/src"]
 ---
 
 ## Score a cut

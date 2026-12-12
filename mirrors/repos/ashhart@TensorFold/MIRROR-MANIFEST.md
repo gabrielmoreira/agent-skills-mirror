@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ashhart/TensorFold` — 26 default patterns, 45 followed patterns, 193 file(s) materialized.
+Mirror of `ashhart/TensorFold` — 26 default patterns, 47 followed patterns, 195 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 45 followed patterns, 19
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 45 |
-| Files         | 193 |
+| Followed pats | 47 |
+| Files         | 195 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -56,6 +56,7 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 45 followed patterns, 19
 - `packaging/README.md`
 - `docs/kernel-contract.md`
 - `docs/optimizing.md`
+- `docs/quality-receipts.md`
 - `docs/cache-benchmarks.md`
 - `docs/ci.md`
 - `THIRD_PARTY_NOTICES.md`
@@ -84,6 +85,7 @@ Mirror of `ashhart/TensorFold` — 26 default patterns, 45 followed patterns, 19
 - `docs/router.md`
 - `docs/recipes/flash-next-cuda.md`
 - `docs/recipes/glm-5.3-flash-cuda.md`
+- `docs/recipes/qwen3.8-27b-pair.md`
 - `app/CHANGELOG.md`
 - `docs/receipts/vulkan-submit-batch-m1/README.md`
 - `docs/recipes/moss-image-cuda.md`
@@ -272,30 +274,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 167 | → | [`docs/mcp.md`](docs/mcp.md) |
 | 168 | → | [`docs/memory-profiling.md`](docs/memory-profiling.md) |
 | 169 | → | [`docs/optimizing.md`](docs/optimizing.md) |
-| 170 | → | [`docs/recall.md`](docs/recall.md) |
-| 171 | → | [`docs/receipts/vulkan-submit-batch-m1/README.md`](docs/receipts/vulkan-submit-batch-m1/README.md) |
-| 172 | → | [`docs/recipes/cuda.md`](docs/recipes/cuda.md) |
-| 173 | → | [`docs/recipes/flash-next-cuda.md`](docs/recipes/flash-next-cuda.md) |
-| 174 | → | [`docs/recipes/fluid-subgraph-residency.md`](docs/recipes/fluid-subgraph-residency.md) |
-| 175 | → | [`docs/recipes/glm-5.3-flash-cuda.md`](docs/recipes/glm-5.3-flash-cuda.md) |
-| 176 | → | [`docs/recipes/lfm2.5-24b-a2b.md`](docs/recipes/lfm2.5-24b-a2b.md) |
-| 177 | → | [`docs/recipes/moss-image-cuda.md`](docs/recipes/moss-image-cuda.md) |
-| 178 | → | [`docs/recipes/moss-image.md`](docs/recipes/moss-image.md) |
-| 179 | → | [`docs/recipes/nemotron-3.5-super-vl.md`](docs/recipes/nemotron-3.5-super-vl.md) |
-| 180 | → | [`docs/release-notes-1.0.0.md`](docs/release-notes-1.0.0.md) |
-| 181 | → | [`docs/router.md`](docs/router.md) |
-| 182 | → | [`docs/run-guide.md`](docs/run-guide.md) |
-| 183 | → | [`docs/speech-controls.md`](docs/speech-controls.md) |
-| 184 | → | [`docs/speech-redraws.md`](docs/speech-redraws.md) |
-| 185 | → | [`docs/supported-models.md`](docs/supported-models.md) |
-| 186 | → | [`docs/web.md`](docs/web.md) |
-| 187 | → | [`docs/WINDOWS.md`](docs/WINDOWS.md) |
-| 188 | → | [`docs/zig-preview.md`](docs/zig-preview.md) |
-| 189 | → | [`packaging/README.md`](packaging/README.md) |
-| 190 | → | [`README.md`](README.md) |
-| 191 | → | [`RUNBOOK.md`](RUNBOOK.md) |
-| 192 | → | [`SECURITY.md`](SECURITY.md) |
-| 193 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 170 | → | [`docs/quality-receipts.md`](docs/quality-receipts.md) |
+| 171 | → | [`docs/recall.md`](docs/recall.md) |
+| 172 | → | [`docs/receipts/vulkan-submit-batch-m1/README.md`](docs/receipts/vulkan-submit-batch-m1/README.md) |
+| 173 | → | [`docs/recipes/cuda.md`](docs/recipes/cuda.md) |
+| 174 | → | [`docs/recipes/flash-next-cuda.md`](docs/recipes/flash-next-cuda.md) |
+| 175 | → | [`docs/recipes/fluid-subgraph-residency.md`](docs/recipes/fluid-subgraph-residency.md) |
+| 176 | → | [`docs/recipes/glm-5.3-flash-cuda.md`](docs/recipes/glm-5.3-flash-cuda.md) |
+| 177 | → | [`docs/recipes/lfm2.5-24b-a2b.md`](docs/recipes/lfm2.5-24b-a2b.md) |
+| 178 | → | [`docs/recipes/moss-image-cuda.md`](docs/recipes/moss-image-cuda.md) |
+| 179 | → | [`docs/recipes/moss-image.md`](docs/recipes/moss-image.md) |
+| 180 | → | [`docs/recipes/nemotron-3.5-super-vl.md`](docs/recipes/nemotron-3.5-super-vl.md) |
+| 181 | → | [`docs/recipes/qwen3.8-27b-pair.md`](docs/recipes/qwen3.8-27b-pair.md) |
+| 182 | → | [`docs/release-notes-1.0.0.md`](docs/release-notes-1.0.0.md) |
+| 183 | → | [`docs/router.md`](docs/router.md) |
+| 184 | → | [`docs/run-guide.md`](docs/run-guide.md) |
+| 185 | → | [`docs/speech-controls.md`](docs/speech-controls.md) |
+| 186 | → | [`docs/speech-redraws.md`](docs/speech-redraws.md) |
+| 187 | → | [`docs/supported-models.md`](docs/supported-models.md) |
+| 188 | → | [`docs/web.md`](docs/web.md) |
+| 189 | → | [`docs/WINDOWS.md`](docs/WINDOWS.md) |
+| 190 | → | [`docs/zig-preview.md`](docs/zig-preview.md) |
+| 191 | → | [`packaging/README.md`](packaging/README.md) |
+| 192 | → | [`README.md`](README.md) |
+| 193 | → | [`RUNBOOK.md`](RUNBOOK.md) |
+| 194 | → | [`SECURITY.md`](SECURITY.md) |
+| 195 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
 
 ---
 

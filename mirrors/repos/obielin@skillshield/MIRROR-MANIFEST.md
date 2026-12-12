@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `obielin/skillshield` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `obielin/skillshield` — 26 default patterns, 8 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `obielin/skillshield` — 26 default patterns, 0 followed patterns, 3 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 3 |
+| Followed pats | 8 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,14 @@ Mirror of `obielin/skillshield` — 26 default patterns, 0 followed patterns, 3 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
+- `CHANGELOG.md`
+- `SECURITY.md`
+- `SUPPORT.md`
+- `CODE_OF_CONDUCT.md`
+- `docs/false-positives.md`
+- `ROADMAP.md`
+- `docs/threat-coverage.md`
 
 ## File Index
 
@@ -59,9 +66,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`tests/fixtures/action/clean/SKILL.md`](tests/fixtures/action/clean/SKILL.md) |
-| 2 | ✓ | [`tests/fixtures/action/risky/skills/notes/SKILL.md`](tests/fixtures/action/risky/skills/notes/SKILL.md) |
-| 3 | ✓ | [`tests/fixtures/redteam/skill-folder/SKILL.md`](tests/fixtures/redteam/skill-folder/SKILL.md) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`tests/fixtures/action/clean/SKILL.md`](tests/fixtures/action/clean/SKILL.md) |
+| 3 | ✓ | [`tests/fixtures/action/risky/skills/notes/SKILL.md`](tests/fixtures/action/risky/skills/notes/SKILL.md) |
+| 4 | ✓ | [`tests/fixtures/redteam/skill-folder/SKILL.md`](tests/fixtures/redteam/skill-folder/SKILL.md) |
+| 5 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 6 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 7 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 8 | → | [`docs/false-positives.md`](docs/false-positives.md) |
+| 9 | → | [`docs/threat-coverage.md`](docs/threat-coverage.md) |
+| 10 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 11 | → | [`SECURITY.md`](SECURITY.md) |
+| 12 | → | [`SUPPORT.md`](SUPPORT.md) |
 
 ---
 

@@ -38,7 +38,7 @@ widths, and a count bar in each group header.
     ))}
   </section>
 ) : state === 'error' ? (
-  <ErrorState size="sm" className="py-16" title="Could not load runs" description="Weekly churn report keeps firing on schedule." action={<Button variant="outline" size="sm" onClick={retry}>Try again</Button>} />
+  <ErrorState size="sm" className="py-16" title="Could not load runs" description="Weekly churn report keeps firing on schedule." action={<Button variant="outline" onClick={retry}>Try again</Button>} />
 ) : runs.length === 0 ? (
   <EmptyState size="sm" className="py-16" media={<EmptyArt icon={ClockIcon} />} title="No runs yet" description="Runs appear here after you press Run now." />
 ) : (
@@ -57,8 +57,8 @@ widths, and a count bar in each group header.
   says when objects appear ("Runs appear here after the schedule fires.").
   No noun appears twice in the sentence, counting the quoted button label:
   with a "New task" button, "Sessions appear here after you start a task."
-  is right; "Start the first task with New task." is a defect. It carries `Button variant="outline"
-  size="sm"` only when the header has no primary action. Two identical calls
+  is right; "Start the first task with New task." is a defect. It carries `Button variant="outline"`
+  only when the header has no primary action. Two identical calls
   to action on one screen are a defect. Every action that creates an object adds it to
   the list and updates the count, in every state.
 - Error copy: a title with no period and one meta sentence of at most 12
@@ -108,7 +108,7 @@ import Loading from '@kortix/ui/loading';
 </Button>
 
 // Section header action
-<Button size="sm" variant="secondary" disabled={pending}>
+<Button variant="secondary" disabled={pending}>
   {pending ? <Loading /> : <PlusIcon />}
   New
 </Button>
@@ -127,9 +127,9 @@ Standard content block (`agents-page.tsx` pattern):
 <div className="space-y-4">
   <InputGroupSearch>…<InputGroupSearchInput size="sm" />…</InputGroupSearch>
   {isLoading ? (
-    <div className="space-y-1">{/* Skeleton h-7 rounded-md × 5 */}</div>
+    <div className="space-y-1">{/* Skeleton h-7 rounded-lg × 5 */}</div>
   ) : isError ? (
-    <ErrorState size="sm" action={<Button variant="outline" size="sm">Retry</Button>} />
+    <ErrorState size="sm" action={<Button variant="outline">Retry</Button>} />
   ) : items.length === 0 ? (
     <EmptyState size="sm" action={…} />
   ) : (

@@ -61,7 +61,7 @@ Read the files a task needs with `raea guide motion/NAME`, one or two at a time,
 5. **Cue on words, not on guessed frames.** `word("phrase")` returns the frame where the phrase is said, and
    `useWords()` gives the words that captions are built from. `raea render` passes the cut's words.json for you.
 6. **Place from perception.** Put text over a person in a `<Region>`, which keeps clear of the face and inside the
-   platform's safe area. `raea check --perception perception.json` flags text over more than 8% of the face.
+   platform's safe area. The `place` pack of `raea check` flags text over a face.
 7. **Theme from the brand.** `<style>{css}</style>` (from `./styles.gen`, which `raea render` compiles from
    brand/brand.css) loads the brand's variables and the project's Tailwind. Style with the brand classes
    (`text-brand-accent`, `bg-brand-surface`, `font-brand`, `text-title`, `rounded-brand` and the rest in AGENTS.md),

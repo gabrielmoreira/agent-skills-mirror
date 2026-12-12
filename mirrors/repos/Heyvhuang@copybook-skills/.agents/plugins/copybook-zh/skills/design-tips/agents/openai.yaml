@@ -1,5 +1,5 @@
 interface:
   display_name: "Design tips"
-  short_description: "Design · 31 tips: image-first pages, motion libraries, reference sites, design skills."
+  short_description: "Design · 32 tips: image-first pages, motion libraries, reference sites, design skills."
 policy:
   allow_implicit_invocation: false

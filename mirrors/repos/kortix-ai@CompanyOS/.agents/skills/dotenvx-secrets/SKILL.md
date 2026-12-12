@@ -100,6 +100,10 @@ There are **four environments**, each a separate encrypted file with its **own k
   us-west-2 copies were retired on 2026-10-12 (replication stopped, copies
   scheduled for deletion on 2026-11-11). A blob without a `blob_region` row
   fails the `aws-env` read; add the row before the first workflow reads it.
+- **The Docker Hub pull-through cache keeps a copy of the CI Docker Hub login**
+  in `ecr-pullthroughcache/docker-hub` (eu-central-1), outside Terraform. When
+  `DOCKERHUB_TOKEN` in `kortix-ci-env` rotates, update that copy too:
+  `references/docker-hub-pull-cache.md` (create, check, rotate).
 - Each profile owns its internal secrets (`INTERNAL_SERVICE_KEY`,
   `API_KEY_SECRET`, `GATEWAY_INTERNAL_TOKEN`, `TUNNEL_SIGNING_SECRET`).
   `INTERNAL_SERVICE_KEY` authenticates internal service calls such as the

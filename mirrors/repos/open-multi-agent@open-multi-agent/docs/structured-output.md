@@ -18,13 +18,27 @@ Every agent with an `outputSchema` uses this path, in both modes:
 1. The schema is converted to JSON Schema and appended to the system prompt,
    with an instruction to reply with JSON only.
 2. The reply is parsed. A bare JSON value, a fenced code block, and a JSON
-   object or array embedded in prose are all accepted.
+   object or array embedded in prose are all accepted. When the reply is not
+   bare JSON, `<think>…</think>` blocks at its start, which some local
+   reasoning models leave in the message content, are skipped before the
+   search, so braces or a draft fenced block in the reasoning do not stand in
+   for the answer. A `<think>` block later in the reply is not skipped. When
+   prose around the JSON has braces of its own, such as a `{name}`
+   placeholder, the reply's one parseable object is used. Two separate
+   parseable objects fail the parse, and so does a JSON-shaped part that is
+   malformed or cut off, so a broken answer is never swapped for an example
+   object quoted in the prose.
 3. The parsed value is validated against `outputSchema`, including its
    refinements and transforms.
 4. When parsing or validation fails, the agent asks once more with the error
    message appended to the conversation. A second failure returns a failed
    result with `StructuredOutputValidationError`; see
    [errors](errors.md#structuredoutputvalidationerror).
+
+`stream()` checks the reply the same way once the first attempt ends, but the
+corrective call is not streamed, so the `text` events a caller has seen may be
+the reply that failed. Take the answer from `structured` and `output` on the
+`done` event's result; see [streaming](streaming.md#with-outputschema).
 
 ## Enforcement modes
 

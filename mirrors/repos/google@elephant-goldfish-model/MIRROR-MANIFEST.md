@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `google/elephant-goldfish-model` — 26 default patterns, 1 followed patterns, 59 file(s) materialized.
+Mirror of `google/elephant-goldfish-model` — 26 default patterns, 1 followed patterns, 64 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `google/elephant-goldfish-model` — 26 default patterns, 1 followed p
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 59 |
+| Files         | 64 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -117,7 +117,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 56 | ✓ | [`skills/egm-review/SKILL.md`](skills/egm-review/SKILL.md) |
 | 57 | ✓ | [`skills/egm-review/test_scenarios.yaml`](skills/egm-review/test_scenarios.yaml) |
 | 58 | ✓ | [`skills/egm-review/TEST.md`](skills/egm-review/TEST.md) |
-| 59 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 59 | ✓ | [`skills/egm/agents/openai.yaml`](skills/egm/agents/openai.yaml) |
+| 60 | ✓ | [`skills/egm/assets/icon.svg`](skills/egm/assets/icon.svg) |
+| 61 | ✓ | [`skills/egm/SKILL.md`](skills/egm/SKILL.md) |
+| 62 | ✓ | [`skills/egm/test_scenarios.yaml`](skills/egm/test_scenarios.yaml) |
+| 63 | ✓ | [`skills/egm/TEST.md`](skills/egm/TEST.md) |
+| 64 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
 
 ---
 

@@ -106,7 +106,7 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 117 followed patterns, 
 - `packages/loopx-core/README.md`
 - `docs/architecture.md`
 - `docs/quota-allocation.md`
-- `apps/presentation/dashboard/README.md`
+- `deprecated/dashboard/README.md`
 - `docs/product/surfaces/session-dash-panel-design.md`
 - `docs/integrations/lark-kanban-control-plane-adapter.md`
 - `docs/concepts/interaction-pattern-catalog.md`
@@ -177,35 +177,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.github/SECURITY.md`](.github/SECURITY.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`apps/presentation/dashboard/DEPRECATED.md`](apps/presentation/dashboard/DEPRECATED.md) |
-| 4 | ✓ | [`apps/presentation/dashboard/smoke/assets/workspace-navigation/README.md`](apps/presentation/dashboard/smoke/assets/workspace-navigation/README.md) |
-| 5 | ✓ | [`apps/presentation/README.md`](apps/presentation/README.md) |
-| 6 | ✓ | [`apps/presentation/site/README.md`](apps/presentation/site/README.md) |
-| 7 | ✓ | [`apps/usage-collector/README.md`](apps/usage-collector/README.md) |
-| 8 | ✓ | [`apps/workbench/AGENTS.md`](apps/workbench/AGENTS.md) |
-| 9 | ✓ | [`apps/workbench/packages/ext-loopx/README.md`](apps/workbench/packages/ext-loopx/README.md) |
-| 10 | ✓ | [`apps/workbench/README.md`](apps/workbench/README.md) |
-| 11 | ✓ | [`apps/workbench/skills/loopx-context-ask/SKILL.md`](apps/workbench/skills/loopx-context-ask/SKILL.md) |
-| 12 | ✓ | [`apps/workbench/skills/loopx-context-tools/SKILL.md`](apps/workbench/skills/loopx-context-tools/SKILL.md) |
-| 13 | ✓ | [`benchmark/deepswe-gptxhigh-v1/README.md`](benchmark/deepswe-gptxhigh-v1/README.md) |
-| 14 | ✓ | [`benchmark/deepswe/behavior-discovery/README.md`](benchmark/deepswe/behavior-discovery/README.md) |
-| 15 | ✓ | [`benchmark/deepswe/README.md`](benchmark/deepswe/README.md) |
-| 16 | ✓ | [`benchmark/edgebench/README.md`](benchmark/edgebench/README.md) |
-| 17 | ✓ | [`benchmark/edgebench/studies/cross-task-causal-attribution-20261103/README.md`](benchmark/edgebench/studies/cross-task-causal-attribution-20261103/README.md) |
-| 18 | ✓ | [`benchmark/edgebench/studies/five-arm-sol61-causal-attribution/README.md`](benchmark/edgebench/studies/five-arm-sol61-causal-attribution/README.md) |
-| 19 | ✓ | [`benchmark/edgebench/studies/portfolio-ten-arm-20261006/README.md`](benchmark/edgebench/studies/portfolio-ten-arm-20261006/README.md) |
-| 20 | ✓ | [`benchmark/frontiercs2/README.md`](benchmark/frontiercs2/README.md) |
-| 21 | ✓ | [`benchmark/golden-cases/README.md`](benchmark/golden-cases/README.md) |
-| 22 | ✓ | [`benchmark/LHTB/README.md`](benchmark/LHTB/README.md) |
-| 23 | ✓ | [`benchmark/microbench/README.md`](benchmark/microbench/README.md) |
-| 24 | ✓ | [`benchmark/README.md`](benchmark/README.md) |
-| 25 | ✓ | [`benchmark/swe-marathon/README.md`](benchmark/swe-marathon/README.md) |
-| 26 | ✓ | [`benchmark/swe-marathon/skills/swe-marathon-five-arm/SKILL.md`](benchmark/swe-marathon/skills/swe-marathon-five-arm/SKILL.md) |
-| 27 | ✓ | [`benchmark/swe-marathon/skills/tb4-five-arm/SKILL.md`](benchmark/swe-marathon/skills/tb4-five-arm/SKILL.md) |
-| 28 | ✓ | [`benchmark/widesearch/pier/README.md`](benchmark/widesearch/pier/README.md) |
-| 29 | ✓ | [`benchmark/widesearch/README.md`](benchmark/widesearch/README.md) |
-| 30 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 31 | ✓ | [`demo/README.md`](demo/README.md) |
+| 3 | ✓ | [`apps/presentation/README.md`](apps/presentation/README.md) |
+| 4 | ✓ | [`apps/presentation/site/README.md`](apps/presentation/site/README.md) |
+| 5 | ✓ | [`apps/usage-collector/README.md`](apps/usage-collector/README.md) |
+| 6 | ✓ | [`apps/workbench/AGENTS.md`](apps/workbench/AGENTS.md) |
+| 7 | ✓ | [`apps/workbench/packages/ext-loopx/README.md`](apps/workbench/packages/ext-loopx/README.md) |
+| 8 | ✓ | [`apps/workbench/README.md`](apps/workbench/README.md) |
+| 9 | ✓ | [`apps/workbench/skills/loopx-context-ask/SKILL.md`](apps/workbench/skills/loopx-context-ask/SKILL.md) |
+| 10 | ✓ | [`apps/workbench/skills/loopx-context-tools/SKILL.md`](apps/workbench/skills/loopx-context-tools/SKILL.md) |
+| 11 | ✓ | [`benchmark/deepswe-gptxhigh-v1/README.md`](benchmark/deepswe-gptxhigh-v1/README.md) |
+| 12 | ✓ | [`benchmark/deepswe/behavior-discovery/README.md`](benchmark/deepswe/behavior-discovery/README.md) |
+| 13 | ✓ | [`benchmark/deepswe/README.md`](benchmark/deepswe/README.md) |
+| 14 | ✓ | [`benchmark/edgebench/README.md`](benchmark/edgebench/README.md) |
+| 15 | ✓ | [`benchmark/edgebench/studies/cross-task-causal-attribution-20261103/README.md`](benchmark/edgebench/studies/cross-task-causal-attribution-20261103/README.md) |
+| 16 | ✓ | [`benchmark/edgebench/studies/five-arm-sol61-causal-attribution/README.md`](benchmark/edgebench/studies/five-arm-sol61-causal-attribution/README.md) |
+| 17 | ✓ | [`benchmark/edgebench/studies/portfolio-ten-arm-20261006/README.md`](benchmark/edgebench/studies/portfolio-ten-arm-20261006/README.md) |
+| 18 | ✓ | [`benchmark/frontiercs2/README.md`](benchmark/frontiercs2/README.md) |
+| 19 | ✓ | [`benchmark/golden-cases/README.md`](benchmark/golden-cases/README.md) |
+| 20 | ✓ | [`benchmark/LHTB/README.md`](benchmark/LHTB/README.md) |
+| 21 | ✓ | [`benchmark/microbench/README.md`](benchmark/microbench/README.md) |
+| 22 | ✓ | [`benchmark/README.md`](benchmark/README.md) |
+| 23 | ✓ | [`benchmark/swe-marathon/README.md`](benchmark/swe-marathon/README.md) |
+| 24 | ✓ | [`benchmark/swe-marathon/skills/swe-marathon-five-arm/SKILL.md`](benchmark/swe-marathon/skills/swe-marathon-five-arm/SKILL.md) |
+| 25 | ✓ | [`benchmark/swe-marathon/skills/tb4-five-arm/SKILL.md`](benchmark/swe-marathon/skills/tb4-five-arm/SKILL.md) |
+| 26 | ✓ | [`benchmark/widesearch/pier/README.md`](benchmark/widesearch/pier/README.md) |
+| 27 | ✓ | [`benchmark/widesearch/README.md`](benchmark/widesearch/README.md) |
+| 28 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 29 | ✓ | [`demo/README.md`](demo/README.md) |
+| 30 | ✓ | [`deprecated/dashboard/DEPRECATED.md`](deprecated/dashboard/DEPRECATED.md) |
+| 31 | ✓ | [`deprecated/dashboard/smoke/assets/workspace-navigation/README.md`](deprecated/dashboard/smoke/assets/workspace-navigation/README.md) |
 | 32 | ✓ | [`docs/architecture/README.md`](docs/architecture/README.md) |
 | 33 | ✓ | [`docs/architecture/rfcs/agent-im-openviking-collaboration-v0.md`](docs/architecture/rfcs/agent-im-openviking-collaboration-v0.md) |
 | 34 | ✓ | [`docs/architecture/rfcs/agent-loop-effect-interpreter-v0.md`](docs/architecture/rfcs/agent-loop-effect-interpreter-v0.md) |
@@ -594,11 +594,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 417 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
 | 418 | → | [`ADOPTERS.md`](ADOPTERS.md) |
 | 419 | → | [`apps/desktop/loopx-control-plane/README.md`](apps/desktop/loopx-control-plane/README.md) |
-| 420 | → | [`apps/presentation/dashboard/README.md`](apps/presentation/dashboard/README.md) |
-| 421 | → | [`benchmark/LHTB/studies/five-arm-gpt56sol-max/README.md`](benchmark/LHTB/studies/five-arm-gpt56sol-max/README.md) |
-| 422 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 423 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 424 | → | [`demo/workspace/README.md`](demo/workspace/README.md) |
+| 420 | → | [`benchmark/LHTB/studies/five-arm-gpt56sol-max/README.md`](benchmark/LHTB/studies/five-arm-gpt56sol-max/README.md) |
+| 421 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 422 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 423 | → | [`demo/workspace/README.md`](demo/workspace/README.md) |
+| 424 | → | [`deprecated/dashboard/README.md`](deprecated/dashboard/README.md) |
 | 425 | → | [`docs/architecture.md`](docs/architecture.md) |
 | 426 | → | [`docs/architecture/rfcs/capable-manager-semantic-handoff-v0.md`](docs/architecture/rfcs/capable-manager-semantic-handoff-v0.md) |
 | 427 | → | [`docs/architecture/rfcs/capable-manager-semantic-handoff-v0.zh-CN.md`](docs/architecture/rfcs/capable-manager-semantic-handoff-v0.zh-CN.md) |

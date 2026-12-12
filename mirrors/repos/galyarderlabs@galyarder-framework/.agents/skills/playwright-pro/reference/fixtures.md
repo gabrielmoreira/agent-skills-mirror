@@ -22,7 +22,7 @@ export const test = base.extend<MyFixtures>({
   testUser: async ({}, use) => {
     await use({
       email: `test-${Date.now()}@example.com`,
-      password: 'Test123!',
+      password: '<test-user-password>',
     });
   },
 
@@ -87,7 +87,7 @@ import { test as setup } from '@playwright/test';
 setup('authenticate', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Email').fill('admin@example.com');
-  await page.getByLabel('Password').fill('password');
+  await page.getByLabel('Password').fill('<test-password>');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL('/dashboard');
   await page.context().storageState({ path: '.auth/user.json' });

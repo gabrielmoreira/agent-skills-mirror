@@ -6,7 +6,7 @@ What each network the raea app publishes to shows and takes, from the app's publ
 src/publish/specs.ts): the Publish view checks a post against them before it goes. Shapes are w:h, the first the
 one the network is made for. Length is the shortest and longest it takes, and the length its feed favours. The
 safe zone is how much of a vertical frame its own buttons, caption and profile row cover on a phone, from each
-edge: keep text and faces out of it (`raea check --platform` measures it).
+edge: keep text and faces out of it (`raea check` holds a video to the strictest zones for its shape).
 
 | network | shapes | length | favours | file | caption | hashtags | links in caption | safe zone (top, bottom, left, right) |
 |---|---|---|---|---|---|---|---|---|

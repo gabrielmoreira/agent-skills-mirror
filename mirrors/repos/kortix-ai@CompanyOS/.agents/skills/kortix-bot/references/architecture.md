@@ -1,5 +1,7 @@
 # Kortix Bot v0: architecture
 
+> **Retired by v1.** Bots are now primary agents: read `bots-as-agents.md`. v0 routes answer `410 bot_route_retired`; v0 rows are kept. This file stays as the record of the v0 tables and the iMessage path, which still runs on them.
+
 How the Kortix Bot works end to end, from the database row to the bubble on screen. Each claim points at the file that makes it true.
 
 - **Version:** v0, the first release behind the flag.

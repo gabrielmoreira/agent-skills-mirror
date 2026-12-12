@@ -75,10 +75,13 @@ that reports a failure.
 | Allowed steps | `0 0.5 1 1.5 2 2.5 3 3.5 4 5 6 8 10 12 16 20 24` | `spacing.steps` | half steps only below 4 |
 | Panel padding | `px-4 py-5` | | |
 | Compact row | `px-4 py-3`; entity row `px-4 py-2` | | |
-| Panel, row, table, card, button radius | `rounded-md` | `--radius-md` = `--radius` − 2px | 8px |
-| Tile, chip, menu row, segmented chip | `rounded-sm` | `--radius-sm` = `--radius` − 4px | 6px |
-| Floating panel (menu, popover, select) | `rounded-lg` | `--radius-lg` = `--radius` | 10px |
-| Marketing surfaces only | `rounded-2xl` | `--radius-2xl` | 16px |
+| Panel, row, table, card, button radius | `rounded-lg` | `--radius-lg` = `--radius` − 2px | 8px |
+| Tile, chip, menu row, segmented chip | `rounded-md` | `--radius-md` = `--radius` − 4px | 6px |
+| Floating panel (menu, popover, select) | `rounded-xl` | `--radius-xl` = `--radius` | 10px |
+| Card, dialog, composer | `rounded-2xl` | `--radius-2xl` = `--radius` + 2px | 12px |
+| Large media, sheets (app ceiling) | `rounded-3xl` | `--radius-3xl` = `--radius` + 6px | 16px |
+| Marketing surfaces only | `rounded-4xl`, `rounded-5xl` | `--radius` + 10px, + 14px | 20px, 24px |
+| Hairline mark; kbd, small chip | `rounded-xs`, `rounded-sm` | `--radius` − 8px, − 6px | 2px, 4px |
 | Meta, captions, row descriptions | `text-xs` | `--text-xs` | 13px, the workhorse |
 | Body, row titles, labels, buttons | `text-sm` | `--text-sm` | 14px |
 | Long-form prose only | `text-base` | `--text-base` | 16px |

@@ -7,9 +7,9 @@
 # <origin>/_mailpit. A local stack (localhost / 127.0.0.1) delivers it to local
 # Supabase's Mailpit on 127.0.0.1:54324; an isolated-DB (`--db`) worktree sets
 # KORTIX_MAILPIT_API to its own Mailpit (`supabase status` → MAILPIT_URL + /api/v1).
-# This prints the Supabase verify link (or the signup confirmation's
-# token-hash link to /auth/callback), or the 6-digit
-# code when the email carries no link. Polls for up to 60 s.
+# This prints the email's sign-in link (a token-hash link to
+# /auth/email-link, or a Supabase verify link). Auth emails carry no code.
+# Polls for up to 60 s.
 # Exit codes: 0 printed, 1 usage, 2 no email arrived.
 set -euo pipefail
 
@@ -36,11 +36,6 @@ for _ in $(seq 1 60); do
     link="$(printf '%s' "$body" | grep -oE 'https?://[^[:space:]<>"'"'"')]+' | grep -m1 -E '/auth/v1/verify\?|[?&]token_hash=' || true)"
     if [ -n "$link" ]; then
       echo "$link"
-      exit 0
-    fi
-    code="$(printf '%s' "$body" | grep -oE '(^|[^0-9])[0-9]{6}([^0-9]|$)' | grep -oE '[0-9]{6}' | head -1 || true)"
-    if [ -n "$code" ]; then
-      echo "$code"
       exit 0
     fi
   fi

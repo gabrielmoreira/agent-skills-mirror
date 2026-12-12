@@ -152,8 +152,11 @@ Requirements:
 
   ```sh
   pacman -S --needed clang lld ninja make sdl3 opus libvpx zstd vulkan-headers vulkan-icd-loader \
-      vulkan-validation-layers shaderc spirv-tools dotnet-sdk uv git
+      vulkan-validation-layers shaderc spirv-tools dotnet-sdk uv git tk
   ```
+
+  `tk` is for the setup window (`installer.gui`): Arch's `python` package leaves Tcl/Tk out, and without it the window
+  stops at `libtk8.6.so: cannot open shared object file` (#712).
 
   Vulkan Memory Allocator is a single header (AUR `vulkan-memory-allocator`). Without it, `build_game.py` fetches the
   version the Windows release pins (3.4.0) into `toolchain/vma/` on first use and checks its hash.

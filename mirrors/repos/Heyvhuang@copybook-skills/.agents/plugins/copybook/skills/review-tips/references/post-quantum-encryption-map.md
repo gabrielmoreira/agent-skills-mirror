@@ -30,4 +30,4 @@ Your codebase is part of the internet. Paste this into Claude Code:
 
 ## Source
 
-From [Copybook](https://copybook.page/t/post-quantum-encryption-map-for-your-codebase): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2128375843487408461) on 3 Dec 2026, 4K saves as of 4 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/post-quantum-encryption-map-for-your-codebase): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2128375843487408461) on 3 Dec 2026, 4K saves as of 10 Dec 2026. For Claude Code.

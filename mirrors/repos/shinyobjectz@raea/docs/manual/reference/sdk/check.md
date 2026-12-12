@@ -93,6 +93,24 @@ Each check's declaration, as raea check reads it before it reads any frame.
 function declared(checks: Check[]): CheckMeta[]
 ```
 
+### `finding`
+
+A finding, as raea-core-facts' `Finding::new` and its builder make one: its id from where it is.
+
+```ts
+function finding(source: string, severity: Level, what: string, by?: string, where?: Partial<Where>, fix?: string | null, measure?: Measure | null): Finding
+```
+
+### `findingId`
+
+A finding's id: its source and a short hash of its file and what it is about (each entity's key, else its name), or
+of its words when it names nothing; never its frames, so a fault that moved is the same finding. The same id as
+raea-core-facts' `id_of` (64-bit FNV-1a over the same bytes, its low 24 bits).
+
+```ts
+function findingId(source: string, file: string | null, about: About[], what: string): string
+```
+
 ### `found`
 
 Says what the running check found. Only inside a check's system, as raea check runs it.
@@ -119,6 +137,17 @@ component's taxonomy says what a thing is, an ask's check names it this way.
 
 ```ts
 function named(world: World, id: number, kinds: string | string[] | undefined): boolean
+```
+
+### `readFinding`
+
+A finding kept as JSON, read back, as raea-core-facts' `Finding::read` reads it: this shape, or the flat one raea
+wrote before it (`{check, level, about, frames, says, measure, fix, by}`; what it's about may be `part`, `into`, `on`
+or `file`), which a farm on an older raea still writes. `by` is what found it when the JSON doesn't say. Null for
+what isn't a finding, and for an older command's "ok".
+
+```ts
+function readFinding(v: unknown, by?: string): Finding | null
 ```
 
 ### `runChecks`
@@ -275,6 +304,12 @@ type Covers = Array<Covered>
 type Cue = { source: string, at: number, gain?: number, bus?: string, }
 ```
 
+### `Evidence`
+
+```ts
+type Evidence = { measure: Measure | null, by: string, }
+```
+
 ### `Facts`
 
 A frame's facts as `raea world --json` prints them.
@@ -291,7 +326,7 @@ A frame's facts as `raea world --json` prints them.
 ### `Finding`
 
 ```ts
-type Finding = { check: string, level: Level, about: Array<About>, /** * from its first frame to the frame after its last; None when it is about the whole piece */ frames: [number, number] | null, says: string, measure: Measure | null, fix: string | null, by: string, }
+type Finding = { /** * the same in every run while it stands (`id_of`) */ id: string, source: string, severity: Level, where: Where, what: string, fix: string | null, evidence: Evidence, }
 ```
 
 ### `Found`
@@ -454,6 +489,12 @@ type Values = Record<string, number | string | boolean>
 
 ```ts
 type Waits = { [key in string]: string }
+```
+
+### `Where`
+
+```ts
+type Where = { file: string | null, goal: string | null, /** * from its first frame to the frame after its last; None when it is about the whole piece */ frames: [number, number] | null, /** * its first second and the second it ends, in a file's own time */ seconds: [number, number] | null, about: Array<About>, }
 ```
 
 ### `Word`

@@ -37,7 +37,7 @@ the same failure (two shipped files do).
   <AlertTitle>Payment failed</AlertTitle>
   <AlertDescription>Update the card to keep sessions running.</AlertDescription>
   <AlertActions>
-    <Button variant="outline" size="sm" onClick={openBilling}>Update card</Button>
+    <Button variant="outline" onClick={openBilling}>Update card</Button>
   </AlertActions>
 </Alert>
 ```
@@ -49,7 +49,7 @@ the same failure (two shipped files do).
   `destructive`. No `size`.
 - Title: the state in two to five words. Description: one sentence. A short
   alert is a description only.
-- `AlertActions` holds at most one button: `variant="outline" size="sm"`
+- `AlertActions` holds at most one button: `variant="outline"`, no size prop
   (or `ghost` in the alert's tint for a second, quieter action). It sits in a
   column at the right. Never a primary button in an alert.
 - **An alert is conditional.** It renders because of a state and goes away
@@ -131,7 +131,7 @@ undoToast('Session archived', { undoLabel: 'Undo', onUndo: restore });
 | A full page or a main pane with nothing in it | `EmptyState size="sm"` |
 | A small area (a table slot, a popover, a sidebar group, a sheet section) | One `text-sm text-muted-foreground` line. `EmptyState` always draws its art and `p-6 md:p-12` |
 | A search or a filter with no match | One line: "No keys match your search" |
-| A view failed to load | `ErrorState size="sm"` with `action` = Retry, `outline` `sm` |
+| A view failed to load | `ErrorState size="sm"` with `action` = Retry, `outline`, no size prop |
 | A view is loading | `Skeleton` in the shape of the content |
 | An action is running | `Loading` inside the button that started it |
 
@@ -143,18 +143,18 @@ undoToast('Session archived', { undoLabel: 'Undo', onUndo: restore });
   icon={KeyIcon}
   title="No API keys yet"
   description="Create a key to call the API from your own code."
-  action={<Button variant="outline" size="sm" onClick={create}>Create key</Button>}
+  action={<Button variant="outline" onClick={create}>Create key</Button>}
 />
 ```
 
 - Title: "No <plural> yet", or the filter case. Description: one sentence,
   at most 60 characters, that says what creating one does. Omit it when the
   title is enough.
-- **One action at most, `outline` `sm`.** When the page header already has
+- **One action at most, `outline`, no size prop.** When the page header already has
   the create button, the empty state has none.
 - `SettingsEmpty` takes one sentence and an optional `action`. No icon, no
   second paragraph.
-- `Skeleton` is already `rounded-md`: pass only a height and a width. Draw
+- `Skeleton` is already `rounded-lg`: pass only a height and a width. Draw
   the rows the content will have (three rows, not ten), inside the same card.
 - `Loading` goes before the label in a button and replaces its leading icon.
   It sizes and inks itself: no `size-*`, no color. `Button` has no `loading`
@@ -181,7 +181,7 @@ earned by a list of rows.
   `containerClassName="rounded-none border-0 bg-transparent"`
   (`apps/web/src/components/iam/audit-tab.tsx`). An `Alert` or an `Item`
   inside a bordered div loses the div.
-- **Never hand-roll the card:** no `rounded-md border p-4`, no
+- **Never hand-roll the card:** no `rounded-lg border p-4`, no
   `bg-card border`, no copy of the settings-card classes (536 shipped
   strings do). Use the group, or no box.
 - **Rows are split by the group's hairlines, never by gaps or by a border on

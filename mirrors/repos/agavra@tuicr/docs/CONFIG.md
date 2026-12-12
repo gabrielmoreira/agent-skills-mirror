@@ -90,6 +90,7 @@ custom = true                 # ignore whitespace in *.custom files
 comment_type_prefix = true
 comment_type_format = "[{LABEL}] "
 pr_search = "review-requested:@me draft:false"
+gitlab_diff_page_size = 100
 
 [export]
 intro = "I reviewed your code and have the following comments. Please address them."
@@ -138,7 +139,7 @@ count = true
 | `mouse`                    | `true`       | Wheel scrolling, clicks, and drag-to-select.                                                                                                               |
 | `mouse_scroll_lines`       | `3`          | Lines scrolled per mouse wheel tick in the diff, file list, comment list, help, and summary views; the commit list moves its cursor this many rows. Must be between 1 and 100; other values are ignored with a startup warning. |
 | `leader`                   | `;`          | Single-character prefix for panel focus, sidebar toggles, and review-comment shortcuts, written `<leader>` in [`[keys]`](#keys). Invalid multi-character values are ignored with a startup warning. |
-| `editor`                   | `$EDITOR`    | Editor command for the `e` / `:edit` handoff, split with shell-like quoting rules (e.g. `"code -w"`). Falls back to `$EDITOR`, then `vi`. |
+| `editor`                   | `$EDITOR`    | Editor command for the `e` / `:edit` handoff, split with shell-like quoting rules (e.g. `"code -w"`). A leading `~/` in the executable path expands against the home directory. Include `{file}` and/or `{line}` placeholders to control argument placement for any editor or wrapper (e.g. `"tuicr-editor --line {line} {file}"` or `"zed {file}:{line}"`); `{line}` defaults to `1` when no line is focused, and the file path is appended when `{file}` is omitted. Never put `{file}` inside an argument parsed as a command or script (`sh -c`, vim `+cmd`/`-c`, `emacs --eval`); pass it as its own argument (e.g. `sh -c '… "$1"' _ {file}`) so untrusted PR file names are never executed. Falls back to `$EDITOR`, then `vi`. |
 | `comment_vim`              | `false`      | Vim modal editing in the comment box; toggle at runtime with `:vim`. When off, default emacs/readline bindings.                                            |
 | `q_quits`                  | `false`      | Restore bare `q` as a quit key in review modes. `:q`, `ZZ`, and `ZQ` work regardless of this setting. Binds `q` to `quit` in review panes, visual selection, the target selector, and the submit picker. A [`[keys]`](#keys) binding for `q` wins in its context. |
 | `advance_on_reviewed`      | `false`      | After `r` marks a file reviewed, move to the next unreviewed file (wrapping at the end); after `R` marks a hunk reviewed, move to the next unreviewed hunk. Unmarking leaves the cursor where it is. |
@@ -584,6 +585,7 @@ comment_type_prefix = false
 | `comment_type_prefix` | `true`  | Prepend `[TYPE] ` to comment bodies on submit (e.g. `[ISSUE] Magic number should be a constant`). The tag uses the type's `label`, uppercased — the same text the TUI badge and export show. Set to `false` to send the raw comment body without a classification tag. |
 | `comment_type_format` | `"[{LABEL}] "` | Template for that prefix. `{label}` is the type's `label` as written in `comment_types` (or its `id`), `{LABEL}` the same uppercased. Must contain one of them, otherwise it is ignored with a startup warning. Only affects submitted comments; the TUI badge and the clipboard export keep the `[TYPE]` form. |
 | `pr_search`           | unset   | GitHub search for the Pull Requests review scope (`r`). Same syntax as `gh pr list --search` (for example `review-requested:@me draft:false status:success`). Applied only on GitHub; other forges ignore it. Unset keeps `review-requested:@me`. When set, the scope shows as `search` in the PR tab. |
+| `gitlab_diff_page_size` | `100` | Files per page when tuicr reads a GitLab merge request's diff (`per_page` of the `/diffs` endpoint), from 1 to 100. Some self-hosted GitLab instances answer HTTP 500 for a page above their own limit, whatever the size of the merge request; tuicr then fails to open it and names this key. Set it to a value the instance accepts (for example `30`). Diffs are read up to 100 pages, so the largest merge request that opens is 100 × this value files. Applied only on GitLab. |
 
 When enabled (the default), submitted comments look like:
 

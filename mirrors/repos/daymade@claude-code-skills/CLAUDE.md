@@ -225,11 +225,12 @@ For a container healthcheck or internal RPC failure while the host probe succeed
 use tunnel-doctor's [container consumer path](tunnel-doctor/SKILL.md#2g-4-deploy-scripts-and-container-healthchecks-probe-localhost-through-proxy).
 For named Peer Relay trials or network speed claims, use
 [business-path acceptance](tunnel-doctor/references/tailscale_peer_relay_acceptance.md).
+For shared OpenSSH `ControlMaster` head-of-line freezes during Tailscale path flapping, resolved-IP `ssh -G` matching, and non-disruptive `ssh -O stop` rotation, use [ControlMaster path-flap freeze](tunnel-doctor/references/controlmaster_path_flap_freeze.md).
 For content-encoding-dependent HTTP failures, use its
 [same-byte compression comparison](debugging-network-issues/references/compressed-request-comparison.md).
 For macOS system proxy exceptions, start with the
 [read-only settings comparison](tunnel-doctor/references/proxy_conflict_reference.md#check-a-macos-proxy-exception-without-changing-settings).
-Shadowrocket module activation and saved rule order follow the
+Shadowrocket module activation, saved rule order, upstream UDP/53 look-alike bisection, native bare-IP DoH (`dns-direct-system = false`), and `rule.db` `general` bplist UID-aliasing caveats follow the
 [proxy-conflict procedure](tunnel-doctor/references/proxy_conflict_reference.md).
 Before a disruptive VPN change, read [network-change recovery](tunnel-doctor/references/network_change_recovery.md).
 For Shadowrocket rapid toggle loops or Network Extension startup assertions, read its
@@ -1164,6 +1165,11 @@ repository **from the canonical primary main checkout** with
 stale feature worktree select its own stale dispatcher. CI and the GitHub main
 ruleset independently enforce version progression on PRs; private review
 evidence is checked locally by pre-push, as defined in the linked release SOP.
+When initializing a sparse linked worktree (`git_prepare_sparse_worktree.py init`)
+in this repository, include the hook-closure paths (`scripts`, `.githooks`, and
+`daymade-skill/skill-creator`, plus `CHANGELOG.md` and `.claude-plugin/marketplace.json`
+when bumping plugins) so native `pre-commit` and `pre-push` hooks execute without
+missing-module errors.
 
 Push through the remote name so the repository guard can refresh current main.
 For per-invocation HTTPS transport without changing shared remote configuration,
@@ -1275,6 +1281,7 @@ If it fires, fix the issue — do NOT use `--no-verify` to bypass.
 ## Marketplace Configuration
 
 For marketplace metadata changes, use the [repository checker](scripts/ci/check_marketplace.py) and its [regression cases](scripts/ci/test_check_marketplace.py); the executable check sequence is in [CI](.github/workflows/ci.yml).
+For pure-stdlib active skill scripts (without `requires-python` >= 3.10 in `pyproject.toml` or PEP 723 metadata), maintain macOS `/usr/bin/python3` (3.9) compatibility (`from __future__ import annotations`, no runtime `isinstance(..., X | Y)`, no `match`/`case`) verified by [check_python39_stdlib_compat.py](scripts/ci/check_python39_stdlib_compat.py) and [test_check_python39_stdlib_compat.py](scripts/ci/test_check_python39_stdlib_compat.py) in [CI](.github/workflows/ci.yml); pre-existing exceptions live only in `LEGACY_ALLOWLIST` inside that checker (shrink-only).
 
 The marketplace is configured in `.claude-plugin/marketplace.json`:
 - Contains plugin entries: single-skill plugins point `source` directly at the skill directory (no `skills` field); any plugin entry with a non-empty `skills` array is a suite and uses those relative paths for multi-skill routing

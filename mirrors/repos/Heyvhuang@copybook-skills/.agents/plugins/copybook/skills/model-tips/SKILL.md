@@ -11,7 +11,7 @@ Copybook's 16 tips on models and cost, most saved first. Each tip's text, where 
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 135 tips.
+- If none fits, say so and suggest copybook, which looks through all 136 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -29,5 +29,5 @@ Copybook's 16 tips on models and cost, most saved first. Each tip's text, where 
 | [Fable main, Opus subagents: 3 settings](references/fable-main-opus-subagents.md) `fable-main-opus-subagents` | Fable quota going fast: 3 settings send reading and lookups to half-price Opus subagents; Fable keeps the judgment. |
 | [Setup check: OpenAI's 5 cheap-harness rules](references/openais-5-cheap-harness-rules.md) `openais-5-cheap-harness-rules` | Is your setup as cheap as OpenAI's harness: pass or fail on each of its 5 rules, with the file and the one thing to change. |
 | [STATE.md and new-session rules for CLAUDE.md](references/state-md-and-new-session-rules.md) `state-md-and-new-session-rules` | Using up your Claude Code limit: a STATE.md per task, a summary to switch chats at each approved milestone or 200 thousand tokens. |
-| [Codex: Astra without default subagents](references/astra-without-default-subagents.md) `astra-without-default-subagents` | Astra burns quota faster than Sol: default-subagent rules gone, one line so it does the task and the checks itself. |
+| [Codex subagents burning quota: Astra rule](references/astra-without-default-subagents.md) `astra-without-default-subagents` | Astra burns Codex quota on subagents: rules that spawn them gone, solo by default; 3 of 3 runs vs 0 on one bug fix. |
 | [Token waste audit for Claude Code on Opus 5.5](references/claude-code-token-waste-audit.md) `claude-code-token-waste-audit` | Where your setup wastes tokens each turn: measured, each instruction line marked Keep, Move or Cut, applied on your OK. |

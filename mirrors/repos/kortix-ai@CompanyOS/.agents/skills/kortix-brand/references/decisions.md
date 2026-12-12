@@ -10,6 +10,16 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 
 ---
 
+## 2026-12-11
+
+### D56 One radius ladder, nine steps from 2px to 24px; every control is 8px
+- **Date:** 2026-12-11
+- **Decision:** The web radius ladder copies the reference sheet exactly: `rounded-xs` 2px, `sm` 4, `md` 6, `lg` 8, `xl` 10, `2xl` 12, `3xl` 16, `4xl` 20, `5xl` 24, `full` a pill. Each step is an offset from `--radius` (10px, the `xl` step). `rounded-lg` (8px) is the default corner of every control and row: `Button` at every size, `Input`, `Textarea`, `SelectTrigger`, `InputGroup`, `ButtonGroup`, `InputOTP`, tabs, toggles, sidebar rows, and panels and tables in page flow. Rows inside a floating panel are `rounded-md` (6px), floating panels `rounded-xl` (10px), cards and dialogs `rounded-2xl` (12px). Every class in `packages/ui`, `apps/web` and the white-label apps moved to the step with the same pixels (old `sm` 6 to `md`, `md` 8 to `lg`, `lg` 10 to `xl`, `2xl` 16 to `3xl`, `3xl` 24 to `5xl`); old `xl` (14px, off the ladder) became `2xl` (12px), and bracket radii that equal a step became that step. Mobile keeps its own steps (J-5).
+- **Why:** team request, 2026-12-11: the default button corner matches prod's (8px), and the radii follow one consistent ladder from the reference sheet, with `lg` the default.
+- **Where:** `visual/visual-system.json` (`radius`), `packages/ui/src/styles/theme.css`, `visual/effects.md` ("Radius"), `kortix-design-system` `references/token-map.md`, `packages/ui/skills/kortix-ui/references/theming.md`.
+- **Supersedes:** the 6 / 8 / 10 / 14 / 16 ladder of D4j, where `rounded-md` (8px) was the default and `rounded-lg` (10px) the floating panel, and the `rounded-lg` (10px) control corner of D48.
+- **Source:** the `ui-audit` branch.
+
 ## 2026-12-10
 
 ### D47 New signups start a card-backed trial; the "free" CTAs say "Sign up"
@@ -19,6 +29,14 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 - **Where:** [claims.md](verbal/claims.md) ("Price"), `apps/web/src/features/billing/pricing-plans.ts` (`trial`, `SIGNUP_TRIAL_TERMS`), `apps/web/translations/*.json` (`billing.pricing.plans.trial`, `billing.pricing.faq.free`), `apps/api/src/accounts/core/create-account.ts`, the `billing` skill `references/plans-and-access.md` ("Signup trial").
 - **Supersedes:** the "Free is $0 … on a person's first workspace" wording of the Price claim (2026-11-27) for new signups.
 - **Source:** the `signup-trial-on` branch.
+
+### D48 One size ladder for buttons, fields and toolbars
+- **Date:** 2026-12-10
+- **Decision:** `Button` has six variants plus Kortix's `brand` and `blue`. Sizes: no prop 29px, `xs` 22px, `sm` 26px, `lg` 33px; icon-only `icon` 29px, `icon-xs` 22px, `icon-sm` 26px, `icon-lg` 33px; corners `rounded-lg`. `ButtonGroup` joins its members; `InputOTP` is the one code field; `Kbd` has one look; `HoverCard` opens after 10 ms and closes after 100 ms with a 100 ms motion; `Input` text is `text-base md:text-sm`. Focus rings are Kortix's: a 0.6px `ring-kortix-base` ring on Button, a `ring` border plus a 3px 15% halo on fields.
+- **Why:** team request, 2026-12-10: a UI audit, so every control and field shares one size ladder, with the brand variants and the prod focus rings kept.
+- **Where:** `packages/ui/src/primitives/` (`button.tsx`, `button-group.tsx`, `input-group.tsx`, `input-otp.tsx`, `kbd.tsx`, `hover-card.tsx`, `input.tsx`), `kortix-design-system` `references/controls.md` and `scripts/controls.mjs`.
+- **Supersedes:** the five-size Button ladder of 2026-12-09 (33px default, `md`, `icon` 33px) and the `size="sm"` of the empty-state button in D14. The rest of D14 stands.
+- **Source:** the `ui-audit` branch.
 
 ## 2026-12-07
 

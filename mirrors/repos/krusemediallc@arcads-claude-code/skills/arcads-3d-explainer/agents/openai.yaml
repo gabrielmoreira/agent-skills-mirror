@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Explainer Shorts"
+  short_description: "Turn one hidden cause into a clear 3D Short"
+  default_prompt: "Use $arcads-3d-explainer to plan and test an original vertical 3D explainer that makes the key action visible."

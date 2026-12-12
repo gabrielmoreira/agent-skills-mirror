@@ -1,0 +1,46 @@
+{
+  "title": "The paper that went underwater and stayed dry",
+  "source": "https://www.acs.org/content/dam/acsorg/education/resources/k-8/science-activities/solidsliquidsgases/air/air-science-for-kids.pdf",
+  "duration": 32,
+  "landmark": "One clear tumbler. Red band on the open rim. Yellow paper wedged against the opposite sealed end.",
+  "beats": [
+    {
+      "end": 4.6,
+      "line": "He stuffed a paper towel into a cup, then flipped it upside down.",
+      "picture": "Press yellow tissue into the base of a clear cup and invert it over the aquarium."
+    },
+    {
+      "end": 9.6,
+      "line": "And when he pushed the entire cup underwater, the paper stayed completely dry.",
+      "picture": "Lower the cup mouth first and hold. The yellow wad stays pale above the internal waterline."
+    },
+    {
+      "end": 14.4,
+      "line": "You see, what looked like an empty cup was actually full of air.",
+      "picture": "Approach the cup side on. Reveal the clear air pocket through the wall."
+    },
+    {
+      "end": 20.6,
+      "line": "The deeper he pushed, the more the water squeezed that air. But it had no way out.",
+      "picture": "A level boundary creeps up just inside the red rim. The gap above remains.",
+      "proof": "before"
+    },
+    {
+      "end": 24,
+      "line": "Now watch the rim as he tips the cup.",
+      "picture": "Track the rim through a continuous tilt. The high lip meets the trapped pocket."
+    },
+    {
+      "end": 28.5,
+      "line": "With every bubble that escapes, a little more water gets in.",
+      "picture": "Air exits the high lip as the horizontal waterline rises against the paper.",
+      "proof": "during"
+    },
+    {
+      "end": 32,
+      "line": "And that's when the paper finally gets wet.",
+      "picture": "Water meets the yellow tissue. Only the wet part darkens, then the wad sags.",
+      "proof": "after"
+    }
+  ]
+}

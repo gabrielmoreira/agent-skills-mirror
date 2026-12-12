@@ -53,7 +53,7 @@ BOLA, object level:
 - [ ] enumerate numeric ids: `/user/1` to `/user/2`.
 - [ ] enumerate UUIDs harvested from other responses.
 - [ ] substitute usernames or emails in paths and bodies.
-- [ ] two-session replay: user A's session requesting user B's objects (Burp Autorize or a manual response diff).
+- [ ] two-session replay: user A's session requesting user B's objects. When available, use `diff_identity` with the two recorded traffic IDs to compare responses. Establish the test identities, resource ownership and expected permissions separately; matching HTTP 200 responses or similar bodies alone do not prove BOLA. Burp Autorize or a manual response diff remains an option.
 
 BFLA, function level:
 

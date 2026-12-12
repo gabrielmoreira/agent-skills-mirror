@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `daymade/claude-code-skills` — 26 default patterns, 155 followed patterns, 327 file(s) materialized.
+Mirror of `daymade/claude-code-skills` — 26 default patterns, 156 followed patterns, 328 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `daymade/claude-code-skills` — 26 default patterns, 155 followed pat
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 155 |
-| Files         | 327 |
+| Followed pats | 156 |
+| Files         | 328 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,6 +70,7 @@ Mirror of `daymade/claude-code-skills` — 26 default patterns, 155 followed pat
 - `daymade-docs/doc-to-markdown/references/docx-numbering.md`
 - `daymade-docs/doc-to-markdown/references/pdf-acceptance.md`
 - `tunnel-doctor/references/tailscale_peer_relay_acceptance.md`
+- `tunnel-doctor/references/controlmaster_path_flap_freeze.md`
 - `debugging-network-issues/references/compressed-request-comparison.md`
 - `tunnel-doctor/references/proxy_conflict_reference.md`
 - `tunnel-doctor/references/network_change_recovery.md`
@@ -532,14 +533,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 317 | → | [`tibo-reset-codex/references/forecast-feedback.md`](tibo-reset-codex/references/forecast-feedback.md) |
 | 318 | → | [`tibo-reset-codex/references/next-reset-forecast.md`](tibo-reset-codex/references/next-reset-forecast.md) |
 | 319 | → | [`tibo-reset-codex/references/signal-readings.md`](tibo-reset-codex/references/signal-readings.md) |
-| 320 | → | [`tunnel-doctor/references/network_change_recovery.md`](tunnel-doctor/references/network_change_recovery.md) |
-| 321 | → | [`tunnel-doctor/references/provider_account_suspension.md`](tunnel-doctor/references/provider_account_suspension.md) |
-| 322 | → | [`tunnel-doctor/references/proxy_conflict_reference.md`](tunnel-doctor/references/proxy_conflict_reference.md) |
-| 323 | → | [`tunnel-doctor/references/tailscale_peer_relay_acceptance.md`](tunnel-doctor/references/tailscale_peer_relay_acceptance.md) |
-| 324 | → | [`tunnel-doctor/references/transfer-path-preflight.md`](tunnel-doctor/references/transfer-path-preflight.md) |
-| 325 | → | [`varun-reset-antigravity/references/forecast-feedback.md`](varun-reset-antigravity/references/forecast-feedback.md) |
-| 326 | → | [`varun-reset-antigravity/references/quota-mechanics-and-attribution.md`](varun-reset-antigravity/references/quota-mechanics-and-attribution.md) |
-| 327 | → | [`youtube-downloader/references/internal-sop.md`](youtube-downloader/references/internal-sop.md) |
+| 320 | → | [`tunnel-doctor/references/controlmaster_path_flap_freeze.md`](tunnel-doctor/references/controlmaster_path_flap_freeze.md) |
+| 321 | → | [`tunnel-doctor/references/network_change_recovery.md`](tunnel-doctor/references/network_change_recovery.md) |
+| 322 | → | [`tunnel-doctor/references/provider_account_suspension.md`](tunnel-doctor/references/provider_account_suspension.md) |
+| 323 | → | [`tunnel-doctor/references/proxy_conflict_reference.md`](tunnel-doctor/references/proxy_conflict_reference.md) |
+| 324 | → | [`tunnel-doctor/references/tailscale_peer_relay_acceptance.md`](tunnel-doctor/references/tailscale_peer_relay_acceptance.md) |
+| 325 | → | [`tunnel-doctor/references/transfer-path-preflight.md`](tunnel-doctor/references/transfer-path-preflight.md) |
+| 326 | → | [`varun-reset-antigravity/references/forecast-feedback.md`](varun-reset-antigravity/references/forecast-feedback.md) |
+| 327 | → | [`varun-reset-antigravity/references/quota-mechanics-and-attribution.md`](varun-reset-antigravity/references/quota-mechanics-and-attribution.md) |
+| 328 | → | [`youtube-downloader/references/internal-sop.md`](youtube-downloader/references/internal-sop.md) |
 
 ---
 

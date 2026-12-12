@@ -32,7 +32,7 @@ Do not add any of this again. Most crowded overlays repeat it.
 | `ModalTitle` / `ModalDescription` | `text-base font-semibold` / `text-sm` muted | `text-lg`, `font-medium`, `text-xl` |
 | `ModalBody` | `p-5 pt-0`, `space-y-4` between children | A heading that repeats the title, `px-6`, a `border-t` |
 | `ModalFooter` | `px-5`, both buttons at the right, primary on top on a phone. Its bottom gap comes from `ModalContent` | `pb-*`, `py-*`, `border-t`, `sm:justify-between` |
-| `ConfirmDialog` | Title, description, Cancel (`outline-ghost`) and the action, both `sm`, no `×`, no outside-click dismiss | Any child. It takes props only |
+| `ConfirmDialog` | Title, description, Cancel (`outline`) and the action, both the default size (29px), no `×`, no outside-click dismiss | Any child. It takes props only |
 | `SheetContent` | The `×` (top right), `p-4`, `gap-4`, the overlay | A second close control |
 | `SplitSheetHeader` | The `×` in a `Hint`, `border-b`, `px-4 py-3`, title `text-sm font-medium`, description `text-xs` | A `Separator`, `text-base font-semibold` on the title |
 | `SplitSheetBody` / `SplitSheetFooter` | Body scrolls, `px-4 py-5`. Footer `border-t px-4 py-3`, buttons at the right | Padding, borders |
@@ -56,7 +56,7 @@ Do not add any of this again. Most crowded overlays repeat it.
         </FieldGroup>
       </ModalBody>
       <ModalFooter>
-        <Button type="button" variant="outline-ghost" onClick={() => setOpen(false)}>Cancel</Button>
+        <Button type="button" variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
         <Button type="submit" disabled={!canSave || pending}>
           {pending ? <Loading /> : null}
           Save
@@ -78,8 +78,8 @@ Do not add any of this again. Most crowded overlays repeat it.
 - **Body:** `FieldGroup` of `Field`s. No heading, no card around the fields,
   no `Alert` that explains the form. A long body scrolls by itself; add
   `className="max-h-[60vh] overflow-y-auto"` on `ModalBody` only for a list.
-- **Footer:** Cancel (`outline-ghost`, `type="button"`), then the action
-  (default variant), together at the right, no size prop (33px), no
+- **Footer:** Cancel (`outline`, `type="button"`), then the action
+  (default variant), together at the right, no size prop (29px), no
   `className`. Older screens write `sm:justify-between` and `pb-5`: do not copy
   them. The owner's rule: the buttons sit together on the right and the footer
   adds no bottom padding.
@@ -139,7 +139,7 @@ The reference is `RoleDialog` in `apps/web/src/components/iam/roles-tab.tsx`.
     </FadedScrollArea>
     {mode !== 'view' ? (
       <SheetFooter>
-        <Button type="button" variant="outline-ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
+        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
         <Button onClick={save} disabled={!canSave || pending}>Save</Button>
       </SheetFooter>
     ) : null}
@@ -181,8 +181,8 @@ The reference is `packages/ui/src/internal/account-hub/hub-sheet.tsx`.
       <SplitSheetBody>{/* fields or facts */}</SplitSheetBody>
       {editing ? (
         <SplitSheetFooter>
-          <Button variant="outline-ghost" size="sm" onClick={close}>Cancel</Button>
-          <Button size="sm" onClick={save}>Save</Button>
+          <Button variant="outline" onClick={close}>Cancel</Button>
+          <Button onClick={save}>Save</Button>
         </SplitSheetFooter>
       ) : null}
     </SplitSheetContent>
@@ -195,7 +195,7 @@ The reference is `packages/ui/src/internal/account-hub/hub-sheet.tsx`.
 - The root needs a bounded height, and it splits only when it is at least
   48rem wide. Below that the sheet covers the page.
 - Always render a `SplitSheetTitle`. Do not restyle it.
-- Header and footer are 29px bars: footer buttons take `size="sm"`.
+- Footer buttons take no size prop (29px), as in a `Modal` footer.
 - It is not modal: no overlay, no focus trap. Use `Modal` when the page behind
   must not change.
 

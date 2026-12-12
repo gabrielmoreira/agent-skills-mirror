@@ -2,7 +2,7 @@
 title: "raea gen"
 summary: "Generate images, video, music, sound, speech, 3D models and text through made.app, fal, Replicate, OpenRouter, Modal or ComfyUI."
 order: 114
-sources: ["engine/io/gen/src", "engine/io/gen-comfy/src"]
+sources: ["engine/io/gen/src", "engine/io/gen/src/comfy"]
 ---
 
 `raea gen` makes generated media through the services you've connected: made.app, fal, Replicate, OpenRouter, Modal

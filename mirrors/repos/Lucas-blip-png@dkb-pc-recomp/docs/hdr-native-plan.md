@@ -130,7 +130,10 @@ Frame dumps from play (mining tunnel, 3.2.0, `DKB_HDR_NATIVE=1`, peak 1000, pape
   tonemaps with `1 - exp(-x)`, blended per channel and on the largest channel, clamped to 0..1 and then graded by the
   LUT. Its output tops out at about 1.4. The shader and its inputs are the same in SDR and HDR mode.
 - The final pass (`fs c18eb0f3d4fe9b51`) multiplies by a 3x3 matrix from its uniform buffer (rows 17 to 19, which
-  hold Rec. 709 to 2020 and the paper white), divides by 10000 and PQ-encodes. It does not clamp.
+  hold Display P3 to Rec. 2020 times the paper white), divides by 10000 and PQ-encodes. It does not clamp. This note
+  first read the matrix as Rec. 709 to 2020; a fit of a 3.2.0 frame on 2026-12-09 showed it is P3's (with Rec. 709's
+  no pixel of the scene came within 2 codes of the shown frame, with P3's 98.4% did; `runtime/fg_hudless.h`,
+  `fg_hudless_pq_rows`).
 - Result: the HDR10 picture equals the SDR grade below paper white and peaks at about 1.35x paper white (273 nits
   here). It is correct and has 10-bit precision, but it has almost none of the scene's range, whatever peak the game
   is told.

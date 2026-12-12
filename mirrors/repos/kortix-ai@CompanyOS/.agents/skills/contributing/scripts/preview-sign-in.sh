@@ -5,7 +5,7 @@
 #
 # <origin> is a local stack (http://localhost:<web port>) or a PR preview.
 # Opens <origin>/auth, requests an email sign-in for pr-demo-<epoch>@example.test,
-# reads the link or code from Mailpit (preview-auth-email.sh), and completes it. Prints the
+# reads the sign-in link from Mailpit (preview-auth-email.sh), and opens it. Prints the
 # email on success. The session stays open and signed in, ready to record.
 # Exit codes: 0 signed in, 1 usage, 2 the sign-in did not complete.
 set -euo pipefail
@@ -47,11 +47,8 @@ if [ "$sent" != 1 ]; then
   exit 2
 fi
 
-action="$("$here/preview-auth-email.sh" "$origin" "$email" "$since")"
-case "$action" in
-  http*) ab open "$action" ;;
-  *) ab find label "Digit 1" fill "$action" ;;
-esac
+link="$("$here/preview-auth-email.sh" "$origin" "$email" "$since")"
+ab open "$link"
 
 for _ in $(seq 1 60); do
   url="$(agent-browser --session "$session" get url 2>/dev/null || true)"
