@@ -125,11 +125,11 @@ agent you use there, which brings the runtime, or `npm i -g @openartifactsai/cli
 | Other agents | off | Also speak for agents with no Open Artifacts plugin (see below). |
 | Orca command line | empty | The path to Orca's `orca` command, which opens the browser tabs; empty: found by itself. |
 
-Pi, OMP and Hermes have adapters of their own and are never taken over.
+Pi, OMP, OpenCode and Hermes have adapters of their own and are never taken over.
 
 ## Other agents
 
-An agent with no Open Artifacts plugin (OpenCode, Gemini and others) reaches Open Artifacts through an MCP server you add
+An agent with no Open Artifacts plugin (Gemini and others) reaches Open Artifacts through an MCP server you add
 yourself. The plugin does not add one: Orca would turn a plugin's server on for every agent, and an agent with its own
 Open Artifacts plugin would then have every tool twice, with artifacts made through the second copy owned by the wrong
 session.

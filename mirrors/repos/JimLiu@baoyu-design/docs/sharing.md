@@ -21,11 +21,32 @@ same daemon routes, so what you set in one shows in the other.
 
 ## From the Share panel
 
+### Sending an address or an invitation
+
+- **Copy artifact address** in the title menu or Export gives the current location, including the slide or heading
+  when available. On a site, send the address (`/a/<id>`) to someone who already has access. A public artifact opens
+  at that address for everyone. Copying an address leaves network sharing alone.
+- To invite someone new, open **Share**. With **Anyone with the link**, **Copy viewer invitation** copies this
+  artifact's active viewer link (`/s/…`). On your computer the same action is available on the live site
+  card, open or closed. A site may require sign-in. To give comment or edit access, choose that
+  role's link explicitly. If the viewer link is off, the shortcut disappears. On this network, **Share on LAN and
+  copy** explicitly starts sharing when the network is off.
+- Access from a folder is listed separately. Restricting this artifact or removing a direct grant leaves folder
+  access in place. A folder invitation covers the whole folder, including subfolders. Other collaborators see
+  the details and links they may use, without controls to change them.
+
+The Share indicator and the library's **Shared** filter count active access, including inherited access.
+A private live copy can keep syncing. A site that cannot confirm access is marked as unconfirmed.
+Site settings count published copies so you can check them before removing the site.
+
+### Choosing a site
+
 On your own computer's daemon, the panel has one card per site, in the order of the [site list](#sites): this network,
 the official site, then the sites you added. Every card starts closed, as one row: the site, where it stands (for
 example **3 links on**, **Not shared**, **Shared · live**) and, on one not shared yet, **Share**. Click a row to open its
 card; the panel keeps what you opened while it is open and forgets it when it closes. Each time it opens it reads every
-site again (its name, what it offers your account).
+site again (its name, what it offers your account). The panel and the **Add a site** preview use the built-in
+Open Artifacts icon for the official site. Other sites can supply their own icons.
 
 1. **Sign in.** A card whose site needs this computer signed in shows **Sign in**: a code, and the site's approval page in
    your browser. Approve this computer there and the card goes on by itself. On a site with both ways, live is a second
@@ -80,11 +101,11 @@ them, always in this order:
 
 ```bash
 open-artifacts site list          # one line per site; --json for the details, --fresh to read each site again
-open-artifacts site status [<site>]   # what a site offers, who you are there, how many artifacts are shared there
+open-artifacts site status [<site>]   # what a site offers, who you are there, how many artifacts are published there
 ```
 
 A `site list` line has, separated by tabs: the site's name, its own name, its address, its state, the ways it shares
-(`live`, `snapshot`), who this computer is signed in as, how many of this computer's artifacts are shared there, and
+(`live`, `snapshot`), who this computer is signed in as, how many of this computer's artifacts are published there, and
 `default` for the default site. The state is `ready`, `signed out` (sign this computer in first), `offline` (it could not
 be reached; what it offers is as last known), `unsupported` (it answers but offers nothing Open Artifacts can share to) or
 `off` (you turned it off, [below](#turning-a-site-off)).
@@ -177,7 +198,7 @@ is `link` on a snapshot and this network, and the site's own default on a live s
 | Option | Means |
 | --- | --- |
 | `--sync snapshot` / `--sync live` | How the content is kept in step ([above](#two-ways-content-is-kept-in-step)). |
-| `--access`, `--role` | The general access, and the widest role a link gives. The site decides which it offers. |
+| `--access`, `--role` | The general access and the role you want the invitation to grant, within the site's limits. |
 | `--no-copy` / `--copy` | Snapshot: whether viewers may copy it. On a snapshot already shared there, only this changes. |
 | `--auto on` / `--auto off` | Snapshot: [automatic updates](#share). On a snapshot already shared there, only this changes. |
 | `--with-type` | Live: send the artifact's type with it when the site does not have it (a type that is not built in). |
@@ -189,6 +210,14 @@ artifact on each site that is on, in the fixed order, with the way, the link, th
 `working` or `failed` with why), and the sites where it is not shared with what it could be (or why it cannot); with
 `--site` it lists that site only. A `--stop` ends the share there: a snapshot's link stops working at once, and a live
 share becomes local only again.
+
+For a first live share with `--access link`, only the requested role is enabled (viewer by default).
+Existing links keep their settings. To withdraw a link already sent, turn it off or reset it in **Share**.
+If the command cannot confirm the requested invitation, check the site's sharing settings before sending anything.
+
+`share <id> --status --site <site>` reports the live address and role switches separately. It offers only a
+confirmed viewer invitation. In `--json`, check the role's `on` and `url` in `target.links`. Other roles can be on
+without their URLs being returned. `target.url` can be the ordinary address when there is no invitation.
 
 ### Turning a share into the other way
 
@@ -433,6 +462,10 @@ outside any field, or dragged onto it, opens the same dialog with the link in it
 Make a copy. A copy that cannot be made says why in the dialog, or in a notice when the dialog was closed meanwhile.
 When a copy leaves something out (an upload claude.ai no longer has), the dialog says what before the copy opens, and
 **Open** opens it.
+
+If you start the copy in a [library folder](library.md), it goes into that folder even if you visit another one
+before the download finishes. The library asks before sharing the copy. Canceling that move leaves the new
+artifact at the top level. Closing the dialog during download lets you keep browsing and open the copy later.
 
 From the command line:
 

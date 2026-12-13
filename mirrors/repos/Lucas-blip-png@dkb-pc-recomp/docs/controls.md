@@ -303,7 +303,10 @@ game's HD vibration plays on a DualSense (USB or Bluetooth), a Switch Pro Contro
 two-motor rumble. It is off by
 default, since it also drives third-party Switch Pro pads, some of which drop with HD packets: `renhdrum = auto`
 (F1 > Controls > Detailed haptics, `DKB_RENHDRUM`) uses it, `off` (the default) never loads it; either change applies at
-the next start. A failed download is only a warning in the setup, and the game then keeps the normal rumble. Details and the
+the next start. A failed download is only a warning in the setup, and the game then keeps the normal rumble. When
+enabled, `renhdrum_speaker` (`DKB_RENHDRUM_SPEAKER`, F1 > Controls > Controller > Controller speaker volume
+(DualSense), `0..100`, default `60`, live) controls the DualSense controller speaker volume; `0` mutes the speaker
+while keeping haptic vibration and adaptive triggers. Details and the
 log lines are in [dkb-testing.md](dkb-testing.md#detailed-haptics-with-renhdrum-optional).
 
 On Linux a DualSense or Switch Pro Controller must be readable as a `/dev/hidraw*` device: install your

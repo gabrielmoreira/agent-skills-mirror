@@ -1,18 +1,18 @@
 ---
 name: parallel-goal-fleet
-description: "Use Herdr when the user requests execution by one or more Claude/Codex workers, or coordination across workers. Discussion of agents alone does not trigger this skill."
+description: "Run independent workers for a delegated task on the coordinator’s selected runtime or Herdr in a plain shell. Discussion alone starts no workers."
 ---
 
-Use Herdr to run real Claude/Codex workers on local or remote machines and finish the user's task. Optimize for useful work and short coordination.
+For a coordinator run, use Runtime in the companion coordinator skill. Check the actual host on start and resume. Follow this run's explicit choice. Use the host's visible workers when available and Herdr for plain shells. A previous run's choice does not carry over.
 
 ## Execute
 
 1. State a brief split, then start independent work together. Use only workers that help; choose concurrency from the task and actual machine load.
 2. Give each worker its objective, target machine/session, working path on that machine, deliverable, what counts as done and how to verify it, and necessary context. Keep dependencies in a short note when needed.
-3. Follow the user's model choice, or the assignment of a coordinator running this fleet. Otherwise start OpenAI/Codex workers on **GPT-6.1-Sol** (`gpt-6.1-sol`) and Claude workers on **Opus 5.5** (`claude-opus-5-5`), the defaults as of 16 Nov 2026; if the account doesn't offer one, use the closest model it does and say so. Roles and model mixes remain flexible. Pass effort explicitly by role: `medium` for implementation (`low` only for mechanical edits), `high` for planning and direction. For review of frozen work and security, run Claude workers on Opus 5.5 at `high`; for debugging, run Opus 5.5 at `high` and move a stalled diagnosis to Opus 5.5 at `xhigh` or to a Codex worker at `xhigh`. Fable is left out by default to save quota; use it when the user names it for that task. Codex workers keep `xhigh` for review of frozen work, debugging and security. Honor any model or effort the user requests. Use the exact model ID in launch commands; consult the local model catalog if a requested name is ambiguous rather than inventing an alias.
+3. Follow the user's choice and the assigned role in the companion coordinator's `references/models.md`. Without that skill, choose an available model that fits the risk and evidence. Set effort explicitly. Prefer one author for a complete feature and a different reader to verify it. For interchangeable workers compare accepted results, rework and total time before capacity.
 4. Reuse ready workers for follow-up with the selected model. If switching models requires restarting a worker, resume its saved conversation and preserve its working files. Give simultaneous Git writers separate worktrees; readers can use the relevant checkout. One coordinator integrates the results.
-5. Read the results, check the actual deliverables, and run relevant validation after integration. Add independent review when it materially helps or the user asks for it.
-6. Release resources created for this task when they are no longer needed. Preserve user work and undelivered artifacts.
+5. Collect results and verify the integrated outcome. For work across features, agree on the path before dispatch and follow the same item through the combined version. Record the first unverified step. Reuse valid checks and keep mandatory independent review.
+6. Release idle task-owned resources after collection. Keep unfinished work, standing owners and shared workspaces.
 
 ## Quick second opinion
 
@@ -36,8 +36,8 @@ Choose the browser by the actual execution environment, honoring an explicit use
 - Proceed on existing user authorization. Do not add approval rounds for routine choices or repeat permissions already granted.
 - Keep only useful coordination state: task, host/session, worker ID, model and effort, working path, and result. Keep it in a task-local note file and update it as workers finish, so it survives context compaction. IDs and agent names are scoped to one server; selecting a machine in the UI does not retarget CLI commands. Record IDs of resources you create so cleanup is precise.
 - Use short descriptive worker names. Report the split at the start and meaningful changes during long work. End under three headings, Waiting on you first: Waiting on you (anything that needs the user), What changed (result and validation), What I found; drop a heading with nothing under it.
-- Startup arguments express the selected configuration. Inspect model/UI/process details when startup fails, an actual mismatch appears, or the user requests verification.
-- No fixed worker quotas, resource-reserve formulas, mandatory model pairing, UI/version evidence gates, nonce rituals, full receipts, or automatic review/acceptance ceremonies.
+- Verify actual worker identity, model, effort and permissions. Codex readers need enforced read-only mode.
+- Keep required project checks and reviewers. The fleet adds no fixed worker count or extra approval for an authorized step.
 - Read only the reference needed for the next operation. Use known working commands; consult `--help` when syntax is uncertain or a command fails.
 
 ## References

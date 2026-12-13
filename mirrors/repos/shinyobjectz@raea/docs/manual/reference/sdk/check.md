@@ -6,7 +6,7 @@ sources: ["sdk/raea/src/check.ts", "sdk/raea/src/facts.gen.ts", "apps/direction/
 ---
 
 A check holds the work to one line. It is a system over each frame's world, the same world
-[`raea world`](../cli/world.md) prints: a caption, a footage cut, a sound cue and a 3D part are entities with
+[`raea check --world`](../cli/check.md#a-compositions-facts) prints: a caption, a footage cut, a sound cue and a 3D part are entities with
 components, so one check reads the same for any of them. It finds entities, measures, and calls `found` for each
 thing that breaks its line; it never prints. A line in a project's taste.ts names it by its path, with its values,
 and [`raea check`](../cli/check.md) runs it on every composition, on the frames it says it ranges over. A check that
@@ -312,7 +312,7 @@ type Evidence = { measure: Measure | null, by: string, }
 
 ### `Facts`
 
-A frame's facts as `raea world --json` prints them.
+A frame's facts as `raea check EDIT.tsx --world --json` prints them.
 
 | Field | Type | What it is |
 | --- | --- | --- |

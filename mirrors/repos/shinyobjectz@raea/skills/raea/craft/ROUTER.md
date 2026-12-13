@@ -85,9 +85,10 @@ People write notes in their own words, and one note can hold several asks. Befor
    rides a seat, flat type with the subject in front, a part facing what it serves, nothing of one kind on another,
    a shot held N seconds, no part of a kind) into the project's `checks/`, and name it in the ask with its `values`
    and the composition it's about (`of`). A clip is `proof: { shot, sign: true }`.
-6. `raea notes check` must show each check failing on the work as it stands. A check that passes first is refused: it
-   isn't measuring the ask, so fix the check, not the work. Only then change the work, one move per ask, and run
-   `raea notes check` again until each passes; it also cuts each clip to sign from the newest render, so render first.
+6. `raea check --only notes` must show each check failing on the work as it stands. A check that passes first is
+   refused (an error): it isn't measuring the ask, so fix the check, not the work. Only then change the work, one move
+   per ask, and run `raea check --only notes` again until each passes; it also cuts each clip to sign from the newest
+   render, so render first. `raea check EDIT.tsx` runs the asks too, beside the composition's other rules.
    `raea notes post` again shows where each ask stands. A note closes when the person retires it, never when you mark
    it done.
 

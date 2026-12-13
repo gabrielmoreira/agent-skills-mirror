@@ -7,7 +7,7 @@ metadata:
 
 # Content: Copywriting
 
-> Read .context/{project}.md first if present to align with project brand voice, ICP, positioning, and approved proof points before drafting copy.
+> Read root `{project}.md` first if present to align with project brand voice, ICP, positioning, and approved proof points before drafting copy.
 
 ## Scope and boundaries
 
@@ -51,16 +51,16 @@ metadata:
 
 ## Verification and deliverable
 
-- **Pre-delivery checks**: Confirm alignment with `.context/{project}.md`, trace every statistic, quote, or deadline to a verified source, check ad-to-page message match, verify CTA specificity/WCAG label clarity, and strip unverified percentages or artificial urgency.
+- **Pre-delivery checks**: Confirm alignment with root `{project}.md`, trace every statistic, quote, or deadline to a verified source, check ad-to-page message match, verify CTA specificity/WCAG label clarity, and strip unverified percentages or artificial urgency.
 - **Structured output**: Deliver selected framework rationale, 2-3 headline/subhead options, objection-aware body structure, and primary/secondary CTA variants, separating facts into **observed** (provided brand docs, verified metrics), **inferred** (audience pain or objection hypotheses), **proposed** (copy variants and A/B test hypotheses), and **unverified** (claims or proof needing owner confirmation).
 
 ## Primary references
 
-- https://www.ecfr.gov/current/title-16/part-465 (FTC Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465)
-- https://www.ftc.gov/business-guidance/ (FTC Business Guidance: Endorsements, Influencers, and Reviews)
-- https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context (W3C WCAG 2.2 Understanding SC 2.4.4 Link Purpose)
-- https://support.google.com/adspolicy/answer/6021546 (Google Ads Editorial Standards Policy)
-- https://www.nngroup.com/articles/how-users-read-on-the-web/ (Nielsen Norman Group: How Users Read on the Web)
+- [FTC Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465)](https://www.ecfr.gov/current/title-16/part-465)
+- [FTC Business Guidance: Endorsements, Influencers, and Reviews](https://www.ftc.gov/business-guidance/)
+- [W3C WCAG 2.2 Understanding SC 2.4.4: Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context)
+- [Google Ads Editorial Standards Policy](https://support.google.com/adspolicy/answer/6021546)
+- [Nielsen Norman Group: How Users Read on the Web](https://www.nngroup.com/articles/how-users-read-on-the-web/)
 
 ## Related Skills
 

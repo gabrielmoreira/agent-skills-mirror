@@ -1,1 +1,4 @@
-cache/repos/github.com/mastro993@fstack/skills/deslop/evals/fx-convert-comments/../order-summary-branch/place-files.sh
+#!/usr/bin/env bash
+set -eu
+cp -RL "$(dirname "$0")/files/." .
+bash ./setup-fixture.sh

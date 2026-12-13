@@ -86,7 +86,7 @@ Every PR runs these on CI (`.github/workflows/`); run them locally before pushin
 ```bash
 make validate STRICT=1     # structural validation across all harness outputs
 make garden                # drift, dead-link, stale-artifact detection
-make test                  # full pytest suite (plugin-eval + tools/tests/)
+make test                  # pytest suite, including catalog coverage
 make smoke-test            # real-CLI subprocess tests (OpenCode, Antigravity, Codex, Claude, Pi, gh skill, npx skills)
 make check-version-bumps   # every changed plugin raised its version
 ```
@@ -134,12 +134,13 @@ read [`docs/authoring.md`](docs/authoring.md) for the full guide.
 
 ## Workflow
 
-1. Open an issue first (template-driven). Use the appropriate issue template, and
-   wait for a maintainer to reply before you start the pull request.
-2. Fork the repo, branch from `main`.
-3. Make changes; run quality gates.
-4. Open a PR referencing the issue.
-5. CI must pass; reviewers approve; squash merge.
+1. For focused fixes or docs corrections, open a PR directly. For new plugins,
+   agents, skills, commands, external dependencies or broader changes, open an
+   issue and wait for a maintainer to reply. The disclosure rules still apply.
+2. Fork from `main`, run the quality gates and link any related issue in the PR.
+3. If GitHub offers **Allow edits by maintainers**, select it to let us fix
+   wording, formatting, versions or generated files on your branch.
+   We squash merge after CI and review pass.
 
 ## Reporting
 

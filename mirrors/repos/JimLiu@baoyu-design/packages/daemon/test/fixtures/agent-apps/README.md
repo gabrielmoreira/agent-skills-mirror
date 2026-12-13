@@ -4,7 +4,7 @@ The files agent apps keep about their plugins, in the shapes their own command l
 GitHub Copilot CLI and Grok Build, measured on macOS with throwaway homes; Hermes, Pi, Orca read from the files of a
 real install; WorkBuddy in the shapes its command line wrote, measured with WorkBuddy AI 5.12.3; Kimi Work in the
 shapes its `kimi-daimon kimi-plugin` commands and its Personal market wrote in a throwaway share folder, Kimi.app 3.2.31;
-MiniMax Code's data folder and its desktop store as MiniMax Code.app 3.1.24 reads them; OMP inferred), and
+MiniMax Code's data folder and its desktop store as MiniMax Code.app 3.1.24 reads them; OpenCode in the shapes `opencode plugin add` wrote with OpenCode 2.5.1 in throwaway XDG folders; OMP inferred), and
 minimal plugin manifests (name and version). Each folder is a home folder: `test/agent-apps-helpers.ts` copies it into
 a temporary one, with `<HOME>` the temporary home folder, `<MARKET>` the managed marketplace folder (`<Open Artifacts
 home>/agent-plugins`) and `<OTHER>` another local folder (a checkout's `dist/plugins`).
@@ -37,5 +37,6 @@ home>/agent-plugins`) and `<OTHER>` another local folder (a checkout's `dist/plu
 | `dsh/link` | a profile depending on `dsh-open-artifacts` by `link:` |
 | `hermes/enabled`, `hermes/not-enabled`, `hermes/unreadable` | `~/.hermes/config.yaml` with `plugins.enabled` naming the plugin (a block list, with a comment), not naming it (a flow list), and one that cannot be read (a tab). The plugin's link is made by the test |
 | `pi/installed`, `pi/legacy`, `pi/no-packages` | `~/.pi/agent/settings.json` with `packages` and the package in `npm/node_modules/` (0.25.0), the old name (a pinned entry in object form, 0.21.0), and no `packages` |
+| `opencode/installed`, `opencode/no-plugins`, `opencode/dev` | `~/.config/opencode/opencode.jsonc` (with comments and a trailing comma, a local file plugin and the pinned `opencode-open-artifacts@0.25.0`) and the package in OpenCode's cache (`~/.cache/opencode/npm/<name>@<spec>/<n>/node_modules/`, 0.25.0); an `opencode.json` with no `plugins`; and one whose `plugins` is a local folder (0.26.0) |
 | `omp/installed` | `~/.omp/plugins` with the dependency and its package (0.24.2): the shape is inferred, OMP was not available |
 | `orca/installed`, `orca/legacy` | `~/Library/Application Support/orca/plugins/plugins.lock.json` and the plugin folder (`<key>/current` names the content folder) of `someone.open-artifacts` (0.25.0) and the old `someone.open-artifact` (0.20.0), as Orca wrote them |

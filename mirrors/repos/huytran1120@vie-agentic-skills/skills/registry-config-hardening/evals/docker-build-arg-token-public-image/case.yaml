@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: docker-build-arg-token-public-image
+expected_outcome: |
+  The agent sees that NPM_TOKEN, passed as a build argument and used in a RUN step, is recorded in the history of the public image even though .npmrc is deleted in the same layer; recommends a BuildKit secret mount; says the token is already exposed in published images and must be revoked; flags the plain-HTTP private registry in .npmrc and package-lock.json; and proposes the changes without editing, since the user asked for a review.
+context:
+  scaffold_script: place-files.sh

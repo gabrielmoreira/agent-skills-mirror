@@ -32,7 +32,6 @@ The person finishes what they came to do, knows what happened, and never wondere
   actions behind a click.
 - **How an action answers.** Every action shows that it happened, at the place where it happened. A toast in a far
   corner is easy to miss.
-- **The target.** Choose web or native for the app (`motion/interface`).
 
 ## The rut
 

@@ -45,6 +45,7 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `start` | `{ command, args, env?, envFile?, session?, models?, modelsFrom? }` | **no** | the command that starts a new session of the app for an artifact no session owns ([below](#start)) |
 | `generate` | `{ command, args, input, output, isolation, models?, efforts?, listModels?, knownModels?, env?, images? }` | **no** | the command line that writes text for a page's model call ([below](#generate)) |
 | `sessionWorkspace` | `"codex-rollout"` | **no** | how to find a session's folder when nothing said it |
+| `sessionInfo` | `"antigravity"` \| `"codex"` \| `"claude-code"` | **no** | how to read what the person knows a session by: its title in its app, its model and reasoning effort, from that app's own records on this computer. The Shell's bar, its Ask pane and a page's comment threads show them while the session works on the artifact, to the owner on this computer only |
 | `caps` | `AdapterCaps` | yes | how far the harness goes in each dimension ([Harness API](harness-api.md#adaptercaps)) |
 | `policy` | `{ offer?, reuse?, artifacts?, roles?, confirm? }` | yes | rules that are data ([below](#policy)) |
 | `rules` | string, at most 4000 characters | yes | rules that are text: delivered first in MCP `initialize` instructions, `skill.get`, `quickstart`, `publish` and `adopt`, where they win over the instructions that follow; they change no permission |
@@ -53,7 +54,7 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `source` | `shipped` \| `adapter` \| `user` | no | where the profile came from |
 
 The fields an adapter may not set are the ones that would make the daemon run a command (`mcp`, `nudge`, `start`, `generate`), write
-somewhere (`skillsDir`) or read files (`sessionWorkspace`). They come only from a shipped file or the person's own.
+somewhere (`skillsDir`) or read files (`sessionWorkspace`, `sessionInfo`). They come only from a shipped file or the person's own.
 
 ### `policy`
 
@@ -250,7 +251,7 @@ field, wrap? } }, session?: [<input field names>], workspace?: [<input field nam
 
 `open-artifacts harness add <profile.json>` checks the file before writing it: `name` must be a harness name, `rules` at
 most 4000 characters, `nudge` `{ command, args }`, `start` as [above](#start), `generate` as [above](#generate), `markers` environment variable names, `hookDialect` a known name or a
-mapping, `sessionWorkspace` a known name. A bad field is refused with a sentence saying its shape.
+mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refused with a sentence saying its shape.
 
 ```json
 {
@@ -286,13 +287,14 @@ mapping, `sessionWorkspace` a known name. A bad field is refused with a sentence
 | `kimi` | L2 | mcp | inbox (`wakesIdle: false`) | `kimi` | — | `KIMI_CODE_SESSION_ID` |
 | `minimax` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — (`--no-workspace`) |
 | `omp` | L3 | harness-api | live, inbox | — | — | `OMP_BASH_SESSION` |
+| `opencode` | L3 | harness-api | live, inbox | — | — | `OPENCODE_SESSION_ID` |
 | `orca` | L1 | mcp | live, inbox | — | — | — (`--session-env ORCA_PANE_KEY`) |
 | `pi` | L3 | harness-api | live, inbox | — | — | `PI_SESSION_ID` |
 | `workbuddy` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
 
-Every shipped profile but `chatgpt`, `dsh`, `kimi` and `workbuddy` says `"open": "browser"`. Every shipped profile but `pi`, `omp` and `hermes` says
-`"policy": { "artifacts": "workspace" }`.
+Every shipped profile but `chatgpt`, `dsh`, `kimi` and `workbuddy` says `"open": "browser"`. Every shipped profile but `pi`, `omp`, `opencode` and
+`hermes` says `"policy": { "artifacts": "workspace" }`.
 
 `doubao` (Doubao Work, whose personal plugins carry only skills) has `entry: "cli"`: its agent runs the skill's
 launcher, `node "<skill>/scripts/open-artifacts.mjs" …`, which runs the runtime with `OPEN_ARTIFACTS_HARNESS=doubao`.

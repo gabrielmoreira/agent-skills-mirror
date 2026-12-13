@@ -115,7 +115,7 @@ Determine which scenario applies:
 - **Every domestic/DIRECT-rule site fails at once (TLS `unexpected EOF` mid-handshake, proxy-port CONNECT returns 503, Node CLIs report `UNKNOWN_CERTIFICATE_VERIFICATION_ERROR`) while proxied overseas sites keep working** → TUN DIRECT split-brain (Step 2J)
 - **One hostname fails after a DNS/delegation move while other sites work** → read [single-host DNS migration](references/single-host-dns-migration.md) before diagnosing a broken forwarding plane or restarting a shared tunnel.
 - **Everything on macOS fails at once — domestic AND overseas, and even Step 2J's real-IP probe fails** → do not declare an outage yet; run the physical-interface discriminator in "TUN full-stall vs genuine outage" (above Step 2A)
-- **Shadowrocket 一打开就高速开关，或 `neagent`/PlugInKit 反复报 `Failed to start extension` / `could not acquire startup assertion`** → 先按 [Network Extension state and stale-listener recovery](references/network_change_recovery.md#network-extension-state-and-stale-listener-recovery) 对齐实际 actor、扩展生命周期与精确 listener；不要先重启所有 watchdog 或相邻 daemon
+- **Shadowrocket 一打开就高速开关；`neagent`/PlugInKit 反复报 `Failed to start extension` / `could not acquire startup assertion`；或 VPN Connected、TUN 请求成功但原消费地址（如 `127.0.0.1:<port>`）没有精确 listener / 实际请求仍失败** → 先按 [Network Extension state and stale-listener recovery](references/network_change_recovery.md#network-extension-state-and-stale-listener-recovery) 对齐实际 actor、动态 per-PID launchd owner、扩展生命周期、FD 证据与精确 listener；不要先重启所有 watchdog 或相邻 daemon，也不要用替代地址或 TUN 成功替代原消费路径验收
 - **SSH connects but `operation not permitted`** → Tailscale SSH config issue (Step 4)
 - **SSH connects but `be-child ssh` exits code 1** → WSL snap sandbox issue (Step 5)
 - **TCP port 22 reachable (`nc -z` succeeds) but SSH fails with `kex_exchange_identification: Connection closed`** → Tailscale SSH proxy intercept on WSL (Step 5A)
@@ -384,8 +384,24 @@ window; they do not prove host health. Verify the original authenticated command
 example, `hostname; id -un`) and then the original workload. `tailscale nc` carries a TCP
 stream only; it does not establish UDP or arbitrary application connectivity.
 
-If the management path still fails, try an existing authorized jump host with
-a per-command SSH route and strict host-key checks for both hops. Confirm the
+If the management path still fails — including roaming behind a high-latency TUN/DERP
+(`tailscale netcheck` nearest DERP >800ms) where `tailscale ping` to some peers still
+works yet IPv4 SSH, IPv6 SSH, and `Tailscale nc` all time out at TCP/banner exchange —
+try an existing authorized public-IP jump host that is also a member of the same tailnet,
+using a per-command SSH route with strict host-key checks on both hops:
+
+```bash
+ssh -J <jump-user>@<public-jump-host> \
+  -o BatchMode=yes -o StrictHostKeyChecking=yes \
+  -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=25 \
+  <target-user>@<target-tailnet-ip> 'hostname; id -un; uname -a'
+```
+
+This bypasses the local client's degraded Tailscale egress and uses the jump host's own
+DERP leg. Keep `-o ControlMaster=no` on the tailnet leg (avoiding head-of-line mux stalls
+during DERP flapping) while reusing any existing `ControlMaster` configured for the
+public jump host, and avoid launching concurrent parallel `ssh -J` connections over the
+same DERP leg (which can trigger transient banner-exchange timeouts). Confirm the
 original target's identity and read-only command. Verify the guest's proxy
 separately if the workload also failed.
 

@@ -13,11 +13,14 @@
 - **Structured sections & outline**: Organize slides into named sections with descriptions visible in the overview grid.
 - **Speaker notes, builds & transitions**: Add per-slide speaker notes (`<aside>`), step-by-step element builds, and slide transitions.
 - **Presenter mode** supports full screen, this window, or a separate presentation window, with keyboard navigation and optional speaker notes.
+- **Text styles**: the Theme panel lists every text style the deck uses (its font, weight and size, with how many texts use it). Change a style's font, weight, size, line height or letter spacing there and every text in that style changes with it.
 - **Design System integration**: Install a [Design System](design-system.md) artifact so its brand colors, text styles, and font files appear in the editor pickers and slides stay on-brand.
 - **Custom fonts & media**: Load Google Fonts or uploaded font files (`.woff2`, `.woff`, `.ttf`, `.otf`), plus uploaded images and video clips (`.mp4`/`.webm`).
+- **Languages & right to left**: A slide names its language (`lang`), and a heading or paragraph in another language keeps its own, so it is read and exported correctly. Arabic, Hebrew, Persian and Urdu slides run right to left (`dir="rtl"`), on the stage and in PowerPoint.
+- **Alt text**: Select one picture to describe it under **Alt text** in Properties, or tick **Decorative** so screen readers skip it (unticking brings the description back). A picture added on the page has no description until someone writes one, and `check` reminds the agent; replacing a picture clears the old description.
 - **Polygon clipping** supports arbitrary polygons on panels and photos with px, percentage and mixed `calc()` coordinates. Simple panels and photos export as editable PowerPoint shapes and pictures.
-- **Collaboration & history**: Pin comments directly onto slides, send threads back to your agent, and browse/restore version history. When a collaborator or agent is available, the **People here** card beside **Download** opens the follow menu.
-- **Exports**: Export to **PDF**, **PowerPoint (`.pptx`)**, standalone **HTML**, or **PNG** images from **Download** or **Share → Export**.
+- **Collaboration & history**: Pin comments directly onto slides, or in comment mode circle, underline or point an arrow at something with the mouse or a pen (the comment says what you marked), send threads back to your agent, and browse/restore version history. The **People here** card appears beside **Download** only while another person has the deck open. Click their avatar to open the follow menu.
+- **Exports**: Export to **PDF**, **PowerPoint (`.pptx`)**, standalone **HTML**, or **PNG** images from **Download** or **Share → Export**, or **Print…** one slide to a page.
 
 ## How to use (for users)
 
@@ -27,19 +30,21 @@
 /open-artifacts slides a 10-slide Q3 engineering review in 4:3 using our Acme design system
 ```
 
-Or start with no agent: on the home page, click the **Slides** tile under **Make something new** (rename it later from its card). A deck with no slides opens in its editor; click **Add slide** in the middle of the stage, pick a layout (Blank, Title, Section, Bullets and more), and edit it yourself. What you **Send to agent** waits until a session takes the deck.
+Or start with no agent: on the home page, click the **Slides** tile under **Make something new** (rename it later from its card). A deck with no slides opens on **Start your deck**: choose a first slide (Title, Bullets, Image + caption, Blank, or a design system's own), or ask the agent. While that is the deck's only slide, a **Change layout** row under it swaps it for another layout and keeps what you typed into its first text. Ask the agent then and it fills in your slide, keeping the heading you typed. What you **Send to agent** waits until a session takes the deck.
 
 ### Edit, review & export
 - **Direct edits**: Click text to edit inline, rearrange slides in the left rail or section overview, and open speaker notes at the bottom.
-- **Where things are**: the left rail is headed by **+** (Add slide) and **View**; **Download**, **Present**, the properties toggle and the zoom share a card at the top-right. The bottom toolbar inserts text, an image or video from your computer, a **Video** (upload a clip or embed a video link), a table or a shape, and its **Comment** button (or **C**) turns comment mode on with the **All comments** panel at the right, the stage narrowing beside it. The arrow keys step to the previous or next slide.
+- **Where things are**: the left rail is headed by **+** (Add slide) and **View**; **Download**, **Present**, the properties toggle and the zoom share a card at the top-right. The bottom toolbar inserts text, **Media** (an image, a video clip, or a link to a YouTube, Vimeo, Loom or Google Drive video), a table or a shape (the button adds the last shape used; its arrow lists them all), and its **Comment** button (or **C**) turns comment mode on with the **All comments** panel at the right, the stage narrowing beside it. The arrow keys step to the previous or next slide, as do the arrows beside the zoom, which show where you are (`3 / 12`). **⇧⌘0** switches between the slide and the Canvas view. **⌘/** (or **?**) lists the keyboard shortcuts; its **Single-key shortcuts** switch turns off the keys that work without ⌘ or Ctrl.
+- **Tables**: the handles on a selected table's rows and columns open **Row options** or **Column options** (add, move, delete, header row); drag a handle to move the row or column, and Shift- or ⌘-click handles to pick several.
+- **Text and objects**: a selected picture or video has **Download image** or **Download video** in Properties. **Bring forward** and **Send backward** move one object a step; with three or more selected, **Distribute horizontally** and **Distribute vertically** space them evenly.
 - **Narrow windows**: under about 1000px wide the slide rail hides and **Add slide** and **View** move to a card at the top-left of the stage (**View › Slide thumbnails** still shows the rail).
-- **Present** opens the show from the current slide. Use its menu to choose **Full screen**, **This window** or **New window**, and turn on **Speaker notes** if the deck has notes. With **New window**, the original window shows the speaker view. If the browser blocks the new window, the show plays in the current one. While you present, everyone following you turns with the show in their own editor; starting a show of your own stops following.
-- **Videos**: a round play button marks a video on the stage and in the thumbnails. While presenting, an uploaded clip starts with its slide; move over it for a bar at its bottom-left (restart, play or pause, sound), and click it to pause or play without turning the slide. A YouTube, Vimeo, Loom or Google Drive video shows its still and a play button, and its player loads, playing, once you click it.
+- **Present** opens the show from the current slide. Click the down arrow beside **Present** to choose **Full screen**, **This window** or **New window**, and turn on **Speaker notes** if the deck has notes. With **New window**, the original window shows the speaker view. If the browser blocks the new window, the show plays in the current one. While you present, everyone following you turns with the show in their own editor; starting a show of your own stops following.
+- **Videos**: a round play button marks a video on the stage and in the thumbnails; in the editor a clip shows its cover image until you play it. A clip you add plays its sound, plays once and, when presenting, waits for a click (change these in Properties). While presenting, a clip set to start with its slide does so; one that waits starts on a click or on the next step forward. Move over a playing clip for a bar at its bottom-left (restart, play or pause, sound), and click it to pause or play without turning the slide. A YouTube, Vimeo, Loom or Google Drive video shows its still and a play button, and its player loads, playing, once you click it.
 - **Request changes from your agent**: Pin a comment on a slide (e.g. *"simplify this comparison table into 3 bullets"*), then click **Send to agent**.
 - **Live updates**: Slides your agent writes appear in place. If the connection drops, what changed meanwhile is merged once it is back.
 - **Link to a specific slide**: Add `#slide-<number>` to the artifact URL (e.g. `#slide-3`).
-- Click the zoom percentage to fit the slide or choose a preset. The menu shows the current percentage and disables presets outside the slide’s zoom range.
-- **Download** opens the format menu. Choose PDF, PowerPoint or HTML for the deck, or PNG for the current slide.
+- Click the zoom percentage to zoom in or out, fit the slide, zoom to the selection or see it at 100%.
+- **Download** opens the format menu. Choose PDF, PowerPoint or HTML for the deck, or PNG for the current slide. **Print…** opens the browser's print dialog with one slide to a page. While a file is being made, **Exporting…** stays in the corner; close it (**Cancel export**) to stop.
 
 ### Bring a deck over from claude.ai
 
@@ -71,7 +76,7 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
   - `project/deck.css` — shared CSS variables and reusable layout classes (no `@import`).
   - `project/slides/<id>.html` — one file per slide containing exactly one `<section id="<id>">...</section>` (optional `<aside>` last child for speaker notes; no `<html>`/`<head>`/`<body>`).
   - `project/ds/<folder>/` — copied design system `tokens.json`, fonts, and assets when a design system is installed.
-- **Limits**: Up to 500 slides; up to 1 MB per slide; up to 4 custom font faces; uploaded media up to 25 MB each.
+- **Limits**: Up to 500 slides; up to 1 MB per slide; up to 4 custom font faces; uploaded media up to 25 MB each (a video clip added on the page of this computer, up to 32 MB).
 - **From claude.ai**: a link to a slide deck shared publicly on claude.ai becomes a slides artifact with `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}`; the result's `notes` name any upload left out ([Bring a deck over from claude.ai](#bring-a-deck-over-from-claudeai)).
 
 ### Polygon shapes and picture frames

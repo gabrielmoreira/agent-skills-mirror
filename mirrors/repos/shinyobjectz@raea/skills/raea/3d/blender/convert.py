@@ -4,30 +4,10 @@
 # else the maps in --textures DIR (or a textures/ folder beside it) found by their usual names (diff or albedo or
 # basecolor, nor_gl or normal, rough, metal, ao). --unit auto scales a model whose biggest side is over 50 (authored in
 # centimetres or millimetres) to metres. Float maps (EXR) are written as 8-bit and every map is scaled down to
-# --max-texture pixels a side (2048; 1024 for a prop seen from metres away). Then: raea gen check OUT.glb --h HEIGHT.
-import bpy, sys, os, json, glob
-
-NAME = "convert.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def opt(a, k, d=None):
-    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
+# --max-texture pixels a side (2048; 1024 for a prop seen from metres away). Then: raea check OUT.glb --h HEIGHT.
+import bpy, sys, os, glob
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, opt, sidecar, meshes, save
 
 
 def load(src):
@@ -41,17 +21,6 @@ def load(src):
     if op is None:
         fail(f"can't read .{ext} (FBX, OBJ, .blend, glTF, STL, PLY)")
     op(filepath=src)
-
-
-def save(out, src, side, step):
-    meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-    if not meshes:
-        fail("no mesh to write")
-    bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_apply=True, export_yup=True)
-    steps = list(side.get("steps", [])) + [step]
-    json.dump({**side, "steps": steps}, open(out + ".json", "w"), indent=2)
-    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes)
-    print(f"APPLIED  {NAME}: {out} ({len(meshes)} meshes, {tris} triangles), licence in {out}.json")
 
 
 KINDS = {"base": ("diff", "albedo", "basecolor", "base_color", "color", "col"), "normal": ("nor_gl", "normal_gl", "normal", "nor"),
@@ -131,16 +100,16 @@ def main():
         fail(f"no file {src}")
     side = sidecar(src)
     load(src)
-    meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-    if not meshes:
+    ms = meshes()
+    if not ms:
         fail(f"{src} holds no mesh")
     for o in bpy.context.scene.objects:
         o.select_set(o.type in ("MESH", "EMPTY", "ARMATURE"))
-    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.context.view_layer.objects.active = ms[0]
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     # units: a model authored in centimetres is 100 times too big
     unit = opt(a, "--unit", "auto")
-    big = max(max(o.dimensions) for o in meshes)
+    big = max(max(o.dimensions) for o in ms)
     s = {"m": 1.0, "cm": 0.01, "mm": 0.001}.get(unit, 0.01 if big > 50 else 1.0)
     if s != 1.0:
         for o in bpy.context.scene.objects:
@@ -149,13 +118,15 @@ def main():
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     folder = opt(a, "--textures") or os.path.join(os.path.dirname(src), "textures")
     found = maps(folder) if os.path.isdir(folder) else {}
-    wired = sum(wire(m, found) for m in {s.material for o in meshes for s in o.material_slots if s.material}) if found else 0
+    wired = sum(wire(m, found) for m in {s.material for o in ms for s in o.material_slots if s.material}) if found else 0
     shrunk = shrink(int(opt(a, "--max-texture", "2048")))
     # an image packed in the file (a .glb's own textures) has no path and isn't missing
     missing = [i.filepath for i in bpy.data.images if i.source == "FILE" and not i.packed_file and not os.path.isfile(bpy.path.abspath(i.filepath))]
     if missing and not found:
         fail(f"textures it names are missing ({', '.join(missing[:3])}): give --textures DIR")
-    save(out, src, side, {"script": NAME, "from": os.path.basename(src), "scale": s, "texturesWired": wired, "texturesShrunk": shrunk})
+    save(out, side, {"script": NAME, "from": os.path.basename(src), "scale": s, "texturesWired": wired, "texturesShrunk": shrunk}, export_apply=True)
+    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in ms)
+    print(f"APPLIED  {NAME}: {out} ({len(ms)} meshes, {tris} triangles), licence in {out}.json")
 
 
 main()

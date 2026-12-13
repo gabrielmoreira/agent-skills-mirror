@@ -1141,6 +1141,9 @@ Every event also carries `event` (its name) and `at` (an ISO time). `artifact` i
 | `agent.requested` | `artifact`, `by`, `owner`, `text`, `label?` |
 | `audit` | `action`, `actor`, `artifact`, `detail`: every audit entry except the plugin's own |
 
+A change in inherited access can affect many artifacts at once. To follow those changes, watch folder audit
+events too. An artifact's direct settings can stay the same throughout a move or a change of folder membership.
+
 Library folders send no `share.changed` or `share.invited` event, and no invitation e-mail: those carry an artifact,
 and a folder's sharing is about a folder. A plugin that wants to know sees it in the `audit` event: `folder.create`,
 `folder.rename`, `folder.update` (a description or home page), `folder.delete` and `folder.join` (someone opened a
@@ -1234,6 +1237,10 @@ throw. It must answer at once: a promise is a problem too. The `description` sho
   sign-in page on a page visit, a 401 `sign_in_refused` with the reason on the API. Other sign-in methods still work.
 
 ### Roles and caching
+
+A role alone cannot tell a client whether an editor can ask the agent or a viewer can export. The site applies
+the artifact's sharing settings to the effective role. Use the caller's permissions from the artifact detail
+response and refresh them when access changes.
 
 The site works out a role from its own shares, then asks each plugin with `authz.role` in list order; each sees the
 role so far. The final answer is reused for the same person, artifact and site role for the smallest

@@ -25,7 +25,7 @@ Licences change: read the source's own licence page again on the day you take fr
   | a Godot scene or mesh resource | `bevy/godot-projects` |
   | USD only | convert.py doesn't read USD: take the glTF or FBX download where the source offers one |
 
-- **Check every one:** `raea gen check media/OUT.glb --h REAL_HEIGHT`. Scans come in the scanner's units, so give the
+- **Check every one:** `raea check media/OUT.glb --h REAL_HEIGHT`. Scans come in the scanner's units, so give the
   real height; `-o FIXED.glb` writes it fitted, standing on its origin.
 - **Credits.** A film or page that uses CC BY assets lists each sidecar's `credit` and `license` where its credits go.
 
@@ -114,17 +114,17 @@ first. The sidecar is what lets anyone check that later, and what a film's credi
 - **A repository's licence taken for its art.** MIT on a demo's code says nothing about its models
   (`bevy/godot-projects` has two that differ).
 - **A research licence that reads like an open one.** ALab and the Kitchen Set download freely and forbid production use.
-- **A `.glb` that isn't whole.** A game kit's `.glb` can name a texture file beside it. `raea gen check` passes it and
+- **A `.glb` that isn't whole.** A game kit's `.glb` can name a texture file beside it. `raea check MODEL.glb` passes it and
   the render then refuses it for the missing path. Run convert.py on it where it sits in the kit, which packs the
   texture in, unless it has clips (the table above).
-- **A compressed `.glb`.** `raea gen check` reports `KHR_draco_mesh_compression` as an error and names convert.py.
+- **A compressed `.glb`.** `raea check MODEL.glb` reports `KHR_draco_mesh_compression` as an error and names convert.py.
 - **A scan placed at the size it came.** A Smithsonian chair measured 9.6 m tall as downloaded. Pass `--h`.
 - **`curl` without `-L` on blender.org's demo links,** which answer with a page: the files are under
   `https://download.blender.org/demo/`.
 
 ## Example: a Poly Haven stool, fetched, converted and checked
 
-Run end to end for this guide on 2026-11-10 (676 triangles, 0.385 x 0.579 x 0.406 m, `raea gen check`: 0 errors).
+Run end to end for this guide on 2026-11-10 (676 triangles, 0.385 x 0.579 x 0.406 m, `raea check MODEL.glb`: 0 errors).
 The same steps were run on an ambientCG apple (its OBJ) and a Smithsonian side chair (Draco-compressed, 9.6 m as
 downloaded).
 
@@ -148,7 +148,7 @@ curl -fsS -A "$ua" "https://api.polyhaven.com/info/$id" |
 ```sh
 bash blender/polyhaven.sh painted_wooden_stool 1k
 raea blender run blender/convert.py src/painted_wooden_stool/painted_wooden_stool_1k.gltf media/stool.glb --max-texture 1024
-raea gen check media/stool.glb --h 0.58
+raea check media/stool.glb --h 0.58
 ```
 
 `media/stool.glb.json` then reads

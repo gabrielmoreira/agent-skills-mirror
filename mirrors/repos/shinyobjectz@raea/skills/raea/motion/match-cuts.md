@@ -164,7 +164,7 @@ cut.
 - **A hook made of many parts.** A ring of candles or a spray of sparks is measured by its one part nearest the
   place. Name the part that leads the eye.
 - **A hook's size.** It measures where a hook is, not how big. Keep sizes close across a cut by hand (below).
-- **A 2D graphic that isn't text.** raea world has no box for one. Hook a text by its words, or a part in the 3D.
+- **A 2D graphic that isn't text.** The world (`raea check --world`) has no box for one. Hook a text by its words, or a part in the 3D.
 
 ## Common mistakes
 

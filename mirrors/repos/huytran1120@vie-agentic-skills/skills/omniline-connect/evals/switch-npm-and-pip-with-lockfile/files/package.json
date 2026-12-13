@@ -1,0 +1,9 @@
+{
+  "name": "ledger-api",
+  "version": "0.9.0",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

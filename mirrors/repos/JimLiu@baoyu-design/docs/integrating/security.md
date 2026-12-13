@@ -96,7 +96,7 @@ no.
   instructions".
 - Page context (`view.context`) starts with a line saying it is data from the page. Only the owner session may read it.
 - An adapter cannot set the profile fields that run commands or point at files: `nudge`, `mcp`, `skillsDir`,
-  `sessionWorkspace` come only from a profile that ships with Open Artifacts or that the person added.
+  `sessionWorkspace`, `sessionInfo` come only from a profile that ships with Open Artifacts or that the person added.
 - A nudge runs without a shell, its arguments filled in as separate words. On Windows only an `.exe` runs.
 - A remote type never gets a path on this computer, a secret, or a followed redirect, and its answers are size-capped.
 - Runtime updates are refused unless their sha512 matches the registry's integrity digest.

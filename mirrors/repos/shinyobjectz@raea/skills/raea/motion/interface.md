@@ -1,7 +1,7 @@
 # Interfaces: an app on @raea/ui, built state by state and checked by walking it
 
 `modes/tool` says what an interface has to do for the person using it; this file is how to build one in raea and
-show that it does. The verbs and the two targets are in the raea skill's "Apps: web or native".
+show that it does. The verbs are in the raea skill's "Apps".
 
 ## What to do
 
@@ -18,10 +18,8 @@ show that it does. The verbs and the two targets are in the raea skill's "Apps: 
   Keyboard reaches every action in reading order; Enter and Escape do what they do everywhere.
 - Style with Tailwind classes or the brand's `--brand-*` variables (`motion/brand`), one accent for what can be acted
   on, `dark:` for the system's appearance. Real content: real names, real lengths, real numbers.
-- Write `steps` that walk the task the way the person would, through every state, and run the check on each target
-  the app should run on:
-  `raea app check app.tsx --png out/` (and `--target native` too, when native is meant). Read every PNG and
-  tree.json: each state looks designed, nothing is cut off, every control has its role and label.
+- Write `steps` that walk the task the way the person would, through every state, and run the check:
+  `raea app check app.tsx --png out/`. Read every PNG and tree.json: each state looks designed, nothing is cut off, every control has its role and label.
 - A note on an app is a move like any other (`adapt` for sizes, `clarify` for words, `harden` for the states that
   break, `optimize` for speed): read the move before changing the file.
 
@@ -38,8 +36,6 @@ screen reader and an agent driving the app see, so a control missing its role or
 - An empty state that is a blank area, or the words "No items" with nothing to do next.
 - A `<div onClick>` for a button: no role, no label, not reachable by Tab.
 - Placeholder content (Lorem ipsum, "Item 1", "John Doe") that hides how real lengths break the layout.
-- Grid on the native target, or a prop native doesn't map: the check lists it in unmapped.json. Change it, or keep the
-  app on web.
 - A layout that only works at the size it opens at; resize to `minSize` in the steps' window or check with `--size`.
 
 ## Example: a list app whose steps walk every state

@@ -26,7 +26,7 @@ overview with the core rules every composition keeps, so read it first.
   input"`, `list "AI prompt"`, `list terminal`, `list template`, `list text/reveal`. `raea make component show NAME`
   says what it draws, when to use it and when not, and its props with their defaults (`--json` for either); `raea make
   component add NAME` copies it into components/, yours to change; `--shared` puts it in the workspace's
-  shared/components/ for every project to import as `@shared/components/NAME`. `raea part` is the old name.
+  shared/components/ for every project to import as `@shared/components/NAME`.
 - `raea render EDIT.tsx --at A,B -o frames/` for stills to look at; `--alpha` for transparent PNGs to overlay in
   another editor.
 

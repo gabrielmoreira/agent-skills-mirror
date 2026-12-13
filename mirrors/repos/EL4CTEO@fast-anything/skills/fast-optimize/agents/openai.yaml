@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize in place"
+  short_description: "Improve a hotspot in its original language"
+  default_prompt: "Use $fast-optimize to speed up this workload while keeping its language."

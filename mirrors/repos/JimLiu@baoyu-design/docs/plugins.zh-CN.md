@@ -1061,6 +1061,8 @@ capabilities({ principal }, ctx) {
 | `agent.requested` | `artifact`、`by`、`owner`、`text`、`label?` |
 | `audit` | `action`、`actor`、`artifact`、`detail`：每条审计记录，插件自己写的除外 |
 
+移动作品或改动文件夹成员时，可能一次改变多件作品的继承权限，而作品本身的分享设置可以保持不变。要跟踪这些变化，还要看文件夹的审计事件。
+
 文件夹不会发出 `share.changed` 或 `share.invited` 事件，也不会发邀请邮件：这两个事件带的是作品，而文件夹的共享是关于文件夹的。插件想知道，从 `audit` 事件里看：
 `folder.create`、`folder.rename`、`folder.update`（简介或主页）、`folder.delete`、`folder.join`（有人打开了文件夹的链接；填名字加入时 actor 是访客）、
 `folder.share`（`detail` 里有文件夹、它的所有者、请求的内容：`access`、`members`、`links`、`reset`、`guests`，以及 `via`）和 `folder.move`
@@ -1150,6 +1152,8 @@ validate(config) {                          // optional, synchronous
   401 `sign_in_refused` 和原因。其他登录方式照常能用。
 
 ### 角色和缓存
+
+站点结合实际角色和作品的分享设置，判断编辑者能否向助手发消息、查看者能否导出。客户端应读取作品详情中当前访问者的权限，访问设置变化时重新获取。
 
 站点先根据自己的分享设置算出角色，再按列表顺序用 `authz.role` 问每个插件；每个插件都看到当前的角色。最终答复会按同一个人、
 同一个作品、同一个站点角色复用，复用时长是被问到的插件里最小的 `cacheSeconds`（列表项的 `cacheSeconds`，没有就用插件的

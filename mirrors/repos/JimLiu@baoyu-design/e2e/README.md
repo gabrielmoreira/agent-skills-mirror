@@ -74,16 +74,16 @@ and `library-import-link.test.mjs` use it. Nothing calls claude.ai.
 
 `lib/fake-agent-apps.mjs` stands in for the plugin commands of Claude Code, Codex, GitHub Copilot CLI, Grok Build,
 WorkBuddy (the command line inside the app: it runs only with `CODEBUDDY_FORCE_LITE_WB_BUNDLE=1` and
-`CODEBUDDY_CONFIG_DIR`, and writes its files in that folder), Hermes Agent, Pi, OMP, Devin, Orca, DeepSeek Harness
+`CODEBUDDY_CONFIG_DIR`, and writes its files in that folder), Hermes Agent, Pi, OMP, OpenCode, Devin, Orca, DeepSeek Harness
 (the app's `dsh`, and npm's as `dsh-cli`: it refuses the desktop profile and needs a `pnpm` on PATH) and Kimi Work
 (its `kimi-daimon`: it runs only with `DAIMON_BUNDLE_NODE_BIN` or `--node`, and registers a folder in the Personal
 market of the share folder it is given; `clickKimiInstall` stands in for the person's click on + or Update), and for
 `node` rendering a skill and `ps`, for the unit tests: each writes its registry under the home folder it is given, in
 the shapes and with the exit codes the real ones have (`packages/daemon/test/fixtures/agent-apps/`; OMP's from its
-source, Devin's and WorkBuddy's sign-in refusals as measured, Orca's `--json` answers and its approval as its command
+source, OpenCode's as measured with 2.5.1 (its `FAKE_OPENCODE_VERSION` says another; below 2 it has no `plugin`), Devin's and WorkBuddy's sign-in refusals as measured, Orca's `--json` answers and its approval as its command
 line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its argv to `$FAKE_AGENT_LOG`.
 `agents.test.mjs` puts a `claude`, `codex`, `copilot` and `grok` script running it on PATH (and `hermes`, `pi`, `omp`,
-`devin`, and on macOS fake `Orca.app` and `DeepSeek Harness.app`, in (i); a `workbuddy` script named by
+`devin`, an `opencode` (version 1 first, then 2), and on macOS fake `Orca.app` and `DeepSeek Harness.app`, in (i); a `workbuddy` script named by
 `OPEN_ARTIFACTS_WORKBUDDY_BIN`, in (j); a fake `Kimi.app` with `kimi-daimon` and the Node.js it runs with inside, in
 (l)); the engine's unit tests (`packages/daemon/test/agent-apps-*.test.ts`) run it in process.
 
@@ -148,7 +148,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
   - a comment in the Shell's comment layer: the box stops at 4,096 characters (its `maxLength`); 1,366 CJK characters (4,098 bytes of UTF-8) are not sent, the page says "That comment is too long." and the draft stays; a short comment is then saved to `comments.json` and listed in the comments panel (as the owner and as a commenter by link);
   - the canvas toolbar starts at the bottom, with nothing kept; the Shell's artifact menu moves it to the top and back ("Move toolbar to top" / "Move toolbar to bottom"), and the choice is kept in `localStorage`; at the bottom the toolbar has Comment, which turns comment mode on and off, and at the top it has none;
   - Prototype view (the View switch's second segment) shows only the first interactive artboard, running: a click counts up in it, its link shows the next screen alone, and the screen menu lists the two interactive artboards but not the static one. Fill shows the screen in place of the canvas, without the foot toolbar or the zoom menu, and Fit brings the canvas back; opening the properties panel stops the screen (the Fill/Fit switch goes), and Canvas shows all three artboards and the page switcher again;
-  - an artboard title's controls: an interactive artboard shows Export and a PLAY button whose menu offers Play on canvas and Play full screen, a still one shows Open full window and Export (both after Tweaks, when the artboard has tweaks); Play on canvas turns PLAY into EDIT, which stops it and selects the artboard; the Export menu lists PNG 1×, PNG 2×, PDF, HTML, All artboards (.pdf and .png), Selected artboards and Entire project; Open full window shows the focused view, and Play full screen opens Prototype view on that artboard;
+  - an artboard title's controls: an interactive artboard shows Play full screen, Export, Reset prototype and Play on canvas, a still one shows Open full window and Export (both after Tweaks, when the artboard has tweaks); Play on canvas turns into EDIT, which stops it and selects the artboard; the Export menu lists PNG 1×, PNG 2×, PDF, HTML, All artboards (.pdf, and .png in a .zip) and Entire project (Selected artboards only while two or more are selected), each format in its description; Open full window shows the focused view, and Play full screen opens Prototype view on that artboard;
   - a board that throws shows its error, and "Ask agent to fix" sends it (`wait` receives the title and the error);
   - "1 error" at the top right lists the artboards with errors and its "Ask agent to fix" sends them all; closing an artboard's error notice leaves a mark in its name strip that brings it back;
   - a pasted image is uploaded and becomes an image note in `canvas.json`;
@@ -174,6 +174,9 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
   - an artboard whose root element covers the page with `background: rgb(30, 60, 90)`: its Background row reads that, a box's fill pasted on it with ⌥⌘V goes into the root's style and shows (⌘Z takes it back), and its properties pasted on another artboard give that page the same background. Before, the row read white and the paste went into a `body` rule under the root;
   - a rectangle drawn over a row of an `sc-for` list while editing the artboard goes outside the repeat and shows once; Shift-drawn rectangles on the canvas at a fractional zoom are square. Before, the drawing went into the row's template and showed in every row, and a square could come out a pixel off;
   - "8 16" typed in the Padding field says "Nothing changed. Padding takes a number in px.", and "1,5" in Line height says "Nothing changed. Line height takes a number only."; the file stays as it was. Before, the space and the comma were dropped, so they were written as 816 px and 15.
+  - a picture pasted while an element with `data-picture-slot` is selected, and another dropped on a slot, each become an `<img>` that fills the slot's box, the slot mark is gone from the page, and no image note is added;
+  - with nothing selected, N selects the first artboard of the page in reading order and N again the next; at the last one it says "This is the last artboard", and ⇧N goes back. The zoom menu offers Next artboard and Previous artboard, which step the same way, and S picks the Note tool;
+  - Tidy up on two artboards lines them up with the note beside one, and one ⌘Z puts all three back. Move ▸ To a new page takes the selected artboard to a new page, which shows with it and says "Moved 1 item to “Page 2”."; ⌘Z brings it back to the first page with both artboards in view, and ⇧⌘Z moves it again and shows the new page;
 
 **Design system only** (`design-system.test.mjs`)
 
@@ -197,11 +200,17 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - `deck.css` gives a `--cut` token to a `clip-path:polygon(…)` with `calc(100% - var(--cut))`; the presenter shows the photo with that clip.
 - The editable PowerPoint export draws two plain panels of different widths as custom shapes with the same 12px cut, a triangle and a concave arrow as custom shapes with their exact vertices, the clipped photo as a cropped picture cut to the polygon, and a clipped panel holding text as one picture (its text is not exported as text).
 
+**Sharing from local and hosted libraries** (`site-folders.test.mjs`, `home-folder-sharing.test.mjs`, `shell-share-live.test.mjs`)
+
+- The site lists inherited members separately. The artifact's address and its viewer invitation have distinct
+  actions. A viewer can forward an allowed invitation without access to editor links.
+- A live site card copies the same viewer invitation open or closed. Live folders let the owner change member
+  roles and automatic updates separately.
+
 **Slides: links from the Shell** (`slides.test.mjs`, a deck the daemon opens in the real Shell)
 
-- Copy link to slide (⌘⌥L) copies an invite link (`/s/…`) at the network address with the slide, not the `127.0.0.1`
-  page (`/a/…`), and the note says the deck is shared on the network now.
-- The title menu's Copy link and the Export tab's Copy link copy that same link, word for word.
+- Copy link to slide (⌘⌥L), **Copy artifact address** in the title menu and the Export tab copy the same
+  `/a/…` address with the slide. Network sharing stays off. A role link in Share explicitly offers to start it.
 
 **Slides: a refused drawing** (`slides.test.mjs`, a one-slide deck of its own, Chrome only)
 
@@ -209,18 +218,18 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **Slides: an empty deck** (`slides.test.mjs`, a deck of its own with an empty `order`, Chrome only)
 
-- The empty state is one line ("This presentation has no slides yet. Add one…") centred on the whole stage, within 2px; the top-left Add slide / View card is not shown, so its Add slide is the only one. Before, the empty state hugged the stage's left edge under that card.
-- Its Add slide opens the "New slide" layout picker with Blank focused, and `deck.json` still has no slides; picking Title adds one slide to the rail and saves it with the Title layout's text. Before, Add slide added a blank slide at once.
+- The start is a heading and one line ("Start your deck" or "Nothing here yet", then "Choose a first slide." or "Pick a first slide, or ask the agent.") centred on the whole stage, within 2px, then a group of cards named by that line: Title, Bullets, Image + caption and Blank, each card's preview hidden from screen readers so it reads as its name. There is no top-left Add slide or View card, and `deck.json` still has no slides.
+- The Title card adds one slide to the rail and saves it with the Title layout's text. Under that only slide, the Change layout strip offers Title, Title + body, Bullets, Two columns, Image + caption and Blank with Title current; Bullets swaps the slide for that layout.
 
 **Slides: where the controls sit** (`slides.test.mjs`, the two-slide inline-style deck, Chrome only)
 
 - The rail is a panel of its own (a background other than the stage's and a right edge), headed by a bare "+" Add slide at its start and View at its end; that Add slide opens the layout picker and is the only one on the page.
-- The top-right card (with a shadow, within 16px of the stage's top and right edges) holds Present, Properties and the zoom in that order; there is no pager. The zoom menu opens downward.
-- Video is a button of its own beside Image or video: its menu has Upload video… and Embed a video link…, which opens the video link dialog. On a deck without slides the waiting insert tools are Text, Image or video, Video, Table and Shapes.
+- The top-right card (with a shadow, within 16px of the stage's top and right edges) holds Download, Present, Properties, the pager (Previous slide, "n / N", Next slide) and the zoom in that order; on the first slide the back arrow stays, greyed. The zoom menu opens downward.
+- Media has a menu: Image and Video from this computer, and Embed a video link…, which opens the video link dialog. On a deck without slides the waiting insert tools are Text, Media, Table and Shapes.
 
-**Slides: who else is here** (`slides.test.mjs`, the two-slide inline-style deck in two tabs, Chrome only)
+**Slides: who else is here** (`slides.test.mjs`, Chrome only)
 
-- With a second viewer on the deck, the "People here and following" button shows at the top-right, level with the top-right card, and neither it nor anything around it up to that card has a background or a shadow: it is a plain button on the stage, not a floating card.
+- A waiting agent alone leaves the "People here and following" button hidden. When another viewer joins, the button appears in a card matching the adjacent toolbar and opens the follow menu. The card disappears when the other viewer leaves.
 
 **Slides: a narrow window and the Comment button** (`slides.test.mjs`, the two-slide inline-style deck in its Shell, Chrome only)
 
@@ -232,6 +241,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 - In the editor a round play sign covers the clip on the stage, and a larger one each video in the rail.
 - Presenting the clip: it starts with its slide, with no play button over it; moving over it shows the bar at its bottom-left with Restart, Pause and Unmute. A click on the clip pauses it without turning the slide and brings up the play button, which plays it again; Unmute turns the sound on.
+- Presenting a clip marked `data-video-start="click"`: its picture and play button stay up; the forward step (→) starts the clip and keeps the slide, and the next step turns to the next slide. Before, the forward step went past the waiting clip.
 - Presenting the YouTube video: its still and a play button show and no player loads until the button is pressed; then one player frame loads in the presentation with `autoplay=1` and `referrerpolicy="strict-origin-when-cross-origin"` (YouTube refuses an embed with no Referer), and the slide stays. The frame is emptied as it is added, so the test needs no network.
 
 **Slides: page numbers of slides that arrive** (`slides.test.mjs`, a source deck of its own, Chrome only)
@@ -303,6 +313,9 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A refresh the agent took and never answered (Chrome only, about a minute): a second tab's press is turned away with "Couldn’t refresh right now", and 61 s after the first request a press reaches the agent again. Before, the server held every press back for 15 minutes after an agent that ended its turn without records or `failed`.
 - `comments` lists no threads on a new Sheet; `stop` stops the server.
 
+**Docs writing and review** (`docs-writing.test.mjs`, Chrome) exercises permission, cancellation, outdated replies, rewriting and undo with a local test model.
+**Docs collaboration and visuals** (`docs.test.mjs`) checks a rewrite by a second writer, words added inside a deletion, folding and keyboard access, chart source rows, a label change and the confirmation before a proposed diagram is shown.
+
 **Docs: writing in a second tab** (`docs.test.mjs`, one case, Chrome only)
 
 - A doc with two tabs is opened on the first. Three characters are typed there, one at a time, and each reaches the disk (`export --tab`). The second tab is chosen from the tab list in the page bar, and four characters are typed at the end of its line: each reaches the disk, and 400 ms later the editor still shows it. Before the fix for issue #25, every tab's sync counted its calls from 1 under the page's one session, so the second tab's first three writes went out under the first tab's opIds; the server answered them as replays, landed nothing, and the page read the tab back over the typing.
@@ -334,7 +347,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **Docs: a page left open while the daemon restarts** (`docs-restart.test.mjs`, a real daemon run from source on a temporary home and a free port, with the built Docs type, two cases, Chrome only)
 
-- A new doc is opened in the Shell and the daemon is stopped and started again under it; a call on the doc starts the Docs server again on its old port, which no longer has the old page open. Words typed into the old page after the restart: within 5 seconds its banner is `outdated` ("This page is out of date, so it can’t save"), not "keep it open", the text can't be edited, and nothing is saved. Its Reload saves the words once, and the reloaded page shows them with no banner.
+- A new doc is opened in the Shell and the daemon is stopped and started again under it. A call on the doc starts the Docs server again on its old port, which no longer has the old page open. A phrase is entered as one edit because the server can answer between keystrokes. Within 5 seconds the banner is `outdated` ("This page is out of date, so it can’t save"). The page shows the whole draft, refuses a further keystroke and has saved nothing. Its Reload saves the words once, and the reloaded page shows them with no banner.
 - The same with the words typed while the daemon is down: the banner says the edits wait (`unsaved`), the page waits out its retries for 6 seconds, and within 5 seconds of the daemon being back the banner is `outdated`; Reload saves the words once. Before, the page took the old port's `not_found` (refused with no CORS header, so the Shell saw a network error) for a server it could not reach, and kept saying "Some edits aren't saved. They're only on this page, so keep it open." although they could never be saved there.
 
 **Docs: wide tables** (`docs.test.mjs`, two cases in the "wide tables and folded sections" group, Chrome only)
@@ -409,6 +422,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **The cloud home page** (`host-home.test.mjs`, Chrome only)
 
+- The signed-in owner moves an open artifact to the trash from its title menu, returns to the library and restores the card with Undo.
 - The owner signs in on the real host and uploads a whiteboard zip with **Upload** (the chooser is intercepted and the file goes in through the page's own input): the page uploads it and opens the new artifact. A zip that is no artifact is refused in plain words.
 - The page is the library page (`@openartifactsai/library-page`, as on the daemon's home page), on the whole window: one title ("Open Artifacts", the site having no brand), the **Artifacts** and **Settings** tabs, Upload first among the heading's tools and the account button beside it; no second header and no old tab row. Pictures in light, dark and a window 420 px wide, which the page does not overflow. `/#trash`, where a trashed artifact's page links, opens Settings → Trash and the address becomes `/#settings/trash`.
 - A `.zip` dropped on the library (a `DataTransfer` in `dragenter`, `dragover` and `drop` events) shows the outline while it is over the page, then uploads and opens the new artifact.
@@ -462,6 +476,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **The Ask pane with a session that runs on hooks** (`shell-ask-reply.test.mjs`, Chrome only)
 
+- Hiding and reopening the pane keeps the draft. Alt+Enter adds a line. A reply to a send leaves any newer draft intact. Reloading clears the draft.
 - A real daemon from source in a temporary home, the built Page type in the Shell, and an owner session with no adapter: its `UserPromptSubmit` and `Stop` hooks run through the command line (`open-artifacts hook --harness claude-code`), as its app runs them.
 - A message sent from the Shell's Ask pane shows once after the send answers (the daemon's `request/state` says the request waits before that answer, which comes after the wake merge window). The turn takes it, and its `Stop` hook hands over the agent's last message (`last_assistant_message`): the reply shows once, under the message, which says "handled". After a reload, still one message and one reply. Before, the message and the reply showed twice, also after a reload.
 
@@ -480,6 +495,8 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A blank doc no session owns: with no session online, its Ask pane offers the take-over prompt; a message sent from it waits in the unowned inbox, and a session that adopts the doc later gets it in that call's result, once.
 - With a session online (a polling session attached in the test), the Ask pane lists it; **Hand over** makes it the doc's owner, and it gets what was sent at once.
 - An empty doc no session owns is handed over on its own page: with no session online the page says so and the Ask pane (open by itself, the focus left on **What should it be?**) offers no second way; once a session is online the page lists it, and **Hand over** makes it the owner with one message: that the person picked it, what they typed, then the take-over prompt. The page then says the session has it, the pane's log shows what the person typed (not the whole prompt), and when the artifact is written (the type's starting files) the editor takes the empty state's place by itself, the pane still open.
+- A fresh tab restores the same brief from the daemon’s Ask history without the original tab’s session storage.
+- After closing and reopening Ask, Enter hands the draft to the selected session. If that session left, the person must pick again. A new session retains its selected app, model and effort across a close. Reopening during a pending hand-over and pressing Enter again starts just one session.
 - A connected app that can start a session (a `createHarness` app with `startSession` and no session attached) is offered on the empty page as **New session in Starter App**; **Hand over** has it start one with what the person typed and the take-over prompt, the session it names becomes the owner, and the page and the pane say so.
 - An app that also lists its models (`sessionModels`) shows a model picker under the hand-over picker, grouped by provider and on the app's default; a model with reasoning efforts adds an effort picker on that model's default, one without shows none. **Hand over** sends the model and effort picked to `startSession`; the next empty artifact starts on what was picked last, and a model with no effort sends none.
 - An app with no adapter is offered through its profile's `start` (the person's own profile file, whose command is a script): **New session in Launcher App** lists **Default model** (where the picker starts, the profile naming none) and the profile's models with no effort picker, **Hand over** runs the command as one argument list (the model, the title and, after `--`, what the person typed with the take-over prompt), and the session id it prints becomes the owner.
@@ -525,6 +542,13 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - The library (`ShowArtifact {}`, `?show=library`, skipped when the build has no library page): the view frames `/_open-artifacts/home/library/` with no bar, light as the host says, no notice. Clicking the `linked` card shows that artifact's Shell in the same view with no bar of the view's own, also past the wait for the Shell's answer: the Shell took the view's `host_hello` (`caps.home`, `caps.browser`), so its bar starts with a home button and has no close button, and its title menu offers Open in browser and no Open in new tab. Open in browser asks the host to open the Shell's address (`ui/open-link`); the home button goes back to the cards. Clicking a type tile makes one more artifact, titled "Untitled …" (or "未命名…"), and shows it, again with no bar.
 - When the Shell in the view goes elsewhere itself, as Switch artifact and the close button do (`location.href` in its frame): switched to a second artifact, the bar names it, the Shell is not loaded again, and Send comments (`ui/message`, which the host offers) and Open in browser name the second artifact; closed to the home page `/`, the card shows it as its library, without the bar. In the library, with another app's adapter connected that declared its own host origin (so neither the library page nor the Shell takes the view's `host_hello`), an artifact the frame navigated to itself keeps the Shell's close button and no home button, gets the view's bar with **Library** back once the wait for the Shell's answer ends, and closing back to `/` hides it again.
 - With a Codex card's CSP, the view hears the refusal (`securitypolicyviolation`) and says so before its 4 s wait for `shell_hello` ends: the app does not let the page's address show in the conversation, with Open in browser and the address to copy, no Retry, and the browser's own error page hidden. Open in browser sends `ui/open-link`, and the notice stays as it was after the wait.
+
+**Everything through one forwarded port** (`one-port.test.mjs`, Chrome only)
+
+- A real daemon, started in the test's own process from source in a temporary home; a TCP forward that gives it another port, as `ssh -L 4801:127.0.0.1:4800` does; and Chrome whose every request goes through a proxy that passes that one port only, this computer's own addresses too (`--proxy-bypass-list=<-loopback>`).
+- A slides deck opened at `http://127.0.0.1:<forward>/a/<id>`: the Shell and the editor load (the rail shows the slide), the editor is reached as `slides.type.localhost` on the forward, and the browser never asks for another port of this computer.
+- A page opened the same way: its inner shell (`page.type.localhost`) and its own origin (`<id>.frame.localhost`) come through the forward, and the agent's change to its `index.html` reaches the open page.
+- Screenshots of both go to the folder `EVIDENCE_DIR` names, when it is set.
 
 **Feedback from a page as MCP events** (`mcp-events.test.mjs`, Chrome only)
 
@@ -589,6 +613,20 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - (c) RPC mode (`pi --mode rpc`, kept running): the session attaches at start, since a daemon runs. `open-artifacts doctor --harness pi --session <id> --json` passes every conformance step, and `session`, `tools`, `commands` and `wake` are `ok`. The doctor's wake (a request from the page, in the owner's words) starts a Pi turn whose last message is a user message with the doctor's text. The suite prints each step that is not `ok`.
 - The collaborator's and the system's wakes (a custom message, never a user message), Esc during a call, the status, `agent.wrote` and the command are covered by the unit tests in `plugins/pi/test/`.
 - `OA_E2E_PI_EXTENSION=<folder>` runs the suite against another copy of the extension, such as the staged `dist/npm/pi-open-artifacts` packed and installed with npm, to check the package as Pi users get it.
+
+**OpenCode** (`opencode.test.mjs`, no browser; skipped, and says why, when there is no OpenCode 2: `OA_E2E_OPENCODE_BIN`, else an `opencode` on `PATH` whose major version is 2 or more, else on macOS the newest command line of OpenCode Desktop, `~/Library/Application Support/ai.opencode.desktop/cli/<version>-<arch>/opencode-cli`)
+
+- The real OpenCode 2 runs as `opencode serve` on a free port of its own (`--hostname 127.0.0.1`, basic auth with `OPENCODE_SERVER_PASSWORD`), with the plugin folder `plugins/opencode` in `plugins` of its `opencode.jsonc`, against a real daemon (`open-artifacts daemon run` from source, in a temporary `OPEN_ARTIFACTS_HOME`, with two user types: `note`, and `sampler`, whose server (f) uses). The model is a scripted local endpoint (OpenAI chat completions, streamed), OpenCode's only provider (`@opencode/ai/providers/openai-compatible`); every tool is allowed. OpenCode gets its own `HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME` and `TMPDIR`, with `OPENCODE_DISABLE_AUTOUPDATE`, `OPENCODE_DISABLE_MODELS_FETCH` and `OPENCODE_DISABLE_FREE_MODELS`: nothing reaches the network, and your own OpenCode settings, sessions and the background service OpenCode Desktop runs are never read or used. The suite makes its sessions and sends prompts and commands through OpenCode's HTTP API (`/api/session…`). The model decides each answer from the words of the prompt, not from the order of the requests; OpenCode's title requests (no tools) get a title, and (f)'s request (no tools either, its mark in the text) its answer. OpenCode and the daemon run in process groups of their own, ended when the suite ends.
+- (a) A prompt whose model calls `Artifact {action: "list"}`: the model is offered Artifact, ArtifactData and ArtifactComments as functions of its own (not only inside OpenCode's Code Mode), each with the daemon's `inputSchema` exactly (`GET /api/open-artifacts.tools`), and its system prompt has the `<open_artifacts>` section. While the call runs, the daemon lists an `opencode` adapter with the `ses_…` session attached, live and `running`, in the test folder; the tool result is the daemon's answer to the same call. Once the turn ends, the daemon has the session `idle`.
+- (b) `Artifact {action: "read"}` of an artifact that does not exist comes back to the model as a failed tool result (OpenCode's `{"error": {…}, "content": []}`) whose message is the daemon's error, `not_found`.
+- (c) A session attached by a call and idle: `open-artifacts doctor --harness opencode --session <id> --json` finds no failure, every conformance step passes, and `session`, `tools`, `commands` and `wake` are `ok`. The doctor's wake (a request from the page, in the owner's words) starts a turn of that session whose last message is a user message with the doctor's text. The suite prints each step that is not `ok`.
+- (d) With another app's command-line `open-artifacts` skill in `~/.agents/skills` (and an `e2e-probe` skill beside it), OpenCode lists `e2e-probe` and offers the plugin's skill, `<home>/skills/opencode/open-artifacts/SKILL.md`, as `open-artifacts` (`GET /api/skill`). `/open-artifacts slides a test deck` (`POST /api/session/<id>/command`) sends the request with that skill: the model gets `<skill_content name="open-artifacts">` written for OpenCode (its native tools, "Send to OpenCode"), with its base directory, and nothing of the planted skill.
+- (e) The model makes a note with `Artifact {action: "publish", folder: "e2e-note"}`; once that turn ends, the daemon shows the session at work on nothing. In the next turn it calls only OpenCode's own `write` with a path relative to the session's folder (`e2e-note/index.html`): the file is written, and while the turn still runs the daemon shows the session at work on the artifact (`owner.working` in `GET /api/open-artifacts.artifacts`). Only a tool call naming the artifact, a wake or a reported write (`agent.wrote`) sets that, so it is the plugin's report of the write. The daemon reads the new file back.
+- (f) A page asks a model (`sample`). Once the plugin is connected, the daemon lists OpenCode as a model source by its adapter (`GET /api/open-artifacts.models.list`: `way: "adapter"`, available, no streaming, no native tools, no images). The model makes a page of a `sampler` user type (`folder: "e2e-sampler"`), the person's permission is recorded for it with `harness:opencode` (`grants.revoke` with `provider`, as the page's AI models panel does), and its type's server, started by `artifacts.preview`, makes the page's call through the Type API with its own token (`type.sample`: three turns, user, assistant, user, `modelTier: "inherit"`, no cache). The scripted model gets exactly one request for it, through OpenCode's `generate.text`: one user message, no tools, on the session's model, holding the daemon's framing under `<system>` and then the three turns in order under `<user>` / `<assistant>`. Its answer is the call's `done` text, and OpenCode's session list is the same as before.
+- (g) Pages in OpenCode Desktop, as one of its windows would see them (needs `npm run build`, or `npm run build -- --only opencode`, for the bundle). OpenCode lists the plugin with a GUI part (`GET /api/plugin`: `features.gui`) and serves its bundle, `plugins/opencode/dist/gui-experimental.cjs`, as it is (`GET /api/plugin/gui?id=open-artifacts`). The plugin's RPC `state` (`POST /api/rpc/open-artifacts/state`, a window's hello) answers the daemon's origin and library page. With a subscriber on OpenCode's event stream (`GET /api/event?types=rpc.open-artifacts.open`), the model's `Artifact {action: "open"}` of an artifact the session made reaches it as the RPC event `open` from the session's folder (the session, the page's `view_url`, its title, an id); answering it with `opened` (`POST /api/rpc/open-artifacts/opened`) makes the call say `opened: true` with no `opened_in`. Unanswered, the call says `opened: false` once the plugin's wait is over (`OPENCODE_OPEN_ARTIFACTS_OPEN_WAIT_MS`, 2 s here; 8 s otherwise). It runs last: the window's hello counts for minutes.
+- The window part itself (`gui.test.ts`: the bundle evaluated as Desktop evaluates it, with fakes of its modules, a window's sessions and its browser pane) and the waits of the server part (`open.test.ts`) are unit tests in `plugins/opencode/test/`; OpenCode Desktop itself is not run.
+- The collaborator's and the system's wakes (synthetic messages), the person's stop during a call, `edit` and `patch` (and `apply_patch`), renames and deleted sessions, several projects in one process and new sessions from a page are covered by the unit tests in `plugins/opencode/test/`; so are a page's model calls in detail (`sample.test.ts`: the folded prompt with tool calls and results, the model a round names, the session's for `inherit` and OpenCode's default, the effort as the model's variant, each kind of failure, and a cancel reaching `generate.text`).
+- `OA_E2E_OPENCODE_PLUGIN=<folder>` runs the suite against another copy of the plugin, such as the staged `dist/npm/opencode-open-artifacts` packed and installed with npm, to check the package as OpenCode users get it.
 
 **Runtimes across the rename** (`legacy-runtime.test.mjs`, no browser; skipped, and says why, without git, without the `v0.22.0` tag, or before `npm run build` and `node scripts/build-skill.mjs`)
 
@@ -770,6 +808,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **The Share panel of an artifact in shared library folders** (`shell-share-folders.test.mjs`, Chrome only)
 
+- The title menu shows the current folder and can move an artifact into a shared folder without publishing it.
 - A real daemon from source in a temporary home whose official site is the fake share service with folders (`lib/fake-share-server.mjs`, `folders: true`; its discovery says `snapshot.folders`), signed in as the command line does. "Harbour guide" holds the Lighthouse and the folder "Coast walk", which holds the Tide chart; both folders are shared as snapshots. The Tide chart was shared on its own first (the service has it as `link`); the Lighthouse went up with its folder (`folder`).
 - The Tide chart's card: "In the folder “Coast walk” and 1 more" (the nearest folder first), a link to `/#folder/<id>` that opens the library on that folder, and the switch "Its own link", on.
 - Stop sharing asks "Stop everywhere" or "Keep it in its folders"; kept, the service has it as `folder`, the card is still shared and the switch is off ("Reached only through its folders."); the switch on gives it its own link again (`link`).
@@ -824,6 +863,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **Importing from a link on the home page** (`library-import-link.test.mjs`, Chrome only)
 
+- Delay the download and switch folders. Verify the original destination, the Open notice, and the sharing confirmation when the destination is shared.
 - A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port, its `share.endpoint` the fake share service, beside the fake claude.ai (`lib/fake-claude-server.mjs`); a host connects with `createHarness` and makes a page, and the person shares it (`open-artifacts account login`, `open-artifacts share <id> --yes`). No agent makes the copies: the person does, on the daemon's `/`.
 - **Import from link…** is the last item of the heading's **New** menu (+), after a rule (**Folder** comes first, then a rule, then the types), and the heading has no button of its own for it. It opens a dialog whose input has the keyboard. **Make a copy** is off with no link; `hello` shows the hint ("This is not the link of an artifact shared to the web, or of a design canvas, slide deck, design system or page on claude.ai.") and keeps it off; the copy link turns it on, and Enter makes the copy: a new artifact with the page's file, byte for byte, and a marker with a new id, which opens in the page's place (`/a/<id>`). The daemon log has the audit line naming the link.
 - Copies turned off (`share <id> --no-copy`): the dialog says "Its owner does not allow copies of it." as an alert, the input has the keyboard again with the link in it, no file is read, nothing is added and the page stays on `/`. Escape closes the dialog, and the keyboard is back on the **New** button.
@@ -836,6 +876,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **Library folders on the home page, and on a site's library** (`library-folders.test.mjs`, Chrome only)
 
+- Share on a card opens the panel once. Closing the artifact returns to its folder. Delete from its title leaves the files in place and offers Undo in that folder.
 - A real daemon from source in a temporary `OPEN_ARTIFACTS_HOME` and `HOME` on a free port; a host connects with `createHarness` and makes three pages. The person files them with the mouse and keyboard on the daemon's `/`, and every step is read back from the daemon (`folders`, `artifact`).
 - **Folder**, the first item of the **New** menu (+), opens a dialog whose input has the keyboard; Enter makes the folder, and its card is on the home page. The card opens the folder's page (`#folder/<id>`, the name as the heading, "empty" said); there **New folder** comes after the types (before Import from link) and makes a folder inside it.
 - An artifact's **Move to** submenu lists No folder (ticked) and the folders as a tree; one moves it: off the home page, onto the folder's, and said in a `role=status` line. A folder's **Move to…** dialog has the folder itself, a folder inside it and the top level off (a click on one says why, as an alert); another folder takes it.
@@ -845,7 +886,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - Each page gets a thumbnail (a 1200×630 JPEG, posted to `artifacts.thumbnail`) before the cases run. A folder's card that shows one is as tall as an artifact's card, picture and all (the cards themselves, not their grid cells, which the grid stretches to the row), in the light theme and the dark; in the list view a folder's row is as tall as an artifact's. In both, the folder's mark (the drawing itself, not only its box) is as big as an artifact's glyph.
 - `OA_E2E_SHOTS=<folder>` saves the home page, a folder's page, the Move to submenu, a drag, the list view and the dark theme.
 - **As a site's library hands it to a person** (no daemon): `fixtures/library-site/main.tsx`, bundled with esbuild and served on a free port, mounts the real page and store over routes kept in memory and shaped as a site answers (roles, folders shared with the person, a shared folder that answers a move with `move_preview_required` until it carries the preview's digest, a host with `shareFolder` and `folderLink`); `window.site` keeps what the page asked.
-  - A viewer's artifact has Pin, Copy link and Share… only (the owner's has Rename, Move to and Delete too); a viewer's and an editor's folder have Pin, Share… and Copy link only (the owner's: Rename, Edit description…, Move to…, Delete too). Neither the viewer's artifact nor folder can be dragged; the person's own artifact dragged onto the viewer's folder makes it `data-drop=shut` and asks nothing.
+  - A viewer's artifact has Pin, Copy address and Share… only (the owner's has Rename, Move to and Delete too); a viewer's and an editor's folder have Pin, Share… and Copy address only (the owner's: Rename, Edit description…, Move to…, Delete too). Neither the viewer's artifact nor folder can be dragged; the person's own artifact dragged onto the viewer's folder makes it `data-drop=shut` and asks nothing.
   - Someone else's folders say "Shared with you" on the home page; the person's shared folder has the Shared icon, the private one "Only you" for a screen reader. Move to lists Mine (Only you), Team (Shared), a rule, the "Shared with you" heading, then each shared folder with "By {name}", the viewer's one off.
   - Move to into the shared folder: "Change who can open My notes?" with what it gains, Cancel focused; Cancel moves nothing (one move asked, no `confirm`). A drag onto it asks again; **Move artifact** sends the move with the digest and the artifact is on the folder's page.
   - **Share…** in a folder's menu and **Share** on its page call the host; its page has "Only you" or "Shared" beside the title. The viewer's folder's page has no New button and an empty page that says only that it is empty.
@@ -853,6 +894,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **Library folders on a site's home page** (`site-folders.test.mjs`, Chrome only)
 
+- A ZIP goes to the folder where the upload started. Check the move preview, cancellation and retry, and the title menu of owners, viewers and people who can see only one artifact.
 - The real Node host from source behind the test sign-in proxy (`lib/proxy.mjs`, the `header-auth` example), a temporary data folder and free ports. Three people, each in a Chrome of their own: Ann (the owner of everything), Bob (a folder is shared with him) and Cat (she only gets a link), and a fourth Chrome signed in to nothing. Ann's three whiteboards are uploaded through the import route. Every step is read back from the site's Library API as the person concerned.
 - Ann's home page: the library page's **New** menu holds **New folder** only (a site makes no artifact there; Upload does); Enter in its dialog makes the folder, and its card is on the home page. An artifact's **Move to** files it there. The folder's menu says **Delete** (what is in it moves up), an artifact's **Move to trash**. The folder's card opens its page at `/f/<id>`; Back goes to `/`, Forward to `/f/<id>` again, and the address loaded afresh opens on the folder.
 - On the folder's page, **Share** opens the folder's Share dialog (the Shell's Share panel parts): Ann adds Bob as a viewer, the site has him, the dialog lists him, Escape closes it. Bob's home page shows the folder as "Shared with you"; on its page his artifact's menu has Copy link but no Rename, Move to or Move to trash, his Share dialog only says who has access, and the artifact opens in its Shell (200, role viewer).
@@ -865,6 +907,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **A library folder's own pages on a site** (`site-folder-pages.test.mjs`, Chrome only)
 
+- Guests stay in the shared reader. A signed-in owner can open Share from the list, reload and return to that same list, including for a folder with a home page.
 - The real Node host from source behind the test sign-in proxy (`lib/proxy.mjs`, the `header-auth` example), twice: a site that lets guests in and one with `OA_GUESTS=false`. Ann's four whiteboards come through the import route; through the Library API she makes "Team" (with a description) holding Alpha and Beta, "Drafts" inside it holding Gamma, leaves Delta outside, and turns on the folder's viewer link.
 - The reading view, `/f/<id>/<artifact>` (Chrome 1280 wide): the served page's title is "Folder" with no Open Graph tags; the rail has the folder's name (a link to `/f/<id>`), its description, All contents (`/f/<id>?list`), the way to Ann's library, and the tree: Drafts first, then the artifacts by title, the one shown marked and Drafts closed. The Shell starts beside the rail, not under it. Opening Drafts and clicking Gamma goes to it with Drafts open on the way; Alpha back again. Delta (not in the folder) goes back to `/f/<id>`, which for Ann is the library page in the folder, as `?list` is.
 - In a window 420 wide: no rail; a bar with the folder's name and "2 / 3"; it opens the drawer (a popover) with the artifact shown marked; its close button closes it; Next goes to Beta ("3 / 3"), and Next is off there.
@@ -947,13 +990,23 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A page of its own on a local server starts a module worker; the server sends the start of the worker's script and holds the rest. While it is held, the suites' usual question (`location.hostname…`) is asked forty times: only the page answers, no renderer crashes and no problem is recorded. Once the script arrives the worker runs, and is still not asked.
 - A page on `127.0.0.1` with its frame on `localhost` (an out-of-process frame) under it: forty times, an overlay is added over the frame and pressed at once with the real mouse, and the press reaches the overlay, not the frame. Forty times, a small overlay that slides down as it shows is measured as it is put in and pressed there, and the press reaches the overlay where it went. Forty times, a second tab comes to the front and then the first, which is pressed at once inside its frame, and the press reaches the frame. Without the harness's wait for the tab to draw, a few presses in forty went astray, and every press on the sliding overlay did.
 
+**Motion history** (`motion-history.test.mjs`, Chrome only)
+
+- Preview an earlier film while the current film stays open. Restore it and check both tabs, the files on disk
+  and the new version's source. The standalone editor also offers history when the host provides it.
+
+**Hosted comments** (`host-comments.test.mjs`, Chrome only)
+
+- Open each dedicated editor as an editor by link. Toggle whether editors can send a comment to the agent
+  while the page stays open and check the host's queue.
+
 **Exports on a cloud host** (`host-exports.test.mjs`, Chrome only)
 
 - The same host, with one sample of each of the 8 types imported. The owner signs in and opens each.
 - Every export the page offers is started with the real mouse (the Export tab, Motion's Export dialog, the design system's Download button) and must arrive as a browser download (`Browser.setDownloadBehavior`) with the right name, size and first bytes: `%PDF`, PNG, `PK` with the Office parts for .pptx/.docx/.xlsx, `ftyp` for MP4, `GIF8`, HTML, JSON. The host never renders.
 - A Docs PDF opens the print view and calls its `print()` (stubbed before the click), with a toast that says to choose "Save as PDF"; no file is downloaded. Data's Print… prints the dashboard the same way, while its PDF is a file the page makes and downloads like the others. A viewer the owner does not let export gets neither.
 - MP4 is skipped, and said so, where this Chrome has no H.264 encoder.
-- With "Viewers can download and export" off, a viewer who joined by link is refused with a readable message and gets no file; turned on, the same export downloads.
+- With "Viewers can download and export" off, a viewer who joined by link has no Export tab and gets no file. Turn it back on and the same viewer can download. Motion's toolbar follows the switch without a reload.
 - A to-do case: a Docs file keeps the doc's name (it needs the type server to expose `content-disposition` to the Shell).
 
 **The page type** (`page.test.mjs`, Chrome only)

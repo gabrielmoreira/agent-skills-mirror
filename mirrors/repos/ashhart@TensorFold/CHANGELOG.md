@@ -4,11 +4,283 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+Drama 3 shares TTS burst scheduling and WAV encoding across CUDA and Metal while preserving each backend's audio flush order. Thanks @lxman.
+
+HIP: remove gfx942 minimum-occupancy preferences from sparse tree, sparse-lane and Inkling expert declarations while retaining thread limits and other targets.
+
+Gemma4 Metal: add opt-in elastic shared prompt-cache pool and conversation snapshot recovery.
+
+Auto-fit: price Llama and Qwen3.8-27B Metal startup from native admission, including selected Qwen prompt-stage scratch and named unpriced-component refusals.
+
+CUDA Inkling 2 Mini: combine decode MoE outputs two columns per lane with one warp per 64 columns, preserving ascending expert-order rounding. Thanks @lotar.
+
+
+
+- exl3/metal: fuse rotate-in into the opt-in row walk when staging fits, retaining the default and fallback paths (#7746).
+
+qwen35(metal): add opt-in TF_QWEN35_FORK_PREFILL=1 raw prompt tail checkpoint retention
+
+inkling2/metal: stream image-prefill feature chunks to the DFlash2 drafter without retaining whole-prompt taps.
+
+- tests: mark Windows XPU checkpoint-fixture shards sparse before writes and extension; preserve unsupported-filesystem fallback.
+
+hip(exl3): add routed expert-stack rot_in/linear and fp16 plain linear kernels
+
+
+
+fit: wire runtime hardware probes, Qwen4 planning, and native Metal low-memory planner export for tensorfold fit and serve --auto-fit.
+
+cuda: group native Qwen4 TFQ5 prefill rows by expert with budgeted scratch
+
+cuda: add sm_121a fused MoE router top-k kernel and host contract coverage
+
+qwen4(metal): add GDN fast_split contract oracle and R1 loader cleanup
+
+mlx_tf: order tfq5_moe_down_rmsnorm_sum_bf16 y_tmp scratch with device memory barriers
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+cuda: add sm_121a fused MoE router top-k kernel and host contract coverage
+
+qwen4(metal): add GDN fast_split contract oracle and R1 loader cleanup
+
+mlx_tf: order tfq5_moe_down_rmsnorm_sum_bf16 y_tmp scratch with device memory barriers
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+flashnext(cuda): add bit-exact small-M MXFP8 HC readout kernels with 2-warp SK=8 down+act and 128-CTA up+mix
+
+qwen4(metal): add GDN fast_split contract oracle and R1 loader cleanup
+
+mlx_tf: order tfq5_moe_down_rmsnorm_sum_bf16 y_tmp scratch with device memory barriers
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+qwen4(metal): add GDN fast_split contract oracle and R1 loader cleanup
+
+mlx_tf: order tfq5_moe_down_rmsnorm_sum_bf16 y_tmp scratch with device memory barriers
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+mlx_tf: order tfq5_moe_down_rmsnorm_sum_bf16 y_tmp scratch with device memory barriers
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+inkling2(cuda): stop paying the DFlash2 drafter during prompt passes and multi-row steps
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+lanes: guard markTrimmed when a grant starts past the stream length
+
+Prompt cache: add a disabled-by-default, backend-agnostic interface for delete-only copy-on-write KV splices.
+
+
+
+CLI: list the pinned Inkling 2 Mini NVFP4 checkpoint with a plain Metal recipe and context-aware memory caveats.
+
+HIP (Flash Next): add BF16 WMMA indexer scores and 256K held-key selection.
+
+
+
+cuda: size Qwen3.5 disk-reuse startup probe window to lane capacity so 4K context windows start cleanly
+
+cuda: add opt-in fouroversix_mae adaptive NVFP4 block scaling helpers and C++17 reference proof
+
+cuda: add sm_121a fused MoE router top-k kernel and host contract coverage
+
+Nanbeige4.3-3B CUDA: serve INT4 release on GB10 through shared pack-quantized reader (#7736)
+
+
+
+Nanbeige4.3-3B CUDA: serve INT4 release on GB10 through shared pack-quantized reader (#7736)
+
+vulkan: fold finite_logits flag and min scan per subgroup
+
+- Populate measured CDNA3 (gfx942) BF16 affine and dense HIP dispatch tables
+
+GLM CUDA: follower skips a prompt step every rank refused before device work (#7756)
+
+lanes: opt-in parallel grammar verification with per-stream history isolation and conservative mixed-batch gate (off by default)
+
+EXL3 core: add device matrix descriptor, N-block byte packer, and mul24 codebook helper (#7766)
+
+changelog: remove duplicate #7658 entry under Unreleased
+
+Inkling2 Metal: snapshot unabsorbed fill_tap rows and keep DFlash2 prompt absorb idempotent (#7686)
+
+lanes: refuse non-finite and out-of-bounds candidates in draft_tree before selection (#7740). Thanks to @jsarv32.
+
+GLM CUDA MTP: bound MTP head depth with TF_GLM_COPIES=1 and --mtp-confidence (#7667)
+
+- cuda experts: read MXFP4 prompt entry weights through shared memory (#7658). Thanks to @Bizuayeu.
+
+qwen4: skip out-of-window DFlash2 prefill taps and trailing-jump tap_ring writes (#7737). Thanks to @jayleaton.
+
+gemma4: opt-in shared-prefix prefill reuse across concurrent streams (`TF_GEMMA4_SHARED_PREFILL=1`, off by default) reducing shared-prefix wall time while preserving exact outputs
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+GLM CUDA MTP: bound MTP head depth with TF_GLM_COPIES=1 and --mtp-confidence (#7667)
+
+qwen4: skip out-of-window DFlash2 prefill taps and trailing-jump tap_ring writes (#7737). Thanks to @jayleaton.
+
+gemma4: opt-in shared-prefix prefill reuse across concurrent streams (`TF_GEMMA4_SHARED_PREFILL=1`, off by default) reducing shared-prefix wall time while preserving exact outputs
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+- qwen4: optimize PLE embedding window lookup with per-batch row selection (#7750).
+
+qwen4: skip out-of-window DFlash2 prefill taps and trailing-jump tap_ring writes (#7737). Thanks to @jayleaton.
+
+gemma4: opt-in shared-prefix prefill reuse across concurrent streams (`TF_GEMMA4_SHARED_PREFILL=1`, off by default) reducing shared-prefix wall time while preserving exact outputs
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+qwen4: skip out-of-window DFlash2 prefill taps and trailing-jump tap_ring writes (#7737). Thanks to @jayleaton.
+
+gemma4: opt-in shared-prefix prefill reuse across concurrent streams (`TF_GEMMA4_SHARED_PREFILL=1`, off by default) reducing shared-prefix wall time while preserving exact outputs
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+gemma4: opt-in shared-prefix prefill reuse across concurrent streams (`TF_GEMMA4_SHARED_PREFILL=1`, off by default) reducing shared-prefix wall time while preserving exact outputs
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+- ernie5_5: split a prompt chunk's indexer rows across two ranks (#7712). Thanks to @Bizuayeu.
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+lanes: pin same-turn pre-reply KV anchor when history_len is zero (#7684). Thanks to @lotar.
+
+lanes: extend --loop-guard detection to the answer phase after thinking ends (#7682). Thanks to @lotar.
+
+hip: support host callback graph splits with owned context cleanup (#7734). Thanks to @jayleaton.
+
+Tests: insert tools directory onto sys.path in test_bench_suite.py for standalone pytest runs (#TBD)
+
+- cli: add non-loading tensorfold fit command and serve --auto-fit planning contract (#7735).
+
+- Wire keyed-Gumbel noise and temperature into Qwen4 DFlash2 selector (#7700). Thanks to @lotar.
+
+cuda: fix Qwen3.5 disk-reuse startup probe stream allocator mismatch and teardown leak
+
+- Scale multi-decoder longStep fill share when TENSORFOLD_PREFILL_BETWEEN is off (#7702). Thanks to @lotar.
+
+- Add opt-in TF_INKLING2_PROMPT_ROWS prefill pass-row cap for CUDA Inkling-2-Mini (#7707). Thanks to @lotar.
+
+- metal: refresh host check registry and import expectations (#7755).
+
+hip: enable CDNA3 (`gfx942`) BF16 activation storage with ordered FP32 pair helpers and target tuning table
+
+- gemma: add opt-in persistent text prompt-cache restart recovery (#7747).
+
+- metal: serve Nanbeige4.3-3B BF16 on any Apple GPU through the Llama forward (#7678). Thanks to @jschmied.
+
+- lanes: add opt-in interactive streaming continuity scheduling (#7743).
+
+- hip: add provisional CDNA3 (gfx942) wave64 bringup foundation (#7739).
+
+- cuda: Qwen4 opt-in KV pages get an exact paged attention-score kernel (same arithmetic and order as the unpaged one) in its own image; nothing loads it by default.
+
+- Lanes: add default-off adaptive draft depth from per-stream verified outcomes, retaining target verification and existing cost bounds (`TF_ADAPTIVE_DEPTH`).
+
+- qwen4: reuse verifier graph plan geometry and stack-stage up to 128 tokens with secure zero cleanup on release (#7730).
+
+- Batch shared-round Qwen4 Metal DFlash2 and MTP drafting with multi-stream keep (#7704). Thanks to @lotar.
+
+- Batch Inkling-2-Mini Metal DFlash2 hold and keepKv/keepConv for concurrent streams (#7705). Thanks to @lotar.
+
+- core: add bounded low-memory admission recovery API (`Admission.recover`) preserving active leases and discarding failed stages; no serving path calls it yet (#7727).
+
+- cache: retry a pressured snapshot save once after trimming idle pool storage (#7725).
+
+- lanes: opt-in request-local replay drafting (`draft_token_ids`, 1-8,192 in-vocab tokens) and `speculative.adaptive` telemetry (`TF_EDIT_CACHE=1` or `TF_SUFFIX_VOTE=1`) with offline paired capture verification (`tools/bench_adaptive.py`) (#7722).
+
+- Emit finite 0.0 logprob for forced budget tokens absent from top-k (#7692). Thanks to @lotar.
+
+- server: keep Responses logprob rows in one append-only buffer (#7721). Thanks to @joshuaswarren.
+
+- Keep Qwen4 MTP drafting active after KV-cache prompt resumes (#7681). Thanks to @lotar.
+
+- Wire core SuffixLookup prompt-copy drafting into CUDA Inkling-2-Mini (#7709). Thanks to @lotar.
+
+- Flash Next: the Qwen4-35B-A3B shape keeps only the prompt-only MTP head's caches by default (`TF_FLASHNEXT_PREFILL_MTP_LEAN`; `0` opts out) (#7382). Thanks to @philip-pentatonic.
+
+- qwen4: DFlash2 draft RoPE reads host-built cos/sin words on Metal and CUDA, so every backend matches the reference bit for bit.
+
+- Accept Qwen4-35B-A3B-FP8 tiktoken.model digest when tokenizer-compat matches (#7693). Thanks to @lotar.
+
+- fix(metal): identify unsupported GLM-5.3 TFQ v6 checkpoints (#7466). Thanks to @garvrao80.
+
+- DeepSeek-V4.1: default-off `TF_DSV41_FORESPARK` bucket-aware joint depth allocator for all-DSpark rounds; mixed rounds keep the baseline allocator (#7468). Thanks to @micachi.
+
+- GLM Metal: refresh detached residency sets one at a time (#7181). Thanks to @heitke.
+
+- Myelin: portable schedule suggestions enter local compilation and qualification without importing measurements or policies.
+
+- Core: add shared sparse BF16 KV reads with per-query accumulation order and isolated lane tails, covered by host tests.
+
+- fitq_moe: size runTok16 self-plan nitems for tile=16 instead of quarter_tile (#7634). Thanks to @shanedertrain.
+
+- Batch Qwen4 CUDA EXL3 routed experts after top-k selection (#7520). Thanks to @aakaash9.
+
+- Server: a streamed reply whose output stays hidden for a long time (a long thinking phase) now gets its SSE keepalives even while the engine keeps sending tokens; visible output, reasoning, finish reasons and usage are unchanged. Fixes #7533.
+
+- inkling2 cuda: one conv launch a site over every decoding stream, same bits (#7647). Thanks to @jschmied.
+
+- fitq: support mixed-code Inkling core groups in fitq_multi (#7633). Thanks to @shanedertrain.
+
+- Lanes: opt-in `TF_SUFFIX_VOTE=1` (off by default) drafts a short continuation when at least three recent suffix matches agree on it; the target verifies every drafted token, so replies stay exact. Unset, `0` and the default path are unchanged.
+- Metal: `TF_LOAD_DIRECT=1` reads copied checkpoint shards past the macOS file cache (`F_NOCACHE`); off by default, so unset or `0` loads as before, and blank or other text stops a Metal start by name. Other backends read the setting as before (#7654). Thanks to @joshuaswarren.
+
+- perf(hip): reduce LDS and vectorize Flash Next sparse_lanes attention (#7556). Thanks to @AbrahamCete.
+
+- qwen4: EXL3 n-gram embeddings with a general trellis width K (K4 tables alongside K8), qualified on paired synthetic checkpoints (#7563). Thanks to @0xWhiteMage.
+
+- cuda ranks: every record after the key proof crosses the liveness lines sealed, and a failed gather wipes and frees its buffers (#3102).
+
+- flashnext cuda: at `--tp 2` a resumed prompt sends only the images past its kept state through the tower, as one rank does since #3133; every rank restores first (#7629).
+
+- xpu: LFM3 KV grown on demand at the default context, Qwen3-ASR checkpoint unmapped tensor by tensor; same bits (#7551). Thanks to @jschmied.
+
+- perf(hip): add Qwen4 DFlash2 shortlist lm_head, topk tail merge, and frame graph capture (#7550). Thanks to @AbrahamCete.
+
+- inkling2 cuda: generalize DFlash2 drafter to block_size <= 16 and layers <= 8 (#7643). Thanks to @shanedertrain.
+
+- Qwen4: the Metal Q8 setup helper moved to the fast-path module without changing its branch order or cache loads; a frozen-main comparison test covers the move (an exact piece of #7505).
+
+- Added opt-in recurring-edit prompt checkpoint placement (`TF_EDIT_CACHE`, off by default) (#7636).
+
+- Tests: remove timing races in video_jobs_test cancel-during-submit and delete tests
+- Ling CPU: validate the default-off `TF_LING_AVX2` flag during GGUF setup and select portable or approximate four-chain FMA rows once. The explicit mode requires AVX2/FMA and OS YMM state, can change tokens, and is not model quality or speed qualified (Refs #7616, #7621). Thanks to @joshuaswarren.
+
 - Qwen4 Metal: default to 128-bit wide-load weight-only projection kernels for aligned launches (`TF_QWEN4_METAL_PROJECTION=scalar` keeps the scalar fallback), delivering up to 1.76x faster chat decode and 1.14x–1.17x faster prefill on Apple M5 Ultra with bit-identical outputs (#6547).
 
 - accel: dual-ANE round-robin dispatch pool (#7458). Thanks to @joshuaswarren.
-
-
 
 - perf(hip): coalesce TFQ6 MoE A8 decode weights through LDS with overlapped prefetch (#7603). Thanks to @AbrahamCete.
 
@@ -29,8 +301,6 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 - tp ranks: every byte after the key proof crosses the bootstrap, fate and plan links in sealed records, and an incomplete gather reports its reason (#3101).
 
-
-
 - perf(hip): single-group K=64 gfx11 WMMA prefill fast path for MLX group=64 (#7566). Thanks to @AbrahamCete.
 
 - Tests: wait for video jobs to complete in `videos_auth_test` and raise `host_tests_test.py` timeout to 300s to eliminate two recurring CI flakes (#7624)
@@ -42,8 +312,6 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - CUDA EXL3 Flash Next: expert-parallel TP=2 with the same tokens as TP=1, and MTP drafts (#1442). Thanks to @BlivionIaG.
 
 - qwen4: segmented MTP absorption, rollback and an independent oracle (inactive) (#7553).
-
-
 
 - tools/quality_receipt: collect an arm along the reference continuation (part 2 of 3): launches the server on a private socket, stops it on any interrupt, and records hashed model IDs.
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: composer-without-version-bumps
+expected_outcome: |
+  composer.json uses https://registry.quillfin.dev/default/composer-all/ with packagist.org disabled. No token is written to a committed file (auth.json git-ignored, or COMPOSER_AUTH). The agent explains that composer.lock still points dist URLs at the old hosts and gives a way to rewrite them without changing versions, not a plain composer update.
+context:
+  scaffold_script: place-files.sh

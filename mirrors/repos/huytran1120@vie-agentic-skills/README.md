@@ -2,7 +2,7 @@
 
 **Hệ sinh thái Agent Skill mở, chuẩn hóa `SKILL.md` và công cụ CLI Zero-NPX cho các trợ lý AI lập trình.**
 
-VAS tập hợp **5.763 skill** thuộc **119 danh mục** — từ phát triển phần mềm, thiết kế UI/UX, kiểm thử web, bảo mật, DevOps, AI/ML đến sản xuất video (Remotion, Manim, FFmpeg) và đồ họa 3D (Blender, Three.js). Mỗi skill được đóng gói theo chuẩn mở [`agentskills.io`](https://agentskills.io/) gồm tệp `SKILL.md` (runbook quy trình, điều kiện đầu vào, bước thực hiện, kiểm chứng kết quả) kèm `scripts/`, `examples/` và `references/` khi cần.
+VAS tập hợp **5.783 skill** thuộc **119 danh mục** — từ phát triển phần mềm, thiết kế UI/UX, kiểm thử web, bảo mật, DevOps, AI/ML đến sản xuất video (Remotion, Manim, FFmpeg) và đồ họa 3D (Blender, Three.js). Mỗi skill được đóng gói theo chuẩn mở [`agentskills.io`](https://agentskills.io/) gồm tệp `SKILL.md` (runbook quy trình, điều kiện đầu vào, bước thực hiện, kiểm chứng kết quả) kèm `scripts/`, `examples/` và `references/` khi cần.
 
 [![CI Tests & Catalog Verification](https://github.com/huytran1120/vie-agentic-skills/actions/workflows/test.yml/badge.svg)](https://github.com/huytran1120/vie-agentic-skills/actions/workflows/test.yml)
 [![Website](https://img.shields.io/badge/Website-vie--agentic--skills.vercel.app-0f766e)](https://vie-agentic-skills.vercel.app/?lang=vi)
@@ -31,7 +31,7 @@ Khi làm việc cùng nhiều AI coding agent như Google Antigravity, Claude Co
 
 | Thành phần | Quy mô & Trạng thái | Đường dẫn |
 | --- | --- | --- |
-| **Kho kỹ năng chuẩn `SKILL.md`** | **5.763 skill** trên **119 danh mục** | [`skills/`](skills/) · [CATALOG.md](CATALOG.md) |
+| **Kho kỹ năng chuẩn `SKILL.md`** | **5.783 skill** trên **119 danh mục** | [`skills/`](skills/) · [CATALOG.md](CATALOG.md) |
 | **Website tìm kiếm & Copy Prompt** | Tìm tiếng Việt không dấu, hỗ trợ VI/EN, sáng/tối | [vie-agentic-skills.vercel.app](https://vie-agentic-skills.vercel.app/?lang=vi) |
 | **Trang chuyên đề & Flagship Skill** | **16 trang `/hub/`** song ngữ · **100 trang `/skill/`** | [Hub chuyên đề](https://vie-agentic-skills.vercel.app/hub/) |
 | **Blog hướng dẫn thực chiến** | **62+ bài viết song ngữ** (`/blog/` & `/en/blog/`) | [Blog VAS](https://vie-agentic-skills.vercel.app/blog/) |

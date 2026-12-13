@@ -1,14 +1,13 @@
 ---
 name: brand-visual-generator
 description: Defines and audits visual identity specifications—color tokens, typography pairing, logo clearspace, contrast accessibility, dark/light surfaces, and asset handoff—across web and slide/doc touchpoints. For brand positioning and voice, use branding.
-license: MIT
 metadata:
   version: 2.0.0
 ---
 
 # Brand Visual Identity
 
-> Read .context/{project}.md first if present to align with project brand strategy, existing palette/font constraints, and target touchpoints.
+> Read root `{project}.md` first if present to align with project brand strategy, existing palette/font constraints, and target touchpoints.
 
 ## Scope and boundaries
 

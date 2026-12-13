@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `HKUDS/nanobot` — 26 default patterns, 1 followed patterns, 16 file(s) materialized.
+Mirror of `HKUDS/nanobot` — 26 default patterns, 1 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `HKUDS/nanobot` — 26 default patterns, 1 followed patterns, 16 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 16 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,14 +67,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`nanobot/skills/github/SKILL.md`](nanobot/skills/github/SKILL.md) |
 | 7 | ✓ | [`nanobot/skills/image-generation/SKILL.md`](nanobot/skills/image-generation/SKILL.md) |
 | 8 | ✓ | [`nanobot/skills/memory/SKILL.md`](nanobot/skills/memory/SKILL.md) |
-| 9 | ✓ | [`nanobot/skills/my/SKILL.md`](nanobot/skills/my/SKILL.md) |
-| 10 | ✓ | [`nanobot/skills/nanobot-document/SKILL.md`](nanobot/skills/nanobot-document/SKILL.md) |
-| 11 | ✓ | [`nanobot/skills/skill-creator/SKILL.md`](nanobot/skills/skill-creator/SKILL.md) |
-| 12 | ✓ | [`nanobot/skills/summarize/SKILL.md`](nanobot/skills/summarize/SKILL.md) |
-| 13 | ✓ | [`nanobot/skills/tmux/SKILL.md`](nanobot/skills/tmux/SKILL.md) |
-| 14 | ✓ | [`nanobot/skills/weather/SKILL.md`](nanobot/skills/weather/SKILL.md) |
-| 15 | ✓ | [`nanobot/templates/AGENTS.md`](nanobot/templates/AGENTS.md) |
-| 16 | → | [`.agent/navigation.md`](.agent/navigation.md) |
+| 9 | ✓ | [`nanobot/skills/nanobot-document/SKILL.md`](nanobot/skills/nanobot-document/SKILL.md) |
+| 10 | ✓ | [`nanobot/skills/skill-creator/SKILL.md`](nanobot/skills/skill-creator/SKILL.md) |
+| 11 | ✓ | [`nanobot/skills/summarize/SKILL.md`](nanobot/skills/summarize/SKILL.md) |
+| 12 | ✓ | [`nanobot/skills/tmux/SKILL.md`](nanobot/skills/tmux/SKILL.md) |
+| 13 | ✓ | [`nanobot/skills/weather/SKILL.md`](nanobot/skills/weather/SKILL.md) |
+| 14 | ✓ | [`nanobot/templates/AGENTS.md`](nanobot/templates/AGENTS.md) |
+| 15 | → | [`.agent/navigation.md`](.agent/navigation.md) |
 
 ---
 

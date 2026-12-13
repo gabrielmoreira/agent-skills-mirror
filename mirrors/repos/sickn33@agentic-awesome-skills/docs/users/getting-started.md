@@ -132,6 +132,26 @@ node "$AAS_SOURCE/tools/bin/install.js" --tag v22.2.0 --codex --skills brainstor
 
 Keep `AAS_SOURCE` set in the terminal when using other installer examples. Compare the tag and commit with the corresponding GitHub Release. The installer fetches the Git tag directly, so review the selected files and destination before repeating the command without `--dry-run`.
 
+#### Recover files after a directory update
+
+The checkout installer replaces selected directories and removes deselected managed entries. Keep personal skills in separate directories. Local edits inside a replaced directory are **archived, not merged**. Allow space for staging and previous versions. Stop editors and avoid overlapping installations until the update finishes.
+
+The installer refuses to move a Git checkout by default. For an old AAS clone, first confirm the destination with `--dry-run`. Only for a clone you intend to move, repeat the install with an explicit `--path` and `--migrate-clone`. Linked worktrees must stay in place. Choose a separate skills directory for them.
+
+For a target named `skills`, look beside it for the printed `skills.aas-history-*/recovery` directory. Compare `originals/<relative path>` with your new files and restore personal changes selectively. A migrated Git checkout is under `previous-clone`. A failed update can also leave newer saves under `interrupted` or `partial-clone`. Keep archives private. They are never automatically expired. Remove them only after checking your changes and closing any editors with old files open.
+
+From the checkout, use the offline helper to list archives and export one section to a **new private sibling directory**. Substitute the exact archive name and section from the list. The export contains regular files for comparison, with executable permissions removed. Never run recovered files without inspecting them. Links and special files stop the export. The helper leaves both the target and the archive untouched.
+
+```sh
+node tools/bin/recover.js doctor "/path/to/skills"
+node tools/bin/recover.js list "/path/to/skills"
+node tools/bin/recover.js export "/path/to/skills" skills.aas-history-ABC123 originals
+```
+
+Run `doctor` against the installation directory, not the repository that supplied the skills. It reads the manifest and checks managed directories and nonempty guide files. A nonzero exit means the scan failed or found an issue such as a lock, an incomplete archive or a missing guide. It does not check file contents, identify local edits or repair anything. An incomplete history directory without a recovery folder is listed separately and does not prevent exporting other backups. Compare exported files and back up your own changes before using the installer's `--dry-run` with the original selection.
+
+If `skills.aas-update-lock` remains, first confirm no installer is running. Copy the target and lock directory to a private location. Inspect the same recovery paths inside the lock. When present, `plan.json` lists replacements and the previous manifest encoded in base64. Reconcile both versions in a fresh directory before moving the abandoned lock aside. Never blindly replace a newer save. The lock coordinates this installer on one local target. It cannot guarantee atomic visibility across directories or recovery from disk failure.
+
 ### 2. Pick Your Persona
 
 Find the bundle that matches your role (see [bundles.md](bundles.md)):

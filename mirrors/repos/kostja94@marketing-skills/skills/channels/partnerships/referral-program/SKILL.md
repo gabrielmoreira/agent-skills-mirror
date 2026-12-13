@@ -7,7 +7,7 @@ metadata:
 
 # Referral Program
 
-> Read `.context/{project}.md` first if present to align with product unit economics, billing model, and regional compliance rules.
+> Read root `{project}.md` first if present to align with product unit economics, billing model, and regional compliance rules.
 
 ## Scope and boundaries
 
@@ -20,7 +20,7 @@ metadata:
 | Referral landing pages and share UI widgets | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`), [Bricks](https://github.com/kostja94/bricks) (`social-share-generator`) |
 | Referral UTM taxonomy and cohort attribution dashboards | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-- Do not cite static third-party conversion lifts, CAC reductions, or fixed reward amounts as guarantees; derive thresholds from `.context/{project}.md` or live cohort data.
+- Do not cite static third-party conversion lifts, CAC reductions, or fixed reward amounts as guarantees; derive thresholds from root `{project}.md` or live cohort data.
 - Do not fabricate user reviews, social proof, or unverified outcome claims inside referral share copy.
 - Do not mutate production billing coupons, live credit ledgers, or payout webhooks without explicit user approval.
 
@@ -40,7 +40,7 @@ metadata:
 ## Anti-fraud guardrails and FTC compliance
 
 - **Self-referral and abuse checks**: Block normalized email aliases (`+` tags), shared payment fingerprints, overlapping IP/device velocity spikes, and disposable email domains; enforce per-user reward caps and cooldowns.
-- **FTC Endorsement Guides (16 CFR Part 255)**: Referral incentives create a material connection. Any public share, social post, or pre-populated invite template must include clear, conspicuous disclosure (e.g., `#Ad`, `#PaidPartner`, or "I earn credit if you sign up") placed before truncation and delivered both visually and audibly in video.
+- **FTC & UK ASA/CMA disclosure (16 CFR Part 255 & CAP Code)**: Referral incentives create a material connection. Any public share, social post, or pre-populated invite template must include clear, conspicuous disclosure upfront before truncation (e.g., `"#Ad"`, `"Ad"`, `"#PaidPartner"`, or `"I earn credit if you sign up"`—never ambiguous labels like `"Partner"` or `"Collab"` alone) and deliver disclosures both visually and audibly in video.
 - **Brand oversight and privacy**: Document disclosure obligations in program terms, spot-check public advocate channels, avoid automated messaging to non-opted-in contacts, and gate cash payouts on regional tax and privacy compliance.
 
 ## Verification and deliverable

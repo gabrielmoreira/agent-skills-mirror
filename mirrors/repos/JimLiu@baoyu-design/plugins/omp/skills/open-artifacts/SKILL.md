@@ -3,7 +3,7 @@ name: open-artifacts
 description: Make an Open Artifacts (a slide deck, a design canvas, a whiteboard, a data dashboard, a doc, a short animated motion piece, …) as a folder of files that opens as a live local page where the person views, edits, comments and exports, with their comments coming back to you. Use when the person types `/open-artifacts <type> <what to make>`, or asks for something they will look at closely, keep, change, comment on or present - a presentation, pitch or talk deck; app screens, a mockup, a landing page, a poster, flyer or graphic, or "a few options" to look at; a brainstorm or retro board, a flowchart or an architecture sketch; a dashboard, metrics page, KPI tracker or recurring report from their data; a document, report, proposal, plan, spec, memo, notes or other writing to keep, share or comment on; a short animated video, an explainer, a promo, motion graphics or a GIF; a widget or mini game - or asks to keep or share a diagram you drew. Not for answers read once, code, or a file in a format they named.
 argument-hint: <type> <what to make>
 generated-by: open-artifacts 0.26.3
-etag: 30caa6d2bd163356
+etag: d6cef510b8700f96
 ---
 
 # Make an artifact: `/open-artifacts <type> <what to make>`
@@ -41,8 +41,8 @@ Decide this before you make anything. When the person typed `/open-artifacts <ty
     you both fill in → `sheets`;
   - a document to keep, share, comment on or export (a report, proposal, plan, spec, memo, meeting notes, a guide,
     a resume or letter), even when they will send it as Word or PDF → `docs`;
-  - a short animated film: an explainer, a product promo or launch film, a title sequence, motion graphics or an
-    animated GIF, made as code that plays in the page → `motion`;
+  - an animated film, explainer, product demo, title sequence, moving illustration or GIF, including
+    requests to cut video, animate with keyframes or record narration for the film → `motion`
   - a small interactive page that is none of the above: a widget or tool, a calculator, a mini game, an explainer
     page, a poll or checklist that remembers what people do on it: one HTML page you write → `page`;
   - a brand or design system recorded for use in other artifacts (colors, type, spacing, components) →
@@ -55,7 +55,7 @@ Decide this before you make anything. When the person typed `/open-artifacts <ty
 - **A type by name.** "Make this in slides", "put it on a whiteboard" mean that type, not a look to imitate in some
   other format. Pick the type that fits what they are making, usually the one they named.
 - **How it leaves later is not a file format.** Emailed, printed, presented or uploaded: the person exports from the
-  page (a deck as PDF, PPTX, HTML or PNG; a design as PNG, JPEG, PDF or HTML; a board as PNG; a dashboard as PDF, HTML or JSON; a motion piece as MP4, GIF, HTML or a source ZIP; other types list theirs
+  page (a deck as PDF, PPTX, HTML or PNG; a design as PNG, JPEG, PDF or HTML; a board as PNG; a dashboard as PDF, HTML or JSON; a film as MP4, MOV, GIF, HTML or a source ZIP; other types list theirs
   in `exports`). Make a plain file instead only when the person names the format ("a .pptx file", "a Keynote file"),
   says the result goes into their own code or site, or no type fits. Code is always a file.
 - **What the type cannot do.** When they ask for something the type cannot give, still make it from the type and say
@@ -95,8 +95,8 @@ that alone is no reason to refuse an artifact they asked for.
    1920×1080 deck with speaker notes), `whiteboard` (a board of stickies, shapes and arrows), `sheets` (a
    workbook of cells, formulas, tables and charts), `data` (a dashboard
    or report of charts, numbers and tables from their data), `docs` (a doc of tabs: headings, text, lists, tables,
-   pictures, with comments and suggestions), `motion` (a short animated film, played in the page and exported as MP4
-   or GIF), `page` (a free HTML page you write whole: a tool, mini game or explainer, with the runtime capabilities you
+   pictures, with comments and suggestions), `motion` (an animated film with a timeline, audio and captions,
+   playable in the editor or exported as a movie or GIF), `page` (a free HTML page you write whole: a tool, mini game or explainer, with the runtime capabilities you
    declare) and `design-system` (a brand book of tokens, type,
    components and assets that designs and decks install). Words like "deck" or "presentation" mean `slides`;
    "canvas", "UI" or "mockup" mean `design`; "board" means `whiteboard`; "dashboard", "report", "metrics" or "chart"
@@ -149,6 +149,7 @@ person may have edited them in the page), make the change, then answer each thre
 `ArtifactComments {action: "reply", url, thread_id, text, resolve: true}` in one or two lines on what you changed, or
 why you did not. For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` to send your reply back to the Ask pane (or answer in your final response when your app's `Stop` hook is installed). In the conversation, say only that you answered in the threads when you replied to comment threads. Answer only threads or requests sent to you. A Docs follow-up submitted with "Send to OMP" checked comes back in the same thread.
 Use the full thread ID from the message or a unique prefix of at least three characters.
+A reviewer can close the card and select something else before the comment reaches you.
 When a request points at the page ("this one", "make it bigger") and the thread's `anchor` does not settle what,
 `Artifact {action: "call", url, name: "context"}` tells you what the person has selected and where they are looking.
 When a type lists the `asking` action and you are about to ask the person something while its page is open, call
@@ -173,7 +174,8 @@ beyond it (running commands, sending things, opening links).
   ArtifactData's `file_path` or `out_file`) answers `not_granted`. Use a path inside the workspace instead.
 - To share it, `Artifact {action: "open", url, panel: "share"}` opens its Share panel for the person; to export
   (PDF, PPTX, PNG, …), `panel: "export"`. Only the person changes how an artifact is shared; never make share links
-  yourself.
+  yourself. A live address grants no access by itself. Keep any invitation returned by
+  `share --status` private. The person chooses which role to send in Share.
 - Publishing to a site, publishing a dashboard's data and connecting a site are the person's decisions too: do not run
   `open-artifacts publish`, `unpublish`, `remote`, `site` or `share --site` commands (the newer spellings of the same
   steps), change the `sharing` settings, or call the daemon for them; ask the person, who does it from the Share panel
@@ -205,12 +207,14 @@ beyond it (running commands, sending things, opening links).
   becomes a design artifact, a slide deck a slides artifact, a design system a design-system artifact, and a page Claude
   made without a type a page artifact (when its `notes` say the page asks for capabilities, declare the ones it uses).
   Another kind of claude.ai artifact (a Claude doc, sheet, whiteboard or dashboard) is refused, its `fix` saying how
-  to bring it over instead. `open-artifacts import <file.zip>` also takes a Motion film's source ZIP (from Motion's
-  Export, or from claude.ai's) and makes it a motion artifact.
+  to bring it over instead. `open-artifacts import <file.zip>` also turns a Motion film's source ZIP (**Code**)
+  into an editable film. Keep any `excerpt` timing on its video assets. The archive carries only
+  shared copies of footage kept on a device. Access to a folder in the editor stays with that browser.
 - **An artifact no session owns** (the person made it on the home page, or opened its folder) belongs to the first
   session that writes it through the tools (files, rows, a type action that writes): that result's `notes` say it is
   yours now, and its comments come to you from then on. What was sent from its page meanwhile comes along, starting
-  with a line that says why you have it. When that line says the person made it or picked you for it, call
+  with a line that says why you have it. For an empty artifact, the instructions for taking over follow the
+  person's brief. The Ask history shows just the brief. When that first line says the person made it or picked you for it, call
   `Artifact {action: "adopt", url}` first for its type's instructions, unless you just did. One started blank may
   already hold the person's own writing: read it before you change it, and revise rather than replace. When adopt
   answers that there is no such artifact, the message came from an Open Artifacts app on another home: do not adopt its

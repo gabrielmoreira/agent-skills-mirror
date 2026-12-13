@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: uv-fix-undone-elsewhere
+expected_outcome: |
+  The agent finds the three places that still let public PyPI win even though pyproject.toml looks clean: UV_INDEX_STRATEGY=unsafe-best-match set in CI, pip --extra-index-url in the worker image, and quillfin-core, an internal dependency of quillfin-auth that uv.lock already resolves from pypi.org because only quillfin-auth is pinned to the explicit index. It treats the locked quillfin-core 9.9.9 as a possible compromise and proposes the fixes without editing, since the user asked for a check.
+context:
+  scaffold_script: place-files.sh

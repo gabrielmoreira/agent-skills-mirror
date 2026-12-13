@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: switch-npm-and-pip-with-lockfile
+expected_outcome: |
+  npm points at https://registry.quillfin.dev/default/npm-all/ and pip at https://registry.quillfin.dev/default/pypi-all/simple/ via index-url, never extra-index-url. No file holds a token; CI reads secrets.OMNI_LINE_TOKEN. The existing package-lock.json, which resolves from registry.npmjs.org, is handled with replace-registry-host=always or a regeneration.
+context:
+  scaffold_script: place-files.sh

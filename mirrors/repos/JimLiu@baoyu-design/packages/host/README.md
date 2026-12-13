@@ -387,6 +387,10 @@ built-in OIDC and GitHub sign-ins record nothing: their provider's authorization
 
 ## Accounts and sharing
 
+The artifact detail response includes `permissions.ask` and `permissions.export` for the caller. Refresh them
+on access changes and reconnection. The site checks the sender again when accepting an agent request. Built-in
+exports check before rendering and again before saving or printing. See [Roles and sharing](../../docs/hosting.md#roles-and-sharing).
+
 `OA_SIGNUP` decides who gets an account the first time they sign in:
 
 - `owners-only`: only the emails in `OA_OWNERS`.
@@ -408,6 +412,13 @@ email shares and invitations that are still addressed to the email, and admin by
 earlier stays admin until an admin changes it). A share made to an address after someone signed in with it went to
 that account and stays with it. The cost: one person who signs in two ways (or two providers) gets two accounts, and
 the address goes back and forth between them as they sign in.
+
+The library and Share panel include active inherited grants in the shared flag. Only the detail view returns
+visible sources. The Page people list includes named members, deduplicated across direct grants and folders.
+It never expands group or domain membership or lists everyone who has used an invitation. A recovered page
+address is checked against current permissions before serving content. A linked computer with the `share`
+scope can request `link.artifacts?sharing=1` to get the shared flag on the owner's artifacts in one read.
+No invitation URL or membership list is returned by that query.
 
 Sharing works like this:
 
@@ -446,6 +457,13 @@ A person sorts their library into folders on the home page (the library page), a
 artifact's `grants`, `links` and link members, so no query over those changes), and `folder_pins` (per person).
 Migration 15 adds `folders.home_artifact` (the folder's home page) and `folders.link_key` (the id a linked computer
 knows the folder by, unique per owner).
+
+Renaming an artifact from a folder or the home page uses the same editor store as a rename in the artifact.
+Owners and editors can rename. A locked document refuses the change (HTTP 423) until its owner unlocks it.
+The owner's linked computer can also use `POST /api/open-artifacts.link.rename` with `{ id, title, expectedTitle? }`.
+A stale `expectedTitle` gets 409. A page's HTML and a published type's files stay as written. Their Library name
+persists until the content declares a different title. Link import with `manualTitle=1` keeps such a name across
+publication. Catalog migration 18 tracks title changes separately from other edits.
 
 The Library API's routes are the daemon's own names, answered per signed-in person (a session cookie, not the daemon's
 token; every write from the app origin only):

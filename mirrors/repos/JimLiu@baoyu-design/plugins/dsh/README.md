@@ -106,6 +106,15 @@ To keep them under your own Open Artifacts folder instead (`~/OpenArtifacts/<pro
 working folder was not measured; when it does not, the agent sends the files through the daemon. See
 [Settings](../../docs/settings.md).
 
+## On a computer without a screen
+
+When DSH runs on a server and you open it from your own computer, the pages DSH shows, its Open Artifacts page and the
+editors of the built-in types all come through the daemon's port. Forward it with the same number on both sides,
+besides DSH's own port: `ssh -N -L 4800:127.0.0.1:4800 you@server` (4800 unless `serverPort` says another). Whoever
+reaches that port is the owner of the library, so keep the forward on your computer's loopback address. See
+[Settings](../../docs/settings.md#from-another-computer-through-one-port). Measured with the daemon in Chrome through a
+forward; not tried with `dsh web` itself.
+
 ## How it starts the daemon
 
 DSH installs no dependencies of a plugin, so the build puts what the daemon needs into `vendor/`: the daemon as one

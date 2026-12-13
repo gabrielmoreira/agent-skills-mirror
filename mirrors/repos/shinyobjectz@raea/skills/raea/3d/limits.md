@@ -58,11 +58,10 @@ used and warns that each is tied to this raea's version. It calls a file that ma
 that fails to compile shows Bevy's validation error, and the parts drawn with it go missing. Use this to find what to
 change. A look you keep belongs in a prop or a hook of the engine's: ask for one with `raea bug`.
 
-To change only a constant, you don't need a copy. `<ShaderConstants shader="bevy_solari/realtime/restir.wesl"
-values={{ SPATIAL_REUSE_RADIUS_PIXELS: 24 }} />` (`raea/pbr`) anywhere in the scene rewrites that `const` when the
+To change only a constant, you don't need a copy. `<ShaderConstants shader="raea_sys_fog/froxel_grid.wesl"
+values={{ NAME: 24 }} />` (`raea/pbr`) anywhere in the scene rewrites that `const` when the
 scene loads, and keeps its type. It draws exactly what the same edit in `engine-shaders/` draws. A constant is compiled
 in once, so set it from the first frame. A name the shader doesn't declare, an array or a vector is reported and left.
-The common ones have typed props, such as `<SolariLighting constants>`.
 
 ## Not there yet (don't reach for these; they won't render)
 

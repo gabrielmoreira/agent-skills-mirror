@@ -1,6 +1,6 @@
-# Skill audit: name-only and unused skills
+# Claude Code skills not triggering: audit
 
-With many skills, the least-used show by name only and get picked less: budget raised, descriptions trigger-first, unused listed.
+Extra skills cut to bare names: budget raised, descriptions rewritten trigger-first, unused listed; tested on 179 skills.
 
 ## Steps
 

@@ -7,7 +7,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea` (sdk/raea/src/index.tsx)
 
-`ACTION_KEY`, `AbsoluteFill`, `Animate`, `Audio`, `Captions`, `Clock`, `Composition`, `EFFECTS`, `EFFECT_FNS`, `EMOJI_FONTS`, `Easing`, `Effect`, `EmojiText`, `FEED_KEY`, `Freeze`, `HOLD_TIMEOUT_MS`, `HugText`, `Img`, `InputRegion`, `Loop`, `MEDIA_ROOT`, `Mix`, `Nudge`, `OffthreadVideo`, `Overlay`, `Region`, `SPACE_KEY`, `Sequence`, `Series`, `SongPlot`, `Stagger`, `Transition`, `Video`, `actionsIn`, `applyActions`, `cancelRender`, `captionAt`, `continueRender`, `curve`, `curveFn`, `delay`, `delayRender`, `effectAt`, `effectFilter`, `effectPartsError`, `fade`, `feedIn`, `fill`, `findPhrase`, `firstDecider`, `fish`, `getCompositions`, `getInputProps`, `gridDelay`, `groupWords`, `hugPath`, `inState`, `interpolate`, `interpolateColors`, `isGeneratedAsset`, `keyEdges`, `lyria`, `machine`, `measureSpring`, `move`, `moves`, `overlays`, `parallel`, `partsFilter`, `pop`, `proofBoxes`, `propsFingerprint`, `pushIn`, `random`, `regionBand`, `registerRoot`, `replayDecider`, `reverse`, `rise`, `sampleAnimation`, `sao`, `sequence`, `sequenceGap`, `slam`, `slide`, `song`, `songAt`, `speedLength`, `speedPoints`, `speedSource`, `spring`, `stagger`, `stateOf`, `staticFile`, `stepAll`, `strike`, `tick`, `tickClocks`, `timeline`, `toMove`, `track`, `transitionOf`, `useControl`, `useCurrentFrame`, `useGameEvents`, `useGameState`, `useInput`, `useRegion`, `useSong`, `useVideoConfig`, `useWords`, `wipe`, `word`
+`ACTION_KEY`, `AbsoluteFill`, `Animate`, `Audio`, `Captions`, `Clip`, `Clock`, `Composition`, `EFFECTS`, `EFFECT_FNS`, `EMOJI_FONTS`, `Easing`, `Effect`, `EmojiText`, `FEED_KEY`, `Freeze`, `HOLD_TIMEOUT_MS`, `HugText`, `Img`, `InputRegion`, `Loop`, `MEDIA_ROOT`, `Mix`, `Nudge`, `OffthreadVideo`, `Overlay`, `Region`, `SPACE_KEY`, `Sequence`, `Series`, `SongPlot`, `Stagger`, `Transition`, `Video`, `actionsIn`, `applyActions`, `cancelRender`, `captionAt`, `continueRender`, `curve`, `curveFn`, `delay`, `delayRender`, `effectAt`, `effectFilter`, `effectPartsError`, `fade`, `feedIn`, `fill`, `findPhrase`, `firstDecider`, `fish`, `getCompositions`, `getInputProps`, `gridDelay`, `groupWords`, `hugPath`, `inState`, `interpolate`, `interpolateColors`, `isGeneratedAsset`, `keyEdges`, `lyria`, `machine`, `measureSpring`, `move`, `moves`, `overlays`, `parallel`, `partsFilter`, `pop`, `proofBoxes`, `propsFingerprint`, `pushIn`, `random`, `regionBand`, `registerRoot`, `replayDecider`, `reverse`, `rise`, `sampleAnimation`, `sao`, `sequence`, `sequenceGap`, `slam`, `slide`, `song`, `songAt`, `speedLength`, `speedPoints`, `speedSource`, `spring`, `stagger`, `stateOf`, `staticFile`, `stepAll`, `strike`, `takes`, `tick`, `tickClocks`, `timeline`, `toMove`, `track`, `transitionOf`, `useControl`, `useCurrentFrame`, `useGameEvents`, `useGameState`, `useInput`, `useRegion`, `useSong`, `useVideoConfig`, `useWords`, `wipe`, `word`
 
 ## `raea/3d` (sdk/raea/src/3d.tsx)
 
@@ -39,7 +39,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/check` (sdk/raea/src/check.ts)
 
-`MOMENTS`, `check`, `declared`, `found`, `inside`, `named`, `runChecks`, `runOnce`, `turned`, `worldOf`
+`MOMENTS`, `check`, `declared`, `finding`, `findingId`, `found`, `inside`, `named`, `readFinding`, `runChecks`, `runOnce`, `turned`, `worldOf`
 
 ## `raea/color` (sdk/raea/src/color.ts)
 
@@ -127,7 +127,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/text` (sdk/raea/src/text.ts)
 
-`RichText`, `Span`, `Text3D`, `findPhrase`, `loadFont`, `useWords`, `word`
+`ClipWordsContext`, `RichText`, `Span`, `Text3D`, `findPhrase`, `loadFont`, `useWordSource`, `useWords`, `word`
 
 ## `raea/time` (sdk/raea/src/time.ts)
 

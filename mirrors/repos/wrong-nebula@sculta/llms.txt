@@ -50,8 +50,8 @@ cargo build --release
   - `cyl(r, h, segs=32, axis=z, at=, z0=)` (`segs=6` places vertices at `k*60deg`)
   - `cone(r0, r1, h, segs=32, axis=z)`
   - `pipe(r_out, r_in, h, segs=32, axis=z)`
-  - `sphere(r, segs=32)` | `torus(R, r, segs=32)`
-  - `gear(teeth, module=1.0, h=1.0, pressure_angle=20, bore=0)` (tooth 0 on `+X`; mesh pair at center dist `m*(z1+z2)/2` with gear 2 rotated `180/z2` deg if `z2` is even, `0` deg if odd)
+  - `sphere(r, segs=32)` | `icosphere(r, subdiv=1)` | `torus(R, r, segs=32)`
+  - `gear(teeth, module=1.0, h=1.0, pressure_angle=20, bore=0)` (tooth 0 on `+X`, center distance `m*(z1+z2)/2`, gear 2 rotated `180/z2` degrees for even `z2` or zero for odd `z2`). Rotate `cyl(bore, h)` with the 32-sided bore for a flush fit, or allow clearance.
   - `revolve([(r,z), ...], segs=32)` (around Z, auto-closes to `r=0`)
   - `arc_tube(center=(x,y,z), rx=, rz=, start=-90, end=90, r=0.08)` (XZ elliptical arc)
   - `tube([(x,y,z), ...], r=0.08, closed=false)`
@@ -60,12 +60,15 @@ cargo build --release
   - `thread(r_minor, r_major, pitch, turns, segs=28)` (`segs` 12..96)
   - `sweep([(x,y), ...], [(x,y,z), ...], closed=false)`
   - `text3d("TEXT", height=0.5, depth=0.1)` (`size=` alias supported)
+  - `sheet([[(x,y,z),...],...], t=0.02)` (thickened surface through a grid of points)
   - `load("path.glb|obj|stl", yup=)` (import mesh or uploaded asset key in `sculta-server`)
 - Pipeline Ops (`mesh | op(...)` or `op(mesh, ...)`):
   - Booleans: `add(b, at=)`, `cut(b, at=)`, `intersect(b)` (batch-accelerated when `at=[...]`)
   - Modeling: `bevel(edges, w, segs=1)` (`vertical|top_rim|bottom_rim|outer_rim|sharp|all`), `shell(t, open_top=true)`, `extrude(faces, d)`, `inset(faces, amt, depth=0)` (`top|bottom|sides|all`), `subsurf(levels=1, crease=false)`, `mirror(x|y|z)`, `pattern_linear(n, step)` / `array(n, step)`, `pattern_radial(n, r=, axis=z)` / `radial(n, r=, axis=z)`, `decimate(ratio=0.5, faces=)`, `remesh(voxel_size=0.0)`
   - Placement: `move(x,y,z)`, `rot(rx,ry,rz)`, `scale(sx,sy,sz)`, `align(x|y|z, min|center|max, val)`, `on(base, gap=0)`, `align_z0(z)`
   - Materials: `mat(name, color=(r,g,b), metallic=0.1, roughness=0.5, faces=)`, `color(r,g,b)`
+- Use `part | group("roof/panels")` for nested GLB parents. Use `inst(_tile, at=[(0,0,0),(2,0,0)], group="roof/panels")` for copies sharing one mesh. Export with `--scene`.
+- Use `vcolor(color=(0.2,0.5,0.8))` for vertex colors and `tangents()` for tangents. See `sculta spec --topic uv` and `sculta spec --topic scene`.
 - Spatial Queries & State (emitted in compact observation output):
   - `clearance(part_a, part_b)` — exact 3D minimum surface distance & collision check
   - `section(part, z)` — exact 2D cross-section loop count, area, perimeter, XY bounds

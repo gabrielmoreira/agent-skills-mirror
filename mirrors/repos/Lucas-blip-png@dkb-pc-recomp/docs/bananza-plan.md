@@ -156,29 +156,23 @@ Issues: [#2] [#3] [#4] [#5] [#7] [#8] [#9]; the whole list is the
 
 0.6.0 was released on 7 December 2026.
 
-## 0.7.0
+## 0.7.0 (released 12 December)
 
-The open crashes reproduced from the recordings and scenarios 0.6.0 added (#126, #642, #573), the RADV particles (#524,
-#571), CPU-bound scenes on 4 to 6 thread CPUs (#141) and the next Metal steps (#151). Already on `bananza`: the RomFS
-read straight from the `.nup` (#545), the 240 fps real-time ceiling (#411), built-in mouse and wheel keys on the map
-(#637), the macOS translator fix (#695), RenHDrum haptics on Linux (#699), fewer MoltenVK terrain passes (#697), the
-pre-tonemap DLSS follow-ups (#693, #694) and a cheaper pre-tonemap scan (#703), the boss name card at its own width
-on ultrawide (#701), the Linux setup fix for paths with a space (#702), Quit game closing at once on Intel (#3) and
-DLSS on 3.2.0 at `dlss_mode = auto` and `ultra_performance`, which fell back to the game's upscaler in 0.6.0, the
-"Match monitor" frame rate limit and the vsync ticks held to 59.94 Hz monitors (both from Super Odyssey's notes).
+Picture options (ambient occlusion, FXAA, XeSS, draw distance, high-resolution and far shadows, Minimal HUD #704),
+upscalers (the DLSS model #727, DLSS on 3.2.0 at `dlss_mode = auto`, DLSS on Linux #715, AMD's FSR 4 frame generation
+on Linux #713 and #714), NVIDIA Reflex, the "Match monitor" limit and 59.94 Hz pacing, music volume, the regional and
+Thai game languages (#677), the DualSense speaker volume (#729), the RomFS read from `.nup` files (#545), and the
+setup fixes for Linux (#702, #712) and macOS (#695, #708). The release notes credit each pull request.
 
-Reported or asked for since 0.6.0, to do in 0.7.0:
+Measured and left as it is: on 4 logical processors the Hilltop's limit is the game's own main loop and job workers;
+the recorder thread on or off and the job workers' short sleeps spun, yielded or put on the OS timer all land at 55.6
+to 56.8 fps (#141). The dynamic HUD of #704 has no safe per-frame point on the HUD's thread yet.
 
-- RomFS reads on the game's thread that wait 100 to 600 ms for a few KiB when the system is short of memory or the
-  drive is slow (#706, and the `romfs: slow read` lines in #709's logs): read ahead off that thread, or keep the small
-  files the game reads again and again (guide movies, ambient streams) in memory.
-- A HUD that shows only when it matters, or a switch for it (#704, asked on the Discord too).
-- Contributor pull requests: FSR 4 frame generation from the user's own pack (#713, changes asked; AMD's licence
-  lists the DLL under MIT terms) and its setup step (#714, waits for #713).
+## 0.8.0
 
-Done since then, each through a merged pull request: DLSS on Linux (#715), the Linux setup fix (#717, #712),
-the slow-read diagnostic (#718), NVIDIA Reflex (#720), music volume (#721), the regional and Thai game languages
-(#722, #723, #677). #411 and #558 are closed as fixed.
+The open crashes (#126, #642, #573, #707) from the players' recordings, the AMD particles (#524, #571), the #450 haze
+from the reporter's constant blocks, the dynamic HUD (#704), RomFS reads that wait on a short system (#706: read ahead
+off the game's thread, or keep the small files it rereads in memory) and the next Metal steps (#151).
 
 ## Later
 

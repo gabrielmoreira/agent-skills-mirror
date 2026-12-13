@@ -1,0 +1,10 @@
+{
+  "name": "users-api",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cacheable/utils": "^2.5.0",
+    "express": "^5.1.0"
+  }
+}

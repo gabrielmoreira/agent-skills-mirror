@@ -1,0 +1,16 @@
+[project]
+name = "quillfin-api"
+version = "1.8.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "quillfin-auth>=2.1",
+]
+
+[[tool.uv.index]]
+name = "quillfin"
+url = "https://pypi.quillfin.internal/simple/"
+explicit = true
+
+[tool.uv.sources]
+quillfin-auth = { index = "quillfin" }

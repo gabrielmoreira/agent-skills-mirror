@@ -288,15 +288,12 @@ win:
   (`StartMore`: Enter link manually, Restore Happy CLI account, Happy CLI
   server, then Get help, `GetHelpAlert`'s iOS four links; Steve); the
   original welcome deck (`StartSlides`, desktop's happyAgentWelcomeSlides:
-  what Happy is) whichever way is chosen; a toggle (`ConnectToggle`, iOS
-  StartLayout) between Self Hosted, chosen first, and Happy Cloud, its
-  violet Beta pill on the track's top edge, 16 over one centred Start that
-  goes the way chosen: Pair my computer opens the next screen, which
-  scans; Sign up opens Happy Cloud's welcome. Under Start a
-  faint "or" (15, the ink at 50%, 12 either side) and Scan QR code, a
-  secondary pill of Start's size (the surface under the ink, as Happy
-  Cloud's steps' secondary), 24 above the bottom inset (`OrScan`, Steve: the choice
-  isn't important), the Add flow's scanner either way. Happy Cloud is
+  what Happy is). On first run (nothing on the phone: `intro`) Continue opens
+  the desktop instructions and scanner, with Use Happy Cloud below. A phone
+  whose only server keeps it waiting is no first run: it has the toggle, with
+  its Waitlist tag. Add keeps its Self Hosted / Happy Cloud
+  toggle, Start and Scan QR code shortcut. Both screens keep the same lines
+  for the slides and primary action (`StartActions`, `SecondaryWay`). Happy Cloud is
   always offered: no build default, PostHog flag, taps or Settings switch
   hides it. The next screen keeps the toggle's and the "or"'s room, unseen,
   so its Scan falls where Start is. The code is routed
@@ -1443,6 +1440,74 @@ The restore screen draws its code with ZXing's encoder (`zxing-core`, no
 Android or camera parts), in QRCode.tsx's rounded style; `QrCodeTest`
 decodes the drawn pixels back to the link.
 
+### Desktop QR links
+
+The production `link.happy.page` App Link, scanner and paste all accept
+`https://link.happy.page/#1/direct?<bundle>` through the same verifier as
+`happy://direct?`. `#1/signin?<requestId>.<qrSecret>` carries two canonical
+32-byte base64url values. `DesktopRequest` holds these in memory on an empty
+navigation route. It selects a kept Happy Cloud member grant, or returns from
+Cloud sign-in for the account's server list and a grant of its own for the
+server chosen. The chosen tenant's `/v0/desktop-signin/preview`, which
+changes nothing, supplies the computer, account and server. Only Approve
+sends `/v0/desktop-signin/approve`. Both requests are POSTs with the code in
+JSON and redirects disabled.
+
+**Approve is sent under a grant the phone keeps.** The server looks at the
+approving grant's family again when the computer collects its sign-in,
+seconds later, so that grant must still be alive then: revoking it after
+Approve signs the computer out before it is in. `DesktopSession.keep` runs
+as Approve is pressed, before anything is sent. A connection already on the
+phone reads its own grant again (refreshed). A fresh sign-in's grant is
+first made the phone's connection to that server (the code not yet over by
+the phone's clock, `GET /v0/server/access` Active, `GET /v0/authentication`
+for the member, then `AgentConnections.keepServer`, as a sign-in from Your
+servers ends), so the person is signed in there on the phone too. A member
+the server keeps waiting or has banned approves nothing and is not kept. From then
+on nothing revokes it: not success, not an answer that never came, not
+leaving the screen. Only a grant nothing was approved under (Cancel, a newer
+code, a failure before Approve) is revoked (`discard`). `DesktopFlowTest`
+runs the app with in-memory services through all of it: the kept
+connection, the bearer Approve went under, a later access check, and no
+`/revoke`.
+
+A sign-in or pairing link the system replays from Recents
+(`FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY`) is not offered again. A response
+whose body stops coming is Unavailable (try again), never an invalid code.
+Names are shown in any script, joiners included (👩‍💻, Persian's U+200C);
+only control characters, line separators and bidi overrides and isolates
+are refused. `ScannerPathsTest` reads every kind of code through the first
+run's scanner and paste in the whole app; `ConnectFlowTest` through each
+scanner.
+
+The screen (`DesktopSignInScreen`) is one `CloudFrame`, pinned and raised as
+onboarding's steps, for every state, so only the words change: back and ⋮
+(Get help), the TV scene, the title, a body whose two lines' room is kept,
+the state's content, then the primary and Cancel pinned 48 above the bottom
+inset, the room of either kept without it (`keepsPrimaryRoom`,
+`keepsSecondaryRoom`), so Approve is where it was pressed while it is sent
+and after. More than one server is chosen from Your servers' own rows
+(`ServerRow`). The offer is the question, "Only approve a code shown on
+your own computer, never one someone sent you." (kept to the body's two
+lines in English) and one card of three rows, Computer, Account and Server
+(`DesktopDetails`: label at the start, value at the end, two lines at most),
+never a paragraph. Where the bars leave less than 708 (a 360 × 640 phone)
+the scene gives way, so the card and Approve show together without a
+scroll. Approve takes no tap for its first 700 ms (`ARM_MILLIS`): it comes
+where Try again was, and a second tap meant for that must not approve.
+Approved ends in Done. On a phone that had nothing on it, Approve has added
+its first connection (`DesktopRequest.arrived`), so the person is signed in
+whatever came back: Continue, Cancel, the bar's Back, the system's Back and
+a request let go any other way all open that server, never the first screen
+again. A newer code in its place takes that over (`handOver`, `takeOver`). `DesktopSignInLayoutTest` measures it;
+`DesktopShots` writes every state as pictures to `HAPPY_SHOTS_DIR`, on a
+small and a large phone, light and dark.
+
+Enter link manually takes a pasted pairing or sign-in link as
+`PromptInputType.SecretLink`: shown as pasted, since a person must see what
+they pasted, on the password keyboard, and never in saved state
+(`PromptSecretLinkTest`). `SecureText` stays dots.
+
 ### Deep links
 
 `happy://` links route as expo-router routes them for happy-app (the host
@@ -1924,7 +1989,18 @@ change its wire behaviour on Android alone.
   picture that fails still lands, with a toast to add it later
   (`ServerSignInState.Done.photoFailed`).
   Then the server's onboarding (`ui/gates/CloudOnboardingFlow.kt`,
-  `OnboardingPlan`): desktop's walk step for step, its order, words and
+  `OnboardingPlan`). **It is one state machine**
+  (`onboarding/OnboardingFlow.kt`, shared rules and vectors in
+  `docs/onboarding-flow.md`, `OnboardingFlowTest` replaying random walks): `step(flow, event) ->
+  (flow, effects)`, with nothing of Android in it, run by the session's
+  `OnboardingDriver`, which feeds it every read, tap and answer (each
+  complete answered once, within 10 s). The cover over home, opening and
+  taking down the walk, where the server lands the person and leaving the
+  server are all its screen; `CloudOnboardingEffect` only makes the stack
+  match it. Never add a flag beside it or navigate from a callback. A
+  step on screen is the server's word that the person can do it
+  (`canComplete`): no step checks permissions of its own before it
+  offers what it asks. The walk is desktop's step for step, its order, words and
   progress bar, Back to the step before and Save and exit (a round ✕ in
   the back's style, `CloudOnboardingTags.SAVE_EXIT`; Exit, `EXIT`, while a
   step blocks), but for what a phone doesn't do: no server creation, profile and photo one step (the
@@ -3891,6 +3967,28 @@ way.
     (`ConversationRowActions.wallpaper`). `BubbleParityTest` shows the
     same messages in a channel and in an agent chat and holds every
     bubble's, time's, mark's, name's and face's bounds equal.
+- **Service messages** (`ServiceMessage`, `ConversationRow.Service`,
+  `ServiceRow`): a message with `kind: "service"` is the server's own
+  (someone joined, someone left), never posted by a client. A known type
+  with a known person (`member.joined`, `member.left`) is said the phone's
+  way with their name now; an unknown type, a generic one (author
+  `system`) or an unknown person is the message's `text`. The name in a
+  joining or leaving is semibold and a link that opens the person
+  (`ChannelScreenActions.onOpenPerson`, the member profile home's people
+  open, Happy Cloud only; plain where there is none); the rest of the line
+  is plain. One centred
+  13/18 italic line in textSecondary, 8 over it: no bubble, name or face,
+  and it ends the run before it. A hold offers Copy, and Delete to a
+  channel's admin; never Edit or Mark unread. It is never unread
+  (`MessagingSource.arrived`) and never heard (`HumanSoundWatch`).
+- **People open their profile**: in a channel or DM, another person's
+  name in their bubble (`PeerBubble.onOpen`, `PeerName`, the name bar over
+  a picture), their face, an @mention (`channelMarkdown` gives it
+  `happy://users/<id>`; `proseSpans` makes it a link, drawn as before) and
+  a joining or leaving's name all open the member profile through
+  `ChannelScreenActions.onOpenPerson`, Happy Cloud only. Mentions reach it
+  through `LocalPersonOpener` (`webLinkGestures`), never the URI handler.
+  Without it they are only words, as before.
 - **Separators** (`ui/conversation/SeparatorPill.kt`, `SeparatorSpec`): a
   day's pill where its messages begin ("Today", "Yesterday", the weekday
   within a week, else the month and day, with the year when it isn't this

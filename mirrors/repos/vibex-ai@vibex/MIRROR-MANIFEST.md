@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vibex-ai/vibex` — 26 default patterns, 0 followed patterns, 86 file(s) materialized.
+Mirror of `vibex-ai/vibex` — 26 default patterns, 15 followed patterns, 50 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `vibex-ai/vibex` — 26 default patterns, 0 followed patterns, 86 file
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 86 |
+| Followed pats | 15 |
+| Files         | 50 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,21 @@ Mirror of `vibex-ai/vibex` — 26 default patterns, 0 followed patterns, 86 file
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/architecture/baseline.md`
+- `docs/architecture/acp-runtime.md`
+- `docs/architecture/workspace-map.md`
+- `docs/architecture/ui-boundary.md`
+- `docs/architecture/model-routing.md`
+- `docs/tui/README.md`
+- `docs/tui/architecture.md`
+- `docs/specs/README.md`
+- `README.md`
+- `docs/platform/support-matrix.md`
+- `docs/remote/protocol-v2.md`
+- `docs/remote/ssh-runtime.md`
+- `docs/im-channels.md`
+- `docs/operations/release.md`
+- `docs/licenses/README.md`
 
 ## File Index
 
@@ -89,62 +103,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 28 | ✓ | [`.agents/skills/gpui-kit/references/recipes.md`](.agents/skills/gpui-kit/references/recipes.md) |
 | 29 | ✓ | [`.agents/skills/gpui-kit/references/usage.md`](.agents/skills/gpui-kit/references/usage.md) |
 | 30 | ✓ | [`.agents/skills/gpui-kit/SKILL.md`](.agents/skills/gpui-kit/SKILL.md) |
-| 31 | ✓ | [`.agents/skills/trellis-before-dev/SKILL.md`](.agents/skills/trellis-before-dev/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/trellis-brainstorm/SKILL.md`](.agents/skills/trellis-brainstorm/SKILL.md) |
-| 33 | ✓ | [`.agents/skills/trellis-break-loop/SKILL.md`](.agents/skills/trellis-break-loop/SKILL.md) |
-| 34 | ✓ | [`.agents/skills/trellis-channel/references/command-reference.md`](.agents/skills/trellis-channel/references/command-reference.md) |
-| 35 | ✓ | [`.agents/skills/trellis-channel/references/forum.md`](.agents/skills/trellis-channel/references/forum.md) |
-| 36 | ✓ | [`.agents/skills/trellis-channel/references/progress-debugging.md`](.agents/skills/trellis-channel/references/progress-debugging.md) |
-| 37 | ✓ | [`.agents/skills/trellis-channel/references/workers.md`](.agents/skills/trellis-channel/references/workers.md) |
-| 38 | ✓ | [`.agents/skills/trellis-channel/references/workflows.md`](.agents/skills/trellis-channel/references/workflows.md) |
-| 39 | ✓ | [`.agents/skills/trellis-channel/SKILL.md`](.agents/skills/trellis-channel/SKILL.md) |
-| 40 | ✓ | [`.agents/skills/trellis-check/SKILL.md`](.agents/skills/trellis-check/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/trellis-continue/SKILL.md`](.agents/skills/trellis-continue/SKILL.md) |
-| 42 | ✓ | [`.agents/skills/trellis-finish-work/SKILL.md`](.agents/skills/trellis-finish-work/SKILL.md) |
-| 43 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/add-project-local-conventions.md`](.agents/skills/trellis-meta/references/customize-local/add-project-local-conventions.md) |
-| 44 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-agents.md`](.agents/skills/trellis-meta/references/customize-local/change-agents.md) |
-| 45 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-context-loading.md`](.agents/skills/trellis-meta/references/customize-local/change-context-loading.md) |
-| 46 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-hooks.md`](.agents/skills/trellis-meta/references/customize-local/change-hooks.md) |
-| 47 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-skills-or-commands.md`](.agents/skills/trellis-meta/references/customize-local/change-skills-or-commands.md) |
-| 48 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-spec-structure.md`](.agents/skills/trellis-meta/references/customize-local/change-spec-structure.md) |
-| 49 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-task-lifecycle.md`](.agents/skills/trellis-meta/references/customize-local/change-task-lifecycle.md) |
-| 50 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/change-workflow.md`](.agents/skills/trellis-meta/references/customize-local/change-workflow.md) |
-| 51 | ✓ | [`.agents/skills/trellis-meta/references/customize-local/overview.md`](.agents/skills/trellis-meta/references/customize-local/overview.md) |
-| 52 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/bundled-skills.md`](.agents/skills/trellis-meta/references/local-architecture/bundled-skills.md) |
-| 53 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/context-injection.md`](.agents/skills/trellis-meta/references/local-architecture/context-injection.md) |
-| 54 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/generated-files.md`](.agents/skills/trellis-meta/references/local-architecture/generated-files.md) |
-| 55 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/multi-agent-channel.md`](.agents/skills/trellis-meta/references/local-architecture/multi-agent-channel.md) |
-| 56 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/overview.md`](.agents/skills/trellis-meta/references/local-architecture/overview.md) |
-| 57 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/spec-system.md`](.agents/skills/trellis-meta/references/local-architecture/spec-system.md) |
-| 58 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/task-system.md`](.agents/skills/trellis-meta/references/local-architecture/task-system.md) |
-| 59 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/workflow.md`](.agents/skills/trellis-meta/references/local-architecture/workflow.md) |
-| 60 | ✓ | [`.agents/skills/trellis-meta/references/local-architecture/workspace-memory.md`](.agents/skills/trellis-meta/references/local-architecture/workspace-memory.md) |
-| 61 | ✓ | [`.agents/skills/trellis-meta/references/platform-files/agents.md`](.agents/skills/trellis-meta/references/platform-files/agents.md) |
-| 62 | ✓ | [`.agents/skills/trellis-meta/references/platform-files/hooks-and-settings.md`](.agents/skills/trellis-meta/references/platform-files/hooks-and-settings.md) |
-| 63 | ✓ | [`.agents/skills/trellis-meta/references/platform-files/overview.md`](.agents/skills/trellis-meta/references/platform-files/overview.md) |
-| 64 | ✓ | [`.agents/skills/trellis-meta/references/platform-files/platform-map.md`](.agents/skills/trellis-meta/references/platform-files/platform-map.md) |
-| 65 | ✓ | [`.agents/skills/trellis-meta/references/platform-files/skills-and-commands.md`](.agents/skills/trellis-meta/references/platform-files/skills-and-commands.md) |
-| 66 | ✓ | [`.agents/skills/trellis-meta/SKILL.md`](.agents/skills/trellis-meta/SKILL.md) |
-| 67 | ✓ | [`.agents/skills/trellis-session-insight/references/cli-quick-reference.md`](.agents/skills/trellis-session-insight/references/cli-quick-reference.md) |
-| 68 | ✓ | [`.agents/skills/trellis-session-insight/references/triggering-patterns.md`](.agents/skills/trellis-session-insight/references/triggering-patterns.md) |
-| 69 | ✓ | [`.agents/skills/trellis-session-insight/SKILL.md`](.agents/skills/trellis-session-insight/SKILL.md) |
-| 70 | ✓ | [`.agents/skills/trellis-spec-bootstrap/references/mcp-setup.md`](.agents/skills/trellis-spec-bootstrap/references/mcp-setup.md) |
-| 71 | ✓ | [`.agents/skills/trellis-spec-bootstrap/references/repository-analysis.md`](.agents/skills/trellis-spec-bootstrap/references/repository-analysis.md) |
-| 72 | ✓ | [`.agents/skills/trellis-spec-bootstrap/references/spec-task-planning.md`](.agents/skills/trellis-spec-bootstrap/references/spec-task-planning.md) |
-| 73 | ✓ | [`.agents/skills/trellis-spec-bootstrap/references/spec-writing.md`](.agents/skills/trellis-spec-bootstrap/references/spec-writing.md) |
-| 74 | ✓ | [`.agents/skills/trellis-spec-bootstrap/SKILL.md`](.agents/skills/trellis-spec-bootstrap/SKILL.md) |
-| 75 | ✓ | [`.agents/skills/trellis-start/SKILL.md`](.agents/skills/trellis-start/SKILL.md) |
-| 76 | ✓ | [`.agents/skills/trellis-update-spec/SKILL.md`](.agents/skills/trellis-update-spec/SKILL.md) |
-| 77 | ✓ | [`.claude/skills/trellis-before-dev/SKILL.md`](.claude/skills/trellis-before-dev/SKILL.md) |
-| 78 | ✓ | [`.claude/skills/trellis-brainstorm/SKILL.md`](.claude/skills/trellis-brainstorm/SKILL.md) |
-| 79 | ✓ | [`.claude/skills/trellis-break-loop/SKILL.md`](.claude/skills/trellis-break-loop/SKILL.md) |
-| 80 | ✓ | [`.claude/skills/trellis-channel/SKILL.md`](.claude/skills/trellis-channel/SKILL.md) |
-| 81 | ✓ | [`.claude/skills/trellis-check/SKILL.md`](.claude/skills/trellis-check/SKILL.md) |
-| 82 | ✓ | [`.claude/skills/trellis-meta/SKILL.md`](.claude/skills/trellis-meta/SKILL.md) |
-| 83 | ✓ | [`.claude/skills/trellis-session-insight/SKILL.md`](.claude/skills/trellis-session-insight/SKILL.md) |
-| 84 | ✓ | [`.claude/skills/trellis-spec-bootstrap/SKILL.md`](.claude/skills/trellis-spec-bootstrap/SKILL.md) |
-| 85 | ✓ | [`.claude/skills/trellis-update-spec/SKILL.md`](.claude/skills/trellis-update-spec/SKILL.md) |
-| 86 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 31 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 32 | ✓ | [`apps/mobile/README.md`](apps/mobile/README.md) |
+| 33 | ✓ | [`deploy/relay/README.md`](deploy/relay/README.md) |
+| 34 | ✓ | [`deploy/server/README.md`](deploy/server/README.md) |
+| 35 | ✓ | [`docs/operations/ios-unsigned-install.md`](docs/operations/ios-unsigned-install.md) |
+| 36 | → | [`docs/architecture/acp-runtime.md`](docs/architecture/acp-runtime.md) |
+| 37 | → | [`docs/architecture/baseline.md`](docs/architecture/baseline.md) |
+| 38 | → | [`docs/architecture/model-routing.md`](docs/architecture/model-routing.md) |
+| 39 | → | [`docs/architecture/ui-boundary.md`](docs/architecture/ui-boundary.md) |
+| 40 | → | [`docs/architecture/workspace-map.md`](docs/architecture/workspace-map.md) |
+| 41 | → | [`docs/im-channels.md`](docs/im-channels.md) |
+| 42 | → | [`docs/licenses/README.md`](docs/licenses/README.md) |
+| 43 | → | [`docs/operations/release.md`](docs/operations/release.md) |
+| 44 | → | [`docs/platform/support-matrix.md`](docs/platform/support-matrix.md) |
+| 45 | → | [`docs/remote/protocol-v2.md`](docs/remote/protocol-v2.md) |
+| 46 | → | [`docs/remote/ssh-runtime.md`](docs/remote/ssh-runtime.md) |
+| 47 | → | [`docs/specs/README.md`](docs/specs/README.md) |
+| 48 | → | [`docs/tui/architecture.md`](docs/tui/architecture.md) |
+| 49 | → | [`docs/tui/README.md`](docs/tui/README.md) |
+| 50 | → | [`README.md`](README.md) |
 
 ---
 

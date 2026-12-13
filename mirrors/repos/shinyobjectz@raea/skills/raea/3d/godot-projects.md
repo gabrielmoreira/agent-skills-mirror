@@ -19,7 +19,7 @@ Godot from raea (`raea setup godot`, `raea godot run`) is `bevy/godot`'s.
   | one mesh resource | the same script, given `res://PATH.res` | one `.glb` |
   | a shader (`.gdshader`), particles, a sky, post effects, anything a script builds when the game runs | no asset route. Record it as footage (`raea godot run ... --movie`, `bevy/godot`), or build the effect in raea | frames a composition shows |
 
-- **Write the sidecar and check:** `raea gen check media/X.glb`. A whole level arrives with its origin wherever
+- **Write the sidecar and check:** `raea check media/X.glb`. A whole level arrives with its origin wherever
   Godot's was and a warning for it; a level is placed once, so that is usually right as it is.
 - Prefer one object's scene (`objects/platform.tscn`) over the whole level. raea's scene is still the TSX: a level
   taken whole is for a Godot project the person wants shown as it is.
@@ -64,7 +64,7 @@ and clips, and leaves behind what is Godot's alone.
 ## Common mistakes
 
 - **Copying a kit's `.glb` straight into `media/`.** Kenney's models name `Textures/colormap.png` beside them:
-  `raea gen check` passes the bare copy and the render refuses it for the missing file. Export the model's scene
+  `raea check MODEL.glb` passes the bare copy and the render refuses it for the missing file. Export the model's scene
   through Godot, which packs the texture in, or copy the model with the folder it names, kept at the same place
   beside it.
 - **convert.py on a model animated by moving its parts.** It applies each part's rotation and scale, and the clips
@@ -83,7 +83,7 @@ and clips, and leaves behind what is Godot's alone.
 
 Run end to end for this guide on 2026-11-10 with Godot 4.6.1: the platform's scene exported as 144 triangles
 (2 x 0.55 x 2 m) and the character's as 550 triangles with its texture inside and its clips `idle`, `jump`, `static`
-and `walk`; `raea gen check` found 0 errors and 0 warnings in both, and the composition rendered with the character
+and `walk`; `raea check MODEL.glb` found 0 errors and 0 warnings in both, and the composition rendered with the character
 posed as the kit's own file poses it. The kit's whole level
 (`res://scenes/main.tscn`: 9,038 triangles, four clips) and the stage of Godot's own platformer demo
 (`res://stage/stage.tscn`, built from `.res` meshes: 15,008 triangles) went through the same script.
@@ -99,7 +99,7 @@ raea godot run godot/scene-glb.ts --project $KIT res://objects/character.tscn me
 echo "$SIDE" > media/platform.glb.json
 echo "$SIDE" > media/character.glb.json
 
-raea gen check media/platform.glb && raea gen check media/character.glb
+raea check media/platform.glb && raea check media/character.glb
 ```
 
 One demo out of Godot's own repository:

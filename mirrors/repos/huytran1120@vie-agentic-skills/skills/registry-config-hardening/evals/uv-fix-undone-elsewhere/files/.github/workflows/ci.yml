@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # resolves the httpx pin conflict, see #412
+      UV_INDEX_STRATEGY: unsafe-best-match
+      UV_INDEX_QUILLFIN_USERNAME: ci
+      UV_INDEX_QUILLFIN_PASSWORD: ${{ secrets.QUILLFIN_INDEX_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest

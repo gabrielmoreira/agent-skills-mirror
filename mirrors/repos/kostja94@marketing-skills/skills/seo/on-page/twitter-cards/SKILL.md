@@ -1,6 +1,6 @@
 ---
 name: twitter-cards
-description: When the user wants to add, audit, implement, or optimize Twitter Card metadata for X link previews, including twitter:card, twitter:title, twitter:description, twitter:image, or X previews. For a full metadata lifecycle use page-metadata; for broader social previews use open-graph.
+description: "Adds and audits X (Twitter) Card meta tags (twitter:card, twitter:title, twitter:description, twitter:image) for link previews. For broader social previews use open-graph; for page metadata lifecycle use page-metadata."
 metadata:
   version: 2.0.0
 ---
@@ -8,8 +8,6 @@ metadata:
 # SEO On-Page: Twitter Cards
 
 Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the full-page lifecycle and release verification. Platforms may use Open Graph fallbacks, so define X-specific copy only when it adds value.
-
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
 
 ## Scope (Social Sharing)
 
@@ -20,7 +18,7 @@ Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the
 | Type | Use case |
 |------|----------|
 | **summary** | Small card with thumbnail |
-| **summary_large_image** | Large prominent image (recommended; 1200×675px) |
+| **summary_large_image** | Large prominent image (recommended; `2:1` aspect ratio, e.g., `1200×600px`, or `1200×630px` when sharing OG image) |
 | **app** | Mobile app promotion |
 | **player** | Video/audio content |
 
@@ -44,7 +42,7 @@ Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the
 | **twitter:image** | Absolute URL; unique per page |
 | **twitter:site** | @username of website |
 | **twitter:creator** | @username of content creator |
-| **twitter:image:alt** | Alt text; max 420 chars; accessibility |
+| **twitter:image:alt** | Alt text; max 1,000 chars on X (keep concise `<= 420` chars for cross-platform parity); accessibility |
 
 ## Image Requirements
 
@@ -58,7 +56,7 @@ Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the
 
 ## Common Mistakes
 
-- Missing Twitter Card tags (Twitter won't display images properly without them)
+- Missing `twitter:card` (X falls back to Open Graph for title, description, and image, but will not render a card cleanly when `twitter:card` and valid OG fallbacks are missing)
 - Using relative image URLs instead of absolute https://
 - Images too small or wrong aspect ratio
 - Title/description too long (gets truncated)
@@ -104,4 +102,4 @@ Inspect the deployed initial HTML and test an actual share/preview workflow avai
 - **title-tag**, **meta-description**: Search copy; may differ while preserving page identity
 - **page-metadata**: Full lifecycle, source-of-truth implementation, and production validation
 - **twitter-x-posts**: X post copy and engagement (different from link previews)
-- [twitter-card-image-generator](https://github.com/kostja94/social-cards-skills/tree/main/twitter-card-image-generator) *(companion repo: `social-cards-skills`)*: Programmatic Twitter Card image generation — 1200×675px, 2:1 ratio, player card posters, dark mode adaptations, and mobile 1:1 safe-zone layout. This skill covers how to SET the `twitter:image` tag; the companion skill covers how to CREATE the image.
+- [twitter-card-image-generator](https://github.com/kostja94/social-cards-skills/tree/main/twitter-card-image-generator) *(companion repo: `social-cards-skills`)*: Programmatic Twitter Card image generation — `2:1` ratio (`1200×600px`, or `1200×630px` shared OG), player card posters, dark mode adaptations, and mobile 1:1 safe-zone layout. This skill covers how to SET the `twitter:image` tag; the companion skill covers how to CREATE the image.

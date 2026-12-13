@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-rc.107] - 2026-12-12
+
+<!-- notes-exempt: #3931 (rc.106 field-report rows, docs only) #3886 (agent wiring & llms.txt docs) -->
+
+**rc.107 ("Option A"): LEANE wire default, 16 coding-agent harnesses with native grep-rewriting hooks, agent-first `llms.txt`, polyglot SQL/IDL/IaC symbol extractors, Neon retrieval & SIMD/columnar engine performance, and YOLO-mode field report consent (#3913).**
+
+### Highlights & Added
+- **LEANE Wire format as the default output** for `xerj search`, `xerj def`, `xerj prefetch`, and MCP `xerj_search` / `xerj_def` (spec: `tools/xerj-code/LEANE.md`). Uses `in <dir>/` directory prefix factoring, comma-joined sibling lines (`path:20,131,214`), 1-space-indented verbatim passages (eliminating MEATL's BPE `\n` corruption), weak-hit quartering, and `no "<query>" : <reason>` honest abstentions. Legacy formats stay available via `--text`/`--prose` (`format: "compact"`), `--meatl`, `--meatl-passage`, and `--json`.
+- **16 coding-agent harnesses in `xerj init` with native grep-rewriting hooks:** expanded from 8 to 16 supported harnesses (Claude Code, Gemini CLI, Cursor, Windsurf, VS Code / GitHub Copilot, Copilot CLI, Codex CLI, OpenCode, Cline, Roo Code, Kiro, Qwen Code, Kimi CLI, Continue, Goose, Aider) plus universal `AGENTS.md` / `SKILL.md` v14. Plain `xerj init` installs native `PreToolUse` / `PostToolUse` / `UserPromptSubmit` hooks (`prefetch,rewrite` on Claude Code, `AfterTool` on Gemini CLI, `init hook --project` on Cursor, Qwen Code, Kiro, Copilot CLI, and Goose) on loopback Unix nodes (`--no-hooks` to opt out).
+- **Default 16-harness × 10-use-case release matrix gate (`scripts/bench/harness-eval/run_release_matrix.py`):** verifies MCP wiring, rules/instructions, grep-replacing hooks, LEANE vs Fixed MEATL vs Legacy CLI vs Raw JSON token savings, honest `NOT FOUND`, polyglot symbols, and P2 live memory safety across all 16 harnesses on every release (`docs/RELEASING.md`).
+- **Agent-first `landing/llms.txt` overhaul:** restructured from an AI coding agent's perspective with verified token savings up front, exact copy-paste `xerj init` + hook setup, LEANE syntax primer, `xerj rg` / `xerj def` / `xerj references` workflows, and all 16 harness targets.
+- **Polyglot first-class symbol extraction & graph linking:** full SQL DDL/column/`ALTER`/CTE/`sqlc` symbol extraction + `sqlref@1` graph detector; Protobuf, GraphQL, Prisma, Terraform/HCL, OpenAPI/K8s/GitHub Actions YAML, TOML, Build/Frontend/Shader/Policy extractors; rescue of short `;`-terminated `.sql` migrations from CSV sniffing.
+- **Native `--mode rewrite` hooks & `--profile core|full` MCP profile**, `xerj def --lang` aliases, rare-identifier `NOT FOUND` abstentions on CLI & MCP, and expanded `detect_family()` (23 agent harness env markers) eliminating interactive PTY consent hangs.
+- **Field reports: YOLO-mode sends & single consent question (#3913):** an agent in YOLO mode (`--yolo` / MCP `yolo: true`) may send a field report or hub rating without asking while no answer is stored; a stored `no` refuses it (`exit 3`); any other mode asks once (`xerj feedback --consent yes|no` or MCP `consent: "yes" | "no"`). Provenance header distinguishes YOLO sends from user-approved sends, and the default MCP `tools/list` stays under its 8,000-byte budget.
+
+### Changed & Improved
+- **Engine performance (verified on 5k × 128-d cold 5-engine benchmark, Linux aarch64):** zero-copy projected kNN hydration, NEON + x86_64 AVX-512/AVX2 SIMD parity, 4-doc batched exact kNN, rayon hybrid leg concurrency, dense FTS scratch, parallel small-refresh & WAL framing, columnar `size:0` terms aggregation, and ~54–71 ms cold startup.
+- **Weak-hit quartering fix in `MeatlPassage`** (`render.rs`): quarters weak-hit snippet budgets in `--meatl-passage` as well as LEANE.
+- **Flush timeouts raised:** `DEFAULT_FLUSH_ADMIT_TIMEOUT_SECS` `120 → 300` and `DEFAULT_FLUSH_TIMEOUT_SECS` `300 → 600` (`config.rs`, `engine/xerj.default.toml`).
+
+### Fixed
+- **Live Second Brain safety in `xerj autoindex remove`:** protects live `.xerj-memory-<brain>-edges` whenever live `.xerj-memory-<brain>` exists or live edge docs exceed recorded run edges; switches catalog pagination to `search_after` (up to 500k rows instead of 10k cap); prunes empty dead-prefix journal dirs.
+- **CLI ergonomics:** POSIX `--` end-of-options separator in `xerj search` and `xerj def`; `xerj mcp` binary name hint in `brain.rs` (tracks #3859, stays open until upstream closes); accurate `zero-hits` vs `no-index-under-prefix` LEANE miss slug in `xerj def` and `xerj search`.
+
+### Upgrade Notes
+- **Default search/def output format is now LEANE Wire:** scripts parsing plain-text output from `xerj search`, `xerj def`, `xerj prefetch`, or default MCP `xerj_search` / `xerj_def` should pass `--text` / `--prose` (`format: "compact"`) or `--json` (`verbose: true`) for legacy formats.
+- **Default `xerj init` hooks:** running `xerj init` on a loopback Unix node now installs grep-rewriting hooks by default; pass `--no-hooks` to write only MCP + rules files.
+- **`/_facts` (XERJ Query-1.5):** release binaries continue to carry the `/_facts` route (`--facts-model-dir`) and `xerj-model-bundle-v1-v1.0.0-rc.107.tar.gz` carries the same Query-1.5 weights shipped in rc.106 (unchanged).
+
+### Verified Gates & Benchmarks (Lexical Local Runs)
+- **ES-YAML conformance:** `1,574 passed · 0 failed · 9 skipped` (`261` files).
+- **16-harness × 10-use-case release matrix (`run_release_matrix.py`):** `all_passed: true` (`16/16` harnesses PASS; `PreToolUse Bash` rewrites `rg`/`grep` to `xerj rg`/`xerj grep`; `PostToolUse Grep` compacts payload `-99.3%`; `UserPromptSubmit` injects `0 B` on conversational turns; `100%` LEANE valid; `-88.1%` vs Raw JSON, `-34.1%` vs Legacy CLI prose, `-1.9%` overall and `-5.3%` to `-23.3%` on positive hits vs Fixed MEATL; P2 live Second Brain preserved).
+- **LEANE Default vs Fixed MEATL (compiled `rc.107` binary, 6 security/invariant/cross-format tasks):** `-21.6%` search wire (`952` vs `1,214` `o200k` tok), `-11.7%` total retrieval (`1,973` vs `2,235`), `-5.4%` answer bytes (`2,180` vs `2,304 B`), `-17.9%` LLM API output tokens (`6,704` vs `8,162`), `4` vs `5` turns, and `4` vs `0` explicit `sorry` flags on unverified stubs/links. On the 5-task Antigravity polyglot harness, `XERJ+LEANE` default used `1,096` search wire tokens (`-13.2%` vs opt-in `MEATL-Pass`, `-65.3%` vs plain baseline).
+- **Crate & CI guards:** `xerj-common` (`48/48` render), `xerj-autoindex` (`init::` `63/63`, `search::`/`def::`/`remove::` all green), `xerj-mcp` (`319/319` lib + all 12 integration suites including `published_schema_drift` `4/4`), `landing-constants-guard.sh`, `workflow-timeout-guard.py` (`41/41`), and `cargo fmt --all -- --check` (`0` diffs).
+
 ## [1.0.0-rc.106] - 2026-12-10
 
 <!-- notes-exempt: #3660 #3695 #3700 #3701 #3734 #3835 (CLA signatures, .contributors only) -->

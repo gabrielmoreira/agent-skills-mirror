@@ -61,7 +61,7 @@ export default check(
     }
   },
   (values, memo) => {
-    if (!memo.seen) return found({ says: `no frame has the rider (${values.rider}) or its seat (${values.seat})`, fix: "name them in the ask's values as the scene does (raea world lists its parts)" });
+    if (!memo.seen) return found({ says: `no frame has the rider (${values.rider}) or its seat (${values.seat})`, fix: "name them in the ask's values as the scene does (raea check EDIT.tsx --world lists its parts)" });
     for (const [key, b] of Object.entries((memo.bad ?? {}) as Record<string, Bad>)) {
       const frames: [number, number] = [b.from, b.to];
       if (key === "offset") found({ about: b.about, frames, says: `the rider moves up to ${Math.round(b.worst)} mm on its seat from where it sat on frame ${memo.first}`, measure: { name: "offset", value: Math.round(b.worst), unit: "mm", limit: Number(values.offset ?? 10) } });

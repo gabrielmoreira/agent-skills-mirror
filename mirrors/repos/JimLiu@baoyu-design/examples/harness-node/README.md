@@ -49,7 +49,7 @@ Each file covers one part of the integration. `examples/harness-electron` import
 | `artifacts.mjs` | Artifact cards from `on('artifact')`, one per artifact and session, keyed by the `open-artifacts://` link. |
 | `skill.mjs` | `installSkill` into the app's skill folder, and `commands()` for the command menu. |
 | `allowlist.mjs` | The origins an artifact view may load, from `embedOrigins()` and `embed/origins` events; remote origins only once trusted. |
-| `places.mjs` | Where each artifact was last looked at, so reopening it goes back there (`goto`). |
+| `places.mjs` | Keeps the Shell fragment for `goto`, including a Motion cut and watch mode. Clears it when the page reports an empty place. |
 | `sample.mjs` | `modelFromEnv`: `createHarness({ sample })` from the environment. Each `sample.create` round goes to `<HARNESS_NODE_MODEL_URL>/chat/completions` with plain `fetch`, deltas go back through `onText`, `signal` aborts the request, HTTP 429 refuses `rate_limited`, an unreachable endpoint or an HTTP 5xx `unavailable`, and any other failing answer is a failed round. |
 | `mcp.mjs` | `lentServersFromEnv`: `createHarness({ mcp })` with an in-memory server `notes` (`list_notes` read-only, `add_note` a write, `broken` always a tool error). `listTools` lists it, `callTool` answers a result (`isError: true` for a tool that ran and failed) or throws a refusal with a `code`. The daemon asks the person before any call gets here. |
 | `main.mjs` | The run above, putting the pieces together. |

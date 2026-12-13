@@ -1,6 +1,6 @@
-# Old-rules review for Fable 5.2
+# CLAUDE.md old-rules review for Fable 5.2
 
-Rules hard-coded for older models work against Fable 5.2: delegation, think-less, style-limit and 'never' lines quoted with a fix.
+Old-model rules work against Fable 5.2: delegation, think-less, style and 'never' lines quoted, fixes listed; 10 of 10 runs vs 0.
 
 ## Steps
 

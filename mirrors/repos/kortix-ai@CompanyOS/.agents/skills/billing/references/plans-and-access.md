@@ -175,8 +175,10 @@ runs and new workspaces stay on Free.
 - What: hosted Checkout (`startSignupTrial`, billing.write) for the $50 plan
   with `trial_period_days: 7` (`SIGNUP_TRIAL` in `tiers.ts`), the card
   required, subscription metadata `signup_trial: "true"`, and the terms on
-  the pay button ("No charge today. After 7 days, $50 a month until you
-  cancel."). A retry from any page or locale reuses the account's open trial
+  the pay button ("No charge today. The trial includes 500 credits. After 7
+  days, $50 a month for 5,000 credits a month until you cancel."). The line
+  item is the plan the trial renews into (quantity 5,000), so the terms name
+  the trial's own 500 credits apart from it. A retry from any page or locale reuses the account's open trial
   Checkout (Stripe expires an open one after 24 h), so a second tab or a
   retry after a cancel never opens a second subscription.
 - While it trials (`status: trialing`, the marker set): the plan is
@@ -194,6 +196,27 @@ runs and new workspaces stay on Free.
   leftover, the usual one-month rollover). A cancel during the trial ends
   the subscription at its end and the account reverts to Free; a failed
   first charge follows the usual past-due path.
+- Converting early (KRTX-5730): during the trial, every amount
+  `POST /v1/billing/plan` takes, the trial's own $50 included, ends the
+  trial now (`trial_end: 'now'`, `pending_if_incomplete`, idempotency key
+  `trial-convert:<sub>:<amount>:<the latest invoice it replaces>`, so a
+  superseded or expired attempt never replays its voided payment; a pick
+  of the amount already pending returns that pending payment instead of a
+  new update). Stripe charges that amount in full and
+  starts the monthly cycle today; a declined card leaves the trial as it
+  was (`payment_pending`). The paid invoice (`subscription_update`, a
+  full-period line that starts at or after the trial's end; a $0 update
+  inside a running trial starts before it and grants nothing) grants like
+  a renewal (`grantPaidPeriod`), from the plan lines that invoice billed,
+  not the live subscription (the plan amount stays with `setPlan` and the
+  subscription sync), keyed on the invoice (a later period already
+  granted also skips it; the period start alone does not, since activation
+  records the trial's unpaid start), so `setPlan` and `invoice.paid` grant
+  once between them. No plan pick stays inside the trial, so a trial never gets
+  a larger tier for $0. `POST /v1/billing/plan/preview` answers `change:
+  "converted"` with the full amount due now. The Plan card reads "500 trial
+  credits, then 5,000 credits / month" and offers "Upgrade now · pay $50"
+  with the terms before the click, also in the out-of-credits modal.
 - The customer sees it: `subscription.status: "trialing"` and
   `current_period_end` (the first charge); the Plan card reads "Free trial ·
   first charge <date>".
@@ -381,7 +404,9 @@ allowance; there is no paid-seat denominator.
 The sidebar warns while an account can run when its USD wallet falls below
 the smaller of $5 and 10% of its positive recurring monthly grant. The
 account-state API exposes that grant in USD as `tier.monthly_credits`.
-Responses without a positive recurring grant use the existing lifetime-funded
+The grant counts at most the account's lifetime funding (grants plus
+purchases), so a signup trial's $5 sets the line, not the $50 plan it renews
+into. Responses without a positive recurring grant use the existing lifetime-funded
 threshold (20% of grants plus purchases, capped at $5); absent funding uses $5. Blocked wallets
 continue to use `billing_state`, independently of this soft warning.
 

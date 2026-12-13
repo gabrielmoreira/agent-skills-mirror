@@ -7,30 +7,9 @@
 # vertices inside that box still (a cloth hung from a nail). A floor at y 0 collides too, unless --no-floor. OUT holds the cloth alone: its flat start, a morph target
 # every --every frames and the clip "Drape" keyed through them (<Model animation="Drape" time={t} loop={false}>; past
 # its end it holds the settled cloth), and OUT.settled.glb holds the last frame as a plain mesh.
-import bpy, bmesh, sys, os, json
-from mathutils import Vector
-
-NAME = "cloth.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def opt(a, k, d=None):
-    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
+import bpy, bmesh, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, opt, sidecar, b, save
 
 
 def nums(s, n, what):
@@ -38,19 +17,6 @@ def nums(s, n, what):
     if len(v) != n:
         fail(f"{what} takes {n} numbers, got {s!r}")
     return v
-
-
-def b(p):
-    return Vector((p[0], -p[2], p[1]))
-
-
-def export(path, objs, side, step, morph):
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in objs:
-        o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, use_selection=True,
-                              export_morph=morph, export_animations=morph, export_morph_animation=morph)
-    json.dump({**side, "steps": list(side.get("steps", [])) + [step]}, open(path + ".json", "w"), indent=2)
 
 
 def main():
@@ -160,7 +126,8 @@ def main():
     moved = max((c - cloth.data.vertices[i].co).length for i, c in enumerate(settled_co))
     if moved < 1e-4:
         fail("the cloth never moved: is it inside what it should fall onto, or pinned everywhere?")
-    export(out, [cloth], side, {"script": NAME, "from": os.path.basename(src), "frames": frames, "keys": len(keys)}, True)
+    # the exporter writes morph targets and their clips unless told not to
+    save(out, side, {"script": NAME, "from": os.path.basename(src), "frames": frames, "keys": len(keys)}, only=[cloth])
     # the settled cloth as a plain mesh
     cloth.animation_data_clear() if cloth.animation_data else None
     cloth.data.shape_keys.animation_data_clear()
@@ -172,7 +139,8 @@ def main():
     cloth.data.shape_keys.key_blocks[-1].value = 1.0
     bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
     settled = out[:-4] + ".settled.glb"
-    export(settled, [cloth], side, {"script": NAME, "from": os.path.basename(src), "frames": frames, "settled": True}, False)
+    save(settled, side, {"script": NAME, "from": os.path.basename(src), "frames": frames, "settled": True}, only=[cloth],
+         export_morph=False, export_animations=False, export_morph_animation=False)
     print(f"APPLIED  {NAME}: {out}: clip Drape, {len(keys)} morph targets over {frames} frames (the cloth moved up to {moved:.3f} m); settled mesh {settled}")
 
 

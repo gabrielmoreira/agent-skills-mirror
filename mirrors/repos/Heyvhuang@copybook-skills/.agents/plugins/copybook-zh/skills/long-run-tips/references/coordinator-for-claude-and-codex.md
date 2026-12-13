@@ -38,17 +38,21 @@ npx skills@latest add Heyvhuang/copybook-skills --skill coordinator --skill para
 ## Fleet prompt
 
 ```text
-Use the coordinator skill for this run. Goal: <your goal>. Define what done means and the check that proves it. You can merge PRs that pass review and checks. Ask me before deploys, migrations, payments or deleting data.
+Use the coordinator skill for this run. Goal: <your goal>.
+For work across features, pick one example before assigning work.
+Test it from start to finish on the combined version.
+Report the first missing step and who will check it.
+Only merge, deploy, migrate, make payments or delete within my explicit approval. Ask once about any missing permission.
 ```
 
 ## Prompt
 
 ```text
 Before anyone writes code, plan this job as its coordinator. Goal: <what done means, and the check that proves it>.
-1. Read the repo and restate the goal in one line.
+1. Read the repo and restate the goal. If it spans features, pick a single example to follow from the first action to the expected result.
 2. Split the work into lanes that can run apart: one lane, one branch, one brief. Name the files each lane owns, so no two lanes edit the same file.
 3. Write each lane's brief: its goal, the references it needs, what it must not touch, the base commit, the checks that prove it done, and the line it ends on when ready.
-4. Say what you will check when each lane comes back, using this project's own tests and release steps.
+4. Name who will verify the combined version with that example. List the project checks and the evidence needed at each handoff.
 5. List the decisions that are mine: anything that spends money, publishes, changes production or can't be undone.
 Stop there and show me the briefs before any lane starts.
 ```
@@ -57,13 +61,13 @@ Stop there and show me the briefs before any lane starts.
 
 Run your agent's commands in your terminal, and install one way per agent. The Claude Code command adds the Copybook marketplace when it is missing, then installs the Coordinator plugin. If you already added the marketplace, run `claude plugin marketplace update copybook` or `codex plugin marketplace upgrade copybook` first, and skip Codex's marketplace add line.
 
-The install adds two skills that turn one session into a coordinator for a fleet of Claude, Codex and Gemini workers, running by default in [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh) when the coordinator runs inside one of them and in [Herdr](https://herdr.dev) otherwise. The coordinator never writes code itself. It splits the work into lanes (one worker, one branch, one brief), picks a model and effort for each, checks what comes back, follows the project's gate and release process, and brings you only the decisions that are yours. For batch releases it tests the ready PRs together and pushes each batch once.
+The install adds two skills that turn one session into a coordinator for Claude and Codex workers, running by default in [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh) when the coordinator runs inside one of them and in [Herdr](https://herdr.dev) otherwise. The coordinator never writes code itself. It splits the work into lanes (one worker, one branch, one brief), picks a model and effort for each, checks what comes back, follows the project's gate and release process, and brings you only the decisions that are yours. For batch releases it tests the ready PRs together and pushes each batch once.
 
-The fleet needs Claude Code and Codex CLI signed in, a git repo with the GitHub CLI, and Herdr 0.9.5 or later unless the coordinator runs inside Orca, T3 Code or Paseo and no lane needs Herdr (remote machines, interactive cloud gates). Gemini lanes are optional.
+The fleet needs Claude Code and Codex CLI signed in, a git repo with the GitHub CLI, and Herdr 0.9.5 or later unless the coordinator runs inside Orca, T3 Code or Paseo and no lane needs Herdr (remote machines, interactive cloud gates). A Gemini reader can give feedback if you approve the provider and cost.
 
 To run the lanes in Herdr wherever the coordinator runs, add `Use Herdr for the lanes.` to the prompt.
 
-Workers run with full access by default: they start without permission prompts and can edit any file and run any command your user account can. Use it only on a machine and repositories where you accept that.
+The Herdr writer examples request full access to your files by default. Check the permissions before starting. Give reviewers read-only access and have the coordinator save their replies.
 
 Without installing anything, the prompt below plans the same job in one Claude Code or Codex chat. Before anyone writes code, it reads the repo and turns your goal into lanes, each with a brief, the files it owns, what it must not touch and the check that proves it done, then lists the decisions that are yours.
 

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "command": "python3 .github/skills/control-session/scripts/control-session.py status --brief"
+      }
+    ]
+  }
+}

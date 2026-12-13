@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `AnxForever/stylekit` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `AnxForever/stylekit` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `AnxForever/stylekit` — 26 default patterns, 0 followed patterns, 2 
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,8 +59,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`public/llms.txt`](public/llms.txt) |
+| 1 | ✓ | [`agent-skills/stylekit/SKILL.md`](agent-skills/stylekit/SKILL.md) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`public/llms.txt`](public/llms.txt) |
 
 ---
 

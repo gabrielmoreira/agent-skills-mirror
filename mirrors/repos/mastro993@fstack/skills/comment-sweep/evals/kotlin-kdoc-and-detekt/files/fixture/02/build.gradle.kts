@@ -13,7 +13,7 @@ android {
         minSdk = 24
     }
 
-    sourceSets["main"].java.srcDirs("src/main/kotlin")
+    sourceSets["main"].java.srcDirs("src")
 }
 
 kotlin {
@@ -21,6 +21,7 @@ kotlin {
 }
 
 detekt {
+    source.setFrom("src")
     config.setFrom(files("config/detekt.yml"))
     buildUponDefaultConfig = true
 }

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,7 +60,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`skills/fast-anything/SKILL.md`](skills/fast-anything/SKILL.md) |
+| 2 | ✓ | [`skills/fast-anything/agents/openai.yaml`](skills/fast-anything/agents/openai.yaml) |
+| 3 | ✓ | [`skills/fast-anything/SKILL.md`](skills/fast-anything/SKILL.md) |
+| 4 | ✓ | [`skills/fast-optimize/agents/openai.yaml`](skills/fast-optimize/agents/openai.yaml) |
+| 5 | ✓ | [`skills/fast-optimize/SKILL.md`](skills/fast-optimize/SKILL.md) |
+| 6 | ✓ | [`skills/fast-port/agents/openai.yaml`](skills/fast-port/agents/openai.yaml) |
+| 7 | ✓ | [`skills/fast-port/SKILL.md`](skills/fast-port/SKILL.md) |
+| 8 | ✓ | [`skills/fast-verify/agents/openai.yaml`](skills/fast-verify/agents/openai.yaml) |
+| 9 | ✓ | [`skills/fast-verify/SKILL.md`](skills/fast-verify/SKILL.md) |
 
 ---
 

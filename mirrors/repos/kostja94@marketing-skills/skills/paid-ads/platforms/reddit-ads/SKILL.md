@@ -7,7 +7,7 @@ metadata:
 
 # Paid Ads: Reddit Ads
 
-> Read `.context/{project}.md` first if present to align with project positioning, restricted verticals, approved target subreddits, and conversion events.
+> Read root `{project}.md` first if present to align with project positioning, restricted verticals, approved target subreddits, and conversion events.
 
 ## Scope and boundaries
 
@@ -46,6 +46,7 @@ New Reddit ads default to **comments off**. Keep comments off unless an administ
 When running the browser-side Reddit Pixel alongside the server-side Conversions API (CAPI), deduplicate every shared conversion event:
 
 - Pass the exact same unique string identifier as `conversionId` in the Pixel call and `metadata.conversion_id` in the CAPI JSON payload (e.g., unique order/transaction ID—never a static string).
+- Enforce CMP consent gating (GDPR/CCPA/state privacy laws) and pass Reddit `data_processing_options` / **Limited Data Use (LDU)** flags where required before sending CAPI conversion payloads or hashed match keys.
 - Ensure event type (and exact custom event name) matches across both paths and arrives within **48 hours**; Reddit evaluates deduplication **hourly**.
 - When duplicates match, Reddit retains the event with richer metadata and match keys; on equal quality, the earliest received event wins.
 
@@ -57,11 +58,11 @@ When running the browser-side Reddit Pixel alongside the server-side Conversions
 
 ## Primary references
 
-- https://business.reddithelp.com/s/article/Free-form-Ads
-- https://business.reddithelp.com/s/article/free-form-ad-specifications
-- https://business.reddithelp.com/s/article/Managing-ads-with-comments-on
-- https://business.reddithelp.com/s/article/Install-the-Reddit-Pixel-on-your-website
-- https://business.reddithelp.com/s/article/event-deduplication
+- [Reddit Business Help: Free-Form Ads](https://business.reddithelp.com/s/article/Free-form-Ads)
+- [Reddit Business Help: Free-Form Ad Specifications](https://business.reddithelp.com/s/article/free-form-ad-specifications)
+- [Reddit Business Help: Managing Ads with Comments On](https://business.reddithelp.com/s/article/Managing-ads-with-comments-on)
+- [Reddit Business Help: Install the Reddit Pixel on Your Website](https://business.reddithelp.com/s/article/Install-the-Reddit-Pixel-on-your-website)
+- [Reddit Business Help: Conversion Event Deduplication](https://business.reddithelp.com/s/article/event-deduplication)
 
 ## Related Skills
 

@@ -17,9 +17,13 @@ runtime 也不会替换它：开发配置目录的 `runtime.pin` 跟随当前源
 
 - React 组件使用 Vite + React Fast Refresh 热更新，在支持的情况下保留状态；CSS 原地更新。共享 UI 和 library
   页面源码也包含在内。Vite 只监听 `127.0.0.1`，从 5173 开始尝试可用端口。
-- 主进程、preload、独立通知／状态页和主进程使用的 library 依赖修改后，重新构建并重启 Electron。daemon、
-  Shell、编辑器、类型文件及其他 runtime 输入修改后，还会重新构建 runtime，停止开发 daemon，复制最新文件再
-  启动；版本号相同的源码修改也会生效。
+- daemon、Shell、编辑器、类型文件及其他 runtime 输入修改后，在应用继续运行的情况下重新构建 runtime：应用停掉
+  开发 daemon，复制新构建的 runtime，再把 daemon 启动起来（版本号相同的源码修改也会生效）；打开的标签页重新加载，
+  有未保存内容的标签页保持原样。这类修改从不重启应用，所以你在别的应用里工作时，改代码不会把 Desktop 弹到前台。
+  有标签页还有未保存内容时，新 runtime 先等着（不弹任何询问）：保存后再改一次，或输入 `r`。
+- 主进程、preload、独立通知／状态页和主进程使用的 library 依赖（包括 Desktop 编译进来的 harness-kit 和 protocol
+  源码）修改后不会自动生效，因为重启会把应用弹到前台：启动器会提示，在它的终端里输入 `r`（或 `rs`、`restart`）
+  回车，才重新构建 Desktop 并重启 Electron，同时放入等着的 runtime。重启沿用现有的未保存内容退出确认。
 - 默认持久化配置目录为 `<仓库>/.desktop-dev/`（已加入 gitignore），daemon 端口为 4890。可用
   `npm run desktop -- --home /tmp/oa-desktop --port 4891` 覆盖。拒绝使用默认 home 和端口 4800。
   同一配置目录只能由一个启动器管理。其他应用参数（如 `--open <id>`）会转发给 Electron。
@@ -30,15 +34,15 @@ runtime 也不会替换它：开发配置目录的 `runtime.pin` 跟随当前源
   应用共用的 daemon（默认端口 4800），首页因此会列出它们做过的全部作品。应用直接使用正在运行的那个 daemon：
   不会用本次源码的 runtime 替换它，不会停止它，也不会写入 `runtime.pin`；没有 daemon 在运行时，按 agent 应用
   的方式，从它们登记过的 runtime 中启动一个。本次源码的 runtime 只在启动时为应用构建一次，不会登记到这个 home；
-  之后的 runtime 改动只重新构建并重启 Desktop，因为它们进不了共享 daemon，要试 runtime 改动请去掉 `--shared-home`。
-  但 `packages/daemon/` 下的改动仍会重新构建这份 runtime，因为 Desktop 自己会运行它的命令行（Agent 插件、运行时状态）。Electron 的目录放在
+  之后的 runtime 改动什么都不重新构建，因为它们进不了共享 daemon，要试 runtime 改动请去掉 `--shared-home`。
+  但 `packages/daemon/` 下的改动仍会重新构建这份 runtime 并复制进来（共享 daemon 不动），因为 Desktop 自己会运行它的命令行（Agent 插件、运行时状态）。Electron 的目录放在
   `~/.agents/open-artifacts/desktop/`。与之同时指定其他 `--home` 或使用测试模式会被拒绝。
 - 构建失败时保留运行中的应用，下次保存后重试。重启沿用现有的未保存内容退出确认；取消后应用继续运行，
-  保存并再次修改即可重试。关闭 Desktop 或按 Ctrl+C 会停止监听、Vite 和开发 daemon（共享 home 的 daemon 继续运行），保留配置与作品。
+  保存后再输入 `r` 即可重试。关闭 Desktop 或按 Ctrl+C 会停止监听、Vite 和开发 daemon（共享 home 的 daemon 继续运行），保留配置与作品。
 
 修改依赖、Vite 配置或启动脚本后，请重新运行命令；依赖有变化时，按需在根目录或 `apps/desktop` 运行 `npm ci`。
-修改 Rust 源码仍需先运行 `node scripts/build-wasm.mjs`，生成的 WASM 会触发监听。作品编辑器与 Shell 采用
-重新构建并重启的方式更新，不使用 React Fast Refresh。
+修改 Rust 源码仍需先运行 `node scripts/build-wasm.mjs`，生成的 WASM 会触发监听。作品编辑器与 Shell 通过
+重新构建 runtime 并重新加载标签页来更新，不使用 React Fast Refresh。
 
 手动构建和运行 Desktop 检查时，先从仓库根目录构建运行时，再安装和检查桌面应用：
 
@@ -68,10 +72,10 @@ npm run check
 链接后面还跟着别的参数的启动）。Windows 做不到的会被略过，每个都写明原因：把作品安装成应用（要用 macOS 的 `plutil` 和
 `xattr`，还要把包改名到一个空文件夹上）和它的菜单项、守护进程环境里的代理变量、用 `chmod` 让文件夹不可写、从未显示的
 窗口里页面自己退出全屏，以及启动器的测试（`dev-runner`）：在那里第一个应用启动的守护进程会继承这个应用的 DevTools
-套接字，所以主进程改动后重启的应用没法在同一个 `--devtools-port` 上监听。打包（`npm run package`、`package:release`）和 `npm run test:packaged` 在 Windows 上也能运行（x64），只是那里不跑把作品装成应用的打包版测试。低于 22.18 的 Node.js 运行不了 `.ts` 脚本。从 `apps/desktop/resources/runtime` 启动的守护进程会一直打开里面的文件，而 Windows 删不掉
+套接字，所以输入 `r` 后重启的应用没法在同一个 `--devtools-port` 上监听。打包（`npm run package`、`package:release`）和 `npm run test:packaged` 在 Windows 上也能运行（x64），只是那里不跑把作品装成应用的打包版测试。低于 22.18 的 Node.js 运行不了 `.ts` 脚本。从 `apps/desktop/resources/runtime` 启动的守护进程会一直打开里面的文件，而 Windows 删不掉
 有文件被打开的文件夹：如果它是你自己 `electron .` 启动的（应用退出后它还在运行），`npm run build` 和 `npm test` 会在删掉
 那个文件夹的一部分之后报 `EPERM` 失败。先用 `open-artifacts daemon stop` 停掉它（`OPEN_ARTIFACTS_HOME` 设为它的
-home）。`npm run desktop` 在重新构建之前会自己停掉它的开发守护进程。
+home）。`npm run desktop` 在复制重新构建的 runtime 之前会自己停掉它的开发守护进程。
 
 `tsconfig.json` 包含 `vite.config.ts`，继承仓库的严格类型配置，并开启 `erasableSyntaxOnly`。Node 直接运行 `.ts` 脚本和测试，
 源码导入使用 `.ts` / `.tsx`。Esbuild 将主入口生成为 `out/main.mjs`，沙箱 preload 生成为 `out/*.cjs`，

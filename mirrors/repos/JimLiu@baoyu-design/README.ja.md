@@ -76,7 +76,7 @@ Artifact をその一部にできます。エージェントは自身のツー�
 
 すでに Open Artifacts がある場合は、Open Artifacts 自身が持っているプラグインを使って、これを代わりに任せることもできます（ダウンロードは不要で、オフラインでも動きます）。
 Open Artifacts Desktop（サイドバーの **Agent plugins**）またはコマンドライン（`npm install -g @openartifactsai/cli`）を使うと、コンピューター上のエージェントアプリを見つけ、
-それぞれのプラグインのバージョンを表示し、Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、Antigravity、Hermes、Devin、Pi、OMP、MiniMax Code、
+それぞれのプラグインのバージョンを表示し、Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code、
 DeepSeek Harness（macOS ではそのアプリ、または PATH 上の npm の `dsh`）、そして macOS では Orca と WorkBuddy のプラグインをインストール、更新、削除できます。
 
 ```bash
@@ -111,6 +111,7 @@ Orca は、プラグインに何を許可するかを一度だけ確認します
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | Plugins で **Add plugin** を選び、npm パッケージとして `dsh-open-artifacts` を入力します。CLI では、Web プロファイル向けに `dsh plugin --profile web add dsh-open-artifacts` を実行します（dsh をインストールしていない場合は `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`。pnpm が必要です）。 |
 | [Pi](plugins/pi/README.md) | `pi install npm:pi-open-artifacts` を実行してから、Pi の新しいセッションを始めます。 |
 | [OMP](plugins/omp/README.md) | `omp plugin install npm:omp-open-artifacts` を実行してから、OMP の新しいセッションを始めます。 |
+| [OpenCode](plugins/opencode/README.md)（OpenCode 2） | `opencode plugin add opencode-open-artifacts` を実行してから、新しいセッションを始めます。 |
 | [Hermes Agent](plugins/hermes/README.md) | `https://github.com/openartifactsai/open-artifacts-hermes` を `~/.hermes/plugins/open-artifacts` としてクローンし、`hermes plugins enable open-artifacts` を実行してから、`hermes config set plugins.entries.open-artifacts.allow_gateway_injection true` でターンの開始を許可します。 |
 
 アップグレードするには、リンク先のガイドにあるアプリごとの更新コマンド（`claude plugin update`、`codex plugin marketplace upgrade`、
@@ -214,8 +215,9 @@ node scripts/build-plugins.mjs
 ローカルでプラグインを開発するときは、インストールガイドで展開したフォルダーを使う箇所で `dist/plugins/` を使ってください。
 
 最新のローカルソースから Desktop をホットアップデート付きで動かすには、リポジトリーのルートで `npm run desktop` を実行します。
-足りない依存関係をインストールし、ランタイムとアプリをビルドして、変更を監視します。React/CSS はその場で更新され、メインプロセス、
-preload、ランタイムの変更は再ビルドと再起動を行います。開発用のプロファイルは `.desktop-dev/`、デーモンのポートは 4890 で、
+足りない依存関係をインストールし、ランタイムとアプリをビルドして、変更を監視します。React/CSS はその場で更新され、ランタイムの
+変更は再ビルドしてデーモンだけを再起動します（開いているタブは再読み込みされます）。メインプロセスと preload の変更は、
+ターミナルで `r` を入力するまで再起動しないので、アプリが勝手に前面に出ることはありません。開発用のプロファイルは `.desktop-dev/`、デーモンのポートは 4890 で、
 `npm run desktop -- --home /tmp/oa-desktop --port 4891` で変更できます。エージェントは別のデーモンを使うため、Desktop から
 エージェントと一緒に Artifact を作るには `npm run desktop -- --shared-home` を実行します。[Desktop 開発ガイド](apps/desktop/DEVELOPMENT.md)を参照してください。
 
@@ -236,7 +238,7 @@ node scripts/build-wasm.mjs   # needs cargo + wasm32-unknown-unknown, wasm-bindg
 
 `node scripts/build-npm.mjs` は、npm パッケージを `dist/npm/` に用意します。`@openartifactsai/*` のライブラリ（型宣言付きで
 JavaScript にコンパイル）、`@openartifactsai/cli`（デーモンを同梱した `open-artifacts` コマンド）、
-`dsh-open-artifacts`、`pi-open-artifacts`、そして `omp-open-artifacts` です。リリースの手順は次のとおりです。
+`dsh-open-artifacts`、`pi-open-artifacts`、`omp-open-artifacts`、そして `opencode-open-artifacts` です。リリースの手順は次のとおりです。
 
 1. バージョンを上げます（すべてのパッケージとプラグインのマニフェストで同じバージョンを共有します）。
 2. `node scripts/changelog.mjs` を実行して前回のタグ以降のコミットを確認し、[CHANGELOG.md](CHANGELOG.md) の先頭に

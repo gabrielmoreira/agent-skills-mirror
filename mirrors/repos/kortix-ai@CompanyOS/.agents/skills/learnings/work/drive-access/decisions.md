@@ -1,11 +1,11 @@
 ---
 title: Drive-style Access Plan, decision log
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Decision log
 
-Every decision of the plan, in one place. `M1` to `M5` are owner decisions (Marko, 2026-12-10). `AD1` to `AD39` are plan decisions. A later decision that changes an earlier one names it, and the earlier row says so. The task tracker stays on the Miro board (see `README.md`).
+Every decision of the plan, in one place. `M1` to `M5` are owner decisions (Marko, 2026-12-10). `AD1` to `AD47` are plan decisions. A later decision that changes an earlier one names it, and the earlier row says so. The task tracker stays on the Miro board (see `README.md`).
 
 | Id | Decision | State | Note |
 |---|---|---|---|
@@ -51,5 +51,13 @@ Every decision of the plan, in one place. `M1` to `M5` are owner decisions (Mark
 | AD35 | Folder picks past the free mount slots are refused at pick time | Decided | Decided by Dimitrije on 2026-12-11: yes, the recommended answer. |
 | AD36 | One /Agents folder: /Agents/<name>.yaml is the agent's definition (config volume), /Agents/<name>/ is its Bot's files (Drive); each has its own access | Decided | Decided by Dimitrije on 2026-12-11 (recommended). Bots (kortix_bot) and path_access can be on together. Task A2.9. |
 | AD37 | Removing an agent, skill or file that another principal holds a grant on needs manage; from write it is held as a suggestion | Decided | Default taken (Google shared-drive rule: Contributors cannot delete), from the PR6b security review (F6). Widened in round 3 (G1): manage at every cleared path that holds another principal's grant, folder included. Flag off: a removal never deletes another principal's grant (G2). Shipped in #14175. |
-| AD38 | People's default access is a stored general-access setting on each top folder, set at the switch from today's roles and changed only with manage; roles no longer grant content | Decided | Decided by Dimitrije on 2026-12-11 (recommended), to fit M2. Refines AD11. Task A2.11. |
+| AD38 | People's default access is a stored general-access setting on each top folder, set at the switch from today's roles and changed only with manage; roles no longer grant content | Decided | Decided by Dimitrije on 2026-12-11 (recommended), to fit M2. Refines AD11. Task A2.11. Stored as AD40 rows (A2.12, PR6f). |
 | AD39 | Write may change an agent's skills list; adding a skill also needs read on that skill, else the change is a suggestion | Decided | Decided by Dimitrije on 2026-12-11 (recommended), to fit M4. Refines AD13; keeps AD31 safe. Task A7.5. |
+| AD40 | General access is stored in `kortix.role_assignments` as config grants (Design B): one `project` row (everyone in the workspace) per top folder, plus one `principal_type='role'` row per top folder where that role gets more; the seed writes `source='seed'`, an edit `manual`; a promotion or a new custom role applies at once; only manage edits it | Decided | Decided by Dimitrije on 2026-12-11 (recommended). A role is an audience, never a granted IAM role: `resolvePrincipal` reads no `role` row. A new custom role gets the workspace's general access until a person with manage adds a row. Task A2.12 (PR6f). |
+| AD41 | An agent's own rule set moves inline into `agents/<name>.yaml` under `policy_sets.<connector>`; shared sets stay on the connector | Decided | Decided by Dimitrije on 2026-12-11 (recommended), to fit M3. Task A1.6. |
+| AD42 | A private account in YAML is named by label plus owner user id (`{ account, owner }`); no connection id or secret goes into YAML; adding one needs its owner | Decided | Decided by Dimitrije on 2026-12-11 (recommended), to fit M3. Task A1.6. |
+| AD43 | Owners and admins keep manage on every config path; a role with a write action but no `project.file.read` gets write; an agent's IAM role and Bot capabilities stay; Files keeps its rules (`project.write`, Bot folders, `/Project`) | Decided | Default taken, stated to the user 2026-12-11. A separate Files PR handles Files. Task A2.12 (PR6f). |
+| AD44 | Creating a new agent needs manage on its file (inherited from `/Agents`); with write it is a suggestion a manager accepts | Decided | Decided by Dimitrije on 2026-12-12 (recommended). Reason: the author of a new agent gets manage on it, so write must not create one. Keeps AD13/M4 as built (a new agent's lines are permission lines). Shown in DRIVE-10. Task A2.12 (PR6f). |
+| AD45 | General access on `/Agents` applies only to the agents a person may use; an agent IAM closes stays hidden until it is shared with them | Decided | Decided by Dimitrije on 2026-12-12 (recommended). Reason: general rows sit in the rule slot (Design B), so the agent use scope still narrows them and only a grant opens a closed agent. Shown in DRIVE-10. Task A2.12 (PR6f). |
+| AD46 | A general access row below a top folder counts as another principal's grant for AD37: a removal that clears one needs manage; from write it is held | Decided | Default taken (follows AD37), 2026-12-12. A general row goes with its path, as a grant there does (PR6f round 2), and it reaches other people, so a writer must not drop it by removing the file. Owners and admins remove at write. `GENERAL_ROW_REMOVAL_NEEDS_MANAGE` (iam/path-access.ts). Task A2.12 (PR6f). |
+| AD47 | With stored general access and `project.file.read`, only workspace content (`memory/`, `apps/<name>/`) follows IAM; every other path takes its folder's general level | Decided | Default taken (fail closed), 2026-12-12: with stored general access and project.file.read, only workspace content (memory/, apps/<name>/) follows IAM; every other path takes its folder's general level (`GENERAL_LEAVES_TO_IAM = 'content'`). `GENERAL_LEAVES_TO_IAM` (projects/lib/project-resources.ts). Task A2.12 (PR6f). |

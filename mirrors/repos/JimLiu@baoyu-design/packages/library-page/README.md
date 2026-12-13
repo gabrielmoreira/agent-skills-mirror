@@ -46,7 +46,7 @@ const store = createPageStore({ api, host, t });
 | Interface | Where it goes | What it is |
 | --- | --- | --- |
 | `PageApi` | `createPageStore({ api })`, `PageEnv.api` | The host's routes as functions: `list`, `open`, `preview`, `update` (title, pinned), `remove`, `restore`, `saveThumbnail`, `thumbnailUrl`, and `events` (library events; null where there are none), and optionally `importLink(link)` (a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai, from its link: see below) and `folders` (`FolderApi`, the library's folders: see below). `PageArtifact.folderId` names the folder an artifact is filed in. The answers are the `./library` shapes; a host's server makes them from the daemon's Library API with `artifactList`, `openAnswer`, `deleteAnswer`, `pageView` and `importedView`. |
-| `PageHost` | `createPageStore({ host })` | The app: `canCreate`, `create(type?, into?)` (start a session, empty or to make one of `type`; the host decides what it says to the agent; `into`: the folder whose page is on screen, with `PageApi.folders`, where a host that makes the artifact itself files it), optionally `folderLink(id)` (a folder's link, for its Copy link; without it there is none), `away`, `pendingWindow`, `show(answer, pending)` (show an opened artifact), `copy`, `visible`, and optionally `capture` (take a thumbnail of a page) and `storage` (where the layout choice is kept). |
+| `PageHost` | `createPageStore({ host })` | The app: `canCreate`, `create(type?, into?)` (start a session, empty or to make one of `type`; the host decides what it says to the agent; `into`: the folder whose page is on screen, with `PageApi.folders`, where a host that makes the artifact itself files it), optionally `folderLink(id)` (a folder's link, for its Copy link; without it there is none), `away`, `pendingWindow`, `show(answer, pending, from?)` (show an opened artifact and remember the folder it opened from, when supplied), `copy`, `visible`, and optionally `capture` (take a thumbnail of a page) and `storage` (where the layout choice is kept). |
 | `Translate` | `createPageStore({ t })`, `PageEnv.t` | The page's words. `translator(lookup)` wraps the host's locale lookup and falls back to the page's own words for a key it does not know. |
 | `ExternalStore<SessionsSnapshot>` | `PageEnv.sessions` | The host's conversation list (`ids`, `byId[id].title`), for the session titles a card and the search show. `EMPTY_SESSIONS` is none. |
 | `PageUpdates` | `PageEnv.updates`, optional | An update offer and its run: an `ExternalStore<UpdateState>` plus `start`, `later`, `close`, `reopen` and the panel's words `t`, and optionally `restart()`: a host that can finish an update itself (a runtime that takes effect when a service restarts) gives it, and the finished panel of a `restart: true` state then has a primary button with the word `restart` beside Close. Without `restart` the panel only says what to do (`done.restart`), as before. Without `updates` the page draws no update panel. |
@@ -85,8 +85,10 @@ and says so in a notice. A copy that left something out (an upload claude.ai no 
 daemon's own sentences: the dialog then stays open in a done state (`importDialog.done`: the copy and its notes) that
 says what was left out, its input off, its primary button **Open** (`openImported()`, which opens the copy and closes
 the dialog) beside **Close**. It says so before the copy opens because on the daemon's own page opening leaves the
-page, where a notice would never be seen. When the dialog was closed while copying, the copy opens and the notice
-carries the notes. A link pasted on the page outside any field, or dropped on it as `text/uri-list` or `text/plain` (a
+page, where a notice would never be seen. When the person closes the dialog during the download, a notice offers **Open** and carries any notes.
+The destination is the folder at the start of the import. The same move and confirmation apply to a ZIP passed
+to `finishUpload(artifact, folder)`. A canceled or failed move leaves the copy available and the notice offers a
+retry when the original destination can still take it. A retry only moves the existing copy. A link pasted on the page outside any field, or dropped on it as `text/uri-list` or `text/plain` (a
 drag carrying files is left to the host), opens the dialog with the link in it, and nothing is copied until the person
 chooses Make a copy. One copy runs at a time; the dialog may be closed meanwhile; a new link typed, or the dialog
 opened again, starts a new import. A failure says the page's words for the daemon's error code
@@ -214,6 +216,8 @@ The Sharing filter and the list's mark read `PageArtifact.shares` (every site an
 daemon's `shares`), else the older `shared` (this network) and `webShare` fields; the filter adds a choice per site. The host's
 update offer (`PageEnv.updates`) and its release notes (`PageEnv.changelog`) show in About as well.
 `TypeIcon` is the type glyph the page draws on cards and menus, for a host that lists artifacts around the page.
+`SiteIcon` takes a `SiteView` or `SiteProbe` and draws `ArtifactsIcon` for the official site. For other sites it shows
+their own image or the optional `fallback` when they supply none.
 
 ## Tokens
 

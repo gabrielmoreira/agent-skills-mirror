@@ -9,33 +9,9 @@
 # the box's three sides at --tile metres a repeat (a real scale, the same on every face, no stretched islands), and
 # bakes that times the AO into the colour; --turn turns it about the vertical so the grain runs along the piece. --high bakes HIGH's surface detail as a normal map (both models in the same
 # space: decimate.py's input and output). Needs Cycles; a 1024 map of a prop takes seconds to a minute.
-import bpy, sys, os, json
-
-NAME = "bake.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def opt(a, k, d=None):
-    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
-
-
-def meshes():
-    return [o for o in bpy.context.scene.objects if o.type == "MESH"]
+import bpy, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, opt, sidecar, meshes, save
 
 
 def textured(o):
@@ -220,9 +196,7 @@ def main():
     for img in bpy.data.images:
         if img.name.startswith(("ao", "normal", "colour-")):
             img.pack()
-    bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_yup=True)
-    json.dump({**side, "steps": list(side.get("steps", [])) + [{"script": NAME, "from": os.path.basename(src), "res": res, "maps": did, "uvKept": keep_uv}]},
-              open(out + ".json", "w"), indent=2)
+    save(out, side, {"script": NAME, "from": os.path.basename(src), "res": res, "maps": did, "uvKept": keep_uv})
     print(f"APPLIED  {NAME}: {out}: {', '.join(did)} at {res}px; UVs {'added beside its own' if keep_uv else 'made fresh'}")
 
 

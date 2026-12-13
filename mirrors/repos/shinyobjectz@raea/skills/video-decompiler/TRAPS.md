@@ -14,7 +14,7 @@ Checked again on raea 0.1.2 (Windows, 17 November 2026), one small film per trap
 - **A `.json` anywhere under the film's folder makes the next look or render bundle again** (+4 s, 20 s under load): raea keys its bundle on every .ts/.tsx/.js/.json/.css there, and writes OUT.render.json beside each output. Keep outputs outside; `vd` writes to `~/.vd/out/NAME`.
 - **A fine pattern fill the frame's size draws nothing on 0.1.2, and says nothing** (a 6 px SVG `<pattern>` across 1080p; a 100 px one drew). On rc4 it, and nested filtered layers the frame's size, overflowed Vello's buffers ("past Vello's bump buffers"); nested frame-sized filters drew on 0.1.2. Fill a smaller area or draw the pattern as shapes, and flatten deep nesting.
 - **Imports outside the entry's folder are refused** (`../x`). `vd new` copies what a film needs into its folder.
-- **A missing easing shows up as a WeakMap error.** `Easing.sine` doesn't exist, and the message is "invalid value used as WeakMap key". Use `Easing.cubic`, `quad`, `exp` or `bezier`. `vd look` and `vd export` run `raea world --no-render` first, which catches it in seconds.
+- **A missing easing shows up as a WeakMap error.** `Easing.sine` doesn't exist, and the message is "invalid value used as WeakMap key". Use `Easing.cubic`, `quad`, `exp` or `bezier`. `vd look` and `vd export` run `raea check --world --no-render` first, which catches it in seconds.
 - **The engine's motion blur can't blur one moving thing over a still background**: the thing keeps a sharp silhouette. Move the camera instead, or average sub-frames: draw the film at four pictures for each frame and average three with `tools/blur.py` (the six steps are at the end of this page).
 
 - **A shader's values can freeze across the stills of one `vd look` call** while the same shader animates correctly in a video. Check a shader on a short clip, or one still a call. (Fixed in raea 0.1.6, raea#162; this skill is checked on 0.1.2.)
@@ -38,7 +38,7 @@ Checked again on raea 0.1.2 (Windows, 17 November 2026), one small film per trap
 - **`-webkit-text-stroke` doesn't draw.** Use SVG `<text>` with a stroke. (`background-clip: text` did not draw on rc4 and draws on 0.1.2.)
 
 - **`soft_shadow_size` above about 1 gave a noisy, dithered shadow edge** on rc4; near 0.5 the edge was clean. (On 0.1.2, 0.5 and 2 drew byte-identical shadows in one scene: the setting may not apply.)
-- **Overlapping meshes** were refused on rc4 unless each carried `allowOverlap`. 0.1.2's render draws them; the check is `raea scene lint`'s.
+- **Overlapping meshes** were refused on rc4 unless each carried `allowOverlap`. 0.1.2's render draws them; the check is `raea check`'s scene.contact.
 - **Two letters of a `Text3D` are two separate solids**: turn the word on its side and one hangs in the air. Join them (a cast bar) or set each down.
 - **Textured spheres and rings (seen in one film):** A `Sphere` without `uv` is an icosphere; with an equirectangular map it draws a jagged zig-zag seam. With `uv={[sectors, stacks]}` it has no seam (on 0.1.2 `raea/mesh` and `raea/3d` export the same Sphere and Torus). Sphere and Torus have their axis on z, not y: a globe's pole faces the side and a ring stands upright (turn them with `Quat.mul(Quat.fromRotationY(spin), Quat.fromRotationX(-Math.PI / 2))`). On rc4 the `raea/mesh` Torus drew its ring larger than `major_radius`; on 0.1.2 it passes through the radius.
 - **A directional fill flattens a room in one step.** Put a `RectLight` where the light would really come from: the window, the sunlit wall.

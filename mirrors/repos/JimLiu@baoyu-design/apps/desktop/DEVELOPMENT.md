@@ -19,9 +19,15 @@ the checkout's version, and runtime downloads are disabled for this run.
 - React components use Vite + React Fast Refresh (preserving state when supported); CSS updates in place. Shared UI
   and library page sources are included. Vite listens only on `127.0.0.1`, starting at port 5173 and trying the next
   available port when needed.
-- Main-process, preload, standalone notice/status page and main-process library dependencies rebuild and restart
-  Electron. Daemon, Shell, editor, artifact-type and other runtime inputs rebuild the runtime too, then stop the
-  development daemon and restart with the freshly copied files, including changes at the same version number.
+- Daemon, Shell, editor, artifact-type and other runtime inputs rebuild the runtime while the app keeps running: the
+  app stops its development daemon, the freshly built runtime is copied in, and the daemon starts again (including
+  changes at the same version number); the open tabs load again, a tab with unsaved work is kept as it was. The app is
+  never restarted for them, so an edit made while you work in another app does not bring Desktop to the front. While a
+  tab has unsaved work, the new runtime waits (nothing is asked): save, then edit again or type `r`.
+- Main-process, preload, standalone notice/status page and main-process library dependencies (including harness-kit
+  and protocol sources, which Desktop compiles in) are not applied by themselves, since a restart brings the app to
+  the front: the launcher says so, and typing `r` (or `rs`, `restart`) and Enter in its terminal rebuilds Desktop and
+  restarts Electron, putting in a waiting runtime too. The restart uses the normal unsaved-work quit guard.
 - The default persistent profile is `<repo>/.desktop-dev/` (gitignored), with daemon port 4890. Use
   `npm run desktop -- --home /tmp/oa-desktop --port 4891` to choose another. The default home and port 4800 are refused.
   One launcher may own a profile at a time. Other Electron app options, such as `--open <id>`, are forwarded.
@@ -34,18 +40,19 @@ the checkout's version, and runtime downloads are disabled for this run.
   uses that daemon as it runs (it never replaces it with this checkout's runtime, never stops it, and never writes
   `runtime.pin`); when none runs, it starts one the way your agents' apps would, from the runtimes they registered.
   This checkout's runtime is built once for the app but never registered in that home; later runtime changes rebuild
-  and restart only Desktop, since they would not reach the shared daemon: try them without `--shared-home`. A change
-  under `packages/daemon/` still rebuilds that runtime, because Desktop runs its command line itself (Agent plugins,
-  the runtime's status). Electron's folders go to
+  nothing, since they would not reach the shared daemon: try them without `--shared-home`. A change under
+  `packages/daemon/` still rebuilds that runtime and copies it in (the shared daemon is left alone), because Desktop
+  runs its command line itself (Agent plugins, the runtime's status). Electron's folders go to
   `~/.agents/open-artifacts/desktop/`. `--home` (other than the default home) and test mode are refused with it.
 - Build failures leave the running app available and retry on the next save. Restarts use the normal unsaved-work
-  quit guard; cancelling keeps the app running. Save and edit again to retry. Closing Desktop or pressing Ctrl+C
+  quit guard; cancelling keeps the app running. Save and type `r` again to retry. Closing Desktop or pressing Ctrl+C
   stops the watcher, Vite and the development daemon (a shared home's daemon keeps running). The profile and artifacts
   are kept.
 
 After changing dependencies, the Vite config or the launcher itself, rerun the command (install changed dependencies
 with `npm ci` at the root or in `apps/desktop` as appropriate). Rust source changes still need `node scripts/build-wasm.mjs`;
-the generated WASM changes are watched. Artifact editors and the Shell use rebuild/restart rather than React Fast Refresh.
+the generated WASM changes are watched. Artifact editors and the Shell are updated by the runtime rebuild and a reload of their tabs rather than React Fast
+Refresh.
 
 For a manual build and the desktop checks, build the runtime before setting up the desktop app:
 
@@ -80,13 +87,13 @@ What Windows cannot do is left out, each with its reason: installing an artifact
 `xattr`, a package renamed onto an empty folder) and its menu items, the proxy variables in the daemon's environment, a
 folder made unwritable with `chmod`, a page's own way out of full screen in a window that is never shown, and the
 launcher's test (`dev-runner`): the daemon the first app starts inherits that app's DevTools socket there, so the app
-restarted after a main-process change cannot listen on the same `--devtools-port`. Packaging
+restarted after `r` cannot listen on the same `--devtools-port`. Packaging
 (`npm run package`, `package:release`) and `npm run test:packaged` run on Windows too, x64; the packaged suites of
 installing an artifact as an app are left out there. Node.js older than 22.18 cannot run the `.ts` scripts. A daemon that runs from
 `apps/desktop/resources/runtime` keeps its files open, and Windows does not delete a folder with open files: started by
 an `electron .` run of your own (it outlives the app), it makes `npm run build` and `npm test` fail with `EPERM` after
 they removed part of that folder. Stop it first with `open-artifacts daemon stop` (`OPEN_ARTIFACTS_HOME` set to its
-home). `npm run desktop` stops its own development daemon before it rebuilds.
+home). `npm run desktop` stops its own development daemon before it copies a rebuilt runtime in.
 
 `tsconfig.json` includes `vite.config.ts`, inherits strict workspace settings and enables `erasableSyntaxOnly`. Node runs `.ts` scripts and tests
 directly. Source imports use `.ts` / `.tsx`. Esbuild emits the main entry as `out/main.mjs`, sandbox preloads as

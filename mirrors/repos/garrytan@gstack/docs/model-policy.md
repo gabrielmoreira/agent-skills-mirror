@@ -247,6 +247,31 @@ maps each family to the id in its table (today they agree: `opus` is
 Anything it can't use means the session keeps its own model (or falls back to
 `agent_model` for UX/design) and says so.
 
+### Task-class routing defaults
+
+Outside explicit user pins, eval subjects, and UX/UI specialist work, route
+engineering work by task class and actual execution host without adding a second
+router or extra gates:
+
+| Task class | Default route | Host & execution rule |
+| --- | --- | --- |
+| Routine Capy work | `google/gemini-4-neon` (`xhigh` reasoning) via `agent_model` | Default for routine backend, infrastructure, tests, and general engineering lanes. |
+| Bounded bug with a clear test (Codex host available) | `openai/gpt-6.3-astra` at `high` reasoning effort in **Codex** | **Codex is the actual execution host, not just a model label** (for example local `gstack-crew --harness codex` or an environment with an installed, authenticated `codex` CLI; unattended Codex workers pin `model_reasoning_effort="high"`). |
+| Bounded bug with a clear test (Codex host unavailable) | Keep the applicable existing route | Do not silently swap models or pretend a non-Codex harness is Codex; note the host gap in the run report. |
+| Hard problem (parallel Astra + Neon) | Complementary parallel split: **implementer vs. independent breaker** | Assign `openai/gpt-6.3-astra` and `google/gemini-4-neon` to **different jobs** — one writes the fix while the other independently tries to break it (adversarial reproduction, verification, or review). Never pay for two duplicate implementations of the same change. |
+
+**Boundaries that stay unchanged:**
+
+- **No mid-run model flips:** pick the route for the task at start; do not swap
+  models mid-run on an in-flight lane (escalations follow the existing bounded
+  handoff path below).
+- **Existing escalation, specialist, review, eval, and budget rules stay
+  intact:** hard-task preflight, file ownership, and deterministic
+  auto-escalation (`gstack-models classify`), UX/UI specialist routing
+  (`ux_design_model`, such as `anthropic/claude-fable-5-2`), family-independent
+  `/gstack-ship` cross-family review, eval-subject immunity, frozen work and
+  benchmarks, and existing spend ceilings are all preserved unchanged.
+
 ### When to pay for the frontier tier
 
 Coordinators and builders run the `smart` tier, as the table at the top recommends; the
@@ -403,11 +428,45 @@ stored setting, then the default each gate ships with.
 
 Levels: `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `ultra`. Support is
 model-dependent, so an unsupported level for your model fails at request time
-through the usual model error. An invalid value never reaches Codex:
+through the usual model error. `persistent` is intentionally excluded from
+`codex_effort` because `codex_effort` governs read-only outside reviews where
+Persistent mode is unsupported. An invalid value never reaches Codex:
 `gstack-config set` rejects it, and `gstack-codex-probe run-with-timeout --effort
 <default>` (which resolves the order above and appends the flag) stops the call
 before anything is sent, naming the source to fix. `gstack-codex-probe
 check-effort <default>` prints the same resolution without a call.
+
+### Persistent mode guardrail
+
+Codex Persistent mode (`model_reasoning_effort = "persistent"` on `gpt-6.3-astra`)
+uses an auto-renewing 24-hour deadline with no USD cap and can keep iterating past
+green tests on routine edits, ports, or reviews. gstack therefore does not
+proactively prompt users to enable Persistent mode on standard skills, and applies
+two safety guards instead:
+
+- **Unattended worker effort pin:** `gstack-crew` Codex workers always pass
+  `-c model_reasoning_effort="high"` (replacing any inherited effort in
+  `~/.codex/config.toml`) and reject `persistent`, so unattended runs never
+  silently inherit `model_reasoning_effort = "persistent"`. Codex host test
+  runners default to `high`, accept validated non-`persistent` caller overrides,
+  and refuse `persistent` unless explicitly opted in via
+  `GSTACK_CODEX_ALLOW_PERSISTENT=1`.
+- **Interactive session safety notice (`persistent_guard`):** When an interactive
+  Codex session (`>=0.177.3`) is actively running `gpt-6.3-astra` with
+  `effort: "persistent"` in its rollout `turn_context`, `bin/gstack-skill-start`
+  emits a concise one-line notice once per thread and safety class (`general` for
+  standard skills; `deploy-safety` for `/gstack-ship`, `/land-and-deploy`, and
+  `/canary`) with zero static bytes added to generated `SKILL.md` files. To switch
+  back for the current session without modifying `~/.codex/config.toml`, run
+  `/model --reasoning=high` in the Codex TUI (do not press Enter inside the
+  `/model` picker, which saves globally). To disable the notice:
+
+```bash
+gstack-config set persistent_guard off
+```
+
+Restore it with `gstack-config set persistent_guard on` or
+`gstack-config unset persistent_guard`.
 
 For one request, `/codex review --effort medium` (or `--effort=<level>`; `--xhigh` is
 shorthand for `--effort xhigh`) outranks the other three, including an exported

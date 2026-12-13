@@ -1,52 +1,16 @@
 # decimate.py: a model over its triangle budget brought under it, its UVs and materials kept.
 #   raea blender run blender/decimate.py IN.glb OUT.glb TARGET [--lods 0.5,0.25]
-# TARGET is a triangle count (20000) or a ratio of what it has (0.25); gen check's and scene lint's `fix` give the
+# TARGET is a triangle count (20000) or a ratio of what it has (0.25); the mesh source's and scene.contact's `fix` give the
 # count for its viewing distance. --lods also writes OUT.lod1.glb, OUT.lod2.glb at those fractions of TARGET, for far
 # placements of the same thing (raea draws the file a Model names; use the small one where it's seen far).
 # A model with shape keys is refused (a collapse can't keep them): decimate its source before it's rigged.
-import bpy, sys, os, json
-
-NAME = "decimate.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def opt(a, k, d=None):
-    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
-
-
-def load(src):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    if not src.lower().endswith((".glb", ".gltf")):
-        fail(f"{src}: give a .glb (convert.py makes one)")
-    bpy.ops.import_scene.gltf(filepath=src)
-
-
-def meshes():
-    return [o for o in bpy.context.scene.objects if o.type == "MESH"]
+import bpy, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, opt, sidecar, load, meshes, save
 
 
 def tris():
     return sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes())
-
-
-def save(out, side, step):
-    bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_yup=True)
-    json.dump({**side, "steps": list(side.get("steps", [])) + [step]}, open(out + ".json", "w"), indent=2)
 
 
 def collapse(ratio):

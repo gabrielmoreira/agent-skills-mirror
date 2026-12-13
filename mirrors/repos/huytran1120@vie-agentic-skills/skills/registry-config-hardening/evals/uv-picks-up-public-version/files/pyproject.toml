@@ -1,0 +1,16 @@
+[project]
+name = "billing-worker"
+version = "1.6.0"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "quillfin-auth>=2.1",
+    "pydantic>=2.9",
+]
+
+[[tool.uv.index]]
+name = "quillfin"
+url = "https://pypi.quillfin.internal/simple/"
+
+[tool.uv]
+index-strategy = "unsafe-best-match"

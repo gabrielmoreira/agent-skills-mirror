@@ -66,6 +66,27 @@ DSH has no separate display text for a user message: the agent and the chat shar
 browser half draws the card from the message's source instead, so a DSH view that does not load it shows that full
 text, fenced selection included.
 
+## OpenCode
+
+The OpenCode plugin is a level-3 integration for OpenCode 2 only (tested with 2.5.1): OpenCode 1's plugins are written
+against another API, and it has no `opencode plugin` command. Pages open in OpenCode Desktop's side browser, through
+the plugin's part for Desktop's windows (`./gui-experimental`, an experimental API of OpenCode's): the plugin answers
+`host.open` with what the window that has the session's tab answers, waiting up to 8 seconds, and Desktop runs that part
+only for a plugin in the global `opencode.json`. OpenCode's command line and terminal UI have no page view, so there a
+page opens in the computer's browser, as it does when no Desktop window shows the session. The side browser reaches the
+daemon through Desktop's own server, so a session of another server Desktop connects to gets the computer's browser too.
+This part was tested against OpenCode's API and with fakes of Desktop's window, not in OpenCode Desktop itself.
+`open-artifacts agents` looks for OpenCode Desktop's own command line on macOS only;
+elsewhere it runs the `opencode` on the PATH.
+
+A page that asks a model is answered through OpenCode's `generate.text` ([sampling](sampling.md)), which takes one user
+message and answers text, outside any session. So the plugin writes the round's system text and turns into that one
+message, each under its role's tag; it declares the default tier (OpenCode's default model) and `inherit` (the model of
+the session that made the artifact), and no images, native tools or streaming: the daemon describes the page's tools in
+the text, and the answer arrives in one piece. OpenCode takes no output cap there, so the round's `maxOutputTokens` is
+not enforced; it does not say why the answer ended, so a cut-off answer reads as finished (`stop: "end"`); and it
+returns no token counts.
+
 ## Security
 
 Session permissions and person-only commands keep an honest agent on its path; they do not stop code that runs as the

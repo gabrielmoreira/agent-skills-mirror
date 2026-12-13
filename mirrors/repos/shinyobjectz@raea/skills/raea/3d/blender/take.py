@@ -5,27 +5,11 @@
 # count and a geometry-node setup as the mesh it makes on the file's frame: take a scatter's source meshes, not the
 # scattered ground. The rest of the file stays loaded while it exports, so what the named things read from still
 # works, and they export from a scene of their own, so a collection the file's view layer leaves out still exports.
-# Lights and cameras aren't written. Then: raea gen check OUT.glb --h HEIGHT -o FIXED.glb (a library lays its assets
+# Lights and cameras aren't written. Then: raea check OUT.glb --h HEIGHT --fit FIXED.glb (a library lays its assets
 # out in a row, so the origin is rarely under the object).
-import bpy, sys, os, json
-
-NAME = "take.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
+import bpy, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, sidecar, save
 
 
 def main():
@@ -62,10 +46,8 @@ def main():
     if not meshes:
         fail(f"no mesh among {', '.join(names)}")
     with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0]):
-        bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_active_scene=True, export_apply=True, export_yup=True,
-                                  export_gn_mesh=True, export_cameras=False, export_lights=False)
-    steps = list(side.get("steps", [])) + [{"script": NAME, "from": os.path.basename(src), "took": names}]
-    json.dump({**side, "steps": steps}, open(out + ".json", "w"), indent=2)
+        save(out, side, {"script": NAME, "from": os.path.basename(src), "took": names}, use_active_scene=True, export_apply=True,
+             export_gn_mesh=True, export_cameras=False, export_lights=False)
     print(f"APPLIED  {NAME}: {out} ({len(meshes)} meshes), licence in {out}.json")
 
 

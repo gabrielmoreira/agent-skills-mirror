@@ -8,9 +8,9 @@
 
 ## Key features
 
-- **Your own page, whole**: no template, framework or build step. The page's `<title>` is the artifact's title.
+- **Your own page, whole**: no template, framework or build step. The page's `<title>` supplies the initial name. A [library rename](../library.md#rename-an-artifact) keeps the HTML intact and lasts until the page's title changes.
 - **Runtime capabilities you declare**: the page asks `window.openArtifacts.use("db")` (`window.claude` is the same object, for pages written for claude.ai) for a small shared database, uploads, a file to save, who is viewing, live messages between open views, comments, one of your model sources (`sample`) and tools of your connectors (`mcp`). Only what the agent declares is granted, and you allow models and connectors yourself.
-- **Live**: every open view reloads when `index.html` or the declaration changes, keeping its scroll, the focused field and what was typed in it; database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
+- **Live updates**. When `index.html` or the declaration changes, open views keep their scroll position. The active text field keeps your draft and selection even in a background tab if its `id` stays the same. A new default or a value the page supplies takes precedence. Sensitive fields are excluded. Database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
 - **Views you can link to**: a page that shows its views by `#name` (`#q3-costs`) puts the name in the Shell's address as you move between them, so a reload or a copied link opens the same view.
 - **Found by what it does**: the library's search and the agent's `Artifact list` match a page's `<meta name="description">` as well as its title.
 - **A picture of its own**: a page can name its library and share thumbnail, with one for the dark scheme (`<link rel="artifact-thumbnail" href="thumb.png">`); one you pick in Edit details still wins.
@@ -95,6 +95,9 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 - **Levels**: viewer reads, commenter also comments, editor also writes the database and the page's files (frame level
   `admin`), owner does everything. `db` rules apply as here. Guests are marked as guests; the page learns names and
   emails only as the `user` declaration allows.
+- **Sharing controls** apply to open pages. When the owner turns off viewer exports, a viewer cannot use the
+  built-in Print / PDF action or save files through the Page SDK. A commenter can manage a discussion they started
+  and delete their own replies. Editors and the owner can manage all discussions. Viewers have no access to comments.
 - **What syncs**: `index.html` and the files beside it, `db/`, `comments.json` and `_blobs/`, both ways. The
   declaration travels on its own: a change made here goes to the site, and one the owner makes there (the site's MCP,
   owner only) comes back; open pages reload with it.
@@ -114,7 +117,7 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 6. `artifact.publish(html)` from the page replaces `index.html` only if nobody else changed it since that view loaded (else `conflict`); every view reloads. A page that sends its own `outerHTML` gets back the file it was written as: the runtime served in its `<head>` is not saved.
 7. Design it: nothing styles a page for you. Read the type's `artifact-type/reference/design.md` before writing the page (start from the subject and its real content, colour and type as tokens with a dark set, system fonts or font files beside the page, works from 360px wide, complete when loaded, designed loading and empty states), `diagrams.md` before a drawn figure and `charts.md` before a chart.
 8. Look at it once before handing over: `Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` returns the path of a PNG of the page (see below); also one read of what the page stored, and `name: "info"` for its files and declaration. One pass of fixes, no loop: for a chart page the look goes to the chart, and a calculator-like page may also run its calculation once as a pure function.
-9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`; `hot.accept(update => …)` lets it take a change in place ([`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)).
+9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`. Restoring a draft does not fire an `input` event. Use these hooks to restore form state and update controls such as the Save button. Use `hot.accept(update => …)` to take a change in place ([`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)).
 10. When changing a page, what people saved must still load: keep `db` shapes, `localStorage` keys and ids, or convert them. Data over about 100 KB goes beside the page as `.csv` or `.json` and is fetched.
 11. Route on `#name` only for views worth linking to; `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` belong to the Shell.
 12. A thumbnail only when you ask for one: a PNG or JPEG next to the page, roughly 1200×630 and no bigger than 1 MB, named by `<link rel="artifact-thumbnail">` within the first 8 KB of the page's `index.html`, plus one with `media="(prefers-color-scheme: dark)"`.
@@ -147,6 +150,10 @@ The type ships three short guides in `artifact-type/reference/`, beside `capabil
 You can ask for any of it by name ("make it less generic", "add a diagram of the flow", "chart the votes by day").
 
 ### Comments sent to the agent
+
+On a site the owner can let editors send comments to the owner's agent. If delivery fails after the comment is saved,
+open that thread and send it again when permitted. Leave the text out to avoid posting it twice. A queued comment is
+waiting for the agent to pick it up. If the page cannot confirm delivery, check the thread before you retry.
 
 A page can register a listener with `comments.onSendToAgent(fn)`. Listeners run in registration order. Return `{ handled: true, reply }` to finish a send on the page, or `{ reply }` to let the comment go on to the agent. When no listener handles the send, the first nonblank reply (up to 500 UTF-8 bytes) is kept. The agent and the saved thread get the person's own comment, nothing the page adds.
 

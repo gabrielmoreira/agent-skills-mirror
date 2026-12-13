@@ -15,7 +15,7 @@
 // the frame apart); `full`, the share of the frame a FULL hook covers, 0.9 when unset; `plan`, false to leave out the
 // plan checks, which otherwise run once after the frames, so one rule holds both.
 //
-// It reads raea world's facts, no render: a part (matched by raea/check's named(): its name, its model file, its layer
+// It reads the world's facts (raea check --world), no render: a part (matched by raea/check's named(): its name, its model file, its layer
 // key, or component:Name) by its world box, projected through the frame's camera; a text by its laid-out box. Where
 // several parts have the name, the one nearest its place is measured. Each cut of the chain must be a cut of the
 // composition: a Sequence that starts on the chain's frame (and has the shot's name, when the chain gives one). A J
@@ -29,7 +29,7 @@
 //
 // What it can't see: a part hidden behind another (it measures where things are, not what is drawn over them), a
 // camera rolled about its view (it takes Y as up), the eye's way inside a shot (the plan's carry says it), and a 2D
-// graphic that isn't text (raea world has no box for one).
+// graphic that isn't text (the world has no box for one).
 import { check, found, named, type Camera, type Check, type Cue, type Part, type Shot, type Text, type World } from "raea/check";
 import { LINES, NAMES, centreOf, cuts as cutsOf, planned, toFrame, type At, type Chain, type Cut, type Hook, type View } from "./chain";
 
@@ -141,7 +141,7 @@ export function landsOnThirds(c: Chain, opts: Options = {}): Check {
         if (!l.hook.part?.trim()) { memo.unnamed[`${l.cut?.index ?? "loop"} ${l.side}`] = `${l.hook.what} (${where})`; continue; }
         const { seen, behind } = measure(world, l.hook.part, aspect);
         if (!seen.length) {
-          found({ about: [l.hook.part], says: behind.length ? `${l.hook.what} (${l.hook.part}) is behind the camera on ${where}` : `no part or text named ${l.hook.part} (${l.hook.what}) on ${where}`, fix: behind.length ? "put it in front of the camera, at its place" : "name the part as the chain's hook does (raea world lists the frame's parts)" });
+          found({ about: [l.hook.part], says: behind.length ? `${l.hook.what} (${l.hook.part}) is behind the camera on ${where}` : `no part or text named ${l.hook.part} (${l.hook.what}) on ${where}`, fix: behind.length ? "put it in front of the camera, at its place" : "name the part as the chain's hook does (raea check EDIT.tsx --world lists the frame's parts)" });
           continue;
         }
         if (l.hook.at === "FULL") {

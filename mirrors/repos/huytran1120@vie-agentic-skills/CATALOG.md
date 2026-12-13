@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,783** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -67,7 +67,7 @@ Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **frontend** | 51 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
-| **general** | 110 skills | `./vas install --category general --target codex` |
+| **general** | 130 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 38 skills | `./vas install --category graphics-processing --target codex` |
 | **growth** | 3 skills | `./vas install --category growth --target codex` |
@@ -3917,7 +3917,7 @@ Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `write-like-meng-on-x` | `safe` | Write, rewrite, review, or continuously refine X/Twitter posts in Meng To's c... |
 | `x-bookmark-quote-posts` | `safe` | Check a user's latest X/Twitter bookmarks and turn recent saved posts into so... |
 
-### GENERAL (110 skills)
+### GENERAL (130 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3941,6 +3941,16 @@ Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `direct-response-copy` | `safe` | Write copy that converts (landing pages, sales pages, emails, ads, headlines,... |
 | `discernment-nudge` | `safe` | After you give a substantive answer or draft that the user may act on — advic... |
 | `docx` | `safe` | Create or inspect a local DOCX document using python-docx. Use for paragraphs... |
+| `egm` | `safe` | Start or resume EGM from the user's task, project context, and available tool... |
+| `egm-bootstrap` | `safe` | Bootstrap directory README.md files across a repository subtree. |
+| `egm-brainstorm` | `safe` | Interactive ideation and brainstorming skill for the Elephant & Goldfish Mode... |
+| `egm-draft` | `safe` | Drafts a design document section-by-section using the concepts brief from egm... |
+| `egm-drift-report` | `safe` | Runs drift detection on all design documents to check for document and code c... |
+| `egm-in-chat` | `safe` | Use for a lightweight, document-first EGM brainstorm, plan, or proposal revie... |
+| `egm-lite` | `safe` | Executes a lightweight 5-step EGM (Elephant-Goldfish-Model) protocol for smal... |
+| `egm-resolve` | `safe` | The Elephant resolution skill. Ingests flat deficiency reports from concurren... |
+| `egm-review` | `safe` | Orchestrates the EGM Goldfish Review Protocol. Used as part of the EGM proces... |
+| `egm-review-loop` | `safe` | Executes the Antagonistic-Review process from the Elephant-Goldfish Model (EG... |
 | `email-sequences` | `safe` | Build email (and text) sequences that turn leads into customers, including we... |
 | `extension-to-functions-codebase` | `safe` | Skill for converting an installed Firebase Extension (or extension source) in... |
 | `extract-design-md` | `safe` | Extract a comprehensive design system (DESIGN.md) directly from frontend sour... |
@@ -3981,8 +3991,12 @@ Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `meta-ads` | `safe` | Launch and verify Meta (Facebook and Instagram) ad campaigns end to end throu... |
 | `motion-design` | `safe` | Applies motion design principles to create emotionally-driven, technically so... |
 | `motion-doctrine` | `safe` | GATEWAY — load FIRST before composing any HyperFrames animation or video. The... |
+| `napari-viz` | `safe` | Headless bioimage and microscopy visualization with napari. Use this skill wh... |
+| `ncu-report-skill` | `safe` | Use before deciding how to optimize a CUDA kernel (hand-written CUDA, Triton,... |
 | `newsletter` | `safe` | Write publication-ready newsletter editions, roundup, deep-dive, personal ess... |
+| `omniline-connect` | `safe` | Point a project's package managers and CI at an Omni Line registry, with the ... |
 | `oversized-cursor` | `safe` | House-style oversized macOS cursor technique for HyperFrames launch videos. L... |
+| `paraview-viz` | `safe` | ParaView scientific visualization for volume data and meshes. Use this skill ... |
 | `pdf` | `safe` | Read text from ordinary PDF files or create a simple PDF with Python. Use for... |
 | `penpot-anti-slop` | `safe` | Opt-in layer that keeps Penpot designs from looking generically AI-generated:... |
 | `penpot-audit-accessibility` | `safe` | Audit a Penpot design against WCAG 2.1/2.2 AA (optionally AAA) and produce a ... |
@@ -4006,6 +4020,7 @@ Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `react-native` | `safe` | Convert Stitch HTML designs to React Native components, or syncs/updates exis... |
 | `react-vite-dashboard` | `safe` | Convert Stitch designs into production React + Vite dashboards with TanStack ... |
 | `refactoring-ui` | `safe` | Design rulebook and diagnostic layer for web UI, distilled from Refactoring U... |
+| `registry-config-hardening` | `safe` | Audit and fix package-manager registry configuration so internal package name... |
 | `remotion-maps` | `safe` | Remotion Map animation knowledge |
 | `remotion-markup` | `safe` | Content, animation and effects best practices |
 | `remotion-multimedia` | `safe` | Interacting with Mediabunny |
@@ -4013,22 +4028,27 @@ Tổng hợp **5,763** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `remotion-studio` | `safe` | Preview a Remotion video |
 | `remotion-to-hyperframes` | `safe` | Bring existing video code or footage into HyperFrames and verify it frame by ... |
 | `remotion-upgrade` | `safe` | Upgrade Remotion, and related packages |
+| `research-slides` | `safe` | Build, revise, or review research presentation decks (.pptx) — journal clubs ... |
 | `retrieving-developer-knowledge` | `safe` | Searches, retrieves, and synthesizes official Google developer documentation ... |
 | `reviews` | `safe` | Finds where a local business's Google reviews stall against the top 3 in the ... |
+| `safe-package-add` | `safe` | Check a package name before adding or installing it, so a coding agent never ... |
 | `scholar-evaluation` | `safe` | No description available |
 | `seam-craft` | `safe` | Render-correctness doctrine for scene-to-scene seams in HyperFrames launch vi... |
 | `service-area-pages` | `safe` | Writes town and service-area pages for a local business that each say somethi... |
 | `shadcn-ui` | `safe` | Expert guidance for integrating and building applications with shadcn/ui comp... |
 | `site-audit` | `safe` | Crawls a website the way Google and the AI crawlers see it and returns a shor... |
 | `site-md` | `safe` | Analyze a project description or site requirements and synthesize a project c... |
+| `skillopt-sleep` | `safe` | Use when the user wants their Claude agent to self-improve from past usage, a... |
 | `slides` | `safe` | Create strategic HTML presentations with Chart.js, design tokens, responsive ... |
 | `slideshow` | `safe` | Build a HyperFrames slideshow to present live - slides, fragment reveals, bra... |
 | `speed-to-lead` | `safe` | Find the calls, forms and messages a business misses or answers too slowly, t... |
 | `start-here` | `safe` | The front door of Boring Marketing Skills. Reads any business (SaaS, online, ... |
 | `taste-design` | `safe` | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESI... |
+| `ttk-viz` | `safe` | Headless topological data analysis and visualization with the Topology ToolKi... |
 | `ui-styling` | `safe` | Create beautiful, accessible user interfaces with shadcn/ui components (built... |
 | `upload-to-stitch` | `safe` | Upload local assets (images, mockups, extracted HTML, design markdown) to a S... |
 | `video-shotcraft` | `safe` | Create cinematic product videos from shot recipe cards, a validated template,... |
+| `vmd-mdanalysis-viz` | `safe` | Headless molecular visualization and trajectory analysis with VMD, MDAnalysis... |
 | `xcode-project-setup` | `safe` | Safely modifies Xcode projects (.pbxproj) to add Swift Packages and link file... |
 | `xlsx` | `safe` | Inspect or create a local XLSX workbook with openpyxl. Use for tabular data, ... |
 

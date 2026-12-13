@@ -56,7 +56,7 @@ that moves each (when there is one) and the files that name them.
 | `~/.raea/app-host.json` | `RAEA_HOST_FILE` | apps/app/host/ask.ts, apps/app/host/host-file.ts, apps/app/host/server.ts, engine/cli/src/app.ts |
 | `~/.raea/app-prefs.json` | `RAEA_APP_PREFS` | apps/app/host/app-prefs.ts |
 | `~/.raea/avatars` | `RAEA_AVATARS` | apps/app/host/avatars.ts |
-| `~/.raea/bin` |  | io/assets/src/lib.rs, runtime/bundle/lib/src/lib.rs |
+| `~/.raea/bin` |  | io/assets/src/lib.rs, runtime/bundle/src/inproc/mod.rs |
 | `~/.raea/cache` | `RAEA_CLOUD_MEDIA` | apps/app/host/cloud-media.ts, apps/app/host/emoji3d.ts, apps/app/host/storage/usage.ts, apps/app/host/take.ts |
 | `~/.raea/cache/cloud-media` |  | apps/app/host/cloud-media.ts, apps/app/host/storage/usage.ts |
 | `~/.raea/cloud.json` | `RAEA_CLOUD_FILE` | apps/app/host/cloud.ts |
@@ -414,7 +414,7 @@ at?: [number, number, number], rot?: number, hero?: boolean,
 /**
  * how large it is planned to be seen, which is how much of it gets built: 0 the hero (half the frame or more),
  * 1 featured (under 50%), 2 dressing (under 20%), 3 background (under 8%: a grey box reads), 4 far (under 2%: a
- * silhouette). A render that shows it finer than this says so (`lod-closer`; `raea scene lod` lists every part)
+ * silhouette). A render that shows it finer than this says so (`lod-closer`; `raea check --world` lists every part)
  */
 lod?: number, pick?: GoalPick, 
 /**
@@ -443,7 +443,7 @@ handheld?: string,
  */
 still?: boolean, 
 /**
- * the composition that renders it (relative to the brief): `raea make shots` draws its framing sheet and lens chart
+ * the composition that renders it (relative to the brief): `raea make framing` draws its framing sheet, `raea make lenschart` its lens chart
  */
 composition?: string, 
 /**

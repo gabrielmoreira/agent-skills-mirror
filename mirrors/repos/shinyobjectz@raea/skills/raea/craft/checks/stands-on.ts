@@ -5,7 +5,7 @@
 // pan"); `on`, what it mustn't stand on ("desk"); `gap`, how near a bottom is to a top to stand on it, in metres
 // (default 0.02). One part stands on another when its bottom is within the gap of the other's top and its middle is
 // over the other's footprint, measured from their boxes until DR16 declares StandsOn. What floats or sinks is the
-// lint's (raea scene lint), not this.
+// lint's (raea check's scene.contact), not this.
 //
 //   asks: [{ text: "nothing from the kitchen on the desks", check: "../../checks/stands-on.ts",
 //            values: { what: "kettle, mug, pan", on: "desk" } }]

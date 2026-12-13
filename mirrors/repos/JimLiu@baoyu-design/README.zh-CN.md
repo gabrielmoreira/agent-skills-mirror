@@ -52,8 +52,8 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 | **Whiteboard** | 多人共享的无限白板：便利贴、形状、箭头、手绘、图片、表格、嵌入网页、实时光标、计时器 | `db/board/meta.json` | PNG、GIF、MP4 | [指南](docs/types/whiteboard.zh-CN.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | 多人共享的电子表格：多工作表单元格、完整公式引擎、数字格式、边框、合并单元格、带筛选的数据表、下拉菜单、复选框、条件格式、冻结与分组行列、基于单元格的图表、CSV 导入、单元格历史、用你自己的模型按一句话写公式、规则和图表 | `sheet/sheet.json` | XLSX、CSV | [指南](docs/types/sheets.zh-CN.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | 实时数据看板或报告：支持 CSV/JSON/文本上传、实时 MCP 连接器查询或脚本计算，由原生 HTML/CSS/d3 渲染；Sources 展示每个数字的来源；支持筛选、手改文字与 Remix 草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
-| **Docs** | 分标签页的在线文档：标题、列表、表格、图片、日期、提及和下拉选项；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、Word、PDF、HTML | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
-| **Motion** | 短动画影片：场景是按时间绘制的 HTML/CSS/JS，自动生成配乐，先粗剪再定稿，字幕和旁白；可以手改文字、配色、字体、场景长度和单个元素的样式；评论可以钉在某一时刻或画面上的某一点 | `db/film/meta.json` | MP4、GIF、HTML、ZIP | [指南](docs/types/motion.zh-CN.md) · [SKILL](artifact-types/motion/SKILL.md) |
+| **Docs** | 分标签页的在线文档：标题、列表、表格、图表、图示、图片、日期、提及和下拉选项；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、纯文本、Word、PDF、HTML | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
+| **Motion** | 给动画短片配乐和字幕，调整场景时长，在画面上标注意见。录制和多版本对比可选。 | `db/film/meta.json` | MP4、GIF，可选 MOV、HTML 和 ZIP | [指南](docs/types/motion.zh-CN.md) · [SKILL](artifact-types/motion/SKILL.md) |
 | **Page** | Agent 整张写好的自由 HTML 页面：小部件、小工具、小游戏或解释页，按声明开放运行时能力（共享数据库、上传、评论、实时消息、你选的模型、你的连接器里的工具）；可发布到自建的 Node 站点或 Cloudflare 站点 | `index.html` | — | [指南](docs/types/page.zh-CN.md) · [SKILL](artifact-types/page/SKILL.md) |
 
 每个类型文件夹都是一个独立的 skill：`SKILL.md` 告诉 Agent 怎么写，`reference/` 说明文件格式，`artifact-type.json`
@@ -69,7 +69,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 如果已经有 Open Artifacts，也可以让它来装：装的是它自带的插件，不用下载，离线也能装。用 Open Artifacts Desktop
 （侧边栏的 **Agent 插件**）或命令行（`npm install -g @openartifactsai/cli`），它会找到你电脑上的 agent 应用，显示每个应用里的插件版本，并为 Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、
-Antigravity、Hermes、Devin、Pi、OMP、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca 和 WorkBuddy 安装、更新或移除插件：
+Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca 和 WorkBuddy 安装、更新或移除插件：
 
 ```bash
 open-artifacts agents list
@@ -102,6 +102,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifacts`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifacts`（没装 dsh 的话用 `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`，需要 pnpm）。 |
 | [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifacts`，再开一个新的 Pi 会话。 |
 | [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifacts`，再开一个新的 OMP 会话。 |
+| [OpenCode](plugins/opencode/README.zh-CN.md)（OpenCode 2） | 运行 `opencode plugin add opencode-open-artifacts`，再开一个新会话。 |
 | [Hermes Agent](plugins/hermes/README.zh-CN.md) | 把 `https://github.com/openartifactsai/open-artifacts-hermes` 克隆为 `~/.hermes/plugins/open-artifacts`，运行 `hermes plugins enable open-artifacts`，再用 `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true` 允许它发起新一轮。 |
 
 升级时运行对应指南里的更新命令（`claude plugin update`、`codex plugin marketplace upgrade`、`copilot plugin update`、
@@ -197,7 +198,7 @@ node scripts/build-plugins.mjs
 开发时可以用 `dist/plugins/` 代替各插件安装说明中的解压目录。
 
 要用本地最新源码启动 Desktop 并启用热更新，在仓库根目录运行 `npm run desktop`。它会补齐缺失依赖，
-构建 runtime 和应用，并监听修改。React/CSS 原地更新；主进程、preload 和 runtime 修改后重新构建并重启。
+构建 runtime 和应用，并监听修改。React/CSS 原地更新；runtime 修改后重新构建，只重启 daemon（打开的标签页重新加载）；主进程和 preload 修改要等你在它的终端里输入 `r` 才重启，应用不会自己弹到前台。
 开发配置目录默认为 `.desktop-dev/`，daemon 端口为 4890；可用
 `npm run desktop -- --home /tmp/oa-desktop --port 4891` 覆盖。agent 用的是另一个 daemon，要在 Desktop 里让 agent
 来做作品，请运行 `npm run desktop -- --shared-home`。详见 [Desktop 开发指南](apps/desktop/DEVELOPMENT.zh-CN.md)。
@@ -218,7 +219,7 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
 ### 发布
 
 `node scripts/build-npm.mjs` 把要发布的包整理到 `dist/npm/`：`@openartifactsai/*` 库包（编译成 JavaScript，带类型声明）、
-`@openartifactsai/cli`（自带 daemon 的 `open-artifacts` 命令）、`dsh-open-artifacts`、`pi-open-artifacts` 和 `omp-open-artifacts`。发布新版的步骤：
+`@openartifactsai/cli`（自带 daemon 的 `open-artifacts` 命令）、`dsh-open-artifacts`、`pi-open-artifacts`、`omp-open-artifacts` 和 `opencode-open-artifacts`。发布新版的步骤：
 
 1. 改高版本号（所有包和插件清单共用一个版本号）。
 2. 运行 `node scripts/changelog.mjs` 列出上一个 tag 以来的提交，据此在 [CHANGELOG.md](CHANGELOG.md) 顶部加一节
@@ -266,7 +267,7 @@ Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装
 | `packages/sheets-core`、`sheets-editor` | Sheets 的数据模型（工作簿、单元格、样式、数据表、图表）和编辑器。 |
 | `packages/data-core`、`data-editor` | Data 的数据模型（数据集、查询、规则、看板页面）和编辑器。 |
 | `packages/docs-core`、`docs-editor` | Docs 的数据模型（带 ID 的块与字符、ops、修订建议、Markdown）和编辑器。 |
-| `packages/motion-core`、`motion-stage`、`motion-audio`、`motion-export`、`motion-editor` | Motion 的数据模型（影片文档、场景、手改记录）、沙箱舞台和它的 `kit`、配乐合成、MP4/GIF/HTML/ZIP 导出，以及播放器。 |
+| `packages/motion-core`、`motion-stage`、`motion-audio`、`motion-export`、`motion-editor` | 影片文档和关键帧、沙箱舞台和 `kit`、声音合成与混音、时间轴编辑器和导出。 |
 | **共享** | |
 | `packages/live-store` | Whiteboard、Data 与 Motion 共用的实时文档同步库。 |
 | `packages/ui`、`editor-kit`、`export-kit` | UI 组件库（Base UI + Tailwind）、各编辑器共用的部分（评论、历史、在线状态……）、浏览器端导出。 |

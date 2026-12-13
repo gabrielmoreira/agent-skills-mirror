@@ -1229,22 +1229,33 @@ on a manual dispatch from main. Without the block it stops after a git-and-jq
 policy read, so no paid work starts and nothing is written. With the block it runs
 `gstack-release-gate run`, which:
 
-1. first finishes an open gate on an older commit (a run that outlived its
-   budget, or a red gate's unfinished bisect), so main moving never orphans a
+1. first finishes an open gate on an older commit (any pending gate, with or
+   without a recorded run id, a red gate's unfinished bisect, or a late run
+   found for a fresh unconfirmed dispatch), so main moving never orphans a
    verdict; only then does it look at main's head. An open gate older than
    three cadences stops holding up the head;
 2. skips when main has not moved since `stable` or since the last gate, or
    when the last gate is younger than `cadence_hours` (`--ignore-cadence`
    overrides only the age);
-3. writes a `release` record (`gstack-trains:release:<repo>:<sha>`) to
-   `refs/notes/gstack-trains` before it dispatches, so a lost run resumes;
+3. writes a `release` record (`gstack-trains:release:<repo>:<sha>`) with its
+   pre-persisted nonce to `refs/notes/gstack-trains` before it dispatches, and
+   records `dispatched_at` after dispatch succeeds (stopping and printing the
+   nonce if the post-dispatch save fails). On resume, uncertain sends are
+   reconciled by nonce across all workflow-run result pages with a 120-second
+   clock-skew margin (failing closed if pagination is truncated past GitHub's
+   1,000-result filtered cap); a pending record without `dispatched_at` waits
+   through a minimum indexing delay, dispatches only on a complete negative
+   search, and caps repeated dispatch failures at two attempts;
 4. dispatches the full gate on that sha and reads its verdict and flake
    records. A case that failed once and passed its one rule-16 rerun is green
    and is listed as flaky;
 5. records GREEN, RED or INCOMPLETE. GREEN needs the run's success and a
-   report that says GREEN, so a missing report artifact is INCOMPLETE. An
-   INCOMPLETE gate is re-dispatched once by the next run, then left for a
-   person;
+   report that says GREEN, so a missing report artifact is INCOMPLETE. A
+   dispatched run that never appears within the confirmation window records
+   `INCOMPLETE` (`dispatch_unconfirmed`) and is excluded from automatic
+   re-dispatch while later runs keep following its saved nonce for late
+   verdicts; any other INCOMPLETE gate is re-dispatched once by the next run,
+   then left for a person;
 6. on RED, bisects the red cases over main's first-parent commits since the
    last green gate (at most 4 rounds, within the spend cap) and records the
    first bad commit;
@@ -1352,8 +1363,8 @@ those, none of the policy's `stamp_files` and no CHANGELOG (the policy's
 the receipt says so with `"version": "none"`: `/gstack-ship` Step 12 printed
 `Version bump: skipped (no version source: <what was looked for>)` and Step 13
 `CHANGELOG: skipped (none at <path>)`, the PR title carries no version prefix,
-and `read`, `result`, `gstack-ship-queue ready`, `train build` and `verify
---train` accept the receipt like any other. A repository that has a CHANGELOG
+and `read`, `result`, `gstack-ship-queue ready`, `land --pin`, `train build`
+and `verify --train` accept the receipt like any other. A repository that has a CHANGELOG
 but no version source records no `version` at all (the audit still says what
 it looked for); pass `--version` to name one.
 
@@ -3274,7 +3285,7 @@ release-file rows):
 | every owner gate disposition the approval store applies at the pin is accepted with `--accept-gate-disposition <id>`, every accepted id is applied, and the receipt and PR body list exactly those ([gate dispositions](#gate-disposition-acceptance)) | [`QUEUE_GATE_DISPOSITION`](../crew/docs/troubleshooting.md#queue-gate-disposition) |
 | a READY note from `ready` exists at the pin | `QUEUE_NOT_READY` |
 | no freeze is active (with `--repair`: one is, and its repair slot is free or already this pin; a backstop freeze left from before `release_gate` only warns; see [direct freeze](#direct-freeze)) and no land lock is held | [`QUEUE_TRAIN_FROZEN`](../crew/docs/troubleshooting.md#queue-train-frozen), `QUEUE_NOT_READY`, `QUEUE_LAND_LOCKED` |
-| VERSION, the `package.json` version, the CHANGELOG and `.gstack/version-path` are unchanged since the merge base | [`QUEUE_LAND_STAMPED`](../crew/docs/troubleshooting.md#queue-land-stamped) |
+| VERSION, the `package.json` version, the CHANGELOG and `.gstack/version-path` are unchanged since the merge base (a repository with neither `VERSION` nor `.gstack/version-path` at both refs has no version file to stamp) | [`QUEUE_LAND_STAMPED`](../crew/docs/troubleshooting.md#queue-land-stamped) |
 | every check at the pin is green with none pending, and each `changelog_fragments.required_checks` entry passed there | [`QUEUE_LAND_CHECKS`](../crew/docs/troubleshooting.md#queue-land-checks) |
 | GitHub reports the PR `MERGEABLE` and `CLEAN` | [`QUEUE_LAND_NOT_CLEAN`](../crew/docs/troubleshooting.md#queue-land-not-clean) |
 | land takes the land lock (`land-pin:<pin>` journal, phase `merging`) and re-fetches `origin/main`; it takes over a lock an earlier `land --pin` run of the same PR left, and another lander's lock whose land exited or expired ([the land lock can't go stale](#land-lock)); `--break-lock` breaks a stale lock of unknown state under the usual rules, never a running land's | `QUEUE_LAND_LOCKED`, `QUEUE_NOT_READY` |

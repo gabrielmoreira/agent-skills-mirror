@@ -4,9 +4,11 @@
 
 本文件汇总各版本的主要变化。每个版本的完整说明见 [`docs/releases/`](./releases/)，逐条变更见 [CHANGELOG.md](../CHANGELOG.md)，发布包与校验文件见 [GitHub Releases](https://github.com/seaworld008/Commonly-used-high-value-skills/releases)。
 
+GitHub Releases 按发布时间保留最近 5 个已发布版本，包含预发布版。发布后[自动清理](https://github.com/seaworld008/Commonly-used-high-value-skills/actions/workflows/release-retention.yml)更早的 Release 和附件，保留草稿、Git 标签和仓库内的历史说明。
+
 ## 最新版本
 
-**v8.0.0 一次安装，多客户端共享（2026-12-08）**。默认同步到用户共享目录，各客户端读取同一份技能；仓库收敛为单一规范技能树。[发布说明](./releases/v8.0.0.md)。
+**v8.1.0 中英文技能搜索与全仓审查（2026-12-13）**。新增只读搜索，优化 75 个入口，保留全部 327 个技能。[发布说明](./releases/v8.1.0.md) · [选型指南](./maintenance-audit-2026-12-13.md)
 
 从旧版本升级时，可用 `--prune-retired` 清理已退役的技能：只删除由本安装器安装且未改动过的副本，其余一律归档保留。
 
@@ -15,6 +17,8 @@ npx github:seaworld008/Commonly-used-high-value-skills install --target codex --
 ```
 
 ## 近期版本
+
+- **v8.0.0 一次安装，多客户端共享（2026-12-08）**。默认同步到用户共享目录，各客户端读取同一份技能；仓库收敛为单一规范技能树。[发布说明](./releases/v8.0.0.md)。
 
 - **v7.3.0 Issue #151 精选技能（2026-12-08）**。新增 30 个精选技能，总计 **327 个规范技能 / 16 分类**，覆盖 Azure、Prisma、UI、HyperFrames、飞书妙搭和工程工作流。[发布说明](./releases/v7.3.0.md)。
 

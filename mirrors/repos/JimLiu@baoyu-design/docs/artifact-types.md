@@ -4,6 +4,9 @@
 
 Open Artifacts ships with **9 built-in artifact types**. Each type combines a plain on-disk storage format, a dedicated interactive web editor, comment anchoring, version history, export pipelines, and a self-contained skill (`artifact-types/<type>/SKILL.md`) that teaches any AI agent how to author and revise it. The exception is `page`: a free HTML page the agent writes whole, with no editor or exports of its own.
 
+[Renaming an artifact](library.md#rename-an-artifact) updates the name saved by its editor. For a `page`, a library
+rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
+
 ## All 9 built-in types at a glance
 
 | Type ID | Guide | Best for | Storage & folder marker | Imports | Exports | Uses Design System |
@@ -14,11 +17,15 @@ Open Artifacts ships with **9 built-in artifact types**. Each type combines a pl
 | `whiteboard` | [Whiteboard](types/whiteboard.md) | Brainstorms, retros, flowcharts, architecture diagrams, mind maps, workshops | Live doc store (`db/board/meta.json`) | Images, SVGs, embeds | PNG, animated GIF and MP4 video of flowing arrows (+ `.zip` archive) | No |
 | `sheets` | [Sheets](types/sheets.md) | Budgets, trackers, schedules, record tables, financial models with live formulas | Workbook edit log (`sheet/sheet.json`) | CSV | XLSX, CSV (+ `.zip` archive) | No |
 | `data` | [Data](types/data.md) | Live dashboards, KPI scorecards, interactive charts, recurring reports, scroll stories | Live doc store (`db/dash/meta.json`) | CSV, TSV, JSON, text, Excel (converted), live MCP connectors | PDF, HTML, JSON (+ `.zip` archive) | Yes |
-| `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, Word (`.docx`), PDF, HTML (+ `.zip` archive) | No |
-| `motion` | [Motion](types/motion.md) | Product promos, explainers, launch clips, walkthroughs, title cards, animated GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, video/audio clips; a film's source ZIP (its own, or from Motion on claude.ai) | MP4, GIF, standalone HTML player, source ZIP | Yes |
+| `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive) | No |
+| `motion` | [Motion](types/motion.md) | Animated stories, screen demos, launch clips, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, audio, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
 | `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link | — (publishes to a Node or Cloudflare site) | No |
 
-Design supports area comments that follow the reviewed part of a layout and tell your agent which elements were inside.
+In Design, use the floating toolbar to format text and **Properties → Tweaks** to preview effects on a selected element. You can zoom and pan while a prototype runs. Design also supports area comments that follow the reviewed part of a layout and tell your agent which elements were inside.
+
+In Motion, use the scene names and durations below the picture to find a shot. The editing tools sit below the timeline.
+Open **Version history** from the top bar to preview earlier cuts. Restoring one creates a
+new version. On a Page, the owner's sharing settings also apply to the page's built-in agent and download tools.
 
 ### Making one without an agent
 
@@ -26,8 +33,9 @@ The home page's type tiles, under **Make something new**, offer every type you c
 home tab groups the built-in ones by how they start). A tile makes an untitled artifact of its type and opens it.
 Docs, Sheets, Whiteboard, Slides and Design System start right away: the artifact gets its type's starting files and
 opens in its editor, so you can write it yourself; on a Design System's welcome page, **Start by hand** goes to its
-sections to add colors, type and spacing. Design, Data, Motion and Page are made for an agent to build, because
-building these by hand is not there yet: Design, Data and Motion open empty, on a page that hands them to an agent.
+sections to add colors, type and spacing. In the empty Motion editor you can start with a title, shape,
+video or recording. You can also ask an agent to build the film. Design, Data and Page need an agent to
+get started.
 Write what it should be in **What should it be?** (its subject, content, audience, brand), then pick who builds it
 under **Hand it to an agent** and click **Hand over**: a session that is online now in one of your agent apps, or a
 **New session** in an agent app that can start one: a connected app such as DeepSeek Harness, or Antigravity while it is running. For a new session, where the app lists its models, you also pick the model and its reasoning effort under the picker (an app lists an effort only when it has one): it starts on the app's default (**Default model**, which leaves the choice to the app, when the app names none), and your last choice for that app is kept for the next time. That session gets what you wrote and the artifact, the page
@@ -77,6 +85,7 @@ Open Artifacts uses three storage styles, plus the free page—knowing which sty
 4. **A free page (`page`)**
    - The folder itself: `<root>/index.html` is the page, written whole by the agent, with files beside it. It has no editor of its own; it keeps data through the runtime capabilities it declares (`db/`, `_blobs/`, `comments.json`).
    - Agents write `index.html` with their file tools (or `Artifact {action: "publish", url, files}`) and declare capabilities with `publish`'s `capabilities` argument.
+   - Give text fields stable `id`s so a [live update](types/page.md#key-features) can keep the draft and selection in the focused field.
 
 All types share `<root>/_blobs/` (content-addressed uploads via `upload`), `<root>/comments.json`, and `<root>/history/`.
 
@@ -92,10 +101,20 @@ An editor’s own Ask field (Slides, Design, Design System, Whiteboard, Sheets, 
 neither is what the editor adds after them (the selection, the slide). The whiteboard’s cursor chat is a short bubble
 and stops at 500 characters.
 
+In the Shell’s Ask pane, press **Enter** to send or hand over, and **Shift+Enter** or **Alt+Enter** (Option+Enter
+on Mac) for a new line. Hiding the pane keeps your draft along with the session, app, model and reasoning effort
+you picked. If your choice becomes unavailable, pick again before sending. Reopening the pane while a hand-over
+is in progress lets you keep writing, and sending stays disabled until the hand-over finishes. Refreshing the page
+or switching artifacts clears the draft.
+
+When you hand an empty artifact to a local session, the agent gets your brief and instructions for taking over.
+Your message in Ask history shows just the brief, even in a new tab.
+
 ### Editors that use your own AI model
 
 A built-in editor can ask the model sources you set up on this computer (the Shell's AI models panel), the same way a
-page does. Sheets does today: **Suggest tools** in a cell's menu, formulas, conditional formatting rules and charts
+page does. Sheets offers **Suggest tools** in a cell’s right-click menu to recommend formatting that you choose to apply.
+It can also ask for formulas, conditional formatting rules and charts
 from words, version summaries, and the descriptions of charts in an exported `.xlsx`. The first ask that you make
 opens the Shell's consent dialog, where you pick a source and allow the artifact (or its type, or every artifact);
 exporting an `.xlsx` with charts asks in that dialog too, without calling a model. Asks the editor makes in the
@@ -105,6 +124,11 @@ a site the editor uses the viewer's own key, added in the same dialog and kept i
 ([Hosting](hosting.md#pages-and-editors-that-ask-a-model)).
 
 ### Where an export is saved
+
+On a live site, turning off viewer exports removes **Export** from Share and the editor's export controls for
+viewers. The built-in tools check permission before rendering and again before handing over the file or printing.
+This covers Page SDK downloads and printing. The browser's own commands and screenshots remain available.
+On a local network, a guest cannot write to the host computer's Downloads folder.
 
 An export you start in a page (a PowerPoint file, an image, a video, a Word file) goes to the device you are looking at.
 
@@ -129,12 +153,12 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 
 ## Detailed guides by type
 
-- [Slides](types/slides.md) — 16:9 / 4:3 decks, speaker notes, builds, presenter mode, polygon clips on panels and photos, PDF/PPTX export
-- [Design](types/design.md) — Infinite canvas of live `.dc.html` artboards, prototypes, responsive & print export
+- [Slides](types/slides.md) — 16:9 / 4:3 decks, speaker notes, builds, presenter mode, following other viewers, polygon clips on panels and photos, PDF/PPTX export
+- [Design](types/design.md) — Group live artboards, find and replace names and text across pages, preview videos, search prototype screens and export for screen or print.
 - [Design System](types/design-system.md) — Brand book, multi-theme tokens with contrast checks, live component previews, asset groups
-- [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds, cursors
+- [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds and cursors. Use **List** on the floating toolbar to add or remove bullets and numbering. Draw with a crayon, chisel marker or watercolor brush using pressure and tilt, mark up a single layer, change fills and hide or clear edits. Each tab remembers its open page and view on reload.
 - [Sheets](types/sheets.md) — Multi-sheet workbook with Rust/WASM formula engine, tables, charts, interactive panels, XLSX/CSV
 - [Data](types/data.md) — Live dashboards & reports from MCP connectors, CSV/JSON uploads, calculations, Sources & Remix
-- [Docs](types/docs.md) — Tabbed living documents with smart chips, tracked suggestions, Mermaid diagrams, Word/PDF import & export
-- [Motion](types/motion.md) — Deterministic HTML/CSS/JS animated films with score, voiceover, by-hand editing, MP4/GIF export
+- [Docs](types/docs.md) — Living documents with a tab and heading outline, a floating formatting toolbar, tables with draggable rows and columns, smart chips, tracked suggestions, charts, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
+- [Motion](types/motion.md) — Animate controls with keyframes, edit and narrate scenes, group alternate cuts and export a scene or a whole film.
 - [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools)

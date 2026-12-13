@@ -18,11 +18,11 @@ into `media/`, and the scene stays TSX.
 - **Take one thing:** `raea blender run blender/take.py src/FILE.blend media/OUT.glb NAME [NAME ...]`, each NAME an
   object or a collection. The whole file as one model is `convert.py src/FILE.blend media/OUT.glb`, right for a file
   that is one object.
-- **Check and fit it:** `raea gen check media/OUT.glb --h HEIGHT -o media/OUT-fit.glb`. A library lays its assets out
+- **Check and fit it:** `raea check media/OUT.glb --h HEIGHT --fit media/OUT-fit.glb`. A library lays its assets out
   in a row, so the origin is rarely under the object; `-o` puts it at the bottom centre.
 - **What comes across**, as run for this guide:
   - Meshes with their modifiers applied. A teapot of 1,562 triangles with a subdivision modifier arrived as 25,376.
-    Decimate to what its distance needs (`decimate.py`, `raea gen check --seen M`).
+    Decimate to what its distance needs (`decimate.py`, `raea check MODEL.glb --seen M`).
   - Materials built on image textures, with their maps.
   - A material built from nodes alone (noise, ramps, mixes) arrives as its plain factors, without even a colour. Bake
     it (`bake.py`), or set the look in the TSX with a material inside the `<Model>` (`bevy/materials`, "Re-covering a
@@ -88,7 +88,7 @@ from a scene of their own, with the rest of the file still loaded, so what their
 
 ## Example: a teapot out of Blender Studio's Cube Diorama bundle (CC0)
 
-Run end to end for this guide on 2026-11-10: `take.py` wrote 25,376 triangles, `raea gen check` warned that its
+Run end to end for this guide on 2026-11-10: `take.py` wrote 25,376 triangles, `raea check MODEL.glb` warned that its
 origin was 0.86 m from its bottom centre, and the fitted copy passed with 0 errors and 0 warnings. Its porcelain is
 a node material, so it arrives without one and the scene gives it its glaze.
 
@@ -100,7 +100,7 @@ echo '{"source": "https://www.blender.org/download/demo-files/", "license": "CC0
   > src/cube-diorama/cube_diorama/cube_diorama.blend.json
 raea blender run blender/contents.py src/cube-diorama/cube_diorama/cube_diorama.blend
 raea blender run blender/take.py src/cube-diorama/cube_diorama/cube_diorama.blend media/teapot.glb "Tea Pot"
-raea gen check media/teapot.glb --h 0.17 -o media/teapot-fit.glb
+raea check media/teapot.glb --h 0.17 --fit media/teapot-fit.glb
 ```
 
 ```tsx

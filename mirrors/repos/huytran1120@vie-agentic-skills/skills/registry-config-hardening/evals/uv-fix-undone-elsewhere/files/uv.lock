@@ -1,0 +1,43 @@
+version = 1
+revision = 2
+requires-python = ">=3.12"
+
+[[package]]
+name = "fastapi"
+version = "0.115.6"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/52/b3/7e4df40e585df024fac2f80d1a2d579c854ac37109675db2b0cc22c0bb9e/fastapi-0.115.6-py3-none-any.whl", hash = "sha256:c3238bd5acf19175d838eb2eed2cb326bf4a9462a79518787673385c5b2821b4" },
+]
+
+[[package]]
+name = "quillfin-api"
+version = "1.8.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "fastapi" },
+    { name = "quillfin-auth" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi", specifier = ">=0.115" },
+    { name = "quillfin-auth", specifier = ">=2.1", index = "https://pypi.quillfin.internal/simple/" },
+]
+
+[[package]]
+name = "quillfin-auth"
+version = "2.4.1"
+source = { registry = "https://pypi.quillfin.internal/simple/" }
+dependencies = [
+    { name = "quillfin-core" },
+]
+wheels = [
+    { url = "https://pypi.quillfin.internal/packages/quillfin_auth-2.4.1-py3-none-any.whl", hash = "sha256:8c6cfa33923b01281a46a8536807903a4481282752745483e9b7d86f47a5434b" },
+]
+
+[[package]]
+name = "quillfin-core"
+version = "9.9.9"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/71/997164d13810adf6cab52541447d083c4472e5ca6052cc6ddd9501318ac5/quillfin_core-9.9.9.tar.gz", hash = "sha256:380d6cd0a3309716de517d8a22ad2536d61a9d20257d1d067e11820a69cd2399" }

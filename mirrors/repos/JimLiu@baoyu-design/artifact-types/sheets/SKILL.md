@@ -172,6 +172,9 @@ and its row's history. Restoring is an edit like any other, so it can be undone 
 no command for it: when the person wants an earlier version back, tell them where it is, or read the cells
 now and write back what they ask for.
 
+With a model available, the person can right-click editable cells and choose **Suggest tools** after typing
+in the formatting search field. Only the person can apply a suggestion. See `reference/formats.md`.
+
 ## Files in and out
 
 In the global frame, **Share → Export** offers Excel (an editable `.xlsx`) and CSV (the open sheet as plain text). The page
@@ -210,13 +213,8 @@ where the others are, and can follow one another's view from the list of who is 
 
 A few things are not part of Sheets. When the person asks for one, say so:
 
-- Several options picked in one dropdown cell (`"allowsSeveral": true` is refused with `severalOptionsNotHere`):
-  offer a single-choice dropdown instead, or a text column that lists tags.
 - An image of a chart for you to inspect: if you have a built-in browser, view the chart on the Sheet's page
   there.
-- Charts that follow the Sheet's locale by themselves: write the person's locale into the chart's code.
-- A default view shared by everyone who opens a table (`readSheets` has no such field): saved views and
-  filters are each person's own.
 
 ## The references
 

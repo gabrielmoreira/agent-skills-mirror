@@ -54,4 +54,4 @@ This check is Copybook's, not part of the tip, and runs on the user's machine on
 
 ## Source
 
-From [Copybook](https://copybook.page/t/open-preview-links-on-your-phone-with-tailscale): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2121702208546967753) on 14 Nov 2026, 4.2K saves as of 21 Nov 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/open-preview-links-on-your-phone-with-tailscale): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2121702208546967753) on 14 Nov 2026, 4.1K saves as of 12 Dec 2026. For Claude Code and Codex.

@@ -58,16 +58,20 @@ The product and the code use different words for the same things. The guides use
   The trash keeps it for `OA_TRASH_DAYS` days (30 by default; `0` keeps it until its owner deletes it forever), and
   the home page's **Settings → Trash** says how long. **Upload**, at the top of the home page (or a `.zip` dropped on
   it), takes a `.zip` up to the site's limit (100 MiB on Node, 32 MiB on Cloudflare) and refuses a larger one before
-  sending it.
+  sending it. Uploading inside a [library folder](library.md#folders-on-a-site) puts the artifact there if
+  you can add to it. The site asks before a move changes access. Owners can also choose **Move to trash**
+  from the artifact's title menu.
 - The home page is the [library page](library.md), titled with the site's name (its plugins' brand, else "Open
   Artifacts"), with your account (or **Sign in**) beside Upload and the site's links at the foot of the window. Its
   **Artifacts** tab lists your artifacts and those shared with you as cards (or a list: **Grid view** / **List view**). The search button finds artifacts by title, and **Sort and
   filter** sorts them (last opened, which on a site is when it last changed; last edited; date created; name) and
   narrows them by type, date, sharing and **Pinned**; **Clear filters** brings them all back. Search and filters stay
   on the page; nothing is saved. A card's menu (**More actions**) has **Pin**, **Rename** (editors and owners),
-  **Copy link**, **Share…**, **Move to** and **Move to trash** (owners): moving to the trash asks first and can be
+  **Copy address**, **Share…**, **Move to** and **Move to trash** (owners): moving to the trash asks first and can be
   undone from the notice or from **Settings → Trash**. **New** has **New folder**: the page sorts artifacts into folders
   ([Folders on a site](library.md#folders-on-a-site)), and **Move to** files one in a folder.
+- A [rename](library.md#rename-an-artifact) from a card follows the same editing rules as a rename in the editor.
+  For example, even the owner needs to unlock a locked document first.
 - An agent that cannot run Open Artifacts locally can use the site directly over **remote MCP** (`/mcp` on the site).
   With `OA_MCP_EVENTS` set (Beta), such a client can also have the comments sent to it pushed as MCP events
   ([MCP events](integrating/mcp-events.md)).
@@ -331,6 +335,16 @@ A **Node** site that runs pages also keeps the types people publish to it (`open
   package from D1.
 
 ## Roles and sharing
+
+The library and Share panel include active access through ancestor folders. The panel lists that access
+separately from direct grants and hides details of folders the caller cannot see. An ordinary artifact or
+folder address grants no access. A role invitation applies to the item it names, including every descendant
+when the invitation is for a folder.
+
+In **Share**, the owner can let editors ask the agent and can turn off downloads and exports for viewers.
+Open tabs pick up changes, including after reconnecting. Commenters can still export and comment. Only owners
+and editors can delete comments in the eight dedicated editors. On a Page, commenters can manage threads they
+started and remove their own messages. A viewer gets no access to Page discussions.
 
 - Each artifact has one **owner**. The owner and the site's admins decide who can open it, in the Share panel on the
   site. The owner can also do it from the Share panel on their own computer, through the computer linked to the site

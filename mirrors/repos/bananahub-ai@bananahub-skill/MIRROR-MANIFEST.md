@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bananahub-ai/bananahub-skill` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `bananahub-ai/bananahub-skill` — 26 default patterns, 6 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `bananahub-ai/bananahub-skill` — 26 default patterns, 0 followed pat
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 3 |
+| Followed pats | 6 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,12 @@ Mirror of `bananahub-ai/bananahub-skill` — 26 default patterns, 0 followed pat
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `references/prompt-guide.md`
+- `references/template-system.md`
+- `references/hub-discovery.md`
+- `references/templates/README.md`
+- `references/init-guide.md`
+- `references/capability-registry.md`
 
 ## File Index
 
@@ -60,8 +65,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
-| 2 | ✓ | [`references/providers/gemini.md`](references/providers/gemini.md) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
+| 2 | ✓ | [`references/official-sources.md`](references/official-sources.md) |
+| 3 | ✓ | [`references/providers/gemini.md`](references/providers/gemini.md) |
+| 4 | ✓ | [`references/template-format-spec.md`](references/template-format-spec.md) |
+| 5 | ✓ | [`SKILL.md`](SKILL.md) |
+| 6 | → | [`references/capability-registry.md`](references/capability-registry.md) |
+| 7 | → | [`references/hub-discovery.md`](references/hub-discovery.md) |
+| 8 | → | [`references/init-guide.md`](references/init-guide.md) |
+| 9 | → | [`references/prompt-guide.md`](references/prompt-guide.md) |
+| 10 | → | [`references/template-system.md`](references/template-system.md) |
+| 11 | → | [`references/templates/README.md`](references/templates/README.md) |
 
 ---
 

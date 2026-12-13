@@ -41,7 +41,7 @@ The write methods take no body and need no token of their own. A write authentic
 
 `GET /api/notificationInApp/messages/unreadCount?byCategory=true` also answers `categories: [{ category, count }]`, the unread messages per category; messages without a category have no `category` key. The inbox page takes each category's name from `GET /api/notifications/preferences`.
 
-Durable inbox mutations publish a user-scoped realtime invalidation event. Clients use that event as a refetch signal and continue to treat the HTTP API as the authoritative inbox state.
+Durable inbox mutations publish a user-scoped realtime `inbox.changed` event that carries the recipient's new unread count (`unreadCount`) when the server could count it. Clients set the badge from that count without a request and refetch only the lists; an event without it is a refetch signal for every inbox query. The HTTP API stays the authoritative inbox state.
 
 Every operation runs behind the authentication plugin's `auth.required()` and takes the user only from its Better Auth session, never from the NocoBase session, so signing out ends inbox access at once. Reads and writes are constrained to that user; another user's message is reported as not found. Failures use the application's standard error body with domain `notificationInApp`; clients branch on `reason`:
 
@@ -66,7 +66,7 @@ Every operation runs behind the authentication plugin's `auth.required()` and ta
 | `useInboxUnreadByCategory()`         | The unread count of each category                                                                                                                     |
 | `useInboxUnreadCount()`              | The unread count                                                                                                                                      |
 | `useInboxActions()`                  | `{ mark(id, action), readAll(), pending }`: updates the cached list and count at once, restores them if the server refuses, refetches settled         |
-| `useInboxRefresh(extraTopics?)`      | Invalidates `inboxKeys.all` on the plugin's realtime signal, on reconnection and on window focus, and on each of `extraTopics`                        |
+| `useInboxRefresh(extraTopics?)`      | Sets the unread count an event carries and refreshes the lists; refreshes `inboxKeys.all` on other events, on reconnection and on `extraTopics`       |
 
 ```tsx
 import {
@@ -92,7 +92,7 @@ Prefer these hooks over calling `fetchInbox` and the mutation helpers from compo
 
 ## Client inbox page and header button
 
-Set `inboxRoute: false` to leave the inbox path to the application. Use `headerButton: false` to omit the plugin’s header action independently.
+Set `inboxRoute: false` to leave the inbox path to the application. Use `headerButton: false` to omit the plugin’s header action independently. `appBadge: (count) => …` receives the signed-in person's unread count whenever it changes, for an installed app's icon badge; the default template passes it to Web Push's `setAppBadge`. It runs with the header button, so `headerButton: false` turns it off too.
 
 Registering `@nocobase/app-plugin-notification-in-app/client` is enough: the plugin registers the route `inbox` at `/inbox` (signed in, no page grant, because the API answers each person's own messages only) and the header button `inbox` through `headerActions`. The button opens a popover with the latest messages, "Mark all read", which says so when it fails, a retry when the messages cannot load, and a link to the page; its badge is what waits on the viewer, in the `attention` tone, when a pending source counts anything, else the unread count, else nothing. The badge hook also keeps every inbox query fresh over realtime while the person is signed in, so the button, the page and every other open tab update together.
 

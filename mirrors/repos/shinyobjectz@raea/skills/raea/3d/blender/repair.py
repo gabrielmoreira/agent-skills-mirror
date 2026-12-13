@@ -1,48 +1,12 @@
 # repair.py: a model's surface mended: doubled vertices merged, loose debris dropped, holes filled, normals pointed out;
 # or, with --voxel, rebuilt as one closed surface.
 #   raea blender run blender/repair.py IN.glb OUT.glb [--debris 0.005] [--voxel SIZE_M] [--keep-pieces]
-# --debris: a separate piece with fewer than this share of the triangles is dropped (gen check's "loose bits");
+# --debris: a separate piece with fewer than this share of the triangles is dropped (the mesh source's "loose bits");
 # --keep-pieces keeps every piece (a tool modelled in parts). --voxel remeshes to a closed surface at that cell size in
 # metres: for a mesh too broken to mend (it loses its UVs and textures, so bake.py after it). Prints what it changed.
-import bpy, bmesh, sys, os, json
-
-NAME = "repair.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def opt(a, k, d=None):
-    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
-
-
-def load(src):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    if not src.lower().endswith((".glb", ".gltf")):
-        fail(f"{src}: give a .glb (convert.py makes one)")
-    bpy.ops.import_scene.gltf(filepath=src)
-
-
-def meshes():
-    return [o for o in bpy.context.scene.objects if o.type == "MESH"]
-
-
-def save(out, side, step):
-    bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_yup=True, export_apply=True)
-    json.dump({**side, "steps": list(side.get("steps", [])) + [step]}, open(out + ".json", "w"), indent=2)
+import bpy, bmesh, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, opt, sidecar, load, meshes, save
 
 
 def edges(o):
@@ -127,7 +91,7 @@ def main():
     after = [edges(o) for o in ms]
     step = {"script": NAME, "from": os.path.basename(src), **did, "openEdges": [sum(b[0] for b in before), sum(x[0] for x in after)],
             "sharedEdges": [sum(b[1] for b in before), sum(x[1] for x in after)]}
-    save(out, side, step)
+    save(out, side, step, export_apply=True)
     print(f"APPLIED  {NAME}: {out}: {did}; open edges {step['openEdges'][0]} -> {step['openEdges'][1]}, shared {step['sharedEdges'][0]} -> {step['sharedEdges'][1]}")
 
 

@@ -1,0 +1,13 @@
+{
+  "name": "storefront",
+  "version": "4.2.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@quillfin/ui-kit": "^3.4.0",
+    "express": "^5.1.0"
+  }
+}

@@ -33,7 +33,7 @@
   The open libraries, their licences and how to fetch from each are `bevy/sources`; open `.blend` files are
   `bevy/blend-files`, and Godot demos and kits `bevy/godot-projects`. Every model from outside carries a licence
   sidecar (`chair.glb.json`).
-  Generation costs money: quote it first (`raea gen plan`), and every generated mesh goes through `raea gen check`
+  Generation costs money: quote it first (`raea gen plan`), and every generated mesh goes through `raea check MODEL.glb`
   (size, facing, pivot, triangles) before a scene uses it.
 
 ## Why

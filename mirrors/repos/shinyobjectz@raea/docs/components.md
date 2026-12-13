@@ -81,7 +81,7 @@ Why each field exists:
   install's version.
 - **contracts and controls**: what the guide's contract table says, as data, so a scene planner and the app's
   Controls panel can read them without running the code.
-- **pipelines**: a shader or extended material may draw wrong or not at all under Solari (skills/raea/3d/solari.md);
+- **pipelines**: a shader or extended material may draw wrong or not at all on a traced path (skills/raea/3d/light.md);
   an item says which pipelines its fixture was checked on.
 - **backends**: raea draws through wgpu on Metal (Mac), Vulkan (Linux, and Mesa's lavapipe in the release's checks)
   and DX12 (Windows). WESL that one backend's compiler accepts can be refused or drawn differently by another (a

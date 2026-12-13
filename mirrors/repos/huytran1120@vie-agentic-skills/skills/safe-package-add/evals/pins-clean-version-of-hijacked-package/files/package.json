@@ -1,0 +1,8 @@
+{
+  "name": "cli-app",
+  "version": "0.3.0",
+  "type": "module",
+  "dependencies": {
+    "commander": "^12.1.0"
+  }
+}

@@ -145,6 +145,8 @@ Both JSON forms always include `account`: the exact stored per-session slot, inc
 
 `list --json`, `list --all --json` and `remote sessions <name> --json` also carry `transcript_path` and the harness native id (`claude_session_id` or `codex_session_id`) when the core knows them. The path belongs to the host that owns the session. A missing field means unknown: the listing never inspects panes or scans conversation bodies to find it, and an SSH session never resolves a transcript on the controller.
 
+`list --json` and `list --all --json` add `"voice_target": true` on the one row that currently holds the local voice mic (read-only from `$CLAUDE_VOICE_STATE_DIR` or `~/.claude/voice`, `current.json` else `mirror.json`), matching by session id (and profile for local rows, or `ssh_host` case-insensitively for remote rows; never by title, and unmarked when more than one row matches). The field is absent on every other row, and a missing, stale, inactive, or corrupt state file omits the field without error.
+
 ### remove - Remove session
 
 ```bash
@@ -1595,7 +1597,7 @@ agent-deck pi-hooks status
 agent-deck pi-hooks uninstall
 ```
 
-pi turn-level status uses an agent-deck extension installed into pi's global extension directory (`~/.pi/agent/extensions/agent-deck.ts`, or under `PI_CODING_AGENT_DIR` when set). It forwards `session_start`, `turn_start`, `turn_end` and `session_shutdown`; restart running pi sessions after installing. `status` reports `INSTALLED`, `OUTDATED` (reinstall to upgrade), `FOREIGN` (a file agent-deck did not write is in the way) or `NOT INSTALLED`. Without it, pi status falls back to pane detection.
+pi turn-level status uses an agent-deck extension installed into pi's global extension directory (`~/.pi/agent/extensions/agent-deck.ts`, or under `PI_CODING_AGENT_DIR` when set). It forwards `session_start`, `turn_start`, `turn_end` and `session_shutdown`, and sends a `tool_heartbeat` every 45 s while one tool call runs so a long call keeps the session running; restart running pi sessions after installing. `status` reports `INSTALLED`, `OUTDATED` (reinstall to upgrade), `FOREIGN` (a file agent-deck did not write is in the way) or `NOT INSTALLED`. Without it, pi status falls back to pane detection.
 
 ## Kimi Hook Commands
 

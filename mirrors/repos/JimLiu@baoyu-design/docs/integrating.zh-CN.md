@@ -37,7 +37,7 @@
 | 3. 页面放进你的界面 | `open` 回调和嵌入方式 | 聊天旁边的页面 | 同上，另外 **Ask** 会新建或打开你的会话 |
 | 4. 作品库 | 根据作品事件生成卡片或列表 | 消息下面的卡片，或你自己的作品列表 | 同上 |
 
-已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、Kimi Work 和 MiniMax Code 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）和 OMP（`plugins/omp`）是基于 kit 的完整适配器；Hermes Agent（`plugins/hermes`）是通过 `open-artifacts harness --stdio` 接入的 Python 完整适配器；豆包工作（`plugins/doubao`）是第 0 层，一个靠启动器运行命令行的 skill。[`plugins/README.md`](../plugins/README.md) 列出了它们。
+已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、Kimi Work 和 MiniMax Code 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）、OMP（`plugins/omp`）和 OpenCode（`plugins/opencode`）是基于 kit 的完整适配器；Hermes Agent（`plugins/hermes`）是通过 `open-artifacts harness --stdio` 接入的 Python 完整适配器；豆包工作（`plugins/doubao`）是第 0 层，一个靠启动器运行命令行的 skill。[`plugins/README.md`](../plugins/README.md) 列出了它们。
 
 ## 第 0 层：skill 和命令行
 
@@ -249,6 +249,8 @@ const embed = embedArtifact(this.transport(request.view), {
 
 页面会告诉你人在哪里（`onPlace`）、选中了什么（`context()`，功能 `view.context`），并请你新建或打开会话（`onNewSession`、`onOpenSession`）。它也会说自己的保存状态（`onSaved`），这样关闭会丢失工作的视图前你的应用可以先问人；你的应用有标签页时，`switcher: true` 隐藏 Shell 自己的作品切换。`home: true` 让 Shell 顶栏最前面多一个回到你的作品库的首页按钮（它调用 `onClose`），代替关闭按钮；给了 `onOpenBrowser`，标题菜单里的“在浏览器中打开”会把地址交给你，在电脑的浏览器里打开，适合自己不开标签页的视图。要显示人在你的应用里挑的作品、没有 Agent 发起时，调用 `oa.view(url)`（功能 `view.open`）。[在你的界面里显示页面](integrating/embedding.zh-CN.md) 有完整列表和 webview 检查清单；[Embed 参考](spec/embed.zh-CN.md) 列出每条消息。
 
+按作品保存 `onPlace` 给出的位置片段。把完整片段传给 `goto`，就能保留嵌入的 Motion 影片所选的版本和观看模式。片段为空时，清除这份作品保存的位置。
+
 - **人看到什么：** 页面在聊天旁边打开；**Ask** 进入你的会话；作品库里出现缩略图。
 - **检查：** 你的 `open` 回调接下页面时，`main.mjs` 打印 `opened in-host`；你的视图只加载允许列表里的源。
 
@@ -338,7 +340,7 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | `adapter` | 同一个文件，`"source": "adapter"` | 你的适配器，在 `hello` 里（`profile`） | 随附的 profile，逐字段覆盖 |
 | `shipped` | 运行时里的 `packages/daemon/harnesses/<name>.json` | Open Artifacts 的发布版本 | 默认值 |
 
-适配器几乎可以报告关于自己的一切，但永远不能设置 `nudge`、`start`、`mcp`、`skillsDir`、`sessionWorkspace`、`source` 或 `name`：`nudge`、`start` 和 `sessionWorkspace` 会让 daemon 运行程序或读取文件，所以只有随 Open Artifacts 发布的文件或人自己添加的文件才能写它们。报告的 profile 永远不会覆盖人自己的文件。[Profile 参考](spec/profile.zh-CN.md) 列出每个字段。
+适配器几乎可以报告关于自己的一切，但永远不能设置 `nudge`、`start`、`mcp`、`skillsDir`、`sessionWorkspace`、`sessionInfo`、`source` 或 `name`：`nudge`、`start`、`sessionWorkspace` 和 `sessionInfo` 会让 daemon 运行程序或读取文件，所以只有随 Open Artifacts 发布的文件或人自己添加的文件才能写它们。报告的 profile 永远不会覆盖人自己的文件。[Profile 参考](spec/profile.zh-CN.md) 列出每个字段。
 
 没有适配器的应用，也能作为“新会话”提供给没有会话拥有的作品：它 profile 里的 `start` 写明 daemon 用哪条命令行去新开会话（[Profile 参考](spec/profile.zh-CN.md#start)）。
 
@@ -383,5 +385,5 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 宿主与 Shell 之间的每条消息 | [spec/embed.zh-CN.md](spec/embed.zh-CN.md) |
 | profile 的每个字段 | [spec/profile.zh-CN.md](spec/profile.zh-CN.md) |
 | 可运行的示例 | [examples/README.md](../examples/README.md) |
-| 终端 Agent 基于 kit 的完整适配器（Pi、OMP） | [plugins/pi](../plugins/pi/README.zh-CN.md)、[plugins/omp](../plugins/omp/README.zh-CN.md) |
+| 终端 Agent 基于 kit 的完整适配器（Pi、OMP、OpenCode） | [plugins/pi](../plugins/pi/README.zh-CN.md)、[plugins/omp](../plugins/omp/README.zh-CN.md)、[plugins/opencode](../plugins/opencode/README.zh-CN.md) |
 | 经 `harness --stdio` 接入的 Python 完整适配器（Hermes Agent） | [plugins/hermes](../plugins/hermes/README.zh-CN.md) |

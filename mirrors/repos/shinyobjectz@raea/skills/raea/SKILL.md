@@ -111,7 +111,7 @@ task needs.
 | a plain three.js page or scene outside raea | the threejs skill, installed beside this one (not in the plugin directory's edition) |
 | a game, 2D or 3D | [games.md](games.md) |
 | a playable ad (AppLovin, Unity, Google, Meta, TikTok...), and its video ad from the same file | [motion/playable.md](motion/playable.md) |
-| an app's interface (web or native) | [apps.md](apps.md) |
+| an app's interface | [apps.md](apps.md) |
 | generated images, video, sound or meshes | [gen.md](gen.md) |
 | the export, the share copy, platform specs, posting a deliverable | [delivery.md](delivery.md) |
 | working with the person in the raea app: the feed, rules, the editor, boards | [collaborate.md](collaborate.md) |
@@ -379,56 +379,29 @@ come from community skills and docs and weren't checked in raea, so confirm the 
   lengths and UI zones are in [reference/platforms.md](reference/platforms.md), and [delivery.md](delivery.md) routes
   the rest (one composition per shape, cutdowns, tags, handing over).
 
-## Apps: web or native — HEADLESS
-<!-- sources: apps/targets/src sdk/ui/src/app.ts sdk/rune/src -->
+## Apps — HEADLESS
+<!-- sources: apps/targets/src sdk/ui/src/app.ts -->
 
-An app is a React file with a default export: DOM elements, inline `style` or Tailwind `className`, on @raea/ui. One
-setting picks the host that draws it. Both are desktop windows that draw every pixel themselves (neither uses the
-OS's widgets or a browser), with the same kind of text and layout engines. **web** (the default) is Blitz on Bevy: a
-browser engine, so all of CSS (grid included), web npm UI packages and the 3D world. **native** is Rune, an app UI
-framework: springs on every change, GPU effects and kit components, a screen-reader tree (AccessKit), a ~27 MB host
-against web's ~175 MB, a subset of CSS (no grid) and no 3D yet. The SDK is the same; only the setting differs. Pick
-native for a small, motion-heavy app with no 3D that passes its check; anything else stays on web. A composition or a
-game stays a composition; an app is an application's interface.
+An app is a React file with a default export: DOM elements, inline `style` or Tailwind `className`, on @raea/ui. It
+runs on the web target, Blitz on Bevy: a desktop window that draws every pixel itself (neither the OS's widgets nor a
+browser) with a browser engine, so all of CSS (grid included), CSS transitions, web npm UI packages and the 3D world.
+A composition or a game stays a composition; an app is an application's interface.
 
-- Say the target in the app's own file, as a literal (anything else is refused at its line):
-  `export const app = { target: "native", title: "Notes", size: [480, 640], minSize: [360, 480] };`. With no
-  `app` export, or no `target` in it, the target is `"web"`. `--target web|native` on the command line overrides it.
-- The verbs, the same on both targets: `raea app run app.tsx` opens it in a window; `raea app check app.tsx` runs it
-  headless; `raea app bundle app.tsx -o Notes.app` makes a Mac app. `raea app bundle` signs ad hoc unless you give
+- Say its window in the app's own file, as a literal (anything else is refused at its line):
+  `export const app = { title: "Notes", size: [480, 640], minSize: [360, 480] };`. With no `app` export the window is
+  800 by 600 and takes the file's name.
+- The verbs: `raea app run app.tsx` opens it in a window; `raea app check app.tsx` runs it headless;
+  `raea app bundle app.tsx -o Notes.app` makes a Mac app. `raea app bundle` signs ad hoc unless you give
   `--identity "Developer ID Application: ..."` (or RAEA_SIGN_IDENTITY) and `--notarize PROFILE` (a notarytool
   keychain profile): it always signs with your own identity, never raea's.
 - Check before you show it. Give the app its input as `export const steps = [{ press: "add" }, { type: "Ada", into: "name" }, { key: "Tab" }, { wheel: "list", dy: 120 }, { frames: 30 }];`
   (elements by `data-testid`), or as `--script steps.json`. `raea app check app.tsx --png out/` writes a PNG after
   the mount and after each step (00-mount.png, 01-press-add.png, ...) and tree.json (each element's role, label,
-  text and box). Read the PNGs. Check on both targets when the app should run on both: `--target web` and
-  `--target native`.
-- What the check holds each target to. **native** fails on any prop Rune doesn't map or call its host doesn't
-  answer, naming each with its element's path (unmapped.json, unanswered.json). Change the prop, or keep the app on
-  web. **web** passes when it draws, and says what native wouldn't draw and which Rune props it ignores.
-- Native draws flex layout (no grid), sizes, padding, margin, gap, absolute insets, scroll, colours and gradients,
-  borders, radius, shadows and rings, outlines, opacity, transforms and transitions, text, images and video, fonts
-  from the app's folder, and Tailwind's classes with hover:, focus:, focus-visible:, active:, disabled:, dark: and
-  sm: to 2xl:. Anything else is reported, never dropped. An empty unmapped.json means the page maps whole.
-- What only Rune does is typed props from `@raea/rune`:
-  `<div {...rune({ motion: "pop", transition: { effect: { push: "top" }, enter: "pop" } })}>`, plus `lead`,
-  `instant`, `blur`, `backdropBlur` and `glass`, and its `Badge`, `Spinner`, `Progress`, `RollingText` and
-  `Switch`. On web, a preset motion becomes a CSS transition and an entrance a keyframe, blur and glass become filters,
-  and the rest is ignored and listed by the check. Without these props an element lands at once, as in a browser.
-- Part of a web page can be Rune's: `<RuneLayer className="w-80 h-48">...</RuneLayer>` from `@raea/rune` draws its
-  children with Rune, on the GPU, in its box, and the rest of the page stays Blitz's. Give it a size: the layer is
-  its content box. Clicks and wheel reach its elements, and their handlers run as anywhere else. A
-  `getBoundingClientRect` inside one is zero, and keys don't reach a field in one yet. In a browser it's a plain
-  div. `RAEA_RUNE_LAYERS=0` draws it with Blitz.
-- Host calls (`call` and `callSync` from `@raea/ui/wire`), answered on both targets: `net.fetch`, `net.ws.*`,
-  `net.storage.*`, `net.clipboard.*`, `os.open` (http, https, mailto), `fs.pick`, `fs.save`, `fs.read`, `fs.write`
-  and `dialog.message`. Headless, a step answers a dialog: `{ pick: ["a.txt"] }`, `{ save: "out.txt" }`,
-  `{ dialog: 0 }`. `world.*` (BRP on the 3D world) is web's only: native refuses it with "no world on the native
-  target".
-- Examples ship with raea and pass the check on both targets: `sdk/rune/examples/signin.tsx` (Tailwind only) and
-  `sdk/rune/examples/motion.tsx` (Rune's props). On a native app, `raea app check --video out/app.mp4 [--audio
-  music.wav]` films it on the virtual clock at 60 fps, with a cursor gliding to each element it presses. The same app
-  and steps give the same frames.
+  text and box). Read the PNGs. The check passes when the page draws every step without an error.
+- Host calls (`call` and `callSync` from `@raea/ui/wire`): `net.fetch`, `net.ws.*`, `net.storage.*`,
+  `net.clipboard.*`, `os.open` (http, https, mailto), `fs.pick`, `fs.save`, `fs.read`, `fs.write`,
+  `dialog.message` and `world.*` (BRP on the 3D world). Headless, a step answers a dialog: `{ pick: ["a.txt"] }`,
+  `{ save: "out.txt" }`, `{ dialog: 0 }`.
 
 ## Go further
 

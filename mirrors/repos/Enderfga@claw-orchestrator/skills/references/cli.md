@@ -489,7 +489,7 @@ clawo fanout "<task>" [--engines <list>] [--claude] [--codex] … [--acp <preset
 
 # Three reviewers, read-only, each on its own model, 40 minutes each, merged:
 clawo fanout "Review this repo's poker game for correctness and fairness; cite file:line." \
-  -e codex:gpt-6.2-astra,agy:gemini-4-neon-high,claude:claude-fable-5-2 \
+  -e codex:gpt-6.3-astra,agy:gemini-4-neon-high,claude:claude-fable-5-2 \
   --sandbox read-only --agent-timeout 40 --synthesize --wait
 ```
 
@@ -648,7 +648,8 @@ with nobody there to approve them, so without `--permission-mode` or `--sandbox`
 `--permission-mode acceptEdits` holds them all.
 
 ```bash
-clawo mode boost "Port the parser to Rust" --codex                     # agy's /boost, from a Codex session
+clawo mode boost "Port the parser to Rust" --grok                      # agy's /boost, from a grok session
+clawo mode teamwork "Add an export page" --codex                         # Codex's own sub-agents, at effort ultra
 clawo mode review "Review the change on this branch" --claude --level max
 clawo mode best-of-n "Speed up the CSV loader" --engines codex,claude:opus,agy --n 3 -c "npm test" --worktree
 clawo mode deep-research "How do other CLIs stream tool calls?" --route clawo --engines claude,codex

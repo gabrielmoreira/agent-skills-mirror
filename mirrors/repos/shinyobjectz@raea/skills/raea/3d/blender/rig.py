@@ -2,51 +2,19 @@
 # animation="Reach">, the clip at the Sequence's time). Blender rigs; raea decides when a pose plays.
 #   raea blender run blender/rig.py IN.glb OUT.glb --bone NAME=HX,HY,HZ:TX,TY,TZ[:PARENT] ... \
 #       [--pose CLIP=BONE:RX,RY,RZ/BONE:RX,RY,RZ ...] [--weights rigid|auto] [--frames 24]
-# Points are in raea's frame (metres, y up, the model's own space: gen check's box), head to tail. A pose turns bones
+# Points are in raea's frame (metres, y up, the model's own space: the mesh source's box), head to tail. A pose turns bones
 # by degrees about their own axes (X bends along the bone's plane, Y twists, Z bends sideways) and the clip eases from
 # rest to it over --frames; every model also gets "Rest". --weights rigid gives each vertex wholly to its nearest bone
 # (a lamp, a machine, a robot: parts that don't bend); auto is Blender's heat weighting (a creature, cloth-like parts),
 # falling back to envelopes when heat weighting fails on a broken mesh (repair.py first is better).
-import bpy, sys, os, json
-from mathutils import Vector, Euler
-
-NAME = "rig.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-
-
-def opt(a, k, d=None):
-    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
+import bpy, sys, os
+from mathutils import Euler
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv, opt, sidecar, load, b, save
 
 
 def many(a, k):
     return [a[i + 1] for i, x in enumerate(a) if x == k and i + 1 < len(a)]
-
-
-def sidecar(src):
-    for c in (src + ".json", os.path.splitext(src)[0] + ".json"):
-        if os.path.isfile(c):
-            return json.load(open(c))
-    fail(f"no licence sidecar for {src}: write {src}.json as {{\"source\": URL, \"license\": \"CC0\", \"credit\": \"\"}}")
-
-
-def load(src):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    if not src.lower().endswith((".glb", ".gltf")):
-        fail(f"{src}: give a .glb (convert.py makes one)")
-    bpy.ops.import_scene.gltf(filepath=src)
-
-
-def b(p):
-    # raea (x, y up, z toward the viewer) to Blender (x, y away, z up)
-    return Vector((p[0], -p[2], p[1]))
 
 
 def point(s):
@@ -174,9 +142,8 @@ def main():
         tr.strips.new(clip, 1, act)
         rig.animation_data.action = None
     bpy.context.scene.frame_end = frames
-    bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_yup=True, export_animation_mode="NLA_TRACKS", export_skins=True)
-    json.dump({**side, "steps": list(side.get("steps", [])) + [{"script": NAME, "from": os.path.basename(src), "bones": names, "weights": how, "clips": list(clips)}]},
-              open(out + ".json", "w"), indent=2)
+    save(out, side, {"script": NAME, "from": os.path.basename(src), "bones": names, "weights": how, "clips": list(clips)},
+         export_animation_mode="NLA_TRACKS", export_skins=True)
     print(f"APPLIED  {NAME}: {out}: bones {', '.join(f'{n} ({counts.get(n, '?')} vertices)' for n in names)}; weights {how}; clips {', '.join(clips)} (frame {frames} is the pose)")
 
 

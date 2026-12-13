@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# rotate-agent-preflight — prove, before the heartbeat is armed, that a rotation from one
+# agent vendor to the other can actually happen in this checkout: the tools exist, the
+# receiver's command is installed, both quotas can be read, and a receiver seat of the
+# `--to` vendor can be spawned here, answers a call, and is torn down again. Every check
+# prints one line, `OK <check>` or `FAIL <check>: <what> -> <what to do>`; the first FAIL
+# stops the run. Exit 0 ready, 1 not ready, 2 bad usage.
+set -Eeuo pipefail
+
+usage() {
+  local status="${1:-2}"
+  cat >&"$((status == 0 ? 1 : 2))" <<'USAGE'
+usage: rotate-agent-preflight --from claude-code|codex|agy|grok|hermes|opencode --to <agent> [--model <M>] [--provider <P>] --cwd <checkout>
+                              [--sender <seat-address>] [--quota-cmd <cmd>]
+prints one line per check: OK <check> | FAIL <check>: <what> -> <what to do>
+USAGE
+  exit "$status"
+}
+
+MODEL="" PROVIDER="" FROM="" TO="" CWD="" SENDER="" QUOTA_CMD=(sno subscription-quota-check)
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --from) [[ $# -ge 2 ]] || usage; FROM="$2"; shift 2 ;;
+    --model) [[ $# -ge 2 ]] || usage; MODEL="$2"; shift 2 ;;
+    --provider) [[ $# -ge 2 ]] || usage; PROVIDER="$2"; shift 2 ;;
+    --to) [[ $# -ge 2 ]] || usage; TO="$2"; shift 2 ;;
+    --cwd) [[ $# -ge 2 ]] || usage; CWD="$2"; shift 2 ;;
+    --sender) [[ $# -ge 2 ]] || usage; SENDER="$2"; shift 2 ;;
+    --quota-cmd) [[ $# -ge 2 ]] || usage; QUOTA_CMD=("$2"); shift 2 ;;
+    -h|--help) usage 0 ;;
+    *) printf 'rotate-agent-preflight: unknown option %s\n' "$1" >&2; usage ;;
+  esac
+done
+case "$FROM" in
+  cursor|openclaw|gemini)
+    printf 'rotate-agent-preflight: sender %s is no longer routed; use claude-code, codex, agy, grok, hermes or opencode\n' "$FROM" >&2
+    exit 2 ;;
+esac
+[[ "$FROM" =~ ^(claude-code|codex|agy|grok|hermes|opencode)$ && "$TO" =~ ^(claude-code|codex|agy|grok|hermes|opencode)$ && "$FROM" != "$TO" && -n "$CWD" ]] || usage
+
+CLI="$TO" KIND="$TO"
+case "$TO" in claude-code) CLI=claude; KIND=claude ;; agy) KIND=gemini ;; esac
+[[ "$TO" != hermes || ( -n "$MODEL" && -n "$PROVIDER" ) ]] || usage
+HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+DEADLINE=$((SECONDS + 285))
+bounded() {
+  local cap="$1" left=$((DEADLINE - SECONDS)); shift
+  (( left > 0 )) || return 1
+  (( left >= cap )) || cap="$left"
+  timeout "$cap" "$@"
+}
+SEAT="preflight.rotate-agent@$(hostname -s | tr '[:upper:]' '[:lower:]')"
+readonly SEAT
+readonly ROOT="${SNO_REACH_STATE_ROOT:-${SNO_REACH_ROOT:-$HOME/.local/state/sno-reach}}"
+readonly STARTUP_SECONDS=90
+
+ok() { printf 'OK %s\n' "$1"; }
+fail() { # check what what-to-do
+  printf 'FAIL %s: %s -> %s\n' "$1" "$2" "$3"
+  exit 1
+}
+
+# 1. Tools this skill and the handoff run on.
+for tool in "${QUOTA_CMD[0]}" jq tmux sno timeout; do
+  command -v "$tool" >/dev/null || fail tools "$tool is not on PATH" "install it (sno setup installs sno, with heartbeat and subscription-quota-check as sno subcommands)"
+done
+version="$(bounded 10 sno reach --version 2>/dev/null || true)"
+[[ "$version" =~ ^([0-9]+)\. && ${BASH_REMATCH[1]} -ge 2 ]] || fail tools "sno reach --version printed '${version:-nothing}', need 2.0 or newer" "update Reach with sno setup"
+ok tools
+
+# 2. The receiver vendor's command, and the checkout it will work in.
+command -v "$CLI" >/dev/null || fail receiver-command "$TO is not on PATH" "install the $CLI CLI on this machine"
+ok receiver-command
+[[ -d "$CWD" ]] && git -C "$CWD" rev-parse --show-toplevel >/dev/null 2>&1 || fail checkout "$CWD is not a git work tree" "pass the checkout the working agent uses"
+ok checkout
+
+# 3. The sender must be reachable, or the order at ROTATE has nowhere to go.
+if [[ -n "$SENDER" ]]; then
+  bounded 10 sno reach seats --json 2>/dev/null | jq -e --arg a "$SENDER" 'select(.address == $a)' >/dev/null ||
+    fail sender-seat "$SENDER is not in sno reach seats" "have the working agent run join-talk in $CWD, then rerun"
+  ok sender-seat
+fi
+
+# 4. Both quotas readable now; the receiver must have headroom or there is nobody to rotate to.
+read_verdict() {
+  local agent="$1" args=(--agent "$1" --json)
+  if [[ "$agent" == "$FROM" && -n "$SENDER" ]]; then args+=(--seat "$SENDER"); fi
+  if [[ "$agent" == "$TO" && -n "$MODEL" ]]; then args+=(--model "$MODEL"); fi
+  quota="$(bounded 60 "${QUOTA_CMD[@]}" "${args[@]}")" || printf 'rotate-agent-preflight: quota read failed agent=%s; inspecting verdict\n' "$agent" >&2
+  verdict="$(jq -r '.vendor.verdict // "unknown"' <<<"$quota" 2>/dev/null)" || verdict=unknown
+}
+fail_quota() {
+  local side="$1" agent="$2" next="$3" reason
+  if [[ "$agent" == opencode && "$verdict" == unknown ]]; then
+    reason="$(jq -r '.vendor.reason // .reason // empty' <<<"$quota" 2>/dev/null)" || reason=''
+    fail "quota-$side" "OpenCode quota unreadable" "${reason:-$next}"
+  fi
+  fail "quota-$side" "$agent quota reads '$verdict'" "$next"
+}
+read_verdict "$FROM"
+[[ "$verdict" =~ ^(go|short_only|wait|owner_action|unread)$ ]] || fail_quota from "$FROM" "read the sender model before arming"
+ok quota-from
+read_verdict "$TO"
+[[ "$verdict" =~ ^(go|short_only|unread)$ ]] || fail_quota to "$TO" "try the next candidate"
+ok quota-to
+
+# 5. A live receiver of the --to vendor in this checkout: spawn on a tmux seat, wait for
+#    its startup turn, make it answer a nonce, tear it down. A first run of a vendor in a
+#    directory stops at its trust prompt; that is the user's key to press, not ours.
+pane=""
+cleanup() {
+  local rc=$?
+  trap - EXIT
+  DEADLINE=$((DEADLINE + 10)) # Leave time to remove the trial seat.
+  [[ -z "$pane" ]] || bounded 5 tmux kill-session -t "$pane" 2>/dev/null || true
+  [[ ! -f "$ROOT/$SEAT/reachable.json" ]] || bounded 5 sno reach unregister --as "$SEAT" >/dev/null 2>&1 || true
+  exit "$rc"
+}
+trap cleanup EXIT
+[[ ! -f "$ROOT/$SEAT/reachable.json" ]] || fail receiver-seat "$SEAT is still registered from an earlier run" "run: sno reach unregister --as $SEAT"
+bounded 10 sno reach init --as "$SEAT" --name preflight >/dev/null 2>&1 || fail receiver-seat "sno reach init --as $SEAT refused" "run it by hand and read its message"
+spawn=(sno reach spawn "$KIND" --as "$SEAT" --cwd "$CWD" --window)
+[[ -z "$MODEL" ]] || spawn+=(--model "$MODEL")
+[[ -z "$PROVIDER" ]] || spawn+=(--provider "$PROVIDER")
+spawned="$(bounded 150 "${spawn[@]}" 2>&1)" ||
+  fail receiver-seat "sno reach spawn $TO --window refused: ${spawned##*$'\n'}" "fix what it names, then rerun"
+pane="$(jq -r '.identity.value' "$ROOT/$SEAT/reachable.json")"
+# The seat's startup turn is over when its terminal has been quiet for ten seconds.
+bounded "$STARTUP_SECONDS" sno reach watch "$SEAT" --idle 10 --timeout "$STARTUP_SECONDS" >/dev/null 2>&1 ||
+  fail receiver-start "$TO kept printing for ${STARTUP_SECONDS}s after spawn" "open $TO in $CWD by hand and see what it is doing"
+if tmux capture-pane -p -t "$pane" | grep -qi 'trust'; then
+  fail receiver-trust "$TO stopped at its trust prompt in $CWD" "open $TO once in $CWD by hand, accept the prompt, exit, then rerun"
+fi
+nonce="PREFLIGHT_$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')"
+answer="$(bounded 120 sno reach call "$SEAT" "Reply with exactly $nonce and nothing else." --expect "$nonce" --timeout 120)" ||
+  fail receiver-answer "$TO did not answer a call" "try the next candidate"
+if [[ "$TO" == hermes ]]; then
+  receipt="$(jq -er 'select(.verified == true) | .deliveryReceipt | select(type == "string" and length > 0)' <<<"$answer")" || receipt=''
+  actual=''
+  if [[ -n "$receipt" ]]; then
+    actual="$(bounded 20 "$HERE/rotate-agent-answer-provider" --agent "$TO" --seat "$SEAT" --receipt "$receipt")" || actual=''
+  fi
+  if [[ -z "$actual" || "$actual" != "$PROVIDER" ]]; then
+    printf 'rotate-agent-preflight: operation=answer seat=%s command=call error=wrong-or-unknown-provider expected=%s actual=%s\n' "$SEAT" "$PROVIDER" "${actual:-unknown}" >&2
+    fail receiver-answer "provider was ${actual:-unknown}, expected $PROVIDER" "try the next candidate"
+  fi
+fi
+ok receiver-answer
+printf 'READY from=%s to=%s cwd=%s\n' "$FROM" "$TO" "$CWD"

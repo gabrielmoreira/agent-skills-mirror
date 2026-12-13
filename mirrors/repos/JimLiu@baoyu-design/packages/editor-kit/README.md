@@ -29,7 +29,7 @@ Pure entry (`src/`):
 
 | Module | Contents |
 |---|---|
-| `collab/comments.ts` | `createComments(adapter)`: the comments store and actions (threads, drafts, replies, resolve, send to agent). |
+| `collab/comments.ts` | `createComments(adapter)`: the comments store and actions (threads, drafts, replies, resolve, send to agent). A post can finish after its card closes. The controller keeps the thread and leaves the next draft or selection alone. |
 | `collab/history.ts` | `createHistory(adapter)`: the version history store (list, preview, restore, notices). |
 | `collab/history-wiring.ts` | `wireVersionHistory`, `readVersionFiles`: history over the `history` capability with a files store. |
 | `collab/presence.ts` | `createPresence(adapter)`, peer colors (`PEER_COLORS`, `AGENT_COLOR`, `peerColor`), `peerValue`. |
@@ -42,17 +42,22 @@ Pure entry (`src/`):
 | `shell.ts` | `agentChrome`, `chromeReporter` (deduped reports), `createShellBridge` (a bridge with a React hook for what the Shell draws). |
 | `agent.ts` | `agentResultMessage(result, subject)`, `sendFailure`, `watchAgentStatus`. |
 | `downloads.ts` | `saveFile` (host downloads, else the browser), `browserDownload`, `browserDownloadUrl`. |
+| `export-delivery.ts` | An export the host did not save: `saveExport` (a host save that answers with the kind of refusal: `withheld`, `no_host_save`, `too_large`, `not_saved`), `handOverExport`, `useExportDelivery` (the files of the "Export ready" dialog) and its words (`DELIVERY_WORDS`, `deliveryNote`, `DOWNLOADS_WITHHELD_MESSAGE`). |
+| `export-notes.ts` | `useExportNotes`: the notes an export left, for the Export notes dialog. |
 | `follow.ts` | `createFollower(host)`: following the agent's work on a canvas (frames new work once the agent is quiet, counts what lands out of view and on which side, stops when the viewer takes over). The editor supplies boxes, camera and timers through a `FollowHost`. |
 | `design-systems.ts` | `createSystemsLoader(adapter)`: reads installed design systems under `project/ds/` and reloads them when they change. |
 | `stash.ts` | `storedJson`, `stashFresh`, `STASH_KEEP_MS`, `normalizeJson`: recovery stashes in `localStorage`. |
 | `page-link.ts` | `#page=` links and browser history for pages. |
 | `announce.ts` | `announce(message)` for the screen reader live region. |
 | `keys.ts` | `isApplePlatform`, `MOD`, `ALT`, `SHIFT`, `modKey`, `isTextField`. |
+| `align.ts` | `ALIGN_ACTIONS`, `alignInfo`, `alignShortcut`, `alignActionOfKey`, `alignOffsets`, `isAligned`: lining picked things up with each other (the six actions and their ⌥ letters). |
 
 React entry: `CommentViews` (pins, capture, cards), `CommentList`,
 `HistoryViews` (aside, preview bar), `PresenceViews` (avatars, cursors, peer
 boxes), `Announcer`, `chrome.tsx` (`ChromeButton`, `ChromeMenu*`, `Card`,
-`Tip`, `POPUP`…) and `FindBar`.
+`Tip`, `POPUP`…), `FindBar`, `ShortcutsSheet` (a keyboard shortcuts dialog from groups of rows),
+`ExportDeliveryDialog` ("Export ready": download a file the host did not save again, or drag it out) and
+`ExportNotesDialog`.
 
 Token helpers for installed design systems (`styleDeclarations`, `styleTag`,
 `installedKey`, `lengthPx`) live in `@openartifactsai/design-system-core`
@@ -99,7 +104,7 @@ Token helpers for installed design systems (`styleDeclarations`, `styleTag`,
   says which element owns a text node (its key and whether it is the current
   match) or `null` to skip it.
 - **`SystemsLoaderAdapter<R, S>`**. `artifact()`, `records()`,
-  `subscribe(listener)`, `read(record, tokens)` and `loaded(result)`. Call
+  `subscribe(listener)`, `read(record, tokens, text)` and `loaded(result)`. Call
   `start()` once the session is connected. The loader reloads when the
   installed records change or a copy's `tokens.json` changes, and drops reads
   that a newer reload overtook.

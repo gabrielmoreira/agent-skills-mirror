@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zhukunpenglinyutong/desktop-cc-gui` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `zhukunpenglinyutong/desktop-cc-gui` — 26 default patterns, 1 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `zhukunpenglinyutong/desktop-cc-gui` — 26 default patterns, 0 follow
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 2 |
+| Followed pats | 1 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `zhukunpenglinyutong/desktop-cc-gui` — 26 default patterns, 0 follow
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/invariants.zh-CN.md`
 
 ## File Index
 
@@ -61,6 +61,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`src-tauri/resources/skills/ccgui-plugin-creator/SKILL.md`](src-tauri/resources/skills/ccgui-plugin-creator/SKILL.md) |
+| 3 | → | [`docs/invariants.zh-CN.md`](docs/invariants.zh-CN.md) |
 
 ---
 

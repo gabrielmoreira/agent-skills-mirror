@@ -7,7 +7,7 @@ metadata:
 
 # Mobile-friendly SEO
 
-> Read `.context/{project}.md` first if present to align with stack, templates, and priority acquisition routes.
+> Read root `{project}.md` first if present to align with stack, templates, and priority acquisition routes.
 
 ## Scope and boundaries
 
@@ -50,9 +50,9 @@ Do not rely on retired standalone mobile testing tools, legacy Search Console mo
 
 ## Primary references
 
-- Google Search Central — Mobile-first indexing best practices: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
-- Google Search Central — Understanding page experience: https://developers.google.com/search/docs/appearance/page-experience
-- Google Search Central — Avoid intrusive interstitials and dialogs: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
+- [Google Search Central — Mobile-first indexing best practices](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- [Google Search Central — Understanding page experience](https://developers.google.com/search/docs/appearance/page-experience)
+- [Google Search Central — Avoid intrusive interstitials and dialogs](https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials)
 
 ## Related Skills
 

@@ -482,6 +482,18 @@ and the session resumes). No second engine.
   gateway decides the rules (project, policy set, base rules), holds,
   approvals and the call log, and the in-process request skips the agent
   gate (decided already).
+- **A live stream answers a window.** A `text/event-stream` answer
+  (`events.stream`, `sessions.events.stream`) never ends by itself. The
+  server reads it for 10 s (at most 256,000 characters), then cancels the
+  body, so the route closes its tail. The result is `{ status, data: <the
+  whole frames read>, stream: { complete: false, last_event_id, note } }`;
+  the next call passes `last_event_id` as the operation's cursor. The cap
+  never cuts the first event: a legal event (256 KiB of data) larger than
+  the cap is answered whole, up to 1,048,576 characters; a larger one is a
+  tool error, never a null cursor that replays the same frame. A stream
+  that ends inside the window answers `{ status, data }` like any body. A
+  held call's approved run gets the same finite result. A live tail stays
+  on the HTTP route (`EventSource`, `kortix events tail`).
 - **Default allow.** The gateway reads `allow_all` for `kortix` whatever the
   project's `default_mode`: the IAM ceiling governs, and the direct API and
   the connector must agree.

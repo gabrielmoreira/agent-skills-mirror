@@ -1,0 +1,12 @@
+{
+    "name": "quillfin/portal",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "monolog/monolog": "^3.8",
+        "psr/log": "^3.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

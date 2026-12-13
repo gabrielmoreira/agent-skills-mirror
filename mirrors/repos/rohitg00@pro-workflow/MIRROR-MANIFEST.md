@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rohitg00/pro-workflow` — 26 default patterns, 0 followed patterns, 77 file(s) materialized.
+Mirror of `rohitg00/pro-workflow` — 26 default patterns, 0 followed patterns, 79 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rohitg00/pro-workflow` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 77 |
+| Files         | 79 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -91,51 +91,53 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | ✓ | [`skills/parallel-worktrees/SKILL.md`](skills/parallel-worktrees/SKILL.md) |
 | 31 | ✓ | [`skills/permission-tuner/SKILL.md`](skills/permission-tuner/SKILL.md) |
 | 32 | ✓ | [`skills/plan-interrogate/SKILL.md`](skills/plan-interrogate/SKILL.md) |
-| 33 | ✓ | [`skills/pro-workflow/SKILL.md`](skills/pro-workflow/SKILL.md) |
-| 34 | ✓ | [`skills/replay-learnings/SKILL.md`](skills/replay-learnings/SKILL.md) |
-| 35 | ✓ | [`skills/safe-mode/SKILL.md`](skills/safe-mode/SKILL.md) |
-| 36 | ✓ | [`skills/session-handoff/SKILL.md`](skills/session-handoff/SKILL.md) |
-| 37 | ✓ | [`skills/skill-optimizer/SKILL.md`](skills/skill-optimizer/SKILL.md) |
-| 38 | ✓ | [`skills/skill-router/SKILL.md`](skills/skill-router/SKILL.md) |
-| 39 | ✓ | [`skills/smart-commit/SKILL.md`](skills/smart-commit/SKILL.md) |
-| 40 | ✓ | [`skills/sprint-status/SKILL.md`](skills/sprint-status/SKILL.md) |
-| 41 | ✓ | [`skills/survey-generator/scripts/build-survey.js`](skills/survey-generator/scripts/build-survey.js) |
-| 42 | ✓ | [`skills/survey-generator/SKILL.md`](skills/survey-generator/SKILL.md) |
-| 43 | ✓ | [`skills/survey-generator/templates/research_bundle.template.json`](skills/survey-generator/templates/research_bundle.template.json) |
-| 44 | ✓ | [`skills/tdd/SKILL.md`](skills/tdd/SKILL.md) |
-| 45 | ✓ | [`skills/thoroughness-scoring/SKILL.md`](skills/thoroughness-scoring/SKILL.md) |
-| 46 | ✓ | [`skills/token-efficiency/SKILL.md`](skills/token-efficiency/SKILL.md) |
-| 47 | ✓ | [`skills/wiki-builder/agents/openai.yaml`](skills/wiki-builder/agents/openai.yaml) |
-| 48 | ✓ | [`skills/wiki-builder/references/wiki-flavors.md`](skills/wiki-builder/references/wiki-flavors.md) |
-| 49 | ✓ | [`skills/wiki-builder/scripts/init_wiki.sh`](skills/wiki-builder/scripts/init_wiki.sh) |
-| 50 | ✓ | [`skills/wiki-builder/scripts/wiki-cli.js`](skills/wiki-builder/scripts/wiki-cli.js) |
-| 51 | ✓ | [`skills/wiki-builder/SKILL.md`](skills/wiki-builder/SKILL.md) |
-| 52 | ✓ | [`skills/wiki-builder/templates/index.md`](skills/wiki-builder/templates/index.md) |
-| 53 | ✓ | [`skills/wiki-builder/templates/maintenance-log.md`](skills/wiki-builder/templates/maintenance-log.md) |
-| 54 | ✓ | [`skills/wiki-builder/templates/prompts/compile-concept-page.md`](skills/wiki-builder/templates/prompts/compile-concept-page.md) |
-| 55 | ✓ | [`skills/wiki-builder/templates/prompts/compile-index.md`](skills/wiki-builder/templates/prompts/compile-index.md) |
-| 56 | ✓ | [`skills/wiki-builder/templates/prompts/compile-source-page.md`](skills/wiki-builder/templates/prompts/compile-source-page.md) |
-| 57 | ✓ | [`skills/wiki-builder/templates/prompts/lint-wiki.md`](skills/wiki-builder/templates/prompts/lint-wiki.md) |
-| 58 | ✓ | [`skills/wiki-builder/templates/prompts/query-and-file.md`](skills/wiki-builder/templates/prompts/query-and-file.md) |
-| 59 | ✓ | [`skills/wiki-builder/templates/sources.md`](skills/wiki-builder/templates/sources.md) |
-| 60 | ✓ | [`skills/wiki-builder/templates/wiki.config.md`](skills/wiki-builder/templates/wiki.config.md) |
-| 61 | ✓ | [`skills/wiki-query/scripts/query.js`](skills/wiki-query/scripts/query.js) |
-| 62 | ✓ | [`skills/wiki-query/SKILL.md`](skills/wiki-query/SKILL.md) |
-| 63 | ✓ | [`skills/wiki-research-loop/scripts/research-loop.js`](skills/wiki-research-loop/scripts/research-loop.js) |
-| 64 | ✓ | [`skills/wiki-research-loop/scripts/source-fetchers/arxiv.js`](skills/wiki-research-loop/scripts/source-fetchers/arxiv.js) |
-| 65 | ✓ | [`skills/wiki-research-loop/scripts/source-fetchers/github.js`](skills/wiki-research-loop/scripts/source-fetchers/github.js) |
-| 66 | ✓ | [`skills/wiki-research-loop/scripts/source-fetchers/web.js`](skills/wiki-research-loop/scripts/source-fetchers/web.js) |
-| 67 | ✓ | [`skills/wiki-research-loop/SKILL.md`](skills/wiki-research-loop/SKILL.md) |
-| 68 | ✓ | [`skills/wiki-viewer/scripts/render.js`](skills/wiki-viewer/scripts/render.js) |
-| 69 | ✓ | [`skills/wiki-viewer/SKILL.md`](skills/wiki-viewer/SKILL.md) |
-| 70 | ✓ | [`skills/wrap-up/SKILL.md`](skills/wrap-up/SKILL.md) |
-| 71 | ✓ | [`skills/writing-guidelines/SKILL.md`](skills/writing-guidelines/SKILL.md) |
-| 72 | ✓ | [`templates/AGENTS.md`](templates/AGENTS.md) |
-| 73 | ✓ | [`templates/split-claude-md/AGENTS.md`](templates/split-claude-md/AGENTS.md) |
-| 74 | ✓ | [`templates/split-claude-md/CLAUDE.md`](templates/split-claude-md/CLAUDE.md) |
-| 75 | ✓ | [`templates/split-claude-md/COMMANDS.md`](templates/split-claude-md/COMMANDS.md) |
-| 76 | ✓ | [`templates/split-claude-md/LEARNED.md`](templates/split-claude-md/LEARNED.md) |
-| 77 | ✓ | [`templates/split-claude-md/SOUL.md`](templates/split-claude-md/SOUL.md) |
+| 33 | ✓ | [`skills/pro-workflow/examples/reconnect.md`](skills/pro-workflow/examples/reconnect.md) |
+| 34 | ✓ | [`skills/pro-workflow/SKILL.md`](skills/pro-workflow/SKILL.md) |
+| 35 | ✓ | [`skills/replay-learnings/SKILL.md`](skills/replay-learnings/SKILL.md) |
+| 36 | ✓ | [`skills/safe-mode/SKILL.md`](skills/safe-mode/SKILL.md) |
+| 37 | ✓ | [`skills/session-handoff/scripts/checkpoint.cjs`](skills/session-handoff/scripts/checkpoint.cjs) |
+| 38 | ✓ | [`skills/session-handoff/SKILL.md`](skills/session-handoff/SKILL.md) |
+| 39 | ✓ | [`skills/skill-optimizer/SKILL.md`](skills/skill-optimizer/SKILL.md) |
+| 40 | ✓ | [`skills/skill-router/SKILL.md`](skills/skill-router/SKILL.md) |
+| 41 | ✓ | [`skills/smart-commit/SKILL.md`](skills/smart-commit/SKILL.md) |
+| 42 | ✓ | [`skills/sprint-status/SKILL.md`](skills/sprint-status/SKILL.md) |
+| 43 | ✓ | [`skills/survey-generator/scripts/build-survey.js`](skills/survey-generator/scripts/build-survey.js) |
+| 44 | ✓ | [`skills/survey-generator/SKILL.md`](skills/survey-generator/SKILL.md) |
+| 45 | ✓ | [`skills/survey-generator/templates/research_bundle.template.json`](skills/survey-generator/templates/research_bundle.template.json) |
+| 46 | ✓ | [`skills/tdd/SKILL.md`](skills/tdd/SKILL.md) |
+| 47 | ✓ | [`skills/thoroughness-scoring/SKILL.md`](skills/thoroughness-scoring/SKILL.md) |
+| 48 | ✓ | [`skills/token-efficiency/SKILL.md`](skills/token-efficiency/SKILL.md) |
+| 49 | ✓ | [`skills/wiki-builder/agents/openai.yaml`](skills/wiki-builder/agents/openai.yaml) |
+| 50 | ✓ | [`skills/wiki-builder/references/wiki-flavors.md`](skills/wiki-builder/references/wiki-flavors.md) |
+| 51 | ✓ | [`skills/wiki-builder/scripts/init_wiki.sh`](skills/wiki-builder/scripts/init_wiki.sh) |
+| 52 | ✓ | [`skills/wiki-builder/scripts/wiki-cli.js`](skills/wiki-builder/scripts/wiki-cli.js) |
+| 53 | ✓ | [`skills/wiki-builder/SKILL.md`](skills/wiki-builder/SKILL.md) |
+| 54 | ✓ | [`skills/wiki-builder/templates/index.md`](skills/wiki-builder/templates/index.md) |
+| 55 | ✓ | [`skills/wiki-builder/templates/maintenance-log.md`](skills/wiki-builder/templates/maintenance-log.md) |
+| 56 | ✓ | [`skills/wiki-builder/templates/prompts/compile-concept-page.md`](skills/wiki-builder/templates/prompts/compile-concept-page.md) |
+| 57 | ✓ | [`skills/wiki-builder/templates/prompts/compile-index.md`](skills/wiki-builder/templates/prompts/compile-index.md) |
+| 58 | ✓ | [`skills/wiki-builder/templates/prompts/compile-source-page.md`](skills/wiki-builder/templates/prompts/compile-source-page.md) |
+| 59 | ✓ | [`skills/wiki-builder/templates/prompts/lint-wiki.md`](skills/wiki-builder/templates/prompts/lint-wiki.md) |
+| 60 | ✓ | [`skills/wiki-builder/templates/prompts/query-and-file.md`](skills/wiki-builder/templates/prompts/query-and-file.md) |
+| 61 | ✓ | [`skills/wiki-builder/templates/sources.md`](skills/wiki-builder/templates/sources.md) |
+| 62 | ✓ | [`skills/wiki-builder/templates/wiki.config.md`](skills/wiki-builder/templates/wiki.config.md) |
+| 63 | ✓ | [`skills/wiki-query/scripts/query.js`](skills/wiki-query/scripts/query.js) |
+| 64 | ✓ | [`skills/wiki-query/SKILL.md`](skills/wiki-query/SKILL.md) |
+| 65 | ✓ | [`skills/wiki-research-loop/scripts/research-loop.js`](skills/wiki-research-loop/scripts/research-loop.js) |
+| 66 | ✓ | [`skills/wiki-research-loop/scripts/source-fetchers/arxiv.js`](skills/wiki-research-loop/scripts/source-fetchers/arxiv.js) |
+| 67 | ✓ | [`skills/wiki-research-loop/scripts/source-fetchers/github.js`](skills/wiki-research-loop/scripts/source-fetchers/github.js) |
+| 68 | ✓ | [`skills/wiki-research-loop/scripts/source-fetchers/web.js`](skills/wiki-research-loop/scripts/source-fetchers/web.js) |
+| 69 | ✓ | [`skills/wiki-research-loop/SKILL.md`](skills/wiki-research-loop/SKILL.md) |
+| 70 | ✓ | [`skills/wiki-viewer/scripts/render.js`](skills/wiki-viewer/scripts/render.js) |
+| 71 | ✓ | [`skills/wiki-viewer/SKILL.md`](skills/wiki-viewer/SKILL.md) |
+| 72 | ✓ | [`skills/wrap-up/SKILL.md`](skills/wrap-up/SKILL.md) |
+| 73 | ✓ | [`skills/writing-guidelines/SKILL.md`](skills/writing-guidelines/SKILL.md) |
+| 74 | ✓ | [`templates/AGENTS.md`](templates/AGENTS.md) |
+| 75 | ✓ | [`templates/split-claude-md/AGENTS.md`](templates/split-claude-md/AGENTS.md) |
+| 76 | ✓ | [`templates/split-claude-md/CLAUDE.md`](templates/split-claude-md/CLAUDE.md) |
+| 77 | ✓ | [`templates/split-claude-md/COMMANDS.md`](templates/split-claude-md/COMMANDS.md) |
+| 78 | ✓ | [`templates/split-claude-md/LEARNED.md`](templates/split-claude-md/LEARNED.md) |
+| 79 | ✓ | [`templates/split-claude-md/SOUL.md`](templates/split-claude-md/SOUL.md) |
 
 ---
 

@@ -7,7 +7,7 @@ metadata:
 
 # Creator Program
 
-> Read .context/{project}.md first if present to align with product positioning, legal terms, approved creative claims, and channel constraints.
+> Read root `{project}.md` first if present to align with product positioning, legal terms, approved creative claims, and channel constraints.
 
 ## Scope and boundaries
 
@@ -33,7 +33,7 @@ Explicit prohibitions: never cite unverified industry conversion rates, ROI mult
 ## Content QA, disclosure, and compliance
 
 - **Truthful endorsement baseline (16 CFR Part 255)**: Creators must reflect genuine product experience; brands remain liable for unsubstantiated claims, atypical results without typical-outcome context, and manipulated reviews.
-- **Clear and conspicuous disclosures**: Require plain-language disclosure (`#Ad`, `Paid Partnership`, or spoken equivalents) placed above the fold in captions and both visually and audibly in video. When a creator receives both a fee and affiliate commission, disclose both material connections.
+- **Clear and conspicuous disclosures**: Require plain-language upfront disclosure (`"#Ad"`, `"Ad"`, or spoken/on-screen equivalents placed before any fold or "read more"—satisfying both UK ASA/CMA CAP Code and FTC 16 CFR Part 255; avoid vague labels like `"Partner"` or `"Collab"` alone, and avoid standalone `"Sponsored"` in UK-targeted posts) both visually and audibly in video. When a creator receives both a fee and affiliate commission, disclose both material connections.
 - **Platform & synthetic checks**: Enforce native commercial-content toggles (TikTok Commercial Content Disclosure, YouTube Paid Promotion checkbox) and label AI-generated or synthetic avatar segments where applicable. Reject stock footage misrepresented as personal use or fabricated UI proof.
 
 ## Whitelisting and creative matrix testing
@@ -50,10 +50,10 @@ Explicit prohibitions: never cite unverified industry conversion rates, ROI mult
 
 ## Primary references
 
-- [FTC Endorsement Guides (16 CFR Part 255)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-H/part-255)
+- [FTC Endorsement Guides (16 CFR Part 255)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255)
 - [FTC Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
 - [TikTok Business Help Center: About Spark Ads](https://ads.tiktok.com/help/article/spark-ads)
-- [Meta Marketing API: Partnership Ads](https://developers.facebook.com/docs/marketing-api/partnership-ads)
+- [Meta Marketing API: Partnership Ads](https://developers.facebook.com/docs/marketing-apis/ads-api/guides/partnership-ads)
 - [YouTube Help: Paid product placements, sponsorships and endorsements](https://support.google.com/youtube/answer/154235)
 
 ## Related Skills

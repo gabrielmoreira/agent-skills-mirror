@@ -109,7 +109,9 @@ This entry was checked against one captured run of `claude`.
 
 Press "Send to agent" (or "Ask Claude") on the page. The comments reach the session that made the artifact: right
 away if Claude is working (the Stop hook continues its turn), as a monitor notice if the session is idle, or with your
-next message.
+next message. While the session works on the artifact, the Shell's bar, the Ask pane and the comment thread name it by
+its title (`/rename`), with the model and effort of its latest answer, read from its transcript under
+`~/.claude/projects`, to you on this computer only.
 
 The monitor (`open-artifacts watch`) starts the first time the session uses the `/open-artifacts` skill (you type
 `/open-artifacts`, or Claude loads the skill by its full name, `open-artifacts:open-artifacts`, as its skill list

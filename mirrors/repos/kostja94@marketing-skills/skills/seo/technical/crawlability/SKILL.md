@@ -7,7 +7,7 @@ metadata:
 
 # Site crawlability
 
-> Read `.context/{project}.md` first if present to align with site size, URL taxonomy, hosting stack, and priority routes.
+> Read root `{project}.md` first if present to align with site size, URL taxonomy, hosting stack, and priority routes.
 
 ## Scope and boundaries
 
@@ -49,10 +49,10 @@ Cross-check with **Google Search Console → Settings → Crawl stats** (respons
 
 ## Primary references
 
-- Google Search Central — Managing crawl budget: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
-- Google Search Central — Pagination and incremental page loading: https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
-- Google Search Central — HTTP status codes and network errors: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
-- Google Search Central — Redirects and Google Search: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+- [Google Search Central — Managing crawl budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)
+- [Google Search Central — Pagination and incremental page loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)
+- [Google Search Central — HTTP status codes and network errors](https://developers.google.com/search/docs/crawling-indexing/http-network-errors)
+- [Google Search Central — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
 
 ## Related Skills
 

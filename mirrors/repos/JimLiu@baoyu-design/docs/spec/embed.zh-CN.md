@@ -19,7 +19,7 @@
 
 | 消息 | 字段 | |
 | --- | --- | --- |
-| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化时再发一次（不带 `accent` 的主题会收回之前主题设的 accent） |
+| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`）、`sidebar?`（`true` 显示，`false` 收起） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化（不带 `accent` 的主题会收回之前主题设的 accent）或你的侧栏打开、收起时再发一次 |
 | `goto` | `hash` | 显示这个位置；Shell 用 `place` 回答 |
 
 `caps.sessions`：你能新建和打开会话。`caps.toolbar`：你画自己的工具栏，所以 Shell 隐藏它的关闭按钮。`caps.switcher`：你的应用自己列出和切换作品，所以 Shell 的标题菜单里没有“Switch artifact”（连同“All artifacts”）。`caps.home`：你的应用有可以回去的首页（它的作品库），所以 Shell 顶栏的标题左边多一个首页按钮，右边不再有关闭按钮；首页按钮发送 `close`，和关闭按钮一样（离开会丢失工作时先问人）。有 `caps.toolbar` 时它被忽略。`caps.browser`：你在电脑的浏览器里打开页面，你的视图自己不开标签页，所以标题菜单用“在浏览器中打开”（Open in browser）代替“在新标签页打开”（Open in new tab），选它发送 `open_browser`。`caps.artifacts`（仅首页）：点击作品发送 `open_artifact`，而不是跳转。`library`（仅首页）：只列出该 harness 的作品（按所属会话的 harness），或该目录的作品：所属会话在这个目录里工作，作品的文件夹在它之下，或者作品是为包含这个目录、或位于这个目录之内的项目创建的（所以放在用户 Open Artifacts 文件夹里的作品，仍然列在它的项目下）。
@@ -37,12 +37,15 @@
 | `comment_summon` | `text` | 对未声明宿主 `text` 为空 |
 | `open_external` | `url`（只限 `http(s)`） | 是 |
 | `open_browser` | `url`（只限 `http(s)`） | 否：设了 `caps.browser` 的宿主都会收到 |
+| `sidebar` | `show`（`true` 或 `false`） | 否；只发给 `host_hello` 里带了 `sidebar` 的宿主 |
 | `saved_file` | `path`（绝对路径） | 是 |
 | `saved` | `state`（`saved`、`saving`、`unsaved`、`reconnecting`、`readonly` 或 `null`）、`leaveLosesWork` | |
 | `model_use` | `artifact`、`source`、`running`、`calls`、`tokens`（或 `null`）、`approx` | 是 |
 | `model_notice` | `artifact`、`source`、`scope`（`type` 或 `all`） | 是 |
 
 `place` 在 `shell_ready` 之后、位置每次变化时、以及作为对 `goto` 的回答发送。位置是各类型自己的片段：一页幻灯片（`#slide-…`）、文档里的一个标题、表格的一个工作表（`#page=…`）、白板上的一个元素（`#element=…`），页面则是它当前显示的视图的 `#名字`（字母、数字和 `._~-`；不能是 `#comment-…`，也不能是 Shell 自己用的 `#sidebar`、`#settings`、`#customize`、`#upgrade`、`#downloads`）。`saved` 在 `host_hello` 之后、页面的保存状态或 `leaveLosesWork` 每次变化时发送；页面还没报告、或正在加载另一个页面时 `state` 是 `null`。`leaveLosesWork: true` 表示现在关闭会丢失工作：关闭视图前先问人。旧版 Shell 不发 `saved`。
+
+Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的时刻。页面和版本链接还能带观看模式或时刻，例如 `#version-vnight1-watch-t3`。页面链接会打开组里的一个版本。影片通过 `place` 报告当前版本和观看模式。链接里的时刻只用于本次定位。回到原版并显示编辑工具时，`hash` 为空字符串，宿主应清除旧位置。
 
 `open_browser` 来自标题菜单里的“在浏览器中打开”（有 `caps.browser` 时才有）：在电脑的浏览器里打开 `url`。`url` 是 Shell 自己的地址，带上页面显示的位置（最后一次 `place`，没有就用地址自己的片段），去掉视图票据 `oa_view`。和 `open_external` 不同，未声明宿主也会收到它：它只带着你框入的地址，以及 `place` 本来就告诉你的位置。
 
@@ -98,7 +101,7 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | 选项 | |
 | --- | --- |
 | `url` | `viewUrl`（框架）或 `embed_url`（视图）；与 iframe 当前的 `src` 不同时设为它 |
-| `agentName`、`harness`、`toolbar`、`switcher`、`home`、`theme`、`destinations` | `host_hello` 里说的内容 |
+| `agentName`、`harness`、`toolbar`、`switcher`、`home`、`theme`、`destinations`、`sidebar` | `host_hello` 里说的内容 |
 | `onReady(info)` | `info`：`artifact`、`id`、`title`、`type`、`version`、`protocol` |
 | `onOpenSession({ session, harness, artifact })` | 设置 `caps.sessions` |
 | `onNewSession({ prompt, artifact })` | 设置 `caps.sessions` |
@@ -107,6 +110,7 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | `onClose()` | `close` 消息（有 `home` 时首页按钮发送它） |
 | `onOpenExternal(url)` | 默认：`window.open` |
 | `onOpenBrowser(url)` | 设置 `caps.browser`；`open_browser` 消息 |
+| `onSidebar(show)` | `sidebar` 消息；只在设了 `sidebar` 时 |
 | `onSavedFile(path)` | |
 | `onSaved({ state, leaveLosesWork })` | `saved` 消息 |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` 消息（顶栏隐藏、已声明宿主） |
@@ -115,7 +119,7 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | `onError(error)` | 某个回调或缩略图失败 |
 | `window` | 监听的窗口 |
 
-返回 `{ artifact, place, ready, saved, goto(hash), setTheme(theme), url(), destroy() }`。`url()` 是带最后位置、不带票据的 Shell 地址。
+返回 `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), url(), destroy() }`。侧栏状态变了时，`setSidebar` 再发一次 `host_hello`。`url()` 是带最后位置、不带票据的 Shell 地址。
 
 ## `embedLibrary(iframe, options)`
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/openclaw` — 26 default patterns, 23 followed patterns, 742 file(s) materialized.
+Mirror of `openclaw/openclaw` — 26 default patterns, 22 followed patterns, 741 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `openclaw/openclaw` — 26 default patterns, 23 followed patterns, 742
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 23 |
-| Files         | 742 |
+| Followed pats | 22 |
+| Files         | 741 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,29 +51,28 @@ Mirror of `openclaw/openclaw` — 26 default patterns, 23 followed patterns, 742
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `VISION.md`
-- `docs/reference/database-schemas/code-change-rules.md`
+- `docs/help/testing/writing-tests.md`
+- `CONTRIBUTING.md`
+- `docs/reference/pull-request-review-flow.md`
 - `docs/plugins/sdk-provider-plugins/model-catalogs.md`
 - `docs/plugins/sdk-channel-plugins.md`
+- `docs/reference/database-schemas/code-change-rules.md`
 - `docs/reference/database-schemas.md`
 - `docs/gateway/doctor/config-migrations.md`
 - `docs/gateway/audit.md`
 - `docs/plugins/codex-harness.md`
-- `docs/help/testing/suites.md`
-- `docs/help/testing/writing-tests.md`
-- `CONTRIBUTING.md`
-- `docs/reference/pull-request-review-flow.md`
 - `docs/reference/RELEASING.md`
 - `docs/gateway/secrets.md`
 - `docs/auth-credential-semantics.md`
 - `SECURITY.md`
 - `README.md`
-- `docs/tools/plugin.md`
-- `docs/cli/mcp.md`
+- `VISION.md`
 - `.github/pull_request_template.md`
 - `docs/install/node.md`
 - `docs/security/incident-response.md`
 - `THIRD_PARTY_NOTICES.md`
+- `docs/tools/plugin.md`
+- `docs/cli/mcp.md`
 
 ## File Index
 
@@ -807,22 +806,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 724 | → | [`docs/gateway/audit.md`](docs/gateway/audit.md) |
 | 725 | → | [`docs/gateway/doctor/config-migrations.md`](docs/gateway/doctor/config-migrations.md) |
 | 726 | → | [`docs/gateway/secrets.md`](docs/gateway/secrets.md) |
-| 727 | → | [`docs/help/testing/suites.md`](docs/help/testing/suites.md) |
-| 728 | → | [`docs/help/testing/writing-tests.md`](docs/help/testing/writing-tests.md) |
-| 729 | → | [`docs/install/node.md`](docs/install/node.md) |
-| 730 | → | [`docs/plugins/codex-harness.md`](docs/plugins/codex-harness.md) |
-| 731 | → | [`docs/plugins/sdk-channel-plugins.md`](docs/plugins/sdk-channel-plugins.md) |
-| 732 | → | [`docs/plugins/sdk-provider-plugins/model-catalogs.md`](docs/plugins/sdk-provider-plugins/model-catalogs.md) |
-| 733 | → | [`docs/reference/database-schemas.md`](docs/reference/database-schemas.md) |
-| 734 | → | [`docs/reference/database-schemas/code-change-rules.md`](docs/reference/database-schemas/code-change-rules.md) |
-| 735 | → | [`docs/reference/pull-request-review-flow.md`](docs/reference/pull-request-review-flow.md) |
-| 736 | → | [`docs/reference/RELEASING.md`](docs/reference/RELEASING.md) |
-| 737 | → | [`docs/security/incident-response.md`](docs/security/incident-response.md) |
-| 738 | → | [`docs/tools/plugin.md`](docs/tools/plugin.md) |
-| 739 | → | [`README.md`](README.md) |
-| 740 | → | [`SECURITY.md`](SECURITY.md) |
-| 741 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
-| 742 | → | [`VISION.md`](VISION.md) |
+| 727 | → | [`docs/help/testing/writing-tests.md`](docs/help/testing/writing-tests.md) |
+| 728 | → | [`docs/install/node.md`](docs/install/node.md) |
+| 729 | → | [`docs/plugins/codex-harness.md`](docs/plugins/codex-harness.md) |
+| 730 | → | [`docs/plugins/sdk-channel-plugins.md`](docs/plugins/sdk-channel-plugins.md) |
+| 731 | → | [`docs/plugins/sdk-provider-plugins/model-catalogs.md`](docs/plugins/sdk-provider-plugins/model-catalogs.md) |
+| 732 | → | [`docs/reference/database-schemas.md`](docs/reference/database-schemas.md) |
+| 733 | → | [`docs/reference/database-schemas/code-change-rules.md`](docs/reference/database-schemas/code-change-rules.md) |
+| 734 | → | [`docs/reference/pull-request-review-flow.md`](docs/reference/pull-request-review-flow.md) |
+| 735 | → | [`docs/reference/RELEASING.md`](docs/reference/RELEASING.md) |
+| 736 | → | [`docs/security/incident-response.md`](docs/security/incident-response.md) |
+| 737 | → | [`docs/tools/plugin.md`](docs/tools/plugin.md) |
+| 738 | → | [`README.md`](README.md) |
+| 739 | → | [`SECURITY.md`](SECURITY.md) |
+| 740 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 741 | → | [`VISION.md`](VISION.md) |
 
 ---
 

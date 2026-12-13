@@ -7,7 +7,7 @@ metadata:
 
 # Connected TV (CTV) Advertising
 
-> Read .context/{project}.md first if present to align with campaign goals, target geos, brand safety rules, and measurement setup.
+> Read root `{project}.md` first if present to align with campaign goals, target geos, brand safety rules, and measurement setup.
 
 ## Scope and boundaries
 
@@ -33,7 +33,7 @@ metadata:
 ## VAST 4.x, SSAI, and OM SDK verification
 
 - **VAST 4.2/4.3 for SSAI**: Supply high-bitrate `<Mezzanine>` files so Server-Side Ad Insertion (SSAI) stitchers can transcode per device profile, and pass `[SERVERSIDE]` macros for stream-stitched traffic routing and invalid-traffic (IVT) filtering.
-- **No VPAID on CTV**: VPAID is removed in VAST 4.3 and incompatible with locked-down CTV operating systems; reject VPAID tags and use SIMID only where interactive player layers are explicitly supported.
+- **No VPAID on CTV**: VPAID was deprecated in VAST 4.1 in favor of OM SDK/SIMID (and removed cleanly in VAST 4.3) and is incompatible with locked-down CTV operating systems; reject VPAID tags and use SIMID only where interactive player layers are explicitly supported.
 - **OM SDK verification**: Require IAB Tech Lab Open Measurement (OM) SDK (`apiFramework="omid"`) via `<AdVerifications>` nodes so viewability, quartile progress, and device attestation signals bridge SSAI boundaries securely across standard, pause, menu, and overlay formats.
 
 ## Measurement, attribution, and compliance
@@ -52,8 +52,8 @@ metadata:
 
 ## Primary references
 
-- [Display & Video 360: About Connected TV](https://support.google.com/displayvideo/answer/10148731)
-- [Display & Video 360: Connected TV reporting and forecasting](https://support.google.com/displayvideo/answer/10149021)
+- [Display & Video 360 Help](https://support.google.com/displayvideo/)
+- [Display & Video 360: Connected TV reporting and targeting](https://support.google.com/displayvideo/answer/9059464)
 - [IAB Tech Lab: VAST 4.3 Specification](https://iabtechlab.com/wp-content/uploads/2022/09/VAST_4.3.pdf)
 - [IAB Tech Lab: Open Measurement SDK Standards](https://iabtechlab.com/standards/open-measurement-sdk/)
 - [Google Developers: Meridian GeoX Incrementality](https://developers.google.com/meridian/geox)

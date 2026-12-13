@@ -41,6 +41,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `start` | `{ command, args, env?, envFile?, session?, models?, modelsFrom? }` | **否** | 为没有会话拥有的作品新开一个应用会话的命令（[见下文](#start)） |
 | `generate` | `{ command, args, input, output, isolation, models?, efforts?, listModels?, knownModels?, env?, images? }` | **否** | 为页面的模型调用写文字的命令行（[见下文](#generate)） |
 | `sessionWorkspace` | `"codex-rollout"` | **否** | 没有人告知时怎么找到会话的目录 |
+| `sessionInfo` | `"antigravity"` \| `"codex"` \| `"claude-code"` | **否** | 怎么读出人认得这个会话的信息：它在应用里的标题、模型和推理强度，从这台电脑上那个应用自己的记录里读。会话处理这个作品时，Shell 顶栏、Ask 面板和页面的评论线程会显示它们，只给这台电脑上的所有者看 |
 | `caps` | `AdapterCaps` | 是 | harness 在每个维度上做到哪一步（[Harness API](harness-api.zh-CN.md#adaptercaps)） |
 | `policy` | `{ offer?, reuse?, artifacts?, roles?, confirm? }` | 是 | 以数据表示的规则（[见下文](#policy)） |
 | `rules` | string，最多 4000 个字符 | 是 | 以文本表示的规则：会放在 MCP `initialize` 指令、`skill.get`、`quickstart`、`publish` 和 `adopt` 的最前面，优先于随后的指令；不改变任何权限 |
@@ -48,7 +49,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `toolNames` | `{ Artifact?, ArtifactData?, ArtifactComments? }` | 是 | harness 给工具起的名字 |
 | `source` | `shipped` \| `adapter` \| `user` | 否 | profile 的来源 |
 
-适配器不能设置的，是会让 daemon 运行命令（`mcp`、`nudge`、`start`、`generate`）、写入某处（`skillsDir`）或读取文件（`sessionWorkspace`）的字段。它们只来自随附的文件或人自己的文件。
+适配器不能设置的，是会让 daemon 运行命令（`mcp`、`nudge`、`start`、`generate`）、写入某处（`skillsDir`）或读取文件（`sessionWorkspace`、`sessionInfo`）的字段。它们只来自随附的文件或人自己的文件。
 
 ### `policy`
 
@@ -202,7 +203,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 
 ## `harness add`
 
-`open-artifacts harness add <profile.json>` 在写入前检查文件：`name` 必须是合法的 harness 名，`rules` 最多 4000 个字符，`nudge` 是 `{ command, args }`，`start` 如[上文](#start)所述，`generate` 如[上文](#generate)所述，`markers` 是环境变量名，`hookDialect` 是已知名字或映射，`sessionWorkspace` 是已知名字。不合格的字段会被拒绝，并附一句说明它应有的形状。
+`open-artifacts harness add <profile.json>` 在写入前检查文件：`name` 必须是合法的 harness 名，`rules` 最多 4000 个字符，`nudge` 是 `{ command, args }`，`start` 如[上文](#start)所述，`generate` 如[上文](#generate)所述，`markers` 是环境变量名，`hookDialect` 是已知名字或映射，`sessionWorkspace` 和 `sessionInfo` 是已知名字。不合格的字段会被拒绝，并附一句说明它应有的形状。
 
 ```json
 {
@@ -238,12 +239,13 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `kimi` | L2 | mcp | inbox（`wakesIdle: false`） | `kimi` | — | `KIMI_CODE_SESSION_ID` |
 | `minimax` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | —（`--no-workspace`） |
 | `omp` | L3 | harness-api | live、inbox | — | — | `OMP_BASH_SESSION` |
+| `opencode` | L3 | harness-api | live、inbox | — | — | `OPENCODE_SESSION_ID` |
 | `orca` | L1 | mcp | live、inbox | — | — | —（`--session-env ORCA_PANE_KEY`） |
 | `pi` | L3 | harness-api | live、inbox | — | — | `PI_SESSION_ID` |
 | `workbuddy` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | — |
 
-除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp` 和 `hermes` 外，每个随附的 profile 都写了
+除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp`、`opencode` 和 `hermes` 外，每个随附的 profile 都写了
 `"policy": { "artifacts": "workspace" }`。
 
 `doubao`（豆包工作，它的个人插件只能带 skill）是 `entry: "cli"`：它的 Agent 运行 skill 里的启动器

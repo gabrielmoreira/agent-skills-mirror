@@ -7,7 +7,7 @@ metadata:
 
 # Paid Ads: App Ads
 
-> Read .context/{project}.md first if present to align with target app stores, MMP/SDK instrumentation, attribution priorities, and live spend guardrails.
+> Read root `{project}.md` first if present to align with target app stores, MMP/SDK instrumentation, attribution priorities, and live spend guardrails.
 
 Plans and audits mobile user acquisition (UA), pre-registration, and re-engagement campaigns where the conversion occurs inside an app store or mobile app rather than a standalone web checkout.
 
@@ -36,7 +36,7 @@ Plans and audits mobile user acquisition (UA), pre-registration, and re-engageme
 ## Attribution, iOS privacy, and deep linking
 
 - **iOS privacy and attribution**: Enforce App Tracking Transparency (ATT) consent before reading IDFA and declare ad/analytics SDK domains in App Privacy Manifests. Configure **SKAdNetwork 4** (64 conversion values `0-63`, coarse values, 3 postback windows, crowd anonymity tiers) and plan migration/interoperability with **AdAttributionKit** (overlapping re-engagement conversion tags, cooldowns, country storefront geo data, and alternative marketplace support).
-- **Android attribution**: Capture deterministic install context via the **Google Play Install Referrer API** and track **Privacy Sandbox on Android** updates (Attribution Reporting, SDK Runtime) as cross-app identifier policies evolve.
+- **Android attribution**: Capture deterministic install context via the **Google Play Install Referrer API** alongside your MMP/SDK event pipeline (Google retired Privacy Sandbox on Android—including Attribution Reporting and SDK Runtime—in October 2025; do not design measurement roadmaps around Android Privacy Sandbox APIs).
 - **MMP governance and Web-to-App**: Use an MMP (AppsFlyer, Adjust, Branch) or Firebase to unify SKAN/AAK schemas, deduplicate network claims, and keep platform attribution windows (for example 7-day click vs. SKAN postbacks) separate in reporting. If routing paid clicks to web landing pages before app handoff to preserve UTM/click-ID (`gclid`, `fbclid`) signals and server-side Conversions API reporting, execute web checkout in the system browser, preserve App Store/Play Billing parity where required, and never treat missing UTM parameters as organic traffic.
 - **Deep linking**: Configure iOS Universal Links (`apple-app-site-association`) and Android App Links / Dynamic App Links (`assetlinks.json` supporting server-side path and exclusion rules), plus deferred deep linking through the MMP or Play Install Referrer for post-install routing.
 
@@ -62,7 +62,7 @@ Present deliverables separated into:
 
 ## Primary references
 
-- [Apple Ads Help — Create Ad Variations](https://ads.apple.com/help/ads/create-ad-variations)
+- [Apple Ads Help — Create Ad Variations](https://ads.apple.com/help/ads/0077-create-ad-variations)
 - [Apple Developer — AdAttributionKit](https://developer.apple.com/documentation/adattributionkit)
 - [Apple Developer — Custom Product Pages](https://developer.apple.com/app-store/custom-product-pages/)
 - [Google Ads API — App Campaigns](https://developers.google.com/google-ads/api/docs/app-campaigns)

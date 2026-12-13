@@ -113,8 +113,9 @@ agent-deck recall sessions --harness hermes --json
   `recall sessions`).
 - Hits carry `harness`, `profile`, `native_id` (the harness's own
   conversation id), `deck_id` when a registered session owns the
-  conversation, `missing` when the file is gone (the text is still
-  indexed), `sidechain` for a subagent transcript.
+  conversation, `missing` when the file is gone, and `sidechain` for a
+  subagent transcript. A sweep removes a missing file's messages and
+  tool calls. The session and card remain searchable.
 - One index, every profile: links, hints and cost events are read from and
   written to the profile whose state.db holds the link, whichever profile
   ran the sweep; `recall open` starts a session under its own profile.
@@ -260,8 +261,9 @@ agent-deck recall pull lab                                        # card sync, o
 - `--into`, `--remote` and every write verb are refused before SSH on
   the forwarded form.
 - Pulled cards are labelled `card from <host_uid> (no messages here)`
-  in every listing; they carry titles, hints, tags, a 200-character
-  preview and the derived lines, never bodies or paths.
+  in every listing. They carry titles, hints, tags, a 200-byte
+  preview and the derived lines, never bodies or paths. Export and
+  import redact recognized secrets in previews.
 
 ### MCP: `agent-deck recall mcp`
 

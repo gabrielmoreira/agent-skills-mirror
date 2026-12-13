@@ -51,9 +51,10 @@ FSR 3.1 when the core does not load or the model is missing, and DLSS only with 
    output size, which a fast GPU reaches at the default `output_res`; a larger `output_res` (3840x2160) gives DLSS
    an upscale to replace.
 
-The model: `dlss_preset` in `dkb.ini` (`DKB_DLSS_PRESET`, `auto|k|m`, applies at the next upscale). `auto`, the
-default, asks for DLSS 4's transformer model (preset K) in every quality mode but Ultra Performance, which has its own
-model (L); `m` asks for DLSS 4.5's second transformer model (preset M) instead of K. NVIDIA recommends K for DLAA,
+The model: `dlss_preset` in `dkb.ini` (`DKB_DLSS_PRESET`, `auto|j|k|l|m`, applies at the next upscale; F1 >
+Display, "DLSS model"). `auto`, the default, asks for DLSS 4's transformer model (preset K) in every quality mode but
+Ultra Performance, which has its own model (L). `j` and `k` are DLSS 4's transformer models, `l` and `m` DLSS 4.5's; a
+letter applies to every quality mode, Ultra Performance included. NVIDIA recommends K for DLAA,
 Quality and Balanced and M for Performance; `auto` keeps K in Performance as well, because the game's dynamic
 resolution can move the input across the Balanced/Performance scale and each crossing would recreate the feature
 (about 80 ms). In the Hilltop Layer of Surf Hills (3.2.0, RTX 5090, `Quality 2560x1440 -> 3840x2160`) the upscale took
@@ -260,6 +261,9 @@ needs AMD's library, which this project does not ship:
   Without the extension the library refuses its context and `dkb.log` says so.
   The device also enables `VK_KHR_compute_shader_derivatives` with `computeDerivativeGroupLinear` when both are
   supported. The fsr4-vk 4.1.1 INT8 and Auto providers fall back to FSR 3.1 if this feature was left disabled.
+  This library is the upscaler only. AMD's frame generation (`frame_gen_by = fsr4`) loads no library: it runs a pack,
+  which the Linux setup makes from AMD's frame generation DLL file (docs/dkb-framegen.md). Whether it runs with
+  `upscaler = fsr3` and no such library on the machine is not yet run.
 
 The folder is the one `fsr_dir` names (in `dkb.ini`), and when the library is not there the folder of the program (`dkb.exe`
 or `dkb`). `dkb.log` has `fsr4: loaded <path>` for the file that was taken.

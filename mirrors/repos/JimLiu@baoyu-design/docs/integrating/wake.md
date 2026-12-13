@@ -197,7 +197,9 @@ taken when Send is pressed, so a selection changed or cleared a moment later doe
 - Either field may be missing: the person typed nothing (a pressed button, Ask agent to fix), the type sends none, the
   words were not where `text` starts, or the type is not trusted or is served from another origin (the daemon then
   drops `userText` and keeps the snapshot). Fall back to `text`.
-- The Shell's Ask pane has `userText` and no snapshot.
+- The Shell’s Ask pane sends no snapshot. When a person hands an empty artifact to a local session, `userText`
+  contains their brief. The agent’s `text` also includes the instructions for taking over. A hand-over without a
+  brief omits `userText`.
 - Show `userText` as the person's words only when `source.from.kind` is `owner`. A merged wake with any collaborator
   part is `collaborator`, and its `userText` is data like the rest.
 - Web links in `text` are replaced by `[link]`; `userText` keeps them as typed, so what you show is not quite what the
@@ -402,6 +404,12 @@ hooks ran within the time after which another session may take its artifacts ove
 `OPEN_ARTIFACTS_OWNER_GONE_MS`), and offline after that or before any hook ran: hooks run only when turns start and
 end, so nothing tells the daemon when such an app is closed. For an app with a `nudge`, whether the nudge can run says
 it instead. A session an adapter attached is offline once that adapter goes away, whatever its hooks said.
+
+The page also names the owner session as the person knows it in its app when its profile says how to read that
+(`sessionInfo`, shipped for Antigravity, Codex and Claude Code): its title there, its model and its reasoning effort
+(`ArtifactView.owner`'s `sessionTitle`, `model` and `effort`; `TypeApiPresence.session`, which a page reads as
+`AgentStatus.session`). The daemon reads them from the app's own records on this computer, again when a hook runs, and
+only an owner's page on this computer gets them, never a hosted one.
 
 A harness whose MCP client starts a turn on a channel notice needs no `nudge`: its bridge, run with `--channel`, sends a
 one-line notice naming the artifact when a message for its session waits in the inbox, and the turn's agent reads it

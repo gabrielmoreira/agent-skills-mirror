@@ -1,16 +1,19 @@
 # Where this skill comes from
 
 `pack/` holds Blender Agent Skills by EL4CTEO,
-copied unchanged from its own repository so it ships in raea's plugin and installer beside the raea skill.
+copied from its own repository so it ships in raea's plugin and installer beside the raea skill. It is unchanged except
+for the one edit listed under "Changed here".
 
 - Source: https://github.com/EL4CTEO/blender-skills
 - Commit: `1a1cc6c49312f9f370aae86f52b7b907f29c94f6` (21 November 2026, release 1.3.3)
 - Licence: MIT (`LICENSE` here)
 - Copied: every `skills/blender-*` folder (28 skills).
 - Left out: the repository's installer, tests, tools, docs, assets and its own plugin manifests (this repository's `skills/.claude-plugin/plugin.json` lists the skill).
-- Added here: `SKILL.md` (a router over `pack/`, written for this repository) and this file. Nothing in `pack/` is
-  changed. Links inside `pack/` that point outside the copied skills (to the source repository's docs) don't resolve
-  here; read them in the source repository.
+- Added here: `SKILL.md` (a router over `pack/`, written for this repository) and this file. Links inside `pack/`
+  that point outside the copied skills (to the source repository's docs) don't resolve here; read them in the source
+  repository.
+- Changed here: `blender-pbr-materials/SKILL.md` names "Blender's bundled node add-on (`Ctrl+Shift+T`)" where the
+  source names the add-on itself; the sentence is otherwise the same. Carry it over when updating from upstream.
 
 ## What it runs
 

@@ -1,8 +1,8 @@
 ---
 title: "raea hook"
 summary: "Every agent's tool hooks: media opened in the Mac's viewer goes to raea show, and the one check runs as a turn ends; nothing is checked after a save."
-order: 52
-sources: ["apps/check/src/hook.rs", "apps/tools/src/agent_hooks.rs"]
+order: 48
+sources: ["apps/tools/src/agent_hooks/hook.rs", "apps/tools/src/agent_hooks/mod.rs"]
 ---
 
 `raea hook` is run by an agent's harness, not by hand: Claude Code, Codex, Gemini CLI and Kimi Code each call it from

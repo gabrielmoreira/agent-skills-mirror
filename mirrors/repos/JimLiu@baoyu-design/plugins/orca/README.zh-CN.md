@@ -94,11 +94,11 @@ Node.js 进程里以你的用户权限运行，这样才能连上本机的 Open 
 | Other agents | 关 | 也负责没有 Open Artifacts 插件的 agent（见下）。 |
 | Orca command line | 空 | Orca 的 `orca` 命令路径，用来打开浏览器标签页；空：自动查找。 |
 
-Pi、OMP 和 Hermes 有自己的适配器，插件从不接管它们。
+Pi、OMP、OpenCode 和 Hermes 有自己的适配器，插件从不接管它们。
 
 ## 其他 agent
 
-没有 Open Artifacts 插件的 agent（OpenCode、Gemini 等）通过你自己添加的 MCP server 使用 Open Artifacts。插件不自带
+没有 Open Artifacts 插件的 agent（Gemini 等）通过你自己添加的 MCP server 使用 Open Artifacts。插件不自带
 MCP server：Orca 会给每个 agent 都打开插件带的 server，已经装了自己 Open Artifacts 插件的 agent 就会每个工具都有两份，
 通过第二份做出的 artifact 还会记到错误的会话上。
 

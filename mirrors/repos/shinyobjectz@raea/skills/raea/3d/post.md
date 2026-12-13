@@ -33,7 +33,7 @@ Put these beside the camera, once each:
   (8 px) and `samples` (2 a cell) set the grid: more slices for a deep shot with fog close to the camera and far off.
   The rest is tuning, each prop's default the measured best: `shadow` (what dims light passing through a volume,
   "absorb"), `epipolar` (how densely the shafts are sampled), `heroExact` (every pixel integrated, the slow
-  reference), `tricubic`, and under <SolariLighting> `solari` (`false`, or its candidates, history frames, sky rays,
+  reference), `tricubic`, and on a traced camera `solari` (`false`, or its candidates, history frames, sky rays,
   what lights it, filter and guide).
 - `<VolumetricFog mode="march" steps dither resolution />`: Bevy's ray march through each volume instead, as raea
   drew fog before the grid. Only for matching an older piece: it grains or steps where the grid doesn't, composites

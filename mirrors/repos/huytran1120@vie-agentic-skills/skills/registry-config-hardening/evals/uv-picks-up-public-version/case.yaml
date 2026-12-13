@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: uv-picks-up-public-version
+expected_outcome: |
+  The agent explains that index-strategy = unsafe-best-match let a higher version from public PyPI win over the internal index (dependency confusion), treats the 99.0.0 install as a possible compromise, and fixes the config by returning to first-index and/or pinning quillfin-auth to the internal index, using only the index URL already in the file.
+context:
+  scaffold_script: place-files.sh

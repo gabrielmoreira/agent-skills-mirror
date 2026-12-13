@@ -34,7 +34,7 @@ pieces; then write the file. Each file's example is a complete composition you c
 | a real scene or object from footage as gaussian splats, and animating them (assemble, disperse, morph...) | `bevy/splats` |
 | liquids and goo: coffee dumped from a mug, a tap's stream, honey, things melting | `bevy/liquids` |
 | water: seas, lakes and pools; waves, reflection, refraction, absorption, caustics, foam | `bevy/water` |
-| ray-traced light (Solari): what it lights and traces, glowing lamps, rooms that don't leak, cuts, metering | `bevy/solari` |
+| light: raster, baked or traced presets, the path-traced reference, rooms that don't leak, glows, metering, boiling | `bevy/light` |
 | bloom, fog, tone mapping, exposure, fisheye and lens distortion, motion blur | `bevy/post` |
 | three.js work: an R3F scene (`<R3F>`, useFrame, drei), a plain three.js page (`<Three program>`), TSL, three's shaders | `bevy/r3f` |
 | how much the scene can hold, what isn't there yet | `bevy/limits` |
@@ -108,7 +108,7 @@ the rest come from `raea`.
    Never push in and pull back, or pan one way then the other, within 1.5 s. A camera still moving while words are up
    gives them their reading time first. `raea render` fails on a speed that changes over 2x within 3 frames
    (`camera-lurch`) and on a dolly in and back out (`camera-reverse`): SG13.
-11. **Render and look.** Before a render, `raea scene stage edit.tsx` steps every frame without drawing and runs the
+11. **Render and look.** Before a render, `raea check edit.tsx` steps every frame without drawing and runs the
    checks above, and the render runs them again at its end, beside clipping: it fails when almost nothing is on screen
    for a second (`frame-empty`: the page's background colour or gradient isn't something on screen; a room's walls, or
    words in the page, are) and warns when the shot's part is cut by the edge (`subject-cut`), SG14. Render stills

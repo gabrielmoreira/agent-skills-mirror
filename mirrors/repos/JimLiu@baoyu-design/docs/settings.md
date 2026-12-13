@@ -22,6 +22,7 @@ Which one applies, when nothing is set:
 | Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness | `workspace` | In their usual modes the ones that were measured ask before, or refuse, a write outside the working folder ([below](#let-your-app-write-to-the-open-artifacts-folder)); the others are kept the same until they are measured. |
 | ChatGPT on the web (`open-artifacts chatgpt`) | `workspace` | The connector tells its artifacts apart by their path. |
 | Pi, OMP, Hermes Agent, the `open-artifacts` command line, any app without a profile | `home` | Nothing stops the write. |
+| OpenCode | `home` | Its profile sets no default, and OpenCode 2's default policy lets its agent write outside the project without asking. If your own `permissions` ask for `external_directory`, add `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }` after them ([OpenCode](../plugins/opencode/README.md#where-artifacts-go)). |
 | An app that starts the daemon with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` | `workspace`, always | A confined daemon keeps every folder in the workspace; no setting or call changes that. |
 
 When an app's default puts artifacts in a Git checkout and Open Artifacts has to make the `artifacts/` folder, it also
@@ -96,7 +97,7 @@ write:
 | Cursor CLI | None found: `--add-dir` does not lift it. `--force` allows every write. | 2026.11.13 |
 | Pi | Nothing to set. | 1.6.1 |
 
-These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness, OMP, the
+These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness, OMP, OpenCode, the
 apps' interactive prompts, the Cursor editor, the Claude desktop app, Windows and Linux. Open Artifacts never changes
 another app's permission settings for you.
 
@@ -142,6 +143,12 @@ you alone, which finishes signing in to Doubao; for Kimi Work, the folder `agent
 Personal plugins, which `agents update` assembles again at the new version), and `agent-plugins/installs.json`, which records only what that command installed or prepared,
 under a lock (`installs.json.lock`) while one action writes it. Leave them to the command: see
 [Install and upgrade](../plugins/README.md#install-and-upgrade).
+
+Nor is `OPEN_ARTIFACTS_NODE`, an environment variable: a path to the `node` (22.18 or later) the OpenCode plugin starts
+the daemon with. OpenCode's executable is built with Bun, so the plugin finds Node.js itself: that variable first, then
+`node` on `PATH`, the one your login shell finds, and the usual places
+([OpenCode](../plugins/opencode/README.md#how-it-starts-the-daemon)). Set it where OpenCode starts when none of those
+has a Node.js new enough.
 
 ### The project's file
 
@@ -364,6 +371,41 @@ endpoint must allow calls from the site, CORS). **This tab only, don’t save** 
 Your permissions and usage are kept in the browser too, and signing out forgets that account's keys first. Allowing
 a page for its type or every artifact is offered only on artifacts you own on that site. The site's
 operator can turn this off or limit the endpoints ([hosting](hosting.md)). Connectors are not available to pages on a site.
+
+## From another computer, through one port
+
+When Open Artifacts runs on a computer you do not sit at (a server without a screen, reached over SSH or a private
+network such as Tailscale), you open its pages in a browser on your own computer through a forwarded port. One port is
+enough, the daemon's (`serverPort`, 4800 unless you set another): the home page, every artifact's page and the editor of
+every built-in type come through it.
+
+```bash
+ssh -N -L 4800:127.0.0.1:4800 you@server      # on your computer, then open http://127.0.0.1:4800/
+```
+
+Another port on your side works the same (`-L 4801:127.0.0.1:4800`, then `http://127.0.0.1:4801/`): the pages follow
+the port your browser used. The address must be `127.0.0.1` or `localhost`; the daemon refuses any other name, such as
+the server's address on your private network. An agent app whose own web interface shows the pages (DeepSeek
+Harness's `dsh web`) gives them the daemon's own address: there, forward the same port number on both sides, besides
+the app's own port.
+
+Each type's editor and each page keep an origin of their own, `<type>.type.localhost` and
+`<artifact id>.frame.localhost`. Browsers send these names to the loopback address, so they reach the forward too, and
+the daemon passes them to the type's server. What one page keeps in your browser stays out of reach of another.
+
+- **The forward is the key.** Whoever reaches the forwarded port is the owner of the whole library, as if they were at
+  the server. Keep it on your computer's loopback address, which is where `ssh -L` puts it unless you give another.
+- **A type that starts a program of its own** (`entry.start`) comes through the daemon's port when its program says it
+  answers by name (`localNames: true` in its ready line; `serve()` of `@openartifactsai/server-sdk` does with its
+  `localNames` option). Otherwise its page is at the program's own port, which then needs a forward of its own, as an
+  `entry.url` on this computer does.
+- **What an editor kept in your browser starts over once** (the slide you were on, a panel's width): it belongs to the
+  editor's new origin. The artifacts are files on the server and do not change.
+- **To go back** to an address at each type server's own port, start the daemon (or the agent app that starts it) with
+  `OPEN_ARTIFACTS_EDITOR_ADDRESSES=ports`.
+- An export you start in a page goes to your browser's downloads when the server has no screen
+  ([where an export is saved](artifact-types.md#where-an-export-is-saved)). Sharing with other people on the network is
+  the Share panel's **This network** ([Sharing](sharing.md)).
 
 ## Check it: `open-artifacts doctor`
 

@@ -9,6 +9,8 @@ Read `.agents/skills/qa/SKILL.md` and `.agents/qa/config.json`, then run `projec
 
 Select journeys for the changed behavior and follow each action through to its result. Check the saved filename, the page sign-in returns to, the selected account after reconnect, or the source a citation opens. Put one check at the closest boundary that sees the outcome. When feasible, confirm it fails on the old behavior. Update or remove journeys for retired controls or labels.
 
+For scrolling or Safari reports, run the affected website case with `--browser chromium` and again with `--browser webkit` using separate output directories. Confirm `report.browser.engine` for each run. A missing engine is a coverage gap. Label Playwright WebKit separately from Safari or a physical iPhone. Keep Chrome extensions, CDP touch gestures and provider sign-in in their supported environments. See [scroll checks](../../references/surfaces.md#scrolling-and-sticky-controls).
+
 Run deterministic fixtures and test accounts in CI. Run public deployment checks separately with `--read-only`. Use `run --verification` for the lowercase commit trailer, and read the report to confirm the tested version and results. [Claude Code team's verification practices](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification)
 
 Treat an empty or null result from a delegated or scripted check as a failed check, never a pass. Require explicit results and observed evidence before reporting success. This does not change journey APIs that return nothing and assert outcomes internally.
@@ -27,4 +29,4 @@ Read [sessions](../../references/sessions.md) before recovering login, [telemetr
 
 Verify cleanup of created data and tabs. Keep saved sessions for the next run. Do not close personal browser tabs, log out providers after each test, or run suites sharing a `stateGroup` concurrently. Use one run per working directory, including scratch checkouts and render commands. Wait for the current run to finish or use a separate checkout. Separate output directories alone do not isolate build artifacts. Parallel runs each need their own checkout, server port and `QA_STATE_DIR`.
 
-For native macOS permission onboarding, read [the native workflow](../../references/macos.md) and complete its capture-readiness steps before GUI work. The agent must inspect real journey screenshots before claiming UI acceptance. Ask the user only for an OS action they must perform. The shared driver supplies exact AX window selection, native mouse input and scoped captures. Projects own selectors and app outcomes. Run nonmutating protocol and signed-fixture checks in CI, with installed grants only in a separately authorized manual-live run.
+Read [the native workflow](../../references/macos.md) before native macOS GUI work.

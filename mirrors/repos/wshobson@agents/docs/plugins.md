@@ -1,6 +1,6 @@
 # Complete Plugin Reference
 
-Browse all 93 marketplace plugins organized by category: 91 local plugins plus 2 external Claude Code marketplace entries (`pensyve` and `deja-vu`). The local source supports seven coding tools through native formats and adapters. Install commands below use Claude Code syntax. See the [tool setup guide](./harnesses.md) for other installation routes.
+Browse all 94 marketplace plugins organized by category: 92 local plugins plus 2 external Claude Code marketplace entries (`pensyve` and `deja-vu`). The local source supports seven coding tools through native formats and adapters. Install commands below use Claude Code syntax. See the [tool setup guide](./harnesses.md) for other installation routes.
 
 ## Quick Start - Essential Plugins
 
@@ -258,7 +258,7 @@ Next.js, React + Vite, and Node.js project setup with pnpm and TypeScript best p
 | **api-scaffolding**           | REST/GraphQL API generation | `/plugin install api-scaffolding`           |
 | **api-testing-observability** | API testing and monitoring  | `/plugin install api-testing-observability` |
 
-### 📢 Marketing (5 plugins)
+### 📢 Marketing (6 plugins)
 
 | Plugin                         | Description                             | Install                                      |
 | ------------------------------ | --------------------------------------- | -------------------------------------------- |
@@ -266,6 +266,7 @@ Next.js, React + Vite, and Node.js project setup with pnpm and TypeScript best p
 | **seo-technical-optimization** | Meta tags, keywords, and schema markup  | `/plugin install seo-technical-optimization` |
 | **seo-analysis-monitoring**    | Content analysis and authority building | `/plugin install seo-analysis-monitoring`    |
 | **content-marketing**          | Content strategy and web research       | `/plugin install content-marketing`          |
+| **hermes-tweet** | Guidance for X research and approval requests. Read and action tools require a [separate Hermes plugin](../plugins/hermes-tweet/README.md#setup) and `XQUIK_API_KEY`. | `/plugin install hermes-tweet` |
 | **social-publishing**          | Multi-platform social media publishing  | `/plugin install social-publishing`          |
 
 ### 💼 Business (5 plugins)
@@ -329,6 +330,7 @@ Next.js, React + Vite, and Node.js project setup with pnpm and TypeScript best p
 | -------------------- | ------------------------------------------------------------------------ | ---------------------------------- |
 | **brand-landingpage** | Brand discovery through deployment-ready landing page HTML              | `/plugin install brand-landingpage` |
 | **pptx-deck-creation** | Production-ready editable PowerPoint decks via spec-first, coordinate-explicit workflow | `/plugin install pptx-deck-creation` |
+| **motion-design** | Shot-sheet planning and contact-sheet QC for rendered video              | `/plugin install motion-design` |
 
 ## Plugin Structure
 
@@ -366,7 +368,7 @@ The marketplace commands in this section run inside Claude Code. Other tools use
 /plugin marketplace add wshobson/agents
 ```
 
-This makes all 93 marketplace plugins available for installation, but **does not load any agents or tools** into your context.
+This makes all 94 marketplace plugins available for installation, but **does not load any agents or tools** into your context.
 
 ### Step 2: Install Specific Plugins
 
@@ -420,7 +422,7 @@ Selectors, install paths, and gotchas: [harnesses.md](./harnesses.md#skills-only
 
 ## See Also
 
-- [Agent Skills](./agent-skills.md) - 185 specialized skills across plugins
+- [Agent Skills](./agent-skills.md) - 186 specialized skills across plugins
 - [Agent Reference](./agents.md) - Complete agent catalog
 - [Usage Guide](./usage.md) - Commands and workflows
 - [Architecture](./architecture.md) - Design principles

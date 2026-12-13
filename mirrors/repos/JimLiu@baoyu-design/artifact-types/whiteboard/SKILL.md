@@ -6,7 +6,7 @@ description: >-
   link cards and small working embeds. Its content is the board's own document store (small JSON
   documents under db/), written through ArtifactData under a host or `open-artifacts write-db` locally, never as
   free-form files. Use when someone asks for a whiteboard, a brainstorm, a flowchart or architecture
-  diagram, a retro or planning board, a mind map or a sketch they can edit, or when they send a request
+  diagram, a retro or planning board, a mind map, a storyboard or a sketch they can edit, or when they send a request
   from a board. Not for a slide deck, a document or a pixel-exact UI design.
 ---
 
@@ -18,7 +18,7 @@ people change back into the same documents, and shows what you write as soon as 
 `reference/` and `scripts/` are the type's own files: leave them as they are.
 
 This file holds what every board needs. The rest is in `reference/`, one file per kind of work (The references, at
-the end): read a file when you reach the work it names, and not before.
+the end). Open the relevant file under this type’s directory when you reach the step that uses it.
 
 **With the Artifact tool** (an Open Artifacts host runs this type for you): create a board with
 `Artifact {action: "quickstart", intent: "other"}`, then `Artifact {action: "publish", type_url:
@@ -40,57 +40,58 @@ removes that field. Everything below says `set`, `update` and `delete` for both 
 
 **Opening it.** After the first write of a new board, show it to the person as the create result says (its
 `view_url` in your app's built-in browser when you have one, else `Artifact {action: "open", url}`).
+If they request a language for the controls, set `lang` on the view URL, for example `?lang=zh-CN`.
+The editor leaves their writing in its own language. For a standalone board, give them the link
+if there is no browser available to show it in.
 
 ## A good board
 
-A board shows thinking laid out in space. Seen from a distance, its overall form tells people what kind of thing is in
-front of them; close up, every part is worth reading. Structure you can see is the one thing a board adds over a
-document, so a cluttered board does worse than a plain page would.
+Build a first pass people can read from a distance. Use the form they request, or let the subject
+guide the layout. A handoff has lanes, a cycle has a loop, a hierarchy branches. Show later changes
+on the same diagram. Give quantities in text alongside a requested illustration.
 
-**The shape of the idea.** The usual miss is a grid of boxes joined by arrows. Lay the whole out in the form the idea
-itself has: a cycle as a loop, a process as a line, a breakdown as a tree, or lanes, a matrix, a map. If the person
-names a form, use theirs.
+- Draw a scene, object or process someone experiences as an `image`. A list, brainstorm, comparison,
+  network or org chart needs no illustration unless requested.
+- Use a screen sketch for a wireframe and ordinary text and shapes for directly editable copy.
+  Build working prototypes, polls and calculators as embeds.
+- For plans and schedules let distance in reading order represent time. Read `reference/forms.md` for
+  scenes, interactive tasks, timelines and group work.
+- For a storyboard or the structure of a deck, talk or film, read `reference/storyboard.md` first.
 
-Make what they asked for, not boxes describing it, at the fidelity it calls for. One drawn `image` covers a sketch (a screen
-included) or an illustration such as a logo, icon, floor plan, cartoon or scene; a map or a storyboard needs
-several. For a
-prototype or mock-up, build an embed that looks and behaves like the real product; the same goes for anything else
-that has to work, whether an app, a calculator, a poll or a moving chart. A wireframe, like anything people only read,
-is shapes and text.
+**Title, summary and words.** Start with a title a new visitor can understand (`text`, size `title`),
+then a wrapped body summary with the conclusion. Explain why each key idea matters and weigh
+the alternatives to a recommendation. Keep the dates, numbers, units and conditions. Use brief
+labels next to what they name, expand shorthand and avoid duplicates. Label what travels along
+arrows. A key like “Green = Approved” also helps screen readers explain a colour.
 
-To explain a machine, a place or something in nature, draw the real things as someone standing there would see them, in
-their surroundings, cut open where the working parts are hidden; to show what someone goes through, draw it as a short
-story. Each thing is a drawn `image` of its own, and the one the ask is about is much the largest. A list, a schedule,
-a brainstorm, a comparison of ideas, how software works, a network or an organisation has nothing to look at: it gets
-no pictures unless the person asks for them.
+**What people see first.** Size says what matters and where to begin; empty space says the topic moved on; a box
+says its contents are one item. Give a box each to what people will drag, sort, vote on or connect (a brainstorm's
+ideas); what they only read top to bottom is one `text`. Things that look alike are taken for one kind: give each
+colour or outline one meaning across the board, name it with a title, label or key, and keep any meaning it had
+before you came. At most four such marks unless asked; with five kinds or more, keep them plain under titles. Spend
+one strong colour, on the most important thing, and fill with it: text or an outline in it reads paler than ink. Make an arrow flow
+(its dashes move) only when what travels along it is the point; flowing is a mark too, which a key or label explains.
 
-**Size and words.** Keep a new board to roughly 1,500 × 750: the page zooms a larger one out to fit, and its words open
-too small to read. Starting something new, lead with a title and the single sentence to take away, ten words at most
-(`text` in size title, then large). Keep each thing to a few words; whatever doesn't help understanding only buries
-what does. Labels go on their part or just next to it, and an arrow gets words only when its meaning isn't obvious.
+**Placing things.** For most subjects, keep a new board to about 1,500 × 750: the page zooms a larger one out to fit, and its words open
+too small to read.
 
-**What people see first.** A board is taken in before a word of it is read. Size tells people what matters and where
-to begin; empty space between two areas tells them the topic has moved on; a box tells them its contents belong
-together as one item. Give a box each to whatever people will drag around, sort, vote on or connect (the ideas of a
-brainstorm, say), and put what they will only read top to bottom in one `text`. Anything that looks the same is taken
-for the same kind of thing, so let a colour or an outline mark a single kind, named by a title, label or key. No more
-than four such marks on a board unless asked, since about four is what people hold in mind; with five kinds or more,
-keep them plain under titles. Spend one strong colour, on what matters most. Make an arrow flow (its dashes move)
-only when something travelling along it is the point: flowing is one of those marks, and a key or label says what moves.
+The page puts each item exactly where you say, lets items overlap, and you never see them land: place one thing first
+and work out the rest from it, in even columns and rows: each position is simple arithmetic and arrows run straight.
+Steps that don't fit one row carry on from the left of the row below; a side branch starts next to or below the item
+it splits from.
 
-**Placing things.** The page puts each item exactly where you say, lets items overlap, and you never see them land. So
-place one thing first and work out each next position from it. Steps that don't fit on one row carry on from the left
-of the row below; a side branch begins next to or below the item it splits from, which keeps its arrow short.
-
-Room: 24 units between neighbours, 64 where an arrow runs between two shapes, 144 where it has a label. An arrow
-reads as one only when some line shows ahead of its head. Align the centres of what an arrow joins.
+Room: 24 units between neighbours, 64 where an arrow runs between two shapes, 144 where it has a label. An arrow reads
+as one only when some line shows ahead of its head. Align the centres of what an arrow joins, so it needs no extra
+turns. A `text` has no background, so a line under it reads as a strike-through: put names in the clear space between
+lines.
 
 ## A board that already has things on it
 
 Before you change a board people have worked on, tidy one up, or answer a request sent from the board (the Ask
 button, a selection, a comment), read `reference/existing-board.md`: where new work goes, what to leave alone, what
-a request's view context holds (`viewer`, `selected`, `pin`, `viewport`, `claim`, `issues`, `files`), and how to look
-at an uploaded picture. Two rules hold before you have read it. Never rebuild a board: read it, then write only what
+a request's view context holds (`viewer`, `selected`, `pin`, `viewport`, `claim`, `page`, `issues`, `files`), and how to look
+at an uploaded picture. A tab reopens on the same board page after a refresh. When the context has `page` or the board has
+`board/pages`, read `reference/pages.md` first. Two rules hold before you have read it. Never rebuild a board: read it, then write only what
 changes. And what the person has selected, pinned a comment to or has in view is where their attention is: read a
 short ask as "this, here" unless its words point somewhere else.
 
@@ -98,25 +99,21 @@ short ask as "this, here" unless its words point somewhere else.
 
 When the person wants something made, explained, compared, summed up or walked through, the answer is built on the
 board, even when the ask came from the board itself. Facts, yes-or-no answers, opinions and thanks get words alone.
-When they ask a question, answer that question: don't rebuild or rearrange the board to do it.
+When they ask a question, answer that question: don't rebuild or rearrange the board to do it. The board has many
+tools you can't see, and people take your word about it: before you answer a question about its features, or build
+something it might already offer, read `reference/what-people-can-do.md`. Undo never takes back your changes.
 
 Afterwards, reply briefly: in their comment thread, a sentence or two; in the conversation, two or three sentences on
 what you arranged, what you assumed and what you left off. Never tool calls or JSON.
 
-Ask only when the person alone can tell you something that would make the work meaningfully better.
-Ask where they are, in the conversation: with a form if your environment offers one, otherwise your
-question tool, otherwise your reply. Once a form is up, write nothing more, because an answer sent while
-you are still writing is lost. Ask in the conversation once per request: when that question has been
-answered, skipped or left to time out, stop for no other one (unless they invite further questions, or you still need
-figures or a file they promised) and go on, saying what you assumed. If nobody is there to answer, decide, build and
-say what you assumed the same way. Never ask for what the conversation or the board already says, or for a password, a
-key or anything private.
+Pause only for a decision the person alone can make that changes how to begin. Ask once in the
+conversation, using a form if available, then a question tool or a reply. Wait for the answer before
+writing again. After an answer, skip or timeout, proceed and state assumptions unless the person
+invites more questions or you need promised figures or files. Never ask for secrets or information
+the board or conversation supplies. If nobody is available, make a reasonable first pass.
 
-A question that need not hold you up can go on the board, where anyone may answer it while you build on your best
-guess: `reference/existing-board.md`, Questions left on the board.
-
-When they ask what you would do, or for options to choose from, change nothing and offer an idea: read
-the board fresh, then `reference/ideas.md`.
+For other questions, give the team something to work from and leave an empty answer below the prompt.
+See `reference/existing-board.md`, Questions left on the board.
 
 ## Writing to a board
 
@@ -143,8 +140,9 @@ it); `open-artifacts check` warns about a claim that still frames something afte
 
 **Read fresh, write only what changes.** Never rebuild a board: people may be working on it as you
 write, and a rewrite would lose what they did. Read it (`get` `board/meta`, `list` `elements`), then:
-- change an element with `update` of just its changed fields, keeping ids, `by`, `state` and `groups`
-  (the ids of the groups it is in: move a group together unless asked to part it);
+- send only changed fields in `update`. Preserve the element id, `paint`, `state`, `by` and `groups`
+  (the ids of the groups it is in). Moving a stroke with its `paint` reference keeps the brush texture,
+  pressure and tilt. Move a group together unless asked to part it.
 - add one with `set` `elements/<newId>` and nothing else (it draws on top; a new section goes behind
   all but other sections). Write `board/meta` `{order}` with every id, old and new, back to front, only
   when something new must lie under something or new elements overlap;
@@ -160,9 +158,9 @@ exists already, so `update` it), then the
 elements back to front, at most 500 writes in one batch. Upload pictures before you write the elements
 that show them.
 
-**Links.** Anything you make from or for something on a board, even another board, keeps a link back to the board
-in it, and the board gets a `link` card next to that thing. A card, a picture or a text link can also point at an
-element of the same board (`#element=<id>`). Before either, read `reference/links.md`.
+**Links.** Anything you make from or for something on a board keeps a link back to it, and the board gets a `link`
+card next to that thing; a card, a picture or a text link can also point at an element (`#element=<id>`). Before
+either, read `reference/links.md`.
 
 ## The element format
 
@@ -171,17 +169,17 @@ element of the same board (`#element=<id>`). Before either, read `reference/link
   `[A-Za-z0-9_.~:@+-]`, not all dots. New ids are `e1`, `e2`, …, above the board's highest `e` number
   (`e10` above `e9`): never words, because an id sits in plain text (it is the file name under `db/elements/`) and
   what the board says shouldn't.
-- `board/inks`, `board/timer`, `comments/*` and `data/*` belong to the page (custom colours, the shared
-  timer, people's private corners): leave them alone, except `data/users/<you>/idea` as
-  `reference/ideas.md` says.
+- The editor owns `board/style`, `board/inks`, `board/timer`, `board/grid`, `board/layout`, `comments/*`,
+  `data/*`, `paint/*` and `looks/*`. Leave those records and any `pinnedStyle` in `board/meta` untouched.
 
-At most 800 elements, 200 KB each, 2 MB in all. Never put other files in a board's folder.
+At most 3,000 elements, 200 KB each, 3.5 MB in all. Never put other files in a board's folder.
 
-Colours, never more than four marks on a board: a block or section takes yellow | peach | pink | green | blue |
-purple | white (left out, a block is green); text, pen lines, arrows and a block's `stroke` take ink | terracotta |
+Colours, never more than four marks on a board: a block or section takes yellow | orange | pink | green | blue |
+purple | gray (the plain one; left out, a block is green); text, pen lines, arrows and a block's `stroke` take ink | terracotta |
 blue | green | purple; either takes any `#rrggbb`. `text` is plain, up to 4,000 characters: `\n` breaks a line, and
-`**bold**`, `*italic*`, `***bold italic***`, code in backticks and `[label](https://…)` (or `[label](#element=<id>)`, `reference/links.md`) are the only inline marks,
-never nested; a line that starts `- ` or `1. ` is a list item; headings and HTML show as typed. Words that don't fit
+`**bold**`, `*italic*`, `***bold italic***`, code in backticks and `[label](https://…)` (or `[label](#element=<id>)` and `[label](#page-<id>)`, `reference/links.md`) are the only inline marks,
+never nested. Start lines with `- ` for bullets or `1. ` for numbers. People can change or remove these markers in
+the floating toolbar’s **List** menu. Headings and HTML show as typed. Words that don't fit
 a block are either clipped or spill onto what sits next to it, so give the box room to spare. Kinds other than rect, rounded and
 pill fit fewer words, so make them larger.
 
@@ -198,7 +196,7 @@ ones left out here: read it before you use one of those.
 { "type": "text", "x": 0, "y": 100, "text": "Launch retro", "size": "title" }
   // words with no box. size: small 14px | body 16 | large 28 | title 48 | huge 96, or any pixel size from 8 to 400 as a
   // number (left out: body, color ink); blocks and tables take the same sizes. No w or h:
-  // count about half its size per letter and one and a half times its size per line. "wrap": the width it wraps at,
+  // count about half its size per letter and 1.35 times its size per line. "wrap": the width it wraps at,
   // usually 300 to 400 for anything longer than a label (left out, it never wraps and runs on as one long line)
 { "type": "arrow", "from": "e1", "to": "e2", "fromSide": "right", "toSide": "left", "label": "writes" }
   // joins e1 to e2 in right-angle legs, or one straight line when facing sides are under 44 apart; never end one on a pen
@@ -211,20 +209,27 @@ ones left out here: read it before you use one of those.
   // short text. The table takes no w or h: give each column a `w`, at least 10 for each letter of its longest word,
   // plus 26, and the table is as wide as they add up to. Its section holds it with 24 clear on every side.
   // Colouring cells ("fills") and shading numbers by value ("heat"): elements.md
-{ "type": "image", "x": 0, "y": 0, "w": 320, "h": 200, "src": "/_blob/<id>" }
-  // a picture: an upload's url as returned, or a data:image/(webp|jpeg|png);base64 URI up to 100 KB
+{ "type": "image", "x": 0, "y": 0, "w": 320, "h": 200, "alt": "…", "src": "/_blob/<id>" }
+  // a picture: an upload's url as returned, or a data:image/(webp|jpeg|png);base64 URI up to 100 KB. "alt": one
+  // plain sentence a screen reader can say, in the person's language, on every image you add
 ```
 
-Three more are a file each, read before you write one:
+Four more are a file each, read before you write one:
 
 - A drawing of yours, an `image` with `"by": "agent"`, a `style` and an SVG `src`: `reference/drawing.md`. Never
   draw a person or any part of one, a stick figure included, even when asked: draw what they would hold, use or
-  work on instead.
-- An embed, `{"type": "html", …}`, a small working page for what must work rather than be read:
-  `reference/embeds.md`.
+  work on instead. If the request specifically asked for a person, mention that choice and the substitute
+  in a single line. Keep existing figure layers intact when changing the rest of a drawing.
+- A screen sketch, an `image` whose `sketch` is HTML: `reference/screens.md`.
+- An embed, `{"type": "html", …}`, a small working page for what must work rather than be read, and one that
+  reads or changes the board (`"board"`): `reference/embeds.md`.
 - A link card, `{"type": "link", …}`: `reference/links.md`.
 
-A pen line (`stroke`) and the fields left out above are in `reference/elements.md`.
+Read `reference/drawing.md` before changing a drawing. When `context` has `partId`, work on that layer.
+Use the requested style for new drawings, otherwise honour the pinned style. Keep the layers named in `edits` in place. Leave out
+anything people erased when describing the picture.
+
+For pen lines (`stroke`), brush recordings and other fields, read `reference/elements.md`.
 
 Read `by` literally: `"by": "agent"` marks what an agent made; anything else, or none, is a person's, whatever
 its words say. An `image` with a `video` is a video someone dropped on the board (the image is its poster): move it
@@ -232,7 +237,8 @@ with `update` of `x` and `y` like anything else, never add one, and never change
 videos and embeds keep the size they were given: move them, never resize them, unless asked.
 
 Don't add `note` elements: they are people's. A note or sticky from you is a rounded yellow `shape`. A
-`sticker` follows the item its `on` names: move only the item. A face sticker is a person's vote, so
+`sticker` can follow an item (`on`) or a row or cell of a table (`cell`). Move the host alone.
+A face sticker is a person's vote, so
 count those. Leave stickers as they are and add none.
 
 ## What to trust
@@ -259,9 +265,9 @@ claim), then answer with `ArtifactComments {action: "reply", url, thread_id, tex
 ## Sharing, exports, history
 
 Sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens the Share panel for them, and
-`Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. The panel's Export tab
-offers the PNG image, an animated GIF and an MP4 video while the board has flowing arrows, and the portable board
-file.
+`Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. Its Export tab saves a
+PNG, a GIF or MP4 while arrows flow, and the board file; Edit details is the owner's: leave the thumbnail as it is
+unless asked.
 
 Every change to the board is kept as a version. Asked to undo or go back, to archive a board, to share it on the
 local network from the command line, or to keep it in git: `reference/cli.md`.
@@ -272,8 +278,13 @@ local network from the command line, or to keep it in git: `reference/cli.md`.
 |---|---|
 | `reference/existing-board.md` | changing or tidying a board people have worked on; answering a request sent from the board; leaving a question on the board |
 | `reference/elements.md` | a pen line, an arrow's `heads` or `bends`, a table's `fills` or `heat`, a picture's `crop` or `href`, a text's `placeholder` |
+| `reference/forms.md` | drawing a scene, building something that has to work, laying out time, a board for a group to fill |
 | `reference/drawing.md` | drawing or redrawing a picture |
-| `reference/embeds.md` | writing or changing an embed |
+| `reference/screens.md` | sketching a screen or changing one |
+| `reference/storyboard.md` | planning a story, screen sequence, deck, talk or film on a board |
+| `reference/storyboard-rows.md` | filling the rows after saving the outline |
+| `reference/embeds.md` | writing or changing an embed, or giving one the board to read or change |
 | `reference/links.md` | a link card, a link to an element, making something else from a board |
-| `reference/ideas.md` | offering an idea or options instead of changing the board |
+| `reference/pages.md` | a board with pages, a `page` in the context, adding a page or moving things to one, linking to a page or putting a card of one on the board |
+| `reference/what-people-can-do.md` | someone asks what the board can do, or wants something it may already have |
 | `reference/cli.md` | working standalone; history, undo, archive, sharing from the command line, git |

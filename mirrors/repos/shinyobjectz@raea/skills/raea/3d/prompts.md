@@ -108,11 +108,11 @@ ORDER OF WORK (one stage at a time; a stage that fails its check is fixed before
 2. Generate in bulk, early. One flow for every generated row: a reference picture from the scan template, then the
    mesh (tripo:H3.1 for close heroes, tripo:P2 for far, edited or rigged ones). Quote it with
    `raea gen plan props.flow.ts`, run it in the background with `raea gen run props.flow.ts -o media/gen`, and run
-   `raea gen check` on each mesh it makes (scale against the row's size, `--seen` its distance, `--parts` the parts
+   `raea check MODEL.glb` on each mesh it makes (scale against the row's size, `--seen` its distance, `--parts` the parts
    that move, `--rig` if it bends). Look at every reference picture before its mesh runs: no real brands, the whole
    object, one object.
    When a check names a Blender script (`fix: raea blender run blender/X.py ...`), run exactly that, headless, from
-   the project's blender/ folder, and `raea gen check` the output. Blender only converts, decimates, repairs, splits,
+   the project's blender/ folder, and `raea check MODEL.glb` the output. Blender only converts, decimates, repairs, splits,
    bakes, rigs or drapes one asset. Never place, light, frame, material or time anything in it.
 3. Objects, big to small: furniture, heroes, mid-size, clutter. Build each as a blockout at its planned bounds, then
    through its levels: silhouette, structure, detail. Organic shapes go in sdf (smoothUnion); trees, lofts, terrain,
@@ -121,13 +121,13 @@ ORDER OF WORK (one stage at a time; a stage that fails its check is fixed before
      "overlap".
    - `raea make solid view PART.ts -o review/PART` shows the part in colour and clay from the fixed cameras, each piece in
      its own colour. Look at it after every structural change: numbers miss a handle lying flat.
-   - `raea scene lint EDIT.tsx --json --part <id>` shows nothing floating, sunk or clipping, and no model in a format
+   - `raea check EDIT.tsx --only scene.contact --about <id> --json` shows nothing floating, sunk or clipping, and no model in a format
      raea can't load or over its triangle budget. Apply its {y, dy} fixes in code, never by eye, and its Blender
      fixes as saved scripts.
    - A solid that needs real UVs, baked AO or a fillet solids can't make: `raea make solid export`, then the script
      `raea make solid info` names. Log the gap in review/NOTES.md.
 4. Light, practicals first. Every practical in the brief becomes a light at its real colour temperature; fills come last
-   and weak. Check with `raea scene light EDIT.tsx --part <hero> --json` and read the EXPOSURE line every render
+   and weak. Check with `raea check EDIT.tsx --world --part <hero> --json` (the light on it) and read the EXPOSURE line every render
    prints. No part may be a stop darker than the target shows it. Re-check after every new light.
 5. Surfaces. Nothing is left a flat default colour. Use ProceduralExtension patterns (wood, stone, brick, tiles,
    fabric, plaster, ...) or real maps, and give every material the same dust, dirt and edges at different strengths.

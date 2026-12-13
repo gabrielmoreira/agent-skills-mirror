@@ -39,7 +39,7 @@
 - What a forward plane reflects: Bevy's lighting gives it the Environment (the panorama or the atmosphere) and the
   sun's highlight, but not the scene: no other objects and no screen-space reflections. Outdoors that's most of what
   the sea shows. Indoors the panorama is some other place, so trace the room in the shader instead: its box, its
-  lights and its windows, at the values you metered (`bevy/solari`). Set `reflectance={0}` so Bevy adds no panorama,
+  lights and its windows, at the values you metered (`bevy/light`). Set `reflectance={0}` so Bevy adds no panorama,
   and add the room `* fresnel` to the emissive.
 - What shows through, `* (1 - fresnel)`:
   - Refract the view ray into the water (`refract(v, n, 1 / 1.33)`) and trace it to the floor or a wall. Lane lines
@@ -59,11 +59,11 @@
   - Foam goes where the Gerstner fold sum gets steep: white, roughness 0.85, broken into streaks along the swell.
   - Shore foam needs the water's depth, which the depth prepass can't give (the opaque water is in it), so give the
     shader the shore's shape as a distance.
-- Write the emissive with alpha 1.0, so it's in the scene's light units (`bevy/solari`).
-- Under Solari the water isn't traced. Close the basin under it with a traced box, or light from below (a sun parked
+- Write the emissive with alpha 1.0, so it's in the scene's light units (`bevy/light`).
+- Traced, the water isn't in the traced scene. Close the basin under it with a traced box, or light from below (a sun parked
   under the ground) comes up through it. Water that must mirror the scene's own objects (a boat, a person on the
   edge) can be a plain `StandardMaterial` instead (roughness 0.02-0.05, `reflectance={0.35}`, a normal map moved
-  with `uv_transform`). Solari then traces its reflections, but it can't refract or show the floor.
+  with `uv_transform`). The tracer then reflects it, but it can't refract or show the floor.
 
 ## Why
 
@@ -88,7 +88,7 @@ Bevy Elements' water research note.
 - Fading short waves by distance (`dist / 80`) instead of the pixel: far water aliases, or near water goes smooth.
 - An indoor pool reflecting the HDRI of some other place. Trace the room and set `reflectance={0}`.
 - Caustics as `1 / (1 + D·∇²h)`: soft blobs, not the net. Use the Hessian's determinant.
-- Expecting the water to stop light under Solari: put a traced floor under it.
+- Expecting the water to stop traced light: put a traced floor under it.
 - A backtick inside a WGSL comment in a TS template string ends the string ("Expected a semicolon").
 
 ## Example: a calm sea at sunset
@@ -98,7 +98,7 @@ import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "raea";
 import { Atmosphere, ToneMapping } from "raea/3d";
 import { ExtendedMaterial, ShaderExtension, StandardMaterial } from "raea/pbr";
 import { Mesh3d, Plane3d, Sphere } from "raea/mesh";
-import { DirectionalLight, SolariLighting } from "raea/light";
+import { DirectionalLight } from "raea/light";
 import { Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 
@@ -139,9 +139,7 @@ function Sea() {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#000000" }}>
-      <Camera3d transform={Transform.fromXyz(0, 1.2 + 0.002 * f, 6).lookingAt([0, 0.9, -40])} projection={{ Perspective: { fov: (40 * Math.PI) / 180, far: 4000 } }}>
-        <SolariLighting bounces={2} />
-      </Camera3d>
+      <Camera3d traced transform={Transform.fromXyz(0, 1.2 + 0.002 * f, 6).lookingAt([0, 0.9, -40])} projection={{ Perspective: { fov: (40 * Math.PI) / 180, far: 4000 } }} />
       <ToneMapping exposure={-1} />
       <Atmosphere light />
       <DirectionalLight illuminance={40000} shadow_maps_enabled transform={Transform.fromXyz(8, 5, -100).lookingAt([0, 0, 0])} />
@@ -153,7 +151,7 @@ function Sea() {
           extension={<ShaderExtension wesl={SEA} uniforms={{ loop: 3, steep: 0.03 }} />}
         />
       </Mesh3d>
-      {/* a rock: a plain StandardMaterial, so Solari traces it (the sea is drawn forward and isn't) */}
+      {/* a rock: a plain StandardMaterial, so it's traced (the sea is drawn forward and isn't) */}
       <Mesh3d name="rock" transform={Transform.fromXyz(-6, -0.4, -18).withScale([3, 1.2, 2])}>
         <Sphere radius={1} />
         <StandardMaterial base_color="#3a332c" perceptual_roughness={0.9} />

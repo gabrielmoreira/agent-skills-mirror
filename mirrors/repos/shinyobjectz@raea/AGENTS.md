@@ -1,9 +1,11 @@
 # Working in raea
 
 `docs/system/map.md` says how raea's pieces fit: the layers, who owns each fact, the services and what builds them. Read it
-before changing where something is computed, checked or deployed.
+before changing where something is computed, checked or deployed. Its roles section says how a project's `moon.yml`
+tags tell you where new code goes.
 
-Before a pull request, run `tools/gate.sh` (CI runs the same list).
+Before a pull request, run `tools/check`: every gate your change touches, as moon tasks (`--all` for every gate;
+CI runs the same list). A finding prints as `raea check` prints one: severity, id, where, what.
 
 When something is broken:
 

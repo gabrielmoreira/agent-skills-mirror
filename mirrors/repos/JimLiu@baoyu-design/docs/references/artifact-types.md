@@ -67,7 +67,9 @@ frame-host then runs in page mode (`ctx.page` in `packages/server-sdk/src/frame/
   artifact's file, so the page's `artifact.publish(html)` may replace it (compare-and-set on the view's `ver`).
 - The declaration is `{key: "page", capabilities}`, the capabilities read only from `<root>/.artifact.json`
   (`pageDeclaration`); a change of the marker rewires the site. A `// artifact.json` block in the page is ignored.
-- The page's `<title>` becomes the artifact's title (frame `touch`, and `titleFrom: "index.html"` in the daemon).
+- The page's `<title>` supplies its initial name (frame `touch`, and `titleFrom: "index.html"` in the daemon).
+  A manual name remembers the HTML title it superseded. Rewriting the body or touching an unrelated file
+  preserves that choice. A new, nonempty title in the HTML replaces it.
 - The daemon keeps the declaration in the record and the marker (`ArtifactStore.setCapabilities`); only page types take
   the `capabilities` argument. `LinkHub` publishes a page only to a site whose `hello` says `features.pages` (`PAGE_NO_SITE` otherwise), and keeps its declaration in step by `link.capabilities` and the `artifact` event; a Node site runs it in `packages/host/src/node/frames.ts`.
 - `page` is in `BUILTIN_TYPE_IDS`, but not in type-server `TYPES` nor `EDITORS` in `scripts/build.mjs`;

@@ -4,17 +4,8 @@
 # marked as an asset), each collection, each geometry-node group and each material (image textures or nodes only).
 # It writes nothing. Then: raea blender run blender/take.py IN.blend OUT.glb NAME.
 import bpy, sys, os
-
-NAME = "contents.py"
-
-
-def fail(why):
-    print(f"FAILED  {NAME}: {why}", file=sys.stderr)
-    sys.exit(1)
-
-
-def argv():
-    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+sys.path.insert(0, os.path.dirname(__file__))
+from _step import NAME, fail, argv
 
 
 def main():

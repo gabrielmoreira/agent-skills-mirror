@@ -114,7 +114,7 @@ Artifact root: <folder>. View it: <view url>.
 把 `userText` 显示成用户的消息，把快照显示成旁边的一个标签（显示 `label`，展开后列出 `items`）。两者都只给界面用：交给 Agent 的仍是 `text`，页面已经在里面写明了选区。快照在按下发送时取下，之后马上改变或清空选区也不会影响它。
 
 - 两个字段都可能没有：用户没打字（按了按钮、Ask agent to fix），类型没有发送，这些字不在 `text` 开头，或者类型未被信任、来自其他来源（这时 daemon 去掉 `userText`，保留快照）。这时退回用 `text`。
-- Shell 的 Ask 面板有 `userText`，没有快照。
+- Shell 的 Ask 面板不发快照。用户把空作品交给本地会话时，`userText` 只包含用户写的需求，Agent 收到的 `text` 还包含接管说明。用户没写需求时省略 `userText`。
 - 只有 `source.from.kind` 是 `owner` 时，才把 `userText` 当作用户的话显示。合并后的唤醒只要有一部分来自协作者，就是 `collaborator`，其中的 `userText` 和其余内容一样只是数据。
 - `text` 里的网页链接会被换成 `[link]`，`userText` 保留原样，所以你显示的和 Agent 读到的不完全一样。
 - 页面请求的 `text` 最多 24,000 个字符（类型服务器的 `MAX_REQUEST_TEXT`），装得下用户的字和页面附在后面的内容。在这个上限处被截断、而用户的字还没结束的请求，没有 `userText`。
@@ -245,6 +245,8 @@ daemon 会先整理这份列表再显示：最多 200 个模型、每个模型�
 harness 无法在空闲会话里运行 hook 时，profile 可以给出 `nudge`：一个程序及其参数，填入 `${session}` 和 `${text}`，不经过 shell 运行。daemon 只从随 Open Artifacts 发布的 profile 文件或人自己添加的文件里读 `nudge`，绝不从适配器报告的内容里读。在 Windows 上 nudge 只运行 `.exe`：`.cmd` 或 `.bat` 会被跳过并记录日志，因为 Node 只能通过 shell 运行它们（[已知限制](limits.zh-CN.md)）。profile 里写 `"wakesIdle": false` 表示没有任何办法在空闲会话里开启回合：消息等人的下一个回合。
 
 没有适配器时，daemon 也是靠 hook 知道会话在不在，作品页面上显示的会话状态（`ArtifactView.owner`、`TypeApiPresence.presence`）也由它定。从 `UserPromptSubmit` 到 `Stop`，会话在运行（`Stop` 一直没来时最多算 15 分钟），这一回合动过的作品显示 agent 正在工作。两个回合之间，有 hook、没有 `nudge` 的应用（WorkBuddy、Cursor、Claude Code……）的会话，只要它的某个 hook 在一段时间内运行过，就算空闲；这段时间就是别的会话可以接手它的作品之前要等的时间（两小时，`OPEN_ARTIFACTS_OWNER_GONE_MS`）。超过这段时间，或者还没有任何 hook 运行过，就算离线：hook 只在回合开始和结束时运行，daemon 无从知道这类应用什么时候关掉。有 `nudge` 的应用，则看 nudge 能不能运行。适配器接入过的会话，适配器一断开就算离线，不管它的 hook 之前说过什么。
+
+页面还会按人在应用里认得它的样子说出所有者会话，前提是它的 profile 说了怎么读（`sessionInfo`，Antigravity、Codex 和 Claude Code 随附）：它在应用里的标题、模型和推理强度（`ArtifactView.owner` 的 `sessionTitle`、`model`、`effort`；`TypeApiPresence.session`，页面读到的是 `AgentStatus.session`）。daemon 从这台电脑上那个应用自己的记录里读它们，hook 运行时重新读；只有这台电脑上所有者的页面拿得到，托管的页面拿不到。
 
 如果 harness 的 MCP 客户端收到 channel 通知就开启回合，就不需要 `nudge`：桥加上 `--channel` 运行，有发给它会话的消息在收件箱里等着时，它发一条一行的通知，只说是哪件作品，这一回合的 agent 再用 `ArtifactComments` 读取（见[第 1 层](../integrating.zh-CN.md#第-1-层mcp)）。通知不会从收件箱里取走任何东西，所以应用丢掉通知时，hook 照样会把消息交出去。
 

@@ -117,6 +117,8 @@ Linked work (https://artifacts.example.com) as Owner.
 站点提供这项能力之前就关联的电脑，其他功能照常，但不能改分享，要等它重新连接站点、你再批准一次之后才行（在那之前站点回答
 `scope_missing`）。预先生成的令牌（下面的 `link-token`）也不带这项权限。
 
+实时同步的作品可以只对自己开放。面板里能看见继承的权限，不代表可以管理上级文件夹。首次选择凭链接分享时，电脑只请求开启所选角色的链接，默认是查看者。发出更高权限的邀请前，请单独核对角色。
+
 **完全不用浏览器（仅限测试）。** 批准就是一次普通的表单提交，所以手里有这个人会话 cookie 的脚本也能批准代码。写这篇指南
 的那次运行就是这样批准的，用的是站点启动时打印的 owner key；这只用来测试你自己运行的站点，绝不能用来替别人批准：
 
@@ -276,6 +278,7 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 | `HERMES_AGENT`、`HERMES_SESSION_KEY` | Hermes Agent |
 | `PI_CODING_AGENT`、`PI_SESSION_ID` | Pi |
 | `OMP_BASH_SESSION` | OMP |
+| `OPENCODE_SESSION_ID` | OpenCode |
 | `DOUBAO_OFFICE_AGENT_NAME`、`MCP_VM_CONVERSATION_ID` | 豆包工作 |
 | `KIMI_CODE_SESSION_ID` | Kimi Work |
 | 每个 Agent 应用配置的 `markers` 和 `sessionEnv` | `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` 里的配置，以及 Open Artifacts 自带的配置（自带的没有比上面更多的变量） |
@@ -312,6 +315,10 @@ Its live data was not published: the page there shows no figures until the perso
 
 在 Agent 会话里（`agentMayPublish` 放行了发布时），这行末尾还有 “An agent session never publishes a dashboard's data.”
 仪表盘这几行读自 `packages/daemon/src/agent-session.ts`，没有运行（写这篇指南时没有发布带实时连接器的仪表盘）。
+
+### 给已发布的作品改名
+
+实时同步的作品在电脑上点**重命名**，会请站点保存新名字，再同步回电脑。站点离线时请先重新连接。如果站点运行的旧版本还不支持通过 Link 改名，请在站点上打开作品改名。
 
 ## 默认站点和自动发布
 
@@ -471,6 +478,8 @@ link: published art_0mwrwucojb833c54804e959cb to work by itself
 从 Dock 或开始菜单打开的应用看不到你 shell 配置文件里的变量：用 `preset.json`。拿不准时，`preset.json` 对所有应用都有效。
 
 ## 远程 MCP
+
+所有者可以在「分享」中允许编辑者把评论发给助手。助手离线时，Page 可将请求排队，等助手领取。只保存评论不会创建请求。
 
 没法在自己电脑上运行 Open Artifacts 的 Agent（托管的 Agent、手机应用）可以直接用站点上的 `<应用源>/mcp`（基于 streamable
 HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角色行事。

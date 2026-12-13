@@ -52,7 +52,7 @@
   align_image` for a picture (the model faces as the picture does, not Tripo's sideways +X), `auto_size` (real
   metres), `pbr`, and a seed from the step itself, geometry and texture alike, so a rerun gives the same model (set
   `seed` for another candidate). `x_texture_quality: "detailed"` costs more and is worth it for a hero. Then
-  `raea gen check MODEL.glb --h 0.9` measures it and writes a fixed copy (`bevy/scenes`). `tripo:H3.1` costs
+  `raea check MODEL.glb --h 0.9 --fit FIXED.glb` measures it and writes a fixed copy (`bevy/scenes`). `tripo:H3.1` costs
   20-50 credits a model, `tripo:P2` (Tripo's default, clean low topology) 100-130; a credit is 1¢, and `raea gen plan`
   quotes it with `tripo make --dry-run`. **Credits are the API wallet's:** buy them at
   https://developers.tripo3d.ai/en/billing, not on the tripo3d.ai dashboard, whose credits the key never sees (it

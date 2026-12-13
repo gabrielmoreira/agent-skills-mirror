@@ -11,7 +11,7 @@
 | [什么是 Open Artifacts？](overview.zh-CN.md) | 想快速了解 Open Artifacts 是什么、有什么核心优势、本地 daemon/Shell/Agent 如何闭环协作，以及如何上手。 |
 | [Artifact 类型总览](artifact-types.zh-CN.md) | 想对比全部 9 种内置 Artifact 类型、判断某个需求该选哪种类型，或了解各种存储模型。 |
 | [Agent 使用指南](agent-guide.zh-CN.md) | 你是 AI Agent（或正在为 Agent 配置工作流），需要快速掌握 MCP 工具、CLI 回退、创建流程、评论处理与安全规则。 |
-| [设置，以及作品存在哪里](settings.zh-CN.md) | 想知道新作品的文件夹放在哪（你的 Open Artifacts 文件夹还是项目里），想为全部作品、某个项目或某一个作品选位置，或者想查看和修改 Open Artifacts 的设置（`open-artifacts config`，或首页上的设置页），包括页面调用模型和连接器时用到的模型来源、许可和用量文件。 |
+| [设置，以及作品存在哪里](settings.zh-CN.md) | 想知道新作品的文件夹放在哪（你的 Open Artifacts 文件夹还是项目里），想为全部作品、某个项目或某一个作品选位置，或者想查看和修改 Open Artifacts 的设置（`open-artifacts config`，或首页上的设置页），包括页面调用模型和连接器时用到的模型来源、许可和用量文件；以及在自己的电脑上经一个转发的端口打开服务器上 Open Artifacts 的页面。 |
 | [作品库页面和文件夹](library.zh-CN.md) | 想在作品库页面里把一长串作品分到文件夹：新建、打开、重命名、置顶、移动和删除文件夹，把作品放进去，以及搜索时显示什么；在站点上，还有把文件夹共享给别人、别人共享给你的文件夹，以及会改变谁能打开时先确认的移动。库文件夹不是磁盘上的文件夹。 |
 | [把作品分享到网上](sharing.zh-CN.md) | 想给一个作品一个任何人都能打开的只读链接，或把作品分享到某个站点：站点（本网络、内置站点、你添加的站点）、登录、分享、更新、停止、默认站点（`open-artifacts site`、`open-artifacts share`，以及旧的 `open-artifacts account`）。 |
 | [自己做作品类型](custom-types.zh-CN.md) | 想把反复要做的一种页面做成自己的类型：新建、检查、试用，把页面变成类型，停用类型，信任项目里的类型。 |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review optimization evidence"
+  short_description: "Audit replay, timing, patches and rollback"
+  default_prompt: "Use $fast-verify to verify a performance patch and review the evidence."

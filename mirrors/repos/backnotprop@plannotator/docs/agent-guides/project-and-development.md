@@ -198,8 +198,14 @@ claude --plugin-dir ./apps/hook
 
 ## Development
 
+Use Bun for source builds so the repository's dependency patches are applied.
+An unpatched file-tree dependency can leave the Code Review page blank.
+
+The Inbox app's Vite build needs about 4 GB of Node heap, more than Node's default on a machine with 8 GB of RAM. Its
+`build` and `build:surface` scripts (`apps/inbox/package.json`) start Node with `--max-old-space-size=4096` themselves.
+
 ```bash
-bun install
+bun install --frozen-lockfile
 
 # Run any app
 bun run dev:hook       # Hook server (plan review)

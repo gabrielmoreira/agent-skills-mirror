@@ -37,8 +37,9 @@ or folders.
    `Artifact {"action": "publish", "url": "<url>", "files": {"index.html": "<!doctype html>…"}}`. Open views reload
    when the file changes, and keep their place (see "When the files change").
 
-3. **Give it a `<title>`, and a description after it.** The page's title is the artifact's title, in the library and
-   the page's top bar: a short, specific name ("Team lunch poll"), not a category and not a sentence. Right after it
+3. **Give it a `<title>`, and a description after it.** Choose a short, specific title ("Team lunch poll").
+   The library uses it until the person renames the artifact. Keep the same `<title>` when editing the body so
+   their chosen name survives. Changing the title itself also updates the library name. Right after it
    put `<meta name="description" content="…">`: what the page is, what someone does on it, how it looks, and the
    other names people would search for (its genre, a familiar thing it is like), in two to four plain sentences of
    at most 600 characters. The library's search and `Artifact` `list`'s `query` match it, so a page is found by
@@ -122,6 +123,8 @@ What each capability does here, and what does not work on this computer, is in
 
 - **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`,
   `sample` and `mcp`.
+- **Sharing** can change while a page is open. Handle a refused `downloads.save` and check
+  `comments.canSendToAgent()` before offering to send. When the comment is already saved, retry with its thread ID alone.
 - **`sample`** asks one of the person's model sources to write (`await sample(prompt, { onText, signal })`,
   `sample.json(…)`, page `tools`, and `images` when declared as `{"sample": {"images": true}}`). The person allows each
   page first, in a dialog the first call opens; until then, or after "Not this page", calls reject `not_granted`, so the
@@ -144,8 +147,9 @@ What each capability does here, and what does not work on this computer, is in
 
 ## When the files change
 
-Each write reloads the open views. They come back where they were: the page's scroll, the scroll of boxes that have
-an `id`, the focused field and what was being typed in it. What the page's scripts hold (a game in progress, a form
+Each write reloads the open views. Give scroll boxes and text fields stable `id`s so the page can restore scroll
+positions, focus, and the draft and selection in the active text field. Sensitive fields are excluded, and a new
+default or a value the page supplies takes precedence. What the page's scripts hold (a game in progress, a form
 filled halfway, a chosen tab) is lost unless the page hands it over itself through `window.openArtifacts.hot`:
 
 ```html

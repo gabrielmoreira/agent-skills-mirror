@@ -279,7 +279,7 @@ export function planned(c: Chain, only?: string[]): { id: string; text: string; 
   });
 }
 
-/** A camera as raea world's Camera has it: its eye, the point it looks at, its vertical field of view in degrees (a
+/** A camera as the world's Camera has it (raea check --world): its eye, the point it looks at, its vertical field of view in degrees (a
  * perspective camera) or the height it sees in metres (an orthographic one). Y is up, as Bevy's looking_at, or Z
  * when it looks straight up or down. */
 export type View = { eye: number[]; look: number[]; fov?: number | null; ortho?: number | null };

@@ -28,8 +28,8 @@ The brief template and the builder prompt to paste are in `bevy/prompts`. A kit 
   part as its object's id (`<Mesh3d name="kiosk">`), or put `lod={3}` on the part itself; a parent
   `<Entity transform lod={4}>` plans everything inside it. Every render then says `lod-closer` when a shot shows a
   part finer than planned (a camera move added later, a box you meant to replace and forgot), and
-  `raea scene lod EDIT.tsx` lists every part's plan beside the largest the frames show it, the unplanned ones too.
-  Two levels finer is an error; one holds `raea check` until you build it up and replan it, keep the camera
+  `raea check EDIT.tsx --world` lists every part's plan beside the largest the frames show it, the unplanned ones too.
+  Two levels finer is an error (scene.lod); one holds `raea check` until you build it up and replan it, keep the camera
   off it, or answer it in NOTES.md on a line with `lod` and its name.
 - NOTES.md beside the brief ends with `## What the skill got wrong`: what the guides or tools led you into. The notes
   pack checks it's there once the work is.
@@ -79,13 +79,13 @@ and its materials as jobs (`<Mat job="steel" />`), so a note can name it and the
 | **a rule**: a creature, a limb, a handle grown from a body, a melted or poured form | `sdf.*` fields with smooth unions, `.solid()` (`bevy/meshes`, "Organic shapes and growth") | it must bend (rig.py, after `raea make solid export`) |
 | **a rule**: too many or too organic to place by hand: trees, terrain, boulders, succulents, a vase's profile | `grow.tree`, `grow.terrain`, `grow.boulder`, `grow.rosette`, `grow.loft` | never |
 | **a rule**: a lawn, a meadow, a field of copies | `<Grass>`, `<Instances>` with `scatter()` (`bevy/meshes`) | never |
-| **looks**, seen close (under about 2 m) or a hero: appliances, tools, electronics, crockery, food | `raea gen` mesh, `tripo:H3.1` (`motion/gen`) | `raea gen check` names a script: over the triangle budget for `--seen` (decimate.py), debris or holes (repair.py), one blob where `--parts` names moving parts (split.py), no skeleton with `--rig` (rig.py) |
+| **looks**, seen close (under about 2 m) or a hero: appliances, tools, electronics, crockery, food | `raea gen` mesh, `tripo:H3.1` (`motion/gen`) | `raea check MODEL.glb` names a script: over the triangle budget for `--seen` (decimate.py), debris or holes (repair.py), one blob where `--parts` names moving parts (split.py), no skeleton with `--rig` (rig.py) |
 | **looks**, seen far, to be edited or rigged, or numerous | `raea gen` mesh, `tripo:P2` (quads) | the same checks; P2's quads rig better |
 | **looks**: an exact real asset exists under CC0 (Poly Haven, ambientCG) | `<Model>` (`bevy/assets`) | it's FBX, OBJ or .blend (convert.py), or heavier than its distance needs (decimate.py) |
 | far background | a generated picture on an `ImagePlane` | never |
 
 - Every generated row carries its real height, and for boxy things its dims (generators invent depth):
-  `raea gen mesh "..." --h 0.9 --turn 0` measures the model and fits it on the way in (`raea gen check` reports
+  `raea gen mesh "..." --h 0.9 --turn 0` measures the model and fits it on the way in (`raea check MODEL.glb` reports
   size, facing, pivot, pieces and triangles).
 - A reference picture for each generated prop uses the scan template: *Studio product photograph of a single real
   object, photorealistic, true colours, [condition], soft even diffused light, plain pale grey seamless background,
@@ -108,20 +108,20 @@ and its materials as jobs (`<Mat job="steel" />`), so a note can name it and the
    - Furniture, then heroes, then mid-size things, then clutter. Block each one out at its planned bounds first.
    - Then work each part through its levels: silhouette, then structure, then detail.
    - Build ONE of a repeated thing, check it, then pattern it.
-   - After each object, run `raea scene lint EDIT.tsx --json --part ID`. It must show nothing floating, sunk or
+   - After each object, run `raea check EDIT.tsx --only scene.contact --about ID --json`. It must show nothing floating, sunk or
      clipping. Apply its `{y, dy}` fixes in code, never by eye. Each joint in the connection map must touch.
      A thing left in the air touching nothing is an error: lower it by the distance the lint gives. What's meant to
      hang there (a balloon, a sign on wires that aren't modelled) takes `floating`; a part whose own material glows
      (a lamp's panel, a neon tube) is left alone. `posed` does the same for a lean, `allowOverlap` for a clip.
 4. **Light, practicals first.** Give every practical its real kelvin, and add fills last, weak.
-   - Check with `raea scene light EDIT.tsx --part HERO --json`.
+   - Check with `raea check EDIT.tsx --world --part HERO --json` (the light on the hero).
    - Read the EXPOSURE line `raea render` prints for every still. It gives mean luma, the 1st and 99th percentiles,
      what clips and what crushes, and the stops from mid grey.
 5. **Surfaces.** Give every material one wear recipe, at different strengths: chipped edges, dirt in gaps, dust on
    tops, grime at the floor line (`ProceduralExtension`'s `dust`, `dirt` and `edges`, or `WearExtension` on paint; see `bevy/materials`). Leave nothing a
    flat default colour. Lay out printed matter as a 2D composition, render it to a PNG, use the PNG as the map, then
    age it.
-6. **Motion, last and small.** First `raea scene stage EDIT.tsx`: it steps every frame without drawing and holds it
+6. **Motion, last and small.** First `raea check EDIT.tsx`: its scene source steps every frame without drawing and holds it
    to the checks the render fails on (3D words too small or turned too far to read, a part that snaps, a camera that
    lurches or goes in and back out, frames with almost nothing on screen). A sign nobody is meant to read takes
    `read={false}`. Then `raea render EDIT.tsx -o out/scene.mp4`: it checks its export as it ends (`raea check`).
@@ -144,9 +144,9 @@ and its materials as jobs (`<Mat job="steel" />`), so a note can name it and the
 
 ### The checks
 
-Only measured faults hold the work (raea docs/check.feature), and each says its fix: `raea scene lint` (floats and
-sinks at the feet, clips with the move that clears them, faces z-fighting in one plane), `raea gen check` on every
-generated model, `raea scene stage --clearance 0.45` on a moving camera, the render's own end checks (a part out of
+Only measured faults hold the work (raea docs/check.feature), and each says its fix: `raea check`'s scene.contact (floats and
+sinks at the feet, clips with the move that clears them, faces z-fighting in one plane), `raea check MODEL.glb` on every
+generated model, `raea check EDIT.tsx --only scene.clearance --clearance 0.45` on a moving camera, the render's own end checks (a part out of
 place or under its planned detail, light that jumps or boils), and the deliverables' counts. How it should look is
 this guide's, the brief's and the target's, read while you build: nothing grades it after.
 
@@ -162,7 +162,7 @@ this guide's, the brief's and the target's, read while you build: nothing grades
 
 - Fixed cameras and a clay pass are what every strong source judges on. Colour hides bad form, and a moving camera
   hides regressions.
-- Measured checks (lint, light, exposure, gen check) catch what eyes miss: a 3 cm float, a fridge at 4 m tall, a
+- Measured checks (raea check's scene and mesh sources, exposure) catch what eyes miss: a 3 cm float, a fridge at 4 m tall, a
   frame two stops under.
 
 ## Common mistakes

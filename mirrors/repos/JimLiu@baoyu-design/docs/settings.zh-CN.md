@@ -21,6 +21,7 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 | Claude Code、Codex、Cursor、GitHub Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、Kimi Work、MiniMax Code、DeepSeek Harness | `workspace` | 实测过的几个在常用模式下，往工作文件夹之外写文件要先确认，或者直接被拒（见[下文](#让你的应用能写-open-artifacts-文件夹)）；其余几个在实测之前保持一致。 |
 | 网页版 ChatGPT（`open-artifacts chatgpt`） | `workspace` | 这个连接器按路径区分自己的作品。 |
 | Pi、OMP、Hermes Agent、`open-artifacts` 命令行、没有 profile 的应用 | `home` | 没有东西拦着写。 |
+| OpenCode | `home` | 它的 profile 没有设默认值；OpenCode 2 的默认策略让 agent 往项目外写文件时不询问。如果你自己的 `permissions` 让 `external_directory` 询问，在它们之后加上 `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }`（[OpenCode](../plugins/opencode/README.zh-CN.md#作品放在哪里)）。 |
 | 用 `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon 的应用 | 始终 `workspace` | 受限的 daemon 把所有文件夹都留在工作区里，任何设置和调用都改不了。 |
 
 如果是应用的默认值让作品落进了 Git 检出目录，而且 `artifacts/` 这个文件夹是 Open Artifacts 这次新建的，它会同时
@@ -85,7 +86,7 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 | Cursor CLI | 没找到：`--add-dir` 不起作用。`--force` 放开所有写入。 | 2026.11.13 |
 | Pi | 不用设置。 | 1.6.1 |
 
-以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、Kimi Work、MiniMax Code、DeepSeek Harness、OMP、各应用交互界面里的
+以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、Kimi Work、MiniMax Code、DeepSeek Harness、OMP、OpenCode、各应用交互界面里的
 确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。Open Artifacts 不会替你改别的应用的权限设置。
 
 作品的文件夹在 agent 的工作文件夹之外时，新建的结果里会说明。写不进去的 agent 仍然可以填内容：
@@ -125,6 +126,11 @@ daemon 往它的终端输入固定的一行，它的这一轮就开始了：
 以及两次运行 `agents install doubao` 之间最多保留 10 分钟、只有你能读的 `agent-plugins/.doubao-sign-in.json`，用来完成豆包的登录；Kimi Work 是登记到它个人插件里的文件夹 `agent-plugins/kimi`，`agents update` 会按新版本重新组装它），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
 某个操作写它时会加锁（`installs.json.lock`）。别手动改，交给这条命令：见
 [安装与升级](../plugins/README.md#install-and-upgrade)。
+
+环境变量 `OPEN_ARTIFACTS_NODE` 也不是设置：它是 OpenCode 插件用来启动 daemon 的 `node`（22.18 及以上）的路径。OpenCode
+的可执行文件是用 Bun 构建的，所以插件自己找 Node.js：先看这个变量，再找 `PATH` 上的 `node`、登录 shell 找到的那个，
+以及常见位置（[OpenCode](../plugins/opencode/README.zh-CN.md#它怎样启动-daemon)）。这些地方都没有够新的 Node.js 时，
+在 OpenCode 启动的环境里设置它。
 
 ### 项目的文件
 
@@ -306,6 +312,35 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 上的账户，由浏览器直接调用接口，从不经过站点的服务器（接口必须允许来自这个站点的调用，即 CORS）。选**只在这个标签页用，
 不保存**，密钥就只留在这个标签页的内存里。你的许可和用量也存在浏览器里，退出登录会先忘掉这个账户的密钥。只有在这个站点上你自己拥有的作品里，才能按类型或对所有作品允许。站点的运营者可以
 关掉这项功能，或限定可用的接口（[自托管](hosting.zh-CN.md)）。站点上的页面用不了连接器。
+
+## 从另一台电脑打开：只要一个端口
+
+Open Artifacts 跑在你不在跟前的电脑上（没有屏幕的服务器，用 SSH 或 Tailscale 这样的私有网络连过去）时，你在自己电脑的
+浏览器里经一个转发的端口打开它的页面。一个端口就够了，就是 daemon 的端口（`serverPort`，没改过就是 4800）：首页、每个
+作品的页面和每个内置类型的编辑器都经过它。
+
+```bash
+ssh -N -L 4800:127.0.0.1:4800 you@server      # 在你的电脑上运行，然后打开 http://127.0.0.1:4800/
+```
+
+你这边换一个端口也一样（`-L 4801:127.0.0.1:4800`，然后打开 `http://127.0.0.1:4801/`）：页面跟着浏览器用的端口走。地址
+必须是 `127.0.0.1` 或 `localhost`；别的名字 daemon 一律拒绝，比如服务器在私有网络里的地址。自己的网页界面里显示页面的
+agent 应用（DeepSeek Harness 的 `dsh web`）给页面的是 daemon 自己的地址：这时两边要用同一个端口号，应用自己的端口另外转发。
+
+每个类型的编辑器、每个页面仍各用自己的源：`<类型>.type.localhost` 和 `<作品 id>.frame.localhost`。浏览器把这些名字送到
+回环地址，所以它们也走这条转发，daemon 再交给类型的服务器。一个页面存在浏览器里的东西，别的页面读不到。
+
+- **转发就是钥匙。** 谁连得上转发的端口，谁就是整个作品库的主人，和坐在服务器前一样。让它只在你电脑的回环地址上，
+  `ssh -L` 不另给地址时就是这样。
+- **自己启动程序的类型**（`entry.start`）：程序在就绪行里说它认名字（`localNames: true`；`@openartifactsai/server-sdk`
+  的 `serve()` 设了 `localNames` 选项就会说）时，也经 daemon 的端口；否则页面在程序自己的端口上，要单独转发，和指向本机
+  地址的 `entry.url` 一样。
+- **编辑器存在浏览器里的东西会从头来一次**（上次看到第几页、面板宽度）：它们属于编辑器新的源。作品本身是服务器上的
+  文件，不受影响。
+- **想回到**每个类型服务器各用自己端口的地址，启动 daemon（或启动它的 agent 应用）时设
+  `OPEN_ARTIFACTS_EDITOR_ADDRESSES=ports`。
+- 服务器没有屏幕时，在页面里导出的文件进你浏览器的下载（[导出的文件存到哪里](artifact-types.zh-CN.md#导出的文件存到哪里)）。
+  要分享给同一网络里的其他人，用分享面板里的**这个网络**（[分享](sharing.zh-CN.md)）。
 
 ## 检查：`open-artifacts doctor`
 

@@ -47,7 +47,7 @@ and how to check it.
 | 4. The library | Cards or a list from artifact events | Cards under messages, or your own artifact list | As above |
 
 The shipped integrations sit at these levels: Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode,
-Devin, WorkBuddy, Kimi Work and MiniMax Code are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`) and OMP (`plugins/omp`) are full adapters on the kit;
+Devin, WorkBuddy, Kimi Work and MiniMax Code are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`), OMP (`plugins/omp`) and OpenCode (`plugins/opencode`) are full adapters on the kit;
 Hermes Agent (`plugins/hermes`) is a full adapter in Python over `open-artifacts harness --stdio`; Doubao Work
 (`plugins/doubao`) is level 0, a skill whose launcher runs the command line.
 [`plugins/README.md`](../plugins/README.md) lists them.
@@ -337,6 +337,9 @@ to open in the computer's browser, for a view that opens no tabs. To show an art
 with no agent asking, call `oa.view(url)` (feature `view.open`). [Embedding](integrating/embedding.md) has the whole
 list and a webview checklist; [embed reference](spec/embed.md) has every message.
 
+Save `onPlace` fragments by artifact. Passing the whole fragment to `goto` preserves the cut and
+watch mode of an embedded Motion film. Clear that artifact's saved place when the fragment is empty.
+
 - **What the person sees:** the page opens beside the chat; **Ask** goes to your session; thumbnails appear in the
   library.
 - **Check:** `main.mjs` prints `opened in-host` when your `open` callback took the page; your view loads only origins in
@@ -459,8 +462,8 @@ session variable, its hook format, and more. Profiles come from three places:
 | `shipped` | `packages/daemon/harnesses/<name>.json` in the runtime | Open Artifacts' release | the defaults |
 
 Your adapter may report almost everything about itself. It may never set `nudge`, `start`, `mcp`, `skillsDir`,
-`sessionWorkspace`, `source` or `name`: `nudge`, `start` and `sessionWorkspace` make the daemon run a program or read
-files, so only a file on disk that ships with Open Artifacts or that the person added may say them. A reported profile
+`sessionWorkspace`, `sessionInfo`, `source` or `name`: `nudge`, `start`, `sessionWorkspace` and `sessionInfo` make the
+daemon run a program or read files, so only a file on disk that ships with Open Artifacts or that the person added may say them. A reported profile
 never overwrites the person's own file. [Profile reference](spec/profile.md) lists every field.
 
 An app with no adapter can still be offered as "New session" for an artifact no session owns: its profile's `start`
@@ -515,5 +518,5 @@ and the Shell still take the older names, and send them to a peer that speaks on
 | Every host ↔ Shell message | [spec/embed.md](spec/embed.md) |
 | Every profile field | [spec/profile.md](spec/profile.md) |
 | Runnable examples | [examples/README.md](../examples/README.md) |
-| A full adapter of a terminal agent, on the kit (Pi, OMP) | [plugins/pi](../plugins/pi/README.md), [plugins/omp](../plugins/omp/README.md) |
+| A full adapter of a terminal agent, on the kit (Pi, OMP, OpenCode) | [plugins/pi](../plugins/pi/README.md), [plugins/omp](../plugins/omp/README.md), [plugins/opencode](../plugins/opencode/README.md) |
 | A full adapter in Python, over `harness --stdio` (Hermes Agent) | [plugins/hermes](../plugins/hermes/README.md) |

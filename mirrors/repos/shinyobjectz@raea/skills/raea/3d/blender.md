@@ -11,16 +11,16 @@ Go to Blender only when a check names a script. Each of these findings carries i
 
 | the check says | found by | the script |
 |---|---|---|
-| a format raea can't load (FBX, OBJ, .blend, STL, PLY) | `raea gen check`, `raea scene lint` | `convert.py` |
-| more triangles than its distance from the camera can show (150 000 at 1 m or closer, falling with the square of the distance, never under 2 000) | `raea gen check --seen M`, `raea scene lint` (its distance from the camera) | `decimate.py` |
-| loose debris, holes, edges shared by three faces, when it must be solid | `raea gen check --solid` | `repair.py` |
-| fewer pieces than the parts the brief says move (a vise's jaw, a lid, a door) | `raea gen check --parts jaw,body` | `split.py` |
+| a format raea can't load (FBX, OBJ, .blend, STL, PLY) | `raea check MODEL.glb`, `raea check EDIT.tsx` (scene.contact) | `convert.py` |
+| more triangles than its distance from the camera can show (150 000 at 1 m or closer, falling with the square of the distance, never under 2 000) | `raea check MODEL.glb --seen M`, `raea check EDIT.tsx` (scene.contact: its distance from the camera) | `decimate.py` |
+| loose debris, holes, edges shared by three faces, when it must be solid | `raea check MODEL.glb --solid` | `repair.py` |
+| fewer pieces than the parts the brief says move (a vise's jaw, a lid, a door) | `raea check MODEL.glb --parts jaw,body` | `split.py` |
 | it needs textures, but a solid only has box UVs | `raea make solid info` (the file exports `needs = { textured: true }`) | `raea make solid export`, then `bake.py --into-colour` |
-| the brief says it moves, and it has no skeleton | `raea gen check --rig` | `rig.py` |
+| the brief says it moves, and it has no skeleton | `raea check MODEL.glb --rig` | `rig.py` |
 | a cloth lies on or hangs from something | the brief | `cloth.py` |
 
 Never use Blender yourself for layout, cameras, lights, final materials or animation timing: those are TSX, where
-they are frame-pure and checked (`raea scene lint`, `raea scene light`, the review sheets). "I know bpy" is no reason to model
+they are frame-pure and checked (`raea check`'s scene.contact and scene.light, the review sheets). "I know bpy" is no reason to model
 something in Blender: a thing defined by numbers is a solid, and one defined by its looks is generated or downloaded.
 
 A gap in solids (a fillet it can't make, real UVs) goes through `raea make solid export`, then a script. Log it in the
@@ -31,12 +31,13 @@ project's `review/NOTES.md` as a gap to build into solids, so the workaround doe
 - Each step is a script in the project's `blender/` folder, run with `raea blender run blender/X.py IN OUT ARGS`
   (or a `.ts` one, below).
   The first time you name a library script that isn't in the project, raea copies it there from
-  `skills/raea/3d/blender/`. From then on it is the project's script, to edit for this project.
+  `skills/raea/3d/blender/`, with `_step.py` (the arguments, licence sidecar, loading and saving the library's
+  scripts share) when the folder lacks it. From then on they are the project's scripts, to edit for this project.
 - Re-run the step whenever its source changes. The `.glb` in `media/` is output, never edited by hand.
 - The script reads its arguments after `--` (`sys.argv`). It writes one `.glb` plus the licence sidecar
   (`OUT.glb.json`, with a `steps` list appended for each step), and fails loudly: it prints `FAILED  X.py: why` and
   exits 1, and `raea blender run` then fails too.
-- Check every output with `raea gen check OUT.glb` (same flags as the finding) before a scene uses it.
+- Check every output with `raea check OUT.glb` (same flags as the finding) before a scene uses it.
 - `raea make solid export FILE.ts -o media/X.glb [--set k=v,...] [--part NAME] [--colour #RRGGBB]` writes a solid as one
   `.glb` for a script. It refuses an empty solid or one `raea make solid info` finds an error in, then reads the file back
   and checks the volume, pieces and box against the solid. The solid stays the source: export it again when it changes.
@@ -104,7 +105,7 @@ Where it reads differently from Python:
 ## The scripts (`skills/raea/3d/blender/`)
 
 Points and boxes are in raea's frame (metres, y up, z toward the viewer, the model's own space: the box
-`raea gen check` reports).
+`raea check MODEL.glb` reports).
 
 - `convert.py IN OUT.glb [--textures DIR] [--unit auto|m|cm|mm] [--max-texture 2048]`: FBX, OBJ, .blend, STL or
   PLY to `.glb`. Applies rotation and scale. `auto` takes a model whose biggest side is over 50 as centimetres. Maps
@@ -218,6 +219,6 @@ fetch from each, is `bevy/sources`.
 - Fixing an asset live and moving on: the next source change loses the fix. Put it in the script.
 - Modelling a box, a shelf or a bracket in bpy: it's a solid.
 - Decimating without `--seen`: the budget is for the distance it's seen from, not a number picked by eye.
-- Splitting by guess: read the box from `raea gen check --json`, then cut with `split.py`; check each part's
+- Splitting by guess: read the box from `raea check MODEL.glb --json`, then cut with `split.py`; check each part's
   triangles in its output.
 - Posing a rigged model by moving its mesh: the skin pulls it back. Pose it with a clip (`--pose`).

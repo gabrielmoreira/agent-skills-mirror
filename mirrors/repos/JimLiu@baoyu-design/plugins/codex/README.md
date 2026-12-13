@@ -124,6 +124,10 @@ thread's next Open Artifacts tool call. While the thread is idle, the daemon que
 with a thread open in the ChatGPT app), which starts a turn that handles the comments. A thread run only from the
 command line (`codex exec`) gets it the next time it is resumed.
 
+While the thread works on the artifact, the Shell's bar, the Ask pane and the comment thread name it by its title in
+Codex (`session_index.jsonl`), with the model and reasoning effort of its latest turn (its rollout file), to you on
+this computer only.
+
 The page opens in the app's built-in browser, which the agent opens with the page's `view_url`, not in the
 computer's browser.
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `hackerai-tech/hackerai` — 26 default patterns, 5 followed patterns, 35 file(s) materialized.
+Mirror of `hackerai-tech/hackerai` — 26 default patterns, 5 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `hackerai-tech/hackerai` — 26 default patterns, 5 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 35 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -92,12 +92,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`scripts/benchmarks/suggestions/README.md`](scripts/benchmarks/suggestions/README.md) |
 | 28 | ✓ | [`scripts/egress/README.md`](scripts/egress/README.md) |
 | 29 | ✓ | [`scripts/README.md`](scripts/README.md) |
-| 30 | ✓ | [`third_party/strix-skills/skills/README.md`](third_party/strix-skills/skills/README.md) |
-| 31 | → | [`docs/desktop-local-acceptance.md`](docs/desktop-local-acceptance.md) |
-| 32 | → | [`docs/main-merge-queue.md`](docs/main-merge-queue.md) |
-| 33 | → | [`docs/safe-local-diagnostics.md`](docs/safe-local-diagnostics.md) |
-| 34 | → | [`pull_request_template.md`](pull_request_template.md) |
-| 35 | → | [`README.md`](README.md) |
+| 30 | ✓ | [`scripts/test-accounts/README.md`](scripts/test-accounts/README.md) |
+| 31 | ✓ | [`third_party/strix-skills/skills/README.md`](third_party/strix-skills/skills/README.md) |
+| 32 | → | [`docs/desktop-local-acceptance.md`](docs/desktop-local-acceptance.md) |
+| 33 | → | [`docs/main-merge-queue.md`](docs/main-merge-queue.md) |
+| 34 | → | [`docs/safe-local-diagnostics.md`](docs/safe-local-diagnostics.md) |
+| 35 | → | [`pull_request_template.md`](pull_request_template.md) |
+| 36 | → | [`README.md`](README.md) |
 
 ---
 

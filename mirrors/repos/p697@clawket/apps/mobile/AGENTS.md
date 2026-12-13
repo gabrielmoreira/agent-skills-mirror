@@ -19,6 +19,10 @@ OpenClaw may be inspected at `../../../../openclaw` or `/Users/developer/Desktop
 
 ## Product architecture
 
+Mobile 4.0 places the existing any-platform scan and code controls before the platform grid. Desktop instructions appear only for Production, one Agent per code. Preserve legacy QR, invitation handling and the explicit platform picker for manual codes.
+
+Mobile 4.0 opens Chats from the existing roster snapshots, falling back to Agents if there are no ordinary sessions. Keep connection, Agent and session keys scoped together. Only a ready live source may drive Needs you, Working or unread counts. Hide stale or unsupported actions during recovery and keep opening a conversation behind the existing access guards. See `docs/design-system.md` for the home recipe.
+
 The stable iOS RosterController must report its current busy state to the automatic-review safe gate, including while all roster view hosts are hidden. Keep touch cancellation on every host; an already-open task must still block a later Thread-to-Roster review opportunity.
 
 The scanner's local `clawket-reserved-regions` Expo view reads active UIKit division/occlusion frames synchronously in `layoutSubviews`, including empty results and same-bounds changes. Keep new SDK symbols behind the Objective-C compile/runtime guards; older SDKs, older iOS and Catalyst report no regions. Place its observer over the unchanged camera host, never query a shared application window. Scanner controls/cutout use one available rectangle within the existing four-edge safe area; region frames already include margins. Invalidate the measured QR frame on region changes and reject same-size old native positions until measurement matches the current cutout. Do not apply this scanner-specific grouping to continuous chat content or infer regions from device identity/hinge angles.
@@ -329,6 +333,8 @@ Bubble materials apply opacity only to the Agent's bubble; the user's solid acce
 
 ### Roster primary add action
 
+The home header shows Chats at rest. Recovery and connection actions replace that title. Compose beside Search opens the active computer’s project picker or an unlocked Agent list only when the live adapter supports creation. Do not scan projects before a tap. Check the adapter and access again before creation and before navigation. A dismissed or stale sheet cannot navigate. This action is separate from adding a connection.
+
 The roster add entry is a persistent bottom-right ink FloatingButton with the primary size (64 points, 32-point plus). Keep 24-point safe-area offsets and enough list-bottom clearance to scroll the last row fully above it. Header retains Search; preserve the existing add menu, capability checks and subscription handoff. Other floating controls retain their 44-point default.
 
 While the user is not subscribed, the header shows `ProEntryButton` directly after the account button: a 32-point component-owned ink capsule whose hitSlop restores the 44-point target (20-point `Companion` in `inverse` tone playing the `curious` loop + `Pro` in `secondary` semibold) with the shared ink floating chrome and press scale, 8 points from the account control. The Companion keeps its background, reduced-motion and unmount cancellation. It is the one text badge allowed in a header, never overlays the account button, and disappears entirely once subscribed. It opens the shared Pro paywall and never gates roster content itself.
@@ -552,6 +558,8 @@ Pi platform identity uses the bundled official artwork through `PlatformMark`, p
 The official Pi Preview Registry is environment-checked like OpenClaw/Hermes Preview. Its explicit Registry QR requires Debug Mode and Preview selection; the default Pi six-digit entry still targets the production Registry.
 
 ## Codex conversations
+
+The desktop text queue requires exact `sessionQueue: 1` health and live `canQueue: true` on a native, nonarchived conversation held by its computer. Retire the permission on ownership recheck and never restore it from disk. The normal composer stays read-only and copy/quit remain explicit alternatives. Only the separate queue action may call `chat.queue`. A timeout or disconnect permits only a receipt lookup by the original key. A queued receipt triggers a scoped history refresh and never creates an optimistic message, run or completion.
 
 Confirmed reset/delete failures use the session panel’s scoped failure notice and retain the conversation for explicit retry. Discard late errors after the panel or connection scope changes; honor backend-provided `allowedActions` rather than globally forbidding active-session actions.
 

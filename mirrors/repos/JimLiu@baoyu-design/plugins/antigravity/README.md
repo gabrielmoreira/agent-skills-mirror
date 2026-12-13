@@ -121,6 +121,14 @@ artifact, and shows Antigravity's final reply in the Ask pane when `Stop` ends t
 `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}`). When the app is not running, the comments wait for
 the conversation's next turn.
 
+The page says which conversation works on it and with what: the Shell's bar (**Antigravity is working · <title> ·
+Gemini 4 Carbon (High)**), the Ask pane and the comment thread being worked on name the conversation by its title in
+Antigravity, the model of its latest step and its thinking level, as Antigravity's own model picker names them. The
+title comes from the running app, the model from the conversation's log
+(`~/.gemini/antigravity/brain/<id>/.system_generated/logs/transcript.jsonl`). In a doc, the agent's caret waits at the
+end of the thread's text, with its name, until the agent starts writing; then it follows what it writes. Only you see
+this, on this computer: a page shared to the web never gets it.
+
 ## New session from an artifact's page
 
 An artifact no session owns (one you made on the home page, or a folder you opened) can be handed to a new Antigravity

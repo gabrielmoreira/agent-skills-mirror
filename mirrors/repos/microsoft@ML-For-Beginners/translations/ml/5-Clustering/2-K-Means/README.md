@@ -1,0 +1,254 @@
+# K-Means ക്ലസ്റ്ററിംഗ്
+
+## [പാഠത്തിന് മുമ്പുള്ള ക്വിസ്](https://ff-quizzes.netlify.app/en/ml/quiz/29)
+
+ഈ പാഠത്തിൽ, നിങ്ങൾ മുമ്പ് ഇറക്കുമതി ചെയ്ത നൈജീരിയൻ സംഗീത ഡാറ്റാസെറ്റ് ഉപയോഗിച്ച് Scikit-learn-ൽ ക്ലസ്റ്ററുകൾ സൃഷ്ടിക്കുന്നത് പഠിക്കും. ക്ലസ്റ്ററിംഗിനായുള്ള K-Means-ന്റെ അടിസ്ഥാനകാര്യങ്ങൾ നാം പരിചയപ്പെടും. മുൻ പാഠത്തിൽ പഠിച്ചതുപോലെ, ക്ലസ്റ്ററുകൾ ഉപയോഗിച്ച് പ്രവർത്തിക്കാൻ നിരവധി മാർഗങ്ങളുണ്ട്; നിങ്ങൾ ഉപയോഗിക്കുന്ന രീതി നിങ്ങളുടെ ഡാറ്റയെ ആശ്രയിച്ചിരിക്കും എന്ന കാര്യം ഓർക്കുക. ഏറ്റവും സാധാരണമായ ക്ലസ്റ്ററിംഗ് സാങ്കേതികതയായതിനാൽ നാം K-Means പരീക്ഷിക്കും. തുടങ്ങാം!
+
+നിങ്ങൾ പഠിക്കുന്ന പദങ്ങൾ:
+
+- സിലൂറ്റ് സ്കോറിംഗ്
+- എൽബോ രീതി
+- ഇനർഷ്യ
+- വ്യത്യാസം
+
+## ആമുഖം
+
+[K-Means ക്ലസ്റ്ററിംഗ്](https://wikipedia.org/wiki/K-means_clustering) സിഗ്നൽ പ്രോസസ്സിംഗ് മേഖലയിലെ ഒരു രീതിയാണ്. നിരീക്ഷണങ്ങളുടെ ഒരു ശ്രേണി ഉപയോഗിച്ച് ഡാറ്റയുടെ ഗ്രൂപ്പുകളെ 'k' ക്ലസ്റ്ററുകളായി വിഭജിക്കാനും വേർതിരിക്കാനും ഇത് ഉപയോഗിക്കുന്നു. ഓരോ നിരീക്ഷണവും ഒരു ഡാറ്റാ പോയിന്റിനെ അതിന് ഏറ്റവും അടുത്തുള്ള 'ശരാശരി'യിലേക്കോ ക്ലസ്റ്ററിന്റെ കേന്ദ്രബിന്ദുവിലേക്കോ കൂട്ടിച്ചേർക്കാൻ സഹായിക്കുന്നു.
+
+ക്ലസ്റ്ററുകളെ ഇങ്ങനെ ദൃശ്യവൽക്കരിക്കാം: [വോറോനോയ് ഡയഗ്രങ്ങൾ](https://wikipedia.org/wiki/Voronoi_diagram), അവയിൽ ഒരു ബിന്ദു (അല്ലെങ്കിൽ 'സീഡ്') അതുമായി ബന്ധപ്പെട്ട മേഖലയുമുണ്ട്. 
+
+![വോറോനോയ് ഡയഗ്രം](../../../../translated_images/ml/voronoi.1dc1613fb0439b95.webp)
+
+> ഇൻഫോഗ്രാഫിക്: [Jen Looper](https://twitter.com/jenlooper)
+
+K-Means ക്ലസ്റ്ററിംഗ് പ്രക്രിയ [മൂന്ന് ഘട്ടങ്ങളിലായാണ് നടക്കുന്നത്](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+
+1. ഡാറ്റാസെറ്റിൽ നിന്ന് സാമ്പിൾ എടുത്ത് അൽഗോരിതം k എണ്ണം കേന്ദ്രബിന്ദുക്കൾ തിരഞ്ഞെടുക്കുന്നു. അതിനുശേഷം, ഇത് ആവർത്തിക്കുന്നു:
+    1. ഓരോ സാമ്പിളും ഏറ്റവും അടുത്ത സെൻട്രോയിഡിലേക്ക് നിയോഗിക്കുന്നു.
+    2. മുമ്പത്തെ സെൻട്രോയിഡുകൾക്ക് നിയോഗിച്ച എല്ലാ സാമ്പിളുകളുടെയും ശരാശരി മൂല്യം എടുത്ത് പുതിയ സെൻട്രോയിഡുകൾ സൃഷ്ടിക്കുന്നു.
+    3. തുടർന്ന്, പുതിയതും പഴയതുമായ സെൻട്രോയിഡുകൾക്കിടയിലെ വ്യത്യാസം കണക്കാക്കി സെൻട്രോയിഡുകൾ സ്ഥിരമാകുന്നതുവരെ ഇത് ആവർത്തിക്കുന്നു.
+
+K-Means ഉപയോഗിക്കുന്നതിന്റെ ഒരു പരിമിതി, സെൻട്രോയിഡുകളുടെ എണ്ണമായ 'k' നിങ്ങൾ നിശ്ചയിക്കേണ്ടതുണ്ട് എന്നതാണ്. ഭാഗ്യവശാൽ, 'എൽബോ രീതി' 'k'-യ്ക്ക് അനുയോജ്യമായ ഒരു പ്രാരംഭ മൂല്യം കണക്കാക്കാൻ സഹായിക്കുന്നു. ഉടൻതന്നെ നിങ്ങൾ ഇത് പരീക്ഷിക്കും.
+
+## മുൻവ്യവസ്ഥ
+
+ഈ പാഠത്തിൽ നിങ്ങൾ പ്രവർത്തിക്കുന്നത് [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) കഴിഞ്ഞ പാഠത്തിൽ നിങ്ങൾ ചെയ്ത ഡാറ്റ ഇറക്കുമതിയും പ്രാഥമിക ശുദ്ധീകരണവും ഉൾക്കൊള്ളുന്ന ഫയലിലാണ്.
+
+## വ്യായാമം - തയ്യാറെടുപ്പ്
+
+ആദ്യം, ഗാനങ്ങളുടെ ഡാറ്റ വീണ്ടും പരിശോധിക്കുക.
+
+1. ഓരോ കോളത്തിനും ബോക്സ് പ്ലോട്ട് സൃഷ്ടിക്കാൻ `boxplot()` വിളിക്കുക:
+
+    ```python
+    plt.figure(figsize=(20,20), dpi=200)
+    
+    plt.subplot(4,3,1)
+    sns.boxplot(x = 'popularity', data = df)
+    
+    plt.subplot(4,3,2)
+    sns.boxplot(x = 'acousticness', data = df)
+    
+    plt.subplot(4,3,3)
+    sns.boxplot(x = 'energy', data = df)
+    
+    plt.subplot(4,3,4)
+    sns.boxplot(x = 'instrumentalness', data = df)
+    
+    plt.subplot(4,3,5)
+    sns.boxplot(x = 'liveness', data = df)
+    
+    plt.subplot(4,3,6)
+    sns.boxplot(x = 'loudness', data = df)
+    
+    plt.subplot(4,3,7)
+    sns.boxplot(x = 'speechiness', data = df)
+    
+    plt.subplot(4,3,8)
+    sns.boxplot(x = 'tempo', data = df)
+    
+    plt.subplot(4,3,9)
+    sns.boxplot(x = 'time_signature', data = df)
+    
+    plt.subplot(4,3,10)
+    sns.boxplot(x = 'danceability', data = df)
+    
+    plt.subplot(4,3,11)
+    sns.boxplot(x = 'length', data = df)
+    
+    plt.subplot(4,3,12)
+    sns.boxplot(x = 'release_date', data = df)
+    ```
+
+    ഈ ഡാറ്റയിൽ കുറച്ച് ശബ്ദമുണ്ട്: ഓരോ കോളവും ബോക്സ് പ്ലോട്ടായി നിരീക്ഷിക്കുമ്പോൾ, അതിരുവിട്ട മൂല്യങ്ങൾ കാണാം.
+
+    ![outliers](../../../../translated_images/ml/boxplots.8228c29dabd0f292.webp)
+
+ഡാറ്റാസെറ്റിലൂടെ കടന്ന് ഈ അതിരുവിട്ട മൂല്യങ്ങൾ നീക്കംചെയ്യാം, എന്നാൽ അങ്ങനെ ചെയ്താൽ ഡാറ്റ വളരെ പരിമിതമായിത്തീരും.
+
+1. ഇപ്പോൾ, ക്ലസ്റ്ററിംഗ് വ്യായാമത്തിന് ഉപയോഗിക്കേണ്ട കോളങ്ങൾ തിരഞ്ഞെടുക്കുക. സമാനമായ പരിധിയുള്ളവ തിരഞ്ഞെടുക്കുക; കൂടാതെ `artist_top_genre` കോളത്തെ സംഖ്യാത്മക ഡാറ്റയായി എൻകോഡ് ചെയ്യുക:
+
+    ```python
+    from sklearn.preprocessing import LabelEncoder
+    le = LabelEncoder()
+    
+    X = df.loc[:, ('artist_top_genre','popularity','danceability','acousticness','loudness','energy')]
+    
+    y = df['artist_top_genre']
+    
+    X['artist_top_genre'] = le.fit_transform(X['artist_top_genre'])
+    
+    y = le.transform(y)
+    ```
+
+1. ഇപ്പോൾ എത്ര ക്ലസ്റ്ററുകൾ ലക്ഷ്യമിടണമെന്ന് തിരഞ്ഞെടുക്കണം. ഡാറ്റാസെറ്റിൽ നിന്ന് വേർതിരിച്ചെടുത്തത് 3 പാട്ട് വിഭാഗങ്ങളാണെന്ന് നിങ്ങൾക്കറിയാം, അതിനാൽ 3 പരീക്ഷിക്കാം:
+
+    ```python
+    from sklearn.cluster import KMeans
+    
+    nclusters = 3 
+    seed = 0
+    
+    km = KMeans(n_clusters=nclusters, random_state=seed)
+    km.fit(X)
+    
+    # Predict the cluster for each data point
+    
+    y_cluster_kmeans = km.predict(X)
+    y_cluster_kmeans
+    ```
+
+പ്രവചിച്ച ക്ലസ്റ്ററുകൾ കാണിക്കുന്ന ഒരു അറേ പ്രിന്റ് ചെയ്തതായി കാണാം (0, 1, അല്ലെങ്കിൽ 2) ഡാറ്റാഫ്രെയിമിലെ ഓരോ വരിക്കും.
+
+1. ഈ അറേ ഉപയോഗിച്ച് ഒരു 'സിലൂറ്റ് സ്കോർ' കണക്കാക്കുക:
+
+    ```python
+    from sklearn import metrics
+    score = metrics.silhouette_score(X, y_cluster_kmeans)
+    score
+    ```
+
+## സിലൂറ്റ് സ്കോർ
+
+1-നോട് അടുത്ത സിലൂറ്റ് സ്കോർ നോക്കുക. ഈ സ്കോർ -1 മുതൽ 1 വരെ വ്യത്യാസപ്പെടും. സ്കോർ 1 ആണെങ്കിൽ, ക്ലസ്റ്റർ സാന്ദ്രവും മറ്റ് ക്ലസ്റ്ററുകളിൽ നിന്ന് നന്നായി വേർതിരിക്കപ്പെട്ടതുമാണ്. 0-നടുത്തുള്ള മൂല്യം, സമീപ ക്ലസ്റ്ററുകളുടെ തീരുമാന അതിർത്തിയോട് വളരെ അടുത്തുള്ള സാമ്പിളുകളോടുകൂടിയ ഓവർലാപ്പ് ചെയ്യുന്ന ക്ലസ്റ്ററുകളെയാണ് സൂചിപ്പിക്കുന്നത്. [(ഉറവിടം)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+
+നമ്മുടെ സ്കോർ **.53**, ആയതിനാൽ ഇത് മധ്യത്തിലാണ്. നമ്മുടെ ഡാറ്റ ഈ തരത്തിലുള്ള ക്ലസ്റ്ററിംഗിന് പ്രത്യേകിച്ച് അനുയോജ്യമല്ലെന്ന് ഇത് സൂചിപ്പിക്കുന്നു, എങ്കിലും നമുക്ക് തുടരാം.
+
+### വ്യായാമം - ഒരു മോഡൽ നിർമ്മിക്കുക
+
+1. ഇറക്കുമതി ചെയ്യുക `KMeans` ക്ലസ്റ്ററിംഗ് പ്രക്രിയ ആരംഭിക്കുക.
+
+    ```python
+    from sklearn.cluster import KMeans
+    wcss = []
+    
+    for i in range(1, 11):
+        kmeans = KMeans(n_clusters = i, init = 'k-means++', random_state = 42)
+        kmeans.fit(X)
+        wcss.append(kmeans.inertia_)
+    
+    ```
+
+    ഇവിടെ വിശദീകരിക്കേണ്ട ചില ഭാഗങ്ങളുണ്ട്.
+
+    > 🎓 range: These are the iterations of the clustering process
+
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
+
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
+
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
+
+### എൽബോ രീതി
+
+മുമ്പ്, നിങ്ങൾ 3 പാട്ട് വിഭാഗങ്ങളെയാണ് ലക്ഷ്യമിടുന്നതെന്നതിനാൽ 3 ക്ലസ്റ്ററുകൾ തിരഞ്ഞെടുക്കണമെന്ന് അനുമാനിച്ചിരുന്നു. എന്നാൽ അത് ശരിയാണോ?
+
+1. 'എൽബോ രീതി' ഉപയോഗിച്ച് ഉറപ്പാക്കുക.
+
+    ```python
+    plt.figure(figsize=(10,5))
+    sns.lineplot(x=range(1, 11), y=wcss, marker='o', color='red')
+    plt.title('Elbow')
+    plt.xlabel('Number of clusters')
+    plt.ylabel('WCSS')
+    plt.show()
+    ```
+
+    ഉപയോഗിക്കുക `wcss` മുമ്പത്തെ ഘട്ടത്തിൽ സൃഷ്ടിച്ച വേരിയബിൾ ഉപയോഗിച്ച്, എൽബോയിലെ 'വളവ്' എവിടെയാണെന്ന് കാണിക്കുന്ന ഒരു ചാർട്ട് സൃഷ്ടിക്കുക. അതാണ് ക്ലസ്റ്ററുകളുടെ ഏറ്റവും അനുയോജ്യമായ എണ്ണം സൂചിപ്പിക്കുന്നത്. ഒരുപക്ഷേ അത് **ആണ്** 3!
+
+    ![elbow method](../../../../translated_images/ml/elbow.72676169eed744ff.webp)
+
+## വ്യായാമം - ക്ലസ്റ്ററുകൾ പ്രദർശിപ്പിക്കുക
+
+1. മൂന്ന് ക്ലസ്റ്ററുകൾ സജ്ജമാക്കി, ഈ പ്രക്രിയ വീണ്ടും പരീക്ഷിച്ച് ക്ലസ്റ്ററുകൾ ഒരു സ്കാറ്റർപ്ലോട്ടായി പ്രദർശിപ്പിക്കുക:
+
+    ```python
+    from sklearn.cluster import KMeans
+    kmeans = KMeans(n_clusters = 3)
+    kmeans.fit(X)
+    labels = kmeans.predict(X)
+    plt.scatter(df['popularity'],df['danceability'],c = labels)
+    plt.xlabel('popularity')
+    plt.ylabel('danceability')
+    plt.show()
+    ```
+
+1. മോഡലിന്റെ കൃത്യത പരിശോധിക്കുക:
+
+    ```python
+    labels = kmeans.labels_
+    
+    correct_labels = sum(y == labels)
+    
+    print("Result: %d out of %d samples were correctly labeled." % (correct_labels, y.size))
+    
+    print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
+    ```
+
+    ഈ മോഡലിന്റെ കൃത്യത അത്ര നല്ലതല്ല; ക്ലസ്റ്ററുകളുടെ ആകൃതി അതിന്റെ കാരണം സംബന്ധിച്ച് സൂചന നൽകുന്നു. 
+
+    ![clusters](../../../../translated_images/ml/clusters.b635354640d8e4fd.webp)
+
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
+
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
+
+    ![problem models](../../../../translated_images/ml/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
+
+## വ്യത്യാസം
+
+വ്യത്യാസം എന്നത് "ശരാശരിയിൽ നിന്നുള്ള വർഗ്ഗമാക്കിയ വ്യത്യാസങ്ങളുടെ ശരാശരി" എന്നാണ് നിർവചിക്കുന്നത് [(ഉറവിടം)](https://www.mathsisfun.com/data/standard-deviation.html). ഈ ക്ലസ്റ്ററിംഗ് പ്രശ്നത്തിന്റെ പശ്ചാത്തലത്തിൽ, നമ്മുടെ ഡാറ്റാസെറ്റിലെ സംഖ്യകൾ ശരാശരിയിൽ നിന്ന് കുറച്ചധികം വ്യതിചലിക്കുന്നതിനെയാണ് ഇത് സൂചിപ്പിക്കുന്നത്. 
+
+✅ ഈ പ്രശ്നം പരിഹരിക്കാനുള്ള എല്ലാ വഴികളെക്കുറിച്ചും ചിന്തിക്കാൻ പറ്റിയ സമയമാണിത്. ഡാറ്റ കുറച്ചുകൂടി ക്രമീകരിക്കണോ? വ്യത്യസ്ത കോളങ്ങൾ ഉപയോഗിക്കണോ? മറ്റൊരു അൽഗോരിതം ഉപയോഗിക്കണോ? സൂചന: ശ്രമിക്കുക [നിങ്ങളുടെ ഡാറ്റ സ്കെയിൽ ചെയ്യുന്നത്](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) അത് നോർമലൈസ് ചെയ്യാനും മറ്റ് കോളങ്ങൾ പരീക്ഷിക്കാനും.
+
+> ആശയം കുറച്ചുകൂടി മനസ്സിലാക്കാൻ ഈ '[വ്യത്യാസ കാൽക്കുലേറ്റർ](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' പരീക്ഷിച്ചുനോക്കൂ.
+
+---
+
+## 🚀വെല്ലുവിളി
+
+ഈ നോട്ട്ബുക്കിൽ കുറച്ച് സമയം ചെലവഴിച്ച് പാരാമീറ്ററുകൾ ക്രമീകരിക്കുക. ഡാറ്റ കൂടുതൽ വൃത്തിയാക്കിക്കൊണ്ട് മോഡലിന്റെ കൃത്യത മെച്ചപ്പെടുത്താനാകുമോ (ഉദാഹരണത്തിന്, അതിരുവിട്ട മൂല്യങ്ങൾ നീക്കംചെയ്ത്)? നിർദ്ദിഷ്ട ഡാറ്റാ സാമ്പിളുകൾക്ക് കൂടുതൽ ഭാരം നൽകാൻ വെയ്റ്റുകൾ ഉപയോഗിക്കാം. മികച്ച ക്ലസ്റ്ററുകൾ സൃഷ്ടിക്കാൻ മറ്റെന്തൊക്കെ ചെയ്യാനാകും?
+
+സൂചന: നിങ്ങളുടെ ഡാറ്റ സ്കെയിൽ ചെയ്യാൻ ശ്രമിക്കുക. ഡാറ്റാ കോളങ്ങളുടെ പരിധികൾ പരസ്പരം കൂടുതൽ സാമ്യമുള്ളതാക്കാൻ സ്റ്റാൻഡേർഡ് സ്കെയിലിംഗ് ചേർക്കുന്ന കമന്റ് ചെയ്ത കോഡ് നോട്ട്ബുക്കിലുണ്ട്. സിലൂറ്റ് സ്കോർ കുറയുമ്പോഴും എൽബോ ഗ്രാഫിലെ 'വളവ്' മിനുസപ്പെടുന്നതായി കാണാം. കാരണം, ഡാറ്റ സ്കെയിൽ ചെയ്യാതെ വിടുമ്പോൾ, കുറഞ്ഞ വ്യത്യാസമുള്ള ഡാറ്റയ്ക്ക് കൂടുതൽ ഭാരം ലഭിക്കുന്നു. ഈ പ്രശ്നത്തെക്കുറിച്ച് കുറച്ചുകൂടി വായിക്കുക [ഇവിടെ](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+
+## [പാഠാനന്തര ക്വിസ്](https://ff-quizzes.netlify.app/en/ml/quiz/30)
+
+## ആവർത്തനവും സ്വയംപഠനവും
+
+K-Means സിമുലേറ്റർ ഒന്ന് പരിശോധിക്കുക [ഇതുപോലെയുള്ളത്](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). സാമ്പിൾ ഡാറ്റാ പോയിന്റുകൾ ദൃശ്യവൽക്കരിക്കാനും അവയുടെ സെൻട്രോയിഡുകൾ കണ്ടെത്താനും ഈ ഉപകരണം ഉപയോഗിക്കാം. ഡാറ്റയുടെ റാൻഡം സ്വഭാവം, ക്ലസ്റ്ററുകളുടെ എണ്ണം, സെൻട്രോയിഡുകളുടെ എണ്ണം എന്നിവ മാറ്റാം. ഡാറ്റയെ എങ്ങനെ ഗ്രൂപ്പുചെയ്യാമെന്ന് മനസ്സിലാക്കാൻ ഇത് സഹായിക്കുന്നുണ്ടോ?
+
+കൂടാതെ, നോക്കുക [K-Means-നെക്കുറിച്ചുള്ള ഈ ഹാൻഡൗട്ട്](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) Stanford-ൽ നിന്നുള്ളത്.
+
+## അസൈൻമെന്റ്
+
+[വ്യത്യസ്ത ക്ലസ്റ്ററിംഗ് രീതികൾ പരീക്ഷിക്കുക](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

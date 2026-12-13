@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `atuinsh/atuin` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
+Mirror of `atuinsh/atuin` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `atuinsh/atuin` — 26 default patterns, 0 followed patterns, 4 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 4 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,10 +59,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/skills/release/SKILL.md`](.agents/skills/release/SKILL.md) |
-| 2 | ✓ | [`.claude/skills/hunk/SKILL.md`](.claude/skills/hunk/SKILL.md) |
-| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 4 | ✓ | [`docs/root-files/llms.txt`](docs/root-files/llms.txt) |
+| 1 | ✓ | [`.agents/skills/reconsider/SKILL.md`](.agents/skills/reconsider/SKILL.md) |
+| 2 | ✓ | [`.agents/skills/release/SKILL.md`](.agents/skills/release/SKILL.md) |
+| 3 | ✓ | [`.claude/skills/hunk/SKILL.md`](.claude/skills/hunk/SKILL.md) |
+| 4 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 5 | ✓ | [`docs/root-files/llms.txt`](docs/root-files/llms.txt) |
 
 ---
 

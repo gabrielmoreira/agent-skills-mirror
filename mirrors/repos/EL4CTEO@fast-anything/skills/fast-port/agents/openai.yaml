@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare port targets"
+  short_description: "Select a suitable language for a CPU hotspot"
+  default_prompt: "Use $fast-port to compare port targets with a same-language solution."

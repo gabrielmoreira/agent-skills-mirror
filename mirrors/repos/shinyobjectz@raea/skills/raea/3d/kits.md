@@ -25,7 +25,7 @@ and the Stop hook won't let you end before it says done.
    real size, in colour and in clay. Judge on the clay: fused parts, blobs where there should be edges, and fidelity
    to the reference's shape. `raea make pick ID tripo|meshy "why"` records the pick and its reason.
 5. **Prep.** `raea make prep` fits each pick to its real size (front toward +z, bottom-centred, metres) with
-   `raea gen check`, makes a quarter-triangle `_lod1` beside it (`blender/decimate.py`), and writes a `.glb.json`
+   `raea check MODEL.glb`, makes a quarter-triangle `_lod1` beside it (`blender/decimate.py`), and writes a `.glb.json`
    sidecar for each saying how it was made (generator, why, prompt, reference, style).
 6. **Land it.** `raea make kit --name KIT` puts the kit in the workspace's `shared/components/KIT/` (else the
    project's `components/KIT/`): one component per object (`RotaryPhone.tsx`, importing its model and LOD from

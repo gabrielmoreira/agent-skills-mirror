@@ -58,6 +58,7 @@ an integer timeout of 1 to 10 seconds and no `args`, `shell`, `if` or `async`; e
   - `shell` — builds `dist/daemon/shell/` and `dist/daemon/home/` (a site's home page and, in `home/library/`, the library page the daemon serves at `/` and MCP Apps views frame)
   - `frame` — builds `dist/daemon/frame-host/`; its `client/` holds `runtime.js`, `shell.js` and `imports.js`, plus `sample.js`, `mcp.js` and `mcp-shell.js`, which a page loads only on its first `use("sample")` or `use("mcp")`
   - `dsh` — builds `plugins/dsh/` (`lib/`, the vendored daemon in `vendor/`, and the launcher `scripts/open-artifacts.mjs` that makes the folder a runtime folder); `lib/client.js` bundles the library page from `packages/library-page`, with React left to DSH's loader
+  - `opencode` — bundles `plugins/opencode/dist/gui-experimental.cjs` (`plugins/opencode/scripts/build-gui.mjs`), the OpenCode plugin's part for OpenCode Desktop's windows (its `./gui-experimental` export): `src/gui.ts` as one CommonJS file, with the modules Desktop gives a plugin (`@opencode/*`, `effect`, Solid, `electron`, `node:*`) left out. Not committed; `build-npm.mjs` requires it
   - `sea` — the single executable `dist/sea/open-artifacts-<platform>-<arch>` for this platform (`scripts/build-sea.mjs`; `--node <file>` or `OPEN_ARTIFACTS_SEA_NODE` picks the Node to embed, an official build of Node 25.5+). Never part of the full build; needs `npm run build` and `node scripts/build-skill.mjs` first.
 - `node scripts/build-plugins.mjs --only <app>` — builds one plugin (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `hermes`, `workbuddy`, `kimi`, `minimax`, `doubao`, `chatgpt`, `orca`). Pass `--no-skill` to reuse an already-built skill. `orca` carries no skill: its worker is bundled to `dist/main.mjs`. `doubao` carries its light skill and also writes `dist/plugins/open-artifacts-doubao.zip`.
 - `node scripts/build-wasm.mjs` — compiles Rust crates under `crates/` and updates committed output under `packages/wasm-*/generated/`.
@@ -66,15 +67,16 @@ an integer timeout of 1 to 10 seconds and no `args`, `shell`, `if` or `async`; e
 
 ```bash
 npm run typecheck                     # tsc -p tsconfig.json
-npm test                              # node --test across packages/*, plugins/dsh, plugins/pi, plugins/omp, plugins/doubao, plugins/hermes, plugins/zcode, plugins/orca, examples/host-plugins, examples/harness-node, examples/harness-stdio, scripts
+npm test                              # node --test across packages/*, plugins/dsh, plugins/pi, plugins/opencode, plugins/omp, plugins/doubao, plugins/hermes, plugins/zcode, plugins/orca, examples/host-plugins, examples/harness-node, examples/harness-stdio, scripts
 npm run check                         # typecheck + unit tests
 npm run e2e                           # Full E2E suite (requires npm run build first)
 npm run e2e -- --only slides,docs     # Run selected E2E suites
 npm run e2e -- --no-browser           # Skip Chrome DevTools checks (E2E_BROWSER=0)
 npm run e2e -- --keep                 # Keep temp artifact directories and print their paths
 npm run e2e -- --concurrency 4        # Suites at once (default: half the cores, 2 to 8; longest suites start first)
-npm run e2e -- --only agents          # `open-artifacts agents`: fake claude/codex/copilot/grok/hermes/pi/omp/devin on PATH, a fake WorkBuddy command line (OPEN_ARTIFACTS_WORKBUDDY_BIN), a fake Doubao dbx (OPEN_ARTIFACTS_DBX_BIN; elsewhere it names a missing file, so no real dbx or npx runs) and fake Orca, DeepSeek Harness, Doubao Work, Kimi Work and MiniMax Code apps (Kimi's `kimi-daimon` and the Node.js it runs with inside a fake `Kimi.app`; a fake `MiniMax Code.app` and its `~/.minimax`), throwaway HOME, no real app (needs the built skill)
+npm run e2e -- --only agents          # `open-artifacts agents`: fake claude/codex/copilot/grok/hermes/pi/omp/devin on PATH, a fake opencode (version 1, then 2), a fake WorkBuddy command line (OPEN_ARTIFACTS_WORKBUDDY_BIN), a fake Doubao dbx (OPEN_ARTIFACTS_DBX_BIN; elsewhere it names a missing file, so no real dbx or npx runs) and fake Orca, DeepSeek Harness, Doubao Work, Kimi Work and MiniMax Code apps (Kimi's `kimi-daimon` and the Node.js it runs with inside a fake `Kimi.app`; a fake `MiniMax Code.app` and its `~/.minimax`), throwaway HOME, no real app (needs the built skill)
 npm run e2e -- --only doubao          # The Doubao Work plugin's ZIP, unpacked where Doubao puts a skill and run in a task folder: its launcher downloads this build's runtime from a fake npm registry (needs the built skill; no network)
+npm run e2e -- --only opencode        # The OpenCode plugin (`plugins/opencode`) in the real OpenCode 2 when one is installed; skipped otherwise (its case (g) needs `npm run build -- --only opencode`)
 npm run e2e -- --only minimax         # The MiniMax Code plugin the skill carries, copied to ~/.minimax/plugins/open-artifacts and run as MiniMax Code runs it: hooks through the system shell, from a read-only copy of the plugin, with MiniMax's input and variables, the MCP server once in the home folder with --no-workspace (needs `npm run build` and the built skill; no network)
 npm run e2e -- --only harness-compat  # Agent-app hosts built from examples/harness-node against a real daemon
 npm run e2e -- --only type-packages   # Two daemons in two temporary homes: pack on one, install and open on the other, import back
@@ -180,8 +182,10 @@ E2E tests copy built `artifact-types/` folders into isolated temporary directori
 
 From the root, `npm run desktop` (`scripts/dev-desktop.mjs`) installs missing dependencies/Electron, always builds
 the root runtime and skill plus Desktop, then serves the renderer through loopback Vite with React Fast Refresh and
-CSS hot updates. Main/preload changes rebuild and restart Electron; runtime inputs also rebuild, stop the dedicated
-daemon and copy the runtime before restarting, so same-version source changes take effect. Defaults: gitignored
+CSS hot updates. Runtime inputs rebuild the runtime while Electron keeps running: over Node IPC
+(`desktop:dev:runtime:stop` / `:start`) the app stops its dedicated daemon, the runtime is copied in, and the app starts
+it again and reloads its tabs, so same-version source changes take effect (a tab with unsaved work holds the swap).
+Main/preload changes restart Electron only when `r` is typed in the launcher's terminal, since a restart takes the focus. Defaults: gitignored
 `.desktop-dev/`, daemon port 4890, new artifacts in `<home>-workspace/` (guarded runs pass
 `OPEN_ARTIFACTS_HOME_WORKSPACE`); override with `--home` / `--port`. Agents use the default home's daemon, so a
 take-over prompt copied from this run does not reach them (the agent is told so); use `--shared-home` to try that. `--shared-home` runs on the default home and the
@@ -291,7 +295,7 @@ at a file that exists in this repository.
 
 ## Releasing
 
-`node scripts/build-npm.mjs` stages publishable packages into `dist/npm/`: the `@openartifactsai/*` libraries, `@openartifactsai/cli`, `dsh-open-artifacts`, `pi-open-artifacts` (copied from `plugins/pi` as it is: Pi loads its TypeScript directly) and `omp-open-artifacts` (copied from `plugins/omp` as it is: OMP loads its TypeScript too, and scans its `skills/` folder as an extension package). `@openartifactsai/library-page` is private and not staged: the DSH plugin bundles it into its `lib/client.js` and Open Artifacts Desktop into its window page; publish it when a host outside this repository needs it.
+`node scripts/build-npm.mjs` stages publishable packages into `dist/npm/`: the `@openartifactsai/*` libraries, `@openartifactsai/cli`, `dsh-open-artifacts`, `pi-open-artifacts` (copied from `plugins/pi` as it is: Pi loads its TypeScript directly), `omp-open-artifacts` (copied from `plugins/omp` as it is: OMP loads its TypeScript too, and scans its `skills/` folder as an extension package) and `opencode-open-artifacts` (copied from `plugins/opencode` as it is: OpenCode 2 runs its TypeScript under the Bun of its own executable; its `dist/gui-experimental.cjs`, the part for OpenCode Desktop's windows, comes from `npm run build`, and staging stops without it). The last three must have the release's version (the build stops otherwise), and each of their dependencies is pinned to it. `opencode-open-artifacts` came after the rename: it has no bridge under an old name and nothing to deprecate. `@openartifactsai/library-page` is private and not staged: the DSH plugin bundles it into its `lib/client.js` and Open Artifacts Desktop into its window page; publish it when a host outside this repository needs it.
 `@openartifactsai/cli` is the skill folder: its `files` are `scripts/`, `vendor/`, `reference/` (the skill's guides, such as `new-type.md`) and `SKILL.md`.
 Every runtime folder built here (the skill folder, so `@openartifactsai/cli` and every plugin; the DSH plugin folder; the
 single executable's runtime; Desktop's runtime) also answers to the names it had before the rename, for the harness-kit
@@ -306,7 +310,7 @@ README that says where it moved. A 0.22 runtime installs `@open-artifact/cli` as
 `@openartifactsai/cli`. `--out <dir>` stages either set somewhere else (the tests use it).
 The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which fixes `./x.ts` imports in the emitted JavaScript only); the script then rewrites relative `.ts`/`.tsx`/`.mts`/`.cts` specifiers in every staged `.d.ts` (compiled or authored) to `.js`/`.js`/`.mjs`/`.cjs` (`scripts/declaration-specifiers.mjs`, tested by `scripts/declaration-specifiers.test.mjs`) and fails the build if one is left.
 
-1. **Bump versions in lockstep**: every `@openartifactsai/*` package, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/hermes/plugin.yaml` (the plugin reads its version there; its test checks it against the release), every plugin manifest (`plugins/orca/orca-plugin.json`, `plugins/doubao/plugin.json`, `plugins/kimi/kimi.plugin.json` and `plugins/minimax/.minimax-plugin/plugin.json` included; `packages/daemon/test/kimi-plugin.test.ts` and `minimax-plugin.test.ts` check Kimi Work's and MiniMax Code's against the daemon's version), marketplace manifests, and Open Artifacts Desktop (`apps/desktop/package.json` and `apps/desktop/package-lock.json`) share one version. The Doubao Work and MiniMax Code launchers download exactly the version of `packages/daemon/package.json`.
+1. **Bump versions in lockstep**: every `@openartifactsai/*` package, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/opencode`, `plugins/hermes/plugin.yaml` (the plugin reads its version there; its test checks it against the release), every plugin manifest (`plugins/orca/orca-plugin.json`, `plugins/doubao/plugin.json`, `plugins/kimi/kimi.plugin.json` and `plugins/minimax/.minimax-plugin/plugin.json` included; `packages/daemon/test/kimi-plugin.test.ts` and `minimax-plugin.test.ts` check Kimi Work's and MiniMax Code's against the daemon's version), marketplace manifests, and Open Artifacts Desktop (`apps/desktop/package.json` and `apps/desktop/package-lock.json`) share one version. The Doubao Work and MiniMax Code launchers download exactly the version of `packages/daemon/package.json`.
 2. **Gather commits**: run `node scripts/changelog.mjs` (lists commits since last `v*` tag; pass `<from> <to>` for a custom range).
 3. **Update `CHANGELOG.md`**: add `## [x.y.z] - YYYY-MM-DD` at the top with a one-line summary and user-facing `### Added`, `### Changed`, `### Fixed` (and `### Removed` when applicable) sections. Merge related commits; omit release bookkeeping and purely internal refactors. Add the compare link at the bottom:
    `[x.y.z]: https://github.com/openartifactsai/open-artifacts/compare/v<prev>...vx.y.z`
@@ -320,7 +324,7 @@ The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which 
 Local/first-time helpers:
 - `node scripts/publish-npm.mjs --dry-run` — preview local npm publishing.
 - `node scripts/publish-npm.mjs --sync-mirror [--dry-run]` — ask npmmirror to copy every package now (step 5; `--dry-run` prints the requests and sends none). Run it by hand when the workflow's step failed, or to hurry a mirror that lags.
-- `node scripts/publish-npm.mjs --claim` — claim a brand-new npm package and register the GitHub Actions workflow as its trusted publisher.
+- `node scripts/publish-npm.mjs --claim` — claim a brand-new npm package and register the GitHub Actions workflow as its trusted publisher. `opencode-open-artifacts` needs it once, before the first release that stages it.
 - A pre-release version (`0.23.0-rc.0`) is published under the `next` dist-tag (npm 11 refuses a pre-release with no tag), so `latest` stays on the last release. The one exception is a package npm doesn't have yet: npm points `latest` at its first version whatever the tag, until a release moves it. Claiming the new names with a pre-release (`--claim` on a pre-release staging) sets their trusted publisher before the release itself.
 - `node scripts/build-npm.mjs --legacy [--out <dir>]` — stage the bridge packages under the old names in `dist/npm-legacy/` (step 7).
 - `node scripts/publish-npm.mjs --legacy [--dry-run]` — publish the staged bridge packages from this computer (step 7; refused on CI).
