@@ -28,7 +28,7 @@ export AZURE_SPEECH_REGION="..."   # e.g. eastasia
 
 1. **Locate the Remotion project**: the directory containing both `src/remotion/index.ts` and `node_modules/remotion/`. Check the current working directory first; if it is not there, ask the user for the path. Do NOT scan the filesystem, and do NOT create a new project if one exists elsewhere.
 2. **Read the project's own rules first**: `AGENTS.md` / `CLAUDE.md` at the project root. **Where they disagree with this skill, the project wins**: voice and rate, script templates, visual style, resolution, render flags, BGM policy, and how long commands are run. If the project ships its own tools (a TTS script, a cue generator, a still-audit script, a shared component library), use them instead of the ones described here.
-3. **Avoid duplicate topics**: if the project keeps a video index (e.g. `VIDEO_INDEX.md`), grep it for the topic before writing. If earlier videos have a `## 数据复盘` section in `publish_info.md`, read the latest few: they say which angles, titles and covers worked for this channel.
+3. **Avoid duplicate topics**: if the project keeps a video index (e.g. `VIDEO_INDEX.md`), grep it for the topic before writing.
 4. **Inventory existing videos**: `ls videos/` and `ls -t src/remotion/*Video.tsx | head`. The most recent `*Video.tsx` is the component to copy in Step 3.
 5. **Existing `videos/{name}/`?** Then this is an iteration, not a new video: reuse the directory and re-run only what changed (see [Iterating](#iterating)).
 6. **No project anywhere** (first run only): scaffold once in the working directory with `npm init -y && npm i remotion @remotion/cli @remotion/transitions react react-dom`, create `src/remotion/`, and warn the user about the one-time ~2 GB install.
@@ -43,14 +43,18 @@ Run all commands from the project root. All artifacts for one video live in `vid
 
 **Angle and hook first** ([`references/packaging.md`](references/packaging.md) §1–3): before drafting, put a `# angle: <audience> · <one claim or result> · <take | mechanism | hands-on>` comment on the first line. A release by itself is not an angle; prefer one result the viewer cannot get from the press release (a local run, a measurement, a demo). The hero section's first sentence is the hook (the result, surprise or question, with its number), the second says what the viewer will know by the end; greetings come after or not at all. If the project's opening template starts with a greeting, follow it and point out the conflict once. Each content section opens with the question it answers.
 
+**Showable content**: under each section marker, add a `# show:` comment naming what the screen can show while that section is spoken: a command and its output, a page or a document passage, a number with its source, a before/after, a product in use. A section with nothing to show is told, not shown: shorten it, merge it into a neighbour, or rewrite it around something concrete. Comment lines are not spoken, and the visual step (slides or a shot list) starts from them.
+
 One `[SECTION:xxx]` marker per video segment; section names are lowercase English (`hero`, `content-1`, `outro`). An optional display title goes after a `|`, e.g. `[SECTION:outro|thanks]`; it labels the progress-bar pill (without it the label derives from the first sentence, which can be awkward). Lines starting with `#` are ignored. Spoken text only, no markdown. Example (if the project defines opening and closing templates, use those verbatim instead):
 
 ```text
 # angle: Claude Code users · one hook stops unformatted commits for good · hands-on
 [SECTION:hero|开场]
+# show: a file saved in the editor, the formatter fixing it on its own
 改完文件忘了跑格式化？Claude Code 现在能在每次改文件之后自动替你跑。这期用 hooks 配一条规则，三分钟装好。
 
 [SECTION:content-1|配置]
+# show: settings.json with one hook rule; the terminal running it after an edit
 规则写在哪？hooks 写在 settings.json 里。每条规则指定一个事件和一条命令，比如每次改完文件就跑一遍格式化。
 
 [SECTION:outro|结尾]
@@ -113,6 +117,8 @@ A larger drift means the durations came from the TTS service's report instead of
 
 ### Step 3 — Compose visuals
 
+**Director mode**: when the user asks for shot-based visuals, or the project's rules make it the default, follow the `video-director` skill (`skills/video-director/SKILL.md` in this repository) instead of this step: 2-6 s shots anchored to cue phrases replace the one-screen-per-section layout below. Its D6 audit replaces Step 4; come back at Step 5. The composition contract's items 3 and 7 do not apply there.
+
 - **First video ever**: generate `index.ts` + `Root.tsx` + `Video.tsx` under `src/remotion/` against the [composition contract](#composition-contract).
 - **Every later video**: copy the previous video's component and edit; never start from the contract again.
 
@@ -147,6 +153,8 @@ npx remotion still src/remotion/index.ts <CompositionId> videos/{name}/stills/<s
 
 Use the project's still-audit script if it has one. Fix and re-render the affected sections before Step 5.
 
+In director mode this step is video-director's D6: stills per shot, not per section.
+
 ### Step 5 — Preview (mandatory human gate)
 
 ```bash
@@ -176,10 +184,6 @@ In this order:
 - **`assets/manifest.json`**: asset provenance.
 - **Repo-level bookkeeping**: index and theme generators (e.g. a `VIDEO_INDEX.md` builder) typically key off `publish_info.md` titles, and classification scripts may refuse to run until the new video dir is added to their assignment map; run them after the publishing artifacts are in place.
 
-## After publishing
-
-At 48 hours and 7 days, ask the user for the platform numbers (views, CTR, average view duration, retention at 30 s, likes / coins / favorites) and append them to `publish_info.md` under `## 数据复盘`. Every 5 videos, compare which angle, title and cover types beat the channel median and propose moving what held up into the project's `AGENTS.md` ([`references/packaging.md`](references/packaging.md) §6).
-
 ## Composition contract
 
 The composition consumes three files from `--public-dir videos/{name}/` via `staticFile()`: `podcast_audio.wav`, `podcast_audio.srt`, and `timing.json`:
@@ -205,7 +209,7 @@ Non-negotiables when generating a composition (each one is a real failure mode i
 
 ## Iterating
 
-- Script changed → re-run Step 2 (timestamps all shift; never hand-edit `timing.json`), re-align entrances from the new `cues.json`, then Steps 4–6.
+- Script changed → re-run Step 2 (timestamps all shift; never hand-edit `timing.json`), re-align entrances from the new `cues.json`, then Steps 4–6. In director mode, re-run `shots.py` instead of re-aligning by hand: it re-times every shot and names the phrases that no longer exist.
 - Audio re-synthesized (same script, different voice or rate) → re-run Step 2; visuals may stay if no section moved more than 0.3 s; re-enter the Step 5 gate before rendering.
 - Visuals only → edit the component, re-run Step 4, and re-enter the Step 5 gate.
 - Reuse the same `videos/{name}/` directory; never start a new project per video.

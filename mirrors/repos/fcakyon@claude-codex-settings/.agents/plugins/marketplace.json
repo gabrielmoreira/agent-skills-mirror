@@ -29,6 +29,12 @@
       "category": "development"
     },
     {
+      "name": "apple-app-skills",
+      "source": { "source": "local", "path": "./plugins/apple-app-skills" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "development"
+    },
+    {
       "name": "typescript-skills",
       "source": {
         "source": "local",
@@ -543,6 +549,30 @@
         "authentication": "ON_INSTALL"
       },
       "category": "design"
+    },
+    {
+      "name": "onepassword-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/onepassword-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "zendriver",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zendriver"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "productivity"
     }
   ]
 }

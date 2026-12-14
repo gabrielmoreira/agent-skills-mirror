@@ -30,14 +30,16 @@ Rust, and the traps that made recorded cases differ.
 [csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),
 [swift.md](languages/swift.md).
 
-Context is the scarcest resource of a long port. Before `cat`-ing a unit's source or reading
-rust-anything's own code, ask the CLI: `rust-anything brief <crate>` prints a bridged unit's
-exports, signatures, files, recording and last diff in one screen, and `rust-anything explain
-<topic>` answers from the docs in a few KB (`inputs`: what each type draws; `messages`; `values`:
-the recording's markers; `types <lang>`; `status <lang>`: what works for one language; `dev`).
+<!-- skillunit:start cli-explain-topics -->
+Before reading the whole source, run `rust-anything brief <crate>` for a bridged unit's exports,
+signatures, files, recording and last diff. Use `rust-anything explain <topic>` for the docs
+on `inputs` (what each type draws), `messages`, `values` (recording markers), `types <lang>`,
+`status <lang>` (what works for one language) or `dev`.
+<!-- skillunit:end cli-explain-topics -->
 
 Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
 `profile`, `analyze`, `bridge`, `refresh`, `record`, `explore`, `build`, `diff`, `bench`, `shadow`, `gate`,
+`next`, `coverage`, `confidence`, `mutate`,
 `enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `cases`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
 `obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
 none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
@@ -67,8 +69,15 @@ rust-anything go -- python3 app.py          # build, diff, gate, and enable when
 
 It picks the outermost exported function of a portable unit that takes arguments, batched where
 `profile` advises it (`--function` picks another), and records generated cases plus the calls the
-workload makes. You are the agent: port only that function, and do not pass `--agent` (that hands
-the port to another agent process). `go` switches the unit on only when every case matches, gate
+workload makes.
+
+<!-- skillunit:start cli-go-flags -->
+You are the agent. Port only that function. Do not pass `--agent`, which hands the port to
+another agent process. In that mode `--rounds` sets the turn limit and `--stop-on-repeat`
+halts after two identical full replay failures.
+<!-- skillunit:end cli-go-flags -->
+
+`go` switches the unit on only when every case matches, gate
 passes and `bench` shows it is not slower as its callers call it; a `slower` stage names the
 batch class to call from the loop or the caller to port with it. Report its stage and next step
 to the user. `rust-anything report <crate>` then writes
@@ -87,6 +96,11 @@ It runs a real workload under the runtime's own profiler and lists hot functions
 callers and advice. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift
 are not supported: `profile` refuses them and names the profiler to use instead (`perf` for C).
 
+<!-- skillunit:start cli-profile-hotpath -->
+To time functions inside an existing Rust port, run `rust-anything profile --hotpath <crate>`
+without `--lang` or a workload command.
+<!-- skillunit:end cli-profile-hotpath -->
+
 - A small function called once per item is **not** worth porting alone: one call into Rust costs
   more than its work, and JITs (V8, the JVM, Go) run it in nanoseconds. Port it together with its
   callers, or batch it (step 2b). The advice line says which, with the exact command.
@@ -102,7 +116,18 @@ rust-anything analyze <repo> -o plan.md        # people
 rust-anything analyze <repo> --json            # you: schema rust-anything/analyze@1
 ```
 
-- Present the `start_here` units (best first ports) and the order by package and wave.
+- Present `start_here` in runtime order. Read `next[].plan` for dependencies, state, and reasons to defer.
+<!-- skillunit:start cli-verification -->
+- Run `rust-anything next <crate> --json` to get one suggested step. Inspect `argv` first and
+  stop for human review if `review_required` is true. At a repository root, `next` suggests `analyze`.
+- Use `rust-anything coverage <crate> --interval sampleCurve:0:0:1` to inspect a numeric
+  domain. Replace `sampleCurve`, the zero-based argument index and the bounds with your own.
+  Run `rust-anything confidence <crate> --json` to separate current evidence from stale results.
+- Only for trusted JS/TS N-API ports, `rust-anything mutate <crate> --limit 8` builds and runs
+  deliberate changes in private copies. The CLI also accepts `--variant <FILE>` for a replacement
+  `src/port.rs`. Review survivors and inconclusive trials with a person before deciding what
+  to test next. A local assessment never approves rollout.
+<!-- skillunit:end cli-verification -->
 - Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and
   their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate
   silently: flag it.
@@ -128,9 +153,17 @@ rust-anything record <crate>                   # the original's behavior on edge
 rust-anything cases <crate>                    # what the recording holds: kinds per parameter, share that throws
 ```
 
-- If the original has tests, record their calls too: `record <crate> --from-tests -- npx jest`
-  (TS/JS, any runner) or `-- pytest` (Python). Every call the suite makes to the unit's exported
-  functions becomes a case; the source is restored afterwards.
+<!-- skillunit:start cli-record-options -->
+- Record test calls with `record <crate> --from-tests -- npx jest` (TS/JS), `-- pytest`
+  (Python) or `-- bundle exec rspec` (Ruby). The tool samples up to 1,000 calls per exported
+  function, skips non-data Ruby arguments such as `Object.new`, and restores the source.
+  `--sandbox` isolates the original during recording and cannot be used with `--from-tests`.
+- `--pin-clock` pins `Date.now()`, `new Date()` and `Math.random()` on TS/JS N-API.
+  In Python it pins `time.time()`, `time.time_ns()`, `datetime.now()`, `datetime.utcnow()`,
+  `datetime.today()`, `date.today()` and module-level `random` draws. Pass other sources
+  such as `time.monotonic()` as inputs. Use `--no-pin-clock` to undo pinning.
+- On TS/JS units, `bridge --as-json <TYPE_PARAM>` can send a generic data parameter as JSON.
+<!-- skillunit:end cli-record-options -->
 - Add real-world inputs with `--inputs inputs.jsonl` (`{"fn": name, "args": [...]}` per line; a file of your own, not the recording) when
   the generated ones cannot reach the interesting paths (structured arguments, domain strings).
   A string argument there that holds JSON or base64 JSON gets cases with its inner values changed
@@ -173,12 +206,17 @@ unit and the next agent keep it.
 - Read each risk the plan lists for the unit, at its `file:line`, before writing code.
 - Errors: return the original's error class and its exact message text, built the same way
   (same words, quoting and numbers), as the language file says: `Err("TypeName: message")` in
-  most languages. Never reword an error. Go and Swift compare the text on every case, the other
-  languages under `record --messages` and in the shadow module; a case that fails only on the
-  text is labelled `error wording only`. Inside
+  most languages. Never reword an error. Inside
   `port.rs`, a small error enum is clearer; turn it into that string only in the exported
   function. Never replace an error on its way out (a retry helper, a catch-all variant) unless
   the original does.
+
+<!-- skillunit:start cli-error-matching -->
+- Go, C and Swift compare error text by default. With `record --no-messages`, Go still
+  checks recorded sentinels, and Swift checks the error type and any enum case it can
+  parse from the recorded description. Other languages check text under `record --messages`.
+  A mismatch only in the text is labelled `error wording only`.
+<!-- skillunit:end cli-error-matching -->
 - **No silent defaults.** For each type, port its conversions (to integer, float, string),
   truthiness, equality and ordering, and iteration from the original's definition, or make the
   call fail with the original's error. No trait default body, `#[derive(PartialEq)]` or
@@ -220,11 +258,13 @@ Close the batch when done in Go and Java (finalizers are only a fallback).
 - When ranking can skip work, give the index its own `rank(<other args>, min) -> Result<Vec<u32>,
   String>` (narrowing to the last query's matches as the user types, table lookups). It must
   match ranking the function's results: score high to low, ties in item order.
-- A batch multiplies the port's per-item speed by the cores. Against compiled originals (Go,
-  Java) the port itself must be fast: handle ASCII without Unicode tables, build each result in one
-  pre-sized `String`, avoid intermediate copies. Keep `diff` passing.
-- Items and other arguments: numbers, booleans and strings (Ruby: any value); results: numbers,
-  booleans or strings. Not for C, PHP, C#, PowerShell or Swift: `bridge --batch` refuses them.
+- Batching can spread work across cores. Compare against the original using the same inputs
+  and include the cost of packing arguments and reading results. Keep `diff` passing.
+<!-- skillunit:start cli-batch-types -->
+- Items and other arguments: numbers, booleans and strings. The same types work for results.
+  Ruby also accepts JSON values, and N-API can return `Vec<u16>`. C, PHP, C#, PowerShell
+  and Swift refuse `bridge --batch`.
+<!-- skillunit:end cli-batch-types -->
 - Crates allocate with mimalloc, batches or not (TS/JS, Python, Ruby, Go, Java, Kotlin), which is
   built from C. Pass `--allocator rusty_alloc` to `bridge` if the target has no C compiler.
 - To drop a batch the port can no longer serve and keep the rest: `rust-anything refresh <crate>
@@ -243,6 +283,14 @@ Node version: rerun on a busy machine or the wrong Node. `bench --explain --coun
 dominates per function (allocations per call, and the original's regex, Date, JSON and Intl calls);
 `--instructions` counts instructions with callgrind on Linux. `bench --baseline` times a TS/JS
 original before there is a port.
+
+<!-- skillunit:start cli-batch-sweep -->
+For a trusted JS/TS N-API port with a generated batch, use a recording where only the batch
+parameter varies. Run `rust-anything bench <crate> --batch-sweep <function> --json` to find
+the smallest tested batch size with a sustained win. Choose sizes with `--batch-sizes <sizes>`
+or use the defaults. MCP `bench` accepts `batch_sweep` and `batch_sizes`. A mismatch stops the
+sweep. This experiment does not replace the scalar benchmark or approve activation.
+<!-- skillunit:end cli-batch-sweep -->
 
 `diff` groups the mismatches into distinct differences (fix the largest group first) and names
 where each first differs (`at`: the channel, the JSON path, the character). `diff --group <id>
@@ -329,8 +377,14 @@ The public API does not change. PHP, C#, PowerShell and Swift have no shadow mod
 refuses them and names what to do instead once `diff` passes (require or compile the generated
 wrapper in place of the original; for PowerShell, `enable`).
 
-For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on in place instead: one
-marked block in the original files rebinds its functions to Rust for every caller.
+<!-- skillunit:start cli-enable-flags -->
+For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on
+in place. One marked block rebinds the original functions to Rust for every caller.
+For TS/JS and Python, `--only <fn>` selects exports and `--partial` selects functions whose
+recorded cases all match. `--partial` conflicts with `--only` and `--force`. PowerShell
+refuses a subset because dot-sourcing rebinds every function in the file.
+<!-- skillunit:end cli-enable-flags -->
+
 `rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`
 runs the original for one run. Ask the user before enabling: it edits their source files.
 
@@ -339,6 +393,12 @@ runs the original for one run. Ask the user before enabling: it edits their sour
 ```sh
 rust-anything gate <crate>
 ```
+
+<!-- skillunit:start cli-contract -->
+Run `rust-anything contract <crate>` to validate the recording and print its SHA-256 digest.
+Check the built port independently with `rust-anything contract <crate> --check <SHA256>`.
+This check allows no accepted differences.
+<!-- skillunit:end cli-contract -->
 
 fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comments, nothing
 `unimplemented!`, every place the original fails on purpose (`throw`, `raise`, an `error` result)

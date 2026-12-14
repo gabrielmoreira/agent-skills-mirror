@@ -2,7 +2,8 @@
 
 <div align="center">
 
-[![XERJ Query-1.5](https://img.shields.io/badge/XERJ%20Query--1.5-default%20in%20rc.106-ffc400?style=flat-square)](./docs/XERJ_QUERY_1_5.md)
+[![v1.0.0-rc.107](https://img.shields.io/badge/v1.0.0--rc.107-LEANE%20%2B%2016%20harnesses-ffc400?style=flat-square)](https://github.com/xerj-org/xerj/releases/tag/v1.0.0-rc.107)
+[![XERJ Query-1.5](https://img.shields.io/badge/XERJ%20Query--1.5-default%20since%20rc.106-ffc400?style=flat-square)](./docs/XERJ_QUERY_1_5.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/xerj-org/xerj/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/xerj-org/xerj/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/xerj-org/xerj?style=flat-square&label=release)](https://github.com/xerj-org/xerj/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](./LICENSE)
@@ -27,7 +28,7 @@
 <a href="https://trendshift.io/repositories/116361#achievements" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/116361/daily?language=Rust" alt="XERJ | #1 Rust Repository Of The Day | Trendshift" width="250" height="55"/></a>
 <a href="https://trendshift.io/repositories/116361#achievements" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/116361/weekly?language=Rust" alt="XERJ | #1 Rust Repository Of The Week | Trendshift" width="250" height="55"/></a>
 
-[English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja-JP.md) | [العربية](./README.ar.md) | [Español](./README.es.md) | [한국어](./README.ko.md) | [فارسی](./README.fa.md) | [Türkçe](./README.tr.md)
+[English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja-JP.md) | [العربية](./README.ar.md) | [Español](./README.es.md) | [한국어](./README.ko.md) | [فارسی](./README.fa.md) | [Türkçe](./README.tr.md) | [Русский](./README.ru.md)
 
 </div>
 
@@ -44,7 +45,7 @@
   <a href="./docs/XERJ_QUERY_1_5.md">XERJ Query-1.5</a> ·
   <a href="https://xerj.org/xerj-query-1">XERJ Query-1</a> ·
   <a href="https://xerj.org/blog/xerj-query-ai-model">Blog post</a> ·
-  <a href="https://github.com/xerj-org/xerj/releases/tag/v1.0.0-rc.106">Release rc.106</a> ·
+  <a href="https://github.com/xerj-org/xerj/releases/tag/v1.0.0-rc.107">Release rc.107</a> ·
   <a href="https://xerj.org/llms.txt">llms.txt</a> ·
   <a href="https://xerj.org/docs/">Docs</a> ·
   <a href="https://xerj.org/donate">Donate</a>
@@ -337,6 +338,43 @@ warning and new indexes use the offline lexical embedder instead; stage the thre
 locally for neural, or start with `--embed-mode lexical` to skip the download attempt. An index
 built before rc.106 keeps the lexical embedder it was built with.
 
+### Verifying signed release binaries
+
+Once a maintainer with GitHub `workflow` scope activates the staged release
+workflow template ([`deploy/workflows/release-cosign-scorecard.yml`](./deploy/workflows/release-cosign-scorecard.yml),
+see [`deploy/workflows/README.md`](./deploy/workflows/README.md)) in
+`.github/workflows/release.yml`, every tagged release publishes `SHA256SUMS`,
+keyless Sigstore Cosign signature bundles (`*.sigstore.json`), and SLSA build
+provenance attestations generated directly on GitHub Actions.
+
+1. **Checksums:**
+
+```sh
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+2. **Sigstore Cosign keyless OIDC signature:**
+
+```sh
+cosign verify-blob \
+  --bundle xerj-1.0.0-rc.108-x86_64-unknown-linux-gnu.tar.gz.sigstore.json \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/xerj-org/xerj/\.github/workflows/release\.yml@refs/tags/' \
+  xerj-1.0.0-rc.108-x86_64-unknown-linux-gnu.tar.gz
+```
+
+3. **SLSA build provenance (via GitHub CLI):**
+
+```sh
+gh attestation verify xerj-1.0.0-rc.108-x86_64-unknown-linux-gnu.tar.gz --repo xerj-org/xerj
+```
+
+Or verify every published target archive, checksum, Cosign bundle, and host smoke test in one command:
+
+```sh
+scripts/verify-release.sh --verify-cosign v1.0.0-rc.108
+```
+
 ## Index a folder
 
 Start the server, then point `autoindex` at anything:
@@ -524,7 +562,7 @@ Twenty-six clients can register `xerj mcp` as a local stdio server. The entry is
 two fields - the absolute path to the binary, and `mcp` as its only argument - but where that entry
 lives and which key wraps it differ per client. `tested` means the server was registered in that
 client and `xerj_search` appeared in its tool list; `untested` means the path and shape are
-transcribed from the client's own documentation and nobody has run it yet. Six rows have been run.
+transcribed from the client's own documentation and nobody has run it yet. Seven rows have been run.
 OpenCode v2.1.2 on Windows against `xerj` v1.0.0-rc.97 answered `initialize` and `tools/list`
 with its full tool list. Cline CLI 3.0.73 on Linux against `xerj` v1.0.0-rc.98 loaded this
 section's `mcpServers` block at `~/.cline/data/settings/cline_mcp_settings.json`. `xerj_search`
@@ -544,7 +582,7 @@ call against an autoindexed repository. DeepSeek Harness 44.7.0 on Windows again
 spawned `xerj mcp` without an application restart, exposed `mcp__xerj__xerj_search`,
 and executed a search. The tested entry was the profile patch; the `dsh/` bundle
 was not exercised. The run set `XERJ_DISABLE_FEEDBACK=true` and observed no automatic
-field report. [Contributor's verification and limits](https://github.com/xerj-org/xerj/pull/2446). Antigravity on Windows 11 (x86_64-pc-windows-msvc) against `xerj` v1.0.0-rc.100 loaded this section's `mcpServers` block at `~/.gemini/config/mcp_config.json` with `XERJ_DISABLE_FEEDBACK=true`: the client spawned `xerj.exe mcp`, received 22 tools in `tools/list` (including `xerj_search` and `xerj_def`), and executed one `xerj_search` and one `xerj_def` call against an autoindexed repository (`iscvlab/mcp-bridges`).
+field report. [Contributor's verification and limits](https://github.com/xerj-org/xerj/pull/2446). Antigravity on Windows 11 (x86_64-pc-windows-msvc) against `xerj` v1.0.0-rc.100 loaded this section's `mcpServers` block at `~/.gemini/config/mcp_config.json` with `XERJ_DISABLE_FEEDBACK=true`: the client spawned `xerj.exe mcp`, received 22 tools in `tools/list` (including `xerj_search` and `xerj_def`), and executed one `xerj_search` and one `xerj_def` call against an autoindexed repository (`iscvlab/mcp-bridges`). Codex (`codex-cli` 0.173.0-alpha.4.1 and Codex Desktop) on macOS (aarch64-apple-darwin) against `xerj` v1.0.0-rc.105 loaded this section's `[mcp_servers.xerj]` table from `~/.codex/config.toml` with `[mcp_servers.xerj.env]` (`XERJ_URL="http://localhost:9200"`, `XERJ_DISABLE_FEEDBACK="true"`): `codex mcp list` reported `xerj` enabled over `stdio`, the server returned 25 tools in `tools/list` (including `xerj_search`, `xerj_def` and `xerj_map`), and Codex exposed `mcp__xerj__*` tools and executed `xerj_map` and `xerj_search` calls against a local autoindexed repository.
 
 Correcting an `untested` row is a welcome first PR.
 
@@ -553,7 +591,7 @@ Correcting an `untested` row is a welcome first PR.
 | OpenCode | `opencode.json` in the project, or `~/.config/opencode/opencode.json` | `mcp.servers` | one command array, `environment` not `env`, needs a project root | tested |
 | Claude Code | `.mcp.json` (project scope) or `~/.claude.json` (local scope, the default, or user scope); `claude mcp add` writes any of them | `mcpServers` | `--` before the command is recommended; `xerj mcp` also registers without it | tested |
 | Cursor | `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` | `mcpServers` | no `type` for stdio | untested |
-| Codex | `~/.codex/config.toml`, or `.codex/config.toml` in trusted projects | `[mcp_servers.xerj]` | TOML, not JSON | untested |
+| Codex | `~/.codex/config.toml`, or `.codex/config.toml` in trusted projects | `[mcp_servers.xerj]` | TOML, not JSON | tested |
 | Gemini CLI | `.gemini/settings.json` or `~/.gemini/settings.json` | `mcpServers` | `gemini trust` the folder or stdio shows Disconnected | untested |
 | GitHub Copilot in VS Code | `.vscode/mcp.json` | `servers` | needs `"type": "stdio"`; the portable `.mcp.json` uses `mcpServers` | untested |
 | Windsurf | `%APPDATA%\devin\mcp_config.json`, `~/.config/devin/mcp_config.json` | `mcpServers` | the path is Devin's now, not `~/.codeium/windsurf` | untested |
@@ -660,7 +698,7 @@ the other direction: it hosts an MCP endpoint other agents connect to, and its s
 their servers from the harness underneath. Grok Bot has no documented local stdio registration; the
 Grok CLI does, which is the `grok` row above.
 
-By default `tools/list` shows a small set: `xerj_search`, `xerj_def`, `xerj_status`, `xerj_map`, `xerj_memory_store`, `xerj_memory_recall`, `xerj_field_report`, and the three `xerj_hub_*` tools when a hub key is present. Start the server with `xerj mcp --tools all` (or set `XERJ_MCP_TOOLS=all`) to list every tool; the rows below marked "`--tools all`" need it, because an MCP client calls only listed tools. With `--tools all`, 25 tools are exposed when Hub tools are enabled, and 22 in a build with no hub key; in a release binary, `--facts-model-dir` adds `xerj_facts_ask` (a build from this source has no such flag or tool). The rc.104 release serves 24, because `xerj_references` arrived after it; the rc.101 release has 23 and 24, because `xerj_sources` arrives in rc.102. Twelve are thin proxies over an endpoint XERJ already serves:
+By default `tools/list` shows a small set: `xerj_search`, `xerj_def`, `xerj_status`, `xerj_map`, `xerj_memory_store`, `xerj_memory_recall`, `xerj_field_report`, and the three `xerj_hub_*` tools when a hub key is present. Start the server with `xerj mcp --tools all` (or set `XERJ_MCP_TOOLS=all`) to list every tool; the rows below marked "`--tools all`" need it, because an MCP client calls only listed tools. With `--tools all`, 28 tools are exposed when Hub tools are enabled, and 25 in a build with no hub key; in a release binary, `--facts-model-dir` adds `xerj_facts_ask` (a build from this source has no such flag or tool). The rc.107 release serves 25 (`xerj_callers`, `xerj_callees`, and `xerj_impact` arrived after it); the rc.104 release serves 24, because `xerj_references` arrived after it; the rc.101 release has 23 and 24, because `xerj_sources` arrives in rc.102. Twelve are thin proxies over an endpoint XERJ already serves:
 
 | Tool | What it does |
 |---|---|
@@ -799,6 +837,20 @@ listed there rather than hidden. XERJ is compatible with the API. It is not a
 reimplementation of Elasticsearch internals, and it is not a fork.
 
 ## Benchmarks
+
+The release-pinned accuracy, speed, and cost card lives in
+[`benchmarks/RELEASE_SCORECARD.md`](./benchmarks/RELEASE_SCORECARD.md) (generated by
+[`scripts/release/gen_scorecard.py`](./scripts/release/gen_scorecard.py), with every measured cell
+tracing directly to a repository artifact and any missing cell marked `unmeasured`). To run the
+built-in XERJ vs `grep`/`rg` A/B benchmark (`AgentQuery-Bench`) on any local repository with no
+external API keys:
+
+```sh
+xerj bench agent /path/to/repo --out benchmarks/agentquery-bench/local-run
+```
+
+See [`benchmarks/agentquery-bench/harness/`](./benchmarks/agentquery-bench/harness/README.md) for
+the curated task suite, offline verifier, and raw measured results (losses preserved).
 
 XERJ is benchmarked head to head against Elasticsearch 8.13.4 across ingest, full-text
 search, aggregations, vector search, and reads issued under a concurrent write flood. The

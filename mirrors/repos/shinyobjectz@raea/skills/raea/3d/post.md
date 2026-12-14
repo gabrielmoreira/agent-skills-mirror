@@ -55,12 +55,6 @@ Put these beside the camera, once each:
   `<Camera3d>`, as Bevy has it, a component on the camera: a lens's depth of field. What's nearer or farther than
   `focal_distance` (metres, 10 by default) blurs. `aperture_f_stops` is the f-number: 1.4 dreamy, 2.8 cinematic, 8
   nearly sharp. Pull focus by animating `focal_distance`: it changes every frame, as the fov does.
-- `<Look mode pixelSize theme color lift gain />`: the whole frame in a model look's grain (`bevy/assets`): `"site"`
-  (raea.io's six greys, Bayer-dithered) or `"pixel"`, a cell to `pixelSize` pixels. Bloom, fog and depth of field
-  happen inside the grain. `color` (0..1, 1 by default) is how much of each cell's hue its grey keeps, so emissive
-  colours stay coloured. `lift` 0 keeps black black. Use it instead of a model's own `look` when the world should
-  share the model's grain; raea's cat in `content/cat3d/cinematic.tsx` (in a raea
-  checkout, not the release) is the worked example.
 - `<Look mode="paint" />`: the frame as a flat editorial illustration. Every surface is lit by the suns
   (DirectionalLights only, and point lights that ask: `paint` below) in `bands` flat tones: lit is its own colour,
   turned from the sun its colour times `mid` (form shadow), in a cast shadow its colour times `shadow`; 4+ bands step
@@ -78,8 +72,7 @@ Put these beside the camera, once each:
   at most 8 paint a frame: `<PointLight transform={Transform.fromXyz(0, 1.5, 0.5)} intensity={45000} color="#4a7dff" paint />`.
 - `<Look mode="cartoon" />`: paint's cartoon preset: two bands (a fill and one blush shade, `shadow="#f2c7b8"`), a
   thick even outline round silhouettes (`outline` colour, `outlineWidth` px, 6), and the line boiling on twos (`boil`
-  2, `rag` 1.5). Lines come where the depth steps by 4% or more. `content/anything/paint/demo.tsx` (in a raea
-  checkout) is the worked example of paint (three shots, 16:9 and 9:16).
+  2, `rag` 1.5). Lines come where the depth steps by 4% or more.
 
 ```tsx
 <>
@@ -120,8 +113,7 @@ in front of it stays painted, put it in its own pass and have the effects skip t
 
 A pixel's pass is the nearest surface's, so a character in front of the page is painted and the page behind it isn't.
 Under `<DepthOfField>` the pass's edge blurs with the frame, so a blurred page gets no hard painted halo.
-`sdk/raea/bench/bevy/passes` is the fixture, and `content/anything/intro/opening-build.tsx` in a raea
-checkout (the site's screens under the film's look) is the worked example.
+`sdk/raea/bench/bevy/passes` is the worked example.
 
 ```tsx
 <Look mode="paint" bands={3} grain={0.1} rag={0.5} skip={["ui"]} />

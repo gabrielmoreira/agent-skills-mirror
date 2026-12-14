@@ -42,11 +42,10 @@ cd apps/desktop && npm run package:release      # Developer ID signed, notarized
 
 Node.js **22.18+** is required.
 
-The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the
-release workflows' version), on Ubuntu, for every pull request and every push to
-`main`; it does not run `npm run e2e`. Check (Windows) (`ci-windows.yml`) runs the same steps on Windows, as a
-workflow of its own. Tests must pass on both: see "Tests that also run on Windows" in
-`docs/references/build-test-release.md`.
+Check (`.github/workflows/ci.yml`) and Check (Windows) (`ci-windows.yml`) run `npm ci`, `npm run build` and
+`npm run check` on Node 24 for every pull request and push to `main`. Ubuntu also runs `node scripts/build-skill.mjs`
+and `node scripts/build-npm.mjs` to catch package and declaration errors before release. Run `npm run e2e` locally.
+Tests must pass on both platforms. See "Tests that also run on Windows" in `docs/references/build-test-release.md`.
 
 ## Documentation sync rule (mandatory)
 
@@ -99,7 +98,8 @@ separately after a release.
    the two tags, and `gh release view desktop-vx.y.z` lists the DMG and the `-win32-x64-setup.exe`. When Desktop release
    fails, fix it and run its publish again (`apps/desktop/RELEASING.md`, Publish); a Desktop release skipped by mistake
    is published later from its existing tag with `gh workflow run desktop-release.yml --ref main -f mode=publish -f
-   tag=desktop-vx.y.z`.
+   tag=desktop-vx.y.z`. For 0.27.0 only, dispatch from main so the Windows checks use the two test fixes
+   documented in apps/desktop/RELEASING.md. Both builds package the original tag.
 6. 0.23.0 only (the rename): new npm names are claimed first with `node scripts/publish-npm.mjs --claim`. Once the
    workflow has passed, from a computer signed in to npm: `node scripts/build-npm.mjs --legacy`,
    `node scripts/publish-npm.mjs --legacy` (the bridge packages under the old names), then

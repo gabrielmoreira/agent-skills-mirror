@@ -46,12 +46,12 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 | 类型 | 你得到什么 | 标识文件 | 导出格式 | 指南 |
 |---|---|---|---|---|
-| **Slides** | 1920×1080（或 4:3）的演示文稿：幻灯片栏、总览、演讲者备注、逐项动画、转场、演示模式、多边形相框 | `project/deck.json` | PDF、PPTX、HTML、PNG | [指南](docs/types/slides.zh-CN.md) · [SKILL](artifact-types/slides/SKILL.md) |
+| **Slides** | 1920×1080（或 4:3）的演示文稿：幻灯片栏、总览、演讲者备注、逐项动画、转场、演示模式、可编辑图表、布局检查、多边形相框 | `project/deck.json` | PDF、PPTX、HTML、PNG | [指南](docs/types/slides.zh-CN.md) · [SKILL](artifact-types/slides/SKILL.md) |
 | **Design** | 由实时 `.dc.html` 画板组成的无限画布：界面、组件、可点击原型、便签、多页面 | `project/canvas.json` | PNG、JPEG、PDF、HTML | [指南](docs/types/design.zh-CN.md) · [SKILL](artifact-types/design/SKILL.md) |
-| **Design System** | 品牌手册：设计令牌（tokens）、带对比度检查的颜色、字体样张、实时组件预览、素材。Design、Slides、Data 和 Motion 都可以安装它 | `project/design-system.json` | — | [指南](docs/types/design-system.zh-CN.md) · [SKILL](artifact-types/design-system/SKILL.md) |
+| **Design System** | 可搜索的品牌手册，含主题令牌、对比度检查、字体、组件预览和素材。Design、Slides、Data 和 Motion 均可安装副本 | `project/design-system.json` | 整个文件夹（.zip） | [指南](docs/types/design-system.zh-CN.md) · [SKILL](artifact-types/design-system/SKILL.md) |
 | **Whiteboard** | 多人共享的无限白板：便利贴、形状、箭头、手绘、图片、表格、嵌入网页、实时光标、计时器 | `db/board/meta.json` | PNG、GIF、MP4 | [指南](docs/types/whiteboard.zh-CN.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | 多人共享的电子表格：多工作表单元格、完整公式引擎、数字格式、边框、合并单元格、带筛选的数据表、下拉菜单、复选框、条件格式、冻结与分组行列、基于单元格的图表、CSV 导入、单元格历史、用你自己的模型按一句话写公式、规则和图表 | `sheet/sheet.json` | XLSX、CSV | [指南](docs/types/sheets.zh-CN.md) · [SKILL](artifact-types/sheets/SKILL.md) |
-| **Data** | 实时数据看板或报告：支持 CSV/JSON/文本上传、实时 MCP 连接器查询或脚本计算，由原生 HTML/CSS/d3 渲染；Sources 展示每个数字的来源；支持筛选、手改文字与 Remix 草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
+| **Data** | 用上传文件、MCP 实时查询和计算结果制作看板与报告。可追溯来源、查找文字、分享单张图表、跟随协作者和编辑草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
 | **Docs** | 分标签页的在线文档：标题、列表、表格、图表、图示、图片、日期、提及和下拉选项；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、纯文本、Word、PDF、HTML | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
 | **Motion** | 给动画短片配乐和字幕，调整场景时长，在画面上标注意见。录制和多版本对比可选。 | `db/film/meta.json` | MP4、GIF，可选 MOV、HTML 和 ZIP | [指南](docs/types/motion.zh-CN.md) · [SKILL](artifact-types/motion/SKILL.md) |
 | **Page** | Agent 整张写好的自由 HTML 页面：小部件、小工具、小游戏或解释页，按声明开放运行时能力（共享数据库、上传、评论、实时消息、你选的模型、你的连接器里的工具）；可发布到自建的 Node 站点或 Cloudflare 站点 | `index.html` | — | [指南](docs/types/page.zh-CN.md) · [SKILL](artifact-types/page/SKILL.md) |
@@ -114,8 +114,8 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 换装就是运行 `open-artifacts agents migrate <应用>`，或者卸载旧插件，再按上表安装 `open-artifacts`；细节见 [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin)，
 各应用的命令在对应指南里。
 
-DeepSeek Harness 有新版时，可以在 Open Artifacts 页面点击「更新」。如果之前链接的是本地源码目录，先在插件页面
-移除该插件，再从 npm 添加 `dsh-open-artifacts`。
+在 DeepSeek Harness 中，可以在 Open Artifacts 页面点击「更新」来升级插件。如果之前链接的是本地源码目录，先在插件页面
+移除该插件，再从 npm 添加 `dsh-open-artifacts`。安装 DeepSeek Harness 桌面端更新时，可以保持插件启用。
 
 在新会话里试试下面的提示语。
 

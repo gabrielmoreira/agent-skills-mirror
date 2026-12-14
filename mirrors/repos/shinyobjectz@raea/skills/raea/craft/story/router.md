@@ -8,9 +8,8 @@ causes, the tension) and checks it before anything is drawn. Read this page firs
 |---|---|
 | writing a story for a film, an ad, a game or dialogue | [write](write.md) (`raea guide story/write`) |
 | finding out why it doesn't hold, or making `raea check` hold it | [check](check.md) |
-| making several versions, or one pattern across many premises | [sample](sample.md) |
-| judging a story: lenses, typed questions, the launch shape | [score](score.md) |
-| telling a long story (a feature, a game): windows, scenes, story lines | [write](write.md), "Any length" |
+| judging a story: read a draft back, lenses, the launch shape | [score](score.md) |
+| telling a long story (a feature, a game): scenes of shots | [write](write.md), "Any length" |
 | cutting it: beats, pace, Murch's order, Kuleshov, Eisenstein | [montage](montage.md) (`raea guide story/montage`) |
 | shaping it after a framework | the framework's page, below |
 

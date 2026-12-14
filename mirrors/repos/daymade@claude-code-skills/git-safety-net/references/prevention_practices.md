@@ -49,18 +49,27 @@ can leave an incomplete index and stage every unselected baseline file as a
 deletion. Sparse configuration success does not prove files were materialized.
 
 Because `git_prepare_sparse_worktree.py` uses non-cone literal sparse patterns,
-root-level files (such as `CHANGELOG.md` or root configuration files) are not
+ordinary non-dotfile root files (such as `CHANGELOG.md` or `package.json`) are not
 materialized automatically the way cone mode does; include every root file you
 will edit or that repository hooks read in the initial `--path` list using
 repository-relative paths **without** a leading slash (for example,
-`--path package.json` — `init` refuses leading `/` paths). By contrast, if you
-later add a single root file manually with `git sparse-checkout add`, prefix it
-with a leading slash (for example, `/CHANGELOG.md`) so Git matches only that
-root path instead of matching same-named files in subdirectories, and in `zsh`
-pipe multi-line path lists through `xargs` or `--stdin` instead of unquoted
-`$VAR` expansion (which `zsh` passes as one newline-joined argument).
+`--path package.json` — `init` refuses leading `/` paths). By contrast, small
+(≤ 256 KiB), non-LFS tracked regular root dotfiles (such as `.gitattributes`,
+`.lfsconfig`, `.gitignore`, and repository-root policy/hook dotfiles, excluding
+dot-directories like `.github/`, symlinks, and LFS pointers) **are** materialized
+automatically by `init` and reported in `root_dotfiles` so Git LFS filter
+attributes, ignore rules, and pre-commit policy hooks work identically to a full
+checkout without authorizing edits to them (`verify` still refuses any change
+outside `--allow-path`). If you later add a single root file manually with
+`git sparse-checkout add`, prefix it with a leading slash (for example,
+`/CHANGELOG.md`) so Git matches only that root path instead of matching
+same-named files in subdirectories, and in `zsh` pipe multi-line path lists
+through `xargs` or `--stdin` instead of unquoted `$VAR` expansion (which `zsh`
+passes as one newline-joined argument).
 
 For an LFS-bearing repository, a linked worktree shares the registered repository's common Git directory and LFS object storage; an independent clone has a separate store. Prefer the linked worktree when publication or verification requires existing LFS objects. Do not bulk-copy a large `.git/lfs/objects` tree as a setup shortcut: check `df` first and preserve the existing store identity. Missing LFS objects remain an environment gap, not permission to disable smudge or bypass the owning audit.
+
+For a pointer-only LFS repository whose shared `.git/config` keeps `--skip` filters (`filter.lfs.process`, `filter.lfs.smudge`) and `lfs.fetchexclude = *` to avoid bulk media hydration across concurrent sessions, do not edit shared `.git/config` when a single push or publication hook requires standard LFS filter semantics — editing shared config re-enables smudge downloads for every parallel worktree. Instead scope standard LFS filter values strictly to that single Git invocation via environment config overrides (`GIT_CONFIG_COUNT=3 GIT_CONFIG_KEY_0=filter.lfs.process GIT_CONFIG_VALUE_0='git-lfs filter-process' GIT_CONFIG_KEY_1=filter.lfs.smudge GIT_CONFIG_VALUE_1='git-lfs smudge -- %f' GIT_CONFIG_KEY_2=lfs.fetchexclude GIT_CONFIG_VALUE_2='' git -C <worktree> push ...`), leaving shared `.git/config` untouched.
 
 New files authored inside an owned directory are not automatically added to a
 literal sparse-checkout definition. Ordinary `git add -- <new-file>` can refuse
@@ -1126,6 +1135,25 @@ does not report, so a byte comparison after the merge can detect loss without be
 it. Wait for the WIP owner, or use a verified guarded synchronizer that preserves staged,
 unstaged, untracked and ignored content and reconciles HEAD, index and working tree as one
 transaction. A stash-free manual recipe is not a sanctioned substitute.
+
+## Sanitize inherited Git environment variables inside hook-invoked scripts
+
+**Failure mode:** Git exports `GIT_DIR` (and related local repo env vars) into hook subprocesses
+(`pre-commit`, `pre-push`, `post-checkout`). When a hook script runs `git -C "$tmpdir" init` or
+queries a secondary verification repo, `-C "$tmpdir"` does **not** override an already-set
+`GIT_DIR`. Inside a linked worktree, `git init` then rewrites the parent repository's `.git/config`
+with `bare = true`, breaking subsequent Git commands across the primary checkout.
+
+**Prevention:** Clear Git's local repository environment variables before calling `git` against any
+temporary or secondary repository from a hook or hook-called helper:
+
+```bash
+git_isolated() {
+  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_COMMON_DIR git -C "$tmpdir" "$@"
+}
+# Or in shell scripts targeting any Git version:
+# unset $(git rev-parse --local-env-vars)
+```
 
 ## Set a wider reflog safety window once
 

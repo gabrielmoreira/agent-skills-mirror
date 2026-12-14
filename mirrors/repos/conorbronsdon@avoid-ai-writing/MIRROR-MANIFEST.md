@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `conorbronsdon/avoid-ai-writing` — 26 default patterns, 1 followed patterns, 44 file(s) materialized.
+Mirror of `conorbronsdon/avoid-ai-writing` — 26 default patterns, 1 followed patterns, 45 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `conorbronsdon/avoid-ai-writing` — 26 default patterns, 1 followed p
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 44 |
+| Files         | 45 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -88,21 +88,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | ✓ | [`skills/avoid-ai-writing/scripts/check-style.js`](skills/avoid-ai-writing/scripts/check-style.js) |
 | 28 | ✓ | [`skills/avoid-ai-writing/scripts/detect.js`](skills/avoid-ai-writing/scripts/detect.js) |
 | 29 | ✓ | [`skills/avoid-ai-writing/scripts/diff-spans.js`](skills/avoid-ai-writing/scripts/diff-spans.js) |
-| 30 | ✓ | [`skills/avoid-ai-writing/scripts/html-entity-names.js`](skills/avoid-ai-writing/scripts/html-entity-names.js) |
-| 31 | ✓ | [`skills/avoid-ai-writing/scripts/markdown-prose.js`](skills/avoid-ai-writing/scripts/markdown-prose.js) |
-| 32 | ✓ | [`skills/avoid-ai-writing/scripts/normalize-quotes.js`](skills/avoid-ai-writing/scripts/normalize-quotes.js) |
-| 33 | ✓ | [`skills/avoid-ai-writing/SKILL.md`](skills/avoid-ai-writing/SKILL.md) |
-| 34 | ✓ | [`skills/false-positive-reviewer/agents/openai.yaml`](skills/false-positive-reviewer/agents/openai.yaml) |
-| 35 | ✓ | [`skills/false-positive-reviewer/SKILL.md`](skills/false-positive-reviewer/SKILL.md) |
-| 36 | ✓ | [`skills/file-edit-in-place/agents/openai.yaml`](skills/file-edit-in-place/agents/openai.yaml) |
-| 37 | ✓ | [`skills/file-edit-in-place/SKILL.md`](skills/file-edit-in-place/SKILL.md) |
-| 38 | ✓ | [`skills/preservation-verifier/agents/openai.yaml`](skills/preservation-verifier/agents/openai.yaml) |
-| 39 | ✓ | [`skills/preservation-verifier/scripts/patterns.js`](skills/preservation-verifier/scripts/patterns.js) |
-| 40 | ✓ | [`skills/preservation-verifier/scripts/validate.js`](skills/preservation-verifier/scripts/validate.js) |
-| 41 | ✓ | [`skills/preservation-verifier/SKILL.md`](skills/preservation-verifier/SKILL.md) |
-| 42 | ✓ | [`skills/voice-preserving-rewriter/agents/openai.yaml`](skills/voice-preserving-rewriter/agents/openai.yaml) |
-| 43 | ✓ | [`skills/voice-preserving-rewriter/SKILL.md`](skills/voice-preserving-rewriter/SKILL.md) |
-| 44 | → | [`references/patterns.md`](references/patterns.md) |
+| 30 | ✓ | [`skills/avoid-ai-writing/scripts/edit-receipt.js`](skills/avoid-ai-writing/scripts/edit-receipt.js) |
+| 31 | ✓ | [`skills/avoid-ai-writing/scripts/html-entity-names.js`](skills/avoid-ai-writing/scripts/html-entity-names.js) |
+| 32 | ✓ | [`skills/avoid-ai-writing/scripts/markdown-prose.js`](skills/avoid-ai-writing/scripts/markdown-prose.js) |
+| 33 | ✓ | [`skills/avoid-ai-writing/scripts/normalize-quotes.js`](skills/avoid-ai-writing/scripts/normalize-quotes.js) |
+| 34 | ✓ | [`skills/avoid-ai-writing/SKILL.md`](skills/avoid-ai-writing/SKILL.md) |
+| 35 | ✓ | [`skills/false-positive-reviewer/agents/openai.yaml`](skills/false-positive-reviewer/agents/openai.yaml) |
+| 36 | ✓ | [`skills/false-positive-reviewer/SKILL.md`](skills/false-positive-reviewer/SKILL.md) |
+| 37 | ✓ | [`skills/file-edit-in-place/agents/openai.yaml`](skills/file-edit-in-place/agents/openai.yaml) |
+| 38 | ✓ | [`skills/file-edit-in-place/SKILL.md`](skills/file-edit-in-place/SKILL.md) |
+| 39 | ✓ | [`skills/preservation-verifier/agents/openai.yaml`](skills/preservation-verifier/agents/openai.yaml) |
+| 40 | ✓ | [`skills/preservation-verifier/scripts/patterns.js`](skills/preservation-verifier/scripts/patterns.js) |
+| 41 | ✓ | [`skills/preservation-verifier/scripts/validate.js`](skills/preservation-verifier/scripts/validate.js) |
+| 42 | ✓ | [`skills/preservation-verifier/SKILL.md`](skills/preservation-verifier/SKILL.md) |
+| 43 | ✓ | [`skills/voice-preserving-rewriter/agents/openai.yaml`](skills/voice-preserving-rewriter/agents/openai.yaml) |
+| 44 | ✓ | [`skills/voice-preserving-rewriter/SKILL.md`](skills/voice-preserving-rewriter/SKILL.md) |
+| 45 | → | [`references/patterns.md`](references/patterns.md) |
 
 ---
 

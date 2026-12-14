@@ -30,19 +30,19 @@ Resolve the guidance language using the priority above, then select its README f
 
 | Guidance language code | Language | Public README |
 |---|---|---|
-| en | English | [README.en.md](https://github.com/kaomei/stickman-video-director/blob/main/README.en.md) |
-| zh | Chinese | [README.zh-CN.md](https://github.com/kaomei/stickman-video-director/blob/main/README.zh-CN.md) |
-| ja | Japanese | [README.ja.md](https://github.com/kaomei/stickman-video-director/blob/main/README.ja.md) |
-| ko | Korean | [README.ko.md](https://github.com/kaomei/stickman-video-director/blob/main/README.ko.md) |
-| fr | French | [README.fr.md](https://github.com/kaomei/stickman-video-director/blob/main/README.fr.md) |
-| pt | Portuguese | [README.pt-BR.md](https://github.com/kaomei/stickman-video-director/blob/main/README.pt-BR.md) |
-| tr | Turkish | [README.tr.md](https://github.com/kaomei/stickman-video-director/blob/main/README.tr.md) |
-| id | Indonesian | [README.id.md](https://github.com/kaomei/stickman-video-director/blob/main/README.id.md) |
-| es | Spanish | [README.es.md](https://github.com/kaomei/stickman-video-director/blob/main/README.es.md) |
+| en | English | [README.md](https://github.com/kaomei/stickman-video-director/blob/main/README.md) |
+| zh | Chinese | [docs/i18n/README.zh-CN.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.zh-CN.md) |
+| ja | Japanese | [docs/i18n/README.ja.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.ja.md) |
+| ko | Korean | [docs/i18n/README.ko.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.ko.md) |
+| fr | French | [docs/i18n/README.fr.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.fr.md) |
+| pt | Portuguese | [docs/i18n/README.pt-BR.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.pt-BR.md) |
+| tr | Turkish | [docs/i18n/README.tr.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.tr.md) |
+| id | Indonesian | [docs/i18n/README.id.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.id.md) |
+| es | Spanish | [docs/i18n/README.es.md](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.es.md) |
 
-Append `#a-styles` for the Model Engine catalog and `#b-styles` for the Code Engine catalog; these anchors are shared by every listed edition. Localize the visible link labels as well as choosing the right destination. For an unsupported language, keep the guidance and link labels in that language but use `README.en.md` for the catalog. Do not invent a translated filename or anchor, or silently fall back to Chinese.
+Append `#a-styles` for the Model Engine catalog and `#b-styles` for the Code Engine catalog; these anchors are shared by every listed edition. Localize the visible link labels as well as choosing the right destination. For an unsupported language, keep the guidance and link labels in that language but use `README.md` for the catalog. Do not invent a translated filename or anchor, or silently fall back to Chinese.
 
-For example, English guidance links to [Model Engine styles and samples](https://github.com/kaomei/stickman-video-director/blob/main/README.en.md#a-styles) and [Code Engine styles and samples](https://github.com/kaomei/stickman-video-director/blob/main/README.en.md#b-styles), even on a Chinese-language host. The Chinese welcome below uses the Chinese edition because its guidance is Chinese; do not copy its destinations unchanged into other languages.
+For example, English guidance links to [Model Engine styles and samples](https://github.com/kaomei/stickman-video-director/blob/main/README.md#a-styles) and [Code Engine styles and samples](https://github.com/kaomei/stickman-video-director/blob/main/README.md#b-styles), even on a Chinese-language host. The Chinese welcome below uses the Chinese edition because its guidance is Chinese; do not copy its destinations unchanged into other languages.
 
 Adapt this Chinese example to the actual environment and installation status:
 
@@ -50,7 +50,7 @@ Adapt this Chinese example to the actual environment and installation status:
 
 给我一个话题、需求、文章链接或故事脚本，就可以开始。**不用先写好完整文案**，我会帮你整理内容，再按你选的模式往下做。一次安装即可使用下面两种模式。
 
-告诉我你想做什么，我会在聊天里展示画风和各自适合的题材。选好后回复编号（如 **A3** 或 **B1**）即可。想看完整样片，可以打开[模型引擎画风一览](https://github.com/kaomei/stickman-video-director/blob/main/README.zh-CN.md#a-styles)或[代码引擎画风一览](https://github.com/kaomei/stickman-video-director/blob/main/README.zh-CN.md#b-styles)。
+告诉我你想做什么，我会在聊天里展示画风和各自适合的题材。选好后回复编号（如 **A3** 或 **B1**）即可。想看完整样片，可以打开[模型引擎画风一览](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.zh-CN.md#a-styles)或[代码引擎画风一览](https://github.com/kaomei/stickman-video-director/blob/main/docs/i18n/README.zh-CN.md#b-styles)。
 
 #### A · Model Engine（模型引擎）：分镜与提示词，或由 Agent 连续制作
 
@@ -132,7 +132,7 @@ All A1–A10 styles follow the [shared A workflow](mode-execution-boundaries.md#
 |---|---|
 | Brief | Reuse supplied story/source, style, ratio, duration and sound choices. Ask for the missing essentials together, using a proposed 60-second target only if no duration was given. Do not round it to a fixed clip multiple or require Node, FFmpeg, an API key or login merely to plan or deliver prompts. |
 | Proposal | Deliver the current storyboard with final edited-shot timing, source-generation groups/durations and retained ranges, visual/reference plan and approved sound needs. Narration is included when wanted. Ask for approval of this concrete plan, then stop; topic approval is not storyboard approval. |
-| Prompt package | After plan approval, deliver complete independent source-generation prompts, reference-image input roles and retained-range/edit/settings guidance. One source can supply several edited shots; prompt count is not a fixed division of runtime. This is a valid complete handoff for self-generation. Then offer optional help operating the video platform through the built-in browser; do not silently spend credits or require login to receive prompts. |
+| Prompt package | After plan approval, deliver complete independent source-generation prompts, reference-image input roles and retained-range/edit/settings guidance. One source can supply several edited shots; prompt count is not a fixed division of runtime. This is a valid complete handoff for self-generation. Naturally note in 1–2 sentences that the user can generate in **Google Flow** (or let you run a small preview test in the built-in browser), and if they do not have a Google Flow membership, proactively mention only the matching pay-as-you-go API option(s) from [recommended API providers](recommended-api-providers.md) (`APIMart` + `DeepTime` for pure text-to-video A styles such as `A1–A3, A5` text-only, `A8–A10`; **only `APIMart`** for reference-image styles such as `A4, A6, A7` or custom 3-view character sheets—omit `DeepTime` unless the user explicitly asks about or already bought `DeepTime`); do not silently spend credits or require login to receive prompts. |
 | Optional trial | If wanted, default to Google Flow in the built-in browser; current A samples were made there (if the user lacks Flow access or asks for a pay-as-you-go video/Chinese model API alternative, consult [recommended API providers](recommended-api-providers.md) on demand). Check the actual selected model, available durations, lowest supported available resolution, login, quota and required tools. Propose a small representative test and estimated consumption, then run only within its authorization. Show the actual preview for review; do not make every scene repeat a still-frame and low-resolution test gate. |
 | Full production | Once the test is accepted and the user wants a finished video, confirm final resolution, total credit cap including repairs and the execution scope. Reuse valid existing approvals when they already cover these choices. Continuously generate, inspect, repair the affected parts, edit and finish approved subtitles/sound, then deliver the video, local preview and folder. No per-shot reminders or repeated permission within the confirmed scope; stop for a real blocker or proposed scope/cost change. |
 

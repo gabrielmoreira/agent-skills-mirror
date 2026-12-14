@@ -28,6 +28,24 @@
 /open-artifacts design an A4 conference poster using our brand design system
 ```
 
+### Multi-screen prototypes
+
+For static designs, give each screen its own artboard. For a click-through, connect the boards with
+links. Each board starts its own run. A link to another artboard leaves selections and drafts behind.
+
+For a shopping flow where the bag follows you, ask the agent to keep the bag and current screen in
+`Main.dc.html` and put each screen in a separate file. Edit the screen on its own artboard beside Main.
+It shows example data when viewed alone. Press **Play** on Main to try the whole flow. A new run starts fresh.
+
+Main uses `<sc-if>` and `<dc-import>` to show a screen, passes it data and handles callbacks such as
+`onAdd`. Switching screens removes the previous screen, so keep any draft needed on return in Main.
+While the agent writes the files, a placeholder in Main reserves space for each missing screen.
+The screen appears as soon as its file arrives. See the [working example](../../artifact-types/design/reference/prototypes.md).
+
+If your screens are all in Main, ask the agent to **split Main into screen files and keep the existing
+layout and behavior**. It can reuse the screen files and their positions. `check` warns when a board only
+imports the first board in `order` or an interactive board. The warning does not cause the check to fail.
+
 ### Organize and edit a design
 
 - **Sections.** Press **Shift+S**, then drag around related screens. **Enter** places a 1200 × 800 section. Rename it above the frame or choose a color in Properties. Move its label to move its contents. A board belongs if at least half its width and half its height lie inside. Nested sections must fit completely. Locked items stay put. Duplicating a section also copies its screens and updates links among those copies.
@@ -122,6 +140,16 @@ On a Gemini model (in [Antigravity](../../plugins/antigravity/README.md) or anot
   - `project/ds/<folder>/` — copied design system `tokens.json`, `tokens.css`, component bundles, fonts, and assets.
 - **Limits**: Up to 512 files and 1 GB total per canvas; `canvas.json` under 1 MiB.
 - **From claude.ai**: a link to a design canvas shared publicly on claude.ai becomes a design artifact with `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}`; the result's `notes` name any upload left out ([Bring a design over from claude.ai](#bring-a-design-over-from-claudeai)).
+
+### Passing data and content to a component
+
+Use `<dc-import name="Card" dc-props="{{ more }}" hint-size="320px,96px"><b>{{ title }}</b></dc-import>` to pass a group of
+props and a label. Return `more` as an object such as `{ item, onSave }`. Both `<dc-import>` and `<x-import>`
+apply the object's keys and individual attributes in the order written. Later values win. Non-objects are ignored.
+
+The parent supplies `title`. In `Card.dc.html`, use `{{ children }}` to show the label or read
+`this.props.children` in the script. Content between the tags overrides a passed `children` prop.
+The child's `renderVals()` can override the template value, for example to show a sample when viewed alone.
 
 ### Workflow & commands
 

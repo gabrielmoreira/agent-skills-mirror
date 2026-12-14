@@ -739,6 +739,15 @@ gstack-ship-queue wave settle --wave <nonce> [--dry-run]        # after the wave
   rerun posts nothing twice; `--dry-run` shows the plan.
 
 <a id="ship-before-ready"></a>
+**Operating invariants.** Each unit of work has one integration owner (the lane through
+READY, then the controller or merge lane onto the base branch). Overlap independent review,
+CI (via early push), and host preparation instead of serializing independent steps, and
+bind every check, review, and receipt to exact revisions (commit, tree, and head SHAs).
+Lanes operate under outcome-level authority with one total upfront budget inside existing
+gates, surfacing only genuine owner-only exceptions; crew reporting and retros track
+**approval wait**, **repeat defects**, **time to first usable result**, and **owner
+interruptions** observationally without adding any new mandatory gate or daemon.
+
 **0. Lane: /gstack-ship before READY.** Every READY follows a /gstack-ship run on the branch
 at the head being READY'd, including a re-READY after a push (Garry,
 2026-10-25: "we should really be using the gstack ship skill before merging
@@ -1452,6 +1461,40 @@ checked-out HEAD, when the receipt records `gstack_version` without
 `review_depth`, or when an owner exception no longer stands, each as
 [`RECEIPT_CARRY_REFUSED`](../crew/docs/troubleshooting.md#receipt-carry-refused).
 
+**`review_loop` stage tracking and write refusals.** When `gstack-review-scope
+summary` reads dispatch ledgers, `review_loop` also carries decoupled exact-tree
+stage fields: `review_complete` (`true` only when at least one mandatory stage
+exists, the working tree is clean, every mandatory stage binds to `review_tree`,
+and collected findings are cleanly judged per `judgeOk` in
+[`lib/review-stages.ts`](../lib/review-stages.ts)), `review_tree`
+(`<HEAD^{tree} SHA> <checkout realpath>` from `checkoutTree()`),
+`bound_stages`, `incomplete_stages`, and `stale_stages`. When
+`review_complete` is `false`, the `REVIEW_LOOP:` line appends
+`review_complete=no incomplete=<n> stale=<n>` (bound-but-unjudged runs emit
+`review_complete=no incomplete=0 stale=0`). In
+[`bin/gstack-ship-receipt`](../bin/gstack-ship-receipt) `write`, refusals
+follow a fixed order: (1) on `--review-loop`, any truthy `blocked` (such as a
+`{ kind: ... }` block record) refuses first with `RECEIPT_INVALID` regardless
+of `incomplete_stages`/`stale_stages`, and a bare `review_complete: false`
+with neither non-empty stage list also refuses with `RECEIPT_INVALID`;
+(2) after open-blocker checks, explicit `--review-stages <json|@file>`,
+`--review-ledger <file>`, and `--review-manifest <file>` inputs validate
+clean-tree and exact-tree binding via
+[`lib/review-stages-validate.ts`](../lib/review-stages-validate.ts)
+(`STAGE_RESUME_STALE_TREE` on dirty, mismatched, or stale trees;
+`RECEIPT_REVIEW_INCOMPLETE` on incomplete stages, `!review_complete`
+including unjudged findings, or a pass ledger lacking both a sibling
+`pass-manifest.json` and `--review-manifest`); (3) on `--review-loop`,
+non-empty `stale_stages` refuses with
+[`STAGE_RESUME_STALE_TREE`](../crew/docs/troubleshooting.md#stage-resume-stale-tree)
+before `incomplete_stages`, and otherwise non-empty `incomplete_stages` refuses
+with [`RECEIPT_REVIEW_INCOMPLETE`](../crew/docs/troubleshooting.md#receipt-review-incomplete);
+(4) when `--review-loop` sets `review_complete: true` or includes
+`review_tree`, a dirty working tree, a missing `review_tree`, or a
+`<HEAD^{tree} SHA> <checkout realpath>` mismatch refuses with
+[`STAGE_RESUME_STALE_TREE`](../crew/docs/troubleshooting.md#stage-resume-stale-tree)
+([review-policy.md#what-the-receipt-records](review-policy.md#what-the-receipt-records)).
+
 **`no_stop`.** The routine stops the run recorded and went on past, from
 `write --no-stop <json|@file>`: an array of `{ class, reason, evidence }`, with
 `class` one of the four no-stop defaults. /gstack-ship passes the branch's
@@ -1815,7 +1858,7 @@ recorded by accident, but it does not read the review ledger: a write given the
 `expected=` digest passes without a review, and only the review run shows that
 the reviewers read that selection.
 Write, carry and the queue make one exception (GST-1408, GST-1415, GST-1434, GST-1446): when the digests differ but the recorded selection and HEAD's give the PR's files the same selection, meaning the same applied patterns, the same excluded files and the same kept files with their reasons, write records HEAD's digest, carry carries the receipt and records HEAD's digest, and the queue (`ready`, train build, land) binds it. So a pattern the base gains, adds, removes or reverts that changes nothing about the PR's files does not void the review. No recorded selection (`none`) counts as the empty one. A receipt's record counts only when its digest is built from its list hash. Write gets only a digest, so it rebuilds the recorded selection: the digest binds when the `review_exclude_paths` the base held at some commit that changed the policy file, combined with HEAD's list hash, gives that digest. It prints `REVIEW_EXCLUDE_POLICY_MOVED:`. A digest no such policy gives, an omitted `--review-exclude`, a selection that differs over the PR's files and an unreadable base policy still refuse.
-Write makes one exception for Step 14.5's docs audit, which runs after the review (GST-1429): with `--docs-post <audit-id>-post.json` it accepts the reviewed digest when that digest is HEAD's selection with every file under a pattern that changed since the snapshot's HEAD reset to it, each such file is uncommitted in the snapshot with the content HEAD holds, each is excluded or kept only because code names it, and every other file is excluded or kept alike on both sides. With `--docs-pre <Prepare snapshot>` only the files whose content changed between the audit's two snapshots reset, to their Prepare content, so uncommitted docs the reviewers read stay as they are; content compares as git stores it or as it checks out (autocrlf, filters). It prints `REVIEW_EXCLUDE_DOCS_AUDIT:` and records HEAD's digest. Any other change to the selection, an audit file the exclusion keeps for another reason, an edit after the snapshot and a missing or unreadable snapshot still refuse. When one `/gstack-ship` run audits twice (a re-audit after a base merge and restamp), every snapshot names the run (`--run <invocation record>`), each post snapshot names its Prepare snapshot (`--pre`, recording the files the audit edited), and the re-audit's post snapshot carries the earlier one (`--carry <earlier -post.json>`; GST-1616). Write then also resets each file an earlier audit of the run edited, to its content before that audit, when HEAD (or the re-audit's Prepare snapshot) holds what the audit left; a file no audit edited still refuses, and a carried audit of another run is refused by the snapshot and by write. When an earlier audit stopped as blocked before its post snapshot, the re-audit's post snapshot carries it with `--carry-stopped <its Prepare snapshot>`, taken at the same HEAD, and its edits are what changed between the two Prepare snapshots (GST-3502). After a base merge, write does not count a file under a pattern that only the merged base changed (the PR's own three-dot diff leaves it alone), a re-audit that edited nothing still binds through the audits it carries, and the rebuilt selection binds the reviewed digest even when the merge moved the base policy (for example, added a pattern); a docs file the PR itself changes after the last audit still refuses (GST-3260).
+Write makes one exception for Step 14.5's docs audit, which runs after the review (GST-1429): with `--docs-post <audit-id>-post.json` it accepts the reviewed digest when that digest is HEAD's selection with every file under a pattern that changed since the snapshot's HEAD reset to it, each such file is uncommitted in the snapshot with the content HEAD holds, each is excluded or kept only because code names it, and every other file is excluded or kept alike on both sides. With `--docs-pre <Prepare snapshot>` only the files whose content changed between the audit's two snapshots reset, to their Prepare content, so uncommitted docs the reviewers read stay as they are; content compares as git stores it or as it checks out (autocrlf, filters). It prints `REVIEW_EXCLUDE_DOCS_AUDIT:` and records HEAD's digest. Any other change to the selection, an audit file the exclusion keeps for another reason, an edit after the snapshot and a missing or unreadable snapshot still refuse. When one `/gstack-ship` run audits twice (a re-audit after a base merge and restamp), every snapshot names the run (`--run <invocation record>`), each post snapshot names its Prepare snapshot (`--pre`, recording the files the audit edited), and the re-audit's post snapshot carries the earlier one (`--carry <earlier -post.json>`; GST-1616). Write then also resets each file an earlier audit of the run edited, to its content before that audit, when HEAD (or the re-audit's Prepare snapshot) holds what the audit left; a file no audit edited still refuses, and a carried audit of another run is refused by the snapshot and by write. When an earlier audit stopped as blocked before its post snapshot, the re-audit's post snapshot carries it with `--carry-stopped <its Prepare snapshot>`: at the same HEAD its edits are what changed between the two Prepare snapshots, and across clean first-parent base merges whose branch diff (changed paths and patch-id against the merge base) is unchanged it records empty prior edits (`edited: {}`) so attempt-2 recovery binds cleanly (#5358); non-ancestor or rebased heads, extra branch commits, conflicted or manually edited merges, side-branch merges, dirty Prepare working trees, or base changes affecting the branch diff still fail closed. After a base merge, write does not count a file under a pattern that only the merged base changed (the PR's own three-dot diff leaves it alone), a re-audit that edited nothing still binds through the audits it carries, and the rebuilt selection binds the reviewed digest even when the merge moved the base policy (for example, added a pattern); a docs file the PR itself changes after the last audit still refuses (GST-3260).
 
 An audit file the review kept for its own content (a gate path, gate tags, agent prose or a secret line) is a doc the reviewers read, so the exception binds it only after one scoped reader reads the audit's change: write refuses with `RECEIPT_DOCS_AUDIT_READ`, writes the packet, and binds a clean `--docs-audit-read <record.json>` into the receipt as `docs_audit_read`. That read is not a review round (GST-3532, [review-policy.md](review-policy.md#docs-audit-edits-to-reviewed-docs)).
 
@@ -2061,7 +2104,7 @@ a later head is a new row. Its `by` is the ruler and its `recorded_at` the time.
 **owner** and a crew's **Captain/controller** are distinct roles
 ([captain.md](../crew/docs/captain.md#roles)). Under crew policy, shipping past
 a genuine blocking finding (or anything touching owner-only boundaries such as
-product/behaviour, security exposure, or budgets) is a **cited owner approval**:
+product/behaviour, security exposure, or explicit owner-set caps and external spend) is a **cited owner approval**:
 the controller asks the owner and relays the owner's exact words (`--words`),
 names the owner (`--by`), and cites the message (`--owner-ref`) rather than
 ruling in its own voice. An automated Captain/controller may record a ruling in
@@ -2398,7 +2441,9 @@ reason, time, approval id and the preflight's label and test count),
 rows for this invocation and its dispatch ledgers, and writes the counters the ship receipt carries
 (`gstack-ship-receipt write … --review-loop @<file>`): `review_loop: { passes,
 blocking_found, deferred, noted, fixed, scope }`, plus `fix_checks`, `dispatches`,
-`est_input_tokens`, `unrecorded` and `ledgers_read` when the run recorded them, printed on the receipt summary
+`est_input_tokens`, `unrecorded`, `ledgers_read`, and decoupled stage fields
+(`review_complete`, `review_tree`, `bound_stages`, `incomplete_stages`,
+`stale_stages`) when the run recorded them, printed on the receipt summary
 line as `passes=<n> blocking_found=<k> deferred=<m>`, so a scorecard can track
 passes per PR.
 

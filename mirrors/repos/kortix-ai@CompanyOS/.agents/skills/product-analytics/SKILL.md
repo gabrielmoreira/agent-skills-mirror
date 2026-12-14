@@ -472,6 +472,14 @@ milliseconds.
 | `box_daemon_start_ms`, `box_config_ms`, `box_runtime_start_ms`, `box_ready_ms` | box | the daemon's own boot marks, until the runtime is ready; `box_daemon_ms` is their total |
 | `ready_seen_ms` | API | the box reported ready → a person's `/start` saw it |
 
+Two facts split `box_config_ms`. `path_access`: the box holds its agent's view
+of the config (Drive-style access), not the whole config. `config_source`:
+`published` (the release the API signed at session create, no API call) or
+`route` (the box asked the API). The time from a config or access change to the
+box that applied it is `ms_since_change` on the API log line `[projects]
+triggered config convergence finished`; `context` names the change
+(`iam:assignment` is an access change).
+
 - The web and desktop apps report their three steps through `POST
   /v1/workspaces/:id/sessions/:sid/prompt-timings` (`reportPromptTiming`,
   `startReplyTiming` and `observeReplyTiming` in `@kortix/sdk`). Only the

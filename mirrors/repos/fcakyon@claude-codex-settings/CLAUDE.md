@@ -24,6 +24,8 @@ claude-settings/
     sync-<vendor>-skills.sh              # per-vendor skill sync
     sync-versions.sh                     # version alignment
     release.sh                           # GitHub release creation
+    sync_plugins.py                      # cross-tool plugin updater
+    test_sync_plugins.py                 # cross-tool plugin updater tests
     validate_plugins.py                  # CI plugin validation
   plugins/
     <name>/
@@ -294,7 +296,7 @@ Commands work in Claude Code and Cursor, which reads only `name` and `descriptio
 
 Use `uv run .github/scripts/antigravity.py install <plugin...>` after cloning this repo, or `uv run .github/scripts/antigravity.py sync` to install the curated plugin set and merge `.gemini/config/config.json` and `.gemini/antigravity-cli/settings.json` into `~/.gemini` while keeping local plugins and `trustedWorkspaces`. The installer copies shared skills and their scripts/assets into a temporary native bundle, normalizes skill folder names, keeps bodies over 24,000 bytes in `INSTRUCTIONS.md`, copies `.mcp.json` to native `mcp_config.json`, and calls `agy plugin install`. It converts PreToolUse and PostToolUse command hooks on Bash, Write, Edit, MultiEdit, and portable `(?:mcp__|MCP:)` MCP matchers (including `call_mcp_tool`, see Antigravity hooks) and excludes agents, commands, output styles, and every other hook. Plugins with none of the supported components have no Antigravity manifest and no install option.
 
-Native validation and hook behavior were checked with Antigravity CLI 1.5.14. Its native bundles read MCP servers from `mcp_config.json`, while portable Agent Plugins use a different schema and `mcp.json`. In Antigravity CLI 1.5.25 settings, `command()` rules match by token prefix, `regex:` targets anchor each whitespace-separated token, and deny beats allow, so an exact-command allow needs a paired deny for extra tokens.
+Native validation and hook behavior were checked with Antigravity CLI 1.5.14. Its native bundles read MCP servers from `mcp_config.json`, while portable Agent Plugins use a different schema and `mcp.json`. In Antigravity CLI 1.5.25 settings, `command()` rules match by token prefix, `regex:` targets anchor each whitespace-separated token, and deny beats allow, so an exact-command allow needs a paired deny for extra tokens. In Antigravity CLI 1.5.30, `agy acp` hard-denies `read_file` through a symlink that resolves into `~/.gemini/config/plugins` unless an allow rule covers the target. T3 profiles link each plugin there, so the template allows `read_file(~/.gemini/config/plugins)` for installed skills.
 
 #### Antigravity hooks
 
@@ -309,10 +311,12 @@ Codex and Cursor both support portable Agent Plugins (`plugin.json` and `mcp.jso
 
 ### Updating
 
-- Claude Code: `claude plugin marketplace update`, then `claude plugin update <name>@claude-settings` per plugin (no bulk flag), then run `/reload-plugins` or start a new session
-- Codex CLI: `codex plugin marketplace upgrade` refreshes the git snapshot and reinstalls configured plugins from a version-keyed cache, no per-plugin step
-- Cursor: `agent plugin marketplace update claude-settings` re-indexes the marketplace, then start a new `agent` session
-- Antigravity CLI: pull this repo and re-run `uv run .github/scripts/antigravity.py install <name>` or `sync`, which replaces the installed copy even at the same version
+Run `uv run .github/scripts/sync_plugins.py` after pulling to update installed plugins across Claude Code, Codex CLI, Cursor, and Antigravity CLI (see [INSTALL.md](INSTALL.md#keep-plugins-updated)):
+
+- Claude Code: updates `claude-settings`, then runs `claude plugin update <name>@claude-settings` per lagging plugin (then run `/reload-plugins` or start a new session)
+- Codex CLI: runs `codex plugin marketplace upgrade claude-settings`, reinstalling configured plugins from its version-keyed cache
+- Cursor: runs `agent plugin marketplace update claude-settings`, then start a new `agent` session
+- Antigravity CLI: reinstalls installed repo plugins whose version changed via `antigravity.py` (re-run `antigravity.py install <name>` or `sync` to overwrite same-version local edits)
 - Same-version edits will not ship, so bump the plugin `version` first (see Version alignment)
 
 ## Adding a New Plugin
@@ -456,6 +460,7 @@ bash .github/scripts/sync-heroui-skills.sh
 bash .github/scripts/sync-react-skills.sh
 bash .github/scripts/sync-modern-web-guidance.sh
 bash .github/scripts/sync-swift-skills.sh
+bash .github/scripts/sync-apple-app-skills.sh
 bash .github/scripts/sync-typescript-skills.sh
 bash .github/scripts/sync-frontend-skills.sh
 bash .github/scripts/sync-designmd-skills.sh

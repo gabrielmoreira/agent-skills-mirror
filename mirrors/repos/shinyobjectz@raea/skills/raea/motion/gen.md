@@ -1,4 +1,4 @@
-# Generated media: raea gen, flows, made.app, fal, OpenRouter, Replicate, Modal, ComfyUI
+# Generated media: raea gen, flows, made.app, fal, OpenRouter, Replicate, Modal, Fish, Tripo
 
 ## What to do
 
@@ -22,16 +22,20 @@
   raea gen models --kind video --query kling                  # made's catalog, with prices
   ```
 
-- Several steps that feed each other: a flow in TypeScript. Each maker returns its step's output, which the next step
-  takes. A text step's words go straight into a prompt.
+- Several steps that feed each other: a flow, its steps by id, each step's `op` and its inputs (`in`), and `"@id"`
+  for another step's output. A text step's words go straight into a prompt. A `.ts` flow's default export is the
+  flow (or a function giving it); a `.json` flow is the same object.
 
   ```ts
-  import { flow } from "raea/gen";
-  export default flow(({ image, video, text }) => {
-    const line = text.generate({ prompt: "one vivid 15-word image prompt for a kite shop ad; the prompt only" });
-    const still = image.generate({ prompt: line, aspect_ratio: "9:16" });
-    return { clip: video.generate({ start_image: still, prompt: "slow push in, ribbons in the wind", seconds: 5 }) };
-  });
+  export default {
+    flow: 1,
+    steps: {
+      line: { op: "text.generate", in: { prompt: "one vivid 15-word image prompt for a kite shop ad; the prompt only" } },
+      still: { op: "image.generate", in: { prompt: "@line", aspect_ratio: "9:16" } },
+      clip: { op: "video.generate", in: { start_image: "@still", prompt: "slow push in, ribbons in the wind", seconds: 5 } },
+    },
+    out: ["clip"],
+  };
   ```
 
   Then `raea gen plan kite.ts`, then `raea gen run kite.ts -o media/gen`. Each output is copied to its own name
@@ -40,9 +44,9 @@
   `gen.jsonl` index. A step that is already there isn't run again, and a changed prompt reruns only what comes after
   it, so edit and rerun freely.
 - Pick a model only when the piece needs one. Without one, each op goes to its default: made.app for pictures, video
-  and audio, OpenRouter (Kimi) for words, Tripo for meshes (its own `tripo` CLI on your key when this Mac has both, else the same Tripo model on fal), this Mac's sao for effects, and made.app for speech. To name a
+  and audio, OpenRouter (Claude Sonnet) for words, Tripo for meshes (its own `tripo` CLI on your key when this Mac has both, else the same Tripo model on fal), this Mac's sao for effects, and made.app for speech. To name a
   model, use `{ model: "made:kling_3_pro" }`, `"fal:<endpoint>"`, `"replicate:owner/name"`, `"openrouter:<model>"`,
-  `"modal:<name>"`, `"fish:<model>"` (Fish Audio, with your FISH_API_KEY), `"tripo:H3.1"` or `"tripo:P2"` (Tripo 3D through its CLI), `"comfy"` or `"local:sao"`. `raea gen models` lists made's ids. A made model's own setting goes in
+  `"modal:<name>"`, `"fish:<model>"` (Fish Audio, with your FISH_API_KEY), `"tripo:H3.1"` or `"tripo:P2"` (Tripo 3D through its CLI) or `"local:sao"`. `raea gen models` lists made's ids. A made model's own setting goes in
   as `x_<name>`.
 - Meshes on Tripo (`npm install -g tripo-cli`, then `TRIPO_API_KEY=tsk_…` in ~/.raea/env or `tripo login`; every user
   brings their own key). Feed it a picture rather than words: an image step making a clean product shot (one object,
@@ -60,12 +64,6 @@
   (RAEA_TRIPO_FALLBACK=0 stops that); `raea gen balance` shows both wallets.
 - Crops, resizes and side-by-sides between steps are free and run here: `image.crop`, `image.scale` (width, height,
   factor or megapixels; fit stretch, cover or contain) and `image.stitch` (a list of images, right or down).
-- ComfyUI: `raea gen comfy import workflow.json -o flow.json` turns a workflow into a flow. Sampler chains and
-  partner nodes become steps, and anything else stays as ComfyUI nodes that run on the ComfyUI server
-  (`RAEA_COMFY_URL`). `raea gen comfy export kite.ts -o kite.workflow.json` writes any flow as a workflow; the steps
-  ComfyUI can't run itself become RaeaMade nodes (tools/comfy/raea_made).
-- A workflow that needs node packs or model weights: `raea gen comfy needs workflow.json -o needs.json`, then
-  `tools/comfy/setup.sh needs needs.json` (this Mac) or the Modal lines in tools/comfy/modal_comfy.py (hosted).
 
 ## Never
 

@@ -1,6 +1,6 @@
 ---
 name: kortix-rollback
-description: "How to roll Kortix PRODUCTION back to an older already-released version — the inverse of a release. Covers the one-dispatch rollback-prod.yml engine (--ref prod, shares the deploy-prod concurrency group), the per-surface mechanics (api with KORTIX_PROCESS_ROLE=all and the worker scaled to 0, gateway = immutable :X.Y.Z image; Vercel frontend = promote), what undoes a rollback (any deploy-prod run, any push to prod), the DB/migration-drift check that is the real blocker, and how a later promote returns prod to latest. Load WHENEVER the user wants to roll back / revert / downgrade / 'go back a version' on prod, asks how the rollback or the frontend rebuild-skip behavior works, or needs to run rollback-prod.yml. Pairs with kortix-release (the forward direction)."
+description: "How to roll Kortix PRODUCTION back to an older already-released version — the inverse of a release. Covers the one-dispatch rollback-prod.yml engine (--ref prod, shares the deploy-prod concurrency group), the per-surface mechanics (api with KORTIX_PROCESS_ROLE=all and the worker scaled to 0, gateway = immutable :X.Y.Z image; Vercel frontend = promote), what undoes a rollback (any deploy-prod run, any push to prod), the DB/migration-drift check that is the real blocker, and how a later promote returns prod to latest. Load WHENEVER the user wants to roll back / revert / downgrade / 'go back a version' on prod, asks how the rollback or the frontend rebuild-skip behavior works, or needs to run rollback-prod.yml. Pairs with kortix-release (the forward direction). Also load it before rolling DEV back or rerunning an old Deploy Dev run: dev rolls back with a revert, never a rerun (section 8)."
 ---
 
 # Kortix Rollback
@@ -180,3 +180,24 @@ up, and builds and deploys the latest Vercel frontend.
 - **Verify after:** `api.kortix.com/v1/health` (version), ECS service health,
   `kortix.com/api/health` (version), and the live Vercel production deployment
   (`/v9/projects/{id}` → `targets.production`).
+
+## 8. Dev: roll back with a revert, never with a rerun
+
+Dev has no rollback workflow. Deploy Dev deploys only `dev` HEAD: its deploy
+jobs require `github.ref == 'refs/heads/dev'`.
+
+1. Revert the bad change on `dev` through a pull request (`git revert <sha>`).
+2. Dispatch `gh workflow run deploy-dev.yml --repo kortix-ai/CompanyOS -f surface=changed`.
+
+The revert is a new commit, so it passes the older-commit guard. Never rerun an
+old Deploy Dev run to go back: `gh run rerun --failed` re-runs the failed jobs
+with the old commit, hours later. Since 2026-12-13 every job that changes dev
+runs `Refuse a commit older than dev serves`
+(`.github/actions/refuse-older-commit`). It fails when the run's commit is a
+strict ancestor of a commit a dev `/health` serves. A `/health` that cannot be
+read is a warning, not a failure.
+
+`-f allow_older=true` turns the refusal into a warning. It is for one case
+only: `dev` itself was moved back on purpose, so dev HEAD is older than what
+dev serves. A rerun keeps its first attempt's inputs, so a rerun cannot set it.
+

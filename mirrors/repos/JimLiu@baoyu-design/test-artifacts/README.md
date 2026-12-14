@@ -39,8 +39,10 @@ Edits made on the page change the artifact's data (`db/` for dashboards and whit
 and stop its server before running the generator again. The generator replaces the data and runs the type's `check`.
 
 ```bash
+node test-artifacts/design-system/tidepool.gen.mjs
 node test-artifacts/whiteboard/elements.gen.mjs     # or: node test-artifacts/open.mjs whiteboard/elements --reset
 node test-artifacts/sheets/sales.gen.mjs            # or: node test-artifacts/open.mjs sheets/sales --reset
+node test-artifacts/slides/ferry.gen.mjs
 node test-artifacts/slides/locks.gen.mjs
 node test-artifacts/slides/language.gen.mjs
 ```
@@ -54,10 +56,12 @@ stays out of git.
 
 | Path | What it has |
 |---|---|
+| `data/crossings` | Bike counts for four bridges. Edit the report, search for “café stop”, or open `#traffic` to inspect a bar and a range of cells on the Counts tab. |
 | `data/sales-and-signups` | CSV and JSON sources, a local mock MCP connector, regional revenue filters, charts, calculated totals and page links. The Support tab has a source that deliberately fails. |
 | `data/saved-rows` | A form that saves team notes. Open it in two tabs to check that a new note appears in both and survives a reload. |
 | `design/sections` | Trail atlas. Move or duplicate Weekend loops and play the two linked screens. Edit a curved arrow. Switch to Pocket edition for nested sections and a locked note. Find Cedar Ridge across both pages. |
 | `design/locks` | Locked and unlocked layers side by side: a locked heading, card, drawing (its shapes locked through the `<svg>`) and absolutely placed badge next to unlocked ones, a locked artboard, and a locked and an unlocked note. Try ⌘L, the lock in the selection bar, the outline's unlock buttons, and moving, resizing or deleting what is locked. |
+| `design-system/tidepool` | A shore guide with Day and Dusk themes, linked field notes, color aliases, text styles, layered shadows, two HTML components and four SVGs. Search for “violet star”, rename `sea`, then try Undo. Check the moving tide mark with reduced motion on. |
 | `docs/review` | A bike library pilot with a chart, a process diagram, one suggestion, a toggle and a footnote. Select a bar to see its source. Select a diagram label to edit it. |
 | `motion/playback` | A five-second, two-scene film in the current format (`"prompt":"2"`: a plan and its runner in `shared.js`, the cards in `shared-1-kit.js`) with editable text, an animated SVG group, two palettes, a score of one `S.scene` per scene on the band's tracks and a captioned narration clip. Use it to try scrubbing, scene timing, layer edits, anchored comments and exports. |
 | `motion/painted` | An eleven-second, two-scene film painted on FX backdrops: a valley at sunrise whose balloon and windmill are things with rows in Layers, and a sea of cloud drawn by a fragment shader, painted flat where WebGL is off. Its code is in `motion/painted-src/`, the same modules paint.md and shaders.md show. Use it to try backdrops, things in Layers, shaders, stills and exports. |
@@ -65,6 +69,7 @@ stays out of git.
 | `motion/turntable` | A record player with controls on each side, shared settings, an animated tonearm and a speed dial. Use Tweaks to add keys, set the hold and switch the lamp off. |
 | `motion/entrances` | A twelve-second, five-scene film in the current format (`"prompt":"2"`): a plan and its runner in `shared.js`, `shared-1-kit.js` and `shared-2-scenery.js`, each scene coming on in a different way (cut, fade, push, a 0.8 s wipe, a 1 s iris) and a score of one `S.scene` per scene on the band's tracks. Use it to watch the entrances play, pull stills in the middle of one, and export. |
 | `sheets/sales` | A three-row sales table with a total of 240 and a Summary tab that reads the total. Edit an amount to test recalculation, filter by region, or select `Sales!A1:B4` to insert a chart. |
+| `slides/ferry` | A ferry guide. Drag Pine Island to reroute both arrows, change list levels on the boarding slide, then edit the last departure and its link. Search for North Quay across the slides and try the layout check and presentation downloads. |
 | `slides/locks` | Locked and unlocked elements on one slide: unlocked text, a locked text box, a locked drawing, a locked shape under an unlocked one, and a 2×2 table; a second slide to page to. Try ⇧⌘L and the menu's Lock, deleting, dragging or selecting all with something locked, ⌘] and ⌥⌘], the table cell menu, and the Opacity field and slider. |
 | `slides/language` | A right-to-left Arabic slide with an English paragraph, a list and a word set in its own face, a French slide with an English box, and three pictures: one described, one marked decorative, one whose alt is only a file name. Try typing in the right-to-left heading, the Alt text row and its Decorative box, replacing a picture, and the PowerPoint and HTML downloads. |
 | `whiteboard/brushes` | Compare crayon, marker and watercolor strokes. Drag the highlighted words. Move the sail to see its stripe travel with it. Hide edits to see the original sail color and the water before erasing. Try clearing edits on one layer, undoing, copying the picture and exporting. |

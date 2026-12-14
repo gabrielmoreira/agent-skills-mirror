@@ -4022,3 +4022,309 @@ action, and a nonblocking fault must not be reported as a healthy no-match.
   4. When hand-verifying a stateful predicate, replay the full pipeline
      including candidate selection; a stage run in isolation fabricates bugs
      that the composed predicate structurally cannot have.
+
+## 85. Cross-host shared-module repin omissions and synthetic-probe schema mismatches
+
+- **Failure:** when one shared rule module (such as a command-quality classifier)
+  is enforced across multiple agent hosts — for example a consolidated Claude
+  Code dispatcher, a consolidated Codex dispatcher, and a standalone Antigravity
+  adapter — updating and verifying the rule routinely fails in three distinct
+  ways:
+  1. **Partial cross-host repin:** the author updates the standalone adapter's
+     copied sibling module and refreshes Codex's `source_manifest` / rule toggle,
+     but forgets to repin Claude Code's consolidated `source_manifest` snapshot.
+     The shared module executes in-process from disk while the owner's `status`
+     check stays stuck in `source pin drift`, breaking startup health audits.
+  2. **Truncated synthetic probes on consolidated engines:** replaying a bare
+     `{"tool_name":"Bash","tool_input":{"command":"..."}}` fixture — omitting
+     `session_id`, `cwd`, and `hook_event_name` — causes consolidated policy
+     engines that enforce event/session validation to fail closed with exit `2`
+     and **empty stderr** even on healthy commands. That output mimics a
+     false-positive block from the new rule until stderr is inspected.
+  3. **Wrong Antigravity argument key (`arguments` vs `args`):** Antigravity
+     `PreToolUse` delivers tool parameters under `toolCall.args` (not
+     `toolCall.arguments`). A synthetic probe using `arguments` silently returns
+     `{"decision":"allow"}` with exit `0`, masquerading as a dead or bypassed
+     hook even when the deployed adapter works correctly.
+- **Fix:**
+  1. Treat every host consuming the shared module as one release checklist:
+     verify each host's independent activation mechanism (consolidated Claude
+     Code source-pin reconcile, consolidated Codex manifest refresh + rule
+     toggle + `owns` check, and standalone Antigravity SHA-256 parity for both
+     the adapter and every imported sibling module) and confirm zero
+     `source_manifest` drift across all of them.
+  2. Always probe consolidated policy engines with the full native event
+     envelope (`session_id`, `cwd`, `hook_event_name`, `tool_name`,
+     `tool_input`), and assert both exit code **and** the expected rule marker
+     in stderr (so an empty-stderr schema rejection is never confused with a
+     rule hit).
+  3. Always probe Antigravity `PreToolUse` adapters with the canonical camelCase
+     `{"toolCall":{"name":"...","args":{...}},"cwd":"..."}` schema (or run the
+     installed adapter's own `--selftest` / `--selftest-full`), and run
+     bidirectional pairs (both expected-deny and expected-allow controls) on
+     every host before declaring deployment complete.
+
+## 86. `PermissionRequest` hooks: over-broad `updatedPermissions`, terminal focus steal, and replacing tracked independent handlers
+
+- **Failure:** wiring a custom confirmation surface into Claude Code's
+  `PermissionRequest` hook routinely breaks in three distinct ways:
+  1. **Unverified session grants (`updatedPermissions`):** echoing Claude's
+     `permission_suggestions` back into `hookSpecificOutput.decision.updatedPermissions`
+     after checking only `toolName` and `destination == "session"` silently
+     approves whole-tool rules (empty `ruleContent`), wildcard prefixes
+     (`Bash(cmd:*)`), or unrelated rules that match a free-text input field
+     (for example, a `WebFetch` rule matching `tool_input.prompt` rather than
+     the requested `url` host) without ever displaying that scope to the human.
+  2. **Interrupting an active terminal user:** popping an immediate desktop
+     modal whenever `PermissionRequest` fires collides with the terminal prompt
+     the user is already looking at, and using `osascript` to inspect the
+     frontmost app triggers Automation TCC prompts or host fallback gates.
+  3. **Replacing an existing independent handler:** overwriting an existing
+     `PermissionRequest` entry (such as a companion hardware/status hook) in
+     `settings.json` causes a consolidated policy manager's independent-group
+     ledger check to fail with `existing independent hook group removed/changed`.
+- **Fix:**
+  1. Validate session-grant suggestions strictly by **per-tool permission
+     semantics** — never fall back to matching arbitrary scalar values in
+     `tool_input`: accept only exact `Bash` commands, literal `//`-anchored
+     file paths for file tools (`Read`/`Edit`/`Write`/`MultiEdit`/`NotebookEdit`),
+     and `domain:<host>` parsed from a valid HTTP(S) `url` for `WebFetch`
+     (reject wildcards, whole-tool rules, persistent destinations, and unknown
+     tools). Render the exact verified rule scope visibly on the approval card
+     whenever a session-allow button is offered, and prohibit session grants
+     entirely in shared policy for outbound-messaging guards.
+  2. Detect the foreground app on macOS via root-owned, zero-TCC
+     `/usr/bin/lsappinfo info -only name -only bundleid $(/usr/bin/lsappinfo front)`
+     (under a sub-second timeout). Escalate immediately (`0s`) when the user is
+     away/locked or focused on a non-terminal app, apply a short quiet grace
+     window (e.g. `6s`) when a terminal is frontmost, and wire `SIGTERM`/`SIGINT`
+     to cancel cleanly before displaying — or settle any already-sent remote
+     card — when the user answers directly in the terminal.
+  3. When an independent `PermissionRequest` handler is already tracked by a
+     policy-consolidation ledger, append the new handler in the same matcher
+     group (using a `--skip-*` opt-out flag if the hook otherwise forwards to
+     that sibling) instead of replacing the original handler slot, then run
+     the host health check to confirm zero new ledger violations.
+
+## 87. Shell-to-Python confirmation bridges and macOS trust-chain pitfalls
+
+- **Failure:** wrapping a Python confirmation coordinator or native macOS UI
+  binary behind a Bash hook introduces four subtle fail-open / false-block bugs:
+  1. **Discarded producer exit status:** reading fields from
+     `{ read ...; } < <(python3 bridge.py ...)` in Bash silently drops the
+     producer's non-zero exit code. A failing bridge that printed a verdict
+     before exiting `42` is accepted with consumer exit `0`.
+  2. **NUL-stripped `--self-test` verification:** verifying a native binary's
+     self-test output via `out="$(binary --self-test)"` in Bash silently strips
+     embedded NUL bytes and trailing newlines, accepting malformed receipts or
+     older protocol versions.
+  3. **Partial trust chain (leaf-only checks):** validating only
+     `coordinator.py` before `exec_module` leaves both the Bash-invoked Python
+     adapter script and sibling `.py` modules imported from `coordinator.py`'s
+     directory unchecked.
+  4. **POSIX-only vs. blanket-ACL trust checks on macOS:** checking only
+     owner UID and POSIX mode `0o022` misses extended write ACLs
+     (`chmod +a "... allow write"`), while rejecting *any* path that carries an
+     ACL (`+` in `ls -ld`) false-positives on Apple's standard
+     `0: group:everyone deny delete` ACL present on `~`, `~/Library`, and
+     `~/Library/Application Support`.
+- **Fix:**
+  1. Write the producer's structured output to an unlinked `0600` temp file (or
+     capture its stdout and exit code explicitly) and require producer exit `0`
+     **before** reading or accepting the verdict.
+  2. Verify native `--self-test` stdout as exact raw bytes (via Python or `cmp`)
+     including a versioned protocol marker (e.g. `"protocol":2`) and trailing LF.
+  3. Validate the full trust chain before execution: verify the adapter script's
+     ancestry before launching Python on it, verify `coordinator.py` and every
+     present sibling `.py` module in its directory before `exec_module`, and
+     preserve explicit test-stub override env vars
+     independently of whether production callers spell `osascript` or
+     `/usr/bin/osascript`.
+  4. On macOS, inspect extended ACL entries via `ACL_TYPE_EXTENDED`
+     (`acl_get_file`/`acl_get_fd` + `acl_to_text`): permit `deny` entries such
+     as Apple's default `group:everyone deny delete`, and reject any `allow`
+     entry granting write/delete/append/add_file/add_subdirectory/delete_child/
+     writeattr/writeextattr/writesecurity/chown permissions across both the
+     raw and resolved ancestor chains.
+
+## 88. Fail-open adapters swallowing helper return-shape drift, and whole-file invariant gates breaking on inherited drift
+
+- **Failure:** two common failure modes appear when extending an existing
+  hook's shared parser helpers or adding cross-file consistency checks to a
+  pre-commit / CI guard:
+  1. **Silent fail-open on helper return-shape mismatch:** a shared shell
+     parser helper returns structured tuples (for example,
+     `(argv_tokens, heredoc_body)` per command segment), while a newly added
+     rule iterates `for raw_seg in segments:` expecting flat token lists.
+     Inside a fail-open host adapter wrapped in `try / except Exception: print("{}")`,
+     the resulting `TypeError` / `AttributeError` is swallowed silently: every
+     blocked command returns `{}` with exit `0`. Syntax checks (`bash -n`,
+     `py_compile`) and unit tests that call lower-level validators directly
+     still pass while the deployed shell entry lets banned commands through.
+  2. **Whole-file invariant checks breaking unrelated PRs on inherited drift:**
+     a newly added cross-file parity check (for example, verifying version
+     pins between a manifest and a registry) checks the candidate snapshot in
+     isolation. When the repository already has pre-existing drift on `main`,
+     the new gate immediately rejects every unrelated PR that never touched
+     the drifted entry, forcing either blanket waivers or immediate revert.
+- **Fix:**
+  1. Never stop at unit tests against internal classifiers: every new rule
+     added to a shared module must include bidirectional end-to-end tests that
+     invoke the **actual installed shell wrapper / adapter** (feeding real host
+     JSON on stdin) and assert both the expected deny decision and the rule
+     marker, plus a matching allow control.
+  2. Make newly introduced cross-file repository gates **baseline-aware**:
+     compute drift on both `base` and `candidate`, hard-fail on any newly
+     introduced drift or any bad edit touching a drifted pin, and surface
+     unchanged pre-existing drift separately as structured `inherited_*`
+     metadata so unrelated PRs stay unblocked while regressions fail
+     immediately.
+
+## 89. LLM-backed multi-route hooks suffer failover starvation, hedged fast-fail stalls, and JSON bool/NaN timing coercion
+
+- **Failure:** adding backup LLM routes to a `Stop` judge or reviewer hook still
+  delivers **0% live failover recovery** under real upstream hangs while unit
+  tests with fast mocked exceptions pass 100%, due to five compounding bugs:
+  1. **Serial timeout math starvation and host timeout truncation:** if a hook
+     chains 3 routes sequentially with per-route `timeout=12 s`,
+     `total_budget=17 s`, and host hook `timeout=20 s`, a single hung primary
+     consumes `12 s`, leaving Route 2 with only `5 s` (guaranteed timeout) and
+     Route 3 with `0 s` (`budget_exhausted`). Even if internal `total_budget` is
+     raised, an unchanged host `settings.json` / `hooks.json` `timeout` kills
+     the hook process before Route 2 or Route 3 can reply.
+  2. **Hedged backup fast-failure stalls behind a hung primary:** speculative
+     staggered hedging (launching Route 1 after `hedge_after_seconds` while
+     Route 0 is still in-flight) breaks if the loop only launches Route 2 when
+     `in_flight == 0`. When Route 1 fails immediately (HTTP 4xx/5xx or invalid
+     JSON) while Route 0 remains hung, `in_flight` drops from `2` to `1` and
+     Route 2 stalls until the next hedge timer or Route 0's full timeout,
+     wasting precious failover window.
+  3. **Corrupted failover telemetry and reasoning-token latency blowups:**
+     recording `"hedged": launched > 1` mislabels pure sequential failovers
+     (including `hedge_after_seconds=0`) as hedged; inferring failover from
+     `route != current_primary` overrides explicit `"failover_used": false`
+     records whenever `routes[0]` later rotates; and calling thinking-capable
+     models as binary classifiers without disabling or minimizing reasoning
+     (`reasoning_effort="low"` + JSON mode on OpenAI-compatible routes;
+     `thinking={"type": "disabled"}` on Anthropic-compatible routes) turns a
+     5 s verdict into an >18 s timeout.
+  4. **Silent `bool` and non-finite `NaN`/`Inf` coercion in JSON timing
+     configs:** in Python, `float(True) == 1.0` and `float(False) == 0.0`, so
+     `float(cfg["hedge_after_seconds"])` without `not isinstance(raw, bool)` and
+     `math.isfinite(val)` silently collapses `true`/`false` overrides into
+     `1.0 s`/`2.0 s` (firing Route 2 speculatively on almost every call) or
+     propagates `NaN`/`Inf` into timeout math.
+  5. **Budget-deadline race drops ready replies and in-flight attribution:**
+     exiting the wait loop on `remaining <= 0` without draining
+     `results_q.get_nowait()` discards a valid reply that arrived milliseconds
+     before wake-up and drops the names of still-in-flight routes from the
+     error summary.
+- **Fix:**
+  1. **Use staggered hedged failover with per-in-flight deadlines and daemon
+     workers:** run each route attempt in a daemon thread (so losing hung
+     sockets never block hook exit), track `active_hedge_deadlines[idx] = now +
+     eff_hedge`, and launch the next route whenever `in_flight == 0` **or**
+     `now >= max(active_hedge_deadlines.values())` — so a fast-failing hedged
+     Route 1 triggers Route 2 immediately while a failing Route 0 still lets a
+     healthy in-flight Route 1 finish. Drain `results_q.get_nowait()` before
+     declaring total-budget exhaustion and attribute still-in-flight routes.
+  2. **Tune judge routes for low-latency structured verdicts and honest
+     telemetry:** disable/minimize reasoning per route protocol, set `hedged =
+     True` only when launching while `in_flight > 0`, and check
+     `rec.get("failover_used") is True` before falling back to
+     `route != primary` only when `failover_used is None`.
+  3. **Enforce timing math and strict numeric parsing in `--doctor` and
+     `load_config()`:** reject `isinstance(raw, bool)` and non-finite floats in
+     every timing parser; make `--doctor` assert **every** registered host
+     config has explicit `timeout >= total_budget_seconds + 3`, assert Route 2
+     and Route 3 worst-case windows (`total_budget - hedge_after`,
+     `total_budget - 2 * hedge_after`) leave real completion headroom, and
+     surface the 7-day failover rescue rate from `audit.jsonl`.
+  4. **Calibrate failover against hung-socket injection, not only fast
+     exceptions:** add unit tests covering hung-primary + fast-failing-Route-1
+     → immediate Route-2 launch, `hedged is False` on sequential failover and
+     `hedge=0`, rotated-primary `failover_used: false`, `bool`/`NaN` config
+     rejection, and live forced-hang probes verifying actual Route 2 and Route 3
+     wall-clock rescue.
+
+## 90. Line-scanning code-edit guards miss helper-indirected SDK calls, and `unittest -k "a or b"` reports a 0-test false green
+
+- **Failure:** two silent false-negative defects frequently ship together in
+  code-editing `PreToolUse` guards (`Write`/`Edit`/`apply_patch`) and their
+  `--selftest` wrappers:
+  1. **Helper indirection and partial-hunk blindness:** a guard intended to
+     block an unsafe API pair inside one workflow (for example, calling a
+     paid-egress `bucket.get_object()` readback inside an upload/publish
+     verification path while keeping a separate `download()` / restore function
+     allowed in the same file) checks only lines or direct function bodies. Real
+     production code routes through helpers (`publish()` → `verify_object()` →
+     `get_version()` → `bucket.get_object()`), so a direct-body matcher misses
+     the violation completely. Worse, when an agent edits only a helper in a
+     partial `Edit` hunk, neither the outer `publish()` root nor the leaf SDK
+     call may appear inside the hunk text — and an overly narrow 0-fork Bash
+     fast-path keyword list (`*get_object*`) exits `0` before the Python
+     classifier ever runs.
+  2. **`unittest -k "a or b"` silent 0-test pass:** in a stdlib `unittest`
+     `--selftest` wrapper, borrowing pytest's boolean filter expression
+     (`python3 -m unittest module -k "test_a or test_b"`) matches zero tests:
+     on Python ≤ 3.11 (including macOS `/usr/bin/python3`) it prints
+     `Ran 0 tests in 0.000s` / `OK` and exits `0`; on Python 3.12+ it exits
+     `5` (`NO TESTS RAN`), which still turns into a silent pass whenever a
+     wrapper's fail-open `EXIT` trap masks non-`2` statuses. The health check
+     records a green selftest while executing nothing.
+- **Fix:**
+  1. **Use bounded AST call-graph reachability plus on-disk context for partial
+     edits:** parse Python targets with `ast`, build function-to-callee edges,
+     propagate risky leaf calls transitively (bounded depth) from upload/verify
+     entry functions, and exempt standalone `download`/`restore` functions not
+     reachable from those roots. For partial `Edit` hunks, merge or consult the
+     target file's existing AST on disk when available so helper-only edits
+     still resolve their callers/callees. Keep the 0-fork Bash fast-path filter
+     broad enough to match edit/helper keywords (`*put_object*`, `*verify_*`,
+     etc.), not only the leaf SDK symbol, and calibrate against both full-file
+     writes and real partial edit hunks from production code.
+  2. **Use repeatable `-k` flags and assert executed count in `unittest`
+     selftests:** pass `-k test_a -k test_b` (stdlib `unittest` ORs repeated
+     `-k` patterns) instead of `"test_a or test_b"`, and verify that the run
+     actually executed the expected tests (`Ran N tests` with `N >= expected`)
+     rather than treating exit `0` alone as proof (#46).
+
+## 91. Git hooks inheriting `GIT_DIR` into temp `git init` corrupt parent repos into `core.bare = true`, and mocked CLI stubs hide format-template bugs
+
+- **Failure:** two high-blast-radius defects show up when writing repository
+  hooks, shift-left pre-commit guards, and their test harnesses:
+  1. **Inherited `GIT_DIR` inside hook-invoked scratch repos:** Git exports
+     `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, and `GIT_COMMON_DIR` into
+     `pre-commit`/`pre-push` hook processes. If a hook or hook-called check
+     script initializes a temporary repo with `git -C "$tmpdir" init`, `-C`
+     does **not** override `GIT_DIR`; when triggered from a linked worktree,
+     `git init` mutates the **parent repository's** `.git/config` to
+     `bare = true`, breaking working-tree operations on the primary checkout
+     (`fatal: this operation must be run in a work tree`).
+  2. **Mocked CLI stubs hiding external format-template grammars (and legacy
+     fleet alert fatigue):** unit tests that replace an external CLI (for
+     example, `docker inspect --format '{{json .A}}\t{{json .B}}'`) with a
+     hand-written stub test the author's *assumption* of the CLI's escaping
+     rules instead of the real binary — Go `text/template` prints raw `\t`
+     literally outside quoted `{{"\t"}}`, breaking 100% of live runs even while
+     mocked unit tests stay green. Similarly, shift-left pre-commit workflow
+     guards that block on legacy files without ratchet mode (or flag valid
+     partial-clone idioms such as `fetch-depth: 0` paired with
+     `filter: blob:none`) generate advisory fatigue on real multi-repo fleets.
+- **Fix:**
+  1. **Always strip Git local env vars around scratch-repo calls in hooks:**
+     invoke temporary-repo commands through
+     `env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_COMMON_DIR git -C "$tmpdir" ...`
+     (or `unset $(git rev-parse --local-env-vars)`), and test the hook from
+     inside a **linked worktree** to verify the parent `.git/config` stays
+     `bare = false`.
+  2. **Parse raw structured JSON and calibrate shift-left guards with ratchet
+     mode:** prefer piping raw JSON (`docker inspect <container>`) into
+     `python3`/`jq` over delimiter-concatenated format strings, and exercise at
+     least one real CLI binary before fleet rollout. For fleet-wide pre-commit
+     guards, combine a zero-fork fast path (exit `0` when staged paths do not
+     match target globs), ratchet mode on modified legacy files (block only
+     newly introduced violations vs. `HEAD` plus always-block critical defects,
+     surface unchanged debt as advisory), reason-bearing inline opt-outs, and
+     real-fleet calibration against legitimate idioms (`fetch-depth: 0` +
+     `filter: blob:none`/`tree:0`).

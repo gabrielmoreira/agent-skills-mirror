@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Agents365-ai/video-podcast-maker` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `Agents365-ai/video-podcast-maker` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Agents365-ai/video-podcast-maker` — 26 default patterns, 0 followed
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,14 +60,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`skills/video-podcast-maker-lite/references/bgm.md`](skills/video-podcast-maker-lite/references/bgm.md) |
-| 3 | ✓ | [`skills/video-podcast-maker-lite/references/natural-narration.md`](skills/video-podcast-maker-lite/references/natural-narration.md) |
-| 4 | ✓ | [`skills/video-podcast-maker-lite/references/packaging.md`](skills/video-podcast-maker-lite/references/packaging.md) |
-| 5 | ✓ | [`skills/video-podcast-maker-lite/references/pronunciation.md`](skills/video-podcast-maker-lite/references/pronunciation.md) |
-| 6 | ✓ | [`skills/video-podcast-maker-lite/references/script-polish.md`](skills/video-podcast-maker-lite/references/script-polish.md) |
-| 7 | ✓ | [`skills/video-podcast-maker-lite/references/subtitles.md`](skills/video-podcast-maker-lite/references/subtitles.md) |
-| 8 | ✓ | [`skills/video-podcast-maker-lite/scripts/tts.py`](skills/video-podcast-maker-lite/scripts/tts.py) |
-| 9 | ✓ | [`skills/video-podcast-maker-lite/SKILL.md`](skills/video-podcast-maker-lite/SKILL.md) |
+| 2 | ✓ | [`skills/video-director/references/shot-types.md`](skills/video-director/references/shot-types.md) |
+| 3 | ✓ | [`skills/video-director/references/styles.md`](skills/video-director/references/styles.md) |
+| 4 | ✓ | [`skills/video-director/scripts/shots.py`](skills/video-director/scripts/shots.py) |
+| 5 | ✓ | [`skills/video-director/SKILL.md`](skills/video-director/SKILL.md) |
+| 6 | ✓ | [`skills/video-director/templates/director.tsx`](skills/video-director/templates/director.tsx) |
+| 7 | ✓ | [`skills/video-director/templates/shot_stills.mjs`](skills/video-director/templates/shot_stills.mjs) |
+| 8 | ✓ | [`skills/video-podcast-maker-lite/references/bgm.md`](skills/video-podcast-maker-lite/references/bgm.md) |
+| 9 | ✓ | [`skills/video-podcast-maker-lite/references/natural-narration.md`](skills/video-podcast-maker-lite/references/natural-narration.md) |
+| 10 | ✓ | [`skills/video-podcast-maker-lite/references/packaging.md`](skills/video-podcast-maker-lite/references/packaging.md) |
+| 11 | ✓ | [`skills/video-podcast-maker-lite/references/pronunciation.md`](skills/video-podcast-maker-lite/references/pronunciation.md) |
+| 12 | ✓ | [`skills/video-podcast-maker-lite/references/script-polish.md`](skills/video-podcast-maker-lite/references/script-polish.md) |
+| 13 | ✓ | [`skills/video-podcast-maker-lite/references/subtitles.md`](skills/video-podcast-maker-lite/references/subtitles.md) |
+| 14 | ✓ | [`skills/video-podcast-maker-lite/scripts/tts.py`](skills/video-podcast-maker-lite/scripts/tts.py) |
+| 15 | ✓ | [`skills/video-podcast-maker-lite/SKILL.md`](skills/video-podcast-maker-lite/SKILL.md) |
 
 ---
 

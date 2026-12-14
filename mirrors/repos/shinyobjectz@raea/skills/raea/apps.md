@@ -1,7 +1,6 @@
 # Apps
 
-An application's interface written as a React file on @raea/ui, run in its own window (Blitz on Bevy), checked
-headless and bundled as a Mac app. A composition or a game stays a composition; an app is an interface someone uses.
+An application's interface written as a React file on @raea/ui, drawn by Blitz on Bevy and checked headless. A composition or a game stays a composition; an app is an interface someone uses.
 SKILL.md's "Apps" is the full guide; the files under `motion/` are copies of
 raea's craft guides (`raea guide NAME` prints the same text).
 
@@ -19,8 +18,8 @@ raea's craft guides (`raea guide NAME` prints the same text).
 
 ## The verbs
 
-- `raea app run APP.tsx` opens it; `raea app check APP.tsx --png out/` runs it headless with its steps and writes a PNG
-  per step and tree.json; `raea app bundle APP.tsx -o Name.app` makes a Mac app (HEADLESS).
+- `raea app check APP.tsx --png out/` runs it headless with its steps and writes a PNG per step and tree.json
+  (HEADLESS).
 - `raea add PKG` adds an npm package to the project (raea.lock).
 
 ## Checks

@@ -139,11 +139,12 @@ daemon under test does not look for the command lines of Paseo and Orca, apps th
 offers or starts a session in one running on the machine (`hostProgram` in `packages/daemon/src/host-starters.ts`), nor does it fetch release notes from the web. A
 test that needs one gives the daemon a stand-in (`DaemonOptions.hostStarters`, or the variable pointed at a script).
 
-The Check workflow (`.github/workflows/ci.yml`) runs `npm ci`, `npm run build` and `npm run check` on Node 24 (the
-release workflows' version), on Ubuntu, for every pull request and every push to
-`main`. Check (Windows) (`.github/workflows/ci-windows.yml`) runs the same steps on Windows. It is a workflow of its
-own, with its own concurrency group, so a slow or stuck run there never keeps the next Check run waiting; a new push
-replaces its run in progress, and a run is stopped after 20 minutes. Its job checks out with LF line endings. Neither
+Check (`.github/workflows/ci.yml`) and Check (Windows) (`.github/workflows/ci-windows.yml`) run `npm ci`,
+`npm run build` and `npm run check` on Node 24 for every pull request and push to `main`. Ubuntu then runs
+`node scripts/build-skill.mjs` and `node scripts/build-npm.mjs` to stage the packages locally. This exercises
+TypeScript declaration generation, which the workspace's `noEmit` type check skips. The Windows workflow has
+its own concurrency group so a slow run there never delays Check. A new push replaces its run in progress,
+and a run is stopped after 20 minutes. Its job checks out with LF line endings. Neither
 workflow runs the E2E suites, which need Chrome; run those yourself for the types a change touches. The Cloudflare
 suites also need `cd deploy/cloudflare && npm ci`; without it they skip, and `npm run e2e` lists them after its totals
 with the reason.
@@ -268,7 +269,9 @@ restricted to `main` and desktop tags, and a Windows job on `windows-latest` tha
 `validate` (default, private-key signing probe and Apple access), `package` (signed/notarized macOS candidate and the
 Windows candidate only), and `publish` (existing tag required, checked against package/lock/runtime and
 `origin/main`). Only the credential step receives Apple secrets; it uses an ephemeral keychain cleaned with `always()`.
-Each build runs desktop `check` and `test:packaged` on its own system; the Windows job first sets the runner's screen
+For the manual 0.27.0 publish from main, Windows runs the full development checks with two corrected test files
+from `e49bfe2e8f`. It restores both files from the tag before packaging and testing the packaged app.
+Each build runs desktop `check` and `test:packaged` on its own system. The Windows job first sets the runner's screen
 to 1920x1080, since the app's 1280x820 window does not fit its 1024x768 one. The Windows job runs `package:release`
 there (`scripts/windows-distribution.ts`): the packaged x64 folder as a portable ZIP (Windows' own `tar.exe`) and a
 Squirrel.Windows installer (`electron-winstaller`), unsigned, with checksums and `release-win32-x64.json`. The

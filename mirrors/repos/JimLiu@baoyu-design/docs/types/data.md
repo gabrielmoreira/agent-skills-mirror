@@ -19,9 +19,13 @@
 - **Pages from claude.ai dashboards**: A dashboard page brought over from claude.ai keeps its styles as written. Its `--cds-*` and `--font-anthropic-*` names stand for the dashboard's own tokens, so it follows light and dark and any look; `check` reports a claude.ai name that has no counterpart here.
 - **One shared draft**: Everyone who can edit the dashboard works in one autosaved draft that others see only once it is published. An agent's turn is published when it ends unless **Auto-publish** is off in the Published menu, someone else's changes are in the draft too, or the dashboard changed since the draft began; then it waits for **Publish**. The Published menu also has Revert and See history, a discarded draft can be restored from History, and viewers can open the draft with **See draft**.
 - In **Published → See history**, owners and editors can choose **Add a note** on a version. Choose **Edit note** to revise it, or clear the text and save to remove it. When the 500-version limit is reached, older versions without notes are removed first.
-- **Shared connector access**: In Sources, a connector's *Load data using* can be switched from *Each viewer* (only the owner's page runs its live queries) to *Your access*: the owner's computer approves the exact calls the dashboard's datasets make and runs them for everyone who opens it, a filter's values within its rules, each answer reused for at least five minutes. The approval stays on the owner's computer, never in the artifact or a published copy. `read.sheet` reads the cells a Sheets connector returns.
+- **Shared connector access**: In Sources, a connector's *Load data using* can be switched from *Their access* (shown as *Each viewer*, only the owner's page runs its live queries) to *Your access*: the owner's computer approves the exact calls the dashboard's datasets make and runs them for everyone who opens it, a filter's values within its rules, each answer reused for at least five minutes. The approval stays on the owner's computer, never in the artifact or a published copy. `read.sheet` reads the cells a Sheets connector returns.
 - **Remix & Read-aloud**: Remix a dashboard into a narrative scroll story or a short visual draft, and listen via built-in read-aloud support.
 - **Exports**: Export to **PDF**, standalone **HTML**, or **JSON** from **Share → Export**, plus portable `.zip` archives. The PDF is a file made right in the page (paper-size sheets, the light look, selectable text, clickable links); **Print…** opens the browser's print dialog when you want to print or choose the paper and margins yourself.
+
+- **Chart links** open a card even on another tab. Readers with access can return to the same place.
+- **Follow a collaborator** to see their tab and scroll position. While the agent works, you can also follow the paragraph or chart it changes.
+- **Editor language** supports English and 34 additional languages. For example, add `?lang=fr-FR` before a link's fragment for French. The dashboard text, data and scripts stay as written.
 
 ## How to use (for users)
 
@@ -38,6 +42,16 @@
 - **Remix or refine with your agent**: Pin comments on charts or numbers and click **Send to agent**, or remix a dashboard into a story/visual short.
 - **Bring a Claude dashboard over**: A dashboard on claude.ai cannot be copied from its link: its layout and data stay on claude.ai, and its numbers are fetched with each viewer's own connectors. Ask an agent to rebuild it here as a data dashboard from the same sources or files. On claude.ai, its Export menu saves a JSON file that lists its sources, which you can give the agent.
 - **Export**: Open **Share → Export** to download PDF, HTML, or JSON, or pick **Print…** for the browser's print dialog. The PDF shows the dashboard as it is now (the open tab, the filters in effect) at the width you see it: upright sheets for a narrow dashboard, sheets on their side for a wide one, US Letter or A4 by your browser's language. A box that scrolls on screen (a long table) is printed whole, and a card stays on one sheet when it fits.
+
+### Navigate and discuss a long dashboard
+
+- Press Ctrl+F (⌘F on Mac) to search visible text. Select text first to use it as the query. Enter and Shift+Enter move between matches. Ctrl+/ or ⌘/ opens shortcut help.
+- Pick a point, drag across adjacent cells or select part of a sentence. Open the source, comment or ask a question. The choices depend on the selection and your permissions. A chart question can include the label and value you clicked.
+- Expand **Query** in **Sources**. Point to a parameter or focus it with the keyboard to highlight each reference. Use **Show rules** while editing to check the limits. Readers can vary shared parameters within those limits.
+- While editing, press Shift+F10 for card actions. Preview style changes in **Properties** and reset individual settings to inherit their base values.
+- Pick a collaborator in the people menu or invite others with **Follow me**. Scroll, touch the page or press Escape to stop. A reader can decline an invitation.
+- **Share** calls out a draft you are viewing before showing connector notices. **Publish** asks first when the draft includes other people's edits. Review who can see full query results before sharing access.
+- Embed the whole page with `#view-inline` or a single chart with a card address such as `#traffic`. A read-only embed allows filtering, rejects saves and grants no additional access.
 
 ## How to use (for agents)
 
@@ -60,11 +74,16 @@
 | Upload data file | `Artifact {action: "call", url, name: "upload", args: {file: "<abs path>"}}` | `open-artifacts upload <root> <file>... [--name N]` |
 | Validate + runtime check | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 | Inspect view/selection | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
+| Reveal a chart | `Artifact {action: "call", url, name: "show", args: {at: ["traffic"], in: "breakdown"}}` | `open-artifacts show <root> --at traffic --in breakdown` |
+| Stop locating | `Artifact {action: "call", url, name: "show", args: {done: true}}` | `open-artifacts show <root> --done` |
 
 ### Key rules for agents
 1. **Read-only queries by default**: Only store read-only MCP connector calls unless the user explicitly approves a write call after seeing it. Never read `env`/`headers` from `connectors.json` and never modify `connectors.json`.
 2. **Preserve freshness & honesty**: Use live queries (`kind: "call"`) for changing data and attached files (`kind: "file"`) for static uploads; always set `updated: {at, by}` on file datasets, with `at` the current time in ISO, including the hour and `Z` or an offset (`check` warns of a bare date). When attaching a file, inform the user that everyone who opens the dashboard can read the whole file.
 3. **Pass `if_match`** on `set`/`delete` of existing documents (or use `str_replace` for surgical edits to `files/index.html`).
-4. Always run `check`—it validates both document schemas and runtime errors reported by the open page.
+4. Run `check <root> --json` for file findings and `pageCheck`. A first visit between turns reports only failures. For a stale report, keep the page visible, retry after about ten seconds and also inspect `data/users/owner/runs`.
+5. Put `data-embeddable` and a stable unique `id` on a wrapper with the title, plot and legend. Leave cards in the DOM on hidden tabs. Connect tab buttons to panels with `aria-controls`.
+6. Respect the selected range. Visible rows and columns start at 1, the header is row 0, and `toRow` and `toColumn` include the final cell. `part` indicates a text span. The optional `filters` on `show` temporarily affect the owner's live page. An empty object restores defaults.
+7. Where a certified query catalog is available, check that its definition fits. Identify independently computed figures. For `kind: "call"` use the tool's quoting in query text and restrict values with `source.rules`.
 
 For dataset schemas, filters, looks, design systems, and remix formats, read [artifact-types/data/SKILL.md](../../artifact-types/data/SKILL.md) and `artifact-types/data/reference/`.

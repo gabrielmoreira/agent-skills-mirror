@@ -52,54 +52,62 @@ that moves each (when there is one) and the files that name them.
 |---|---|---|
 | `~/.raea/Library/Caches` |  | apps/app/host/acp/fence.ts |
 | `~/.raea/account.json` | `RAEA_ACCOUNT` | apps/app/host/auth.ts |
-| `~/.raea/actions.jsonl` |  | io/shell/src/fs/mod.rs |
-| `~/.raea/app-host.json` | `RAEA_HOST_FILE` | apps/app/host/ask.ts, apps/app/host/host-file.ts, apps/app/host/server.ts, engine/cli/src/app.ts |
+| `~/.raea/actions.jsonl` |  | engine/io/host/src/shell/fs/mod.rs |
+| `~/.raea/app-host.json` |  | apps/app/host/host-file.ts, apps/app/host/server.ts, apps/cli/src/app.ts, engine/systems/fixes/raea.tsv |
 | `~/.raea/app-prefs.json` | `RAEA_APP_PREFS` | apps/app/host/app-prefs.ts |
 | `~/.raea/avatars` | `RAEA_AVATARS` | apps/app/host/avatars.ts |
-| `~/.raea/bin` |  | io/assets/src/lib.rs, runtime/bundle/src/inproc/mod.rs |
+| `~/.raea/bin` |  | apps/tools/src/song.rs, engine/io/assets/src/lib.rs, engine/runtime/bundle/src/inproc/mod.rs, engine/runtime/page/src/facetrack.rs |
+| `~/.raea/blender/live.json` |  | apps/engines/src/blender.rs |
 | `~/.raea/cache` | `RAEA_CLOUD_MEDIA` | apps/app/host/cloud-media.ts, apps/app/host/emoji3d.ts, apps/app/host/storage/usage.ts, apps/app/host/take.ts |
 | `~/.raea/cache/cloud-media` |  | apps/app/host/cloud-media.ts, apps/app/host/storage/usage.ts |
 | `~/.raea/cloud.json` | `RAEA_CLOUD_FILE` | apps/app/host/cloud.ts |
-| `~/.raea/env` | `RAEA_ENV_FILE` | apps/app/host/director.ts, apps/app/host/plugins.ts, engine/page/host/Cargo.toml, engine/page/host/src/main.rs, io/gen-core/src/fal.rs, io/gen-core/src/fish.rs, io/gen-core/src/made.rs, io/gen-core/src/modal.rs, io/gen-core/src/openrouter.rs, io/gen-core/src/replicate.rs, io/gen-core/src/tripo.rs, io/home/src/lib.rs |
-| `~/.raea/evals/skills` |  | apps/app/host/evals/skills.ts |
-| `~/.raea/feed` |  | apps/app/host/feed-items.ts, apps/app/host/fingerprint.ts, apps/app/host/local-cloud/migrate.ts, apps/app/host/rules-asks.ts, apps/app/host/rules-train.ts, apps/app/host/storage/owners.ts |
-| `~/.raea/feed/i-taste-` |  | apps/app/host/rules-asks.ts |
+| `~/.raea/env` | `RAEA_ENV_FILE` | apps/app/host/plugins.ts, engine/io/gen/src/modal.rs, engine/io/home/src/lib.rs, engine/runtime/blitz/host/Cargo.toml, engine/runtime/blitz/host/src/main.rs |
+| `~/.raea/feed` |  | apps/app/host/feed-items.ts, apps/app/host/local-cloud/migrate.ts, apps/app/host/storage/owners.ts |
 | `~/.raea/feed/media` |  | apps/app/host/paths.ts |
-| `~/.raea/fingerprints` | `RAEA_FINGERPRINTS` | apps/app/host/fingerprint.ts, apps/app/host/local-cloud/migrate.ts, apps/app/host/rules-train.ts, apps/app/host/taste.ts |
-| `~/.raea/fingerprints/default` |  | apps/app/host/fingerprint.ts |
-| `~/.raea/inbox` | `RAEA_INBOX_DIR` | apps/app/host/inbox.ts, apps/app/host/local-cloud/shown.ts, engine/cli/src/show.ts |
-| `~/.raea/inbox/INBOX.jsonl` |  | engine/cli/src/cli.rs |
+| `~/.raea/hooks/again` |  | apps/tools/src/agent_hooks/hook.rs |
+| `~/.raea/hooks/goal` |  | apps/tools/src/agent_hooks/make.rs |
+| `~/.raea/inbox` | `RAEA_INBOX_DIR` | apps/app/host/inbox.ts, apps/app/host/local-cloud/shown.ts, apps/cli/src/show.ts, apps/direction/src/notes/take.rs, apps/tools/src/agent_hooks/inbox.rs |
+| `~/.raea/inbox/INBOX.jsonl` |  | apps/cli/src/cli.rs |
 | `~/.raea/install.json` |  | apps/app/host/telemetry.ts |
 | `~/.raea/library` | `RAEA_LIBRARY_HOME` | apps/app/host/library/fast.ts, apps/app/host/library/local.ts |
-| `~/.raea/library/fast` |  | apps/app/host/library/fast.ts |
+| `~/.raea/library/fast` | `RAEA_INDEX_HOME` | apps/app/host/library/fast.ts, engine/systems/index/src/cli.rs, engine/systems/index/src/store.rs |
 | `~/.raea/library/granted.json` | `RAEA_LIBRARY_GRANTS` | apps/app/host/library/service.ts |
 | `~/.raea/library/hashes.json` | `RAEA_LIBRARY_STATE` | apps/app/host/library/scan.ts |
 | `~/.raea/library/requests.json` | `RAEA_LIBRARY_REQUESTS` | apps/app/host/library/service.ts |
 | `~/.raea/local-backup.json` | `RAEA_BACKUP_FILE` | apps/app/host/local-cloud/backup.ts |
 | `~/.raea/local-cloud` |  | apps/app/host/local-cloud/home.ts, apps/app/host/local-cloud/run.ts |
-| `~/.raea/logs/js-heap-` |  | runtime/jsengine/src/upkeep.rs |
+| `~/.raea/logs/js-heap-` |  | engine/runtime/native/src/jsengine/upkeep.rs |
 | `~/.raea/machine-id` |  | apps/app/host/machine.ts |
-| `~/.raea/media` |  | apps/app/host/compositions.ts |
-| `~/.raea/models` | `RAEA_MODELS` | apps/app/host/library/embed.ts, apps/app/host/library/words.ts |
+| `~/.raea/media` |  | apps/app/host/compositions.ts, apps/workspace/src/registry.rs |
+| `~/.raea/models` | `RAEA_LIBRARY_MODELS` | apps/app/host/library/embed.ts, apps/app/host/library/words.ts, engine/systems/index/src/encode/gemma.rs, engine/systems/index/src/encode/models.rs |
 | `~/.raea/node.json` | `RAEA_NODE_FILE` | apps/app/host/link.ts, apps/app/host/reach.ts |
-| `~/.raea/npm` | `RAEA_NPM_HOME` | io/npm/src/store.rs |
-| `~/.raea/npm/store` |  | io/npm/src/lib.rs, io/npm/src/store.rs |
-| `~/.raea/objects` |  | io/shell/src/fs/mod.rs |
+| `~/.raea/notes-checks.json` |  | apps/direction/src/notes/state.rs |
+| `~/.raea/notes-clips` |  | apps/direction/src/notes/check.rs |
+| `~/.raea/notes-clips/n1.1.mp4` |  | apps/direction/src/notes/tests.rs |
+| `~/.raea/notes-shown.json` |  | apps/direction/src/notes/post.rs |
+| `~/.raea/npm` | `RAEA_NPM_HOME` | engine/io/npm/src/store.rs |
+| `~/.raea/npm/store` |  | engine/io/npm/src/lib.rs, engine/io/npm/src/store.rs |
+| `~/.raea/objects` |  | engine/io/host/src/shell/fs/mod.rs |
 | `~/.raea/onboarding.json` | `RAEA_ONBOARDING_FILE` | apps/app/host/onboard-account.ts, apps/app/host/onboard.ts |
 | `~/.raea/out` |  | apps/app/host/plan.ts |
 | `~/.raea/plan.org.was` |  | apps/app/host/plan.ts |
-| `~/.raea/plugins` | `RAEA_PLUGINS` | apps/app/host/packages.ts, engine/bundle/src/edit.rs |
+| `~/.raea/plugins` | `RAEA_PLUGINS` | apps/app/host/packages.ts, apps/bundle/src/edit.rs |
 | `~/.raea/plugins.json` | `RAEA_PLUGINS_FILE` | apps/app/host/plugins.ts |
 | `~/.raea/publish/drive.json` | `RAEA_DRIVE_PICKS` | apps/app/host/publish-source.ts |
 | `~/.raea/publish/ready.json` | `RAEA_PUBLISH_READY` | apps/app/host/publish-ready.ts |
-| `~/.raea/renders` |  | apps/app/host/renderProgress.ts, runtime/encode/src/progress.rs |
-| `~/.raea/sessions` | `RAEA_SESSIONS_DIR` | apps/app/host/fingerprint-uses.ts, apps/app/host/sessions.ts |
+| `~/.raea/record` |  | apps/check/src/cause/tests.rs, apps/check/src/source.rs, apps/workspace/src/tests.rs, engine/core/facts/src/record.rs |
+| `~/.raea/renders` |  | apps/app/host/renderProgress.ts, engine/runtime/export/src/encode/progress.rs |
+| `~/.raea/sessions` | `RAEA_SESSIONS_DIR` | apps/app/host/sessions.ts |
 | `~/.raea/storage-log.jsonl` | `RAEA_STORAGE_LOG` | apps/app/host/storage/trash.ts |
 | `~/.raea/storage-used.json` | `RAEA_STORAGE_USED` | apps/app/host/storage/back.ts |
 | `~/.raea/storage.json` | `RAEA_STORAGE_FILE` | apps/app/host/storage/plan.ts, apps/app/host/storage/service.ts |
-| `~/.raea/taste` | `RAEA_TASTE` | apps/app/host/rules.ts, apps/app/host/taste.ts, engine/cli/src/spec.rs |
-| `~/.raea/taste/corrections.jsonl` |  | apps/app/host/rules-asks.ts, apps/app/host/rules-file.ts, apps/app/host/taste.ts |
-| `~/.raea/taste/taste.ts` |  | engine/cli/src/guide.rs |
+| `~/.raea/taste` | `RAEA_TASTE` | apps/app/host/rules.ts, apps/app/host/taste.ts, apps/cli/src/spec.rs, apps/direction/src/check.rs |
+| `~/.raea/taste/corrections.jsonl` |  | apps/app/host/rules-file.ts, apps/app/host/taste.ts |
+| `~/.raea/taste/taste.ts` |  | apps/cli/src/guide.rs |
+| `~/.raea/tools` |  | engine/io/home/src/lib.rs |
+| `~/.raea/tools/NAME` |  | engine/io/home/src/lib.rs |
+| `~/.raea/tools/blender` |  | apps/engines/src/blender.rs |
+| `~/.raea/tools/godot` |  | apps/engines/src/godot.rs |
 | `~/.raea/trash` | `RAEA_TRASH_DIR` | apps/app/host/storage/trash.ts, apps/app/host/storage/usage.ts |
 | `~/.raea/update` | `RAEA_UPDATE_DIR` | apps/app/host/onboard.ts, apps/app/host/update.ts |
 | `~/.raea/usage-queue.json` |  | apps/app/host/telemetry.ts |
@@ -164,7 +172,7 @@ story?: unknown,
 plan?: import("raea/task").PlanFile, 
 /**
  * what the work is held to (docs/goal.feature): one goal, or several in order (a workflow inline), each a `cut()`,
- * `shot()`, `kit()`, `scene()` or `rules()` from "raea/brief"; `raea goal check` decides when each is done
+ * `shot()`, `kit()`, `scene()` or `rules()` from "raea/brief"; `raea check` decides when each is done
  */
 goal?: Goals, };
 export type Section = { heading: string, text: string, };
@@ -359,7 +367,7 @@ previews?: Array<string>,
  */
 packs?: { [key in string]: boolean }, 
 /**
- * the project's own checks (raea/check `check()`, imported into brief.ts), run by `raea goal check`; as data, only
+ * the project's own checks (raea/check `check()`, imported into brief.ts), run by `raea check`; as data, only
  * their declarations (id, text, over, at) reach Rust
  */
 checks?: Array<unknown>, };

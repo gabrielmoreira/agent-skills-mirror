@@ -1,6 +1,6 @@
-# Repeat mistakes as helpers and lint rules
+# Claude Code repeat mistakes: helpers and lint rules
 
-The agent keeps making one mistake: the right way in a helper, the old way banned by lint, an error that names the helper to use.
+Agent repeats one mistake: right way wrapped in a helper, old pattern banned with an error naming it; 3 of 3 runs vs 1.
 
 ## Steps
 

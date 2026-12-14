@@ -2,6 +2,23 @@
 
 100x is skill folders plus one command line tool, so it runs in any app that loads `SKILL.md` folders and can run shell commands. Three things differ per app. How a skill is called, where models are listed, and how the judge starts. Model ids are whatever the app or tool accepts, so write the ones its own list shows and never carry ids between apps.
 
+## Contents
+
+- [Calling a skill and where it is installed](#calling-a-skill-and-where-it-is-installed)
+- [In Cursor every helper starts through the SDK](#in-cursor-every-helper-starts-through-the-sdk)
+- [Waiting for a judge or a child](#waiting-for-a-judge-or-a-child)
+- [When the app asks again after the run is closed](#when-the-app-asks-again-after-the-run-is-closed)
+- [Where the models come from](#where-the-models-come-from)
+- [The judge as a command](#the-judge-as-a-command)
+  - [claude](#claude)
+  - [cursor](#cursor)
+  - [codex](#codex)
+  - [gemini](#gemini)
+  - [agy](#agy)
+  - [opencode](#opencode)
+  - [pi](#pi)
+- [Choosing a judge on your own](#choosing-a-judge-on-your-own)
+
 ## Calling a skill and where it is installed
 
 | App | Call | Skill folder | Status |

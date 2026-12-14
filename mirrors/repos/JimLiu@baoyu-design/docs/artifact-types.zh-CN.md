@@ -12,15 +12,15 @@ Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套
 | --- | --- | --- | --- | --- | --- | --- |
 | `slides` | [Slides 幻灯片](types/slides.zh-CN.md) | 演示文稿、融资推介、分享讲稿、汇报 PPT | 项目文件（`project/deck.json`） | 图片、视频、字体；claude.ai 上分享的幻灯片（用它的链接） | 通过 **Download** 下载 PDF、PPTX、HTML、PNG | 支持 |
 | `design` | [Design 设计画布](types/design.zh-CN.md) | UI 界面、落地页、App 原型、可点击交互原型、海报、印刷品 | 项目文件（`project/canvas.json`） | 图片、视频、字体、CSS/JS；claude.ai 上分享的设计画布（用它的链接） | PNG、JPEG、PDF、HTML（含 Figma 采集页、Entire project (.zip)，项目太大时分成几个编号的 zip） | 支持 |
-| `design-system` | [Design System 设计系统](types/design-system.zh-CN.md) | 品牌手册、设计令牌（tokens）、字体规范、实时组件预览、品牌素材库 | 项目文件（`project/design-system.json`） | 代码仓库、设计稿文件、品牌素材；claude.ai 上分享的设计系统（用它的链接） | 供其他类型安装复用（自动生成 `tokens.css`、`manifest.json`、`api/`） | —（作为来源） |
+| `design-system` | [Design System 设计系统](types/design-system.zh-CN.md) | 可搜索的品牌手册、主题令牌、字体规范、静态与交互组件预览、分组素材 | 项目文件（`project/design-system.json`） | 代码仓库、设计稿文件、品牌素材、受支持的设计系统公开分享链接 | 安装到其他作品（`tokens.css`、`manifest.json`、`api/`），或下载整个文件夹的 ZIP 包 | —（作为来源） |
 | `whiteboard` | [Whiteboard 白板](types/whiteboard.zh-CN.md) | 头脑风暴、复盘、流程图、架构图、思维导图、工作坊 | 实时文档库（`db/board/meta.json`） | 图片、SVG、交互网页嵌入 | PNG、流动箭头的 GIF 动图和 MP4 视频（及 `.zip` 归档） | 否 |
 | `sheets` | [Sheets 电子表格](types/sheets.zh-CN.md) | 预算表、进度追踪、排期表、记录清单、带公式的财务模型 | 工作簿操作日志（`sheet/sheet.json`） | CSV | XLSX、CSV（及 `.zip` 归档） | 否 |
-| `data` | [Data 数据看板](types/data.zh-CN.md) | 实时看板、KPI 记分卡、交互图表、周期报表、滚动叙事报告 | 实时文档库（`db/dash/meta.json`） | CSV、TSV、JSON、文本、Excel（经 Agent 转换）、实时 MCP 连接器 | PDF、HTML、JSON（及 `.zip` 归档） | 支持 |
+| `data` | [Data 数据看板](types/data.zh-CN.md) | 实时看板、KPI 记分卡、可独立嵌入的交互图表、周期报告与滚动叙事 | 实时文档库（`db/dash/meta.json`） | CSV、TSV、JSON、文本、Excel（经 Agent 转换）、实时 MCP 连接器 | PDF、HTML、JSON（及 `.zip` 归档） | 支持 |
 | `docs` | [Docs 协作文档](types/docs.zh-CN.md) | 方案、规格说明、计划书、报告、手册、备忘录、会议纪要 | 多标签页块/字符库（`doc/doc.json`） | Markdown、纯文本、Word（`.docx`）、PDF | Markdown、纯文本、Word（`.docx`）、PDF、HTML（及 `.zip` 归档） | 否 |
 | `motion` | [Motion 短动画](types/motion.zh-CN.md) | 动画故事、录屏演示、发布短片、科普动画、片头片尾和 GIF | 实时文档库（`db/film/meta.json`） | 图片、字体、音频、视频、影片源码 ZIP，可选录屏和相机录制 | MP4、GIF，可选 MOV、独立 HTML 和含 SRT 字幕的源码 ZIP | 支持 |
 | `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件；claude.ai 上分享的网页（用它的链接） | —（可发布到 Node 或 Cloudflare 站点） | 否 |
 
-在 Design 里，可以用浮动工具栏设置文字格式，打开「属性 → 调整」预览选中元素的效果。原型运行时也能缩放和平移。Design 还支持拖框评论。评论框随对应布局移动或缩放，Agent 可以读到留言时框内元素的摘要。
+在 Design 里，可以用浮动工具栏设置文字格式，打开「属性 → 调整」预览选中元素的效果。原型运行时也能缩放和平移。制作[多屏原型](types/design.zh-CN.md#多屏原型)时，可以单独编辑每一屏，从 Main 播放完整流程。Design 还支持拖框评论。评论框随对应布局移动或缩放，Agent 可以读到留言时框内元素的摘要。
 
 在 Motion 中，可以按画面下方的场景名和时长找到镜头，再用时间轴下方的工具编辑。从顶栏打开「版本历史」即可预览旧版，恢复后会多出一个新版本。Page 内置的助手和下载工具也遵循所有者的分享设置。
 
@@ -29,6 +29,8 @@ Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套
 首页「新建」下面的类型图块列出你能新建的全部类型（Open Artifacts Desktop 的首页标签把内置类型按开始方式分成两组）。点一个图块，就新建一份这个类型的未命名作品并打开它。Docs、Sheets、Whiteboard、Slides、Design System 可以直接开始：建好时就带着该类型的初始文件，直接进入编辑器，由你自己动手写；Design System 的欢迎页上，「Start by hand」会带你到各个分区去添加颜色、字体和间距。在 Motion 的空白编辑器里，可以先加标题、形状、视频或录制一段画面，也可以把影片交给 Agent 来做。Design、Data 和 Page 要由 Agent 开始搭建。在「要做什么？」里写上要做的东西（主题、内容、给谁看、品牌），再在「交给一个 Agent」下选好由谁来做，点「交给它」：可以是某个 Agent 应用里现在在线的会话，也可以在一个能新建会话的 Agent 应用里「新建会话」：已连接的应用（比如 DeepSeek Harness），或者正在运行的 Antigravity。新建会话时，如果这个应用列出了它的模型，选择框下面还可以选模型和推理强度（应用有推理强度可选时才会列出）：默认是该应用自己的默认值（应用没有指明默认值时是「默认模型」，由应用自己决定用哪个），你上次为这个应用选的会记住，下次直接沿用。这个会话会收到你写的内容和这份作品，页面会显示它已接手，第一个文件写好后作品就显示在这里。「问 Agent」面板会自动在页面旁边打开（你关掉之后它就不再自动打开）。作品还没有会话拥有时，面板的输入框也能交接：输入框下面是同一个选择框，「交给它」取代了「发送」，你在这里写的内容会随作品一起交给选中的会话（按回车也一样）。已经写了内容但没有会话拥有的作品也是这样。选择框里还有「最近的会话」一组：你最近用过、并且 daemon 能通过应用自己的命令行唤醒的会话，比如 Antigravity 正在运行时你在里面的对话；选中其中一个，它会收到一条让它接手这份作品的消息，应用收下这条消息后，它就成为作品的所有者。有会话接手之后，就在这个面板里看 Agent 的进展、继续补充。「发送」旁边是同一个选择框，决定发给谁：默认是作品当前的会话，也可以改选别的会话或新建一个，作品就转到那边去（原来的会话不在了时很有用）。没有在线会话时，在某个 Agent 应用里开一个会话，把选择框下面的提示粘贴进去（「复制」）：你写的内容会放在提示前面。什么都没写、标题也看不出来时，Agent 会先问你要做什么。可以直接开始的那几类空作品，在 Shell 里也会多一个「从空白开始」按钮，点它不改变作品的归属。在这台电脑上做的类型也有图块，和 Design 一样建好时是空的，等 Agent 来做。在首页新建的作品不属于任何 Agent 会话，直到有会话接手。
 
 ## 应该选哪种类型？
+
+评审[幻灯片](types/slides.zh-CN.md)时，点击缩放百分比，选择 **Check layout**，再点检查结果查看对应位置。复制单页链接后，即使有人调整了顺序，链接仍会打开原来那一页。
 
 无论是用户还是 Agent，都可以用以下原则快速选型：
 
@@ -48,6 +50,7 @@ Open Artifacts 内部有三种存储模式，外加自由页面，了解它们�
 1. **项目文件型（`slides`、`design`、`design-system`）**
    - 内容以易读文件存放在 `<root>/project/` 下（索引 JSON + HTML/CSS/Markdown/tokens）。
    - Agent 直接使用常规文件工具写入 `<root>/project/`（或调用 `Artifact {action: "publish", url, files}`），并用 `Artifact {action: "call", url, name: "check"}` 校验。
+   - Design 组件可以[接收其他画板传来的属性和内容](types/design.zh-CN.md#向组件传递数据和内容)。
 2. **实时 JSON 文档库型（`whiteboard`、`data`、`motion`）**
    - 内容以小型 JSON 文档存放在 `<root>/db/<collection>/<id>.json`，通过 `@openartifactsai/live-store` 实时同步。
    - 在宿主下使用 `ArtifactData`（`get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch`），独立模式下使用 `open-artifacts read-db` / `write-db`。
@@ -104,7 +107,7 @@ Open Artifacts 只凭确定的迹象判断「另一台设备」：运行它的�
 - [Design System（设计系统）](types/design-system.zh-CN.md) — 品牌手册、多主题令牌与对比度检查、实时组件预览、素材分组
 - [Whiteboard（白板）](types/whiteboard.zh-CN.md) — 多人共享无限白板、便利贴、图形、智能箭头、手绘、表格、交互网页嵌入。浮动工具栏的「列表」菜单可添加或去掉项目符号和编号。蜡笔、斜头马克笔和水彩笔支持压感和倾角。可以在整幅画或单个图层上涂改、换色，也能隐藏或清除涂改。刷新标签页后会恢复原来的页面和视图。
 - [Sheets（电子表格）](types/sheets.zh-CN.md) — 多工作表表格、Rust/WASM 公式引擎、筛选表、图表、交互控制面板、XLSX/CSV
-- [Data（数据看板）](types/data.zh-CN.md) — 连接 MCP 数据源/本地文件/实时计算的交互看板、Sources 溯源与 Remix 重构
+- [Data（数据看板）](types/data.zh-CN.md) — 追溯指标、按图表分享、选中单元格提问、跟随协作者和改编报告
 - [Docs（协作文档）](types/docs.zh-CN.md) — 多标签页活文档、按标签页和标题导航的大纲、浮动格式工具栏、可拖动行列的表格、智能芯片、修订建议、图表、SVG 和 Mermaid 图示、写作与审阅工具、Word/PDF 导入导出
 - [Motion（短动画）](types/motion.zh-CN.md) — 用关键帧调动效，剪场景、录旁白，分组管理不同剪辑，导出单个场景或整部影片。
 - [Page（自由页面）](types/page.zh-CN.md) — Agent 自己写的 HTML 页面，按声明开放运行时能力（数据库、上传、评论、实时消息、模型、连接器工具）

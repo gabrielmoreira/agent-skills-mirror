@@ -9,7 +9,7 @@ sources: ["apps/cli/src/skill.rs"]
 version: `~/.claude/skills` for Claude Code, `~/.agents/skills` for Codex, Kimi Code's skills folder, and
 `~/.gemini/skills` for Gemini. It also adds the Blender and forma MCP servers to the agent, and raea's hooks to every agent
 ([`raea hook`](hook.md)): media opened in the Mac's viewer goes to `raea show`, and `raea check` holds the brief's goals
-as a turn ends. Nothing is checked after a save. A skill folder that's a link (a checkout of raea-skills) is left
+as a turn ends. Nothing is checked after a save. A skill folder that's a link (to a checkout's `skills/`) is left
 as it is.
 
 The skill raea ships matches the version it ships with. An agent can hold a copy from an older or newer install;

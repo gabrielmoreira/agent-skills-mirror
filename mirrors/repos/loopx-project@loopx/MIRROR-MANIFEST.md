@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `loopx-project/loopx` — 26 default patterns, 117 followed patterns, 531 file(s) materialized.
+Mirror of `loopx-project/loopx` — 26 default patterns, 119 followed patterns, 533 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 117 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 117 |
-| Files         | 531 |
+| Followed pats | 119 |
+| Files         | 533 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,6 +63,7 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 117 followed patterns, 
 - `README.zh-CN.md`
 - `README.ja.md`
 - `docs/guides/installing-loopx.md`
+- `docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.md`
 - `docs/product/releases/v2.0.0.md`
 - `docs/product/use-cases/cross-runtime/README.md`
 - `docs/development/control-plane-course/00-concept-primer.md`
@@ -82,8 +83,8 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 117 followed patterns, 
 - `docs/guides/getting-started.md`
 - `docs/reference/protocols/codex-app-host-command-registry-v0.md`
 - `docs/product/runtimes/codex-cli/codex-cli-packaged-install.md`
-- `loopx/claude_goal_mode/README.md`
-- `loopx/kunluncode_goal_mode/README.md`
+- `loopx/hosts/claude_goal_mode/README.md`
+- `loopx/hosts/kunluncode_goal_mode/README.md`
 - `loopx/hosts/kiro_cli/README.md`
 - `docs/showcases/cases/dsh-loopx-replan-demo.md`
 - `docs/guides/minimal-custom-runtime-example.md`
@@ -148,6 +149,7 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 117 followed patterns, 
 - `.github/SUPPORT.md`
 - `CODE_OF_CONDUCT.md`
 - `docs/project/licensing.md`
+- `docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.zh-CN.md`
 - `docs/product/roadmaps/saas-opportunity-assessment.zh-CN.md`
 - `docs/guides/first-bugfix-loop.zh-CN.md`
 - `docs/guides/kunluncode-adapter.zh-CN.md`
@@ -509,8 +511,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 332 | ✓ | [`loopx/hosts/opencode/README.md`](loopx/hosts/opencode/README.md) |
 | 333 | ✓ | [`loopx/hosts/opencode2/README.md`](loopx/hosts/opencode2/README.md) |
 | 334 | ✓ | [`loopx/hosts/pi/README.md`](loopx/hosts/pi/README.md) |
-| 335 | ✓ | [`loopx/presentation/README.md`](loopx/presentation/README.md) |
-| 336 | ✓ | [`loopx/zcode_goal_mode/README.md`](loopx/zcode_goal_mode/README.md) |
+| 335 | ✓ | [`loopx/hosts/zcode_goal_mode/README.md`](loopx/hosts/zcode_goal_mode/README.md) |
+| 336 | ✓ | [`loopx/presentation/README.md`](loopx/presentation/README.md) |
 | 337 | ✓ | [`packages/dsh-loopx-plugin/bench/README.md`](packages/dsh-loopx-plugin/bench/README.md) |
 | 338 | ✓ | [`packages/loopx-ark-turn/README.md`](packages/loopx-ark-turn/README.md) |
 | 339 | ✓ | [`packages/loopx-capability-agent-turn-recall/README.md`](packages/loopx-capability-agent-turn-recall/README.md) |
@@ -602,110 +604,112 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 425 | → | [`docs/architecture.md`](docs/architecture.md) |
 | 426 | → | [`docs/architecture/rfcs/capable-manager-semantic-handoff-v0.md`](docs/architecture/rfcs/capable-manager-semantic-handoff-v0.md) |
 | 427 | → | [`docs/architecture/rfcs/capable-manager-semantic-handoff-v0.zh-CN.md`](docs/architecture/rfcs/capable-manager-semantic-handoff-v0.zh-CN.md) |
-| 428 | → | [`docs/architecture/rfcs/loopx-overall-roadmap-v0.md`](docs/architecture/rfcs/loopx-overall-roadmap-v0.md) |
-| 429 | → | [`docs/architecture/rfcs/loopx-overall-roadmap-v0.zh-CN.md`](docs/architecture/rfcs/loopx-overall-roadmap-v0.zh-CN.md) |
-| 430 | → | [`docs/architecture/rfcs/typescript-control-plane-migration-v0.md`](docs/architecture/rfcs/typescript-control-plane-migration-v0.md) |
-| 431 | → | [`docs/architecture/rfcs/verify-tree-v0.md`](docs/architecture/rfcs/verify-tree-v0.md) |
-| 432 | → | [`docs/community/ecosystem-adoption.md`](docs/community/ecosystem-adoption.md) |
-| 433 | → | [`docs/community/ecosystem-adoption.zh-CN.md`](docs/community/ecosystem-adoption.zh-CN.md) |
-| 434 | → | [`docs/concepts/interaction-pattern-catalog.md`](docs/concepts/interaction-pattern-catalog.md) |
-| 435 | → | [`docs/concepts/README.md`](docs/concepts/README.md) |
-| 436 | → | [`docs/development/ci-impact-selection.md`](docs/development/ci-impact-selection.md) |
-| 437 | → | [`docs/development/contributor-tasks.md`](docs/development/contributor-tasks.md) |
-| 438 | → | [`docs/development/control-plane-course/00-concept-primer.md`](docs/development/control-plane-course/00-concept-primer.md) |
-| 439 | → | [`docs/development/control-plane-course/README.md`](docs/development/control-plane-course/README.md) |
-| 440 | → | [`docs/development/design.md`](docs/development/design.md) |
-| 441 | → | [`docs/development/good-smokes.md`](docs/development/good-smokes.md) |
-| 442 | → | [`docs/development/README.md`](docs/development/README.md) |
-| 443 | → | [`docs/development/testing-and-quality.md`](docs/development/testing-and-quality.md) |
-| 444 | → | [`docs/guides/custom-agent-runner-integration.md`](docs/guides/custom-agent-runner-integration.md) |
-| 445 | → | [`docs/guides/custom-agent-runner-integration.zh-CN.md`](docs/guides/custom-agent-runner-integration.zh-CN.md) |
-| 446 | → | [`docs/guides/first-bugfix-loop.md`](docs/guides/first-bugfix-loop.md) |
-| 447 | → | [`docs/guides/first-bugfix-loop.zh-CN.md`](docs/guides/first-bugfix-loop.zh-CN.md) |
-| 448 | → | [`docs/guides/getting-started.md`](docs/guides/getting-started.md) |
-| 449 | → | [`docs/guides/installing-loopx.md`](docs/guides/installing-loopx.md) |
-| 450 | → | [`docs/guides/kunluncode-adapter.zh-CN.md`](docs/guides/kunluncode-adapter.zh-CN.md) |
-| 451 | → | [`docs/guides/long-running-coding-agents.md`](docs/guides/long-running-coding-agents.md) |
-| 452 | → | [`docs/guides/minimal-custom-runtime-example.md`](docs/guides/minimal-custom-runtime-example.md) |
-| 453 | → | [`docs/guides/minimal-custom-runtime-example.zh-CN.md`](docs/guides/minimal-custom-runtime-example.zh-CN.md) |
-| 454 | → | [`docs/guides/personal-workspace-trial-guide.md`](docs/guides/personal-workspace-trial-guide.md) |
-| 455 | → | [`docs/guides/personal-workspace-user-guide.md`](docs/guides/personal-workspace-user-guide.md) |
-| 456 | → | [`docs/heartbeat-automation-prompt.md`](docs/heartbeat-automation-prompt.md) |
-| 457 | → | [`docs/integration.md`](docs/integration.md) |
-| 458 | → | [`docs/integrations/lark-kanban-control-plane-adapter.md`](docs/integrations/lark-kanban-control-plane-adapter.md) |
-| 459 | → | [`docs/integrations/README.md`](docs/integrations/README.md) |
-| 460 | → | [`docs/integrations/worker-bridge-install-contract.md`](docs/integrations/worker-bridge-install-contract.md) |
-| 461 | → | [`docs/operations/long-task-cadence-policy.md`](docs/operations/long-task-cadence-policy.md) |
-| 462 | → | [`docs/operations/README.md`](docs/operations/README.md) |
-| 463 | → | [`docs/product/foundations/beginner-loop-presets.md`](docs/product/foundations/beginner-loop-presets.md) |
-| 464 | → | [`docs/product/foundations/project-level-reward-model.md`](docs/product/foundations/project-level-reward-model.md) |
-| 465 | → | [`docs/product/foundations/README.md`](docs/product/foundations/README.md) |
-| 466 | → | [`docs/product/release-readiness.md`](docs/product/release-readiness.md) |
-| 467 | → | [`docs/product/releases/v2.0.0.md`](docs/product/releases/v2.0.0.md) |
-| 468 | → | [`docs/product/roadmaps/saas-opportunity-assessment.md`](docs/product/roadmaps/saas-opportunity-assessment.md) |
-| 469 | → | [`docs/product/roadmaps/saas-opportunity-assessment.zh-CN.md`](docs/product/roadmaps/saas-opportunity-assessment.zh-CN.md) |
-| 470 | → | [`docs/product/runtimes/codex-cli/codex-cli-packaged-install.md`](docs/product/runtimes/codex-cli/codex-cli-packaged-install.md) |
-| 471 | → | [`docs/product/runtimes/codex-cli/loopx-turn-codex-cli-quickstart.md`](docs/product/runtimes/codex-cli/loopx-turn-codex-cli-quickstart.md) |
-| 472 | → | [`docs/product/surfaces/intelligent-management-surface.md`](docs/product/surfaces/intelligent-management-surface.md) |
-| 473 | → | [`docs/product/surfaces/session-dash-panel-design.md`](docs/product/surfaces/session-dash-panel-design.md) |
-| 474 | → | [`docs/product/use-cases/cross-runtime/README.md`](docs/product/use-cases/cross-runtime/README.md) |
-| 475 | → | [`docs/product/vision.md`](docs/product/vision.md) |
-| 476 | → | [`docs/project/adopters.zh-CN.md`](docs/project/adopters.zh-CN.md) |
-| 477 | → | [`docs/project/authors.md`](docs/project/authors.md) |
-| 478 | → | [`docs/project/brand-guide.md`](docs/project/brand-guide.md) |
-| 479 | → | [`docs/project/brand-guide.zh-CN.md`](docs/project/brand-guide.zh-CN.md) |
-| 480 | → | [`docs/project/history.md`](docs/project/history.md) |
-| 481 | → | [`docs/project/licensing.md`](docs/project/licensing.md) |
-| 482 | → | [`docs/project/technical-directions.md`](docs/project/technical-directions.md) |
-| 483 | → | [`docs/project/technical-directions.zh-CN.md`](docs/project/technical-directions.zh-CN.md) |
-| 484 | → | [`docs/project/trademarks.md`](docs/project/trademarks.md) |
-| 485 | → | [`docs/public-private-boundary.md`](docs/public-private-boundary.md) |
-| 486 | → | [`docs/quota-allocation.md`](docs/quota-allocation.md) |
-| 487 | → | [`docs/README.md`](docs/README.md) |
-| 488 | → | [`docs/reference/extensions.md`](docs/reference/extensions.md) |
-| 489 | → | [`docs/reference/protocols/codex-app-host-command-registry-v0.md`](docs/reference/protocols/codex-app-host-command-registry-v0.md) |
-| 490 | → | [`docs/reference/protocols/lark-manager-context-authority-v0.md`](docs/reference/protocols/lark-manager-context-authority-v0.md) |
-| 491 | → | [`docs/reference/protocols/loopx-turn-v0.md`](docs/reference/protocols/loopx-turn-v0.md) |
-| 492 | → | [`docs/reference/protocols/README.md`](docs/reference/protocols/README.md) |
-| 493 | → | [`docs/reference/README.md`](docs/reference/README.md) |
-| 494 | → | [`docs/reference/trajectory-assessment.md`](docs/reference/trajectory-assessment.md) |
-| 495 | → | [`docs/reference/usage-ping.md`](docs/reference/usage-ping.md) |
-| 496 | → | [`docs/reference/usage-ping.zh-CN.md`](docs/reference/usage-ping.zh-CN.md) |
-| 497 | → | [`docs/research/README.md`](docs/research/README.md) |
-| 498 | → | [`docs/showcases/cases/dsh-loopx-replan-demo.md`](docs/showcases/cases/dsh-loopx-replan-demo.md) |
-| 499 | → | [`docs/showcases/cases/independent-cpp-accuracy-long-run.md`](docs/showcases/cases/independent-cpp-accuracy-long-run.md) |
-| 500 | → | [`docs/showcases/cases/independent-four-day-unattended-agent.md`](docs/showcases/cases/independent-four-day-unattended-agent.md) |
-| 501 | → | [`docs/showcases/cases/independent-public-engine-refactor.md`](docs/showcases/cases/independent-public-engine-refactor.md) |
-| 502 | → | [`docs/showcases/cases/independent-vllm-long-context-optimization.md`](docs/showcases/cases/independent-vllm-long-context-optimization.md) |
-| 503 | → | [`docs/showcases/README.md`](docs/showcases/README.md) |
-| 504 | → | [`docs/state-interaction-model.md`](docs/state-interaction-model.md) |
-| 505 | → | [`docs/status-data-contract.md`](docs/status-data-contract.md) |
-| 506 | → | [`docs/update-notes/README.md`](docs/update-notes/README.md) |
-| 507 | → | [`examples/collaboration-delivery/README.md`](examples/collaboration-delivery/README.md) |
-| 508 | → | [`loopx/capabilities/change_quality/README.md`](loopx/capabilities/change_quality/README.md) |
-| 509 | → | [`loopx/capabilities/decision_context/README.md`](loopx/capabilities/decision_context/README.md) |
-| 510 | → | [`loopx/capabilities/decision_context/README.zh-CN.md`](loopx/capabilities/decision_context/README.zh-CN.md) |
-| 511 | → | [`loopx/capabilities/explore/README.md`](loopx/capabilities/explore/README.md) |
-| 512 | → | [`loopx/capabilities/explore/README.zh-CN.md`](loopx/capabilities/explore/README.zh-CN.md) |
-| 513 | → | [`loopx/capabilities/integration_branch/README.md`](loopx/capabilities/integration_branch/README.md) |
-| 514 | → | [`loopx/capabilities/issue_fix/README.md`](loopx/capabilities/issue_fix/README.md) |
-| 515 | → | [`loopx/capabilities/issue_fix/README.zh-CN.md`](loopx/capabilities/issue_fix/README.zh-CN.md) |
-| 516 | → | [`loopx/capabilities/periodic_report/README.md`](loopx/capabilities/periodic_report/README.md) |
-| 517 | → | [`loopx/capabilities/progress_review/README.md`](loopx/capabilities/progress_review/README.md) |
-| 518 | → | [`loopx/capabilities/progress_review/README.zh-CN.md`](loopx/capabilities/progress_review/README.zh-CN.md) |
-| 519 | → | [`loopx/capabilities/README.md`](loopx/capabilities/README.md) |
-| 520 | → | [`loopx/capabilities/reward_memory/README.md`](loopx/capabilities/reward_memory/README.md) |
-| 521 | → | [`loopx/capabilities/reward_memory/README.zh-CN.md`](loopx/capabilities/reward_memory/README.zh-CN.md) |
-| 522 | → | [`loopx/claude_goal_mode/README.md`](loopx/claude_goal_mode/README.md) |
-| 523 | → | [`loopx/experiments/README.md`](loopx/experiments/README.md) |
-| 524 | → | [`loopx/hosts/dsh/README.md`](loopx/hosts/dsh/README.md) |
-| 525 | → | [`loopx/hosts/kiro_cli/README.md`](loopx/hosts/kiro_cli/README.md) |
-| 526 | → | [`loopx/kunluncode_goal_mode/README.md`](loopx/kunluncode_goal_mode/README.md) |
-| 527 | → | [`packages/dsh-loopx-plugin/README.md`](packages/dsh-loopx-plugin/README.md) |
-| 528 | → | [`packages/loopx-core/README.md`](packages/loopx-core/README.md) |
-| 529 | → | [`README.ja.md`](README.ja.md) |
-| 530 | → | [`README.md`](README.md) |
-| 531 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 428 | → | [`docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.md`](docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.md) |
+| 429 | → | [`docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.zh-CN.md`](docs/architecture/rfcs/ledger/verify-tree-v0/2026-12-06-unified-ts-tree-and-domain-pack-architecture.zh-CN.md) |
+| 430 | → | [`docs/architecture/rfcs/loopx-overall-roadmap-v0.md`](docs/architecture/rfcs/loopx-overall-roadmap-v0.md) |
+| 431 | → | [`docs/architecture/rfcs/loopx-overall-roadmap-v0.zh-CN.md`](docs/architecture/rfcs/loopx-overall-roadmap-v0.zh-CN.md) |
+| 432 | → | [`docs/architecture/rfcs/typescript-control-plane-migration-v0.md`](docs/architecture/rfcs/typescript-control-plane-migration-v0.md) |
+| 433 | → | [`docs/architecture/rfcs/verify-tree-v0.md`](docs/architecture/rfcs/verify-tree-v0.md) |
+| 434 | → | [`docs/community/ecosystem-adoption.md`](docs/community/ecosystem-adoption.md) |
+| 435 | → | [`docs/community/ecosystem-adoption.zh-CN.md`](docs/community/ecosystem-adoption.zh-CN.md) |
+| 436 | → | [`docs/concepts/interaction-pattern-catalog.md`](docs/concepts/interaction-pattern-catalog.md) |
+| 437 | → | [`docs/concepts/README.md`](docs/concepts/README.md) |
+| 438 | → | [`docs/development/ci-impact-selection.md`](docs/development/ci-impact-selection.md) |
+| 439 | → | [`docs/development/contributor-tasks.md`](docs/development/contributor-tasks.md) |
+| 440 | → | [`docs/development/control-plane-course/00-concept-primer.md`](docs/development/control-plane-course/00-concept-primer.md) |
+| 441 | → | [`docs/development/control-plane-course/README.md`](docs/development/control-plane-course/README.md) |
+| 442 | → | [`docs/development/design.md`](docs/development/design.md) |
+| 443 | → | [`docs/development/good-smokes.md`](docs/development/good-smokes.md) |
+| 444 | → | [`docs/development/README.md`](docs/development/README.md) |
+| 445 | → | [`docs/development/testing-and-quality.md`](docs/development/testing-and-quality.md) |
+| 446 | → | [`docs/guides/custom-agent-runner-integration.md`](docs/guides/custom-agent-runner-integration.md) |
+| 447 | → | [`docs/guides/custom-agent-runner-integration.zh-CN.md`](docs/guides/custom-agent-runner-integration.zh-CN.md) |
+| 448 | → | [`docs/guides/first-bugfix-loop.md`](docs/guides/first-bugfix-loop.md) |
+| 449 | → | [`docs/guides/first-bugfix-loop.zh-CN.md`](docs/guides/first-bugfix-loop.zh-CN.md) |
+| 450 | → | [`docs/guides/getting-started.md`](docs/guides/getting-started.md) |
+| 451 | → | [`docs/guides/installing-loopx.md`](docs/guides/installing-loopx.md) |
+| 452 | → | [`docs/guides/kunluncode-adapter.zh-CN.md`](docs/guides/kunluncode-adapter.zh-CN.md) |
+| 453 | → | [`docs/guides/long-running-coding-agents.md`](docs/guides/long-running-coding-agents.md) |
+| 454 | → | [`docs/guides/minimal-custom-runtime-example.md`](docs/guides/minimal-custom-runtime-example.md) |
+| 455 | → | [`docs/guides/minimal-custom-runtime-example.zh-CN.md`](docs/guides/minimal-custom-runtime-example.zh-CN.md) |
+| 456 | → | [`docs/guides/personal-workspace-trial-guide.md`](docs/guides/personal-workspace-trial-guide.md) |
+| 457 | → | [`docs/guides/personal-workspace-user-guide.md`](docs/guides/personal-workspace-user-guide.md) |
+| 458 | → | [`docs/heartbeat-automation-prompt.md`](docs/heartbeat-automation-prompt.md) |
+| 459 | → | [`docs/integration.md`](docs/integration.md) |
+| 460 | → | [`docs/integrations/lark-kanban-control-plane-adapter.md`](docs/integrations/lark-kanban-control-plane-adapter.md) |
+| 461 | → | [`docs/integrations/README.md`](docs/integrations/README.md) |
+| 462 | → | [`docs/integrations/worker-bridge-install-contract.md`](docs/integrations/worker-bridge-install-contract.md) |
+| 463 | → | [`docs/operations/long-task-cadence-policy.md`](docs/operations/long-task-cadence-policy.md) |
+| 464 | → | [`docs/operations/README.md`](docs/operations/README.md) |
+| 465 | → | [`docs/product/foundations/beginner-loop-presets.md`](docs/product/foundations/beginner-loop-presets.md) |
+| 466 | → | [`docs/product/foundations/project-level-reward-model.md`](docs/product/foundations/project-level-reward-model.md) |
+| 467 | → | [`docs/product/foundations/README.md`](docs/product/foundations/README.md) |
+| 468 | → | [`docs/product/release-readiness.md`](docs/product/release-readiness.md) |
+| 469 | → | [`docs/product/releases/v2.0.0.md`](docs/product/releases/v2.0.0.md) |
+| 470 | → | [`docs/product/roadmaps/saas-opportunity-assessment.md`](docs/product/roadmaps/saas-opportunity-assessment.md) |
+| 471 | → | [`docs/product/roadmaps/saas-opportunity-assessment.zh-CN.md`](docs/product/roadmaps/saas-opportunity-assessment.zh-CN.md) |
+| 472 | → | [`docs/product/runtimes/codex-cli/codex-cli-packaged-install.md`](docs/product/runtimes/codex-cli/codex-cli-packaged-install.md) |
+| 473 | → | [`docs/product/runtimes/codex-cli/loopx-turn-codex-cli-quickstart.md`](docs/product/runtimes/codex-cli/loopx-turn-codex-cli-quickstart.md) |
+| 474 | → | [`docs/product/surfaces/intelligent-management-surface.md`](docs/product/surfaces/intelligent-management-surface.md) |
+| 475 | → | [`docs/product/surfaces/session-dash-panel-design.md`](docs/product/surfaces/session-dash-panel-design.md) |
+| 476 | → | [`docs/product/use-cases/cross-runtime/README.md`](docs/product/use-cases/cross-runtime/README.md) |
+| 477 | → | [`docs/product/vision.md`](docs/product/vision.md) |
+| 478 | → | [`docs/project/adopters.zh-CN.md`](docs/project/adopters.zh-CN.md) |
+| 479 | → | [`docs/project/authors.md`](docs/project/authors.md) |
+| 480 | → | [`docs/project/brand-guide.md`](docs/project/brand-guide.md) |
+| 481 | → | [`docs/project/brand-guide.zh-CN.md`](docs/project/brand-guide.zh-CN.md) |
+| 482 | → | [`docs/project/history.md`](docs/project/history.md) |
+| 483 | → | [`docs/project/licensing.md`](docs/project/licensing.md) |
+| 484 | → | [`docs/project/technical-directions.md`](docs/project/technical-directions.md) |
+| 485 | → | [`docs/project/technical-directions.zh-CN.md`](docs/project/technical-directions.zh-CN.md) |
+| 486 | → | [`docs/project/trademarks.md`](docs/project/trademarks.md) |
+| 487 | → | [`docs/public-private-boundary.md`](docs/public-private-boundary.md) |
+| 488 | → | [`docs/quota-allocation.md`](docs/quota-allocation.md) |
+| 489 | → | [`docs/README.md`](docs/README.md) |
+| 490 | → | [`docs/reference/extensions.md`](docs/reference/extensions.md) |
+| 491 | → | [`docs/reference/protocols/codex-app-host-command-registry-v0.md`](docs/reference/protocols/codex-app-host-command-registry-v0.md) |
+| 492 | → | [`docs/reference/protocols/lark-manager-context-authority-v0.md`](docs/reference/protocols/lark-manager-context-authority-v0.md) |
+| 493 | → | [`docs/reference/protocols/loopx-turn-v0.md`](docs/reference/protocols/loopx-turn-v0.md) |
+| 494 | → | [`docs/reference/protocols/README.md`](docs/reference/protocols/README.md) |
+| 495 | → | [`docs/reference/README.md`](docs/reference/README.md) |
+| 496 | → | [`docs/reference/trajectory-assessment.md`](docs/reference/trajectory-assessment.md) |
+| 497 | → | [`docs/reference/usage-ping.md`](docs/reference/usage-ping.md) |
+| 498 | → | [`docs/reference/usage-ping.zh-CN.md`](docs/reference/usage-ping.zh-CN.md) |
+| 499 | → | [`docs/research/README.md`](docs/research/README.md) |
+| 500 | → | [`docs/showcases/cases/dsh-loopx-replan-demo.md`](docs/showcases/cases/dsh-loopx-replan-demo.md) |
+| 501 | → | [`docs/showcases/cases/independent-cpp-accuracy-long-run.md`](docs/showcases/cases/independent-cpp-accuracy-long-run.md) |
+| 502 | → | [`docs/showcases/cases/independent-four-day-unattended-agent.md`](docs/showcases/cases/independent-four-day-unattended-agent.md) |
+| 503 | → | [`docs/showcases/cases/independent-public-engine-refactor.md`](docs/showcases/cases/independent-public-engine-refactor.md) |
+| 504 | → | [`docs/showcases/cases/independent-vllm-long-context-optimization.md`](docs/showcases/cases/independent-vllm-long-context-optimization.md) |
+| 505 | → | [`docs/showcases/README.md`](docs/showcases/README.md) |
+| 506 | → | [`docs/state-interaction-model.md`](docs/state-interaction-model.md) |
+| 507 | → | [`docs/status-data-contract.md`](docs/status-data-contract.md) |
+| 508 | → | [`docs/update-notes/README.md`](docs/update-notes/README.md) |
+| 509 | → | [`examples/collaboration-delivery/README.md`](examples/collaboration-delivery/README.md) |
+| 510 | → | [`loopx/capabilities/change_quality/README.md`](loopx/capabilities/change_quality/README.md) |
+| 511 | → | [`loopx/capabilities/decision_context/README.md`](loopx/capabilities/decision_context/README.md) |
+| 512 | → | [`loopx/capabilities/decision_context/README.zh-CN.md`](loopx/capabilities/decision_context/README.zh-CN.md) |
+| 513 | → | [`loopx/capabilities/explore/README.md`](loopx/capabilities/explore/README.md) |
+| 514 | → | [`loopx/capabilities/explore/README.zh-CN.md`](loopx/capabilities/explore/README.zh-CN.md) |
+| 515 | → | [`loopx/capabilities/integration_branch/README.md`](loopx/capabilities/integration_branch/README.md) |
+| 516 | → | [`loopx/capabilities/issue_fix/README.md`](loopx/capabilities/issue_fix/README.md) |
+| 517 | → | [`loopx/capabilities/issue_fix/README.zh-CN.md`](loopx/capabilities/issue_fix/README.zh-CN.md) |
+| 518 | → | [`loopx/capabilities/periodic_report/README.md`](loopx/capabilities/periodic_report/README.md) |
+| 519 | → | [`loopx/capabilities/progress_review/README.md`](loopx/capabilities/progress_review/README.md) |
+| 520 | → | [`loopx/capabilities/progress_review/README.zh-CN.md`](loopx/capabilities/progress_review/README.zh-CN.md) |
+| 521 | → | [`loopx/capabilities/README.md`](loopx/capabilities/README.md) |
+| 522 | → | [`loopx/capabilities/reward_memory/README.md`](loopx/capabilities/reward_memory/README.md) |
+| 523 | → | [`loopx/capabilities/reward_memory/README.zh-CN.md`](loopx/capabilities/reward_memory/README.zh-CN.md) |
+| 524 | → | [`loopx/experiments/README.md`](loopx/experiments/README.md) |
+| 525 | → | [`loopx/hosts/claude_goal_mode/README.md`](loopx/hosts/claude_goal_mode/README.md) |
+| 526 | → | [`loopx/hosts/dsh/README.md`](loopx/hosts/dsh/README.md) |
+| 527 | → | [`loopx/hosts/kiro_cli/README.md`](loopx/hosts/kiro_cli/README.md) |
+| 528 | → | [`loopx/hosts/kunluncode_goal_mode/README.md`](loopx/hosts/kunluncode_goal_mode/README.md) |
+| 529 | → | [`packages/dsh-loopx-plugin/README.md`](packages/dsh-loopx-plugin/README.md) |
+| 530 | → | [`packages/loopx-core/README.md`](packages/loopx-core/README.md) |
+| 531 | → | [`README.ja.md`](README.ja.md) |
+| 532 | → | [`README.md`](README.md) |
+| 533 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

@@ -4,6 +4,20 @@ How one model runs the whole 100x pipeline alone, and judges its own work in wri
 
 Read it before the first challenge of a solo run. `100x solo new <name>` and `100x review-call` print the parts you need at each step, and this file has the reasons and the whole procedure.
 
+## Contents
+
+- [The honest limit](#the-honest-limit)
+- [The question](#the-question)
+- [The rules of a challenge](#the-rules-of-a-challenge)
+- [Where each challenge happens](#where-each-challenge-happens)
+- [Challenge files](#challenge-files)
+- [The property attack](#the-property-attack)
+- [A loop challenge](#a-loop-challenge)
+- [A round challenge](#a-round-challenge)
+- [What the owner reads](#what-the-owner-reads)
+- [Never](#never)
+- [The window](#the-window)
+
 ## The honest limit
 
 A second model catches what the builder explains away, because it does not share the builder's reasons. A solo run has none, and no procedure removes a model's own blind spots. Solo does not pretend to. It makes the builder harder on itself in ways a file can show: findings are written before fixes, every claim names something that was run, each look starts in another chair, and a clean result is looked at again. `100x finish` refuses what it can check. The report says the judge was the builder, and the owner reads that before the good news. Never write that another model looked.

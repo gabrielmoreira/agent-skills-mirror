@@ -19,6 +19,10 @@ packages/daemon (local open-artifacts daemon, one per machine)
 
 ## Package map
 
+The workspace type check reads source files. Ubuntu CI also builds the skill and runs `scripts/build-npm.mjs`,
+which emits JavaScript and declarations for the libraries in `dist/npm/`. Types used in inferred signatures
+across modules must be accessible to the declaration emitter, even inside a library's runtime.
+
 ### Core platform
 
 | Package | Responsibility |
@@ -418,8 +422,9 @@ notarizes and staples the DMG. `macos-ci-keychain.ts` isolates signing/notary se
 real private-key signing probe and explicit cleanup. On Windows, `package.ts` packages x64 and `--release` makes a
 portable ZIP and a Squirrel.Windows installer (`windows-distribution.ts`, unsigned); the app answers the installer's
 `--squirrel-*` starts (shortcuts made or removed, then quit) before anything else (`src/squirrel.ts`). Desktop and
-runtime versions agree. `desktop-release.yml` builds on native macOS arm64 and on Windows x64 and tests each package;
-its publisher (`scripts/release.ts`) validates tag/source/signer and hashes and uploads only public
+runtime versions agree. `desktop-release.yml` builds on native macOS arm64 and on Windows x64 and tests each package.
+The 0.27.0 manual retry uses a pinned pair of Windows test fixes during development checks only. The release build
+requires a clean checkout of the tag. Its publisher (`scripts/release.ts`) validates tag/source/signer and hashes and uploads only public
 ZIP/DMG/checksums/report/update feed (plus the 0.19.x apps' ZIP and feed) and the Windows installer/ZIP/checksums/report
 to an independent `desktop-v*` GitHub Release,
 preserving existing assets and npm's Latest release. `src/app-update.ts` owns desktop update state and scheduling;
@@ -1326,6 +1331,20 @@ what the page shows is the server's documents with the page's own unsaved and un
   broker that does not know `db.listing` and refuses it as `invalid`. The engine then asks `list` instead and keeps to
   it (`listCollection` in `engine.ts`; `e2e/shell-save.test.mjs` (c)).
 - Whiteboard inks are ordered by `at`; `addInk` stamps one past the newest so a page with a slow clock still lands last.
+
+### Dashboard navigation and presence
+
+The page publishes its current view to the agent separately from the position shared with readers.
+`packages/data-core/src/room.ts` accepts the navigation fields used by followers. The type server supplies the
+viewer identity and caps the payload. The Shell relays `follow` and `lead` from the people menu. The Data editor
+resolves a tab, finds a nearby element and applies a relative scroll position. Local input ends following.
+An agent's `show` can supply `at`, `in` and `filters`. The server removes filter values for other viewers.
+The live page applies those choices without rewriting `dash/params`. For embedding and address handling see
+[the Shell protocol](../spec/embed.md).
+
+The Data editor loads one language pack at startup and keeps page code, ids and data in their original form.
+File validation and the owner's browser report are separate. The type server includes `pageCheck` in the check
+response and compares the report time with file changes. The first visit between turns records failures only.
 
 ## Project file sync (`files`)
 

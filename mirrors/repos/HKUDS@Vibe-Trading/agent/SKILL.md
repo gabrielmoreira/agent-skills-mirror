@@ -64,14 +64,12 @@ Core research MCP tools work with zero API keys for HK/US/Canada/crypto. After `
 
 ## What You Can Do
 
-### Shadow Account — flagship loop
+### Personal strategies and forward shadow accounts
 
-Feed a CSV broker export (同花顺 / 东财 / 富途 / generic), and the agent will:
-1. `analyze_trade_journal` — profile your behavior (holding period, win rate, disposition effect, chasing, overtrading, anchoring).
-2. `extract_shadow_strategy` — distill 3-5 if-then rules that describe your profitable roundtrips.
-3. `run_shadow_backtest` — backtest those rules across A/HK/US/crypto and compute delta-PnL vs your realized trades.
-4. `render_shadow_report` — produce an HTML/PDF report (8 sections + charts) with today's matching signals.
-5. `scan_shadow_signals` — list today's symbols that match your shadow's entry cadence (research only).
+1. Import a complete trade journal, opening cash, external flows and coverage date with `paper_trade(action="import")`. Inspect `paper_account(action="strategies")` for learned entry rules, exit and sizing assumptions and two holdout checks.
+2. With the selected source and version, request `review` for historical discipline replay or `backtest` for original-market, transfer and robustness experiments. Neither is required to start a simulation.
+3. Use `create` for ordinary simulation or `track` to start from reconciled current holdings. Read daily settlement status with `paper_account(action="show")` and use `paper_account(action="compare")` for common closes. Real trades never trigger simulated orders.
+4. Check the last automatic settlement before requesting a manual update. A missing journal update limits the comparison to shared closes.
 
 ### Backtesting
 Create and run quantitative strategies across 13 engines (ChinaA, GlobalEquity, IndiaEquity, KoreaEquity, VietnamEquity, BrazilEquity, ArgentinaEquity, TaiwanEquity, Crypto, ChinaFutures, GlobalFutures, Forex, cross-market Composite) plus an options portfolio engine, with 25 market-data sources (auto-detect + ordered fallback):
@@ -186,7 +184,7 @@ Use `load_skill(name)` to access full methodology docs with code templates.
 ### Research projects
 A research project keeps ideas (hypotheses, strategies, factors), versioned notes and the runs behind them across sessions, under `~/.vibe-trading/projects/`. Over MCP, `project` searches ideas with their per-regime evidence (evidence-gated by default: a strategy with missing or insufficient regime evidence is never recommended), reads notes and compares or exports their revisions; `project_write` only adapts a stored strategy or rebuilds its evidence from local runs. Projects, ideas and notes are created from the Web UI (`/projects`), the `vibe-trading project` CLI or a chat session. Load the `research-projects` skill for the workflow.
 
-## Available MCP Tools (85)
+## Available MCP Tools (87)
 
 | Tool | Description | API Key |
 |------|-------------|---------|
@@ -199,6 +197,8 @@ A research project keeps ideas (hypotheses, strategies, factors), versioned note
 | `update_research_goal_status` | Update goal lifecycle status | None |
 | `research_lab` | Frozen-input cost scenarios, training-only parameter selection and OOS/holdout, factor contracts and offline task replay | None |
 | `backtest` | Run vectorized backtest engine | None* |
+| `paper_account` | Inspect personal strategies, simulations, NAV history and forward comparisons | None |
+| `paper_trade` | Import journals, review or test strategies, manage simulations and settle forward shadow accounts | None* |
 | `paper_trade_step` | Deterministic paper matching; optional caller IDs and scheduled cancellation for single-day cn_a 5m orders-mode research; never places real orders | None* |
 | `paper_trade_reconcile` | Independently replay paper fills, fees, positions and NAV continuity | None* |
 | `factor_analysis` | IC/IR analysis + layered backtest | None* |
@@ -243,10 +243,10 @@ A research project keeps ideas (hypotheses, strategies, factors), versioned note
 | `project` | Read research projects: evidence-gated idea search, per-regime evidence, versioned notes (search / get / compare / export / decay_check) | None |
 | `project_write` | Adapt a stored strategy or rebuild its regime-evidence cache (`adapt` / `refresh_evidence` only); writes only the research-project store, never an order | None |
 | `analyze_trade_journal` | Parse broker CSV → profile + behavior diagnostics | None |
-| `extract_shadow_strategy` | Distill 3-5 if-then rules from profitable roundtrips | None |
-| `run_shadow_backtest` | Multi-market backtest + delta-PnL attribution | None* |
-| `render_shadow_report` | HTML/PDF shadow report (8 sections + charts) | None |
-| `scan_shadow_signals` | Today's symbols matching the shadow's cadence | None |
+| `extract_shadow_strategy` | Legacy reports only. Distill 3-5 if-then rules from profitable roundtrips | None |
+| `run_shadow_backtest` | Legacy reports only. Multi-market backtest + delta-PnL attribution | None* |
+| `render_shadow_report` | Legacy reports only. HTML/PDF shadow report (8 sections + charts) | None |
+| `scan_shadow_signals` | Legacy reports only. Today's symbols matching the shadow's cadence | None |
 | `list_swarm_presets` | List multi-agent team presets | None |
 | `run_desk` | Start a background research run | LLM key |
 | `run_swarm` | Compatibility alias for `run_desk` | LLM key |
@@ -284,7 +284,7 @@ A research project keeps ideas (hypotheses, strategies, factors), versioned note
 pip install vibe-trading-ai
 ```
 
-That's it — no API keys needed for HK/US/Canada/crypto markets. Start using `backtest`, `get_market_data`, `analyze_options`, `analyze_trade_journal`, `extract_shadow_strategy`, `web_search`, the **Alpha Zoo** (`vibe-trading alpha bench --zoo gtja191 --universe csi300 --period 2018-2025`), and all 86 skills immediately.
+That's it — no API keys needed for HK/US/Canada/crypto markets. Start using `backtest`, `get_market_data`, `analyze_options`, `analyze_trade_journal`, `paper_trade`, `web_search`, the **Alpha Zoo** (`vibe-trading alpha bench --zoo gtja191 --universe csi300 --period 2018-2025`), and all 86 skills immediately.
 
 ## Loading Tools from External MCP Servers
 
@@ -471,7 +471,7 @@ Without `ALLOW_SESSION_MCP_SERVERS=1`, any `mcpServers` key in `session.config` 
 > Backtest AAPL with MACD crossover strategy (fast=12, slow=26, signal=9) for 2024
 
 **Analyze my trade journal and build a Shadow Account:**
-> Call analyze_trade_journal on ~/Downloads/tonghuashun.csv, then extract_shadow_strategy with min_support=3, then run_shadow_backtest for the last year, then render_shadow_report.
+> Learn from uploads/trades.csv with 100000 USD opening cash, no external flows and coverage through 2026-09-30. Show me the holdout diagnostics and the opening balances before starting any forward tracking.
 
 **Run an investment committee review:**
 > Use run_desk with investment_committee preset to evaluate NVDA. Variables: target=NVDA.US, market=US

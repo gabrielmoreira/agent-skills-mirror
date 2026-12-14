@@ -85,7 +85,8 @@ Preserve credential and push compatibility on upgrades.
   connection**, an account of its own beside relay Happy accounts, shown by
   the agent's own name and avatar (see "Happy Protocol V2" below). It is
   added with the same **"Add"** as a Happy account (scan, routed by the
-  code); the pairing screen is titled "Connect Agent". Never
+  code); the pairing screen is titled "Link your computer", the agent's
+  name under it. Never
   call these "computer" (relay "machine" wording is a separate, legacy
   concept and stays). Call the protocol Happy Protocol V2 in strings, docs
   and prose; never "direct" or "direct mode", except where the wire itself
@@ -288,15 +289,44 @@ win:
   (`StartMore`: Enter link manually, Restore Happy CLI account, Happy CLI
   server, then Get help, `GetHelpAlert`'s iOS four links; Steve); the
   original welcome deck (`StartSlides`, desktop's happyAgentWelcomeSlides:
-  what Happy is). On first run (nothing on the phone: `intro`) Continue opens
-  the desktop instructions and scanner, with Use Happy Cloud below. A phone
-  whose only server keeps it waiting is no first run: it has the toggle, with
-  its Waitlist tag. Add keeps its Self Hosted / Happy Cloud
-  toggle, Start and Scan QR code shortcut. Both screens keep the same lines
-  for the slides and primary action (`StartActions`, `SecondaryWay`). Happy Cloud is
+  what Happy is). First run and Add are the same screen, as on iOS (Steve,
+  2026-12-14): the Self Hosted / Happy Cloud toggle (its Beta tag, or
+  Waitlist while a server keeps the phone waiting), Start (Pair my computer,
+  which opens the desktop instructions, or Sign up) and a faint "or" over
+  Scan QR code (Add's scanner, which reads a Local pairing code or a
+  computer's phone sign-in alike; `StartActions`, `SecondaryWay`). Happy Cloud is
   always offered: no build default, PostHog flag, taps or Settings switch
   hides it. The next screen keeps the toggle's and the "or"'s room, unseen,
-  so its Scan falls where Start is. The code is routed
+  so its Scan falls where Start is. Under "Open Happy on your computer" it
+  has two numbered steps and nothing else (`InstallSteps`): "1." and "2." in
+  one column, each step's words starting on one line and wrapping under
+  themselves, the block centred. "Download Happy on your computer from
+  happy.engineering" (the row opens the site; it says which device, and
+  breaks after "computer") and "Follow setup until you see a QR code." (for
+  Local and Happy Cloud alike); under Scan QR code, where the first screen's
+  "or" and Scan are, a quiet "No computer handy?" over Continue on this
+  phone, the secondary pill, which opens Happy Cloud's sign-in directly
+  (none in a build without Happy Cloud). No Paste link here: entering a
+  link stays in the ⋮ and the scanner's ⋮. Its TV is still, never played on arrival or on a tap. Two more of
+  Happy's scenes stand in the room the words leave, still and smaller than
+  the TV (`InstallFillers`): the robot over the TV to the left, tilted 12
+  back (beside the TV, a little higher, where there is no room over it), and
+  the sparkles under the steps to the right, tilted 11 on. They take no
+  room (nothing else moves for them), shrink to the room they have
+  (62, or 48 on a short window, down to 44) and are left out below that;
+  they never play, can't be tapped and say nothing to a screen reader.
+  The steps after it stand in its frame (`HeroStep`, Kirill's visual
+  continuity): the pairing ("Link your computer" in its title type, the
+  computer's name right under it, the guidance, the four emoji, They match
+  where Scan QR code is and They don't match under it, the same neutral
+  pill, width and weight, neither a default: Kirill) and "Continue setup on your computer", Local and
+  Cloud (the same still TV, not a monitor glyph; home's bar clear over it
+  for the account menu; Open anyway or Continue on this phone where Scan
+  QR code is). `HeroStep` keeps this screen's words and actions' room,
+  unseen (`InstallWordsRoom`, `InstallActionsRoom`), so the TV, the title's
+  top and the first action fall at the same place on each of them; only
+  words that need more (the emoji) move it up, and past the window it
+  scrolls. The code is routed
   (`ConnectKind.Add`): `happy://terminal?` creates a Happy account and
   approves that terminal in one step (`AuthRepository.createAccount`'s
   `prepare`; a failed approval keeps no account; a code whose key isn't
@@ -476,6 +506,27 @@ win:
   put into words: no error text, and an account with no windows, no
   model tokens and no history is left out (`usageVendors`).
   `UsageFixtures` is the test and shot data (`UsageShots`).
+  On a Happy Cloud server whose health says `capabilities.memberActivity`
+  (desktop a33049c), Usage is the team's activity instead
+  (`ui/connection/TeamActivity.kt`, `agent/MemberActivity.kt`), and the
+  provider reads above don't start: `GET
+  /v0/usage/members?days=70&tz=<zone>` now and every 10 s while open,
+  each person named from `/v0/members`. People chips (Everyone first) for
+  a reader with `usage.view_server`, Messages or Tokens, four numbers
+  (today, this week, active days this month, last active or active this
+  week), then last month and this one as calendars from Monday, shaded by
+  the quartiles of the days shown; a tapped day says its amount under its
+  month. Kept simple on purpose: no provider filter or shade key.
+- **Settings › Inference on Happy Cloud** (`ui/connection/CloudProviders.kt`,
+  `agent/CloudAccountUsage.kt`) is desktop's cloud accounts, **read only**:
+  Team and Personal groups (Happy (free) is none), each a table per vendor
+  with its pool's tightest window left, and every account by its own name
+  (`CloudAccountUsage.accountName`, desktop's: "Claude Code Steve" is
+  "Steve"), its plan and how it signs in, then each window's share left
+  and when it resets, or Signed out / Paused. `GET
+  /v0/account-usage/{connectionId}` for each connection whose credentials
+  are listed, as the list loads and every minute. No reordering, moving,
+  renaming or members' groups on the phone. Add stays.
 - **Settings › Billing** (`ui/connection/AgentBilling.kt`, `agent/Payments.kt`,
   `agent/PaymentsSource.kt`) is desktop's Payments
   (HappyAgentPaymentsSettings) over happy-cluster's `/v0/payments`, **read
@@ -1171,19 +1222,19 @@ ANDROID_SERIAL=<device> ./gradlew :benchmark:connectedBenchmarkBenchAndroidTest 
   Every variant carries the same one, and every build of it differs only
   by its versionCode. The checked-in default (`defaultVersionName` in
   `app/build.gradle.kts`) is the upcoming release. `C` moves only when a
-  version is released publicly (a Play production rollout); uploads to a
+  version is released publicly on Google Play or the App Store. Uploads to a
   test track, production builds included, don't move it. The next version
-  is the highest `C` this UTC month's release tags carry, plus one, else 1,
+  is the highest `C` released on either platform this UTC month, plus one, else 1,
   and a month without a release restamps it to the new month.
 - The build released publicly is tagged
   `native-android-<versionName>-build<versionCode>` when its rollout
-  starts, never at upload; Android counts on its own, and tags of other
+  starts, never at upload. Tags of other
   schemes (`2.0.0`) don't count. Uploads get no tag; their upload record
   goes in the release report.
 - `node scripts/native-version.cjs next android` prints the upcoming
   version from the tags; `check android` fails unless the default is it;
   `set android` writes it. Before any store build run `check android`, and
-  if it fails, `set android`, commit and land that on `main` first.
+  if it fails, run `set android` and `set ios` and land both on `main` together.
 - `HAPPY_VERSION_NAME` or `-Phappy.versionName` overrides the default. A
   signed release or preview build whose versionName isn't CalVer fails in
   `pre<Variant>Build`.
@@ -1444,64 +1495,38 @@ decodes the drawn pixels back to the link.
 
 The production `link.happy.page` App Link, scanner and paste all accept
 `https://link.happy.page/#1/direct?<bundle>` through the same verifier as
-`happy://direct?`. `#1/signin?<requestId>.<qrSecret>` carries two canonical
-32-byte base64url values. `DesktopRequest` holds these in memory on an empty
-navigation route. It selects a kept Happy Cloud member grant, or returns from
-Cloud sign-in for the account's server list and a grant of its own for the
-server chosen. The chosen tenant's `/v0/desktop-signin/preview`, which
-changes nothing, supplies the computer, account and server. Only Approve
-sends `/v0/desktop-signin/approve`. Both requests are POSTs with the code in
-JSON and redirects disabled.
+`happy://direct?`, and `#1/phone?<code>`: a computer signed in to Happy
+Cloud and set up, signing this phone in to the same account and server
+(`PhoneCode`, exactly 43 characters of canonical base64url; hc-accounts
+`PHONE_PAIRING.md`). The phone no longer approves a computer's sign-in: the
+old `#1/signin?` code is refused (`ScanProblem.Retired`, "This code is from
+an older version of Happy…"; as a system link it opens nothing), and no
+code for it is left.
 
-**Approve is sent under a grant the phone keeps.** The server looks at the
-approving grant's family again when the computer collects its sign-in,
-seconds later, so that grant must still be alive then: revoking it after
-Approve signs the computer out before it is in. `DesktopSession.keep` runs
-as Approve is pressed, before anything is sent. A connection already on the
-phone reads its own grant again (refreshed). A fresh sign-in's grant is
-first made the phone's connection to that server (the code not yet over by
-the phone's clock, `GET /v0/server/access` Active, `GET /v0/authentication`
-for the member, then `AgentConnections.keepServer`, as a sign-in from Your
-servers ends), so the person is signed in there on the phone too. A member
-the server keeps waiting or has banned approves nothing and is not kept. From then
-on nothing revokes it: not success, not an answer that never came, not
-leaving the screen. Only a grant nothing was approved under (Cancel, a newer
-code, a failure before Approve) is revoked (`discard`). `DesktopFlowTest`
-runs the app with in-memory services through all of it: the kept
-connection, the bearer Approve went under, a later access check, and no
-`/revoke`.
+`PhoneSignInRequest` holds the code and a fresh random secret in memory on
+an empty route (`PhoneSignInRoute`), never saved or printed. It asks only
+the build's Happy Cloud API (`PhoneSignInApi`, POSTs, redirects off):
+`claim` with the secret's SHA-256 hex, then `redeem` with the secret every
+2 s until the code's `expiresAt`; a network blip is asked again, a 400 is
+the invalid code, 404/409/410 "This code has expired or was already used",
+403 that the computer's sign-in has ended (final). Cancel, Back and the
+page going unredeemed `cancel` it, best effort. The screen
+(`PhoneSignInScreen`, one `CloudFrame`, pinned and raised) is the TV,
+"Confirm on your computer", "Check that your computer shows the same four
+emoji.", the server's four emoji as given (not the pairing table), and
+Cancel alone: no Approve, no Done. The computer confirms; redeem's token
+set becomes the phone's connection to `<serverName>.BASE` (audience
+checked, refreshed at the API's `/token`, `GET /v0/server/access` Active
+and `/v0/authentication`'s member, `keepPhoneGrant`) and opens by itself
+(`AppGraph.openSignedIn`), with no sign-in, profile or Done. The same
+member's connection already here, signed in, opens as it is and the new
+grant is revoked; nothing of another member's is touched. `PhoneFlowTest`
+runs it cold and warm, from the first screen's scanner, Cancel, an expired
+code, a server already here and the AI handoff; `PhoneLinksTest` and
+`ScannerPathsTest` read it through every scanner and paste.
 
-A sign-in or pairing link the system replays from Recents
-(`FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY`) is not offered again. A response
-whose body stops coming is Unavailable (try again), never an invalid code.
-Names are shown in any script, joiners included (👩‍💻, Persian's U+200C);
-only control characters, line separators and bidi overrides and isolates
-are refused. `ScannerPathsTest` reads every kind of code through the first
-run's scanner and paste in the whole app; `ConnectFlowTest` through each
-scanner.
-
-The screen (`DesktopSignInScreen`) is one `CloudFrame`, pinned and raised as
-onboarding's steps, for every state, so only the words change: back and ⋮
-(Get help), the TV scene, the title, a body whose two lines' room is kept,
-the state's content, then the primary and Cancel pinned 48 above the bottom
-inset, the room of either kept without it (`keepsPrimaryRoom`,
-`keepsSecondaryRoom`), so Approve is where it was pressed while it is sent
-and after. More than one server is chosen from Your servers' own rows
-(`ServerRow`). The offer is the question, "Only approve a code shown on
-your own computer, never one someone sent you." (kept to the body's two
-lines in English) and one card of three rows, Computer, Account and Server
-(`DesktopDetails`: label at the start, value at the end, two lines at most),
-never a paragraph. Where the bars leave less than 708 (a 360 × 640 phone)
-the scene gives way, so the card and Approve show together without a
-scroll. Approve takes no tap for its first 700 ms (`ARM_MILLIS`): it comes
-where Try again was, and a second tap meant for that must not approve.
-Approved ends in Done. On a phone that had nothing on it, Approve has added
-its first connection (`DesktopRequest.arrived`), so the person is signed in
-whatever came back: Continue, Cancel, the bar's Back, the system's Back and
-a request let go any other way all open that server, never the first screen
-again. A newer code in its place takes that over (`handOver`, `takeOver`). `DesktopSignInLayoutTest` measures it;
-`DesktopShots` writes every state as pictures to `HAPPY_SHOTS_DIR`, on a
-small and a large phone, light and dark.
+A pairing or sign-in link the system replays from Recents
+(`FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY`) is not offered again.
 
 Enter link manually takes a pasted pairing or sign-in link as
 `PromptInputType.SecretLink`: shown as pasted, since a person must see what
@@ -1528,6 +1553,7 @@ release build adds app.config.js's production intent filter for
 one fingerprint, presumably Play's app-signing key that the React Native app
 verifies with, so a Play-distributed build should verify as it does; a build
 signed with only the upload key won't. A Happy Cloud invite is no app path:
+`https://join.happy.engineering/#<token>` and
 `https://<HAPPY_CLOUD_WEB>/join#<token>`, which every build's main manifest
 claims, and `happy://cloud/join#<token>` open its invite screen, signed in
 or out (`CloudInviteLink.of`; see "Happy Cloud, the one exception"), and
@@ -1816,21 +1842,27 @@ change its wire behaviour on Android alone.
   Enter link manually takes a pasted link. An account with no
   servers never sees the list empty (Steve): the name form comes in its
   place, and its back signs the account out, to the welcome.
-  There is no join with a code: an invite is a private link, in exactly two
-  forms: `https://WEB/join#<token>` (`HAPPY_CLOUD_WEB`, happybases.com: the
-  link people are sent) and `happy://cloud/join#<token>` (the web join
+  There is no join with a code: an invite is a private link, in exactly four
+  forms: a server's own `https://<name>.WEB/join#<token>` (Steve, 2026-12-13:
+  the link people are sent from now on), `https://join.happy.engineering/#<token>`, the older
+  `https://WEB/join#<token>` (`HAPPY_CLOUD_WEB`, happybases.com), which keeps
+  working, and `happy://cloud/join#<token>` (the web join
   page's "Open in Happy"), the token 43 characters of base64url and only
   ever the fragment (`CloudInviteLink.of`, `CloudInvite`). One grammar on
   every client (invite contract v2 §5): scheme and host in any case, the
-  raw path exactly `/join` (no `/join/`, nothing percent-encoded), a query
+  raw path exactly `/` on join.happy.engineering and exactly `/join`
+  elsewhere (no `/join/`, nothing percent-encoded), a query
   ignored (links get decorated: `?utm_source=`), the token never read from
   one. At that address a fragment that is missing, misshapen or doubled is
   an invite all the same, shown as "Invalid invitation" with nothing asked;
   user info, a port, another host or another path is no invite at all.
-  There is no separate invite host. Every build
-  claims `/join` on the web host as an `autoVerify` app link, on
-  `MainActivity` in the main manifest, and that path only (`/` is the
-  server picker, `<name>.WEB` the servers' web apps); it verifies once
+  Every build claims `https://join.happy.engineering` path `/` (its
+  `assetlinks.json` must list the build), `/join` on the web host, and
+  `/join` on every `<name>.WEB` (in the server share-link filter; an invite,
+  never a share link, since `CloudInviteLink.of` is asked first) as
+  `autoVerify` app links, on
+  `MainActivity` in the main manifest, and on the web host that path only (`/` is the
+  server picker); it verifies once
   `https://WEB/.well-known/assetlinks.json` lists the build's package and
   signing certificate, and until then the browser's join page takes it and
   hands over by the scheme. Android 11 and older verify an app's links all
@@ -1995,18 +2027,20 @@ change its wire behaviour on Android alone.
   (flow, effects)`, with nothing of Android in it, run by the session's
   `OnboardingDriver`, which feeds it every read, tap and answer (each
   complete answered once, within 10 s). The cover over home, opening and
-  taking down the walk, where the server lands the person and leaving the
-  server are all its screen; `CloudOnboardingEffect` only makes the stack
+  taking down the walk and where the server lands the person are all its
+  screen; `CloudOnboardingEffect` only makes the stack
   match it. Never add a flag beside it or navigate from a callback. A
   step on screen is the server's word that the person can do it
   (`canComplete`): no step checks permissions of its own before it
   offers what it asks. The walk is desktop's step for step, its order, words and
-  progress bar, Back to the step before and Save and exit (a round ✕ in
-  the back's style, `CloudOnboardingTags.SAVE_EXIT`; Exit, `EXIT`, while a
-  step blocks), but for what a phone doesn't do: no server creation, profile and photo one step (the
+  progress bar and Save and exit (a round ✕ in the back's style,
+  `CloudOnboardingTags.SAVE_EXIT`), but for what a phone doesn't do: no server creation, profile and photo one step (the
   retired `avatar` and `adminBot` gates dropped), `computer` and the
   payment gates passed over, and the phone's own step Turn on
-  notifications. Every step is raised (`CloudFrame(raised = true)`): a
+  notifications. There is no Back between steps, and the system back
+  closes the walk as ✕ does. ✕ always closes the walk onto the server's
+  home, even while a step blocks; a step that blocks comes back when the
+  server is opened again or the app returns to the foreground. Every step is raised (`CloudFrame(raised = true)`): a
   128 scene 8 under the bar, the title and body at their gaps, the list
   right under the body scrolling alone between it and the pinned actions,
   faded at both; the bar and progress never hide. The AI step is desktop's
@@ -2194,11 +2228,34 @@ change its wire behaviour on Android alone.
   and malformed ones, open nothing. Inside an artifact a Happy link means that
   connection; `openOutside` never hands a Happy URL to the system. A bare
   `happy://` URL in chat (not a Markdown link) isn't a link, as on desktop.
+- **Happy Cloud web app links** (Steve, 2026-12-13; `agent/CloudWebLinks.kt`):
+  on Happy Cloud every link is a plain, non-anonymous link into the server's
+  web app, `https://<name>.WEB/<the Happy URL without happy://>`
+  (`happy://artifacts/<id>?version=2` on `acme` is
+  `https://acme.happybases.com/artifacts/<id>?version=2`), mechanical both
+  ways, no instance id, the rest exactly `HappyUrls`' grammar (`/`, `/auth`,
+  `/v0`, `/assets` and an instance's external form are not links). Every copy
+  and share for a Happy Cloud connection writes one (`shareLink` in
+  `ui/connection/HappyLinks.kt`, the one place that picks the form; no `as`).
+  It parses into a `HappyUrl` locked to its server by name (`server`), which
+  reads, resolves and shimmers as a share link does (`AgentSession.isHere`),
+  and opens only on this person's connection to that server
+  (`HappyLinks.cloudConnectionFor`, `DeepLink.OnCloudServer`); none says it is
+  a Happy Cloud server they haven't joined or signed in to here, with Happy
+  Cloud to go there, and never opens elsewhere. Chat Markdown, the in-app
+  browser (from any page but that web app's own), the scanner and paste
+  (`ScanRoute.Open`) all take it. Every build claims `*.WEB` on the share
+  paths (`/artifacts/`, `/agents/`, `/workspaces/`, `/projects/`,
+  `/surfaces/`, `/users/`, `/spaces/`; not `/settings/`, whose pages the
+  phone lacks open in a Custom Tab, which a claimed path would send straight
+  back to the app) with `autoVerify`; a
+  wildcard host verifies against the bare domain's
+  `https://WEB/.well-known/assetlinks.json`, the file `/join` needs too.
 - **Share links** (desktop 5a4c075c, `agent/HappyShareLinks.kt`): what leaves
-  the app is `https://link.happy.page/#1/<instanceId>/<rest>[?as=…|version=…|lines=…]`,
+  a Happy Agent (local) connection is `https://link.happy.page/#1/<instanceId>/<rest>[?as=…|version=…|lines=…]`,
   carrying the instance link; the grammar is link.happy.page's own, ported
   exactly with the page's vectors (`HappyShareLinksTest`), and anything else is
-  refused whole. Every copy writes one, named by kind ("Copy link to task / bot
+  refused whole. Every copy on such a connection writes one, named by kind ("Copy link to task / bot
   / subtask / subagent / conversation / artifact", `share_link_copy_*`): the
   agent page's bar (`as` from `AgentKind`), the artifact viewer's bar, a held
   artifact row, and a bundled artifact page's share menu. No `instanceId`, no
@@ -2249,7 +2306,7 @@ change its wire behaviour on Android alone.
   malformed button, are their label as inert text. Pages open as iOS maps them:
   general → Settings, account → Profile, sharing, voice, servers → Happy Cloud's
   servers (Settings elsewhere), members → Members and teams → Teams on Happy Cloud; every other
-  page opens `https://<name>.HAPPY_CLOUD_WEB/#/settings/<page>` in a Custom Tab
+  page opens `https://<name>.HAPPY_CLOUD_WEB/settings/<page>` (a plain path, never `#/`) in a Custom Tab
   on a Happy Cloud server and is inert anywhere else. A conversation's rows
   are parsed for their connection (`AgentSession.settingsPages`, through
   `ConversationRowBuilder.hasPage` and `LiveText`): a settings link to a page
@@ -2838,6 +2895,26 @@ chat shows, and again on `provider.usage.*`, `config.updated` and each
 reconnect. It keeps following for 30 s after the last chat goes. Words
 are in `strings_context_meter.xml`.
 
+On Happy Cloud the same source also reads each connection's
+`/v0/account-usage` (`AccountUsage.cloud`, desktop's
+`happyAgentComposerModelCloudProject`): a provider's week and session are
+its pool's, each resetting with the next counted account, and
+`AccountUsage.accounts` lists the accounts it routes through. The model
+list's heading always shows a pool's week left (desktop's dial), and the
+accounts panel lists each account under the windows, "Steve · Max" with
+its week left, or Signed out / Paused. Picking one account to pin a chat
+to is not offered on the phone.
+
+A heading never says a name twice (desktop's `accountLabelOf` and
+`omitSoleAccountName`): each connection carries its pool (`CloudPool`,
+Team or Personal for Happy Cloud's own, else the connection's name) and
+goes under the family it serves (`ModeCatalog.family`: Claude, OpenAI),
+so Claude Code's connection reads "Claude", and "Claude  Team" only
+beside another Claude pool; the accounts panel lists the pools by those
+names. A computer's account is left off its heading when it is called
+what its service is (`headingAccount`). The list's notice stands on the
+panel's text margin, as its headings and windows do, not under a check.
+
 ### One-row composer
 
 The chat's composer is one row when the full card with one line would
@@ -3125,9 +3202,53 @@ is `packages/happy-ios`. The wire keeps its own names
   `PairingLink` validates the code (a malformed `happy://direct?`
   never falls back to relay approval); `PairingService` commits,
   reveals, returns the emoji and on confirm waits for the agent and
-  checks its MAC before anything is kept; `AgentIdentity` reads health
+  checks its MAC before anything is kept; `PairingFlow` is the one state
+  machine over it (Connecting, Compare, Confirming, Paired, Failed), and a
+  pairing is one "They match" on each device: once both confirmed and the
+  connection is kept, the flow opens it itself (`open`, `AppGraph.openPaired`):
+  only the pairing on screen does, never one closed or replaced meanwhile.
+  While it opens the Paired page has nothing to press and Back, the bar's
+  and the system's, does nothing, so nobody lands on the screen the code was
+  scanned from. Never add a Done or Connect to that path. An open that is
+  refused or takes over 10 s stops the spinner (`Paired.opening` false):
+  only then is there a Done, which tries again (`reopen`). `AgentIdentity` reads health
   (protocol 27 or later) and `config.node`; `AgentConnections` keeps each
   connection's credentials Keystore-encrypted, apart from relay credentials.
+- **A computer still being set up.** `PairingFlow` keeps its connection as
+  freshly paired (`AgentConnection.awaitsSetup`, kept with it, so a relaunch
+  waits too; no other way of keeping a connection sets it). The session
+  reads the computer's own word: the bootstrap's `onboarding.completed`,
+  else `GET /v0/onboarding` (`AgentSession.setupCompleted`, `checkSetup`).
+  Only an explicit `false` waits: home is `AgentSetupWaitHome`, "Continue
+  setup on your computer" (iOS's words, in "Open Happy on your computer"'s
+  frame and TV: `HeroStep`), asked again while it shows and on
+  each resume (`PollWhileShown`; no event says it), and home takes its place
+  by itself on `true`. `true`, no flag, a flag that isn't a boolean or a 404
+  (an older computer) end the wait for good; a failed ask changes nothing.
+  Until the computer has said anything the page only says it is connecting.
+  Open anyway always ends the wait. Removed, update required and signed out
+  come first (home says those), and the bar shows the link's status as
+  home's does. This is not Happy Cloud's onboarding (`OnboardingFlow`): no
+  gates, no walk, and the phone never posts `complete`.
+- **A Happy Cloud server whose setup goes on at a computer.** The AI step's
+  "Set up AI on your computer" (a secondary under Continue, offered until an
+  account is linked here, a cancelled or failed sign-in included, with Skip
+  for now under it while optional; `OnboardingActions.onComputer`) sets the
+  same `awaitsSetup` on the server's connection, unless its onboarding
+  already says `finished` (`AgentSession.awaitComputerSetup`), and takes
+  the walk off the stack untouched. Home is then "Continue setup on your
+  computer", saying to open Happy Cloud there with the same account and
+  server (`cloud_setup_wait_body`). The word is then the server's
+  onboarding (`finished`, read by its `OnboardingDriver` on every hello and
+  refresh event, and while the page shows): false waits, true opens home by
+  itself; a failed read changes nothing; a server without gates never
+  waits. Meanwhile the phone's own walk is not attached (no steps, no
+  cover) and the driver's `complete` is refused, so the waiting phone posts
+  no `complete` and skips nothing. The page's way out reads "Continue on
+  this phone" (iOS's): it ends the wait for good and the phone's own
+  onboarding takes over where it was. The walk is put away (as Save and
+  exit) once the server says finished. The wait is kept with the
+  connection, so a relaunch waits too.
 - **Transport** (`TailcatTransport`): tailcat-kotlin, with iOS's `IdleFlows`
   per client: four newest idle TCP connections, kept for 50 s and watched
   for peer data or EOF. Only exact, self-delimited HTTP/1.1 answers without
@@ -3214,6 +3335,15 @@ is `packages/happy-ios`. The wire keeps its own names
 iOS's `docs/browser-proxy.md` is the contract; `browser/` ports it
 (policy, relay, tunnel, `BrowserProxy`, the artifact API pool) and
 `ui/browser/` holds the WebView and the link layer.
+
+- **The app costs a page nothing.** No view of ours sits between a WebView
+  and its touches or frames. There is no pull to reload: a page that never
+  scrolls (a map, a page's own sheet) lost every downward drag to
+  `SwipeRefreshLayout`, which reloaded it instead. A screen holding a page
+  (`BrowserScreen`, an artifact's or a vault app's page) takes
+  `PlaceScaffold(solid = true)`: a plain bar, the page never recorded into
+  glass, whose capture and blur passes redrew with each of the page's
+  frames. Reload is the bar's button.
 
 - **Where links go** (`ui/browser/Links.kt`, `LinkOpener`). HappyApp
   provides one per open account (`ProvideLinks`, which also replaces
@@ -3352,8 +3482,8 @@ iOS's `docs/browser-proxy.md` is the contract; `browser/` ports it
   main frame (`BrowserAppMode.accepts`).
   Android centres no page, so app implies full width with nothing to do.
   `ArtifactAppDeviceTest` runs a canvas game through the real proxy on an
-  emulator. The WebView matches its `SwipeRefreshLayout`: wrapping its
-  content, it gave every page `100vh`/`dvh` of 0.
+  emulator. The WebView matches its parent: wrapping its content, it gave
+  every page `100vh`/`dvh` of 0.
 
 ### Vaults
 

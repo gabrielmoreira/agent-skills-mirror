@@ -8,8 +8,8 @@ is built: the chain decides what each shot shows and where.
 
 ## The kit
 
-Copy the skill's `craft/match-cuts/` into the project's `checks/match-cuts/`, as you copy a note's worked checks.
-It is plain TypeScript with nothing to install:
+Save raea's kit into the project's `checks/match-cuts/`, as you save a note's worked checks: for each of its four
+files, `raea guide match-cuts/chain.ts > checks/match-cuts/chain.ts`. It is plain TypeScript with nothing to install:
 
 - `chain.ts`: the thirds, glyphs and hooks, `chain()`, the plan checks, and `toFrame` and `onFrame` (where a point
   in the world falls on the frame, and where to put a part so it falls on a hook's place).

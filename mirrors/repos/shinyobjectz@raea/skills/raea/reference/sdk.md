@@ -7,7 +7,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea` (sdk/raea/src/index.tsx)
 
-`ACTION_KEY`, `AbsoluteFill`, `Animate`, `Audio`, `Captions`, `Clip`, `Clock`, `Composition`, `EFFECTS`, `EFFECT_FNS`, `EMOJI_FONTS`, `Easing`, `Effect`, `EmojiText`, `FEED_KEY`, `Freeze`, `HOLD_TIMEOUT_MS`, `HugText`, `Img`, `InputRegion`, `Loop`, `MEDIA_ROOT`, `Mix`, `Nudge`, `OffthreadVideo`, `Overlay`, `Region`, `SPACE_KEY`, `Sequence`, `Series`, `SongPlot`, `Stagger`, `Transition`, `Video`, `actionsIn`, `applyActions`, `cancelRender`, `captionAt`, `continueRender`, `curve`, `curveFn`, `delay`, `delayRender`, `effectAt`, `effectFilter`, `effectPartsError`, `fade`, `feedIn`, `fill`, `findPhrase`, `firstDecider`, `fish`, `getCompositions`, `getInputProps`, `gridDelay`, `groupWords`, `hugPath`, `inState`, `interpolate`, `interpolateColors`, `isGeneratedAsset`, `keyEdges`, `lyria`, `machine`, `measureSpring`, `move`, `moves`, `overlays`, `parallel`, `partsFilter`, `pop`, `proofBoxes`, `propsFingerprint`, `pushIn`, `random`, `regionBand`, `registerRoot`, `replayDecider`, `reverse`, `rise`, `sampleAnimation`, `sao`, `sequence`, `sequenceGap`, `slam`, `slide`, `song`, `songAt`, `speedLength`, `speedPoints`, `speedSource`, `spring`, `stagger`, `stateOf`, `staticFile`, `stepAll`, `strike`, `takes`, `tick`, `tickClocks`, `timeline`, `toMove`, `track`, `transitionOf`, `useControl`, `useCurrentFrame`, `useGameEvents`, `useGameState`, `useInput`, `useRegion`, `useSong`, `useVideoConfig`, `useWords`, `wipe`, `word`
+`ACTION_KEY`, `AbsoluteFill`, `Animate`, `Audio`, `Captions`, `Clip`, `Clock`, `Composition`, `EFFECTS`, `Easing`, `Effect`, `EmojiText`, `Freeze`, `HOLD_TIMEOUT_MS`, `HugText`, `Img`, `InputRegion`, `Loop`, `Mix`, `Nudge`, `OffthreadVideo`, `Overlay`, `Region`, `Sequence`, `Series`, `SongPlot`, `Stagger`, `Transition`, `Video`, `actionsIn`, `cancelRender`, `captionAt`, `continueRender`, `curve`, `curveFn`, `delayRender`, `effectAt`, `effectFilter`, `effectPartsError`, `fade`, `fill`, `findPhrase`, `firstDecider`, `getCompositions`, `getInputProps`, `gridDelay`, `groupWords`, `inState`, `interpolate`, `interpolateColors`, `isGeneratedAsset`, `keyEdges`, `machine`, `measureSpring`, `move`, `moves`, `overlays`, `parallel`, `partsFilter`, `pop`, `proofBoxes`, `propsFingerprint`, `pushIn`, `random`, `registerRoot`, `replayDecider`, `reverse`, `rise`, `sampleAnimation`, `sao`, `sequence`, `slam`, `slide`, `song`, `songAt`, `speedLength`, `speedPoints`, `spring`, `stagger`, `stateOf`, `staticFile`, `stepAll`, `strike`, `takes`, `tick`, `tickClocks`, `timeline`, `track`, `transitionOf`, `useControl`, `useCurrentFrame`, `useGameEvents`, `useGameState`, `useInput`, `useRegion`, `useSong`, `useVideoConfig`, `useWords`, `wipe`, `word`
 
 ## `raea/3d` (sdk/raea/src/3d.tsx)
 
@@ -23,7 +23,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/asset` (sdk/raea/src/asset.ts)
 
-`MEDIA_ROOT`, `describedAssets`, `fish`, `glbBytes`, `isGeneratedAsset`, `linearRgba`, `lyria`, `sao`, `staticFile`, `tokensynthNote`, `writeGlb`
+`MEDIA_ROOT`, `describedAssets`, `glbBytes`, `isGeneratedAsset`, `linearRgba`, `sao`, `staticFile`, `tokensynthNote`, `writeGlb`
 
 ## `raea/audio` (sdk/raea/src/audio.ts)
 
@@ -31,7 +31,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/brief` (sdk/raea/src/brief.ts)
 
-`brief`, `cut`, `fingerprint`, `goal`, `kit`, `parts`, `plan`, `playable`, `rules`, `scene`, `script`, `shot`, `taste`, `workflow`
+`brief`, `cut`, `goal`, `kit`, `parts`, `plan`, `playable`, `rules`, `scene`, `script`, `shot`, `taste`, `workflow`
 
 ## `raea/camera` (sdk/raea/src/camera.ts)
 
@@ -45,21 +45,9 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 `Hsla`, `LinearRgba`, `Okhsla`, `Oklaba`, `Oklcha`, `Srgba`, `Xyza`, `kelvin`, `toHex`
 
-## `raea/dev_tools` (sdk/raea/src/dev_tools.ts)
-
-`lintReport`, `motionLint`
-
 ## `raea/editor` (sdk/raea/src/editor.ts)
 
 `ADJUSTS`, `ADJUST_KINDS`, `ADJUST_PROPS`, `ADJUST_PROP_LIST`, `BLENDS`, `BLEND_KINDS`, `CODE_KINDS`, `COMBOS`, `COMBO_KINDS`, `CURVES`, `CUTOUT_PROPS`, `EASES`, `EFFECTS`, `FASTEST`, `KEYABLE`, `KEYED`, `KEY_NAMES`, `KEY_PROPS`, `MASK_KINDS`, `MASK_PROPS`, `ORDER`, `PRESET_PROPS`, `SLOWEST`, `TEXTS`, `TEXT_PROPS`, `TRACKS`, `TRANSITIONS`, `adjustError`, `adjustLook`, `adjustOf`, `adjustProps`, `ahead`, `animStyle`, `apply`, `applyAll`, `bezier`, `captionLines`, `changed`, `clipEdits`, `clips`, `cut`, `cutoutError`, `cutoutLook`, `cutoutOf`, `cutoutProps`, `eased`, `effectFilter`, `effectParts`, `empty`, `end`, `evict`, `find`, `fits`, `frameOf`, `fromRender`, `fromSequences`, `fromTracks`, `gridFrames`, `heard`, `joined`, `keyOf`, `length`, `maskPlain`, `next`, `palette`, `partsFilter`, `playLength`, `played`, `points`, `presetError`, `profile`, `propsAt`, `readAdds`, `readTimeline`, `ready`, `segmentsOf`, `seqEdits`, `showing`, `slot`, `snap`, `snapMove`, `sorted`, `sourceAt`, `speedOf`, `targets`, `textStyleError`, `textStyleOf`, `timecode`, `under`, `valueAt`, `without`
-
-## `raea/feathers` (sdk/raea/src/feathers.ts)
-
-`AngleDegrees`, `Dimensionless`, `FeathersButton`, `FeathersCheckbox`, `FeathersColorInput`, `FeathersColorPlane`, `FeathersColorSlider`, `FeathersColorSwatch`, `FeathersDisclosureToggle`, `FeathersLazyMenu`, `FeathersListRow`, `FeathersListView`, `FeathersMenu`, `FeathersMenuButton`, `FeathersMenuDivider`, `FeathersMenuItem`, `FeathersMenuPopup`, `FeathersMenuToolButton`, `FeathersNumberInput`, `FeathersRadio`, `FeathersScrollbar`, `FeathersSelect`, `FeathersSlider`, `FeathersTextInput`, `FeathersTextInputContainer`, `FeathersToggleSwitch`, `FeathersToolButton`, `LengthMeters`, `NumberInputRange`, `NumberInputValue`, `StandardUnitKind`, `ThemeBackgroundColor`, `ThemeBorderColor`, `ThemeContext`, `ThemeTextColor`, `ThemedText`, `TimeSeconds`, `UiTheme`, `VirtualKeyboard`, `caption`, `channel_range`, `context_color`, `create_dark_theme`, `flex_spacer`, `fonts`, `gradient_ends`, `group`, `group_body`, `group_header`, `icon`, `icon_untinted`, `icons`, `label`, `label_dim`, `label_small`, `list_rows_from_strings`, `palette`, `pane`, `pane_body`, `pane_header`, `pane_header_divider`, `size`, `slider_label`, `subpane`, `subpane_body`, `subpane_header`, `to_border_radius`, `tokens`, `useInheritedColor`, `useThemeColor`
-
-## `raea/fingerprint` (sdk/raea/src/fingerprint.ts)
-
-`fingerprint`
 
 ## `raea/gizmos` (sdk/raea/src/gizmos.ts)
 
@@ -107,7 +95,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/post_process` (sdk/raea/src/post_process.ts)
 
-`AntiAliasing`, `Bloom`, `Compute`, `DepthOfField`, `Fisheye`, `FramePass`, `GRADES`, `Grade`, `LensDistortion`, `Look`, `MotionBlur`, `Outline`, `ToneMapping`, `gradeLook`
+`AntiAliasing`, `Bloom`, `Compute`, `DepthOfField`, `Fisheye`, `FramePass`, `Grade`, `LensDistortion`, `Look`, `MotionBlur`, `Outline`, `ToneMapping`
 
 ## `raea/random-colors` (sdk/raea/src/random-colors.ts)
 
@@ -119,7 +107,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/sprite` (sdk/raea/src/sprite.ts)
 
-`Annulus`, `Capsule2d`, `Circle`, `CircularSector`, `CircularSegment`, `ColorMaterial`, `ConvexPolygon`, `Ellipse`, `Mesh2d`, `Polyline2d`, `Rectangle`, `RegularPolygon`, `Rhombus`, `Segment2d`, `Shape2D`, `Sprite`, `TextureAtlasBuilder`, `Triangle2d`
+`Annulus`, `Capsule2d`, `Circle`, `CircularSector`, `CircularSegment`, `ColorMaterial`, `ConvexPolygon`, `Ellipse`, `Mesh2d`, `Polyline2d`, `Rectangle`, `RegularPolygon`, `Rhombus`, `Segment2d`, `Shape2D`, `Sprite`, `Text2d`, `TextSpan`, `TextureAtlasBuilder`, `Triangle2d`
 
 ## `raea/state` (sdk/raea/src/state.ts)
 
@@ -136,10 +124,6 @@ with a capital, hooks with `use`. A component's props are in its file.
 ## `raea/transform` (sdk/raea/src/transform.ts)
 
 `Quat`, `Transform`, `eulerOf`, `surfaceTurn`
-
-## `raea/ui` (sdk/raea/src/ui.ts)
-
-`ACTION_KEY`, `AbsoluteFill`, `AngularColorStop`, `BorderRadius`, `BoxShadow`, `BoxShadowSamples`, `ColorStop`, `ConicGradient`, `CornerRadius`, `EditableText`, `FEED_KEY`, `FontAtlasSet`, `FontCx`, `FontFeatureTag`, `FontSource`, `FontVariationTag`, `FontWidth`, `GhostNode`, `GlobalUiDebugOptions`, `GridPlacement`, `GridTrack`, `ImageNode`, `ImagePlugin`, `InlineImage`, `LinearGradient`, `MaterialNode`, `Node`, `Overflow`, `OverflowClipMargin`, `RadialGradient`, `Region`, `RepeatedGridTrack`, `Rot2`, `SPACE_KEY`, `Scrollbar`, `ScrollbarThumb`, `Text`, `Text2d`, `TextShadow`, `TextSpan`, `TextureAtlasLayout`, `UiPosition`, `UiRect`, `UiScale`, `UiTargetCamera`, `UiTexture`, `UiTransform`, `Val2`, `Viewport`, `ZONE_INSET`, `actionsIn`, `applyActions`, `auto`, `feedIn`, `percent`, `proofBoxes`, `px`, `regionBand`, `targetImage`, `useRegion`, `vh`, `vmax`, `vmin`, `vw`
 
 ## `raea/video` (sdk/raea/src/video.ts)
 

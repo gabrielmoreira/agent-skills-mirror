@@ -40,10 +40,10 @@ part's, shot's or layer's name or a model file's, as written or as its start, in
 `Desk.glb`), `component:Orb` for what the Orb component drew, `file:props/orb.glb` for that model. `turned(q, v)`
 turns a vector by a part's rotation, and `inside(a, b)` says how far two parts are in each other, in metres, from
 their own boxes turned as they are. A note's ask names its check the same way a rule does
-([`raea notes`](../cli/notes.md)); the skill carries worked checks in `craft/checks`.
+([`raea notes`](../cli/notes.md)); `raea guide checks/NAME.ts` prints a worked check.
 
 ```ts
-// checks/shot-length.ts (the skill's craft/checks has it in full): a shot held at least N seconds
+// checks/shot-length.ts (`raea guide checks/shot-length.ts` prints it in full): a shot held at least N seconds
 import { check, found, type Shot } from "raea/check";
 
 export default check(
@@ -69,19 +69,21 @@ export default check(
 <!-- generated:begin by tools/manual-ref/sdk.ts from the SDK's exports and doc comments; edit outside this block -->
 
 ```ts
-import { check, declared, found, inside } from "raea/check"
+import { check, declared, finding, findingId } from "raea/check"
 ```
 
-`raea/check` exports 8 functions, 1 class, 38 types. Source: [sdk/raea/src/check.ts](https://github.com/shinyobjectz/raea/blob/main/sdk/raea/src/check.ts).
+`raea/check` exports 12 functions, 1 class, 1 value, 45 types. Source: [sdk/raea/src/check.ts](https://github.com/shinyobjectz/raea/blob/main/sdk/raea/src/check.ts).
 
 ## Functions
 
 ### `check`
 
 A check: what it holds the work to, the system that finds where the work doesn't hold, and what it says once the
-frames are run.
+frames are run. With `over: "file"` or `"job"`, its system runs once, on a delivered file or on the job, and may
+await what it reads.
 
 ```ts
+function check<T = any>(meta: CheckMeta & { over: "file" | "job"; }, once: OnceFn<T>): Check
 function check(meta: CheckMeta, run: CheckFn, after?: AfterFn): Check
 ```
 
@@ -142,8 +144,8 @@ function named(world: World, id: number, kinds: string | string[] | undefined): 
 ### `readFinding`
 
 A finding kept as JSON, read back, as raea-core-facts' `Finding::read` reads it: this shape, or the flat one raea
-wrote before it (`{check, level, about, frames, says, measure, fix, by}`; what it's about may be `part`, `into`, `on`
-or `file`), which a farm on an older raea still writes. `by` is what found it when the JSON doesn't say. Null for
+wrote before it (`{check, level, about, frames, says, measure, fix, by}`; what it's about may be `part`, `into` or `on`,
+and its `file` and `goal` are where's), which a farm on an older raea still writes. `by` is what found it when the JSON doesn't say. Null for
 what isn't a finding, and for an older command's "ok".
 
 ```ts
@@ -157,6 +159,15 @@ finding over those frames, and each check that threw, with what it threw.
 
 ```ts
 function runChecks(checks: Check[], plan: Planned[], worlds: Facts[]): { findings: Finding[]; threw: { check: string; says: string; }[]; }
+```
+
+### `runOnce`
+
+Every file and job check run once each, one after another (each may await what it reads, and `found` knows whose
+finding it is because nothing else runs meanwhile): what they found, and each check that threw, with what.
+
+```ts
+function runOnce(runs: Once[]): Promise<{ findings: Finding[]; threw: Threw[]; }>
 ```
 
 ### `turned`
@@ -211,7 +222,12 @@ A world of entities: rows in tables by kind.
 | `.handle: number \| null` | The engine's id of this world's tables (for the renderer), or null under plain bun. |
 | `.system(fn: System): World` | A system run on every frame, after the ones before it. |
 | `.step(frame: number): void` | Run the systems once, for `frame`. |
+| `.copy(): World` | A copy of the world as it is now, with its systems: a game's next state (`useGameState`), stepped on its own. |
 | `.at(frame: number): World` | The world after frames 0..frame-1 have run (a copy; this world as built is the state before frame 0). |
+
+## Values
+
+### `MOMENTS`
 
 ## Types
 
@@ -246,14 +262,16 @@ type Camera = { eye: [number, number, number], look: [number, number, number], /
 
 | Field | Type | What it is |
 | --- | --- | --- |
-| `run` (required) | `CheckFn` | its system, run on each frame it ranges over |
+| `run` (required) | `CheckFn` | its system, run on each frame it ranges over (a frames or story check) |
 | `after` | `AfterFn` | run once past its last frame |
+| `once` | `OnceFn` | a file or job check's system, run once |
 | `id` (required) | `string` | what `raea check --only` names, and its findings' check |
 | `text` (required) | `string` | the line it holds the work to |
-| `needs` | `"render"` | "render": it reads what only a render has (Contrast, Picture, Mix, Onset, Covers); with none, it waits for one |
+| `needs` | `Need \| Need[]` | what it reads that costs (Need): "render" for a frames check that reads what only a render has (Contrast, Picture, Mix, Onset, Covers); a file check's own ("words", "scene", "levels", "sheet") |
 | `level` | `Level` | how bad what it finds is, where a finding doesn't say (error when unset) |
 | `frames` | `Frames` | where it runs ("all" when unset) |
-| `over` | `"frames" \| "story" \| "both"` | what it reads: a composition's frames (the default), a story with no frames (`raea check NAME.story.ts` runs only these and "both", with its `after` alone), or both |
+| `over` | `"frames" \| "story" \| "both" \| "file" \| "job"` | what it reads: a composition's frames (the default), a story with no frames (`raea check NAME.story.ts` runs only these and "both", with its `after` alone), or both; a delivered file, once (`file`: a video, still or sound with its manifest, words and frames, MK30); or the job, once (`job`: the contract and everything it delivers, as count and quotes read it) |
+| `at` | `Moment[]` | the moments it runs at ("done" alone when unset) |
 
 ### `CheckFn`
 
@@ -269,10 +287,11 @@ type CheckFn = (world: World, frame: number, values: Values, memo: Memo) => void
 | --- | --- | --- |
 | `id` (required) | `string` | what `raea check --only` names, and its findings' check |
 | `text` (required) | `string` | the line it holds the work to |
-| `needs` | `"render"` | "render": it reads what only a render has (Contrast, Picture, Mix, Onset, Covers); with none, it waits for one |
+| `needs` | `Need \| Need[]` | what it reads that costs (Need): "render" for a frames check that reads what only a render has (Contrast, Picture, Mix, Onset, Covers); a file check's own ("words", "scene", "levels", "sheet") |
 | `level` | `Level` | how bad what it finds is, where a finding doesn't say (error when unset) |
 | `frames` | `Frames` | where it runs ("all" when unset) |
-| `over` | `"frames" \| "story" \| "both"` | what it reads: a composition's frames (the default), a story with no frames (`raea check NAME.story.ts` runs only these and "both", with its `after` alone), or both |
+| `over` | `"frames" \| "story" \| "both" \| "file" \| "job"` | what it reads: a composition's frames (the default), a story with no frames (`raea check NAME.story.ts` runs only these and "both", with its `after` alone), or both; a delivered file, once (`file`: a video, still or sound with its manifest, words and frames, MK30); or the job, once (`job`: the contract and everything it delivers, as count and quotes read it) |
+| `at` | `Moment[]` | the moments it runs at ("done" alone when unset) |
 
 ### `Clip`
 
@@ -341,8 +360,10 @@ are.
 | `says` (required) | `string` | what is wrong, in a line a person reads |
 | `level` | `Level` | its level, where it isn't its rule's or its check's |
 | `frames` | `[number, number]` | its first frame and the frame after its last (this frame alone when unset) |
+| `seconds` | `number \| [number, number]` | a file check's: its first second and the second it ends, in the file's own time (its frames from its rate) |
 | `measure` | `Omit<Measure, "limit"> & { limit?: number }` | the number it turns on: its name, value and unit, and the limit it broke |
 | `fix` | `string` | what to change, when there is one thing to change |
+| `rule` | `string` | the rule within the check that found it, when the check holds several (the floor's `blotching`): its source is then `CHECK.RULE` (`floor.blotching`), one source a rule |
 
 ### `Frames`
 
@@ -398,6 +419,26 @@ type Memo = Record<string, any>
 type Mix = { lufs?: number, peak?: number, }
 ```
 
+### `Moment`
+
+When a rule runs: while the work is being made (`raea check --at edit`, run by hand: nothing
+runs after a save), as a render ends, as a file is handed over, and as the work is called done.
+
+```ts
+type Moment = "edit" | "render" | "publish" | "done"
+```
+
+### `Need`
+
+What a check reads that costs, got once a file by `raea check`: "render", a composition's newest
+render; "words", a file's transcript; "scene", what's in its frames (people, faces, things, words in the shot);
+"levels", its sound's short-term loudness; "sheet", its contact sheet. A need that can't be met makes the check wait,
+and the runner says what for.
+
+```ts
+type Need = "render" | "words" | "scene" | "levels" | "sheet"
+```
+
 ### `Note`
 
 ```ts
@@ -408,6 +449,29 @@ type Note = { words: Array<string>, from: string, round: number, pin?: Pin, rede
 
 ```ts
 type Ocr = { words: string, share: number, }
+```
+
+### `Once`
+
+One run of a file or job check: what it's run on (a file's facts, the job), its rule's values and level, and the
+rate a finding's seconds become frames at.
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `check` (required) | `Check` | the check to run |
+| `on` (required) | `unknown` | what it's run on: a file's facts, or the job |
+| `values` | `Values` | its rule's values |
+| `level` | `Level \| null` | its rule's level (null: the check's own) |
+| `by` | `string` | whose rule it is, named in its findings |
+| `fps` | `number` | the rate a finding's seconds become frames at |
+
+### `OnceFn`
+
+A file or job check's system (`over: "file" | "job"`): what it's run on and the runner's services, which it may
+await (`raea check`,
+
+```ts
+type OnceFn = (on: T, values: Values) => void | Promise<void>
 ```
 
 ### `Onset`
@@ -477,6 +541,16 @@ type Source = { file?: string, line?: number, component?: string, /** * the laye
 type Text = { words: string, font?: string, /** * its letters' height in px of a frame 1080 on its short side (None: not laid out without a render) */ size?: number, /** * its box in the frame, each 0 to 1: x0, y0, x1, y1 (None: not laid out without a render) */ box?: [number, number, number, number], extrud…
 ```
 
+### `Threw`
+
+a check that threw: why, and whether it only waits for something this machine hasn't (a transcriber, a scene reader)
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `check` (required) | `string` | the check's id |
+| `says` (required) | `string` | what it threw, as its message says it |
+| `waits` (required) | `boolean` | true when it only waits for something this machine hasn't |
+
 ### `Values`
 
 A rule's values for its check (a taste line's `values`, an ask's).
@@ -494,7 +568,7 @@ type Waits = { [key in string]: string }
 ### `Where`
 
 ```ts
-type Where = { file: string | null, goal: string | null, /** * from its first frame to the frame after its last; None when it is about the whole piece */ frames: [number, number] | null, /** * its first second and the second it ends, in a file's own time */ seconds: [number, number] | null, about: Array<About>, }
+type Where = { file: string | null, goal: string | null, /** * from its first frame to the frame after its last; None when it is about the whole piece */ frames: [number, number] | null, /** * its first second and the second it ends, in a file's own time */ seconds: [number, number] | null, about: Array<About…
 ```
 
 ### `Word`

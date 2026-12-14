@@ -93,6 +93,11 @@ you; a version without its tag leaves the updater and the website's download on 
 gh workflow run desktop-release.yml --ref main -f mode=publish -f tag=desktop-v<VERSION>
 ```
 
+For 0.27.0, use the manual command above to retry the Windows checks. The workflow verifies that `e49bfe2e8f`
+is on main and changes only `test/lib/editing.ts` and `test/settings.test.ts`. It runs the full Windows
+development checks with those fixes, then restores both files. Packaging requires a clean checkout and all packaged
+tests run from the original tag.
+
 Both paths build from the tag, run desktop checks, notarize/staple the app before archiving, verify the extracted ZIP's
 signature, fingerprint, ticket and Gatekeeper assessment, separately sign/notarize/staple the DMG, and test the signed
 packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option;

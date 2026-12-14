@@ -1,6 +1,6 @@
 # 统一模板生命周期与分发管理
 
-所有模板已统一为单一入口：`share` 与模板市场共用同一套模板模型（`Source WebApp → template_id → share_enabled / market_enabled`）。之前通过 Gaia 上传/草稿/发布及旧 `WEB_ID` 独立分享接口的旧流程已废弃。所有命令中的大写标识和目录均替换为实际值，保留当前任务选定的环境和空间。
+所有模板已统一为单一入口：`share` 与模板市场共用同一套模板模型，使用同一个 `template_id`。之前通过 Gaia 上传/草稿/发布及旧 `WEB_ID` 独立分享接口的旧流程已废弃。所有命令中的大写标识和目录均替换为实际值，保留当前任务选定的环境和空间。
 
 ## 从 Web 创建与更新
 
@@ -30,17 +30,9 @@ tiana web delete-template TEMPLATE_ID --request-id REQUEST_ID --expected-revisio
 
 ## 分享与市场分别管理
 
-每次发布版本成功后都会自动开启链接分享（`share_enabled=true`），包括首次发布、更新及撤回后的重发；`market_enabled` 保持原值，上架市场仍需单独操作。尚未首次发布的空壳不能开启分发。若作者明确要求仅保留材料、不对外分享，在发布完成后调用下述 `--share-enabled=false` 并核对关闭回执。管理分发前读取模板详情中服务端计算的 `permissions`、`revision` 与 `distribution`，分别确认用户授权和实际权限。仅变更用户要求的一项：
+作者可在自己的空间安装最新保存版本。其他空间通过分享链接安装 `public_version` 指向的已审核版本。使用 CLI 1.0.41 或更新版本执行 `tiana web status-template TEMPLATE_ID --json` 核对公开版本；如需发布最新版本，由作者在 Console 模板详情的「版本与发布」提交审核。更新审核期间，其他空间仍可安装之前已通过审核的版本。审核通过后交付分享链接；使用受限分享时同时交付分享码。
 
-```sh
-tiana web set-template-distribution TEMPLATE_ID --request-id REQUEST_ID --expected-revision REVISION --share-enabled=false --json
-# 上架市场是另一项操作，需要当前空间具备该能力。
-tiana web set-template-distribution TEMPLATE_ID --request-id ANOTHER_REQUEST_ID --expected-revision NEW_REVISION --market-enabled=true --json
-```
-
-成功以返回的固定 `before`/`after` 回执为准。未知时保留 `request_id`、`expected_revision` 和相同开关输入，显式重放同一请求取得原回执；后来的 GET 可能包含别人的更新，不能据其状态推断原操作成功。冲突时先核对，不能换 `request_id` 规避。
-
-两个已开启入口使用同一当前版本；更新只影响后续分发，不升级已安装应用。分享安装、市场安装和市场定制三项计数按原口径分别展示，不相加。来源 Web 删除不自动下架模板。
+市场上架由作者在 Console 提交市场申请。分享安装、市场安装和市场定制三项计数分别展示。来源 Web 删除后，模板按自己的发布状态继续提供安装。
 
 ## 源码、安装与链接
 

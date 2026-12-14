@@ -28,6 +28,16 @@
 /open-artifacts design 用我们的品牌设计系统做一张 A4 大会海报
 ```
 
+### 多屏原型
+
+做静态稿时，每屏一块画板。只想演示点击跳转时，用链接把画板串起来就行。每块画板独立运行，跟着链接跳到另一块画板时，选中的商品和未提交的草稿不会跟过去。
+
+想让购物车里的商品跟着你切换页面，可以让 Agent 用 `Main.dc.html` 管理购物车和当前显示哪一屏，每屏单独写一个文件。在 Main 旁边的画板上可以直接编辑各屏，单独预览时会显示示例数据。点 Main 上的 **Play** 走完整个流程。重新播放会从初始状态开始。
+
+Main 用 `<sc-if>` 和 `<dc-import>` 切换屏幕，把数据传给子组件，再通过 `onAdd` 等回调处理操作。切屏时上一屏的组件会卸载，返回时要保留的草稿也交给 Main 管理。Agent 逐屏写入时，Main 会给尚未写好的屏幕留出位置。文件写好后，对应的界面就会自动显示。参见[可运行示例](../../artifact-types/design/reference/prototypes.md)。
+
+如果所有界面都写在 Main 里，可以告诉 Agent **“把 Main 按屏拆开，保留现有布局和交互”**。已有的屏幕文件和画板位置可以沿用。如果一块画板只引用了 `order` 里的第一块画板或某块交互画板，`check` 会给出警告，检查仍可通过。
+
 ### 整理画布与批量编辑
 
 - **分区**。按 **Shift+S**，拖出一个框，把相关的画板放在一起。直接按 **Enter** 会新建 1200 × 800 的分区。可以改顶部名称，在属性里换颜色，拖名称连同内容一起移动。画板的宽、高各有至少一半在分区里才算入，子分区要完全在里面。锁定的对象留在原位。复制分区时，副本之间的链接也会指向复制后的画板。
@@ -119,6 +129,12 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./landing   # 放
   - `project/ds/<folder>/` — 安装设计系统时复制的 `tokens.json`、`tokens.css`、组件包、字体与素材。
 - **限制**：单个画布最多 512 个文件、总计 1 GB；`canvas.json` 小于 1 MiB。
 - **来自 claude.ai**：claude.ai 上公开分享的设计画布，用 `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}` 就能变成一个 design 作品；有素材没搬过来时，结果的 `notes` 会写明（见[把 claude.ai 上的设计搬过来](#把-claudeai-上的设计搬过来)）。
+
+### 向组件传递数据和内容
+
+用 `<dc-import name="Card" dc-props="{{ more }}" hint-size="320px,96px"><b>{{ title }}</b></dc-import>` 一起传入多项属性和一段文字。让 `renderVals()` 返回的 `more` 是一个对象，例如 `{ item, onSave }`。`<dc-import>` 和 `<x-import>` 都按书写顺序处理对象里的键和单独写出的属性，后写的同名值生效。非对象值会被忽略。
+
+`title` 取自父组件。在 `Card.dc.html` 里，用 `{{ children }}` 显示这段内容，或在脚本中读取 `this.props.children`。标签之间的内容优先于传入的 `children` 属性。子组件的 `renderVals()` 可以覆盖模板中的这个值，例如单独预览时显示示例内容。
 
 ### 常用工作流与命令
 

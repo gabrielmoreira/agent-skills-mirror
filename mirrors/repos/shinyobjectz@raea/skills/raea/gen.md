@@ -1,7 +1,7 @@
 # Generated media
 
-Images, video, music, sound, speech, meshes and text from a model, through `raea gen`: one-off prompts, flows (ComfyUI
-included), and the providers raea reaches (made.app, fal, Replicate, OpenRouter, Modal). The files under `motion/` are
+Images, video, music, sound, speech, meshes and text from a model, through `raea gen`: one-off prompts, flows, and
+the providers raea reaches (made.app, fal, Replicate, OpenRouter, Modal, Fish, Tripo). The files under `motion/` are
 copies of raea's craft guides (`raea guide NAME` prints the same text).
 
 ## Which file to open
@@ -18,7 +18,7 @@ copies of raea's craft guides (`raea guide NAME` prints the same text).
 
 - `raea gen image|video|music|sfx|speech|mesh|text "PROMPT"` (HEADLESS): one generation; `raea gen models` lists what
   each provider offers, `raea gen balance` what's left to spend.
-- `raea gen plan|run FLOW.ts`: a flow of steps; `raea gen comfy import|export|run|schema`: ComfyUI workflows.
+- `raea gen plan|run FLOW.ts`: a flow of steps.
 - `raea neural mlxdlss DIR -o OUT`: neural rendering over a `raea render --aov` folder.
 
 Generation spends the person's money. Quote first: `raea gen plan FLOW` and `--plan` on a one-shot cost nothing and say

@@ -91,7 +91,7 @@ records the current fetch time. Empty events leave the last reading in place.
 History uses the original capture time, so repeatedly reading a cached snapshot does not add new observations.
 The callback and reader both honor `HOME` when locating the snapshot, including on Linux.
 The source waits for its first quota-bearing event and has no network or CLI-probe fallback.
-The macOS menu uses the shared idle-family rule; provider details retain every reported family.
+The macOS menu retains the compact idle-family filter; provider details retain every reported family.
 Explicit CLI `--status` requests can still fetch the public service status.
 Other providers keep their configured refresh cadence.
 
@@ -104,6 +104,9 @@ The menu, CLI, dashboard and provider widgets retain the Gemini and Claude/GPT f
 allowances supplied by the CLI. Missing quota is unavailable, never zero usage. Offline counts are labeled
 Offline and have unknown quota. The provider has no OAuth account picker or inferred app-version row.
 
+- Weekly reset confetti, notifications and hooks wait for the previous reset time to pass and a new future
+  reset time to appear. Crossing back below 1% within the same week does not count. When the source supplies
+  no reset times, the detector still uses the drop from above 1% to 1% or less.
 - Menu-bar layout Session and Weekly tokens independently select the most constrained known quota-summary row for
   each cadence across model families. They do not use the Gemini and Claude/GPT family representatives, which can
   represent different cadences. Unknown or missing summary cadences remain unavailable; snapshots without summary
@@ -119,17 +122,23 @@ Offline and have unknown quota. The provider has no OAuth account picker or infe
   quota-summary windows are available. A saved token shows a dash for a missing or unknown family allowance,
   without borrowing another cadence or family. The generic **Weekly %** still shows the most constrained family.
   When usage ties, session and weekly chips, reset times, and pace follow Gemini; higher usage still takes priority.
-  Reset tokens remain independent: plain **Resets in** follows Auto, and **Weekly: Resets in** follows the generic
-  weekly cadence. Family-pinned reset tokens are not available.
+  In Time, choose **Gemini 5-hour: Resets in** and **Gemini weekly: Resets in** beside the corresponding
+  percentages to pin both lines to that family's own buckets. The Claude/GPT choices work the same way.
+  A named countdown disappears, along with its separator, when that bucket has no reset timestamp; it never
+  substitutes another family's timer. Generic reset tokens remain independent: plain **Resets in** follows Auto,
+  and **Weekly: Resets in** follows the generic weekly cadence.
 - Antigravity reports every model family the plan covers, so an account that only uses Gemini still receives a
-  Claude/GPT pair with zero usage. Widgets and menus hide a family once every lane in it reports known zero usage.
-  A family with unknown usage stays visible, and every family remains visible when all are untouched, for example
-  right after a weekly reset. Provider details is the diagnostic surface and always lists every family, the same
-  principle it already applies to cost data. The filter is display-only: the snapshot, raw CLI JSON, and menu-bar
-  ranking still see every window, and menu-bar selection ranks by highest used, so an untouched family never wins.
+  Claude/GPT pair with zero usage. For `agy usage --json`, menu cards honor **Visible usage items** for every
+  reported enabled quota family, including known 100%-remaining Gemini windows beside partially used Claude/GPT
+  windows. A reset does not hide an enabled CLI row. Missing windows stay absent and unknown usage stays
+  unavailable; the menu never invents quotas.
+- StatusLine menu cards and widgets retain the compact idle-family rule: a family hides only when every lane
+  reports known zero usage and another family is active. Unknown usage stays visible, as does every family when
+  all are untouched. Provider details always list every reported family. This display-only filter preserves the
+  snapshot, raw CLI JSON, and menu-bar ranking; the menu bar still ranks by highest used, so an untouched family
+  never wins.
 - The dashboard-v1 payload keeps every family for its script clients and marks the lanes of an untouched family with
-  `idle` instead. The `codexbar serve` web UI skips those rows, so the web card matches the menu without repeating
-  the family rule in JavaScript. See `docs/dashboard-api.md`.
+  `idle` instead. The `codexbar serve` web UI skips those rows without repeating the family rule in JavaScript. See `docs/dashboard-api.md`.
 - CLI text and `cards` render quota-summary buckets once, using the same idle-family visibility rule. Missing or disabled quota stays unavailable, including in brief cards, while reset context remains visible. Raw JSON retains every bucket.
 - Linux and Omarchy list each measured quota-summary bucket once with its family title. Each family's selected representative stays first for the tray meters; stable bucket IDs preserve row and notification identity when titles change or quota values match.
 
@@ -173,7 +182,8 @@ is added.
 ## Local token history
 
 Recognized Gemini 3.1 Pro product and effort aliases use the catalog’s preview-model rates while retaining their
-recorded breakdown names. See [model pricing](model-pricing.md) for the supported aliases.
+recorded breakdown names. Recorded Claude Sonnet 5.5 medium/high and Opus 5.5 high turns fall back to the
+corresponding base model’s rates. See [model pricing](model-pricing.md) for the supported aliases.
 
 Local history reads only the existing recognized roots: `~/.gemini/antigravity-cli/conversations/*.db`,
 `~/.gemini/antigravity-acp/conversations/*.db`, `~/.gemini/antigravity/*.db`, and `~/.gemini/antigravity/conversations/*.db`. `GEMINI_CLI_HOME` replaces

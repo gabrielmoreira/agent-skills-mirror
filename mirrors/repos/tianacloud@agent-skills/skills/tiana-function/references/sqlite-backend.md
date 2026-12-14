@@ -59,4 +59,4 @@ PY
 
 ## 使用参数
 
-按 [Go 后端服务开发](go-backend.md#访问-sqlite)读取 `SQLITE_ENDPOINT` 和 `SQLITE_TOKEN` 并连接数据库。Endpoint 使用主机名，端口沿用 SDK 默认值。完成源码发布后，通过应用的业务接口执行实际查询，确认返回预期数据；仅创建数据库句柄或编译成功不能确认连接成功。
+按 [Go 后端服务开发](go-backend.md#访问-sqlite)读取 `SQLITE_ENDPOINT` 和 `SQLITE_TOKEN` 并连接数据库。从 `connection.hostname` 取主机名原样写入 `SQLITE_ENDPOINT`。函数内使用 SDK 默认 TLS 端口 443 和运行环境提供的 CA，沙箱会把这个域名的连接转发到本环境实际的 Gateway 地址。开发机命令所用的连接 URL 和端口只适用于开发机。完成源码发布后，通过应用的业务接口执行实际查询，确认返回预期数据；仅创建数据库句柄或编译成功不能确认连接成功。

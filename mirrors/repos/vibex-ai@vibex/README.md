@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Rust-1.100.0-black?style=flat&logo=rust&logoColor=white" alt="Rust 1.100.0" />
   <img src="https://img.shields.io/badge/UI-GPUI-2563eb?style=flat" alt="GPUI" />
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android-4493F8?style=flat" alt="Platforms: macOS, Windows, Linux, iOS, and Android" />
-  <img src="https://img.shields.io/badge/status-0.1.14-22c55e?style=flat" alt="Release status: 0.1.14" />
+  <img src="https://img.shields.io/badge/status-0.1.15-22c55e?style=flat" alt="Release status: 0.1.15" />
   <a href="https://deepwiki.com/vibex-ai/vibex"><img src="docs/assets/badges/ask-deepwiki.svg" alt="Ask DeepWiki" /></a>
 </p>
 
@@ -477,6 +477,7 @@ Thanks to every developer who has helped Vibex. If you run into a problem, open 
 - [Agent Client Protocol](https://agentclientprotocol.com) — Vibex implements its Agent communication on top of ACP.
 - [GPUI GPUI-KIT](https://gpui-kit.com/) — the GPUI core and the GPUI-KIT component library render the Vibex desktop and mobile apps.
 - [Cua](http://cua.ai/) — Vibex builds computer use on top of Cua.
+- [open-bot-avatar](https://github.com/DominikScholz/open-bot-avatar) — Vibex builds its interactive Bot avatars on the open-bot-avatar spec and design.
 - [Linux.do](https://linux.do/) — Linux.do gives Vibex a place to spread the word and talk with users.
 
 ---

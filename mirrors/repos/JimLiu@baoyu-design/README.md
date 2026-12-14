@@ -53,12 +53,12 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 
 | Type | What you get | Folder marker | Exports | Guides |
 |---|---|---|---|---|
-| **Slides** | A 1920×1080 (or 4:3) deck: slide rail, overview, speaker notes, builds, transitions, presenter mode, polygon picture frames | `project/deck.json` | PDF, PPTX, HTML, PNG | [Guide](docs/types/slides.md) · [SKILL](artifact-types/slides/SKILL.md) |
+| **Slides** | A 1920×1080 (or 4:3) deck: slide rail, overview, speaker notes, builds, transitions, presenter mode, editable diagrams, layout checks, polygon picture frames | `project/deck.json` | PDF, PPTX, HTML, PNG | [Guide](docs/types/slides.md) · [SKILL](artifact-types/slides/SKILL.md) |
 | **Design** | An infinite canvas of live `.dc.html` artboards: screens, components, click-through prototypes, notes, pages | `project/canvas.json` | PNG, JPEG, PDF, HTML | [Guide](docs/types/design.md) · [SKILL](artifact-types/design/SKILL.md) |
-| **Design System** | A brand book: tokens, colors with contrast checks, type specimens, live component previews, assets. Designs, decks, dashboards, and films can install it | `project/design-system.json` | — | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
+| **Design System** | Searchable brand book with theme tokens, contrast checks, typography, component previews and assets. Install a copy in Design, Slides, Data or Motion | `project/design-system.json` | Whole folder (.zip) | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
 | **Whiteboard** | A shared infinite board: stickies, shapes, arrows, ink, images, tables, embeds, live cursors, timer | `db/board/meta.json` | PNG, GIF, MP4 | [Guide](docs/types/whiteboard.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | A shared spreadsheet: several sheets of cells, a full formula engine, number formats, borders, merged cells, tables with filters, dropdowns, checkboxes, conditional formats, frozen and grouped rows, charts from cells, CSV import, cell history, formulas, rules and charts from words with your own model | `sheet/sheet.json` | XLSX, CSV | [Guide](docs/types/sheets.md) · [SKILL](artifact-types/sheets/SKILL.md) |
-| **Data** | A live dashboard or report: datasets from CSV/JSON/text uploads, live MCP connector queries or calculations, drawn by a plain HTML/CSS/d3 page; Sources shows where each number comes from; filters, hand edits, remix drafts | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
+| **Data** | Live dashboards and reports from uploads, MCP queries and calculations. Trace a number, search the page, link to a chart, follow a teammate or edit a draft. | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
 | **Docs** | A living document in tabs: headings, lists, tables, charts, diagrams, pictures, dates, mentions and dropdowns; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, plain text, Word, PDF, HTML | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
 | **Motion** | Animated films with sound, captions, scene timing and frame comments. Recording and alternate cuts are optional. | `db/film/meta.json` | MP4 and GIF, optionally MOV, HTML and ZIP | [Guide](docs/types/motion.md) · [SKILL](artifact-types/motion/SKILL.md) |
 | **Page** | A free HTML page the agent writes whole: a widget, tool, mini game or explainer page, with the runtime capabilities it declares (a shared database, uploads, comments, live messages, a model you pick, your connectors' tools); publishes to a self-hosted Node or Cloudflare site | `index.html` | — | [Guide](docs/types/page.md) · [SKILL](artifact-types/page/SKILL.md) |
@@ -136,8 +136,9 @@ working, and its runtime keeps updating, until you switch. To switch, run `open-
 uninstall it and install `open-artifacts` as above; [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin) has the
 details, and each app's guide the commands.
 
-In DeepSeek Harness, use **Update** on the Open Artifacts page when a new version is offered. If you previously
+In DeepSeek Harness, use **Update** on the Open Artifacts page to update the plugin. If you previously
 linked a local checkout, remove the linked plugin in Plugins and add `dsh-open-artifacts` from npm.
+You can leave the plugin enabled when installing a DeepSeek Harness desktop update.
 
 In a new session, try one of these prompts.
 

@@ -4,6 +4,11 @@ Each block is a whole `.100x/project.md` as stage 0 leaves it, minus the section
 
 Copy the shape, not the words. Every line here changes something the builder does.
 
+## Contents
+
+- [A game from one line](#a-game-from-one-line)
+- [A tool that runs on real files](#a-tool-that-runs-on-real-files)
+
 ## A game from one line
 
 ```markdown

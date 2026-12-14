@@ -232,6 +232,7 @@ For macOS system proxy exceptions, start with the
 [read-only settings comparison](tunnel-doctor/references/proxy_conflict_reference.md#check-a-macos-proxy-exception-without-changing-settings).
 Shadowrocket module activation, saved rule order, upstream UDP/53 look-alike bisection, native bare-IP DoH (`dns-direct-system = false`), and `rule.db` `general` bplist UID-aliasing caveats follow the
 [proxy-conflict procedure](tunnel-doctor/references/proxy_conflict_reference.md).
+For overseas `DIRECT` domains failing with router DNS timeout plus `<1 ms` TCP connect / TLS reset under `--interface <phys-if>` while domestic `DIRECT` and host-proxied traffic still work, check the upstream LAN router transparent-proxy collision look-alike in [Step 2J](tunnel-doctor/SKILL.md#step-2j-fix-tun-direct-split-brain-domain-connections-die-real-ip-connections-work).
 Before a disruptive VPN change, read [network-change recovery](tunnel-doctor/references/network_change_recovery.md).
 For Shadowrocket rapid toggle loops or Network Extension startup assertions, read its
 [Network Extension recovery section](tunnel-doctor/references/network_change_recovery.md#network-extension-state-and-stale-listener-recovery).
@@ -357,6 +358,7 @@ For duplicate hook firing across a compatibility-alias Skill rename, read
 [hook_pitfalls.md #74](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#74-renaming-a-hook-bearing-plugin-while-keeping-a-compatibility-alias-plugin-fires-the-same-hook-twice).
 To verify which hook a consolidated dispatcher actually runs, read [hook_pitfalls.md #78](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#78-a-consolidated-dispatcher-hides-the-hook-target-from-top-level-settings).
 When porting Claude write or Stop hooks to Codex (`apply_patch` / rollout JSONL), read [hook_pitfalls.md #79](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#79-porting-a-claude-hook-matcher-and-transcript-parser-verbatim-to-codex-leaves-a-trusted-dead-hook).
+For cross-host shared-module repin and synthetic probe schemas, fail-open wrapper regression tests, or baseline-aware repository parity gates, read [hook_pitfalls.md #85](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#85-cross-host-shared-module-repin-omissions-and-synthetic-probe-schema-mismatches) and [hook_pitfalls.md #88](daymade-claude-code/claude-code-hooks/references/hook_pitfalls.md#88-fail-open-adapters-swallowing-helper-return-shape-drift-and-whole-file-invariant-gates-breaking-on-inherited-drift).
 
 Python entry points registered as synchronous Claude Code/Codex lifecycle hooks or
 background services (LaunchAgents included) must call a fixed direct interpreter
@@ -438,6 +440,9 @@ For remote packaged Electron apps over SSH or non-English macOS locale checks, f
 For changed contribution views or multi-item reads, use that same journey contract
 for source-derived coverage and partial-result recovery; keep the detailed recipe
 with the Skill.
+For long-running upload or AI-backed search modals and summary/facet-to-list count
+parity, follow its
+[upload/AI modal and facet parity contract](frontend-visual-qa/references/journey-and-page-contracts.md#long-running-uploadai-modals-and-facet-to-list-parity).
 Before laying out spatial, role or port-constrained relationship diagrams,
 or designing monitoring, availability or certificate matrices, enter
 [data-visualization-discipline](data-visualization-discipline/SKILL.md).
@@ -869,6 +874,9 @@ before following the [restore protocol](ghostty-use/references/restore_mechanics
 Use [Kimi for Ghostty observation](ghostty-use/SKILL.md#ghostty-interaction-channel)
 and verify [history readiness](ghostty-use/references/restore_mechanics.md#verify-history-readiness-after-process-reconciliation)
 before reporting restored conversations as ready to read.
+For delayed startup exits, reused TTYs, or changed tab titles/order, use the restore protocol's
+[empty-shell diagnosis](ghostty-use/references/restore_mechanics.md#diagnose-empty-shell-tabs-after-new-window-restore)
+and [live session identity](ghostty-use/references/session_liveness.md) routes.
 
 For one-shot helper exits or attribution of an exited terminal, enter
 [helper terminals and original sessions](ghostty-use/SKILL.md#one-shot-helper-terminals-and-original-sessions).
@@ -1274,7 +1282,7 @@ If it fires, fix the issue — do NOT use `--no-verify` to bypass.
 - Move detailed documentation to `references/` files
 - Avoid duplication between SKILL.md and references
 - Keep `tunnel-doctor` environment-neutral: it may teach discovery and presence checks, but exact private node labels, billing identities, endpoints, credentials, and current chain state remain in the owning private configuration/Skill and must not be copied into this public repository.
-- For kimi-cu desktop input and recovery, enter [desktop automation](kimi-use/references/kimi-cu-desktop-automation.md). For discovery that succeeds but actual desktop reads fail, enter [window and AX recovery](kimi-use/references/kimi-cu-desktop-automation.md#窗口与-ax-树恢复). For mailbox operations, enter [scoped cleanup and readback](kimi-use/references/kimi-cu-desktop-automation.md#批量清理邮件). For Kimi.app mode and driver setup, enter [driving Kimi.app](kimi-use/references/driving-kimi-app.md). Network-path diagnosis remains with [tunnel-doctor](tunnel-doctor/SKILL.md).
+- For kimi-cu desktop input and recovery, enter [desktop automation](kimi-use/references/kimi-cu-desktop-automation.md). For discovery that succeeds but actual desktop reads fail, enter [window and AX recovery](kimi-use/references/kimi-cu-desktop-automation.md#窗口与-ax-树恢复); for macOS display-sleep screen lock (`ax_error: -25201`) and lock-screen background browser URL handoff, enter [lock-screen AX recovery](kimi-use/references/kimi-cu-desktop-automation.md#锁屏态-ax-失效-25201与无前台接管边界). For mailbox operations, enter [scoped cleanup and readback](kimi-use/references/kimi-cu-desktop-automation.md#批量清理邮件). For Kimi.app mode and driver setup, enter [driving Kimi.app](kimi-use/references/driving-kimi-app.md). Network-path diagnosis remains with [tunnel-doctor](tunnel-doctor/SKILL.md).
 - Scripts must be executable with proper shebangs
 - All bundled resources must be referenced in SKILL.md
 

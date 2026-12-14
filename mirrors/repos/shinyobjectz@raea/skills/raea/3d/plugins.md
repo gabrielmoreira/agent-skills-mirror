@@ -39,7 +39,7 @@ you need. A source can be `{"git": URL, "rev": HASH}` or `{"path": DIR}` in plac
 **2. Build and generate:**
 
 ```sh
-tools/bevy-plugins.sh build DIR   # sync engine/bevy-plugins, build raea-bevy-sdk, regenerate when versions moved
+tools/bevy-plugins.sh build DIR   # sync engine/runtime/bevy-plugins, build raea-bevy-sdk, regenerate when versions moved
 tools/bevy-plugins.sh check DIR   # fails on drift: versions, Bevy minor, or the generated TypeScript
 ```
 
@@ -91,7 +91,7 @@ any BRP client.
 
 ## When Rust is still needed (the escape hatch)
 
-Name a module in `engine/bevy-plugins/src/`:
+Name a module in `engine/runtime/bevy-plugins/src/`:
 - `"calls": "name"` adds methods next to a plain plugin;
 - `"adapter": "name"` registers the plugin itself.
 

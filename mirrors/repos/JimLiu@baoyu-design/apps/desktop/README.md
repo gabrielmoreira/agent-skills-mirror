@@ -701,7 +701,8 @@ npm test         # builds, then runs test/*.test.ts one file at a time
 - `install-app-ui.test.ts`: a development run: the four ways in open the dialog, which says only the packaged app
   installs; nothing written to the install folder.
 - `packaged/installed-apps.test.ts` (`npm run test:packaged`): installed through the bridge (signature, bundle id,
-  name, manifest, record; `df -k` shows a clone); two artifacts of one title; a cold start with no `node` and no
+  name, manifest, record, distinct inodes and shared APFS content IDs for over 75% of the bytes in the template);
+  two artifacts of one title; a cold start with no `node` and no
   daemon (the daemon runs the desktop app's executable, an edit is saved and the desktop app shows it); one instance,
   and side by side with the desktop app; an agent's open never shown in it; a broken manifest, a removed record, an
   artifact removed from the library. Its apps are started only through `launchArtifactApp` (their executable,

@@ -1,10 +1,10 @@
 ---
 name: tiana-web
-description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户要求制作账单、笔记、日历或其他 Web app 时使用；根据实时模板目录和需求决定采用模板或直接开发，并按业务选择直接连接 SQLite 或通过后端服务访问数据库。用户要求“部署到公网”“让公网可访问”“对外发布”或为公网应用按需接入登录认证时也必须使用。用户要求管理应用分享或自动批准、把已有 Web app 发布为模板、分享可安装应用链接，或查看、管理统一模板及从模板取得源码时也使用。
+description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户要求制作账单、笔记、日历或其他 Web app 时使用；根据实时模板目录和需求决定采用模板或直接开发，并按业务选择直接连接 SQLite 或通过后端服务访问数据库。用户要求“部署到公网”“让公网可访问”“发布到 Cloudflare Pages”或为公网应用按需接入登录认证时也必须使用。用户要求管理应用分享或自动批准、把已有 Web app 发布为模板、分享可安装应用链接，或查看、管理统一模板及从模板取得源码时也使用。
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.41"
+  version: "1.0.44"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-web
 ---
@@ -28,36 +28,45 @@ CLI 与 Skills 各自独立比较本包的 npm 最新正式版。下面的版本
 
 CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理 `should_notify`、用户选择和安装核验；未升级时，当前 CLI 满足基线且所需技能可加载即可继续原任务。
 
+## 选择托管与分享方式
+
+新应用默认使用 `tiana_site`。修改已有应用时先查询并沿用当前托管方式，除非用户明确要求切换。
+
+- “发给商家看”“分享给朋友”“让大家评论”描述的是受众或功能。站内应用按[应用访问分享](references/app-sharing.md)处理，保持原有访问范围和审批设置，按用户明确要求调整。
+- 只有用户明确要求公网访问、提供免登录的公网链接或部署到指定公网平台时，才新建公网入口或切换到公网托管。仅说“对外发布”且访问范围不清时，先确认要站内分享还是公网访问。
+
 ## 数据与素材存储
 
 创建、修改应用或制作模板前，按[数据与素材存储](references/storage-and-assets.md)核对现有实现与干净构建。程序随 Web 打包；优化后、编码前不超过 16 KiB 的静态小图片内嵌 JS；其他外置素材与用户文件使用文件存储，持久业务记录使用数据库。含预置素材时读取[模板素材文件](references/template-files.md)，准备本次应用目录或格式 2 安装材料，并核验目标环境能力。
 
 ## 将已有应用发布为模板
 
-用户要求“把某个 Web App 发布为模板”或分享可安装链接时，阅读[用户模板分享](references/share-template.md)，在独立副本中整理源码、结构与个人无关 seed，再打包、上传并交付安装链接。默认包含源码，可让用户选择仅安装；必须制作预览和封面，并按[预览的响应式展示与验收](references/share-template.md#预览的响应式展示与验收)完成 PC 和手机适配。无法判断 seed 是否涉及个人信息时，先让用户选择。用户提供分享链接要求做同款时，也按该文档取得源码并开始新工程。此分支直接处理指定应用。
+用户要求“把某个 Web App 发布为模板”或分享可安装链接时，阅读[用户模板分享](references/share-template.md)，在独立副本中整理源码、结构与个人无关 seed，再打包、上传。跨空间交付前核对公开版本，确认生效后交付安装链接。默认包含源码，可让用户选择仅安装；必须制作预览和封面，并按[预览的响应式展示与验收](references/share-template.md#预览的响应式展示与验收)完成 PC 和手机适配。无法判断 seed 是否涉及个人信息时，先让用户选择。用户提供分享链接要求做同款时，也按该文档取得源码并开始新工程。此分支直接处理指定应用。
 
-用户要求查看模板列表或状态、更新版本、管理分享/市场开关、删除模板，或按模板 ID 获取源码时，阅读[统一模板生命周期与分发管理](references/unified-templates.md)。来源 Web 已删除时也按该指引处理。
+用户要求查看模板列表或状态、更新版本、管理受限分享或市场申请、删除模板，或按模板 ID 获取源码时，阅读[统一模板生命周期与分发管理](references/unified-templates.md)。来源 Web 已删除时也按该指引处理。
 
 ## 允许他人使用当前应用
 
-> 注：仅适用于 `tiana_site` 站内托管；公网托管应用请直接分享返回的公网地址（`production_url`）。
+> 注：应用分享设置用于 `tiana_site` 和 `self_hosted` 的平台预览入口。对外发布的正式地址使用 `production_url`。
 
 用户要求开启或关闭应用分享、自动批准，或取得申请使用链接时，阅读[应用访问分享](references/app-sharing.md)，通过 `web share get/set` 查询和修改。发布应用、分享设置和自动批准分别确认；按用户要求修改相应设置。
 
 ## 发布到公网（边缘公网托管与内置登录）
 
-> **模式二选一分流（公网 vs 站内）**：凡涉及公网部署 / 边缘公网托管的任务，走本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md) 流程，**禁止混用标准 `tiana_site` 站内托管写法**——**不要**套用 `references/index.html`、`references/csr-apps.md` 的 Vite 库模式与 `export function mount()`、`./_tiana/session`、`window.tiana.*` 或 `references/backend-apps.md` 的 `context.functions.fetch`。公网应用统一使用标准浏览器静态 SPA（根目录 `index.html`）+ 内置登录 `/_tiana/auth/*`（或无 Function 时 `POST /_tiana/db/v3/pipeline`）；调用 Go Function 时**默认建议采用函数直连**，按 [公网托管与内置 Tiana 登录](references/public-web-hosting.md#4-函数直连模式不走边缘代理) 由浏览器直连 Function Endpoint（同时覆盖支持与不支持内置 Tiana 登录两种分支，不配置 `--proxy-route`）；仅当需要同源 Cookie 透传、带登录态 WebSocket 或用户明确要求走边缘代理时，才改用同源 `fetch('/api/...')` + `--proxy-route`。**未明确要求公网发布时，默认走 `tiana_site` 站内托管（即使当前空间已绑定公网托管账号也不要擅自切到公网托管）。**
+用户要求公网发布时，阅读[公网托管与内置 Tiana 登录](references/public-web-hosting.md)。明确指定 Cloudflare Pages 或在 Pages 登记自定义域名，选择 `cloudflare`；明确指定平台自有域名托管或国内边缘节点，选择 `self_hosted`。首次公网发布且方式未指定时，先请用户二选一：
 
-当用户提出“部署到公网”“让公网可访问”“生成公网链接给外部访客用”“对外发布”等公网发布诉求时，**必须先阅读 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)**，并按其中的端到端工作流主动完成以下全套改造与部署（不要把配置细节推给用户手写）：
+- 自有域名托管：无需 Cloudflare 账号，可先用受分享名额限制的预览地址测试，正式访问需要自有已备案域名和 A 记录。
+- Cloudflare Pages：需要连接当前空间的 Cloudflare 账号，可直接获得免备案的 `*.pages.dev` 地址。
+
+两种公网方式共用同一套静态 SPA 和 Function 代码，均不支持微信小程序。公网 SPA 直接加载根目录 `index.html`；站内的 `mount()`、`window.tiana.*` 和 `./_tiana/session` 仅适用于站内应用。
 
 1. **改造 WebApp 以适配公网托管**：
    - 确认前端为独立构建的静态／SPA 目录（根目录包含 `index.html`，不强依赖 Tiana Site 专属运行时）；
    - **纯静态/直连 SQLite 应用（无需强制改造 Function）**：若应用原本没有 Function、而是前端直连绑定的 SQLite，边缘入口已内置同源 SQLite 代理 `/_tiana/db`（`POST /_tiana/db/v3/pipeline`，凭据保存在边缘 Secret 中，严禁写入前端源码），前端将 `sqlFetch` 地址切为同源 `/_tiana/db/v3/pipeline` 即可（仅当需要按用户隔离数据、后端权限校验或私有服务端逻辑时，才改用 `tiana-function`：默认建议前端直连 Function Endpoint，不走 `/api` 边缘代理；仅按需或用户要求走边缘代理时再使用同源 `/api/...`）；
-   - 根据业务场景**按需接入默认开启的 Built-In Tiana Login**：公开或免登录页面直接不跳转登录（如需网关禁用传 `--tiana-login=false`）；需要个人数据隔离、提交写操作鉴权或受限管理后台时，前端接入 `/_tiana/auth/me` 与 `/_tiana/auth/login`，配合 Go Function 引入 `github.com/tianacloud/sdk-go/tianaauth` 做离线验签（默认函数直连时开启 `--auth-token-export` 并通过 `/_tiana/auth/token` 取令牌放入 `X-App-Session`；走边缘代理时同源 `/api/...` 自动携带 `__Host-app_session` Cookie）。
-2. **主动引导完成空间级公网托管账号连接**：
-   - 先用 `tiana cf status --json` 或 `tiana web hosting set WEB_ID --mode cloudflare --json` 检查绑定状态；若未绑定，直接把 CLI 返回的 `handoff_url` 交接链接发给用户引导浏览器 OAuth 授权，确认 `bound` 后继续部署。
-3. **发布静态内容并安装公网边缘入口**：
-   - 通过 `tiana web publish`、`tiana web hosting set --mode cloudflare` 与 `tiana web cf install-entry` 完成上线：涉及 Go Function 时默认采用函数直连——先签发单实例 Function Token 并写入前端，安装入口时不传 `--proxy-route`（若此前配过反代则传 `--clear-proxy-routes`），按需传 `--auth-token-export`（启用 Tiana 登录）或 `--tiana-login=false`（不启用 Tiana 登录）；仅当按需或用户要求走边缘代理时，才配置 `--proxy-route /api=FUNCTION_ID`。交付返回的公网地址（`production_url`），并说明公网托管模式（`--mode cloudflare`）不支持微信小程序展示。
+   - 根据业务场景**按需使用恒定可用的 Built-In Tiana Login**：公开或免登录页面直接不跳转登录；需要个人数据隔离、提交写操作鉴权或受限管理后台时，前端接入 `/_tiana/auth/me` 与 `/_tiana/auth/login`，配合 Go Function 引入 `github.com/tianacloud/sdk-go/tianaauth` 做离线验签（默认函数直连时开启 `--auth-token-export` 并通过 `/_tiana/auth/token` 取令牌放入 `X-App-Session`；走边缘代理时同源 `/api/...` 自动携带 `__Host-app_session` Cookie）。
+2. 执行 `tiana web publish WEB_ID --dir DIST_DIR --json` 发布静态内容。首次切换时按用户选择执行 `tiana web hosting set WEB_ID --mode self_hosted --json` 或 `--mode cloudflare`。仅 Cloudflare 分支需要处理 OAuth，遇到 CLI 返回的 `handoff_url` 时交给用户授权，确认绑定后继续。
+3. Function 默认由浏览器直连。需要同源 Cookie、带登录态 WebSocket 或用户指定边缘代理时，配置 `tiana web hosting entry WEB_ID --proxy-route /api=FUNCTION_ID --json`。两种托管均使用通用入口命令。
+4. 自有域名托管先交付 `self_hosted.preview_url` 和 `proxy_eip` 给有访问资格的测试者。用户准备好域名后，执行 `tiana web hosting entry WEB_ID --domain DOMAIN --json`，提示设置 A 记录，再用 `tiana web hosting status WEB_ID --json` 核对 DNS 和证书。域名已绑定时，正式入口使用该域名。Cloudflare 发布后交付 `cloudflare.production_url`；用户在 Pages 已完成域名绑定后，用同一条 `hosting entry --domain` 命令登记新地址。
 
 > **公网托管流程到此结束**：凡公网托管任务，按本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)（涉及 Go 后端时配合 `tiana-function`）即可完成全部改造、发布与验收。**不要**继续往下执行仅适用于 `tiana_site` 站内托管的模板查询、`backend-apps.md`、`csr-apps.md` 库模式、`context.files` 与小程序三入口交付。
 

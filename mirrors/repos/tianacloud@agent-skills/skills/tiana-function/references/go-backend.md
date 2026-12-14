@@ -121,12 +121,12 @@ if !present || !caller.IsAppOwner() {
 
 ### 公网 Web 内置登录鉴权
 
-> **二选一分流禁区**：公网托管（`--mode cloudflare`）与站内 `tiana_site` 鉴权完全独立。公网模式下，后端**不要**调用 `function.CallerFromRequest(r)` 或 `caller.IsAppOwner()`（二者仅适用于站内网关注入头）；启用内置 Tiana 登录时一律以 `tianaauth` 验签结果为准，不启用内置登录（公开或自建登录）则不接入 `tianaauth`。走边缘同源反代时，边缘代理**保留完整请求路径，不剥离 `/api` 前缀**（Go `http.ServeMux` 应直接注册 `/api/...`，不要只注册 `/...`）。
+> **二选一分流禁区**：公网托管（`cloudflare` 或 `self_hosted`）与站内 `tiana_site` 鉴权完全独立。公网模式下，后端**不要**调用 `function.CallerFromRequest(r)` 或 `caller.IsAppOwner()`（二者仅适用于站内网关注入头）；启用内置 Tiana 登录时一律以 `tianaauth` 验签结果为准，不启用内置登录（公开或自建登录）则不接入 `tianaauth`。走边缘同源反代时，边缘代理**保留完整请求路径，不剥离 `/api` 前缀**（Go `http.ServeMux` 应直接注册 `/api/...`，不要只注册 `/...`）。
 
-当 Web 应用使用公网托管（`--mode cloudflare`）时，按前端接入方式与是否启用 Built-In Tiana Login 分情况处理：
-- **默认边缘同源反代（`--proxy-route /api=FUNCTION_ID`）+ Built-In Tiana Login**：浏览器携带的 `__Host-app_session` Cookie（由平台 Ed25519 签发）会原样送达 Function；
-- **函数直连（`--clear-proxy-routes --auth-token-export`）+ Built-In Tiana Login**：前端携带单实例 `Authorization: Bearer <Function Token>` 过 Gateway，并通过 `/_tiana/auth/token` 取回会话令牌经 `X-App-Session` 请求头传入 Function。**Go 后端代码无需改动**，与代理模式完全一致（`tianaauth` 自动兼容 Cookie 与 `X-App-Session`），只需核对 Function CORS 放行站点公网 Origin、`Authorization` 与 `X-App-Session`（新建 Function 默认 `*` 已放行），并确保所有非公开路由都已挂上 `tianaauth`（不留未鉴权的内部旁路路由）；
-- **函数直连 + 不启用 Built-In Tiana Login（`--clear-proxy-routes --tiana-login=false`，公开免登录或自建登录）**：无需配置 `TIANA_WEB_ID` 或接入 `tianaauth`，前端仅带单实例 `Authorization: Bearer <Function Token>`（及业务自建登录头）直连，后端直接处理公开请求或自行校验业务会话。
+当 Web 应用使用公网托管（`cloudflare` 或 `self_hosted`）时，按前端接入方式与是否启用 Built-In Tiana Login 分情况处理：
+- **按需使用边缘同源反代（`--proxy-route /api=FUNCTION_ID`）+ Built-In Tiana Login**：浏览器携带的 `__Host-app_session` Cookie（由平台 Ed25519 签发）会原样送达 Function；
+- **默认函数直连（`--clear-proxy-routes --auth-token-export`）+ Built-In Tiana Login**：前端携带单实例 `Authorization: Bearer <Function Token>` 过 Gateway，并通过 `/_tiana/auth/token` 取回会话令牌经 `X-App-Session` 请求头传入 Function。**Go 后端代码无需改动**，与代理模式完全一致（`tianaauth` 自动兼容 Cookie 与 `X-App-Session`），只需核对 Function CORS 放行站点公网 Origin、`Authorization` 与 `X-App-Session`（新建 Function 默认 `*` 已放行），并确保所有非公开路由都已挂上 `tianaauth`（不留未鉴权的内部旁路路由）；
+- **函数直连 + 应用不使用 Built-In Tiana Login（`--clear-proxy-routes --auth-token-export=false`，公开免登录或自建登录）**：无需配置 `TIANA_WEB_ID` 或接入 `tianaauth`，前端仅带单实例 `Authorization: Bearer <Function Token>`（及业务自建登录头）直连，后端直接处理公开请求或自行校验业务会话。
 
 启用 Built-In Tiana Login 时，后端服务使用 `github.com/tianacloud/sdk-go/tianaauth` 离线验签。先在 Function 参数中添加明文参数 `TIANA_WEB_ID`，值**必须是 `web create` 返回的短 `data.id`（例如 `g5o4ufp3iwde`，不含 `web-` 前缀；严禁填 `web-xxx` `instance_id`）**。注意平台参数通过 `FUNCTION_CONFIG_FILE`（`function.ReadConfig()`）注入而非同名环境变量；请在 HTTP handler / middleware **每次请求内**调用 `function.ReadConfig()` 读取 `TIANA_WEB_ID` 并构造/执行 `tianaauth` 鉴权（不要只在 `main()` 启动时读取一次并缓存，确保修改参数后无需重新编译即可在热实例生效）：
 

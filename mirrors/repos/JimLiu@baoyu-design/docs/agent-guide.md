@@ -170,6 +170,18 @@ Standard loop:
    For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` (without `resolve`), or answer in your final response when your app's `Stop` hook is installed (the hook sends your final reply back to the Ask pane automatically).
 6. When you replied to pinned comment threads, briefly state in the main chat that you replied in the comment threads.
 
+### Working with a dashboard selection
+
+Read `context` for the card, source and draft. For a table, use both corners of the selection. The first cell
+is (`row`, `column`) and the last is (`toRow`, `toColumn`). Include both. Number body rows and columns from 1,
+with the header in row 0. For `part` use the quoted span. For a chart,
+check the point named in the request against its source.
+
+Use `Artifact {action: "call", url, name: "show", args: {at: ["traffic"], in: "breakdown"}}` to bring a chart into view
+on an open dashboard. The optional `filters` go to the owner only. An empty object restores defaults and `done: true`
+ends navigation. Standalone, use `node artifact-types/data/scripts/cli.mjs show <root> --at traffic --in breakdown`.
+See [Data](types/data.md) for more examples.
+
 ### Making a new artifact type (`/open-artifacts new-type`)
 
 When the person types `/open-artifacts new-type`, or wants a kind of artifact they will make again and again and no

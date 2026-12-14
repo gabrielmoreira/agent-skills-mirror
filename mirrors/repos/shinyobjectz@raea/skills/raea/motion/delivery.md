@@ -50,9 +50,8 @@
 - Graphics for someone else's edit (a lower third, a title, a logo sting) go out as a transparent movie:
   `raea render gfx.tsx -o out/lower-third.mov --alpha` (ProRes 4444 on a Mac, QuickTime Animation elsewhere;
   `--alpha-codec hevc` for a far smaller file, on a Mac). Draw nothing behind them: no full-frame fill, no background.
-- When the deliverable isn't a video: a game as its own program is `raea export-game` (`games`), an app is
-  `raea app bundle` signed with the person's own identity (`apps`), and a live composition for another raea is
-  `raea bundle --composition-bundle`.
+- When the deliverable isn't a video: a game as its own program is `raea export-game` (`games`), and a live
+  composition for another raea is `raea bundle --composition-bundle`.
 
 ## Why
 

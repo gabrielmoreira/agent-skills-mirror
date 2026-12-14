@@ -3,7 +3,8 @@
 The bridge is `extern "C"` functions with the original names and a header, called directly with
 no crossing cost, so `bench` compares the code itself. Scalars keep their C
 width and sign (`c_int`, `c_long`, which is 32 bits on Windows, `u8`, `usize`); a port function
-returns `T` as the C one does. `profile` does not cover C (use `perf`), and `--batch` is not for C.
+returns `T` as the C one does. `profile` does not cover C (use `perf`), and `--batch` and `enable`
+are not for C.
 
 ## Constructs
 

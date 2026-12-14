@@ -7,6 +7,7 @@ export type Device =
   | "duo-outer-landscape"
   | "duo-inner"
   | "duo-inner-landscape"
+  | "visionos"
   | "tvos"
   | "watchos"
   | "carplay"

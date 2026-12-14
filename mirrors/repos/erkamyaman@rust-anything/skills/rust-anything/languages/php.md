@@ -1,9 +1,21 @@
 # PHP ports
 
-The bridge is a JSON dispatcher over PHP's FFI extension: a unit's top-level functions with scalar,
-string, list and assoc-array parameters, and parameters taken by reference (`int &$n`), which the
-port takes as `&mut`. Classes, `public static` methods, `callable` and class parameters, `...$args`
-and generators stay in PHP. Each call costs about 1 µs, so
+<!-- skillunit:start lang-php-static-classes -->
+The bridge uses a JSON dispatcher over PHP's FFI extension. It supports top-level functions
+with scalar, string, list and associative array parameters. The port takes by-reference
+parameters (`int &$n`) as `&mut`. Callables, class parameters, `...$args` and generators
+stay in PHP.
+
+The bridge also exports public static methods of a single `final` class. The file must have
+no other declarations (including top-level functions) or executable code such as `require`
+or `define`. The class cannot have a constructor,
+public instance methods, static or public properties, public constants, inheritance,
+interfaces or trait `use`. Even with `--keep`, one unsupported public static method keeps
+the entire class in PHP. Private and protected helpers, whether static or instance methods,
+do not block the class. The generated wrapper omits them, so port any behavior they supply.
+<!-- skillunit:end lang-php-static-classes -->
+
+Each call costs about 1 µs, so
 `bench` shows small functions slower than PHP. There is no `shadow` and no `--batch`: once `diff`
 passes, require the generated `php/<crate>.php` (`foo-rs` gives `php/foo_rs.php`) where the app
 required the original. It replaces that file, so whatever else the file holds (classes, constants,

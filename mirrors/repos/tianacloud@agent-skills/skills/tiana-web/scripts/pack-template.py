@@ -388,20 +388,27 @@ def preflight(snapshot, without_source):
                           "use the dedicated parameter that the function reads for third-party services.")
     variables(metadata.get("site_variables", []), "site_variables", None)
 
-    cf = metadata.get("cloudflare")
-    if "cloudflare" in metadata:
-        if type(cf) is not dict:
-            issue("cloudflare", "requires an object", "declare cloudflare settings in a JSON object or omit this optional field.")
+    if "cloudflare" in metadata and "self_hosted" in metadata:
+        issue("hosting_target", "cloudflare and self_hosted are mutually exclusive", "declare one hosting target.")
+    for mode in ("cloudflare", "self_hosted"):
+        if mode not in metadata:
+            continue
+        settings = metadata[mode]
+        if type(settings) is not dict:
+            issue(mode, "requires an object", f"declare {mode} settings in a JSON object.")
         else:
-            target = cf.get("hosting_target")
-            if target is not None and target not in ("tiana_site", "cloudflare"):
+            target = settings.get("hosting_target")
+            if mode == "cloudflare" and target is not None and target not in ("tiana_site", "cloudflare"):
                 issue("cloudflare.hosting_target", "must be tiana_site or cloudflare", "use 'cloudflare' or 'tiana_site'.")
-            for bool_field in ("tiana_login_enabled", "auth_token_export"):
-                if bool_field in cf and type(cf[bool_field]) is not bool:
-                    issue(f"cloudflare.{bool_field}", "requires a JSON boolean", "use true or false without quotes.")
-            if "proxy_routes" in cf:
+            if mode == "self_hosted" and target != mode:
+                issue("self_hosted.hosting_target", "must be self_hosted", "use 'self_hosted'.")
+            bool_fields = ("auth_token_export", "tiana_login_enabled") if mode == "cloudflare" else ("auth_token_export",)
+            for field in bool_fields:
+                if field in settings and type(settings[field]) is not bool:
+                    issue(f"{mode}.{field}", "requires a JSON boolean", "use true or false without quotes.")
+            if "proxy_routes" in settings:
                 seen_prefixes = set()
-                for where, route in objects(cf["proxy_routes"], "cloudflare.proxy_routes"):
+                for where, route in objects(settings["proxy_routes"], f"{mode}.proxy_routes"):
                     prefix = string(route.get("prefix", missing), f"{where}.prefix")
                     fn_key = string(route.get("function_key", missing), f"{where}.function_key")
                     if prefix is not None:
@@ -500,6 +507,8 @@ def pack(source_zip, dist, entry, output, without_source=False):
     cf_meta = metadata.get("cloudflare")
     if isinstance(cf_meta, dict) and cf_meta.get("hosting_target") == "cloudflare" and "data/index.html" not in site:
         raise ValueError("Cloudflare templates require dist/index.html")
+    if "self_hosted" in metadata and "data/index.html" not in site:
+        raise ValueError("Self-hosted templates require dist/index.html")
     validate_site_variables(metadata, site)
     compiled = archive(site)
     if len(compiled) > MAX_FILE:
@@ -517,7 +526,7 @@ def pack(source_zip, dist, entry, output, without_source=False):
         files["icon.png"] = site["data/icon.png"]
     files["site.tweb"] = compiled
     manifest = {"metadata": metadata, "entry": entry, "database_required": metadata["database_required"], "variables": variables}
-    for field in ("private_database", "web_repository", "repositories", "functions", "site_variables", "cloudflare"):
+    for field in ("private_database", "web_repository", "repositories", "functions", "site_variables", "cloudflare", "self_hosted"):
         if field in metadata:
             manifest[field] = metadata[field]
     files["install.json"], file_manifest_digest = encode_install_manifest(manifest, seeds)

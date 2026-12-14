@@ -11,7 +11,7 @@ cut). Decide what each stretch is heard as first: silence, the scene's own sound
 - Lay it under the whole cut: `<Audio src={staticFile("music/bed.mp3")} bus="music" gainDb={-10} fadeIn={0.3}
   fadeOut={1} />`, with the voices on `bus="voice"`. raea's mix brings every line of dialogue to one level, and
   `raea check` says when the bed is lost under the voice or fights it, with the gainDb that fixes it; change the level
-  only on what it says. A footage cut made with `components/Cut.tsx` takes the bed as its `bed` prop and lays it so.
+  only on what it says.
 - One bed a piece. A second track, a sting or a riser made to fix the first is a second way to make music: make the bed
   again with a better prompt instead.
 - No way to make one here (no `generate` tool, and `raea gen music` refused for a key): the piece has no music. Say so
@@ -71,8 +71,7 @@ Generated sources are made once per their inputs (the prompt, the length, the se
 Policy, the same everywhere raea runs (this guide, the raea skill, raea cloud's boxes and the desktop): a piece's music
 is one instrumental bed from `raea gen music` (raea cloud's `generate` tool is the same model); effects and foley are
 SAO or recorded packs (`motion/sources`); narration is Pocket TTS (`<Speech>`). Never music written note by note, a
-held pad or drone, a voice or lyrics in the bed, or a second track to fix the first. (`lyria()` is retired: an older
-edit keeps the take it made, and a new one is refused.)
+held pad or drone, a voice or lyrics in the bed, or a second track to fix the first.
 
 ## Common mistakes
 

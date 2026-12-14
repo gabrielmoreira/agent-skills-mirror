@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 125 file(s) materialized.
+Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 127 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 125 |
+| Files         | 127 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -180,10 +180,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 119 | ✓ | [`skills/tasx/SKILL.md`](skills/tasx/SKILL.md) |
 | 120 | ✓ | [`skills/thermalcam-heic/references/radiometric-heic.md`](skills/thermalcam-heic/references/radiometric-heic.md) |
 | 121 | ✓ | [`skills/thermalcam-heic/scripts/align.py`](skills/thermalcam-heic/scripts/align.py) |
-| 122 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
-| 123 | ✓ | [`skills/thermalcam-heic/scripts/overlay.py`](skills/thermalcam-heic/scripts/overlay.py) |
-| 124 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
-| 125 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
+| 122 | ✓ | [`skills/thermalcam-heic/scripts/depth_overlay.py`](skills/thermalcam-heic/scripts/depth_overlay.py) |
+| 123 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
+| 124 | ✓ | [`skills/thermalcam-heic/scripts/overlay.py`](skills/thermalcam-heic/scripts/overlay.py) |
+| 125 | ✓ | [`skills/thermalcam-heic/scripts/photo_to_thermal.py`](skills/thermalcam-heic/scripts/photo_to_thermal.py) |
+| 126 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
+| 127 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
 
 ---
 

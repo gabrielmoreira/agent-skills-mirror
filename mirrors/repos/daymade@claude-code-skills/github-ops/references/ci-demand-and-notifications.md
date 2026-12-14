@@ -158,16 +158,30 @@ reported aggregate where that contract needs a terminal result. Do not weaken
 protection to work around a pending check. See [GitHub path filtering and skipped
 checks](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore).
 
-Two selector-level patterns eliminate recurring overhead without weakening
+Selector-level patterns eliminate recurring overhead without weakening
 coverage:
 
-- **Sparse checkout for selector jobs:** On large repositories — especially
+- **Sparse checkout and shallow diffing for selector jobs:** On large repositories — especially
   self-hosted runners whose post-job hook wipes the workspace after each job —
-  configure the lightweight selector job with `sparse-checkout` covering only CI
-  scripts, workflow files, and selector tests instead of checking out and
-  deleting the entire tree on every run. When the selector must enumerate
+  configure the lightweight selector job with `fetch-depth: 1` and `sparse-checkout` covering only CI
+  scripts, workflow files, and selector tests instead of checking out full history (`fetch-depth: 0`)
+  and deleting the entire tree on every run. Fetch only the exact comparison base commit (or query the
+  GitHub Compare API) when computing changed paths, and when the selector must enumerate
   repository roots (such as packages or skills), read the Git tree directly
   (`git ls-tree -r --name-only HEAD`) rather than walking a full working tree.
+- **Zero-hydration blob-only fetches on LFS-heavy repositories:** When a validation job reads only a
+  handful of frozen or historical files from an LFS-heavy repository, keep `lfs: false` on checkout
+  and fetch historical trees with `git fetch --filter=blob:none --no-tags --depth=1` followed by
+  targeted blob retrieval (`git show <commit>:<path>` or `git cat-file --batch`) instead of hydrating
+  full commits or LFS objects.
+- **Avoid `push` + `pull_request` double-billing on private repositories:** Do not pair an unfiltered
+  `on: [push, pull_request]` trigger on feature branches; restrict `push` to protected branches (for
+  example, `branches: [main]`) and add per-PR `concurrency` cancellation so each feature-branch push
+  runs once on `pull_request` instead of twice.
+- **Two-stage rollout for commit- and digest-pinned CI selectors:** When a workflow pins its selector
+  script to an immutable commit SHA and content SHA-256 on the default branch, land the updated
+  selector script in Stage 1 first, observe a clean run, and bump the pinned ref and digest in a
+  Stage 2 PR (a single PR cannot self-pin a merge commit SHA that does not yet exist on `main`).
 - **Fail-closed boolean flags for heavy system tools and self-calibration:**
   Emit explicit selector flags (defaulting to `true` on full-check runs, unknown
   paths, or diff errors) to gate expensive system-package installs (such as
@@ -177,6 +191,30 @@ coverage:
   `setup-uv`, `setup-node`, or `setup-python`) unconditional whenever an
   unconditional step in the same job invokes that runtime, matching
   **Tool-setup `if:` parity** above.
+- **Audit ghost Dependabot runs without `.github/dependabot.yml` (`automated-security-fixes`):**
+  On multi-repo accounts and organizations, dynamic `dependabot/dependabot-updates`
+  runs can generate hundreds of 24-hour-cancelled jobs across dormant repositories
+  and upstream forks that have **no** `.github/dependabot.yml` file at all, because
+  GitHub's repository-level `automated-security-fixes` setting remains enabled
+  independently of version-update configs. Before sweeping, separate active
+  first-party repositories from dormant (`0` authored runs) or upstream-fork
+  repositories. For authorized noise reduction on dormant/fork targets, inspect
+  `GET /repos/OWNER/REPO/automated-security-fixes`, disable via
+  `DELETE /repos/OWNER/REPO/automated-security-fixes` (reversible via `PUT`,
+  preserving passive vulnerability alerts and all code), and independently `GET`
+  read back `enabled: false`. Check separately for `.github/dependabot.yml`,
+  since disabling automated security fixes does not stop scheduled version updates.
+- **Pair shift-left workflow gates with runtime telemetry to prevent recurrence:**
+  Prose CI checklists alone do not stop waste from returning across active multi-repo
+  fleets. Enforce high-confidence mechanical invariants at commit time with a
+  zero-overhead fast-path, ratchet-mode pre-commit guard (blocking newly introduced
+  `push`+`pull_request` double triggers, missing `concurrency`/`timeout-minutes`,
+  bare `fetch-depth: 0` without `filter: blob:none`/`tree:0`, unjustified `lfs: true`,
+  paid hosted macOS/Windows runners on private repos, and sub-hourly crons while
+  keeping unchanged legacy debt advisory and allowing `# <guard>: allow=<rule> (<reason>)`
+  opt-outs), and pair it with a lightweight periodic fleet watchdog tracking org
+  billing burn pace, chronic 100%-fail workflows, duplicate-SHA storms, and PR P90
+  regressions.
 
 Map duplicate workflows by actual commands, fixtures and assertions. Preserve
 distinct suites while reusing a build only when its SHA, dependencies, environment

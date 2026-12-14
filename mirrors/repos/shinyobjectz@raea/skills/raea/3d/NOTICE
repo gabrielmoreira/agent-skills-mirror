@@ -1,8 +1,9 @@
-raea's Bevy skills library (skills/raea/craft/bevy.md and bevy/*.md, copied into the raea skill's 3D topic files in raea-skills (skills/raea/3d/)) is written for
+raea's Bevy skills library (skills/raea/craft/bevy.md and skills/raea/3d/*.md) is written for
 raea/3d. No text was copied from other packs. Its layout (a short router, one file per topic, each with a
 checked example and a list of common mistakes) follows EnzeD/r3f-skills (no license stated; cited, not copied),
 chrisgliddon/bevy-skills (MIT) and gamedev-skills' bevy-ecs (Apache-2.0). Bevy API facts come from Bevy's own v0.19.1
-examples and migration guides (MIT OR Apache-2.0). The survey with links is in sdk/raea/docs/bevy-coverage.md.
+examples and migration guides (MIT OR Apache-2.0). The survey with links is at the end of
+this file.
 
 The water topic (bevy/water.md) and the Solari guide it replaced (bevy/solari.md, deleted 12-12) cite, and don't copy: Bevy's bevy_solari docs, its
 examples/3d/solari.rs and its implementation (v0.20, MIT OR Apache-2.0); JMS55's "Realtime Raytracing in Bevy 0.17
@@ -14,3 +15,28 @@ The make loop (bevy/scenes section 0, bevy/kits, bevy/shots; apps/make, docs/goa
 apekshik's AnyScene, AnyKit and AnyShot (MIT: github.com/apekshik/anyscene, anykit and anyshot): the plan stop and floor plan,
 the reference sheet and two-generator pick on clay, the Stop hook that holds an agent to its deliverables, contact-point grounding, the camera rig's
 walk profile, clearance and shot language. raea's code and words are its own; the method and its numbers are theirs.
+
+The survey (2026-10-18): the Bevy knowledge packs the library looked at, their licences and what it took from each.
+
+What the skills library (`skills/raea/3d/`) took from each. Nothing was
+copied from a pack without a permissive license; the library is written for our SDK, so most packs informed its
+structure and its list of mistakes rather than its text.
+
+| pack | targets | license | used for |
+|---|---|---|---|
+| [chrisgliddon/bevy-skills](https://github.com/chrisgliddon/bevy-skills) | 0.19 | MIT | a router skill over topic skills; its "cardinal rules" of 0.19 API changes informed the Rust-facing notes in `rows.md` |
+| [gamedev-skills `bevy-ecs`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 0.19 | Apache-2.0 | symptom-to-fix lists as the shape of each topic's "common mistakes" |
+| [pavlov-net/claude-plugins `bevy`](https://github.com/pavlov-net/claude-plugins) | 0.20 | none stated | cited only |
+| [laurigates/claude-plugins `bevy-plugin`](https://github.com/laurigates/claude-plugins/tree/main/bevy-plugin) | pre-0.15 (bundles, EventReader) | MIT | not used: stale |
+| [jarrodmedrano/jarrod-claude-skills `bevy`](https://github.com/jarrodmedrano/jarrod-claude-skills) | 0.17 | MIT (README) | not used: partly wrong |
+| [Unofficial Bevy Cheat Book](https://bevy-cheatbook.github.io/) | 0.13 and older; unmaintained | code MIT-0, text CC-BY-NC-SA-4.0 | concepts only; no text copied (non-commercial license) |
+| [Bevy v0.19.1 examples](https://github.com/bevyengine/bevy/tree/v0.19.1/examples) (also in the cargo cache) | 0.19 | MIT OR Apache-2.0 | the API facts behind the row path (`WorldAssetRoot`, `shadow_maps_enabled`, `Bloom` requiring `Hdr`, `AnimationGraph::from_clip`, seeking a paused clip) |
+| [Bevy 0.18→0.19 migration guide](https://bevy.org/learn/migration-guides/0-18-to-0-19/) | 0.19 | MIT OR Apache-2.0 | the renames above |
+| [EnzeD/r3f-skills](https://github.com/EnzeD/r3f-skills) | r3f 9, three r185 | none stated | cited only; its one-skill-per-topic layout with pitfalls and one checked example is the model the library follows |
+| [emalorenzo/three-agent-skills](https://github.com/emalorenzo/three-agent-skills) | r3f, three | MIT | the r3f habits agents bring (degrees vs radians, `useFrame` mutation) listed as mistakes to unlearn |
+| [r3f](https://r3f.docs.pmnd.rs/llms.txt), [drei](https://drei.docs.pmnd.rs/llms.txt), [three.js](https://threejs.org/llms.txt) docs | current | MIT | component and prop names the SDK mirrors |
+| Cursor rules ([awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules), CC0) | | | no Bevy rules worth adapting; one Bevy `.cursorrules` found is GPL-3.0 and was not used |
+| [bevy_brp_mcp](https://github.com/natepiano/bevy_brp) | 0.20 now | MIT OR Apache-2.0 | a live-inspection tool, not text; not adopted (our engine has no BRP endpoint) |
+
+Bevy 0.20 shipped on 2026-10-08; packs that moved to 0.20 describe APIs we don't have. Bevy's own repository has no
+`AGENTS.md`, and `bevy.org/llms.txt` does not exist.

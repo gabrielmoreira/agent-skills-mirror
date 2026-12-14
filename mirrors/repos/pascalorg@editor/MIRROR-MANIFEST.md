@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pascalorg/editor` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
+Mirror of `pascalorg/editor` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pascalorg/editor` — 26 default patterns, 0 followed patterns, 33 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 33 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,37 +61,41 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`.agents/skills/open-pr/SKILL.md`](.agents/skills/open-pr/SKILL.md) |
-| 3 | ✓ | [`.agents/skills/review-architecture/SKILL.md`](.agents/skills/review-architecture/SKILL.md) |
-| 4 | ✓ | [`.cursor/config/bugbot.yaml`](.cursor/config/bugbot.yaml) |
-| 5 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 6 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 7 | ✓ | [`apps/editor/AGENTS.md`](apps/editor/AGENTS.md) |
-| 8 | ✓ | [`apps/editor/CLAUDE.md`](apps/editor/CLAUDE.md) |
-| 9 | ✓ | [`apps/ifc-converter/AGENTS.md`](apps/ifc-converter/AGENTS.md) |
-| 10 | ✓ | [`apps/ifc-converter/CLAUDE.md`](apps/ifc-converter/CLAUDE.md) |
-| 11 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 12 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 13 | ✓ | [`skills/.claude-plugin/icon.png`](skills/.claude-plugin/icon.png) |
-| 14 | ✓ | [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json) |
-| 15 | ✓ | [`skills/.cursor-plugin/mcp.json`](skills/.cursor-plugin/mcp.json) |
-| 16 | ✓ | [`skills/.cursor-plugin/pascal-mark-plate.svg`](skills/.cursor-plugin/pascal-mark-plate.svg) |
-| 17 | ✓ | [`skills/.cursor-plugin/plugin.json`](skills/.cursor-plugin/plugin.json) |
-| 18 | ✓ | [`skills/.mcp.json`](skills/.mcp.json) |
-| 19 | ✓ | [`skills/architect/.clawhubignore`](skills/architect/.clawhubignore) |
-| 20 | ✓ | [`skills/architect/evals/evals.json`](skills/architect/evals/evals.json) |
-| 21 | ✓ | [`skills/architect/evals/trigger-evals.json`](skills/architect/evals/trigger-evals.json) |
-| 22 | ✓ | [`skills/architect/SKILL.md`](skills/architect/SKILL.md) |
-| 23 | ✓ | [`skills/pascal-3d/.clawhubignore`](skills/pascal-3d/.clawhubignore) |
-| 24 | ✓ | [`skills/pascal-3d/evals/evals.json`](skills/pascal-3d/evals/evals.json) |
-| 25 | ✓ | [`skills/pascal-3d/evals/trigger-evals.json`](skills/pascal-3d/evals/trigger-evals.json) |
-| 26 | ✓ | [`skills/pascal-3d/examples/autonomous-private-project.md`](skills/pascal-3d/examples/autonomous-private-project.md) |
-| 27 | ✓ | [`skills/pascal-3d/examples/hosted-existing-account.md`](skills/pascal-3d/examples/hosted-existing-account.md) |
-| 28 | ✓ | [`skills/pascal-3d/examples/local-project.md`](skills/pascal-3d/examples/local-project.md) |
-| 29 | ✓ | [`skills/pascal-3d/references/setup.md`](skills/pascal-3d/references/setup.md) |
-| 30 | ✓ | [`skills/pascal-3d/references/tool-workflows.md`](skills/pascal-3d/references/tool-workflows.md) |
-| 31 | ✓ | [`skills/pascal-3d/SKILL.md`](skills/pascal-3d/SKILL.md) |
-| 32 | ✓ | [`skills/README.md`](skills/README.md) |
-| 33 | ✓ | [`skills/VALIDATION.md`](skills/VALIDATION.md) |
+| 3 | ✓ | [`.agents/skills/review-architecture/references/boundaries.md`](.agents/skills/review-architecture/references/boundaries.md) |
+| 4 | ✓ | [`.agents/skills/review-architecture/references/interaction.md`](.agents/skills/review-architecture/references/interaction.md) |
+| 5 | ✓ | [`.agents/skills/review-architecture/references/nodes.md`](.agents/skills/review-architecture/references/nodes.md) |
+| 6 | ✓ | [`.agents/skills/review-architecture/references/state.md`](.agents/skills/review-architecture/references/state.md) |
+| 7 | ✓ | [`.agents/skills/review-architecture/SKILL.md`](.agents/skills/review-architecture/SKILL.md) |
+| 8 | ✓ | [`.cursor/config/bugbot.yaml`](.cursor/config/bugbot.yaml) |
+| 9 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 10 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 11 | ✓ | [`apps/editor/AGENTS.md`](apps/editor/AGENTS.md) |
+| 12 | ✓ | [`apps/editor/CLAUDE.md`](apps/editor/CLAUDE.md) |
+| 13 | ✓ | [`apps/ifc-converter/AGENTS.md`](apps/ifc-converter/AGENTS.md) |
+| 14 | ✓ | [`apps/ifc-converter/CLAUDE.md`](apps/ifc-converter/CLAUDE.md) |
+| 15 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 16 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 17 | ✓ | [`skills/.claude-plugin/icon.png`](skills/.claude-plugin/icon.png) |
+| 18 | ✓ | [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json) |
+| 19 | ✓ | [`skills/.cursor-plugin/mcp.json`](skills/.cursor-plugin/mcp.json) |
+| 20 | ✓ | [`skills/.cursor-plugin/pascal-mark-plate.svg`](skills/.cursor-plugin/pascal-mark-plate.svg) |
+| 21 | ✓ | [`skills/.cursor-plugin/plugin.json`](skills/.cursor-plugin/plugin.json) |
+| 22 | ✓ | [`skills/.mcp.json`](skills/.mcp.json) |
+| 23 | ✓ | [`skills/architect/.clawhubignore`](skills/architect/.clawhubignore) |
+| 24 | ✓ | [`skills/architect/evals/evals.json`](skills/architect/evals/evals.json) |
+| 25 | ✓ | [`skills/architect/evals/trigger-evals.json`](skills/architect/evals/trigger-evals.json) |
+| 26 | ✓ | [`skills/architect/SKILL.md`](skills/architect/SKILL.md) |
+| 27 | ✓ | [`skills/pascal-3d/.clawhubignore`](skills/pascal-3d/.clawhubignore) |
+| 28 | ✓ | [`skills/pascal-3d/evals/evals.json`](skills/pascal-3d/evals/evals.json) |
+| 29 | ✓ | [`skills/pascal-3d/evals/trigger-evals.json`](skills/pascal-3d/evals/trigger-evals.json) |
+| 30 | ✓ | [`skills/pascal-3d/examples/autonomous-private-project.md`](skills/pascal-3d/examples/autonomous-private-project.md) |
+| 31 | ✓ | [`skills/pascal-3d/examples/hosted-existing-account.md`](skills/pascal-3d/examples/hosted-existing-account.md) |
+| 32 | ✓ | [`skills/pascal-3d/examples/local-project.md`](skills/pascal-3d/examples/local-project.md) |
+| 33 | ✓ | [`skills/pascal-3d/references/setup.md`](skills/pascal-3d/references/setup.md) |
+| 34 | ✓ | [`skills/pascal-3d/references/tool-workflows.md`](skills/pascal-3d/references/tool-workflows.md) |
+| 35 | ✓ | [`skills/pascal-3d/SKILL.md`](skills/pascal-3d/SKILL.md) |
+| 36 | ✓ | [`skills/README.md`](skills/README.md) |
+| 37 | ✓ | [`skills/VALIDATION.md`](skills/VALIDATION.md) |
 
 ---
 

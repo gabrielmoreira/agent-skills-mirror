@@ -19,9 +19,13 @@
 - **兼容 claude.ai 看板页面**：从 claude.ai 搬过来的看板页面，样式不用改。页面里的 `--cds-*` 和 `--font-anthropic-*` 变量名直接对应看板自己的 token，所以照样跟随浅色/深色和任何 look；本地没有对应项的 claude.ai 变量名，`check` 会报出来。
 - **共享草稿**：能编辑看板的人共用一份自动保存的草稿，发布之前别人看不到。agent 的一轮修改在结束时自动发布，除非在 Published 菜单里关了 **Auto-publish**、草稿里还有别人的修改，或草稿开始后看板已有变化；这几种情况要等有人点 **Publish**。Published 菜单里还有 Revert 和 See history，丢弃的草稿可以在 History 里恢复，只能查看的人可以用 **See draft** 打开草稿。
 - 打开 **Published → See history**，所有者和编辑者可以在某个版本旁点 **Add a note** 写备注。点 **Edit note** 可以修改，清空后保存即可删除。超过 500 个版本时，优先清理没有备注的旧版本。
-- **共享连接器访问**：在 Sources 里，连接器的 *Load data using* 可以从 *Each viewer*（只有所有者的页面能跑实时查询）改成 *Your access*：所有者的电脑批准看板各数据集原样写出的调用，替所有打开看板的人运行，筛选器的值只能取规则允许的范围，每个结果至少复用五分钟。批准记录只留在所有者的电脑上，不进作品文件夹，也不进发布出去的副本。`read.sheet` 可以读取 Sheets 连接器返回的单元格。
+- **共享连接器访问**：在 Sources 里，连接器的 *Load data using* 可以从 *Their access*（按钮上显示 *Each viewer*，只有所有者的页面能跑实时查询）改成 *Your access*：所有者的电脑批准看板各数据集原样写出的调用，替所有打开看板的人运行，筛选器的值只能取规则允许的范围，每个结果至少复用五分钟。批准记录只留在所有者的电脑上，不进作品文件夹，也不进发布出去的副本。`read.sheet` 可以读取 Sheets 连接器返回的单元格。
 - **Remix 重构与朗读**：支持将看板 Remix 改写为滚动数据故事或精简视觉短片草稿，并内置朗读（read-aloud）支持。
 - **多格式导出**：在 **Share → Export** 中导出 **PDF**、独立 **HTML** 或 **JSON**，也支持整包 `.zip` 归档。PDF 直接在页面里生成文件（纸张大小的分页、浅色外观、文字可选中、链接可点击）；需要打印或自己选纸张和边距时，用 **Print…** 打开浏览器的打印对话框。
+
+- **卡片链接**可以直接打开另一标签页里的图表。复制图表链接后，已有访问权限的人可以回到同一位置。
+- **查看协作者的画面**可以同步标签和滚动位置。也可以在助手工作时跟随它正在修改的段落或图表。
+- **界面语言**支持英文和另外 34 种语言。比如，在网址的片段前加 `?lang=zh-Hans` 可以使用简体中文。看板的原文、数据和代码保持原样。
 
 ## 用户怎么用
 
@@ -38,6 +42,16 @@
 - **评论与 Remix**：在具体图表或指标上留评论点 **Send to agent**，或使用 Remix 派生叙事版本。
 - **把 Claude 数据看板搬过来**：claude.ai 上的数据看板不能从链接复制：它的布局和数据留在 claude.ai 上，数字是用每个查看者自己的连接器取的。请 agent 用同样的数据来源或文件，在这里重做成一个 data 看板。在 claude.ai 上，它的 Export 菜单能存下一个列出数据来源的 JSON 文件，可以交给 agent。
 - **导出**：打开 **Share → Export** 导出 PDF、HTML 或 JSON，或选 **Print…** 打开浏览器的打印对话框。PDF 按看板当前的样子（当前标签页、生效的筛选条件）和你看到的宽度生成：窄看板用竖向纸张，宽看板用横向纸张，纸张按浏览器语言选 US Letter 或 A4。屏幕上要滚动才能看完的区域（比如长表格）会完整展开，卡片放得下时不会被分到两页。
+
+### 在长看板里定位和讨论
+
+- 按 Ctrl+F（Mac 上用 ⌘F）在可见正文中查找。先选中文字可以带入搜索词。按 Enter 或 Shift+Enter 切换结果。用 Ctrl+/ 或 ⌘/ 查看快捷键。
+- 点一个数据点、拖选表格中连续的单元格，或只选中一句话里的几个字，再选择查看来源、评论或提问。选项随内容和权限变化。图表上的请求可以带上点击处的标签和数值。
+- 在“来源”里展开“查询”。把鼠标放在参数上或用键盘聚焦，可以看到它在查询里的每处引用。编辑时用“显示规则”检查取值限制。共享查询的查看者能在允许范围内改值。
+- 在编辑模式中按 Shift+F10 打开卡片菜单。用“属性”预览样式，单独重置一项就能恢复它的基础值。
+- 在成员菜单中选一位协作者，或用“跟随我”邀请其他人。自己滚动、触摸页面或按 Esc 即可停止。查看者也可以拒绝邀请。
+- 分享面板会先提示当前草稿尚未发布。草稿中有他人的改动时，“发布”会先让你确认。共享来源之前，留意谁能读到查询的完整结果。
+- 嵌入整页时使用 `#view-inline`，嵌入图表时可用 `#traffic` 这样的卡片地址。只读嵌入允许筛选，禁止保存。链接不授予新权限。
 
 ## Agent 怎么用
 
@@ -60,11 +74,16 @@
 | 上传数据文件 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>... [--name N]` |
 | 校验 + 运行检查 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 | 查看当前视角/选区 | `Artifact {action: "call", url, name: "context"}` | `open-artifacts context <root>` |
+| 定位图表 | `Artifact {action: "call", url, name: "show", args: {at: ["traffic"], in: "breakdown"}}` | `open-artifacts show <root> --at traffic --in breakdown` |
+| 结束定位 | `Artifact {action: "call", url, name: "show", args: {done: true}}` | `open-artifacts show <root> --done` |
 
 ### Agent 关键规则
 1. **默认只写只读查询**：仅存储只读的 MCP 连接器调用；任何会修改外部状态的调用必须先展示给用户并获得批准。绝不读取 `connectors.json` 中的 `env`/`headers`，也不要修改该文件。
 2. **如实标注来源**：动态数据优先用实时查询（`kind: "call"`），静态文件用 `kind: "file"` 且必须填 `updated: {at, by}`，`at` 写当前时间的 ISO 格式，带小时和 `Z` 或时区偏移（只写日期时 `check` 会提醒）；附加文件时提醒用户所有能打开看板的人都可读到完整文件。
 3. 覆盖或删除已有文档时必须带 `if_match`，局部修改 `files/index.html` 优先使用 `str_replace`。
-4. 完成后务必运行 `check`——它会同时校验文档结构以及打开页面最近一次运行上报的错误。
+4. 用 `check <root> --json` 检查文件，并查看 `pageCheck`。助手空闲时首次打开只报告失败。若报告过期，保持页面可见，约十秒后再查，并单独读取 `data/users/owner/runs`。
+5. 给包含标题、图例和图形的外层元素加上 `data-embeddable` 和唯一稳定的 `id`。标签页可隐藏，卡片要保留在 DOM 中。用 `aria-controls` 关联标签按钮和面板。
+6. 只改选中范围。行列从 1 开始，表头是第 0 行，`toRow` 和 `toColumn` 包含末格。`part` 表示只选了一段文字。`show` 可带 `filters`，用于临时展示所有者的实时页面，空对象恢复默认筛选。
+7. 有认证查询目录时先确认指标口径是否一致。没有合适结果时说明哪些数字是独立计算的。`kind: "call"` 的文本参数由查询自己加引号，`source.rules` 限制可选值。
 
 完整数据集规范、筛选规则、风格预设与 Remix 指南见 [artifact-types/data/SKILL.md](../../artifact-types/data/SKILL.md) 及 `artifact-types/data/reference/`。

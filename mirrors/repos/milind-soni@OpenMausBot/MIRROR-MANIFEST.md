@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 198 file(s) materialized.
+Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns, 199 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `milind-soni/OpenMausBot` — 26 default patterns, 3 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 198 |
+| Files         | 199 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -182,83 +182,84 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 119 | ✓ | [`docs/verification/reactions.md`](docs/verification/reactions.md) |
 | 120 | ✓ | [`docs/verification/rich-tables.md`](docs/verification/rich-tables.md) |
 | 121 | ✓ | [`docs/verification/room-coordination.md`](docs/verification/room-coordination.md) |
-| 122 | ✓ | [`docs/verification/room-pages.md`](docs/verification/room-pages.md) |
-| 123 | ✓ | [`docs/verification/routines.md`](docs/verification/routines.md) |
-| 124 | ✓ | [`docs/verification/safety-floor.md`](docs/verification/safety-floor.md) |
-| 125 | ✓ | [`docs/verification/saved-steps.md`](docs/verification/saved-steps.md) |
-| 126 | ✓ | [`docs/verification/self-help.md`](docs/verification/self-help.md) |
-| 127 | ✓ | [`docs/verification/server-settings.md`](docs/verification/server-settings.md) |
-| 128 | ✓ | [`docs/verification/shared-workspace-governance.md`](docs/verification/shared-workspace-governance.md) |
-| 129 | ✓ | [`docs/verification/shared-workspace-trust.md`](docs/verification/shared-workspace-trust.md) |
-| 130 | ✓ | [`docs/verification/sidebar-attention.md`](docs/verification/sidebar-attention.md) |
-| 131 | ✓ | [`docs/verification/sidebar.md`](docs/verification/sidebar.md) |
-| 132 | ✓ | [`docs/verification/skill-approval-lifecycle.md`](docs/verification/skill-approval-lifecycle.md) |
-| 133 | ✓ | [`docs/verification/spend-cap.md`](docs/verification/spend-cap.md) |
-| 134 | ✓ | [`docs/verification/ssh-install.md`](docs/verification/ssh-install.md) |
-| 135 | ✓ | [`docs/verification/startup-tray.md`](docs/verification/startup-tray.md) |
-| 136 | ✓ | [`docs/verification/tailscale.md`](docs/verification/tailscale.md) |
-| 137 | ✓ | [`docs/verification/take-control.md`](docs/verification/take-control.md) |
-| 138 | ✓ | [`docs/verification/talk-shortcut.md`](docs/verification/talk-shortcut.md) |
-| 139 | ✓ | [`docs/verification/team-access.md`](docs/verification/team-access.md) |
-| 140 | ✓ | [`docs/verification/team-backups.md`](docs/verification/team-backups.md) |
-| 141 | ✓ | [`docs/verification/team-board.md`](docs/verification/team-board.md) |
-| 142 | ✓ | [`docs/verification/team-bot-access.md`](docs/verification/team-bot-access.md) |
-| 143 | ✓ | [`docs/verification/team-setup.md`](docs/verification/team-setup.md) |
-| 144 | ✓ | [`docs/verification/team-sharing.md`](docs/verification/team-sharing.md) |
-| 145 | ✓ | [`docs/verification/team-slack.md`](docs/verification/team-slack.md) |
-| 146 | ✓ | [`docs/verification/teams.md`](docs/verification/teams.md) |
-| 147 | ✓ | [`docs/verification/thread-titles.md`](docs/verification/thread-titles.md) |
-| 148 | ✓ | [`docs/verification/threads.md`](docs/verification/threads.md) |
-| 149 | ✓ | [`docs/verification/tool-results.md`](docs/verification/tool-results.md) |
-| 150 | ✓ | [`docs/verification/tool-selection.md`](docs/verification/tool-selection.md) |
-| 151 | ✓ | [`docs/verification/usage-ledger.md`](docs/verification/usage-ledger.md) |
-| 152 | ✓ | [`docs/verification/vps-recovery.md`](docs/verification/vps-recovery.md) |
-| 153 | ✓ | [`docs/verification/waits.md`](docs/verification/waits.md) |
-| 154 | ✓ | [`docs/verification/websocket-browser.md`](docs/verification/websocket-browser.md) |
-| 155 | ✓ | [`docs/verification/whop.md`](docs/verification/whop.md) |
-| 156 | ✓ | [`docs/verification/widget-prompts.md`](docs/verification/widget-prompts.md) |
-| 157 | ✓ | [`docs/verification/widgets.md`](docs/verification/widgets.md) |
-| 158 | ✓ | [`docs/verification/workspace-backups.md`](docs/verification/workspace-backups.md) |
-| 159 | ✓ | [`docs/verification/workspaces.md`](docs/verification/workspaces.md) |
-| 160 | ✓ | [`docs/verification/x-connector.md`](docs/verification/x-connector.md) |
-| 161 | ✓ | [`docs/verification/zip-short-reads.md`](docs/verification/zip-short-reads.md) |
-| 162 | ✓ | [`skills/animated-avatar/manifest.json`](skills/animated-avatar/manifest.json) |
-| 163 | ✓ | [`skills/animated-avatar/SKILL.md`](skills/animated-avatar/SKILL.md) |
-| 164 | ✓ | [`skills/connected-app-pages/manifest.json`](skills/connected-app-pages/manifest.json) |
-| 165 | ✓ | [`skills/connected-app-pages/SKILL.md`](skills/connected-app-pages/SKILL.md) |
-| 166 | ✓ | [`skills/create-verification-skill/manifest.json`](skills/create-verification-skill/manifest.json) |
-| 167 | ✓ | [`skills/create-verification-skill/SKILL.md`](skills/create-verification-skill/SKILL.md) |
-| 168 | ✓ | [`skills/data-dashboards/dashboard.html`](skills/data-dashboards/dashboard.html) |
-| 169 | ✓ | [`skills/data-dashboards/manifest.json`](skills/data-dashboards/manifest.json) |
-| 170 | ✓ | [`skills/data-dashboards/SKILL.md`](skills/data-dashboards/SKILL.md) |
-| 171 | ✓ | [`skills/openmausbot-docs/manifest.json`](skills/openmausbot-docs/manifest.json) |
-| 172 | ✓ | [`skills/openmausbot-docs/SKILL.md`](skills/openmausbot-docs/SKILL.md) |
-| 173 | ✓ | [`skills/phone-connection/manifest.json`](skills/phone-connection/manifest.json) |
-| 174 | ✓ | [`skills/phone-connection/SKILL.md`](skills/phone-connection/SKILL.md) |
-| 175 | ✓ | [`skills/phone-harness/agents/openai.yaml`](skills/phone-harness/agents/openai.yaml) |
-| 176 | ✓ | [`skills/phone-harness/manifest.json`](skills/phone-harness/manifest.json) |
-| 177 | ✓ | [`skills/phone-harness/SKILL.md`](skills/phone-harness/SKILL.md) |
-| 178 | ✓ | [`skills/publish-to-netlify/deploy.mjs`](skills/publish-to-netlify/deploy.mjs) |
-| 179 | ✓ | [`skills/publish-to-netlify/manifest.json`](skills/publish-to-netlify/manifest.json) |
-| 180 | ✓ | [`skills/publish-to-netlify/site-record.md`](skills/publish-to-netlify/site-record.md) |
-| 181 | ✓ | [`skills/publish-to-netlify/SKILL.md`](skills/publish-to-netlify/SKILL.md) |
-| 182 | ✓ | [`skills/script-burgers/manifest.json`](skills/script-burgers/manifest.json) |
-| 183 | ✓ | [`skills/script-burgers/SKILL.md`](skills/script-burgers/SKILL.md) |
-| 184 | ✓ | [`skills/social-posts/manifest.json`](skills/social-posts/manifest.json) |
-| 185 | ✓ | [`skills/social-posts/posts.html`](skills/social-posts/posts.html) |
-| 186 | ✓ | [`skills/social-posts/SKILL.md`](skills/social-posts/SKILL.md) |
-| 187 | ✓ | [`skills/video-studio/assembly.md`](skills/video-studio/assembly.md) |
-| 188 | ✓ | [`skills/video-studio/manifest.json`](skills/video-studio/manifest.json) |
-| 189 | ✓ | [`skills/video-studio/SKILL.md`](skills/video-studio/SKILL.md) |
-| 190 | ✓ | [`skills/video-studio/storyboard.html`](skills/video-studio/storyboard.html) |
-| 191 | ✓ | [`skills/wrap-api/manifest.json`](skills/wrap-api/manifest.json) |
-| 192 | ✓ | [`skills/wrap-api/mcp-stdio.mjs`](skills/wrap-api/mcp-stdio.mjs) |
-| 193 | ✓ | [`skills/wrap-api/server.example.mjs`](skills/wrap-api/server.example.mjs) |
-| 194 | ✓ | [`skills/wrap-api/SKILL.md`](skills/wrap-api/SKILL.md) |
-| 195 | ✓ | [`skills/wrap-api/try.mjs`](skills/wrap-api/try.mjs) |
-| 196 | → | [`DESIGN.md`](DESIGN.md) |
-| 197 | → | [`docs/localization.md`](docs/localization.md) |
-| 198 | → | [`docs/verification/README.md`](docs/verification/README.md) |
+| 122 | ✓ | [`docs/verification/room-message-routines.md`](docs/verification/room-message-routines.md) |
+| 123 | ✓ | [`docs/verification/room-pages.md`](docs/verification/room-pages.md) |
+| 124 | ✓ | [`docs/verification/routines.md`](docs/verification/routines.md) |
+| 125 | ✓ | [`docs/verification/safety-floor.md`](docs/verification/safety-floor.md) |
+| 126 | ✓ | [`docs/verification/saved-steps.md`](docs/verification/saved-steps.md) |
+| 127 | ✓ | [`docs/verification/self-help.md`](docs/verification/self-help.md) |
+| 128 | ✓ | [`docs/verification/server-settings.md`](docs/verification/server-settings.md) |
+| 129 | ✓ | [`docs/verification/shared-workspace-governance.md`](docs/verification/shared-workspace-governance.md) |
+| 130 | ✓ | [`docs/verification/shared-workspace-trust.md`](docs/verification/shared-workspace-trust.md) |
+| 131 | ✓ | [`docs/verification/sidebar-attention.md`](docs/verification/sidebar-attention.md) |
+| 132 | ✓ | [`docs/verification/sidebar.md`](docs/verification/sidebar.md) |
+| 133 | ✓ | [`docs/verification/skill-approval-lifecycle.md`](docs/verification/skill-approval-lifecycle.md) |
+| 134 | ✓ | [`docs/verification/spend-cap.md`](docs/verification/spend-cap.md) |
+| 135 | ✓ | [`docs/verification/ssh-install.md`](docs/verification/ssh-install.md) |
+| 136 | ✓ | [`docs/verification/startup-tray.md`](docs/verification/startup-tray.md) |
+| 137 | ✓ | [`docs/verification/tailscale.md`](docs/verification/tailscale.md) |
+| 138 | ✓ | [`docs/verification/take-control.md`](docs/verification/take-control.md) |
+| 139 | ✓ | [`docs/verification/talk-shortcut.md`](docs/verification/talk-shortcut.md) |
+| 140 | ✓ | [`docs/verification/team-access.md`](docs/verification/team-access.md) |
+| 141 | ✓ | [`docs/verification/team-backups.md`](docs/verification/team-backups.md) |
+| 142 | ✓ | [`docs/verification/team-board.md`](docs/verification/team-board.md) |
+| 143 | ✓ | [`docs/verification/team-bot-access.md`](docs/verification/team-bot-access.md) |
+| 144 | ✓ | [`docs/verification/team-setup.md`](docs/verification/team-setup.md) |
+| 145 | ✓ | [`docs/verification/team-sharing.md`](docs/verification/team-sharing.md) |
+| 146 | ✓ | [`docs/verification/team-slack.md`](docs/verification/team-slack.md) |
+| 147 | ✓ | [`docs/verification/teams.md`](docs/verification/teams.md) |
+| 148 | ✓ | [`docs/verification/thread-titles.md`](docs/verification/thread-titles.md) |
+| 149 | ✓ | [`docs/verification/threads.md`](docs/verification/threads.md) |
+| 150 | ✓ | [`docs/verification/tool-results.md`](docs/verification/tool-results.md) |
+| 151 | ✓ | [`docs/verification/tool-selection.md`](docs/verification/tool-selection.md) |
+| 152 | ✓ | [`docs/verification/usage-ledger.md`](docs/verification/usage-ledger.md) |
+| 153 | ✓ | [`docs/verification/vps-recovery.md`](docs/verification/vps-recovery.md) |
+| 154 | ✓ | [`docs/verification/waits.md`](docs/verification/waits.md) |
+| 155 | ✓ | [`docs/verification/websocket-browser.md`](docs/verification/websocket-browser.md) |
+| 156 | ✓ | [`docs/verification/whop.md`](docs/verification/whop.md) |
+| 157 | ✓ | [`docs/verification/widget-prompts.md`](docs/verification/widget-prompts.md) |
+| 158 | ✓ | [`docs/verification/widgets.md`](docs/verification/widgets.md) |
+| 159 | ✓ | [`docs/verification/workspace-backups.md`](docs/verification/workspace-backups.md) |
+| 160 | ✓ | [`docs/verification/workspaces.md`](docs/verification/workspaces.md) |
+| 161 | ✓ | [`docs/verification/x-connector.md`](docs/verification/x-connector.md) |
+| 162 | ✓ | [`docs/verification/zip-short-reads.md`](docs/verification/zip-short-reads.md) |
+| 163 | ✓ | [`skills/animated-avatar/manifest.json`](skills/animated-avatar/manifest.json) |
+| 164 | ✓ | [`skills/animated-avatar/SKILL.md`](skills/animated-avatar/SKILL.md) |
+| 165 | ✓ | [`skills/connected-app-pages/manifest.json`](skills/connected-app-pages/manifest.json) |
+| 166 | ✓ | [`skills/connected-app-pages/SKILL.md`](skills/connected-app-pages/SKILL.md) |
+| 167 | ✓ | [`skills/create-verification-skill/manifest.json`](skills/create-verification-skill/manifest.json) |
+| 168 | ✓ | [`skills/create-verification-skill/SKILL.md`](skills/create-verification-skill/SKILL.md) |
+| 169 | ✓ | [`skills/data-dashboards/dashboard.html`](skills/data-dashboards/dashboard.html) |
+| 170 | ✓ | [`skills/data-dashboards/manifest.json`](skills/data-dashboards/manifest.json) |
+| 171 | ✓ | [`skills/data-dashboards/SKILL.md`](skills/data-dashboards/SKILL.md) |
+| 172 | ✓ | [`skills/openmausbot-docs/manifest.json`](skills/openmausbot-docs/manifest.json) |
+| 173 | ✓ | [`skills/openmausbot-docs/SKILL.md`](skills/openmausbot-docs/SKILL.md) |
+| 174 | ✓ | [`skills/phone-connection/manifest.json`](skills/phone-connection/manifest.json) |
+| 175 | ✓ | [`skills/phone-connection/SKILL.md`](skills/phone-connection/SKILL.md) |
+| 176 | ✓ | [`skills/phone-harness/agents/openai.yaml`](skills/phone-harness/agents/openai.yaml) |
+| 177 | ✓ | [`skills/phone-harness/manifest.json`](skills/phone-harness/manifest.json) |
+| 178 | ✓ | [`skills/phone-harness/SKILL.md`](skills/phone-harness/SKILL.md) |
+| 179 | ✓ | [`skills/publish-to-netlify/deploy.mjs`](skills/publish-to-netlify/deploy.mjs) |
+| 180 | ✓ | [`skills/publish-to-netlify/manifest.json`](skills/publish-to-netlify/manifest.json) |
+| 181 | ✓ | [`skills/publish-to-netlify/site-record.md`](skills/publish-to-netlify/site-record.md) |
+| 182 | ✓ | [`skills/publish-to-netlify/SKILL.md`](skills/publish-to-netlify/SKILL.md) |
+| 183 | ✓ | [`skills/script-burgers/manifest.json`](skills/script-burgers/manifest.json) |
+| 184 | ✓ | [`skills/script-burgers/SKILL.md`](skills/script-burgers/SKILL.md) |
+| 185 | ✓ | [`skills/social-posts/manifest.json`](skills/social-posts/manifest.json) |
+| 186 | ✓ | [`skills/social-posts/posts.html`](skills/social-posts/posts.html) |
+| 187 | ✓ | [`skills/social-posts/SKILL.md`](skills/social-posts/SKILL.md) |
+| 188 | ✓ | [`skills/video-studio/assembly.md`](skills/video-studio/assembly.md) |
+| 189 | ✓ | [`skills/video-studio/manifest.json`](skills/video-studio/manifest.json) |
+| 190 | ✓ | [`skills/video-studio/SKILL.md`](skills/video-studio/SKILL.md) |
+| 191 | ✓ | [`skills/video-studio/storyboard.html`](skills/video-studio/storyboard.html) |
+| 192 | ✓ | [`skills/wrap-api/manifest.json`](skills/wrap-api/manifest.json) |
+| 193 | ✓ | [`skills/wrap-api/mcp-stdio.mjs`](skills/wrap-api/mcp-stdio.mjs) |
+| 194 | ✓ | [`skills/wrap-api/server.example.mjs`](skills/wrap-api/server.example.mjs) |
+| 195 | ✓ | [`skills/wrap-api/SKILL.md`](skills/wrap-api/SKILL.md) |
+| 196 | ✓ | [`skills/wrap-api/try.mjs`](skills/wrap-api/try.mjs) |
+| 197 | → | [`DESIGN.md`](DESIGN.md) |
+| 198 | → | [`docs/localization.md`](docs/localization.md) |
+| 199 | → | [`docs/verification/README.md`](docs/verification/README.md) |
 
 ---
 

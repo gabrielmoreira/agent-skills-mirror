@@ -5,6 +5,10 @@ Open Artifacts daemon: one artifact server and one page frame (the Shell at `htt
 every type, with each type's own editor and comments inside. `/open-artifacts slides …` makes a deck,
 `/open-artifacts design …` a design canvas, `/open-artifacts whiteboard …` a board, `/open-artifacts sheets …` a spreadsheet, `/open-artifacts data …` a dashboard, `/open-artifacts docs …` a doc, `/open-artifacts motion …` an animated film, `/open-artifacts page …` a free HTML page (a tool, mini game or explainer).
 
+A dashboard request can refer to a chart point, part of a paragraph or a range of cells. Use the type's `context`
+and `show` actions to inspect the selection and bring a chart into view. See [Data](../docs/types/data.md) for the
+arguments and [the agent guide](../docs/agent-guide.md) for handling requests across plugins.
+
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
 | [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (monitor, once the session has used the skill) |
@@ -246,6 +250,9 @@ cache (`~/.cache/opencode/npm/opencode-open-artifacts@<spec>/<n>/node_modules/op
 `$XDG_CACHE_HOME/opencode`); until OpenCode has fetched it, the version the entry pins. An entry that is a path to a
 folder is `dev`. Orca is set up only on macOS, through the command line inside its `.app`; DeepSeek Harness through the
 one inside its `.app` (macOS), else npm's `dsh` on PATH (its `web` profile, on any system).
+
+While DeepSeek Harness prepares to install a desktop update, the [DSH plugin](dsh/README.md#desktop-updates)
+pauses automatic opening and live library updates. Both resume if you cancel or installation fails.
 
 An app is found by its command line, its `.app` (macOS) or its configuration folder. Command lines are looked for in
 the PATH of the program that runs `agents`, then in the PATH of your login shell (an app started from the Finder has

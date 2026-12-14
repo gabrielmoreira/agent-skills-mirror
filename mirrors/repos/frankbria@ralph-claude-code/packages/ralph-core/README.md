@@ -64,8 +64,9 @@ Private, not published.
   `{ error }`, never throws; `rotationThreshold(config, window)`,
   `rotationDue(config, usage)`, `rotationSummary(settings, window)`):
   `rotate` (default true), `rotateAtPercent` (whole 0–95, default 60, 0 =
-  off), `rotateAtTokens` (whole ≥ 0, default 0 = off); both 0 with `rotate`
-  on is an error. The threshold is the lower of the two in this window; a
+  off), `rotateAtTokens` (whole ≥ 0, default 0 = off), `rotateBy` (`compact`,
+  the default, or `clear`: ADR 0003's H1 or H3, as `config.by`); both
+  thresholds 0 with `rotate` on is an error. The threshold is the lower of the two in this window; a
   rotation is never due while context is unknown (right after a compaction).
 - **Clean boundary** (`boundarySkip(turn, agents)`): why a main-thread
   turn end is not a place to rotate (`aborted`, `turn-<reason>` for any
@@ -82,8 +83,10 @@ Private, not published.
   `HANDOFF_FILE` (`.ralph/handoff.md`, first line `<!-- ralph-handoff n -->`)
   by compare-and-swap after moving the previous one to
   `HANDOFF_DIR/<n mod 20>.md` (`HANDOFF_ARCHIVE_MAX` = 20; the slot is written by compare-and-swap and never replaced by an older handoff), and resolves to `n`.
-- **Rotator** (ADR 0003, H1): `rotationPacket(handoff, rotation)` is what
-  the compacted conversation becomes (what to do first: re-show the evidence
+- **Rotator** (ADR 0003, H1; H3 with `rotateBy: clear`): `rotationPacket(handoff,
+  rotation, { via?, verdict? })` is what the rotated context starts from (`via:
+  'clear'`: worded for a cleared session whose goal Ralph re-armed, with the
+  goal check's last `verdict`; `evidence`: section 3 of the fork's reply, `evidenceOf(note)`, at most `MAX_EVIDENCE_CHARS` (4,000; a longer section is never cut, since a cut could split a command: the packet then quotes only a pointer to section 3 in its own Handoff section), quoted as the first thing to do, #421); for H1 it is what the compacted conversation becomes (what to do first: re-show the evidence
   for the goal's evaluator, continue from in-flight and next steps, never
   retry a dead end; then the handoff); `recordRotation(io, key, condition,
   extra)` adds one to the goal's `rotations` by compare-and-swap (only while
@@ -121,6 +124,38 @@ Private, not published.
   `key`. `goal.json` is the record and the log its trail: they can't change
   in one step, so a failed append after a recorded change throws "the goal
   was recorded, but its … event was not logged".
+- **Built-in providers** (vision §4.4, #420; `builtInProviders(run, docs)`
+  in this order, within `PACKET_BUDGET_TOKENS` = 24K): `goalProvider()`
+  (priority 0, cap 1K: the condition verbatim as an indented block, with its
+  state), `handoffProvider(saved?)` (10, 12K: the handoff a rotation just
+  saved, `{text, n}`, never re-read since another session may have replaced
+  the shared file; else `.ralph/handoff.md` without its marker line;
+  freshness `handoff n`; unavailable without one), `gitStateProvider(run)`
+  (20, 2K: branch, `git status` changed files, `git diff --cached --stat`, the
+  last 10 commits, freshness the short HEAD; only `GIT_READ_ONLY` subcommands
+  — `rev-parse`, `status`, `diff`, `log` — with `--no-optional-locks
+  -c core.fsmonitor=false`, `--no-ext-diff --no-textconv`,
+  `--no-show-signature`, no working-tree diff; a failed command reads
+  `unavailable`, never `none`; unavailable outside a work tree; `run` is the host's process runner), `docsProvider(paths, check?)` (30,
+  8K: each listed file under `### <path>` in a fence longer than any backtick
+  run in it; `(missing)`, or `(left out: not a path inside the project)` for
+  an absolute path or one with `..`; `check` (a `DocCheck`, the host's: the
+  adapter resolves links and sizes through `$.fs.stat`) gives a reason to
+  leave a file out, `(left out: it leads outside the project)` or `(left out:
+  it is over 1 MiB)` or `(left out: it could not be checked)`, asked before
+  the read, so a refused file is never read, and again after, so a link
+  swapped during the read is caught; files are read one at a time, each path
+  once, and none once the section's 8K tokens are used: `(left out: the Docs
+  section is full)`). `parseDocsList` reads the setting
+  (comma or newline separated; a path containing a comma can't be listed).
+- **Packet** (`collectPacket(io, key, providers, ctx)`): `buildPacket` from
+  context-packet, with each `failed: …` provider appended to the event log as
+  `provider-failed` (`provider`, `reason`; a lost line never stops the packet).
+- **Checks** (#422): `lintGoal(condition)` → `{ phrase, why }[]`, the phrases
+  that make a condition depend on history (past actions, "again"/"remaining"
+  and the like, open ends that wait on the person), in order;
+  `packetPreview(full, packet, budget)` is `/ralph packet`'s text: the token
+  count per section, what was left out, then `full` verbatim.
 - **Display**: `display()` turns control characters into `?`; every report
   passes goal text through it, since `.ralph/` may be committed.
 - **API** (`src/index.ts`): `GOAL_FILE`, `sessionKey`, `parseGoals`,
@@ -130,7 +165,7 @@ Private, not published.
   `scanNativeGoal`, `nativeEnding`, `pauseGoal`, `resumeGoal`, `claimRearm`, `releaseRearm`, `settleGoal`,
   `statusReport`, `statusLine`, `formatTokens`, `display`, `DEFAULT_ROTATION`,
   `MAX_PERCENT`, `rotationConfig`, `rotationThreshold`, `rotationDue`, `rotationSummary`, `boundarySkip`, `HANDOFF_FILE`, `HANDOFF_DIR`, `HANDOFF_ARCHIVE_MAX`,
-  `HANDOFF_SECTIONS`, `handoffPrompt`, `parseHandoff`, `renderHandoff`, `gitStatusSection`, `saveHandoff`.
+  `HANDOFF_SECTIONS`, `handoffPrompt`, `parseHandoff`, `renderHandoff`, `gitStatusSection`, `saveHandoff`, `collectPacket`, `goalProvider`, `handoffProvider`, `gitStateProvider`, `GIT_READ_ONLY`, `docsProvider`, `parseDocsList`, `builtInProviders`, `PACKET_BUDGET_TOKENS`, `evidenceOf`, `lintGoal`, `packetPreview`.
 
 ## Tests
 

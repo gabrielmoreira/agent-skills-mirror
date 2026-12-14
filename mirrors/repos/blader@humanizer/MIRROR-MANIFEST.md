@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `blader/humanizer` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `blader/humanizer` — 26 default patterns, 1 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `blader/humanizer` — 26 default patterns, 0 followed patterns, 3 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 3 |
+| Followed pats | 1 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `blader/humanizer` — 26 default patterns, 0 followed patterns, 3 fil
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `tests/edits.md`
 
 ## File Index
 
@@ -59,9 +59,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
+| 4 | ✓ | [`SKILL.md`](SKILL.md) |
+| 5 | ✓ | [`skills/humanizer/SKILL.md`](skills/humanizer/SKILL.md) |
+| 6 | → | [`tests/edits.md`](tests/edits.md) |
 
 ---
 

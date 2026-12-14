@@ -10,11 +10,11 @@
 
 - **Multi-theme design tokens with WCAG contrast checks**: Manage `color` (multiple themes like Light/Dark with automatic contrast inspection), `type` (font files, families, text style groups), `spacing`, `radius`, `shadow`, and custom token families (`opacity`, `zIndex`, `motion`, …) in `project/tokens.json`.
 - **Living brand book**: Author `project/README.md` plus up to 24 extra Markdown guideline sections, topped by a live visual cover (`components/Cover/preview.html`).
-- **Live component previews & API props**: Showcase real components via `components/<Comp>/preview.html` alongside usage guidelines (`README.md`) and TypeScript prop tables (`<Comp>.d.ts`), loaded from a local component bundle (`components/bundle.js` + `bundle.css`).
+- **Component previews.** Pair `components/<Comp>/preview.html` with the component's `README.md` and TypeScript props. Plain HTML cards work without a bundle. Interactive components can load a local bundle and its dependencies. With reduced motion enabled, the editor shows still previews of animated SVGs and keeps the original files.
 - **Organized brand asset library**: Group logos, icons, illustrations, videos, and PDFs under `project/assets/<Group>/` with configurable tile sizes (`xl` to `xs`).
-- **Auto-generated outputs**: Every save (or `open-artifacts generate`) automatically regenerates `tokens.css`, `manifest.json`, `api/` cards, and the README usage block from `tokens.json`—keeping one source of truth.
+- **Generated files.** The editor and `open-artifacts generate` refresh the compiled stylesheet, manifest, API cards and usage guide. They leave hand-written copies of `tokens.css` and `api/tokens.md` alone.
 - **Built from real sources**: Extract exact tokens, fonts, and exported components directly from an existing code repository, design tool export, or brand folder—or start lean from scratch.
-- **Cross-artifact reuse**: Other artifacts (`design`, `slides`, `data`, `motion`) install a Design System so their color/type menus, fonts, and components stay synced with your brand.
+- **Reuse.** Install a copy in another artifact. After a brand change, ask the agent to refresh the installed copy in the work that needs it.
 
 ## How to use (for users)
 
@@ -32,6 +32,24 @@ hand** goes to its sections, where you add colors, type, spacing and assets your
 - **Reuse in other artifacts**: When creating a deck, UI design, dashboard, or film, tell your agent *"use our Acme design system"*.
 - **Keep in sync**: If a system is synced from code (`"editing": "code"`), edit the source code and ask your agent to re-sync.
 - **Comment & revise**: Pin comments on tokens, components, or docs and click **Send to agent**.
+
+### Finding and editing a guideline
+
+Open **Keyboard shortcuts** with **Ctrl+/** (**⌘/** on Mac). Use **F6** or **Shift+F6** to move between regions. Where comments are available, press **Ctrl+Alt+M** (**⌘⌥M**) to switch modes, or **C** outside a text field.
+
+To find a guideline, press **Ctrl+K** or **Ctrl+F** (**⌘K** or **⌘F**) outside a text field. Names come first. Select a passage with the arrow keys and press **Enter** to jump to it.
+
+In the brand book, select text to change the heading level, apply formatting or edit a link. At the start of a paragraph, type `##`, `>`, `-` or `1.` followed by a space to make a heading, quote or list. Undo once to get the marker back. **Shift+Enter** starts a new line in the same paragraph.
+
+Pick a font size or enter a value. To restore an inherited color or shadow, clear the override in the secondary theme. Renaming a token updates references the editor recognizes, including aliases. Use **Undo or redo** to reverse the whole rename.
+
+Focus an asset tile and press **Ctrl+A** (**⌘A**) to select across all groups. To reorder tiles, drag and release within one group. Press **Esc** to cancel. For more actions on a tile, token or file, right-click, press **Shift+F10** on the focused item or press and hold on a touchscreen.
+
+If a save stalls, keep the tab open and retry when connected. Check the warning if the browser cannot store a draft. If someone else edited the same file, review the differing versions before choosing which one to keep. In **History**, you can inspect and restore an individual file. A download from a historical preview uses that version.
+
+To back up the project, choose **Whole folder (.zip)** in the host's Export tab if downloads are allowed. You can cancel while the archive is being prepared. Review the count of skipped items, if shown. The browser handles larger transfers directly.
+
+The host can set the editor language. In a standalone link, add `?lang=ja-JP` (or `&lang=ja-JP` after an existing query). Available packs are `de-DE`, `es-ES`, `es-419`, `fr-FR`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR` and `pt-BR`. The editor falls back to English. File names, brand copy, comments and requests stay in the language you wrote them in.
 
 ### Bring a design system over from claude.ai
 
@@ -78,7 +96,7 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 
 ### Key rules for agents
 1. Write `project/design-system.json` **once, last** after reading it fresh—so you never clobber edits or media a user added in the page. Update `lastChange`.
-2. Never write generated files (`tokens.css`, `manifest.json`, `api/*`); let the open page or `generate` produce them.
+2. Before editing tokens, inspect `tokens.css`, `api/tokens.md` and the README. Correct outdated examples and descriptions in the same edit, including on re-import. Keep other prose and the usage block intact. Run `check` and `generate`, then verify the new values in both generated files. If `check` flags a hand-written file at either path, keep it and tell the user.
 3. In `tokens.json`, avoid CSS functions (`var()`, `calc()`, `color-mix()`) and named colors (`red`, `transparent`), which are dropped by the parser; run `check` to catch any dropped tokens.
 4. When building from code or a design tool, read `artifact-types/design-system/reference/from-code.md` or `from-design-tool.md` first.
 

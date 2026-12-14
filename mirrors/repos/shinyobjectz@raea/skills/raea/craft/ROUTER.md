@@ -81,9 +81,10 @@ People write notes in their own words, and one note can hold several asks. Befor
 4. `raea notes post` shows the asks on the person's comments in the raea app. A correction they make there comes back
    with the next `raea notes take` as a new line of the note: restate that ask again before you go on.
 5. Give each ask a check that measures it, or a clip the person signs where it can't be measured. A check is a
-   `raea/check` system, as a rule's is: copy the worked one that fits from this skill's `craft/checks` (a part that
-   rides a seat, flat type with the subject in front, a part facing what it serves, nothing of one kind on another,
-   a shot held N seconds, no part of a kind) into the project's `checks/`, and name it in the ask with its `values`
+   `raea/check` system, as a rule's is: save the worked one that fits into the project's `checks/`
+   (`raea guide checks/NAME.ts > checks/NAME.ts`; NAME is `rides`, a part that rides a seat, `flat-type`, flat type
+   with the subject in front, `faces`, a part facing what it serves, `stands-on`, nothing of one kind on another,
+   `shot-length`, a shot held N seconds, or `no-part`, no part of a kind), and name it in the ask with its `values`
    and the composition it's about (`of`). A clip is `proof: { shot, sign: true }`.
 6. `raea check --only notes` must show each check failing on the work as it stands. A check that passes first is
    refused (an error): it isn't measuring the ask, so fix the check, not the work. Only then change the work, one move

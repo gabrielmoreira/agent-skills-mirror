@@ -85,8 +85,7 @@ gains.
 
 Policy, the same everywhere raea runs: a piece's music is one instrumental bed from `raea gen music` (raea cloud's
 `generate` tool is the same model; `motion/music`), SAO and recorded packs make effects and foley, and Pocket TTS
-(`<Speech>`) says narration over the picture. Any other generation is a `raea gen` step (`motion/gen`). (`lyria()` is
-retired: a new take is refused.)
+(`<Speech>`) says narration over the picture. Any other generation is a `raea gen` step (`motion/gen`).
 
 Sound sells the cut, but one move everywhere is a lint: a whoosh on every entrance flattens all of them. Give
 foley to the moments that are physical (a slam, a strike-through, a card landing on the beat) and let others be

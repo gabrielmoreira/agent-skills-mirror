@@ -45,6 +45,31 @@ names a real column and its key exactly one row.
 
 What a person selects is named to you by the nearest `id` in the HTML, so give headings, tabs, cards and charts one.
 
+## Linking to a chart or table
+
+Choose a short id that survives sorting, filtering and redraws. Mark the whole reading unit. Keep the source on
+the mark it describes so one chart on a tab can have a different source from its neighbor.
+
+```html
+<section id="breakdown" role="tabpanel" aria-labelledby="open-counts" hidden>
+  <figure id="traffic" data-embeddable>
+    <figcaption>Bikes crossing each bridge, morning count</figcaption>
+    <div data-source="bikes" id="bars"></div>
+    <p>Blue bars count riders between 7 and 9 am.</p>
+  </figure>
+</section>
+```
+
+Give the matching tab button `id="open-counts"`, `role="tab"` and `aria-controls="breakdown"`. Wire a click to
+reveal that panel, update `aria-selected` and redraw at the available width. Leave hidden panels mounted.
+On startup, select the tab named by `location.hash` if it is a tab. Otherwise render the default tab and let
+the viewer locate a card such as `#traffic`. Reapply the initial tab on reload even if it was last set by your
+own code. Call `dash.setLink` on user navigation and avoid replacing a card link during initialization.
+
+Use a unique, literal id in the page markup. The allowed characters and reserved names are in `SKILL.md`.
+Check the link in a fresh tab and at a narrow width. A chart which only works after another tab was opened
+needs its draw or visibility handler fixed.
+
 ## What scripts get
 
 Scripts get `d3` v7 (all but d3-dsv, d3-fetch, d3-polygon and d3-random) and `dash`:

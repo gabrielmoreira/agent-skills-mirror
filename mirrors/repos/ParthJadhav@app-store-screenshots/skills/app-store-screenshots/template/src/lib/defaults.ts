@@ -213,6 +213,10 @@ export const DEFAULT_PROJECT: ProjectState = {
     android: makeStarterSlides(),
     ipad: ipadStarter(),
     tvos: tvStarter(),
+    visionos: [
+      { id: nid(), layout: "split-landscape", label: en("IN YOUR SPACE"), headline: en("A wider\nperspective."), screenshot: "" },
+      { id: nid(), layout: "hero", label: en("EXPLORE"), headline: en("See every detail."), screenshot: "", inverted: true },
+    ],
     watchos: watchStarter(),
     carplay: carplayStarter(),
     mac: macStarter(),

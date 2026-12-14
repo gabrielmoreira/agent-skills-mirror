@@ -428,6 +428,39 @@ When the host registers a shared dispatcher, follow
   outbound secret leaks, zero-risk negation traps, and silent standalone-copy
   or route drift, follow
   [Pitfall 83](references/hook_pitfalls.md#83-llm-backed-stop-judges-suffer-rationalization-capture-hot-path-redos-secret-leaks-and-silent-copy-or-route-drift).
+  When updating a shared rule module across consolidated and standalone hosts,
+  repin every host's manifest and match each host's exact probe schema
+  (`session_id`/`cwd`/`hook_event_name` for consolidated engines;
+  `toolCall.args` — not `arguments` — for Antigravity); see
+  [Pitfall 85](references/hook_pitfalls.md#85-cross-host-shared-module-repin-omissions-and-synthetic-probe-schema-mismatches).
+  For `PermissionRequest` hooks (per-tool `updatedPermissions` scope validation,
+  zero-TCC `/usr/bin/lsappinfo` terminal grace windows, and appending alongside
+  existing ledger-tracked handlers), see
+  [Pitfall 86](references/hook_pitfalls.md#86-permissionrequest-hooks-over-broad-updatedpermissions-terminal-focus-steal-and-replacing-tracked-independent-handlers).
+  For shell-to-Python confirmation bridges (capturing producer exit status,
+  exact-byte `--self-test` verification, full adapter/sibling trust chains, and
+  macOS `ACL_TYPE_EXTENDED` checks that allow Apple's `deny delete`), see
+  [Pitfall 87](references/hook_pitfalls.md#87-shell-to-python-confirmation-bridges-and-macos-trust-chain-pitfalls).
+  When adding rules over shared parser helpers or introducing cross-file
+  repository gates, test through the real installed shell wrapper so fail-open
+  adapters cannot swallow return-shape mismatches, and make new repo-wide
+  parity gates baseline-aware against inherited drift on `main`; see
+  [Pitfall 88](references/hook_pitfalls.md#88-fail-open-adapters-swallowing-helper-return-shape-drift-and-whole-file-invariant-gates-breaking-on-inherited-drift).
+  For multi-route LLM hook failover (staggered hedging, per-in-flight deadlines,
+  host `timeout >= total_budget + 3` headroom checks, low-latency per-route
+  reasoning kwargs, and strict non-bool/finite timing parsing), see
+  [Pitfall 89](references/hook_pitfalls.md#89-llm-backed-multi-route-hooks-suffer-failover-starvation-hedged-fast-fail-stalls-and-json-boolnan-timing-coercion).
+  For code-edit `PreToolUse` guards checking paired SDK calls across helpers
+  and partial `Edit` hunks (bounded AST call-graph reachability + on-disk AST
+  lookup + broad 0-fork fast-path keywords) and stdlib `unittest -k` `--selftest`
+  wrappers (repeatable `-k` flags instead of pytest's `"a or b"` 0-test false
+  green), see
+  [Pitfall 90](references/hook_pitfalls.md#90-line-scanning-code-edit-guards-miss-helper-indirected-sdk-calls-and-unittest--k-a-or-b-reports-a-0-test-false-green).
+  For Git hook scripts running scratch-repo commands inside linked worktrees
+  (`env -u GIT_DIR ...` to avoid flipping parent `core.bare = true`), raw-JSON
+  CLI readbacks vs. mocked format-template stubs, and ratchet-mode fleet
+  pre-commit guard calibration, see
+  [Pitfall 91](references/hook_pitfalls.md#91-git-hooks-inheriting-git_dir-into-temp-git-init-corrupt-parent-repos-into-corebare--true-and-mocked-cli-stubs-hide-format-template-bugs).
 - **If the guard needs a release valve, make it a *human* gate, not an env var.**
   A static `GUARD_OK=1` escape hatch is no gate — the model can set the env var
   itself. Use a native macOS dialog (`osascript` — the model can't click);

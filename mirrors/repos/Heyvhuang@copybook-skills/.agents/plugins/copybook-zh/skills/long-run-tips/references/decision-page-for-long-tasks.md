@@ -1,6 +1,6 @@
-# Decision page rule for long tasks
+# AGENTS.md rule: decisions made without asking
 
-A summary saying all went well hides the agent's choices: one screen of the ones that change the result, those to confirm in red.
+A summary hides choices: missed work fixed, result-changing ones put on one page, those to confirm in red; 3 of 3 runs vs 0.
 
 ## Steps
 

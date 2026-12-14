@@ -62,7 +62,7 @@ A component is a React function component that draws one thing from its props an
   there (`material`, `extension`).
 - **Its own name on what it draws.** raea records which component drew each part, so a check or a note can name it:
   raea/check's `named(world, part, "component:Kettle")` finds every part `<Kettle>` drew, however its meshes are
-  named (`craft/checks/no-part.ts`). Give components real nouns; a note says "the kettle", not "Group3".
+  named (`raea guide checks/no-part.ts`). Give components real nouns; a note says "the kettle", not "Group3".
 - **A one-line header** saying what it is and how to use it. A component meant for `raea make component add` starts with
   `// raea make component add NAME: what it is, where it goes.`, the line `raea make component list` shows.
 
@@ -214,7 +214,7 @@ Every component you write or add gets a fixture: a small composition that render
 | a set | every component of the set placed once | its components' checks, together |
 
 A component that comes with checks of its own puts them beside it (a raea/check system in `checks/NAME.ts`, as
-`craft/checks/` shows), and the composition's asks can name it: `{ check: "./checks/kettle-steam.ts", values: { what:
+the worked ones show: `raea guide checks/rides.ts`), and the composition's asks can name it: `{ check: "./checks/kettle-steam.ts", values: { what:
 "component:Kettle" } }`. Check the fixture before using the component in a piece; when a note comes back about it,
 fix the component and its fixture first, then the piece.
 

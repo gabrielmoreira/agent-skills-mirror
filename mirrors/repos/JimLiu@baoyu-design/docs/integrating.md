@@ -292,6 +292,10 @@ In a second terminal, `open-artifacts doctor --harness example-node` shows the a
 
 ## Level 3: show pages in your UI
 
+A dashboard can address a chart with a fragment such as `#traffic`. Opening a card address inside an outer iframe
+requests a read-only view. To keep the full editor, open the base address first and then use `goto(hash)`.
+See [embedding a view](integrating/embedding.md) for details.
+
 Pass an `open` callback and say how you embed. The daemon then calls `host.open` instead of handing the agent a link,
 and your app shows the Shell page.
 

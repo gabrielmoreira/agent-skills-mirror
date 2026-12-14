@@ -4,7 +4,6 @@
 //   "csvPath": "/tmp/project-text.csv" — file path for CSV
 // }
 // CSV format: comp_name, layer_name, layer_index, text_content
-// Output: /tmp/ae-assistant-result.json
 
 #include "lib/json2.jsx"
 #include "lib/utils.jsx"
@@ -14,7 +13,7 @@
     try {
         var args = readArgs();
         var mode = args.mode || "export";
-        var csvPath = args.csvPath || "/tmp/ae-project-text.csv";
+        var csvPath = args.csvPath || (Folder.temp.fsName + "/ae-project-text.csv");
 
         if (mode === "export") {
             doExport(csvPath);

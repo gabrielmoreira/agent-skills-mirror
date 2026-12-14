@@ -14,6 +14,7 @@ callbacks the kit calls. The kit never imports an editor.
 | Import | What | Rules |
 |---|---|---|
 | `@openartifactsai/editor-kit` | Pure modules: stores, controllers, helpers (`src/index.ts`) | `.ts` only. No React views, no `@openartifactsai/ui`, lucide or Base UI. Loads in `node --test`. |
+| `@openartifactsai/editor-kit/language` | `setKitLanguage` accepts the editor’s label, template and region functions. Set them before loading the kit. | Plain TypeScript. Editors that omit the adapter keep their English labels. |
 | `@openartifactsai/editor-kit/react` | The shared views (`src/react.ts`) | May import `@openartifactsai/ui`, React, lucide. |
 | `@openartifactsai/editor-kit/video-shrink` | Shrinking videos over the 20 MB limit before they are stored (`src/video-shrink/`): the plan for each try, the queue (`queueShrink`, `cancelShrink`, `useVideoShrink`), the messages, and the worker it starts (mediabunny) | `.ts` only. Kept out of the pure entry so editors without videos do not bundle the worker. |
 | `@openartifactsai/editor-kit/video-shrink/notice` | `VideoShrinkNotice`: the toast that shows the queue's progress and Cancel | Mount it once in an editor that queues shrinks. |

@@ -76,7 +76,6 @@ in once, so set it from the first frame. A name the shader doesn't declare, an a
 - Physics engines in a live game, particle systems: do motion in the game's step. (Fire is there: `<Fire>` in
   `bevy/post`.)
 - Bevy's own AnimationEvent (use `clipEvents(events, prev, now, duration)` from `raea/3d`).
-- A looked model (`look="pixel"`/`"site"`) is drawn over the scene: parts in front of it don't hide it. At most 30.
 - A shader of your own on a standard material or a Model (the looks are the engine's own; a shader you write draws
   its own shape, as `<ShaderMesh>`, below). react-three-fiber's `useFrame`, refs, `<primitive>` and drei helpers
   don't drive raea's own components; inside `<R3F>` they work, and a plain three.js page runs in `<Three program>`

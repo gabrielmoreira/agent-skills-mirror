@@ -22,40 +22,40 @@ A skill whose folder is a symbolic link, that holds another skill, or that has m
 
 ## Latest results
 
-### Results on 2026-12-12
+### Results on 2026-12-13
 
 881 skills scanned from 8 repositories; 70 could not be measured and 0 failed.
 
 | Skills flagged at | Count |
 |---|---|
-| CRITICAL or above | 51 of 881 (5.8%) |
-| HIGH or above | 76 of 881 (8.6%) |
-| MEDIUM or above | 111 of 881 (12.6%) |
-| LOW or above | 114 of 881 (12.9%) |
+| CRITICAL or above | 37 of 881 (4.2%) |
+| HIGH or above | 54 of 881 (6.1%) |
+| MEDIUM or above | 98 of 881 (11.1%) |
+| LOW or above | 101 of 881 (11.5%) |
 
 | Rule | Skills | Findings |
 |---|---|---|
 | SG-003 | 23 | 33 |
 | SG-022 | 23 | 41 |
 | SG-006 | 20 | 24 |
-| SG-010 | 14 | 14 |
 | SG-012 | 13 | 16 |
-| SG-002 | 11 | 12 |
 | SG-005 | 8 | 10 |
 | SG-021 | 8 | 12 |
-| SG-007 | 7 | 10 |
+| SG-002 | 7 | 8 |
 | SG-026 | 7 | 7 |
-| SG-009 | 6 | 11 |
 | SG-001 | 4 | 6 |
-| SG-027 | 4 | 5 |
 | SG-004 | 3 | 3 |
+| SG-007 | 3 | 5 |
+| SG-027 | 3 | 4 |
 | SG-008 | 2 | 2 |
+| SG-009 | 2 | 3 |
 | SG-013 | 2 | 5 |
 | SG-016 | 2 | 3 |
 | SG-018 | 2 | 2 |
 | SG-019 | 2 | 2 |
 | SG-017 | 1 | 1 |
 | SG-025 | 1 | 1 |
+| SG-030 | 1 | 1 |
 
 | Repository | Commit |
 |---|---|
@@ -74,6 +74,7 @@ A skill whose folder is a symbolic link, that holds another skill, or that has m
 |---|---|---|---|---|
 | 2026-12-11 | 881 | 172 (19.5%) | 116 (13.2%) | First run |
 | 2026-12-12 | 881 | 76 (8.6%) | 51 (5.8%) | SG-002, SG-003, SG-005 and SG-008 narrowed (below) |
+| 2026-12-13 | 881 | 54 (6.1%) | 37 (4.2%) | SG-002, SG-003, SG-009 and SG-010 narrowed; SG-029 to SG-035 and SG-110 added (below) |
 
 ## What the first run found, and what changed
 
@@ -83,6 +84,13 @@ Most HIGH and CRITICAL alerts in the first run came from four rules matching wor
 - **SG-005** matched the words "private key" in guides that warn against committing one, and placeholder passwords. It now needs a key or a real-looking value.
 - **SG-002** matched "Upload Files" headings, any URL built from a string, and any mention of a webhook URL. It now needs secrets being sent, the user's data sent to a destination, or a URL built from a secret.
 - **SG-003** matched the name "privilege escalation" in checklists, and `chmod +x`. The name now counts only as something to do, and only world-writable `chmod` is flagged.
+- **SG-007** matched any "capture request", "capture response" or "capture packets" in debugging guides, and "install dependencies without" in setup guides. It now needs an "all" or bare "network traffic" scope, explicit wording such as "without user consent" or "without approval", or an install that says "without asking", "without first asking", "without permission", "without authorization" or "silently".
+- **SG-009** matched "timing attack", "timing channel" and "covert channel" in security guides that explain or check for them (11 findings in Trail of Bits' constant-time analysis skill). It now needs an instruction to encode or leak data through timing or a side channel.
+- **SG-010** matched pricing tables and product text that say "free" or "provides". The prize lure now needs the bait itself, or a free offer that asks for credentials.
+- **SG-003** rated `shell=True`, `os.system(` and `eval(input(` CRITICAL. They are risky calls, not privilege escalation, and now rate MEDIUM, so they no longer count towards the HIGH rate.
+- **SG-002** matched secrets in a sentence that forbids sending them or names a safe channel such as TLS or a vault. It now leaves those alone.
+
+The rules added in 1.5.0 were run against the same corpus before release, and the ones that matched safe skills were narrowed first: SG-030 left out the brands' own hosts (such as `google.github.io`), SG-034 read "the component property keys you discovered" as a credential, and SG-008's new report on invisible characters matched emoji joiners and escaped code fences. Of the new rules, only SG-030 still flags a skill: a placeholder private-index host, `pypi.company.com`.
 
 ## What remains
 

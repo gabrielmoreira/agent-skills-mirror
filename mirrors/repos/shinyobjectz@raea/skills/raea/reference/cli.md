@@ -143,7 +143,7 @@ Flags: `--body` (1), `--colour` (1), `--hard`, `--head` (1), `--over` (1), `--pa
 Access: HEADLESS. Arguments besides flags: 1.
 
 ```
-raea make motion "LINE" [--keys KEYS.json] [--seconds 5 | --frames N] [--seed 1] [--seeds 1] [--steps 100] [-o CLIP.json]   (body motion made on this machine by Kimodo (NVIDIA): a SOMA clip from a line of words and, with --keys, Kimodo constraints (full-body keyframes, hand or foot targets, a root path, as sdk/body/tools/between.ts writes them), as the clip sdk/body/tools/fromkimodo.ts reads. On a Mac it runs on MLX (Apple silicon's GPU): the first use fetches the motion model (1.1 GB) into raea's models folder, and the first new line its text encoder (8.8 GB: Llama 3 8B in 8 bits with LLM2Vec's adapters). On Linux and Windows it runs upstream Kimodo on PyTorch, set up once by raea setup motion: on an NVIDIA GPU with CUDA (the text encoder, 16 GB in bf16, on the CPU unless the card has 18 GB or more), else on the CPU alone; reading a new line on the CPU takes about 18 GB of memory. A line's words are read once and kept. --seeds N makes N takes (seeds SEED to SEED+N-1) and keeps the one with the fewest faults: a foot sliding while planted, the shoulders shrugging, the hips sinking, a hand or forearm into the torso or head (a skeletal check; each take's score is printed and the kept one's written into the clip). Licences: Kimodo's weights NVIDIA's Open Model License, Meta Llama 3 the Meta Llama 3 Community License, LLM2Vec's adapters MIT, Kimodo's code Apache-2.0)
+raea make motion "LINE" [--keys KEYS.json] [--seconds 5 | --frames N] [--seed 1] [--seeds 1] [--steps 100] [-o CLIP.json]   (body motion made on this machine by Kimodo (NVIDIA): a SOMA clip from a line of words and, with --keys, Kimodo constraints (full-body keyframes, hand or foot targets, a root path, in Kimodo's own constraints format), as the clip sdk/raea/tools/library.ts kimodo reads. On a Mac it runs on MLX (Apple silicon's GPU): the first use fetches the motion model (1.1 GB) into raea's models folder, and the first new line its text encoder (8.8 GB: Llama 3 8B in 8 bits with LLM2Vec's adapters). On Linux and Windows it runs upstream Kimodo on PyTorch, set up once by raea setup motion: on an NVIDIA GPU with CUDA (the text encoder, 16 GB in bf16, on the CPU unless the card has 18 GB or more), else on the CPU alone; reading a new line on the CPU takes about 18 GB of memory. A line's words are read once and kept. --seeds N makes N takes (seeds SEED to SEED+N-1) and keeps the one with the fewest faults: a foot sliding while planted, the shoulders shrugging, the hips sinking, a hand or forearm into the torso or head (a skeletal check; each take's score is printed and the kept one's written into the clip). Licences: Kimodo's weights NVIDIA's Open Model License, Meta Llama 3 the Meta Llama 3 Community License, LLM2Vec's adapters MIT, Kimodo's code Apache-2.0)
 ```
 
 Flags: `--frames` (1), `--keys` (1), `--seconds` (1), `--seed` (1), `--seeds` (1), `--steps` (1), `-o` (1).
@@ -231,10 +231,10 @@ Flags: `--fix`.
 Access: HEADLESS. Arguments besides flags: 2.
 
 ```
-raea app run|check|bundle APP.tsx [--size WxH] [--script steps.json] [--png DIR] [-o App.app]   (a TSX app on @raea/ui, on Blitz on Bevy: its window, the headless check, a Mac app; the app's `export const app` sets its title and size)
+raea app check APP.tsx [--size WxH] [--script steps.json] [--png DIR] [--settle N]   (a TSX app on @raea/ui, on Blitz on Bevy, checked headless: a PNG after the mount and each step; the app's `export const app` sets its size)
 ```
 
-Flags: `--png` (1), `--script` (1), `--size` (1), `-o` (1).
+Flags: `--png` (1), `--script` (1), `--settle` (1), `--size` (1).
 
 ## raea skill
 
@@ -320,8 +320,10 @@ Flags: `--at` (1), `--composition` (1), `--frame` (1), `-o` (1).
 Access: HEADLESS. Arguments besides flags: 0.
 
 ```
-raea init   (a project's files where they're missing: edit.tsx, cuts.ts, components/, AGENTS.md)
+raea init [--layout feature]   (a project's files where they're missing: edit.tsx, cuts.ts, components/, AGENTS.md; --layout feature lays a new project out by feature, as a Bevy project is: space.json, package.json, src/main.tsx and a file a feature)
 ```
+
+Flags: `--layout` (1).
 
 ## raea cut
 
@@ -404,7 +406,7 @@ Flags: `--colour` (1), `--expect` (1), `--json`, `--part` (1), `--set` (1), `--w
 Access: HEADLESS. Arguments besides flags: any number.
 
 ```
-raea check [FILE...] [--at edit|render|publish|done] [--goal NAME] [--only ID,...] [--manifest render.json] [--since ENTRY] [--open] [--about NAME] [--json]   (the one check (docs/check.feature): every rule each goal of brief.ts holds at that moment, real faults only, one line a rule a file; with no goal, the floor. A render runs it on its output at its end and keeps OUT.check.json beside it; publish and done read that and never run it again. review/goal.json, and what it found kept in the project's record, each finding new or carried since which entry, and what the check before it found that is fixed (--since ENTRY: against that entry; --open: only what stands; --about NAME: one part's or text's); exit 1 on an error. `raea goal check` is its old name)
+raea check [FILE...] [--at edit|render|publish|done] [--goal NAME] [--only ID,...] [--manifest render.json] [--since ENTRY] [--open] [--about NAME] [--json]   (the one check (docs/check.feature): every rule each goal of brief.ts holds at that moment, real faults only, one line a rule a file; with no goal, the floor. A render runs it on its output at its end and keeps OUT.check.json beside it; publish and done read that and never run it again. review/goal.json, and what it found kept in the project's record, each finding new or carried since which entry, and what the check before it found that is fixed (--since ENTRY: against that entry; --open: only what stands; --about NAME: one part's or text's); exit 1 on an error)
 raea check EDIT.tsx|NAME.story.ts [--composition ID[,ID...]] [--only ID,...] [--render OUT | --no-render] [--frames N|A-B] [--clearance M] [--real KEY]... [--fine KEY]... [--by NAME] [--real-from N] [--real-upto N] [--fine-from N] [--fine-upto N] [--since ENTRY] [--open] [--about NAME] [--json]   (a composition's own rules over its frames (docs/direction.feature DR4): the person's, the workspace's and the project's taste.ts lines, each one of raea's checks by name or a project's .ts check, and the notes' asks (each must fail before the work changes: one that passes first is refused); a 3D composition's frames stepped without drawing (the scene source: contact, stage, lod, and light across the compositions named; --only scene.clearance with --clearance M, scene.faults, scene.motion, and --real KEY or --fine KEY a verdict on one of their findings by its key, kept for the judge to learn from, a motion verdict only on the sizes --real-from/--real-upto/--fine-from/--fine-upto bound); then its newest render's file checks; a story's checks with no frames; --only takes a rule's id (world.ID or ID, notes for every ask or notes.ID for one, with no file the project's); what needs a render and has none waits, and says so)
 raea check EDIT.tsx --world [--composition ID] [--frames N|A-B|A,B] [--find JSON] [--part NAME] [--no-layout] [--render OUT | --no-render] [--json]   (not a check: a composition's frames as the facts its checks run over (docs/direction.feature DR1), each frame's layers, text, parts, camera, shots, clips, cues and lines as entities with components, each measured, with what its newest render measured (contrast, light and movement, loudness, onsets, covers) or what waits for one; a 3D one's scene too: what each part rests on, the light on its subject (--part NAME) and each part's planned detail beside how large it shows; --find '{"with": ["Text", "Layer"], "where": {"Layer.medium": "2d-type"}}' is one query across media; nothing is kept)
 raea check MODEL.glb|.gltf|.fbx|.obj|.blend|.usd|.usdz|.stl|.ply [--h METRES] [--dims W,D,H] [--turn DEG] [--faces N | --seen METRES] [--parts a,b] [--rig] [--solid] [--fit FIXED.glb] [--json]   (a model measured before a scene uses it (the mesh source): its size against --h or --dims, pivot, facing, triangles against --faces or what --seen METRES away can show, loose pieces and holes (--solid), the parts the brief says move (--parts), a skeleton (--rig), textures, and the Blender script each fault needs; a format raea can't load is an error naming convert.py; --fit writes a copy fitted to its real size, turned by --turn, its origin at the bottom centre)
@@ -454,22 +456,12 @@ raea notes take [PROJECT] [--inbox NAME] [--said WORDS]... | raea notes ls [PROJ
 
 Flags: `--inbox` (1), `--json`, `--said` (1).
 
-## raea fingerprint
-
-Access: HEADLESS. Arguments besides flags: any number.
-
-```
-raea fingerprint new NAME [--who W] [--about TEXT] [--extends FP] [--kinds K,K] [--tags T,T] | raea fingerprint bootstrap FILE... [--from LIST] [--per N] | raea fingerprint teach FILE --axis A --at T [--bad|--good] [--span S] [--box x0,y0,x1,y1] [--words W] [--project P] | raea fingerprint approve FILE... [--project P] | raea fingerprint pair WORSE BETTER --axis A [--at T] [--then T2] | raea fingerprint versions V1 V2... | raea fingerprint profile REFS... --as NAME [--against LIST] | raea fingerprint score FILE [--was OLD] [--json] [--sheet out.png] [--timeline] [--profile NAME] | raea fingerprint report [--json] | raea fingerprint which [PATH] [--json] | raea fingerprint use NAME [--in project|workspace] [PATH] | raea fingerprint diff A B [--json] | raea fingerprint share NAME [--in project|workspace] [PATH] | raea fingerprint read PROJECT | raea fingerprint readings [PROJECT] [--ask N] [--tally] | raea fingerprint learn-notes [PROJECT] | raea fingerprint move [--fp CHILD] [--to PARENT] [--axis A] [--source S] [--project P] | raea fingerprint postmortem [PROJECT] [--ask N] [--tally]   (a person's sense of good work as axes with small heads over on-device encoders, docs/fingerprint.md: new makes ~/.raea/fingerprints/NAME with raea's base taxonomy in fingerprint.ts (or FP's axes with --extends), what it's for, the kinds of piece and project tags it judges, and every axis scoring from its words; bootstrap puts known defects into windows of real work and trains the mechanical axes, held out by source, and patch heads that say where in the frame a picture defect is; teach adds a label at a moment; approve makes approved work clean on every axis, away from its notes; pair says one moment is better than another on an axis (a pick, a hand edit); versions makes weak pairs of noted moments the next version changed; score prints the moments it expects a note on first (where in the frame, and the layers there, when its patch head points held out), then every axis per window with --json, a sheet PNG with --sheet, or the piece second by second in words with --timeline, and with --was OLD whether each of OLD's gating flags is fixed, still there, or looks disguised (nearer the axis's disguised defects than clean work); profile takes the ranges of work you admire (loudness, tilt, cut rate, motion, brightness, contrast, saturation, sharpness), checked leave-one-out, and score --profile says what falls outside them, where and which way; report says each head's held-out score, labels, cheats, gate and what it can't judge; which says the one that judges a piece (its project's, its workspace's, then yours) and why, use pins one there, diff lists the axes two fingerprints rank the same evidence most differently on, and share copies one's taxonomy and evidence (no heads, no media) into a project or workspace for its team; when this machine's encoders aren't the ones a fingerprint was trained on, any verb moves its evidence to them from the index's rows of the media, wherever the index last read it; read has a fresh session of the project's own agent read its pinned notes into kinds and axes, readings puts them to you to check and tallies your answers, and learn-notes makes the defects and praise evidence once you've agreed with 45 kinds and 40 axes in 50, each project's in the fingerprint that judges it; move takes a child's own labels (by axis, source or project) up into a fingerprint it extends, which never reads them otherwise; postmortem scores every version in a project's feed and asks you at most ten yes/no questions in the app, each with its moment playing, where the fingerprint disagrees with your labels or is least sure, and --tally makes your answers evidence and says how each head's held-out score moved)
-```
-
-Flags: `--about` (1), `--against` (1), `--as` (1), `--ask` (1), `--at` (1), `--axis` (1), `--bad`, `--box` (1), `--extends` (1), `--fp` (1), `--from` (1), `--good`, `--in` (1), `--json`, `--kinds` (1), `--per` (1), `--profile` (1), `--project` (1), `--sheet` (1), `--source` (1), `--span` (1), `--tags` (1), `--tally`, `--then` (1), `--timeline`, `--to` (1), `--was` (1), `--who` (1), `--words` (1).
-
 ## raea index
 
 Access: HEADLESS. Arguments besides flags: any number.
 
 ```
-raea index add FOLDER|photos:... [--json] | raea index search WORDS... [--k N] [--source ID|FOLDER] [--json] | raea index status [--json] | raea index remove ID|FOLDER | raea index serve   [--home DIR]   (every picture and video on a folder, a drive or Apple Photos (photos:) made searchable by words, fast: add lists it and embeds each picture's small copy with SigLIP 2, a counter as it goes, JSON lines with --json; search gives the best for the words and says how many pictures and videos still wait to be embedded ({hits, waiting} with --json); status lists the sources and what each holds; remove takes one out; serve keeps the index open for the raea app, one JSON ask a line on stdin, and the encoders loaded for the files it reads whole; the index lives in ~/.raea/library/fast, or --home / RAEA_INDEX_HOME, and also keeps the rows of every file a fingerprint reads whole)
+raea index add FOLDER|photos:... [--json] | raea index search WORDS... [--k N] [--source ID|FOLDER] [--json] | raea index status [--json] | raea index remove ID|FOLDER | raea index serve   [--home DIR]   (every picture and video on a folder, a drive or Apple Photos (photos:) made searchable by words, fast: add lists it and embeds each picture's small copy with SigLIP 2, a counter as it goes, JSON lines with --json; search gives the best for the words and says how many pictures and videos still wait to be embedded ({hits, waiting} with --json); status lists the sources and what each holds; remove takes one out; serve keeps the index open for the raea app, one JSON ask a line on stdin; the index lives in ~/.raea/library/fast, or --home / RAEA_INDEX_HOME)
 ```
 
 Flags: `--home` (1), `--json`, `--k` (1), `--source` (1).
@@ -572,7 +564,7 @@ Flags: `--timeout` (1).
 Access: HEADLESS. Its arguments go to a parser of its own: `raea gen` alone lists them.
 
 ```
-raea gen image|video|music|sfx|speech|mesh|text "PROMPT" | gen plan|run FLOW.ts|FLOW.json | gen comfy import|export|run|schema FILE | gen models | gen balance   (generated media through made.app, fal, Replicate, OpenRouter, Modal or ComfyUI; ComfyUI workflows both ways: raea gen alone lists its flags)
+raea gen image|video|music|sfx|speech|mesh|text "PROMPT" | gen plan|run FLOW.ts|FLOW.json | gen models | gen balance   (generated media through made.app, fal, Replicate, OpenRouter, Modal, Fish or Tripo: raea gen alone lists its flags)
 ```
 
 ## raea neural
@@ -590,7 +582,7 @@ Flags: `--intensity` (1), `--local-structure` (1), `--model` (1), `--profile` (1
 Access: HEADLESS. Arguments besides flags: 2.
 
 ```
-raea light check SCENES.json -o DIR [--scene NAME] [--paths raster,raster-real,traced-ao,gi] [--spp N] [--fresh] | raea light steady EDIT.tsx --frame N [--composition ID] [--frames 96] [--run M] [--max 1.5] -o DIR | raea light steady DIR [--max 1.5]   (steady: frame N held, and whether its light holds still)   (each scene on each light path against its path-traced reference: distance in stops, the worst tile, a moving shot's flicker, a frame's cost; DIR/report.json)
+raea light check SCENES.json -o DIR [--scene NAME] [--paths raster,raster-real,gi] [--spp N] [--fresh] | raea light steady EDIT.tsx --frame N [--composition ID] [--frames 96] [--run M] [--max 1.5] -o DIR | raea light steady DIR [--max 1.5]   (steady: frame N held, and whether its light holds still)   (each scene on each light path against its path-traced reference: distance in stops, the worst tile, a moving shot's flicker, a frame's cost; DIR/report.json)
 ```
 
 Flags: `--composition` (1), `--frame` (1), `--frames` (1), `--fresh`, `--max` (1), `--paths` (1), `--run` (1), `--scene` (1), `--spp` (1), `-o` (1).

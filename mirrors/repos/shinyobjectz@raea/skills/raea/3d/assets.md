@@ -11,19 +11,8 @@
   `time` and `loop={false}` as in `bevy/animation`. A wrong clip name fails the render and lists the clips the file
   has: read the message and use one of them.
 - `scene={1}` picks another scene in a file that has several.
-- A model's look: `look="pixel"` draws the model alone as pixel art (a cell per `pixelSize` frame pixels, 6 by
-  default, outlined in `edgeColor`, `"none"` for no outline); `look="site"` draws it in raea.io's grain (its light
-  ordered-dithered into the site's six greys; `theme="light"` for the light greys, `lift`/`gain` for how much ink).
-  `"solid"` is the default. The look may change from frame to frame (`look={f < 60 ? "solid" : "pixel"}`); the rest
-  of the scene draws as it is, and the model is still lit and still casts its shadow.
 - `flat` draws a model's surfaces without light: its shape and colours alone, like a drawing (with
-  `<ToneMapping mode="none" />` so white stays white). The site look keeps the light, since its grain is made of it.
-- raea's cat (for raea's own pieces; it's in a raea checkout only, not the release) is
-  `content/cat3d/media/cat-white.glb`: white with black eyes, drawn
-  `look="site" theme="dark"` on black. That is how the cat is shown; its other looks (and `cat.glb`, the black cat
-  for light grounds, shown `flat`) are for when a piece asks for them. Clips: Logo, Idle, Walk, Trot, LookAround,
-  Pounce, Blink (Sit exists but isn't good enough to use). Copy it into the space's media folder;
-  `content/cat3d/cinematic.tsx` is a worked example.
+  `<ToneMapping mode="none" />` so white stays white).
 - A picture in the scene: `<ImagePlane src={staticFile("poster.png")} width={2} position rotation />` (PNG or JPEG):
   an unlit card, its height from the picture's shape unless you give `height`. For a picture on a solid's side, use
   `map` on its material (`bevy/materials`).

@@ -55,7 +55,7 @@ export function CalloutControls({
       <div className="flex items-center justify-between gap-2 rounded-md border bg-muted/30 p-3">
         <div className="min-w-0">
           <Label className="text-xs font-semibold">Magnifier</Label>
-          <p className="text-[11px] text-muted-foreground">Zoom into one detail of the screenshot.</p>
+          <p className="text-xs text-muted-foreground">Zoom into one detail of the screenshot.</p>
         </div>
         <Button
           type="button"
@@ -75,14 +75,14 @@ export function CalloutControls({
   }
 
   return (
-    <div className="space-y-3 rounded-md border bg-muted/30 p-3">
+    <div className="stack-3 rounded-md border bg-muted/30 p-3">
       <div className="flex items-center justify-between gap-2">
         <Label className="text-xs font-semibold">Magnifier</Label>
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="h-6 w-6 hover:text-destructive"
+          className="touch-target h-6 w-6 hover:text-destructive"
           aria-label="Remove magnifier"
           title="Remove magnifier"
           onClick={() => {
@@ -104,10 +104,10 @@ export function CalloutControls({
         onChange={(focusX, focusY) => patch({ focusX, focusY })}
       />
 
-      <div className="space-y-1">
+      <div className="stack-1">
         <div className="flex items-center justify-between">
-          <Label className="text-[11px] text-muted-foreground">Zoom</Label>
-          <span className="text-[11px] tabular-nums text-muted-foreground">{callout.zoom.toFixed(1)}×</span>
+          <Label className="text-xs text-muted-foreground">Zoom</Label>
+          <span className="text-xs tabular-nums text-muted-foreground">{callout.zoom.toFixed(1)}×</span>
         </div>
         <input
           type="range"
@@ -173,8 +173,8 @@ function FocusPicker({
   }
 
   return (
-    <div className="space-y-1">
-      <Label className="text-[11px] text-muted-foreground">Focus — click or drag on the screenshot</Label>
+    <div className="stack-1">
+      <Label className="text-xs text-muted-foreground">Focus — click or drag on the screenshot</Label>
       <div
         ref={ref}
         role="slider"
@@ -185,8 +185,8 @@ function FocusPicker({
         aria-valuenow={Math.round(y * 100)}
         aria-valuetext={`${Math.round(x * 100)}% across, ${Math.round(y * 100)}% down`}
         className={cn(
-          "relative mx-auto w-24 cursor-crosshair touch-none select-none overflow-hidden rounded-md border bg-neutral-900 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          !src && "aspect-[9/19.5]",
+          "relative mx-auto w-24 cursor-crosshair touch-none select-none overflow-hidden rounded-md border bg-neutral-900 outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+          !src && "aspect-9/19.5",
         )}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -213,7 +213,7 @@ function FocusPicker({
         {src ? (
           <img src={src} alt="" draggable={false} className="block w-full" />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] text-neutral-400">
+          <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-xs text-neutral-400">
             Add a screenshot first
           </span>
         )}

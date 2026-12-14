@@ -45,6 +45,10 @@
 
 `place` 在 `shell_ready` 之后、位置每次变化时、以及作为对 `goto` 的回答发送。位置是各类型自己的片段：一页幻灯片（`#slide-…`）、文档里的一个标题、表格的一个工作表（`#page=…`）、白板上的一个元素（`#element=…`），页面则是它当前显示的视图的 `#名字`（字母、数字和 `._~-`；不能是 `#comment-…`，也不能是 Shell 自己用的 `#sidebar`、`#settings`、`#customize`、`#upgrade`、`#downloads`）。`saved` 在 `host_hello` 之后、页面的保存状态或 `leaveLosesWork` 每次变化时发送；页面还没报告、或正在加载另一个页面时 `state` 是 `null`。`leaveLosesWork: true` 表示现在关闭会丢失工作：关闭视图前先问人。旧版 Shell 不发 `saved`。
 
+Data 使用 `#<id>`，id 包含 1 到 128 个 ASCII 字母、数字或 `._~-` 中的字符。保留上述 Shell 片段和 `#comment-` 前缀。
+`#view-inline` 和 `#view-pieces` 专供内嵌展示。外层 iframe 用卡片片段打开 Data 时，Shell 在编辑器地址中加上
+`dashboard_view=part`。普通浏览器标签页和已经加载的完整编辑器用片段在看板中定位。
+
 Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的时刻。页面和版本链接还能带观看模式或时刻，例如 `#version-vnight1-watch-t3`。页面链接会打开组里的一个版本。影片通过 `place` 报告当前版本和观看模式。链接里的时刻只用于本次定位。回到原版并显示编辑工具时，`hash` 为空字符串，宿主应清除旧位置。
 
 `open_browser` 来自标题菜单里的“在浏览器中打开”（有 `caps.browser` 时才有）：在电脑的浏览器里打开 `url`。`url` 是 Shell 自己的地址，带上页面显示的位置（最后一次 `place`，没有就用地址自己的片段），去掉视图票据 `oa_view`。和 `open_external` 不同，未声明宿主也会收到它：它只带着你框入的地址，以及 `place` 本来就告诉你的位置。
@@ -63,6 +67,9 @@ Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的
 ## 作品页面 → Shell：初始视图与保存
 
 页面通过 `@openartifactsai/runtime` 的 `connectShell()` 连接调用 `report(...)`，发送 `ChromeReport`（chrome 协议 1）。这些报告在作品页面与 Shell 之间传递，与上面的宿主消息分开。
+
+- `peers` 和 `following` 说明在场的人及当前跟随对象。`leading` 存在时，成员菜单可发送 `{cmd: "lead", on: true}` 邀请大家跟随，`false` 取消邀请。`{cmd: "follow", key}` 用成员键选择对象，用 `null` 停止。
+- `shareNotice` 带有 `tone: "warning"`、`text` 和可选的 `action: {id, label}`。点击操作后，Shell 关闭分享面板并发送 `{cmd: "share_notice", action: id}`。只接受 `publish` 和 `sources`。页面重新检查权限和当前状态。
 
 - `ready: false` 让 Shell 在初始视图上保留加载遮罩。在框架加载前发送，视图恢复后再发送 `ready: true`。省略 `ready` 也会显示页面。文档一旦显示，后续的 `false` 报告不能再次遮住它；即使页面始终没有就绪，Shell 也会在 `CHROME_READY_TIMEOUT_MS`（10 秒）后移除遮罩。
 - `saved: 'saving'` 包括仍在等待防抖写入的编辑。Shell 只在持续 500 毫秒后显示“Saving…”。保存失败才使用 `saved: 'unsaved'`；没有保存状态可报告时省略 `saved`。

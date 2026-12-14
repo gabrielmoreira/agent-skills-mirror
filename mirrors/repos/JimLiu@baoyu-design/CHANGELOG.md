@@ -8,6 +8,46 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.27.0] - 2026-12-12
+
+Edit diagrams in slides and docs, draw on individual whiteboard layers, trace spreadsheet formulas, and work with Open Artifacts in OpenCode 2.
+
+### Added
+
+- [OpenCode 2](plugins/opencode/README.md) gets native artifact tools, `/open-artifacts` and comments that wake the session. Pages can ask OpenCode's model for text and open in OpenCode Desktop's side browser. Install `opencode-open-artifacts` from **Agent plugins** in Open Artifacts Desktop or with `open-artifacts agents install opencode`.
+- **Slides** lets you label shapes, attach connectors that follow them and paste spreadsheet cells into tables. Find and replace across the deck, including speaker notes, and use **Check layout** to spot overlaps, low contrast and text off the slide. PowerPoint exports keep shape labels editable and can embed eligible fonts.
+- **Docs** adds charts you can trace back to their rows, diagrams with editable labels, footnotes, toggle lists, videos and plain text export. Suggest formatting, paragraph breaks and table edits, review proposed drawings before they render, and undo an acceptance or rejection. With your permission, a model can review selected text.
+- **Whiteboard** adds pages with their own views, links to pages and groups, and find and replace across the board. Draw, recolor or erase on one layer. Crayon, marker and watercolor strokes respond to pen pressure and tilt. Paste formatted tables or FigJam notes and vote on table cells.
+- **Design** groups artboards into sections, finds and replaces text across pages and lets you preview **Tweaks** on one element. Add tables, remove picture backgrounds and zoom or pan while a prototype runs (#148).
+- **Design System** searches passages in the brand book. Edit rich text and links, change tokens across themes, organize assets in groups and recover drafts after a file changes.
+- **Sheets** agents can build pivot tables, trace a cell's inputs and dependents, copy cells with their formatting and create dropdowns that accept several choices. Save filter views from the filter bar and follow a walkthrough to the cells it describes.
+- **Data** lets you link to a chart, follow a collaborator across tabs and ask about a point or a range of cells. With **Your access**, the owner's computer runs approved connector queries for viewers within the filter rules. Review who can see the results before sharing.
+- **Motion** adds Watch mode, links to moments and playback speed controls. On hosts with version history, preview an earlier save and restore a film or one file while keeping the current cut in history (#152).
+- **Pages** can keep state across live edits with `openArtifacts.hot`, link to a view by `#name`, supply light and dark thumbnails and appear in library searches by description.
+
+### Changed
+
+- The library returns you to the folder you opened. Move or trash an artifact from its title menu. Link imports and ZIP uploads remember the folder where you started (#150).
+- **Share** separates addresses from invitations, shows access inherited from folders and asks you to choose comment or edit access explicitly. Copying an address no longer starts LAN sharing (#151).
+- **Ask** keeps your draft and choice of session and model when you hide the pane. On the owner's computer, the page can show the active Antigravity, Codex or Claude Code session's title, model and reasoning effort.
+- Motion puts playback above the picture and scene names below it on wide screens. In Open Artifacts Desktop, `⌘\` hides the sidebar along with Motion's side panel. Storyboard view, recording, keyframes, layer editing, alternate cuts and single-scene exports are [off by default](docs/types/motion.md#default-player). Saved edits still play. MOV export uses disk space for frames when available.
+- [One forwarded port](docs/settings.md#from-another-computer-through-one-port) now reaches the local library, all built-in editors and Pages. The new editor addresses reset browser preferences once. Artifact files stay in place. Set `OPEN_ARTIFACTS_EDITOR_ADDRESSES=ports` to keep the old addresses (#146).
+
+### Fixed
+
+- Artifact names survive reopening, editing and syncing (#149). Pages reload after edits in Safari (#146), and HTML imports from claude.ai pass checksum verification after the injected runtime is removed.
+- Open editors pick up changed permissions, including restrictions on built-in printing and exports. Page guests can look up only the owner and themselves. A failed send keeps the Page comment available to retry (#151, #152).
+- Sheets serializes writes to the edit log and restores cells when undoing a restore that removed a sheet.
+- DeepSeek Harness can update the plugin on Windows and pauses live artifact streams during desktop updates (#145, #154). **Upgrading from 0.26.3 or earlier on Windows?** Turn off `autoStart`, stop the old daemon and its type servers, update the plugin, then turn `autoStart` back on. See the [one-time upgrade steps](plugins/dsh/README.md#how-it-starts-the-daemon).
+- The npm build can generate TypeScript declarations for the drawing and lighting APIs in `@openartifactsai/motion-stage`.
+
+### Integrators
+
+- The new `opencode` profile uses the Harness API with live and inbox feedback. Only [profiles on disk](docs/spec/profile.md) may set `sessionInfo`. The owner's local view can receive `sessionTitle`, `model` and `effort` in `ArtifactView.owner`.
+- In `harness-kit`, [`embedArtifact`](docs/integrating/embedding.md) adds `home`, `onOpenBrowser`, `sidebar`, `onSidebar` and `setSidebar`. Preserve the full `onPlace` fragment for `goto(hash)` and clear it on an empty hash. Opening an outer iframe at a dashboard card requests a read-only view. For editing, load the base URL first and then call `goto`.
+- The kit runs a [bundled runtime](docs/integrating/runtime.md) from a versioned copy so the package manager can replace the plugin while the daemon runs.
+- [Sheets agent calls](artifact-types/sheets/reference/core.md) now use `setNamedRange` and `deleteNamedRange` for names, `setProtection` for protection, and `saveAsDefaults`, `removeDefaults`, `resetToDefaults` and `setLimits` for model inputs.
+
 ## [0.26.3] - 2026-12-09
 
 Export Motion films faster, see where whiteboard exports are saved, and edit or delete comments from their menus.
@@ -1236,6 +1276,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.27.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.26.3...v0.27.0
 [0.26.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.26.2...v0.26.3
 [0.26.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.26.1...v0.26.2
 [0.26.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.26.0...v0.26.1

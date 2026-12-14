@@ -67,13 +67,86 @@ severity guide only after establishing harmful duplication, not from counts alon
 
 ### Step 4: Scan for Coverage Illusion and Architecture Mismatch
 
-For **T5 Coverage Illusion**, start with the decisions that implement each
-reviewed obligation. Trace which inputs reach each branch and what the tests
-actually assert. Prioritize boundaries where a small change to a predicate,
-default or parsing rule would alter required behavior. Look for conditions
-exercised separately but never together. Hold one condition fixed while crossing
-another's boundary. Check where a simpler predicate would agree with every
-example but disagree on a valid input.
+For **T5 Coverage Illusion**, list the in-scope obligations in contract order.
+For each, walk the implementing decisions in source order and record which
+assertions distinguish correct from broken outcomes. Revisit unchecked decisions
+before reporting. Mark any sampling limits in the map.
+
+Within each obligation, first check explicit regression warnings in source
+comments and non-obvious guards. Recreate the precise shortcut they warn
+against and derive a valid input that defeats it. If the shortcut still gives
+the right answer, discard that input and isolate the condition it misses.
+In the Test Suite Map, give each in-scope regression warning's distinguishing
+input and the assertion that catches the shortcut or the surviving gap. Mark
+unresolved warnings explicitly when the evidence falls short.
+
+At API boundaries, check whether switching representations or call forms
+could cause literal data to be interpreted as instructions. Choose a value
+that distinguishes the forms.
+Verify every clue against the contract and implementation before testing it
+against the assertions below. A comment alone establishes no gap.
+
+When the implementation accumulates a result across inputs, list the
+updates that can change the final answer. Reverse two unequal inputs. Try
+keeping the first value when a later one should replace it. Check for a
+test where that update actually changes the expected result. Reaching a
+comparison alone does not protect both directions.
+
+For an exact set of accepted strings, compare the normalized inputs with
+the words actually asserted. Try a missing word, a fragment, an accepted
+word inside a longer string, an unlisted synonym and mixed case. Check both
+edges and the exact result type. Follow each branch through normalization
+and discard cases already covered or allowed by the contract. For example,
+a parser that intentionally trims spaces need not reject a padded token.
+Only report an independently supported gap with a concrete surviving change.
+
+Challenge the rejection path independently for each accepted outcome.
+For a closed vocabulary, try an unlisted synonym from another convention
+for each side. Check whether a more permissive parser could silently
+convert it instead of returning the required error or fallback. Compare
+prefix, suffix and fragment acceptance separately. An example rejected
+by both versions proves nothing. Group alternate spellings that need
+the same fix. For a factory, trace the actual runtime input through the
+returned action, including the value in a dataset or wrapper.
+
+When a result depends on text length or position, identify the promised
+unit. At an exact boundary, compare counting bytes, Unicode code points
+and UTF-16 code units. Choose a character that separates each plausible
+pair. A multibyte example can still occupy one UTF-16 unit. Check each
+relevant counter separately. Preserve the original input except for the
+distinguishing character and trace the visible result. Discard unsupported
+unit assumptions and changes that leave the result identical.
+
+For operations on every occurrence, trace one input with two matches of the
+same kind and another with two different kinds. Compare processing only the
+first match overall, the first of each kind and every match. A mixed input
+can catch the first shortcut while missing the second. Check which matches
+share a single operation and which use separate passes. Trace actual match
+order, including any initial or anchored match. Verify both versions' outputs
+on the witness and the strongest existing assertion.
+
+Check each required postcondition independently. Seed fields and metadata
+with nondefault values so that reset and retention differ. Compare the
+returned result and the original object's state after the call. Trace what
+comparisons actually observe, including fields they ignore.
+
+Then probe predicates, defaults and parsing rules. Hold one condition fixed
+while crossing another's boundary, including conditions exercised separately
+but never together.
+
+Build the first pass directly from the source. Enumerate accepted alternatives
+one at a time, then try bypassing each rejection guard with an input that
+passes every later check. Trace exactly which portion reaches each helper
+before predicting an exception. For a numeric transformation that separates
+magnitude from sign, pair positive and negative inputs at the same magnitude.
+Cross each supported sign with each independent non-default option, keeping
+the option visible in the result. Check exact thresholds separately.
+
+When an option selects a different implementation, compare both paths on an
+input where the option's own trigger is absent. Which other behavior must stay
+the same? Keep that behavior active and remove neighboring conditions that
+could independently produce the expected result. Check whether the alternate
+path could wrongly require one of those conditions and still pass the suite.
 
 For each candidate, state the smallest plausible change and an input that
 distinguishes it from the original. Trace both versions through all relevant
@@ -83,6 +156,60 @@ outcomes and the smallest assertion that passes the original and fails the
 changed version. A missing combination or arbitrary hardcoding to fit examples
 alone proves no gap. Distinguish a current production defect from missing
 protection against a future regression.
+
+Before quoting an exact result, replay the witness from its stated setup.
+For stateful transformations, trace the state entering each step and what
+that step emits. Check equality at slice boundaries and distinguish the
+original input from already transformed data. Preserve case, empty strings,
+trailing separators and the result type. If the exact output is uncertain,
+state the observable difference you can establish and mark the rest unresolved.
+
+**Independent verification (only when requested).** Freeze scope and discovery
+candidates. Make each independent failure understandable in any order with a
+concrete witness input and the exact change when available. Withhold prior
+judgments, grades and actual suite verdicts until reconciliation. Check the
+contract, current behavior and scoped assertions afresh. Record evidence for
+each candidate in the map and mark it already present, caught, unresolved or
+proven to escape. Grade proven gaps using Step 5. Distinguish loss of a required
+result or documented option meaning from limited characterization of an
+unspecified convention or presentation detail. For disputed severity, cite
+the governing contract and leave the grade unresolved and unscored if the
+evidence cannot settle it.
+
+When execution is requested and authorized, run trusted code only in fresh
+temporary copies. Test each change in a grouped claim separately against
+the same passing baseline. Record both outputs for one distinguishing input
+and rerun the same scoped tests. Cite the failed assertion for a caught
+change. For repeated runs, use the [measured obligation workflow](open-reviews.md#recheck-with-measured-obligations)
+to bind the runtime and test snapshot, preserve caught controls and count
+independent contracts once. A crash, timeout, missing test or indistinguishable output leaves
+the check unresolved.
+
+For requested repeated reviews, collect each discovery pass independently.
+See [open reviews](open-reviews.md) for optional Python and Go AST maps,
+the T1–T6 review ledger and evidence-based partial rechecks. For an explicit
+source-inventory experiment, freeze the implementation questions first and
+retain missing or disputed dispositions for follow-up. Use source
+sites as navigation aids only. Preserve the raw score spread and compare
+per-issue deductions even when every score hits zero. Report the actual
+deduction and points beyond the floor. For independent reports without
+labels, use the optional semantic grouping workflow in open reviews.
+Keep uncertain groups unscored. Check which obligations appeared only
+once before deciding whether discovery has stabilized.
+Keep a union of the proposed changes, including those found only once.
+Cross-check that same list in different orders without exposing vote counts.
+Report open discovery and prompted verification separately. An agreement
+about a supplied list cannot establish that the list is complete.
+
+At reconciliation, prefer matching observations and scoped assertion evidence
+over even unanimous predictions. Compare both outputs exactly for each
+input, setup and change. If the predicted output was wrong but a real
+difference survives, correct the example and reassess the obligation using
+the measured values. Discard caught claims and regrade surviving
+gaps against the contract. Record disagreements and new leads separately.
+Count each supported gap once. Explain unresolved checks and omit the score
+when verification is incomplete.
+This step grants no permission to delegate or run code.
 
 If only an excerpt is available, a proven local blind spot stays local; do not claim
 whole-suite absence. Missing input/coverage obligations remain unresolved. An input
@@ -104,9 +231,63 @@ Critical. Source: Meszaros, *xUnit Test Patterns*, Slow Tests.
 
 ### Step 5: Apply Iron Law, Output Report
 
-Use the standard Report Template, Mode: Test Quality Review. Put the Test Suite Map
-immediately before `## Findings`. For each retained finding, include its obligation,
+For requested comparisons on a fixed T5 inventory, keep its score separate
+from the complete review. Freeze the preset, source, tests, reviewed
+obligations and their measured examples before checking. Use the read-only
+`scripts/score-inventory.mjs` with the input format in `inventory.md` when
+available. Report the inventory digest, per-round scores, spread, rejected
+claims and unresolved evidence. Keep discoveries outside the frozen scope
+visible for the next revision. Never use a fixed score as the Health Score
+of a wider review or infer stability from matching totals alone.
+
+Before scoring, build a working inventory from the reviewed paths. For each
+independently changeable decision record the required behavior, setup, call,
+original and changed result, and the assertion that would catch the change
+(or why none does in scope). Include covered and unchanged controls. Reconcile
+the inventory against the suite map so a second path cannot disappear when
+examples are grouped.
+
+Split a combined diagnosis when either decision can fail while the other
+still holds, even for symmetric inputs with identical outputs. Conversely,
+when one change breaks several calls, check that the same corrective test
+protects the same obligation before counting it once. Keep each supporting
+witness with its finding. Resolve conflicting grades from impact evidence
+or leave the disputed grouping unscored.
+
+Group examples of the same failed obligation with a shared cause and remedy
+into one finding. Keep independently correctable failures separate even when
+they share a risk code. Justify severity in the Consequence with the affected
+behavior and evidence of its reach. For T5, explain which contract boundary a
+regression can cross undetected (normally Warning), or what protection remains
+and why the added check has limited impact (Suggestion). Apply the shared
+Critical threshold and project overrides.
+
+Grade by the impact of the violated obligation. A small example can expose
+a missing guarantee. Loss of a required reset, retained field or unchanged
+input normally warrants Warning when it escapes. Check whether the
+contract guarantees the result's subtype. An unspecified subtype convention
+needs a concrete, limited protection benefit for Suggestion.
+Leave unsupported expectations unscored.
+
+Use the standard Report Template with `**Mode:** Test Quality Review` and a
+`**Scope:**` line naming the reviewed tests and obligations. Put the Test Suite
+Map immediately before `## Findings`. For each retained finding, include its obligation,
 original/changed comparison, scoped consequence and smallest corrective check.
 State decisive missing facts without scoring invented duties. Keep novel supported
 findings even if they differ from an expected example; do not claim execution
 without records or equate passing finite checks with exhaustive correctness.
+
+Omit the score for onboarding, skipped runs and incomplete reviews. For a
+completed review, use the bundled read-only scorer when available and permitted:
+
+```text
+node <skills-root>/brooks-health/scripts/score-dashboard.mjs score <preset> [severity ...]
+```
+
+Resolve `<skills-root>` to the parent of this skill directory. Pass the configured
+strictness (default `balanced`), then one lowercase title severity per active
+finding in final report order. For a clean review, stop after the preset and
+state that no findings remain. Copy the returned `**Health Score:** N/100`
+line unchanged after Scope and the optional Config line. If execution is
+unavailable or disallowed, subtract the same deductions in `common.md` from
+100 with a floor of zero. Recompute whenever findings or severities change.

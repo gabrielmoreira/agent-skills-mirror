@@ -5,6 +5,11 @@ The bridge is a magnus extension that defines the same modules. Types come from 
 body does arithmetic with it, else `serde_json::Value`. `*args`, `**options`, blocks and methods
 that `yield` stay in Ruby. Building the extension needs Ruby 3.
 
+<!-- skillunit:start lang-ruby-from-tests -->
+Run `record <crate> --from-tests -- bundle exec rspec` to sample test calls. The limit is
+1,000 calls per exported function. Pass keyword arguments in `--inputs` via `"kwargs": {...}`.
+<!-- skillunit:end lang-ruby-from-tests -->
+
 ## Constructs
 
 - **Errors**: `Err("ArgumentError: message")` raises that class (`Err("Textkit::ParseError: m")`

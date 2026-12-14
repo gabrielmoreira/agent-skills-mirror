@@ -289,7 +289,8 @@ state is a badge (Not installed, Up to date, Update available…); **Update all*
 older plugin in one go (beside it, how many and to which version; it is off when all are up to date, and leaves a move
 to the new name to that app's own button); while an action runs the row says so ("Installing…"),
 and how it went, done or the error with the step that failed, shows under that row. Each row runs on its own: while one
-installs, you can install or update the others.
+installs, you can install or update the others. **Re-detect** becomes available once the list has refreshed for all
+completed actions. Use it after changing a plugin outside Desktop to see the new version.
 
 On a [site](hosting.md) the home page is the same page, titled with the site's name. Its Settings has the site's own
 sections, each only where it applies: **Types** (the types published to the site that you may see, each a link to its

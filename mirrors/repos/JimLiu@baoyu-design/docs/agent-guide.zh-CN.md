@@ -164,6 +164,15 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
    对于来自作品侧边 Ask 面板的 `[Artifact edit request sent to agent]` 消息（`Request: ask_…`），可以把 `ask_…` 作为 `thread_id` 传入来回传回复（无需 `resolve`）；在安装了 `Stop` hook 的应用里，也可以直接在每轮最终回复中作答，hook 会自动把本轮回复同步回 Ask 面板。
 6. 回复页面钉选评论线程后，在主对话里简短告知已在评论线程中回复即可。
 
+### 查看数据看板中的选区
+
+先通过 `context` 确认所在的卡片、来源和草稿。表格范围从 `row`、`column` 到 `toRow`、`toColumn`，包含末格。
+列号和数据行号从 1 开始，表头是第 0 行。`part` 表示只选择了部分文字。对照请求里引用的文字或图表上的点击值再动手。
+
+用 `Artifact {action: "call", url, name: "show", args: {at: ["traffic"], in: "breakdown"}}` 让打开的看板定位到图表。
+可选的 `filters` 只发送给所有者。空对象恢复默认值，`done: true` 停止定位。独立运行时，用类型的
+`node artifact-types/data/scripts/cli.mjs show <root> --at traffic --in breakdown`。更多示例见 [Data](types/data.zh-CN.md)。
+
 ### 新建作品类型（`/open-artifacts new-type`）
 
 用户输入 `/open-artifacts new-type`，或者想要一种会反复做、而现有类型都不合适的作品时，要做的是一个类型，而不是

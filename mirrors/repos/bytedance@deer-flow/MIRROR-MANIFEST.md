@@ -72,6 +72,7 @@ Mirror of `bytedance/deer-flow` — 26 default patterns, 64 followed patterns, 2
 - `docs/guide/mcp.md`
 - `docs/guide/subagents.md`
 - `docs/guide/memory.md`
+- `docs/OPENVIKING.md`
 - `docs/guide/context.md`
 - `docs/guide/knowledge-retrieval.md`
 - `docs/guide/browser-control.md`
@@ -111,7 +112,6 @@ Mirror of `bytedance/deer-flow` — 26 default patterns, 64 followed patterns, 2
 - `backend/docs/FILE_UPLOAD.md`
 - `docs/plans/2026-08-24-subagent-batch-capacity-implementation.md`
 - `backend/scripts/benchmark/deermem_scope_isolation/README.md`
-- `docs/OPENVIKING.md`
 - `backend/packages/harness/deerflow/agents/memory/backends/mem0/README.md`
 - `backend/packages/harness/deerflow/agents/memory/backends/honcho/README.md`
 - `backend/docs/KNOWLEDGE.md`

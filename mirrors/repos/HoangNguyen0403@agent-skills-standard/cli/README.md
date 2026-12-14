@@ -41,6 +41,12 @@ npx agent-skills-standard sync
 
 The result: your AI agent reads `AGENTS.md`, follows the router to the right category, and loads only the skills that match what you're editing.
 
+## Editor installation checks
+
+`cli/src/commands/__tests__/SyncCommandEditorLayout.spec.ts` runs a real `ags sync` in an isolated temporary project for every provider in `cli/src/capabilities/agentCapabilities.ts`: Cursor, Trae, Claude Code, GitHub Copilot, Antigravity, Codex, OpenCode, Gemini, Roo Code, Windsurf, and Kiro. It checks installed skill bodies (including Kiro's flattened layout), category indexes for nested layouts, workflow/specialist outputs, and the MCP `load_skills_for_files` result. It does not cover rule/bridge files, hook files, or live editor discovery.
+
+These are **installation checks only**. They prove what `ags sync` writes and what the MCP scanner reads; they do not launch an editor or verify live editor discovery. Kiro's flattened skill-body checks pass. The expected-failing checks are Kiro MCP lookup (flattened packaging plus dropped `metadata.triggers`), the Copilot/OpenCode MCP discovery gaps, and copying nested category indexes between mixed-layout agents.
+
 ---
 
 ## Commands
@@ -71,6 +77,14 @@ The result: your AI agent reads `AGENTS.md`, follows the router to the right cat
 - `--dry-run --json`: Emit the full install plan as machine-readable JSON (`schema_version: 1, kind: 'sync.plan'`).
 - `--force <paths...>`: Overwrite specified user-edited files with upstream versions (a backup is created first).
 - **Automatic Backups**: Destructive changes (pruning or forced overwrites) automatically snapshot previous files into `.ags/backups/<timestamp>/` (retaining the 3 most recent backups).
+
+#### Routing lock recovery
+
+Sync and skill-selection apply serialize cooperating writers through `.ags/routing-sync.lock`. A second writer is refused with the holder's pid and start time, plus whether that pid is still running on this host.
+
+- `Ctrl-C` (`SIGINT`) or `SIGTERM` releases the lock before the process exits; the lock and install epoch are also released on normal completion or failure.
+- After a forced kill (`SIGKILL`), power loss, or CI cancellation that skips cleanup, confirm that no `ags sync` or skill-selection apply process is running, then delete the stale `.ags/routing-sync.lock` and rerun `ags sync`. The CLI never deletes a lock automatically.
+- `.ags/routing-manifest.json`, `.ags/routing-epoch`, and their temporary files are ignored through `.ags/.gitignore`; `.ags/backups/` remains ignored too.
 
 > [!WARNING]
 > **First-use check, observed 2026-11-03:** `@latest` resolved to published `2.6.6`. An isolated global install and `ags init` (Next.js/Codex template, MCP disabled) succeeded, but the follow-up `ags sync` was rejected because the configured category refs `common-v2.9.3` and `quality-engineering-v1.6.2` were unavailable; no native agent assets or `.skills-lock.json` were installed, and the CLI exit code was not captured. Separately, the `specialists` ref `v1.5.2` was unavailable, and native export completeness is unverified. This is a dated record of that attempt, not a forecast for other releases: check `ags --version` on your install, and use [GitHub Issues](https://github.com/HoangNguyen0403/agent-skills-standard/issues) if sync fails.

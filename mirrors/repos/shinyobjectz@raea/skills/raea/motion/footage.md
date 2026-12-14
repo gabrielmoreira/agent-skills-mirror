@@ -12,9 +12,9 @@
   names for the same two props: use one name or the other, never both.
 - Frame a talking head on its face. `raea frame TAKE` says whether the take is a talking take (`<FaceFrame>`, from
   `raea make component add face-frame`) or a wide screen recording (`<ScreenFit>`). `<FaceFrame src={take} />` has the engine find the face and keep the eyes 38% down the frame as the speaker moves; an
-  objectPosition or transform of your own on it turns the framing off. A project with `components/Framed.tsx` (raea
-  cloud's footage projects) frames through it instead: `<Framed src startFrom endAt>` crops on the face from
-  `footage/faces.json`. Zoom a clip for emphasis with
+  objectPosition or transform of your own on it turns the framing off. A raea cloud project has each take's faces in
+  `footage/faces.json` (AGENTS.md says its shape): `raea cut` and `raea frame` read them from it. Zoom a clip for
+  emphasis with
   `punchIn={1.15}`. Alternating punched and unpunched clips between cuts gives a talking head rhythm without a zoom
   on every sentence. The face track comes from raea-perceive (the render is refused without it, or with no face found)
   and is kept beside the take as TAKE.faces.json, so a second render reads it.

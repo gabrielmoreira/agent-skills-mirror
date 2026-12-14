@@ -106,6 +106,11 @@ export const DEVICES: Record<Device, DeviceSpec> = {
     duo: { display: "inner", companion: "duo-outer" },
     newSlideLayout: "split-landscape", rearrangeable: false, contained: true,
   },
+  visionos: {
+    label: "Apple Vision Pro", platform: "ios", canvas: { w: 3840, h: 2160 },
+    exportSizes: [{ label: "Vision Pro", w: 3840, h: 2160 }],
+    newSlideLayout: "split-landscape", rearrangeable: false, contained: true,
+  },
   // App Store Connect display type APP_APPLE_TV. Verified 18 Aug 2026 via
   // `asc screenshots sizes --all`; these are the only accepted dimensions.
   // 16:9 landscape-only; 1920x1080 is a clean 2x downscale of the 4K canvas.

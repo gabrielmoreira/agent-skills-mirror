@@ -1024,6 +1024,22 @@ transaction on a read-only connection; magpie never writes, locks or
 migrates the file. A read that fails (Dim's daemon holding it) is
 "unknown", not "no sessions": the last listing stands, cold, and so does
 each parse (`parseDim` is a grow parser and gives back the last one).
+The listing never adds up every event (seconds a pass, under `mu`, over
+millions of them; yyhhyyyyyy on X). What each line of a session adds
+up to (rows, their `last_sequence`s, bytes, prompts: what the session's
+`rev` is made of) is kept in `dimIdx` ([`dim_index.go`](../../internal/sessions/dim_index.go)),
+and a pass reads `timeline_branches`' heads, which Dim moves in the
+transaction that writes the line, then only the lines whose head moved,
+from their last row counted on (a key range; Dim grows a line's last row
+in place, so that row is read again, and a line gone back is read
+whole). Nothing is read while the database's files stand as they were
+(`dimRevision`, never while a rollback journal is there). More than
+`dimInline` sequences to read (the first pass over a large store) are
+read behind, on a connection of their own and outside `mu`; meanwhile the
+pass lists the last listing's sessions, and those Dim's own
+`timeline_events_users` index has a prompt of, cold, so their parses
+stand. A body Dim rewrites in place without writing its line (an image
+upgrade's migration) keeps its old size until the line is written again.
 Dim sends no session header and no `prompt_cache_key` (its session and
 request ids stay in its own recording), so its requests are matched to
 these sessions by the first prompt typed in the session: every request
@@ -1047,7 +1063,10 @@ source's first prompt, so its requests and its source's name neither
 once both are listed; a member's requests (its task) and Dim's own
 title and suggestion calls are not matched. Read only, no resume or
 delete. Tests: `TestDimSessions`, `TestDimTranscript`,
-`TestDimBusyKeepsLastRead`, `TestDimDir` (rows made from Dim's own
+`TestDimBusyKeepsLastRead`, `TestDimListReadsWhatChanged` (each pass
+equals adding up every event, and reads only what changed),
+`TestDimReadsBehindOutsideMu`, `TestDimScale` (with
+`MAGPIE_DIM_SCALE_HOME`: a generated store's pass times), `TestDimDir` (rows made from Dim's own
 CREATE statements and event types), `TestDimSessionConvIsItsFirstPrompt`
 and the gateway's `TestDimRequestsAreKeyedByTheirFirstPrompt` and
 `TestDimRoutesCarryTheirFirstPrompt` (the rows and requests real dim
@@ -1465,7 +1484,35 @@ offered for a read-only or WSL session, or one with no file or folder. There
 are two kinds:
 
 - **From the file as it is.** oh-my-pi forks a Pi session: `Carry.Command`
-  is `omp --fork <file>` run in the session's folder (#845).
+  is `omp --fork <file>` run in the session's folder (#845). A Claude Code
+  session goes on between plain `claude` and `claude-magpie`
+  ([`carry_claude.go`](../../internal/sessions/carry_claude.go), baranwang
+  on X): both read the same file, so the line is the other one's
+  `--resume <id>` in the session's folder. `claude --resume` finds a
+  session only under the config folder it was made with, so `Resume` and
+  this carry name that folder
+  ([`claude_folder.go`](../../internal/sessions/claude_folder.go):
+  `CLAUDE_CONFIG_DIR=~/.claude-work claude --resume <id>`, PowerShell's
+  `$env:CLAUDE_CONFIG_DIR=…;`), every folder but `~/.claude` while magpie
+  runs with no `CLAUDE_CONFIG_DIR` (v0.1.6371 named none, and a session
+  of Claude Magpie's `~/.claude-magpie-desktop` answered "No conversation
+  found"). claude-magpie hands claude the shell's environment, its
+  `--settings` over that folder's own. A session converted into Claude
+  Code is written to `ClaudeDir` and named the same way. Offered only
+  while magpie's `claude-magpie` launcher is beside the magpie command a
+  terminal runs (`update.Launcher`) and plain claude on the session's
+  folder isn't wired to the gateway itself
+  (`provider.ClaudeFolderThroughMagpie`, that folder's settings.json),
+  checked at most every 30s a folder. Listed, it is claude-magpie's carry; `sessions.ClaudeSide` turns a
+  session whose last call through the gateway (the gateway's `Via`) came
+  within 5 minutes of its last turn around: `Resume` is claude-magpie's
+  line and the carry plain claude's. The list, `sessions/one`,
+  `sessions/manage`, `sessions/terminal` (`usage.ClaudeSides`) and the
+  TUI's list turn it the same way. The page names each by its command,
+  under Claude Code's logo. Thinking another model wrote is left to Claude
+  Code (it strips thinking signed by another model and, on a signature
+  refusal, strips it all and retries) and to the gateway
+  (`withoutForeignThinking`).
 - **Converted** (`Carry.Convert`, no command). Claude Code, Codex,
   OpenCode, Grok Build, Pi and omp sessions each go on in any of the other
   five (`convertsTo`; OpenCode, Grok Build, Pi and omp from @Crayon_CN on
@@ -2144,8 +2191,9 @@ however old, so a client's history can be backfilled.
   without `served` says nothing of what answered, so it is never filled
   from `model`. `TestUsageIngestRequestedAndServed`.
 - **Pricing:** a record with `cost` keeps it (`Record.OwnCost`, the
-  `rowOwnCost` flag on a packed row). Without one it is priced at magpie's
-  own prices, like a gateway row.
+  `rowOwnCost` flag on a packed row), as a gateway media call's own cost
+  is (providers-accounts.md, "A media model's price"). Without one it is
+  priced at magpie's own prices, like a gateway row.
 - **Speed:** `first_text_ms` and `flow_ms` (#2637) mean what they do in
   `usage.jsonl` (`Record.FirstText`, `Record.Flow`), so a reported row's
   speed is `usage.DecodeOf`'s, as a gateway row's is, on the server
@@ -2499,6 +2547,12 @@ gone, `MoveCodexProvider` moves it to the one Codex is on first (its files
 in magpie's trash), and it resumes there (mrten_95615 on Discord). A WSL
 distro's Codex session is as listed. `TestCodexResumeOnItsProvider`; both
 cases were resumed by a real Codex 0.166.0 in a sandbox `CODEX_HOME`.
+`codex resume <id>` looks only in its own home's `sessions`, so a
+session of another Codex home (`~/.codex-work`, `CodexDirs`) is listed as
+`CODEX_HOME=~/.codex-work codex resume <id>`, every home but `~/.codex`
+while magpie runs with no `CODEX_HOME`, as a Claude Code session names its
+config folder ([`claude_folder.go`](../../internal/sessions/claude_folder.go),
+`TestCodexSessionResumedInItsHome`); `ResumeNow` keeps that prefix.
 
 The Sessions page draws only main sessions on top. A session's subagents are
 folded under its row ("2 subagents"); unfolded, each is a row of its task and

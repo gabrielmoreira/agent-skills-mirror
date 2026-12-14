@@ -93,12 +93,11 @@ its hands, feet, gaze and seat on the scene's real things, said in the scene's c
   Kimodo on PyTorch. Both write the same clip file.
   - `raea make motion "A person waves at the camera" --keys stand.json --seconds 4 --seed 2 -o wave.clip.json` takes about
     8 seconds on a Mac. Say who moves ("A person ..."), as Kimodo's captions do. `--keys` holds the body to poses or
-    places on given frames: `bun sdk/body/tools/between.ts` writes standing keys at both ends, so the act starts and
-    ends where the walks around it can join it.
-  - Each seed is another take, and a take can stand still through its line. `bun sdk/body/tools/makedo.ts SKELETON
-    LIBDIR OUTDIR "wave at the camera" ...` makes a stage's `do` lines with three seeds each, and keeps the take
-    that passes the body's checks and moves most. A seed is a different take on MLX and on PyTorch, because their
-    noise is drawn differently.
+    places on given frames (Kimodo's own constraints format): standing keys at both ends make the act start and
+    end where the walks around it can join it.
+  - Each seed is another take, and a take can stand still through its line. `--seeds N` makes N takes and keeps the
+    one with the lowest score. A seed is a different take on MLX and on PyTorch, because their noise is drawn
+    differently.
   - On a Mac, the first use fetches the motion model (1.1 GB), and the first new line the text encoder (8.8 GB).
   - On Linux and Windows, run `raea setup motion` once first. It needs uv (https://docs.astral.sh/uv) on PATH. It
     makes a Python environment in raea's models folder with PyTorch and upstream Kimodo, then fetches the weights,

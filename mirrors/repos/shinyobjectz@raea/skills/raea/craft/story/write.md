@@ -3,7 +3,7 @@
 **Draft the script first, then the story.** Measured on eight prompts written five ways (docs/story.md, "Measured"):
 a script drafted straight into story data passes its checks and reads worst of all (fewer, more abstract beats, a
 narrator saying what the screen should show); a plain draft read back into story data, checked, and fixed by beat
-reads best, tied with a hard editing pass and well over the plain draft (26 of 32 judge votes). So:
+reads best, tied with a hard editing pass and well over the plain draft (26 of 32 blind-ranking votes). So:
 
 1. Write the script as a screenwriter would: what's on screen and what's said, beat by beat.
 2. Read it back into a story (below), recording only what the script shows: an event with no shown reason gets no
@@ -73,25 +73,5 @@ A story has no length cap: the checks and lenses run over 55 beats or 2,000 alik
 beat a `scene` (consecutive beats with one scene are its shots) and write top-down: the world, then the scenes, then
 the shots a scene at a time, checking each level before the next.
 
-- `stateAt(story, telling, k)` is everything the story holds just before beat k: what the audience knows, open
-  questions, suspense, each value's level, tension, setups not yet paid, wants and needs not yet settled, events not
-  yet shown. It's about the same size at minute 3 or minute 100, so a step that writes or judges beat k (a person, an
-  agent, a model) reads that and the beats around it, never the whole telling.
-- `windowAt(story, telling, k)` is that state plus the events still usable and three beats before and two after, as
-  story lines: what to hand an agent writing the beat between.
-
-## Story lines
-
-`toLines(story)` writes a story as one keyword-led line per value, fact, agent, event and beat, the way Fountain
-writes a screenplay, and `fromLines(text)` reads it back exactly (a broken line says which):
-
-```
-VALUE nerve: afraid / bold
-EVENT pitch: june with tent -- pulls the tent up in one go | because dusk | sets pitched | turns nerve+3 | ends june:need
-BEAT pull: shows pitch | reveals pitched | pays how | feel delight
-  SAYS june (quietly): Okay. // she's talking herself into it
-```
-
-It's for skimming a long story whole, diffing two versions, and anything that writes a story a line at a time. The
-TypeScript stays the story; `toData` / `fromData` are the same story as JSON, with `storySchema()` and a story's own
-`beatSchema(story)` for anything that must answer in that shape.
+A story is also plain JSON: `toData` / `fromData`, with `storySchema()` and a story's own `beatSchema(story)` for
+anything that must answer in that shape (the zoo function `story.extract` answers in it).

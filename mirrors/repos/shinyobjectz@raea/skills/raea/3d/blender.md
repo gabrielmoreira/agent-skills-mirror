@@ -31,7 +31,7 @@ project's `review/NOTES.md` as a gap to build into solids, so the workaround doe
 - Each step is a script in the project's `blender/` folder, run with `raea blender run blender/X.py IN OUT ARGS`
   (or a `.ts` one, below).
   The first time you name a library script that isn't in the project, raea copies it there from
-  `skills/raea/3d/blender/`, with `_step.py` (the arguments, licence sidecar, loading and saving the library's
+  its own library, with `_step.py` (the arguments, licence sidecar, loading and saving the library's
   scripts share) when the folder lacks it. From then on they are the project's scripts, to edit for this project.
 - Re-run the step whenever its source changes. The `.glb` in `media/` is output, never edited by hand.
 - The script reads its arguments after `--` (`sys.argv`). It writes one `.glb` plus the licence sidecar
@@ -102,7 +102,7 @@ Where it reads differently from Python:
 - **An enum Blender works out at the time** (`Curve.fill_mode`: `BOTH` on a 2D curve) takes its static items or any
   other string, so `curve.fill_mode = "BOTH"` type-checks and Blender says whether it fits the data.
 
-## The scripts (`skills/raea/3d/blender/`)
+## The scripts (raea's library, `integrations/blender/sdk/python/library/` in its source)
 
 Points and boxes are in raea's frame (metres, y up, z toward the viewer, the model's own space: the box
 `raea check MODEL.glb` reports).

@@ -71,7 +71,7 @@ last two hold the families with only a Metal, HIP or scoring backend.
 | 10. FP4/FP8 decode | yes | yes | yes | no (affine) | yes |
 | 11. Fused proj. | done [#1783] | done¹ | done¹ | done [#1783] | done [#1783] |
 | 12. Add + norm | done H[#2099] | no (bound <1 %) | yes | done¹ | done [#796] |
-| 13. MoE grouped | done [#605] | done [#1351] M[#2784] | done [#864]; paired C prompt experiment | no (dense) | done [#558] |
+| 13. MoE grouped | done [#605] | done [#1351] M[#2784] | done [#864]; paired C prompt experiment; routed TFQ3 C prefill open | no (dense) | done [#558] |
 | 14. CUDA graphs | done¹ | done [#1786] | done [#2279] (opt-in) | done [#1174] | done [#615] |
 | 15. MTP | done [#1562]; dense C done [#3582] | done [#1925] | done [#1585]; wide C done [#2257] | done [#1385] | done [#997] |
 | 16. DFlash(2) | done [#1465] | yes | done C[#979] (prompt taps only), open M[#3152] | done C¹ M[#879] | yes |
@@ -473,6 +473,12 @@ below; these are estimates for planning a port, not results.
     same fma chain a logit: Nemotron's past 32 rows, and qwen3_5's from 257 rows since [#2499].
     Flash Next on Metal before tensor units groups a decode window's 4-bit experts from five rows up, each
     (row, expert) pair keeping the per-row kernels' sums ([#2784], plan in [#2764]); its shared rounds do not yet.
+
+    Qwen4 CUDA shares Inkling 2's EXL3 group launcher for the shared expert's gate and up projections.
+    At 1–16 rows, compatible 4-, 5- and 6-bit pairs use two launches instead of four. Other widths and
+    tracing keep the separate projections. With TF_QWEN4_CUDA_EXL3_OVERLAP=1, eligible pairs can
+    run alongside routed experts on a second CUDA stream. The mix waits for both streams, with
+    the same per-expert kernels and accumulation order.
 
     The paired-expert prompt path adds an opt-in GLM CUDA experiment: two paired prompt chunks share one grouped route and 128-pair
     block-16 NVFP4 items, with separate per-chunk activations and slot rows (`TF_GLM_PAIR_EXPERTS=1`). Each pair

@@ -2,6 +2,23 @@
 
 A menu of thirteen specific looks. The owner's most repeated correction is that a prototype looks generic and vibe coded. A named world gives every project a point of view before the first screen exists, and it keeps overnight variants from collapsing into one design with three palettes.
 
+## Contents
+
+- [How to use it](#how-to-use-it)
+- [1. Instrument panel](#1-instrument-panel)
+- [2. Field notebook](#2-field-notebook)
+- [3. Hardware synth](#3-hardware-synth)
+- [4. Newsprint](#4-newsprint)
+- [5. Greenhouse](#5-greenhouse)
+- [6. Industrial terminal](#6-industrial-terminal)
+- [7. Clay toy](#7-clay-toy)
+- [8. Travel poster](#8-travel-poster)
+- [9. Blueprint](#9-blueprint)
+- [10. Deep sea](#10-deep-sea)
+- [11. Sticker book](#11-sticker-book)
+- [12. Library and brass](#12-library-and-brass)
+- [13. Swiss grid](#13-swiss-grid)
+
 ## How to use it
 
 1. Pick a world in the core stage by what the product is and the feeling it should leave, not by taste in the moment. Write its name and the tokens under Moment in `project.md`.

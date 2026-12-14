@@ -14,9 +14,14 @@ Swift. Needs `swiftc` (Xcode or a Swift 5.9+ toolchain).
 
 - **Errors**: Swift throws values, and `record` keeps `String(describing: error)` and the error's
   type name: `ScoreError.outOfRange(150)` is recorded as `outOfRange(150)` of type `ScoreError`.
-  Return the same text: `Err(format!("ScoreError: outOfRange({n})"))`. `diff` compares the type
-  and the text (`record --no-messages` compares the type only). The wrapper throws `<Crate>Error` with `typeName` and `message`, so code that
+  Return the same text: `Err(format!("ScoreError: outOfRange({n})"))`. The wrapper throws `<Crate>Error` with `typeName` and `message`, so code that
   catches `ScoreError` itself must catch that instead.
+
+<!-- skillunit:start lang-swift-no-messages -->
+- `diff` compares the type and text by default. With `record --no-messages` it checks the
+  type and any enum case it can parse from the recorded description. A custom description
+  such as `First failure` leaves only the type check.
+<!-- skillunit:end lang-swift-no-messages -->
 - **Traps**: Swift stops the program on `Int` overflow, `!` on `nil`, an index out of range,
   `Int(x)` of a `Double` out of range and division by zero; `record` keeps such a case as a trap
   (`"error_type": "trap"`). The crate builds with `overflow-checks = true` in release, so `a + b`

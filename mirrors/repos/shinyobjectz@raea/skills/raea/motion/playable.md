@@ -50,8 +50,8 @@ import { EndCard, InstallButton, install } from "raea/playable";
 
 - `staticFile()`. Import the file instead (`import icon from "./icon.png"`), and the export carries it in the page.
 - Any URL, `fetch`, XHR or WebSocket. Networks refuse a page that makes a request.
-- Modules that need the native engine: raea/native, raea/ml, raea/character, raea/physics, raea/media,
-  raea/matchmove and raea/modelling.
+- Modules that need the native engine: raea/native, raea/ml, raea/character, raea/physics,
+  raea/modelling, @raea/video/media and @raea/render/matchmove.
 - `<Video>`: footage stays in the video ad. Render a clip as an image sequence if the game needs it.
 - 3D outside what the host draws: meshes (box, sphere, plane, cylinder, cone, torus, capsule, circle, ring), the
   standard, physical and basic materials, perspective and orthographic cameras, the five light kinds, fog, tone

@@ -205,7 +205,9 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   mark and notice would show, `sidebar`, `setSidebar` and `onSidebar` let a page hide and show the app's sidebar with
   its own side panel) and
   `embedLibrary` (the home page). Store each artifact's `onPlace` hash intact and replay it with `goto(hash)`.
-  This preserves a Motion version and watch mode. Clear the previous place on an empty hash.
+  This preserves a Motion version and watch mode or a dashboard card. To edit a dashboard at a card, load the
+  base URL and then call `goto("#traffic")`. An outer iframe created with the card fragment requests a read-only
+  view. Clear the previous place on an empty hash.
   Reference: [docs/spec/embed.md](../../docs/spec/embed.md).
 - `./legacy` (also exported from `.`): the names from before 0.23, when Open Artifacts was "Open Artifact", that
   installs still use. `adoptLegacyEnv(env)` copies each `OPEN_ARTIFACT_*` variable to its `OPEN_ARTIFACTS_*` name when

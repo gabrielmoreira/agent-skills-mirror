@@ -1,8 +1,9 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import pkg from "../package.json";
 import { ResolvedConfig } from "./config";
 import { SessionTracker } from "./services/SessionTracker";
+import { createNativeSkillsExtension } from "./skills/native-skills";
 import { loadPolicyView } from "./services/PolicyIndex";
 import { SkillIndex } from "./services/SkillIndex";
 import {
@@ -42,6 +43,8 @@ import {
   ToolResult,
   verifyEvalRunTool,
   verifyEvalRunSchema,
+  getRoutingStatusSchema,
+  getRoutingStatusTool,
 } from "./tools";
 
 interface ToolDef {
@@ -428,6 +431,18 @@ export async function buildServer(
     handler: () => getEvalReport({}, ctx),
   });
 
+  register(server, {
+    name: "get_routing_status",
+    title: "Get routing manifest status",
+    description: `Read-only validation of the project's inactive shadow routing manifest.
+
+Returns supported schema versions, project identity, generation and one state: absent, unsupported, invalid, stale, mismatch or valid.
+It validates routing-relevant .skillsrc fields, installed rule bodies and generated category-index bytes.
+It never returns rule bodies or filesystem paths and does not activate routing.`,
+    inputSchema: getRoutingStatusSchema,
+    handler: (args) => getRoutingStatusTool(args as Record<string, never>, ctx),
+  });
+
   if (transport === "stdio") {
     register(server, {
       name: "record_decision",
@@ -496,6 +511,10 @@ export async function buildServer(
         ),
     });
   }
+
+  // Native workflow discovery is attach-only: the extension reads canonical
+  // workflow files lazily on each request and never widens the tool surface.
+  createNativeSkillsExtension(config.projectRoot).attach(server);
 
   return server;
 }

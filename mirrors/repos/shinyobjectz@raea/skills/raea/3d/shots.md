@@ -46,8 +46,7 @@ before it says done.
    a wall.
 5. **Clearance.** `raea check SHOT.tsx --only scene.clearance --clearance 0.45` holds the camera 0.45 m (a carried camera) off every solid part on every frame
    (`--clearance 0.15` for a camera on a rig). Glass, decals, volumes and parts under 5 cm are passed over.
-6. **Grade.** `<Grade {...gradeLook("cinematic")} />` from `raea/post_process`: clean, cinematic, gritty or vintage,
-   each a starting point to change (`gradeLook("vintage", { vignette: 0.2 })`).
+6. **Grade.** `<Grade>` from `raea/post_process`, its values chosen for this piece (`bevy/post`).
 7. **Finals** go to `out/shots/NAME.mp4` (or `.png` for a still), long ones on the render farm.
 8. **Sound.** A shot has no music unless the brief asks for it. Its own sounds say more: steam's hiss, a cup set
    down, a room's air (`motion/sound.md`). Music the brief asks for is made for the shot, moving with it

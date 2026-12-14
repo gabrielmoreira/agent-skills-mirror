@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agno-agi/agno` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
+Mirror of `agno-agi/agno` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agno-agi/agno` — 26 default patterns, 0 followed patterns, 14 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 14 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -71,8 +71,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`libs/agno/agno/company/skills/intake/SKILL.md`](libs/agno/agno/company/skills/intake/SKILL.md) |
 | 11 | ✓ | [`libs/agno/agno/company/skills/propose-task/SKILL.md`](libs/agno/agno/company/skills/propose-task/SKILL.md) |
 | 12 | ✓ | [`libs/agno/agno/company/skills/refresh/SKILL.md`](libs/agno/agno/company/skills/refresh/SKILL.md) |
-| 13 | ✓ | [`libs/agno/agno/company/skills/scan-sources/SKILL.md`](libs/agno/agno/company/skills/scan-sources/SKILL.md) |
-| 14 | ✓ | [`libs/agno/agno/company/skills/summary/SKILL.md`](libs/agno/agno/company/skills/summary/SKILL.md) |
+| 13 | ✓ | [`libs/agno/agno/company/skills/report-finding/SKILL.md`](libs/agno/agno/company/skills/report-finding/SKILL.md) |
+| 14 | ✓ | [`libs/agno/agno/company/skills/scan-sources/SKILL.md`](libs/agno/agno/company/skills/scan-sources/SKILL.md) |
+| 15 | ✓ | [`libs/agno/agno/company/skills/summary/SKILL.md`](libs/agno/agno/company/skills/summary/SKILL.md) |
 
 ---
 

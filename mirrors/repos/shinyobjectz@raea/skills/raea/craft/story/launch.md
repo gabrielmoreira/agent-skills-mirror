@@ -31,6 +31,6 @@ than three in four of the better launches (when every beat has `seconds`), and n
 the numbers.
 
 Reach for it with `storynomics` (the customer is the hero) or `pas` on a short one. Hold a top real launch's shape
-against yours with `raea fingerprint` too, never its beats.
+against yours, never its beats.
 
 Source: raea's own measure of the whatships.com launch catalog, docs/story.md ("What it found").

@@ -194,6 +194,19 @@ title menu offers "Open in browser" in place of "Open in new tab", and choosing 
 the place it shows, without the view ticket. You get it declared or not: it carries only the address you framed and
 the place `onPlace` already tells you.
 
+## Dashboard places and embeds
+
+Opening `#traffic` in a browser tab shows the full dashboard at that card. In a running editor, call
+`goto("#traffic")` to navigate. Keep the full fragment from `onPlace`. To embed a read-only card, create the
+outer iframe with the fragment already on its URL. The author marks the wrapper with `id="traffic"` and
+`data-embeddable`. Use `#view-inline` for the whole read-only page. The link keeps the existing access rules.
+
+For a same-origin iframe that points directly to the Data editor, the host can request a read-only view with
+`data-embed-mode="view"` on the iframe. Use `data-embed-mode="edit"` and the bare editor URL for in-place editing
+by a person who already has permission. The frame uses separate session storage and omits comments. Its toolbar
+appears on pointer entry or focus and stays visible for pending changes. Use `?lang=fr-FR` to request a language
+for the editor. See [places and commands](../spec/embed.md).
+
 ## Page context
 
 The person may select something on the page and then type in your chat. Read what they selected, as the owner session,

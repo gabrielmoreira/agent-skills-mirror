@@ -10,12 +10,14 @@ import { pickText } from "@/lib/locale";
 import type { Device, Orientation, Scene, Slide, Theme } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { DeckCanvas, SlideCanvas } from "./slide-canvas";
+import { Zoomed } from "./zoomed";
 
 type Props = {
   slide: Slide;
   slides: Slide[];
   index: number;
   active: boolean;
+  compact: boolean;
   device: Device;
   orientation: Orientation;
   theme: Theme;
@@ -25,18 +27,33 @@ type Props = {
   fontFamily?: string;
   connectedCanvas: boolean;
   scene?: Scene;
-  onSelect: () => void;
-  onDelete: () => void;
-  onDuplicate: () => void;
+  /** False while the row is far outside a long list: the row stays, its drawing waits. */
+  preview: boolean;
+  onSelect: (id: string) => void;
+  onDelete: (id: string) => void;
+  onDuplicate: (id: string) => void;
 };
 
-const THUMB_W = 60;
+const OWN_PROPS = [
+  "slide", "index", "active", "compact", "device", "orientation", "theme", "locale", "appName", "appIcon",
+  "fontFamily", "connectedCanvas", "scene", "preview", "onSelect", "onDelete", "onDuplicate",
+] as const satisfies readonly (keyof Props)[];
 
-export function SlideThumb({
+// `slides` is a new array after every edit. A thumbnail only draws its own
+// screen (and, on a connected canvas, what its neighbours push across the
+// edges), so editing one screen re-renders one or three rows, not all of them.
+function sameThumb(a: Props, b: Props) {
+  if (OWN_PROPS.some((key) => a[key] !== b[key]) || a.slides.length !== b.slides.length) return false;
+  if (!a.connectedCanvas) return true;
+  return a.slides[a.index - 1] === b.slides[b.index - 1] && a.slides[a.index + 1] === b.slides[b.index + 1];
+}
+
+export const SlideThumb = React.memo(function SlideThumb({
   slide,
   slides,
   index,
   active,
+  compact,
   device,
   orientation,
   theme,
@@ -46,6 +63,7 @@ export function SlideThumb({
   fontFamily,
   connectedCanvas,
   scene,
+  preview,
   onSelect,
   onDelete,
   onDuplicate,
@@ -57,9 +75,10 @@ export function SlideThumb({
   });
 
   const { cW, cH } = canvasSize(device, orientation);
+  const thumbWidth = compact ? 36 : 60;
   const aspect = cW / cH;
-  const tileH = Math.max(34, Math.min(120, Math.round(THUMB_W / aspect)));
-  const scale = THUMB_W / cW;
+  const tileH = Math.max(34, Math.min(120, Math.round(thumbWidth / aspect)));
+  const scale = thumbWidth / cW;
   const start = connectedCanvas ? Math.max(0, index - 1) : index;
   const visibleSlides = connectedCanvas ? slides.slice(start, Math.min(slides.length, index + 2)) : [slide];
   const localIndex = index - start;
@@ -74,14 +93,15 @@ export function SlideThumb({
     <div
       ref={setNodeRef}
       style={style}
+      data-slide-id={slide.id}
       className={cn(
-        "group relative flex items-stretch gap-2 rounded-lg border bg-card p-1.5 transition-all hover:border-foreground/30 hover:bg-accent",
-        active && "border-primary ring-1 ring-primary",
+        "group relative flex shrink-0 items-stretch gap-2 max-lg:w-60 rounded-lg border bg-card p-1.5 transition-all hover:border-foreground/30 hover:bg-accent",
+        active && "border-blue-500 bg-blue-50/50 ring-1 ring-blue-500 dark:bg-blue-950/30",
       )}
     >
       <button
         type="button"
-        className="flex w-3 cursor-grab items-center justify-center text-muted-foreground/60 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring active:cursor-grabbing"
+        className="hit-area flex w-5 touch-none cursor-grab lg:w-3 items-center justify-center text-muted-foreground/60 hover:text-foreground focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring active:cursor-grabbing"
         {...attributes}
         {...listeners}
         aria-label={`Reorder screen ${index + 1} (press space, then arrow keys)`}
@@ -91,62 +111,57 @@ export function SlideThumb({
 
       <button
         type="button"
-        onClick={onSelect}
+        aria-current={active ? "true" : undefined}
+        onClick={() => onSelect(slide.id)}
         className="flex flex-1 items-center gap-3 overflow-hidden text-left"
       >
         <div
           aria-hidden
           className="relative shrink-0 overflow-hidden rounded border bg-muted"
-          style={{ width: THUMB_W, height: tileH }}
+          style={{ width: thumbWidth, height: tileH }}
         >
-          <div
-            style={{
-              width: cW * visibleSlides.length,
-              height: cH,
-              position: "absolute",
-              top: 0,
-              left: -localIndex * cW * scale,
-              transformOrigin: "top left",
-              transform: `scale(${scale})`,
-              pointerEvents: "none",
-            }}
-          >
-            {connectedCanvas ? (
-              <DeckCanvas
-                slides={visibleSlides}
-                device={device}
-                orientation={orientation}
-                theme={theme}
-                locale={locale}
-                appName={appName}
-                appIcon={appIcon}
-                fontFamily={fontFamily}
-                connectedCanvas
-                editable={false}
-                scene={scene}
-                stripStart={start}
-                stripCount={slides.length}
-              />
-            ) : (
-              <SlideCanvas
-                slide={slide}
-                device={device}
-                orientation={orientation}
-                theme={theme}
-                locale={locale}
-                appName={appName}
-                appIcon={appIcon}
-                fontFamily={fontFamily}
-                editable={false}
-                scene={scene}
-                stripIndex={index}
-                stripCount={slides.length}
-              />
-            )}
-          </div>
+          {preview && (
+            <Zoomed
+              zoom={scale}
+              style={{ width: cW * visibleSlides.length, height: cH, left: -localIndex * cW, pointerEvents: "none" }}
+            >
+              {connectedCanvas ? (
+                <DeckCanvas
+                  slides={visibleSlides}
+                  device={device}
+                  orientation={orientation}
+                  theme={theme}
+                  locale={locale}
+                  appName={appName}
+                  appIcon={appIcon}
+                  fontFamily={fontFamily}
+                  connectedCanvas
+                  editable={false}
+                  scene={scene}
+                  stripStart={start}
+                  stripCount={slides.length}
+                />
+              ) : (
+                <SlideCanvas
+                  slide={slide}
+                  device={device}
+                  orientation={orientation}
+                  theme={theme}
+                  locale={locale}
+                  appName={appName}
+                  appIcon={appIcon}
+                  fontFamily={fontFamily}
+                  editable={false}
+                  scene={scene}
+                  stripIndex={index}
+                  stripCount={slides.length}
+                />
+              )}
+            </Zoomed>
+          )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+          <span className="truncate text-xs font-medium text-muted-foreground">
             {`Screen ${index + 1} · ${layoutLabel(slide.layout, device)}`}
           </span>
           <span className="truncate text-sm font-medium leading-tight">
@@ -155,7 +170,7 @@ export function SlideThumb({
             )}
           </span>
           {label ? (
-            <span className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+            <span className="truncate text-xs uppercase tracking-wide text-muted-foreground">
               {label}
             </span>
           ) : null}
@@ -168,8 +183,8 @@ export function SlideThumb({
           type="button"
           size="icon"
           variant="ghost"
-          className="h-6 w-6"
-          onClick={onDuplicate}
+          className="h-8 w-8 lg:h-6 lg:w-6"
+          onClick={() => onDuplicate(slide.id)}
           aria-label={`Duplicate screen ${index + 1}`}
           title="Duplicate screen"
         >
@@ -179,8 +194,8 @@ export function SlideThumb({
           type="button"
           size="icon"
           variant="ghost"
-          className="h-6 w-6 hover:text-destructive"
-          onClick={onDelete}
+          className="h-8 w-8 lg:h-6 lg:w-6 hover:text-destructive"
+          onClick={() => onDelete(slide.id)}
           aria-label={`Delete screen ${index + 1}`}
           title="Delete screen (undoable)"
         >
@@ -189,4 +204,4 @@ export function SlideThumb({
       </div>
     </div>
   );
-}
+}, sameThumb);

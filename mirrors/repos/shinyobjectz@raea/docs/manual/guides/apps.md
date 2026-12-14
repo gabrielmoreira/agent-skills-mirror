@@ -1,8 +1,8 @@
 ---
 title: "Apps on the web target"
-summary: "Write a desktop app as one React file, drawn by Blitz on Bevy, check it headless with scripted steps, and bundle it as a Mac app."
+summary: "Write an app as one React file, drawn by Blitz on Bevy, and check it headless with scripted steps."
 order: 3
-sources: ["docs/targets.feature", "apps/targets/src", "sdk/ui/src/app.ts"]
+sources: ["apps/targets/src", "sdk/ui/src/app.ts"]
 ---
 
 An app is a React file with a default export: DOM elements, with inline `style` or Tailwind `className`, on raea's
@@ -49,14 +49,12 @@ Say the window in the app's own file, as a literal:
 export const app = { title: "Notes", size: [480, 640], minSize: [360, 480] };
 ```
 
-With no `app` export, the window is 800 by 600 and takes the file's name.
+With no `app` export, the window is 800 by 600.
 
-## Run, check and bundle
+## Check it
 
 ```sh
-raea app run signin.tsx                       # opens it in a window
 raea app check signin.tsx --png out/          # runs it headless and writes a PNG after each step
-raea app bundle signin.tsx -o SignIn.app      # makes a Mac app
 ```
 
 Give the check its input as steps in the app's file, finding elements by `data-testid`:
@@ -67,16 +65,6 @@ export const steps = [{ press: "email" }, { type: "ada@example.com", into: "emai
 
 or as `--script steps.json`. The check writes `00-mount.png`, then a PNG after each step, and `tree.json` with each
 element's role, label, text and box. Read the PNGs. The check passes when the page draws every step without an error.
-
-## Signing
-
-`raea app bundle` signs ad hoc unless you give it your own identity:
-
-```sh
-raea app bundle signin.tsx -o SignIn.app --identity "Developer ID Application: Your Name (TEAMID)" --notarize PROFILE
-```
-
-`PROFILE` is a `notarytool` keychain profile. raea always signs with your identity, never its own.
 
 ## Host calls
 

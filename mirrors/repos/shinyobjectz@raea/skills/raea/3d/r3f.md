@@ -6,7 +6,8 @@ render, a live play and the web export alike. Use these when the work starts as 
 in, an R3F scene, drei helpers, a TSL node material, a shader written for three. A new scene made from nothing is
 plainer in raea's own components (`bevy/scene`).
 
-Both need the project's own three (and React Three Fiber for `<R3F>`):
+Both need the project's own three, and React Three Fiber for `<R3F>` and for anything from `raea/r3f` (`tslPass`
+included: the module loads Fiber):
 
 ```bash
 raea add three@0.185.0 @react-three/fiber@9.8.2   # and @react-three/drei, @react-three/postprocessing when used

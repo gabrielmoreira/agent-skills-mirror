@@ -17,9 +17,11 @@ running on this machine (its host answers). **PAGE**: needs the person's feed op
 person can do it. Every PAGE step says what a headless agent does instead.
 
 ## 0. First, every time: which workspace, which project — HEADLESS
-<!-- sources: apps/workspace/src engine/cli/src -->
+<!-- sources: apps/workspace/src apps/cli/src -->
 
-Before you write, render or generate anything, settle where the work belongs, and keep it all there. Agents most often
+A one-off test in a bare folder (a scene to try something, kept nowhere) needs none of this: `raea add` and `raea
+render` work there, and `raea workspace --json` refusing ("not in a workspace") is expected. Before you write,
+render or generate anything else, settle where the work belongs, and keep it all there. Agents most often
 go wrong by starting to make things first and finding a home for them later, or never.
 1. **The workspace.** `raea workspace --json` says which one you're in. The workspaces are the folders under raea.root
    (`git config --global raea.root`). If you're in none, or not the one this work is for (the studio or client it's
@@ -63,7 +65,7 @@ In the raea app, a chat opened from a project's feed is already in its workspace
 person's request turns out to be for another project partway through, stop, say so, and move to it before going on.
 
 ## 1. Install (once) — HEADLESS
-<!-- sources: tools/release.sh engine/cli/src/skill.rs -->
+<!-- sources: tools/release.sh apps/cli/src/skill.rs -->
 
 - macOS (Apple Silicon) or Linux (x86_64): `curl -fsSL https://raea.io/install | sh`. Windows 10 or 11, in
   PowerShell: `irm https://raea.io/install.ps1 | iex`. Either puts `raea` under `~/.raea`, puts it on your PATH, and
@@ -73,8 +75,8 @@ person's request turns out to be for another project partway through, stop, say 
   `--pin quieter` (any move) adds a `/quieter` that loads one move. It also adds raea's hooks to that agent (after a
   turn ends, `raea check --at done` holds you once for an ERROR still standing; media opened in the Mac's viewer goes
   to `raea show` instead, once) and the Blender MCP server; `--no-hooks` and `--no-mcp` leave them out. In Claude Code
-  the skill and hooks also come as a plugin: `/plugin install raea --marketplace shinyobjectz/raea-skills`.
-- This file's front matter names the raea it shipped with (`version:`). If `raea --version` prints another, read
+  the skill and hooks also come as a plugin: `/plugin install raea --marketplace shinyobjectz/raea`.
+- This file's front matter names the raea it shipped with (`raea-tested-against:`). If `raea --version` prints another, read
   `raea skill` instead: it is this skill as your raea ships it.
 - From a checkout of the repository: `cargo build --release -p raea-cli`; the binary is `target/release/raea`.
 - Optional settings live in `~/.raea/env` (`docs/settings.md`). Rendering needs none of them.
@@ -87,7 +89,7 @@ Generated from the code by `tools/skills.sh gen`, so they're current. Read the o
 - [reference/files.md](reference/files.md): a workspace's and a project's files, what lives in `~/.raea`, and each
   spec's fields (brief.ts, NAME.script.ts, taste.ts, NAME.parts.ts).
 - [reference/sdk.md](reference/sdk.md): what each `raea` import gives a composition.
-- [reference/app.md](reference/app.md): driving the raea app's window over MCP, as a person would (HOST).
+- [reference/app.md](reference/app.md): driving a headless page host over MCP, as a person would (HOST).
 - [reference/platforms.md](reference/platforms.md): each network the app publishes to: shapes, lengths, file and
   caption limits, and where its interface covers the frame.
 
@@ -114,15 +116,14 @@ task needs.
 | an app's interface | [apps.md](apps.md) |
 | generated images, video, sound or meshes | [gen.md](gen.md) |
 | the export, the share copy, platform specs, posting a deliverable | [delivery.md](delivery.md) |
-| working with the person in the raea app: the feed, rules, the editor, boards | [collaborate.md](collaborate.md) |
+| working with the person in the raea app: the feed, rules, their notes and marks (a box on a sound), the editor, boards | [collaborate.md](collaborate.md) |
 | planning the work and keeping its tasks: the brief's plan, the person's to-do list | [plan.md](plan.md) |
-| checking a cut against the person's taste and rules, reading their notes on a sound, or teaching their fingerprint | [fingerprint.md](fingerprint.md) |
-| a story as data: who wants what, what happens and why, each cut's beats, checked, sampled and scored before anything is drawn (raea/story) | [craft/story/router.md](craft/story/router.md) |
+| a story as data: who wants what, what happens and why, each cut's beats, a draft read back, checked and scored before anything is drawn (raea/story) | [craft/story/router.md](craft/story/router.md) |
 
 Across all of them, `craft/`: [craft/ROUTER.md](craft/ROUTER.md) is how to decide what to make (the order of work and
 reading notes); [craft/floor.md](craft/floor.md) is read right before every edit; `craft/modes/` says what a pitch,
 an explain, a story, a game or a tool has to do; `craft/verbs/` has one file per move a note asks for;
-[craft/verbs/critique.md](craft/verbs/critique.md) is how a critique is judged and ranked. `craft/story/` is stories as data: a router, how to write, check, sample and score one, and a page per framework (McKee, the story spine, Storynomics, PAS, Campbell, Vogler, Harmon, Save the Cat, Kishōtenketsu, Propp, Bernays, and the launch film with priors measured on 156 real launch pairs).
+[craft/verbs/critique.md](craft/verbs/critique.md) is how a critique is judged and ranked. `craft/story/` is stories as data: a router, how to write, check and score one, and a page per framework (McKee, the story spine, Storynomics, PAS, Campbell, Vogler, Harmon, Save the Cat, Kishōtenketsu, Propp, Bernays, and the launch film with priors measured on 156 real launch pairs).
 
 ## 2. The workspace and its projects — HEADLESS
 <!-- sources: apps/workspace/src -->
@@ -145,7 +146,7 @@ its client's board.
   layout), renders in `out/`.
 
 ## 3. Read before you make — HEADLESS
-<!-- sources: engine/cli/src/guide.rs apps/workspace/src engine/core/facts/src/brief -->
+<!-- sources: apps/cli/src/guide.rs apps/workspace/src engine/core/facts/src/brief -->
 
 - `raea context .` in the project prints everything to read first, in order: the person's taste
   (`~/.raea/taste/taste.ts`; a line there beats any guide's default), the workspace's taste, the brief, the look, the
@@ -159,7 +160,8 @@ its client's board.
 - Standing decisions are taste lines: the person's taste, the workspace's `taste.ts` and the project's `taste.ts` hold
   what holds for every piece (the delivery spec, the loudness, "always 9:16", "words never cover the action"). A line
   says it in words and, when something can hold it, names its check: one of raea's forms or checks by name with its
-  values, or a `.ts` check written with `raea/check` (craft/ROUTER.md, step 7). Work to them. Add or change one only
+  values, or a `.ts` check written with `raea/check` (craft/ROUTER.md, step 7;
+  `raea guide checks/NAME.ts` prints a worked one). Work to them. Add or change one only
   when the person says so: `rule_add` in the app, or a line in the project's (or workspace's) `taste.ts`.
   `raea check EDIT.tsx` runs every line that applies over its frames, then raea's floor on its newest render, and
   says what waits for a render.
@@ -186,7 +188,7 @@ its client's board.
   `raea guide router` once for the order of work.
 
 ## 4. Make an item — HEADLESS
-<!-- sources: sdk/raea/src/index.tsx sdk/raea/src/3d.tsx apps/direction/src/findings.rs apps/fingerprint/src engine/systems/fingerprint/src -->
+<!-- sources: sdk/raea/src/index.tsx sdk/raea/src/3d.tsx apps/direction/src/check.rs -->
 
 One `.tsx` file whose root registers compositions (`raea init` in a footage project writes the files to start from):
 
@@ -242,22 +244,6 @@ ENTRY` sets it against an earlier entry, and `--json` is for a script. Read it b
 say what it lists rather than "looks good". A render with an error exits 1; when the person accepts one, `raea render
 ... --despite CHECK "why"` lets it through.
 
-The person's fingerprint is what raea has learned of their eye on this machine, from their notes, marks and
-approvals: context to read before you make the piece, not a grade after it. `raea fingerprint report` says what each
-axis has learned, in the person's own words; `raea fingerprint which out/piece.mp4` names the fingerprint for this
-piece (the project's, the workspace's, then the person's own) and why. `raea fingerprint score` is a report for the
-person when they ask for one, never a gate on your work.
-[fingerprint.md](fingerprint.md) has the rest: the person's rules, reading a note's box on the sound, teaching the
-fingerprint, and keeping one with a project.
-`raea fingerprint report` says what each axis has learned and what it can't judge yet. A fingerprint's axes are
-~/.raea/fingerprints/NAME/fingerprint.ts, typed by `raea/fingerprint`: add, remove or reword an axis there, never its
-evidence. A script or brief scores on text axes only, and raea's own axes read pictures and sound, so a script scores
-only once the person has added an axis that reads text.
-
-When the person says a project is finished,
-`raea fingerprint postmortem PROJECT` asks them at most ten yes/no questions in the app about what the fingerprint is
-least sure of. Once they've answered, `--tally` makes the answers evidence.
-
 When a frame looks wrong (black, washed out, a shadow cut off, a glow missing, a part gone) or a command prints an
 error, look it up before guessing: `raea fix "what you see"`, or the error text in quotes (`--domain bevy`, `blender`,
 `threejs`, `shaders` or `ffmpeg` narrows it). Entries marked `raea` were found and fixed in raea work; numbered ones
@@ -266,7 +252,7 @@ come from community skills and docs and weren't checked in raea, so confirm the 
 `raea guide rendering` covers stills, the check, bitrate and quality; `raea guide critique` covers judging the rest.
 
 ## 5. Show it and read the notes — PAGE, PERSON
-<!-- sources: skills/skills/raea/reference/feed.md -->
+<!-- sources: skills/raea/reference/feed.md -->
 
 - In the raea app, post the render to the project's feed with `feed_post` (a watch, look, listen or play item); the
   person watches, plays and leaves notes on it there (PERSON). `feed_items` reads the items and their notes.
@@ -351,7 +337,7 @@ come from community skills and docs and weren't checked in raea, so confirm the 
   before you touch the composition. Answer in their words, and never name the move to them.
 
 ## 6. The next version — HEADLESS, then PAGE
-<!-- sources: skills/skills/raea/reference/feed.md -->
+<!-- sources: skills/raea/reference/feed.md -->
 
 - Change the composition under the person's hand edits (the `edit` segments and `<Nudge>` props the app writes; see
   `raea guide rendering`), render again and check again.
@@ -366,7 +352,7 @@ come from community skills and docs and weren't checked in raea, so confirm the 
   new edit.
 
 ## 7. Deliver — HEADLESS
-<!-- sources: runtime/export/src -->
+<!-- sources: engine/runtime/export/src -->
 
 - The delivered file: `--quality master` for motion graphics and type, `--quality high` for a film. A version made
   for notes takes no `--quality` flag (a fifth of the bytes for the same picture: `raea guide rendering`). Name files
@@ -383,17 +369,14 @@ come from community skills and docs and weren't checked in raea, so confirm the 
 <!-- sources: apps/targets/src sdk/ui/src/app.ts -->
 
 An app is a React file with a default export: DOM elements, inline `style` or Tailwind `className`, on @raea/ui. It
-runs on the web target, Blitz on Bevy: a desktop window that draws every pixel itself (neither the OS's widgets nor a
+runs on the web target, Blitz on Bevy: a page that draws every pixel itself (neither the OS's widgets nor a
 browser) with a browser engine, so all of CSS (grid included), CSS transitions, web npm UI packages and the 3D world.
 A composition or a game stays a composition; an app is an application's interface.
 
 - Say its window in the app's own file, as a literal (anything else is refused at its line):
   `export const app = { title: "Notes", size: [480, 640], minSize: [360, 480] };`. With no `app` export the window is
-  800 by 600 and takes the file's name.
-- The verbs: `raea app run app.tsx` opens it in a window; `raea app check app.tsx` runs it headless;
-  `raea app bundle app.tsx -o Notes.app` makes a Mac app. `raea app bundle` signs ad hoc unless you give
-  `--identity "Developer ID Application: ..."` (or RAEA_SIGN_IDENTITY) and `--notarize PROFILE` (a notarytool
-  keychain profile): it always signs with your own identity, never raea's.
+  800 by 600.
+- The verb: `raea app check app.tsx` runs it headless.
 - Check before you show it. Give the app its input as `export const steps = [{ press: "add" }, { type: "Ada", into: "name" }, { key: "Tab" }, { wheel: "list", dy: 120 }, { frames: 30 }];`
   (elements by `data-testid`), or as `--script steps.json`. `raea app check app.tsx --png out/` writes a PNG after
   the mount and after each step (00-mount.png, 01-press-add.png, ...) and tree.json (each element's role, label,

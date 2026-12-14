@@ -31,16 +31,22 @@ even when they open a link.
 
 ## A connector's access
 
-**A connector's access.** Each connector's group in Sources has *Load data using*: *Each viewer*, the default, where
-only the owner's page loads its queries, or *Your access*, which only the owner can pick, on their own page. With Your
+**A connector's access.** Each connector's group in Sources has *Load data using*. *Their access* (shown as *Each viewer*), the default, is where
+only the owner's page loads its queries. Only the owner can pick *Your access* on their own page. With Your
 access their computer approves the exact calls the dashboard's datasets on that connector make, as written, and runs
 them for anyone who opens the dashboard; a filter's `{{blank}}` stays open to the values its `rules` allow. An answer
 is kept and handed out again for at least five minutes. A loader's further `call(...)` is not approved, so its reader
 sees no data there. The pick is `shared.<connector>` in `dash/settings` (who shared, and when): read it, never write
-it, since the approval itself lives on the owner's computer, beside `connectors.json`. When a query on a shared
-connector changes, the owner's page says the connector has queries not shared yet and offers Share, and until they
-press it the query fails for them as it does for everyone. Before you add or change a query on a shared connector,
+it, since the approval itself lives on the owner's computer, beside `connectors.json`. When the owner saves a query from Sources, an existing approval can follow that edit alone.
+If the approval changed meanwhile, sharing stopped, or another query changed outside Sources, saving the
+document still works. Review the pending calls in Sources. Only Share approves new or externally edited
+calls. Choosing Their access removes the owner's shared access. Before you add or change a query on a shared connector,
 tell the person that everyone with a link will see its answers once they share it.
+
+The Share panel calls out a visible unpublished draft first. Its Publish button uses the same checks as the
+editor, including confirmation when another person's work is in the draft. Otherwise, the panel names people
+sharing query results and can take the owner to Sources for a connector readers may lack. In Sources, open
+a query to see which parameter values viewers can vary. Review the full rules before sharing.
 
 ## Published to a cloud host
 
@@ -61,10 +67,23 @@ value, or a loader's further call, sees no data there.
 
 ## Inside another page
 
-To show the dashboard read-only inside another page, put its address with `#view-inline` at the end in an
-`<iframe>`. In a frame that address has no toolbar, comments or requests, saves nothing (a page script's writes are
-refused) and keeps its own address when the page sets a link; data still loads and filters still work. Opened on its
-own, the same address is the full dashboard.
+To link directly to a chart, add its wrapper id to the browser link, for example `#traffic`. Use the
+reader's authorized URL. A fragment grants no additional access. In a supporting iframe the viewer isolates
+the card marked `data-embeddable`, including its caption and key. A normal tab shows the dashboard at the card.
+Use `#view-inline` in an iframe for the whole page. Reserve `#view-pieces` for a host displaying pieces.
+
+Readers can still load data and change filters in these read-only views. Saves are rejected and the viewer
+keeps the original link. It omits editing tools, comments and requests. A host can also request this mode
+on its own same-origin iframe with `data-embed-mode="view"`. To edit in a frame instead, start at the plain URL
+with `data-embed-mode="edit"`. This keeps each user's existing permissions. The toolbar appears on hover or
+focus and stays visible for pending changes. Editing in a frame leaves comments off and uses separate tab storage.
+
+## Showing someone a view
+
+In the people menu, choose a reader to see their current tab and scroll position. An editor can choose
+**Follow me** to invite the room. People who are typing can accept when ready. Scrolling, touching the page
+or pressing Escape ends following. A person can also watch the agent's edits while it works. Following changes
+the view only. It doesn't give anyone the other person's connector access.
 
 ## Exports
 

@@ -17,9 +17,20 @@ one in WSL. The download is Anthropic's native build from
 `downloads.claude.ai/claude-code-releases`, the "latest" channel, as
 `claude.ai/install.sh` takes it: the release's `manifest.json` gives the
 platform's SHA-256 and size, and a build that doesn't match both is not
-kept. It is only made when the user asks (`magpie claude-code install`, or
-yes to `magpie accounts add claude`'s offer on a machine without one), for
-a server or a container (Jorben on Discord). It is not on PATH and stands
+kept. It is made for a machine without Claude Code, a server or a
+container (Jorben on Discord): by `magpie claude-code install`, by yes to
+`magpie accounts add claude`'s offer, by a Claude sign-in in the window
+(`cliFor("claude")`, Kabubu01 on X), and, for an account that never ran
+that sign-in, by `provider.FetchClaudeCode` (Alex on Discord, in Docker):
+the window starts it when a Claude account is added by setup-token or
+import, and `claudeToRun` when a run or an account's test finds no Claude
+Code. That run is answered 503 with `claudeMissingSaid`, "magpie is
+downloading…" or the download's failure; routing reads it as a full
+room's (`claudeNoRoom`), so no Claude account rests and another provider
+in a group answers. One download runs at a time (`claude_code_fetch.go`):
+a sign-in waits for the one under way, and after one ends
+`FetchClaudeCode` starts no other for `claudeCodeRetry` (10 minutes), so
+a failing download isn't asked again for every request. It is not on PATH and stands
 in for no agent. It doesn't update itself (every run magpie starts sets
 `DISABLE_AUTOUPDATER`), so the serving magpie keeps it current
 (`claudecode.KeepCurrent`, a `WhileServing` loop): a minute after it
@@ -30,7 +41,12 @@ next look, not at once, as a run being started may hold its path;
 magpie downloaded none, when the machine has its own `claude`, or when
 `DISABLE_AUTOUPDATER` is set for magpie (alextjy on Discord: a container's
 download stayed at its first version across image updates). A failed look
-keeps the download as it is and is logged.
+keeps the download as it is and is logged. `KeepCurrent`'s look and a
+download for an account just added can fall in the same minute, and both
+put the same release in place of one that doesn't load the tap: installs
+in one process take turns (`claudecode.installing`), one whose version
+is already in place takes it as it is, and each process writes its own
+`claude.part-<pid>`, which `prune` leaves alone.
 
 With Claude's accounts kept apart from Claude Code (`provider.ClaudeIsolated`,
 #9811), no run is in the user's own `~/.claude`: every account, the first
@@ -296,6 +312,22 @@ A call the turn makes anyway is answered at once with an error result
 (`mcpCall`), `toolStart` treats it as Claude Code's own call, and the
 client never sees it. A named `tool_choice` still offers only that tool.
 `TestClaudeToolChoiceNoneKeepsTheTools` holds it.
+
+A compaction (`compacting`) that names no tool and requires none
+(`compactsInWords`) may call none either: Claude Code's `/compact` sends
+its conversation's tools with no `tool_choice` and reads the summary back
+from the reply's text. The interactive mode types the ask pasted, after
+the tool calls and results since the last reply, and Claude Code 2.1.333
+wraps a paste in `<pasted_content>`, acting on instructions inside one
+only where the user's own words outside it say so. The run's Opus 5.5
+took the ask for quoted material and went on with the conversation's
+task, calling the client's Bash; the reply had no text and every
+`/compact` of that conversation failed with "summarization produced empty
+response" (2026-12-01). The run is told after the caller's instructions
+that the ask is the user's own and wants text only (`compactInWordsAsk`,
+through `toolChoiceAsk`, so the `-p` prompt has it too), and a call it
+makes anyway is refused as under `tool_choice` none.
+`TestClaudeCompactionAnswersInWords` holds it.
 
 The run's MCP server is magpie itself (`magpie claude-mcp-helper`,
 `internal/tuitools`), which hands each tool call back to the gateway
@@ -566,8 +598,8 @@ reply told this way has no words or thinking: the model's text before
 its call is lost to the client.
 
 Such a reply is told before anything in the transcript says what its
-message cost, and with no tap (Claude Code 2.1.339 to 2.1.341 ignore
-`--preload`, #9445; magpie's own download is held at 2.1.337 for it,
+message cost, and with no tap (Claude Code 2.1.339 and later ignore
+`--preload`, 2.1.346 too, #9445; magpie's own download is held at 2.1.337 for it,
 see "Which Claude Code runs") nothing else did: it went out with no usage, so the
 Requests list showed no tokens, cache or cost, New-API counted the
 prompt itself, and the message's counts came a reply later as that
@@ -603,6 +635,29 @@ Anthropic, Chat and Responses; `TestClaudeTUICallUsageLateStatus`;
 with `MAGPIE_REAL_PACE`, which bills every message's prompt to its own
 reply and its output once). The status line has no message id, so the
 usage is matched by time and by prompt alone.
+
+With no tap, the allowance went untold as well: a setup-token account,
+whose `/usage` can't be read, kept the card of its last tapped reply for
+days, while its requests went through (DD on Discord, #5012). The status
+line says it too, in `rate_limits`: `five_hour` and `seven_day`, each
+with `used_percentage` (to a tenth) and `resets_at`. Claude Code fills
+them from the `anthropic-ratelimit-unified-*` headers of the replies of
+this run only (2.1.316's source; 2.1.346 with `CLAUDE_CODE_OAUTH_TOKEN`
+against a stand-in), and leaves out a window whose reset has passed.
+`claude-status-helper` keeps them beside the usage, and the reader
+tells each window that changed on as a `magpie_status` line of its own
+with `rate_limit_info: {unifiedWindows: {five_hour: {utilization,
+resetsAt}, …}}`. The line is drawn again and again with the same
+windows, which change only as a reply tells them, so a window told
+again as it was would be an old reading told as new: it isn't. The
+bridge keeps it as it keeps a `rate_limit_event` (`noteLimits`, the same
+account check and reading claim), with no status, so nothing is taken
+as refused, and without ending the message that streams on (an envelope
+that isn't a message's settles a message told whole first). A tapped run
+reads no status line at all, so the tap's headers, to four places, are
+never followed by the status line's tenths
+(`TestStatusLineTellsAllowance`, `TestClaudeStatusLineTellsAllowance`).
+Claude Code in WSL has no status line here, so it still tells none.
 
 Whatever the path, a reply never stops on `tool_use` without a
 `tool_use` block. A message told whole that stops on `tool_use` but
@@ -1404,11 +1459,12 @@ was kept is an hour's). Until 11-07 every run was given 1h whatever the pick
 `TestClaudeOverageStartsWithoutPickAtFiveMinutes`. Every `savedSession`
 carries its run's `cachePrefix`: the shelf's (`shelve`), and the branches
 cut from a live run's session for a fork's turn (`branch`), a turn sent
-again while its run is busy (`retryBranch`) and the turn after the
+again while its run is busy (`retryBranch`), a new turn after a reply its
+run went on from with another (`turnBranch`) and the turn after the
 interactive mode's side question (`branchAt`). Up to v0.1.3266 the three
-branches carried none, and their runs went back to an hour under a 5m
-pick (linkaww); `everyRunKept5m` in the fork, busy-retry and side
-question tests.
+branches then made carried none, and their runs went back to an hour
+under a 5m pick (linkaww); `everyRunKept5m` in the fork, busy-retry, turn
+branch and side question tests.
 
 `branch` also takes a side request that sends the conversation whole with the
 calls its run still waits on dropped, and the words before them kept: Claude
@@ -1621,6 +1677,28 @@ the first message, where its mark holds. Tested by
 `TestClaudeTUIConversationKeepsItsInstructionsWhereTheFirstAskHadThem` and
 `TestClaudeTUIResumedSessionIsGivenItsInstructions`.
 
+The messages of such a first turn missed the cache too. Its run is let go
+once answered (`ended`: a one-off ask has no next turn, and its Claude Code
+kept idle would push the conversations' own out), and with it went its
+session, so the conversation's second turn found nothing to go on from: a
+new run was told the conversation anew, in `-p` as one message where the
+first run had the first turn alone, in the interactive mode as a transcript
+`replaySession` wrote, neither the bytes the first run had sent. That run
+read the system prompt alone from the cache and wrote the rest, while a turn
+after a tool call (its run kept) read it all (connect_kai on X, #10046: 0
+read and 10,930 written, on both `/v1/chat/completions` and
+`/v1/messages`). The run is still let go, but its session is shelved under
+the key its next turn comes by (`shelveOneOff`), so that turn resumes it
+(`unshelve`) told only its own messages, and Claude Code sends the first
+turn's lines as the first run sent them. Most one-off asks are never
+followed: their sessions (`savedSession.oneOff`, kept in
+`claude-shelf.json`) take `oneOffShelfMost` places of the shelf at most and
+are let go before any conversation's (`trimShelf`).
+`TestClaudeFollowUpOfAOneOffFirstTurnGoesOnFromItsSession` (both modes,
+both protocols: the second run resumes the first run's session, whose file
+begins with the bytes the first run wrote, and is told the new turn alone)
+and `TestClaudeOneOffSessionsKeepConversationsOnTheShelf`.
+
 A Codex thread's instructions carry its collaboration mode (a
 `<collaboration_mode>` part of a developer message: Default or Plan).
 The Responses read lifts the developer messages before the first reply
@@ -1672,7 +1750,7 @@ history to the 1h cache at 2×.
    sent `initialize` first, which Claude Code answers only once it has
    loaded the session; one that can't load it exits 1 ("No conversation
    found with session ID") without answering. `start` then lets the
-   session go and goes on to step 4 in the same request, logged "Claude
+   session go and goes on to step 5 in the same request, logged "Claude
    Code could not go on from the conversation's saved session". Before,
    the turn got 502 "Claude Code ended" with the safety context set, and
    an empty reply without it.
@@ -1692,7 +1770,48 @@ history to the 1h cache at 2×.
    `backLine`), the session can't be copied, the client places its own
    cache marks, or the run was taken back or is being taken back — the
    turn told whole, as before.
-4. `retire`, then a new run. In the interactive mode, a conversation
+4. `subscriptionBridge.turnBranch` when none of those did: a new turn
+   after a reply that a run of the account began a turn at, and went on
+   from with that turn. The client forked the conversation there —
+   DeepSeek Harness's `subagent_fork` starts a sub-agent on the lead's
+   finished turns and a task of its own while the lead's run answers its
+   next turn — or took a turn back and sent another in its place after the
+   run had answered it (a turn further back than the last, which `resume`
+   takes back to through `behindKey`). The last reply calls no tool, so
+   `branch` finds no call line; the turn is no retry of the busy one, so
+   `retryBranch` takes none; a new Claude Code was told the whole
+   conversation, its own system prompt and tools the only part read from
+   the cache (11-17: a fork whose prefix was 135,426 tokens read 21,671 and
+   wrote 113,755). `resume` keeps, as it hands a run its next turn
+   (no side question to take back), where the turn began
+   (`subscriptionRun.turns`, at most `turnsMost`): the key it found the
+   run waiting at (`turnKey`, which becomes `backKey`) and the line and
+   reply it ended at (`lastLine`, `lastMsg`, which become `backLine`,
+   `backMsg`). `turnBranch` finds the run, live or ended with its session
+   kept, with a turn start at the request's own key — the conversation as
+   far as its last reply that calls no tool, under the request's model,
+   settings, system prompt and tools (`nextTurn`) — the latest started run
+   first, and resumes a copy of its session cut after that reply
+   (`cutReply`), typed only the turn's messages. The key is resume's, not
+   the conversation's alone (`conversationKeys`): a session holds what it
+   was told besides the conversation (a `-p` run's first message carries
+   the client's system prompt), and the branch's run is told only the
+   turn, so a fork under other instructions would have gone on under the
+   old ones; it is told whole, as resume would leave such a turn. The run
+   it branched from is not disturbed, and keeps waiting or answering where
+   it was. `nil` when no such run is found, or it was taken back or is
+   being taken back, is of another mode or prompt (`lean`, a `-p` run
+   under the interactive mode), the client places its own cache marks, or
+   the session can't be copied — the turn told whole, as before. A turn
+   whose run waits after the very reply it follows still goes on in that
+   run (`resume`), and tool results for a reply's calls are no new turn
+   (`nextTurn`). `TestClaudeForkWhileItsLeadIsBusyBranchesAfterTheReply`,
+   `TestClaudeTurnSentInPlaceOfAnEarlierOneBranchesAfterTheReplyBefore`,
+   `TestClaudeTurnBranchCopiesTheSessionAsFarAsTheReply`,
+   `TestClaudeTurnUnderOtherInstructionsIsNotBranched`,
+   `TestClaudeTurnBranchCutsAfterTheReplyTheTurnFollows` and
+   `TestClaudeTurnBranchGoesOnFromAnEndedRunsSession` hold it.
+5. `retire`, then a new run. In the interactive mode, a conversation
    with a reply that calls no tool is given to the new Claude Code as
    its own transcript (`replaySession`, in `claude_replay.go`): a session
    file of two lines, a user line holding the conversation before that
@@ -1887,7 +2006,8 @@ with a turn this one doesn't follow, waits under another key (the model,
 settings, system prompt or tools differ), waits at an earlier turn, is
 busy with another request (a turn whose run is busy answering the very
 turn sent again goes on from a copy of its session instead,
-`retryBranch`, so this line is not logged for one), ended (how long ago,
+`retryBranch`, and so does a new turn after a reply a run began a turn
+at, `turnBranch`, so this line is not logged for either), ended (how long ago,
 and why: `endWhy`, set by
 `abortFor`, kept in `b.lost` by conversation), or no run here has had the
 conversation. Tool results that find no run waiting add what became of
@@ -2681,8 +2801,9 @@ in the same `b.mu` section that takes it out of `runs`, so no request
 between finds it in neither. The run object is kept as it ended: its
 session id and folders, the call lines (`lines`, each with the
 conversation its reply answered), `told`, `convKey`, `backLine` and
-`backMsg`, and its mode, owner and prompt flags. Kept: a session on disk
-with a call line or a turn start to cut at (`keepable`). Not kept: a run
+`backMsg`, the starts of the turns it was resumed for (`turns`), and its
+mode, owner and prompt flags. Kept: a session on disk with a call line, a
+turn start or an earlier turn's start to cut at (`keepable`). Not kept: a run
 on the shelf (its file is the shelf's), one whose turn was taken back
 (`rewound`), one with the client's own cache marks, one whose account was
 handed over to Claude Code, or a run that is still answering when the
@@ -2695,12 +2816,14 @@ its files.
 
 `branch` and `retryBranch` look at the kept runs after the live ones, the
 one that ended last first, with the same rules except that a kept run is
-closed. Tool results that come after (the late answer, or a retry of a
-continuation) are cut after the call's line and told the results; a
-delayed AgentSummary on the history before them is cut before the calls
+closed; `turnBranch` looks at both, the latest started run first. Tool
+results that come after (the late answer, or a retry of a continuation)
+are cut after the call's line and told the results; a delayed
+AgentSummary on the history before them is cut before the calls
 (`cutBefore`); a turn sent again after its run ended answering it (a
 retry after a dropped connection) is cut before the turn
-(`backLine`/`backMsg`) and told the turn. A kept session is never taken
+(`backLine`/`backMsg`) and told the turn; a new turn after a reply the
+run began a turn at is cut after that reply (`turns`) and told the turn. A kept session is never taken
 or written: each branch cuts a copy of its own, so the AgentSummary after
 a recovery still branches. The log says the run ended, when, and why
 ("the run this conversation goes on from ended 2m0s ago (it waited as long
@@ -2926,7 +3049,8 @@ doesn't by default; that path is unchanged.
 
 Claude Code tells a run's account allowance in its stream-json
 `rate_limit_event`, not as HTTP headers; in the interactive mode the
-helper tells the same event from the tap (see above). The bridge keeps it
+helper tells the same event from the tap, or with no tap the status
+line's windows (see above). The bridge keeps it
 (`provider.NoteClaudeLimits`) and says it again on the reply as the
 `anthropic-ratelimit-unified-{5h,7d,7d_oi}-{utilization,reset}` headers
 Anthropic sends (`limitHeaders`, from `provider.KeptClaudeLimits`): a share
@@ -3151,7 +3275,8 @@ that are used up (`KeptClaudeLimits`, from Claude Code's
 `claude-shelf.json`, so the entry survives a restart while the account
 waits; an entry whose `until` is further than `quotaShelfLongest` past its
 `at` is unknown. The shelf still holds `shelfMost` at most, the longest
-waiting let go first (`trimShelf`).
+waiting let go first, one-off asks' sessions before any other
+(`trimShelf`).
 `TestClaudeTurnRefusedForTheLimitKeepsItsSessionTillTheReset` (both modes:
 two refusals, a restart, then the turn resumes the cut session told the
 turn alone), `TestQuotaShelfFor`.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DuarteSantos8/openGym` — 26 default patterns, 1 followed patterns, 35 file(s) materialized.
+Mirror of `DuarteSantos8/openGym` — 26 default patterns, 1 followed patterns, 40 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DuarteSantos8/openGym` — 26 default patterns, 1 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 35 |
+| Files         | 40 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -71,29 +71,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`mcp/scripts/check-node-loadable.mjs`](mcp/scripts/check-node-loadable.mjs) |
 | 11 | ✓ | [`mcp/scripts/pair.mjs`](mcp/scripts/pair.mjs) |
 | 12 | ✓ | [`mcp/src/api-client.js`](mcp/src/api-client.js) |
-| 13 | ✓ | [`mcp/src/http.js`](mcp/src/http.js) |
-| 14 | ✓ | [`mcp/src/i18n.js`](mcp/src/i18n.js) |
-| 15 | ✓ | [`mcp/src/index.js`](mcp/src/index.js) |
-| 16 | ✓ | [`mcp/src/labels.js`](mcp/src/labels.js) |
-| 17 | ✓ | [`mcp/src/remote.js`](mcp/src/remote.js) |
-| 18 | ✓ | [`mcp/src/routine-tools.js`](mcp/src/routine-tools.js) |
-| 19 | ✓ | [`mcp/src/server.js`](mcp/src/server.js) |
-| 20 | ✓ | [`mcp/src/state.js`](mcp/src/state.js) |
-| 21 | ✓ | [`mcp/src/tools.js`](mcp/src/tools.js) |
-| 22 | ✓ | [`mcp/src/write-tools.js`](mcp/src/write-tools.js) |
-| 23 | ✓ | [`mcp/test/http.e2e.test.js`](mcp/test/http.e2e.test.js) |
-| 24 | ✓ | [`mcp/test/i18n.test.js`](mcp/test/i18n.test.js) |
-| 25 | ✓ | [`mcp/test/labels.test.js`](mcp/test/labels.test.js) |
-| 26 | ✓ | [`mcp/test/log-workout.e2e.test.js`](mcp/test/log-workout.e2e.test.js) |
-| 27 | ✓ | [`mcp/test/oauth.e2e.test.js`](mcp/test/oauth.e2e.test.js) |
-| 28 | ✓ | [`mcp/test/remote.test.js`](mcp/test/remote.test.js) |
-| 29 | ✓ | [`mcp/test/routine-tools.test.js`](mcp/test/routine-tools.test.js) |
-| 30 | ✓ | [`mcp/test/state.test.js`](mcp/test/state.test.js) |
-| 31 | ✓ | [`mcp/test/tools.test.js`](mcp/test/tools.test.js) |
-| 32 | ✓ | [`mcp/test/write-tools.test.js`](mcp/test/write-tools.test.js) |
-| 33 | ✓ | [`mcp/vitest.config.js`](mcp/vitest.config.js) |
-| 34 | ✓ | [`website/llms.txt`](website/llms.txt) |
-| 35 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 13 | ✓ | [`mcp/src/bodyweight-tools.js`](mcp/src/bodyweight-tools.js) |
+| 14 | ✓ | [`mcp/src/http.js`](mcp/src/http.js) |
+| 15 | ✓ | [`mcp/src/i18n.js`](mcp/src/i18n.js) |
+| 16 | ✓ | [`mcp/src/ignored-fields.js`](mcp/src/ignored-fields.js) |
+| 17 | ✓ | [`mcp/src/index.js`](mcp/src/index.js) |
+| 18 | ✓ | [`mcp/src/labels.js`](mcp/src/labels.js) |
+| 19 | ✓ | [`mcp/src/remote.js`](mcp/src/remote.js) |
+| 20 | ✓ | [`mcp/src/routine-tools.js`](mcp/src/routine-tools.js) |
+| 21 | ✓ | [`mcp/src/server.js`](mcp/src/server.js) |
+| 22 | ✓ | [`mcp/src/state.js`](mcp/src/state.js) |
+| 23 | ✓ | [`mcp/src/tools.js`](mcp/src/tools.js) |
+| 24 | ✓ | [`mcp/src/write-tools.js`](mcp/src/write-tools.js) |
+| 25 | ✓ | [`mcp/test/bodyweight-tools.test.js`](mcp/test/bodyweight-tools.test.js) |
+| 26 | ✓ | [`mcp/test/http.e2e.test.js`](mcp/test/http.e2e.test.js) |
+| 27 | ✓ | [`mcp/test/i18n.test.js`](mcp/test/i18n.test.js) |
+| 28 | ✓ | [`mcp/test/ignored-fields.test.js`](mcp/test/ignored-fields.test.js) |
+| 29 | ✓ | [`mcp/test/labels.test.js`](mcp/test/labels.test.js) |
+| 30 | ✓ | [`mcp/test/log-workout.e2e.test.js`](mcp/test/log-workout.e2e.test.js) |
+| 31 | ✓ | [`mcp/test/oauth.e2e.test.js`](mcp/test/oauth.e2e.test.js) |
+| 32 | ✓ | [`mcp/test/remote.test.js`](mcp/test/remote.test.js) |
+| 33 | ✓ | [`mcp/test/rep-hold.test.js`](mcp/test/rep-hold.test.js) |
+| 34 | ✓ | [`mcp/test/routine-tools.test.js`](mcp/test/routine-tools.test.js) |
+| 35 | ✓ | [`mcp/test/state.test.js`](mcp/test/state.test.js) |
+| 36 | ✓ | [`mcp/test/tools.test.js`](mcp/test/tools.test.js) |
+| 37 | ✓ | [`mcp/test/write-tools.test.js`](mcp/test/write-tools.test.js) |
+| 38 | ✓ | [`mcp/vitest.config.js`](mcp/vitest.config.js) |
+| 39 | ✓ | [`website/llms.txt`](website/llms.txt) |
+| 40 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 
 ---
 

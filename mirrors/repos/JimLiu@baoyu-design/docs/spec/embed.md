@@ -67,6 +67,11 @@ the `#name` of the view it shows (letters, digits and `._~-`; not `#comment-…`
 one and while another page loads. `leaveLosesWork: true` means closing now loses work: ask before you close the view.
 An older Shell sends no `saved`.
 
+Data accepts `#<id>` with 1 to 128 ASCII letters, digits or characters from `._~-`. The Shell fragments above
+and the `#comment-` prefix are reserved. `#view-inline` and `#view-pieces` select embedded views. For a dashboard
+opened at a card fragment in an outer iframe, the Shell adds `dashboard_view=part` to the editor URL. In a normal
+browser tab or an already open full editor, the fragment navigates within the dashboard.
+
 Motion accepts `#page-<id>`, `#version-<id>`, `#watch` and moments such as `#t2.5`. A page or version
 can include a moment or watch mode, as in `#version-vnight1-watch-t3`. A page link opens a cut from
 that group. The film reports its selected version and watch mode in `place`. The time in a link is a
@@ -100,6 +105,9 @@ declared host, the Shell shows that notice over the top of the page instead.
 The page's `connectShell()` connection from `@openartifactsai/runtime` sends `ChromeReport` with
 `report(...)` (chrome protocol 1). These reports are between the artifact page and the Shell, separately from the
 host messages above.
+
+- `peers` and `following` describe the people present and the selected guide. When `leading` is present the people menu can send `{cmd: "lead", on: true}` to invite others or `false` to withdraw. `{cmd: "follow", key}` selects a peer by key or stops with `null`.
+- `shareNotice` has `tone: "warning"`, `text` and an optional `action: {id, label}`. Choosing it closes Share and sends `{cmd: "share_notice", action: id}`. The only action ids are `publish` and `sources`. The page rechecks permissions and current state.
 
 - `ready: false` keeps the Shell's loading cover over the initial view. Send it before the frame loads, then
   `ready: true` once the view is restored. Omitting `ready` also shows the page. Once a document is shown, later

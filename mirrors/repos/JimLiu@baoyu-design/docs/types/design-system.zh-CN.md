@@ -10,11 +10,11 @@
 
 - **多主题设计令牌（Tokens）与对比度检查**：在 `project/tokens.json` 中统一管理 `color`（支持 Light/Dark 等多主题并自动检查 WCAG 对比度）、`type`（字体文件、字体栈、文字样式分组）、`spacing`、`radius`、`shadow` 以及自定义令牌族（`opacity`、`zIndex`、`motion` 等）。
 - **活的品牌手册**：支持 `project/README.md` 与最多 24 篇额外 Markdown 规范章节，顶部配有可视化封面（`components/Cover/preview.html`）。
-- **实时组件预览与 Props 文档**：通过 `components/<Comp>/preview.html`、组件指南 `README.md` 和 TypeScript 类型文件 `<Comp>.d.ts` 展示真实可交互组件及属性表，底层加载本地组件包（`components/bundle.js` + `bundle.css`）。
+- **组件预览**。在 `components/<Comp>/preview.html` 旁配上组件指南 `README.md` 和 TypeScript 属性表。纯 HTML 卡片可以单独显示，交互组件可以加载本地组件包及其依赖。开启系统的“减少动态效果”设置后，编辑器会静态预览 SVG 动画，保留原文件。
 - **品牌素材库分组管理**：在 `project/assets/<Group>/` 下按组整理 Logo、图标、插图、视频和 PDF，支持自定义网格平铺大小（`xl` 到 `xs`）。
-- **自动生成派生文件**：每次保存（或运行 `open-artifacts generate`）都会自动根据 `tokens.json` 重新生成 `tokens.css`、`manifest.json`、`api/` 卡片和 README 使用说明块，保持单一事实来源。
+- **派生文件**。编辑器保存时和执行 `open-artifacts generate` 时都会更新样式表、清单、API 卡片和使用说明。手写的 `tokens.css` 和 `api/tokens.md` 会原样保留。
 - **从真实来源提取**：支持直接从前端代码仓库、设计工具导出文件或品牌资产目录提取精确令牌、字体和组件，也可从零快速起步。
-- **跨作品安装复用**：其他作品（`design`、`slides`、`data`、`motion`）安装该设计系统后，编辑器的颜色/文字选择器、字体与组件都会与品牌保持同步。
+- **跨作品复用**。安装时，其他作品各自保留一份副本。品牌规范变动后，请让 Agent 更新需要跟进的作品。
 
 ## 用户怎么用
 
@@ -31,6 +31,24 @@
 - **在其他作品中复用**：创建幻灯片、界面设计、数据看板或动画时，只需告诉 Agent“使用我们的 Acme 设计系统”。
 - **与代码同步**：若系统标记为代码同步模式（`"editing": "code"`），请修改源代码后让 Agent 重新同步。
 - **评论迭代**：在令牌、组件或规范段落上留评论并点击 **Send to agent**。
+
+### 查找和编辑规范
+
+按 **Ctrl+/**（Mac 上按 **⌘/**）查看快捷键。用 **F6** 和 **Shift+F6** 在区域间切换。允许评论时，按 **Ctrl+Alt+M**（**⌘⌥M**）切换评论模式。焦点在输入框外时也可以直接按 **C**。
+
+在输入框外按 **Ctrl+K** 或 **Ctrl+F**（**⌘K** 或 **⌘F**）查找规范。名称匹配的结果排在前面。用方向键选中段落，按 **Enter** 跳到对应位置。
+
+在品牌手册中选中文字，可以调整标题层级、应用格式或编辑链接。在段首输入 `##`、`>`、`-` 或 `1.` 再按空格，就会变成标题、引用或列表。撤销一次即可恢复刚才输入的标记。按 **Shift+Enter** 可在同一段内换行。
+
+字号既能从菜单里选，也能直接输入。要恢复颜色或阴影的继承值，在次要主题中清空对应的覆盖值即可。给令牌改名时，编辑器会更新能识别的引用，包括别名。在 **Undo or redo** 菜单中撤销一次就能还原整组变更。
+
+把焦点移到素材卡片，按 **Ctrl+A**（**⌘A**）即可选中所有组的素材。要调整顺序，在同一组内拖动并松开，按 **Esc** 可取消。要查看素材、令牌或文件的更多操作，可以右键单击、聚焦后按 **Shift+F10**，或在触屏上长按。
+
+保存卡住时请保留当前标签页，恢复连接后重试。浏览器无法保留草稿时，页面会提示。若其他人也改了同一文件，先查看差异再决定保留哪一版。可以在 **History** 中查看和恢复单个文件。预览历史版本时，下载到的也是该版本的文件。
+
+允许下载时，可以在宿主的导出面板选择 **Whole folder (.zip)** 备份整个项目。准备压缩包期间可以取消。若提示有文件被跳过，请留意遗漏数量。较大的压缩包由浏览器直接下载。
+
+宿主可以指定编辑器语言。独立打开时，可在链接末尾加 `?lang=ja-JP`，已有查询参数时用 `&lang=ja-JP`。可选语言包括 `de-DE`、`es-ES`、`es-419`、`fr-FR`、`hi-IN`、`id-ID`、`it-IT`、`ja-JP`、`ko-KR` 和 `pt-BR`。找不到对应词表时回退到英文。文件名、品牌文案、评论和发给 Agent 的请求均保留原文。
 
 ### 把 claude.ai 上的设计系统搬过来
 
@@ -74,7 +92,7 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./brand     # 放
 
 ### Agent 关键规则
 1. 修改时**只在最后写一次 `project/design-system.json`**，且写入前先重新读取最新版本，避免覆盖用户在页面中新增的改动或素材，并同步更新 `lastChange`。
-2. 切勿手写 `tokens.css`、`manifest.json`、`api/*` 等派生文件，交由打开的页面或 `generate` 自动生成。
+2. 改令牌前先看 `tokens.css`、`api/tokens.md` 和 README。同步修正示例中失效的数值和相关描述，重新导入时也一样。保留其他正文和自动生成的说明块，运行 `check` 和 `generate` 后核对两份派生文件中的新值。若 `check` 提示某份文件为手写版本，保留原件并告知用户。
 3. `tokens.json` 中避免使用 `var()`、`calc()`、`color-mix()` 或命名色（如 `red`、`transparent`），否则会被解析器丢弃；务必运行 `check` 检查是否有令牌被丢弃。
 4. 从代码库或设计工具导入前，先阅读 `artifact-types/design-system/reference/from-code.md` 或 `from-design-tool.md`。
 

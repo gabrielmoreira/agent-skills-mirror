@@ -73,6 +73,14 @@ dsh plugin --profile web add dsh-open-artifacts
 npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts
 ```
 
+## Desktop updates
+
+You can leave the plugin enabled when updating DeepSeek Harness Desktop. The app waits for open HTTP requests to
+finish before restarting. When it reports `installing`, the plugin closes both event streams, including the one
+that listens for requests to open artifacts even when you are only in chat. If you cancel or installation fails,
+the plugin reconnects, keeps existing tabs linked to their sessions and refreshes the library if it is open.
+In `dsh web` and hosts without desktop update notifications, the streams stay connected as usual.
+
 ## Switching from `dsh-open-artifact`
 
 Up to 0.22 the plugin was `dsh-open-artifact`. It keeps working until you switch, and its Open Artifact page offers it

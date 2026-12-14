@@ -16,7 +16,7 @@ You start with the change you want, typed after `/turbo:plan`. It weighs the cha
 
 The agreed change gets made. [`/implement`](../claude/skills/implement/SKILL.md) loads [`/code-style`](../claude/skills/code-style/SKILL.md) plus any skills that match the work, applies the change, runs the checks a plan names, and smoke tests a user-facing change in the live app. A plan file is built by [`/implement-plan`](../claude/skills/implement-plan/SKILL.md) in a fresh session.
 
-In the Claude Code edition, `/implement-plan` projects how much of the context window reading the plan's files will take before it reads most of them. Above a quarter of the window it shows you the figure and asks how to implement: in this session, which then likely needs a compaction before QA, or through one fresh subagent per plan step, each checked by the session before the next one starts.
+In the Claude Code edition, `/implement-plan` projects how much of the context window reading the plan's files will take before it reads most of them. Above a quarter of the window it shows you the figure and asks how to implement: in this session, which then likely needs a compaction before QA, or through one fresh subagent per plan step, each checked by the session before the next one starts. When a step raises a question about how something looks or behaves, you can have it prototyped before you answer.
 
 ### Try
 
@@ -32,7 +32,7 @@ You judge a user-facing change firsthand. [`/preview`](../claude/skills/preview/
 
 ### Ship
 
-[`/ship`](../claude/skills/ship/SKILL.md) groups the changes for review. A cohesive change goes straight to [`/ship-together`](../claude/skills/ship-together/SKILL.md), which asks how it should land. If several changes can be reviewed independently, you can keep them together or approve an ordered split. [`/split-and-ship`](../claude/skills/split-and-ship/SKILL.md) can then ship the groups as separate pull requests or as sequential commits.
+[`/ship`](../claude/skills/ship/SKILL.md) groups the changes for review. A cohesive change goes straight to [`/ship-together`](../claude/skills/ship-together/SKILL.md), which asks how it should land. If several changes can be reviewed independently, you can keep them together or approve an ordered split. [`/split-and-ship`](../claude/skills/split-and-ship/SKILL.md) can then ship the groups as separate pull requests, or as sequential commits on one branch, optionally under a single pull request.
 
 Once a pull request is open, [`/land-pr`](../claude/skills/land-pr/SKILL.md) follows it to merge. When no human has reviewed it or been asked to, it first offers to request a review from GitHub's suggested reviewers or the people who reviewed the repository's recent pull requests. Then it waits for the checks and for AI reviewers such as CodeRabbit and Copilot. Whenever feedback or a failing check comes in, it runs [`/resolve-pr-feedback`](../claude/skills/resolve-pr-feedback/SKILL.md) and waits again after the pushed fix. After the third round of fixes, it asks whether another is worth it. In Claude Code, it also offers to hand off and compact when feedback awaits and the context runs low. Once the checks pass and nothing blocks the merge, it offers to merge, then deletes the branch. Claude Code also removes the worktree, and Codex lists the commands that remove it. A pull request still waiting on a human review comes back to you, with the branch and worktree kept for the changes it may bring.
 

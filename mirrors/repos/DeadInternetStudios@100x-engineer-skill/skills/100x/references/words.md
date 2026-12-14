@@ -2,6 +2,16 @@
 
 The owner reads what you write. A setting name, a setting value or an internal stage name is not English, so never put one in a message to them. Say the phrase from this table. Keys and values stay in commands and files, and this table is how you translate in both directions: say the phrase out, and map the owner's own words back to the value.
 
+## Contents
+
+- [Jobs](#jobs)
+- [Effort](#effort)
+- [Settings](#settings)
+- [Stages](#stages)
+- [Internal terms](#internal-terms)
+- [What the owner says](#what-the-owner-says)
+- [Asking back](#asking-back)
+
 ## Jobs
 
 | Internal | Say |
