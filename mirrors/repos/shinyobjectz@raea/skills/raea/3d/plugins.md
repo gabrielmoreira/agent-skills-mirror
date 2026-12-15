@@ -111,7 +111,7 @@ tool instead.
 ## The catalog: look before declaring
 
 `sdk/raea/bench/bevy-plugins/package.json` already declares Bevy's optional features (the builtin `bevy` entry:
-gamepads, picking, every image and audio format, gizmos, dev tools, the PBR textures and LUTs, meshlets, Solari) and
+gamepads, picking, every image and audio format, gizmos, dev tools, the PBR textures and LUTs, meshlets) and
 about 70 ecosystem plugins: input, character controllers, tiles, asset formats, particles, cameras, UI, pathfinding,
 tweening, noise, networking and dialogue. Copy an entry from there rather than writing one; each has its 0.19 and 0.20
 pins, and `null` where a plugin has no release for that Bevy yet (a build on it leaves the plugin out).

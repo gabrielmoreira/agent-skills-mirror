@@ -31,7 +31,7 @@ For a revision: [entries to add, update or retire, and what to preserve]
 
 ## Write and revise
 
-- Write plainly and briefly, in the reader's vocabulary. Use each question as a heading or bold line so it can be scanned and linked, keep answers short and avoid internal jargon and hedging. Keep prose paragraphs on natural single lines.
+- Write plainly and briefly, in the reader's vocabulary. Use each question as a heading or bold line so it can be scanned and linked, keep answers short and avoid internal jargon and hedging. Short does not mean incomplete: keep the conditions, exceptions or example the reader needs to act on the answer. Avoid formulaic AI phrasing, inflated language and defensive disclaimers; state real limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "Yes, you can delete it" leaves open what is deleted and what is lost; "Yes, you can delete a workspace; its projects and history are removed permanently after 30 days" makes it clear, provided the retention period is confirmed. Mark illustrative values as examples.
 - In a substantive rewrite, preserve accurate, still-recurring entries while merging duplicates, retiring stale ones and regrouping by topic. In a focused revision, add, change or retire only the requested entries, and update any other entry whose answer they affect; leave unrelated content intact.
 

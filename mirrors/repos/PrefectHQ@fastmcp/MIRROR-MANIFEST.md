@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `PrefectHQ/fastmcp` — 26 default patterns, 0 followed patterns, 27 file(s) materialized.
+Mirror of `PrefectHQ/fastmcp` — 26 default patterns, 0 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `PrefectHQ/fastmcp` — 26 default patterns, 0 followed patterns, 27 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 27 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,19 +73,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`.agents/skills/review-security-report/SKILL.md`](.agents/skills/review-security-report/SKILL.md) |
 | 13 | ✓ | [`.agents/skills/triage/SKILL.md`](.agents/skills/triage/SKILL.md) |
 | 14 | ✓ | [`.agents/skills/ts-docs/SKILL.md`](.agents/skills/ts-docs/SKILL.md) |
-| 15 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 16 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 17 | ✓ | [`docs/.cursor/rules/mintlify.mdc`](docs/.cursor/rules/mintlify.mdc) |
-| 18 | ✓ | [`docs/.mintlify/skills/fastmcp-client-cli/SKILL.md`](docs/.mintlify/skills/fastmcp-client-cli/SKILL.md) |
-| 19 | ✓ | [`docs/.mintlify/skills/fastmcp-server/SKILL.md`](docs/.mintlify/skills/fastmcp-server/SKILL.md) |
-| 20 | ✓ | [`examples/skills/sample_skills/code-review/SKILL.md`](examples/skills/sample_skills/code-review/SKILL.md) |
-| 21 | ✓ | [`examples/skills/sample_skills/pdf-processing/reference.md`](examples/skills/sample_skills/pdf-processing/reference.md) |
-| 22 | ✓ | [`examples/skills/sample_skills/pdf-processing/SKILL.md`](examples/skills/sample_skills/pdf-processing/SKILL.md) |
-| 23 | ✓ | [`skills/fastmcp-client-cli/SKILL.md`](skills/fastmcp-client-cli/SKILL.md) |
-| 24 | ✓ | [`skills/fastmcp-server/references/python.md`](skills/fastmcp-server/references/python.md) |
-| 25 | ✓ | [`skills/fastmcp-server/references/typescript.md`](skills/fastmcp-server/references/typescript.md) |
-| 26 | ✓ | [`skills/fastmcp-server/SKILL.md`](skills/fastmcp-server/SKILL.md) |
-| 27 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
+| 15 | ✓ | [`.agents/skills/ts-tests/SKILL.md`](.agents/skills/ts-tests/SKILL.md) |
+| 16 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 17 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 18 | ✓ | [`docs/.cursor/rules/mintlify.mdc`](docs/.cursor/rules/mintlify.mdc) |
+| 19 | ✓ | [`docs/.mintlify/skills/fastmcp-client-cli/SKILL.md`](docs/.mintlify/skills/fastmcp-client-cli/SKILL.md) |
+| 20 | ✓ | [`docs/.mintlify/skills/fastmcp-server/SKILL.md`](docs/.mintlify/skills/fastmcp-server/SKILL.md) |
+| 21 | ✓ | [`examples/skills/sample_skills/code-review/SKILL.md`](examples/skills/sample_skills/code-review/SKILL.md) |
+| 22 | ✓ | [`examples/skills/sample_skills/pdf-processing/reference.md`](examples/skills/sample_skills/pdf-processing/reference.md) |
+| 23 | ✓ | [`examples/skills/sample_skills/pdf-processing/SKILL.md`](examples/skills/sample_skills/pdf-processing/SKILL.md) |
+| 24 | ✓ | [`skills/fastmcp-client-cli/SKILL.md`](skills/fastmcp-client-cli/SKILL.md) |
+| 25 | ✓ | [`skills/fastmcp-server/references/python.md`](skills/fastmcp-server/references/python.md) |
+| 26 | ✓ | [`skills/fastmcp-server/references/typescript.md`](skills/fastmcp-server/references/typescript.md) |
+| 27 | ✓ | [`skills/fastmcp-server/SKILL.md`](skills/fastmcp-server/SKILL.md) |
+| 28 | ✓ | [`ts/AGENTS.md`](ts/AGENTS.md) |
 
 ---
 

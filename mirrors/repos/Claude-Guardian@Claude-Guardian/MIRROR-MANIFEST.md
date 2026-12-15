@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Claude-Guardian/Claude-Guardian` — 26 default patterns, 0 followed patterns, 124 file(s) materialized.
+Mirror of `Claude-Guardian/Claude-Guardian` — 26 default patterns, 0 followed patterns, 125 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Claude-Guardian/Claude-Guardian` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 124 |
+| Files         | 125 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -165,24 +165,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 104 | ✓ | [`skills/claude-guardian/sources/S08-extracted-text.md`](skills/claude-guardian/sources/S08-extracted-text.md) |
 | 105 | ✓ | [`skills/claude-guardian/sources/S08-vps-claude-tutorial.pdf`](skills/claude-guardian/sources/S08-vps-claude-tutorial.pdf) |
 | 106 | ✓ | [`skills/claude-guardian/sources/S10-windows-deployment-sanitized.md`](skills/claude-guardian/sources/S10-windows-deployment-sanitized.md) |
-| 107 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-aws-ec2-taipei.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-aws-ec2-taipei.pdf) |
-| 108 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-aws-lightsail-my.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-aws-lightsail-my.pdf) |
-| 109 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-azure-jp-b2pts.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-azure-jp-b2pts.pdf) |
-| 110 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-azure-sg-b2ats.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-azure-sg-b2ats.pdf) |
-| 111 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-dmit.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-dmit.pdf) |
-| 112 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-aaitr.pdf`](skills/claude-guardian/sources/vps-recommendations/home-aaitr.pdf) |
-| 113 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-nodemach.pdf`](skills/claude-guardian/sources/vps-recommendations/home-nodemach.pdf) |
-| 114 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-novixlink.pdf`](skills/claude-guardian/sources/vps-recommendations/home-novixlink.pdf) |
-| 115 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-qqpw.pdf`](skills/claude-guardian/sources/vps-recommendations/home-qqpw.pdf) |
-| 116 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-radonet.pdf`](skills/claude-guardian/sources/vps-recommendations/home-radonet.pdf) |
-| 117 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-residentialvps.pdf`](skills/claude-guardian/sources/vps-recommendations/home-residentialvps.pdf) |
-| 118 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-tokyonline.pdf`](skills/claude-guardian/sources/vps-recommendations/home-tokyonline.pdf) |
-| 119 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-zorocloud.pdf`](skills/claude-guardian/sources/vps-recommendations/home-zorocloud.pdf) |
-| 120 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/INDEX.md`](skills/claude-guardian/sources/vps-recommendations/INDEX.md) |
-| 121 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-bandwagon.pdf`](skills/claude-guardian/sources/vps-recommendations/value-bandwagon.pdf) |
-| 122 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-qiansu.pdf`](skills/claude-guardian/sources/vps-recommendations/value-qiansu.pdf) |
-| 123 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-vmiss.pdf`](skills/claude-guardian/sources/vps-recommendations/value-vmiss.pdf) |
-| 124 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-vmrack.pdf`](skills/claude-guardian/sources/vps-recommendations/value-vmrack.pdf) |
+| 107 | ✓ | [`skills/claude-guardian/sources/S11-vps-claude-local-execution.pdf`](skills/claude-guardian/sources/S11-vps-claude-local-execution.pdf) |
+| 108 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-aws-ec2-taipei.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-aws-ec2-taipei.pdf) |
+| 109 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-aws-lightsail-my.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-aws-lightsail-my.pdf) |
+| 110 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-azure-jp-b2pts.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-azure-jp-b2pts.pdf) |
+| 111 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-azure-sg-b2ats.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-azure-sg-b2ats.pdf) |
+| 112 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/biz-dmit.pdf`](skills/claude-guardian/sources/vps-recommendations/biz-dmit.pdf) |
+| 113 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-aaitr.pdf`](skills/claude-guardian/sources/vps-recommendations/home-aaitr.pdf) |
+| 114 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-nodemach.pdf`](skills/claude-guardian/sources/vps-recommendations/home-nodemach.pdf) |
+| 115 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-novixlink.pdf`](skills/claude-guardian/sources/vps-recommendations/home-novixlink.pdf) |
+| 116 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-qqpw.pdf`](skills/claude-guardian/sources/vps-recommendations/home-qqpw.pdf) |
+| 117 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-radonet.pdf`](skills/claude-guardian/sources/vps-recommendations/home-radonet.pdf) |
+| 118 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-residentialvps.pdf`](skills/claude-guardian/sources/vps-recommendations/home-residentialvps.pdf) |
+| 119 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-tokyonline.pdf`](skills/claude-guardian/sources/vps-recommendations/home-tokyonline.pdf) |
+| 120 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/home-zorocloud.pdf`](skills/claude-guardian/sources/vps-recommendations/home-zorocloud.pdf) |
+| 121 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/INDEX.md`](skills/claude-guardian/sources/vps-recommendations/INDEX.md) |
+| 122 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-bandwagon.pdf`](skills/claude-guardian/sources/vps-recommendations/value-bandwagon.pdf) |
+| 123 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-qiansu.pdf`](skills/claude-guardian/sources/vps-recommendations/value-qiansu.pdf) |
+| 124 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-vmiss.pdf`](skills/claude-guardian/sources/vps-recommendations/value-vmiss.pdf) |
+| 125 | ✓ | [`skills/claude-guardian/sources/vps-recommendations/value-vmrack.pdf`](skills/claude-guardian/sources/vps-recommendations/value-vmrack.pdf) |
 
 ---
 

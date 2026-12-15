@@ -12,7 +12,7 @@ daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义；
 | --- | --- | --- |
 | `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`import`、`delete`、`share` | 创建、查找、写入、显示和删除作品，以及复制一份分享到网上的作品或 claude.ai 上分享的设计画布、幻灯片、设计系统或网页（`import`） |
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 带数据存储的类型（白板、看板、短片）里的文档 |
-| `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程 |
+| `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程；`thread_id` 可以是 id、唯一前缀或编号（`"#12"`），`read` 给出每个线程的编号 `n` 和消息的 `annotation`（标注，以及 `picture`：作品文件夹里的一张 PNG，在这台电脑上是绝对路径；通过站点的远程 MCP 时是作品文件夹下的路径） |
 
 MCP 客户端声明支持 MCP Apps（`io.modelcontextprotocol/ui`）时，还会拿到 `ShowArtifact`。原生工具的适配器不需要它：页面由适配器自己显示（[在你的界面里显示页面](embedding.zh-CN.md)）。
 

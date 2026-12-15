@@ -154,6 +154,12 @@ does not maintain a second partial YAML parser. It reports:
 - required routers that are absent;
 - an optional visible-count ceiling breach.
 
+Some prompts list only a name and a file locator. The audit still checks the
+locator against the host inventory. It records zero visible characters under
+`truncated_descriptions`, even when the inventory has a full description.
+The required name can be present while the overall report shows pressure.
+The prompt alone cannot explain why the host omitted the text.
+
 Exit status is `0` for clean, `1` for policy pressure/drift, and `2` when the
 evidence is invalid. A `1` is not permission to prune; classify each finding and
 choose the layer that owns the fix.
@@ -653,9 +659,16 @@ list. A source-only or package-only delivery does not authorize local activation
 1. Run the source owner's sync dry-run and apply within the declared host policy.
    An approved whole marketplace automatically includes new members. Keep explicit
    cold discovery paths and router contracts; absence alone is not a cold decision.
-2. Read back the installed route. Codex needs the correct source link. Claude can
-   use either its personal Skill or an enabled plugin containing that Skill;
-   absence from plugin install JSON alone does not prove a personal Skill missing.
+2. Read back the installed route across every active agent host on the machine
+   (Claude Code, Codex, Antigravity). Codex needs the correct source link (or
+   synced bundle). Claude can use either its personal Skill or an enabled plugin
+   containing that Skill; absence from plugin install JSON alone does not prove
+   a personal Skill missing. When a standalone or project-bundled Skill exists
+   as copied directories or per-host entries across multiple local roots
+   (`~/.agents/skills/<name>`, `~/.claude/skills/<name>`,
+   `~/.codex/skills/<name>`), reconcile and read back byte-parity across every
+   existing root in the same rollout so sibling hosts are not left on a stale
+   copy.
 3. Run the requested host's check from this bundle. For Codex, use the
    [named-target verdict](#named-target-verdict). For Claude:
 
@@ -672,8 +685,11 @@ list. A source-only or package-only delivery does not authorize local activation
 4. Require exit 0 for each requested target. Missing names exit 1; invalid or
    unavailable evidence exits 2. Codex `--required-only` gates the explicit target
    names and their source-link identity while retaining unrelated catalog pressure
-   in the JSON report. A visible name from the wrong source still fails. For a
-   whole-host audit, omit it: the audit expands `active_marketplaces` through the
+   in the JSON report. When a managed direct path is disabled, an alias can
+   satisfy the request only if one visible row pairs the exact requested name
+   with the selected source. An enabled direct path must itself be visible.
+   For a whole-host audit, omit `--required-only`. The audit expands
+   `active_marketplaces` through the
    source owner's `--print-source-inventory` resolver. `--source-sync-script`
    selects that resolver; `--source-inventory-json` supplies a frozen fixture.
 5. For a retained cold entry, prove it stays absent at each exact discovery alias

@@ -70,6 +70,7 @@ fresh account quote; do not use expired promotions as permanent prices.
 | Model | Explicit tools / hosts |
 |---|---|
 | Nano Banana2.1 | google_imagen, gemini_fal_image, gemini_replicate_image |
+| Nano Banana 3 | gemini_fal_image (fal) model `gemini-nano-banana-3`; no direct or Replicate route yet |
 | FLUX3 Image | bfl_image, flux3_fal_image, flux3_replicate_image |
 | FLUX3 Max video | flux3_video (fal) |
 | Vidu Q4 | vidu_video (fal), image_to_video or reference_to_video; no text-only route |
@@ -78,6 +79,14 @@ fresh account quote; do not use expired promotions as permanent prices.
 | Grok Imagine1.5 / Lite | grok_video direct xAI |
 
 fal and Replicate have checked-in endpoint schemas under tools/provider_contracts.
+
+Nano Banana 3 on fal (contract verified 2026-12-14): `generate` and `edit` add
+1K/2K/4K/8K `resolution`, `thinking_level` (minimal/medium/high) and
+`background=transparent`. Edit takes `image_urls`/`image_paths`, an optional
+`mask_url`, and fal-specific `video_url`/`pdf_url` inputs via `provider_params`.
+fal bills it by tokens, so cost grows with resolution and thinking; quote first.
+Google's direct Gemini API id is `gemini-nano-banana-3` (paid tier only); it is
+not yet wired into `google_imagen`.
 Pass provider_params only when documented by that host. Do not copy fal fields to
 Replicate or direct APIs. Existing Pro image model defaults remain unchanged on
 aggregators; select the new model explicitly.

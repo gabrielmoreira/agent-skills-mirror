@@ -4,7 +4,7 @@ description: 使用 Tiana Cloud 管理实例、安装 CLI、登录和恢复账�
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.44"
+  version: "1.0.45"
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana
 ---
 
@@ -33,6 +33,7 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 | --- | --- |
 | 创建、修改、预览、发布 Web 应用 | `tiana-web` 技能 |
 | Go 后端服务、源码、参数及编译发布 | `tiana-function` 技能 |
+| 定时任务、周期调用后端服务（`tiana cron`） | `tiana-function` 技能的定时任务指南 |
 | SQLite 查询、连接、建表及数据库分支 | `tiana-sqlite` 技能 |
 | Git 实例、仓库、源码版本同步 | `tiana-git` 技能 |
 | 用户密钥库初始化、名称列表、写入与删除 | `tiana-function` 技能 |

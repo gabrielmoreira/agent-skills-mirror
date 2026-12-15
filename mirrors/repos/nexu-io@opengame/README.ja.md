@@ -35,21 +35,25 @@ OpenGame は**世界初のオープンソース・フルスタック Super Game 
 - 🚀 **Agent で AAA 級の 3D ゲームを構築。** **DeepSeek（DSH）**・**Claude**・**Codex**・**Gemini** からコード・3D シーン・アート・BGM・ボイスを丸ごと駆動し、一言のプロンプトから遊べる 3D アクション・レース・オープンワールドを制作。
 - 🎮 **あらゆるゲームをワンクリックでリミックス＆スタイル変換。** **25 本のプレイ可能な内蔵テンプレート**（3D・ボクセル・ドット絵・アニメ・9:16 ヒットミニゲーム／プレイアブル広告）を完全オープンソースで搭載し、検証済みゲームループのまま数分で画風や世界観を刷新。
 - 💰 **最初の $100K ゲームを届ける：制作 → 検証 → 配信・収益化。** ロジック検証・バランスシミュレーション・実機プレイテスト・カバー撮影・トレーラー録画まで自動化し、**9 つのゲームプラットフォーム**（公式 CLI による **TapTap Agent 自動公開**、**CrazyGames** Basic & SDK v3 Full Launch、**WeChat / Douyin / QQ ミニゲーム**、**Xiaohongshu**、**Telegram**、**itch.io** など）および **9 つのプレイアブル広告ネットワーク**（AppLovin、Google Ads、Unity、Meta、TikTok / Pangle、Mintegral、Moloco、Liftoff、MRAID）へ直結。
-- 🔓 **フルスタック・オープンソース（BYOA + BYOK）。** コード・アート・映像・BGM・ボイス・効果音・Three.js 3D まですべてオープンソース。普段お使いの [ローカル Agent](#agent-wall) と API キー、または [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_ja)（ブラックフライデー期間中は最安割引・**DeepSeek V4.1 Flash** や **Seedream** などのモデルが無料）にすぐ接続できます。
+- ☁️ **インストール不要でクラウド Super Agent を今すぐ開始。** **[OpenDesign Cloud](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_ja)** を開くだけで、ブラウザ上からホスト版 Super Agent（ゲーム・モーション・デザイン・画像・動画・音声）をすぐに使えます。従来の [ローカル Agent](#agent-wall) や [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_ja) 接続も引き続き利用可能です。
 
 <a id="quick-start"></a> <a id="クイックスタート"></a>
 
 ## ⚡ クイックスタート
 
-### 1. ローカル Agent に一言送るだけ
+### 1. クラウド版 Super Agent を開く（おすすめ・セットアップ不要）
 
-以下のプロンプトを **DeepSeek TUI / Harness**、**Claude Code**、**Codex**、**WorkBuddy**、**Cursor**、**Gemini CLI**、または [対応する 22 種類のローカル Agent](#agent-wall) にそのまま貼り付けてください：
+ローカルの Node.js や API キー設定は不要です。**[https://apps.open-design.ai](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_ja)** を開いて、ブラウザから **Super Agent** でゲーム制作・リミックス・検証・公開をそのまま始められます。
+
+### 2. ローカル開発・ローカル Agent 接続（コントリビューター / セルフホスト向け）
+
+ローカルで Studio を開発・検証する場合は `npm run dev` で起動できます。ローカル Agent から接続する場合は、以下のプロンプトを **DeepSeek TUI / Harness**、**Claude Code**、**Codex**、**WorkBuddy**、**Cursor**、**Gemini CLI**、または [対応する 22 種類のローカル Agent](#agent-wall) にそのまま貼り付けてください：
 
 ```text
 https://github.com/nexu-io/opengame/blob/main/docs/opengame-setup.md に従って、この Agent に OpenGame を接続し、Game Studio のテンプレート一覧を開いてください。
 ```
 
-### 2. Skills CLI で OpenGame メイン Skill をインストール
+### 3. Skills CLI で OpenGame メイン Skill をインストール
 
 [Skills CLI](https://github.com/vercel-labs/skills) を使って、OpenGame メインエントリー Skill（`opengame`：ローカル接続を案内し、`openmotion-game` および 3C 操作感・2D/3D アニメーション・プレイアブル広告仕様・品質ゲートを網羅した 18 冊のエンジニアリングハンドブックへルーティング）を導入できます：
 
@@ -59,7 +63,7 @@ npx skills add https://github.com/nexu-io/opengame/tree/skills --skill opengame
 
 > Skills CLI はワークフロー指針を Agent に導入します（必要に応じて `--skill openmotion-game` 単体も導入可能）。12 個の `openmotion_game_*` ツール呼び出しや Game Studio 連携を行うには、以下のローカル起動と MCP 設定もあわせて完了してください。
 
-### 3. ソースからローカルで OpenGame Studio を起動
+### 4. ソースからローカルで OpenGame Studio を起動
 
 必要環境：**Git**、**Git LFS**、**npm**、**Node.js 22.18+**（CI では Node.js 26.11.1 に固定）。起動後すぐにカタログを閲覧でき、初めてプレイまたは Remix する際に選んだテンプレートの素材を取得します。Tidebreaker はオフラインで遊べます。
 
@@ -381,14 +385,14 @@ openmotion-game を使って、霧深い夕暮れの竹林の崖を舞台にし�
       "command": "/absolute/path/to/node",
       "args": ["--experimental-strip-types", "/absolute/path/to/opengame/mcp.ts"],
       "env": {
-        "MOTION_DATA_DIR": "/absolute/path/to/opengame-data"
+        "APP_DATA_DIR": "/absolute/path/to/opengame-data"
       }
     }
   }
 }
 ```
 
-> 制作したゲーム、生成アセット、API キーをリポジトリ更新から安全に分離するため、`MOTION_DATA_DIR` は Git チェックアウト外のパスに配置してください。ソースチェックアウトでも既定で統合 15 ツールの **OpenDesign Kernel v2**（`opendesign_*`、`/mcp` や `openmotion setup` と共通）が有効になり、サーバー側では従来の `openmotion_*` 呼び出しも互換サポートされます。古いクライアントで従来のツール一覧が必要な場合のみ `env` に `"OPENDESIGN_MCP_KERNEL": "legacy"` を指定してください。詳細は [セットアップガイド](docs/opengame-setup.md) · [アーキテクチャ解説](docs/opengame-architecture.md) をご覧ください。
+> 制作したゲーム、生成アセット、API キーをリポジトリ更新から安全に分離するため、`APP_DATA_DIR` は Git チェックアウト外のパスに配置してください。ソースチェックアウトでも既定で統合 15 ツールの **OpenDesign Kernel v2**（`opendesign_*`、`/mcp` や `openmotion setup` と共通）が有効になり、サーバー側では従来の `openmotion_*` 呼び出しも互換サポートされます。古いクライアントで従来のツール一覧が必要な場合のみ `env` に `"OPENDESIGN_MCP_KERNEL": "legacy"` を指定してください。詳細は [セットアップガイド](docs/opengame-setup.md) · [アーキテクチャ解説](docs/opengame-architecture.md) をご覧ください。
 
 ### 12 個のゲーム専用 MCP ツール
 
@@ -475,32 +479,32 @@ OpenGame は、ゲーム開発・クリエイティブツール・AI Agent の�
 Game Studio のインスピレーション欄でオリジナル投稿へのリンクとして紹介している素晴らしい AI ゲームのクリエイターの皆様に感謝いたします（各アイコンをクリックすると原作者の投稿を開けます）：
 
 <p>
-  <a href="https://x.com/felixrieseberg/status/2119925633564463609" title="Saltline by @felixrieseberg"><img src="studio/src/motion/game/community/saltline.jpg" width="56" height="56" alt="Saltline (@felixrieseberg)" /></a>
-  <a href="https://x.com/Saccc_c/status/2109962425512734739" title="The Little Prince: Star Journey by @Saccc_c"><img src="studio/src/motion/game/community/little-prince.jpg" width="56" height="56" alt="The Little Prince: Star Journey (@Saccc_c)" /></a>
-  <a href="https://x.com/Rubzem/status/2104253584737230926" title="Sky Reach by @jonesiller"><img src="studio/src/motion/game/community/sky-reach.jpg" width="56" height="56" alt="Sky Reach (@jonesiller)" /></a>
-  <a href="https://x.com/edwinarbus/status/2102463453176979794" title="Antikythera Dive by @edwinarbus"><img src="studio/src/motion/game/community/shipwreck.jpg" width="56" height="56" alt="Antikythera Dive (@edwinarbus)" /></a>
-  <a href="https://x.com/bridgemindai/status/2102451997395866021" title="Turbo Kart Rally by @bridgemindai"><img src="studio/src/motion/game/community/turbo-kart.jpg" width="56" height="56" alt="Turbo Kart Rally (@bridgemindai)" /></a>
-  <a href="https://x.com/BubuStd/status/2102991290568954264" title="Voxel Musou by @BubuStd"><img src="studio/src/motion/game/community/voxel-musou.jpg" width="56" height="56" alt="Voxel Musou (@BubuStd)" /></a>
-  <a href="https://x.com/ebbyamir/status/2120284261089673376" title="Starry Nightrider by @ebbyamir"><img src="studio/src/motion/game/community/starry-nightrider.jpg" width="56" height="56" alt="Starry Nightrider (@ebbyamir)" /></a>
-  <a href="https://x.com/ViktorKav/status/2122647483281015155" title="Uno com Escada by @ViktorKav"><img src="studio/src/motion/game/community/uno-com-escada.jpg" width="56" height="56" alt="Uno com Escada (@ViktorKav)" /></a>
-  <a href="https://x.com/kevin_t_ngo/status/2119868968307695818" title="What the Water Keeps by @kevin_t_ngo"><img src="studio/src/motion/game/community/what-the-water-keeps.jpg" width="56" height="56" alt="What the Water Keeps (@kevin_t_ngo)" /></a>
-  <a href="https://x.com/kevin_t_ngo/status/2120238844754923874" title="Evensong by @kevin_t_ngo"><img src="studio/src/motion/game/community/evensong.jpg" width="56" height="56" alt="Evensong (@kevin_t_ngo)" /></a>
-  <a href="https://x.com/mattshumer_/status/2119877065701036047" title="Mirror Earth by @mattshumer_"><img src="studio/src/motion/game/community/mirror-earth.jpg" width="56" height="56" alt="Mirror Earth (@mattshumer_)" /></a>
-  <a href="https://x.com/photonstorm/status/2120330010112434313" title="Tennis (Go Wild) by @photonstorm"><img src="studio/src/motion/game/community/tennis-go-wild.jpg" width="56" height="56" alt="Tennis (Go Wild) (@photonstorm)" /></a>
-  <a href="https://x.com/op7418/status/2120694045299327187" title="Mist-Locked Mountain Gate by @op7418"><img src="studio/src/motion/game/community/mist-locked-mountain-gate.jpg" width="56" height="56" alt="Mist-Locked Mountain Gate (@op7418)" /></a>
-  <a href="https://x.com/__morse/status/2122013410309153042" title="omw: Castle Valley by @__morse"><img src="studio/src/motion/game/community/omw-castle-valley.jpg" width="56" height="56" alt="omw: Castle Valley (@__morse)" /></a>
-  <a href="https://x.com/loktar00/status/2120192761542615271" title="LANTERNFALL by @loktar00"><img src="studio/src/motion/game/community/lanternfall.jpg" width="56" height="56" alt="LANTERNFALL (@loktar00)" /></a>
-  <a href="https://x.com/Andrew_Blumson/status/2120599812512833557" title="MAAD MAXXING by @Andrew_Blumson"><img src="studio/src/motion/game/community/maad-maxxing.jpg" width="56" height="56" alt="MAAD MAXXING (@Andrew_Blumson)" /></a>
-  <a href="https://x.com/kevin_t_ngo/status/2119900487688622171" title="Gilt &amp; Gutter by @kevin_t_ngo"><img src="studio/src/motion/game/community/gilt-and-gutter.jpg" width="56" height="56" alt="Gilt &amp; Gutter (@kevin_t_ngo)" /></a>
-  <a href="https://x.com/xikhar/status/2122682962647122403" title="Papertrails by @xikhar"><img src="studio/src/motion/game/community/papertrails.jpg" width="56" height="56" alt="Papertrails (@xikhar)" /></a>
-  <a href="https://x.com/AravSrinivas/status/2122338465648103676" title="VICE '86 by @AravSrinivas"><img src="studio/src/motion/game/community/vice-86.jpg" width="56" height="56" alt="VICE '86 (@AravSrinivas)" /></a>
-  <a href="https://x.com/FuSheng_0306/status/2121237878097207583" title="Starfall by @FuSheng_0306"><img src="studio/src/motion/game/community/starfall-moba.jpg" width="56" height="56" alt="Starfall (@FuSheng_0306)" /></a>
-  <a href="https://x.com/aniketjart/status/2121793239175119279" title="Goku: Four-Star Road by @aniketjart"><img src="studio/src/motion/game/community/goku-four-star-road.jpg" width="56" height="56" alt="Goku: Four-Star Road (@aniketjart)" /></a>
-  <a href="https://x.com/noclipepe/status/2119728047754547326" title="Rug Racers by @noclipepe"><img src="studio/src/motion/game/community/rug-racers.jpg" width="56" height="56" alt="Rug Racers (@noclipepe)" /></a>
-  <a href="https://x.com/noclipepe/status/2119927838321328577" title="Dino Run: Locked In by @noclipepe"><img src="studio/src/motion/game/community/rambo-dino.jpg" width="56" height="56" alt="Dino Run: Locked In (@noclipepe)" /></a>
-  <a href="https://x.com/AravSrinivas/status/2122713692324384793" title="HADAL by @AravSrinivas"><img src="studio/src/motion/game/community/hadal.jpg" width="56" height="56" alt="HADAL (@AravSrinivas)" /></a>
-  <a href="https://x.com/emollick/status/2119876449494540554" title="I Would Have Gotten Away With It by @emollick"><img src="studio/src/motion/game/community/i-would-have-gotten-away.jpg" width="56" height="56" alt="I Would Have Gotten Away With It (@emollick)" /></a>
-  <a href="https://x.com/petergyang/status/2119901658394358005" title="Turbo Tails by @petergyang"><img src="studio/src/motion/game/community/turbo-tails.jpg" width="56" height="56" alt="Turbo Tails (@petergyang)" /></a>
+  <a href="https://x.com/felixrieseberg/status/2119925633564463609" title="Saltline by @felixrieseberg"><img src="studio/src/motion/game/community/saltline.webp" width="56" height="56" alt="Saltline (@felixrieseberg)" /></a>
+  <a href="https://x.com/Saccc_c/status/2109962425512734739" title="The Little Prince: Star Journey by @Saccc_c"><img src="studio/src/motion/game/community/little-prince.webp" width="56" height="56" alt="The Little Prince: Star Journey (@Saccc_c)" /></a>
+  <a href="https://x.com/Rubzem/status/2104253584737230926" title="Sky Reach by @jonesiller"><img src="studio/src/motion/game/community/sky-reach.webp" width="56" height="56" alt="Sky Reach (@jonesiller)" /></a>
+  <a href="https://x.com/edwinarbus/status/2102463453176979794" title="Antikythera Dive by @edwinarbus"><img src="studio/src/motion/game/community/shipwreck.webp" width="56" height="56" alt="Antikythera Dive (@edwinarbus)" /></a>
+  <a href="https://x.com/bridgemindai/status/2102451997395866021" title="Turbo Kart Rally by @bridgemindai"><img src="studio/src/motion/game/community/turbo-kart.webp" width="56" height="56" alt="Turbo Kart Rally (@bridgemindai)" /></a>
+  <a href="https://x.com/BubuStd/status/2102991290568954264" title="Voxel Musou by @BubuStd"><img src="studio/src/motion/game/community/voxel-musou.webp" width="56" height="56" alt="Voxel Musou (@BubuStd)" /></a>
+  <a href="https://x.com/ebbyamir/status/2120284261089673376" title="Starry Nightrider by @ebbyamir"><img src="studio/src/motion/game/community/starry-nightrider.webp" width="56" height="56" alt="Starry Nightrider (@ebbyamir)" /></a>
+  <a href="https://x.com/ViktorKav/status/2122647483281015155" title="Uno com Escada by @ViktorKav"><img src="studio/src/motion/game/community/uno-com-escada.webp" width="56" height="56" alt="Uno com Escada (@ViktorKav)" /></a>
+  <a href="https://x.com/kevin_t_ngo/status/2119868968307695818" title="What the Water Keeps by @kevin_t_ngo"><img src="studio/src/motion/game/community/what-the-water-keeps.webp" width="56" height="56" alt="What the Water Keeps (@kevin_t_ngo)" /></a>
+  <a href="https://x.com/kevin_t_ngo/status/2120238844754923874" title="Evensong by @kevin_t_ngo"><img src="studio/src/motion/game/community/evensong.webp" width="56" height="56" alt="Evensong (@kevin_t_ngo)" /></a>
+  <a href="https://x.com/mattshumer_/status/2119877065701036047" title="Mirror Earth by @mattshumer_"><img src="studio/src/motion/game/community/mirror-earth.webp" width="56" height="56" alt="Mirror Earth (@mattshumer_)" /></a>
+  <a href="https://x.com/photonstorm/status/2120330010112434313" title="Tennis (Go Wild) by @photonstorm"><img src="studio/src/motion/game/community/tennis-go-wild.webp" width="56" height="56" alt="Tennis (Go Wild) (@photonstorm)" /></a>
+  <a href="https://x.com/op7418/status/2120694045299327187" title="Mist-Locked Mountain Gate by @op7418"><img src="studio/src/motion/game/community/mist-locked-mountain-gate.webp" width="56" height="56" alt="Mist-Locked Mountain Gate (@op7418)" /></a>
+  <a href="https://x.com/__morse/status/2122013410309153042" title="omw: Castle Valley by @__morse"><img src="studio/src/motion/game/community/omw-castle-valley.webp" width="56" height="56" alt="omw: Castle Valley (@__morse)" /></a>
+  <a href="https://x.com/loktar00/status/2120192761542615271" title="LANTERNFALL by @loktar00"><img src="studio/src/motion/game/community/lanternfall.webp" width="56" height="56" alt="LANTERNFALL (@loktar00)" /></a>
+  <a href="https://x.com/Andrew_Blumson/status/2120599812512833557" title="MAAD MAXXING by @Andrew_Blumson"><img src="studio/src/motion/game/community/maad-maxxing.webp" width="56" height="56" alt="MAAD MAXXING (@Andrew_Blumson)" /></a>
+  <a href="https://x.com/kevin_t_ngo/status/2119900487688622171" title="Gilt &amp; Gutter by @kevin_t_ngo"><img src="studio/src/motion/game/community/gilt-and-gutter.webp" width="56" height="56" alt="Gilt &amp; Gutter (@kevin_t_ngo)" /></a>
+  <a href="https://x.com/xikhar/status/2122682962647122403" title="Papertrails by @xikhar"><img src="studio/src/motion/game/community/papertrails.webp" width="56" height="56" alt="Papertrails (@xikhar)" /></a>
+  <a href="https://x.com/AravSrinivas/status/2122338465648103676" title="VICE '86 by @AravSrinivas"><img src="studio/src/motion/game/community/vice-86.webp" width="56" height="56" alt="VICE '86 (@AravSrinivas)" /></a>
+  <a href="https://x.com/FuSheng_0306/status/2121237878097207583" title="Starfall by @FuSheng_0306"><img src="studio/src/motion/game/community/starfall-moba.webp" width="56" height="56" alt="Starfall (@FuSheng_0306)" /></a>
+  <a href="https://x.com/aniketjart/status/2121793239175119279" title="Goku: Four-Star Road by @aniketjart"><img src="studio/src/motion/game/community/goku-four-star-road.webp" width="56" height="56" alt="Goku: Four-Star Road (@aniketjart)" /></a>
+  <a href="https://x.com/noclipepe/status/2119728047754547326" title="Rug Racers by @noclipepe"><img src="studio/src/motion/game/community/rug-racers.webp" width="56" height="56" alt="Rug Racers (@noclipepe)" /></a>
+  <a href="https://x.com/noclipepe/status/2119927838321328577" title="Dino Run: Locked In by @noclipepe"><img src="studio/src/motion/game/community/rambo-dino.webp" width="56" height="56" alt="Dino Run: Locked In (@noclipepe)" /></a>
+  <a href="https://x.com/AravSrinivas/status/2122713692324384793" title="HADAL by @AravSrinivas"><img src="studio/src/motion/game/community/hadal.webp" width="56" height="56" alt="HADAL (@AravSrinivas)" /></a>
+  <a href="https://x.com/emollick/status/2119876449494540554" title="I Would Have Gotten Away With It by @emollick"><img src="studio/src/motion/game/community/i-would-have-gotten-away.webp" width="56" height="56" alt="I Would Have Gotten Away With It (@emollick)" /></a>
+  <a href="https://x.com/petergyang/status/2119901658394358005" title="Turbo Tails by @petergyang"><img src="studio/src/motion/game/community/turbo-tails.webp" width="56" height="56" alt="Turbo Tails (@petergyang)" /></a>
 </p>
 
 > **権利表記について**：上記コミュニティ作品は原作者のオリジナルページへのリンク紹介のみを行っており、ソースコードの複製は行っていません。すべての権利は原作者に帰属します。表記の変更や掲載取り下げをご希望の場合は、[Issue よりご連絡](https://github.com/nexu-io/opengame/issues)いただければ速やかに対応いたします。

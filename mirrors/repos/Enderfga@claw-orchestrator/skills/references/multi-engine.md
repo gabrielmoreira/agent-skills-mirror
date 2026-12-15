@@ -50,7 +50,7 @@ The `gemini` engine is legacy: still wired for existing callers, not documented 
 
 ### Claude Code (`engine: 'claude'`)
 
-Default engine. Long-running subprocess with streaming JSON I/O. Tested with Claude Code CLI **2.1.345**.
+Default engine. Long-running subprocess with streaming JSON I/O. Tested with Claude Code CLI **2.1.346**.
 
 On Windows, Claude Code and persistent custom engines start as attached child processes with piped JSON I/O.
 
@@ -235,11 +235,11 @@ resumed after the user switched logins. Accounts are listed in
 
 ### OpenAI Codex (`engine: 'codex'`)
 
-Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested with `codex` CLI **0.177.1**.
+Wraps the `codex exec` subcommand. Each `send()` spawns a new process. Tested with `codex` CLI **0.177.4**.
 
 - Non-interactive execution via `codex exec --sandbox workspace-write --skip-git-repo-check --json`
 - No approval is ever asked: every `codex exec` run of clawo's (`exec`, `exec resume`, `exec fork`, `exec review`, `codex_resume`, `codex_review`) passes `-c approval_policy="never"`, and the sandbox mode is the boundary. Up to 0.172 `codex exec` forced that itself; from 0.174 it takes the user's configured approval policy and reviewer. Measured on 0.174.0: with `approval_policy = "on-request"` and `approvals_reviewer = "auto_review"` configured, a read-only run asked for escalation, was approved and wrote a file; with `never` it is refused in the sandbox and asks nothing
-- Real `usage` from the `turn.completed` JSON event (input, output, cached, reasoning tokens). **These are cumulative over the thread, not per turn**, so they replace the session totals rather than being added to them; subtracting consecutive values gives one turn's prompt. A turn that ends with no `turn.completed` (interrupted, stopped at a spend cap, timed out, failed) is billed as it ends from the newest totals the thread's rollout recorded, a lower bound that the next `turn.completed` brings up to date; an `--ephemeral` thread has no rollout to read
+- Real `usage` from the `turn.completed` JSON event (input, output, cached, reasoning tokens; the reasoning tokens are a part of `output_tokens`, as in the Responses API, so they are not added to it again). **These are cumulative over the thread, not per turn**, so they replace the session totals rather than being added to them; subtracting consecutive values gives one turn's prompt. A turn that ends with no `turn.completed` (interrupted, stopped at a spend cap, timed out, failed) is billed as it ends from the newest totals the thread's rollout recorded, a lower bound that the next `turn.completed` brings up to date; an `--ephemeral` thread has no rollout to read
 - `contextPercent` is the per-turn prompt measured against **codex's own context limit** (`model_context_window`, read from the thread's rollout file), not the model's published window in the registry. Resuming a thread also seeds the token baseline from the rollout, so the first send does not count the whole thread history as one prompt. This is best-effort: an unreadable or `--ephemeral` thread falls back to the registry window
 - `item.completed` parsing distinguishes `reasoning` / `todo_list` (logged, not counted) from real tool items (`command_execution`, `file_change`, `mcp_tool_call`, `web_search`, which increment `toolCalls`; a non-zero `command_execution.exit_code` increments `toolErrors`)
 - Reasoning effort: the engine-agnostic `effort` maps to `-c model_reasoning_effort=<level>` for `low|medium|high|xhigh|max|ultra`; `auto` passes nothing. Only those levels are passed, because codex does not validate `-c` values at spawn: an unlisted one would fail at the API rather than at the command line. A send's own `effort` applies to that turn's process only
@@ -323,7 +323,7 @@ await manager.startSession({
 
 ### OpenAI Codex App-Server (`engine: 'codex-app'`)
 
-Wraps `codex app-server --listen stdio:// --enable goals` as a long-running JSON-RPC subprocess. **Required for `/goal` long-horizon objective support** — Codex's exec subcommand has no goal surface. Goals are stable and on by default since 0.172; `--enable goals` stays for older builds. Tested with `codex` CLI **0.177.1**.
+Wraps `codex app-server --listen stdio:// --enable goals` as a long-running JSON-RPC subprocess. **Required for `/goal` long-horizon objective support** — Codex's exec subcommand has no goal surface. Goals are stable and on by default since 0.172; `--enable goals` stays for older builds. Tested with `codex` CLI **0.177.4**.
 
 - Long-running subprocess; one `codex app-server` per session
 - JSON-RPC 2.0 over stdio with v2 protocol method names (`initialize`, `thread/start`, `turn/start`, ...). `initialize` declares `capabilities.experimentalApi`, which plan mode, `thread/sample`, `thread/settings/update`, `thread/memoryMode/set` and the background-terminal RPCs need
@@ -459,10 +459,11 @@ await manager.codexGoal('codex-goal-task', { action: 'set', objective: 'build a 
 
 Wraps Google's **Antigravity CLI** (`agy`) — the successor to Gemini CLI (consumer
 Gemini CLI tiers stopped serving 2026-06-18). Each `send()` spawns a new process
-in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.29**.
+in print mode, with the message as the `-p` argument. Tested with `agy` **1.5.30**.
 
 - One-shot execution per message (no persistent subprocess)
-- **Images**: agy's `generate_image` tool (its `image-generator` subagent) saves each image in the
+- Images sent with a message (`session_send` `images`) are refused: `agy -p` takes none. Run the session on the `agy-acp` preset (`engine: 'acp'`), which takes them ([ACP agents](#acp-agents-engine-acp)).
+- **Generated images**: agy's `generate_image` tool (its `image-generator` subagent) saves each image in the
   conversation's folder (`~/.gemini/antigravity-cli/brain/<conversation>/<name>_<ms>.jpg`, measured on 1.5.27)
   and no event names the file, so the folder is compared before and after the turn; the send result returns the
   new ones as `images`. agy has no video tool.
@@ -814,7 +815,7 @@ await manager.startSession({
 Wraps xAI's **Grok Build** CLI. Each `send()` spawns `grok -p --output-format streaming-json` with
 the message on stdin, which prints one JSON object per line and exits: the reply as `text` pieces, a
 `usage` event per request, tool calls, and an `end` event with the rest. Tested with `grok`
-**2.0.15** (the unified build) and **1.0.104** (the stock build). Since 2026-11-30 Grok Build is also the
+**2.0.21** (the unified build) and **1.0.104** (the stock build). Since 2026-11-30 Grok Build is also the
 name of the former Cursor desktop app, and this CLI is its terminal product.
 
 - **Two builds, one wrapper.** The stock Grok CLI (`grok 1.0.x`) signs in with an xAI account. The unified
@@ -1328,6 +1329,7 @@ Drives any agent that serves the [Agent Client Protocol](https://agentclientprot
 - `session/request_permission` is answered at once from `permissionMode` and the tool call's kind (ACP `ToolKind`), as Claude Code's modes allow: `bypassPermissions` and `auto` pick an allow option for every call; `acceptEdits` for reads and file edits (kinds `read`, `search`, `think`, `edit`, `delete`, `move`), and a reject option for a command, a fetch or anything else (`execute`, `fetch`, `switch_mode`, `other`, or no kind); `dontAsk` for reads only; any other mode rejects every call. Under the default `acceptEdits` an agent that asks before running a command is refused, so give the session `bypassPermissions` or `auto` for work that runs commands. Nothing waits on a person.
 - Resume: the agent's session id is the resume id (`stats.acpSessionId`). A resumed session reattaches it with `session/resume`, or `session/load` when that is all the agent offers; an agent with neither fails the start rather than opening a new conversation.
 - Usage and cost are whatever the agent reports (`PromptResponse.usage`, `usage_update`, or its extension's turn reports). With `pricing` set and no reported cost, the cost is estimated from the reported tokens. Kimi Code 2.9.1, Qwen Code 0.29.7, Qoder CLI 1.1.108, CodeBuddy Code 2.190.0 and dsh 0.2.1-rc.2 report neither, so their sessions show 0 tokens and $0 (Kimi Code, Qwen Code and CodeBuddy report the context they use; Qoder and CodeBuddy bill in credits of their own). MiniMax Code 0.8.5 and TRAE CLI 0.221.0 report each turn's tokens and no cost (their presets set `usage: 'turn'`). OpenCode reports tokens; grok, through its extension, tokens and cost.
+- **Images** (`session_send` `images`) go in front of the message as ACP `image` content blocks, to an agent that declares `promptCapabilities.image` at `initialize`; one that does not refuses the message before anything is sent. agy 1.5.30's `agy acp` declares them (measured: the model named the colour of a PNG sent this way), so the `agy-acp` preset is how a session on agy takes images; `agy -p` has no image input and the `agy` engine refuses them.
 - `sandboxMode: 'read-only'` is refused at start. The agent's tools run inside the agent process and this client sees only the permission requests the agent chooses to send, so nothing here can stop a write. `permissionMode: 'plan'` rejects every permission request the agent does send.
 - What the agent advertises is what the session can do; nothing here is per agent. Measured shapes: agy and Cursor return session `modes` and a `mode` config option, OpenCode only the option, grok neither; all four a `model` config option, and agy, Cursor and grok the unstable `models` list too; a thought-level option on agy (`thought_level`) and grok (`reasoning_effort`), none on Cursor or OpenCode.
   - **Commands** (`commandStyle: 'text'`): the agent's `available_commands_update` list is `session_command list` — name, description, the input hint as `args`, each one starting a turn — waited for up to 5 s once when it has not arrived (grok lists before `session/new` answers; that list is kept). `session_command run <name> [args]` sends the prompt `/name args` as a turn; a name the list lacks is refused, and an agent that lists nothing takes no commands. `turnCommand` and a send's own `command` work the same way, looked up by their name when given with arguments (`/workflow nightly-audit`), and are refused at the first send when the list lacks them. The instructions of a new session (`systemPrompt`, `appendSystemPrompt`) go into the arguments of a first message that runs a listed command, so the command stays first.

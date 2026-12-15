@@ -1,6 +1,6 @@
 ---
 name: scoping-document-authoring
-description: Create or revise a scoping document that bounds an engagement: objectives, what will and will not be delivered, by whom, under which assumptions and dependencies, how each deliverable is accepted and how scope changes are handled. Use for statements of work, engagement scopes and project charters, whether new, substantively rewritten or revised in part. Not for defining what the solution itself must do; use `requirements-specification-authoring`. Not for an evaluation of the current state that precedes scoping; use `assessment-report-authoring`.
+description: 'Create or revise a scoping document that bounds an engagement: objectives, what will and will not be delivered, by whom, under which assumptions and dependencies, how each deliverable is accepted and how scope changes are handled. Use for statements of work, engagement scopes and project charters, whether new, substantively rewritten or revised in part. Not for defining what the solution itself must do; use `requirements-specification-authoring`. Not for an evaluation of the current state that precedes scoping; use `assessment-report-authoring`.'
 ---
 
 # Scoping document authoring
@@ -33,7 +33,7 @@ For a revision: [what to change and what is already signed]
 
 ## Write and revise
 
-- Write precise, plain commitments. Use *will* for provider commitments, *must* for obligations on either party and *may* for options, and do not shift the weight of a statement without being asked. Use numbered deliverables and assumptions so they can be referenced, a table of deliverables with acceptance criteria, and a separate out-of-scope section. Keep prose paragraphs on natural single lines.
+- Write precise, plain commitments. Use *will* for provider commitments, *must* for obligations on either party and *may* for options, and do not shift the weight of a statement without being asked. Use numbered deliverables and assumptions so they can be referenced, a table of deliverables with acceptance criteria, and a separate out-of-scope section. Remove filler and repetition, but keep the context, conditions and examples the reader needs; explain terms and identifiers they may not know, and do not compress ideas into shorthand. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "Migrate repositories" leaves open which repositories, whether history, issues and permissions move, and what happens to the source; "migrate the 40 repositories listed in Appendix A, with history and branch protections; issues and the source system's decommissioning are out of scope" settles all three. Label any illustrative deliverable as an example.
 - In a substantive rewrite, preserve agreed deliverables, exclusions and approvals while improving clarity. In a focused revision, change only the requested items and any directly affected assumptions, acceptance criteria or dependencies. For a signed scope, draft the change as a change request or new version and state what it supersedes.
 

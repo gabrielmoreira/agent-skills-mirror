@@ -2,7 +2,7 @@
 title: "raea/check"
 summary: "A check written as a system over a composition's world: what `raea check` runs for a taste line's rule."
 order: 102
-sources: ["sdk/raea/src/check.ts", "sdk/raea/src/facts.gen.ts", "apps/direction/src/check.rs"]
+sources: ["sdk/check/src/check.ts", "sdk/raea/src/facts.gen.ts", "apps/direction/src/check.rs"]
 ---
 
 A check holds the work to one line. It is a system over each frame's world, the same world

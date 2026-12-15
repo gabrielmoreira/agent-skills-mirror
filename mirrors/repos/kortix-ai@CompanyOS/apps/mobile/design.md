@@ -232,6 +232,13 @@ The seen flag is per user id (`stores/onboarding-store.ts`, AsyncStorage key
 `kortix.onboarding`), written as soon as the offer is on screen, and **not**
 cleared on sign-out.
 
+**`/new` first asks one question, once per user:** "How did you hear about
+Kortix?" (`HeardFromQuestion`, shown when `asksHeardFrom` says so: no
+workspace, no invitation, not asked before on this phone). Under the Sign out
+row: the title (`h1`, left, semibold), one `SettingsGroup` of ten icon rows
+without a chevron (the web's list, `@kortix/shared/heard-from`), and a pinned
+`secondary` pill "Skip". A tap answers and opens the create screen.
+
 **`/new` is the create-or-join screen and never a dead end (COR-186).**
 Sign out at the top right, the hero, then the pending invitations
 ("Invitations", each row: workspace name, "{inviter} · {role}", "Join" →

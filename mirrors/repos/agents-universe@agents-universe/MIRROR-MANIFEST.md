@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agents-universe/agents-universe` — 26 default patterns, 0 followed patterns, 82 file(s) materialized.
+Mirror of `agents-universe/agents-universe` — 26 default patterns, 0 followed patterns, 83 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `agents-universe/agents-universe` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 82 |
+| Files         | 83 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -85,62 +85,63 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | ✓ | [`agents/skills/generation/playwright-generator.md`](agents/skills/generation/playwright-generator.md) |
 | 25 | ✓ | [`agents/skills/generation/scheduled-task-writer.md`](agents/skills/generation/scheduled-task-writer.md) |
 | 26 | ✓ | [`agents/skills/integration/confluence-reader.md`](agents/skills/integration/confluence-reader.md) |
-| 27 | ✓ | [`agents/skills/integration/custom-api-consumer.md`](agents/skills/integration/custom-api-consumer.md) |
-| 28 | ✓ | [`agents/skills/integration/custom-api-onboarding.md`](agents/skills/integration/custom-api-onboarding.md) |
-| 29 | ✓ | [`agents/skills/integration/email-reader.md`](agents/skills/integration/email-reader.md) |
-| 30 | ✓ | [`agents/skills/integration/git-pr-manager.md`](agents/skills/integration/git-pr-manager.md) |
-| 31 | ✓ | [`agents/skills/integration/git-repo-reader.md`](agents/skills/integration/git-repo-reader.md) |
-| 32 | ✓ | [`agents/skills/integration/github-pages-publisher.md`](agents/skills/integration/github-pages-publisher.md) |
-| 33 | ✓ | [`agents/skills/integration/jira-analyzer.md`](agents/skills/integration/jira-analyzer.md) |
-| 34 | ✓ | [`agents/skills/integration/jira-implementer.md`](agents/skills/integration/jira-implementer.md) |
-| 35 | ✓ | [`agents/skills/integration/kong-reader.md`](agents/skills/integration/kong-reader.md) |
-| 36 | ✓ | [`agents/skills/integration/pr-review-manager.md`](agents/skills/integration/pr-review-manager.md) |
-| 37 | ✓ | [`agents/skills/integration/repo-file-reader.md`](agents/skills/integration/repo-file-reader.md) |
-| 38 | ✓ | [`agents/skills/integration/self-adapt-db-access.md`](agents/skills/integration/self-adapt-db-access.md) |
-| 39 | ✓ | [`agents/skills/integration/task-source-priority.md`](agents/skills/integration/task-source-priority.md) |
-| 40 | ✓ | [`agents/skills/interaction/user-confirm.md`](agents/skills/interaction/user-confirm.md) |
-| 41 | ✓ | [`agents/skills/interaction/web-search-privacy.md`](agents/skills/interaction/web-search-privacy.md) |
-| 42 | ✓ | [`agents/skills/knowledge/knowledge-manager.md`](agents/skills/knowledge/knowledge-manager.md) |
-| 43 | ✓ | [`agents/skills/marketing/campaign-launch.md`](agents/skills/marketing/campaign-launch.md) |
-| 44 | ✓ | [`agents/skills/marketing/campaign-report.md`](agents/skills/marketing/campaign-report.md) |
-| 45 | ✓ | [`agents/skills/marketing/channel-strategy.md`](agents/skills/marketing/channel-strategy.md) |
-| 46 | ✓ | [`agents/skills/marketing/content-calendar.md`](agents/skills/marketing/content-calendar.md) |
-| 47 | ✓ | [`agents/skills/marketing/copy-adaptation.md`](agents/skills/marketing/copy-adaptation.md) |
-| 48 | ✓ | [`agents/skills/marketing/market-reference.md`](agents/skills/marketing/market-reference.md) |
-| 49 | ✓ | [`agents/skills/office/docx.md`](agents/skills/office/docx.md) |
-| 50 | ✓ | [`agents/skills/office/pdf.md`](agents/skills/office/pdf.md) |
-| 51 | ✓ | [`agents/skills/office/pptx.md`](agents/skills/office/pptx.md) |
-| 52 | ✓ | [`agents/skills/office/web-slides.md`](agents/skills/office/web-slides.md) |
-| 53 | ✓ | [`agents/skills/office/xlsx.md`](agents/skills/office/xlsx.md) |
-| 54 | ✓ | [`agents/skills/office/zip.md`](agents/skills/office/zip.md) |
-| 55 | ✓ | [`agents/skills/performance/perf-load-script-writer.md`](agents/skills/performance/perf-load-script-writer.md) |
-| 56 | ✓ | [`agents/skills/performance/perf-report-pdf.md`](agents/skills/performance/perf-report-pdf.md) |
-| 57 | ✓ | [`agents/skills/performance/perf-report-writer.md`](agents/skills/performance/perf-report-writer.md) |
-| 58 | ✓ | [`agents/skills/performance/perf-scenario-writeback.md`](agents/skills/performance/perf-scenario-writeback.md) |
-| 59 | ✓ | [`agents/skills/performance/perf-scope-guard.md`](agents/skills/performance/perf-scope-guard.md) |
-| 60 | ✓ | [`agents/skills/performance/perf-test-designer.md`](agents/skills/performance/perf-test-designer.md) |
-| 61 | ✓ | [`agents/skills/screening/candidate-summary.md`](agents/skills/screening/candidate-summary.md) |
-| 62 | ✓ | [`agents/skills/screening/email-intake.md`](agents/skills/screening/email-intake.md) |
-| 63 | ✓ | [`agents/skills/screening/resume-screening.md`](agents/skills/screening/resume-screening.md) |
-| 64 | ✓ | [`agents/skills/security/finding-validation.md`](agents/skills/security/finding-validation.md) |
-| 65 | ✓ | [`agents/skills/security/pentest-report-pdf.md`](agents/skills/security/pentest-report-pdf.md) |
-| 66 | ✓ | [`agents/skills/security/pentest-report-writer.md`](agents/skills/security/pentest-report-writer.md) |
-| 67 | ✓ | [`agents/skills/security/pentest-scope-guard.md`](agents/skills/security/pentest-scope-guard.md) |
-| 68 | ✓ | [`agents/skills/security/pentest-toolchain.md`](agents/skills/security/pentest-toolchain.md) |
-| 69 | ✓ | [`agents/skills/security/recon-and-attack-surface.md`](agents/skills/security/recon-and-attack-surface.md) |
-| 70 | ✓ | [`agents/skills/security/static-code-audit.md`](agents/skills/security/static-code-audit.md) |
-| 71 | ✓ | [`agents/skills/security/web-and-api-testing.md`](agents/skills/security/web-and-api-testing.md) |
-| 72 | ✓ | [`agents/skills/support/customer-reply.md`](agents/skills/support/customer-reply.md) |
-| 73 | ✓ | [`agents/skills/support/escalation.md`](agents/skills/support/escalation.md) |
-| 74 | ✓ | [`agents/skills/testing/jira-test-case-manager.md`](agents/skills/testing/jira-test-case-manager.md) |
-| 75 | ✓ | [`agents/skills/testing/release-regression-manager.md`](agents/skills/testing/release-regression-manager.md) |
-| 76 | ✓ | [`agents/skills/testing/screenshot-annotator.md`](agents/skills/testing/screenshot-annotator.md) |
-| 77 | ✓ | [`agents/skills/testing/system-test-planner.md`](agents/skills/testing/system-test-planner.md) |
-| 78 | ✓ | [`agents/skills/testing/test-data-setup.md`](agents/skills/testing/test-data-setup.md) |
-| 79 | ✓ | [`agents/skills/testing/test-designer.md`](agents/skills/testing/test-designer.md) |
-| 80 | ✓ | [`agents/tech-lead.agent.md`](agents/tech-lead.agent.md) |
-| 81 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 82 | ✓ | [`packages/web/CLAUDE.md`](packages/web/CLAUDE.md) |
+| 27 | ✓ | [`agents/skills/integration/confluence-writer.md`](agents/skills/integration/confluence-writer.md) |
+| 28 | ✓ | [`agents/skills/integration/custom-api-consumer.md`](agents/skills/integration/custom-api-consumer.md) |
+| 29 | ✓ | [`agents/skills/integration/custom-api-onboarding.md`](agents/skills/integration/custom-api-onboarding.md) |
+| 30 | ✓ | [`agents/skills/integration/email-reader.md`](agents/skills/integration/email-reader.md) |
+| 31 | ✓ | [`agents/skills/integration/git-pr-manager.md`](agents/skills/integration/git-pr-manager.md) |
+| 32 | ✓ | [`agents/skills/integration/git-repo-reader.md`](agents/skills/integration/git-repo-reader.md) |
+| 33 | ✓ | [`agents/skills/integration/github-pages-publisher.md`](agents/skills/integration/github-pages-publisher.md) |
+| 34 | ✓ | [`agents/skills/integration/jira-analyzer.md`](agents/skills/integration/jira-analyzer.md) |
+| 35 | ✓ | [`agents/skills/integration/jira-implementer.md`](agents/skills/integration/jira-implementer.md) |
+| 36 | ✓ | [`agents/skills/integration/kong-reader.md`](agents/skills/integration/kong-reader.md) |
+| 37 | ✓ | [`agents/skills/integration/pr-review-manager.md`](agents/skills/integration/pr-review-manager.md) |
+| 38 | ✓ | [`agents/skills/integration/repo-file-reader.md`](agents/skills/integration/repo-file-reader.md) |
+| 39 | ✓ | [`agents/skills/integration/self-adapt-db-access.md`](agents/skills/integration/self-adapt-db-access.md) |
+| 40 | ✓ | [`agents/skills/integration/task-source-priority.md`](agents/skills/integration/task-source-priority.md) |
+| 41 | ✓ | [`agents/skills/interaction/user-confirm.md`](agents/skills/interaction/user-confirm.md) |
+| 42 | ✓ | [`agents/skills/interaction/web-search-privacy.md`](agents/skills/interaction/web-search-privacy.md) |
+| 43 | ✓ | [`agents/skills/knowledge/knowledge-manager.md`](agents/skills/knowledge/knowledge-manager.md) |
+| 44 | ✓ | [`agents/skills/marketing/campaign-launch.md`](agents/skills/marketing/campaign-launch.md) |
+| 45 | ✓ | [`agents/skills/marketing/campaign-report.md`](agents/skills/marketing/campaign-report.md) |
+| 46 | ✓ | [`agents/skills/marketing/channel-strategy.md`](agents/skills/marketing/channel-strategy.md) |
+| 47 | ✓ | [`agents/skills/marketing/content-calendar.md`](agents/skills/marketing/content-calendar.md) |
+| 48 | ✓ | [`agents/skills/marketing/copy-adaptation.md`](agents/skills/marketing/copy-adaptation.md) |
+| 49 | ✓ | [`agents/skills/marketing/market-reference.md`](agents/skills/marketing/market-reference.md) |
+| 50 | ✓ | [`agents/skills/office/docx.md`](agents/skills/office/docx.md) |
+| 51 | ✓ | [`agents/skills/office/pdf.md`](agents/skills/office/pdf.md) |
+| 52 | ✓ | [`agents/skills/office/pptx.md`](agents/skills/office/pptx.md) |
+| 53 | ✓ | [`agents/skills/office/web-slides.md`](agents/skills/office/web-slides.md) |
+| 54 | ✓ | [`agents/skills/office/xlsx.md`](agents/skills/office/xlsx.md) |
+| 55 | ✓ | [`agents/skills/office/zip.md`](agents/skills/office/zip.md) |
+| 56 | ✓ | [`agents/skills/performance/perf-load-script-writer.md`](agents/skills/performance/perf-load-script-writer.md) |
+| 57 | ✓ | [`agents/skills/performance/perf-report-pdf.md`](agents/skills/performance/perf-report-pdf.md) |
+| 58 | ✓ | [`agents/skills/performance/perf-report-writer.md`](agents/skills/performance/perf-report-writer.md) |
+| 59 | ✓ | [`agents/skills/performance/perf-scenario-writeback.md`](agents/skills/performance/perf-scenario-writeback.md) |
+| 60 | ✓ | [`agents/skills/performance/perf-scope-guard.md`](agents/skills/performance/perf-scope-guard.md) |
+| 61 | ✓ | [`agents/skills/performance/perf-test-designer.md`](agents/skills/performance/perf-test-designer.md) |
+| 62 | ✓ | [`agents/skills/screening/candidate-summary.md`](agents/skills/screening/candidate-summary.md) |
+| 63 | ✓ | [`agents/skills/screening/email-intake.md`](agents/skills/screening/email-intake.md) |
+| 64 | ✓ | [`agents/skills/screening/resume-screening.md`](agents/skills/screening/resume-screening.md) |
+| 65 | ✓ | [`agents/skills/security/finding-validation.md`](agents/skills/security/finding-validation.md) |
+| 66 | ✓ | [`agents/skills/security/pentest-report-pdf.md`](agents/skills/security/pentest-report-pdf.md) |
+| 67 | ✓ | [`agents/skills/security/pentest-report-writer.md`](agents/skills/security/pentest-report-writer.md) |
+| 68 | ✓ | [`agents/skills/security/pentest-scope-guard.md`](agents/skills/security/pentest-scope-guard.md) |
+| 69 | ✓ | [`agents/skills/security/pentest-toolchain.md`](agents/skills/security/pentest-toolchain.md) |
+| 70 | ✓ | [`agents/skills/security/recon-and-attack-surface.md`](agents/skills/security/recon-and-attack-surface.md) |
+| 71 | ✓ | [`agents/skills/security/static-code-audit.md`](agents/skills/security/static-code-audit.md) |
+| 72 | ✓ | [`agents/skills/security/web-and-api-testing.md`](agents/skills/security/web-and-api-testing.md) |
+| 73 | ✓ | [`agents/skills/support/customer-reply.md`](agents/skills/support/customer-reply.md) |
+| 74 | ✓ | [`agents/skills/support/escalation.md`](agents/skills/support/escalation.md) |
+| 75 | ✓ | [`agents/skills/testing/jira-test-case-manager.md`](agents/skills/testing/jira-test-case-manager.md) |
+| 76 | ✓ | [`agents/skills/testing/release-regression-manager.md`](agents/skills/testing/release-regression-manager.md) |
+| 77 | ✓ | [`agents/skills/testing/screenshot-annotator.md`](agents/skills/testing/screenshot-annotator.md) |
+| 78 | ✓ | [`agents/skills/testing/system-test-planner.md`](agents/skills/testing/system-test-planner.md) |
+| 79 | ✓ | [`agents/skills/testing/test-data-setup.md`](agents/skills/testing/test-data-setup.md) |
+| 80 | ✓ | [`agents/skills/testing/test-designer.md`](agents/skills/testing/test-designer.md) |
+| 81 | ✓ | [`agents/tech-lead.agent.md`](agents/tech-lead.agent.md) |
+| 82 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 83 | ✓ | [`packages/web/CLAUDE.md`](packages/web/CLAUDE.md) |
 
 ---
 

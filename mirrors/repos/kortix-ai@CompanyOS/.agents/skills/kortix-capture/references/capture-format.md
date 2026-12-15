@@ -33,6 +33,10 @@ passes them is in `apps/capture/fixtures/capture-format-v2/`
 - `<device_id>` is the device's stable id (below). It never contains `/`.
 - The manifest is written LAST. A reader treats an item as complete only when its
   manifest exists and every object it lists has the listed size and SHA-256.
+- Kortix also reads the first bytes of each unencrypted object when it ingests the
+  manifest: `video` must be MP4, `audio` M4A or MP4, and every `.zst` object
+  zstd. An item with an object of another type is ignored. A screenshot or icon
+  must be JPEG, PNG, WebP or ICO, or no URL is signed for it (415).
 - Assets are named `sha256-<hex>.<ext>` (`<hex>` = SHA-256 of the plaintext) and
   are written before any manifest that references them. Identical screenshots
   are stored once per device. Schema 1 named icons `<hex>.<ext>`; readers accept both.

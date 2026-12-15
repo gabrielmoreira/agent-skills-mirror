@@ -16,12 +16,12 @@ Explain the consequential choice briefly in the existing creative record: which 
 
 Use real copy when selecting. Check the actual languages, regional glyph forms, numerals, punctuation, available weights and italics. A Latin face does not establish the appearance of Chinese text. For mixed text, choose the CJK face deliberately and compare weight, scale and baseline in the actual frame.
 
-Use the [curated font catalog](fonts.md) when existing brand/reference resources do not resolve the choice. Filter by language, role and real resource availability, then inspect only relevant candidates. Its mood and pairing tags are editorial starting points. A genre such as technology, luxury or anime leaves several plausible constructions open; resolve the actual tone and words before committing.
+Use the [font selection and @font-face guide](fonts.md) when existing brand/reference resources do not resolve the choice. Filter by language, role and real resource availability, then inspect only relevant candidates. Its mood and pairing guidance are editorial starting points. A genre such as technology, luxury or anime leaves several plausible constructions open; resolve the actual tone and words before committing.
 
 For an open choice whose appearance matters, compare a small shortlist with meaningfully different construction, including the current face when revising it:
 
 1. **Set the question.** Use the role's actual phrase, script and numerals. State the visible distinction to resolve: for example, narrow urgency versus a broad command, or human narration versus an impersonal label. Select candidates whose construction could produce that difference; genre tags alone do not finish selection.
-2. **Look at the words.** Prepare the candidate files and put the same copy side by side at equal role size, weight, width and spacing, scaled to the intended display. Inspect the actual glyph silhouette, counters, terminals, stroke contrast, density and rhythm that bear on the question. For mixed text compare the deliberate face stack, including the CJK face. The optional [offline specimen](fonts.md#compare-prepared-faces-with-actual-copy) creates this comparison from pinned resources; an existing project preview can serve the same purpose.
+2. **Look at the words.** Put the same actual copy side by side across shortlisted candidate faces at equal role size, weight, width and spacing, scaled to the intended display. Inspect the actual glyph silhouette, counters, terminals, stroke contrast, density and rhythm that bear on the question. For mixed text compare the deliberate face stack, including the CJK face. Follow [actual-copy comparison](fonts.md#compare-candidate-faces-with-actual-copy) in a project preview or diagnostic render.
 3. **Choose and compose.** Record the observed difference that matters to this role and select the treatment. Then tune that face's weight, tracking, breaks and hierarchy in the real frame. A promising specimen still needs the composition's background, neighboring roles and reading window. Keep a concise alternative or limitation when the evidence is ambiguous.
 
 Stop when the role choice has visible support; an established satisfactory face needs no browsing exercise. The comparison record describes what was seen, rather than claiming that catalog membership or an HTML file proves a better design.
@@ -46,11 +46,11 @@ For a local edit, compare the affected reading states with the previous version.
 
 ## Use the face that was chosen
 
-Follow the pinned engine guide and the supported project asset path. Resolve the real family, weight and style from the font resource, not its filename. Keep required resources reproducible through project-relative files and declared dependencies, with the applicable license/source record for distribution.
+Follow the motion runtime rules and the project's supported font boundary. Resolve the real family, weight and style from the font resource, not its filename. Keep required resources reproducible through project-relative files, declared `@font-face` rules, and permitted webfonts, with the applicable license/source record for distribution.
 
 Check actual glyph coverage, requested weights and fallback. A loaded font or a successful FontFaceSet check alone does not prove which face rendered every glyph. Use available font metadata and rendered-font evidence for representative text; report any known substitution. A static Regular resource does not provide all weights. An intentional system stack or mixed-font run is valid when it is part of the agreed design and delivery conditions.
 
-For managed projects, use the available version-protected tools. If a required font cannot be imported through the supported path, choose a suitable available alternative or report the dependency; never write around project revision protection. A catalog entry is not evidence that its font file has been installed or imported.
+For cloud motion projects, use revision-protected file writes. If a required font binary cannot be provided or loaded through the supported path, choose a suitable available alternative or report the dependency; never bypass project revision protection. Naming a family in CSS is not evidence that its font actually loaded or rendered.
 
 **Done:** the relevant resource and substitution checks support the declared text treatment. Unverified rendering remains unverified rather than a design pass.
 

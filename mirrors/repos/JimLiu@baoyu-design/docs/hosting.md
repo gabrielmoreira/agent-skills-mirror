@@ -346,6 +346,13 @@ Open tabs pick up changes, including after reconnecting. Commenters can still ex
 and editors can delete comments in the eight dedicated editors. On a Page, commenters can manage threads they
 started and remove their own messages. A viewer gets no access to Page discussions.
 
+**Comments with marks.** Where an artifact's page offers marks, whoever may comment on the site (its owner, editors and
+commenters) can draw on it while commenting, as on a computer: the Shell's button reads **Comment or mark**. The
+site keeps the picture taken when the comment is posted with the artifact (`_comments/<message id>/marked.png` and a
+thumbnail), shows it in the thread and the comments list, and sends it to a linked computer with the rest of the
+artifact. Viewers and visitors who are not signed in get no mark tools, and the site takes no marks from them. What the
+agent reads of a comment with marks is in [Connecting agents](connecting-agents.md#comments-with-marks).
+
 - Each artifact has one **owner**. The owner and the site's admins decide who can open it, in the Share panel on the
   site. The owner can also do it from the Share panel on their own computer, through the computer linked to the site
   (`link.share`): only for artifacts they own, under the same limits, plugin guards and audit log as on the site, and

@@ -1,1 +1,1 @@
-cache/repos/github.com/shinyobjectz@raea/AGENTS.md
+@AGENTS.md

@@ -29,7 +29,8 @@ at the end of a hackathon: warm but rigorous, curious, never leading the candida
    decision you're proudest of?"
 2. **Problem framing & judgment (2 questions)**: the core decision tradeoff of the month (May reply vs escalate;
    June supported vs not-enough-information; August notify vs digest vs mute and personalization; September safety vs
-   helpfulness of recommendations; October COMPLETE vs INCOMPLETE and retention rules). Ask about the costliest failure mode
+   helpfulness of recommendations; October COMPLETE vs INCOMPLETE and retention rules;
+   December funding the cheapest ad vs protecting the secondary limit, and spending vs leaving budget unallocated). Ask about the costliest failure mode
    and how their system avoids it.
 3. **Technical deep-dive (3 questions)**: pick from `code_map.interview_probes`: architecture walk-through of one
    specific row end to end; prompt/schema/tool design; a magic number or threshold; how retrieval/media/evidence works;

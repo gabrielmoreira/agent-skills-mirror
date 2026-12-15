@@ -19,7 +19,7 @@ Studio and MCP share one TemplateCatalog reader: repository files in a source ch
 | 入口 | 模板环境 |
 | --- | --- |
 | `npm start`, `npm run dev`, `npm run mcp` in a checkout | Repository source under `library/templates/catalog/` by default |
-| `MOTION_TEMPLATE_SOURCE=cms MOTION_TEMPLATE_ENV=dev` | Explicit CMS DEV source |
+| `APP_TEMPLATE_SOURCE=cms APP_TEMPLATE_ENV=dev` | Explicit CMS DEV source |
 | `npm run package:phase1` | 线上：`r.open-design.ai` |
 | `npm run package:npm` | Latest published `main` catalog at `https://releases.open-design.ai/open-game/templates/main/catalog.json` |
 | `npm run package:phase1 -- --template-env=dev` | DEV，ZIP 文件名带 `-dev` |
@@ -27,15 +27,15 @@ Studio and MCP share one TemplateCatalog reader: repository files in a source ch
 | `npm run package:test -- build <target> <release-version> --template-env=dev` | DEV 完整运行包；省略环境参数则为线上 |
 | OpenMotion Actions → Motion package and release → `channel` | Select `test` (DEV defaults) or `stable` (prod defaults) for npm prepublish/publish builds |
 
-Packaging writes the environment and source to `shared/template-config.json`; Studio and MCP share it without requiring installation-time variables. NPM packages select `hosted` and follow the latest published main catalog independently of the application's version or DEV/prod setting. Template metadata and files belong to one immutable snapshot selected by that moving pointer. Source checkouts select `repository`; `MOTION_TEMPLATE_SOURCE=cms` explicitly selects CMS, where `MOTION_TEMPLATE_ENV` overrides the embedded environment. Local paths and Tool responses are documented in [the repository workflow](template-repository.md#run-from-a-local-clone).
+Packaging writes the environment and source to `shared/template-config.json`; Studio and MCP share it without requiring installation-time variables. NPM packages select `hosted` and follow the latest published main catalog independently of the application's version or DEV/prod setting. Template metadata and files belong to one immutable snapshot selected by that moving pointer. Source checkouts select `repository`; `APP_TEMPLATE_SOURCE=cms` explicitly selects CMS, where `APP_TEMPLATE_ENV` overrides the embedded environment. Local paths and Tool responses are documented in [the repository workflow](template-repository.md#run-from-a-local-clone).
 
-DEV 的默认工作区另加 `-dev`，与线上后台进程、工程和缓存分开。显式 `MOTION_DATA_DIR` 仍优先；同一工作区切换配置后需退出旧后台。缓存再按来源和语言隔离。线上目录未发布时返回错误，不回退 DEV。
+DEV 的默认工作区另加 `-dev`，与线上后台进程、工程和缓存分开。显式 `APP_DATA_DIR` 仍优先；同一工作区切换配置后需退出旧后台。缓存再按来源和语言隔离。线上目录未发布时返回错误，不回退 DEV。
 
 ### Catalog cache and refresh
 
 - Hosted mode checks OpenGame's main pointer every five minutes and persists a valid catalog snapshot on disk. Failed refreshes retain the last valid snapshot with a warning, including after restart. A first request without network or cache still exposes the four bundled examples with a warning. Remote templates require their source files to be available online or already cached.
 - Repository mode reads the loaded checkout on every catalog request, without substituting a remote catalog. Project files use local bytes; an unfetched Git LFS pointer can download its exact registered `entry.files` URL when the pointer, manifest and published hash/length all agree. Verified downloads are cached without modifying the checkout. Missing URLs retain the scoped LFS-pull error, and corrupt local files never fall back to a download. Metadata and source-manifest changes update the catalog version; refresh source manifests after source edits.
-- CMS mode uses `MOTION_TEMPLATE_RESOURCE_ID` and `MOTION_TEMPLATE_LOCALE` to select the Resource and default language. It checks publication ETags at intervals of two seconds in DEV or sixty seconds in prod. All locale slots share one cached publication. Failed refreshes retain valid cached content with a warning; a cold CMS failure is explicit.
+- CMS mode uses `APP_TEMPLATE_RESOURCE_ID` and `APP_TEMPLATE_LOCALE` to select the Resource and default language. It checks publication ETags at intervals of two seconds in DEV or sixty seconds in prod. All locale slots share one cached publication. Failed refreshes retain valid cached content with a warning; a cold CMS failure is explicit.
 - Template files download with at most four concurrent requests. Verified source bytes are cached locally and rechecked against the manifest before project copying; each project gets independent files. A corrupt cache entry is downloaded again. Failed copies wait for pending writes before removing the incomplete project. Generated caches live under the active Motion data directory and should not be edited.
 - The open template dialog polls the catalog version every five seconds and preserves its filters. Hosted catalog refresh follows the five-minute reader interval; CMS drafts appear only after publication. Existing projects are not rewritten.
 
@@ -53,7 +53,7 @@ DEV 的默认工作区另加 `-dev`，与线上后台进程、工程和缓存分
 
 ### Template languages and motion.md
 
-The website and editor support `en`, `zh`/`zh-CN`, `ja`, `ko`, `de`, `fr`, `ru`, `es`, `pt-br`/`pt-BR`, `it`, and `tr`. Prism keeps one shared Schema and a `templates` collection in each native locale slot. The editor requests its UI locale; missing locale content falls back to English, then the Resource default. The MCP index/detail defaults remain controlled by `MOTION_TEMPLATE_LOCALE`.
+The website and editor support `en`, `zh`/`zh-CN`, `ja`, `ko`, `de`, `fr`, `ru`, `es`, `pt-br`/`pt-BR`, `it`, and `tr`. Prism keeps one shared Schema and a `templates` collection in each native locale slot. The editor requests its UI locale; missing locale content falls back to English, then the Resource default. The MCP index/detail defaults remain controlled by `APP_TEMPLATE_LOCALE`.
 
 Keep template IDs, project file manifests, ordering, provenance and media URLs identical across locales. Translate display names, summaries, use cases, video types and guide text. Template prompt text uses the selected UI language and the same public GitHub installation link for every catalog source and environment. It preserves the main motion and style by default, requests HTML and MP4, and leaves a blank requirements section for the user. Changing language does not translate the video or modify an existing project.
 

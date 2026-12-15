@@ -111,7 +111,7 @@ Studio 与 MCP 复用 `ModelGateway` 业务层及工作区文件，但不要求�
 
 ## 数据、并发与限制
 
-Configuration, catalogues, jobs and staging files live under `MOTION_DATA_DIR/model-gateway/`, outside project source. `secrets.json` and `connection-secrets.json` are local plaintext credential files with `0600` permissions in private `0700` directories; no OS keychain is used. HTTP/MCP responses and project/distribution exports omit keys. Existing media adapters also accept `ATLASCLOUD_API_KEY`, `FAL_KEY`, `WAVESPEED_API_KEY` or `OPENDESIGN_API_KEY`. Saved keys take priority; an environment key can remain active after a saved key is removed.
+Configuration, catalogues, jobs and staging files live under `APP_DATA_DIR/model-gateway/`, outside project source. `secrets.json` and `connection-secrets.json` are local plaintext credential files with `0600` permissions in private `0700` directories; no OS keychain is used. HTTP/MCP responses and project/distribution exports omit keys. Existing media adapters also accept `ATLASCLOUD_API_KEY`, `FAL_KEY`, `WAVESPEED_API_KEY` or `OPENDESIGN_API_KEY`. Saved keys take priority; an environment key can remain active after a saved key is removed.
 
 - 任务提交时固定工程、模型和参数；切换当前工程不改变输出位置。前端的放置回调固定工程/合成，切换或卸载后拒绝旧放置操作。
 - 凭据不进入任务快照；开始执行时读取当前供应商配置并复查可用性。服务关闭时中断本地运行，保留任务记录；当前不提供远端任务的自动续接或断点恢复。
@@ -143,7 +143,7 @@ Cloud uses a workspace Bearer key and the supplied media API contract: authentic
 
 ## Application settings and account boundary
 
-The `/motion-api/settings/` endpoints expose the provider directory, custom connection CRUD, catalogue synchronization, model enablement and capability defaults. Account endpoints expose summary, login, cancel and logout. They share the existing Host/Origin write checks and never return keys. `connections.json` stores API connection metadata, registered models and language/embedding defaults; media defaults remain in gateway routes. Each workspace keeps its connector runtime under the data directory’s `account/runtime/` folder, while CLI-owned credentials, session identity and cached models live in the per-user OpenDesign account directory (or `MOTION_ACCOUNT_DIR`, or the workspace’s own `account/` under the system temporary directory). The [settings guide](provider-settings.md) describes the exact boundary and connector installation.
+The `/motion-api/settings/` endpoints expose the provider directory, custom connection CRUD, catalogue synchronization, model enablement and capability defaults. Account endpoints expose summary, login, cancel and logout. They share the existing Host/Origin write checks and never return keys. `connections.json` stores API connection metadata, registered models and language/embedding defaults; media defaults remain in gateway routes. Each workspace keeps its connector runtime under the data directory’s `account/runtime/` folder, while CLI-owned credentials, session identity and cached models live in the per-user OpenDesign account directory (or `APP_ACCOUNT_DIR`, or the workspace’s own `account/` under the system temporary directory). The [settings guide](provider-settings.md) describes the exact boundary and connector installation.
 
 `tests/provider-settings.test.ts` covers compatible catalogue protocols, key isolation, revision-bound queue execution and subprocess account authorization/media fixtures. `tests/byok-browser.mjs` drives the real editor HTTP server in an isolated Chrome profile. These deterministic checks do not prove live authorization, billing entitlement or paid generation acceptance.
 

@@ -19,6 +19,9 @@ metadata:
 
 Evaluation asks whether behavior meets a defined criterion on a declared dataset or production sample. Observability supplies traces, logs, metrics, correlations, and diagnostic context. Use both; neither proves what the other does.
 
+When review depends on judge disagreement, measure escaped errors among agreements. See [agreement audit](templates/agreement-audit.md).
+
+
 ## Multi-agent evaluation boundary
 
 Use [multi-agent-coordination](../multi-agent-coordination/SKILL.md) to define the
@@ -121,3 +124,19 @@ and rights or exceptions to ai-governance.
 ## When Not To Use
 
 Use [systematic-debugging](../systematic-debugging/SKILL.md) to investigate one active defect before proposing fixes. Use [verification-methodology](../verification-methodology/SKILL.md) for general evidence-backed completion claims, [secure-software-engineering](../secure-software-engineering/SKILL.md) to design preventive controls, and framework skills for SDK-specific code. To benchmark an agent's competence on Supabase tasks with the official scored scenarios, use the [supabase agent evals reference](../supabase/references/agent-evals.md) — this skill covers methodology, not a named harness.
+
+## Evaluating a review change
+
+When approval rates hide reviewer contributions, compare the original proposal with the assisted result. Read [the worked guidance](references/decision-audit-record.md).
+
+## Testing inherited advice
+
+For a proposed shared lesson, compare reviewed advice with raw notes and no memory. Read [the worked guidance](references/lesson-validation.md).
+
+## When review changes the answer
+
+When assessing whether a checkpoint helps, count newly introduced errors alongside rescues. Read [the worked guidance](references/decision-audit-record.md).
+
+## Environment attribution
+
+When task infrastructure affects an agent evaluation, separate the validity of the setup, agent behavior and task completion. Use the [environment attribution procedure](references/environment-attribution.md) and [record](templates/environment-attribution.md). Route whole-operation assessments to `repository-readiness`.

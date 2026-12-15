@@ -75,9 +75,17 @@ async function makeFixture(): Promise<string> {
   const skills = path.join(root, "skills");
   await fs.ensureDir(skills);
   await fs.writeJson(path.join(skills, "metadata.json"), {
-    file_routing: { dart: ["flutter"] },
-    broad_globs: ["**/*.dart"],
-    base_language_skills: { flutter: LANGUAGE_ID },
+    file_routing: {
+      dart: ["flutter"],
+      ts: ["typescript"],
+      "entity.ts": ["database"],
+      "spec.ts": ["common"],
+    },
+    broad_globs: ["**/*.dart", "**/*.ts"],
+    base_language_skills: {
+      flutter: LANGUAGE_ID,
+      typescript: "typescript-language",
+    },
   });
   await writeSkill(
     root,
@@ -92,6 +100,27 @@ async function makeFixture(): Promise<string> {
     BLOC_ID,
     { files: ["**_bloc.dart"], keywords: ["bloc", "state"] },
     "revision-A",
+  );
+  await writeSkill(
+    root,
+    "typescript",
+    "typescript-language",
+    { files: ["**/*.ts"], keywords: [] },
+    "typescript-current",
+  );
+  await writeSkill(
+    root,
+    "database",
+    "database-entity",
+    { files: ["**/*.entity.ts"], keywords: [] },
+    "entity-current",
+  );
+  await writeSkill(
+    root,
+    "common",
+    "common-tdd",
+    { files: ["**/*.spec.ts"], keywords: [] },
+    "tdd-current",
   );
   await fs.writeFile(path.join(root, "AGENTS.md"), "# fixture\n");
   return root;
@@ -273,6 +302,44 @@ describe("required skill delivery through a shared server", () => {
 
       expect(textOf(second)).toContain("Revision marker: revision-B");
       expect(textOf(second)).not.toContain("Revision marker: revision-A");
+    } finally {
+      await client.close();
+      await server.close();
+      await fs.remove(root);
+    }
+  });
+
+  it("routes entity files to database guidance instead of the bare extension", async () => {
+    const root = await makeFixture();
+    const tracker = new SessionTracker();
+    const { client, server } = await connectInMemory(root, tracker);
+    try {
+      const result = await client.callTool({
+        name: "load_skills_for_files",
+        arguments: { files: ["src/User.entity.ts"] },
+      });
+
+      expect(textOf(result)).toContain("# database-entity");
+      expect(textOf(result)).toContain("# typescript-language");
+    } finally {
+      await client.close();
+      await server.close();
+      await fs.remove(root);
+    }
+  });
+
+  it("routes spec files to common guidance instead of the bare extension", async () => {
+    const root = await makeFixture();
+    const tracker = new SessionTracker();
+    const { client, server } = await connectInMemory(root, tracker);
+    try {
+      const result = await client.callTool({
+        name: "load_skills_for_files",
+        arguments: { files: ["src/user.spec.ts"] },
+      });
+
+      expect(textOf(result)).toContain("# common-tdd");
+      expect(textOf(result)).toContain("# typescript-language");
     } finally {
       await client.close();
       await server.close();
@@ -727,6 +794,25 @@ async function runSyncedConsumer(
   process.chdir(root);
   try {
     await fs.writeFile(path.join(root, ".skillsrc"), JSON.stringify(config));
+    await syncIntoRoot(root, registry, config, category);
+    return { root, registry };
+  } catch (error) {
+    await fs.remove(root);
+    throw error;
+  } finally {
+    process.chdir(originalCwd);
+  }
+}
+
+async function syncIntoRoot(
+  root: string,
+  registry: LocalRegistry,
+  config: SkillConfig,
+  category: string,
+): Promise<void> {
+  const originalCwd = process.cwd();
+  process.chdir(root);
+  try {
     const sync = new SyncService(registry.github);
     const collected = await sync.assembleSkills(
       [category],
@@ -749,10 +835,6 @@ async function runSyncedConsumer(
       refreshIndices: true,
       completedSkillCategories: [category],
     });
-    return { root, registry };
-  } catch (error) {
-    await fs.remove(root);
-    throw error;
   } finally {
     process.chdir(originalCwd);
   }
@@ -1218,6 +1300,204 @@ describe("routing manifest MCP status", () => {
       await fs.remove(root);
     }
   });
+  it("binds routing settings and stales when they change", async () => {
+    const config: SkillConfig = {
+      registry: LOCAL_REGISTRY,
+      agents: [Agent.Codex],
+      skills: { csharp: { ref: LOCAL_PIN } },
+      workflows: [],
+      custom_overrides: [],
+    };
+    const { root, registry } = await runSyncedConsumer(config, "csharp");
+    let session: SyncedSession | undefined;
+    try {
+      session = await connectSyncedConsumer(root);
+      const readStatus = async () =>
+        JSON.parse(
+          textOf(
+            await session!.client.callTool({
+              name: "get_routing_status",
+              arguments: {},
+            }),
+          ),
+        ) as { state: string; reason?: string };
+      expect(await readStatus()).toMatchObject({ state: "valid" });
+
+      const configPath = path.join(root, ".skillsrc");
+      // Equivalent to absent: the runtime defaults package_aware to true.
+      await fs.writeJson(configPath, {
+        ...config,
+        routing: { package_aware: true, packages: [] },
+      });
+      expect(await readStatus()).toMatchObject({ state: "valid" });
+
+      await fs.writeJson(configPath, {
+        ...config,
+        routing: { package_aware: false },
+      });
+      expect(await readStatus()).toMatchObject({
+        state: "stale",
+        reason: "configuration-changed",
+      });
+
+      const packageRoute = {
+        ...config,
+        routing: {
+          package_aware: true,
+          packages: [{ path: "src", frameworks: ["angular"] }],
+        },
+      };
+      await fs.writeJson(configPath, packageRoute);
+      await syncIntoRoot(root, registry, packageRoute, "csharp");
+      expect(await readStatus()).toMatchObject({ state: "valid" });
+
+      await fs.writeJson(configPath, {
+        ...packageRoute,
+        routing: {
+          package_aware: true,
+          packages: [{ path: "src", frameworks: ["react"] }],
+        },
+      });
+      expect(await readStatus()).toMatchObject({
+        state: "stale",
+        reason: "configuration-changed",
+      });
+    } finally {
+      await session?.close();
+      await fs.remove(root);
+    }
+  });
+  it("validates mixed-case package paths published by the CLI", async () => {
+    const config: SkillConfig = {
+      registry: LOCAL_REGISTRY,
+      agents: [Agent.Codex],
+      skills: { csharp: { ref: LOCAL_PIN } },
+      workflows: [],
+      custom_overrides: [],
+      routing: {
+        packages: [
+          { path: "apps/Web", frameworks: ["react"] },
+          { path: "apps/api", frameworks: ["nestjs"] },
+        ],
+      },
+    };
+    const { root } = await runSyncedConsumer(config, "csharp");
+    let session: SyncedSession | undefined;
+    try {
+      session = await connectSyncedConsumer(root);
+      expect(
+        JSON.parse(
+          textOf(
+            await session.client.callTool({
+              name: "get_routing_status",
+              arguments: {},
+            }),
+          ),
+        ),
+      ).toMatchObject({ state: "valid" });
+    } finally {
+      await session?.close();
+      await fs.remove(root);
+    }
+  });
+  it("reports configuration-invalid for malformed routing policy", async () => {
+    const config: SkillConfig = {
+      registry: LOCAL_REGISTRY,
+      agents: [Agent.Codex],
+      skills: { csharp: { ref: LOCAL_PIN } },
+      workflows: [],
+      custom_overrides: [],
+    };
+    const { root } = await runSyncedConsumer(config, "csharp");
+    let session: SyncedSession | undefined;
+    try {
+      session = await connectSyncedConsumer(root);
+      const configPath = path.join(root, ".skillsrc");
+      const cases: unknown[] = [
+        { routing: "packages" },
+        { routing: { package_aware: "yes" } },
+        { routing: { packages: "src" } },
+        { routing: { packages: [null] } },
+        { routing: { packages: [{ frameworks: [] }] } },
+        { routing: { packages: [{ path: "src", frameworks: "react" }] } },
+        { routing: { packages: [{ path: "src", frameworks: [1] }] } },
+      ];
+      for (const malformed of cases) {
+        await fs.writeJson(configPath, { ...config, ...malformed });
+        expect(
+          JSON.parse(
+            textOf(
+              await session.client.callTool({
+                name: "get_routing_status",
+                arguments: {},
+              }),
+            ),
+          ),
+          JSON.stringify(malformed),
+        ).toMatchObject({
+          state: "stale",
+          reason: "configuration-invalid",
+        });
+      }
+      // Runtime-ignored entries keep the effective policy unchanged.
+      for (const dropped of [
+        "/abs",
+        "../escape",
+        "C:/win",
+        "\\\\server\\share",
+        "src/../lib",
+      ]) {
+        await fs.writeJson(configPath, {
+          ...config,
+          routing: { packages: [{ path: dropped }] },
+        });
+        expect(
+          JSON.parse(
+            textOf(
+              await session.client.callTool({
+                name: "get_routing_status",
+                arguments: {},
+              }),
+            ),
+          ),
+          dropped,
+        ).toMatchObject({ state: "valid" });
+      }
+    } finally {
+      await session?.close();
+      await fs.remove(root);
+    }
+  });
+  it("refuses a pre-binding schema as unsupported", async () => {
+    const config: SkillConfig = {
+      registry: LOCAL_REGISTRY,
+      agents: [Agent.Codex],
+      skills: { csharp: { ref: LOCAL_PIN } },
+      workflows: [],
+      custom_overrides: [],
+    };
+    const { root } = await runSyncedConsumer(config, "csharp");
+    let session: SyncedSession | undefined;
+    try {
+      session = await connectSyncedConsumer(root);
+      const manifestPath = path.join(root, ".ags/routing-manifest.json");
+      const manifest = await fs.readJson(manifestPath);
+      await fs.writeJson(manifestPath, { ...manifest, schemaVersion: 2 });
+      expect(
+        JSON.parse(
+          textOf(
+            await session.client.callTool({
+              name: "get_routing_status",
+              arguments: {},
+            }),
+          ),
+        ),
+      ).toMatchObject({ state: "unsupported", observedSchema: 2 });
+    } finally {
+      await session?.close();
+      await fs.remove(root);
+    }
+  });
   it("normalizes a legacy bare-category routing config", async () => {
     const config: SkillConfig = {
       registry: LOCAL_REGISTRY,
@@ -1414,16 +1694,23 @@ describe("routing manifest MCP status", () => {
     const bodyPath = await fs.realpath(
       path.join(root, ".codex/skills/csharp/csharp-language/SKILL.md"),
     );
+    // Windows may report the real path with a `\\?\` prefix, expanded 8.3
+    // temp names or different drive-letter case than `lstat` receives, so
+    // match the project-relative suffix with normalised separators.
+    const bodySuffix = "/.codex/skills/csharp/csharp-language/SKILL.md";
+    const isBody = (value: string): boolean =>
+      value
+        .replace(/\\/g, "/")
+        .toLowerCase()
+        .endsWith(bodySuffix.toLowerCase());
+    expect(isBody(bodyPath)).toBe(true);
     const actualLstat = fs.lstat.bind(fs);
     let overlapped = false;
     const overlap = vi
       .spyOn(fs, "lstat")
       .mockImplementation(async (target, options) => {
         const stats = await actualLstat(target, options);
-        if (
-          !overlapped &&
-          path.resolve(String(target)) === path.resolve(bodyPath)
-        ) {
+        if (!overlapped && isBody(String(target))) {
           // A cooperating writer starts and finishes while the reader is
           // inspecting installed bytes; the manifest itself is never replaced.
           overlapped = true;

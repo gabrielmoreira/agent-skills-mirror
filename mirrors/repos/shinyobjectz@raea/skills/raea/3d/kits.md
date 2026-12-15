@@ -22,7 +22,7 @@ and the Stop hook won't let you end before it says done.
 3. **Both generators.** `raea make gen --dry` quotes it; `raea make gen` sends each reference to Tripo H3.1 (150k
    faces for a hero, 60k for a prop) and Meshy on fal, into `out/kit/gen/ID/`.
 4. **Pick on clay.** `raea make pick-sheet` writes `review/picks.png`: the reference, then each model fitted to its
-   real size, in colour and in clay. Judge on the clay: fused parts, blobs where there should be edges, and fidelity
+   real size, in colour and in clay. Look on the clay: fused parts, blobs where there should be edges, and fidelity
    to the reference's shape. `raea make pick ID tripo|meshy "why"` records the pick and its reason.
 5. **Prep.** `raea make prep` fits each pick to its real size (front toward +z, bottom-centred, metres) with
    `raea check MODEL.glb`, makes a quarter-triangle `_lod1` beside it (`blender/decimate.py`), and writes a `.glb.json`
@@ -51,5 +51,5 @@ Cost: a six-piece kit is about $8-10 (references about $0.25 each, Tripo H3.1 an
 
 - Picking on the colour render: texture hides a blob. Pick on the clay.
 - A real brand in a prompt or the style ("Bakelite by Western Electric"). Name the one fictional maker.
-- Skipping the reference sheet because each reference looks fine alone: judge them together.
+- Skipping the reference sheet because each reference looks fine alone: look at them together.
 - Landing a kit before `raea make prep`: `raea make kit` names what isn't prepped rather than landing half.

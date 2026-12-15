@@ -7,10 +7,17 @@
   ...` says, before any render, whether a clip's in and out cut a word, and prints the span to use when one does.
 - A clip can also be made in code. `takes({ NAME: { src, words } }, points)` returns `take(NAME, from, to)`: a clip
   of a take, its in and out (seconds, or the line's first and last words) moved to the nearest place the render check
-  passes. You give it each take's words.json and the places `raea check TAKE... -o NAME.points.json` writes; nothing
+  passes that keeps every word they hold whole (past another voice run on from the line's last word, if it must). You give it each take's words.json and the places `raea check TAKE... -o NAME.points.json` writes; nothing
   writes that table for you. A Sequence holding it is `clip.frames` long. Play it with `<Clip of={clip}>` and put
   `<Captions>` inside it: they get the clip's words with nothing passed. A line whose edge has no clean place
   outside it (two people talking over each other) is refused with the choices.
+- A take() clip is tight: its silent lead-in and tail are trimmed to a breath, every pause inside it over 0.25 s is
+  cut down to that beat, and fillers ("um", "uh") and a repeated start ("this is this is") come out, each cut where
+  the take is quiet, or at the words' edge when they run straight on. `<Clip>` plays what's left as parts, joined with a 12 ms fade so nothing clicks and every other
+  part punched in (`punch`, 1.08) so the skip reads as a cut. `take(NAME, from, to, { tight: false })` keeps a pause
+  that is the beat (the held look before a laugh). raea check fails a quiet pause over 0.7 s after a cut's first 3 s
+  (0.5 s inside them), and warns when the room under the words jumps at a join: run one clip's sound a beat under the
+  next picture, or lay the take's room tone under the join.
 - Cue parts on what is said. `word(phrase, {occurrence = 1, edge = "start"})` returns the composition frame where the
   phrase starts. `edge: "end"` gives the frame after its last word ends, and `occurrence: 2` the second time it is
   said. Matching is on words and ignores case and punctuation, so `word("sleep study")` finds "Sleep study,".

@@ -14,7 +14,7 @@ Copybook's 22 tips on review. The order is by saves, not by fit: read the whole 
 | skill-backtest-on-codex-sessions | A skill written from memory drifts from how you work: compared with your past sessions, a dry-run diff, a recurring review. |
 | code-and-direction-review | Code too complicated, or busy a long time with no clear direction: one finds what needn't exist, one rechecks the direction. |
 | claude-api-prompt-audit | Skills for older models misfire on Fable 5.1: duplicate rules, dead commands and old model names listed, with a diff. |
-| fake-busy-check | A pile of sessions and nothing done: today's merges told apart from busywork, then one sentence on tomorrow's first task. |
+| fake-busy-check | 3/3 runs passed with the prompt, 0/3 without. Asks up to 5 blunt questions on your Git history, then picks tomorrow's first task. |
 | nightly-push-review-routine | Today's pushes to main, reviewed while you sleep: a draft PR per bug with a test that fails first, in the cloud, laptop closed. |
 | logging-plan-and-daily-fix-list | Broken features, stuck users, slow steps: ranked by users affected, with log lines; the worst one already has a test. |
 | skill-score-by-yes-no-questions | Did the skill edit help: 10 real tasks, 8 yes/no questions, a blind judge subagent; keep only a fix that raises the score. |

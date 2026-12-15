@@ -9,6 +9,8 @@ This is a local deployment: the Studio is opened from the same machine at
 
 ## Start
 
+Export `OPENGAME_NPM_REGISTRY` with the cloud maintainer's credential-free HTTPS registry URL before building. Compose supplies it during dependency installation. See the [build prerequisites](services.md#prerequisites).
+
 ```bash
 cd deploy
 cp .env.example .env
@@ -19,8 +21,8 @@ docker compose up -d
 Open `http://127.0.0.1:4173`.
 
 Projects, exports and settings are stored in the `openmotion_data` volume,
-mounted at `/data` (`MOTION_DATA_DIR`); the OpenDesign account sign-in stays in the
-same volume under `/data/account` (`MOTION_ACCOUNT_DIR`). `docker compose down` keeps the volume;
+mounted at `/data` (`APP_DATA_DIR`); the OpenDesign account sign-in stays in the
+same volume under `/data/account` (`APP_ACCOUNT_DIR`). `docker compose down` keeps the volume;
 `docker compose down -v` deletes it together with every project in it.
 
 ## Connect an Agent
@@ -61,12 +63,14 @@ Paths passed to MCP tools are container paths. To import local media with
 `openmotion_import_assets`, mount the folder into the container and pass the
 mounted path.
 
-Compose sets `MOTION_CONTAINER_NAME=openmotion` to match `container_name`.
+Compose sets `APP_CONTAINER_NAME=openmotion` to match `container_name`.
 If you rename the container, update both values so the generated host commands
 enter the right container. When running the image without Compose, set
-`MOTION_CONTAINER_NAME` to the actual container name to enable these commands.
+`APP_CONTAINER_NAME` to the actual container name to enable these commands.
 
 ## Settings
+
+Application settings use the `APP_` prefix.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -77,7 +81,7 @@ enter the right container. When running the image without Compose, set
 
 ## How access is restricted
 
-The container sets `MOTION_BIND_HOST=0.0.0.0` so Docker can publish the port,
+The container sets `APP_BIND_HOST=0.0.0.0` so Docker can publish the port,
 and Compose publishes it on the host's `127.0.0.1` only. That loopback
 publication is what keeps other machines out. Keep it: do not change the
 `ports` entry to another interface or to `0.0.0.0`.
@@ -88,7 +92,7 @@ checks protect a browser on this machine from other websites. They are not
 authentication: a client that is not a browser can send any `Host` and `Origin`,
 and the Studio has no sign-in.
 
-`MOTION_BIND_HOST` accepts `127.0.0.1` (default), `0.0.0.0` and `::`. A specific
+`APP_BIND_HOST` accepts `127.0.0.1` (default), `0.0.0.0` and `::`. A specific
 interface address is rejected, because the readiness probe and the URLs returned
 to Agents use `127.0.0.1`.
 
@@ -130,6 +134,8 @@ profile and use a Docker host whose security policy supports the sandbox.
 
 To deploy OpenMotion as a cloud or team control plane behind a TLS reverse proxy:
 
-1. Set `MOTION_PUBLIC_ORIGIN` (and optional `MOTION_ALLOWED_HOSTS`) in `deploy/.env`.
+1. Set `APP_PUBLIC_ORIGIN` (and optional `APP_ALLOWED_HOSTS`) in `deploy/.env`.
 2. Start with `docker compose -f docker-compose.cloud.yml up -d`.
 3. Generate scoped Streamable HTTP MCP tokens (`om_mcp_*`) in **Settings -> Local Agents -> Runtimes & Cloud Bridge** for remote Agents, or generate bridge tokens (`om_brg_*`) so macOS, Windows, and Linux workstations connect local Agents outbound over SSE.
+
+The [optional API and worker stack](services.md) has its own Compose file and environment examples.

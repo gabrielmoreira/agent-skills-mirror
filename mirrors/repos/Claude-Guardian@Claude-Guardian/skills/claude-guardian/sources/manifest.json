@@ -159,6 +159,22 @@
         "STUN 通过不代证浏览器 WebRTC；严格路由、浏览器验收与生命周期待办不能写成完成",
         "命令只是阅读示例，依赖安装、防火墙切换、远程演练与凭据操作仍须相应授权"
       ]
+    },
+    {
+      "id": "S11",
+      "category": "reading",
+      "title": "如何让 Claude 运行在 VPS，同时又执行在本机（9 页 PDF）",
+      "original_filename": "如何让Claude运行在VPS，同时又执行在本机.pdf",
+      "original_sha256": "8eea2f357dd9bd9676263ec9488ab784441264bb618f60bd53d9afe879650858",
+      "path": "sources/S11-vps-claude-local-execution.pdf",
+      "distributed_sha256": "8eea2f357dd9bd9676263ec9488ab784441264bb618f60bd53d9afe879650858",
+      "changes": [],
+      "attribution": "用户提供的同名 PccAgent 和 PCC Remote 教程；保留原 PDF、截图及全部链接",
+      "redistribution": "用户明确要求公开收录原始 PDF；第三方组件沿用各自许可",
+      "limitations": [
+        "版本、模型请求出口、ACP 会话与本机执行未在目标环境复验",
+        "执行安装、连接、登录或本机任务仍须相应授权"
+      ]
     }
   ],
   "collections": [

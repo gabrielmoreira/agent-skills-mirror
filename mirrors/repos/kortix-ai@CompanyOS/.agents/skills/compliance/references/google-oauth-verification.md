@@ -158,6 +158,13 @@ user, and remove both `GOOGLE_REVIEW_*` lines.
 Newest first. Add a line for every submission, Google email, CASA step and
 recertification.
 
+- 2026-12-11: TAC failed ASVS 5.2.1 (malicious file uploads): the evidence
+  did not show expected-file-type validation for chat attachments,
+  Files/Drive and artifacts. Fix: one upload type policy for every upload
+  route (one allowlist per surface, magic-byte content check, programs
+  refused, 415 with a stable code), described in
+  `references/upload-type-policy.md`. Next: release it, verify on staging,
+  resubmit 5.2.1 with the code links at the release SHA.
 - 2026-12-11: TAC failed ASVS 2.1.1 (no session token in a URL parameter).
   Older desktop, CLI and extension builds still sent a token in the
   WebSocket URL, and the #13874 ticket travelled in `?ws_ticket=`. Fix

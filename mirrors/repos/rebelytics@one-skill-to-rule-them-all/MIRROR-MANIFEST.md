@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rebelytics/one-skill-to-rule-them-all` — 26 default patterns, 0 followed patterns, 25 file(s) materialized.
+Mirror of `rebelytics/one-skill-to-rule-them-all` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rebelytics/one-skill-to-rule-them-all` — 26 default patterns, 0 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 25 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -78,12 +78,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`skills/task-observer/scripts/extend-observation.sh`](skills/task-observer/scripts/extend-observation.sh) |
 | 18 | ✓ | [`skills/task-observer/scripts/migrate-log.py`](skills/task-observer/scripts/migrate-log.py) |
 | 19 | ✓ | [`skills/task-observer/scripts/new-observation.sh`](skills/task-observer/scripts/new-observation.sh) |
-| 20 | ✓ | [`skills/task-observer/scripts/session-start-scan.sh`](skills/task-observer/scripts/session-start-scan.sh) |
-| 21 | ✓ | [`skills/task-observer/scripts/set-fields.sh`](skills/task-observer/scripts/set-fields.sh) |
-| 22 | ✓ | [`skills/task-observer/scripts/skill-load.sh`](skills/task-observer/scripts/skill-load.sh) |
-| 23 | ✓ | [`skills/task-observer/scripts/stage-patch.sh`](skills/task-observer/scripts/stage-patch.sh) |
-| 24 | ✓ | [`skills/task-observer/scripts/validate-skill-bundle.py`](skills/task-observer/scripts/validate-skill-bundle.py) |
-| 25 | ✓ | [`skills/task-observer/SKILL.md`](skills/task-observer/SKILL.md) |
+| 20 | ✓ | [`skills/task-observer/scripts/readback-issue.py`](skills/task-observer/scripts/readback-issue.py) |
+| 21 | ✓ | [`skills/task-observer/scripts/session-start-scan.sh`](skills/task-observer/scripts/session-start-scan.sh) |
+| 22 | ✓ | [`skills/task-observer/scripts/set-fields.sh`](skills/task-observer/scripts/set-fields.sh) |
+| 23 | ✓ | [`skills/task-observer/scripts/skill-load.sh`](skills/task-observer/scripts/skill-load.sh) |
+| 24 | ✓ | [`skills/task-observer/scripts/stage-patch.sh`](skills/task-observer/scripts/stage-patch.sh) |
+| 25 | ✓ | [`skills/task-observer/scripts/validate-skill-bundle.py`](skills/task-observer/scripts/validate-skill-bundle.py) |
+| 26 | ✓ | [`skills/task-observer/SKILL.md`](skills/task-observer/SKILL.md) |
 
 ---
 

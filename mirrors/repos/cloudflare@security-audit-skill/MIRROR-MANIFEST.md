@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `cloudflare/security-audit-skill` — 26 default patterns, 0 followed patterns, 103 file(s) materialized.
+Mirror of `cloudflare/security-audit-skill` — 26 default patterns, 0 followed patterns, 109 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `cloudflare/security-audit-skill` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 103 |
+| Files         | 109 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -131,37 +131,43 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 70 | ✓ | [`skills/security-audit/RECONNAISSANCE.md`](skills/security-audit/RECONNAISSANCE.md) |
 | 71 | ✓ | [`skills/security-audit/report-schema.json`](skills/security-audit/report-schema.json) |
 | 72 | ✓ | [`skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md`](skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md) |
-| 73 | ✓ | [`skills/security-audit/SKILL.md`](skills/security-audit/SKILL.md) |
-| 74 | ✓ | [`skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md`](skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md) |
-| 75 | ✓ | [`skills/security-audit/THREAT-MODEL.md`](skills/security-audit/THREAT-MODEL.md) |
-| 76 | ✓ | [`skills/security-audit/UNIT-REVIEW.md`](skills/security-audit/UNIT-REVIEW.md) |
-| 77 | ✓ | [`skills/security-audit/unit-review/candidate-rules.md`](skills/security-audit/unit-review/candidate-rules.md) |
-| 78 | ✓ | [`skills/security-audit/unit-review/chain.md`](skills/security-audit/unit-review/chain.md) |
-| 79 | ✓ | [`skills/security-audit/unit-review/cross-unit.cjs`](skills/security-audit/unit-review/cross-unit.cjs) |
-| 80 | ✓ | [`skills/security-audit/unit-review/cross-unit.md`](skills/security-audit/unit-review/cross-unit.md) |
-| 81 | ✓ | [`skills/security-audit/unit-review/cross-unit.test.cjs`](skills/security-audit/unit-review/cross-unit.test.cjs) |
-| 82 | ✓ | [`skills/security-audit/unit-review/dep-parser.md`](skills/security-audit/unit-review/dep-parser.md) |
-| 83 | ✓ | [`skills/security-audit/unit-review/entry-group.md`](skills/security-audit/unit-review/entry-group.md) |
-| 84 | ✓ | [`skills/security-audit/unit-review/entry-inventory.md`](skills/security-audit/unit-review/entry-inventory.md) |
-| 85 | ✓ | [`skills/security-audit/unit-review/examples/github-actions.yml`](skills/security-audit/unit-review/examples/github-actions.yml) |
-| 86 | ✓ | [`skills/security-audit/unit-review/examples/gitlab-ci.yml`](skills/security-audit/unit-review/examples/gitlab-ci.yml) |
-| 87 | ✓ | [`skills/security-audit/unit-review/final-report.cjs`](skills/security-audit/unit-review/final-report.cjs) |
-| 88 | ✓ | [`skills/security-audit/unit-review/final-report.test.cjs`](skills/security-audit/unit-review/final-report.test.cjs) |
-| 89 | ✓ | [`skills/security-audit/unit-review/instructions.md`](skills/security-audit/unit-review/instructions.md) |
-| 90 | ✓ | [`skills/security-audit/unit-review/lifecycle-flow.md`](skills/security-audit/unit-review/lifecycle-flow.md) |
-| 91 | ✓ | [`skills/security-audit/unit-review/lifecycle-inventory.md`](skills/security-audit/unit-review/lifecycle-inventory.md) |
-| 92 | ✓ | [`skills/security-audit/unit-review/merge-units.cjs`](skills/security-audit/unit-review/merge-units.cjs) |
-| 93 | ✓ | [`skills/security-audit/unit-review/merge-units.test.cjs`](skills/security-audit/unit-review/merge-units.test.cjs) |
-| 94 | ✓ | [`skills/security-audit/unit-review/plan-units.cjs`](skills/security-audit/unit-review/plan-units.cjs) |
-| 95 | ✓ | [`skills/security-audit/unit-review/plan-units.test.cjs`](skills/security-audit/unit-review/plan-units.test.cjs) |
-| 96 | ✓ | [`skills/security-audit/unit-review/variant.md`](skills/security-audit/unit-review/variant.md) |
-| 97 | ✓ | [`skills/security-audit/unit-review/verify.md`](skills/security-audit/unit-review/verify.md) |
-| 98 | ✓ | [`skills/security-audit/validate-coverage-ledger.cjs`](skills/security-audit/validate-coverage-ledger.cjs) |
-| 99 | ✓ | [`skills/security-audit/validate-coverage-ledger.test.cjs`](skills/security-audit/validate-coverage-ledger.test.cjs) |
-| 100 | ✓ | [`skills/security-audit/validate-findings.cjs`](skills/security-audit/validate-findings.cjs) |
-| 101 | ✓ | [`skills/security-audit/validate-findings.test.cjs`](skills/security-audit/validate-findings.test.cjs) |
-| 102 | ✓ | [`skills/security-audit/VALIDATION-AND-REPORTING.md`](skills/security-audit/VALIDATION-AND-REPORTING.md) |
-| 103 | ✓ | [`skills/security-audit/WEB-PROTOCOL-AND-AUTH.md`](skills/security-audit/WEB-PROTOCOL-AND-AUTH.md) |
+| 73 | ✓ | [`skills/security-audit/safe-git.cjs`](skills/security-audit/safe-git.cjs) |
+| 74 | ✓ | [`skills/security-audit/safe-git.test.cjs`](skills/security-audit/safe-git.test.cjs) |
+| 75 | ✓ | [`skills/security-audit/safe-open.cjs`](skills/security-audit/safe-open.cjs) |
+| 76 | ✓ | [`skills/security-audit/safe-open.test.cjs`](skills/security-audit/safe-open.test.cjs) |
+| 77 | ✓ | [`skills/security-audit/SKILL.md`](skills/security-audit/SKILL.md) |
+| 78 | ✓ | [`skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md`](skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md) |
+| 79 | ✓ | [`skills/security-audit/target-files.cjs`](skills/security-audit/target-files.cjs) |
+| 80 | ✓ | [`skills/security-audit/target-files.test.cjs`](skills/security-audit/target-files.test.cjs) |
+| 81 | ✓ | [`skills/security-audit/THREAT-MODEL.md`](skills/security-audit/THREAT-MODEL.md) |
+| 82 | ✓ | [`skills/security-audit/UNIT-REVIEW.md`](skills/security-audit/UNIT-REVIEW.md) |
+| 83 | ✓ | [`skills/security-audit/unit-review/candidate-rules.md`](skills/security-audit/unit-review/candidate-rules.md) |
+| 84 | ✓ | [`skills/security-audit/unit-review/chain.md`](skills/security-audit/unit-review/chain.md) |
+| 85 | ✓ | [`skills/security-audit/unit-review/cross-unit.cjs`](skills/security-audit/unit-review/cross-unit.cjs) |
+| 86 | ✓ | [`skills/security-audit/unit-review/cross-unit.md`](skills/security-audit/unit-review/cross-unit.md) |
+| 87 | ✓ | [`skills/security-audit/unit-review/cross-unit.test.cjs`](skills/security-audit/unit-review/cross-unit.test.cjs) |
+| 88 | ✓ | [`skills/security-audit/unit-review/dep-parser.md`](skills/security-audit/unit-review/dep-parser.md) |
+| 89 | ✓ | [`skills/security-audit/unit-review/entry-group.md`](skills/security-audit/unit-review/entry-group.md) |
+| 90 | ✓ | [`skills/security-audit/unit-review/entry-inventory.md`](skills/security-audit/unit-review/entry-inventory.md) |
+| 91 | ✓ | [`skills/security-audit/unit-review/examples/github-actions.yml`](skills/security-audit/unit-review/examples/github-actions.yml) |
+| 92 | ✓ | [`skills/security-audit/unit-review/examples/gitlab-ci.yml`](skills/security-audit/unit-review/examples/gitlab-ci.yml) |
+| 93 | ✓ | [`skills/security-audit/unit-review/final-report.cjs`](skills/security-audit/unit-review/final-report.cjs) |
+| 94 | ✓ | [`skills/security-audit/unit-review/final-report.test.cjs`](skills/security-audit/unit-review/final-report.test.cjs) |
+| 95 | ✓ | [`skills/security-audit/unit-review/instructions.md`](skills/security-audit/unit-review/instructions.md) |
+| 96 | ✓ | [`skills/security-audit/unit-review/lifecycle-flow.md`](skills/security-audit/unit-review/lifecycle-flow.md) |
+| 97 | ✓ | [`skills/security-audit/unit-review/lifecycle-inventory.md`](skills/security-audit/unit-review/lifecycle-inventory.md) |
+| 98 | ✓ | [`skills/security-audit/unit-review/merge-units.cjs`](skills/security-audit/unit-review/merge-units.cjs) |
+| 99 | ✓ | [`skills/security-audit/unit-review/merge-units.test.cjs`](skills/security-audit/unit-review/merge-units.test.cjs) |
+| 100 | ✓ | [`skills/security-audit/unit-review/plan-units.cjs`](skills/security-audit/unit-review/plan-units.cjs) |
+| 101 | ✓ | [`skills/security-audit/unit-review/plan-units.test.cjs`](skills/security-audit/unit-review/plan-units.test.cjs) |
+| 102 | ✓ | [`skills/security-audit/unit-review/variant.md`](skills/security-audit/unit-review/variant.md) |
+| 103 | ✓ | [`skills/security-audit/unit-review/verify.md`](skills/security-audit/unit-review/verify.md) |
+| 104 | ✓ | [`skills/security-audit/validate-coverage-ledger.cjs`](skills/security-audit/validate-coverage-ledger.cjs) |
+| 105 | ✓ | [`skills/security-audit/validate-coverage-ledger.test.cjs`](skills/security-audit/validate-coverage-ledger.test.cjs) |
+| 106 | ✓ | [`skills/security-audit/validate-findings.cjs`](skills/security-audit/validate-findings.cjs) |
+| 107 | ✓ | [`skills/security-audit/validate-findings.test.cjs`](skills/security-audit/validate-findings.test.cjs) |
+| 108 | ✓ | [`skills/security-audit/VALIDATION-AND-REPORTING.md`](skills/security-audit/VALIDATION-AND-REPORTING.md) |
+| 109 | ✓ | [`skills/security-audit/WEB-PROTOCOL-AND-AUTH.md`](skills/security-audit/WEB-PROTOCOL-AND-AUTH.md) |
 
 ---
 

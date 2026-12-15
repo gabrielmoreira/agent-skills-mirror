@@ -25,6 +25,8 @@ metadata:
 
 A methodology for building software where **specifications are the executable input** to an AI code generation pipeline. The factory model: specs are blueprints, AI agents are the assembly line, verification is quality control, and gates catch defects before they compound.
 
+When a factory step is reused, qualify it with its actual consumer. See [segment promotion](references/segment-promotion.md).
+
 ## Pipeline Overview
 
 ```
@@ -257,3 +259,11 @@ The templates are format-agnostic (markdown). Adapt the handoff mechanism (CLAUD
 When translating business clauses into repeatable eligibility or routing decisions, read [the business-policy recipe](references/executable-business-policy.md) and use [the release contract](templates/BUSINESS-POLICY.md). Preserve policy-owner authority, independent translation-fidelity evidence, and explicit review lanes. Run `python3 scripts/business_policy.py --input evals/loan-request.json` from this skill directory for a read-only synthetic demonstration (Python 3.10+, standard library); run `python3 -m pytest scripts/test_business_policy.py` for its contract tests (pytest required). Deterministic execution is not proof that a generated interpretation is correct.
 
 For business rules, do not invent authoritative clauses or owner approvals. Require complete valid facts (including false/zero distinctions), owner-reviewed precedence, independent source-derived fixtures, and exactly one applicable published version selected by the authoritative event date/scope. Caller-supplied version overrides must not bypass applicability. Missing facts or unresolved interpretation go to review. Positive-day policies must reject zero. Report tests as unrun unless execution evidence exists; passing tests cannot guarantee translation correctness or 100% compliance.
+
+## Review findings that expand scope
+
+When a review changes the proposed work, separate stop authority from repair authority. Read [the worked guidance](references/factory-review-lanes.md).
+
+## Blind acceptance
+
+When an apparently precise ticket still produces divergent decisions, extend the agent readiness gate with independent examples. Use the [blind acceptance procedure](references/blind-acceptance.md) and [record](templates/blind-acceptance.md). Route whole-operation assessments to `repository-readiness`.

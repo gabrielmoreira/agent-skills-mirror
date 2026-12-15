@@ -27,11 +27,10 @@ what is missing in their style, or derives the rest from one key art
 network takes, and a bundle of all of them. A build ships only when every QA check passes.
 
 **What was tested.** The scripts pass 120 of 120 checks on the template's placeholder game inside
-fake containers in headless Chromium. On 2 November 2026 an earlier build passed AppLovin's playable
-preview, Google's HTML5 validator (App Campaigns profile) and Meta's playable preview; no network's
-own tool has run on the current runtime. Google's Campaign Manager and Display & Video 360 reject
-the `google` ZIP, which needs a `clickTag` there. Run each network's preview first, and say which
-tools ran when you hand a build over ([references/networks.md](references/networks.md)).
+fake containers in headless Chromium. On 2 November 2026 an earlier build passed AppLovin's and
+Meta's playable previews and Google's HTML5 validator; no network's own tool has run on the current
+runtime. Run each network's preview first, and say which tools ran when you hand a build over
+([references/networks.md](references/networks.md)).
 
 Requirements: a local shell, Python 3.12 or later and ffmpeg. Install with
 `pip install "pillow>=13,<14" "numpy>=2.5,<3" "scipy>=1.18,<2" "fonttools>=4.60,<5" "brotli>=1.1,<2" "playwright>=1.64,<2"`
@@ -54,7 +53,8 @@ unattended, proceed from tool schemas and flag the gap.
    files
 4. **Build:** `src/game.js`; `assets/manifest.json` + `sounds` in `index.src.html`; `prep_assets.py`
 5. **Package:** `build.py --networks all`; each image entry names its source (`"from"`)
-6. **QA:** `qa.py --speed 2`, then look at every frame it writes
+6. **QA:** `qa.py --speed 2`, look at every frame it writes, then
+   [review](references/review-rubric.md)
 7. **Report:** `notes.md`: job ids, the source frame of every asset, tuning, open questions
 
 ```bash
@@ -68,7 +68,7 @@ python3 "$SKILL/scripts/qa.py" "$P" --speed 2       # qa/report.json and qa/*.pn
 ```
 
 - `cp -Rn` never overwrites what the project has, such as `intake/`.
-- Never edit the runtime or the scripts per game. Work around a gap in the game's own code and write
+- Never edit the runtime or the scripts per game. Work around a gap in the game's own code and note
   it in `notes.md`.
 - Replace the template's game section with your genre. Keep its structure: config, reset, wait,
   play, result, input on pointerdown, draw, `qa()` with `progress`, boot.
@@ -172,7 +172,7 @@ Each built guide, with its ad verb:
 - [Crowd runner with math gates](references/archetype-crowd-runner.md): drag left and right
 - [Lane shooter with gates](references/archetype-lane-shooter.md): drag left and right, auto-fire
 - [Merge-2](references/archetype-merge.md): drag an item onto its twin
-- [Sort puzzle](references/archetype-sort.md): tap source, tap target
+- [Sort puzzle](references/archetype-sort.md): tap source, tap target (preset)
 - [Conveyor color puzzle](references/archetype-paint-train.md): tap to dispatch a shooter
 - [Pin pull](references/archetype-pin-pull.md): tap or swipe a pin
 - [Idle arcade](references/archetype-idle-arcade.md): tap to move
@@ -225,10 +225,11 @@ build refusal and the game contract: [references/qa-checks.md](references/qa-che
    transparent sheet of jars and the mascot, five SFX and a 30 s music loop, each via `recommend`,
    `model_schema_get`, `dry_run`, `model_run` with `wait=false`, and `jobs_wait`. Key the user's
    logo with `"key": true`.
-4. Write the solver and the game from [references/archetype-sort.md](references/archetype-sort.md).
-   Run `prep_assets.py`, then `build.py --networks all`.
-5. `qa.py --speed 2` fails `idle_never_autoplays`: a demo pour moved `progress` before the first
-   touch. Remove it, let the hand loop the pour gesture instead, and rebuild.
+4. Copy the sort preset ([PRESET.md](assets/presets/sort/PRESET.md)) and fill `config.json`; another
+   mechanic needs [references/archetype-sort.md](references/archetype-sort.md). Run
+   `prep_assets.py`, `tune.py`, then `build.py --networks all`.
+5. `qa.py --speed 2` passes `idle_never_autoplays`: `progress` stays 0 before the first touch while
+   the hand loops the pour gesture.
 6. Open every `qa/story_*.png`: a banner covers the jar it describes. Move it to the top band.
 7. Hand over the bundle ZIP with `notes.md`, naming the networks whose own tools ran
    ([references/networks.md](references/networks.md)); the rest ran only in fake containers.
@@ -262,16 +263,27 @@ build refusal and the game contract: [references/qa-checks.md](references/qa-che
   compress, subset fonts), [scripts/build.py](scripts/build.py) (inline and package per network),
   [scripts/qa.py](scripts/qa.py) (Playwright QA in fake containers),
   [scripts/pack_glb.py](scripts/pack_glb.py) (a GLB into a JS include for three.js).
+- Sort preset: [PRESET.md](assets/presets/sort/PRESET.md), [slots.md](assets/presets/sort/slots.md),
+  [config.example.json](assets/presets/sort/config.example.json),
+  [variant](assets/presets/sort/variants/nuts-bolts-hidden-moves.json),
+  [game.js](assets/presets/sort/src/game.js), [parts.js](assets/presets/sort/src/parts.js),
+  [index.src.html](assets/presets/sort/src/index.src.html),
+  [manifest.json](assets/presets/sort/assets/manifest.json),
+  [qa_bot.py](assets/presets/sort/qa_bot.py);
+  [scripts/preset_placeholders.py](scripts/preset_placeholders.py),
+  [scripts/preset_overlay.py](scripts/preset_overlay.py), [scripts/tune.py](scripts/tune.py).
 - Reskins (seasons, holidays, another cast): [references/variations.md](references/variations.md),
   [scripts/variants.py](scripts/variants.py), [scripts/skin_check.py](scripts/skin_check.py),
   [scripts/recolor.py](scripts/recolor.py), [scripts/align_sheet.py](scripts/align_sheet.py).
-- Runtime, copied into each project: [assets/runtime/runtime.js](assets/runtime/runtime.js)
-  (`window.PA`).
+- Runtime, per project: [assets/runtime/runtime.js](assets/runtime/runtime.js) (`window.PA`).
 - Template game: [index.src.html](assets/template/src/index.src.html),
   [game.js](assets/template/src/game.js), [manifest.json](assets/template/assets/manifest.json),
   [intake.json](assets/template/intake/intake.json), [qa_bot.py](assets/template/qa_bot.py),
   [make_placeholders.py](assets/template/make_placeholders.py).
-- OFL fonts with their licenses: [Fredoka](assets/fonts/fredoka/Fredoka-Bold.woff2)
+- Also: [actors](references/sprite-motion.md), [languages](references/localization.md),
+  [analytics](references/analytics.md), [variants](references/variants.md),
+  [variants.example.json](assets/template/variants.example.json).
+- OFL fonts: [Fredoka](assets/fonts/fredoka/Fredoka-Bold.woff2)
   ([OFL](assets/fonts/fredoka/OFL.txt)), [Rajdhani](assets/fonts/rajdhani/Rajdhani-Bold.woff2)
   ([OFL](assets/fonts/rajdhani/OFL.txt)),
   [Lilita One](assets/fonts/lilita-one/LilitaOne-Regular.woff2)

@@ -92,7 +92,7 @@ Both external transports support stateless MCP `2026-07-28`, including `server/d
 - **Streamable HTTP MCP (`POST / GET / DELETE /mcp`, `gateway/mcp-http.ts`)**:
   - Stateless requests use `POST /mcp` with the protocol version and method headers, plus the name header where applicable. See [the protocol details](mcp-phase1-tools.md#mcp-transports-and-versions).
   - Legacy sessions use `Mcp-Session-Id`, optional SSE framing on `POST`, server-push SSE on `GET /mcp`, and session termination on `DELETE /mcp`.
-  - Uses SHA-256 hashed scoped Bearer tokens managed in **Settings → Local Agents → Runtimes & Cloud Bridge**. Direct loopback is the only token-free mode. Reverse proxy installations must enable `MOTION_MCP_REQUIRE_AUTH=1`. The [HTTP authorization contract](mcp-phase1-tools.md#local-gateway-http-authorization) describes discovery and the `read`, `write` and `admin` scopes.
+  - Uses SHA-256 hashed scoped Bearer tokens managed in **Settings → Local Agents → Runtimes & Cloud Bridge**. Direct loopback is the only token-free mode. Reverse proxy installations must enable `APP_MCP_REQUIRE_AUTH=1`. The [HTTP authorization contract](mcp-phase1-tools.md#local-gateway-http-authorization) describes discovery and the `read`, `write` and `admin` scopes.
 
 ### 3. Batch Content Optimization & Triggers
 
@@ -114,7 +114,7 @@ OpenMotion's desktop wrapper lives in the standalone `desktop/` package so root 
 | --- | --- | --- | --- |
 | **macOS** | `titleBarStyle: 'hiddenInset'`, `trafficLightPosition: { x: 14, y: 15 }`, header left inset `78px` (collapses to `0px` in fullscreen) | Native macOS traffic lights | `.dmg` + `.zip` (`arm64`, `x64`) |
 | **Windows** | `titleBarStyle: 'hidden'` + dynamic theme-synced `titleBarOverlay`, header right inset `138px` | Native Windows caption overlay | NSIS installer (`.exe`) + Portable (`x64`, `arm64`) |
-| **Linux** | Frameless custom header (`insetRight: 132px`) or native window frame (`MOTION_LINUX_NATIVE_FRAME=1`) | Shared `IconButton` window controls (`Minimize`, `Maximize/Restore`, `Close`) | `AppImage`, `.deb`, `.rpm` (`x64`, `arm64`) |
+| **Linux** | Frameless custom header (`insetRight: 132px`) or native window frame (`APP_LINUX_NATIVE_FRAME=1`) | Shared `IconButton` window controls (`Minimize`, `Maximize/Restore`, `Close`) | `AppImage`, `.deb`, `.rpm` (`x64`, `arm64`) |
 
 ### Desktop Lifecycle & Support Features
 
@@ -129,7 +129,7 @@ OpenMotion's desktop wrapper lives in the standalone `desktop/` package so root 
 
 - **Web dev with HMR**: `npm run dev:web` starts `server.ts` + Vite dev server (`studio/vite.dev.config.ts`) with `/mcp`, `/motion-api`, and WS proxies.
 - **Desktop dev with HMR**: `npm run dev:desktop` starts the same backend + Vite dev server and launches Electron against the live Vite URL so frontend edits reload immediately in Desktop.
-- **Cloud / Self-Hosted Docker**: `docker compose -f deploy/docker-compose.cloud.yml up -d` runs OpenMotion in `MOTION_DEPLOYMENT_MODE=cloud` behind your TLS reverse proxy, exposing `/mcp` with mandatory Bearer token auth and accepting `local-bridge` workers from macOS, Windows, and Linux workstations.
+- **Cloud / Self-Hosted Docker**: `docker compose -f deploy/docker-compose.cloud.yml up -d` runs OpenMotion in `APP_DEPLOYMENT_MODE=cloud` behind your TLS reverse proxy, exposing `/mcp` with mandatory Bearer token auth and accepting `local-bridge` workers from macOS, Windows, and Linux workstations.
 
 ---
 

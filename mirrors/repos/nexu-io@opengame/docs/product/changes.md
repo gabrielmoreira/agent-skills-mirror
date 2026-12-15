@@ -23,6 +23,9 @@
 - Implementation: Capture Codex `_meta.threadId` / `x-codex-turn-metadata` only when a Codex session invokes an OpenMotion MCP `tools/call` or `resources/read` request; persist bounded (`<= 64`) thread cursors in `<dataDirectory>/tracking/active-codex-threads.json`; read completed/failed/interrupted turns in read-only mode from Codex local SQLite (`state_5.sqlite` + `thread_history_1.sqlite`) and resolve per-turn `$ai_model` / `reasoning_effort` from `rollout_path` `turn_context` entries; omit host shell stdout, strip source file contents, diffs, inline media, and encrypted reasoning, apply `redactDiagnostic`, and emit deduplicated `$ai_generation` batches via shared PostHog helpers in `tracking/node.ts` (evicting after 5 consecutive sync failures or 30 minutes of idle once drained).
 - Privacy & UI: Bind collection to Studio's **Privacy & data -> Help us improve** toggle and `OPENMOTION_TELEMETRY=0` / `DO_NOT_TRACK=1` overrides (immediately aborting in-flight requests and deleting `active-codex-threads.json` on opt-out), with streamlined localized copy across English and all 10 Studio dictionaries.
 - Validation & follow-ups: Deterministic unit and regression suites (`tests/codex-session-tracking.test.ts`, `tests/tracking.test.ts`, `tests/mcp-tracking-host.test.ts`, Studio `PrivacySettings.test.tsx` / `I18n.test.tsx` / `messages.test.ts`), headless Chrome dark/light inspection, and marked `env=test` E2E PostHog ingestion/readback with real Codex CLI. Host session coverage rates and non-Codex host adapters remain follow-up items once production rollout samples accumulate.
+## 2026-11-25 · Keep hosted project file reads current
+
+- A second Studio can read the latest saved source through a private, revalidated API response even when the filename has a cacheable asset extension.
 
 ## 2026-11-20: Show verified media capabilities and streamline model editing in Provider Settings
 

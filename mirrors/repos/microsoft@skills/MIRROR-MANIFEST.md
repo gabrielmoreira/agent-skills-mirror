@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/skills` — 26 default patterns, 0 followed patterns, 245 file(s) materialized.
+Mirror of `microsoft/skills` — 26 default patterns, 0 followed patterns, 244 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/skills` — 26 default patterns, 0 followed patterns, 245 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 245 |
+| Files         | 244 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -302,8 +302,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 241 | ✓ | [`.github/skills/microsoft-docs/SKILL.md`](.github/skills/microsoft-docs/SKILL.md) |
 | 242 | ✓ | [`.github/skills/podcast-generation/SKILL.md`](.github/skills/podcast-generation/SKILL.md) |
 | 243 | ✓ | [`.github/skills/skill-creator/SKILL.md`](.github/skills/skill-creator/SKILL.md) |
-| 244 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
-| 245 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 244 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
 
 ---
 

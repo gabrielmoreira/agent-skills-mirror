@@ -2,7 +2,15 @@ import { execFileSync } from "node:child_process";
 import fs from "fs-extra";
 import os from "os";
 import path from "path";
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from "vitest";
 import { fileURLToPath } from "node:url";
 import { SkillIndex } from "../src/services/SkillIndex";
 import { loadNativeIngress } from "../src/retrospective/native-ingress";
@@ -77,6 +85,21 @@ async function writeSkill(
   const dir = path.join(skillsDir, category, id);
   await fs.ensureDir(dir);
   const fm = `---\nname: ${id}\ndescription: ${id} description\nmetadata:\n  triggers:\n    files: ${JSON.stringify(metadata.triggers.files ?? [])}\n    keywords: ${JSON.stringify(metadata.triggers.keywords ?? [])}\n    exclude: ${JSON.stringify(metadata.triggers.exclude ?? [])}\n---\n# ${id}\nbody`;
+  await fs.writeFile(path.join(dir, "SKILL.md"), fm);
+}
+
+async function writeFlattenedSkill(
+  skillsDir: string,
+  packageName: string,
+  id: string,
+  metadata: {
+    triggers: { files?: string[]; keywords?: string[]; exclude?: string[] };
+  },
+  displayName = id,
+): Promise<void> {
+  const dir = path.join(skillsDir, packageName);
+  await fs.ensureDir(dir);
+  const fm = `---\nname: ${displayName}\ndescription: ${id} description\nmetadata:\n  triggers:\n    files: ${JSON.stringify(metadata.triggers.files ?? [])}\n    keywords: ${JSON.stringify(metadata.triggers.keywords ?? [])}\n    exclude: ${JSON.stringify(metadata.triggers.exclude ?? [])}\n---\n# ${id}\nbody`;
   await fs.writeFile(path.join(dir, "SKILL.md"), fm);
 }
 
@@ -227,6 +250,214 @@ describe("SkillIndex", () => {
     expect(() => freshIndex.listCategories()).toThrow(
       "SkillIndex.load() must be called before querying.",
     );
+  });
+
+  it("reads Kiro's flattened packages using the metadata category list", async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "ags-mcp-kiro-"));
+    const skills = path.join(root, ".kiro", "skills");
+    await fs.ensureDir(skills);
+    const metadataPath = path.join(skills, "metadata.json");
+    await fs.writeJson(metadataPath, {
+      categories: {
+        typescript: { version: "1.0.0" },
+        common: { version: "1.0.0" },
+        "react-native": { version: "1.0.0" },
+      },
+      file_routing: { ts: ["typescript"], tsx: ["react-native"] },
+      broad_globs: [],
+      base_language_skills: {},
+    });
+    await writeFlattenedSkill(
+      skills,
+      "typescript-typescript-language",
+      "typescript-language",
+      { triggers: { files: ["**/*.ts"], keywords: [] } },
+    );
+    await writeFlattenedSkill(skills, "common-common-alpha", "common-alpha", {
+      triggers: { files: [], keywords: ["alpha"] },
+    });
+    await writeFlattenedSkill(
+      skills,
+      "react-native-react-native-architecture",
+      "react-native-architecture",
+      { triggers: { files: ["**/*.tsx"], keywords: [] } },
+    );
+
+    const kiroIndex = new SkillIndex(skills, metadataPath);
+    await kiroIndex.load();
+
+    expect(kiroIndex.listCategories()).toEqual([
+      "common",
+      "react-native",
+      "typescript",
+    ]);
+    expect(
+      kiroIndex.findSkill("react-native", "react-native-architecture")?.path,
+    ).toBe(
+      path.join(skills, "react-native-react-native-architecture", "SKILL.md"),
+    );
+    expect(
+      kiroIndex.matchFiles(["src/app.ts"]).map((match) => match.skill.id),
+    ).toContain("typescript-language");
+    expect(
+      kiroIndex.matchFiles(["src/App.tsx"]).map((match) => match.skill.id),
+    ).toContain("react-native-architecture");
+    expect(
+      (await kiroIndex.matchFilesForProject(["src/app.ts"], root)).map(
+        (match) => match.skill.id,
+      ),
+    ).toContain("typescript-language");
+    await fs.remove(root);
+  });
+
+  it("reads Kiro's flattened packages from display names when no category list exists", async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "ags-mcp-kiro-"));
+    const skills = path.join(root, ".kiro", "skills");
+    await fs.ensureDir(skills);
+    await writeFlattenedSkill(
+      skills,
+      "typescript-typescript-language",
+      "typescript-language",
+      { triggers: { files: ["**/*.ts"], keywords: [] } },
+      "Typescript - typescript-language",
+    );
+    await writeFlattenedSkill(
+      skills,
+      "react-native-react-native-architecture",
+      "react-native-architecture",
+      { triggers: { files: ["**/*.tsx"], keywords: [] } },
+      "React-native - react-native-architecture",
+    );
+
+    const kiroIndex = new SkillIndex(skills);
+    await kiroIndex.load();
+
+    expect(kiroIndex.listCategories()).toEqual(["react-native", "typescript"]);
+    expect(
+      kiroIndex.findSkill("react-native", "react-native-architecture")?.path,
+    ).toBe(
+      path.join(skills, "react-native-react-native-architecture", "SKILL.md"),
+    );
+    expect(
+      kiroIndex.matchFiles(["src/App.tsx"]).map((match) => match.skill.id),
+    ).toContain("react-native-architecture");
+    await fs.remove(root);
+  });
+});
+
+describe("SkillIndex — multi-dot file routing", () => {
+  let root: string;
+  let index: SkillIndex;
+
+  beforeAll(async () => {
+    root = await fs.mkdtemp(path.join(os.tmpdir(), "ags-mcp-multidot-"));
+    const skills = path.join(root, "skills");
+    await fs.ensureDir(skills);
+    await fs.writeJson(path.join(skills, "metadata.json"), {
+      file_routing: {
+        // Real metadata.json stores a documentation string here; the fixture
+        // stores a route so a leaked `_comment` key is visible to the test.
+        _comment: ["docs"],
+        ts: ["typescript", "nestjs"],
+        tsx: ["react"],
+        "entity.ts": ["database"],
+        "spec.ts": ["common"],
+        "spec.tsx": ["react-testing"],
+        "_test.go": ["golang"],
+      },
+      broad_globs: ["**/*.ts", "**/*.tsx"],
+      base_language_skills: {
+        typescript: "typescript-language",
+        react: "react-language",
+      },
+    });
+    await writeSkill(skills, "typescript", "typescript-language", {
+      triggers: { files: ["**/*.ts"], keywords: [] },
+    });
+    await writeSkill(skills, "nestjs", "nestjs-testing", {
+      triggers: { files: ["**/*.spec.ts"], keywords: [] },
+    });
+    await writeSkill(skills, "react", "react-language", {
+      triggers: { files: ["**/*.tsx"], keywords: [] },
+    });
+    await writeSkill(skills, "database", "database-entity", {
+      triggers: { files: ["**/*.entity.ts"], keywords: [] },
+    });
+    await writeSkill(skills, "database", "database-entity-exact", {
+      triggers: { files: ["entity.ts"], keywords: [] },
+    });
+    await writeSkill(skills, "common", "common-tdd", {
+      triggers: { files: ["**/*.spec.ts"], keywords: [] },
+    });
+    await writeSkill(skills, "react-testing", "react-testing-rtl", {
+      triggers: { files: ["**/*.spec.tsx"], keywords: [] },
+    });
+    await writeSkill(skills, "golang", "golang-testing", {
+      triggers: { files: ["**/*_test.go"], keywords: [] },
+    });
+    await writeSkill(skills, "docs", "docs-catchall", {
+      triggers: { files: ["**/*"], keywords: [] },
+    });
+    index = new SkillIndex(skills, path.join(skills, "metadata.json"));
+    await index.load();
+  });
+
+  afterAll(async () => {
+    await fs.remove(root);
+  });
+
+  const ids = (file: string): string[] =>
+    index
+      .matchFiles([file])
+      .map((match) => match.skill.id)
+      .sort();
+
+  it("adds the bare-extension categories after the multi-dot route", () => {
+    expect(ids("src/User.entity.ts")).toEqual([
+      "database-entity",
+      "typescript-language",
+    ]);
+  });
+
+  it("keeps framework guidance for compound spec files", () => {
+    expect(ids("src/users.service.spec.ts")).toEqual([
+      "common-tdd",
+      "nestjs-testing",
+      "typescript-language",
+    ]);
+  });
+
+  it("prefers the longest matching multi-dot key", () => {
+    expect(ids("src/user.spec.tsx")).toEqual([
+      "react-language",
+      "react-testing-rtl",
+    ]);
+  });
+
+  it("matches a file whose exact name is a routing key", () => {
+    expect(ids("entity.ts")).toEqual([
+      "database-entity-exact",
+      "typescript-language",
+    ]);
+  });
+
+  it("normalizes Windows separators before routing", () => {
+    expect(ids("src\\User.entity.ts")).toEqual([
+      "database-entity",
+      "typescript-language",
+    ]);
+  });
+
+  it("ignores the _comment documentation key", () => {
+    expect(ids("readme._comment")).toEqual([]);
+  });
+
+  it("falls back to the bare extension when no multi-dot key matches", () => {
+    expect(ids("src/user.ts")).toEqual(["typescript-language"]);
+  });
+
+  it("matches underscore-prefixed keys as suffixes like the CLI router", () => {
+    expect(ids("internal/order_test.go")).toEqual(["golang-testing"]);
   });
 });
 
@@ -947,7 +1178,7 @@ describe("SkillIndex — repository trigger routing", () => {
     expect(ids).toContain("flutter-cicd");
   });
 
-  it("uses the nearest unambiguous package identity for Angular SSR only", async (context) => {
+  it("uses unambiguous package path evidence for Angular SSR only", async (context) => {
     const ingress = await loadNativeIngress();
     if (ingress.state !== "available") context.skip();
     const root = await fs.realpath(
@@ -1156,177 +1387,263 @@ describe("SkillIndex — repository trigger routing", () => {
     }
   });
 
-  it("requires syntax-aware node evidence before dropping Angular SSR", async (context) => {
+  it("uses the package path, not file contents, for Angular SSR evidence", async (context) => {
     const ingress = await loadNativeIngress();
     if (ingress.state !== "available") context.skip();
-    const root = await fs.realpath(
-      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-evidence-")),
+    const plainRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-plain-")),
     );
-    const fanOutRoot = await fs.realpath(
-      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-fanout-")),
+    const ancestorRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-ancestor-")),
+    );
+    const angularJsonRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-workspace-")),
+    );
+    const emptyRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-empty-")),
+    );
+    const invalidRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-invalid-")),
+    );
+    const oversizedRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-oversized-")),
+    );
+    const ambiguousRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-ambiguous-")),
+    );
+    const entryRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-entry-")),
+    );
+    const mixedDepthRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-depth-")),
+    );
+    const sectionsRoot = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-sections-")),
     );
 
+    const ids = async (root: string, files: string[]) =>
+      (await registryIndex.matchFilesForProject(files, root)).map(
+        (match) => `${match.skill.category}/${match.skill.id}`,
+      );
+    const legacy = (files: string[]) =>
+      registryIndex
+        .matchFiles(files)
+        .map((match) => `${match.skill.category}/${match.skill.id}`);
+    const keptWithLegacy = async (root: string, file: string) => {
+      const projectIds = await ids(root, [file]);
+      expect(projectIds, file).toEqual(legacy([file]));
+      expect(projectIds, file).toContain("angular/angular-ssr");
+    };
+
     try {
-      await fs.writeJson(path.join(root, "package.json"), {
-        name: "qa-node-evidence",
+      // Plain Node package: no Angular anywhere on the path, and the file
+      // itself only has binding imports, which the old rule treated as inert.
+      await fs.writeJson(path.join(plainRoot, "package.json"), {
+        name: "qa-plain-node",
         private: true,
         devDependencies: { typescript: "5.9.0" },
       });
-      const sources: Record<string, string> = {
-        "bare.server.ts": 'import "node:http";\n',
-        "multi.server.ts": [
-          'import "node:http";',
-          'import "node:fs";',
-          "const port = Number(process.env.PORT ?? 3000);",
-          "console.log(`listening on ${port}`);",
-          "",
-        ].join("\n"),
-        "type-declaration.server.ts":
-          'import type { IncomingMessage } from "node:http";\n',
-        "type-specifier.server.ts":
-          'import { type IncomingMessage } from "node:http";\n',
-        "binding.server.ts": 'import { createServer } from "node:http";\n',
-        "empty-clause.server.ts": 'import {} from "node:fs";\n',
-        "dynamic.server.ts":
-          'const pending = import("node:http");\nexport { pending };\n',
-        "unknown-builtin.server.ts": 'import "node:not-a-builtin";\n',
-        "parse-error.server.ts": 'import "node:http";\nconst broken = ;\n',
-        "comment-line.server.ts": '// import "node:http";\nexport {};\n',
-        "comment-block.server.ts": '/*\nimport "node:http";\n*/\nexport {};\n',
-        "comment-before-source.server.ts": 'import/*from*/"node:http";\n',
-        "comment-after-source.server.ts": 'import "node:http"/*with*/;\n',
-        "string-literal.server.ts":
-          "const source = 'import \"node:http\";';\nexport { source };\n",
-        "template-literal.server.ts":
-          'const source = `\nimport "node:http";\n`;\nexport { source };\n',
-        "empty-clause-cr.server.ts": 'import // comment\r{} from "node:fs";\n',
-        "empty-clause-u2028.server.ts":
-          'import // comment\u2028{} from "node:fs";\n',
-        "attributed.server.ts": 'import "node:fs" with { type: "json" };\n',
-        "attributed-empty.server.ts": 'import "node:fs" with {};\n',
-      };
-      for (const [file, source] of Object.entries(sources)) {
-        await fs.writeFile(path.join(root, file), source);
-      }
-
-      const runtimeEvidence = [
-        "bare.server.ts",
-        "multi.server.ts",
-        "comment-before-source.server.ts",
-        "comment-after-source.server.ts",
-      ];
-      for (const file of runtimeEvidence) {
-        const ids = (
-          await registryIndex.matchFilesForProject([file], root)
-        ).map((match) => `${match.skill.category}/${match.skill.id}`);
-        expect(ids, file).not.toContain("angular/angular-ssr");
-        expect(ids, file).not.toContain(
-          "common/common-performance-engineering",
-        );
-        expect(ids, file).toContain("typescript/typescript-language");
-      }
-      const inertEvidence = Object.keys(sources).filter(
-        (file) => !runtimeEvidence.includes(file),
-      );
-      for (const file of inertEvidence) {
-        const projectIds = (
-          await registryIndex.matchFilesForProject([file], root)
-        ).map((match) => `${match.skill.category}/${match.skill.id}`);
-        const legacyIds = registryIndex
-          .matchFiles([file])
-          .map((match) => `${match.skill.category}/${match.skill.id}`);
-        expect(projectIds, file).toEqual(legacyIds);
-        expect(projectIds, file).toContain("angular/angular-ssr");
-      }
-
-      const malformedManifests: Record<string, string> = {
-        "array-section": '{"dependencies": []}',
-        "null-section": '{"dependencies": null}',
-        "string-section": '{"devDependencies": "typescript"}',
-        "non-string-entry": '{"dependencies": {"@angular/core": 5}}',
-        "null-entry": '{"peerDependencies": {"@nestjs/core": null}}',
-        "object-entry": '{"optionalDependencies": {"@angular/ssr": {}}}',
-      };
-      for (const [name, manifest] of Object.entries(malformedManifests)) {
-        const directory = path.join(root, "packages", name);
-        await fs.ensureDir(directory);
-        await fs.writeFile(path.join(directory, "package.json"), manifest);
-        await fs.writeFile(
-          path.join(directory, "server.server.ts"),
-          'import "node:http";\n',
-        );
-      }
-      for (const name of Object.keys(malformedManifests)) {
-        const file = `packages/${name}/server.server.ts`;
-        const projectIds = (
-          await registryIndex.matchFilesForProject([file], root)
-        ).map((match) => `${match.skill.category}/${match.skill.id}`);
-        const legacyIds = registryIndex
-          .matchFiles([file])
-          .map((match) => `${match.skill.category}/${match.skill.id}`);
-        expect(projectIds, file).toEqual(legacyIds);
-        expect(projectIds, file).toContain("angular/angular-ssr");
-      }
-
-      const oversizedSource = `import "node:http";\n${"// pad\n".repeat(12000)}`;
-      expect(Buffer.byteLength(oversizedSource)).toBeGreaterThan(64 * 1024);
+      await fs.ensureDir(path.join(plainRoot, "src"));
       await fs.writeFile(
-        path.join(root, "oversized.server.ts"),
-        oversizedSource,
+        path.join(plainRoot, "src", "server.ts"),
+        'import { createServer } from "node:http";\nexport { createServer };\n',
       );
-      expect(
-        (
-          await registryIndex.matchFilesForProject(
-            ["oversized.server.ts"],
-            root,
-          )
-        ).map((match) => `${match.skill.category}/${match.skill.id}`),
-      ).toContain("angular/angular-ssr");
-
-      const oversizedManifestDirectory = path.join(
-        root,
-        "packages",
-        "oversized-manifest",
-      );
-      await fs.ensureDir(oversizedManifestDirectory);
-      await fs.writeFile(
-        path.join(oversizedManifestDirectory, "package.json"),
-        `{"name":"oversized","pad":"${"x".repeat(70 * 1024)}"}`,
-      );
-      await fs.writeFile(
-        path.join(oversizedManifestDirectory, "server.server.ts"),
-        'import "node:http";\n',
-      );
-      expect(
-        (
-          await registryIndex.matchFilesForProject(
-            ["packages/oversized-manifest/server.server.ts"],
-            root,
-          )
-        ).map((match) => `${match.skill.category}/${match.skill.id}`),
-      ).toContain("angular/angular-ssr");
-
-      await fs.writeJson(path.join(fanOutRoot, "package.json"), {
+      await fs.ensureDir(path.join(plainRoot, "fanout"));
+      await fs.writeJson(path.join(plainRoot, "fanout", "package.json"), {
         name: "qa-fanout",
         private: true,
       });
       const fanOut = Array.from(
         { length: 33 },
-        (_, index) => `server-${index}.server.ts`,
+        (_, index) => `fanout/server-${index}.server.ts`,
       );
       for (const file of fanOut) {
         await fs.writeFile(
-          path.join(fanOutRoot, file),
-          'import "node:http";\n',
+          path.join(plainRoot, file),
+          'import { readFile } from "node:fs/promises";\nexport { readFile };\n',
         );
       }
-      const fanOutIds = (
-        await registryIndex.matchFilesForProject(fanOut, fanOutRoot)
-      ).map((match) => match.skill.id);
-      expect(fanOutIds).not.toContain("angular-ssr");
-      expect(fanOutIds).toContain("typescript-language");
+
+      const plainIds = await ids(plainRoot, ["src/server.ts"]);
+      expect(plainIds).not.toContain("angular/angular-ssr");
+      expect(plainIds).not.toContain("common/common-performance-engineering");
+      expect(plainIds).toContain("typescript/typescript-language");
+      const fanOutIds = await ids(plainRoot, fanOut);
+      expect(fanOutIds).not.toContain("angular/angular-ssr");
+      expect(fanOutIds).toContain("typescript/typescript-language");
+
+      // Nearest manifest is Node-only, but an ancestor manifest declares
+      // Angular: the legacy match is kept.
+      await fs.writeJson(path.join(ancestorRoot, "package.json"), {
+        name: "qa-angular-workspace",
+        dependencies: { "@angular/core": "^20.0.0" },
+      });
+      await fs.ensureDir(path.join(ancestorRoot, "packages", "app"));
+      await fs.writeJson(
+        path.join(ancestorRoot, "packages", "app", "package.json"),
+        { name: "app", private: true },
+      );
+      await fs.writeFile(
+        path.join(ancestorRoot, "packages", "app", "server.ts"),
+        'import { bootstrap } from "./bootstrap";\nexport { bootstrap };\n',
+      );
+      await keptWithLegacy(ancestorRoot, "packages/app/server.ts");
+
+      // An Angular workspace marker anywhere on the path keeps the match.
+      await fs.writeJson(path.join(angularJsonRoot, "package.json"), {
+        name: "qa-workspace",
+        private: true,
+      });
+      await fs.writeJson(path.join(angularJsonRoot, "angular.json"), {
+        version: 1,
+        projects: {},
+      });
+      await fs.ensureDir(path.join(angularJsonRoot, "src"));
+      await fs.writeFile(
+        path.join(angularJsonRoot, "src", "server.ts"),
+        'import { AppModule } from "./app.module";\nexport { AppModule };\n',
+      );
+      await keptWithLegacy(angularJsonRoot, "src/server.ts");
+
+      // No package.json anywhere between the file and the project root.
+      await fs.ensureDir(path.join(emptyRoot, "src"));
+      await fs.writeFile(
+        path.join(emptyRoot, "src", "server.ts"),
+        'import { createServer } from "node:http";\nexport { createServer };\n',
+      );
+      await keptWithLegacy(emptyRoot, "src/server.ts");
+
+      // An invalid ancestor manifest can never prove a Node-only path.
+      await fs.writeFile(path.join(invalidRoot, "package.json"), "{");
+      await fs.ensureDir(path.join(invalidRoot, "src"));
+      await fs.writeJson(path.join(invalidRoot, "src", "package.json"), {
+        name: "src",
+        private: true,
+      });
+      await fs.writeFile(
+        path.join(invalidRoot, "src", "server.ts"),
+        'import { createServer } from "node:http";\nexport { createServer };\n',
+      );
+      await keptWithLegacy(invalidRoot, "src/server.ts");
+
+      // An oversized manifest read is unsafe evidence, not Node-only.
+      await fs.writeFile(
+        path.join(oversizedRoot, "package.json"),
+        `{"name":"oversized","pad":"${"x".repeat(70 * 1024)}"}`,
+      );
+      await fs.ensureDir(path.join(oversizedRoot, "src"));
+      await fs.writeJson(path.join(oversizedRoot, "src", "package.json"), {
+        name: "src",
+        private: true,
+      });
+      await fs.writeFile(
+        path.join(oversizedRoot, "src", "server.ts"),
+        'import { createServer } from "node:http";\nexport { createServer };\n',
+      );
+      await keptWithLegacy(oversizedRoot, "src/server.ts");
+
+      // Angular plus Nest in one manifest stays ambiguous, so legacy wins.
+      await fs.writeJson(path.join(ambiguousRoot, "package.json"), {
+        name: "qa-ambiguous",
+        private: true,
+      });
+      await fs.ensureDir(path.join(ambiguousRoot, "src"));
+      await fs.writeJson(path.join(ambiguousRoot, "src", "package.json"), {
+        dependencies: {
+          "@angular/core": "^20.0.0",
+          "@nestjs/core": "^10.0.0",
+        },
+      });
+      await fs.writeFile(
+        path.join(ambiguousRoot, "src", "server.ts"),
+        'import { NestFactory } from "@nestjs/core";\nexport { NestFactory };\n',
+      );
+      await keptWithLegacy(ambiguousRoot, "src/server.ts");
+
+      // A well-formed section with a non-string entry is unknown, not Node.
+      await fs.writeJson(path.join(entryRoot, "package.json"), {
+        name: "qa-entry",
+        private: true,
+      });
+      await fs.ensureDir(path.join(entryRoot, "src"));
+      await fs.writeFile(
+        path.join(entryRoot, "src", "package.json"),
+        '{"dependencies": {"@angular/core": 5}}',
+      );
+      await fs.writeFile(
+        path.join(entryRoot, "src", "server.ts"),
+        'import { createServer } from "node:http";\nexport { createServer };\n',
+      );
+      await keptWithLegacy(entryRoot, "src/server.ts");
+
+      // A shallower prefix must never absorb evidence from directories below
+      // it: the project root has no manifest, so its own server.ts can never
+      // be proven Node-only, whatever order a batch lists the files in.
+      await fs.ensureDir(path.join(mixedDepthRoot, "apps"));
+      await fs.writeJson(path.join(mixedDepthRoot, "apps", "package.json"), {
+        name: "apps",
+        private: true,
+      });
+      for (const file of ["apps/server.ts", "server.ts"]) {
+        await fs.writeFile(
+          path.join(mixedDepthRoot, file),
+          'import { createServer } from "node:http";\nexport { createServer };\n',
+        );
+      }
+      expect(await ids(mixedDepthRoot, ["apps/server.ts"])).not.toContain(
+        "angular/angular-ssr",
+      );
+      await keptWithLegacy(mixedDepthRoot, "server.ts");
+      const deepFirst = await ids(mixedDepthRoot, [
+        "apps/server.ts",
+        "server.ts",
+      ]);
+      const shallowFirst = await ids(mixedDepthRoot, [
+        "server.ts",
+        "apps/server.ts",
+      ]);
+      expect(deepFirst).toEqual(shallowFirst);
+      expect(deepFirst).toContain("angular/angular-ssr");
+      // The per-request cache must not leak into a later lookup either.
+      expect(await ids(mixedDepthRoot, ["apps/server.ts"])).not.toContain(
+        "angular/angular-ssr",
+      );
+
+      // Non-object dependency sections stay unknown, so legacy routing wins.
+      await fs.writeJson(path.join(sectionsRoot, "package.json"), {
+        name: "qa-sections",
+        private: true,
+      });
+      const malformedSections: Record<string, string> = {
+        "array-section": '{"dependencies": []}',
+        "null-section": '{"dependencies": null}',
+        "string-section": '{"devDependencies": "typescript"}',
+      };
+      for (const [name, manifest] of Object.entries(malformedSections)) {
+        await fs.ensureDir(path.join(sectionsRoot, name));
+        await fs.writeFile(
+          path.join(sectionsRoot, name, "package.json"),
+          manifest,
+        );
+        await fs.writeFile(
+          path.join(sectionsRoot, name, "server.ts"),
+          'import { createServer } from "node:http";\nexport { createServer };\n',
+        );
+        await keptWithLegacy(sectionsRoot, `${name}/server.ts`);
+      }
     } finally {
-      await Promise.all([fs.remove(root), fs.remove(fanOutRoot)]);
+      await Promise.all([
+        fs.remove(plainRoot),
+        fs.remove(ancestorRoot),
+        fs.remove(angularJsonRoot),
+        fs.remove(emptyRoot),
+        fs.remove(invalidRoot),
+        fs.remove(oversizedRoot),
+        fs.remove(ambiguousRoot),
+        fs.remove(entryRoot),
+        fs.remove(mixedDepthRoot),
+        fs.remove(sectionsRoot),
+      ]);
     }
   });
 
@@ -1353,59 +1670,6 @@ describe("SkillIndex — repository trigger routing", () => {
     ).map((match) => `${match.skill.category}/${match.skill.id}`);
 
     expect(actual).toEqual(expected);
-  });
-
-  it("treats repeated empty imports as inert and still sees a later bare import", async () => {
-    const ingress = await loadNativeIngress();
-    const root = await fs.realpath(
-      await fs.mkdtemp(path.join(os.tmpdir(), "ags-routing-scan-")),
-    );
-    try {
-      await fs.writeJson(path.join(root, "package.json"), {
-        name: "qa-scan",
-        private: true,
-      });
-      const empty = 'import {} from "node:fs";\n';
-      const repeated = empty.repeat(
-        Math.floor((64 * 1024 - 64) / empty.length),
-      );
-      await fs.writeFile(path.join(root, "only-empty.server.ts"), repeated);
-      await fs.writeFile(
-        path.join(root, "late-bare.server.ts"),
-        `${repeated}import "node:http";\n`,
-      );
-      expect(
-        Buffer.byteLength(`${repeated}import "node:http";\n`),
-      ).toBeLessThanOrEqual(64 * 1024);
-
-      const ids = async (file: string) =>
-        (await registryIndex.matchFilesForProject([file], root)).map(
-          (match) => `${match.skill.category}/${match.skill.id}`,
-        );
-      if (ingress.state !== "available") {
-        for (const file of ["only-empty.server.ts", "late-bare.server.ts"]) {
-          expect(await ids(file), file).toEqual(
-            registryIndex
-              .matchFiles([file])
-              .map((match) => `${match.skill.category}/${match.skill.id}`),
-          );
-        }
-        return;
-      }
-      expect(await ids("only-empty.server.ts")).toEqual(
-        registryIndex
-          .matchFiles(["only-empty.server.ts"])
-          .map((match) => `${match.skill.category}/${match.skill.id}`),
-      );
-      expect(await ids("only-empty.server.ts")).toContain(
-        "angular/angular-ssr",
-      );
-      expect(await ids("late-bare.server.ts")).not.toContain(
-        "angular/angular-ssr",
-      );
-    } finally {
-      await fs.remove(root);
-    }
   });
 
   it("drops Angular SSR at exactly 256 candidates and keeps it above the ceiling", async (context) => {
@@ -1528,7 +1792,7 @@ describe("SkillIndex — repository trigger routing", () => {
   });
 
   it.skipIf(process.platform === "win32")(
-    "treats named pipes as unsafe without blocking",
+    "treats a named-pipe manifest as unsafe without blocking",
     async (context) => {
       const ingress = await loadNativeIngress();
       if (ingress.state !== "available") context.skip();
@@ -1549,25 +1813,764 @@ describe("SkillIndex — repository trigger routing", () => {
         );
         execFileSync("mkfifo", [path.join(nested, "package.json")]);
 
-        for (const file of [
-          "pipe.server.ts",
-          "packages/pipe-manifest/server.server.ts",
-        ]) {
-          const projectIds = (
-            await registryIndex.matchFilesForProject([file], root)
-          ).map((match) => `${match.skill.category}/${match.skill.id}`);
-          const legacyIds = registryIndex
-            .matchFiles([file])
-            .map((match) => `${match.skill.category}/${match.skill.id}`);
-          expect(projectIds, file).toEqual(legacyIds);
-          expect(projectIds, file).toContain("angular/angular-ssr");
-        }
+        const file = "packages/pipe-manifest/server.server.ts";
+        const projectIds = (
+          await registryIndex.matchFilesForProject([file], root)
+        ).map((match) => `${match.skill.category}/${match.skill.id}`);
+        const legacyIds = registryIndex
+          .matchFiles([file])
+          .map((match) => `${match.skill.category}/${match.skill.id}`);
+        expect(projectIds, file).toEqual(legacyIds);
+        expect(projectIds, file).toContain("angular/angular-ssr");
+
+        // The candidate file is never opened: a FIFO at its path cannot block
+        // the lookup or suppress the Node-only correction.
+        expect(
+          (
+            await registryIndex.matchFilesForProject(["pipe.server.ts"], root)
+          ).map((match) => `${match.skill.category}/${match.skill.id}`),
+        ).not.toContain("angular/angular-ssr");
       } finally {
         await fs.remove(root);
       }
     },
     30000,
   );
+  describe("package-aware routing", () => {
+    const ids = (matches: { skill: { category: string; id: string } }[]) =>
+      matches.map((match) => `${match.skill.category}/${match.skill.id}`);
+
+    async function routingRoot(): Promise<string> {
+      return fs.realpath(
+        await fs.mkdtemp(path.join(os.tmpdir(), "ags-package-routing-")),
+      );
+    }
+
+    it("keeps Angular for nested files when only the root declares it, in any order", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          dependencies: { "@angular/core": "^20.0.0" },
+        });
+        await fs.outputJson(path.join(root, "packages/api/package.json"), {
+          dependencies: { "@nestjs/core": "^10.0.0" },
+        });
+        // Only the second file routes an Angular skill that the first one
+        // cannot supply, so a per-folder cache that short-circuits the walk
+        // drops it whenever the first file occupies the shared key.
+        const first = "packages/api/src/one.server.ts";
+        const component = "packages/api/src/deep/app.component.ts";
+        await fs.outputFile(path.join(root, first), 'import "node:http";\n');
+        await fs.outputFile(
+          path.join(root, component),
+          "export class App {}\n",
+        );
+        const firstOnly = registryIndex
+          .matchFiles([first])
+          .map((match) => `${match.skill.category}/${match.skill.id}`);
+        expect(firstOnly).not.toContain("angular/angular-components");
+        for (const order of [
+          [first, component],
+          [component, first],
+        ]) {
+          // One request per order: the per-request cache must not make the
+          // answer depend on which file was resolved first.
+          const result = await registryIndex.matchFilesForProjectRouting(
+            order,
+            root,
+          );
+          expect(ids(result.matches), order.join(",")).toContain(
+            "angular/angular-components",
+          );
+        }
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("keeps everything when Angular evidence on the path is uncertain", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputFile(path.join(root, "package.json"), "{");
+        await fs.outputFile(path.join(root, "src/server.ts"), "export {};\n");
+        const malformed = await registryIndex.matchFilesForProjectRouting(
+          ["src/server.ts"],
+          root,
+        );
+        expect(ids(malformed.matches)).toContain("angular/angular-ssr");
+        expect(malformed.report?.entries[0]?.note).toContain(
+          "kept all legacy categories",
+        );
+      } finally {
+        await fs.remove(root);
+      }
+
+      if (process.platform === "win32") return;
+      const symlinkRoot = await routingRoot();
+      try {
+        await fs.outputJson(path.join(symlinkRoot, "package.json"), {
+          private: true,
+          devDependencies: { typescript: "5.9.0" },
+        });
+        await fs.outputFile(
+          path.join(symlinkRoot, "real-angular.json"),
+          "{}\n",
+        );
+        await fs.symlink(
+          path.join(symlinkRoot, "real-angular.json"),
+          path.join(symlinkRoot, "angular.json"),
+        );
+        await fs.outputFile(
+          path.join(symlinkRoot, "src/server.ts"),
+          "export {};\n",
+        );
+        const symlinked = await registryIndex.matchFilesForProjectRouting(
+          ["src/server.ts"],
+          symlinkRoot,
+        );
+        expect(ids(symlinked.matches)).toContain("angular/angular-ssr");
+        expect(symlinked.report?.entries[0]?.note).toContain("uncertain");
+      } finally {
+        await fs.remove(symlinkRoot);
+      }
+    });
+
+    it("never keeps angular-ssr where #400 removes it", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+
+      const sectionlessRoot = await routingRoot();
+      try {
+        await fs.outputJson(path.join(sectionlessRoot, "package.json"), {
+          name: "sectionless",
+        });
+        await fs.outputFile(
+          path.join(sectionlessRoot, "src/server.ts"),
+          "export {};\n",
+        );
+        const result = await registryIndex.matchFilesForProjectRouting(
+          ["src/server.ts"],
+          sectionlessRoot,
+        );
+        expect(ids(result.matches)).not.toContain("angular/angular-ssr");
+      } finally {
+        await fs.remove(sectionlessRoot);
+      }
+
+      const goRoot = await routingRoot();
+      try {
+        await fs.outputJson(path.join(goRoot, "package.json"), {
+          private: true,
+          devDependencies: { typescript: "5.9.0" },
+        });
+        await fs.outputFile(
+          path.join(goRoot, "packages/api/go.mod"),
+          "module api\n",
+        );
+        await fs.outputFile(
+          path.join(goRoot, "packages/api/server.ts"),
+          "export {};\n",
+        );
+        const result = await registryIndex.matchFilesForProjectRouting(
+          ["packages/api/server.ts"],
+          goRoot,
+        );
+        expect(ids(result.matches)).not.toContain("angular/angular-ssr");
+      } finally {
+        await fs.remove(goRoot);
+      }
+
+      const explicitRoot = await routingRoot();
+      try {
+        await fs.outputJson(path.join(explicitRoot, "package.json"), {
+          private: true,
+          devDependencies: { typescript: "5.9.0" },
+        });
+        await fs.outputFile(
+          path.join(explicitRoot, ".skillsrc"),
+          [
+            "routing:",
+            "  packages:",
+            "    - path: src",
+            "      frameworks: [unknown-framework]",
+          ].join("\n"),
+        );
+        await fs.outputFile(
+          path.join(explicitRoot, "src/server.ts"),
+          "export {};\n",
+        );
+        const result = await registryIndex.matchFilesForProjectRouting(
+          ["src/server.ts"],
+          explicitRoot,
+        );
+        expect(ids(result.matches)).not.toContain("angular/angular-ssr");
+        expect(ids(result.matches)).toContain("typescript/typescript-language");
+      } finally {
+        await fs.remove(explicitRoot);
+      }
+    });
+
+    it("routes a mixed workspace by nearest package and explains it", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          workspaces: ["packages/*"],
+          dependencies: { "@nestjs/core": "^10.0.0" },
+        });
+        await fs.outputJson(path.join(root, "packages/plain/package.json"), {
+          dependencies: { typescript: "^5.0.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "packages/plain/src/config.ts"),
+          "",
+        );
+        await fs.outputJson(path.join(root, "packages/nest/package.json"), {
+          dependencies: { "@nestjs/core": "^10.0.0", typescript: "^5.0.0" },
+        });
+        await fs.outputFile(path.join(root, "packages/nest/src/config.ts"), "");
+
+        const plain = await registryIndex.matchFilesForProjectRouting(
+          ["packages/plain/src/config.ts"],
+          root,
+        );
+        expect(ids(plain.matches)).toContain("typescript/typescript-language");
+        expect(ids(plain.matches)).not.toContain("nestjs/nestjs-configuration");
+        expect(plain.report?.entries[0]?.packagePath).toBe("packages/plain");
+        expect(plain.report?.entries[0]?.excludedCategories).toContain(
+          "nestjs",
+        );
+
+        const nest = await registryIndex.matchFilesForProjectRouting(
+          ["packages/nest/src/config.ts"],
+          root,
+        );
+        expect(ids(nest.matches)).toContain("nestjs/nestjs-configuration");
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("keeps python, iOS and non-gated categories", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          dependencies: {
+            "@nestjs/core": "^10.0.0",
+            "react-native": "^0.74.0",
+          },
+        });
+        await fs.outputFile(
+          path.join(root, "api/app.py"),
+          "def handler():\n  pass\n",
+        );
+        await fs.outputFile(
+          path.join(root, "ios/AppDelegate.swift"),
+          "import UIKit\n",
+        );
+
+        const python = await registryIndex.matchFilesForProject(
+          ["api/app.py"],
+          root,
+        );
+        expect(ids(python).some((id) => id.startsWith("python/"))).toBe(true);
+
+        const ios = await registryIndex.matchFilesForProject(
+          ["ios/AppDelegate.swift"],
+          root,
+        );
+        expect(ids(ios).some((id) => id.startsWith("ios/"))).toBe(true);
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("keeps Angular through peer dependencies and an Nx root", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const peerRoot = await routingRoot();
+      const nxRoot = await routingRoot();
+      try {
+        await fs.outputJson(path.join(peerRoot, "libs/ui/package.json"), {
+          peerDependencies: { "@angular/core": "^17.0.0" },
+        });
+        await fs.outputFile(
+          path.join(peerRoot, "libs/ui/src/app.component.ts"),
+          "export class AppComponent {}\n",
+        );
+        const peer = await registryIndex.matchFilesForProject(
+          ["libs/ui/src/app.component.ts"],
+          peerRoot,
+        );
+        expect(ids(peer).some((id) => id.startsWith("angular/"))).toBe(true);
+
+        await fs.outputJson(path.join(nxRoot, "package.json"), {
+          devDependencies: { "@angular/core": "^17.0.0" },
+        });
+        await fs.outputFile(
+          path.join(nxRoot, "apps/web/src/app.component.ts"),
+          "export class AppComponent {}\n",
+        );
+        const nx = await registryIndex.matchFilesForProject(
+          ["apps/web/src/app.component.ts"],
+          nxRoot,
+        );
+        expect(ids(nx).some((id) => id.startsWith("angular/"))).toBe(true);
+      } finally {
+        await Promise.all([fs.remove(peerRoot), fs.remove(nxRoot)]);
+      }
+    });
+
+    it("keeps every category for a hoisted empty member", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          workspaces: ["packages/*"],
+          dependencies: { "@nestjs/core": "^10.0.0" },
+        });
+        await fs.outputJson(path.join(root, "packages/empty/package.json"), {
+          name: "empty",
+        });
+        await fs.outputFile(
+          path.join(root, "packages/empty/src/config.ts"),
+          "",
+        );
+        const hoisted = await registryIndex.matchFilesForProjectRouting(
+          ["packages/empty/src/config.ts"],
+          root,
+        );
+        expect(ids(hoisted.matches)).toContain("nestjs/nestjs-configuration");
+        expect(hoisted.report?.entries[0]?.note).toContain(
+          "no dependency sections",
+        );
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("applies explicit packages over evidence and honours the opt-out", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "packages/plain/package.json"), {
+          dependencies: { typescript: "^5.0.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "packages/plain/src/config.ts"),
+          "",
+        );
+        await fs.outputFile(
+          path.join(root, ".skillsrc"),
+          [
+            "routing:",
+            "  packages:",
+            "    - path: packages/plain",
+            "      frameworks: [nestjs]",
+          ].join("\n"),
+        );
+        const configured = await registryIndex.matchFilesForProjectRouting(
+          ["packages/plain/src/config.ts"],
+          root,
+        );
+        expect(ids(configured.matches)).toContain(
+          "nestjs/nestjs-configuration",
+        );
+        expect(configured.report?.entries[0]?.configured).toBe(true);
+
+        await fs.outputFile(
+          path.join(root, ".skillsrc"),
+          "routing:\n  package_aware: false\n",
+        );
+        const optedOut = await registryIndex.matchFilesForProjectRouting(
+          ["packages/plain/src/config.ts"],
+          root,
+        );
+        expect(optedOut.report).toBeNull();
+        expect(optedOut.matches).toEqual(
+          await registryIndex.matchFilesForProject(
+            ["packages/plain/src/config.ts"],
+            root,
+          ),
+        );
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("keeps the merged Angular SSR rule when routing is opted out", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          devDependencies: { typescript: "5.9.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "server.ts"),
+          'import "node:http";\n',
+        );
+        await fs.outputFile(path.join(root, "app.server.ts"), "export {};\n");
+        await fs.outputFile(
+          path.join(root, ".skillsrc"),
+          "routing:\n  package_aware: false\n",
+        );
+        for (const file of ["server.ts", "app.server.ts"]) {
+          const actual = await registryIndex.matchFilesForProjectRouting(
+            [file],
+            root,
+          );
+          expect(actual.report, file).toBeNull();
+          expect(actual.matches, file).toEqual(
+            await registryIndex.matchFilesForProject([file], root),
+          );
+        }
+        // #400 removes the Angular SSR match whenever the path has no
+        // Angular evidence, independent of the file contents.
+        for (const file of ["server.ts", "app.server.ts"]) {
+          const opted = await registryIndex.matchFilesForProjectRouting(
+            [file],
+            root,
+          );
+          expect(ids(opted.matches), file).not.toContain("angular/angular-ssr");
+        }
+        await fs.outputFile(path.join(root, "angular.json"), "{}\n");
+        const angular = await registryIndex.matchFilesForProjectRouting(
+          ["app.server.ts"],
+          root,
+        );
+        expect(ids(angular.matches)).toContain("angular/angular-ssr");
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("emits Package context only for removal, explicit settings, warnings or uncertainty", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          dependencies: { "@nestjs/core": "^10.0.0" },
+        });
+        await fs.outputFile(path.join(root, "api/app.py"), "pass\n");
+        await fs.outputFile(path.join(root, "notes.md"), "# notes\n");
+
+        for (const file of ["api/app.py", "notes.md"]) {
+          const result = await registryIndex.matchFilesForProjectRouting(
+            [file],
+            root,
+          );
+          expect(result.report, file).toBeNull();
+          expect(result.matches, file).toEqual(
+            await registryIndex.matchFilesForProject([file], root),
+          );
+        }
+
+        await fs.outputJson(path.join(root, "packages/plain/package.json"), {
+          dependencies: { typescript: "^5.0.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "packages/plain/src/config.ts"),
+          "",
+        );
+        const removed = await registryIndex.matchFilesForProjectRouting(
+          ["packages/plain/src/config.ts"],
+          root,
+        );
+        expect(removed.report).not.toBeNull();
+
+        await fs.outputFile(
+          path.join(root, ".skillsrc"),
+          [
+            "routing:",
+            "  packages:",
+            "    - path: packages/plain",
+            "      frameworks: [nestjs]",
+          ].join("\n"),
+        );
+        const configured = await registryIndex.matchFilesForProjectRouting(
+          ["packages/plain/src/config.ts"],
+          root,
+        );
+        expect(configured.report).not.toBeNull();
+
+        await fs.outputFile(
+          path.join(root, ".skillsrc"),
+          [
+            "routing:",
+            "  packages:",
+            "    - path: C:/repo/packages/plain",
+            "      frameworks: [nestjs]",
+          ].join("\n"),
+        );
+        const warned = await registryIndex.matchFilesForProjectRouting(
+          ["api/app.py"],
+          root,
+        );
+        expect(warned.report?.warnings?.[0]).toContain("entry 0");
+
+        await fs.outputFile(
+          path.join(root, ".skillsrc"),
+          "routing:\n  package_aware: true\n",
+        );
+        await fs.outputJson(
+          path.join(root, "packages/uncertain/package.json"),
+          {
+            name: "uncertain",
+          },
+        );
+        await fs.outputFile(
+          path.join(root, "packages/uncertain/src/config.ts"),
+          "",
+        );
+        const uncertain = await registryIndex.matchFilesForProjectRouting(
+          ["packages/uncertain/src/config.ts"],
+          root,
+        );
+        expect(uncertain.report).not.toBeNull();
+
+        const bareRoot = await routingRoot();
+        try {
+          await fs.outputFile(
+            path.join(bareRoot, "src/server.ts"),
+            'import "node:http";\n',
+          );
+          const noManifest = await registryIndex.matchFilesForProjectRouting(
+            ["src/server.ts"],
+            bareRoot,
+          );
+          expect(noManifest.report).not.toBeNull();
+          expect(noManifest.report?.entries[0]?.note).toContain(
+            "no supported package manifest found",
+          );
+        } finally {
+          await fs.remove(bareRoot);
+        }
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("applies the candidate ceiling only to files with a gated route", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          dependencies: { "@nestjs/core": "^10.0.0" },
+        });
+        for (let index = 0; index < 260; index++) {
+          await fs.outputFile(path.join(root, `notes-${index}.md`), "# n\n");
+        }
+        await fs.outputJson(path.join(root, "packages/plain/package.json"), {
+          dependencies: { typescript: "^5.0.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "packages/plain/src/config.ts"),
+          "",
+        );
+        const files = [
+          ...Array.from({ length: 260 }, (_, index) => `notes-${index}.md`),
+          "packages/plain/src/config.ts",
+        ];
+        const result = await registryIndex.matchFilesForProjectRouting(
+          files,
+          root,
+        );
+        expect(result.report).not.toBeNull();
+        expect(ids(result.matches)).not.toContain(
+          "nestjs/nestjs-configuration",
+        );
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("normalizes absolute and Windows-style inputs", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "packages/plain/package.json"), {
+          dependencies: { typescript: "^5.0.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "packages/plain/src/config.ts"),
+          "",
+        );
+        const absolute = path.join(root, "packages/plain/src/config.ts");
+        const windows = `C:\\work\\${path.basename(root)}\\packages\\plain\\src\\config.ts`;
+        for (const file of [absolute, windows]) {
+          const result = await registryIndex.matchFilesForProjectRouting(
+            [file],
+            root,
+          );
+          expect(ids(result.matches), file).not.toContain(
+            "nestjs/nestjs-configuration",
+          );
+          expect(result.report?.entries[0]?.file, file).toBe(
+            "packages/plain/src/config.ts",
+          );
+        }
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("uses the bundled table when metadata has no framework_detection", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "packages/plain/package.json"), {
+          dependencies: { typescript: "^5.0.0" },
+        });
+        await fs.outputFile(
+          path.join(root, "packages/plain/src/config.ts"),
+          "",
+        );
+        const bundled = new SkillIndex(
+          repositorySkillsDir,
+          path.join(repositorySkillsDir, "absent-framework-metadata.json"),
+        );
+        await bundled.load();
+        const result = await bundled.matchFilesForProjectRouting(
+          ["packages/plain/src/config.ts"],
+          root,
+        );
+        expect(ids(result.matches)).toContain("typescript/typescript-language");
+        expect(ids(result.matches)).not.toContain(
+          "nestjs/nestjs-configuration",
+        );
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("reports a missing folder as not existing yet", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          dependencies: { react: "^19.0.0" },
+        });
+        await fs.ensureDir(path.join(root, "src"));
+        const file = "src/newdir/App.tsx";
+        const legacy = registryIndex.matchFiles([file]);
+        const result = await registryIndex.matchFilesForProjectRouting(
+          [file],
+          root,
+        );
+        expect(result.report?.entries[0]?.note).toBe(
+          "folder does not exist yet; kept all legacy categories",
+        );
+        // Uncertainty still keeps every legacy category.
+        expect(ids(result.matches)).toEqual(ids(legacy));
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it("keeps the unsafe reason for an invalid route component", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          dependencies: { react: "^19.0.0" },
+        });
+        // For relative and absolute inputs, path.resolve removes dot segments
+        // first (the POSIX drive-letter branch in PackageRouting.ts:162 can
+        // still pass `..`, rejected at SkillIndex.ts:116-118). A NUL component
+        // reaches the same guard from here.
+        const file = `src/bad${String.fromCharCode(0)}name.ts`;
+        const result = await registryIndex.matchFilesForProjectRouting(
+          [file],
+          root,
+        );
+        expect(result.report?.entries[0]?.note).toBe(
+          "file path is not safe to resolve; kept all legacy categories",
+        );
+      } finally {
+        await fs.remove(root);
+      }
+    });
+
+    it.skipIf(process.platform === "win32")(
+      "keeps the unsafe reason for a rejected non-missing child directory",
+      async (context) => {
+        const ingress = await loadNativeIngress();
+        if (ingress.state !== "available") context.skip();
+        const root = await routingRoot();
+        try {
+          await fs.outputJson(path.join(root, "package.json"), {
+            private: true,
+            dependencies: { react: "^19.0.0" },
+          });
+          await fs.ensureDir(path.join(root, "src/real"));
+          await fs.symlink(
+            path.join(root, "src/real"),
+            path.join(root, "src/linked"),
+          );
+          const result = await registryIndex.matchFilesForProjectRouting(
+            ["src/linked/App.tsx"],
+            root,
+          );
+          // The native ingress rejects symlinked children as SYMLINK_REJECTED or
+          // NOT_DIRECTORY, never as NATIVE_NOT_FOUND.
+          expect(result.report?.entries[0]?.note).toBe(
+            "file path is not safe to resolve; kept all legacy categories",
+          );
+        } finally {
+          await fs.remove(root);
+        }
+      },
+    );
+
+    it("keeps the unsafe reason when a path component is a regular file", async (context) => {
+      const ingress = await loadNativeIngress();
+      if (ingress.state !== "available") context.skip();
+      const root = await routingRoot();
+      try {
+        await fs.outputJson(path.join(root, "package.json"), {
+          private: true,
+          dependencies: { react: "^19.0.0" },
+        });
+        await fs.outputFile(path.join(root, "src/file.ts"), "export {};\n");
+        const file = "src/file.ts/inner/App.tsx";
+        const legacy = registryIndex.matchFiles([file]);
+        const result = await registryIndex.matchFilesForProjectRouting(
+          [file],
+          root,
+        );
+        // ENOTDIR is not an absence signal: only NATIVE_NOT_FOUND may report a
+        // missing folder.
+        expect(result.report?.entries[0]?.note).toBe(
+          "file path is not safe to resolve; kept all legacy categories",
+        );
+        expect(ids(result.matches)).toEqual(ids(legacy));
+      } finally {
+        await fs.remove(root);
+      }
+    });
+  });
 });
 
 // ---------- composite-trigger expansion ----------

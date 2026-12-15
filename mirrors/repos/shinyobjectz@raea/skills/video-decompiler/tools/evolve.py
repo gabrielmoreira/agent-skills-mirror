@@ -350,7 +350,7 @@ def build_tournament(name: str, brief: str = None, repo_dir: Path = None, agains
         for l in board_text.splitlines():
             if l.startswith("# Board:") or l.startswith("- **Starter grammar:**"):
                 continue
-            # Redact archetype and folder names so blind readers judge pure visual/narrative form
+            # Redact archetype and folder names so blind readers read pure visual/narrative form
             clean_l = re.sub(r"\b(plusone|stet|onoma|linden|" + re.escape(root.name) + r")\b", "CANDIDATE", l, flags=re.I)
             redacted_lines.append(clean_l)
         (slot / "BOARD-BLIND.md").write_text(f"# Candidate {letter}\n\n" + "\n".join(redacted_lines) + "\n", encoding="utf-8")
@@ -381,7 +381,7 @@ def build_tournament(name: str, brief: str = None, repo_dir: Path = None, agains
     brief_path = out_root / f"evolve-{n_tourn}-BRIEF.md"
     brief_text = (
         "# Evolutionary Tournament Jury Brief (`vd evolve`)\n\n"
-        f"> You are judging 4 competing visual-world sketches in `{tourn_dir}` (`A`, `B`, `C`, `D`).\n"
+        f"> You are ranking 4 competing visual-world sketches in `{tourn_dir}` (`A`, `B`, `C`, `D`).\n"
         "> Each folder holds `world-sheet.jpg` (3 moments: Opening, Hardest Shot, Answered Opening), `BOARD-BLIND.md`, and `perceptual-metrics.json`.\n"
         "> Apply the four tests from `WORLD.md` and `EYES.md`:\n"
         "> 1. Does the motion/world belong to the subject rather than generic decoration?\n"

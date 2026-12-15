@@ -167,55 +167,17 @@ Then add slot-specific instructions:
   product.
 - Preserve product scale and structure.
 
-### Step 4 - Dispatch through the media contract
+### Step 4 - Dispatch through the active host media capability
 
-Use the unified OpenDesign media dispatcher. Do not call provider APIs or
-custom model commands directly.
+Use the active host's multimodal image-generation capability rather than calling external provider REST endpoints directly.
 
-For each slot, run the standard generate/wait loop:
+For each slot (`main`, `feature`, `lifestyle`):
 
-```bash
-# POSIX bash. Do not call provider APIs directly.
-out=$("$OD_NODE_BIN" "$OD_BIN" media generate \
-  --project "$OD_PROJECT_ID" \
-  --surface image \
-  --model "<imageModel from metadata>" \
-  --aspect "<slot aspect or imageAspect from metadata>" \
-  --image "<project-relative product reference image>" \
-  --output "<product-slug>-<slot>.png" \
-  --prompt "<full slot prompt>")
-ec=$?
-if [ "$ec" -ne 0 ]; then echo "$out" >&2; exit "$ec"; fi
+1. Pass the uploaded product reference image (`assets/...` or attached reference path), the target aspect ratio (`1:1` for `main`, `4:5` for `feature` and `lifestyle`, or the user's requested aspect), and the full slot prompt with the product fidelity lock at the top.
+2. Save each generated image into the active project as `<product-slug>-<slot>.png` (for example under `assets/`) and verify the image renders cleanly without distorting product geometry or packaging labels.
+3. Record each verified filename in `image-manifest.json`.
 
-last=$(printf '%s\n' "$out" | tail -1)
-task_id=$(printf '%s\n' "$last" |
-  python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('taskId',''))" 2>/dev/null)
-since=$(printf '%s\n' "$last" |
-  python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('nextSince',0))" 2>/dev/null)
-since="${since:-0}"
-
-while [ -n "$task_id" ]; do
-  out=$("$OD_NODE_BIN" "$OD_BIN" media wait "$task_id" --since "$since")
-  ec=$?
-  last=$(printf '%s\n' "$out" | tail -1)
-  since=$(printf '%s\n' "$last" |
-    python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('nextSince',0))" 2>/dev/null)
-  since="${since:-0}"
-  if [ "$ec" -eq 0 ]; then
-    task_id=""
-  elif [ "$ec" -ne 2 ]; then
-    echo "$out" >&2
-    exit "$ec"
-  fi
-done
-
-printf '%s\n' "$last"
-```
-
-The final line must be JSON with `{"file": {"name": "...", ...}}`.
-Record each final returned filename in `image-manifest.json`.
-
-If the active image model or provider cannot use `--image`, stop and tell the
+If the active image capability cannot accept reference images, stop and tell the
 user that this workflow needs a reference-capable image generation path for
 product fidelity.
 
@@ -291,7 +253,7 @@ Do not emit an `<artifact>` tag.
 - Preserve the product; do not redesign it.
 - Do not invent claims, certifications, measurements, ingredients, or
   performance data.
-- Use `"$OD_NODE_BIN" "$OD_BIN" media generate`; do not call provider APIs
-  directly.
+- Use the active host's multimodal image-generation capability; do not call
+  raw external provider REST endpoints directly.
 - Always create `image-manifest.json` after generation.
 - Run `references/checklist.md` before handoff.

@@ -28,10 +28,10 @@ preset does a project can copy, drop or replace with a pass of its own (3d/passe
 - **Your own**: any of these plus a pass you write, or a pass in place of one. A lighting term, fog, a grade or a
   stylised shade is a `tslPass` in TSL or a `<FramePass>` in WGSL, placed after the main pass, before tone mapping or
   after it, reading the frame, depth and normals. Every pass, yours and raea's, is listed per camera at the start of a
-  render (`raea: camera ... passes: depth prepass > normal prepass > gi > main > [frame pass 1] > bloom > tonemap`)
-  and timed by name with RAEA_BEVY_PASSES=1 (GPU time on NVIDIA; the Mac times only each pass's CPU encoding,
+  render (`raea: camera ... passes: depth prepass > normal prepass > gi > main > [crease] > bloom > tonemap`)
+  and timed by name with RAEA_STATS=bevy_passes, a table at the run's end (GPU time on NVIDIA; the Mac times only each pass's CPU encoding,
   because Metal can't take timestamps inside a pass). See 3d/passes.md.
-- The converged still to judge against is `<Pathtracer samples={N} />` on the camera: N paths a pixel, averaged. It
+- The converged still to compare against is `<Pathtracer samples={N} />` on the camera: N paths a pixel, averaged. It
   lights with the sun, the sky, emissive surfaces and fog volumes, on hardware rays or raea's software rays. Use it for
   a reference frame and for a film whose shots hold still long enough; it isn't for a game.
 
@@ -74,7 +74,7 @@ check` with and without it, and `RAEA_BEVY_PASSES=1` for each pass's time.
 
 Boiling is what real-time tracing's leftover noise looks like once it has been smoothed: soft patches tens of pixels
 across that crawl over floors and walls in a shot that should hold still. A still can look clean while the shot boils,
-so judge it held. Tell it from **flicker** (a region's brightness jumps), **fireflies** (lone bright pixels from a tiny,
+so look at it held. Tell it from **flicker** (a region's brightness jumps), **fireflies** (lone bright pixels from a tiny,
 very bright emitter), **grain** (pixel-sized noise) and **sparkle** (thin edges aliasing under jitter).
 
 Measure it: `raea light steady FILE --composition ID --frame N --frames 150 -o DIR` holds frame N and reads its last
@@ -92,5 +92,5 @@ Each preset is passes in one graph, not a mode: realistic is raea's ambient occl
 settings; traced is
 raea's cache update (`gi`) before the main pass, whose probes the PBR shading reads; baked is the same with the cache
 loaded from a file and frozen. That is why a project can take a preset apart, and why a pass of its own sits among them
-on equal terms. raea's light check holds each path to the path tracer, so "looks real" is a number per scene, not a
-judgement.
+on equal terms. raea's light check holds each path to the path tracer, so "looks real" is a number per scene, not an
+opinion.

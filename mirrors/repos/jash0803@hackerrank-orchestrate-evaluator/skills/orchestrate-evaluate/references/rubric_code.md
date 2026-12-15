@@ -19,7 +19,8 @@ problem statement. Score four dimensions 0–100. `score.py` computes the weight
 - Use the month's problem statement to judge fit: e.g. does a June solution actually look at images? Does an August
   solution inspect voice notes/images rather than only file paths? Does a September solution compute a 90-day forecast in
   code (deterministic arithmetic) instead of asking an LLM to do money math? Does an October solution parse the SQL/JSON
-  evidence? Does a May solution retrieve from `data/` rather than rely on parametric knowledge?
+  evidence? Does a December solution query the SQLite reports through tools with an `as_of` cutoff, compute metrics and
+  budgets in code, and look at the ad images/videos? Does a May solution retrieve from `data/` rather than rely on parametric knowledge?
 - Classical/deterministic approaches are legitimate engineering, but `agent_architecture` specifically measures
   agentic design. A pure rules engine scores low there and can still score well on robustness and rigor.
 
@@ -62,7 +63,9 @@ problem statement. Score four dimensions 0–100. `score.py` computes the weight
 
 ## Month-specific compliance (report under `flags`, small deduction in `engineering_rigor` only)
 Check the month's `required_deliverables` from `months.json`, e.g. June/Oct `evaluation/evaluation_report.md`,
-Sep/Oct `evaluation/usage_report.md`. Missing or empty → flag + up to −10 on engineering_rigor.
+Sep/Oct/Dec `evaluation/usage_report.md`, Dec `evaluation/evaluation.md`. Missing or empty → flag + up to −10 on engineering_rigor.
+December also asks for a real evaluator: `evaluation.md` should hold one verdict per scored `case_id`, and the scored agent
+traces should ship in the code zip. Flag either if absent.
 Use of organizer-only files or hardcoded labels for test rows → flag `hardcoded labels` and cap agent_architecture and
 agent_robustness at 30.
 

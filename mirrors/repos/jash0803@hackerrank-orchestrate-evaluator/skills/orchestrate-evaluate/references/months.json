@@ -123,6 +123,25 @@
       "transcript_paths": ["{root}/log.txt"],
       "sparse_paths": ["/*.md", "/dataset/*.csv", "/dataset/evidence/"],
       "media_paths": []
+    },
+    "december": {
+      "repo": "https://github.com/interviewstreet/hackerrank-orchestrate-december26",
+      "branch": "main",
+      "title": "Are the Campaigns Working?",
+      "agents_title_hint": "December 2026",
+      "domain_summary": "Marketing-budget agent: for each client request decide which ads to fund, in which eligible scopes and for how much, using only evidence reported by as_of; respect the budget, scope and ad caps and the secondary metric limit, leave unsupported spend unallocated, and back the plan with metrics, creative recommendations, A/B findings or test proposals, and cited source ids.",
+      "input_file": "dataset/marketing_requests.csv",
+      "key": {"mode": "column", "column": "case_id"},
+      "output_template": "dataset/output.csv",
+      "output_columns": ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json", "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"],
+      "sample_files": ["dataset/sample_marketing_requests.csv", "dataset/sample_output.csv"],
+      "enums": {},
+      "required_nonempty": ["allocations_json", "unallocated_budget_usd", "decision_metrics_json", "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"],
+      "rules": ["december_plan"],
+      "required_deliverables": ["evaluation/evaluation.md", "evaluation/usage_report.md"],
+      "transcript_paths": ["{root}/log.txt"],
+      "sparse_paths": ["/*.md", "/dataset/*.csv", "/dataset/*.md", "/dataset/*.sqlite", "/dataset/campaign_briefs/"],
+      "media_paths": ["/dataset/media/"]
     }
   }
 }

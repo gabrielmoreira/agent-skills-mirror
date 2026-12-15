@@ -74,7 +74,7 @@ Set `status: 'deprecated'` (or `'hidden'`) and optional `replacementCapabilityId
 
 ### Recipe D: Wire Cloud Remote Config & Real-Time Spend Quotes
 
-- **Remote hot-config**: Set `OPENMOTION_CAPABILITY_CONFIG_URL` or register `setCapabilityRemoteConfigFetcher(fetcher)` in `gateway/capability-center.ts` (triggered via `POST /motion-api/capabilities/sync` or `openmotion_capability_discover` with `refresh: true`).
+- **Remote hot-config**: Set `APP_CAPABILITY_CONFIG_URL` or register `setCapabilityRemoteConfigFetcher(fetcher)` in `gateway/capability-center.ts` (triggered via `POST /motion-api/capabilities/sync` or `openmotion_capability_discover` with `refresh: true`).
 - **Real-time credit/spend quotes**: Register `registerCapabilityQuoteEstimator(estimator)` in `gateway/capability-center.ts` to replace the static tier fallback behind `openmotion_capability_discover(action="quote")` and `openmotion_capability_run(dryRun=true)`.
 
 ---
@@ -125,7 +125,7 @@ Verified against a live local Studio + Gateway instance using only a workspace `
 | Next Integration Step | Reserved Extension Point | Expected Change Scope |
 | --- | --- | --- |
 | Connect production dedicated models or local scripts (e.g., RMBG, 4K upscale, lip-sync, dubbing) | `shared/capability-registry.ts` (`dedicated-model` + `optionToParameter`) or `gateway/capability-scripts.ts` (`script`) | **≤ 2 files** (zero Studio UI or MCP schema changes) |
-| Connect Cloud remote capability catalog | `OPENMOTION_CAPABILITY_CONFIG_URL` or `setCapabilityRemoteConfigFetcher()` in `gateway/capability-center.ts` | **1 initialization hook** |
+| Connect Cloud remote capability catalog | `APP_CAPABILITY_CONFIG_URL` or `setCapabilityRemoteConfigFetcher()` in `gateway/capability-center.ts` | **1 initialization hook** |
 | Connect real-time credit/spend quoting | `registerCapabilityQuoteEstimator()` in `gateway/capability-center.ts` | **1 async estimator** |
 | Complete Phase 2 migration & retire legacy aliases | Follow Section 4 roadmap below before editing `shared/mcp-profiles.json` | Phased domain split + 1 profile cleanup |
 

@@ -65,11 +65,13 @@ wrapper writes the result to stdout for backward compatibility. Token accounting
 the wrapper omits `output_tokens`. `turn.completed` usage is the thread-cumulative total. Thus, a `--resume` run's count
 includes every prior run of that thread.
 
-That run's own usage is its sentinel total minus the prior run's sentinel total.
+If the preceding run has a complete total for the same thread, subtract it from the resumed run's sentinel total.
+Otherwise, report the resumed run's sentinel total as cumulative. A `handoff.failed` sentinel provides no baseline.
 
 ## Wave watcher
 
-Use one bundled watcher per wave. Pass repeated agent ID, budget-seconds, and progress-file triples:
+Use one bundled watcher per wave. The Bash wrapper runs `scripts/watch-codex-wave.py` with `uv` and Python 3.14+. Pass
+repeated agent ID, budget-seconds, and progress-file triples:
 
 ```sh
 bash scripts/watch-codex-wave.sh \

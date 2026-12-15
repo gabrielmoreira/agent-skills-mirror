@@ -34,7 +34,8 @@ Rust, and the traps that made recorded cases differ.
 Before reading the whole source, run `rust-anything brief <crate>` for a bridged unit's exports,
 signatures, files, recording and last diff. Use `rust-anything explain <topic>` for the docs
 on `inputs` (what each type draws), `messages`, `values` (recording markers), `types <lang>`,
-`status <lang>` (what works for one language) or `dev`.
+`status <lang>` (what works for one language), `dev` or `rust <issue>` (a migration check).
+For a move error, try `rust-anything explain rust E0382`. Add `--domain web` for HTTP behavior.
 <!-- skillunit:end cli-explain-topics -->
 
 Tools: the `rust-anything` CLI (`rust-anything --help` lists every command). `obligations waive`,
@@ -205,6 +206,11 @@ unit and the next agent keep it.
   parse from the recorded description. Other languages check text under `record --messages`.
   A mismatch only in the text is labelled `error wording only`.
 <!-- skillunit:end cli-error-matching -->
+- **Before fixing a Rust diagnostic**, run `rust-anything explain rust` to see supported codes
+  and topics. If the named [Rust Skills](https://github.com/actionbook/rust-skills) guide is
+  already installed, use it to explore the design. Otherwise use the local check. For instance,
+  before adding `clone()`, compare reads through two handles after a write on the original.
+  Keep a caller test if the bridge cannot preserve identity. Rebuild and rerun diff and gate.
 - **No silent defaults.** For each type, port its conversions (to integer, float, string),
   truthiness, equality and ordering, and iteration from the original's definition, or make the
   call fail with the original's error. No trait default body, `#[derive(PartialEq)]` or

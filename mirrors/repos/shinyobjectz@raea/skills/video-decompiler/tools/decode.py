@@ -1,4 +1,4 @@
-"""One checked way to read a film's pictures from ffmpeg, for the tools that judge a film from them (scan.py, sheet.py,
+"""One checked way to read a film's pictures from ffmpeg, for the tools that read a film from them (scan.py, sheet.py,
 measure_film.py).
 
 ffmpeg reading a damaged or cut-short film exits 0: it says "Invalid NAL unit size" and "missing picture" on stderr and

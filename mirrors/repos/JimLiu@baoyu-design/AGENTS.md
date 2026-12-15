@@ -99,7 +99,8 @@ separately after a release.
    fails, fix it and run its publish again (`apps/desktop/RELEASING.md`, Publish); a Desktop release skipped by mistake
    is published later from its existing tag with `gh workflow run desktop-release.yml --ref main -f mode=publish -f
    tag=desktop-vx.y.z`. For 0.27.0 only, dispatch from main so the Windows checks use the two test fixes
-   documented in apps/desktop/RELEASING.md. Both builds package the original tag.
+   documented in apps/desktop/RELEASING.md; for 0.28.0 only, dispatch from main for the macOS test timeout fix.
+   Both builds package the original tag.
 6. 0.23.0 only (the rename): new npm names are claimed first with `node scripts/publish-npm.mjs --claim`. Once the
    workflow has passed, from a computer signed in to npm: `node scripts/build-npm.mjs --legacy`,
    `node scripts/publish-npm.mjs --legacy` (the bridge packages under the old names), then

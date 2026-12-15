@@ -330,6 +330,29 @@ neither counted nor said to hold nothing of its own.
 Subsequent syncs compare each part with the hashes from the previous sync:
 local-only changes go up, remote-only changes come down, and a part changed
 on both sides keeps the newer version while retaining the replaced copy.
+The providers part changed on both sides is joined item by item instead
+(`joinProviders`, `join.go`), against the server's file as the last sync
+left it (the cached copy, `lastSeen`; without it, or when it isn't the
+file `state.Remote` hashed, after a blind write, the whole part goes by
+time as before). Each provider goes by `Provider.Edited`, when the user
+last changed it on any computer: `store` stamps a provider its write
+changes, keeps the stamp on magpie's own writes (`stampKept`: a list
+fetched setting a gone pick aside, a rule's new picks, a value learned,
+a timed stop ended, a Remote magpie found at a new address, a one-time
+carry) and keeps the incoming one on `mirror` (`stampGiven`). A provider
+edited on one side is that side's, on both the one edited last, on
+neither the server's when it changed there. Routing groups, search APIs,
+saved proxies and plugins changed on one side only are that side's
+(removed included), and the part's time decides one changed on both; the
+orders go the same way whole, and the icons are both sides'. The notice
+names providers only when a user's edit gave way to a newer one. Before
+(Luxzinw on X, two computers on one Remote magpie), the computer whose
+timed fetch of the list set a pick aside had the newer providers.json,
+and its sync put its older picks over the ones made by hand on the other.
+`Edited` is not hashed (`syncedProviders`), so a bundle from before it
+hashes as it did (`TestListFetchedNeverReplacesPicksMadeByHand`,
+`TestEditsOfTwoProvidersBothStay`, `TestLastEditOfAProviderStays`,
+`TestEditedOnlyByTheUser`).
 A conditional write refused because another computer committed in between
 is retried through this same merge.
 
@@ -847,11 +870,13 @@ switch that anyone with the file and the passphrase can use those accounts.
   changed, sent again whenever one renews ([`park.go`](../../internal/davsync/park.go),
   [`signins_park.go`](../../internal/provider/signins_park.go)). Nothing
   puts a parked set in by itself, since two computers holding one
-  refresh token race as a copy would. Another computer is offered it
-  (`View.Parked`, a line under the sync's status with **Take them
-  here…**, `magpie <kind> status`) and takes it only when asked
-  (`davsync.TakeParked`, `take-parked` on `/api/davsync`, `magpie <kind>
-  take <computer>`): in a sync, put in as `Moved` is, the set taken out of
+  refresh token race as a copy would. Another computer is offered it even before Sign-ins sync is turned on
+  there (`View.Parked`, a line under the sync's status with **Take them
+  here…**, `magpie <kind> status`; a freshly reinstalled computer doesn't
+  have to re-enable Sign-ins sync first to see or claim its parked set) and
+  takes it only when asked (`davsync.TakeParked`, `take-parked` on
+  `/api/davsync`, `magpie <kind> take <computer>`): in a sync, put in as
+  `Moved` is, the set taken out of
   the file and a `SignIns.Taken` record left with the taken sign-ins'
   hashes. The computer they came from, at its next sync, lets go of each
   still as taken (`provider.LetGoTaken`: `plugin.StartMove`, their tokens
@@ -864,7 +889,8 @@ switch that anyone with the file and the passphrase can use those accounts.
   window from the take to that next sync, which the confirmation names:
   take only from a computer that is gone or no longer used
   (`TestParkedSignInsTakenAndLetGo`, `TestParkedSignInRenewedSinceTakeStays`,
-  `TestParkedSignInsOnlyWhenChosen`, `sync-parked.test.cjs`). An automatic
+  `TestParkedSignInsOnlyWhenChosen`, `TestParkedSignInsOfferedAndTakenWithoutSignInsSync`,
+  `sync-parked.test.cjs`). An automatic
   backup and an export don't park.
 - **Taken from the vendor's app: never moved.** A sign-in that CodeArts'
   "Use the CodeArts Agent/Desktop on this machine" took from the vendor's

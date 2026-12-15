@@ -13,6 +13,8 @@
 //                all-time usual instead, luck called something "short" in up to 61% of shuffled graphs.
 //   no fixed bar a "median 1.5x usual" bar called cells that didn't hold when their posts were watched.
 
+import { AXES } from "./axes.gen.mjs"
+
 export const SWIPE_VERSION = 2
 export const MIN_CELL = 3
 export const MIN_ACCOUNTS = 2
@@ -25,84 +27,16 @@ export const KEEP_DAYS = 180
 export const QUIET_DAYS = 90
 export const TINY = 500
 const DAY = 86_400_000
-/** a post is judged once it's a week old: before that its numbers are still climbing */
+/** a post is measured once it's a week old: before that its numbers are still climbing */
 export const SETTLED = 7 * DAY
 
 const L = (id, name, what) => ({ id, name, what })
-/** the two axes every graph is read on: few labels, each one a thing a person can tell apart at a glance (tuned on
- *  60 hand-labelled posts: finance creators, pet brands, mobile game ads) */
-export const START_AXES = [
-  {
-    id: "format",
-    name: "Format",
-    what: "what the video as a whole does for its viewer, from its first line to its last",
-    labels: [
-      L("list", "List", "a counted or ticked-off run of points, tips or items"),
-      L("how-to", "How-to", "shows how to do or make one thing, step by step"),
-      L("explainer", "Explainer", "explains one thing: how or why it works, a fact, a piece of news, an answer to a question"),
-      L("take", "Take", "one opinion, piece of advice or personal lesson argued to the viewer"),
-      L("story", "Story", "a told or shown story with characters, a beginning and a turn"),
-      L("skit", "Skit", "people (or pets) acting parts in a staged joke or bit, a trend or sound played out"),
-      L("reaction", "Reaction", "someone responding to another person's video or to footage as it plays"),
-      L("comparison", "A vs B", "two or more options set against each other to pick one"),
-      L("review", "Review", "a product, place or result tried and judged by someone who isn't selling it"),
-      L("pitch", "Pitch", "the brand selling its own product or place outright: what it is, why, the offer, a customer's praise included"),
-      L("recap", "Recap", "an event or a day shown as it went: a vlog, a behind-the-scenes"),
-      L("moment", "Moment", "one small moment, mood or joke: a clip under a caption, a meme, a greeting"),
-      L("game", "Game", "the viewer plays along: a quiz, a guess, a pick-one, a challenge"),
-      L("demo", "Demo", "the product itself in use with nobody presenting it: gameplay, an app, a thing working"),
-    ],
-  },
-  {
-    id: "style",
-    name: "Style",
-    what: "how it's shot and laid out: what's on screen for most of its running time",
-    labels: [
-      L("talking-head", "Talking head", "one person talking to the camera, the frame mostly them"),
-      L("split", "Over a screen", "the speaker in front of, beside or under a screenshot, article, chart or picture they talk about"),
-      L("screen", "Screen", "a phone, app or game's screen filling the frame, real or made to look like play (an ad's gameplay counts)"),
-      L("notes", "Pen and paper", "a hand writing or pointing on paper, a whiteboard or a tablet"),
-      L("scene", "Staged scene", "people acting or performing for the camera, not talking to it as themselves"),
-      L("podcast", "Podcast clip", "a recorded conversation, microphones in shot"),
-      L("on-location", "On location", "a presenter out in the world, a shop or an event, talking to the camera as themselves"),
-      L("voiceover", "Voiceover", "real footage under a voice, the speaker not seen (or barely)"),
-      L("captioned", "Captioned footage", "real footage with words on screen and music, nobody speaking to the viewer"),
-      L("animation", "Animation", "drawn, CG or motion-graphic pictures that tell or explain something, with no game or app screen shown"),
-    ],
-  },
-]
-
-/** game ads' own axes: under the general ones 100 of 120 real game ads were "a demo, on a screen" */
-export const GAME_AXES = [
-  {
-    id: "format",
-    name: "Idea",
-    what: "what the ad is built on: how it makes someone want to play",
-    labels: [
-      L("gameplay", "Play going well", "play shown working: a level cleared, an army growing, a base built, with nothing else"),
-      L("fail", "Fail", "play shown going wrong on purpose: a bad choice, a near miss, a defeat screen, so the viewer wants to do it right"),
-      L("challenge", "Challenge", "the viewer is dared in words: \"only 1% pass\", \"can you beat level 5?\", \"choose the next level\""),
-      L("story", "Story", "characters and a drama before or around the play: a rescue, a betrayal, a rivalry"),
-      L("creator", "Creator", "a real person on camera or in voice: reacting, playing along, vouching for it"),
-      L("pitch", "Pitch", "features, rewards or an offer told in text or voice: free pulls, no ads, a new season"),
-    ],
-  },
-  {
-    id: "style",
-    name: "Play shown",
-    what: "the kind of play on screen for most of the ad",
-    labels: [
-      L("gates", "Multiplier gates", "a crowd, a shot or a runner sent through gates that multiply it (×2, +10) before a fight"),
-      L("tower-defense", "Tower defence", "towers or units placed, or merged, to stop waves coming down a path or a board"),
-      L("build", "Base building", "a base, a town or a farm built up, resources gathered, land cleared"),
-      L("puzzle", "Puzzle", "a puzzle solved: pull the pin, match, sort, pick the fight the numbers say you can win"),
-      L("rescue", "Rescue", "a character in danger that the play has to save in time: water rising, spikes closing, a fire"),
-      L("battle", "Battle", "heroes, cards or armies fighting it out: an arena, an RPG fight, a siege"),
-      L("idle", "Idle machine", "machines or workers earning on their own: a factory line, a mine, a shop that grows"),
-      L("film", "No play", "no play at all: an animated or filmed piece only"),
-    ],
-  },
-]
+/** the two axes every graph is read on, by lens: zoo fn swipe.read's (zoo/fns/swipe.read/axes.json, written here as
+ *  axes.gen.mjs). Few labels, each one a thing a person can tell apart at a glance (tuned on 60 hand-labelled posts:
+ *  finance creators, pet brands, mobile game ads); game ads have their own: under the general ones 100 of 120 real
+ *  game ads were "a demo, on a screen" */
+export const START_AXES = AXES.general
+export const GAME_AXES = AXES["game ads"]
 
 export const ROLES = ["own", "competitor", "leader", "adjacent", "creator"]
 export const PLATFORMS = ["tiktok", "instagram", "youtube", "meta_ads"]

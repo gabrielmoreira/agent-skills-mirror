@@ -1,6 +1,6 @@
 # The world
 
-**What this page rests on.** Four films that one person accepted, and what he said separated them from the films before them. It is the newest page here and the least tested: the one pair of test films made before and after it came out close (`docs/EVIDENCE.md` at the repository's root). Read its rules as how those four films were made, and say in your report where you left one.
+**What this page rests on.** Four films that one person accepted, and what he said separated them from the films before them. It is the newest page here and the least tested: the one pair of test films made before and after it came out close. Read its rules as how those four films were made, and say in your report where you left one.
 
 A film is **a world** and **a score**. The score is everything on one clock (SKILL.md's steps build it). The world is
 what this page is about, and it is what separates a film people call clean from one they remember: the subject it is

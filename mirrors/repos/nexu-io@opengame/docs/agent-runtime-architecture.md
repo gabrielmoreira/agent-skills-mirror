@@ -5,7 +5,7 @@ OpenMotion separates the workspace **Control Plane** (UI, conversation persisten
 ## Execution Runtime Kinds
 
 1. **`local-direct`** (`id: "local"`)
-   - Default in local standalone mode (`MOTION_DEPLOYMENT_MODE=local` or `hybrid`).
+   - Default in local standalone mode (`APP_DEPLOYMENT_MODE=local` or `hybrid`).
    - Invokes installed local Agent CLIs directly from the OpenMotion server process (`gateway/super-agent.ts`), including Codex (`app-server`), Claude Code / OpenClaude (`stream-json` + local stdio MCP), and generic CLI fallbacks across the 29 registered clients in [shared/local-agents.ts](../shared/local-agents.ts).
 2. **`local-bridge`** (`id: "bridge:<uuid>"`)
    - Outbound-only local worker daemon ([gateway/agent-bridge.ts](../gateway/agent-bridge.ts)) or standalone script (`GET /motion-api/agent-runtimes/bridge/script`, [gateway/agent-bridge-script.ts](../gateway/agent-bridge-script.ts)), with one-line installers for macOS/Linux (`GET /motion-api/agent-runtimes/bridge/install.sh`) and Windows PowerShell (`GET /motion-api/agent-runtimes/bridge/install.ps1`).
@@ -20,10 +20,10 @@ OpenMotion separates the workspace **Control Plane** (UI, conversation persisten
 
 | Environment Variable | Values | Purpose |
 | --- | --- | --- |
-| `MOTION_DEPLOYMENT_MODE` | `local` (default), `hybrid`, `cloud` | In `cloud` mode, `local-direct` is disabled on the server so turns route to `local-bridge` or `remote-service`. |
-| `MOTION_PUBLIC_ORIGIN` | `https://app.example.com` | Canonical public URL embedded in generated bridge connect scripts and allowed host checks. |
-| `MOTION_ALLOWED_HOSTS` | Comma-separated hostnames | Additional `Host` header hostnames permitted in addition to loopback (`localhost`, `127.0.0.1`, `[::1]`). |
-| `MOTION_DISABLE_LOCAL_DIRECT` | `1` to disable | Explicitly disables `local-direct` even in `hybrid` mode. |
+| `APP_DEPLOYMENT_MODE` | `local` (default), `hybrid`, `cloud` | In `cloud` mode, `local-direct` is disabled on the server so turns route to `local-bridge` or `remote-service`. |
+| `APP_PUBLIC_ORIGIN` | `https://app.example.com` | Canonical public URL embedded in generated bridge connect scripts and allowed host checks. |
+| `APP_ALLOWED_HOSTS` | Comma-separated hostnames | Additional `Host` header hostnames permitted in addition to loopback (`localhost`, `127.0.0.1`, `[::1]`). |
+| `APP_DISABLE_LOCAL_DIRECT` | `1` to disable | Explicitly disables `local-direct` even in `hybrid` mode. |
 
 ## Security Boundaries
 

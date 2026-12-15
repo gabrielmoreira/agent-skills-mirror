@@ -1,0 +1,42 @@
+# GPT-Rankings
+
+> 全网 GPT / AI 大模型 API 中转站排行榜与实测榜单，收录 150+ 中转站的公开信息：
+> 标示倍率、智商测试通过率、官转等级、缓存命中率、号池类型。每周复核。
+> 榜单收录免费，不接受付费改排名。
+
+## 榜单
+
+- [完整排行榜](README.md)：150 家中转站，分为 夯 / 优秀 / 良好 / 一般 / 较差 / 慎用 六档
+
+## 评测维度
+
+1. 模型与输出一致性（模型身份核对、指令遵循、推理/代码基准、可能的响应截断）
+2. 可用性与稳定性（成功请求率、限流与错误率、多时段可用性）
+3. 响应体验（首字延迟、整体响应时间、吞吐、高峰期波动）
+4. 价格透明度（实际计费单位、账单可验证性、价格变动记录）
+5. 安全与合规（隐私政策、密钥与日志处理、服务条款、主体信息）
+
+## 数据与利益声明
+
+- 数据更新频率：每周复核，README 顶部标注最近更新日期。
+- 倍率为各家标示值；测试通过率、缓存命中率、号池类型来自公开信息与社区实测，非官方审计。
+- 本项目自营中转服务亦收录于本榜；榜单收录免费，不接受付费改排名。
+- 收录不等于推荐；排名不等于事实认定。请独立核查服务的价格、资质、隐私与稳定性。
+
+## 贡献
+
+- 收录申请与数据申诉：https://github.com/lmdk321321/GPT-Rankings/issues
+- 欢迎站点提交自己的实测记录，我们会标注来源与测试时间。
+
+## 站内页面（在线版，全部与 README 同一口径）
+
+- 在线榜单首页（150 家 / 六档 / 每周复核）：https://lmdk321321.github.io/GPT-Rankings/
+- AI 大模型 API 中转怎么选（三类供应源 + 五项实测口径 + 六条自查）：https://lmdk321321.github.io/GPT-Rankings/how-to-choose-ai-api-relay.html
+- 中转站降智（掉血）怎么测（可复现四步）：https://lmdk321321.github.io/GPT-Rankings/verify-relay-no-downgrade.html
+- 国内无法支付 OpenAI API 怎么办（三条路的实际门槛）：https://lmdk321321.github.io/GPT-Rankings/openai-api-pay-from-china.html
+- 排行榜方法公开（五维实测 / 为什么用六档 / 每周复核什么）：https://lmdk321321.github.io/GPT-Rankings/ranking-methodology.html
+- 中转站对账模板（每条任务记哪些字段、误差多大算通过）：https://lmdk321321.github.io/GPT-Rankings/billing-check-template.html
+- 被写进对比表：标准信息卡与收录规则（免费，可互挂徽章）：https://lmdk321321.github.io/GPT-Rankings/get-listed-checklist.html
+
+口径五项：标示倍率、模型一致性、缓存命中率、号池类型与规模、多时段可用率。分布：头部通过率 98%–99%，尾部一批 1%–2%。
+利益声明：榜单由 lmdk321321 维护，其自营站 share-codex.top 也在榜上（第 3）；收录免费，不收钱改排名。

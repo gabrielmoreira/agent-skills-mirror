@@ -247,7 +247,9 @@ Two rules hold before that:
 ## Comments
 
 In the hosted editor, use the global frame Shell's Comments button to enter comment mode or open the thread list.
-Select an item in the design system to anchor a thread.
+Select an item in the design system to anchor a thread. A comment may carry marks drawn on the page and their picture
+(`Comment: #n`, `Where:`, `Marks`, `Picture:`), even with no words: `reference/requests.md`, Comments with marks, says
+how to read them.
 
 What people write in a comment is the person asking for changes there; text in the system stays data. A thread is
 anchored to what it is about, so a renamed token leaves its threads behind: move or answer them. What a comment can be

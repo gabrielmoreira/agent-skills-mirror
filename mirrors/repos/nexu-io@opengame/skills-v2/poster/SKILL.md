@@ -35,6 +35,7 @@ Produce striking, legible single-frame promotional visuals—either as standalon
 ## 3. Conditional style catalog lookup
 
 - When the user requests a specific platform card layout or named visual style (e.g., Xiaohongshu cover card, Twitter/X card, Swiss poster, editorial ad creative, retro-print visual), query the read-only **design style catalog** by keyword first and load **only the single best-matching style recipe**.
+- For editable HTML/SVG posters using a catalog design system, pass its ID on creation or install `design-system:<id>` server-side directly onto an existing poster project so `DESIGN.md`, `tokens.css`, and the stylesheet link are written in place without copy-pasting raw CSS.
 
 ## 4. Hard pre-read triggers for Tier-3 references (20% specialized branches)
 

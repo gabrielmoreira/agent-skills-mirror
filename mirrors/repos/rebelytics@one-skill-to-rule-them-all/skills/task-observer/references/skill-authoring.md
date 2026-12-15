@@ -470,7 +470,13 @@ in the skill's own identifiers (file, section, script and field names) —
 since a report filed in one is invisible to a search in the other; where
 fewer than about 100 items are open, also read every open title; if a report
 is adjacent but distinct, reference it and delineate scope instead of
-duplicating it;
+duplicating it; a search API that rate-limits answers "no duplicates" for
+the queries it never ran, so where more than a few queries are planned or
+several repositories are checked in one run, list every issue and pull
+request in all states once through the regular API (`gh issue list --state
+all --limit 3000 --json number,title,body,state`, the same with `gh pr
+list`), save the dump and search it locally; the draft records which
+method ran and how many items it covered;
 (2) read the maintainer's stated contribution preference
 (README/CONTRIBUTING; merged community PRs are evidence that PRs are
 welcome, but the converse does not hold: a maintainer who reimplements
@@ -485,7 +491,11 @@ cite from (`curl` the raw file, then `cmp`), and state the outcome and the
 command in the report, because a citation from an unchecked local copy
 reads exactly like one from HEAD; when the copies differ or the local
 install is modified, re-read the defect itself at HEAD, because it may
-already be fixed; a draft written in an earlier session is checked again
+already be fixed; HEAD is the branch changes land on — the one
+CONTRIBUTING or the pull request template names, else the one recent pull
+requests merge into — and where a release or test branch runs ahead of the
+default branch, check there too, since a gap still on the default branch
+may already be fixed on it; a draft written in an earlier session is checked again
 before it is sent; (4) match the repository's house style for reports.
 The pre-flight is where this skill reaches the network, and only after
 the user has asked for a report to be drafted; nothing before that point
@@ -543,12 +553,16 @@ bodies render a single newline as a line break; draft metadata meant for
 another field (a label, a labels suggestion) never sits inside the body
 block; (2) **paste-check** — before hand-over, extract each block
 exactly as a paste would and compare it with the intended field value;
-(3) **read-back** — after posting, fetch the published title and body
-and compare them with the draft line by line, blank lines included,
-never through a whitespace-normalising comparison: a comparison that
-normalises away the property under test certifies nothing, and the
-person's copy path can drop structure that no check on the file can
-see. The same holds for every artefact handed over for pasting — an
+(3) **read-back** — after posting, run `python3
+scripts/readback-issue.py <draft-file> <owner/repo> <number>` (`--comment
+<draft-file> <owner/repo> <comment-id>` for a reply): it fetches the
+published title and body as JSON, compares them with the draft line by
+line, blank lines and the final newline included, refuses an empty
+side or a failed fetch, and runs a positive control before any verdict.
+Never compare through a whitespace-normalising comparison or an inline
+loop: a comparison that normalises away the property under test, or
+runs on two empty inputs, certifies nothing, and the person's copy path
+can drop structure that no check on the file can see. The same holds for every artefact handed over for pasting — an
 activation block, a hook entry, a handoff document; the config case
 carries its own read-back in `environments.md` ("A delegated setup step
 is not done until you have observed it").
@@ -595,6 +609,19 @@ frontmatter, refreshed on their own schedule, so record the before state
 weeks later. The failure shape: a field named for one consumer acquires
 others once the artefact is published, and nothing in the authoring
 workflow reads it from their side.
+
+**A description is read at different lengths, and the shortest reader
+decides what goes first.** A harness listing may cut each description
+short, and the cut can depend on how many skills are installed (one
+report: a few dozen characters in one agent tool with many skills
+installed, where another tool listed the same description whole). So
+whatever decides whether and how the skill applies opens the
+description, and a constraint that must hold in every case also opens
+the body, where it is read once the skill loads. Where a skill must be
+routed reliably in such a harness, a routing line in that harness's own
+instructions file does what a truncated description cannot. Check the
+listing your harness shows, with your skill count, rather than trusting
+a fixed figure.
 
 **The description is written in the third person** — what the skill does
 and when to load it ("Audits X whenever Y is mentioned"), never addressed
@@ -844,6 +871,15 @@ record how to obtain it.
    sync: its freshness is its sync mark, and until that mark postdates
    the change under test it cannot be checked yet — say so, never
    classify it (weekly-review.md, "Staged-work reconciliation gate").
+   Freshness picks the copy to read from, not where a write lands: record
+   per copy who owns a write to it — locally owned (the patch persists),
+   upstream-managed (a pull, plugin update or sync manifest reverts it) or
+   read-only — from the artefact's own declaration and the machinery
+   beside it (a `.git/` with a remote, a plugin cache path, a manifest
+   listing the skill), and before delivering name each copy the write will
+   not reach, the version skew that leaves and the invocation name that
+   reaches it; two byte-identical copies leave freshness nothing to say,
+   which is exactly when this decides which version runs.
    During multi-pass work in interactive sessions, snapshot the staged
    copy before each pass (weekly-review.md, Delivery — an unversioned
    staging tree keeps no other baseline) and re-verify the baseline
@@ -1045,6 +1081,25 @@ and never by asking a subagent; and when the question is what a *future*
 session will receive, only a genuinely new session answers it — the
 installing session structurally cannot.
 
+**A genuinely new session from inside this one is a headless CLI run per
+prompt.** Where the harness has a command-line mode, run each eval prompt
+as its own headless session, restricted to read-only tools, in plan mode,
+with no MCP servers and the prompt on stdin (a non-ASCII prompt passed as
+an argument can be garbled by a Windows shell); check the flags against
+the CLI's `--help` of your version first:
+
+```bash
+claude -p --output-format stream-json --verbose --permission-mode plan --allowedTools Skill Read Glob Grep --disallowedTools Bash Edit Write --strict-mcp-config --no-session-persistence < prompt.txt
+```
+
+Assert on the
+`Skill` tool calls in the stream (`tool_use` names and inputs), never on
+the prose answer; read the plan for the behavioural case's expected
+steps; state the cost per run and cap it with the CLI's turn limit where
+it has one. It tests routing and the plan, not the execution of external
+steps, and says so in the record. An eval runner, where the skill has
+one, does the same with isolation and grading built in.
+
 ## Declaring a block's scope mechanically
 
 A section of an instructions file, a skill, or a shared config often applies
@@ -1226,7 +1281,12 @@ zero-line change hides among them. An untraced null is unreported, not a null.
 **Name the install route before proposing a structure.** Say how the skill
 will reach the installed set (a bundle the user installs, or the harness's
 skill card) and what that route can carry: an outline of four files agreed
-for a route that saves one is a structure folded after the fact.
+for a route that saves one is a structure folded after the fact. A skill
+written for publication takes the same route first: it is staged as a
+`-pub` copy (`skill-updates/<date>-pub/<skill>/`, with its `.skill` bundle
+and manifest entry), installed like any staged skill, and handed to the
+publishing pass from there; nothing is pushed from the draft directory,
+since a push from it publishes a tree the installed set never ran.
 
 **Building next to siblings: separate the inherited steps from the
 necessary ones.** A new member of a family inherits its siblings' shape,
@@ -1263,8 +1323,9 @@ a provenance note; install only the skill asked for. Running an
 "equivalent" command tests your reading of it, not the text the next
 session runs. And before authoring any skill from scratch, look
 for an uninstalled draft under
-`[workspace folder]/skill-updates/*/<skill-name>/` (`find`, as in
-weekly-review.md Step 5): a staged copy that never went live has no live
+`[workspace folder]/skill-updates/` at any depth
+(`find "[workspace folder]/skill-updates" -name "<skill-name>" -type d -prune`,
+as in weekly-review.md Step 5): a staged copy that never went live has no live
 file to diff against, so nothing else in the procedure surfaces it, and a
 from-scratch draft beside it drops whatever it carried. Where the
 skill-creator is used (editing rule 7), pass the observation(s) as its
@@ -1320,7 +1381,12 @@ one store and is pointed to, never copied (starter principle 29). Where a
 skill cannot be edited, the review's companion route applies
 (`weekly-review.md`, Step 2). The failure shape: a domain split across
 skills that are not siblings is reached by no sibling read, so each copy
-drifts and every load pays for all of them.
+drifts and every load pays for all of them. Where the repository or
+workspace the skill will live in cannot be read from this session, neither
+this grep nor the sibling read is waived: before drafting, ask the user,
+or a session that can reach it, for a listing of the skills, templates and
+instruction-file authorities already there, one line each, and draft only
+what none of them owns; a caveat in the deliverable is not the read.
 
 **When the extraction does happen, work brief-first.** Write the split
 rule once, before any file is touched — the test that decides where a

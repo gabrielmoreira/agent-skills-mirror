@@ -29,7 +29,7 @@ Post an item to the project's feed: a render to watch (.mp4), a still to look at
 | `tags` | optional | tags; key:value tags (platform:tiktok, aspect:9x16, cut:15s, market:uk) become the Table's columns, so use the same keys across a project's exports |
 | `uses` | optional | the library files it was made from (footage, stills, music) |
 | `controls` | optional | play: the game's controls |
-| `labels` | optional | what each part of it is, shown as tags beside the picture that point at their place on hover: when one still holds several things (a contact sheet, a side by side, before and after, a grid of props), label each instead of naming them by position in the title. A few words each, a detail paragraph only when a tag isn't enough. Places are fractions of the picture, 0-1 from its top left |
+| `labels` | optional | what each part of it is, shown as tags beside the picture that point at their place on hover: when one still holds several things (a contact sheet, a side by side, before and after, a grid of props), label each rather than naming them by their position in the title. A few words each, a detail paragraph only when a tag isn't enough. Places are fractions of the picture, 0-1 from its top left |
 
 ## feed_propose
 
@@ -72,7 +72,7 @@ Set the tags of an item already in the project's feed (feed_items lists them wit
 
 Access: PAGE.
 
-Read the project's brief as it stands now, as brief.ts (`export default brief({...})` from "raea/brief"): what to make, for whom, the one thing to believe and its deliverables. Its tasks are the plan's: plan_read.
+Read the project's brief as it stands now, as brief.ts (`export default brief({...})` from "raea/brief"): what to make, who it's for, the one thing to believe, its deliverables. Its tasks are the plan's: plan_read.
 
 No input.
 
@@ -188,7 +188,7 @@ Read a whiteboard item: its plan (what you or another agent wrote) and every ele
 
 Access: PAGE.
 
-For mapping, not for showing the plan: how ideas, options and references connect, a structure to rearrange. A plan the person should judge is better shown as what it will be: previz (a rough raea render, feed_post watch), a storyboard (key frames as one look item with files), or a script (read: its NAME.script.ts, shown as a screenplay or an A/V table); use those first. Make a whiteboard (a plan, with no board) or change one (board plus a plan to replace its plan, or a patch). Say what is on it and how it's grouped; the feed lays it out, so never give positions. Sections become frames side by side: notes stacks cards, flow stacks them with arrows between, refs shows feed items' posters. People's own drawing on the board is kept.
+For mapping, not for showing the plan: how ideas, options and references connect, a structure to rearrange. A plan the person should decide on is better shown as what it will be: previz (a rough raea render, feed_post watch), a storyboard (key frames as one look item with files), or a script (read: its NAME.script.ts, shown as a screenplay or an A/V table); use those first. Make a whiteboard (a plan, with no board) or change one (board plus a plan to replace its plan, or a patch). Say what is on it and how it's grouped; the feed lays it out, so never give positions. Sections become frames side by side: notes stacks cards, flow stacks them with arrows between, refs shows feed items' posters. People's own drawing on the board is kept.
 
 | input | | |
 |---|---|---|
@@ -243,7 +243,7 @@ Change a live review link: its title, how many more days it works (from now), do
 
 Access: HOST.
 
-Tell raea about a bug you found in raea itself: a raea command that fails or hangs, a wrong result, help or a guide that says one thing while raea does another. Not for a bug in your own composition. Words only: paths, emails and keys are taken out before it's sent, and the same bug again is counted on the first report. Then carry on with a workaround.
+Tell raea about a bug you found in raea itself: a raea command that fails or hangs, a result that's wrong, help or a guide that says one thing while raea does something else. Not for a bug in your own composition. It sends words only (raea takes paths, emails and keys out first), and a bug already reported is counted on its first report. Then carry on with a workaround.
 
 | input | | |
 |---|---|---|

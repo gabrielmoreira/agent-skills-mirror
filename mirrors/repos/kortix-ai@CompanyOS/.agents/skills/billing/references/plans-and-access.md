@@ -220,11 +220,38 @@ runs and new workspaces stay on Free.
 - The customer sees it: `subscription.status: "trialing"` and
   `current_period_end` (the first charge); the Plan card reads "Free trial ·
   first charge <date>".
-- The web: the chooser of a person with no workspace and no invite creates
-  the workspace with no click, then opens this Checkout when it is offered.
-  The return (`?signup_trial=<account>`) fires confetti, waits for the trial
-  on the server, then opens one onboarding chat (a session id derived from
-  the workspace, so a replay opens the same chat) with the kickoff sent.
+- The web: the card is the last step of the setup, not the first. The
+  chooser of a person with no workspace and no invite asks two questions
+  (`SignupQuestions`) and creates the workspace behind the first answer. The
+  workspace then opens on its setup wizard (`workspace-onboarding-wizard.tsx`)
+  with `onboardingCheckout`: every step can be skipped, no step asks for a
+  model (the trial's credits run Kortix models, and the first chat offers the
+  ChatGPT and Claude plans), and the last button is "Start free trial", which
+  opens this Checkout instead of stamping the workspace onboarded.
+- Before the card nothing costs money or leaves the workspace: an unpaid
+  workspace has 0 credits, so no session starts, and teammates named on the
+  invite step wait in the browser (`onboarding-draft.ts`) until the trial
+  runs. Leaving Checkout comes back to the step the person left, unstamped.
+- The return (`?signup_trial=<account>`) fires confetti, waits for the trial
+  on the server, stamps the workspace, sends the waiting invites, then opens
+  one onboarding chat (a session id derived from the workspace, so a replay
+  opens the same chat) with the kickoff sent.
+- With no trial for this person (flag off, or used before) the wizard ends on
+  "Open workspace", as for every other new workspace.
+- A create by a person whose claim account is still unused provisions into
+  that account (`unusedTrialAccount`, `new-workspace.ts`), so a person who
+  left at the card keeps the trial. `POST /v1/workspaces/trial` (an account,
+  a Checkout and no repository) stays for open tabs and SDK callers; the web
+  no longer calls it.
+
+### Leaving a billing-gate offer
+
+An unsubscribed person who dismisses a billing-gate subscribe, top-up or signup-trial
+modal gets one exit confirmation. Continue preserves the chosen amount and view;
+Leave closes without buying or changing billing admission. The optional Contact the
+team link opens the existing `/contact` page in a separate tab. Voluntary billing
+visits, including the sidebar, command palette and Free onboarding pitch, dismiss
+unchanged. A live subscription or successful programmatic close never prompts.
 
 ### Paying (the rule every surface reads)
 

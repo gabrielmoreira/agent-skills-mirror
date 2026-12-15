@@ -1,6 +1,6 @@
-# Fake busy check from today's git history
+# Check today's Git commit history for busywork
 
-A pile of sessions and nothing done: today's merges told apart from busywork, then one sentence on tomorrow's first task.
+3/3 runs passed with the prompt, 0/3 without. Asks up to 5 blunt questions on your Git history, then picks tomorrow's first task.
 
 ## Steps
 

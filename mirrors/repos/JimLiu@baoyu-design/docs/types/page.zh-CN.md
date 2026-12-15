@@ -112,6 +112,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 10. 修改页面时，大家已经存下的东西必须还能读出来：保留 `db` 的数据形状、`localStorage` 的键和 id，或者把旧数据转换过来。超过约 100 KB 的数据放在页面旁边的 `.csv` 或 `.json` 文件里，用 `fetch` 读取。
 11. 只有值得链接的视图才用 `#名字` 路由；`#comment-…`、`#sidebar`、`#settings`、`#customize`、`#upgrade` 和 `#downloads` 归 Shell 使用。
 12. 用户要求时才加缩略图：在页面旁边放一张 PNG 或 JPEG（约 1200×630，不超过 1 MB），在 `index.html` 的前 8 KB 里用 `<link rel="artifact-thumbnail">` 指定，深色模式再加一个带 `media="(prefers-color-scheme: dark)"` 的。
+13. 评论用元素的 `id` 指明它在什么上面，没有 `id` 就用选择器（见[评论在哪里](#评论在哪里)）：给大家会讨论的部分加上 `id`，改页面时保留它。
 
 ### 页面截图（`snapshot`）
 
@@ -139,6 +140,26 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 | `charts.md` | 到底要不要用图表、每种目的对应的形式、统一且诚实的刻度、图形标记、按用途配色并在颜色之外再给一个信号、悬停与无障碍、不依赖远程库的画法。 |
 
 这些都可以直接点名要求（“别那么模板化”“加一张流程图”“按天画出投票数”）。
+
+### 评论在哪里
+
+声明了 `comments` 后，Shell 的评论按钮（或 Alt+C）打开评论模式：点页面上任意元素就能写评论。每个讨论都有编号：图钉上、卡片
+标题里和评论列表里都显示 `#12`。每条评论还会为 Agent 记下它在什么上面，存在讨论的 `location` 里：
+
+- `target`：那个元素。有 `id` 就用它的 `id`（`hero`），没有就用能在页面里找到它的选择器（`main > section > p`，从最近的
+  `#id` 算起，只有同一标签重复时才加 `:nth-of-type(n)`）；它的种类（它的 `role`，没有就用标签对应的词：`heading`、
+  `paragraph`、`link`、`image`、`button`……）；它的文字（前 80 个字符）；以及它在页面像素里的框：从文档左上角算起的 CSS
+  像素，包含滚动距离，标题和段落量的是文字所占的框。
+- `space`：`{kind: "page", unit: "px", width: <当时页面的布局宽度>, at: {file: "index.html", view?}}`；当时显示着页面的
+  `#name` 视图时带上 `view`。
+
+Agent 读到的是评论里的几行：`Comment: #12`、`Where: Spring sale (file index.html; heading "Spring sale" (hero))` 和
+`Target box: x 24, y 120, w 166, h 42, in page pixels`；`ArtifactComments` 的 `read` 随讨论给出 `target` 和 `space`。页面用
+`anchorFor(element)` 自己放的评论也一样；用页面自己的锚点（`customAnchors`）放的评论，记下的是它的图钉下面的元素。拖动图钉
+时位置随之更新。
+
+页面不提供标记工具（画笔、形状、文字）：评论按钮仍叫"评论"。页面运行在自己的框架里，画在它上面的标记会在页面滚动时跟不上，
+而且只有页面自己才能给它们拍照。
 
 ### 发送评论给智能体
 

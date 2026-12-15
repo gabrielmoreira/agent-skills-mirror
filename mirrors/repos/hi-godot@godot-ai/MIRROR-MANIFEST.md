@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `hi-godot/godot-ai` — 26 default patterns, 12 followed patterns, 25 file(s) materialized.
+Mirror of `hi-godot/godot-ai` — 26 default patterns, 8 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `hi-godot/godot-ai` — 26 default patterns, 12 followed patterns, 25 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 12 |
-| Files         | 25 |
+| Followed pats | 8 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,18 +51,14 @@ Mirror of `hi-godot/godot-ai` — 26 default patterns, 12 followed patterns, 25 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `docs/tool-surface.md`
 - `docs/client-configuration.md`
-- `docs/worktrees.md`
-- `docs/server-lifecycle.md`
-- `docs/releasing.md`
+- `docs/CONTRIBUTING.md`
 - `docs/self-update.md`
+- `docs/releasing.md`
+- `docs/CHANGELOG.md`
 - `docs/testing.md`
-- `docs/STRESS_TESTING.md`
 - `docs/verification.md`
-- `docs/architecture-simplification-plan.md`
-- `docs/architecture-simplification-verification-plan.md`
-- `docs/audit-tier2-plan.md`
+- `docs/plugin-architecture.md`
 
 ## File Index
 
@@ -73,28 +69,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.claude/CLAUDE.md`](.claude/CLAUDE.md) |
 | 2 | ✓ | [`.claude/skills/verification/SKILL.md`](.claude/skills/verification/SKILL.md) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 4 | ✓ | [`docs/architecture-simplification-plan-review-1.md`](docs/architecture-simplification-plan-review-1.md) |
-| 5 | ✓ | [`docs/architecture-simplification-plan-review-2.md`](docs/architecture-simplification-plan-review-2.md) |
-| 6 | ✓ | [`docs/architecture-simplification-plan-review-3.md`](docs/architecture-simplification-plan-review-3.md) |
-| 7 | ✓ | [`docs/packaging-distribution.md`](docs/packaging-distribution.md) |
-| 8 | ✓ | [`docs/testing-strategy.md`](docs/testing-strategy.md) |
-| 9 | ✓ | [`docs/TOOLS.md`](docs/TOOLS.md) |
-| 10 | ✓ | [`docs/v4-local-implementation-checkpoint.md`](docs/v4-local-implementation-checkpoint.md) |
-| 11 | ✓ | [`docs/v4-migration.md`](docs/v4-migration.md) |
-| 12 | ✓ | [`docs/v4-pr-head-checkpoint.md`](docs/v4-pr-head-checkpoint.md) |
-| 13 | ✓ | [`docs/v4-release-review-followup.md`](docs/v4-release-review-followup.md) |
-| 14 | → | [`docs/architecture-simplification-plan.md`](docs/architecture-simplification-plan.md) |
-| 15 | → | [`docs/architecture-simplification-verification-plan.md`](docs/architecture-simplification-verification-plan.md) |
-| 16 | → | [`docs/audit-tier2-plan.md`](docs/audit-tier2-plan.md) |
-| 17 | → | [`docs/client-configuration.md`](docs/client-configuration.md) |
-| 18 | → | [`docs/releasing.md`](docs/releasing.md) |
-| 19 | → | [`docs/self-update.md`](docs/self-update.md) |
-| 20 | → | [`docs/server-lifecycle.md`](docs/server-lifecycle.md) |
-| 21 | → | [`docs/STRESS_TESTING.md`](docs/STRESS_TESTING.md) |
-| 22 | → | [`docs/testing.md`](docs/testing.md) |
-| 23 | → | [`docs/tool-surface.md`](docs/tool-surface.md) |
-| 24 | → | [`docs/verification.md`](docs/verification.md) |
-| 25 | → | [`docs/worktrees.md`](docs/worktrees.md) |
+| 4 | ✓ | [`docs/port-conflicts.md`](docs/port-conflicts.md) |
+| 5 | ✓ | [`docs/steam-capability-directory.md`](docs/steam-capability-directory.md) |
+| 6 | ✓ | [`docs/TELEMETRY.md`](docs/TELEMETRY.md) |
+| 7 | ✓ | [`docs/TOOLS.md`](docs/TOOLS.md) |
+| 8 | ✓ | [`docs/v4-migration.md`](docs/v4-migration.md) |
+| 9 | → | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
+| 10 | → | [`docs/client-configuration.md`](docs/client-configuration.md) |
+| 11 | → | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+| 12 | → | [`docs/plugin-architecture.md`](docs/plugin-architecture.md) |
+| 13 | → | [`docs/releasing.md`](docs/releasing.md) |
+| 14 | → | [`docs/self-update.md`](docs/self-update.md) |
+| 15 | → | [`docs/testing.md`](docs/testing.md) |
+| 16 | → | [`docs/verification.md`](docs/verification.md) |
 
 ---
 

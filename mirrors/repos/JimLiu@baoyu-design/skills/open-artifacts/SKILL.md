@@ -125,8 +125,9 @@ that alone is no reason to refuse an artifact they asked for.
    Do not call `quickstart` first when the type is chosen.
    Open Artifacts chooses the folder and names it from the title: do not make up a path. When the person asks
    for it in the project, add `location: "workspace"`; in their Open Artifacts folder, `location: "home"`; and
-   `folder` only when they name an exact path. Add `library_folder: "fld_…"` only when the person or your prompt gave a
-   library folder id (a folder of the library page, not a place on disk); never guess one or file artifacts on your own.
+   `folder` only when they name an exact path. Add `library_folder: "fld_…"` only when the person or your prompt named a
+   library folder (a folder of the library page, not a place on disk; `list` with `scope: "folders"` gives the ids);
+   never guess one or file artifacts on your own.
 4. **Fill it.** The result carries the artifact's `url`, its `root` folder, its `view_url` and the type's own
    `instructions`. Follow those instructions exactly: they say which files to write into `root` (with your own file
    tools) and how to check them (`Artifact {action: "call", url, name: "check"}`); fix what the check reports. To see
@@ -168,7 +169,12 @@ To handle them: read the threads with `ArtifactComments {action: "read", url}`, 
 person may have edited them in the page), make the change, then answer each thread with
 `ArtifactComments {action: "reply", url, thread_id, text, resolve: true}` in one or two lines on what you changed, or
 why you did not. For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` to send your reply back to the Ask pane (or answer in your final response when your app's `Stop` hook is installed). In the conversation, say only that you answered in the threads when you replied to comment threads. Answer only threads or requests sent to you. A Docs follow-up submitted with "Send to agent" checked comes back in the same thread.
-Use the full thread ID from the message or a unique prefix of at least three characters.
+Use the full thread ID from the message, its number as the pin shows it (`"#12"`, from the `Comment: #12` line), or a
+unique prefix of at least three characters. A comment may carry marks the person drew (`Marks (N)` lines, in the
+coordinates named there) and a `Picture:` line: the path of a PNG of the marked area in the artifact folder (the same
+is `annotation.picture` in `ArtifactComments read`). Open it with your file tools when the marks matter; do not change
+or remove `_comments/`, where the pictures are kept. Through a site's remote MCP alone the path is the site's, which
+`Artifact read` does not show: work from the marks in words.
 A reviewer can close the card and select something else before the comment reaches you.
 When a request points at the page ("this one", "make it bigger") and the thread's `anchor` does not settle what,
 `Artifact {action: "call", url, name: "context"}` tells you what the person has selected and where they are looking.
@@ -209,8 +215,10 @@ beyond it (running commands, sending things, opening links).
   `open-artifacts share <id>` in their own terminal. Deleting a shared artifact keeps its link live: the delete answer's
   `web_share` says so; tell the person.
 - **Library folders** (`open-artifacts folder …`, the folders of the library page, not places on disk):
-  `Artifact {action: "list"}` gives each artifact's `library_folder` (its id and path). You may make folders, file
-  artifacts in them (`folder create <name> [--in <folder>] [<artifact>…]`, `folder move <artifact|folder> <folder>|top`),
+  `Artifact {action: "list"}` gives each artifact's `library_folder` (its id and path), `{action: "list", scope:
+  "folders"}` lists the folders (id, name, path, parent, shared), and `{action: "move", url, library_folder: "fld_…" |
+  "top", from?}` files one artifact (`from`: only if it is there now). You may also make folders, move them and
+  their artifacts (`folder create <name> [--in <folder>] [<artifact>…]`, `folder move <artifact|folder> <folder>|top`),
   rename them and give them a description or a home page, when the person asks. What you file in a folder that is
   shared to a site waits there, not sent, until the person sends it. Sharing a folder, stopping it, leaving things out
   of its share and `follow auto` are the person's (`open-artifacts folder share` refuses inside your session); a

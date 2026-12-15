@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `beclab/Olares` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `beclab/Olares` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `beclab/Olares` — 26 default patterns, 0 followed patterns, 12 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -71,6 +71,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`cli/skills/olares-search/SKILL.md`](cli/skills/olares-search/SKILL.md) |
 | 11 | ✓ | [`cli/skills/olares-settings/SKILL.md`](cli/skills/olares-settings/SKILL.md) |
 | 12 | ✓ | [`cli/skills/olares-shared/SKILL.md`](cli/skills/olares-shared/SKILL.md) |
+| 13 | ✓ | [`docs/public/llms.txt`](docs/public/llms.txt) |
+| 14 | ✓ | [`docs/public/one/llms.txt`](docs/public/one/llms.txt) |
+| 15 | ✓ | [`docs/public/zh/llms.txt`](docs/public/zh/llms.txt) |
+| 16 | ✓ | [`docs/public/zh/one/llms.txt`](docs/public/zh/one/llms.txt) |
 
 ---
 

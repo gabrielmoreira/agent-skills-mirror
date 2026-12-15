@@ -11,13 +11,15 @@
   time shown at the clip's frame `f` is `(startFrom + f * playbackRate) / fps`. `trimBefore` and `trimAfter` are other
   names for the same two props: use one name or the other, never both.
 - Frame a talking head on its face. `raea frame TAKE` says whether the take is a talking take (`<FaceFrame>`, from
-  `raea make component add face-frame`) or a wide screen recording (`<ScreenFit>`). `<FaceFrame src={take} />` has the engine find the face and keep the eyes 38% down the frame as the speaker moves; an
-  objectPosition or transform of your own on it turns the framing off. A raea cloud project has each take's faces in
-  `footage/faces.json` (AGENTS.md says its shape): `raea cut` and `raea frame` read them from it. Zoom a clip for
+  `raea make component add face-frame`) or a wide screen recording (`<ScreenFit>`). `<FaceFrame src={take} />` frames the take on
+  its faces in `footage/faces.json` and keeps the eyes 38% down the frame as the speaker moves; an
+  objectPosition or transform of your own on it turns the framing off. `raea index faces footage` writes each take's
+  faces into `footage/faces.json` (AGENTS.md says its shape; a raea cloud project has it already): `raea cut`, `raea
+  frame` and the render read them from it. Zoom a clip for
   emphasis with
   `punchIn={1.15}`. Alternating punched and unpunched clips between cuts gives a talking head rhythm without a zoom
-  on every sentence. The face track comes from raea-perceive (the render is refused without it, or with no face found)
-  and is kept beside the take as TAKE.faces.json, so a second render reads it.
+  on every sentence. A take `footage/faces.json` doesn't name, or names with no face, has nothing to frame on: the
+  render is refused (place it with `objectPosition` instead).
 - For a slow push-in, or for footage without a face (a screen recording, a product shot), set the fit yourself:
   `objectFit: "cover"` (the default), `objectPosition` to choose which part of the overflow stays, and
   `transform: scale(z)` to zoom about the box's centre. An explicit `objectPosition` or scale wins over `framing`.

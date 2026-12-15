@@ -35,7 +35,7 @@ The router's eight, plus:
 - Parts are matched across frames by `name`, else kind and shape in tree order: name what comes and goes.
 - The first active camera is the piece's (`<Camera3d is_active={false}>` draws nothing that frame, its depth of
   field and ambient with it). A frame where another camera becomes the piece's is a cut: it's drawn as a shot rendered
-  alone draws its first frame (no motion blur from the frame before, Solari's history started again), so one render of
+  alone draws its first frame (no motion blur from the frame before, no temporal history), so one render of
   shots on several cameras draws each shot as it's drawn alone: a shot re-rendered with `--at` its frames is identical
   (as its own composition from frame 0, motion blur's grain, seeded by the frame number, differs after its first
   frame). A teleport of one camera isn't a cut: motion blur smears it; use two cameras. The effects and each light's
@@ -49,9 +49,9 @@ The router's eight, plus:
 
 ## One of the engine's own shaders, changed for a project
 
-To try a change to a shader raea or Bevy draws with (the PBR lighting, Solari's, the denoiser's emission pass), put
+To try a change to a shader raea or Bevy draws with (the PBR lighting, the traced preset's cache, the path tracer), put
 your copy in the project's `engine-shaders/` folder at the path the engine embeds it, `<crate>/<path under its
-src>`: `engine-shaders/bevy_pbr/render/pbr.wesl`, `engine-shaders/raea_render_raytrace/emit_taa.wgsl`. Make the
+src>`: `engine-shaders/bevy_pbr/render/pbr.wesl`, `engine-shaders/raea_sys_rt/gi.wesl`. Make the
 file empty and render once: raea fills it with the shader it draws with. Change it and render again. From then on,
 every render and play of the project draws with your copy from its first frame, with no build. raea names each file it
 used and warns that each is tied to this raea's version. It calls a file that matches no engine shader stray. A shader

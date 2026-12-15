@@ -248,7 +248,7 @@ responses, relevant page text, tool calls, browser-agent actions, feedback, and
 task outcome information for evaluation, development, improvement, fine-tuning,
 training, safety, and browser-automation research. Screenshots and uploaded
 images may be processed to answer the request. Ordinary Compass improvement
-records exclude image bytes, base64 media and image URLs. For eligible clicks,
+records exclude image bytes, base64 media and image URLs. For eligible actions,
 the same Help Improve setting also covers masked images as described below. The extension
 sends the current preference, stable conversation id, and an allowlisted
 generation label with every WebBrain Compass model request. It never attaches
@@ -256,20 +256,21 @@ those collection fields to local or bring-your-own providers.
 
 #### Masked screenshots for training
 
-On eligible Chrome and Firefox profiles, **Help Improve WebBrain** also
-covers masked screenshots taken before and after selected Compass clicks.
-The extension reads the existing preference without changing it on upgrade.
-Only profiles provisioned for visual collection can submit examples.
-Masking can miss personal details.
+In Chrome and Firefox, the existing **Help Improve WebBrain** preference
+covers paired, masked screenshots even when signed out of WebBrain Cloud. Upgrading
+does not write a new setting. The selected model can be Compass, Companion,
+OpenRouter, OpenAI or another provider. This does not enable text sharing for
+other providers. Masking can miss personal details.
 
-Only eligible Compass Act runs in Vision mode can contribute. WebBrain reuses
-the viewport that informed one model click and its settled follow-up screen.
-The feature takes no extra screenshots and does not record ordinary browsing.
-It skips mixed batches, other providers, ambiguous or stale targets, user
-intervention, private tabs, sensitive tasks and pages, and local Strict Secret
-Mode. Managed browsers need separate platform authorization and a per-run ID.
-Their existing Strict Secret Mode stays enabled. Private results, task memory
-and saved workflow runs are excluded.
+Only selected Act operations qualify. Vision reuses a model frame and the
+follow-up screen. A single DOM click, text entry, option selection or checkbox
+change can instead capture the active tab before and after the action. Several
+verified edits in one visible form can share a pair if every value still
+matches at the end. That comparison stays on the device. Mixed
+batches, ambiguous targets, ordinary browsing, private tabs, sensitive tasks
+and pages, private results, task memory and local Strict Secret Mode are
+excluded. Managed browsers keep Strict Secret Mode and require a platform
+run binding.
 
 Two isolated checks around each capture must agree on the document, viewport,
 controls and masks. Visible text, images and form field contents are covered
@@ -283,9 +284,17 @@ A dispatch alone has unknown outcome. Confirmed navigation tied to the click
 or a matching control state transition can establish click success. This does
 not verify task completion.
 
-The extension sends to `/v1/improvement/visual-actions` on the official Compass
-API or the managed WebBrain platform, with the existing conversation and
-device identifiers. It checks consent again before upload. Only masked copies
+Local Chrome and Firefox profiles send selected examples to
+`https://webbrain.cloud/api/improvement/extension-visual-actions` without
+checking a Cloud account or sending cookies, bearer tokens or model keys.
+For rate limits and withdrawal, the extension sends a pseudonymous hash
+derived from its existing device identifier, scoped to visual collection.
+This can link examples from the same profile across runs and login changes.
+The server validates each action and signs the request to Compass.
+Managed browsers use
+the platform session credential and `/v1/improvement/visual-actions`. The model
+provider never receives this upload or its authorization headers. The extension
+checks consent again before upload. Only masked copies
 enter the in-memory queue, limited to two waiting and one active. There is no
 image retry or persistent training outbox. Managed chat and terminal requests
 can carry the platform-issued run ID to distinguish authorized runs.

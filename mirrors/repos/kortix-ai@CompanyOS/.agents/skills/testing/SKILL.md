@@ -150,6 +150,10 @@ An API performance change reports a measured before/after from
 `apps/api/scripts/prompt-latency-bench.ts`. The runbook and the baseline are
 in `references/api-latency-baseline.md`.
 
+For changes to session `/workspace` storage, see the [Workspace Volume cutover
+check](references/workspace-volume-cutover.md). Its opt-in provider check needs
+an explicitly designated synthetic org, region and template.
+
 ## Where tests run: one tree, one run
 
 The philosophy is in `AGENTS.md` ("Testing philosophy"). A pull request into

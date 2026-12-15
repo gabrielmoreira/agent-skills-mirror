@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `different-ai/openwork` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
+Mirror of `different-ai/openwork` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `different-ai/openwork` — 26 default patterns, 0 followed patterns, 
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 22 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,23 +64,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`.opencode/skills/drive-desktop-cdp/SKILL.md`](.opencode/skills/drive-desktop-cdp/SKILL.md) |
 | 4 | ✓ | [`.opencode/skills/dry-run-a-risky-change/SKILL.md`](.opencode/skills/dry-run-a-risky-change/SKILL.md) |
 | 5 | ✓ | [`.opencode/skills/fake-model-faults/SKILL.md`](.opencode/skills/fake-model-faults/SKILL.md) |
-| 6 | ✓ | [`.opencode/skills/open-a-pr/SKILL.md`](.opencode/skills/open-a-pr/SKILL.md) |
-| 7 | ✓ | [`.opencode/skills/run-tests/SKILL.md`](.opencode/skills/run-tests/SKILL.md) |
-| 8 | ✓ | [`.opencode/skills/verify-openwork/SKILL.md`](.opencode/skills/verify-openwork/SKILL.md) |
-| 9 | ✓ | [`.opencode/skills/write-a-spec/SKILL.md`](.opencode/skills/write-a-spec/SKILL.md) |
-| 10 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 11 | ✓ | [`ee/apps/den-web/AGENTS.md`](ee/apps/den-web/AGENTS.md) |
-| 12 | ✓ | [`ee/apps/den-web/CLAUDE.md`](ee/apps/den-web/CLAUDE.md) |
-| 13 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/connect-openwork-mcp/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/connect-openwork-mcp/SKILL.md) |
-| 14 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/install-openwork/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/install-openwork/SKILL.md) |
-| 15 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-slack/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-slack/SKILL.md) |
-| 16 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-team/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-team/SKILL.md) |
-| 17 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/workspace-guide/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/workspace-guide/SKILL.md) |
-| 18 | ✓ | [`ee/apps/landing/public/llms.txt`](ee/apps/landing/public/llms.txt) |
-| 19 | ✓ | [`ee/apps/mobile-ios/AGENTS.md`](ee/apps/mobile-ios/AGENTS.md) |
-| 20 | ✓ | [`examples/agent-plugins/openwork-connect/skills/openwork-connect/SKILL.md`](examples/agent-plugins/openwork-connect/skills/openwork-connect/SKILL.md) |
-| 21 | ✓ | [`infra/terraform/AGENTS.md`](infra/terraform/AGENTS.md) |
-| 22 | ✓ | [`infra/terraform/MODULE_CONTRACT.md`](infra/terraform/MODULE_CONTRACT.md) |
+| 6 | ✓ | [`.opencode/skills/gateway-ip-changes/SKILL.md`](.opencode/skills/gateway-ip-changes/SKILL.md) |
+| 7 | ✓ | [`.opencode/skills/open-a-pr/SKILL.md`](.opencode/skills/open-a-pr/SKILL.md) |
+| 8 | ✓ | [`.opencode/skills/run-tests/SKILL.md`](.opencode/skills/run-tests/SKILL.md) |
+| 9 | ✓ | [`.opencode/skills/verify-openwork/SKILL.md`](.opencode/skills/verify-openwork/SKILL.md) |
+| 10 | ✓ | [`.opencode/skills/write-a-spec/SKILL.md`](.opencode/skills/write-a-spec/SKILL.md) |
+| 11 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 12 | ✓ | [`ee/apps/den-web/AGENTS.md`](ee/apps/den-web/AGENTS.md) |
+| 13 | ✓ | [`ee/apps/den-web/CLAUDE.md`](ee/apps/den-web/CLAUDE.md) |
+| 14 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/connect-openwork-mcp/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/connect-openwork-mcp/SKILL.md) |
+| 15 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/install-openwork/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/install-openwork/SKILL.md) |
+| 16 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-slack/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-slack/SKILL.md) |
+| 17 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-team/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/set-up-openwork-team/SKILL.md) |
+| 18 | ✓ | [`ee/apps/landing/public/.well-known/agent-skills/workspace-guide/SKILL.md`](ee/apps/landing/public/.well-known/agent-skills/workspace-guide/SKILL.md) |
+| 19 | ✓ | [`ee/apps/landing/public/llms.txt`](ee/apps/landing/public/llms.txt) |
+| 20 | ✓ | [`ee/apps/mobile-ios/AGENTS.md`](ee/apps/mobile-ios/AGENTS.md) |
+| 21 | ✓ | [`examples/agent-plugins/openwork-connect/skills/openwork-connect/SKILL.md`](examples/agent-plugins/openwork-connect/skills/openwork-connect/SKILL.md) |
+| 22 | ✓ | [`infra/terraform/AGENTS.md`](infra/terraform/AGENTS.md) |
+| 23 | ✓ | [`infra/terraform/MODULE_CONTRACT.md`](infra/terraform/MODULE_CONTRACT.md) |
 
 ---
 

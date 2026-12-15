@@ -33,7 +33,7 @@ For a revision: [what to change and what to preserve]
 
 ## Write and revise
 
-- Write like a knowledgeable colleague explaining at a whiteboard. Use concrete subjects and verbs, build from simple to detailed and use headings that track the reader's questions ("What happens when a node fails?"). Keep diagrams consistent with the terminology in the text. Keep prose paragraphs on natural single lines.
+- Write like a knowledgeable colleague explaining at a whiteboard. Use concrete subjects and verbs, build from simple to detailed and use headings that track the reader's questions ("What happens when a node fails?"). Keep diagrams consistent with the terminology in the text. Remove filler and repetition, but keep the context, conditions and examples the reader needs; explain terms and identifiers they may not know, and do not compress ideas into shorthand. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "The cache is invalidated" leaves open which cache, by what and with what effect; "When a record changes, the write service deletes that record's entry from the regional cache, so the next read fetches it from the database" makes it clear. Mark illustrative scenarios and figures as such.
 - In a substantive rewrite, preserve accurate explanations, diagrams and citations while correcting the model and its terminology. In a focused revision, change the affected explanation and every place the changed concept is relied on; leave unrelated content intact.
 

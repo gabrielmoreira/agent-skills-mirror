@@ -9,7 +9,7 @@ change into the flash and out of it are both large, so neither is TIMES its neig
 its neighbours by that much while they agree with each other. Holds: every stretch of 0.5 s or more in which no frame
 differs from the one before by more than 0.35 (stills.py's rule), in seconds at the film's own rate. Change is the mean
 absolute difference between frames, grey, 0 to 255, at 480 x 270, and the film is decoded once for both. Loudness:
-integrated LUFS and true peak of the sound (lean.loudness, what vd sound reports), judged by lean.level_faults:
+integrated LUFS and true peak of the sound (lean.loudness, what vd sound reports), checked by lean.level_faults:
 -15 LUFS within 1 either way, true peak under -1 dB, the one target vd sound and the pages hold too.
 
 A scan never fails anything: it prints one SCAN block, a line starting `fix before anyone watches:` for each pop (a pop

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.8.4] - 2026-12-15
+
+### 🐛 修复
+
+- **88API 注册链接换域名**：README 横幅、品牌名、注册链接和安装器的跳转都从 `88api.ai` 改为 `https://88api.net/sign-up?aff=hH2T`。原链接打开后停在 88api.ai，进不了注册页。
+
+---
+
+## [3.8.3] - 2026-12-15
+
+### 🔄 变更
+
+- **88API 换物料**：改用对方提供的正式横幅（`assets/sponsors/88api.jpg`，1280×529），替换原先的方形 logo；名称改为「88API Token聚合平台」；README 和安装器的注册链接都换成 `https://88api.ai/sign-up?aff=hH2T`；README 换上新的介绍，并附官网 88api.net。请求地址不变。
+
+---
+
+## [3.8.2] - 2026-12-15
+
+### ✨ 新功能
+
+- **88API 赞助商**（排在 ModelGo 之后，PackyCode / APIMart 保留）：README 赞助区新增 88API；`init` Step 1 和菜单的 API 配置里可以选 88API，Base URL 自动填 `https://api.88api.net`，用户只需填 Key。选择接入 Codex 时注册 `[model_providers.88api]`：`base_url=https://api.88api.net/v1`，`env_key=API88_API_KEY`。和其他赞助商一样，只注册不启用，默认不切换 Codex 当前的 provider。
+
+---
+
 ## [3.8.1] - 2026-12-12
 
 > **升级须知**：DeepSeek Harness 用户更新后重新运行 `npx ccg-workflow@latest dsh install --profile <配置档>`，再重启 dsh。

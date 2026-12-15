@@ -1,8 +1,8 @@
 ---
 title: Drive-style Access Plan — one access model for workspace config and Files, for people, teams and agents
-status: in progress (started 2026-12-10); A0 to A7 are on dev behind the hidden flag, off on every workspace; left: the security review (A8.3), docs (A8.4), the speed measurement (A5.4), one prod folder backfill (A2.15) and the fold into `config_volume` (A8.5, needs the owner's go)
+status: in progress (started 2026-12-10); A0 to A7 are on dev behind the hidden flag, off on every workspace; the security review (A8.3) and the speed measurement (A5.4) are done; left: the dev run of the matrix (A8.2), one prod folder backfill (A2.15, waits for a release cut from `dev`), the public user guide (A8.4) and the fold into `config_volume` (A8.5, needs the owner's go)
 owner: Dimitrije; canonical branches `drive-access-plan`, `drive-access-a0` to `drive-access-fold`, one per pull request
-updated: 2026-12-14 (AD48 to AD57; the role, level and folder matrix of A8.2 passes)
+updated: 2026-12-14 (AD48 to AD76; the security review of A8.3 fixed 12 findings, and the reviews of its pull request 41 more, and my own passes over the sibling routes 14 more)
 ---
 
 # Drive-style Access Plan
@@ -80,7 +80,7 @@ A task id in a code comment or a pull request (`A0.2`, `A5.5`) is `<phase>.<task
 
 ## State
 
-- Decisions: `decisions.md` (M1 to M5, AD1 to AD39), the full log with what refined or superseded each one.
+- Decisions: `decisions.md` (M1 to M5, AD1 to AD76), the full log with what refined or superseded each one.
 - Tasks: the tracker and the doc of each phase are on the team's Miro board "Config Volume Plan", in the "Drive-style Access Plan" area left of the Config Volume Plan. The board is the task state.
 
 ### Shipped on dev (behind `path_access`, off on every workspace)
@@ -103,6 +103,59 @@ A task id in a code comment or a pull request (`A0.2`, `A5.5`) is `<phase>.<task
 | #14199 | A2.9 one `/Agents` folder for definitions and Bot folders |
 | #14200 | A2.10 Files folders shared with people and teams |
 | #14202 | A5.2 API half: a grant change reaches running boxes |
+| #14209 | A6 the CLI: sharing, suggestions, push to the config volume |
+| #14212, #14218 | A7.5, A2.11 write changes an agent's skills; the gates ask the level first |
+| #14215 | A4.5 git is admin-only |
+| #14401 | A2.12 general access per top folder |
+| #14402, #14411, #14424 | an agent's connector rules live in its file |
+| #14423, #14471 | A4.6 to A4.9 a session's own suggestions; every read surface by level |
+| #14430, #14433, #14450, #14470 | folder grants only through the Drive routes; a member's own folder; small gaps |
+| #14443, #14465, #14415 | A6 web: share dialog, suggestions, file history |
+| #14462, #14489 | A5.5, A6.7 a person picks which of their files a session sees |
+| #14490 | A2.17 a new workspace starts closed; an agent reads its own file |
+| #14491 | A5.4 the facts of a config view and of an access change |
+| #14499 | A8.1 an agent saves config from a session |
+| #14501 | A8.3 the fixes of the security review |
+
+### Speed (A5.4, measured 2026-12-13 and 2026-12-14)
+
+A local API against real Platinum boxes and volumes, flag on against flag off.
+
+| What | Off | On | Gate |
+|---|---|---|---|
+| The box loads its config at a start (p50 / p95, 15 starts each) | 284 / 354 ms | 287 / 329 ms | at most 400 ms: met |
+| Session ready (p50) | 2,566 ms | 2,558 ms | no regression: met |
+| One config save (p50 / p95, 25 saves, second run) | 1,235 / 1,526 ms | 1,253 / 1,576 ms | no regression: met |
+| A removed share reaches a running box (p50 / max, 10 times) | none | 14.3 / 28.3 s | at most 90 s: met |
+
+- The files leave the disk: a running box held 171 skill files after a share of `/Skills`, and 0 when its new release arrived 26.9 s after the share was removed.
+- The switch of a workspace with 1,502 config files took 1.6 s.
+
+### Known limits (accepted until the flag folds, A8.5)
+
+- A file that breaks the config: the 422 `MANIFEST_INVALID` of a save names the broken imported file, also to a session that cannot read it.
+- Deleting a workspace as its owner leaves another member's private session computer running.
+- The git proxy caches an approval for 30 s, so a person who loses admin keeps git that long.
+- An agent's key (no session) cannot use Files: 404.
+- An agent that suggests a blind change to another agent's file learns from the reason (write or manage) whether it guessed that file's permission lines.
+- Not covered by the security review: the Platinum side of the config volume, connector gateway tools, workspace copies and transfers, and region moves.
+
+### Open questions for the owner
+
+- An agent with an explicit write share still needs the **Configure other agents** rule to save (403 `agent_boundary`). Should the share be enough?
+- A Manager manages every Files folder by role, also one nobody shared with them. Keep it, or limit it to owners and admins?
+
+## Draft release note (A8.4, for the release that folds the flag)
+
+> **Share agents, skills and config like files**
+>
+> Every agent, skill and config file now has its own access, next to your Files. Share one with a person, a team or an agent: they can read it, edit it, or manage it.
+>
+> - **People and agents follow the same rule.** What nobody shared with you, you do not see. An agent's computer holds only the files that agent may read.
+> - **Read access still lets you help.** Save a change to a file you can read, and it becomes a suggestion that someone with write access accepts.
+> - **Admins keep full control.** Owners and admins see and manage everything, and only they use git.
+>
+> Nothing changes on day one in a workspace you already have: everyone keeps the access they have today, and an admin can narrow it folder by folder. New workspaces start closed.
 
 ## Related
 

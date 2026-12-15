@@ -387,6 +387,12 @@ deleted folder does (what it holds moves up a level). An artifact you took out o
 the top level of your library on the site, unless it was moved elsewhere there since. Its sharing is the site's: set it in its Share dialog or from the
 computer. Stopping it makes the folder yours alone again; it stays in your library on the site.
 
+Where an artifact you publish from your computer sits on the site is the site's: publishing it, the updates your
+computer sends and your computer connecting again never move it, so a **Move to** on the site stays. Two things do:
+sending again a folder you shared from your computer puts back in that folder each artifact it still holds on your
+computer, wherever it was moved on the site; and unpublishing an artifact and publishing it again puts it at the top
+level of your library there.
+
 ### What a shared folder gives
 
 - **What is in it follows it.** A person with a role on a folder has the same role on every artifact and folder inside,
@@ -436,17 +442,20 @@ else put in goes back to the top level of its owner's list when the folder was a
 - A guest of a folder sees the folder's artifacts but not the library page, search or the **Trash**.
 - Adding someone to a folder does not send them an e-mail, and a plugin that sends invitations is not told (see
   [Plugins](plugins.md#guarded-actions)); tell them the folder's address.
-- The site's MCP tools and an agent publishing with `library_folder` cannot place an artifact directly in a site
-  folder. After publishing, use **Move to** in the library.
+- An agent connected to the site files only your own artifacts, and only into or out of folders that no one else can
+  open: a move (or a new artifact in a folder) that would change who can open the artifact is refused, and you do it
+  with **Move to** in the library, where you see who gains or loses access. An agent does not make, rename, delete or
+  share site folders.
 
 ## Agents
 
 Folders are yours to arrange: an agent does not file artifacts in folders unless you ask. `Artifact {action: "list"}`
-gives each artifact's `library_folder` (its id and its path of names). The agent's `Artifact` tool has one folder
-parameter, `library_folder` (a folder id, `fld_…`), for making an artifact in a folder you named or whose page you made
-it from (`Artifact {action: "publish", type_url, title, library_folder}`); it is not where the files go (that is
-`folder`), it works on this computer's library only (a site's tools do not take it), and a folder that does not exist
-is refused before anything is made. Arranging (making, moving, renaming, describing folders) goes through
+gives each artifact's `library_folder` (its id and its path of names), and `{action: "list", scope: "folders"}` lists
+your folders. The agent files an artifact with `Artifact {action: "move", url, library_folder}` (a folder id, `fld_…`,
+or `top`; `from` makes it move only if the artifact is still where the agent thinks), and makes one in a folder you
+named or whose page you made it from with `Artifact {action: "publish", type_url, title, library_folder}`. This is
+not where the files go (that is `folder`), and a folder that does not exist is refused before anything is made or
+moved. On a site the same calls work, with the limits above. Arranging (making, moving, renaming, describing folders) goes through
 `open-artifacts folder …` or the daemon's Library API (`folders`, `folders.create`, `folders.update`, `folders.delete`,
 `folders.move`, `folders.suggestions`, and `folderId` of `artifacts.create`). Inside an agent's session, sharing a
 folder, stopping it, leaving things out of its share and `follow auto` are refused, a move is never asked and never

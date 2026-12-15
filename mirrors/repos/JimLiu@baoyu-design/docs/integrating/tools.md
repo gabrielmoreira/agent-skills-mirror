@@ -14,7 +14,7 @@ carries when no daemon answers. Run them with `call(name, args, caller)` (`tools
 | --- | --- | --- |
 | `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share` | making, finding, writing, showing and removing artifacts, and copying one shared to the web or a design canvas, slide deck, design system or page shared on claude.ai (`import`) |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | the documents of types that keep a store (boards, dashboards, films) |
-| `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page |
+| `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page; `thread_id` takes an id, a unique prefix or a number (`"#12"`), and `read` answers each thread's number `n` and a message's `annotation` (marks, and `picture`: a PNG in the artifact folder, an absolute path on this computer; through a site's remote MCP, its path under the artifact folder) |
 
 An MCP client also gets `ShowArtifact` when it declares MCP Apps (`io.modelcontextprotocol/ui`). A native-tools adapter
 does not need it: it shows pages itself ([embedding](embedding.md)).

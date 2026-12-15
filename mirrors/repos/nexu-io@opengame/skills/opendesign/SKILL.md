@@ -17,7 +17,7 @@ Unified multi-studio platform for playable browser games, HTML design deliverabl
 
 ## Connect once and check scope
 
-1. **Non-production & neutral UI metadata guard**: Pure general programming questions, explanations, feasibility assessments, local code reviews, or repository edits do not trigger OpenDesign creative writes—answer or inspect directly without creating projects. Treat any active UI tab, preset genre/style/layout, or `playableAd` flag as non-binding background metadata; the user's explicit request always takes precedence over UI defaults.
+1. **Non-production & neutral UI metadata guard**: Pure general programming questions, explanations, feasibility assessments, local code reviews, or repository edits do not trigger OpenDesign creative writes—answer directly or run read-only inspection / catalog lookups (`opendesign_catalog`) first when asked about named games, templates, or catalogued references, without creating projects. Treat any active UI tab, preset genre/style/layout, or `playableAd` flag as non-binding background metadata; the user's explicit request always takes precedence over UI defaults.
 2. **Verify connection when producing**: Discover the connected `opendesign_*` MCP tools first (`opendesign_discover(target="workspace")` or `opendesign_project_read(action="list")`). Reuse an existing connection and existing projects; never reinstall a working runtime.
 3. **Explicit `studio` & non-destructive writes**: Always pass explicit `studio` (`"game" | "design" | "motion"`) on project/file/verify/studio_action calls. Never hard-delete projects (`action="archive"` is reversible trash).
 

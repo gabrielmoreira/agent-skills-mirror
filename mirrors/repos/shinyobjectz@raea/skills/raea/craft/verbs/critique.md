@@ -6,7 +6,7 @@ piece: the render's own check (`raea check`) is the only check.
 ## How
 - Watch the export once, all the way through, at the size it ships, with sound. Then pull stills at the moments that
   matter and look at them together.
-- Judge it against the brief (`believe:`, `audience:`), the person's taste, the mode's guide and the floor, with the
+- Weigh it against the brief (`believe:`, `audience:`), the person's taste, the mode's guide and the floor, with the
   questions below.
 - Read the render's check (OUT.check.json) for what was measured. Its findings are facts: a P0 or P1 among them is
   never argued with.
@@ -43,8 +43,8 @@ A piece's music is one instrumental bed from `raea gen music` (`motion/music`). 
 - **More than one.** A second track, a sting or a riser added to fix the first. Make the one bed better instead.
 
 ## Decide
-- Judge against the brief and the mode first, and the person's taste second. Your own taste is the easy default.
-- Judge severity: would the audience notice this? If not, it is P2 or below, however much it bothers you.
+- Weigh it against the brief and the mode first, and the person's taste second. Your own taste is the easy default.
+- Rank severity: would the audience notice this? If not, it is P2 or below, however much it bothers you.
 - Rank the few that matter most. Thirty equal notes give the next pass nothing to act on.
 
 ## Write it down
@@ -72,4 +72,4 @@ A piece's music is one instrumental bed from `raea gen music` (`motion/music`). 
 - The critique was written from the code or the plan, not from the render.
 - Every issue is P2, so nothing is fixed first.
 - A fix sanded off the strongest moment, because nobody named it.
-- A clean `raea check` was read as the piece being good. The check finds defects; it doesn't judge the work.
+- A clean `raea check` was read as the piece being good. The check finds defects; it doesn't weigh the work.

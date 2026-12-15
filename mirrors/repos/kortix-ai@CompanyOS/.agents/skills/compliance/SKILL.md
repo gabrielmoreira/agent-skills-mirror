@@ -1,6 +1,6 @@
 ---
 name: compliance
-description: "Customer-facing compliance duties that code runs: EU data residency for every new service and the EU data boundary it must tell, the subprocessor list and its automatic 30-day DPA notice, Terms of Service changes, customer logo use (publicity), and the audit evidence it leaves. Load WHENEVER you add an external service, vendor, API host or cloud region that receives customer data, or change apps/api/src/accounts/data-boundary.ts. Load WHENEVER you add, remove or change a subprocessor (a new model provider, host, email or analytics vendor), route customer data to a new third party, touch apps/web/.../legal/subprocessors, packages/shared/src/subprocessors.ts or apps/api/src/billing/services/subprocessor-notices.ts, the Terms of Service text or packages/shared/src/terms.ts, or need proof for an auditor that customers were notified. Load too for staff access to a customer account: act-as impersonation, 'Open as admin', and its audit trail; and for a penetration test report: the status of each finding and the risks Kortix accepts. Load too for the 90-day deletion of a terminated account's data (the retention backstop, kortix.retention_erasures, RETENTION_ERASURE_MODE) and its monthly evidence. Load too for the Google OAuth verification of the Kortix Google connectors: a Google scope change, the privacy policy's Google user data section, the demo video, the yearly CASA security assessment. Load too for DPA signing: the Documenso link in Workspace settings › General › Compliance, the DPA template and its direct link, a new DPA version."
+description: "Customer-facing compliance duties that code runs: EU data residency for every new service and the EU data boundary it must tell, the subprocessor list and its automatic 30-day DPA notice, Terms of Service changes, customer logo use (publicity), and the audit evidence it leaves. Load WHENEVER you add an external service, vendor, API host or cloud region that receives customer data, or change apps/api/src/accounts/data-boundary.ts. Load WHENEVER you add, remove or change a subprocessor (a new model provider, host, email or analytics vendor), route customer data to a new third party, touch apps/web/.../legal/subprocessors, packages/shared/src/subprocessors.ts or apps/api/src/billing/services/subprocessor-notices.ts, the Terms of Service text or packages/shared/src/terms.ts, or need proof for an auditor that customers were notified. Load too for staff access to a customer account: act-as impersonation, 'Open as admin', and its audit trail; and for a penetration test report: the status of each finding and the risks Kortix accepts. Load too for the 90-day deletion of a terminated account's data (the retention backstop, kortix.retention_erasures, RETENTION_ERASURE_MODE) and its monthly evidence. Load too for the Google OAuth verification of the Kortix Google connectors: a Google scope change, the privacy policy's Google user data section, the demo video, the yearly CASA security assessment. Load too when you add or change an API route that accepts a file upload: the upload type policy (CASA 5.2.1). Load too for DPA signing: the Documenso link in Workspace settings › General › Compliance, the DPA template and its direct link, a new DPA version."
 ---
 
 # Compliance
@@ -380,6 +380,17 @@ and when and how it rotates, including the master key `API_KEY_SECRET`
 (`API_KEY_SECRET_PREVIOUS` plus `apps/api/scripts/rotate-master-key.ts`):
 [references/key-management.md](references/key-management.md). It is the
 developer evidence for CASA 4.1.3.
+
+## Upload type policy (CASA 5.2.1)
+
+Every route that takes file bytes checks them with one module,
+`packages/shared/src/upload-types`: one allowlist per upload surface, a
+magic-byte check that the bytes match the name, and a refusal of programs
+and installers by name, declared type and content. A refusal is HTTP 415 with
+`code` `upload_type_blocked`, `upload_content_mismatch` or
+`upload_type_not_allowed`. The policy, every upload surface, the exempt paths
+and how stored files are served: [references/upload-type-policy.md](references/upload-type-policy.md).
+A new upload route calls the module and gets a row there.
 
 ## Session cookie (CASA 2.3.2)
 

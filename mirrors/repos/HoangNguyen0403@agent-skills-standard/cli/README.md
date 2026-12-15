@@ -12,9 +12,9 @@ npx agent-skills-standard@latest sync   # install skills
 
 ## Prerequisites
 
-- **Consumer CLI (`ags`)**: Supported Node 22 LTS `>= 22.13` on the 22.x line, or a newer supported LTS. Supported means the exact declared dependency intersection `^22.13.0 || >= 23.5.0` (`commander` 15 declares `>= 22.12.0`, `inquirer` 14 declares `>= 23.5.0 || ^22.13.0 || ^20.17.0`); the CLI `package.json` declares no `engines` field of its own, so intermediate Node versions are not covered by a declared supported range.
-- **Repository Root & Tooling**: The root `package.json` _declares_ `node: ">= 20.0.0"` and `pnpm@10.0.0`. That is a manifest declaration for root scripts only, not evidence that the CLI or website build supports Node 20.
-- **Contributors & Website**: See [CONTRIBUTING.md](../CONTRIBUTING.md) for full developer requirements (supported Node 22 LTS or newer supported LTS, pnpm `10+`).
+- **Consumer CLI (`ags`)**: Supported Node `^22.22.2 || ^24.15.0 || >=26.0.0`. The CLI `package.json` declares `node: "^22.22.2 || ^24.15.0 || >=26.0.0"`, which is `inquirer` 15's exact range (`commander` 15 declares the wider `>= 22.12.0`). Node 20, 23 and 25 are not covered by the declared supported range.
+- **Repository Root & Tooling**: The root `package.json` _declares_ `node: "^22.22.3 || ^24.15.0 || >=26.0.0"` and `pnpm@10.0.0`. The 22.22.3 patch floor comes from `@nestjs/schematics` 12.0.17, so the workspace root is stricter than the published CLI.
+- **Contributors & Website**: See [CONTRIBUTING.md](../CONTRIBUTING.md) for full developer requirements (workspace root Node `^22.22.3 || ^24.15.0 || >=26.0.0`, pnpm `10+`).
 
 ### Release and PATH Notes
 
@@ -45,7 +45,11 @@ The result: your AI agent reads `AGENTS.md`, follows the router to the right cat
 
 `cli/src/commands/__tests__/SyncCommandEditorLayout.spec.ts` runs a real `ags sync` in an isolated temporary project for every provider in `cli/src/capabilities/agentCapabilities.ts`: Cursor, Trae, Claude Code, GitHub Copilot, Antigravity, Codex, OpenCode, Gemini, Roo Code, Windsurf, and Kiro. It checks installed skill bodies (including Kiro's flattened layout), category indexes for nested layouts, workflow/specialist outputs, and the MCP `load_skills_for_files` result. It does not cover rule/bridge files, hook files, or live editor discovery.
 
-These are **installation checks only**. They prove what `ags sync` writes and what the MCP scanner reads; they do not launch an editor or verify live editor discovery. Kiro's flattened skill-body checks pass. The expected-failing checks are Kiro MCP lookup (flattened packaging plus dropped `metadata.triggers`), the Copilot/OpenCode MCP discovery gaps, and copying nested category indexes between mixed-layout agents.
+These are **installation checks only**. They prove what `ags sync` writes and what the MCP scanner reads; they do not launch an editor or verify live editor discovery. Kiro's flattened skill bodies and MCP lookup pass, as do the Copilot/OpenCode discovery paths. The expected-failing check is copying nested category indexes between mixed-layout agents.
+
+### Kiro upgrade note
+
+Kiro skills installed before this change have no `metadata.triggers`, so MCP file routing cannot match them. Re-run `ags sync` to refresh unmodified Kiro skills. If you edited a Kiro skill, sync keeps your bytes; run `ags sync --force <path>` to regenerate that skill with triggers.
 
 ---
 
@@ -82,9 +86,9 @@ These are **installation checks only**. They prove what `ags sync` writes and wh
 
 Sync and skill-selection apply serialize cooperating writers through `.ags/routing-sync.lock`. A second writer is refused with the holder's pid and start time, plus whether that pid is still running on this host.
 
-- `Ctrl-C` (`SIGINT`) or `SIGTERM` releases the lock before the process exits; the lock and install epoch are also released on normal completion or failure.
-- After a forced kill (`SIGKILL`), power loss, or CI cancellation that skips cleanup, confirm that no `ags sync` or skill-selection apply process is running, then delete the stale `.ags/routing-sync.lock` and rerun `ags sync`. The CLI never deletes a lock automatically.
-- `.ags/routing-manifest.json`, `.ags/routing-epoch`, and their temporary files are ignored through `.ags/.gitignore`; `.ags/backups/` remains ignored too.
+- `Ctrl-C` (`SIGINT`) or `SIGTERM` withdraws the shadow routing candidate and releases the lock before the process exits; the lock and install epoch are also released on normal completion or failure. SIGTERM delivery is POSIX only: Windows has no catchable SIGTERM, so a forced Windows termination behaves like a killed process below.
+- After a forced kill (`SIGKILL`), power loss, or CI cancellation that skips cleanup, confirm that no `ags sync`, `ags uninstall`, or skill-selection apply process is running, then delete the stale `.ags/routing-sync.lock` and rerun `ags sync` or `ags uninstall`. The CLI never deletes a lock automatically.
+- `.ags/routing-manifest.json`, `.ags/routing-epoch`, `.ags/routing-sync.lock`, and their temporary files are ignored by a marked `# >>> ags managed` block in `.ags/.gitignore`; `.ags/backups/` remains ignored too. Guarantee: deleting a managed line inside that block records a `#- line` tombstone in the block, so the opt-out is committed and survives fresh clones and CI; newly shipped managed lines are added once. A malformed block (for example a lone start or end marker) makes ags warn once and leave the file untouched; deleting both markers makes ags warn once and re-add the default block; a non-regular or symlinked target is skipped after one warning. `.ags/.gitignore` itself is user-visible configuration and is never deleted.
 
 > [!WARNING]
 > **First-use check, observed 2026-11-03:** `@latest` resolved to published `2.6.6`. An isolated global install and `ags init` (Next.js/Codex template, MCP disabled) succeeded, but the follow-up `ags sync` was rejected because the configured category refs `common-v2.9.3` and `quality-engineering-v1.6.2` were unavailable; no native agent assets or `.skills-lock.json` were installed, and the CLI exit code was not captured. Separately, the `specialists` ref `v1.5.2` was unavailable, and native export completeness is unverified. This is a dated record of that attempt, not a forecast for other releases: check `ags --version` on your install, and use [GitHub Issues](https://github.com/HoangNguyen0403/agent-skills-standard/issues) if sync fails.
@@ -124,6 +128,7 @@ Sync and skill-selection apply serialize cooperating writers through `.ags/routi
   - Keeps user-edited files byte-identical.
   - Automatically creates a backup of removed files and `.skills-lock.json` before deleting.
   - `--all` removes all owned files, cleans MCP and hook registrations, clears `AGENTS.md` index block, and deletes `.skills-lock.json`. `CLAUDE.md` and `.skillsrc` are left unchanged.
+  - Uninstall leaves `.ags/routing-epoch` (if present) and the managed block in `.ags/.gitignore` in place; both are shared project state, not installed files, and ags warns about them instead of deleting them.
   - Non-interactive environments without `--yes` exit 1 with a preview.
 
 ### Verification: `ags verify`
@@ -209,7 +214,31 @@ mcp:
   enabled: true
   scope: project # project | user | snippets-only | disabled
   prompted: true # set to false to be re-asked next sync
+
+# MCP package-aware routing (on by default; MCP-only, no effect on sync output)
+routing:
+  package_aware: true
+  packages: # optional explicit overrides; longest path wins
+    - path: packages/api
+      frameworks: [nestjs]
 ```
+
+The shadow routing candidate binds this policy: changing `routing.package_aware` or `routing.packages`
+makes `get_routing_status` report `stale` until the next `ags sync` republishes. Absent `routing` and
+an explicit `package_aware: true` with no packages are equivalent; key and list order do not matter.
+Candidates published before schema v3 read as `unsupported`, never `valid`. The same applies across versions: an older MCP server that predates schema v3 reports a current candidate as `unsupported`.
+
+`routing.package_aware: false` restores #400's merged `load_skills_for_files` output, including its
+manifest-based Angular SSR correction and no Package context block. `routing.packages` overrides package evidence for files
+under the given project-relative path; without it the MCP reads `dependencies`, `devDependencies`,
+`peerDependencies` and `optionalDependencies` of the nearest `package.json`. Only `nestjs`, `nextjs`,
+`react`, `react-native` and `angular` are gated; uncertain packages keep every legacy category.
+Angular evidence is path-wide, so a package-based monorepo that declares Angular only at its root
+keeps Angular guidance in every nested package and is not corrected like a plain package. A package
+with dependencies but no Angular evidence anywhere on the path loses the whole Angular category; a
+manifest with no dependency sections is uncertain and keeps everything. Package lookup requires the packaged native ingress; hosts without it
+(Windows, musl) return the full legacy set, so the plain-package correction does not apply there
+yet. Generated `_INDEX.md` files stay repository-wide regardless of this setting.
 
 A project without pins gets `workflows_ref` and `specialists_ref` written once to `.skillsrc` on first sync from the registry's latest releases (`--dry-run` never writes them). If the registry does not publish releases, sync falls back to the default branch with a warning.
 

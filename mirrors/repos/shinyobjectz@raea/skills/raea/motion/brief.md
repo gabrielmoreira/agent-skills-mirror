@@ -103,7 +103,8 @@ export default brief({
         {
           question: "The footage holds 4 usable interviews, not 10: deliver 4 this round?",
           from: "10 unique cuts total", about: "count",
-          // left out until the person answers; then their words and who gave them
+          // left out until a person answers at a stop (ask it there as a [TO CONFIRM] line); then their words and who
+          // gave them. Never an answer you write in a person's name: raea cloud refuses one no person gave
           answer: "Yes, 4 now and the rest after the reshoot", by: "the client's producer",
         },
       ],

@@ -192,8 +192,9 @@ holds. With no context and no way to tell what "this" is, ask which they mean.
 
 ## Comments
 
-A comment is pinned to a moment, a spot or a box in the frame at a moment, or a stretch of the timeline
-(`reference/later.md`, "How reviewers review", maps a pin to a scene and an element). Read the threads
+A comment is pinned to a moment, a spot or a box in the frame at a moment, or a stretch of the timeline, and may carry
+marks drawn on one frame, named by its second, frame number and timecode, with a picture of it (`reference/later.md`,
+"How reviewers review", maps a pin to a scene and an element). Read the threads
 (ArtifactComments `read`), make the changes in one pass, then reply in each thread with what changed and resolve it
 (ArtifactComments `reply` with `resolve: true`). Answer only threads sent to you, and leave one you did not act on
 open, saying why.

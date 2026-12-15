@@ -574,7 +574,12 @@ example a "custom connector" or `mcp add --transport http`), see the app's docum
 What it can and cannot do: there is no picture made on the site. `Artifact {action: "call", name: "snapshot"}` answers
 with a read-only page address valid for 5 minutes (`page_url`, 1440×900) for a client that can open pages itself.
 Exports and PDFs need a person's browser or a connected computer. A browser-based client must call from the app origin
-or an origin listed in `OA_MCP_ORIGINS`.
+or an origin listed in `OA_MCP_ORIGINS`. Library folders: `list` gives each artifact's `library_folder` (the path is
+made of folders the person can see), `list` with `scope: "folders"` lists the person's folders, and `move` files one of
+their own artifacts in a folder or at the top level (`library_folder` on a create too). A move into or out of a folder
+shared with others changes who can open the artifact, so it is refused (`not_granted`): the person does it with
+**Move to** on the site ([Folders on a site](library.md#folders-on-a-site)). The agent does not make, rename, delete or
+share folders there.
 
 Types people published to the site: `Artifact {action: "list", scope: "types"}` and `quickstart` show the ones the
 person may list beside the built-in types, each with `source: "site"`, `published_by`, its `version` and a
@@ -588,6 +593,21 @@ Comments and requests sent to the agent reach a remote MCP client in the next to
 revision `2026-07-28` with the Events extension can have them pushed as `artifact.feedback` events instead: by
 `events/poll`, an `events/stream`, or, when the site offers `webhook`, signed POSTs to a URL. A connection gets the
 feedback on artifacts it read or wrote, once. [MCP events](integrating/mcp-events.md) has the details.
+
+## Comments with marks
+
+A comment someone posts on the site with marks reaches the agent with the same lines as on a computer
+([Comment numbers and marks](integrating/wake.md#comment-numbers-and-marks-n-annotation-and-picture)): `Comment: #n`,
+`Where:`, the marks in words (`Marks (N)`) and `Picture:`. Where the picture can be opened depends on how the agent
+reaches the site:
+
+- **Through a linked computer**, `Picture:` is a PNG in the working copy,
+  `<folder>/_comments/<message id>/marked.png`. The daemon syncs the artifact before it tells the agent, so the file
+  is there when the agent opens it with its own file tools.
+- **Through the site's remote MCP**, `Picture:` (and `picture` in an `artifact.feedback` event) is the path under the
+  artifact folder, `_comments/<message id>/marked.png`: the site has no folder on the agent's computer.
+  `ArtifactComments read` gives the same path, and `Artifact read` of it answers that it is a binary file without
+  showing it. Such an agent works from the marks in words; the person and the others see the picture on the page.
 
 ## Dashboards and their data
 

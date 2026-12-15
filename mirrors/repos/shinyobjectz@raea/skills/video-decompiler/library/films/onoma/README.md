@@ -115,7 +115,7 @@ sound's shape, playing; the camera makes one slow push over the mix (it had pull
 Left as they were, and why: the product arrives after twelve seconds of single words (with the sound on, the first
 second is the premise, and one line-up reader read it from the pictures alone); the name is built twice (its letters
 are the film's tune, and the second time is the sign-off); the colour fields read as a template to one reader (a matter
-of taste); "hush." delays the name (it is the film's one silence). None of those four could be judged without the
+of taste); "hush." delays the name (it is the film's one silence). None of those four could be read without the
 sound, which no reader heard.
 
 The fourth cut was then checked by reading every frame of the four stretches the readers had named, and the person

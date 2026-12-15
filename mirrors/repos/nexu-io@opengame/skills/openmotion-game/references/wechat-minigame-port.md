@@ -95,7 +95,7 @@ The local service measures the main package without declared subpackage roots, `
 
 `wechat-minigame/mock-wx-test.js` builds a minimal `wx` stub in Node (a fake 2D context recording draw calls, triggerable touch handlers, and in-memory storage), loads `game.js`, simulates start and three taps, and asserts: no exception, score or state changed, and storage was written. Run `node wechat-minigame/mock-wx-test.js`; the port is complete only when it passes.
 
-When it passes, write `wechat-minigame/port-report.json` last: `{"smokeTest":"passed","runId":"<run id from the request, if given>","output":"<the test's last output line>","files":[{"path":"game.js","bytes":12345}]}`. Never write it before the test passes.
+When it passes, write `wechat-minigame/port-report.json` last: `{"smokeTest":"passed","runId":"<run id from the request, if given>","output":"<the test's last output line>","files":[{"path":"game.js","bytes":12345},{"path":"game.json","bytes":678}]}`. Include exact byte sizes for every ported code and config file exercised by the smoke test (e.g., `game.js`, `game.json`, and any required helper modules)—only files listed in `files` are freshness-checked before preview/upload, while unlisted files are not verified for post-test edits. Never write it before the test passes.
 
 Writing files strictly under `wechat-minigame/` preserves the web game's existing `ready` or `published` lifecycle status without hiding the web preview. Never set status to `building` during a port; only restore status if you also edited web-game files outside `wechat-minigame/` and re-verified them.
 

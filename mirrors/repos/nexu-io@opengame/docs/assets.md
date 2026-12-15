@@ -6,6 +6,8 @@ Each upload batch produces one Toast with confirmed uploads, explicit refusals a
 
 The editor’s upload menu offers local upload and library import. A library import waits for pending saves, pins the selected asset/version and verifies the returned project-relative file in the native project listing before closing the picker and showing a floating success notice. My assets clears hiding search/type filters and reveals the imported file first in its media category. A failed list refresh keeps the picker retryable and reuses the completed import; an uncertain transport outcome retains its request ID. Late completions cannot refresh or notify a different project. Opening or dismissing the picker preserves the project sidebar.
 
+In cloud workspaces, image, video and audio uploaded into a project—through the editor's local upload, dropping files on the editor or `openmotion_import_assets`—are also copied into the workspace library as an upload version shortly after the project upload commits, so another project can import that exact version. This includes uploads that reuse content the workspace already stores. Content the library already has as a current, non-trashed version is reused rather than added twice. Fonts and other non-media files stay in the project only. The project upload never waits for or fails on the library copy; a failed copy is retried in the background.
+
 ## Agent generation route
 
 Discover configured providers with `openmotion_media_use` inspect/reference/models, then use `openmotion_assets_use` to generate with a full model ID, poll the original job, inspect an exact asset/version, and import only the selected version into an explicit project before composing. Standalone assets require no carrier project. When only the compatible `openmotion_assets` name is discovered, use its actions and inspect adopted local files with available media tools; it has no read action. Existing project-direct media_use jobs retain their original Tool/projectId/jobId and must not be re-generated or imported a second time. Follow the single [generation boundary](../skills/openmotion-media/references/materials.md#generation-boundary).
@@ -39,6 +41,8 @@ Discover available providers and models through `openmotion_media_use` before ge
 The browser upload endpoint is `POST /motion-api/assets/upload?requestId=...` with binary body and URI-encoded `X-File-Name`. Media `GET`/`HEAD` at `/motion-api/assets/<assetId>/versions/<versionId>/file` supports single byte ranges and attachment downloads. These are local installation routes behind the existing loopback and same-origin boundary, not public remote endpoints. Browser imports use selected Files; external MCP imports require paths readable on the host.
 
 ## Finding free game assets
+
+In hosted Game Studio, open **Game asset catalog** in a conversation’s preview pane. Opening the catalog and acquiring files use the signed-in user’s conversation workspace on the API’s persistent data disk. Search requires outbound HTTPS from the API to `3d.shep.bot`. Downloads also require access to the selected asset provider.
 
 Ask an Agent connected to Studio to open a model search in the conversation's right pane. The `openmotion_asset_manage` action `browse_models` takes the target `conversationId` and an optional `query`, such as `wooden chair`. An Agent can also call `search_models` to inspect candidates before opening the catalog. Results come from the [3D Asset Server](https://github.com/arielshad/3d-asset-server). Check the original source and item license when choosing a model.
 

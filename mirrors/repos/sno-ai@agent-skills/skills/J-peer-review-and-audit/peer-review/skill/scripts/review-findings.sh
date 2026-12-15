@@ -207,9 +207,15 @@ if cmd == "record":
           f"({len(rows)} findings on record)", file=sys.stderr)
 
 elif cmd == "list":
+    for name in args[::2]:
+        if name not in ("--status", "--file", "--severity", "--limit"):
+            print(f"review-findings list: unknown option '{name}'", file=sys.stderr); sys.exit(2)
     rows = load()
     st, fl, sv = opt("--status"), opt("--file"), opt("--severity")
-    limit = int(opt("--limit", "0") or 0)
+    raw_limit = opt("--limit") or "0"
+    if not raw_limit.isdecimal():
+        print("review-findings list: --limit needs a whole number", file=sys.stderr); sys.exit(2)
+    limit = int(raw_limit)
     if st: rows = [r for r in rows if r.get("status") == st]
     if fl: rows = [r for r in rows if fl in r.get("file", "")]
     if sv: rows = [r for r in rows if r.get("severity") == sv]

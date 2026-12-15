@@ -55,17 +55,9 @@ A game that never renders is nothing, so build in this order and render at each 
 3. **The render's play-through is an autopilot inside the step, not a planner.** When a frame has no keys down
    (live or not), let the step steer the player itself: toward the nearest gem or coin, jump when a gap or an
    enemy is close ahead, a fixed key script by frame, or a mix. A few lines. Never write a search, a route planner or
-   a second "mirror" copy of the step to plan the run: the playtest's bots search for a winning run already.
-4. **Export `playtest`** from edit.tsx for every game: `initial`, `step` (the same fold), `actions` (the key chords
-   a player uses, `[]` included), `observe` (the player's position and what's near, in the units the state keeps),
-   `progress` (0 to 1 toward the goal: gems taken over gems needed, distance to the flag over the level's length),
-   `outcome` ("won", "lost" or null) and `machines` when it has state machines. A bot then checks the game can be
-   won, softlocks nowhere, and reaches every machine state. The import is type-only:
-   `import type { Playtest } from "raea"`.
-5. **State machines are `machine()` from `raea`**, in 2D as in 3D: read `raea guide bevy/games` ("State
-   machines") before writing them. Each entity keeps its snapshot at `sm`, the step calls `m.step(entity, env)`, and
-   the playtest's `machines` is `(s) => ({ player: playerM.watch(s.player), ... })`. Your own transition tables or a
-   hand-made `{ state, states }` aren't machines to the playtest: its machine checks fail and say so.
+   a second "mirror" copy of the step to plan the run.
+4. **State machines are `machine()` from `raea`**, in 2D as in 3D: read `raea guide bevy/games` ("State
+   machines") before writing them. Each entity keeps its snapshot at `sm` and the step calls `m.step(entity, env)`.
 
 ## Why
 

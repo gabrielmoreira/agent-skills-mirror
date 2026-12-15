@@ -125,7 +125,7 @@ patrols, waits, chases; a game that is playing, won or over), write each as a ma
   with `stepAll(m, list, env)` (one machine per enemy). The fold stays pure, so renders and live play agree.
 - **Read it to draw.** `m.state(ctx)` is the leaf, `m.is(ctx, "air")` matches any active state, `m.steps(ctx)` counts
   frames in the state (for squash and blink timing), `m.entered(before, after, "hurt")` is an event for
-  `useGameEvents` and the playtest's `events`.
+  `useGameEvents`.
 - **Nested states**: a state with `initial` and `states`; names are unique across the machine, so `to: "run"` reaches
   it from anywhere. A parent's transitions apply from every substate. `history: "shallow"` or `"deep"` resumes where it
   left; `type: "final"` marks an end (a dead enemy); `onDone` leaves a parent once its substate is final.
@@ -134,9 +134,6 @@ patrols, waits, chases; a game that is playing, won or over), write each as a ma
 - **Typed and checked.** `machine<Ctx, Env>()({ id, initial, states })` (note the `()`): a transition to a missing
   state or a guard reading a missing field doesn't compile; an unreachable state or a non-final state with no way out
   throws when the file loads.
-- **Playtests see them.** Add `machines: (s) => ({ player: player.watch(s.player) })` to the `playtest` export; the
-  bots then report each machine's state and transition coverage and any softlock, and `edit.playtest.ts` can check
-  them with `coversStates`, `coversTransitions`, `noSoftlock`, `noUnreachable` and `reaches` (sdk/react/docs/playtest.md).
 
 From XState: `target`/`guard` work as `to`/`when`; `after` counts frames; there are no parallel regions (give the
 entity two machines), no `invoke`, `spawn` or actors (entities in the state, each with its machine), and no `send`
@@ -146,7 +143,7 @@ field; mutating the context in an action; a delay written in milliseconds.
 ## Example: a hero that jumps and two patrolling guards (machines, scripted input)
 
 ```tsx
-import { AbsoluteFill, Composition, machine, registerRoot, stepAll, useGameState, type FrameInput, type Playtest, type Snapshot } from "raea";
+import { AbsoluteFill, Composition, machine, registerRoot, stepAll, useGameState, type FrameInput, type Snapshot } from "raea";
 import { Sphere } from "raea/3d";
 import { StandardMaterial } from "raea/pbr";
 import { Cuboid, Mesh3d } from "raea/mesh";
@@ -196,14 +193,6 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   const keys = input.keys.length ? input.keys : scripted(frame);
   return { hero: hero.step(s.hero, { jump: keys.includes("ArrowUp") }), guards: stepAll(guard, s.guards, null) };
 }
-
-// what a playtest bot steps and traces (sdk/react/docs/playtest.md)
-export const playtest: Playtest<Game> = {
-  initial: INITIAL,
-  step,
-  actions: [["ArrowUp"], []],
-  machines: (s) => ({ hero: hero.watch(s.hero), ...Object.fromEntries(s.guards.map((g, i) => ["guard-" + i, guard.watch(g)])) }),
-};
 
 function Hop() {
   const g = useGameState(INITIAL, step);

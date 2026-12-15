@@ -12,7 +12,7 @@ space", "the logo's lost". Where things sit in the frame and how much room each 
 ## Decide
 - The focal point of each moment, before you move anything.
 - One grid and one margin for the whole piece, from the brand kit when it has them.
-- The size you judge at: the size it ships, a phone for 9:16.
+- The size you look at: the size it ships, a phone for 9:16.
 
 ## Change
 - One focal point per moment. Make it bigger or give it more room; make the rest smaller rather than moving it away.

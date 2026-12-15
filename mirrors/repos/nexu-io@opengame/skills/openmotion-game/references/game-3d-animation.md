@@ -4,9 +4,9 @@
 
 **Scope:** Mandatory on `realtime-3d` before asset planning. Self-contained 3D owner — do not bulk-read other reference sections. Author modular 3D ESM in **one cohesive `openmotion_game_write_files` batch** (skip starter `logic.js` and `simulate`), expose `{ selfId: 'player-1', players: { 'player-1': { connected: true, x, y, z } }, phase }` in `window.__omGame.getState()`, and verify controls + `burst` + win/loss/restart in **one consolidated `openmotion_game_playtest` call**.
 
-## 1. Vendored 3D Runtime Kits (Zero-CDN, Scaffolded on `style: "3d"` — Use First)
+## 1. Vendored 3D Runtime Kits (Zero-CDN, Opt-In via `three-3d` — Use First)
 
-**Default to these bundled ESM helpers in `./vendor/` instead of hand-writing sky/water shaders, PBR defaults, particle pools, triangle collision, or camera shake** (unused modules are excluded when unimported). **Skip calling `openmotion_game_read_file` on `vendor/*.js` (`VisualKit.js` is ~98 KB and `VfxKit.js` is ~65 KB; only inspect a specific helper if debugging an unusual export); copy the exact exports and wiring below directly:**
+**Opt in at create via `style: "3d"` + `runtimeKits: ["three-3d"]` (or install post-create via `openmotion_asset_manage(action="acquire_model", projectId="<id>", id="game-kit:three-3d")`)** so the server copies `./vendor/*` directly into the project without copying source through context. **Default to these bundled ESM helpers in `./vendor/` instead of hand-writing sky/water shaders, PBR defaults, particle pools, triangle collision, or camera shake** (unused modules are excluded when unimported). **Skip calling `openmotion_game_read_file` on `vendor/*.js` (`VisualKit.js` is ~98 KB and `VfxKit.js` is ~65 KB; only inspect a specific helper if debugging an unusual export); copy the exact exports and wiring below directly:**
 
 - **Scene, PBR materials, water, sky & GLB normalization (`./vendor/VisualKit.js`) — use on every 3D scene:**
   ```js
@@ -69,7 +69,7 @@
 
 ## 2. Non-Negotiable 3D Humanoid & Kinematics Contract
 
-Passing `style: "3d"` scaffolds `./vendor/HumanoidRigController.js` alongside Three.js (`GLTFLoader.js`, `SkeletonUtils.js`, `BufferGeometryUtils.js`). **Use it for every rigged humanoid actor** instead of hand-writing bone resets, raw `Math.hypot` walk toggles, or ad-hoc arm IK:
+Installing runtime kit `three-3d` (`runtimeKits: ["three-3d"]` on create or `openmotion_asset_manage(action="acquire_model", projectId="<id>", id="game-kit:three-3d")`) places `./vendor/HumanoidRigController.js` alongside Three.js (`GLTFLoader.js`, `SkeletonUtils.js`, `BufferGeometryUtils.js`). **Use it for every rigged humanoid actor** instead of hand-writing bone resets, raw `Math.hypot` walk toggles, or ad-hoc arm IK:
 
 ```js
 import { createHumanoidRig, sampleActionCurve } from './vendor/HumanoidRigController.js';
@@ -110,7 +110,7 @@ Check live capability discovery (`openmotion_capability_discover` `action: "desc
 | **2** | **Static PBR GLB** (`3d-asset` `image_to_model` / `text_to_model`, `rigPreset:"none"`) | Rigid objects: vehicles, weapons, instanced props/landmarks | Prefer `image_to_model` from 1 isolated concept. Never pass `quad:true` (returns FBX). Never use for articulated humanoids |
 | **3** | **Built-in semantic white-box GLB kits** (search catalog with `{"action":"search_models","query":"opengame-kits"}` or prop keywords, follow `nextCursor` for more results, then acquire the selected `opengame-kits:*` ID) | 42 offline-ready utility props across vehicles, towers, weapons, environment, mechanisms, nature, obstacles, pickups, and characters (**low-poly, arcade, sci-fi, tower-defense, racing styles**) | Acquiring returns a publish-safe `mediaUrl` (`/motion-api/assets/<assetId>/versions/<versionId>/file`), `semanticSlots`, and `movableNodes`. Embed `mediaUrl` directly, restyle via `prepareModel(gltf.scene, { palette: { primary, secondary, trim, accent, emissive, glass } })`, and animate named sub-nodes (`turret_head`, `chest_lid`, `rotor_1`–`rotor_4`, etc.). **Style compatibility:** for photorealistic or hand-painted styles, prefer procedural textured PBR (Row 4) over untextured low-poly white-box props so visual cohesion never degrades |
 | **4** | **Procedural PBR Three.js + 2D textures/skybox** | Arenas, terrain, water, skyboxes, colliders, VFX | Note: `3d-world` (`worldlabs-atlas`) is a multi-step pipeline (`atlasTextToImage` → `atlasGenerate` → `splats2Mesh` `.glb`; no runtime `.spz` renderer) — do not rely on a single `3d-world` call alone |
-| **5** | **Bundled CC0 fallback** (`templates/game-kits/characters/Mage.glb`, `Knight.glb`) | Stylized fantasy humanoids when live `3d-asset` is unavailable | Keep `LICENSE-KayKit.txt`; retint materials and attach props via `HumanoidRigController.js` |
+| **5** | **Bundled CC0 fallback** (opt in via `runtimeKits: ["characters-cc0"]` or `openmotion_asset_manage(action="acquire_model", projectId="<id>", id="game-kit:characters-cc0")` to install `characters/Mage.glb`, `characters/Knight.glb`, `characters/LICENSE-KayKit.txt`) | Stylized fantasy humanoids when live `3d-asset` is unavailable | Keep `LICENSE-KayKit.txt`; retint materials and attach props via `HumanoidRigController.js` |
 
 **Timeout recovery & URLs:** On MCP timeout for `3d-asset`/`3d-world`, re-invoke `openmotion_capability_run` with the **identical `requestId` and arguments** to resume from the saved checkpoint without re-billing. Embed completed/imported GLBs by their literal `/motion-api/assets/<assetId>/versions/<versionId>/media` URL (never base64).
 

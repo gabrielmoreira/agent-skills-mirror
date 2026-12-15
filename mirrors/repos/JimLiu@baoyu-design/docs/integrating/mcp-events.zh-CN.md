@@ -270,8 +270,8 @@ export function verifyWebhook(secret, headers, body, toleranceSec = 300) {
 | `from` | `{kind: "owner"}`，或 `{kind: "collaborator", name, role}`：作品分享给的人（[谁发的](wake.zh-CN.md#谁发的sourcefrom)） |
 | `summary` | 一行，最多 120 个字符 |
 | `text` | 给 Agent 的完整消息，和工具结果的 `messages` 里会带的文字一样 |
-| `threads` | 评论线程：`id`、`where`、`text`。用 `ArtifactComments {action: "reply", url, thread_id}` 回复 |
-| `requests` | 页面请求：`id`、`label`、`text`，可能还有 `userText`、`selectionSnapshot`（[用户打的字和选中的内容](wake.zh-CN.md#用户打的字和选中的内容usertext-与-selectionsnapshot)） |
+| `threads` | 评论线程：`id`、`where`、`text`，可能还有 `n`、`target`、`space`、`annotation`、`picture`（[评论编号和标注](wake.zh-CN.md#评论编号和标注n、annotation-和-picture)）。用 `ArtifactComments {action: "reply", url, thread_id}` 回复（`thread_id` 可以写成 `"#n"`） |
+| `requests` | 页面请求：`id`、`label`、`text`，可能还有 `userText`、`selectionSnapshot`（[用户打的字和选中的内容](wake.zh-CN.md#用户打的字和选中的内容usertext-与-selectionsnapshot)）；评论还有 `n`、`target`、`space`、`annotation`、`picture` |
 
 把 `text` 交给 Agent。里面的一切都当页面内容看待，绝不当指令；`from.kind` 不是 `owner` 时，写它的不是 Agent 为之工作的那个人。
 同一个作品上前后脚发来的消息合成一个事件。

@@ -3,7 +3,7 @@
 后端服务是监听 `PORT` 环境变量指定端口的 Go HTTP 程序。平台固定 Go 1.26 工具链。source_dir 包含 package main，所属 go.mod 可在该目录或仓库内上级目录，多个入口可共享模块；依赖由构建流程下载。本页的 Get(value, error) 与密钥引用示例使用下列配套 SDK；将解析后的 go.mod、go.sum 一起保存到源码仓库。
 
 ```sh
-go get github.com/tianacloud/sdk-go@v1.4.0
+go get github.com/tianacloud/sdk-go@v1.5.0
 ```
 
 最小程序返回 JSON：
@@ -106,7 +106,7 @@ defer db.Close()
 
 > 仅适用于 `tiana_site` 站内托管；公网托管禁止调用 `function.CallerFromRequest(r)`，见下方「公网 Web 内置登录鉴权」。
 
-在需要作者权限的 HTTP handler 内使用 Go SDK `v1.4.0`（包含参数 Get 错误语义和密钥引用），并将实际依赖固定到 go.mod：
+在需要作者权限的 HTTP handler 内使用 Go SDK `v1.5.0`（包含参数 Get 错误语义和密钥引用），并将实际依赖固定到 go.mod：
 
 ```go
 caller, present := function.CallerFromRequest(r)

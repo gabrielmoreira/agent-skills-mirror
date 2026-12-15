@@ -108,6 +108,7 @@ host messages above.
 
 - `peers` and `following` describe the people present and the selected guide. When `leading` is present the people menu can send `{cmd: "lead", on: true}` to invite others or `false` to withdraw. `{cmd: "follow", key}` selects a peer by key or stops with `null`.
 - `shareNotice` has `tone: "warning"`, `text` and an optional `action: {id, label}`. Choosing it closes Share and sends `{cmd: "share_notice", action: id}`. The only action ids are `publish` and `sources`. The page rechecks permissions and current state.
+- `comments.annotate: true` says comment mode offers mark tools (pen, box, ellipse, arrow, line, numbered step, text) as well as picking a place. The Shell then calls its button "Comment or mark" and may send `{cmd: "comments_mode", on: true, tool}` with `tool` one of `pick`, `pen`, `rect`, `ellipse`, `arrow`, `line`, `step`, `text` (`ANNOTATE_TOOLS`); a page that does not report it gets no `tool`.
 
 - `ready: false` keeps the Shell's loading cover over the initial view. Send it before the frame loads, then
   `ready: true` once the view is restored. Omitting `ready` also shows the page. Once a document is shown, later

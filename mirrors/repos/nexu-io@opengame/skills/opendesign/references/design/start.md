@@ -18,8 +18,10 @@ Author, iterate, annotate, version, and export HTML design deliverables through 
 
 1. **Discover templates & design systems (optional)**:
    - `opendesign_catalog(kind="templates"|"design_systems"|"skills", action="list"|"search"|"get", studio="design", scenario?, query?)`.
-2. **Create or inspect project**:
-   - Create (flat fields accepted directly—no nested `params` required): `opendesign_project_write(action="create", studio="design", scenario, title, requestId, templateId?, designSystemId?)`.
+   - `templates` and `design_systems` `get` return compact metadata, file lists, and token/guide summaries by default (never dumping raw template HTML or `tokens.css`). Pass `referencePath` only when inspecting a specific file.
+2. **Create, inspect, or apply a Design System**:
+   - Create (flat fields accepted directly—no nested `params` required): `opendesign_project_write(action="create", studio="design", scenario, title, requestId, templateId?, designSystemId?)` — copies all template files and/or writes `DESIGN.md` + `tokens.css` server-side.
+   - Apply or switch a catalog Design System on an **existing** Design project server-side (zero CSS copy-paste): `opendesign_asset_write(action="acquire_catalog", catalogId="design-system:<id>", params={ projectId })` — writes `DESIGN.md` + `tokens.css`, idempotently ensures `./tokens.css` is linked in the entry HTML without clobbering existing content, updates `designSystemId`, and records a new version.
    - Inspect existing project (always read latest `revision` before editing): `opendesign_project_read(action="get"|"list"|"versions", studio="design", projectId?)`.
 3. **Read before editing**:
    - `opendesign_file_read(studio="design", projectId, path?, offset?, length?)`.
@@ -39,7 +41,6 @@ Author, iterate, annotate, version, and export HTML design deliverables through 
 
 ## Hard invariants
 
-- **Dual-track start & alignment**: Execute immediately without upfront questions whenever `direct` track applies (templates, design systems, attached references/URLs, follow-up edits, or automated runs). When `creative-align` is active (`supportsChoiceCard: true`) and an open-ended first-turn brief lacks JTBD, audience, or user flow, reply with a short lead-in plus a single `opendesign-choice-card` JSON fence (up to three pre-defaulted option groups; offer unchecked `conceptArtOption` strictly when `conceptArtOptionAllowed=true`) and stop before writing project files. After the user confirms, author the HTML deliverable right away; if concept art was enabled, produce a single style-reference keyframe via `opendesign_capability_run(modality="image", ...)` first and pass it into follow-up hero artwork calls.
 - **Never omit `expectedRevision`** on Design file writes, comment mutations, or version restores; re-read via `opendesign_project_read(action="get", studio="design", projectId)` if a revision conflict occurs.
 - **Preserve Design System tokens across turns**: When a project binds `designSystemId` or includes `tokens.css`, keep `tokens.css` linked from the entry HTML, retain its core `--*` custom properties (adding tokens or refining values is fine), and consume `var(--...)` variables across follow-up edits.
 - **Fix Design System diagnostics before presenting**: Run `opendesign_verify(studio="design", projectId, verifier="check"|"verify")` after edits and resolve any Design System hard errors (missing link or deleted/wiped `tokens.css`) before calling `opendesign_present`.

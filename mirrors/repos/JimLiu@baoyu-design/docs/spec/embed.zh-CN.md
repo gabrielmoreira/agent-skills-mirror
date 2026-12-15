@@ -70,6 +70,7 @@ Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的
 
 - `peers` 和 `following` 说明在场的人及当前跟随对象。`leading` 存在时，成员菜单可发送 `{cmd: "lead", on: true}` 邀请大家跟随，`false` 取消邀请。`{cmd: "follow", key}` 用成员键选择对象，用 `null` 停止。
 - `shareNotice` 带有 `tone: "warning"`、`text` 和可选的 `action: {id, label}`。点击操作后，Shell 关闭分享面板并发送 `{cmd: "share_notice", action: id}`。只接受 `publish` 和 `sources`。页面重新检查权限和当前状态。
+- `comments.annotate: true` 表示评论模式除了选位置，还提供标注工具（画笔、框、椭圆、箭头、线、编号步骤、文字）。Shell 这时把按钮叫作“Comment or mark”，并可能发送 `{cmd: "comments_mode", on: true, tool}`，`tool` 是 `pick`、`pen`、`rect`、`ellipse`、`arrow`、`line`、`step`、`text` 之一（`ANNOTATE_TOOLS`）；没有报告它的页面收不到 `tool`。
 
 - `ready: false` 让 Shell 在初始视图上保留加载遮罩。在框架加载前发送，视图恢复后再发送 `ready: true`。省略 `ready` 也会显示页面。文档一旦显示，后续的 `false` 报告不能再次遮住它；即使页面始终没有就绪，Shell 也会在 `CHROME_READY_TIMEOUT_MS`（10 秒）后移除遮罩。
 - `saved: 'saving'` 包括仍在等待防抖写入的编辑。Shell 只在持续 500 毫秒后显示“Saving…”。保存失败才使用 `saved: 'unsaved'`；没有保存状态可报告时省略 `saved`。

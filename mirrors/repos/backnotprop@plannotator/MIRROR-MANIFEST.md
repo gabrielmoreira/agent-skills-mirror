@@ -116,11 +116,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 43 | ✓ | [`docs/agent-guides/inbox-notifications-and-agents.md`](docs/agent-guides/inbox-notifications-and-agents.md) |
 | 44 | ✓ | [`docs/agent-guides/inbox-phones-and-security.md`](docs/agent-guides/inbox-phones-and-security.md) |
 | 45 | ✓ | [`docs/agent-guides/inbox-plan-card.md`](docs/agent-guides/inbox-plan-card.md) |
-| 46 | ✓ | [`docs/agent-guides/inbox-plans.md`](docs/agent-guides/inbox-plans.md) |
-| 47 | ✓ | [`docs/agent-guides/inbox-review-only.md`](docs/agent-guides/inbox-review-only.md) |
-| 48 | ✓ | [`docs/agent-guides/inbox-routines.md`](docs/agent-guides/inbox-routines.md) |
-| 49 | ✓ | [`docs/agent-guides/inbox-run-and-secrets.md`](docs/agent-guides/inbox-run-and-secrets.md) |
-| 50 | ✓ | [`docs/agent-guides/inbox-ship.md`](docs/agent-guides/inbox-ship.md) |
+| 46 | ✓ | [`docs/agent-guides/inbox-review-only.md`](docs/agent-guides/inbox-review-only.md) |
+| 47 | ✓ | [`docs/agent-guides/inbox-routines.md`](docs/agent-guides/inbox-routines.md) |
+| 48 | ✓ | [`docs/agent-guides/inbox-run-and-secrets.md`](docs/agent-guides/inbox-run-and-secrets.md) |
+| 49 | ✓ | [`docs/agent-guides/inbox-ship.md`](docs/agent-guides/inbox-ship.md) |
+| 50 | ✓ | [`docs/agent-guides/inbox-spaces.md`](docs/agent-guides/inbox-spaces.md) |
 | 51 | ✓ | [`docs/agent-guides/inbox-super-threads.md`](docs/agent-guides/inbox-super-threads.md) |
 | 52 | ✓ | [`docs/agent-guides/inbox-swarm.md`](docs/agent-guides/inbox-swarm.md) |
 | 53 | ✓ | [`docs/agent-guides/inbox-system.md`](docs/agent-guides/inbox-system.md) |

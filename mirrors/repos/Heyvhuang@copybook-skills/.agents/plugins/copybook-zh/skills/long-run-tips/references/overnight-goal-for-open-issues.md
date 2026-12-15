@@ -1,6 +1,6 @@
-# Overnight /goal for open issues and TODOs
+# Claude Code or Codex /goal for open issues and TODOs overnight
 
-Before bed: each issue and TODO taken as far as it can go without you, then one HTML board of what's done, stuck or your call.
+3/3 runs passed with the prompt, 0/3 without. Does safe work, moves on if stuck and shows what's done, stuck or your call in HTML.
 
 ## Steps
 

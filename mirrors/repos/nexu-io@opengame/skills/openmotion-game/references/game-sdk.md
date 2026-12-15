@@ -37,20 +37,18 @@ Separate **authoring** (semantic `window.OpenDesignGameSDK` calls in source) fro
 ```ts
 // Web / Vite / MiniGame / QuickGame (Host-First: reuses Playgama/Mock/OpenPaaS if host-injected)
 import { sdk } from '@opendesignai/game-sdk';
-await sdk.init?.();
+await sdk.init();
 sdk.lifecycle.ready();
 
 // Cocos Creator 3.x — wire pause/mute automatically (satisfies SDK002)
 import { getOrCreateGameBridge } from '@opendesignai/game-sdk';
 import { bindCocosEngine } from '@opendesignai/game-sdk/cocos';
-const cocosBridge = getOrCreateGameBridge();
-bindCocosEngine(cocosBridge, { director, game, setMuted: (muted) => setBgmMuted(muted) });
+const bridge = getOrCreateGameBridge();
+bindCocosEngine(bridge, { director, game, setMuted: (muted) => setBgmMuted(muted) });
 
 // LayaAir 3.x — wire timer.scale & SoundManager.muted automatically (satisfies SDK002)
-import { getOrCreateGameBridge } from '@opendesignai/game-sdk';
 import { bindLayaEngine } from '@opendesignai/game-sdk/laya';
-const layaBridge = getOrCreateGameBridge();
-bindLayaEngine(layaBridge, { Laya });
+bindLayaEngine(bridge, { Laya });
 ```
 
 External projects can also run the standalone linter CLI (`npx @opendesignai/game-sdk check <dir> --target portal`) and test all 3 ad branches offline via `@opendesignai/game-sdk/mock`.

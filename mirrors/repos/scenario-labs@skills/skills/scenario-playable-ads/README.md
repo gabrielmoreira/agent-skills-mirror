@@ -35,6 +35,16 @@ rewritten to name no game.
   project's files, and `skin_check.py` fails a skin that changes the game: its sheets, sizes, layout
   or the bots' outcomes. `recolor.py` and `align_sheet.py` write a new file and refuse to overwrite
   an input.
+- **References for runtime features.** `sprite-motion.md`, `localization.md`, `analytics.md` and
+  `variants.md` document what the runtime and `build.py` already do. They name no other company's
+  product: the market observations behind them stay out of this repository.
+- **A review after QA.** `qa.py` proves the wiring; `review-rubric.md` asks whether a stranger would
+  play and install, scored by a reviewer that did not make the build. Six of its fifteen checks stop
+  a ship on their own.
+- **Presets.** A preset is a finished game for one genre, filled from `config.json`: a first build
+  then costs a config and art, not a new game. `tune.py` sets its difficulty from a good and a
+  careless bot. The sort preset's cap is 60 s, above the 35 to 45 s rule in SKILL.md; its PRESET.md
+  says why, and the two should be reconciled.
 - **Analytics without requests.** The runtime derives one funnel per round from events it already
   has and hands it to hooks the container defines, plus a parent-frame message when
   `cfg.analytics.postMessage` is on. It makes no network request of its own.

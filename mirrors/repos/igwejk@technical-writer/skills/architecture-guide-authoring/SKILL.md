@@ -36,7 +36,7 @@ A conventional structure is context and forces, quality attributes, the options 
 
 ## Write and revise
 
-- Write like a senior architect explaining options to a peer. Define each pattern and term on first use, keep one name per pattern and use diagrams only where they show structure prose cannot. Use headings for the reader's questions and tables for comparisons on shared criteria. Keep prose paragraphs on natural single lines.
+- Write like a senior architect explaining options to a peer. Define each pattern and term on first use, keep one name per pattern and use diagrams only where they show structure prose cannot. Use headings for the reader's questions and tables for comparisons on shared criteria. Remove filler and repetition, but keep the context, conditions and examples the reader needs, and do not compress ideas into shorthand. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "Use a queue to decouple services" leaves open what is queued, who consumes it and what happens on failure. "The order service publishes an `OrderPlaced` event; billing consumes it and retries for up to an hour, so a billing outage delays invoices but does not block checkout" makes the trade-off visible. Label illustrative scenarios as such.
 - In a substantive rewrite, preserve sound criteria, citations and failure conditions while correcting inaccuracies and outdated platform claims. In a focused revision, change the requested options or criteria and any comparisons and recommendations they affect; leave unrelated content intact.
 

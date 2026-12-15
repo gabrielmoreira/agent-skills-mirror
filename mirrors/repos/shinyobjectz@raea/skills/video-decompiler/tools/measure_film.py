@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Measure one film end to end, the same way for every film.
 
-  python measure_film.py FILM OUTDIR [--judge JUDGEDIR] [--skip-tools]
+  python measure_film.py FILM OUTDIR [--readers READDIR] [--skip-tools]
 
 Writes OUTDIR/measures.json, OUTDIR/REPORT.md, OUTDIR/curves.png, OUTDIR/windows/change-NN.jpg (8 frames each side of
-every scene change) and OUTDIR/sheets/sheet-NN.jpg (4 frames a second, 4 x 4 tiles, 1920 wide). With --judge, copies
+every scene change) and OUTDIR/sheets/sheet-NN.jpg (4 frames a second, 4 x 4 tiles, 1920 wide). With --readers, copies
 the sheets and windows there under neutral names (no film name anywhere in them).
 
 Uses the product's own tools read-only: video-decompiler measure.py (its onset detector and its chance model for sync)
@@ -42,7 +42,7 @@ MERGE_GAP = 0.10            # s: a rest shorter than this inside a move is part 
 LARGE_MOVE = 2.0            # peak mean abs luma change in a frame-difference run (a sensitivity variant of the sync events only)
 LARGE_AREA = 0.08           # a move is large when see.py's moving thing covers at least this share of the frame (see.py's own "big")
 SYNC_FRAMES = 2             # a picture event within this many of the film's own frames of a sound onset lands on it
-SAMPLE_EVERY = 0.25         # s between frames sampled for the frame measures and the judge sheets
+SAMPLE_EVERY = 0.25         # s between frames sampled for the frame measures and the readers' sheets
 FW, FH = 480, 270           # frame measures are read at this size
 ACHROMA_S = 40              # HSV saturation (0-255) below which a pixel is grey/black/white, not a hue
 FAMILY_MIN = 0.03           # a colour family counts if it covers at least this share of the frame
@@ -329,7 +329,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("film")
     ap.add_argument("out")
-    ap.add_argument("--judge")
+    ap.add_argument("--readers")
     ap.add_argument("--skip-tools", action="store_true", help="reuse OUTDIR/vd and OUTDIR/see if present")
     ap.add_argument("--no-voice", action="store_true", help="the film has no voice: skip the transcriber, and with it the render queue")
     a = ap.parse_args()
@@ -456,7 +456,7 @@ def main():
              "flat": {k: float(np.mean([m["flat"][k] for m in fm])) for k in fm[0]["flat"]},
              "largest_area": agg("largest_area"), "largest_box": agg("largest_box")}
 
-    # sheets (judge) and windows
+    # sheets (the readers') and windows
     (out / "sheets").mkdir(exist_ok=True)
     (out / "windows").mkdir(exist_ok=True)
     for p in list((out / "sheets").glob("*.jpg")) + list((out / "windows").glob("*.jpg")):
@@ -479,8 +479,8 @@ def main():
         fn = out / "windows" / f"change-{k + 1:02d}.jpg"
         g.save(fn, quality=88)
         win_files.append(fn)
-    if a.judge:
-        jd = Path(a.judge)
+    if a.readers:
+        jd = Path(a.readers)
         jd.mkdir(parents=True, exist_ok=True)
         for p in jd.glob("*.jpg"):
             p.unlink()

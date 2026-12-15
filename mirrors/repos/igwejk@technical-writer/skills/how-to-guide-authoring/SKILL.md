@@ -33,7 +33,7 @@ For a revision: [what to change and what to preserve]
 
 ## Write and revise
 
-- Write in the second person and imperative mood. Use concrete subjects and verbs, short steps, fenced code blocks with a language tag and clearly marked values the reader must replace, such as `<bucket-name>`. Use a table only to compare real variants. Keep prose paragraphs on natural single lines.
+- Write in the second person and imperative mood. Use concrete subjects and verbs, short steps, fenced code blocks with a language tag and clearly marked values the reader must replace, such as `<bucket-name>`. Use a table only to compare real variants. Remove filler and repetition, but keep the context, conditions and examples the reader needs; explain terms and identifiers they may not know, and do not compress ideas into shorthand. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "Revoke the token" leaves open which token and what stops working; "Revoke the deployment token for the staging project; deployments that use it will fail until you add the new token" makes it clear. Label sample names and values as examples.
 - In a substantive rewrite, preserve steps that still work and warnings that still apply while removing teaching and unneeded options. In a focused revision, change the affected steps, prerequisites and verification, and any later step that depends on them; leave unrelated content intact.
 

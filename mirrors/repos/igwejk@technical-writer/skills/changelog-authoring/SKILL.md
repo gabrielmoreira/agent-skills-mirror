@@ -31,7 +31,7 @@ Deliver: [updated changelog or the new entry only]
 
 ## Write and revise
 
-- Use the imperative or past tense consistently, matching the existing changelog. Put names of commands, fields and files in code formatting. Avoid marketing language, explanation of motivation and migration instructions; link to release notes or a migration guide instead. Keep prose paragraphs on natural single lines.
+- Use the imperative or past tense consistently, matching the existing changelog. Put names of commands, fields and files in code formatting. Avoid marketing language, explanation of motivation and migration instructions; link to release notes or a migration guide instead. Keep each entry short but self-explanatory: name what changed and what it affects, so a reader can tell whether it matters to them without opening the source. Avoid formulaic AI phrasing, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check each entry for ambiguity about the **object, action and consequence**: “Fixed timeout” leaves open which timeout and what was wrong; “Fixed `sync` ignoring `--timeout` and waiting indefinitely ([#123](link))” does not.
 - For a new changelog, establish the format, then record versions from the oldest available evidence forward, noting where earlier history is incomplete. For a new version entry, add it above the previous release and leave released entries untouched. For a reconstruction from commits, state the range covered and that entries were derived from commit history.
 

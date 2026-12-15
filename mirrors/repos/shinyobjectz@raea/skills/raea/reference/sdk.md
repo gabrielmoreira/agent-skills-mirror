@@ -31,7 +31,7 @@ with a capital, hooks with `use`. A component's props are in its file.
 
 ## `raea/brief` (sdk/raea/src/brief.ts)
 
-`brief`, `cut`, `goal`, `kit`, `parts`, `plan`, `playable`, `rules`, `scene`, `script`, `shot`, `taste`, `workflow`
+`DEFAULTS`, `PACKS`, `brief`, `cut`, `goal`, `goalsOf`, `kit`, `momentsOf`, `nameOf`, `packsOf`, `parts`, `plan`, `playable`, `rules`, `scene`, `script`, `shot`, `taste`, `unknownPacks`, `workflow`
 
 ## `raea/camera` (sdk/raea/src/camera.ts)
 

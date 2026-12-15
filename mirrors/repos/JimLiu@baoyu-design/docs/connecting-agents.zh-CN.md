@@ -513,7 +513,10 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
 （`page_url`，1440×900），给能自己打开页面的客户端用。导出和 PDF 需要某个人的浏览器或一台连接着的电脑。浏览器里的客户端
-必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。
+必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。作品库文件夹：`list` 给出每个作品的 `library_folder`（路径只由这个人
+看得到的文件夹组成），`scope: "folders"` 的 `list` 列出这个人的文件夹，`move` 把他自己的一件作品放进文件夹或移回最上层
+（创建时也接受 `library_folder`）。移进或移出分享给别人的文件夹会改变谁能打开作品，所以会被拒绝（`not_granted`），由这个人
+在站点上用**移动到**来做（[站点上的文件夹](library.zh-CN.md#在站点上的文件夹)）。agent 不会在那里新建、重命名、删除或分享文件夹。
 
 人们发布到站点的类型：`Artifact {action: "list", scope: "types"}` 和 `quickstart` 会在内置类型旁边列出这个人能列出的
 已发布类型，每个都带 `source: "site"`、`published_by`、`version` 和 `third_party_notice`；用它的 `type_url` 调 `publish`
@@ -525,6 +528,17 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 站点运营者设了 `OA_MCP_EVENTS`（Beta）时，用 MCP 修订版 `2026-07-28` 和 Events 扩展通信的客户端，可以改为让它们以
 `artifact.feedback` 事件推过来：通过 `events/poll`、`events/stream`，或者在站点提供 `webhook` 时，签名后 POST 到一个 URL。
 一个连接收到它读过或写过的作品上的反馈，只收一次。详见 [MCP 事件](integrating/mcp-events.zh-CN.md)。
+
+## 带标注的评论
+
+有人在站点上发的带标注评论，Agent 读到的几行和在电脑上一样（见[评论编号和标注](integrating/wake.zh-CN.md#评论编号和标注n、annotation-和-picture)）：
+`Comment: #n`、`Where:`、用文字写出的标注（`Marks (N)`）和 `Picture:`。图片能不能打开，取决于 Agent 怎么连到站点：
+
+- **通过关联的电脑**：`Picture:` 是工作副本里的一个 PNG，`<文件夹>/_comments/<消息 id>/marked.png`。daemon 先同步作品，
+  再通知 Agent，所以 Agent 用自己的文件工具去打开时，文件已经在了。
+- **通过站点的远程 MCP**：`Picture:`（以及 `artifact.feedback` 事件里的 `picture`）是作品文件夹下的路径
+  `_comments/<消息 id>/marked.png`，因为站点在 Agent 的电脑上没有文件夹。`ArtifactComments read` 给的也是这个路径；
+  对它做 `Artifact read`，回答是二进制文件，不显示内容。这样的 Agent 只能依据文字写出的标注；用户和其他人在页面上能看到图片。
 
 ## 仪表盘和它的数据
 

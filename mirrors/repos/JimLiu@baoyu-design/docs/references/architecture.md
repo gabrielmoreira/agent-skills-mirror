@@ -423,7 +423,7 @@ real private-key signing probe and explicit cleanup. On Windows, `package.ts` pa
 portable ZIP and a Squirrel.Windows installer (`windows-distribution.ts`, unsigned); the app answers the installer's
 `--squirrel-*` starts (shortcuts made or removed, then quit) before anything else (`src/squirrel.ts`). Desktop and
 runtime versions agree. `desktop-release.yml` builds on native macOS arm64 and on Windows x64 and tests each package.
-The 0.27.0 manual retry uses a pinned pair of Windows test fixes during development checks only. The release build
+The 0.27.0 and 0.28.0 manual retries use pinned Windows and macOS test fixes during development checks only. The release build
 requires a clean checkout of the tag. Its publisher (`scripts/release.ts`) validates tag/source/signer and hashes and uploads only public
 ZIP/DMG/checksums/report/update feed (plus the 0.19.x apps' ZIP and feed) and the Windows installer/ZIP/checksums/report
 to an independent `desktop-v*` GitHub Release,
@@ -512,6 +512,33 @@ without replacing a newer draft. Sending to the agent still uses the posted thre
   `threadRequestText` then starts the request's `text` with them. The page's broker (`packages/runtime/src/broker.ts`)
   passes both on to the Shell, which hands them to the type server as they are. Docs addresses a checked reply
   to the agent before saving it, so the live send and offline replay both use this path.
+- **Comment numbers and annotations** (`packages/protocol/src/annotation.ts`, `packages/server-sdk/src/frame/comments.ts`):
+  every thread in `comments.json` has a stable number `n` (`#12` on its pin), given from the file's `next` and never
+  reused; a file from before numbers is numbered on read by `createdAt`, the same way on every read, and the first write
+  keeps it. `findCommentThread` takes `#12` as well as an id or a prefix. A message may carry an `annotation`
+  (`readAnnotationInput` checks it against `ANNOTATION_LIMITS`): marks in the comment's coordinates, the elements they
+  touch, and a picture, which `CommentStore` writes from the page's base64 PNG (and WebP or PNG thumbnail) to
+  `_comments/<message id>/marked.png` and `thumb.webp` beside `comments.json` (atomically, at most 500 per artifact,
+  never through a link out of the folder; removed with its message or thread, and taken back when the write fails).
+  The thumbnail draws strokes at a minimum width so they remain visible after reduction; the full-size picture and
+  the marks in the annotation keep their original widths.
+  Pages read a picture with `CommentsCapability.asset` (`GET _api/comments/asset?thread=&message=&file=` on a type
+  server, the `comments.asset` cap on a page type). `agentView` gives the agent `n`, `target`, `space` and each
+  message's annotation with its picture as a path (absolute when the type server is on this computer). The wake's
+  `threadBlock` and a comment request's `requestBlock` (`WakeRequestItem.comment`, set by `DbHost`'s `sendThread`) print
+  the number, place, target box, marks in words and picture (`wake.comment.marks`); the daemon names every picture in
+  the artifact folder on this computer (`packages/daemon/src/comment-pictures.ts`), for wakes and `ArtifactComments
+  read`. `_comments/` travels in the export archive and Link like `comments.json`, is not an edit to Link or the host's
+  MCP events, is left out of a web share (as comments, `leftOut.comments`), and is not in the version history.
+  A page run by frame-host says where each comment is: the page's runtime (`frame/client/runtime.ts`, `placeOf`)
+  describes the element (id, else a selector; kind; words; box in document CSS pixels) and the page's space
+  (`{kind: 'page', unit: 'px', width, at: {file, view?}}`) and adds it as an optional `place` to its `comments`
+  calls (`compose`, `create` and `sendToAgent` on an `anchorFor` anchor) and to `__open_artifacts_comments_moved`; the
+  inner shell (`shell.ts`, `comments-ui/main.tsx`: the adapter's `place`) passes it on to `create`, `sendToAgent` and
+  `move`, and the frame core keeps what `readCommentPlace` accepts as `location.target` and `location.space` (no
+  `at.file` outside page mode; a move without a place drops the old one). Every field is optional both ways: an older
+  page sends none and its comments are stored as before, an older inner shell ignores it. Pages offer no mark tools
+  (no `comments.annotate` in the chrome report).
 - **Agent apps as model sources** (`packages/daemon/src/models/harness-sources.ts`): `HarnessSources` lists each app
   once (`harness:<name>`), by the best way it has now: `adapter` (a hub connection that declared `caps.sample`; its
   rounds go through `HarnessHub.sampleRound`, `sample.create` with `SAMPLE_ROUND_TIMEOUT_MS`, `sample.cancel` on
@@ -638,7 +665,7 @@ without replacing a newer draft. Sending to the agent still uses the posted thre
   no artifact is deleted) and `folders.move` (an artifact or a folder; `from` is checked) answer refusals with
   `FOLDER_ERRORS` (400 `folder_name_invalid`, 404 `not_found`, 409 for the rest; `statusOf` in `daemon.ts`), and a
   write of `folders.json` emits `folders/changed` on the Library event stream and, as a `HarnessEvent`, to subscribed
-  adapters. `artifacts.create` takes `folderId` (checked before anything is made) and a duplicate keeps the original's. An agent's create takes the `Artifact` tool's `library_folder` (`ArtifactArgs.library_folder`, a `fld_` id; `libraryFolderOf` in `packages/daemon/src/tools.ts` checks it against the library before anything is made and refuses a missing one with `not_found`; other calls ignore it; the tool's own text says to pass it only when the person or the prompt gave the id, and that it is not `folder`). Only this computer's library knows it (a site's MCP tool ignores it). The DeepSeek Harness plugin sends it in the prompt it gives the agent when New is used on a folder's page of a session-less library (`promptFor` in `plugins/dsh/src/client/page-host.ts`, the `prompt.folder` words); the daemon's page and Desktop call `artifacts.create` with `folderId` themselves.
+  adapters. `artifacts.create` takes `folderId` (checked before anything is made) and a duplicate keeps the original's. The `Artifact` tool works with library folders on both hosts, with one shape: `list` rows carry `library_folder` (`{id, path}`), `list {scope: "folders"}` gives `{folders: [{id, name, path, parent, shared}]}`, `move {url, library_folder: fld_… | "top", from?}` files one artifact (`LIBRARY_TOP`; `from` is the route's `from`, a mismatch `moved_elsewhere` with `current.library_folder`), and a create (`publish` without `url`) takes `library_folder` (`ArtifactArgs.library_folder`), checked before anything is made (`not_found`). `publish` with `url` refuses it (`invalid_argument`, fix: `move`). On this computer (`packages/daemon/src/tools.ts`: `moveToFolder`, `libraryFolderOf`; wired in `daemon.ts` as `libraryFolders` and `moveToFolder`) a tool move is an agent's `folders.move`: never previewed, never sent, so what joins a shared folder waits. On a site (`packages/host/src/core/mcp/tools.ts`: `#move`, `#folderMayTake`, `#folderViews`) only the owner moves, the folder must be one the person sees and may file in (`checkArtifactMove`), the path is made of folders the person sees (`folderViews`), and a move or create that `movePreview` says changes access is refused with `not_granted` and a fix sending the person to **Move to**; `REMOTE_NOTE` says so. Agents make, rename, delete and share no site folder. The DeepSeek Harness plugin sends it in the prompt it gives the agent when New is used on a folder's page of a session-less library (`promptFor` in `plugins/dsh/src/client/page-host.ts`, the `prompt.folder` words); the daemon's page and Desktop call `artifacts.create` with `folderId` themselves.
   `FolderView.can`, `shared`, `role` and `owner` are there for a site's library; this computer's allows everything but
   `share`. The library page gets them through the optional host interface `PageApi.folders` (`FolderApi`:
   `list`, `create`, `update`, `remove`, `move`; without it the page lists every artifact flat and shows no folder), and
@@ -669,7 +696,7 @@ without replacing a newer draft. Sending to the agent still uses the posted thre
   folders at its endpoint (`leaveOut` answers them, kept on the ending); taken back, `shareBack` puts it in again and
   pushes those folders, and each snapshot send first asks about what it left out so (`recheckLeftOut`), so a send never
   drops, and the service never revokes, a share restored meanwhile. `Artifact list` rows carry `library_folder`
-  (`FolderStore.pathOf`). The test share service with folders is `packages/daemon/test/fake-share-folders.ts`.
+  (`FolderStore.pathOf`), on a site too. The test share service with folders is `packages/daemon/test/fake-share-folders.ts`.
 - **Library folders on a site** (migration 14; `packages/host/src/core/catalog/folders.ts`, `authz/folders.ts`,
   `app/folders.ts`, `app/folder-share.ts`): the same route names and shapes, answered per signed-in person (`folderAsker`).
   `folders` holds each person's tree (one owner a tree: a folder an editor makes in someone else's is the tree owner's,

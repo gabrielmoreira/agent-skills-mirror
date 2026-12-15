@@ -32,7 +32,7 @@ For a revision: [what to change and what to preserve]
 
 ## Write and revise
 
-- Write in plain, declarative sentences in the present tense. Lead each operation with one line on what it does, then the method and path or signature. Use tables for parameters and fields, code blocks for requests and responses, and consistent headings so every operation reads the same way. Keep prose paragraphs on natural single lines.
+- Write in plain, declarative sentences in the present tense. Lead each operation with one line on what it does, then the method and path or signature. Use tables for parameters and fields, code blocks for requests and responses, and consistent headings so every operation reads the same way. Remove filler and repetition, but keep the context, conditions and examples the reader needs; explain terms and identifiers they may not know, and do not compress ideas into shorthand. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check descriptions and examples for ambiguity about the **object, action and consequence**: “deletes the item” leaves open whether child records, attachments or audit history go with it; “deletes the item and its attachments; comments are retained and become unlinked” does not.
 - In a substantive rewrite, preserve verified entries while correcting inaccuracies and restoring the API's structure. In a focused revision, change the requested operations and any shared schemas, errors or limits they affect; leave the rest intact. When documenting a new version, update lifecycle fields rather than appending notes.
 

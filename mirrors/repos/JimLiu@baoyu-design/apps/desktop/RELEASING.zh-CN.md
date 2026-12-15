@@ -91,6 +91,9 @@ gh workflow run desktop-release.yml --ref main -f mode=publish -f tag=desktop-v<
 且只改动了 `test/lib/editing.ts` 和 `test/settings.test.ts`。Windows 使用这两处修复运行完整的
 开发版检查，随后还原文件。打包前必须确保工作区干净，打包版测试全部使用原标签中的文件。
 
+重试 0.28.0 的 macOS 检查时，也使用上面的手动命令。工作流会确认固定的启动等待超时测试修复已在
+main 上，且只改动了 `test/dev-runner.test.ts`；完整检查使用该修复，打包和测试签名应用前还原原标签的文件。
+
 两种入口都从 tag 构建、执行桌面检查，先给 App 公证并 staple 再归档；解开 ZIP 复验签名、证书指纹、票据与
 Gatekeeper；单独给 DMG 签名、公证、staple；测试正式签名的桌面包和作品应用。
 URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启用；启用后声明 `open-artifacts`，

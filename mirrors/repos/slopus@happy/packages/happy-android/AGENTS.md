@@ -233,7 +233,7 @@ Preserve credential and push compatibility on upgrades.
    crashed a retained page shown again (b/549552303), so don't use it. Steve made two exceptions: the
    first screen (`ui/start`): no bar, only a floating ⋮ over the
    full-window gradient; and the QR scanner: no bar, the camera full
-   window with a floating close (✕) top right.
+   window with a floating close (✕) top left.
 6. **System back works on every screen, predictive back included**
    (`enableOnBackInvokedCallback`). A `BackHandler` may close something open
    on the screen (a sheet, the focused dock) and then let back through; it
@@ -527,6 +527,33 @@ win:
   /v0/account-usage/{connectionId}` for each connection whose credentials
   are listed, as the list loads and every minute. No reordering, moving,
   renaming or members' groups on the phone. Add stays.
+  - **ChatGPT's plan is one button** (Steve), the app's own large
+    `RoundButton`, inline where ChatGPT is chosen: in Settings it is
+    ChatGPT's family page in Add's sheet (`ChatGptSignIn`, no pushed page of
+    its own; `providers/add/openai` opens the sheet there), in onboarding the
+    AI sheet's action. No device code, waiting page or pasted address on a
+    phone, so the plan is offered only where codex's entry in `GET
+    /v0/provider-clis` lists `browser` with a `loopback`
+    (`CloudProviders.phoneSignIns`, `CloudCapabilities.withSignIns`); the
+    sheet's choices are published only once that is read, and without it
+    ChatGPT is its API key alone (Settings opens the key form, onboarding's
+    sheet is the key form), with no button, gap or alert. Its tap binds a loopback on 127.0.0.1 at the first free port of
+    codex's `signIn.loopback` in `GET /v0/provider-clis` (`CloudLoopback`,
+    `LoopbackServer`), starts `{method: "browser", loopbackPort}` and opens
+    the authorize URL in a Custom Tab (`FollowBrowserSignIn`). The listener
+    answers only `GET <path>` with the URL's `state` (else 404 or 400),
+    serves its own small page whose button is `happy://provider-sign-in/return`
+    (MainActivity only comes to the front), closes, and forwards the address
+    once to `POST /v0/provider-clis/codex/sign-in/callback`. `LoopbackService`,
+    a short foreground service, keeps the app from being frozen while the
+    browser has the screen. The button spins meanwhile, and nothing else is
+    said on the page: a cancel (the app back in front without a callback,
+    cancelled on the server) just puts the button back; a real failure (no
+    loopback or free port, a refusal, failure, expiry) is the app's
+    `HappyAlert` with OK (`ChatGptFailureAlert`). The callback address
+    carries OpenAI's code: never logged or kept.
+    `CloudProvidersFixturesActivity --ez cloudProviders.chatgpt true` runs
+    it for real over an in-memory server.
 - **Settings › Billing** (`ui/connection/AgentBilling.kt`, `agent/Payments.kt`,
   `agent/PaymentsSource.kt`) is desktop's Payments
   (HappyAgentPaymentsSettings) over happy-cluster's `/v0/payments`, **read
@@ -1498,10 +1525,32 @@ The production `link.happy.page` App Link, scanner and paste all accept
 `happy://direct?`, and `#1/phone?<code>`: a computer signed in to Happy
 Cloud and set up, signing this phone in to the same account and server
 (`PhoneCode`, exactly 43 characters of canonical base64url; hc-accounts
-`PHONE_PAIRING.md`). The phone no longer approves a computer's sign-in: the
-old `#1/signin?` code is refused (`ScanProblem.Retired`, "This code is from
-an older version of Happy…"; as a system link it opens nothing), and no
-code for it is left.
+`PHONE_PAIRING.md`), and `#1/sign-in?<publicKey>`: a computer asking this
+phone to sign it in (`ComputerCode`, below). The old `#1/signin?` code is
+refused (`ScanProblem.Retired`, "This code is from an older version of
+Happy…"; as a system link it opens nothing).
+
+**Signing a computer in** (`connection/ComputerSignIn.kt`,
+`ui/connection/ComputerSignIn.kt`; the contract is shared with iOS,
+desktop, the relay and hc-accounts `DEVICE_GRANTS.md`): the code is the
+computer's Ed25519 key, exactly 43 characters of canonical base64url (32
+bytes). `ComputerSignInRequest` makes a claim secret in memory, claims at
+the accounts service (`/v2/auth/sign-in-request/claim` with its hex
+SHA-256), and checks the answer before showing anything: the same key, an
+id that is the key's SHA-256, the signature over
+`happy-sign-in-request:v1\n` and the document (BouncyCastle Ed25519 through
+`Sodium`), a version 1 document. Anything else cancels. The screen (the
+pairing's `HeroStep` frame) shows the computer's name, platform, the four
+emoji (SHA-256 of the emoji context, the key and the document, each of the
+first four bytes mod 64 into `SIGN_IN_EMOJI`) and the server it joins, with
+They match and They don't match (cancel). They match asks the API's
+`/v1/device-grants` with the server's access token (refreshed once on a
+401), posts the sealed result to the relay and shows "Finish on your
+computer". The server is onboarding's, else the open Happy Cloud server;
+with none, it says so without claiming. Every refusal is said
+(`ComputerIssue`); 429 and 503 are asked again after `Retry-After` three
+times. Only the build's hosts are asked; nothing is logged or sent to
+analytics. `ComputerSignInTest` and `ComputerFlowTest` hold it.
 
 `PhoneSignInRequest` holds the code and a fresh random secret in memory on
 an empty route (`PhoneSignInRoute`), never saved or printed. It asks only
@@ -2043,7 +2092,16 @@ change its wire behaviour on Android alone.
   server is opened again or the app returns to the foreground. Every step is raised (`CloudFrame(raised = true)`): a
   128 scene 8 under the bar, the title and body at their gaps, the list
   right under the body scrolling alone between it and the pinned actions,
-  faded at both; the bar and progress never hide. The AI step is desktop's
+  faded at both; the bar and progress never hide. With the keyboard up the
+  actions ride 16 over it, and where that leaves the list under a still
+  header less than 160 (a small phone) the header scrolls with it, so Invite
+  your team's field comes into sight once; a step that fits never scrolls or
+  stretches (iOS's 7c00cef3b, `OnboardingKeyboardTest`). Invite your team's
+  Send invite is always on (no address: the field shakes 8 and takes focus),
+  its field asks for no keyboard suggestions (`NoSuggestions`), and its Skip
+  for now is a ghost pill (`RoundButtonDisplay.Ghost`, `ghostSecondary`), as
+  is the computer step's, which is titled Set up your desktop while AI is
+  already linked (Steve, 2026-12-14). The AI step is desktop's
   (`ui/gates/CloudAiProviders.kt`, CloudOnboardingProviderRows and
   ProviderDialog): ChatGPT, Claude, xAI, Amazon Bedrock, Custom endpoint,
   as `capabilities` offers them (Bedrock and Custom for providers.manage
@@ -2993,8 +3051,17 @@ menu over the model definition's, as eligibility is per account. The effort
 list ends with it under a Speed heading only when it has two choices or
 more (`ModelMenus.offersSpeed`). Each choice shows the daemon's label and
 sends its `id` unchanged as `mode.serviceTier` (`null` for the default
-route, `"priority"`, `"ultrafast"`…). The client never names tiers or makes
-a menu up from `serviceTiers`: an older daemon without the field gets none.
+route, `"priority"`, `"ultrafast"`…). The client never makes a menu up from
+a model's `serviceTiers`: an older daemon without the field gets none. On
+Happy Cloud each connection's models take their menu from that connection's
+`serviceTiers` in `GET /v0/cloud/providers` (`ModelChoice.servedAt`, read
+with the catalog, so it never arrives late): Regular, then its tiers, in the
+configuration's words or the server's own (`ServiceTierOption.label`); a
+model it leaves out runs at Regular only, so no Speed. A server without the
+field keeps the model's own menu. In the full model list a model whose
+account offers Ultrafast wears a bolt after its name (Material Icons'
+`Bolt`, `MaterialSymbols.Bolt`, read out as the tier's label); Fast, which
+every GPT model has, gets none, and the chips never show one.
 The effort chip reads "High · Fast" on any choice but the default. The
 speed rides the mode like effort: the draft, each message, and the model
 memory a new chat starts from (`ModelPreferences.startMode` restores a
@@ -3166,6 +3233,26 @@ Successful buttons show a check (the plugin's default glyph is a link),
 failures an x; a done button still opens its action. Known outcomes in
 chat are rendered as a compact result line.
 
+Forms (happy-cluster docs/genui/FORMS.md): the `input` primitive
+(`Element.Input`, drawn by `ui/genui/GenUiInput`) and the `submit` action
+live in `gen_ui` tool calls only, never artifacts (`GenUiActions` disables
+`submit` there). The call's `form` (`Block.ToolCall.form`, kept on the phone,
+`ConversationRow.GenUi.form`) is the truth and arrives with
+`message.updated`; a host without one (`GenUiHost.form` null) or a server
+without health's `capabilities.forms` draws the inputs read-only and
+`submit` disabled. Edits are local (`GenUiState.form`, a `FormDraft`);
+`genui/GenUiForms` checks fields, builds the POST's `values` (every input,
+never a submit's fixed `values`; a `submitOnPick` select is its own
+element) and reads 200/409/422. `GenUiFormApi` sends under one ID across
+retries. Submitted shows the recorded values and marks the pressed
+element with a check that its button reserved room for, so the card never
+changes height; expired, cancelled and a failed send add a note under the
+card. The person's answer message (`metadata.genUiForm`) is one "Form
+answered" line that opens to its words. Gyms: `-e genui.form
+open|submitted|expired|cancelled|none` and `-e genui.reply 200|409|422|fail`
+on `GenUiGymActivity`; `-e genui.only form` on `GenUiChatGymActivity`
+submits through an in-memory computer.
+
 Cost: `bench/GenUiBenchmark` (androidTest, a `-Phappy.debuggable=false`
 chatbench build as research/telegram-chat.md runs it) flings the chat gym
 against plain rows in ABBA rounds (`genui_scroll`; `-e window F` compares a
@@ -3230,13 +3317,21 @@ is `packages/happy-ios`. The wire keeps its own names
   come first (home says those), and the bar shows the link's status as
   home's does. This is not Happy Cloud's onboarding (`OnboardingFlow`): no
   gates, no walk, and the phone never posts `complete`.
-- **A Happy Cloud server whose setup goes on at a computer.** The AI step's
-  "Set up AI on your computer" (a secondary under Continue, offered until an
-  account is linked here, a cancelled or failed sign-in included, with Skip
-  for now under it while optional; `OnboardingActions.onComputer`) sets the
-  same `awaitsSetup` on the server's connection, unless its onboarding
-  already says `finished` (`AgentSession.awaitComputerSetup`), and takes
-  the walk off the stack untouched. Home is then "Continue setup on your
+- **A Happy Cloud server whose setup goes on at a computer.** Right after
+  the AI and plugins steps the walk has the phone's own step, Continue on
+  your computer (`OnboardingGate.Kind.ContinueOnComputer`, added where the
+  answer is read, `CloudOnboarding.withComputerStep`, never sent to the
+  server, so the flow and its vectors are untouched): the install screen's
+  steps and a third, tap Scan QR code, which signs the computer in to this
+  server (above). With no AI provider linked it has no Skip; with one,
+  Skip for now is kept on the phone (`CloudOnboardingMarks.computerStep`).
+  The AI step's "Set up AI on your computer" (a secondary under Continue,
+  offered until an account is linked here, with Skip for now under it
+  while optional; `OnboardingActions.onComputer`) goes on to that step.
+  Once the computer is signed in the walk goes on, or, with no AI linked,
+  the same `awaitsSetup` is set on the server's connection, unless its
+  onboarding already says `finished` (`AgentSession.awaitComputerSetup`),
+  and the walk is taken off the stack untouched. Home is then "Continue setup on your
   computer", saying to open Happy Cloud there with the same account and
   server (`cloud_setup_wait_body`). The word is then the server's
   onboarding (`finished`, read by its `OnboardingDriver` on every hello and

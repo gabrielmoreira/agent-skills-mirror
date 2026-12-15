@@ -1214,11 +1214,11 @@ A job added to `ci.yml` is covered by it without anybody updating a list.
 | `tests`, `tests (shard N of 5)` | a decision made wrongly, in isolation: the suite runs in five shards, and `tests` passes only when every shard did and their counts reach the floor |
 | `tests (changed files)` | the same, for a pull request that changes only tests: the changed test files and every test that names one, run on their own; and for a pull request whose own changes reach few tests by the module graph (scripts/ci-affected.ts), those tests in place of the suite's shards, the real-browser jobs and `startup`. A pull request changing a file on `.github/ci-run-everything.json` or the test harness, a release or pin pull request (labelled `release`), one labelled `full-ci`, and every push to `main` run everything; a red `main` is reverted (`main-red-revert.yml`) |
 | `typescript langgraph engine` | a type error or a failing test in the TypeScript LangGraph engine, the default Bot engine |
-| `python harness (agent-crewai)` and one per harness | a provider-boundary regression in that Python Bot harness |
+| `python harnesses` | a provider-boundary regression in a Python Bot harness; every harness is tested to the end and each failing one is named in its own error |
 | `compose config` | a Compose file an older Compose cannot read |
 | `startup (macos-latest)`, `startup (windows-latest)` | the app's serve-or-build cache deciding wrongly on macOS or Windows |
 | `build` | the app not compiling |
-| `component list`, `component dockerfile (<image>)` | a Dockerfile the publish list has stopped covering, or one a release would publish that no longer builds, one check per image |
+| `component list`, `component dockerfiles` | a Dockerfile the publish list has stopped covering, or one a release would publish that no longer builds; every image is built to the end and each broken one is named in its own error |
 | `release note` | on a pull request only: a change to `CHANGELOG.md`, a description with no note, or a deprecation the note doesn't name with its sunset |
 
 None of these runs the OpenBot server. It comes as published images, which a release pins by digest

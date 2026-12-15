@@ -185,11 +185,11 @@ reason to distinguish shutdown from other invalid requests.
 
 # Thread read state (experimental)
 
-Local durable ordinary user threads expose a `readState` on the
+Local durable user threads and agent-created chats (`agent_created_thread`) expose a `readState` on the
 `thread/read` response. `thread/list` returns `readStates`, a map from eligible
 thread IDs on the returned page to their receipts. Null (or absent on older servers)
 means durable read state is unavailable; a missing map entry means that row is
-ineligible. Ephemeral, not-yet-persisted, service and product-owned threads are
+ineligible. Ephemeral, not-yet-persisted, service and other product-owned threads are
 ineligible. Shared `Thread` objects, including search and lifecycle responses,
 carry no receipts. After start, resume or fork, use `thread/read` to obtain the
 current receipt.
@@ -320,12 +320,20 @@ Use `thread/metadata/update` for later changes. This preference does not select
 
 With `experimentalApi`, a client preparing a thread for later use can pass
 `daybreakProgramPropagationEnrolled: false` to `thread/start` to opt that root
-out of Daybreak propagation. A managed requirement to enable propagation takes
-precedence. Omitted, null, or true uses the configured enrollment rule.
+out of the propagation experiment. A managed requirement to enable propagation
+takes precedence. Omitted, null, or true uses the configured enrollment rule.
 `thread.daybreakProgramPropagationEnrolled` reports actual enrollment for the
 live thread, including in the start response and `thread/started` notification.
 Stored metadata alone yields null. Reusing the same live session preserves its
 enrollment. Starting a new session from storage yields false.
+
+With `daybreak_program_propagation` enabled, automatic goal turns use the
+thread’s current `daybreakEnabled` setting regardless of enrollment, including
+after a restart. If the model requires Daybreak, the turn uses it without
+changing the thread setting. Otherwise, the server selects the program when
+the setting is unset. Native subagents inherit the choice used by the goal
+turn that spawned them. The original turn’s `cyberAccessProgram` does not
+carry over to later goal turns.
 
 # Application network policy
 
@@ -391,6 +399,23 @@ App-server does not persist this selection.
 discovery finds no project-root marker, Git checkout, or project-local `.codex`
 directory. Starting a task there does not preapprove project configuration added
 later. Existing trust decisions and permission checks for projects are unchanged.
+
+## Isolated dynamic tools (experimental)
+
+For a fresh reviewer, send `thread/start` with `isolatedDynamicTools: true`,
+`ephemeral: true`, `environments: []`, explicit `baseInstructions` and
+`developerInstructions`, and only standalone functions in `dynamicTools`.
+Omit capability roots. Configured prompt files must load normally, but their
+contents and local instructions stay out of the thread's model context.
+It does not grant project trust. Startup fails if a local setting disables
+managed hooks or a required hook cannot run.
+
+The thread keeps its tools and managed hooks for its lifetime. Start a fresh
+thread for each review so it picks up changes to managed hooks.
+Wait for `isolatedDynamicTools: true` in the response before sending evidence
+through `turn/start`. These threads reject `review/start` because it launches a delegate.
+They also reject `thread/resume`, including a rollout path that names the live thread.
+Older servers may ignore the request field.
 
 # Review delivery
 

@@ -56,12 +56,12 @@ that moves each (when there is one) and the files that name them.
 | `~/.raea/app-host.json` |  | apps/app/host/host-file.ts, apps/app/host/server.ts, apps/cli/src/app.ts, engine/systems/fixes/raea.tsv |
 | `~/.raea/app-prefs.json` | `RAEA_APP_PREFS` | apps/app/host/app-prefs.ts |
 | `~/.raea/avatars` | `RAEA_AVATARS` | apps/app/host/avatars.ts |
-| `~/.raea/bin` |  | apps/tools/src/song.rs, engine/io/assets/src/lib.rs, engine/runtime/bundle/src/inproc/mod.rs, engine/runtime/page/src/facetrack.rs |
+| `~/.raea/bin` |  | apps/tools/src/song.rs, engine/io/assets/src/lib.rs, engine/runtime/bundle/src/inproc/mod.rs |
 | `~/.raea/blender/live.json` |  | apps/engines/src/blender.rs |
 | `~/.raea/cache` | `RAEA_CLOUD_MEDIA` | apps/app/host/cloud-media.ts, apps/app/host/emoji3d.ts, apps/app/host/storage/usage.ts, apps/app/host/take.ts |
 | `~/.raea/cache/cloud-media` |  | apps/app/host/cloud-media.ts, apps/app/host/storage/usage.ts |
 | `~/.raea/cloud.json` | `RAEA_CLOUD_FILE` | apps/app/host/cloud.ts |
-| `~/.raea/env` | `RAEA_ENV_FILE` | apps/app/host/plugins.ts, engine/io/gen/src/modal.rs, engine/io/home/src/lib.rs, engine/runtime/blitz/host/Cargo.toml, engine/runtime/blitz/host/src/main.rs |
+| `~/.raea/env` | `RAEA_ENV_FILE` | apps/app/host/plugins.ts, engine/io/gen/src/modal.rs, engine/io/home/src/lib.rs, apps/page-host/Cargo.toml, apps/page-host/src/main.rs |
 | `~/.raea/feed` |  | apps/app/host/feed-items.ts, apps/app/host/local-cloud/migrate.ts, apps/app/host/storage/owners.ts |
 | `~/.raea/feed/media` |  | apps/app/host/paths.ts |
 | `~/.raea/hooks/again` |  | apps/tools/src/agent_hooks/hook.rs |
@@ -78,7 +78,7 @@ that moves each (when there is one) and the files that name them.
 | `~/.raea/local-cloud` |  | apps/app/host/local-cloud/home.ts, apps/app/host/local-cloud/run.ts |
 | `~/.raea/logs/js-heap-` |  | engine/runtime/native/src/jsengine/upkeep.rs |
 | `~/.raea/machine-id` |  | apps/app/host/machine.ts |
-| `~/.raea/media` |  | apps/app/host/compositions.ts, apps/workspace/src/registry.rs |
+| `~/.raea/media` |  | apps/app/host/compositions.ts, engine/io/workspace/src/registry.rs |
 | `~/.raea/models` | `RAEA_LIBRARY_MODELS` | apps/app/host/library/embed.ts, apps/app/host/library/words.ts, engine/systems/index/src/encode/gemma.rs, engine/systems/index/src/encode/models.rs |
 | `~/.raea/node.json` | `RAEA_NODE_FILE` | apps/app/host/link.ts, apps/app/host/reach.ts |
 | `~/.raea/notes-checks.json` |  | apps/direction/src/notes/state.rs |
@@ -95,7 +95,7 @@ that moves each (when there is one) and the files that name them.
 | `~/.raea/plugins.json` | `RAEA_PLUGINS_FILE` | apps/app/host/plugins.ts |
 | `~/.raea/publish/drive.json` | `RAEA_DRIVE_PICKS` | apps/app/host/publish-source.ts |
 | `~/.raea/publish/ready.json` | `RAEA_PUBLISH_READY` | apps/app/host/publish-ready.ts |
-| `~/.raea/record` |  | apps/check/src/cause/tests.rs, apps/check/src/source.rs, apps/workspace/src/tests.rs, engine/core/facts/src/record.rs |
+| `~/.raea/record` |  | engine/runtime/check/src/cause/tests.rs, engine/runtime/check/src/source.rs, engine/io/workspace/src/tests.rs, engine/core/facts/src/record.rs |
 | `~/.raea/renders` |  | apps/app/host/renderProgress.ts, engine/runtime/export/src/encode/progress.rs |
 | `~/.raea/sessions` | `RAEA_SESSIONS_DIR` | apps/app/host/sessions.ts |
 | `~/.raea/storage-log.jsonl` | `RAEA_STORAGE_LOG` | apps/app/host/storage/trash.ts |
@@ -321,7 +321,7 @@ after?: Array<string>,
  */
 aim?: string, 
 /**
- * what must hold before the agent may stop, beside the kind's packs: each checked in code or by a fresh critic
+ * what must hold before the agent may stop, beside the kind's packs: each checked in code, or a `says` rule left to the person's review
  */
 rules?: Array<GoalRule>, 
 /**
@@ -345,7 +345,7 @@ compositions?: Array<string>,
  */
 deliverables?: Array<string>, 
 /**
- * read by nothing: the critic rounds it capped are gone (docs/check.feature); kept so a brief that sets it parses
+ * read by nothing: the review rounds it capped are gone (docs/check.feature); kept so a brief that sets it parses
  */
 rounds?: number, 
 /**
@@ -363,7 +363,7 @@ playable?: PlayableGoal,
 previews?: Array<string>, 
 /**
  * raea's packs switched by name over the kind's defaults (`{ voice: true, place: false }`): which of
- * raea/goal's rules hold this goal (docs/goal.feature)
+ * raea check's rule packs hold this goal (docs/goal.feature)
  */
 packs?: { [key in string]: boolean }, 
 /**
@@ -600,7 +600,7 @@ video?: boolean, };
 export type PlayableOrientation = "both" | "portrait" | "landscape";
 export type GoalRule = { 
 /**
- * a short name: [a-z0-9_], how status, the critic and NOTES.md name it
+ * a short name: [a-z0-9_], how status and NOTES.md name it
  */
 id: string, 
 /**

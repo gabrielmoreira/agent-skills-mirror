@@ -31,6 +31,7 @@ Build responsive, genuinely interactive HTML/CSS/JS prototypes, brand websites, 
 ## 2. Conditional style catalog lookup
 
 - When the user requests a specific visual style, editorial aesthetic, or domain UI look (e.g., Swiss publication, brutalist web, Apple-style clean UI, financial dashboard), query the read-only **design style catalog** by keyword first and load **only the single best-matching style recipe**.
+- To apply a catalog design system, pass its ID on project creation for new projects, or install `design-system:<id>` server-side directly onto an existing project so `DESIGN.md`, `tokens.css`, and the stylesheet link are written in place without copy-pasting raw CSS.
 
 ## 3. Hard pre-read triggers for Tier-3 references (20% specialized branches)
 
@@ -45,4 +46,4 @@ Read the matching reference **before authoring** whenever a condition below appl
 | Rebuilding a website from a reference URL or screenshots | [Website Clone Guide](references/web-clone.md) |
 | Real-time WebGL2 shader / canvas interactive demo | [WebGL2 Guide](references/webgl.md) |
 | Forms, accessibility, motion polish, anti-template craft, or RTL/BiDi layouts | [Form Validation](references/form-validation.md), [Accessibility Baseline](references/accessibility-baseline.md), [Animation Discipline](references/animation-discipline.md), [Anti-AI-Slop](references/anti-ai-slop.md), [RTL & BiDi](references/rtl-and-bidi.md) |
-| Iterating on user preview comment pins / region annotations / version history | [Iterating from Annotations](references/iterate-annotations.md) |
+| Iterating on user preview comment pins / region annotations | [Iterating from Annotations](references/iterate-annotations.md) |

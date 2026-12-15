@@ -13,8 +13,8 @@ Written 11-23.
   updated behind its back: shadcn's model already.
 - `--shared` puts it in the workspace's `shared/components/`, imported as `@shared/components/NAME`.
 - raea records which component drew each part, so raea/check's `named(world, part, "component:Orb")` and a note's ask
-  can name a component (sdk/goal/examples/checks/no-part.ts).
-- Each registry component has its own P26 row (docs/agents.md, L1).
+  can name a component (sdk/check/examples/checks/no-part.ts).
+- Each registry component has its own P26 row.
 - shadcn's own components already run in raea as apps on a Blitz page (`<Screen app>`, app panels:
   skills/raea/motion/apps.md).
 - `raea brand` reads shadcn-style theme variables (apps/cli/src/scrape.ts).
@@ -77,7 +77,7 @@ Why each field exists:
   its code without its assets; the component's own code then fails at render naming the fix (`raea make component add NAME`
   or `raea doctor --fix` fetches what's missing). Code stays usable everywhere; assets stay out of JSON.
 - **engine**: shadcn items have no version range because React's surface is stable. raea's isn't yet (prop names,
-  Bevy versions). An item names the raea it was checked on, and `raea doctor` (SK10) reports items outside the
+  Bevy versions). An item names the raea it was checked on, and `raea doctor` reports items outside the
   install's version.
 - **contracts and controls**: what the guide's contract table says, as data, so a scene planner and the app's
   Controls panel can read them without running the code.
@@ -105,7 +105,7 @@ Why each field exists:
 | screen | a 3D screen or panel showing a shadcn app, depending on `@shadcn/*` items | the app renders on the screen at its resolution |
 | behaviour | a game system driving a catalog plugin | its headless program passes (`raea run`) |
 | story-set | components that fill a story's beat roles together (a proof montage, a reveal) | each beat role filled; the set's checks |
-| check | a raea/check system with its values and cheats, as sdk/goal/examples/checks/ holds | its cheats fail it |
+| check | a raea/check system with its values and cheats, as sdk/check/examples/checks/ holds | its cheats fail it |
 
 ## Addresses and configuration
 
@@ -148,7 +148,7 @@ for a story's beats and a check can find a beat the story marks as shown with no
 
 - A component's identity is already in the world (`component:NAME`), so a check written for a kind of component (no
   orbs, steam rises from the kettle) works on every piece that uses it.
-- An item's checks are raea/check systems in `checks/`, the way sdk/goal/examples/checks/ are written: values, and the
+- An item's checks are raea/check systems in `checks/`, the way sdk/check/examples/checks/ are written: values, and the
   cheats each check fails.
 - `raea make component check NAME` renders the fixture, runs the item's checks, and compares the stills to `meta.raea.stills`
   (SSIM, as P26 does). It's the gate for publishing to `@raea`, and what a consumer runs after adapting a component.
@@ -182,7 +182,7 @@ Each step lands on its own and is useful alone.
 - **CP8. Theme both ways**: a `registry:theme` into a brand kit, and a brand kit out as one.
 - **CP9. Story-sets**: `meta.raea.story.shows`, a planner that proposes components for a story's beats, and the check
   for a shown beat with nothing on it.
-- **CP10. Props from one schema** (docs/untangle.md F1): when raea's own components' props are generated from their
+- **CP10. Props from one schema**: when raea's own components' props are generated from their
   Rust structs, an item's `controls` and docs come from the same place.
 
 ## Open decisions

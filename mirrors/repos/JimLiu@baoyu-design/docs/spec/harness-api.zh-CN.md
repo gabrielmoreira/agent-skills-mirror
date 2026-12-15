@@ -55,6 +55,7 @@
 | `view.open` | 回答 `view.open`：在你的应用里显示它自己的某个作品所需的地址，不需要会话 |
 | `inbox.return` | 回答 `inbox.return`：你从会话收件箱取走、却没能交给它的 agent 的消息，放回去继续等 |
 | `wake.request.parts` | 可能在唤醒的 `source.requests` 各项上放 `userText`（用户打的字）和 `selectionSnapshot`（按发送时选中的内容） |
+| `wake.comment.marks` | 可能在唤醒的 `source.threads` 各项、以及 `source.requests` 中是评论的项上，放评论编号 `n`、它的 `target` 和 `space`、最新的 `annotation`（画在作品上的标注）和 `picture`（作品文件夹里的一张 PNG）；Agent 的 `text` 里有一行 `Comment: #n`，标注用文字写出 |
 | `sample.create` | 对 caps 声明了 `sample` 的适配器调用 `sample.create`，接收它的 `sample.delta` 通知，并发送 `sample.cancel` |
 | `mcp.proxy` | 把页面对 `host:<名字>` 的调用交给 caps 声明了 `mcp` 的适配器：调用 `mcp.listTools` 和 `mcp.callTool`，并发送 `mcp.cancel` |
 | `session.start` | 用户为没有会话拥有的作品选了某个应用时，对 caps 声明了 `sessions.start` 的适配器调用 `session.start` |

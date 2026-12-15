@@ -822,7 +822,7 @@ export function planes(c: Cam, things: (Thing | null | false | undefined)[], lig
   return out.sort((a, b) => a.sort - b.sort).map((p) => ({ ...p, css: planeCss(c, mat.mul(p.m, mat.move(p.box[0], p.box[1], 0))) }));
 }
 
-// What a plane says about itself so its type can be judged at the size the camera draws it. raea lists a film's type at the
+// What a plane says about itself so its type can be read at the size the camera draws it. raea lists a film's type at the
 // size it is set, and knows nothing of this matrix: a film staged in a scene had every size reported as set, and type the
 // frame never showed counted as read. So each plane holds two lines nobody sees, one where what it holds is laid out from
 // and one after it. The first says the thing's name, the scale the plane's picture is drawn at (`p.k`), and the matrix that

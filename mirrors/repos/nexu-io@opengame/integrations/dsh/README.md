@@ -43,10 +43,10 @@ Optional environment variables:
 
 | Variable | Meaning |
 | --- | --- |
-| `OPENMOTION_DSH_HOME` | Isolated integration state/profile home. |
-| `OPENMOTION_DSH_PORT` | DSH loopback port; defaults to `3080`, refuses an occupied port. |
-| `MOTION_DATA_DIR` | Existing OpenMotion data directory to share; otherwise uses the integration home's `data/`. |
-| `MOTION_TEMPLATE_SOURCE` | Optional OpenMotion template source override, e.g. `hosted`. Unset uses OpenMotion's normal source-checkout behavior. |
+| `APP_DSH_HOME` | Isolated integration state/profile home. |
+| `APP_DSH_PORT` | DSH loopback port; defaults to `3080`, refuses an occupied port. |
+| `APP_DATA_DIR` | Existing OpenMotion data directory to share; otherwise uses the integration home's `data/`. |
+| `APP_TEMPLATE_SOURCE` | Optional OpenMotion template source override, e.g. `hosted`. Unset uses OpenMotion's normal source-checkout behavior. |
 
 ## Download and install the plugin
 

@@ -16,8 +16,10 @@ Each scenario guide adapts Open Design's task profiles to OpenMotion's MCP-drive
 ## Scenarios
 
 - [prototype.md](prototype.md) — interactive web and app prototypes
+- [mobile-app.md](mobile-app.md) — mobile app interfaces previewed in a phone frame
 - [deck.md](deck.md) — 16:9 HTML slide decks with speaker notes and deck host protocol
 - [document.md](document.md) — reports, resumes and print-ready documents
+- [poster.md](poster.md) — editable HTML promotional posters, key visuals and social cards
 - [web-clone.md](web-clone.md) — responsive HTML rebuilds from references
 - [live-artifact.md](live-artifact.md) — data-backed dashboards reading `data.json`
 - [webgl.md](webgl.md) — WebGL2 / shader interactive experiences

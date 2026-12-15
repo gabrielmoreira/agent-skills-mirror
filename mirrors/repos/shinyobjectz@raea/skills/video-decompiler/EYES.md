@@ -59,8 +59,8 @@ Send each brief as it is, filling in the capitals.
 > The folder FOLDER (the `lineup` folder inside the pack `vd pack` printed) holds N subfolders named by letters, one per film. Each subfolder holds:
 > - story sheets: the whole film at two frames a second, in order, with the time printed on each tile.
 > - move-1.jpg to move-5.jpg: EVERY frame of five one-second stretches of that film, the stretches where the most changes (the frame number and time are printed on each tile). These sheets are how you see the motion. Read them tile by tile and compare each tile with its neighbours.
-> You cannot hear the films. Judge picture and motion only. Between the story's tiles and outside the five stretches you have seen nothing: where a judgement rests on what happens there, say so.
-> The sheets show each film smaller than it is: a story tile is 400 px wide and a motion tile 320 px wide. Allow for that when you judge the size of text.
+> You cannot hear the films. Read picture and motion only. Between the story's tiles and outside the five stretches you have seen nothing: where a reading rests on what happens there, say so.
+> The sheets show each film smaller than it is: a story tile is 400 px wide and a motion tile 320 px wide. Allow for that when you read the size of text.
 > Look only inside that folder. Do not open other folders, and do not search the disk or the web for these films or for notes about them: knowing who made which one would spoil the reading.
 >
 > WHAT TO DO
@@ -84,8 +84,8 @@ Send each brief as it is, filling in the capitals.
 > - story sheets: the whole film at two frames a second, in order, with the time printed on each tile.
 > - move-1.jpg to move-10.jpg: EVERY frame of ten one-second stretches of the film, the stretches where the most changes (frame number and time are printed on each tile; the film runs at RATE frames a second). These sheets are how you see the motion. Read them tile by tile and compare each tile with its neighbours.
 > - key-1 to key-5: five moments at full size.
-> The sheets show the film smaller than it is: a story tile is 400 px wide and a motion tile 320 px wide. Only the keys are at the film's own size, so judge the size of text on them.
-> The film has music and sound, which you cannot hear. Judge picture and motion only, and say where the picture seems to depend on sound you cannot check. Between the story's tiles and outside the ten stretches you have seen nothing: where a judgement rests on what happens there, say so.
+> The sheets show the film smaller than it is: a story tile is 400 px wide and a motion tile 320 px wide. Only the keys are at the film's own size, so read the size of text on them.
+> The film has music and sound, which you cannot hear. Read picture and motion only, and say where the picture seems to depend on sound you cannot check. Between the story's tiles and outside the ten stretches you have seen nothing: where a reading rests on what happens there, say so.
 > Look only inside that folder. Do not open other folders, and do not search the disk or the web for this film or for notes about it.
 >
 > WHAT TO DO
@@ -102,7 +102,7 @@ Send each brief as it is, filling in the capitals.
 
 ## The person
 
-The judge, and the only eye that hears the film and sees it at speed. Their time is for what readers cannot judge, so hand over the share copy once the readers' round and your fixes are done, and never a cut with a fault a reader could have caught. Show one film, alone, not in a line of others. Ask them to watch it once with the sound on, then ask one open question ("what did you make of it?") and write their words down exactly. Their notes on the sound are the only notes on the sound you will get. Fix what they name, and leave alone what they liked: never rework an approved look for a reader.
+The one who decides, and the only eye that hears the film and sees it at speed. Their time is for what readers cannot tell, so hand over the share copy once the readers' round and your fixes are done, and never a cut with a fault a reader could have caught. Show one film, alone, not in a line of others. Ask them to watch it once with the sound on, then ask one open question ("what did you make of it?") and write their words down exactly. Their notes on the sound are the only notes on the sound you will get. Fix what they name, and leave alone what they liked: never rework an approved look for a reader.
 
 ## Profile: `vd profile`
 Minutes by class (making, rework, waiting, engine faults, looking) for the session that made this film, written to `~/.vd/out/NAME/profile/`. Run it when a film is done. It reads a Claude Code session log on this machine (among those changed in the last seven days under `~/.claude/projects`: the newest session that made this film folder, else the newest that names it; or the one you give with `--transcript`) and sends nothing anywhere; minutes it cannot place are printed as not classed. Another agent's log is not in that form: there, report the time from your own clock.

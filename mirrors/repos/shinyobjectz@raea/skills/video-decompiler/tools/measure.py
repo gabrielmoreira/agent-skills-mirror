@@ -505,7 +505,7 @@ def match_events(src, other, tol):
 BEAT = ("largest_band", "occupancy", "detail", "drift")
 
 
-def judge(kind, bound, x, y):
+def within(kind, bound, x, y):
     if kind == "abs":
         return abs(x - y) <= bound
     if kind == "floor":  # a still picture where the source drifts (or the reverse) is off; small values both ways are fine
@@ -583,7 +583,7 @@ def compare(a_dir, b_dir, mode, beats=None):
         for key, (kind, bound) in PACE.items():
             x, y = a["summary"][key], b["summary"][key]
             if x is not None and y is not None:
-                rows.append({"metric": key, "source": x, "other": y, "ok": bool(judge(kind, bound, x, y))})
+                rows.append({"metric": key, "source": x, "other": y, "ok": bool(within(kind, bound, x, y))})
         for h in a["holds"]:
             mid = (h["t0"] + h["t1"]) / 2
             o = next((x for x in b["holds"] if x["t0"] <= mid <= x["t1"]), None)
@@ -607,7 +607,7 @@ def compare(a_dir, b_dir, mode, beats=None):
             if x is None or y is None:
                 rows.append({"metric": key, "source": x, "other": y, "ok": x is None and y is None})
                 continue
-            rows.append({"metric": key, "source": x, "other": y, "ok": bool(judge(kind, bound, x, y))})
+            rows.append({"metric": key, "source": x, "other": y, "ok": bool(within(kind, bound, x, y))})
         if beats:
             la, lb = beat_looks(a, beats[0]), beat_looks(b, beats[1])
             for bid in [bt["id"] for bt in beats[0]]:
@@ -620,7 +620,7 @@ def compare(a_dir, b_dir, mode, beats=None):
                     if (x is None) != (y is None) and long_enough:
                         rows.append({"metric": f"beat {bid}", "source": "rests" if x else "keeps moving", "other": "rests" if y else "keeps moving", "ok": False})
                     continue
-                bad = [k for k in BEAT if not judge(*TOLERANCE[k], x[k], y[k])]
+                bad = [k for k in BEAT if not within(*TOLERANCE[k], x[k], y[k])]
                 rows.append({"metric": f"beat {bid}", "source": {k: round(x[k], 3) for k in bad} or "ok", "other": {k: round(y[k], 3) for k in bad} or "ok", "ok": not bad})
         sa, sb = a["summary"], b["summary"]
         if sa["sync_rate"] is not None and sa["sync_rate"] > sa["sync_chance"] + 0.1:

@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `vercel/next.js` — 26 default patterns, 0 followed patterns, 89 file(s) materialized.
+Mirror of `vercel/next.js` — 26 default patterns, 0 followed patterns, 90 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vercel/next.js` — 26 default patterns, 0 followed patterns, 89 file
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 89 |
+| Files         | 90 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -108,46 +108,47 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 47 | ✓ | [`.agents/skills/sandbox-bench/scripts/sandbox-ssr.mjs`](.agents/skills/sandbox-bench/scripts/sandbox-ssr.mjs) |
 | 48 | ✓ | [`.agents/skills/sandbox-bench/scripts/sandbox-sweep.mjs`](.agents/skills/sandbox-bench/scripts/sandbox-sweep.mjs) |
 | 49 | ✓ | [`.agents/skills/sandbox-bench/SKILL.md`](.agents/skills/sandbox-bench/SKILL.md) |
-| 50 | ✓ | [`.agents/skills/update-docs/references/CODE-TO-DOCS-MAPPING.md`](.agents/skills/update-docs/references/CODE-TO-DOCS-MAPPING.md) |
-| 51 | ✓ | [`.agents/skills/update-docs/references/DOC-CONVENTIONS.md`](.agents/skills/update-docs/references/DOC-CONVENTIONS.md) |
-| 52 | ✓ | [`.agents/skills/update-docs/SKILL.md`](.agents/skills/update-docs/SKILL.md) |
-| 53 | ✓ | [`.agents/skills/v8-jit/SKILL.md`](.agents/skills/v8-jit/SKILL.md) |
-| 54 | ✓ | [`.agents/skills/write-api-reference/SKILL.md`](.agents/skills/write-api-reference/SKILL.md) |
-| 55 | ✓ | [`.agents/skills/write-guide/SKILL.md`](.agents/skills/write-guide/SKILL.md) |
-| 56 | ✓ | [`.cursor/commands/gt-workflow.md`](.cursor/commands/gt-workflow.md) |
-| 57 | ✓ | [`.cursor/worktrees.json`](.cursor/worktrees.json) |
-| 58 | ✓ | [`.github/AGENTS.md`](.github/AGENTS.md) |
-| 59 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 60 | ✓ | [`apps/bundle-analyzer/AGENTS.md`](apps/bundle-analyzer/AGENTS.md) |
-| 61 | ✓ | [`crates/AGENTS.md`](crates/AGENTS.md) |
-| 62 | ✓ | [`evals/AGENTS.md`](evals/AGENTS.md) |
-| 63 | ✓ | [`evals/evals/agent-062-pokedex-dev-loop/AGENTS.md`](evals/evals/agent-062-pokedex-dev-loop/AGENTS.md) |
-| 64 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-13/AGENTS.md`](evals/next-upgrade/apps/member-dashboard/next-13/AGENTS.md) |
-| 65 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-13/CLAUDE.md`](evals/next-upgrade/apps/member-dashboard/next-13/CLAUDE.md) |
-| 66 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-15/AGENTS.md`](evals/next-upgrade/apps/member-dashboard/next-15/AGENTS.md) |
-| 67 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-15/CLAUDE.md`](evals/next-upgrade/apps/member-dashboard/next-15/CLAUDE.md) |
-| 68 | ✓ | [`packages/next/AGENTS.md`](packages/next/AGENTS.md) |
-| 69 | ✓ | [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json) |
-| 70 | ✓ | [`skills/next-bundle-optimizer/references/client-dependencies.md`](skills/next-bundle-optimizer/references/client-dependencies.md) |
-| 71 | ✓ | [`skills/next-bundle-optimizer/references/fix-patterns.md`](skills/next-bundle-optimizer/references/fix-patterns.md) |
-| 72 | ✓ | [`skills/next-bundle-optimizer/references/graph-methods.md`](skills/next-bundle-optimizer/references/graph-methods.md) |
-| 73 | ✓ | [`skills/next-bundle-optimizer/SKILL.md`](skills/next-bundle-optimizer/SKILL.md) |
-| 74 | ✓ | [`skills/next-cache-components-adoption/references/dev-only-validations.md`](skills/next-cache-components-adoption/references/dev-only-validations.md) |
-| 75 | ✓ | [`skills/next-cache-components-adoption/references/per-page-decisions.md`](skills/next-cache-components-adoption/references/per-page-decisions.md) |
-| 76 | ✓ | [`skills/next-cache-components-adoption/SKILL.md`](skills/next-cache-components-adoption/SKILL.md) |
-| 77 | ✓ | [`skills/next-cache-components-optimizer/reference/red-test-robustness.md`](skills/next-cache-components-optimizer/reference/red-test-robustness.md) |
-| 78 | ✓ | [`skills/next-cache-components-optimizer/rig-template.md`](skills/next-cache-components-optimizer/rig-template.md) |
-| 79 | ✓ | [`skills/next-cache-components-optimizer/SKILL.md`](skills/next-cache-components-optimizer/SKILL.md) |
-| 80 | ✓ | [`skills/next-cache-components-optimizer/test-template.md`](skills/next-cache-components-optimizer/test-template.md) |
-| 81 | ✓ | [`skills/next-dev-loop/SKILL.md`](skills/next-dev-loop/SKILL.md) |
-| 82 | ✓ | [`skills/next-partial-prefetching-adoption/rig-template.md`](skills/next-partial-prefetching-adoption/rig-template.md) |
-| 83 | ✓ | [`skills/next-partial-prefetching-adoption/SKILL.md`](skills/next-partial-prefetching-adoption/SKILL.md) |
-| 84 | ✓ | [`skills/next-partial-prefetching-optimizer/reference/red-test-robustness.md`](skills/next-partial-prefetching-optimizer/reference/red-test-robustness.md) |
-| 85 | ✓ | [`skills/next-partial-prefetching-optimizer/rig-template.md`](skills/next-partial-prefetching-optimizer/rig-template.md) |
-| 86 | ✓ | [`skills/next-partial-prefetching-optimizer/SKILL.md`](skills/next-partial-prefetching-optimizer/SKILL.md) |
-| 87 | ✓ | [`skills/next-performance/SKILL.md`](skills/next-performance/SKILL.md) |
-| 88 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 89 | ✓ | [`turbopack/AGENTS.md`](turbopack/AGENTS.md) |
+| 50 | ✓ | [`.agents/skills/storm-concurrency/SKILL.md`](.agents/skills/storm-concurrency/SKILL.md) |
+| 51 | ✓ | [`.agents/skills/update-docs/references/CODE-TO-DOCS-MAPPING.md`](.agents/skills/update-docs/references/CODE-TO-DOCS-MAPPING.md) |
+| 52 | ✓ | [`.agents/skills/update-docs/references/DOC-CONVENTIONS.md`](.agents/skills/update-docs/references/DOC-CONVENTIONS.md) |
+| 53 | ✓ | [`.agents/skills/update-docs/SKILL.md`](.agents/skills/update-docs/SKILL.md) |
+| 54 | ✓ | [`.agents/skills/v8-jit/SKILL.md`](.agents/skills/v8-jit/SKILL.md) |
+| 55 | ✓ | [`.agents/skills/write-api-reference/SKILL.md`](.agents/skills/write-api-reference/SKILL.md) |
+| 56 | ✓ | [`.agents/skills/write-guide/SKILL.md`](.agents/skills/write-guide/SKILL.md) |
+| 57 | ✓ | [`.cursor/commands/gt-workflow.md`](.cursor/commands/gt-workflow.md) |
+| 58 | ✓ | [`.cursor/worktrees.json`](.cursor/worktrees.json) |
+| 59 | ✓ | [`.github/AGENTS.md`](.github/AGENTS.md) |
+| 60 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 61 | ✓ | [`apps/bundle-analyzer/AGENTS.md`](apps/bundle-analyzer/AGENTS.md) |
+| 62 | ✓ | [`crates/AGENTS.md`](crates/AGENTS.md) |
+| 63 | ✓ | [`evals/AGENTS.md`](evals/AGENTS.md) |
+| 64 | ✓ | [`evals/evals/agent-062-pokedex-dev-loop/AGENTS.md`](evals/evals/agent-062-pokedex-dev-loop/AGENTS.md) |
+| 65 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-13/AGENTS.md`](evals/next-upgrade/apps/member-dashboard/next-13/AGENTS.md) |
+| 66 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-13/CLAUDE.md`](evals/next-upgrade/apps/member-dashboard/next-13/CLAUDE.md) |
+| 67 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-15/AGENTS.md`](evals/next-upgrade/apps/member-dashboard/next-15/AGENTS.md) |
+| 68 | ✓ | [`evals/next-upgrade/apps/member-dashboard/next-15/CLAUDE.md`](evals/next-upgrade/apps/member-dashboard/next-15/CLAUDE.md) |
+| 69 | ✓ | [`packages/next/AGENTS.md`](packages/next/AGENTS.md) |
+| 70 | ✓ | [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json) |
+| 71 | ✓ | [`skills/next-bundle-optimizer/references/client-dependencies.md`](skills/next-bundle-optimizer/references/client-dependencies.md) |
+| 72 | ✓ | [`skills/next-bundle-optimizer/references/fix-patterns.md`](skills/next-bundle-optimizer/references/fix-patterns.md) |
+| 73 | ✓ | [`skills/next-bundle-optimizer/references/graph-methods.md`](skills/next-bundle-optimizer/references/graph-methods.md) |
+| 74 | ✓ | [`skills/next-bundle-optimizer/SKILL.md`](skills/next-bundle-optimizer/SKILL.md) |
+| 75 | ✓ | [`skills/next-cache-components-adoption/references/dev-only-validations.md`](skills/next-cache-components-adoption/references/dev-only-validations.md) |
+| 76 | ✓ | [`skills/next-cache-components-adoption/references/per-page-decisions.md`](skills/next-cache-components-adoption/references/per-page-decisions.md) |
+| 77 | ✓ | [`skills/next-cache-components-adoption/SKILL.md`](skills/next-cache-components-adoption/SKILL.md) |
+| 78 | ✓ | [`skills/next-cache-components-optimizer/reference/red-test-robustness.md`](skills/next-cache-components-optimizer/reference/red-test-robustness.md) |
+| 79 | ✓ | [`skills/next-cache-components-optimizer/rig-template.md`](skills/next-cache-components-optimizer/rig-template.md) |
+| 80 | ✓ | [`skills/next-cache-components-optimizer/SKILL.md`](skills/next-cache-components-optimizer/SKILL.md) |
+| 81 | ✓ | [`skills/next-cache-components-optimizer/test-template.md`](skills/next-cache-components-optimizer/test-template.md) |
+| 82 | ✓ | [`skills/next-dev-loop/SKILL.md`](skills/next-dev-loop/SKILL.md) |
+| 83 | ✓ | [`skills/next-partial-prefetching-adoption/rig-template.md`](skills/next-partial-prefetching-adoption/rig-template.md) |
+| 84 | ✓ | [`skills/next-partial-prefetching-adoption/SKILL.md`](skills/next-partial-prefetching-adoption/SKILL.md) |
+| 85 | ✓ | [`skills/next-partial-prefetching-optimizer/reference/red-test-robustness.md`](skills/next-partial-prefetching-optimizer/reference/red-test-robustness.md) |
+| 86 | ✓ | [`skills/next-partial-prefetching-optimizer/rig-template.md`](skills/next-partial-prefetching-optimizer/rig-template.md) |
+| 87 | ✓ | [`skills/next-partial-prefetching-optimizer/SKILL.md`](skills/next-partial-prefetching-optimizer/SKILL.md) |
+| 88 | ✓ | [`skills/next-performance/SKILL.md`](skills/next-performance/SKILL.md) |
+| 89 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 90 | ✓ | [`turbopack/AGENTS.md`](turbopack/AGENTS.md) |
 
 ---
 

@@ -121,6 +121,7 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 10. When changing a page, what people saved must still load: keep `db` shapes, `localStorage` keys and ids, or convert them. Data over about 100 KB goes beside the page as `.csv` or `.json` and is fetched.
 11. Route on `#name` only for views worth linking to; `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` belong to the Shell.
 12. A thumbnail only when you ask for one: a PNG or JPEG next to the page, roughly 1200×630 and no bigger than 1 MB, named by `<link rel="artifact-thumbnail">` within the first 8 KB of the page's `index.html`, plus one with `media="(prefers-color-scheme: dark)"`.
+13. A comment names the element it is on by its `id`, else by a selector ([Where a comment is](#where-a-comment-is)): give the parts people will talk about an `id`, and keep it when you change the page.
 
 ### A picture of the page (`snapshot`)
 
@@ -148,6 +149,28 @@ The type ships three short guides in `artifact-type/reference/`, beside `capabil
 | `charts.md` | Whether it is a chart at all, the form for each job, one honest scale, marks, colour by job with a second signal beside colour, hover and accessibility, drawing without a remote library. |
 
 You can ask for any of it by name ("make it less generic", "add a diagram of the flow", "chart the votes by day").
+
+### Where a comment is
+
+With `comments` declared, the Shell's Comment button (or Alt+C) turns comment mode on: click any element of the page and
+write. Every thread is numbered: `#12` on its pin, in its card's header and in the comments list. Each comment also says
+what it is on, for the agent, in the thread's `location`:
+
+- `target`: the element: its `id` when it has one (`hero`), else a selector that finds it in the page
+  (`main > section > p`, from the nearest `#id`, with `:nth-of-type(n)` only where a tag repeats), its kind
+  (its `role`, else a word for its tag: `heading`, `paragraph`, `link`, `image`, `button`, …), its words (the first 80
+  characters) and its box in page pixels: CSS pixels from the document's top-left corner, the scroll included, round
+  the words for a heading or a paragraph.
+- `space`: `{kind: "page", unit: "px", width: <the page's layout width then>, at: {file: "index.html", view?}}`, with
+  `view` the page's `#name` view when one was showing.
+
+The agent reads these as lines of the comment: `Comment: #12`, `Where: Spring sale (file index.html; heading "Spring
+sale" (hero))` and `Target box: x 24, y 120, w 166, h 42, in page pixels`, and `ArtifactComments` `read` gives `target`
+and `space` with the thread. A comment the page places itself with `anchorFor(element)` says the same; one on the page's
+own anchor (`customAnchors`) names the element under its pin. Moving a pin takes the new place with it.
+
+A page offers no mark tools (pen, shapes, text): the Comment button stays "Comment". The page runs in a frame of its
+own, so marks drawn above it would trail the page while it scrolls, and only the page itself could take their picture.
 
 ### Comments sent to the agent
 

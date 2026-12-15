@@ -27,6 +27,8 @@ If installation fails or times out, stop setup and report the CLI error. Resume 
 
 ## Install and build
 
+### Public main checkout
+
 ```sh
 git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --single-branch --branch main https://github.com/nexu-io/opengame.git
 cd opengame
@@ -37,6 +39,20 @@ npm run build:studio
 
 The shallow clone includes catalog metadata, covers, Tidebreaker, and the featured showcase templates. The full catalog of additional templates is pinned by SHA-256 in `templates/game-downloads.json` and downloaded on demand from immutable R2 bundles into your workspace cache the first time you play or remix a title. Any remaining in-repo template with Git LFS assets also fetches on demand (or manually via `git lfs pull --include="templates/games/<game-id>/**" --exclude=""`). Do not bulk-download unselected templates during setup; fetch a game's assets only when the user plays or remixes it. Optional videos have separate [storage instructions](repository-storage.md).
 
+### Cloud checkout with private SDKs
+
+From the root of your cloud checkout, export the credential-free HTTPS registry URL supplied by the cloud maintainer as `OPENGAME_NPM_REGISTRY`. Run these commands in a shell with registry access (Git Bash on Windows). The helper configures the `@powerformer-internal` scope for this install. Docker and Compose use the same variable. See the [cloud build prerequisites](../deploy/services.md#prerequisites).
+
+```sh
+sh scripts/cloud-npm-ci.sh --include=optional && npm run build:studio
+```
+
+If you also run npm directly in this checkout, you can save the scope in your npm user configuration. Pass `--no-audit` on those installs.
+
+```sh
+npm config set --location=user '@powerformer-internal:registry' "${OPENGAME_NPM_REGISTRY:?Set the cloud SDK registry URL}"
+```
+
 ## Start a separate workspace
 
 Keep project data outside the checkout. Use the same absolute data directory for Studio and MCP so the agent edits the games you see.
@@ -44,7 +60,7 @@ Keep project data outside the checkout. Use the same absolute data directory for
 macOS / Linux:
 
 ```sh
-export MOTION_DATA_DIR="$HOME/.opengame/workspace"
+export APP_DATA_DIR="$HOME/.opengame/workspace"
 npm run prepare:account
 npm start
 ```
@@ -52,7 +68,7 @@ npm start
 Windows PowerShell:
 
 ```powershell
-$env:MOTION_DATA_DIR = Join-Path $env:USERPROFILE '.opengame\workspace'
+$env:APP_DATA_DIR = Join-Path $env:USERPROFILE '.opengame\workspace'
 npm run prepare:account
 npm start
 ```
@@ -75,7 +91,7 @@ Use your client's local stdio MCP configuration. The example below is the JSON f
         "/absolute/path/to/opengame/mcp.ts"
       ],
       "env": {
-        "MOTION_DATA_DIR": "/absolute/path/to/.opengame/workspace"
+        "APP_DATA_DIR": "/absolute/path/to/.opengame/workspace"
       }
     }
   }
@@ -103,10 +119,10 @@ The game service exposes creation, reading, file edits, metadata, validation, si
 
 ## Staying up to date
 
-When running from a clean Git checkout on `main`, creation and generation calls across OpenDesign, OpenGame, and OpenMotion (`opendesign_project_write` with `action: "create"`, `opendesign_capability_run` without `dryRun`, `openmotion_game_create`, `openmotion_create_project`, `openmotion_design_project` with `action: "create"`, `openmotion_capability_run` without `dryRun`, and `openmotion_assets_use` / `openmotion_media_use` with `action: "generate"`) share a single 24-hour check window in `MOTION_DATA_DIR/.update-check.json` and silently apply newer `origin/main` commits before running. Dependencies and Studio assets are rebuilt only when their input fingerprints change, local copies of installed Skills (including `opendesign`) are refreshed, an idle local backend is restarted cleanly on macOS, Linux and Windows (if active work or an unmanaged backend defers restart, `restartDeferred: true` is returned so the updated backend takes effect on the next restart), and any build failure rolls back automatically to the previous commit.
+When running from a clean Git checkout on `main`, creation and generation calls across OpenDesign, OpenGame, and OpenMotion (`opendesign_project_write` with `action: "create"`, `opendesign_capability_run` without `dryRun`, `openmotion_game_create`, `openmotion_create_project`, `openmotion_design_project` with `action: "create"`, `openmotion_capability_run` without `dryRun`, and `openmotion_assets_use` / `openmotion_media_use` with `action: "generate"`) share a single 24-hour check window in `APP_DATA_DIR/.update-check.json` and silently apply newer `origin/main` commits before running. Dependencies and Studio assets are rebuilt only when their input fingerprints change, local copies of installed Skills (including `opendesign`) are refreshed, an idle local backend is restarted cleanly on macOS, Linux and Windows (if active work or an unmanaged backend defers restart, `restartDeferred: true` is returned so the updated backend takes effect on the next restart), and any build failure rolls back automatically to the previous commit.
 
 - **Manual update anytime:** run `npm run update` (or `node --experimental-strip-types scripts/update.ts --apply`) from the checkout root. Use `--check` to inspect status without applying changes.
-- **Disable automatic checks:** set `OPENMOTION_AUTO_UPDATE=0` in the MCP server's `env` block. Local edits or non-`main` branches are never overwritten automatically.
+- **Disable automatic checks:** set `APP_AUTO_UPDATE=0` in the MCP server's `env` block. Local edits or non-`main` branches are never overwritten automatically.
 
 ## Generation and sharing
 
@@ -121,7 +137,7 @@ Configure only the providers you intend to use. Available models are discovered 
 
 | Symptom | Check |
 | --- | --- |
-| The agent cannot find the game | Match `MOTION_DATA_DIR` between Studio and the MCP process; use the selected draft's ID. |
+| The agent cannot find the game | Match `APP_DATA_DIR` between Studio and the MCP process; use the selected draft's ID. |
 | MCP has no game tools | Verify the source path points to this checkout's `mcp.ts`, then refresh discovery in the client. |
 | A template cannot be edited | Use **Remix** to create an owned draft first. |
 | Play works but automated capture fails | Check Chrome/Chromium availability and loopback access; ordinary play and server-side capture have different requirements. |

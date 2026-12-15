@@ -640,6 +640,12 @@ streamable HTTP.
   and nothing else does once it took it. On Node the webhook deliveries run in the host process, woken by new feedback
   and by their retry times; the hourly upkeep removes expired subscriptions. See
   [docs/integrating/mcp-events.md](../../docs/integrating/mcp-events.md).
+- **Comments with marks** (drawn on a page that offers marks, by whoever may comment there; viewers and signed-out
+  visitors get no mark tools and the host takes no marks from them): the host keeps the picture with the artifact
+  (`_comments/<message id>/marked.png` and `thumb.webp`) and names it by that path in what a remote MCP client reads.
+  `Artifact read` of it answers that it is a binary file without showing it, so a remote-only agent works from the
+  marks in words. A linked daemon pulls the picture into the working copy before it tells its agent, which then reads
+  the local path. See [docs/connecting-agents.md](../../docs/connecting-agents.md#comments-with-marks).
 
 Without a token, `/mcp` answers 401 with a pointer to the resource metadata. The OAuth flow and the tools were
 driven by a raw MCP client in the tests (`npm run e2e -- --only cloudflare-link`, `packages/host/test/mcp-oauth.test.ts`); a real agent app

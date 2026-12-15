@@ -98,6 +98,10 @@ is on main and changes only `test/lib/editing.ts` and `test/settings.test.ts`. I
 development checks with those fixes, then restores both files. Packaging requires a clean checkout and all packaged
 tests run from the original tag.
 
+For 0.28.0, use the same manual command to retry the macOS checks. The workflow verifies the pinned startup timeout
+test fix is on main and changes only `test/dev-runner.test.ts`; it runs the full checks with that fix and restores the
+file from the tag before packaging and testing the signed app.
+
 Both paths build from the tag, run desktop checks, notarize/staple the app before archiving, verify the extracted ZIP's
 signature, fingerprint, ticket and Gatekeeper assessment, separately sign/notarize/staple the DMG, and test the signed
 packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option;

@@ -13,7 +13,7 @@
   reason to render again. An
   exception in the composition (an unclamped value going NaN, keyframes out of order, a phrase `word()` can't find, a
   missing prop) fails the render and names the line.
-- **Watch it as a viewer would once the piece is close.** `raea check` measures; it can't judge a frame cropped too
+- **Watch it as a viewer would once the piece is close.** `raea check` measures; it can't see a frame cropped too
   tight, speech without captions, text that's hard to read, an ending that stops mid-thought, or whether the message
   lands. Look for those in the stills and the sheet before you answer.
 - **Stills to look at.** `raea render edit.tsx --at 15,63,144,270 -o stills/` renders those frames as PNGs; `raea media sheet
@@ -39,7 +39,7 @@ looking again, finds more than a still per change and costs less.
 
 ## Common mistakes
 
-- Judging layout from the TSX alone. Text overflow and contrast against footage only show in pixels.
+- Checking layout from the TSX alone. Text overflow and contrast against footage only show in pixels.
 - Checking frame 0 only. Most bugs are at cues and joins.
 - Calling it done without listening. The voice must stay intelligible over the bed, and every sound should land on
   its beat.

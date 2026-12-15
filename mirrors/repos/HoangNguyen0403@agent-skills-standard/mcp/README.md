@@ -29,11 +29,71 @@ This MCP follows the [Core Architecture](../ARCHITECTURE.md) inspired by **Rust 
 
 The server honours the same tier model as `agent-skills-standard`'s index generator: broad globs (`**/*.dart`) only match if the skill is the registered `base_language_skills` for that category. Everything else is demoted to keyword match.
 
+### Package-aware file routing
+
+`load_skills_for_files` is package-aware by default. For each requested file it resolves the nearest
+`package.json` at or below the project root and gates only these framework categories on the
+package's `dependencies`, `devDependencies`, `peerDependencies` and `optionalDependencies`:
+
+`nestjs` (`@nestjs/core`, `@nestjs/common`), `nextjs` (`next`), `react` (`react`, `react-dom`),
+`react-native` (`react-native`), `angular` (`@angular/core`, `@angular/ssr`).
+
+`python`, `golang`, `ios`, `android`, `spring-boot`, `flutter`, `laravel` and every language or
+cross-cutting category are never gated. Dependencies are not inherited from parent packages; a
+workspace root's dependencies apply only when the root is the nearest package.
+
+Other supported manifests (`pubspec.yaml`, Gradle, `pom.xml`, `composer.json`, `pyproject.toml`,
+`go.mod`) mark the package boundary but supply no gated dependency evidence, so they count as
+uncertain rather than excluding anything.
+
+Resolution order per file:
+
+1. Explicit `.skillsrc` `routing.packages` (`path` + `frameworks`); the longest matching path wins.
+2. Package evidence from the nearest `package.json`.
+3. Uncertain: no package, an unreadable, oversized or malformed manifest, a non-`package.json`
+   manifest, a member with no dependency section, or explicit settings naming an unknown or
+   non-gated framework. Every legacy category is kept; the response explains why.
+
+Gating never removes the last category a file's extension routes to. Angular follows #400: Angular evidence is path-wide, so any `angular.json` or
+`@angular/core`/`@angular/ssr` dependency from the file up to the project root keeps the category. In
+a package-based monorepo that declares Angular only at the root, every nested package keeps Angular
+guidance, so the #377 plain-package correction does not apply to Angular there. A package with
+dependencies but no Angular evidence anywhere on the path loses the whole Angular category; a
+manifest with no dependency sections is uncertain and keeps everything. File contents are never
+parsed.
+
+The 256-file ceiling counts only files whose route contains a gated category. A request above it
+returns the full legacy result.
+
+Package lookup uses the packaged native ingress (root-confined, no-follow directory handles). When
+that ingress is unavailable, or a path cannot be resolved safely, the full legacy set is returned
+with no context block — there is no pathname fallback.
+
+A `## Package context` block appears only when a category was actually removed, explicit
+`routing.packages` settings applied, a configuration warning exists, or a file with a gated route
+was decided as uncertain. It lists the project-relative package path, detected or configured
+frameworks, excluded categories with reasons, and configuration warnings (by entry index).
+Otherwise the response matches #400 exactly. No absolute paths or file bodies appear.
+`load_skills_for_keywords` is unchanged.
+
+Opt out with:
+
+```yaml
+routing:
+  package_aware: false
+```
+
+The opt-out restores #400's output: the full legacy set with #400's manifest-based Angular SSR
+correction still applied, and no Package context block. Hosts without the packaged native ingress (Windows, musl
+targets) also get legacy routing, so the plain-package correction does not apply there yet. Static
+`_INDEX.md` files stay repository-wide: editors that read only those files, without calling the
+MCP, do not get package precision.
+
 ### Shadow routing status
 
-Successful CLI syncs may write `.ags/routing-manifest.json` as a deterministic schema-v2 shadow candidate. It records selected rule identities and refs, resolved target agents, and project-relative digests for selected installed `SKILL.md` bodies and generated category indexes. Publication is refused if any selected body is an explicit override, differs from its current ownership digest, lacks a complete per-agent binding, if the legacy generated index advertises more than the selected skill set (including an empty selection whose retained `common` index still lists skills), or if `.skillsrc` changed after the selection was resolved. Body and index paths must equal the exact managed destination for the named agent, including Kiro's flattened `<category>-<id>/SKILL.md` layout. Kiro's `.kiro/skills/<category>/_INDEX.md` is accepted when legacy sync writes it (Kiro not the first target agent) and omitted when it does not (Kiro first); other agents' category indexes remain required. `include`/`exclude` list order is not significant, and a category index is certified only when this install regenerated or emptied it. Legacy sync/index behavior remains unchanged; refusal is not an install failure. The manifest does not change routing, MCP lookups, editor settings, or activation state.
+Successful CLI syncs may write `.ags/routing-manifest.json` as a deterministic schema-v3 shadow candidate. It records selected rule identities and refs, resolved target agents, and project-relative digests for selected installed `SKILL.md` bodies and generated category indexes. Publication is refused if any selected body is an explicit override, differs from its current ownership digest, lacks a complete per-agent binding, if the legacy generated index advertises more than the selected skill set (including an empty selection whose retained `common` index still lists skills), or if `.skillsrc` changed after the selection was resolved. Body and index paths must equal the exact managed destination for the named agent, including Kiro's flattened `<category>-<id>/SKILL.md` layout. Kiro never receives category indexes (its flat layout has no per-category folder), so none is required for Kiro; other agents' category indexes remain required. `include`/`exclude` list order is not significant, and a category index is certified only when this install regenerated or emptied it. Legacy sync/index behavior remains unchanged; refusal is not an install failure. The manifest does not change routing, MCP lookups, editor settings, or activation state. The CLI releases its routing lock on `SIGINT`/`SIGTERM` after withdrawing the candidate; SIGTERM is POSIX only (Windows cannot catch it), so a forced Windows termination needs the manual stale-lock recovery described in the CLI README.
 
-Call the read-only MCP tool `get_routing_status` on the server serving the project to inspect the candidate. `valid` means the manifest, project identity, routing-relevant `.skillsrc` fields (registry, agents, selected categories/refs/filters, and overrides), complete body/index bindings, installed body bytes, and generated index bytes match. The routing view follows the CLI's legacy configuration normalization, so accepted shapes such as a bare category or a scalar `exclude` list do not read as invalid. Unrelated MCP consent/settings and YAML formatting do not invalidate it. A valid candidate is not evidence that an editor supports the schema or is ready for activation. `stale`, `invalid`, `mismatch`, `unsupported`, and `absent` are non-ready. The response contains no rule bodies or paths.
+Call the read-only MCP tool `get_routing_status` on the server serving the project to inspect the candidate. An MCP server older than the candidate's schema version reports it as `unsupported` (for example a pre-v3 server reading a v3 manifest); upgrade the server or republish after upgrading. `valid` means the manifest, project identity, routing-relevant `.skillsrc` fields (registry, agents, selected categories/refs/filters, overrides, and the canonical `routing` package policy: `package_aware` defaulting to true with sorted, normalized `packages`), complete body/index bindings, installed body bytes, and generated index bytes match. The routing view follows the CLI's legacy configuration normalization, so accepted shapes such as a bare category or a scalar `exclude` list do not read as invalid. Unrelated MCP consent/settings and YAML formatting do not invalidate it. A valid candidate is not evidence that an editor supports the schema or is ready for activation. `stale`, `invalid`, `mismatch`, `unsupported`, and `absent` are non-ready. The response contains no rule bodies or paths.
 
 CLI installs serialize cooperating writers with `.ags/routing-sync.lock` and bump a durable `.ags/routing-epoch` counter when an install starts and finishes; status returns `stale` while the marker exists, and `install-epoch-changed` when the counter moves during validation — including an install that starts and finishes without replacing the candidate. The lock is not automatically reclaimed: after confirming no ordinary `ags sync` or skill-selection apply process is running, remove a stale marker and rerun ordinary `ags sync`. Manifest validation rejects pre-existing symlinked project paths, checks the leaf type before opening so a FIFO cannot block the reader, and opens files with no-follow where supported. Node path checks cannot prevent an active local process from swapping a parent path between validation and filesystem use; this shadow does not claim portable race immunity.
 

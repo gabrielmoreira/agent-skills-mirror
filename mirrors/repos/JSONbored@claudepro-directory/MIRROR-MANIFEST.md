@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `JSONbored/claudepro-directory` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
+Mirror of `JSONbored/claudepro-directory` — 26 default patterns, 1 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `JSONbored/claudepro-directory` — 26 default patterns, 0 followed pa
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 4 |
+| Followed pats | 1 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `JSONbored/claudepro-directory` — 26 default patterns, 0 followed pa
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/submission-queue-ops.md`
 
 ## File Index
 
@@ -63,6 +63,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`.claude/skills/contributor-pipeline-gardening/SKILL.md`](.claude/skills/contributor-pipeline-gardening/SKILL.md) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 5 | → | [`docs/submission-queue-ops.md`](docs/submission-queue-ops.md) |
 
 ---
 

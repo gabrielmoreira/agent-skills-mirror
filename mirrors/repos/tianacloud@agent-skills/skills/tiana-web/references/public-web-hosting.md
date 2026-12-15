@@ -28,7 +28,7 @@
 | 前端打包模式 | `csr-apps.md` Vite 库模式 + `export function mount()` | 标准 Vite SPA / 静态站点打包（正常挂载 `#root`/`#app`） | 禁用 `build.lib` 库模式或依赖宿主调用 `mount()` |
 | 调用后端接口 | `backend-apps.md` 的 `context.functions.fetch` / `window.tiana.*` | 默认（推荐）：按第 4 节直连 `https://<fn-ep>` + 单实例 Token（带 Tiana 登录开 `--auth-token-export` 传 `X-App-Session`，公开页面按业务需要直接访问）<br>备选（需要同源 Cookie / 带登录态 WebSocket 或用户明确要求走边缘代理）：同源 `fetch('/api/...')` + `--proxy-route /api=FN_ID`（**不剥离 `/api` 前缀**） | 禁用 `context.functions.fetch`、`window.tiana.*` 或假设前缀被剥离；直连禁传 `credentials: 'include'` |
 | 前端登录与登出 | `./_tiana/session` / `window.tiana.*` | `GET /_tiana/auth/me`、`GET /_tiana/auth/login?next=...`、`POST /_tiana/auth/logout`（自动写入 `__Host-app_session` Cookie） | 禁用 `./_tiana/session` 或手写控制台登录跳转 |
-| 后端用户鉴权 | `function.CallerFromRequest(r)` / `caller.IsAppOwner()` | 启用内置 Tiana 登录时：请求内 `function.ReadConfig()` 读 `TIANA_WEB_ID`（**短 `data.id`，不含 `web-` 前缀**）+ `sdk-go/tianaauth` 离线验签；不启用内置登录时无需配置 | 禁用 `function.CallerFromRequest(r)`、`web-` 前缀 `instance_id` 或只在 `main()` 缓存配置 |
+| 后端用户鉴权 | `function.CallerFromRequest(r)` / `caller.IsAppOwner()` | 应用使用内置 Tiana 登录时，请求内 `function.ReadConfig()` 读 `TIANA_WEB_ID`（**短 `data.id`，不含 `web-` 前缀**）+ `sdk-go/tianaauth` 离线验签；公开接口无需配置 | 禁用 `function.CallerFromRequest(r)`、`web-` 前缀 `instance_id` 或只在 `main()` 缓存配置 |
 | 直连 SQLite（无 Function） | `window.tiana.connection()` | 同源 `POST /_tiana/db/v3/pipeline`（边缘 Secret 注入 `TIANA_DB_TOKEN`） | 禁把 SQLite Token 写入前端源码或只依赖 `window.tiana.connection()` |
 
 ---
@@ -69,13 +69,14 @@
 
 ### 3. 按需接入内置 Tiana 登录（Built-In Tiana Login）
 
-内置 Tiana 登录在部署到公网托管模式时**默认开启**（`tiana_login_enabled = true`），按业务需要选择是否接入登录校验，避免全站强加登录门禁或全站裸奔写接口：
+两种公网托管方式都提供内置 Tiana 登录。应用决定哪些页面和操作需要登录。
+
 - **公开只读展示站点 / 无需区分用户的公共工具**：前端不调用 `/_tiana/auth/login`、后端不启用 `tianaauth.RequireUser` 即可保持公开访问。
-- **需要用户身份、个人数据隔离、后台管理或受限写操作**：直接使用默认开启的内置登录，按下面前后端约定接入：
+- **需要用户身份、个人数据隔离、后台管理或受限写操作**：前端按需发起登录，后端校验会话。
 
 #### 前端接入（标准浏览器 `fetch`，同源 zero-config）
 边缘入口在同源下挂有内置认证接口：
-- `GET /__tiana_runtime.json`：返回 `{ web_id, mgr_base_url, tiana_login_enabled, auth_token_export, auth_endpoints }`，据此判断是否开启登录与登录入口。
+- `GET /__tiana_runtime.json`：从 `auth_endpoints` 读取登录、会话查询和退出地址。`auth_token_export` 表示浏览器能否获取会话令牌。
 - `GET /_tiana/auth/me`：返回 `200 JSON`，未登录为 `{ "logged_in": false }`，已登录为 `{ "logged_in": true, "principal_id": "...", "exp": 173... }`。
 - `GET /_tiana/auth/login?next=<path>`：整页跳转发起 PKCE 登录确认（`/oauth/cf-web-consent`）；回调后在当前站点公网域名下种下 `HttpOnly; Secure; SameSite=Lax` 的 Host-Only Cookie `__Host-app_session`。
 - `POST /_tiana/auth/logout`：退出登录并清理会话 Cookie。
@@ -299,5 +300,5 @@ tiana web hosting entry WEB_ID --clear-proxy-routes --json
 说明：
 - `--proxy-route PREFIX=FUNCTION_ID` 可重复传入（如同时传 `/api=fn_1`、`/api/ai=fn_2`，按路径段最长前缀匹配）；省略该参数时保留已有路由配置。
 - 安装或更新入口成功后，自有域名托管尚未绑定域名时交付受门禁保护的 `preview_url` 与 EIP，已有正式入口时交付 `production_url`，并完成真实访问验收：
-  - **函数直连模式（默认）**：检查 `/__tiana_runtime.json` 中 `auth_token_export` / `tiana_login_enabled` 与预期一致、`/api/...` 不再由边缘代理转发、Function 端 `OPTIONS` 预检返回 `204`（含 `Access-Control-Allow-Origin` 与 `authorization`/`x-app-session`），开启 Tiana 登录时直连无 `X-App-Session` 返回 `401`（带 CORS 头）；
-  - **边缘反代模式（备选）**：静态首页返回 `200`、反代 API 正常响应、开启登录时匿名访问受保护 API 返回 `401` 而登录后正常。
+  - **函数直连模式（默认）**：检查 `/__tiana_runtime.json` 中 `auth_token_export` 与预期一致、`/api/...` 不再由边缘代理转发、Function 端 `OPTIONS` 预检返回 `204`（含 `Access-Control-Allow-Origin` 与 `authorization`/`x-app-session`），直连受保护接口时缺少 `X-App-Session` 返回 `401`（带 CORS 头）；
+  - **边缘反代模式（备选）**：静态首页返回 `200`、反代 API 正常响应、匿名访问受保护 API 返回 `401` 而登录后正常。

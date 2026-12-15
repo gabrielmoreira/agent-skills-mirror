@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -20,10 +21,11 @@ from pathlib import Path
 from typing import Any, Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import emit, find_column, month_config, norm_text, read_csv, row_keys, write_json  # noqa: E402
+from _common import (CampaignData, emit, find_column, meets_limit, month_config, norm_text, read_csv,  # noqa: E402
+                     read_table, row_keys, write_json)
 
 JUSTIFICATION_COLUMNS = ["justification", "reason", "decision_explanation", "claim_status_justification",
-                         "evidence_standard_met_reason"]
+                         "evidence_standard_met_reason", "rationale"]
 GENERIC_PHRASES = ["based on the analysis", "based on the information", "as per the data", "the message was analyzed",
                    "n/a", "na", "none", "todo", "tbd", "no reason", "see above", "llm decision", "model output"]
 
@@ -49,6 +51,15 @@ OCT_OP_INDEX = {op: i for i, (_, op, _) in enumerate(OCT_OPS)}
 OCT_OP_SPEC = {op: (phase, state) for phase, op, state in OCT_OPS}
 OCT_STEP_KEYS = {"step_no", "phase", "system_id", "resource_id", "operation", "state", "evidence_id"}
 
+DEC_JSON_KEYS = {  # required keys per array item, from dataset/output_json.md
+    "allocations_json": {"ad_variant_id", "scope", "allocation_usd"},
+    "decision_metrics_json": {"ad_variant_id", "scope", "primary", "secondary"},
+    "creative_recommendations_json": {"ad_variant_id", "element", "proposed_change"},
+    "comparisons_json": {"status", "comparison_id", "arms", "varied", "held_fixed"},
+    "evidence_refs_json": {"source_id", "detail"},
+}
+DEC_METRIC_STATUS = ("confirmed", "pending", "unavailable", "partial_window", "projected")
+
 
 class Ctx:
     def __init__(self, cfg: dict, data_root: Path):
@@ -58,9 +69,13 @@ class Ctx:
 
     def table(self, rel: str) -> list[dict[str, str]]:
         if rel not in self._cache:
-            p = self.data_root / rel
-            self._cache[rel] = read_csv(p)[1] if p.exists() else []
+            self._cache[rel] = read_table(self.data_root / rel)
         return self._cache[rel]
+
+    def campaigns(self) -> CampaignData:
+        if "campaigns" not in self._cache:
+            self._cache["campaigns"] = CampaignData(self.table)
+        return self._cache["campaigns"]
 
     def index(self, rel: str, col: str) -> dict[str, dict[str, str]]:
         key = f"{rel}::{col}"
@@ -319,6 +334,168 @@ def rule_october_steps(ctx, out, inp, add):
         add("warning", "incomplete_missing_phase", "steps_json", f"INCOMPLETE case lacks phases {sorted({'FINDING','REMEDIATION','VERIFICATION'} - phases)}")
 
 
+def is_num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def dec_pair(item: dict) -> tuple[str, str]:
+    scope = item.get("scope")
+    return str(item.get("ad_variant_id") or ""), str((scope.get("scope_id") if isinstance(scope, dict) else scope) or "")
+
+
+def dec_arrays(out: dict[str, str], add: Callable[..., None]) -> dict[str, list[dict]]:
+    """Parse the five JSON cells, reporting cells and items that break the field guide."""
+    cells: dict[str, list[dict]] = {}
+    for col, required in DEC_JSON_KEYS.items():
+        cells[col] = []
+        if not out.get(col):
+            continue  # already reported as empty_field
+        try:
+            items = json.loads(out[col])
+        except json.JSONDecodeError as exc:
+            add("error", "json_not_parsable", col, f"{col} does not parse: {exc.msg}")
+            continue
+        if not isinstance(items, list):
+            add("error", "json_not_array", col, f"{col} must be a JSON array of objects")
+            continue
+        for i, item in enumerate(items, 1):
+            if not isinstance(item, dict):
+                add("error", "json_item_not_object", col, f"item {i} is not an object")
+                continue
+            if required - set(item):
+                add("error", "json_missing_keys", col, f"item {i} missing {sorted(required - set(item))}")
+            cells[col].append(item)
+    return cells
+
+
+def dec_check_allocations(data: CampaignData, allocs: list[dict], out, inp, add) -> None:
+    col, as_of = "allocations_json", inp.get("as_of", "")
+    by_scope: dict[str, float] = defaultdict(float)
+    seen: Counter[tuple[str, str]] = Counter()
+    total = 0.0
+    for a in allocs:
+        ad_id, scope_id = dec_pair(a)
+        name, amt = f"{ad_id} in {scope_id}", a.get("allocation_usd")
+        if not is_num(amt) or amt < 0:
+            add("error", "allocation_amount", col, f"{name}: allocation_usd {amt!r} is not a non-negative number")
+            amt = 0.0
+        total += amt
+        by_scope[scope_id] += amt
+        seen[ad_id, scope_id] += 1
+        ad, scope = data.ads.get(ad_id), data.scopes.get(scope_id)
+        if not ad:
+            add("error", "unknown_ad", col, f"{ad_id} is not in ads.sqlite")
+        elif ad["ad_source"] != "campaign" or ad["campaign_id"] != inp.get("campaign_id"):
+            add("error", "ad_not_client", col, f"{ad_id} is a {ad['ad_source']} ad of {ad['campaign_id']}, not a client ad of {inp.get('campaign_id')}")
+        if not scope:
+            add("error", "unknown_scope", col, f"{scope_id} is not in case_scopes.sqlite")
+        elif scope["case_id"] != inp.get("case_id"):
+            add("error", "scope_other_case", col, f"{scope_id} belongs to {scope['case_id'] or 'the peer archive'}, not this case")
+        elif scope["eligible"] != "1":
+            add("error", "scope_not_eligible", col, f"{scope_id} is not eligible for this case")
+        if not amt:
+            continue
+        limit = data.current_limit(ad_id, scope_id, as_of)
+        if limit and limit["max_spend_usd"] and amt > float(limit["max_spend_usd"]) + 0.01:
+            add("error", "over_ad_limit", col, f"{name}: ${amt:g} exceeds {limit['limit_id']} (${limit['max_spend_usd']} in effect at {as_of})")
+        rate, cap = data.metrics(ad_id, scope_id, inp)["secondary"], parse_num(inp.get("secondary_limit_pct", ""))
+        if rate is None:
+            add("warning", "funded_unproven", col, f"{name}: no settled {inp.get('secondary_metric')} at {as_of}, so the limit is not shown to be met")
+        elif cap is not None and not meets_limit(rate, inp.get("secondary_operator", ""), cap):
+            add("error", "funded_breaches_limit", col, f"{name}: {inp.get('secondary_metric')} is {rate:.2f}%, which fails {inp.get('secondary_operator')} {cap:g}%")
+    for (ad_id, scope_id), n in seen.items():
+        if n > 1:
+            add("error", "duplicate_allocation", col, f"{ad_id} in {scope_id} is listed {n} times")
+    for scope_id, amt in by_scope.items():
+        scope_cap = data.scopes.get(scope_id, {}).get("max_spend_usd")
+        if scope_cap and amt > float(scope_cap) + 0.01:
+            add("error", "over_scope_limit", col, f"{scope_id}: ${amt:g} exceeds the scope cap ${scope_cap}")
+
+    budget, left = parse_num(inp.get("budget_usd", "")), parse_num(out.get("unallocated_budget_usd", ""))
+    if budget is not None and total > budget + 0.01:
+        add("error", "over_budget", col, f"allocations total ${total:g}, above the ${budget:g} budget")
+    if left is None or not math.isfinite(left):
+        add("error", "unallocated_not_numeric", "unallocated_budget_usd", "unallocated_budget_usd is not numeric")
+    elif budget is not None and abs(total + left - budget) > 0.01:
+        add("error", "budget_not_reconciled", "unallocated_budget_usd", f"allocations ${total:g} + unallocated ${left:g} != budget ${budget:g}")
+
+
+def dec_check_metrics(data: CampaignData, metrics: list[dict], inp, add) -> None:
+    col = "decision_metrics_json"
+    limit, operator = parse_num(inp.get("secondary_limit_pct", "")), inp.get("secondary_operator", "")
+    for m in metrics:
+        ad_id, scope_id = dec_pair(m)
+        name = f"{ad_id} in {scope_id}"
+        facts = data.metrics(ad_id, scope_id, inp)
+        for part, expected in (("primary", inp.get("objective")), ("secondary", inp.get("secondary_metric"))):
+            cell = m.get(part)
+            if not isinstance(cell, dict):
+                add("error", "metric_not_object", col, f"{name}: {part} is not an object")
+                continue
+            value, status, fact = cell.get("value"), cell.get("status"), facts[part]
+            if status not in DEC_METRIC_STATUS:
+                add("error", "metric_status", col, f"{name}: {part} status {status!r} is not one of {', '.join(DEC_METRIC_STATUS)}")
+            if value is not None and not is_num(value):
+                add("error", "metric_not_numeric", col, f"{name}: {part} value {value!r} is not a number or null")
+                continue
+            # warnings only: terms stated in the question or another pooling can justify a different number
+            if cell.get("name") != expected:
+                add("warning", "metric_name", col, f"{name}: {part} is {cell.get('name')!r}, the request asks for {expected!r}")
+            elif status == "confirmed" and value is not None:
+                if fact is not None and abs(value - fact) > max(0.011, 0.01 * abs(fact)):
+                    add("warning", "metric_mismatch", col, f"{name}: {part} is {value}, the reports at as_of give {fact:.2f}")
+                elif fact is None and part == "secondary":
+                    add("warning", "metric_not_settled", col, f"{name}: secondary is marked confirmed but has no settled report at as_of")
+        sec = m.get("secondary")
+        if isinstance(sec, dict) and limit is not None:
+            if sec.get("limit") != limit or sec.get("operator") != operator:
+                add("error", "limit_mismatch", col, f"{name}: limit {sec.get('operator')} {sec.get('limit')} differs from the request's {operator} {limit:g}")
+            elif is_num(sec.get("value")) and isinstance(sec.get("meets_limit"), bool) \
+                    and sec["meets_limit"] != meets_limit(sec["value"], operator, limit):
+                add("error", "meets_limit_wrong", col, f"{name}: meets_limit={sec['meets_limit']} contradicts {sec['value']} {operator} {limit:g}")
+
+
+def dec_check_sources(data: CampaignData, cells: dict[str, list[dict]], as_of: str, add) -> None:
+    col = "comparisons_json"
+    for c in cells[col]:
+        cid, status = c.get("comparison_id"), c.get("status")
+        if status == "proposed":
+            if cid is not None:
+                add("error", "proposed_with_id", col, f"proposed test must use comparison_id null, not {cid!r}")
+            if not c.get("decision_rule"):
+                add("warning", "proposed_without_rule", col, "proposed test has no decision_rule")
+        elif status == "analyzed":
+            if (str(cid),) not in data.ab_tests:
+                add("error", "unknown_comparison", col, f"{cid!r} is not in ab_tests.sqlite")
+            elif data.sources[str(cid)] > as_of:
+                add("error", "evidence_after_cutoff", col, f"{cid} was reported on {data.sources[str(cid)]}, after as_of {as_of}")
+            if not c.get("finding"):
+                add("warning", "analyzed_without_finding", col, f"{cid} has no finding")
+        else:
+            add("error", "comparison_status", col, f"status {status!r} is not 'analyzed' or 'proposed'")
+    col = "evidence_refs_json"
+    for e in cells[col]:
+        sid = str(e.get("source_id") or "")
+        if sid not in data.sources:
+            if not re.search(r"[/.]", sid):  # file paths (briefs, media) are left to the judge
+                add("error", "unknown_evidence", col, f"cites unknown source '{sid}'")
+        elif data.sources[sid] > as_of:
+            add("error", "evidence_after_cutoff", col, f"{sid} is dated {data.sources[sid]}, after as_of {as_of}")
+
+
+def rule_december(ctx, out, inp, add):
+    cells = dec_arrays(out, add)
+    if not inp:
+        return
+    data = ctx.campaigns()
+    allocs, metrics = cells["allocations_json"], cells["decision_metrics_json"]
+    dec_check_allocations(data, allocs, out, inp, add)
+    dec_check_metrics(data, metrics, inp, add)
+    for ad_id, scope_id in sorted({dec_pair(a) for a in allocs if a.get("allocation_usd")} - {dec_pair(m) for m in metrics}):
+        add("warning", "funded_without_metric", "decision_metrics_json", f"{ad_id} in {scope_id} is funded but has no decision metric")
+    dec_check_sources(data, cells, inp.get("as_of", ""), add)
+
+
 RULES: dict[str, RuleFn] = {
     "confidence_0_1": rule_confidence,
     "august_evidence_ids": rule_august_evidence,
@@ -329,6 +506,7 @@ RULES: dict[str, RuleFn] = {
     "june_input_echo": rule_june_echo,
     "september_finance": rule_september,
     "october_steps": rule_october_steps,
+    "december_plan": rule_december,
 }
 
 

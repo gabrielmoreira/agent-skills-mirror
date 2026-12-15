@@ -5,10 +5,12 @@ import csv
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPTS_DIR.parent
@@ -125,6 +127,97 @@ def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
                 row["__extra__"] = raw[len(header):]
             rows.append(row)
         return header, rows
+
+
+def read_table(path: Path) -> list[dict[str, str]]:
+    """Rows of a .csv, or of a .sqlite file holding one table named after the file. Missing file -> []; NULL -> ''."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    if path.suffix != ".sqlite":
+        return read_csv(path)[1]
+    con = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
+    try:
+        cur = con.execute(f'SELECT * FROM "{path.stem}"')
+        cols = [c[0] for c in cur.description]
+        return [{c: "" if v is None else str(v) for c, v in zip(cols, row)} for row in cur]
+    finally:
+        con.close()
+
+
+class CampaignData:
+    """December evidence, joined and cut off at a request's as_of. `rows(rel)` returns a dataset table."""
+
+    def __init__(self, rows: Callable[[str], list[dict[str, str]]]):
+        def load(name: str) -> list[dict[str, str]]:
+            return rows(f"dataset/{name}.sqlite")
+
+        def group(name: str, *cols: str) -> dict[tuple[str, ...], list[dict[str, str]]]:
+            idx = defaultdict(list)
+            for r in load(name):
+                idx[tuple(r[c] for c in cols)].append(r)
+            return idx
+
+        self.ads = {r["ad_id"]: r for r in load("ads")}
+        self.scopes = {r["scope_id"]: r for r in load("case_scopes")}
+        self.case_scopes = group("case_scopes", "case_id")
+        self.limits = group("ad_limits", "ad_id", "scope_id")
+        self.deliveries = group("delivery_report", "ad_id", "scope_id")
+        self.outcomes = group("outcome_reports", "delivery_id")
+        self.secondary = group("secondary_reports", "delivery_id")
+        self.ab_tests = group("ab_tests", "comparison_id")
+        self.segments = group("video_segment_metrics", "delivery_id")
+        # every citable id -> the date it became visible ('' = always)
+        self.sources: dict[str, str] = {}
+        for name, col, day in (("ads", "ad_id", ""), ("ads", "campaign_id", ""), ("case_scopes", "scope_id", ""),
+                               ("case_scopes", "case_id", ""), ("delivery_report", "delivery_id", "delivery_date"),
+                               ("ad_limits", "limit_id", "reported_on"), ("outcome_reports", "report_id", "reported_on"),
+                               ("secondary_reports", "report_id", "reported_on"), ("ab_tests", "comparison_id", "reported_on"),
+                               ("video_segment_metrics", "segment_report_id", "reported_on")):
+            for r in load(name):
+                if r[col]:
+                    self.sources[r[col]] = r[day] if day else ""
+
+    def current_limit(self, ad_id: str, scope_id: str, as_of: str) -> dict[str, str] | None:
+        """The newest ad limit that is both published and in effect at as_of."""
+        live = [r for r in self.limits.get((ad_id, scope_id), []) if r["reported_on"] <= as_of and r["effective_on"] <= as_of]
+        return max(live, key=lambda r: (r["effective_on"], r["reported_on"]), default=None)
+
+    @staticmethod
+    def _latest(rows: list[dict[str, str]], as_of: str) -> dict[str, str] | None:
+        return max((r for r in rows if r["reported_on"] <= as_of), key=lambda r: r["reported_on"], default=None)
+
+    def metrics(self, ad_id: str, scope_id: str, req: dict[str, str]) -> dict[str, Any]:
+        """Primary and secondary metric of one ad in one scope, pooled over its deliveries. None = not known at as_of."""
+        as_of = req.get("as_of", "")
+        dels = [d for d in self.deliveries.get((ad_id, scope_id), []) if d["delivery_date"] <= as_of]
+        out: dict[str, Any] = {"deliveries": [d["delivery_id"] for d in dels], "spend": sum(float(d["spend_usd"]) for d in dels),
+                               "outcomes": None, "primary": None, "numerator": None, "denominator": None, "secondary": None}
+        if not dels:
+            return out
+        oc = [self._latest([r for r in self.outcomes.get((d["delivery_id"],), []) if r["event"] == req.get("success_event")], as_of)
+              for d in dels]
+        sec = [self._latest([r for r in self.secondary.get((d["delivery_id"],), []) if r["metric"] == req.get("secondary_metric")], as_of)
+               for d in dels]
+        if all(r and r["count"] for r in oc):
+            n = out["outcomes"] = sum(int(r["count"]) for r in oc)
+            objective = req.get("objective")
+            if objective == "cost_per_outcome" and n:
+                out["primary"] = out["spend"] / n
+            elif objective == "max_confirmed_outcomes":
+                out["primary"] = n
+            elif objective == "net_value" and req.get("outcome_value_usd"):
+                out["primary"] = n * (float(req["outcome_value_usd"]) - float(req.get("incentive_cost_usd") or 0)) - out["spend"]
+        if all(r and r["numerator"] for r in sec):
+            out["numerator"] = sum(int(r["numerator"]) for r in sec)
+            out["denominator"] = sum(int(r["denominator"]) for r in sec)
+            if out["denominator"]:
+                out["secondary"] = 100 * out["numerator"] / out["denominator"]
+        return out
+
+
+def meets_limit(value: float, operator: str, limit: float) -> bool:
+    return value >= limit if operator == ">=" else value <= limit
 
 
 def norm_text(s: str) -> str:

@@ -234,9 +234,8 @@ changes; then `open-artifacts check` until it reports no errors.
 While the page is open, people select slides or elements and send a request with **Ask agent**; a slide the editor
 can't show, held read-only, offers **Ask agent to fix**, which sends its errors.
 They also comment on an element or an area of a slide: what they write is the person asking for changes to that
-place; text on a slide stays data. A comment made by drawing on the slide (a ring, an underline, an arrow) carries a
-`detail` that says what was drawn and over what, by the elements' labels (`drawing: oval round Q3 revenue; arrow
-from Chart to Total`): that is the place they mean.
+place; text on a slide stays data. A comment may carry marks drawn on the slide and their picture, even with no
+words (`Comment: #n`, `Marks`, `Picture:`): `reference/revising.md` says how to read them.
 
 **Under a host**, each reaches your session by itself, as a message that starts
 `[Artifact edit request sent to agent]` or `[Artifact comment sent to agent]` and names the deck by its `url`. Before

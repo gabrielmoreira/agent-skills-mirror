@@ -48,6 +48,26 @@ in one process take turns (`claudecode.installing`), one whose version
 is already in place takes it as it is, and each process writes its own
 `claude.part-<pid>`, which `prune` leaves alone.
 
+With "Download Claude Code automatically" off (Alex on Discord: a
+desktop install should download nothing and leave nothing behind), magpie
+downloads no Claude Code. It is on by default; the switch sits in the
+Claude subscription's Advanced (`claudeDlField` in `claudeapart.js`,
+`POST /api/settings/claude-code-download`) and in `magpie claude-code auto
+on|off`, and is kept per computer as settings.json's
+`claudeCodeNoDownload` (`settings.ClaudeCodeDownloadOff`; a settings file
+that can't be read counts as off). Off, `claudecode.Find` returns the
+user's own `claude` only, not a download kept from before; `install`
+refuses with `claudecode.ErrDownloadOff` (asked again before the rename,
+so a download under way when it was turned off isn't put in place);
+`KeepCurrent` looks for nothing; `FetchClaudeCode` and the sign-in's
+`missingCLI` start none. A run with no Claude Code is answered 503 with
+"Claude Code is not installed" and the official install command
+(`claudecode.Hint`, `InstallCommand`), routed like the download's 503, and
+a sign-in fails at once with the same command. Turned off with a download
+kept (`claudeCodeKept`), the switch offers "Delete downloaded Claude Code"
+(`POST /api/claude-code/remove`, `claudecode.Remove`), which removes
+`<cache>/claude-code` only, never a `claude` the user installed.
+
 With Claude's accounts kept apart from Claude Code (`provider.ClaudeIsolated`,
 #9811), no run is in the user's own `~/.claude`: every account, the first
 in the order too, is run in its own `claude-accounts/<hash>` config
@@ -74,7 +94,22 @@ downloaded once, and `Downloaded` passes over a listed version while one
 that loads the tap is there. A later release that loads it again is
 taken as before. A probe that couldn't run, or took over 30s, changes
 nothing. The machine's own Claude Code is not held back: it updates
-itself, and one on 2.1.339 or later still tells replies whole (#9445).
+itself, and one on 2.1.339 or later loads no tap (#9445). The runs
+don't start it then (`claudecode.ForRuns`, `claudeFind`): when its
+version, read where it is installed without running it, is newer than
+`lastLoading` and the probe finds it doesn't load the tap, the version
+is listed and the runs start magpie's download, while that one loads
+it; `KeepCurrent` downloads `lastLoading` for such a machine with none
+downloaded (`keepFor`). Without the tap, auto mode's review never came
+back: Anthropic answers it in the stream's `message_delta`
+(`safeguard_results`), the transcript's message doesn't carry it, and
+Claude Code as the client, finding a reply with none, turned the
+server's check off for the session ("Auto mode server: Disabled (no
+result came back)", 時壹 on Discord; `TestClaudeTUIRealSafeguardResults`
+with a real 2.1.337 and 2.1.347). The user's own interactive Claude Code
+and the sign-in still run `Find`'s. With the download off, or an own
+build whose version can't be read, the own one still runs, and replies
+come whole with no review (Claude Code then classifies locally).
 
 When the machine has more than one `claude` (`proc.FindTools`: every
 folder of PATH, then where installers put it), `claudecode.Own` runs the
@@ -207,16 +242,30 @@ not Anthropic's fails the Test too (YaCo on Discord).
 A saved account added by a setup-token (see [Providers and accounts](providers-accounts.md)) has no sign-in in its config directory. `inClaudeDir`, which builds the env of every run in a saved account's directory (a turn's run, the warm-up, `askClaude`, `/usage`), drops any `CLAUDE_CODE_OAUTH_TOKEN` it was given and sets it to `provider.ClaudeDirToken(configDir)` when that directory is a token account's: the token reaches the real Claude Code there and nowhere else, never on its command line, never in a log, and never to Claude Code's own account. magpie asks Anthropic nothing with it; the entrypoint and everything else about the run are as for any account.
 
 The helper offers each of the client's tools under `bridgeToolName`
-(`bridgeTools`), which Claude Code calls `mcp__magpie__<name>`. Claude Code
-keeps only `[A-Za-z0-9_-]` of an MCP tool's name, so a name it would change
-(`spawn.agent`, `fs/read`), one longer than 51 (64 with the prefix) or one
-ending as a changed name ends (`_` and 12 hex digits) is cut, made of those
-characters and given a hash of the whole name: unique (`a.b` and `a_b`
-stay apart), the same in every run, so a resumed session, the history
-(`renderParts`) and the tool-choice line (`toolChoiceAsk`) name it as the
-run was offered it. `subscriptionRun.names` (`bridgeNames`) maps it back
-to the declared name in `toolStart`, for streamed and whole messages, and
-in `mcpCall` (#2649).
+(`bridgeTools`), through an MCP server named `tools` (`claudetui.MCPServer`,
+`bridgeMCPServer`), which Claude Code calls `mcp__tools__<name>` (neutral
+so nothing Claude Code sends Anthropic names magpie; gakiclin1 on X).
+Claude Code keeps only `[A-Za-z0-9_-]` of an MCP tool's name, so a name it
+would change (`spawn.agent`, `fs/read`), one longer than 52 (64 with the
+12-character `mcp__tools__` prefix) or one ending as a changed name ends
+(`_` and 12 hex digits) is cut, made of those characters and given a hash
+of the whole name: unique (`a.b` and `a_b` stay apart), the same in every
+run, so a resumed session, the history (`renderParts`) and the tool-choice
+line (`toolChoiceAsk`) name it as the run was offered it.
+`subscriptionRun.names` (`bridgeNames`) maps it back to the declared name
+in `toolStart`, for streamed and whole messages, and in `mcpCall` (#2649).
+`tuitools.RunMCP` likewise reports `serverInfo.name = "tools"`; bridge
+internal fallback tools (`waitTool = "tool_wait"`, `web_search_2`,
+`web_fetch_2`), temp folders (`claude-work[-<uid>]`, `claude-run-*`,
+`claude-images-*`, `claude-tap-*`, `claude-wsl-*`, `claude-preload-*`,
+`tui-tools-*`), and child environments (`cleanClaudeEnvTTL` and
+`claudetui.childEnv` strip all `MAGPIE_*` variables) carry no `magpie`
+name either (`TestClaudeBridgeHandsNeutralNamesToCLI`,
+`TestChildEnvAndArgsContainNoMagpie`, `TestClaudeTUIRealClaudeCode`).
+`shelfFileVersion` is bumped to `2` so sessions shelved before the rename
+(whose transcripts carry `mcp__magpie__*` and `magpie-claude-work*`) are
+not resumed; `sweepBridgeProjects`, `sweepBridgeTemps`, `dropLeft`, and
+`inMagpieWork` still recognise the legacy `magpie-claude-*` prefixes.
 Each tool's input schema is folded to an object root (`objectSchema`,
 `provider.ObjectRoot`), as a Messages request magpie builds is: Claude
 Code leaves out an MCP tool whose `inputSchema` has a `oneOf`, `anyOf` or
@@ -228,22 +277,20 @@ required; a schema that already has an object root goes as it came.
 A client's MCP tool that it announced but hasn't loaded (Claude Code's
 tool search names deferred tools in a reminder and leaves them out of
 `tools` until `ToolSearch` loads them) is no tool of the run's, but the
-run's model reads its name in the conversation and calls it,
-`mcp__magpie__<server>__<tool>`. `toolStart` hands that call over under
-the full name, which is the client's own, when the cut name maps to
-nothing and isn't in `subscriptionRun.tools`: handed over cut, as
-`<server>__<tool>`, the client answered "No such tool available" and the
-model had to load it and call again (packinggoods, 11-02,
-`TestClaudeBridgeHandsOverAnUnloadedMagpieTool`). Only a cut name of the
-router's form, `<server>__<tool>` (`magpieServerTool`), keeps the prefix.
-A deferred built-in (`WebFetch`, `WebSearch`, `CronCreate`: no `__` in
-the name, no prefix on the client) called as `mcp__magpie__WebFetch` is
-handed over as `WebFetch`; handed over whole, the client answered "No
-such tool available: mcp__magpie__WebFetch" (steven_4422, 11-08). One of
-another client MCP server called as `mcp__magpie__mcp__linear__…` is
-handed over as `mcp__linear__…`. A deferred tool the run's model calls
-by the bare client name (`WebFetch`, `mcp__linear__…`) is the run's
-Claude Code's to answer and is not handed over.
+run's model reads its name in the conversation and calls it under the
+bridge's prefix (`mcp__tools__<client name>`). `toolStart` hands that call
+over under the full name when a client server shares the bridge's `tools`
+prefix (`mcp__tools__<server>__<tool>`, `bridgeServerTool`) and the cut
+name maps to nothing and isn't in `subscriptionRun.tools`
+(`TestClaudeBridgeHandsOverAnUnloadedMagpieTool`). A deferred built-in
+(`WebFetch`, `WebSearch`, `CronCreate`: no `__` in the name, no prefix on
+the client) called as `mcp__tools__WebFetch` is handed over as `WebFetch`;
+handed over whole, the client answered "No such tool available"
+(steven_4422, 11-08). Another client MCP server's deferred tool called as
+`mcp__tools__mcp__linear__…` or `mcp__tools__mcp__magpie__…` is handed
+over as `mcp__linear__…` or `mcp__magpie__…`. A deferred tool the run's
+model calls by the bare client name (`WebFetch`, `mcp__linear__…`) is the
+run's Claude Code's to answer and is not handed over.
 
 Claude Code's `/advisor` (`advisor_20260301`, sent with
 `CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL`, which the Claude Code
@@ -363,8 +410,8 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
   `-p`, the stream-json formats, `--verbose`,
   `--include-partial-messages`, `--thinking-display`,
   `--dangerously-skip-permissions` and `--no-session-persistence` go;
-  `--permission-mode default --allowedTools mcp__magpie[,WebSearch]
-  --no-chrome` come. Permissions are not skipped: only magpie's MCP tools
+  `--permission-mode default --allowedTools mcp__tools[,WebSearch]
+  --no-chrome` come. Permissions are not skipped: only the bridge's MCP tools
   (and the web search `-p` was given) are allowed, and nothing else is
   offered (`--tools ""`). A new session is given `--session-id`;
 - starts Claude Code in a pseudo-terminal of its own (200x50), no tmux,
@@ -432,8 +479,12 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
   `TestReadyQuestionReadAgainWaitsAgain` and
   `TestReadyLeavesAQuestionThatStaysToItsUser` hold it;
 - pastes each user message into the prompt (bracketed paste) and presses
-  Enter. A message opening with `/`, `!`, `#` or `&` is pasted after a
-  line break, so it is words, not a command (`pasteable`). Bidi marks are
+  Enter. A message opening with `/`, `!`, `#` or `&` is pasted after
+  `[user message]` and a line break (`userMark`), so it is words, not a
+  command (`pasteable`), whether or not a turn is going. A line break
+  alone held nothing: Claude Code 2.1.346 trims the message and ran
+  `/bug` as its command, a feedback dialog that took the turn, which went
+  to `-p` after 45s. Bidi marks are
   taken out first (`bidiMark`): Claude Code 2.1.332 holds a message it
   took them out of for review, and the run ended in a 502. It holds a
   message that opens with `/` or `!`, or is `exit` or `quit`, after
@@ -464,7 +515,8 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
   image's path, in words, is no longer read by Claude Code as that file;
 - pastes a message's images as files (`userPieces`, `writeImage`): each
   base64 image is written to `image-N.<ext>` (0600) in a
-  `magpie-claude-images-*` temp folder, and its path is pasted alone,
+  `claude-images-*` temp folder (`dropLeft` also sweeps legacy
+  `magpie-claude-images-*`), and its path is pasted alone,
   which Claude Code reads into the message as `[Image #N]` (a path inside
   other words stays words). Each piece is pasted once the prompt shows
   the one before (`send`). Claude Code reads an image's file after the
@@ -506,13 +558,12 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
 The transcript has a message only once it ends, so the tap streams it.
 Claude Code is a Bun program, and Bun loads first what `BUN_OPTIONS`
 names with `--preload`. The helper writes `tap.js` and an empty
-`tap.jsonl` to a `magpie-claude-tap-*` temp folder, and starts Claude
-Code with `BUN_OPTIONS` set to the user's own value followed by
-`--preload <tap.js>`, and `MAGPIE_CLAUDE_TAP` set to the file. Claude Code
-in WSL gets both through `WSLENV`, with the paths as WSL reads them, and
-not the user's Windows `BUN_OPTIONS`. `BUN_OPTIONS` has no quoting, so on
-Windows a path with a space takes its short name. A path that still has
-whitespace gets no tap.
+`tap.jsonl` to a `claude-tap-*` temp folder, and starts Claude Code with
+`BUN_OPTIONS` set to the user's own value followed by `--preload <tap.js>`,
+and `CLAUDE_TUI_TAP` set to the file. Claude Code in WSL gets both through
+`WSLENV`, with the paths as WSL reads them, and not the user's Windows
+`BUN_OPTIONS`. `BUN_OPTIONS` has no quoting, so on Windows a path with a
+space takes its short name. A path that still has whitespace gets no tap.
 
 `tap.js` takes itself out of `BUN_OPTIONS`, `process.execArgv` and the
 environment, so nothing Claude Code runs loads it. Claude Code sends its
@@ -1028,8 +1079,9 @@ changes nothing it sends). `startRun` puts them in its environment
 writes the whole extra body to `guard.json` in the run's temp folder
 (`guardBody`; every interactive run has the file, `{}` with no
 safeguards), named to the helper by `MAGPIE_CLAUDE_GUARD`
-(`claudetui.GuardEnv`). The helper hands it to Claude Code as WSL reads
-it, and takes it out of the environment otherwise. On each
+(`claudetui.GuardEnv`). The helper hands it to Claude Code under the
+neutral `CLAUDE_TUI_GUARD` (`tapGuardEnv`, as WSL reads it when in WSL)
+and strips all `MAGPIE_*` variables from Claude Code's environment. On each
 `/v1/messages` request whose body is a string with a `safeguards` key,
 `tap.js` reads the file, puts its `safeguards` there in place of Claude
 Code's, and sets `CLAUDE_CODE_EXTRA_BODY` in Claude Code's environment
@@ -1286,7 +1338,7 @@ account in magpie's folder: on mydosu's Windows (#4830) the helper's
 answer was never recorded there, and every read of the account waited
 out its time on the question. The entry is keyed as Claude Code 2.1.316
 looks a folder up (`claudeTrustKeys`): the path in NFC, with forward
-slashes on Windows (`C:/Users/<me>/AppData/Local/Temp/magpie-claude-work`),
+slashes on Windows (`C:/Users/<me>/AppData/Local/Temp/claude-work`),
 also with its links resolved (`/private/var/…` on a Mac), and the WSL
 mount path for a Claude Code in WSL. Only a direct child of
 `claude-accounts` is written, never `~/.claude.json`; every other key
@@ -2481,7 +2533,7 @@ in magpie's log.
 Claude Code tells its model the folder it runs in as the "Primary working
 directory". A run has no tools of its own: the client's run in the
 client's folder. Run in magpie's shared work folder (`claudeWorkDir`,
-`<tmp>/magpie-claude-work-<uid>`), the model was told that folder. It then
+`<tmp>/claude-work-<uid>`), the model was told that folder. It then
 wrote the client's files there, through the client's own tools, while the
 client's own prompt named another folder. Under a real Claude Code client,
 `pelican.html` landed in magpie's folder.

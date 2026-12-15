@@ -16,10 +16,10 @@ Use this skill when integrating BFL FLUX APIs into applications for image genera
 **Before generating images, verify your API key is set:**
 
 ```bash
-echo $BFL_API_KEY
+[ -z "$BFL_API_KEY" ] && echo "Error: BFL_API_KEY not set" || echo "OK: Key configured"
 ```
 
-If empty or you see "Not authenticated" errors, see [API Key Setup](#api-key-setup) below.
+If not set or you see "Not authenticated" errors, see [API Key Setup](#api-key-setup) below.
 
 ## Important: Image URLs Expire in 10 Minutes
 
@@ -152,16 +152,16 @@ FLUX.2 models support multiple input images for combining elements, style transf
 ### Quick Check
 
 ```bash
-echo $BFL_API_KEY
+[ -z "$BFL_API_KEY" ] && echo "Error: BFL_API_KEY not set" || echo "OK: Key configured"
 ```
 
 ### If Not Set
 
 1. **Get a key**: Go to https://dashboard.bfl.ai/get-started → Click **"Create Key"** → Select organization
 2. **Save to `.env`** (recommended for persistence):
+   Direct the user to add `BFL_API_KEY=bfl_your_key_here` to their `.env` file directly (never request raw API keys in chat):
    ```bash
-   echo 'BFL_API_KEY=bfl_your_key_here' >> .env
-   echo '.env' >> .gitignore  # Don't commit secrets
+   grep -qx '.env' .gitignore 2>/dev/null || echo '.env' >> .gitignore  # Don't commit secrets
    ```
 
 See [references/api-key-setup.md](references/api-key-setup.md) for detailed setup instructions.

@@ -4,6 +4,8 @@
 
 用户买好服务器并给出访问方式（Ubuntu 为 SSH，Windows 为官方 RDP 或获准的远端入口）后，**Agent 可以部署**（由宿主 Agent 通过 shell／SSH 或目标机会话执行本文的命令和脚本；Skill 没有内置自动部署程序，脚本还没在真实服务器上实测）：Ubuntu 上装系统包、建用户、配 SSH 密钥登录、装 Xvfb + noVNC + Chrome、tmux、swap、`vps-guard`、BBR 和线路优化等；Windows 上核对 4 核 8G 资源、时区、RDP 来源限制与浏览器验收等，均按[分级授权](authorization-tiers.md)执行（B 档整个计划批准一次，锁死风险项当场确认）。**Agent 操作服务器前，先按服务器配置做[服务器保活](#vps-liveness)**，不能因为爆内存让 Agent 和用户连不上 VPS。买服务器、付款、注册、登录 Claude 和 OAuth 由用户本人完成。Ubuntu 详细命令见 [S08：VPS Claude 教程（11 页）](../sources/S08-vps-claude-tutorial.pdf)，回答 VPS 路线问题时必附。
 
+如需让 VPS 上的 Claude Code 使用本机工作区或执行本机工具，附 [S11 原始 PDF：PccAgent 与 PCC Remote](../sources/S11-vps-claude-local-execution.pdf)。该方案需分别核验 Claude Code 的实际请求出口和本机文件、命令的执行位置。
+
 ## 核心：环境一致
 
 VPS 路线的目的是让**注册、登录、养号、订阅、OAuth、日常使用全部发生在同一个环境**：同一个 IP、同一套系统、语言、时区、地区。所以：

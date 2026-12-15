@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
+Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 6 followed patterns, 24 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 0 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 18 |
+| Followed pats | 6 |
+| Files         | 24 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,12 @@ Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 0 followed patterns,
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
+- `packages/browseros-agent/CONTRIBUTING.md`
+- `packages/browseros/README.md`
+- `packages/browseros/bos_build/README.md`
+- `CLA.md`
+- `.github/SECURITY.md`
 
 ## File Index
 
@@ -59,17 +64,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/ask-internal/SKILL.md`](.claude/skills/ask-internal/SKILL.md) |
-| 2 | ✓ | [`.claude/skills/write-docs/SKILL.md`](.claude/skills/write-docs/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/write-internal-docs/SKILL.md`](.claude/skills/write-internal-docs/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/writing-plans/SKILL.md`](.claude/skills/writing-plans/SKILL.md) |
-| 5 | ✓ | [`packages/browseros-agent/.agents/skills/ai-sdk/SKILL.md`](packages/browseros-agent/.agents/skills/ai-sdk/SKILL.md) |
-| 6 | ✓ | [`packages/browseros-agent/.claude/skills/test-ui/SKILL.md`](packages/browseros-agent/.claude/skills/test-ui/SKILL.md) |
-| 7 | ✓ | [`packages/browseros-agent/AGENTS.md`](packages/browseros-agent/AGENTS.md) |
-| 8 | ✓ | [`packages/browseros-agent/apps/app/AGENTS.md`](packages/browseros-agent/apps/app/AGENTS.md) |
-| 9 | ✓ | [`packages/browseros-agent/apps/app/CLAUDE.md`](packages/browseros-agent/apps/app/CLAUDE.md) |
-| 10 | ✓ | [`packages/browseros-agent/apps/server/AGENTS.md`](packages/browseros-agent/apps/server/AGENTS.md) |
-| 11 | ✓ | [`packages/browseros-agent/apps/server/CLAUDE.md`](packages/browseros-agent/apps/server/CLAUDE.md) |
+| 1 | ✓ | [`.claude/skills/write-docs/SKILL.md`](.claude/skills/write-docs/SKILL.md) |
+| 2 | ✓ | [`.claude/skills/writing-plans/SKILL.md`](.claude/skills/writing-plans/SKILL.md) |
+| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`packages/browseros-agent/.agents/skills/ai-sdk/SKILL.md`](packages/browseros-agent/.agents/skills/ai-sdk/SKILL.md) |
+| 5 | ✓ | [`packages/browseros-agent/.claude/skills/test-ui/SKILL.md`](packages/browseros-agent/.claude/skills/test-ui/SKILL.md) |
+| 6 | ✓ | [`packages/browseros-agent/AGENTS.md`](packages/browseros-agent/AGENTS.md) |
+| 7 | ✓ | [`packages/browseros-agent/apps/app/AGENTS.md`](packages/browseros-agent/apps/app/AGENTS.md) |
+| 8 | ✓ | [`packages/browseros-agent/apps/app/CLAUDE.md`](packages/browseros-agent/apps/app/CLAUDE.md) |
+| 9 | ✓ | [`packages/browseros-agent/apps/server/AGENTS.md`](packages/browseros-agent/apps/server/AGENTS.md) |
+| 10 | ✓ | [`packages/browseros-agent/apps/server/CLAUDE.md`](packages/browseros-agent/apps/server/CLAUDE.md) |
+| 11 | ✓ | [`packages/browseros-agent/CLA.md`](packages/browseros-agent/CLA.md) |
 | 12 | ✓ | [`packages/browseros-agent/CLAUDE.md`](packages/browseros-agent/CLAUDE.md) |
 | 13 | ✓ | [`packages/browseros-agent/crates/neo-sdk/AGENTS.md`](packages/browseros-agent/crates/neo-sdk/AGENTS.md) |
 | 14 | ✓ | [`packages/browseros-agent/crates/neo-sdk/CLAUDE.md`](packages/browseros-agent/crates/neo-sdk/CLAUDE.md) |
@@ -77,6 +82,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 16 | ✓ | [`packages/browseros-agent/crates/neo-sdk/neo-server/docker/CLAUDE.md`](packages/browseros-agent/crates/neo-sdk/neo-server/docker/CLAUDE.md) |
 | 17 | ✓ | [`packages/browseros-agent/resources/skills/browserclaw/SKILL.md`](packages/browseros-agent/resources/skills/browserclaw/SKILL.md) |
 | 18 | ✓ | [`skills/browseros-neo/SKILL.md`](skills/browseros-neo/SKILL.md) |
+| 19 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 20 | → | [`CLA.md`](CLA.md) |
+| 21 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 22 | → | [`packages/browseros-agent/CONTRIBUTING.md`](packages/browseros-agent/CONTRIBUTING.md) |
+| 23 | → | [`packages/browseros/bos_build/README.md`](packages/browseros/bos_build/README.md) |
+| 24 | → | [`packages/browseros/README.md`](packages/browseros/README.md) |
 
 ---
 

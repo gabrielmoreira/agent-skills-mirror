@@ -40,7 +40,7 @@ The brief template and the builder prompt to paste are in `bevy/prompts`. A kit 
   - `look`: three to five mood words, plus the real thing it must look like ("film stills of a 1990s Tokyo
     laundromat", never "a game").
   - `references`: the target, which is a "real in-engine screenshot" of the scene from hero camera 1
-    (`raea gen image "..." --aspect 16:9 -o media/ref`), and real photos of the kind of place, used for judging only.
+    (`raea gen image "..." --aspect 16:9 -o media/ref`), and real photos of the kind of place, used for comparing only.
   - `notDoing`: the do-not-add list (weather, time of day, people, UI, real brands). Without it the agent adds rain
     and neon.
   - `sections`:
@@ -133,7 +133,7 @@ and its materials as jobs (`<Mat job="steel" />`), so a note can name it and the
 - Run `raea render EDIT.tsx --review review/rN`. It renders the same fixed cameras every round, computed from the
   scene's bounds and written to `review/rN/cameras.json`: hero (the scene's own camera), front, right, top, iso, and
   low at 0.3 m.
-- Each camera is rendered in colour and in clay (every material light grey, so form and assembly are judged without
+- Each camera is rendered in colour and in clay (every material light grey, so form and assembly are seen without
   surfaces).
 - The cameras are stitched into `colour.png` and `clay.png`, with a JSON sidecar of the tiles and their exposure.
   `--clay` alone renders any frame in clay.
@@ -160,7 +160,7 @@ this guide's, the brief's and the target's, read while you build: nothing grades
 
 ## Why
 
-- Fixed cameras and a clay pass are what every strong source judges on. Colour hides bad form, and a moving camera
+- Fixed cameras and a clay pass are what every strong source looks at. Colour hides bad form, and a moving camera
   hides regressions.
 - Measured checks (raea check's scene and mesh sources, exposure) catch what eyes miss: a 3 cm float, a fridge at 4 m tall, a
   frame two stops under.

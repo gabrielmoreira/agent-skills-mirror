@@ -35,7 +35,7 @@ A conventional structure is context and scope, design overview, views, component
 
 ## Write and revise
 
-- Write like the architect who built and ran it. Define terms on first use, use the same component names throughout, and prefer tables for component responsibilities and variations. Diagrams should be described in text so that the document stands without them. Keep prose paragraphs on natural single lines.
+- Write like the architect who built and ran it. Define terms on first use, use the same component names throughout, and prefer tables for component responsibilities and variations. Diagrams should be described in text so that the document stands without them. Remove filler and repetition, but keep the context, conditions and examples the reader needs, and do not compress ideas into shorthand. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "Traffic is isolated" leaves open which traffic, by what control and what it prevents. "Requests from the public load balancer reach only the web tier; the data tier accepts connections only from the application subnet, so a compromised web host cannot query the database directly" makes the control testable. Label illustrative scenarios as such.
 - In a substantive rewrite, preserve the proven design, its evidence and its variation rules while correcting inaccuracies and outdated platform details. In a focused revision, change the requested components or variations and any views, assumptions or evidence they affect; leave unrelated content intact.
 

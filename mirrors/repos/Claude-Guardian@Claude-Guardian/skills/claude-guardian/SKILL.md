@@ -104,6 +104,7 @@ description: 带着作者和社区的真实经验，陪用户准备 Claude 的�
 | 线路优化（晚高峰慢、断流、卡顿、出口不对、中转、BBR；VPS 路线和自建梯节点；访谈 Q-T01） | [line-optimization.md](references/line-optimization.md)、[R02 线路优化与家宽中转教程](sources/R02-vps-line-optimization.md)（必附）、[VPS 推荐报告索引 R01](sources/vps-recommendations/INDEX.md)（要换线路或选机时） |
 | VPS 路线（开发机：Ubuntu／Windows 4核8G RDP、环境一致、防火墙） | [vps-guidance.md](references/vps-guidance.md)、[S08 VPS 教程](sources/S08-vps-claude-tutorial.pdf)（必附）、[R02 家宽中转教程](sources/R02-vps-line-optimization.md)（套家宽出口时）、[VPS 推荐报告索引 R01](sources/vps-recommendations/INDEX.md)（选服务器时）、[S07 IP 质量清单](sources/S07-vps-script-catalog.md)（创建后检查 IP 时）、[VPS 防火墙脚本](assets/vps-firewall/vps-guard.sh)（Ubuntu 自有 IP 出口时）、[VM 防火墙脚本](assets/vm-killswitch/install-flclash-killswitch.sh)（套家宽、VPS 跑 TUN 时） |
 | 本机路线固定出口 IP（机场、自建、家宽拼车）、VPS 选购 | [egress-ip-options.md](references/egress-ip-options.md)、TCP 延迟与指纹、改 UA 见 [exit-consistency.md](references/exit-consistency.md)、**VPS 推荐报告（R01）必附：**[索引](sources/vps-recommendations/INDEX.md)，并按用户需求指出对应类别：业务、性价比或高端家宽（共 17 份 PDF），推荐 VPS 时点名具体报告并给出链接 |
+| VPS 上运行 Claude Code、本机执行任务（PccAgent／PCC Remote） | [S11 原始 PDF](sources/S11-vps-claude-local-execution.pdf) |
 | VPS、服务器术语与测试 | [S01 术语](sources/S01-server-glossary.md)、[S07 脚本目录](sources/S07-vps-script-catalog.md) |
 
 每轮按主题触发资料，无需先做访谈：`interview_cli.py --references-only --topics <主题>`（[主题表](references/intake.md#topic-references)）；访谈也输出 `required_references`，支付 S02 第一。`type: checklist` 必须附已执行项／未执行项／未执行原因，不能只附链接；执行仍按档授权。

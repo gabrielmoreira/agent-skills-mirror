@@ -4,7 +4,7 @@
 
 与当前主干合并后，28 个 MCP 工具全部保留（原有 27 个加视频对比）；Skill 的 workflow/section 路由与文档身份沿用主干。仅导出和冷启动套模板使用后台服务入口，不先打开 Studio 或改写调用方的源文件；随后显式打开预览才按需启动编辑器。
 
-这里的“一个”以规范化后的 `MOTION_DATA_DIR` 为单位。不同目录表示独立工作区，会启动不同后台。Windows / Linux 沿用原入口和生命周期，本次不声称这两个平台已经支持共享后台。
+这里的“一个”以规范化后的 `APP_DATA_DIR` 为单位。不同目录表示独立工作区，会启动不同后台。Windows / Linux 沿用原入口和生命周期，本次不声称这两个平台已经支持共享后台。
 
 ## 为什么需要它
 
@@ -49,19 +49,19 @@ Phase-one compatibility is independent of the editor's implementation build and 
 显式停止（必须指定同一个数据目录）：
 
 ```sh
-MOTION_DATA_DIR=/path/to/workspace node --experimental-strip-types editor-runtime.ts --stop
+APP_DATA_DIR=/path/to/workspace node --experimental-strip-types editor-runtime.ts --stop
 ```
 
 ## 数据目录与旧数据
 
 | 情况 | 使用目录 |
 | --- | --- |
-| 显式设置 `MOTION_DATA_DIR` | 原样沿用，真实路径相同的符号链接别名共用后台 |
+| 显式设置 `APP_DATA_DIR` | 原样沿用，真实路径相同的符号链接别名共用后台 |
 | macOS，新安装且包内无旧 `.motion-data` | `~/Library/Application Support/OpenDesign`，跨插件缓存副本稳定 |
 | macOS，包内已有旧 `.motion-data` | 继续使用旧目录，不自动搬迁、合并或覆盖 |
 | Windows / Linux | 原默认目录与旧启动行为 |
 
-`projects.json`、`project/`、`projects/`、`sessions/`、`exports/` 与 Model Gateway 数据格式保留。新增 `.editor-runtime/` 保存私有发现记录、系统锁和诊断日志；目录权限 0700，发现记录 0600，只属于当前本机用户。已有目录分散在多个旧插件缓存中的用户，需显式选择同一 `MOTION_DATA_DIR` 才能合用后台，本次不自动迁移这些目录。
+`projects.json`、`project/`、`projects/`、`sessions/`、`exports/` 与 Model Gateway 数据格式保留。新增 `.editor-runtime/` 保存私有发现记录、系统锁和诊断日志；目录权限 0700，发现记录 0600，只属于当前本机用户。已有目录分散在多个旧插件缓存中的用户，需显式选择同一 `APP_DATA_DIR` 才能合用后台，本次不自动迁移这些目录。
 
 ## 多个 Agent 怎样避免写错工程
 

@@ -313,30 +313,11 @@ interactive demo instead, or asks only to look at the reference.
 The composition has to be film-shaped either way: an HTML-only deliverable is
 not a completed replication.
 
-1. Measure it with the host:
-   `"$OD_NODE_BIN" "$OD_BIN" media reference --project "$OD_PROJECT_ID" --source "<attached file path or link>"`.
-   It writes `.motion-reference/<id>/`: `facts.json` (duration, size, fps,
-   audio, shot cuts), `frames/`, `contact.jpg`, `audio.wav` when the reference
-   has sound, and `REPLICATE.md` — the replication rules. Exit code 5 means the link could not be fetched; tell the
-   user the reason it printed and ask them to attach the file. Do not continue
-   from page text or a thumbnail.
-2. Read `REPLICATE.md` and follow it: it governs timing, fidelity, editable
-   structure, pictures, type, sound and the reference comparison for this film. It is
-   the same rule set Open Design's official templates are replicated with.
-3. Scaffold the film with the host, then render it — the replication is not
-   delivered until the MP4 exists:
-   `"$OD_NODE_BIN" "$OD_BIN" media scaffold --project "$OD_PROJECT_ID" --composition-dir "motion-source/film"`,
-   author the composition, then
-   `"$OD_NODE_BIN" "$OD_BIN" media generate --project "$OD_PROJECT_ID" --surface video --model hyperframes-html --composition-dir "motion-source/film" --output "<name>.mp4"`.
-4. Check it with the host:
-   `"$OD_NODE_BIN" "$OD_BIN" media compare --project "$OD_PROJECT_ID" --reference "<the video>" --candidate "<the film>"`.
-   It writes `.motion-compare/<id>/pair-NN.jpg` (reference left, your film
-   right), `sheet.jpg` and per-timestamp `ssim` scores. Read the pairs before
-   you claim the film matches — see `REPLICATE.md` for what to look at and the
-   one fix it allows.
-5. Everything else in this skill still applies: the composition contract,
-   sound policy ("Plan and produce sound for video"), production and the
-   bounded video check, where that comparison is the review.
+1. Measure the reference first using the active host's video inspection or frame-extraction capability (extracting duration, dimensions, fps, audio presence, shot-cut timestamps, a contact sheet, and key frames). If the link cannot be fetched, tell the user the exact blocker and ask them to attach the file; do not continue from page text or a thumbnail alone.
+2. Read `references/replicate.md` and follow it: it governs timing, fidelity, editable structure, pictures, type, sound, and the reference comparison for this film.
+3. Author the editable HyperFrames / Motion composition in the active project and render the MP4 through the active host's Motion export capability — the replication is not complete until the rendered MP4 exists.
+4. Compare representative timestamps (opening, shot heads, key transitions, closing frame) side-by-side between the reference video and the rendered MP4 before claiming fidelity.
+5. Everything else in this skill still applies: the composition contract, sound policy ("Plan and produce sound for video"), production, and the bounded video check.
 
 Link both the rendered MP4 and the composition source in the final reply. If
 the user then asks for a change, edit that composition and re-render the same
@@ -377,34 +358,16 @@ Plan-only requests end with the plan; interactive motion and hover/scroll
 animation in a prototype remain runnable HTML. Follow-ups may directly edit an
 existing film; re-render only when the requested change affects the video.
 
-1. Scaffold a visible source directory with the native shell tool:
-   `"$OD_NODE_BIN" "$OD_BIN" media scaffold --project "$OD_PROJECT_ID" --composition-dir "motion-source/film"`.
-   Use a new descriptive directory for a new film; edit the existing source on
-   revisions. Keep `hyperframes.json`, `meta.json`, HTML and local assets there.
-2. Author `motion-source/film/index.html`. Its composition root must have
+1. Create or update the Motion composition directory in the active project (keeping `hyperframes.json`, `meta.json`, HTML, and local assets together; edit the existing composition on revisions rather than duplicating projects).
+2. Author `index.html` for the composition. Its composition root must have
    `data-composition-id="main"`, `data-start="0"`, `data-duration`, `data-width`,
    `data-height` and `data-fps`. Register the seekable master timeline at
    `window.__timelines.main`. Use actual GSAP animations, not a placeholder
    timeline. Keep assets/fonts local and relative to this source directory.
-   Include `<meta name="od-motion-output" content="video">` and
-   `<link rel="alternate" type="video/mp4" href="../../film.mp4">` in the head.
-   The href must identify the actual planned MP4 inside the project. The
-   interactive equivalent declares `content="interactive"` and needs no MP4.
    For video, choose a stable, representative moment in your actual timeline
-   and declare its time in seconds as `data-poster-time` on that root. It must
-   satisfy `0 <= time < data-duration`; avoid an empty opening or a transition.
-   Prefer a frame that communicates the product or main idea at thumbnail size.
-   The host validates the source/video clock and dimensions and extracts this
-   exact frame from the finished MP4. Do not generate a separate invented cover,
-   change the video's opening for the cover, or bake preview containers into it.
-3. Render through the host:
-   `"$OD_NODE_BIN" "$OD_BIN" media generate --project "$OD_PROJECT_ID" --surface video --model hyperframes-html --composition-dir "motion-source/film" --output "film.mp4"`.
-   If it returns a task ID, use `"$OD_NODE_BIN" "$OD_BIN" media wait <id>` and wait for success.
-   A queued task, HTML preview or failed command is not a completed film.
-4. Preserve the source and assets, and link BOTH the actual MP4 and the source
-   HTML in the final response using project-relative Markdown links. The file
-   viewer provides preview/download. On later video edits re-render the same
-   linked MP4 so the download matches the current source.
+   and declare its time in seconds as `data-poster-time` on that root (`0 <= time < data-duration`; avoid an empty opening or mid-transition).
+3. Render the MP4 through the active host's Motion render/export capability and wait for terminal completion. A queued job, HTML-only preview, or failed render is not a completed film.
+4. Preserve the editable source and assets, and share both the verified MP4 and the editable composition in the final response. On later video edits, re-render the MP4 so the output stays in sync with the source.
 
 If the host reports a renderer failure, preserve the editable source and report
 that blocker truthfully. Never fabricate a download or label HTML-only output

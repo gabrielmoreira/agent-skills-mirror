@@ -39,8 +39,8 @@ raea setup-audio           # installs what's missing: TokenSynth, then SAO
 raea setup-audio sao       # one of them
 ```
 
-- **What it fetches.** Each model has a script (`TOOLS/sao/setup.sh` and `TOOLS/tokensynth/setup.sh`; TOOLS is
-  `tools/` in a raea checkout, `share/raea/tools/` beside an installed raea) that installs into `~/.cache/raea-sao`
+- **What it fetches.** One script installs each (`LOCAL/setup.sh sao` and `LOCAL/setup.sh tokensynth`; LOCAL is
+  `zoo/local/` in a raea checkout, `share/raea/zoo/local/` beside an installed raea) that installs into `~/.cache/raea-sao`
   and `~/.cache/raea-tokensynth` (RAEA_SAO and RAEA_TOKENSYNTH move them):
   - SAO, about 2 GB: Stable Audio Open Small's Core ML conversion (the DiT, the VAE decoder and the number embedder)
     from a Hugging Face mirror at a pinned revision, each file checked against its SHA-256; t5-base's tokenizer; a
@@ -72,9 +72,9 @@ raea setup-audio sao       # one of them
   `exit status: 127` is uv not found. On a Mac without the Command Line Tools, `/usr/bin/git` is only a stub: it
   opens an install dialog, and the setup stops with status 1 and `xcrun: error: invalid active developer path`. Use
   the git `ensure.sh` installs (above). `75` is another setup running in the same folder: wait for it, or remove the
-  folder's `.setup-lock` once nothing is running. RAEA_OFFLINE refuses the download. RAEA_AUDIO_AUTOSETUP=0 turns
+  folder's `.setup-lock` once nothing is running. RAEA_OFFLINE refuses the download. RAEA_LOCAL_AUTOSETUP=0 turns
   the self-install off, so a render names the command instead; it also stops `raea setup-audio` and `ensure.sh`, so
-  with it set, run the model's script yourself (`sh TOOLS/sao/setup.sh`). Running setup-audio again picks up where a
+  with it set, run the model's script yourself (`sh LOCAL/setup.sh sao`). Running setup-audio again picks up where a
   broken install stopped: finished files are kept.
 - A render that meets a model not yet installed waits while it installs (minutes, once). Run setup-audio before the
   first render, not inside one.

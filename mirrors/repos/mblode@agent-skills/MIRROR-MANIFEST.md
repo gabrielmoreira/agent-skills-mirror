@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mblode/agent-skills` — 26 default patterns, 1 followed patterns, 1202 file(s) materialized.
+Mirror of `mblode/agent-skills` — 26 default patterns, 1 followed patterns, 1203 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mblode/agent-skills` — 26 default patterns, 1 followed patterns, 12
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 1202 |
+| Files         | 1203 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -1245,22 +1245,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1184 | ✓ | [`skills/ui-verification/evals/evals.json`](skills/ui-verification/evals/evals.json) |
 | 1185 | ✓ | [`skills/ui-verification/evals/files/billing.html`](skills/ui-verification/evals/files/billing.html) |
 | 1186 | ✓ | [`skills/ui-verification/evals/files/onboarding.html`](skills/ui-verification/evals/files/onboarding.html) |
-| 1187 | ✓ | [`skills/ui-verification/probes/axe-scan.md`](skills/ui-verification/probes/axe-scan.md) |
-| 1188 | ✓ | [`skills/ui-verification/probes/console-network.md`](skills/ui-verification/probes/console-network.md) |
-| 1189 | ✓ | [`skills/ui-verification/probes/failure-injection.md`](skills/ui-verification/probes/failure-injection.md) |
-| 1190 | ✓ | [`skills/ui-verification/probes/focus-walk.md`](skills/ui-verification/probes/focus-walk.md) |
-| 1191 | ✓ | [`skills/ui-verification/probes/layout-shift.md`](skills/ui-verification/probes/layout-shift.md) |
-| 1192 | ✓ | [`skills/ui-verification/probes/target-size.md`](skills/ui-verification/probes/target-size.md) |
-| 1193 | ✓ | [`skills/ui-verification/probes/theme-locale-matrix.md`](skills/ui-verification/probes/theme-locale-matrix.md) |
-| 1194 | ✓ | [`skills/ui-verification/probes/viewport-stress.md`](skills/ui-verification/probes/viewport-stress.md) |
-| 1195 | ✓ | [`skills/ui-verification/probes/web-vitals.md`](skills/ui-verification/probes/web-vitals.md) |
-| 1196 | ✓ | [`skills/ui-verification/references/evidence-output.md`](skills/ui-verification/references/evidence-output.md) |
-| 1197 | ✓ | [`skills/ui-verification/references/exploratory-test.md`](skills/ui-verification/references/exploratory-test.md) |
-| 1198 | ✓ | [`skills/ui-verification/references/rule-coverage.md`](skills/ui-verification/references/rule-coverage.md) |
-| 1199 | ✓ | [`skills/ui-verification/references/session-setup.md`](skills/ui-verification/references/session-setup.md) |
-| 1200 | ✓ | [`skills/ui-verification/references/visual-review.md`](skills/ui-verification/references/visual-review.md) |
-| 1201 | ✓ | [`skills/ui-verification/SKILL.md`](skills/ui-verification/SKILL.md) |
-| 1202 | → | [`LICENSE.md`](LICENSE.md) |
+| 1187 | ✓ | [`skills/ui-verification/NOTICE.md`](skills/ui-verification/NOTICE.md) |
+| 1188 | ✓ | [`skills/ui-verification/probes/axe-scan.md`](skills/ui-verification/probes/axe-scan.md) |
+| 1189 | ✓ | [`skills/ui-verification/probes/console-network.md`](skills/ui-verification/probes/console-network.md) |
+| 1190 | ✓ | [`skills/ui-verification/probes/failure-injection.md`](skills/ui-verification/probes/failure-injection.md) |
+| 1191 | ✓ | [`skills/ui-verification/probes/focus-walk.md`](skills/ui-verification/probes/focus-walk.md) |
+| 1192 | ✓ | [`skills/ui-verification/probes/layout-shift.md`](skills/ui-verification/probes/layout-shift.md) |
+| 1193 | ✓ | [`skills/ui-verification/probes/target-size.md`](skills/ui-verification/probes/target-size.md) |
+| 1194 | ✓ | [`skills/ui-verification/probes/theme-locale-matrix.md`](skills/ui-verification/probes/theme-locale-matrix.md) |
+| 1195 | ✓ | [`skills/ui-verification/probes/viewport-stress.md`](skills/ui-verification/probes/viewport-stress.md) |
+| 1196 | ✓ | [`skills/ui-verification/probes/web-vitals.md`](skills/ui-verification/probes/web-vitals.md) |
+| 1197 | ✓ | [`skills/ui-verification/references/evidence-output.md`](skills/ui-verification/references/evidence-output.md) |
+| 1198 | ✓ | [`skills/ui-verification/references/exploratory-test.md`](skills/ui-verification/references/exploratory-test.md) |
+| 1199 | ✓ | [`skills/ui-verification/references/rule-coverage.md`](skills/ui-verification/references/rule-coverage.md) |
+| 1200 | ✓ | [`skills/ui-verification/references/session-setup.md`](skills/ui-verification/references/session-setup.md) |
+| 1201 | ✓ | [`skills/ui-verification/references/visual-review.md`](skills/ui-verification/references/visual-review.md) |
+| 1202 | ✓ | [`skills/ui-verification/SKILL.md`](skills/ui-verification/SKILL.md) |
+| 1203 | → | [`LICENSE.md`](LICENSE.md) |
 
 ---
 

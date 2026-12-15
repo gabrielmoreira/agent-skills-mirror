@@ -270,7 +270,9 @@ restricted to `main` and desktop tags, and a Windows job on `windows-latest` tha
 Windows candidate only), and `publish` (existing tag required, checked against package/lock/runtime and
 `origin/main`). Only the credential step receives Apple secrets; it uses an ephemeral keychain cleaned with `always()`.
 For the manual 0.27.0 publish from main, Windows runs the full development checks with two corrected test files
-from `e49bfe2e8f`. It restores both files from the tag before packaging and testing the packaged app.
+from `e49bfe2e8f`. For the manual 0.28.0 publish from main, macOS runs the full development checks with the pinned
+startup timeout fix in `apps/desktop/test/dev-runner.test.ts`. Both restore the tag files before packaging and testing
+the packaged app.
 Each build runs desktop `check` and `test:packaged` on its own system. The Windows job first sets the runner's screen
 to 1920x1080, since the app's 1280x820 window does not fit its 1024x768 one. The Windows job runs `package:release`
 there (`scripts/windows-distribution.ts`): the packaged x64 folder as a portable ZIP (Windows' own `tar.exe`) and a

@@ -7,8 +7,12 @@ own pass. Write it in TSL first; use WGSL when TSL can't say it. raea prints eac
 order they run:
 
 ```
-raea: camera 12v1 passes: depth prepass > normal prepass > main > [frame pass 1] > bloom > tonemap > smaa
+raea: camera 12v1 passes: depth prepass > normal prepass > main > [crease] > bloom > tonemap > smaa
 ```
+
+Your own passes show in brackets by their names (`tslPass(node, { name: "crease" })`, `<FramePass name>`), or one with
+no name by its slot and place, `[after_main_1]`. A `<FramePass>` can be written anywhere in the scene: it goes on the
+scene's camera (each 3D camera of order 0, not one drawing into an image), so inside `<Camera3d>` or beside it is the same.
 
 ## Keep, drop or replace a built-in
 
@@ -31,19 +35,22 @@ from nothing, see "Change a built-in" below.
 
 `tslPass` (from `raea/r3f`) compiles a TSL node graph for the pixel's colour with three's own builder and hands it to
 `<FramePass>`. The graph reads `uv()` (0 to 1 from the top left), TSL's maths, its `uniform`s, and the frame through
-three nodes:
+these nodes.
 
 | node | what it reads |
 |---|---|
 | `frame(uv)` | the frame as drawn so far: linear HDR in `after-main` and `before-tonemap`, display colour after |
-| `sceneDepth(uv)` | metres from the camera to the surface there (1e30 where nothing was drawn); turns the depth prepass on |
+| `sceneDepth(uv)` | the surface's depth there in metres along the camera's view direction, not the straight-line distance (1e30 where nothing was drawn); turns the depth prepass on |
 | `sceneNormal(uv)` | the surface's world-space normal there; turns the normal prepass on |
 | `scenePosition(uv)` | the surface's world-space position there, from the depth and the camera; turns the depth prepass on |
+| `sceneEye()` | camera position in world space |
+| `sceneDirection(d)` | view direction `d` rotated into world space |
+| `sceneRay(origin, direction)` | first intersection with scene geometry, using a world position and a unit direction |
 
 `raea/r3f` needs the project's three and React Three Fiber: `raea add three@0.185.0 @react-three/fiber@9.8.2` (3d/r3f.md).
 A term that reads neighbours (an edge, a crease, a blur) needs the size of a pixel in `uv()`: pass it as a uniform,
 `const px = uniform(vec2(1 / 1920, 1 / 1080))`, set from the composition's size, and read `frame(uv().add(px.mul(vec2(1, 0))))`.
-Turning a prepass on can move pixels your pass leaves alone by 1/255 (measured, cause not traced), so compare with and without at that tolerance, not for identical bytes.
+Turning a prepass on can move pixels your pass leaves alone by 1/255 (measured, cause not traced), so compare with and without at that tolerance, not for identical bytes. On a traced camera (`<Camera3d traced>`) two renders of one scene differ by more than that (a fresh agent measured up to 13/255): render it twice without your pass, and read your pass's difference against that noise.
 
 ```tsx
 import { FramePass } from "raea/post_process";
@@ -67,9 +74,58 @@ function SkyFill() {
 ```
 
 Build the node once, outside the component, and call `tslPass` every frame: it reads the uniforms' values on each
-call. A graph that needs a mesh (a position, a normal attribute, a varying other than `uv()`), a matrix uniform or a
-texture node is refused with the reason before anything is drawn. Hand a picture to `<FramePass textures>` and write
-that pass in WGSL.
+call. Use `texture(image).sample(uv())` for a 2D image. A frame pass has no mesh attributes and its uniform slots
+hold numbers and vectors up to vec4.
+
+### Query a scene
+
+Call `sceneRay` inside a Three `Fn`. Reuse the result for every field of that hit. A negative `distance` means the ray
+missed. On a hit, `position` and `normal` are in world space. The instance record provides average `albedo`, perceptual
+`roughness`, `emission` and `f0`. The project supplies the response to light at the hit. A pass using the query
+requests the ray scene automatically, including with `<Camera3d passes={[]}/>`.
+
+```tsx
+import { Fn, normalize, select, uv, vec2, vec3, vec4 } from "three/tsl";
+import { sceneDirection, sceneEye, sceneRay, tslPass } from "raea/r3f";
+
+// Pinhole view with a 16:9 frame and a vertical field of view of 90 degrees.
+const view = Fn(() => {
+  const xy = uv().sub(0.5).mul(vec2(32 / 9, -2));
+  const hit = sceneRay(sceneEye(), sceneDirection(normalize(vec3(xy, -1))));
+  return vec4(select(hit.distance.lessThan(0), vec3(0), hit.albedo), 1);
+})();
+<FramePass {...tslPass(view, { at: "after-main" })} />
+```
+
+### Write a texture and read it on a surface
+
+A `tslStorageTexture` names an RGBA8 image shared by the compute and the materials or passes that sample it.
+Dispatch the kernel in workgroups. The grid below covers 256 by 256 pixels. A one-dimensional graph can use
+`tslCompute(node.compute(count))` with Three's own bounds check. A standalone compute accepts scalar float
+storage buffers and float or vector uniforms. Set a uniform's `.value` each frame before calling the adapter.
+
+```tsx
+import { Compute, SurfaceShader } from "raea/3d";
+import { surface, tslCompute, tslStorageTexture, tslSurface } from "raea/r3f";
+import { Fn, globalId, ivec2, texture, textureStore, uv, vec2, vec4 } from "three/tsl";
+
+const image = tslStorageTexture("ramp", 256, 256);
+const ramp = Fn(() => {
+  const at = vec2(globalId.xy).add(0.5).div(256);
+  textureStore(image, ivec2(globalId.xy), vec4(at, 1, 1)).toWriteOnly();
+})().computeKernel([8, 8, 1]);
+const tint = Fn(() => surface.color.mul(texture(image).sample(uv())))();
+
+function Coating() {
+  return <>
+    <Compute {...tslCompute(ramp, [32, 32, 1])} />
+    <SurfaceShader {...tslSurface(tint)} />
+  </>;
+}
+```
+
+`surface.color` is the lit colour. Inside `tslSurface`, use `surface.baseColor` for the material colour and
+`surface.position`, `surface.normal` and `surface.view` for the world position, normal and view direction.
 
 In an R3F scene or a `<Three program>`, write post the three way: a `PostProcessing` whose `outputNode` is your own
 `Fn` over `pass(scene, camera)`'s colour (`getTextureNode("output")`) and depth (`getTextureNode("depth")`) runs as
@@ -110,6 +166,23 @@ half the bytes, no alpha). In WGSL, a pass reads a target among its `textures` a
 `tex_term` / `samp_term`. A pass reads only what an earlier pass wrote, slot by slot and then in the order written; raea
 refuses a read of a target nothing writes first.
 
+For example, sample a mask in WGSL. The texture key `wet` chooses the names in the second shader. Its
+`pass` points to the first pass's `out.name`. To inspect the mask directly, omit the second pass and remove
+`out` from the first.
+
+```tsx
+<FramePass name="disk" out={{ name: "mask" }} wgsl={`
+fn shade(in: FullscreenVertexOutput) -> vec4<f32> {
+  let a = 1.0 - smoothstep(0.18, 0.2, length(in.uv - 0.5));
+  return vec4(a, a, a, 1.0);
+}`} />
+<FramePass name="print" textures={{ wet: { pass: "mask" } }} wgsl={`
+fn shade(in: FullscreenVertexOutput) -> vec4<f32> {
+  let m = textureSample(tex_wet, samp_wet, in.uv).r;
+  return vec4(mix(frame(in.uv).rgb, vec3(0.8, 0.03, 0.01), m), 1.0);
+}`} />
+```
+
 ## Your own ambient occlusion
 
 A pass at `"before-main"` that writes the target `"ambient_occlusion"` is the main pass's ambient occlusion. Its `.x`
@@ -125,6 +198,7 @@ raea fills them with its shaders. Edit them there and they draw in the preset's 
 scored 1.687 mean, 4.351 worst against Bevy SSAO's 1.698 and 4.383, in 0.17 ms a frame against SSAO's 0.22.
 
 ```tsx
+// creaseTerm: a node of your own whose .x is 0 where open and 1 in a crease, from sceneDepth and sceneNormal
 const openness = Fn(() => vec4(float(1).sub(creaseTerm.x.mul(0.75)), 0, 0, 1))();
 <FramePass at="before-main" {...tslPass(openness, { name: "crease_ao", out: { name: "ambient_occlusion" } })} />
 ```
@@ -167,14 +241,29 @@ probes, which it replaces, cost 0.29 ms in the same room.
 
 ## Trace the scene yourself
 
-`<FramePass scene>` traces raea's scene and reads its radiance cache, as the traced preset's own passes do: hardware
-rays where the GPU has them, raea's own where it doesn't. Write it in WESL and import what it needs:
-`raea_sys_rt::gi`'s `first_hit(o, d)` (a `Hit`: `t` < 0 for a miss, `rec` the surface, read as `records[h.rec]` with
-`albedo` and `emission`), `hit_light(o, d, h, LIFE, &seed)` (the light that surface sends back along the ray: the light
-the cache has learned there, its own, and the sun off its gloss), `normal_of(o, d, h)`, `irradiance_at(at, n, LIFE,
-&seed)` (the light the cache has learned arriving at a surface), `sky_radiance(d)` and `cosine(n, &seed)`, and `raea_sys_rt::cache`'s `hash` and `LIFE`. The scene is
-traced while a camera is traced (`<Camera3d traced>`); with none the pass is left out, and raea says so once. A
-project's own GI, four rays a pixel, in place of the preset's screen probes:
+`<FramePass scene>` gives a WESL pass ray queries on any camera, using hardware rays where available and raea's
+own traversal elsewhere. A plain camera builds the ray scene without warming or updating a lighting cache.
+Use `first_hit(origin, direction)` with a unit direction. A negative `t` means a miss. Only index `records[h.rec]`
+on a hit. Here is a material view with a light chosen in the project. Place the mesh around the origin.
+
+```tsx
+<Camera3d passes={[]} />
+<FramePass scene at="after-tonemap" name="surface" wesl={`
+import raea_sys_rt::gi::{first_hit, records, normal_of};
+fn shade(in: FullscreenVertexOutput) -> vec4<f32> {
+  let o = vec3(0.0, 0.0, 3.0);
+  let d = normalize(vec3(in.uv.x - 0.5, 0.5 - in.uv.y, -1.0));
+  let h = first_hit(o, d);
+  if (h.t < 0.0) { return vec4(0.02, 0.01, 0.04, 1.0); }
+  let n = normal_of(o, d, h);
+  let lit = max(dot(n, normalize(vec3(-1.0, 2.0, 1.0))), 0.0);
+  return vec4(records[h.rec].albedo.rgb * (0.1 + lit), 1.0);
+}`} />
+```
+
+Add `<Camera3d traced>` if the pass also needs the cache. Then `hit_light(o, d, h, LIFE, &seed)` includes the
+light learned at the hit, its emission and sunlight off its gloss. `irradiance_at(at, n, LIFE, &seed)` reads
+the learned light arriving at a surface. This example replaces the preset's screen probes with four rays per pixel:
 
 ```tsx
 const OWN_GI = `
@@ -257,10 +346,11 @@ read, once; such a copy is tied to this raea's version of the shader. To change 
 
 ## Measuring a pass
 
-`RAEA_BEVY_PASSES=1` times every pass by name into the run's trace: the built-ins by theirs and each of yours as
-`raea/pass/NAME`. The realistic preset's passes are frame passes (`raea/pass/ssao`, `raea/pass/bloom_down_0`, ...). The
+`RAEA_STATS=bevy_passes` (or `RAEA_BEVY_PASSES=1`) times every pass by name and prints a `raea stats` table at the run's end,
+slowest first, kept as `stats.json` in its trace folder (the table's last line says where): the built-ins by their
+names and each of yours as `raea/pass/NAME`. A one-frame still times it too. The realistic preset's passes are frame passes (`raea/pass/ssao`, `raea/pass/bloom_down_0`, ...). The
 traced preset's are timed one by one too: its cache's `raea/cache/raea/pass/cache_upkeep`, `cache_rays` and
 `cache_update`, then its screen's `raea/gi/raea/pass/gi_probes`, `gi_filter` and `gi_screen`. Name a pass with `<FramePass name="crease">` or
 `tslPass(node, { name: "crease" })`; one with no name is timed by its slot and place (`raea/pass/after_main_1`). `raea light check SCENES.json -o DIR` prints the same per path in its report
-(`passes ms (gpu): ...`) beside its distance from the path-traced reference, so a pass is judged by what it costs and
+(`passes ms (gpu): ...`) beside its distance from the path-traced reference, so a pass is measured by what it costs and
 how close it brings the frame to the truth.

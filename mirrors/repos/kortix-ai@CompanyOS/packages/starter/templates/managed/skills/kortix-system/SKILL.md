@@ -5,11 +5,9 @@ description: "Operate Kortix workspaces, agents, sessions, credentials, events, 
 <skill name="kortix-system">
 <live-skills>
 ## Skills, served live
-Your system prompt lists every skill your agent may load, with its path. Read
-a skill's `SKILL.md` with `read` before you work on its topic. Paths inside a
-skill are relative to its folder.
-The Kortix skills (`kortix-*`) come from the deployed platform, not from the
-repository, and update in a running session. Never edit or commit a copy.
+Your system prompt lists available skills and paths. Use `read` to open the relevant
+`SKILL.md` before starting. Resolve relative paths from the skill folder.
+Kortix serves `kortix-*` skills live. Never edit or commit a local copy.
 For one your list lacks, or outside a session:
 - `kortix system-skills` lists them; `kortix system-skills get <name>` prints
   one `SKILL.md` and its reference paths; `… file <name> <path>` one reference.
@@ -30,9 +28,10 @@ A flag-gated skill exists only while its flag is on.
   repository onto your session branch. Send it with `kortix cr`; config: `<config>`.
 - Only your session branch accepts your push. The push needs
   `workspace.gitops.read` in your agent's `kortix_permissions`.
-- You hold your own access, like a person. Refused an App, connector, secret, workspace permission or folder (`403` with `request_access`,
-  `agent_app_not_granted`, `agent_scope_insufficient`)? Ask once: `kortix access ask <app|connector|secret|permission|folder> <id> --reason "<why>"`
+- You hold your own access, like a person: never your person's private accounts, keys or secrets. Refused something a grant fixes (`403` with
+  `request_access` and `ask`)? Run the `ask` line once: `kortix access ask <app|connector|secret|permission|skill|command|extension|tool|folder> <id> --reason "<why>"`
   (a folder: `<drive id>:<path>`, `--level read|write|manage`). A person decides; you get a message. Tell the user what waits; go on or end the turn.
+  A refusal with no `ask` (people-only, ceiling, a call to another agent) no grant fixes: tell the person.
 - Asked what Kortix can do: answer as `references/capabilities.md` says.
 </overview>
 <machine>

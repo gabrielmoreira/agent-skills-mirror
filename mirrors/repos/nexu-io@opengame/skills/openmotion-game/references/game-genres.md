@@ -17,7 +17,7 @@
 
 ## 2. Starter Chassis & Runtime Freedom
 
-- **`arcade-2d`:** Default solo chassis (`index.html`, `logic.js`, `client.js`, `style.css`). Passing `style: "3d"` also copies vendored Three.js into `vendor/`.
+- Single-player projects start with only a blank `index.html`. Explicitly opt into built-in runtime kits via `runtimeKits` on `openmotion_game_create` (`three-3d`, `characters-cc0`, `one-hand-input`, `safe-audio`, `playable-shell`) or install them server-side post-create via `openmotion_asset_manage(action="acquire_model", projectId="<id>", id="game-kit:<kit>")`.
 - **`coop-3d`:** Existing multiplayer shooter/3D kit (`vendor/`, `characters/`, rooms).
 - **Choose the runtime that fits the game:** Keep deterministic `logic.js` + `openmotion_game_simulate` for rule/score/puzzle/card/turn-based and light arcade games. For high-entity-density 3D worlds, vehicle physics, voxel sandboxes or narrative experiences where single-file VM JSON serialization would distort the architecture, write clean modular local ESM (`src/*.js`) and verify via `validate` (ESM import graph) + `openmotion_game_playtest` (`runSelfTests()` + multi-point screenshots) — never bolt on a fake `logic.js` stub.
 

@@ -20,9 +20,11 @@ model must fail rather than silently substitute a different model.
 | Model | Direct tool | Aggregator tools |
 | --- | --- | --- |
 | GPT Image 2.5 Flare / Sunburst | openai_image | openai_fal_image, atlas_refresh_image |
+| GPT Image 2.6 Flare / Sunburst | — (not yet direct) | openai_fal_image |
 | Gemini 3 Pro Image / Nano Banana Pro | google_imagen | gemini_fal_image, gemini_replicate_image, atlas_refresh_image |
 | Ideogram 4.5 / Precise Edit | ideogram_image | ideogram_fal_image |
 | Wan 3.0 | — | wan_fal_video, wan_atlas_video, wan_replicate_video |
+| HappyWan / HappyWan Prime | — | happywan_fal_video |
 | H3 Max | — | h3_max_video (fal) |
 | Kling O3 video (Standard / Pro / 4K) | kling_official_video is separate | kling_o3_fal_video |
 | Kling Image O3 | kling_official_image is separate | kling_o3_fal_image |
@@ -42,6 +44,11 @@ GPT Image 2.5 uses separate `gpt-image-2.5-flare` and
 edits. Describe what changes and what must remain. Direct edits use local
 `image_path`/`image_paths` and optional `mask_path`. Keep alpha output in PNG or
 WebP. The old GPT Image 2 default remains available for compatibility.
+GPT Image 2.6 (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) is on fal only
+for now; pass the exact model and `preferred_tool=openai_fal_image`. Its fal
+contract adds `reasoning_effort`, `markup_image_url` (edit) and animated or SVG
+output controls (`frame_count`, `frame_duration_ms`, `svg_model`); send those
+through `provider_params`, which the checked-in schema validates.
 
 Google Pro's exact ID is `gemini-3-pro-image`; it is distinct from
 `gemini-3.1-flash-image` (Nano Banana 2). Use up to 14 reference images, and
@@ -71,6 +78,15 @@ LTX-2.5 supports text/image/audio generation, not retake or extend. Frame rates
 are 24, 25, 48, 50; long durations require Fast at 720p/1080p and 24/25 FPS.
 `duration=null` lets the model choose length, but cannot combine with a last
 frame. H3 Max is separate from the older H3 endpoint.
+
+HappyWan is Alibaba's 2026 video model, distinct from Wan 3.0: select
+`happywan_fal_video` with model `happywan` or `happywan-prime` (faster, same
+controls, higher price). All three operations take `duration` 2–45 (or null),
+480p/720p/1080p, `aspect_ratio` including `adaptive`, and `audio`.
+`image_to_video` uses `image_url`/`image_path` as the first frame and optional
+`end_image_url`; `reference_to_video` takes `reference_image_urls`,
+`reference_video_urls` and `reference_audio_urls`. fal bills per output second
+by resolution, and `reference_to_video` also bills each second of reference video; launch discounts are temporary, so quote before production.
 
 Kling O3 on fal exposes five video modes on each of `kling-o3-standard`,
 `kling-o3-pro`, and `kling-o3-4k`: `text_to_video`, `image_to_video`,

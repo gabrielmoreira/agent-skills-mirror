@@ -44,7 +44,7 @@ Date: | Deciders: | Supersedes: [ADR-NNN, if any]
 
 ## Write and revise
 
-- Write briefly and factually; most ADRs fit on one page. Use *we will* for the decision, concrete nouns for components and versions where they matter, and links to the RFC, proof of concept or evidence rather than repeating them. Keep prose paragraphs on natural single lines.
+- Write briefly and factually; most ADRs fit on one page. Use *we will* for the decision, concrete nouns for components and versions where they matter, and links to the RFC, proof of concept or evidence rather than repeating them. Brief is not cryptic: keep the context and constraints a future reader needs to understand why the decision was made. Avoid formulaic AI phrasing, inflated language, unnecessary hedging and defensive disclaimers; state real uncertainty and limitations plainly where they matter. Keep prose paragraphs on natural single lines.
 - Check examples for ambiguity about the **object, action and consequence**. "Adopt event sourcing" leaves open for which data, what replaces what and what it costs; "store order state changes as an append-only event log in the order service; other services read projections and may no longer query the order tables directly" makes it clear. Label any illustrative scenario as such.
 - For a new ADR, write the whole record. For a superseding ADR, state what changed in the context or evidence and link both ways. For a correction to a draft or proposed ADR, change only the requested passages and any directly affected consequences.
 

@@ -80,9 +80,9 @@ const AGENT_SKILLS_LAYOUT: Record<string, AgentSkillsLayout> = {
     flattenedBodies: false,
     requiresCategoryIndices: true,
   },
-  // Kiro installs flattened `<category>-<id>/SKILL.md` bodies. Legacy sync
-  // writes `.kiro/skills/<category>/_INDEX.md` only when Kiro is not the first
-  // target agent, so its index is allowed when present and never required.
+  // Kiro installs flattened `<category>-<id>/SKILL.md` bodies and never gets
+  // category-index files. Older installs may still own one, so an index under
+  // `.kiro/skills/<category>/` is allowed when present and never required.
   kiro: {
     skillsDir: ".kiro/skills",
     flattenedBodies: true,
@@ -141,7 +141,7 @@ const manifestBodySchema = z
 
 const manifestSchema = z
   .object({
-    schemaVersion: z.literal(2),
+    schemaVersion: z.literal(3),
     projectId: z.string().regex(DIGEST_PATTERN),
     generation: z.string().regex(DIGEST_PATTERN),
     configuration: z
@@ -202,6 +202,75 @@ function stripAngleBrackets(value: string): string {
     return trimmed.slice(1, -1).trim();
   }
   return trimmed;
+}
+
+/**
+ * Canonical `routing` binding. Mirrors the CLI publisher; both sides must
+ * normalize identically or a truthful candidate reads stale. `package_aware`
+ * defaults to true and packages drop non-project-relative paths, matching
+ * parseRoutingSettings in PackageRouting.ts.
+ */
+export function canonicalRoutingPolicy(raw: unknown): {
+  package_aware: boolean;
+  packages: { path: string; frameworks: string[] }[];
+} | null {
+  if (raw === undefined || raw === null) {
+    return { package_aware: true, packages: [] };
+  }
+  if (typeof raw !== "object" || Array.isArray(raw)) return null;
+  const routing = raw as Record<string, unknown>;
+  if (
+    routing.package_aware !== undefined &&
+    typeof routing.package_aware !== "boolean"
+  ) {
+    return null;
+  }
+  const rawPackages = routing.packages ?? [];
+  if (!Array.isArray(rawPackages)) return null;
+  const packages: { path: string; frameworks: string[] }[] = [];
+  for (const rawPackage of rawPackages) {
+    if (
+      rawPackage === null ||
+      typeof rawPackage !== "object" ||
+      Array.isArray(rawPackage)
+    ) {
+      return null;
+    }
+    const { path: rawPath, frameworks } = rawPackage as Record<string, unknown>;
+    if (typeof rawPath !== "string") return null;
+    if (
+      frameworks !== undefined &&
+      (!Array.isArray(frameworks) ||
+        !frameworks.every((item) => typeof item === "string"))
+    ) {
+      return null;
+    }
+    const normalizedPath = rawPath
+      .replace(/\\/g, "/")
+      .replace(/^\.\//, "")
+      .replace(/\/+$/, "");
+    if (
+      normalizedPath.startsWith("/") ||
+      normalizedPath.split("/").includes("..") ||
+      /^[A-Za-z]:/.test(normalizedPath) ||
+      normalizedPath.startsWith("//")
+    ) {
+      continue;
+    }
+    // The runtime keeps the first entry for an equal normalized path, so
+    // later duplicates must not reach the digest.
+    if (packages.some((entry) => entry.path === normalizedPath)) continue;
+    packages.push({
+      path: normalizedPath,
+      frameworks: [...((frameworks as string[] | undefined) ?? [])].sort(),
+    });
+  }
+  packages.sort(
+    (left, right) =>
+      compareText(left.path, right.path) ||
+      compareText(left.frameworks.join(","), right.frameworks.join(",")),
+  );
+  return { package_aware: routing.package_aware !== false, packages };
 }
 
 /** Mirrors ConfigService.parseLegacyList for scalar legacy exclude values. */
@@ -297,6 +366,8 @@ function normalizedRoutingConfig(
     !customOverrides.every((item) => typeof item === "string")
   )
     return null;
+  const routing = canonicalRoutingPolicy(config.routing);
+  if (!routing) return null;
   return {
     registry: stripAngleBrackets(config.registry),
     agents: agents
@@ -306,6 +377,7 @@ function normalizedRoutingConfig(
       typeof config.skills_mode === "string" ? config.skills_mode : null,
     skills,
     custom_overrides: [...customOverrides].sort(),
+    routing,
   };
 }
 
@@ -430,6 +502,19 @@ function hasCompleteBindings(manifest: Manifest): boolean {
   return true;
 }
 
+/**
+ * Mirrors the CLI resolver so both sides derive the same `projectId` digest.
+ * `realpath.native` is preferred; a filesystem that rejects it falls back to
+ * the JS implementation instead of reporting the project unavailable.
+ */
+async function resolveProjectRoot(projectRoot: string): Promise<string> {
+  try {
+    return await fs.realpath.native(projectRoot);
+  } catch {
+    return fs.realpath(projectRoot);
+  }
+}
+
 async function installInProgress(root: string): Promise<boolean> {
   return (await readProjectFile(root, INSTALL_LOCK_PATH)) !== null;
 }
@@ -458,7 +543,7 @@ export async function getRoutingStatus(
 ): Promise<RoutingStatus> {
   let root: string;
   try {
-    root = await fs.realpath.native(projectRoot);
+    root = await resolveProjectRoot(projectRoot);
   } catch {
     return response("invalid", { reason: "project-root-unavailable" });
   }
@@ -494,7 +579,7 @@ export async function getRoutingStatus(
     return response("invalid", { reason: "manifest-schema-invalid" });
   }
   const raw = candidate as Record<string, unknown>;
-  if (typeof raw.schemaVersion === "number" && raw.schemaVersion !== 2) {
+  if (typeof raw.schemaVersion === "number" && raw.schemaVersion !== 3) {
     return response("unsupported", {
       observedSchema: raw.schemaVersion,
       reason: "schema-unsupported",

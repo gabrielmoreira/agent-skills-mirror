@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pytorch/pytorch` — 26 default patterns, 0 followed patterns, 39 file(s) materialized.
+Mirror of `pytorch/pytorch` — 26 default patterns, 0 followed patterns, 42 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `pytorch/pytorch` — 26 default patterns, 0 followed patterns, 39 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 39 |
+| Files         | 42 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -92,12 +92,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 31 | ✓ | [`.agents/skills/triaging-issues/templates.json`](.agents/skills/triaging-issues/templates.json) |
 | 32 | ✓ | [`.agents/skills/triaging-issues/umbrellas.json`](.agents/skills/triaging-issues/umbrellas.json) |
 | 33 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 34 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 35 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 36 | ✓ | [`docs/source/distributed/elastic/examples.md`](docs/source/distributed/elastic/examples.md) |
-| 37 | ✓ | [`torch/_dynamo/CLAUDE.md`](torch/_dynamo/CLAUDE.md) |
-| 38 | ✓ | [`torch/distributed/AGENTS.md`](torch/distributed/AGENTS.md) |
-| 39 | ✓ | [`torch/distributed/CLAUDE.md`](torch/distributed/CLAUDE.md) |
+| 34 | ✓ | [`.github/greenlight/SKILL.md`](.github/greenlight/SKILL.md) |
+| 35 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 36 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 37 | ✓ | [`docs/source/distributed/elastic/examples.md`](docs/source/distributed/elastic/examples.md) |
+| 38 | ✓ | [`torch/_dynamo/CLAUDE.md`](torch/_dynamo/CLAUDE.md) |
+| 39 | ✓ | [`torch/_inductor/AGENTS.md`](torch/_inductor/AGENTS.md) |
+| 40 | ✓ | [`torch/_inductor/CLAUDE.md`](torch/_inductor/CLAUDE.md) |
+| 41 | ✓ | [`torch/distributed/AGENTS.md`](torch/distributed/AGENTS.md) |
+| 42 | ✓ | [`torch/distributed/CLAUDE.md`](torch/distributed/CLAUDE.md) |
 
 ---
 

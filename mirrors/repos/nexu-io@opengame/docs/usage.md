@@ -17,7 +17,7 @@ openmotion 0.6.2 是面向 Agent 的本地创作工作区与 Codex 插件，一�
 
 全局面包屑与设置顶栏已移除。会话标题与右侧标签栏同色、顶格对齐，中间有分隔线。浏览器展开／恢复按钮固定在标签栏最右侧、关闭按钮左边。会话顶部按钮可完全收起列表；会话隐藏时由浏览器顶部恢复，首页由左上角按钮恢复。连接 Agent、模型设置、主题与语言收纳到侧栏。
 
-地址栏支持直接输入 `baidu.com`、前进、后退、刷新和停止；网页由独立本地 Chromium 承载，支持点击、滚动与文字输入，切回 Motion 仍保留编辑状态。需要本机 Chrome / Chromium，或设置 `MOTION_BROWSER_PATH` / `HYPERFRAMES_BROWSER_PATH`。网站音频、文件上传/下载管理等当前边界见 [浏览器运行架构](browser-runtime.md)。
+地址栏支持直接输入 `baidu.com`、前进、后退、刷新和停止；网页由独立本地 Chromium 承载，支持点击、滚动与文字输入，切回 Motion 仍保留编辑状态。需要本机 Chrome / Chromium，或设置 `APP_BROWSER_PATH` / `HYPERFRAMES_BROWSER_PATH`。网站音频、文件上传/下载管理等当前边界见 [浏览器运行架构](browser-runtime.md)。
 
 产品名为 openmotion，已有工作区界面保留 OpenDesign 标识。产品内会话、模板、媒体生成与通用 API 继续保留；当前一期给宿主 Agent 的公开 MCP 只含下方 18 个注册的 openmotion_ Tool 名称（含 1 个兼容别名），未公开的产品能力不因此删除。
 
@@ -89,7 +89,7 @@ All Agent installation entries share the [installation-success reply rules](inst
 
 新工程先 `openmotion_create_project`；已有工程先 `openmotion_get_project` 明确 projectId、revision、currentVersionId，再保存或打开。`openmotion_open_preview({projectId})` 运行 lint 并返回真实预览 URL，由宿主内置浏览器打开。它不隐式创建新工程；无浏览器时可以手动打开返回地址。
 
-macOS 同一数据目录中的多个 MCP 会话现在共用一个后台，每个会话保留自己的工程选择；所有会话退出后导出仍继续。新安装默认使用 `~/Library/Application Support/OpenDesign`，已有 `.motion-data` 或显式 `MOTION_DATA_DIR` 沿用；不同目录仍是不同后台。原生 Studio 使用一个服务进程支持多个工程页面；每个页面按 URL 工程读取状态和编辑，不跟随其他会话。后台导出仍只运行一个任务，Windows / Linux 保留原后台启动方式。停止、旧服务升级和故障恢复见 [共享编辑器](shared-editor.md)。
+macOS 同一数据目录中的多个 MCP 会话现在共用一个后台，每个会话保留自己的工程选择；所有会话退出后导出仍继续。新安装默认使用 `~/Library/Application Support/OpenDesign`，已有 `.motion-data` 或显式 `APP_DATA_DIR` 沿用；不同目录仍是不同后台。原生 Studio 使用一个服务进程支持多个工程页面；每个页面按 URL 工程读取状态和编辑，不跟随其他会话。后台导出仍只运行一个任务，Windows / Linux 保留原后台启动方式。停止、旧服务升级和故障恢复见 [共享编辑器](shared-editor.md)。
 
 仅导出时只启动后台服务，不启动 Studio 改写当前源文件；冷启动套模板也不会先创建无关 starter。随后调用 `openmotion_open_preview` 可在同一服务中启动编辑器。真实外部编辑仍受 revision 校验保护。
 
@@ -111,11 +111,11 @@ macOS 同一数据目录中的多个 MCP 会话现在共用一个后台，每个
 
 新增的 [npm 轻量安装渠道](npm-installation.md) 可在本地为 Codex、Claude Code、DeepSeek Harness、WorkBuddy 同时安装 MCP 与 Skills，并共用一份应用与依赖缓存，首次工程操作需要本地服务时按需准备固定媒体工具和浏览器；当前可本地构建或由 Actions 生成测试制品，不发布 npm。运行 `npm run package:npm` 构建，具体隔离安装命令与边界见专题。
 
-需要 Node.js 22.18+ 和 npm。依赖固定为 Hyperframes **0.9.7**、GSAP **3.15.0**，并提交 lockfile。开发目录运行 `npm ci`；安装包首次启动时自动在 `MOTION_DATA_DIR/runtime/<lock-hash>/` 安装同一套依赖，不修改插件缓存或全局 npm 包。首次安装需要联网；Hyperframes 首次渲染可能下载浏览器、字体等资源。
+需要 Node.js 22.18+ 和 npm。依赖固定为 Hyperframes **0.9.7**、GSAP **3.15.0**，并提交 lockfile。开发目录运行 `npm ci`；安装包首次启动时自动在 `APP_DATA_DIR/runtime/<lock-hash>/` 安装同一套依赖，不修改插件缓存或全局 npm 包。首次安装需要联网；Hyperframes 首次渲染可能下载浏览器、字体等资源。
 
 视频渲染需要 FFmpeg 和 Chrome/Chromium，成片技术校验还需要 ffprobe。可用 `HYPERFRAMES_BROWSER_PATH`、`HYPERFRAMES_FFMPEG_PATH`、`HYPERFRAMES_FFPROBE_PATH` 指定本机程序；旧的 `FFMPEG_PATH` / `FFPROBE_PATH` 也会传给 Hyperframes，原生变量优先。渲染失败返回上游错误，未生成 MP4 不会报告完成。
 
-Source startup also reuses completed native tools from the default OpenMotion installation caches (`~/.local/share/openmotion` on macOS, `%LOCALAPPDATA%/openmotion` on Windows, followed by `openmotion-dev`). It checks `cache/native` before the legacy `cache` layout and accepts only the current platform and hashes pinned in `scripts/runtime-lock.json`, with matching completion markers and executable files. Explicit paths above, including `MOTION_BROWSER_PATH`, take priority. Discovery completes before Studio starts, so waveform decoding and rendering inherit the same paths. It does not download tools or change installation/workspace configuration; when no matching cache exists, normal system-tool discovery remains available. Custom installation homes still require explicit executable paths. After changing paths or updating startup code, stop an idle existing service using the [shared-editor procedure](shared-editor.md) before restarting, since `npm start` can reuse a running backend.
+Source startup also reuses completed native tools from the default OpenMotion installation caches (`~/.local/share/openmotion` on macOS, `%LOCALAPPDATA%/openmotion` on Windows, followed by `openmotion-dev`). It checks `cache/native` before the legacy `cache` layout and accepts only the current platform and hashes pinned in `scripts/runtime-lock.json`, with matching completion markers and executable files. Explicit paths above, including `APP_BROWSER_PATH`, take priority. Discovery completes before Studio starts, so waveform decoding and rendering inherit the same paths. It does not download tools or change installation/workspace configuration; when no matching cache exists, normal system-tool discovery remains available. Custom installation homes still require explicit executable paths. After changing paths or updating startup code, stop an idle existing service using the [shared-editor procedure](shared-editor.md) before restarting, since `npm start` can reuse a running backend.
 
 开发调试：
 
@@ -130,14 +130,14 @@ Open the printed `studioUrl` or `previewUrl`; do not assume port 4173. `npm star
 For frontend hot updates, build Studio once and start its backend with `npm start`. Then pass the printed `previewUrl` to a separate local development server:
 
 ```sh
-OPENMOTION_STUDIO_BACKEND=http://127.0.0.1:4173 npm run studio:dev
+APP_DEV_STUDIO_BACKEND=http://127.0.0.1:4173 npm run studio:dev
 ```
 
-Use the URL printed by Vite to open Studio. It loads React source with Fast Refresh and forwards Studio APIs, file events and preview media to the selected backend. Use an isolated `MOTION_DATA_DIR` when starting the backend for a disposable test project. Edits in the development tab save to that backend. Browser preferences belong to the development URL, and changes across a React refresh boundary may reload the page.
+Use the URL printed by Vite to open Studio. It loads React source with Fast Refresh and forwards Studio APIs, file events and preview media to the selected backend. Use an isolated `APP_DATA_DIR` when starting the backend for a disposable test project. Edits in the development tab save to that backend. Browser preferences belong to the development URL, and changes across a React refresh boundary may reload the page.
 
 To inspect component adoption, add `debug=ui` to the Studio URL query (before the `#`). Open **UI inspector**, then select a component to outline its instances. Dashed outlines identify native buttons and ranges outside registered components. Counts include controls mounted in the Studio document, including hidden panels. Drag the launcher or focus it and use the arrow keys to move it. Closing the inspector removes the launcher until you reload this URL.
 
-To run the Studio, MCP and export in a container instead, follow the [Docker deployment guide](../deploy/README.md). The image carries Node.js, Chromium, FFmpeg/ffprobe and CJK fonts; Compose publishes the port on the host's `127.0.0.1` only, and the server's Host and Origin checks are unchanged. The server listens on loopback unless `MOTION_BIND_HOST` is `0.0.0.0` or `::`; the Studio has no sign-in, so keep the published port on loopback.
+To run the Studio, MCP and export in a container instead, follow the [Docker deployment guide](../deploy/README.md). The image carries Node.js, Chromium, FFmpeg/ffprobe and CJK fonts; Compose publishes the port on the host's `127.0.0.1` only, and the server's Host and Origin checks are unchanged. The server listens on loopback unless `APP_BIND_HOST` is `0.0.0.0` or `::`; the Studio has no sign-in, so keep the published port on loopback.
 
 ## Agent 工具
 
@@ -168,7 +168,7 @@ To run the Studio, MCP and export in a container instead, follow the [Docker dep
 
 ## 本地文件与升级
 
-一个 `MOTION_DATA_DIR` 保存多个工程和当前选择。macOS新安装默认使用 `~/Library/Application Support/OpenDesign`，保留已有插件根目录 `.motion-data/` 的兼容路径；其他平台默认在插件根目录 `.motion-data/`，建议指定缓存目录外的稳定绝对路径，并定期备份 `project/`、`projects/`、`sessions/` 和 `projects.json`。一期 MCP 数据写入必须显式 projectId，不跟随其他会话全局选择。执行原生 CLI 前重新读取该项目目录。备份还应包含 phase1/versions、phase1/retained 和原生 history root，避免丢失历史媒体。OpenDesign 账号登录不随数据目录走：同一台电脑上所有数据目录、安装方式和渠道共用一份按用户保存的登录（macOS `~/Library/Application Support/OpenDesign/account`，Windows `%LOCALAPPDATA%\OpenDesign\account`，Linux `~/.local/share/OpenDesign/account`），在 Studio 或任一 Agent 里登录、退出都对其他数据目录生效；`MOTION_ACCOUNT_DIR` 可指定别的账号目录，系统临时目录下的数据目录各自独立。
+一个 `APP_DATA_DIR` 保存多个工程和当前选择。macOS新安装默认使用 `~/Library/Application Support/OpenDesign`，保留已有插件根目录 `.motion-data/` 的兼容路径；其他平台默认在插件根目录 `.motion-data/`，建议指定缓存目录外的稳定绝对路径，并定期备份 `project/`、`projects/`、`sessions/` 和 `projects.json`。一期 MCP 数据写入必须显式 projectId，不跟随其他会话全局选择。执行原生 CLI 前重新读取该项目目录。备份还应包含 phase1/versions、phase1/retained 和原生 history root，避免丢失历史媒体。OpenDesign 账号登录不随数据目录走：同一台电脑上所有数据目录、安装方式和渠道共用一份按用户保存的登录（macOS `~/Library/Application Support/OpenDesign/account`，Windows `%LOCALAPPDATA%\OpenDesign\account`，Linux `~/.local/share/OpenDesign/account`），在 Studio 或任一 Agent 里登录、退出都对其他数据目录生效；`APP_ACCOUNT_DIR` 可指定别的账号目录，系统临时目录下的数据目录各自独立。
 
 ```text
 .motion-data/

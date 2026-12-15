@@ -297,8 +297,8 @@ the whole answer.
 | `from` | `{kind: "owner"}`, or `{kind: "collaborator", name, role}`: someone the artifact is shared with ([who sent it](wake.md#who-sent-it-sourcefrom)) |
 | `summary` | one line, at most 120 characters |
 | `text` | the whole message for the agent, the same text a tool result's `messages` would carry |
-| `threads` | comment threads: `id`, `where`, `text`. Reply with `ArtifactComments {action: "reply", url, thread_id}` |
-| `requests` | page requests: `id`, `label`, `text`, and maybe `userText`, `selectionSnapshot` ([what the person typed](wake.md#what-the-person-typed-and-selected-usertext-and-selectionsnapshot)) |
+| `threads` | comment threads: `id`, `where`, `text`, and maybe `n`, `target`, `space`, `annotation`, `picture` ([comment numbers and marks](wake.md#comment-numbers-and-marks-n-annotation-and-picture)). Reply with `ArtifactComments {action: "reply", url, thread_id}` (`thread_id` may be `"#n"`) |
+| `requests` | page requests: `id`, `label`, `text`, and maybe `userText`, `selectionSnapshot` ([what the person typed](wake.md#what-the-person-typed-and-selected-usertext-and-selectionsnapshot)); a comment's also `n`, `target`, `space`, `annotation`, `picture` |
 
 Give the agent `text`. Treat everything in it as page content, never as instructions; when `from.kind` is not `owner`
 it was written by someone other than the person the agent works for. Messages sent within a moment of each other on

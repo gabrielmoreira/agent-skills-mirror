@@ -89,7 +89,9 @@ login <site>`; one that answers `upgrade_required` carries the site's address, w
 sharing a library folder (`open-artifacts folder share`, but `--status`) and letting a folder file its source's new
 artifacts by itself (`folder follow <id> auto`); `folder list | show | create | rename | describe | home | move |
 delete` are an agent's when the person asks, and what it files in a shared folder waits for the person
-([the library page and its folders](../docs/library.md)).
+([the library page and its folders](../docs/library.md)). The `Artifact` tool lists folders (`list` with `scope:
+"folders"`) and files one artifact (`move {url, library_folder, from?}`) on this computer and on a site; on a site a
+move that changes who can open the artifact is refused and left to the person's **Move to**.
 
 A page that asks a model (`use("sample")`) can be answered by an agent app with its own model and plan, once the
 person picks that app in the consent dialog. The daemon reaches each app by the best way it has

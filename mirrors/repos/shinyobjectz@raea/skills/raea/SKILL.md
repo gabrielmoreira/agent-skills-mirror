@@ -17,7 +17,7 @@ running on this machine (its host answers). **PAGE**: needs the person's feed op
 person can do it. Every PAGE step says what a headless agent does instead.
 
 ## 0. First, every time: which workspace, which project — HEADLESS
-<!-- sources: apps/workspace/src apps/cli/src -->
+<!-- sources: engine/io/workspace/src apps/cli/src -->
 
 A one-off test in a bare folder (a scene to try something, kept nowhere) needs none of this: `raea add` and `raea
 render` work there, and `raea workspace --json` refusing ("not in a workspace") is expected. Before you write,
@@ -78,7 +78,7 @@ person's request turns out to be for another project partway through, stop, say 
   the skill and hooks also come as a plugin: `/plugin install raea --marketplace shinyobjectz/raea`.
 - This file's front matter names the raea it shipped with (`raea-tested-against:`). If `raea --version` prints another, read
   `raea skill` instead: it is this skill as your raea ships it.
-- From a checkout of the repository: `cargo build --release -p raea-cli`; the binary is `target/release/raea`.
+- From a checkout of the repository: `cargo build --release -p raea`; the binary is `target/release/raea`.
 - Optional settings live in `~/.raea/env` (`docs/settings.md`). Rendering needs none of them.
 
 ## Reference
@@ -123,10 +123,10 @@ task needs.
 Across all of them, `craft/`: [craft/ROUTER.md](craft/ROUTER.md) is how to decide what to make (the order of work and
 reading notes); [craft/floor.md](craft/floor.md) is read right before every edit; `craft/modes/` says what a pitch,
 an explain, a story, a game or a tool has to do; `craft/verbs/` has one file per move a note asks for;
-[craft/verbs/critique.md](craft/verbs/critique.md) is how a critique is judged and ranked. `craft/story/` is stories as data: a router, how to write, check and score one, and a page per framework (McKee, the story spine, Storynomics, PAS, Campbell, Vogler, Harmon, Save the Cat, Kishōtenketsu, Propp, Bernays, and the launch film with priors measured on 156 real launch pairs).
+[craft/verbs/critique.md](craft/verbs/critique.md) is how a critique is written and ranked. `craft/story/` is stories as data: a router, how to write, check and score one, and a page per framework (McKee, the story spine, Storynomics, PAS, Campbell, Vogler, Harmon, Save the Cat, Kishōtenketsu, Propp, Bernays, and the launch film with priors measured on 156 real launch pairs).
 
 ## 2. The workspace and its projects — HEADLESS
-<!-- sources: apps/workspace/src -->
+<!-- sources: engine/io/workspace/src -->
 
 Work lives in a workspace: a git repo under raea.root (`git config --global raea.root`; unset, `~/Studio` where
 workspaces already are, else `~/Documents/raea`, or `~/raea` when iCloud keeps Documents), one per studio or client,
@@ -146,7 +146,7 @@ its client's board.
   layout), renders in `out/`.
 
 ## 3. Read before you make — HEADLESS
-<!-- sources: apps/cli/src/guide.rs apps/workspace/src engine/core/facts/src/brief -->
+<!-- sources: apps/cli/src/guide.rs engine/io/workspace/src engine/core/facts/src/brief -->
 
 - `raea context .` in the project prints everything to read first, in order: the person's taste
   (`~/.raea/taste/taste.ts`; a line there beats any guide's default), the workspace's taste, the brief, the look, the
@@ -180,7 +180,7 @@ its client's board.
   camera: grey shapes, placeholder type, no polish; it is the plan, not the piece, so the gate allows it), else a
   storyboard (key frames as one `feed_post` look with `files` in order), else the script itself (`feed_post` read
   with its `NAME.script.ts`: the feed shows it as a screenplay and as an A/V table, timed from each beat's `seconds`).
-  People judge a picture faster than a description. A whiteboard maps how ideas, options and references connect; it
+  People read a picture faster than a description. A whiteboard maps how ideas, options and references connect; it
   isn't the plan.
 - The person's footage and files: `raea library search "WORDS"` finds them by meaning across the libraries they've
   indexed (HEADLESS once indexed; adding a folder waits for the person's yes, PERSON).
@@ -249,7 +249,7 @@ error, look it up before guessing: `raea fix "what you see"`, or the error text 
 `threejs`, `shaders` or `ffmpeg` narrows it). Entries marked `raea` were found and fixed in raea work; numbered ones
 come from community skills and docs and weren't checked in raea, so confirm the fix on a frame.
 
-`raea guide rendering` covers stills, the check, bitrate and quality; `raea guide critique` covers judging the rest.
+`raea guide rendering` covers stills, the check, bitrate and quality; `raea guide critique` covers critiquing the rest.
 
 ## 5. Show it and read the notes — PAGE, PERSON
 <!-- sources: skills/raea/reference/feed.md -->

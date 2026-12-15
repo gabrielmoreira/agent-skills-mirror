@@ -115,7 +115,7 @@ LIGHT, DARK = 0.75, 0.15   # a ground at or over LIGHT is light on purpose, at o
 def grounds(pngs):
     """{still name: the brightness (0-1) of its ground}: the median of a ring 4 % in from the edge. A film whose ground is
     light (one film's page) or dark (one film's space, 3 to 4 stops under mid grey) is so on purpose, and raea's exposure warnings,
-    judged against mid grey, said so on every frame."""
+    measured against mid grey, said so on every frame."""
     return light_frames(pngs, light=0.0)
 
 
@@ -454,7 +454,7 @@ def contrast_note(t, rgb, W, H, image_mask_2d=None, text_mask_2d=None, all_text_
             pct = (20 if image_mask_2d is not None else 35) if ink_l < 0.5 else (80 if image_mask_2d is not None else 65)
             bg_l = float(np.percentile(bg_vals, pct))
             # see-through ink (rgba alpha, the text's opacity) shows the ground through it: what the eye sees is the mix
-            # (white at half alpha over a mid photograph had been judged as white)
+            # (white at half alpha over a mid photograph had been read as white)
             a = ink_alpha
             if a < 1.0:
                 # mixed with the ground's typical light, not with the worst-case side sampled for bg_l: that counted the
@@ -725,7 +725,7 @@ def report(out_dir: Path, frames, fps, pngs_by_frame=None):
                 if t.get("opacity", 1) <= 0.01 or t["text"].startswith("[[") or edge_note(t, W, H) is not None:
                     continue
                 # its own layers: named as the text, or a word span whose parent is the text's own place (<Words> writes a
-                # leaf per word under the sentence's loc). With none found it is not judged: every text layer stood in, and
+                # leaf per word under the sentence's loc). With none found it is not checked: every text layer stood in, and
                 # wholly covered text was called both "drew no pixels" and a collision
                 words = set(t["text"].split())
                 own_ids = {i for i in text_ids if layers[i - 1].get("name") == t["text"]

@@ -1,6 +1,6 @@
 ---
 name: orchestrate-evaluate
-description: Self-evaluate a HackerRank Orchestrate hackathon submission (May–October 2026 editions and later) with the official four-signal rubric — Code Zip, Output CSV (LLM-as-judge, no golden labels needed), Chat Transcript, and an interactive AI-judge interview Q&A — weighted into a final score with a markdown report. Use when the user wants to evaluate, grade, score, or review their HackerRank Orchestrate project, output.csv, code.zip, or chat transcript/log.txt.
+description: Self-evaluate a HackerRank Orchestrate hackathon submission (May–December 2026 editions and later) with the official four-signal rubric — Code Zip, Output CSV (LLM-as-judge, no golden labels needed), Chat Transcript, and an interactive AI-judge interview Q&A — weighted into a final score with a markdown report. Use when the user wants to evaluate, grade, score, or review their HackerRank Orchestrate project, output.csv, code.zip, or chat transcript/log.txt.
 ---
 
 # HackerRank Orchestrate — full self-evaluation
@@ -52,7 +52,7 @@ say the chat signal will be scored as missing (≤10) and continue.
 ```
 python3 SKILL_DIR/scripts/fetch_month.py MONTH [--media]
 ```
-- Use `--media` for months whose decisions depend on media (june, august, september); it downloads images/audio once
+- Use `--media` for months whose decisions depend on media (june, august, september, december); it downloads media once
   into the cache (`~/.cache/orchestrate-eval/MONTH`). Tell the user if it is large (June ≈ 110 MB).
 - For a month not in `references/months.json`, the script derives the repo URL
   (`interviewstreet/hackerrank-orchestrate-<month>26`) and runs in generic mode; pass `--repo URL` if the user gives one.
@@ -84,7 +84,7 @@ map. Before the technical deep-dive phase, wait for `WORK/code_result.json`; bef
 
 **If you cannot spawn subagents**, run sequentially in this order: code judge → CSV judge (worker mode on all batches,
 then safety mode) → transcript judge → interview. Tell the user up front that CSV judging of large months (Sep 250 rows,
-Oct 518 rows) takes a while.
+Oct 518 rows, Dec 500 rows) takes a while.
 
 ## Step 5 — Interview (interactive, in this conversation)
 Follow `<parent>/orchestrate-interview/SKILL.md`. It replaces the official voice interview: 8–10 questions, one at a time,

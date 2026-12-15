@@ -197,7 +197,10 @@ links: never put a key, a token or a private value in it.
 - `<root>/db/`: the page's database (`db`), one JSON file per document. Read and write it with `ArtifactData`, or
   from the page; do not edit it by hand while the page is open.
 - `<root>/_blobs/`: files people upload through `assets`.
-- `<root>/comments.json`: comment threads (`comments`); answer them with `ArtifactComments`.
+- `<root>/comments.json`: comment threads (`comments`); answer them with `ArtifactComments`. A comment someone
+  clicks onto an element says what it is on (`target`): its `id`, else a selector that finds it, its kind, its words
+  and its box in page pixels (`space`: the page's width then, `at.file`). Give the elements people will talk about
+  (sections, cards, buttons, headings) an `id`, and keep it when you change the page.
 - `.artifact.json`, names starting with `.` or `_`, `db/`, `history/` and `comments.json` belong to Open Artifacts:
   never write them yourself.
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xerrors/Yuxi` — 26 default patterns, 13 followed patterns, 40 file(s) materialized.
+Mirror of `xerrors/Yuxi` — 26 default patterns, 13 followed patterns, 42 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `xerrors/Yuxi` — 26 default patterns, 13 followed patterns, 40 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 13 |
-| Files         | 40 |
+| Files         | 42 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,7 +60,7 @@ Mirror of `xerrors/Yuxi` — 26 default patterns, 13 followed patterns, 40 file(
 - `docs/develop-guides/contributing.md`
 - `docs/advanced/abridge.md`
 - `docs/advanced/deployment.md`
-- `docs/develop-guides/decisions/implemented/2026-12-07-sandbox-command-execution-phase-one.md`
+- `docs/develop-guides/decisions/implemented/2026-12-14-cube-sandbox-09.md`
 - `docs/mechanisms/mcp.md`
 - `docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`
 - `docs/agents/session-cooperation.md`
@@ -86,31 +86,33 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 13 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
 | 14 | ✓ | [`docs/agents/agents-config.md`](docs/agents/agents-config.md) |
 | 15 | ✓ | [`docs/develop-guides/changelog.md`](docs/develop-guides/changelog.md) |
-| 16 | ✓ | [`docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md`](docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md) |
-| 17 | ✓ | [`docs/develop-guides/design.md`](docs/develop-guides/design.md) |
-| 18 | ✓ | [`docs/develop-guides/documentation-guidelines.md`](docs/develop-guides/documentation-guidelines.md) |
-| 19 | ✓ | [`docs/develop-guides/roadmap.md`](docs/develop-guides/roadmap.md) |
-| 20 | ✓ | [`docs/develop-guides/testing-guidelines.md`](docs/develop-guides/testing-guidelines.md) |
-| 21 | ✓ | [`docs/intro/knowledge-base.md`](docs/intro/knowledge-base.md) |
-| 22 | ✓ | [`docs/mechanisms/agent-runtime.md`](docs/mechanisms/agent-runtime.md) |
-| 23 | ✓ | [`docs/mechanisms/context-compression.md`](docs/mechanisms/context-compression.md) |
-| 24 | ✓ | [`docs/mechanisms/knowledge-base.md`](docs/mechanisms/knowledge-base.md) |
-| 25 | ✓ | [`docs/mechanisms/resource-permissions.md`](docs/mechanisms/resource-permissions.md) |
-| 26 | ✓ | [`docs/mechanisms/sandbox.md`](docs/mechanisms/sandbox.md) |
-| 27 | ✓ | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
-| 28 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 29 | → | [`docs/advanced/abridge.md`](docs/advanced/abridge.md) |
-| 30 | → | [`docs/advanced/deployment.md`](docs/advanced/deployment.md) |
-| 31 | → | [`docs/agents/session-cooperation.md`](docs/agents/session-cooperation.md) |
-| 32 | → | [`docs/develop-guides/contributing.md`](docs/develop-guides/contributing.md) |
-| 33 | → | [`docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`](docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md) |
-| 34 | → | [`docs/develop-guides/decisions/implemented/2026-12-07-sandbox-command-execution-phase-one.md`](docs/develop-guides/decisions/implemented/2026-12-07-sandbox-command-execution-phase-one.md) |
-| 35 | → | [`docs/develop-guides/decisions/README.md`](docs/develop-guides/decisions/README.md) |
-| 36 | → | [`docs/develop-guides/parallel-worktree-environments.md`](docs/develop-guides/parallel-worktree-environments.md) |
-| 37 | → | [`docs/develop-guides/spec-loop.md`](docs/develop-guides/spec-loop.md) |
-| 38 | → | [`docs/mechanisms/agent-request-queue.md`](docs/mechanisms/agent-request-queue.md) |
-| 39 | → | [`docs/mechanisms/index.md`](docs/mechanisms/index.md) |
-| 40 | → | [`docs/mechanisms/mcp.md`](docs/mechanisms/mcp.md) |
+| 16 | ✓ | [`docs/develop-guides/decisions/implemented/2026-10-20-cube-node-resource-optimization.md`](docs/develop-guides/decisions/implemented/2026-10-20-cube-node-resource-optimization.md) |
+| 17 | ✓ | [`docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md`](docs/develop-guides/decisions/implemented/2026-11-17-file-preview-session.md) |
+| 18 | ✓ | [`docs/develop-guides/decisions/implemented/2026-12-07-sandbox-command-execution-phase-one.md`](docs/develop-guides/decisions/implemented/2026-12-07-sandbox-command-execution-phase-one.md) |
+| 19 | ✓ | [`docs/develop-guides/design.md`](docs/develop-guides/design.md) |
+| 20 | ✓ | [`docs/develop-guides/documentation-guidelines.md`](docs/develop-guides/documentation-guidelines.md) |
+| 21 | ✓ | [`docs/develop-guides/roadmap.md`](docs/develop-guides/roadmap.md) |
+| 22 | ✓ | [`docs/develop-guides/testing-guidelines.md`](docs/develop-guides/testing-guidelines.md) |
+| 23 | ✓ | [`docs/intro/knowledge-base.md`](docs/intro/knowledge-base.md) |
+| 24 | ✓ | [`docs/mechanisms/agent-runtime.md`](docs/mechanisms/agent-runtime.md) |
+| 25 | ✓ | [`docs/mechanisms/context-compression.md`](docs/mechanisms/context-compression.md) |
+| 26 | ✓ | [`docs/mechanisms/knowledge-base.md`](docs/mechanisms/knowledge-base.md) |
+| 27 | ✓ | [`docs/mechanisms/resource-permissions.md`](docs/mechanisms/resource-permissions.md) |
+| 28 | ✓ | [`docs/mechanisms/sandbox.md`](docs/mechanisms/sandbox.md) |
+| 29 | ✓ | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
+| 30 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 31 | → | [`docs/advanced/abridge.md`](docs/advanced/abridge.md) |
+| 32 | → | [`docs/advanced/deployment.md`](docs/advanced/deployment.md) |
+| 33 | → | [`docs/agents/session-cooperation.md`](docs/agents/session-cooperation.md) |
+| 34 | → | [`docs/develop-guides/contributing.md`](docs/develop-guides/contributing.md) |
+| 35 | → | [`docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md`](docs/develop-guides/decisions/implemented/2026-11-17-thread-session-reading.md) |
+| 36 | → | [`docs/develop-guides/decisions/implemented/2026-12-14-cube-sandbox-09.md`](docs/develop-guides/decisions/implemented/2026-12-14-cube-sandbox-09.md) |
+| 37 | → | [`docs/develop-guides/decisions/README.md`](docs/develop-guides/decisions/README.md) |
+| 38 | → | [`docs/develop-guides/parallel-worktree-environments.md`](docs/develop-guides/parallel-worktree-environments.md) |
+| 39 | → | [`docs/develop-guides/spec-loop.md`](docs/develop-guides/spec-loop.md) |
+| 40 | → | [`docs/mechanisms/agent-request-queue.md`](docs/mechanisms/agent-request-queue.md) |
+| 41 | → | [`docs/mechanisms/index.md`](docs/mechanisms/index.md) |
+| 42 | → | [`docs/mechanisms/mcp.md`](docs/mechanisms/mcp.md) |
 
 ---
 

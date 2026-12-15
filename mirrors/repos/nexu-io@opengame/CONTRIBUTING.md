@@ -13,7 +13,7 @@ Designers, creators, prompt authors and engineers are all welcome. The [OpenMoti
 | A motion component | `library/components/<name>/` | Source or a labeled recipe, timing, inputs, editable choices and review notes. |
 | A motion design system | `library/design-systems/<name>/MOTION_DESIGN.md` | Visual language, pacing, movement, sound, references and review criteria. |
 | A Brandkit | `library/brandkits/<name>/BRANDKIT.md` | Confirmed facts, copy, identity, asset locations and permission notes. |
-| A Studio UI component | [packages/open-design-ui](packages/open-design-ui/README.md) | States, semantic tokens, an interactive example and a product usage. |
+| A Studio UI component | [`open-design-ui`](https://github.com/nexu-io/open-design-ui) | Author shared controls, states, semantic tokens and interactive examples upstream, then bump `open-design-ui` in `package.json`. |
 | A Studio page or route | [studio/src/router/](docs/routing.md) | Semantic path route in `shared/spa-routes.ts`, `createAppRouter.tsx`, and `routeRegistry.ts`, lazy registration in `lazyPages.ts`, root-relative paths, no reserved backend prefixes, and passing `npm run check` + `shellBoundary.test.ts`. |
 | Studio UI copy / i18n | [studio/src/i18n/](docs/i18n.md) | Module JSON registered in `manifest.ts`, all 10 non-English locales, `{var}` placeholder parity, no static locale JSON imports, and `npm run check`. |
 | Runtime / editor / agent support | Existing modules linked in the [architecture](docs/product/architecture.md) | A reproducible case, focused change and checks for the affected boundary. |
@@ -30,9 +30,9 @@ rather than bundled into the default npm package. Add
 `studio/src/motion/skill-covers/<name>.mp4` (or WebM/GIF) to the same PR and use
 `skillCover('<name>')` in `skillCatalog.ts` (pass the format for WebM/GIF).
 Vite development can preview the draft media. The existing
-[Prepare and merge PR workflow](docs/repository-storage.md#prepare-final-pr-media-before-merging)
+[automatic publication workflow](docs/repository-storage.md#automatic-publication-after-merging)
 uploads the cover media and records its immutable URLs in `repository-media.json`.
-The storage check names any Skill cover media awaiting preparation. If replacing
+Commit draft Skill cover media with Git LFS; upload and cleanup start after merging. If replacing
 previously prepared media, stage the new bytes with `git add -f`. Include media
 attribution with the source.
 
@@ -150,4 +150,4 @@ Contributions are licensed under the repository's [Apache-2.0 license](LICENSE);
 
 For template projects, commit the editable files under the catalog entry's `source/` directory and refresh the source manifest and project-file hashes. You do not need to upload project files or ZIPs to `r.open-design.ai`, obtain CMS credentials or supply new public download URLs. Local Studio/MCP read the registered checkout files; hosted NPM consumers receive them through automatic main-branch synchronization after merge. See [contributing editable project files](docs/template-repository.md#contribute-editable-project-files). Website CMS publication is a separate internal task.
 
-Keep embedded README previews directly readable. Large existing previews use public R2 URLs registered in `repository-media.json`; small artwork, template source and browser dependencies stay local. The ordinary Git checkout has a 128 MiB advisory target; exceeding the total reports a warning without blocking contributions or media cleanup. Full videos and optional template archives use Git LFS with downloads excluded by default. Follow [storage, scoped downloads and contribution checks](docs/repository-storage.md); run `npm run storage:check` after staging. For contributed media, use the documented **Prepare and merge PR** Action after final review; contributors do not need upload credentials.
+Keep embedded README previews directly readable. Large existing previews use public R2 URLs registered in `repository-media.json`; small artwork, template source and browser dependencies stay local. The ordinary Git checkout has a 128 MiB advisory target; exceeding the total reports a warning without blocking contributions or media cleanup. Full videos and optional template archives use Git LFS with downloads excluded by default. Follow [storage, scoped downloads and contribution checks](docs/repository-storage.md); run `npm run storage:check` after staging. Commit large contributed media with Git LFS and merge normally; automatic R2 publication and verified cleanup follow without contributor upload credentials.

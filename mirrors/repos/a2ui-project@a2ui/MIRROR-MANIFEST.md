@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 86 file(s) materialized.
+Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 95 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 86 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 86 |
+| Files         | 95 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,76 +76,85 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`.agents/skills/a2ui-implement-new-sdks-for-client-language/SKILL.md`](.agents/skills/a2ui-implement-new-sdks-for-client-language/SKILL.md) |
 | 15 | ✓ | [`.agents/skills/a2ui-migration/references/dart_genui_to_1_0.md`](.agents/skills/a2ui-migration/references/dart_genui_to_1_0.md) |
 | 16 | ✓ | [`.agents/skills/a2ui-migration/SKILL.md`](.agents/skills/a2ui-migration/SKILL.md) |
-| 17 | ✓ | [`.agents/skills/a2ui-release-notes/references/dart_pub_dev.md`](.agents/skills/a2ui-release-notes/references/dart_pub_dev.md) |
-| 18 | ✓ | [`.agents/skills/a2ui-release-notes/SKILL.md`](.agents/skills/a2ui-release-notes/SKILL.md) |
-| 19 | ✓ | [`.agents/skills/a2ui-release-python/SKILL.md`](.agents/skills/a2ui-release-python/SKILL.md) |
-| 20 | ✓ | [`.agents/skills/a2ui-remediate-problem/references/pr-description-template.md`](.agents/skills/a2ui-remediate-problem/references/pr-description-template.md) |
-| 21 | ✓ | [`.agents/skills/a2ui-remediate-problem/scripts/extract_recommendation.py`](.agents/skills/a2ui-remediate-problem/scripts/extract_recommendation.py) |
-| 22 | ✓ | [`.agents/skills/a2ui-remediate-problem/scripts/test_extract_recommendation.py`](.agents/skills/a2ui-remediate-problem/scripts/test_extract_recommendation.py) |
-| 23 | ✓ | [`.agents/skills/a2ui-remediate-problem/SKILL.md`](.agents/skills/a2ui-remediate-problem/SKILL.md) |
-| 24 | ✓ | [`.agents/skills/a2ui-test-quality-check/SKILL.md`](.agents/skills/a2ui-test-quality-check/SKILL.md) |
-| 25 | ✓ | [`.agents/skills/a2ui-triage-bot/references/item.graphql`](.agents/skills/a2ui-triage-bot/references/item.graphql) |
-| 26 | ✓ | [`.agents/skills/a2ui-triage-bot/references/triage_criteria.md`](.agents/skills/a2ui-triage-bot/references/triage_criteria.md) |
-| 27 | ✓ | [`.agents/skills/a2ui-triage-bot/SKILL.md`](.agents/skills/a2ui-triage-bot/SKILL.md) |
-| 28 | ✓ | [`.agents/skills/coding-principles/SKILL.md`](.agents/skills/coding-principles/SKILL.md) |
-| 29 | ✓ | [`.agents/skills/coding-principles/subskills/dart/documenting-changes.md`](.agents/skills/coding-principles/subskills/dart/documenting-changes.md) |
-| 30 | ✓ | [`.agents/skills/coding-principles/subskills/dart/INDEX.md`](.agents/skills/coding-principles/subskills/dart/INDEX.md) |
-| 31 | ✓ | [`.agents/skills/coding-principles/subskills/public-api-and-cross-framework-design.md`](.agents/skills/coding-principles/subskills/public-api-and-cross-framework-design.md) |
-| 32 | ✓ | [`.agents/skills/coding-principles/subskills/python/architecture-and-facades.md`](.agents/skills/coding-principles/subskills/python/architecture-and-facades.md) |
-| 33 | ✓ | [`.agents/skills/coding-principles/subskills/python/coding-standards-and-verification.md`](.agents/skills/coding-principles/subskills/python/coding-standards-and-verification.md) |
-| 34 | ✓ | [`.agents/skills/coding-principles/subskills/python/INDEX.md`](.agents/skills/coding-principles/subskills/python/INDEX.md) |
-| 35 | ✓ | [`.agents/skills/coding-principles/subskills/swift/coding-standards-and-testing.md`](.agents/skills/coding-principles/subskills/swift/coding-standards-and-testing.md) |
-| 36 | ✓ | [`.agents/skills/coding-principles/subskills/swift/INDEX.md`](.agents/skills/coding-principles/subskills/swift/INDEX.md) |
-| 37 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/accessibility-semantics.md`](.agents/skills/coding-principles/subskills/typescript/accessibility-semantics.md) |
-| 38 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/css-theming-styling.md`](.agents/skills/coding-principles/subskills/typescript/css-theming-styling.md) |
-| 39 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/INDEX.md`](.agents/skills/coding-principles/subskills/typescript/INDEX.md) |
-| 40 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/reactive-lifecycle-performance.md`](.agents/skills/coding-principles/subskills/typescript/reactive-lifecycle-performance.md) |
-| 41 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/references/inspecting-typescript-public-api.md`](.agents/skills/coding-principles/subskills/typescript/references/inspecting-typescript-public-api.md) |
-| 42 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/testing-isolation.md`](.agents/skills/coding-principles/subskills/typescript/testing-isolation.md) |
-| 43 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/typescript-closure-compiler.md`](.agents/skills/coding-principles/subskills/typescript/typescript-closure-compiler.md) |
-| 44 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/yarn-workspace-tooling.md`](.agents/skills/coding-principles/subskills/typescript/yarn-workspace-tooling.md) |
-| 45 | ✓ | [`.agents/skills/inspect-ai/SKILL.md`](.agents/skills/inspect-ai/SKILL.md) |
-| 46 | ✓ | [`.agents/skills/natural-writing/SKILL.md`](.agents/skills/natural-writing/SKILL.md) |
-| 47 | ✓ | [`.agents/skills/pr-hygiene/SKILL.md`](.agents/skills/pr-hygiene/SKILL.md) |
-| 48 | ✓ | [`.agents/skills/public-documentation/references/components-and-landing-pages.md`](.agents/skills/public-documentation/references/components-and-landing-pages.md) |
-| 49 | ✓ | [`.agents/skills/public-documentation/references/concepts-and-diagrams.md`](.agents/skills/public-documentation/references/concepts-and-diagrams.md) |
-| 50 | ✓ | [`.agents/skills/public-documentation/references/guides-and-quickstarts.md`](.agents/skills/public-documentation/references/guides-and-quickstarts.md) |
-| 51 | ✓ | [`.agents/skills/public-documentation/references/specifications-and-agent-manifests.md`](.agents/skills/public-documentation/references/specifications-and-agent-manifests.md) |
-| 52 | ✓ | [`.agents/skills/public-documentation/SKILL.md`](.agents/skills/public-documentation/SKILL.md) |
-| 53 | ✓ | [`.gemini/GEMINI.md`](.gemini/GEMINI.md) |
-| 54 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 55 | ✓ | [`blueprints/skills/a2ui-blueprint-compliance/SKILL.md`](blueprints/skills/a2ui-blueprint-compliance/SKILL.md) |
-| 56 | ✓ | [`blueprints/skills/a2ui-blueprint-maintenance/SKILL.md`](blueprints/skills/a2ui-blueprint-maintenance/SKILL.md) |
-| 57 | ✓ | [`blueprints/skills/a2ui-blueprint-navigator/SKILL.md`](blueprints/skills/a2ui-blueprint-navigator/SKILL.md) |
-| 58 | ✓ | [`blueprints/skills/a2ui-create-feature-blueprint/SKILL.md`](blueprints/skills/a2ui-create-feature-blueprint/SKILL.md) |
-| 59 | ✓ | [`blueprints/skills/a2ui-implement-feature-from-blueprint/SKILL.md`](blueprints/skills/a2ui-implement-feature-from-blueprint/SKILL.md) |
-| 60 | ✓ | [`dart/a2ui_agent/CHANGELOG.md`](dart/a2ui_agent/CHANGELOG.md) |
-| 61 | ✓ | [`dart/a2ui_cli/CHANGELOG.md`](dart/a2ui_cli/CHANGELOG.md) |
-| 62 | ✓ | [`dart/a2ui_core/CHANGELOG.md`](dart/a2ui_core/CHANGELOG.md) |
-| 63 | ✓ | [`dart/a2ui_flutter/CHANGELOG.md`](dart/a2ui_flutter/CHANGELOG.md) |
-| 64 | ✓ | [`docs/site/llms.txt`](docs/site/llms.txt) |
-| 65 | ✓ | [`eval/iterative_format_optimizer/skills/inference-format-optimizer/SKILL.md`](eval/iterative_format_optimizer/skills/inference-format-optimizer/SKILL.md) |
-| 66 | ✓ | [`python/a2ui_a2a/CHANGELOG.md`](python/a2ui_a2a/CHANGELOG.md) |
-| 67 | ✓ | [`python/a2ui_adk/CHANGELOG.md`](python/a2ui_adk/CHANGELOG.md) |
-| 68 | ✓ | [`python/a2ui_agent_experimental/CHANGELOG.md`](python/a2ui_agent_experimental/CHANGELOG.md) |
-| 69 | ✓ | [`python/a2ui_agent/CHANGELOG.md`](python/a2ui_agent/CHANGELOG.md) |
-| 70 | ✓ | [`python/a2ui_core/CHANGELOG.md`](python/a2ui_core/CHANGELOG.md) |
-| 71 | ✓ | [`skills/a2ui/SKILL.md`](skills/a2ui/SKILL.md) |
-| 72 | ✓ | [`swift/AGENTS.md`](swift/AGENTS.md) |
-| 73 | ✓ | [`swift/CHANGELOG.md`](swift/CHANGELOG.md) |
-| 74 | ✓ | [`swift/CODING_STANDARDS.md`](swift/CODING_STANDARDS.md) |
-| 75 | ✓ | [`tools/composer/AGENTS.md`](tools/composer/AGENTS.md) |
-| 76 | ✓ | [`typescript/agents/a2ui_agent/CHANGELOG.md`](typescript/agents/a2ui_agent/CHANGELOG.md) |
-| 77 | ✓ | [`typescript/catalogs/mcp/CHANGELOG.md`](typescript/catalogs/mcp/CHANGELOG.md) |
-| 78 | ✓ | [`typescript/catalogs/vegachart/CHANGELOG.md`](typescript/catalogs/vegachart/CHANGELOG.md) |
-| 79 | ✓ | [`typescript/core/web_core/CHANGELOG.md`](typescript/core/web_core/CHANGELOG.md) |
-| 80 | ✓ | [`typescript/renderers/angular/CHANGELOG.md`](typescript/renderers/angular/CHANGELOG.md) |
-| 81 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
-| 82 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
-| 83 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
-| 84 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
-| 85 | → | [`blueprints/README.md`](blueprints/README.md) |
-| 86 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
+| 17 | ✓ | [`.agents/skills/a2ui-refresh-samples/implementation_details.md`](.agents/skills/a2ui-refresh-samples/implementation_details.md) |
+| 18 | ✓ | [`.agents/skills/a2ui-refresh-samples/SKILL.md`](.agents/skills/a2ui-refresh-samples/SKILL.md) |
+| 19 | ✓ | [`.agents/skills/a2ui-refresh-samples/video/simple-chat-persona.mjs`](.agents/skills/a2ui-refresh-samples/video/simple-chat-persona.mjs) |
+| 20 | ✓ | [`.agents/skills/a2ui-refresh-samples/video/simple-chat.mjs`](.agents/skills/a2ui-refresh-samples/video/simple-chat.mjs) |
+| 21 | ✓ | [`.agents/skills/a2ui-release-notes/references/dart_pub_dev.md`](.agents/skills/a2ui-release-notes/references/dart_pub_dev.md) |
+| 22 | ✓ | [`.agents/skills/a2ui-release-notes/SKILL.md`](.agents/skills/a2ui-release-notes/SKILL.md) |
+| 23 | ✓ | [`.agents/skills/a2ui-release-python/SKILL.md`](.agents/skills/a2ui-release-python/SKILL.md) |
+| 24 | ✓ | [`.agents/skills/a2ui-remediate-problem/references/pr-description-template.md`](.agents/skills/a2ui-remediate-problem/references/pr-description-template.md) |
+| 25 | ✓ | [`.agents/skills/a2ui-remediate-problem/scripts/extract_recommendation.py`](.agents/skills/a2ui-remediate-problem/scripts/extract_recommendation.py) |
+| 26 | ✓ | [`.agents/skills/a2ui-remediate-problem/scripts/test_extract_recommendation.py`](.agents/skills/a2ui-remediate-problem/scripts/test_extract_recommendation.py) |
+| 27 | ✓ | [`.agents/skills/a2ui-remediate-problem/SKILL.md`](.agents/skills/a2ui-remediate-problem/SKILL.md) |
+| 28 | ✓ | [`.agents/skills/a2ui-test-quality-check/SKILL.md`](.agents/skills/a2ui-test-quality-check/SKILL.md) |
+| 29 | ✓ | [`.agents/skills/a2ui-triage-bot/references/item.graphql`](.agents/skills/a2ui-triage-bot/references/item.graphql) |
+| 30 | ✓ | [`.agents/skills/a2ui-triage-bot/references/triage_criteria.md`](.agents/skills/a2ui-triage-bot/references/triage_criteria.md) |
+| 31 | ✓ | [`.agents/skills/a2ui-triage-bot/SKILL.md`](.agents/skills/a2ui-triage-bot/SKILL.md) |
+| 32 | ✓ | [`.agents/skills/coding-principles/SKILL.md`](.agents/skills/coding-principles/SKILL.md) |
+| 33 | ✓ | [`.agents/skills/coding-principles/subskills/dart/documenting-changes.md`](.agents/skills/coding-principles/subskills/dart/documenting-changes.md) |
+| 34 | ✓ | [`.agents/skills/coding-principles/subskills/dart/INDEX.md`](.agents/skills/coding-principles/subskills/dart/INDEX.md) |
+| 35 | ✓ | [`.agents/skills/coding-principles/subskills/public-api-and-cross-framework-design.md`](.agents/skills/coding-principles/subskills/public-api-and-cross-framework-design.md) |
+| 36 | ✓ | [`.agents/skills/coding-principles/subskills/python/architecture-and-facades.md`](.agents/skills/coding-principles/subskills/python/architecture-and-facades.md) |
+| 37 | ✓ | [`.agents/skills/coding-principles/subskills/python/coding-standards-and-verification.md`](.agents/skills/coding-principles/subskills/python/coding-standards-and-verification.md) |
+| 38 | ✓ | [`.agents/skills/coding-principles/subskills/python/INDEX.md`](.agents/skills/coding-principles/subskills/python/INDEX.md) |
+| 39 | ✓ | [`.agents/skills/coding-principles/subskills/swift/coding-standards-and-testing.md`](.agents/skills/coding-principles/subskills/swift/coding-standards-and-testing.md) |
+| 40 | ✓ | [`.agents/skills/coding-principles/subskills/swift/INDEX.md`](.agents/skills/coding-principles/subskills/swift/INDEX.md) |
+| 41 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/accessibility-semantics.md`](.agents/skills/coding-principles/subskills/typescript/accessibility-semantics.md) |
+| 42 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/css-theming-styling.md`](.agents/skills/coding-principles/subskills/typescript/css-theming-styling.md) |
+| 43 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/INDEX.md`](.agents/skills/coding-principles/subskills/typescript/INDEX.md) |
+| 44 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/reactive-lifecycle-performance.md`](.agents/skills/coding-principles/subskills/typescript/reactive-lifecycle-performance.md) |
+| 45 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/references/inspecting-typescript-public-api.md`](.agents/skills/coding-principles/subskills/typescript/references/inspecting-typescript-public-api.md) |
+| 46 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/testing-isolation.md`](.agents/skills/coding-principles/subskills/typescript/testing-isolation.md) |
+| 47 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/typescript-closure-compiler.md`](.agents/skills/coding-principles/subskills/typescript/typescript-closure-compiler.md) |
+| 48 | ✓ | [`.agents/skills/coding-principles/subskills/typescript/yarn-workspace-tooling.md`](.agents/skills/coding-principles/subskills/typescript/yarn-workspace-tooling.md) |
+| 49 | ✓ | [`.agents/skills/inspect-ai/SKILL.md`](.agents/skills/inspect-ai/SKILL.md) |
+| 50 | ✓ | [`.agents/skills/natural-writing/SKILL.md`](.agents/skills/natural-writing/SKILL.md) |
+| 51 | ✓ | [`.agents/skills/pr-hygiene/SKILL.md`](.agents/skills/pr-hygiene/SKILL.md) |
+| 52 | ✓ | [`.agents/skills/public-documentation/references/components-and-landing-pages.md`](.agents/skills/public-documentation/references/components-and-landing-pages.md) |
+| 53 | ✓ | [`.agents/skills/public-documentation/references/concepts-and-diagrams.md`](.agents/skills/public-documentation/references/concepts-and-diagrams.md) |
+| 54 | ✓ | [`.agents/skills/public-documentation/references/guides-and-quickstarts.md`](.agents/skills/public-documentation/references/guides-and-quickstarts.md) |
+| 55 | ✓ | [`.agents/skills/public-documentation/references/specifications-and-agent-manifests.md`](.agents/skills/public-documentation/references/specifications-and-agent-manifests.md) |
+| 56 | ✓ | [`.agents/skills/public-documentation/SKILL.md`](.agents/skills/public-documentation/SKILL.md) |
+| 57 | ✓ | [`.agents/skills/record-app-video/SKILL.md`](.agents/skills/record-app-video/SKILL.md) |
+| 58 | ✓ | [`.agents/skills/record-app-video/tools/eslint.config.mjs`](.agents/skills/record-app-video/tools/eslint.config.mjs) |
+| 59 | ✓ | [`.agents/skills/record-app-video/tools/package.json`](.agents/skills/record-app-video/tools/package.json) |
+| 60 | ✓ | [`.agents/skills/record-app-video/tools/record.mjs`](.agents/skills/record-app-video/tools/record.mjs) |
+| 61 | ✓ | [`.agents/skills/record-app-video/tools/scenarios/tour.mjs`](.agents/skills/record-app-video/tools/scenarios/tour.mjs) |
+| 62 | ✓ | [`.gemini/GEMINI.md`](.gemini/GEMINI.md) |
+| 63 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 64 | ✓ | [`blueprints/skills/a2ui-blueprint-compliance/SKILL.md`](blueprints/skills/a2ui-blueprint-compliance/SKILL.md) |
+| 65 | ✓ | [`blueprints/skills/a2ui-blueprint-maintenance/SKILL.md`](blueprints/skills/a2ui-blueprint-maintenance/SKILL.md) |
+| 66 | ✓ | [`blueprints/skills/a2ui-blueprint-navigator/SKILL.md`](blueprints/skills/a2ui-blueprint-navigator/SKILL.md) |
+| 67 | ✓ | [`blueprints/skills/a2ui-create-feature-blueprint/SKILL.md`](blueprints/skills/a2ui-create-feature-blueprint/SKILL.md) |
+| 68 | ✓ | [`blueprints/skills/a2ui-implement-feature-from-blueprint/SKILL.md`](blueprints/skills/a2ui-implement-feature-from-blueprint/SKILL.md) |
+| 69 | ✓ | [`dart/a2ui_agent/CHANGELOG.md`](dart/a2ui_agent/CHANGELOG.md) |
+| 70 | ✓ | [`dart/a2ui_cli/CHANGELOG.md`](dart/a2ui_cli/CHANGELOG.md) |
+| 71 | ✓ | [`dart/a2ui_core/CHANGELOG.md`](dart/a2ui_core/CHANGELOG.md) |
+| 72 | ✓ | [`dart/a2ui_flutter/CHANGELOG.md`](dart/a2ui_flutter/CHANGELOG.md) |
+| 73 | ✓ | [`docs/site/llms.txt`](docs/site/llms.txt) |
+| 74 | ✓ | [`eval/iterative_format_optimizer/skills/inference-format-optimizer/SKILL.md`](eval/iterative_format_optimizer/skills/inference-format-optimizer/SKILL.md) |
+| 75 | ✓ | [`python/a2ui_a2a/CHANGELOG.md`](python/a2ui_a2a/CHANGELOG.md) |
+| 76 | ✓ | [`python/a2ui_adk/CHANGELOG.md`](python/a2ui_adk/CHANGELOG.md) |
+| 77 | ✓ | [`python/a2ui_agent_experimental/CHANGELOG.md`](python/a2ui_agent_experimental/CHANGELOG.md) |
+| 78 | ✓ | [`python/a2ui_agent/CHANGELOG.md`](python/a2ui_agent/CHANGELOG.md) |
+| 79 | ✓ | [`python/a2ui_core/CHANGELOG.md`](python/a2ui_core/CHANGELOG.md) |
+| 80 | ✓ | [`skills/a2ui/SKILL.md`](skills/a2ui/SKILL.md) |
+| 81 | ✓ | [`swift/AGENTS.md`](swift/AGENTS.md) |
+| 82 | ✓ | [`swift/CHANGELOG.md`](swift/CHANGELOG.md) |
+| 83 | ✓ | [`swift/CODING_STANDARDS.md`](swift/CODING_STANDARDS.md) |
+| 84 | ✓ | [`tools/composer/AGENTS.md`](tools/composer/AGENTS.md) |
+| 85 | ✓ | [`typescript/agents/a2ui_agent/CHANGELOG.md`](typescript/agents/a2ui_agent/CHANGELOG.md) |
+| 86 | ✓ | [`typescript/catalogs/mcp/CHANGELOG.md`](typescript/catalogs/mcp/CHANGELOG.md) |
+| 87 | ✓ | [`typescript/catalogs/vegachart/CHANGELOG.md`](typescript/catalogs/vegachart/CHANGELOG.md) |
+| 88 | ✓ | [`typescript/core/web_core/CHANGELOG.md`](typescript/core/web_core/CHANGELOG.md) |
+| 89 | ✓ | [`typescript/renderers/angular/CHANGELOG.md`](typescript/renderers/angular/CHANGELOG.md) |
+| 90 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
+| 91 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
+| 92 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
+| 93 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
+| 94 | → | [`blueprints/README.md`](blueprints/README.md) |
+| 95 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
 
 ---
 

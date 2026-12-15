@@ -402,10 +402,8 @@ def preflight(snapshot, without_source):
                 issue("cloudflare.hosting_target", "must be tiana_site or cloudflare", "use 'cloudflare' or 'tiana_site'.")
             if mode == "self_hosted" and target != mode:
                 issue("self_hosted.hosting_target", "must be self_hosted", "use 'self_hosted'.")
-            bool_fields = ("auth_token_export", "tiana_login_enabled") if mode == "cloudflare" else ("auth_token_export",)
-            for field in bool_fields:
-                if field in settings and type(settings[field]) is not bool:
-                    issue(f"{mode}.{field}", "requires a JSON boolean", "use true or false without quotes.")
+            if "auth_token_export" in settings and type(settings["auth_token_export"]) is not bool:
+                issue(f"{mode}.auth_token_export", "requires a JSON boolean", "use true or false without quotes.")
             if "proxy_routes" in settings:
                 seen_prefixes = set()
                 for where, route in objects(settings["proxy_routes"], f"{mode}.proxy_routes"):

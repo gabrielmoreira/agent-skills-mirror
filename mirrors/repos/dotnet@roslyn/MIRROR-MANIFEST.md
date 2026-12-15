@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dotnet/roslyn` — 26 default patterns, 1 followed patterns, 22 file(s) materialized.
+Mirror of `dotnet/roslyn` — 26 default patterns, 1 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dotnet/roslyn` — 26 default patterns, 1 followed patterns, 22 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 22 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -77,10 +77,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 16 | ✓ | [`.github/skills/snap/SKILL.md`](.github/skills/snap/SKILL.md) |
 | 17 | ✓ | [`.github/skills/update-agent-docs/SKILL.md`](.github/skills/update-agent-docs/SKILL.md) |
 | 18 | ✓ | [`.github/skills/validate-sdk/SKILL.md`](.github/skills/validate-sdk/SKILL.md) |
-| 19 | ✓ | [`.github/skills/vmr-codeflow-status/SKILL.md`](.github/skills/vmr-codeflow-status/SKILL.md) |
-| 20 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 21 | ✓ | [`eng/common/AGENTS.md`](eng/common/AGENTS.md) |
-| 22 | → | [`.github/memory/INDEX.md`](.github/memory/INDEX.md) |
+| 19 | ✓ | [`.github/skills/validation-insertion/SKILL.md`](.github/skills/validation-insertion/SKILL.md) |
+| 20 | ✓ | [`.github/skills/vmr-codeflow-status/SKILL.md`](.github/skills/vmr-codeflow-status/SKILL.md) |
+| 21 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 22 | ✓ | [`eng/common/AGENTS.md`](eng/common/AGENTS.md) |
+| 23 | → | [`.github/memory/INDEX.md`](.github/memory/INDEX.md) |
 
 ---
 

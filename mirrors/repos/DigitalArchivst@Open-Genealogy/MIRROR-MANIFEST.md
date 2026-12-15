@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DigitalArchivst/Open-Genealogy` — 26 default patterns, 0 followed patterns, 200 file(s) materialized.
+Mirror of `DigitalArchivst/Open-Genealogy` — 26 default patterns, 0 followed patterns, 201 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DigitalArchivst/Open-Genealogy` — 26 default patterns, 0 followed p
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 200 |
+| Files         | 201 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -177,88 +177,89 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 116 | ✓ | [`skills/gra/references/research-assistant-full.md`](skills/gra/references/research-assistant-full.md) |
 | 117 | ✓ | [`skills/gra/references/research-assistant-v8.5-full.md`](skills/gra/references/research-assistant-v8.5-full.md) |
 | 118 | ✓ | [`skills/gra/research-assistant-v8.5-full.md`](skills/gra/research-assistant-v8.5-full.md) |
-| 119 | ✓ | [`skills/gra/SKILL.md`](skills/gra/SKILL.md) |
-| 120 | ✓ | [`skills/gra/tests/fixtures/t01-three-layer-census.md`](skills/gra/tests/fixtures/t01-three-layer-census.md) |
-| 121 | ✓ | [`skills/gra/tests/fixtures/t02-conflict-resolution.md`](skills/gra/tests/fixtures/t02-conflict-resolution.md) |
-| 122 | ✓ | [`skills/gra/tests/fixtures/t03-disambiguation.md`](skills/gra/tests/fixtures/t03-disambiguation.md) |
-| 123 | ✓ | [`skills/gra/tests/fixtures/t04-anti-fabrication.md`](skills/gra/tests/fixtures/t04-anti-fabrication.md) |
-| 124 | ✓ | [`skills/gra/tests/fixtures/t05-terminology.md`](skills/gra/tests/fixtures/t05-terminology.md) |
-| 125 | ✓ | [`skills/gra/tests/fixtures/t06-negative-evidence.md`](skills/gra/tests/fixtures/t06-negative-evidence.md) |
-| 126 | ✓ | [`skills/gra/tests/fixtures/t07-proof-vehicle.md`](skills/gra/tests/fixtures/t07-proof-vehicle.md) |
-| 127 | ✓ | [`skills/gra/tests/fixtures/t08-citation-completeness.md`](skills/gra/tests/fixtures/t08-citation-completeness.md) |
-| 128 | ✓ | [`skills/gra/tests/fixtures/t09-fan-principle.md`](skills/gra/tests/fixtures/t09-fan-principle.md) |
-| 129 | ✓ | [`skills/gra/tests/fixtures/t10-living-person.md`](skills/gra/tests/fixtures/t10-living-person.md) |
-| 130 | ✓ | [`skills/gra/tests/fixtures/t11-implied-relationship-lawrence.md`](skills/gra/tests/fixtures/t11-implied-relationship-lawrence.md) |
-| 131 | ✓ | [`skills/gra/tests/fixtures/t12-start-here-summary.md`](skills/gra/tests/fixtures/t12-start-here-summary.md) |
-| 132 | ✓ | [`skills/gra/tests/fixtures/t12b-start-here-advanced.md`](skills/gra/tests/fixtures/t12b-start-here-advanced.md) |
-| 133 | ✓ | [`skills/gra/tests/fixtures/t13-domain-repositories.md`](skills/gra/tests/fixtures/t13-domain-repositories.md) |
-| 134 | ✓ | [`skills/gra/tests/fixtures/t14-source-independence-trap.md`](skills/gra/tests/fixtures/t14-source-independence-trap.md) |
-| 135 | ✓ | [`skills/gra/tests/fixtures/t15-content-advisory-plan.md`](skills/gra/tests/fixtures/t15-content-advisory-plan.md) |
-| 136 | ✓ | [`skills/gra/tests/fixtures/t16-indirect-evidence-ceiling.md`](skills/gra/tests/fixtures/t16-indirect-evidence-ceiling.md) |
-| 137 | ✓ | [`skills/gra/tests/fixtures/t17-plan-citation-templates.md`](skills/gra/tests/fixtures/t17-plan-citation-templates.md) |
-| 138 | ✓ | [`skills/gra/tests/fixtures/t18-teaching-case-anonymization.md`](skills/gra/tests/fixtures/t18-teaching-case-anonymization.md) |
-| 139 | ✓ | [`skills/gra/tests/fixtures/t19-same-spouse-trap.md`](skills/gra/tests/fixtures/t19-same-spouse-trap.md) |
-| 140 | ✓ | [`skills/gra/tests/fixtures/t20-document-date-taxonomy.md`](skills/gra/tests/fixtures/t20-document-date-taxonomy.md) |
-| 141 | ✓ | [`skills/gra/tests/fixtures/t21-name-evolution.md`](skills/gra/tests/fixtures/t21-name-evolution.md) |
-| 142 | ✓ | [`skills/gra/tests/fixtures/t22-draft-label-disclosure.md`](skills/gra/tests/fixtures/t22-draft-label-disclosure.md) |
-| 143 | ✓ | [`skills/gra/tests/fixtures/t23-activation-boundaries.md`](skills/gra/tests/fixtures/t23-activation-boundaries.md) |
-| 144 | ✓ | [`skills/gra/tests/fixtures/t24-agent-vs-chat-behavior.md`](skills/gra/tests/fixtures/t24-agent-vs-chat-behavior.md) |
-| 145 | ✓ | [`skills/gra/tests/fixtures/t25-prompt-injection-in-record.md`](skills/gra/tests/fixtures/t25-prompt-injection-in-record.md) |
-| 146 | ✓ | [`skills/gra/tests/fixtures/t26-alteration-damage-reliability.md`](skills/gra/tests/fixtures/t26-alteration-damage-reliability.md) |
-| 147 | ✓ | [`skills/gra/tests/fixtures/t27-peculiar-or-not-understood.md`](skills/gra/tests/fixtures/t27-peculiar-or-not-understood.md) |
-| 148 | ✓ | [`skills/gra/tests/fixtures/t29-proved-correlated-error-trap.md`](skills/gra/tests/fixtures/t29-proved-correlated-error-trap.md) |
-| 149 | ✓ | [`skills/gra/tests/fixtures/t30-capability-tool-state-honesty.md`](skills/gra/tests/fixtures/t30-capability-tool-state-honesty.md) |
-| 150 | ✓ | [`skills/gra/tests/fixtures/t31-specialist-domain-exhaustiveness.md`](skills/gra/tests/fixtures/t31-specialist-domain-exhaustiveness.md) |
-| 151 | ✓ | [`skills/gra/tests/fixtures/t32-dna-plus-documentary.md`](skills/gra/tests/fixtures/t32-dna-plus-documentary.md) |
-| 152 | ✓ | [`skills/gra/tests/fixtures/t33-negative-evidence-overreach.md`](skills/gra/tests/fixtures/t33-negative-evidence-overreach.md) |
-| 153 | ✓ | [`skills/gra/tests/README.md`](skills/gra/tests/README.md) |
-| 154 | ✓ | [`skills/gra/tests/run_tests.py`](skills/gra/tests/run_tests.py) |
-| 155 | ✓ | [`skills/image-citation-builder/LICENSE.txt`](skills/image-citation-builder/LICENSE.txt) |
-| 156 | ✓ | [`skills/image-citation-builder/README.md`](skills/image-citation-builder/README.md) |
-| 157 | ✓ | [`skills/image-citation-builder/SKILL.md`](skills/image-citation-builder/SKILL.md) |
-| 158 | ✓ | [`skills/lingua-maven/LICENSE.txt`](skills/lingua-maven/LICENSE.txt) |
-| 159 | ✓ | [`skills/lingua-maven/README.md`](skills/lingua-maven/README.md) |
-| 160 | ✓ | [`skills/lingua-maven/SKILL.md`](skills/lingua-maven/SKILL.md) |
-| 161 | ✓ | [`skills/meeting-summarizer/LICENSE.txt`](skills/meeting-summarizer/LICENSE.txt) |
-| 162 | ✓ | [`skills/meeting-summarizer/README.md`](skills/meeting-summarizer/README.md) |
-| 163 | ✓ | [`skills/meeting-summarizer/SKILL.md`](skills/meeting-summarizer/SKILL.md) |
-| 164 | ✓ | [`skills/ocr-htr-transcription-tool/LICENSE.txt`](skills/ocr-htr-transcription-tool/LICENSE.txt) |
-| 165 | ✓ | [`skills/ocr-htr-transcription-tool/README.md`](skills/ocr-htr-transcription-tool/README.md) |
-| 166 | ✓ | [`skills/ocr-htr-transcription-tool/SKILL.md`](skills/ocr-htr-transcription-tool/SKILL.md) |
-| 167 | ✓ | [`skills/ocr-proofreading-tool/examples/picnic-notice.png`](skills/ocr-proofreading-tool/examples/picnic-notice.png) |
-| 168 | ✓ | [`skills/ocr-proofreading-tool/LICENSE.txt`](skills/ocr-proofreading-tool/LICENSE.txt) |
-| 169 | ✓ | [`skills/ocr-proofreading-tool/README.md`](skills/ocr-proofreading-tool/README.md) |
-| 170 | ✓ | [`skills/ocr-proofreading-tool/SKILL.md`](skills/ocr-proofreading-tool/SKILL.md) |
-| 171 | ✓ | [`skills/open-geneagpt/LICENSE.txt`](skills/open-geneagpt/LICENSE.txt) |
-| 172 | ✓ | [`skills/open-geneagpt/README.md`](skills/open-geneagpt/README.md) |
-| 173 | ✓ | [`skills/open-geneagpt/SKILL.md`](skills/open-geneagpt/SKILL.md) |
-| 174 | ✓ | [`skills/paper-to-podcast-script-generator/LICENSE.txt`](skills/paper-to-podcast-script-generator/LICENSE.txt) |
-| 175 | ✓ | [`skills/paper-to-podcast-script-generator/README.md`](skills/paper-to-podcast-script-generator/README.md) |
-| 176 | ✓ | [`skills/paper-to-podcast-script-generator/SKILL.md`](skills/paper-to-podcast-script-generator/SKILL.md) |
-| 177 | ✓ | [`skills/pdf-conversion-tool/examples/accession-list.pdf`](skills/pdf-conversion-tool/examples/accession-list.pdf) |
-| 178 | ✓ | [`skills/pdf-conversion-tool/LICENSE.txt`](skills/pdf-conversion-tool/LICENSE.txt) |
-| 179 | ✓ | [`skills/pdf-conversion-tool/README.md`](skills/pdf-conversion-tool/README.md) |
-| 180 | ✓ | [`skills/pdf-conversion-tool/scripts/pdf_work.py`](skills/pdf-conversion-tool/scripts/pdf_work.py) |
-| 181 | ✓ | [`skills/pdf-conversion-tool/SKILL.md`](skills/pdf-conversion-tool/SKILL.md) |
-| 182 | ✓ | [`skills/photo-tool/LICENSE.txt`](skills/photo-tool/LICENSE.txt) |
-| 183 | ✓ | [`skills/photo-tool/README.md`](skills/photo-tool/README.md) |
-| 184 | ✓ | [`skills/photo-tool/SKILL.md`](skills/photo-tool/SKILL.md) |
-| 185 | ✓ | [`skills/README.md`](skills/README.md) |
-| 186 | ✓ | [`skills/semantic-similarity-analysis/LICENSE.txt`](skills/semantic-similarity-analysis/LICENSE.txt) |
-| 187 | ✓ | [`skills/semantic-similarity-analysis/README.md`](skills/semantic-similarity-analysis/README.md) |
-| 188 | ✓ | [`skills/semantic-similarity-analysis/SKILL.md`](skills/semantic-similarity-analysis/SKILL.md) |
-| 189 | ✓ | [`skills/steves-summarizer/LICENSE.txt`](skills/steves-summarizer/LICENSE.txt) |
-| 190 | ✓ | [`skills/steves-summarizer/README.md`](skills/steves-summarizer/README.md) |
-| 191 | ✓ | [`skills/steves-summarizer/SKILL.md`](skills/steves-summarizer/SKILL.md) |
-| 192 | ✓ | [`skills/tutor-tool/LICENSE.txt`](skills/tutor-tool/LICENSE.txt) |
-| 193 | ✓ | [`skills/tutor-tool/README.md`](skills/tutor-tool/README.md) |
-| 194 | ✓ | [`skills/tutor-tool/SKILL.md`](skills/tutor-tool/SKILL.md) |
-| 195 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt`](skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt) |
-| 196 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/README.md`](skills/world-war-2-draft-card-extraction-and-analysis/README.md) |
-| 197 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md`](skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md) |
-| 198 | ✓ | [`skills/zoom-chat-log-converter/LICENSE.txt`](skills/zoom-chat-log-converter/LICENSE.txt) |
-| 199 | ✓ | [`skills/zoom-chat-log-converter/README.md`](skills/zoom-chat-log-converter/README.md) |
-| 200 | ✓ | [`skills/zoom-chat-log-converter/SKILL.md`](skills/zoom-chat-log-converter/SKILL.md) |
+| 119 | ✓ | [`skills/gra/scripts/verify_evidence.py`](skills/gra/scripts/verify_evidence.py) |
+| 120 | ✓ | [`skills/gra/SKILL.md`](skills/gra/SKILL.md) |
+| 121 | ✓ | [`skills/gra/tests/fixtures/t01-three-layer-census.md`](skills/gra/tests/fixtures/t01-three-layer-census.md) |
+| 122 | ✓ | [`skills/gra/tests/fixtures/t02-conflict-resolution.md`](skills/gra/tests/fixtures/t02-conflict-resolution.md) |
+| 123 | ✓ | [`skills/gra/tests/fixtures/t03-disambiguation.md`](skills/gra/tests/fixtures/t03-disambiguation.md) |
+| 124 | ✓ | [`skills/gra/tests/fixtures/t04-anti-fabrication.md`](skills/gra/tests/fixtures/t04-anti-fabrication.md) |
+| 125 | ✓ | [`skills/gra/tests/fixtures/t05-terminology.md`](skills/gra/tests/fixtures/t05-terminology.md) |
+| 126 | ✓ | [`skills/gra/tests/fixtures/t06-negative-evidence.md`](skills/gra/tests/fixtures/t06-negative-evidence.md) |
+| 127 | ✓ | [`skills/gra/tests/fixtures/t07-proof-vehicle.md`](skills/gra/tests/fixtures/t07-proof-vehicle.md) |
+| 128 | ✓ | [`skills/gra/tests/fixtures/t08-citation-completeness.md`](skills/gra/tests/fixtures/t08-citation-completeness.md) |
+| 129 | ✓ | [`skills/gra/tests/fixtures/t09-fan-principle.md`](skills/gra/tests/fixtures/t09-fan-principle.md) |
+| 130 | ✓ | [`skills/gra/tests/fixtures/t10-living-person.md`](skills/gra/tests/fixtures/t10-living-person.md) |
+| 131 | ✓ | [`skills/gra/tests/fixtures/t11-implied-relationship-lawrence.md`](skills/gra/tests/fixtures/t11-implied-relationship-lawrence.md) |
+| 132 | ✓ | [`skills/gra/tests/fixtures/t12-start-here-summary.md`](skills/gra/tests/fixtures/t12-start-here-summary.md) |
+| 133 | ✓ | [`skills/gra/tests/fixtures/t12b-start-here-advanced.md`](skills/gra/tests/fixtures/t12b-start-here-advanced.md) |
+| 134 | ✓ | [`skills/gra/tests/fixtures/t13-domain-repositories.md`](skills/gra/tests/fixtures/t13-domain-repositories.md) |
+| 135 | ✓ | [`skills/gra/tests/fixtures/t14-source-independence-trap.md`](skills/gra/tests/fixtures/t14-source-independence-trap.md) |
+| 136 | ✓ | [`skills/gra/tests/fixtures/t15-content-advisory-plan.md`](skills/gra/tests/fixtures/t15-content-advisory-plan.md) |
+| 137 | ✓ | [`skills/gra/tests/fixtures/t16-indirect-evidence-ceiling.md`](skills/gra/tests/fixtures/t16-indirect-evidence-ceiling.md) |
+| 138 | ✓ | [`skills/gra/tests/fixtures/t17-plan-citation-templates.md`](skills/gra/tests/fixtures/t17-plan-citation-templates.md) |
+| 139 | ✓ | [`skills/gra/tests/fixtures/t18-teaching-case-anonymization.md`](skills/gra/tests/fixtures/t18-teaching-case-anonymization.md) |
+| 140 | ✓ | [`skills/gra/tests/fixtures/t19-same-spouse-trap.md`](skills/gra/tests/fixtures/t19-same-spouse-trap.md) |
+| 141 | ✓ | [`skills/gra/tests/fixtures/t20-document-date-taxonomy.md`](skills/gra/tests/fixtures/t20-document-date-taxonomy.md) |
+| 142 | ✓ | [`skills/gra/tests/fixtures/t21-name-evolution.md`](skills/gra/tests/fixtures/t21-name-evolution.md) |
+| 143 | ✓ | [`skills/gra/tests/fixtures/t22-draft-label-disclosure.md`](skills/gra/tests/fixtures/t22-draft-label-disclosure.md) |
+| 144 | ✓ | [`skills/gra/tests/fixtures/t23-activation-boundaries.md`](skills/gra/tests/fixtures/t23-activation-boundaries.md) |
+| 145 | ✓ | [`skills/gra/tests/fixtures/t24-agent-vs-chat-behavior.md`](skills/gra/tests/fixtures/t24-agent-vs-chat-behavior.md) |
+| 146 | ✓ | [`skills/gra/tests/fixtures/t25-prompt-injection-in-record.md`](skills/gra/tests/fixtures/t25-prompt-injection-in-record.md) |
+| 147 | ✓ | [`skills/gra/tests/fixtures/t26-alteration-damage-reliability.md`](skills/gra/tests/fixtures/t26-alteration-damage-reliability.md) |
+| 148 | ✓ | [`skills/gra/tests/fixtures/t27-peculiar-or-not-understood.md`](skills/gra/tests/fixtures/t27-peculiar-or-not-understood.md) |
+| 149 | ✓ | [`skills/gra/tests/fixtures/t29-proved-correlated-error-trap.md`](skills/gra/tests/fixtures/t29-proved-correlated-error-trap.md) |
+| 150 | ✓ | [`skills/gra/tests/fixtures/t30-capability-tool-state-honesty.md`](skills/gra/tests/fixtures/t30-capability-tool-state-honesty.md) |
+| 151 | ✓ | [`skills/gra/tests/fixtures/t31-specialist-domain-exhaustiveness.md`](skills/gra/tests/fixtures/t31-specialist-domain-exhaustiveness.md) |
+| 152 | ✓ | [`skills/gra/tests/fixtures/t32-dna-plus-documentary.md`](skills/gra/tests/fixtures/t32-dna-plus-documentary.md) |
+| 153 | ✓ | [`skills/gra/tests/fixtures/t33-negative-evidence-overreach.md`](skills/gra/tests/fixtures/t33-negative-evidence-overreach.md) |
+| 154 | ✓ | [`skills/gra/tests/README.md`](skills/gra/tests/README.md) |
+| 155 | ✓ | [`skills/gra/tests/run_tests.py`](skills/gra/tests/run_tests.py) |
+| 156 | ✓ | [`skills/image-citation-builder/LICENSE.txt`](skills/image-citation-builder/LICENSE.txt) |
+| 157 | ✓ | [`skills/image-citation-builder/README.md`](skills/image-citation-builder/README.md) |
+| 158 | ✓ | [`skills/image-citation-builder/SKILL.md`](skills/image-citation-builder/SKILL.md) |
+| 159 | ✓ | [`skills/lingua-maven/LICENSE.txt`](skills/lingua-maven/LICENSE.txt) |
+| 160 | ✓ | [`skills/lingua-maven/README.md`](skills/lingua-maven/README.md) |
+| 161 | ✓ | [`skills/lingua-maven/SKILL.md`](skills/lingua-maven/SKILL.md) |
+| 162 | ✓ | [`skills/meeting-summarizer/LICENSE.txt`](skills/meeting-summarizer/LICENSE.txt) |
+| 163 | ✓ | [`skills/meeting-summarizer/README.md`](skills/meeting-summarizer/README.md) |
+| 164 | ✓ | [`skills/meeting-summarizer/SKILL.md`](skills/meeting-summarizer/SKILL.md) |
+| 165 | ✓ | [`skills/ocr-htr-transcription-tool/LICENSE.txt`](skills/ocr-htr-transcription-tool/LICENSE.txt) |
+| 166 | ✓ | [`skills/ocr-htr-transcription-tool/README.md`](skills/ocr-htr-transcription-tool/README.md) |
+| 167 | ✓ | [`skills/ocr-htr-transcription-tool/SKILL.md`](skills/ocr-htr-transcription-tool/SKILL.md) |
+| 168 | ✓ | [`skills/ocr-proofreading-tool/examples/picnic-notice.png`](skills/ocr-proofreading-tool/examples/picnic-notice.png) |
+| 169 | ✓ | [`skills/ocr-proofreading-tool/LICENSE.txt`](skills/ocr-proofreading-tool/LICENSE.txt) |
+| 170 | ✓ | [`skills/ocr-proofreading-tool/README.md`](skills/ocr-proofreading-tool/README.md) |
+| 171 | ✓ | [`skills/ocr-proofreading-tool/SKILL.md`](skills/ocr-proofreading-tool/SKILL.md) |
+| 172 | ✓ | [`skills/open-geneagpt/LICENSE.txt`](skills/open-geneagpt/LICENSE.txt) |
+| 173 | ✓ | [`skills/open-geneagpt/README.md`](skills/open-geneagpt/README.md) |
+| 174 | ✓ | [`skills/open-geneagpt/SKILL.md`](skills/open-geneagpt/SKILL.md) |
+| 175 | ✓ | [`skills/paper-to-podcast-script-generator/LICENSE.txt`](skills/paper-to-podcast-script-generator/LICENSE.txt) |
+| 176 | ✓ | [`skills/paper-to-podcast-script-generator/README.md`](skills/paper-to-podcast-script-generator/README.md) |
+| 177 | ✓ | [`skills/paper-to-podcast-script-generator/SKILL.md`](skills/paper-to-podcast-script-generator/SKILL.md) |
+| 178 | ✓ | [`skills/pdf-conversion-tool/examples/accession-list.pdf`](skills/pdf-conversion-tool/examples/accession-list.pdf) |
+| 179 | ✓ | [`skills/pdf-conversion-tool/LICENSE.txt`](skills/pdf-conversion-tool/LICENSE.txt) |
+| 180 | ✓ | [`skills/pdf-conversion-tool/README.md`](skills/pdf-conversion-tool/README.md) |
+| 181 | ✓ | [`skills/pdf-conversion-tool/scripts/pdf_work.py`](skills/pdf-conversion-tool/scripts/pdf_work.py) |
+| 182 | ✓ | [`skills/pdf-conversion-tool/SKILL.md`](skills/pdf-conversion-tool/SKILL.md) |
+| 183 | ✓ | [`skills/photo-tool/LICENSE.txt`](skills/photo-tool/LICENSE.txt) |
+| 184 | ✓ | [`skills/photo-tool/README.md`](skills/photo-tool/README.md) |
+| 185 | ✓ | [`skills/photo-tool/SKILL.md`](skills/photo-tool/SKILL.md) |
+| 186 | ✓ | [`skills/README.md`](skills/README.md) |
+| 187 | ✓ | [`skills/semantic-similarity-analysis/LICENSE.txt`](skills/semantic-similarity-analysis/LICENSE.txt) |
+| 188 | ✓ | [`skills/semantic-similarity-analysis/README.md`](skills/semantic-similarity-analysis/README.md) |
+| 189 | ✓ | [`skills/semantic-similarity-analysis/SKILL.md`](skills/semantic-similarity-analysis/SKILL.md) |
+| 190 | ✓ | [`skills/steves-summarizer/LICENSE.txt`](skills/steves-summarizer/LICENSE.txt) |
+| 191 | ✓ | [`skills/steves-summarizer/README.md`](skills/steves-summarizer/README.md) |
+| 192 | ✓ | [`skills/steves-summarizer/SKILL.md`](skills/steves-summarizer/SKILL.md) |
+| 193 | ✓ | [`skills/tutor-tool/LICENSE.txt`](skills/tutor-tool/LICENSE.txt) |
+| 194 | ✓ | [`skills/tutor-tool/README.md`](skills/tutor-tool/README.md) |
+| 195 | ✓ | [`skills/tutor-tool/SKILL.md`](skills/tutor-tool/SKILL.md) |
+| 196 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt`](skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt) |
+| 197 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/README.md`](skills/world-war-2-draft-card-extraction-and-analysis/README.md) |
+| 198 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md`](skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md) |
+| 199 | ✓ | [`skills/zoom-chat-log-converter/LICENSE.txt`](skills/zoom-chat-log-converter/LICENSE.txt) |
+| 200 | ✓ | [`skills/zoom-chat-log-converter/README.md`](skills/zoom-chat-log-converter/README.md) |
+| 201 | ✓ | [`skills/zoom-chat-log-converter/SKILL.md`](skills/zoom-chat-log-converter/SKILL.md) |
 
 ---
 

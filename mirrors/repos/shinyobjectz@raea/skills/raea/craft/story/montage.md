@@ -2,7 +2,7 @@
 
 The story says what a piece is about. The cut decides what each moment means, because a shot means what it's cut
 against. Kuleshov's neutral face read as hunger, grief or desire depending on the shot beside it. The original footage
-is lost and the one study with data is small, but Mobbs et al. (2006) found the effect in fMRI. So judge a shot in its
+is lost and the one study with data is small, but Mobbs et al. (2006) found the effect in fMRI. So read a shot in its
 sequence, never alone, and don't assume a shot keeps its meaning when its neighbours change.
 
 ## Decide the beats before cutting
@@ -19,7 +19,7 @@ choreo_itch_a_v1
 
 ## Murch's order: what to give up first
 
-Walter Murch (In the Blink of an Eye) weighs a cut's reasons. The weights are his judgment, not measurements, so treat
+Walter Murch (In the Blink of an Eye) weighs a cut's reasons. The weights are his opinion, not measurements, so treat
 them as an order, never as a score:
 
 | Reason | Weight | Who holds it |

@@ -22,10 +22,11 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import emit, find_column, month_config, read_csv, write_json  # noqa: E402
+from _common import CampaignData, emit, find_column, month_config, read_csv, read_table, write_json  # noqa: E402
 
-DEFAULT_BATCH = {"may": 8, "june": 6, "august": 10, "september": 4, "october": 6}
+DEFAULT_BATCH = {"may": 8, "june": 6, "august": 10, "september": 4, "october": 6, "december": 5}
 MAX_CELL = 1500
+DEC_MAX_CELL = 12000  # the plan is in the JSON cells, so the judge needs them whole
 
 
 def clip(s: str, n: int = MAX_CELL) -> str:
@@ -33,9 +34,9 @@ def clip(s: str, n: int = MAX_CELL) -> str:
     return s if len(s) <= n else s[:n] + f" …[+{len(s) - n} chars]"
 
 
-def fmt_row(row: dict[str, str], skip: set[str] | None = None) -> str:
+def fmt_row(row: dict[str, str], skip: set[str] | None = None, limit: int = MAX_CELL) -> str:
     skip = skip or set()
-    return "\n".join(f"- **{k}**: {clip(v)}" for k, v in row.items() if k not in skip and k != "__extra__" and str(v).strip())
+    return "\n".join(f"- **{k}**: {clip(v, limit)}" for k, v in row.items() if k not in skip and k != "__extra__" and str(v).strip())
 
 
 def table(rows: list[dict[str, str]], cols: list[str] | None = None, limit: int = 200) -> str:
@@ -57,8 +58,7 @@ class Data:
 
     def rows(self, rel: str) -> list[dict[str, str]]:
         if rel not in self.cache:
-            p = self.root / rel
-            self.cache[rel] = read_csv(p)[1] if p.exists() else []
+            self.cache[rel] = read_table(self.root / rel)
         return self.cache[rel]
 
     def by(self, rel: str, col: str) -> dict[str, list[dict[str, str]]]:
@@ -228,7 +228,98 @@ def ctx_october(d: Data, inp: dict, cfg: dict, state: dict) -> str:
     ])
 
 
-BUILDERS = {"may": ctx_may, "june": ctx_june, "august": ctx_august, "september": ctx_september, "october": ctx_october}
+def ctx_december(d: Data, inp: dict, cfg: dict, state: dict) -> str:
+    if "campaigns" not in state:
+        state["campaigns"] = CampaignData(d.rows)
+        state["briefs"] = {}
+        for p in sorted((d.root / "dataset/campaign_briefs").glob("*.md")):
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            m = re.search(r"campaign_\d+", text)
+            if m:
+                state["briefs"][m.group(0)] = text
+    data: CampaignData = state["campaigns"]
+    as_of, cid = inp.get("as_of", ""), inp.get("campaign_id", "")
+    scopes = data.case_scopes.get((inp.get("case_id", ""),), [])
+    scope_ids = {s["scope_id"] for s in scopes}
+    pairs = sorted(p for p in data.deliveries if p[1] in scope_ids)
+    limit_pairs = sorted(p for p in data.limits if p[1] in scope_ids)
+    peer_ads = {a for a, r in data.ads.items() if r["campaign_id"] == cid and r["ad_source"] == "peer"}
+    shown = sorted({a for a, _ in pairs + limit_pairs} | peer_ads)
+
+    ads = []
+    for a in (data.ads[i] for i in shown if i in data.ads):
+        ads.append(f"- `{a['ad_id']}` ({a['ad_source']}, {a['brand']}) CTA: {a['cta'] or 'none'} — copy: {a['ad_copy'] or 'none'}")
+        for rel in a["media_path"].split():
+            fp = d.root / "dataset" / rel
+            ads.append(f"  - media: {fp} {'(present)' if fp.exists() else '(NOT FETCHED — run fetch_month.py --media)'}")
+
+    limits = []
+    for pair in limit_pairs:
+        current = data.current_limit(*pair, as_of)
+        for r in sorted(data.limits[pair], key=lambda r: r["effective_on"]):
+            if r["reported_on"] > as_of:
+                continue
+            state_ = "IN EFFECT" if r is current else "not yet effective" if r["effective_on"] > as_of else "superseded"
+            limits.append(f"- `{r['limit_id']}` {r['ad_id']} in {r['scope_id']} [{state_}]: max_spend_usd={r['max_spend_usd'] or 'none'}, "
+                          f"remaining_capacity={r['remaining_capacity'] or 'none'}, effective {r['effective_on']} — {r['reason']}")
+
+    def num(v: float | None) -> str:
+        return "not known" if v is None else f"{v:.2f}"
+
+    facts, reports, segments, case_deliveries = [], [], [], set()
+    hidden = sum(r["reported_on"] > as_of for p in limit_pairs for r in data.limits[p])
+    for ad_id, scope_id in pairs:
+        m = data.metrics(ad_id, scope_id, inp)
+        facts.append({"ad_id": ad_id, "scope_id": scope_id, "deliveries": ", ".join(m["deliveries"]), "spend_usd": f"{m['spend']:g}",
+                      "outcomes": "not known" if m["outcomes"] is None else str(m["outcomes"]), inp.get("objective", "primary"): num(m["primary"]),
+                      f"{inp.get('secondary_metric')} %": num(m["secondary"]),
+                      "count": "" if m["numerator"] is None else f"{m['numerator']}/{m['denominator']}"})
+        for dl in data.deliveries[ad_id, scope_id]:
+            if dl["delivery_date"] > as_of:
+                continue
+            did = dl["delivery_id"]
+            case_deliveries.add(did)
+            segments += [s for s in data.segments.get((did,), []) if s["reported_on"] <= as_of]
+            for r in data.outcomes.get((did,), []) + data.secondary.get((did,), []):
+                if r["reported_on"] > as_of:
+                    hidden += 1
+                    continue
+                value = r["count"] if "count" in r else f"{r['numerator']}/{r['denominator']}" if r["numerator"] else ""
+                reports.append({"report_id": r["report_id"], "delivery_id": did, "metric": r.get("event") or r.get("metric", ""),
+                                "value": value or "pending", "reported_on": r["reported_on"], "settles_on": r["settles_on"],
+                                "note": r.get("measurement_definition") or (f"{r['window_days']}-day window" if "window_days" in r else "")})
+
+    tests = []
+    for arms in data.ab_tests.values():
+        if not any(r["delivery_id"] in case_deliveries for r in arms):
+            continue
+        if arms[0]["reported_on"] > as_of:
+            hidden += 1
+            continue
+        tests.append(f"- `{arms[0]['comparison_id']}` (reported {arms[0]['reported_on']})")
+        tests += [f"  - {r['arm_id']} / {r['delivery_id']}: {r['assignment_method']} Changed: {r['changed_element']} Held fixed: {r['held_fixed']}"
+                  for r in arms]
+
+    peers = [{**dl, "audience": data.scopes[dl["scope_id"]]["audience"], "region": data.scopes[dl["scope_id"]]["region"]}
+             for (ad_id, _), dls in data.deliveries.items() if ad_id in peer_ads for dl in dls if dl["delivery_date"] <= as_of]
+    return "\n".join([
+        f"Campaign brief ({cid}):", state["briefs"].get(cid, "_(not found)_").strip(),
+        "\nScopes of this case (fund only eligible=1; blank max_spend_usd = no scope cap):",
+        table(scopes, ["scope_id", "country", "region", "audience", "platform", "channel", "device", "os", "language", "age_band", "eligible", "max_spend_usd"]),
+        f"\nResults computed from the reports visible at {as_of} (secondary limit: {inp.get('secondary_operator')} {inp.get('secondary_limit_pct')}%):",
+        table(facts),
+        "\nAd limits visible at as_of:", "\n".join(limits) or "_(none)_",
+        "\nAds (peer ads are ideas only and cannot be funded):", "\n".join(ads) or "_(none)_",
+        "\nOutcome and secondary reports visible at as_of:", table(reports),
+        "\nCompleted A/B comparisons visible at as_of:", "\n".join(tests) or "_(none)_",
+        "\nVideo segment metrics:", table(segments),
+        "\nPeer ad deliveries:", table(peers, ["delivery_id", "ad_id", "region", "audience", "delivery_date", "impressions", "clicks", "spend_usd"]),
+        f"\n{hidden} later record(s) for this case were published after as_of and are withheld here; a plan that relies on them is wrong.",
+    ])
+
+
+BUILDERS = {"may": ctx_may, "june": ctx_june, "august": ctx_august, "september": ctx_september, "october": ctx_october,
+            "december": ctx_december}
 
 
 def batch_header(cfg: dict, d: Data) -> str:
@@ -274,6 +365,7 @@ def main() -> int:
     builder = BUILDERS.get(cfg["month"])
     size = args.batch_size or DEFAULT_BATCH.get(cfg["month"], 8)
     state: dict[str, Any] = {}
+    out_limit = DEC_MAX_CELL if cfg["month"] == "december" else MAX_CELL
     batches = []
     issues = validation.get("row_issues", {})
     seen_keys = set()
@@ -289,7 +381,7 @@ def main() -> int:
                 f"\n---\n## Row `{key}`",
                 "### Input", fmt_row(inp) if inp else "_input row not found (key mismatch)_",
                 "### Context", ctx,
-                "### Submitted output", fmt_row({k: v for k, v in out.items() if k not in echo}),
+                "### Submitted output", fmt_row({k: v for k, v in out.items() if k not in echo}, limit=out_limit),
                 "### Deterministic validator findings",
                 "\n".join(f"- [{i['severity']}] {i['code']} ({i['field']}): {i['message']}" for i in issues.get(key, [])) or "- none",
             ]))
@@ -301,10 +393,11 @@ def main() -> int:
     cal = [f"# Calibration — labeled sample rows for {cfg['month'].title()} (ground truth from the organizers)",
            "Use these to learn what a correct answer and a good justification look like. Do NOT score them."]
     samples = [d.root / s for s in cfg.get("sample_files", []) if (d.root / s).exists()]
-    if cfg["month"] == "october" and len(samples) == 2:
+    if cfg["month"] in ("october", "december") and len(samples) == 2:
+        gold_cols = [c for c in cfg["output_columns"] if c != "case_id"]
         reqs = {r["case_id"]: r for r in read_csv(samples[0])[1]}
         for r in read_csv(samples[1])[1][:8]:
-            cal.append(f"\n### {r['case_id']}\n" + fmt_row(reqs.get(r["case_id"], {})) + f"\n- **gold deletion_status**: {r['deletion_status']}\n- **gold steps_json**: {r['steps_json']}")
+            cal.append(f"\n### {r['case_id']}\n" + fmt_row(reqs.get(r["case_id"], {})) + "".join(f"\n- **gold {c}**: {r[c]}" for c in gold_cols))
     elif samples:
         for i, r in enumerate(read_csv(samples[0])[1][:12], 1):
             cal.append(f"\n### sample {i}\n" + fmt_row(r))
